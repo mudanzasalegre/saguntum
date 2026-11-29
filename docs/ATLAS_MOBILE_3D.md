@@ -10,3 +10,8 @@ Base: Sites v55 / GitHub e91270f7e3f44d9324ebef7fccb6e9c85fbf6eb8.
 `node research/mobile-atlas/validate-policy.mjs` ; `node research/mobile-atlas/validate-v56.mjs` y `node research/mobile-atlas/validate-session.mjs`. Pruebas de presupuesto y rutas no son pruebas de GPU física. Pendientes validación de hardware iOS/Android y publicación en el Site original; no se dispone del conector de publicación en esta sesión. SITES_SYNC.md conserva la evidencia de v55 hasta que se confirme un despliegue.
 
 El diagnóstico gráfico local se puede copiar desde Capas, desde el aviso de plano y desde los ajustes del Atlas compatible. No se recoge telemetría remota. La regulación móvil admite una cadencia estable de 30 fps, evitando exigir 60 fps para mejorar resolución.
+
+## Pruebas y publicación
+- `node research/mobile-atlas/validate-policy.mjs`, `node research/mobile-atlas/validate-v56.mjs` y `node research/mobile-atlas/validate-session.mjs` son pruebas reproducibles sin GPU. Durante la revisión se ejecutaron 156 aserciones sobre los módulos recuperados usando dobles controlados de URL y almacenamiento; no se trata de pruebas en navegador real.
+- `browser-smoke.mjs` proporciona pruebas integradas de navegador con perfiles iPhone/Android y un caso opcional con renderizado software. Requiere servir `dist/` y Playwright. No se ha ejecutado sobre la distribución completa en esta sesión.
+- El enlace «Guía detallada» del modo compatible abre el Atlas editorial en plano sin entrar en un ciclo de fallos gráficos. «Atlas completo» reintenta el motor nativo; «Simulador» abre el modo original. No se cambia el Site público hasta que el despliegue sea comprobado.

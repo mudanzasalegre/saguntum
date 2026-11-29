@@ -139,3 +139,19 @@
  #sim-location:has(~#sim-nearby:not([hidden])){max-height:28dvh;overflow:auto}
  #sim-stop-note{max-height:10dvh}
 }
+
+/* Atlas compatible: a compact header retaining the brand and two explicit engine links. */
+.atlas-compatible .sim-top{gap:clamp(7px,1.4vw,22px)}
+.atlas-compatible .sim-top h1{font-size:clamp(17px,2.2vw,29px);white-space:normal;min-width:0;line-height:1.08}
+.atlas-compatible .sim-atlas{margin-left:0;white-space:nowrap}
+.atlas-compatible .sim-atlas:first-of-type{margin-left:auto}
+.atlas-compatible .atlas-diagnostic textarea{color:inherit;background:#203c3c;border:1px solid #8eaaa0;padding:6px}
+@media(max-width:560px){
+ .atlas-compatible .sim-top{padding-inline:9px;gap:7px}
+ .atlas-compatible .sim-top .sim-divider{display:none}
+ .atlas-compatible #sim-brand .brand{font-size:12px;letter-spacing:.05em;gap:4px}
+ .atlas-compatible #sim-brand .brand svg{width:23px;height:23px}
+ .atlas-compatible .sim-top h1{font-size:15px;line-height:1.05;max-width:92px}
+ .atlas-compatible .sim-atlas{font-size:10px!important;padding:6px 5px;flex-shrink:0}
+}
+@media(max-width:365px){.atlas-compatible .sim-top h1{font-size:13px}.atlas-compatible #sim-brand .brand{font-size:10px}.atlas-compatible .sim-atlas{padding:5px 3px}}

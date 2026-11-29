@@ -60,3 +60,5 @@ export function progressiveRoute(hash){
  const alias=aliases[id];return {id:alias?.[0]||id,stop:stop||alias?.[1]||null,region:null};
 }
 export function atlasRecoveryLink(href){return atlasLink(href,new URL(href).searchParams.get('atlas3d')==='seguro'?'progressive':'safe');}
+
+export function detailedPlanLink(href,hash){const u=new URL(atlasLink(href,'auto',hash));u.searchParams.set('vista','plano');return u.href;}

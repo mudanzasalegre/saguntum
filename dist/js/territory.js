@@ -25,7 +25,7 @@ import {guidedTourPanel} from './territory-tour-panel.js';
 import {modelId} from './territory-heritage-models.js';
 import {cameraNearPlane} from './camera-depth.js';
 import {requestedVisitMode} from './visit-presentation.js';
-import {atlasLink,progressiveRoute,compatibilityUrl} from './atlas-render-policy.js';
+import {atlasLink,progressiveRoute,compatibilityUrl,detailedPlanLink} from './atlas-render-policy.js';
 import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
 
 const $=id=>document.getElementById('sim-'+id);
@@ -44,7 +44,7 @@ export async function openSimulator({atlasMode=false}={}){
   if(atlasMode){document.documentElement.classList.add('atlas-compatible');document.querySelector('.sim-top h1').textContent='Atlas 3D compatible';detailedLink=document.querySelector('.sim-atlas');detailedLink.textContent='Atlas completo';simulatorLink=document.createElement('a');simulatorLink.className='sim-atlas';simulatorLink.textContent='Simulador';detailedLink.after(simulatorLink);$('visit').textContent='Guía detallada';document.querySelector('#sim-places .sim-heading h2').textContent='Lugares del Atlas';updateAtlasLinks();}
   if(!atlasMode)document.querySelector('.sim-atlas').href=atlasLink(location.href,'auto','#atlas');
   if(atlasMode)attachAtlasDiagnostic($('settings'));
-  function updateAtlasLinks(){if(atlasMode){detailedLink.href=atlasLink(location.href,'auto');simulatorLink.href=compatibilityUrl(location.href);}}
+  function updateAtlasLinks(){if(atlasMode){detailedLink.href=wantsPlan()?detailedPlanLink(location.href):atlasLink(location.href,'auto');detailedLink.textContent=wantsPlan()?'Atlas en plano':'Atlas completo';simulatorLink.href=compatibilityUrl(location.href);}}
   const [world,index,mapImage,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),imageAt(territoryBase+'map.jpg'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
   for(const p of places){
@@ -124,7 +124,7 @@ export async function openSimulator({atlasMode=false}={}){
     const sample=which?.[innerWidth/innerHeight<.85?'portrait':'wide'];
     $('frame').hidden=!nav||(!activeStop&&!views?.exterior);
     $('frame').textContent=activeStop?'Vista del conjunto':(views?.exterior?.label||'Vista cercana');
-    const hash=p.href+(activeStop?'/'+activeStop.id:'');$('visit').href=atlasLink(location.href,'auto',hash);
+    const hash=p.href+(activeStop?'/'+activeStop.id:'');$('visit').href=atlasMode?detailedPlanLink(location.href,hash):atlasLink(location.href,'auto',hash);
     if(!move||!nav)return;
     if(activeStop){
       const frame=cameras[p.id]?.[activeStop.id];
