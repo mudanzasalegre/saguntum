@@ -356,7 +356,7 @@ function preset(name,near=false){
  if(name==='forum'){const t=points.forum.clone();return{target:t,position:t.clone().add(new THREE.Vector3(-210,240,-300))};}
  if(guidedIds.includes(name)){
   const v=guidedVisit(name),visit=v.model,part=visit?.getFocus?.(v.stopId||v.overviewId,pantalanIds.has(name)?coastModes[name]||'current':excavation?.state.selected===name?excavation.state.mode:'current')||visit?.focuses?.[v.stopId||v.overviewId||(name==='juderia'?'juderia-conjunto':name==='calvario'?'calvario-conjunto':'')],bounds=part?.bounds||visit?.bounds,isTheatre=name==='theatre',isChurch=name==='santa-maria',isPlaza=name==='plaza-mayor',isJuderia=name==='juderia',isCalvario=name==='calvario';
-  const target=part?.target?.clone()||points[name]?.clone()||new THREE.Vector3(...(isTheatre?[0,94,235]:isChurch?[-94,85,-4]:isPlaza?[-54,55,-48]:isJuderia?[-45,72,89]:isCalvario?[-250,95,95]:[-110,143,345]));
+  const target=(near&&part?.closeTarget||part?.target)?.clone()||points[name]?.clone()||new THREE.Vector3(...(isTheatre?[0,94,235]:isChurch?[-94,85,-4]:isPlaza?[-54,55,-48]:isJuderia?[-45,72,89]:isCalvario?[-250,95,95]:[-110,143,345]));
   const off=new THREE.Vector3(...(near?(part?.closeOffset||part?.offset||(isTheatre?[58,55,-75]:isChurch?[-56,45,-65]:isPlaza?[15,16,-27]:isJuderia?[24,26,-32]:isCalvario?[32,24,-48]:[220,260,-330])):part?.offset||(isTheatre?[110,140,-175]:isChurch?[-110,135,-150]:isPlaza?[60,72,-80]:isJuderia?[92,115,-112]:isCalvario?[85,95,-135]:[350,420,-530])));
   let fov=part?.fov||38;
   if((selected==='glorieta')&&part?.fitBounds===false){
@@ -644,7 +644,8 @@ function updateMarkers(){const occupied=[];
   const candidates=v.data.stops.map(stop=>({stop,focus:visit?.focuses?.[stop.id]})).filter(p=>p.focus).sort((a,b)=>a.focus.target.distanceTo(camera.position)-b.focus.target.distanceTo(camera.position));
   let shown=0;for(const {stop,focus:part}of candidates){const el=$(v.id+'-marker-'+stop.id);if(!el)continue;marker.copy(part.target);marker.y+=part.interiorView?.25:4;marker.project(camera);const x=(marker.x*.5+.5)*innerWidth,y=(-marker.y*.5+.5)*innerHeight,width=(selected==='glorieta')?44:Math.min(260,stop.title.length*6.7+48);
    const inStation=selected==='calvario'&&v.stopId?.startsWith('calvario-estacion-');
-   const includeMarker=selected!=='calvario'||(!inStation&&stop.regionId!=='estaciones');
+   const insideGallery=selected==='castle'&&v.model?.focuses?.[v.stopId]?.interiorView;
+   const includeMarker=!insideGallery&&(selected!=='castle'||!part.interiorView)&&(selected!=='calvario'||(!inStation&&stop.regionId!=='estaciones'));
    let show=includeMarker&&visible&&shown<(plazaOverview?3:(selected==='glorieta')?2:7)&&stop.id!==v.stopId&&stop.id!==v.data.stops[0]?.id&&marker.z>-1&&marker.z<1&&x>frame.left+width/2&&x<frame.right-width/2&&y>frame.top+20&&y<frame.bottom-20;
    if(occupied.some(r=>Math.abs(r.x-x)<(r.w+width)/2+10&&Math.abs(r.y-y)<44))show=false;
    el.style.display=show?'flex':'none';if(show){el.style.left=x+'px';el.style.top=y+'px';occupied.push({x,y,w:width});shown++;}

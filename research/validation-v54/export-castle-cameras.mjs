@@ -29,7 +29,7 @@ const [{editorialSceneFrame},{stopCamera},{registerFrame},{project:territoryProj
  import('../../dist/js/editorial-visibility.js'),import('../../dist/js/territory-visit-frames.js'),
  import('../../dist/js/territory-heritage-catalog.js'),import('../../dist/js/territory-coordinates.js'),
  import('../../dist/js/excavation.js'),import('../../dist/js/territory-collision-heritage.js')]);
-assert.equal(guide.stops.length,22);
+assert(guide.stops.length>0,'The Castillo guide contains stop cameras');
 assert.deepEqual(Object.keys(visit.focuses).sort(),guide.stops.map(stop=>stop.id).sort());
 
 // Execute the exact current preset() function, isolated from app startup/DOM.
@@ -188,7 +188,7 @@ for(const [name,stopId,views]of [['overview',null,nextAtlas],['exterior',exterio
    ...fitCheck(stopId,size,pose),adapter:adapterCheck(stopId||id,frame,size)});
  }
 }
-assert.equal(samples.length,48,'22 stop cameras + overview + exterior, each in both aspects');
+assert.equal(samples.length,2*(guide.stops.length+2),'Each stop, overview and exterior has two aspect frames');
 const easternDetails=[];
 const easternWalking=createHeritageCollision({walkBarriers:[sampleHeritageBarriers(castle,terrain.meshHeightAt)]});
 for(const stopId of ['almenara','almenara-bateria','almenara-aljibes','almenara-baluarte','almenara-dependencias']){
@@ -222,7 +222,7 @@ for(const aspect of[.3,.85,2.4])for(const stopId of interiorIds){
 }
 const unchanged=[replaceSite(camerasPath,nextCameras),replaceSite(atlasPath,nextAtlas),replaceSite('dist/assets/territory/visit-stops.json',nextStops)];
 const report={pass:true,method:'CPU final terrain binding + exact app.js preset() + shipped Three.js + actual stopCamera()',
- viewports:sizes,panel:'open',counts:{stops:22,atlasFrames:2,aspects:2,poses:samples.length,interiors:interiorIds.length,easternDetailPoses:easternDetails.length},
+ viewports:sizes,panel:'open',counts:{stops:guide.stops.length,atlasFrames:2,aspects:2,poses:samples.length,interiors:interiorIds.length,easternDetailPoses:easternDetails.length},
  inputs:{presetSha256:hash(presetSource),editorialSceneFrameSha256:hash(read('dist/js/editorial-visibility.js')),
   castleSha256:hash(read('dist/js/castle.js')),materialsSha256:hash(read('dist/js/castle-materials.js')),castleGroundSha256:hash(read('dist/js/castle-ground.js')),
   castleSourceHashes:Object.fromEntries(fs.readdirSync(path.join(root,'dist/js')).filter(file=>/^castle.*\.js$/.test(file)).map(file=>['dist/js/'+file,hash(read('dist/js/'+file))])),

@@ -10,6 +10,49 @@ export const CASTLE_TEXTURE_METRES={stone:[4.8,3.2],rubble:[3.8,2.9],tapial:[5.5
  'forum-earth':[5.4,5.4],'forum-gravel':[3.6,3.6],'forum-stone':[3.2,2.4],'worn-ashlar':[2.8,2.8],
  'east-masonry':[3.8,2.7],'east-render':[3.8,3.4],'east-rock':[4.6,3.0],'east-earth':[4.8,4.8],'east-concrete':[2.8,2.4]};
 
+const galleryPatterns={'gallery-floor':[1.5,1.5], 'gallery-timber':[1.5,2.0], 'gallery-wall':[1.85,1.25], 'gallery-ground':[3.2,3.2], 'gallery-slab':[.90,.90]};
+Object.assign(CASTLE_TEXTURE_METRES,galleryPatterns);
+function galleryTexture(kind){
+ const size=256,pixels=new Uint8Array(size*size*4);
+ // Broken courses of ochre, grey and blue-grey stone, with scattered fragments
+ // of fired brick. The terrazzo and cut stones have their own smaller grain.
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const u=x/size,v=y/size,grain=rand(x+y*size),fleck=rand((x>>1)+173*(y>>1));
+  const mottling=Math.sin(u*TAU*2+1.6*Math.cos(v*TAU*2))*Math.sin(v*TAU*3+Math.cos(u*TAU));
+  let value=0,red=1,green=1,blue=1;
+  if(kind==='gallery-wall'){
+   const wy=v*8+Math.sin(u*TAU*3)*.065+Math.sin(u*TAU*7)*.026;
+   const row=Math.floor(wy),xw=u*7+row*.477+Math.sin(v*TAU*6)*.08+Math.sin(u*TAU)*.1;
+   const col=Math.floor(xw),cx=mod(xw,1),cy=mod(wy,1);
+   const cell=rand(mod(col,7)+13*mod(row,8)),joint=Math.min(cx,1-cx,cy*.83,(1-cy)*.83);
+   const fracture=Math.abs(Math.sin((u*10+v*6+cell*.16)*TAU));
+   if(joint<.055+Math.abs(mottling)*.045){value=.74+.2*grain;}
+   else{
+    value=.67+cell*.22+(grain-.5)*.16+(fleck-.5)*.12+mottling*.06-(joint<.10?.075:0)-(fracture<.025?.06:0);
+    if(cell>.82){red=1.06;green=.91;blue=.78;}else if(cell<.29){red=.90;blue=1.05;}
+   }
+  }else if(kind==='gallery-floor'){
+   value=.83+mottling*.022+(grain-.5)*.12+(fleck>.89?.14:fleck<.14?-.08:0);
+  }else if(kind==='gallery-ground'){
+   value=.85+mottling*.021+(grain-.5)*.21+(fleck-.5)*.13;
+   if(fleck>.89){red=.95;blue=1.04;}
+  }else if(kind==='gallery-timber'){
+   const flow=Math.sin(u*TAU*15+.7*Math.sin(v*TAU*2))+.48*Math.sin(u*TAU*49+Math.sin(v*TAU));
+   value=.8+.065*flow+(grain-.5)*.14-(mod(u*7,1)<.028?.15:0);
+  }else{
+   value=.86+(grain-.5)*.14+(fleck-.5)*.08+mottling*.065-(grain>.986?.16:0);
+  }
+  const i=(y*size+x)*4;
+  for(const [j,c] of [red,green,blue].entries())pixels[i+j]=Math.min(255,Math.round(value*c*255));
+  pixels[i+3]=255;
+ }
+ const tex=new THREE.DataTexture(pixels,size,size,THREE.RGBAFormat);
+ tex.name='Antiquarium · '+kind;tex.colorSpace=THREE.SRGBColorSpace;
+ tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.magFilter=THREE.LinearFilter;
+ tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.needsUpdate=true;
+ return tex;
+}
+const TAU=2*Math.PI;
 const detailedKinds=new Set(['gate-stone','gate-brick','plaster','wood','forum-earth','forum-gravel','forum-stone','worn-ashlar','east-masonry','east-render','east-rock','east-earth','east-concrete']);
 function detailedTexture(kind){
  const size=512,pixels=new Uint8Array(size*size*4),masonry=kind==='gate-stone'||kind==='forum-stone'||kind==='east-masonry';
@@ -89,6 +132,7 @@ function detailedTexture(kind){
 }
 
 export function createCastleTexture(kind){
+ if(galleryPatterns[kind])return galleryTexture(kind);
  if(detailedKinds.has(kind))return detailedTexture(kind);
  const width=256,height=256,data=new Uint8Array(width*height*4);
  const rubble=kind==='stone'||kind==='rubble';

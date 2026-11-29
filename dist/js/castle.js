@@ -1,3 +1,4 @@
+import {antiquariumViews,buildAntiquarium,attachInscription} from './castle-antiquarium.js';
 import * as THREE from 'three';
 import {createCastleTexture,CASTLE_TEXTURE_METRES} from './castle-materials.js';
 import {ALMENARA_SPEC,buildAlmenara} from './castle-almenara.js';
@@ -22,6 +23,7 @@ const noise=n=>{const v=Math.sin(n*127.13+43.7)*43758.5453;return v-Math.floor(v
 const COLORS={stone:'#c7b99e',ashlar:'#dfd4bd',rubble:'#b6aa90',tapial:'#c3b08a',brick:'#bd9276',mortar:'#8e8470',paving:'#bdb39d',path:'#c7b998',roof:'#a99d87',tile:'#b88769',metal:'#575e55',glass:'#424b45',wood:'#807157',
  'gate-stone':'#c5b9a3','gate-brick':'#be9576',plaster:'#c9b58b','forum-earth':'#b7a78f','forum-gravel':'#c0b39c','forum-stone':'#d2cbbb','worn-ashlar':'#ded9cd',
  'east-concrete':'#9b968a','east-recess':'#49483d','east-masonry':'#c3bba8','east-render':'#c5b4a1','east-rock':'#bcb7a6','east-earth':'#b9ad94','east-scrub':'#707951','dry-grass':'#a19769'};
+Object.assign(COLORS,{'gallery-floor':'#636e70','gallery-wall':'#c3b8a4','gallery-ground':'#c3b398','gallery-slab':'#b6afa3','gallery-timber':'#624633','iron':'#4d4841','sign-cream':'#e6e1d0','sign-blue':'#3e677f','gallery-green':'#81918a','panel-clay':'#ac705a','lamp-glaze':'#fff4ca','blue-limestone':'#969e9c','cut-groove':'#606b68','shelter-grey':'#b5b2a4','shelter-oxide':'#9a7167'});
 const PERIOD_COLORS={ancient:'#e1c18b',medieval:'#8ad3ca',modern:'#f0b192',unknown:'#c0cbc9'};
 const ROMAN_WALL_IDS=new Set(['733215272','733215273','733215274','733215275','733215276','733215277','733215278','733215279','733215280','733215281','733215282','733215283','733215284','733215285','733215286','1199456162','1199456163','1419350908','1419350909','1419350910','1419350911','1419350912','1419350913','1419350914']);
 // Precinct limits are a visitor-oriented segmentation of the mapped footprint,
@@ -55,6 +57,8 @@ const DEFAULT_STOPS=[
  ['puerta-san-fernando','Puerta de San Fernando','san-fernando',[-.2780262,39.6759438],18],
  ['san-fernando','Plaza de San Fernando','san-fernando',[-.2798156,39.6756028],115],
  ['antiquarium','Antiquarium epigráfico','san-fernando',[-.278987,39.675568],31],
+ ['antiquarium-sala','Dentro del Antiquarium','san-fernando',[-.27904,39.67555],7],
+ ['antiquarium-tumulos','Los túmulos de Morvedre','san-fernando',[-.27899,39.67555],5],
  ['estudiantes','Plaza de Estudiantes','estudiantes',[-.2803067,39.6760944],116],
  ['ciudadela','Plaza de la Ciudadela','ciudadela',[-.2818811,39.6763446],65],
  ['dos-mayo','Plaza del Dos de Mayo','dos-mayo',[-.2831876,39.6768604],70]
@@ -118,6 +122,9 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   ALMENARA_SPEC,
   {id:'puerta-san-fernando',regionId:'san-fernando',coordinate:[-.2780262,39.6759438],yaw:-1.58285553,width:3.05,height:4.35,depth:3.5,top:7.3,period:'unknown',type:'round'}
  ];
+ const museumSource=MAPPED_BUILDINGS.find(b=>b.id==='180732338');
+ const museumPlan=(data.buildings||[]).find(b=>b.id===museumSource.id)||museumSource;
+ const museum=buildAntiquarium({batch,keyFor,project,heightAt,poly:museumPlan.coordinates.slice(0,-1).map(c=>project(...c)),detail});
  const localGround=createCastleGround({project,heightAt});
  const gates=gateSpecs.map(g=>{const p=project(...g.coordinate),gate={...g,...p,base:heightAt(p.x,p.z)+.14,cutWidth:g.frontWidth||g.width+1.9};
   if(g.id==='puerta-almenara'){
@@ -232,7 +239,11 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   else if(r==='conejera'){height=4.45;thickness=2.45;}
   else if(r==='almenara'){height=cx>220?3.1:4.7;thickness=2.05;}
   else{height=cz>370?5.75:4.35;thickness=2.45;}
-  wall([a,b],{height,thickness,fabric,crown,arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false});
+  // The southern curtain projects above the gallery roof in the plaza photographs.
+  const overMuseum=southFace&&outline[i][0]>=-.27928&&outline[i][0]<=-.27874&&Math.abs(cz-museum.world(museum.length/2,7).z)<10;
+  if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
+  const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
+  wall([a,b],{height,thickness,fabric,crown,topCap:museumCrown,arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false});
   perimeterArc+=length;
  }
  // Both photographed faces show the gateway rising above its immediate
@@ -248,6 +259,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  };
  const allWays=data.castleWalls||[];
  for(const source of allWays){
+  if(String(source.id)==='733219598')continue; // Surveyed western annex, with open apertures.
   if(FORUM_REPLACED_WALL_IDS.has(String(source.id)))continue;
   if(EAST_REPLACED_WALL_IDS.includes(String(source.id))||EAST_EXTERIOR_REPLACED_WALL_IDS.has(String(source.id)))continue;
   const coords=source.coordinates||source.geometry?.coordinates;if(!coords?.length)continue;
@@ -264,7 +276,10 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    const a=points[i],b=points[i+1],mid={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
    if(distanceToOutline(mid,world)<.5&&distanceToOutline(a,world)<.7&&distanceToOutline(b,world)<.7){stats.duplicateSegmentsSkipped++;continue;}
    if(!inside(mid.x,mid.z,world)){stats.outsideSegmentsSkipped++;continue;}
-   wall([a,b],{height:h,thickness:roman?.68:h<.5?.8:source.id==='733215258'?2.7:1.55,period:roman?'ancient':'unknown',regionId:roman?'armas':null,component,seed:(idNum%1737)+i*11,broken:!roman&&h>1.5,coursed:false,fabric:roman?'forum-stone':null,topCap:['733215258','733215259'].includes(String(source.id))?almenaraWallTop:null});accepted=true;
+   const tower=String(source.id)==='82898193'&&i>=9&&i<=15;
+   if(tower)continue; // Replaced by the round, bonded projection of San Fernando.
+   const towerReturn=String(source.id)==='82898193'&&(i===8||i===16);
+   wall([a,b],{height:towerReturn?6.1:h,thickness:roman?.68:h<.5?.8:source.id==='733215258'?2.7:1.55,period:roman?'ancient':'unknown',regionId:roman?'armas':null,component,seed:(idNum%1737)+i*11,broken:!roman&&h>1.5,coursed:false,fabric:roman?'forum-stone':null,topCap:['733215258','733215259'].includes(String(source.id))?almenaraWallTop:null});accepted=true;
   }
   if(accepted){stats.wallWayCount++;if(roman)stats.romanWallWays++;}
  }
@@ -444,11 +459,15 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  }
  const buildings=MAPPED_BUILDINGS.map(b=>(data.buildings||[]).find(s=>s.id===b.id)||b);
  for(const building of buildings){
+  if(String(building.id)==='180732338'){
+   qa.buildings.push({id:building.id,component:'antiquarium',base:museum.floor,top:museum.floor+museum.roofY(museum.depth(museum.length))+.18,eaveHeight:museum.floor+museum.roofY(0),period:'modern',terrainMaximum:museum.floor-.13,roof:{type:'pitched',source:'levante-antiquarium-2022',elevation:'visual-estimate'},polygon:museum.poly});
+   stats.mappedBuildings++;continue;
+  }
   if(EAST_REPLACED_BUILDING_IDS.has(String(building.id)))continue;
   let poly=from(building.coordinates);if(poly.length>2&&Math.hypot(poly[0].x-poly.at(-1).x,poly[0].z-poly.at(-1).z)<.02)poly=poly.slice(0,-1);
-  const center={x:poly.reduce((s,p)=>s+p.x,0)/poly.length,z:poly.reduce((s,p)=>s+p.z,0)/poly.length},regionId=regionAt(center.x,center.z),ruin=building.kind==='ruins',component=building.id==='180732338'?'antiquarium':'edificio-'+building.id;
+  const center={x:poly.reduce((s,p)=>s+p.x,0)/poly.length,z:poly.reduce((s,p)=>s+p.z,0)/poly.length},regionId=regionAt(center.x,center.z),ruin=building.kind==='ruins',component='edificio-'+building.id;
   if(ruin){wall([...poly,poly[0]],{height:building.id==='733215260'?2.2:1.1,thickness:.8,component,regionId,gateCuts:false,seed:Number(building.id)%217});stats.mappedBuildings++;continue;}
-  const period=['180732338','1199456167','82897960','cat-3555856YJ3935N_part1-0'].includes(building.id)?'modern':'unknown',h=({'180732338':3.35,'82897960':4.0,'cat-3555856YJ3935N_part1-0':3.7,'1199456167':4.1})[building.id]||clamp(building.surfaceHeightEstimate||building.height||5,3,8),base=Math.max(...poly.map(p=>heightAt(p.x,p.z)))+.08,top=base+h;
+  const period=['1199456167','82897960','cat-3555856YJ3935N_part1-0'].includes(building.id)?'modern':'unknown',h=({'82897960':4.0,'cat-3555856YJ3935N_part1-0':3.7,'1199456167':4.1})[building.id]||clamp(building.surfaceHeightEstimate||building.height||5,3,8),base=Math.max(...poly.map(p=>heightAt(p.x,p.z)))+.08,top=base+h;
   const key=keyFor(regionId,component,period,'stone'),clockwise=poly.reduce((s,p,i)=>s+p.x*poly[(i+1)%poly.length].z-poly[(i+1)%poly.length].x*p.z,0)>0;
   for(let i=0;i<poly.length;i++){
    const a=poly[i],b=poly[(i+1)%poly.length],l=Math.hypot(b.x-a.x,b.z-a.z);if(l<.05)continue;
@@ -466,8 +485,8 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     }
    }
   }
-  const pitched=['180732338','82897960','cat-3555856YJ3935N_part1-0'].includes(building.id);
-  const roof=pitched?pitchedRoof(poly,top,{regionId,component,period,rise:building.id==='180732338'?1.12:1.55}):{type:'flat',ridgeHeight:top,source:'mapped-current-footprint'};
+  const pitched=['82897960','cat-3555856YJ3935N_part1-0'].includes(building.id);
+  const roof=pitched?pitchedRoof(poly,top,{regionId,component,period,rise:1.55}):{type:'flat',ridgeHeight:top,source:'mapped-current-footprint'};
   if(!pitched){
    roofPolygon(poly,top,keyFor(regionId,component,period,'roof'),.95);
    for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],l=Math.hypot(b.x-a.x,b.z-a.z);batch.box(keyFor(regionId,component,period,'ashlar'),(a.x+b.x)/2,top+.10,(a.z+b.z)/2,l,.20,.21,-Math.atan2(b.z-a.z,b.x-a.x),.94);}
@@ -476,8 +495,10 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  }
  const east=buildCastleEast({THREE,batch,keyFor,project,heightAt,ground:localGround,outline,qa,stats,detail});
  const resources=batch.finish(group);
+ for(const exhibit of museum.exhibits.filter(h=>h.face))attachInscription(THREE,group,resources,exhibit.id,exhibit.face.map(museum.point));
+ qa.antiquarium={floor:museum.floor,length:museum.length,exhibits:museum.exhibits.map(h=>h.id),cameras:museum.views};
  for(const mesh of group.children)if(mesh.isMesh){const d=mesh.userData;
-  d.publicWalkingSurface=d.component==='almenara-suelo'&&d.materialKind==='path'||d.component==='foro'&&d.materialKind==='forum-earth'||d.component.endsWith('-floor')&&d.materialKind==='east-earth'||d.component==='east-stairs'&&d.materialKind==='worn-ashlar';
+  d.publicWalkingSurface=(d.component==='antiquarium'&&d.materialKind==='gallery-floor')||(d.component==='antiquarium-plaza'&&d.materialKind==='forum-gravel')||d.component==='almenara-suelo'&&d.materialKind==='path'||d.component==='foro'&&d.materialKind==='forum-earth'||d.component.endsWith('-floor')&&d.materialKind==='east-earth'||d.component==='east-stairs'&&d.materialKind==='worn-ashlar';
  }
  group.updateMatrixWorld(true);
  const bounds=new THREE.Box3().setFromObject(group),regions=REGION_DEFS.map(region=>{
@@ -486,6 +507,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  });
  const focuses={},sourceStops=new Map((visitData?.stops||[]).map(stop=>[stop.id,stop]));
  const componentFor={acceso:['acceso'],'puerta-almenara':['puerta-almenara','almenara-suelo'],'puerta-san-fernando':['puerta-san-fernando'],foro:['foro','templo','curia','basilica','tabernae'],templo:['templo'],curia:['curia'],basilica:['basilica'],'cisterna-foro':['cisterna-foro'],'cisterna-norte':['templo'],inscripcion:['foro'],antiquarium:['antiquarium']};
+ for(const id of antiquariumViews)componentFor[id]=id==='antiquarium'?['antiquarium','antiquarium-plaza']:['antiquarium-coleccion','antiquarium'];
  for(const stop of EAST_STOPS)componentFor[stop.id]=stop.featureIds.flatMap(id=>[id,id+'-floor']);
  for(const[id,label,regionId,coordinates,radius]of DEFAULT_STOPS){
   const source=sourceStops.get(id),coord=source?.coordinate||source?.coordinates||coordinates,p=project(...coord),target=new THREE.Vector3(p.x,heightAt(p.x,p.z)+2.2,p.z);
@@ -507,7 +529,12 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   // Clamp both camera heights to the supplied mesh for every preset.
   for(const v of[offset,closeOffset])v[1]=Math.max(v[1],heightAt(target.x+v[0],target.z+v[2])+4-target.y);
   const eastCamera=applyEastCamera({id,target,offset,closeOffset,heightAt,project,eastQA:qa.east});
-  focuses[id]={id,label:source?.title||source?.label||label,regionId,coordinates:coord,target,offset,closeOffset,bounds:focusBounds,sourceConfidence:source?.coordinateConfidence||'approximate documented sector',components:componentFor[id]||[],kind:REGION_DEFS.some(r=>r.id===id)?'precinct':id==='conjunto'?'overview':'feature',...eastCamera};
+  const galleryView=museum.views[id];
+  if(galleryView){
+   target.fromArray(galleryView.target);
+   for(const [out,eye] of [[offset,galleryView.eye],[closeOffset,galleryView.near]])out.splice(0,3,...eye.map((n,i)=>n-(out===closeOffset&&galleryView.nearTarget?galleryView.nearTarget:galleryView.target)[i]));
+  }
+  focuses[id]={id,label:source?.title||source?.label||label,regionId,coordinates:coord,target,offset,closeOffset,bounds:focusBounds,sourceConfidence:source?.coordinateConfidence||'approximate documented sector',components:componentFor[id]||[],kind:REGION_DEFS.some(r=>r.id===id)?'precinct':id==='conjunto'?'overview':'feature',...eastCamera,...(galleryView?{fitBounds:false,closeScale:false,interiorView:galleryView.interior,requiresSection:false,closeTarget:galleryView.nearTarget&&new THREE.Vector3(...galleryView.nearTarget),fov:galleryView.fov}:{})};
  }
  // Subtle ground ring marks the selected *visit point*; it does not pretend to
  // outline an excavation for which no georeferenced plan exists.
@@ -520,11 +547,12 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    m.color.copy(d.baseColor);
    if(readingMode==='periods')m.color.set(PERIOD_COLORS[d.period]||PERIOD_COLORS.unknown);
    const match=focus&&(focus.kind==='overview'||focus.kind==='precinct'&&d.regionId===focus.regionId||focus.components.includes(d.component));
-   m.emissive.set(match?'#3e776b':'#000000');m.emissiveIntensity=match?.16:0;
+   if(d.materialKind==='lamp-glaze'){m.emissive.set('#ffe9bc');m.emissiveIntensity=.65;}
+   else {m.emissive.set(match?'#3e776b':'#000000');m.emissiveIntensity=match?.16:0;}
   }
  }
  function selectFocus(id){
-  selected=id&&focuses[id]?id:null;applyMaterials();marker.visible=!!selected&&selected!=='conjunto';
+  selected=id&&focuses[id]?id:null;applyMaterials();marker.visible=!!selected&&selected!=='conjunto'&&!focuses[selected]?.interiorView;
   if(marker.visible){const f=focuses[selected],p=f.target,r=f.kind==='precinct'?8.2:3.8,positions=[];for(let i=0;i<=80;i++){const a=i*TAU/80,x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r;positions.push(x,heightAt(x,z)+.23,z);}markerGeometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));markerGeometry.computeBoundingSphere();}
   return selected?focuses[selected]:null;
  }

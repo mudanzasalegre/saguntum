@@ -7,6 +7,25 @@ export const visitPeriodLabel = value => ({iberian:'Época ibérica',andalusi:'�
 
 export const castlePeriodLabel = visitPeriodLabel;
 
+// Real hash links also work in the low-memory mobile reader and when opened in a new tab.
+export function renderStopCompanion(stop, monumentId = 'castle') {
+  if (!stop?.relatedStops && !stop?.gallery) return '';
+  const links = (stop.relatedStops || []).filter(link => /^[a-z][a-z0-9-]*$/.test(link.id));
+  const nav = links.length ? '<nav class="visit-stop-links" aria-label="Recorrer el Antiquarium">' +
+    links.map(link => '<a data-castle-stop="' + esc(link.id) + '" href="#' + esc(monumentId) + '/' + esc(link.id) + '">' + esc(link.label) + '</a>').join('') + '</nav>' : '';
+  const gallery = stop.gallery;
+  if (!gallery?.photos?.length) return nav;
+  const external = (label, url) => '<a href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>';
+  const photo = item => '<figure class="visit-diagram visit-artifact-photo"><a href="' + esc(item.src) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc('Ampliar. ' + item.alt) + '"><img loading="lazy" decoding="async" src="' + esc(item.src) +
+    '" width="' + esc(item.width) + '" height="' + esc(item.height) + '" alt="' + esc(item.alt) + '"></a><figcaption>' + esc(item.caption) +
+    ' ' + external(item.sourceLabel || 'Original en Commons', item.url) + '</figcaption></figure>';
+  const [first, ...others] = gallery.photos;
+  return nav + '<section class="visit-artifact-gallery"><h3>' + esc(gallery.title) + '</h3>' + photo(first) +
+    (others.length ? '<details><summary>' + esc(gallery.moreLabel || 'Ver más fotografías') + '</summary>' + others.map(photo).join('') + '</details>' : '') +
+    '<p class="visit-photo-credit">' + esc(gallery.creditPrefix || 'Fotografías de') + ' ' + external(gallery.author, gallery.authorUrl) + ' · ' +
+    external(gallery.license, gallery.licenseUrl) + '. ' + esc(gallery.adaptation || 'Copias reducidas en WebP.') + '</p></section>';
+}
+
 export function createCastleVisit(options) {
   return createMonumentVisit({...options, monumentId:'castle', monumentLabel:'CASTILLO DE SAGUNTO'});
 }
@@ -65,7 +84,8 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
     const progress=stop.stationNumber?'Estación '+stop.stationNumber+' de '+region.stopIds.length:'Parada '+(index+1)+' de '+stops.length;
     return '<article class="castle-current"><div class="castle-progress"><span>' + progress + '</span><span>' + visited.size + (visited.size === 1 ? ' explorada' : ' exploradas') + '</span></div><div class="castle-visit-actions"><button class="secondary-button" data-castle-prev' + (index === 0 || stop.stationNumber === 1 ? ' disabled' : '') + '>Anterior</button><button class="text-button" data-castle-overview>' + esc(overviewLabel) + '</button><button class="primary-button small" data-castle-next>' + (index === stops.length - 1 ? 'Terminar' : 'Siguiente') + '</button></div>' +
       '<p class="castle-stop-kicker">' + esc([region?.name, visitPeriodLabel(stop.period)].filter(Boolean).join(' · ')) + '</p><h2 class="castle-stop-title" tabindex="-1">' + esc(stop.title) + '</h2><p class="castle-stop-intro">' + esc(stop.intro) + '</p>' +
-      '<div class="castle-visit-actions"><button class="secondary-button" data-castle-near aria-pressed="' + near + '"' + (!ready ? ' disabled title="La vista tridimensional requiere WebGL"' : '') + '>' + (near ? 'Ver el conjunto' : 'Acercar al detalle') + '</button><button class="text-button" data-castle-map>Situar en el plano</button></div>' +
+      '<div class="castle-visit-actions"><button class="secondary-button" data-castle-near aria-pressed="' + near + '"' + (!ready ? ' disabled title="La vista tridimensional requiere WebGL"' : '') + '>' + (near ? esc(stop.farLabel||'Ver el conjunto') : esc(stop.nearLabel||'Acercar al detalle')) + '</button><button class="text-button" data-castle-map>Situar en el plano</button></div>' +
+      renderStopCompanion(stop, scope) +
       '<div class="castle-facts">' + facts.map(f => '<section class="castle-fact">' + (f.title ? '<h3>' + esc(f.title) + '</h3>' : '') + '<p>' + esc(f.text) + '</p><div class="castle-fact-meta"><span class="castle-evidence-badge">' + esc(certainty(f.confidence)) + '</span>' + sourceButtons(f.sourceIds) + '</div></section>').join('') + '</div>' +
       (stop.diagram ? '<figure class="visit-diagram"><img alt="'+esc(stop.diagram.alt)+'" src="'+esc(stop.diagram.src)+'"></figure>' : '') +
       (stop.lookFor ? '<aside class="castle-look"><h3>Fíjate en</h3><p>' + esc(stop.lookFor) + '</p></aside>' : '') +
@@ -99,6 +119,12 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
   }
   function choose(id) { if (validIds.has(id)) { tab = 'visit'; complete = false; onSelect(id); } }
   element.addEventListener('click', event => {
+    const internal = event.target.closest('a[data-castle-stop]');
+    if (internal && element.contains(internal) && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      choose(internal.dataset.castleStop);
+      return;
+    }
     const button = event.target.closest('button'); if (!button || button.disabled || !element.contains(button)) return;
     if (button.dataset.castleTab) { tab = button.dataset.castleTab; render(); revealContent(); element.querySelector('#' + tabId(tab))?.focus(); }
     else if (button.dataset.castleStop) choose(button.dataset.castleStop);

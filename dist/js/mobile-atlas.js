@@ -1,3 +1,4 @@
+import {renderStopCompanion} from './castle-panel.js';
 import {atlasArea} from './atlas-order.js';
 import {project} from './territory-coordinates.js';
 import {progressiveRoute,atlasLink,compatibilityUrl} from './atlas-render-policy.js';
@@ -87,6 +88,11 @@ export async function openMobileAtlas(){
   stopSelect.value=s?.id||'';
   copy.replaceChildren(node('h2',s?.title||'La visita'),node('p',s?.intro||p.description));
   if(typeof s?.narrative==='string'&&s.narrative!==s.intro)copy.append(node('p',s.narrative));
+  if(s?.relatedStops || s?.gallery) {
+   copy.insertAdjacentHTML('beforeend',renderStopCompanion(s,p.id));
+   for(const fact of s.facts||[]){const section=node('section');if(fact.title)section.append(node('h3',fact.title));section.append(node('p',fact.text));copy.append(section);}
+   if(s.modelNote)copy.append(node('p',s.modelNote));
+  }
   const historical=p.id==='circo'&&(s?.recommendedMode==='historical'||s?.id==='circo-historica'||s?.mode==='historical');
   const key=p.id+(historical?'-historica':'');const asset=folders+key+'.mesh';
   notice.textContent=mapMode?'Ortofotografía actual · PNOA':historical?'Maqueta simplificada · reconstrucción histórica':'Maqueta simplificada · arrastra para girar · flechas o WASD para moverte';

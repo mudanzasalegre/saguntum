@@ -550,6 +550,17 @@ details.castle-sources .castle-source { margin: 0 0 10px; }
 .glorieta-controls{display:none}.glorieta-mode .glorieta-controls{display:flex;gap:.4rem;margin:.6rem 0;flex-wrap:wrap}.glorieta-controls button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:3px;padding:.5rem .7rem}.glorieta-controls button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-underline-offset:.25em}
 
 .visit-diagram{margin:1rem 0}.visit-diagram img{width:100%;height:auto;display:block}
+.visit-stop-links{display:flex;gap:.55rem 1rem;flex-wrap:wrap;margin:1rem 0}
+.visit-stop-links a,.visit-artifact-gallery a{color:var(--atlas-accent);text-underline-offset:.18em}
+.visit-stop-links a{padding:.6rem 0;font-weight:600}
+.visit-artifact-gallery{margin:1.2rem 0}
+.visit-artifact-gallery h3{margin:0;font:inherit;font-weight:600}
+.visit-artifact-photo{margin:.65rem 0}
+.visit-artifact-photo img{border-radius:4px}
+.visit-artifact-photo figcaption,.visit-artifact-gallery .visit-photo-credit{font-size:.88rem;line-height:1.55;color:var(--atlas-muted)}
+.visit-artifact-photo figcaption{margin:.45rem 0}
+.visit-artifact-gallery summary{padding:.65rem 0;cursor:pointer}
+
 
 /* Keep the square visible in the opening view and let the numbered stops stay selectable. */
 .plaza-pins .glorieta-hotspot {

@@ -14,3 +14,10 @@ input,select{width:100%;font-size:16px}label{display:block;margin:1.15em 0 .3em;
 .places{margin-bottom:24px}.places a{display:flex;gap:14px;align-items:center;min-height:49px;color:#eef1e7;text-decoration:none;border-bottom:1px solid var(--line);padding:11px 0}.places a span,.places i{font-size:.82rem;color:var(--gold)}.places i{margin-left:auto;font-size:22px}.places strong{font-weight:500}
 .model-tools button{font-size:.8rem;flex:auto;padding:6px}.more a{padding:10px 0;margin-right:14px}details a{display:block;padding:6px 0;overflow-wrap:anywhere}
 details summary{cursor:pointer;padding:10px 0}footer{border-top:1px solid var(--line);padding:12px 0;color:#d1dcd4}textarea{background:#f5f6ed;color:#1b3031}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.visit-stop-links{display:flex;gap:.6rem 1rem;flex-wrap:wrap;margin:.8rem 0}
+.visit-stop-links a{padding:.65rem 0}
+.visit-artifact-photo{margin:.7rem 0}
+.visit-artifact-photo img{display:block;max-width:100%;height:auto;border-radius:4px}
+.visit-artifact-gallery figcaption,.visit-artifact-gallery .visit-photo-credit{font-size:.88rem}
+.visit-artifact-gallery figcaption a{display:inline;padding:0}
