@@ -85,12 +85,33 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
 export async function createTerrain({data,heightAt,surfaceHeight,renderer,patches=[],shape=terrainShape,photoUrl='./assets/data/orthophoto.jpg',meshOptions={}}){
  const group=new THREE.Group();group.name='relieve-IGN';const {bounds}=data,s=shape;
  const sample=(x,z)=>surfaceHeight?surfaceHeight(x,z,heightAt(x,z)):heightAt(x,z);
+ // Keep the source grid and the original ground sampling around the active visit.
+ // The wider city can be represented by fewer vertices at the phone's viewing distance.
+ if(renderer.atlasPhone){
+  const focus=renderer.atlasFocus,spacing=meshOptions.coreStep||2.5;
+  meshOptions={...meshOptions,coreStep:focus?spacing:Math.max(9,spacing),outerStep:Math.max(24,meshOptions.outerStep||0)};
+  if(focus)meshOptions.core={minX:focus.x-190,maxX:focus.x+190,minZ:focus.z-190,maxZ:focus.z+190};
+ }
  // A geographic crop as a sculpted landscape. Elliptical border is presentation only.
  const {geometry:geo,border,meshHeightAt}=buildTerrainGeometry(data,sample,patches,{...meshOptions,shape}),segments=border.length;
  let photo,natural,textureWarning=null;
  try{
-  photo=await new THREE.TextureLoader().loadAsync(photoUrl);
   const limit=Math.min(renderer.capabilities.maxTextureSize,renderer.atlasProfile?.textureSize??4096);
+  // Resize while decoding where supported so the GPU never receives the full regional JPEG.
+  if(renderer.atlasPhone&&typeof createImageBitmap==='function'){
+   try{
+    const response=await fetch(photoUrl);
+    if(!response.ok)throw Error('Ortofoto no disponible');
+    const bitmap=await createImageBitmap(await response.blob(),{resizeWidth:limit,resizeQuality:'high'});
+    try{
+     const [w,h]=textureDimensions(bitmap.width,bitmap.height,limit);
+     const scaled=document.createElement('canvas');scaled.width=w;scaled.height=h;
+     const context=scaled.getContext('2d');if(!context)throw Error('Canvas de ortofoto no disponible');
+     context.drawImage(bitmap,0,0,w,h);photo=new THREE.CanvasTexture(scaled);
+    }finally{bitmap.close();}
+   }catch{/* Safari versions with partial bitmap support use the standard loader. */}
+  }
+  if(!photo)photo=await new THREE.TextureLoader().loadAsync(photoUrl);
   const [width,height]=textureDimensions(photo.image.width,photo.image.height,limit);
   if(width!==photo.image.width||height!==photo.image.height){
    const scaled=document.createElement('canvas');scaled.width=width;scaled.height=height;

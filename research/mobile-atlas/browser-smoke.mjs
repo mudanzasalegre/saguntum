@@ -31,31 +31,16 @@ try{
  const phone=devices['iPhone 13'],android=devices['Pixel 7'],ipad=devices['iPad Pro 11 landscape'];
  assert(ipad,'Playwright iPad profile missing');
  const mini={...phone,viewport:{width:375,height:812},screen:{width:375,height:812}};
- await check('iPhone 13 mini · catalogue and mobile geometry without WebGL',mini,true,'#atlas','',async page=>{
-  await page.locator('a[data-place="castle"]').waitFor();
-  assert.equal(await page.locator('a[data-place]').count(),33);
-  await page.locator('a[data-place="castle"]').click();
-  await page.locator('#mobile-stops').selectOption('almenara');
-  await page.waitForFunction(()=>window.atlasStatus?.graphics?.triangleCount>512&&window.atlasStatus?.stop==='almenara');
-  assert.equal(new URL(page.url()).hash,'#castle/almenara');
-  assert.equal(await page.locator('canvas:visible').count(),1);
-  await page.getByRole('button',{name:'Girar a la derecha'}).click();
-  await page.getByRole('button',{name:'Ver el plano'}).click();
-  await page.waitForFunction(()=>window.atlasStatus?.mode==='2d');
+ await check('iPhone 13 mini · interrupted startup returns to the editorial plan',mini,true,'#castle/almenara','',async page=>{
+  await page.waitForFunction(()=>window.atlasStatus?.mode==='2d'&&window.atlasStatus.stop==='almenara',null,{timeout:120000});
+  assert.equal(new URL(page.url()).searchParams.get('vista'),'plano');
+  assert.equal(await page.locator('#editorial').count(),1);
   await assertDiagnosticStop(page,'castle','almenara');
-  const loaded=await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname));
-  assert(!loaded.some(p=>/vendor\/three|\/territory\.js|\/app\.js|cartography\.json|elevation\.json/.test(p)));
-  assert(!loaded.some(p=>p.endsWith('.mesh')&&!p.endsWith('castle.mesh')));
-  await page.getByText('Abrir el Atlas 3D detallado',{exact:true}).click();
-  await page.waitForFunction(()=>window.atlasStatus?.presentation==='atlas-movil'&&window.atlasStatus.stop==='almenara');
-  assert.equal(new URL(page.url()).hash,'#castle/almenara');
+  assert(!await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>/mobile-atlas\.js|\/territory\.js/.test(r.name))));
  });
- await check('Android · mobile plan preserves historic Circus and optional 3D',android,true,'#circo/circo-historica','?vista=plano',async page=>{
-  await page.waitForFunction(()=>window.atlasStatus?.mode==='2d'&&window.atlasStatus.stop==='circo-historica');
+ await check('Android · explicit editorial plan preserves historic Circus',android,true,'#circo/circo-historica','?vista=plano',async page=>{
+  await page.waitForFunction(()=>window.atlasStatus?.mode==='2d'&&window.atlasStatus.stop==='circo-historica',null,{timeout:120000});
   await assertDiagnosticStop(page,'circo','circo-historica');
-  await page.getByRole('button',{name:'Ver la maqueta móvil'}).click();
-  await page.waitForFunction(()=>window.atlasStatus?.graphics?.triangleCount>512);
-  assert(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>r.name.endsWith('/circo-historica.mesh'))));
  });
  await check('iPad landscape viewport · fallback preserves historical circus',ipad,true,'#circo/circo-historica','?atlas3d=seguro',async page=>{
   await page.waitForFunction(()=>window.territoryStatus?.ready&&window.territoryStatus?.presentation==='atlas-compatible'&&window.territoryStatus?.mode==='mapa 2D'&&window.territoryStatus?.stop==='circo-historica',{},{timeout:180000});
@@ -65,6 +50,29 @@ try{
  });
  // Software rendering is a smoke test, not a device performance benchmark.
  if(process.env.SAGUNTUM_GPU_SMOKE==='1'){
+  await check('iPhone 13 mini · city overview and original architecture in the same Atlas',mini,false,'#atlas','?vista=movil',async page=>{
+   async function rendered(place){
+    await page.waitForFunction(id=>window.atlasStatus?.selected===id&&window.atlasStatus.memoryPolicy.detail===id&&window.atlasStatus.graphics?.triangleCount>10000,place,{timeout:180000});
+   }
+   await rendered('overview');
+   assert.equal(await page.locator('#intro-title').innerText().then(v=>v.replace(/\s+/g,' ').trim().replace('Saguntoy','Sagunto y')),'Sagunto y su puerto.');
+   assert.equal(await page.locator('#start-tour').isVisible(),true);
+   assert.equal(await page.locator('#map-card').isVisible(),true);
+   assert.equal(await page.locator('#world canvas').count(),1);
+   await page.locator('#light-day').click();
+   const nativeResources=()=>performance.getEntriesByType('resource').map(r=>r.name);
+   const home=await page.evaluate(nativeResources);
+   assert(!home.some(n=>n.endsWith('/domus-context.json')||n.endsWith('/barrio-plan.json')||n.endsWith('/mobile-atlas.js')||n.endsWith('/territory.js')));
+   await page.evaluate(()=>location.hash='castle/almenara');await rendered('castle');
+   assert.equal(await page.evaluate(()=>!!window.atlasStatus.castle.geometry),true);
+   await assertDiagnosticStop(page,'castle','almenara');
+   await page.evaluate(()=>location.hash='circo/circo-historica');await rendered('circo');
+   assert.equal(await page.evaluate(()=>window.atlasStatus.circo.mode),'historical');
+   assert.equal(await page.evaluate(()=>!!window.atlasStatus.castle.geometry),false);
+   assert((await page.evaluate(nativeResources)).some(n=>n.endsWith('/circo-context.json')));
+   await page.evaluate(()=>location.hash='atlas');await rendered('overview');
+   assert.equal(await page.evaluate(()=>window.atlasStatus.places),33);
+  });
   for(const [name,profile,query] of [['iPhone',phone,'?atlas3d=completo'],['iPad landscape',ipad,'?atlas3d=seguro']]){
    await check(name+' viewport · detailed Atlas renders the selected stop',profile,false,'#castle/almenara',query,async page=>{
     await page.waitForFunction(()=>window.atlasStatus?.ready&&window.atlasStatus?.mode==='3d'&&window.atlasStatus?.selected==='castle'&&window.atlasStatus?.castle?.selected==='almenara'&&window.atlasStatus?.graphics?.triangleCount>0,{},{timeout:240000});

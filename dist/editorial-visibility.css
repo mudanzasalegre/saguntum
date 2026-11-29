@@ -56,3 +56,29 @@ body:is(.catalog-mode,.tour-mode) .editorial-show { display:none; }
 @media (min-width:701px) and (max-width:1000px) and (orientation:portrait) {
   body.glorieta-mode .editorial { --editorial-header-inset:-16px; }
 }
+
+/* The editorial home leaves a continuous, touchable city view below its introduction. */
+@media (max-width:599px) and (orientation:portrait) {
+ body:not(.detail-mode):not(.tour-mode) .editorial { left:16px; right:16px; width:auto; max-width:none; padding:0; overflow:visible; }
+ body:not(.detail-mode):not(.tour-mode) #intro-title { font-size:clamp(32px,8.6vw,48px); line-height:1.06; margin:8px 0; }
+ body:not(.detail-mode):not(.tour-mode) #intro-title br { display:none; }
+ body:not(.detail-mode):not(.tour-mode) #intro-title em::before { content:" "; }
+ body:not(.detail-mode):not(.tour-mode) .region-switch { width:calc(100% - 42px); max-width:340px; }
+ body:not(.detail-mode):not(.tour-mode) .region-switch button { min-width:0; padding-inline:6px; }
+ body:not(.detail-mode):not(.tour-mode) .intro-copy { max-width:28em; font-size:13px; line-height:1.45; margin:0 0 10px; }
+ body:not(.detail-mode):not(.tour-mode) .eyebrow { margin:8px 0 0; }
+ body:not(.detail-mode):not(.tour-mode) #intro-content { max-width:calc(100% - 37px); }
+ body:not(.detail-mode):not(.tour-mode) #start-tour { min-height:38px; padding:8px 13px; }
+ body:not(.detail-mode):not(.tour-mode) .journey-meta { margin-top:6px; font-size:10px; }
+ body:not(.detail-mode):not(.tour-mode) .monument-list { display:none; }
+ body:not(.detail-mode):not(.tour-mode) .scene-caption { left:16px; bottom:calc(94px + env(safe-area-inset-bottom)); max-width:47vw; }
+ body:not(.detail-mode):not(.tour-mode) .map-card { display:block; right:12px; bottom:calc(85px + env(safe-area-inset-bottom)); width:106px; padding:5px; }
+ body:not(.detail-mode):not(.tour-mode) .map-card .map-footer { display:none; }
+ body:not(.detail-mode):not(.tour-mode) .map-heading { padding:3px; font-size:8px; }
+ body:not(.detail-mode):not(.tour-mode) #minimap { height:42px; }
+ body:not(.detail-mode):not(.tour-mode) .view-toolbar { bottom:calc(28px + env(safe-area-inset-bottom)); }
+ body:not(.detail-mode):not(.tour-mode) .bottomline { height:22px; align-items:center; padding:0 12px; }
+ body:not(.detail-mode):not(.tour-mode) .bottomline .interaction-help { white-space:nowrap; font-size:8px; }
+ body:not(.detail-mode):not(.tour-mode) .bottomline button { font-size:8px; }
+ body:not(.detail-mode):not(.tour-mode) .scene-shade { background:linear-gradient(180deg,rgba(17,42,46,.95) 8%,rgba(17,42,46,.78) 24%,transparent 48%,transparent 80%,rgba(17,42,46,.6)); }
+}

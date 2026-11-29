@@ -39,17 +39,18 @@ export function createPortHeritage(options){
  for(const factory of [createPortIndustrial,createPortGarden,createPortWorkers]){
   const result=factory(options);group.add(result.group);Object.assign(sites,result.sites);
  }
- const contexts={
-  sanatorio:createSanatorioContext({contextData:options.sanatorioContext||{},visitData:options.sanatorioVisit||{},project:options.project,heightAt:options.heightAt}),
-  'barrio-obrero':createBarrioContext({contextData:options.barrioContext||{},visitData:options.barrioVisit||{},project:options.project,heightAt:options.heightAt}),
-  economato:createEconomatoContext({contextData:options.economatoContext||{},visitData:options.economatoVisit||{},project:options.project,heightAt:options.heightAt}),
-  begona:createBegonaContext({contextData:options.begonaContext||{},visitData:options.begonaVisit||{},project:options.project,heightAt:options.heightAt}),
-  casino:createCasinoContext({contextData:options.casinoContext||{},visitData:options.casinoVisit||{},project:options.project,heightAt:options.heightAt}),
-  horno:createHornoContext({contextData:options.hornoContext||{},visitData:options.hornoVisit||{},project:options.project,heightAt:options.heightAt}),
-  talleres:createTalleresContext({contextData:options.talleresContext||{},visitData:options.talleresVisit||{},project:options.project,heightAt:options.heightAt}),
-  gerencia:createGerenciaContext({contextData:options.gerenciaContext||{},visitData:options.gerenciaVisit||{},project:options.project,heightAt:options.heightAt}),
-  'museo-industrial':createMuseoIndustrialContext({contextData:options.museoIndustrialContext||{},visitData:options.museoIndustrialVisit||{},project:options.project,heightAt:options.heightAt})
+ const contextFactories={
+  sanatorio:()=>createSanatorioContext({contextData:options.sanatorioContext||{},visitData:options.sanatorioVisit||{},project:options.project,heightAt:options.heightAt}),
+  'barrio-obrero':()=>createBarrioContext({contextData:options.barrioContext||{},visitData:options.barrioVisit||{},project:options.project,heightAt:options.heightAt}),
+  economato:()=>createEconomatoContext({contextData:options.economatoContext||{},visitData:options.economatoVisit||{},project:options.project,heightAt:options.heightAt}),
+  begona:()=>createBegonaContext({contextData:options.begonaContext||{},visitData:options.begonaVisit||{},project:options.project,heightAt:options.heightAt}),
+  casino:()=>createCasinoContext({contextData:options.casinoContext||{},visitData:options.casinoVisit||{},project:options.project,heightAt:options.heightAt}),
+  horno:()=>createHornoContext({contextData:options.hornoContext||{},visitData:options.hornoVisit||{},project:options.project,heightAt:options.heightAt}),
+  talleres:()=>createTalleresContext({contextData:options.talleresContext||{},visitData:options.talleresVisit||{},project:options.project,heightAt:options.heightAt}),
+  gerencia:()=>createGerenciaContext({contextData:options.gerenciaContext||{},visitData:options.gerenciaVisit||{},project:options.project,heightAt:options.heightAt}),
+  'museo-industrial':()=>createMuseoIndustrialContext({contextData:options.museoIndustrialContext||{},visitData:options.museoIndustrialVisit||{},project:options.project,heightAt:options.heightAt})
  };
+ const contexts=Object.fromEntries(Object.entries(contextFactories).filter(([id])=>sites[id]).map(([id,make])=>[id,make()]));
  const visitData={horno:options.hornoVisit,talleres:options.talleresVisit,'museo-industrial':options.museoIndustrialVisit,gerencia:options.gerenciaVisit,casino:options.casinoVisit,begona:options.begonaVisit,economato:options.economatoVisit,'barrio-obrero':options.barrioVisit,sanatorio:options.sanatorioVisit};
  function registerContext(id){
   const context=contexts[id],visit=sites[id]?.visit,data=visitData[id];if(!visit)return;

@@ -9,7 +9,7 @@ import { createMuseo } from './museo.js';
 import { createMuseoContext } from './museo-context.js';
 
 // Detailed civil monuments keep independent geometry, materials and context ownership.
-export function createCivicHeritage({heightAt,project,landmarks,data={},plazaVisit,plazaContext,juderiaVisit,juderiaContext,berenguerVisit,berenguerContext,museoVisit,museoContext}) {
+export function createCivicHeritage({include=()=>true,heightAt,project,landmarks,data={},plazaVisit,plazaContext,juderiaVisit,juderiaContext,berenguerVisit,berenguerContext,museoVisit,museoContext}) {
   const records=Array.isArray(landmarks)?Object.fromEntries(landmarks.map(s=>[s.id,s])):landmarks;
   const group=new THREE.Group();group.name='Patrimonio civil del casco histórico';
   const points={},sites={},exclusions=[],patches=[],views={},roofs=[],stats={},excludedBuildingIds=new Set(),excludedRoadIds=new Set();
@@ -19,6 +19,7 @@ export function createCivicHeritage({heightAt,project,landmarks,data={},plazaVis
   juderiaContext=withoutBerenguerClaims(juderiaContext||data.juderiaContext||{},selectedBerenguerContext);
   const factories={'plaza-mayor':null,juderia:null,berenguer:createBerenguer,museo:createMuseo};
   for(const[id,create]of Object.entries(factories)){
+    if(!include(id))continue;
     const site=records?.[id];if(!site)continue;
     const model=id==='plaza-mayor'?createPlazaMayor({heightAt,project,record:site,visitData:plazaVisit||data.plazaVisit,contextData:plazaContext||data.plazaContext||{}}):id==='juderia'?createJuderia({heightAt,project,record:site,visitData:juderiaVisit||data.juderiaVisit,contextData:juderiaContext||data.juderiaContext||{}}):id==='berenguer'?createBerenguer({heightAt,project,record:site,visitData:berenguerVisit||data.berenguerVisit,contextData:selectedBerenguerContext}):create({heightAt,project,record:site,visitData:museoVisit||data.museoVisit,contextData:museoContext||data.museoContext||{}});
     if(id==='plaza-mayor'){

@@ -1,6 +1,14 @@
 # SAGUNTUM · Atlas móvil
 
-## Versión 57
+## Versión 58 · La vista editorial en el teléfono
+
+La dirección habitual y el enlace de v57 con `?vista=movil` abren la misma portada «Sagunto y su puerto» que en el iPad. El teléfono usa el Atlas de Three.js, sus cámaras, iluminación y controles. En vertical se deja espacio para el paisaje y el minimapa. La guía alternativa de v57 se puede elegir desde Capas mediante `?vista=ligera`.
+
+En teléfonos táctiles de menos de 600 píxeles CSS de lado corto, la vista de Sagunto construye el Castillo y el Teatro originales, la ciudad, el relieve y la ortofoto. En la distancia usa versiones de menor detalle de los otros monumentos. Seleccionar un lugar construye su arquitectura y contexto originales, con las paradas, interiores y lecturas que defina su guía. Algunos conjuntos, como Santa María y la Plaza Mayor, se cargan juntos. La aplicación conserva la precisión del terreno cerca de la visita, limita el dibujo a 30 fotogramas por segundo y libera geometría y texturas al cambiar de conjunto. Cada ámbito puede tener un coste distinto.
+
+Si WebGL falla o se detecta un inicio interrumpido, el teléfono abre el plano editorial de la misma visita. El simulador tiene su propio enlace. Las pruebas incluyen la ruta normal y la compartida en v57, la portada y su minimapa, la visita original de Almenara, el estado histórico del Circo y la recuperación tras una interrupción. La prueba física en Safari del iPhone 13 mini está pendiente.
+
+## Historial de la versión 57
 
 La portada y los enlaces de lugar o parada abren el Atlas móvil en pantallas táctiles cuyo lado corto mide menos de 600 píxeles CSS. El iPad y el escritorio conservan la presentación editorial. El enlace `?vista=movil#atlas` permite abrir la versión ligera en cualquier tamaño, también desde Capas.
 

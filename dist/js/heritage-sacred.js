@@ -10,11 +10,12 @@ import {createSantaMaria} from './santa-maria.js';
 import {createSantaMariaContext} from './santa-maria-context.js';
 
 // Detailed monuments and their independently owned contextual geometry.
-export function createSacredHeritage({heightAt,project,landmarks,data={},santaMariaVisit,santaMariaContext,plazaContext,calvarioVisit,calvarioContext,berenguerContext,sangreVisit,sangreContext,salvadorVisit,salvadorContext}) {
+export function createSacredHeritage({include=()=>true,heightAt,project,landmarks,data={},santaMariaVisit,santaMariaContext,plazaContext,calvarioVisit,calvarioContext,berenguerContext,sangreVisit,sangreContext,salvadorVisit,salvadorContext}) {
   const records=Array.isArray(landmarks)?Object.fromEntries(landmarks.map(s=>[s.id,s])):landmarks;
   const group=new THREE.Group();group.name='Patrimonio religioso del casco histórico';
   const points={},sites={},exclusions=[],patches=[],views={},excludedRoadIds=new Set(),excludedBuildingIds=new Set(),stats={sites:4,drawCalls:0,vertices:0,stations:14};
   for(const id of ['santa-maria','calvario','sangre','salvador']){
+    if(!include(id))continue;
     if(!records[id])throw new Error(`Missing cartography for ${id}`);
     const site=id==='santa-maria'?createSantaMaria({record:records[id],project,heightAt,visitData:santaMariaVisit||data.santaMariaVisit}):id==='calvario'?createCalvario({record:records[id],project,heightAt,visitData:calvarioVisit||data.calvarioVisit,contextData:calvarioContext||data.calvarioContext||{}}):id==='sangre'?createSangre({record:records[id],project,heightAt,visitData:sangreVisit||data.sangreVisit,contextData:sangreContext||data.sangreContext||{}}):createSalvador({record:records[id],project,heightAt,visitData:salvadorVisit||data.salvadorVisit,contextData:salvadorContext||data.salvadorContext||{}});
     if(id==='santa-maria'){

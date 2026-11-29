@@ -15,7 +15,7 @@ try{
  });
  const page=await context.newPage(),errors=[],requests=[];
  page.on('pageerror',err=>errors.push(err.message));page.on('request',r=>requests.push(new URL(r.url()).pathname));
- await page.goto(base+'#atlas');
+ await page.goto(base+'?vista=ligera#atlas');
  await page.locator('[data-place]').first().waitFor();
  const ids=await page.locator('[data-place]').evaluateAll(nodes=>nodes.map(n=>n.dataset.place));assert.equal(ids.length,33);
  assert(!requests.some(path=>path.endsWith('.mesh')));
@@ -30,15 +30,12 @@ try{
  }
  assert.equal(stops,543);assert.equal(await page.evaluate(()=>window.gpuRequests),0);
  assert(!requests.some(p=>p.includes('/vendor/three')||p.endsWith('/app.js')||p.endsWith('/territory.js')));
- // Model a process restart on a previously requested heavy URL.
- await page.evaluate(()=>sessionStorage.setItem('saguntum-phone-explicit-render-v57',JSON.stringify({mode:'completo',time:Date.now()})));
- await page.goto(base+'?atlas3d=completo#castle/almenara');
+ await page.goto(base+'?vista=ligera#castle/almenara');
  await page.waitForFunction(()=>window.atlasStatus?.mode==='3d'&&window.atlasStatus.stop==='almenara');
- assert.equal(new URL(page.url()).searchParams.get('vista'),'movil');
  const pixels=()=>page.locator('canvas').evaluate(c=>c.toDataURL());
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  const before=await pixels();await page.getByRole('button',{name:'Girar a la derecha'}).click();
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  assert.notEqual(await pixels(),before);assert.deepEqual(errors,[]);
- console.log(JSON.stringify({places:ids.length,stops,maxTriangles,gpuRequests:0,errors,rotationChangesPixels:true,interruptedReturn:'castle/almenara'}));
+ console.log(JSON.stringify({places:ids.length,stops,maxTriangles,gpuRequests:0,errors,rotationChangesPixels:true}));
 }finally{await browser.close();}

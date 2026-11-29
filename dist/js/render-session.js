@@ -1,4 +1,4 @@
-import {phoneScreen,mobileAtlasUrl} from './mobile-entry-policy.js';
+import {phoneScreen} from './mobile-entry-policy.js';
 // Separate startup markers for the detailed Atlas, compatible Atlas and Simulator.
 import {atlasEngine,atlasLink,atlasRecoveryLink} from './atlas-render-policy.js';
 import {noteAtlasFailure} from './atlas-diagnostic.js';
@@ -18,7 +18,7 @@ export function startRenderSession(){
   if(previous?.route===route()&&now>=previous.time&&now-previous.time<240000){
    if(engine()!=='simulator')noteAtlasFailure('arranque interrumpido',previous.backend||'Antes del primer fotograma');
    if(engine()==='atlas'){
-    const next=atlasSafeMode()||previous.safe?atlasLink(location.href,'progressive'):atlasRecoveryLink(location.href);
+    const next=isPhoneAtlas()?planUrl(true):atlasSafeMode()||previous.safe?atlasLink(location.href,'progressive'):atlasRecoveryLink(location.href);
     forget();history.replaceState(history.state,'',next);return startRenderSession();
    }else if(previous.backend==='webgpu')sessionStorage.setItem('saguntum-renderer-failure-v4','El arranque anterior de WebGPU se interrumpió.');
    else{forget();history.replaceState(history.state,'',planUrl(true));return;}
@@ -29,12 +29,19 @@ export function startRenderSession(){
 }
 export function startingBackend(backend){saveMarker(backend);}
 export function markRendered(){if(!armed)return;const now=performance.now();if(firstFrame===null)firstFrame=now;if(now-firstFrame>10000)forget();}
-function phoneAtlasFallback(){
- if(typeof screen==='undefined'||engine()==='simulator'||!phoneScreen())return false;
- navigating=true;forget();location.replace(mobileAtlasUrl(location.href));return true;
+function isPhoneAtlas(){return typeof screen!=='undefined'&&phoneScreen()&&engine()==='atlas';}
+export function armAtlasVisit(){
+ if(!isPhoneAtlas()||wantsPlan())return;
+ armed=true;firstFrame=null;saveMarker('webgl2');
 }
-export function goToPlan(){if(phoneAtlasFallback())return;if(wantsPlan()||navigating)return;navigating=true;forget();location.replace(planUrl(true));}
-export function recoverAtlas3D(reason){if(navigating||wantsPlan()||engine()!=='atlas')return;navigating=true;noteAtlasFailure(atlasSafeMode()?'atlas seguro':'atlas detallado',reason);console.warn('Atlas 3D: '+String(reason).slice(0,240));if(phoneAtlasFallback())return;forget();location.replace(atlasRecoveryLink(location.href));}
+export function goToPlan(){if(wantsPlan()||navigating)return;navigating=true;forget();location.replace(planUrl(true));}
+export function recoverAtlas3D(reason){
+ if(navigating||wantsPlan()||engine()!=='atlas')return;
+ noteAtlasFailure(atlasSafeMode()?'atlas seguro':'atlas detallado',reason);
+ console.warn('Atlas 3D: '+String(reason).slice(0,240));
+ if(isPhoneAtlas()){goToPlan();return;}
+ navigating=true;forget();location.replace(atlasRecoveryLink(location.href));
+}
 export function chooseAtlasProfile(safe){forget();location.replace(atlasLink(location.href,safe?'safe':'auto'));}
 export function chooseProgressiveAtlas(){forget();location.replace(atlasLink(location.href,'progressive'));}
 export function retry3D(){forget();if(engine()==='atlas'){location.replace(atlasLink(location.href,wantsPlan()||atlasSafeMode()?'safe':'auto'));return;}if(wantsPlan())location.replace(planUrl(false));else location.reload();}

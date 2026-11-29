@@ -36,6 +36,7 @@ export function createArchaeology(options){
     ['forum-plaza',createForumPlaza,createForumPlazaContext,options.forumPlazaVisit,options.forumPlazaContext],
     ['necropolis',createNecropolis,createNecropolisContext,options.necropolisVisit,options.necropolisContext]
   ]){
+   if(options.include&&!options.include(id))continue;
    if(id==='forum-plaza'&&!options.records?.[id])continue;
    const site=factory({...options,record:options.records?.[id],visitData:visitData||{},contextData:contextData||{}});
    const context=contextFactory({...options,visitData:visitData||{},contextData:contextData||{}});
@@ -57,6 +58,7 @@ export function createArchaeology(options){
     visit.stats.context=context.stats;visit.stats.stops=Object.keys(visit.focuses).length;
    }
    site.group.userData.context=context;if(id==='circo'&&site.historicalMask)site.historicalMask.includeSiteContext=true;
+   if(options.include&&!options.include(id))continue;
    if(id==='forum-plaza'){
     const planting=[];
     site.group.traverse(mesh=>{const d=mesh.userData;if(mesh.isMesh&&['jardin','jardin-vertical'].includes(d.component)&&['woodDark','leaf','leafLight','leafDark','leafRed'].includes(d.materialKind))planting.push(mesh);});
@@ -65,7 +67,7 @@ export function createArchaeology(options){
    else if(context.vegetation)site.group.userData.vegetation=context.vegetation;
    group.add(site.group);sites[id]=site;detailed.push(site,context);
   }
-  for(const factory of [createPublicArchaeology]){const result=factory({...options,excludeIds:['circo']});group.add(result.group);Object.assign(sites,result.sites);}
+  for(const factory of [createPublicArchaeology]){const result=factory({...options,excludeIds:options.include&&!options.include('diana')?['circo','diana']:['circo']});group.add(result.group);Object.assign(sites,result.sites);}
   const points=Object.fromEntries(Object.values(sites).map(site=>{const point=site.point.clone();point.y=Math.max(point.y,options.heightAt(point.x,point.z)+2);return[site.id,point];}));
   return{group,sites,points,views:Object.fromEntries(Object.values(sites).map(s=>[s.id,s.views])),stats:Object.fromEntries(Object.values(sites).map(s=>[s.id,s.stats])),patches:detailed.flatMap(s=>s.patches||[]),exclusions:detailed.flatMap(s=>s.exclusions||[]),vegetationExclusions:detailed.flatMap(s=>s.vegetationExclusions||[]),excludedBuildingIds:[...new Set(detailed.flatMap(s=>s.excludedBuildingIds||[]).map(String))],excludedRoadIds:[...new Set(detailed.flatMap(s=>s.excludedRoadIds||[]).map(String))]};
 }

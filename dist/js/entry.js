@@ -1,7 +1,7 @@
 import {startRenderSession,wantsPlan,retry3D,atlasSafeMode,chooseAtlasProfile,chooseProgressiveAtlas,recoverAtlas3D,goToPlan} from './render-session.js';
 import {atlasEngine,atlasLink} from './atlas-render-policy.js';
 import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
-import {useMobileAtlas,phoneScreen,mobileAtlasUrl} from './mobile-entry-policy.js';
+import {useMobileAtlas,mobileAtlasUrl} from './mobile-entry-policy.js';
 const mobileBoot=useMobileAtlas();
 const styles=mobileBoot?['./mobile-atlas.css']:Array.from(document.querySelectorAll('[data-full-style]'),el=>el.dataset.fullStyle);
 await Promise.all(styles.map(href=>new Promise(resolve=>{
@@ -16,12 +16,6 @@ if(mobileBoot){
 }
 function openEditorialAtlas(){
 startRenderSession();
-if(phoneScreen()&&atlasEngine(location.href)!=='simulator'){
- const backToMobile=document.createElement('a');
- backToMobile.className='mobile-guide-return';backToMobile.textContent='Volver al Atlas móvil';
- const sync=()=>{backToMobile.href=mobileAtlasUrl(location.href);};sync();
- window.addEventListener('hashchange',sync);document.body.append(backToMobile);
-}
 // Each reading of the atlas owns the single WebGL context of its document.
 // A full transition also releases GPU resources on memory-constrained Safari.
 const engine=atlasEngine(location.href),simulator=engine==='simulator',progressive=engine==='progressive';

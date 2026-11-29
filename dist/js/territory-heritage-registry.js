@@ -82,9 +82,9 @@ export function atlasRegisteredScenes(){
    }
    return {...options,excludeBuildingIds,exclusions};
   },
-  async build(region,options,attach,points){
+  async build(region,options,attach,points,include=()=>true){
    for(const record of records){
-    if((record.region||'sagunto')!==region)continue;
+    if((record.region||'sagunto')!==region||!include(record.id))continue;
     try{
      const entry=await instantiateAtlasVisit(record,options);
      active.set(record.id,{...entry,region});attach(entry.group);

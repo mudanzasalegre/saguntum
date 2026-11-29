@@ -1,7 +1,6 @@
 import {atlasArea} from './atlas-order.js';
 import {project} from './territory-coordinates.js';
 import {progressiveRoute,atlasLink,compatibilityUrl} from './atlas-render-policy.js';
-import {forgetPhoneAttempt} from './mobile-entry-policy.js';
 import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
 
 const folders='./assets/mobile/';
@@ -15,7 +14,7 @@ function status(mode,place=null,stop=null,triangles=0){
 }
 async function getJSON(url,signal){const r=await fetch(url,{signal});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
 export async function openMobileAtlas(){
- forgetPhoneAttempt();
+
  document.documentElement.className='mobile-atlas';
  const header=node('header'),brand=link('SAGUNTUM','#atlas');brand.append(node('small','ATLAS VIVO'));
  header.append(brand,link('Lugares','#atlas'));const main=node('main'),footer=node('footer');
@@ -72,7 +71,7 @@ export async function openMobileAtlas(){
   const label=node('label','Parada de la visita');label.htmlFor=stopSelect.id;
   stopSelect.onchange=()=>{location.hash=p.id+(stopSelect.value?'/'+stopSelect.value:'');};
   copy=node('section');sources=node('details');sources.append(node('summary','Fuentes de la visita'));
-  modelLink=link('Abrir el Atlas 3D detallado','#');modelLink.onclick=forgetPhoneAttempt;
+  modelLink=link('Abrir el Atlas 3D detallado','#');
   simLink=link('Abrir el Simulador','#');
   const more=node('nav');more.className='more';more.append(modelLink,simLink);
   main.replaceChildren(up,area,h,stage,controls,toggle,notice,label,stopSelect,copy,sources,more);
