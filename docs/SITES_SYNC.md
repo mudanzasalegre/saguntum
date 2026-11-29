@@ -1,5 +1,17 @@
 # Sincronización de Sites a GitHub
 
+## Validación de publicación · v56 · 29-11-2026
+
+**Estado: candidato de publicación validado parcialmente; despliegue de Sites pendiente.**
+
+- Proyecto original: `appgprj_6afeb5aaef8c8191b0062318fb3a24f1`; URL original: https://saguntum-atlas-3d.monmode.chatgpt.site/; configuración de hosting intacta, carpeta `dist/`.
+- Distribución del candidato: árbol Git `0f9f437085b93e50dd7ef1c1a0cc668a9effacee`, 1.659 archivos; sin cambios a geometría, inventarios o cartografía patrimonial respecto de v55.
+- TAR real generado por CI: **267.653.120 bytes**; límite de referencia 268.435.456 bytes (256 MiB). Margen: 782.336 bytes. No se retiró ningún recurso.
+- [CI 46259688023](https://github.com/mudanzasalegre/saguntum/actions/runs/46259688023): éxito. Sintaxis Node, las tres suites unitarias, empaquetado, Playwright Chromium: recuperación de iPhone sin GPU con parada Almenara conservada; Atlas 2D explícito en Android; recuperación iPad horizontal con circo histórico conservado; motor progresivo Android renderiza triángulos mediante SwiftShader. Son perfiles emulados y GPU software, no hardware físico ni Safari/WebKit nativo.
+- [CI 46259851380](https://github.com/mudanzasalegre/saguntum/actions/runs/46259851380): añade render del Atlas detallado con perfiles iPhone e iPad; consultar resultado final del trabajo. No equivale a garantía de funcionamiento en todo dispositivo real.
+- El conector de Sites no está disponible en la sesión que ejecutó esta validación. No se recuperó el árbol vivo, no se guardó ni desplegó una nueva versión en el Site, y no se verificó su respuesta pública. No se asigna ID de despliegue ni se afirma sincronización efectiva. Último despliegue confirmado: v55, registrado a continuación.
+- Para publicar, recuperar el Site original, comprobar si hay cambios posteriores a v55, sincronizar el árbol validado de `dist/`, generar `tar -cf saguntum-v56.tar -C dist .`, registrar nueva versión y desplegar al proyecto existente. Verificar enlaces y diagnóstico en URL pública, conservar la URL, anotar ID de versión, despliegue y hash reales. No crear un proyecto alternativo.
+
 ## Versión 55 · Corrección documentada de Almenara y su ladera
 
 El 27 de noviembre de 2026 se publicó la revisión de las cinco zonas señaladas por el usuario, en el Site original y conservando su acceso público. El despliegue `appgdep_6b0972a6ac4081918c902a04c2e5ead6` terminó con estado `succeeded`.
