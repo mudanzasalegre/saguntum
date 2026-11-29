@@ -1,5 +1,22 @@
 # Sincronización de Sites a GitHub
 
+## Versión 58 · Portada y visitas del Atlas editorial en teléfonos
+
+Publicada el 29 de noviembre de 2026 a las **15:18 CET** en el Site público existente. La entrada habitual y el enlace compartido con `?vista=movil` abren la ciudad con Three.js y los controles del Atlas editorial. El Castillo y el Teatro conservan su arquitectura original en la portada de Sagunto. Los demás monumentos cargan su detalle original al abrir la visita. [Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas)
+
+| Registro | Valor |
+| --- | --- |
+| Versión guardada | `appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_84f8cba264088191a2ebeb666e014d06` |
+| Despliegue | `appgdep_6b0c342b3d748191a186cca060096687`, estado `succeeded` |
+| Fuente de Sites | `d056a604efac27b1e070a0139b051821f3b6f956` |
+| Aplicación en GitHub | [761229a](https://github.com/mudanzasalegre/saguntum/commit/761229aa2690e49753d4543cad628a4c88a090d8) |
+| Árbol Git de `dist/` | `1315edce21005792a35c83ba82456a12d7de6789` en las dos fuentes |
+| Archivos del paquete cotejados con la fuente | 1.738 |
+
+En la dirección pública, WPE WebKit 26 con un perfil táctil de 375 × 812 abrió la ciudad, Almenara, el Circo histórico y la portada otra vez. El perfil de Pixel 7 pasó de Sagunto al Alto Horno y volvió tras girar la pantalla. Los dos recorridos terminaron sin excepciones de página. En previsualización pasaron las tres suites de política, integración y sesión, los siete escenarios de navegador y la prueba de la guía ligera opcional con sus 33 lugares y 543 entradas de parada.
+
+La primera captura automática de WebKit se tomó antes de que apareciera el paisaje. Se comprobó después la imagen de la ciudad ya compuesta y se muestrearon los colores del fotograma WebGL. Falta repetir el recorrido en el iPhone 13 mini físico. [Captura de WebKit en producción](../research/validation-v58/atlas-iphone-portrait.webp) · [Resultados](../research/validation-v58/production-qa.json) · [Detalle de la implementación](ATLAS_MOBILE_3D.md)
+
 ## Versión 57 · Atlas móvil por visita
 
 Publicada el 29 de noviembre de 2026 a las **14:26:55 CET**. En el iPhone 13 mini del usuario, Safari cerraba el Atlas de la versión 56 repetidamente. Su iPad abría la página. La versión 57 sirve un catálogo ligero en teléfonos y carga la guía, la ortofoto y la maqueta del lugar elegido. [Abrir el Atlas móvil](https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=movil#atlas)

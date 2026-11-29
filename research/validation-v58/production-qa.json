@@ -1,0 +1,401 @@
+{
+  "publication": {
+    "version": 58,
+    "deployment": "appgdep_6b0c342b3d748191a186cca060096687",
+    "timeUtc": "2026-11-29T14:18:38.234159Z",
+    "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas",
+    "sourceSites": "d056a604efac27b1e070a0139b051821f3b6f956",
+    "sourceGitHub": "761229aa2690e49753d4543cad628a4c88a090d8",
+    "distTree": "1315edce21005792a35c83ba82456a12d7de6789",
+    "verifiedArchiveFiles": 1738
+  },
+  "wpe": {
+    "engine": "26.0",
+    "platform": "WPE WebKit on Linux, touch profile 375x812, software GPU",
+    "results": [
+      {
+        "release": "58",
+        "place": "overview",
+        "stop": null,
+        "renderer": "Three.js r180",
+        "triangles": 1052789,
+        "textures": 27,
+        "geometries": 280,
+        "warning": null,
+        "regions": [
+          "sagunto"
+        ],
+        "opening": "Saguntoy su puerto."
+      },
+      {
+        "release": "58",
+        "place": "castle",
+        "stop": "almenara",
+        "renderer": "Three.js r180",
+        "triangles": 1028609,
+        "textures": 25,
+        "geometries": 216,
+        "warning": null,
+        "regions": [
+          "sagunto"
+        ],
+        "opening": "Cada calle,\notra\nhistoria."
+      },
+      {
+        "release": "58",
+        "place": "circo",
+        "stop": "circo-historica",
+        "renderer": "Three.js r180",
+        "triangles": 912767,
+        "textures": 15,
+        "geometries": 88,
+        "warning": null,
+        "regions": [
+          "sagunto"
+        ],
+        "opening": "Cada calle,\notra\nhistoria."
+      },
+      {
+        "release": "58",
+        "place": "overview",
+        "stop": null,
+        "renderer": "Three.js r180",
+        "triangles": 729763,
+        "textures": 5,
+        "geometries": 271,
+        "warning": null,
+        "regions": [
+          "sagunto"
+        ],
+        "opening": "Saguntoy su puerto."
+      }
+    ],
+    "errors": []
+  },
+  "android": {
+    "platform": "Chromium on Linux, Pixel 7 touch profile, software GPU",
+    "results": [
+      {
+        "release": "58",
+        "view": "atlas",
+        "mode": "3d",
+        "place": "overview",
+        "triangles": 1052789,
+        "textures": 27,
+        "viewport": [
+          412,
+          839
+        ],
+        "places": 33,
+        "builtRegions": [
+          "sagunto"
+        ]
+      },
+      {
+        "release": "58",
+        "view": "atlas",
+        "mode": "3d",
+        "place": "horno",
+        "triangles": 1375987,
+        "textures": 14,
+        "viewport": [
+          851,
+          393
+        ],
+        "places": 33,
+        "builtRegions": [
+          "puerto"
+        ]
+      },
+      {
+        "release": "58",
+        "view": "atlas",
+        "mode": "3d",
+        "place": "overview",
+        "triangles": 1054295,
+        "textures": 27,
+        "viewport": [
+          851,
+          393
+        ],
+        "places": 33,
+        "builtRegions": [
+          "sagunto"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "wpeFrame": {
+    "w": 375,
+    "h": 812,
+    "pixels": [
+      [
+        180,
+        169,
+        120,
+        255
+      ],
+      [
+        190,
+        175,
+        120,
+        255
+      ],
+      [
+        165,
+        148,
+        90,
+        255
+      ],
+      [
+        199,
+        185,
+        134,
+        255
+      ],
+      [
+        195,
+        179,
+        124,
+        255
+      ],
+      [
+        194,
+        177,
+        121,
+        255
+      ],
+      [
+        188,
+        172,
+        144,
+        255
+      ],
+      [
+        182,
+        171,
+        143,
+        255
+      ],
+      [
+        192,
+        179,
+        152,
+        255
+      ],
+      [
+        123,
+        118,
+        83,
+        255
+      ],
+      [
+        88,
+        96,
+        85,
+        255
+      ],
+      [
+        224,
+        222,
+        211,
+        255
+      ],
+      [
+        110,
+        100,
+        55,
+        255
+      ],
+      [
+        72,
+        69,
+        43,
+        255
+      ],
+      [
+        111,
+        99,
+        60,
+        255
+      ],
+      [
+        178,
+        169,
+        144,
+        255
+      ],
+      [
+        110,
+        109,
+        88,
+        255
+      ],
+      [
+        153,
+        155,
+        136,
+        255
+      ],
+      [
+        187,
+        170,
+        124,
+        255
+      ],
+      [
+        145,
+        132,
+        75,
+        255
+      ],
+      [
+        100,
+        103,
+        54,
+        255
+      ],
+      [
+        149,
+        138,
+        86,
+        255
+      ],
+      [
+        167,
+        155,
+        103,
+        255
+      ],
+      [
+        130,
+        120,
+        71,
+        255
+      ],
+      [
+        130,
+        126,
+        70,
+        255
+      ],
+      [
+        132,
+        123,
+        87,
+        255
+      ],
+      [
+        185,
+        172,
+        120,
+        255
+      ],
+      [
+        154,
+        148,
+        120,
+        255
+      ],
+      [
+        52,
+        46,
+        32,
+        255
+      ],
+      [
+        152,
+        144,
+        96,
+        255
+      ],
+      [
+        80,
+        103,
+        82,
+        255
+      ],
+      [
+        80,
+        103,
+        82,
+        255
+      ],
+      [
+        81,
+        104,
+        83,
+        255
+      ],
+      [
+        81,
+        104,
+        83,
+        255
+      ],
+      [
+        81,
+        104,
+        83,
+        255
+      ],
+      [
+        82,
+        104,
+        83,
+        255
+      ],
+      [
+        86,
+        108,
+        88,
+        255
+      ],
+      [
+        86,
+        108,
+        88,
+        255
+      ],
+      [
+        86,
+        108,
+        88,
+        255
+      ],
+      [
+        87,
+        108,
+        88,
+        255
+      ],
+      [
+        87,
+        109,
+        88,
+        255
+      ],
+      [
+        88,
+        109,
+        89,
+        255
+      ]
+    ]
+  },
+  "previewSmoke": [
+    "{\"places\":33,\"stops\":543,\"maxTriangles\":1562,\"gpuRequests\":0,\"errors\":[],\"rotationChangesPixels\":true}",
+    "PASS iPhone 13 mini · interrupted startup returns to the editorial plan",
+    "PASS Android · explicit editorial plan preserves historic Circus",
+    "PASS iPad landscape viewport · fallback preserves historical circus",
+    "PASS iPhone 13 mini · city overview and original architecture in the same Atlas",
+    "PASS iPhone viewport · detailed Atlas renders the selected stop",
+    "PASS iPad landscape viewport · detailed Atlas renders the selected stop",
+    "PASS Android viewport · progressive 3D draws actual triangles"
+  ],
+  "limitations": [
+    "Profiles run on Linux with software graphics. An iPhone 13 mini physical retest is pending.",
+    "A screenshot taken immediately after the first counted render omitted the WebGL layer. A later capture showed the city and was checked against a frame with sampled colours."
+  ]
+}
