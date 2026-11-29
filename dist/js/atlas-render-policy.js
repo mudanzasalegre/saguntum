@@ -18,8 +18,8 @@ export function contextAttempts(mobile,safe){
 }
 export function nextAtlasRatio(profile,ratio,fps,stableWindows){
  if(!Number.isFinite(fps))return ratio;
- if(fps<27)return Math.max(profile.minRatio,ratio*.82);
- if(fps>=53&&stableWindows>=3)return Math.min(profile.ceiling,ratio+.12);
+ if(fps<(profile.mobile?25:27))return Math.max(profile.minRatio,ratio*.82);
+ if(fps>=(profile.mobile?29:53)&&stableWindows>=3)return Math.min(profile.ceiling,ratio+.12);
  return ratio;
 }
 export function textureDimensions(width,height,limit){
@@ -35,7 +35,7 @@ export function compatibilityUrl(href){
  const u=new URL(href);const route=u.hash.slice(1),[place,...stop]=route.split('/');
  const overviews=['','atlas','overview','forum','sagunto','puerto','coast','marjal','almarda','palancia'];
  const regionEntry={sagunto:'plaza-mayor',forum:'castle/foro',puerto:'horno',coast:'grau-vell',marjal:'marjal-moros',almarda:'dunas-almarda',palancia:'rio-palancia'};
- u.searchParams.delete('vista');u.searchParams.delete('atlas3d');
+ u.searchParams.delete('vista');u.searchParams.delete('atlas3d');u.searchParams.delete('recuperar');
  const destination=overviews.includes(place)?regionEntry[place]||'':[place,...stop].join('/');
  u.hash='simulador'+(destination?'/'+destination:'');return u.href;
 }

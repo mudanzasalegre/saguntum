@@ -7,4 +7,6 @@ Base: Sites v55 / GitHub e91270f7e3f44d9324ebef7fccb6e9c85fbf6eb8.
 - Capas ofrece elección manual. El Atlas compatible mantiene las rutas y el título propio, buscador, guía de paradas, lectura histórica y acceso a la guía detallada. Utiliza la interfaz adaptada del Simulador, no la interfaz editorial clásica exacta. WebGPU sigue sujeto a la política de paridad; WebGL2 es el motor automático de referencia.
 - El Simulador completo conserva su ruta y sesión.
 ## Validación
-`node research/mobile-atlas/validate-policy.mjs` y `node research/mobile-atlas/validate-v56.mjs`. Pruebas de presupuesto y rutas no son pruebas de GPU física. Pendientes validación de hardware iOS/Android y publicación en el Site original; no se dispone del conector de publicación en esta sesión. SITES_SYNC.md conserva la evidencia de v55 hasta que se confirme un despliegue.
+`node research/mobile-atlas/validate-policy.mjs` ; `node research/mobile-atlas/validate-v56.mjs` y `node research/mobile-atlas/validate-session.mjs`. Pruebas de presupuesto y rutas no son pruebas de GPU física. Pendientes validación de hardware iOS/Android y publicación en el Site original; no se dispone del conector de publicación en esta sesión. SITES_SYNC.md conserva la evidencia de v55 hasta que se confirme un despliegue.
+
+El diagnóstico gráfico local se puede copiar desde Capas, desde el aviso de plano y desde los ajustes del Atlas compatible. No se recoge telemetría remota. La regulación móvil admite una cadencia estable de 30 fps, evitando exigir 60 fps para mejorar resolución.

@@ -1,5 +1,6 @@
 // Separate startup markers for the detailed Atlas, compatible Atlas and Simulator.
 import {atlasEngine,atlasLink,atlasRecoveryLink} from './atlas-render-policy.js';
+import {noteAtlasFailure} from './atlas-diagnostic.js';
 const engine=()=>atlasEngine(location.href);
 const sessionKey=()=>({simulator:'saguntum-render-start-v1',progressive:'saguntum-atlas-progressive-start-v1',atlas:'saguntum-atlas-render-start-v2'})[engine()];
 const route=()=>location.pathname+({simulator:'#simulador',progressive:'#atlas-progressive',atlas:'#atlas-document'})[engine()];
@@ -14,6 +15,7 @@ export function startRenderSession(){
  try{
   const previous=JSON.parse(sessionStorage.getItem(key)||'null'),now=Date.now();
   if(previous?.route===route()&&now>=previous.time&&now-previous.time<240000){
+   if(engine()!=='simulator')noteAtlasFailure('arranque interrumpido',previous.backend||'Antes del primer fotograma');
    if(engine()==='atlas'){
     const next=atlasSafeMode()||previous.safe?atlasLink(location.href,'progressive'):atlasRecoveryLink(location.href);
     forget();history.replaceState(history.state,'',next);return startRenderSession();
@@ -27,7 +29,7 @@ export function startRenderSession(){
 export function startingBackend(backend){saveMarker(backend);}
 export function markRendered(){if(!armed)return;const now=performance.now();if(firstFrame===null)firstFrame=now;if(now-firstFrame>10000)forget();}
 export function goToPlan(){if(wantsPlan()||navigating)return;navigating=true;forget();location.replace(planUrl(true));}
-export function recoverAtlas3D(reason){if(navigating||wantsPlan()||engine()!=='atlas')return;navigating=true;console.warn('Atlas 3D: '+String(reason).slice(0,240));forget();location.replace(atlasRecoveryLink(location.href));}
+export function recoverAtlas3D(reason){if(navigating||wantsPlan()||engine()!=='atlas')return;navigating=true;noteAtlasFailure(atlasSafeMode()?'atlas seguro':'atlas detallado',reason);console.warn('Atlas 3D: '+String(reason).slice(0,240));forget();location.replace(atlasRecoveryLink(location.href));}
 export function chooseAtlasProfile(safe){forget();location.replace(atlasLink(location.href,safe?'safe':'auto'));}
 export function chooseProgressiveAtlas(){forget();location.replace(atlasLink(location.href,'progressive'));}
 export function retry3D(){forget();if(engine()==='atlas'){location.replace(atlasLink(location.href,wantsPlan()||atlasSafeMode()?'safe':'auto'));return;}if(wantsPlan())location.replace(planUrl(false));else location.reload();}

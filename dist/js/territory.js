@@ -26,6 +26,7 @@ import {modelId} from './territory-heritage-models.js';
 import {cameraNearPlane} from './camera-depth.js';
 import {requestedVisitMode} from './visit-presentation.js';
 import {atlasLink,progressiveRoute,compatibilityUrl} from './atlas-render-policy.js';
+import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
 
 const $=id=>document.getElementById('sim-'+id);
 const mobile=matchMedia('(max-width:760px), (pointer:coarse)').matches;
@@ -41,6 +42,8 @@ export async function openSimulator({atlasMode=false}={}){
   document.body.innerHTML=fragment;$('brand').append(brand);
   let detailedLink,simulatorLink;
   if(atlasMode){document.documentElement.classList.add('atlas-compatible');document.querySelector('.sim-top h1').textContent='Atlas 3D compatible';detailedLink=document.querySelector('.sim-atlas');detailedLink.textContent='Atlas completo';simulatorLink=document.createElement('a');simulatorLink.className='sim-atlas';simulatorLink.textContent='Simulador';detailedLink.after(simulatorLink);$('visit').textContent='Guía detallada';document.querySelector('#sim-places .sim-heading h2').textContent='Lugares del Atlas';updateAtlasLinks();}
+  if(!atlasMode)document.querySelector('.sim-atlas').href=atlasLink(location.href,'auto','#atlas');
+  if(atlasMode)attachAtlasDiagnostic($('settings'));
   function updateAtlasLinks(){if(atlasMode){detailedLink.href=atlasLink(location.href,'auto');simulatorLink.href=compatibilityUrl(location.href);}}
   const [world,index,mapImage,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),imageAt(territoryBase+'map.jpg'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
@@ -121,7 +124,7 @@ export async function openSimulator({atlasMode=false}={}){
     const sample=which?.[innerWidth/innerHeight<.85?'portrait':'wide'];
     $('frame').hidden=!nav||(!activeStop&&!views?.exterior);
     $('frame').textContent=activeStop?'Vista del conjunto':(views?.exterior?.label||'Vista cercana');
-    const hash=p.href+(activeStop?'/'+activeStop.id:'');$('visit').href=atlasMode?atlasLink(location.href,'auto',hash):hash;
+    const hash=p.href+(activeStop?'/'+activeStop.id:'');$('visit').href=atlasLink(location.href,'auto',hash);
     if(!move||!nav)return;
     if(activeStop){
       const frame=cameras[p.id]?.[activeStop.id];
@@ -198,7 +201,7 @@ export async function openSimulator({atlasMode=false}={}){
   $('history').onclick=()=>{
     const h=selected?.historical;if(!h)return;
     if(selected.id==='circo'){chooseStop('circo-historica');return;}
-    if(!heritage||!h.inWorld){save();if(atlasMode)location.assign(atlasLink(location.href,'auto',h.href));else location.hash=h.href;return;}
+    if(!heritage||!h.inWorld){save();location.assign(atlasLink(location.href,'auto',h.href));return;}
     historical=!historical;heritage.setHistorical(selected.id,historical);
     $('era').hidden=!historical;$('era').textContent=[h.period,h.confidence].filter(Boolean).join(' · ');
     if(h.sources?.[0]?.url){const a=document.createElement('a');a.textContent=' Fuente';a.href=h.sources[0].url;a.target='_blank';a.rel='noopener';$('era').append(a);}
@@ -240,6 +243,7 @@ export async function openSimulator({atlasMode=false}={}){
   let lost=false,native=null,closeRenderer;
   function failRender(reason){
     if(lost)return;lost=true;
+    if(atlasMode)noteAtlasFailure('render progresivo',reason);
     if(presentationReady)save();
     if(native)recoverWebGL(reason);else goToPlan();
   }
@@ -252,6 +256,7 @@ export async function openSimulator({atlasMode=false}={}){
   if(wantsPlan()){status.graphics={requested:requestedBackend(),active:'2d',backend:'Plano 2D'};$('engine-info').textContent='Motor activo · Plano 2D';fallback('Mapa 2D · Exploración en plano');return;}
   try{({renderer,info:graphics,native,dispose:closeRenderer}=await createTerritoryRenderer(mobile,reason=>queueMicrotask(()=>failRender(reason))));}
   catch(error){
+    if(atlasMode){noteAtlasFailure('contexto progresivo',error);if(!wantsPlan()){goToPlan();return;}}
     status.graphics={...error.graphics,active:'2d',backend:'Plano 2D'};
     $('engine-info').textContent='Motor activo · Plano 2D';$('gpu-result').textContent=error.graphics?.fallbackReason||'No se pudo crear el contexto 3D.';
     const detail=error.graphics?.fallbackReason?.split('\n')[0].slice(0,130);
@@ -334,7 +339,7 @@ export async function openSimulator({atlasMode=false}={}){
     if(nearby)$('nearby').textContent=(mobile?'Explorar':nav.input.key('interact')+' · Explorar')+' '+nearby.name;
   }
   function command(action){
-    if(action==='interact'&&nearby){save();nav.input.release();if(atlasMode){select(nearby,true);writeLink();}else location.hash=nearby.href;return;}
+    if(action==='interact'&&nearby){save();nav.input.release();if(atlasMode){select(nearby,true);writeLink();}else location.assign(atlasLink(location.href,'auto',nearby.href));return;}
     if(action==='light'&&nav.mode!=='orbit'){
       if(!torch){
         torch=new T.SpotLight(0xffeccb,45,32,.48,.48,1.4);

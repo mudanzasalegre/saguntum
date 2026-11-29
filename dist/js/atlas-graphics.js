@@ -38,7 +38,7 @@ export function atlasResolution(renderer){
   tick(now){
    if(!started||now-started>10000){started=now;frames=0;stable=0;return;}
    frames++;const elapsed=now-started;if(elapsed<3000)return;
-   lastFps=1000*frames/elapsed;stable=lastFps>=53?stable+1:0;
+   lastFps=1000*frames/elapsed;stable=lastFps>=(profile.mobile?29:53)?stable+1:0;
    apply(nextAtlasRatio(profile,ratio,lastFps,stable));if(stable>=3)stable=0;
    started=now;frames=0;
   },
