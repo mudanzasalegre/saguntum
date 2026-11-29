@@ -79,7 +79,7 @@ export function createUrbanSurface({data,project,heightAt,patches=[],exclusions=
       // when they load the church and its street context in opposite orders.
       const tied=Math.abs(w-weight)<1e-9,priority=patch.priority??0,previous=chosen?.priority??0;
       const namedTie=tied&&priority===previous&&patch.id&&chosen?.id&&(patch.priority!==undefined||chosen.priority!==undefined)&&patch.id<chosen.id;
-      if(w>weight+1e-9||(tied&&priority>previous)||namedTie){weight=w;chosen=patch;level=patch.height;}
+      if(w>weight+1e-9||(tied&&priority>previous)||namedTie){weight=w;chosen=patch;level=patch.heightAt?patch.heightAt(x,z):patch.height;}
     }
     // Santa María already has a solid masonry foundation down to the street.
     // Cutting excess ground is useful; raising the adjoining MDT to the high

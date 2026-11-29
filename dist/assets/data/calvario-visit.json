@@ -241,21 +241,29 @@
     },
     {
       "id": "calvario-acceso",
-      "title": "El umbral entre el barrio y la ladera",
-      "label": "Acceso al Calvario",
+      "title": "La plaza y el portal del Calvario",
+      "label": "Plaza y portal",
       "regionId": "llegada",
       "period": "mixed",
       "coordinate": [
-        -0.280042,
-        39.6783213
+        -0.27998545927727797,
+        39.678301702685886
       ],
       "coordinates": [
-        -0.280042,
-        39.6783213
+        -0.27998545927727797,
+        39.678301702685886
       ],
-      "intro": "Desde el empedrado se ven tres pequeñas hornacinas en el frente blanco. Dos enmarcan el paso y una queda sobre la clave del arco. Al cruzarlo empieza el primer tramo entre los cipreses.",
-      "narrative": "Desde el empedrado se ven tres pequeñas hornacinas en el frente blanco. Dos enmarcan el paso y una queda sobre la clave del arco. Al cruzarlo empieza el primer tramo entre los cipreses.",
+      "intro": "La franja rojiza de adoquines conduce desde el barrio hasta un descansillo de piedra clara. A ambos lados cambia la pisada: el pavimento está hecho de cantos rodados. Junto al muro izquierdo, una escalera con barandilla en aspa sube por fuera del arco.",
+      "narrative": "La franja rojiza de adoquines conduce desde el barrio hasta un descansillo de piedra clara. A ambos lados cambia la pisada: el pavimento está hecho de cantos rodados. Junto al muro izquierdo, una escalera con barandilla en aspa sube por fuera del arco.",
       "facts": [
+        {
+          "text": "Las fotografías de 2016 y 2023 documentan la franja adoquinada, los cantos laterales, el descansillo y la escalera junto a la portada.",
+          "sourceIds": [
+            "cv-plaza2016",
+            "cv-prensa2023"
+          ],
+          "confidence": "documented"
+        },
         {
           "text": "Una fotografía de Vicente Peydró documenta el arco y la escalera de entrada en 1919.",
           "sourceIds": [
@@ -278,9 +286,12 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue la moldura desde los laterales hasta la cruz de hierro.",
-      "modelNote": "El perfil y la disposición de los paneles se han trazado por comparación fotográfica. Las dimensiones son aproximadas.",
+      "lookFor": "Compara la anchura del descansillo con la del paso. Sobre las tres hornacinas, sigue los hombros curvos que suben hacia la cruz de hierro.",
+      "modelNote": "El encalado, el perfil de la portada y los pavimentos se han contrastado con fotografías. Las alturas, la pendiente de la plaza y los motivos pintados en los azulejos son aproximados.",
       "sourceIds": [
+        "cv-plaza2016",
+        "cv-prensa2023",
+        "cv-pnoa",
         "cv-fotos2022",
         "cv-hielscher",
         "cv-llueca2001",
@@ -1296,12 +1307,12 @@
       "regionId": "estaciones",
       "period": "contemporary",
       "coordinate": [
-        -0.280042,
-        39.6783213
+        -0.2800109245005133,
+        39.6783042430612
       ],
       "coordinates": [
-        -0.280042,
-        39.6783213
+        -0.2800109245005133,
+        39.6783042430612
       ],
       "intro": "La subida empieza ante el arco encalado. Desde el empedrado se ve el primer tramo del camino a través del portal.",
       "narrative": "La subida empieza ante el arco encalado. Desde el empedrado se ve el primer tramo del camino a través del portal.",
@@ -1315,8 +1326,11 @@
         }
       ],
       "lookFor": "Desde el empedrado se ve el primer tramo del camino a través del portal.",
-      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "modelNote": "El encalado, el perfil de la portada y los pavimentos se han contrastado con fotografías. Las alturas, la pendiente de la plaza y los motivos pintados en los azulejos son aproximados.",
       "sourceIds": [
+        "cv-plaza2016",
+        "cv-prensa2023",
+        "cv-pnoa",
         "cv-fotos2022",
         "cv-cofradia",
         "cv-osm"
@@ -2303,6 +2317,39 @@
       "year": null,
       "locator": "Apartado sobre la ermita con fotografía municipal del exterior.",
       "note": "Describe la nave, las capillas laterales y la espadaña. La foto reproduce un estado anterior al color ocre actual.",
+      "accessed": "2026-11-29"
+    },
+    {
+      "id": "cv-plaza2016",
+      "title": "Crònica de la visita al Calvari",
+      "author": "Col·lectiu pel Patrimoni Saguntí",
+      "url": "https://pelpatrimonisagunti.blogspot.com/2016/06/cronica-de-la-visita-al-calvari-de.html",
+      "type": "fotografía",
+      "year": 2016,
+      "locator": "Fotografías al pie de la subida, en particular la vista frontal y la vista lateral de la plaza.",
+      "note": "Encuentro del muro, escalera, portal y pavimento.",
+      "accessed": "2026-11-29"
+    },
+    {
+      "id": "cv-prensa2023",
+      "title": "Vandalizan con pintadas el entorno del Calvario de Sagunt",
+      "author": "Levante-EMV",
+      "url": "https://www.levante-emv.com/videos/el-camp-de-morvedre/2023/11/17/vandalizan-pintadas-entorno-calvario-sagunt-94765920.html",
+      "type": "fotografía",
+      "year": 2023,
+      "locator": "Imagen de la plaza desde la franja central, 17 de noviembre.",
+      "note": "Contraste de pavimentos, escalera con barandilla en aspa y descansillo.",
+      "accessed": "2026-11-29"
+    },
+    {
+      "id": "cv-pnoa",
+      "title": "Ortofotos de máxima actualidad",
+      "author": "Instituto Geográfico Nacional · PNOA",
+      "url": "https://pnoa.ign.es/web/portal/pnoa-imagen/visualizadores-y-servicios-web",
+      "type": "ortofotografía",
+      "year": null,
+      "locator": "Ortofoto del entorno de la entrada, capa OI.OrthoimageCoverage.",
+      "note": "Contraste de la planta con los contornos catastrales y los caminos de OpenStreetMap.",
       "accessed": "2026-11-29"
     }
   ],

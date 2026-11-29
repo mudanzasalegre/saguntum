@@ -1,0 +1,237 @@
+// Axes are metres at the portal. Positive u is the viewer's left when entering.
+// The rectangles of the regional footway layer do not describe the whole plaza.
+import * as THREE from 'three';
+
+export const entranceFinishes = {
+  lime: {color:'#faf9f2',roughness:.92},
+  limeTrim: {color:'#fffdf6',roughness:.86},
+  limeRecess: {color:'#e6e1d4',roughness:.94},
+  sill: {color:'#ddd6c7',roughness:.94},
+  pebbleField: {color:'#ffffff',roughness:1,map:'pebbleField'},
+  redSetts: {color:'#ffffff',roughness:.98,map:'redSetts'},
+  borderStone: {color:'#cfbda2',roughness:.96},
+  iron: {color:'#39433c',roughness:.74,metalness:.22},
+  signGreen: {color:'#335449',roughness:.91}
+};
+
+function pavingTexture(pebbles) {
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=256;
+  const ctx=canvas.getContext('2d');
+  let state=pebbles?15:109;
+  const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
+  ctx.fillStyle=pebbles?'#928470':'#89766a';ctx.fillRect(0,0,256,256);
+  const rows=pebbles?21:13,cols=pebbles?18:7;
+  const cellW=256/cols,cellH=256/rows;
+  for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+    const x=(col+(row%2)*.48)*cellW,y=row*cellH;
+    const variation=Math.round(random()*33);
+    ctx.fillStyle=pebbles?
+      'rgb('+[158+variation,142+variation,117+variation].join(',')+')':
+      'rgb('+[139+variation,117+variation,105+variation].join(',')+')';
+    const outline=pebbles?Array.from({length:8},(_,i)=>{
+      const angle=i*Math.PI/4,r=.78+.21*random();
+      return [Math.cos(angle)*cellW*.51*r,Math.sin(angle)*cellH*.55*r];
+    }):[[1,2],[cellW-3,1],[cellW-1,3],[cellW-1,cellH-3],[cellW-3,cellH-1],[2,cellH-1],[1,cellH-3]];
+    for(const wrapX of [-256,0,256])for(const wrapY of pebbles?[-256,0,256]:[0]){
+      const ox=x+wrapX+(pebbles?cellW*.5:0),oy=y+wrapY+(pebbles?cellH*.5:0);
+      ctx.beginPath();outline.forEach(([a,b],i)=>i?ctx.lineTo(ox+a,oy+b):ctx.moveTo(ox+a,oy+b));ctx.closePath();ctx.fill();
+    }
+  }
+  for(let i=0;i<4300;i++){
+    ctx.fillStyle=i%2?'rgba(255,243,216,.10)':'rgba(65,52,46,.08)';
+    ctx.fillRect(random()*256,random()*256,1.1,1.1);
+  }
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+  texture.anisotropy=4;
+  return texture;
+}
+export function entranceTextures(){return {pebbleField:pavingTexture(true),redSetts:pavingTexture(false)};}
+
+// Looking down from the portal, the left house follows the long cadastral
+// frontage. The opposite edge curves in towards the descending approach.
+const plazaRows=[
+  // v, right edge, axis of setts, left edge
+  [0,-8.45,0,7.62],[-2.9,-8.52,-.20,7.53],[-6.0,-8.18,-.46,7.45],
+  [-9.2,-7.65,-.71,6.98],[-12.4,-6.70,-.96,6.52],[-15.0,-5.10,-1.16,6.14],
+  [-17.1,-3.65,-1.32,5.83],[-18.35,-3.54,-1.41,5.57]
+];
+export function entranceFrame(route,frame) {
+  const a=route[0],b=route[1],yaw=Math.atan2(b.x-a.x,b.z-a.z);
+  const corner=frame(a.x,a.z,yaw).world(1.23,-3.03);
+  return frame(corner.x,corner.z,yaw+.105);
+}
+
+export function buildEntrance({batch,frame:makeFrame,f,route,heightAt,shape,arch,archRing,flat,quad,geo}){
+  const kind=k=>batch.key('acceso','route',k);
+  const paint=k=>batch.key('acceso','ceramic',k);
+  const alleyEnd=route[0];
+  const threshold=heightAt(alleyEnd.x,alleyEnd.z)+.13;
+  const origin=threshold-.46;
+  const nearStreet=f.world(-1.4,-18.35);
+  const rise=Math.min(.105,Math.max(.028,(origin-heightAt(nearStreet.x,nearStreet.z))/18.35));
+  const grade=(u,v)=>origin+v*rise+u*.009;
+  const at=(u,v)=>f.world(u,v);
+  const onGrade=(x,z)=>{const p=f.local({x,z});return grade(p.x,p.z);};
+  const face=(mat,points)=>{const p=[];quad(p,...points);batch.raw(kind(mat),p);};
+  const outline=plazaRows.map(([v,right])=>at(right,v)).concat(plazaRows.slice().reverse().map(([v,,,left])=>at(left,v)));
+  const edge=.18,band=1.67,top=(u,v,dy=0)=>f.p(u,grade(u,v)+edge+dy,v);
+  function strip(a,b,l0,r0,l1,r1,material){
+    face(material,[top(l0,a[0]),top(l1,b[0]),top(r1,b[0]),top(r0,a[0])]);
+  }
+  for(let i=1;i<plazaRows.length;i++){
+    const a=plazaRows[i-1],b=plazaRows[i];
+    const profile=row=>[row[1],row[2]-band-.105,row[2]-band,row[2]+band,row[2]+band+.105,row[3]];
+    const p=profile(a),q=profile(b);
+    ['pebbleField','borderStone','redSetts','borderStone','pebbleField'].forEach((m,j)=>strip(a,b,p[j],p[j+1],q[j],q[j+1],m));
+  }
+  // Thin flush bands divide the rounded aggregate into bays.
+  for(const i of [2,4,6]){
+    const [v,right,axis,left]=plazaRows[i];
+    for(const [u,w] of [[right+.02,axis-band-.105],[axis+band+.105,left-.02]])
+      face('borderStone',[top(u,v,.003),top(u,v-.065,.003),top(w,v-.065,.003),top(w,v,.003)]);
+  }
+  function solid(poly,level,material,bottom){
+    const world=poly.map(([u,v])=>at(u,v));
+    flat(batch,kind(material),world,level);
+    for(let i=0;i<poly.length;i++){
+      const j=(i+1)%poly.length,[u,v]=poly[i],[s,t]=poly[j];
+      face(material,[f.p(u,level,v),f.p(s,level,t),f.p(s,bottom,t),f.p(u,bottom,v)]);
+    }
+  }
+  // The square has a solid edge at the drop to the street to the north.
+  for(let i=0;i<outline.length;i++){
+    const a=outline[i],b=outline[(i+1)%outline.length];
+    const edgePoint=p=>[p.x,onGrade(p.x,p.z)+edge,p.z];
+    const foot=p=>[p.x,Math.min(onGrade(p.x,p.z)-.42,heightAt(p.x,p.z)-.65),p.z];
+    face('sill',[edgePoint(a),edgePoint(b),foot(b),foot(a)]);
+  }
+  const landing=origin+.34;
+  const landingPoly=[[-4.26,.23],[4.24,.23],[4.24,-.69],[4.13,-.91],[3.96,-1.05],[-3.96,-1.05],[-4.17,-.94],[-4.26,-.73]];
+  solid(landingPoly,landing,'sill',origin-.40);
+  solid([[-1.27,-.36],[1.27,-.36],[1.27,.45],[-1.27,.45]],threshold,'sill',landing-.04);
+  // Transition into the surveyed path. Its two outer vertices must meet
+  // the final rendered terrain even on the coarser regional mesh.
+  const rearKey=batch.key('acceso-enlace','route','paving'),transition=[];
+  const cos=Math.cos(f.yaw-.105),sin=Math.sin(f.yaw-.105);
+  function join(u,t,sample){
+    const a=at(1.23*u,.44),x=alleyEnd.x+cos*1.325*u,z=alleyEnd.z-sin*1.325*u;
+    return [a.x+(x-a.x)*t,threshold+(sample(x,z)+.13-threshold)*t,a.z+(z-a.z)*t];
+  }
+  for(let j=0;j<12;j++){
+    const u=-1+j/6,w=u+1/6;
+    const corners=[[u,0],[u,1],[w,1],[w,0]];
+    for(const i of [0,1,2,0,2,3])transition.push(corners[i]);
+  }
+  batch.raw(rearKey,transition.flatMap(([u,t])=>join(u,t,heightAt)));
+  const bindJoin=(mesh,sample)=>{
+    const p=mesh.geometry.attributes.position;
+    transition.forEach(([u,t],i)=>p.setY(i,join(u,t,sample)[1]));
+    p.needsUpdate=true;mesh.geometry.computeVertexNormals();mesh.geometry.computeBoundingBox();mesh.geometry.computeBoundingSphere();
+  };
+  // The body is built in two leaves. Only the street-side leaf is recessed.
+  // The continuous rear leaf returns around the passage and closes all niches.
+  const half=[[0,6.77],[.28,6.74],[.56,6.64],[.79,6.44],[.97,6.19],[1.05,5.93],
+    [1.27,5.92],[1.46,5.85],[1.64,5.71],[1.82,5.46],[2.06,5.17],[2.32,4.98],
+    [2.52,4.88],[2.61,4.87],[2.62,4.76],[2.74,4.73],[2.82,4.49],[3.00,4.14],
+    [3.23,3.82],[3.48,3.55],[3.75,3.32],[3.91,3.23]];
+  const crest=[...half.slice(1).reverse().map(([u,y])=>[-u,y]),...half];
+  const width=2.46,h=3.98,spring=h-width/2;
+  const silhouette=[[-3.91,-.65],[-width/2,-.65],...arch(width,h),[width/2,-.65],[3.91,-.65],...crest.slice().reverse()];
+  const sockets=[[-2.61,1.96,.79,1.37],[0,4.67,.74,1.12],[2.61,1.96,.79,1.37]];
+  const holes=sockets.map(([u,y,w,h])=>arch(w,h).map(([x,t])=>[u+x,y+t]));
+  shape(batch,kind('lime'),silhouette,f,landing,-.205,.25,holes);
+  shape(batch,kind('lime'),silhouette,f,landing,.13,.42);
+  archRing(batch,kind('limeTrim'),f,width,h,landing,.09,.095,-.35);
+  const beam=(m,a,b,r)=>batch.beam(kind(m),f.p(...a),f.p(...b),r,1,8);
+  const box=(m,u,y,v,w,h,d)=>f.box(batch,kind(m),u,y,v,w,h,d);
+  for(let i=1;i<crest.length;i++){
+    const [u,y]=crest[i-1],[s,t]=crest[i];
+    for(const [v,r] of [[-.343,.055],[.315,.035]])
+      beam('limeTrim',[u,landing+y,v],[s,landing+t,v],r);
+  }
+  for(const [u,y,w,hh] of sockets){
+    const at=f.world(u,0),socket=makeFrame(at.x,at.z,f.yaw);
+    shape(batch,kind('limeRecess'),arch(w-.007,hh-.007),socket,landing+y,-.079,.012);
+    archRing(batch,kind('limeTrim'),socket,w,hh,landing+y,.095,.069,-.353);
+    box('limeTrim',u,landing+y-.032,-.35,w+.29,.10,.25);
+    box('sill',u,landing+y-.115,-.325,w+.17,.065,.18);
+    const ph=u===0?.48:.56,pw=.56,base=landing+y+.12;
+    box('cream',u,base+ph/2,-.125,pw,ph,.052);
+    // Small original ceramic silhouettes. The individual painted scenes are interpretive.
+    function tileShape(points,mat){shape(batch,paint(mat),points.map(([x,y])=>[u+x*pw,base+y*ph]),f,0,-.161,.008);}
+    tileShape([[-.46,.14],[.46,.14],[.46,.38],[.24,.46],[-.05,.36],[-.26,.44],[-.46,.33]],'sepia');
+    for(const [j,dx] of [-.23,0,.21].entries()){
+      const floor=.15+(j%2)*.045;
+      tileShape([[dx-.12,floor],[dx-.075,.47],[dx-.025,.59],[dx+.075,.55],[dx+.09,.42],[dx+.13,floor]],(j+(u<0?1:0))%2?'blue':'ochre');
+      tileShape([[dx-.046,.57],[dx-.052,.66],[dx-.023,.72],[dx+.036,.73],[dx+.069,.66],[dx+.055,.58]],'sepia');
+    }
+    for(let j=1;j<3;j++)box('sill',u-pw*.5+j*pw/3,base+ph/2,-.17,.006,ph,.005);
+  }
+  for(const s of [-1,1]){
+    const inner=width/2+.09,outer=Math.abs(sockets[0][0])-.79/2-.068;
+    box('limeTrim',s*(inner+outer)/2,landing+spring,-.361,outer-inner,.09,.12);
+    box('lime',s*(3.91+width/2)/2,landing+.45,-.35,3.91-width/2,.99,.11);
+    box('limeTrim',s*(3.91+width/2)/2,landing+.95,-.37,3.91-width/2,.052,.13);
+  }
+  const crown=landing+6.78;
+  beam('iron',[0,crown,0],[0,crown+.86,0],.024);
+  beam('iron',[-.27,crown+.61,0],[.27,crown+.61,0],.020);
+  for(const s of [-1,1]){
+    beam('iron',[s*.07,crown,0],[s*.32,crown+.60,0],.012);
+    beam('iron',[s*.14,crown+.03,0],[s*.39,crown+.56,0],.010);
+    for(let i=1;i<=4;i++)beam('iron',[s*(.075+i*.046),crown+i*.11,0],[s*(.14+i*.049),crown+i*.11,0],.009);
+  }
+  // Separate stair tucked against the hillside, with crossed diagonal balusters.
+  const n=9,stairLower=[7.02,-2.64],stairUpper=[4.56,.53];
+  const du=stairUpper[0]-stairLower[0],dv=stairUpper[1]-stairLower[1],len=Math.hypot(du,dv);
+  const stairPoint=(i,side)=>[stairLower[0]+du*i/n-dv/len*side,stairLower[1]+dv*i/n+du/len*side];
+  const stairBase=grade(...stairLower)+edge,stepRise=.171,stairTop=i=>stairBase+(i+1)*stepRise;
+  for(let i=0;i<n;i++){
+    const plan=[stairPoint(i,-.57),stairPoint(i+1,-.57),stairPoint(i+1,.57),stairPoint(i,.57)];
+    solid(plan,stairTop(i),'sill',origin-.52);
+  }
+  const sideRail=(i,h)=>{
+    const [u,v]=stairPoint(i,.56);return [u,stairBase+stepRise*(i+.65)+h,v];
+  };
+  for(let j=0;j<3;j++){
+    const i=j*3,end=i+3;
+    for(const [a,b] of [[sideRail(i,0),sideRail(i,.88)],[sideRail(i,.88),sideRail(end,.88)],
+        [sideRail(i,.08),sideRail(end,.08)],[sideRail(i,.10),sideRail(end,.84)],[sideRail(i,.84),sideRail(end,.10)]])
+      beam('iron',a,b,.023);
+  }
+  beam('iron',sideRail(n,0),sideRail(n,.88),.026);
+  function wall(u0,u1,v,top0,top1,depth){
+    const bottom=origin-1.1,pts=[[u0,bottom],[u1,bottom],[u1,top1],[u0,top0]];
+    shape(batch,kind('lime'),pts,f,0,v,depth);
+    beam('limeTrim',[u0,top0,v],[u1,top1,v],.078);
+  }
+  wall(3.86,7.59,.62,landing+1.81,landing+2.93,.42);
+  wall(-8.38,-3.85,.38,landing+1.80,landing+1.92,.40);
+  // The limewashed side wall turns towards the neighbouring house.
+  const turnTop=landing+2.93,streetTop=grade(7.55,-7.6)+3.05;
+  const sideWall=(u,v)=>f.p(u,grade(u,v)-.65,v);
+  for(const u of [7.48,7.81])
+    face('lime',[sideWall(u,.67),sideWall(u,-7.6),f.p(u,streetTop,-7.6),f.p(u,turnTop,.67)]);
+  face('limeTrim',[f.p(7.48,turnTop,.67),f.p(7.48,streetTop,-7.6),f.p(7.81,streetTop,-7.6),f.p(7.81,turnTop,.67)]);
+  face('lime',[sideWall(7.48,-7.6),sideWall(7.81,-7.6),f.p(7.81,streetTop,-7.6),f.p(7.48,streetTop,-7.6)]);
+  const binBase=grade(5.83,-2.7)+edge;
+  box('iron',5.83,binBase+.26,-2.7,.063,.52,.065);
+  batch.cylinder(kind('signGreen'),...f.p(5.83,binBase+.62,-2.7),.18,.145,.46,10);
+  batch.cylinder(kind('iron'),...f.p(5.83,binBase+.86,-2.7),.16,.16,.024,10);
+  const bracketU=6.92,lampY=landing+2.62;
+  beam('iron',[bracketU,lampY,.42],[bracketU,lampY,-.12],.025);
+  beam('iron',[bracketU,lampY-.24,.42],[bracketU,lampY,-.065],.018);
+  for(const [r1,r2,yy,hh,material] of [[.055,.21,.09,.11,'iron'],[.15,.11,-.105,.29,'cream'],[.13,.039,-.292,.075,'iron']])
+    batch.cylinder(kind(material),...f.p(bracketU,lampY+yy,-.12),r1,r2,hh,4);
+  const pole=at(-4.76,-.31),poleBase=onGrade(pole.x,pole.z)+edge;
+  box('iron',-4.76,poleBase+1.05,-.34,.05,2.10,.05);
+  for(let i=0;i<2;i++)box('signGreen',-4.79,poleBase+2.01+i*.16,-.38,1.14,.135,.055);
+  return {portal:at(0,0),bindJoin,threshold,landing,outline,
+    patch:{id:'calvario-plaza-acceso',height:origin,polygon:outline,margin:1.4,heightAt:onGrade,walkable:true},
+    plans:[{id:'plaza-acceso',label:'Plaza empedrada ante el portal',kind:'plaza',closed:true,coordinates:outline.map(geo),sourceId:'cv-pnoa',period:'route',interpretive:true},
+      {id:'escalera-lateral',label:'Escalera lateral con barandilla',kind:'stairs',closed:false,coordinates:[at(...stairLower),at(...stairUpper)].map(geo),sourceId:'cv-plaza2016',period:'route',interpretive:true}],
+    trees:[[-6.05,-2.90,7.65],[5.20,-10.28,7.15]].map(([u,v,height],i)=>({...at(u,v),height,seed:320+i})),
+    surfaceHeight:onGrade,edge,rows:plazaRows};
+}

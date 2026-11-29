@@ -70,5 +70,5 @@ export function createSacredHeritage({include=()=>true,heightAt,project,landmark
     site.group.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(site.group);site.group.userData.bounds={min:box.min.toArray(),max:box.max.toArray()};site.group.traverse(m=>{if(m.isMesh){stats.drawCalls++;stats.vertices+=m.geometry.attributes.position.count;}});
   }
   group.userData={...stats,ownedResources:{materials:[],textures:[]},interpretation:'OSM plans, IGN terrain, published architectural studies and photographic references; most detail dimensions are interpretive.'};
-  return{group,sites,points,exclusions,patches,views,stats,excludedRoadIds:[...excludedRoadIds],excludedBuildingIds:[...excludedBuildingIds],collisionPolygons:patches.map(p=>p.polygon)};
+  return{group,sites,points,exclusions,patches,views,stats,excludedRoadIds:[...excludedRoadIds],excludedBuildingIds:[...excludedBuildingIds],collisionPolygons:patches.filter(p=>!p.walkable).map(p=>p.polygon)};
 }

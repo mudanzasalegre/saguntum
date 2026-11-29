@@ -37,7 +37,7 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
  // A triangle spanning a foundation edge can interpolate above its flat floor
  // even when all sample queries honor that floor. Lower only the shared vertices
  // of cells that actually intersect a foundation; leave the survey data intact.
- const foundationCaps=new Map(),clearance=.03;
+ const foundationCaps=new Map(),gradedCaps=new Map(),clearance=.03;
  const validPatches=patches.filter(p=>p.polygon?.length>=3&&Number.isFinite(p.height)&&p.polygon.every(v=>Number.isFinite(v.x)&&Number.isFinite(v.z)));
  function cellAt(a,v){let lo=0,hi=a.length-1;while(lo+1<hi){const mid=(lo+hi)>>1;if(a[mid]<=v)lo=mid;else hi=mid;}return Math.max(0,Math.min(a.length-2,lo));}
  function polygonContains(x,z,p){let within=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i].z>z)!==(p[j].z>z)&&x<(p[j].x-p[i].x)*(z-p[i].z)/(p[j].z-p[i].z)+p[i].x)within=!within;return within;}
@@ -60,7 +60,11 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
   if(x1<xs[0]||x0>xs.at(-1)||z1<zs[0]||z0>zs.at(-1))continue;
   for(let row=cellAt(zs,z0-1e-8);row<=cellAt(zs,z1+1e-8);row++)for(let col=cellAt(xs,x0-1e-8);col<=cellAt(xs,x1+1e-8);col++){
    if(!cellMeetsPolygon(xs[col],xs[col+1],zs[row],zs[row+1],patch.polygon))continue;
-   const key=row*(xs.length-1)+col,cap=patch.height-clearance;foundationCaps.set(key,Math.min(foundationCaps.get(key)??Infinity,cap));
+   const key=row*(xs.length-1)+col;
+   if(patch.heightAt){
+    const planes=gradedCaps.get(key)||[];planes.push(patch.heightAt);gradedCaps.set(key,planes);continue;
+   }
+   const cap=patch.height-clearance;foundationCaps.set(key,Math.min(foundationCaps.get(key)??Infinity,cap));
   }
  }
  const inside=p=>((p.x-s.cx)/s.rx)**2+((p.z-s.cz)/s.rz)**2<=1.000000001;
@@ -72,6 +76,8 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
    if(p.length<3)continue;
    const id=[...new Set(p.map(add))],cap=foundationCaps.get(row*(xs.length-1)+col);
    if(id.length===4&&q.every(inside)){const i=row*xs.length+col;gridVertices[i]=id[0];gridVertices[i+xs.length]=id[1];gridVertices[i+xs.length+1]=id[2];gridVertices[i+1]=id[3];}
+   const planes=gradedCaps.get(row*(xs.length-1)+col);
+   if(planes)for(const i of id)for(const level of planes)positions[i*3+1]=Math.min(positions[i*3+1],level(positions[i*3],positions[i*3+2])-clearance);
    if(cap!==undefined)for(const i of id)positions[i*3+1]=Math.min(positions[i*3+1],cap);
    for(let i=1;i<id.length-1;i++)if(id[0]!==id[i]&&id[i]!==id[i+1]&&id[0]!==id[i+1])indices.push(id[0],id[i],id[i+1]);
  }
@@ -136,7 +142,7 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
  // Below-floor skirts connect foundations to the tiny mesh accommodations.
  // They stop below thresholds and never close an arcade or a courtyard above ground.
  const foundationPositions=[];
- for(const patch of patches){if(!patch.polygon?.length||!Number.isFinite(patch.height))continue;const top=patch.height-.04;
+ for(const patch of patches){if(patch.walkable||!patch.polygon?.length||!Number.isFinite(patch.height))continue;const top=patch.height-.04;
    for(let i=0;i<patch.polygon.length;i++){const a=patch.polygon[i],b=patch.polygon[(i+1)%patch.polygon.length],bottom=Math.min(top-6,sample(a.x,a.z)-3,sample(b.x,b.z)-3);foundationPositions.push(a.x,top,a.z,b.x,top,b.z,b.x,bottom,b.z,a.x,top,a.z,b.x,bottom,b.z,a.x,bottom,a.z);}
  }
  if(foundationPositions.length){const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(foundationPositions,3));fg.computeVertexNormals();const foundations=new THREE.Mesh(fg,new THREE.MeshStandardMaterial({color:'#b4a58a',roughness:1,side:THREE.DoubleSide}));foundations.name='Zócalos bajo las cimentaciones';foundations.receiveShadow=true;group.add(foundations);}

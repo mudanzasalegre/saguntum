@@ -92,7 +92,7 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
    const roofColor=r.roofColor||'#b49d81',rc=color(roofColor),red=rc.r>rc.g*1.08,roofRise=!holes.length&&area>45&&r.roofShape!=='flat'&&(red||r.roofShape==='gabled')?clamp(Math.sqrt(area)*.085,.65,1.65):0;
    const sourceRoof=reference+h,roofTop=Math.max(sourceRoof,Math.max(...groundSamples)+.7),eave=roofTop-roofRise;
    if(roofTop>sourceRoof+.001){stats.roofCorrections++;stats.maximumRoofCorrectionM=Math.max(stats.maximumRoofCorrectionM,roofTop-sourceRoof);}
-   const facade=['#dedbd2','#e8e8e0','#cfc9bb','#dcb7a8','#e8dfca','#dad9d3'][seed%6],rings=[p,...holes],sgn=signedArea(p)>0?1:-1;
+   const facade=r.facadeColor||['#dedbd2','#e8e8e0','#cfc9bb','#dcb7a8','#e8dfca','#dad9d3'][seed%6],rings=[p,...holes],sgn=signedArea(p)>0?1:-1;
    for(const ring of rings)for(let i=0;i<ring.length;i++){
     const a=ring[i],c=ring[(i+1)%ring.length],length=Math.hypot(c.x-a.x,c.z-a.z);if(length<.12)continue;
     const dx=(c.x-a.x)/length,dz=(c.z-a.z)/length,sign=(signedArea(ring)>0?1:-1)*(ring===p?1:-1),nx=dz*sign,nz=-dx*sign,ya=ground(a.x,a.z)-.75,yc=ground(c.x,c.z)-.75;
