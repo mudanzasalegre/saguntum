@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "calvario",
   "title": "Calvario y ermita de la Soledad",
-  "subtitle": "Dieciocho paradas entre terrazas, cerámica y memoria",
-  "introduction": "Recorre el Calvario desde el barrio hasta la ermita de la Soledad. La visita enlaza el relieve, los muros blancos, los cipreses y la fachada restaurada con una historia de devoción, cuidados y vida cotidiana. Cada parada distingue la documentación conservada de los detalles que el modelo interpreta.",
-  "researchDate": "2026-11-19",
+  "subtitle": "La puerta, las terrazas y las catorce estaciones hasta la Soledad",
+  "introduction": "Entra por el portal del barrio y sigue las andanas hasta la ermita de la Soledad. Puedes recorrer el vía crucis en orden o detenerte en los detalles de la arquitectura y el paisaje.",
+  "researchDate": "2026-11-29",
   "regionsLabel": "ámbitos",
   "mapButtonLabel": "Plano del Calvario",
   "overviewButtonLabel": "Ver conjunto",
@@ -143,6 +143,37 @@
         "calvario-mirador",
         "calvario-memoria"
       ]
+    },
+    {
+      "id": "estaciones",
+      "name": "Las catorce estaciones",
+      "aliases": [],
+      "summary": "Sigue a pie de ladera el orden del vía crucis fotografiado en 2022, desde el portal hasta la ermita.",
+      "coordinate": [
+        -0.280042,
+        39.6783213
+      ],
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "stopIds": [
+        "calvario-estacion-01",
+        "calvario-estacion-02",
+        "calvario-estacion-03",
+        "calvario-estacion-04",
+        "calvario-estacion-05",
+        "calvario-estacion-06",
+        "calvario-estacion-07",
+        "calvario-estacion-08",
+        "calvario-estacion-09",
+        "calvario-estacion-10",
+        "calvario-estacion-11",
+        "calvario-estacion-12",
+        "calvario-estacion-13",
+        "calvario-estacion-14"
+      ]
     }
   ],
   "stops": [
@@ -222,8 +253,8 @@
         -0.280042,
         39.6783213
       ],
-      "intro": "Acércate al comienzo del recorrido y mira hacia las casas. Este umbral permite leer la relación entre una calle cotidiana y el espacio de la subida ceremonial.",
-      "narrative": "Acércate al comienzo del recorrido y mira hacia las casas. Este umbral permite leer la relación entre una calle cotidiana y el espacio de la subida ceremonial.",
+      "intro": "Desde el empedrado se ven tres pequeñas hornacinas en el frente blanco. Dos enmarcan el paso y una queda sobre la clave del arco. Al cruzarlo empieza el primer tramo entre los cipreses.",
+      "narrative": "Desde el empedrado se ven tres pequeñas hornacinas en el frente blanco. Dos enmarcan el paso y una queda sobre la clave del arco. Al cruzarlo empieza el primer tramo entre los cipreses.",
       "facts": [
         {
           "text": "Una fotografía de Vicente Peydró documenta el arco y la escalera de entrada en 1919.",
@@ -247,9 +278,11 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Compara el paso entre viviendas con la apertura del camino dentro del recinto.",
-      "modelNote": "La posición del acceso procede del trazado cartográfico. Los detalles del arco se interpretan a partir de referencias, sin atribuirle una fecha de fábrica exacta.",
+      "lookFor": "Sigue la moldura desde los laterales hasta la cruz de hierro.",
+      "modelNote": "El perfil y la disposición de los paneles se han trazado por comparación fotográfica. Las dimensiones son aproximadas.",
       "sourceIds": [
+        "cv-fotos2022",
+        "cv-hielscher",
         "cv-llueca2001",
         "cv-acceso",
         "cv-cofradia",
@@ -398,15 +431,15 @@
       "regionId": "camino",
       "period": "mixed",
       "coordinate": [
-        -0.28042369,
-        39.67823081
+        -0.28019966,
+        39.67815946
       ],
       "coordinates": [
-        -0.28042369,
-        39.67823081
+        -0.28019966,
+        39.67815946
       ],
-      "intro": "Detente ante uno de los pequeños cuerpos del recorrido. Su escala permite separar el camino de la imagen que invita a detenerse, mirar y continuar la subida.",
-      "narrative": "Detente ante uno de los pequeños cuerpos del recorrido. Su escala permite separar el camino de la imagen que invita a detenerse, mirar y continuar la subida.",
+      "intro": "En los giros aparecen pequeñas construcciones encaladas. La cubierta a cuatro aguas protege el hueco de medio punto. Una reja se interpone entre quien camina y la cerámica.",
+      "narrative": "En los giros aparecen pequeñas construcciones encaladas. La cubierta a cuatro aguas protege el hueco de medio punto. Una reja se interpone entre quien camina y la cerámica.",
       "facts": [
         {
           "text": "Civera relaciona las estaciones con los muretes que delimitan las terrazas.",
@@ -430,9 +463,10 @@
           "confidence": "interpretive"
         }
       ],
-      "lookFor": "Mira el pequeño tejado, el nicho y su relación con el borde del camino.",
-      "modelNote": "La distribución y las proporciones de los casalicios son interpretativas. Once cuerpos en el camino y tres nichos en la fachada componen la escena; no constituyen un censo verificado ni fijan qué estación ocupó cada punto.",
+      "lookFor": "Compara la profundidad del hueco con el borde de la cubierta.",
+      "modelNote": "La serie de 2022 documenta el aspecto y el sector del recorrido. La posición de cada pieza en el borde del camino es aproximada.",
       "sourceIds": [
+        "cv-fotos2022",
         "cv-civera2001",
         "cv-cofradia",
         "cv-ceramica2012",
@@ -458,12 +492,12 @@
       "regionId": "camino",
       "period": "contemporary",
       "coordinate": [
-        -0.28042369,
-        39.67823081
+        -0.28019966,
+        39.67815946
       ],
       "coordinates": [
-        -0.28042369,
-        39.67823081
+        -0.28019966,
+        39.67815946
       ],
       "intro": "Acerca la vista a un panel para pensar en su conservación. Estas imágenes han requerido reparaciones y sustituciones; el aspecto de un retablo puede reunir materiales de momentos diferentes.",
       "narrative": "Acerca la vista a un panel para pensar en su conservación. Estas imágenes han requerido reparaciones y sustituciones; el aspecto de un retablo puede reunir materiales de momentos diferentes.",
@@ -652,8 +686,8 @@
         -0.28051707,
         39.67804019
       ],
-      "intro": "Haz una pausa ante el edificio y vuelve la mirada hacia el camino recorrido. El pequeño espacio abierto permite entender la ermita como final de una subida y punto de encuentro.",
-      "narrative": "Haz una pausa ante el edificio y vuelve la mirada hacia el camino recorrido. El pequeño espacio abierto permite entender la ermita como final de una subida y punto de encuentro.",
+      "intro": "La última terraza desemboca delante de la Soledad. El zócalo claro separa del suelo el revoco ocre. Delante de la puerta, los peldaños de piedra se abren en abanico hacia la explanada.",
+      "narrative": "La última terraza desemboca delante de la Soledad. El zócalo claro separa del suelo el revoco ocre. Delante de la puerta, los peldaños de piedra se abren en abanico hacia la explanada.",
       "facts": [
         {
           "text": "Civera sitúa en la terraza superior la ermita y el término del ascenso.",
@@ -677,9 +711,11 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Compara el espacio de estancia con la estrechez de los tramos de camino.",
-      "modelNote": "El encuentro del suelo con los escalones y la ermita se ajusta localmente para dar continuidad visual. Sus cotas no sustituyen un levantamiento topográfico.",
+      "lookFor": "Mira los extremos curvos de las gradas y la ciudad al otro lado de la terraza.",
+      "modelNote": "La forma de la escalinata se interpreta a partir de las fotografías frontales y oblicuas de 2022.",
       "sourceIds": [
+        "cv-fotos2022",
+        "cv-upv",
         "cv-civera2001",
         "cv-turismo",
         "cv-terreno",
@@ -1024,8 +1060,8 @@
         -0.2806166,
         39.6783142
       ],
-      "intro": "Imagina el camino como espacio compartido por quienes portan la imagen, cantan y acompañan. La visita explica una práctica viva, sin convertir la escena en una reconstrucción de una procesión concreta.",
-      "narrative": "Imagina el camino como espacio compartido por quienes portan la imagen, cantan y acompañan. La visita explica una práctica viva, sin convertir la escena en una reconstrucción de una procesión concreta.",
+      "intro": "La Cofradía llega por las calles de la judería. En el recorrido fotográfico de 2022, la primera parada está ante el portal y la decimocuarta junto a la Soledad. Puedes seguirlas en el apartado «Las catorce estaciones».",
+      "narrative": "La Cofradía llega por las calles de la judería. En el recorrido fotográfico de 2022, la primera parada está ante el portal y la decimocuarta junto a la Soledad. Puedes seguirlas en el apartado «Las catorce estaciones».",
       "facts": [
         {
           "text": "La Cofradía describe la salida del Nazareno desde la ermita de la Sangre a las seis de la mañana del Viernes Santo.",
@@ -1049,9 +1085,10 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Mira cómo las revueltas permiten observar diferentes tramos de una misma subida.",
-      "modelNote": "Se explica el uso ceremonial sin representar personas históricas, un aforo o una organización espacial exacta. La información describe la tradición, no un calendario de visita.",
+      "lookFor": "Abre el plano desde esta parada para localizar las catorce estaciones.",
+      "modelNote": "La numeración sigue el recorrido fotografiado. Cada posición indica el sector desde el que se observa.",
       "sourceIds": [
+        "cv-fotos2022",
         "cv-cofradia",
         "cv-ceramica2012",
         "cv-semanasanta",
@@ -1251,6 +1288,636 @@
         "cv-catastro"
       ],
       "readingLayer": "landscape"
+    },
+    {
+      "id": "calvario-estacion-01",
+      "title": "I · La condena",
+      "label": "I · La condena",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.280042,
+        39.6783213
+      ],
+      "coordinates": [
+        -0.280042,
+        39.6783213
+      ],
+      "intro": "La subida empieza ante el arco encalado. Desde el empedrado se ve el primer tramo del camino a través del portal.",
+      "narrative": "La subida empieza ante el arco encalado. Desde el empedrado se ve el primer tramo del camino a través del portal.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Desde el empedrado se ve el primer tramo del camino a través del portal.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 19,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "route",
+      "stationNumber": 1
+    },
+    {
+      "id": "calvario-estacion-02",
+      "title": "II · Jesús carga con la cruz",
+      "label": "II · Jesús carga con la cruz",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.28041151,
+        39.67838654
+      ],
+      "coordinates": [
+        -0.28041151,
+        39.67838654
+      ],
+      "intro": "El primer tramo corre entre el muro blanco de la ladera y las últimas casas. Desde aquí todavía se reconoce la entrada.",
+      "narrative": "El primer tramo corre entre el muro blanco de la ladera y las últimas casas. Desde aquí todavía se reconoce la entrada.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Desde aquí todavía se reconoce la entrada.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 20,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "route",
+      "stationNumber": 2
+    },
+    {
+      "id": "calvario-estacion-03",
+      "title": "III · Primera caída",
+      "label": "III · Primera caída",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.28081697,
+        39.67840982
+      ],
+      "coordinates": [
+        -0.28081697,
+        39.67840982
+      ],
+      "intro": "El recorrido alcanza el primer extremo occidental. En el giro, el talud y los cipreses enmarcan los pequeños casalicios.",
+      "narrative": "El recorrido alcanza el primer extremo occidental. En el giro, el talud y los cipreses enmarcan los pequeños casalicios.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "En el giro, el talud y los cipreses enmarcan los pequeños casalicios.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 21,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "ceramic",
+      "stationNumber": 3
+    },
+    {
+      "id": "calvario-estacion-04",
+      "title": "IV · El encuentro con María",
+      "label": "IV · El encuentro con María",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.28052147,
+        39.67833534
+      ],
+      "coordinates": [
+        -0.28052147,
+        39.67833534
+      ],
+      "intro": "De regreso hacia el este, la andana discurre paralela al primer tramo. La coronación del muro permite distinguir los dos niveles.",
+      "narrative": "De regreso hacia el este, la andana discurre paralela al primer tramo. La coronación del muro permite distinguir los dos niveles.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "La coronación del muro permite distinguir los dos niveles.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 22,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "ceramic",
+      "stationNumber": 4
+    },
+    {
+      "id": "calvario-estacion-05",
+      "title": "V · Simón de Cirene",
+      "label": "V · Simón de Cirene",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.28009444,
+        39.67822193
+      ],
+      "coordinates": [
+        -0.28009444,
+        39.67822193
+      ],
+      "intro": "El camino pasa por encima del acceso. Desde esta vuelta vuelve a verse el arco entre los árboles y el caserío.",
+      "narrative": "El camino pasa por encima del acceso. Desde esta vuelta vuelve a verse el arco entre los árboles y el caserío.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Desde esta vuelta vuelve a verse el arco entre los árboles y el caserío.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 23,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "ceramic",
+      "stationNumber": 5
+    },
+    {
+      "id": "calvario-estacion-06",
+      "title": "VI · La Verónica",
+      "label": "VI · La Verónica",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.28082055,
+        39.67829236
+      ],
+      "coordinates": [
+        -0.28082055,
+        39.67829236
+      ],
+      "intro": "La siguiente revuelta mira de nuevo hacia la ladera del Castillo. Una estación blanca sobresale de la mampostería encalada.",
+      "narrative": "La siguiente revuelta mira de nuevo hacia la ladera del Castillo. Una estación blanca sobresale de la mampostería encalada.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Una estación blanca sobresale de la mampostería encalada.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 24,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "ceramic",
+      "stationNumber": 6
+    },
+    {
+      "id": "calvario-estacion-07",
+      "title": "VII · Segunda caída",
+      "label": "VII · Segunda caída",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.28051643,
+        39.67823924
+      ],
+      "coordinates": [
+        -0.28051643,
+        39.67823924
+      ],
+      "intro": "A media ladera, el paseo vuelve a orientarse hacia el barrio. Entre los cipreses empieza a abrirse la vista sobre Santa María.",
+      "narrative": "A media ladera, el paseo vuelve a orientarse hacia el barrio. Entre los cipreses empieza a abrirse la vista sobre Santa María.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Entre los cipreses empieza a abrirse la vista sobre Santa María.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 25,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "ceramic",
+      "stationNumber": 7
+    },
+    {
+      "id": "calvario-estacion-08",
+      "title": "VIII · Las mujeres de Jerusalén",
+      "label": "VIII · Las mujeres de Jerusalén",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.28019966,
+        39.67815946
+      ],
+      "coordinates": [
+        -0.28019966,
+        39.67815946
+      ],
+      "intro": "En el extremo oriental de esta andana se distinguen las terrazas superpuestas. Los faroles y los cipreses acompañan el giro.",
+      "narrative": "En el extremo oriental de esta andana se distinguen las terrazas superpuestas. Los faroles y los cipreses acompañan el giro.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Los faroles y los cipreses acompañan el giro.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 26,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "ceramic",
+      "stationNumber": 8
+    },
+    {
+      "id": "calvario-estacion-09",
+      "title": "IX · Tercera caída",
+      "label": "IX · Tercera caída",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.28075761,
+        39.6782041
+      ],
+      "coordinates": [
+        -0.28075761,
+        39.6782041
+      ],
+      "intro": "La subida vuelve al lado de la roca y de la vegetación. El siguiente tramo sale en sentido contrario sobre el muro.",
+      "narrative": "La subida vuelve al lado de la roca y de la vegetación. El siguiente tramo sale en sentido contrario sobre el muro.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "El siguiente tramo sale en sentido contrario sobre el muro.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 27,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "ceramic",
+      "stationNumber": 9
+    },
+    {
+      "id": "calvario-estacion-10",
+      "title": "X · Jesús es despojado de sus vestiduras",
+      "label": "X · Jesús es despojado de sus vestiduras",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.28053933,
+        39.6781392
+      ],
+      "coordinates": [
+        -0.28053933,
+        39.6781392
+      ],
+      "intro": "La terraza alta ya se abre sobre el caserío. En las fotografías, los cipreses recortan las vistas entre un casalicio y el siguiente.",
+      "narrative": "La terraza alta ya se abre sobre el caserío. En las fotografías, los cipreses recortan las vistas entre un casalicio y el siguiente.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "En las fotografías, los cipreses recortan las vistas entre un casalicio y el siguiente.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 28,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "ceramic",
+      "stationNumber": 10
+    },
+    {
+      "id": "calvario-estacion-11",
+      "title": "XI · La crucifixión",
+      "label": "XI · La crucifixión",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.28022504,
+        39.67803474
+      ],
+      "coordinates": [
+        -0.28022504,
+        39.67803474
+      ],
+      "intro": "Antes del nuevo giro se aprecia la forma del casalicio: base blanca, hueco con reja y cubierta piramidal.",
+      "narrative": "Antes del nuevo giro se aprecia la forma del casalicio: base blanca, hueco con reja y cubierta piramidal.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Antes del nuevo giro se aprecia la forma del casalicio: base blanca, hueco con reja y cubierta piramidal.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 29,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "ceramic",
+      "stationNumber": 11
+    },
+    {
+      "id": "calvario-estacion-12",
+      "title": "XII · Jesús muere en la cruz",
+      "label": "XII · Jesús muere en la cruz",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.28042554,
+        39.67809899
+      ],
+      "coordinates": [
+        -0.28042554,
+        39.67809899
+      ],
+      "intro": "El itinerario sigue por debajo de la explanada. En la fotografía de esta parada ya asoma el frente ocre de la ermita por encima del muro.",
+      "narrative": "El itinerario sigue por debajo de la explanada. En la fotografía de esta parada ya asoma el frente ocre de la ermita por encima del muro.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "En la fotografía de esta parada ya asoma el frente ocre de la ermita por encima del muro.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 30,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "ceramic",
+      "stationNumber": 12
+    },
+    {
+      "id": "calvario-estacion-13",
+      "title": "XIII · El descendimiento",
+      "label": "XIII · El descendimiento",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.28072218,
+        39.67809169
+      ],
+      "coordinates": [
+        -0.28072218,
+        39.67809169
+      ],
+      "intro": "El último giro aproxima la visita a la ermita. La fotografía recoge la pausa en el lado de la ladera antes de alcanzar el frente del edificio.",
+      "narrative": "El último giro aproxima la visita a la ermita. La fotografía recoge la pausa en el lado de la ladera antes de alcanzar el frente del edificio.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "La fotografía recoge la pausa en el lado de la ladera antes de alcanzar el frente del edificio.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 31,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "ceramic",
+      "stationNumber": 13
+    },
+    {
+      "id": "calvario-estacion-14",
+      "title": "XIV · El entierro",
+      "label": "XIV · El entierro",
+      "regionId": "estaciones",
+      "period": "contemporary",
+      "coordinate": [
+        -0.28052851,
+        39.6780215
+      ],
+      "coordinates": [
+        -0.28052851,
+        39.6780215
+      ],
+      "intro": "La secuencia concluye en la explanada de la Soledad. Desde la puerta se ven el final de la subida, los tejados de Sagunto y el horizonte.",
+      "narrative": "La secuencia concluye en la explanada de la Soledad. Desde la puerta se ven el final de la subida, los tejados de Sagunto y el horizonte.",
+      "facts": [
+        {
+          "text": "La serie fotográfica de 2022 identifica esta parada y su posición relativa en la subida.",
+          "sourceIds": [
+            "cv-fotos2022"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Desde la puerta se ven el final de la subida, los tejados de Sagunto y el horizonte.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "sourceIds": [
+        "cv-fotos2022",
+        "cv-cofradia",
+        "cv-osm"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Sector del plano fotográfico de 2022 registrado sobre el zigzag cartografiado.",
+      "osmIds": [],
+      "order": 32,
+      "readingMinutes": 1,
+      "coordinateSourceIds": [
+        "cv-fotos2022",
+        "cv-osm"
+      ],
+      "readingLayer": "hermitage",
+      "stationNumber": 14
     }
   ],
   "timeline": [
@@ -1604,17 +2271,50 @@
       "note": "La consulta en 2026 no fecha el vuelo. Sirve como apoyo espacial, sin certificar el estado de cada árbol o inmueble en la fecha de publicación.",
       "licenseUrl": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
       "accessed": "2026-11-19"
+    },
+    {
+      "id": "cv-fotos2022",
+      "title": "Vía Crucis en el Calvario de Sagunto",
+      "author": "José Gregorio Lepervanche Valencia · GeoLandmarks",
+      "url": "https://storymaps.arcgis.com/stories/623b6e0c31154f5c87211f09f0c751d9",
+      "type": "itinerario fotográfico",
+      "year": 2022,
+      "locator": "Vista aérea numerada y secuencia fotográfica de la I a la XIV.",
+      "note": "Referencia para el orden de las paradas, el portal, los casalicios, los faroles y los peldaños de la ermita. Los números del plano señalan sectores.",
+      "accessed": "2026-11-29"
+    },
+    {
+      "id": "cv-hielscher",
+      "title": "Puerta del Calvario de Sagunto",
+      "author": "Kurt Hielscher",
+      "url": "https://archive.org/details/viajesportierrae00hiel",
+      "type": "archivo fotográfico",
+      "year": 1921,
+      "locator": "Viajes por tierra española, lámina impresa 109.",
+      "note": "Permite comparar la silueta del acceso y la relación con la escalinata antes de las intervenciones actuales.",
+      "accessed": "2026-11-29"
+    },
+    {
+      "id": "cv-upv",
+      "title": "Ermita del Calvario y Vía Crucis",
+      "author": "Universitat Politècnica de València · RiuNet",
+      "url": "https://riunet.upv.es/server/api/core/bitstreams/131496f8-7ff0-47c8-a8a4-62196dac42fb/content",
+      "type": "documentación universitaria",
+      "year": null,
+      "locator": "Apartado sobre la ermita con fotografía municipal del exterior.",
+      "note": "Describe la nave, las capillas laterales y la espadaña. La foto reproduce un estado anterior al color ocre actual.",
+      "accessed": "2026-11-29"
     }
   ],
   "methodology": [
     "La visita se limita al Calvario del casco histórico de Sagunto y a la ermita de la Soledad. La dedicación de la campana a los Dolores se mantiene diferenciada.",
     "La inauguración de 1854 corresponde al nuevo Calvari de Santa Maria. No se convierte en fecha de todos los muros, revestimientos o cuerpos de la ermita.",
     "Las atribuciones al siglo XVIII y a la segunda mitad del XIX se presentan como discrepancia documental. No se resuelve mediante una fecha única inventada.",
-    "Se documentan catorce estaciones devocionales y tres hornacinas finales en la fachada. La composición de once casalicios en el camino es interpretativa; faltan un inventario y una localización individual comprobados.",
+    "La vista aérea y las fotografías de 2022 permiten seguir los catorce puntos de oración por sectores. Los casalicios del recorrido y las tres hornacinas arquitectónicas de la fachada se registran por separado.",
     "Los paneles de los Dolores de la Virgen no se confunden automáticamente con las estaciones del vía crucis. El panel de Vicen Escrig se explica sin asignarle una posición exacta no documentada.",
     "La policromía ocre y blanca se interpreta a partir de la restauración publicada en 2012. La escena no certifica un estado material observado in situ en noviembre de 2026.",
     "OSM, Catastro, MDT05, MDSnE y PNOA sustentan el registro geográfico. Peldaños, cornisas, herrajes, acabados y arbolado tienen una precisión menor y se identifican como interpretación.",
-    "Las dieciocho paradas son focos de lectura virtual, no un itinerario de accesibilidad física ni una promesa de entrada al interior. No se genera un corte arqueológico o un interior sin documentación suficiente.",
+    "Las dieciocho paradas patrimoniales y las catorce estaciones ofrecen dos lecturas del lugar. La visita arquitectónica es exterior.",
     "El vía crucis y la Passió en Viu se explican como prácticas diferentes. Las creencias y escenas religiosas se atribuyen a sus participantes y fuentes.",
     "Las fotografías se consultan como referencias y archivo. No se incorporan galerías históricas, poemas íntegros ni imágenes ajenas como texturas del modelo."
   ],
@@ -1677,5 +2377,9 @@
     "axisZ": "Sur en el registro cartográfico del atlas",
     "method": "Huella de la ermita y trazas OSM, Catastro, relieve oficial y referencias visuales; focos compartidos con el modelo del recinto",
     "precision": "approximate"
+  },
+  "featuredRoute": {
+    "label": "Recorrer las 14 estaciones",
+    "firstStop": "calvario-estacion-01"
   }
 }

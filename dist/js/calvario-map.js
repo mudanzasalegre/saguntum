@@ -15,7 +15,8 @@ export function drawCalvarioMap(canvas,cartography,visit,{selected=null,heightAt
  const outline=(plan.outline||cartography.calvarioPolygon||[]).filter(finite);
  if(outline.length<3)return null;
  const components=(Array.isArray(plan)?plan:plan.components||[]).filter(c=>Array.isArray(c.coordinates)&&c.coordinates.length>=(['station','gate'].includes(c.kind)?1:2)&&c.coordinates.every(finite));
- const stops=(visit.stops||[]).filter(s=>finite(s.coordinate||s.coordinates));
+ const stationMap=selected==='calvario-viacrucis'||selected?.startsWith('calvario-estacion-');
+ const stops=(visit.stops||[]).filter(s=>finite(s.coordinate||s.coordinates)&&(stationMap?s.regionId==='estaciones':s.regionId!=='estaciones'));
  const periodColors={ancient:p.ancient,roman:p.ancient,medieval:'#d6bd8b',modern:'#d4a578',contemporary:'#77b8c7',mixed:'#be98d6',interpretation:'#929ba0',unknown:p.unknown};
  for(const item of visit.readingLegend||[])if(validColor(item.color))periodColors[item.id]=item.color;
  const periodColor=value=>periodColors[value]||p.unknown;

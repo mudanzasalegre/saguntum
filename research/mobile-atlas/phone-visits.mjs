@@ -28,7 +28,7 @@ try{
   stops+=await page.locator('#mobile-stops option').count()-1;
   await page.getByRole('link',{name:'‹ Todos los lugares'}).click();
  }
- assert.equal(stops,543);assert.equal(await page.evaluate(()=>window.gpuRequests),0);
+ assert.equal(stops,557);assert.equal(await page.evaluate(()=>window.gpuRequests),0);
  assert(!requests.some(p=>p.includes('/vendor/three')||p.endsWith('/app.js')||p.endsWith('/territory.js')));
  await page.goto(base+'?vista=ligera#castle/almenara');
  await page.waitForFunction(()=>window.atlasStatus?.mode==='3d'&&window.atlasStatus.stop==='almenara');

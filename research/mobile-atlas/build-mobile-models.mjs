@@ -67,7 +67,7 @@ function simplify(group,anchor,radius){
    for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(m);points.set([v.x-anchor.x,v.y-originY,v.z-anchor.z],3*i);}
    for(const range of ranges){
     const material=materials[range.materialIndex]||materials[0];if(!material?.visible||material.opacity<.25)continue;
-    const color=material.color?.getHex()??0xc3ae92;
+    const color=material.userData.bakeColor??material.color?.getHex()??0xc3ae92;
     for(let j=range.start;j<Math.min(range.start+range.count,idx?.count??pos.count);j+=3){
      const a=(idx?idx.getX(j):j)*3,b=(idx?idx.getX(j+1):j+1)*3,c=(idx?idx.getX(j+2):j+2)*3;
      const x=(points[a]+points[b]+points[c])/3,z=(points[a+2]+points[b+2]+points[c+2])/3;
