@@ -266,20 +266,6 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
       batch.box(key('east-masonry'),x,heightAt(x,z)+.21,z,l/n+.015,.98,.62,-Math.atan2(b.z-a.z,b.x-a.x),.86+(i%3)*.035);
     }
   }
-  // Rounded projection on the eastern return, mapped in way 82898193.
-  // Build a continuous outer skin tied into its straight wall, without
-  // internal end caps at each survey vertex showing up as vertical seams.
-  const towerPlan=[[61.4,-3.2],[56.4,-3.9],[54.8,-3.1],[54,-2],[53.8,0],[55.1,1.5],[57.5,1.9],[60.3,2.1]];
-  const perimeterPoint=([u,v])=>({x:west.x+tx*u+nx*v,z:west.z+tz*u+nz*v});
-  const tw=towerPlan.map(perimeterPoint), crownHeight=Math.max(...tw.map(p=>heightAt(p.x,p.z)))+7.55;
-  const top=[];
-  for(let i=1;i<tw.length;i++){
-    const a=tw[i-1],b=tw[i],ha=heightAt(a.x,a.z)-1.3,hb=heightAt(b.x,b.z)-1.3;
-    const face=[a.x,ha,a.z,b.x,hb,b.z,b.x,crownHeight,b.z,a.x,ha,a.z,b.x,crownHeight,b.z,a.x,crownHeight,a.z];
-    batch.raw(key('east-masonry'),face,.99);batch.raw(key('east-masonry'),[...face.slice(6,9),...face.slice(3,6),...face.slice(0,3),...face.slice(15),...face.slice(12,15),...face.slice(9,12)],.99);
-    const c=perimeterPoint([60,-.35]);top.push(c.x,crownHeight,c.z,b.x,crownHeight,b.z,a.x,crownHeight,a.z);
-  }
-  batch.raw(key('worn-ashlar'),top,.95);
   // Exposed limestone and scattered low scrub at the tower foot, as seen
   // across the eastern end of the plaza. Keep the cleared approach open.
   for(const [u,v,r] of [[52,-3.9,.85],[53.1,-3.1,.78],[51,-3.3,.62],[52.5,-.9,.95],[48,-3.0,.53],[50,-.2,.84],[49,1.2,.68],[54,-5.5,.62],[45.6,-1.2,.38],[-14,-17.6,.35],[-12.8,-16.9,.29]]){

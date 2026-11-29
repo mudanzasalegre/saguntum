@@ -2,6 +2,7 @@
 // Labels are displaced only for readability; leader lines retain the real point.
 import {EAST_PLAN_FEATURES,EAST_ROUTE_DEFS} from './castle-east-layout.js';
 import {EAST_EXTERIOR_FEATURES,EAST_EXTERIOR_REPLACED_WALL_IDS,EAST_EXTERIOR_REPLACED_BUILDING_IDS} from './castle-east-exterior-layout.js';
+import {centralFeatures} from './castle-refectorio-plan.js';
 import {WEST_PLAN_FEATURES} from './castle-west-plan.js';
 const project = (lon, lat) => ({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const fallback = {background:'#102b31',surface:'#193a40',text:'#f4f4ec',muted:'#abc3c1',accent:'#dec18a',accentInk:'#173038',border:'#42666b',water:'#2c6b7c',vegetation:'#35564d',building:'#60736a',road:'#a4ae94',ancient:'#e2ad78',medieval:'#74bcb4',modern:'#aaa5d4',unknown:'#8c9c98'};
@@ -32,14 +33,15 @@ export function drawCastleMap(canvas, cartography, visit, {selected=null,heightA
   const eastFeatures=[...planFeatures(modelGeometry?.east?.features||EAST_PLAN_FEATURES).filter(feature=>feature.id!=='north-round-projection'),...exterior];
   const western=selected==='ciudadela'||selected==='san-fernando';
   const eastern=eastStops.has(selected),westFeatures=planFeatures(WEST_PLAN_FEATURES);
-  const features=eastern?eastFeatures:western?westFeatures:[...eastFeatures,...westFeatures];
+  const central=['puerta-san-fernando','torre-moneda'].includes(selected),midFeatures=planFeatures(centralFeatures);
+  const features=eastern?eastFeatures:western?westFeatures:central?midFeatures:[...eastFeatures,...westFeatures,...midFeatures];
   const world=[...outline,...exterior.flatMap(f=>f.coordinates)].map(c=>project(...c));
   let box={minX:Math.min(...world.map(p=>p.x))-65,maxX:Math.max(...world.map(p=>p.x))+65,minZ:Math.min(...world.map(p=>p.z))-75,maxZ:Math.max(...world.map(p=>p.z))+65};
-  if(eastern||western){
-    const points=[...features.flatMap(f=>f.coordinates),...allStops.filter(s=>eastern?eastStops.has(s.id):['ciudadela','san-fernando'].includes(s.id)).map(s=>s.coordinate||s.coordinates)].map(c=>project(...c));
+  if(eastern||western||central){
+    const points=[...features.flatMap(f=>f.coordinates),...allStops.filter(s=>eastern?eastStops.has(s.id):central?['puerta-san-fernando','torre-moneda','antiquarium'].includes(s.id):['ciudadela','san-fernando'].includes(s.id)).map(s=>s.coordinate||s.coordinates)].map(c=>project(...c));
     if(points.length)box={minX:Math.min(...points.map(p=>p.x))-22,maxX:Math.max(...points.map(p=>p.x))+22,minZ:Math.min(...points.map(p=>p.z))-22,maxZ:Math.max(...points.map(p=>p.z))+22};
   }else for(const stop of allStops){const a=project(...(stop.coordinate||stop.coordinates));box.minX=Math.min(box.minX,a.x-35);box.maxX=Math.max(box.maxX,a.x+35);box.minZ=Math.min(box.minZ,a.z-35);box.maxZ=Math.max(box.maxZ,a.z+35);}
-  const stops=eastern||western?allStops.filter(s=>{const p=project(...(s.coordinate||s.coordinates));return p.x>=box.minX&&p.x<=box.maxX&&p.z>=box.minZ&&p.z<=box.maxZ;}):allStops;
+  const stops=eastern||western||central?allStops.filter(s=>{const p=project(...(s.coordinate||s.coordinates));return p.x>=box.minX&&p.x<=box.maxX&&p.z>=box.minZ&&p.z<=box.maxZ;}):allStops;
   const frame={left:insets.left||0,right:insets.right||0,top:insets.top||0,bottom:insets.bottom||0};
   const availableW=Math.max(80,w-frame.left-frame.right-pad*2),availableH=Math.max(80,h-frame.top-frame.bottom-pad*2);
   const scale=Math.min(availableW/(box.maxX-box.minX),availableH/(box.maxZ-box.minZ));
@@ -71,7 +73,7 @@ export function drawCastleMap(canvas, cartography, visit, {selected=null,heightA
     const coords=region.polygon||region.coordinates;if(!Array.isArray(coords)||coords.length<3||!coords.every(finite)||!path(coords,true))continue;
     ctx.globalAlpha=.15;ctx.fillStyle=p[region.period]||p.unknown;ctx.fill();ctx.globalAlpha=1;
   }
-  for(const wall of cartography.castleWalls||[])if(!EAST_EXTERIOR_REPLACED_WALL_IDS.has(String(wall.osmId||wall.id))&&path(wall.coordinates||wall.geometry?.coordinates)){ctx.strokeStyle=p.accent;ctx.globalAlpha=.75;ctx.lineWidth=large?1.7:.8;ctx.stroke();}
+  for(const wall of cartography.castleWalls||[])if(!(central&&['82898193','733219595'].includes(String(wall.id)))&&!EAST_EXTERIOR_REPLACED_WALL_IDS.has(String(wall.osmId||wall.id))&&path(wall.coordinates||wall.geometry?.coordinates)){ctx.strokeStyle=p.accent;ctx.globalAlpha=.75;ctx.lineWidth=large?1.7:.8;ctx.stroke();}
   let featuresDrawn=0,openingsDrawn=0;const featureIds=[];
   for(const feature of features){
     if(!inView(feature.coordinates)||!path(feature.coordinates,feature.closed!==false))continue;
@@ -110,14 +112,14 @@ export function drawCastleMap(canvas, cartography, visit, {selected=null,heightA
   const right=w-frame.right-pad,top=frame.top+pad,bottom=h-frame.bottom-pad;
   ctx.fillStyle=p.text;ctx.font=(large?14:10)+'px Manrope,sans-serif';ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('N',right,top);
   ctx.beginPath();ctx.moveTo(right-5,top+36);ctx.lineTo(right-5,top+20);ctx.strokeStyle=p.text;ctx.lineWidth=1.4;ctx.stroke();
-  const metres=eastern||western?50:100,bar=metres*scale;ctx.beginPath();ctx.moveTo(right-bar,bottom-5);ctx.lineTo(right,bottom-5);ctx.strokeStyle=p.text;ctx.stroke();ctx.font=(large?12:9)+'px Manrope,sans-serif';ctx.fillText(metres+' m',right,bottom-23);
+  const metres=central?20:eastern||western?50:100,bar=metres*scale;ctx.beginPath();ctx.moveTo(right-bar,bottom-5);ctx.lineTo(right,bottom-5);ctx.strokeStyle=p.text;ctx.stroke();ctx.font=(large?12:9)+'px Manrope,sans-serif';ctx.fillText(metres+' m',right,bottom-23);
   // The dialog already names the monument. Its narrow canvas needs the full
   // drawing area for the 22 numbered stops rather than a duplicate heading.
   if(large&&showLabels&&w>=600){
-    ctx.textAlign='left';ctx.font='600 14px Manrope,sans-serif';ctx.fillStyle=p.text;ctx.fillText(western?'SAN FERNANDO Y LA CIUDADELA':eastern?'CASTILLO · SECTOR ORIENTAL':'CASTILLO DE SAGUNTO',frame.left+pad,top);
-    ctx.font='12px Manrope,sans-serif';ctx.fillStyle=p.muted;ctx.fillText(western?'Subida, escarpe y defensas occidentales':eastern?'Almenara, sus estructuras y la ladera oriental':'Planta cartografiada · posiciones de la visita',frame.left+pad,top+24);
+    ctx.textAlign='left';ctx.font='600 14px Manrope,sans-serif';ctx.fillStyle=p.text;ctx.fillText(central?'EL RECINTO DEL REFECTORIO':western?'SAN FERNANDO Y LA CIUDADELA':eastern?'CASTILLO · SECTOR ORIENTAL':'CASTILLO DE SAGUNTO',frame.left+pad,top);
+    ctx.font='12px Manrope,sans-serif';ctx.fillStyle=p.muted;ctx.fillText(central?'Paso de San Fernando y Torre de la Moneda':western?'Subida, escarpe y defensas occidentales':eastern?'Almenara, sus estructuras y la ladera oriental':'Planta cartografiada · posiciones de la visita',frame.left+pad,top+24);
   }
-  const floorLabel=western?'San Fernando y la Ciudadela':eastern?'Sector oriental':'Castillo completo';
+  const floorLabel=central?'Recinto del Refectorio':western?'San Fernando y la Ciudadela':eastern?'Sector oriental':'Castillo completo';
   canvas.setAttribute?.('aria-label','Plano del Castillo: '+floorLabel+' · '+targets.length+' paradas en el plano');
-  return {targets,bounds:box,shadeCells,featuresDrawn,featureIds,openingsDrawn,floorLabel,mapScope:western?'west':eastern?'east':'castle',scaleMetres:metres,hitTarget(x,y){let result=null,closest=Infinity;for(const t of targets){const d=Math.hypot(t.x-x,t.y-y);if(d<t.r&&d<closest){result=t.id;closest=d;}}return result;}};
+  return {targets,bounds:box,shadeCells,featuresDrawn,featureIds,openingsDrawn,floorLabel,mapScope:central?'refectorio':western?'west':eastern?'east':'castle',scaleMetres:metres,hitTarget(x,y){let result=null,closest=Infinity;for(const t of targets){const d=Math.hypot(t.x-x,t.y-y);if(d<t.r&&d<closest){result=t.id;closest=d;}}return result;}};
 }

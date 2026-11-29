@@ -39,6 +39,7 @@ for place,(o,e,n) in zip(places,frames):
     layers = [(prefix+"orthophoto.json",prefix+"orthophoto.jpg")]
     if place.get("detail") and place["id"].startswith("castle-"):
         layers.append(("castle-west-pnoa.json","castle-west-pnoa.webp"))
+        layers.append(("castle-refectorio-pnoa.json","castle-refectorio-pnoa.webp"))
     ex,ez,nx,nz = e["x"]-x,e["z"]-z,n["x"]-x,n["z"]-z
     det=ex*nz-ez*nx
     lon,lat=place["coordinate"]

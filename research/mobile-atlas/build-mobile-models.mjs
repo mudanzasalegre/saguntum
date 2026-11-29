@@ -33,9 +33,11 @@ const heightAt=(x,z)=> x>=left&&x<=right&&z>=top&&z<=bottom?fine(x,z):coarse(x,z
 const specific=process.argv.slice(2);
 const places=inventory.places;
 const guides=json('assets/territory/visit-stops.json');
-// A whole-castle fallback spans seven enclosures. These two sheets give the
+// A whole-castle fallback spans seven enclosures. Local sheets give the
 // same bounded triangle budget to the individual precinct the visitor chose.
 const castleSheets={
+ 'puerta-san-fernando':{coordinate:[-.27816,39.67591],radius:32},
+ 'torre-moneda':{coordinate:[-.27844,39.67573],radius:38},
  'san-fernando':{coordinate:[-.28065,39.67580],radius:125},
  ciudadela:{coordinate:guides.castle.stops.find(s=>s.id==='ciudadela').coordinate,radius:66}
 };

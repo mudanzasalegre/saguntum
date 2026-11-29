@@ -6,7 +6,7 @@ const fract=n=>n-Math.floor(n);
 const rand=n=>fract(Math.sin(n*127.13+43.7)*43758.5453);
 const mod=(n,m)=>(n%m+m)%m;
 export const CASTLE_TEXTURE_METRES={stone:[4.8,3.2],rubble:[3.8,2.9],tapial:[5.5,3.1],ashlar:[4.8,3.2],brick:[2.6,2.0],paving:[9.2,9.2],path:[2.1,2.1],tile:[2.3,2.7],
- 'gate-stone':[4.2,3.0],'gate-brick':[1.8,1.5],plaster:[3.6,3.6],wood:[1.8,3.2],
+ 'refectorio-tapia':[4.6,4.1],'refectorio-ashlar':[2.8,2.8],'gate-stone':[4.2,3.0],'gate-brick':[1.8,1.5],plaster:[3.6,3.6],wood:[1.8,3.2],
  'forum-earth':[5.4,5.4],'forum-gravel':[3.6,3.6],'forum-stone':[3.2,2.4],'worn-ashlar':[2.8,2.8],
  'east-masonry':[3.8,2.7],'east-render':[3.8,3.4],'east-rock':[4.6,3.0],'east-earth':[4.8,4.8],'east-concrete':[2.8,2.4]};
 
@@ -53,7 +53,7 @@ function galleryTexture(kind){
  return tex;
 }
 const TAU=2*Math.PI;
-const detailedKinds=new Set(['gate-stone','gate-brick','plaster','wood','forum-earth','forum-gravel','forum-stone','worn-ashlar','east-masonry','east-render','east-rock','east-earth','east-concrete']);
+const detailedKinds=new Set(['refectorio-tapia','refectorio-ashlar','gate-stone','gate-brick','plaster','wood','forum-earth','forum-gravel','forum-stone','worn-ashlar','east-masonry','east-render','east-rock','east-earth','east-concrete']);
 function detailedTexture(kind){
  const size=512,pixels=new Uint8Array(size*size*4),masonry=kind==='gate-stone'||kind==='forum-stone'||kind==='east-masonry';
  const cols=14,rows=12,cells=[];
@@ -87,6 +87,10 @@ function detailedTexture(kind){
    const row=Math.floor(v*18),xx=mod(u*7+(row%2)*.5,1),yy=mod(v*18,1),joint=xx<.038||yy<.11;
    value=(joint?.83:.77+rand(Math.floor(u*7+(row%2)*.5)+row*37)*.10)+(fine-.5)*.07+(grain-.5)*.06;
    green=joint?1:.94;blue=joint?.98:.87;
+  }else if(kind==='refectorio-tapia'){
+   const course=mod(v*5+(fine-.5)*.09,1),wear=smooth(u,v,12),aggregate=smooth(u,v,90);
+   value=.84+(wear-.5)*.22+(aggregate-.5)*.17+(grain-.5)*.14-(course<.026?.075:0);
+   red=1.035;green=.985;blue=.945;
   }else if(kind==='east-rock'){
    // Original limestone grain and inclined bedding; the actual ledges are
    // geometry. This is a material study, not a geological field measurement.
@@ -109,6 +113,10 @@ function detailedTexture(kind){
    const board=Math.floor(u*8),joint=mod(u*8,1)<.018,flow=u*190+Math.sin(v*18+board)*1.8;
    value=.78+rand(board*11)*.08+Math.sin(flow)*.045+Math.sin(flow*2.9+v*6)*.022+(grain-.5)*.065-(joint?.26:0);
    green=.97;blue=.91;
+  }else if(kind==='refectorio-ashlar'){
+   const stain=smooth(u,v,9),chips=smooth(u,v,72);
+   value=.79+(stain-.5)*.26+(chips-.5)*.15+(grain-.5)*.09;
+   red=1.025;green=.985;blue=.93;
   }else if(kind==='worn-ashlar'){
    // Individual blocks are geometry: no false masonry courses painted on them.
    value=.86+(weather-.5)*.10+(fine-.5)*.08+(grain-.5)*.055-(grain>.992?.08:0);

@@ -1,3 +1,5 @@
+import {buildRefectorio, buildRefectorioHouse} from './castle-refectorio.js';
+import {towerFocus,centralBounds,isRefectorioPerimeter} from './castle-refectorio-plan.js';
 import {buildCiudadela,CIUDADELA_REPLACED_WALL_IDS} from './castle-ciudadela.js';
 import {buildSanFernando,SAN_FERNANDO_REPLACED_WALL_IDS,isSanFernandoPerimeterSegment} from './castle-san-fernando.js';
 import {WEST_MAP_EXCLUSIONS} from './castle-west-plan.js';
@@ -28,7 +30,7 @@ const noise=n=>{const v=Math.sin(n*127.13+43.7)*43758.5453;return v-Math.floor(v
 const COLORS={stone:'#c7b99e',ashlar:'#dfd4bd',rubble:'#b6aa90',tapial:'#c3b08a',brick:'#bd9276',mortar:'#8e8470',paving:'#bdb39d',path:'#c7b998',roof:'#a99d87',tile:'#b88769',metal:'#575e55',glass:'#424b45',wood:'#807157',
  'gate-stone':'#c5b9a3','gate-brick':'#be9576',plaster:'#c9b58b','forum-earth':'#b7a78f','forum-gravel':'#c0b39c','forum-stone':'#d2cbbb','worn-ashlar':'#ded9cd',
  'east-concrete':'#9b968a','east-recess':'#49483d','east-masonry':'#c3bba8','east-render':'#c5b4a1','east-rock':'#bcb7a6','east-earth':'#b9ad94','east-scrub':'#707951','dry-grass':'#a19769'};
-Object.assign(COLORS,{'gallery-floor':'#636e70','gallery-wall':'#c3b8a4','gallery-ground':'#c3b398','gallery-slab':'#b6afa3','gallery-timber':'#624633','iron':'#4d4841','sign-cream':'#e6e1d0','sign-blue':'#3e677f','gallery-green':'#81918a','panel-clay':'#ac705a','lamp-glaze':'#fff4ca','blue-limestone':'#969e9c','cut-groove':'#606b68','shelter-grey':'#b5b2a4','shelter-oxide':'#9a7167'});
+Object.assign(COLORS,{'gallery-floor':'#636e70','gallery-wall':'#c3b8a4','gallery-ground':'#c3b398','gallery-slab':'#b6afa3','gallery-timber':'#624633','iron':'#4d4841','sign-cream':'#e6e1d0','sign-blue':'#3e677f','gallery-green':'#81918a','panel-clay':'#ac705a','lamp-glaze':'#fff4ca','blue-limestone':'#969e9c','cut-groove':'#606b68','shelter-grey':'#b5b2a4','shelter-oxide':'#9a7167','refectorio-tapia':'#c39a77','refectorio-ashlar':'#d2bca1'});
 const PERIOD_COLORS={ancient:'#e1c18b',medieval:'#8ad3ca',modern:'#f0b192',unknown:'#c0cbc9'};
 const ROMAN_WALL_IDS=new Set(['733215272','733215273','733215274','733215275','733215276','733215277','733215278','733215279','733215280','733215281','733215282','733215283','733215284','733215285','733215286','1199456162','1199456163','1419350908','1419350909','1419350910','1419350911','1419350912','1419350913','1419350914']);
 // Precinct limits are a visitor-oriented segmentation of the mapped footprint,
@@ -60,6 +62,7 @@ const DEFAULT_STOPS=[
  ['almenara-dependencias','Las dependencias de Almenara','almenara',[-.275907,39.676046],16],
  ['conejera','Plaza de la Conejera','conejera',[-.2765862,39.676737],65],
  ['puerta-san-fernando','Puerta de San Fernando','san-fernando',[-.2780262,39.6759438],18],
+ ['torre-moneda','La Torre de la Moneda','san-fernando',towerFocus,18],
  ['san-fernando','Plaza de San Fernando','san-fernando',[-.2798156,39.6756028],115],
  ['antiquarium','Antiquarium epigráfico','san-fernando',[-.278987,39.675568],31],
  ['antiquarium-sala','Dentro del Antiquarium','san-fernando',[-.27904,39.67555],7],
@@ -120,12 +123,12 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const outline=data.castlePolygon;
  if(!Array.isArray(outline)||outline.length<3)throw new Error('Falta la planta cartográfica del Castillo de Sagunto.');
  const world=outline.map(c=>project(...c)),group=new THREE.Group(),batch=new CastleBatch();group.name='castillo-sagunto';
- const stats={perimeterSource:'OpenStreetMap, polygon in cartography.json',elevationSource:'Supplied rendered terrain sampler; architectural heights are visual estimates',perimeterVertices:outline.length,perimeterLengthM:0,wallWayCount:0,wallLengthM:0,duplicateSegmentsSkipped:0,outsideSegmentsSkipped:0,gates:[],routeSegments:0,routeLengthM:0,mappedBuildings:0,romanWallWays:0,periods:['ancient','medieval','modern','unknown'],interpretiveDimensions:true,undergroundReconstruction:false,sourceKeys:['plan-director-2000','cisterna-norte-1984','fortmed-2020','civera-cisternas-2007','osm-castillo','templo-aranegui-1991','seranco-2019','foto-ricsol-2022','almagro-planta','almagro-alzados','partal-restauracion-oeste','mdt-icv-oeste','pnoa-oeste','ipce-telegrafia','foro-terrazas-1998','aranegui-2004','bivaldi-jh4-388','almenara-restoration-2017','commons-almenara-2010','commons-almenara-2014','foto-almenara-2022','municipal-02b-2020','aparici-casva7-2025'],detail};
+ const stats={perimeterSource:'OpenStreetMap, polygon in cartography.json',elevationSource:'Supplied rendered terrain sampler; architectural heights are visual estimates',perimeterVertices:outline.length,perimeterLengthM:0,wallWayCount:0,wallLengthM:0,duplicateSegmentsSkipped:0,outsideSegmentsSkipped:0,gates:[],routeSegments:0,routeLengthM:0,mappedBuildings:0,romanWallWays:0,periods:['ancient','medieval','modern','unknown'],interpretiveDimensions:true,undergroundReconstruction:false,sourceKeys:['refectorio-restauracion','refectorio-puerta-norte','refectorio-foto-paso','refectorio-foto-torre','plan-director-2000','cisterna-norte-1984','fortmed-2020','civera-cisternas-2007','osm-castillo','templo-aranegui-1991','seranco-2019','foto-ricsol-2022','almagro-planta','almagro-alzados','partal-restauracion-oeste','mdt-icv-oeste','pnoa-oeste','ipce-telegrafia','foro-terrazas-1998','aranegui-2004','bivaldi-jh4-388','almenara-restoration-2017','commons-almenara-2010','commons-almenara-2014','foto-almenara-2022','municipal-02b-2020','aparici-casva7-2025'],detail};
  const qa={surfaces:[],wallBases:[],portals:[],routes:[],floorSamples:[],buildings:[],crowns:[],features:[]};
  const gateSpecs=[
   {id:'acceso',regionId:'armas',coordinate:[-.277222,39.6759601],yaw:-1.61694156,width:3.3,height:4.65,depth:3.7,top:6.8,period:'unknown',type:'segmental'},
   ALMENARA_SPEC,
-  {id:'puerta-san-fernando',regionId:'san-fernando',coordinate:[-.2780262,39.6759438],yaw:-1.58285553,width:3.05,height:4.35,depth:3.5,top:7.3,period:'unknown',type:'round'}
+  {id:'puerta-san-fernando',regionId:'san-fernando',coordinate:[-.2780262,39.6759438],yaw:-1.58285553,width:3.05,height:3.47,depth:1.65,top:8.48,period:'unknown',type:'segmental'}
  ];
  const museumSource=MAPPED_BUILDINGS.find(b=>b.id==='180732338');
  const museumPlan=(data.buildings||[]).find(b=>b.id===museumSource.id)||museumSource;
@@ -234,7 +237,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  for(let i=0;i<world.length-1;i++){
   const a=world[i],b=world[i+1],cx=(a.x+b.x)/2,cz=(a.z+b.z)/2,r=regionAt(cx,cz),length=Math.hypot(b.x-a.x,b.z-a.z);
   if(length<.07)continue;
-  if(isEastPerimeterSegment(outline[i],outline[i+1])||isSanFernandoPerimeterSegment(outline[i],outline[i+1])){perimeterArc+=length;stats.perimeterLengthM+=length;continue;}
+  if(isRefectorioPerimeter(outline[i],outline[i+1])||isEastPerimeterSegment(outline[i],outline[i+1])||isSanFernandoPerimeterSegment(outline[i],outline[i+1])){perimeterArc+=length;stats.perimeterLengthM+=length;continue;}
   const nx=-(b.z-a.z)/length,nz=(b.x-a.x)/length,inward=inside(cx+nx*3,cz+nz*3,world)?1:-1,northFace=-inward*nz<-.34,southFace=-inward*nz>.34;
   let height=4.3,thickness=2.25,fabric='stone',crown=null,broken=true;
   if(r==='dos-mayo'){height=northFace?4.25:4.85;thickness=2.9;if(northFace)crown={height:.91,spacing:1.92,width:.84,slits:true,loss:.04};}
@@ -264,7 +267,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  };
  const allWays=data.castleWalls||[];
  for(const source of allWays){
-  if(String(source.id)==='733219598')continue; // Surveyed western annex, with open apertures.
+  if(['733219598','733219595'].includes(String(source.id)))continue; // Surveyed western annex, with open apertures.
   if(CIUDADELA_REPLACED_WALL_IDS.has(String(source.id))||SAN_FERNANDO_REPLACED_WALL_IDS.has(String(source.id)))continue;
   if(FORUM_REPLACED_WALL_IDS.has(String(source.id)))continue;
   if(EAST_REPLACED_WALL_IDS.includes(String(source.id))||EAST_EXTERIOR_REPLACED_WALL_IDS.has(String(source.id)))continue;
@@ -282,10 +285,8 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    const a=points[i],b=points[i+1],mid={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
    if(distanceToOutline(mid,world)<.5&&distanceToOutline(a,world)<.7&&distanceToOutline(b,world)<.7){stats.duplicateSegmentsSkipped++;continue;}
    if(!inside(mid.x,mid.z,world)){stats.outsideSegmentsSkipped++;continue;}
-   const tower=String(source.id)==='82898193'&&i>=9&&i<=15;
-   if(tower)continue; // Replaced by the round, bonded projection of San Fernando.
-   const towerReturn=String(source.id)==='82898193'&&(i===8||i===16);
-   wall([a,b],{height:towerReturn?6.1:h,thickness:roman?.68:h<.5?.8:source.id==='733215258'?2.7:1.55,period:roman?'ancient':'unknown',regionId:roman?'armas':null,component,seed:(idNum%1737)+i*11,broken:!roman&&h>1.5,coursed:false,fabric:roman?'forum-stone':null,topCap:['733215258','733215259'].includes(String(source.id))?almenaraWallTop:null});accepted=true;
+   if(String(source.id)==='82898193'&&i>=1)continue; // Portal shoulders, northern wall, Moneda and south return.
+   wall([a,b],{height:h,thickness:roman?.68:h<.5?.8:source.id==='733215258'?2.7:1.55,period:roman?'ancient':'unknown',regionId:roman?'armas':null,component,seed:(idNum%1737)+i*11,broken:!roman&&h>1.5,coursed:false,fabric:roman?'forum-stone':null,topCap:['733215258','733215259'].includes(String(source.id))?almenaraWallTop:null});accepted=true;
   }
   if(accepted){stats.wallWayCount++;if(roman)stats.romanWallWays++;}
  }
@@ -339,6 +340,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  }
  // A portal has a genuine opening through the curtain; no black blocking cube.
  function portal(g){
+  if(g.id==='puerta-san-fernando')return buildRefectorio({batch,keyFor,project,heightAt,gate:g,qa,stats,detail});
   if(g.id==='puerta-almenara')return buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail});
   const key=keyFor(g.regionId,g.id,g.period,'stone'),ashlar=keyFor(g.regionId,g.id,g.period,'ashlar'),c=Math.cos(g.yaw),s=Math.sin(g.yaw),r=g.width/2,thick=.73,spring=g.height-r,outer=r+thick;
   const tr=(x,y,z)=>[g.x+x*c+z*s,g.base+y,g.z-x*s+z*c];
@@ -469,6 +471,10 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    qa.buildings.push({id:building.id,component:'antiquarium',base:museum.floor,top:museum.floor+museum.roofY(museum.depth(museum.length))+.18,eaveHeight:museum.floor+museum.roofY(0),period:'modern',terrainMaximum:museum.floor-.13,roof:{type:'pitched',source:'levante-antiquarium-2022',elevation:'visual-estimate'},polygon:museum.poly});
    stats.mappedBuildings++;continue;
   }
+  if(String(building.id)==='733215254'){
+   qa.buildings.push(buildRefectorioHouse({THREE,batch,keyFor,project,heightAt,building,detail}));
+   stats.mappedBuildings++;continue;
+  }
   if(EAST_REPLACED_BUILDING_IDS.has(String(building.id)))continue;
   let poly=from(building.coordinates);if(poly.length>2&&Math.hypot(poly[0].x-poly.at(-1).x,poly[0].z-poly.at(-1).z)<.02)poly=poly.slice(0,-1);
   const center={x:poly.reduce((s,p)=>s+p.x,0)/poly.length,z:poly.reduce((s,p)=>s+p.z,0)/poly.length},regionId=regionAt(center.x,center.z),ruin=building.kind==='ruins',component='edificio-'+building.id;
@@ -517,7 +523,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   const p=project(...region.coordinates);return{id:region.id,label:region.label,coordinate:region.coordinates,period:'unknown',planConfidence:'visitor segmentation of current mapped structures; no newly surveyed polygon',bounds:box,center:new THREE.Vector3(p.x,heightAt(p.x,p.z),p.z)};
  });
  const focuses={},sourceStops=new Map((visitData?.stops||[]).map(stop=>[stop.id,stop]));
- const componentFor={acceso:['acceso'],'puerta-almenara':['puerta-almenara','almenara-suelo'],'puerta-san-fernando':['puerta-san-fernando'],foro:['foro','templo','curia','basilica','tabernae'],templo:['templo'],curia:['curia'],basilica:['basilica'],'cisterna-foro':['cisterna-foro'],'cisterna-norte':['templo'],inscripcion:['foro'],antiquarium:['antiquarium']};
+ const componentFor={acceso:['acceso'],'puerta-almenara':['puerta-almenara','almenara-suelo'],'puerta-san-fernando':['puerta-san-fernando','refectorio-lienzo','refectorio-puerta-norte'],'torre-moneda':['torre-moneda','refectorio-lienzo'],foro:['foro','templo','curia','basilica','tabernae'],templo:['templo'],curia:['curia'],basilica:['basilica'],'cisterna-foro':['cisterna-foro'],'cisterna-norte':['templo'],inscripcion:['foro'],antiquarium:['antiquarium']};
  for(const id of antiquariumViews)componentFor[id]=id==='antiquarium'?['antiquarium','antiquarium-plaza']:['antiquarium-coleccion','antiquarium'];
  for(const stop of EAST_STOPS)componentFor[stop.id]=stop.featureIds.flatMap(id=>[id,id+'-floor']);
  for(const[id,label,regionId,coordinates,radius]of DEFAULT_STOPS){
@@ -536,17 +542,32 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(id==='acceso'){offset.splice(0,3,-36,30,-30);closeOffset.splice(0,3,-18,15,-20);}
   if(id==='foro'){offset.splice(0,3,-50,62,-60);closeOffset.splice(0,3,-26,26,-34);}
   if(id==='puerta-almenara'){offset.splice(0,3,-24,7.5,8);closeOffset.splice(0,3,-15,1.4,4.5);}
-  if(id==='puerta-san-fernando'){offset.splice(0,3,34,24,11);closeOffset.splice(0,3,19,11,7);}
+
   // Clamp both camera heights to the supplied mesh for every preset.
   for(const v of[offset,closeOffset])v[1]=Math.max(v[1],heightAt(target.x+v[0],target.z+v[2])+4-target.y);
   const eastCamera=applyEastCamera({id,target,offset,closeOffset,heightAt,project,eastQA:qa.east});
   const westernCamera=westView(id,target,offset,closeOffset,focusBounds,project,heightAt,qa.ciudadela);
+  const sectorView=id==='puerta-san-fernando'||id==='torre-moneda';
+  let sectorNear;
+  if(sectorView){
+   const tower=id==='torre-moneda';
+   if(tower)target.set(p.x,qa.refectorio.towerY-2.0,p.z);
+   else {
+    const yard=project(-.27829,39.675745);
+    target.set(yard.x,heightAt(yard.x,yard.z)+1.8,yard.z);
+   }
+   const closePoint=tower?p:project(...gateSpecs[2].coordinate);
+   sectorNear=new THREE.Vector3(closePoint.x,tower?qa.refectorio.towerY-2.0:qa.refectorio.gateBase+3.35,closePoint.z);
+   offset.splice(0,3,...(tower?[-26,16,-31]:[10,43,-65]));
+   closeOffset.splice(0,3,...(tower?[-18,-.6,-7]:[-20,.45,-2.9]));
+   for(const [vector,tgt] of [[offset,target],[closeOffset,sectorNear]])vector[1]=Math.max(vector[1],heightAt(tgt.x+vector[0],tgt.z+vector[2])+1.65-tgt.y);
+  }
   const galleryView=museum.views[id];
   if(galleryView){
    target.fromArray(galleryView.target);
    for(const [out,eye] of [[offset,galleryView.eye],[closeOffset,galleryView.near]])out.splice(0,3,...eye.map((n,i)=>n-(out===closeOffset&&galleryView.nearTarget?galleryView.nearTarget:galleryView.target)[i]));
   }
-  focuses[id]={id,label:source?.title||source?.label||label,regionId,coordinates:coord,target,offset,closeOffset,bounds:focusBounds,sourceConfidence:source?.coordinateConfidence||'approximate documented sector',components:componentFor[id]||[],kind:REGION_DEFS.some(r=>r.id===id)?'precinct':id==='conjunto'?'overview':'feature',...eastCamera,...westernCamera,...(galleryView?{fitBounds:false,closeScale:false,interiorView:galleryView.interior,requiresSection:false,closeTarget:galleryView.nearTarget&&new THREE.Vector3(...galleryView.nearTarget),fov:galleryView.fov}:{})};
+  focuses[id]={id,label:source?.title||source?.label||label,regionId,coordinates:coord,target,offset,closeOffset,bounds:focusBounds,sourceConfidence:source?.coordinateConfidence||'approximate documented sector',components:componentFor[id]||[],kind:REGION_DEFS.some(r=>r.id===id)?'precinct':id==='conjunto'?'overview':'feature',...eastCamera,...westernCamera,...(sectorView?{fitBounds:false,closeScale:false,closeTarget:sectorNear,markerTarget:sectorNear,fov:51}:{}),...(galleryView?{fitBounds:false,closeScale:false,interiorView:galleryView.interior,requiresSection:false,closeTarget:galleryView.nearTarget&&new THREE.Vector3(...galleryView.nearTarget),fov:galleryView.fov}:{})};
  }
  // Subtle ground ring marks the selected *visit point*; it does not pretend to
  // outline an excavation for which no georeferenced plan exists.
@@ -565,11 +586,11 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  }
  function selectFocus(id){
   selected=id&&focuses[id]?id:null;applyMaterials();marker.visible=!!selected&&selected!=='conjunto'&&!focuses[selected]?.interiorView;
-  if(marker.visible){const f=focuses[selected],p=f.target,r=f.kind==='precinct'?8.2:3.8,positions=[];for(let i=0;i<=80;i++){const a=i*TAU/80,x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r;positions.push(x,heightAt(x,z)+.23,z);}markerGeometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));markerGeometry.computeBoundingSphere();}
+  if(marker.visible){const f=focuses[selected],p=f.markerTarget||f.target,r=f.kind==='precinct'?8.2:3.8,positions=[];for(let i=0;i<=80;i++){const a=i*TAU/80,x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r;positions.push(x,heightAt(x,z)+.23,z);}markerGeometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));markerGeometry.computeBoundingSphere();}
   return selected?focuses[selected]:null;
  }
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';applyMaterials();return readingMode;}
  stats.triangles=0;stats.meshes=0;group.traverse(o=>{if(o.isMesh){stats.meshes++;stats.triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;}});
- group.userData={id:'castle',label:'Castillo de Sagunto',interpretation:true,cartographicOutline:true,currentMasks:east.currentMasks,vegetationExclusions:[...east.vegetationExclusions,...WEST_MAP_EXCLUSIONS.map(poly=>poly.map(c=>project(...c)))],visit:{focuses,regions,bounds,stats,selectFocus,setReadingMode,getState:()=>({selected,readingMode}),qa,plan:{east:east.qa}},ownedResources:{materials:resources.materials,textures:resources.textures},metadata:{plan:'Mapped present-day footprints and walls; eastern crujias, interior remains, Daoiz chamber and descending Tres Castellets curtain registered to OSM/PNOA',fabric:'Surviving temple foundations distinguished from restitutions; three curia steps and fragment groups; thin Almenara facade with chamber, rear arch and physical openings; eastern roofless crujias with physical doorways, two-level northern wall walk and longitudinal stair; joined round tower with blocked exterior arch; low hollow Daoiz machine-gun position; mapped descending Tres Castellets wall and existing portillos; differentiated interior remains',west:'San Fernando west curtain, postern and access ramp; Ciudadela ditch, curved bastion, visible magazines, ruined rooms and optical tower. Ground derived from ICV 2015 LiDAR MDT01.',elevations:'Wall elevations approximate from photographs; footprints mapped; telegraph width 5.7 m from IPCE inventory; no complete historical reconstruction',cisternaNorte:'Sector focus only; no invented footprint',selection:'Camera itinerary; not a walking accessibility route'}};
+ group.userData={id:'castle',label:'Castillo de Sagunto',interpretation:true,cartographicOutline:true,currentMasks:east.currentMasks,vegetationExclusions:[centralBounds.map(c=>project(...c)),...east.vegetationExclusions,...WEST_MAP_EXCLUSIONS.map(poly=>poly.map(c=>project(...c)))],visit:{focuses,regions,bounds,stats,selectFocus,setReadingMode,getState:()=>({selected,readingMode}),qa,plan:{east:east.qa}},ownedResources:{materials:resources.materials,textures:resources.textures},metadata:{plan:'Mapped present-day footprints and walls; eastern crujias, interior remains, Daoiz chamber and descending Tres Castellets curtain registered to OSM/PNOA',fabric:'Surviving temple foundations distinguished from restitutions; three curia steps and fragment groups; thin Almenara facade with chamber, rear arch and physical openings; eastern roofless crujias with physical doorways, two-level northern wall walk and longitudinal stair; joined round tower with blocked exterior arch; low hollow Daoiz machine-gun position; mapped descending Tres Castellets wall and existing portillos; differentiated interior remains',west:'San Fernando west curtain, postern and access ramp; Ciudadela ditch, curved bastion, visible magazines, ruined rooms and optical tower. Ground derived from ICV 2015 LiDAR MDT01.',elevations:'Wall elevations approximate from photographs; footprints mapped; telegraph width 5.7 m from IPCE inventory; no complete historical reconstruction',cisternaNorte:'Sector focus only; no invented footprint',selection:'Camera itinerary; not a walking accessibility route'}};
  return group;
 }
