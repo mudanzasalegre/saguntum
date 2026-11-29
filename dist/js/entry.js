@@ -1,4 +1,5 @@
-import {startRenderSession,wantsPlan,retry3D} from './render-session.js';
+import {startRenderSession,wantsPlan,retry3D,atlasSafeMode,chooseAtlasProfile} from './render-session.js';
+import {compatibilityUrl} from './atlas-render-policy.js';
 startRenderSession();
 // Each reading of the atlas owns the single WebGL context of its document.
 // A full transition also releases GPU resources on memory-constrained Safari.
@@ -31,6 +32,8 @@ if (simulator) {
   const fallback=document.getElementById('fallback');
   const retry=document.createElement('button');
   retry.id='retry-atlas-3d';retry.type='button';retry.className='text-button';retry.textContent='Reintentar vista 3D';retry.onclick=retry3D;fallback.append(retry);
+  const streamed=document.createElement('button');streamed.id='atlas-streamed-3d';streamed.type='button';streamed.className='text-button';streamed.textContent='Abrir esta visita en 3D progresivo (Simulador)';streamed.onclick=()=>location.assign(compatibilityUrl(location.href));fallback.append(streamed);
+  const profile=document.createElement('button');profile.type='button';profile.className='text-button';profile.textContent=atlasSafeMode()?'Calidad 3D: segura · volver a automática':'Calidad 3D: automática · probar modo seguro';profile.onclick=()=>chooseAtlasProfile(!atlasSafeMode());document.getElementById('layers-panel')?.append(profile);
   if(wantsPlan()){
     fallback.querySelector('h2').textContent='Visita en plano';
     fallback.querySelector('p').textContent='Puedes recorrer las paradas y consultar su historia en el plano.';
@@ -38,6 +41,6 @@ if (simulator) {
   import('./app.js').catch(()=>{
     document.getElementById('loading').classList.add('loaded');fallback.hidden=false;
     fallback.querySelector('h2').textContent='No se pudo abrir el Atlas';
-    fallback.querySelector('p').textContent='Comprueba la conexión y vuelve a cargar la visita.';
+    fallback.querySelector('p').textContent='Comprueba la conexión, reintenta el 3D o abre esta visita en el Simulador.';
   });
 }

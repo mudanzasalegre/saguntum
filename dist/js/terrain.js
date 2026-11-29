@@ -1,5 +1,6 @@
 import {naturalPixels,terrainTint} from './atlas-appearance.js';
 import * as THREE from 'three';
+import {textureDimensions} from './atlas-render-policy.js';
 export function createHeightSampler(data){
  const {width,height,elevations,bounds}=data;
  return function(x,z){
@@ -86,10 +87,30 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
  const sample=(x,z)=>surfaceHeight?surfaceHeight(x,z,heightAt(x,z)):heightAt(x,z);
  // A geographic crop as a sculpted landscape. Elliptical border is presentation only.
  const {geometry:geo,border,meshHeightAt}=buildTerrainGeometry(data,sample,patches,{...meshOptions,shape}),segments=border.length;
- let photo;try{photo=await new THREE.TextureLoader().loadAsync(photoUrl);}catch(error){geo.dispose();throw error;}photo.colorSpace=THREE.SRGBColorSpace;photo.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
- const c=document.createElement('canvas');c.width=photo.image.width;c.height=photo.image.height;const ctx=c.getContext('2d');ctx.drawImage(photo.image,0,0,c.width,c.height);
- const pixels=ctx.getImageData(0,0,c.width,c.height);naturalPixels(pixels.data);
- ctx.putImageData(pixels,0,0);const natural=new THREE.CanvasTexture(c);natural.colorSpace=THREE.SRGBColorSpace;natural.anisotropy=photo.anisotropy;
+ let photo,natural,textureWarning=null;
+ try{
+  photo=await new THREE.TextureLoader().loadAsync(photoUrl);
+  const limit=Math.min(renderer.capabilities.maxTextureSize,renderer.atlasProfile?.textureSize??4096);
+  const [width,height]=textureDimensions(photo.image.width,photo.image.height,limit);
+  if(width!==photo.image.width||height!==photo.image.height){
+   const scaled=document.createElement('canvas');scaled.width=width;scaled.height=height;
+   const context=scaled.getContext('2d');if(!context)throw Error('Canvas de ortofoto no disponible');
+   context.drawImage(photo.image,0,0,width,height);photo.image=scaled;photo.needsUpdate=true;
+  }
+  photo.colorSpace=THREE.SRGBColorSpace;photo.anisotropy=Math.min(renderer.atlasProfile?.safe?2:8,renderer.capabilities.getMaxAnisotropy());
+  try{
+   const c=document.createElement('canvas');c.width=width;c.height=height;
+   const ctx=c.getContext('2d',{willReadFrequently:true});if(!ctx)throw Error('Canvas de color no disponible');
+   ctx.drawImage(photo.image,0,0,width,height);
+   for(let y=0;y<height;y+=128){const pixels=ctx.getImageData(0,y,width,Math.min(128,height-y));naturalPixels(pixels.data);ctx.putImageData(pixels,0,y);}
+   natural=new THREE.CanvasTexture(c);natural.colorSpace=THREE.SRGBColorSpace;natural.anisotropy=photo.anisotropy;
+  }catch(error){textureWarning=String(error.message||error);natural=photo;}
+ }catch(error){
+  photo?.dispose();textureWarning=String(error.message||error);
+  // An unavailable orthophoto must not prevent the geometry from opening.
+  photo=new THREE.DataTexture(new Uint8Array([170,165,145,255]),1,1);photo.colorSpace=THREE.SRGBColorSpace;photo.needsUpdate=true;natural=photo;
+ }
+ group.userData.textureWarning=textureWarning;
  const mat=new THREE.MeshStandardMaterial({map:natural,roughness:1,color:terrainTint});const mesh=new THREE.Mesh(geo,mat);mesh.receiveShadow=true;group.add(mesh);
  // Below-floor skirts connect foundations to the tiny mesh accommodations.
  // They stop below thresholds and never close an arcade or a courtyard above ground.

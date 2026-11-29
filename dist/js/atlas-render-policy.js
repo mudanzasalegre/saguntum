@@ -1,0 +1,41 @@
+// Pure graphics policy, independently testable without a GPU.
+export function atlasProfile({width=1,height=1,dpr=1,coarse=false,memory,threads,maxTextureSize=4096,safe=false}={}){
+ const mobile=coarse||Math.min(width,height)<=760;
+ const constrained=(Number.isFinite(memory)&&memory<=4)||(Number.isFinite(threads)&&threads<=4)||maxTextureSize<4096;
+ const maxPixels=safe?750000:mobile?(constrained?1450000:2300000):4400000;
+ const maxRatio=safe?1:mobile?(constrained?1.45:1.75):1.6;
+ const ceiling=Math.min(Math.max(.1,dpr),maxRatio,Math.sqrt(maxPixels/Math.max(1,width*height)));
+ const initialRatio=Math.min(ceiling,safe?.8:mobile?1:1.6);
+ const minRatio=Math.min(ceiling,.55);
+ const textureSize=Math.max(1,Math.min(maxTextureSize,safe?1024:mobile?(Number.isFinite(memory)&&memory>=6&&!constrained?4096:2048):4096));
+ const shadowSize=Math.min(maxTextureSize,safe?512:mobile?1024:2048);
+ return {mobile,constrained,safe,maxPixels,ceiling,initialRatio,minRatio,textureSize,shadowSize,shadows:!safe,concurrency:safe?2:mobile?4:8};
+}
+export function contextAttempts(mobile,safe){
+ const primary={antialias:!mobile&&!safe,powerPreference:safe?'low-power':mobile?'default':'high-performance'};
+ const fallback={antialias:false,powerPreference:'default'};
+ return primary.antialias===fallback.antialias&&primary.powerPreference===fallback.powerPreference?[primary]:[primary,fallback];
+}
+export function nextAtlasRatio(profile,ratio,fps,stableWindows){
+ if(!Number.isFinite(fps))return ratio;
+ if(fps<27)return Math.max(profile.minRatio,ratio*.82);
+ if(fps>=53&&stableWindows>=3)return Math.min(profile.ceiling,ratio+.12);
+ return ratio;
+}
+export function textureDimensions(width,height,limit){
+ const scale=Math.min(1,limit/Math.max(1,width,height));
+ return [Math.max(1,Math.floor(width*scale)),Math.max(1,Math.floor(height*scale))];
+}
+export async function boundedMap(items,limit,fn){
+ const result=new Array(items.length);let cursor=0,failed=false;
+ async function worker(){while(!failed&&cursor<items.length){const i=cursor++;try{result[i]=await fn(items[i],i);}catch(error){failed=true;throw error;}}}
+ await Promise.all(Array.from({length:Math.min(items.length,Math.max(1,limit|0))},worker));return result;
+}
+export function compatibilityUrl(href){
+ const u=new URL(href);const route=u.hash.slice(1),[place,...stop]=route.split('/');
+ const overviews=['','atlas','overview','forum','sagunto','puerto','coast','marjal','almarda','palancia'];
+ const regionEntry={sagunto:'plaza-mayor',forum:'castle/foro',puerto:'horno',coast:'grau-vell',marjal:'marjal-moros',almarda:'dunas-almarda',palancia:'rio-palancia'};
+ u.searchParams.delete('vista');u.searchParams.delete('atlas3d');
+ const destination=overviews.includes(place)?regionEntry[place]||'':[place,...stop].join('/');
+ u.hash='simulador'+(destination?'/'+destination:'');return u.href;
+}
