@@ -1,44 +1,45 @@
-import {startRenderSession,wantsPlan,retry3D,atlasSafeMode,chooseAtlasProfile} from './render-session.js';
-import {compatibilityUrl} from './atlas-render-policy.js';
+import {startRenderSession,wantsPlan,retry3D,atlasSafeMode,chooseAtlasProfile,chooseProgressiveAtlas,recoverAtlas3D,goToPlan} from './render-session.js';
+import {atlasEngine,atlasLink} from './atlas-render-policy.js';
 startRenderSession();
 // Each reading of the atlas owns the single WebGL context of its document.
 // A full transition also releases GPU resources on memory-constrained Safari.
-const simulatorRoute = () => /^#simulador(?:\/|$)/.test(location.hash);
-const simulator = simulatorRoute();
+const engine=atlasEngine(location.href),simulator=engine==='simulator',progressive=engine==='progressive';
 const back = document.getElementById('sim-return');
 const inVisit = () => {
   try { return !!sessionStorage.getItem('saguntum-territorial-visit') && !['', '#atlas'].includes(location.hash); }
   catch { return false; }
 };
-if (!simulator) back.hidden = !inVisit();
+if (!simulator&&!progressive) back.hidden = !inVisit();
 window.addEventListener('hashchange', event => {
-  if (simulatorRoute() !== simulator) {
+  if (atlasEngine(location.href)!==engine) {
     event.stopImmediatePropagation();
     location.reload();
-  } else if (!simulator) back.hidden = !inVisit();
+  } else if (!simulator&&!progressive) back.hidden = !inVisit();
 }, true);
-if (simulator) {
+if (simulator||progressive) {
   document.documentElement.classList.add('territorial');
-  import('./territory.js').then(module => module.openSimulator()).catch(error => {
+  import('./territory.js').then(module => module.openSimulator({atlasMode:progressive})).catch(error => {
     console.error(error);
     if(window.territoryStatus?.recover){window.territoryStatus.recover(error.message);return;}
+    if(progressive&&!wantsPlan()){goToPlan();return;}
     const status = document.getElementById('sim-status') || document.getElementById('loading-status');
     status.textContent = 'No se pudo abrir el territorio. Comprueba la conexión.';
     const link = document.createElement('a');
-    link.href = '#atlas'; link.textContent = ' Volver al Atlas';
+    link.href=atlasLink(location.href,'auto',progressive?location.hash:'#atlas');link.textContent=' Volver al Atlas completo';
     status.append(link);
   });
 } else {
   const fallback=document.getElementById('fallback');
   const retry=document.createElement('button');
   retry.id='retry-atlas-3d';retry.type='button';retry.className='text-button';retry.textContent='Reintentar vista 3D';retry.onclick=retry3D;fallback.append(retry);
-  const streamed=document.createElement('button');streamed.id='atlas-streamed-3d';streamed.type='button';streamed.className='text-button';streamed.textContent='Abrir esta visita en 3D progresivo (Simulador)';streamed.onclick=()=>location.assign(compatibilityUrl(location.href));fallback.append(streamed);
+  const streamed=document.createElement('button');streamed.id='atlas-streamed-3d';streamed.type='button';streamed.className='text-button';streamed.textContent='Abrir esta visita en Atlas 3D compatible';streamed.onclick=chooseProgressiveAtlas;fallback.append(streamed);
   const profile=document.createElement('button');profile.type='button';profile.className='text-button';profile.textContent=atlasSafeMode()?'Calidad 3D: segura · volver a automática':'Calidad 3D: automática · probar modo seguro';profile.onclick=()=>chooseAtlasProfile(!atlasSafeMode());document.getElementById('layers-panel')?.append(profile);
+  const compat=document.createElement('button');compat.type='button';compat.className='text-button';compat.textContent='Atlas 3D compatible · motor progresivo';compat.onclick=chooseProgressiveAtlas;document.getElementById('layers-panel')?.append(compat);
   if(wantsPlan()){
     fallback.querySelector('h2').textContent='Visita en plano';
     fallback.querySelector('p').textContent='Puedes recorrer las paradas y consultar su historia en el plano.';
   }
-  import('./app.js').catch(()=>{
+  import('./app.js').catch(error=>{console.error('Atlas module',error);if(!wantsPlan()){recoverAtlas3D(error.message);return;}
     document.getElementById('loading').classList.add('loaded');fallback.hidden=false;
     fallback.querySelector('h2').textContent='No se pudo abrir el Atlas';
     fallback.querySelector('p').textContent='Comprueba la conexión, reintenta el 3D o abre esta visita en el Simulador.';

@@ -1,63 +1,33 @@
-/* WebKit may terminate the web-content process before dispatching a WebGL event.
- * A tab-scoped marker distinguishes an interrupted startup from a clean navigation.
- * The URL also lets someone open an affected visit directly without allocating a GPU. */
-const simulator=()=>/^#simulador(?:\/|$)/.test(location.hash);
-const sessionKey=()=>simulator()?'saguntum-render-start-v1':'saguntum-atlas-render-start-v2';
+// Separate startup markers for the detailed Atlas, compatible Atlas and Simulator.
+import {atlasEngine,atlasLink,atlasRecoveryLink} from './atlas-render-policy.js';
+const engine=()=>atlasEngine(location.href);
+const sessionKey=()=>({simulator:'saguntum-render-start-v1',progressive:'saguntum-atlas-progressive-start-v1',atlas:'saguntum-atlas-render-start-v2'})[engine()];
+const route=()=>location.pathname+({simulator:'#simulador',progressive:'#atlas-progressive',atlas:'#atlas-document'})[engine()];
 let key=sessionKey(),armed=false,firstFrame=null,navigating=false;
-const route=()=>location.pathname+(simulator()?'#simulador':'#atlas-document');
-export const atlasSafeMode=()=>!simulator()&&new URL(location.href).searchParams.get('atlas3d')==='seguro';
-function profileUrl(safe){const u=urlFor(false);if(safe)u.searchParams.set('atlas3d','seguro');else u.searchParams.delete('atlas3d');return u;}
+export const atlasSafeMode=()=>engine()==='atlas'&&new URL(location.href).searchParams.get('atlas3d')==='seguro';
 export const wantsPlan=()=>new URL(location.href).searchParams.get('vista')==='plano';
-function forget(){
-  armed=false;firstFrame=null;
-  try{sessionStorage.removeItem(key);}catch{}
-}
-function urlFor(plan){
-  const url=new URL(location.href);
-  if(plan)url.searchParams.set('vista','plano');else url.searchParams.delete('vista');
-  return url;
-}
+function forget(){armed=false;firstFrame=null;try{sessionStorage.removeItem(key);}catch{}}
+function planUrl(plan){const u=new URL(location.href);if(plan)u.searchParams.set('vista','plano');else u.searchParams.delete('vista');return u.href;}
+function saveMarker(backend){if(!armed)return;try{sessionStorage.setItem(key,JSON.stringify({route:route(),time:Date.now(),backend,safe:atlasSafeMode()}));}catch{}}
 export function startRenderSession(){
-  key=sessionKey();
-  if(wantsPlan()){forget();return;}
-  try{
-    const previous=JSON.parse(sessionStorage.getItem(key)||'null'),now=Date.now();
-    if(previous?.route===route()&&now>=previous.time&&now-previous.time<240000){
-      if(!simulator()){
-        if(atlasSafeMode()||previous.safe){forget();history.replaceState(history.state,'',urlFor(true));return;}
-        history.replaceState(history.state,'',profileUrl(true));
-      }else if(previous.backend==='webgpu'){
-        sessionStorage.setItem('saguntum-renderer-failure-v4','El arranque anterior de WebGPU se interrumpió.');
-      }else{forget();history.replaceState(history.state,'',urlFor(true));return;}
-    }
-    sessionStorage.setItem(key,JSON.stringify({route:route(),time:now,safe:atlasSafeMode()}));
-    armed=true;
-  }catch{}
-  window.addEventListener('pagehide',forget,{once:true});
+ key=sessionKey();if(wantsPlan()){forget();return;}
+ try{
+  const previous=JSON.parse(sessionStorage.getItem(key)||'null'),now=Date.now();
+  if(previous?.route===route()&&now>=previous.time&&now-previous.time<240000){
+   if(engine()==='atlas'){
+    const next=atlasSafeMode()||previous.safe?atlasLink(location.href,'progressive'):atlasRecoveryLink(location.href);
+    forget();history.replaceState(history.state,'',next);return startRenderSession();
+   }else if(previous.backend==='webgpu')sessionStorage.setItem('saguntum-renderer-failure-v4','El arranque anterior de WebGPU se interrumpió.');
+   else{forget();history.replaceState(history.state,'',planUrl(true));return;}
+  }
+  armed=true;saveMarker();
+ }catch{}
+ window.addEventListener('pagehide',forget,{once:true});
 }
-export function startingBackend(backend){
-  if(!armed)return;
-  try{sessionStorage.setItem(key,JSON.stringify({route:route(),time:Date.now(),backend,safe:atlasSafeMode()}));}catch{}
-}
-export function markRendered(){
-  if(!armed)return;
-  const now=performance.now();
-  if(firstFrame===null)firstFrame=now;
-  // A first canvas paint can still precede shadow/texture upload and compilation.
-  if(now-firstFrame>10000)forget();
-}
-export function goToPlan(){
-  if(wantsPlan())return;
-  forget();location.replace(urlFor(true).href);
-}
-export function recoverAtlas3D(reason){
-  if(navigating||wantsPlan()||simulator())return;
-  navigating=true;console.warn('Atlas 3D: '+String(reason).slice(0,240));forget();
-  location.replace((atlasSafeMode()?urlFor(true):profileUrl(true)).href);
-}
-export function chooseAtlasProfile(safe){forget();location.replace(profileUrl(safe).href);}
-export function retry3D(){
-  forget();
-  if(!simulator()){location.replace(profileUrl(wantsPlan()||atlasSafeMode()).href);return;}
-  if(wantsPlan())location.replace(urlFor(false).href);else location.reload();
-}
+export function startingBackend(backend){saveMarker(backend);}
+export function markRendered(){if(!armed)return;const now=performance.now();if(firstFrame===null)firstFrame=now;if(now-firstFrame>10000)forget();}
+export function goToPlan(){if(wantsPlan()||navigating)return;navigating=true;forget();location.replace(planUrl(true));}
+export function recoverAtlas3D(reason){if(navigating||wantsPlan()||engine()!=='atlas')return;navigating=true;console.warn('Atlas 3D: '+String(reason).slice(0,240));forget();location.replace(atlasRecoveryLink(location.href));}
+export function chooseAtlasProfile(safe){forget();location.replace(atlasLink(location.href,safe?'safe':'auto'));}
+export function chooseProgressiveAtlas(){forget();location.replace(atlasLink(location.href,'progressive'));}
+export function retry3D(){forget();if(engine()==='atlas'){location.replace(atlasLink(location.href,wantsPlan()||atlasSafeMode()?'safe':'auto'));return;}if(wantsPlan())location.replace(planUrl(false));else location.reload();}

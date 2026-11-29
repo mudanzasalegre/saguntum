@@ -1,13 +1,10 @@
-# Atlas: arranque 3D adaptativo y recuperación móvil (candidato posterior a v55)
-
-Base: e91270f7e3f44d9324ebef7fccb6e9c85fbf6eb8 (Sites v55). Incidencia: el Atlas no muestra 3D en varios móviles mientras el Simulador sí. No se dispone de logs del dispositivo afectado.
-
-- Atlas anterior: antialias siempre, DPR fijo, mapa de sombras inicial de 1536/2048, construcción de todo un ámbito antes del primer render, carga simultánea de metadatos, dos ortofotos en memoria y un ImageData completo.
-- Perfil gráfico independiente del layout; reconoce iPad/táctiles en horizontal. WebGL2 sin MSAA móvil; en escritorio, reintento sin MSAA. Perfil seguro sin sombras, ortofoto limitada a 1024 y máximo de 750 000 píxeles de salida. Perfil normal conserva la geometría detallada y adapta la resolución según intervalos de render. No obliga WebGPU en Atlas.
-- Carga concurrente de JSON limitada a 2/4/8. El modo seguro simplifica sólo fachadas genéricas y vegetación procedural. La ortofoto respeta el límite de textura y se procesa por franjas; un fallo de imagen no impide abrir la geometría.
-- Ante fallo de contexto, render o arranque de geometría, reintenta una vez con ?atlas3d=seguro antes de ?vista=plano. Marcador de inicio independiente del Simulador. En Capas se puede regresar a calidad automática. Desde el plano hay acceso explícito al 3D progresivo del Simulador manteniendo lugar y parada.
-- No cambia modelos patrimoniales, inventario, identificadores, ni motor del Simulador. No es una migración completa del Atlas al streaming.
-
+# SAGUNTUM v56 — Mobile Compatibility & Adaptive Rendering
+Base: Sites v55 / GitHub e91270f7e3f44d9324ebef7fccb6e9c85fbf6eb8.
+- Atlas detallado: WebGL2 sin MSAA en táctiles, presupuesto adaptativo de píxeles, texturas y sombras limitadas. No cambia los modelos patrimoniales de v55.
+- Ortofotos tratadas en franjas; si falla la imagen, el relieve sigue visible.
+- 24 contextos arquitectónicos se difieren por ámbito y liberan al desalojar ese ámbito. Guías y planos permanecen disponibles.
+- Recuperación: Atlas detallado → seguro → Atlas 3D compatible con el motor progresivo del Simulador → plano 2D. Un contexto GPU por documento. El cambio de motor conserva el hash de lugar/parada; sesiones separadas.
+- Capas ofrece elección manual. El Atlas compatible mantiene las rutas y el título propio, buscador, guía de paradas, lectura histórica y acceso a la guía detallada. Utiliza la interfaz adaptada del Simulador, no la interfaz editorial clásica exacta. WebGPU sigue sujeto a la política de paridad; WebGL2 es el motor automático de referencia.
+- El Simulador completo conserva su ruta y sesión.
 ## Validación
-
-`node research/mobile-atlas/validate-policy.mjs` verifica perfiles de móvil/tableta/escritorio, presupuestos, textura, antialias, regulación, concurrencia y enlaces. Política equivalente probada localmente. Pendiente prueba integrada de navegador sobre distribución completa, hardware Android/iOS y publicación en Site original. Sin mediciones de FPS o memoria real. Se mantiene SITES_SYNC.md en v55 hasta confirmar despliegue.
+`node research/mobile-atlas/validate-policy.mjs` y `node research/mobile-atlas/validate-v56.mjs`. Pruebas de presupuesto y rutas no son pruebas de GPU física. Pendientes validación de hardware iOS/Android y publicación en el Site original; no se dispone del conector de publicación en esta sesión. SITES_SYNC.md conserva la evidencia de v55 hasta que se confirme un despliegue.

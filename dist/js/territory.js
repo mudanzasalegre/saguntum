@@ -25,18 +25,23 @@ import {guidedTourPanel} from './territory-tour-panel.js';
 import {modelId} from './territory-heritage-models.js';
 import {cameraNearPlane} from './camera-depth.js';
 import {requestedVisitMode} from './visit-presentation.js';
+import {atlasLink,progressiveRoute,compatibilityUrl} from './atlas-render-policy.js';
 
 const $=id=>document.getElementById('sim-'+id);
 const mobile=matchMedia('(max-width:760px), (pointer:coarse)').matches;
 const regions={sagunto:'Sagunto histórico',puerto:'Puerto de Sagunto',coast:'Grau Vell y litoral',palancia:'Río Palancia',marjal:'Marjal dels Moros',almarda:'Dunas de Almardà'};
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const sessionKey='saguntum-territorial-visit';
-function readVisit(){try{return JSON.parse(sessionStorage.getItem(sessionKey));}catch{return null;}}
+const simulatorSessionKey='saguntum-territorial-visit';
 function imageAt(url){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=url;});}
-export async function openSimulator(){
+export async function openSimulator({atlasMode=false}={}){
+  const sessionKey=atlasMode?'saguntum-atlas-compatible-visit':simulatorSessionKey;
+  function readVisit(){try{return JSON.parse(sessionStorage.getItem(sessionKey));}catch{return null;}}
   const start=performance.now(),brand=document.querySelector('.brand').cloneNode(true);
   const fragment=await resource('./simulator.html','text');
   document.body.innerHTML=fragment;$('brand').append(brand);
+  let detailedLink,simulatorLink;
+  if(atlasMode){document.documentElement.classList.add('atlas-compatible');document.querySelector('.sim-top h1').textContent='Atlas 3D compatible';detailedLink=document.querySelector('.sim-atlas');detailedLink.textContent='Atlas completo';simulatorLink=document.createElement('a');simulatorLink.className='sim-atlas';simulatorLink.textContent='Simulador';detailedLink.after(simulatorLink);$('visit').textContent='Guía detallada';document.querySelector('#sim-places .sim-heading h2').textContent='Lugares del Atlas';updateAtlasLinks();}
+  function updateAtlasLinks(){if(atlasMode){detailedLink.href=atlasLink(location.href,'auto');simulatorLink.href=compatibilityUrl(location.href);}}
   const [world,index,mapImage,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),imageAt(territoryBase+'map.jpg'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
   for(const p of places){
@@ -54,7 +59,7 @@ export async function openSimulator(){
   let weather=weatherState();
   let presentationReady=false;
   const flags={buildings:true,heritage:true,streets:true,land:true,labels:true,cars:true,people:true};
-  const status={ready:false,mode:'cargando',places:places.length,registryIssues:inventory.issues,buildings:world.counts.buildingGeometries,routeMetres:index.routeLengthM};
+  const status={ready:false,mode:'cargando',presentation:atlasMode?'atlas-compatible':'simulator',places:places.length,registryIssues:inventory.issues,buildings:world.counts.buildingGeometries,routeMetres:index.routeLengthM};
   window.territoryStatus=status;
   const map=terrainMap({world,network:index,zones,places,image:mapImage,onPoint(x,z,p,stopId){
     tourPanel?.close('map-selection',false);
@@ -91,8 +96,8 @@ export async function openSimulator(){
   }
   function writeLink(replace=false){
     const url=new URL(location.href);
-    url.hash=selected?'simulador/'+$('visit').hash.slice(1):'simulador';
-    if(url.hash!==location.hash)history[replace?'replaceState':'pushState'](null,'',url);
+    url.hash=selected?(atlasMode?'':'simulador/')+$('visit').hash.slice(1):(atlasMode?'atlas':'simulador');
+    if(url.hash!==location.hash)history[replace?'replaceState':'pushState'](null,'',url);updateAtlasLinks();
   }
   function clear(refresh=true){
     if(historical)heritage?.setHistorical(selected.id,false);selected=null;activeStop=null;historical=false;
@@ -116,7 +121,7 @@ export async function openSimulator(){
     const sample=which?.[innerWidth/innerHeight<.85?'portrait':'wide'];
     $('frame').hidden=!nav||(!activeStop&&!views?.exterior);
     $('frame').textContent=activeStop?'Vista del conjunto':(views?.exterior?.label||'Vista cercana');
-    $('visit').href=p.href+(activeStop?'/'+activeStop.id:'');
+    const hash=p.href+(activeStop?'/'+activeStop.id:'');$('visit').href=atlasMode?atlasLink(location.href,'auto',hash):hash;
     if(!move||!nav)return;
     if(activeStop){
       const frame=cameras[p.id]?.[activeStop.id];
@@ -176,14 +181,16 @@ export async function openSimulator(){
   $('prev').onclick=()=>chooseStop(selected.guide.stops[activeStop.number-2]?.id);
   $('next').onclick=()=>chooseStop(selected.guide.stops[activeStop?.number||0]?.id);
   function openLinkedPlace(restored){
-    const [,id,stop]=location.hash.split('/');
+    const linked=atlasMode?progressiveRoute(location.hash):null;
+    const [,simId,simStop]=location.hash.split('/');const id=atlasMode?linked.id:simId,stop=atlasMode?linked.stop:simStop;
+    if(linked?.region){const zone=zones.find(p=>p.region===linked.region);if(zone){select(zone,true);updateAtlasLinks();return true;}}
     if(!byId.has(id))return false;
     const sameView=restored?.camera&&restored.selected===id&&savedStop(restored)===(stop||undefined);
     select(byId.get(id),!sameView,stop);
-    if(stop&&!activeStop)writeLink(true);
+    if(stop&&!activeStop)writeLink(true);updateAtlasLinks();
     return true;
   }
-  window.addEventListener('hashchange',()=>{if(!openLinkedPlace()&&location.hash==='#simulador'){clear();nav?.panorama();focus2D=core;update2D();}});
+  window.addEventListener('hashchange',()=>{if(!openLinkedPlace()&&(location.hash===(atlasMode?'#atlas':'#simulador')||atlasMode&&!location.hash)){clear();nav?.panorama();focus2D=core;update2D();}updateAtlasLinks();});
   $('visit').onclick=save;$('clear').onclick=()=>{tourPanel?.close('selection',false);clear();writeLink();};
   $('frame').onclick=()=>chooseStop(activeStop?null:frames[selected.id]?.exterior?.stop);
   $('circo-current').onclick=()=>chooseStop('circo-conjunto');
@@ -191,7 +198,7 @@ export async function openSimulator(){
   $('history').onclick=()=>{
     const h=selected?.historical;if(!h)return;
     if(selected.id==='circo'){chooseStop('circo-historica');return;}
-    if(!heritage||!h.inWorld){save();location.hash=h.href;return;}
+    if(!heritage||!h.inWorld){save();if(atlasMode)location.assign(atlasLink(location.href,'auto',h.href));else location.hash=h.href;return;}
     historical=!historical;heritage.setHistorical(selected.id,historical);
     $('era').hidden=!historical;$('era').textContent=[h.period,h.confidence].filter(Boolean).join(' · ');
     if(h.sources?.[0]?.url){const a=document.createElement('a');a.textContent=' Fuente';a.href=h.sources[0].url;a.target='_blank';a.rel='noopener';$('era').append(a);}
@@ -226,7 +233,7 @@ export async function openSimulator(){
     $('expand').disabled=false;
     $('retry').hidden=false;$('retry').onclick=()=>{save();chooseBackend(requestedBackend());retry3D();};
     $('markers').hidden=true;$('stick').hidden=true;$('altitude').hidden=true;
-    const previous=readVisit();if(previous?.selected&&byId.has(previous.selected))select(byId.get(previous.selected),false,savedStop(previous));
+    const previous=readVisit();if(!atlasMode&&previous?.selected&&byId.has(previous.selected))select(byId.get(previous.selected),false,savedStop(previous));
     if(!openLinkedPlace()&&selected)writeLink(true);
     map.draw(focus2D,focus2D,{x:0,z:-1});window.addEventListener('resize',()=>map.draw(focus2D,focus2D,{x:0,z:-1}));
   }
@@ -327,7 +334,7 @@ export async function openSimulator(){
     if(nearby)$('nearby').textContent=(mobile?'Explorar':nav.input.key('interact')+' · Explorar')+' '+nearby.name;
   }
   function command(action){
-    if(action==='interact'&&nearby){save();nav.input.release();location.hash=nearby.href;return;}
+    if(action==='interact'&&nearby){save();nav.input.release();if(atlasMode){select(nearby,true);writeLink();}else location.hash=nearby.href;return;}
     if(action==='light'&&nav.mode!=='orbit'){
       if(!torch){
         torch=new T.SpotLight(0xffeccb,45,32,.48,.48,1.4);
@@ -478,18 +485,19 @@ export async function openSimulator(){
     if($('quality').value!=='auto'){tier=Number(quality);budget=Math.min(2,tier);}
   }
   const oldLight=state?.lightPreference??state?.lighting;
-  lightPreference=['golden','day','solar','auto'].includes(oldLight)?oldLight:(state?.hour!=null&&state.hour!==16?'solar':'auto');
-  terrainPreference=['natural','photo','auto'].includes(state?.terrain)?state.terrain:'auto';
+  lightPreference=['golden','day','solar','auto'].includes(oldLight)?oldLight:(atlasMode?'golden':state?.hour!=null&&state.hour!==16?'solar':'auto');
+  terrainPreference=['natural','photo','auto'].includes(state?.terrain)?state.terrain:atlasMode?'natural':'auto';
   hour=Number.isFinite(state?.hour)?state.hour:15;
   if(validSolarDate(state?.solarDate))solarDate=state.solarDate;
   applyWeather(state?.weather,state?.wetness);
   $('jets').checked=state?.jets!==false;
   applyFlags();resize();nav.panorama(true);
-  if(state?.camera)nav.restore(state.camera);
-  if(byId.has(state?.selected))select(byId.get(state.selected),!state.camera,savedStop(state));
-  if(!openLinkedPlace(state)&&selected)writeLink(true);
-  if(state?.historical&&selected?.id===state.selected&&selected.historical?.inWorld&&!activeStop)$('history').click();
-  if(state?.torch&&nav.mode!=='orbit')command('light');
+  const linkedAtlas=atlasMode?progressiveRoute(location.hash):null;const restoreCamera=state?.camera&&(!atlasMode||linkedAtlas.id===state.selected&&(linkedAtlas.stop||undefined)===savedStop(state));
+  if(restoreCamera)nav.restore(state.camera);
+  if(!atlasMode&&byId.has(state?.selected))select(byId.get(state.selected),!state.camera,savedStop(state));
+  if(!openLinkedPlace(restoreCamera?state:undefined)&&selected)writeLink(true);
+  if((!atlasMode||restoreCamera)&&state?.historical&&selected?.id===state.selected&&selected.historical?.inWorld&&!activeStop)$('history').click();
+  if((!atlasMode||restoreCamera)&&state?.torch&&nav.mode!=='orbit')command('light');
   if(state?.minimap===false){$('map-box').hidden=true;$('show-map').checked=false;}
   presentationReady=true;applyPresentation();onMode(nav.mode);
   try{sessionStorage.removeItem(sessionKey);}catch{}

@@ -39,3 +39,24 @@ export function compatibilityUrl(href){
  const destination=overviews.includes(place)?regionEntry[place]||'':[place,...stop].join('/');
  u.hash='simulador'+(destination?'/'+destination:'');return u.href;
 }
+
+export function atlasEngine(href){
+ const u=new URL(href);
+ if(/^#simulador(?:\/|$)/.test(u.hash))return 'simulator';
+ return u.searchParams.get('atlas3d')==='progresivo'?'progressive':'atlas';
+}
+export function atlasLink(href,mode='auto',hash){
+ const u=new URL(href);if(hash!==undefined)u.hash=hash;
+ for(const key of ['vista','recuperar','atlas3d'])u.searchParams.delete(key);
+ if(mode==='safe')u.searchParams.set('atlas3d','seguro');
+ if(mode==='progressive')u.searchParams.set('atlas3d','progresivo');
+ return u.href;
+}
+export function progressiveRoute(hash){
+ const [id,stop]=String(hash||'').replace(/^#/,'').split('/');
+ const aliases={forum:['castle','foro'],marjal:['marjal-moros'],almarda:['dunas-almarda'],palancia:['rio-palancia']};
+ if(['','atlas','overview'].includes(id))return {id:null,stop:null,region:null};
+ if(['sagunto','puerto','coast'].includes(id))return {id:null,stop:null,region:id};
+ const alias=aliases[id];return {id:alias?.[0]||id,stop:stop||alias?.[1]||null,region:null};
+}
+export function atlasRecoveryLink(href){return atlasLink(href,new URL(href).searchParams.get('atlas3d')==='seguro'?'progressive':'safe');}
