@@ -4,6 +4,7 @@ export function terrainMap({world,network,zones,places,image,onPoint}){
   const ctx=canvas.getContext('2d'),base=document.createElement('canvas');let transform,municipal=false,dirty=true,last;
   const local=visitMap(redraw);
   let visitPlace=null,useLocal=false,streetView=null,streetKey='',tiles=null,wide=false;
+  let shiftX=0,shiftZ=0;
   function extent(){return useLocal&&local.bounds?local.bounds:municipal?world.bounds:streetView&&!wide?streetView:[1700,-2650,11700,5500];}
   function follow(p,active,stream){
     const cx=Math.round(p.x/60)*60,cz=Math.round(p.z/60)*60;
@@ -16,7 +17,7 @@ export function terrainMap({world,network,zones,places,image,onPoint}){
     const w=Math.max(1,Math.round(r.width*Math.min(2,devicePixelRatio))),h=Math.max(1,Math.round(r.height*Math.min(2,devicePixelRatio)));
     if(!dirty&&w===base.width&&h===base.height)return;
     base.width=canvas.width=w;base.height=canvas.height=h;
-    const c=base.getContext('2d'),[l,t,k,b]=extent(),s=Math.min(w/(k-l),h/(b-t)),cx=(l+k)/2,cz=(t+b)/2;
+    const c=base.getContext('2d'),[l,t,k,b]=extent(),s=Math.min(w/(k-l),h/(b-t)),cx=(l+k)/2+shiftX,cz=(t+b)/2+shiftZ;
     transform={s,x:v=>(v-cx)*s+w/2,z:v=>(v-cz)*s+h/2,cx,cz};
     const {x,z}=transform;c.fillStyle='#344e4b';c.fillRect(0,0,w,h);
     const [ll,tt,rr,bb]=world.bounds;
@@ -82,6 +83,7 @@ export function terrainMap({world,network,zones,places,image,onPoint}){
     const b=box.classList.toggle('expanded');e.currentTarget.setAttribute('aria-expanded',b);labels();redraw();
   };
   function labels(){
+    shiftX=0;shiftZ=0;
     document.getElementById('sim-expand').textContent=document.body.classList.contains('map-only')?(visitPlace?(useLocal?'Ver territorio':'Ver plano de paradas'):(municipal?'Ver territorio':'Ver municipio')):box.classList.contains('expanded')?'Cerrar mapa':useLocal?'Mapa de paradas':'Mapa general';
     document.getElementById('sim-extent').textContent=useLocal?'Ver territorio':municipal?(visitPlace?'Ver paradas':'Ver corredor'):'Ver municipio';
   }
@@ -90,6 +92,14 @@ export function terrainMap({world,network,zones,places,image,onPoint}){
     else if(municipal){municipal=false;wide=false;useLocal=!!visitPlace;}else municipal=true;
     labels();redraw();
   };
-  return {draw,follow,setVisit(p,stop){visitPlace=p;local.set(p,stop);useLocal=!!p;municipal=false;wide=false;labels();redraw();},
+  function pan(right,forward,dt){
+    if(!transform)return;
+    const [l,t,r,b]=extent(),span=Math.min(canvas.width,canvas.height)/transform.s;
+    const [west,north,east,south]=world.bounds;
+    shiftX=Math.max(west-(l+r)/2,Math.min(east-(l+r)/2,shiftX+right*span*dt*.55));
+    shiftZ=Math.max(north-(t+b)/2,Math.min(south-(t+b)/2,shiftZ-forward*span*dt*.55));
+    dirty=true;if(last)draw(...last);
+  }
+  return {draw,follow,pan,setVisit(p,stop){visitPlace=p;local.set(p,stop);useLocal=!!p;municipal=false;wide=false;labels();redraw();},
     close(){box.classList.remove('expanded');document.getElementById('sim-expand').setAttribute('aria-expanded','false');labels();dirty=true;}};
 }

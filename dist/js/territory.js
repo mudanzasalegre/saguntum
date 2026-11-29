@@ -10,6 +10,7 @@ import {loadHeritageCatalog,registerFrame} from './territory-heritage-catalog.js
 import {createTerritorySea} from './territory-sea.js';
 import {createBuildings} from './territory-stream.js';
 import {createNetwork} from './territory-network.js';
+import {atlasKeyboard} from './atlas-keyboard.js';
 import {createNavigation} from './territory-camera.js';
 import {createHeritageCollision} from './territory-collision-heritage.js';
 import {createAtmosphere} from './territory-atmosphere.js';
@@ -230,6 +231,7 @@ export async function openSimulator({atlasMode=false}={}){
     $('results').replaceChildren(...nodes);if(!nodes.length)$('results').textContent='Ningún lugar coincide con la búsqueda.';
   }
   $('query').oninput=results;$('region').onchange=results;results();
+  const atlasKeysAvailable=()=>!lost&&$('settings').hidden&&$('places').hidden&&$('tour-panel').hidden&&$('instructions').hidden;
   function update2D(){if(!renderer)map.draw(focus2D,focus2D,{x:0,z:-1});}
   function fallback(message){
     document.body.classList.add('map-only');$('status').textContent=message;status.ready=true;status.mode='mapa 2D';
@@ -238,6 +240,11 @@ export async function openSimulator({atlasMode=false}={}){
     $('markers').hidden=true;$('stick').hidden=true;$('altitude').hidden=true;
     const previous=readVisit();if(!atlasMode&&previous?.selected&&byId.has(previous.selected))select(byId.get(previous.selected),false,savedStop(previous));
     if(!openLinkedPlace()&&selected)writeLink(true);
+    if(atlasMode){
+      $('help').textContent='Flechas o WASD para desplazar el plano';
+      atlasKeyboard({enabled:()=>document.body.classList.contains('map-only')&&$('settings').hidden&&$('places').hidden,vertical:false,
+        move:(right,forward,_y,dt)=>map.pan(right,forward,dt)});
+    }
     map.draw(focus2D,focus2D,{x:0,z:-1});window.addEventListener('resize',()=>map.draw(focus2D,focus2D,{x:0,z:-1}));
   }
   let lost=false,native=null,closeRenderer;
@@ -362,7 +369,7 @@ export async function openSimulator({atlasMode=false}={}){
     if(mode==='orbit'){nearby=null;$('nearby').hidden=true;if(torch)torch.visible=false;}
     const key=a=>nav?.input.key(a)||'';
     const move=['forward','left','back','right'].map(key).join(' ');
-    const help=mode==='orbit'?'Arrastra para girar · Rueda o pellizco para acercar':mobile
+    const help=mode==='orbit'?(atlasMode?'Flechas o WASD para moverte · E sube · Q baja':'Arrastra para girar · Rueda o pellizco para acercar'):mobile
       ?'Muévete con el joystick. Arrastra sobre la escena para mirar.'
       :mode==='fly'?move+' para volar · '+key('up')+' / '+key('down')+' para cambiar la altura · Rueda para ajustar la velocidad'
       :move+' para caminar · '+key('run')+' para correr · '+key('up')+' para saltar';
@@ -382,7 +389,8 @@ export async function openSimulator({atlasMode=false}={}){
     if(sea.mask.isWater(x,z)&&heritage.publicDeckAt(x,z)===null&&network.bridgeHeight(x,z,true)===null)return false;
     return (heritage.historicalDeckAt(x,z)!==null||ground.canStand(x,z,heritage.publicDeckAt(x,z)!==null))&&buildings.safeToWalk(x,z,radius)&&network.safeToWalk(x,z,radius,feetY)&&heritageCollision.safeToWalk(x,z,radius,feetY);
   };
-  nav=createNavigation({camera,element:renderer.domElement,heightAt:ground.grade,walkingHeight,bounds:world.bounds,core,
+  nav=createNavigation({camera,element:renderer.domElement,
+    atlasKeysEnabled:atlasMode?()=>atlasKeysAvailable()&&!$('map-box').classList.contains('expanded'):undefined,heightAt:ground.grade,walkingHeight,bounds:world.bounds,core,
     safe,nearest:network.nearestPublic,onMode,onCommand:command,
     tourReady:stop=>!flags.heritage||nav.range>1200||heritage.stats.loaded.includes(modelId(stop.id))||!!heritage.stats.failures[modelId(stop.id)],
     onRoute:(active,state)=>{

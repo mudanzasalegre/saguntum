@@ -1,11 +1,12 @@
 import * as T from 'three';
+import {atlasKeyboard,moveAtlasCamera} from './atlas-keyboard.js';
 import {simulatorInput} from './territory-input.js';
 import {locomotion} from './territory-locomotion.js';
 import {createTerritoryTour} from './territory-tour.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const clamp=T.MathUtils.clamp;
 const modes=['orbit','fly','walk'];
-export function createNavigation({camera,element,heightAt,walkingHeight,bounds,core,safe,nearest,onMode,onRoute=()=>{},tourReady=()=>true,onCommand=()=>{}}){
+export function createNavigation({camera,element,atlasKeysEnabled,heightAt,walkingHeight,bounds,core,safe,nearest,onMode,onRoute=()=>{},tourReady=()=>true,onCommand=()=>{}}){
   const controls=new OrbitControls(camera,element);
   Object.assign(controls,{enableDamping:true,dampingFactor:.10,minDistance:4,maxDistance:29000,maxPolarAngle:Math.PI*.493,screenSpacePanning:false,zoomSpeed:.9});
   const v=new T.Vector3(),joystick={x:0,z:0};
@@ -24,9 +25,9 @@ export function createNavigation({camera,element,heightAt,walkingHeight,bounds,c
     if(action==='view')setMode(mode==='walk'?'orbit':'walk');
     onCommand(action);
   }});
-  let targetLift=0,visitPose=false,authoredTarget=null,untouched=false;
+  let targetLift=0,keyboardLift=false,visitPose=false,authoredTarget=null,untouched=false;
   function setVisitPose(enabled,eye,target){
-    visitPose=enabled;
+    visitPose=enabled;keyboardLift=false;
     authoredTarget=enabled?target.clone():null;
     untouched=enabled;
     controls.minDistance=enabled?1:4;
@@ -56,10 +57,29 @@ export function createNavigation({camera,element,heightAt,walkingHeight,bounds,c
     onRoute(active,state);
   }});
   function stop(reason='manual'){return tour.stop(reason);}
-  controls.addEventListener('start',()=>{stop('camera');untouched=false;if(tween){targetLift=controls.target.y-heightAt(controls.target.x,controls.target.z);if(visitPose)authoredTarget=controls.target.clone();}tween=null;});
+  function manualCamera(){
+    stop('camera');untouched=false;keyboardLift=false;
+    if(tween){targetLift=controls.target.y-heightAt(controls.target.x,controls.target.z);if(visitPose)authoredTarget=controls.target.clone();}
+    tween=null;
+  }
+  controls.addEventListener('start',manualCamera);
+  const resetAtlasKeys=atlasKeysEnabled&&atlasKeyboard({
+    enabled:()=>mode==='orbit'&&controls.enabled&&atlasKeysEnabled(),
+    start:manualCamera,
+    move:(x,z,y,dt)=>{
+      // Once the visitor translates an authored viewpoint, keep their new
+      // elevation as the orbit pivot, including a purely vertical move.
+      keyboardLift=true;
+      moveAtlasCamera(camera,controls,bounds,(x,z)=>heightAt(x,z)+1.7,x,z,y,dt);
+      targetLift=controls.target.y-heightAt(controls.target.x,controls.target.z);
+      if(visitPose&&authoredTarget)authoredTarget.y=controls.target.y;
+    }
+  });
+
   function orientation(){camera.quaternion.setFromEuler(euler.set(pitch,yaw,0,'YXZ'));}
   function setMode(next,reset=true){
     if(!modes.includes(next))return;
+    resetAtlasKeys?.();
     stop('mode');
     if(next===mode){onMode(mode);return;}
     const initialOverview=mode==='orbit'&&camera.position.distanceTo(controls.target)>2500;
@@ -140,7 +160,7 @@ export function createNavigation({camera,element,heightAt,walkingHeight,bounds,c
       controls.target.x=clamp(controls.target.x,bounds[0],bounds[2]);controls.target.z=clamp(controls.target.z,bounds[1],bounds[3]);
       if(!tween&&!tour.active){
         const offset=authoredTarget?Math.hypot(controls.target.x-authoredTarget.x,controls.target.z-authoredTarget.z):Infinity;
-        if(visitPose&&offset>80){setVisitPose(false);targetLift=0;}
+        if(visitPose&&offset>80){if(!keyboardLift)targetLift=0;setVisitPose(false);}
         controls.target.y=visitPose&&offset<.02?authoredTarget.y:heightAt(controls.target.x,controls.target.z)+targetLift;
       }
       if(!visitPose)p.y=Math.max(p.y,heightAt(p.x,p.z)+1.7);

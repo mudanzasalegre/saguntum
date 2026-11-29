@@ -62,7 +62,7 @@ export async function openMobileAtlas(){
  function showVisit(p){
   const up=link('‹ Todos los lugares','#atlas'),area=node('small',regions[p.region]),h=node('h1',p.name);
   const stage=node('div');stage.className='model-stage';photo=node('img');photo.alt='Ortofotografía de '+p.name;photo.src=folders+p.id+'.webp';
-  canvas=node('canvas');canvas.setAttribute('aria-label','Maqueta móvil de '+p.name);pin=node('span');pin.className='map-marker';pin.hidden=true;
+  canvas=node('canvas');canvas.tabIndex=0;canvas.setAttribute('aria-label','Maqueta de '+p.name+'. Flechas o WASD para moverte. E para subir y Q para bajar.');pin=node('span');pin.className='map-marker';pin.hidden=true;
   stage.append(photo,canvas,pin);canvas.hidden=true;
   controls=node('div');controls.className='model-tools';
   for(const [label,key] of [['Girar a la izquierda','left'],['Girar a la derecha','right'],['Acercar','in'],['Alejar','out']])controls.append(button(label,()=>model?.action(key)));
@@ -89,7 +89,7 @@ export async function openMobileAtlas(){
   if(typeof s?.narrative==='string'&&s.narrative!==s.intro)copy.append(node('p',s.narrative));
   const historical=p.id==='circo'&&(s?.recommendedMode==='historical'||s?.id==='circo-historica'||s?.mode==='historical');
   const key=p.id+(historical?'-historica':'');const asset=folders+key+'.mesh';
-  notice.textContent=mapMode?'Ortofotografía actual · PNOA':historical?'Maqueta simplificada · reconstrucción histórica':'Maqueta simplificada · arrastra para girar';
+  notice.textContent=mapMode?'Ortofotografía actual · PNOA':historical?'Maqueta simplificada · reconstrucción histórica':'Maqueta simplificada · arrastra para girar · flechas o WASD para moverte';
   toggle.textContent=mapMode?'Ver la maqueta móvil':'Ver el plano';
   canvas.hidden=mapMode||!model;photo.hidden=!canvas.hidden;controls.hidden=canvas.hidden;
   pin.hidden=true;
