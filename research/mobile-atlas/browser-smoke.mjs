@@ -6,6 +6,11 @@ import assert from 'node:assert/strict';
 import {chromium,devices} from 'playwright';
 const base=process.argv[2]||'http://127.0.0.1:8000/';
 const browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+async function assertDiagnosticStop(page,place,stop){
+ const diagnostic=await page.evaluate(async()=>(await import('./js/atlas-diagnostic.js')).atlasDiagnostic());
+ assert.equal(diagnostic.place,place);
+ assert.equal(diagnostic.stop,stop);
+}
 async function check(label,options,blockGPU,hash,query,expect){
  const context=await browser.newContext(options);
  try{
@@ -36,6 +41,7 @@ try{
   await page.waitForFunction(()=>window.atlasStatus?.mode==='2d'&&window.atlasStatus?.selected==='circo'&&window.atlasStatus?.circo?.selected==='circo-historica',{},{timeout:180000});
   assert.equal(new URL(page.url()).hash,'#circo/circo-historica');
   assert.equal(await page.locator('#atlas-streamed-3d').count(),1);
+  await assertDiagnosticStop(page,'circo','circo-historica');
  });
  await check('iPad landscape viewport · fallback preserves historical circus',ipad,true,'#circo/circo-historica','?atlas3d=seguro',async page=>{
   await page.waitForFunction(()=>window.territoryStatus?.ready&&window.territoryStatus?.presentation==='atlas-compatible'&&window.territoryStatus?.mode==='mapa 2D'&&window.territoryStatus?.stop==='circo-historica',{},{timeout:180000});
@@ -49,6 +55,7 @@ try{
     await page.waitForFunction(()=>window.atlasStatus?.ready&&window.atlasStatus?.mode==='3d'&&window.atlasStatus?.selected==='castle'&&window.atlasStatus?.castle?.selected==='almenara'&&window.atlasStatus?.graphics?.triangleCount>0,{},{timeout:240000});
     assert.equal(new URL(page.url()).hash,'#castle/almenara');
     assert.equal(new URL(page.url()).searchParams.get('atlas3d'),query?'seguro':null);
+    await assertDiagnosticStop(page,'castle','almenara');
     assert.equal(await page.evaluate(()=>window.atlasStatus.places),33);
     assert.equal(await page.evaluate(()=>window.atlasStatus.graphics.mobile),true);
     assert.equal(await page.evaluate(()=>window.atlasStatus.memoryPolicy.maximumBuiltRegions),1);
@@ -58,6 +65,7 @@ try{
    await page.waitForFunction(()=>window.territoryStatus?.ready&&window.territoryStatus?.presentation==='atlas-compatible'&&window.territoryStatus?.stop==='almenara'&&window.territoryStatus?.triangles>0,{},{timeout:240000});
    assert.equal(new URL(page.url()).hash,'#castle/almenara');
    assert(!new URL(page.url()).searchParams.has('vista'));
+   await assertDiagnosticStop(page,'castle','almenara');
   });
  }
 }finally{await browser.close();}
