@@ -15,14 +15,16 @@ async function check(label,options,blockGPU,hash,query,expect){
   });
   const page=await context.newPage();const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+query+hash,{waitUntil:'domcontentloaded',timeout:120000});
+  // Recovery intentionally replaces the document, so an interrupted initial navigation is not itself a failure.
+  try{await page.goto(base+query+hash,{waitUntil:'domcontentloaded',timeout:120000});}catch(error){if(!String(error).includes('net::ERR_ABORTED'))throw error;}
   await expect(page);
   assert.deepEqual(errors,[],label+' uncaught errors');
   console.log('PASS '+label);
  }finally{await context.close();}
 }
 try{
- const phone=devices['iPhone 13'],android=devices['Pixel 7'];
+ const phone=devices['iPhone 13'],android=devices['Pixel 7'],ipad=devices['iPad Pro 11 landscape'];
+ assert(ipad,'Playwright iPad profile missing');
  await check('iPhone viewport · blocked GPU falls back without losing castle stop',phone,true,'#castle/almenara','',async page=>{
   await page.waitForFunction(()=>window.territoryStatus?.ready&&window.territoryStatus?.presentation==='atlas-compatible'&&window.territoryStatus?.mode==='mapa 2D'&&window.territoryStatus?.stop==='almenara',{},{timeout:180000});
   const u=new URL(page.url());assert.equal(u.hash,'#castle/almenara');assert.equal(u.searchParams.get('atlas3d'),'progresivo');assert.equal(u.searchParams.get('vista'),'plano');
@@ -34,6 +36,11 @@ try{
   await page.waitForFunction(()=>window.atlasStatus?.mode==='2d'&&window.atlasStatus?.selected==='circo'&&window.atlasStatus?.circo?.selected==='circo-historica',{},{timeout:180000});
   assert.equal(new URL(page.url()).hash,'#circo/circo-historica');
   assert.equal(await page.locator('#atlas-streamed-3d').count(),1);
+ });
+ await check('iPad landscape viewport · fallback preserves historical circus',ipad,true,'#circo/circo-historica','?atlas3d=seguro',async page=>{
+  await page.waitForFunction(()=>window.territoryStatus?.ready&&window.territoryStatus?.presentation==='atlas-compatible'&&window.territoryStatus?.mode==='mapa 2D'&&window.territoryStatus?.stop==='circo-historica',{},{timeout:180000});
+  const u=new URL(page.url());assert.equal(u.hash,'#circo/circo-historica');assert.equal(u.searchParams.get('vista'),'plano');
+  assert.equal(await page.locator('#sim-stop').inputValue(),'circo-historica');
  });
  // Software rendering is a smoke test, not a device performance benchmark.
  if(process.env.SAGUNTUM_GPU_SMOKE==='1'){

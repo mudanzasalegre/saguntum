@@ -1,0 +1,46 @@
+name: Atlas mobile validation
+on:
+  push:
+    branches: [main, fix/atlas-mobile-3d]
+    paths:
+      - 'dist/**'
+      - 'research/mobile-atlas/**'
+      - '.github/workflows/atlas-mobile-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Parse modified modules and execute unit tests
+        run: |
+          for f in dist/js/atlas-*.js dist/js/entry.js dist/js/app.js dist/js/render-session.js dist/js/terrain.js dist/js/territory.js; do node --check "$f"; done
+          node research/mobile-atlas/validate-policy.mjs
+          node research/mobile-atlas/validate-v56.mjs
+          node research/mobile-atlas/validate-session.mjs
+      - name: Verify deployable TAR size
+        run: |
+          tar -cf /tmp/saguntum-v56.tar -C dist .
+          bytes=$(stat -c%s /tmp/saguntum-v56.tar)
+          echo "TAR bytes: $bytes"
+          test "$bytes" -le 268435456
+          rm /tmp/saguntum-v56.tar
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Browser smoke tests (emulation and software GPU)
+        env:
+          SAGUNTUM_GPU_SMOKE: '1'
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory dist >/tmp/saguntum-http.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for n in $(seq 1 20); do if curl -fsS http://127.0.0.1:8000/ >/dev/null; then break; fi; sleep 1; done
+          node research/mobile-atlas/browser-smoke.mjs
