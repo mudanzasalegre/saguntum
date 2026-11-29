@@ -1,16 +1,39 @@
 # Sincronización de Sites a GitHub
 
-## Validación de publicación · v56 · 29-11-2026
+## Versión 56 · Compatibilidad móvil y renderizado adaptativo
 
-**Estado: candidato validado mediante CI y navegador emulado; despliegue de Sites y validación en dispositivos físicos pendientes.**
+SAGUNTUM · Atlas vivo se publicó el 29 de noviembre de 2026 a las **13:24:00 CET** (12:24:00 UTC). Sites confirmó el estado `succeeded`, la audiencia pública y la URL original. [Abrir SAGUNTUM](https://saguntum-atlas-3d.monmode.chatgpt.site/)
 
-- Proyecto original: `appgprj_6afeb5aaef8c8191b0062318fb3a24f1`; URL original: https://saguntum-atlas-3d.monmode.chatgpt.site/; configuración de hosting intacta, carpeta `dist/`.
-- Distribución del candidato: árbol Git `0f9f437085b93e50dd7ef1c1a0cc668a9effacee`, 1.659 archivos; sin cambios a geometría, inventarios o cartografía patrimonial respecto de v55.
-- TAR real generado por CI: **267.653.120 bytes**; límite de referencia 268.435.456 bytes (256 MiB). Margen: 782.336 bytes. No se retiró ningún recurso.
-- [CI 46259688023](https://github.com/mudanzasalegre/saguntum/actions/runs/46259688023): éxito. Sintaxis Node, las tres suites unitarias, empaquetado, Playwright Chromium: recuperación de iPhone sin GPU con parada Almenara conservada; Atlas 2D explícito en Android; recuperación iPad horizontal con circo histórico conservado; motor progresivo Android renderiza triángulos mediante SwiftShader. Son perfiles emulados y GPU software, no hardware físico ni Safari/WebKit nativo.
-- [CI 46259851380](https://github.com/mudanzasalegre/saguntum/actions/runs/46259851380): éxito, seis escenarios de navegador aprobados: los cuatro anteriores y render del Atlas detallado con perfil iPhone y modo seguro con iPad horizontal, ambos con triángulos y parada Almenara verificados. No equivale a garantía de funcionamiento en todo dispositivo real.
-- El conector de Sites no está disponible en la sesión que ejecutó esta validación. No se recuperó el árbol vivo, no se guardó ni desplegó una nueva versión en el Site, y no se verificó su respuesta pública. No se asigna ID de despliegue ni se afirma sincronización efectiva. Último despliegue confirmado: v55, registrado a continuación.
-- Para publicar, recuperar el Site original, comprobar si hay cambios posteriores a v55, sincronizar el árbol validado de `dist/`, generar `tar -cf saguntum-v56.tar -C dist .`, registrar nueva versión y desplegar al proyecto existente. Verificar enlaces y diagnóstico en URL pública, conservar la URL, anotar ID de versión, despliegue y hash reales. No crear un proyecto alternativo.
+| Registro | Valor |
+| --- | --- |
+| Proyecto | `appgprj_6afeb5aaef8c8191b0062318fb3a24f1` |
+| Versión guardada | **56** · `appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_736331ba20248191ad7e85065f2755e0` |
+| Despliegue | `appgdep_6b0c194d934c8191b8f2ef30e48b5dbd` · `succeeded` |
+| Fuente de Sites | `f12a0c227167ea3e3ef428ae8a3ffaf19b48d728` |
+| Fuente de la aplicación en GitHub | [eac95c70921d44e585bdf42155c92bc7ffea9481](https://github.com/mudanzasalegre/saguntum/commit/eac95c70921d44e585bdf42155c92bc7ffea9481) |
+| Árbol Git de `dist/` en ambas fuentes | `c743eb077a0d00ded5cb2e434231016477499d6e` |
+| Paquete registrado por Sites | **267.642.880 bytes**, 1.660 archivos. Huella `sha256:4a0672e39a0ffc2665b816ce842cef792666ea480c8c6bb92fbe8b6f6bec8972` |
+| Archivo local generado por el empaquetador de Sites | **161.154.802 bytes** en gzip, **267.653.120 bytes** de TAR expandido. SHA-256 del gzip `045529a67d22e4a269c603c85eea93dcbcf4cd48065d4fe2a92980465732a09d` |
+
+### Código y paquete
+
+El checkout de Sites coincidía con la versión 55 publicada, commit `7c6bcb69c8e5b897fc593756f602288e81403dc5`. Se compararon sus archivos con GitHub antes de integrar los cambios de v56. Se conservaron los archivos históricos de investigación propios del checkout y el manifiesto del proyecto. Los modelos, terrenos, cartografía, texturas, visitas y fuentes de v55 conservan sus bytes. La distribución añade cuatro módulos y modifica seis archivos de ejecución o estilos.
+
+El diagnóstico gráfico ya lee la parada del motor activo. Antes de la corrección, el Atlas nativo mostraba `null` para la parada en el informe aunque la visita y la URL conservaran Almenara o el Circo. La suite comprueba ahora ese valor en el plano, en el Atlas detallado, en modo seguro y en el Atlas compatible. [Corrección y prueba](https://github.com/mudanzasalegre/saguntum/commit/eac95c70921d44e585bdf42155c92bc7ffea9481)
+
+Se cotejaron los 1.659 archivos de aplicación y el manifiesto incluido en el paquete con el checkout fuente. El TAR expandido deja 782.336 bytes frente al límite de referencia de 256 MiB documentado para este proyecto. El tamaño registrado en la tabla procede de la respuesta de Sites al aceptar el paquete de v56. El servicio no devuelve un campo con el máximo general vigente.
+
+### Pruebas y comprobación pública
+
+- El candidato histórico probado en `1e898a1f` y GitHub `0f720ae2` compartían el árbol `dist/` `0f9f437085b93e50dd7ef1c1a0cc668a9effacee`. La corrección del diagnóstico cambió dicho árbol y motivó una ejecución nueva. [CI anterior · seis escenarios](https://github.com/mudanzasalegre/saguntum/actions/runs/46259851380)
+- El commit publicado pasó la comprobación de sintaxis, las tres suites de política, integración y sesión, el control de tamaño y los seis escenarios de navegador. El workflow utilizó Ubuntu 24.04, Playwright 1.51.1, Chromium y SwiftShader con `SAGUNTUM_GPU_SMOKE=1`. Los seis escenarios también pasaron en la previsualización. [CI del código publicado](https://github.com/mudanzasalegre/saguntum/actions/runs/46261832522/job/141343035612)
+- Se verificaron el inventario de 33 lugares y las cámaras de 543 paradas. La comprobación de recursos cubrió 237 módulos, 719 importaciones, 780 JSON, 542 imágenes y las referencias de teselas, relieves, edificios y red territorial. En el origen público, 18 respuestas HTTP 200 coincidieron byte a byte con el código fuente, incluidos los diez módulos y estilos revisados, la portada y las guías del Castillo, el Circo y la Plaza del Fórum.
+
+- En producción, WPE WebKit 26.0 sobre Debian 13 con perfil de iPhone 13 abrió el plano histórico del Circo y dibujó 2.954.057 triángulos en Almenara. En ambas rutas, el diagnóstico identificó la versión 56, el lugar y la parada. Un ensayo local del Castillo con WPE había cerrado la página antes de obtener una medición. En local sí se verificó la recuperación al plano con la GPU bloqueada.
+- En la URL pública pasaron los seis escenarios de Chromium. Con la GPU bloqueada se conservaron las paradas de Almenara y del Circo histórico, y Android pudo abrir directamente su plano. En los tres casos 3D se midieron 2.954.069 triángulos en el iPhone emulado (detallado), 3.625.331 en el iPad horizontal (seguro) y 598.021 en el Pixel 7 (compatible). La ronda aprobada registró cero excepciones de aplicación. Una ronda concurrente inicial había agotado 240 s en el iPhone. La repetición en solitario usó el mismo código, las mismas rutas y el mismo límite.
+- Una visita pública desde el plano del Circo abrió el catálogo en su orden original (17 lugares en Sagunto, nueve en el Puerto y siete en costa y paisajes). Desde el plano se abrió el Atlas compatible, después el Simulador y, mediante el enlace de visita, de nuevo el Atlas detallado. Las tres vistas 3D conservaron la parada y la capa histórica. Al regreso, el Atlas dibujó 3.316.395 triángulos y el diagnóstico abierto desde Capas mostró `circo/circo-historica`. La primera prueba concurrente había agotado 200 s al esperar ese último render. El recorrido completo en solitario pasó sin errores de página ni respuestas HTTP fallidas del origen. [Evidencia pública y medidas de las pruebas](../research/validation-v56/production-qa.json)
+
+Quedan pendientes Safari en equipos Apple, iPhone, iPad y Android físicos, el rendimiento sostenido y el consumo real de memoria en sus GPU. [Guía técnica de renderizado](ATLAS_MOBILE_3D.md)
 
 ## Versión 55 · Corrección documentada de Almenara y su ladera
 

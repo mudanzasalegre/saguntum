@@ -1,0 +1,522 @@
+{
+  "site": {
+    "project": "appgprj_6afeb5aaef8c8191b0062318fb3a24f1",
+    "version": 56,
+    "version_id": "appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_736331ba20248191ad7e85065f2755e0",
+    "deployment": "appgdep_6b0c194d934c8191b8f2ef30e48b5dbd",
+    "status": "succeeded",
+    "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/",
+    "published_at": "2026-11-29T12:24:00.239891+00:00",
+    "source_commit": "f12a0c227167ea3e3ef428ae8a3ffaf19b48d728"
+  },
+  "github": {
+    "application_commit": "eac95c70921d44e585bdf42155c92bc7ffea9481",
+    "dist_tree": "c743eb077a0d00ded5cb2e434231016477499d6e",
+    "ci": "https://github.com/mudanzasalegre/saguntum/actions/runs/46261832522",
+    "job": "https://github.com/mudanzasalegre/saguntum/actions/runs/46261832522/job/141343035612",
+    "tests": [
+      "validate-policy.mjs",
+      "validate-v56.mjs",
+      "validate-session.mjs",
+      "browser-smoke.mjs (SAGUNTUM_GPU_SMOKE=1)"
+    ],
+    "conclusion": "success"
+  },
+  "archive": {
+    "server_format": "tar",
+    "server_sha256": "sha256:4a0672e39a0ffc2665b816ce842cef792666ea480c8c6bb92fbe8b6f6bec8972",
+    "server_bytes": 267642880,
+    "file_count": 1660,
+    "local": {
+      "files": 1660,
+      "directories": 22,
+      "app_files": 1659,
+      "compressed_bytes": 161154802,
+      "expanded_bytes": 267653120,
+      "margin": 782336,
+      "compressed_sha256": "045529a67d22e4a269c603c85eea93dcbcf4cd48065d4fe2a92980465732a09d",
+      "dist": "c743eb077a0d00ded5cb2e434231016477499d6e"
+    }
+  },
+  "source_inventory": {
+    "errors": [],
+    "changes_from_validated_ci": {
+      "dist/js/app.js": "ef5de4deed8836d9396bc94de2da5062a7c214b3",
+      "dist/js/atlas-diagnostic.js": "78ae9209249e025031df6dfa981616dbd8e58f9b"
+    },
+    "counts": {
+      "git_verified_files": 1659,
+      "json_parsed": 780,
+      "images_verified": 542,
+      "html_assets": 7,
+      "css_assets": 4,
+      "atlas_data": 101,
+      "regional_data": 28,
+      "camera_and_guide_matches": 543,
+      "building_sectors": 430,
+      "network_tiles": 196,
+      "building_fabric": 22,
+      "aerial_buildings": 4,
+      "street_front_tiles": 44,
+      "canopy": 2,
+      "territory_maps": 2,
+      "height_grid": 4,
+      "regional_relief": 6,
+      "atlas_photo_tiles": 80,
+      "pnoa_photos": 160,
+      "landscape_resource": 10,
+      "surface_tiles": 270,
+      "microrelief": 2,
+      "architectural_textures": 8,
+      "material_assets": 7
+    },
+    "uniqueTargets": 1385
+  },
+  "public_response_integrity": {
+    "checked_utc": "2026-11-29T12:24:32+00:00",
+    "files": [
+      {
+        "path": "index.html",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "9f0463ebf80da4b6f694b7c71f91f9a616329a2f105e637394af2e1a3f64f8b5"
+      },
+      {
+        "path": "js/atlas-render-policy.js",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "fe2725c40fcb50499b1d7fdb555293816e53429c9e5e6a6c534ba98263dbc615"
+      },
+      {
+        "path": "js/atlas-context-loader.js",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "4aec66fd1d574b5665fef76df5deaf883f6730a1b931d7195ea4235228382706"
+      },
+      {
+        "path": "js/atlas-graphics.js",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "474ca8dbb2dce42e8b495131b9d21e11b7dbce92f68f438fd792b0876863e413"
+      },
+      {
+        "path": "js/atlas-diagnostic.js",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "1f67c2ddd0457fa7f38a7b52ad3dfc1acaa54ad9b005b1a643abaa633439288e"
+      },
+      {
+        "path": "js/render-session.js",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "2b9a75b1b9b48aaf91f40c1b131d72a49b2f1fc35d18c765ff63b1062fd857dd"
+      },
+      {
+        "path": "js/entry.js",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "dde6d551c064860124869eee89b7f133d9d4d9e30c5e244d55697172f76a0579"
+      },
+      {
+        "path": "js/app.js",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "c6d7e354a75a19d916570271a729d72c4b0a4df3b691ae845bcbb9cbfa40f598"
+      },
+      {
+        "path": "js/terrain.js",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "faa686362abad995c01943c88042c12ef9046f67995bf0cb3fc4be9648165ff0"
+      },
+      {
+        "path": "js/territory.js",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "dce8f882a2a564951ea5eee3196886bbef4d1ef38f0de42d80092e7456a761ce"
+      },
+      {
+        "path": "territory.css",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "52ebe6cbdc28f2e262431668df61164166be68af1a035630a15367928cc255d3"
+      },
+      {
+        "path": "js/atlas-order.js",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "ddcf68c084d2447a317ebba7897af88ada2eeb166b12aa45a9dc0a9972587806"
+      },
+      {
+        "path": "js/castle-almenara.js",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "172f30f459d71afab07e13820a326391e24b21973b58ed81025a2a6b399503f9"
+      },
+      {
+        "path": "js/circo.js",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "1d18d820f80f60d7167a7d8bf74bd5dc2db4749bd741c2bc4db5cab66dab928e"
+      },
+      {
+        "path": "assets/data/castle-visit.json",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "a4c3fa554e5fe1a3aecc3d1f464a484572c606dcd4fc0241d06c0889b50fe17c"
+      },
+      {
+        "path": "assets/data/circo-visit.json",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "30deed9861563c2a953f17ed83c8991c1425f73a9bd9c344413f91a24c5e6835"
+      },
+      {
+        "path": "assets/data/forum-plaza-visit.json",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "0741c2c966a512f606cc37c0e9d3a3ac7e179de802c1de8a3b504a40763e6dd8"
+      },
+      {
+        "path": "assets/data/atlas-visits.json",
+        "http_status": "200",
+        "matches_source": true,
+        "cache_busting_used": false,
+        "sha256": "c5c222741acf108eaf6acf7e669cd9e10f21a8ffa7bf158fb7206c55e0024504"
+      }
+    ]
+  },
+  "production_ui": {
+    "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/",
+    "started": "2026-11-29T12:33:59.944Z",
+    "browser": "134.0.6998.35",
+    "checks": {
+      "catalogue": {
+        "total": 33,
+        "groups": [
+          17,
+          9,
+          7
+        ],
+        "placeIds": [
+          "santa-maria",
+          "plaza-mayor",
+          "juderia",
+          "calvario",
+          "berenguer",
+          "sangre",
+          "salvador",
+          "museo",
+          "portic",
+          "domus",
+          "circo",
+          "forum-plaza",
+          "diana",
+          "necropolis",
+          "theatre",
+          "castle",
+          "glorieta",
+          "horno",
+          "talleres",
+          "museo-industrial",
+          "gerencia",
+          "casino",
+          "begona",
+          "economato",
+          "barrio-obrero",
+          "sanatorio",
+          "pantalan-paseo",
+          "pantalan-maritimo",
+          "grau-vell",
+          "puerto-antiguo",
+          "marjal-moros",
+          "dunas-almarda",
+          "rio-palancia"
+        ]
+      },
+      "circusMap": "Circo completo · 6 paradas históricas",
+      "nativeMapDiagnostic": {
+        "release": "56",
+        "presentation": "atlas",
+        "place": "circo",
+        "stop": "circo-historica",
+        "mode": "2d"
+      },
+      "compatible3D": {
+        "mode": "orbit",
+        "triangles": 1169035,
+        "historical": "historical",
+        "stop": "circo-historica"
+      },
+      "compatibleDiagnostic": {
+        "release": "56",
+        "presentation": "atlas-compatible",
+        "place": "circo",
+        "stop": "circo-historica",
+        "mode": "orbit"
+      },
+      "simulator3D": {
+        "mode": "orbit",
+        "triangles": 635495,
+        "historical": "historical",
+        "stop": "circo-historica"
+      },
+      "nativeCircus3D": {
+        "triangles": 3316395,
+        "mode": "historical",
+        "stop": "circo-historica"
+      },
+      "native3DDiagnostic": {
+        "release": "56",
+        "presentation": "atlas",
+        "place": "circo",
+        "stop": "circo-historica",
+        "mode": "3d"
+      }
+    },
+    "pageErrors": [],
+    "httpErrors": [],
+    "routes": [
+      {
+        "check": "catalogue",
+        "at": "2026-11-29T12:34:11.297Z",
+        "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=plano#circo/circo-historica"
+      },
+      {
+        "check": "circusMap",
+        "at": "2026-11-29T12:34:13.786Z",
+        "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=plano#circo/circo-historica"
+      },
+      {
+        "check": "nativeMapDiagnostic",
+        "at": "2026-11-29T12:34:16.523Z",
+        "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=plano#circo/circo-historica"
+      },
+      {
+        "check": "compatible3D",
+        "at": "2026-11-29T12:34:28.485Z",
+        "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/?atlas3d=progresivo#circo/circo-historica"
+      },
+      {
+        "check": "compatibleDiagnostic",
+        "at": "2026-11-29T12:34:38.192Z",
+        "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/?atlas3d=progresivo#circo/circo-historica"
+      },
+      {
+        "check": "simulator3D",
+        "at": "2026-11-29T12:35:13.784Z",
+        "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/circo/circo-historica"
+      },
+      {
+        "check": "nativeCircus3D",
+        "at": "2026-11-29T12:36:20.929Z",
+        "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/#circo/circo-historica"
+      },
+      {
+        "check": "native3DDiagnostic",
+        "at": "2026-11-29T12:36:28.427Z",
+        "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/#circo/circo-historica"
+      }
+    ],
+    "probes": [
+      {
+        "url": "?atlas3d=progresivo#circo/circo-historica",
+        "visibility": "visible",
+        "lastResource": "theatre-plan.json",
+        "at": "2026-11-29T12:34:20.025Z"
+      },
+      {
+        "url": "?atlas3d=progresivo#circo/circo-historica",
+        "visibility": "visible",
+        "mode": "orbit",
+        "place": "circo",
+        "stop": "circo-historica",
+        "triangles": 584646,
+        "lastResource": "atlas-1_0.webp",
+        "at": "2026-11-29T12:34:40.023Z"
+      },
+      {
+        "url": "#simulador/circo/circo-historica",
+        "visibility": "visible",
+        "mode": "orbit",
+        "place": "circo",
+        "stop": "circo-historica",
+        "triangles": 958489,
+        "lastResource": "grain.webp",
+        "at": "2026-11-29T12:35:20.390Z"
+      },
+      {
+        "url": "#circo/circo-historica",
+        "visibility": "visible",
+        "load": "Modelando el patrimonio del casco histórico…",
+        "lastResource": "forum-plaza-context.json",
+        "at": "2026-11-29T12:35:40.216Z"
+      },
+      {
+        "url": "#circo/circo-historica",
+        "visibility": "visible",
+        "load": "Preparando las calles de Sagunto…",
+        "mode": "3d",
+        "place": "circo",
+        "stop": "circo-historica",
+        "triangles": 3316395,
+        "lastResource": "glorieta-romeu.js",
+        "at": "2026-11-29T12:36:15.635Z"
+      },
+      {
+        "url": "#circo/circo-historica",
+        "visibility": "visible",
+        "load": "Preparando las calles de Sagunto…",
+        "mode": "3d",
+        "place": "circo",
+        "stop": "circo-historica",
+        "triangles": 3316395,
+        "lastResource": "glorieta-romeu.js",
+        "at": "2026-11-29T12:36:20.944Z"
+      }
+    ],
+    "result": "passed",
+    "finished": "2026-11-29T12:36:28.428Z"
+  },
+  "webkit_linux_public": {
+    "base": "https://saguntum-atlas-3d.monmode.chatgpt.site/",
+    "started": "2026-11-29T12:25:58.655Z",
+    "platform": "Playwright 1.58.2 WPE WebKit on Debian 13 with iPhone 13 profile",
+    "routes": [
+      {
+        "route": "?vista=plano#circo/circo-historica",
+        "errors": [],
+        "networkFailures": [],
+        "httpStatus": 200,
+        "finalUrl": "https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=plano#circo/circo-historica",
+        "release": "56",
+        "place": "circo",
+        "stop": "circo-historica",
+        "mode": "2d",
+        "backend": null,
+        "triangles": null,
+        "places": 33,
+        "result": "passed"
+      },
+      {
+        "route": "#castle/almenara",
+        "errors": [],
+        "networkFailures": [],
+        "httpStatus": 200,
+        "finalUrl": "https://saguntum-atlas-3d.monmode.chatgpt.site/#castle/almenara",
+        "release": "56",
+        "place": "castle",
+        "stop": "almenara",
+        "mode": "3d",
+        "backend": "Three.js r180",
+        "triangles": 2954057,
+        "places": 33,
+        "result": "passed"
+      }
+    ],
+    "engine": "26.0",
+    "ended": "2026-11-29T12:27:33.275Z"
+  },
+  "webkit_linux_preproduction_note": "Una ejecución local con gráficos por software cerró la página antes de medir el Castillo. La misma ruta se completó en la URL pública con el mismo motor. La causa del cierre local no se determinó.",
+  "physical_device_coverage": "Pendientes Safari de Apple, iOS/iPadOS y Android en hardware físico, uso de memoria y rendimiento de GPU móviles.",
+  "production_smoke": {
+    "engine": "Playwright 1.51.1, Chromium 134, SwiftShader",
+    "gpu_smoke": true,
+    "cases": [
+      {
+        "scenario": "iPhone viewport · blocked GPU falls back without losing castle stop",
+        "observed": {
+          "ready": true,
+          "presentation": "atlas-compatible",
+          "mode": "mapa 2D",
+          "path": "/?atlas3d=progresivo&vista=plano#castle/almenara",
+          "title": "SAGUNTUM · Sagunto y Puerto de Sagunto"
+        }
+      },
+      {
+        "scenario": "Android viewport · explicit Atlas 2D remains native",
+        "observed": {
+          "ready": false,
+          "places": 33,
+          "mode": "2d",
+          "path": "/?vista=plano#circo/circo-historica",
+          "title": "SAGUNTUM · Sagunto y Puerto de Sagunto"
+        }
+      },
+      {
+        "scenario": "iPad landscape viewport · fallback preserves historical circus",
+        "observed": {
+          "ready": true,
+          "presentation": "atlas-compatible",
+          "mode": "mapa 2D",
+          "path": "/?atlas3d=progresivo&vista=plano#circo/circo-historica",
+          "title": "SAGUNTUM · Sagunto y Puerto de Sagunto"
+        }
+      },
+      {
+        "scenario": "iPhone viewport · detailed Atlas renders the selected stop",
+        "observed": {
+          "ready": true,
+          "places": 33,
+          "mode": "3d",
+          "triangles": 2954069,
+          "path": "/#castle/almenara",
+          "title": "SAGUNTUM · Sagunto y Puerto de Sagunto"
+        }
+      },
+      {
+        "scenario": "iPad landscape viewport · detailed Atlas renders the selected stop",
+        "observed": {
+          "ready": true,
+          "places": 33,
+          "mode": "3d",
+          "triangles": 3625331,
+          "path": "/?atlas3d=seguro#castle/almenara",
+          "title": "SAGUNTUM · Sagunto y Puerto de Sagunto"
+        }
+      },
+      {
+        "scenario": "Android viewport · progressive 3D draws actual triangles",
+        "observed": {
+          "ready": true,
+          "presentation": "atlas-compatible",
+          "mode": "orbit",
+          "triangles": 598021,
+          "path": "/?atlas3d=progresivo#castle/almenara",
+          "title": "SAGUNTUM · Sagunto y Puerto de Sagunto"
+        }
+      }
+    ]
+  },
+  "earlier_concurrent_runs": {
+    "mobile_smoke": {
+      "status": "timeout",
+      "scenario": "iPhone detailed Atlas, 240 s",
+      "isolated_repeat_triangles": 2954069
+    },
+    "ui_flow": {
+      "status": "failed",
+      "last_url": "https://saguntum-atlas-3d.monmode.chatgpt.site/#circo/circo-historica",
+      "error": "TimeoutError: page.waitForFunction: Timeout 200000ms exceeded.",
+      "ended": "2026-11-29T12:29:41.102Z"
+    },
+    "note": "The checks were repeated sequentially in the same public application. Software rendering timings are not physical device benchmarks."
+  }
+}
