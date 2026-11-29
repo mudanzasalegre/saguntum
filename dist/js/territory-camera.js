@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {bindAtlasMouseLook} from './atlas-mouse-look.js';
 import {atlasLook,settleAtlasOrbit} from './atlas-look.js';
 import {atlasKeyboard,moveAtlasCamera} from './atlas-keyboard.js';
 import {simulatorInput} from './territory-input.js';
@@ -66,9 +67,17 @@ export function createNavigation({camera,element,atlasKeysEnabled,heightAt,walki
     tween=null;
   }
   controls.addEventListener('start',manualCamera);
+  const canSteer=()=>mode==='orbit'&&controls.enabled&&atlasKeysEnabled();
+  const beginSteering=()=>{manualCamera();settleAtlasOrbit(camera,controls);};
+  const cancelMouseLook=atlasKeysEnabled&&bindAtlasMouseLook(element,{
+    menu:document.getElementById('sim-navigation'),enabled:canSteer,start:beginSteering,
+    rotate:(yaw,pitch)=>{
+      viewLook.rotate(yaw,pitch,bounds);
+      targetLift=controls.target.y-heightAt(controls.target.x,controls.target.z);
+    }
+  });
   const resetAtlasKeys=atlasKeysEnabled&&atlasKeyboard({
-    enabled:()=>mode==='orbit'&&controls.enabled&&atlasKeysEnabled(),
-    start:()=>{manualCamera();settleAtlasOrbit(camera,controls);},
+    enabled:canSteer,start:beginSteering,
     look:(right,up,bank,dt)=>{
       viewLook.turn(right,up,bank,dt,bounds);
       targetLift=controls.target.y-heightAt(controls.target.x,controls.target.z);
@@ -87,7 +96,7 @@ export function createNavigation({camera,element,atlasKeysEnabled,heightAt,walki
   function orientation(){camera.quaternion.setFromEuler(euler.set(pitch,yaw,0,'YXZ'));}
   function setMode(next,reset=true){
     if(!modes.includes(next))return;
-    resetAtlasKeys?.();
+    resetAtlasKeys?.();cancelMouseLook?.();
     stop('mode');
     if(next===mode){onMode(mode);return;}
     const initialOverview=mode==='orbit'&&camera.position.distanceTo(controls.target)>2500;

@@ -1,8 +1,9 @@
 // Orthographic projection of baked Atlas geometry. A frame is drawn only when
 // the visit, viewpoint or size changes. This viewer never allocates a GPU context.
+import {bindAtlasMouseLook} from './atlas-mouse-look.js';
 import {lookRate,bankRate,uprightLimit} from './atlas-look.js';
 import {atlasKeyboard} from './atlas-keyboard.js';
-export async function drawMobileModel(canvas,photo,url,anchor,signal){
+export async function drawMobileModel(canvas,photo,url,anchor,signal,menu){
  const response=await fetch(url,{signal});
  if(!response.ok)throw Error('Maqueta no disponible');
  const view=new DataView(await response.arrayBuffer());
@@ -88,18 +89,23 @@ export async function drawMobileModel(canvas,photo,url,anchor,signal){
  function boundedStep(current,delta,low,high) {
   return Math.max(Math.min(low,current),Math.min(Math.max(high,current),current+delta));
  }
- atlasKeyboard({signal,enabled:()=>!canvas.hidden&&canvas.isConnected&&!signal.aborted,
-  level:()=>{bank=0;schedule();},
-  look:(right,up,leftBank,dt)=>{
+ function rotate(yawDelta,pitchDelta){
    // Keep the eye of the orthographic view fixed while its direction changes.
    const range=1.5/zoom, horizontal=range*Math.cos(pitch);
    const eyeX=focusX+horizontal*Math.sin(yaw),eyeZ=focusZ+horizontal*Math.cos(yaw);
    const eyeY=height(focusX,focusZ)+lift+range*Math.sin(pitch);
-   yaw-=right*lookRate*dt; pitch=Math.max(-uprightLimit,Math.min(uprightLimit,pitch-up*lookRate*dt));
-   bank=(bank+leftBank*bankRate*dt)%(2*Math.PI);
+   yaw-=yawDelta; pitch=Math.max(-uprightLimit,Math.min(uprightLimit,pitch-pitchDelta));
    focusX=eyeX-range*Math.cos(pitch)*Math.sin(yaw);
    focusZ=eyeZ-range*Math.cos(pitch)*Math.cos(yaw);
    lift=eyeY-range*Math.sin(pitch)-height(focusX,focusZ);schedule();
+ }
+ const enabled=()=>!canvas.hidden&&canvas.isConnected&&!signal.aborted;
+ const cancelMouseLook=bindAtlasMouseLook(canvas,{menu,enabled,rotate,signal});
+ atlasKeyboard({signal,enabled,
+  level:()=>{bank=0;schedule();},
+  look:(right,up,leftBank,dt)=>{
+   bank=(bank+leftBank*bankRate*dt)%(2*Math.PI);
+   rotate(right*lookRate*dt,up*lookRate*dt);
   },
   move:(right,forward,vertical,dt)=>{
    const step=.82*dt/zoom,cs=Math.cos(yaw),sn=Math.sin(yaw);
@@ -114,6 +120,7 @@ export async function drawMobileModel(canvas,photo,url,anchor,signal){
  signal.addEventListener('abort',()=>{observer.disconnect();cancelAnimationFrame(frame);},{once:true});
  schedule();
  return {triangles:nf+512,action,select(point){
+  cancelMouseLook();
   marker=point?[(point.x-anchor.x)/radius,(point.z-anchor.z)/radius]:null;
   bank=0;pitch=initialPitch;lift=0;focusX=marker?marker[0]*.9:0;focusZ=marker?marker[1]*.9:0;zoom=marker?1.8:1;schedule();
  }};

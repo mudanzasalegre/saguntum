@@ -21,3 +21,6 @@ details summary{cursor:pointer;padding:10px 0}footer{border-top:1px solid var(--
 .visit-artifact-photo img{display:block;max-width:100%;height:auto;border-radius:4px}
 .visit-artifact-gallery figcaption,.visit-artifact-gallery .visit-photo-credit{font-size:.88rem}
 .visit-artifact-gallery figcaption a{display:inline;padding:0}
+
+.model-tools .atlas-drag-choice { display:flex; align-items:center; gap:8px; font-size:.85rem; }
+@media not all and (any-pointer:fine) { .model-tools .atlas-drag-choice { display:none; } }

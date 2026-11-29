@@ -763,7 +763,7 @@ El Teatro Romano utiliza el modelo y la visita V8; el Castillo conserva el model
 
 ### Controles
 
-- Arrastra para orbitar, usa la rueda o el pellizco para acercarte y el botón derecho o dos dedos para desplazar la vista.
+- Mantén el botón izquierdo del ratón y arrastra sobre la escena para mirar desde donde estás. En **Mirar → Arrastre del ratón** puedes elegir **Orbitar** para rodear el punto de interés. La rueda o el pellizco acercan la vista y el botón derecho o dos dedos la desplazan.
 - En el Atlas 3D, **J / L** miran a izquierda y derecha desde el mismo sitio e **I / K** miran arriba y abajo. **U / O** inclinan el horizonte alrededor del eje de la mirada y **0** lo nivela. Mantén la tecla para un giro continuo. Las flechas o WASD desplazan la cámara y E / Q ajustan la altura.
 - **Apariencia:** Atlas oscuro o Lectura clara, también en los mapas.
 - **Castillo:** recorrido de 22 paradas, cronología y bibliografía. El avance es manual; el sector oriental añade puntos de observación próximos al suelo y plano ampliado.

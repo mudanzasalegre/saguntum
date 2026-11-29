@@ -19,14 +19,18 @@ export function atlasLook(camera, controls) {
 
   function turn(right, up, leftBank, dt, bounds) {
     bank = (bank + leftBank * bankRate * dt) % (2*Math.PI);
-    if (!right && !up) return;
+    rotate(right * lookRate * dt, up * lookRate * dt, bounds);
+  }
+
+  function rotate(yawDelta, pitchDelta, bounds) {
+    if (!yawDelta && !pitchDelta) return;
     const eye = camera.position, target = controls.target;
     const dx = target.x-eye.x, dy = target.y-eye.y, dz = target.z-eye.z;
     const horizontal = Math.hypot(dx,dz), distance = Math.hypot(horizontal,dy);
     if (!distance) return;
-    const yaw = Math.atan2(dx,-dz) + right * lookRate * dt;
+    const yaw = Math.atan2(dx,-dz) + yawDelta;
     const pitch = Math.max(-uprightLimit, Math.min(uprightLimit,
-      Math.atan2(dy,horizontal) + up * lookRate * dt));
+      Math.atan2(dy,horizontal) + pitchDelta));
     const reach = distance * Math.cos(pitch);
     target.set(eye.x+reach*Math.sin(yaw), eye.y+distance*Math.sin(pitch), eye.z-reach*Math.cos(yaw));
     aim(bounds);
@@ -38,7 +42,7 @@ export function atlasLook(camera, controls) {
   }
 
   return {
-    turn, reset, level() { bank=0; },
+    turn, rotate, reset, level() { bank=0; },
     bounds(region) { return travel || region; },
     get aimed() { return travel !== null; },
     applyBank() { if (bank) { camera.rotateZ(-bank); camera.updateMatrixWorld(); } },

@@ -95,7 +95,7 @@ export async function openMobileAtlas(){
   }
   const historical=p.id==='circo'&&(s?.recommendedMode==='historical'||s?.id==='circo-historica'||s?.mode==='historical');
   const key=p.id+(historical?'-historica':'');const asset=folders+key+'.mesh';
-  notice.textContent=mapMode?'Ortofotografía actual · PNOA':historical?'Maqueta simplificada · reconstrucción histórica':'Maqueta simplificada · arrastra para orbitar · WASD para moverte · IJKL para mirar · U/O para inclinar · 0 para nivelar';
+  notice.textContent=mapMode?'Ortofotografía actual · PNOA':historical?'Maqueta simplificada · reconstrucción histórica':'Maqueta simplificada · WASD para moverte · IJKL para mirar · U/O para inclinar · 0 para nivelar';
   toggle.textContent=mapMode?'Ver la maqueta móvil':'Ver el plano';
   canvas.hidden=mapMode||!model;photo.hidden=!canvas.hidden;controls.hidden=canvas.hidden;
   pin.hidden=true;
@@ -106,7 +106,7 @@ export async function openMobileAtlas(){
   if(pendingModel===key){model?.select(point);status(model?'3d':'cargando',p.id,s?.id,model?.triangles);return;}
   stopScene();pendingModel=key;scene=new AbortController();const {signal}=scene;
   canvas.hidden=true;photo.hidden=false;controls.hidden=true;status('cargando',p.id,s?.id);
-  import('./mobile-model.js').then(m=>m.drawMobileModel(canvas,photo,asset,anchor,signal)).then(view=>{
+  import('./mobile-model.js').then(m=>m.drawMobileModel(canvas,photo,asset,anchor,signal,controls)).then(view=>{
    if(signal.aborted||!view)return;model=view;updateStop();
   }).catch(err=>{if(signal.aborted)return;noteAtlasFailure('maqueta móvil',err);mapMode=true;updateStop();notice.textContent='La maqueta no se ha podido abrir. Puedes seguir la visita en el plano.';});
  }

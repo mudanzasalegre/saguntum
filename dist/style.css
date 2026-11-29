@@ -586,3 +586,18 @@ details.castle-sources .castle-source { margin: 0 0 10px; }
 .look-directions button { height:44px; padding:0; background:transparent; color:inherit; border:0; border-radius:6px; font:22px/1 var(--sans); touch-action:none; user-select:none; -webkit-user-select:none; }
 .look-directions [data-view-key="k"] { grid-column:2; }
 .look-directions button:is(:hover,:active) { color:var(--atlas-accent); background:var(--atlas-surface); }
+
+.look-directions .atlas-drag-choice { grid-column:1/-1; display:grid; gap:4px; padding:4px 4px 8px; font-size:12px; }
+.look-directions select { width:100%; min-height:34px; padding:2px 4px; font:inherit; color:var(--atlas-text); background:var(--atlas-surface); border:1px solid var(--atlas-border); border-radius:6px; }
+body:not([data-camera="orbit"]) #sim-navigation .atlas-drag-choice { display:none; }
+@media not all and (any-pointer:fine) { .atlas-drag-choice { display:none !important; } }
+
+@media (min-width:701px) and (max-height:800px) and (any-pointer:fine) {
+  .right-tools #look-pad { position:absolute; right:calc(100% + 8px); top:0; }
+  .right-tools .look-directions { top:0; bottom:auto; }
+}
+@media (min-width:701px) and (max-width:1150px) and (hover:hover) and (pointer:fine) {
+  .interaction-help .touch-help { display:none; }
+  .interaction-help .desktop-help { display:inline; font-size:0; }
+  .interaction-help #mouse-drag-hint { font-size:12px; }
+}
