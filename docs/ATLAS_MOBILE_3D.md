@@ -1,4 +1,20 @@
-# SAGUNTUM v56 — Mobile Compatibility & Adaptive Rendering
+# SAGUNTUM · Atlas móvil
+
+## Versión 57
+
+La portada y los enlaces de lugar o parada abren el Atlas móvil en pantallas táctiles cuyo lado corto mide menos de 600 píxeles CSS. El iPad y el escritorio conservan la presentación editorial. El enlace `?vista=movil#atlas` permite abrir la versión ligera en cualquier tamaño, también desde Capas.
+
+La portada ofrece el mapa y el catálogo. Al abrir una visita se cargan su guía, una ortofoto PNOA de 208 × 208 píxeles y una malla reducida derivada de la geometría original. Las maquetas se proyectan con Canvas 2D, sin Three.js ni contexto WebGL. Se dibuja al cambiar de visita, tamaño, orientación de cámara o zoom. El lienzo está limitado a 460.000 píxeles y cada vista a 1.050 triángulos de patrimonio y 512 de terreno. La presentación histórica del Circo dispone de su propia malla. Las maquetas simplificadas representan el exterior y el relieve. La lectura completa de interiores y cortes sigue disponible en el Atlas detallado.
+
+El plano y la guía siguen disponibles si una malla falla. El enlace al Atlas detallado conserva la parada y pide el motor completo de forma explícita. En teléfonos, un fallo de inicialización devuelve a la misma visita ligera. También se recuerda el intento en la sesión para detectar una recarga del documento tras su interrupción. El Simulador mantiene su propia ruta.
+
+Los dos generadores de `research/mobile-atlas/` producen los archivos de `dist/assets/mobile/` a partir del repositorio. Para regenerarlos, instalar `meshoptimizer@1.0.1` en el entorno de herramientas Node 24 y ejecutar `node research/mobile-atlas/build-mobile-models.mjs`, seguido de `python research/mobile-atlas/build-mobile-photos.py` con Pillow. El sitio publicado sirve los archivos generados directamente.
+
+La prueba `phone-visits.mjs` recorre las 33 visitas y las 543 paradas de sus selectores, comprueba la rotación del lienzo y simula una recarga tras un intento interrumpido. `browser-smoke.mjs` comprueba también la vuelta desde el 3D detallado cuando WebGL está bloqueado. El resultado en un iPhone 13 mini físico queda pendiente de la prueba con la nueva versión.
+
+## Historial de la versión 56
+
+### Mobile Compatibility & Adaptive Rendering
 
 La v56 parte de Sites v55 y del commit de GitHub `e91270f7e3f44d9324ebef7fccb6e9c85fbf6eb8`. Conserva los 33 lugares, sus modelos y la numeración de las visitas. La versión guardada, el despliegue y las comprobaciones públicas se documentan en el [registro de publicación](SITES_SYNC.md).
 

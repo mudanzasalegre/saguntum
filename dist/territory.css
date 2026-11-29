@@ -155,3 +155,5 @@
  .atlas-compatible .sim-atlas{font-size:10px!important;padding:6px 5px;flex-shrink:0}
 }
 @media(max-width:365px){.atlas-compatible .sim-top h1{font-size:13px}.atlas-compatible #sim-brand .brand{font-size:10px}.atlas-compatible .sim-atlas{padding:5px 3px}}
+
+.mobile-guide-return{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:1100;background:#173337;color:#ffe1a4;border:1px solid #81928b;border-radius:8px;padding:10px 14px;font:600 14px/1.4 system-ui;text-decoration:none}

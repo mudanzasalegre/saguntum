@@ -9,7 +9,7 @@ export function noteAtlasFailure(stage,reason){
 export function atlasDiagnostic(){
  const atlas=window.atlasStatus,territory=window.territoryStatus,active=atlas||territory;
  const g=active?.graphics||{};
- return {release:'56',presentation:territory?.presentation||'atlas',mode:active?.mode||'inicio',ready:!!active?.ready,place:active?.selected||null,stop:active?.stop??null,
+ return {release:'57',presentation:active?.presentation||'atlas',mode:active?.mode||'inicio',ready:!!active?.ready,place:active?.selected||null,stop:active?.stop??null,
   viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,touch:matchMedia('(any-pointer:coarse)').matches,deviceMemory:navigator.deviceMemory??null,threads:navigator.hardwareConcurrency??null,
   graphics:{backend:g.backend||atlas?.renderer||null,profile:g.profile??null,pixelRatio:g.pixelRatio??territory?.pixelRatio??null,textureLimit:g.textureLimit??g.limits?.maxTextureDimension2D??null,geometries:g.geometries??territory?.geometries??null,textures:g.textures??territory?.textures??null,triangles:g.triangleCount??territory?.triangles??null,fps:g.fpsSample??null,frameMs:territory?.frameMs??null,orthoWarning:g.orthoWarning??null,reason:g.fallbackReason??active?.reason??null},
   events:[...events]};

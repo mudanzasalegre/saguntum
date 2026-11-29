@@ -1,7 +1,27 @@
 import {startRenderSession,wantsPlan,retry3D,atlasSafeMode,chooseAtlasProfile,chooseProgressiveAtlas,recoverAtlas3D,goToPlan} from './render-session.js';
 import {atlasEngine,atlasLink} from './atlas-render-policy.js';
 import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
+import {useMobileAtlas,phoneScreen,mobileAtlasUrl} from './mobile-entry-policy.js';
+const mobileBoot=useMobileAtlas();
+const styles=mobileBoot?['./mobile-atlas.css']:Array.from(document.querySelectorAll('[data-full-style]'),el=>el.dataset.fullStyle);
+await Promise.all(styles.map(href=>new Promise(resolve=>{
+ const link=document.createElement('link');link.rel='stylesheet';link.href=href;link.onload=link.onerror=resolve;document.head.append(link);
+})));
+document.getElementById('boot-style')?.remove();
+if(mobileBoot){
+ const mobile=await import('./mobile-atlas.js');
+ mobile.openMobileAtlas();
+}else{
+ openEditorialAtlas();
+}
+function openEditorialAtlas(){
 startRenderSession();
+if(phoneScreen()&&atlasEngine(location.href)!=='simulator'){
+ const backToMobile=document.createElement('a');
+ backToMobile.className='mobile-guide-return';backToMobile.textContent='Volver al Atlas móvil';
+ const sync=()=>{backToMobile.href=mobileAtlasUrl(location.href);};sync();
+ window.addEventListener('hashchange',sync);document.body.append(backToMobile);
+}
 // Each reading of the atlas owns the single WebGL context of its document.
 // A full transition also releases GPU resources on memory-constrained Safari.
 const engine=atlasEngine(location.href),simulator=engine==='simulator',progressive=engine==='progressive';
@@ -36,6 +56,10 @@ if (simulator||progressive) {
   const streamed=document.createElement('button');streamed.id='atlas-streamed-3d';streamed.type='button';streamed.className='text-button';streamed.textContent='Abrir esta visita en Atlas 3D compatible';streamed.onclick=chooseProgressiveAtlas;fallback.append(streamed);
   const profile=document.createElement('button');profile.type='button';profile.className='text-button';profile.textContent=atlasSafeMode()?'Calidad 3D: segura · volver a automática':'Calidad 3D: automática · probar modo seguro';profile.onclick=()=>chooseAtlasProfile(!atlasSafeMode());document.getElementById('layers-panel')?.append(profile);
   const compat=document.createElement('button');compat.type='button';compat.className='text-button';compat.textContent='Atlas 3D compatible · motor progresivo';compat.onclick=chooseProgressiveAtlas;document.getElementById('layers-panel')?.append(compat);
+  for(const parent of [document.getElementById('layers-panel'),fallback]){
+   const mobile=document.createElement('button');mobile.className='text-button';mobile.type='button';mobile.textContent='Abrir el Atlas móvil ligero';
+   mobile.onclick=()=>location.assign(mobileAtlasUrl(location.href));parent?.append(mobile);
+  }
   attachAtlasDiagnostic(document.getElementById('layers-panel'));attachAtlasDiagnostic(fallback);
   if(wantsPlan()){
     fallback.querySelector('h2').textContent='Visita en plano';
@@ -46,4 +70,6 @@ if (simulator||progressive) {
     fallback.querySelector('h2').textContent='No se pudo abrir el Atlas';
     fallback.querySelector('p').textContent='Comprueba la conexión, reintenta el 3D o abre esta visita en el Atlas compatible.';
   });
+}
+
 }

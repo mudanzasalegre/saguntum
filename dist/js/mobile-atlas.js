@@ -1,0 +1,127 @@
+import {atlasArea} from './atlas-order.js';
+import {project} from './territory-coordinates.js';
+import {progressiveRoute,atlasLink,compatibilityUrl} from './atlas-render-policy.js';
+import {forgetPhoneAttempt} from './mobile-entry-policy.js';
+import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
+
+const folders='./assets/mobile/';
+const regions={sagunto:'Sagunto',puerto:'Puerto de Sagunto',coast:'Costa',marjal:'Marjal dels Moros',almarda:'Dunas de Almardà',palancia:'Río Palancia'};
+function node(tag,text){const el=document.createElement(tag);if(text)el.textContent=text;return el;}
+function link(text,href){const el=node('a',text);el.href=href;return el;}
+function button(text,action){const el=node('button',text);el.type='button';el.onclick=action;return el;}
+function status(mode,place=null,stop=null,triangles=0){
+ window.atlasStatus={ready:true,presentation:'atlas-movil',mode,selected:place,stop,places:33,
+  graphics:{backend:mode==='3d'?'Canvas 2D · proyección de malla':'Plano',triangleCount:triangles,profile:'móvil'}};
+}
+async function getJSON(url,signal){const r=await fetch(url,{signal});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
+export async function openMobileAtlas(){
+ forgetPhoneAttempt();
+ document.documentElement.className='mobile-atlas';
+ const header=node('header'),brand=link('SAGUNTUM','#atlas');brand.append(node('small','ATLAS VIVO'));
+ header.append(brand,link('Lugares','#atlas'));const main=node('main'),footer=node('footer');
+ const diagnostic=node('div');attachAtlasDiagnostic(diagnostic);
+ footer.append(diagnostic,node('small','Cartografía y ortofotografía · IGN / CNIG · PNOA'));
+ document.body.replaceChildren(header,main,footer);
+ const title=node('h1','Sagunto y su puerto.');main.append(title,node('p','Abriendo el catálogo…'));
+ let places,visit=null,life=null,scene=null,model=null,pendingModel='',data=null;
+ try{places=await getJSON(folders+'places.json');}
+ catch{main.replaceChildren(title,node('p','No se pudo cargar el catálogo.'),button('Reintentar',()=>location.reload()));return;}
+ function stopScene(){scene?.abort();model=null;pendingModel='';}
+ const home=(region)=>{
+  const list=places.filter(p=>!region||p.region===region);
+  const heading=node('h1',regions[region]||'Sagunto y su puerto.');
+  const subtitle=node('p',region?'Lugares de este ámbito.':'33 lugares entre el casco histórico, el Puerto y la costa.');
+  const nav=node('nav');nav.className='regions';nav.setAttribute('aria-label','Ámbitos del atlas');
+  for(const [key,label] of [['atlas','Todo el territorio'],...Object.entries(regions)]){const a=link(label,'#'+key);if(key===(region||'atlas'))a.setAttribute('aria-current','page');nav.append(a);}
+  const search=node('input');search.type='search';search.placeholder='Buscar un lugar';search.setAttribute('aria-label',search.placeholder);
+  const items=node('div');items.className='places';
+  function filter(){
+   items.replaceChildren();let group='';
+   const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+   for(const p of list.filter(p=>fold(p.name).includes(fold(search.value)))){
+    const next=atlasArea(p).label;if(next!==group){items.append(node('h2',next));group=next;}
+    const a=link('', '#'+p.id);a.dataset.place=p.id;a.append(node('span',String(places.indexOf(p)+1).padStart(2,'0')),node('strong',p.name),node('i','›'));items.append(a);
+   }
+   if(!items.childElementCount)items.append(node('p','Ningún lugar coincide con la búsqueda.'));
+  }
+  search.oninput=filter;filter();
+  const map=node('div');map.className='overview-map';
+  // viewBox uses exactly the EPSG:25830 extents used by map.jpg.
+  const ns='http://www.w3.org/2000/svg';
+  function svgEl(tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e;}
+  const points=list.map(p=>project(...p.coordinate)),xs=points.map(p=>p.x),zs=points.map(p=>p.z);
+  const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...zs),b=Math.max(...zs);
+  const w=Math.max(r-l,(b-t)*1.65,1300)*1.27,h=w/1.65;
+  const svg=svgEl('svg',{viewBox:[(l+r-w)/2,(t+b-h)/2,w,h].join(' '),role:'group','aria-label':'Plano de los lugares'});
+  svg.append(svgEl('image',{href:'./assets/territory/map.jpg',x:-5500,y:-14500,width:19500,height:22000,preserveAspectRatio:'none'}));
+  list.forEach((p,i)=>{const a=svgEl('a',{href:'#'+p.id,'aria-label':p.name});const label=svgEl('title',{});label.textContent=p.name;a.append(label,svgEl('circle',{cx:points[i].x,cy:points[i].z,r:w*.009,fill:'#ffdc94',stroke:'#263e39','stroke-width':w*.0025}));svg.append(a);});
+  map.append(svg);
+  main.replaceChildren(heading,subtitle,map,nav,search,items,link('Abrir el Simulador',compatibilityUrl(location.href)));status('catalogo');
+ };
+ let stopSelect,copy,photo,canvas,controls,notice,toggle,modelLink,simLink,pin,sources;
+ let mapMode=false;
+ function showVisit(p){
+  const up=link('‹ Todos los lugares','#atlas'),area=node('small',regions[p.region]),h=node('h1',p.name);
+  const stage=node('div');stage.className='model-stage';photo=node('img');photo.alt='Ortofotografía de '+p.name;photo.src=folders+p.id+'.webp';
+  canvas=node('canvas');canvas.setAttribute('aria-label','Maqueta móvil de '+p.name);pin=node('span');pin.className='map-marker';pin.hidden=true;
+  stage.append(photo,canvas,pin);canvas.hidden=true;
+  controls=node('div');controls.className='model-tools';
+  for(const [label,key] of [['Girar a la izquierda','left'],['Girar a la derecha','right'],['Acercar','in'],['Alejar','out']])controls.append(button(label,()=>model?.action(key)));
+  toggle=button('Ver el plano',()=>{mapMode=!mapMode;updateStop();});notice=node('small');
+  stopSelect=node('select');stopSelect.id='mobile-stops';
+  const label=node('label','Parada de la visita');label.htmlFor=stopSelect.id;
+  stopSelect.onchange=()=>{location.hash=p.id+(stopSelect.value?'/'+stopSelect.value:'');};
+  copy=node('section');sources=node('details');sources.append(node('summary','Fuentes de la visita'));
+  modelLink=link('Abrir el Atlas 3D detallado','#');modelLink.onclick=forgetPhoneAttempt;
+  simLink=link('Abrir el Simulador','#');
+  const more=node('nav');more.className='more';more.append(modelLink,simLink);
+  main.replaceChildren(up,area,h,stage,controls,toggle,notice,label,stopSelect,copy,sources,more);
+ }
+ function updateStop(){
+  if(!visit||!data)return;
+  const p=visit,route=progressiveRoute(location.hash),s=data.stops.find(s=>s.id===route.stop);
+  const point=s?.coordinate?project(...s.coordinate):null;
+  const anchor=project(...p.coordinate);
+  const compactHash='#'+p.id+(s?'/'+s.id:'');
+  const high=new URL(atlasLink(location.href,'auto',compactHash));high.searchParams.set('atlas3d','completo');
+  modelLink.href=high.href;simLink.href=compatibilityUrl(high.href);
+  stopSelect.value=s?.id||'';
+  copy.replaceChildren(node('h2',s?.title||'La visita'),node('p',s?.intro||p.description));
+  if(typeof s?.narrative==='string'&&s.narrative!==s.intro)copy.append(node('p',s.narrative));
+  const historical=p.id==='circo'&&(s?.recommendedMode==='historical'||s?.id==='circo-historica'||s?.mode==='historical');
+  const key=p.id+(historical?'-historica':'');const asset=folders+key+'.mesh';
+  notice.textContent=mapMode?'Ortofotografía actual · PNOA':historical?'Maqueta simplificada · reconstrucción histórica':'Maqueta simplificada · arrastra para girar';
+  toggle.textContent=mapMode?'Ver la maqueta móvil':'Ver el plano';
+  canvas.hidden=mapMode||!model;photo.hidden=!canvas.hidden;controls.hidden=canvas.hidden;
+  pin.hidden=true;
+  if(mapMode){
+   if(point&&p.radius){pin.style.left=(50+50*(point.x-anchor.x)/p.radius)+'%';pin.style.top=(50+50*(point.z-anchor.z)/p.radius)+'%';pin.hidden=false;}
+   stopScene();status('2d',p.id,s?.id);return;
+  }
+  if(pendingModel===key){model?.select(point);status(model?'3d':'cargando',p.id,s?.id,model?.triangles);return;}
+  stopScene();pendingModel=key;scene=new AbortController();const {signal}=scene;
+  canvas.hidden=true;photo.hidden=false;controls.hidden=true;status('cargando',p.id,s?.id);
+  import('./mobile-model.js').then(m=>m.drawMobileModel(canvas,photo,asset,anchor,signal)).then(view=>{
+   if(signal.aborted||!view)return;model=view;updateStop();
+  }).catch(err=>{if(signal.aborted)return;noteAtlasFailure('maqueta móvil',err);mapMode=true;updateStop();notice.textContent='La maqueta no se ha podido abrir. Puedes seguir la visita en el plano.';});
+ }
+ async function render(){
+  if(/^#simulador(?:\/|$)/.test(location.hash)){location.reload();return;}
+  const parsed=progressiveRoute(location.hash);
+  const p=places.find(p=>p.id===parsed.id);
+  if(visit&&visit===p){updateStop();return;}
+  life?.abort();stopScene();visit=p;data=null;window.scrollTo(0,0);
+  // Regional links for the three landscape overviews keep their established place aliases.
+  if(!p){home(parsed.region);return;}
+  life=new AbortController();const {signal}=life;
+  showVisit(p);mapMode=new URL(location.href).searchParams.get('vista')==='plano';
+  try{
+   const guide=await getJSON('./'+p.guide,signal);if(signal.aborted)return;data=guide;
+   stopSelect.append(new Option('Vista de conjunto',''),...guide.stops.map(s=>new Option(s.title,s.id)));
+   for(const source of guide.sources||[]){const url=typeof source==='string'?source:source.url;if(/^https?:\/\//i.test(url||''))sources.append(link(source.title||source.label||new URL(url).hostname,url));}
+   sources.hidden=sources.childElementCount===1;updateStop();
+  }catch(e){if(!signal.aborted){notice.textContent='No se pudo cargar la guía.';stopSelect.disabled=true;copy.replaceChildren(button('Reintentar',()=>{visit=null;render();}));modelLink.href=atlasLink(location.href,'safe');simLink.href=compatibilityUrl(location.href);}}
+ }
+ window.addEventListener('hashchange',render);window.addEventListener('pagehide',e=>{if(!e.persisted){life?.abort();stopScene();}},{once:true});
+ render();
+}

@@ -43,4 +43,5 @@ jobs:
           pid=$!
           trap 'kill "$pid" || true' EXIT
           for n in $(seq 1 20); do if curl -fsS http://127.0.0.1:8000/ >/dev/null; then break; fi; sleep 1; done
+          node research/mobile-atlas/phone-visits.mjs
           node research/mobile-atlas/browser-smoke.mjs
