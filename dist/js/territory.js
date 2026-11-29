@@ -369,7 +369,7 @@ export async function openSimulator({atlasMode=false}={}){
     if(mode==='orbit'){nearby=null;$('nearby').hidden=true;if(torch)torch.visible=false;}
     const key=a=>nav?.input.key(a)||'';
     const move=['forward','left','back','right'].map(key).join(' ');
-    const help=mode==='orbit'?(atlasMode?'Flechas o WASD para moverte · E sube · Q baja':'Arrastra para girar · Rueda o pellizco para acercar'):mobile
+    const help=mode==='orbit'?(atlasMode?'WASD o flechas para moverte · E/Q altura · J/L izquierda y derecha · I/K arriba y abajo · U/O inclinar · 0 nivelar':'Arrastra para girar · Rueda o pellizco para acercar'):mobile
       ?'Muévete con el joystick. Arrastra sobre la escena para mirar.'
       :mode==='fly'?move+' para volar · '+key('up')+' / '+key('down')+' para cambiar la altura · Rueda para ajustar la velocidad'
       :move+' para caminar · '+key('run')+' para correr · '+key('up')+' para saltar';

@@ -5,10 +5,14 @@ const directions = new Map([
   ['arrowup','forward'], ['w','forward'], ['arrowdown','back'], ['s','back'],
   ['e','rise'], ['q','lower']
 ]);
+const viewKeys = new Map([
+  ['j','lookLeft'], ['l','lookRight'], ['i','lookUp'], ['k','lookDown'],
+  ['u','tiltLeft'], ['o','tiltRight']
+]);
 const widget = 'input,select,textarea,dialog,[role="dialog"],[role="textbox"],[role="slider"],[role="listbox"],[role="tablist"],[role="menu"],[role="radiogroup"]';
 const editing = node => node?.isContentEditable || !!node?.closest?.(widget);
 
-export function atlasKeyboard({enabled,move,start,end,vertical=true,signal}) {
+export function atlasKeyboard({enabled,move,look,level,pad,start,end,vertical=true,signal}) {
   const held = new Map();
   let frame = 0, previous = 0;
   const opts = {capture:true,signal};
@@ -24,6 +28,15 @@ export function atlasKeyboard({enabled,move,start,end,vertical=true,signal}) {
     const z = Number(active.has('forward')) - Number(active.has('back'));
     const y = Number(active.has('rise')) - Number(active.has('lower'));
     const length = Math.hypot(x,z,y);
+    if (look) {
+      const yaw = Number(active.has('lookRight')) - Number(active.has('lookLeft'));
+      const pitch = Number(active.has('lookUp')) - Number(active.has('lookDown'));
+      const roll = Number(active.has('tiltLeft')) - Number(active.has('tiltRight'));
+      if (yaw || pitch || roll) {
+        const scale = Math.max(1, Math.hypot(yaw,pitch));
+        look(yaw/scale,pitch/scale,roll,dt);
+      }
+    }
     if (length) move(x/length,z/length,y/length,dt);
   }
   function tick(now) {
@@ -35,7 +48,8 @@ export function atlasKeyboard({enabled,move,start,end,vertical=true,signal}) {
   }
   window.addEventListener('keydown', event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) { reset(); return; }
-    const action = directions.get(event.key.toLowerCase());
+    const key = event.key.toLowerCase();
+    const action = directions.get(key) || (look && viewKeys.get(key)) || (level && key==='0' && 'level');
     if (!action || (!vertical && (action==='rise' || action==='lower'))) return;
     if (event.defaultPrevented || event.isComposing || editing(event.target) || !enabled()) return;
     event.preventDefault();
@@ -44,17 +58,52 @@ export function atlasKeyboard({enabled,move,start,end,vertical=true,signal}) {
     event.stopPropagation();
     const code = event.code || event.key;
     if (event.repeat || held.has(code)) return;
+    if (action==='level') { reset(); start?.(); level(); end?.(); return; }
+    press(code,action);
+  },opts);
+  function press(code,action) {
     const first = !held.size;
     const alreadyMoving = [...held.values()].includes(action);
     held.set(code,action);
     if (first) start?.();
     if (!alreadyMoving) advance(1/35);
     if (!frame) { previous=performance.now(); frame=requestAnimationFrame(tick); }
-  },opts);
-  window.addEventListener('keyup', event => {
-    const code=event.code || event.key;
+  }
+  function release(code) {
     if (!held.has(code)) return;
     if (held.size===1) reset(); else held.delete(code);
+  }
+  if (pad) {
+    const buttonFor = event => event.target.closest?.('button[data-view-key]');
+    const pointerCode = event => 'pointer-' + event.pointerId;
+    pad.addEventListener('pointerdown',event=>{
+      const button=buttonFor(event);
+      if (!enabled() || event.button!==0 || !button || button.dataset.viewKey==='0') return;
+      button.setPointerCapture(event.pointerId);
+      press(pointerCode(event),viewKeys.get(button.dataset.viewKey));
+    },{signal});
+    for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+      pad.addEventListener(type,event=>release(pointerCode(event)),{signal});
+    }
+    pad.addEventListener('click',event=>{
+      const key=buttonFor(event)?.dataset.viewKey;
+      if (!enabled() || !key) return;
+      if (key==='0') { reset(); start?.(); level(); end?.(); }
+      else if (event.detail===0) { press('activation',viewKeys.get(key)); release('activation'); }
+    },{signal});
+    pad.addEventListener('toggle',()=>{if (!pad.open) reset();},{signal});
+    window.addEventListener('pointerdown',event=>{if (pad.open&&!pad.contains(event.target)) pad.open=false;},opts);
+    window.addEventListener('keydown',event=>{
+      if (event.key==='Escape' && pad.open) {
+        event.preventDefault(); pad.open=false; pad.querySelector('summary').focus();
+      }
+    },opts);
+    pad.addEventListener('focusout',event=>{
+      if (event.relatedTarget&&!pad.contains(event.relatedTarget)) pad.open=false;
+    },{signal});
+  }
+  window.addEventListener('keyup', event => {
+    release(event.code || event.key);
   },opts);
   window.addEventListener('blur',reset,{signal});
   window.addEventListener('pagehide',reset,{signal});

@@ -1,5 +1,6 @@
 // Orthographic projection of baked Atlas geometry. A frame is drawn only when
 // the visit, viewpoint or size changes. This viewer never allocates a GPU context.
+import {lookRate,bankRate,uprightLimit} from './atlas-look.js';
 import {atlasKeyboard} from './atlas-keyboard.js';
 export async function drawMobileModel(canvas,photo,url,anchor,signal){
  const response=await fetch(url,{signal});
@@ -35,7 +36,8 @@ export async function drawMobileModel(canvas,photo,url,anchor,signal){
   const color=colors?tone(colors[n],colors[n+1],colors[n+2],1):'#798171';
   faces.push({indices:[a,a+1,a+18,a+17],color,tile:colors?[i,j]:null});
  }
- let yaw=-.38,zoom=1,focusX=0,focusZ=0,lift=0,drag=null,frame=0,marker=null;
+ const initialPitch=Math.atan2(.62,.78);
+ let yaw=-.38,pitch=initialPitch,bank=0,zoom=1,focusX=0,focusZ=0,lift=0,drag=null,frame=0,marker=null;
  const projected=vertices.map(()=>[0,0,0]);
  const height=(x,z)=>vertices[nv+17*Math.max(0,Math.min(16,Math.round((z+1)*8)))+Math.max(0,Math.min(16,Math.round((x+1)*8)))][1];
  function draw(){
@@ -47,10 +49,12 @@ export async function drawMobileModel(canvas,photo,url,anchor,signal){
   ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
   ctx.fillStyle='#203d3d';ctx.fillRect(0,0,w,h);
   const scale=Math.min(w*.44,h*.62)*zoom,cs=Math.cos(yaw),sn=Math.sin(yaw);
+  const cp=Math.cos(pitch),sp=Math.sin(pitch),cb=Math.cos(bank),sb=Math.sin(bank);
   function projectPoint(x,y,z,p){
    const dx=x-focusX,dz=z-focusZ,depth=dx*sn+dz*cs;
-   p[0]=w/2+scale*(dx*cs-dz*sn);p[1]=h*.53+scale*(depth*.62-(y-height(focusX,focusZ)-lift)*.78);
-   p[2]=depth*.78+y*.62;return p;
+   const sx=dx*cs-dz*sn, sy=depth*sp-(y-height(focusX,focusZ)-lift)*cp;
+   p[0]=w/2+scale*(sx*cb+sy*sb);p[1]=h*.53+scale*(sy*cb-sx*sb);
+   p[2]=depth*cp+y*sp;return p;
   }
   vertices.forEach((v,i)=>projectPoint(...v,projected[i]));
   for(const face of faces)face.depth=face.indices.reduce((sum,k)=>sum+projected[k][2],0)/face.indices.length;
@@ -79,12 +83,29 @@ export async function drawMobileModel(canvas,photo,url,anchor,signal){
   if(name==='in')zoom=Math.min(6,zoom*1.4);if(name==='out')zoom=Math.max(.65,zoom/1.4);
   schedule();
  }
+ // A turn can place the focus outside the mesh. Translation can return from
+ // there without jumping to the edge on the first keypress.
+ function boundedStep(current,delta,low,high) {
+  return Math.max(Math.min(low,current),Math.min(Math.max(high,current),current+delta));
+ }
  atlasKeyboard({signal,enabled:()=>!canvas.hidden&&canvas.isConnected&&!signal.aborted,
+  level:()=>{bank=0;schedule();},
+  look:(right,up,leftBank,dt)=>{
+   // Keep the eye of the orthographic view fixed while its direction changes.
+   const range=1.5/zoom, horizontal=range*Math.cos(pitch);
+   const eyeX=focusX+horizontal*Math.sin(yaw),eyeZ=focusZ+horizontal*Math.cos(yaw);
+   const eyeY=height(focusX,focusZ)+lift+range*Math.sin(pitch);
+   yaw-=right*lookRate*dt; pitch=Math.max(-uprightLimit,Math.min(uprightLimit,pitch-up*lookRate*dt));
+   bank=(bank+leftBank*bankRate*dt)%(2*Math.PI);
+   focusX=eyeX-range*Math.cos(pitch)*Math.sin(yaw);
+   focusZ=eyeZ-range*Math.cos(pitch)*Math.cos(yaw);
+   lift=eyeY-range*Math.sin(pitch)-height(focusX,focusZ);schedule();
+  },
   move:(right,forward,vertical,dt)=>{
    const step=.82*dt/zoom,cs=Math.cos(yaw),sn=Math.sin(yaw);
-   focusX=Math.max(-1,Math.min(1,focusX+(right*cs-forward*sn)*step));
-   focusZ=Math.max(-1,Math.min(1,focusZ+(-right*sn-forward*cs)*step));
-   lift=Math.max(-.5,Math.min(1.2,lift+vertical*step));schedule();
+   focusX=boundedStep(focusX,(right*cs-forward*sn)*step,-1,1);
+   focusZ=boundedStep(focusZ,(-right*sn-forward*cs)*step,-1,1);
+   lift=boundedStep(lift,vertical*step,-.5,1.2);schedule();
   }});
  canvas.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX};canvas.setPointerCapture(e.pointerId);},{signal});
  canvas.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){yaw+=(e.clientX-drag.x)*.012;drag.x=e.clientX;schedule();}},{signal});
@@ -94,6 +115,6 @@ export async function drawMobileModel(canvas,photo,url,anchor,signal){
  schedule();
  return {triangles:nf+512,action,select(point){
   marker=point?[(point.x-anchor.x)/radius,(point.z-anchor.z)/radius]:null;
-  lift=0;focusX=marker?marker[0]*.9:0;focusZ=marker?marker[1]*.9:0;zoom=marker?1.8:1;schedule();
+  bank=0;pitch=initialPitch;lift=0;focusX=marker?marker[0]*.9:0;focusZ=marker?marker[1]*.9:0;zoom=marker?1.8:1;schedule();
  }};
 }

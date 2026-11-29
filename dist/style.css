@@ -575,3 +575,14 @@ details.castle-sources .castle-source { margin: 0 0 10px; }
     max-height:38dvh;padding:16px 22px;background:var(--atlas-surface);
   }
 }
+
+#look-pad { position:relative; }
+#look-pad[hidden] { display:none; }
+#look-pad summary { box-sizing:border-box; width:44px; height:44px; display:grid; place-items:center; cursor:pointer; list-style:none; border-radius:10px; font-size:12px; font-weight:600; }
+#look-pad summary::-webkit-details-marker { display:none; }
+#look-pad[open] summary { color:var(--atlas-accent); }
+#look-pad summary:focus-visible, .look-directions button:focus-visible { outline:2px solid var(--atlas-accent); outline-offset:1px; }
+.look-directions { position:absolute; right:calc(100% + 8px); bottom:0; padding:4px; border-radius:10px; display:grid; grid-template-columns:repeat(3,44px); }
+.look-directions button { height:44px; padding:0; background:transparent; color:inherit; border:0; border-radius:6px; font:22px/1 var(--sans); touch-action:none; user-select:none; -webkit-user-select:none; }
+.look-directions [data-view-key="k"] { grid-column:2; }
+.look-directions button:is(:hover,:active) { color:var(--atlas-accent); background:var(--atlas-surface); }

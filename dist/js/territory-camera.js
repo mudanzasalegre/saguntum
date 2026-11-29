@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {atlasLook,settleAtlasOrbit} from './atlas-look.js';
 import {atlasKeyboard,moveAtlasCamera} from './atlas-keyboard.js';
 import {simulatorInput} from './territory-input.js';
 import {locomotion} from './territory-locomotion.js';
@@ -9,6 +10,7 @@ const modes=['orbit','fly','walk'];
 export function createNavigation({camera,element,atlasKeysEnabled,heightAt,walkingHeight,bounds,core,safe,nearest,onMode,onRoute=()=>{},tourReady=()=>true,onCommand=()=>{}}){
   const controls=new OrbitControls(camera,element);
   Object.assign(controls,{enableDamping:true,dampingFactor:.10,minDistance:4,maxDistance:29000,maxPolarAngle:Math.PI*.493,screenSpacePanning:false,zoomSpeed:.9});
+  const viewLook = atlasLook(camera,controls);
   const v=new T.Vector3(),joystick={x:0,z:0};
   const up=new T.Vector3(0,1,0),euler=new T.Euler(0,0,0,'YXZ');
   let mode='orbit',yaw=0,pitch=0,tween=null,ascend=0,targetYaw=0,targetPitch=0;
@@ -27,6 +29,7 @@ export function createNavigation({camera,element,atlasKeysEnabled,heightAt,walki
   }});
   let targetLift=0,keyboardLift=false,visitPose=false,authoredTarget=null,untouched=false;
   function setVisitPose(enabled,eye,target){
+    viewLook.reset();
     visitPose=enabled;keyboardLift=false;
     authoredTarget=enabled?target.clone():null;
     untouched=enabled;
@@ -65,12 +68,17 @@ export function createNavigation({camera,element,atlasKeysEnabled,heightAt,walki
   controls.addEventListener('start',manualCamera);
   const resetAtlasKeys=atlasKeysEnabled&&atlasKeyboard({
     enabled:()=>mode==='orbit'&&controls.enabled&&atlasKeysEnabled(),
-    start:manualCamera,
+    start:()=>{manualCamera();settleAtlasOrbit(camera,controls);},
+    look:(right,up,bank,dt)=>{
+      viewLook.turn(right,up,bank,dt,bounds);
+      targetLift=controls.target.y-heightAt(controls.target.x,controls.target.z);
+    },
+    level:()=>viewLook.level(),
     move:(x,z,y,dt)=>{
       // Once the visitor translates an authored viewpoint, keep their new
       // elevation as the orbit pivot, including a purely vertical move.
       keyboardLift=true;
-      moveAtlasCamera(camera,controls,bounds,(x,z)=>heightAt(x,z)+1.7,x,z,y,dt);
+      moveAtlasCamera(camera,controls,viewLook.bounds(bounds),(x,z)=>heightAt(x,z)+1.7,x,z,y,dt);
       targetLift=controls.target.y-heightAt(controls.target.x,controls.target.z);
       if(visitPose&&authoredTarget)authoredTarget.y=controls.target.y;
     }
@@ -157,14 +165,15 @@ export function createNavigation({camera,element,atlasKeysEnabled,heightAt,walki
       camera.fov=T.MathUtils.lerp(tween.fromFov,tween.fov,t);if(tween.t===1)tween=null;
     }
     if(mode==='orbit'){
-      controls.target.x=clamp(controls.target.x,bounds[0],bounds[2]);controls.target.z=clamp(controls.target.z,bounds[1],bounds[3]);
-      if(!tween&&!tour.active){
+      const [west,north,east,south]=viewLook.bounds(bounds);
+      controls.target.x=clamp(controls.target.x,west,east);controls.target.z=clamp(controls.target.z,north,south);
+      if(!tween&&!tour.active&&!viewLook.aimed){
         const offset=authoredTarget?Math.hypot(controls.target.x-authoredTarget.x,controls.target.z-authoredTarget.z):Infinity;
         if(visitPose&&offset>80){if(!keyboardLift)targetLift=0;setVisitPose(false);}
         controls.target.y=visitPose&&offset<.02?authoredTarget.y:heightAt(controls.target.x,controls.target.z)+targetLift;
       }
       if(!visitPose)p.y=Math.max(p.y,heightAt(p.x,p.z)+1.7);
-      controls.update();return;
+      controls.update();viewLook.applyBank();return;
     }
     const smooth=input.prefs.cinema?Math.max(.3,input.prefs.smoothing):input.prefs.smoothing;
     const weight=smooth?1-Math.exp(-dt*10/smooth):1;
@@ -187,7 +196,7 @@ export function createNavigation({camera,element,atlasKeysEnabled,heightAt,walki
     // During an approach the destination and the visible pivot have different
     // ground heights. Resume at the pivot actually on screen.
     const lift=mode==='orbit'?target.y-heightAt(target.x,target.z):targetLift;
-    return {mode,eye:camera.position.toArray(),target:target.toArray(),yaw,pitch,fov:camera.fov,targetLift:lift,visitPose,untouched,...(mode==='walk'?{walk:motion.snapshot()}:{})};
+    return {mode,eye:camera.position.toArray(),target:target.toArray(),yaw,pitch,fov:camera.fov,targetLift:lift,visitPose,untouched,...(atlasKeysEnabled&&mode==='orbit'?{look:viewLook.snapshot()}:{}),...(mode==='walk'?{walk:motion.snapshot()}:{})};
   }
   function restore(s){
     if(!s||!modes.includes(s.mode)||![s.eye,s.target].every(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)))return false;
@@ -196,7 +205,7 @@ export function createNavigation({camera,element,atlasKeysEnabled,heightAt,walki
     if(s.untouched===false)untouched=false;
     targetLift=Number.isFinite(s.targetLift)?s.targetLift:0;
     if(Number.isFinite(s.fov)){camera.fov=clamp(s.fov,10,115);camera.updateProjectionMatrix();}
-    if(mode==='orbit')controls.update();else {yaw=targetYaw=s.yaw||0;pitch=targetPitch=s.pitch||0;orientation();if(mode==='walk')motion.restore(s.walk);}return true;
+    if(mode==='orbit'){if(atlasKeysEnabled)viewLook.restore(s.look,bounds);controls.update();viewLook.applyBank();}else {yaw=targetYaw=s.yaw||0;pitch=targetPitch=s.pitch||0;orientation();if(mode==='walk')motion.restore(s.walk);}return true;
   }
   return {controls,input,north,relocate,get speed(){return motion.speed;},get landing(){return mode==='walk'&&motion.landing;},setMode,flyTo,frame,panorama,tick,startTour,pauseTour:reason=>tour.pause(reason),resumeTour:()=>tour.resume(),stepTour:delta=>tour.step(delta),stopTour:stop,get tourState(){return tour.state;},snapshot,restore,get mode(){return mode;},get atVisitFrame(){return untouched;},leaveVisit(){if(visitPose){setVisitPose(false);targetLift=0;}},get touring(){return tour.active;},
     focusPoint(){return mode==='orbit'?controls.target:camera.position;},get range(){return mode==='orbit'?camera.position.distanceTo(controls.target):Math.max(0,camera.position.y-heightAt(camera.position.x,camera.position.z));}};
