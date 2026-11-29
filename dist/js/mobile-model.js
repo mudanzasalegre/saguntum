@@ -119,9 +119,11 @@ export async function drawMobileModel(canvas,photo,url,anchor,signal,menu){
  const observer=new ResizeObserver(schedule);observer.observe(canvas);
  signal.addEventListener('abort',()=>{observer.disconnect();cancelAnimationFrame(frame);},{once:true});
  schedule();
- return {triangles:nf+512,action,select(point){
+ return {triangles:nf+512,action,select(point,framed=false){
   cancelMouseLook();
   marker=point?[(point.x-anchor.x)/radius,(point.z-anchor.z)/radius]:null;
-  bank=0;pitch=initialPitch;lift=0;focusX=marker?marker[0]*.9:0;focusZ=marker?marker[1]*.9:0;zoom=marker?1.8:1;schedule();
+  bank=0;pitch=initialPitch;lift=0;
+  focusX=marker&&!framed?marker[0]*.9:0;focusZ=marker&&!framed?marker[1]*.9:0;
+  zoom=marker&&!framed?1.8:1;schedule();
  }};
 }

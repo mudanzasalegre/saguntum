@@ -1,0 +1,250 @@
+// Present west and south faces of San Fernando. OSM perimeter, IGN PNOA-MA,
+// Ricsol views 49, 55–60 and 74, and the published IPCE restoration photographs.
+// Widths, levels, loophole spacing and the height of the visible hatch are estimates.
+const outlineStart = [-.2818659,39.6759834], outlineEnd = [-.2796268,39.6754067];
+const coordsKey = ([lon,lat]) => lon.toFixed(7)+','+lat.toFixed(7);
+// This predicate operates on a segment of the existing ordered castle ring.
+// Checking its endpoints avoids swallowing another wall across the same bounds.
+const westCurtain = [
+  outlineStart,[-.2814131,39.675989],[-.2814099,39.675942],[-.281346,39.6759468],
+  [-.2812969,39.675803],[-.2812809,39.6757496],[-.2813255,39.6757425],
+  [-.2813139,39.6757066],[-.2812962,39.6756913],[-.2812764,39.6756912],
+  [-.2812578,39.675707],[-.281199,39.6754615],[-.2809317,39.6754822],
+  [-.2808424,39.675453],[-.2806288,39.6755176],[-.280476,39.6755361],
+  [-.2802349,39.6755261],[-.2801827,39.6754716],[-.2800822,39.6754811],
+  [-.2796442,39.6754096],outlineEnd
+];
+const perimeterKeys = new Set(westCurtain.slice(1).map((b,i)=>coordsKey(westCurtain[i])+'>'+coordsKey(b)));
+export const isSanFernandoPerimeterSegment = (a,b)=>perimeterKeys.has(coordsKey(a)+'>'+coordsKey(b));
+export const SAN_FERNANDO_REPLACED_WALL_IDS = new Set(['82898185']);
+
+// Short rail and retaining toe on the exposed, downhill edge of the ascent.
+// Offset is measured against the existing walking strip, away from its centre.
+const rampEdge = [
+  [-.28033733,39.67571725],[-.28055367,39.67575642],[-.2807405,39.67579257],
+  [-.28090963,39.6758468],[-.28112203,39.67592362],[-.281301,39.67598237]
+];
+const dividingWall = [[-.280722,39.6758834],[-.2800635,39.6757655],[-.2797563,39.6757707]];
+const exposedTraces = [
+  [[-.28128133,39.67582571],[-.281183,39.67585132]],
+  [[-.28125577,39.67578052],[-.28113383,39.67576546]],
+  [[-.2794897,39.67556813],[-.2793953,39.67558771]]
+];
+const hatch = [[-.28115547,39.67571575],[-.28103353,39.67573684],[-.28102567,39.67570972],[-.2811476,39.67568863]];
+const mix=(a,b,t)=>a+(b-a)*t;
+
+// A continuous mitred ribbon in the local XZ plane; positive cross offsets
+// point into the plaza on its clockwise perimeter.
+function wallAxis(points) {
+  const sections=[], normals=[], at=[0];
+  for(let i=1;i<points.length;i++){
+    const a=points[i-1], b=points[i], length=Math.hypot(b.x-a.x,b.z-a.z);
+    sections.push({a,b,length});
+    normals.push({x:(b.z-a.z)/length,z:(a.x-b.x)/length});
+    at.push(at[i-1]+length);
+  }
+  const corners=points.map((_,i)=>{
+    const a=normals[Math.max(0,i-1)], b=normals[Math.min(i,normals.length-1)];
+    const divisor=Math.max(.60,1+a.x*b.x+a.z*b.z);
+    return {x:(a.x+b.x)/divisor,z:(a.z+b.z)/divisor};
+  });
+  const length=at.at(-1);
+  function point(u,v=0){
+    u=Math.min(Math.max(0,u),length);
+    let i=0;while(i<sections.length-1 && u>at[i+1])i++;
+    const {a,b,length:span}=sections[i], t=(u-at[i])/span;
+    return {x:mix(a.x,b.x,t)+mix(corners[i].x,corners[i+1].x,t)*v,
+            z:mix(a.z,b.z,t)+mix(corners[i].z,corners[i+1].z,t)*v};
+  }
+  return {point,length,at};
+}
+
+function shell(batch,key,bottom,top,tint){
+  const corners=[...bottom,...top], vertices=[];
+  for(const i of [4,5,6,4,6,7, 0,3,2,0,2,1, 0,1,5,0,5,4, 1,2,6,1,6,5, 2,3,7,2,7,6, 3,0,4,3,4,7]) vertices.push(...corners[i]);
+  batch.raw(key,vertices,tint);
+}
+function segmentBeam(THREE,batch,key,a,b,size,tint) {
+  const start=new THREE.Vector3(...a), finish=new THREE.Vector3(...b), delta=finish.clone().sub(start), length=delta.length();
+  if(length<.01) return;
+  const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1,0,0),delta.divideScalar(length));
+  batch.geometry(key,batch.boxGeo,new THREE.Matrix4().compose(start.lerp(finish,.5),q,new THREE.Vector3(length,size,size)),tint);
+}
+
+export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail='full'}){
+  const full=detail==='full', key=(component,kind,period='unknown')=>keyFor('san-fernando',component,period,kind);
+  const axisOf=coordinates=>wallAxis(coordinates.map(c=>project(...c)));
+  const yAt=(axis,u,v)=>{const p=axis.point(u,v);return heightAt(p.x,p.z);};
+  const position=(axis,u,v,h)=>{const {x,z}=axis.point(u,v);return [x,typeof h==='function'?h(u,v,x,z):h,z];};
+  function slab(axis,material,u0,u1,v0,v1,lower,upper,tint=1,options={}){
+    if(u1-u0<.001)return;
+    const {batter=0,innerStart=u0,innerEnd=u1}=options;
+    function corners(y,outside,inside){
+      return [[u0,outside],[u1,outside],[innerEnd,inside],[innerStart,inside]].map(([u,v])=>position(axis,u,v,y));
+    }
+    shell(batch,material,corners(lower,v0-batter,v1+batter*.25),corners(upper,v0,v1),tint);
+  }
+
+  const curtain=axisOf(westCurtain), {at}=curtain;
+  const west='san-fernando-muralla-oeste',south='san-fernando-baluarte-sur';
+  const report={perimeterM:curtain.length,threshold:{osmNode:'6864432255',coordinate:westCurtain[4]},loopholes:0,openEmbrasures:0,railLengthM:0};
+  // The high and low ends of each restoration terrace are based on ground
+  // inside the fortification. The outward slope remains exposed below its foot.
+  const datum=(u,v)=>yAt(curtain,u,v);
+  const high=datum(at[1]*.6,3.2)+2.6, shoulder=datum(at[4],2.6)+4.7,
+        nose=datum(at[10],2)+3.9, base=datum(at[11]+5,5.8)+2.2;
+  const benchmarks=[
+    [at[0],high],[at[1],high-.35],[at[3],high-1.25],[at[4],shoulder],
+    [at[5],nose+.4],[at[10],nose],[at[11],base],[at[12],base+.15],
+    [at[15],datum(at[15],4)+1.6],[at[18],datum(at[18],3.5)+1.35],
+    [at.at(-1),datum(at.at(-1),2)+2.15]
+  ];
+  function deck(u){
+    let j=1;while(j<benchmarks.length-1&&u>benchmarks[j][0])j++;
+    const [s,a]=benchmarks[j-1],[e,b]=benchmarks[j];
+    return mix(a,b,(u-s)/(e-s));
+  }
+  const g0=at[4]-1.18,g1=at[4]+1.18;
+  const gateFloor=Math.max(datum(at[4],1.1),datum(at[4],2.4))+.08, gateHead=gateFloor+2.60;
+  function buildBay(u,v,index,part,component,profile,wallWidth,slots){
+    const mid=(u+v)/2, span=v-u, inPortal=mid>g0&&mid<g1;
+    let d0=profile?deck(mid):deck(u), d1=profile?d0:deck(v);
+    if(inPortal){d0=Math.max(d0,gateHead+.40);d1=Math.max(d1,gateHead+.40);}
+    const top=s=>mix(d0,d1,(s-u)/span);
+    const lower=inPortal?gateHead:(s,side,x,z)=>Math.min(heightAt(x,z),datum(s,wallWidth*.5),top(s)-.15)-.38;
+    const repaired=part<11;
+    const face=inPortal?'worn-ashlar':repaired&&((part>=4&&part<=9)||part===0||part===10)?'east-render':'east-masonry';
+    slab(curtain,key(component,face),u,v,-.15,wallWidth,lower,top,.90+(index%5)*.018,{batter:inPortal?0:.42});
+    // The cordon and cap in photographs turn with the outer face; the adarve
+    // between this coping and the steps is physically behind the parapet.
+    const curb=s=>top(s)+.15;
+    slab(curtain,key(component,'worn-ashlar'),u,v,-.21,wallWidth+.025,top,curb,.88);
+    const sillHeight=slots ? .67 : .47, parapetDepth=slots ? .82 : .72;
+    const crownHeight=slots ? 1.58 : 1.05;
+    const sill=s=>curb(s)+sillHeight,crest=s=>curb(s)+crownHeight;
+    const parapet=key(component,repaired?'east-render':'east-masonry');
+    slab(curtain,parapet,u,v,-.18,parapetDepth,curb,sill,.96);
+    // Plain runs survive between the batteries on the southern skyline.
+    const plain=part===13||part===15||part===17||part===19;
+    if(span<1.62||plain){
+      slab(curtain,parapet,u,v,-.18,parapetDepth,sill,plain?s=>sill(s)+.25:crest,.96);
+      return;
+    }
+    const gap=slots ? .20 : Math.min(1.2,.40*span), splay=slots ? .18 : .12;
+    slab(curtain,parapet,u,mid-gap/2,-.18,parapetDepth,sill,crest,.98,{innerEnd:mid-gap/2-splay});
+    slab(curtain,parapet,mid+gap/2,v,-.18,parapetDepth,sill,crest,.96,{innerStart:mid+gap/2+splay});
+    if(slots){
+      slab(curtain,key(component,'worn-ashlar'),mid-gap/2,mid+gap/2,-.18,parapetDepth,s=>crest(s)-.30,crest,.85,{innerStart:mid-gap/2-splay,innerEnd:mid+gap/2+splay});
+      report.loopholes++;
+    }else report.openEmbrasures++;
+  }
+  for(let i=0;i<at.length-1;i++){
+    const a=at[i],b=at[i+1],comp=i<11?west:south;
+    const slots=i<11 && i!==10, width=i>=5&&i<=9?1.5:i<11?2.8:2.25;
+    const count=Math.max(1,Math.round((b-a)/(slots?2.04:3.0)));
+    const cuts=Array.from({length:count+1},(_,n)=>mix(a,b,n/count));
+    for(const edge of [g0,g1])if(edge>a&&edge<b)cuts.push(edge);
+    cuts.sort((a,b)=>a-b);
+    for(let n=1;n<cuts.length;n++)buildBay(cuts[n-1],cuts[n],n,i,comp,i>=3&&i<=10,width,slots);
+  }
+  // A narrow stair rises against the inside of the lower west wall, as seen
+  // in the inner adarve photographs. Tread count is estimated from this rise.
+  const stairStart=at[10]+1.5,stairEnd=at[11]-1.5;
+  const highStep=deck(stairStart)+.16, lowStep=datum(stairEnd,3.85)+.16;
+  const stepCount=Math.max(1,Math.ceil(Math.abs(highStep-lowStep)/.195));
+  for(let n=0;n<stepCount;n++){
+    const u=mix(stairStart,stairEnd,n/stepCount),v=mix(stairStart,stairEnd,(n+1)/stepCount);
+    const target=mix(highStep,lowStep,n/stepCount);
+    const tread=(s,d,x,z)=>Math.max(target,heightAt(x,z)+.09);
+    slab(curtain,key(west,'worn-ashlar'),u,v,2.78,3.90,(s,d,x,z)=>heightAt(x,z)-.20,tread,.91+(n%3)*.013);
+  }
+  report.stairTreads=stepCount;
+  // Both current photographs show the shut rectilinear service entrance.
+  // It is recessed behind a real opening on both faces, never a traversable gate.
+  for(const [a,b] of [[g0+.05,at[4]-.028],[at[4]+.028,g1-.05]]){
+    slab(curtain,key(west,'gallery-green','modern'),a,b,1.78,1.87,gateFloor-.24,gateHead-.05,.49);
+    if(full){
+      for(const y of [.20,1.43,2.28]) slab(curtain,key(west,'iron','modern'),a+.035,b-.035,1.74,1.90,gateFloor+y,gateFloor+y+.055,.68);
+    }
+  }
+  report.threshold.floor=gateFloor;report.threshold.soffit=gateHead;report.threshold.width=g1-g0;
+
+  const ramp=axisOf(rampEdge),rampId='san-fernando-rampa';
+  const railKey=key(rampId,'iron','modern');
+  const upper=(u)=>Math.max(yAt(ramp,u,-1.45),yAt(ramp,u,0))+.11;
+  const foundation=(u,v,x,z)=>Math.min(heightAt(x,z),yAt(ramp,u,1.65))-.27;
+  for(let i=1;i<ramp.at.length;i++){
+    const start=ramp.at[i-1],end=ramp.at[i],n=Math.ceil((end-start)/2.4);
+    for(let j=0;j<n;j++){
+      const a=mix(start,end,j/n),b=mix(start,end,(j+1)/n);
+      slab(ramp,key(rampId,'east-masonry'),a,b,-.15,.36,foundation,upper,.82,{batter:.16});
+      const p=position(ramp,a,.1,upper), q=position(ramp,b,.1,upper);
+      batch.box(railKey,p[0],p[1]+.51,p[2],.061,1.05,.061,0,.9);
+      if(i===ramp.at.length-1&&j===n-1)batch.box(railKey,q[0],q[1]+.51,q[2],.061,1.05,.061,0,.9);
+      for(const h of [.48,1.03]){
+        segmentBeam(THREE,batch,railKey,[p[0],p[1]+h,p[2]],[q[0],q[1]+h,q[2]],h>.8?.057:.038,.94);
+      }
+    }
+  }
+  report.railLengthM=ramp.length;
+
+  // The separating wall ends at an open break opposite the plaza, with
+  // surviving jambs in the photographs. The east continuation remains mapped.
+  const dividing=axisOf(dividingWall), dividerId='san-fernando-paso-estudiantes';
+  const dividerBottom=(u,v,x,z)=>heightAt(x,z)-.34;
+  const dividerTop=u=>Math.max(yAt(dividing,u,1),yAt(dividing,u,-1))+1.88;
+  for(let i=1;i<dividing.at.length;i++){
+    const start=dividing.at[i-1],end=dividing.at[i],n=Math.ceil((end-start)/2.8);
+    for(let j=0;j<n;j++){
+      const a=mix(start,end,j/n),b=mix(start,end,(j+1)/n);
+      slab(dividing,key(dividerId,'east-masonry'),a,b,-.49,.52,dividerBottom,dividerTop,.87+(j%4)*.021,{batter:.14});
+      slab(dividing,key(dividerId,'worn-ashlar'),a,b,-.51,.54,dividerTop,u=>dividerTop(u)+.10,.84);
+    }
+  }
+  const last=dividing.length;
+  slab(dividing,key(dividerId,'east-masonry'),last-1.5,last+.0,-.77,.80,dividerBottom,u=>dividerTop(u)+.98,.91);
+  slab(dividing,key(dividerId,'gate-brick'),last-.38,last,-.67,.69,u=>dividerTop(u)+.24,u=>dividerTop(u)+1.22,.82);
+  report.dividingWallM=dividing.length;
+
+  // In the open yard the orthophoto shows a few short traces and a single
+  // framed rectangle. Its use and the form below ground are undetermined.
+  const plaza='san-fernando-explanada';
+  for(const trace of exposedTraces){
+    const axis=axisOf(trace),n=Math.ceil(axis.length/1.4);
+    for(let i=0;i<n;i++){
+      const base=(u,v,x,z)=>heightAt(x,z)-.18;
+      slab(axis,key(plaza,'forum-stone'),axis.length*i/n,axis.length*(i+1)/n,-.26,.32,base,(u,v,x,z)=>heightAt(x,z)+.20+.06*Math.sin(u*1.8),.91);
+    }
+  }
+  const corners=hatch.map(c=>project(...c)), centerH=corners.reduce((r,p)=>r+heightAt(p.x,p.z),0)/4;
+  const basePoints=corners.map(p=>[p.x,heightAt(p.x,p.z)-.26,p.z]);
+  const yHatch=centerH+.67;
+  const tops=corners.map(p=>[p.x,Math.max(yHatch,heightAt(p.x,p.z)+.23),p.z]);
+  // In this corner order the top normal points down, reverse both rings.
+  shell(batch,key(plaza,'worn-ashlar'),[...basePoints].reverse(),[...tops].reverse(),.93);
+  const row=(u,v)=>tops[0].map((_,i)=>mix(mix(tops[0][i],tops[1][i],u),mix(tops[3][i],tops[2][i],u),v));
+  for(let i=0;i<4;i++){
+    const a=(i+.17)/4,b=(i+.83)/4;
+    const bottom=[row(a,.2),row(b,.2),row(b,.8),row(a,.8)].reverse();
+    shell(batch,key(plaza,'glass','modern'),bottom,bottom.map(([x,y,z])=>[x,y+.045,z]),.8);
+  }
+  // The lone dark crown is conspicuous against the otherwise open western
+  // yard in the current ortho; approximate its form without assigning a species.
+  const treeLL=[-.28063823,39.6756088], tree=project(...treeLL);
+  const treeBase=heightAt(tree.x,tree.z);
+  const treeKey=key(plaza,'wood','modern'), crownKey=key(plaza,'east-scrub','modern');
+  const limbs=[[-.75,2.15,.24],[.86,2.36,.20],[-.15,2.45,-.66]];
+  segmentBeam(THREE,batch,treeKey,[tree.x,treeBase-.10,tree.z],[tree.x+.12,treeBase+1.37,tree.z-.04],.24,.67);
+  for(const [x,y,z] of limbs){
+    segmentBeam(THREE,batch,treeKey,[tree.x+.12,treeBase+1.20,tree.z-.04],[tree.x+x,treeBase+y,tree.z+z],.16,.67);
+  }
+  const crown=new THREE.IcosahedronGeometry(1,1);
+  for(const [i,[x,y,z]] of limbs.entries()){
+    const m=new THREE.Matrix4().compose(new THREE.Vector3(tree.x+x,treeBase+y+.44,tree.z+z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),i*1.17),new THREE.Vector3(1.54,1.15,1.24));
+    batch.geometry(crownKey,crown,m,.72+.105*i);
+  }
+  crown.dispose();
+  report.surfaceTraces=exposedTraces.length;report.hatch=hatch;report.tree=treeLL;
+  qa.sanFernandoWest=report;
+  return report;
+}

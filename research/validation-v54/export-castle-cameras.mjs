@@ -12,7 +12,8 @@ import {THREE, data, root, buildCastleScene} from './castle-scene.mjs';
 const id='castle',exteriorId='acceso';
 const checkOnly=process.argv.includes('--check');
 const dryRun=process.argv.includes('--dry-run');
-assert(process.argv.slice(2).every(arg=>['--check','--dry-run'].includes(arg)),'Only --check and --dry-run are supported');
+const selected=process.argv.slice(2).find(arg=>arg.startsWith('--stops='))?.slice(8).split(',');
+assert(process.argv.slice(2).every(arg=>['--check','--dry-run'].includes(arg)||arg.startsWith('--stops=')),'Unsupported export option');
 assert(!(checkOnly&&dryRun),'Choose verification or a dry run');
 const read=relative=>fs.readFileSync(path.join(root,relative),'utf8');
 const json=relative=>JSON.parse(read(relative));
@@ -220,7 +221,13 @@ for(const aspect of[.3,.85,2.4])for(const stopId of interiorIds){
   'Interior remains stationary across all simulator aspects: '+stopId+'/'+aspect);
  blendSamples.push({id:stopId,aspect,stationary:true});
 }
-const unchanged=[replaceSite(camerasPath,nextCameras),replaceSite(atlasPath,nextAtlas),replaceSite('dist/assets/territory/visit-stops.json',nextStops)];
+// Retain established neighbouring and overview frames for a precinct-only update.
+let exportedCameras=nextCameras;
+if(selected){
+ assert(selected.every(key=>Object.hasOwn(nextCameras,key)),'Unknown stop in --stops');
+ exportedCameras={...oldCameras[id],...Object.fromEntries(selected.map(key=>[key,nextCameras[key]]))};
+}
+const unchanged=[replaceSite(camerasPath,exportedCameras),replaceSite(atlasPath,selected?oldAtlas[id]:nextAtlas),replaceSite('dist/assets/territory/visit-stops.json',nextStops)];
 const report={pass:true,method:'CPU final terrain binding + exact app.js preset() + shipped Three.js + actual stopCamera()',
  viewports:sizes,panel:'open',counts:{stops:guide.stops.length,atlasFrames:2,aspects:2,poses:samples.length,interiors:interiorIds.length,easternDetailPoses:easternDetails.length},
  inputs:{presetSha256:hash(presetSource),editorialSceneFrameSha256:hash(read('dist/js/editorial-visibility.js')),

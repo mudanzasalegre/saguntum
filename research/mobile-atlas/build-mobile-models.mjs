@@ -33,6 +33,12 @@ const heightAt=(x,z)=> x>=left&&x<=right&&z>=top&&z<=bottom?fine(x,z):coarse(x,z
 const specific=process.argv.slice(2);
 const places=inventory.places;
 const guides=json('assets/territory/visit-stops.json');
+// A whole-castle fallback spans seven enclosures. These two sheets give the
+// same bounded triangle budget to the individual precinct the visitor chose.
+const castleSheets={
+ 'san-fernando':{coordinate:[-.28065,39.67580],radius:125},
+ ciudadela:{coordinate:guides.castle.stops.find(s=>s.id==='ciudadela').coordinate,radius:66}
+};
 function visitRadius(p){
  return Math.ceil(Math.max(35,...guides[p.id].stops.map(s=>{
   const pos=project(...s.coordinate);return Math.hypot(pos.x-p.x,pos.z-p.z)*1.1;
@@ -48,15 +54,15 @@ const index=places.map(p=>{
  }
  return {id:p.id,name:p.name,region:p.region,coordinate:[p.lon,p.lat],radius:visitRadius(p),
   description:inventory.records[p.id].description||guides[p.id].stops[0].intro,
-  guide:hasGuide?guide:'assets/mobile/'+p.id+'.json'};
+  guide:hasGuide?guide:'assets/mobile/'+p.id+'.json',...(p.id==='castle'?{sheets:castleSheets}:{})};
 });
 fs.writeFileSync(out+'/places.json',JSON.stringify(index));
 const v=new T.Vector3(),m=new T.Matrix4(),inst=new T.Matrix4();
-function simplify(group,anchor,radius){
+function simplify(group,anchor,radius,groundAt){
  group.updateMatrixWorld(true);
  // Bound vertex density before building the coarser visit mesh.
  const source=[],indices=[],ids=new Map(),colors=[];
- const originY=heightAt(anchor.x,anchor.z);
+ const originY=groundAt(anchor.x,anchor.z);
  group.traverseVisible(mesh=>{
   if(!mesh.isMesh||!mesh.geometry.attributes.position)return;
   const g=mesh.geometry,pos=g.attributes.position,idx=g.index,materials=[].concat(mesh.material);
@@ -136,7 +142,7 @@ function simplify(group,anchor,radius){
  const xyz=Buffer.alloc(vertices.length*2);vertices.forEach((n,i)=>xyz.writeInt16LE(n,i*2));
  const ground=Buffer.alloc(17*17*2);
  for(let j=0;j<17;j++)for(let i=0;i<17;i++){
-  const h=heightAt(anchor.x+(i/8-1)*radius,anchor.z+(j/8-1)*radius)-originY;
+  const h=groundAt(anchor.x+(i/8-1)*radius,anchor.z+(j/8-1)*radius)-originY;
   ground.writeInt16LE(Math.round(h*10),2*(j*17+i));
  }
  return Buffer.concat([meta,xyz,facesBuffer,ground]);
@@ -144,16 +150,26 @@ function simplify(group,anchor,radius){
 for(const place of places.filter(p=>!specific.length||specific.includes(p.id))){
  const stops=guides[place.id].stops;
  const historicalStop=stops.find(s=>s.id==='circo-historica');
- const model=await buildHeritageModel(modelId(place.id),{...inventory,heightAt,project,needed:()=>true,bindVisit:({model,sites})=>{model.bakedSites=sites;}});
+ let terrainHeight=heightAt;
+ if(place.id==='castle'){
+  const {loadElevation,makeSampler}=await import('../../dist/js/territory-ground.js');
+  terrainHeight=makeSampler(await loadElevation(terrain));
+ }
+ const model=await buildHeritageModel(modelId(place.id),{...inventory,heightAt:terrainHeight,project,needed:()=>true,bindVisit:({model,sites})=>{model.bakedSites=sites;}});
  const root=model.bakedSites?.[place.id]?.group||model.group;
  model.group.updateMatrixWorld(true);
  const radius=visitRadius(place);
- function write(group,suffix=''){
-  const body=simplify(group,place,radius);
+ const {reliefDelta}=await import('../../dist/js/territory-heritage-relief.js');
+ const groundAt=place.id==='castle'?(x,z)=>terrainHeight(x,z)+reliefDelta(model.relief,x,z):terrainHeight;
+ function write(group,suffix='',center=place,extent=radius){
+  const body=simplify(group,center,extent,groundAt);
 
   fs.writeFileSync(out+'/'+place.id+suffix+'.mesh',body);
   console.log(place.id+suffix,body.readUInt16LE(6),'triangles');
  }
  write(root);
+ if(place.id==='castle')for(const [key,sheet] of Object.entries(castleSheets)){
+  write(root,'-'+key,project(...sheet.coordinate),sheet.radius);
+ }
  if(historicalStop){const site=model.bakedSites.circo;site.setPresentation?.({mode:'historical',selected:true,opening:0,hypotheses:false,roofOpen:false});write(root,'-historica');}
 }

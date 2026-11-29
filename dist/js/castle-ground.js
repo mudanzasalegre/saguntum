@@ -7,6 +7,7 @@ import {polygonDistance} from './urban-surface.js';
 import {FORUM_SURFACE_DEFS} from './castle-forum.js';
 import {ALMENARA_SPEC} from './castle-almenara.js';
 import {createEastGround} from './castle-east-ground.js';
+import {createWestGround} from './castle-west-ground.js';
 
 export const castleForumCoordinates=FORUM_SURFACE_DEFS.find(p=>p.id==='foro').coordinates;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -33,8 +34,11 @@ export function createCastleGround({project,heightAt}){
  for(const u of[-gateHalf-gateMargin,gateHalf+gateMargin])for(const v of[-departure-gateMargin,approach+gateMargin])allPoints.push(gateWorld(u,v));
  const east=createEastGround({project,forumLevel:level,gate:{...gp,yaw,depth,departure,halfWidth:gateHalf,margin:gateMargin,world:gateWorld,profile:gateProfile}});
  for(const x of[east.bounds.minX,east.bounds.maxX])for(const z of[east.bounds.minZ,east.bounds.maxZ])allPoints.push({x,z});
- const bounds={minX:Math.min(...allPoints.map(p=>p.x))-margin,maxX:Math.max(...allPoints.map(p=>p.x))+margin,
+ const eastBounds={minX:Math.min(...allPoints.map(p=>p.x))-margin,maxX:Math.max(...allPoints.map(p=>p.x))+margin,
   minZ:Math.min(...allPoints.map(p=>p.z))-margin,maxZ:Math.max(...allPoints.map(p=>p.z))+margin};
+ const west=createWestGround({project,heightAt});
+ const bounds={minX:Math.min(eastBounds.minX,west.bounds.minX),maxX:Math.max(eastBounds.maxX,west.bounds.maxX),
+  minZ:Math.min(eastBounds.minZ,west.bounds.minZ),maxZ:Math.max(eastBounds.maxZ,west.bounds.maxZ)};
  function forumTarget(x,z){
   let sum=0,total=0,distance=Infinity;
   for(const sector of sectors){
@@ -45,7 +49,7 @@ export function createCastleGround({project,heightAt}){
   return {height:total?sum/total:level,distance};
  }
  function grade(x,z,raw){
-  if(x<bounds.minX||x>bounds.maxX||z<bounds.minZ||z>bounds.maxZ)return raw;
+  if(x<eastBounds.minX||x>eastBounds.maxX||z<eastBounds.minZ||z>eastBounds.maxZ)return raw;
   raw=east.grade(x,z,raw);
   const forum=forumTarget(x,z);
   // An interval cap is idempotent. Adjacent levels blend across their shared
@@ -73,9 +77,9 @@ export function createCastleGround({project,heightAt}){
  // points to recognise a final mesh without re-grading those banks.
  probes.push(...east.probes.filter(p=>sectors.every(sector=>polygonDistance(p.x,p.z,sector.polygon)>margin+2)));
  const pregraded=probes.every(p=>Math.abs(heightAt(p.x,p.z)-grade(p.x,p.z,heightAt(p.x,p.z)))<.16);
- const surfaceHeight=(x,z,raw=heightAt(x,z))=>pregraded?raw:grade(x,z,raw);
+ const surfaceHeight=(x,z,raw=heightAt(x,z))=>west.grade(x,z,pregraded?raw:grade(x,z,raw));
  const sample=(x,z)=>surfaceHeight(x,z,heightAt(x,z));
- return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight,sample,east,
+ return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight,sample,east,west,
   almenara:{...gp,yaw,frontLevel,rearRise,depth,approach,departure,halfWidth:gateHalf,profile:gateProfile,world:gateWorld},
-  method:'Forum and archaeological floors: local relative levels from photographed remains, anchored to the existing IGN south/east edge; curia platform built separately; Almenara passage and eastern paths graded continuously; eastern courtyards retain small relief and outer slopes retain source MDT; elevations are interpretive, not a new archaeological survey'};
+  method:'Western sector: orthometric 1 m bare-earth ICV LiDAR 2015, sheet 0668, spatially averaged for the render mesh; adjacent slopes retain source MDT. Forum and archaeological floors: local relative levels from photographed remains, anchored to the existing IGN south/east edge; curia platform built separately; Almenara passage and eastern paths graded continuously; eastern courtyards retain small relief and outer slopes retain source MDT; elevations are interpretive, not a new archaeological survey'};
 }

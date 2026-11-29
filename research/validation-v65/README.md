@@ -1,0 +1,11 @@
+# San Fernando y la Ciudadela
+
+La visita representa el estado conservado. La referencia de planta es el [levantamiento fotogramétrico de Antonio Almagro de 1977](https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_01), complementado por sus [alzados](https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_11) y por el [Plan Director del castillo](https://aytosagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf). La ortofoto PNOA del IGN sitúa los quiebros de los muros, el camino y los recintos a cielo abierto. Su extensión y petición original están en `dist/assets/data/castle-west-pnoa.json`.
+
+En San Fernando, las [fotografías de la restauración](https://academiadelpartal.es/pdf/revistas/10/n10_101_116.pdf#page=8) y las [vistas de la visita](https://castillosricsol.es/castillo-de-sagunto/) permiten seguir el paso de ronda, el portón bajo el muro y la rampa hasta la Ciudadela. En las fotos 77–79 y 81–87 de la misma serie se reconocen las dependencias abovedadas y el foso occidental. Las [vistas desde el escarpe](https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Ciutadella_02.jpg) documentan el encuentro de la roca con la mampostería. Las alturas de muros incompletos y la profundidad de las bóvedas son interpretativas. La ficha cita las [cisternas inventariadas](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf) sin asignarles bocas en superficie.
+
+El relieve procede del [MDT LiDAR 2015 del Institut Cartogràfic Valencià](https://dadesobertes.gva.es/dataset/modelo-digital-del-terreno-mdt-de-lidar-de-1-metro-de-resolucion-de-la-provincia-de-valenc-2015), hoja 0668, paso original de 1 m. La malla local de 184 × 90 muestras tiene paso aproximado de 1,7 × 2 m. La cabecera de `dist/js/castle-west-dem.js` conserva la hoja, la extensión y la transformación de GDAL. El terreno se abre localmente bajo los dos accesos abovedados, donde un modelo de elevación solo registra la superficie superior.
+
+## Comprobación
+
+Desde la raíz del proyecto, ejecutar `node research/validation-v65/west.mjs`. La prueba recorre el generador del castillo y comprueba las puertas con rayos, la cota de la cresta, los tramos de muralla, los encuadres y la selección en el plano. `node research/validation-v62/antiquarium.mjs` comprueba la visita contigua.

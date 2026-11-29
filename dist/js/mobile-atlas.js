@@ -81,7 +81,8 @@ export async function openMobileAtlas(){
   if(!visit||!data)return;
   const p=visit,route=progressiveRoute(location.hash),s=data.stops.find(s=>s.id===route.stop);
   const point=s?.coordinate?project(...s.coordinate):null;
-  const anchor=project(...p.coordinate);
+  const sheet = p.sheets?.[s?.id];
+  const anchor=project(...(sheet?.coordinate||p.coordinate)),radius=sheet?.radius||p.radius;
   const compactHash='#'+p.id+(s?'/'+s.id:'');
   const high=new URL(atlasLink(location.href,'auto',compactHash));high.searchParams.set('atlas3d','completo');
   modelLink.href=high.href;simLink.href=compatibilityUrl(high.href);
@@ -94,16 +95,18 @@ export async function openMobileAtlas(){
    if(s.modelNote)copy.append(node('p',s.modelNote));
   }
   const historical=p.id==='circo'&&(s?.recommendedMode==='historical'||s?.id==='circo-historica'||s?.mode==='historical');
-  const key=p.id+(historical?'-historica':'');const asset=folders+key+'.mesh';
+  const key=sheet?p.id+'-'+s.id:p.id+(historical?'-historica':'');
+  const asset=folders+key+'.mesh',sheetPhoto=folders+(sheet?key:p.id)+'.webp';
+  if(photo.getAttribute('src')!==sheetPhoto)photo.src=sheetPhoto;
   notice.textContent=mapMode?'Ortofotografía actual · PNOA':historical?'Maqueta simplificada · reconstrucción histórica':'Maqueta simplificada · WASD para moverte · IJKL para mirar · U/O para inclinar · 0 para nivelar';
   toggle.textContent=mapMode?'Ver la maqueta móvil':'Ver el plano';
   canvas.hidden=mapMode||!model;photo.hidden=!canvas.hidden;controls.hidden=canvas.hidden;
   pin.hidden=true;
   if(mapMode){
-   if(point&&p.radius){pin.style.left=(50+50*(point.x-anchor.x)/p.radius)+'%';pin.style.top=(50+50*(point.z-anchor.z)/p.radius)+'%';pin.hidden=false;}
+   if(point&&radius){pin.style.left=(50+50*(point.x-anchor.x)/radius)+'%';pin.style.top=(50+50*(point.z-anchor.z)/radius)+'%';pin.hidden=false;}
    stopScene();status('2d',p.id,s?.id);return;
   }
-  if(pendingModel===key){model?.select(point);status(model?'3d':'cargando',p.id,s?.id,model?.triangles);return;}
+  if(pendingModel===key){model?.select(point,!!sheet);status(model?'3d':'cargando',p.id,s?.id,model?.triangles);return;}
   stopScene();pendingModel=key;scene=new AbortController();const {signal}=scene;
   canvas.hidden=true;photo.hidden=false;controls.hidden=true;status('cargando',p.id,s?.id);
   import('./mobile-model.js').then(m=>m.drawMobileModel(canvas,photo,asset,anchor,signal,controls)).then(view=>{

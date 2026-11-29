@@ -155,5 +155,5 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
  for(let r=0;r<layers;r++)for(let i=0;i<segments;i++){const a=r*(segments+1)+i,b=a+segments+1;sideI.push(a,b,a+1,a+1,b,b+1);}
  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sideP,3));sg.setAttribute('color',new THREE.Float32BufferAttribute(sideC,3));sg.setIndex(sideI);sg.computeVertexNormals();const sides=new THREE.Mesh(sg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide}));sides.castShadow=true;sides.receiveShadow=true;group.add(sides);
  const base=new THREE.Mesh(new THREE.CylinderGeometry(1,1,6,160),new THREE.MeshStandardMaterial({color:'#344943',roughness:1}));base.scale.set(s.rx,1,s.rz);base.position.set(s.cx,-31,s.cz);base.receiveShadow=true;base.castShadow=true;group.add(base);
- return{group,mesh,photo,natural,meshHeightAt,setMode(mode){mat.map=mode==='photo'?photo:natural;mat.color.set(mode==='photo'?'#ffffff':terrainTint);mat.needsUpdate=true;}};
+ return{group,mesh,photo,natural,meshHeightAt,setMode(mode){if(mat.userData.castlePhotoNatural)mat.userData.castlePhotoNatural.value=mode==='photo'?0:1;mat.map=mode==='photo'?photo:natural;mat.color.set(mode==='photo'?'#ffffff':terrainTint);mat.needsUpdate=true;}};
 }
