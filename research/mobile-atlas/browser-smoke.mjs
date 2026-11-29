@@ -44,6 +44,16 @@ try{
  });
  // Software rendering is a smoke test, not a device performance benchmark.
  if(process.env.SAGUNTUM_GPU_SMOKE==='1'){
+  for(const [name,profile,query] of [['iPhone',phone,''],['iPad landscape',ipad,'?atlas3d=seguro']]){
+   await check(name+' viewport · detailed Atlas renders the selected stop',profile,false,'#castle/almenara',query,async page=>{
+    await page.waitForFunction(()=>window.atlasStatus?.ready&&window.atlasStatus?.mode==='3d'&&window.atlasStatus?.selected==='castle'&&window.atlasStatus?.castle?.selected==='almenara'&&window.atlasStatus?.graphics?.triangleCount>0,{},{timeout:240000});
+    assert.equal(new URL(page.url()).hash,'#castle/almenara');
+    assert.equal(new URL(page.url()).searchParams.get('atlas3d'),query?'seguro':null);
+    assert.equal(await page.evaluate(()=>window.atlasStatus.places),33);
+    assert.equal(await page.evaluate(()=>window.atlasStatus.graphics.mobile),true);
+    assert.equal(await page.evaluate(()=>window.atlasStatus.memoryPolicy.maximumBuiltRegions),1);
+   });
+  }
   await check('Android viewport · progressive 3D draws actual triangles',android,false,'#castle/almenara','?atlas3d=progresivo',async page=>{
    await page.waitForFunction(()=>window.territoryStatus?.ready&&window.territoryStatus?.presentation==='atlas-compatible'&&window.territoryStatus?.stop==='almenara'&&window.territoryStatus?.triangles>0,{},{timeout:240000});
    assert.equal(new URL(page.url()).hash,'#castle/almenara');
