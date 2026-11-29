@@ -1,0 +1,78 @@
+{
+  "version": 57,
+  "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/",
+  "deployedAt": "2026-11-29T13:26:55.050148Z",
+  "deployment": "appgdep_6b0c280bd8c48191a95d251512508ffc",
+  "sourceCommit": "d6f35c7fe8e6e75becff3555d3fc378a1a6f1023",
+  "distTree": "08f4af65091d8fa16b9191e5173582d5ba949351",
+  "chromiumPhone375x812": {
+    "places": 33,
+    "stops": 543,
+    "maxTriangles": 1562,
+    "gpuRequests": 0,
+    "errors": [],
+    "rotationChangesPixels": true,
+    "interruptedReturn": "castle/almenara"
+  },
+  "wpeWebKit": {
+    "engine": "26.0",
+    "platform": "WPE Linux iPhone 13 profile 375x812",
+    "errors": [],
+    "routes": [
+      {
+        "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas",
+        "release": "57",
+        "mode": "catalogo",
+        "place": null,
+        "stop": null,
+        "triangles": 0,
+        "places": 33,
+        "gpuAttempts": 0,
+        "decodedBytes": 47624,
+        "gpuModules": 0,
+        "http": 200
+      },
+      {
+        "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/#castle/almenara",
+        "release": "57",
+        "mode": "3d",
+        "place": "castle",
+        "stop": "almenara",
+        "triangles": 1453,
+        "places": 33,
+        "gpuAttempts": 0,
+        "decodedBytes": 315802,
+        "gpuModules": 0,
+        "http": null
+      },
+      {
+        "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/#circo/circo-historica",
+        "release": "57",
+        "mode": "3d",
+        "place": "circo",
+        "stop": "circo-historica",
+        "triangles": 1302,
+        "places": 33,
+        "gpuAttempts": 0,
+        "decodedBytes": 392672,
+        "gpuModules": 0,
+        "http": null
+      },
+      {
+        "url": "https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=movil#atlas",
+        "release": "57",
+        "mode": "catalogo",
+        "place": null,
+        "stop": null,
+        "triangles": 0,
+        "places": 33,
+        "gpuAttempts": 0,
+        "decodedBytes": 12186,
+        "gpuModules": 0,
+        "http": 200
+      }
+    ]
+  },
+  "actions": "https://github.com/mudanzasalegre/saguntum/actions/runs/46267214333",
+  "realDeviceRetest": "Pending on iPhone 13 mini."
+}

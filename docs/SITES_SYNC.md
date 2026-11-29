@@ -1,5 +1,21 @@
 # Sincronización de Sites a GitHub
 
+## Versión 57 · Atlas móvil por visita
+
+Publicada el 29 de noviembre de 2026 a las **14:26:55 CET**. En el iPhone 13 mini del usuario, Safari cerraba el Atlas de la versión 56 repetidamente. Su iPad abría la página. La versión 57 sirve un catálogo ligero en teléfonos y carga la guía, la ortofoto y la maqueta del lugar elegido. [Abrir el Atlas móvil](https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=movil#atlas)
+
+| Registro | Valor |
+| --- | --- |
+| Versión de Sites | `appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_4cb73e567d408191864993ee5bb3bc7f` |
+| Despliegue público | `appgdep_6b0c280bd8c48191a95d251512508ffc`, estado `succeeded` |
+| Fuente de Sites | `0a877a7e3fbc7a6c1b13ef7f56f7abef055c4754` |
+| Aplicación en GitHub | [d6f35c7](https://github.com/mudanzasalegre/saguntum/commit/d6f35c7fe8e6e75becff3555d3fc378a1a6f1023) |
+| Árbol de `dist/` en ambas fuentes | `08f4af65091d8fa16b9191e5173582d5ba949351` |
+
+En la dirección pública, Chromium con perfil táctil de 375 × 812 abrió las 33 visitas y contó 543 paradas en los selectores. Las maquetas ocuparon hasta 1.562 triángulos con terreno incluido. La prueba bloqueó los contextos 3D y registró cero intentos de solicitarlos. Girar la maqueta cambió los píxeles del lienzo. Al simular la recarga de una sesión detallada interrumpida, la página volvió a Almenara en la versión móvil.
+
+WPE WebKit 26.0 en Linux abrió la entrada habitual, el enlace móvil explícito, Almenara y el Circo histórico con el perfil de teléfono. Las cuatro rutas identificaron la versión 57. El trabajo de GitHub Actions terminó correctamente. Una ejecución local agotó el tiempo del escenario opcional de máximo detalle. Su repetición aislada dibujó 2.954.069 triángulos en Almenara. Queda por repetir en el iPhone 13 mini físico la prueba que originó el cambio. [Resultados públicos](../research/validation-v57/production-qa.json) · [GitHub Actions](https://github.com/mudanzasalegre/saguntum/actions/runs/46267214333) · [Implementación](ATLAS_MOBILE_3D.md)
+
 ## Versión 56 · Compatibilidad móvil y renderizado adaptativo
 
 SAGUNTUM · Atlas vivo se publicó el 29 de noviembre de 2026 a las **13:24:00 CET** (12:24:00 UTC). Sites confirmó el estado `succeeded`, la audiencia pública y la URL original. [Abrir SAGUNTUM](https://saguntum-atlas-3d.monmode.chatgpt.site/)
