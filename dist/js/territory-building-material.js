@@ -5,6 +5,7 @@ import {openingBounds} from './territory-building-style.js';
 import {urbanLighting} from './territory-urban-sky.js';
 import {registerUrbanMaterial} from './territory-urban-material-record.js';
 import {realismUniforms} from './territory-realism.js';
+import {loadArchitectureLayers} from './territory-architecture-layer-loader.js';
 
 const dir=new URL('../assets/materials/architecture/',import.meta.url);
 const apertures=Array.from({length:24},(_,i)=>
@@ -40,22 +41,34 @@ export function skylineMaterial(photography){
   return registerUrbanMaterial(material,'skyline',{photography});
 }
 
-let loadedScans;
+let loadedScans,architectureLayerStatus={};
+export function architectureScanStatus(){return structuredClone(architectureLayerStatus);}
 export function architectureScans(){
   if(loadedScans)return loadedScans;
   const textures=new T.TextureLoader(),ready={value:0};
   const compact=matchMedia('(pointer: coarse)').matches||(navigator.deviceMemory||8)<=4;
   const slots={uArchSurface:{value:null},uArchRelief:{value:null},uArchBay:{value:null},uArchGlass:{value:null}};
-  Promise.all(Object.entries(slots).map(async([name,slot],i)=>{
-    const stem=['surfaces','microrelief','joinery','glazing'][i];
-    // Each atlas has the same logical cells in both resolutions. A failed
-    // high-resolution download must not disable every façade material.
-    const load=small=>textures.loadAsync(new URL(stem+(small?'-compact':'')+'.webp',dir).href);
-    let tex;
-    try{tex=await load(compact);}catch(error){tex=await load(!compact);}
+  const stems={uArchSurface:'surfaces',uArchRelief:'microrelief',uArchBay:'joinery',uArchGlass:'glazing'};
+  // Neutral scan gain (~1 in linear light), neutral normal, transparent
+  // joinery and zero optical mask. Missing layers never fabricate windows.
+  const neutral={uArchSurface:[175,175,175,255],uArchRelief:[128,128,224,255],uArchBay:[0,0,0,0],uArchGlass:[0,0,0,255]};
+  function configure(name,tex,small){
     if(name==='uArchSurface'||name==='uArchBay')tex.colorSpace=T.SRGBColorSpace;
-    tex.anisotropy=compact?4:8;slot.value=tex;
-  })).then(()=>{ready.value=1;}).catch(e=>console.warn('Material arquitectónico',e));
+    tex.anisotropy=small?4:8;
+  }
+  loadArchitectureLayers(slots,{
+    compact,load:(name,small)=>textures.loadAsync(new URL(stems[name]+(small?'-compact':'')+'.webp',dir).href),
+    fallback:name=>{
+      const tex=new T.DataTexture(new Uint8Array(neutral[name]),1,1,T.RGBAFormat);
+      tex.minFilter=tex.magFilter=T.LinearFilter;tex.generateMipmaps=false;
+      configure(name,tex,true);tex.needsUpdate=true;return tex;
+    },configure,onUpdate:state=>{
+      architectureLayerStatus=structuredClone(state);
+      ready.value=Object.values(state).some(row=>row.status==='loaded')?1:0;
+    }
+  }).then(state=>{
+    for(const [name,row] of Object.entries(state))if(row.status==='fallback')console.warn('Material arquitectónico: capa degradada',name,row.error);
+  }).catch(error=>console.warn('Material arquitectónico',error));
   return loadedScans={...slots,uArchReady:ready};
 }
 

@@ -1,0 +1,82 @@
+{
+  "schema": "saguntum-geospatial-source-registry/1",
+  "reviewed_on": "2026-12-01",
+  "scope": "catalog and acquisition candidates, not a new local download or building survey",
+  "sources": [
+    {
+      "id": "pnoa-ortho-cv-2024",
+      "provider": "IGN/CNIG",
+      "product": "PNOA máxima actualidad Comunitat Valenciana, vuelo 2024",
+      "publication": "2026-02-16",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/novedades",
+      "rights": "compatible CC-BY 4.0; verify product attribution",
+      "status": "candidate_not_downloaded",
+      "use": "roof/terrain"
+    },
+    {
+      "id": "pnoa-lidar-cv-npc02",
+      "provider": "IGN/CNIG",
+      "product": "LiDAR tercera cobertura NPC02",
+      "publication": "2026-02-20",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/novedades?codSerie=LIDA3",
+      "rights": "verify product attribution",
+      "status": "candidate_not_downloaded",
+      "use": "building heights and canopy"
+    },
+    {
+      "id": "pnoa-mds50-cv",
+      "provider": "IGN/CNIG",
+      "product": "MDS50cm v1 provisional",
+      "publication": "2026-09-11",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/novedades",
+      "rights": "verify product attribution",
+      "status": "candidate_not_downloaded",
+      "use": "roof and canopy comparison"
+    },
+    {
+      "id": "pnoa-mdt50-cv-v2",
+      "provider": "IGN/CNIG",
+      "product": "MDT50cm v2 definitivo",
+      "publication": "2026-11-16",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/novedades",
+      "rights": "verify product attribution",
+      "status": "candidate_not_downloaded",
+      "use": "terrain comparison"
+    },
+    {
+      "id": "catastro-bu",
+      "provider": "Dirección General del Catastro",
+      "product": "INSPIRE BU municipal ATOM",
+      "url": "https://www.catastro.hacienda.gob.es/webinspire/",
+      "rights": "verify download-specific reuse conditions",
+      "status": "candidate_not_downloaded",
+      "use": "footprint comparison"
+    },
+    {
+      "id": "mapillary",
+      "provider": "Mapillary",
+      "product": "street imagery",
+      "url": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "rights": "CC BY-SA, verify specific image and API terms; retain attribution and share-alike",
+      "status": "coverage_unknown_no_token_or_local_capture",
+      "use": "reviewed street facade crops"
+    },
+    {
+      "id": "own",
+      "provider": "SAGUNTUM contributors",
+      "product": "locally supplied photography",
+      "rights": "explicit authorization and privacy review",
+      "status": "no_new_photos_supplied",
+      "use": "reviewed facade crops"
+    },
+    {
+      "id": "google",
+      "provider": "Google Maps",
+      "product": "Google Maps / Street View / 3D Tiles",
+      "url": "https://cloud.google.com/terms/maps-platform/eea",
+      "status": "excluded_from_offline_asset_ingestion",
+      "rights": "no extraction or derived content under standard terms",
+      "use": "none"
+    }
+  ]
+}
