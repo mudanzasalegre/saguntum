@@ -1,3 +1,4 @@
+import {applyContextFinish} from './heritage-context-finish.js';
 import * as THREE from 'three';
 import {landscapeDetail} from './territory-heritage-models.js';
 
@@ -23,7 +24,8 @@ function unpack(data){
   if(r.index)g.setIndex(attribute(r.index));for(const span of r.groups)g.addGroup(span.start,span.count,span.materialIndex);
   return g;
  });
- const group=new THREE.Group(),modern=[],historical=[];group.name=data.name;
+ const group=new THREE.Group(),modern=[],historical=[],contextFinish=new Map();group.name=data.name;
+ const geometryUses=new Map();for(const o of data.objects)geometryUses.set(o.geometry,(geometryUses.get(o.geometry)||0)+1);
  function registerPhase(node,phase){
   if(phase===1)modern.push(node);if(phase===2){historical.push(node);node.visible=false;}
  }
@@ -43,6 +45,7 @@ function unpack(data){
   }
   m.name=o.name;m.matrixAutoUpdate=false;m.matrix.fromArray(o.matrix);
   if(o.materialKind)m.userData.materialKind=o.materialKind;
+  if(!o.instances)applyContextFinish(m,contextFinish,undefined,true,geometryUses.get(o.geometry)>1);
   m.castShadow=o.cast;m.receiveShadow=o.receive;m.renderOrder=o.order;group.add(m);
   registerPhase(m,o.visibility);
  }

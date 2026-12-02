@@ -1,0 +1,9 @@
+# Heritage context finish — companion to SAGUNTUM Unreal 1.2.2
+
+The existing city and local monument context builders use different materials. The Judería, Plaza Mayor and Santa María context factories intentionally supplied no plaster map. Other visits reuse them. Glorieta and the generic city background have further colour-only building surfaces.
+
+The reviewed context labels select only opaque, vertex-coloured building surfaces without existing maps. They receive metric UVs, an immediate deterministic neutral finish, and an asynchronous upgrade using the same CC0 Poly Haven architecture scan cells shipped for the territory renderer. No new images are extracted, no photographic roofs or existing maps are replaced, no openings are invented. The browser's bounded colour modulation and OpenGL normal convention differ from the native UE shader; pixel equivalence is not asserted. Texture dimensions remain fixed when a scan replaces the fallback. Material reading modes disable/re-enable the new maps. Shared worker geometry is cloned only if needed. No geometry positions or claims are changed.
+
+The main-thread heritage worker hydration applies the same repair to the old compiled worker's results. The bundled worker bytes are deliberately unchanged; the direct source constructors also use the new finish. The native Unreal build continues to use the verified v66 geometry and independently applies the same reviewed material families. A new complete Atlas export is not needed for this correction.
+
+Run `node --test research/test-heritage-context-policy.mjs` for the portable policy tests. Real WebGL2 and WebGPU rendering, image loads, period transitions, mobile texture budgets and comparison with Unreal need browser QA. These changes do not constitute a survey of individual façades. Review `dist/assets/materials/architecture/CREDITS.md` for the CC0 source attribution.

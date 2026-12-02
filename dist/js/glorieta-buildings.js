@@ -1,3 +1,4 @@
+import {applyContextFinish} from './heritage-context-finish.js';
 import * as T from 'three';
 
 const sx=111320*Math.cos(39.679*Math.PI/180);
@@ -274,7 +275,7 @@ export function buildGlorietaBuildings(data,heightAt){
   const front=faces.filter(f=>f.n[0]*sign>.82).sort((a,b)=>Math.hypot(b.b[0]-b.a[0],b.b[1]-b.a[1])-Math.hypot(a.b[0]-a.a[0],a.b[1]-a.a[1]))[0];
   if(front)group.add(nameplate(text,width,front,heightAt,role));
  }
- const roofMap=roofPhotography(data.roofPhoto);
+ const roofMap=roofPhotography(data.roofPhoto),contextFinish=new Map();
  for(const [key,b] of layers){
   if(!b.positions.length)continue;
   const [role,kind]=key.split('/'),m=b.mesh('Glorieta · '+role,kind);
@@ -283,7 +284,7 @@ export function buildGlorietaBuildings(data,heightAt){
    for(let i=0;i<p.count;i++)uv.push((p.getX(i)-left)/(right-left),(p.getZ(i)-top)/(bottom-top));
    m.geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));m.material.map=roofMap;m.material.vertexColors=false;
   }
-  m.userData.component='glorieta-'+role;group.add(m);
+  m.userData.component='glorieta-'+role;applyContextFinish(m,contextFinish);group.add(m);
  }
  return group;
 }

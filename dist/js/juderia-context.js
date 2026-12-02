@@ -1,3 +1,4 @@
+import {applyContextFinish,setContextFinishReading} from './heritage-context-finish.js';
 import * as THREE from 'three';
 import {pointInPolygon,segmentDistance} from './urban-surface.js';
 
@@ -55,7 +56,8 @@ class Batch{
    const material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,roughness:k==='iron'?.62:k==='glass'?.73:.95,metalness:k==='iron'?.38:0,side:THREE.DoubleSide});
    const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!['paving','joints'].includes(k);mesh.receiveShadow=true;
    mesh.userData={juderiaContext:true,component,period,materialKind:k,baseColor:material.color.clone(),baseMap:map,schematicFacade:true};
-   resources.geometries.push(geo);resources.materials.push(material);group.add(mesh);
+   applyContextFinish(mesh,resources.contextFinish??=new Map(),resources.textures);
+    resources.geometries.push(geo);resources.materials.push(material);group.add(mesh);
   }
   return group;
  }
@@ -150,7 +152,7 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
  const focuses={},focusCoordinates=contextData.focusCoordinates||{};
  const focusSpecs=contextData.focusSpecs||{};
  function updateFocuses(){for(const[id,coordinates]of Object.entries(focusCoordinates)){const spec=focusSpecs[id];if(!spec)continue;const p=project(...coordinates),target=new THREE.Vector3(p.x,currentGround(p.x,p.z)+(spec.targetHeight||2),p.z),far=[...spec.far],near=[...spec.near];for(const v of[far,near])v[1]=Math.max(v[1],currentGround(target.x+v[0],target.z+v[2])+2.5-target.y);const r=spec.radius,bounds=new THREE.Box3(new THREE.Vector3(p.x-r,target.y-2,p.z-r),new THREE.Vector3(p.x+r,target.y+10,p.z+r));focuses[id]={id,label:spec.label,regionId:'sagunto',coordinate:coordinates,coordinates,target,offset:far,closeOffset:near,bounds,components:[id],kind:'context',minDistance:spec.minDistance||9,sourceConfidence:'Mapped street/public-space focus. No exact vanished-building footprint is implied.'};}}
- function applyMaterials(){group.traverse(mesh=>{if(!mesh.isMesh)return;const d=mesh.userData,m=mesh.material,periods=readingMode==='periods',vertexColors=!periods;if(m.vertexColors!==vertexColors){m.vertexColors=vertexColors;m.needsUpdate=true;}const map=periods?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}m.color.copy(d.baseColor);if(periods)m.color.set(PERIOD_COLORS[d.period]||PERIOD_COLORS.mixed);m.emissive.set(selected===d.component?'#4a3517':'#000000');m.emissiveIntensity=selected===d.component?.16:0;});}
+ function applyMaterials(){group.traverse(mesh=>{if(!mesh.isMesh)return;const d=mesh.userData,m=mesh.material,periods=readingMode==='periods',vertexColors=!periods;if(m.vertexColors!==vertexColors){m.vertexColors=vertexColors;m.needsUpdate=true;}const map=periods?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}setContextFinishReading(mesh,periods);m.color.copy(d.baseColor);if(periods)m.color.set(PERIOD_COLORS[d.period]||PERIOD_COLORS.mixed);m.emissive.set(selected===d.component?'#4a3517':'#000000');m.emissiveIntensity=selected===d.component?.16:0;});}
  function bindGround(ground){if(disposed||typeof ground!=='function')return;currentGround=ground;disposeLayer(grounded);buildBuildings(ground);buildSurfaces(ground);updateFocuses();applyMaterials();group.updateMatrixWorld(true);bounds.setFromObject(group);return api;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';applyMaterials();return readingMode;}
  function selectFocus(id){selected=id&&focuses[id]?id:null;applyMaterials();return selected?focuses[selected]:null;}
