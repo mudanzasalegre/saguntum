@@ -103,12 +103,42 @@ function face(poly,side,plaza,edgeIndex=null){
 function path(points,Class=THREE.Shape){const s=new Class();s.moveTo(...points[0]);for(const p of points.slice(1))s.lineTo(...p);s.closePath();return s;}
 const rect=(w,h,x=0,y=0)=>[[x-w/2,y],[x+w/2,y],[x+w/2,y+h],[x-w/2,y+h]];
 function arch(w,h,type='lowered'){
- const r=w/2,rise=type==='pointed'?w*.70:type==='round'?r:w*.27,spring=h-rise,pts=[[-r,0],[-r,spring]];
+ const r=w/2,rise=type==='pointed'?w*.70:type==='round'?r:type==='almudin'?w*.325:w*.27,spring=h-rise,pts=[[-r,0],[-r,spring]];
  if(type==='pointed'){
   for(let i=1;i<=20;i++){const t=i/20,xx=-r+r*t;pts.push([xx,spring+rise*Math.sqrt(Math.max(0,1-((xx-r)/(2*r))**2))/(Math.sqrt(3)/2)]);}
   for(let i=1;i<=20;i++){const t=i/20,xx=r*t;pts.push([xx,spring+rise*Math.sqrt(Math.max(0,1-((xx+r)/(2*r))**2))/(Math.sqrt(3)/2)]);}
  }else for(let i=1;i<=32;i++){const a=PI-i*PI/32;pts.push([Math.cos(a)*r,spring+Math.sin(a)*rise]);}
  pts.push([r,0]);return pts;
+}
+// Two registered crops on the recessed door and the face of the keystone.
+// The original painted timber and carved stone stay visible if decoding fails.
+function addAlmudinDetails(building,resources,frame,leaves,shield){
+ if(typeof Image==='undefined'||typeof document==='undefined')return;
+ const crops=[[leaves,[4,8,500,656]],[shield,[510,8,194,258]]],details=[];
+ for(const [{component,outline,extent,y,z},[x0,y0,w,h]] of crops){
+  const [u0,v0,width,height]=extent,geometry=new THREE.ShapeGeometry(path(outline));
+  const position=geometry.getAttribute('position'),uv=geometry.getAttribute('uv');
+  for(let i=0;i<position.count;i++){
+   const u=(position.getX(i)-u0)/width,v=(position.getY(i)-v0)/height;
+   uv.setXY(i,(x0+.5+u*(w-1))/712,1-(y0+.5+(1-v)*(h-1))/672);
+  }
+  const material=new THREE.MeshStandardMaterial({roughness:.93});
+  const mesh=new THREE.Mesh(geometry,material);
+  mesh.name='Almudín · fotografía de 2018 · '+component;
+  mesh.position.set(...frame.p(0,y,z));mesh.rotation.y=frame.yaw;
+  mesh.userData={plazaMayorFabric:true,component,period:'mixed',photographicDetail:true,photoReady:false,periodView:false,sourceKeys:['pm-portal-2018']};
+  mesh.visible=false;mesh.receiveShadow=true;building.add(mesh);details.push(mesh);
+  resources.geometries.push(geometry);resources.materials.push(material);
+ }
+ const asset=new URL('../assets/almudin/detalles.webp',import.meta.url);
+ const texture=new THREE.TextureLoader().load(asset.href,loaded=>{
+  loaded.colorSpace=THREE.SRGBColorSpace;loaded.anisotropy=4;
+  for(const mesh of details){
+   mesh.material.map=loaded;mesh.material.needsUpdate=true;
+   mesh.userData.photoReady=true;mesh.visible=!mesh.userData.periodView;
+  }
+ },undefined,()=>{});
+ resources.textures.push(texture);
 }
 function shape(b,key,points,f,y,z,depth=.35,holes=[]){const s=path(points);for(const h of holes)s.holes.push(path([...h].reverse(),THREE.Path));const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:false,curveSegments:20,steps:1});g.translate(0,0,-depth/2);const m=new THREE.Matrix4().makeRotationY(f.yaw);m.setPosition(...f.p(0,y,z));b.geom(key,g,m);g.dispose();}
 function planePolygon(b,key,poly,y,tint=1){const p=[],tri=THREE.ShapeUtils.triangulateShape(poly.map(v=>new THREE.Vector2(v.x,-v.z)),[]);for(const ix of tri){const a=ix.map(i=>[poly[i].x,typeof y==='function'?y(poly[i]):y,poly[i].z]);p.push(...a.flat());}b.raw(key,p,tint);}
@@ -193,12 +223,12 @@ export function createPlazaMayor({record,project,heightAt=()=>0,visitData,contex
   if(!secondary){
    // The gallery is an actual open volume: independent columns, soffit and
    // recessed domestic wall; no opaque ground-storey cuboid behind the facade.
-   const back=f.world(0,-depth),bf=frame(back.x,back.z,f.yaw),backH=gh-.08,doorW=spec.almudin?2.12:Math.min(1.05,len*.22),doorX=spec.almudin?0:-len*.20,doorH=spec.almudin?2.76:2.35,holes=[(spec.almudin?arch(doorW,doorH,'lowered'):rect(doorW,doorH)).map(([u,v])=>[u+doorX,v+floor])];
+   const back=f.world(0,-depth),bf=frame(back.x,back.z,f.yaw),backH=gh-.08,doorW=spec.almudin?2.12:Math.min(1.05,len*.22),doorX=spec.almudin?0:-len*.20,doorH=spec.almudin?2.76:2.35,holes=[(spec.almudin?arch(doorW,doorH,'almudin'):rect(doorW,doorH)).map(([u,v])=>[u+doorX,v+floor])];
    const hasBackWindow=len>4.4,backWindowX=len*.25;if(hasBackWindow)holes.push(rect(Math.min(.9,len*.16),1.0,backWindowX,1.35));
    shape(b,G(spec.colour),rect(len,backH),bf,-.05,0,.34,holes);
-   shape(b,b.key(spec.almudin?'almudin-hojas':gallery,'mixed',spec.almudin?'wood':'darkWood'),(spec.almudin?arch(doorW-.04,doorH-.04,'lowered'):rect(doorW-.04,doorH-.04)).map(([u,v])=>[u+doorX,v+floor]),bf,0,-.17,.10);
-   for(let u=-doorW/2+.13;u<doorW/2;u+=.15){const max=spec.almudin?doorH-doorW*.27+doorW*.27*Math.sqrt(Math.max(0,1-(u/(doorW/2))**2)):doorH;bf.box(b,b.key(spec.almudin?'almudin-hojas':gallery,'mixed','darkWood'),doorX+u,floor+max/2,-.10,.014,max,.018,0,.76+noise(u)*.16);}
-   for(const u of[-doorW*.12,doorW*.12])bf.box(b,G('metal'),u+doorX,1.2,-.065,.045,.15,.065);
+   shape(b,b.key(spec.almudin?'almudin-hojas':gallery,'mixed',spec.almudin?'wood':'darkWood'),(spec.almudin?arch(doorW-.04,doorH-.04,'almudin'):rect(doorW-.04,doorH-.04)).map(([u,v])=>[u+doorX,v+floor]),bf,0,-.17,.10);
+   for(let u=-doorW/2+.13;u<doorW/2;u+=.15){const max=spec.almudin?doorH-doorW*.325+doorW*.325*Math.sqrt(Math.max(0,1-(u/(doorW/2))**2)):doorH;bf.box(b,b.key(spec.almudin?'almudin-hojas':gallery,'mixed','darkWood'),doorX+u,floor+max/2,-.10,.014,max,.018,0,.76+noise(u)*.16);}
+   if(!spec.almudin)for(const u of[-doorW*.12,doorW*.12])bf.box(b,G('metal'),u+doorX,1.2,-.065,.045,.15,.065);
    if(hasBackWindow){const w=Math.min(.9,len*.16);bf.box(b,G('glass'),backWindowX,1.85,-.18,w,1,.035);for(let x=backWindowX-w/2;x<=backWindowX+w/2+.01;x+=.16)bf.box(b,G('metal'),x,1.85,.12,.028,1.10,.03);for(const y of[1.32,2.36])bf.box(b,G('metal'),backWindowX,y,.12,w+.10,.035,.035);}
    // Taller pilasters, reused stone shafts, Doric supports and cast iron are
    // kept distinct as recorded in the individual municipal catalogue entries.
@@ -222,15 +252,23 @@ export function createPlazaMayor({record,project,heightAt=()=>0,visitData,contex
    for(const x of[-len*.30,0,len*.30])qa.floorSamples.push({point:f.p(x,base+floor,-depth*.48),building:spec.number});
    if(spec.almudin){
     const P=kind=>b.key('almudin-portada','mixed',kind),shield=kind=>b.key('almudin-escudo','mixed',kind),outerW=doorW+.82,outerH=3.35;
-    shape(b,P('stone'),rect(outerW,outerH),bf,floor,.10,.29,[arch(doorW,doorH,'lowered')]);
+    shape(b,P('stone'),rect(outerW,outerH),bf,floor,.10,.29,[arch(doorW,doorH,'almudin')]);
     // Individual radial voussoirs follow the visibly lowered arch. The royal
     // shield is carved in the central keystone, not floating above the portal.
-    const r=doorW/2,ri=doorW*.27,spring=floor+doorH-ri;for(let n=0;n<11;n++){const a=PI*n/11+.010,c=PI*(n+1)/11-.010,p=[];const v=(ang,outer,z)=>bf.p(Math.cos(ang)*(r+(outer?.34:0)),spring+Math.sin(ang)*(ri+(outer?.38:0)),z);quad(p,v(a,false,.285),v(c,false,.285),v(c,true,.285),v(a,true,.285));b.raw(P('trim'),p,.78+noise(n+2)*.20);}
+    const r=doorW/2,ri=doorW*.325,spring=floor+doorH-ri;for(let n=0;n<11;n++){const a=PI*n/11+.010,c=PI*(n+1)/11-.010,p=[];const v=(ang,outer,z)=>bf.p(Math.cos(ang)*(r+(outer?.34:0)),spring+Math.sin(ang)*(ri+(outer?.38:0)),z);quad(p,v(a,false,.285),v(c,false,.285),v(c,true,.285),v(a,true,.285));b.raw(P('trim'),p,.78+noise(n+2)*.20);}
     for(const s of[-1,1])for(let n=0;n<5;n++)bf.box(b,P('trim'),s*(doorW/2+.20),floor+(n+.5)*.43,.27,.38,.41,.065,0,.79+noise(n+8*s)*.2);
-    const sy=3.04,sw=.43,sp=[[-sw/2,sw*.55],[sw/2,sw*.55],[sw*.40,-sw*.13],[0,-sw*.47],[-sw*.40,-sw*.13]];shape(b,shield('stone'),sp.map(([u,v])=>[u,v+sy]),bf,0,.326,.055);
-    for(let n=0;n<4;n++){const x=-sw*.28+n*sw*.185;bf.box(b,shield('trim'),x,sy+.015,.366,.027,.27,.016,0,.80);}
+    const sy=3.06,sw=.39,sh=.50;
+    // Outline of the crowned shield in the photograph, in fractions of the crop.
+    const normalized=[[.06,.92],[.15,.94],[.26,.89],[.41,.84],[.50,.97],[.56,.95],[.63,.88],[.69,.86],[.80,.91],[.88,.94],[.96,.89],[.91,.73],[.90,.32],[.87,.22],[.81,.16],[.60,.07],[.48,.04],[.35,.07],[.18,.16],[.12,.25],[.10,.41],[.09,.73]];
+    const sp=normalized.map(([u,v])=>[(u-.5)*sw,(v-.5)*sh]);
+    shape(b,shield('stone'),sp,bf,sy,.326,.055);
+    for(let n=0;n<4;n++){const x=-sw*.28+n*sw*.185;bf.box(b,shield('trim'),x,sy-.018,.366,.022,.28,.016,0,.80);}
+    addAlmudinDetails(building,resources,bf,{
+     component:'almudin-hojas',outline:arch(doorW-.04,doorH-.04,'almudin'),
+     extent:[-(doorW-.04)/2,0,doorW-.04,doorH-.04],y:floor,z:-.082
+    },{component:'almudin-escudo',outline:sp,extent:[-sw/2,-sh/2,sw,sh],y:sy,z:.377});
     const plaque=new THREE.Mesh(new THREE.PlaneGeometry(.19,.26),new THREE.MeshStandardMaterial({color:'#eee9d9',map:textures.plate,roughness:.9}));plaque.name='Almudín · número actual 17';plaque.position.set(...bf.p(doorW/2+.36,2.43,.31));plaque.rotation.y=f.yaw;plaque.userData={plazaMayorFabric:true,component:'almudin-portada',period:'contemporary',materialKind:'plate',baseColor:plaque.material.color.clone(),baseMap:plaque.material.map};building.add(plaque);resources.materials.push(plaque.material);resources.geometries.push(plaque.geometry);
-    const target=bf.p(0,base+1.7,.34),shieldTarget=bf.p(0,base+sy,.38);qa.portal={address:17,parcel:'3459611YJ3935H',coordinate:[target[0]/LON-.278,39.679-target[2]/111320],target,shieldTarget,widthM:doorW,heightM:doorH,shieldWidthM:sw,shieldHeightM:sw*1.02,galleryHeightM:gh,stoneTopM:base+floor+outerH,shieldTopM:base+sy+sw*.55,beamBottomM:base+gh-.335,soffitM:base+gh-.21,arch:'lowered elliptical approximation of documented carpanel',normal:outward};
+    const target=bf.p(0,base+1.7,.34),shieldTarget=bf.p(0,base+sy,.38);qa.portal={address:17,parcel:'3459611YJ3935H',coordinate:[target[0]/LON-.278,39.679-target[2]/111320],target,shieldTarget,widthM:doorW,heightM:doorH,shieldWidthM:sw,shieldHeightM:sh,galleryHeightM:gh,stoneTopM:base+floor+outerH,shieldTopM:base+sy+sh*.47,beamBottomM:base+gh-.335,soffitM:base+gh-.21,arch:'lowered elliptical approximation of documented carpanel',normal:outward};
     qa.openings.push({id:'almudin-doorway',kind:'door',origin:bf.p(0,base+1.6,.8),direction:outward.map(v=>-v),distance:1.15,width:doorW});
    }
    planComponents.push({id:gallery,label:`Soportal de Plaça Major ${spec.number}`,kind:'gallery',period:'mixed',coordinates:[f.world(-len/2,0),f.world(len/2,0),f.world(len/2,-depth),f.world(-len/2,-depth)].map(p=>[p.x/LON-.278,39.679-p.z/111320]),interpretive:true,sourceId:spec.sourceId||'pm-pep',cataloguePage:spec.page});
@@ -283,7 +321,7 @@ export function createPlazaMayor({record,project,heightAt=()=>0,visitData,contex
  let selected=null,readingMode='materials',sectionOpen=false,ground=heightAt;
  const markerGeo=new THREE.BufferGeometry(),markerMat=new THREE.LineBasicMaterial({color:'#d5a15f',transparent:true,opacity:.78,depthTest:false}),marker=new THREE.Line(markerGeo,markerMat);marker.name='Plaça Major · foco de visita';marker.visible=false;marker.renderOrder=50;group.add(marker);resources.geometries.push(markerGeo);resources.materials.push(markerMat);
  const meshes=[];group.traverse(o=>{if(o.isMesh)meshes.push(o);});
- function apply(){const focus=selected?focuses[selected]:null;for(const mesh of meshes){const m=mesh.material,d=mesh.userData;if(!d.baseColor)continue;const map=readingMode==='periods'?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}m.color.copy(readingMode==='periods'?new THREE.Color(PERIODS[d.period]||PERIODS.interpretation):d.baseColor);m.emissive?.set(focus?.components?.includes(d.component)?'#60431e':'#000000');if(m.emissive)m.emissiveIntensity=.19;}}
+ function apply(){const focus=selected?focuses[selected]:null;for(const mesh of meshes){const m=mesh.material,d=mesh.userData;if(d.photographicDetail){d.periodView=readingMode==='periods';mesh.visible=d.photoReady&&!d.periodView;continue;}if(!d.baseColor)continue;const map=readingMode==='periods'?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}m.color.copy(readingMode==='periods'?new THREE.Color(PERIODS[d.period]||PERIODS.interpretation):d.baseColor);m.emissive?.set(focus?.components?.includes(d.component)?'#60431e':'#000000');if(m.emissive)m.emissiveIntensity=.19;}}
  function selectFocus(id){selected=id&&focuses[id]?id:null;apply();marker.visible=!!selected&&selected!=='plaza-conjunto';if(marker.visible){const t=focuses[selected].target,a=[];for(let i=0;i<=64;i++){const ang=i*TAU/64;a.push(t.x+Math.cos(ang)*.65,t.y+.05,t.z+Math.sin(ang)*.65);}markerGeo.setAttribute('position',new THREE.Float32BufferAttribute(a,3));markerGeo.computeBoundingSphere();}return selected?focuses[selected]:null;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';apply();return readingMode;}
  function setSection(){sectionOpen=false;return false;}

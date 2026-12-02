@@ -19,7 +19,8 @@ assert(visitData.stops.length===16&&Object.keys(visit.focuses).length===16&&visi
 assert(visit.stats.sourceKeys.every(id=>visitData.sources.some(s=>s.id===id)),'model source IDs resolve to visible documentary bibliography');
 assert(visit.qa.portal.address===17&&visit.qa.portal.parcel==='3459611YJ3935H','Almudín is in present-day Plaça Major17 / parcel3459611 rather than legacy wrongly located parcel15');
 assert(visit.qa.portal.beamBottomM-visit.qa.portal.shieldTopM>.04&&visit.qa.portal.soffitM-visit.qa.portal.stoneTopM>.01,'Almudín shield and stone header clear the gallery beams and soffit');
-assert(visit.qa.facades.length===13&&new Set(visit.qa.facades.map(f=>f.address)).size===13,'13 distinct catalogued frontages retain individual addresses and support types');
+const addresses=new Set([1,2,3,4,5,'7-8',9,10,11,12,13,14,15,16,17]);
+assert(visit.qa.facades.length===addresses.size&&new Set(visit.qa.facades.map(f=>f.address)).size===addresses.size&&visit.qa.facades.every(f=>addresses.has(f.address)&&f.support&&contextData.coreBuildings.some(row=>row.id===f.id)),'all individually catalogued frontages retain their parcel, address and support type');
 assert(!visit.qa.documented.historicInteriorModelled&&!visit.qa.section.available,'no undocumented Almudín/private/council/oven interior is invented');
 let finite=true,meshes=0,triangles=0;site.traverse(o=>{if(!o.isMesh)return;meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;for(const a of Object.values(o.geometry.attributes))for(const v of a.array)if(!Number.isFinite(v))finite=false;});assert(finite,'all model geometry and attributes are finite');
 const floors=visit.qa.floorSamples.map(s=>({...s,ground:terrain.meshHeightAt(s.point[0],s.point[2]),clearance:s.point[1]-terrain.meshHeightAt(s.point[0],s.point[2])}));assert(floors.every(f=>f.clearance>=.045),'all portico floor samples clear the final triangulated terrain');

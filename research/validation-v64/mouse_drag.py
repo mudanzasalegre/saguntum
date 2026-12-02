@@ -88,7 +88,22 @@ with sync_playwright() as pw:
         assert math.dist(a['eye'],b['eye'])<1e-5,(a,b)
 
     select = page.get_by_label('Arrastre del ratón',exact=True)
-    assert select.input_value()=='look'
+    assert select.input_value()=='orbit'
+    def set_drag_mode(value):
+        if mode=='editorial':
+            if not select.is_visible():
+                page.locator('#look-pad summary').click()
+        elif mode=='compatible':
+            page.locator('#sim-settings-open').click()
+            if not select.is_visible():
+                page.locator('#sim-navigation > summary').click()
+        select.select_option(value)
+        if mode=='compatible':
+            page.locator('#sim-settings [data-close]').click()
+        elif mode=='editorial':
+            page.locator('#look-pad summary').click()
+
+    set_drag_mode('look')
     settle()
     before = pose()
     drag(67,-32)
@@ -110,14 +125,7 @@ with sync_playwright() as pw:
         assert math.dist(before['target'],restored['target'])<1e-5
     else:
         assert after!=before
-    if mode=='editorial':
-        page.locator('#look-pad summary').click()
-    elif mode=='compatible':
-        page.locator('#sim-settings-open').click()
-        page.locator('#sim-navigation > summary').click()
-    select.select_option('orbit')
-    if mode=='compatible':
-        page.locator('#sim-settings [data-close]').click()
+    set_drag_mode('orbit')
     settle()
     before=pose()
     drag(80,-45)

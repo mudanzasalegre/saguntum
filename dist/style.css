@@ -601,3 +601,7 @@ body:not([data-camera="orbit"]) #sim-navigation .atlas-drag-choice { display:non
   .interaction-help .desktop-help { display:inline; font-size:0; }
   .interaction-help #mouse-drag-hint { font-size:12px; }
 }
+
+#atlas-resolution-field{margin-top:8px;border-top:1px solid var(--atlas-border)}
+#atlas-resolution{font:inherit;color:var(--atlas-text);border:1px solid var(--atlas-border);background:var(--atlas-surface-inset);border-radius:4px;padding:5px 8px;max-width:60%}
+#layers-panel{max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px);overflow-y:auto}

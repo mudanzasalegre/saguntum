@@ -1,6 +1,7 @@
 import {applyContextFinish} from './heritage-context-finish.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import {saguntoPart,drawSaguntoRoof,detailsOnEdge,saguntoJoineryTexture} from './sagunto-fachadas.js';
 import { roadWidth } from './urban-surface.js';
 import {EAST_CONTEXT_PATH_ANCHOR,eastContextPathWeight,drapeEastContextTriangle} from './castle-east-paths.js';
 
@@ -125,7 +126,7 @@ function contextFacadeTexture(){
  const texture=new THREE.CanvasTexture(c);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
 }
 
-export function createCity({data,project,heightAt,urban,terrainHeightAt=null,excludeBuildingIds=new Set(),exclusions=[],vegetationExclusions=[],inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580}) {
+export function createCity({data,project,heightAt,urban,saguntoFabric=null,terrainHeightAt=null,excludeBuildingIds=new Set(),exclusions=[],vegetationExclusions=[],inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580}) {
   const group=new THREE.Group();group.name=data.title||'Sagunto · cartografía urbana';
   const crop=data.bounds||{minX:-950,maxX:1100,minZ:-850,maxZ:1100};
   const detailAreas=Array.isArray(detailBounds)?detailBounds:[detailBounds];
@@ -148,6 +149,9 @@ export function createCity({data,project,heightAt,urban,terrainHeightAt=null,exc
   const plantedLandscape=(x,z)=>plantedIndex.get(x,z).some(p=>inPoly(x,z,p));
   const buildingGrid=new SpatialGrid(),roadGrid=new SpatialGrid();
   const wallBuffer=buffers(),contextWallBuffer=buffers(),roofBuffer=buffers(),flatRoofBuffer=buffers(),windowBuffer=buffers(),trimBuffer=buffers();
+  const brickWalls=buffers(),joinery=buffers();
+  const balconyLimit=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches?420:2400;
+  const fabricStats={parts:0,years:0,streetEdges:0,sharedEdges:0,courtEdges:0,openings:0,portals:0,balconies:0,lidarRoofProfiles:0,interpretedPitches:0};
   const facadeColors=['#ddc7a3','#f0dfc4','#d5b789','#ede0c9','#cdb894','#e0c6a6','#e8d2b0','#d0c4b2'];
   const roofColors=['#a65c43','#ad654a','#b77455','#bc7050','#95604b','#c37c58','#af5b40'];
   let buildingCount=0,measuredHeights=0,levelHeights=0,cadastralLevelHeights=0,surfaceHeights=0,sampledRoofs=0,contextFacades=0,terrainRoofCorrections=0,maximumRoofCorrectionM=0;
@@ -166,18 +170,42 @@ export function createCity({data,project,heightAt,urban,terrainHeightAt=null,exc
     else measuredHeights++;
     h=Math.min(data.title?75:42,Math.max(2.5,h));
     if(b.kind==='ruins')h=2.5;
-    const facade=color(facadeColors[Math.floor(rand()*facadeColors.length)]),roof=color(b.roofColor||roofColors[Math.floor(rand()*roofColors.length)]);if(b.roofColor)sampledRoofs++;
+    const part=saguntoPart(saguntoFabric,b,h);
+    const facade=color(part?.style.finish||facadeColors[Math.floor(rand()*facadeColors.length)]),roof=color(b.roofColor||roofColors[Math.floor(rand()*roofColors.length)]);if(b.roofColor)sampledRoofs++;
     const roofRed=b.roofColor&&parseInt(b.roofColor.slice(1,3),16)>parseInt(b.roofColor.slice(3,5),16)*1.16;
-    const gabled=!holes.length&&p.length===4&&surface<650&&surface>22&&b.roofShape!=='flat'&&(b.roofShape==='gabled'||(b.roofColor?roofRed:rand()>.24));
-    const textureFacade=!detailed(cx,cz)&&surface<3000&&h>=5&&!['industrial','warehouse','shed','garage','garages','ruins'].includes(b.kind);if(textureFacade)contextFacades++;
+    const gabled=!part&&!holes.length&&p.length===4&&surface<650&&surface>22&&b.roofShape!=='flat'&&(b.roofShape==='gabled'||(b.roofColor?roofRed:rand()>.24));
+    const textureFacade=!part&&!detailed(cx,cz)&&surface<3000&&h>=5&&!['industrial','warehouse','shed','garage','garages','ruins'].includes(b.kind);if(textureFacade)contextFacades++;
     const roofRise=gabled?Math.min(2.8,Math.min(Math.hypot(p[1].x-p[0].x,p[1].z-p[0].z),Math.hypot(p[2].x-p[1].x,p[2].z-p[1].z))*.2):0;
     const estimatedRoofY=base+Math.max(2.5,h-(hasRoofHeight?roofRise:0)),visibleGround=terrainHeightAt?p.map(v=>terrainHeightAt(v.x,v.z)):ground;
     const roofY=Math.max(estimatedRoofY,Math.max(...visibleGround)+.45);if(roofY>estimatedRoofY+.001){terrainRoofCorrections++;maximumRoofCorrectionM=Math.max(maximumRoofCorrectionM,roofY-estimatedRoofY);}
+    let shapedRoof=null;
+    const wall=part?.style.family===2?brickWalls:wallBuffer;
+    if(part){
+      fabricStats.parts++;if(part.year)fabricStats.years++;
+      shapedRoof=drawSaguntoRoof({part,p,holes,area:surface,roofY,groundHigh:Math.max(...visibleGround),h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
+      if(shapedRoof){if(part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
+    }
     buildingGrid.add(box,{p},7);buildingCount++;
     for(const ring of rings)for(let i=0;i<ring.length;i++) {
       const a=ring[i],c=ring[(i+1)%ring.length],l=Math.hypot(c.x-a.x,c.z-a.z);if(l<.05)continue;
       const bottomA=heightAt(a.x,a.z)-1.3,bottomC=heightAt(c.x,c.z)-1.3;
       const wallColor=facade.clone().multiplyScalar(.94+rand()*.10);
+      if(part){
+        const edgeMask=ring===p?part.edges[i]:'c';
+        if(edgeMask?.includes('f'))fabricStats.streetEdges++;
+        if(edgeMask?.includes('s'))fabricStats.sharedEdges++;
+        if(edgeMask?.includes('c'))fabricStats.courtEdges++;
+        const roofAt=t=>shapedRoof?shapedRoof.at([a.x+(c.x-a.x)*t,a.z+(c.z-a.z)*t]):roofY;
+        const wallSpan=(lo,hi)=>{
+          const left=[a.x+(c.x-a.x)*lo,bottomA+(bottomC-bottomA)*lo,a.z+(c.z-a.z)*lo];
+          const right=[a.x+(c.x-a.x)*hi,bottomA+(bottomC-bottomA)*hi,a.z+(c.z-a.z)*hi];
+          quad(wall,left,right,[right[0],roofAt(hi),right[2]],[left[0],roofAt(lo),left[2]],wallColor);
+        };
+        const da=shapedRoof?.crest?.([a.x,a.z]),db=shapedRoof?.crest?.([c.x,c.z]);
+        if(da*db<0){const split=da/(da-db);wallSpan(0,split);wallSpan(split,1);}else wallSpan(0,1);
+        detailsOnEdge({part,edge:i,a,b:c,sign:ring===p?sign:-(area(ring)>0?1:-1),heightAt,base,roofAt,detailed:detailed(cx,cz),court:ring!==p,h,balconyLimit,quad,joinery,trim:trimBuffer,stats:fabricStats});
+        continue;
+      }
       quad(textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,roofY,c.z],[a.x,roofY,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(roofY-base)/12,0,(roofY-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
       // Small, deep window openings add scale without separate meshes.
       if(detailed(cx,cz)&&surface<3000&&l>4&&l<90&&h>=5) {
@@ -204,6 +232,7 @@ export function createCity({data,project,heightAt,urban,terrainHeightAt=null,exc
         }
       }
     }
+    if(shapedRoof)continue;
     if(gabled) {
       // The ridge follows the footprint's longer edge; original OSM corners stay unchanged.
       let q=p;
@@ -232,9 +261,24 @@ export function createCity({data,project,heightAt,urban,terrainHeightAt=null,exc
   const windowMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.66,side:THREE.DoubleSide});
   const contextFinish=new Map();
   for(const [b,m,n] of [[wallBuffer,wallMat,'Fachadas'],[contextWallBuffer,contextWallMat,'Fachadas de contexto · vanos interpretativos'],[roofBuffer,tileMat,'Tejados de terracota'],[flatRoofBuffer,wallMat,'Azoteas'],[windowBuffer,windowMat,'Ventanas'],[trimBuffer,wallMat,'Cornisas']])if(b.p.length){
-    const mesh=meshFrom(b,m,n);applyContextFinish(mesh,contextFinish,undefined,true);buildings.add(mesh);
+    const mesh=meshFrom(b,m,n);if(b===roofBuffer||b===flatRoofBuffer)mesh.userData.saguntoRoof=true;
+    applyContextFinish(mesh,contextFinish,undefined,true);buildings.add(mesh);
   }
-  buildings.userData={footprintCount:buildingCount,empiricalHeightCount:measuredHeights,ignSurfaceHeightCount:surfaceHeights,osmLevelCount:levelHeights,cadastralLevelCount:cadastralLevelHeights,estimatedHeightCount:buildingCount-measuredHeights-surfaceHeights-levelHeights-cadastralLevelHeights,sampledRoofColorCount:sampledRoofs,contextFacadeCount:contextFacades,terrainRoofCorrections,maximumRoofCorrectionM,terrainRoofNote:"Display roof raised only where source terrain would intersect it; original height estimates are retained in data.",otherHeights:'OSM height > IGN normalized surface estimate > attributed OSM / DGC storeys × 3 m > deterministic visual estimate.',facades:'Generic repeated facade bays outside detailed areas; not surveyed window positions. Roof colours sampled from PNOA where available.'};
+  if(brickWalls.p.length){
+    const mesh=meshFrom(brickWalls,wallMat,'Caserío · fábrica · brick');
+    applyContextFinish(mesh,contextFinish,undefined,true);buildings.add(mesh);
+  }
+  if(joinery.p.length){
+    const material=new THREE.MeshStandardMaterial({map:saguntoJoineryTexture(),alphaTest:.32,side:THREE.DoubleSide,roughness:.72});
+    const mesh=meshFrom(joinery,material,'Caserío · carpinterías según frente y planta');
+    // Joinery takes its colour from one shared image. Normalised texture
+    // coordinates retain sub-texel accuracy in the 2048-pixel master sheet.
+    mesh.geometry.deleteAttribute('color');
+    const uv=mesh.geometry.getAttribute('uv');
+    mesh.geometry.setAttribute('uv',new THREE.Uint16BufferAttribute(Uint16Array.from(uv.array,x=>Math.round(x*65535)),2,true));
+    mesh.castShadow=false;buildings.add(mesh);
+  }
+  buildings.userData={...(saguntoFabric?{saguntoFabric:fabricStats}:{}),footprintCount:buildingCount,empiricalHeightCount:measuredHeights,ignSurfaceHeightCount:surfaceHeights,osmLevelCount:levelHeights,cadastralLevelCount:cadastralLevelHeights,estimatedHeightCount:buildingCount-measuredHeights-surfaceHeights-levelHeights-cadastralLevelHeights,sampledRoofColorCount:sampledRoofs,contextFacadeCount:contextFacades,terrainRoofCorrections,maximumRoofCorrectionM,terrainRoofNote:"Display roof raised only where source terrain would intersect it; original height estimates are retained in data.",otherHeights:'OSM height > IGN normalized surface estimate > attributed OSM / DGC storeys × 3 m > deterministic visual estimate.',facades:saguntoFabric?'Street-facing bays derived from Catastro/OSM frontage samples and cadastral use/year. Opening positions and finishes are interpretive.':'Generic repeated facade bays outside detailed areas; not surveyed window positions. Roof colours sampled from PNOA where available.'};
 
   const paved=buffers(),paths=buffers(),easternPaths=buffers(),curbs=buffers(),stepsBuffer=buffers(),supports=buffers();
   const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR),easternPathIds=new Set();let easternPathTriangles=0;

@@ -20,6 +20,24 @@ La luz diurna y dorada procede del Atlas. «Vista nocturna» permite examinar la
 
 La geometría y sus niveles de certeza se apoyan en material de varias fechas. El Archivo Municipal y la memoria de Peris Arquitectos se consultaron a través de las láminas y citas reproducidas en el estudio de la UPV. No se dispone de un levantamiento arquitectónico integral de 2026. [Investigación histórica, arqueología y escultura](../research/glorieta-historia.md) · [Cartografía de la plaza](../research/glorieta/plaza-actual.md) · [Fachadas, portales y edificios](../research/glorieta-arquitectura.md)
 
+## Los frentes de la plaza
+
+La panorámica de la página 91 y las vistas a nivel de calle de las páginas 96–97 permiten reconocer la secuencia del costado oeste. Su orientación se contrastó con el plano de equipamientos de la página 90 y con las parcelas y portales de Direcciones INSPIRE. La geometría reproduce los rasgos visibles en esas fotografías de 2015. Las medidas de huecos y voladizos y la apertura individual de las persianas son estimaciones. [López Herranz, estudio de la plaza del Cronista Chabret, 2015](https://riunet.upv.es/bitstream/handle/10251/62044/Memoria.pdf?sequence=1#page=90) · [Direcciones del Catastro](https://www.catastro.hacienda.gob.es/webinspire/)
+
+| Frente a la plaza | Detalle de la maqueta |
+| --- | --- |
+| 17 · 3460903YJ3936A | Terrazas continuas, forjados salientes, antepechos claros y huecos más oscuros al fondo. |
+| 18 · 3460904YJ3936A | Fábrica rojiza con dos ejes y tres pisos de ventanas con persianas sobre el zócalo comercial. |
+| 19–20 · 3460905YJ3936A | La planta baja de la biblioteca comparte fachada con un cuerpo claro de dos ejes. Una galería en voladizo de perfiles color bronce pasa por encima de ese cuerpo y desciende por el costado derecho. |
+| 21 · 3460906YJ3936A | Frente estrecho con ventanas corridas y bandas de fábrica rojiza. |
+| 22 · 3460907YJ3936A | Casa natal de Joaquín Rodrigo, sede de la Sociedad de Cazadores. Tres ejes de huecos, balcón corrido, despiece horizontal y recercados claros sobre el fondo rojizo. |
+| 6 · 3560501YJ3936B | Auditorio de la Lira. Tres calles de vidrieras divididas en altura, ventanas altas, remate superior y paño acristalado de la esquina bajo el vuelo. |
+| 9 · 3661101YJ3936B | Mercado Municipal. Banda de huecos altos, soportes y acceso señalizado. El número 9 corresponde al directorio del mercado. El punto de Direcciones registrado en la parcela recae a otra calle. |
+
+El alzado de la Lira se contrastó también con la ficha municipal. El rótulo y el acceso del mercado se dibujaron a partir del directorio y de la fotografía pública. La visita conserva los cuatro cuerpos catastrales del mercado y sus alturas relativas. [Auditorio y fotografía municipal](https://aytosagunto.es/es/ayuntamiento/areas-y-servicios/cultura-y-educacion/departamento-de-cultura/centros-culturales/auditorio-joaquin-rodrigo/) · [Mercat Sagunt](https://mercatsagunt.com/contacto/) · [Fotografía del acceso](https://www.sagunto.es/media/df4f5ced/mercado-municipal-sagunto.png)
+
+Cada uno de estos siete diseños ocupa un solo frente de su parcela. En otros dieciséis frentes residenciales se coloca la puerta según el punto de dirección proyectado sobre la pared expuesta. Las ubicaciones se comprueban dentro de la propia parcela, con un límite de 2,75 m. Las carpinterías son interpretativas. Las cubiertas conservan la ortofoto georreferenciada del PNOA.
+
 ## Implementación y reproducción
 
 Los archivos `glorieta-*.json` de `dist/assets/data` contienen la planta, los edificios, los encuadres, el catálogo y la historia. `glorieta.js` coordina los tres grupos de geometría. El Atlas utiliza un volumen ligero a distancia y construye el detalle en la aproximación. En el simulador la carga espacial conserva la animación de los surtidores, registra las superficies transitables y retira las representaciones genéricas correspondientes. El worker compartido también se recompila para mantener el mismo registro de constructores.
@@ -27,6 +45,7 @@ Los archivos `glorieta-*.json` de `dist/assets/data` contienen la planta, los ed
 Desde la raíz del repositorio se puede servir la distribución estática con `python -m http.server 8461 --directory dist`. Los scripts de preparación registran las fuentes y sus transformaciones. La prueba de la visita requiere Playwright y Chrome.
 
 ```powershell
+node --test research/test-glorieta-elevations.mjs
 python research/check-glorieta-layout.py
 python research/validar-glorieta.py --base http://127.0.0.1:8461/
 node research/validate-territory-heritage.mjs

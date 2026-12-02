@@ -6,10 +6,10 @@ export function bindAtlasMouseLook(canvas, {menu, enabled, rotate, start, end, o
   label.append('Arrastre del ratón');
   const choice = document.createElement('select');
   choice.setAttribute('aria-label', 'Arrastre del ratón');
-  choice.add(new Option('Mirar desde aquí', 'look'));
   choice.add(new Option('Orbitar', 'orbit'));
+  choice.add(new Option('Mirar desde aquí', 'look'));
   const preference = 'saguntum-atlas-mouse-drag';
-  try { if (localStorage.getItem(preference) === 'orbit') choice.value = 'orbit'; } catch {}
+  try { if (localStorage.getItem(preference) === 'look') choice.value = 'look'; } catch {}
   label.append(choice);
   if (menu.tagName === 'DETAILS') menu.querySelector('summary').after(label);
   else menu.prepend(label);

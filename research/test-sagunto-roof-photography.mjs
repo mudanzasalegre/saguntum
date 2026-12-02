@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFileSync} from 'node:fs';
+import {registerThreeTestLoader} from './three-test-loader.mjs';
+registerThreeTestLoader();
+const T=await import('three');
+const {applySaguntoRoofPhotography}=await import('../dist/js/sagunto-roof-photography.js');
+const {bounds,width,height}=JSON.parse(readFileSync(new URL('../dist/assets/data/orthophoto.json',import.meta.url)));
+test('Sagunto roof batches share the IGN source and terrain UV orientation without changing wall materials or tile UVs',()=>{
+ const create=()=>new T.Mesh(new T.PlaneGeometry(),new T.MeshStandardMaterial({vertexColors:true}));
+ const group=new T.Group(),roof=create(),wall=create(),photo=new T.Texture({width,height});
+ const uv=roof.geometry.attributes.uv,originalWallHook=wall.material.onBeforeCompile;
+ roof.userData.saguntoRoof=true;group.add(roof,wall);
+ assert.equal(applySaguntoRoofPhotography(group,new T.Texture({width:1,height:1}),bounds),0);
+ assert.equal(applySaguntoRoofPhotography(group,photo,bounds),1);
+ const shader={vertexShader:'#include <begin_vertex>',fragmentShader:'#include <color_fragment>',uniforms:{}};
+ roof.material.onBeforeCompile(shader,{});
+ assert.equal(shader.uniforms.uSaguntoRoofPhoto.value,photo);
+ const {x,z,y,w}=shader.uniforms.uSaguntoRoofExtent.value;
+ const coord=(east,south)=>[(east-x)*z,1-(south-y)*w];
+ assert.deepEqual(coord(bounds.minX,bounds.minZ),[0,1]);
+ assert.deepEqual(coord(bounds.maxX,bounds.maxZ),[1,0]);
+ assert.match(shader.vertexShader,/vSaguntoRoofUV.y=1.0-vSaguntoRoofUV.y/);
+ assert.equal(roof.geometry.attributes.uv,uv);
+ assert.equal(wall.material.onBeforeCompile,originalWallHook);
+});

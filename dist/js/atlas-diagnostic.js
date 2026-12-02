@@ -11,7 +11,7 @@ export function atlasDiagnostic(){
  const g=active?.graphics||{};
  return {release:'59',presentation:active?.presentation||'atlas',mode:active?.mode||'inicio',ready:!!active?.ready,place:active?.selected||null,stop:active?.stop??null,
   viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,touch:matchMedia('(any-pointer:coarse)').matches,deviceMemory:navigator.deviceMemory??null,threads:navigator.hardwareConcurrency??null,
-  graphics:{backend:g.backend||atlas?.renderer||null,profile:g.profile??null,pixelRatio:g.pixelRatio??territory?.pixelRatio??null,textureLimit:g.textureLimit??g.limits?.maxTextureDimension2D??null,geometries:g.geometries??territory?.geometries??null,textures:g.textures??territory?.textures??null,triangles:g.triangleCount??territory?.triangles??null,fps:g.fpsSample??null,frameMs:territory?.frameMs??null,orthoWarning:g.orthoWarning??null,reason:g.fallbackReason??active?.reason??null},
+  graphics:{backend:g.backend||atlas?.renderer||null,profile:g.profile??null,resolution:g.mode??null,bufferWidth:g.bufferWidth??null,bufferHeight:g.bufferHeight??null,pixelRatio:g.pixelRatio??territory?.pixelRatio??null,textureLimit:g.textureLimit??g.limits?.maxTextureDimension2D??null,geometries:g.geometries??territory?.geometries??null,textures:g.textures??territory?.textures??null,triangles:g.triangleCount??territory?.triangles??null,fps:g.fpsSample??null,frameMs:territory?.frameMs??null,orthoWarning:g.orthoWarning??null,reason:g.fallbackReason??active?.reason??null},
   events:[...events]};
 }
 export function attachAtlasDiagnostic(container){

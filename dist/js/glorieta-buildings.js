@@ -1,6 +1,7 @@
 import {applyContextFinish} from './heritage-context-finish.js';
 import * as T from 'three';
 import {createAyuntamientoExterior} from './ayuntamiento-exterior.js';
+import {selectGlorietaElevation,matchGlorietaPortals,drawGlorietaDoor} from './glorieta-elevations.js';
 
 const sx=111320*Math.cos(39.679*Math.PI/180);
 const project=([lon,lat])=>[(lon+.278)*sx,(39.679-lat)*111320];
@@ -50,6 +51,10 @@ function wallTools(surface,face,ground){
   for(const t of [left,right])b.quad(p(t,y,back),p(t,y,front),p(t,top,front),p(t,top,back),c);
   for(const t of [top,y])b.quad(p(left,t,back),p(right,t,back),p(right,t,front),p(left,t,front),c);
  }
+ function slopedPanel(left,right,lower,upper,lowerDepth,upperDepth,tint,kind){
+  surface(kind).quad(p(left,lower,lowerDepth),p(right,lower,lowerDepth),
+   p(right,upper,upperDepth),p(left,upper,upperDepth),new T.Color(tint));
+ }
  function sash(u,y,w,h,{trim='#bdb2a2',pane='#535f5b',sill=true,offset=.08}={}){
   const bar=.09;
   plate(u,y,w,h,offset,pane,'glass');
@@ -64,25 +69,12 @@ function wallTools(surface,face,ground){
   for(let k=0,n=Math.max(3,Math.floor(w/.22));k<=n;k++)box(u+w*(k/n-.5),y,.034,.86,depth-.04,depth,'#4c4a43','metal');
   for(const sign of [-1,1])box(u+sign*w/2,y+.84,.05,.07,.02,depth,'#4c4a43','metal');
  }
- return {p,L,plate,box,sash,rail,surface};
+ return {p,L,plate,box,sash,rail,slopedPanel,surface};
 }
 
-function streetFront(w,role,height,levels,seed,front){
+function streetFront(w,role,height,levels,seed,front,portal){
  const {L,plate,box,sash,rail}=w;
  const cols=Math.max(1,Math.floor(L/3.65)),bay=L/cols;
- if(role==='auditorio'&&front){
-  // The pale west elevation has tall glazed bays, horizontal rails and a pierced attic.
-  const h=height,top=h*.84;
-  for(let i=0;i<4;i++){
-   const u=(i+.5)*L/4;
-   sash(u,1.08,L/4*.65,top*.56,{pane:'#536b6d',trim:'#aba5a0',offset:.13});
-   for(let j=1;j<=4;j++)box(u,1.08+j*top*.11,L/4*.65,.11,.13,.28,'#a4aaa6','metal');
-   for(let j=0;j<2;j++)sash(u+(j-.5)*L*.036,top*.70,L*.029,top*.21,{pane:'#586668',sill:false});
-   sash(u,top*1.045,L*.101,h*.087,{pane:'#4b5250',trim:'#bcb3a7',sill:false});
-  }
-  box(L*.52,3.07,L*.87,.27,.09,1.01,'#bcb4a7');
-  return;
- }
  if(role==='mercado'){
   const bays=Math.max(2,Math.round(L/3.7));
   for(let i=0;i<bays;i++){
@@ -98,16 +90,18 @@ function streetFront(w,role,height,levels,seed,front){
  const floors=Math.max(1,Math.min(11,levels||Math.round(height/3.05))),step=(height-2.9)/Math.max(floors-1,1);
  for(let i=0;i<cols;i++){
   const u=(i+.5)*bay;
-  if(role==='biblioteca'&&front){
-   sash(u,.19,bay*.84,2.5,{pane:'#60706c',trim:'#b9aa93'});
-   box(u,2.81,bay*1.01,.28,.02,.36,'#8b735d');
-  }else if(role==='cazadores'&&front){
-   sash(u,.23,bay*.55,2.6,{pane:'#514845',trim:'#e3d5bd'});box(u,3.04,bay*.68,.23,.04,.31,'#d9c9af');
-  }else if(role==='auditorio'&&floors<=3){
-   sash(u,.12,bay*.70,2.74,{pane:'#565b59',trim:'#ada49b'});
-  }else{
-   sash(u,.08,bay*(i===0?.43:.72),Math.min(2.62,height-.44),{pane:i===0?'#675b4f':'#6a7370',trim:'#c6baa7'});
-   if((i+seed)%5===0)box(u,2.55,bay*.82,.18,.07,.51,'#91836a');
+  if(portal==null||Math.abs(u-portal)>=bay*.39+.8){
+   if(role==='biblioteca'&&front){
+    sash(u,.19,bay*.84,2.5,{pane:'#60706c',trim:'#b9aa93'});
+    box(u,2.81,bay*1.01,.28,.02,.36,'#8b735d');
+   }else if(role==='cazadores'&&front){
+    sash(u,.23,bay*.55,2.6,{pane:'#514845',trim:'#e3d5bd'});box(u,3.04,bay*.68,.23,.04,.31,'#d9c9af');
+   }else if(role==='auditorio'&&floors<=3){
+    sash(u,.12,bay*.70,2.74,{pane:'#565b59',trim:'#ada49b'});
+   }else{
+    sash(u,.08,bay*(i===0?.43:.72),Math.min(2.62,height-.44),{pane:i===0?'#675b4f':'#6a7370',trim:'#c6baa7'});
+    if((i+seed)%5===0)box(u,2.55,bay*.82,.18,.07,.51,'#91836a');
+   }
   }
   for(let floor=1;floor<floors;floor++){
    const y=2.98+(floor-1)*step+.24,h=Math.min(2.13,step*.62);
@@ -123,6 +117,7 @@ function streetFront(w,role,height,levels,seed,front){
    }
   }
  }
+ if(portal!=null)drawGlorietaDoor(w,portal,1.48,Math.min(2.68,height-.22));
  box(L/2,height-.22,L,.19,.0,.23,'#c3b7a2');
 }
 
@@ -149,7 +144,7 @@ function roofPhotography(photo){
  }
  const t=new T.DataTexture(rgba,photo.width,photo.height,T.RGBAFormat);
  t.name='Glorieta · ortofoto PNOA de cubiertas';t.colorSpace=T.SRGBColorSpace;
- t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;
+ t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;
  return t;
 }
 
@@ -184,14 +179,21 @@ export function buildGlorietaBuildings(data,heightAt,includeTownHall=true){
   palace.name='Ayuntamiento · fachada de contexto';palace.userData.townHallContext=true;
   group.add(palace);
  }
- for(const faces of Object.values(data.frontages)){
+ const portalPositions=matchGlorietaPortals(data,project);
+ for(const [ref,faces] of Object.entries(data.frontages)){
+  const elevation=selectGlorietaElevation(ref,faces);
   for(const face of faces){
    const rec=register.get(face.part);if(!rec)continue;
    const {gy,h,role,levels,seed}=rec;
    if(role==='ayuntamiento')continue;
    const w=wallTools(kind=>surface(role,kind),face,gy);
+   const portal=portalPositions.get(face);
+   if(elevation?.front===face){
+    elevation.draw(w,h,levels,portal);
+    continue;
+   }
    const east=role==='biblioteca'||role==='cazadores'||role==='bancaja';
-   streetFront(w,role,h,levels,seed,east?face.n[0]>.65:face.n[0]<-.65);
+   streetFront(w,role,h,levels,seed,east?face.n[0]>.65:face.n[0]<-.65,role==='caserio'?portal:null);
   }
  }
  for(const [key,kind,dy,tint] of [['roads','asphalt',.077,'#88867f'],['pavements','paving',.154,'#c4bba9']]){

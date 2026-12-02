@@ -491,11 +491,12 @@
         }
       ],
       "lookFor": "Observa la curva rebajada, las dovelas y el portón de dos hojas.",
-      "modelNote": "El portal se coloca en el cerramiento interior del soportal. El perfil carpanel se apoya en la ficha y la fotografía; no se convierte en una puerta exenta de muralla.",
+      "modelNote": "Las dos hojas se ven en el muro retranqueado del soportal. El color desgastado, la junta y la pequeña gatera proceden de una fotografía tomada en 2018. La anchura y la altura del vano se estiman en la maqueta.",
       "sourceIds": [
         "pm-pep",
         "pm-rutas",
-        "pm-catastro"
+        "pm-catastro",
+        "pm-portal-2018"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -507,7 +508,25 @@
         "pm-catastro",
         "pm-pep",
         "pm-rutas"
-      ]
+      ],
+      "gallery": {
+        "title": "El portal en abril de 2018",
+        "author": "Joanbanjo",
+        "authorUrl": "https://commons.wikimedia.org/wiki/User:Joanbanjo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "adaptation": "Copia reducida y recortes rectificados de las hojas y del escudo. Las adaptaciones conservan la misma licencia.",
+        "photos": [
+          {
+            "src": "./assets/almudin/portal-2018.webp",
+            "width": 660,
+            "height": 440,
+            "alt": "Portal del número 17. El escudo coronado se encuentra en la clave y la gatera al pie de la hoja izquierda.",
+            "caption": "Plaça Major 17. El arco de piedra enmarca las hojas pintadas y la clave labrada.",
+            "url": "https://commons.wikimedia.org/wiki/File:Portalada_de_l%27Almodi_de_Sagunt,_pla%C3%A7a_Major.jpg"
+          }
+        ]
+      }
     },
     {
       "id": "plaza-escudo",
@@ -550,11 +569,12 @@
         }
       ],
       "lookFor": "Busca la clave central y la relación del escudo con las juntas de las dovelas.",
-      "modelNote": "El relieve se simplifica a una escala legible. No se reconstruyen colores originales ni se asigna una fecha exacta de talla sin documentación.",
+      "modelNote": "La talla de la clave conserva el escudo coronado con las barras. Su superficie reproduce el aspecto que muestra la fotografía de abril de 2018. El volumen y el tamaño son aproximados.",
       "sourceIds": [
         "pm-rutas",
         "pm-pep",
-        "pm-forns"
+        "pm-forns",
+        "pm-portal-2018"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1524,6 +1544,17 @@
       "locator": "Entrada de 20 de enero de 2019, fotografía Plaza Mayor; archivo sagunto-plaza-mayor-iglesia-santa-maria-1024x1024.jpg",
       "note": "Corrobora el nº 7–8 ocre con cubierta de teja y dos ejes, junto al nº 9 blanco con balcón corrido inferior, dos ejes y remate de azotea. La foto no constituye una inspección de noviembre de 2026. Se consulta como referencia, sin incorporar la imagen ajena a la aplicación.",
       "accessed": "2026-11-26"
+    },
+    {
+      "id": "pm-portal-2018",
+      "title": "Portalada de l’Almodi de Sagunt, plaça Major",
+      "author": "Joanbanjo · Wikimedia Commons",
+      "year": 2018,
+      "url": "https://commons.wikimedia.org/wiki/File:Portalada_de_l%27Almodi_de_Sagunt,_pla%C3%A7a_Major.jpg",
+      "locator": "Fotografía del 9 de abril de 2018. Puerta de madera, escudo tallado y número 17.",
+      "type": "fotografía documental",
+      "note": "CC BY-SA 4.0. Copia reducida y dos recortes rectificados para la maqueta. Las adaptaciones mantienen CC BY-SA 4.0.",
+      "accessed": "2026-12-03"
     }
   ],
   "methodology": [

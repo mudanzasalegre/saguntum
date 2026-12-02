@@ -2,6 +2,8 @@
 
 Atlas patrimonial y paisajístico de Sagunto, Puerto de Sagunto y su costa en Three.js, con **34 lugares explorables** sobre cartografía real. Reúne monumentos, arqueología, memoria industrial, costa y paisajes en seis ámbitos territoriales, con visitas documentadas y vistas históricas.
 
+[Caserío de Sagunto · comparativas de fachadas y cubiertas, controles y resolución](docs/caserio-sagunto/README.md)
+
 ## Ayuntamiento de Sagunto
 
 La visita 18 recorre las fachadas de l’Autonomia y la Glorieta, el reloj, el cruce de Camí Reial, la escalinata y el salón de plenos tras la reforma de 2024. Las nueve paradas comparten numeración y encuadres con el Simulador. Los planos interiores indican qué partes se han interpretado a partir de fotografías.
@@ -769,7 +771,7 @@ El Teatro Romano utiliza el modelo y la visita V8; el Castillo conserva el model
 
 ### Controles
 
-- Mantén el botón izquierdo del ratón y arrastra sobre la escena para mirar desde donde estás. En **Mirar → Arrastre del ratón** puedes elegir **Orbitar** para rodear el punto de interés. La rueda o el pellizco acercan la vista y el botón derecho o dos dedos la desplazan.
+- Arrastra con el botón izquierdo para orbitar alrededor del punto de interés. En **Mirar → Arrastre del ratón** puedes elegir **Mirar desde aquí** para girar la vista desde una posición fija. El Atlas recuerda el modo elegido. La rueda o el pellizco acercan la vista y el botón derecho o dos dedos la desplazan.
 - En el Atlas 3D, **J / L** miran a izquierda y derecha desde el mismo sitio e **I / K** miran arriba y abajo. **U / O** inclinan el horizonte alrededor del eje de la mirada y **0** lo nivela. Mantén la tecla para un giro continuo. Las flechas o WASD desplazan la cámara y E / Q ajustan la altura.
 - **Apariencia:** Atlas oscuro o Lectura clara, también en los mapas.
 - **Castillo:** recorrido de 22 paradas, cronología y bibliografía. El avance es manual; el sector oriental añade puntos de observación próximos al suelo y plano ampliado.
