@@ -54,7 +54,10 @@ for members in groups.values():
         if args.only_package and package!=args.only_package:
             continue
         min_area,secondary_area=(8,35) if package=='sagunto' else (14,75)
-        if b['id'] not in previous and (area<min_area or area<secondary_area and b['id']!=largest):
+        # A small upper storey or tower can still define a skyline. Retain
+        # slender parts with measured height, within the historical core package.
+        tall_part = package=='sagunto' and area>=12 and b.get('heightSource')=='lidar' and b.get('height',0)>=9
+        if b['id'] not in previous and not tall_part and (area<min_area or area<secondary_area and b['id']!=largest):
             continue
         simple=geom.simplify(.45 if package=='sagunto' else .65,preserve_topology=True)
         loops=[]

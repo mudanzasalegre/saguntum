@@ -26,7 +26,7 @@ test('Sagunto supplements are real sector IDs and are never duplicated by other 
  }
  assert.ok(counts.sagunto>=4500);
  assert.ok(load('sagunto')['6_-2'].length>=1235);
- assert.ok(readFileSync(new URL('aerial-buildings/sagunto.bin',root)).length<175000);
+ assert.ok(readFileSync(new URL('aerial-buildings/sagunto.bin',root)).length<210000);
 });
 test('review checkpoints are in the real EPSG:25830 Atlas frame',()=>{
  const config=JSON.parse(readFileSync(new URL('./urban-review-checkpoints.json',import.meta.url)));
@@ -46,7 +46,7 @@ test('the real Sagunto package decodes into finite drawable geometry',async()=>{
  const heightAt=terrainSampler({base:{...w.terrain,data:new Int16Array(bytes.buffer,bytes.byteOffset,bytes.byteLength/2)}});
  const file=readFileSync(new URL('aerial-buildings/sagunto.bin',root));
  const chunks=await aerialGeometry(new Response(file),heightAt);
- assert.equal(chunks.reduce((n,c)=>n+c.rows.length,0),4565);
+ assert.equal(chunks.reduce((n,c)=>n+c.rows.length,0),5830);
  for(const c of chunks){
   assert.ok(c.position.every(Number.isFinite));
   assert.equal(c.position.length,c.normal.length);assert.equal(c.position.length,c.color.length);

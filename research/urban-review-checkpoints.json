@@ -104,6 +104,76 @@
         -442.294
       ],
       "review_radius_m": 75
+    },
+    {
+      "id": "portic",
+      "label": "Via del Pòrtic",
+      "atlas_reference": "portic-context#coordinate",
+      "lon_lat": [
+        -0.27257375,
+        39.67970795
+      ],
+      "source_xz_m": [
+        3912.87,
+        -765.173
+      ],
+      "review_radius_m": 75
+    },
+    {
+      "id": "domus",
+      "label": "Domus dels Peixos",
+      "atlas_reference": "domus-context#coordinate",
+      "lon_lat": [
+        -0.2724208162395955,
+        39.677448167445206
+      ],
+      "source_xz_m": [
+        3933.619,
+        -514.719
+      ],
+      "review_radius_m": 75
+    },
+    {
+      "id": "circo",
+      "label": "Puerta del Circo",
+      "atlas_reference": "circo-context#coordinate",
+      "lon_lat": [
+        -0.275518,
+        39.681049
+      ],
+      "source_xz_m": [
+        3655.803,
+        -906.362
+      ],
+      "review_radius_m": 75
+    },
+    {
+      "id": "forum-plaza",
+      "label": "Plaza del Fórum",
+      "atlas_reference": "forum-plaza-context#coordinate",
+      "lon_lat": [
+        -0.275139869,
+        39.680681104
+      ],
+      "source_xz_m": [
+        3689.478,
+        -866.508
+      ],
+      "review_radius_m": 75
+    },
+    {
+      "id": "necropolis",
+      "label": "Necrópolis",
+      "atlas_reference": "necropolis-context#coordinate",
+      "lon_lat": [
+        -0.2794151,
+        39.67643805
+      ],
+      "source_xz_m": [
+        3337.064,
+        -384.363
+      ],
+      "review_radius_m": 75
     }
   ]
 }
