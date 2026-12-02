@@ -2,7 +2,7 @@
 // Keep this order shared by the Atlas and the territorial simulator.
 export const atlasPlaceIds=Object.freeze([
   'santa-maria','plaza-mayor','juderia','calvario','berenguer','sangre','salvador','museo',
-  'portic','domus','circo','forum-plaza','diana','necropolis','theatre','castle','glorieta',
+  'portic','domus','circo','forum-plaza','diana','necropolis','theatre','castle','glorieta','ayuntamiento',
   'horno','talleres','museo-industrial','gerencia','casino','begona','economato','barrio-obrero','sanatorio',
   'pantalan-paseo','pantalan-maritimo','grau-vell','puerto-antiguo',
   'marjal-moros','dunas-almarda','rio-palancia'

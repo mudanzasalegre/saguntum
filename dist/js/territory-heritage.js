@@ -73,8 +73,10 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   activeBarriers=[];
   for(const [id,item] of loaded){
    const phase=historical===id?'historic':requestedStop?.model===id&&item.setVisitStop?requestedStop.stop:null;
-   if(!phase){if(item.walkBarriers?.length)activeBarriers.push(excavation.clipBarriers(item.walkBarriers));continue;}
-   const circus=id==='circo'&&status.visit?.mode==='historical',barrierPhase=circus?'circo-historical':phase;
+   const hiddenTownHall=item.townHallContext?.visible===false;
+   if(!phase&&!hiddenTownHall){if(item.walkBarriers?.length)activeBarriers.push(excavation.clipBarriers(item.walkBarriers));continue;}
+   const circus=id==='circo'&&status.visit?.mode==='historical';
+   const barrierPhase=hiddenTownHall?(phase||'actual')+'-sin-ayuntamiento':circus?'circo-historical':phase;
    // Only a walker entering this presentation incurs the extra section pass.
    if(item.barrierPhase!==barrierPhase){
     const deck=id===historical?null:item.publicDeck;
@@ -137,6 +139,8 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
  indexClaims();
  function notify(){
   activeBarriers=null;
+  const townHallContext=loaded.get('glorieta')?.townHallContext;
+  if(townHallContext)townHallContext.visible=!loaded.has('ayuntamiento');
   excavation.set(status.visit?.contextCut);
   for(const [id,item] of loaded)item.sectionOccluder.value=requestedStop?.model===id?0:1;
   indexClaims();
@@ -189,6 +193,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
      dressHeritageSurfaces(item.group,atlasLighting);
      item.sectionOccluder=excavation.model(item);
      item.group.updateWorldMatrix(true,true);item.lamps=[];
+     if(id==='glorieta')item.townHallContext=item.group.getObjectByProperty('name','Ayuntamiento · fachada de contexto');
      item.group.traverse(o=>{if(o.isPointLight)item.lamps.push(o);});
      item.density=item.setDensity(lastAltitude,lastQuality,focusX,focusZ);
      showStop(id,item);

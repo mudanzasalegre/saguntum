@@ -1,6 +1,12 @@
 # SAGUNTUM · Atlas vivo
 
-Atlas patrimonial y paisajístico de Sagunto, Puerto de Sagunto y su costa en Three.js, con **33 lugares explorables** sobre cartografía real. Reúne monumentos, arqueología, memoria industrial, costa y paisajes en seis ámbitos territoriales, con visitas documentadas y vistas históricas.
+Atlas patrimonial y paisajístico de Sagunto, Puerto de Sagunto y su costa en Three.js, con **34 lugares explorables** sobre cartografía real. Reúne monumentos, arqueología, memoria industrial, costa y paisajes en seis ámbitos territoriales, con visitas documentadas y vistas históricas.
+
+## Ayuntamiento de Sagunto
+
+La visita 18 recorre las fachadas de l’Autonomia y la Glorieta, el reloj, el cruce de Camí Reial, la escalinata y el salón de plenos tras la reforma de 2024. Las nueve paradas comparten numeración y encuadres con el Simulador. Los planos interiores indican qué partes se han interpretado a partir de fotografías.
+
+[Recorrer el Ayuntamiento](https://saguntum-atlas-3d.monmode.chatgpt.site/#ayuntamiento) · [Exterior y galería](docs/ayuntamiento/exterior.md) · [Interiores públicos](docs/ayuntamiento/interior.md) · [Entorno urbano](docs/ayuntamiento/entorno.md)
 
 ## Castillo · el recinto oriental de Almenara
 
@@ -48,7 +54,7 @@ En Santa María se corrigen el encuentro del terreno con la fábrica del templo,
 
 ## Visitas en orden y recorrido guiado
 
-La numeración es común al Atlas y al Simulador: **1–17 Sagunto**, **18–26 Puerto de Sagunto** y **27–33 costa y paisajes**. El catálogo muestra esos tres grupos y mantiene los números al buscar o filtrar. Los enlaces a monumentos y sus paradas conservan sus identificadores.
+La numeración es común al Atlas y al Simulador: **1–18 Sagunto**, **19–27 Puerto de Sagunto** y **28–34 costa y paisajes**. El catálogo muestra esos tres grupos y mantiene los números al buscar o filtrar. Los enlaces a monumentos y sus paradas conservan sus identificadores.
 
 En **Simulador → Recorrido territorial**, se puede elegir todo el territorio o una de las tres zonas. Cada lugar tiene un encuadre y 14 segundos de observación. Los desplazamientos próximos aceleran y frenan suavemente; los traslados largos usan un fundido identificado y preparan el destino antes de descubrirlo. Se puede pausar, volver, avanzar o terminar para explorar. El recorrido se pausa al consultar el mapa, abrir ajustes o cambiar de pestaña, y termina al llegar al último lugar. [Comportamiento y validación](docs/RECORRIDO_GUIADO.md)
 
@@ -66,7 +72,7 @@ El simulador permite elegir **WebGPU** en **Capas y luz → Motor gráfico**. Co
 
 Elige **A pie** desde la panorámica para empezar en el centro de Sagunto. Un clic en la escena activa la mirada con ratón. WASD permite caminar, Mayús correr, Espacio saltar y E entrar en la visita que tienes delante. Al acercarte a un monumento, el simulador carga su modelo original. En pantallas táctiles puedes moverte con un dedo y mirar con el otro. [Abrir el simulador](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador) · [Controles, alcance y comprobaciones](docs/EXPLORACION.md) · [Comparar el Atlas y el simulador](research/validation-atlas-parity/v41/comparacion.jpg)
 
-Los **33 lugares visitables** tienen recorrido dentro del territorio continuo. El buscador admite el nombre del lugar o de una parada. En cada lugar puedes elegir una de sus vistas desde la lista o el mapa numerado, pasar a la visita del Atlas y regresar a la posición que habías dejado. Hay **543 entradas de visita** entre arquitectura, excavaciones, patrimonio industrial y paisajes. El encuadre, las cubiertas, las secciones y la fase documentada proceden de la visita original. [Orchestra del Teatro Romano](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/theatre/teatro-orchestra) · [Salón del Casino](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/casino/casino-salon) · [Desembocadura del Palancia](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/rio-palancia/delta) · [Catálogo y criterios de integración](docs/VISITAS_TERRITORIALES.md)
+Los **34 lugares visitables** tienen recorrido dentro del territorio continuo. El buscador admite el nombre del lugar o de una parada. En cada lugar puedes elegir una de sus vistas desde la lista o el mapa numerado, pasar a la visita del Atlas y regresar a la posición que habías dejado. Hay **569 paradas** entre arquitectura, excavaciones, patrimonio industrial y paisajes. El encuadre, las cubiertas, las secciones y la fase documentada proceden de la visita original. [Orchestra del Teatro Romano](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/theatre/teatro-orchestra) · [Salón del Casino](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/casino/casino-salon) · [Desembocadura del Palancia](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/rio-palancia/delta) · [Catálogo y criterios de integración](docs/VISITAS_TERRITORIALES.md)
 
 La panorámica se abre con luz solar y ortofotografía. En una visita seleccionada, el ajuste **Automático** recupera el terreno y la luz del Atlas. En **Capas y luz** puedes elegir esos ajustes por separado. Las cubiertas reciben color de la fotografía aérea sobre sus huellas catastrales. Para las fachadas de las calles, la fecha declarada en Catastro orienta los acabados y las proporciones de los huecos cuando se conoce. Los alzados individuales siguen siendo aproximaciones. [Abrir el simulador](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador)
 

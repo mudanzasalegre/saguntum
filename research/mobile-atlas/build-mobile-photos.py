@@ -2,6 +2,7 @@
 import json
 import struct
 import subprocess
+from PIL import ImageDraw
 import sys
 from pathlib import Path
 from PIL import Image
@@ -27,7 +28,26 @@ frames = json.loads(subprocess.check_output(["node","--input-type=module","-e",s
 world = json.loads((root/"territory/world.json").read_text())
 base = Image.open(root/"territory/landscape/territory.jpg").convert("RGB")
 l,t,r,b = world["bounds"]
+def room_plan(mesh_file, destination, size=384):
+    data = mesh_file.read_bytes()
+    _, vertices, faces = struct.unpack_from("<fHH", data)
+    points = list(struct.iter_unpack("<hhh", data[8:8+6*vertices]))
+    triangles = []
+    for i in range(faces):
+        a,b,c,r,g,bv = struct.unpack_from("<HHHBBB", data, 8+6*vertices+i*9)
+        triangle = [points[index] for index in (a,b,c)]
+        xz = [((x/8192+1)*size/2, (z/8192+1)*size/2) for x,_,z in triangle]
+        triangles.append((sum(v[1] for v in triangle), xz, (r,g,bv)))
+    image = Image.new("RGB", (size,size), (219,215,198))
+    draw = ImageDraw.Draw(image)
+    for _,xz,col in sorted(triangles,key=lambda f:f[0]):
+        draw.polygon(xz, fill=col)
+    image.save(destination,quality=84,method=6)
+
 for place,(o,e,n) in zip(places,frames):
+    if place.get('interior'):
+        room_plan(out/(place["id"]+".mesh"), out/(place["id"]+".webp"))
+        continue
     size = 320 if place.get('detail') else 208
     radius, = struct.unpack("<f",(out/(place["id"]+".mesh")).read_bytes()[:4])
     x,z = o["x"],o["z"]

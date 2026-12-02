@@ -69,6 +69,7 @@ export function atlasRegisteredScenes(){
    records=registerAtlasEntries(entries,catalog,byId,tour);
   },
   ids(){return records.map(r=>r.id);},
+  visit(id){return active.get(id)?.site?.visit;},
   city(options,region){
    const local=records.filter(record=>record.region===region||region==='sagunto'&&!record.region);
    if(!local.length)return options;
@@ -86,7 +87,8 @@ export function atlasRegisteredScenes(){
    for(const record of records){
     if((record.region||'sagunto')!==region||!include(record.id))continue;
     try{
-     const entry=await instantiateAtlasVisit(record,options);
+     const heightAt=options.heightFor?.(record.id)||options.heightAt;
+     const entry=await instantiateAtlasVisit(record,{...options,heightAt});
      active.set(record.id,{...entry,region});attach(entry.group);
     }catch(error){console.warn('Visita 3D · '+record.name,error);}
     const p=options.project(...record.coordinate);

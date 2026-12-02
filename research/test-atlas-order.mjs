@@ -20,14 +20,14 @@ registerArchaeology([source[manifest.inventories.forumPlaza]],catalog,byId,tour)
 const extras=await Promise.all(manifest.visits.map(read));registerAtlasEntries(extras,catalog,byId,tour);
 const identities=new Map(catalog.map(c=>[c.id,c])),geometry=new Map(catalog.map(c=>[c.id,{coordinate:c.coordinate,angle:c.angle,observationPoints:c.observationPoints,secondaryLocations:c.secondaryLocations}]));
 orderAtlasPlaces(catalog);
-assert.equal(catalog.length,33);
+assert.equal(catalog.length,34);
 assert.deepEqual(catalog.map(c=>c.id),[...atlasPlaceIds]);
-assert.deepEqual(catalog.map(c=>c.number),Array.from({length:33},(_,i)=>i+1));
+assert.deepEqual(catalog.map(c=>c.number),Array.from({length:34},(_,i)=>i+1));
 assert.equal(new Set(catalog.map(c=>c.id)).size,catalog.length);
-assert.deepEqual(catalog.filter(c=>atlasArea(c).id==='sagunto').map(c=>c.number),Array.from({length:17},(_,i)=>i+1));
-assert.deepEqual(catalog.filter(c=>atlasArea(c).id==='puerto').map(c=>c.number),Array.from({length:9},(_,i)=>i+18));
-assert.deepEqual(catalog.filter(c=>atlasArea(c).id==='resto').map(c=>c.number),Array.from({length:7},(_,i)=>i+27));
-assert.equal(byId['forum-plaza'].number,12);assert.equal(byId.theatre.number,15);assert.equal(byId.castle.number,16);assert.equal(byId.glorieta.number,17);
+assert.deepEqual(catalog.filter(c=>atlasArea(c).id==='sagunto').map(c=>c.number),Array.from({length:18},(_,i)=>i+1));
+assert.deepEqual(catalog.filter(c=>atlasArea(c).id==='puerto').map(c=>c.number),Array.from({length:9},(_,i)=>i+19));
+assert.deepEqual(catalog.filter(c=>atlasArea(c).id==='resto').map(c=>c.number),Array.from({length:7},(_,i)=>i+28));
+assert.equal(byId['forum-plaza'].number,12);assert.equal(byId.theatre.number,15);assert.equal(byId.castle.number,16);assert.equal(byId.glorieta.number,17);assert.equal(byId.ayuntamiento.number,18);
 assert.equal(JSON.stringify(source),original,'original inventories and their geometry/stop numbering remain unchanged');
 for(const place of catalog){
   assert.equal(place,byId[place.id]);assert.equal(place,identities.get(place.id));
@@ -60,8 +60,8 @@ try{
 const future=structuredClone(catalog),lookup=Object.fromEntries(future.map(c=>[c.id,c]));
 registerAtlasEntries([{id:'future-port',name:'Nueva visita del Puerto',region:'puerto',coordinate:[-.22,39.66],scene:{module:'example.js'}},{id:'future-sagunto',name:'Nueva visita de Sagunto',region:'sagunto',coordinate:[-.28,39.68],scene:{module:'example.js'}}],future,lookup,[]);
 orderAtlasPlaces(future);
-assert.equal(future[17].id,'future-sagunto');assert.equal(future[27].id,'future-port');
-assert.equal(future[28].id,'pantalan-paseo');
-assert.deepEqual(future.map(c=>c.number),Array.from({length:35},(_,i)=>i+1));
+assert.equal(future[18].id,'future-sagunto');assert.equal(future[28].id,'future-port');
+assert.equal(future[29].id,'pantalan-paseo');
+assert.deepEqual(future.map(c=>c.number),Array.from({length:36},(_,i)=>i+1));
 assert.equal(atlasArea({id:'unknown',region:'__proto__'}).id,'sagunto');
-console.log('Atlas order passed: 33 real registrations, 17/9/7 area groups, unique 1–33 numbers, matching Simulator catalogue and links, stable IDs/maps/geometry/inner stops, deterministic future registration.');
+console.log('Atlas order passed: 34 real registrations, 18/9/7 area groups, unique 1–34 numbers, matching Simulator catalogue and links, stable IDs/maps/geometry/inner stops, deterministic future registration.');

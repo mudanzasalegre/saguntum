@@ -1,0 +1,615 @@
+{
+  "name": "Ayuntamiento de Sagunto",
+  "introduction": "Recorre las dos fachadas del palacio municipal, la esquina de l’Autonomia y la Glorieta. Después entra en el zaguán y en el salón de plenos reformado en 2024.",
+  "mapButtonLabel": "Plano del Ayuntamiento",
+  "overviewButtonLabel": "Ámbitos",
+  "materialsModeLabel": "Materiales",
+  "readingModeLabel": "Distinguir espacios",
+  "readingModeNote": "Ocre para el palacio, verde para el entorno y malva para los interiores públicos.",
+  "readingLegend": [
+    {
+      "id": "palacio",
+      "label": "Palacio",
+      "color": "#c99c67"
+    },
+    {
+      "id": "ciudad",
+      "label": "Entorno",
+      "color": "#9cae98"
+    },
+    {
+      "id": "interior",
+      "label": "Interiores",
+      "color": "#ac99a3"
+    }
+  ],
+  "timelineIntroduction": "Del proyecto de Vicente Gascó al salón municipal contemporáneo.",
+  "timeline": [
+    {
+      "date": "1788",
+      "title": "El encargo a Vicente Gascó",
+      "text": "Los dibujos del proyecto permiten comparar la composición prevista con la fachada que se terminó construyendo.",
+      "stopId": "fachada",
+      "sourceIds": [
+        "gasco"
+      ]
+    },
+    {
+      "date": "1933",
+      "title": "La sede de la Lonjeta",
+      "text": "Emilio Llueca sitúa en 1933 la terminación de la sede actual y reproduce una fotografía de la anterior Casa Capitular de San Francisco.",
+      "stopId": "conjunto",
+      "sourceIds": [
+        "antigua-sede"
+      ]
+    },
+    {
+      "date": "2022",
+      "title": "El proyecto de modernización",
+      "text": "La memoria municipal describe la planta noble y las actuaciones previstas para el salón.",
+      "stopId": "plenos",
+      "sourceIds": [
+        "plenos-feder"
+      ]
+    },
+    {
+      "date": "Marzo de 2024",
+      "title": "La sala reformada",
+      "text": "El Ayuntamiento publica el fin de las obras y seis fotografías de la nueva distribución.",
+      "stopId": "publico",
+      "sourceIds": [
+        "plenos-fin"
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Los espacios en uso",
+      "text": "Las recepciones municipales permiten seguir el aspecto de la escalera y la presidencia.",
+      "stopId": "zaguan",
+      "sourceIds": [
+        "zaguan-abril"
+      ]
+    },
+    {
+      "date": "Noviembre de 2026",
+      "title": "Una placa en la escalera principal",
+      "text": "El Ayuntamiento dedica una placa al personal municipal represaliado durante el franquismo.",
+      "stopId": "zaguan",
+      "sourceIds": [
+        "zaguan-placa"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "ciudad",
+      "name": "El entorno urbano",
+      "summary": "L’Autonomia, Camí Reial y el acceso sur de la plaza."
+    },
+    {
+      "id": "palacio",
+      "name": "Las fachadas",
+      "summary": "El portal, el escudo, los balcones y el reloj."
+    },
+    {
+      "id": "interior",
+      "name": "Dentro del palacio",
+      "summary": "El arranque de la escalera y tres vistas del salón de plenos."
+    }
+  ],
+  "sources": [
+    {
+      "id": "plenos-feder",
+      "title": "Modernización del salón de sesiones",
+      "url": "https://aytosagunto.es/media/mq5fobqh/expresion_de_interes_salon_plenos_v2_13-5-22_-_sefycu_3328024.pdf#page=3",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Memoria FEDER 832405T, pp. 3–4: superficie y planta, intervenciones y estado anterior.",
+      "year": 2022,
+      "type": "documentación municipal"
+    },
+    {
+      "id": "plenos-fin",
+      "title": "Finalizan las obras del salón de plenos",
+      "url": "https://aytosagunto.es/es/actualidad/finalizan-las-obras-del-salon-de-plenos-del-ayuntamiento-de-sagunto/",
+      "author": "Ajuntament de Sagunt",
+      "locator": "14 de marzo. Fin de obra y seis fotografías del salón, aforo definitivo de 75.",
+      "year": 2024,
+      "type": "documentación municipal"
+    },
+    {
+      "id": "plenos-frente",
+      "title": "La mesa de presidencia",
+      "url": "https://aytosagunto.es/media/lxida2fp/img_0208-m.jpg",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Fotografía frontal: tarima, mesa, sitial central, escaños y balconeras.",
+      "year": 2024,
+      "type": "fotografía municipal"
+    },
+    {
+      "id": "plenos-publico",
+      "title": "El testero del público",
+      "url": "https://aytosagunto.es/media/smsotjcw/img_0234-cc.jpg",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Vista desde la presidencia: sala longitudinal, dos brazos de escaños, armario y bustos.",
+      "year": 2024,
+      "type": "fotografía municipal"
+    },
+    {
+      "id": "plenos-filas",
+      "title": "La sala desde la última fila",
+      "url": "https://aytosagunto.es/media/jvulnp2y/img_0237-cc.jpg",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Vista del público hacia la presidencia: friso, carpinterías, techo de octógonos y focos.",
+      "year": 2024,
+      "type": "fotografía municipal"
+    },
+    {
+      "id": "plenos-uso",
+      "title": "Recepción a las Penyes",
+      "url": "https://aytosagunto.es/media/wozndzmy/img_0842.jpg",
+      "author": "Ajuntament de Sagunt",
+      "locator": "9 de abril. La presidencia durante una recepción, tras la reforma.",
+      "year": 2025,
+      "type": "fotografía municipal"
+    },
+    {
+      "id": "zaguan-abril",
+      "title": "La escalinata durante la recepción a las Penyes",
+      "url": "https://aytosagunto.es/media/onopk1vg/img_0884.jpg",
+      "author": "Ajuntament de Sagunt",
+      "locator": "9 de abril. Arranque del tramo, arco ocre, relieve y barandillas.",
+      "year": 2025,
+      "type": "fotografía municipal"
+    },
+    {
+      "id": "zaguan-julio",
+      "title": "Recepción al alumnado",
+      "url": "https://aytosagunto.es/media/nk0aerep/c_img_5104.jpg",
+      "author": "Ajuntament de Sagunt",
+      "locator": "8 de julio. Parapetos de mármol con recuadros, peldaños y barandilla.",
+      "year": 2025,
+      "type": "fotografía municipal"
+    },
+    {
+      "id": "zaguan-placa",
+      "title": "La placa de la escalera principal",
+      "url": "https://aytosagunto.es/media/azjfcuho/img_9704_c.jpg",
+      "author": "Ajuntament de Sagunt",
+      "locator": "6 de noviembre. La pequeña placa se encuentra en el lado izquierdo del arco. Al fondo se ve el escudo coronado sobre rojo.",
+      "year": 2026,
+      "type": "fotografía municipal",
+      "sourcePage": "https://aytosagunto.es/es/actualidad/2026-11-06-el-ayuntamiento-de-sagunto-homenajea-con-una-placa-conmemorativa-al-personal-municipal-que-sufrio-la-represion-franquista/"
+    },
+    {
+      "id": "antigua-sede",
+      "title": "La Casa Capitular anterior",
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2024/12/recuerdos-graficos-ocr_compressed_compressed-1.pdf#page=46",
+      "author": "Emilio Llueca Úbeda. Centro Arqueológico Saguntino",
+      "locator": "Recuerdos gráficos de Sagunto, página impresa 44. Pie de la foto histórica de la sede anterior en el convento de San Francisco y fecha de terminación de la sede de la Lonjeta.",
+      "year": 1985,
+      "type": "fototeca histórica"
+    },
+    {
+      "id": "plenos-obras",
+      "title": "La reforma del salón en marcha",
+      "url": "https://aytosagunto.es/es/actualidad/el-ayuntamiento-de-sagunto-rehabilita-y-adapta-el-salon-de-plenos-municipales-al-siglo-xxi/",
+      "author": "Ajuntament de Sagunt",
+      "locator": "14 de noviembre. Fotografías del inicio de las obras, objetivos y cambios previstos en el pavimento y las butacas.",
+      "year": 2023,
+      "type": "documentación municipal"
+    },
+    {
+      "id": "gasco",
+      "title": "Vicente Gascó y los dibujos de la Casa Consistorial",
+      "url": "https://riunet.upv.es/server/api/core/bitstreams/0d605d2b-d819-4cbd-a6ba-21ba81f15caf/content#page=31",
+      "author": "Universitat Politècnica de València",
+      "locator": "Páginas 31–32. Proyecto y alzado ejecutado."
+    },
+    {
+      "id": "chabret",
+      "title": "Estudio de la plaza del Cronista Chabret",
+      "url": "https://riunet.upv.es/handle/10251/62044",
+      "author": "Universitat Politècnica de València",
+      "locator": "Memoria, planos y fotografías del jardín y sus bordes urbanos."
+    },
+    {
+      "id": "catastro",
+      "title": "Contorno del Palacio Municipal",
+      "url": "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?RC1=3559301&RC2=YJ3935H",
+      "author": "Dirección General del Catastro",
+      "locator": "Parcela 3559301YJ3935H. Huella georreferenciada del Atlas."
+    },
+    {
+      "id": "pnoa",
+      "title": "Ortofotografía del frente urbano",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.1.1&request=GetMap&layers=OI.OrthoimageCoverage&styles=&srs=EPSG:4326&bbox=-0.27910,39.67958,-0.27760,39.68080&width=1200&height=1200&format=image/jpeg",
+      "author": "Instituto Geográfico Nacional",
+      "locator": "Ortofoto del cruce de l’Autonomia, la cubierta y el acceso sur de la plaza."
+    },
+    {
+      "id": "foto-frente",
+      "title": "Fachada principal y esquina",
+      "url": "https://commons.wikimedia.org/wiki/File:Ajuntament_de_Sagunt,_Camp_de_Morverdre.JPG",
+      "author": "Joanbanjo · Wikimedia Commons",
+      "locator": "Fotografía, CC BY-SA 3.0."
+    },
+    {
+      "id": "foto-lateral",
+      "title": "Alzado hacia la Glorieta",
+      "url": "https://commons.wikimedia.org/wiki/File:Ajuntament_de_Sagunt,_lateral.JPG",
+      "author": "Joanbanjo · Wikimedia Commons",
+      "locator": "Fotografía, CC BY-SA 3.0."
+    },
+    {
+      "id": "foto-escudo",
+      "title": "Escudo sobre el portal",
+      "url": "https://commons.wikimedia.org/wiki/File:Escut_a_l'ajuntament_de_Sagunt.JPG",
+      "author": "Joanbanjo · Wikimedia Commons",
+      "locator": "Fotografía, CC BY-SA 3.0."
+    },
+    {
+      "id": "foto-reloj",
+      "title": "Frontón y reloj",
+      "url": "https://commons.wikimedia.org/wiki/File:Rellotge_de_l'ajuntament_de_Sagunt.JPG",
+      "author": "Joanbanjo · Wikimedia Commons",
+      "locator": "Fotografía, CC BY-SA 3.0."
+    },
+    {
+      "id": "acera",
+      "title": "El portal y la acera de l’Autonomia",
+      "url": "https://commons.wikimedia.org/wiki/File:Sagunto_01-04b_Concello.JPG",
+      "author": "Wikimedia Commons",
+      "locator": "Pavimento, jardineras y bordillo frente a los cinco vanos."
+    }
+  ],
+  "stops": [
+    {
+      "id": "conjunto",
+      "title": "El palacio en la ciudad",
+      "regionId": "ciudad",
+      "coordinate": [
+        -0.278538,
+        39.68005
+      ],
+      "intro": "Desde la Glorieta se entienden las dos caras del palacio. La fachada larga da a l’Autonomia. La más corta se abre hacia la plaza del Cronista Chabret.",
+      "period": "contemporary",
+      "lookFor": "Sigue el giro de la cornisa en la esquina. La cubierta queda detrás de la balaustrada.",
+      "facts": [
+        {
+          "text": "La memoria del Ayuntamiento describe un edificio de 29 por 18 metros, con planta baja, entresuelo, planta noble y ático.",
+          "confidence": "documented",
+          "sourceIds": [
+            "plenos-feder",
+            "catastro",
+            "pnoa"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "plenos-feder",
+        "catastro",
+        "pnoa"
+      ],
+      "modelNote": "La huella procede del Catastro. La ortofoto permite situar el lucernario. Las alturas y los alzados hacia las medianeras se han estimado."
+    },
+    {
+      "id": "fachada",
+      "title": "Las cinco arcadas de l’Autonomia",
+      "regionId": "palacio",
+      "coordinate": [
+        -0.27844315,
+        39.68001395
+      ],
+      "intro": "El arco central marca la entrada. Encima, el balcón corrido reúne las tres balconeras centrales, mientras los extremos conservan balcones independientes.",
+      "period": "contemporary",
+      "lookFor": "Busca el escudo en la clave del arco central y los faroles de hierro que enmarcan el acceso.",
+      "facts": [
+        {
+          "text": "Los cinco arcos, las ventanas pareadas del ático y el ritmo de balcones pueden cotejarse con las fotografías y los dibujos estudiados por la UPV.",
+          "confidence": "documented",
+          "sourceIds": [
+            "gasco",
+            "foto-frente",
+            "foto-escudo"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "gasco",
+        "foto-frente",
+        "foto-escudo"
+      ],
+      "modelNote": "Los huecos se abren en la geometría. El relieve central incorpora un recorte acreditado de la fotografía.",
+      "gallery": {
+        "author": "Joanbanjo",
+        "authorUrl": "https://commons.wikimedia.org/wiki/User:Joanbanjo",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "title": "Las fachadas del Ayuntamiento",
+        "moreLabel": "Comparar con las fotografías",
+        "photos": [
+          {
+            "src": "./assets/ayuntamiento/fachada.webp",
+            "width": 760,
+            "height": 543,
+            "alt": "Fachada principal y lateral de la Casa Consistorial.",
+            "caption": "Las cinco arcadas de la calle Autonomía y los tres ejes rectangulares de la fachada lateral se encuentran en la esquina de la Glorieta.",
+            "url": "https://commons.wikimedia.org/wiki/File:Ajuntament_de_Sagunt,_Camp_de_Morverdre.JPG"
+          },
+          {
+            "src": "./assets/ayuntamiento/escudo.webp",
+            "width": 760,
+            "height": 484,
+            "alt": "Relieve escultórico de la clave del arco de entrada.",
+            "caption": "Sobre el arco central, el escudo tallado queda enmarcado por dos ramas y volutas.",
+            "url": "https://commons.wikimedia.org/wiki/File:Escut_a_l'ajuntament_de_Sagunt.JPG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reloj",
+      "title": "El reloj sobre la cornisa",
+      "regionId": "palacio",
+      "coordinate": [
+        -0.27844315,
+        39.68001395
+      ],
+      "intro": "La esfera ocupa el centro de un frontón curvo que sobresale por encima de la línea de la azotea.",
+      "period": "contemporary",
+      "lookFor": "Mira cómo bajan los hombros del frontón hasta encontrarse con la balaustrada.",
+      "facts": [
+        {
+          "text": "La fotografía de detalle documenta el perfil del remate, el anillo de la esfera y las agujas.",
+          "confidence": "documented",
+          "sourceIds": [
+            "foto-reloj",
+            "foto-frente"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "foto-reloj",
+        "foto-frente"
+      ],
+      "modelNote": "El diámetro, la altura y el relieve del remate se han proporcionado a partir de las fotografías.",
+      "gallery": {
+        "author": "Joanbanjo",
+        "authorUrl": "https://commons.wikimedia.org/wiki/User:Joanbanjo",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "title": "Las fachadas del Ayuntamiento",
+        "moreLabel": "Comparar con las fotografías",
+        "photos": [
+          {
+            "src": "./assets/ayuntamiento/reloj.webp",
+            "width": 760,
+            "height": 453,
+            "alt": "Frontón curvo con el reloj de la fachada.",
+            "caption": "El reloj se dispone sobre la cornisa. El perfil ondulado del frontón destaca entre los dos tramos de balaustrada.",
+            "url": "https://commons.wikimedia.org/wiki/File:Rellotge_de_l'ajuntament_de_Sagunt.JPG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "autonomia",
+      "title": "La acera y el cruce de l’Autonomia",
+      "regionId": "ciudad",
+      "coordinate": [
+        -0.27837,
+        39.68013
+      ],
+      "intro": "A pie de calle se distingue la acera estrecha que acompaña al palacio. Los pasos de peatones enlazan la entrada principal y la esquina de la plaza con las aceras de enfrente.",
+      "period": "contemporary",
+      "lookFor": "Localiza las jardineras cuadradas y el cambio de dirección del bordillo.",
+      "facts": [
+        {
+          "text": "La ortofoto sitúa los dos cruces. Las vistas desde la calle documentan las losas, las jardineras y la señal direccional de la esquina.",
+          "confidence": "documented",
+          "sourceIds": [
+            "pnoa",
+            "acera",
+            "foto-frente"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "pnoa",
+        "acera",
+        "foto-frente"
+      ],
+      "modelNote": "La posición de la pintura se ha leído en la ortofoto. Su desgaste, el detalle de las juntas y las dimensiones del mobiliario son aproximados."
+    },
+    {
+      "id": "glorieta",
+      "title": "Desde la entrada sur de la Glorieta",
+      "regionId": "ciudad",
+      "coordinate": [
+        -0.27828986,
+        39.6802456
+      ],
+      "intro": "Desde el paseo se ve el costado del edificio y se comprende su relación con el jardín, los pabellones y las manzanas que rodean la plaza.",
+      "period": "contemporary",
+      "lookFor": "Cuenta los tres balcones independientes de la fachada lateral y mira los huecos dobles del ático.",
+      "facts": [
+        {
+          "text": "Las fotografías muestran tres ejes rectangulares hacia la Glorieta. La memoria de la UPV documenta cómo se formó el espacio público.",
+          "confidence": "documented",
+          "sourceIds": [
+            "foto-lateral",
+            "chabret",
+            "pnoa"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "foto-lateral",
+        "chabret",
+        "pnoa"
+      ],
+      "modelNote": "La plaza y sus edificios se comparten con la visita de la Glorieta.",
+      "gallery": {
+        "author": "Joanbanjo",
+        "authorUrl": "https://commons.wikimedia.org/wiki/User:Joanbanjo",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "title": "Las fachadas del Ayuntamiento",
+        "moreLabel": "Comparar con las fotografías",
+        "photos": [
+          {
+            "src": "./assets/ayuntamiento/glorieta-lateral.webp",
+            "width": 760,
+            "height": 541,
+            "alt": "Frente lateral con tres balcones y balaustrada.",
+            "caption": "Vista desde la Glorieta. Se aprecian las tres balconeras, las parejas de huecos del ático y el remate de las esquinas.",
+            "url": "https://commons.wikimedia.org/wiki/File:Ajuntament_de_Sagunt,_lateral.JPG"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zaguan",
+      "title": "El zaguán y la escalinata",
+      "regionId": "interior",
+      "coordinate": [
+        -0.27844315,
+        39.68001395
+      ],
+      "intro": "En el arranque de la escalera, la piedra clara y las pilastras enmarcan la subida hacia el arco ocre. Las barandillas oscuras se distinguen sobre el rellano.",
+      "period": "contemporary",
+      "lookFor": "Busca el relieve en el muro de la izquierda y los recuadros de piedra a los pies del tramo.",
+      "facts": [
+        {
+          "text": "Dos recepciones municipales de 2025 muestran la misma escalera desde distintas posiciones.",
+          "confidence": "documented",
+          "sourceIds": [
+            "zaguan-abril",
+            "zaguan-julio"
+          ]
+        },
+        {
+          "text": "En la jamba izquierda se colocó en 2026 la placa de homenaje al personal municipal represaliado.",
+          "confidence": "documented",
+          "sourceIds": [
+            "zaguan-placa"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "zaguan-abril",
+        "zaguan-julio"
+      ],
+      "modelNote": "La reconstrucción abarca el tramo fotografiado. La profundidad del rellano, la altura de los peldaños y su número son aproximados.",
+      "interiorView": true,
+      "requiresSection": true,
+      "mobileInterior": "zaguan"
+    },
+    {
+      "id": "plenos",
+      "title": "El salón de plenos",
+      "regionId": "interior",
+      "coordinate": [
+        -0.278538,
+        39.68005
+      ],
+      "intro": "En la planta noble, los escaños se disponen a ambos lados de un eje despejado. El suelo claro conduce la mirada hacia la presidencia y el techo de octógonos recorre la sala.",
+      "period": "contemporary",
+      "lookFor": "Compara el suelo continuo de las filas del público y la corporación con los pequeños peldaños de la presidencia.",
+      "facts": [
+        {
+          "text": "El salón tiene 133,10 m². Al terminar la reforma de 2024, el Ayuntamiento anunció un aforo de 75 personas.",
+          "confidence": "documented",
+          "sourceIds": [
+            "plenos-feder",
+            "plenos-fin",
+            "plenos-filas"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "plenos-feder",
+        "plenos-fin",
+        "plenos-filas"
+      ],
+      "modelNote": "La superficie y el aforo proceden del expediente y del fin de obra. Las proporciones interiores y las distancias entre las piezas se han deducido de las fotos.",
+      "interiorView": true,
+      "requiresSection": true,
+      "mobileInterior": "salon"
+    },
+    {
+      "id": "presidencia",
+      "title": "La mesa de presidencia",
+      "regionId": "interior",
+      "coordinate": [
+        -0.278538,
+        39.68005
+      ],
+      "intro": "La mesa, el sitial central y el estrado bajo cierran la perspectiva de la sala. A ambos lados, los frentes de madera acompañan la curva de los escaños.",
+      "period": "contemporary",
+      "lookFor": "Mira las balconeras, la tapicería roja y el encuentro del friso de madera con las paredes claras.",
+      "facts": [
+        {
+          "text": "La documentación de fin de obra y una recepción de 2025 permiten comparar la presidencia reformada y su aspecto durante una sesión.",
+          "confidence": "documented",
+          "sourceIds": [
+            "plenos-frente",
+            "plenos-uso",
+            "plenos-fin"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "plenos-frente",
+        "plenos-uso",
+        "plenos-fin"
+      ],
+      "modelNote": "Los relieves y cartelas se sugieren mediante volúmenes. La fotografía municipal permite ampliar los detalles originales.",
+      "interiorView": true,
+      "requiresSection": true,
+      "mobileInterior": "salon"
+    },
+    {
+      "id": "publico",
+      "title": "Desde la presidencia hacia el público",
+      "regionId": "interior",
+      "coordinate": [
+        -0.278538,
+        39.68005
+      ],
+      "intro": "Al volver la mirada aparecen las filas de butacas oscuras. El armario de madera del testero y los dos bustos a sus lados señalan el fondo de la sala.",
+      "period": "contemporary",
+      "lookFor": "Compara la altura de los escaños con la de las butacas y busca los pequeños cuadrados entre los octógonos del techo.",
+      "facts": [
+        {
+          "text": "La vista municipal tomada desde la presidencia documenta la relación entre las dos bandas de escaños, el público y el testero.",
+          "confidence": "documented",
+          "sourceIds": [
+            "plenos-publico",
+            "plenos-filas",
+            "plenos-fin"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "plenos-publico",
+        "plenos-filas",
+        "plenos-fin"
+      ],
+      "modelNote": "La talla del mobiliario, la distribución individual de los asientos y los bustos se han interpretado a escala del conjunto.",
+      "interiorView": true,
+      "requiresSection": true,
+      "mobileInterior": "salon"
+    }
+  ],
+  "relatedVisits": [
+    {
+      "id": "glorieta",
+      "label": "Continuar en la Glorieta"
+    }
+  ],
+  "methodology": [
+    "La huella y las alineaciones proceden del Catastro y de la ortofoto del IGN. Los dibujos históricos y las fotografías se comparan con el edificio construido.",
+    "La memoria del salón y las fotografías municipales permiten reconstruir los dos espacios públicos que se visitan. El zaguán y el salón tienen planos interpretativos independientes. No se dispone de una planta final acotada que documente su conexión y las demás dependencias."
+  ]
+}

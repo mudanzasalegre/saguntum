@@ -33,6 +33,8 @@ const heightAt=(x,z)=> x>=left&&x<=right&&z>=top&&z<=bottom?fine(x,z):coarse(x,z
 const specific=process.argv.slice(2);
 const places=inventory.places;
 const guides=json('assets/territory/visit-stops.json');
+const previous=new Map(json('assets/mobile/places.json').map(p=>[p.id,p]));
+for(const place of places)if(place.scene)guides[place.id]=inventory.records[place.id].guide;
 // A whole-castle fallback spans seven enclosures. Local sheets give the
 // same bounded triangle budget to the individual precinct the visitor chose.
 const castleSheets={
@@ -56,11 +58,10 @@ const index=places.map(p=>{
  }
  return {id:p.id,name:p.name,region:p.region,coordinate:[p.lon,p.lat],radius:visitRadius(p),
   description:inventory.records[p.id].description||guides[p.id].stops[0].intro,
-  guide:hasGuide?guide:'assets/mobile/'+p.id+'.json',...(p.id==='castle'?{sheets:castleSheets}:{})};
+  guide:hasGuide?guide:'assets/mobile/'+p.id+'.json',...(p.id==='castle'?{sheets:castleSheets}:previous.get(p.id)?.sheets?{sheets:previous.get(p.id).sheets,sheetByStop:previous.get(p.id).sheetByStop,sheetViews:previous.get(p.id).sheetViews}:{})};
 });
-fs.writeFileSync(out+'/places.json',JSON.stringify(index));
 const v=new T.Vector3(),m=new T.Matrix4(),inst=new T.Matrix4();
-function simplify(group,anchor,radius,groundAt){
+function simplify(group,anchor,radius,groundAt,vertexColors=false,interiorSheet=false){
  group.updateMatrixWorld(true);
  // Bound vertex density before building the coarser visit mesh.
  const source=[],indices=[],ids=new Map(),colors=[];
@@ -85,7 +86,13 @@ function simplify(group,anchor,radius,groundAt){
       const key=xyz.join(',');
       if(!ids.has(key)){
        ids.set(key,source.length/3);
-       source.push(...xyz.map(n=>n*radius/8192));colors.push(color);
+       source.push(...xyz.map(n=>n*radius/8192));
+       const tones=g.attributes.color;
+       if(vertexColors&&material.vertexColors&&tones){
+        const tint=new T.Color().fromBufferAttribute(tones,index/3);
+        if(material.color)tint.multiply(material.color);
+        colors.push(tint.getHex());
+       }else colors.push(color);
       }
       indices.push(ids.get(key));
      }
@@ -94,7 +101,7 @@ function simplify(group,anchor,radius,groundAt){
   }
  });
  const positions=new Float32Array(source),input=new Uint32Array(indices);
- const target=(radius>350?1050:850)*3;
+ const target=(interiorSheet?4000:radius>350?1050:850)*3;
  let simplified=input;
  if(input.length>target){
   [simplified]=MeshoptSimplifier.simplify(input,positions,3,target,1,['Permissive']);
@@ -153,9 +160,23 @@ for(const place of places.filter(p=>!specific.length||specific.includes(p.id))){
  const stops=guides[place.id].stops;
  const historicalStop=stops.find(s=>s.id==='circo-historica');
  let terrainHeight=heightAt;
- if(place.id==='castle'){
+ if(place.id==='castle'||place.scene){
   const {loadElevation,makeSampler}=await import('../../dist/js/territory-ground.js');
   terrainHeight=makeSampler(await loadElevation(terrain));
+ }
+ if(place.scene){
+  const {instantiateAtlasVisit}=await import('../../dist/js/territory-heritage-registry.js');
+  const {exportRegisteredVisit}=await import('./registered-visit.mjs');
+  const built=await instantiateAtlasVisit(inventory.records[place.id],{project,heightAt:terrainHeight});
+  const entry=index.find(row=>row.id===place.id);
+  const bake=(group,key,anchor,radius,ground,interiorSheet=false)=>{
+   const data=simplify(group,anchor,radius,ground,true,interiorSheet);
+   fs.writeFileSync(out+'/'+key+'.mesh',data);
+   console.log(key,data.readUInt16LE(6),'triangles');
+  };
+  bake(built.group,place.id,place,entry.radius,terrainHeight);
+  await exportRegisteredVisit({place,entry,built,guide:guides[place.id],project,heightAt:terrainHeight,bake});
+  continue;
  }
  const model=await buildHeritageModel(modelId(place.id),{...inventory,heightAt:terrainHeight,project,needed:()=>true,bindVisit:({model,sites})=>{model.bakedSites=sites;}});
  const root=model.bakedSites?.[place.id]?.group||model.group;
@@ -175,3 +196,5 @@ for(const place of places.filter(p=>!specific.length||specific.includes(p.id))){
  }
  if(historicalStop){const site=model.bakedSites.circo;site.setPresentation?.({mode:'historical',selected:true,opening:0,hypotheses:false,roofOpen:false});write(root,'-historica');}
 }
+
+fs.writeFileSync(out+'/places.json',JSON.stringify(index));

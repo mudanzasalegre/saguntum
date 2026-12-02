@@ -4,6 +4,7 @@ import {registerFrame} from './territory-heritage-catalog.js';
 
 // Shared ensembles must be built together to retain the adjoining façades and views.
 export function phoneDetailPlaces(place){
+ if(place==='ayuntamiento'||place==='glorieta')return new Set(['glorieta','ayuntamiento']);
  if(place==='santa-maria'||place==='plaza-mayor')return new Set(['santa-maria','plaza-mayor']);
  if(place==='berenguer'||place==='diana')return new Set(['berenguer','diana']);
  if(place.startsWith('pantalan-'))return new Set(['pantalan-paseo','pantalan-maritimo']);

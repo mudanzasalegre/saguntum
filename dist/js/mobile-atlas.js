@@ -9,10 +9,6 @@ const regions={sagunto:'Sagunto',puerto:'Puerto de Sagunto',coast:'Costa',marjal
 function node(tag,text){const el=document.createElement(tag);if(text)el.textContent=text;return el;}
 function link(text,href){const el=node('a',text);el.href=href;return el;}
 function button(text,action){const el=node('button',text);el.type='button';el.onclick=action;return el;}
-function status(mode,place=null,stop=null,triangles=0){
- window.atlasStatus={ready:true,presentation:'atlas-movil',mode,selected:place,stop,places:33,
-  graphics:{backend:mode==='3d'?'Canvas 2D · proyección de malla':'Plano',triangleCount:triangles,profile:'móvil'}};
-}
 async function getJSON(url,signal){const r=await fetch(url,{signal});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
 export async function openMobileAtlas(){
 
@@ -26,11 +22,15 @@ export async function openMobileAtlas(){
  let places,visit=null,life=null,scene=null,model=null,pendingModel='',data=null;
  try{places=await getJSON(folders+'places.json');}
  catch{main.replaceChildren(title,node('p','No se pudo cargar el catálogo.'),button('Reintentar',()=>location.reload()));return;}
+ function status(mode,place=null,stop=null,triangles=0){
+  window.atlasStatus={ready:true,presentation:'atlas-movil',mode,selected:place,stop,places:places.length,
+   graphics:{backend:mode==='3d'?'Canvas 2D · proyección de malla':'Plano',triangleCount:triangles,profile:'móvil'}};
+ }
  function stopScene(){scene?.abort();model=null;pendingModel='';}
  const home=(region)=>{
   const list=places.filter(p=>!region||p.region===region);
   const heading=node('h1',regions[region]||'Sagunto y su puerto.');
-  const subtitle=node('p',region?'Lugares de este ámbito.':'33 lugares entre el casco histórico, el Puerto y la costa.');
+  const subtitle=node('p',region?'Lugares de este ámbito.':`${places.length} lugares entre el casco histórico, el Puerto y la costa.`);
   const nav=node('nav');nav.className='regions';nav.setAttribute('aria-label','Ámbitos del atlas');
   for(const [key,label] of [['atlas','Todo el territorio'],...Object.entries(regions)]){const a=link(label,'#'+key);if(key===(region||'atlas'))a.setAttribute('aria-current','page');nav.append(a);}
   const search=node('input');search.type='search';search.placeholder='Buscar un lugar';search.setAttribute('aria-label',search.placeholder);
@@ -80,8 +80,10 @@ export async function openMobileAtlas(){
  function updateStop(){
   if(!visit||!data)return;
   const p=visit,route=progressiveRoute(location.hash),s=data.stops.find(s=>s.id===route.stop);
-  const point=s?.coordinate?project(...s.coordinate):null;
-  const sheet = p.sheets?.[s?.id];
+  const view=p.sheetViews?.[s?.id],coordinate=view?.coordinate||s?.coordinate;
+  const point=coordinate?project(...coordinate):null;
+  const sheetId=p.sheetByStop?.[s?.id]||s?.id;
+  const sheet=p.sheets?.[sheetId];
   const anchor=project(...(sheet?.coordinate||p.coordinate)),radius=sheet?.radius||p.radius;
   const compactHash='#'+p.id+(s?'/'+s.id:'');
   const high=new URL(atlasLink(location.href,'auto',compactHash));high.searchParams.set('atlas3d','completo');
@@ -95,10 +97,11 @@ export async function openMobileAtlas(){
    if(s.modelNote)copy.append(node('p',s.modelNote));
   }
   const historical=p.id==='circo'&&(s?.recommendedMode==='historical'||s?.id==='circo-historica'||s?.mode==='historical');
-  const key=sheet?p.id+'-'+s.id:p.id+(historical?'-historica':'');
+  const key=sheet?p.id+'-'+sheetId:p.id+(historical?'-historica':'');
   const asset=folders+key+'.mesh',sheetPhoto=folders+(sheet?key:p.id)+'.webp';
+  photo.alt=sheet?.interior?'Planta interpretativa de '+sheet.label:'Ortofotografía de '+p.name;
   if(photo.getAttribute('src')!==sheetPhoto)photo.src=sheetPhoto;
-  notice.textContent=mapMode?'Ortofotografía actual · PNOA':historical?'Maqueta simplificada · reconstrucción histórica':'Maqueta simplificada · WASD para moverte · IJKL para mirar · U/O para inclinar · 0 para nivelar';
+  notice.textContent=mapMode?(sheet?.interior?'Planta interpretativa · '+sheet.label:'Ortofotografía actual · PNOA'):sheet?.interior?'Interior en corte · '+sheet.label:historical?'Maqueta simplificada · reconstrucción histórica':'Maqueta simplificada · WASD para moverte · IJKL para mirar · U/O para inclinar · 0 para nivelar';
   toggle.textContent=mapMode?'Ver la maqueta móvil':'Ver el plano';
   canvas.hidden=mapMode||!model;photo.hidden=!canvas.hidden;controls.hidden=canvas.hidden;
   pin.hidden=true;
@@ -106,10 +109,10 @@ export async function openMobileAtlas(){
    if(point&&radius){pin.style.left=(50+50*(point.x-anchor.x)/radius)+'%';pin.style.top=(50+50*(point.z-anchor.z)/radius)+'%';pin.hidden=false;}
    stopScene();status('2d',p.id,s?.id);return;
   }
-  if(pendingModel===key){model?.select(point,!!sheet);status(model?'3d':'cargando',p.id,s?.id,model?.triangles);return;}
+  if(pendingModel===key){model?.select(point,!!sheet,!!view?.detail);status(model?'3d':'cargando',p.id,s?.id,model?.triangles);return;}
   stopScene();pendingModel=key;scene=new AbortController();const {signal}=scene;
   canvas.hidden=true;photo.hidden=false;controls.hidden=true;status('cargando',p.id,s?.id);
-  import('./mobile-model.js').then(m=>m.drawMobileModel(canvas,photo,asset,anchor,signal,controls)).then(view=>{
+  import('./mobile-model.js').then(m=>m.drawMobileModel(canvas,photo,asset,anchor,signal,controls,sheet)).then(view=>{
    if(signal.aborted||!view)return;model=view;updateStop();
   }).catch(err=>{if(signal.aborted)return;noteAtlasFailure('maqueta móvil',err);mapMode=true;updateStop();notice.textContent='La maqueta no se ha podido abrir. Puedes seguir la visita en el plano.';});
  }

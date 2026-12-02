@@ -1,0 +1,113 @@
+{
+  "id": "ayuntamiento",
+  "region": "sagunto",
+  "number": 18,
+  "name": "Ayuntamiento de Sagunto",
+  "short": "Ayuntamiento",
+  "title": "Ayuntamiento de <em>Sagunto.</em>",
+  "era": "PALACIO MUNICIPAL · SIGLOS XVIII–XXI",
+  "description": "Recorre las dos fachadas del palacio municipal, la esquina de l’Autonomia y la Glorieta. Después entra en el zaguán y en el salón de plenos reformado en 2024.",
+  "coordinate": [
+    -0.278538,
+    39.68005
+  ],
+  "radius": 36,
+  "angle": [
+    36,
+    25,
+    40
+  ],
+  "category": "Arquitectura civil",
+  "facts": [
+    [
+      "9 paradas",
+      "Palacio y entorno"
+    ],
+    [
+      "133,10 m²",
+      "Salón de plenos"
+    ]
+  ],
+  "features": [
+    "Fachada y reloj",
+    "Zaguán y escalinata",
+    "Salón de plenos",
+    "Entorno de la Glorieta"
+  ],
+  "buildingIds": [
+    "cat-3559301YJ3935H_part1-0",
+    "cat-3559301YJ3935H_part2-0",
+    "cat-3559301YJ3935H_part3-0",
+    "cat-3559301YJ3935H_part4-0",
+    "cat-3559301YJ3935H_part5-0",
+    "cat-3559301YJ3935H_part6-0",
+    "cat-3559301YJ3935H_part7-0",
+    "cat-3559301YJ3935H_part8-0",
+    "cat-3559301YJ3935H_part9-0"
+  ],
+  "footprint": [
+    [
+      -0.2784997,
+      39.6798931
+    ],
+    [
+      -0.2783866,
+      39.6801348
+    ],
+    [
+      -0.2785812,
+      39.6801915
+    ],
+    [
+      -0.2786908,
+      39.6799426
+    ]
+  ],
+  "guide": "ayuntamiento-visit",
+  "scene": {
+    "module": "./ayuntamiento.js",
+    "factory": "createAyuntamiento",
+    "frame": "atlas"
+  },
+  "sources": [
+    {
+      "id": "plenos-feder",
+      "title": "Modernización del salón de sesiones",
+      "url": "https://aytosagunto.es/media/mq5fobqh/expresion_de_interes_salon_plenos_v2_13-5-22_-_sefycu_3328024.pdf#page=3",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Memoria FEDER 832405T, pp. 3–4: superficie y planta, intervenciones y estado anterior.",
+      "year": 2022,
+      "type": "documentación municipal"
+    },
+    {
+      "id": "plenos-fin",
+      "title": "Finalizan las obras del salón de plenos",
+      "url": "https://aytosagunto.es/es/actualidad/finalizan-las-obras-del-salon-de-plenos-del-ayuntamiento-de-sagunto/",
+      "author": "Ajuntament de Sagunt",
+      "locator": "14 de marzo. Fin de obra y seis fotografías del salón, aforo definitivo de 75.",
+      "year": 2024,
+      "type": "documentación municipal"
+    },
+    {
+      "id": "gasco",
+      "title": "Vicente Gascó y los dibujos de la Casa Consistorial",
+      "url": "https://riunet.upv.es/server/api/core/bitstreams/0d605d2b-d819-4cbd-a6ba-21ba81f15caf/content#page=31",
+      "author": "Universitat Politècnica de València",
+      "locator": "Páginas 31–32. Proyecto y alzado ejecutado."
+    },
+    {
+      "id": "chabret",
+      "title": "Estudio de la plaza del Cronista Chabret",
+      "url": "https://riunet.upv.es/handle/10251/62044",
+      "author": "Universitat Politècnica de València",
+      "locator": "Memoria, planos y fotografías del jardín y sus bordes urbanos."
+    },
+    {
+      "id": "foto-frente",
+      "title": "Fachada principal y esquina",
+      "url": "https://commons.wikimedia.org/wiki/File:Ajuntament_de_Sagunt,_Camp_de_Morverdre.JPG",
+      "author": "Joanbanjo · Wikimedia Commons",
+      "locator": "Fotografía, CC BY-SA 3.0."
+    }
+  ]
+}

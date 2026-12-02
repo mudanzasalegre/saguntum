@@ -255,6 +255,7 @@ export async function buildHeritageModel(id,{places,records,area,heightAt,projec
    return ring;
   }).filter(Boolean);
   const ids=(record.buildingIds||[]).map(normalizeBuildingId);
+  const decks=new Map();
   const model={group,claims:[{ids,rings}],relief:{cuts:[]},pavement:null,setDensity:landscapeDetail(group),
    setHistorical(on){site.setHistorical?.(on);},
    setVisitStop(place,stop,presentation={}){
@@ -262,9 +263,12 @@ export async function buildHeritageModel(id,{places,records,area,heightAt,projec
     const mode=presentation.mode||data?.mode||'current',section=!!(presentation.requiresSection||data?.requiresSection||mode==='cut');
     site.setHistorical?.(mode==='historical');
     site.setSection?.(section);site.selectFocus?.(stop||null);
+    const floor=data?.interiorView?(data.mobileInterior||data.id):'exterior';
+    if(!decks.has(floor))decks.set(floor,samplePublicDeck(group));
+    model.publicDeck=decks.get(floor);
     return stop?{place,stop,mode,section,interior:!!data?.interiorView}:null;
    },disposeVisit(){site.dispose?.();}};
-  model.publicDeck=samplePublicDeck(group);
+  model.publicDeck=samplePublicDeck(group);decks.set('exterior',model.publicDeck);
   const floorAt=(x,z)=>heightOnPavement(model.publicDeck,x,z)??heightAt(x,z);
   model.walkBarriers=bindVisit?await prepareWalkingBarriers(group,floorAt,needed):sampleHeritageBarriers(group,floorAt);
   if(!model.walkBarriers){model.disposeVisit();releaseModel(group);return null;}

@@ -1,5 +1,6 @@
 import {applyContextFinish} from './heritage-context-finish.js';
 import * as T from 'three';
+import {createAyuntamientoExterior} from './ayuntamiento-exterior.js';
 
 const sx=111320*Math.cos(39.679*Math.PI/180);
 const project=([lon,lat])=>[(lon+.278)*sx,(39.679-lat)*111320];
@@ -64,63 +65,6 @@ function wallTools(surface,face,ground){
   for(const sign of [-1,1])box(u+sign*w/2,y+.84,.05,.07,.02,depth,'#4c4a43','metal');
  }
  return {p,L,plate,box,sash,rail,surface};
-}
-
-function palace(w,isPrincipal){
- const {p,L,plate,box,sash,rail,surface}=w,body='#e5ddc9',stone='#c6bdab',wood='#564537';
- const count=L>23?5:3,bay=L/count;
- // Monolithic front and deep arched reveals meet on the same curve.
- const arch=(u,r,spring)=>{
-  const b=surface('stone'),c=new T.Color(body),edge=new T.Color(stone),dark=new T.Color('#493e31');
-  const q=(ang,rad,off)=>p(u+rad*Math.cos(ang),spring+rad*Math.sin(ang),off);
-  const x0=u-r,x1=u+r;
-  b.quad(p(x0,-.6,-.32),p(x1,-.6,-.32),p(x1,spring,-.32),p(x0,spring,-.32),dark);
-  for(let j=0;j<18;j++){
-   const a=j*Math.PI/18,d=(j+1)*Math.PI/18;
-   b.quad(q(a,r,.04),q(d,r,.04),p(u+r*Math.cos(d),6.35,.04),p(u+r*Math.cos(a),6.35,.04),c);
-   b.quad(q(a,r,.04),q(d,r,.04),q(d,r,-.32),q(a,r,-.32),edge);
-   b.triangle(p(u,spring,-.32),q(a,r,-.32),q(d,r,-.32),dark);
-   b.quad(q(a,r,.12),q(d,r,.12),q(d,r+.19,.12),q(a,r+.19,.12),edge);
-  }
-  for(const sign of [-1,1])box(u+sign*(r+.09),-.6,.18,spring+.62,-.33,.14,stone);
-  for(let k=-2;k<=2;k++)box(u+k*r*.32,.14,.055,spring+.55,-.31,-.25,wood,'metal');
-  box(u,1.9,r*2,.06,-.31,-.24,wood,'metal');
- };
- for(let i=0;i<count;i++){
-  const u=(i+.5)*bay,wide=isPrincipal,r=bay*.30;
-  if(wide){
-   for(const sign of [-1,1])box(u+sign*(bay/2+r)/2,-.6,bay/2-r+.012,6.95,-.7,.04,body);
-   arch(u,r,3.48);
-  }else{
-   plate(u,-.7,bay,7.1,.01,body);
-   sash(u,1.0,1.25,2.8,{pane:wood});sash(u,4.12,1.05,1.54,{pane:wood});
-  }
-  plate(u,6.30,bay,9.3,.035,body);
-  sash(u,6.94,1.67,3.24,{trim:stone,pane:wood});
-  box(u,10.32,2.15,.17,.08,.36,stone);
-  if(!wide||i===0||i===count-1)rail(u,6.92,1.93,.5);
-  const ne=isPrincipal?2:1;
-  for(let k=0;k<ne;k++)sash(u+(k-(ne-1)/2)*.96,12.6,.61,1.06,{trim:stone,pane:'#635347',sill:false});
-  if(i===0||i===count-1)for(let course=0;course<13;course++)box(i===0?.30:L-.30,course*1.1,.54,1.04,.03,.14,'#dbd3c0');
- }
- if(isPrincipal)rail(L/2,6.86,bay*2+2.42,.9);
- for(const [y,h,depth] of [[6.29,.27,.26],[11.0,.25,.22],[14.63,.34,.38],[15.07,.2,.47],[15.31,.45,.20]])box(L/2,y,L+.10,h,.02,depth,stone);
- for(let i=0;i<=count;i++){
-  const u=Math.min(L-.12,Math.max(.12,i*bay));box(u,15.72,.34,.45,0,.3,stone);box(u,16.17,.18,.36,.05,.23,stone);
- }
- if(isPrincipal){
-  const b=surface('stone'),cx=L/2,cy=15.55;
-  for(let i=0;i<28;i++){
-   const ring=(t,r,off)=>p(cx+r*Math.cos(t),cy+r*Math.sin(t),off);
-   const a=i*Math.PI/14,d=(i+1)*Math.PI/14;
-   b.triangle(p(cx,cy,.28),ring(a,1.32,.28),ring(d,1.32,.28),new T.Color(body));
-   b.triangle(p(cx,cy,.32),ring(a,.72,.32),ring(d,.72,.32),new T.Color('#eee8d8'));
-   b.quad(ring(a,.73,.35),ring(d,.73,.35),ring(d,.81,.35),ring(a,.81,.35),new T.Color('#746f62'));
-  }
-  for(let i=0;i<12;i++){const a=i*Math.PI/6;box(cx+.59*Math.sin(a),cy+.59*Math.cos(a)-.04,.045,.09,.33,.38,'#494a43');}
-  box(cx,cy,.045,.44,.35,.39,'#484840');box(cx+.12,cy,.26,.05,.35,.39,'#484840');
-  for(let k=0;k<3;k++){const u=cx+(k-1)*1.12;surface('metal').quad(p(u,8.31,.85),p(u+.53,7.65,1.2),p(u+.51,6.73,1.1),p(u,7.45,.84),new T.Color(['#ae4d35','#c9ae62','#af653d'][k]));}
- }
 }
 
 function streetFront(w,role,height,levels,seed,front){
@@ -209,7 +153,7 @@ function roofPhotography(photo){
  return t;
 }
 
-export function buildGlorietaBuildings(data,heightAt){
+export function buildGlorietaBuildings(data,heightAt,includeTownHall=true){
  const group=new T.Group();group.name='Glorieta · fachadas, manzanas y calles';
  const layers=new Map();
  function surface(role,kind){
@@ -234,20 +178,18 @@ export function buildGlorietaBuildings(data,heightAt){
    const [a,b,c]=tri.map(([x,z])=>[x,gy+h,z]);roof.triangle(a,c,b,roofColor);
   }
  }
- const palaceOutline=data.outlines.ayuntamiento;
- const palaceGround=median(palaceOutline.map(([x,z])=>heightAt(x,z)));
- const roof=surface('ayuntamiento','roof'),roofCenter=palaceOutline.reduce(([x,z],p)=>[x+p[0]/palaceOutline.length,z+p[1]/palaceOutline.length],[0,0]);
- for(let i=0;i<palaceOutline.length;i++){
-  const a=palaceOutline[i],b=palaceOutline[(i+1)%palaceOutline.length];
-  roof.triangle([a[0],palaceGround+15.51,a[1]],[roofCenter[0],palaceGround+17.08,roofCenter[1]],[b[0],palaceGround+15.51,b[1]],new T.Color('#b99877'));
+ if(includeTownHall){
+  const toWorld=(lon,lat)=>{const [x,z]=project([lon,lat]);return {x,z};};
+  const {group:palace}=createAyuntamientoExterior({project:toWorld,heightAt});
+  palace.name='Ayuntamiento · fachada de contexto';palace.userData.townHallContext=true;
+  group.add(palace);
  }
  for(const faces of Object.values(data.frontages)){
   for(const face of faces){
    const rec=register.get(face.part);if(!rec)continue;
    const {gy,h,role,levels,seed}=rec;
-   const ground=role==='ayuntamiento'?palaceGround:gy;
-   const w=wallTools(kind=>surface(role,kind),face,ground);
-   if(role==='ayuntamiento'){palace(w,face.n[0]>.7);continue;}
+   if(role==='ayuntamiento')continue;
+   const w=wallTools(kind=>surface(role,kind),face,gy);
    const east=role==='biblioteca'||role==='cazadores'||role==='bancaja';
    streetFront(w,role,h,levels,seed,east?face.n[0]>.65:face.n[0]<-.65);
   }

@@ -1,6 +1,7 @@
 // Check the shipping mobile Atlas in a fresh phone session without a 3D context.
 import assert from 'node:assert/strict';
 import {chromium,devices} from 'playwright';
+import {atlasPlaceIds} from '../../dist/js/atlas-order.js';
 const base=process.argv[2]||'http://127.0.0.1:8000/';
 const browser=await chromium.launch();
 try{
@@ -17,7 +18,7 @@ try{
  page.on('pageerror',err=>errors.push(err.message));page.on('request',r=>requests.push(new URL(r.url()).pathname));
  await page.goto(base+'?vista=ligera#atlas');
  await page.locator('[data-place]').first().waitFor();
- const ids=await page.locator('[data-place]').evaluateAll(nodes=>nodes.map(n=>n.dataset.place));assert.equal(ids.length,33);
+ const ids=await page.locator('[data-place]').evaluateAll(nodes=>nodes.map(n=>n.dataset.place));assert.deepEqual(ids,atlasPlaceIds);
  assert(!requests.some(path=>path.endsWith('.mesh')));
  let stops=0,maxTriangles=0;
  for(const id of ids){
@@ -28,14 +29,30 @@ try{
   stops+=await page.locator('#mobile-stops option').count()-1;
   await page.getByRole('link',{name:'‹ Todos los lugares'}).click();
  }
- assert.equal(stops,557);assert.equal(await page.evaluate(()=>window.gpuRequests),0);
+ const expectedStops=await page.evaluate(async()=>{
+  const places=await (await fetch('./assets/mobile/places.json')).json();
+  const guides=await Promise.all(places.map(async p=>(await fetch('./'+p.guide)).json()));
+  return guides.reduce((n,g)=>n+g.stops.length,0);
+ });
+ assert.equal(stops,expectedStops);assert.equal(await page.evaluate(()=>window.gpuRequests),0);
  assert(!requests.some(p=>p.includes('/vendor/three')||p.endsWith('/app.js')||p.endsWith('/territory.js')));
- await page.goto(base+'?vista=ligera#castle/almenara');
- await page.waitForFunction(()=>window.atlasStatus?.mode==='3d'&&window.atlasStatus.stop==='almenara');
+ await page.goto(base+'?vista=ligera#castle/puerta-almenara');
+ await page.waitForFunction(()=>window.atlasStatus?.mode==='3d'&&window.atlasStatus.stop==='puerta-almenara');
  const pixels=()=>page.locator('canvas').evaluate(c=>c.toDataURL());
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  const before=await pixels();await page.getByRole('button',{name:'Girar a la derecha'}).click();
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
- assert.notEqual(await pixels(),before);assert.deepEqual(errors,[]);
+ assert.notEqual(await pixels(),before);
+ const roomImages=[];
+ for(const [stop,room] of [['plenos','salon'],['presidencia','salon'],['zaguan','zaguan']]){
+  await page.evaluate(stop=>{location.hash='ayuntamiento/'+stop;},stop);
+  await page.waitForFunction(stop=>window.atlasStatus?.mode==='3d'&&window.atlasStatus.stop===stop,stop);
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  assert((await page.locator('.model-stage img').getAttribute('src')).endsWith('-'+room+'.webp'));
+  assert(await page.locator('.model-stage canvas').isVisible());
+  assert((await page.evaluate(()=>window.atlasStatus.graphics.triangleCount))<=4000);
+  roomImages.push(await pixels());
+ }
+ assert.equal(new Set(roomImages).size,roomImages.length);assert.deepEqual(errors,[]);
  console.log(JSON.stringify({places:ids.length,stops,maxTriangles,gpuRequests:0,errors,rotationChangesPixels:true}));
 }finally{await browser.close();}

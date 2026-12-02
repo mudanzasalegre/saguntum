@@ -4,7 +4,7 @@ import {buildGlorietaBuildings} from './glorieta-buildings.js';
 import {buildRomeu} from './glorieta-romeu.js';
 
 // The Atlas and the territorial registry both pass the native Atlas metre grid.
-export function createGlorieta({heightAt,project,layout,buildings,visitData,guide,visitOnly=false}){
+export function createGlorieta({heightAt,project,layout,buildings,visitData,guide,visitOnly=false,includeTownHall=true}){
  const group=new T.Group(),detail=new T.Group();group.name='Glorieta · plaza del Cronista Chabret';
  const centre=project(...layout.anchors.general),footprint=ring=>ring.map(ll=>project(...ll));
  const focuses={};
@@ -30,7 +30,7 @@ export function createGlorieta({heightAt,project,layout,buildings,visitData,guid
   square=createGlorietaSquare({layout,heightAt,project});
   const romeu=buildRomeu(),p=project(...layout.anchors.romeu);
   romeu.position.set(p.x,heightAt(p.x,p.z)+.14,p.z);romeu.name='Monumento a José Romeu · 1976';
-  const street=buildGlorietaBuildings(buildings,heightAt);
+  const street=buildGlorietaBuildings(buildings,heightAt,includeTownHall);
   street.traverse(o=>{if(o.userData.materialKind==='glass')windows.push(o.material);});
   for(let i=0;i<layout.lamps.length;i+=Math.ceil(layout.lamps.length/4)){
    const q=project(...layout.lamps[i]),lamp=new T.PointLight('#ffd9a8',0,20,2);
