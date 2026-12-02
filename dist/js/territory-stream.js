@@ -4,6 +4,7 @@ import {footprintGrid,indexBounds,nearCell,touchesFootprint} from './territory-c
 import {territoryBase} from './territory-ground.js';
 import {nearFacades} from './territory-facades.js';
 import {architecturalMaterial,skylineMaterial} from './territory-building-material.js';
+import {beginAerialLayers} from './territory-aerial-queue.js';
 import {selectSectors} from './territory-stream-policy.js';
 import {facadeChunks,planChunks,detailLimits,detailBytes} from './territory-local-detail.js';
 
@@ -71,7 +72,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
       sectors:far||id==='overview'?[...new Set(data.rows.map(r=>r.sector))]:null};
   }
   const overview=[];
-  const aerialStats={parts:0,chunks:0,packages:[],complete:false,fallback:false,failures:[]};
+  const aerialStats={parts:0,chunks:0,packages:[],complete:false,fallback:false,settled:false,failures:[]};
   const sectorGrid=new MetricGrid(500);
   for(const sector of world.sectors)indexBounds(sectorGrid,sector,sector.geometryBounds||sector.bounds);
   const stream=new SectorStream(world.sectors,async s=>{
@@ -193,39 +194,32 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
       console.warn('Detalle de fachadas',error);
     }).finally(()=>{busy=false;});
   }
-  async function aerial(name){
-    const chunks=await read('aerial-'+name,'aerial-buildings/'+name+'.bin');
-    for(const data of chunks){
-      const layer=mesh(data,'aerial-'+name);
-      mask(layer,true);overview.push(layer);
-      aerialStats.parts+=data.rows.length;
+  function publishAerial(name,chunks){
+    if(closed)return;
+    const staged=[];
+    try{
+      for(const data of chunks){
+        const layer=mesh(data,name==='overview'?name:'aerial-'+name,false);
+        staged.push(layer);mask(layer,true);
+      }
+    }catch(error){
+      for(const {mesh:m} of staged){group.remove(m);m.geometry.dispose();}
+      throw error;
     }
-    aerialStats.chunks+=chunks.length;aerialStats.packages.push(name);
+    for(const layer of staged){
+      layer.mesh.visible=true;overview.push(layer);aerialStats.parts+=layer.rows.length;
+    }
+    aerialStats.chunks+=staged.length;aerialStats.packages.push(name);
+    shadowRevision++;
   }
-  async function startAerial(){
-    if(typeof DecompressionStream!=='undefined'){
-      try{
-        await aerial('skyline');
-        // The first frame only waits for the compact city-wide skyline. Load the
-        // remaining town silhouettes between frames, before far facade detail.
-        void (async()=>{
-          for(const name of ['sagunto','puerto','municipio']){
-            await new Promise(resolve=>setTimeout(resolve,100));
-            try{await aerial(name);}catch(error){aerialStats.failures.push(name);console.warn('Silueta territorial',name,error);}
-          }
-          aerialStats.complete=aerialStats.failures.length===0;
-        })();
-        return;
-      }catch(error){console.warn('Silueta territorial',error);}
-    }
-    if(world.overview){
-      const legacy=mesh(await read('overview',world.overview),'overview');
-      overview.push(legacy);
-      aerialStats.parts=legacy.rows.length;aerialStats.chunks=1;aerialStats.fallback=true;
-      aerialStats.packages.push('overview');aerialStats.complete=true;
-    }
-  }
-  const ready=startAerial();
+  const ready=beginAerialLayers({
+    enabled:typeof DecompressionStream!=='undefined',
+    async load(name){publishAerial(name,await read('aerial-'+name,'aerial-buildings/'+name+'.bin'));},
+    legacy:world.overview?async()=>publishAerial('overview',[await read('overview',world.overview)]):null,
+    wait:ms=>new Promise(resolve=>setTimeout(resolve,ms)),
+    status:aerialStats,closed:()=>closed,
+    report:(name,error)=>console.warn('Silueta territorial',name,error)
+  }).then(()=>undefined);
   const facades=nearFacades(group);
   scene.add(group);
   return {group,stream,ready,night,get aerialStats(){return aerialStats;},get shadowRevision(){return shadowRevision;},get fabricStats(){return {buildings:detailIds.size,openings:[...active].reduce((n,k)=>n+(cache.get(k)?.openings||0),0),loading:busy||!!incoming,stagedBytes:incoming?.bytes||0,chunks:active.size,cached:cache.size,bytes:cacheBytes,byteLimit,peakBytes,hits,builds,evictions,refused};},changed(){maskStamp++;shadowRevision++;},

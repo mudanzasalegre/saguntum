@@ -22,33 +22,42 @@ function canvas(size){
   if(typeof OffscreenCanvas!=='undefined')return new OffscreenCanvas(size,size);
   const c=document.createElement('canvas');c.width=c.height=size;return c;
 }
-async function scanCells(){
-  if(!scans)scans=(async()=>{
-    const [surface,relief]=await Promise.all([loadBitmap('surfaces'),loadBitmap('microrelief')]);
+function scanLayer(name,convert){
+  return (async()=>{
+    const image=await loadBitmap(name);
     try{
       const size=256,c=canvas(size),ctx=c.getContext('2d',{willReadFrequently:true});
-      const crop=(image,cell)=>{
-        if(image.width/4!==image.height/2)throw Error('Invalid architecture scan grid');
-        const n=image.width/4,g=Math.round(n*4/512);
-        ctx.clearRect(0,0,size,size);
-        ctx.drawImage(image,(cell%4)*n+g,(1-Math.floor(cell/4))*n+g,n-2*g,n-2*g,0,0,size,size);
-        return ctx.getImageData(0,0,size,size).data;
-      };
+      if(!ctx||image.width/4!==image.height/2)throw Error('Invalid architecture scan grid');
+      const n=image.width/4,g=Math.round(n*4/512);
       return Object.fromEntries(Object.entries(FAMILIES).map(([role,record])=>{
-        const src=crop(surface,record.cell),nr=crop(relief,record.cell);
-        const color=new Uint8Array(src.length),normal=new Uint8Array(src.length),rough=new Uint8Array(src.length);
-        for(let i=0;i<src.length;i+=4){
-          // Keep the vertex-colour tint; a standard map cannot encode gain >1.
-          for(let k=0;k<3;k++)color[i+k]=Math.round(255*srgb(clamp(1+(clamp(linear(src[i+k]/255)*2.32,.25,1.95)-1)*record.weight,.25,1)));
-          color[i+3]=255;
-          let x=nr[i]/127.5-1,y=nr[i+1]/127.5-1,l=Math.max(1,Math.hypot(x,y));x/=l;y/=l;
-          normal.set([Math.round((x*.5+.5)*255),Math.round((y*.5+.5)*255),Math.round((Math.sqrt(Math.max(0,1-x*x-y*y))*.5+.5)*255),255],i);
-          const r=Math.round((.88*.26+nr[i+2]/255*.74)*255);rough.set([r,r,r,255],i);
-        }
-        return [role,{size,color,relief:normal,rough}];
+        ctx.clearRect(0,0,size,size);
+        ctx.drawImage(image,(record.cell%4)*n+g,(1-Math.floor(record.cell/4))*n+g,n-2*g,n-2*g,0,0,size,size);
+        return [role,convert(ctx.getImageData(0,0,size,size).data,record)];
       }));
-    }finally{surface.close();relief.close();}
-  })().catch(error=>{console.warn('Contexto arquitectónico: se conserva el acabado local',error);return null;});
+    }finally{image.close();}
+  })().catch(error=>{console.warn('Contexto arquitectónico · '+name+' · se conserva el acabado local',error);return null;});
+}
+function scanCells(){
+  if(!scans)scans=[
+    scanLayer('surfaces',(src,record)=>{
+      const color=new Uint8Array(src.length);
+      for(let i=0;i<src.length;i+=4){
+        // Keep authored vertex-colour tint. A standard map cannot encode gain >1.
+        for(let k=0;k<3;k++)color[i+k]=Math.round(255*srgb(clamp(1+(clamp(linear(src[i+k]/255)*2.32,.25,1.95)-1)*record.weight,.25,1)));
+        color[i+3]=255;
+      }
+      return {map:color};
+    }),
+    scanLayer('microrelief',src=>{
+      const normal=new Uint8Array(src.length),rough=new Uint8Array(src.length);
+      for(let i=0;i<src.length;i+=4){
+        let x=src[i]/127.5-1,y=src[i+1]/127.5-1,l=Math.max(1,Math.hypot(x,y));x/=l;y/=l;
+        normal.set([Math.round((x*.5+.5)*255),Math.round((y*.5+.5)*255),Math.round((Math.sqrt(Math.max(0,1-x*x-y*y))*.5+.5)*255),255],i);
+        const r=Math.round((.88*.26+src[i+2]/255*.74)*255);rough.set([r,r,r,255],i);
+      }
+      return {normalMap:normal,roughnessMap:rough};
+    })
+  ];
   return scans;
 }
 function texture(data,size,srgb,name){
@@ -61,10 +70,9 @@ function getPack(cache,role,owned){
   const size=256,p=fallbackPixels(size),pack={map:texture(p.color,size,true,role+'-color'),normalMap:texture(p.relief,size,false,role+'-normal'),roughnessMap:texture(p.rough,size,false,role+'-rough')};
   cache.set(role,pack);owned?.push(...Object.values(pack));
   let disposed=false;for(const t of Object.values(pack))t.addEventListener('dispose',()=>{disposed=true;});
-  scanCells().then(cells=>{
+  for(const layer of scanCells())layer.then(cells=>{
     if(disposed||!cells?.[role])return;
-    const p=cells[role];
-    for(const [key,data] of [['map',p.color],['normalMap',p.relief],['roughnessMap',p.rough]]){
+    for(const [key,data] of Object.entries(cells[role])){
       const t=pack[key];t.image.data.set(data);t.needsUpdate=true;
     }
   });

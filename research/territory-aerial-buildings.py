@@ -13,8 +13,10 @@ from shapely import get_parts, set_precision
 root=Path(__file__).resolve().parents[1]/'dist/assets/territory'
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--sector',action='append',help='Rebuild this normalized 500 m sector. Include adjoining sectors when a shared property changes.')
+parser.add_argument('--only-package',choices=('sagunto',),help='Rebuild only the enhanced Sagunto package. Leave skyline and other regions intact.')
 parser.add_argument('--out',type=Path,default=root/'aerial-buildings')
 args=parser.parse_args()
+if args.sector and args.only_package: parser.error('Choose an incremental sector update or a complete package.')
 out=args.out
 out.mkdir(parents=True,exist_ok=True)
 sectors=set(args.sector or [])
@@ -43,10 +45,18 @@ for members in groups.values():
     for area,b,geom,sector in members:
         if sectors and sector not in sectors:
             continue
-        if b['id'] not in previous and (area<14 or area<75 and b['id']!=largest):
-            continue
-        simple=geom.simplify(.65,preserve_topology=True)
         sx,sz=[int(v)*500 for v in sector.split('_')]
+        is_sagunto=1800<sx<5600 and -2500<sz<1000
+        if b['id'] in previous: package='skyline'
+        elif is_sagunto: package='sagunto'
+        elif 6200<sx<11100 and -800<sz<4200: package='puerto'
+        else: package='municipio'
+        if args.only_package and package!=args.only_package:
+            continue
+        min_area,secondary_area=(8,35) if package=='sagunto' else (14,75)
+        if b['id'] not in previous and (area<min_area or area<secondary_area and b['id']!=largest):
+            continue
+        simple=geom.simplify(.45 if package=='sagunto' else .65,preserve_topology=True)
         loops=[]
         for i,loop in enumerate([simple.exterior,*simple.interiors]):
             xy=[(round((x-sx)*2),round((z-sz)*2)) for x,z in list(loop.coords)[:-1]]
@@ -68,10 +78,6 @@ for members in groups.values():
             loops=[[int(v) for xy in list(r.coords)[:-1] for v in xy]
                    for r in [largest_polygon.exterior,*largest_polygon.interiors]]
             repairs+=1
-        if b['id'] in previous: package='skyline'
-        elif 1800<sx<5600 and -2500<sz<1000: package='sagunto'
-        elif 6200<sx<11100 and -800<sz<4200: package='puerto'
-        else: package='municipio'
         color=b.get('roofColor')
         photographed+=bool(color)
         use=b.get('usage','residential')

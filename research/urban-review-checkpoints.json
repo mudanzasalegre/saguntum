@@ -1,0 +1,109 @@
+{
+  "schema": "saguntum-urban-checkpoints/1",
+  "crs": "EPSG:25830",
+  "atlas_origin_utm": [
+    730000,
+    4395000
+  ],
+  "note": "X east, Z south, metres relative to Atlas origin. Geographic review anchors, not certified walking paths.",
+  "points": [
+    {
+      "id": "plaza-mayor",
+      "label": "Plaça Major",
+      "atlas_reference": "landmarks#plaza-mayor",
+      "lon_lat": [
+        -0.27863,
+        39.67943
+      ],
+      "source_xz_m": [
+        3394.33,
+        -718.535
+      ],
+      "review_radius_m": 65
+    },
+    {
+      "id": "palacio-municipal",
+      "label": "Palacio Municipal / Autonomía",
+      "atlas_reference": "glorieta-buildings#focusCoordinates.ayuntamiento",
+      "lon_lat": [
+        -0.27848555,
+        39.68016421
+      ],
+      "source_xz_m": [
+        3404.247,
+        -800.414
+      ],
+      "review_radius_m": 65
+    },
+    {
+      "id": "glorieta",
+      "label": "Glorieta / Cronista Chabret",
+      "atlas_reference": "glorieta-buildings#coordinate",
+      "lon_lat": [
+        -0.27833571,
+        39.6809329
+      ],
+      "source_xz_m": [
+        3414.509,
+        -886.134
+      ],
+      "review_radius_m": 95
+    },
+    {
+      "id": "santa-maria",
+      "label": "Santa María / Cavallers",
+      "atlas_reference": "landmarks#santa-maria",
+      "lon_lat": [
+        -0.27910948,
+        39.67903398
+      ],
+      "source_xz_m": [
+        3354.536,
+        -673.325
+      ],
+      "review_radius_m": 75
+    },
+    {
+      "id": "calvario",
+      "label": "Calvario",
+      "atlas_reference": "landmarks#calvario",
+      "lon_lat": [
+        -0.28056366,
+        39.67796337
+      ],
+      "source_xz_m": [
+        3233.407,
+        -550.696
+      ],
+      "review_radius_m": 75
+    },
+    {
+      "id": "juderia",
+      "label": "Judería",
+      "atlas_reference": "landmarks#juderia",
+      "lon_lat": [
+        -0.2780013,
+        39.67818318
+      ],
+      "source_xz_m": [
+        3452.459,
+        -581.765
+      ],
+      "review_radius_m": 75
+    },
+    {
+      "id": "salvador",
+      "label": "Salvador / borde oriental del casco",
+      "atlas_reference": "landmarks#salvador",
+      "lon_lat": [
+        -0.27255741,
+        39.67679895
+      ],
+      "source_xz_m": [
+        3924.094,
+        -442.294
+      ],
+      "review_radius_m": 75
+    }
+  ]
+}
