@@ -1,0 +1,22 @@
+{
+  "schema": "saguntum-core-audit-plan/1",
+  "crs": "EPSG:25830",
+  "origin": [730000, 4395000],
+  "sector_size_m": 500,
+  "bounds_xz": [2000, -2500, 5000, 500],
+  "scope": "Cuadrícula de trabajo del núcleo de Sagunto y sus dos riberas, no límites oficiales de barrios. Sin el Puerto ni el litoral. Los bordes se revisarán contra el tejido continuo.",
+  "zones": [
+    {"id":"ladera-oeste","label":"Ladera oeste y Sant Cristòfol","sector_columns":[4,5],"sector_rows":[-5,-4,-3],"anchor":"Ermita, senderos de subida, roca, pinar, borde urbano"},
+    {"id":"palancia-norte","label":"Palancia norte, Trinquet y Aigua Fresca","sector_columns":[6,7,8,9],"sector_rows":[-5,-4,-3],"anchor":"Ribera, puentes y pasarelas, frente norte, Trinquet y Montanyeta"},
+    {"id":"casco-ladera","label":"Calvari, ladera del Castell y borde oeste del casco","sector_columns":[4,5],"sector_rows":[-2,-1,0],"anchor":"Pendientes, escaleras, tapias, patios y encuentros con la ladera"},
+    {"id":"centro-civico","label":"Plaça Major, casco central y Glorieta","sector_columns":[6],"sector_rows":[-2],"anchor":"Cavallers, Plaza Mayor–Autonomía–Glorieta, mercado y edificios corrientes"},
+    {"id":"ensanche-este","label":"Ensanche, Circo, Pòrtic y ribera sur oriental","sector_columns":[7,8,9],"sector_rows":[-2],"anchor":"Manzanas residenciales, equipamientos y viales de acceso al río"},
+    {"id":"estacion-sur","label":"Salvador, estación y accesos sur y este","sector_columns":[6,7,8,9],"sector_rows":[-1,0],"anchor":"Domus, Salvador, colegios y conventos a inventariar, estación y paso ferroviario"}
+  ],
+  "visit_candidates": [
+    {"id":"trinquet-municipal","status":"documented_not_modelled","source":"https://aytosagunto.es/media/yovjnllo/cat%C3%A1logo-de-instalaciones-deoprtivas.pdf#page=11","next":"Cruzar plano y exteriores con catastro; solicitar o localizar evidencia reutilizable para la cancha antes de prometer interior."},
+    {"id":"alqueria-aigua-fresca","status":"documented_not_modelled","source":"https://www.sagunto.es/media/dbhfzjgf/resolucion_n_10215_de_10112025_2258025x_tramite_de_consultas_-_segra_1076863.pdf#page=98","anchor_utm":[734371.963,4396652.456],"next":"Comprobar el CRS de las cotas en el expediente antes de importar; separar estado actual y propuesta. Torre, masía, aljibe, muralla y espacio intramuros."},
+    {"id":"ermita-sant-cristofol","status":"documented_not_modelled","source":"https://aytosagunto.es/media/zjjjupjm/eiao_firmado.pdf#page=61","image_catalog":"https://commons.wikimedia.org/wiki/Category:Ermita_de_Sant_Crist%C3%B2fol_de_Sagunt","next":"Registrar huella contra ortofoto y documentar fachadas visibles, cubierta, accesos y relación con la ladera. Verificar licencia por foto."},
+    {"id":"estacio-sagunt","status":"documented_not_modelled","source":"https://www.adif.es/w/65200-sagunt","image_catalog":"https://commons.wikimedia.org/wiki/Category:Sagunt_train_station","next":"Modelar el exterior con vestíbulo sólo si está documentado; comprobar andenes, accesos y separación de zonas ferroviarias no transitables."}
+  ]
+}

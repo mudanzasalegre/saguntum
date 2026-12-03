@@ -1,0 +1,178 @@
+{
+  "name": "Alquería fortificada del Agua Fresca",
+  "introduction": "En la montanyeta de l’Aigua Fresca, al norte del Palancia, el recinto reúne torre, masía, aljibe, muralla y espacio intramuros. Se distingue lo conservado de las actuaciones propuestas en el plan especial.",
+  "mapButtonLabel": "Plano de la visita",
+  "overviewButtonLabel": "Paradas",
+  "regions": [
+    {
+      "id": "exterior",
+      "name": "Edificio y entorno",
+      "summary": "Lectura exterior y relación con el paisaje."
+    }
+  ],
+  "sources": [
+    {
+      "id": "aigua-torre",
+      "title": "Plan especial, ficha de la torre",
+      "url": "https://www.sagunto.es/media/dbhfzjgf/resolucion_n_10215_de_10112025_2258025x_tramite_de_consultas_-_segra_1076863.pdf#page=98",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Páginas 98–104: coordenadas, alzados, fábrica y pretil."
+    },
+    {
+      "id": "aigua-masia",
+      "title": "Ficha de la masía-posada",
+      "url": "https://www.sagunto.es/media/dbhfzjgf/resolucion_n_10215_de_10112025_2258025x_tramite_de_consultas_-_segra_1076863.pdf#page=118",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Páginas 118–122: huella de referencia y cubierta inclinada a un agua."
+    },
+    {
+      "id": "aigua-aljibe",
+      "title": "Ficha del aljibe",
+      "url": "https://www.sagunto.es/media/dbhfzjgf/resolucion_n_10215_de_10112025_2258025x_tramite_de_consultas_-_segra_1076863.pdf#page=123",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Páginas 123–126: punto de acceso y dos naves subterráneas."
+    },
+    {
+      "id": "aigua-muralla",
+      "title": "Muralla y espacio intramuros",
+      "url": "https://www.sagunto.es/media/dbhfzjgf/resolucion_n_10215_de_10112025_2258025x_tramite_de_consultas_-_segra_1076863.pdf#page=127",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Páginas 127–135: sucesión de vértices UTM y ámbito de protección."
+    },
+    {
+      "id": "aigua-osm",
+      "title": "Huella de la torre",
+      "url": "https://www.openstreetmap.org/way/733424509",
+      "author": "OpenStreetMap y colaboradores",
+      "locator": "Recogida en el inventario Atlas. Se usa sólo la huella, no la altura genérica de 3,6 m."
+    }
+  ],
+  "stops": [
+    {
+      "id": "conjunto",
+      "title": "Montanyeta y recinto",
+      "regionId": "exterior",
+      "coordinate": [
+        -0.26697471,
+        39.68742998
+      ],
+      "intro": "Al llegar virtualmente desde el entorno norte se distinguen la torre, el volumen anexo y el recinto de la alquería. El plano municipal separa cinco elementos de interés.",
+      "period": "contemporary",
+      "lookFor": "Localiza la torre respecto al espacio abierto.",
+      "modelNote": "El trazado sigue la ficha UTM. La sección de los muros y algunos alzados se simplifican.",
+      "sourceIds": [
+        "aigua-torre",
+        "aigua-muralla",
+        "aigua-osm"
+      ],
+      "targetHeight": 4,
+      "eye": [
+        75,
+        54,
+        67
+      ],
+      "fov": 50
+    },
+    {
+      "id": "torre",
+      "title": "Torre y pretil",
+      "regionId": "exterior",
+      "coordinate": [
+        -0.26691114,
+        39.6875636
+      ],
+      "intro": "El expediente muestra la torre de fábrica de piedra y el pretil con restos de almenas. Las campañas de consolidación y los huecos antiguos se distinguen en los alzados.",
+      "period": "contemporary",
+      "lookFor": "Compara la vertical de la torre con la masía más baja.",
+      "modelNote": "Altura aproximada por proporción del alzado con la planta; el perfil de remate no reproduce piedra a piedra.",
+      "sourceIds": [
+        "aigua-torre",
+        "aigua-osm"
+      ],
+      "targetHeight": 5.5,
+      "eye": [
+        21,
+        13,
+        28
+      ],
+      "fov": 50
+    },
+    {
+      "id": "masia",
+      "title": "La masía adosada",
+      "regionId": "exterior",
+      "coordinate": [
+        -0.26711134,
+        39.6876094
+      ],
+      "intro": "La ficha distingue cinco cuerpos y una cubierta a un agua. La silueta describe el volumen anexo, sin reproducir sus salas.",
+      "period": "contemporary",
+      "lookFor": "Observa la diferencia entre las cubiertas de torre y vivienda.",
+      "modelNote": "Volumen esquemático centrado en el punto UTM del expediente, sin despiece interior.",
+      "sourceIds": [
+        "aigua-masia"
+      ],
+      "targetHeight": 2.8,
+      "eye": [
+        -29,
+        15,
+        34
+      ],
+      "fov": 50
+    },
+    {
+      "id": "aljibe",
+      "title": "El extremo del aljibe",
+      "regionId": "exterior",
+      "coordinate": [
+        -0.26747377,
+        39.68690126
+      ],
+      "intro": "La ficha sitúa el aljibe en un extremo del recinto. Su portada conduce a dos naves abovedadas que no se ven en esta maqueta.",
+      "period": "contemporary",
+      "lookFor": "Sitúa el aljibe respecto a la torre y los muros del recinto.",
+      "modelNote": "Parada documental. No se dibuja un interior ni se afirma acceso público.",
+      "sourceIds": [
+        "aigua-aljibe",
+        "aigua-muralla"
+      ],
+      "targetHeight": 1.2,
+      "eye": [
+        27,
+        16,
+        24
+      ],
+      "fov": 50
+    }
+  ],
+  "timelineIntroduction": "Lo que consta en las fuentes de la visita.",
+  "timeline": [
+    {
+      "date": "2002",
+      "title": "Declaración como Bien de Interés Cultural",
+      "text": "La ficha municipal recoge la declaración como monumento.",
+      "stopId": "torre",
+      "sourceIds": [
+        "aigua-torre"
+      ]
+    },
+    {
+      "date": "2019",
+      "title": "Consolidación de torre y vivienda",
+      "text": "El expediente describe reparaciones de forjados y cubierta.",
+      "stopId": "masia",
+      "sourceIds": [
+        "aigua-masia"
+      ]
+    },
+    {
+      "date": "2025",
+      "title": "Plan especial de protección",
+      "text": "El expediente separa los cinco elementos protegidos y distingue el estado existente de los usos propuestos.",
+      "stopId": "conjunto",
+      "sourceIds": [
+        "aigua-muralla"
+      ]
+    }
+  ]
+}

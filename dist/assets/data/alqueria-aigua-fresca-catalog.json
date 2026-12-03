@@ -1,0 +1,260 @@
+{
+  "id": "alqueria-aigua-fresca",
+  "name": "Alquería fortificada del Agua Fresca",
+  "short": "Alquería del Agua Fresca",
+  "category": "Patrimonio rural",
+  "era": "TORRE, MASÍA Y RECINTO FORTIFICADO",
+  "title": "Alquería del Agua Fresca.",
+  "region": "sagunto",
+  "description": "En la montanyeta de l’Aigua Fresca, al norte del Palancia, el recinto reúne torre, masía, aljibe, muralla y espacio intramuros. Se distingue lo conservado de las actuaciones propuestas en el plan especial.",
+  "coordinate": [
+    -0.26697471,
+    39.68742998
+  ],
+  "radius": 110,
+  "angle": [
+    79.2,
+    52.8,
+    81.4
+  ],
+  "facts": [
+    [
+      "4 paradas",
+      "Recorrido exterior"
+    ]
+  ],
+  "features": [
+    "Torre fortificada",
+    "Masía-posada",
+    "Muralla y aljibe documentados"
+  ],
+  "buildingIds": [
+    "osm-733424509"
+  ],
+  "footprints": [
+    [
+      [
+        -0.26695421,
+        39.68756552
+      ],
+      [
+        -0.26697405,
+        39.68753536
+      ],
+      [
+        -0.26690628,
+        39.68750944
+      ],
+      [
+        -0.266859,
+        39.6875849
+      ],
+      [
+        -0.2669268,
+        39.68760992
+      ]
+    ]
+  ],
+  "guide": "alqueria-aigua-fresca-visit",
+  "scene": {
+    "module": "./sagunto-north-visits.js",
+    "factory": "createNorthVisit",
+    "frame": "atlas"
+  },
+  "sources": [
+    {
+      "id": "aigua-torre",
+      "title": "Plan especial, ficha de la torre",
+      "url": "https://www.sagunto.es/media/dbhfzjgf/resolucion_n_10215_de_10112025_2258025x_tramite_de_consultas_-_segra_1076863.pdf#page=98",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Páginas 98–104: coordenadas, alzados, fábrica y pretil."
+    },
+    {
+      "id": "aigua-masia",
+      "title": "Ficha de la masía-posada",
+      "url": "https://www.sagunto.es/media/dbhfzjgf/resolucion_n_10215_de_10112025_2258025x_tramite_de_consultas_-_segra_1076863.pdf#page=118",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Páginas 118–122: huella de referencia y cubierta inclinada a un agua."
+    },
+    {
+      "id": "aigua-aljibe",
+      "title": "Ficha del aljibe",
+      "url": "https://www.sagunto.es/media/dbhfzjgf/resolucion_n_10215_de_10112025_2258025x_tramite_de_consultas_-_segra_1076863.pdf#page=123",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Páginas 123–126: punto de acceso y dos naves subterráneas."
+    },
+    {
+      "id": "aigua-muralla",
+      "title": "Muralla y espacio intramuros",
+      "url": "https://www.sagunto.es/media/dbhfzjgf/resolucion_n_10215_de_10112025_2258025x_tramite_de_consultas_-_segra_1076863.pdf#page=127",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Páginas 127–135: sucesión de vértices UTM y ámbito de protección."
+    },
+    {
+      "id": "aigua-osm",
+      "title": "Huella de la torre",
+      "url": "https://www.openstreetmap.org/way/733424509",
+      "author": "OpenStreetMap y colaboradores",
+      "locator": "Recogida en el inventario Atlas. Se usa sólo la huella, no la altura genérica de 3,6 m."
+    }
+  ],
+  "model": {
+    "parts": [
+      {
+        "label": "Torre fortificada",
+        "ring": [
+          [
+            -0.26695421,
+            39.68756552
+          ],
+          [
+            -0.26697405,
+            39.68753536
+          ],
+          [
+            -0.26690628,
+            39.68750944
+          ],
+          [
+            -0.266859,
+            39.6875849
+          ],
+          [
+            -0.2669268,
+            39.68760992
+          ]
+        ],
+        "coordinate": [
+          -0.26691114,
+          39.6875636
+        ],
+        "height": 11.1,
+        "wall": "#af987b",
+        "cover": "#958b7b",
+        "roof": "flat",
+        "rise": 0,
+        "parapet": [
+          0.46,
+          0.86
+        ]
+      },
+      {
+        "label": "Masía-posada · volumen orientativo",
+        "ring": [
+          [
+            -0.26725237,
+            39.6876329
+          ],
+          [
+            -0.26696913,
+            39.687601
+          ],
+          [
+            -0.26699579,
+            39.68754578
+          ],
+          [
+            -0.26727554,
+            39.68757759
+          ]
+        ],
+        "coordinate": [
+          -0.26711134,
+          39.6876094
+        ],
+        "height": 3.7,
+        "wall": "#ad987e",
+        "cover": "#94705c",
+        "roof": "shed",
+        "rise": 1.45
+      }
+    ],
+    "enclosure": {
+      "ring": [
+        [
+          -0.26724097,
+          39.68762943
+        ],
+        [
+          -0.26754142,
+          39.68771603
+        ],
+        [
+          -0.26800977,
+          39.68706285
+        ],
+        [
+          -0.26755101,
+          39.68689266
+        ],
+        [
+          -0.26743437,
+          39.6868496
+        ],
+        [
+          -0.2673876,
+          39.68690658
+        ],
+        [
+          -0.26696536,
+          39.68741764
+        ],
+        [
+          -0.26670879,
+          39.6873144
+        ],
+        [
+          -0.26657028,
+          39.68748987
+        ],
+        [
+          -0.26685007,
+          39.68758976
+        ],
+        [
+          -0.26692799,
+          39.68761859
+        ],
+        [
+          -0.26694754,
+          39.68758676
+        ],
+        [
+          -0.26697907,
+          39.68759611
+        ],
+        [
+          -0.26712705,
+          39.68764004
+        ],
+        [
+          -0.26714142,
+          39.68763948
+        ],
+        [
+          -0.26721758,
+          39.68766209
+        ]
+      ],
+      "color": "#ad987f",
+      "heights": [
+        1.55,
+        1.3,
+        1.6,
+        1.25,
+        1.15,
+        1.45,
+        1.3,
+        1.38,
+        1.6,
+        1.4,
+        1.18,
+        1.25,
+        1.2,
+        1.1,
+        1.3,
+        1.35
+      ]
+    }
+  }
+}

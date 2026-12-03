@@ -44,11 +44,13 @@ const castleSheets={
  ciudadela:{coordinate:guides.castle.stops.find(s=>s.id==='ciudadela').coordinate,radius:66}
 };
 function visitRadius(p){
- return Math.ceil(Math.max(35,...guides[p.id].stops.map(s=>{
+ const modelRadius=p.scene?.factory==='createNorthVisit'?inventory.records[p.id].radius:35;
+ return Math.ceil(Math.max(35,modelRadius,...guides[p.id].stops.map(s=>{
   const pos=project(...s.coordinate);return Math.hypot(pos.x-p.x,pos.z-p.z)*1.1;
  })));
 }
 const index=places.map(p=>{
+ if(specific.length&&!specific.includes(p.id)&&previous.has(p.id))return previous.get(p.id);
  const file=({'barrio-obrero':'barrio','grau-vell':'grau'})[p.id]||p.id;
  const guide='assets/data/'+file+'-visit.json';
  const hasGuide=fs.existsSync('dist/'+guide);

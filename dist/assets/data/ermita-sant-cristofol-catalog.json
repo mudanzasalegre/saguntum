@@ -1,0 +1,157 @@
+{
+  "id": "ermita-sant-cristofol",
+  "name": "Ermita de Sant Cristòfol",
+  "short": "Sant Cristòfol",
+  "category": "Templos",
+  "era": "UNA ERMITA EN LA LADERA",
+  "title": "Sant Cristòfol.",
+  "region": "sagunto",
+  "description": "La ermita está en el monte de Sant Cristòfol, al noroeste del núcleo. El recorrido distingue el volumen blanco, su emplazamiento elevado y las vistas sobre Sagunto.",
+  "coordinate": [
+    -0.2861969,
+    39.68754781
+  ],
+  "radius": 86,
+  "angle": [
+    61.919999999999995,
+    41.28,
+    63.64
+  ],
+  "facts": [
+    [
+      "3 paradas",
+      "Recorrido exterior"
+    ]
+  ],
+  "features": [
+    "Ermita",
+    "Ladera y vegetación",
+    "Relación con el núcleo"
+  ],
+  "buildingIds": [
+    "cat-46222A04900125_part1-0"
+  ],
+  "footprints": [
+    [
+      [
+        -0.2863063,
+        39.68755307
+      ],
+      [
+        -0.28620544,
+        39.68750837
+      ],
+      [
+        -0.2860725,
+        39.68744941
+      ],
+      [
+        -0.28604539,
+        39.68748661
+      ],
+      [
+        -0.28617834,
+        39.68754557
+      ],
+      [
+        -0.28615003,
+        39.68758364
+      ],
+      [
+        -0.28623023,
+        39.68761975
+      ],
+      [
+        -0.28624972,
+        39.68762832
+      ],
+      [
+        -0.2862608,
+        39.68761326
+      ]
+    ]
+  ],
+  "guide": "ermita-sant-cristofol-visit",
+  "scene": {
+    "module": "./sagunto-north-visits.js",
+    "factory": "createNorthVisit",
+    "frame": "atlas"
+  },
+  "sources": [
+    {
+      "id": "ermita-osm",
+      "title": "Huella nominal de la ermita",
+      "url": "https://www.openstreetmap.org/way/733358390",
+      "author": "OpenStreetMap y colaboradores",
+      "locator": "La huella coincide con la parte catastral de la ladera. No se usan coordenadas del índice fotográfico."
+    },
+    {
+      "id": "ermita-catalogo",
+      "title": "Plano municipal, entorno de Sant Cristòfol",
+      "url": "https://aytosagunto.es/media/zjjjupjm/eiao_firmado.pdf#page=61",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Localización en el monte y relación con el núcleo urbano."
+    },
+    {
+      "id": "ermita-foto",
+      "title": "Exterior de la Ermita de San Cristóbal",
+      "url": "https://commons.wikimedia.org/wiki/File:Ermita_de_San_Crist%C3%B3bal_de_Sagunto_01.jpg",
+      "author": "Wikimedia Commons",
+      "locator": "Referencia visual; la fotografía no está incorporada como textura."
+    }
+  ],
+  "model": {
+    "parts": [
+      {
+        "label": "Ermita",
+        "ring": [
+          [
+            -0.2863063,
+            39.68755307
+          ],
+          [
+            -0.28620544,
+            39.68750837
+          ],
+          [
+            -0.2860725,
+            39.68744941
+          ],
+          [
+            -0.28604539,
+            39.68748661
+          ],
+          [
+            -0.28617834,
+            39.68754557
+          ],
+          [
+            -0.28615003,
+            39.68758364
+          ],
+          [
+            -0.28623023,
+            39.68761975
+          ],
+          [
+            -0.28624972,
+            39.68762832
+          ],
+          [
+            -0.2862608,
+            39.68761326
+          ]
+        ],
+        "coordinate": [
+          -0.2861969,
+          39.68754781
+        ],
+        "height": 5.25,
+        "wall": "#e1dbce",
+        "cover": "#a06d51",
+        "roof": "gable",
+        "rise": 0.75
+      }
+    ]
+  }
+}

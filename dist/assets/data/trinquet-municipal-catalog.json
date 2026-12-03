@@ -1,0 +1,181 @@
+{
+  "id": "trinquet-municipal",
+  "name": "Trinquet Municipal de Sagunt",
+  "short": "Trinquet Municipal",
+  "category": "Vida urbana",
+  "era": "PILOTA VALENCIANA",
+  "title": "Trinquet Municipal.",
+  "region": "sagunto",
+  "description": "La nave de pilota de la Plaça Arse se reconoce desde la ribera norte del Palancia. La visita recorre su volumen exterior y explica cómo se organiza un trinquet, sin presentar una reapertura pública.",
+  "coordinate": [
+    -0.27766796,
+    39.68442931
+  ],
+  "radius": 86,
+  "angle": [
+    61.919999999999995,
+    41.28,
+    63.64
+  ],
+  "facts": [
+    [
+      "3 paradas",
+      "Recorrido exterior"
+    ]
+  ],
+  "features": [
+    "Nave y cubierta",
+    "Plaça Arse",
+    "Pilota y graderíos documentados"
+  ],
+  "buildingIds": [
+    "cat-3565901YJ3936N_part3-0"
+  ],
+  "footprints": [
+    [
+      [
+        -0.27725547,
+        39.68436378
+      ],
+      [
+        -0.27727855,
+        39.68436972
+      ],
+      [
+        -0.27726825,
+        39.68439471
+      ],
+      [
+        -0.27801846,
+        39.68458887
+      ],
+      [
+        -0.2780299,
+        39.68456482
+      ],
+      [
+        -0.27804607,
+        39.6845688
+      ],
+      [
+        -0.2780819,
+        39.68448766
+      ],
+      [
+        -0.2780646,
+        39.68448275
+      ],
+      [
+        -0.27807484,
+        39.68445957
+      ],
+      [
+        -0.27733063,
+        39.68426104
+      ],
+      [
+        -0.27732163,
+        39.68428245
+      ],
+      [
+        -0.27729512,
+        39.68427462
+      ]
+    ]
+  ],
+  "guide": "trinquet-municipal-visit",
+  "scene": {
+    "module": "./sagunto-north-visits.js",
+    "factory": "createNorthVisit",
+    "frame": "atlas"
+  },
+  "sources": [
+    {
+      "id": "plan-trinquet",
+      "title": "Plan director: ficha del Trinquet",
+      "url": "https://aytosagunto.es/media/vtbphys2/plan_estrategico_2018-2024_plan_director.pdf#page=131",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Página 130 impresa: localización, fotos de la nave y medidas de cancha."
+    },
+    {
+      "id": "pla-trinquets",
+      "title": "Gestiones para optar al Pla de Trinquets",
+      "url": "https://aytosagunto.es/es/actualidad/2026-05-14-sagunto-trabaja-junto-a-la-federacio-de-pilota-valenciana-para-acogerse-al-pla-de-trinquets-de-la-diputacio/",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Nota de mayo de 2026. La gestión para optar al plan no acredita que el recinto esté abierto."
+    },
+    {
+      "id": "catastro",
+      "title": "Partes de edificio de Sagunt",
+      "url": "https://www.catastro.hacienda.gob.es/webinspire/",
+      "author": "Dirección General del Catastro",
+      "locator": "Huella de la nave en el inventario del Atlas, parte 3565901YJ3936N_part3."
+    }
+  ],
+  "model": {
+    "parts": [
+      {
+        "label": "Nave de pilota",
+        "ring": [
+          [
+            -0.27725547,
+            39.68436378
+          ],
+          [
+            -0.27727855,
+            39.68436972
+          ],
+          [
+            -0.27726825,
+            39.68439471
+          ],
+          [
+            -0.27801846,
+            39.68458887
+          ],
+          [
+            -0.2780299,
+            39.68456482
+          ],
+          [
+            -0.27804607,
+            39.6845688
+          ],
+          [
+            -0.2780819,
+            39.68448766
+          ],
+          [
+            -0.2780646,
+            39.68448275
+          ],
+          [
+            -0.27807484,
+            39.68445957
+          ],
+          [
+            -0.27733063,
+            39.68426104
+          ],
+          [
+            -0.27732163,
+            39.68428245
+          ],
+          [
+            -0.27729512,
+            39.68427462
+          ]
+        ],
+        "coordinate": [
+          -0.27766796,
+          39.68442931
+        ],
+        "height": 11.1,
+        "wall": "#a58468",
+        "cover": "#707775",
+        "roof": "gable",
+        "rise": 2.9
+      }
+    ]
+  }
+}

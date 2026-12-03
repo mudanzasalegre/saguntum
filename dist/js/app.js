@@ -71,6 +71,7 @@ let editorialVisibility,resolution,graphicsDetails,renderFailure=null;
 
 const $=id=>document.getElementById(id),mobile=()=>innerWidth<=700,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const project=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
+let saguntoInside=inBounds;
 let renderer,scene,camera,controls,terrain,monuments,city,sacred,civic,urban,sun,ambient,regional,geo,elevation,landmarks={},rawHeight,animation,archaeology,excavation,archaeologyRecords={};
 let ready=false,selected='overview',tourStep=-1,closeView=false,showLabels=true,filter='all',toastTimer,lightMode='golden',mapSites=[],points={},views={},modelBounds={},roofOpen=false,fallbackCanvas,mapFocus=null;
 let activeRegion='sagunto',atlasHome=true,portGeo,portElevation,portHeight,portRecords={},portHeritage,portTerrain,portCity,portUrban,portFocus=null,activeTour=[];
@@ -87,6 +88,7 @@ let calvarioData=null,calvarioContextData=null,calvarioGuide=null,calvarioStopId
 let ayuntamientoData;
 let glorietaData,glorietaSite,glorietaLayout,glorietaBuildings,glorietaNight=false,glorietaWater=true;
 let berenguerData=null,berenguerContextData=null,dianaData=null,sangreData=null,sangreContextData=null,salvadorData=null,salvadorContextData=null,museoData=null,museoContextData=null,porticData=null,porticContextData=null,domusData=null,domusContextData=null,circoData=null,circoContextData=null,forumPlazaData=null,forumPlazaContextData=null,necropolisData=null,necropolisContextData=null,hornoData=null,hornoContextData=null,talleresData=null,talleresContextData=null,museoIndustrialData=null,museoIndustrialContextData=null,gerenciaData=null,gerenciaContextData=null,casinoData=null,casinoContextData=null,begonaData=null,begonaContextData=null,economatoData=null,economatoContextData=null,barrioData=null,barrioContextData=null,sanatorioData=null,sanatorioContextData=null,pantalanPaseoData=null,pantalanMaritimoData=null,pantalanContextData=null,grauData=null,grauContextData=null;
+const northVisits=new Map();
 const visitStates=Object.fromEntries(['ayuntamiento','glorieta','berenguer','diana','sangre','salvador','museo','portic','domus','circo','forum-plaza','necropolis','horno','talleres','museo-industrial','gerencia','casino','begona','economato','barrio-obrero','sanatorio','pantalan-paseo','pantalan-maritimo','grau-vell'].map(id=>[id,{guide:null,stopId:null,readingMode:'materials',sectionOpen:false,fallbackMap:null}]));
 const guidedIds=['ayuntamiento','glorieta','castle','theatre','santa-maria','plaza-mayor','juderia','calvario','berenguer','diana','sangre','salvador','museo','portic','domus','circo','forum-plaza','necropolis','horno','talleres','museo-industrial','gerencia','casino','begona','economato','barrio-obrero','sanatorio','pantalan-paseo','pantalan-maritimo','grau-vell'];
 const archaeologicalVisitIds=new Set(['portic','domus','circo','necropolis']);
@@ -114,9 +116,15 @@ const begonaVisit=()=>portHeritage?.sites?.begona?.visit;
 const economatoVisit=()=>portHeritage?.sites?.economato?.visit;
 const barrioVisit=()=>portHeritage?.sites?.['barrio-obrero']?.visit;
 const sanatorioVisit=()=>portHeritage?.sites?.sanatorio?.visit;
-const visitDataFor=id=>({ayuntamiento:ayuntamientoData,glorieta:glorietaData,berenguer:berenguerData,diana:dianaData,sangre:sangreData,salvador:salvadorData,museo:museoData,portic:porticData,domus:domusData,circo:circoData,'forum-plaza':forumPlazaData,necropolis:necropolisData,horno:hornoData,talleres:talleresData,'museo-industrial':museoIndustrialData,gerencia:gerenciaData,casino:casinoData,begona:begonaData,economato:economatoData,'barrio-obrero':barrioData,sanatorio:sanatorioData,'pantalan-paseo':pantalanPaseoData,'pantalan-maritimo':pantalanMaritimoData,'grau-vell':grauData})[id];
+const visitDataFor=id=>northVisits.get(id)?.data||({ayuntamiento:ayuntamientoData,glorieta:glorietaData,berenguer:berenguerData,diana:dianaData,sangre:sangreData,salvador:salvadorData,museo:museoData,portic:porticData,domus:domusData,circo:circoData,'forum-plaza':forumPlazaData,necropolis:necropolisData,horno:hornoData,talleres:talleresData,'museo-industrial':museoIndustrialData,gerencia:gerenciaData,casino:casinoData,begona:begonaData,economato:economatoData,'barrio-obrero':barrioData,sanatorio:sanatorioData,'pantalan-paseo':pantalanPaseoData,'pantalan-maritimo':pantalanMaritimoData,'grau-vell':grauData})[id];
 const pantalanIds=new Set(['pantalan-paseo','pantalan-maritimo']);
 function guidedVisit(id=selected){
+ if(northVisits.has(id)){
+  const {record,data,draw}=northVisits.get(id),label=record.name.toUpperCase();
+  return {...visitStates[id],id,data,model:registeredScenes.visit(id),label,subtitle:record.era,
+   drawMap:(canvas,cartography,guide,options)=>draw(canvas,cartography,guide,options,record),
+   mapTitle:label,mapHeading:'Edificio y entorno',mapAria:'Abrir plano de '+record.name,scale:20,overviewId:'conjunto'};
+ }
  if(id==='ayuntamiento')return {...visitStates[id],id,data:ayuntamientoData,model:registeredScenes.visit(id),drawMap:drawAyuntamientoMap,label:'AYUNTAMIENTO DE SAGUNTO',subtitle:'El Palacio Municipal y la Glorieta',mapTitle:'AYUNTAMIENTO Y ENTORNO',mapHeading:'Del Camí Reial al salón de plenos',mapAria:'Abrir el plano del Ayuntamiento',overviewId:'conjunto',scale:10};
 
  if(id==='glorieta'){const s=visitStates.glorieta;return {...s,id,data:glorietaData,model:glorietaSite?.visit,drawMap:drawGlorietaMap,label:'LA GLORIETA',subtitle:'Plaza del Cronista Chabret',mapTitle:'LA GLORIETA · PLAZA Y ENTORNO',mapHeading:'Una plaza entre la ciudad y la huerta.',mapAria:'Abrir el plano de la Glorieta',scale:20,overviewId:'glorieta-conjunto'};}
@@ -164,7 +172,7 @@ function visitMapOptions(v,extra={}){return{selected:v.stopId,heightAt:v.id==='c
 const regionCounts={sagunto:18,puerto:9,coast:4,marjal:1,almarda:1,palancia:1};
 const regionTerrain=region=>isLandscape(region)?landscapes[region]?.terrain:region==='coast'?coastTerrain:region==='puerto'?portTerrain:terrain;
 const regionGround=region=>isLandscape(region)?landscapes[region]?.urban:region==='coast'?coastUrban:region==='puerto'?portUrban:urban;
-const regionInside=region=>isLandscape(region)?inLandscapeBounds(landscapeConfig[region].shape):region==='coast'?inCoastBounds:region==='puerto'?inPortBounds:inBounds;
+const regionInside=region=>isLandscape(region)?inLandscapeBounds(landscapeConfig[region].shape):region==='coast'?inCoastBounds:region==='puerto'?inPortBounds:saguntoInside;
 const landscapeSite=()=>landscapes[activeRegion]?.heritage?.sites[selected];
 const pause=()=>new Promise(resolve=>{if(document.hidden)setTimeout(resolve,0);else requestAnimationFrame(()=>setTimeout(resolve,0));});
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -224,9 +232,11 @@ function observationLink(id){
  updateSimulatorEntry();
 }
 function castlePanel(){
+ document.body.classList.toggle('north-visit-mode',northVisits.has(selected));
  if(selected==='castle'&&terrain)enableCastlePhoto(terrain,project);
  for(const id of guidedIds){
   const v=guidedVisit(id),active=selected===id;document.body.classList.toggle(id+'-mode',active);
+
   v.guide?.setState({active,stopId:v.stopId,ready:ready&&regionsBuilt.has(regionOf(byId[id])),readingMode:v.readingMode,near:closeView,sectionOpen:v.sectionOpen,presentationMode:visitPresentationMode(v)});
   const sharedActive=guidedVisit()?.model===v.model;
   if(active||!sharedActive){v.model?.setReadingMode(active?v.readingMode:'materials');v.model?.selectFocus(active?v.stopId:null);if(!archaeologicalVisitIds.has(id))v.model?.setSection?.(active&&v.sectionOpen);}
@@ -369,7 +379,7 @@ function preset(name,near=false){
   const target=(near&&part?.closeTarget||part?.target)?.clone()||points[name]?.clone()||new THREE.Vector3(...(isTheatre?[0,94,235]:isChurch?[-94,85,-4]:isPlaza?[-54,55,-48]:isJuderia?[-45,72,89]:isCalvario?[-250,95,95]:[-110,143,345]));
   const off=new THREE.Vector3(...(near?(part?.closeOffset||part?.offset||(isTheatre?[58,55,-75]:isChurch?[-56,45,-65]:isPlaza?[15,16,-27]:isJuderia?[24,26,-32]:isCalvario?[32,24,-48]:[220,260,-330])):part?.offset||(isTheatre?[110,140,-175]:isChurch?[-110,135,-150]:isPlaza?[60,72,-80]:isJuderia?[92,115,-112]:isCalvario?[85,95,-135]:[350,420,-530])));
   let fov=part?.fov||38;
-  if((selected==='glorieta'||selected==='ayuntamiento'||part?.id==='plaza-carrer-major')&&part?.fitBounds===false){
+  if((selected==='glorieta'||selected==='ayuntamiento'||northVisits.has(selected)||part?.id==='plaza-carrer-major')&&part?.fitBounds===false){
    // The guide and navigation occupy part of the canvas. Preserve the authored
    // pedestrian viewpoint while the visible part of the image gets its intended angle.
    const frame=castleFrame(),ratio=Math.min(1,Math.min(frame.width,frame.height)/innerHeight);
@@ -416,7 +426,7 @@ function activeTravelBounds(){
  if(b)return [b.minX,b.minZ,b.maxX,b.maxZ];
  if(activeRegion==='coast')return [2750,2350,7900,6100];
  if(activeRegion==='puerto')return [3550,500,7150,4000];
- return [-1050,-800,1100,1100];
+ return [-1470,-1425,1570,1100];
 }
 function cameraFloor(x,z){
  const ground=regionGround(activeRegion);
@@ -756,11 +766,15 @@ async function buildRegion(region,ids,place){
  for(const id of glorietaSite?.excludedBuildingIds||[])excludeBuildingIds.add(String(id));
  for(const id of [...theatreBuildingIds,...monuments.castleBuildingIds,...(sacred.excludedBuildingIds||[]),...(civic.excludedBuildingIds||[]),...(archaeology.excludedBuildingIds||[])])excludeBuildingIds.add(String(id));
  const excludedRoads=new Set([...(glorietaBuildings.excludedRoadIds||[]).map(String),'733321149','733321150','1419281599',...theatreRoadIds,...monuments.castleRoadIds,...(sacred.excludedRoadIds||[]),...(civic.excludedRoadIds||[]),...(archaeology.excludedRoadIds||[])].map(String));const urbanData={...geo,roads:geo.roads.filter(r=>!excludedRoads.has(String(r.osmId||r.id)))};
- const saguntoGround=(x,z)=>{const raw=monuments.surfaceHeight(x,z,rawHeight(x,z));return archaeology.sites['forum-plaza']?.surfaceHeight?.(x,z,raw)??raw;};
+ const {northAtlasTerrain,composeSaguntoPhoto}=await import('./sagunto-north-terrain.js');
+ const extended=await northAtlasTerrain(elevation,rawHeight);
+ const {cx,cz,rx,rz}=extended.shape;
+ saguntoInside=(x,z,m=0)=>((x-cx)/(rx-m))**2+((z-cz)/(rz-m))**2<1;
+ const saguntoGround=(x,z)=>{const raw=monuments.surfaceHeight(x,z,extended.heightAt(x,z));return archaeology.sites['forum-plaza']?.surfaceHeight?.(x,z,raw)??raw;};
  urban=createUrbanSurface({data:urbanData,project,heightAt:saguntoGround,patches:[...sacred.patches,...civic.patches,...archaeology.patches],exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||[])],openPassageIds:new Set([...(landmarks.juderia.osmIds||[]).map(s=>s.split('/')[1]),...(landmarks.juderia.secondaryGates||[]).map(s=>String(s.id))]),collisionPolygons:landmarkData.sites.filter(s=>s.id!=='juderia'&&s.footprint.length>=3).map(s=>s.footprint.map(c=>project(...c)))});
- $('loading-status').textContent='Dibujando el relieve y la ortofoto…';await pause();terrain=await createTerrain({data:elevation,heightAt:urban.groundHeight,patches:[...sacred.patches,...civic.patches,...archaeology.patches],renderer});addToRegion(terrain.group);monuments.buildCastle(terrain.meshHeightAt);theatreVisit()?.bindGround?.(terrain.meshHeightAt);churchVisit()?.bindGround?.(terrain.meshHeightAt);plazaVisit()?.bindGround?.(terrain.meshHeightAt);juderiaVisit()?.bindGround?.(terrain.meshHeightAt);calvarioVisit()?.bindGround?.(terrain.meshHeightAt);berenguerVisit()?.bindGround?.(terrain.meshHeightAt);sangreVisit()?.bindGround?.(terrain.meshHeightAt);salvadorVisit()?.bindGround?.(terrain.meshHeightAt);museoVisit()?.bindGround?.(terrain.meshHeightAt);porticVisit()?.bindGround?.(terrain.meshHeightAt);domusVisit()?.bindGround?.(terrain.meshHeightAt);circoVisit()?.bindGround?.(terrain.meshHeightAt);forumPlazaVisit()?.bindGround?.(terrain.meshHeightAt);necropolisVisit()?.bindGround?.(terrain.meshHeightAt);
- $('loading-status').textContent='Preparando las calles de Sagunto…';await pause();city=regionCity({data:geo,saguntoFabric:await loadSaguntoFacades(),project,heightAt:urban.groundHeight,urban,terrainHeightAt:terrain.meshHeightAt,inBounds,excludeBuildingIds,exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||[])],vegetationExclusions:[...(archaeology.vegetationExclusions||[]),...(glorietaSite?.exclusions||[]),...(monuments.theatre?.userData.vegetationExclusions||[]),...(monuments.castle?.userData.vegetationExclusions||[])]});
- applySaguntoRoofPhotography(city.buildings,terrain.photo,elevation.bounds);addToRegion(city.group);
+ $('loading-status').textContent='Dibujando el relieve y la ortofoto…';await pause();terrain=await createTerrain({data:extended.data,shape:extended.shape,photoCanvas:extended.photo?limit=>composeSaguntoPhoto(limit,elevation.bounds,extended.data.bounds,extended.photo):null,meshOptions:{outerStep:14},heightAt:urban.groundHeight,patches:[...sacred.patches,...civic.patches,...archaeology.patches],renderer});addToRegion(terrain.group);monuments.buildCastle(terrain.meshHeightAt);theatreVisit()?.bindGround?.(terrain.meshHeightAt);churchVisit()?.bindGround?.(terrain.meshHeightAt);plazaVisit()?.bindGround?.(terrain.meshHeightAt);juderiaVisit()?.bindGround?.(terrain.meshHeightAt);calvarioVisit()?.bindGround?.(terrain.meshHeightAt);berenguerVisit()?.bindGround?.(terrain.meshHeightAt);sangreVisit()?.bindGround?.(terrain.meshHeightAt);salvadorVisit()?.bindGround?.(terrain.meshHeightAt);museoVisit()?.bindGround?.(terrain.meshHeightAt);porticVisit()?.bindGround?.(terrain.meshHeightAt);domusVisit()?.bindGround?.(terrain.meshHeightAt);circoVisit()?.bindGround?.(terrain.meshHeightAt);forumPlazaVisit()?.bindGround?.(terrain.meshHeightAt);necropolisVisit()?.bindGround?.(terrain.meshHeightAt);
+ $('loading-status').textContent='Preparando las calles de Sagunto…';await pause();city=regionCity({data:geo,saguntoFabric:await loadSaguntoFacades(),project,heightAt:urban.groundHeight,urban,terrainHeightAt:terrain.meshHeightAt,inBounds:saguntoInside,excludeBuildingIds,exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||[])],vegetationExclusions:[...(archaeology.vegetationExclusions||[]),...(glorietaSite?.exclusions||[]),...(monuments.theatre?.userData.vegetationExclusions||[]),...(monuments.castle?.userData.vegetationExclusions||[])]});
+ applySaguntoRoofPhotography(city.buildings,terrain.photo,extended.data.bounds);addToRegion(city.group);
  openPermanentExcavations([terrain.mesh,city.group,monuments.group,sacred.group,civic.group],Object.values(archaeology.sites).flatMap(s=>s.currentMasks||[s.currentMask]).filter(mask=>mask&&mask.permanent!==false));
  // Open the small present-day Almenara deposit in the terrain only.
  openPermanentExcavations([terrain.mesh],monuments.castle?.userData.currentMasks||[]);
@@ -859,6 +873,15 @@ async function init(){
  regional=loaded[0];landmarkData=loaded[1];landmarks=Object.fromEntries(landmarkData.sites.map(s=>[s.id,s]));archaeologyRecords=registerArchaeology(loaded.slice(2,5),catalog,byId,tourOrder);portRecords=registerPortHeritage(loaded.slice(5,8),catalog,byId,tourOrder);coastRecords=registerCoastHeritage(loaded.slice(8,11),catalog,byId,tourOrder);landscapeConfig=loaded[11];landscapeRecords=registerLandscapes(loaded.slice(12,15),catalog,byId,tourOrder);regional={...regional,...loaded[15]};dataSummary=loaded[16];historicContext=loaded[17];
  Object.assign(archaeologyRecords,registerArchaeology([loaded[files.indexOf(inventories.forumPlaza)]],catalog,byId,tourOrder));
  registeredScenes.register(entries,catalog,byId,tourOrder);
+ for(const record of entries.filter(r=>r.scene.factory==='createNorthVisit')){
+  const {drawNorthVisitMap}=await import('./sagunto-north-visits.js');
+  const panel=document.createElement('section');panel.id=record.id+'-panel';panel.hidden=true;
+  panel.className='castle-panel';panel.setAttribute('aria-label','Visita: '+record.name);
+  $('ayuntamiento-panel').before(panel);
+  northVisits.set(record.id,{record,data:record.guide,draw:drawNorthVisitMap});
+  visitStates[record.id]={guide:null,stopId:null,readingMode:'materials',sectionOpen:false,fallbackMap:null};
+  guidedIds.push(record.id);
+ }
  ayuntamientoData=byId.ayuntamiento?.guide;
  if(ayuntamientoData)ayuntamientoData.plan={layout,buildings};
  glorietaData.relatedVisits=[...(glorietaData.relatedVisits||[]),{id:'ayuntamiento',label:'Entrar en el Ayuntamiento'}];

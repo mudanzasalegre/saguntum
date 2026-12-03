@@ -28,6 +28,8 @@ frames = json.loads(subprocess.check_output(["node","--input-type=module","-e",s
 world = json.loads((root/"territory/world.json").read_text())
 base = Image.open(root/"territory/landscape/territory.jpg").convert("RGB")
 l,t,r,b = world["bounds"]
+core = world["terrain"]["detail"]
+core_image = None
 def room_plan(mesh_file, destination, size=384):
     data = mesh_file.read_bytes()
     _, vertices, faces = struct.unpack_from("<fHH", data)
@@ -51,9 +53,16 @@ for place,(o,e,n) in zip(places,frames):
     size = 320 if place.get('detail') else 208
     radius, = struct.unpack("<f",(out/(place["id"]+".mesh")).read_bytes()[:4])
     x,z = o["x"],o["z"]
-    background = base.transform((size,size),Image.Transform.EXTENT,
-        ((x-radius-l)*base.width/(r-l),(z-radius-t)*base.height/(b-t),
-         (x+radius-l)*base.width/(r-l),(z+radius-t)*base.height/(b-t)),Image.Resampling.BILINEAR)
+    bounds = (l,t,r,b)
+    chosen = base
+    if place["id"] in {"trinquet-municipal", "ermita-sant-cristofol", "alqueria-aigua-fresca"}:
+        if core_image is None:
+            core_image = Image.open(root/"territory"/core["texture"]).convert("RGB")
+        bounds, chosen = core["bounds"], core_image
+    x0,z0,x1,z1 = bounds
+    background = chosen.transform((size,size),Image.Transform.EXTENT,
+        ((x-radius-x0)*chosen.width/(x1-x0),(z-radius-z0)*chosen.height/(z1-z0),
+         (x+radius-x0)*chosen.width/(x1-x0),(z+radius-z0)*chosen.height/(z1-z0)),Image.Resampling.BILINEAR)
     prefix = {"sagunto":"","puerto":"port-"}.get(place["region"],place["region"]+"-")
     data = root/"data"
     layers = [(prefix+"orthophoto.json",prefix+"orthophoto.jpg")]

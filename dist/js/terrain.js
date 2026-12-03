@@ -88,7 +88,7 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
  const meshHeightAt=createMeshHeightSampler(Float32Array.from(xs),Float32Array.from(zs),gridVertices,geo.attributes.position.array,sample);
  return {geometry:geo,border,meshHeightAt};
 }
-export async function createTerrain({data,heightAt,surfaceHeight,renderer,patches=[],shape=terrainShape,photoUrl='./assets/data/orthophoto.jpg',meshOptions={}}){
+export async function createTerrain({data,heightAt,surfaceHeight,renderer,patches=[],shape=terrainShape,photoUrl='./assets/data/orthophoto.jpg',meshOptions={},photoCanvas=null}){
  const group=new THREE.Group();group.name='relieve-IGN';const {bounds}=data,s=shape;
  const sample=(x,z)=>surfaceHeight?surfaceHeight(x,z,heightAt(x,z)):heightAt(x,z);
  // Keep the source grid and the original ground sampling around the active visit.
@@ -103,8 +103,9 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
  let photo,natural,textureWarning=null;
  try{
   const limit=Math.min(renderer.capabilities.maxTextureSize,renderer.atlasProfile?.textureSize??4096);
+  if(photoCanvas)photo=new THREE.CanvasTexture(await photoCanvas(limit));
   // Resize while decoding where supported so the GPU never receives the full regional JPEG.
-  if(renderer.atlasPhone&&typeof createImageBitmap==='function'){
+  if(!photo&&renderer.atlasPhone&&typeof createImageBitmap==='function'){
    try{
     const response=await fetch(photoUrl);
     if(!response.ok)throw Error('Ortofoto no disponible');

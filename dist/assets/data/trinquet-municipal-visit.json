@@ -1,0 +1,129 @@
+{
+  "name": "Trinquet Municipal de Sagunt",
+  "introduction": "La nave de pilota de la Plaça Arse se reconoce desde la ribera norte del Palancia. La visita recorre su volumen exterior y explica cómo se organiza un trinquet, sin presentar una reapertura pública.",
+  "mapButtonLabel": "Plano de la visita",
+  "overviewButtonLabel": "Paradas",
+  "regions": [
+    {
+      "id": "exterior",
+      "name": "Edificio y entorno",
+      "summary": "Lectura exterior y relación con el paisaje."
+    }
+  ],
+  "sources": [
+    {
+      "id": "plan-trinquet",
+      "title": "Plan director: ficha del Trinquet",
+      "url": "https://aytosagunto.es/media/vtbphys2/plan_estrategico_2018-2024_plan_director.pdf#page=131",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Página 130 impresa: localización, fotos de la nave y medidas de cancha."
+    },
+    {
+      "id": "pla-trinquets",
+      "title": "Gestiones para optar al Pla de Trinquets",
+      "url": "https://aytosagunto.es/es/actualidad/2026-05-14-sagunto-trabaja-junto-a-la-federacio-de-pilota-valenciana-para-acogerse-al-pla-de-trinquets-de-la-diputacio/",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Nota de mayo de 2026. La gestión para optar al plan no acredita que el recinto esté abierto."
+    },
+    {
+      "id": "catastro",
+      "title": "Partes de edificio de Sagunt",
+      "url": "https://www.catastro.hacienda.gob.es/webinspire/",
+      "author": "Dirección General del Catastro",
+      "locator": "Huella de la nave en el inventario del Atlas, parte 3565901YJ3936N_part3."
+    }
+  ],
+  "stops": [
+    {
+      "id": "conjunto",
+      "title": "La nave al norte del río",
+      "regionId": "exterior",
+      "coordinate": [
+        -0.27766796,
+        39.68442931
+      ],
+      "intro": "El Trinquet ocupa la nave alargada del complejo de la Plaça Arse. Su cubierta se lee entre el pabellón y el corredor del Palancia.",
+      "period": "contemporary",
+      "lookFor": "Compara la longitud de la nave con su anchura.",
+      "modelNote": "La huella es catastral; cubierta, color y alzados se interpretan a partir de las fotos del plan.",
+      "sourceIds": [
+        "plan-trinquet",
+        "catastro"
+      ],
+      "targetHeight": 4.5,
+      "eye": [
+        58,
+        43,
+        78
+      ],
+      "fov": 50
+    },
+    {
+      "id": "fachada",
+      "title": "Hastial y acceso",
+      "regionId": "exterior",
+      "coordinate": [
+        -0.27734605,
+        39.68431365
+      ],
+      "intro": "El remate de la cubierta y el hastial distinguen la nave del pabellón. La visita mira desde fuera.",
+      "period": "contemporary",
+      "lookFor": "El perfil de la cubierta define el extremo de la pista.",
+      "modelNote": "No se dibujan huecos o accesos no medidos ni se ofrece un acceso real.",
+      "sourceIds": [
+        "plan-trinquet"
+      ],
+      "targetHeight": 4.2,
+      "eye": [
+        25,
+        8,
+        15
+      ],
+      "fov": 50
+    },
+    {
+      "id": "cancha",
+      "title": "Cómo se organiza la cancha",
+      "regionId": "exterior",
+      "coordinate": [
+        -0.27766796,
+        39.68442931
+      ],
+      "intro": "El plan municipal documenta un espacio de juego de 57,92 × 10 m y 12,7 m de altura, con graderíos longitudinales y gradas de fondo.",
+      "period": "contemporary",
+      "lookFor": "El recorrido de la pelota explica la forma larga de la nave.",
+      "modelNote": "El encuadre es exterior. No se ha reconstruido la cancha en 3D.",
+      "sourceIds": [
+        "plan-trinquet"
+      ],
+      "targetHeight": 6,
+      "eye": [
+        -42,
+        30,
+        48
+      ],
+      "fov": 50
+    }
+  ],
+  "timelineIntroduction": "Lo que consta en las fuentes de la visita.",
+  "timeline": [
+    {
+      "date": "Plan director 2018–2024",
+      "title": "La nave y sus graderíos",
+      "text": "El plan incluye fotografías del edificio y las dimensiones de la pista.",
+      "stopId": "cancha",
+      "sourceIds": [
+        "plan-trinquet"
+      ]
+    },
+    {
+      "date": "Mayo de 2026",
+      "title": "Gestiones de rehabilitación",
+      "text": "El Ayuntamiento y la Federación trabajan para optar al Pla de Trinquets. La nota no acredita reapertura.",
+      "stopId": "conjunto",
+      "sourceIds": [
+        "pla-trinquets"
+      ]
+    }
+  ]
+}
