@@ -98,6 +98,13 @@
       "url": "https://commons.wikimedia.org/wiki/File:Ermita_de_San_Crist%C3%B3bal_de_Sagunto_01.jpg",
       "author": "Wikimedia Commons",
       "locator": "Referencia visual; la fotografía no está incorporada como textura."
+    },
+    {
+      "id": "ermita-foto-lateral",
+      "title": "Estratos, rejas y remate del alzado lateral",
+      "url": "https://commons.wikimedia.org/wiki/File:Sant_Crist%C3%B2fol_Sagunto_DSC00251_(5).jpg",
+      "author": "Jvinolase · Wikimedia Commons",
+      "locator": "Fotografía de referencia de 2017, no aplicada como textura. Orientación y medidas de los huecos aproximadas."
     }
   ],
   "model": {
@@ -147,10 +154,118 @@
           39.68754781
         ],
         "height": 5.25,
-        "wall": "#e1dbce",
-        "cover": "#a06d51",
+        "wall": "#dcd7ca",
+        "cover": "#a7866e",
         "roof": "gable",
-        "rise": 0.75
+        "rise": 0.75,
+        "wallRole": "context_stone",
+        "roofRole": "context_tile",
+        "plinth": 0.86,
+        "plinthColor": "#a6967d",
+        "plinthRole": "context_stone",
+        "cornice": [
+          0.18,
+          0.075
+        ],
+        "corniceColor": "#cfc3af",
+        "trimColor": "#cdc5b2",
+        "doorColor": "#494034",
+        "raisedPanel": {
+          "edge": 1,
+          "u": 0.15,
+          "width": 2.7,
+          "depth": 0.62,
+          "height": 2.1,
+          "slot": 0.31,
+          "slotOffset": 0.14
+        },
+        "facades": [
+          {
+            "edge": 1,
+            "openings": [
+              {
+                "u": 0.31,
+                "sill": 0.43,
+                "width": 0.72,
+                "height": 0.89,
+                "kind": "window",
+                "frame": 0.1,
+                "bars": 4,
+                "depth": 0.24
+              },
+              {
+                "u": 0.41,
+                "sill": 2.82,
+                "width": 1.16,
+                "height": 1.2,
+                "kind": "window",
+                "frame": 0.1,
+                "bars": 5,
+                "depth": 0.24
+              },
+              {
+                "u": 0.74,
+                "sill": 0.37,
+                "width": 1.16,
+                "height": 2.18,
+                "kind": "door",
+                "frame": 0.1,
+                "bars": 0,
+                "depth": 0.24
+              },
+              {
+                "u": 0.86,
+                "sill": 2.86,
+                "width": 1.03,
+                "height": 1.12,
+                "kind": "window",
+                "frame": 0.1,
+                "bars": 5,
+                "depth": 0.24
+              }
+            ]
+          },
+          {
+            "edge": 0,
+            "openings": [
+              {
+                "u": 0.72,
+                "sill": 1.01,
+                "width": 0.45,
+                "height": 0.78,
+                "kind": "window",
+                "frame": 0.045,
+                "bars": 3,
+                "depth": 0.24
+              }
+            ]
+          },
+          {
+            "edge": 3,
+            "openings": [
+              {
+                "u": 0.27,
+                "sill": 2.06,
+                "width": 0.53,
+                "height": 0.85,
+                "kind": "window",
+                "frame": 0.1,
+                "bars": 3,
+                "depth": 0.24
+              },
+              {
+                "u": 0.69,
+                "sill": 1.89,
+                "width": 0.61,
+                "height": 0.83,
+                "kind": "window",
+                "frame": 0.1,
+                "bars": 4,
+                "depth": 0.24
+              }
+            ]
+          }
+        ]
       }
     ]
   }

@@ -78,8 +78,8 @@ function getPack(cache,role,owned){
   });
   return pack;
 }
-export function applyContextFinish(mesh,cache,owned,clone=false,cloneGeometry=false){
-  const role=contextFamily(mesh.name,mesh.userData?.materialKind),m=mesh.material;
+export function applyContextFinish(mesh,cache,owned,clone=false,cloneGeometry=false,authoredRole=null){
+  const role=Object.hasOwn(FAMILIES,authoredRole)?authoredRole:contextFamily(mesh.name,mesh.userData?.materialKind),m=mesh.material;
   if(!role||!m?.isMeshStandardMaterial||!eligibleMaterial(m)||!mesh.geometry?.attributes.position)return false;
   if(cloneGeometry)mesh.geometry=mesh.geometry.clone();
   const g=mesh.geometry,p=g.attributes.position;

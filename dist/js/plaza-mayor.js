@@ -17,7 +17,8 @@ export const plazaMayorPeriods=[
 const PERIODS=Object.fromEntries(plazaMayorPeriods.map(p=>[p.id,p.color]));
 const DEFS={
  stone:{color:'#b5a18a',roughness:.96,map:'stone'},trim:{color:'#d9ceba',roughness:.94},
- plaster:{color:'#e5decc',roughness:.98,map:'plaster'},ochre:{color:'#d9bb7d',roughness:.98,map:'plaster'},
+ plaster:{color:'#e5decc',roughness:.98,map:'plaster'},limewhite:{color:'#eeeae1',roughness:.98,map:'plaster'},
+ limeband:{color:'#c6c7bf',roughness:.94,map:'plaster'},ochre:{color:'#d9bb7d',roughness:.98,map:'plaster'},
  rose:{color:'#dca797',roughness:.98,map:'plaster'},orange:{color:'#b95736',roughness:.98,map:'plaster'},
  grey:{color:'#c2beb0',roughness:.98,map:'plaster'},terrace:{color:'#bfb3a2',roughness:.99},
  tiles:{color:'#b88d72',roughness:.96,map:'tiles'},wood:{color:'#74513c',roughness:.91,map:'wood'},
@@ -47,7 +48,7 @@ const FACADES={
  // upper storeys, two window axes and a continuous, open ground-floor walk.
  // These are square moulded piers; no Roman provenance is assigned to them.
  'core-3558302YJ3935N':{number:'7-8',page:66,sourceId:'pm-front-sur-2011',colour:'ochre',h:9.85,storeys:2,cols:2,support:'moulded-pier',bays:2,galleryDepth:3.30,roof:'tiles',balcony:'separate',period:'contemporary'},
- 'core-3558301YJ3935G':{number:9,page:35,sourceId:'pm-front-sur-2010',colour:'plaster',h:9.85,storeys:2,cols:2,support:'moulded-pier',bays:2,galleryDepth:3.30,roof:'flat',frontParapet:'lowered-centre',balcony:'continuous',continuousLevels:[0],omitSupportEnds:['start'],cornice:'banded',period:'mixed'}
+ 'core-3558301YJ3935G':{number:9,page:35,sourceId:'pm-front-sur-2010',photoFinish:'pm-commons-front-2011',colour:'limewhite',upperAxes:[.255,.715],paintedBands:true,h:9.85,storeys:2,cols:2,support:'moulded-pier',bays:2,galleryDepth:3.30,roof:'flat',frontParapet:'lowered-centre',balcony:'continuous',continuousLevels:[0],omitSupportEnds:['start'],cornice:'banded',period:'mixed'}
 };
 
 function texture(type){
@@ -148,11 +149,13 @@ function railing(b,K,f,x,y,z,w,depth=.55){
  f.box(b,K('metal'),x,y+.95,z,w,.045,.045);f.box(b,K('metal'),x,y+.12,z,w,.035,.035);const n=Math.max(3,Math.round(w/.15));for(let i=0;i<=n;i++)f.box(b,K('metal'),x-w/2+i*w/n,y+.53,z,.023,.85,.026);
  for(const s of[-1,1]){f.box(b,K('metal'),x+s*w/2,y+.95,z-depth/2,.04,.04,depth);for(let i=0;i<=3;i++)f.box(b,K('metal'),x+s*w/2,y+.53,z-depth+i*depth/3,.024,.85,.024);}
 }
-function windowDetail(b,K,f,{x,y,w=1.05,h=1.65,balcony=false,shutters=false,arched=false,continuous=false}){
+function windowDetail(b,K,f,{x,y,w=1.05,h=1.65,balcony=false,shutters=false,arched=false,continuous=false,paintedBands=false}){
  const holes=arched?arch(w,h,'lowered'):rect(w,h);shape(b,K('glass'),holes.map(([u,v])=>[u+x,v+y]),f,0,-.20,.025);
  f.box(b,K('darkWood'),x-w/2+.055,y+h/2,-.08,.09,h,.16);f.box(b,K('darkWood'),x+w/2-.055,y+h/2,-.08,.09,h,.16);f.box(b,K('darkWood'),x,y+.055,-.08,w,.11,.16);f.box(b,K('darkWood'),x,y+h-.055,-.08,w,.11,.16);f.box(b,K('darkWood'),x,y+h/2,-.015,.047,h,.045);f.box(b,K('darkWood'),x,y+h*.52,-.015,w,.04,.045);
- f.box(b,K('trim'),x,y-.09,.12,w+.30,.15,.42);for(const s of[-1,1])f.box(b,K('trim'),x+s*(w/2+.065),y+h/2,.10,.13,h+.12,.15);
- if(!arched)f.box(b,K('trim'),x,y+h+.07,.10,w+.26,.14,.15);
+ f.box(b,K('trim'),x,y-.09,.12,w+.30,.15,.42);
+ const band=paintedBands?K('limeband'):K('trim'),z=paintedBands ? .213 : .10,d=paintedBands ? .01 : .15;
+ for(const s of[-1,1])f.box(b,band,x+s*(w/2+.065),y+h/2,z,.13,h+.12,d);
+ if(!arched)f.box(b,band,x,y+h+.07,z,w+.26,.14,d);
  if(shutters)for(const side of[-1,1]){f.box(b,K('darkWood'),x+side*(w*.73),y+h/2,.08,w*.4,h,.10);for(let j=0;j<h/.16;j++)f.box(b,K('wood'),x+side*w*.73,y+.08+j*.16,.14,w*.35,.045,.025,0,.85);}
  if(balcony&&!continuous){f.box(b,K('trim'),x,y-.17,.40,w+.58,.18,.92);railing(b,K,f,x,y-.05,.84,w+.45,.68);}
 }
@@ -200,18 +203,20 @@ export function createPlazaMayor({record,project,heightAt=()=>0,visitData,contex
   const info=face(poly,row.coreSide||'west',centre,secondary?null:row.frontEdgeIndex),f=info.f,datum=row.groundCoordinate?project(...row.groundCoordinate):{x:info.mx,z:info.mz},base=heightAt(datum.x,datum.z)+.12,building=new THREE.Group(),suffix=secondary?(body.modelSpec?`-cuerpo-${partIndex+1}`:'-posterior'):'';building.name=`Plaça Major ${spec.number}${secondary?' · cuerpo posterior '+(partIndex+1):''}`;building.position.y=base;
   const b=new Batch(),id=`fachada-${spec.number}${suffix}`,gallery=`soportal-${spec.number}`,upper=spec.upperColour||spec.colour,top=secondary&&!body.modelSpec?Math.min(spec.h,8.7):spec.h,gh=secondary?0:spec.almudin?3.70:3.45,depth=secondary?0:Math.min(spec.galleryDepth||(spec.almudin?2.70:2.85),Math.max(2.2,Math.max(...poly.map(v=>-f.local(v).z))-.55)),len=info.len,K=kind=>b.key(id,spec.period,kind),G=kind=>b.key(gallery,'mixed',kind);
   const floor=.12;
+  const openingAxes=[];
   const columns=spec.cols,upperH=top-gh,storey=upperH/(spec.storeys+(spec.attic?.4:0));
   for(let i=0;i<poly.length;i++){
    const a=poly[i],c=poly[(i+1)%poly.length],la=f.local(a),lc=f.local(c),isFront=i===info.i;
    if(isFront&&!secondary){
     const holes=[],windows=[];
     for(let level=0;level<spec.storeys;level++)for(let n=0;n<columns;n++){
-     const wide=spec.balcony==='modern',w=wide?Math.min(1.8,len/columns-.42):Math.min(1.03,len/columns-.56),h=wide?Math.min(1.65,storey-.45):Math.min(level===0?1.85:1.6,storey-.56),x=-len/2+(n+.5)*len/columns,y=gh+level*storey+.55;
+     const wide=spec.balcony==='modern',w=wide?Math.min(1.8,len/columns-.42):Math.min(1.03,len/columns-.56),h=wide?Math.min(1.65,storey-.45):Math.min(level===0?1.85:1.6,storey-.56),x=len*((spec.upperAxes?.[n]??(n+.5)/columns)-.5),y=gh+level*storey+.55;
      if(y+h>top-.25)continue;const arched=spec.archedWindows&&level===1;
-     holes.push((arched?arch(w,h,'lowered'):rect(w,h)).map(([u,v])=>[u+x,v+y-gh]));windows.push({x,y,w,h,arched,balcony:level<2,continuous:spec.balcony==='modern'||(spec.balcony==='continuous'&&(!spec.continuousLevels||spec.continuousLevels.includes(level))),shutters:spec.number===2||spec.number===5});
+     holes.push((arched?arch(w,h,'lowered'):rect(w,h)).map(([u,v])=>[u+x,v+y-gh]));openingAxes.push(x/len+.5);windows.push({x,y,w,h,arched,paintedBands:spec.paintedBands,balcony:level<2,continuous:spec.balcony==='modern'||(spec.balcony==='continuous'&&(!spec.continuousLevels||spec.continuousLevels.includes(level))),shutters:spec.number===2||spec.number===5});
     }
     if(spec.attic){const y=top-.68;for(let n=0;n<spec.attic;n++){const x=-len/2+(n+.5)*len/spec.attic;holes.push(rect(.32,.29,x,y-gh));f.box(b,K('shadow'),x,y+.145,-.22,.32,.29,.035);}}
     shape(b,K(upper),rect(len,top-gh),f,gh,0,.42,holes);for(const win of windows)windowDetail(b,K,f,win);
+    if(spec.paintedBands){const edgeWidth=Math.min(.35,len*.068);for(const side of[-1,1])f.box(b,K('limeband'),side*(len-edgeWidth)/2,gh+upperH/2,.213,edgeWidth,upperH,.01);}
     if(['continuous','modern'].includes(spec.balcony))for(let level=0;level<Math.min(spec.storeys,spec.balcony==='modern'?4:2);level++){if(spec.continuousLevels&&!spec.continuousLevels.includes(level))continue;const y=gh+level*storey+.48,w=len-.45;f.box(b,K('trim'),0,y-.12,.42,w,.18,.94);railing(b,K,f,0,y,.91,w-.08,.72);}
     f.box(b,K('trim'),0,gh+.06,.12,len+.10,.24,.58);
    }else{
@@ -276,10 +281,10 @@ export function createPlazaMayor({record,project,heightAt=()=>0,visitData,contex
   planePolygon(b,K('shadow'),poly,.02);
   roof(b,`cubierta-${spec.number}${suffix}`,poly,info,top,spec.roof,secondary?null:spec.frontParapet);
   if(['classical','banded'].includes(spec.cornice)&&!secondary){for(const [y,d]of[[top-.45,.42],[top-.23,.54],[top+.04,.64]])f.box(b,K('trim'),0,y,.12,len+.12,.13,d);if(spec.cornice==='classical')for(let x=-len/2+.3;x<len/2;x+=.35)f.box(b,K('trim'),x,top-.32,.34,.11,.14,.16);}
-  b.finish(building,resources,textures);if(row.sourceKeys)building.traverse(m=>{if(m.isMesh)m.userData.sourceKeys=[...row.sourceKeys];});group.add(building);exclusions.push(poly);patches.push({polygon:poly,height:base-.12,margin:.30});bindings.push({group:building,base,front:info,depth,floor,number:spec.number});
+  b.finish(building,resources,textures);if(row.sourceKeys||(!secondary&&spec.photoFinish))building.traverse(m=>{if(m.isMesh)m.userData.sourceKeys=[...(row.sourceKeys||m.userData.sourceKeys),...(!secondary&&spec.photoFinish?[spec.photoFinish]:[])];});group.add(building);exclusions.push(poly);patches.push({polygon:poly,height:base-.12,margin:.30});bindings.push({group:building,base,front:info,depth,floor,number:spec.number});
   const entry={row,spec,group:building,polygon:poly,face:info,base,top:base+top,depth};buildings.push(entry);
   planComponents.push({id,label:`Plaça Major ${spec.number}${secondary?' · cuerpo posterior '+(partIndex+1):''}`,kind:'building',period:spec.period,coordinates:poly.map(p=>[p.x/LON-.278,39.679-p.z/111320]),sourceId:spec.sourceId||'pm-pep',cataloguePage:spec.page,interpretive:true});
-  if(!secondary)qa.facades.push({id:row.id,address:spec.number,cataloguePage:spec.page,sourceId:spec.sourceId||'pm-pep',frontWidthM:len,front:{midpoint:[info.mx,info.mz],normal:[info.nx,info.nz],yaw:f.yaw,galleryDepth:depth,baseM:base,sourceEdgeIndex:info.i},heightM:top,upperStoreys:spec.storeys,support:spec.support,roof:spec.roof,cadastralParentIds:row.cadastralParentIds||[],cadastralParts:(row.cadastralParts||[]).map(p=>({id:p.id,levels:p.levels,height:p.surfaceHeightEstimate||null})),footprintSource:row.source||'OpenStreetMap',elevationStatus:row.elevationNote||'Visual estimate from municipal PEP photograph, institutional exterior photographs and IGN surface heights'});
+  if(!secondary)qa.facades.push({id:row.id,address:spec.number,cataloguePage:spec.page,sourceId:spec.sourceId||'pm-pep',frontWidthM:len,front:{midpoint:[info.mx,info.mz],normal:[info.nx,info.nz],yaw:f.yaw,galleryDepth:depth,baseM:base,sourceEdgeIndex:info.i},heightM:top,upperStoreys:spec.storeys,openingAxes,paintedBands:!!spec.paintedBands,photoFinish:spec.photoFinish||null,support:spec.support,roof:spec.roof,cadastralParentIds:row.cadastralParentIds||[],cadastralParts:(row.cadastralParts||[]).map(p=>({id:p.id,levels:p.levels,height:p.surfaceHeightEstimate||null})),footprintSource:row.source||'OpenStreetMap',elevationStatus:row.elevationNote||'Visual estimate from municipal PEP photograph, institutional exterior photographs and IGN surface heights'});
  }
  for(const row of rows){addBuilding(row);for(let i=0;i<(row.secondaryFootprints||[]).length;i++)addBuilding(row,true,i);}
  // Verify the walk through the common boundary, not only separate openings
@@ -326,7 +331,7 @@ export function createPlazaMayor({record,project,heightAt=()=>0,visitData,contex
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';apply();return readingMode;}
  function setSection(){sectionOpen=false;return false;}
  function bindGround(finalHeightAt){ground=finalHeightAt||heightAt;for(const focus of Object.values(focuses))for(const offset of[focus.offset,focus.closeOffset])offset[1]=Math.max(offset[1],ground(focus.target.x+offset[0],focus.target.z+offset[2])+2.1-focus.target.y);return group;}
- const stats={stops:Object.keys(focuses).length,coreBuildings:rows.length,buildingBodies:buildings.length,documentedFacades:qa.facades.length,meshes:meshes.length,triangles:meshes.reduce((s,m)=>s+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0),trueApertures:qa.openings.length,sourceKeys:[...new Set(['pm-pep','pm-rutas',...rows.flatMap(r=>r.sourceKeys||[])])],portalAddress:17,sourceBasedPortalPlacement:true,historicalInteriorInvented:false,periods:plazaMayorPeriods.map(p=>p.id)};
+ const stats={stops:Object.keys(focuses).length,coreBuildings:rows.length,buildingBodies:buildings.length,documentedFacades:qa.facades.length,meshes:meshes.length,triangles:meshes.reduce((s,m)=>s+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0),trueApertures:qa.openings.length,sourceKeys:[...new Set(['pm-pep','pm-rutas',...rows.flatMap(r=>r.sourceKeys||[]),...qa.facades.map(f=>f.photoFinish).filter(Boolean)])],portalAddress:17,sourceBasedPortalPlacement:true,historicalInteriorInvented:false,periods:plazaMayorPeriods.map(p=>p.id)};
  const plan={id:'plaza-mayor',label:'Plaça Major y Puerta del Almudín',coordinate:record?.coordinate||[-.27863,39.67946],outline:contextData?.plazaOutline||[],components:planComponents,stops:Object.values(focuses).map(f=>({id:f.id,label:f.label,coordinates:f.coordinates,regionId:f.regionId})),note:'Cartografía OSM/Catastro; alzados interpretados a partir del PEP y fotografías institucionales. Las funciones desaparecidas se localizan como sectores, sin edificios ficticios.'};
  const visit={focuses,bounds,stats,periods:plazaMayorPeriods,plan,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({selected,readingMode,sectionOpen}),qa,metadata:{state:'Conserved square with individually documented frontages and open porticoes',metricStatus:'Footprints cartographic; heights, roof slopes, apertures and decoration visually estimated, not photogrammetry',almudin:'Portal at present-day Plaça Major 17, cadastral 3459611. Carpanel opening and carved four-bar shield documented in municipal PEP p133 and institutional photographs.',interiors:'No reconstruction of the different eighteenth-century Almudín in Carrer Abril, no invented former council hall, oven or private interiors.'}};
  group.userData={id:'plaza-mayor',label:'Plaça Major y Puerta del Almudín',interpretation:true,cartographicOutline:true,visit,ownedResources:resources,groundY:squareHeight,bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()}};

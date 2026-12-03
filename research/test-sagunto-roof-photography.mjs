@@ -6,7 +6,7 @@ registerThreeTestLoader();
 const T=await import('three');
 const {applySaguntoRoofPhotography}=await import('../dist/js/sagunto-roof-photography.js');
 const {bounds,width,height}=JSON.parse(readFileSync(new URL('../dist/assets/data/orthophoto.json',import.meta.url)));
-test('Sagunto roof batches share the IGN source and terrain UV orientation without changing wall materials or tile UVs',()=>{
+test('Sagunto roof batches share the aerial source and terrain UV orientation without changing wall materials or tile UVs',()=>{
  const create=()=>new T.Mesh(new T.PlaneGeometry(),new T.MeshStandardMaterial({vertexColors:true}));
  const group=new T.Group(),roof=create(),wall=create(),photo=new T.Texture({width,height});
  const uv=roof.geometry.attributes.uv,originalWallHook=wall.material.onBeforeCompile;

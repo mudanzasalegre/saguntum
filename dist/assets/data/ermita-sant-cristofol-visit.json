@@ -31,6 +31,13 @@
       "url": "https://commons.wikimedia.org/wiki/File:Ermita_de_San_Crist%C3%B3bal_de_Sagunto_01.jpg",
       "author": "Wikimedia Commons",
       "locator": "Referencia visual; la fotografía no está incorporada como textura."
+    },
+    {
+      "id": "ermita-foto-lateral",
+      "title": "Estratos, rejas y remate del alzado lateral",
+      "url": "https://commons.wikimedia.org/wiki/File:Sant_Crist%C3%B2fol_Sagunto_DSC00251_(5).jpg",
+      "author": "Jvinolase · Wikimedia Commons",
+      "locator": "Fotografía de referencia de 2017, no aplicada como textura. Orientación y medidas de los huecos aproximadas."
     }
   ],
   "stops": [
@@ -70,10 +77,11 @@
       "intro": "El cuerpo blanco contrasta con la roca y el pinar. La visita no reconstruye la capilla por dentro.",
       "period": "contemporary",
       "lookFor": "Observa la relación entre el zócalo y la pendiente.",
-      "modelNote": "Vista virtual; muros y cubierta sin medición de campo.",
+      "modelNote": "La fotografía lateral muestra mampostería clara, huecos con rejas y un remate elevado. Los huecos tienen profundidad en la maqueta; el encaje exacto en planta sigue siendo interpretativo.",
       "sourceIds": [
         "ermita-osm",
-        "ermita-foto"
+        "ermita-foto",
+        "ermita-foto-lateral"
       ],
       "targetHeight": 2.1,
       "eye": [
@@ -94,9 +102,10 @@
       "intro": "El monte funciona como referencia del perfil urbano. Desde la altura se entiende el enlace entre la ladera y la vega del Palancia.",
       "period": "contemporary",
       "lookFor": "Mira hacia el este, desde el borde del monte en dirección al núcleo.",
-      "modelNote": "Encuadre virtual, no indicación de sendero o refugio.",
+      "modelNote": "La fotografía lateral muestra mampostería clara, huecos con rejas y un remate elevado. Los huecos tienen profundidad en la maqueta; el encaje exacto en planta sigue siendo interpretativo.",
       "sourceIds": [
-        "ermita-catalogo"
+        "ermita-catalogo",
+        "ermita-foto-lateral"
       ],
       "targetHeight": 5,
       "eye": [

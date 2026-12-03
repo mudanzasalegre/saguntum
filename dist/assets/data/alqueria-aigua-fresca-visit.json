@@ -45,6 +45,13 @@
       "url": "https://www.openstreetmap.org/way/733424509",
       "author": "OpenStreetMap y colaboradores",
       "locator": "Recogida en el inventario Atlas. Se usa sólo la huella, no la altura genérica de 3,6 m."
+    },
+    {
+      "id": "aigua-alzados",
+      "title": "Estado actual: muralla, aljibe, torre y vivienda",
+      "url": "https://aytosagunto.es/media/nkgnkdtz/borrador_de_plan_especial__-_sefycu_7395007.pdf#page=112",
+      "author": "Ajuntament de Sagunt",
+      "locator": "Hojas 4.1–4.3, PDF pp. 112–114. Se interpretan los alzados existentes; no se usan las láminas de propuesta."
     }
   ],
   "stops": [
@@ -84,10 +91,11 @@
       "intro": "El expediente muestra la torre de fábrica de piedra y el pretil con restos de almenas. Las campañas de consolidación y los huecos antiguos se distinguen en los alzados.",
       "period": "contemporary",
       "lookFor": "Compara la vertical de la torre con la masía más baja.",
-      "modelNote": "Altura aproximada por proporción del alzado con la planta; el perfil de remate no reproduce piedra a piedra.",
+      "modelNote": "Los alzados existentes del expediente guían el patrón asimétrico de vanos, el pretil irregular y los dos niveles de la masía. No reproduce su interior ni las obras proyectadas.",
       "sourceIds": [
         "aigua-torre",
-        "aigua-osm"
+        "aigua-osm",
+        "aigua-alzados"
       ],
       "targetHeight": 5.5,
       "eye": [
@@ -108,9 +116,10 @@
       "intro": "La ficha distingue cinco cuerpos y una cubierta a un agua. La silueta describe el volumen anexo, sin reproducir sus salas.",
       "period": "contemporary",
       "lookFor": "Observa la diferencia entre las cubiertas de torre y vivienda.",
-      "modelNote": "Volumen esquemático centrado en el punto UTM del expediente, sin despiece interior.",
+      "modelNote": "Los alzados existentes del expediente guían el patrón asimétrico de vanos, el pretil irregular y los dos niveles de la masía. No reproduce su interior ni las obras proyectadas.",
       "sourceIds": [
-        "aigua-masia"
+        "aigua-masia",
+        "aigua-alzados"
       ],
       "targetHeight": 2.8,
       "eye": [

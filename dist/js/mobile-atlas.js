@@ -109,7 +109,7 @@ export async function openMobileAtlas(){
    if(point&&radius){pin.style.left=(50+50*(point.x-anchor.x)/radius)+'%';pin.style.top=(50+50*(point.z-anchor.z)/radius)+'%';pin.hidden=false;}
    stopScene();status('2d',p.id,s?.id);return;
   }
-  if(pendingModel===key){model?.select(point,!!sheet,!!view?.detail);status(model?'3d':'cargando',p.id,s?.id,model?.triangles);return;}
+  if(pendingModel===key){model?.select(point,!!sheet,!!view?.detail,p.exteriorViews?.[s?.id||'conjunto']);status(model?'3d':'cargando',p.id,s?.id,model?.triangles);return;}
   stopScene();pendingModel=key;scene=new AbortController();const {signal}=scene;
   canvas.hidden=true;photo.hidden=false;controls.hidden=true;status('cargando',p.id,s?.id);
   import('./mobile-model.js').then(m=>m.drawMobileModel(canvas,photo,asset,anchor,signal,controls,sheet)).then(view=>{

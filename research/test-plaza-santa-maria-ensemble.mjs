@@ -66,6 +66,19 @@ const {sites, frame} = binding;
 const plaza = sites['plaza-mayor'], church = sites['santa-maria'];
 check(!!plaza && !!church && plaza.group !== church.group, 'The shared slot contains two separate authored monument groups');
 const plazaVisit = plaza.group.userData.visit, churchVisit = church.group.userData.visit;
+const numberedFront = number => plazaVisit.qa.facades.find(front => front.address === number);
+const nine = numberedFront(9), sevenEight = numberedFront('7-8');
+const number9Guide = guides['plaza-mayor'].sources.find(source => source.id === nine?.photoFinish);
+const number9Bands = meshes(plaza.group).filter(mesh => mesh.userData.component === 'fachada-9' && mesh.userData.materialKind === 'limeband');
+check(
+  nine?.paintedBands && nine.roof === 'flat' && nine.openingAxes.length === 4 &&
+  nine.openingAxes.every((u, i) => Math.abs(u - [0.255, 0.715][i % 2]) < 1e-8) &&
+  number9Bands.some(mesh => mesh.geometry.attributes.position.count > 0) &&
+  number9Guide?.year === 2011 &&
+  number9Bands.every(mesh => mesh.userData.sourceKeys.includes(number9Guide.id) && mesh.material.map?.isCanvasTexture) &&
+  sevenEight?.roof === 'tiles' && !sevenEight.paintedBands,
+  'The documented number 9 keeps its individual opening rhythm, painted bands and own roof without applying a photograph or modifying the adjacent frontage'
+);
 const placeTags = [];
 model.group.traverse(o => {if (o.userData.territoryPlace) placeTags.push(o.userData.territoryPlace);});
 check(placeTags.length === 2 && new Set(placeTags).size === 2 && placeTags.includes('plaza-mayor') && placeTags.includes('santa-maria'), 'Each monument has exactly one territorial identity in the scene', placeTags);

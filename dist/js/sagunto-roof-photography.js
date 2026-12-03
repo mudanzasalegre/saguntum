@@ -1,4 +1,4 @@
-// Sagunto's roof and ground sheets share the same IGN image, metre grid and GPU texture.
+// Sagunto's roof and ground sheets share the same aerial image, metre grid and GPU texture.
 // Keep the original metric UVs for tile grain, relief and roughness at street level.
 import {Vector4} from 'three';
 
@@ -34,7 +34,7 @@ export function applySaguntoRoofPhotography(buildings,photo,bounds){
      diffuseColor.rgb=mix(diffuseColor.rgb,aerial,weight);`
    );
   };
-  material.customProgramCacheKey=()=>priorKey+'-sagunto-pnoa-roof-1';
+  material.customProgramCacheKey=()=>priorKey+'-sagunto-aerial-roof-2';
   material.needsUpdate=true;
   batches++;
  }

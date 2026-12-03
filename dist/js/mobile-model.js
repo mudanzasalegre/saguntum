@@ -153,12 +153,13 @@ export async function drawMobileModel(canvas,photo,url,anchor,signal,menu,sheet)
  const observer=new ResizeObserver(schedule);observer.observe(canvas);
  signal.addEventListener('abort',()=>{observer.disconnect();cancelAnimationFrame(frame);},{once:true});
  schedule();
- return {triangles:sheet?.interior?nf:nf+512,action,select(point,framed=false,detail=false){
+ return {triangles:sheet?.interior?nf:nf+512,action,select(point,framed=false,detail=false,authored=null){
   cancelMouseLook();
   marker=point?[(point.x-anchor.x)/radius,(point.z-anchor.z)/radius]:null;
-  bank=0;pitch=initialPitch;lift=0;
+  bank=0;pitch=authored?.pitch??initialPitch;lift=0;
+  if(Number.isFinite(authored?.yaw))yaw=authored.yaw;
   const shift=detail ? .62 : framed ? 0 : .9;
   focusX=marker?marker[0]*shift:0;focusZ=marker?marker[1]*shift:0;
-  zoom=detail?1.4:marker&&!framed?1.8:1;schedule();
+  zoom=authored?.zoom??(detail?1.4:marker&&!framed?1.8:1);schedule();
  }};
 }

@@ -24,6 +24,10 @@ Product metadata: https://datos.gob.es/es/catalogo/e00125901-spaignmds-normaliza
 
 WCS: https://wcs-mds.idee.es/mds?request=GetCapabilities&service=WCS&version=2.0.1
 
-The 4,096 × 3,896 PNOA image is resampled for the application. Source capture dates and native pixel resolution of each photograph have not been established.
+PNOA images outside central Sagunto are resampled for the application. Source capture dates and native pixel resolution of each photograph have not been established.
 
 Landmark coordinates, OSM object IDs, source URLs and interpretive placement notes are provided in landmarks.json. No third-party architectural photographs are redistributed as textures.
+
+Central Sagunto ground and editorial roof imagery: **Institut Cartogràfic Valencià, Ortofoto verdadera de la provincia de Valencia 2025, CC BY**, layer 2025PVAL0015_RGB. Cropped and resampled via WMS, capture window March–May 2025. The outer extension and territorial Simulator retain their earlier aerial sources. [Official catalogue](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion).
+
+Exterior of Sagunt station: photographic reference by [Joanbanjo, 2015, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Edifici_de_l%27estaci%C3%B3_de_Sagunt.JPG). Municipal interchange photos consulted as references only. No exterior photographs shipped as wall textures.

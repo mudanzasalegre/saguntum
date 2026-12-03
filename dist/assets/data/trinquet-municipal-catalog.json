@@ -6,7 +6,7 @@
   "era": "PILOTA VALENCIANA",
   "title": "Trinquet Municipal.",
   "region": "sagunto",
-  "description": "La nave de pilota de la Plaça Arse se reconoce desde la ribera norte del Palancia. La visita recorre su volumen exterior y explica cómo se organiza un trinquet, sin presentar una reapertura pública.",
+  "description": "La nave de pilota de la Plaça Arse, con su cubierta a dos aguas, la banda alta de luz y el hastial. El exterior se interpreta a partir de las fotos municipales; no se presenta una reapertura pública.",
   "coordinate": [
     -0.27766796,
     39.68442931
@@ -171,10 +171,301 @@
           39.68442931
         ],
         "height": 11.1,
-        "wall": "#a58468",
-        "cover": "#707775",
+        "wall": "#ad906f",
+        "cover": "#606d68",
         "roof": "gable",
-        "rise": 2.9
+        "rise": 2.9,
+        "wallRole": "context_brick",
+        "roofRole": "context_roof",
+        "cornice": [
+          0.23,
+          0.17
+        ],
+        "corniceColor": "#434d45",
+        "plinth": 1.1,
+        "plinthColor": "#8c8a83",
+        "plinthRole": "context_roof",
+        "trimColor": "#aaa797",
+        "doorColor": "#444643",
+        "skylight": 1.9,
+        "skylightColor": "#a4aaa0",
+        "facades": [
+          {
+            "edge": 11,
+            "openings": [
+              {
+                "u": 0.219,
+                "sill": 0.36,
+                "width": 1.31,
+                "height": 2.38,
+                "kind": "door",
+                "frame": 0.12,
+                "bars": 0,
+                "depth": 0.24
+              },
+              {
+                "u": 0.12,
+                "sill": 6.65,
+                "width": 0.34,
+                "height": 0.45,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.24
+              },
+              {
+                "u": 0.2,
+                "sill": 6.65,
+                "width": 0.34,
+                "height": 0.45,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.24
+              },
+              {
+                "u": 0.31,
+                "sill": 6.65,
+                "width": 0.34,
+                "height": 0.45,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.24
+              },
+              {
+                "u": 0.4,
+                "sill": 6.65,
+                "width": 0.34,
+                "height": 0.45,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.24
+              },
+              {
+                "u": 0.61,
+                "sill": 6.65,
+                "width": 0.34,
+                "height": 0.45,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.24
+              },
+              {
+                "u": 0.72,
+                "sill": 6.65,
+                "width": 0.34,
+                "height": 0.45,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.24
+              },
+              {
+                "u": 0.83,
+                "sill": 6.65,
+                "width": 0.34,
+                "height": 0.45,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.24
+              },
+              {
+                "u": 0.9,
+                "sill": 6.65,
+                "width": 0.34,
+                "height": 0.45,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.24
+              }
+            ]
+          },
+          {
+            "edge": 2,
+            "openings": [
+              {
+                "u": 0.071,
+                "sill": 0.23,
+                "width": 1.4,
+                "height": 2.3,
+                "kind": "door",
+                "frame": 0.1,
+                "bars": 0,
+                "depth": 0.24
+              },
+              {
+                "u": 0.937,
+                "sill": 0.23,
+                "width": 1.54,
+                "height": 2.3,
+                "kind": "door",
+                "frame": 0.1,
+                "bars": 0,
+                "depth": 0.24
+              }
+            ]
+          },
+          {
+            "edge": 8,
+            "openings": [
+              {
+                "u": 0.11,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.165,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.22,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.275,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.33,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.385,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.44,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.495,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.55,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.605,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.66,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.715,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.77,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.825,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              },
+              {
+                "u": 0.88,
+                "sill": 8.92,
+                "width": 3.31,
+                "height": 0.64,
+                "kind": "window",
+                "frame": 0,
+                "bars": 0,
+                "depth": 0.17
+              }
+            ]
+          }
+        ]
       }
     ]
   }

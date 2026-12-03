@@ -30,7 +30,10 @@ const coarseBytes=read('assets/territory/'+terrain.heights);
 const coarse=gridSampler(terrain,new Int16Array(coarseBytes.buffer,coarseBytes.byteOffset,coarseBytes.length/2));
 const [left,top,right,bottom]=terrain.detail.bounds;
 const heightAt=(x,z)=> x>=left&&x<=right&&z>=top&&z<=bottom?fine(x,z):coarse(x,z);
-const specific=process.argv.slice(2);
+const args=process.argv.slice(2);
+const preserveRadii=args.includes('--preserve-radii');
+const specific=args.filter(a=>a!=='--preserve-radii');
+if(preserveRadii&&!specific.length)throw Error('--preserve-radii requires specific visit IDs');
 const places=inventory.places;
 const guides=json('assets/territory/visit-stops.json');
 const previous=new Map(json('assets/mobile/places.json').map(p=>[p.id,p]));
@@ -44,6 +47,8 @@ const castleSheets={
  ciudadela:{coordinate:guides.castle.stops.find(s=>s.id==='ciudadela').coordinate,radius:66}
 };
 function visitRadius(p){
+ const prior=previous.get(p.id)?.radius;
+ if(preserveRadii&&Number.isFinite(prior)&&prior>0)return prior;
  const modelRadius=p.scene?.factory==='createNorthVisit'?inventory.records[p.id].radius:35;
  return Math.ceil(Math.max(35,modelRadius,...guides[p.id].stops.map(s=>{
   const pos=project(...s.coordinate);return Math.hypot(pos.x-p.x,pos.z-p.z)*1.1;
@@ -178,6 +183,14 @@ for(const place of places.filter(p=>!specific.length||specific.includes(p.id))){
   };
   bake(built.group,place.id,place,entry.radius,terrainHeight);
   await exportRegisteredVisit({place,entry,built,guide:guides[place.id],project,heightAt:terrainHeight,bake});
+  if(place.scene.factory==='createNorthVisit'){
+   entry.exteriorViews=Object.fromEntries(stops.map(stop=>{
+    const f=built.site.focuses[stop.id];
+    return [stop.id,{yaw:+Math.atan2(f.offset[0],f.offset[2]).toFixed(4),
+     pitch:Math.max(.18,Math.min(.9,+Math.atan2(f.offset[1],Math.hypot(f.offset[0],f.offset[2])).toFixed(4))),
+     zoom:stop.id==='conjunto'?1.1:1.55}];
+   }));
+  }
   continue;
  }
  const model=await buildHeritageModel(modelId(place.id),{...inventory,heightAt:terrainHeight,project,needed:()=>true,bindVisit:({model,sites})=>{model.bakedSites=sites;}});

@@ -1,0 +1,1273 @@
+{
+  "scope": "Solo caja de auditoría de Sagunto núcleo. No incluye todo el término municipal ni pretende certificar estructuras físicas.",
+  "coordinates": "EPSG:25830 en marco local x=easting−730000, z=4395000−northing",
+  "bounds": [
+    2000,
+    -2500,
+    5000,
+    500
+  ],
+  "sources": "OpenStreetMap contributors ODbL 1.0; rasantes de escena estimadas.",
+  "counts": {
+    "way_ids": 38,
+    "tiled_records": 46,
+    "identified_crossing_groups": 8,
+    "unmatched_way_ids": 20
+  },
+  "groups": [
+    {
+      "id": "palancia-sant-cristofol",
+      "label": "Sant Cristòfol–Barranc de l’Arquet",
+      "evidence": "official-map",
+      "ways": [
+        {
+          "way": "1093754832",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "2_-2",
+              "record": "1093754832:0",
+              "points": [
+                [
+                  2763.1,
+                  -1084.4
+                ],
+                [
+                  2769.1,
+                  -1080.0
+                ],
+                [
+                  2849.7,
+                  -1008.0
+                ]
+              ],
+              "deck": [
+                49.9,
+                49.8,
+                48.47
+              ],
+              "kind": "tertiary",
+              "name": null
+            },
+            {
+              "tile": "2_-2",
+              "record": "1093754832:1",
+              "points": [
+                [
+                  2849.7,
+                  -1008.0
+                ],
+                [
+                  2851.3,
+                  -1006.3
+                ],
+                [
+                  2853.2,
+                  -1002.6
+                ]
+              ],
+              "deck": [
+                48.47,
+                48.44,
+                48.39
+              ],
+              "kind": "tertiary",
+              "name": null
+            }
+          ]
+        },
+        {
+          "way": "87554149",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "2_-2",
+              "record": "87554149:0",
+              "points": [
+                [
+                  2860.2,
+                  -1007.9
+                ],
+                [
+                  2857.7,
+                  -1009.2
+                ],
+                [
+                  2853.3,
+                  -1012.1
+                ]
+              ],
+              "deck": [
+                48.79,
+                48.83,
+                48.91
+              ],
+              "kind": "tertiary",
+              "name": null
+            },
+            {
+              "tile": "2_-2",
+              "record": "87554149:1",
+              "points": [
+                [
+                  2853.3,
+                  -1012.1
+                ],
+                [
+                  2773.6,
+                  -1084.5
+                ],
+                [
+                  2772.1,
+                  -1086.7
+                ],
+                [
+                  2771.2,
+                  -1090.2
+                ]
+              ],
+              "deck": [
+                48.91,
+                50.46,
+                50.5,
+                50.55
+              ],
+              "kind": "tertiary",
+              "name": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palancia-torres-torres",
+      "label": "Torres Torres–Agermanats",
+      "evidence": "official-map",
+      "ways": [
+        {
+          "way": "163690312",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "2_-2",
+              "record": "163690312:1",
+              "points": [
+                [
+                  3000.0,
+                  -1085.7
+                ],
+                [
+                  2970.6,
+                  -1207.9
+                ]
+              ],
+              "deck": [
+                46.84,
+                50.13
+              ],
+              "kind": "pedestrian",
+              "name": null
+            },
+            {
+              "tile": "3_-2",
+              "record": "163690312:0",
+              "points": [
+                [
+                  3000.3,
+                  -1084.5
+                ],
+                [
+                  3000.0,
+                  -1085.7
+                ]
+              ],
+              "deck": [
+                46.81,
+                46.84
+              ],
+              "kind": "pedestrian",
+              "name": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palancia-bru-vidal",
+      "label": "Cronista Santiago Bru i Vidal",
+      "evidence": "official-map",
+      "ways": [
+        {
+          "way": "180732779",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "3_-2",
+              "record": "180732779:0",
+              "points": [
+                [
+                  3509.5,
+                  -1062.0
+                ],
+                [
+                  3542.2,
+                  -1181.9
+                ]
+              ],
+              "deck": [
+                44.3,
+                43.31
+              ],
+              "kind": "tertiary",
+              "name": null
+            }
+          ]
+        },
+        {
+          "way": "180732782",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "3_-2",
+              "record": "180732782:0",
+              "points": [
+                [
+                  3520.1,
+                  -1057.9
+                ],
+                [
+                  3552.6,
+                  -1176.1
+                ]
+              ],
+              "deck": [
+                44.99,
+                43.16
+              ],
+              "kind": "path",
+              "name": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palancia-emili-llueca",
+      "label": "Cronista Emili Llueca",
+      "evidence": "official-map",
+      "ways": [
+        {
+          "way": "1124952339",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "3_-1",
+              "record": "1124952339:1",
+              "points": [
+                [
+                  3872.7,
+                  -1000.0
+                ],
+                [
+                  3861.0,
+                  -959.1
+                ]
+              ],
+              "deck": [
+                40.37,
+                39.34
+              ],
+              "kind": "cycleway",
+              "name": null
+            },
+            {
+              "tile": "3_-2",
+              "record": "1124952339:0",
+              "points": [
+                [
+                  3893.0,
+                  -1071.0
+                ],
+                [
+                  3872.7,
+                  -1000.0
+                ]
+              ],
+              "deck": [
+                42.16,
+                40.37
+              ],
+              "kind": "cycleway",
+              "name": null
+            }
+          ]
+        },
+        {
+          "way": "87552066",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "3_-1",
+              "record": "87552066:1",
+              "points": [
+                [
+                  3865.9,
+                  -1000.0
+                ],
+                [
+                  3855.0,
+                  -961.4
+                ]
+              ],
+              "deck": [
+                41.11,
+                39.9
+              ],
+              "kind": "tertiary",
+              "name": "Pont del Cronista Emilio Llueca"
+            },
+            {
+              "tile": "3_-2",
+              "record": "87552066:0",
+              "points": [
+                [
+                  3887.8,
+                  -1077.0
+                ],
+                [
+                  3865.9,
+                  -1000.0
+                ]
+              ],
+              "deck": [
+                43.53,
+                41.11
+              ],
+              "kind": "tertiary",
+              "name": "Pont del Cronista Emilio Llueca"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palancia-east-road",
+      "label": "Cruce vial oriental del Palancia",
+      "evidence": "map-only",
+      "ways": [
+        {
+          "way": "1232742061",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "4_-1",
+              "record": "1232742061:0",
+              "points": [
+                [
+                  4153.4,
+                  -824.5
+                ],
+                [
+                  4201.3,
+                  -957.3
+                ]
+              ],
+              "deck": [
+                40.6,
+                36.56
+              ],
+              "kind": "path",
+              "name": null
+            }
+          ]
+        },
+        {
+          "way": "78330505",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "4_-1",
+              "record": "78330505:0",
+              "points": [
+                [
+                  4205.7,
+                  -956.3
+                ],
+                [
+                  4158.1,
+                  -823.5
+                ]
+              ],
+              "deck": [
+                36.52,
+                40.18
+              ],
+              "kind": "secondary",
+              "name": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palancia-east-rail",
+      "label": "Vías paralelas sobre el Palancia",
+      "evidence": "aerial-map",
+      "ways": [
+        {
+          "way": "144777742",
+          "network": "rail",
+          "segments": [
+            {
+              "tile": "4_-1",
+              "record": "144777742",
+              "points": [
+                [
+                  4336.6,
+                  -916.7
+                ],
+                [
+                  4276.9,
+                  -803.4
+                ]
+              ],
+              "deck": null,
+              "kind": "rail",
+              "name": null
+            }
+          ]
+        },
+        {
+          "way": "144777743",
+          "network": "rail",
+          "segments": [
+            {
+              "tile": "4_-1",
+              "record": "144777743",
+              "points": [
+                [
+                  4280.7,
+                  -801.5
+                ],
+                [
+                  4340.2,
+                  -914.9
+                ]
+              ],
+              "deck": null,
+              "kind": "rail",
+              "name": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estacio-pasarela",
+      "label": "Pasarela ferroviaria de la estación",
+      "evidence": "aerial-map",
+      "ways": [
+        {
+          "way": "419848193",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "4_-1",
+              "record": "419848193:0",
+              "points": [
+                [
+                  4083.0,
+                  -373.3
+                ],
+                [
+                  4047.1,
+                  -391.9
+                ]
+              ],
+              "deck": [
+                41.2,
+                42.6
+              ],
+              "kind": "footway",
+              "name": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estacio-rolls",
+      "label": "Av. dels Rolls, paso ferroviario y rampas",
+      "evidence": "map-only",
+      "ways": [
+        {
+          "way": "1209036673",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "3_-1",
+              "record": "1209036673:1",
+              "points": [
+                [
+                  4000.0,
+                  -49.4
+                ],
+                [
+                  3975.9,
+                  -64.1
+                ]
+              ],
+              "deck": [
+                37.6,
+                37.43
+              ],
+              "kind": "tertiary",
+              "name": "Avinguda dels Rolls"
+            },
+            {
+              "tile": "4_-1",
+              "record": "1209036673:0",
+              "points": [
+                [
+                  4094.8,
+                  -18.1
+                ],
+                [
+                  4070.4,
+                  -21.4
+                ],
+                [
+                  4043.7,
+                  -28.6
+                ],
+                [
+                  4013.7,
+                  -41.1
+                ],
+                [
+                  4000.0,
+                  -49.4
+                ]
+              ],
+              "deck": [
+                38.2,
+                38.05,
+                37.89,
+                37.69,
+                37.6
+              ],
+              "kind": "tertiary",
+              "name": "Avinguda dels Rolls"
+            }
+          ]
+        },
+        {
+          "way": "568370114",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "3_-1",
+              "record": "568370114:0",
+              "points": [
+                [
+                  3911.9,
+                  -107.1
+                ],
+                [
+                  3894.5,
+                  -118.8
+                ],
+                [
+                  3863.8,
+                  -139.4
+                ]
+              ],
+              "deck": [
+                39.2,
+                39.51,
+                40.07
+              ],
+              "kind": "tertiary",
+              "name": "Avinguda dels Rolls"
+            }
+          ]
+        },
+        {
+          "way": "568370115",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "3_-1",
+              "record": "568370115:0",
+              "points": [
+                [
+                  3863.8,
+                  -139.4
+                ],
+                [
+                  3846.7,
+                  -153.9
+                ]
+              ],
+              "deck": [
+                40.07,
+                42.28
+              ],
+              "kind": "tertiary",
+              "name": "Avinguda dels Rolls"
+            }
+          ]
+        },
+        {
+          "way": "78343272",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "3_-1",
+              "record": "78343272:0",
+              "points": [
+                [
+                  3975.9,
+                  -64.1
+                ],
+                [
+                  3911.9,
+                  -107.1
+                ]
+              ],
+              "deck": [
+                37.43,
+                39.2
+              ],
+              "kind": "tertiary",
+              "name": "Avinguda dels Rolls"
+            }
+          ]
+        },
+        {
+          "way": "78343317",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "3_-1",
+              "record": "78343317:0",
+              "points": [
+                [
+                  3842.5,
+                  -142.9
+                ],
+                [
+                  3972.1,
+                  -56.4
+                ]
+              ],
+              "deck": [
+                42.54,
+                37.89
+              ],
+              "kind": "tertiary",
+              "name": "Avinguda dels Rolls"
+            }
+          ]
+        },
+        {
+          "way": "78343336",
+          "network": "roads",
+          "segments": [
+            {
+              "tile": "3_-1",
+              "record": "78343336:0",
+              "points": [
+                [
+                  3972.1,
+                  -56.4
+                ],
+                [
+                  4000.0,
+                  -39.2
+                ]
+              ],
+              "deck": [
+                37.89,
+                37.96
+              ],
+              "kind": "tertiary",
+              "name": "Avinguda dels Rolls"
+            },
+            {
+              "tile": "4_-1",
+              "record": "78343336:1",
+              "points": [
+                [
+                  4000.0,
+                  -39.2
+                ],
+                [
+                  4011.3,
+                  -32.3
+                ],
+                [
+                  4042.7,
+                  -19.2
+                ],
+                [
+                  4069.7,
+                  -12.6
+                ],
+                [
+                  4083.4,
+                  -10.9
+                ],
+                [
+                  4094.4,
+                  -9.6
+                ]
+              ],
+              "deck": [
+                37.96,
+                37.99,
+                38.08,
+                38.14,
+                38.17,
+                38.2
+              ],
+              "kind": "tertiary",
+              "name": "Avinguda dels Rolls"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unmatched": [
+    {
+      "way": "30885003",
+      "network": "rail",
+      "segments": [
+        {
+          "tile": "3_0",
+          "record": "30885003",
+          "points": [
+            [
+              3561.7,
+              201.2
+            ],
+            [
+              3580.0,
+              216.5
+            ]
+          ],
+          "deck": null,
+          "kind": "rail",
+          "name": null
+        }
+      ]
+    },
+    {
+      "way": "30885005",
+      "network": "rail",
+      "segments": [
+        {
+          "tile": "3_0",
+          "record": "30885005",
+          "points": [
+            [
+              3651.3,
+              125.7
+            ],
+            [
+              3616.9,
+              131.6
+            ]
+          ],
+          "deck": null,
+          "kind": "rail",
+          "name": null
+        }
+      ]
+    },
+    {
+      "way": "311094611",
+      "network": "rail",
+      "segments": [
+        {
+          "tile": "4_-2",
+          "record": "311094611",
+          "points": [
+            [
+              4410.7,
+              -1058.9
+            ],
+            [
+              4404.7,
+              -1047.3
+            ]
+          ],
+          "deck": null,
+          "kind": "rail",
+          "name": null
+        }
+      ]
+    },
+    {
+      "way": "311094612",
+      "network": "rail",
+      "segments": [
+        {
+          "tile": "4_-2",
+          "record": "311094612",
+          "points": [
+            [
+              4408.3,
+              -1045.5
+            ],
+            [
+              4414.6,
+              -1057.7
+            ]
+          ],
+          "deck": null,
+          "kind": "rail",
+          "name": null
+        }
+      ]
+    },
+    {
+      "way": "411110606",
+      "network": "rail",
+      "segments": [
+        {
+          "tile": "3_0",
+          "record": "411110606",
+          "points": [
+            [
+              3023.8,
+              154.5
+            ],
+            [
+              3016.0,
+              154.8
+            ]
+          ],
+          "deck": null,
+          "kind": "rail",
+          "name": null
+        }
+      ]
+    },
+    {
+      "way": "411110608",
+      "network": "rail",
+      "segments": [
+        {
+          "tile": "3_0",
+          "record": "411110608",
+          "points": [
+            [
+              3345.5,
+              142.4
+            ],
+            [
+              3335.9,
+              142.7
+            ]
+          ],
+          "deck": null,
+          "kind": "rail",
+          "name": null
+        }
+      ]
+    },
+    {
+      "way": "411110609",
+      "network": "rail",
+      "segments": [
+        {
+          "tile": "2_0",
+          "record": "411110609",
+          "points": [
+            [
+              2261.8,
+              41.2
+            ],
+            [
+              2252.4,
+              37.9
+            ]
+          ],
+          "deck": null,
+          "kind": "rail",
+          "name": null
+        }
+      ]
+    },
+    {
+      "way": "1239682552",
+      "network": "roads",
+      "segments": [
+        {
+          "tile": "2_0",
+          "record": "1239682552:0",
+          "points": [
+            [
+              2822.1,
+              373.3
+            ],
+            [
+              2831.0,
+              377.5
+            ]
+          ],
+          "deck": [
+            40.09,
+            40.81
+          ],
+          "kind": "cycleway",
+          "name": "Via Verda Ojos Negros"
+        }
+      ]
+    },
+    {
+      "way": "127921950",
+      "network": "roads",
+      "segments": [
+        {
+          "tile": "4_-1",
+          "record": "127921950:0",
+          "points": [
+            [
+              4457.0,
+              -602.1
+            ],
+            [
+              4497.2,
+              -534.7
+            ]
+          ],
+          "deck": [
+            40.42,
+            39.83
+          ],
+          "kind": "tertiary",
+          "name": "Carretera de Sagunt al Puerto"
+        }
+      ]
+    },
+    {
+      "way": "127921960",
+      "network": "roads",
+      "segments": [
+        {
+          "tile": "4_-1",
+          "record": "127921960:0",
+          "points": [
+            [
+              4440.7,
+              -629.3
+            ],
+            [
+              4457.0,
+              -602.1
+            ]
+          ],
+          "deck": [
+            41.93,
+            40.42
+          ],
+          "kind": "tertiary",
+          "name": "Carretera de Sagunt al Puerto"
+        }
+      ]
+    },
+    {
+      "way": "1346226812",
+      "network": "roads",
+      "segments": [
+        {
+          "tile": "3_0",
+          "record": "1346226812:0",
+          "points": [
+            [
+              3032.5,
+              472.6
+            ],
+            [
+              3039.5,
+              475.9
+            ]
+          ],
+          "deck": [
+            36.27,
+            34.67
+          ],
+          "kind": "cycleway",
+          "name": null
+        }
+      ]
+    },
+    {
+      "way": "1422472082",
+      "network": "roads",
+      "segments": [
+        {
+          "tile": "2_-2",
+          "record": "1422472082:0",
+          "points": [
+            [
+              2790.2,
+              -1058.1
+            ],
+            [
+              2803.3,
+              -1046.4
+            ]
+          ],
+          "deck": [
+            43.2,
+            43.38
+          ],
+          "kind": "footway",
+          "name": null
+        }
+      ]
+    },
+    {
+      "way": "1464542290",
+      "network": "roads",
+      "segments": [
+        {
+          "tile": "3_0",
+          "record": "1464542290:0",
+          "points": [
+            [
+              3021.2,
+              151.5
+            ],
+            [
+              3021.1,
+              156.7
+            ]
+          ],
+          "deck": [
+            43.66,
+            43.4
+          ],
+          "kind": "unclassified",
+          "name": "Camí de Llíria"
+        }
+      ]
+    },
+    {
+      "way": "166563353",
+      "network": "roads",
+      "segments": [
+        {
+          "tile": "4_-2",
+          "record": "166563353:0",
+          "points": [
+            [
+              4845.7,
+              -1843.6
+            ],
+            [
+              4810.5,
+              -1850.8
+            ]
+          ],
+          "deck": [
+            40.52,
+            40.98
+          ],
+          "kind": "unclassified",
+          "name": "Camí de la Torreta"
+        }
+      ]
+    },
+    {
+      "way": "28874315",
+      "network": "roads",
+      "segments": [
+        {
+          "tile": "2_-2",
+          "record": "28874315:1",
+          "points": [
+            [
+              2809.3,
+              -2000.0
+            ],
+            [
+              2844.2,
+              -1970.8
+            ]
+          ],
+          "deck": [
+            70.19,
+            70.19
+          ],
+          "kind": "tertiary",
+          "name": null
+        },
+        {
+          "tile": "2_-3",
+          "record": "28874315:0",
+          "points": [
+            [
+              2758.9,
+              -2042.1
+            ],
+            [
+              2809.3,
+              -2000.0
+            ]
+          ],
+          "deck": [
+            70.19,
+            70.19
+          ],
+          "kind": "tertiary",
+          "name": null
+        }
+      ]
+    },
+    {
+      "way": "462570950",
+      "network": "roads",
+      "segments": [
+        {
+          "tile": "4_-1",
+          "record": "462570950:0",
+          "points": [
+            [
+              4179.6,
+              -638.2
+            ],
+            [
+              4200.0,
+              -626.1
+            ]
+          ],
+          "deck": [
+            42.17,
+            41.51
+          ],
+          "kind": "path",
+          "name": null
+        }
+      ]
+    },
+    {
+      "way": "554575427",
+      "network": "roads",
+      "segments": [
+        {
+          "tile": "2_-2",
+          "record": "554575427:0",
+          "points": [
+            [
+              2408.7,
+              -1698.6
+            ],
+            [
+              2423.1,
+              -1707.6
+            ]
+          ],
+          "deck": [
+            68.33,
+            68.92
+          ],
+          "kind": "secondary",
+          "name": null
+        }
+      ]
+    },
+    {
+      "way": "78330506",
+      "network": "roads",
+      "segments": [
+        {
+          "tile": "4_-1",
+          "record": "78330506:0",
+          "points": [
+            [
+              4263.5,
+              -736.0
+            ],
+            [
+              4398.7,
+              -665.8
+            ],
+            [
+              4424.7,
+              -648.3
+            ],
+            [
+              4440.7,
+              -629.3
+            ]
+          ],
+          "deck": [
+            40.22,
+            41.47,
+            41.73,
+            41.93
+          ],
+          "kind": "tertiary",
+          "name": "Carretera de Sagunt al Puerto"
+        }
+      ]
+    },
+    {
+      "way": "78330507",
+      "network": "roads",
+      "segments": [
+        {
+          "tile": "4_-1",
+          "record": "78330507:0",
+          "points": [
+            [
+              4194.8,
+              -771.8
+            ],
+            [
+              4241.2,
+              -747.6
+            ]
+          ],
+          "deck": [
+            39.87,
+            40.39
+          ],
+          "kind": "tertiary",
+          "name": "Carretera de Sagunt al Puerto"
+        }
+      ]
+    },
+    {
+      "way": "78330508",
+      "network": "roads",
+      "segments": [
+        {
+          "tile": "4_-1",
+          "record": "78330508:0",
+          "points": [
+            [
+              4241.2,
+              -747.6
+            ],
+            [
+              4263.5,
+              -736.0
+            ]
+          ],
+          "deck": [
+            40.39,
+            40.22
+          ],
+          "kind": "tertiary",
+          "name": "Carretera de Sagunt al Puerto"
+        }
+      ]
+    }
+  ]
+}

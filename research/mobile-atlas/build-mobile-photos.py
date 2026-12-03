@@ -1,5 +1,6 @@
 """Bake north-up PNOA map sheets for the model footprint. Run after build-mobile-models.mjs."""
 import json
+import math
 import struct
 import subprocess
 from PIL import ImageDraw
@@ -30,6 +31,9 @@ base = Image.open(root/"territory/landscape/territory.jpg").convert("RGB")
 l,t,r,b = world["bounds"]
 core = world["terrain"]["detail"]
 core_image = None
+photo_index = root/"territory"/"surface-photo"
+photo_tiles = json.loads((photo_index/"index.json").read_text())["sheets"]
+realism_visits = {"trinquet-municipal", "ermita-sant-cristofol", "alqueria-aigua-fresca"}
 def room_plan(mesh_file, destination, size=384):
     data = mesh_file.read_bytes()
     _, vertices, faces = struct.unpack_from("<fHH", data)
@@ -50,12 +54,13 @@ for place,(o,e,n) in zip(places,frames):
     if place.get('interior'):
         room_plan(out/(place["id"]+".mesh"), out/(place["id"]+".webp"))
         continue
-    size = 320 if place.get('detail') else 208
+    detailed = place["id"] in realism_visits
+    size = 336 if detailed else 320 if place.get('detail') else 208
     radius, = struct.unpack("<f",(out/(place["id"]+".mesh")).read_bytes()[:4])
     x,z = o["x"],o["z"]
     bounds = (l,t,r,b)
     chosen = base
-    if place["id"] in {"trinquet-municipal", "ermita-sant-cristofol", "alqueria-aigua-fresca"}:
+    if detailed:
         if core_image is None:
             core_image = Image.open(root/"territory"/core["texture"]).convert("RGB")
         bounds, chosen = core["bounds"], core_image
@@ -85,4 +90,16 @@ for place,(o,e,n) in zip(places,frames):
             affine=(pu[0]-p0[0],pv[0]-p0[0],p0[0],pu[1]-p0[1],pv[1]-p0[1],p0[1])
             overlay=src.convert("RGBA").transform((size,size),Image.Transform.AFFINE,affine,Image.Resampling.BILINEAR)
             background.paste(overlay,mask=overlay.getchannel("A"))
-    background.save(out/(place["id"]+".webp"),quality=55,method=6)
+    if detailed:
+        # Draw the same georeferenced PNOA tiles as the Simulator. Sample
+        # into the existing map window to keep the mobile payload small.
+        for i in range(math.floor((x-radius)/512),math.floor((x+radius)/512)+1):
+            for j in range(math.floor((z-radius)/512),math.floor((z+radius)/512)+1):
+                key=f"{i}_{j}"
+                if key not in photo_tiles: continue
+                with Image.open(photo_index/(key+".webp")) as tile:
+                    sx,sz=tile.width/512,tile.height/512
+                    rect=((x-radius-i*512)*sx,(z-radius-j*512)*sz,(x+radius-i*512)*sx,(z+radius-j*512)*sz)
+                    overlay=tile.convert("RGBA").transform((size,size),Image.Transform.EXTENT,rect,Image.Resampling.BILINEAR)
+                    background.paste(overlay,mask=overlay.getchannel("A"))
+    background.save(out/(place["id"]+".webp"),quality=57 if detailed else 55,method=6)

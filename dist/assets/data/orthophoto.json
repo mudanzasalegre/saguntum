@@ -1,7 +1,7 @@
 {
-  "source": "PNOA Máxima Actualidad · IGN/CNIG",
-  "source_url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A4326&bbox=39.6691185770751%2C-0.28908833592549016%2C39.686635644987426%2C-0.2651608741915377&width=4096&height=3896&format=image%2Fjpeg",
-  "attribution": "© PNOA · Instituto Geográfico Nacional",
+  "source": "Ortofoto verdadera 2025 · Institut Cartogràfic Valencià",
+  "source_url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:4326&BBOX=-0.28908833592549016,39.6691185770751,-0.2651608741915377,39.686635644987426&WIDTH=4096&HEIGHT=3896&FORMAT=image%2Fjpeg",
+  "attribution": "Institut Cartogràfic Valencià · Ortofoto verdadera 2025 (CC BY). Recorte WMS reproyectado y remuestreado.",
   "geographicBounds": {
     "west": -0.28908833592549016,
     "south": 39.6691185770751,
@@ -16,10 +16,15 @@
   },
   "width": 4096,
   "height": 3896,
-  "retrieved": "2026-11-19",
-  "note": "Retrieval date, not photograph date. 0.5 m application pixels do not establish the native resolution or capture date of every photograph in the mosaic.",
+  "retrieved": "2026-12-03",
+  "note": "La textura Atlas se sirve a ~0,50 m/píxel, no a 15 cm. No certifica el estado de obras de 2026. La extensión exterior conserva PNOA.",
   "application_pixel_spacing_m": {
     "x": 0.50048828125,
     "z": 0.5005133470225873
-  }
+  },
+  "source_capture": [
+    "2025-03-30",
+    "2025-05-24"
+  ],
+  "native_pixel_spacing_m": 0.15
 }

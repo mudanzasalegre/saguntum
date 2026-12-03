@@ -1,0 +1,40 @@
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {registerThreeTestLoader} from './three-test-loader.mjs';
+registerThreeTestLoader();
+const {createStationContext,stationReplacements}=await import('../dist/js/sagunto-station-context.js');
+const {normalizeDecks,atlasBridgeDecks}=await import('../dist/js/sagunto-urban-extension.js');
+const load=p=>JSON.parse(readFileSync(new URL('../dist/'+p,import.meta.url)));
+const project=(lon,lat)=>({x:(lon+.278)*85700,z:(39.679-lat)*111320});
+const buildings=load('assets/data/cartography.json').buildings;
+test('station scene reuses seven existing footprints, and real rail alignment is separate',()=>{
+ const route={coordinates:[[-.2715,39.6758],[-.2717,39.6753]]};
+ const bridge={...route,bridge:true};
+ const args={buildings,rail:[route,route,bridge],project,heightAt:()=>40};
+ const built=createStationContext(args);
+ assert.deepEqual(built.usedIds,stationReplacements);
+ assert.equal(built.stats.stationParts,6);
+ assert.equal(built.stats.canopyParts,3);
+ assert.ok(built.stats.openings>=32);
+ assert.equal(built.stats.railSegments,createStationContext({...args,rail:[route]}).stats.railSegments);
+ assert.equal(createStationContext({...args,rail:[bridge]}).stats.railSegments,0);
+ assert.equal(createStationContext({...args,inside:()=>false}).group.children.length,0);
+ assert.ok(built.group.children.every(m=>m.geometry.getAttribute('position').array.every(Number.isFinite)));
+});
+test('orthophoto-confirmed station crossing adds a truss without changing deck elevation',()=>{
+ const def={width:3.4,grade:[40,40],coordinates:[[0,0],[35,0]]};
+ const xy=(x,z)=>({x,z});
+ const plain=atlasBridgeDecks([{...def,id:'other'}],xy);
+ const station=atlasBridgeDecks([{...def,id:'419848193:0'}],xy);
+ assert.equal(station.group.children.length,plain.group.children.length+1);
+ assert.equal(station.heightAt(15,1),plain.heightAt(15,1));
+ assert.equal(normalizeDecks([{...def,id:'419848193:0'}],xy).length,1);
+});
+test('central aerial retains its bounding box and texture budget and attributes ICV',()=>{
+ const row=load('assets/data/orthophoto.json');
+ assert.deepEqual([row.width,row.height],[4096,3896]);
+ assert.deepEqual(row.bounds,{minX:-950,maxX:1100,minZ:-850,maxZ:1100});
+ assert.equal(row.native_pixel_spacing_m,.15);
+ assert.ok(row.attribution.includes('Institut Cartogràfic Valencià'));
+});
