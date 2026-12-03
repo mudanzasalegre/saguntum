@@ -46,11 +46,69 @@ test('the real Sagunto package decodes into finite drawable geometry',async()=>{
  const heightAt=terrainSampler({base:{...w.terrain,data:new Int16Array(bytes.buffer,bytes.byteOffset,bytes.byteLength/2)}});
  const file=readFileSync(new URL('aerial-buildings/sagunto.bin',root));
  const chunks=await aerialGeometry(new Response(file),heightAt);
- assert.equal(chunks.reduce((n,c)=>n+c.rows.length,0),5830);
+ assert.equal(chunks.reduce((n,c)=>n+c.rows.length,0),6301);
  for(const c of chunks){
   assert.ok(c.position.every(Number.isFinite));
   assert.equal(c.position.length,c.normal.length);assert.equal(c.position.length,c.color.length);
   assert.ok(c.index.every(i=>i<c.position.length/3));
   assert.ok(c.rows.every(b=>b.end>b.start&&(b.end-b.start)%3===0));
  }
+});
+
+test('the aerial model retains regional facade evidence and measured roof profiles',()=>{
+ const fabricBySector=new Map();
+ let elevations=0,withEra=0,gables=0,planes=0;
+ for(const name of ['skyline','sagunto','puerto','municipio']){
+  for(const [sector,rows] of Object.entries(load(name))){
+   const [sx,sz]=sector.split('_').map(Number),local=sx*500>1800&&sx*500<5600&&sz*500>-2500&&sz*500<1000;
+   if(!local){assert.ok(rows.every(r=>r.length===5));continue;}
+   if(!fabricBySector.has(sector)){
+    const block=Math.floor(sx/8)+'_'+Math.floor(sz/8);
+    const original=JSON.parse(gunzipSync(readFileSync(new URL('building-fabric/'+block+'.bin',root))));
+    fabricBySector.set(sector,new Map(original[sector].map(r=>[r[0],r])));
+   }
+   for(const [raw,,,,,facade,profile] of rows){
+    const original=fabricBySector.get(sector).get(raw.startsWith(':')?raw.slice(1):'cat-'+raw);
+    assert.ok(original);
+    assert.equal(Number.isInteger(facade),true);
+    assert.equal(Boolean(facade>>3),Boolean(original[4]));
+    if(facade>>3)withEra++;
+    elevations++;
+    assert.equal(Boolean(profile),Boolean(original[3]));
+    if(profile){
+     assert.deepEqual([profile[0],profile[1],profile[3]],[original[3][0],original[3][1],original[3][3]]);
+     if(profile[2]===null)planes++;else gables++;
+    }
+   }
+  }
+ }
+ assert.deepEqual([elevations,withEra,gables,planes],[6898,6818,51,16]);
+});
+
+test('a measured aerial ridge meets both gable walls and preserves an open courtyard',async()=>{
+ const {gzipSync}=await import('node:zlib');
+ const {aerialGeometry}=await import('../dist/js/territory-building-aerial.js');
+ // Half-metre XY: exterior 20 x 12 m, courtyard 4 x 4 m.
+ const loops=[[0,0,40,0,40,24,0,24],[16,8,16,16,24,16,24,8]];
+ const parcels={'0_0':[['example',110,0xc0ad98,0,loops,8,[1,0,0,.3]]]};
+ const [mesh]=await aerialGeometry(new Response(gzipSync(JSON.stringify(parcels))),()=>0);
+ let area=0,positive=false,negative=false;
+ const wallPeaks=new Set();
+ const p=i=>mesh.position.subarray(i*3,i*3+3);
+ for(let t=0;t<mesh.index.length;t+=3){
+  const indices=mesh.index.subarray(t,t+3),[a,b,c]=[...indices].map(p);
+  const nx=mesh.normal[indices[0]*3],ny=mesh.normal[indices[0]*3+1],nz=mesh.normal[indices[0]*3+2];
+  const bx=b[0]-a[0],by=b[1]-a[1],bz=b[2]-a[2],cx=c[0]-a[0],cy=c[1]-a[1],cz=c[2]-a[2];
+  const gx=by*cz-bz*cy,gy=bz*cx-bx*cz,gz=bx*cy-by*cx;
+  assert.ok(nx*gx+ny*gy+nz*gz>0,'winding agrees with outward normal');
+  if(ny===0){
+   for(const v of [a,b,c])if(v[0]===10&&v[1]===11)wallPeaks.add(v[2]);
+   continue;
+  }
+  assert.ok(ny>0);area+=gy/2;positive||=nx>0;negative||=nx<0;
+  for(const v of [a,b,c])assert.ok(Math.abs(v[1]-(11-Math.abs(v[0]-10)*.3))<1e-5);
+ }
+ assert.equal(area,20*12-4*4);
+ assert.ok(positive&&negative);
+ assert.deepEqual([...wallPeaks].sort((a,b)=>a-b),[0,4,8,12]);
 });

@@ -369,7 +369,7 @@ function preset(name,near=false){
   const target=(near&&part?.closeTarget||part?.target)?.clone()||points[name]?.clone()||new THREE.Vector3(...(isTheatre?[0,94,235]:isChurch?[-94,85,-4]:isPlaza?[-54,55,-48]:isJuderia?[-45,72,89]:isCalvario?[-250,95,95]:[-110,143,345]));
   const off=new THREE.Vector3(...(near?(part?.closeOffset||part?.offset||(isTheatre?[58,55,-75]:isChurch?[-56,45,-65]:isPlaza?[15,16,-27]:isJuderia?[24,26,-32]:isCalvario?[32,24,-48]:[220,260,-330])):part?.offset||(isTheatre?[110,140,-175]:isChurch?[-110,135,-150]:isPlaza?[60,72,-80]:isJuderia?[92,115,-112]:isCalvario?[85,95,-135]:[350,420,-530])));
   let fov=part?.fov||38;
-  if((selected==='glorieta'||selected==='ayuntamiento')&&part?.fitBounds===false){
+  if((selected==='glorieta'||selected==='ayuntamiento'||part?.id==='plaza-carrer-major')&&part?.fitBounds===false){
    // The guide and navigation occupy part of the canvas. Preserve the authored
    // pedestrian viewpoint while the visible part of the image gets its intended angle.
    const frame=castleFrame(),ratio=Math.min(1,Math.min(frame.width,frame.height)/innerHeight);

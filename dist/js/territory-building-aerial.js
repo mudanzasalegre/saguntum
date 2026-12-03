@@ -1,7 +1,15 @@
 import {Color,ShapeUtils,Vector2} from '../assets/vendor/three.core.js';
+import {roofFabric} from './territory-building-roof.js';
+import {buildingStyle} from './territory-building-style.js';
 
-// Exact half-metre XY, encoded per 500 m sector. At long distance normals and
-// two vertex colours suffice. All triangulation and elevation sampling is off-thread.
+const uses=['residential','industrial','agriculture','detached','retail','office','publicServices'];
+// Representatives of the intervals tested by buildingStyle. They select a
+// finish only; the street-level fabric holds the individual cadastral dates.
+const epochs=[null,1930,1945,1970,1995,2005];
+
+// Exact half-metre XY, encoded per 500 m sector. Long-distance triangles
+// keep byte normals and colours. Geometry and illumination-facing normals
+// are generated in the same worker as the local, detailed buildings.
 export async function aerialGeometry(response,heightAt){
   const inflated=response.body.pipeThrough(new DecompressionStream('gzip'));
   const parcels=await new Response(inflated).json(),groups=new Map();
@@ -15,7 +23,7 @@ export async function aerialGeometry(response,heightAt){
       g.position.push(x,y,z);g.normal.push(Math.round(nx*127),Math.round(ny*127),Math.round(nz*127));
       g.color.push(Math.round(c.r*255),Math.round(c.g*255),Math.round(c.b*255));
     }
-    for(const [raw,h,tint,usage,loops] of records){
+    for(const [raw,h,tint,usage,loops,facade,profile] of records){
       const rings=loops.map(flat=>{
         const loop=[];
         for(let i=0;i<flat.length;i+=2)loop.push(new Vector2(flat[i]*.5+sx*500,flat[i+1]*.5+sz*500));
@@ -24,26 +32,58 @@ export async function aerialGeometry(response,heightAt){
       const outer=rings[0],ground=outer.map(p=>heightAt(p.x,p.y)).sort((a,b)=>a-b);
       const top=Math.max(ground[ground.length>>1]+h*.1,ground.at(-1)+.6);
       const shade=raw.charCodeAt(3)%4,brick=usage===0?['#cdbfac','#ccb59c','#dfd7c2','#d0bdac'][shade]:'#b6b7ab';
-      wall.set(brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);
+      const minX=Math.min(...outer.map(p=>p.x)),maxX=Math.max(...outer.map(p=>p.x));
+      const minZ=Math.min(...outer.map(p=>p.y)),maxZ=Math.max(...outer.map(p=>p.y));
+      const x=(minX+maxX)/2,z=(minZ+maxZ)/2,id=raw[0]===':'?raw.slice(1):'cat-'+raw;
+      const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,h*.1,epochs[facade>>3]);
+      wall.set(style?.finish||brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);
       const base=g.position.length/3,begin=g.index.length;
-      let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity;
-      for(const loop of rings)for(const {x,y:z} of loop){
-        vertex(x,top,z,0,1,0,roof);
-        minX=Math.min(minX,x);maxX=Math.max(maxX,x);minZ=Math.min(minZ,z);maxZ=Math.max(maxZ,z);
+      let cover;
+      if(profile){
+        // Use the same LiDAR fit, clipping and courtyard tessellation as the
+        // close LOD. Store one normal per plane, including opposite slopes.
+        const polygon=rings.map(r=>r.map(p=>[p.x,p.y]));
+        cover=roofFabric({rings:polygon,profile,roof:top,height:h*.1,groundHigh:ground.at(-1),style,lid:roof,x,z,
+          face(points,heights){
+            const first=g.position.length/3,ax=points[0][0],az=points[0][1],ay=heights[0];
+            const bx=points[1][0]-ax,bz=points[1][1]-az,by=heights[1]-ay;
+            const cx=points[2][0]-ax,cz=points[2][1]-az,cy=heights[2]-ay;
+            const nx=cy*bz-cz*by,ny=cz*bx-cx*bz,nz=cx*by-cy*bx;
+            const length=Math.hypot(nx,ny,nz);
+            if(length<.000001)return;
+            for(let i=0;i<points.length;i++)vertex(points[i][0],heights[i],points[i][1],nx/length,ny/length,nz/length,roof);
+            for(let i=1;i<points.length-1;i++)g.index.push(first,first+i+1,first+i);
+          }});
+      }else{
+        for(const loop of rings)for(const p of loop)vertex(p.x,top,p.y,0,1,0,roof);
+        for(const [a,b,c] of ShapeUtils.triangulateShape(outer,rings.slice(1)))g.index.push(base+c,base+b,base+a);
       }
-      for(const [a,b,c] of ShapeUtils.triangulateShape(outer,rings.slice(1)))g.index.push(base+c,base+b,base+a);
       for(const [ri,loop] of rings.entries()){
         const sign=(ShapeUtils.isClockWise(loop)?-1:1)*(ri===0?1:-1);
         for(let i=0;i<loop.length;i++){
           const a=loop[i],b=loop[(i+1)%loop.length],dx=b.x-a.x,dz=b.y-a.y,len=Math.hypot(dx,dz);
           if(len<.01)continue;
-          const nx=sign*dz/len,nz=-sign*dx/len,k=g.position.length/3;
-          vertex(a.x,heightAt(a.x,a.y)-1.2,a.y,nx,0,nz,wall);vertex(b.x,heightAt(b.x,b.y)-1.2,b.y,nx,0,nz,wall);
-          vertex(b.x,top,b.y,nx,0,nz,wall);vertex(a.x,top,a.y,nx,0,nz,wall);
-          if(sign>0)g.index.push(k,k+2,k+1,k,k+3,k+2);else g.index.push(k,k+1,k+2,k,k+2,k+3);
+          const nx=sign*dz/len,nz=-sign*dx/len;
+          const wallSegment=(p,q,yp,yq)=>{
+            const k=g.position.length/3;
+            vertex(p.x,yp,p.y,nx,0,nz,wall);vertex(q.x,yq,q.y,nx,0,nz,wall);
+            vertex(q.x,cover?cover.at([q.x,q.y]):top,q.y,nx,0,nz,wall);
+            vertex(p.x,cover?cover.at([p.x,p.y]):top,p.y,nx,0,nz,wall);
+            if(sign>0)g.index.push(k,k+2,k+1,k,k+3,k+2);else g.index.push(k,k+1,k+2,k,k+2,k+3);
+          };
+          const ya=heightAt(a.x,a.y)-1.2,yb=heightAt(b.x,b.y)-1.2;
+          if(cover?.crest){
+            const da=cover.crest([a.x,a.y]),db=cover.crest([b.x,b.y]);
+            if(da*db<0){
+              const f=da/(da-db),mid=a.clone().lerp(b,f),ym=ya+(yb-ya)*f;
+              wallSegment(a,mid,ya,ym);wallSegment(mid,b,ym,yb);
+              continue;
+            }
+          }
+          wallSegment(a,b,ya,yb);
         }
       }
-      g.rows.push({id:raw[0]===':'?raw.slice(1):'cat-'+raw,sector,x:(minX+maxX)/2,z:(minZ+maxZ)/2,start:begin,end:g.index.length});
+      g.rows.push({id,sector,x,z,start:begin,end:g.index.length});
     }
   }
   return [...groups.values()].map(g=>({rows:g.rows,position:new Float32Array(g.position),normal:new Int8Array(g.normal),

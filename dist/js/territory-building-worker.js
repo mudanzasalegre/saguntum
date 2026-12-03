@@ -1,3 +1,4 @@
+import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
 import {BufferAttribute,BufferGeometry,Color} from '../assets/vendor/three.core.js';
 import {terrainSampler,insideRing} from './territory-coordinates.js';
 import {buildingStyle,baysOn,edgeSeed} from './territory-building-style.js';
@@ -104,6 +105,19 @@ function build(buildings,overview,profiles,fine=false){
         if(!classes){
           const shared=occupied&&[.25,.5,.75].filter(t=>occupied(a[0]+dx*t+nx*.32,a[1]+dz*t+nz*.32,b)).length>=2;
           classes=shared?'s':'f';
+        }
+        const front=ri===0&&majorFront(b.id,i,'territory');
+        if(front){
+          // Keep the solid boundary, and suppress procedural windows and nearby
+          // instanced balconies on every subsegment of this surveyed front.
+          classes='s';
+          emitMajorFront(front,b.id,outer,sign,heightAt,(x,z)=>cover.at([x,z]),(points,tint)=>{
+            const start=positions.length/3,colour=new Color(tint);
+            for(const [x,y,z] of points){
+              vertex(x,y,z,0,0,(x-a[0])*dx/len+(z-a[1])*dz/len,y-floor,colour,0,-4,style.seed);
+            }
+            indices.push(start,start+1,start+2,start,start+2,start+3);
+          });
         }
         const entrance=fabric?(ri===0&&fabric[2]?.[0]===i?Math.min(bays-1,Math.floor(fabric[2][1]*bays)):-1):seed%bays;
         let modes='';

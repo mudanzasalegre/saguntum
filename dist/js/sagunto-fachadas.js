@@ -87,6 +87,37 @@ export function saguntoJoineryTexture(){
  return tex;
 }
 
+// The previous binary cutout filled whole street fronts once a window bay
+// was smaller than a few pixels. Blend linear coverage against the underlying
+// opaque masonry and retire panes before several opposing walls share a pixel.
+export function saguntoJoineryMaterial(){
+ const material=new T.MeshStandardMaterial({map:saguntoJoineryTexture(),transparent:true,
+  alphaTest:.015,depthWrite:false,forceSinglePass:true,side:T.DoubleSide,roughness:.72,
+  polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+ material.onBeforeCompile=shader=>{
+  shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+   vec2 bayFootprint=fwidth(vMapUv)*vec2(6.0,8.0);
+   float bayPixels=1.0/max(0.001,max(bayFootprint.x,bayFootprint.y));
+   diffuseColor.a*=smoothstep(1.35,5.0,bayPixels);`);
+ };
+ material.customProgramCacheKey=()=>'sagunto-window-coverage-2';
+ return material;
+}
+
+// Alpha extents in the 256px joinery cells, including jambs, shopfronts and
+// shutters. Clipping the quads here also keeps the surround solid at long range.
+export function joineryBounds(family,row){
+ const variant=row%4,shutters=(family===0||family===4)&&row>=4;
+ let l,r,t,b;
+ if(family===3)[l,r,t,b]=variant===2?[29,226,46,250]:[6,251,42,114];
+ else if(variant===2)[l,r,t,b]=[family===0||family===4?73:58,family===0||family===4?195:210,41,256];
+ else if(variant===3&&shutters)[l,r,t,b]=[11,246,50,186];
+ else if(variant===1&&shutters)[l,r,t,b]=[15,242,family===0?31:43,190];
+ else if(family===0||family===4)[l,r,t,b]=[64,193,variant===3?50:family===0?31:43,variant===3?186:variant===1?190:234];
+ else [l,r,t,b]=variant===3?[24,234,48,248]:[49,208,43,variant===1?190:234];
+ return [l/256,r/256,1-b/256,1-t/256];
+}
+
 const white=new T.Color('#ffffff'),stone=new T.Color('#c6bcaa'),iron=new T.Color('#4b5150'),railGlint=new T.Color('#767a73');
 export function detailsOnEdge({part,edge,a,b,sign,heightAt,base,roofAt,detailed,court,h,balconyLimit,quad,joinery,trim,stats}){
  const {style,portal}=part,dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);
@@ -113,9 +144,11 @@ export function detailsOnEdge({part,edge,a,b,sign,heightAt,base,roofAt,detailed,
    if(upper<ground+1.5||upper-y<1.5||!street&&f===0)continue;
    const balcony=street&&f>0&&style.family!==3&&balconyBay(i,f,seed);
    const variant=(f===0?(isDoor?2:3):balcony?0:1)+(joineryTone(i,f,seed)>.64?4:0);
-   const u=(style.family+.008)/6,U=(style.family+.992)/6,v=(variant+.008)/8,V=(variant+.992)/8;
-   const half=bay*(street?.487:.32);
-   plate(joinery,centre-half,centre+half,y,upper,.026,white,[u,v,U,v,U,V,u,V]);
+   const [l,r,b,t]=joineryBounds(style.family,variant);
+   const u=(style.family+.008+.984*l)/6,U=(style.family+.008+.984*r)/6;
+   const v=(variant+.008+.984*b)/8,V=(variant+.008+.984*t)/8;
+   const half=bay*(street?.487:.32),span=2*half,rise=upper-y;
+   plate(joinery,centre-half+l*span,centre-half+r*span,y+b*rise,y+t*rise,.026,white,[u,v,U,v,U,V,u,V]);
    stats.openings++;
    if(f===0&&isDoor)stats.portals++;
    if(!full||!balcony||bay<1.9||stats.balconies>=balconyLimit)continue;

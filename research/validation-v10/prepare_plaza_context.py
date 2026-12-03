@@ -93,7 +93,7 @@ context={
  'excludedBuildingIds':sorted(new_ids|core_ids|set(duplicates)),
  'coreExcludedBuildingIds':sorted(core_ids),
  'excludedRoadIds':sorted(replace_ids),'protectedFootprints':protected,
- 'focusCoordinates':{'plaza-peixateria':[-.278248,39.679745],'plaza-cavallers':[-.278833,39.679231],'plaza-carrer-major':[-.278385,39.679610],'plaza-carrer-castell':[-.278451,39.679174]},
+ 'focusCoordinates':{'plaza-peixateria':[-.278248,39.679745],'plaza-cavallers':[-.278833,39.679231],'plaza-carrer-major':[-.2757741,39.67900825],'plaza-carrer-castell':[-.278451,39.679174]},
  'facadeNote':'Las huellas y subdivisiones proceden de cartografía. Las ventanas, balcones, revocos y puertas del caserío de contexto son interpretaciones visuales genéricas; las fachadas principales se estudian por separado.',
  'roofNote':'Las alturas proceden del IGN MDSnE o del número de plantas catastrales. El color de cubierta procede de muestras PNOA; la forma exacta de cada faldón y cumbrera es aproximada.',
  'pavingNote':'Los pavimentos siguen el MDT final de la escena. Las áreas OSM se recortan contra el contexto retenido de Santa María; anchos sin etiqueta y despieces de pavimento son aproximados.',

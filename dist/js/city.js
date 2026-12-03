@@ -1,7 +1,8 @@
 import {applyContextFinish} from './heritage-context-finish.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import {saguntoPart,drawSaguntoRoof,detailsOnEdge,saguntoJoineryTexture} from './sagunto-fachadas.js';
+import {saguntoPart,drawSaguntoRoof,detailsOnEdge,saguntoJoineryMaterial} from './sagunto-fachadas.js';
+import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
 import { roadWidth } from './urban-surface.js';
 import {EAST_CONTEXT_PATH_ANCHOR,eastContextPathWeight,drapeEastContextTriangle} from './castle-east-paths.js';
 
@@ -86,6 +87,11 @@ function quad(b,a,c,d,e,col,uvs) {
   for(let i=0;i<4;i++)b.c.push(col.r,col.g,col.b);
   b.uv.push(...(uvs||[a[0]*.3,a[2]*.3,c[0]*.3,c[2]*.3,d[0]*.3,d[2]*.3,e[0]*.3,e[2]*.3]));
 }
+// The input perimeter is in X/Z. A positive exterior ring has the street
+// on its right. Reorder the texture corners along with the physical face.
+function outwardQuad(buffer,a,b,c,d,tint,uv){
+  quad(buffer,a,d,c,b,tint,uv&&[uv[0],uv[1],uv[6],uv[7],uv[4],uv[5],uv[2],uv[3]]);
+}
 function meshFrom(b,material,name) {
   const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.BufferAttribute(b.p.array(),3));
@@ -149,7 +155,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const plantedLandscape=(x,z)=>plantedIndex.get(x,z).some(p=>inPoly(x,z,p));
   const buildingGrid=new SpatialGrid(),roadGrid=new SpatialGrid();
   const wallBuffer=buffers(),contextWallBuffer=buffers(),roofBuffer=buffers(),flatRoofBuffer=buffers(),windowBuffer=buffers(),trimBuffer=buffers();
-  const brickWalls=buffers(),joinery=buffers();
+  const brickWalls=buffers(),joinery=buffers(),surveyedFronts=buffers();
   const balconyLimit=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches?420:2400;
   const fabricStats={parts:0,years:0,streetEdges:0,sharedEdges:0,courtEdges:0,openings:0,portals:0,balconies:0,lidarRoofProfiles:0,interpretedPitches:0};
   const facadeColors=['#ddc7a3','#f0dfc4','#d5b789','#ede0c9','#cdb894','#e0c6a6','#e8d2b0','#d0c4b2'];
@@ -186,7 +192,10 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       if(shapedRoof){if(part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
     }
     buildingGrid.add(box,{p},7);buildingCount++;
-    for(const ring of rings)for(let i=0;i<ring.length;i++) {
+    for(const ring of rings){
+     const ringSign=ring===p?sign:-Math.sign(area(ring));
+     const faceQuad=saguntoFabric&&ringSign>0?outwardQuad:quad;
+     for(let i=0;i<ring.length;i++) {
       const a=ring[i],c=ring[(i+1)%ring.length],l=Math.hypot(c.x-a.x,c.z-a.z);if(l<.05)continue;
       const bottomA=heightAt(a.x,a.z)-1.3,bottomC=heightAt(c.x,c.z)-1.3;
       const wallColor=facade.clone().multiplyScalar(.94+rand()*.10);
@@ -199,14 +208,20 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         const wallSpan=(lo,hi)=>{
           const left=[a.x+(c.x-a.x)*lo,bottomA+(bottomC-bottomA)*lo,a.z+(c.z-a.z)*lo];
           const right=[a.x+(c.x-a.x)*hi,bottomA+(bottomC-bottomA)*hi,a.z+(c.z-a.z)*hi];
-          quad(wall,left,right,[right[0],roofAt(hi),right[2]],[left[0],roofAt(lo),left[2]],wallColor);
+          faceQuad(wall,left,right,[right[0],roofAt(hi),right[2]],[left[0],roofAt(lo),left[2]],wallColor);
         };
         const da=shapedRoof?.crest?.([a.x,a.z]),db=shapedRoof?.crest?.([c.x,c.z]);
         if(da*db<0){const split=da/(da-db);wallSpan(0,split);wallSpan(split,1);}else wallSpan(0,1);
-        detailsOnEdge({part,edge:i,a,b:c,sign:ring===p?sign:-(area(ring)>0?1:-1),heightAt,base,roofAt,detailed:detailed(cx,cz),court:ring!==p,h,balconyLimit,quad,joinery,trim:trimBuffer,stats:fabricStats});
+        const front=ring===p&&majorFront(b.id,i);
+        if(front){
+          emitMajorFront(front,b.id,p,ringSign,heightAt,(x,z)=>shapedRoof?shapedRoof.at([x,z]):roofY,
+            (vertices,tint)=>quad(surveyedFronts,...vertices,color(tint)));
+          continue;
+        }
+        detailsOnEdge({part,edge:i,a,b:c,sign:ringSign,heightAt,base,roofAt,detailed:detailed(cx,cz),court:ring!==p,h,balconyLimit,quad:faceQuad,joinery,trim:trimBuffer,stats:fabricStats});
         continue;
       }
-      quad(textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,roofY,c.z],[a.x,roofY,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(roofY-base)/12,0,(roofY-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
+      faceQuad(textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,roofY,c.z],[a.x,roofY,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(roofY-base)/12,0,(roofY-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
       // Small, deep window openings add scale without separate meshes.
       if(detailed(cx,cz)&&surface<3000&&l>4&&l<90&&h>=5) {
         const count=Math.min(12,Math.floor(l/3.9)),floors=Math.min(5,Math.max(1,Math.floor(h/3)));
@@ -216,21 +231,22 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
           const y=roofY-1.25-f*3.05;if(y-1.3<heightAt(wx,wz)+.5)continue;
           const half=.43,wh=1.25;
           const opening=color(rand()>.88?'#87765c':'#455250');
-          quad(windowBuffer,[wx-dx*half,y-wh,wz-dz*half],[wx+dx*half,y-wh,wz+dz*half],[wx+dx*half,y,wz+dz*half],[wx-dx*half,y,wz-dz*half],opening);
+          faceQuad(windowBuffer,[wx-dx*half,y-wh,wz-dz*half],[wx+dx*half,y-wh,wz+dz*half],[wx+dx*half,y,wz+dz*half],[wx-dx*half,y,wz-dz*half],opening);
           const tc=facade.clone().multiplyScalar(1.09);
-          quad(trimBuffer,[wx-dx*.55+nx*.07,y-wh-.14,wz-dz*.55+nz*.07],[wx+dx*.55+nx*.07,y-wh-.14,wz+dz*.55+nz*.07],[wx+dx*.55+nx*.07,y-wh-.02,wz+dz*.55+nz*.07],[wx-dx*.55+nx*.07,y-wh-.02,wz-dz*.55+nz*.07],tc);
+          faceQuad(trimBuffer,[wx-dx*.55+nx*.07,y-wh-.14,wz-dz*.55+nz*.07],[wx+dx*.55+nx*.07,y-wh-.14,wz+dz*.55+nz*.07],[wx+dx*.55+nx*.07,y-wh-.02,wz+dz*.55+nz*.07],[wx-dx*.55+nx*.07,y-wh-.02,wz-dz*.55+nz*.07],tc);
           // Recess frames and shutters are concentrated around the old town.
           if(detailed(cx,cz)){
-            for(const side of [-1,1]){const xx=wx+dx*side*.51,zz=wz+dz*side*.51;quad(trimBuffer,[xx-dx*.065,y-wh,zz-dz*.065],[xx+dx*.065,y-wh,zz+dz*.065],[xx+dx*.065,y+.07,zz+dz*.065],[xx-dx*.065,y+.07,zz-dz*.065],tc);}
-            if(rand()>.66){const sc=color(rand()>.5?'#637769':'#84674b');for(const side of [-1,1]){const xx=wx+dx*side*.72,zz=wz+dz*side*.72;quad(windowBuffer,[xx-dx*.17,y-wh,zz-dz*.17],[xx+dx*.17,y-wh,zz+dz*.17],[xx+dx*.17,y,zz+dz*.17],[xx-dx*.17,y,zz-dz*.17],sc);}}
+            for(const side of [-1,1]){const xx=wx+dx*side*.51,zz=wz+dz*side*.51;faceQuad(trimBuffer,[xx-dx*.065,y-wh,zz-dz*.065],[xx+dx*.065,y-wh,zz+dz*.065],[xx+dx*.065,y+.07,zz+dz*.065],[xx-dx*.065,y+.07,zz-dz*.065],tc);}
+            if(rand()>.66){const sc=color(rand()>.5?'#637769':'#84674b');for(const side of [-1,1]){const xx=wx+dx*side*.72,zz=wz+dz*side*.72;faceQuad(windowBuffer,[xx-dx*.17,y-wh,zz-dz*.17],[xx+dx*.17,y-wh,zz+dz*.17],[xx+dx*.17,y,zz+dz*.17],[xx-dx*.17,y,zz-dz*.17],sc);}}
           }
         }
         if(detailed(cx,cz)){
           const t=.5,wx=a.x+(c.x-a.x)*t+nx*.07,wz=a.z+(c.z-a.z)*t+nz*.07,gy=heightAt(wx,wz)+.15,door=color('#4b4940');
-          quad(windowBuffer,[wx-dx*.65,gy,wz-dz*.65],[wx+dx*.65,gy,wz+dz*.65],[wx+dx*.65,gy+2.35,wz+dz*.65],[wx-dx*.65,gy+2.35,wz-dz*.65],door);
-          quad(trimBuffer,[wx-dx*.76,gy+2.35,wz-dz*.76],[wx+dx*.76,gy+2.35,wz+dz*.76],[wx+dx*.76,gy+2.5,wz+dz*.76],[wx-dx*.76,gy+2.5,wz-dz*.76],facade.clone().multiplyScalar(1.12));
+          faceQuad(windowBuffer,[wx-dx*.65,gy,wz-dz*.65],[wx+dx*.65,gy,wz+dz*.65],[wx+dx*.65,gy+2.35,wz+dz*.65],[wx-dx*.65,gy+2.35,wz-dz*.65],door);
+          faceQuad(trimBuffer,[wx-dx*.76,gy+2.35,wz-dz*.76],[wx+dx*.76,gy+2.35,wz+dz*.76],[wx+dx*.76,gy+2.5,wz+dz*.76],[wx-dx*.76,gy+2.5,wz-dz*.76],facade.clone().multiplyScalar(1.12));
         }
       }
+    }
     }
     if(shapedRoof)continue;
     if(gabled) {
@@ -268,8 +284,12 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const mesh=meshFrom(brickWalls,wallMat,'Caserío · fábrica · brick');
     applyContextFinish(mesh,contextFinish,undefined,true);buildings.add(mesh);
   }
+  if(surveyedFronts.p.length){
+    const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.84,side:THREE.DoubleSide});
+    buildings.add(meshFrom(surveyedFronts,material,'Carrer Major · fachadas documentadas'));
+  }
   if(joinery.p.length){
-    const material=new THREE.MeshStandardMaterial({map:saguntoJoineryTexture(),alphaTest:.32,side:THREE.DoubleSide,roughness:.72});
+    const material=saguntoJoineryMaterial();
     const mesh=meshFrom(joinery,material,'Caserío · carpinterías según frente y planta');
     // Joinery takes its colour from one shared image. Normalised texture
     // coordinates retain sub-texel accuracy in the 2048-pixel master sheet.

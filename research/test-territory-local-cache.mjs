@@ -1,6 +1,7 @@
 // Integration of the actual streaming controller with deterministic substitutes
 // for the worker and Three.js geometry API. No browser/GPU required.
 import {readFileSync} from 'node:fs';
+import {beginAerialLayers} from '../dist/js/territory-aerial-queue.js';
 const read=name=>readFileSync(new URL('../dist/js/'+name,import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const p=read('territory-stream-policy.js'),l=read('territory-local-detail.js'),s=read('territory-stream.js');
 const checks=await (async()=>{
@@ -22,7 +23,7 @@ function data(ids,extra=false){
  return {rows:rr,position:new Float32Array(extra?3000000:n*3),color:new Float32Array(n*3),uv:new Float32Array(n*2),archMetric:new Float32Array(n*4),archData:new Int16Array(n*4),index:Uint32Array.from({length:n},(_,i)=>i),openings:n};
 }
 let heritageBlocked=false;
-const imports={T:{Group,BufferGeometry,BufferAttribute,Mesh},MetricGrid:class{},footprintGrid:()=>({}),indexBounds:()=>{},nearCell:()=>false,touchesFootprint:()=>false,territoryBase:"",nearFacades:()=>()=>{},architecturalMaterial:()=>"local",skylineMaterial:()=>"far",selectSectors:p1.selectSectors,...lp,matchMedia:()=>({matches:false}),navigator:{deviceMemory:8},Worker,URL,document:{baseURI:"https://example.invalid"},performance:{now:()=>clock},DecompressionStream:undefined};
+const imports={beginAerialLayers,T:{Group,BufferGeometry,BufferAttribute,Mesh},MetricGrid:class{},footprintGrid:()=>({}),indexBounds:()=>{},nearCell:()=>false,touchesFootprint:()=>false,territoryBase:"",nearFacades:()=>()=>{},architecturalMaterial:()=>"local",skylineMaterial:()=>"far",selectSectors:p1.selectSectors,...lp,matchMedia:()=>({matches:false}),navigator:{deviceMemory:8},Worker,URL,document:{baseURI:"https://example.invalid"},performance:{now:()=>clock},DecompressionStream:undefined};
 const source=s.replace(/^import\s[^;]*;\s*$/gm,"").replace(/^export\s+(?=(?:const|class|function)\b)/gm,"").replace(/import\.meta\.url/g,'"file:///module.js"');
 const make=new Function(...Object.keys(imports),source+"\nreturn createBuildings;")(...Object.values(imports));
 const b=make({scene:new Group(),world:{overview:"overview.json",sectors:[{id:"0_0",bounds:[0,-100,200,100],url:"0_0.json"}]},grids:{},heritage:{isReplaced:id=>heritageBlocked&&id==="a"}});

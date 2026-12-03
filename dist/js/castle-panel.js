@@ -22,8 +22,9 @@ export function renderStopCompanion(stop, monumentId = 'castle') {
   const [first, ...others] = gallery.photos;
   return nav + '<section class="visit-artifact-gallery"><h3>' + esc(gallery.title) + '</h3>' + photo(first) +
     (others.length ? '<details><summary>' + esc(gallery.moreLabel || 'Ver más fotografías') + '</summary>' + others.map(photo).join('') + '</details>' : '') +
+    (gallery.credit ? '<p class="visit-photo-credit">' + esc(gallery.credit) + '</p></section>' :
     '<p class="visit-photo-credit">' + esc(gallery.creditPrefix || 'Fotografías de') + ' ' + external(gallery.author, gallery.authorUrl) + ' · ' +
-    external(gallery.license, gallery.licenseUrl) + '. ' + esc(gallery.adaptation || 'Copias reducidas en WebP.') + '</p></section>';
+    external(gallery.license, gallery.licenseUrl) + '. ' + esc(gallery.adaptation || 'Copias reducidas en WebP.') + '</p></section>');
 }
 
 export function createCastleVisit(options) {

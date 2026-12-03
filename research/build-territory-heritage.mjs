@@ -10,7 +10,10 @@ await build({
  outfile:'dist/js/territory-heritage-worker.js',bundle:true,format:'esm',target:'es2020',minify:true,
  banner:{js:'// Reproducible worker build · research/build-territory-heritage.mjs'},
  plugins:[{name:'shared-three',setup(builder){
-  builder.onResolve({filter:/^three$/},()=>({path:'../assets/vendor/three.core.js',external:true}));
+  // Direct imports and the bare alias must share Three's class identity in a worker.
+  builder.onResolve({filter:/^(?:three|\.\.\/assets\/vendor\/three\.core\.js)$/},()=>({path:'../assets/vendor/three.core.js',external:true}));
+  // These two dependency-free image modules are also shipped for the Atlas.
+  builder.onResolve({filter:/^\.\/(?:glorieta-romeu-patina|antiquarium-inscription)\.js$/},args=>({path:args.path,external:true}));
   builder.onResolve({filter:/^three\/addons\/utils\/BufferGeometryUtils\.js$/},()=>({path:fileURLToPath(new URL('../dist/assets/vendor/BufferGeometryUtils.js',import.meta.url))}));
  }}]
 });

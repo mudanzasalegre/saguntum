@@ -1000,15 +1000,15 @@
       "regionId": "entorno",
       "period": "mixed",
       "coordinate": [
-        -0.278385,
-        39.67961
+        -0.2757741,
+        39.67900825
       ],
       "coordinates": [
-        -0.278385,
-        39.67961
+        -0.2757741,
+        39.67900825
       ],
-      "intro": "Acércate a la salida hacia Major. El recorrido se comprime y las casas vuelven a enmarcar la vista. La plaza fue un punto de intercambio durante siglos, también cuando aparecieron nuevas instituciones económicas.",
-      "narrative": "Acércate a la salida hacia Major. El recorrido se comprime y las casas vuelven a enmarcar la vista. La plaza fue un punto de intercambio durante siglos, también cuando aparecieron nuevas instituciones económicas.",
+      "intro": "Desde la plaza, el carrer Major conduce al tramo de las casas 45, 47, 51 y 53. Mira primero el balcón solitario del 45 y sigue la calle hasta las galerías del 51 y la reja del 53.",
+      "narrative": "Desde la plaza, el carrer Major conduce al tramo de las casas 45, 47, 51 y 53. Mira primero el balcón solitario del 45 y sigue la calle hasta las galerías del 51 y la reja del 53. El paseo sigue una de las antiguas calles comerciales de Sagunto.",
       "facts": [
         {
           "text": "Major y Cavallers fueron arterias principales hasta la expansión urbana del siglo XIX.",
@@ -1030,26 +1030,50 @@
             "pm-caja"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Las fichas municipales de Major 45, 47, 51 y 53 incluyen la planta parcelaria y una fotografía de cada fachada.",
+          "sourceIds": [
+            "pm-major-fichas"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Lee la transición entre la amplitud de la plaza y la estrechez de la calle.",
-      "modelNote": "El foco corresponde al arranque cartografiado de Major. El relato de la Caja es contextual; no identifica un interior bancario en ese punto.",
+      "lookFor": "En el 47, los balcones sobresalen en los extremos y las ventanas centrales quedan en el plano del muro. En el 45, la puerta, el balcón y el pequeño respiradero comparten eje.",
+      "modelNote": "Las fotografías en blanco y negro del Plan Especial documentan la composición histórica. El modelo estima tonos, salientes y ciertos huecos. En el 45 la coronación procede de cinco muestras de superficie y su altura es incierta.",
       "sourceIds": [
         "pm-rutas",
         "pm-turismo",
         "pm-caja",
-        "pm-osm"
+        "pm-osm",
+        "pm-major-fichas"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
-      "coordinateMethod": "Punto de observación registrado sobre el conjunto cartográfico y el modelo; no representa un acceso legal ni una posición arqueológica medida.",
+      "coordinateMethod": "El eje de cámara apunta al frente catastral del número 47. Los extremos de las cuatro fachadas se cotejaron con las plantas del Plan Especial y el parcelario.",
       "osmIds": [],
       "order": 15,
       "readingMinutes": 2,
       "coordinateSourceIds": [
         "pm-catastro",
-        "pm-osm"
-      ]
+        "pm-osm",
+        "pm-major-fichas"
+      ],
+      "gallery": {
+        "title": "Cuatro fachadas del carrer Major",
+        "credit": "Dibujo de la maqueta a partir de las fotografías y plantas municipales, páginas 186 a 189. Los colores son interpretativos.",
+        "photos": [
+          {
+            "src": "./assets/carrer-major/cuatro-fachadas.webp",
+            "width": 1008,
+            "height": 452,
+            "alt": "Fachadas de las casas 45, 47, 51 y 53. El número 47 tiene balcones laterales y el 51 un cuerpo saliente con ventanas agrupadas.",
+            "caption": "Las cuatro casas se muestran de frente, por número de calle.",
+            "url": "https://aytosagunto.es/media/aqbhvvfn/04-95pl_tomoii_opt.pdf#page=186",
+            "sourceLabel": "Ver el Plan Especial"
+          }
+        ]
+      }
     },
     {
       "id": "plaza-carrer-castell",
@@ -1554,6 +1578,16 @@
       "locator": "Fotografía del 9 de abril de 2018. Puerta de madera, escudo tallado y número 17.",
       "type": "fotografía documental",
       "note": "CC BY-SA 4.0. Copia reducida y dos recortes rectificados para la maqueta. Las adaptaciones mantienen CC BY-SA 4.0.",
+      "accessed": "2026-12-03"
+    },
+    {
+      "id": "pm-major-fichas",
+      "title": "Pla Especial de Protecció del Conjunt Històric-Artístic de Sagunt",
+      "author": "Ajuntament de Sagunt",
+      "url": "https://aytosagunto.es/media/aqbhvvfn/04-95pl_tomoii_opt.pdf#page=186",
+      "locator": "Tomo II, págs. 186–189 del PDF. Fichas de Major 53, 51, 47 y 45.",
+      "type": "planeamiento y catálogo fotográfico",
+      "note": "Fotografías en blanco y negro y plantas parcelarias. No se reproducen las fotografías del catálogo.",
       "accessed": "2026-12-03"
     }
   ],

@@ -50,7 +50,21 @@ export function openPermanentExcavations(roots,windows){
         if(planes.some(plane=>vs.every(v=>plane.distanceToPoint(v)>=-1e-7))){indices.push(...ids);continue;}
         changed++;let poly=ids.map(getVertex);for(const plane of planes){if(poly.length<3)break;const {positive,negative}=split(poly,plane);for(let j=1;j<positive.length-1;j++){const a=positive[0],b=positive[j],c=positive[j+1];if(b.world.clone().sub(a.world).cross(c.world.clone().sub(a.world)).lengthSq()>1e-12){indices.push(append(a),append(b),append(c));statistics.addedTriangles++;}}poly=negative;}
       }
-      if(changed){const geometry=source.clone();if(arrays)for(const[name,a]of attributes)geometry.setAttribute(name,new THREE.Float32BufferAttribute(arrays[name],a.itemSize,a.normalized));geometry.setIndex(indices);geometry.computeBoundingSphere();geometry.userData={...source.userData,openArchaeologicalPit:true};mesh.geometry=geometry;statistics.meshes++;statistics.removedTriangles+=changed;source.dispose();}
+      if(changed){
+        const geometry=source.clone();
+        if(arrays)for(const [name,attribute] of attributes){
+          // Intersections are interpolated in storage units. Packed UVs must
+          // retain their integer type to decode into the unit interval.
+          const Storage=attribute.array.constructor;
+          const values=Storage===Float32Array||Storage===Float64Array
+            ? new Storage(arrays[name])
+            : Storage.from(arrays[name],Math.round);
+          geometry.setAttribute(name,new THREE.BufferAttribute(values,attribute.itemSize,attribute.normalized));
+        }
+        geometry.setIndex(indices);geometry.computeBoundingSphere();
+        geometry.userData={...source.userData,openArchaeologicalPit:true};mesh.geometry=geometry;
+        statistics.meshes++;statistics.removedTriangles+=changed;source.dispose();
+      }
     });
   }return statistics;
 }
@@ -113,7 +127,11 @@ export function createExcavationController({scene,renderer,sites,contextRoots,te
     scene.updateMatrixWorld(true);
     const convert=(material,cover)=>{
       const cache=cover?coverMaterials:originalMaterials;if(cache.has(material))return cache.get(material);
-      const clone=material.clone();clone.clippingPlanes=cover?liftPlanes:planes;clone.clipIntersection=!cover;clone.clipShadows=true;
+      const clone=material.clone();
+      // Material.copy omits shader callbacks. Preserve coverage and roof photography
+      // when the visitor opens the section through the contemporary neighbourhood.
+      clone.onBeforeCompile=material.onBeforeCompile;clone.customProgramCacheKey=material.customProgramCacheKey;
+      clone.clippingPlanes=cover?liftPlanes:planes;clone.clipIntersection=!cover;clone.clipShadows=true;
       if(cover){clone.transparent=true;clone.depthWrite=false;clone.userData.originalOpacity=material.opacity;clone.userData.originalDepthWrite=material.depthWrite;}
       temporaryMaterials.push(clone);cache.set(material,clone);return clone;
     };
