@@ -79,8 +79,32 @@ Puntos de contraste en los datos servidos por el Simulador, en EPSG:25830 del se
 
 En el modelo, una consulta de huellas con al menos un vértice a 25 m o menos de ese eje localiza partes de `3160210YJ3936A` descritas con entre cinco y ocho niveles. Hay diferencias incluso entre piezas contiguas: `part25-0` figura con ocho niveles y altura de 21,4 m de LiDAR, mientras que `part22-0` tiene ocho niveles pero altura LiDAR de 10,6 m. Son casos para comparar con la rasante, los cuerpos de cubierta y el Catastro por planta, **no** una razón para igualar todo a seis niveles. No se asignaron todavía las dos zonas del plano municipal a referencias concretas.
 
+### Dos de Maig y Mestre En Marià: separar obra, restos soterrados y calle actual
+
+La obra **89/19-C** de acondicionamiento de Dos de Maig y parte de Mestre es distinta del corredor 17/23-C de 2025. El [balance municipal de abril de 2023, p. 12](https://aytosagunto.es/media/zbofzaio/trasllat-acord-n-10-jgl-de-28-04-2023-sefycu-4073592.pdf#page=12) da la primera por ejecutada y recibida; el [listado de obras](https://aytosagunto.es/media/vjnihkyo/obras-p%C3%BAblicas-m%C3%A1s-importantes-en-ejecuci%C3%B3n-y-finalizadas.pdf#page=1) aporta un punto de referencia, no su perímetro. Que Mestre aparezca también en el itinerario adjudicado en 2024 no prueba una superficie uniforme entre estos dos trabajos.
+
+En la red actual, no hay dato de superficie en cuatro segmentos de Dos de Maig (`162957590:0–1`, `162957599:0–1`, ~192 m de eje) ni en cinco de Mestre (`163061717:0–4`, ~269 m). No inferir el acabado a partir de `residential`, `living_street` o `pedestrian`. Usar cuatro cruces de foto, mirando en ambos sentidos:
+
+| Cruce | E / N · EPSG:25830 | Nodo |
+|---|---|---|
+| Dos de Maig / Gilet | 732887,9 / 4395748,5 | `246822774` |
+| Dos de Maig / Mestre | 732869,5 / 4395693,1 | `1747473795` |
+| Mestre / Crist Rei | 732766,0 / 4395754,3 | `1748371020` |
+| Mestre / Gilet, cerca de las escaleras E3 | 732978,0 / 4395730,4 | `1748370989` |
+
+La planta y las fotos de obra de [Perales, Arse 54 (2020), pp. 191–194](https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/9.-art.pablo_perales.pdf#page=1) separan los tramos Font de Santa Anna → Dos de Maig → Mestre 16. Al cotejar el [callejero ICV](https://datos.gob.es/es/catalogo/a10002983-callejero-digital-normalizado-de-la-comunitat-valenciana) con la tesela de edificios del 20, se han localizado tres anclajes para las fotos de la p. 194:
+
+| Portal actual | E / N · EPSG:25830 | Parte Atlas que contiene el punto |
+|---|---|---|
+| Mestre 22 | 732908,11 / 4395705,31 | `cat-3059117YJ3935G_part1-0` |
+| Mestre 18 | 732925,67 / 4395702,69 | `cat-3059115YJ3935G_part1-0` |
+| Mestre 16, extremo del callejón | 732936,88 / 4395705,48 | `cat-3059801YJ3935G_part2-0` |
+
+Los anclajes ayudan a orientar los encuadres; no identifican por sí solos el alzado ni son coordenadas de las cámaras. Las fotos muestran bordillos, paramentos y barandillas durante las obras. La publicación prevé volver a cubrir el acueducto en este corredor, sin confirmar marcas o paneles definitivos. No convertir la excavación fotografiada en una zanja abierta de la maqueta ni confundirla con otros restos visibles junto a Gilet.
+
 ### Otros cambios de fecha que condicionan las siguientes cuadrículas
 
+- **Sector 22, Rosa 17 / Na Raseta:** el cruce en la red es E 733945,9 / N 4395648,2 (nodo `911533830`); el portal ICV 17 está en E 733952,20 / N 4395658,11, a ~0,64 m de `cat-4059811YJ3945G_part1-0`. La planta parcelaria histórica ya rotula esa parcela como 11 en la manzana 40598, un contraste adicional; el 19 corresponde a una huella vecina distinta. Las [fotos de Arse, pp. 195–196](https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/9.-art.pablo_perales.pdf#page=5) enseñan el paño irregular de piedra en planta baja y una banda vertical estrecha sobre la fachada moderna. No extender la piedra al resto del frente ni al 19/21. Antes de modelar, comprobar qué cara conserva el paño y su extensión actual; no usar la foto de 2020 como textura contemporánea.
 - Castillo/Teatro: [la finalización municipal de marzo de 2026](https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/) documenta cambios en bordes, barandillas, rampas, escaleras y accesos que no se deben deducir de la ortofoto de primavera de 2025.
 - Sector 29: el expediente municipal 2720489H (13/26-C), [Junta de Gobierno, asunto 11](https://aytosagunto.es/media/gwtjepvm/extracto-web-jgl260417.pdf#page=1), corresponde a protecciones de la pasarela de la estación. Es distinto del intercambiador y no documenta por sí solo el estado final de la pasarela.
 - Sector 21: el anuncio del [proyecto de aseos del Mercado Municipal](https://aytosagunto.es/es/actualidad/2026-05-11-la-junta-de-gobierno-local-licita-las-obras-de-construccion-de-aseos-publicos-para-la-glorieta-en-el-mercado-municipal-de-sagunto/) describe nuevas puertas hacia la Glorieta. No modelarlas como ejecutadas sin una foto de obra final o comprobación equivalente.
