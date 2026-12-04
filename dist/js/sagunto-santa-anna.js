@@ -4,7 +4,13 @@ const PREFIX='cat-3059414YJ3935G_part';
 export function santaAnnaFront(id,index){
  return id===PREFIX+'5-0'&&index===3?'church':id===PREFIX+'2-0'&&index===5?'wing':null;
 }
-export function emitSantaAnnaFront({kind,a,b,sign,roofY,groundAt,emit}){
+// Streamed territory rings subdivide the wing at one cadastral vertex.
+export function santaAnnaTerritoryFront(id,index){
+ if(id===PREFIX+'5-0'&&index===3)return {kind:'church',start:3,end:0,owner:3};
+ if(id===PREFIX+'2-0'&&(index===6||index===7))return {kind:'wing',start:6,end:8,owner:6};
+ return null;
+}
+export function emitSantaAnnaFront({kind,a,b,sign,roofY,groundAt,emit,faceOffset=0}){
  const length=Math.hypot(b.x-a.x,b.z-a.z);
  if(!kind||!Number.isFinite(roofY)||length<7||length>35)return 0;
  const nx=(b.z-a.z)*sign/length,nz=-(b.x-a.x)*sign/length;
@@ -12,7 +18,7 @@ export function emitSantaAnnaFront({kind,a,b,sign,roofY,groundAt,emit}){
  // only so v=0 is the south (left when standing in the plaza).
  const start=a.z>b.z?a:b,end=start===a?b:a;
  const ground=t=>groundAt(start.x+(end.x-start.x)*t,start.z+(end.z-start.z)*t);
- const point=(t,y,depth=.055)=>[start.x+(end.x-start.x)*t+nx*depth,y,start.z+(end.z-start.z)*t+nz*depth];
+ const point=(t,y,depth=.055)=>[start.x+(end.x-start.x)*t+nx*(depth+faceOffset),y,start.z+(end.z-start.z)*t+nz*(depth+faceOffset)];
  const plaster='#e1d8be',stone='#b2a08c',shade='#52483e',dark='#343331',mould='#eae0ca';
  let count=0;
  const polygon=(points,color,near=.055)=>{emit(points.map(([t,h])=>point(t,h,near)),color);count++;};
@@ -62,10 +68,10 @@ export function emitSantaAnnaFront({kind,a,b,sign,roofY,groundAt,emit}){
  const l=.82,r=.965,m=(l+r)/2,y=roofY,step=Math.min(1.1,H*.11);
  const solid=(uv,tint)=>{
   const front=uv.map(([t,h])=>point(t,h,.19)),rear=uv.map(([t,h])=>point(t,h,-.38));
-  emit(front,tint);emit(rear,tint);count+=2;
+  emit(front,tint);emit(rear.slice().reverse(),tint);count+=2;
   for(let i=0;i<front.length;i++){
    const j=(i+1)%front.length;
-   emit([front[i],front[j],rear[j],rear[i]],tint);count++;
+   emit([front[j],front[i],rear[i],rear[j]],tint);count++;
   }
  };
  const block=(l,r,b,t,c)=>solid([[l,b],[r,b],[r,t],[l,t]],c);

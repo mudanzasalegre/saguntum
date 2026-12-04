@@ -1,3 +1,4 @@
+import {santaAnnaTerritoryFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
 import {BufferAttribute,BufferGeometry,Color} from '../assets/vendor/three.core.js';
 import {terrainSampler,insideRing} from './territory-coordinates.js';
@@ -118,6 +119,28 @@ function build(buildings,overview,profiles,fine=false){
             }
             indices.push(start,start+1,start+2,start,start+2,start+3);
           });
+        }
+        const santa=ri===0&&!overview&&santaAnnaTerritoryFront(b.id,i);
+        if(santa){
+          // The wing's complete surveyed alignment is split across edges 6–7 in this stream.
+          // Keep the solid boundary, but draw neither generic bays nor balconies here.
+          classes='s';
+          if(i===santa.owner){
+            const A=outer[santa.start],B=outer[santa.end];
+            emitSantaAnnaFront({
+              kind:santa.kind,a:{x:A[0],z:A[1]},b:{x:B[0],z:B[1]},sign,
+              roofY:Math.min(cover.at(A),cover.at(B)),groundAt:heightAt,
+              // Wing's control vertex deviates by 7.2 cm from the chord; avoid wall z-fighting.
+              faceOffset:santa.kind==='wing'?.04:0,
+              emit:(points,tint)=>{
+                const start=positions.length/3,colour=new Color(tint);
+                for(const [x,y,z] of points){
+                  vertex(x,y,z,0,0,(x-a[0])*dx/len+(z-a[1])*dz/len,y-floor,colour,0,-4,style.seed);
+                }
+                for(let j=1;j<points.length-1;j++)indices.push(start,start+j,start+j+1);
+              }
+            });
+          }
         }
         const entrance=fabric?(ri===0&&fabric[2]?.[0]===i?Math.min(bays-1,Math.floor(fabric[2][1]*bays)):-1):seed%bays;
         let modes='';
