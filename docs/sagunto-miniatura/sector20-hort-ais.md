@@ -27,6 +27,22 @@ Es longitud de intersección **en planta**, no ancho de paso ni gálibo, ni sign
 
 Atlas local, ruta `/#salvador` utilizada solo para cargar la capa urbana; Chromium/WebGL, sin error de página. Ojos de prueba dentro del corredor en E 733002 / N 4395826 (izquierda) y E 733003 / N 4395812 (derecha), 1,70 m sobre el terreno de la escena. No reproducen la perspectiva de la foto. Muestran que en esos puntos la línea de vista desemboca en muros opacos, a diferencia del sector de soportal abierto que sí se ve en las fotos. En el Simulador se comprobó aquí la **red y la huella**, no se recorrió la calle. Las capturas son referencia para verificar la futura reparación, no un render corregido.
 
+## Cruce con la planta general oficial de Catastro
+
+El 04/12/2026 se descargó el FXCC de planta general desde el [visor de la parcela 3160210YJ3936A](https://www1.sedecatastro.gob.es/Cartografia/mapa.aspx?refcat=3160210YJ3936A), en «Más información de la parcela». La Sede muestra además una fotografía exterior de la parcela, sin fecha de toma visible; no se usa para fijar el portal ni el estado de 2026. En ese panel no se ofreció PDF/FXCC por plantas. No se consultaron planos de viviendas ni se adjunta el archivo original.
+
+Al poligonizar las líneas `PG-LI`/`PG-LP` del DXF y cruzarlas con los rótulos `PG-AA`, salen 36 caras etiquetadas. Se confirma que los solapes del eje no son un error de desplazamiento entre mapas: las partes 1, 19, 35 y 36 coinciden con la planta general en **más de 99 %** de intersección sobre unión.
+
+| Partes | Rótulo de la planta general | Alturas que usa hoy la maqueta |
+|---|---|---|
+| 1, 35 y 36 | I, I, I | 16,0; 16,0; 14,0 m |
+| 19 | II | 15,0 m |
+| 22 y 25, control de Hort d’Ais | VIII, VIII | 10,6 y 21,4 m |
+
+La [documentación del formato](https://www.catastro.hacienda.gob.es/ayuda/informacion_fxcc.htm) distingue planta general de desglose por plantas. Aquí ningún rótulo de cara contiene `SOP`, `PJE` o `POR`; eso **no descarta** el soportal fotografiado ni ubica su planta y altura. El rótulo I tampoco basta para reemplazar toda la parte por un volumen de tres metros o una losa subterránea. Conservar cotas y acceso actuales hasta comprobar qué partes son el basamento y cuál es el vacío a la altura de paso. El catálogo del [Arxiu Llueca-Juesas](https://censoarchivos.cultura.gob.es/CensoGuia/archivodetail.htm?id=18200) añade un segundo anclaje institucional, Hort d’Ais 2, bajo; no autoriza a asignar a ese portal la foto del casal.
+
+Para repetir la comprobación, ejecutar `python research/geospatial/audit_fxcc_hort_ais.py /ruta/3160210YJ3936A.dxf` con GDAL/OGR. El script solo coteja las huellas y los rótulos de la planta general.
+
 ## Repetición
 
 - [ICV, ortofoto 2025, CC BY](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), WMS `0202_2025PVAL0015`, RGB, BBOX `732970,4395775,733060,4395895`, 600 × 800, EPSG:25830. Anotada con datos de [callejero ICV](https://datos.gob.es/es/catalogo/a10002983-callejero-digital-normalizado-de-la-comunitat-valenciana) y eje OSM incluido en la rama.
