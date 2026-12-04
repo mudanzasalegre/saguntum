@@ -4,7 +4,7 @@ Orden de trabajo: **20, 21, 22, 23, 27, 28, 29, 14, 15, 16, 17 y 11**. La numera
 
 | N.º mapa | ID de cuadrícula | Entradas de partes Atlas | Entradas de red | Estado |
 |---:|:---:|---:|---:|---|
-| 20 | `5_-2` | 822 | 176 | En revisión: [Santa Anna, Plaça del Pi y bordes](#sector-20--santa-anna-y-ladera) |
+| 20 | `5_-2` | 822 | 176 | En revisión: [Santa Anna, Plaça del Pi y bordes](#sector-20--santa-anna-y-ladera); [ajuste de Gilet](sector20-gilet-contacto.md) |
 | 21 | `6_-2` | 3319 | 337 | Inventariado; Plaça Major n.º 9 trabajado de forma puntual; revisar el borde de Plaça del Pi desde el 20 |
 | 22 | `7_-2` | 3329 | 296 | En revisión: [Camí Reial, 88–118](cami-reial-39588.md) |
 | 23 | `8_-2` | 407 | 159 | Inventariado |

@@ -1,0 +1,9 @@
+# Gilet: contacto del pavimento y el terreno en el borde 20–21
+
+**Ajuste local de Atlas, no un sector cerrado.** Se conserva el eje 22922669, su anchura actual de modelo, el color y los pasos. Solo se adapta la malla de este eje al terreno realmente dibujado, en un radio de 16 m desde el extremo compartido con José Lerma; los últimos 5 m suavizan la transición. Los 7 cm de separación de la malla respecto al suelo son un recurso de render, no una cota levantada en calle.
+
+![Vistas hacia el este (arriba) y hacia el oeste (abajo), antes (izquierda) y después (derecha)](sector20-gilet-contacto.jpg)
+
+En ambos sentidos el suelo genérico del terreno ya no interrumpe el centro de la banda pavimentada en el tramo intervenido. Quedan superficies genéricas a los lados, la boca de calles vecinas, fachadas de serie y materiales por contrastar. No se convierte toda Gilet en adoquín: aquí se conserva deliberadamente el material existente para aislar la corrección geométrica. [Las fotos municipales de 2025](https://aytosagunto.es/es/actualidad/2025-11-26-finalizan-las-obras-en-las-calles-caballeros-jose-lerma-y-gilet/) muestran acabados distintos y no bastan para delimitar todo el pavimento del cruce.
+
+**Pruebas.** Dos pruebas numéricas (`node --test research/check-gilet-street-contact.mjs`) comprueban alcance, transición, conservación de planta y aproximación de la altura sobre un pliegue. Atlas comprobado en Chromium/WebGL en las dos vistas a pie de [la referencia](sector20-atlas-base.md), además de las posiciones de comparación en Plaça del Pi y aérea. El Simulador se capturó en WebGL2 en tres puntos (Gilet en ambos sentidos y la costura desde el aire), con las dos mallas visibles y sin errores de página en la distribución de referencia. No se modifica la calle del Simulador ni se equiparan aún los acabados de los dos modos. Falta marcha continua, revisar ambos laterales y comprobar la extensión real del acabado.

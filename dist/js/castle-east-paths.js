@@ -13,8 +13,8 @@ export function eastContextPathWeight(road,x,z,anchor){
 
 // Preserve the source triangle in plan and its winding. Fine subdivisions use
 // the actual rendered-ground sampler, blending only across the outer 10 m.
-export function drapeEastContextTriangle(vertices,heightAt,weight,emit){
- const surface=p=>{const w=weight(p[0],p[2]),ground=heightAt(p[0],p[2])+EAST_CONTEXT_PATH_LIFT;return[p[0],p[1]+(ground-p[1])*w,p[2]];};
+export function drapeTerrainTriangle(vertices,heightAt,weight,emit,lift=EAST_CONTEXT_PATH_LIFT){
+ const surface=p=>{const w=weight(p[0],p[2]),ground=heightAt(p[0],p[2])+lift;return[p[0],p[1]+(ground-p[1])*w,p[2]];};
  function face(a,b,c,depth=0){
   const lengths=[Math.hypot(a[0]-b[0],a[2]-b[2]),Math.hypot(b[0]-c[0],b[2]-c[2]),Math.hypot(c[0]-a[0],c[2]-a[2])];
   const longest=Math.max(...lengths),mid=(p,q)=>p.map((v,i)=>(v+q[i])*.5),corners=[a,b,c].map(surface);
@@ -31,3 +31,5 @@ export function drapeEastContextTriangle(vertices,heightAt,weight,emit){
  }
  face(...vertices);
 }
+
+export const drapeEastContextTriangle=drapeTerrainTriangle;

@@ -1,3 +1,4 @@
+import {GILET_CONTACT_ANCHOR,giletContactWeight,drapeGiletContact} from './sagunto-gilet-contact.js';
 import {applyContextFinish} from './heritage-context-finish.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -300,8 +301,9 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   }
   buildings.userData={...(saguntoFabric?{saguntoFabric:fabricStats}:{}),footprintCount:buildingCount,empiricalHeightCount:measuredHeights,ignSurfaceHeightCount:surfaceHeights,osmLevelCount:levelHeights,cadastralLevelCount:cadastralLevelHeights,estimatedHeightCount:buildingCount-measuredHeights-surfaceHeights-levelHeights-cadastralLevelHeights,sampledRoofColorCount:sampledRoofs,contextFacadeCount:contextFacades,terrainRoofCorrections,maximumRoofCorrectionM,terrainRoofNote:"Display roof raised only where source terrain would intersect it; original height estimates are retained in data.",otherHeights:'OSM height > IGN normalized surface estimate > attributed OSM / DGC storeys × 3 m > deterministic visual estimate.',facades:saguntoFabric?'Street-facing bays derived from Catastro/OSM frontage samples and cadastral use/year. Opening positions and finishes are interpretive.':'Generic repeated facade bays outside detailed areas; not surveyed window positions. Roof colours sampled from PNOA where available.'};
 
-  const paved=buffers(),paths=buffers(),easternPaths=buffers(),curbs=buffers(),stepsBuffer=buffers(),supports=buffers();
+  const paved=buffers(),giletContact=buffers(),paths=buffers(),easternPaths=buffers(),curbs=buffers(),stepsBuffer=buffers(),supports=buffers();
   const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR),easternPathIds=new Set();let easternPathTriangles=0;
+  const giletAnchor=project(...GILET_CONTACT_ANCHOR);let giletTriangles=0;
   const visibleWays=new Set();let stairTreads=0,supportCount=0;
   const supportColor=color('#96968a');
   // Foundation accommodation can lower the rendered mesh outside a model's floor.
@@ -325,7 +327,9 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const nx=-(b.z-a.z)/len,nz=(b.x-a.x)/len,oldTown=!data.title&&mx>-340&&mx<600&&mz>-180&&mz<380;
     const natural=['path','track'].includes(road.kind)||(!oldTown&&['footway'].includes(road.kind));
     const col=color(natural?'#baa986':oldTown?'#c4b7a2':'#a3a5a0');
+    const weight=(x,z)=>terrainHeightAt&&!data.title?giletContactWeight(road,x,z,giletAnchor):0;
     const top=(x,z)=>heightAt(x,z)+.12;
+    const edgeTop=(x,z)=>{const y=top(x,z),w=weight(x,z);return w?y+(terrainHeightAt(x,z)+.07-y)*w:y;};
     const q=[[a.x+nx*w/2,a.z+nz*w/2],[a.x-nx*w/2,a.z-nz*w/2],[b.x-nx*w/2,b.z-nz*w/2],[b.x+nx*w/2,b.z+nz*w/2]];
     if(road.kind==='steps'){
       const h0=top(a.x,a.z),h1=top(b.x,b.z),n=Math.max(1,Math.ceil(Math.abs(h1-h0)/.18));
@@ -338,7 +342,11 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     }else{
       const pavement=q.map(([x,z])=>[x,top(x,z),z]);
       const repair=terrainHeightAt&&natural&&q.some(([x,z])=>eastContextPathWeight(road,x,z,easternPathAnchor)>0);
-      if(repair){
+      if(q.some(([x,z])=>weight(x,z)>0)){
+        const emit=(a,b,c)=>{tri(giletContact,a,b,c,col);giletTriangles++;};
+        drapeGiletContact([pavement[0],pavement[1],pavement[2]],terrainHeightAt,weight,emit);
+        drapeGiletContact([pavement[0],pavement[2],pavement[3]],terrainHeightAt,weight,emit);
+      }else if(repair){
         const weight=(x,z)=>eastContextPathWeight(road,x,z,easternPathAnchor),emit=(a,b,c)=>{tri(easternPaths,a,b,c,col);easternPathTriangles++;};
         drapeEastContextTriangle([pavement[0],pavement[1],pavement[2]],terrainHeightAt,weight,emit);
         drapeEastContextTriangle([pavement[0],pavement[2],pavement[3]],terrainHeightAt,weight,emit);
@@ -351,7 +359,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     if((oldTown||data.title)&&!natural&&road.kind!=='steps'&&w>2){
       for(const side of [-1,1]){
         const oa={x:a.x+nx*w*.5*side,z:a.z+nz*w*.5*side},ob={x:b.x+nx*w*.5*side,z:b.z+nz*w*.5*side},ia={x:oa.x-nx*.14*side,z:oa.z-nz*.14*side},ib={x:ob.x-nx*.14*side,z:ob.z-nz*.14*side};
-        quad(curbs,[oa.x,top(oa.x,oa.z)+.08,oa.z],[ob.x,top(ob.x,ob.z)+.08,ob.z],[ib.x,top(ib.x,ib.z)+.08,ib.z],[ia.x,top(ia.x,ia.z)+.08,ia.z],color('#d7cdbb'));
+        quad(curbs,[oa.x,edgeTop(oa.x,oa.z)+.08,oa.z],[ob.x,edgeTop(ob.x,ob.z)+.08,ob.z],[ib.x,edgeTop(ib.x,ib.z)+.08,ib.z],[ia.x,edgeTop(ia.x,ia.z)+.08,ia.z],color('#d7cdbb'));
       }
     }
     visibleWays.add(road.id);roadGrid.add({minX:Math.min(a.x,b.x),maxX:Math.max(a.x,b.x),minZ:Math.min(a.z,b.z),maxZ:Math.max(a.z,b.z)},{a,b,margin:w/2+3.2},w/2+4);
@@ -361,8 +369,8 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const stoneTexture=new THREE.CanvasTexture(stoneCanvas);stoneTexture.colorSpace=THREE.SRGBColorSpace;stoneTexture.wrapS=stoneTexture.wrapT=THREE.RepeatWrapping;stoneTexture.anisotropy=4;
   const roadMat=new THREE.MeshStandardMaterial({vertexColors:true,map:data.title?null:stoneTexture,roughness:1,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
   const simpleMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide});
-  for(const [buffer,mat,name] of [[paved,roadMat,'Pavimentos sobre trazado OSM'],[paths,simpleMat,'Sendas sobre el relieve'],[easternPaths,simpleMat,'Sendas orientales ajustadas al terreno'],[stepsBuffer,roadMat,'Escalinatas con huellas y contrahuellas'],[curbs,simpleMat,'Bordes de piedra'],[supports,simpleMat,'Faldones bajo los pavimentos']])if(buffer.p.length){const mesh=meshFrom(buffer,mat,name);mesh.castShadow=false;if(buffer===easternPaths)mesh.userData={component:'east-context-paths',sourceIds:[...easternPathIds]};roads.add(mesh);}
-  roads.userData={wayCount:visibleWays.size,stairTreads,supportCount,taggedWidths:urban?.stats.taggedWidths||0,easternGroundContact:{sourceIds:[...easternPathIds],triangles:easternPathTriangles,radiusM:60,liftM:.025},profile:'Longitudinal DEM samples; pavement widths, treads and transverse grading are interpreted.'};
+  for(const [buffer,mat,name] of [[paved,roadMat,'Pavimentos sobre trazado OSM'],[giletContact,roadMat,'Gilet · contacto con el relieve'],[paths,simpleMat,'Sendas sobre el relieve'],[easternPaths,simpleMat,'Sendas orientales ajustadas al terreno'],[stepsBuffer,roadMat,'Escalinatas con huellas y contrahuellas'],[curbs,simpleMat,'Bordes de piedra'],[supports,simpleMat,'Faldones bajo los pavimentos']])if(buffer.p.length){const mesh=meshFrom(buffer,mat,name);mesh.castShadow=false;if(buffer===easternPaths)mesh.userData={component:'east-context-paths',sourceIds:[...easternPathIds]};roads.add(mesh);}
+  roads.userData={giletContactTriangles:giletTriangles,wayCount:visibleWays.size,stairTreads,supportCount,taggedWidths:urban?.stats.taggedWidths||0,easternGroundContact:{sourceIds:[...easternPathIds],triangles:easternPathTriangles,radiusM:60,liftM:.025},profile:'Longitudinal DEM samples; pavement widths, treads and transverse grading are interpreted.'};
 
   const naturalPolys=(data.landcover||[]).filter(l=>['wood','forest','scrub','park','garden','orchard','grass'].includes(l.kind)).map(l=>({kind:l.kind,p:cleanPolygon(l.coordinates,project)})).filter(l=>l.p.length>2);
   const natureGrid=new SpatialGrid(80);
