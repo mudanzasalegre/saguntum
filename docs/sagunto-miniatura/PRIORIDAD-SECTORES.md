@@ -9,8 +9,8 @@ Orden de trabajo: **20, 21, 22, 23, 27, 28, 29, 14, 15, 16, 17 y 11**. La numera
 | 22 | `7_-2` | 3329 | 296 | En revisión: [Camí Reial, 88–118](cami-reial-39588.md) |
 | 23 | `8_-2` | 407 | 159 | Inventariado |
 | 27 | `6_-1` | 83 | 154 | Inventariado |
-| 28 | `7_-1` | 1011 | 267 | Inventariado; actuación puntual en Sendra |
-| 29 | `8_-1` | 178 | 207 | Inventariado; actuaciones puntuales en la estación, andenes y pasarela |
+| 28 | `7_-1` | 1011 | 267 | Inventariado; Sendra y [corredor exterior](corredor-28-29-estacion.md) |
+| 29 | `8_-1` | 178 | 207 | Inventariado; [estación, andenes y pasarela](corredor-28-29-estacion.md) contrastados por pieza |
 | 14 | `5_-3` | 223 | 213 | Inventariado |
 | 15 | `6_-3` | 980 | 125 | Inventariado; [contraste de huella, cubierta e interior del Trinquet](sector15-trinquet.md), sin cierre |
 | 16 | `7_-3` | 86 | 198 | Inventariado |
