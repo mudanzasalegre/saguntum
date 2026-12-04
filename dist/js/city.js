@@ -1,3 +1,4 @@
+import {santaAnnaFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {CRIST_REI_CONTACTS,cristReiContactWeight,drapeCristReiContact} from './sagunto-crist-rei-contact.js';
 import {GILET_CONTACT_ANCHOR,giletContactWeight,drapeGiletContact} from './sagunto-gilet-contact.js';
 import {applyContextFinish} from './heritage-context-finish.js';
@@ -157,7 +158,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const plantedLandscape=(x,z)=>plantedIndex.get(x,z).some(p=>inPoly(x,z,p));
   const buildingGrid=new SpatialGrid(),roadGrid=new SpatialGrid();
   const wallBuffer=buffers(),contextWallBuffer=buffers(),roofBuffer=buffers(),flatRoofBuffer=buffers(),windowBuffer=buffers(),trimBuffer=buffers();
-  const brickWalls=buffers(),joinery=buffers(),surveyedFronts=buffers();
+  const brickWalls=buffers(),joinery=buffers(),surveyedFronts=buffers(),santaAnnaFronts=buffers();
   const balconyLimit=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches?420:2400;
   const fabricStats={parts:0,years:0,streetEdges:0,sharedEdges:0,courtEdges:0,openings:0,portals:0,balconies:0,lidarRoofProfiles:0,interpretedPitches:0};
   const facadeColors=['#ddc7a3','#f0dfc4','#d5b789','#ede0c9','#cdb894','#e0c6a6','#e8d2b0','#d0c4b2'];
@@ -201,6 +202,18 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       const a=ring[i],c=ring[(i+1)%ring.length],l=Math.hypot(c.x-a.x,c.z-a.z);if(l<.05)continue;
       const bottomA=heightAt(a.x,a.z)-1.3,bottomC=heightAt(c.x,c.z)-1.3;
       const wallColor=facade.clone().multiplyScalar(.94+rand()*.10);
+      const documented=ring===p&&!data.title?santaAnnaFront(b.id,i):null;
+      if(documented){
+        const emitted=emitSantaAnnaFront({kind:documented,a,b:c,sign,roofY,groundAt:terrainHeightAt||heightAt,emit:(points,tint)=>{
+          const col=color(tint);
+          if(points.length===4)quad(santaAnnaFronts,...points,col);
+          else for(let j=1;j<points.length-1;j++)tri(santaAnnaFronts,points[0],points[j],points[j+1],col);
+        }});
+        if(emitted){
+          faceQuad(wall,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,roofY,c.z],[a.x,roofY,a.z],wallColor);
+          continue;
+        }
+      }
       if(part){
         const edgeMask=ring===p?part.edges[i]:'c';
         if(edgeMask?.includes('f'))fabricStats.streetEdges++;
@@ -285,6 +298,10 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   if(brickWalls.p.length){
     const mesh=meshFrom(brickWalls,wallMat,'Caserío · fábrica · brick');
     applyContextFinish(mesh,contextFinish,undefined,true);buildings.add(mesh);
+  }
+  if(santaAnnaFronts.p.length){
+    const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88,side:THREE.DoubleSide});
+    buildings.add(meshFrom(santaAnnaFronts,material,'Santa Anna · iglesia y ala de Plaça del Pi'));
   }
   if(surveyedFronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.84,side:THREE.DoubleSide});
