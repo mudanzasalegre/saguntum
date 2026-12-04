@@ -37,7 +37,7 @@ Columnas A–E de oeste a este y filas 1–5 de norte a sur. Cada par es `ejes I
 | 4 | 0 / 0 | 0 / 0 | 0 / 0 | 4 / 14 | 6 / 35 |
 | 5 | 0 / 0 | 0 / 1 | 0 / 0 | 0 / 0 | 0 / 0 |
 
-- **B3–D3:** recorrer las fachadas de Gilet y Crist Rei por ambas aceras; enlazar D2 por Emili Llopis, Hort del Marqués y Petrés. Separar las terrazas de azotea de los tejados de teja que comparten manzana. La ortofoto no distingue los huecos de fachada.
+- **B3–D3:** recorrer las fachadas de Gilet y [Crist Rei](sector20-crist-rei.md) por ambas aceras; enlazar D2 por Emili Llopis, Hort del Marqués y Petrés. Separar las terrazas de azotea de los tejados de teja que comparten manzana. La ortofoto no distingue los huecos de fachada.
 - **E2–E4:** Creu de Santa Anna y Dos de Maig (E2), entrada y ala del convento, Plaça del Pi y Hort d'Ais (E3), salida hacia Aqüeducte y Pare Maresme (E4). Ver el entorno completo, no sustituir la plaza por una pieza aislada.
 - **A/B y filas 4–5:** contrastar caminos, pendientes y bancales (sin atribuir función a la plataforma por la imagen sola). Verificar el único portal ICV de B5 antes de inferir que existe un camino omitido.
 
