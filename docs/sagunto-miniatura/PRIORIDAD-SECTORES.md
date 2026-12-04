@@ -64,6 +64,21 @@ El [Ayuntamiento anunció el fin de las obras el 26 de noviembre de 2025](https:
 
 **Recorrido de comprobación en Gilet.** Tomando como origen el encuentro con José Lerma en la malla territorial (x 3007,2, z −731,3), el límite aparece a ~7,2 m; Pare Maresme a ~7,9 m; el cambio de dirección intermedio a ~69,8 m; Dos de Maig a ~123,5 m y Algar a ~183,2 m. Medidas a lo largo del eje entregado hacia el oeste, no de replanteo. Repetir el recorrido al revés para comparar pavimento y bordillo de las fotos; no fijarles automáticamente estas posiciones. El expediente [17/23-C](https://contrataciondelestado.es/wps/poc?idEvl=mtdnAUGcAMBVkTabT%2FRM8A%3D%3D&uri=deeplink%3Adetalle_licitacion) indexa un proyecto con nombre «01 Proyecto.pdf»; en esta comprobación no se pudo abrir el documento. Si se recupera, separar secciones proyectadas y evidencia de ejecución.
 
+### Escaleras, rasantes y espacio libre de Hort d’Ais
+
+Puntos de contraste en los datos servidos por el Simulador, en EPSG:25830 del sector 20. Las diferencias de nivel son lecturas de la superficie interpolada de la app (capa Sagunto de 2 m y mezcla con capas más gruesas en sus bordes), **no** mediciones entre peldaños ni prueba de acceso. Los ocho registros etiquetados como escalera en el 20 se concentran en cuatro grupos:
+
+| Sector de campo | Registros y continuidad | Qué comprobar a pie |
+|---|---|---|
+| B3–B4, ladera | `733198256:0` y `:1` son una misma traza; desde E 732615/N 4395740, pasa por E 732630/N 4395705 y llega a E 732629/N 4395665. | La superficie actual sube ~51 m a lo largo de los dos segmentos; confirmar escalones, descansillos y pasos, no derivar una escalera uniforme de la pendiente. |
+| E3, junto a Santa Anna | `670291896:0`, camino `670291897:0` y `670291898:0` comparten los nodos 6277125269/6277125270. | La malla cae ~1,1 m, ~1,2 m y ~0,7 m respectivamente en la secuencia indicada; conservar el sendero intermedio como pieza distinta hasta verificar el detalle. |
+| E3, costura 20/21 | `1421545163:1` y `:0` llegan a **(3000, −739,2)** en ambas teselas, con el mismo nodo de corte. El corte está ~8 m al norte del de Gilet. | Una sola traza, no dos. La malla toma ~55,22 m en el nodo por ambos lados (extremos ~55,40 y 54,98 m); tomar una captura que incluya las dos mitades. La igualdad en el nodo no certifica que los peldaños estén dibujados. |
+| E4, Aqüeducte | `1357547424:0`, `1357547427:0` y `1357547429:0`. La segunda enlaza con la calle en los datos. | Diferencias de ~−2,34 m, +2,63 m y −0,09 m entre extremos según el orden de cada eje. La última es casi plana en la malla, no evidencia suficiente para borrar la etiqueta ni inventar peldaños. |
+
+**Hort d’Ais cruza la misma costura** por E 733000, N 4395801,4, con el ID original `163560116` y el mismo extremo en las dos teselas. El [expediente municipal 3073215E, pp. 33–35](https://aytosagunto.es/media/wjiofjv1/3073215e-resoluci%C3%B3n-n%C2%BA-11203-de-02_11_2026-_3073215e-resoluci%C3%B3n_-tr%C3%A0mite-consultas_-segra-1257128.pdf#page=34) distingue seis plantas consolidadas en parte de dos manzanas, una transición de tres plantas y un aparcamiento existente por debajo del espacio libre. No trasladar el garaje al paisaje como un volumen visto ni convertir la propuesta urbanística en un levantamiento actual.
+
+En el modelo, una consulta de huellas con al menos un vértice a 25 m o menos de ese eje localiza partes de `3160210YJ3936A` descritas con entre cinco y ocho niveles. Hay diferencias incluso entre piezas contiguas: `part25-0` figura con ocho niveles y altura de 21,4 m de LiDAR, mientras que `part22-0` tiene ocho niveles pero altura LiDAR de 10,6 m. Son casos para comparar con la rasante, los cuerpos de cubierta y el Catastro por planta, **no** una razón para igualar todo a seis niveles. No se asignaron todavía las dos zonas del plano municipal a referencias concretas.
+
 ### Otros cambios de fecha que condicionan las siguientes cuadrículas
 
 - Castillo/Teatro: [la finalización municipal de marzo de 2026](https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/) documenta cambios en bordes, barandillas, rampas, escaleras y accesos que no se deben deducir de la ortofoto de primavera de 2025.
