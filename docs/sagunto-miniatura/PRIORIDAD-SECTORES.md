@@ -12,7 +12,7 @@ Orden de trabajo: **20, 21, 22, 23, 27, 28, 29, 14, 15, 16, 17 y 11**. La numera
 | 28 | `7_-1` | 1011 | 267 | Inventariado; actuación puntual en Sendra |
 | 29 | `8_-1` | 178 | 207 | Inventariado; actuaciones puntuales en la estación, andenes y pasarela |
 | 14 | `5_-3` | 223 | 213 | Inventariado |
-| 15 | `6_-3` | 980 | 125 | Inventariado; actuación puntual en el Trinquet |
+| 15 | `6_-3` | 980 | 125 | Inventariado; [contraste de huella, cubierta e interior del Trinquet](sector15-trinquet.md), sin cierre |
 | 16 | `7_-3` | 86 | 198 | Inventariado |
 | 17 | `8_-3` | 37 | 144 | Inventariado |
 | 11 | `8_-4` | 47 | 56 | Inventariado; actuación puntual en la Alquería de l’Aigua Fresca |
