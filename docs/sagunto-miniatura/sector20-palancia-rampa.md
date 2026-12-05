@@ -1,0 +1,25 @@
+# Borde del sector 20 · rampa de Sant Cristòfol al Palancia
+
+El acceso al cauce no es el tablero del puente. Junto al anillo de Sants de la Pedra se distinguen la rampa dibujada al este (`1504176715:0`), el paso pegado al puente al oeste (`1422472081`), la pista baja (`1193642485:0`) y las dos líneas de tablero (`87554149:1` y `1093754832:0`). El contraste sale del sector al norte únicamente para seguir la conexión existente.
+
+## Evidencia
+
+- [Ortofotos comparadas, con las trazas actuales superpuestas](sector20-palancia-rampa-orto.jpg). El área de la curva este no presentaba el mismo corredor definido en la imagen PNOA 2015. Se reconoce la curva en PNOA 2021 e [ICV 2025](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), separada del tablero. No se asigna a una fase de obra solo por la fecha.
+- En **52,87 m** desde E732888,5/N4396015,3 a E732895,6/N4396064, la cota del MDT ICV 2015 pasa de **47,22 a 43,78 m** (17 puntos; mediana frente al relieve del simulador de −0,04 m). El MDT IGN de 5 m da 47→44 m; el relieve de la maqueta también. No se corrige la pendiente ni se certifica accesibilidad con estos datos.
+- La pista `1193642485:0` pasa en planta por debajo de ambos ejes de tablero, cerca de E732838–842/N4396019–6022. Valores del tablero **en el modelo**: 48,67 y 49,13 m. Son independientes del MDT; no representan una altura libre comprobada. La malla de superficie IGN de 5 m sobrepasa el terreno mediano alrededor de 6 m en la acera bajo el corredor occidental: no usarla para subir esa senda, porque mezcla tablero y entorno.
+- [Expediente 694556M, aprobación de febrero de 2021](https://aytosagunto.es/media/xikhidvy/acuerdo_jgl_proyecto_para_adecuacion_medioambiental_del_cauce_del_rio_palancia_a_su_paso_.pdf#page=1) y [ficha provisional, p. 3](https://aytosagunto.es/media/kmnno0w1/deca-provisional-mejora-rio-palancia.pdf#page=3): existen rampas en Sants de la Pedra/Sant Cristòfol y hacia la carretera morta; no son las escaleras 1 y 3. Los **4,5 m** describen una propuesta, no una anchura medida en este acceso. La [adjudicación de 2022](https://aytosagunto.es/es/actualidad/la-junta-de-gobierno-del-ayuntamiento-de-sagunto-ha-aprobado-la-adjudicacion-de-las-obras-para-la-mejora-ambiental-del-rio-palancia-a-su-paso-por-sagunto/) recoge restricciones de la CHJ a elementos nuevos; la [nota de ejecución de 2023](https://aytosagunto.es/es/actualidad/una-nueva-senda-ciclo-peatonal-llenara-de-vida-el-rio-palancia-a-su-paso-por-el-nucleo-urbano-de-sagunto/) cita de nuevo un acceso en la orilla izquierda. No se modela el acceso 6 sin verificación de obra final. Las tres fotos de esa noticia muestran acabados minerales claros, pero no se atribuyen al eje de esta rampa sin un encuadre coincidente.
+- El [final de la Volta de 2023, RTVE](https://www.rtve.es/play/videos/ciclismo/ciclismo-volta-comunitat-valenciana-sagunto-simone-velasco/6798676/) sirve como pista visual para otra comprobación del corredor. No respalda geometría, accesibilidad ni textura en esta intervención.
+
+## Qué se corrige
+
+**Atlas:** al aproximarse al pie de la rampa el terreno tapaba parte de la malla. Se recupera el contacto de la misma superficie cartografiada, ajustando solo vértices enterrados, con margen de 7 cm y desvanecimiento en 4 m. Sin variar el ancho, el recorrido, el tablero ni las otras sendas.
+
+**Simulador:** el tramo de 52,87 m de `1504176715:0` pasa de marrón genérico a un tono mineral claro basado en el aspecto de la ortofoto. Se conserva la textura de árido y no se atribuye un tipo exacto de hormigón. No cambia el ancho de 3,2 m que trae la red ni se habilita navegación nueva. La senda que continúa bajo el puente mantiene su acabado.
+
+Datos de elevación: MDT ICV 2015 de 1 m, [hoja 0668](https://descargas.icv.gva.es/dcd/03_mde/02_mdt/2015_PVAL_0100/01_Malla/01_25830_01_Hoja_CV50_03_TIF/030201_MDT_2015PVAL0100_25830_01_Hoja_CV50_0668.tif), y [MDT y MDS IGN/CNIG de 5 m](https://www.ign.es/web/ide-area-nodo-ide-ign). Recorte E732740–732935/N4395940–4396145, EPSG:25830. Sondeos a intervalos ≤4 m a lo largo de los ejes servidos.
+
+## Comprobación en ambos visores
+
+[Antes y después](sector20-palancia-rampa-comparacion.jpg) · [122 cotas de contraste](sector20-palancia-rampa-perfiles.tsv). En Atlas, a 34,44/37,25/40,15 m del arranque, la superficie estaba a −0,026/−0,125/−0,067 m respecto al relieve; los tres puntos quedan a **+0,07 m**. El relieve muestreado es idéntico antes y después, y las consultas no detectaron cambios en los otros perfiles. En el giro superior no se forzó el terreno: aunque el firme está visualmente más alto que la malla, su cota se aproxima mejor al MDT ICV. Queda por contrastar el remate lateral con una foto a pie del punto.
+
+En Simulador se comprobaron encuadres aéreo y desde el acceso tras cargar ambas teselas de calles, en WebGL2 sin errores de página. Se escribió el mismo tono en el material WebGPU, sin validación nativa en dispositivo en esta pasada. Tres pruebas del módulo superadas. Ni el puente completo ni el sector 20 se dan por cerrados.

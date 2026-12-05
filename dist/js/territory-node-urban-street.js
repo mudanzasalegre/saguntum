@@ -49,6 +49,7 @@ const pavement=wgslFn(`fn streetPavement(profile:vec4f,ribbon:vec2f,metricXZ:vec
  }else if(mode==5.){bed=mix(bed,vec3f(dot(bed,vec3f(.22,.70,.08)))*vec3f(1.10,1.035,.92),.63);}
  else if(mode==6.){bed*=vec3f(1.03,.99,.93)*.83;}
  else if(mode==7.){bed=mix(vec3f(.32,.30,.263),grain,.20)*(1.-streetBand(abs(fract(lateral/.96)-.5)*.96,.009,aa)*.37);}
+ else if(mode==10.){let variation=.88+.35*dot(bed,vec3f(.22,.70,.08));bed=mix(bed,vec3f(.32,.30,.275)*variation,.82);}
  let tx=cross(dpdy(viewPoint),N)*dx.x+cross(N,dpdx(viewPoint))*dy.x;
  let ty=cross(dpdy(viewPoint),N)*dx.y+cross(N,dpdx(viewPoint))*dy.y;
  let inv=inverseSqrt(max(max(dot(tx,tx),dot(ty,ty)),1.e-10));

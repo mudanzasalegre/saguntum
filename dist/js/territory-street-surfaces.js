@@ -1,3 +1,4 @@
+import {palePalanciaRamp} from './sagunto-palancia-ramp.js';
 import * as T from 'three';
 import {appendStreetFronts} from './territory-street-fronts.js';
 import {urbanLighting} from './territory-urban-sky.js';
@@ -22,6 +23,7 @@ function profile(f){
   if(f.kind==='riverbed')return [7,0];
   if(f.offset)return [3,3];
   if(f.kind==='steps')return [surfaces[f.surface]??3,4];
+  if(palePalanciaRamp(f))return [2,10];
   const alternative=['footway','pedestrian','square'].includes(f.kind)?3:['path','track'].includes(f.kind)?2:0;
   const marking=f.car&&!f.oneway&&f.width>=6&&['primary','secondary','tertiary','trunk'].includes(f.kind);
   return [surfaces[f.surface]??alternative,marking?1:f.car?(f.oneway?8:9):0];
@@ -112,6 +114,9 @@ export function streetMaterial(){
         }else if(mode==7.){
           float joint=streetBand(abs(fract(lateral/.96)-.5)*.96,.009,aa);
           bed=mix(vec3(.32,.30,.263),grain,.20)*(1.-joint*.37);
+        }else if(mode==10.){
+          float variation=.88+.35*dot(bed,vec3(.22,.70,.08));
+          bed=mix(bed,vec3(.32,.30,.275)*variation,.82);
         }else if(mode==4.){
           float nosing=streetBand(abs(fract(along/.33)-.5)*.33,.018,longitudinalAA);
           bed*=1.-.23*nosing*(1.-smoothstep(.06,.16,longitudinalAA));
@@ -136,7 +141,7 @@ export function streetMaterial(){
     urbanLighting(s);
     addStreetPhotography(s);
   };
-  mat.customProgramCacheKey=()=> 'territory-pavement-weather-v1';
+  mat.customProgramCacheKey=()=> 'territory-pavement-weather-v2';
   return registerUrbanMaterial(mat,'street',{diffuse,detail});
 }
 
