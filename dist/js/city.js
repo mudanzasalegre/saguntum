@@ -1,3 +1,4 @@
+import {createPedresBlavesLower} from './sagunto-pedres-blaves.js';
 import {piVisualFootprint,creuPavement} from './sagunto-casas-del-pi.js';
 import {santaAnnaFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {CRIST_REI_CONTACTS,cristReiContactWeight,drapeCristReiContact} from './sagunto-crist-rei-contact.js';
@@ -144,6 +145,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const buildings=new THREE.Group(),roads=new THREE.Group(),vegetation=new THREE.Group();
   buildings.name='Edificios · plantas cartográficas y alturas estimadas';roads.name='Calles · trazado OSM';vegetation.name='Vegetación mediterránea interpretativa';
   group.add(buildings,roads,vegetation);
+  if(!data.title)roads.add(createPedresBlavesLower({T:THREE,project,heightAt:terrainHeightAt||heightAt}));
   const castle=cleanPolygon(data.castlePolygon,project),theatre=cleanPolygon(data.theatrePolygon,project);
   const indexPolygons=(polygons,padding)=>{
     const grid=new SpatialGrid(60);

@@ -1,3 +1,4 @@
+import {createPedresBlavesLower} from './sagunto-pedres-blaves.js';
 import {wantsPlan,markRendered,goToPlan,retry3D} from './render-session.js';
 import * as T from 'three';
 import {project} from './territory-coordinates.js';
@@ -293,6 +294,7 @@ export async function openSimulator({atlasMode=false}={}){
     if(native&&error.cause?.name==='BackendCompatibilityError')failRender(error.message);else console.warn(error);
   },onChange:()=>{buildings?.changed();canopy?.changed();if(renderer)renderer.shadowMap.needsUpdate=true;}})]);
   heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});network=createNetwork({scene,index,heightAt,heritage,mobile});
+  network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
   atmosphere=createAtmosphere(scene,renderer,sea,buildings,network,registerFrame(sag,project),native?.environment);
   canopy=createCanopy(scene,heightAt,heritage);
   const render=native?native.environment.contactRenderer(renderer):contactRenderer(renderer),gpuTimer=createGpuTimer(renderer);
