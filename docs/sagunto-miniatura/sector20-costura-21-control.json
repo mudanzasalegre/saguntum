@@ -1,0 +1,210 @@
+{
+  "report": {
+    "cubierta": {
+      "owners": [
+        {
+          "tile": "5_-2",
+          "visible": false,
+          "triangles": 405,
+          "bounds": [
+            2980.5,
+            -912,
+            3040,
+            -894.2
+          ],
+          "rings": 6
+        },
+        {
+          "tile": "aerial-sagunto",
+          "visible": false,
+          "triangles": 177,
+          "bounds": null,
+          "rings": null
+        },
+        {
+          "tile": "5_-2/125,-38/0",
+          "visible": true,
+          "triangles": 627,
+          "bounds": [
+            2980.5,
+            -912,
+            3040,
+            -894.2
+          ],
+          "rings": 6
+        }
+      ],
+      "eye": [
+        2936.999999999999,
+        90.44999999999999,
+        -912.9999999999997
+      ],
+      "loaded": [
+        "6_-2",
+        "5_-2",
+        "6_-3",
+        "5_-3",
+        "6_-1"
+      ],
+      "meshes": [
+        {
+          "visible": true,
+          "count": 67956
+        },
+        {
+          "visible": true,
+          "count": 280416
+        }
+      ],
+      "backend": "webgl2",
+      "pending": 6
+    },
+    "gilet": {
+      "owners": [
+        {
+          "tile": "5_-2",
+          "visible": true,
+          "triangles": 405,
+          "bounds": [
+            2980.5,
+            -912,
+            3040,
+            -894.2
+          ],
+          "rings": 6
+        },
+        {
+          "tile": "aerial-sagunto",
+          "visible": false,
+          "triangles": 177,
+          "bounds": null,
+          "rings": null
+        },
+        {
+          "tile": "5_-2/125,-38/0",
+          "visible": false,
+          "triangles": 627,
+          "bounds": [
+            2980.5,
+            -912,
+            3040,
+            -894.2
+          ],
+          "rings": 6
+        }
+      ],
+      "eye": [
+        3020.005446662524,
+        59.1299075701572,
+        -731.0000000000002
+      ],
+      "loaded": [
+        "6_-2",
+        "5_-2",
+        "6_-3",
+        "5_-3",
+        "6_-1",
+        "7_-2",
+        "7_-3",
+        "4_-2",
+        "5_-1",
+        "4_-1",
+        "7_-1",
+        "6_0"
+      ],
+      "meshes": [
+        {
+          "visible": true,
+          "count": 67107
+        },
+        {
+          "visible": true,
+          "count": 280908
+        }
+      ],
+      "backend": "webgl2",
+      "pending": 6
+    },
+    "llopis": {
+      "owners": [
+        {
+          "tile": "5_-2",
+          "visible": false,
+          "triangles": 405,
+          "bounds": [
+            2980.5,
+            -912,
+            3040,
+            -894.2
+          ],
+          "rings": 6
+        },
+        {
+          "tile": "aerial-sagunto",
+          "visible": false,
+          "triangles": 177,
+          "bounds": null,
+          "rings": null
+        },
+        {
+          "tile": "5_-2/125,-38/0",
+          "visible": true,
+          "triangles": 627,
+          "bounds": [
+            2980.5,
+            -912,
+            3040,
+            -894.2
+          ],
+          "rings": 6
+        }
+      ],
+      "eye": [
+        2978.025814529098,
+        51.88654612395534,
+        -867.0107560537907
+      ],
+      "loaded": [
+        "6_-2",
+        "5_-2",
+        "6_-3",
+        "5_-3",
+        "6_-1",
+        "7_-2",
+        "7_-3",
+        "4_-2",
+        "5_-1",
+        "4_-1",
+        "7_-1",
+        "6_0",
+        "5_-4",
+        "6_-4",
+        "4_-3",
+        "5_0"
+      ],
+      "meshes": [
+        {
+          "visible": true,
+          "count": 67206
+        },
+        {
+          "visible": true,
+          "count": 280416
+        }
+      ],
+      "backend": "webgl2",
+      "pending": 6
+    }
+  },
+  "errors": [],
+  "atlas": {
+    "cameras": [
+      "cubierta",
+      "gilet",
+      "llopis"
+    ],
+    "errors": []
+  },
+  "space": "EPSG:25830 local: x=E-730000,z=4395000-N",
+  "subject": "cat-3161213YJ3936A_part3-0"
+}
