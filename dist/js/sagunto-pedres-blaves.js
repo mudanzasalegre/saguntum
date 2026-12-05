@@ -73,3 +73,81 @@ export function createPedresBlavesLower({T,project,heightAt}){
  group.userData={source:'ICV Callejero axis 12040724; SEMCV 2023 visual reference',modeledM:length,treads:runs.length};
  return group;
 }
+
+// ICV axes compared with 2025 orthophoto and building footprints.
+// Only the unverified surfaces: neither steps nor access/navigation.
+export const CRIST_REI_LINKS=[
+ {id:'12040724',width:1.81,lengthRange:[33,35],points:[
+  PEDRES_BLAVES_LOWER[1],[-.2863820734,39.6799872342],
+  [-.2864238340,39.6798169608],[-.2864309059,39.6797882091],
+ ]},
+ // The first leg hits cadastral fabric; do not extend through the building.
+ {id:'12037849',width:1.3,lengthRange:[21,23],points:[
+  [-.2868709596,39.6800128086],[-.2867863070,39.6799238081],
+  [-.2867867501,39.6798350855],
+ ]},
+ {id:'12039704',width:1.65,lengthRange:[15,18],points:[
+  [-.2868376402,39.6798365456],[-.2868567167,39.6797572671],
+  [-.2868723173,39.6796923209],
+ ]},
+];
+
+export function cristReiLinkSurface({link,project,heightAt}){
+ const points=link.points.map(p=>project(...p));
+ const legs=points.slice(1).map((b,i)=>{
+  const a=points[i],x=b.x-a.x,z=b.z-a.z,len=Math.hypot(x,z);
+  return {x:x/len,z:z/len,len};
+ });
+ if(legs.some(l=>!Number.isFinite(l.len)||l.len<.05))return null;
+ const length=legs.reduce((n,l)=>n+l.len,0);
+ if(length<link.lengthRange[0]||length>link.lengthRange[1])return null;
+ const offsets=points.map((_,i)=>{
+  const a=legs[i-1]??legs[i],b=legs[i]??a;
+  const x=a.z+b.z,z=-a.x-b.x,d=Math.hypot(x,z);
+  if(d<.1)return [NaN,NaN];
+  const m=Math.min(1.05,2/d)*link.width/2; // bounded joins in narrow alleys
+  return [x/d*m,z/d*m];
+ });
+ const rows=[];
+ for(let i=0,soFar=0;i<legs.length;soFar+=legs[i++].len){
+  const n=Math.ceil(legs[i].len/.45),a=points[i],b=points[i+1];
+  for(let j=i===0?0:1;j<=n;j++){
+   const k=j/n,s=soFar+k*legs[i].len,x=a.x+(b.x-a.x)*k,z=a.z+(b.z-a.z)*k;
+   // Join the existing lower surface at full width; fade into other ends.
+   const w=Math.min(1,link.id==='12040724'?1:s/1.05,(length-s)/1.05);
+   const ox=(offsets[i][0]+(offsets[i+1][0]-offsets[i][0])*k)*w;
+   const oz=(offsets[i][1]+(offsets[i+1][1]-offsets[i][1])*k)*w;
+   const row=[-1,0,1].map(u=>{
+    const X=x+ox*u,Z=z+oz*u;
+    return [X,heightAt(X,Z)+.08,Z];
+   });
+   if(!row.every(p=>p.every(Number.isFinite)))return null;
+   rows.push(row);
+  }
+ }
+ const positions=[];
+ for(let i=1;i<rows.length;i++){
+  const a=rows[i-1],b=rows[i];
+  for(let j=0;j<2;j++)positions.push(...a[j],...a[j+1],...b[j],...b[j],...a[j+1],...b[j+1]);
+ }
+ return {positions,length,rows};
+}
+
+export function createCristReiLinks({T,project,heightAt,overlayOpacity=.64}){
+ const group=new T.Group();
+ group.name='Crist Rei · enlaces documentados';
+ for(const link of CRIST_REI_LINKS){
+  const data=cristReiLinkSurface({link,project,heightAt});
+  if(!data)continue;
+  const geometry=new T.BufferGeometry();
+  geometry.setAttribute('position',new T.Float32BufferAttribute(data.positions,3));
+  const material=new T.MeshBasicMaterial({color:'#827a70',side:T.DoubleSide,
+   opacity:overlayOpacity,transparent:true,depthWrite:false,polygonOffset:true,
+   polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+  const mesh=new T.Mesh(geometry,material);
+  mesh.name=link.id;
+  mesh.renderOrder=3;mesh.userData={length:data.length,width:link.width,visualOnly:true};
+  group.add(mesh);
+ }
+ return group;
+}

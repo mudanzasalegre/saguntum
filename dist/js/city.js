@@ -1,6 +1,6 @@
 import {sector20VisualBuilding,createGiletFrontage} from './sagunto-sector20-continuidad.js';
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
-import {createPedresBlavesLower} from './sagunto-pedres-blaves.js';
+import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blaves.js';
 import {piVisualFootprint,creuPavement} from './sagunto-casas-del-pi.js';
 import {santaAnnaFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {CRIST_REI_CONTACTS,cristReiContactWeight,drapeCristReiContact} from './sagunto-crist-rei-contact.js';
@@ -150,6 +150,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   if(!data.title){
     const grade=terrainHeightAt||heightAt;
     roads.add(createPedresBlavesLower({T:THREE,project,heightAt:grade}));
+    roads.add(createCristReiLinks({T:THREE,project,heightAt:grade}));
     const gilet=project(-.285834065,39.680161433);
     if(inBounds(gilet.x,gilet.z))roads.add(createGiletFrontage({T:THREE,project,heightAt:grade}));
   }

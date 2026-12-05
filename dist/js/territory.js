@@ -1,5 +1,5 @@
 import {createGiletFrontage} from './sagunto-sector20-continuidad.js';
-import {createPedresBlavesLower} from './sagunto-pedres-blaves.js';
+import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blaves.js';
 import {wantsPlan,markRendered,goToPlan,retry3D} from './render-session.js';
 import * as T from 'three';
 import {project} from './territory-coordinates.js';
@@ -296,6 +296,7 @@ export async function openSimulator({atlasMode=false}={}){
   },onChange:()=>{buildings?.changed();canopy?.changed();if(renderer)renderer.shadowMap.needsUpdate=true;}})]);
   heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});network=createNetwork({scene,index,heightAt,heritage,mobile});
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
+  network.streets.add(createCristReiLinks({T,project,heightAt:ground.grade,overlayOpacity:.46}));
   network.streets.add(createGiletFrontage({T,project,heightAt:ground.grade,overlayOpacity:.40}));
   atmosphere=createAtmosphere(scene,renderer,sea,buildings,network,registerFrame(sag,project),native?.environment);
   canopy=createCanopy(scene,heightAt,heritage);
