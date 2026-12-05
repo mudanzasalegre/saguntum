@@ -17,6 +17,7 @@ En tres piezas interiores, el modelo levantaba una caja hasta la cota de la azot
 Se comparte el mismo ajuste selectivo entre el Atlas, la malla normal y fina del Simulador y su malla aérea de Sagunto. El Atlas obtiene alturas de dos cartografías de fondo: se conserva cada fuente original. Se reutilizan las huellas existentes, sin borrar piezas ni tocar las alturas vecinas, terreno, materiales fotográficos, calles o navegación. Las alturas mostradas son aproximadas y se contabilizan aparte de las mediciones directas. No se convierte ningún recuadro en un patio abierto hasta disponer de alzado o vista oblicua suficientemente reciente.
 
 ## No aplicado
+[Comprobación posterior de las cotas absolutas de Mestre y Segart](sector20-mestre-segart-cotas.md).
 
 - Sectores de cubierta al lado de estos huecos: hay dos partes de niveles similares cuya sombra sale del polígono en otras fechas, y otras con una mezcla de puntos altos y bajos. No se extiende el cambio a toda la manzana.
 - `3061001YJ3936A_part31-0`, cerca de Segart: 8,8 m en el modelo, 2,83 m en ICV 2015; la ortofoto muestra un cuadrado claro contiguo a una cubierta, pero el centro de la malla nacional de 5 m indica unos 10 m. Esa malla puede captar la parte contigua y no prueba una altura nueva. Se conserva.
