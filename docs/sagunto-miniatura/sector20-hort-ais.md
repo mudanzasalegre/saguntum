@@ -47,3 +47,5 @@ Para repetir la comprobación, ejecutar `python research/geospatial/audit_fxcc_h
 
 - [ICV, ortofoto 2025, CC BY](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), WMS `0202_2025PVAL0015`, RGB, BBOX `732970,4395775,733060,4395895`, 600 × 800, EPSG:25830. Anotada con datos de [callejero ICV](https://datos.gob.es/es/catalogo/a10002983-callejero-digital-normalizado-de-la-comunitat-valenciana) y eje OSM incluido en la rama.
 - `python research/geospatial/audit_hort_ais_passage.py` (GDAL/OGR) calcula los contactos con las mismas piezas de la escena, independientemente de las fotos. No cambia datos ni añade geometría.
+
+Contraste posterior: [LiDAR ICV de 1 m, cubiertas y patio](hort-ais-cubiertas-1m.md). No identifica por sí solo el hueco practicable.
