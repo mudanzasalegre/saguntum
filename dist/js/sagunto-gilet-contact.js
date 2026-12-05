@@ -15,3 +15,18 @@ export function drapeGiletContact(vertices,heightAt,weight,emit){
  // Retain the original grade outside the contact window.
  drapeTerrainTriangle(vertices,heightAt,weight,emit,.07);
 }
+
+// José Lerma and the mouth of Plaça del Pi meet Gilet at the anchor above.
+// Only lift already mapped triangles swallowed by the terrain near the node;
+// do not extend any street across the lower pedestrian-area perimeter.
+export const GILET_JUNCTION_RADIUS=8;
+const GILET_JUNCTION_WAYS=new Set(['162957593','163061732']);
+export function giletJunctionWeight(road,x,z,anchor){
+ const id=String(road.osmId??road.id).replace(/^way\//,'').split(':')[0];
+ if(!GILET_JUNCTION_WAYS.has(id))return 0;
+ const t=Math.max(0,Math.min(1,(GILET_JUNCTION_RADIUS-Math.hypot(x-anchor.x,z-anchor.z))/3));
+ return t*t*(3-2*t);
+}
+export function drapeGiletJunction(vertices,heightAt,weight,emit){
+ drapeTerrainTriangle(vertices,heightAt,weight,emit,.07,{raiseOnly:true});
+}

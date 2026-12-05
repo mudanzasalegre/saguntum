@@ -4,7 +4,7 @@ import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blav
 import {piVisualFootprint,creuPavement} from './sagunto-casas-del-pi.js';
 import {santaAnnaFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {CRIST_REI_CONTACTS,cristReiContactWeight,drapeCristReiContact} from './sagunto-crist-rei-contact.js';
-import {GILET_CONTACT_ANCHOR,giletContactWeight,drapeGiletContact} from './sagunto-gilet-contact.js';
+import {GILET_CONTACT_ANCHOR,giletContactWeight,drapeGiletContact,giletJunctionWeight,drapeGiletJunction} from './sagunto-gilet-contact.js';
 import {applyContextFinish} from './heritage-context-finish.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -366,7 +366,13 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const weight=(x,z)=>terrainHeightAt&&!data.title?giletContactWeight(road,x,z,giletAnchor):0;
     const cristWeight=(x,z)=>terrainHeightAt&&!data.title?cristReiContactWeight(road,x,z,cristReiAnchors):0;
     const top=(x,z)=>heightAt(x,z)+.12;
-    const edgeTop=(x,z)=>{const y=top(x,z),w=Math.max(weight(x,z),cristWeight(x,z));return w?y+(terrainHeightAt(x,z)+.07-y)*w:y;};
+    const joinWeight=(x,z)=>terrainHeightAt&&!data.title?giletJunctionWeight(road,x,z,giletAnchor):0;
+    const edgeTop=(x,z)=>{
+      const y=top(x,z),w=Math.max(weight(x,z),cristWeight(x,z)),j=joinWeight(x,z);
+      if(!w&&!j)return y;
+      const d=terrainHeightAt(x,z)+.07-y;
+      return y+d*w+Math.max(0,d)*j;
+    };
     const q=[[a.x+nx*w/2,a.z+nz*w/2],[a.x-nx*w/2,a.z-nz*w/2],[b.x-nx*w/2,b.z-nz*w/2],[b.x+nx*w/2,b.z+nz*w/2]];
     if(road.kind==='steps'){
       const h0=top(a.x,a.z),h1=top(b.x,b.z),n=Math.max(1,Math.ceil(Math.abs(h1-h0)/.18));
@@ -383,6 +389,10 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         const emit=(a,b,c)=>{tri(giletContact,a,b,c,col);giletTriangles++;};
         drapeGiletContact([pavement[0],pavement[1],pavement[2]],terrainHeightAt,weight,emit);
         drapeGiletContact([pavement[0],pavement[2],pavement[3]],terrainHeightAt,weight,emit);
+      }else if(q.some(([x,z])=>joinWeight(x,z)>0)||joinWeight(mx,mz)>0){
+        const emit=(a,b,c)=>{tri(giletContact,a,b,c,col);giletTriangles++;};
+        drapeGiletJunction([pavement[0],pavement[1],pavement[2]],terrainHeightAt,joinWeight,emit);
+        drapeGiletJunction([pavement[0],pavement[2],pavement[3]],terrainHeightAt,joinWeight,emit);
       }else if(q.some(([x,z])=>cristWeight(x,z)>0)||cristWeight(mx,mz)>0){
         const emit=(a,b,c)=>{tri(cristReiContact,a,b,c,col);cristReiTriangles++;};
         drapeCristReiContact([pavement[0],pavement[1],pavement[2]],terrainHeightAt,cristWeight,emit);
