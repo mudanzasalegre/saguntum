@@ -1,3 +1,4 @@
+import {sector20VisualBuilding,createGiletFrontage} from './sagunto-sector20-continuidad.js';
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {createPedresBlavesLower} from './sagunto-pedres-blaves.js';
 import {piVisualFootprint,creuPavement} from './sagunto-casas-del-pi.js';
@@ -146,7 +147,12 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const buildings=new THREE.Group(),roads=new THREE.Group(),vegetation=new THREE.Group();
   buildings.name='Edificios · plantas cartográficas y alturas estimadas';roads.name='Calles · trazado OSM';vegetation.name='Vegetación mediterránea interpretativa';
   group.add(buildings,roads,vegetation);
-  if(!data.title)roads.add(createPedresBlavesLower({T:THREE,project,heightAt:terrainHeightAt||heightAt}));
+  if(!data.title){
+    const grade=terrainHeightAt||heightAt;
+    roads.add(createPedresBlavesLower({T:THREE,project,heightAt:grade}));
+    const gilet=project(-.285834065,39.680161433);
+    if(inBounds(gilet.x,gilet.z))roads.add(createGiletFrontage({T:THREE,project,heightAt:grade}));
+  }
   const castle=cleanPolygon(data.castlePolygon,project),theatre=cleanPolygon(data.theatrePolygon,project);
   const indexPolygons=(polygons,padding)=>{
     const grid=new SpatialGrid(60);
@@ -169,7 +175,8 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const roofColors=['#a65c43','#ad654a','#b77455','#bc7050','#95604b','#c37c58','#af5b40'];
   let buildingCount=0,petresHistoricalHeightCount=0,measuredHeights=0,levelHeights=0,cadastralLevelHeights=0,surfaceHeights=0,sampledRoofs=0,contextFacades=0,terrainRoofCorrections=0,maximumRoofCorrectionM=0;
   for(const source of data.buildings||[]) {
-    const b=data.title?source:piVisualFootprint(source);
+    const trimmed=sector20VisualBuilding(source);if(!trimmed)continue;
+    const b=data.title?trimmed:piVisualFootprint(trimmed);
     const p=cleanPolygon(b.coordinates,project);if(p.length<3)continue;
     const holes=(b.holes||[]).map(c=>cleanPolygon(c,project)).filter(p=>p.length>=3),rings=[p,...holes];
     const box=bounds(p),cx=p.reduce((s,v)=>s+v.x,0)/p.length,cz=p.reduce((s,v)=>s+v.z,0)/p.length;
