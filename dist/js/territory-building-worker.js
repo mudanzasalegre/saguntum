@@ -1,5 +1,6 @@
 import {saguntoB4Exterior} from './sagunto-b4-exterior.js';
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
+import {cristReiFront,emitCristReiFront} from './sagunto-crist-rei-fronts.js';
 import {santaAnnaTerritoryFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
 import {BufferAttribute,BufferGeometry,Color} from '../assets/vendor/three.core.js';
@@ -148,6 +149,18 @@ function build(buildings,overview,profiles,fine=false){
             });
           }
         }
+        const crist=ri===0&&!overview&&cristReiFront(b.id,i,'territory');
+        if(crist&&emitCristReiFront({
+          front:crist,a:{x:a[0],z:a[1]},b:{x:c[0],z:c[1]},sign,
+          roofAt:(x,z)=>cover.at([x,z]),groundAt:heightAt,
+          emit:(points,tint)=>{
+            const start=positions.length/3,colour=new Color(tint);
+            for(const [x,y,z] of points){
+              vertex(x,y,z,0,0,(x-a[0])*dx/len+(z-a[1])*dz/len,y-floor,colour,0,-4,style.seed);
+            }
+            for(let j=1;j<points.length-1;j++)indices.push(start,start+j+1,start+j);
+          }
+        }))classes='s';
         const entrance=fabric?(ri===0&&fabric[2]?.[0]===i?Math.min(bays-1,Math.floor(fabric[2][1]*bays)):-1):seed%bays;
         let modes='';
         for(let j=0;j<bays;j++){

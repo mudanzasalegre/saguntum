@@ -1,5 +1,7 @@
 # Sector 20 · Crist Rei 39–47, frente sur de la calle
 
+**Actualización:** posteriormente se localizaron [cinco fotos catastrales de 2014 y se reinterpretó el frente](sector20-crist-rei-frentes-catastro.md). Las cotas y las capturas de esta ficha son del control previo.
+
 Se cotejaron cinco portales seguidos. No se asignaron texturas, puertas ni ventanas nuevas: el contraste identifica el frente y separa tres cuerpos del 43, pero no acredita todavía su alzado actual. Complementa [Crist Rei 39 y Gilet 63](sector20-crist-rei-frentes.md).
 
 ## Qué parte da a la calle
