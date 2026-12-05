@@ -791,6 +791,10 @@ async function buildRegion(region,ids,place){
  if(stationContext.group.children.length){applySaguntoRoofPhotography(stationContext.group,terrain.photo,extended.data.bounds);addToRegion(stationContext.group);}
  $('loading-status').textContent='Preparando las calles de Sagunto…';await pause();city=regionCity({data:urbanData,saguntoFabric:await loadSaguntoFacades(),project,heightAt:urban.groundHeight,urban,terrainHeightAt:terrain.meshHeightAt,inBounds:saguntoInside,excludeBuildingIds,exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||[])],vegetationExclusions:[...(archaeology.vegetationExclusions||[]),...(glorietaSite?.exclusions||[]),...(monuments.theatre?.userData.vegetationExclusions||[]),...(monuments.castle?.userData.vegetationExclusions||[])]});
  applySaguntoRoofPhotography(city.buildings,terrain.photo,extended.data.bounds);addToRegion(city.group);
+ const {createDoctorPalosEnvelopes}=await import('./sagunto-doctor-palos.js');
+ const {utmToAtlas:palosToAtlas}=await import('./sagunto-urban-extension.js');
+ const palos=createDoctorPalosEnvelopes({T:THREE,projectUtm:(x,z)=>project(...palosToAtlas(x,z)),heightAt:terrain.meshHeightAt,inside:saguntoInside});
+ if(palos.children.length)city.buildings.add(palos);
  openPermanentExcavations([terrain.mesh,city.group,monuments.group,sacred.group,civic.group],Object.values(archaeology.sites).flatMap(s=>s.currentMasks||[s.currentMask]).filter(mask=>mask&&mask.permanent!==false));
  // Open the small present-day Almenara deposit in the terrain only.
  openPermanentExcavations([terrain.mesh],monuments.castle?.userData.currentMasks||[]);

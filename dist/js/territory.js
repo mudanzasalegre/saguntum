@@ -1,3 +1,4 @@
+import {createDoctorPalosEnvelopes} from './sagunto-doctor-palos.js';
 import {createGiletFrontage} from './sagunto-sector20-continuidad.js';
 import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blaves.js';
 import {wantsPlan,markRendered,goToPlan,retry3D} from './render-session.js';
@@ -298,6 +299,7 @@ export async function openSimulator({atlasMode=false}={}){
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
   network.streets.add(createCristReiLinks({T,project,heightAt:ground.grade,overlayOpacity:.46}));
   network.streets.add(createGiletFrontage({T,project,heightAt:ground.grade,overlayOpacity:.40}));
+  scene.add(createDoctorPalosEnvelopes({T,projectUtm:(x,z)=>({x,z}),heightAt:ground.grade}));
   atmosphere=createAtmosphere(scene,renderer,sea,buildings,network,registerFrame(sag,project),native?.environment);
   canopy=createCanopy(scene,heightAt,heritage);
   const render=native?native.environment.contactRenderer(renderer):contactRenderer(renderer),gpuTimer=createGpuTimer(renderer);

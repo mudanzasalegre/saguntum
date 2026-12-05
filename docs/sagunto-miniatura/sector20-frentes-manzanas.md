@@ -14,7 +14,9 @@ Las teselas adyacentes cambian el primer candidato de siete puntos. Pare Maresme
 
 Las otras 13 celdas sin registros de portal se siguen controlando por ejes, relieve u ortofoto; no se marcan vacías de estructuras.
 
-## Doctor Palos: un tramo de edificio aparece pintado en el suelo
+## Doctor Palos: un tramo de edificio aparecía pintado en el suelo
+
+**Corrección posterior:** [las dos envolventes ya se ven en Atlas y Simulador](sector20-doctor-palos.md); los alzados siguen pendientes. Lo que sigue documenta el estado antes de añadirlas.
 
 ![Portales y huellas cercanas sobre ortofoto 2025](sector20-frentes-noreste.webp)
 
