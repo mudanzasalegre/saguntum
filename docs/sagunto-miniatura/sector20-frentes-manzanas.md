@@ -28,4 +28,12 @@ El ICV MDSn de edificios de 2015 (malla 1 m, hoja 0668) confirma elevaciones en 
 
 **Comprobación:** dos vistas por visor en Chromium/WebGL sin errores de página. Este lote documenta el defecto y prepara su corrección, no cambia geometrías ni acredita aún los alzados. Sector 20 abierto.
 
+## Gilet 51: este hueco sí se conserva
+
+![Ortofotos de Gilet 51 y el vecino 49/Font de Santa Anna 2](sector20-frentes-gilet51.webp)
+
+En D3, el Ayuntamiento identifica el 51 como solar en el [acta de noviembre de 2012, expediente 134/12](https://aytosagunto.es/media/ldpau0ih/pl121127.pdf#page=63). En 2021 (PNOA) y 2025 (ICV) se sigue viendo terreno abierto entre medianeras, no una cubierta. El punto 704062 del callejero cae en el frente de ese hueco. La parte de edificio más cercana es de la finca contigua 2959207: queda a 3,99 m del 51, frente a 0,44 m de Gilet 49 y 0,01 m de Font de Santa Anna 2. Es un contraejemplo a ampliar el volumen vecino por proximidad. La decisión es **mantener el hueco** y no añadir cubierta ni inventar un cerramiento; la ortofoto no documenta el estado de la valla o el acceso a pie.
+
+[ICV 2025 CC BY](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion) y [PNOA 2021 IGN/CNIG CC BY 4.0](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities), BBOX E732800–732841 / N4395738–4395783, EPSG:25830. La comparación separa el 51 de la finca vecina y no altera geometrías ni navegación.
+
 **Repetición:** ejecutar index_sector20_portals.py con Python GDAL, seguido de Portales.json, Calles.json, las nueve teselas EPSG:25830 y el TSV de salida. Umbrales de 4,00 m desde el borde y 0,75 m de diferencia entre candidatos; no son tolerancias topográficas. [ICV Callejero](https://datos.gob.es/es/catalogo/a10002983-callejero-digital-normalizado-de-la-comunitat-valenciana), WFS 0901_Viarias; [ICV Ortofoto 2025, CC BY](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), WMS 0202_2025PVAL0015 RGB, E732850–733070 / N4395880–4396040; [PNOA histórico IGN/CNIG, CC BY 4.0](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities), PNOA2015 y PNOA2021; [ICV MDSn 2015](sector20-petres-cubiertas.md). No se añadieron fotos como texturas.
