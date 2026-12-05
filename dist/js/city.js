@@ -1,3 +1,4 @@
+import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {createPedresBlavesLower} from './sagunto-pedres-blaves.js';
 import {piVisualFootprint,creuPavement} from './sagunto-casas-del-pi.js';
 import {santaAnnaFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
@@ -166,7 +167,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const fabricStats={parts:0,years:0,streetEdges:0,sharedEdges:0,courtEdges:0,openings:0,portals:0,balconies:0,lidarRoofProfiles:0,interpretedPitches:0};
   const facadeColors=['#ddc7a3','#f0dfc4','#d5b789','#ede0c9','#cdb894','#e0c6a6','#e8d2b0','#d0c4b2'];
   const roofColors=['#a65c43','#ad654a','#b77455','#bc7050','#95604b','#c37c58','#af5b40'];
-  let buildingCount=0,measuredHeights=0,levelHeights=0,cadastralLevelHeights=0,surfaceHeights=0,sampledRoofs=0,contextFacades=0,terrainRoofCorrections=0,maximumRoofCorrectionM=0;
+  let buildingCount=0,petresHistoricalHeightCount=0,measuredHeights=0,levelHeights=0,cadastralLevelHeights=0,surfaceHeights=0,sampledRoofs=0,contextFacades=0,terrainRoofCorrections=0,maximumRoofCorrectionM=0;
   for(const source of data.buildings||[]) {
     const b=data.title?source:piVisualFootprint(source);
     const p=cleanPolygon(b.coordinates,project);if(p.length<3)continue;
@@ -177,16 +178,18 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const ground=p.map(v=>heightAt(v.x,v.z)).sort((a,b)=>a-b);
     const parentId=String(b.id).startsWith('cat-')?String(b.id).split('_part')[0]:b.id;
     const rand=random(hash(parentId)),base=ground[Math.floor(ground.length*.6)],sign=area(p)>0?1:-1;
-    let h=parseFloat(b.height);
+    const documentedRoof=petresRoofHeight(b.id);
+    let h=documentedRoof??parseFloat(b.height);
     let hasRoofHeight=Number.isFinite(h)&&h>0;
     if(!Number.isFinite(h)||h<=0){const surfaceHeight=parseFloat(b.surfaceHeightEstimate),levels=parseFloat(b.levels);if(Number.isFinite(surfaceHeight)&&surfaceHeight>=2.5){h=surfaceHeight;surfaceHeights++;hasRoofHeight=true;}else{h=Number.isFinite(levels)&&levels>0?levels*3:5+rand()*6;if(Number.isFinite(levels)&&levels>0){if(String(b.id).startsWith('cat-'))cadastralLevelHeights++;else levelHeights++;}}}
+    else if(documentedRoof!==undefined)petresHistoricalHeightCount++;
     else measuredHeights++;
     h=Math.min(data.title?75:42,Math.max(2.5,h));
     if(b.kind==='ruins')h=2.5;
     const part=saguntoPart(saguntoFabric,b,h);
     const facade=color(part?.style.finish||facadeColors[Math.floor(rand()*facadeColors.length)]),roof=color(b.roofColor||roofColors[Math.floor(rand()*roofColors.length)]);if(b.roofColor)sampledRoofs++;
     const roofRed=b.roofColor&&parseInt(b.roofColor.slice(1,3),16)>parseInt(b.roofColor.slice(3,5),16)*1.16;
-    const gabled=!part&&!holes.length&&p.length===4&&surface<650&&surface>22&&b.roofShape!=='flat'&&(b.roofShape==='gabled'||(b.roofColor?roofRed:rand()>.24));
+    const gabled=documentedRoof===undefined&&!part&&!holes.length&&p.length===4&&surface<650&&surface>22&&b.roofShape!=='flat'&&(b.roofShape==='gabled'||(b.roofColor?roofRed:rand()>.24));
     const textureFacade=!part&&!detailed(cx,cz)&&surface<3000&&h>=5&&!['industrial','warehouse','shed','garage','garages','ruins'].includes(b.kind);if(textureFacade)contextFacades++;
     const roofRise=gabled?Math.min(2.8,Math.min(Math.hypot(p[1].x-p[0].x,p[1].z-p[0].z),Math.hypot(p[2].x-p[1].x,p[2].z-p[1].z))*.2):0;
     const estimatedRoofY=base+Math.max(2.5,h-(hasRoofHeight?roofRise:0)),visibleGround=terrainHeightAt?p.map(v=>terrainHeightAt(v.x,v.z)):ground;
@@ -195,7 +198,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const wall=part?.style.family===2?brickWalls:wallBuffer;
     if(part){
       fabricStats.parts++;if(part.year)fabricStats.years++;
-      shapedRoof=drawSaguntoRoof({part,p,holes,area:surface,roofY,groundHigh:Math.max(...visibleGround),h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
+      shapedRoof=documentedRoof===undefined&&drawSaguntoRoof({part,p,holes,area:surface,roofY,groundHigh:Math.max(...visibleGround),h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
       if(shapedRoof){if(part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
     }
     buildingGrid.add(box,{p},7);buildingCount++;
@@ -285,7 +288,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       const rc=b.roofColor?roof:isTile?roof:facade.clone().multiplyScalar(.84+rand()*.10);
       for(const t of triangles)tri(buffer,...t.map(i=>[allPoints[i].x,roofY+.08,allPoints[i].z]),rc);
       // A low stone parapet turns flat footprints into Mediterranean roof terraces.
-      if(!isTile&&surface<1800)for(const ring of rings)for(let i=0;i<ring.length;i++){
+      if(documentedRoof===undefined&&!isTile&&surface<1800)for(const ring of rings)for(let i=0;i<ring.length;i++){
         const a=ring[i],b=ring[(i+1)%ring.length];quad(trimBuffer,[a.x,roofY,a.z],[b.x,roofY,b.z],[b.x,roofY+.4,b.z],[a.x,roofY+.4,a.z],facade.clone().multiplyScalar(1.03));
       }
     }
@@ -321,7 +324,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     mesh.geometry.setAttribute('uv',new THREE.Uint16BufferAttribute(Uint16Array.from(uv.array,x=>Math.round(x*65535)),2,true));
     mesh.castShadow=false;buildings.add(mesh);
   }
-  buildings.userData={...(saguntoFabric?{saguntoFabric:fabricStats}:{}),footprintCount:buildingCount,empiricalHeightCount:measuredHeights,ignSurfaceHeightCount:surfaceHeights,osmLevelCount:levelHeights,cadastralLevelCount:cadastralLevelHeights,estimatedHeightCount:buildingCount-measuredHeights-surfaceHeights-levelHeights-cadastralLevelHeights,sampledRoofColorCount:sampledRoofs,contextFacadeCount:contextFacades,terrainRoofCorrections,maximumRoofCorrectionM,terrainRoofNote:"Display roof raised only where source terrain would intersect it; original height estimates are retained in data.",otherHeights:'OSM height > IGN normalized surface estimate > attributed OSM / DGC storeys × 3 m > deterministic visual estimate.',facades:saguntoFabric?'Street-facing bays derived from Catastro/OSM frontage samples and cadastral use/year. Opening positions and finishes are interpretive.':'Generic repeated facade bays outside detailed areas; not surveyed window positions. Roof colours sampled from PNOA where available.'};
+  buildings.userData={...(saguntoFabric?{saguntoFabric:fabricStats}:{}),footprintCount:buildingCount,petresHistoricalHeightCount,empiricalHeightCount:measuredHeights,ignSurfaceHeightCount:surfaceHeights,osmLevelCount:levelHeights,cadastralLevelCount:cadastralLevelHeights,estimatedHeightCount:buildingCount-petresHistoricalHeightCount-measuredHeights-surfaceHeights-levelHeights-cadastralLevelHeights,sampledRoofColorCount:sampledRoofs,contextFacadeCount:contextFacades,terrainRoofCorrections,maximumRoofCorrectionM,terrainRoofNote:"Display roof raised only where source terrain would intersect it; original height estimates are retained in data.",otherHeights:'OSM height > IGN normalized surface estimate > attributed OSM / DGC storeys × 3 m > deterministic visual estimate.',facades:saguntoFabric?'Street-facing bays derived from Catastro/OSM frontage samples and cadastral use/year. Opening positions and finishes are interpretive.':'Generic repeated facade bays outside detailed areas; not surveyed window positions. Roof colours sampled from PNOA where available.'};
 
   const paved=buffers(),creuAsphalt=buffers(),giletContact=buffers(),cristReiContact=buffers(),paths=buffers(),easternPaths=buffers(),curbs=buffers(),stepsBuffer=buffers(),supports=buffers();
   const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR),easternPathIds=new Set();let easternPathTriangles=0;

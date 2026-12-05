@@ -1,3 +1,4 @@
+import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {Color,ShapeUtils,Vector2} from '../assets/vendor/three.core.js';
 import {roofFabric} from './territory-building-roof.js';
 import {buildingStyle} from './territory-building-style.js';
@@ -24,26 +25,28 @@ export async function aerialGeometry(response,heightAt){
       g.color.push(Math.round(c.r*255),Math.round(c.g*255),Math.round(c.b*255));
     }
     for(const [raw,h,tint,usage,loops,facade,profile] of records){
+      const id=raw[0]===':'?raw.slice(1):'cat-'+raw;
+      const documentedRoof=petresRoofHeight(id),height=documentedRoof??h*.1;
       const rings=loops.map(flat=>{
         const loop=[];
         for(let i=0;i<flat.length;i+=2)loop.push(new Vector2(flat[i]*.5+sx*500,flat[i+1]*.5+sz*500));
         return loop;
       });
       const outer=rings[0],ground=outer.map(p=>heightAt(p.x,p.y)).sort((a,b)=>a-b);
-      const top=Math.max(ground[ground.length>>1]+h*.1,ground.at(-1)+.6);
+      const top=Math.max(ground[ground.length>>1]+height,ground.at(-1)+.6);
       const shade=raw.charCodeAt(3)%4,brick=usage===0?['#cdbfac','#ccb59c','#dfd7c2','#d0bdac'][shade]:'#b6b7ab';
       const minX=Math.min(...outer.map(p=>p.x)),maxX=Math.max(...outer.map(p=>p.x));
       const minZ=Math.min(...outer.map(p=>p.y)),maxZ=Math.max(...outer.map(p=>p.y));
-      const x=(minX+maxX)/2,z=(minZ+maxZ)/2,id=raw[0]===':'?raw.slice(1):'cat-'+raw;
-      const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,h*.1,epochs[facade>>3]);
+      const x=(minX+maxX)/2,z=(minZ+maxZ)/2;
+      const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,height,epochs[facade>>3]);
       wall.set(style?.finish||brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);
       const base=g.position.length/3,begin=g.index.length;
       let cover;
-      if(profile){
+      if(profile&&documentedRoof===undefined){
         // Use the same LiDAR fit, clipping and courtyard tessellation as the
         // close LOD. Store one normal per plane, including opposite slopes.
         const polygon=rings.map(r=>r.map(p=>[p.x,p.y]));
-        cover=roofFabric({rings:polygon,profile,roof:top,height:h*.1,groundHigh:ground.at(-1),style,lid:roof,x,z,
+        cover=roofFabric({rings:polygon,profile,roof:top,height,groundHigh:ground.at(-1),style,lid:roof,x,z,
           face(points,heights){
             const first=g.position.length/3,ax=points[0][0],az=points[0][1],ay=heights[0];
             const bx=points[1][0]-ax,bz=points[1][1]-az,by=heights[1]-ay;

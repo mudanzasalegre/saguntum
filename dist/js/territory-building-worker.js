@@ -1,3 +1,4 @@
+import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {santaAnnaTerritoryFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
 import {BufferAttribute,BufferGeometry,Color} from '../assets/vendor/three.core.js';
@@ -66,14 +67,16 @@ function build(buildings,overview,profiles,fine=false){
     }).filter(r=>r.length>=3);
     if(!rings.length)continue;
     const outer=rings[0],ground=outer.map(p=>heightAt(...p)).sort((a,b)=>a-b);
-    const floor=ground[ground.length>>1],height=Math.max(1,b.height||5.8),roof=Math.max(floor+height,ground.at(-1)+.6);
+    const documentedRoof=petresRoofHeight(b.id);
+    const floor=ground[ground.length>>1],height=documentedRoof??Math.max(1,b.height||5.8),roof=Math.max(floor+height,ground.at(-1)+.6);
     const minX=Math.min(...outer.map(p=>p[0])),maxX=Math.max(...outer.map(p=>p[0]));
     const minZ=Math.min(...outer.map(p=>p[1])),maxZ=Math.max(...outer.map(p=>p[1]));
     const x=(minX+maxX)/2,z=(minZ+maxZ)/2,style=buildingStyle(b,x,z,height,fabric?.[4]);
     const wall=new Color(style.finish),recess=wall.clone().multiplyScalar(.62),lid=new Color(b.roofColor||roofPalette[style.seed%4]);
     const begin=indices.length;
-    const pitched=rings.length===1&&ridge(outer,b,lid);
-    const eaves=!fabric?.[3]&&pitched?roof-pitched.rise:roof,outerEdges=[],edgeKinds=[];
+    const pitched=documentedRoof===undefined&&rings.length===1&&ridge(outer,b,lid);
+    const observedProfile=documentedRoof===undefined?fabric?.[3]:null;
+    const eaves=!observedProfile&&pitched?roof-pitched.rise:roof,outerEdges=[],edgeKinds=[];
     const wallHeight=eaves-floor,storeys=Math.max(1,Math.round(wallHeight/style.storey));
     style.storey=wallHeight/storeys;
     let axis=[1,0],longest=0;
@@ -92,7 +95,7 @@ function build(buildings,overview,profiles,fine=false){
       points.forEach((p,i)=>roofPoint(p,heights[i],surface,color,family));
       for(let j=1;j<points.length-1;j++)indices.push(start,start+j+1,start+j);
     };
-    const cover=roofFabric({rings,profile:fabric?.[3],roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face});
+    const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face});
     for(const [ri,r] of rings.entries()){
       const area=r.reduce((s,p,i)=>{const q=r[(i+1)%r.length];return s+p[0]*q[1]-q[0]*p[1];},0);
       for(let i=0;i<r.length;i++){
