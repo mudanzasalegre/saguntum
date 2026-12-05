@@ -1,3 +1,4 @@
+import {saguntoB4Exterior} from './sagunto-b4-exterior.js';
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {Color,ShapeUtils,Vector2} from '../assets/vendor/three.core.js';
 import {roofFabric} from './territory-building-roof.js';
@@ -40,6 +41,8 @@ export async function aerialGeometry(response,heightAt){
       const x=(minX+maxX)/2,z=(minZ+maxZ)/2;
       const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,height,epochs[facade>>3]);
       wall.set(style?.finish||brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);
+      const platform=saguntoB4Exterior(id);
+      if(platform){wall.set(platform.wall);roof.set(platform.roof);}
       const base=g.position.length/3,begin=g.index.length;
       let cover;
       if(profile&&documentedRoof===undefined){

@@ -1,3 +1,4 @@
+import {saguntoB4Exterior} from './sagunto-b4-exterior.js';
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {santaAnnaTerritoryFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
@@ -72,7 +73,8 @@ function build(buildings,overview,profiles,fine=false){
     const minX=Math.min(...outer.map(p=>p[0])),maxX=Math.max(...outer.map(p=>p[0]));
     const minZ=Math.min(...outer.map(p=>p[1])),maxZ=Math.max(...outer.map(p=>p[1]));
     const x=(minX+maxX)/2,z=(minZ+maxZ)/2,style=buildingStyle(b,x,z,height,fabric?.[4]);
-    const wall=new Color(style.finish),recess=wall.clone().multiplyScalar(.62),lid=new Color(b.roofColor||roofPalette[style.seed%4]);
+    const platform=saguntoB4Exterior(b.id);
+    const wall=new Color(platform?.wall||style.finish),recess=wall.clone().multiplyScalar(.62),lid=new Color(platform?.roof||b.roofColor||roofPalette[style.seed%4]);
     const begin=indices.length;
     const pitched=documentedRoof===undefined&&rings.length===1&&ridge(outer,b,lid);
     const observedProfile=documentedRoof===undefined?fabric?.[3]:null;
@@ -106,6 +108,7 @@ function build(buildings,overview,profiles,fine=false){
         const facadeCode=seed+1024*obstruction;
         const sign=Math.sign(area)*(ri===0?1:-1),nx=dz*sign/(len||1),nz=-dx*sign/(len||1);
         let classes=ri===0?fronts?.[i]:'c';
+        if(platform)classes='s';
         if(!classes){
           const shared=occupied&&[.25,.5,.75].filter(t=>occupied(a[0]+dx*t+nx*.32,a[1]+dz*t+nz*.32,b)).length>=2;
           classes=shared?'s':'f';
