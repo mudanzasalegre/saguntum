@@ -57,6 +57,11 @@ export function saguntoPhotoSheets(sheets,old,scene,limit=4096,focus=null){
  const dist=({bounds:[l,t,r,b]})=>Math.hypot((l+r)/2-p.x,(t+b)/2-p.z);
  return result.sort((a,b)=>dist(a)-dist(b)||a.key.localeCompare(b.key)).slice(0,8);
 }
+// Institut Cartogràfic Valencià, Ortofoto 2025 RGBI, CC BY. EPSG:25830.
+export const ASSUT_PHOTO=Object.freeze({
+ file:'surface-photo/assut-pedres-blaves-icv-2025.webp',
+ bounds:Object.freeze([2500,-850,2650,-740])
+});
 export async function composeSaguntoPhoto(limit,old,scene,detail,focus=null){
  const [tile,urban]=await Promise.all([
   picture(new URL(detail.texture,root).href),
@@ -86,5 +91,11 @@ export async function composeSaguntoPhoto(limit,old,scene,detail,focus=null){
  }catch{/* The imagery already drawn is always a valid geographic fallback. */}
  ctx.drawImage(urban,(old.minX-scene.minX)*canvas.width/sw,(old.minZ-scene.minZ)*canvas.height/sh,
   (old.maxX-old.minX)*canvas.width/sw,(old.maxZ-old.minZ)*canvas.height/sh);
+ // This local orthophoto replaces the blurred crest at the edge of the old
+ // mosaic. Its 10 m feather leaves the dry channel and streets outside intact.
+ if(overlaps(ASSUT_PHOTO.bounds,utmBoundsFor(scene))){
+  try{draw(await picture(new URL(ASSUT_PHOTO.file,root).href),ASSUT_PHOTO.bounds);}
+  catch{/* Keep all existing imagery if the local cutout is unavailable. */}
+ }
  return canvas;
 }
