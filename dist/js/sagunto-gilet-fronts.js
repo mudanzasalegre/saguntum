@@ -3,6 +3,7 @@
 // IDs and edge indices differ between Atlas and the territorial worker.
 const key=(p,part=2)=>'cat-'+p+'YJ3925H_part'+part+'-0';
 const fronts=new Map([
+ [key('2859510',3),{no:63,atlas:3,territory:4,axis:'east',wall:'#ab8767',base:'#ab8767'}],
  [key('2859306'),{no:83,atlas:1,territory:7,wall:'#a6684c',base:'#d6c6aa'}],
  [key('2859307'),{no:81,atlas:1,territory:3,wall:'#d9d4c3',base:'#a4a69e'}],
  [key('2859308'),{no:79,atlas:2,territory:2,wall:'#d3b86e',base:'#afb49a'}],
@@ -17,8 +18,9 @@ export function emitGiletFront({front,a,b,sign,roofAt,groundAt,emit}){
  const length=Math.hypot(b.x-a.x,b.z-a.z);
  if(!front||!(length>=6&&length<=11))return 0;
  const nx=(b.z-a.z)*sign/length,nz=-(b.x-a.x)*sign/length;
- if(nz>-.84)return 0;
- const left=a.x>b.x?a:b,right=left===a?b:a;
+ const east=front.axis==='east';
+ if(east?nx<.90:nz>-.84)return 0;
+ const left=(east?a.z>b.z:a.x>b.x)?a:b,right=left===a?b:a;
  const x=u=>left.x+(right.x-left.x)*u,z=u=>left.z+(right.z-left.z)*u;
  const top=u=>roofAt(x(u),z(u));
  const y0=groundAt(x(.5),z(.5));
@@ -39,7 +41,7 @@ export function emitGiletFront({front,a,b,sign,roofAt,groundAt,emit}){
  const pale='#ddd1b9', dark='#453c33', iron='#302e29', glass='#5e5c52';
  q([pt(0,y0-1.0,.026),pt(1,y0-1.0,.026),pt(1,top(1)-.012,.026),pt(0,top(0)-.012,.026)],front.wall);
  if(no===79||no===83)pan(0,1,y0-.7,yy(no===79?.50:.23),front.base,.029);
- else if(no!==77)pan(0,1,y0-.7,yy(no===73?.22:.16),front.base,.029);
+ else if(no!==77&&no!==63)pan(0,1,y0-.7,yy(no===73?.22:.16),front.base,.029);
  if(no===77||no===79||no===73)pan(.01,.99,eave-.15,eave-.09,'#99846d',.055);
  function opening(l,r,v,w,{bars=0,tint=glass,frame=pale,bay=false}={}){
   const down=yy(v),up=yy(w);
@@ -77,7 +79,20 @@ export function emitGiletFront({front,a,b,sign,roofAt,groundAt,emit}){
   q([pt(r,y+h,v+.010),pt(r,y+h,.045),pt(r,y+h+.032,.045),pt(r,y+h+.032,v+.010)],iron);
  }
  const door=(l,r,h,tint=dark)=>opening(l,r,0,h,{tint,frame:'#a9967b'});
- if(no===75){
+ if(no===63){
+  const brick='#a98b71', shutters='#504337';
+  // The archival east view shows a pale recessed entry, two upper shutters,
+  // barred openings at street level and two low vents. No side walls or steps.
+  opening(.21,.36,.72,.90,{frame:brick,tint:shutters});
+  opening(.46,.59,.70,.87,{frame:brick,tint:shutters});
+  opening(.16,.36,.24,.53,{frame:brick,tint:shutters,bars:8});
+  opening(.41,.54,.22,.48,{frame:brick,tint:shutters,bars:7});
+  opening(.68,.77,.25,.43,{frame:brick,tint:shutters,bars:6});
+  opening(.57,.665,.035,.43,{frame:'#a98b71',tint:'#b08f69'});
+  opening(.58,.65,.035,.245,{frame:'#a98b71',tint:'#6b5c4a',bars:5});
+  opening(.41,.53,.075,.143,{frame:brick,tint:shutters,bars:6});
+  opening(.68,.77,.05,.13,{frame:brick,tint:shutters,bars:5});
+ }else if(no===75){
   opening(.12,.25,.64,.83,{tint:'#a39782'});opening(.75,.88,.63,.82,{tint:'#9d8b77'});
   projection(.35,.68,yy(.565),yy(.96),.28,'#a9624a','#b28e78');
   pan(.401,.625,yy(.64),yy(.91),'#bdad96',.292);
