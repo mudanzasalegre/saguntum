@@ -5,6 +5,7 @@ import {sector20VisualBuilding,createGiletFrontage} from './sagunto-sector20-con
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blaves.js';
 import {piVisualFootprint,creuPavement} from './sagunto-casas-del-pi.js';
+import {giletFront,emitGiletFront} from './sagunto-gilet-fronts.js';
 import {cristReiFront,emitCristReiFront} from './sagunto-crist-rei-fronts.js';
 import {santaAnnaFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {CRIST_REI_CONTACTS,cristReiContactWeight,drapeCristReiContact} from './sagunto-crist-rei-contact.js';
@@ -180,7 +181,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const plantedLandscape=(x,z)=>plantedIndex.get(x,z).some(p=>inPoly(x,z,p));
   const buildingGrid=new SpatialGrid(),roadGrid=new SpatialGrid();
   const wallBuffer=buffers(),contextWallBuffer=buffers(),roofBuffer=buffers(),flatRoofBuffer=buffers(),windowBuffer=buffers(),trimBuffer=buffers();
-  const brickWalls=buffers(),joinery=buffers(),surveyedFronts=buffers(),santaAnnaFronts=buffers(),cristReiFronts=buffers();
+  const brickWalls=buffers(),joinery=buffers(),surveyedFronts=buffers(),santaAnnaFronts=buffers(),cristReiFronts=buffers(),giletFronts=buffers();
   const balconyLimit=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches?420:2400;
   const fabricStats={parts:0,years:0,streetEdges:0,sharedEdges:0,courtEdges:0,openings:0,portals:0,balconies:0,lidarRoofProfiles:0,interpretedPitches:0};
   const facadeColors=['#ddc7a3','#f0dfc4','#d5b789','#ede0c9','#cdb894','#e0c6a6','#e8d2b0','#d0c4b2'];
@@ -245,6 +246,11 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         const col=color(tint);
         for(let j=1;j<points.length-1;j++)tri(cristReiFronts,points[0],points[j+1],points[j],col);
       }});
+      const gilet=ring===p&&!data.title?giletFront(b.id,i):null;
+      const drawnGilet=gilet&&emitGiletFront({front:gilet,a,b:c,sign,roofAt:(x,z)=>shapedRoof?shapedRoof.at([x,z]):roofY,groundAt:terrainHeightAt||heightAt,emit:(points,tint)=>{
+        const col=color(tint);
+        for(let j=1;j<points.length-1;j++)tri(giletFronts,points[0],points[j],points[j+1],col);
+      }});
       if(part){
         const edgeMask=ring===p?part.edges[i]:'c';
         if(edgeMask?.includes('f'))fabricStats.streetEdges++;
@@ -258,7 +264,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         };
         const da=shapedRoof?.crest?.([a.x,a.z]),db=shapedRoof?.crest?.([c.x,c.z]);
         if(da*db<0){const split=da/(da-db);wallSpan(0,split);wallSpan(split,1);}else wallSpan(0,1);
-        if(drawnCrist)continue;
+        if(drawnCrist||drawnGilet)continue;
         const front=ring===p&&majorFront(b.id,i);
         if(front){
           emitMajorFront(front,b.id,p,ringSign,heightAt,(x,z)=>shapedRoof?shapedRoof.at([x,z]):roofY,
@@ -269,7 +275,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         continue;
       }
       faceQuad(textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,roofY,c.z],[a.x,roofY,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(roofY-base)/12,0,(roofY-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
-      if(drawnCrist)continue;
+      if(drawnCrist||drawnGilet)continue;
       // Small, deep window openings add scale without separate meshes.
       if(detailed(cx,cz)&&surface<3000&&l>4&&l<90&&h>=5) {
         const count=Math.min(12,Math.floor(l/3.9)),floors=Math.min(5,Math.max(1,Math.floor(h/3)));
@@ -339,6 +345,10 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   if(cristReiFronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.89,side:THREE.DoubleSide});
     buildings.add(meshFrom(cristReiFronts,material,'Crist Rei · 39–47'));
+  }
+  if(giletFronts.p.length){
+    const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.89,side:THREE.DoubleSide});
+    buildings.add(meshFrom(giletFronts,material,'Gilet · fachadas documentadas'));
   }
   if(surveyedFronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.84,side:THREE.DoubleSide});
