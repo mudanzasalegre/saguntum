@@ -133,6 +133,51 @@ export function cristReiLinkSurface({link,project,heightAt}){
  return {positions,length,rows};
 }
 
+// The 2023 ascent photos and 2014 views from the top both show risers.
+// Use the already checked passage footprint; leave the last approach as
+// terrain-following because the transverse upper landing is not surveyed.
+export function pedresBlavesUpperFlight(surface){
+ if(!surface||surface.length<33||surface.length>35||surface.rows.length<62)return null;
+ const {rows}=surface;
+ const first=1,last=rows.length-6;
+ const floor=i=>Math.max(...rows[i].map(p=>p[1]));
+ let crest=floor(first);
+ const treads=[],positions=[],colors=[];
+ const quad=(a,b,c,d,material)=>{
+  positions.push(...a,...b,...c,...a,...c,...d);
+  colors.push(...Array(6).fill(material));
+ };
+ for(let i=first;i<last;i++){
+  const a=rows[i],b=rows[i+1];
+  // Sample the draped substrate. All visible treads stay above the checked
+  // surface and never raise or cut the terrain or affect the walk mesh.
+  const next=Math.max(crest,floor(i+1));
+  if(!Number.isFinite(next)||next-crest>.39||next-floor(i+1)>.16)return null;
+  const prev=crest; crest=next;
+  const at=(p,y)=>[p[0],y,p[2]];
+  const tint=(i%5===0?1:0);
+  quad(at(a[0],next),at(a[2],next),at(b[2],next),at(b[0],next),tint);
+  if(next-prev>.01)quad(at(a[0],prev),at(a[2],prev),at(a[2],next),at(a[0],next),2);
+  treads.push({index:i,bottom:prev,top:next});
+ }
+ return {positions,colors,treads,first,last};
+}
+
+function pedresUpperFlightMesh(T,flight){
+ const geometry=new T.BufferGeometry();
+ geometry.setAttribute('position',new T.Float32BufferAttribute(flight.positions,3));
+ const palette=['#a09380','#ab9b88','#786d60'].map(hex=>new T.Color(hex));
+ geometry.setAttribute('color',new T.Float32BufferAttribute(flight.colors.flatMap(i=>[palette[i].r,palette[i].g,palette[i].b]),3));
+ geometry.computeVertexNormals();
+ const material=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.98,
+  polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+ const mesh=new T.Mesh(geometry,material);
+ mesh.name='Pedres Blaves · continuación de peldaños';
+ mesh.receiveShadow=true;
+ mesh.userData={visualOnly:true,interpretedTreads:flight.treads.length,upperTieInUnchanged:true};
+ return mesh;
+}
+
 export function createCristReiLinks({T,project,heightAt,overlayOpacity=.64}){
  const group=new T.Group();
  group.name='Crist Rei · enlaces documentados';
@@ -148,6 +193,10 @@ export function createCristReiLinks({T,project,heightAt,overlayOpacity=.64}){
   mesh.name=link.id;
   mesh.renderOrder=3;mesh.userData={length:data.length,width:link.width,visualOnly:true};
   group.add(mesh);
+  if(link.id==='12040724'){
+   const flight=pedresBlavesUpperFlight(data);
+   if(flight)group.add(pedresUpperFlightMesh(T,flight));
+  }
  }
  return group;
 }
