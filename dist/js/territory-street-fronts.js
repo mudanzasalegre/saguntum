@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {appendGiletSidewalk} from './sagunto-gilet-sidewalk.js';
 
 const directory=new URL('../assets/territory/street-fronts/',import.meta.url);
 let catalogue;
@@ -35,6 +36,7 @@ export function appendStreetFronts(front,heightAt,pos,uv,profiles,indices){
     pos.push(p.x,heightAt(p.x,p.y)+y,p.y);uv.push(u,v);
     profiles.push(slot,slot===0?4.04:2.24,0,mode);return pos.length/3-1;
   };
+  appendGiletSidewalk(front.origin,heightAt,pos,uv,profiles,indices);
   const [footways,margins,kerbs]=front.bands;
   for(const [polygons,sidewalk] of [[footways,true],[margins,false]]){
     const level=sidewalk?.32:.19,slot=sidewalk?1:0;
