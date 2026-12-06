@@ -1,0 +1,20 @@
+# Sector 20 · Plaça del Pi: suelos y bordes, contraste a pie y aéreo
+
+**6 de diciembre de 2026. Evidencia para Atlas y Simulador, sin cambios de render en esta ficha.** La intervención cruza el límite entre las celdas `5_-2` y `6_-2` en E733000; no son dos plazas ni dos superficies independientes.
+
+| Referencia | Qué aporta | Qué no autoriza a reconstruir |
+|---|---|---|
+| [Fotos del Ayuntamiento, 1](https://aytosagunto.es/media/3bsbic1j/92_c_plaza-del-pi-1.jpg), [2](https://aytosagunto.es/media/2gtoz3xz/92_c_plaza-del-pi-2.jpg), [3](https://aytosagunto.es/media/av1hoazb/92_c_plaza-del-pi-3.jpg), [4](https://aytosagunto.es/media/alwcrfcz/92_c_plaza-del-pi-4.jpg) (edición JPEG en diciembre de 2018; fecha de toma sin verificar) | Suelo elástico multicolor, jardineras de tierra con remate claro, plaza de pavimento gris y muro con paño pétreo y bandas claras. En la foto 3 se ven los tres acabados separados. | Especies, mobiliario actual o cotas de los muros. |
+| [Recorrido de adriamondejar98](https://es.wikiloc.com/rutas-senderismo/sagunto-43483325), realizado en noviembre de 2019; [foto 28436850](https://s0.wklcdn.com/image_191/5752204/43483343/28436850.400x300.jpg) y [28436853](https://s0.wklcdn.com/image_191/5752204/43483343/28436853.400x300.jpg) | Primera vista: borde exterior claro entre coches y arbolado. Segunda vista: la zona abierta gris queda entre una jardinera con remate claro en primer plano y un muro largo de piedra con franjas claras al lado opuesto; confirma la separación de acabados que muestra la foto municipal 3. La coincidencia es por la disposición fija de los bordes, no por el banco ni la papelera. | Ninguna de las dos fotos muestra completo el suelo de juego. No usar la altura de la ruta ni colocar equipamiento de 2019 como actual. |
+| [SEMCV, ejercicio 2023, p. 3](https://semcv.org/images/stories/valencia/olimpiada2023/Provincial/A_camp_provincial_2023.pdf#page=3) | Contrasta el suelo de juego rojo y verde a pie. | Fecha exacta de las tomas o vigencia del equipo. |
+| [ICV, ortofoto 2025 RGBI 15 cm, recorte RGB](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:25830&BBOX=732875,4395660,733035,4395810&WIDTH=1067&HEIGHT=1000&FORMAT=image/jpeg), CC BY | Sitúa la zona de color visible aproximadamente en E732984–733004/N4395752–4395765. Al sur queda un ámbito gris abierto y un borde lineal aproximadamente en N4395736–4395738; el conjunto permite orientar y acotar, no medir un perfil. | La copa oculta parte del juego y las juntas. La caja UTM localiza el conjunto; **no** es un polígono ni indica que toda la caja lleve caucho. Tampoco resuelve el encuentro vertical del muro meridional. |
+
+El [acceso por la Creu de Santa Anna](https://s2.wklcdn.com/image_191/5752204/43483342/28436849.700x525.jpg) en el mismo recorrido muestra una banda central lisa y márgenes estrechos separados. Es compatible con no extender adoquín genérico a toda la calzada. La [imagen rotulada Carrer Sant Cristòfol](https://s1.wklcdn.com/image_191/5752204/43483341/28436845.700x525.jpg) muestra otro frente y no se utiliza para Doctor Palos 25/27 ni para el desembarco alto de Pedres Blaves.
+
+## Criterio para la siguiente implementación
+
+1. Registrar el contorno visible del acabado elástico sobre ortofoto y distinguir observado de cubierto por copas. No convertir la caja envolvente en superficie, no copiar fotos como textura y no adivinar el reparto de los colores en las partes ocultas.
+2. Mantener el pavimento de paso y el remate de las jardineras como materiales separados. La foto de 2019 aporta la relación de esos elementos con el muro; no usarla para extrapolar alturas, mover el terreno o reconstruir el mobiliario.
+3. Revisar la superficie actual y el enlace con Gilet desde ambos lados de E733000. Usar una única geometría compartida o un único propietario para el acabado y comprobar visualmente en Atlas y Simulador que no se corta, duplica o tapa el paso. No cambia navegación ni colisión con esta ficha.
+
+La ficha consolida evidencia; no cierra el sector 20 ni modifica `main` o el Site.
