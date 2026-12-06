@@ -58,6 +58,25 @@ export function emitSantaAnnaFront({kind,a,b,sign,roofY,groundAt,emit,faceOffset
  rect(.53-w*.5-.025,.53+w*.5+.025,foot,doorTop+.21,stone,.15);
  rect(.53-w*.5,.53+w*.5,foot,doorTop,dark,.17);
  rect(.53-w*.63,.53+w*.63,doorTop+.14,doorTop+.36,mould,.22);
+ // Two distinct stone details, matched between the 2018 frontage and
+ // the 2023 SEMCV worksheet. Their proportions are not survey dimensions.
+ const markY=doorTop+.225,glyphs=[
+  [[[.68,0],[.68,1]],[[.30,.75],[.68,1]]],
+  [[[.12,1],[.89,1]],[[.89,1],[.39,0]]],
+  [[[.83,1],[.22,.68]],[[.22,.68],[.17,.13]],[[.17,.13],[.73,.12]],[[.73,.12],[.78,.53]],[[.78,.53],[.22,.55]]],
+  [[[.22,1],[.78,1]],[[.78,1],[.78,0]],[[.78,0],[.22,0]],[[.22,0],[.22,1]],[[.22,.51],[.78,.51]]]
+ ];
+ for(let i=0;i<glyphs.length;i++)for(const [[ax,ay],[bx,by]] of glyphs[i]){
+  const X=x=>(.53+(i-1.5)*.084/length+(x-.5)*.064/length);
+  const x=X(ax),v=X(bx),y=markY+.092*ay,h=markY+.092*by;
+  const dx=(v-x)*length,dy=h-y,n=Math.hypot(dx,dy),thick=.006;
+  const P=dy/n*thick/length,Q=-dx/n*thick;
+  polygon([[x-P,y-Q],[v-P,h-Q],[v+P,h+Q],[x+P,y+Q]],'#8f795f',.223);
+ }
+ const plaqueL=.681,plaqueR=.708,plaqueTop=doorTop+.31;
+ rect(plaqueL,plaqueR,plaqueTop-.25,plaqueTop,'#625f55',.078);
+ rect(plaqueL-.002,plaqueR+.002,plaqueTop-.012,plaqueTop+.037,'#787066',.109);
+
  rect(.451,.609,foot+H*.46,foot+H*.63,stone,.11);
  rect(.476,.584,foot+H*.48,foot+H*.608,shade,.13);
  const oculus=(w,h)=>Array.from({length:18},(_,i)=>[.53+w*Math.cos(i*Math.PI/9),foot+H*.84+h*Math.sin(i*Math.PI/9)]);
