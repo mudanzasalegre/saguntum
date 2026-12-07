@@ -1,0 +1,40 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {sector21Front,emitSector21Front} from '../../dist/js/sagunto-sector21-fronts.js';
+
+const read=path=>JSON.parse(readFileSync(new URL('../../dist/assets/'+path,import.meta.url)));
+const atlas=read('data/cartography.json').buildings,sim=read('territory/b/6_-2.json').buildings;
+const positions={
+ 'cat-3259504YJ3935G_part2-0':[1,1],
+ 'cat-3259503YJ3935G_part4-0':[1,14],
+ 'cat-3259517YJ3935G_part2-0':[2,4]
+};
+const ll=([lon,lat])=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
+const groundAt=(x,z)=>49+(x+100)*.001+(z+100)*.006,roofAt=(x,z)=>groundAt(x,z)+8;
+
+for(const [id,edges] of Object.entries(positions))test(id+' only replaces the registered exterior edge in each viewer',()=>{
+ for(const [j,viewer] of ['atlas','territory'].entries()){
+  const data=(j===0?atlas:sim).find(b=>b.id===id);
+  const p=j===0?data.coordinates.slice(0,-1).map(ll):data.rings[0].map(([x,z])=>({x,z}));
+  assert.deepEqual(p.flatMap((_,i)=>sector21Front(id,i,viewer)?[i]:[]),[edges[j]]);
+  const signed=p.reduce((s,v,i)=>{const u=p[(i+1)%p.length];return s+v.x*u.z-u.x*v.z;},0);
+  const sign=Math.sign(signed),i=edges[j],a=p[i],b=p[(i+1)%p.length],front=sector21Front(id,i,viewer);
+  const out=[],emit=(vertices,tint)=>out.push({vertices,tint});
+  const args={front,a,b,sign,roofAt,groundAt,emit};
+  assert.ok(emitSector21Front(args)>20);
+  assert.equal(emitSector21Front({...args,sign:-sign}),0);
+  assert.equal(emitSector21Front({...args,groundAt:()=>NaN}),0);
+  const size=(b.x-a.x)**2+(b.z-a.z)**2;
+  for(const {vertices,tint} of out){
+   assert.match(tint,/^#[a-f0-9]{6}$/i);
+   for(const [x,y,z] of vertices){
+    assert.ok([x,y,z].every(Number.isFinite));
+    const u=((x-a.x)*(b.x-a.x)+(z-a.z)*(b.z-a.z))/size;
+    assert.ok(u>0&&u<1);
+    assert.ok(y>groundAt(x,z)-.2&&y<roofAt(x,z)+.02);
+   }
+  }
+ }
+ assert.equal(sector21Front(id.replace(/part\d+/,'part0'),edges[0]),null);
+});

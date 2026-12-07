@@ -1,6 +1,7 @@
 import {saguntoB4Exterior} from './sagunto-b4-exterior.js';
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {giletFront,emitGiletFront} from './sagunto-gilet-fronts.js';
+import {sector21Front,emitSector21Front} from './sagunto-sector21-fronts.js';
 import {cristReiFront,emitCristReiFront} from './sagunto-crist-rei-fronts.js';
 import {santaAnnaTerritoryFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
@@ -160,6 +161,18 @@ function build(buildings,overview,profiles,fine=false){
               vertex(x,y,z,0,0,(x-a[0])*dx/len+(z-a[1])*dz/len,y-floor,colour,0,-4,style.seed);
             }
             for(let j=1;j<points.length-1;j++)indices.push(start,start+j+1,start+j);
+          }
+        }))classes='s';
+        const casa=ri===0&&!overview&&sector21Front(b.id,i,'territory');
+        if(casa&&emitSector21Front({
+          front:casa,a:{x:a[0],z:a[1]},b:{x:c[0],z:c[1]},sign,
+          roofAt:(x,z)=>cover.at([x,z]),groundAt:heightAt,
+          emit:(points,tint)=>{
+            const start=positions.length/3,colour=new Color(tint);
+            for(const [x,y,z] of points){
+              vertex(x,y,z,0,0,(x-a[0])*dx/len+(z-a[1])*dz/len,y-floor,colour,0,-4,style.seed);
+            }
+            for(let j=1;j<points.length-1;j++)indices.push(start,start+j,start+j+1);
           }
         }))classes='s';
         const gilet=ri===0&&!overview&&giletFront(b.id,i,'territory');
