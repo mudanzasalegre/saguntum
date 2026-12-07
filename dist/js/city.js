@@ -1,3 +1,4 @@
+import {isSector21MeasuredContact} from './sagunto-sector21-mask-contacts.js';
 import {ESCOLA_SOLAR_PART,emitEscolaSolar,isEscolaSharedEdge} from './sagunto-escola-solar.js';
 import {createHospitalPaving} from './sagunto-hospital-paving.js';
 import {createDistricteSurface} from './sagunto-districte-surface.js';
@@ -190,7 +191,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const monument=(x,z,margin=10)=>monumentIndex.get(x,z).some(p=>nearPoly(x,z,p,margin));
   const heritage=(x,z,margin=.2)=>heritageIndex.get(x,z).some(p=>nearPoly(x,z,p,margin));
   const heritagePolygons=exclusions.filter(p=>p.length>=3).map(p=>({p,box:bounds(p)}));
-  const overlapsHeritage=(p,b,id)=>heritagePolygons.some(h=>b.minX<h.box.maxX&&b.maxX>h.box.minX&&b.minZ<h.box.maxZ&&b.maxZ>h.box.minZ&&polygonsOverlap(p,h.p)&&!isEscolaSharedEdge(id,p,h.p,project));
+  const overlapsHeritage=(p,b,id)=>heritagePolygons.some(h=>b.minX<h.box.maxX&&b.maxX>h.box.minX&&b.minZ<h.box.maxZ&&b.maxZ>h.box.minZ&&polygonsOverlap(p,h.p)&&!isEscolaSharedEdge(id,p,h.p,project)&&!isSector21MeasuredContact(id,p,h.p,project));
   const plantedIndex=indexPolygons(vegetationExclusions,0);
   const plantedLandscape=(x,z)=>plantedIndex.get(x,z).some(p=>inPoly(x,z,p));
   const buildingGrid=new SpatialGrid(),roadGrid=new SpatialGrid();
