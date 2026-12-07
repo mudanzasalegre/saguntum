@@ -10,6 +10,7 @@ import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blav
 import {piVisualFootprint,creuPavement} from './sagunto-casas-del-pi.js';
 import {giletFront,emitGiletFront} from './sagunto-gilet-fronts.js';
 import {sector21Front,emitSector21Front} from './sagunto-sector21-fronts.js';
+import {churchFront,emitChurchFront} from './sagunto-bon-succes-church.js';
 import {cristReiFront,emitCristReiFront} from './sagunto-crist-rei-fronts.js';
 import {santaAnnaFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {CRIST_REI_CONTACTS,cristReiContactWeight,drapeCristReiContact} from './sagunto-crist-rei-contact.js';
@@ -254,8 +255,9 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         const col=color(tint);
         for(let j=1;j<points.length-1;j++)tri(cristReiFronts,points[0],points[j+1],points[j],col);
       }});
+      const church=ring===p&&!data.title?churchFront(b.id,i):null;
       const casa=ring===p&&!data.title?sector21Front(b.id,i):null;
-      const drawnCasa=casa&&emitSector21Front({front:casa,a,b:c,sign,roofAt:(x,z)=>shapedRoof?shapedRoof.at([x,z]):roofY,groundAt:terrainHeightAt||heightAt,emit:(points,tint)=>{
+      const drawnCasa=(church||casa)&&(church?emitChurchFront:emitSector21Front)({front:church||casa,a,b:c,sign,roofAt:(x,z)=>shapedRoof?shapedRoof.at([x,z]):roofY,groundAt:terrainHeightAt||heightAt,emit:(points,tint)=>{
         const col=color(tint);
         for(let j=1;j<points.length-1;j++)tri(sector21Fronts,points[0],points[j+1],points[j],col);
       }});
@@ -365,7 +367,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   }
   if(sector21Fronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.89,side:THREE.DoubleSide});
-    buildings.add(meshFrom(sector21Fronts,material,'Sector 21 · frentes de Bon Succés y Na Marcena'));
+    buildings.add(meshFrom(sector21Fronts,material,'Sector 21 · fachadas documentadas'));
   }
   if(surveyedFronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.84,side:THREE.DoubleSide});
