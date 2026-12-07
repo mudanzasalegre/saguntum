@@ -1,4 +1,5 @@
 import {createHospitalPaving} from './sagunto-hospital-paving.js';
+import {createDistricteSurface} from './sagunto-districte-surface.js';
 import {createGiletSidewalk} from './sagunto-gilet-sidewalk.js';
 import {PALANCIA_RAMP_CONTACT,palanciaRampWeight,drapePalanciaRamp} from './sagunto-palancia-ramp.js';
 import {SANTS_RING,createSantsRing,replacesSantsRing,santsApproachAsphalt} from './sagunto-sants-ring.js';
@@ -159,6 +160,8 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     roads.add(createPedresBlavesLower({T:THREE,project,heightAt:grade}));
     roads.add(createCristReiLinks({T:THREE,project,heightAt:grade}));
     roads.add(createHospitalPaving({T:THREE,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),heightAt:grade,inside:inBounds}));
+    const districte=createDistricteSurface({T:THREE,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),heightAt:grade,inside:inBounds});
+    if(districte)roads.add(districte);
     roads.add(createGiletSidewalk({T:THREE,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),heightAt:grade,inside:inBounds}));
     const gilet=project(-.285834065,39.680161433);
     if(inBounds(gilet.x,gilet.z))roads.add(createGiletFrontage({T:THREE,project,heightAt:grade}));
