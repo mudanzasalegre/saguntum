@@ -1,3 +1,4 @@
+import {createHospitalPaving} from './sagunto-hospital-paving.js';
 import {createDoctorPalosEnvelopes} from './sagunto-doctor-palos.js';
 import {createGiletFrontage} from './sagunto-sector20-continuidad.js';
 import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blaves.js';
@@ -298,6 +299,7 @@ export async function openSimulator({atlasMode=false}={}){
   heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});network=createNetwork({scene,index,heightAt,heritage,mobile});
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
   network.streets.add(createCristReiLinks({T,project,heightAt:ground.grade,overlayOpacity:.46}));
+  network.streets.add(createHospitalPaving({T,projectUtm:(x,z)=>({x,z}),heightAt:ground.grade}));
   network.streets.add(createGiletFrontage({T,project,heightAt:ground.grade,overlayOpacity:.40}));
   scene.add(createDoctorPalosEnvelopes({T,projectUtm:(x,z)=>({x,z}),heightAt:ground.grade}));
   atmosphere=createAtmosphere(scene,renderer,sea,buildings,network,registerFrame(sag,project),native?.environment);
