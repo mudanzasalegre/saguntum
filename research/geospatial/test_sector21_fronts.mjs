@@ -8,7 +8,12 @@ const atlas=read('data/cartography.json').buildings,sim=read('territory/b/6_-2.j
 const positions={
  'cat-3259504YJ3935G_part2-0':[1,1],
  'cat-3259503YJ3935G_part4-0':[1,14],
- 'cat-3259517YJ3935G_part2-0':[2,4]
+ 'cat-3259517YJ3935G_part2-0':[2,4],
+ 'cat-3259502YJ3935G_part3-0':[1,4],
+ 'cat-3259515YJ3935G_part2-0':[4,0],
+ 'cat-3259516YJ3935G_part1-0':[11,5],
+ 'cat-3259518YJ3935G_part3-0':[3,3],
+ 'cat-3259519YJ3935G_part2-0':[3,5]
 };
 const ll=([lon,lat])=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const groundAt=(x,z)=>49+(x+100)*.001+(z+100)*.006,roofAt=(x,z)=>groundAt(x,z)+8;
@@ -37,4 +42,17 @@ for(const [id,edges] of Object.entries(positions))test(id+' only replaces the re
   }
  }
  assert.equal(sector21Front(id.replace(/part\d+/,'part0'),edges[0]),null);
+});
+
+test('Na Marcena 14: persianas por delante del revoco del paño derecho',()=>{
+ const front=sector21Front('cat-3259518YJ3935G_part3-0',3);
+ const layers=[];
+ const width=7.6;
+ emitSector21Front({front,a:{x:0,z:0},b:{x:0,z:width},sign:1,
+  groundAt:()=>0,roofAt:()=>10,emit:(ps,c)=>layers.push({ps,c})});
+ const panel=layers.find(l=>l.c==='#c3a582');
+ for(const shade of ['#b39a79','#b09a78']){
+  const opening=layers.find(l=>l.c===shade);
+  assert.ok(opening.ps[0][0]>panel.ps[0][0]+.01);
+ }
 });

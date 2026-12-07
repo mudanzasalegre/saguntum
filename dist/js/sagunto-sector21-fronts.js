@@ -1,10 +1,15 @@
-// Three ordinary street fronts matched to ICV portals and cadastral parts.
-// References: PEPCHAS Tome I pp. 5, 6, 19, and Catastro images dated 2014-06-30.
+// Ordinary street fronts in block 32595 matched to ICV portals and cadastral parts.
+// References: PEPCHAS Tome I and dated Catastro images (2014-06-30).
 // Approximate elevational proportions only: solid walls and roofs are unchanged.
 const fronts={
  'cat-3259504YJ3935G_part2-0':{atlas:1,territory:1,face:-1,min:3.85,max:4.7,key:'bs13'},
  'cat-3259503YJ3935G_part4-0':{atlas:1,territory:14,face:-1,min:7.3,max:8.6,key:'bs15'},
  'cat-3259517YJ3935G_part2-0':{atlas:2,territory:4,face:1,min:3.6,max:4.5,key:'nm12'},
+ 'cat-3259502YJ3935G_part3-0':{atlas:1,territory:4,face:-1,min:8.8,max:9.8,key:'bs17'},
+ 'cat-3259515YJ3935G_part2-0':{atlas:4,territory:0,face:1,min:3.4,max:4.2,key:'nm8'},
+ 'cat-3259516YJ3935G_part1-0':{atlas:11,territory:5,face:1,min:2.8,max:3.5,key:'nm10'},
+ 'cat-3259518YJ3935G_part3-0':{atlas:3,territory:3,face:1,min:7.1,max:8.1,key:'nm14'},
+ 'cat-3259519YJ3935G_part2-0':{atlas:3,territory:5,face:1,min:5.25,max:6.25,key:'nm16'},
 };
 
 export function sector21Front(id,edge,viewer='atlas'){
@@ -62,6 +67,28 @@ export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
   }
  };
 
+ const base=(wall,socle,h)=>{
+  rect(.002,.998,-.015,.992,wall);
+  rect(.004,.996,-.012,h,socle,.039);
+ };
+ const timber=(l,r,b,t,c,frame='#9b7c55')=>{
+  rect(l-.012,r+.012,b,t+.011,frame,.062);
+  rect(l,r,b,t,c,.074);
+  for(let i=1;i<13;i++){
+   const u=l+(r-l)*i/13;
+   rect(u-.0018,u+.0018,b,t,'#71593b',.081);
+  }
+  rect(l,r,t-.035,t-.024,'#6f563b',.084);
+ };
+ const grille=(l,r,b,t,c='#655a4b')=>{
+  opening(l,r,b,t,{frame:'#a49680',glass:'#39382e',bars:0,kind:'door'});
+  for(let i=0;i<8;i++){
+   const u=l+(r-l)*(i+.5)/8;
+   rect(u-.003,u+.003,b,t,c,.099);
+  }
+  rect(l,r,t-.043,t-.033,c,.106);
+ };
+ const line=(y,c='#968774')=>rect(.008,.992,y,y+.009,c,.058);
  if(front.key==='bs13'){
   rect(.002,.998,-.018,.993,'#dcd6c4');
   rect(.004,.996,-.016,.082,'#a86042',.035);
@@ -84,13 +111,68 @@ export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
   for(const [l,r] of [[.121,.295],[.39,.562],[.658,.846]])shutter(l,r,.738,.887,'#aa8a6c');
   balcony(.044,.956,.717,.42);
   rect(.035,.968,.933,.969,'#a06c4e',.093);
- }else{
+ }else if(front.key==='nm12'){
   rect(.004,.996,-.014,.99,'#d4c9ac');
   rect(.006,.994,-.012,.108,'#8f8b81',.038);
   opening(.638,.934,.017,.284,{frame:'#9b8f79',glass:'#444942',bars:5,kind:'door'});
   opening(.174,.503,.103,.257,{frame:'#9c8b70',glass:'#4d4941',bars:7});
   shutter(.561,.783,.448,.552,'#bdad93');
   opening(.565,.735,.81,.929,{frame:'#a4957c',glass:'#514c42'});
+ }else if(front.key==='bs17'){
+  base('#d3ccb4','#a39682',.105);
+  timber(.079,.484,.015,.436,'#a37b4c');
+  timber(.593,.794,.015,.469,'#776047');
+  line(.493);
+  opening(.178,.279,.646,.772,{frame:'#a9977d',glass:'#635744'});
+  opening(.585,.771,.570,.851,{frame:'#a99377',glass:'#4c453b'});
+  balcony(.561,.794,.557,.24);
+  opening(.849,.925,.626,.747,{frame:'#b0a18a',glass:'#594c3d'});
+ }else if(front.key==='nm8'){
+  base('#d6c6a9','#6e6c63',.162);
+  timber(.325,.666,.012,.31,'#827056','#ac9b82');
+  line(.334,'#9b8b73');
+  shutter(.331,.638,.405,.658,'#a29479');
+  balcony(.215,.756,.395,.25);
+  shutter(.347,.65,.762,.901,'#9f7d61');
+ }else if(front.key==='nm10'){
+  base('#c4874b','#a28765',.114);
+  grille(.108,.389,.132,.426,'#544031');
+  rect(.527,.882,.01,.486,'#514035',.055);
+  timber(.57,.846,.014,.452,'#ad7846');
+  rect(.572,.843,.274,.284,'#4e4339',.095);
+  rect(.397,.477,.123,.192,'#b4a58c',.06);
+  rect(.195,.764,.567,.806,'#594635',.050);
+  shutter(.237,.717,.589,.784,'#c7aa82');
+  for(let i=1;i<8;i++){
+   const u=.246+(.705-.246)*i/8;
+   rect(u-.004,u+.004,.585,.628,'#5e4d3e',.081);
+  }
+  rect(.204,.738,.877,.918,'#664f37',.060);
+ }else if(front.key==='nm14'){
+  base('#b59b78','#c6b69f',.175);
+  timber(.068,.464,.014,.319,'#b0804a');
+  grille(.627,.859,.009,.311,'#ad9f89');
+  rect(.487,.975,.375,.972,'#c3a582',.043);
+  rect(.486,.977,.366,.382,'#80705b',.098);
+  opening(.105,.393,.451,.67,{frame:'#b8a484',glass:'#685d4b'});
+  balcony(.058,.442,.439,.36);
+  shutter(.59,.86,.480,.639,'#b39a79');
+  shutter(.608,.845,.782,.89,'#b09a78');
+  for(const [b,t] of [[.476,.511],[.777,.811]])for(let i=1;i<10;i++){
+   const u=.602+.246*i/10;
+   rect(u-.003,u+.003,b,t,'#5c4d3c',.109);
+  }
+  opening(.136,.352,.768,.892,{frame:'#bba78a',glass:'#685c4b'});
+ }else if(front.key==='nm16'){
+  base('#d7cfb9','#b4a48b',.122);
+  opening(.108,.324,.104,.267,{frame:'#9b896d',glass:'#5e5444',bars:5});
+  rect(.438,.874,.004,.334,'#b98253',.051);
+  grille(.499,.819,.011,.301,'#b0a38b');
+  line(.368);
+  opening(.173,.345,.475,.635,{frame:'#b8a88a',glass:'#7b715d'});
+  shutter(.558,.797,.449,.665,'#b29b77');
+  balcony(.465,.877,.435,.22);
+  shutter(.224,.405,.775,.91,'#b29372');
  }
  return count;
 }
