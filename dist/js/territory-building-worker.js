@@ -1,3 +1,4 @@
+import {ESCOLA_SOLAR_PART,emitEscolaSolar} from './sagunto-escola-solar.js';
 import {saguntoB4Exterior} from './sagunto-b4-exterior.js';
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {giletFront,emitGiletFront} from './sagunto-gilet-fronts.js';
@@ -103,6 +104,11 @@ function build(buildings,overview,profiles,fine=false){
       for(let j=1;j<points.length-1;j++)indices.push(start,start+j+1,start+j);
     };
     const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face});
+    if(!overview&&b.id===ESCOLA_SOLAR_PART&&!observedProfile&&!pitched){
+      emitEscolaSolar({id:b.id,deckAt:()=>cover.deck,
+        contains:(x,z)=>insideRing(x,z,outer)&&!rings.slice(1).some(r=>insideRing(x,z,r)),
+        emit:(points,tint)=>face(points.map(([x,,z])=>[x,z]),points.map(p=>p[1]),4,new Color(tint),-3)});
+    }
     for(const [ri,r] of rings.entries()){
       const area=r.reduce((s,p,i)=>{const q=r[(i+1)%r.length];return s+p[0]*q[1]-q[0]*p[1];},0);
       for(let i=0;i<r.length;i++){

@@ -1,3 +1,4 @@
+import {ESCOLA_SOLAR_PART,emitEscolaSolar,isEscolaSharedEdge} from './sagunto-escola-solar.js';
 import {createHospitalPaving} from './sagunto-hospital-paving.js';
 import {createDistricteSurface} from './sagunto-districte-surface.js';
 import {createSantFrancescSidewalk} from './sagunto-sant-francesc-sidewalk.js';
@@ -189,12 +190,12 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const monument=(x,z,margin=10)=>monumentIndex.get(x,z).some(p=>nearPoly(x,z,p,margin));
   const heritage=(x,z,margin=.2)=>heritageIndex.get(x,z).some(p=>nearPoly(x,z,p,margin));
   const heritagePolygons=exclusions.filter(p=>p.length>=3).map(p=>({p,box:bounds(p)}));
-  const overlapsHeritage=(p,b)=>heritagePolygons.some(h=>b.minX<h.box.maxX&&b.maxX>h.box.minX&&b.minZ<h.box.maxZ&&b.maxZ>h.box.minZ&&polygonsOverlap(p,h.p));
+  const overlapsHeritage=(p,b,id)=>heritagePolygons.some(h=>b.minX<h.box.maxX&&b.maxX>h.box.minX&&b.minZ<h.box.maxZ&&b.maxZ>h.box.minZ&&polygonsOverlap(p,h.p)&&!isEscolaSharedEdge(id,p,h.p,project));
   const plantedIndex=indexPolygons(vegetationExclusions,0);
   const plantedLandscape=(x,z)=>plantedIndex.get(x,z).some(p=>inPoly(x,z,p));
   const buildingGrid=new SpatialGrid(),roadGrid=new SpatialGrid();
   const wallBuffer=buffers(),contextWallBuffer=buffers(),roofBuffer=buffers(),flatRoofBuffer=buffers(),windowBuffer=buffers(),trimBuffer=buffers();
-  const brickWalls=buffers(),joinery=buffers(),surveyedFronts=buffers(),santaAnnaFronts=buffers(),cristReiFronts=buffers(),giletFronts=buffers(),sector21Fronts=buffers();
+  const brickWalls=buffers(),joinery=buffers(),surveyedFronts=buffers(),santaAnnaFronts=buffers(),cristReiFronts=buffers(),giletFronts=buffers(),sector21Fronts=buffers(),escolaSolar=buffers();
   const balconyLimit=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches?420:2400;
   const fabricStats={parts:0,years:0,streetEdges:0,sharedEdges:0,courtEdges:0,openings:0,portals:0,balconies:0,lidarRoofProfiles:0,interpretedPitches:0};
   const facadeColors=['#ddc7a3','#f0dfc4','#d5b789','#ede0c9','#cdb894','#e0c6a6','#e8d2b0','#d0c4b2'];
@@ -206,7 +207,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const p=cleanPolygon(b.coordinates,project);if(p.length<3)continue;
     const holes=(b.holes||[]).map(c=>cleanPolygon(c,project)).filter(p=>p.length>=3),rings=[p,...holes];
     const box=bounds(p),cx=p.reduce((s,v)=>s+v.x,0)/p.length,cz=p.reduce((s,v)=>s+v.z,0)/p.length;
-    if(!inBounds(cx,cz)||p.some(v=>!inBounds(v.x,v.z))||monument(cx,cz,13)||p.some(v=>monument(v.x,v.z,4))||excludeBuildingIds.has(String(b.id))||heritage(cx,cz,0)||overlapsHeritage(p,box))continue;
+    if(!inBounds(cx,cz)||p.some(v=>!inBounds(v.x,v.z))||monument(cx,cz,13)||p.some(v=>monument(v.x,v.z,4))||excludeBuildingIds.has(String(b.id))||heritage(cx,cz,0)||overlapsHeritage(p,box,b.id))continue;
     const surface=Math.abs(area(p))-holes.reduce((sum,h)=>sum+Math.abs(area(h)),0);if(surface<4||surface>(data.title?100000:22000))continue;
     const ground=p.map(v=>heightAt(v.x,v.z)).sort((a,b)=>a-b);
     const parentId=String(b.id).startsWith('cat-')?String(b.id).split('_part')[0]:b.id;
@@ -324,6 +325,13 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       }
     }
     }
+    if(!data.title&&b.id===ESCOLA_SOLAR_PART&&!gabled&&!shapedRoof?.crest){
+      emitEscolaSolar({id:b.id,toLocal:(x,z)=>{
+        const local=project(...utmToAtlas(x,z));return [local.x,local.z];
+      },deckAt:()=>shapedRoof?.deck??roofY+.08,
+      contains:(x,z)=>inPoly(x,z,p)&&!holes.some(r=>inPoly(x,z,r)),
+      emit:(points,tint)=>quad(escolaSolar,...points,color(tint))});
+    }
     if(shapedRoof)continue;
     if(gabled) {
       // The ridge follows the footprint's longer edge; original OSM corners stay unchanged.
@@ -371,6 +379,10 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   if(giletFronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.89,side:THREE.DoubleSide});
     buildings.add(meshFrom(giletFronts,material,'Gilet · fachadas documentadas'));
+  }
+  if(escolaSolar.p.length){
+    const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.65,side:THREE.DoubleSide});
+    buildings.add(meshFrom(escolaSolar,material,'Sector 21 · cubierta solar de Darrere l’Escola'));
   }
   if(sector21Fronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.89,side:THREE.DoubleSide});
