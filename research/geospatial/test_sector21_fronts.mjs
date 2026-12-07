@@ -13,7 +13,8 @@ const positions={
  'cat-3259515YJ3935G_part2-0':[4,0],
  'cat-3259516YJ3935G_part1-0':[11,5],
  'cat-3259518YJ3935G_part3-0':[3,3],
- 'cat-3259519YJ3935G_part2-0':[3,5]
+ 'cat-3259519YJ3935G_part2-0':[3,5],
+ 'cat-3559815YJ3935H_part2-0':[3,2]
 };
 const ll=([lon,lat])=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const groundAt=(x,z)=>49+(x+100)*.001+(z+100)*.006,roofAt=(x,z)=>groundAt(x,z)+8;
@@ -55,4 +56,18 @@ test('Na Marcena 14: persianas por delante del revoco del paño derecho',()=>{
   const opening=layers.find(l=>l.c===shade);
   assert.ok(opening.ps[0][0]>panel.ps[0][0]+.01);
  }
+});
+
+test('En Jou keeps the historic upper row without inventing a second frontage',()=>{
+ const id='cat-3559815YJ3935H_part2-0',front=sector21Front(id,3);
+ const output=[];
+ const args={front,a:{x:.7,z:-12.6},b:{x:0,z:0},sign:1,
+  groundAt:()=>0,roofAt:()=>9.4,emit:(ps,c)=>output.push({ps,c})};
+ assert.ok(emitSector21Front(args)>20);
+ const attic=output.filter(x=>x.c==='#71675b');
+ assert.equal(attic.length,4);
+ assert.ok(attic.every(x=>x.ps[0][1]>.8*9.4));
+ assert.ok(attic.every((p,i)=>i===0||p.ps[0][2]<attic[i-1].ps[0][2]));
+ assert.equal(emitSector21Front({...args,b:{x:0,z:-2}}),0);
+ for(const i of [1,3])assert.equal(sector21Front(id.replace('part2','part'+i),3),null);
 });

@@ -1,5 +1,5 @@
-// Ordinary street fronts in block 32595 matched to ICV portals and cadastral parts.
-// References: PEPCHAS Tome I and dated Catastro images (2014-06-30).
+// Documented sector 21 fronts matched to exact cadastral parts and street edges.
+// References: PEPCHAS Tome I, cadastral photography and the corresponding sector notes.
 // Approximate elevational proportions only: solid walls and roofs are unchanged.
 const fronts={
  'cat-3259504YJ3935G_part2-0':{atlas:1,territory:1,face:-1,min:3.85,max:4.7,key:'bs13'},
@@ -10,6 +10,7 @@ const fronts={
  'cat-3259516YJ3935G_part1-0':{atlas:11,territory:5,face:1,min:2.8,max:3.5,key:'nm10'},
  'cat-3259518YJ3935G_part3-0':{atlas:3,territory:3,face:1,min:7.1,max:8.1,key:'nm14'},
  'cat-3259519YJ3935G_part2-0':{atlas:3,territory:5,face:1,min:5.25,max:6.25,key:'nm16'},
+ 'cat-3559815YJ3935H_part2-0':{atlas:3,territory:2,face:1,min:12.45,max:12.80,key:'enjouCastell15'},
 };
 
 export function sector21Front(id,edge,viewer='atlas'){
@@ -163,6 +164,24 @@ export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
    rect(u-.003,u+.003,b,t,'#5c4d3c',.109);
   }
   opening(.136,.352,.768,.892,{frame:'#bba78a',glass:'#685c4b'});
+ }else if(front.key==='enjouCastell15'){
+  // PEPCHAS Tome I p. 218: historic En Jou elevation, not the low Castell entrance.
+  // Read south to north. Neutral finishes; no claimed present-day survey or Gothic openings.
+  base('#d5cbbb','#a59b8c',.075);
+  rect(.008,.992,.943,.960,'#a49a87',.056);
+  rect(.008,.992,.960,.972,'#b5a994',.083);
+  for(const [l,r] of [[.055,.101],[.279,.339],[.544,.593],[.804,.854]]) {
+   rect(l-.005,r+.005,.852,.947,'#b3a896',.042);
+   rect(l,r,.864,.938,'#71675b',.061);
+  }
+  opening(.302,.371,.008,.201,{frame:'#b5a99a',glass:'#6b5b4b',kind:'door'});
+  opening(.540,.605,.083,.234,{frame:'#b8ac9b',glass:'#786b60'});
+  opening(.816,.852,.147,.228,{frame:'#b8ac9b',glass:'#807265'});
+  opening(.038,.085,.393,.481,{frame:'#b9ad9d',glass:'#776c60'});
+  opening(.302,.359,.381,.511,{frame:'#b8ac9b',glass:'#71655a'});
+  opening(.399,.511,.275,.499,{frame:'#ad9f8c',glass:'#67594d'});
+  rect(.392,.518,.506,.521,'#9b8c78',.099);
+  opening(.812,.864,.421,.512,{frame:'#b8ac9b',glass:'#776b60'});
  }else if(front.key==='nm16'){
   base('#d7cfb9','#b4a48b',.122);
   opening(.108,.324,.104,.267,{frame:'#9b896d',glass:'#5e5444',bars:5});
