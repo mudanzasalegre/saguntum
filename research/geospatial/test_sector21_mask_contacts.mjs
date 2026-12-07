@@ -10,7 +10,9 @@ for(const [part,mask] of [
  ['cat-3461608YJ3936A_part2-0','cat-3461607YJ3936A_part2-0'],
  ['cat-3458208YJ3935G_part2-0','cat-3458219YJ3935G_part2-0'],
  ['cat-3458209YJ3935G_part1-0','cat-3458211YJ3935G_part1-0'],
- ['cat-3458209YJ3935G_part2-0','cat-3458211YJ3935G_part1-0']
+ ['cat-3458209YJ3935G_part2-0','cat-3458211YJ3935G_part1-0'],
+ ['cat-3560722YJ3935H_part1-0','cat-3560703YJ3936B_part1-0'],
+ ['cat-3560722YJ3935H_part2-0','cat-3560703YJ3936B_part1-0']
 ]){
  test(part+' accepts only the recorded contact pair',()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
