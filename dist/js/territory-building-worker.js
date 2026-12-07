@@ -3,6 +3,7 @@ import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {giletFront,emitGiletFront} from './sagunto-gilet-fronts.js';
 import {sector21Front,emitSector21Front} from './sagunto-sector21-fronts.js';
 import {churchFront,emitChurchFront} from './sagunto-bon-succes-church.js';
+import {escolaFront,emitEscolaFront} from './sagunto-darrere-escola-fronts.js';
 import {cristReiFront,emitCristReiFront} from './sagunto-crist-rei-fronts.js';
 import {santaAnnaTerritoryFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
@@ -165,9 +166,12 @@ function build(buildings,overview,profiles,fine=false){
           }
         }))classes='s';
         const church=ri===0&&!overview&&churchFront(b.id,i,'territory');
+        const escola=ri===0&&!overview&&escolaFront(b.id,i,'territory');
         const casa=ri===0&&!overview&&sector21Front(b.id,i,'territory');
-        if((church||casa)&&(church?emitChurchFront:emitSector21Front)({
-          front:church||casa,a:{x:a[0],z:a[1]},b:{x:c[0],z:c[1]},sign,
+        const drawFront=escola?emitEscolaFront:church?emitChurchFront:emitSector21Front;
+        const surveyed=escola||church||casa;
+        if(surveyed&&drawFront({
+          front:surveyed,a:{x:a[0],z:a[1]},b:{x:c[0],z:c[1]},sign,
           roofAt:(x,z)=>cover.at([x,z]),groundAt:heightAt,
           emit:(points,tint)=>{
             const start=positions.length/3,colour=new Color(tint);
