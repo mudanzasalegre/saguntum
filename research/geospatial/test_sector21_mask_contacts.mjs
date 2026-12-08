@@ -58,7 +58,8 @@ for(const [part,mask] of [
  ['cat-3258716YJ3935G_part1-0','cat-3258712YJ3935G_part1-0'],
  ['cat-3258720YJ3935G_part3-0','cat-3258721YJ3935G_part1-0'],
  ['cat-3258720YJ3935G_part3-0','cat-3258722YJ3935G_part2-0'],
- ['cat-3458301YJ3935G_part2-0','cat-3458306YJ3935G_part1-0']
+ ['cat-3458301YJ3935G_part2-0','cat-3458306YJ3935G_part1-0'],
+ ['cat-3459234YJ3935G_part3-0','cat-3459233YJ3935G_part1-0']
 ]){
  test(part+' accepts the exact contact with '+mask,()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
@@ -216,4 +217,15 @@ test('Western inner roofs preserve the recessed parcels and Santa Maria context'
   assert.equal(isSector21MeasuredContact(id,get(id),get(church),project),false);
   assert.equal(isSector21MeasuredContact(id,get(id),get(ramon),project),false);
  }
+});
+
+test('Capellà Pallarés cannot unmask adjacent courtyard or nearby candidates',()=>{
+ const capella='cat-3459234YJ3935G_part3-0', cavallers='cat-3459233YJ3935G_part1-0';
+ for(const id of ['cat-3459230YJ3935G_part1-0','cat-3459234YJ3935G_part1-0','cat-3459234YJ3935G_part2-0','cat-3459234YJ3935G_part4-0','733325336']){
+  assert.equal(isSector21MeasuredContact(id,get(id),get(cavallers),project),false);
+ }
+ for(const other of ['cat-3459228YJ3935G_part4-0','cat-3459230YJ3935G_part1-0','733325336']){
+  assert.equal(isSector21MeasuredContact(capella,get(capella),get(other),project),false);
+ }
+ assert.equal(isSector21MeasuredContact('cat-3459227YJ3935G_part2-0',get('cat-3459227YJ3935G_part2-0'),get('cat-3459228YJ3935G_part4-0'),project),false);
 });
