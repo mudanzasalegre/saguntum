@@ -49,7 +49,12 @@ for(const [part,mask] of [
  ['cat-3558711YJ3935H_part4-0','cat-3558711YJ3935H_part1-0'],
  ['cat-3558711YJ3935H_part4-0','cat-3558702YJ3935H_part1-0'],
  ['cat-3558711YJ3935H_part4-0','cat-3558701YJ3935H_part1-0'],
- ['cat-3558711YJ3935H_part4-0','cat-3558701YJ3935H_part2-0']
+ ['cat-3558711YJ3935H_part4-0','cat-3558701YJ3935H_part2-0'],
+ ['cat-3560723YJ3936B_part3-0','1069373969'],
+ ['cat-3560723YJ3936B_part3-0','cat-3560703YJ3936B_part1-0'],
+ ['cat-3560723YJ3936B_part3-0','cat-3560724YJ3936S_part1-0'],
+ ['cat-3560723YJ3936B_part3-0','cat-3560724YJ3936S_part2-0'],
+ ['cat-3258720YJ3935G_part2-0','cat-3258723YJ3935G_part2-0']
 ]){
  test(part+' accepts the exact contact with '+mask,()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
@@ -182,4 +187,17 @@ test('Three scoped recoveries leave the neighboring courtyard and Camí Reial al
  const cami='cat-3659202YJ3935H_part2-0', beside='cat-3659201YJ3935H_part4-0';
  assert.equal(isSector21MeasuredContact(cami,get(cami),get(beside),project),false);
  assert.equal(isSector21MeasuredContact('845070321',get('845070321'),get(beside),project),false);
+});
+test('Camí Reial and Travessa keep their adjacent parts and Glorieta footprints',()=>{
+ const cami='cat-3560723YJ3936B_part3-0', low='cat-3258720YJ3935G_part2-0', westMask='cat-3258723YJ3935G_part2-0';
+ const specialty='1069373969', nextDoor='cat-3560724YJ3936S_part1-0';
+ assert.equal(isSector21MeasuredContact(cami,get(cami),get(westMask),project),false);
+ assert.equal(isSector21MeasuredContact(low,get(low),get(specialty),project),false);
+ assert.equal(isSector21MeasuredContact(low,get(low),get(nextDoor),project),false);
+ for(const id of ['cat-3560723YJ3936B_part1-0','cat-3560723YJ3936B_part2-0','cat-3560723YJ3936B_part4-0']){
+  assert.equal(isSector21MeasuredContact(id,get(cami),get(specialty),project),false);
+ }
+ for(const id of ['cat-3258720YJ3935G_part1-0','cat-3258720YJ3935G_part3-0','cat-3258720YJ3935G_part4-0']){
+  assert.equal(isSector21MeasuredContact(id,get(id),get(westMask),project),false);
+ }
 });
