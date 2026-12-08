@@ -39,7 +39,11 @@ for(const [part,mask] of [
  ['cat-3457905YJ3935G_part1-0','cat-3457905YJ3935G_part2-0'],
  ['cat-3457302YJ3935N_part3-0','cat-3457303YJ3935G_part3-0'],
  ['cat-3559808YJ3935H_part1-0','cat-3559805YJ3935H_part3-0'],
- ['cat-3559808YJ3935H_part1-0','cat-3559805YJ3935H_part6-0']
+ ['cat-3559808YJ3935H_part1-0','cat-3559805YJ3935H_part6-0'],
+ ['cat-3661313YJ3936B_part3-0','cat-3661312YJ3936B_part8-0'],
+ ['cat-3460807YJ3936A_part3-0','cat-3460808YJ3936A_part1-0'],
+ ['cat-3460807YJ3936A_part3-0','cat-3460808YJ3936A_part2-0'],
+ ['cat-3460807YJ3936A_part3-0','cat-3460808YJ3936A_part3-0']
 ]){
  test(part+' accepts the exact contact with '+mask,()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
@@ -134,4 +138,28 @@ test('Rams, Escola and En Jou corrections preserve the existing heritage bodies'
   assert.equal(isSector21MeasuredContact(existing,get(existing),get(escolaMask),project),false);
   assert.equal(isSector21MeasuredContact(existing,get(existing),get(plaza3),project),false);
  }
+});
+test('Bru i Vidal and Teruel restore only the registered parts',()=>{
+ const bru='cat-3661313YJ3936B_part3-0', mask='cat-3661312YJ3936B_part8-0';
+ const teruel='cat-3460807YJ3936A_part3-0', neighbor='cat-3460808YJ3936A_part1-0';
+ for(const id of ['cat-3661313YJ3936B_part2-0','cat-3661313YJ3936B_part4-0','cat-3661314YJ3936B_part1-0']){
+  assert.equal(isSector21MeasuredContact(id,get(id),get(mask),project),false);
+ }
+ assert.equal(isSector21MeasuredContact(bru,get(bru),get(neighbor),project),false);
+ assert.equal(isSector21MeasuredContact(teruel,get(teruel),get(mask),project),false);
+ for(const id of ['cat-3460807YJ3936A_part1-0','cat-3460807YJ3936A_part2-0']){
+  assert.equal(isSector21MeasuredContact(id,get(id),get(neighbor),project),false);
+ }
+});
+test('Bru i Vidal remains one uncut Simulador body across the sector 21/22 seam',()=>{
+ const b=id=>JSON.parse(readFileSync(new URL('../../dist/assets/territory/b/'+id+'.json',import.meta.url))).buildings;
+ const west=b('6_-2'),east=b('7_-2'), id='cat-3661313YJ3936B_part3-0';
+ const single=west.filter(x=>x.id===id);
+ assert.equal(single.length,1);
+ assert.equal(east.filter(x=>x.id===id).length,0);
+ const ring=single[0].rings[0].map(([x])=>x);
+ assert.ok(Math.min(...ring)<3500&&Math.max(...ring)>3500);
+ assert.equal(west.filter(x=>x.id==='cat-3661313YJ3936B_part4-0').length,0);
+ assert.equal(east.filter(x=>x.id==='cat-3661313YJ3936B_part4-0').length,1);
+ assert.equal(east.filter(x=>x.id==='cat-3661314YJ3936B_part1-0').length,1);
 });
