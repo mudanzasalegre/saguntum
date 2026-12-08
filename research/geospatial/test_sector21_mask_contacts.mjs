@@ -33,7 +33,9 @@ for(const [part,mask] of [
  ['cat-3457308YJ3935G_part2-0','cat-3457309YJ3935E_part3-0'],
  ['cat-3458801YJ3935G_part2-0','cat-3458809YJ3935G_part2-0'],
  ['cat-3458801YJ3935G_part2-0','cat-3458802YJ3935G_part2-0'],
- ['cat-3458801YJ3935G_part2-0','cat-3458802YJ3935G_part3-0']
+ ['cat-3458801YJ3935G_part2-0','cat-3458802YJ3935G_part3-0'],
+ ['cat-3358401YJ3935G_part2-0','cat-3358420YJ3935G_part2-0'],
+ ['cat-3458301YJ3935G_part1-0','cat-3458306YJ3935G_part1-0']
 ]){
  test(part+' accepts the exact contact with '+mask,()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
@@ -98,4 +100,16 @@ test('Escola and Ramos contacts preserve neighboring and lower bodies',()=>{
   for(const id of ['cat-3457308YJ3935G_part1-0','cat-3457308YJ3935G_part3-0','cat-3458801YJ3935G_part1-0','cat-3458801YJ3935G_part3-0']){
     assert.equal(isSector21MeasuredContact(id,get(id),get(ramosMask),project),false);
   }
+});
+test('C4 street bodies neither bypass the other mask nor restore the inner roofs',()=>{
+ const armengol='cat-3358401YJ3935G_part2-0', corner='cat-3458301YJ3935G_part1-0';
+ const calvari='cat-3358420YJ3935G_part2-0', santaMaria='cat-3458306YJ3935G_part1-0';
+ assert.equal(isSector21MeasuredContact(armengol,get(armengol),get(santaMaria),project),false);
+ assert.equal(isSector21MeasuredContact(corner,get(corner),get(calvari),project),false);
+ for(const id of ['cat-3358401YJ3935G_part1-0','cat-3358401YJ3935G_part3-0','cat-3458301YJ3935G_part2-0','cat-3458302YJ3935G_part2-0']){
+  assert.equal(isSector21MeasuredContact(id,get(id),get(calvari),project),false);
+  assert.equal(isSector21MeasuredContact(id,get(id),get(santaMaria),project),false);
+ }
+ assert.equal(isSector21MeasuredContact(corner,get(corner),get('cat-3458306YJ3935G_part2-0'),project),false);
+ assert.equal(isSector21MeasuredContact(corner,get(santaMaria),get(santaMaria),project),false);
 });
