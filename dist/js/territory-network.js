@@ -3,6 +3,7 @@ import {SectorStream} from './territory-stream.js';
 import {resource,networkBase} from './territory-ground.js';
 import {streetMaterial,streetGeometry,streetAreas} from './territory-street-surfaces.js';
 import {loadStreetFronts} from './territory-street-fronts.js';
+import {createDoctorPalosCrossing,hasDoctorPalosApproaches,isReplacedPalosCrossing} from './sagunto-doctor-palos-crossing.js';
 import {streetActors,streetFurniture} from './territory-props.js';
 import {MetricGrid} from './urban-surface.js';
 import {indexBounds,nearCell,segmentFraction} from './territory-collision.js';
@@ -34,6 +35,10 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
       const mesh=new T.Mesh(geometry,surface);mesh.receiveShadow=true;parent.add(mesh);
     };
     draw(streetGeometry(data,heightAt,fronts),rg);draw(streetAreas(data.areas||[],heightAt),vg);
+    const palosCrossing=hasDoctorPalosApproaches(data,sector.id)
+      ?createDoctorPalosCrossing({T,projectUtm:(x,z)=>({x,z}),physicalGrade:(x,z)=>heightAt(x,z)+.224}):null;
+    if(palosCrossing)rg.add(palosCrossing);
+    const objects=palosCrossing?(data.objects||[]).filter(o=>!isReplacedPalosCrossing(o)):data.objects||[];
     for(const road of data.roads){
       if(!road.deck&&!road.foot)continue;
       for(let i=1;i<road.points.length;i++){
@@ -43,7 +48,7 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
         if(road.deck)indexBounds(decks,segment,bounds,road.width*.5);
       }
     }
-    const refresh=prepared?.build(vg,data.objects||[],data.roads,data.areas||[],heightAt,heritage,(o,y,yaw,scale)=>{
+    const refresh=prepared?.build(vg,objects,data.roads,data.areas||[],heightAt,heritage,(o,y,yaw,scale)=>{
       if(o.kind==='lamp'||o.kind==='street_lamp'){
         // Use the same orientation and bulb offset as the actual furniture.
         const x=o.x+.66*scale*Math.cos(yaw),z=o.z-.66*scale*Math.sin(yaw);
@@ -53,9 +58,10 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
     });
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,decks,publicWays,solids,lamps};
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,decks,publicWays,solids,lamps,palosCrossing};
   },tile=>{
     shadowRevision++;
+    tile.palosCrossing?.traverse(m=>m.material?.dispose());
     for(const g of [tile.rg,tile.vg]){g.removeFromParent();g.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.geometry)m.geometry.dispose();});}
   },2);
 

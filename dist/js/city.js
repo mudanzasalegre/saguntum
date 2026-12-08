@@ -1,6 +1,7 @@
 import {isSector21MeasuredContact} from './sagunto-sector21-mask-contacts.js';
 import {ESCOLA_SOLAR_PART,emitEscolaSolar,isEscolaSharedEdge} from './sagunto-escola-solar.js';
 import {createHospitalPaving} from './sagunto-hospital-paving.js';
+import {createDoctorPalosCrossing} from './sagunto-doctor-palos-crossing.js';
 import {createDistricteSurface} from './sagunto-districte-surface.js';
 import {createSantFrancescSidewalk} from './sagunto-sant-francesc-sidewalk.js';
 import {createGiletSidewalk} from './sagunto-gilet-sidewalk.js';
@@ -166,6 +167,11 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     roads.add(createPedresBlavesLower({T:THREE,project,heightAt:grade}));
     roads.add(createCristReiLinks({T:THREE,project,heightAt:grade}));
     roads.add(createHospitalPaving({T:THREE,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),heightAt:grade,inside:inBounds}));
+    if(data.roads?.some(r=>r.id==='78286154'&&r.surface==='asphalt')){
+      const palosCrossing=createDoctorPalosCrossing({T:THREE,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),
+        physicalGrade:(x,z)=>Math.max(grade(x,z)+.055,heightAt(x,z)+.144),inside:inBounds});
+      if(palosCrossing)roads.add(palosCrossing);
+    }
     const districte=createDistricteSurface({T:THREE,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),heightAt:grade,inside:inBounds});
     if(districte)roads.add(districte);
     const francesc=createSantFrancescSidewalk({T:THREE,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),heightAt:grade,inside:inBounds});
