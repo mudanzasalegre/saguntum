@@ -16,7 +16,13 @@ for(const [part,mask] of [
  ['cat-3559815YJ3935H_part2-0','cat-3559814YJ3935H_part2-0'],
  ['cat-3559815YJ3935H_part3-0','cat-3559816YJ3935H_part1-0'],
  ['cat-3558517YJ3935H_part3-0','cat-3558516YJ3935H_part3-0'],
- ['cat-3558505YJ3935H_part1-0','cat-3558510YJ3935H_part1-0']
+ ['cat-3558505YJ3935H_part1-0','cat-3558510YJ3935H_part1-0'],
+ ['cat-3557605YJ3935H_part1-0','cat-3557606YJ3935F_part1-0'],
+ ['cat-3557605YJ3935H_part1-0','cat-3557606YJ3935F_part2-0'],
+ ['cat-3557605YJ3935H_part1-0','cat-3557602YJ3935F_part2-0'],
+ ['cat-3557605YJ3935H_part1-0','cat-3557602YJ3935F_part3-0'],
+ ['cat-3557605YJ3935H_part1-0','cat-3557603YJ3935H_part1-0'],
+ ['cat-3557607YJ3935F_part1-0','cat-3557606YJ3935F_part1-0']
 ]){
  test(part+' accepts only the recorded contact pair',()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
@@ -52,4 +58,13 @@ test('Abylix 8 restoration matches only its exact street body and southern mask'
   }
   const id='cat-3558505YJ3935H_part1-0';
   assert.equal(isSector21MeasuredContact(id,get(id),get('cat-3558510YJ3935H_part2-0'),project),false);
+});
+test('Isabel Cuello contacts do not accept another listed part or a new adjacent mask',()=>{
+  const north='cat-3557605YJ3935H_part1-0', south='cat-3557607YJ3935F_part1-0';
+  const far="cat-3557607YJ3935F_part2-0";
+  assert.equal(isSector21MeasuredContact(north,get(north),get(far),project),false);
+  assert.equal(isSector21MeasuredContact(south,get(south),get(far),project),false);
+  assert.equal(isSector21MeasuredContact(north,get(south),get(far),project),false);
+  const neighbor='cat-3557605YJ3935H_part2-0';
+  assert.equal(isSector21MeasuredContact(neighbor,get(neighbor),get(far),project),false);
 });
