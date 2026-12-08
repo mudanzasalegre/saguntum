@@ -35,7 +35,11 @@ for(const [part,mask] of [
  ['cat-3458801YJ3935G_part2-0','cat-3458802YJ3935G_part2-0'],
  ['cat-3458801YJ3935G_part2-0','cat-3458802YJ3935G_part3-0'],
  ['cat-3358401YJ3935G_part2-0','cat-3358420YJ3935G_part2-0'],
- ['cat-3458301YJ3935G_part1-0','cat-3458306YJ3935G_part1-0']
+ ['cat-3458301YJ3935G_part1-0','cat-3458306YJ3935G_part1-0'],
+ ['cat-3457905YJ3935G_part1-0','cat-3457905YJ3935G_part2-0'],
+ ['cat-3457302YJ3935N_part3-0','cat-3457303YJ3935G_part3-0'],
+ ['cat-3559808YJ3935H_part1-0','cat-3559805YJ3935H_part3-0'],
+ ['cat-3559808YJ3935H_part1-0','cat-3559805YJ3935H_part6-0']
 ]){
  test(part+' accepts the exact contact with '+mask,()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
@@ -112,4 +116,22 @@ test('C4 street bodies neither bypass the other mask nor restore the inner roofs
  }
  assert.equal(isSector21MeasuredContact(corner,get(corner),get('cat-3458306YJ3935G_part2-0'),project),false);
  assert.equal(isSector21MeasuredContact(corner,get(santaMaria),get(santaMaria),project),false);
+});
+test('Rams, Escola and En Jou corrections preserve the existing heritage bodies',()=>{
+ const rams='cat-3457905YJ3935G_part1-0', low='cat-3457905YJ3935G_part2-0';
+ const escola='cat-3457302YJ3935N_part3-0', escolaMask='cat-3457303YJ3935G_part3-0';
+ const enjou='cat-3559808YJ3935H_part1-0', plaza3='cat-3559805YJ3935H_part3-0', plaza6='cat-3559805YJ3935H_part6-0';
+ for(const [part,own] of [[rams,[low]],[escola,[escolaMask]],[enjou,[plaza3,plaza6]]]){
+  for(const other of [low,escolaMask,plaza3,plaza6].filter(id=>!own.includes(id))){
+   assert.equal(isSector21MeasuredContact(part,get(part),get(other),project),false);
+  }
+  for(const protectedId of own){
+   assert.equal(isSector21MeasuredContact(protectedId,get(protectedId),get(part),project),false);
+   assert.equal(isSector21MeasuredContact(part,get(protectedId),get(protectedId),project),false);
+  }
+ }
+ for(const existing of ['cat-3457302YJ3935N_part1-0','cat-3457302YJ3935N_part2-0','cat-3559813YJ3935H_part3-0']){
+  assert.equal(isSector21MeasuredContact(existing,get(existing),get(escolaMask),project),false);
+  assert.equal(isSector21MeasuredContact(existing,get(existing),get(plaza3),project),false);
+ }
 });
