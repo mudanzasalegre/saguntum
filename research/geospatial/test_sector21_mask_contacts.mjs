@@ -59,7 +59,8 @@ for(const [part,mask] of [
  ['cat-3258720YJ3935G_part3-0','cat-3258721YJ3935G_part1-0'],
  ['cat-3258720YJ3935G_part3-0','cat-3258722YJ3935G_part2-0'],
  ['cat-3458301YJ3935G_part2-0','cat-3458306YJ3935G_part1-0'],
- ['cat-3459234YJ3935G_part3-0','cat-3459233YJ3935G_part1-0']
+ ['cat-3459234YJ3935G_part3-0','cat-3459233YJ3935G_part1-0'],
+ ['cat-3457102YJ3935E_part1-0','cat-3457103YJ3935E_part2-0']
 ]){
  test(part+' accepts the exact contact with '+mask,()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
@@ -228,4 +229,12 @@ test('Capellà Pallarés cannot unmask adjacent courtyard or nearby candidates',
   assert.equal(isSector21MeasuredContact(capella,get(capella),get(other),project),false);
  }
  assert.equal(isSector21MeasuredContact('cat-3459227YJ3935G_part2-0',get('cat-3459227YJ3935G_part2-0'),get('cat-3459228YJ3935G_part4-0'),project),false);
+});
+
+test('Escola 28 low roof does not permit the distinct terrace or neighboring house',()=>{
+ const low='cat-3457102YJ3935E_part1-0', mask='cat-3457103YJ3935E_part2-0';
+ for(const id of ['cat-3457102YJ3935E_part2-0','cat-3458801YJ3935G_part3-0','cat-3657301YJ3935H_part2-0']){
+  assert.equal(isSector21MeasuredContact(id,get(id),get(mask),project),false);
+ }
+ assert.equal(isSector21MeasuredContact(low,get(low),get('cat-3457102YJ3935E_part2-0'),project),false);
 });
