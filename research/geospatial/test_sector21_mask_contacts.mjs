@@ -22,9 +22,15 @@ for(const [part,mask] of [
  ['cat-3557605YJ3935H_part1-0','cat-3557602YJ3935F_part2-0'],
  ['cat-3557605YJ3935H_part1-0','cat-3557602YJ3935F_part3-0'],
  ['cat-3557605YJ3935H_part1-0','cat-3557603YJ3935H_part1-0'],
- ['cat-3557607YJ3935F_part1-0','cat-3557606YJ3935F_part1-0']
+ ['cat-3557607YJ3935F_part1-0','cat-3557606YJ3935F_part1-0'],
+ ['cat-3560505YJ3936B_part2-0','cat-3560504YJ3936B_part3-0'],
+ ['cat-3560505YJ3936B_part3-0','cat-3560504YJ3936B_part5-0'],
+ ['cat-3560505YJ3936B_part4-0','cat-3560501YJ3936B_part3-0'],
+ ['cat-3560505YJ3936B_part4-0','cat-3560504YJ3936B_part1-0'],
+ ['cat-3560505YJ3936B_part4-0','cat-3560504YJ3936B_part3-0'],
+ ['cat-3560505YJ3936B_part4-0','cat-3560504YJ3936B_part5-0']
 ]){
- test(part+' accepts only the recorded contact pair',()=>{
+ test(part+' accepts the exact contact with '+mask,()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
   assert.equal(isSector21MeasuredContact(part,a,b,project),true);
   assert.equal(isSector21MeasuredContact(part,a,[...b,b[0]],project),true);
@@ -67,4 +73,14 @@ test('Isabel Cuello contacts do not accept another listed part or a new adjacent
   assert.equal(isSector21MeasuredContact(north,get(south),get(far),project),false);
   const neighbor='cat-3557605YJ3935H_part2-0';
   assert.equal(isSector21MeasuredContact(neighbor,get(neighbor),get(far),project),false);
+});
+test('Salt massing does not replace the two low bodies or cross-match contours',()=>{
+  const north='cat-3560505YJ3936B_part2-0', south='cat-3560505YJ3936B_part4-0';
+  const relevant='cat-3560501YJ3936B_part3-0', unrelated='cat-3560504YJ3936B_part2-0';
+  assert.equal(isSector21MeasuredContact(north,get(north),get(relevant),project),false);
+  assert.equal(isSector21MeasuredContact(south,get(south),get(unrelated),project),false);
+  assert.equal(isSector21MeasuredContact(south,get(north),get(relevant),project),false);
+  for(const low of ['cat-3560505YJ3936B_part1-0','cat-3560505YJ3936B_part5-0']){
+    assert.equal(isSector21MeasuredContact(low,get(low),get(relevant),project),false);
+  }
 });
