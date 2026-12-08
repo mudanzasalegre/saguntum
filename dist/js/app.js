@@ -6,6 +6,7 @@ import {loadAtlasStartup,loadRegionContexts} from './atlas-context-loader.js';
 import {atlasLights,atlasRim,applyAtlasLighting} from './atlas-appearance.js';
 import {cameraNearPlane} from './camera-depth.js';
 import * as THREE from 'three';
+import {atlasGlorietaBuildings} from './atlas-glorieta-overlaps.js';
 import {enableCastlePhoto} from './castle-west-photo.js';
 import {bindAtlasMouseLook} from './atlas-mouse-look.js';
 import {atlasLook,settleAtlasOrbit} from './atlas-look.js';
@@ -762,7 +763,7 @@ async function buildRegion(region,ids,place){
  for(const model of [...sacred.group.children,...civic.group.children]){model.updateMatrixWorld(true);modelBounds[model.userData.id||model.name]=new THREE.Box3().setFromObject(model);}
  if(include('glorieta')){
  const {createGlorieta}=await import('./glorieta.js');
- glorietaSite=createGlorieta({heightAt:rawHeight,project,layout:glorietaLayout,buildings:glorietaBuildings,visitData:glorietaData,includeTownHall:!include('ayuntamiento')});
+ glorietaSite=createGlorieta({heightAt:rawHeight,project,layout:glorietaLayout,buildings:atlasGlorietaBuildings(glorietaBuildings),visitData:glorietaData,includeTownHall:!include('ayuntamiento')});
  addToRegion(glorietaSite.group);points.glorieta=glorietaSite.visit.focuses['glorieta-conjunto'].target;
  }
  const excludeBuildingIds=new Set(landmarkData.sites.flatMap(s=>s.osmIds||[]).filter(id=>id.startsWith('way/')).map(id=>id.split('/')[1]));civic.group.children.forEach(g=>(g.userData.osmContextFootprints||[]).forEach(id=>excludeBuildingIds.add(String(id))));
