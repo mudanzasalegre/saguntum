@@ -6,6 +6,8 @@ import {sector21Front,emitSector21Front} from '../../dist/js/sagunto-sector21-fr
 const read=path=>JSON.parse(readFileSync(new URL('../../dist/assets/'+path,import.meta.url)));
 const atlas=read('data/cartography.json').buildings,sim=read('territory/b/6_-2.json').buildings;
 const positions={
+ 'cat-3259506YJ3935N_part4-0':[1,12],
+ 'cat-3259505YJ3935G_part2-0':[1,1],
  'cat-3259504YJ3935G_part2-0':[1,1],
  'cat-3259503YJ3935G_part4-0':[1,14],
  'cat-3259517YJ3935G_part2-0':[2,4],
@@ -70,4 +72,28 @@ test('En Jou keeps the historic upper row without inventing a second frontage',(
  assert.ok(attic.every((p,i)=>i===0||p.ps[0][2]<attic[i-1].ps[0][2]));
  assert.equal(emitSector21Front({...args,b:{x:0,z:-2}}),0);
  for(const i of [1,3])assert.equal(sector21Front(id.replace('part2','part'+i),3),null);
+});
+
+test('Bon Succés 9 and 11 keep the photographed doors on the exposed west faces',()=>{
+ const make=(key,width)=>{
+  const id=key===9?'cat-3259506YJ3935N_part4-0':'cat-3259505YJ3935G_part2-0';
+  const face=sector21Front(id,1);
+  const out=[];
+  emitSector21Front({front:face,a:{x:0,z:width},b:{x:0,z:0},sign:1,
+   groundAt:()=>0,roofAt:()=>8,emit:(ps,c)=>out.push({ps,c})});
+  const rect=(color)=>out.find(x=>x.c===color)?.ps;
+  assert.ok(out.every(o=>o.ps.every(v=>v[0]<0)));
+  return {rect,out};
+ };
+ const a=make(9,5.41), b=make(11,4.02);
+ const center=p=>p.reduce((t,v)=>t+v[2],0)/p.length;
+ // On a west-facing front, north (z small) is at the viewer's left.
+ assert.ok(center(a.rect('#342b24'))<center(a.rect('#555751')));
+ assert.ok(center(b.rect('#775b45'))<center(b.rect('#53473a')));
+ const slabs=b.out.filter(x=>x.c==='#9b7a56');
+ assert.equal(slabs.length,2);
+ assert.ok(slabs[0].ps[0][1]<slabs[1].ps[0][1]);
+ assert.equal(a.out.filter(x=>x.c==='#9b7a56').length,0);
+ for(const [slat,glass] of [['#a1937e','#52493d'],['#a89780','#5a5043']])
+  assert.ok(b.rect(slat)[0][0]<b.rect(glass)[0][0]-.01);
 });

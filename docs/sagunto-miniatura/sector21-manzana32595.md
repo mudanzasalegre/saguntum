@@ -16,7 +16,7 @@ Los portales de este tramo no caen sobre el muro: el registro en ambas mallas da
 
 - [Fichas del tomo I, p. 4 y pp. 17–21](https://aytosagunto.es/media/y1zhyqmy/04-95pl_tomoi_opt.pdf), [índice PEPCHAS](sector21-sant-francesc-acera.md) y foto catastral de cada referencia, EXIF 30 de junio de 2014. La foto del 8 también registra la fachada ocre del 10; la del 16 muestra el garaje vecino del 14 sin atribuírselo. Los tonos son aproximados, no verificación del acabado en 2026.
 - [Ortofoto ICV 2025 RGBI 15 cm, CC BY](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&REQUEST=GetCapabilities), contraste EPSG:25830 desde E733140/N4395725 hasta E733205/N4395785. Se distinguen cubiertas de teja frente al 17 y 12, terrazas claras y volúmenes auxiliares en el interior de la manzana. Pantallas y sombras no identifican un patio transitable ni su cota. Se dejan intactos cubiertas, patios, niveles, colisiones y ruta.
-- Bon Succés 9 y 11 siguen pendientes de una toma de ambos frentes desde la placeta, que separe puerta, garaje, esquina y primer paño. En el 9, el marcador 710313 queda más cerca de dos aristas internas compartidas de la parcela `3259506YJ3935N` que del frente oeste, por lo que un emparejamiento solo por distancia seleccionaría muros equivocados. En el 11, el 707769 cae más cerca de la vuelta norte (≈0,8 m) que del frente oeste (≈1,56 m), mientras la foto histórica no certifica el límite moderno de ambos paños. No se modifica esa esquina en esta tanda.
+- Desde esta primera tanda, [se documentaron y rehecieron las caras exteriores del 9 y 11](sector21-bon-succes-9-11.md) según las fotos catastrales fechadas en 2014, sin abrir huecos en la medianera. Queda por contrastar el acabado actual con una foto reciente.
 
 ## Comprobación
 

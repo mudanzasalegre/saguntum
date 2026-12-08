@@ -2,6 +2,8 @@
 // References: PEPCHAS Tome I, cadastral photography and the corresponding sector notes.
 // Approximate elevational proportions only: solid walls and roofs are unchanged.
 const fronts={
+ 'cat-3259506YJ3935N_part4-0':{atlas:1,territory:12,face:-1,min:5.25,max:5.6,key:'bs9'},
+ 'cat-3259505YJ3935G_part2-0':{atlas:1,territory:1,face:-1,min:3.85,max:4.2,key:'bs11'},
  'cat-3259504YJ3935G_part2-0':{atlas:1,territory:1,face:-1,min:3.85,max:4.7,key:'bs13'},
  'cat-3259503YJ3935G_part4-0':{atlas:1,territory:14,face:-1,min:7.3,max:8.6,key:'bs15'},
  'cat-3259517YJ3935G_part2-0':{atlas:2,territory:4,face:1,min:3.6,max:4.5,key:'nm12'},
@@ -90,7 +92,44 @@ export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
   rect(l,r,t-.043,t-.033,c,.106);
  };
  const line=(y,c='#968774')=>rect(.008,.992,y,y+.009,c,.058);
- if(front.key==='bs13'){
+ if(front.key==='bs9'){
+  // Cadastral views from both plots (2014): narrow recess north of the double garage.
+  // Stable arrangement only; materials are approximated from those views, not a current survey.
+  base('#a76854','#bda587',.085);
+  rect(.024,.976,.012,.327,'#875847',.046);
+  opening(.110,.290,.016,.276,{frame:'#ab917a',glass:'#342b24',bars:5,kind:'door'});
+  opening(.377,.912,.012,.283,{frame:'#6c5848',glass:'#555751',kind:'door'});
+  for(let i=1;i<16;i++){
+   const u=.377+.535*i/16;
+   rect(u-.0017,u+.0017,.015,.280,'#60605a',.085);
+  }
+  rect(.638,.648,.016,.281,'#414544',.092);
+  rect(.636,.653,.128,.145,'#b4a996',.097);
+  rect(.020,.964,.313,.327,'#7d4939',.050);
+  rect(.056,.636,.327,.974,'#b47661',.044);
+  const sash=(l,r,b,t)=>{
+   opening(l,r,b,t,{frame:'#c1ab96',glass:'#64645e'});
+   const m=(l+r)/2;
+   rect(m-.006,m+.006,b,t,'#c7b5a2',.090);
+  };
+  sash(.167,.527,.445,.582);
+  sash(.199,.541,.754,.881);
+  opening(.734,.851,.430,.566,{frame:'#b9a493',glass:'#696154'});
+  opening(.738,.850,.734,.856,{frame:'#b9a493',glass:'#695b50'});
+ }else if(front.key==='bs11'){
+  // Only the free west edge; no manufactured openings on the party walls.
+  base('#ded8c4','#aa967a',.128);
+  timber(.199,.447,.014,.283,'#775b45','#a99477');
+  opening(.636,.870,.117,.263,{frame:'#b09b82',glass:'#53473a',bars:5});
+  line(.311,'#aa9c87');
+  opening(.297,.724,.421,.632,{frame:'#b2a898',glass:'#52493d'});
+  shutter(.363,.701,.472,.628,'#a1937e',.085);
+  balcony(.206,.813,.401,.34);
+  opening(.299,.716,.726,.915,{frame:'#b9ac96',glass:'#5a5043'});
+  shutter(.364,.698,.779,.910,'#a89780',.085);
+  balcony(.225,.801,.707,.30);
+  rect(.017,.982,.965,.980,'#bca98c',.054);
+ }else if(front.key==='bs13'){
   rect(.002,.998,-.018,.993,'#dcd6c4');
   rect(.004,.996,-.016,.082,'#a86042',.035);
   opening(.54,.948,.014,.278,{frame:'#ad9b83',glass:'#615044',bars:8,kind:'door'});
