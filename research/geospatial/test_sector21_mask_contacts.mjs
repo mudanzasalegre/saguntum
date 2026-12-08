@@ -43,7 +43,13 @@ for(const [part,mask] of [
  ['cat-3661313YJ3936B_part3-0','cat-3661312YJ3936B_part8-0'],
  ['cat-3460807YJ3936A_part3-0','cat-3460808YJ3936A_part1-0'],
  ['cat-3460807YJ3936A_part3-0','cat-3460808YJ3936A_part2-0'],
- ['cat-3460807YJ3936A_part3-0','cat-3460808YJ3936A_part3-0']
+ ['cat-3460807YJ3936A_part3-0','cat-3460808YJ3936A_part3-0'],
+ ['cat-3358415YJ3935G_part2-0','cat-3358416YJ3935G_part1-0'],
+ ['cat-3559806YJ3935H_part1-0','cat-3559805YJ3935H_part3-0'],
+ ['cat-3558711YJ3935H_part4-0','cat-3558711YJ3935H_part1-0'],
+ ['cat-3558711YJ3935H_part4-0','cat-3558702YJ3935H_part1-0'],
+ ['cat-3558711YJ3935H_part4-0','cat-3558701YJ3935H_part1-0'],
+ ['cat-3558711YJ3935H_part4-0','cat-3558701YJ3935H_part2-0']
 ]){
  test(part+' accepts the exact contact with '+mask,()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
@@ -162,4 +168,18 @@ test('Bru i Vidal remains one uncut Simulador body across the sector 21/22 seam'
  assert.equal(west.filter(x=>x.id==='cat-3661313YJ3936B_part4-0').length,0);
  assert.equal(east.filter(x=>x.id==='cat-3661313YJ3936B_part4-0').length,1);
  assert.equal(east.filter(x=>x.id==='cat-3661314YJ3936B_part1-0').length,1);
+});
+test('Three scoped recoveries leave the neighboring courtyard and Camí Reial alone',()=>{
+ const amalia='cat-3358415YJ3935G_part2-0', amaliaMask='cat-3358416YJ3935G_part1-0';
+ const major='cat-3559806YJ3935H_part1-0', majorMask='cat-3559805YJ3935H_part3-0';
+ const e4='cat-3558711YJ3935H_part4-0', e4Mask='cat-3558711YJ3935H_part1-0';
+ assert.equal(isSector21MeasuredContact(amalia,get(amalia),get(majorMask),project),false);
+ assert.equal(isSector21MeasuredContact(major,get(major),get(e4Mask),project),false);
+ assert.equal(isSector21MeasuredContact(e4,get(e4),get(amaliaMask),project),false);
+ for(const id of ['cat-3558711YJ3935H_part1-0','cat-3558711YJ3935H_part2-0','cat-3558711YJ3935H_part3-0','cat-3558711YJ3935H_part5-0']){
+  assert.equal(isSector21MeasuredContact(id,get(id),get(e4Mask),project),false);
+ }
+ const cami='cat-3659202YJ3935H_part2-0', beside='cat-3659201YJ3935H_part4-0';
+ assert.equal(isSector21MeasuredContact(cami,get(cami),get(beside),project),false);
+ assert.equal(isSector21MeasuredContact('845070321',get('845070321'),get(beside),project),false);
 });
