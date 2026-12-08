@@ -14,7 +14,8 @@ for(const [part,mask] of [
  ['cat-3560722YJ3935H_part1-0','cat-3560703YJ3936B_part1-0'],
  ['cat-3560722YJ3935H_part2-0','cat-3560703YJ3936B_part1-0'],
  ['cat-3559815YJ3935H_part2-0','cat-3559814YJ3935H_part2-0'],
- ['cat-3559815YJ3935H_part3-0','cat-3559816YJ3935H_part1-0']
+ ['cat-3559815YJ3935H_part3-0','cat-3559816YJ3935H_part1-0'],
+ ['cat-3558517YJ3935H_part3-0','cat-3558516YJ3935H_part3-0']
 ]){
  test(part+' accepts only the recorded contact pair',()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
@@ -34,4 +35,12 @@ test('Castell back roofs cannot cross-match Enjou masks or enable the specialize
   assert.equal(isSector21MeasuredContact(b,get(b),get(m),project),false);
   const front='cat-3559815YJ3935H_part1-0';
   assert.equal(isSector21MeasuredContact(front,get(front),get(m),project),false);
+});
+test('Abylix roof repair does not open the adjacent narrow strip or street body',()=>{
+  const mask=get('cat-3558516YJ3935H_part3-0');
+  for(const id of ['cat-3558517YJ3935H_part1-0','cat-3558517YJ3935H_part2-0']){
+    assert.equal(isSector21MeasuredContact(id,get(id),mask,project),false);
+  }
+  const id='cat-3558517YJ3935H_part3-0';
+  assert.equal(isSector21MeasuredContact(id,get(id),get('cat-3558516YJ3935H_part2-0'),project),false);
 });
