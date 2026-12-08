@@ -15,7 +15,8 @@ for(const [part,mask] of [
  ['cat-3560722YJ3935H_part2-0','cat-3560703YJ3936B_part1-0'],
  ['cat-3559815YJ3935H_part2-0','cat-3559814YJ3935H_part2-0'],
  ['cat-3559815YJ3935H_part3-0','cat-3559816YJ3935H_part1-0'],
- ['cat-3558517YJ3935H_part3-0','cat-3558516YJ3935H_part3-0']
+ ['cat-3558517YJ3935H_part3-0','cat-3558516YJ3935H_part3-0'],
+ ['cat-3558505YJ3935H_part1-0','cat-3558510YJ3935H_part1-0']
 ]){
  test(part+' accepts only the recorded contact pair',()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
@@ -43,4 +44,12 @@ test('Abylix roof repair does not open the adjacent narrow strip or street body'
   }
   const id='cat-3558517YJ3935H_part3-0';
   assert.equal(isSector21MeasuredContact(id,get(id),get('cat-3558516YJ3935H_part2-0'),project),false);
+});
+test('Abylix 8 restoration matches only its exact street body and southern mask',()=>{
+  const mask=get('cat-3558510YJ3935H_part1-0');
+  for(const id of ['cat-3558510YJ3935H_part1-0','cat-3558505YJ3935H_part2-0']){
+    assert.equal(isSector21MeasuredContact(id,get(id),mask,project),false);
+  }
+  const id='cat-3558505YJ3935H_part1-0';
+  assert.equal(isSector21MeasuredContact(id,get(id),get('cat-3558510YJ3935H_part2-0'),project),false);
 });
