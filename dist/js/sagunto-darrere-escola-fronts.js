@@ -6,14 +6,77 @@ const fronts={
  'cat-3457704YJ3935E_part3-0':{atlas:2,territory:1,north:true,min:3.2,max:3.9,key:5},
  'cat-3457911YJ3935G_part1-0':{atlas:0,territory:5,north:false,min:4.6,max:5.4,key:4},
 };
+// The adjoining parcel's second view registers only the east return of no. 2.
+const escola2='cat-3457910YJ3935E_part2-0';
+const returnAtlas={key:'2e',min:7.45,max:8.2,span:[0,1],minHeight:4.5};
+const returnSim={
+ 1:{key:'2e',min:3.00,max:3.38,span:[0,.4069]},
+ 2:{key:'2e',min:1.27,max:1.60,span:[.4069,.5900]},
+ 3:{key:'2e',min:3.00,max:3.41,span:[.5900,1]}
+};
+
 export function escolaFront(id,edge,viewer='atlas'){
+ if(id===escola2)return viewer==='atlas'?(edge===5?returnAtlas:null):(viewer==='territory'?returnSim[edge]??null:null);
  const f=fronts[id];
  return f?.[viewer]===edge?f:null;
+}
+
+function emitEscola2Return({front,a,b,sign,roofAt,groundAt,emit},l){
+ const nx=(b.z-a.z)*sign/l,nz=-(b.x-a.x)*sign/l;
+ if(nx<.94||![a.x,a.z,b.x,b.z].every(Number.isFinite))return 0;
+ // Facing east: from south (left in the photograph) to north.
+ const [left,right]=a.z>b.z?[a,b]:[b,a], [lo,hi]=front.span;
+ const g=[left,right].map(p=>groundAt(p.x,p.z));
+ const r=[left,right].map(p=>roofAt(p.x,p.z));
+ if(g.some((y,i)=>!Number.isFinite(y+r[i])||r[i]-y<(front.minHeight??5)||r[i]-y>13))return 0;
+ const point=(u,v,d)=>{
+  const t=(u-lo)/(hi-lo), k=1-t;
+  return [left.x*k+right.x*t+nx*d,(g[0]*k+g[1]*t)*(1-v)+(r[0]*k+r[1]*t)*v,left.z*k+right.z*t+nz*d];
+ };
+ let n=0;
+ const rect=(a,b,y,z,tint,d=.035)=>{
+  const x=Math.max(lo+.0002,a),u=Math.min(hi-.0002,b);
+  if(u>x&&z>y){
+   emit([point(x,y,d),point(u,y,d),point(u,z,d),point(x,z,d)],tint);
+   n++;
+  }
+ };
+ const barred=(x,u,y,z,shade)=>{
+  rect(x-.011,u+.011,y-.009,z+.009,'#b09977',.065);
+  rect(x,u,y,z,shade,.078);
+  for(let i=1;i<9;i++){
+   const k=x+(u-x)*i/9;
+   rect(k-.0018,k+.0018,y,z,'#584838',.105);
+  }
+  rect(x,u,y+.011,y+.016,'#584838',.109);
+  rect(x,u,z-.014,z-.009,'#584838',.109);
+ };
+ rect(.001,.999,-.015,.993,'#cba582');
+ rect(.003,.997,-.013,.127,'#a69b83',.045);
+ rect(.01,.99,.97,.986,'#bb9872',.066);
+ for(const [x,u,y,z] of [[.120,.254,.782,.929],[.376,.511,.805,.945],[.741,.888,.697,.897]]){
+  rect(x-.009,u+.009,y-.008,z+.008,'#b59672',.060);
+  rect(x,u,y,z,'#8e775d',.071);
+  rect(x-.005,u+.005,y-.011,y-.006,'#ad8d68',.089);
+ }
+ barred(.115,.29,.31,.581,'#73614a');
+ barred(.382,.555,.306,.598,'#74634c');
+ barred(.143,.267,.047,.125,'#645846');
+ barred(.410,.556,.045,.128,'#645846');
+ rect(.704,.931,.014,.423,'#a08a6e',.058);
+ rect(.724,.911,.024,.401,'#9b8261',.077);
+ rect(.725,.909,.364,.401,'#584c3f',.085);
+ for(let i=1;i<13;i++){
+  const u=.724+.187*i/13;
+  rect(u-.0018,u+.0018,.024,.362,'#5e4d3a',.087);
+ }
+ return n;
 }
 
 export function emitEscolaFront({front,a,b,sign,roofAt,groundAt,emit}){
  const l=Math.hypot(b.x-a.x,b.z-a.z);
  if(!front||l<front.min||l>front.max||Math.abs(sign)!==1)return 0;
+ if(front.key==='2e')return emitEscola2Return({front,a,b,sign,roofAt,groundAt,emit},l);
  const nx=(b.z-a.z)*sign/l,nz=-(b.x-a.x)*sign/l;
  if(nz*(front.north?-1:1)<.9)return 0;
  const [left,right]=((a.x>b.x)===front.north)?[a,b]:[b,a];

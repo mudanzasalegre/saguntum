@@ -27,7 +27,37 @@ for(const [part,atlasIndex,simIndex,height,key] of rows)test(`Darrere l’Escola
   assert.equal(result.some(({ps})=>ps.length===9),key===4||key===5);
  }
 });
-test('No blanket treatment of Darrere l’Escola 2',()=>{
- for(const viewer of ['atlas','territory'])for(let i=0;i<20;i++)for(const p of [1,2,3])
-  assert.equal(escolaFront(`cat-3457910YJ3935E_part${p}-0`,i,viewer),null);
+
+test('No. 2 registers the east return, not the unverified south faces or the next property',()=>{
+ const id='cat-3457910YJ3935E_part2-0';
+ for(const [viewer,set,edges] of [['atlas',atlas,[5]],['territory',sim,[1,2,3]]]){
+  const row=set.find(d=>d.id===id);
+  const pts=viewer==='atlas'?row.coordinates.slice(0,-1).map(ll):row.rings[0].map(([x,z])=>({x,z}));
+  assert.deepEqual(pts.flatMap((_,i)=>escolaFront(id,i,viewer)?[i]:[]),edges);
+  const sign=Math.sign(pts.reduce((s,a,i)=>{const b=pts[(i+1)%pts.length];return s+a.x*b.z-b.x*a.z;},0));
+  const results=[];
+  for(const i of edges){
+   const a=pts[i],b=pts[(i+1)%pts.length],out=[];
+   const opts={a,b,sign,front:escolaFront(id,i,viewer),groundAt:()=>70,roofAt:()=>79,emit:(ps,c)=>out.push({ps,c})};
+   assert.ok(emitEscolaFront(opts)>3);
+   assert.equal(emitEscolaFront({...opts,sign:-sign}),0);
+   assert.equal(emitEscolaFront({...opts,roofAt:()=>72}),0);
+   for(const {ps} of out)for(const [x,y,z] of ps){
+    const u=((x-a.x)*(b.x-a.x)+(z-a.z)*(b.z-a.z))/((b.x-a.x)**2+(b.z-a.z)**2);
+    assert.ok(u>0&&u<1&&y>69.8&&y<79.01);
+   }
+   results.push(out);
+  }
+  if(viewer==='atlas'){
+   const [a,b]=[pts[5],pts[6]];
+   const fit=emitEscolaFront({a,b,sign,front:escolaFront(id,5,viewer),
+    groundAt:(x,z)=>z===a.z?74.1821:77.8620,roofAt:()=>82.56615,emit:()=>{}});
+   assert.ok(fit>25);
+  }
+  assert.equal(results.filter(out=>out.some(x=>x.c==='#9b8261')).length,1);
+  assert.ok(results.at(-1).some(x=>x.c==='#9b8261'));
+  if(viewer==='territory')assert.deepEqual(edges.map(edge=>escolaFront(id,edge,viewer).span),[[0,.4069],[.4069,.59],[.59,1]]);
+  for(let i=0;i<20;i++)for(const p of ['cat-3457910YJ3935E_part1-0','cat-3457910YJ3935E_part3-0','cat-3457912YJ3935G_part1-0'])
+   assert.equal(escolaFront(p,i,viewer),null);
+ }
 });
