@@ -54,7 +54,11 @@ for(const [part,mask] of [
  ['cat-3560723YJ3936B_part3-0','cat-3560703YJ3936B_part1-0'],
  ['cat-3560723YJ3936B_part3-0','cat-3560724YJ3936S_part1-0'],
  ['cat-3560723YJ3936B_part3-0','cat-3560724YJ3936S_part2-0'],
- ['cat-3258720YJ3935G_part2-0','cat-3258723YJ3935G_part2-0']
+ ['cat-3258720YJ3935G_part2-0','cat-3258723YJ3935G_part2-0'],
+ ['cat-3258716YJ3935G_part1-0','cat-3258712YJ3935G_part1-0'],
+ ['cat-3258720YJ3935G_part3-0','cat-3258721YJ3935G_part1-0'],
+ ['cat-3258720YJ3935G_part3-0','cat-3258722YJ3935G_part2-0'],
+ ['cat-3458301YJ3935G_part2-0','cat-3458306YJ3935G_part1-0']
 ]){
  test(part+' accepts the exact contact with '+mask,()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
@@ -120,17 +124,18 @@ test('Escola and Ramos contacts preserve neighboring and lower bodies',()=>{
     assert.equal(isSector21MeasuredContact(id,get(id),get(ramosMask),project),false);
   }
 });
-test('C4 street bodies neither bypass the other mask nor restore the inner roofs',()=>{
+test('C4 street bodies do not share their exception with an unreviewed roof',()=>{
  const armengol='cat-3358401YJ3935G_part2-0', corner='cat-3458301YJ3935G_part1-0';
  const calvari='cat-3358420YJ3935G_part2-0', santaMaria='cat-3458306YJ3935G_part1-0';
  assert.equal(isSector21MeasuredContact(armengol,get(armengol),get(santaMaria),project),false);
  assert.equal(isSector21MeasuredContact(corner,get(corner),get(calvari),project),false);
- for(const id of ['cat-3358401YJ3935G_part1-0','cat-3358401YJ3935G_part3-0','cat-3458301YJ3935G_part2-0','cat-3458302YJ3935G_part2-0']){
+ for(const id of ['cat-3358401YJ3935G_part1-0','cat-3358401YJ3935G_part3-0','cat-3458302YJ3935G_part2-0']){
   assert.equal(isSector21MeasuredContact(id,get(id),get(calvari),project),false);
   assert.equal(isSector21MeasuredContact(id,get(id),get(santaMaria),project),false);
  }
  assert.equal(isSector21MeasuredContact(corner,get(corner),get('cat-3458306YJ3935G_part2-0'),project),false);
  assert.equal(isSector21MeasuredContact(corner,get(santaMaria),get(santaMaria),project),false);
+ assert.equal(isSector21MeasuredContact(corner,get('cat-3458301YJ3935G_part2-0'),get(santaMaria),project),false);
 });
 test('Rams, Escola and En Jou corrections preserve the existing heritage bodies',()=>{
  const rams='cat-3457905YJ3935G_part1-0', low='cat-3457905YJ3935G_part2-0';
@@ -199,5 +204,16 @@ test('Camí Reial and Travessa keep their adjacent parts and Glorieta footprints
  }
  for(const id of ['cat-3258720YJ3935G_part1-0','cat-3258720YJ3935G_part3-0','cat-3258720YJ3935G_part4-0']){
   assert.equal(isSector21MeasuredContact(id,get(id),get(westMask),project),false);
+ }
+});
+test('Western inner roofs preserve the recessed parcels and Santa Maria context',()=>{
+ const b4='cat-3258716YJ3935G_part1-0', low='cat-3258720YJ3935G_part3-0', east='cat-3458301YJ3935G_part2-0';
+ const ramon='cat-3258712YJ3935G_part1-0', travessa='cat-3258721YJ3935G_part1-0', church='cat-3458306YJ3935G_part1-0';
+ assert.equal(isSector21MeasuredContact(b4,get(b4),get(church),project),false);
+ assert.equal(isSector21MeasuredContact(low,get(low),get(ramon),project),false);
+ assert.equal(isSector21MeasuredContact(east,get(east),get(travessa),project),false);
+ for(const id of ['cat-3258717YJ3935G_part2-0','cat-3258719YJ3935G_part2-0','cat-3458303YJ3935G_part1-0']){
+  assert.equal(isSector21MeasuredContact(id,get(id),get(church),project),false);
+  assert.equal(isSector21MeasuredContact(id,get(id),get(ramon),project),false);
  }
 });
