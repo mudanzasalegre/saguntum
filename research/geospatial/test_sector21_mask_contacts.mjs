@@ -28,7 +28,12 @@ for(const [part,mask] of [
  ['cat-3560505YJ3936B_part4-0','cat-3560501YJ3936B_part3-0'],
  ['cat-3560505YJ3936B_part4-0','cat-3560504YJ3936B_part1-0'],
  ['cat-3560505YJ3936B_part4-0','cat-3560504YJ3936B_part3-0'],
- ['cat-3560505YJ3936B_part4-0','cat-3560504YJ3936B_part5-0']
+ ['cat-3560505YJ3936B_part4-0','cat-3560504YJ3936B_part5-0'],
+ ['cat-3457308YJ3935G_part2-0','cat-3457309YJ3935E_part2-0'],
+ ['cat-3457308YJ3935G_part2-0','cat-3457309YJ3935E_part3-0'],
+ ['cat-3458801YJ3935G_part2-0','cat-3458809YJ3935G_part2-0'],
+ ['cat-3458801YJ3935G_part2-0','cat-3458802YJ3935G_part2-0'],
+ ['cat-3458801YJ3935G_part2-0','cat-3458802YJ3935G_part3-0']
 ]){
  test(part+' accepts the exact contact with '+mask,()=>{
   const a=get(part),b=get(mask),shift=(points)=>points.map((p,i)=>({...p,x:p.x+(i===0?.01:0)}));
@@ -82,5 +87,15 @@ test('Salt massing does not replace the two low bodies or cross-match contours',
   assert.equal(isSector21MeasuredContact(south,get(north),get(relevant),project),false);
   for(const low of ['cat-3560505YJ3936B_part1-0','cat-3560505YJ3936B_part5-0']){
     assert.equal(isSector21MeasuredContact(low,get(low),get(relevant),project),false);
+  }
+});
+test('Escola and Ramos contacts preserve neighboring and lower bodies',()=>{
+  const escola='cat-3457308YJ3935G_part2-0', ramos='cat-3458801YJ3935G_part2-0';
+  const escolaMask='cat-3457309YJ3935E_part3-0', ramosMask='cat-3458809YJ3935G_part2-0';
+  assert.equal(isSector21MeasuredContact(escola,get(escola),get(ramosMask),project),false);
+  assert.equal(isSector21MeasuredContact(ramos,get(ramos),get(escolaMask),project),false);
+  assert.equal(isSector21MeasuredContact(ramos,get(escola),get(ramosMask),project),false);
+  for(const id of ['cat-3457308YJ3935G_part1-0','cat-3457308YJ3935G_part3-0','cat-3458801YJ3935G_part1-0','cat-3458801YJ3935G_part3-0']){
+    assert.equal(isSector21MeasuredContact(id,get(id),get(ramosMask),project),false);
   }
 });
