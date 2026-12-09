@@ -5,7 +5,7 @@ import {registerThreeTestLoader} from '../three-test-loader.mjs';
 registerThreeTestLoader();
 const {hospitalPavingGeometry,HOSPITAL_PAVING_UTM}=await import('../../dist/js/sagunto-hospital-paving.js');
 const projectUtm=(x,z)=>({x,z});
-const heightAt=(x,z)=>51+(x-3240)*.06+(z+5800)*.014;
+const heightAt=(x,z)=>51+(x-3240)*.06+(z+800)*.014;
 const opts={T,projectUtm,heightAt};
 const ring=HOSPITAL_PAVING_UTM.map(([e,n])=>[e-730000,4395000-n]);
 const area=ring.reduce((s,[x,z],i)=>{
@@ -29,4 +29,17 @@ test('interior mesh covers only the documented polygon and follows grade',()=>{
 test('bounds and invalid grade do not produce a partial or corrupt mesh',()=>{
  assert.equal(hospitalPavingGeometry({...opts,inside:()=>false}),null);
  assert.equal(hospitalPavingGeometry({...opts,heightAt:()=>NaN}),null);
+});
+
+test('only the corroborated northern strip extends past the original interior',()=>{
+ const g=hospitalPavingGeometry(opts);
+ const mesh=new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide}));
+ const surface=(e,n)=>new T.Raycaster(
+  new T.Vector3(e-730000,500,4395000-n),new T.Vector3(0,-1,0),
+ ).intersectObject(mesh).length>0;
+ // Inside the former edge and two stations on the widened strip.
+ for(const p of [[733240,4395800.7],[733240,4395801.7],[733245,4395802.8]])assert.ok(surface(...p),p);
+ // Beyond the corroborated strip, on the eastern section and in the diagonal street.
+ for(const p of [[733240,4395803.23],[733249,4395802.61],[733260,4395793]])assert.ok(!surface(...p),p);
+ assert.ok(Math.abs(Math.abs(area)-160.72)<.02,area);
 });

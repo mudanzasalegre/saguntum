@@ -1,9 +1,10 @@
 import {createPavingTessellator} from './conforming-paving.js';
 
-// Conservative paved interior from ICV 2025 and the December 2021
-// ground view. Keep the approach carriageway, walls and levels unchanged.
+// Paved interior registered against PNOA 2021/2024 and ICV 2025.
+// The ground view identifies the finish, not curb heights or planter bounds.
 export const HOSPITAL_PAVING_UTM=Object.freeze([
- [733237.8,4395797.8],[733238.8,4395801.1],[733248.7,4395802.2],
+ [733237.8,4395797.8],[733238.8,4395801.1],[733239.5,4395802.65],
+ [733242.0,4395803.2],[733246.5,4395803.2],[733248.7,4395802.2],
  [733255.0,4395800.4],[733253.0,4395795.3],[733247.5,4395790.9],
  [733241.5,4395791.1],[733237.6,4395794.2],
 ].map(Object.freeze));

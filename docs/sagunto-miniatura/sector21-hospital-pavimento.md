@@ -16,3 +16,5 @@ Esta primera corrección de modelo cubre **148,09 m² de la zona interior** de l
 También se comprobaron encuadres aéreos en los dos visores. Las sesiones locales registraron cero errores de página. El contorno queda dentro de la plaza en las vistas aéreas, sin tapar la calzada diagonal.
 
 ![La misma vista peatonal, antes y después, en Atlas y Simulador](sector21-hospital-comparacion.webp)
+
+**Paso posterior:** [continuidad del pavimento norte con tres ortofotos](sector21-hospital-pavimento-norte.md).
