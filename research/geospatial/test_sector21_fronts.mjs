@@ -179,3 +179,36 @@ test('CEAM custom finish is confined to the observed two plaza strips in both ma
   }
  }
 });
+
+test('Bon Succés 7 keeps the street bend separate, with one balcony and no decorated rear',()=>{
+ const id='cat-3259507YJ3935G_part3-0';
+ for(const [j,viewer] of ['atlas','territory'].entries()){
+  const data=(j===0?atlas:sim).find(b=>b.id===id);
+  const p=j===0?data.coordinates.slice(0,-1).map(ll):data.rings[0].map(([x,z])=>({x,z}));
+  assert.deepEqual(p.flatMap((_,i)=>sector21Front(id,i,viewer)?[i]:[]),j===0?[1,2]:[7,8]);
+  const sign=Math.sign(p.reduce((s,v,i)=>{
+   const u=p[(i+1)%p.length];return s+v.x*u.z-u.x*v.z;
+  },0));
+  for(const [i,isMain] of (j===0?[[1,true],[2,false]]:[[8,true],[7,false]])){
+   const a=p[i],b=p[(i+1)%p.length],front=sector21Front(id,i,viewer),polys=[];
+   const args={front,a,b,sign,roofAt,groundAt,emit:(v,c)=>polys.push({v,c})};
+   assert.ok(emitSector21Front(args)>10);
+   assert.equal(emitSector21Front({...args,sign:-sign}),0);
+   assert.equal(emitSector21Front({...args,groundAt:()=>NaN}),0);
+   assert.equal(polys.filter(q=>q.c==='#9b7a56').length,isMain?1:0);
+   const length=Math.hypot(b.x-a.x,b.z-a.z);
+   assert.ok(polys.every(({v})=>v.every(([x,y,z])=>{
+    const ratio=((x-a.x)*(b.x-a.x)+(z-a.z)*(b.z-a.z))/length**2;
+    return ratio>0&&ratio<1&&y<roofAt(x,z)+.01;
+   })));
+   if(isMain){
+    const mid=c=>polys.find(q=>q.c===c).v.reduce((sum,v)=>sum+v[2],0)/4;
+    assert.ok(mid('#342f2b')<mid('#494640'));
+   }else{
+    assert.ok(polys.some(q=>q.c==='#414341'));
+   }
+  }
+  for(const p of [1,2])for(let i=0;i<20;i++)
+   assert.equal(sector21Front(id.replace('part3','part'+p),i,viewer),null);
+ }
+});

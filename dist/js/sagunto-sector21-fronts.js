@@ -31,7 +31,15 @@ const ceam={
  }
 };
 
+// Bon Succés 7: one frontage turns slightly before reaching the building to
+// the north. Keep the two exposed edges separate from the rear and party walls.
+const bon7='cat-3259507YJ3935G_part3-0';
+const bon7Main={key:'bs7Main',face:-1,min:4.26,max:4.62};
+const bon7Bend={key:'bs7Bend',face:-1,min:2.17,max:2.42,normalMin:.75};
+const bon7Edges={atlas:{1:bon7Main,2:bon7Bend},territory:{8:bon7Main,7:bon7Bend}};
+
 export function sector21Front(id,edge,viewer='atlas'){
+ if(id===bon7)return bon7Edges[viewer]?.[edge]??null;
  const section=ceam[id]?.[viewer]?.[edge];
  if(section)return section;
  const row=fronts[id];
@@ -43,7 +51,7 @@ export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
  if(!front||length<front.min||length>front.max)return 0;
  const nx=(b.z-a.z)*sign/length,nz=-(b.x-a.x)*sign/length;
  const south=front.axis==='south';
- if((south?nz:nx*front.face)<(south?.92:.85))return 0;
+ if((south?nz:nx*front.face)<(front.normalMin??(south?.92:.85)))return 0;
  // West face: north is left. East face: south is left. South face: west is left.
  const start=(south?a.x<b.x:(a.z-b.z)*front.face>0)?a:b,end=start===a?b:a;
  const at=(u,level,d)=>{
@@ -111,7 +119,24 @@ export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
   rect(l,r,t-.043,t-.033,c,.106);
  };
  const line=(y,c='#968774')=>rect(.008,.992,y,y+.009,c,.058);
- if(front.key==='bs9'){
+ if(front.key==='bs7Main'||front.key==='bs7Bend'){
+  // Two cadastral views show the barred side of the entrance and confirm the
+  // junction with No. 9. Use modeled openings, not the contents of the images.
+  base('#d9d3c5','#8d8377',.197);
+  rect(.009,.991,.948,.988,'#bb9780',.045);
+  if(front.key==='bs7Main'){
+   opening(.151,.444,.013,.412,{frame:'#c0b9a7',glass:'#342f2b',bars:5,kind:'door'});
+   rect(.151,.444,.365,.382,'#a8a29a',.111);
+   opening(.710,.930,.222,.399,{frame:'#b9b29f',glass:'#494640',bars:7});
+   opening(.226,.570,.558,.837,{frame:'#bcb4a7',glass:'#3f3933'});
+   balcony(.108,.711,.530,.34);
+   rect(.111,.707,.511,.529,'#c7bca9',.343);
+  }else{
+   opening(.330,.714,.013,.450,{frame:'#aba99d',glass:'#414341',bars:6,kind:'door'});
+   rect(.329,.714,.191,.213,'#a8aaa4',.108);
+   rect(.329,.714,.365,.384,'#a0a49d',.108);
+  }
+ }else if(front.key==='bs9'){
   // Cadastral views from both plots (2014): narrow recess north of the double garage.
   // Stable arrangement only; materials are approximated from those views, not a current survey.
   base('#a76854','#bda587',.085);
