@@ -17,7 +17,23 @@ const fronts={
  'cat-3360805YJ3936A_part15-0':{atlas:0,territory:2,axis:'south',min:15.36,max:15.84,key:'hospital11Lower'},
 };
 
+// CEAM, Plaça de l'Hospital 10: only the two east-facing stretches visible
+// in the 2021 photograph. Source ring subdivision differs between viewers.
+const ceamStrip=(key,min,max,u0,u1)=>({key,face:1,min,max,u0,u1});
+const ceam={
+ 'cat-3360812YJ3936A_part4-0':{
+  atlas:{0:ceamStrip('ceamCenter',7.45,7.88,0,1)},
+  territory:{5:ceamStrip('ceamCenter',2.92,3.15,0,.395),6:ceamStrip('ceamCenter',4.50,4.82,.395,1)}
+ },
+ 'cat-3360812YJ3936A_part5-0':{
+  atlas:{13:ceamStrip('ceamEntry',8.00,8.38,0,1.249)},
+  territory:{1:ceamStrip('ceamEntry',6.42,6.74,0,1)}
+ }
+};
+
 export function sector21Front(id,edge,viewer='atlas'){
+ const section=ceam[id]?.[viewer]?.[edge];
+ if(section)return section;
  const row=fronts[id];
  return row?.[viewer]===edge?row:null;
 }
@@ -335,6 +351,54 @@ export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
    slab(.184,.316,y,.59,true);
    slab(.364,.558,y,y===.265?.91:.64,false);
    slab(.617,.978,y,y===.265?.91:.74,true);
+  }
+ }else if(front.key==='ceamCenter'||front.key==='ceamEntry'){
+  const entry=front.key==='ceamEntry';
+  const span=front.u1-front.u0;
+  const patch=(l,r,b,t,c,d=.043)=>{
+   const m=Math.max(.001,(l-front.u0)/span),n=Math.min(.999,(r-front.u0)/span);
+   if(n>m)rect(m,n,b,t,c,d);
+  };
+  // Bare plaster, low stone-grey band, and the shallow projecting belt.
+  patch(0,1,-.01,.993,'#dbd5b5');
+  patch(0,1,-.005,.082,'#b1aa97',.075);
+  patch(0,1,.470,.492,'#c7c0a3',.122);
+  patch(0,1,.955,.979,'#ded9bf',.085);
+  const lights=(left,right,lo,hi,lower)=>{
+   patch(left-.018,right+.018,lo-.012,hi+.012,lower?'#837d69':'#b0a88b',.078);
+   patch(left,right,lo,hi,lower?'#5c6872':'#707b7f',.108);
+   const m=(left+right)/2;
+   patch(left+.009,m-.009,lo+.018,hi-.019,'#87949a',.132);
+   patch(m+.009,right-.009,lo+.018,hi-.019,'#838f92',.132);
+   patch(m-.005,m+.005,lo,hi,'#cbc6ae',.153);
+   patch(left-.014,right+.014,lo-.014,lo,'#b1ab93',.180);
+   if(lower){
+    patch(left-.010,right+.010,hi-.001,hi+.009,'#524e45',.205);
+    patch(left-.010,right+.010,lo+.012,lo+.020,'#4e4b42',.205);
+    const n=Math.max(9,Math.ceil((right-left)*(entry?34:37)));
+    for(let i=0;i<n;i++){
+     const u=left+(right-left)*(i+.5)/n;
+     patch(u-.0024,u+.0024,lo+.018,hi+.001,'#4e4a42',.212);
+    }
+   }else patch(left-.013,right+.013,hi+.009,hi+.018,'#a9a38b',.160);
+  };
+  if(entry){
+   lights(.020,.379,.135,.373,true);
+   lights(.167,.350,.598,.791,false);
+   lights(.499,.685,.603,.786,false);
+   patch(.479,.695,.008,.390,'#8a8069',.083);
+   patch(.497,.673,.010,.378,'#725137',.110);
+   for(const u of [.521,.551,.581,.611,.641])patch(u,u+.004,.014,.374,'#826647',.132);
+   patch(.633,.655,.171,.189,'#b2a081',.170);
+   patch(.461,.707,.001,.012,'#b4ac96',.194);
+   patch(.760,.798,.315,.355,'#ccc6ab',.104);
+   patch(.765,.791,.321,.349,'#a29a85',.135);
+  }else{
+   lights(.083,.337,.142,.358,true);
+   lights(.460,.963,.136,.368,true);
+   lights(.478,.661,.588,.774,false);
+   lights(.754,.934,.589,.770,false);
+   patch(.982,.990,.070,.927,'#a39c83',.098);
   }
  }else if(front.key==='nm16'){
   base('#d7cfb9','#b4a48b',.122);

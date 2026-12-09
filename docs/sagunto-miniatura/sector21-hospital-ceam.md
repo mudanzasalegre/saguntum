@@ -1,0 +1,17 @@
+# Sector 21 · Frente del CEAM en Plaça de l’Hospital
+
+Se sustituye el reparto genérico de balcones y ventanas en los dos tramos del CEAM que miran a la plaza. El nuevo dibujo distingue el revoco claro, las bandas horizontales con rejas en planta baja, los huecos más cortos del piso superior y el portal oscuro del tramo norte. Las proporciones y colores son una reconstrucción aproximada de la vista a pie, no una medición de acabados actuales. Las fotos no se incorporan al render.
+
+## Fuentes y alcance
+
+- [La Generalitat sitúa el CEAM en Hospital 10](https://sede.gva.es/es/detall-departament?id_dept=2741). No se trata del Economato del Puerto. El [original de la foto de diciembre de 2021](https://s1.wklcdn.com/image_43/1302911/90373989/59017984.jpg) mira hacia poniente desde la plaza. El frente de ladrillo del [número 11](sector21-hospital-11.md) queda a su derecha. Se reconocen las rejas bajas, las filas de huecos y el acceso junto al sector norte, con partes ocluidas por el arbolado.
+- Registro en ETRS89/UTM 30N: tramo central del cuerpo `cat-3360812YJ3936A_part4-0`, arista 0 en Atlas y unión de aristas 5–6 en Simulador (7,64–7,68 m según la fuente). Tramo del acceso: cuerpo `cat-3360812YJ3936A_part5-0`, parte sur de la arista Atlas 13, arista Simulador 1 (6,58 m entre E733231,90/N4395801,10 y E733232,90/N4395807,60). Se excluye la continuación septentrional que toca el edificio vecino. La proyección de la ortofoto ICV 2025 y el portal ICV 711528 delimitan el tramo; no prueban cada abertura. Oriente a plaza únicamente. No se repite esta elevación en los retornos ni en el oeste.
+- [La documentación de fase II de la arquitecta](https://www.arquitectacastellon.es/proyectos/reforma-villa-benicassim-2/) describe tres calles y un acceso a nivel de la plaza, a cota alta. Distingue la escalera exterior anterior de la prevista. El [contrato de 2023](https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=1ecc54f0-0673-43a0-b0c5-df1e33a0f16d&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=1) no acredita la ejecución. Los interiores de la [visita municipal de 2025](https://aytosagunto.es/es/actualidad/2025-12-23-las-residencias-y-los-centros-de-envejecimiento-activo-del-municipio-reciben-la-visita-del-alcalde-y-la-concejala-de-servicios-sociales/) no permiten verificar el estado exterior más reciente. No se dibuja la escalera antigua ni la propuesta, no se abre el portal a navegación y no se cambian cotas, plantas, cubiertas o pendientes.
+
+## Comprobación local
+
+Cámaras emparejadas en la plaza (E733250,40/N4395796,30) y más abajo (E733238,70/N4395780,50), siempre desde altura peatonal. El Atlas conserva las cotas superiores de los cuerpos 4 y 5 (57,90 y 58,89 m del modelo) y el encuentro con el suelo en sus extremos. Son cotas del modelo, no mediciones arquitectónicas. En el Simulador se coteja la tesela de detalle `6_-2` con red `3_-1` y WebGL2; no se cambian navegación ni colisiones. Una ejecución del generador territorial sobre las 3.319 partes reales y terreno sintético plano aísla los cambios a esos dos cuerpos y conserva los vértices e índices de la vista general. Pasan 137 pruebas de sector. No se prueba Unreal ni un dispositivo móvil físico.
+
+![Antes y después en Atlas y Simulador](sector21-hospital-ceam-comparacion.webp)
+
+[Comparación adicional desde la bajada](sector21-hospital-ceam-bajada.webp).

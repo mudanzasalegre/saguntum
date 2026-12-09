@@ -143,3 +143,39 @@ test('Hospital 11 lower front keeps the entrance between shutters and separate h
  for(const part of [12,14])for(const viewer of ['atlas','territory'])
   for(let i=0;i<45;i++)assert.equal(sector21Front(id.replace('part15','part'+part),i,viewer),null);
 });
+
+test('CEAM custom finish is confined to the observed two plaza strips in both maps',()=>{
+ const prefix='cat-3360812YJ3936A_part';
+ for(const [j,viewer] of ['atlas','territory'].entries()){
+  for(const [part,edges] of [[4,j?[5,6]:[0]],[5,j?[1]:[13]]]){
+   const data=(j===0?atlas:sim).find(b=>b.id===prefix+part+'-0');
+   const p=j===0?data.coordinates.slice(0,-1).map(ll):data.rings[0].map(([x,z])=>({x,z}));
+   const id=data.id;
+   assert.deepEqual(p.flatMap((_,i)=>sector21Front(id,i,viewer)?[i]:[]),edges);
+   const area=p.reduce((s,v,i)=>{const u=p[(i+1)%p.length];return s+v.x*u.z-u.x*v.z;},0);
+   const sign=Math.sign(area);
+   let doors=0,barred=0;
+   for(const i of edges){
+    const polys=[];
+    const a=p[i],b=p[(i+1)%p.length],front=sector21Front(id,i,viewer);
+    const args={front,a,b,sign,groundAt,roofAt,emit:(ps,c)=>polys.push({ps,c})};
+    assert.ok(emitSector21Front(args)>10);
+    assert.equal(emitSector21Front({...args,sign:-sign}),0);
+    assert.equal(emitSector21Front({...args,b:{x:b.x+.6,z:b.z+.6}}),0);
+    const projection=(v)=>((v[0]-a.x)*(b.x-a.x)+(v[2]-a.z)*(b.z-a.z))/((b.x-a.x)**2+(b.z-a.z)**2);
+    for(const s of polys)for(const v of s.ps){
+     assert.ok(projection(v)>0&&projection(v)<1);
+     assert.ok(v[1]<=roofAt(v[0],v[2])+.01);
+    }
+    if(part===5&&!j){
+     // North fifth of the Atlas chord is a contact beyond the exposed front.
+     assert.ok(polys.every(s=>s.ps.every(v=>projection(v)>1-1/1.249-.002)));
+    }
+    doors+=polys.filter(p=>p.c==='#725137').length;
+    barred+=polys.filter(p=>p.c==='#4e4a42').length;
+   }
+   assert.equal(doors,part===5?1:0);
+   assert.ok(barred>=12);
+  }
+ }
+});
