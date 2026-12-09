@@ -57,7 +57,7 @@ export function palosCrossingData({projectUtm,physicalGrade,inside=()=>true}){
  return valid&&positions.length&&inks.length?{positions,inks,inkColors,colors,uv}:null;
 }
 
-function asphaltTexture(T){
+export function asphaltTexture(T){
  const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
  const c=canvas.getContext('2d'),pixels=c.createImageData(128,128);
  let seed=6841;

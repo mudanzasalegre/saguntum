@@ -15,3 +15,5 @@ Se ajusta visualmente el tramo del paso transversal a Doctor Palos en **Atlas y 
 En el Atlas y el Simulador se comprobaron las diez sondas de pintura, su apoyo continuo en la calzada, ambos accesos y seis controles exteriores, incluido el paso perpendicular de Benifairó y el pavimento de Hospital. Se reprodujo el mismo paseo y se añadió una comprobación aérea. No se detectaron errores de página; **126 pruebas de sector aprobadas**. El Simulador cargó `6_-2` y la red `3_-1` con WebGL2; no se ha probado en iPhone ni en WebGPU. El sector 21 sigue abierto; sin cambios en `main` ni en el Site.
 
 ![Mismo paseo y comparación del paso en Atlas y Simulador](sector21-doctor-palos-paso-comparacion.webp)
+
+**Paso posterior:** [corrección independiente del brazo sur de Benifairó](sector21-benifairo-paso-sur.md).
