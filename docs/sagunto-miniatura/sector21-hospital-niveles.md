@@ -1,0 +1,27 @@
+# Sector 21 · Niveles y escalones de Plaça de l’Hospital
+
+La plaza no es una superficie uniforme. En la [vista a pie de diciembre de 2021](https://s1.wklcdn.com/image_43/1302911/90373989/59017984.jpg) se distinguen al menos dos cantos de ladrillo a distintas distancias: uno entre el primer plano y la zona enlosada, y otro más al fondo, junto a la zona arbolada. Documentan cambios de plano localizados, no el número de peldaños de una escalera continua. El arbolado y la perspectiva impiden seguir completos los extremos y distinguir qué empalmes son planos, en pendiente o escalonados. No deben confundirse con la escalera exterior del CEAM.
+
+La [ortofoto ICV 2025 y las tomas PNOA 2021/2024](sector21-hospital-pavimento-norte.md#registro-de-la-franja) acotan el recinto y su contacto con la calzada diagonal, pero no resuelven suficiente planta o altura de cada canto. Las [notas de movilidad del Ayuntamiento, incidencia 28](https://aytosagunto.es/media/pdzduti4/edusi_join_sagunt_anexos.pdf#page=120) registraron un problema histórico de recorridos accesibles. No son un plano, una certificación actual ni una prueba de qué acceso tiene rampa.
+
+## Cotas de contraste, no cotas de los peldaños
+
+Muestreo común de 36 puntos ETRS89/UTM 30N sobre [MDT ICV 2015 de 1 m, hoja 0668](https://descargas.icv.gva.es/dcd/03_mde/02_mdt/2015_PVAL_0100/01_Malla/01_25830_01_Hoja_CV50_03_TIF/030201_MDT_2015PVAL0100_25830_01_Hoja_CV50_0668.tif), control con [MDT IGN de 5 m](https://www.ign.es/web/ide-area-nodo-ide-ign) y consultas sobre el relieve base local en Atlas y Simulador WebGL2. La tabla indica la diferencia entre extremos; un perfil mayor incluye además variación interior. Las alturas cartográficas no son obra medida.
+
+| Perfil | Recorrido | ICV 2015 | Atlas | Simulador |
+| --- | --- | ---: | ---: | ---: |
+| A | Borde norte, oeste → este, 26 m | −1,36 m | −0,93 m | −0,90 m |
+| B | Llegada desde el sur, sur → norte, 20 m | +0,18 m | +0,20 m | +0,20 m |
+| C | A través del interior, oeste → este, 25 m | −1,29 m | −0,90 m | −0,90 m |
+
+En A y C el extremo occidental ronda 50,9 m en las tres series, pero en el extremo oriental el MDT histórico queda 0,38–0,44 m por debajo de ambos visores. El IGN de 5 m coincide en el sentido de la caída en A y C, sin resolver el borde. No bajar la plaza 0,4 m de forma uniforme: la discrepancia está concentrada en la llegada oriental de estos perfiles y no acredita una altura de escalón. En B los perfiles no son monótonos; representar ese acceso como una rampa continua sería una deducción injustificada.
+
+## Diferencia con lo que hay y criterio de la intervención
+
+El [enlosado](sector21-hospital-pavimento-norte.md) es una malla adaptada al relieve con un desplazamiento visual nominal de 0,105 m. En los puntos donde el rayo la alcanza ese desplazamiento coincide en ambos visores, dentro de la tolerancia de triangulación; **no es la altura de una tabica ni añade un escalón transitable**. El relieve ya cae hacia el este, pero la malla de enlosado no dibuja los bordes a saltos de la toma a pie. La red de la plaza conserva su diagonal, no se abre otra calzada ni se extiende automáticamente el recorrido peatonal.
+
+Pendiente para modelar: registrar en planta los cambios de plano, ver extremos opuestos desde abajo y desde arriba, y comprobar en particular el encuentro con el vial diagonal y la salida hacia n’Abril. Separar luego los tramos con peldaño de los accesos que realmente mantienen continuidad. En la revisión del Simulador comprobar subida y bajada, continuidad del suelo y colisión en ambos sentidos, antes de considerar cerrados los accesos. En esta pasada se documenta el contraste; no se cambian geometría, accesibilidad ni navegación.
+
+![Perfiles y puntos de control](sector21-hospital-niveles.webp)
+
+[36 consultas en TSV](sector21-hospital-niveles.tsv). La elevación de la malla solo se anota donde se identificó un impacto sobre el enlosado; una casilla vacía no demuestra por sí sola que allí falte pavimento.
