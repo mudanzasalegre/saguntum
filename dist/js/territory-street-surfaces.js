@@ -169,7 +169,12 @@ export function streetGeometry(data,heightAt,fronts){
       const aY=f.deck?.[i]??heightAt(x,z),bY=f.deck?.[i+1]??heightAt(x+dx,z+dz);
       const midY=f.deck?(aY+bY)*.5:heightAt(x+dx*.5,z+dz*.5);
       const slope=length>0?Math.abs(bY-aY)/length:0,bend=Math.abs(midY-(aY+bY)*.5);
-      const step=fine&&(slope>.09||bend>.18)?2:fine?4:8;
+      // Only this existing Senda dels Lladres segment cuts through the close
+      // terrain near the west tile seam. Keep its exact endpoints and width;
+      // sample more rows along it, without lifting the whole path.
+      const sendaContact=f.kind==='path'&&f.id==='523551304:0'&&!f.deck&&!f.offset&&
+        x===3012.8&&z===-495.2&&points[i+1][0]===3000&&points[i+1][1]===-500.8;
+      const step=fine&&(slope>.09||bend>.18)?2:fine||sendaContact?4:8;
       const n=Math.max(1,Math.ceil(length/step));
       for(let j=0;j<n;j++)line.push([x+dx*j/n,z+dz*j/n,f.deck?T.MathUtils.lerp(f.deck[i],f.deck[i+1],j/n):null]);
     }
