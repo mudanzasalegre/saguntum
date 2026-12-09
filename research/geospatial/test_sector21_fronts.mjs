@@ -16,7 +16,8 @@ const positions={
  'cat-3259516YJ3935G_part1-0':[11,5],
  'cat-3259518YJ3935G_part3-0':[3,3],
  'cat-3259519YJ3935G_part2-0':[3,5],
- 'cat-3559815YJ3935H_part2-0':[3,2]
+ 'cat-3559815YJ3935H_part2-0':[3,2],
+ 'cat-3360811YJ3936A_part1-0':[0,14]
 };
 const ll=([lon,lat])=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const groundAt=(x,z)=>49+(x+100)*.001+(z+100)*.006,roofAt=(x,z)=>groundAt(x,z)+8;
@@ -96,4 +97,24 @@ test('Bon Succés 9 and 11 keep the photographed doors on the exposed west faces
  assert.equal(a.out.filter(x=>x.c==='#9b7a56').length,0);
  for(const [slat,glass] of [['#a1937e','#52493d'],['#a89780','#5a5043']])
   assert.ok(b.rect(slat)[0][0]<b.rect(glass)[0][0]-.01);
+});
+
+test('Plaça de l’Hospital south face reads west to east with two balcony tiers only',()=>{
+ const id='cat-3360811YJ3936A_part1-0',front=sector21Front(id,0);
+ const out=[];
+ const args={front,a:{x:12.05,z:1.88},b:{x:0,z:0},sign:1,
+  groundAt:()=>0,roofAt:()=>11,emit:(ps,c)=>out.push({ps,c})};
+ assert.ok(emitSector21Front(args)>130);
+ const mid=(c)=>out.find(p=>p.c===c).ps.reduce((s,p)=>s+p[0],0)/4;
+ assert.ok(mid('#6d5645')<mid('#805e47'));
+ assert.ok(mid('#805e47')<mid('#75533c'));
+ assert.ok(mid('#75533c')<mid('#493c35'));
+ assert.ok(mid('#493c35')<mid('#dcd0a7'));
+ const floors=out.filter(p=>p.c==='#c4baa5');
+ assert.equal(floors.length,2);
+ assert.ok(floors[1].ps[0][1]>floors[0].ps[0][1]);
+ assert.equal(emitSector21Front({...args,sign:-1}),0);
+ assert.equal(emitSector21Front({...args,a:{x:1.9,z:12.05}}),0);
+ assert.equal(sector21Front(id,15,'territory'),null);
+ assert.equal(sector21Front(id.replace('part1','part2'),0),null);
 });

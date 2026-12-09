@@ -13,6 +13,7 @@ const fronts={
  'cat-3259518YJ3935G_part3-0':{atlas:3,territory:3,face:1,min:7.1,max:8.1,key:'nm14'},
  'cat-3259519YJ3935G_part2-0':{atlas:3,territory:5,face:1,min:5.25,max:6.25,key:'nm16'},
  'cat-3559815YJ3935H_part2-0':{atlas:3,territory:2,face:1,min:12.45,max:12.80,key:'enjouCastell15'},
+ 'cat-3360811YJ3936A_part1-0':{atlas:0,territory:14,axis:'south',min:12,max:12.36,key:'hospitalPlaque'},
 };
 
 export function sector21Front(id,edge,viewer='atlas'){
@@ -24,9 +25,10 @@ export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
  const length=Math.hypot(b.x-a.x,b.z-a.z);
  if(!front||length<front.min||length>front.max)return 0;
  const nx=(b.z-a.z)*sign/length,nz=-(b.x-a.x)*sign/length;
- if(nx*front.face<.85)return 0;
- // Facing west: north is left. Facing east: south is left.
- const start=(a.z-b.z)*front.face>0?a:b,end=start===a?b:a;
+ const south=front.axis==='south';
+ if((south?nz:nx*front.face)<(south?.92:.85))return 0;
+ // West face: north is left. East face: south is left. South face: west is left.
+ const start=(south?a.x<b.x:(a.z-b.z)*front.face>0)?a:b,end=start===a?b:a;
  const at=(u,level,d)=>{
   const x=start.x+(end.x-start.x)*u,z=start.z+(end.z-start.z)*u;
   const g=groundAt(x,z),r=roofAt(x,z);
@@ -221,6 +223,61 @@ export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
   opening(.399,.511,.275,.499,{frame:'#ad9f8c',glass:'#67594d'});
   rect(.392,.518,.506,.521,'#9b8c78',.099);
   opening(.812,.864,.421,.512,{frame:'#b8ac9b',glass:'#776b60'});
+ }else if(front.key==='hospitalPlaque'){
+  // Cadastral view (2014) and plaque photo (2021). No reinterpretation of
+  // the adjoining wall's house number or upper roof beyond the photograph.
+  base('#e3dace','#aba290',.102);
+  timber(.046,.167,.008,.247,'#6d5645','#a79984');
+  timber(.378,.582,.012,.271,'#805e47','#a79984');
+  for(const y of [.093,.177])rect(.379,.581,y,y+.007,'#6b503d',.092);
+  timber(.617,.724,.015,.248,'#75533c','#a89a85');
+  rect(.623,.639,.021,.221,'#a9a28d',.091);
+  rect(.617,.725,.221,.248,'#a8a798',.092);
+  rect(.679,.687,.109,.137,'#c7ab80',.096);
+  opening(.792,.912,.105,.254,{frame:'#ad9e89',glass:'#493c35',bars:8});
+  for(let j=0;j<5;j++){
+   const u=.795+j*.023;
+   poly([at(u,.108,.103),at(u+.003,.108,.103),at(u+.024,.251,.103),at(u+.021,.251,.103)],'#3c3830');
+  }
+  rect(.928,.980,.230,.281,'#a59463',.087);
+  rect(.932,.976,.234,.277,'#dcd0a7',.093);
+  rect(.941,.968,.248,.265,'#dfd9be',.098);
+  rect(.010,.992,.298,.984,'#ad7a65',.045);
+  // Shallow handmade course marks, occluded naturally by the window frames.
+  // Never imported photographs or a tiled image of another frontage.
+  for(let j=1;j<=54;j++){
+   const y=.298+j*.01255;
+   rect(.012,.610,y,y+.0010,j%4===0?'#ab806c':'#b18875',.051);
+  }
+  rect(.030,.975,.282,.302,'#d2cab8',.22);
+  for(const y of [.319,.624]){
+   // Two brick-framed windows to the west; one projecting gallery to the east.
+   opening(.107,.273,y+.069,y+.194,{frame:'#b9a493',glass:'#666963'});
+   rect(.181,.187,y+.071,y+.189,'#ccc4ae',.088);
+   opening(.332,.587,y+.050,y+.203,{frame:'#ab9480',glass:'#716252'});
+   shutter(.348,.568,y+.101,y+.201,'#9d876f',.087);
+   rect(.614,.916,y+.002,y+.242,'#684e40',.051);
+   opening(.641,.889,y+.011,y+.209,{frame:'#9b8c76',glass:'#5f625e'});
+   for(const u of [.705,.774,.843])rect(u,u+.005,y+.014,y+.205,'#bbb69d',.093);
+   const l=.608,r=.932,d=.73,ra='#665f51';
+   poly([at(l,y,.054),at(r,y,.054),at(r,y,d),at(l,y,d)],'#c4baa5');
+   rect(l,r,y-.021,y,'#b3a995',d);
+   for(const u of [l,r])poly([at(u,y-.021,.054),at(u,y-.021,d),at(u,y,d),at(u,y,.054)],'#b8ae98');
+   rect(l,r,y+.013,y+.019,ra,d+.008);
+   rect(l,r,y+.085,y+.092,ra,d+.008);
+   for(let j=0;j<=9;j++){
+    const u=l+.003+(r-l-.006)*j/9,v=u+(r-l-.006)/9;
+    rect(u-.0018,u+.0018,y+.016,y+.089,ra,d+.009);
+    if(j<9)poly([at(u,y+.019,d+.011),at(u+.002,y+.019,d+.011),at(v+.002,y+.085,d+.011),at(v,y+.085,d+.011)],ra);
+   }
+   for(const u of [l,r])poly([at(u,y+.085,.065),at(u,y+.085,d),at(u,y+.092,d),at(u,y+.092,.065)],ra);
+  }
+  rect(.923,.982,.300,.981,'#a46b55',.119);
+  for(let j=1;j<=54;j++){
+   const y=.299+j*.01255;
+   rect(.924,.981,y,y+.0010,j%4===0?'#a87863':'#b08571',.124);
+  }
+  rect(.608,.939,.868,.885,'#c9bfab',.45);
  }else if(front.key==='nm16'){
   base('#d7cfb9','#b4a48b',.122);
   opening(.108,.324,.104,.267,{frame:'#9b896d',glass:'#5e5444',bars:5});
