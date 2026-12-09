@@ -184,6 +184,9 @@ export function streetGeometry(data,heightAt,fronts){
     // Wide carriageways need a centre sample: a single plane between two
     // edges can cut into crowned or irregular DEM surfaces.
     const columns=sidewalk?kerbSection.length+1:width>=5?3:2;
+    const escolaBend=columns===2&&f.id==='163560134:0'&&f.kind==='pedestrian'&&!f.deck&&!sidewalk&&
+      points.length===5&&points[2][0]===3352.9&&points[2][1]===-532.4;
+    const centers=escolaBend?new Map():null,firstTriangle=idx.length;
     for(let i=0;i<line.length;i++){
       const [x,z,deck]=line[i],a=line[Math.max(0,i-1)],b=line[Math.min(i+1,line.length-1)];
       const lenA=Math.hypot(x-a[0],z-a[1]),lenB=Math.hypot(b[0]-x,b[1]-z);
@@ -202,6 +205,25 @@ export function streetGeometry(data,heightAt,fronts){
       if(i)for(let k=0;k+1<columns;k++){
         const a=first+(i-1)*columns+k,b=a+columns;
         if(sidewalk&&f.offset<0)idx.push(a,b,a+1,b,b+1,a+1);else idx.push(a,a+1,b,b,a+1,b+1);
+      }
+    }
+    if(centers){
+      // Probe the ridge only at the bend. Preserve the two old edge rows
+      // and the triangles outside this short section, including both ends.
+      for(let i=0;i<line.length;i++){
+        const [x,z]=line[i];
+        if(x<3340||x>3357)continue;
+        const left=first+i*2;
+        centers.set(i,pos.length/3);pos.push(x,heightAt(x,z)+.20,z);
+        uv.push(0,uv[left*2+1]);profiles.push(...profiles.slice(left*4,left*4+4));
+      }
+      idx.length=firstTriangle;
+      for(let i=1;i<line.length;i++){
+        const a=first+(i-1)*2,b=a+2,ca=centers.get(i-1),cb=centers.get(i);
+        if(ca!==undefined&&cb!==undefined)idx.push(a,ca,b,b,ca,cb,ca,a+1,cb,cb,a+1,b+1);
+        else if(ca!==undefined)idx.push(a,ca,b,ca,a+1,b,b,a+1,b+1);
+        else if(cb!==undefined)idx.push(a,a+1,b,b,a+1,cb,cb,a+1,b+1);
+        else idx.push(a,a+1,b,b,a+1,b+1);
       }
     }
   }
