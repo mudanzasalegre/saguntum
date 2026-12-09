@@ -40,6 +40,7 @@ for(const [part,mask] of [
  ['cat-3457302YJ3935N_part3-0','cat-3457303YJ3935G_part3-0'],
  ['cat-3559808YJ3935H_part1-0','cat-3559805YJ3935H_part3-0'],
  ['cat-3559808YJ3935H_part1-0','cat-3559805YJ3935H_part6-0'],
+ ['cat-3661313YJ3936B_part2-0','cat-3661312YJ3936B_part8-0'],
  ['cat-3661313YJ3936B_part3-0','cat-3661312YJ3936B_part8-0'],
  ['cat-3460807YJ3936A_part3-0','cat-3460808YJ3936A_part1-0'],
  ['cat-3460807YJ3936A_part3-0','cat-3460808YJ3936A_part2-0'],
@@ -160,7 +161,7 @@ test('Rams, Escola and En Jou corrections preserve the existing heritage bodies'
 test('Bru i Vidal and Teruel restore only the registered parts',()=>{
  const bru='cat-3661313YJ3936B_part3-0', mask='cat-3661312YJ3936B_part8-0';
  const teruel='cat-3460807YJ3936A_part3-0', neighbor='cat-3460808YJ3936A_part1-0';
- for(const id of ['cat-3661313YJ3936B_part2-0','cat-3661313YJ3936B_part4-0','cat-3661314YJ3936B_part1-0']){
+ for(const id of ['cat-3661313YJ3936B_part1-0','cat-3661313YJ3936B_part4-0','cat-3661314YJ3936B_part1-0']){
   assert.equal(isSector21MeasuredContact(id,get(id),get(mask),project),false);
  }
  assert.equal(isSector21MeasuredContact(bru,get(bru),get(neighbor),project),false);
@@ -237,4 +238,18 @@ test('Escola 28 low roof does not permit the distinct terrace or neighboring hou
   assert.equal(isSector21MeasuredContact(id,get(id),get(mask),project),false);
  }
  assert.equal(isSector21MeasuredContact(low,get(low),get('cat-3457102YJ3935E_part2-0'),project),false);
+});
+
+test('Bru i Vidal upper cap only fills its original notch; no C4 roof or second stream body',()=>{
+ const part='cat-3661313YJ3936B_part2-0', mask='cat-3661312YJ3936B_part8-0', neighbor='cat-3661313YJ3936B_part3-0';
+ assert.equal(isSector21MeasuredContact(part,get(part),get(neighbor),project),false);
+ assert.equal(isSector21MeasuredContact(part,get(neighbor),get(mask),project),false);
+ for(const id of ['cat-3458302YJ3935G_part2-0','cat-3458303YJ3935G_part1-0','cat-3458208YJ3935G_part1-0'])
+  assert.equal(isSector21MeasuredContact(id,get(id),get(mask),project),false);
+ const b=id=>JSON.parse(readFileSync(new URL('../../dist/assets/territory/b/'+id+'.json',import.meta.url))).buildings;
+ const west=b('6_-2').filter(x=>x.id===part), east=b('7_-2').filter(x=>x.id===part);
+ assert.equal(west.length,1);
+ assert.equal(east.length,0);
+ assert.ok(west[0].rings[0].every(([x])=>x<3500));
+ assert.equal(west[0].height,12.2);
 });
