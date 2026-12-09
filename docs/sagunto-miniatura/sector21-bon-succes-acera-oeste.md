@@ -1,0 +1,15 @@
+# Sector 21 · Acera oeste de Bon Succés entre el 14 y el 12
+
+Al pie de estos dos números, el Atlas mostraba el terreno entre el pavimento de la calle y las entradas; el Simulador ya dibujaba una franja peatonal junto a las fachadas. Se completan **26,39 m² de pavimento** en Atlas sobre la banda existente de Simulador. Se limita al tramo respaldado por las imágenes, entre N4395768,77 y N4395782,40 (ETRS89/UTM 30N). No se cambia el trazado ni el ancho de la calzada, no se añaden bolardos y no se modifica la navegación.
+
+## Registro y alcance
+
+- [Foto catastral del 12](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=3259428YJ3935G) y [del 14](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=3259429YJ3935G), 30-06-2014. La primera muestra acera gris y un canto continuo delante de ambos portales, un encuentro distinto en el garaje y dos bolardos entonces visibles. No sirve para medir la sección actual. No se usa la imagen como textura.
+- [PNOA 2021](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=PNOA2021&STYLES=&SRS=EPSG:25830&BBOX=733138,4395760,733175,4395792&WIDTH=370&HEIGHT=320&FORMAT=image/jpeg), [PNOA 2024](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=PNOA2024&STYLES=&SRS=EPSG:25830&BBOX=733138,4395760,733175,4395792&WIDTH=370&HEIGHT=320&FORMAT=image/jpeg) y [ICV 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:25830&BBOX=733138,4395760,733175,4395792&WIDTH=370&HEIGHT=320&FORMAT=image/jpeg), recorte común E733138–733175/N4395760–4395792. Las dos primeras dejan ver partes sucesivas del límite de la banda clara y su quiebro. La sombra de ICV 2025 impide seguir todo el canto; por eso no se prolonga todo el tramo ni se presenta la poligonal como levantamiento.
+- Se recorta por dentro la banda occidental de `3_-1` ya dibujada en el Simulador, con retiro nominal de 9 cm y sin superficie sobre las huellas de edificio. No se traslada la acera derecha a esta orilla. En Atlas se representa una superficie gris sobre el relieve, mediante malla adaptada a la rasante y juntas interpretadas. El desplazamiento visual nominal de 0,16 m respecto al terreno de render no es una altura medida de bordillo ni un escalón de colisión.
+
+## Comprobación
+
+[Vista a pie local, antes y después](sector21-bon-succes-acera-oeste.webp). El Simulador sigue con su banda original. La malla de Atlas aparece en los cuatro puntos de la acera seleccionados y no en los controles de calzada y del otro lado. Las 143 pruebas de sectores 20 y 21 incluyen contención en la banda original, área, conformidad con terreno y rechazo de recortes parciales o alturas inválidas. Validación con WebGL2; no es prueba de dispositivo móvil ni Unreal.
+
+Quedan por verificar los empalmes, la banda opuesta, los rebajes y el pavimento actual del garaje. El sector 21 sigue abierto; el recuento 36/1/27 de piezas no cambia.

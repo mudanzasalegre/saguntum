@@ -5,6 +5,7 @@ import {createDoctorPalosCrossing} from './sagunto-doctor-palos-crossing.js';
 import {createBenifairoCrossing} from './sagunto-benifairo-crossing.js';
 import {createDistricteSurface} from './sagunto-districte-surface.js';
 import {createSantFrancescSidewalk} from './sagunto-sant-francesc-sidewalk.js';
+import {createBonSuccesAtlasSidewalk} from './sagunto-bon-succes-sidewalk.js';
 import {createGiletSidewalk} from './sagunto-gilet-sidewalk.js';
 import {PALANCIA_RAMP_CONTACT,palanciaRampWeight,drapePalanciaRamp} from './sagunto-palancia-ramp.js';
 import {SANTS_RING,createSantsRing,replacesSantsRing,santsApproachAsphalt} from './sagunto-sants-ring.js';
@@ -182,6 +183,12 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     if(districte)roads.add(districte);
     const francesc=createSantFrancescSidewalk({T:THREE,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),heightAt:grade,inside:inBounds});
     if(francesc)roads.add(francesc);
+    // No cartography, road widths or navigation changes. This photo-checked
+    // patch only belongs to the city base, not the separately cropped visits.
+    if(data.roads?.some(r=>r.id==='163061721'&&r.kind==='living_street'&&r.coordinates?.some(([lon,lat])=>lon===-.2813266&&lat===39.6800094))){
+      const bonSucces=createBonSuccesAtlasSidewalk({T:THREE,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),heightAt:grade,inside:inBounds});
+      if(bonSucces)roads.add(bonSucces);
+    }
     roads.add(createGiletSidewalk({T:THREE,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),heightAt:grade,inside:inBounds}));
     const gilet=project(-.285834065,39.680161433);
     if(inBounds(gilet.x,gilet.z))roads.add(createGiletFrontage({T:THREE,project,heightAt:grade}));
