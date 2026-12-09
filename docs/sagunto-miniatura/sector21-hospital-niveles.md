@@ -16,6 +16,19 @@ Muestreo común de 36 puntos ETRS89/UTM 30N sobre [MDT ICV 2015 de 1 m, hoja 066
 
 En A y C el extremo occidental ronda 50,9 m en las tres series, pero en el extremo oriental el MDT histórico queda 0,38–0,44 m por debajo de ambos visores. El IGN de 5 m coincide en el sentido de la caída en A y C, sin resolver el borde. No bajar la plaza 0,4 m de forma uniforme: la discrepancia está concentrada en la llegada oriental de estos perfiles y no acredita una altura de escalón. En B los perfiles no son monótonos; representar ese acceso como una rampa continua sería una deducción injustificada.
 
+## Comprobación focal de los bordes
+
+Una [segunda vista frontal publicada por Levante-EMV en mayo de 2023](https://estaticos-cdn.prensaiberica.es/clip/c21ad8d4-91c7-42f0-b2d1-e09a0d33f62f_alta-libre-aspect-ratio_default_0.jpg) muestra un canto continuo de ladrillo en el primer plano, delante del enlosado que llega al CEAM. Los huecos del centro y la medianera con el número 11 registran la orientación, no el extremo de la arista ni su altura. No consta la fecha de captura y la publicación es de la fase de licitación, no una prueba posterior a la obra. La foto de 2021 sigue siendo el contraste de la plaza desde otro punto; las otras dos tomas de ese recorrido muestran [la placa](https://s0.wklcdn.com/image_43/1302911/90373989/59017980.400x300.jpg) y [un coche en primer plano](https://s1.wklcdn.com/image_43/1302911/90373989/59017990.400x300.jpg), no los empalmes del suelo.
+
+Las mayores caídas entre puntos adyacentes de los dos perfiles hacia el este acotan dos bandas que conviene **verificar por separado**, no unir como una arista:
+
+| Banda (UTM 30N) | Caída ICV 2015 | Atlas / Simulador | Situación en el modelo |
+| --- | ---: | ---: | --- |
+| A11–A12, E733256–258 / N4395800 | −0,352 m en 2 m | 0 / 0 m | Fuera del enlosado: a 1,08 m de su perímetro y a 4,37 m del eje hacia n’Abril. |
+| C07–C08, E733251,5–254 / N4395796 | −0,266 m en 2,5 m | −0,039 / −0,025 m | Cruza el perímetro: 1,775 m dentro del enlosado; el extremo oriental queda fuera. |
+
+Entre B03 y B04, junto al borde sur modelado, la diferencia del MDT es +0,105 m en 2 m. Su coincidencia con el desplazamiento del material no demuestra un escalón. Los recortes a igual extensión en PNOA 2021/2024 e ICV 2025 no permiten asignar las bandas a los cantos de las fotos. En la siguiente pasada, comprobar primero el borde frente al CEAM desde arriba y desde abajo, y por separado el encuentro hacia n’Abril. No trasladar ninguna caída del MDT a la altura de una tabica.
+
 ## Diferencia con lo que hay y criterio de la intervención
 
 El [enlosado](sector21-hospital-pavimento-norte.md) es una malla adaptada al relieve con un desplazamiento visual nominal de 0,105 m. En los puntos donde el rayo la alcanza ese desplazamiento coincide en ambos visores, dentro de la tolerancia de triangulación; **no es la altura de una tabica ni añade un escalón transitable**. El relieve ya cae hacia el este, pero la malla de enlosado no dibuja los bordes a saltos de la toma a pie. La red de la plaza conserva su diagonal, no se abre otra calzada ni se extiende automáticamente el recorrido peatonal.
