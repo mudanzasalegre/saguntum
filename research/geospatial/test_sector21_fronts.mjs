@@ -17,7 +17,8 @@ const positions={
  'cat-3259518YJ3935G_part3-0':[3,3],
  'cat-3259519YJ3935G_part2-0':[3,5],
  'cat-3559815YJ3935H_part2-0':[3,2],
- 'cat-3360811YJ3936A_part1-0':[0,14]
+ 'cat-3360811YJ3936A_part1-0':[0,14],
+ 'cat-3360805YJ3936A_part15-0':[0,2]
 };
 const ll=([lon,lat])=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const groundAt=(x,z)=>49+(x+100)*.001+(z+100)*.006,roofAt=(x,z)=>groundAt(x,z)+8;
@@ -117,4 +118,28 @@ test('Plaça de l’Hospital south face reads west to east with two balcony tier
  assert.equal(emitSector21Front({...args,a:{x:1.9,z:12.05}}),0);
  assert.equal(sector21Front(id,15,'territory'),null);
  assert.equal(sector21Front(id.replace('part1','part2'),0),null);
+});
+
+test('Hospital 11 lower front keeps the entrance between shutters and separate higher setbacks',()=>{
+ const id='cat-3360805YJ3936A_part15-0',front=sector21Front(id,0);
+ const make=(a,b,sign)=>{
+  const out=[];
+  assert.ok(emitSector21Front({front,a,b,sign,groundAt:()=>0,roofAt:()=>13,emit:(ps,c)=>out.push({ps,c})})>130);
+  return out;
+ };
+ const west={x:0,z:0},east={x:15.4,z:2.4};
+ const out=make(west,east,-1);
+ assert.deepEqual(out,make(east,west,1));
+ const mid=p=>p.ps.reduce((s,v)=>s+v[0],0)/p.ps.length;
+ const shutters=out.filter(p=>p.c==='#50524d').map(mid);
+ const door=mid(out.find(p=>p.c==='#302e29'));
+ assert.equal(shutters.length,3);
+ assert.ok(shutters[0]<door&&door<shutters[1]&&shutters[1]<shutters[2]);
+ const decks=out.filter(p=>p.c==='#ad9678');
+ assert.equal(decks.length,12);
+ assert.ok(decks.every(p=>p.ps.every(([x,y,z])=>
+  y>3&&y<10&&((z-x*2.4/15.4)/Math.hypot(1,2.4/15.4))<=.912)));
+ assert.ok(out.every(p=>p.ps.every(v=>v[1]<=13)));
+ for(const part of [12,14])for(const viewer of ['atlas','territory'])
+  for(let i=0;i<45;i++)assert.equal(sector21Front(id.replace('part15','part'+part),i,viewer),null);
 });

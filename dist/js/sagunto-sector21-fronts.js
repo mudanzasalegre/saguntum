@@ -14,6 +14,7 @@ const fronts={
  'cat-3259519YJ3935G_part2-0':{atlas:3,territory:5,face:1,min:5.25,max:6.25,key:'nm16'},
  'cat-3559815YJ3935H_part2-0':{atlas:3,territory:2,face:1,min:12.45,max:12.80,key:'enjouCastell15'},
  'cat-3360811YJ3936A_part1-0':{atlas:0,territory:14,axis:'south',min:12,max:12.36,key:'hospitalPlaque'},
+ 'cat-3360805YJ3936A_part15-0':{atlas:0,territory:2,axis:'south',min:15.36,max:15.84,key:'hospital11Lower'},
 };
 
 export function sector21Front(id,edge,viewer='atlas'){
@@ -278,6 +279,63 @@ export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
    rect(.924,.981,y,y+.0010,j%4===0?'#a87863':'#b08571',.124);
   }
   rect(.608,.939,.868,.885,'#c9bfab',.45);
+ }else if(front.key==='hospital11Lower'){
+  // Catastro 2014: west-to-east base order and the three lower lines of balconies.
+  // Part 15 alone faces the plaza here. Higher setbacks are separate bodies.
+  base('#a78766','#c2b29a',.074);
+  for(let j=1;j<=67;j++){
+   const y=.023+j*.0141;
+   if(y>.078)rect(.004,.996,y,y+.0010,j%4===0?'#ab8c6e':'#b39677',.060);
+  }
+  for(const [l,r] of [[.032,.201],[.402,.568],[.647,.968]]){
+   rect(l-.007,r+.007,.004,.237,'#826f57',.080);
+   rect(l,r,.004,.224,'#50524d',.105);
+   for(let j=1;j<15;j++)rect(l+.002,r-.002,.004+.22*j/15,.0056+.22*j/15,'#5b5c55',.130);
+  }
+  rect(.239,.346,.004,.239,'#665445',.083);
+  rect(.255,.333,.009,.221,'#302e29',.108);
+  for(const [u,v] of [[.239,.255],[.346,.333]])
+   poly([at(u,.004,.193),at(v,.008,.110),at(v,.221,.110),at(u,.232,.193)],'#6e5f51');
+  for(let j=1;j<=7;j++){
+   const u=.255+.078*j/8;
+   rect(u-.001,u+.001,.021,.206,'#514c40',.135);
+  }
+  rect(.250,.337,.017,.024,'#aaa293',.13);
+  rect(.008,.989,.234,.246,'#716052',.12);
+  const slab=(l,r,y,d,railed)=>{
+   const apron=railed?'#997759':'#a19a8b';
+   poly([at(l,y,.056),at(r,y,.056),at(r,y,d),at(l,y,d)],'#ad9678');
+   rect(l,r,y-.022,y+.010,apron,d);
+   for(const u of [l,r])poly([at(u,y-.022,.061),at(u,y-.022,d),at(u,y+.010,d),at(u,y+.010,.061)],apron);
+   if(railed){
+    const rail='#b4a890';
+    rect(l,r,y+.015,y+.021,rail,d+.029);
+    rect(l,r,y+.083,y+.088,rail,d+.029);
+    const bars=Math.max(9,Math.round((r-l)*74));
+    for(let i=1;i<bars;i++){
+     const u=l+(r-l)*i/bars;
+     rect(u-.0014,u+.0014,y+.017,y+.087,'#998e77',d+.024);
+    }
+   }else{
+    const m=(l+r)/2;
+    for(const [s,t] of [[l,m],[m,r]]){
+     const mid=(s+t)/2;
+     poly([at(s,y+.009,d+.025),at(t,y+.009,d+.025),at(t,y+.059,d+.025),
+      at(mid,y+.073,d+.025),at(s,y+.059,d+.025)],'#a6a296');
+    }
+   }
+  };
+  for(const y of [.265,.504,.744]){
+   for(const [l,r] of [[.045,.154],[.190,.303],[.386,.541],[.638,.846],[.867,.946]]){
+    rect(l-.007,r+.007,y+.006,y+.170,'#8e775d',.080);
+    rect(l,r,y+.014,y+.158,'#c7c0ad',.105);
+    for(let j=1;j<10;j++)rect(l+.002,r-.002,y+.027+j*.0125,y+.028+j*.0125,'#b8b09d',.130);
+   }
+   slab(.026,.178,y,.51,false);
+   slab(.184,.316,y,.59,true);
+   slab(.364,.558,y,y===.265?.91:.64,false);
+   slab(.617,.978,y,y===.265?.91:.74,true);
+  }
  }else if(front.key==='nm16'){
   base('#d7cfb9','#b4a48b',.122);
   opening(.108,.324,.104,.267,{frame:'#9b896d',glass:'#5e5444',bars:5});
