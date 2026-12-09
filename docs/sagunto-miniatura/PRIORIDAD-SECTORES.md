@@ -35,6 +35,7 @@ Base: [partes](inventario-partes.tsv) y [red](inventario-red.tsv) de la rama. So
 - **Bon Succés:** [frente y quiebro del 7](sector21-bon-succes-7.md) y [paño principal del 14](sector21-bon-succes-14.md), verificados en ambos visores. En la [acera oeste junto al 12 y el 14](sector21-bon-succes-acera-oeste.md), el Atlas ya representa el tramo que el Simulador tenía. Quedan el giro de fachada del 14, los empalmes de acera y la orilla opuesta.
 - **Cubiertas:** [retornos clasificados de 2015 de la tanda de 28](sector21-cubiertas-retornos-2015.md). Las dos ortofotos recientes distinguen el [cuerpo alto de Bru i Vidal](sector21-bru-vidal-cuerpo-alto.md), recuperado en Atlas; en Santo Tomás aún no se restituyen los cuerpos C4.
 - **Desniveles de l’Hospital:** [contraste de cotas y bordes escalonados](sector21-hospital-niveles.md); falta registrar las alturas de los peldaños y los empalmes de acceso.
+- **Costuras norte y sur:** [25 cruces, cotas y comparativas a nivel de calle](sector21-costuras-norte-sur.md). No se necesitan ejes nuevos; queda comprobar el contacto de la superficie de la Senda con la ladera.
 - **Pendiente:** siguen 27 casos de cubierta sin aprobar, alzados, patios y pasos por comprobar. Sector 21 en curso; sector 20 en pausa; **0/12**. No se toca el Site ni Unreal.
 
 ## Sector 20 · Santa Anna y ladera
