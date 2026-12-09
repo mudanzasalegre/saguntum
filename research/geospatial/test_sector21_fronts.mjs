@@ -212,3 +212,46 @@ test('Bon Succés 7 keeps the street bend separate, with one balcony and no deco
    assert.equal(sector21Front(id.replace('part3','part'+p),i,viewer),null);
  }
 });
+
+test('Bon Succés 14: one front in Atlas and no duplicated lower apertures in Simulator',()=>{
+ const mid=(p)=>p.v.reduce((s,v)=>s+v[2],0)/p.v.length;
+ const fronts={
+  atlas:{3:[5]},
+  territory:{1:[4],3:[3,4]}
+ };
+ for(const viewer of ['atlas','territory']){
+  const data=viewer==='atlas'?atlas:sim;
+  for(const part of [1,2,3]){
+   const id='cat-3259429YJ3935G_part'+part+'-0',b=data.find(b=>b.id===id);
+   if(!b){assert.equal(fronts[viewer][part],undefined);continue;}
+   const poly=viewer==='atlas'?b.coordinates.slice(0,-1).map(ll):b.rings[0].map(([x,z])=>({x,z}));
+   const edges=fronts[viewer][part]??[];
+   assert.deepEqual(poly.flatMap((_,i)=>sector21Front(id,i,viewer)?[i]:[]),edges);
+   const sign=Math.sign(poly.reduce((s,v,i)=>{
+    const u=poly[(i+1)%poly.length];return s+v.x*u.z-u.x*v.z;
+   },0));
+   for(const i of edges){
+    const a=poly[i],b=poly[(i+1)%poly.length],front=sector21Front(id,i,viewer),polys=[];
+    const roof=part===1?6.1:10;
+    const args={front,a,b,sign,roofAt:()=>roof,groundAt:()=>0,emit:(v,c)=>polys.push({v,c})};
+    assert.ok(emitSector21Front(args)>5);
+    assert.equal(emitSector21Front({...args,sign:-sign}),0);
+    const length=Math.hypot(b.x-a.x,b.z-a.z);
+    assert.ok(polys.every(({v})=>v.every(([x,y,z])=>{
+     const u=((x-a.x)*(b.x-a.x)+(z-a.z)*(b.z-a.z))/length**2;
+     return u>0&&u<1&&y>=0&&y<=roof;
+    })));
+    if(viewer==='territory'&&part===3){
+     assert.ok(polys.every(({v})=>v.every(p=>p[1]>=6.1)));
+     assert.ok(!polys.some(q=>['#8e877d','#2c3030','#584235'].includes(q.c)));
+    }else{
+     assert.equal(polys.filter(q=>q.c==='#2c3030').length,1);
+     assert.equal(polys.filter(q=>q.c==='#584235').length,1);
+     // East-facing: the door by No. 12 is north of the window.
+     assert.ok(mid(polys.find(q=>q.c==='#2c3030'))>mid(polys.find(q=>q.c==='#584235')));
+     assert.equal(polys.filter(q=>q.c==='#45423e').length,2);
+    }
+   }
+  }
+ }
+});

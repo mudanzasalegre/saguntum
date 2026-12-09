@@ -38,7 +38,24 @@ const bon7Main={key:'bs7Main',face:-1,min:4.26,max:4.62};
 const bon7Bend={key:'bs7Bend',face:-1,min:2.17,max:2.42,normalMin:.75};
 const bon7Edges={atlas:{1:bon7Main,2:bon7Bend},territory:{8:bon7Main,7:bon7Bend}};
 
+// Bon Succés 14, photographed from the east in 2014. The Atlas has
+// one continuous street edge; the Simulator has a lower part in front
+// of two shorter edges of the upper part. Clip one elevation, don't
+// duplicate the same row of openings on the overlapping solids.
+const bon14Lower='cat-3259429YJ3935G_part1-0';
+const bon14Upper='cat-3259429YJ3935G_part3-0';
+const bon14Strip=(min,max,u0,u1,v0,v1)=>({key:'bs14',face:1,normalMin:.80,min,max,u0,u1,v0,v1});
+const bon14Edges={
+ atlas:{[bon14Upper]:{5:bon14Strip(5.31,5.63,0,1,0,1)}},
+ territory:{
+  [bon14Lower]:{4:bon14Strip(5.34,5.65,0,1,0,.61)},
+  [bon14Upper]:{3:bon14Strip(2.03,2.21,0,.385,.61,1),4:bon14Strip(3.29,3.49,.385,1,.61,1)}
+ }
+};
+
 export function sector21Front(id,edge,viewer='atlas'){
+ const bon14=bon14Edges[viewer]?.[id]?.[edge];
+ if(bon14)return bon14;
  if(id===bon7)return bon7Edges[viewer]?.[edge]??null;
  const section=ceam[id]?.[viewer]?.[edge];
  if(section)return section;
@@ -136,6 +153,64 @@ export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
    rect(.329,.714,.191,.213,'#a8aaa4',.108);
    rect(.329,.714,.365,.384,'#a0a49d',.108);
   }
+ }else if(front.key==='bs14'){
+  // Lower part ends at its own eave; the split upper edges retain their
+  // original setback. The ratio is a visual registration, not a survey.
+  const du=front.u1-front.u0;
+  const patch=(l,r,b,t,c,d=.043)=>{
+   const u=Math.max(.001,(l-front.u0)/du),v=Math.min(.999,(r-front.u0)/du);
+   if(v<=u)return;
+   const band=front.v1-front.v0;
+   // Upper edges already extend from grade to the upper eave. Hide
+   // everything below their overlap with the separate street-front part.
+   const lo=Math.max(front.v0,b),hi=Math.min(front.v1,t);
+   if(hi<=lo)return;
+   const scale=front.v0===0?band:1;
+   rect(u,v,lo/scale,hi/scale,c,d);
+  };
+  patch(0,1,0,1,'#993e33');
+  patch(0,1,0,.387,'#b28a68',.063);
+  for(let i=1;i<23;i++){
+   const y=.016*i;
+   patch(.003,.997,y,y+.0017,'#c1a085',.065);
+   if(i<5)continue;
+   for(let j=0;j<12;j++){
+    const u=(j+(i%2?.5:0))/12;
+    patch(u,u+.0018,y+.002,y+.016,'#bda085',.067);
+   }
+  }
+  patch(0,1,0,.092,'#8e877d',.077);
+  patch(0,1,.091,.102,'#b8ab9a',.087);
+  patch(0,1,.381,.394,'#4b4038',.098);
+  const bay=(l,r,b,t,cap,inside,depth)=>{
+   patch(l-.024,r+.024,b-.013,t+.017,cap,depth);
+   patch(l,r,b,t,inside,depth+.019);
+   patch(l-.010,r+.010,t+.009,t+.022,'#ded0ad',depth+.008);
+   patch(l-.015,r+.015,b-.007,b+.003,'#c2af8d',depth+.035);
+  };
+  // Looking west, the dark grille is to the left of the door by No. 12.
+  patch(.332,.573,.107,.323,'#806653',.083);
+  patch(.352,.557,.115,.314,'#2c3030',.102);
+  for(let i=1;i<9;i++){
+   const u=.352+i*.205/9;
+   patch(u-.003,u+.003,.117,.311,'#544b43',.119);
+  }
+  patch(.350,.559,.207,.213,'#544b43',.121);
+  patch(.719,.950,0,.320,'#67584c',.088);
+  patch(.742,.930,0,.310,'#362f29',.109);
+  patch(.751,.916,.015,.243,'#584235',.124);
+  patch(.743,.928,.248,.300,'#535651',.124);
+  patch(.876,.896,.116,.128,'#aa8c62',.134);
+
+  bay(.273,.447,.475,.601,'#c1a786','#45423e',.085);
+  bay(.634,.809,.478,.606,'#c1a786','#45423e',.085);
+  // Two short attic lights under the eave, separate from the red wall.
+  patch(0,1,.770,.974,'#be9c7d',.065);
+  patch(0,1,.767,.780,'#a88a6f',.088);
+  bay(.278,.439,.826,.918,'#c4ab93','#6b5650',.085);
+  bay(.604,.772,.828,.921,'#c4ab93','#6b5650',.085);
+  for(const u of [.345,.683])patch(u,u+.012,.832,.919,'#c2a790',.127);
+  patch(0,1,.970,.991,'#8e6d55',.094);
  }else if(front.key==='bs9'){
   // Cadastral views from both plots (2014): narrow recess north of the double garage.
   // Stable arrangement only; materials are approximated from those views, not a current survey.
