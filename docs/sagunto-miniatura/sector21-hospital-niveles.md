@@ -29,6 +29,21 @@ Las mayores caídas entre puntos adyacentes de los dos perfiles hacia el este ac
 
 Entre B03 y B04, junto al borde sur modelado, la diferencia del MDT es +0,105 m en 2 m. Su coincidencia con el desplazamiento del material no demuestra un escalón. Los recortes a igual extensión en PNOA 2021/2024 e ICV 2025 no permiten asignar las bandas a los cantos de las fotos. En la siguiente pasada, comprobar primero el borde frente al CEAM desde arriba y desde abajo, y por separado el encuentro hacia n’Abril. No trasladar ninguna caída del MDT a la altura de una tabica.
 
+### Contraste con retornos de suelo de 2015
+
+Se descargó la [nube clasificada ICV, hoja 732-4396](https://descargas.icv.gva.es/dcd/03_mde/01_lidar/2015_PVAL_0005/01_Nube/01_25830_05_CP_03_IRG_13_LAZ/030101_2015PVAL0005_25830_CP_IRG_732-4396.laz) localizada por [el índice de distribución](https://terramapas.icv.gva.es/0301_2015PVAL0005_hojas?service=WMS&request=GetCapabilities). [ICV documenta vuelo entre octubre y noviembre de 2015, cotas ortométricas y ETRS89/UTM 30N](https://datos.gob.es/es/catalogo/a10002983-lidar-2015-de-05-puntos-por-metro-cuadrado-de-la-provincia-de-valencia), atribución ICV / PNOA-LiDAR 2015 CC BY 4.0. El LAZ completo contiene 4.776.112 puntos (SHA-256 `dd8e6a53b6f9afd7b8cd266780fff6371cf209281f50366a548561dfe2d3a5a8`). En el recorte E733230–265/N4395783–5805, 369 de 1.186 retornos pertenecen a la clase suelo (2); no se incluyen retornos de vegetación ni edificios. Es un contraste **sin interpolación**, pero de la misma campaña histórica que el MDT de 1 m, no una observación reciente ni un segundo vuelo.
+
+| Entorno de banda | Ventanas contiguas en E/N (m) | Puntos de suelo | Diferencia entre medianas |
+| --- | --- | ---: | ---: |
+| Oeste → este amplio | E733234–242 vs. E733253–261, N4395794–5802 | 48 / 52 | −1,115 m |
+| A11 → A12 | E733255–257 vs. E733257–259, N4395798–5802 | 8 / 6 | −0,295 m |
+| C07 → C08 | E733250,25–252,75 vs. E733252,75–255,25, N4395794–5798 | 4 / 8 | −0,155 m |
+| B03 → B04 | N4395788–5790 vs. N4395790–5792, E733243–247 | 2 / 1 | No concluyente |
+
+Al mover las ventanas 0,5 m al oeste o este, la diferencia en A varía entre −0,23 y −0,36 m; sus mitades norte y sur conservan el signo (−0,30 y −0,33 m, solo 4/3 retornos cada una). Eso refuerza el descenso histórico en A, no registra dónde está el canto de ladrillo. C tiene cobertura irregular y la señal es menor; las dos mitades dan −0,08 y −0,21 m, esta última comparando con un solo punto al oeste. No unir A y C. B no sustenta una rampa ni escalón.
+
+**Criterio para la tercera cobertura.** La [tabla del IGN](https://pnoa.ign.es/pnoa-lidar/especificaciones-tecnicas) distingue el objetivo de RMSE vertical del vuelo (≤10 cm) del modelo de elevaciones (≤15 cm en el resumen); las [especificaciones de clasificación de marzo de 2026, §2.6, pp. 3–4](https://pnoa.ign.es/resources/archivos/EspTec/Especificaciones_tecnicas_clasificacion-LID3.pdf#page=3) establecen un máximo de producción de 30 cm RMSE para el modelo interpolado. Son especificaciones distintas, no cotas certificadas en esta plaza. La cuadrícula de 0,5 m servirá para contrastar la rasante y priorizar cubiertas, no para fijar tabicas. La [nube de tercera cobertura](https://pnoa.ign.es/pnoa-lidar/productos-a-descarga) se distribuye por km: seleccionar la celda UTM 30N E733000–734000/N4395000–4396000. Su archivo concreto y retornos no están comprobados. Antes de cambiar la malla caminable: comparar puntos de suelo a ambos lados en varias secciones, comprobar continuidad y extremos con una vista a pie fechada o un levantamiento, y probar ambos sentidos de paso. Si falta evidencia, no mover la rasante ni la colisión.
+
 ## Diferencia con lo que hay y criterio de la intervención
 
 El [enlosado](sector21-hospital-pavimento-norte.md) es una malla adaptada al relieve con un desplazamiento visual nominal de 0,105 m. En los puntos donde el rayo la alcanza ese desplazamiento coincide en ambos visores, dentro de la tolerancia de triangulación; **no es la altura de una tabica ni añade un escalón transitable**. El relieve ya cae hacia el este, pero la malla de enlosado no dibuja los bordes a saltos de la toma a pie. La red de la plaza conserva su diagonal, no se abre otra calzada ni se extiende automáticamente el recorrido peatonal.
