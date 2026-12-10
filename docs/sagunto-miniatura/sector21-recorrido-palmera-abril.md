@@ -23,9 +23,10 @@ con Catastro y otras fuentes independientes. El sector 21 sigue abierto.
   desde la esquina hasta la plaza, con paradas en la zona del 13 y del 14.
   La calzada estrecha pasa a un ensanche; se dejaron los bordillos, plazas y
   pasos existentes. Aplicados los [frentes del 15 y 19](sector21-abril-15-19.md) y
-  el [de ladrillo de Abril 14](sector21-abril14.md). Quedan el frente largo
-  del 13 y los detalles de la acera norte, incluido Abril 12. Pendientes las cubiertas y la continuidad del suelo: una
-  pasada visual completa no equivale a reconstruir ni validar todo el eje.
+  el [de ladrillo de Abril 14](sector21-abril14.md). Añadidos el [frente de Abril 12](sector21-abril12.md) y el [adoquín del tramo
+  central en el Simulador](sector21-abril-adoquin.md). Quedan el frente largo
+  del 13, los extremos del eje, cubiertas y continuidad del suelo. La
+  pasada no equivale a reconstruir ni validar toda la calle.
 - **Plaza del Hospital:** la vista frontal desde el este permite distinguir
   varias franjas transversales de ladrillo y una banda lateral junto a las
   fachadas. Se comprobarán sus extremos, cotas y continuidad con datos de
