@@ -5,9 +5,9 @@ import {sector21Front,emitSector21Front} from '../../dist/js/sagunto-sector21-fr
 
 const asset=p=>JSON.parse(readFileSync(new URL('../../dist/assets/'+p,import.meta.url)));
 const context=asset('data/plaza-mayor-context.json'),city=asset('data/cartography.json'),tile=asset('territory/b/6_-2.json');
-const main='cat-3459601YJ3935G_part1-0',joint='cat-3459601YJ3935G_part4-0',corner='cat-3459602YJ3935G_part1-0';
+const main='cat-3459601YJ3935G_part1-0',joint='cat-3459601YJ3935G_part4-0',corner='cat-3459602YJ3935G_part1-0',bend='cat-3459603YJ3935G_part1-0';
 const parts=[
- [main,'south',1,19], [main,'north',5,15], [joint,'core',1,1], [corner,'red',1,6],
+ [main,'south',1,19], [main,'north',5,15], [joint,'core',1,1], [corner,'red',1,6],[bend,'bend',1,3],
 ];
 const ringFor=(id,viewer)=>viewer==='atlas'
  ?context.buildings.find(r=>r.id===id).coordinates.slice(0,-1).map(([lon,lat])=>[(lon+.278)*111320*Math.cos(39.679*Math.PI/180),(39.679-lat)*111320])
@@ -24,8 +24,8 @@ function render({id,v,i,ring},args={}){
  assert.equal(n,ps.length);
  return ps;
 }
-test('Andreu 7 and 9 attach only to four corresponding cadastral outer edges in the existing meshes',()=>{
- for(const id of [main,joint,corner]){
+test('Andreu 5, 7 and 9 attach only to five corresponding cadastral outer edges in the existing meshes',()=>{
+ for(const id of [main,joint,corner,bend]){
   const ar=context.buildings.filter(r=>r.id===id),br=city.buildings.filter(r=>r.id===id);
   assert.equal(ar.length,1);assert.equal(br.length,1);
   assert.ok(context.excludedBuildingIds.includes(id));
@@ -35,7 +35,7 @@ test('Andreu 7 and 9 attach only to four corresponding cadastral outer edges in 
    const ring=ringFor(id,viewer);
    const expected=new Map(parts.filter(r=>r[0]===id).map(r=>[r[k],r[1]]));
    for(let j=0;j<ring.length;j++){const f=sector21Front(id,j,viewer);assert.equal(f?.kind,expected.get(j));}
-   assert.equal(sector21Front('cat-3459603YJ3935G_part1-0',1,viewer),null);
+   assert.equal(sector21Front('cat-3459604YJ3935G_part4-0',1,viewer),null);
   }
   assert.equal(sector21Front(id,1,'overview'),null);
  }
@@ -44,10 +44,10 @@ test('Two double balcony banks, the independent central entry and No. 7 have dif
  for(const item of faces()){
   const {kind}=item,ps=render(item),count=c=>ps.filter(p=>p.c===c).length;
   assert.ok(ps.length>40,kind);
-  assert.equal(count('#cbbba3'),kind==='south'||kind==='north'?2:0,kind);
+  assert.equal(count('#cbbba3'),kind==='south'||kind==='north'?2:kind==='bend'?1:0,kind);
   assert.equal(count('#785a48'),kind==='red'?1:0,kind);
-  assert.equal(count('#b18d70'),kind==='red'?0:1,kind);
-  assert.equal(count('#a6734c'),1,kind);
+  assert.equal(count('#b18d70'),kind==='red'||kind==='bend'?0:1,kind);
+  assert.equal(count('#a6734c'),kind==='bend'?0:1,kind);
   assert.equal(count('#b9a68b'),kind==='core'?3:0,kind);
  }
 });
@@ -59,5 +59,14 @@ test('Andreu odd facade bounds stay on the selected face and below its existing 
    assert.ok(u>0&&u<1&&y<63&&y>51.5&&d<.55,JSON.stringify({kind,u,y,d,c}));
   }
   for(const override of [{sign:-sign(ring)},{roofAt:()=>56},{groundAt:()=>NaN},{b:{x:A[0],z:A[1]}}])assert.deepEqual(render(f,override),[],kind);
+ }
+});
+
+test('Andreu 5 retains one broad closed shutter and one iron balcony without borrowing the street lamp',()=>{
+ for(const item of faces().filter(r=>r.id===bend)){
+  const ps=render(item);
+  assert.equal(ps.filter(p=>p.c==='#756a58').length,1);
+  assert.equal(ps.filter(p=>p.c==='#8f806b'||p.c==='#6d6353').length,21);
+  assert.equal(ps.filter(p=>p.c==='#cbbba3').length,1);
  }
 });

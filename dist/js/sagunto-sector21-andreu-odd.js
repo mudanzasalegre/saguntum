@@ -4,29 +4,31 @@
 const main='cat-3459601YJ3935G_part1-0';
 const joint='cat-3459601YJ3935G_part4-0';
 const corner='cat-3459602YJ3935G_part1-0';
+const turn='cat-3459603YJ3935G_part1-0';
 const face=(kind,min,max,lowZ,highZ)=>Object.freeze({key:'andreuOdd',kind,min,max,lowZ,highZ});
 const south=face('south',7.51,7.665,-.28,-.19);
 const north=face('north',6.85,7.01,-.29,-.19);
 const core=face('core',2.50,2.656,-.255,-.15);
+const bend=face('bend',4.10,4.255,-.497,-.396);
 const red=face('red',6.035,6.16,-.29,-.20);
 const faces={
- atlas:{[main]:{1:south,5:north},[joint]:{1:core},[corner]:{1:red}},
- territory:{[main]:{19:south,15:north},[joint]:{1:core},[corner]:{6:red}},
+ atlas:{[main]:{1:south,5:north},[joint]:{1:core},[corner]:{1:red},[turn]:{1:bend}},
+ territory:{[main]:{19:south,15:north},[joint]:{1:core},[corner]:{6:red},[turn]:{3:bend}},
 };
 export function andreuOddFront(id,edge,viewer){
  return Object.hasOwn(faces,viewer)&&Object.hasOwn(faces[viewer],id)?faces[viewer][id][edge]??null:null;
 }
 export function emitAndreuOddFront({front,a,b,sign,roofAt,groundAt,emit}){
  const L=Math.hypot(b.x-a.x,b.z-a.z);
- if(![south,north,core,red].includes(front)||!(L>front.min&&L<front.max))return 0;
+ if(![south,north,core,red,bend].includes(front)||!(L>front.min&&L<front.max))return 0;
  const nx=(b.z-a.z)*sign/L,nz=(a.x-b.x)*sign/L;
- if(!(nx<-.948&&nz>front.lowZ&&nz<front.highZ))return 0;
+ if(!(nx<(front===bend?-.862:-.948)&&nz>front.lowZ&&nz<front.highZ))return 0;
  // West-facing: north appears to the left when approaching from the street.
  const [s,t]=a.z<b.z?[a,b]:[b,a],xz=u=>[s.x+(t.x-s.x)*u,s.z+(t.z-s.z)*u];
  const gy=u=>groundAt(...xz(u)),top=u=>roofAt(...xz(u));
  const countStrips=16,units=Array.from({length:countStrips+1},(_,i)=>.002+.996*i/countStrips);
  const grounds=units.map(gy),tops=units.map(top),base=gy(.50),upper=Math.min(...tops)-base;
- const isRed=front===red,isCore=front===core;
+ const isRed=front===red,isCore=front===core,isBend=front===bend;
  if(!grounds.concat(tops,base).every(Number.isFinite)||upper<(isRed?6.79:8.75)||Math.max(...grounds)-Math.min(...grounds)>1.65)return 0;
  const at=(u,h,d)=>{const [x,z]=xz(u);return [x+nx*d,Math.min(base+h,top(u)-.022),z+nz*d];};
  let count=0;
@@ -35,7 +37,7 @@ export function emitAndreuOddFront({front,a,b,sign,roofAt,groundAt,emit}){
   if(t>b&&v>u&&u>.001&&v<.999)poly([[u,b,d],[v,b,d],[v,t,d],[u,t,d]],col);
  };
  const strip=(u,v,b,t,col,d)=>poly([[u,gy(u)-base+b,d],[v,gy(v)-base+b,d],[v,gy(v)-base+t,d],[u,gy(u)-base+t,d]],col);
- const plaster=isRed?['#a65036','#a74f36','#aa5139','#a95039']:['#c2a887','#c3aa89','#c5ab8a','#c4aa8b'];
+ const plaster=isBend?['#c9b396','#cbb699','#cbb599','#cdb799']:isRed?['#a65036','#a74f36','#aa5139','#a95039']:['#c2a887','#c3aa89','#c5ab8a','#c4aa8b'];
  for(let i=0;i<countStrips;i++){
   const u=units[i],v=units[i+1];
   strip(u,v,-.13,upper+3,plaster[(i*3+(i>>2))%4],.021);
@@ -91,6 +93,27 @@ export function emitAndreuOddFront({front,a,b,sign,roofAt,groundAt,emit}){
    box(l+.019,r-.019,h,h+.014,i%3?'#a38b70':'#7f6a56',.078);
   }
  };
+ if(isBend){
+  // PEPCHAS no. 5 and cadastral photo. Keep the adjacent lamp,
+  // visible in the photo on the party join, out of this elevation.
+  const l=.232,r=.729,b=gy(.49)-base+.035,top=2.61;
+  recess(l,r,b,top,'#756a58');
+  for(let i=1;i<=21;i++){
+   const h=b+(top-b)*i/22;
+   box(l+.015,r-.015,h,h+.026,i%3?'#8f806b':'#6d6353',.079);
+  }
+  box(l-.019,r+.019,b-.030,b+.006,'#a69880',.097);
+  const y=3.12;
+  shutter(.353,.694,y+.02,1.94);
+  balcony(.277,.792,y,.36,true);
+  recess(.368,.639,upper-1.81,upper-1.08,'#847362');
+  box(.342,.667,upper-1.82,upper-1.775,'#ae9983',.104);
+  // Narrow associated side bay is visible only in part; retain a
+  // neutral entrance recess, not a second garage or a navigable door.
+  recess(.810,.930,gy(.870)-base+.047,2.38,'#a78d72');
+  box(.843,.914,1.36,1.59,'#5d5244',.081);
+  return count;
+ }
  if(isRed){
   box(.008,.992,2.72,2.82,'#a04c37',.088);
   door(.617,.884,2.52,false,true);

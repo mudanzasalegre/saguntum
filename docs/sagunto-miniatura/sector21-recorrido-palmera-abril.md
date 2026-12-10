@@ -103,3 +103,14 @@ con Catastro y otras fuentes independientes. El sector 21 sigue abierto.
   las plantas municipales; no se trasladan rótulos ni accesos entre
   cuerpos. Quedan el giro, el n.º 5, el n.º 3, el acceso a la colección,
   las cubiertas y el pavimento sin cerrar. Sigue siendo revisión parcial.
+
+## Arcediano Andreu, frente del 5 en el quiebro
+
+- [Persiana, balcón y hueco alto del n.º 5](sector21-andreu5.md):
+  retomado el siguiente frente con fotografía catastral e identificación
+  de la parcela, sin tocar el retorno rojo que pertenece al 7.
+  La posición panorámica del n.º 16 sí enlaza con la del n.º 9
+  (agosto de 2022). El siguiente salto fue al n.º 1 (junio de 2008) y
+  deja sin confirmar el quiebro por ese método. Se ha trabajado el n.º 5
+  con prueba independiente de 2014, no se certifica el estado reciente.
+  No se da por recorrido ni cerrado el eje, ni resuelto el n.º 3.
