@@ -114,3 +114,12 @@ con Catastro y otras fuentes independientes. El sector 21 sigue abierto.
   deja sin confirmar el quiebro por ese método. Se ha trabajado el n.º 5
   con prueba independiente de 2014, no se certifica el estado reciente.
   No se da por recorrido ni cerrado el eje, ni resuelto el n.º 3.
+
+## Arcediano Andreu 7, retorno hacia Santa María
+
+- [La cara corta de la esquina roja](sector21-andreu7-retorno.md)
+  se separa de la fachada larga con balcón. La foto histórica del
+  catálogo permite identificar los tres vanos en esta cara, contrastados
+  desde el tramo sur. Render local en Atlas y Simulador sin cambiar
+  pavimento, bolardos, cotas ni accesos. La revisión de la calle
+  y del resto de la celda D3 continúa.

@@ -11,24 +11,28 @@ const north=face('north',6.85,7.01,-.29,-.19);
 const core=face('core',2.50,2.656,-.255,-.15);
 const bend=face('bend',4.10,4.255,-.497,-.396);
 const red=face('red',6.035,6.16,-.29,-.20);
+const redReturn=face('redReturn',3.56,3.755,.91,.975);
 const faces={
- atlas:{[main]:{1:south,5:north},[joint]:{1:core},[corner]:{1:red},[turn]:{1:bend}},
- territory:{[main]:{19:south,15:north},[joint]:{1:core},[corner]:{6:red},[turn]:{3:bend}},
+ atlas:{[main]:{1:south,5:north},[joint]:{1:core},[corner]:{0:redReturn,1:red},[turn]:{1:bend}},
+ territory:{[main]:{19:south,15:north},[joint]:{1:core},[corner]:{6:red,7:redReturn},[turn]:{3:bend}},
 };
 export function andreuOddFront(id,edge,viewer){
  return Object.hasOwn(faces,viewer)&&Object.hasOwn(faces[viewer],id)?faces[viewer][id][edge]??null:null;
 }
 export function emitAndreuOddFront({front,a,b,sign,roofAt,groundAt,emit}){
  const L=Math.hypot(b.x-a.x,b.z-a.z);
- if(![south,north,core,red,bend].includes(front)||!(L>front.min&&L<front.max))return 0;
+ if(![south,north,core,red,bend,redReturn].includes(front)||!(L>front.min&&L<front.max))return 0;
  const nx=(b.z-a.z)*sign/L,nz=(a.x-b.x)*sign/L;
- if(!(nx<(front===bend?-.862:-.948)&&nz>front.lowZ&&nz<front.highZ))return 0;
+ const southReturn=front===redReturn;
+ if(!(nz>front.lowZ&&nz<front.highZ))return 0;
+ if(southReturn?!(nx>-.37&&nx<-.26):nx>=(front===bend?-.862:-.948))return 0;
  // West-facing: north appears to the left when approaching from the street.
- const [s,t]=a.z<b.z?[a,b]:[b,a],xz=u=>[s.x+(t.x-s.x)*u,s.z+(t.z-s.z)*u];
+ const start=southReturn?a.x<b.x:a.z<b.z;
+ const [s,t]=start?[a,b]:[b,a],xz=u=>[s.x+(t.x-s.x)*u,s.z+(t.z-s.z)*u];
  const gy=u=>groundAt(...xz(u)),top=u=>roofAt(...xz(u));
  const countStrips=16,units=Array.from({length:countStrips+1},(_,i)=>.002+.996*i/countStrips);
  const grounds=units.map(gy),tops=units.map(top),base=gy(.50),upper=Math.min(...tops)-base;
- const isRed=front===red,isCore=front===core,isBend=front===bend;
+ const isRed=front===red||southReturn,isCore=front===core,isBend=front===bend;
  if(!grounds.concat(tops,base).every(Number.isFinite)||upper<(isRed?6.79:8.75)||Math.max(...grounds)-Math.min(...grounds)>1.65)return 0;
  const at=(u,h,d)=>{const [x,z]=xz(u);return [x+nx*d,Math.min(base+h,top(u)-.022),z+nz*d];};
  let count=0;
@@ -112,6 +116,32 @@ export function emitAndreuOddFront({front,a,b,sign,roofAt,groundAt,emit}){
   // neutral entrance recess, not a second garage or a navigable door.
   recess(.810,.930,gy(.870)-base+.047,2.38,'#a78d72');
   box(.843,.914,1.36,1.59,'#5d5244',.081);
+  return count;
+ }
+ if(southReturn){
+  // The municipal photograph shows this perpendicular short end
+  // separately from the door and balcony on the longer west face.
+  // Three recessed apertures, no overhanging balcony on this return.
+  const l=.315,r=.712,b=gy(.514)-base+.033;
+  const h=2.27;
+  recess(l,r,b,h,'#594239',.069);
+  box(l+.193,l+.205,b+.05,h-.035,'#76584a',.074);
+  for(const band of [b+.27,b+.91,b+1.41])box(l+.016,r-.016,band,band+.022,'#695249',.076);
+  for(let i=0;i<8;i++){
+   const u=l+.020+(r-l-.040)*i/7;
+   box(u-.003,u+.003,b+.06,h-.066,'#41352f',.095);
+  }
+  for(const y of [b+.28,b+.90,h-.22])box(l-.004,r+.004,y,y+.028,'#4c3a34',.099);
+  box(l-.016,r+.016,b-.033,b+.013,'#a09889',.098);
+  box(.008,.992,2.77,2.87,'#a74f39',.080);
+  for(const [a0,b0,y,dy] of [[.352,.673,3.09,1.05],[.347,.665,5.57,1.09]]){
+   recess(a0,b0,y,y+dy,'#6f5548',.060);
+   box(a0-.009,b0+.009,y-.066,y-.012,'#8e5747',.127);
+   for(let i=1;i<7;i++){
+    const u=a0+(b0-a0)*i/7;box(u-.0024,u+.0024,y+.010,y+.277,'#4e3b32',.155);
+   }
+   box(a0-.01,b0+.01,y+.256,y+.285,'#4b3830',.156);
+  }
   return count;
  }
  if(isRed){
