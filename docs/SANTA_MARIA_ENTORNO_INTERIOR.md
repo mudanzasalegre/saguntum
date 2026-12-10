@@ -62,3 +62,5 @@ Los renders de inspección se generan con las posiciones, normales y transformac
 - [Cruz del atrio del Mediodía](sagunto-miniatura/visita01-santa-maria-cruz-mediodia.md): relieve del fuste y del capitel, sin cambiar el acceso.
 
 - [Latón de la portada del Mediodía](sagunto-miniatura/visita01-santa-maria-laton-mediodia.md): relieve en los paños superiores, sin modificar la puerta ni el umbral.
+
+- [Cartela de la portada barroca](sagunto-miniatura/visita01-santa-maria-cartela-poniente.md): marco tallado y campo de piedra rehundido sin inventar el grabado.

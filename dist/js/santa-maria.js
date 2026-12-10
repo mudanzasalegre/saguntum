@@ -55,7 +55,7 @@ const STOPS=[
 const MATERIALS={
  stone:{color:'#bdb4a0',roughness:.96,map:'stone'},trim:{color:'#d5cdb8',roughness:.9},
  brick:{color:'#b47461',roughness:.97,map:'brick'},tiles:{color:'#b78d63',roughness:.95,map:'tiles'},
- plaster:{color:'#dfdcd0',roughness:.97},paving:{color:'#bcb8ab',roughness:.98,map:'floor'},
+ cartouche:{color:'#ad9783',roughness:.97},plaster:{color:'#dfdcd0',roughness:.97},paving:{color:'#bcb8ab',roughness:.98,map:'floor'},
  wood:{color:'#73523e',roughness:.9},metal:{color:'#4c4a42',roughness:.63,metalness:.5},
  bronze:{color:'#928268',roughness:.72,metalness:.55},brass:{color:'#b1a16b',roughness:.70,metalness:.46},gold:{color:'#b59b62',roughness:.76,metalness:.20},blue:{color:'#527785',roughness:.5},
  glass:{color:'#c4ae79',roughness:.4,transparent:true,opacity:.47},dark:{color:'#5a5851',roughness:.97}
@@ -417,8 +417,46 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  for(const side of[-1,1]){let prev;for(let i=0;i<=20;i++){const a=(side<0?PI*.54:PI*.05)+i*PI*.41/20,p=[-1.1+2.80*Math.cos(a),12.37+1.45*Math.sin(a),faceZ-.12];if(prev)b.beam(west,prev,p,.16);prev=p;}}
  for(const x of[-4.5,2.3]){b.box(west,x,12.81,faceZ,.46,.42,.48);b.cylinder(west,x,13.32,faceZ,0,.27,.64,4);}
  b.cylinder(west,-1.1,14.19,faceZ,.22,.47,.65,10);b.cylinder(west,-1.1,14.68,faceZ,0,.20,.40,8);
- const oval=new THREE.TorusGeometry(.58,.10,8,40);oval.scale(1.34,1,1);oval.translate(-1.1,6.44,faceZ-.30);b.geom(west,oval);oval.dispose();
- const cartouche=new THREE.CircleGeometry(.57,36);cartouche.scale(1.34,1,1);cartouche.rotateY(PI);cartouche.translate(-1.1,6.44,faceZ-.23);b.geom(west,cartouche);cartouche.dispose();
+ // Western stone cartouche: on the photograph the plaque is recessed behind
+ // a thick carved border; it is not a plain oval tubular moulding. Motifs
+ // below are an approximate foliate reading, not a tracing or new lettering.
+ const sealX=-1.1,sealY=6.44,seal=K('portada-principal','modern','cartouche'),countSeal=80;
+ const outlinePoint=(a,w,h,z,n=1)=>{
+  const cos=Math.cos(a),sin=Math.sin(a);
+  return[sealX+w*Math.sign(cos)*Math.abs(cos)**n,sealY+h*Math.sign(sin)*Math.abs(sin)**n,z];
+ };
+ const outlineSeal=(a,stage)=>{
+  const t=(Math.cos(6*a)*.045+Math.sin(10*a)*.026),c=Math.sin(a),s=Math.max(0,c),top=s**8*.058,lower=Math.max(0,-c)**10*.088;
+  if(stage===0)return outlinePoint(a,(.786+t)*.97,.585+top+lower,faceZ-.183,.84);
+  if(stage===1)return outlinePoint(a,.787+t,.585+top+lower,faceZ-.286,.88);
+  if(stage===2)return outlinePoint(a,.695+t*.57,.515+top*.77+lower*.65,faceZ-.405,.91);
+  if(stage===3)return outlinePoint(a,.555+t*.22,.374+top*.58,faceZ-.369,.73);
+  return outlinePoint(a,.500,.332,faceZ-.249,.69);
+ };
+ const crownRim=[],field=[];
+ for(let i=0;i<countSeal;i++){
+  const a=i*TAU/countSeal,c=(i+1)*TAU/countSeal;
+  for(let j=0;j<4;j++)quad(crownRim,outlineSeal(a,j),outlineSeal(c,j),outlineSeal(c,j+1),outlineSeal(a,j+1));
+  field.push(sealX,sealY,faceZ-.249,...outlineSeal(a,4),...outlineSeal(c,4));
+ }
+ b.raw(west,crownRim,.82);
+ b.raw(seal,field,1.0);
+ // Low rounded lobes worked into the band, with tighter foliate clusters
+ // at the foot and shoulders. No separate projections outside the stone.
+ const leafBlank=new THREE.SphereGeometry(1,12,8),leafMatrix=new THREE.Matrix4(),leafQuat=new THREE.Quaternion(),leafAxis=new THREE.Vector3(0,0,1);
+ for(const [a,spread]of[[.15,.85],[.46,1],[.80,1],[1.13,.91],[1.58,1.12],[1.99,.96],[2.43,.97],[2.84,.85],[3.22,.84],[3.58,.89],[3.99,.94],[4.30,1.02],[4.71,1.2],[5.06,1.04],[5.43,.94],[5.9,.86]]){
+  const q=outlineSeal(a,2),angle=a+PI/2;
+  for(const d of[-1,1]){
+   const u=angle+d*.66,dx=Math.cos(angle)*d*.046,dy=Math.sin(angle)*d*.046;
+   leafQuat.setFromAxisAngle(leafAxis,u);
+   leafMatrix.compose(new THREE.Vector3(q[0]+dx,q[1]+dy,faceZ-.399),leafQuat,new THREE.Vector3(.119*spread,.051*spread,.043));
+   b.geom(west,leafBlank,leafMatrix,d>0?.83:.79);
+  }
+  leafQuat.setFromAxisAngle(leafAxis,angle);
+  leafMatrix.compose(new THREE.Vector3(q[0],q[1],faceZ-.408),leafQuat,new THREE.Vector3(.072*spread,.049*spread,.043));
+  b.geom(west,leafBlank,leafMatrix,.86);
+ }
+ leafBlank.dispose();
  // Upper blind window and the horizontal parapet shown in every supplied view.
  const upper=K('muro-occidental','modern','trim');b.box(K('muro-occidental','mixed','plaster'),-1.1,23.0,-28.14,2.65,3.50,.08);
  for(const side of[-1,1])b.box(upper,-1.1+side*1.49,23.0,-28.24,.24,3.88,.31);
