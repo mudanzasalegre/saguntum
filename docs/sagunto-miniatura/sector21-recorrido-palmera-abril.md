@@ -16,3 +16,18 @@ la posición siguiente se comprueba lo que antes quedaba oculto. Las
 panorámicas orientan el contraste; la ficha no contiene sus imágenes,
 medidas ni posiciones de cámara. Las correcciones del modelo se respaldan
 con Catastro y otras fuentes independientes. El sector 21 sigue abierto.
+
+## Continuación hacia el Hospital
+
+- **Abril, lado Hospital (ICV 11813586 → 12013800):** recorrido de contraste
+  desde la esquina hasta la plaza, con paradas en la zona del 13 y del 14.
+  La calzada estrecha pasa a un ensanche; se dejaron los bordillos, plazas y
+  pasos existentes. Aplicados los [frentes del 15 y 19](sector21-abril-15-19.md).
+  Quedan el frente largo del 13, los arcos de ladrillo del 14 y los detalles
+  de la acera norte. Pendientes las cubiertas y la continuidad del suelo: una
+  pasada visual completa no equivale a reconstruir ni validar todo el eje.
+- **Plaza del Hospital:** la vista frontal desde el este permite distinguir
+  varias franjas transversales de ladrillo y una banda lateral junto a las
+  fachadas. Se comprobarán sus extremos, cotas y continuidad con datos de
+  terreno y fotos independientes. No se cambia el suelo ni se declara
+  ningún itinerario accesible sin esa comprobación.
