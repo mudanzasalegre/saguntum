@@ -50,3 +50,7 @@ Evidencias reproducibles:
 - [Profundidad de cámara](../research/validation-v48/camera-depth-qa.json) y [rasterización de diagnóstico](../research/validation-v48/depth-raster-qa.json).
 
 Los renders de inspección se generan con las posiciones, normales y transformaciones de las mallas efectivas de Three.js. Su iluminación y materiales son aproximados; el relleno interior sólo permite examinar la geometría y no representa luminarias físicas. El navegador disponible permite comprobar interfaz y plano, pero no dispone de WebGL. Por ello esta revisión no atribuye al navegador de pruebas una validación visual GPU ni mediciones de fluidez en el dispositivo del usuario.
+
+## Seguimiento de la visita 01
+
+- [Escala del Cimboriet del campanario](sagunto-miniatura/visita01-santa-maria-cimboriet.md), contraste en Atlas y Simulador. La revisión de la visita y su entorno sigue en curso.

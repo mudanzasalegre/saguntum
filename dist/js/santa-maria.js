@@ -446,7 +446,9 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
   b.beam(iron,[tx+Math.cos(a)*.95,crown1,tz+Math.sin(a)*.95],[tx+Math.cos(a)*.72,crown2,tz+Math.sin(a)*.72],.055);b.beam(iron,[tx+Math.cos(a)*.72,crown2,tz+Math.sin(a)*.72],[tx,ty(56.5),tz],.047);
  }
  for(const[y,r]of[[crown0,3],[ty(46.8),1.28],[crown1,.97],[ty(53.7),.78]])for(let i=0;i<8;i++){const a=i*TAU/8,aa=(i+1)*TAU/8;b.beam(iron,[tx+Math.cos(a)*r,y,tz+Math.sin(a)*r],[tx+Math.cos(aa)*r,y,tz+Math.sin(aa)*r],.05);}
- bell(b,K('campanas','contemporary','bronze'),tx,ty(51.6),tz,.52);b.beam(iron,[tx,ty(56.35),tz],[tx,towerTop,tz],.035);b.beam(iron,[tx-.62,ty(57.35),tz],[tx+.70,ty(57.35),tz],.025);b.beam(iron,[tx,ty(56.95),tz-.25],[tx,ty(56.95),tz+.25],.025);
+ // The separate Cimboriet (Campaners no. 1784) is 29 cm at the mouth.
+ // The former clock bell is not represented in the present-day crown.
+ bell(b,K('campanas','contemporary','bronze'),tx,ty(51.6),tz,.29/.96);b.beam(iron,[tx,ty(56.35),tz],[tx,towerTop,tz],.035);b.beam(iron,[tx-.62,ty(57.35),tz],[tx+.70,ty(57.35),tz],.025);b.beam(iron,[tx,ty(56.95),tz-.25],[tx,ty(56.95),tz+.25],.025);
  qa.tower={base:towerStreet,top:base+towerTop,overallHeight:58,masonryTop:41.3,groundSource:'IGN MDT at mapped tower coordinate',thinCrownNote:'The documented total includes the thin iron crown; LiDAR surfaces near 40 m do not measure its summit.'};
  plan('campanario',towerPoly.map(p=>[p.x,p.z]),'tower','contemporary');
 
