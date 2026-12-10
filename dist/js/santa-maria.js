@@ -134,8 +134,8 @@ const rect=(w,h)=>[[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]];
 function wall(b,k,{x,y=0,z,w,h,d=.85,yaw=0,holes=[]}){
  const s=path(rect(w,h));for(const a of holes){const points=(a.rect?rect(a.w,a.h):arch(a.w,a.h,a.pointed!==false)).map(([u,v])=>[u+(a.u||0),v+(a.y||0)]);s.holes.push(path(points.reverse(),THREE.Path));}shapeMesh(b,k,s,x,y,z,d,yaw,1,holes.find(a=>a.walkThrough)?.y??null);
 }
-function ring(b,k,{x,y,z,w,h,t=.22,d=.18,yaw=0,pointed=true,openBase=false}){
- const outer=arch(w+t*2,h+t,pointed).map(([u,v])=>[u,v-t*.3]),inner=arch(w,h,pointed).reverse();
+function ring(b,k,{x,y,z,w,h,t=.22,d=.18,yaw=0,pointed=true,openBase=false,rebate=0}){
+ const outer=arch(w+t*2,h+t,pointed).map(([u,v])=>[u,v-t*.3]),inner=arch(w-2*rebate,h-rebate,pointed).reverse();
  // A doorway archivolt is a U-shaped surround, not a closed frame across the
  // walking surface. The old bottom strip coincided with the stair landing and
  // produced a black self-occluding line even though downward rays hit stone.
@@ -147,7 +147,7 @@ function star(b,k,x,y,z,r,points=5,yaw=0){
  const step=points===8?3:2;for(let i=0;i<points;i++){const a=coords[i],c=coords[(i+step)%points],[ax,az]=onFace(x,z,yaw,a[0]),[cx,cz]=onFace(x,z,yaw,c[0]);b.beam(k,[ax,y+a[1],az],[cx,y+c[1],cz],.048,.96,6);}
 }
 function traceriedWindow(b,k,{x,y,z,w,h,yaw=0,starPoints=0,mullions=1,glazed=true,apseTracery=false}){
- ring(b,k,{x,y,z,w,h,t:.18,d:.20,yaw});const inner=b.key(k.split('|')[0],k.split('|')[1],'trim');
+ ring(b,k,{x,y,z,w,h,t:.18,d:.20,yaw,rebate:apseTracery?.021:0});const inner=b.key(k.split('|')[0],k.split('|')[1],'trim');
  const split=h-w*.8;for(let i=1;i<=mullions;i++){const u=-w/2+i*w/(mullions+1),[xx,zz]=onFace(x,z,yaw,u,.02);b.box(inner,xx,y+split/2,zz,.085,split,.14,yaw);}
  if(starPoints){const[xx,zz]=onFace(x,z,yaw,0,.04),cy=y+h-w*.55,r=w*.29,g=new THREE.TorusGeometry(r,.055,6,28),m=new THREE.Matrix4().makeRotationY(yaw);m.setPosition(xx,cy,zz);b.geom(inner,g,m);g.dispose();star(b,inner,xx,cy,zz,r*.84,starPoints,yaw);}
  else {const lobes=mullions+1;for(let j=0;j<lobes;j++){const u=-w/2+(j+.5)*w/lobes,[xx,zz]=onFace(x,z,yaw,u,.04);ring(b,inner,{x:xx,y:y+split-.15,z:zz,w:w/lobes*.88,h:w/lobes*.9,t:.065,d:.12,yaw});}}
@@ -351,7 +351,9 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
   // both here and below produced coincident faces over an entire arcade.
   if(i!==3)wall(b,K('arcadas',period,'stone'),{x,z,w,h:24.9,d:.72,yaw:PI/2,holes});
   const outside=x>0?PI/2:-PI/2;recordOpening('arcada-'+x+'-'+i,x+Math.sin(outside)*1.1,6,z,outside,Math.min(3,w-2),8,2.2,'arcade');
-  ring(b,K('arcadas',period,'trim'),{x:x+.02,y:.12,z,w:w-1.55,h:openH,t:.25,d:.88,yaw:PI/2,pointed,openBase:true});
+  // A shallow lip owns the exposed reveal. On the lateral arches of the
+  // apse the plain surround and the cut wall otherwise share a depth plane.
+  ring(b,K('arcadas',period,'trim'),{x:x+.02,y:.12,z,w:w-1.55,h:openH,t:.25,d:.88,yaw:PI/2,pointed,openBase:true,rebate:i===3?.036:0});
   if(i===1||i===2){for(const sign of[-1,1]){const xx=x+sign*.42;ring(b,K('claristorio','mixed','trim'),{x:xx,y:19.75,z,w:2.7,h:4.4,t:.16,d:.13,yaw:sign*PI/2});b.box(K('claristorio','mixed','trim'),xx,22.25,z,.15,2.18,.095);}}
  }
  for(const x of[-16.2,14.1])for(let i=0;i<chapelEnds.length-1;i++){
