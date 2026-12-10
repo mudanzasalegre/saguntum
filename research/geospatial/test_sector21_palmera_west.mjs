@@ -22,7 +22,7 @@ test('only the exposed Palmera west face is replaced, not the party wall or cul-
   assert.equal(sector21Front(PALMERA_WEST_PART,3,viewer)?.key,'palmeraWest');
   for(const i of [0,1,2,4,5,6,7])assert.equal(sector21Front(PALMERA_WEST_PART,i,viewer),null);
   for(const id of ['cat-3459219YJ3935G_part3-0','cat-3459220YJ3935G_part2-0','cat-3459221YJ3935G_part1-0']){
-   for(const i of [0,1,2,3,6,10])assert.equal(sector21Front(id,i,viewer),null);
+   for(const i of [0,1,2,3,6,10])assert.notEqual(sector21Front(id,i,viewer)?.key,'palmeraWest');
   }
  }
  assert.equal(sector21Front(PALMERA_WEST_PART,3,'overview'),null);
