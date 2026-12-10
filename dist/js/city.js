@@ -1,3 +1,4 @@
+import {andreu14Front,emitAndreu14Front,andreu14StreetGeometry} from './sagunto-sector21-andreu14-front.js';
 import {palmeraRoof} from './sagunto-sector21-palmera-roof.js';
 import {isSector21MeasuredContact} from './sagunto-sector21-mask-contacts.js';
 import {ESCOLA_SOLAR_PART,emitEscolaSolar,isEscolaSharedEdge} from './sagunto-escola-solar.js';
@@ -229,6 +230,35 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const p=cleanPolygon(b.coordinates,project);if(p.length<3)continue;
     const holes=(b.holes||[]).map(c=>cleanPolygon(c,project)).filter(p=>p.length>=3),rings=[p,...holes];
     const box=bounds(p),cx=p.reduce((s,v)=>s+v.x,0)/p.length,cz=p.reduce((s,v)=>s+v.z,0)/p.length;
+    // Only the forward, visibly roofed body is recovered here. Keep normal
+    // exclusion checks on the smaller footprint and leave the conflicting
+    // western arm under the original building mask.
+    const andreu14=!data.title?andreu14StreetGeometry(b,project):null;
+    if(andreu14&&overlapsHeritage(p,box,b.id)){
+      const pp=andreu14.p,rb=bounds(pp),eave=andreu14.roofAt,groundAt=terrainHeightAt||heightAt;
+      if(pp.every(v=>inBounds(v.x,v.z)&&!monument(v.x,v.z,4))&&!overlapsHeritage(pp,rb,b.id)&&
+       !excludeBuildingIds.has(b.id)){
+        const sign=Math.sign(area(pp));
+        const count=emitAndreu14Front({front:andreu14Front(b.id,1,'atlas-street-body'),a:pp[1],b:pp[2],
+          sign,roofAt:eave,groundAt,emit:(points,tint)=>{
+            const col=color(tint);
+            for(let j=1;j<points.length-1;j++)tri(sector21Fronts,points[0],points[j+1],points[j],col);
+          }});
+        if(count){
+          const plaster=color('#cbb58a'),rear=color('#b7a17e'),tile=color(b.roofColor||'#b4aa9b');
+          for(let i=0;i<pp.length;i++){
+            const a=pp[i],c=pp[(i+1)%pp.length];
+            const f=sign>0?outwardQuad:quad;
+            f(wallBuffer,[a.x,groundAt(a.x,a.z)-.42,a.z],[c.x,groundAt(c.x,c.z)-.42,c.z],
+              [c.x,eave(c.x,c.z),c.z],[a.x,eave(a.x,a.z),a.z],i===3?rear:plaster);
+          }
+          const q=pp.map(v=>[v.x,eave(v.x,v.z)+.004,v.z]);
+          if(sign>0)outwardQuad(roofBuffer,...q,tile);else quad(roofBuffer,...q,tile);
+          buildingCount++;
+          continue;
+        }
+      }
+    }
     if(!inBounds(cx,cz)||p.some(v=>!inBounds(v.x,v.z))||monument(cx,cz,13)||p.some(v=>monument(v.x,v.z,4))||excludeBuildingIds.has(String(b.id))||heritage(cx,cz,0)||overlapsHeritage(p,box,b.id))continue;
     const surface=Math.abs(area(p))-holes.reduce((sum,h)=>sum+Math.abs(area(h)),0);if(surface<4||surface>(data.title?100000:22000))continue;
     const ground=p.map(v=>heightAt(v.x,v.z)).sort((a,b)=>a-b);

@@ -30,7 +30,7 @@ test('Andreu 16 keeps its single Santa Maria context, street face, and near-only
   for(let j=0;j<ring.length;j++)assert.equal(sector21Front(id,j,v)?.key??null,j===i?key:null);
   assert.equal(sector21Front(id,i,'overview'),null);
   assert.equal(sector21Front('cat-3459229YJ3935G_part2-0',i,v),null);
-  for(const candidate of [0,5])assert.equal(sector21Front(a,candidate,v),null);
+  for(const candidate of [0,5])assert.equal(sector21Front(a,candidate,v)?.key??null,v==='territory'&&candidate===0?'andreu14':null);
  }
 });
 test('only the documented closed portal, plinth and projecting balcony are applied to 16',()=>{

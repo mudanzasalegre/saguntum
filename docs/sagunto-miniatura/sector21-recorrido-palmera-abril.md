@@ -84,3 +84,11 @@ con Catastro y otras fuentes independientes. El sector 21 sigue abierto.
   en los dos visores. El salto hacia el norte conectó con una imagen
   histórica: no se acredita un recorrido continuo hasta Abril. Quedan
   el n.º 14, los retornos y la transición de pavimentos hacia Santa María.
+
+## Arcediano Andreu 14, cuerpo oriental
+
+- [Arco, balcón y faldón de calle](sector21-andreu14.md): frente comprobado
+  en los dos visores y cuerpo delantero recuperado en Atlas. Queda la
+  prolongación trasera en sombra, sin reconstruir ni cerrar. No se
+  retiran las máscaras de la parcela vecina ni se da por terminada
+  la cubierta D3 sur.
