@@ -1,3 +1,4 @@
+import {abril11Front,emitAbril11Front} from './sagunto-sector21-abril11-front.js';
 import {palmera3Front,emitPalmera3Front} from './sagunto-sector21-palmera-3.js';
 import {palmeraWestFront,emitPalmeraWestFront} from './sagunto-sector21-palmera-west.js';
 import {palmeraEndFront,emitPalmeraEndFront} from './sagunto-sector21-palmera-front.js';
@@ -64,6 +65,8 @@ export function sector21Front(id,edge,viewer='atlas'){
  if(west)return west;
  const number3=palmera3Front(id,edge,viewer);
  if(number3)return number3;
+ const abril=abril11Front(id,edge,viewer);
+ if(abril)return abril;
  const bon14=bon14Edges[viewer]?.[id]?.[edge];
  if(bon14)return bon14;
  if(id===bon7)return bon7Edges[viewer]?.[edge]??null;
@@ -74,6 +77,7 @@ export function sector21Front(id,edge,viewer='atlas'){
 }
 
 export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
+ if(front?.key==='abril11')return emitAbril11Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='palmera3')return emitPalmera3Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='palmeraWest')return emitPalmeraWestFront({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='palmeraEnd')return emitPalmeraEndFront({front,a,b,sign,roofAt,groundAt,emit});
