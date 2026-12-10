@@ -92,3 +92,14 @@ con Catastro y otras fuentes independientes. El sector 21 sigue abierto.
   prolongación trasera en sombra, sin reconstruir ni cerrar. No se
   retiran las máscaras de la parcela vecina ni se da por terminada
   la cubierta D3 sur.
+
+## Arcediano Andreu, acera impar desde el n.º 16 hacia el quiebro
+
+- [Frentes del n.º 7 y de la parcela del n.º 9](sector21-andreu-7-9.md):
+  cuatro aristas comprobadas, con dos grupos de balcones corridos, un
+  cuerpo estrecho entre ambos y la fachada roja del n.º 7. El contraste
+  desde el n.º 16 en agosto de 2022 distingue los grupos en los dos
+  niveles y confirma la esquina roja. Se cotejan con Catastro de 2014 y
+  las plantas municipales; no se trasladan rótulos ni accesos entre
+  cuerpos. Quedan el giro, el n.º 5, el n.º 3, el acceso a la colección,
+  las cubiertas y el pavimento sin cerrar. Sigue siendo revisión parcial.

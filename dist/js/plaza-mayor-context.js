@@ -1,3 +1,4 @@
+import {andreuOddFront,emitAndreuOddFront} from './sagunto-sector21-andreu-odd.js';
 import {andreu12Front,emitAndreu12Front} from './sagunto-sector21-andreu12-front.js';
 import {andreu10Front,emitAndreu10Front} from './sagunto-sector21-andreu10-front.js';
 import {andreuEvenFront,emitAndreuEvenFront} from './sagunto-sector21-andreu-even.js';
@@ -146,6 +147,10 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
         b.quad('plaster',[x[0],eave,x[1]],[z[0],eave,z[1]],[z[0],h(z),z[1]],[x[0],h(x),x[1]],tint);
       }
     }
+    const andreuOdd=ring===p?andreuOddFront(r.id,i,'atlas'):null;
+    if(andreuOdd&&emitAndreuOddFront({front:andreuOdd,a,b:c,sign,roofAt:()=>eave,groundAt:ground,emit:(points,tint)=>{
+      for(let j=1;j<points.length-1;j++)b.triangle('plaster',points[0],points[j],points[j+1],tint);
+    }}))continue;
     const andreuTwelve=ring===p?andreu12Front(r.id,i,'atlas'):null;
     if(andreuTwelve&&emitAndreu12Front({front:andreuTwelve,a,b:c,sign,roofAt:()=>eave,groundAt:ground,emit:(points,tint)=>{
       for(let j=1;j<points.length-1;j++)b.triangle('plaster',points[0],points[j],points[j+1],tint);
