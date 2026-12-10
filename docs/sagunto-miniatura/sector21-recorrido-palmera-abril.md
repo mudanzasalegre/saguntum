@@ -65,3 +65,14 @@ con Catastro y otras fuentes independientes. El sector 21 sigue abierto.
   la puerta principal de Cavallers 12; hacen falta pruebas del portal
   exacto en este frente. El n.º 3, los niveles, la acera y las cubiertas
   de la zona siguen abiertos. El sector tampoco se da por terminado.
+
+## Arcediano Andreu, junto a Santa María
+
+- [Frente del n.º 16](sector21-andreu16.md) contrastado desde la posición
+  del n.º 16 hacia arriba, hacia ambas aceras y las dos salidas. Se
+  incorpora el portal, el balcón y el vano alto en ambos visores. El
+  arco del n.º 14 sí se confirma visualmente, pero su cuerpo falta en
+  Atlas y la cubierta D3 sur requiere resolver alturas y contacto.
+  El 12 y el adoquinado con franjas y rejilla siguen pendientes de
+  un contraste independiente suficiente. No se declaran cubiertos ni
+  el eje completo ni la acera opuesta.

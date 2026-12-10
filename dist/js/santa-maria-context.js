@@ -1,3 +1,4 @@
+import {andreu16Front,emitAndreu16Front} from './sagunto-sector21-andreu16-front.js';
 import {applyContextFinish,setContextFinishReading} from './heritage-context-finish.js';
 import * as THREE from 'three';
 import {pointInPolygon,segmentDistance,roadWidth} from './urban-surface.js';
@@ -197,6 +198,11 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
     b.quad('plaster',[a.x,ya,a.z],[c.x,yc,c.z],[c.x,eave,c.z],[a.x,eave,a.z],scaleColor(facade,.96+noise(seed+i)*.08));
     const mx=(a.x+c.x)/2,mz=(a.z+c.z)/2,exposed=!occupied(mx+nx*.6,mz+nz*.6,String(r.id));
     if(!exposed||length<2.1||ring!==p)continue;
+    const andreuSouth=andreu16Front(r.id,i,'atlas');
+    if(andreuSouth&&emitAndreu16Front({front:andreuSouth,a,b:c,sign,roofAt:()=>eave,groundAt:ground,emit:(points,tint)=>{
+      for(let j=1;j<points.length-1;j++)b.triangle('plaster',points[0],points[j],points[j+1],tint);
+    }}))continue;
+
     b.quad('stone',[a.x+nx*.025,ya,a.z+nz*.025],[c.x+nx*.025,yc,c.z+nz*.025],[c.x+nx*.025,Math.min(eave,ground(c.x,c.z)+.65),c.z+nz*.025],[a.x+nx*.025,Math.min(eave,ground(a.x,a.z)+.65),a.z+nz*.025],'#b2a58d');
     const angle=-Math.atan2(dz,dx);b.box('stone',mx+nx*.09,eave-.15,mz+nz*.09,length,.18,.24,angle,scaleColor(facade,1.03));
     const columns=Math.max(1,Math.min(8,Math.floor(length/3.25))),floors=Math.min(5,Math.max(1,Math.floor((eave-Math.min(...groundSamples))/3.05)));
