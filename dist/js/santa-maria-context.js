@@ -21,6 +21,15 @@ const clean=(coordinates,project)=>{const out=(coordinates||[]).map(c=>project(.
 const color=c=>c?.isColor?c:new THREE.Color(c);
 const scaleColor=(c,n)=>color(c).clone().multiplyScalar(n);
 const rect=(x0,z0,x1,z1)=>[{x:x0,z:z0},{x:x1,z:z0},{x:x1,z:z1},{x:x0,z:z1}];
+// Existing transverse paint, georeferenced independently in PNOA 2024/2021.
+// The unclassified short NE fragment intentionally remains out of the model.
+const CAVALLERS_PAINT=[
+ [[-0.278881989,39.679238712],[-0.278848824,39.679231213],[-0.278848672,39.679235083],[-0.278881837,39.679242582]],
+ [[-0.278885707,39.67923011],[-0.278851618,39.679222401],[-0.278851466,39.679226271],[-0.278885555,39.67923398]],
+ [[-0.278890324,39.679222396],[-0.278854765,39.679213516],[-0.278854613,39.679217386],[-0.278890172,39.679226266]],
+ [[-0.278893665,39.6792145],[-0.278857689,39.679204382],[-0.278857533,39.679208342],[-0.27889351,39.67921846]],
+ [[-0.27889114,39.67920458],[-0.278860334,39.679196401],[-0.278860175,39.679200451],[-0.278890981,39.67920863]]
+];
 const PERIOD_COLORS={medieval:'#d6bd8b',modern:'#d4a578',contemporary:'#77b8c7',mixed:'#be98d6',interpretation:'#929ba0'};
 
 function makeTexture(kind){
@@ -64,7 +73,7 @@ class Batch{
    }
    const map=k==='tile'?textures.tile:['paving','stone'].includes(k)?textures[k]:null;
    const material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,roughness:k==='iron'?.62:k==='glass'?.73:.95,metalness:k==='iron'?.38:0,side:THREE.DoubleSide});
-   const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!['paving','joints'].includes(k);mesh.receiveShadow=true;
+   const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!['paving','joints','paint'].includes(k);mesh.receiveShadow=true;
    mesh.userData={santaMariaContext:true,component,period,materialKind:k,baseColor:material.color.clone(),baseMap:map,schematicFacade:component!=='santa-maria-escalinata'};
    applyContextFinish(mesh,resources.contextFinish??=new Map(),resources.textures);
     resources.geometries.push(geo);resources.materials.push(material);group.add(mesh);
@@ -231,6 +240,14 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
   const paving=createPavingTessellator(ground),pave=(s,id,tint)=>{const p=clean(s.coordinates,project),holes=(s.holes||[]).map(r=>clean(r,project)),b=batchFor(id);paving.triangulate(p,holes,(a,c,d)=>{for(const [u,v,w]of publicRealm.clipPaving(a,c,d)){b.triangle('paving',u,v,w,tint);qa.groundSamples.push({x:(u[0]+v[0]+w[0])/3,z:(u[2]+v[2]+w[2])/3,y:(u[1]+v[1]+w[1])/3});}});};
   for(const s of sourceSurfaces)if(!publicRealm.replacedSurfaceIds.has(s.id))pave(s,s.id||'santa-maria-cervantes','#d2c6ae');
   for(const s of corridorSurfaces)pave(s,s.component||'santa-maria-cavallers','#c3baa7');
+  if(corridorSurfaces.some(s=>s.id==='santa-maria-pavimento-cavallers-0')){
+   const paint=new Batch(),drape=createPavingTessellator(ground,{offset:.123});
+   for(const stripe of CAVALLERS_PAINT){
+    const outline=clean(stripe,project);
+    drape.triangulate(outline,[],(a,c,d)=>paint.triangle('paint',a,c,d,'#dcd7ca'));
+   }
+   grounded.add(paint.finish('Pas de vianants · Carrer dels Cavallers','santa-maria-cavallers-pas','mixed',resources,textures));
+  }
   // Legacy data can still build the narrow apron. With the documented public
   // envelope, its paving and the three centre-line ribbons have a single owner.
   if(!corridorSurfaces.length)for(const p of northApron){const b=batchFor('santa-maria-cavallers');paving.triangulate(p,[],(a,c,d)=>b.triangle('paving',a,c,d,'#c3baa7'));}

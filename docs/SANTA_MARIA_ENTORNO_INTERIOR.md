@@ -56,3 +56,5 @@ Los renders de inspección se generan con las posiciones, normales y transformac
 - [Escala del Cimboriet del campanario](sagunto-miniatura/visita01-santa-maria-cimboriet.md), contraste en Atlas y Simulador. La revisión de la visita y su entorno sigue en curso.
 
 - [Remate de hierro del campanario y evidencia visual](sagunto-miniatura/visita01-santa-maria-remate.md): celosías curvas, linterna calada, chapitel y veleta.
+
+- [Paso de peatones de Cavallers](sagunto-miniatura/visita01-santa-maria-cavallers.md): cinco franjas reconocibles en las ortofotos de 2024 y 2021.
