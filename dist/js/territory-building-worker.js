@@ -1,3 +1,4 @@
+import {escola28Roof} from './sagunto-sector21-escola28-roof.js';
 import {romaRoof} from './sagunto-sector21-roma-roof.js';
 import {palos24Roof} from './sagunto-sector21-palos24-roof.js';
 import {santRamonRearRoof} from './sagunto-sector21-sant-ramon-roof.js';
@@ -86,7 +87,7 @@ function build(buildings,overview,profiles,fine=false){
     const x=(minX+maxX)/2,z=(minZ+maxZ)/2,style=buildingStyle(b,x,z,height,fabric?.[4]);
     const palmera=!overview?palmeraRoof(b.id,x,z,ground.at(-1)):null;
     const terrace=!overview?palmeraTerrace(b.id,x,z,ground.at(-1)):null;
-    const plane=!overview?santRamonRearRoof(b.id,rings,ground.at(-1)):null;
+    const plane=!overview?santRamonRearRoof(b.id,rings,ground.at(-1))??escola28Roof(b.id,rings,ground.at(-1)):null;
     const palosSection=!overview?palos24Roof(b.id,rings,ground.at(-1),stockRoof,undefined,stockRoof-(style.family!==3?.34:0)):null;
     const measuredSection=palosSection||(!overview?romaRoof(b.id,rings,ground.at(-1),stockRoof):null);
     const localRoof=!overview?sangNovaRoof(b.id,x,z,ground.at(-1)):null,roof=plane?.peak??localRoof??palmera?.peak??terrace?.peak??stockRoof;

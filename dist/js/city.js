@@ -1,3 +1,4 @@
+import {ESCOLA28_UPPER_PART,escola28Roof} from './sagunto-sector21-escola28-roof.js';
 import {isRomaAtlasParentRoof,remainingRomaAtlasRoof} from './sagunto-sector21-roma-parent-roof.js';
 import {hasRomaRoofPart,romaRoof} from './sagunto-sector21-roma-roof.js';
 import {PALOS24_PART,palos24Roof} from './sagunto-sector21-palos24-roof.js';
@@ -295,7 +296,9 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const groundHigh=Math.max(...visibleGround),stockRoofY=Math.max(estimatedRoofY,groundHigh+.45);
     const palmera=part&&!data.title?palmeraRoof(b.id,(box.minX+box.maxX)*.5,(box.minZ+box.maxZ)*.5,groundHigh,ringProject):null;
     const localRoof=!data.title?sangNovaRoof(b.id,(box.minX+box.maxX)*.5,(box.minZ+box.maxZ)*.5,groundHigh,ringProject):null;
-    const plane=!data.title&&b.id===SANT_RAMON_REAR_PART?santRamonRearRoof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,atlasToUtm):null;
+    const plane=data.title?null:b.id===SANT_RAMON_REAR_PART
+      ?santRamonRearRoof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,atlasToUtm)
+      :b.id===ESCOLA28_UPPER_PART?escola28Roof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,project):null;
     const roofY=plane?.peak??localRoof??palmera?.peak??stockRoofY;
     const palosSection=!data.title&&part&&b.id===PALOS24_PART?palos24Roof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,stockRoofY,atlasToUtm,stockRoofY+.08):null;
     const measuredSection=palosSection||(!data.title&&part&&hasRomaRoofPart(b.id)?romaRoof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,stockRoofY,atlasToUtm):null);

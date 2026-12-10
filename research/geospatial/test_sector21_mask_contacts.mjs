@@ -232,12 +232,16 @@ test('Capellà Pallarés cannot unmask adjacent courtyard or nearby candidates',
  assert.equal(isSector21MeasuredContact('cat-3459227YJ3935G_part1-0',get('cat-3459227YJ3935G_part1-0'),get('cat-3459228YJ3935G_part4-0'),project),false);
 });
 
-test('Escola 28 low roof does not permit the distinct terrace or neighboring house',()=>{
- const low='cat-3457102YJ3935E_part1-0', mask='cat-3457103YJ3935E_part2-0';
- for(const id of ['cat-3457102YJ3935E_part2-0','cat-3458801YJ3935G_part3-0','cat-3657301YJ3935H_part2-0']){
+test('Escola 28 admits two documented parts, not the nearby unidentified bodies',()=>{
+ const low='cat-3457102YJ3935E_part1-0', high='cat-3457102YJ3935E_part2-0', mask='cat-3457103YJ3935E_part2-0';
+ for(const id of [low,high]){
+  assert.equal(isSector21MeasuredContact(id,get(id),get(mask),project),true);
+  assert.equal(isSector21MeasuredContact(id,get(id),get(low===id?high:low),project),false);
+ }
+ for(const id of ['cat-3458801YJ3935G_part3-0','cat-3657301YJ3935H_part2-0']){
   assert.equal(isSector21MeasuredContact(id,get(id),get(mask),project),false);
  }
- assert.equal(isSector21MeasuredContact(low,get(low),get('cat-3457102YJ3935E_part2-0'),project),false);
+ assert.equal(isSector21MeasuredContact(low,get(low),get(high),project),false);
 });
 
 test('Bru i Vidal upper cap only fills its original notch; no C4 roof or second stream body',()=>{

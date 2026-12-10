@@ -55,7 +55,8 @@ Base: [partes](inventario-partes.tsv) y [red](inventario-red.tsv) de la rama. So
 - **Doctor Palos × Roma, A1/B1:** [pasos oeste y norte](sector21-roma-pasos.md) y [paso sur con la línea transversal](sector21-roma-paso-sur.md), contrastados en ambos visores; bordillos y rutas intactos. Numància sigue pendiente.
 - **Doctor Palos y Roma, A1/B1:** [Cinco cubiertas, unos 1.088 m²](sector21-roma-cubiertas.md), verificadas en los dos visores. Se mantienen los patios y las fachadas; la pasada a pie es parcial.
 - **Pabellón de la Casa de la Joventut, B1:** [frente de Doctor Palos](sector21-piscina-pal.md), con cinco ventanales, zócalo de piedra y franja de chapa en ambos visores; lateral de Numància sin modificar.
-- **Cubiertas a revisar:** 39 recuperadas, una ya representada y 24 pendientes de las 64 cribadas. Sector 21 en curso; sector 20 en pausa; **0/12**. Sin cambios en el Site ni Unreal.
+- **l’Escola 28, D5:** [cubierta del cuerpo pequeño](sector21-escola28-cubierta.md) recuperada en Atlas y ajustada a la misma cota histórica en el Simulador; sin reabrir el cuerpo bajo. Pasada a pie entre 28 y 24, parcial.
+- **Cubiertas a revisar:** 40 recuperadas, una ya representada y 23 pendientes de las 64 cribadas. Sector 21 en curso; sector 20 en pausa; **0/12**. Sin cambios en el Site ni Unreal.
 
 ## Sector 20 · Santa Anna y ladera
 
