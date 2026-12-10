@@ -22,9 +22,9 @@ con Catastro y otras fuentes independientes. El sector 21 sigue abierto.
 - **Abril, lado Hospital (ICV 11813586 → 12013800):** recorrido de contraste
   desde la esquina hasta la plaza, con paradas en la zona del 13 y del 14.
   La calzada estrecha pasa a un ensanche; se dejaron los bordillos, plazas y
-  pasos existentes. Aplicados los [frentes del 15 y 19](sector21-abril-15-19.md).
-  Quedan el frente largo del 13, los arcos de ladrillo del 14 y los detalles
-  de la acera norte. Pendientes las cubiertas y la continuidad del suelo: una
+  pasos existentes. Aplicados los [frentes del 15 y 19](sector21-abril-15-19.md) y
+  el [de ladrillo de Abril 14](sector21-abril14.md). Quedan el frente largo
+  del 13 y los detalles de la acera norte, incluido Abril 12. Pendientes las cubiertas y la continuidad del suelo: una
   pasada visual completa no equivale a reconstruir ni validar todo el eje.
 - **Plaza del Hospital:** la vista frontal desde el este permite distinguir
   varias franjas transversales de ladrillo y una banda lateral junto a las
