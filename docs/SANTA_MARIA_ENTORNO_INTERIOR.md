@@ -54,3 +54,5 @@ Los renders de inspección se generan con las posiciones, normales y transformac
 ## Seguimiento de la visita 01
 
 - [Escala del Cimboriet del campanario](sagunto-miniatura/visita01-santa-maria-cimboriet.md), contraste en Atlas y Simulador. La revisión de la visita y su entorno sigue en curso.
+
+- [Remate de hierro del campanario y evidencia visual](sagunto-miniatura/visita01-santa-maria-remate.md): celosías curvas, linterna calada, chapitel y veleta.

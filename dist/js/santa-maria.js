@@ -440,15 +440,74 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  }
  b.box(K('campanario','contemporary','stone'),tx,roofY+.42,tz,twid+.48,.25,tdepth+.48);
  for(const x of[tx-twid/2,tx+twid/2])for(const z of[tz-tdepth/2,tz+tdepth/2]){b.box(K('campanario','contemporary','trim'),x,roofY+1.05,z,.53,1.5,.53);b.cylinder(K('campanario','contemporary','trim'),x,roofY+2.2,z,0,.32,.95,4);}
- const iron=K('corona-hierro','contemporary','metal'),crown0=roofY+.65,crown1=ty(50.0),crown2=ty(54.8);
- for(let i=0;i<8;i++){
-  const a=i*TAU/8;let prev;for(let j=0;j<=22;j++){const t=j/22,r=.95+2.1*(1-t)**2.6,p=[tx+Math.cos(a)*r,crown0+(crown1-crown0)*t,tz+Math.sin(a)*r];if(prev)b.beam(iron,prev,p,.063,.84);if(j>0&&j%2===0){const aa=a+TAU/8;b.beam(iron,p,[tx+Math.cos(aa)*(r+.10),p[1]-.45,tz+Math.sin(aa)*(r+.10)],.027);}prev=p;}
-  b.beam(iron,[tx+Math.cos(a)*.95,crown1,tz+Math.sin(a)*.95],[tx+Math.cos(a)*.72,crown2,tz+Math.sin(a)*.72],.055);b.beam(iron,[tx+Math.cos(a)*.72,crown2,tz+Math.sin(a)*.72],[tx,ty(56.5),tz],.047);
+ // Iron finial as seen in the 2018 Joanbanjo photo: corner lattice braces,
+ // an open railed landing, pointed openings and a closed sheet-metal cap.
+ // Keep the 58 m documented envelope; internal levels and detailing are interpretive.
+ {
+  const iron=K('corona-hierro','contemporary','metal'),landing=47.45,lowerPost=43.0,deckR=1.13;
+  const P=(r,a,y)=>[tx+r*Math.cos(a),ty(y),tz+r*Math.sin(a)];
+  const bar=(a,d,r=.038,tint=.88)=>b.beam(iron,a,d,r,tint,6);
+  const corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
+  for(let i=0;i<corners.length;i++){
+   const [sx,sz]=corners[i],x=sx*(twid/2-.17),z=sz*(tdepth/2-.17),a=Math.atan2(z,x),anchor=Math.hypot(x,z);
+   const chord=(t,off)=>P(.68+(anchor-.68)*(1-t)**1.43,a,roofY-towerBottom+.64+(landing-.37-(roofY-towerBottom+.64))*t**1.74+off);
+   for(let j=0;j<12;j++){
+    const t=j/12,next=(j+1)/12,l=chord(t,0),h=chord(t,.66),ln=chord(next,0),hn=chord(next,.66);
+    bar(l,ln,.065);bar(h,hn,.055);bar(l,hn,.026);bar(h,ln,.026);
+   }
+   const d=a+PI/2;
+   bar(P(.65,a,roofY-towerBottom+.48),P(.65,a,landing),.095);
+   bar(P(.65,a,roofY-towerBottom+.5),P(.65,d,roofY-towerBottom+.5),.05);
+   for(let j=0;j<6;j++){
+    const y=roofY-towerBottom+.50+j*.9;
+    bar(P(.65,a,y),P(.65,d,y+.9),.026);
+    bar(P(.65,d,y),P(.65,a,y+.9),.026);
+   }
+   const [nx,nz]=corners[(i+1)%corners.length];
+   for(const y of[lowerPost,roofY-towerBottom+.7])bar([tx+x,ty(y),tz+z],[tx+nx*(twid/2-.17),ty(y),tz+nz*(tdepth/2-.17)],.047);
+  }
+  b.cylinder(iron,tx,ty(landing-.10),tz,deckR,deckR-.11,.28,24,.87);
+  const bays=8,step=TAU/bays,off=PI/8, railTop=landing+.81,spring=49.72,archTop=50.64,eave=50.93;
+  const cap=[];
+  for(let i=0;i<bays;i++){
+   const a=off+step*i,d=a+step;
+   for(const y of[landing+.08,railTop])bar(P(deckR,a,y),P(deckR,d,y),.044);
+   bar(P(deckR,a,landing-.04),P(deckR,a,railTop),.046);
+   for(const f of[.19,.39,.61,.81])bar(P(deckR,a+f*step,landing+.08),P(deckR,a+(1-f)*step,railTop),.019);
+   bar(P(.99,a,landing),P(.99,a,eave+.28),.066);
+   // Two arc segments meet at an ogive; the opening stays clear beneath.
+   const arch=t=>P(.99,a+step*t,spring+(archTop-spring)*(2*Math.min(t,1-t))**.61);
+   for(let j=0;j<12;j++)bar(arch(j/12),arch((j+1)/12),.048);
+   const [px,py,pz]=P(.99,a,eave+.27);b.cylinder(iron,px,py,pz,0,.11,.63,7,.89);
+   // Closed faceted canopy. Recess each facet toward the middle to read as folded sheet.
+   const profile=[[.99,eave],[.78,51.57],[.45,52.35],[.19,52.93],[.08,53.18]];
+   for(let j=0;j<profile.length-1;j++){
+    const [r,y]=profile[j],[r1,y1]=profile[j+1],m=(a+d)*.5;
+    const A=P(r,a,y),B=P(r*.918,m,y-.08),D=P(r,d,y),U=P(r1,a,y1),V=P(r1*.918,m,y1-.05),W=P(r1,d,y1);
+    quad(cap,A,U,V,B);quad(cap,B,V,W,D);bar(A,U,.021,.87);
+   }
+  }
+  b.raw(iron,cap,.99);
+  // Ball, arrow and cross are visible in the close photograph; the tail is
+  // a simplified open outline, not an attribution of an unreadable crest.
+  const sphere=new THREE.SphereGeometry(.265,14,9);
+  sphere.translate(tx,ty(53.42),tz);b.geom(iron,sphere,ID,1.52);sphere.dispose();
+  const az=.35,along=(u,y,v=0)=>[tx+Math.cos(az)*u-Math.sin(az)*v,ty(y),tz+Math.sin(az)*u+Math.cos(az)*v];
+  bar(along(0,53.16),along(0,58),.027,1.12);
+  bar(along(-.93,54.64),along(.79,54.64),.034);
+  const vane=[];vane.push(...along(-.98,54.64),...along(-.65,54.78),...along(-.70,54.64),...along(-.98,54.64),...along(-.70,54.64),...along(-.65,54.50));
+  b.raw(iron,vane,.94);
+  for(const sgn of[-1,1]){
+   bar(along(.46,54.64),along(.70,54.64+sgn*.28),.026);
+   bar(along(.70,54.64+sgn*.28),along(.94,54.64+sgn*.20),.026);
+   bar(along(.94,54.64+sgn*.20),along(.79,54.64),.027);
+  }
+  bar(along(0,55.78,-.32),along(0,55.78,.32),.036);
+  for(const dir of[-1,1])bar(along(-.08,55.78,dir*.31),along(.08,55.78,dir*.31),.033);
+  // 29 cm mouth (Campaners no. 1784). The photo places it under the canopy;
+  // the exact height, lateral offset and visible yoke details are not measured.
+  bell(b,K('campanas','contemporary','bronze'),tx,ty(49.78),tz,.29/.96);
  }
- for(const[y,r]of[[crown0,3],[ty(46.8),1.28],[crown1,.97],[ty(53.7),.78]])for(let i=0;i<8;i++){const a=i*TAU/8,aa=(i+1)*TAU/8;b.beam(iron,[tx+Math.cos(a)*r,y,tz+Math.sin(a)*r],[tx+Math.cos(aa)*r,y,tz+Math.sin(aa)*r],.05);}
- // The separate Cimboriet (Campaners no. 1784) is 29 cm at the mouth.
- // The former clock bell is not represented in the present-day crown.
- bell(b,K('campanas','contemporary','bronze'),tx,ty(51.6),tz,.29/.96);b.beam(iron,[tx,ty(56.35),tz],[tx,towerTop,tz],.035);b.beam(iron,[tx-.62,ty(57.35),tz],[tx+.70,ty(57.35),tz],.025);b.beam(iron,[tx,ty(56.95),tz-.25],[tx,ty(56.95),tz+.25],.025);
  qa.tower={base:towerStreet,top:base+towerTop,overallHeight:58,masonryTop:41.3,groundSource:'IGN MDT at mapped tower coordinate',thinCrownNote:'The documented total includes the thin iron crown; LiDAR surfaces near 40 m do not measure its summit.'};
  plan('campanario',towerPoly.map(p=>[p.x,p.z]),'tower','contemporary');
 
