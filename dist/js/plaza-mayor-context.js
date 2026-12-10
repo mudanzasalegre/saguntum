@@ -1,3 +1,4 @@
+import {andreu2Front,emitAndreu2Front} from './sagunto-sector21-andreu2-front.js';
 import {abril9Front,emitAbril9Front} from './sagunto-sector21-abril9-front.js';
 import {palmeraTerrace,emitPalmeraTerrace} from './sagunto-sector21-palmera-roof.js';
 import {utmToAtlas} from './sagunto-urban-extension.js';
@@ -142,6 +143,12 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
         b.quad('plaster',[x[0],eave,x[1]],[z[0],eave,z[1]],[z[0],h(z),z[1]],[x[0],h(x),x[1]],tint);
       }
     }
+    // This parcel is in the existing heritage context, so attach its
+    // documented elevation here rather than drawing a second city wall.
+    const andreu=ring===p?andreu2Front(r.id,i,'atlas'):null;
+    if(andreu&&emitAndreu2Front({front:andreu,a,b:c,sign,roofAt:()=>eave,groundAt:ground,emit:(points,tint)=>{
+      for(let j=1;j<points.length-1;j++)b.triangle('plaster',points[0],points[j],points[j+1],tint);
+    }}))continue;
     // Abril 9 is owned by this cadastral context, not by city.js. Keep its
     // shell and masks and replace generic openings on documented faces only.
     const abril9=ring===p?abril9Front(r.id,i,'atlas'):null;
