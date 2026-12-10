@@ -1,3 +1,4 @@
+import {santTomeuFront,emitSantTomeuFront} from './sagunto-sector21-tomeu-fronts.js';
 import {penyaFront,emitPenyaFront} from './sagunto-sector21-penya-front.js';
 import {amaliaDanesFront,emitAmaliaDanesFront} from './sagunto-sector21-amalia-fronts.js';
 import {santRamonFront,emitSantRamonFront} from './sagunto-sector21-sant-ramon-fronts.js';
@@ -79,6 +80,8 @@ const bon14Edges={
 };
 
 export function sector21Front(id,edge,viewer='atlas'){
+ const tomeu=santTomeuFront(id,edge,viewer);
+ if(tomeu)return tomeu;
  const penya=penyaFront(id,edge,viewer);
  if(penya)return penya;
  const amalia=amaliaDanesFront(id,edge,viewer);
@@ -137,6 +140,7 @@ export function sector21Front(id,edge,viewer='atlas'){
 }
 
 export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
+ if(front?.key==='santTomeu')return emitSantTomeuFront({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='penya2a')return emitPenyaFront({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='amaliaDanes5'||front?.key==='amaliaDanes10')return emitAmaliaDanesFront({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='santRamon6'||front?.key==='santRamon10')return emitSantRamonFront({front,a,b,sign,roofAt,groundAt,emit});
