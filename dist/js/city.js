@@ -7,6 +7,7 @@ import {ESCOLA_SOLAR_PART,emitEscolaSolar,isEscolaSharedEdge} from './sagunto-es
 import {createHospitalPaving} from './sagunto-hospital-paving.js';
 import {createDoctorPalosCrossing} from './sagunto-doctor-palos-crossing.js';
 import {createBenifairoCrossing} from './sagunto-benifairo-crossing.js';
+import {createRomaCrossings,romaAtlasCrossings} from './sagunto-sector21-roma-crossings.js';
 import {createDistricteSurface} from './sagunto-districte-surface.js';
 import {createSantFrancescSidewalk} from './sagunto-sant-francesc-sidewalk.js';
 import {createPalmeraPavement,isPalmeraAtlasRoad} from './sagunto-sector21-palmera-pavement.js';
@@ -184,6 +185,12 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       const benifairo=createBenifairoCrossing({T:THREE,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),
         physicalGrade:(x,z)=>Math.max(grade(x,z)+.055,heightAt(x,z)+.144),inside:inBounds});
       if(benifairo)roads.add(benifairo);
+    }
+    const romaSections=romaAtlasCrossings(data);
+    if(romaSections.length){
+      const roma=createRomaCrossings({T:THREE,sections:romaSections,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),
+        physicalGrade:(x,z)=>Math.max(grade(x,z)+.055,heightAt(x,z)+.144),inside:inBounds});
+      if(roma)roads.add(roma);
     }
     const districte=createDistricteSurface({T:THREE,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),heightAt:grade,inside:inBounds});
     if(districte)roads.add(districte);

@@ -52,6 +52,7 @@ Base: [partes](inventario-partes.tsv) y [red](inventario-red.tsv) de la rama. So
 - **Sant Tomeu, C4:** [frentes de los números 2 a 4](sector21-sant-tomeu-2-4.md) en ambos visores; balcón de esquina y marco gótico identificado. No se da por recorrida ni cerrada la placeta.
 - **Doctor Palos 24, A1:** [alzados de los juzgados hacia la avenida](sector21-doctor-palos-24.md) en los dos visores. El lateral y los pasos de Roma no se dan por cerrados.
 - **Cubierta delantera de Doctor Palos 24, A1:** [unos 214 m² de faldones y limatesas](sector21-doctor-palos-24-cubierta.md) verificados en ambos visores; se mantienen las terrazas posteriores y quedan por revisar los pasos de Roma.
+- **Doctor Palos × Roma, A1/B1:** [pasos oeste y norte](sector21-roma-pasos.md) contrastados y modelados en ambos visores; se mantienen el brazo sur y las rutas.
 - **Cubiertas a revisar:** 39 recuperadas, una ya representada y 24 pendientes de las 64 cribadas. Sector 21 en curso; sector 20 en pausa; **0/12**. Sin cambios en el Site ni Unreal.
 
 ## Sector 20 · Santa Anna y ladera

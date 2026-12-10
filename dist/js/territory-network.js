@@ -6,6 +6,7 @@ import {createPalmeraPavement} from './sagunto-sector21-palmera-pavement.js';
 import {loadStreetFronts} from './territory-street-fronts.js';
 import {createDoctorPalosCrossing,hasDoctorPalosApproaches,isReplacedPalosCrossing} from './sagunto-doctor-palos-crossing.js';
 import {createBenifairoCrossing,hasBenifairoApproach,isReplacedBenifairoCrossing} from './sagunto-benifairo-crossing.js';
+import {createRomaCrossings,romaTerritoryCrossings,romaCrossingObject} from './sagunto-sector21-roma-crossings.js';
 import {streetActors,streetFurniture} from './territory-props.js';
 import {MetricGrid} from './urban-surface.js';
 import {indexBounds,nearCell,segmentFraction} from './territory-collision.js';
@@ -46,8 +47,14 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
     const benifairoCrossing=hasBenifairoApproach(data,sector.id)
       ?createBenifairoCrossing({T,projectUtm:(x,z)=>({x,z}),physicalGrade:(x,z)=>heightAt(x,z)+.224}):null;
     if(benifairoCrossing)rg.add(benifairoCrossing);
-    const objects=(palosCrossing||benifairoCrossing)?(data.objects||[]).filter(o=>
-      !(palosCrossing&&isReplacedPalosCrossing(o))&&!(benifairoCrossing&&isReplacedBenifairoCrossing(o))):data.objects||[];
+    const romaSections=romaTerritoryCrossings(data,sector.id);
+    const romaCrossings=romaSections.length?createRomaCrossings({T,sections:romaSections,
+      projectUtm:(x,z)=>({x,z}),physicalGrade:(x,z)=>heightAt(x,z)+.218}):null;
+    if(romaCrossings)rg.add(romaCrossings);
+    const replacesRoma=romaCrossings?romaSections.filter(r=>romaCrossings.userData.replaces.includes(r.id)):[];
+    const objects=(palosCrossing||benifairoCrossing||romaCrossings)?(data.objects||[]).filter(o=>
+      !(palosCrossing&&isReplacedPalosCrossing(o))&&!(benifairoCrossing&&isReplacedBenifairoCrossing(o))&&
+      !replacesRoma.some(r=>romaCrossingObject(o,r))):data.objects||[];
     for(const road of data.roads){
       if(!road.deck&&!road.foot)continue;
       for(let i=1;i<road.points.length;i++){
@@ -67,11 +74,12 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
     });
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,palmeraFinish};
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish};
   },tile=>{
     shadowRevision++;
     tile.palosCrossing?.traverse(m=>m.material?.dispose());
     tile.benifairoCrossing?.traverse(m=>m.material?.dispose());
+    tile.romaCrossings?.traverse(m=>m.material?.dispose());
     tile.palmeraFinish?.material.forEach(m=>m.dispose());
     for(const g of [tile.rg,tile.vg]){g.removeFromParent();g.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.geometry)m.geometry.dispose();});}
   },2);
