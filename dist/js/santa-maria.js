@@ -163,6 +163,35 @@ function doorLeaves(b,K,{id,x,z,y=.12,yaw,w,h,finish='wood'}){
    for(let j=1;j<6;j++){const[qx,qz]=onFace(x,z,yaw,u-pw/2+j*pw/6,.115);b.box(detail,qx,cy+ph*.42,qz,.035,.035,.025,yaw,.72);b.box(detail,qx,cy-ph*.42,qz,.035,.035,.025,yaw,.72);}
   }
  }
+ // The two upper fields of the south door have a small staggered scallop
+ // relief visible in the dated Joanbanjo photo. Do not copy the photos or
+ // extrapolate the partially visible figurative work into the lower fields.
+ if(id==='portada-sur'){
+  const relief=[],pitch=.121,rowPitch=.062,leafSpan=w*.46;
+  const point=(u,yy,push)=>{const [px,pz]=onFace(x,z,yaw,u,push);return[px,yy,pz];};
+  for(const side of[-1,1]){
+   const center=side*w/4,half=leafSpan/2-.078;
+   for(let j=0,yy=y+h*.688;yy+.056<y+h*.956-.066;j++,yy+=rowPitch){
+    for(let u=center-half+.067+(j%2)*pitch*.5;u+.061<center+half;u+=pitch){
+     // Leave the central ornament area readable rather than filling it
+     // with an invented motif. The plain lower panels are untouched.
+     if(Math.hypot((u-center)/.32,(yy-(y+h*.709))/.33)<1)continue;
+     const arc=(r,angle,push)=>point(u+r*.0605*Math.cos(angle),yy+r*.056*Math.sin(angle),push);
+     const shoulder=[u,yy+.019],pole=point(...shoulder,.086);
+     const core=angle=>point(shoulder[0]+.60*.0605*Math.cos(angle),shoulder[1]+.58*.047*Math.sin(angle),.085);
+     for(let q=0;q<6;q++){
+      const a=q*PI/6,c=(q+1)*PI/6;
+      const inner=core(a),next=core(c);
+      quad(relief,arc(1,a,.072),arc(1,c,.072),next,inner);
+      relief.push(...inner,...next,...pole);
+     }
+     quad(relief,arc(1,PI,.072),arc(1,0,.072),core(0),core(PI));
+     relief.push(...core(PI),...core(0),...pole);
+    }
+   }
+  }
+  b.raw(detail,relief,.97);
+ }
  const[xx,zz]=onFace(x,z,yaw,0,.086);b.box(detail,xx,y+h/2,zz,.038,h,.025,yaw,.65);
 }
 function portal(b,K,{id,x,z,y=.12,yaw,w=3.5,h=4.8,archH=7.4,rings=4,period='medieval',finish='wood'}){
