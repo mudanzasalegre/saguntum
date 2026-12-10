@@ -19,8 +19,18 @@ const records=[
    [733100.70,4395990.02,733100.66,4395986.11,.42,.80],
    [733101.83,4395990.02,733101.79,4395986.05,.44,.89],
    [733102.82,4395990.04,733102.76,4395986.13,.40,.83]
-  ]}
-].map(d=>Object.freeze({...d,anchor:Object.freeze(d.anchor),border:Object.freeze(d.border.map(Object.freeze)),bands:Object.freeze(d.bands.map(Object.freeze))}));
+  ]},
+ {id:13656764163,key:'sur',anchor:[3101.53,-973.22,3.0854],
+  border:[[733098.60,4395975.57],[733103.58,4395975.46],[733103.59,4395968.79],[733098.43,4395968.89]],
+  bands:[
+   [733099.14,4395975.21,733098.94,4395971.36,.44,.88],
+   [733100.19,4395974.98,733100.02,4395971.51,.37,.58],
+   [733101.06,4395975.00,733101.04,4395971.31,.44,.73],
+   [733102.18,4395975.09,733102.05,4395971.26,.39,.57],
+   [733103.19,4395975.06,733103.03,4395971.23,.43,.85]
+  ],
+  transverse:[733098.90,4395969.46,733102.80,4395969.33,.26,.68]}
+].map(d=>Object.freeze({...d,anchor:Object.freeze(d.anchor),border:Object.freeze(d.border.map(Object.freeze)),bands:Object.freeze(d.bands.map(Object.freeze)),transverse:d.transverse&&Object.freeze(d.transverse)}));
 export const ROMA_CROSSINGS=Object.freeze(records);
 export function romaCrossingObject(o,r){
  const [x,z,heading]=r.anchor;
@@ -28,19 +38,22 @@ export function romaCrossingObject(o,r){
 }
 export function romaTerritoryCrossings(data,tile){
  if(tile!=='3_-1')return [];
- const road=(id,a,b,x,z)=>data?.roads?.some(r=>r.id===id&&r.kind==='residential'&&r.width===5.5&&r.surface==='asphalt'&&
+ const road=(id,a,b,x,z,surface='asphalt')=>data?.roads?.some(r=>r.id===id&&r.kind==='residential'&&r.width===5.5&&(r.surface??'unspecified')===surface&&
    r.oneway===1&&r.car&&!r.bridge&&!r.deck&&r.a===a&&r.b===b&&r.points?.some(p=>p[0]===x&&p[1]===z));
  const west=road('78286154:9','1747436239','1747436333',3095.4,-978.4);
  const north=road('1225784055:1','1225784055/13656764132/13656764162/3102.71/-1000.00','1747436239',3102.2,-988.8);
- return records.filter((r,i)=>(i===0?west:north)&&data.objects?.some(o=>romaCrossingObject(o,r)));
+ const south=road('162952052:0','1747436350','1747436239',3101.5,-973.2,'unspecified');
+ const approaches={oeste:west,norte:north,sur:south};
+ return records.filter(r=>approaches[r.key]&&data.objects?.some(o=>romaCrossingObject(o,r)));
 }
 export function romaAtlasCrossings(data){
  if(data?.title)return [];
- const trunk=(id,lon,lat)=>data?.roads?.some(r=>r.id===id&&r.kind==='residential'&&r.surface==='asphalt'&&
+ const trunk=(id,lon,lat,surface='asphalt')=>data?.roads?.some(r=>r.id===id&&r.kind==='residential'&&(r.surface??'unspecified')===surface&&
    r.coordinates?.some(p=>p[0]===lon&&p[1]===lat));
  const base=trunk('78286154',-.2819457,39.6818452);
  if(!base)return [];
- return trunk('1225784055',-.2819457,39.6818452)?[...records]:[records[0]];
+ const approaches={oeste:base,norte:trunk('1225784055',-.2819457,39.6818452),sur:trunk('162952052',-.2819457,39.6818452,'unspecified')&&trunk('162952052',-.2819505,39.6818021,'unspecified')};
+ return records.filter(r=>approaches[r.key]);
 }
 export function romaBandOutline([E,N,e,n,width]){
  const d=Math.hypot(e-E,n-N),dx=(n-N)*width/(2*d),dz=(E-e)*width/(2*d);
@@ -49,7 +62,8 @@ export function romaBandOutline([E,N,e,n,width]){
 export function romaCrossingData({section,projectUtm,physicalGrade,inside=()=>true}){
  if(!records.includes(section))return null;
  const project=([e,n])=>projectUtm(e-730000,4395000-n),border=section.border.map(project);
- const bands=section.bands.map(r=>romaBandOutline(r).map(project));
+ const marks=section.transverse?[...section.bands,section.transverse]:section.bands;
+ const bands=marks.map(r=>romaBandOutline(r).map(project));
  if(![...border,...bands.flat()].every(({x,z})=>Number.isFinite(x)&&Number.isFinite(z)&&inside(x,z)))return null;
  const edges=border.map((a,i)=>{const b=border[(i+1)%border.length],dx=b.x-a.x,dz=b.z-a.z;return [a,dx,dz,dx*dx+dz*dz];});
  const fade=(x,z)=>Math.min(...edges.map(([a,dx,dz,sq])=>{
@@ -72,13 +86,13 @@ export function romaCrossingData({section,projectUtm,physicalGrade,inside=()=>tr
    }
  });
  bands.forEach((b,i)=>paving.triangulate(b,[],(...tri)=>{
-   const tone=section.bands[i][5];
+   const tone=marks[i][5];
    for(const [x,y,z] of tri){inks.push(x,y+.014,z);inkColors.push(tone,tone,tone);}
  }));
  return valid&&positions.length&&inks.length?{positions,inks,colors,inkColors,uv}:null;
 }
 export function createRomaCrossings({T,sections,projectUtm,physicalGrade,inside}){
- const group=new T.Group();group.name='Roma · pasos oeste y norte';
+ const group=new T.Group();group.name='Roma · pasos del cruce';
  const replaces=[];
  for(const section of sections){
    const f=romaCrossingData({section,projectUtm,physicalGrade,inside});

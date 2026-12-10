@@ -1,5 +1,7 @@
 # Sector 21 · Pasos oeste y norte del cruce de Roma
 
+> Esta ficha recoge la tanda original del oeste y el norte. El [paso sur](sector21-roma-paso-sur.md) se verificó en la revisión posterior.
+
 Se ajustan dos pasos en la intersección de la avenida Doctor Palos con la calle Roma. El **paso oeste** cruza la avenida con cinco bandas, varias desgastadas. El **paso norte** cruza el brazo de Roma con tres bandas. Se distinguen sus direcciones y distancias a los bordes; no se reutiliza el mismo decal para ambos. El paso sur de Roma y los de Numancia conservan su representación anterior.
 
 | Paso | Calzada | Marca sustituida en Simulador |
