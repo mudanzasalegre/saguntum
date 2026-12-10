@@ -2,6 +2,7 @@ import * as T from 'three';
 import {SectorStream} from './territory-stream.js';
 import {resource,networkBase} from './territory-ground.js';
 import {streetMaterial,streetGeometry,streetAreas} from './territory-street-surfaces.js';
+import {createPalmeraPavement} from './sagunto-sector21-palmera-pavement.js';
 import {loadStreetFronts} from './territory-street-fronts.js';
 import {createDoctorPalosCrossing,hasDoctorPalosApproaches,isReplacedPalosCrossing} from './sagunto-doctor-palos-crossing.js';
 import {createBenifairoCrossing,hasBenifairoApproach,isReplacedBenifairoCrossing} from './sagunto-benifairo-crossing.js';
@@ -35,7 +36,10 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
       if(!geometry.index.count){geometry.dispose();return;}
       const mesh=new T.Mesh(geometry,surface);mesh.receiveShadow=true;parent.add(mesh);
     };
-    draw(streetGeometry(data,heightAt,fronts),rg);draw(streetAreas(data.areas||[],heightAt),vg);
+    const palmeraTriangles=sector.id==='3_-1'?[]:null;
+    draw(streetGeometry(data,heightAt,fronts,palmeraTriangles),rg);draw(streetAreas(data.areas||[],heightAt),vg);
+    const palmeraFinish=palmeraTriangles?.length?createPalmeraPavement({T,projectUtm:(x,z)=>({x,z}),triangles:palmeraTriangles}):null;
+    if(palmeraFinish)rg.add(palmeraFinish);
     const palosCrossing=hasDoctorPalosApproaches(data,sector.id)
       ?createDoctorPalosCrossing({T,projectUtm:(x,z)=>({x,z}),physicalGrade:(x,z)=>heightAt(x,z)+.224}):null;
     if(palosCrossing)rg.add(palosCrossing);
@@ -63,11 +67,12 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
     });
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing};
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,palmeraFinish};
   },tile=>{
     shadowRevision++;
     tile.palosCrossing?.traverse(m=>m.material?.dispose());
     tile.benifairoCrossing?.traverse(m=>m.material?.dispose());
+    tile.palmeraFinish?.material.forEach(m=>m.dispose());
     for(const g of [tile.rg,tile.vg]){g.removeFromParent();g.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.geometry)m.geometry.dispose();});}
   },2);
 

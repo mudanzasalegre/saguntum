@@ -6,6 +6,7 @@ import {createDoctorPalosCrossing} from './sagunto-doctor-palos-crossing.js';
 import {createBenifairoCrossing} from './sagunto-benifairo-crossing.js';
 import {createDistricteSurface} from './sagunto-districte-surface.js';
 import {createSantFrancescSidewalk} from './sagunto-sant-francesc-sidewalk.js';
+import {createPalmeraPavement,isPalmeraAtlasRoad} from './sagunto-sector21-palmera-pavement.js';
 import {createBonSuccesAtlasSidewalk} from './sagunto-bon-succes-sidewalk.js';
 import {createGiletSidewalk} from './sagunto-gilet-sidewalk.js';
 import {PALANCIA_RAMP_CONTACT,palanciaRampWeight,drapePalanciaRamp} from './sagunto-palancia-ramp.js';
@@ -450,7 +451,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       previous=next;ground0=ground1;
     }
   }
-  const segments=urban?.segments||[];
+  const segments=urban?.segments||[],palmeraTriangles=[];
   for(const seg of segments){
     const {a,b,road,width:w}=seg,len=Math.hypot(b.x-a.x,b.z-a.z),mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;
     if(!inBounds(a.x,a.z)||!inBounds(b.x,b.z)||monument(mx,mz,2)||heritage(mx,mz,0))continue;
@@ -512,6 +513,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         easternPathIds.add(String(road.osmId||road.id));
       }else{
         quad(sants?santsAsphalt:creu?creuAsphalt:natural?paths:paved,...pavement,col);
+        if(!data.title&&isPalmeraAtlasRoad(road)){const [a,b,c,d]=pavement;palmeraTriangles.push([a,b,c],[a,c,d]);}
         if(terrainHeightAt)for(let i=0;i<4;i++)supportEdge(pavement[i],pavement[(i+1)%4]);
       }
     }
@@ -529,6 +531,8 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const roadMat=new THREE.MeshStandardMaterial({vertexColors:true,map:data.title?null:stoneTexture,roughness:1,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
   const simpleMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide});
   for(const [buffer,mat,name] of [[paved,roadMat,'Pavimentos sobre trazado OSM'],[creuAsphalt,simpleMat,'Creu de Santa Anna · calzada'],[santsAsphalt,simpleMat,'Sants de la Pedra · accesos existentes'],[palanciaRamp,simpleMat,'Palancia · rampa este sobre el relieve'],[giletContact,roadMat,'Gilet · contacto con el relieve'],[cristReiContact,roadMat,'Crist Rei y Mestre · contacto con el relieve'],[paths,simpleMat,'Sendas sobre el relieve'],[easternPaths,simpleMat,'Sendas orientales ajustadas al terreno'],[stepsBuffer,roadMat,'Escalinatas con huellas y contrahuellas'],[curbs,simpleMat,'Bordes de piedra'],[supports,simpleMat,'Faldones bajo los pavimentos']])if(buffer.p.length){const mesh=meshFrom(buffer,mat,name);mesh.castShadow=false;if(buffer===easternPaths)mesh.userData={component:'east-context-paths',sourceIds:[...easternPathIds]};roads.add(mesh);}
+  const palmeraFinish=palmeraTriangles.length?createPalmeraPavement({T:THREE,projectUtm:ringProject,triangles:palmeraTriangles,inside:inBounds}):null;
+  if(palmeraFinish)roads.add(palmeraFinish);
   roads.userData={giletContactTriangles:giletTriangles,cristReiContactTriangles:cristReiTriangles,wayCount:visibleWays.size,stairTreads,supportCount,taggedWidths:urban?.stats.taggedWidths||0,easternGroundContact:{sourceIds:[...easternPathIds],triangles:easternPathTriangles,radiusM:60,liftM:.025},profile:'Longitudinal DEM samples; pavement widths, treads and transverse grading are interpreted.'};
 
   const naturalPolys=(data.landcover||[]).filter(l=>['wood','forest','scrub','park','garden','orchard','grass'].includes(l.kind)).map(l=>({kind:l.kind,p:cleanPolygon(l.coordinates,project)})).filter(l=>l.p.length>2);

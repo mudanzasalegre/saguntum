@@ -1,5 +1,6 @@
 import {palePalanciaRamp} from './sagunto-palancia-ramp.js';
 import * as T from 'three';
+import {isPalmeraSimRoad} from './sagunto-sector21-palmera-pavement.js';
 import {appendStreetFronts} from './territory-street-fronts.js';
 import {urbanLighting} from './territory-urban-sky.js';
 import {addStreetPhotography} from './territory-surface-photo.js';
@@ -153,7 +154,7 @@ function geometry(pos,uv,profiles,idx){
   g.setIndex(idx);g.computeVertexNormals();return g;
 }
 
-export function streetGeometry(data,heightAt,fronts){
+export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null){
   const pos=[],uv=[],profiles=[],idx=[];
   const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR);
   function ribbon(f){
@@ -230,6 +231,9 @@ export function streetGeometry(data,heightAt,fronts){
   for(const road of data.roads)if(!road.tunnel){
     const start=idx.length;
     ribbon(road);
+    if(palmeraTriangles&&isPalmeraSimRoad(road))for(let i=start;i<idx.length;i+=3){
+      palmeraTriangles.push(idx.slice(i,i+3).map(k=>pos.slice(k*3,k*3+3)));
+    }
     if(!road.deck&&!road.offset&&road.points?.some(([x,z])=>eastContextPathWeight(road,x,z,easternPathAnchor)>0)){
       const source=idx.splice(start),weight=(x,z)=>eastContextPathWeight(road,x,z,easternPathAnchor);
       for(let k=0;k<source.length;k+=3){
