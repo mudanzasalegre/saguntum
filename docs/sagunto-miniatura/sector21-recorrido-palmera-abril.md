@@ -56,3 +56,12 @@ con Catastro y otras fuentes independientes. El sector 21 sigue abierto.
   fachadas. Se comprobarán sus extremos, cotas y continuidad con datos de
   terreno y fotos independientes. No se cambia el suelo ni se declara
   ningún itinerario accesible sin esa comprobación.
+
+## Arcediano Andreu, continuación del oeste
+
+- [Fachada del n.º 10](sector21-andreu10.md): portón, acceso enrejado,
+  persiana y cornisa trabajados y comprobados en los dos visores. No
+  se da por recorrido de punta a punta. El n.º 8 de la colección no es
+  la puerta principal de Cavallers 12; hacen falta pruebas del portal
+  exacto en este frente. El n.º 3, los niveles, la acera y las cubiertas
+  de la zona siguen abiertos. El sector tampoco se da por terminado.
