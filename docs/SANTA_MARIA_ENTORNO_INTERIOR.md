@@ -58,3 +58,5 @@ Los renders de inspección se generan con las posiciones, normales y transformac
 - [Remate de hierro del campanario y evidencia visual](sagunto-miniatura/visita01-santa-maria-remate.md): celosías curvas, linterna calada, chapitel y veleta.
 
 - [Paso de peatones de Cavallers](sagunto-miniatura/visita01-santa-maria-cavallers.md): cinco franjas reconocibles en las ortofotos de 2024 y 2021.
+
+- [Cruz del atrio del Mediodía](sagunto-miniatura/visita01-santa-maria-cruz-mediodia.md): relieve del fuste y del capitel, sin cambiar el acceso.

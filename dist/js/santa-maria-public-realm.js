@@ -132,17 +132,42 @@ export function createSantaMariaPublicRealm({frame,sourceSurfaces=[],project,hei
    for(const i of[0,bench.length-1]){const a=outer[i],c=inner[i];southBatch.quad('stone',wp(a.x,y0,a.z),wp(c.x,y0,c.z),wp(c.x,y1,c.z),wp(a.x,y1,a.z),tint);}
   };
   ribbon(.47,threshold-.05,threshold+.37,'#b3aa95');ribbon(.57,threshold+.37,threshold+.46,'#d2c9b7');
+  // Preserve the registered cross footprint and the overall interpretive
+  // height. Joanbanjo (2011) shows a chamfered plinth, broad recessed shaft
+  // face, and the moulded cap; the 2022 street view confirms the composition.
   const cx=-24.84,cz=.35;
-  box(southBatch,'stone',cx,threshold+.10,cz,.84,.20,.84,'#a8a798');
-  box(southBatch,'stone',cx,threshold+.245,cz,.66,.09,.66,'#c1c1b5');
-  const shaft=[{y:threshold+.29,r:.29},{y:threshold+.48,r:.23},{y:threshold+1.51,r:.18},{y:threshold+1.57,r:.28},{y:threshold+1.68,r:.30}];
-  for(let j=1;j<shaft.length;j++)for(let i=0;i<8;i++){
-   const a=i*Math.PI/4+Math.PI/8,c=(i+1)*Math.PI/4+Math.PI/8,lo=shaft[j-1],hi=shaft[j];
-   southBatch.quad('stone',wp(cx+Math.cos(a)*lo.r,lo.y,cz+Math.sin(a)*lo.r),wp(cx+Math.cos(c)*lo.r,lo.y,cz+Math.sin(c)*lo.r),wp(cx+Math.cos(c)*hi.r,hi.y,cz+Math.sin(c)*hi.r),wp(cx+Math.cos(a)*hi.r,hi.y,cz+Math.sin(a)*hi.r),i%2?'#b9bcb4':'#c6c9c1');
+  const ring=(w,d,c,y)=>[[-w+c,-d],[w-c,-d],[w,-d+c],[w,d-c],[w-c,d],[-w+c,d],[-w,d-c],[-w,-d+c]].map(([x,z])=>[cx+x,threshold+y,cz+z]);
+  const profile=[
+   [.42,.42,.055,.00],[.42,.42,.055,.16],[.355,.355,.043,.245],
+   [.315,.315,.040,.29],[.315,.315,.040,.34],[.263,.255,.041,.45],
+   [.244,.229,.042,.50],[.220,.223,.041,1.49],
+   [.224,.229,.041,1.53],[.285,.285,.056,1.575],[.305,.305,.056,1.64],
+   [.305,.305,.056,1.69],[.271,.271,.052,1.725]
+  ].map(p=>ring(...p));
+  const stone=(a,c,d,e,t)=>southBatch.quad('stone',wp(...a),wp(...c),wp(...d),wp(...e),t);
+  const mix=(A,B,t)=>A.map((v,i)=>v+(B[i]-v)*t);
+  for(let j=1;j<profile.length;j++)for(let i=0;i<8;i++){
+   const k=(i+1)%8,a=profile[j-1][i],c=profile[j-1][k],d=profile[j][k],e=profile[j][i];
+   const shade=j<6?'#adaea0':i%2?'#aab0a6':'#bfc2b8';
+   if(j===7&&i===6){
+    // Recessed front, not a painted line on the shaft. Do not copy the
+    // surface staining or marks visible in the historical photograph.
+    const inset=(u,v)=>mix(mix(a,c,u),mix(e,d,u),v);
+    const outer=[[.14,.085],[.86,.085],[.86,.925],[.14,.925]].map(p=>inset(...p));
+    const inner=[[.23,.12],[.77,.12],[.77,.89],[.23,.89]].map(p=>{const q=inset(...p);q[0]+=.019;return q;});
+    for(const [u,v,w,x]of[[a,c,outer[1],outer[0]],[c,d,outer[2],outer[1]],[d,e,outer[3],outer[2]],[e,a,outer[0],outer[3]]])stone(u,v,w,x,shade);
+    for(let n=0;n<4;n++){const q=(n+1)%4;stone(outer[n],outer[q],inner[q],inner[n],'#a2a79e');}
+    stone(...inner,'#b4b8af');
+   }else stone(a,c,d,e,shade);
   }
-  box(southBatch,'stone',cx,threshold+1.69,cz,.62,.10,.62,'#c2c6bf');
-  box(southBatch,'stone',cx,threshold+2.08,cz,.19,.70,.19,'#ced2cc');
-  box(southBatch,'stone',cx,threshold+2.16,cz,.19,.19,.72,'#ced2cc');
+  const cap=profile.at(-1),center=[cx,threshold+1.725,cz];
+  for(let i=0;i<8;i++)southBatch.triangle('stone',wp(...center),wp(...cap[i]),wp(...cap[(i+1)%8]),'#c1c6bc');
+  // One joint-free cross silhouette: no intersecting coplanar faces at the arms.
+  const cross=[[-.128,1.725],[.128,1.725],[.128,2.080],[.36,2.080],[.36,2.265],[.128,2.265],[.128,2.43],[-.128,2.43],[-.128,2.265],[-.36,2.265],[-.36,2.080],[-.128,2.080]];
+  const faces=THREE.ShapeUtils.triangulateShape(cross.map(([z,y])=>new THREE.Vector2(z,y)),[]);
+  const cp=(i,s)=>[cx+s*.095,threshold+cross[i][1],cz+cross[i][0]];
+  for(const s of[-1,1])for(const face of faces)southBatch.triangle('stone',...face.map(i=>wp(...cp(i,s))),'#c4c9c1');
+  for(let i=0;i<cross.length;i++){const j=(i+1)%cross.length;stone(cp(i,-1),cp(j,-1),cp(j,1),cp(i,1),'#b2b8af');}
   for(const [x,z]of[[-22.7,-3.75],[-25.1,-3.15],[-26.0,-1.55],[-26,2.25],[-25.1,3.85],[-22.7,4.45]]){
    const p=world(x,z),y=ground(p.x,p.z)+.105;box(southBatch,'iron',x,y+.42,z,.085,.84,.085,'#3b4442');box(southBatch,'iron',x,y+.85,z,.11,.045,.11,'#4d5552');
   }
