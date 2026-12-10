@@ -39,6 +39,11 @@ Base: [partes](inventario-partes.tsv) y [red](inventario-red.tsv) de la rama. So
 - **Costuras norte y sur:** [25 cruces, cotas y comparativas a nivel de calle](sector21-costuras-norte-sur.md). No se necesitan ejes nuevos. [Superficie de la Senda dels Lladres](sector21-lladres-superficie.md) corregida junto a la esquina suroeste, solo en el Simulador.
 - **Pendiente:** siguen 27 casos de cubierta sin aprobar, alzados, patios y pasos por comprobar. Sector 21 en curso; sector 20 en pausa; **0/12**. No se toca el Site ni Unreal.
 
+## Sector 21 · Estado de contraste del 10 de diciembre
+
+- **La Palmera, D3:** [cuerpo a dos aguas y terraza contigua](sector21-palmera-cubiertas.md), contrastados en Atlas y Simulador. La pieza en L al sur no se modifica.
+- **Cubiertas a revisar:** 37 recuperadas, una ya representada y 26 pendientes de las 64 cribadas. Sector 21 en curso; sector 20 en pausa; **0/12**. Sin cambios en el Site ni Unreal.
+
 ## Sector 20 · Santa Anna y ladera
 
 **Sector de 500 m**: E 732500–733000, N 4395500–4396000 (ETRS89 / UTM 30N). [Ficha previa del convento](santa-anna-placa-del-pi.md). Consulta oficial [Callejero ICV](https://datos.gob.es/es/catalogo/a10002983-callejero-digital-normalizado-de-la-comunitat-valenciana): WFS `https://terramapas.icv.gva.es/0901_Viarias`, `Callejero.Calles` y `Callejero.Portales`, BBOX `732500,4395500,733000,4396000,EPSG:25830`, salida GPKG. Intersección exacta: 80 ejes con longitud positiva dentro del sector, 20 rótulos distintos, 360 registros de portal. No se presupone que los 96 registros adicionales de la red Atlas sean omisiones o duplicados del callejero: su segmentación es diferente e incluye 33 trazos de tipo sendero, 21 peatonales tipo footway y 8 escaleras.

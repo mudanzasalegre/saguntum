@@ -1,3 +1,4 @@
+import {palmeraRoof,palmeraTerrace} from './sagunto-sector21-palmera-roof.js';
 import {ESCOLA_SOLAR_PART,emitEscolaSolar} from './sagunto-escola-solar.js';
 import {saguntoB4Exterior} from './sagunto-b4-exterior.js';
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
@@ -75,16 +76,18 @@ function build(buildings,overview,profiles,fine=false){
     if(!rings.length)continue;
     const outer=rings[0],ground=outer.map(p=>heightAt(...p)).sort((a,b)=>a-b);
     const documentedRoof=petresRoofHeight(b.id);
-    const floor=ground[ground.length>>1],height=documentedRoof??Math.max(1,b.height||5.8),roof=Math.max(floor+height,ground.at(-1)+.6);
+    const floor=ground[ground.length>>1],height=documentedRoof??Math.max(1,b.height||5.8),stockRoof=Math.max(floor+height,ground.at(-1)+.6);
     const minX=Math.min(...outer.map(p=>p[0])),maxX=Math.max(...outer.map(p=>p[0]));
     const minZ=Math.min(...outer.map(p=>p[1])),maxZ=Math.max(...outer.map(p=>p[1]));
     const x=(minX+maxX)/2,z=(minZ+maxZ)/2,style=buildingStyle(b,x,z,height,fabric?.[4]);
+    const palmera=!overview?palmeraRoof(b.id,x,z,ground.at(-1)):null;
+    const terrace=!overview?palmeraTerrace(b.id,x,z,ground.at(-1)):null,roof=palmera?.peak??terrace?.peak??stockRoof;
     const platform=saguntoB4Exterior(b.id);
     const wall=new Color(platform?.wall||style.finish),recess=wall.clone().multiplyScalar(.62),lid=new Color(platform?.roof||b.roofColor||roofPalette[style.seed%4]);
     const begin=indices.length;
     const pitched=documentedRoof===undefined&&rings.length===1&&ridge(outer,b,lid);
-    const observedProfile=documentedRoof===undefined?fabric?.[3]:null;
-    const eaves=!observedProfile&&pitched?roof-pitched.rise:roof,outerEdges=[],edgeKinds=[];
+    const observedProfile=palmera?.profile??(documentedRoof===undefined?fabric?.[3]:null);
+    const eaves=palmera||terrace?stockRoof:!observedProfile&&pitched?roof-pitched.rise:roof,outerEdges=[],edgeKinds=[];
     const wallHeight=eaves-floor,storeys=Math.max(1,Math.round(wallHeight/style.storey));
     style.storey=wallHeight/storeys;
     let axis=[1,0],longest=0;
@@ -103,7 +106,7 @@ function build(buildings,overview,profiles,fine=false){
       points.forEach((p,i)=>roofPoint(p,heights[i],surface,color,family));
       for(let j=1;j<points.length-1;j++)indices.push(start,start+j+1,start+j);
     };
-    const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face});
+    const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face,terrace});
     if(!overview&&b.id===ESCOLA_SOLAR_PART&&!observedProfile&&!pitched){
       emitEscolaSolar({id:b.id,deckAt:()=>cover.deck,
         contains:(x,z)=>insideRing(x,z,outer)&&!rings.slice(1).some(r=>insideRing(x,z,r)),
@@ -217,8 +220,10 @@ function build(buildings,overview,profiles,fine=false){
           const kind=modes[Math.min(bays-1,Math.floor((lo+hi)*.5*bays))];
           const family=kind==='s'?-1:style.family+(kind==='p'?0:kind==='f'?6:12);
           const surface=kind==='s'&&style.family===2?0:style.surface;
-          const corner=(v,y,t)=>vertex(v[0],y,v[1],t*bays,(y-floor)/style.storey,t*len,y-floor,
-            wall,surface,family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+          const corner=(v,y,t,upper=false)=>vertex(v[0],y,v[1],t*bays,(y-floor)/style.storey,t*len,y-floor,
+            wall,surface,upper?-1:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
+          const capAt=cover.wallAt?.(point((lo+hi)*.5))??cover.at;
+          const wallTop=v=>palmera||terrace?Math.min(stockRoof,capAt(v)):capAt(v);
           const quad=(corners,reveal)=>{
             const off=positions.length/3;
             const jamb=reveal&&corners.every(([t])=>t===corners[0][0]);
@@ -235,12 +240,20 @@ function build(buildings,overview,profiles,fine=false){
           const recessed=fine&&(kind==='f'||kind==='p')&&Math.abs((hi-lo)*bays-1)<.00001&&recessedBay({
             bay:Math.round(lo*bays),family:style.family,portal:kind==='p',seed,left:lo,right:hi,
             groundLeft:y0+1.2+(y1-y0)*lo,groundRight:y0+1.2+(y1-y0)*hi,
-            floor,storey:style.storey,topLeft:cover.at(p),topRight:cover.at(q),quad});
+            floor,storey:style.storey,topLeft:wallTop(p),topRight:wallTop(q),quad});
           if(recessed)openings+=recessed;
           else {
-            corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,cover.at(q),hi);corner(p,cover.at(p),lo);
+            corner(p,y0+(y1-y0)*lo,lo);corner(q,y0+(y1-y0)*hi,hi);corner(q,wallTop(q),hi);corner(p,wallTop(p),lo);
             if((area>0)===(ri===0))indices.push(start,start+2,start+1,start,start+3,start+2);
             else indices.push(start,start+1,start+2,start,start+2,start+3);
+          }
+          if((palmera||terrace)&&Math.max(capAt(p)-wallTop(p),capAt(q)-wallTop(q))>.001){
+            // Neutral upper wall above the existing procedural bays: do not infer new floors or openings.
+            const cap=positions.length/3;
+            corner(p,wallTop(p),lo,true);corner(q,wallTop(q),hi,true);
+            corner(q,capAt(q),hi,true);corner(p,capAt(p),lo,true);
+            if((area>0)===(ri===0))indices.push(cap,cap+2,cap+1,cap,cap+3,cap+2);
+            else indices.push(cap,cap+1,cap+2,cap,cap+2,cap+3);
           }
           if(cover.rim&&kind!=='s'){
             const thickness=.16,innerP=[p[0]-nx*thickness,p[1]-nz*thickness],innerQ=[q[0]-nx*thickness,q[1]-nz*thickness];

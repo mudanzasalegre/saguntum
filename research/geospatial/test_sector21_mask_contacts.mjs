@@ -229,7 +229,7 @@ test('Capellà Pallarés cannot unmask adjacent courtyard or nearby candidates',
  for(const other of ['cat-3459228YJ3935G_part4-0','cat-3459230YJ3935G_part1-0','733325336']){
   assert.equal(isSector21MeasuredContact(capella,get(capella),get(other),project),false);
  }
- assert.equal(isSector21MeasuredContact('cat-3459227YJ3935G_part2-0',get('cat-3459227YJ3935G_part2-0'),get('cat-3459228YJ3935G_part4-0'),project),false);
+ assert.equal(isSector21MeasuredContact('cat-3459227YJ3935G_part1-0',get('cat-3459227YJ3935G_part1-0'),get('cat-3459228YJ3935G_part4-0'),project),false);
 });
 
 test('Escola 28 low roof does not permit the distinct terrace or neighboring house',()=>{

@@ -1,3 +1,4 @@
+import {palmeraRoof,palmeraTerrace} from './sagunto-sector21-palmera-roof.js';
 import {saguntoB4Exterior} from './sagunto-b4-exterior.js';
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {Color,ShapeUtils,Vector2} from '../assets/vendor/three.core.js';
@@ -34,30 +35,33 @@ export async function aerialGeometry(response,heightAt){
         return loop;
       });
       const outer=rings[0],ground=outer.map(p=>heightAt(p.x,p.y)).sort((a,b)=>a-b);
-      const top=Math.max(ground[ground.length>>1]+height,ground.at(-1)+.6);
+      const stockTop=Math.max(ground[ground.length>>1]+height,ground.at(-1)+.6);
       const shade=raw.charCodeAt(3)%4,brick=usage===0?['#cdbfac','#ccb59c','#dfd7c2','#d0bdac'][shade]:'#b6b7ab';
       const minX=Math.min(...outer.map(p=>p.x)),maxX=Math.max(...outer.map(p=>p.x));
       const minZ=Math.min(...outer.map(p=>p.y)),maxZ=Math.max(...outer.map(p=>p.y));
       const x=(minX+maxX)/2,z=(minZ+maxZ)/2;
+      const palmera=palmeraRoof(id,x,z,ground.at(-1)),terrace=palmeraTerrace(id,x,z,ground.at(-1));
+      const top=palmera?.peak??terrace?.peak??stockTop;
+      const shape=palmera?.profile??profile;
       const style=facade===undefined?null:buildingStyle({id,usage:uses[facade%8]},x,z,height,epochs[facade>>3]);
       wall.set(style?.finish||brick);roof.setHex(tint>=0?tint:usage===1?0xa6a9a2:[0xbda48f,0xbca998,0xb0a292,0xc0b4a0][shade]);
       const platform=saguntoB4Exterior(id);
       if(platform){wall.set(platform.wall);roof.set(platform.roof);}
       const base=g.position.length/3,begin=g.index.length;
       let cover;
-      if(profile&&documentedRoof===undefined){
+      if((shape||terrace)&&documentedRoof===undefined){
         // Use the same LiDAR fit, clipping and courtyard tessellation as the
         // close LOD. Store one normal per plane, including opposite slopes.
         const polygon=rings.map(r=>r.map(p=>[p.x,p.y]));
-        cover=roofFabric({rings:polygon,profile,roof:top,height,groundHigh:ground.at(-1),style,lid:roof,x,z,
-          face(points,heights){
+        cover=roofFabric({rings:polygon,profile:shape,roof:top,height,groundHigh:ground.at(-1),style:style??{family:0},lid:roof,x,z,terrace,
+          face(points,heights,surface){
             const first=g.position.length/3,ax=points[0][0],az=points[0][1],ay=heights[0];
             const bx=points[1][0]-ax,bz=points[1][1]-az,by=heights[1]-ay;
             const cx=points[2][0]-ax,cz=points[2][1]-az,cy=heights[2]-ay;
             const nx=cy*bz-cz*by,ny=cz*bx-cx*bz,nz=cx*by-cy*bx;
             const length=Math.hypot(nx,ny,nz);
             if(length<.000001)return;
-            for(let i=0;i<points.length;i++)vertex(points[i][0],heights[i],points[i][1],nx/length,ny/length,nz/length,roof);
+            for(let i=0;i<points.length;i++)vertex(points[i][0],heights[i],points[i][1],nx/length,ny/length,nz/length,surface===0?wall:roof);
             for(let i=1;i<points.length-1;i++)g.index.push(first,first+i+1,first+i);
           }});
       }else{
@@ -73,8 +77,9 @@ export async function aerialGeometry(response,heightAt){
           const wallSegment=(p,q,yp,yq)=>{
             const k=g.position.length/3;
             vertex(p.x,yp,p.y,nx,0,nz,wall);vertex(q.x,yq,q.y,nx,0,nz,wall);
-            vertex(q.x,cover?cover.at([q.x,q.y]):top,q.y,nx,0,nz,wall);
-            vertex(p.x,cover?cover.at([p.x,p.y]):top,p.y,nx,0,nz,wall);
+            const capAt=cover?.wallAt?.([(p.x+q.x)*.5,(p.y+q.y)*.5])??cover?.at;
+            vertex(q.x,capAt?capAt([q.x,q.y]):top,q.y,nx,0,nz,wall);
+            vertex(p.x,capAt?capAt([p.x,p.y]):top,p.y,nx,0,nz,wall);
             if(sign>0)g.index.push(k,k+2,k+1,k,k+3,k+2);else g.index.push(k,k+1,k+2,k,k+2,k+3);
           };
           const ya=heightAt(a.x,a.y)-1.2,yb=heightAt(b.x,b.y)-1.2;

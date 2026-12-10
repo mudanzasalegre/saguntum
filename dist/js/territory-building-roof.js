@@ -1,8 +1,9 @@
+import {emitPalmeraTerrace} from './sagunto-sector21-palmera-roof.js';
 import {ShapeUtils,Vector2} from '../assets/vendor/three.core.js';
 
 // Split each constrained roof triangle at the crest. This works for concave
 // outlines and courtyards without filling a patio or extending a footprint.
-export function roofFabric({rings,profile,roof,height,groundHigh,rect,style,lid,x,z,face}){
+export function roofFabric({rings,profile,roof,height,groundHigh,rect,style,lid,x,z,face,terrace=null}){
   const outer=rings[0],all=rings.flat();
   let fit=profile;
   if(!fit&&rect){
@@ -12,6 +13,13 @@ export function roofFabric({rings,profile,roof,height,groundHigh,rect,style,lid,
   }
   const triangles=ShapeUtils.triangulateShape(rings[0].map(([x,z])=>new Vector2(x,z)),
     rings.slice(1).map(r=>r.map(([x,z])=>new Vector2(x,z))));
+  if(terrace){
+    const tiled=lid.r>lid.g*1.14?5:4;
+    emitPalmeraTerrace(triangles.map(tri=>tri.map(i=>all[i])),terrace,(points,heights,kind)=>face(points,heights,
+      kind==='east'?tiled:kind==='west'?4:0,lid,kind==='step'?-1:-2));
+    const wallAt=p=>terrace.crest(p)>0?terrace.east:terrace.west;
+    return {at:p=>wallAt(p)(p),wallAt,crest:terrace.crest,rim:false,surface:tiled,deck:terrace.west()};
+  }
   const rim=!fit&&style.family!==3&&height>=4.6;
   if(!fit){
     const deck=roof-(rim?.34:0);
