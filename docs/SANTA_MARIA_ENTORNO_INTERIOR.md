@@ -64,3 +64,4 @@ Los renders de inspección se generan con las posiciones, normales y transformac
 - [Latón de la portada del Mediodía](sagunto-miniatura/visita01-santa-maria-laton-mediodia.md): relieve en los paños superiores, sin modificar la puerta ni el umbral.
 
 - [Cartela de la portada barroca](sagunto-miniatura/visita01-santa-maria-cartela-poniente.md): marco tallado y campo de piedra rehundido sin inventar el grabado.
+- [Pilastras y remate de poniente](sagunto-miniatura/visita01-santa-maria-capiteles-poniente.md): órdenes compuestos, acodado con perfiles de piedra y ornamentos que apoyan en la cornisa.

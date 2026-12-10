@@ -393,12 +393,68 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  westProfile.holes.push(path(arch(nicheW,nicheH,false).map(([u,v])=>[u,v+nicheY]).reverse(),THREE.Path));
  shapeMesh(b,K('muro-occidental','modern','stone'),westProfile,-1.1,0,-27.68,.85,PI,1,.12);
  const west=K('portada-principal','modern','trim'),faceZ=-28.18;
- // Lower order: paired pilasters, pedestals and an acodado door surround.
- for(const side of[-1,1])for(const spread of[2.85,4.15]){const x=-1.1+side*spread;b.box(west,x,3.90,faceZ,.43,7.50,.54);b.box(west,x,1.0,faceZ,.76,1.76,.75);b.box(west,x,1.92,faceZ,.87,.18,.83);b.box(west,x,7.21,faceZ,.79,.42,.76);}
+ // Two orders of attached composite pilasters. Preserve the spacing and
+ // opening anchors; model the stone head and its shallow carving separately
+ // from the shaft so the scrolls do not get swallowed by a full-height box.
+ const compoundCapital=(x,y,z,s=1)=>{
+  const body=[],n=24;
+  const levels=[[0,.235,.273],[.057,.260,.308],[.101,.239,.283],[.245,.264,.307],[.414,.316,.349],
+   [.490,.345,.366],[.541,.328,.352],[.567,.359,.384],[.606,.390,.411],[.637,.390,.411],[.661,.351,.363]];
+  const perimeter=(level,i)=>{
+   const [h,w,d]=level,a=TAU*i/n,cs=Math.cos(a),sn=Math.sin(a);
+   return[x+s*w*Math.sign(cs)*Math.abs(cs)**.37,y+s*h,z+s*d*Math.sign(sn)*Math.abs(sn)**.42];
+  };
+  for(let i=0;i<n;i++)for(let j=1;j<levels.length;j++)quad(body,perimeter(levels[j-1],i),perimeter(levels[j-1],i+1),perimeter(levels[j],i+1),perimeter(levels[j],i));
+  for(let i=0;i<n;i++)body.push(x,y+s*levels.at(-1)[0],z,...perimeter(levels.at(-1),i),...perimeter(levels.at(-1),i+1));
+  b.raw(west,body,.86);
+  const carving=[],point=(u,v,d)=>[x+s*u,y+s*v,z-s*d];
+  // Three flaring leaf tongues merge into the bell rather than attaching
+  // separate discs. Their channels have a lower ridge and finer margins.
+  for(const [u,spread]of[[0,0],[-.151,-.057],[.151,.057]]){
+   const leaf=(j,v)=>{
+    const t=j/11,opening=.036+.032*Math.sin(PI*t);
+    const crest=Math.max(0,1-v*v)**.8;
+    const edge=.294+.066*t;
+    const x0=u+spread*t+v*opening*(1-.83*t**3);
+    return point(x0,.082+.302*t+.024*v*v*Math.sin(PI*t),edge+crest*(.030+.024*Math.sin(PI*t))+.012*(1-v*v)*Math.cos(5*PI*t));
+   };
+   for(let j=0;j<11;j++)for(let k=0;k<8;k++)quad(carving,leaf(j,k/4-1),leaf(j+1,k/4-1),leaf(j+1,(k+1)/4-1),leaf(j,(k+1)/4-1));
+  }
+  b.raw(west,carving,.90);
+  for(const side of[-1,1]){
+   const curve=[];
+   for(let i=0;i<=36;i++){
+    const t=i/36,angle=-1.38+TAU*1.14*t,r=.116*(1-t)**.88+.008;
+    curve.push(new THREE.Vector3(...point(side*(.272+r*Math.cos(angle)),.443+r*Math.sin(angle)*.83,.354+.086*Math.sin(PI*.76*t))));
+   }
+   const scroll=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curve),36,.025*s,7,false);
+   b.geom(west,scroll,ID,.94);scroll.dispose();
+  }
+ };
+ for(const side of[-1,1])for(const spread of[2.85,4.15]){
+  const x=-1.1+side*spread;
+  b.box(west,x,3.43,faceZ,.43,6.56,.54);
+  b.box(west,x,1.0,faceZ,.76,1.76,.75);
+  b.box(west,x,1.92,faceZ,.87,.18,.83);
+  compoundCapital(x,6.64,faceZ);
+  b.box(west,x,7.357,faceZ,.525,.124,.659,0,.92);
+  b.box(west,x,7.416,faceZ,.63,.055,.716,0,.90);
+ }
  for(const side of[-1,1])b.box(west,-1.1+side*2.16,2.86,faceZ-.06,.37,5.50,.46);
  const lintel=[[-3.45,5.72],[-2.08,5.72],[-2.08,6.15],[-.95,6.15],[-.95,5.85],[.95,5.85],[.95,6.15],[2.08,6.15],[2.08,5.72],[3.45,5.72]];
- for(let i=0;i<lintel.length-1;i++){const A=lintel[i],B=lintel[i+1];b.beam(west,[-1.1+A[0],A[1],faceZ-.18],[-1.1+B[0],B[1],faceZ-.18],.14,1,8);}
- for(const[y,w]of[[7.55,10.1],[7.88,10.6],[12.25,7.9]]){b.box(west,-1.1,y,faceZ,w,.27,.80);b.box(west,-1.1,y+.20,faceZ,w+.20,.15,.95);}
+ // The acodado stone surround has stepped faces, not a row of round rods.
+ // Offset each right-angle corner once so adjacent runs have one mitred joint.
+ const surround=[],rails=[[-.184,-.055],[-.132,-.162],[-.090,-.223],[-.045,-.292],[.038,-.297],[.082,-.241],[.128,-.198],[.175,-.075]];
+ const along=(a,d)=>[Math.sign(d[0]-a[0]),Math.sign(d[1]-a[1])];
+ const atRail=(i,[offset,d])=>{
+  const A=lintel[i],U=i?along(lintel[i-1],A):[1,0],V=i+1<lintel.length?along(A,lintel[i+1]):[1,0];
+  const dx=U[0]===V[0]?U[0]:U[0]+V[0],dy=U[1]===V[1]?U[1]:U[1]+V[1];
+  return[-1.1+A[0]-dy*offset,A[1]+dx*offset,faceZ+d];
+ };
+ for(let i=0;i<lintel.length-1;i++)for(let j=1;j<rails.length;j++)quad(surround,atRail(i,rails[j-1]),atRail(i+1,rails[j-1]),atRail(i+1,rails[j]),atRail(i,rails[j]));
+ for(const i of[0,lintel.length-1])for(let j=1;j<rails.length;j++)surround.push(-1.1+lintel[i][0],lintel[i][1],faceZ-.02,...atRail(i,rails[j-1]),...atRail(i,rails[j]));
+ b.raw(west,surround,.92);
+ for(const[y,w]of[[7.55,10.1],[7.88,10.6]]){b.box(west,-1.1,y,faceZ,w,.27,.80);b.box(west,-1.1,y+.20,faceZ,w+.20,.15,.95);}
  // Empty, physically recessed shell niche. A dark plate over an uncut wall
  // cannot describe its concavity and used to read as a painted black opening.
  ring(b,west,{x:-1.1,y:nicheY,z:faceZ,w:nicheW,h:nicheH,t:.20,d:.38,yaw:PI,pointed:false});
@@ -409,14 +465,71 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  b.raw(K('portada-principal','modern','stone'),niche,.92);
  b.box(west,-1.1,nicheY+.02,front+.35,nicheW,.16,.74);
  for(let i=1;i<12;i++){const theta=-PI/2+i*PI/12;let prev;for(let j=0;j<=18;j++){const p=shell(theta,j*PI/36);p[2]-=.035;if(prev)b.beam(west,prev,p,.025,.88,6);prev=p;}}
- for(const spread of[-3.2,-2.0,2.0,3.2]){const x=-1.1+spread;b.box(west,x,10.23,faceZ,.40,3.76,.54);b.box(west,x,8.46,faceZ,.68,.34,.70);b.box(west,x,11.99,faceZ,.70,.35,.72);}
- // The shallow paired scrolls and urns indicate the surviving silhouette,
- // without substituting new statues or invented carved iconography.
- for(const side of[-1,1]){const x=-1.1+side*4.08;for(let j=0;j<2;j++){let prev;for(let k=0;k<=22;k++){const angle=k*TAU/22,rr=.28*(1-k/29),p=[x+side*Math.cos(angle)*rr,8.95+j*.9+Math.sin(angle)*rr,faceZ-.24];if(prev)b.beam(west,prev,p,.060,.93,7);prev=p;}}b.cylinder(west,x,10.9,faceZ,.27,.42,.45,10);b.cylinder(west,x,11.30,faceZ,0,.24,.50,8);}
- // Broken segmental pediment with a central finial and small side pinnacles.
- for(const side of[-1,1]){let prev;for(let i=0;i<=20;i++){const a=(side<0?PI*.54:PI*.05)+i*PI*.41/20,p=[-1.1+2.80*Math.cos(a),12.37+1.45*Math.sin(a),faceZ-.12];if(prev)b.beam(west,prev,p,.16);prev=p;}}
- for(const x of[-4.5,2.3]){b.box(west,x,12.81,faceZ,.46,.42,.48);b.cylinder(west,x,13.32,faceZ,0,.27,.64,4);}
- b.cylinder(west,-1.1,14.19,faceZ,.22,.47,.65,10);b.cylinder(west,-1.1,14.68,faceZ,0,.20,.40,8);
+ for(const spread of[-3.2,-2.0,2.0,3.2]){
+  const x=-1.1+spread,inner=Math.abs(spread)<3;
+  b.box(west,x,10.02,faceZ,inner?.365:.415,3.32,inner?.475:.546);
+  b.box(west,x,8.46,faceZ,.64,.34,.68,0,.90);
+  b.box(west,x,8.65,faceZ,.71,.075,.735,0,.93);
+  compoundCapital(x,11.67,faceZ,inner?.83:.79);
+  if(inner){
+   // The two inner pilasters project a shorter rounded shoulder just
+   // below their capitals, distinct from the uninterrupted outer shafts.
+   const shoulder=new THREE.SphereGeometry(1,14,9);
+   b.geom(west,shoulder,new THREE.Matrix4().compose(new THREE.Vector3(x,11.28,faceZ-.16),new THREE.Quaternion(),new THREE.Vector3(.37,.121,.244)),.88);
+   shoulder.dispose();
+  }
+ }
+ // The side ornaments are backed by stone and seated on the same ledge.
+ // The documented fluted finials are represented without invented figures.
+ const finialBlank=new THREE.SphereGeometry(1,14,9);
+ const ornament=(x,y,z,sx,sy,sz,tint=.92,angle=0)=>b.geom(west,finialBlank,new THREE.Matrix4().compose(
+  new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),angle),new THREE.Vector3(sx,sy,sz)),tint);
+ for(const side of[-1,1]){
+  const x=-1.1+side*4.12,twin=-1.1+side*2.74;
+  b.box(west,twin,12.25,faceZ,2.52,.25,.81);b.box(west,twin,12.44,faceZ,2.65,.15,.93);
+  b.box(west,x,8.52,faceZ,.63,.36,.63,0,.91);
+  b.box(west,x,8.75,faceZ,.69,.12,.76);
+  b.box(west,x,8.95,faceZ,.42,.29,.51,0,.90);
+  b.box(west,x,9.133,faceZ,.55,.09,.65);
+  b.cylinder(west,x,9.30,faceZ,.145,.215,.23,10,.89);
+  ornament(x,9.61,faceZ-.06,.27,.25,.263,.91);
+  for(let i=0;i<8;i++){
+   const a=i*TAU/8;
+   ornament(x+.155*Math.cos(a),9.62,faceZ-.06+.147*Math.sin(a),.092,.217,.092,.89,-.30*Math.cos(a));
+  }
+  b.cylinder(west,x,9.86,faceZ,.224,.176,.13,10,.93);
+  b.cylinder(west,x,10.005,faceZ,.045,.155,.16,8,.88);
+  const trail=path([[0,8.73],[.23,8.79],[.43,9.17],[.48,9.53],[.44,10.23],[.37,10.79],[.235,10.68],[.14,10.33],[.19,9.95],[0,9.66]].map(([u,v])=>[side*u,v]));
+  const branch=-1.1+side*3.48;
+  shapeMesh(b,west,trail,branch,0,faceZ,.42,0,.90);
+  for(const [u,y,angle]of[[.16,9.10,.28],[.29,9.47,-.25],[.30,9.85,.29],[.31,10.15,-.41],[.31,10.41,.4],[.31,10.58,-.35]]){
+   ornament(branch+side*u,y,faceZ-.253,.099,.156,.073,.93,side*angle);
+  }
+  const cap=side>0?-1.1+3.62:-1.1-3.62,pyramid=-1.1+side*2.07;
+  b.box(west,cap,12.64,faceZ,.44,.28,.48);
+  b.cylinder(west,cap,12.88,faceZ,.085,.13,.21,10);
+  ornament(cap,13.07,faceZ,.149,.158,.146);
+  b.box(west,pyramid,12.62,faceZ,.47,.24,.49);
+  b.cylinder(west,pyramid,13.00,faceZ,0,.26,.56,4);
+ }
+ // Nested sandstone profiles arch over the upper panel; the side cornice
+ // terminates at the springing rather than crossing in front of this panel.
+ const crown=[],crownRims=[[2.15,1.52,-.126],[2.12,1.49,-.267],[2.047,1.412,-.362],[1.975,1.344,-.417],[1.907,1.276,-.368],[1.841,1.221,-.252]];
+ const crownAt=(a,[w,h,d])=>[-1.1+w*Math.cos(a),12.49+h*Math.sin(a),faceZ+d];
+ for(let i=0;i<42;i++)for(let j=1;j<crownRims.length;j++){
+  const a=i*PI/42,c=(i+1)*PI/42,L=crownRims[j-1],R=crownRims[j];
+  quad(crown,crownAt(a,L),crownAt(c,L),crownAt(c,R),crownAt(a,R));
+ }
+ b.raw(west,crown,.92);
+ b.box(west,-1.1,14.040,faceZ,.405,.159,.49);
+ b.cylinder(west,-1.1,14.25,faceZ,.085,.208,.28,10);
+ ornament(-1.1,14.53,faceZ,.254,.241,.25);
+ for(let i=0;i<10;i++){
+  const a=i*TAU/10;
+  ornament(-1.1+.154*Math.cos(a),14.53,faceZ+.154*Math.sin(a),.091,.222,.091,.87,-.20*Math.cos(a));
+ }
+ b.cylinder(west,-1.1,14.81,faceZ,0,.12,.14,9);
+ finialBlank.dispose();
  // Western stone cartouche: on the photograph the plaque is recessed behind
  // a thick carved border; it is not a plain oval tubular moulding. Motifs
  // below are an approximate foliate reading, not a tracing or new lettering.
