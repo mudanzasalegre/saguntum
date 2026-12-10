@@ -1,3 +1,4 @@
+import {penyaFront,emitPenyaFront} from './sagunto-sector21-penya-front.js';
 import {santRamonFront,emitSantRamonFront} from './sagunto-sector21-sant-ramon-fronts.js';
 import {alcoi7Front,emitAlcoi7Front} from './sagunto-sector21-alcoi7-front.js';
 import {applyContextFinish,setContextFinishReading} from './heritage-context-finish.js';
@@ -104,6 +105,10 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
     b.quad('plaster',[a.x,ya,a.z],[c.x,yc,c.z],[c.x,eave,c.z],[a.x,eave,a.z],scaleColor(facade,.96+noise(seed+i)*.08));
     const mx=(a.x+c.x)/2,mz=(a.z+c.z)/2,exposed=!occupied(mx+nx*.6,mz+nz*.6,String(r.id));
     if(!exposed||length<2.1||ring!==p)continue;
+    const penya=id==='berenguer-entorno'&&penyaFront(r.id,i,'berenguer');
+    if(penya&&emitPenyaFront({front:penya,a,b:c,sign,roofAt:()=>eave,groundAt:ground,emit:(points,tint)=>{
+      for(let j=1;j<points.length-1;j++)b.triangle('plaster',points[0],points[j],points[j+1],tint);
+    }}))continue; // penyaEsvaradora
     const sant=id==='calvario-caserio-oeste'&&santRamonFront(r.id,i,'calvario');
     if(sant&&emitSantRamonFront({front:sant,a,b:c,sign,roofAt:()=>eave,groundAt:ground,emit:(points,tint)=>{
       for(let j=1;j<points.length-1;j++)b.triangle('plaster',points[0],points[j],points[j+1],tint);

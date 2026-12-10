@@ -48,6 +48,7 @@ Base: [partes](inventario-partes.tsv) y [red](inventario-red.tsv) de la rama. So
 - **Alcoi 7 y 9, D5:** [dos fachadas hacia la calle](sector21-alcoi-7-9.md), comprobadas en ambos visores; la cubierta estrecha al norte del otro frente de la parcela del 9 sigue pendiente.
 - **Travessa de Sant Ramon, B4:** [cubierta trasera de unos 9 m²](sector21-sant-ramon-cubierta.md) recuperada en Atlas y ajustada en Simulador al faldón respaldado por el vuelo histórico.
 - **n’Amàlia Danés 5 y 10, C4:** [portón, arco de piedra y huecos documentados](sector21-amalia-danes-5-10.md), comprobados en Atlas y Simulador sin cambiar parcelas, cubiertas ni rasante.
+- **Penya Esvaradora 2A, C4:** [dos paños de la fachada norte](sector21-penya-2a.md), detallados y comprobados en los dos visores. El pavimento y los otros frentes del cruce siguen pendientes.
 - **Cubiertas a revisar:** 39 recuperadas, una ya representada y 24 pendientes de las 64 cribadas. Sector 21 en curso; sector 20 en pausa; **0/12**. Sin cambios en el Site ni Unreal.
 
 ## Sector 20 · Santa Anna y ladera
