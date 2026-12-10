@@ -1,3 +1,4 @@
+import {santRamonFront,emitSantRamonFront} from './sagunto-sector21-sant-ramon-fronts.js';
 import {alcoi7Front,emitAlcoi7Front} from './sagunto-sector21-alcoi7-front.js';
 import {alcoi9Front,emitAlcoi9Front} from './sagunto-sector21-alcoi9-front.js';
 import {bon12Front,emitBon12Front} from './sagunto-sector21-bon12.js';
@@ -76,6 +77,8 @@ const bon14Edges={
 };
 
 export function sector21Front(id,edge,viewer='atlas'){
+ const sant=santRamonFront(id,edge,viewer);
+ if(sant)return sant;
  const alcoi7=alcoi7Front(id,edge,viewer);
  if(alcoi7)return alcoi7;
  const alcoi9=alcoi9Front(id,edge,viewer);
@@ -128,6 +131,7 @@ export function sector21Front(id,edge,viewer='atlas'){
 }
 
 export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
+ if(front?.key==='santRamon6'||front?.key==='santRamon10')return emitSantRamonFront({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='alcoi7')return emitAlcoi7Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='alcoi9')return emitAlcoi9Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='bon12')return emitBon12Front({front,a,b,sign,roofAt,groundAt,emit});
