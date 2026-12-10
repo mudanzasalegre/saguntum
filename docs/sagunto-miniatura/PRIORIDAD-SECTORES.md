@@ -50,9 +50,10 @@ Base: [partes](inventario-partes.tsv) y [red](inventario-red.tsv) de la rama. So
 - **n’Amàlia Danés 5 y 10, C4:** [portón, arco de piedra y huecos documentados](sector21-amalia-danes-5-10.md), comprobados en Atlas y Simulador sin cambiar parcelas, cubiertas ni rasante.
 - **Penya Esvaradora 2A, C4:** [dos paños de la fachada norte](sector21-penya-2a.md), detallados y comprobados en los dos visores. El pavimento y los otros frentes del cruce siguen pendientes.
 - **Sant Tomeu, C4:** [frentes de los números 2 a 4](sector21-sant-tomeu-2-4.md) en ambos visores; balcón de esquina y marco gótico identificado. No se da por recorrida ni cerrada la placeta.
-- **Doctor Palos 24, A1:** [alzados de los juzgados hacia la avenida](sector21-doctor-palos-24.md) en los dos visores. El lateral y los pasos de Roma no se dan por cerrados.
-- **Cubierta delantera de Doctor Palos 24, A1:** [unos 214 m² de faldones y limatesas](sector21-doctor-palos-24-cubierta.md) verificados en ambos visores; se mantienen las terrazas posteriores y quedan por revisar los pasos de Roma.
+- **Doctor Palos 24, A1:** [alzados de los juzgados hacia la avenida](sector21-doctor-palos-24.md) en los dos visores. Queda pendiente el lateral del edificio.
+- **Cubierta delantera de Doctor Palos 24, A1:** [unos 214 m² de faldones y limatesas](sector21-doctor-palos-24-cubierta.md) verificados en ambos visores; se mantienen las terrazas posteriores.
 - **Doctor Palos × Roma, A1/B1:** [pasos oeste y norte](sector21-roma-pasos.md) contrastados y modelados en ambos visores; se mantienen el brazo sur y las rutas.
+- **Doctor Palos y Roma, A1/B1:** [Cinco cubiertas, unos 1.088 m²](sector21-roma-cubiertas.md), verificadas en los dos visores. Se mantienen los patios y las fachadas; la pasada a pie es parcial.
 - **Cubiertas a revisar:** 39 recuperadas, una ya representada y 24 pendientes de las 64 cribadas. Sector 21 en curso; sector 20 en pausa; **0/12**. Sin cambios en el Site ni Unreal.
 
 ## Sector 20 · Santa Anna y ladera

@@ -14,12 +14,13 @@ export function roofFabric({rings,profile,roof,height,groundHigh,rect,style,lid,
   const triangles=ShapeUtils.triangulateShape(rings[0].map(([x,z])=>new Vector2(x,z)),
     rings.slice(1).map(r=>r.map(([x,z])=>new Vector2(x,z))));
   if(section){
-    const sheet=lid.clone().lerp(lid.clone().set('#d9dcd7'),.45);
+    const tiled=section.finish==='tile';
+    const sheet=tiled?lid:lid.clone().lerp(lid.clone().set('#d9dcd7'),.45);
     const flashing=sheet.clone().multiplyScalar(.79);
     section.emit(triangles.map(tri=>tri.map(i=>all[i])),(points,heights,kind)=>{
-      face(points,heights,kind==='step'?0:4,kind==='step'?flashing:kind==='rear'?lid:sheet,kind==='step'?-1:-2);
+      face(points,heights,kind==='step'?0:tiled?5:4,kind==='step'?flashing:kind==='rear'?lid:sheet,kind==='step'?-1:-2);
     });
-    return {at:section.at,wallAt:section.wallAt,cuts:section.cuts,crest:null,rim:false,surface:4,deck:section.rear(),
+    return {at:section.at,wallAt:section.wallAt,cuts:section.cuts,crest:null,rim:false,surface:tiled?5:4,deck:section.rear(),
       keepRimAt:p=>section.rear()<roof-.32&&!section.inside(p)};
   }
   if(absolutePlane){

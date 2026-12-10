@@ -1,3 +1,5 @@
+import {isRomaAtlasParentRoof,remainingRomaAtlasRoof} from './sagunto-sector21-roma-parent-roof.js';
+import {hasRomaRoofPart,romaRoof} from './sagunto-sector21-roma-roof.js';
 import {PALOS24_PART,palos24Roof} from './sagunto-sector21-palos24-roof.js';
 import {sangNovaRoof} from './sagunto-sector21-sang-nova-roof.js';
 import {andreu14Front,emitAndreu14Front,andreu14StreetGeometry} from './sagunto-sector21-andreu14-front.js';
@@ -234,6 +236,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const facadeColors=['#ddc7a3','#f0dfc4','#d5b789','#ede0c9','#cdb894','#e0c6a6','#e8d2b0','#d0c4b2'];
   const roofColors=['#a65c43','#ad654a','#b77455','#bc7050','#95604b','#c37c58','#af5b40'];
   let buildingCount=0,petresHistoricalHeightCount=0,measuredHeights=0,levelHeights=0,cadastralLevelHeights=0,surfaceHeights=0,sampledRoofs=0,contextFacades=0,terrainRoofCorrections=0,maximumRoofCorrectionM=0;
+  let emitRomaParent=null;const drawnRomaRoofs=new Set();
   for(const source of data.buildings||[]) {
     const trimmed=sector20VisualBuilding(source);if(!trimmed)continue;
     const b=data.title?trimmed:piVisualFootprint(trimmed);
@@ -295,13 +298,15 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const plane=!data.title&&b.id===SANT_RAMON_REAR_PART?santRamonRearRoof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,atlasToUtm):null;
     const roofY=plane?.peak??localRoof??palmera?.peak??stockRoofY;
     const palosSection=!data.title&&part&&b.id===PALOS24_PART?palos24Roof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,stockRoofY,atlasToUtm,stockRoofY+.08):null;
+    const measuredSection=palosSection||(!data.title&&part&&hasRomaRoofPart(b.id)?romaRoof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,stockRoofY,atlasToUtm):null);
     if(stockRoofY>estimatedRoofY+.001){terrainRoofCorrections++;maximumRoofCorrectionM=Math.max(maximumRoofCorrectionM,stockRoofY-estimatedRoofY);}
-    let shapedRoof=(plane||palosSection)&&drawSaguntoRoof({part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,
-      buffer:roofRed?roofBuffer:flatRoofBuffer,absolutePlane:plane?.at,section:palosSection});
+    let shapedRoof=(plane||measuredSection)&&drawSaguntoRoof({part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,
+      buffer:roofRed||measuredSection?.finish==='tile'?roofBuffer:flatRoofBuffer,absolutePlane:plane?.at,section:measuredSection});
+    if(shapedRoof&&measuredSection?.finish==='tile')drawnRomaRoofs.add(b.id);
     const wall=part?.style.family===2?brickWalls:wallBuffer;
     if(part){
       fabricStats.parts++;if(part.year)fabricStats.years++;
-      if(!plane&&!palosSection)shapedRoof=localRoof===null&&documentedRoof===undefined&&drawSaguntoRoof({part:palmera?{...part,profile:palmera.profile}:part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
+      if(!plane&&!measuredSection)shapedRoof=localRoof===null&&documentedRoof===undefined&&drawSaguntoRoof({part:palmera?{...part,profile:palmera.profile}:part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
       if(shapedRoof){if(plane||part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
     }
     buildingGrid.add(box,{p},7);buildingCount++;
@@ -350,7 +355,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         if(edgeMask?.includes('c'))fabricStats.courtEdges++;
         const roofAt=t=>shapedRoof?shapedRoof.at([a.x+(c.x-a.x)*t,a.z+(c.z-a.z)*t]):roofY;
         const wallSpan=(lo,hi)=>{
-          const sectionAt=palosSection?.wallAt([a.x+(c.x-a.x)*(lo+hi)/2,a.z+(c.z-a.z)*(lo+hi)/2]);
+          const sectionAt=measuredSection?.wallAt([a.x+(c.x-a.x)*(lo+hi)/2,a.z+(c.z-a.z)*(lo+hi)/2]);
           const wallTop=sectionAt?u=>sectionAt([a.x+(c.x-a.x)*u,a.z+(c.z-a.z)*u]):roofAt;
           const left=[a.x+(c.x-a.x)*lo,bottomA+(bottomC-bottomA)*lo,a.z+(c.z-a.z)*lo];
           const right=[a.x+(c.x-a.x)*hi,bottomA+(bottomC-bottomA)*hi,a.z+(c.z-a.z)*hi];
@@ -360,8 +365,8 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
               [right[0],roofY+.4,right[2]],[left[0],roofY+.4,left[2]],facade.clone().multiplyScalar(1.03));
         };
         const da=shapedRoof?.crest?.([a.x,a.z]),db=shapedRoof?.crest?.([c.x,c.z]);
-        if(palosSection){
-          const cuts=[0,...palosSection.cuts([a.x,a.z],[c.x,c.z]),1];
+        if(measuredSection){
+          const cuts=[0,...measuredSection.cuts([a.x,a.z],[c.x,c.z]),1];
           for(let j=1;j<cuts.length;j++)wallSpan(cuts[j-1],cuts[j]);
         }else if(da*db<0){const split=da/(da-db);wallSpan(0,split);wallSpan(split,1);}else wallSpan(0,1);
         if(drawnCrist||drawnGilet||drawnCasa)continue;
@@ -423,16 +428,26 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       tri(wallBuffer,[a.x,roofY,a.z],ra,[d.x,roofY,d.z],facade);
       tri(wallBuffer,[b.x,roofY,b.z],[c.x,roofY,c.z],rb,facade);
     } else {
-      const triangles=THREE.ShapeUtils.triangulateShape(p.map(v=>new THREE.Vector2(v.x,-v.z)),holes.map(r=>r.map(v=>new THREE.Vector2(v.x,-v.z)))),allPoints=rings.flat();
+
       const isTile=surface<900&&(b.roofColor?roofRed:rand()>.55), buffer=isTile?roofBuffer:flatRoofBuffer;
       const rc=b.roofColor?roof:isTile?roof:facade.clone().multiplyScalar(.84+rand()*.10);
-      for(const t of triangles)tri(buffer,...t.map(i=>[allPoints[i].x,roofY+.08,allPoints[i].z]),rc);
+      const emitCover=([outline,...voids])=>{
+        const triangles=THREE.ShapeUtils.triangulateShape(outline.map(v=>new THREE.Vector2(v.x,-v.z)),voids.map(r=>r.map(v=>new THREE.Vector2(v.x,-v.z)))),allPoints=[outline,...voids].flat();
+        for(const t of triangles)tri(buffer,...t.map(i=>[allPoints[i].x,roofY+.08,allPoints[i].z]),rc);
+      };
+      if(!data.title&&isRomaAtlasParentRoof(b))emitRomaParent=()=>{
+        const clipped=remainingRomaAtlasRoof(b,drawnRomaRoofs);
+        if(!clipped)emitCover(rings);
+        else for(const shapes of clipped)emitCover(shapes.map(r=>cleanPolygon(r,project)));
+      };
+      else emitCover(rings);
       // A low stone parapet turns flat footprints into Mediterranean roof terraces.
       if(localRoof===null&&documentedRoof===undefined&&!isTile&&surface<1800)for(const ring of rings)for(let i=0;i<ring.length;i++){
         const a=ring[i],b=ring[(i+1)%ring.length];quad(trimBuffer,[a.x,roofY,a.z],[b.x,roofY,b.z],[b.x,roofY+.4,b.z],[a.x,roofY+.4,a.z],facade.clone().multiplyScalar(1.03));
       }
     }
   }
+  emitRomaParent?.();
   const wallMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.94,side:THREE.DoubleSide});
   const contextWallMat=new THREE.MeshStandardMaterial({vertexColors:true,map:contextFacadeTexture(),roughness:.92,side:THREE.DoubleSide});
   const tileMat=new THREE.MeshStandardMaterial({vertexColors:true,map:tileTexture(),roughness:.98,side:THREE.DoubleSide});

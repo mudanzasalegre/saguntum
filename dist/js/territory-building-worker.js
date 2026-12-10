@@ -1,3 +1,4 @@
+import {romaRoof} from './sagunto-sector21-roma-roof.js';
 import {palos24Roof} from './sagunto-sector21-palos24-roof.js';
 import {santRamonRearRoof} from './sagunto-sector21-sant-ramon-roof.js';
 import {sangNovaRoof} from './sagunto-sector21-sang-nova-roof.js';
@@ -87,6 +88,7 @@ function build(buildings,overview,profiles,fine=false){
     const terrace=!overview?palmeraTerrace(b.id,x,z,ground.at(-1)):null;
     const plane=!overview?santRamonRearRoof(b.id,rings,ground.at(-1)):null;
     const palosSection=!overview?palos24Roof(b.id,rings,ground.at(-1),stockRoof,undefined,stockRoof-(style.family!==3?.34:0)):null;
+    const measuredSection=palosSection||(!overview?romaRoof(b.id,rings,ground.at(-1),stockRoof):null);
     const localRoof=!overview?sangNovaRoof(b.id,x,z,ground.at(-1)):null,roof=plane?.peak??localRoof??palmera?.peak??terrace?.peak??stockRoof;
     const platform=saguntoB4Exterior(b.id);
     const wall=new Color(platform?.wall||style.finish),recess=wall.clone().multiplyScalar(.62),lid=new Color(platform?.roof||b.roofColor||roofPalette[style.seed%4]);
@@ -112,7 +114,7 @@ function build(buildings,overview,profiles,fine=false){
       points.forEach((p,i)=>roofPoint(p,heights[i],surface,color,family));
       for(let j=1;j<points.length-1;j++)indices.push(start,start+j+1,start+j);
     };
-    const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face,terrace,allowRim:localRoof===null,absolutePlane:plane?.at,section:palosSection});
+    const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face,terrace,allowRim:localRoof===null,absolutePlane:plane?.at,section:measuredSection});
     if(!overview&&b.id===ESCOLA_SOLAR_PART&&!observedProfile&&!pitched){
       emitEscolaSolar({id:b.id,deckAt:()=>cover.deck,
         contains:(x,z)=>insideRing(x,z,outer)&&!rings.slice(1).some(r=>insideRing(x,z,r)),
