@@ -19,6 +19,14 @@ const surfaces={asphalt:0,paved:0,paving_stones:3,concrete:3,'concrete:plates':1
   unhewn_cobblestone:4,cobblestone:4,dirt:2,earth:2,ground:2,unpaved:2,compacted:2,
   gravel:5,fine_gravel:5,pebblestone:5,rock:5,wood:6,sand:7};
 
+// Local finish reference: Abril between Palmera and the widening by No. 14.
+const abrilSettPoints=[[3333.1,-783.6],[3326.0,-788.6],[3295.2,-794.7]];
+export function usesAbrilSett(f){
+  return f?.id==='163568660:1'&&f.kind==='living_street'&&f.width===4&&
+    f.surface==null&&!f.offset&&!f.deck&&!f.bridge&&!f.tunnel&&
+    f.points?.length===abrilSettPoints.length&&
+    f.points.every(([x,z],i)=>x===abrilSettPoints[i][0]&&z===abrilSettPoints[i][1]);
+}
 function profile(f){
   if(f.kind==='rail')return [5,2];
   if(f.kind==='riverbed')return [7,0];
@@ -27,7 +35,7 @@ function profile(f){
   if(palePalanciaRamp(f))return [2,10];
   const alternative=['footway','pedestrian','square'].includes(f.kind)?3:['path','track'].includes(f.kind)?2:0;
   const marking=f.car&&!f.oneway&&f.width>=6&&['primary','secondary','tertiary','trunk'].includes(f.kind);
-  return [surfaces[f.surface]??alternative,marking?1:f.car?(f.oneway?8:9):0];
+  return [usesAbrilSett(f)?4:surfaces[f.surface]??alternative,marking?1:f.car?(f.oneway?8:9):0];
 }
 
 export function streetMaterial(){
