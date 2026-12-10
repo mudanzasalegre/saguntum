@@ -32,11 +32,11 @@ export function saguntoPart(fabric,b,h){
  return {style,year,edges:edges.split('/'),portal,profile};
 }
 
-export function drawSaguntoRoof({part,p,holes,area,roofY,groundHigh,h,tile,roof,tri,buffer}){
- let profile=part.profile;
+export function drawSaguntoRoof({part,p,holes,area,roofY,groundHigh,h,tile,roof,tri,buffer,absolutePlane=null}){
+ let profile=part?.profile;
  const x=(Math.min(...p.map(v=>v.x))+Math.max(...p.map(v=>v.x)))*.5;
  const z=(Math.min(...p.map(v=>v.z))+Math.max(...p.map(v=>v.z)))*.5;
- if(!profile){
+ if(!profile&&!absolutePlane){
   // A warm tile cover plus a narrow, nearly rectangular pre-1950 footprint
   // supports a representative two-slope form. All non-qualifying parts keep
   // the solar terrace or documented footprint, including every courtyard.
@@ -53,7 +53,7 @@ export function drawSaguntoRoof({part,p,holes,area,roofY,groundHigh,h,tile,roof,
   profile=[nx,nz,(lo+hi)*.5,Math.min(.36,4.2/width)];
  }
  const rings=[p,...holes].map(ring=>ring.map(v=>[v.x,v.z]));
- const result=roofFabric({rings,profile,style:part.style,lid:roof,rect:null,x,z,roof:roofY,height:h,groundHigh,
+ const result=roofFabric({rings,profile,style:part?.style,lid:roof,rect:null,x,z,roof:roofY,height:h,groundHigh,absolutePlane,
   face(points,elevations){
    for(let i=1;i<points.length-1;i++){
     const verts=[0,i,i+1].map(k=>[points[k][0],elevations[k],points[k][1]]);

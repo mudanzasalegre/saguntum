@@ -46,7 +46,8 @@ Base: [partes](inventario-partes.tsv) y [red](inventario-red.tsv) de la rama. So
 - **Sang Nova, E5:** [pequeño cuerpo de cubierta](sector21-sang-nova-cubierta.md) recuperado en Atlas y ajustado a la misma referencia histórica en los dos visores.
 - **Travessa de Sant Ramon 6 y 10, B4:** [frentes sobre las dos piezas existentes](sector21-travessa-sant-ramon-6-10.md), verificados en ambos visores; rellanos, escalones y las dos cubiertas contrastadas quedan por resolver.
 - **Alcoi 7 y 9, D5:** [dos fachadas hacia la calle](sector21-alcoi-7-9.md), comprobadas en ambos visores; la cubierta estrecha al norte del otro frente de la parcela del 9 sigue pendiente.
-- **Cubiertas a revisar:** 38 recuperadas, una ya representada y 25 pendientes de las 64 cribadas. Sector 21 en curso; sector 20 en pausa; **0/12**. Sin cambios en el Site ni Unreal.
+- **Travessa de Sant Ramon, B4:** [cubierta trasera de unos 9 m²](sector21-sant-ramon-cubierta.md) recuperada en Atlas y ajustada en Simulador al faldón respaldado por el vuelo histórico.
+- **Cubiertas a revisar:** 39 recuperadas, una ya representada y 24 pendientes de las 64 cribadas. Sector 21 en curso; sector 20 en pausa; **0/12**. Sin cambios en el Site ni Unreal.
 
 ## Sector 20 · Santa Anna y ladera
 

@@ -13,7 +13,8 @@ import {createBonSuccesAtlasSidewalk} from './sagunto-bon-succes-sidewalk.js';
 import {createGiletSidewalk} from './sagunto-gilet-sidewalk.js';
 import {PALANCIA_RAMP_CONTACT,palanciaRampWeight,drapePalanciaRamp} from './sagunto-palancia-ramp.js';
 import {SANTS_RING,createSantsRing,replacesSantsRing,santsApproachAsphalt} from './sagunto-sants-ring.js';
-import {utmToAtlas} from './sagunto-urban-extension.js';
+import {atlasToUtm,utmToAtlas} from './sagunto-urban-extension.js';
+import {SANT_RAMON_REAR_PART,santRamonRearRoof} from './sagunto-sector21-sant-ramon-roof.js';
 import {sector20VisualBuilding,createGiletFrontage} from './sagunto-sector20-continuidad.js';
 import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blaves.js';
@@ -283,14 +284,16 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const groundHigh=Math.max(...visibleGround),stockRoofY=Math.max(estimatedRoofY,groundHigh+.45);
     const palmera=part&&!data.title?palmeraRoof(b.id,(box.minX+box.maxX)*.5,(box.minZ+box.maxZ)*.5,groundHigh,ringProject):null;
     const localRoof=!data.title?sangNovaRoof(b.id,(box.minX+box.maxX)*.5,(box.minZ+box.maxZ)*.5,groundHigh,ringProject):null;
-    const roofY=localRoof??palmera?.peak??stockRoofY;
+    const plane=!data.title&&b.id===SANT_RAMON_REAR_PART?santRamonRearRoof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,atlasToUtm):null;
+    const roofY=plane?.peak??localRoof??palmera?.peak??stockRoofY;
     if(stockRoofY>estimatedRoofY+.001){terrainRoofCorrections++;maximumRoofCorrectionM=Math.max(maximumRoofCorrectionM,stockRoofY-estimatedRoofY);}
-    let shapedRoof=null;
+    let shapedRoof=plane&&drawSaguntoRoof({part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,
+      buffer:roofRed?roofBuffer:flatRoofBuffer,absolutePlane:plane.at});
     const wall=part?.style.family===2?brickWalls:wallBuffer;
     if(part){
       fabricStats.parts++;if(part.year)fabricStats.years++;
-      shapedRoof=localRoof===null&&documentedRoof===undefined&&drawSaguntoRoof({part:palmera?{...part,profile:palmera.profile}:part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
-      if(shapedRoof){if(part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
+      if(!plane)shapedRoof=localRoof===null&&documentedRoof===undefined&&drawSaguntoRoof({part:palmera?{...part,profile:palmera.profile}:part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
+      if(shapedRoof){if(plane||part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
     }
     buildingGrid.add(box,{p},7);buildingCount++;
     for(const ring of rings){
@@ -354,7 +357,8 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         detailsOnEdge({part,edge:i,a,b:c,sign:ringSign,heightAt,base,roofAt:palmera?()=>stockRoofY:roofAt,detailed:detailed(cx,cz),court:ring!==p,h,balconyLimit,quad:faceQuad,joinery,trim:trimBuffer,stats:fabricStats});
         continue;
       }
-      faceQuad(textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,roofY,c.z],[a.x,roofY,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(roofY-base)/12,0,(roofY-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
+      const [topA,topC]=plane?[plane.at([a.x,a.z]),plane.at([c.x,c.z])]:[roofY,roofY];
+      faceQuad(textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,topC,c.z],[a.x,topA,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(topC-base)/12,0,(topA-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
       if(drawnCrist||drawnGilet||drawnCasa)continue;
       // Small, deep window openings add scale without separate meshes.
       if(detailed(cx,cz)&&surface<3000&&l>4&&l<90&&h>=5) {

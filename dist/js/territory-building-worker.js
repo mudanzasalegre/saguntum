@@ -1,3 +1,4 @@
+import {santRamonRearRoof} from './sagunto-sector21-sant-ramon-roof.js';
 import {sangNovaRoof} from './sagunto-sector21-sang-nova-roof.js';
 import {palmeraRoof,palmeraTerrace} from './sagunto-sector21-palmera-roof.js';
 import {ESCOLA_SOLAR_PART,emitEscolaSolar} from './sagunto-escola-solar.js';
@@ -83,12 +84,13 @@ function build(buildings,overview,profiles,fine=false){
     const x=(minX+maxX)/2,z=(minZ+maxZ)/2,style=buildingStyle(b,x,z,height,fabric?.[4]);
     const palmera=!overview?palmeraRoof(b.id,x,z,ground.at(-1)):null;
     const terrace=!overview?palmeraTerrace(b.id,x,z,ground.at(-1)):null;
-    const localRoof=!overview?sangNovaRoof(b.id,x,z,ground.at(-1)):null,roof=localRoof??palmera?.peak??terrace?.peak??stockRoof;
+    const plane=!overview?santRamonRearRoof(b.id,rings,ground.at(-1)):null;
+    const localRoof=!overview?sangNovaRoof(b.id,x,z,ground.at(-1)):null,roof=plane?.peak??localRoof??palmera?.peak??terrace?.peak??stockRoof;
     const platform=saguntoB4Exterior(b.id);
     const wall=new Color(platform?.wall||style.finish),recess=wall.clone().multiplyScalar(.62),lid=new Color(platform?.roof||b.roofColor||roofPalette[style.seed%4]);
     const begin=indices.length;
-    const pitched=localRoof===null&&documentedRoof===undefined&&rings.length===1&&ridge(outer,b,lid);
-    const observedProfile=palmera?.profile??(localRoof===null&&documentedRoof===undefined?fabric?.[3]:null);
+    const pitched=!plane&&localRoof===null&&documentedRoof===undefined&&rings.length===1&&ridge(outer,b,lid);
+    const observedProfile=palmera?.profile??(!plane&&localRoof===null&&documentedRoof===undefined?fabric?.[3]:null);
     const eaves=palmera||terrace?stockRoof:!observedProfile&&pitched?roof-pitched.rise:roof,outerEdges=[],edgeKinds=[];
     const wallHeight=eaves-floor,storeys=Math.max(1,Math.round(wallHeight/style.storey));
     style.storey=wallHeight/storeys;
@@ -108,7 +110,7 @@ function build(buildings,overview,profiles,fine=false){
       points.forEach((p,i)=>roofPoint(p,heights[i],surface,color,family));
       for(let j=1;j<points.length-1;j++)indices.push(start,start+j+1,start+j);
     };
-    const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face,terrace,allowRim:localRoof===null});
+    const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face,terrace,allowRim:localRoof===null,absolutePlane:plane?.at});
     if(!overview&&b.id===ESCOLA_SOLAR_PART&&!observedProfile&&!pitched){
       emitEscolaSolar({id:b.id,deckAt:()=>cover.deck,
         contains:(x,z)=>insideRing(x,z,outer)&&!rings.slice(1).some(r=>insideRing(x,z,r)),
