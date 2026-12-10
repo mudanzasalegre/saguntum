@@ -98,7 +98,12 @@ class Batch{
  finish(group){
   const textures={stone:texture('stone'),brick:texture('brick'),tiles:texture('tiles'),floor:texture('floor')},materials=[],geometries=[];
   for(const[key,arr]of this.parts){
-   const[component,period,kind]=key.split('|'),def=MATERIALS[kind],m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,transparent:!!def.transparent,opacity:def.opacity??1,vertexColors:true,side:THREE.DoubleSide});
+   const[component,period,kind]=key.split('|'),paleGlass=kind==='glass'&&['traceria-abside','cabecera-lateral'].includes(component);
+   // The photographed east lights read as pale diffuse panes, not as open
+   // orange holes. Keep the existing tinted glass everywhere else.
+   const def=paleGlass?{color:'#d9e3de',roughness:.52,transparent:true,opacity:.83}:MATERIALS[kind],
+    m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,transparent:!!def.transparent,opacity:def.opacity??1,vertexColors:true,side:THREE.DoubleSide,
+     ...(paleGlass?{emissive:'#adc6bf',emissiveIntensity:.15}:{})});
    const g=new THREE.BufferGeometry();for(const[name,a,size]of[['position',arr.p,3],['normal',arr.n,3],['uv',arr.u,2],['color',arr.c,3]])g.setAttribute(name,new THREE.Float32BufferAttribute(a,size));g.computeBoundingBox();g.computeBoundingSphere();
    const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;
    mesh.userData={santaMariaFabric:true,component,period,materialKind:kind,baseColor:m.color.clone(),baseMap:m.map,sourceKeys:['sm-cabrera-1987','sm-zaragoza-2000','sm-turismo'],dimensionStatus:'Approximate visual / plan registration; not a measured elevation'};
@@ -141,11 +146,46 @@ function star(b,k,x,y,z,r,points=5,yaw=0){
  const coords=[];for(let i=0;i<points;i++){const a=TAU*i/points;coords.push([Math.sin(a)*r,Math.cos(a)*r]);}
  const step=points===8?3:2;for(let i=0;i<points;i++){const a=coords[i],c=coords[(i+step)%points],[ax,az]=onFace(x,z,yaw,a[0]),[cx,cz]=onFace(x,z,yaw,c[0]);b.beam(k,[ax,y+a[1],az],[cx,y+c[1],cz],.048,.96,6);}
 }
-function traceriedWindow(b,k,{x,y,z,w,h,yaw=0,starPoints=0,mullions=1,glazed=true}){
+function traceriedWindow(b,k,{x,y,z,w,h,yaw=0,starPoints=0,mullions=1,glazed=true,apseTracery=false}){
  ring(b,k,{x,y,z,w,h,t:.18,d:.20,yaw});const inner=b.key(k.split('|')[0],k.split('|')[1],'trim');
  const split=h-w*.8;for(let i=1;i<=mullions;i++){const u=-w/2+i*w/(mullions+1),[xx,zz]=onFace(x,z,yaw,u,.02);b.box(inner,xx,y+split/2,zz,.085,split,.14,yaw);}
  if(starPoints){const[xx,zz]=onFace(x,z,yaw,0,.04),cy=y+h-w*.55,r=w*.29,g=new THREE.TorusGeometry(r,.055,6,28),m=new THREE.Matrix4().makeRotationY(yaw);m.setPosition(xx,cy,zz);b.geom(inner,g,m);g.dispose();star(b,inner,xx,cy,zz,r*.84,starPoints,yaw);}
  else {const lobes=mullions+1;for(let j=0;j<lobes;j++){const u=-w/2+(j+.5)*w/lobes,[xx,zz]=onFace(x,z,yaw,u,.04);ring(b,inner,{x:xx,y:y+split-.15,z:zz,w:w/lobes*.88,h:w/lobes*.9,t:.065,d:.12,yaw});}}
+ if(apseTracery){
+  // The documented openings in the polygonal head show two tiers of
+  // paired lobes under each star, and a trefoil shoulder over each light.
+  // Local proportions are a visual reconstruction, not glass dimensions.
+  const front=(u,v,d=.066)=>{const [xx,zz]=onFace(x,z,yaw,u,d);return[xx,y+v,zz];};
+  for(const side of[-1,1]){
+   const u=side*w*.229;
+   for(const [t,n,r]of[[1.097,3,.166],[1.435,4,.171]]){
+    const y0=h-t*w,band=[],N=48;
+    const ringPoint=(a,stage)=>{
+     const cut=r*(.77+.22*Math.cos(n*(a-PI/2)));
+     const outer=n===3?.199:.204;
+     const [rad,d]=[[outer,.030],[outer,.070],[outer-.015,.105],[cut+.013,.105],[cut,.073],[cut,.031]][stage];
+     return front(u+w*rad*Math.cos(a),y0+w*rad*Math.sin(a),d);
+    };
+    for(let i=0;i<N;i++)for(let j=1;j<6;j++){
+     const a=i*TAU/N,c=(i+1)*TAU/N;
+     quad(band,ringPoint(a,j-1),ringPoint(c,j-1),ringPoint(c,j),ringPoint(a,j));
+    }
+    b.raw(inner,band,.93);
+   }
+   const v=h-w*1.84;
+   const curve=new THREE.CatmullRomCurve3([
+    [-.208,0],[-.181,.070],[-.134,.115],[-.088,.107],[-.069,.174],[0,.225],
+    [.069,.174],[.088,.107],[.134,.115],[.181,.070],[.208,0]
+   ].map(([dx,dy])=>new THREE.Vector3(...front(u+dx*w,v+dy*w,.077))));
+   const g=new THREE.TubeGeometry(curve,48,.018*w,8,false);
+   b.geom(inner,g,ID,.94);g.dispose();
+   for(let j=1,stop=h-w*1.93;j<=9;j++){
+    const vv=stop*j/10;
+    const [px,pz]=onFace(x,z,yaw,u,.022);
+    b.box(inner,px,y+vv,pz,w*.464,.024,.038,yaw,.51);
+   }
+  }
+ }
  if(glazed)shapeMesh(b,b.key(k.split('|')[0],k.split('|')[1],'glass'),path(arch(w-.08,h-.08)),x,y+.04,z,.018,yaw);
 }
 function flatSolid(b,k,poly,y,h,tint=1){const shape=path(poly.map(([x,z])=>[x,-z])),g=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false,steps:1});g.rotateX(-PI/2);g.translate(0,y,0);b.geom(k,g,ID,tint);g.dispose();}
@@ -338,7 +378,7 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  for(let i=0;i<apse.length-1;i++){
   const a=apse[i],d=apse[i+1],dx=d[0]-a[0],dz=d[1]-a[1],w=Math.hypot(dx,dz),yaw=Math.atan2(-dz,dx),x=(a[0]+d[0])/2,z=(a[1]+d[1])/2,has=facetWindows.includes(i),ww=i===2?2.8:2.35;
   wall(b,K('abside','medieval','stone'),{x,z,w,h:25,d:.95,yaw,holes:has?[{w:ww,h:17.3,y:3.35}]:[{w:w-1.55,h:16.8,y:.12}]});
-  if(has){const nx=Math.sin(yaw),nz=Math.cos(yaw);traceriedWindow(b,K('traceria-abside','medieval','trim'),{x:x+nx*.49,y:3.35,z:z+nz*.49,w:ww,h:17.3,yaw,starPoints:i===2?5:8,mullions:1});recordOpening('ventanal-abside-'+i,x+nx*1.2,10,z+nz*1.2,yaw,ww-.3,10,2.6);}
+  if(has){const nx=Math.sin(yaw),nz=Math.cos(yaw);traceriedWindow(b,K('traceria-abside','medieval','trim'),{x:x+nx*.49,y:3.35,z:z+nz*.49,w:ww,h:17.3,yaw,starPoints:i===2?5:8,mullions:1,apseTracery:true});recordOpening('ventanal-abside-'+i,x+nx*1.2,10,z+nz*1.2,yaw,ww-.3,10,2.6);}
   b.box(K('abside','mixed','trim'),x,25.02,z,w+.12,.28,1.12,yaw);
  }
  for(const[x,z]of[[-8.2,14.85],[-4.9,18.15],[2.5,18.9],[5.8,14.85]]){
