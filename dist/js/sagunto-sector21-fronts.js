@@ -1,3 +1,5 @@
+import {palmeraEndFront,emitPalmeraEndFront} from './sagunto-sector21-palmera-front.js';
+
 // Documented sector 21 fronts matched to exact cadastral parts and street edges.
 // References: PEPCHAS Tome I, cadastral photography and the corresponding sector notes.
 // Approximate elevational proportions only: solid walls and roofs are unchanged.
@@ -54,6 +56,8 @@ const bon14Edges={
 };
 
 export function sector21Front(id,edge,viewer='atlas'){
+ const palmera=palmeraEndFront(id,edge,viewer);
+ if(palmera)return palmera;
  const bon14=bon14Edges[viewer]?.[id]?.[edge];
  if(bon14)return bon14;
  if(id===bon7)return bon7Edges[viewer]?.[edge]??null;
@@ -64,6 +68,7 @@ export function sector21Front(id,edge,viewer='atlas'){
 }
 
 export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
+ if(front?.key==='palmeraEnd')return emitPalmeraEndFront({front,a,b,sign,roofAt,groundAt,emit});
  const length=Math.hypot(b.x-a.x,b.z-a.z);
  if(!front||length<front.min||length>front.max)return 0;
  const nx=(b.z-a.z)*sign/length,nz=-(b.x-a.x)*sign/length;
