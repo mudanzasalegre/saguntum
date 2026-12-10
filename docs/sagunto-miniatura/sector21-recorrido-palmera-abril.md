@@ -76,3 +76,11 @@ con Catastro y otras fuentes independientes. El sector 21 sigue abierto.
   El 12 y el adoquinado con franjas y rejilla siguen pendientes de
   un contraste independiente suficiente. No se declaran cubiertos ni
   el eje completo ni la acera opuesta.
+
+## Arcediano Andreu 12, tramo central
+
+- [Frente del n.º 12](sector21-andreu12.md) contrastado desde la acera
+  opuesta. Se rehacen el portón adintelado, el balcón y los vanos altos
+  en los dos visores. El salto hacia el norte conectó con una imagen
+  histórica: no se acredita un recorrido continuo hasta Abril. Quedan
+  el n.º 14, los retornos y la transición de pavimentos hacia Santa María.
