@@ -1,3 +1,4 @@
+import {abrilHospitalFront,emitAbrilHospitalFront} from './sagunto-sector21-abril-hospital-fronts.js';
 import {abril12Front,emitAbril12Front} from './sagunto-sector21-abril12-front.js';
 import {abril14Front,emitAbril14Front} from './sagunto-sector21-abril14-front.js';
 import {abrilWestFront,emitAbrilWestFront} from './sagunto-sector21-abril-west-fronts.js';
@@ -76,6 +77,8 @@ export function sector21Front(id,edge,viewer='atlas'){
  if(number14)return number14;
  const number12=abril12Front(id,edge,viewer);
  if(number12)return number12;
+ const hospital=abrilHospitalFront(id,edge,viewer);
+ if(hospital)return hospital;
  const bon14=bon14Edges[viewer]?.[id]?.[edge];
  if(bon14)return bon14;
  if(id===bon7)return bon7Edges[viewer]?.[edge]??null;
@@ -86,6 +89,7 @@ export function sector21Front(id,edge,viewer='atlas'){
 }
 
 export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
+ if(front?.key==='abril21'||front?.key==='abril23')return emitAbrilHospitalFront({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='abril12')return emitAbril12Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='abril14')return emitAbril14Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='abril15'||front?.key==='abril19')return emitAbrilWestFront({front,a,b,sign,roofAt,groundAt,emit});

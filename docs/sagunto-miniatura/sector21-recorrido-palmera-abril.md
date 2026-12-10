@@ -27,6 +27,11 @@ con Catastro y otras fuentes independientes. El sector 21 sigue abierto.
   central en el Simulador](sector21-abril-adoquin.md). Quedan el frente largo
   del 13, los extremos del eje, cubiertas y continuidad del suelo. La
   pasada no equivale a reconstruir ni validar toda la calle.
+- **Encuentro Abril–Hospital (ICV 12013800):** recorrido de contraste desde la
+  plaza y desde Abril 23, a ambos lados de la calzada. Se añaden los
+  [frentes del 21 y 23](sector21-abril-hospital-frentes.md). Quedan el
+  cambio de pavimento, la rejilla transversal y los huecos que tapa la foto
+  del n.º 23. La continuidad del tramo no acredita la de la plaza.
 - **Plaza del Hospital:** la vista frontal desde el este permite distinguir
   varias franjas transversales de ladrillo y una banda lateral junto a las
   fachadas. Se comprobarán sus extremos, cotas y continuidad con datos de
