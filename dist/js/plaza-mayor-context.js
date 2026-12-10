@@ -1,3 +1,4 @@
+import {abril9Front,emitAbril9Front} from './sagunto-sector21-abril9-front.js';
 import {palmeraTerrace,emitPalmeraTerrace} from './sagunto-sector21-palmera-roof.js';
 import {utmToAtlas} from './sagunto-urban-extension.js';
 import {applyContextFinish,setContextFinishReading} from './heritage-context-finish.js';
@@ -141,6 +142,12 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
         b.quad('plaster',[x[0],eave,x[1]],[z[0],eave,z[1]],[z[0],h(z),z[1]],[x[0],h(x),x[1]],tint);
       }
     }
+    // Abril 9 is owned by this cadastral context, not by city.js. Keep its
+    // shell and masks and replace generic openings on documented faces only.
+    const abril9=ring===p?abril9Front(r.id,i,'atlas'):null;
+    if(abril9&&emitAbril9Front({front:abril9,a,b:c,sign,roofAt:()=>eave,groundAt:ground,emit:(points,tint)=>{
+      for(let j=1;j<points.length-1;j++)b.triangle('plaster',points[0],points[j],points[j+1],tint);
+    }}))continue;
     const mx=(a.x+c.x)/2,mz=(a.z+c.z)/2,exposed=!occupied(mx+nx*.6,mz+nz*.6,String(r.id));
     if(!exposed||length<2.1||ring!==p)continue;
     b.quad('stone',[a.x+nx*.025,ya,a.z+nz*.025],[c.x+nx*.025,yc,c.z+nz*.025],[c.x+nx*.025,Math.min(eave,ground(c.x,c.z)+.65),c.z+nz*.025],[a.x+nx*.025,Math.min(eave,ground(a.x,a.z)+.65),a.z+nz*.025],'#b2a58d');

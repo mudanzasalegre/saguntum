@@ -21,7 +21,11 @@ test('Abril 11 is the courtyard-free 4.18m east face, not the nearby garage, upp
  assert.equal(sector21Front(ABRIL_11_PART,4,'territory')?.key,'abril11');
  for(const i of [0,1,2,5])for(const v of ['atlas','territory'])assert.equal(sector21Front(ABRIL_11_PART,i,v),null);
  for(const id of ['cat-3459237YJ3935G_part1-0','cat-3459237YJ3935G_part2-0','cat-3459223YJ3935G_part2-0'])
-  for(const v of ['atlas','territory'])for(const i of [3,4])assert.equal(sector21Front(id,i,v),null);
+  for(const v of ['atlas','territory'])for(const i of [3,4]){
+   const exactAbril9=id==='cat-3459223YJ3935G_part2-0'&&v==='territory'&&i===4;
+   if(exactAbril9)assert.equal(sector21Front(id,i,v)?.key,'abril9North');
+   else assert.equal(sector21Front(id,i,v),null);
+  }
 });
 test('stone arch rises above its masonry jambs; both meshes retain the original wall and safe extent',()=>{
  for(const [v,i,A,B,S] of [

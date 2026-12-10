@@ -8,7 +8,7 @@ y a la cuadrícula existente. Un tramo observado no cuenta como tramo acabado.
 | --- | --- | --- | --- |
 | Palmera, desde Abril hasta la entrada del fondo · eje ICV 11971926 | Miradas hacia el cruce, hacia el fondo, a ambos frentes, aleros y suelo desde la entrada del fondo; comprobación desde el cruce | [Puerta, reja y balcón del 1](sector21-palmera1.md), portón y balcón del 3, [frentes de los números 2 y 4](sector21-palmera-pares.md), frente oeste, cierre y pavimento del tramo final | Retorno del 2 hacia Abril, revestimiento de la subida y contraste de alturas, retornos y pavimento final |
 | Remate de la Palmera más allá del extremo del eje ICV | Visible sólo en parte desde la entrada; se necesita la foto de frente para el cierre y no se toma el extremo del eje por pared | Cierre y primeras fajas de pavimento | Remate de suelo junto al portón; comprobar terreno y solapes sin inventar escalón |
-| Cruce con Abril · encuentro de los ejes ICV 11813586, 11784986 y 11971926 | Miradas al oeste, a la esquina y a los primeros frentes de ambos lados; no cubre toda la calle | [Frente de Abril 11](sector21-abril11.md) | Volver hacia Hospital por el 11813586 y en la otra dirección por el 11784986, con el número 9 y el retorno de piedra. No consta una revisión completa de esos ejes |
+| Cruce con Abril · encuentro de los ejes ICV 11813586, 11784986 y 11971926 | Miradas al oeste, a la esquina y a los primeros frentes de ambos lados; no cubre toda la calle | [Frente de Abril 11](sector21-abril11.md) y [Abril 9 con vuelta de piedra hacia la Palmera](sector21-abril9.md) | Pavimento y ambas aceras hacia Arcediano Andreu por el 11784986. No consta una revisión completa de esos ejes |
 
 En cada posición útil se mira hacia delante y atrás, a las dos fachadas,
 hacia arriba para los cambios de alero y abajo en cruces y accesos. Desde
@@ -26,6 +26,14 @@ con Catastro y otras fuentes independientes. El sector 21 sigue abierto.
   las fachadas desde la posición cubierta. Queda el contraste desde el
   cruce, donde la calzada adoquinada y el zócalo de piedra necesitan
   sus propias referencias.
+
+## Vuelta de Abril 9
+
+- El frente norte y el retorno oeste de la misma parte catastral se
+  detallaron y se comprobaron a pie en Atlas y Simulador. Se contrastó
+  visualmente la embocadura y los aleros desde dos posiciones en Abril.
+  Quedan el pavimento junto a la esquina y los frentes y retornos de
+  Arcediano Andreu; no se cuentan esas calles como terminadas.
 
 ## Continuación hacia el Hospital
 
