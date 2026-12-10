@@ -3,7 +3,7 @@ import {ShapeUtils,Vector2} from '../assets/vendor/three.core.js';
 
 // Split each constrained roof triangle at the crest. This works for concave
 // outlines and courtyards without filling a patio or extending a footprint.
-export function roofFabric({rings,profile,roof,height,groundHigh,rect,style,lid,x,z,face,terrace=null}){
+export function roofFabric({rings,profile,roof,height,groundHigh,rect,style,lid,x,z,face,terrace=null,allowRim=true}){
   const outer=rings[0],all=rings.flat();
   let fit=profile;
   if(!fit&&rect){
@@ -20,7 +20,7 @@ export function roofFabric({rings,profile,roof,height,groundHigh,rect,style,lid,
     const wallAt=p=>terrace.crest(p)>0?terrace.east:terrace.west;
     return {at:p=>wallAt(p)(p),wallAt,crest:terrace.crest,rim:false,surface:tiled,deck:terrace.west()};
   }
-  const rim=!fit&&style.family!==3&&height>=4.6;
+  const rim=allowRim&&!fit&&style.family!==3&&height>=4.6;
   if(!fit){
     const deck=roof-(rim?.34:0);
     for(const [a,b,c] of triangles)face([all[a],all[b],all[c]],[deck,deck,deck],4,lid);

@@ -1,0 +1,13 @@
+# Sector 21 · Pequeño cuerpo de cubierta entre Sang Nova e Isabel Cuello
+
+En E5 reaparece en el Atlas la cubierta gris de la parte `cat-3657301YJ3935H_part2-0`, de unos **7,68 m²** en ETRS89/UTM 30N. El Simulador ya dibujaba ese cuerpo: se ajusta únicamente su cubierta cercana a la misma referencia histórica. No se asigna un número de portal, uso ni acceso por proximidad.
+
+- **Planta:** [ICV 2025, ortofoto de 15 cm](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), CC BY, y [PNOA 2024](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities), Sistema Cartográfico Nacional, CC BY 4.0, recorte E733456–486 / N4395560–5590. Se distingue el paño gris del plano rojizo contiguo. Las imágenes confirman una cubierta visible, no su cota ni la presencia de pretil o instalaciones.
+- **Cota:** [nube clasificada ICV 2015, hoja 732-4396](https://descargas.icv.gva.es/dcd/03_mde/01_lidar/2015_PVAL_0005/01_Nube/01_25830_05_CP_03_IRG_13_LAZ/030101_2015PVAL0005_25830_CP_IRG_732-4396.laz), ICV/PNOA-LiDAR, CC BY 4.0. Dentro de la planta, seis retornos de clase edificio entre **73,11 y 73,28 m**, sin retornos de suelo. A 0,28 m del borde quedan tres (73,11–73,18 m); a 0,50 m, dos (73,11–73,16 m). Se usa **73,15 m** como aproximación histórica de un solo plano; no se infieren una pendiente exacta ni una altura actual de replanteo.
+- **Contacto en Atlas:** la parte comparte con el cuerpo 1 del mismo conjunto un borde de unos 3,23 m, sin área común. La máscara del cuerpo 1 de la parcela vecina 3657304YJ3935N invade solo **0,000365 m²** de la planta. Se permite ese contacto únicamente para los dos anillos de origen exactos; no se quitan las máscaras vecinas ni se dibuja otra copia del volumen.
+
+![Comparación con igual encuadre antes y después en cada visor](sector21-sang-nova-visores.webp)
+
+**Control local:** capturas antes/después en Atlas y Simulador Chromium/WebGL2 desde dos ángulos. En las dos sondas, la superficie renderizada da 73,23 m en Atlas (desplazamiento visual de +0,08 m sobre la cota de trabajo) y 73,15 m en Simulador. No se cambian la malla del terreno, las rutas ni las colisiones. El trabajador de malla cambia solo esa cubierta cercana de la tesela de **3.319 partes**, con las demás filas, geometría visual y atributos, y el modelo general del Simulador sin cambios. **222 pruebas** de los sectores 20 y 21, incluidas las tres nuevas de contacto, cota y superficie. No es una comprobación de accesibilidad, WebGPU ni móvil real.
+
+Es una recuperación puntual. Con ella se han verificado 38 de las 64 omisiones cribadas; otra ya estaba representada y quedan 25 candidatas pendientes. El sector 21 sigue abierto.

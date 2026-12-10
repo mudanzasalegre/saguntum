@@ -1,3 +1,4 @@
+import {sangNovaRoof} from './sagunto-sector21-sang-nova-roof.js';
 import {andreu14Front,emitAndreu14Front,andreu14StreetGeometry} from './sagunto-sector21-andreu14-front.js';
 import {palmeraRoof} from './sagunto-sector21-palmera-roof.js';
 import {isSector21MeasuredContact} from './sagunto-sector21-mask-contacts.js';
@@ -281,13 +282,14 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const estimatedRoofY=base+Math.max(2.5,h-(hasRoofHeight?roofRise:0)),visibleGround=terrainHeightAt?p.map(v=>terrainHeightAt(v.x,v.z)):ground;
     const groundHigh=Math.max(...visibleGround),stockRoofY=Math.max(estimatedRoofY,groundHigh+.45);
     const palmera=part&&!data.title?palmeraRoof(b.id,(box.minX+box.maxX)*.5,(box.minZ+box.maxZ)*.5,groundHigh,ringProject):null;
-    const roofY=palmera?.peak??stockRoofY;
+    const localRoof=!data.title?sangNovaRoof(b.id,(box.minX+box.maxX)*.5,(box.minZ+box.maxZ)*.5,groundHigh,ringProject):null;
+    const roofY=localRoof??palmera?.peak??stockRoofY;
     if(stockRoofY>estimatedRoofY+.001){terrainRoofCorrections++;maximumRoofCorrectionM=Math.max(maximumRoofCorrectionM,stockRoofY-estimatedRoofY);}
     let shapedRoof=null;
     const wall=part?.style.family===2?brickWalls:wallBuffer;
     if(part){
       fabricStats.parts++;if(part.year)fabricStats.years++;
-      shapedRoof=documentedRoof===undefined&&drawSaguntoRoof({part:palmera?{...part,profile:palmera.profile}:part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
+      shapedRoof=localRoof===null&&documentedRoof===undefined&&drawSaguntoRoof({part:palmera?{...part,profile:palmera.profile}:part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
       if(shapedRoof){if(part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
     }
     buildingGrid.add(box,{p},7);buildingCount++;
@@ -405,7 +407,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       const rc=b.roofColor?roof:isTile?roof:facade.clone().multiplyScalar(.84+rand()*.10);
       for(const t of triangles)tri(buffer,...t.map(i=>[allPoints[i].x,roofY+.08,allPoints[i].z]),rc);
       // A low stone parapet turns flat footprints into Mediterranean roof terraces.
-      if(documentedRoof===undefined&&!isTile&&surface<1800)for(const ring of rings)for(let i=0;i<ring.length;i++){
+      if(localRoof===null&&documentedRoof===undefined&&!isTile&&surface<1800)for(const ring of rings)for(let i=0;i<ring.length;i++){
         const a=ring[i],b=ring[(i+1)%ring.length];quad(trimBuffer,[a.x,roofY,a.z],[b.x,roofY,b.z],[b.x,roofY+.4,b.z],[a.x,roofY+.4,a.z],facade.clone().multiplyScalar(1.03));
       }
     }
