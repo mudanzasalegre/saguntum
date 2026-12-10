@@ -1,3 +1,4 @@
+import {PALOS24_PART,palos24Roof} from './sagunto-sector21-palos24-roof.js';
 import {sangNovaRoof} from './sagunto-sector21-sang-nova-roof.js';
 import {andreu14Front,emitAndreu14Front,andreu14StreetGeometry} from './sagunto-sector21-andreu14-front.js';
 import {palmeraRoof} from './sagunto-sector21-palmera-roof.js';
@@ -286,13 +287,14 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     const localRoof=!data.title?sangNovaRoof(b.id,(box.minX+box.maxX)*.5,(box.minZ+box.maxZ)*.5,groundHigh,ringProject):null;
     const plane=!data.title&&b.id===SANT_RAMON_REAR_PART?santRamonRearRoof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,atlasToUtm):null;
     const roofY=plane?.peak??localRoof??palmera?.peak??stockRoofY;
+    const palosSection=!data.title&&part&&b.id===PALOS24_PART?palos24Roof(b.id,rings.map(r=>r.map(v=>[v.x,v.z])),groundHigh,stockRoofY,atlasToUtm,stockRoofY+.08):null;
     if(stockRoofY>estimatedRoofY+.001){terrainRoofCorrections++;maximumRoofCorrectionM=Math.max(maximumRoofCorrectionM,stockRoofY-estimatedRoofY);}
-    let shapedRoof=plane&&drawSaguntoRoof({part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,
-      buffer:roofRed?roofBuffer:flatRoofBuffer,absolutePlane:plane.at});
+    let shapedRoof=(plane||palosSection)&&drawSaguntoRoof({part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,
+      buffer:roofRed?roofBuffer:flatRoofBuffer,absolutePlane:plane?.at,section:palosSection});
     const wall=part?.style.family===2?brickWalls:wallBuffer;
     if(part){
       fabricStats.parts++;if(part.year)fabricStats.years++;
-      if(!plane)shapedRoof=localRoof===null&&documentedRoof===undefined&&drawSaguntoRoof({part:palmera?{...part,profile:palmera.profile}:part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
+      if(!plane&&!palosSection)shapedRoof=localRoof===null&&documentedRoof===undefined&&drawSaguntoRoof({part:palmera?{...part,profile:palmera.profile}:part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
       if(shapedRoof){if(plane||part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
     }
     buildingGrid.add(box,{p},7);buildingCount++;
@@ -341,12 +343,20 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         if(edgeMask?.includes('c'))fabricStats.courtEdges++;
         const roofAt=t=>shapedRoof?shapedRoof.at([a.x+(c.x-a.x)*t,a.z+(c.z-a.z)*t]):roofY;
         const wallSpan=(lo,hi)=>{
+          const sectionAt=palosSection?.wallAt([a.x+(c.x-a.x)*(lo+hi)/2,a.z+(c.z-a.z)*(lo+hi)/2]);
+          const wallTop=sectionAt?u=>sectionAt([a.x+(c.x-a.x)*u,a.z+(c.z-a.z)*u]):roofAt;
           const left=[a.x+(c.x-a.x)*lo,bottomA+(bottomC-bottomA)*lo,a.z+(c.z-a.z)*lo];
           const right=[a.x+(c.x-a.x)*hi,bottomA+(bottomC-bottomA)*hi,a.z+(c.z-a.z)*hi];
-          faceQuad(wall,left,right,[right[0],roofAt(hi),right[2]],[left[0],roofAt(lo),left[2]],wallColor);
+          faceQuad(wall,left,right,[right[0],wallTop(hi),right[2]],[left[0],wallTop(lo),left[2]],wallColor);
+          if(palosSection&&!palosSection.inside([(left[0]+right[0])*.5,(left[2]+right[2])*.5]))
+            quad(trimBuffer,[left[0],roofY,left[2]],[right[0],roofY,right[2]],
+              [right[0],roofY+.4,right[2]],[left[0],roofY+.4,left[2]],facade.clone().multiplyScalar(1.03));
         };
         const da=shapedRoof?.crest?.([a.x,a.z]),db=shapedRoof?.crest?.([c.x,c.z]);
-        if(da*db<0){const split=da/(da-db);wallSpan(0,split);wallSpan(split,1);}else wallSpan(0,1);
+        if(palosSection){
+          const cuts=[0,...palosSection.cuts([a.x,a.z],[c.x,c.z]),1];
+          for(let j=1;j<cuts.length;j++)wallSpan(cuts[j-1],cuts[j]);
+        }else if(da*db<0){const split=da/(da-db);wallSpan(0,split);wallSpan(split,1);}else wallSpan(0,1);
         if(drawnCrist||drawnGilet||drawnCasa)continue;
         const front=ring===p&&majorFront(b.id,i);
         if(front){

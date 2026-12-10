@@ -1,3 +1,4 @@
+import {palos24Roof} from './sagunto-sector21-palos24-roof.js';
 import {santRamonRearRoof} from './sagunto-sector21-sant-ramon-roof.js';
 import {sangNovaRoof} from './sagunto-sector21-sang-nova-roof.js';
 import {palmeraRoof,palmeraTerrace} from './sagunto-sector21-palmera-roof.js';
@@ -85,6 +86,7 @@ function build(buildings,overview,profiles,fine=false){
     const palmera=!overview?palmeraRoof(b.id,x,z,ground.at(-1)):null;
     const terrace=!overview?palmeraTerrace(b.id,x,z,ground.at(-1)):null;
     const plane=!overview?santRamonRearRoof(b.id,rings,ground.at(-1)):null;
+    const palosSection=!overview?palos24Roof(b.id,rings,ground.at(-1),stockRoof,undefined,stockRoof-(style.family!==3?.34:0)):null;
     const localRoof=!overview?sangNovaRoof(b.id,x,z,ground.at(-1)):null,roof=plane?.peak??localRoof??palmera?.peak??terrace?.peak??stockRoof;
     const platform=saguntoB4Exterior(b.id);
     const wall=new Color(platform?.wall||style.finish),recess=wall.clone().multiplyScalar(.62),lid=new Color(platform?.roof||b.roofColor||roofPalette[style.seed%4]);
@@ -110,7 +112,7 @@ function build(buildings,overview,profiles,fine=false){
       points.forEach((p,i)=>roofPoint(p,heights[i],surface,color,family));
       for(let j=1;j<points.length-1;j++)indices.push(start,start+j+1,start+j);
     };
-    const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face,terrace,allowRim:localRoof===null,absolutePlane:plane?.at});
+    const cover=roofFabric({rings,profile:observedProfile,roof,height,groundHigh:ground.at(-1),rect:pitched,style,lid,x,z,face,terrace,allowRim:localRoof===null,absolutePlane:plane?.at,section:palosSection});
     if(!overview&&b.id===ESCOLA_SOLAR_PART&&!observedProfile&&!pitched){
       emitEscolaSolar({id:b.id,deckAt:()=>cover.deck,
         contains:(x,z)=>insideRing(x,z,outer)&&!rings.slice(1).some(r=>insideRing(x,z,r)),
@@ -216,6 +218,7 @@ function build(buildings,overview,profiles,fine=false){
         const point=t=>[a[0]+dx*t,a[1]+dz*t];
         const cuts=[0];
         for(let j=1;j<bays;j++)if(modes[j]!==modes[j-1]||fine&&modes[j]!=='s')cuts.push(j/bays);
+        if(cover.cuts)cuts.push(...cover.cuts(a,c));
         if(cover.crest){const da=cover.crest(a),dc=cover.crest(c);if(da*dc<0)cuts.push(da/(da-dc));}
         cuts.push(1);cuts.sort((left,right)=>left-right);
         for(let j=1;j<cuts.length;j++){
@@ -259,7 +262,7 @@ function build(buildings,overview,profiles,fine=false){
             if((area>0)===(ri===0))indices.push(cap,cap+2,cap+1,cap,cap+3,cap+2);
             else indices.push(cap,cap+1,cap+2,cap,cap+2,cap+3);
           }
-          if(cover.rim&&kind!=='s'){
+          if((cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&kind!=='s'){
             const thickness=.16,innerP=[p[0]-nx*thickness,p[1]-nz*thickness],innerQ=[q[0]-nx*thickness,q[1]-nz*thickness];
             face([p,q,innerQ,innerP],[roof,roof,roof,roof],4,wall,-3);
             face([innerQ,innerP,innerP,innerQ],[roof,roof,cover.deck,cover.deck],0,wall,-3);

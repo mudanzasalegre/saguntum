@@ -3,7 +3,7 @@ import {ShapeUtils,Vector2} from '../assets/vendor/three.core.js';
 
 // Split each constrained roof triangle at the crest. This works for concave
 // outlines and courtyards without filling a patio or extending a footprint.
-export function roofFabric({rings,profile,roof,height,groundHigh,rect,style,lid,x,z,face,terrace=null,allowRim=true,absolutePlane=null}){
+export function roofFabric({rings,profile,roof,height,groundHigh,rect,style,lid,x,z,face,terrace=null,allowRim=true,absolutePlane=null,section=null}){
   const outer=rings[0],all=rings.flat();
   let fit=profile;
   if(!fit&&rect){
@@ -13,6 +13,15 @@ export function roofFabric({rings,profile,roof,height,groundHigh,rect,style,lid,
   }
   const triangles=ShapeUtils.triangulateShape(rings[0].map(([x,z])=>new Vector2(x,z)),
     rings.slice(1).map(r=>r.map(([x,z])=>new Vector2(x,z))));
+  if(section){
+    const sheet=lid.clone().lerp(lid.clone().set('#d9dcd7'),.45);
+    const flashing=sheet.clone().multiplyScalar(.79);
+    section.emit(triangles.map(tri=>tri.map(i=>all[i])),(points,heights,kind)=>{
+      face(points,heights,kind==='step'?0:4,kind==='step'?flashing:kind==='rear'?lid:sheet,kind==='step'?-1:-2);
+    });
+    return {at:section.at,wallAt:section.wallAt,cuts:section.cuts,crest:null,rim:false,surface:4,deck:section.rear(),
+      keepRimAt:p=>section.rear()<roof-.32&&!section.inside(p)};
+  }
   if(absolutePlane){
     const surface=lid.r>lid.g*1.14?5:4;
     for(const tri of triangles){
