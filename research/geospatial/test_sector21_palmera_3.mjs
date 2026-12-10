@@ -20,7 +20,11 @@ test('street-facing No. 3 selects only the correct edge in each viewer',()=>{
  assert.equal(sector21Front(PALMERA_3_PART,9,'territory')?.key,'palmera3');
  for(const i of [1,3,7,8,10])for(const v of ['atlas','territory'])assert.equal(sector21Front(PALMERA_3_PART,i,v),null);
  for(const id of ['cat-3459222YJ3935G_part1-0','cat-3459221YJ3935G_part2-0','cat-3459221YJ3935G_part3-0']){
-  for(const v of ['atlas','territory'])for(const i of [2,8,9,10])assert.equal(sector21Front(id,i,v),null);
+  for(const v of ['atlas','territory'])for(const i of [2,8,9,10]){
+   const exactPalmera1=id==='cat-3459222YJ3935G_part1-0'&&v==='territory'&&i===2;
+   if(exactPalmera1)assert.equal(sector21Front(id,i,v)?.key,'palmera1');
+   else assert.equal(sector21Front(id,i,v),null);
+  }
  }
 });
 test('protruding balcony, number and gate stay within the exposed 2.55 m front',()=>{

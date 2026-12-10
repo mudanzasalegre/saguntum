@@ -1,3 +1,4 @@
+import {palmera1Front,emitPalmera1Front} from './sagunto-sector21-palmera1.js';
 import {abrilHospitalFront,emitAbrilHospitalFront} from './sagunto-sector21-abril-hospital-fronts.js';
 import {abril12Front,emitAbril12Front} from './sagunto-sector21-abril12-front.js';
 import {abril14Front,emitAbril14Front} from './sagunto-sector21-abril14-front.js';
@@ -69,6 +70,8 @@ export function sector21Front(id,edge,viewer='atlas'){
  if(west)return west;
  const number3=palmera3Front(id,edge,viewer);
  if(number3)return number3;
+ const number1=palmera1Front(id,edge,viewer);
+ if(number1)return number1;
  const abril=abril11Front(id,edge,viewer);
  if(abril)return abril;
  const abrilWest=abrilWestFront(id,edge,viewer);
@@ -94,6 +97,7 @@ export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
  if(front?.key==='abril14')return emitAbril14Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='abril15'||front?.key==='abril19')return emitAbrilWestFront({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='abril11')return emitAbril11Front({front,a,b,sign,roofAt,groundAt,emit});
+ if(front?.key==='palmera1')return emitPalmera1Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='palmera3')return emitPalmera3Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='palmeraWest')return emitPalmeraWestFront({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='palmeraEnd')return emitPalmeraEndFront({front,a,b,sign,roofAt,groundAt,emit});
