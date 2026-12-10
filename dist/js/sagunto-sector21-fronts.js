@@ -1,3 +1,4 @@
+import {andreuEvenFront,emitAndreuEvenFront} from './sagunto-sector21-andreu-even.js';
 import {andreu2Front,emitAndreu2Front} from './sagunto-sector21-andreu2-front.js';
 import {abril9Front,emitAbril9Front} from './sagunto-sector21-abril9-front.js';
 import {palmeraEvenFront,emitPalmeraEvenFront} from './sagunto-sector21-palmera-even.js';
@@ -67,6 +68,8 @@ const bon14Edges={
 };
 
 export function sector21Front(id,edge,viewer='atlas'){
+ const andreuPair=andreuEvenFront(id,edge,viewer);
+ if(andreuPair)return andreuPair;
  const andreu=andreu2Front(id,edge,viewer);
  if(andreu)return andreu;
  const number9=abril9Front(id,edge,viewer);
@@ -101,6 +104,7 @@ export function sector21Front(id,edge,viewer='atlas'){
 }
 
 export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
+ if(front?.key==='andreu4'||front?.key==='andreu6')return emitAndreuEvenFront({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='andreu2')return emitAndreu2Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='abril9North'||front?.key==='abril9Return')return emitAbril9Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='abril21'||front?.key==='abril23')return emitAbrilHospitalFront({front,a,b,sign,roofAt,groundAt,emit});
