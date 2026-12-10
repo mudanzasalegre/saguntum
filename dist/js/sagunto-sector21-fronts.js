@@ -1,3 +1,4 @@
+import {bon12Front,emitBon12Front} from './sagunto-sector21-bon12.js';
 import {andreuOddFront,emitAndreuOddFront} from './sagunto-sector21-andreu-odd.js';
 import {andreu14Front,emitAndreu14Front} from './sagunto-sector21-andreu14-front.js';
 import {andreu12Front,emitAndreu12Front} from './sagunto-sector21-andreu12-front.js';
@@ -73,6 +74,8 @@ const bon14Edges={
 };
 
 export function sector21Front(id,edge,viewer='atlas'){
+ const bon12=bon12Front(id,edge,viewer);
+ if(bon12)return bon12;
  const odd=andreuOddFront(id,edge,viewer);
  if(odd)return odd;
  const andreu14=andreu14Front(id,edge,viewer);
@@ -119,6 +122,7 @@ export function sector21Front(id,edge,viewer='atlas'){
 }
 
 export function emitSector21Front({front,a,b,sign,roofAt,groundAt,emit}){
+ if(front?.key==='bon12')return emitBon12Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='andreuOdd')return emitAndreuOddFront({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='andreu14')return emitAndreu14Front({front,a,b,sign,roofAt,groundAt,emit});
  if(front?.key==='andreu12')return emitAndreu12Front({front,a,b,sign,roofAt,groundAt,emit});

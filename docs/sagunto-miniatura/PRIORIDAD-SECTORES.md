@@ -42,6 +42,7 @@ Base: [partes](inventario-partes.tsv) y [red](inventario-red.tsv) de la rama. So
 ## Sector 21 · Estado de contraste del 10 de diciembre
 
 - **La Palmera, D3:** [cuerpo a dos aguas y terraza contigua](sector21-palmera-cubiertas.md), contrastados en Atlas y Simulador. La pieza en L al sur no se modifica.
+- **Bon Succés 12, B3:** [frente de la persiana y el balcón](sector21-bon-succes-12.md), comprobado en Atlas y Simulador. Se conservan huellas, cubiertas, acera y navegación.
 - **Cubiertas a revisar:** 37 recuperadas, una ya representada y 26 pendientes de las 64 cribadas. Sector 21 en curso; sector 20 en pausa; **0/12**. Sin cambios en el Site ni Unreal.
 
 ## Sector 20 · Santa Anna y ladera
