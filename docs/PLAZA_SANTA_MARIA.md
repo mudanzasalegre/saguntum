@@ -83,3 +83,5 @@ Esta es una maqueta documentada, no un levantamiento topográfico o fotogramétr
 - [Remate de la esquina de Autonomia 8](sagunto-miniatura/visita02-autonomia8-remate.md): dos vanos en la logia y vertiente limitada a la parte documentada.
 
 - [Unión adoquinada con Autonomia](sagunto-miniatura/visita02-autonomia8-paso-pavimentado.md): continuidad desde los soportales a la calzada sin superponer pavimentos.
+
+- [Frente de Autonomia 8 hacia la plaza](sagunto-miniatura/visita02-autonomia8-frente-plaza.md): dos ejes de huecos y antepechos de hierro sin losas añadidas.
