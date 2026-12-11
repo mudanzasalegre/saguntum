@@ -1,0 +1,145 @@
+{
+  "scope": "Castell 42 / parcela 3557914YJ3935H / entorno de la parada juderia-antigons",
+  "workerBase": "58310f7f8c2fab147abe207e510704f4f8289426",
+  "workerCandidate": "6182b8588be879443cfbe6b1d9e3d536da63a277",
+  "detailedAtlasModule": "12225e162515cc48b0bbee86075f42dfb4ce9772",
+  "pavementIdentical": {
+    "width": 438,
+    "height": 675,
+    "metres": 0.32,
+    "coverage": 28561,
+    "triangles": 3434,
+    "left": 3337,
+    "top": -673,
+    "hash": "bea2a663cea5d4d54433c3887a2ba835c9717883be7b2dd3d2b63d42aa57df0c"
+  },
+  "samePortalMeshes": 15,
+  "authoredFacade": {
+    "min": [
+      3447.091262244869,
+      62.832550048828125,
+      -550.4917815830177
+    ],
+    "max": [
+      3450.371622185355,
+      72.31707763671875,
+      -548.5993123748892
+    ],
+    "height": 9.484527587890625
+  },
+  "newMaterials": [
+    "Caserío · magdalena-frente · plaster",
+    "Caserío · magdalena-frente · wood",
+    "Caserío · magdalena-frente · stone",
+    "Caserío · magdalena-frente · iron",
+    "Caserío · magdalena-frente · tile"
+  ],
+  "basis": "Municipal elevation p.149 and field photos of the same parcel, proportions only. No added interior access.",
+  "viewers": {
+    "atlas": {
+      "pose": {
+        "whole": {
+          "eye": [
+            0.7904342244853974,
+            65.97662925737654,
+            117.40992564648438
+          ],
+          "target": [
+            -3.4905557755146024,
+            67.70662925737655,
+            123.88964664648438
+          ],
+          "fov": 60
+        },
+        "door": {
+          "eye": [
+            -0.41289127551460253,
+            65.66662925737656,
+            120.48635964648437
+          ],
+          "target": [
+            -3.7007274755146025,
+            65.93662925737655,
+            123.79622524648438
+          ],
+          "fov": 58
+        }
+      },
+      "mesh": 693
+    },
+    "sim": {
+      "pose": {
+        "whole": {
+          "eye": [
+            3454.3741426633133,
+            66.01124179948806,
+            -555.3167105612405
+          ],
+          "target": [
+            3450.093152663313,
+            67.74124179948805,
+            -548.8369895612406
+          ],
+          "fov": 60
+        },
+        "door": {
+          "eye": [
+            3453.1708171633127,
+            65.70124179948806,
+            -552.2402765612404
+          ],
+          "target": [
+            3449.8829809633135,
+            65.97124179948806,
+            -548.9304109612405
+          ],
+          "fov": 58
+        }
+      },
+      "mesh": 693
+    }
+  },
+  "photoPanels": {
+    "atlas": {
+      "kind": "atlas",
+      "at": "juderia-antigons",
+      "photos": [
+        "antigons-magdalena-entorno-2011.webp",
+        "magdalena-placa-2018.webp"
+      ],
+      "lazyBeforeOpen": true,
+      "size": [
+        840,
+        577
+      ],
+      "verifiedCredits": [
+        "Joanbanjo / CC BY-SA 3.0",
+        "Joanbanjo / CC BY-SA 4.0"
+      ],
+      "archiveLinked": true,
+      "otherStopClearsPhotos": true,
+      "errors": []
+    },
+    "mobile": {
+      "kind": "mobile",
+      "at": "juderia-antigons",
+      "photos": [
+        "antigons-magdalena-entorno-2011.webp",
+        "magdalena-placa-2018.webp"
+      ],
+      "lazyBeforeOpen": true,
+      "size": [
+        840,
+        577
+      ],
+      "verifiedCredits": [
+        "Joanbanjo / CC BY-SA 3.0",
+        "Joanbanjo / CC BY-SA 4.0"
+      ],
+      "archiveLinked": true,
+      "otherStopClearsPhotos": true,
+      "errors": []
+    }
+  },
+  "sitePublished": false
+}

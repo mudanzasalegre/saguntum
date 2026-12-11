@@ -155,6 +155,98 @@ function addRams1Face(b,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part}){
 // Cadastral part 3657302, western edge across from the gate. The Catastro
 // exterior (2014) and the look back through the Portalet (2021) both show this
 // lower bay is blind. Do not copy the adjacent doorway to this wall.
+// Castell 42, west of the Antigons arch. Municipal plate IV p.149 gives
+// the 3.39 m frontage and proportions; colours and fittings are drawn
+// from 2011/2018 photographs. The street geometry is not changed.
+function insideMagdalenaFace(p){
+ const a=p[2],c=p[3],w=Math.hypot(c.x-a.x,c.z-a.z),sgn=signedArea(p)>0?1:-1;
+ const nx=(c.z-a.z)*sgn/w,nz=-(c.x-a.x)*sgn/w;
+ return w>3.31&&w<3.55&&nx>.29&&nx<.62&&nz<-.77;
+}
+function addMagdalenaFace(b,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part}){
+ if(length<3.31||length>3.55||nx<.29||nx>.62||nz>-.77)return false;
+ const dx=(c.x-a.x)/length,dz=(c.z-a.z)/length;
+ const P=(u,y,v)=>[a.x+dx*u+nx*v,y,a.z+dz*u+nz*v];
+ const G=u=>ground(a.x+dx*u,a.z+dz*u);
+ const Q=(k,u0,u1,y0,y1,v,t)=>b.quad(k,P(u0,y0,v),P(u1,y0,v),P(u1,y1,v),P(u0,y1,v),t);
+ const box=(k,u,y,v,w,h,d,t)=>{const [x,,z]=P(u,y,v);b.box(k,x,y,z,w,h,d,-Math.atan2(dz,dx),t);};
+ const shape=(k,bound,holes,back,front,t)=>{
+  for(const tri of triangles(bound,holes)){
+   b.triangle(k,...tri.map(p=>P(p.x,p.z,front)),t);
+   if(front!==back)b.triangle(k,...[...tri].reverse().map(p=>P(p.x,p.z,back)),t);
+  }
+  if(front!==back)for(const ring of[bound,...holes])for(let i=0;i<ring.length;i++){
+   const l=ring[i],r=ring[(i+1)%ring.length];b.quad(k,P(l.x,l.z,front),P(r.x,r.z,front),P(r.x,r.z,back),P(l.x,l.z,back),t);
+  }
+ };
+ const m=length*.50,base=G(m)+.11,doorH=2.65,w=length*.57,l=m-w/2,r=m+w/2;
+ const white='#ede9df',framing='#874a34',dark='#333d3b',cornice='#a76342',step='#906c56';
+ const lintel=base+doorH;
+ shape('plaster',[{x:0,z:ya},{x:length,z:yc},{x:length,z:eave},{x:0,z:eave}],[rect(l,base,r,lintel)],0,0,white);
+ // Recessed, shut door. Small grille in the leaf next to the arch; separate
+ // pass-door in the far leaf. This does not grant physical access.
+ Q('wood',l,r,base+.028,lintel-.034,-.088,dark);
+ for(const u of[l+.026,m,r-.026])box('wood',u,base+doorH/2,-.038,.052,doorH,.07,u===m?'#59605a':framing);
+ for(const y of[base+.025,lintel-.026])box('wood',m,y,-.021,w+.042,.053,.085,framing);
+ for(const u of[l,r])b.quad('plaster',P(u,base,0),P(u,lintel,0),P(u,lintel,-.11),P(u,base,-.11),'#cbc2b0');
+ b.quad('plaster',P(l,lintel,0),P(r,lintel,0),P(r,lintel,-.11),P(l,lintel,-.11),'#c4b8a6');
+ box('stone',m,base-.035,.008,w+.16,.088,.19,step);
+ const pass=m-w*.19,mesh=m+w*.23;
+ Q('wood',pass-.21,pass+.21,base+.06,base+1.79,-.063,'#49524f');
+ for(const u of[pass-.23,pass+.23])box('wood',u,base+.92,-.041,.025,1.76,.036,'#343c39');
+ box('wood',pass,base+1.81,-.041,.48,.034,.035,'#343c39');
+ box('iron',pass-.165,base+.95,-.018,.021,.10,.018,'#252b2a');
+ Q('iron',mesh-.125,mesh+.125,base+.88,base+1.15,-.044,'#232a27');
+ for(let i=0;i<5;i++){
+  box('iron',mesh+(i-2)*.049,base+1.015,-.020,.012,.27,.024,'#616762');
+  box('iron',mesh,base+.905+i*.055,-.015,.25,.012,.022,'#616762');
+ }
+ // Rótulo pequeño a la izquierda, azulejo central y placa conmemorativa
+ // moderna a la derecha (como objeto, no un recorte fotográfico).
+ const tile=(u,y,w,h,body,edge)=>{
+  box('plaster',u,y,.015,w,h,.032,edge);
+  Q('plaster',u-w/2+.016,u+w/2-.016,y-h/2+.016,y+h/2-.016,.033,body);
+ };
+ tile(length*.84,lintel-.093,.22,.25,'#d7c6a9','#806747');
+ tile(length*.17,lintel-.087,.32,.20,'#d9d4bf','#ab8850');
+ tile(length*.27,lintel-.085,.13,.14,'#5b6d84','#d8ccab');
+ tile(m,lintel+.72,.37,.60,'#bea968','#925332');
+ const picY=lintel+.47;
+ // Muted polychrome silhouette; not a claim about the exact iconography.
+ b.triangle('plaster',P(m-.077,picY+.04,.036),P(m+.075,picY+.04,.036),P(m+.028,picY+.33,.036),'#777a57');
+ Q('plaster',m-.014,m+.051,picY+.32,picY+.40,.039,'#d0b98b');
+ for(const [u,y,W,lines]of[[length*.84,lintel-.17,.13,3],[length*.17,lintel-.145,.215,4]]){
+  for(let n=0;n<lines;n++)Q('plaster',u-W*(.40+n%2*.08),u+W*.46,y+n*.034,y+n*.034+.013,.038,'#746448');
+ }
+ Q('iron',.016,length-.016,lintel+.247,lintel+.269,.032,'#b7afa0');
+ Q('iron',.016,length-.016,lintel+1.50,lintel+1.519,.025,'#aca598');
+ for(const [dy,widen,h]of [[-.18,.02,.15],[-.105,.075,.11],[.008,.105,.061]])box('tile',m,eave+dy,.047,length+widen,h,.22,cornice);
+ // Espadaña with a true arched void. Draw center span from the municipal
+ // elevation, not from a guessed upper floor or a rooftop photo crop.
+ const bellX=m+.025,foot=eave+.035,outer=.54,inner=.318,spring=foot+1.30;
+ const arc=(rad)=>Array.from({length:13},(_,i)=>{const t=i*Math.PI/12;return {x:bellX+rad*Math.cos(t),z:spring+rad*Math.sin(t)};});
+ const outerLoop=[{x:bellX-outer,z:foot},{x:bellX+outer,z:foot},...arc(outer)];
+ const hole=[{x:bellX-inner,z:foot+.38},{x:bellX+inner,z:foot+.38},...arc(inner)];
+ shape('plaster',outerLoop,[hole],-.42,.005,white);
+ for(const u of[.64,length-.64])box('plaster',u,foot+.25,-.17,1.26,.50,.33,white);
+ for(let i=0;i<12;i++){
+  const lo=Math.PI*i/12,hi=Math.PI*(i+1)/12,C=(rad,t,v)=>P(bellX+rad*Math.cos(t),spring+rad*Math.sin(t),v);
+  b.quad('tile',C(outer+.019,lo,.026),C(outer+.019,hi,.026),C(outer-.054,hi,.026),C(outer-.054,lo,.026),cornice);
+  b.quad('tile',C(outer+.019,lo,-.46),C(outer+.019,hi,-.46),C(outer+.019,hi,.026),C(outer+.019,lo,.026),cornice);
+ }
+ box('iron',bellX,foot+1.44,-.21,.48,.037,.060,'#4e4b46');
+ const bronze='#64564a';
+ const cone=[[-.17,foot+.86],[.17,foot+.86],[.113,foot+.92],[.080,foot+1.16],[.056,foot+1.23],[-.056,foot+1.23],[-.080,foot+1.16],[-.113,foot+.92]];
+ shape('iron',cone.map(([x,z])=>({x:bellX+x,z})),[],-.315,-.098,bronze);
+ box('iron',bellX,foot+1.33,-.21,.040,.26,.040,'#4a433a');
+ box('iron',bellX,foot+.813,-.21,.032,.17,.035,'#4a433a');
+ const cross=spring+outer;
+ box('iron',bellX,cross+.29,-.19,.039,.56,.035,'#514c45');
+ box('iron',bellX,cross+.36,-.19,.29,.036,.035,'#514c45');
+ for(const [u,y] of[[bellX-.132,cross+.36],[bellX+.132,cross+.36],[bellX,cross+.57]])box('iron',u,y,-.19,.052,.050,.037,'#514c45');
+ (qa.magdalenaFacades??=[]).push({part,edge:2,frontWidth:length,frontHeight:eave-base,doorWidth:w,doorHeight:doorH,bellVoid:true,doorClosed:true,estimate:'municipal elevation proportion',laneUnchanged:true});return true;
+}
+
 function addCastellOppositeBay(b,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part}){
  if(length<4.19||length>4.27||nx>-.96)return false;
  const dx=(c.x-a.x)/length,dz=(c.z-a.z)/length;
@@ -235,10 +327,12 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
  const disposeLayer=layer=>{layer.traverse(o=>{if(!o.isMesh)return;const g=resources.geometries.indexOf(o.geometry);if(g>=0)resources.geometries.splice(g,1);o.geometry.dispose();const m=resources.materials.indexOf(o.material);if(m>=0)resources.materials.splice(m,1);o.material.dispose();});layer.clear();};
  const streetBatches=new Map(),batchFor=id=>{if(!streetBatches.has(id))streetBatches.set(id,new Batch());return streetBatches.get(id);};
  function buildBuildings(ground){
-  const batches=new Map();qa.buildings.length=0;qa.ramsFacades=[];qa.castellOppositeFaces=[];stats.sourceHeight=stats.ignHeight=stats.storeyHeight=stats.fallbackHeight=stats.roofCorrections=stats.maximumRoofCorrectionM=0;
+  const batches=new Map();qa.buildings.length=0;qa.ramsFacades=[];qa.castellOppositeFaces=[];qa.magdalenaFacades=[];stats.sourceHeight=stats.ignHeight=stats.storeyHeight=stats.fallbackHeight=stats.roofCorrections=stats.maximumRoofCorrectionM=0;
   for(const item of sourcePolygons){
    const {record:r,p,holes}=item,id=r.contextComponent||'juderia-caserio-este';if(!batches.has(id))batches.set(id,new Batch());const b=batches.get(id),seed=hash(r.parentId||r.id),area=Math.abs(signedArea(p))-holes.reduce((s,h)=>s+Math.abs(signedArea(h)),0),groundSamples=p.map(q=>ground(q.x,q.z)),reference=median(p.map(q=>heightAt(q.x,q.z)));
    let h=Number.parseFloat(r.height),method='height';if(!(h>0)){h=Number.parseFloat(r.surfaceHeightEstimate);method='IGN';}if(!(h>0)){h=Number.parseFloat(r.levels)*3;method='storeys';}if(!(h>0)){h=8;method='estimate';}h=clamp(h,2.5,28);stats[{height:'sourceHeight',IGN:'ignHeight',storeys:'storeyHeight',estimate:'fallbackHeight'}[method]]++;
+   const magdalena=r.id==='cat-3557914YJ3935H_part1-0'&&p.length===4&&!holes.length&&insideMagdalenaFace(p);
+   if(magdalena)h=6.58;
    const roofColor=r.roofColor||'#b49d81',rc=color(roofColor),red=rc.r>rc.g*1.08,roofRise=!holes.length&&area>45&&r.roofShape!=='flat'&&(red||r.roofShape==='gabled')?clamp(Math.sqrt(area)*.085,.65,1.65):0;
    const sourceRoof=reference+h,roofTop=Math.max(sourceRoof,Math.max(...groundSamples)+.7),eave=roofTop-roofRise;
    if(roofTop>sourceRoof+.001){stats.roofCorrections++;stats.maximumRoofCorrectionM=Math.max(stats.maximumRoofCorrectionM,roofTop-sourceRoof);}
@@ -253,7 +347,14 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
       batches.set('juderia-castell-frente-portalet',observed);continue;
      }
     }
-    b.quad('plaster',[a.x,ya,a.z],[c.x,yc,c.z],[c.x,eave,c.z],[a.x,eave,a.z],scaleColor(facade,.96+noise(seed+i)*.08));
+    if(magdalena&&ring===p&&i===2){
+     const authored=new Batch();
+     if(addMagdalenaFace(authored,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part:r.id})){
+      batches.set('juderia-magdalena-frente',authored);continue;
+     }
+    }
+    b.quad('plaster',[a.x,ya,a.z],[c.x,yc,c.z],[c.x,eave,c.z],[a.x,eave,a.z],magdalena?'#ede9df':scaleColor(facade,.96+noise(seed+i)*.08));
+    if(magdalena)continue;
     const mx=(a.x+c.x)/2,mz=(a.z+c.z)/2,exposed=!occupied(mx+nx*.6,mz+nz*.6,String(r.id));
     if(!exposed||length<2.1||ring!==p)continue;
     const penya=id==='berenguer-entorno'&&penyaFront(r.id,i,'berenguer');
@@ -288,7 +389,7 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
    const distance=(x,z)=>Math.min(...rings.flatMap(ring=>ring.map((a,i)=>segmentDistance(x,z,a,ring[(i+1)%ring.length]).distance)));
    for(const triangle of triangles(p,holes))subdivide(...triangle,(a,c,d)=>{const yy=q=>eave+Math.min(roofRise,distance(q.x,q.z)*.38)+.035;b.triangle(roofRise?'tile':'plaster',[a.x,yy(a),a.z],[c.x,yy(c),c.z],[d.x,yy(d),d.z],roofRise?roofColor:scaleColor(roofColor,1.05));},roofRise?2.3:7);
    if(!roofRise&&area>25)for(let i=0;i<p.length;i++){const a=p[i],c=p[(i+1)%p.length];b.quad('plaster',[a.x,eave,a.z],[c.x,eave,c.z],[c.x,eave+.22,c.z],[a.x,eave+.22,a.z],scaleColor(facade,.95));}
-   qa.buildings.push({id:r.id,parentId:r.parentId,method,heightM:h,referenceBaseM:reference,roofSourceM:sourceRoof,roofDisplayM:roofTop,roofCorrectionM:roofTop-sourceRoof,courtyardCount:holes.length,areaM2:area});
+   qa.buildings.push({id:r.id,parentId:r.parentId,method:magdalena?'relative municipal elevation':method,heightM:h,referenceBaseM:reference,roofSourceM:sourceRoof,roofDisplayM:roofTop,roofCorrectionM:roofTop-sourceRoof,courtyardCount:holes.length,areaM2:area});
   }
   for(const[id,b]of batches)grounded.add(b.finish('Caserío · '+id.replace('juderia-',''),id,'mixed',resources,textures));
  }
