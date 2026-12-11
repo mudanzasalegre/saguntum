@@ -425,6 +425,36 @@ function placetaPresentFabric(b,f,wall,resources,{x,w,h,top,lo,hi,depth}){
  panel.userData={juderiaFabric:true,component:'arco-museo-placa',period:'contemporary',materialKind:'plate',baseColor:mat.color.clone(),baseMap:t};
  wall.add(panel);resources.textures.push(t);resources.geometries.push(geom);resources.materials.push(mat);
 }
+function antigonsPresentFabric(b,f,{x,w,h,top,lo,hi,depth}){
+ const K=kind=>b.key('arco-antigons-frente','interpretation',kind);
+ const near=depth/2+.065,inner=arch(w,h,'lowered').slice(1,-1),outer=arch(w+.59,h+.295,'lowered').slice(1,-1);
+ // Broad shallow crown and individual wedge stones, as observed beside
+ // Santa Maria Magdalena. Keep the low segment open in both renderers.
+ const lerp=(a,c,t)=>[a[0]+(c[0]-a[0])*t,a[1]+(c[1]-a[1])*t];
+ for(let i=0;i<inner.length-1;i+=3){
+  const k=Math.min(i+3,inner.length-1),a=inner[i],c=inner[k],A=outer[i],C=outer[k],q=[],
+   g=.026,z=near+.021+noise(i+710)*.026;
+  const p=([u,y])=>f.p(x+u,y,z);
+  quad(q,p(lerp(a,c,g)),p(lerp(c,a,g)),p(lerp(C,A,g)),p(lerp(A,C,g)));
+  b.raw(K('placetaLime'),q,1.07+.30*noise(i*19+720));
+ }
+ const yTop=h-w*.27;
+ for(const side of[-1,1]){
+  const a=side<0?lo+.018:x+w/2+.007,c=side<0?x-w/2-.007:hi-.018;
+  for(let i=0,y=-.09;c-a>.04&&y<yTop-.035;i++){
+   const height=Math.min(yTop-y,.26+noise(i+side*7)*.14);
+   if(height<.038)break;
+   f.box(b,K('placetaAshlar'),(a+c)/2,y+height/2,near+.012+noise(i+51)*.024,c-a,height-.011,.044,0,1.0+.23*noise(i+21+side));
+   y+=height;
+  }
+ }
+ f.box(b,K('trim'),(lo+hi)/2,top-.037,depth*.04,hi-lo+.055,.105,depth+.07,0,.92);
+ for(const offset of[.10,.146]){
+  const v=near+.071,m=(lo+hi)/2;
+  b.beam(K('metal'),f.p(lo,top-offset+.01,v),f.p(m,top-offset-.024,v),.0105,.73,6);
+  b.beam(K('metal'),f.p(m,top-offset-.024,v),f.p(hi,top-offset+.018,v),.0105,.77,6);
+ }
+}
 export function createJuderia({record,project,heightAt=()=>0,visitData,contextData={}}={}){
  const group=new THREE.Group();group.name='Judería · Portalet y trama documentada';
  const centre=project(...(record?.coordinate||[-.2780013,39.67818318])),resources={materials:[],textures:[],geometries:[]},textures=Object.fromEntries(['stone','plaster','tiles','wood','paving','plate'].map(k=>[k,texture(k)]));resources.textures.push(...Object.values(textures));
@@ -477,8 +507,9 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
  }
  parts.forEach(buildHouse);
  function buildGate(gate,id,authentic){
-  const p=clean(gate.footprint,project),c=centroid(p),edges=p.map((a,i)=>{const z=p[(i+1)%p.length];return{a,c:z,length:Math.hypot(z.x-a.x,z.z-a.z)}}).sort((a,b)=>b.length-a.length),edge=edges[0],dx=(edge.c.x-edge.a.x)/edge.length,dz=(edge.c.z-edge.a.z)/edge.length;let nx=dz,nz=-dx;if(nx<0){nx=-nx;nz=-nz;}const f=frame(c.x,c.z,Math.atan2(nx,nz)),locals=p.map(f.local),lo=Math.min(...locals.map(v=>v.x)),hi=Math.max(...locals.map(v=>v.x)),width=hi-lo,mid=(lo+hi)/2,depth=clamp(Math.max(...locals.map(v=>v.z))-Math.min(...locals.map(v=>v.z)),.52,.85),base=heightAt(c.x,c.z)+.07,b=new Batch(),wall=new THREE.Group();wall.name=authentic?'Portalet de la Sang · acceso conservado':id==='arco-museo'?'Arco frente al Museo · acceso actual':'Portillo meridional · camino hacia el castillo';wall.position.y=base;
-  const openingW=authentic?Math.min(2.48,width-1.2):Math.min(2.60,width-.72),openingH=authentic?3.55:3.25,openingX=mid+(authentic?.26:0),top=authentic?4.03:3.82,archType=id==='arco-museo'?'pointed':'round',period=authentic?'mixed':'interpretation',S=kind=>b.key(id,period,kind),archPts=arch(openingW,openingH,archType).map(([x,y])=>[x+openingX,y]);
+  const isAntigons=id==='arco-antigons';
+  const p=clean(gate.footprint,project),c=centroid(p),edges=p.map((a,i)=>{const z=p[(i+1)%p.length];return{a,c:z,length:Math.hypot(z.x-a.x,z.z-a.z)}}).sort((a,b)=>b.length-a.length),edge=edges[0],dx=(edge.c.x-edge.a.x)/edge.length,dz=(edge.c.z-edge.a.z)/edge.length;let nx=dz,nz=-dx;if(nx<0){nx=-nx;nz=-nz;}const f=frame(c.x,c.z,Math.atan2(nx,nz)),locals=p.map(f.local),lo=Math.min(...locals.map(v=>v.x)),hi=Math.max(...locals.map(v=>v.x)),width=hi-lo,mid=(lo+hi)/2,depth=clamp(Math.max(...locals.map(v=>v.z))-Math.min(...locals.map(v=>v.z)),.52,.85),base=heightAt(c.x,c.z)+.07,b=new Batch(),wall=new THREE.Group();wall.name=authentic?'Portalet de la Sang · acceso conservado':id==='arco-museo'?'Arco frente al Museo · acceso actual':isAntigons?'Portalet dels Antigons · junto a la Magdalena':'Portillo meridional · camino hacia el castillo';wall.position.y=base;
+  const openingW=authentic?Math.min(2.48,width-1.2):isAntigons?Math.min(2.36,width-.63):Math.min(2.60,width-.72),openingH=authentic?3.55:isAntigons?2.82:3.25,openingX=mid+(authentic?.26:0),top=authentic?4.03:isAntigons?3.25:3.82,archType=id==='arco-museo'?'pointed':isAntigons?'lowered':'round',period=authentic?'mixed':'interpretation',S=kind=>b.key(id,period,kind),archPts=arch(openingW,openingH,archType).map(([x,y])=>[x+openingX,y]);
   // The surviving gate is a thin plastered wall joining two houses. A real
   // semicircular hole, exposed jambs and voussoirs replace the legacy free arch.
   // The opening reaches the underside of the wall. A closed hole beginning at
@@ -486,11 +517,11 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
   // cap also produced a black triangular overlap in the inspection render.
   const openCut=archPts.map(([x,y],i)=>[x,i===0||i===archPts.length-1?-.30:y]).reverse();
   shape(b,S(authentic?'plaster':'stone'),[[lo,-.30],[lo,top],[hi,top],[hi,-.30],...openCut],f,0,0,depth);
-  const radius=openingW/2,spring=openingH-(archType==='pointed'?openingW*.70:radius),stoneThickness=authentic?.30:.34,outer=arch(openingW+stoneThickness*2,openingH+stoneThickness,archType).map(([x,y])=>[x+openingX,y]);
+  const radius=openingW/2,spring=openingH-(archType==='pointed'?openingW*.70:isAntigons?openingW*.27:radius),stoneThickness=authentic?.30:.34,outer=arch(openingW+stoneThickness*2,openingH+stoneThickness,archType).map(([x,y])=>[x+openingX,y]);
   shape(b,S('stone'),[...outer,...[...archPts].reverse()],f,0,authentic?.007:.035,depth+.08);
   if(authentic)portaletFrontStone(b,f,{x:openingX,r:radius,spring,hi,depth,top});
-  if(!authentic&&id!=='arco-museo')for(const side of[-1,1])for(let n=0;n<Math.ceil(spring/.38);n++){const h=Math.min(.36,spring-n*.38);if(h<=0)continue;const sw=stoneThickness+(authentic?noise(n+side*7)*.07:0);f.box(b,S(n%3?'stone':'trim'),openingX+side*(radius+sw/2),n*.38+h/2,depth/2+.055,sw-.01,h,.065,0,.81+noise(n+30+side)*.21);}
-  for(let n=0;archType!=='pointed'&&n<15;n++){
+  if(!authentic&&id!=='arco-museo'&&!isAntigons)for(const side of[-1,1])for(let n=0;n<Math.ceil(spring/.38);n++){const h=Math.min(.36,spring-n*.38);if(h<=0)continue;const sw=stoneThickness+(authentic?noise(n+side*7)*.07:0);f.box(b,S(n%3?'stone':'trim'),openingX+side*(radius+sw/2),n*.38+h/2,depth/2+.055,sw-.01,h,.065,0,.81+noise(n+30+side)*.21);}
+  for(let n=0;archType==='round'&&n<15;n++){
    const a=PI*n/15+.006,z=PI*(n+1)/15-.006,q=[],v=(ang,outer,zz)=>f.p(openingX+Math.cos(ang)*(radius+(outer?stoneThickness:0)),spring+Math.sin(ang)*(radius+(outer?stoneThickness:0)),zz);
    if(!authentic)quad(q,v(a,false,depth/2+.105),v(z,false,depth/2+.105),v(z,true,depth/2+.105),v(a,true,depth/2+.105));quad(q,v(z,false,-depth/2-.08),v(a,false,-depth/2-.08),v(a,true,-depth/2-.08),v(z,true,-depth/2-.08));b.raw(S('trim'),q,.72+noise(n+14)*.30);
   }
@@ -499,8 +530,21 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
    for(let n=0;n<inner.length-1;n+=3){const j=Math.min(n+3,inner.length-1),q=[],v=(points,k)=>f.p(points[k][0]+openingX,points[k][1],depth/2+.105);quad(q,v(inner,n),v(inner,j),v(outerCurve,j),v(outerCurve,n));b.raw(S('trim'),q,.79+noise(n+8)*.20);}
    for(let u=lo;u<hi;u+=.26)f.box(b,S('tiles'),u,top+.11,0,.24,.10,depth+.15);
   }
-  if(id!=='arco-museo')for(const side of(authentic?[-1]:[-1,1])){const xx=side<0?lo+.16:hi-.16;for(let n=0;n<Math.ceil(top/.45);n++)f.box(b,S('stone'),xx,n*.45+.22,depth/2+.025,.30,.42,.08,0,.80+noise(n+side)*.25);}
+  if(id!=='arco-museo'&&!isAntigons)for(const side of(authentic?[-1]:[-1,1])){const xx=side<0?lo+.16:hi-.16;for(let n=0;n<Math.ceil(top/.45);n++)f.box(b,S('stone'),xx,n*.45+.22,depth/2+.025,.30,.42,.08,0,.80+noise(n+side)*.25);}
   if(id==='arco-museo')placetaPresentFabric(b,f,wall,resources,{x:openingX,w:openingW,h:openingH,top,lo,hi,depth});
+  else if(isAntigons){
+   antigonsPresentFabric(b,f,{x:openingX,w:openingW,h:openingH,top,lo,hi,depth});
+   // Contemporary grate across the public entrance, at the exterior face.
+   // Short sections conform to the tessellated street; these are not collision slabs.
+   const drain=b.key('antigons-umbral','contemporary','metal'),bed=b.key('antigons-umbral','contemporary','shadow');
+   const outerZ=depth/2+.24,span=openingW+.12,rimDepth=.20,count=Math.ceil(span/.090),step=span/count;
+   for(let i=0;i<count;i++){
+    const l=openingX-span/2+i*step,r=l+step,a=outerZ-rimDepth/2,c=outerZ+rimDepth/2,mesh=[];
+    quad(mesh,f.p(l,.072,a),f.p(l,.072,c),f.p(r,.072,c),f.p(r,.072,a));b.raw(bed,mesh,.55);
+    for(const side of[-1,1])f.box(b,drain,(l+r)/2,.077,outerZ+side*(rimDepth/2-.010),step,.014,.018,0,.98);
+    if(i>0)f.box(b,drain,l,.077,outerZ,.024,.014,rimDepth-.025,.05,1.15+.12*noise(i+801));
+   }
+  }
   else f.box(b,S('trim'),mid,top+.035,0,width+.10,.10,depth+.09,0,.90);
   if(authentic){
    // Three contemporary ceramic panels are visible in the institutional
@@ -533,7 +577,7 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
   planComponents.push({id,label:wall.name,kind:'gate',period,coordinates:gate.footprint,sourceId:'jd-osm',interpretive:false});
  }
  if(record?.footprint?.length)buildGate(record,'portalet',true);
- for(const gate of record?.secondaryGates||[])if(['1303697035','733421698'].includes(String(gate.id)))buildGate(gate,String(gate.id)==='1303697035'?'arco-museo':'portillo-sur',false);
+ for(const gate of record?.secondaryGates||[]){const id={'1303697035':'arco-museo','733421698':'portillo-sur','733421699':'arco-antigons'}[String(gate.id)];if(id)buildGate(gate,id,false);}
  group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group),focuses={},stops=new Map((visitData?.stops||[]).map(s=>[s.id,s]));
  function focus(id,label,p,y,radius,offset,closeOffset,components,regionId){const target=new THREE.Vector3(p.x,y,p.z),box=new THREE.Box3(target.clone().add(new THREE.Vector3(-radius,-Math.min(radius,Math.max(0,y-heightAt(p.x,p.z))),-radius)),target.clone().addScalar(radius));return focuses[id]={id,label:stops.get(id)?.title||label,coordinates:geographical(p),target,bounds:box,offset,closeOffset,components:components||[],regionId:stops.get(id)?.regionId||regionId||'barrio',kind:id==='juderia-conjunto'?'overview':'feature',requiresSection:false,sourceConfidence:'Cartographic exterior; dimensions and viewing point approximate'};}
  const overview=project(-.27855,39.67835);focus('juderia-conjunto','La judería y su entorno',overview,heightAt(overview.x,overview.z)+9,38,[65,72,-72],[31,40,-32],[],'conjunto');
@@ -541,8 +585,13 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
  const lane=project(-.278218,39.678207);focus('juderia-sang-vella','Sang Vella, la calle del barrio',lane,heightAt(lane.x,lane.z)+1.8,6,[9.397,5,3.420],[5.638,.5,2.052],parts.filter(o=>['3557906YJ3935H','3558805YJ3935H'].includes(o.row.parentId)).map(o=>'casa-'+o.part.id),'calles');
  const houses=project(-.278155,39.678195);focus('juderia-casas','Casas, puertas y vida cotidiana',houses,heightAt(houses.x,houses.z)+3,5.2,[7,18,12],[4,7,7],parts.filter(o=>o.row.parentId==='3558805YJ3935H').map(o=>'casa-'+o.part.id),'vida');
  for(const [gateId,stopId,label]of[['arco-museo','juderia-arco-museo','El arco frente al Museo'],['portillo-sur','juderia-refugio','Hacia la protección del castillo']]){const g=gates.find(g=>g.id===gateId);if(g){const p={x:g.target[0],z:g.target[2]},n=g.normal;focus(stopId,label,p,g.target[1],2.4,gateId==='arco-museo'?[8.192,1,-5.736]:[n[0]*11,5,n[2]*11],gateId==='arco-museo'?[5.638,.5,-2.052]:[n[0]*6,1.5,n[2]*6],gateId==='arco-museo'?[gateId,'arco-museo-frente','arco-museo-placa']:[gateId],'accesos').minDistance=9;}}
+ const antigons=gates.find(g=>g.id==='arco-antigons');
+ if(antigons){
+  const g=antigons,p={x:g.target[0],z:g.target[2]},n=g.normal;
+  focus('juderia-antigons','Carrer d’Antigons',p,g.target[1],2.1,[n[0]*7.3,1.0,n[2]*7.3],[n[0]*5.2,.3,n[2]*5.2],['arco-antigons','arco-antigons-frente','antigons-umbral'],'calles').minDistance=6;
+ }
  let selected=null,readingMode='materials',ground=heightAt;const meshes=[];group.traverse(o=>{if(o.isMesh)meshes.push(o);});
- const gradeMeshes=meshes.filter(m=>['portalet-umbral','portalet-bronce','portalet-font-base'].includes(m.userData.component)).map(mesh=>({mesh,source:mesh.geometry.attributes.position.array.slice(),zero:mesh.userData.component==='portalet-font-base'?0:.065}));
+ const gradeMeshes=meshes.filter(m=>['portalet-umbral','portalet-bronce','portalet-font-base','antigons-umbral'].includes(m.userData.component)).map(mesh=>({mesh,source:mesh.geometry.attributes.position.array.slice(),zero:mesh.userData.component==='portalet-font-base'?0:mesh.userData.component==='antigons-umbral'?.043:.065}));
  function apply(){const selectedFocus=focuses[selected];for(const mesh of meshes){const m=mesh.material,d=mesh.userData;if(!d.baseColor)continue;const map=readingMode==='periods'?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}m.color.copy(readingMode==='periods'?new THREE.Color(PERIODS[d.period]||PERIODS.interpretation):d.baseColor);m.emissive?.set(selectedFocus?.components.includes(d.component)?'#60431e':'#000000');if(m.emissive)m.emissiveIntensity=.18;}}
  function selectFocus(id){selected=id&&focuses[id]?id:null;apply();return selected?focuses[selected]:null;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';apply();return readingMode;}

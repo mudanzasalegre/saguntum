@@ -1,0 +1,556 @@
+{
+  "baseline": "72bfcf6e0c612314fc9d7ce90e694222e49284b1",
+  "terrainGrid": {
+    "width": 438,
+    "height": 675,
+    "metres": 0.32,
+    "coverage": 28561,
+    "triangles": 3434,
+    "left": 3337,
+    "top": -673,
+    "hash": "bea2a663cea5d4d54433c3887a2ba835c9717883be7b2dd3d2b63d42aa57df0c"
+  },
+  "guardRays": {
+    "opening": [
+      2.3258342536461156,
+      2.82
+    ],
+    "normal": [
+      0.4061839971756295,
+      0,
+      -0.913791311207558
+    ],
+    "target": [
+      3451.726848726681,
+      64.00977422781122,
+      -548.5688713440054
+    ],
+    "checks": 24
+  },
+  "grateTopAgainstNativeRenderedPavementM": {
+    "samples": 224,
+    "min": 0.008836156572662901,
+    "median": 0.024451077455498904,
+    "max": 0.04100090502267051
+  },
+  "workerComponents": [
+    {
+      "name": "Judería · arco-antigons · stone",
+      "faces": 428,
+      "min": [
+        3449.9368870637745,
+        63.46124179948806,
+        -549.2100307538109
+      ],
+      "max": [
+        3453.105196159936,
+        67.01124181140898,
+        -546.9950413213927
+      ]
+    },
+    {
+      "name": "Judería · arco-antigons-frente · placetaLime",
+      "faces": 22,
+      "min": [
+        3450.3819644457126,
+        65.95715560306547,
+        -549.2053988347988
+      ],
+      "max": [
+        3453.044515625352,
+        66.87215985645292,
+        -547.8613489501687
+      ]
+    },
+    {
+      "name": "Judería · antigons-umbral · metal",
+      "faces": 996,
+      "min": [
+        3450.611268257289,
+        63.66989854265689,
+        -549.321394836677
+      ],
+      "max": [
+        3452.9374990513147,
+        63.833869773044576,
+        -548.0140131123912
+      ]
+    },
+    {
+      "name": "Judería · antigons-umbral · shadow",
+      "faces": 56,
+      "min": [
+        3450.61080537645,
+        63.67178627391099,
+        -549.3223058010881
+      ],
+      "max": [
+        3452.9379619321535,
+        63.82200641100048,
+        -548.0131021479801
+      ]
+    }
+  ],
+  "simulatorGroundSpots": [
+    {
+      "x": 3451.4699,
+      "z": -546.7836,
+      "safe": true,
+      "feet": 63.99,
+      "grade": 63.88246000000001,
+      "pavement": 63.99,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.612,
+      "z": -547.1034,
+      "safe": true,
+      "feet": 63.940000000000005,
+      "grade": 63.83449000000001,
+      "pavement": 63.940000000000005,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.7339,
+      "z": -547.3775,
+      "safe": true,
+      "feet": 63.89,
+      "grade": 63.793375,
+      "pavement": 63.89,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.8436,
+      "z": -547.6243,
+      "safe": true,
+      "feet": 63.85,
+      "grade": 63.75635500000001,
+      "pavement": 63.85,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.9776,
+      "z": -547.9258,
+      "safe": true,
+      "feet": 63.800000000000004,
+      "grade": 63.711130000000004,
+      "pavement": 63.800000000000004,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.1116,
+      "z": -548.2274,
+      "safe": true,
+      "feet": 63.76,
+      "grade": 63.665890000000005,
+      "pavement": 63.76,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.2213,
+      "z": -548.4741,
+      "safe": true,
+      "feet": 63.76,
+      "grade": 63.628885,
+      "pavement": 63.76,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.3432,
+      "z": -548.7482,
+      "safe": true,
+      "feet": 63.72,
+      "grade": 63.587770000000006,
+      "pavement": 63.72,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.4853,
+      "z": -549.068,
+      "safe": true,
+      "feet": 63.68,
+      "grade": 63.53980000000001,
+      "pavement": 63.68,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.013,
+      "z": -546.9867,
+      "safe": true,
+      "feet": 63.940000000000005,
+      "grade": 63.85199499999999,
+      "pavement": 63.940000000000005,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.1551,
+      "z": -547.3065,
+      "safe": true,
+      "feet": 63.89,
+      "grade": 63.804025,
+      "pavement": 63.89,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.277,
+      "z": -547.5806,
+      "safe": true,
+      "feet": 63.85,
+      "grade": 63.762910000000005,
+      "pavement": 63.85,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.3867,
+      "z": -547.8273,
+      "safe": true,
+      "feet": 63.85,
+      "grade": 63.72590499999999,
+      "pavement": 63.85,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.5207,
+      "z": -548.1289,
+      "safe": true,
+      "feet": 63.800000000000004,
+      "grade": 63.680665000000005,
+      "pavement": 63.800000000000004,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.6547,
+      "z": -548.4305,
+      "safe": true,
+      "feet": 63.76,
+      "grade": 63.63542499999999,
+      "pavement": 63.76,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.7644,
+      "z": -548.6772,
+      "safe": true,
+      "feet": 63.72,
+      "grade": 63.59842000000001,
+      "pavement": 63.72,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.8863,
+      "z": -548.9513,
+      "safe": true,
+      "feet": 63.68,
+      "grade": 63.557305000000014,
+      "pavement": 63.68,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.0284,
+      "z": -549.2711,
+      "safe": true,
+      "feet": 63.64,
+      "grade": 63.50933499999999,
+      "pavement": 63.64,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3450.5561,
+      "z": -547.1898,
+      "safe": true,
+      "feet": 63.940000000000005,
+      "grade": 63.82153000000001,
+      "pavement": 63.940000000000005,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3450.6982,
+      "z": -547.5096,
+      "safe": true,
+      "feet": 63.89,
+      "grade": 63.77356,
+      "pavement": 63.89,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3450.8201,
+      "z": -547.7837,
+      "safe": true,
+      "feet": 63.85,
+      "grade": 63.73244500000001,
+      "pavement": 63.85,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3450.9298,
+      "z": -548.0304,
+      "safe": true,
+      "feet": 63.81,
+      "grade": 63.69544000000001,
+      "pavement": 63.81,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.0638,
+      "z": -548.332,
+      "safe": true,
+      "feet": 63.77,
+      "grade": 63.6502,
+      "pavement": 63.77,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.1978,
+      "z": -548.6335,
+      "safe": true,
+      "feet": 63.730000000000004,
+      "grade": 63.604974999999996,
+      "pavement": 63.730000000000004,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.3075,
+      "z": -548.8803,
+      "safe": true,
+      "feet": 63.68,
+      "grade": 63.567955,
+      "pavement": 63.68,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.4294,
+      "z": -549.1544,
+      "safe": true,
+      "feet": 63.68,
+      "grade": 63.52683999999999,
+      "pavement": 63.68,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3451.5715,
+      "z": -549.4742,
+      "safe": true,
+      "feet": 63.64,
+      "grade": 63.47887000000001,
+      "pavement": 63.64,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    }
+  ],
+  "sameWalkBeforeAndAfter": true,
+  "browserCameras": {
+    "atlas": {
+      "fixedCameras": {
+        "front": {
+          "eye": [
+            -0.5763089803966067,
+            65.50662925737655,
+            119.4506874067926
+          ],
+          "target": [
+            -2.0853478385330124,
+            65.47662925737654,
+            124.47048837143595
+          ],
+          "fov": 56
+        },
+        "threshold": {
+          "eye": [
+            -1.133860453669696,
+            65.78662925737655,
+            122.15757424496131
+          ],
+          "target": [
+            -1.961469488978786,
+            63.87662925737655,
+            124.33951450185991
+          ],
+          "fov": 56
+        },
+        "detail": {
+          "eye": [
+            -1.1247087278457772,
+            65.90662925737655,
+            121.86617032269113
+          ],
+          "target": [
+            -2.1371140846046233,
+            66.24662925737655,
+            124.11917618011938
+          ],
+          "fov": 55
+        },
+        "reverse": {
+          "eye": [
+            -2.990140491635283,
+            65.77662925737656,
+            127.02302637407023
+          ],
+          "target": [
+            -1.985840357747382,
+            65.32662925737655,
+            124.39434205656978
+          ],
+          "fov": 60
+        }
+      },
+      "before": {
+        "arc": false,
+        "grate": false
+      },
+      "after": {
+        "arc": true,
+        "grate": true,
+        "grateFaces": 996
+      },
+      "graphics": "WebGL2"
+    },
+    "sim": {
+      "fixedCameras": {
+        "front": {
+          "eye": [
+            3453.007399458431,
+            65.54124179948805,
+            -553.2759488009323
+          ],
+          "target": [
+            3451.4983606002947,
+            65.51124179948806,
+            -548.256147836289
+          ],
+          "fov": 56
+        },
+        "threshold": {
+          "eye": [
+            3452.4498479851577,
+            65.82124179948805,
+            -550.5690619627636
+          ],
+          "target": [
+            3451.622238949849,
+            63.91124179948805,
+            -548.387121705865
+          ],
+          "fov": 56
+        },
+        "detail": {
+          "eye": [
+            3452.458999710982,
+            65.94124179948805,
+            -550.8604658850337
+          ],
+          "target": [
+            3451.446594354223,
+            66.28124179948806,
+            -548.6074600276055
+          ],
+          "fov": 55
+        },
+        "reverse": {
+          "eye": [
+            3450.5935679471922,
+            65.81124179948806,
+            -545.7036098336547
+          ],
+          "target": [
+            3451.5978680810804,
+            65.36124179948806,
+            -548.332294151155
+          ],
+          "fov": 60
+        }
+      },
+      "before": {
+        "arc": false,
+        "grate": false
+      },
+      "after": {
+        "arc": true,
+        "grate": true,
+        "grateFaces": 996
+      },
+      "graphics": "WebGL2"
+    }
+  },
+  "scope": "Local test fixtures on WebGL2; no field survey or physical-device certification."
+}
