@@ -1,0 +1,192 @@
+{
+  "pass": true,
+  "scope": "Atlas 3D y Atlas móvil. Galería en su parada cada vez, lazy loading, créditos y enlace; no cambia el modelo ni el Site.",
+  "views": [
+    {
+      "mode": "atlas",
+      "viewport": {
+        "width": 540,
+        "height": 820
+      },
+      "stops": [
+        {
+          "id": "teatro-conjunto",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "teatro-aditus-oriental",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-orchestra",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-ima-cavea",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "teatro-media-cavea",
+          "photos": 2,
+          "links": 1
+        },
+        {
+          "id": "teatro-summa-cavea",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "teatro-vomitoria",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "teatro-portico",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-tribunalia",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-proscaenium",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-frons-scaenae",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-basilicas",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "teatro-hyposcaenium",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-cloaca",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-restauracion",
+          "photos": 3,
+          "links": 3
+        },
+        {
+          "id": "teatro-vivo",
+          "photos": 0,
+          "links": 3
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "mobile",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "stops": [
+        {
+          "id": "teatro-conjunto",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "teatro-aditus-oriental",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-orchestra",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-ima-cavea",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "teatro-media-cavea",
+          "photos": 2,
+          "links": 1
+        },
+        {
+          "id": "teatro-summa-cavea",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "teatro-vomitoria",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "teatro-portico",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-tribunalia",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-proscaenium",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-frons-scaenae",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-basilicas",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "teatro-hyposcaenium",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-cloaca",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "teatro-restauracion",
+          "photos": 3,
+          "links": 3
+        },
+        {
+          "id": "teatro-vivo",
+          "photos": 0,
+          "links": 3
+        }
+      ],
+      "errors": [],
+      "failed": []
+    }
+  ],
+  "counts": {
+    "photos": 10,
+    "links": 33
+  }
+}
