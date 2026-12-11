@@ -55,8 +55,19 @@ function texture(type){
  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
  if(type==='plate'){x.fillStyle='#e6e4d8';x.fillRect(0,0,256,256);x.fillStyle='#34342c';x.font='bold 190px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText('17',128,136);}
  else{
-  x.fillStyle='#c5b9a1';x.fillRect(0,0,256,256);
-  if(type==='wood'){
+  x.fillStyle=type==='portalStone'?'#d8cdbb':'#c5b9a1';x.fillRect(0,0,256,256);
+  if(type==='portalStone'){
+   // No regular masonry grid over the large, individually shaped blocks.
+   // Warm aggregate and mottling are generated, not sampled from the photo.
+   for(let i=0;i<220;i++){
+    const u=noise(i+73)*256,v=noise(i+22)*256,r=2+noise(i+136)*16;
+    for(let j=0;j<5;j++){
+     const rv=r*(1-j/5);
+     x.fillStyle=i%3?'rgba(75,63,52,.026)':'rgba(250,238,218,.042)';
+     x.fillRect(u-rv,v-rv,2*rv,2*rv);
+    }
+   }
+  }else if(type==='wood'){
    for(let i=0;i<36;i++){const n=noise(i+21);x.fillStyle=`rgba(${i%3?'70,45,26':'225,191,139'},${.10+n*.22})`;x.fillRect(i*8,0,1+n*3,256);}
    for(let i=0;i<170;i++){x.fillStyle=i%3?'rgba(28,37,28,.16)':'rgba(226,177,106,.19)';x.fillRect(noise(i+22)*256,noise(i+66)*256,.5+noise(i)*3,5+noise(i+1)*26);}
   }else if(type!=='plaster'){
@@ -84,7 +95,8 @@ class Batch{
  cylinder(k,x,y,z,r1,r2,h,n=12,tint=1){const g=new THREE.CylinderGeometry(r1,r2,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  beam(k,a,c,r=.035,tint=1,n=7){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...c),v=vb.clone().sub(va);if(v.length()<.001)return;const g=new THREE.CylinderGeometry(r,r,v.length(),n),m=new THREE.Matrix4().compose(va.add(vb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1));this.geom(k,g,m,tint);g.dispose();}
  finish(group,resources,textures){
-  for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),def=DEFS[kind],m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide});
+  for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),portalStone=component==='almudin-portada'&&(kind==='stone'||kind==='trim'),
+   def=portalStone?{color:kind==='trim'?'#b9a58d':'#ac9b86',roughness:.98,map:'portalStone'}:DEFS[kind],m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide});
    const g=new THREE.BufferGeometry();for(const[n,arr,size]of[['position',a.p,3],['normal',a.n,3],['uv',a.u,2],['color',a.c,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(arr,size));g.computeBoundingBox();g.computeBoundingSphere();
    const mesh=new THREE.Mesh(g,m);mesh.name=`Plaça Major · ${component} · ${kind}`;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;mesh.userData={plazaMayorFabric:true,component,period,materialKind:kind,baseColor:m.color.clone(),baseMap:m.map,sourceKeys:['pm-pep','pm-rutas'],dimensionStatus:'Visual estimate registered to OSM / Catastro; not a measured survey'};
    group.add(mesh);resources.materials.push(m);resources.geometries.push(g);
@@ -195,7 +207,7 @@ function roof(b,component,poly,faceInfo,top,style,frontParapet=null){
 
 export function createPlazaMayor({record,project,heightAt=()=>0,visitData,contextData}={}){
  const group=new THREE.Group();group.name='Plaça Major · conjunto documentado';
- const centre=project(...(record?.coordinate||[-.27863,39.67946])),resources={materials:[],textures:[],geometries:[]},textures=Object.fromEntries(['stone','plaster','tiles','wood','paving','plate'].map(k=>[k,texture(k)]));resources.textures.push(...Object.values(textures));
+ const centre=project(...(record?.coordinate||[-.27863,39.67946])),resources={materials:[],textures:[],geometries:[]},textures=Object.fromEntries(['stone','plaster','tiles','wood','paving','plate','portalStone'].map(k=>[k,texture(k)]));resources.textures.push(...Object.values(textures));
  const exclusions=[],patches=[],buildings=[],bindings=[],planComponents=[],qa={openings:[],floorSamples:[],facades:[],portal:null,documented:{cataloguePages:[133,134,135,136,137,138,139,140,179,180,181,182,183],almudinAddress:17,almudinParcel:'3459611YJ3935H',almudinArch:'carpanel / rebajado',historicInteriorModelled:false},section:{available:false,reason:'Domestic interiors and former warehouse plans are not established for this portal.'}};
  const rows=contextData?.coreBuildings||[];
  function addBuilding(row,secondary=false,partIndex=0){
@@ -228,7 +240,10 @@ export function createPlazaMayor({record,project,heightAt=()=>0,visitData,contex
   if(!secondary){
    // The gallery is an actual open volume: independent columns, soffit and
    // recessed domestic wall; no opaque ground-storey cuboid behind the facade.
-   const back=f.world(0,-depth),bf=frame(back.x,back.z,f.yaw),backH=gh-.08,doorW=spec.almudin?2.12:Math.min(1.05,len*.22),doorX=spec.almudin?0:-len*.20,doorH=spec.almudin?2.76:2.35,holes=[(spec.almudin?arch(doorW,doorH,'almudin'):rect(doorW,doorH)).map(([u,v])=>[u+doorX,v+floor])];
+   const back=f.world(0,-depth),bf=frame(back.x,back.z,f.yaw),backH=gh-.08,doorW=spec.almudin?2.12:Math.min(1.05,len*.22),doorX=spec.almudin?0:-len*.20,doorH=spec.almudin?2.76:2.35,holes=[(spec.almudin?arch(doorW,doorH,'almudin'):rect(doorW,doorH)).map(([u,v])=>[u+doorX,v+floor+(spec.almudin?.05:0)])];
+   // The rear wall's pedestal starts at y=-.05. Correct that offset at
+   // the Almudín opening so the wall does not leave an orange crescent
+   // between the overlaid stone ring and the timber door.
    const hasBackWindow=len>4.4,backWindowX=len*.25;if(hasBackWindow)holes.push(rect(Math.min(.9,len*.16),1.0,backWindowX,1.35));
    shape(b,G(spec.colour),rect(len,backH),bf,-.05,0,.34,holes);
    shape(b,b.key(spec.almudin?'almudin-hojas':gallery,'mixed',spec.almudin?'wood':'darkWood'),(spec.almudin?arch(doorW-.04,doorH-.04,'almudin'):rect(doorW-.04,doorH-.04)).map(([u,v])=>[u+doorX,v+floor]),bf,0,-.17,.10);
@@ -258,9 +273,40 @@ export function createPlazaMayor({record,project,heightAt=()=>0,visitData,contex
    if(spec.almudin){
     const P=kind=>b.key('almudin-portada','mixed',kind),shield=kind=>b.key('almudin-escudo','mixed',kind),outerW=doorW+.82,outerH=3.35;
     shape(b,P('stone'),rect(outerW,outerH),bf,floor,.10,.29,[arch(doorW,doorH,'almudin')]);
-    // Individual radial voussoirs follow the visibly lowered arch. The royal
-    // shield is carved in the central keystone, not floating above the portal.
-    const r=doorW/2,ri=doorW*.325,spring=floor+doorH-ri;for(let n=0;n<11;n++){const a=PI*n/11+.010,c=PI*(n+1)/11-.010,p=[];const v=(ang,outer,z)=>bf.p(Math.cos(ang)*(r+(outer?.34:0)),spring+Math.sin(ang)*(ri+(outer?.38:0)),z);quad(p,v(a,false,.285),v(c,false,.285),v(c,true,.285),v(a,true,.285));b.raw(P('trim'),p,.78+noise(n+2)*.20);}
+    // The stone bands in the 2011 and 2018 portal views have a much
+    // broader central key and unequal joints. Keep the existing opening
+    // and the weathered licensed details on the recorded door and shield.
+    const r=doorW/2,ri=doorW*.325,spring=floor+doorH-ri;
+    const seamAngles=[0,.29,.71,1.29,1.88,2.38,2.80,PI];
+    const shoulders=[.302,.343,.383,.333,.352,.387,.356,.310];
+    const rises=[.312,.37,.31,.405,.380,.347,.40,.32];
+    const tones=[.82,.73,.85,.82,.86,.78,.85];
+    for(let n=0;n<seamAngles.length-1;n++){
+     const a=seamAngles[n]+.009,c=seamAngles[n+1]-.010,p=[];
+     const point=(t,outer,z)=>{
+      const ang=a+(c-a)*t,d=outer?(shoulders[n]+(shoulders[n+1]-shoulders[n])*t):0;
+      const rise=outer?(rises[n]+(rises[n+1]-rises[n])*t):0;
+      return bf.p(Math.cos(ang)*(r+d),spring+Math.sin(ang)*(ri+rise),z);
+     };
+     const faceZ=.280+noise(n+16)*.014;
+     for(let q=0;q<7;q++){
+      const l=q/7,h=(q+1)/7;
+      quad(p,point(l,false,faceZ),point(h,false,faceZ),point(h,true,faceZ),point(l,true,faceZ));
+      quad(p,point(l,true,faceZ),point(h,true,faceZ),point(h,true,.244),point(l,true,.244));
+      quad(p,point(l,false,.244),point(h,false,.244),point(h,false,faceZ),point(l,false,faceZ));
+     }
+     for(const i of[0,1])quad(p,point(i,false,.244),point(i,true,.244),point(i,true,faceZ),point(i,false,faceZ));
+     b.raw(P('trim'),p,tones[n]);
+    }
+    // Pale stone owns the whole visible opening from the cut wall to
+    // the door leaves. Rebate it into the opening a few millimetres so that
+    // no two faces of the same reveal compete for the same depth.
+    const reveal=[],lip=arch(doorW-.024,doorH-.014,'almudin');
+    for(let i=1;i<lip.length;i++){
+     const [a,b]=lip[i-1],[c,d]=lip[i];
+     quad(reveal,bf.p(a,floor+b,-.077),bf.p(c,floor+d,-.077),bf.p(c,floor+d,.247),bf.p(a,floor+b,.247));
+    }
+    b.raw(P('stone'),reveal,.91);
     for(const s of[-1,1])for(let n=0;n<5;n++)bf.box(b,P('trim'),s*(doorW/2+.20),floor+(n+.5)*.43,.27,.38,.41,.065,0,.79+noise(n+8*s)*.2);
     const sy=3.06,sw=.39,sh=.50;
     // Outline of the crowned shield in the photograph, in fractions of the crop.

@@ -63,3 +63,7 @@ node research/test-plaza-santa-maria-ensemble.mjs
 Resultados y vistas de inspección: [suelo](../research/validation-v47/ground-qa.json), [integración y pavimentos](../research/validation-v47/ensemble-qa.json), [continuidad de las aristas](../research/validation-v47/pavement-continuity-qa.json), [soportales](../research/validation-plaza-sur/southern-porticoes-qa.json), [Santa María](../research/validation-v47/santa-maria-public-realm.json), [conjunto antes](../research/validation-v47/plaza-cierre-sur-antes.jpg), [conjunto después](../research/validation-v47/plaza-cierre-sur.jpg) y [escalinata](../research/validation-v47/santa-maria-escalinata.jpg).
 
 Esta es una maqueta documentada, no un levantamiento topográfico o fotogramétrico nuevo. La altura de determinados paños, el número exacto de peldaños, los acabados y los detalles de los cuerpos posteriores siguen teniendo un componente interpretativo.
+
+## Seguimiento de la visita 02
+
+- [Piedra de la puerta del Almudín](sagunto-miniatura/visita02-almudin-portada.md): dovelas, clave y revestimiento del hueco, con el porche y el recorrido conservados.
