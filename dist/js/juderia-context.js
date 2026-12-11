@@ -152,6 +152,70 @@ function addRams1Face(b,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part}){
  (qa.ramsFacades??=[]).push({part,edge:2,portal:'707620',frontLength:length,apertures:hs.map(o=>o.id),sourceDate:'2014-06-30',wallsAndRoofPreserved:true});return true;
 }
 
+// Cadastral part 3657302, western edge across from the gate. The Catastro
+// exterior (2014) and the look back through the Portalet (2021) both show this
+// lower bay is blind. Do not copy the adjacent doorway to this wall.
+function addCastellOppositeBay(b,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part}){
+ if(length<4.19||length>4.27||nx>-.96)return false;
+ const dx=(c.x-a.x)/length,dz=(c.z-a.z)/length;
+ const P=(u,y,v=.012)=>[a.x+dx*u+nx*v,y,a.z+dz*u+nz*v];
+ const G=u=>ground(a.x+dx*u+nx*.025,a.z+dz*u+nz*.025);
+ const Q=(k,u0,u1,y0,y1,v,t)=>b.quad(k,P(u0,y0,v),P(u1,y0,v),P(u1,y1,v),P(u0,y1,v),t);
+ const lintel=Math.min(eave-.33,G(length*.47)+5.22),sill=lintel-.99;
+ const u0=length*.35,u1=length*.54,wood='#7f5a43',inside='#594435';
+ const outline=[{x:0,z:ya},{x:length,z:yc},{x:length,z:eave},{x:0,z:eave}];
+ const hole=rect(u0,sill,u1,lintel);
+ for(const tri of triangles(outline,[hole]))b.triangle('plaster',...tri.map(q=>P(q.x,q.z,0)),'#f1ede3');
+ Q('plaster',u0,u1,sill,lintel,-.095,inside);
+ for(const u of[u0+.038,(u0+u1)/2,u1-.038])Q('wood',u-.022,u+.022,sill+.022,lintel-.02,-.068,wood);
+ for(const y of[sill+.03,sill+.43,lintel-.05])Q('wood',u0+.023,u1-.023,y-.019,y+.019,-.059,wood);
+ for(let i=0;i<9;i++){
+  const y=lintel-.076-i*.045;Q('wood',u0+.06,u1-.06,y-.017,y+.011,-.042,i%3?'#977554':'#aa8460');
+ }
+ const boxAt=(k,u,y,v,w,h,d,t)=>{
+  const [x,,z]=P(u,y,v);b.box(k,x,y,z,w,h,d,-Math.atan2(dz,dx),t);
+ };
+ boxAt('plaster',(u0+u1)/2,sill-.022,.04,u1-u0+.13,.066,.147,'#c7bbb0');
+ // Sloped painted joints beneath irregular dark-laid stones. No texture
+ // comes from the source photographs; these polygons are procedurally varied.
+ const baseY=-.45,high=.48,cols=10,rows=[-.46,-.15,.12,.48];
+ for(let i=0;i<cols;i++){
+  const l=length*i/cols,h=length*(i+1)/cols;
+  b.quad('plaster',P(l,G(l)+baseY,.021),P(h,G(h)+baseY,.021),P(h,G(h)+high,.021),P(l,G(l)+high,.021),'#9d9686');
+ }
+ const tint=['#5f625e','#6e6f67','#676960','#787664','#565952','#83806d'];
+ const node=(i,j)=>{
+  const step=length/cols,u=clamp(step*(i+(i===0||i===cols?0:(noise(313+i*29+j*71)-.5)*.57)),0,length);
+  return [u,rows[j]+(j===0||j===3?0:(noise(647+i*43+j*103)-.5)*.13)];
+ };
+ for(let i=0;i<cols;i++)for(let j=0;j<3;j++){
+  const ps=[node(i,j),node(i+1,j),node(i+1,j+1),node(i,j+1)],center=ps.reduce(([x,y],[u,v])=>[x+u/4,y+v/4],[0,0]);
+  const weight=.88+noise(823+i*17+j*167)*.048;
+  const inner=ps.map(([x,y])=>[center[0]+(x-center[0])*weight,center[1]+(y-center[1])*weight]);
+  const m=inner.map(([u,v])=>P(u,G(u)+v,.030+.005*noise(i*29+j+603)));
+  b.quad('plaster',...m,tint[Math.floor(noise(i*13+j*31+29)*tint.length)]);
+ }
+ // Dressed stone below the corner, then staggered pieces with mortar. The
+ // stone return is only this face, not the unknown facade around the corner.
+ for(let i=0;i<Math.ceil((eave-G(length)-.48)/.25);i++){
+  const w=.21+.075*noise(i+235),y=G(length)+.48+i*.25,y1=Math.min(eave,y+.227);
+  if(y1-y>.011)Q('plaster',length-w,length,y,y1,.038,
+    ['#b2a593','#bfb49f','#c4b8a4','#ab9f8c'][i%4]);
+ }
+ // Cable and downpipe stay narrow; neither crosses the roadway or changes
+ // the corners used by the collision mesh.
+ const ycable=G(length*.45)+2.25;
+ for(let i=0;i<6;i++){
+  const l=i*length/6,h=(i+1)*length/6;
+  b.quad('iron',P(l,ycable-.009,.061),P(h,ycable-.01+(i%2?.02:0),.061),P(h,ycable+.014+(i%2?.02:0),.061),P(l,ycable+.014,.061),'#494039');
+ }
+ const u=.065,low=G(u)+.045;
+ boxAt('iron',u,(eave+low)/2,.054,.047,eave-low,.039,'#645b4e');
+ for(const y of[low+.28,ycable-.06,eave-.27])boxAt('iron',u,y,.061,.071,.036,.051,'#4e4b46');
+ qa.castellOppositeFaces.push({part,edge:0,lengthM:length,groundDoors:0,upperOpenings:1,sourceDates:['2014-06-30','2021-07-28'],roofAndFootprintPreserved:true});
+ return true;
+}
+
 export function createJuderiaContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={}}={}){
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.districtOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[];
@@ -171,7 +235,7 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
  const disposeLayer=layer=>{layer.traverse(o=>{if(!o.isMesh)return;const g=resources.geometries.indexOf(o.geometry);if(g>=0)resources.geometries.splice(g,1);o.geometry.dispose();const m=resources.materials.indexOf(o.material);if(m>=0)resources.materials.splice(m,1);o.material.dispose();});layer.clear();};
  const streetBatches=new Map(),batchFor=id=>{if(!streetBatches.has(id))streetBatches.set(id,new Batch());return streetBatches.get(id);};
  function buildBuildings(ground){
-  const batches=new Map();qa.buildings.length=0;qa.ramsFacades=[];stats.sourceHeight=stats.ignHeight=stats.storeyHeight=stats.fallbackHeight=stats.roofCorrections=stats.maximumRoofCorrectionM=0;
+  const batches=new Map();qa.buildings.length=0;qa.ramsFacades=[];qa.castellOppositeFaces=[];stats.sourceHeight=stats.ignHeight=stats.storeyHeight=stats.fallbackHeight=stats.roofCorrections=stats.maximumRoofCorrectionM=0;
   for(const item of sourcePolygons){
    const {record:r,p,holes}=item,id=r.contextComponent||'juderia-caserio-este';if(!batches.has(id))batches.set(id,new Batch());const b=batches.get(id),seed=hash(r.parentId||r.id),area=Math.abs(signedArea(p))-holes.reduce((s,h)=>s+Math.abs(signedArea(h)),0),groundSamples=p.map(q=>ground(q.x,q.z)),reference=median(p.map(q=>heightAt(q.x,q.z)));
    let h=Number.parseFloat(r.height),method='height';if(!(h>0)){h=Number.parseFloat(r.surfaceHeightEstimate);method='IGN';}if(!(h>0)){h=Number.parseFloat(r.levels)*3;method='storeys';}if(!(h>0)){h=8;method='estimate';}h=clamp(h,2.5,28);stats[{height:'sourceHeight',IGN:'ignHeight',storeys:'storeyHeight',estimate:'fallbackHeight'}[method]]++;
@@ -183,6 +247,12 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
     const a=ring[i],c=ring[(i+1)%ring.length],length=Math.hypot(c.x-a.x,c.z-a.z);if(length<.12)continue;
     const dx=(c.x-a.x)/length,dz=(c.z-a.z)/length,sign=(signedArea(ring)>0?1:-1)*(ring===p?1:-1),nx=dz*sign,nz=-dx*sign,ya=ground(a.x,a.z)-.75,yc=ground(c.x,c.z)-.75;
     if(ring===p&&i===2&&r.id==='cat-3557210YJ3935H_part1-0'){const authored=new Batch();if(addRams1Face(authored,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part:r.id})){batches.set('juderia-rams1-frente',authored);continue;}}
+    if(ring===p&&i===0&&r.id==='cat-3657302YJ3935H_part2-0'){
+     const observed=new Batch();
+     if(addCastellOppositeBay(observed,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part:r.id})){
+      batches.set('juderia-castell-frente-portalet',observed);continue;
+     }
+    }
     b.quad('plaster',[a.x,ya,a.z],[c.x,yc,c.z],[c.x,eave,c.z],[a.x,eave,a.z],scaleColor(facade,.96+noise(seed+i)*.08));
     const mx=(a.x+c.x)/2,mz=(a.z+c.z)/2,exposed=!occupied(mx+nx*.6,mz+nz*.6,String(r.id));
     if(!exposed||length<2.1||ring!==p)continue;
