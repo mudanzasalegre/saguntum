@@ -1,0 +1,7 @@
+# Visita 05 · Encuentro de la Casa dels Berenguer con Sagrari
+
+El paso ante el alzado norte ya no queda elevado sobre una plataforma y una barandilla a todo lo ancho. El adoquinado sigue el entorno modelado y enlaza localmente con el umbral. La franja de pavimento bajo el ventanal se distingue por un borde rojizo bajo y cuatro bolardos separados. No se mueve la casa, no se abre la puerta, y no se interviene en la zona del jardín, el anexo ni el otro acceso del muro de Diana.
+
+La disposición se contrastó con la [foto municipal de la fachada](https://saguntoturismoblog.wordpress.com/wp-content/uploads/2018/09/11.jpg), la [fotografía catastral](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=3558202YJ3935G) y la [ortofoto ICV de 15 cm de 2025](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion). Se conserva la pendiente general y se aproxima el pequeño encuentro local con la cota del umbral del modelo. No se publican las fotografías en el modelo, ni se afirma un levantamiento físico o certificación de accesibilidad.
+
+[Antes y después en Atlas y Simulador](visita05-berenguer-sagrari-visores.webp), con la misma cámara en cada visor. [Sondas del Worker y pruebas de marcha y móvil](berenguer-sagrari-browser.json): aproximación y descenso con tecla W, paso a lo largo de la fachada, colisión activa y las 18 paradas sin cambios. No se ha actualizado el Site.

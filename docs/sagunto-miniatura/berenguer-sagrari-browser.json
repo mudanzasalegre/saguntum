@@ -1,0 +1,5058 @@
+{
+  "baseline": "79e703d38722dba7c576a49cb9c58fc06003ed98",
+  "renderStreetBaselineBeforePatioOnly": "8a9c495966d9d4acd9dc9ddcf395f12b91888fba",
+  "fixedViews": {
+    "atlas": {
+      "eye": [
+        -84.50243086896434,
+        61.593470709433376,
+        19.156002548221068
+      ],
+      "target": [
+        -84.47737590237698,
+        62.33347070943338,
+        25.93595625371562
+      ],
+      "fov": 67,
+      "s": [
+        0,
+        -6.8,
+        1.66,
+        0,
+        -0.02,
+        2.4,
+        67
+      ]
+    },
+    "sim": {
+      "eye": [
+        3365.7958192170436,
+        61.63477711488272,
+        -650.7718255178826
+      ],
+      "target": [
+        3366.026059850213,
+        62.374777114882725,
+        -644.0116716342009
+      ],
+      "fov": 67,
+      "s": [
+        0,
+        -6.8,
+        1.66,
+        0,
+        -0.02,
+        2.4,
+        67
+      ]
+    }
+  },
+  "nativeStreetParts": [
+    {
+      "name": "Berenguer · sagrari-pisada · streetSetts",
+      "min": [
+        3358.382039114422,
+        58.79447937011719,
+        -647.6279837429895
+      ],
+      "max": [
+        3373.54649315301,
+        59.9827766418457,
+        -643.7002806907683
+      ]
+    },
+    {
+      "name": "Berenguer · sagrari-pisada · streetKerb",
+      "min": [
+        3358.4690907146437,
+        59.48432922363281,
+        -644.854126546569
+      ],
+      "max": [
+        3366.44016420216,
+        59.79636764526367,
+        -644.4534412746362
+      ]
+    },
+    {
+      "name": "Berenguer · sagrari-cierre · retainingStone",
+      "min": [
+        3358.382039114422,
+        58.56447982788086,
+        -647.6275992155379
+      ],
+      "max": [
+        3373.430183943761,
+        59.18925094604492,
+        -647.1156394350614
+      ]
+    },
+    {
+      "name": "Berenguer · sagrari-pie · plinthStone",
+      "min": [
+        3358.49965416794,
+        59.389705657958984,
+        -643.9567463590929
+      ],
+      "max": [
+        3366.4663127634008,
+        59.98877716064453,
+        -643.6857098023057
+      ]
+    },
+    {
+      "name": "Berenguer · sagrari-pie · portalStone",
+      "min": [
+        3366.46495351975,
+        59.15157699584961,
+        -644.09979415354
+      ],
+      "max": [
+        3370.669583575106,
+        59.98877716064453,
+        -643.9567463590929
+      ]
+    },
+    {
+      "name": "Berenguer · sagrari-pie · brickPier",
+      "min": [
+        3370.6687927078074,
+        59.070350646972656,
+        -644.1976693509995
+      ],
+      "max": [
+        3373.545641247957,
+        59.98877716064453,
+        -644.09979415354
+      ]
+    },
+    {
+      "name": "Berenguer · sagrari-bolardos · metal",
+      "min": [
+        3359.8430310209487,
+        59.54499435424805,
+        -644.7639216373833
+      ],
+      "max": [
+        3363.9676865239326,
+        60.28976058959961,
+        -644.5292690900826
+      ]
+    },
+    {
+      "name": "Berenguer · sagrari-bolardos · trim",
+      "min": [
+        3359.852162718223,
+        60.1559944152832,
+        -644.7552188705228
+      ],
+      "max": [
+        3363.9585383779113,
+        60.306758880615234,
+        -644.5385139248475
+      ]
+    }
+  ],
+  "crossProfileOfModel": [
+    {
+      "u": -7,
+      "v": -0.4,
+      "X": 3359.027630787052,
+      "Z": -644.1647226084091,
+      "terrain": 59.610200887250336,
+      "road": null,
+      "deck": 59.76,
+      "modelY": 59.73020019143363,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -7,
+      "v": -1,
+      "X": 3359.0082424592933,
+      "Z": -644.7635354474588,
+      "terrain": 59.45952826109997,
+      "road": null,
+      "deck": 59.6,
+      "modelY": 59.5795278031109,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -7,
+      "v": -1.6,
+      "X": 3358.988854131534,
+      "Z": -645.3623482865086,
+      "terrain": 59.32753034269829,
+      "road": null,
+      "deck": 59.46,
+      "modelY": 59.44753030571651,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -7,
+      "v": -2,
+      "X": 3358.9759285796945,
+      "Z": -645.761556845875,
+      "terrain": 59.247688630824996,
+      "road": null,
+      "deck": 59.39,
+      "modelY": 59.36768785551261,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -7,
+      "v": -2.2,
+      "X": 3358.9694658037747,
+      "Z": -645.9611611255583,
+      "terrain": 59.20776777488834,
+      "road": null,
+      "deck": 59.33,
+      "modelY": 59.327766837251254,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -7,
+      "v": -2.5,
+      "X": 3358.9597716398953,
+      "Z": -646.2605675450832,
+      "terrain": 59.160914868237526,
+      "road": null,
+      "deck": 59.28,
+      "modelY": 59.28091436923521,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -7,
+      "v": -2.8,
+      "X": 3358.950077476016,
+      "Z": -646.5599739646079,
+      "terrain": 59.116003905308816,
+      "road": null,
+      "deck": 59.230000000000004,
+      "modelY": 59.236003341180506,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -7,
+      "v": -3.15,
+      "X": 3358.9387676181564,
+      "Z": -646.9092814540537,
+      "terrain": 59.06360778189194,
+      "road": null,
+      "deck": 59.18,
+      "modelY": 59.1858748867713,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -7,
+      "v": -3.5,
+      "X": 3358.927457760297,
+      "Z": -647.2585889434994,
+      "terrain": 59.02776821763522,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -7,
+      "v": -4,
+      "X": 3358.9113008204977,
+      "Z": -647.7575996427074,
+      "terrain": 58.97867499470438,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -7,
+      "v": -5,
+      "X": 3358.878986940899,
+      "Z": -648.7556210411236,
+      "terrain": 58.8804885488427,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -7,
+      "v": -6,
+      "X": 3358.8466730613004,
+      "Z": -649.7536424395398,
+      "terrain": 58.782302102981,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -6,
+      "v": -0.4,
+      "X": 3360.025652185468,
+      "Z": -644.1970364880076,
+      "terrain": 59.6494582687247,
+      "road": null,
+      "deck": 59.81,
+      "modelY": 59.76877412153283,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -6,
+      "v": -1,
+      "X": 3360.006263857709,
+      "Z": -644.7958493270573,
+      "terrain": 59.50072447535021,
+      "road": null,
+      "deck": 59.65,
+      "modelY": 59.6200630409826,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -6,
+      "v": -1.6,
+      "X": 3359.98687552995,
+      "Z": -645.3946621661071,
+      "terrain": 59.35067823497073,
+      "road": null,
+      "deck": 59.49,
+      "modelY": 59.470677644452465,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -6,
+      "v": -2,
+      "X": 3359.9739499781103,
+      "Z": -645.7938707254735,
+      "terrain": 59.25022981753714,
+      "road": null,
+      "deck": 59.410000000000004,
+      "modelY": 59.370265954729476,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -6,
+      "v": -2.2,
+      "X": 3359.9674872021906,
+      "Z": -645.9934750051568,
+      "terrain": 59.20130499896864,
+      "road": null,
+      "deck": 59.33,
+      "modelY": 59.32211150111543,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -6,
+      "v": -2.5,
+      "X": 3359.957793038311,
+      "Z": -646.2928814246817,
+      "terrain": 59.15606778629774,
+      "road": null,
+      "deck": 59.27,
+      "modelY": 59.27606805730033,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -6,
+      "v": -2.8,
+      "X": 3359.9480988744317,
+      "Z": -646.5922878442066,
+      "terrain": 59.111156823369015,
+      "road": null,
+      "deck": 59.230000000000004,
+      "modelY": 59.23115704044042,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -6,
+      "v": -3.15,
+      "X": 3359.936789016572,
+      "Z": -646.9415953336522,
+      "terrain": 59.05876069995217,
+      "road": null,
+      "deck": 59.18,
+      "modelY": 59.17876150872805,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -6,
+      "v": -3.5,
+      "X": 3359.9254791587127,
+      "Z": -647.2909028230979,
+      "terrain": 59.00636457653532,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -6,
+      "v": -4,
+      "X": 3359.9093222189135,
+      "Z": -647.7899135223059,
+      "terrain": 58.931512971654115,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -6,
+      "v": -5,
+      "X": 3359.8770083393147,
+      "Z": -648.7879349207221,
+      "terrain": 58.827356090962056,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -6,
+      "v": -6,
+      "X": 3359.8446944597163,
+      "Z": -649.7859563191383,
+      "terrain": 58.729169645100356,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -5,
+      "v": -0.4,
+      "X": 3361.0236735838844,
+      "Z": -644.2293503676062,
+      "terrain": 59.63119488971813,
+      "road": null,
+      "deck": 59.71,
+      "modelY": 59.75119584520986,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -5,
+      "v": -1,
+      "X": 3361.0042852561255,
+      "Z": -644.828163206656,
+      "terrain": 59.45155103800321,
+      "road": null,
+      "deck": 59.620000000000005,
+      "modelY": 59.571550776209996,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -5,
+      "v": -1.6,
+      "X": 3360.984896928366,
+      "Z": -645.4269760457057,
+      "terrain": 59.29401114215526,
+      "road": null,
+      "deck": 59.44,
+      "modelY": 59.414011718670025,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -5,
+      "v": -2,
+      "X": 3360.9719713765267,
+      "Z": -645.8261846050722,
+      "terrain": 59.194855279905624,
+      "road": null,
+      "deck": 59.28,
+      "modelY": 59.314856077164016,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -5,
+      "v": -2.2,
+      "X": 3360.965508600607,
+      "Z": -646.0257888847555,
+      "terrain": 59.14785623725634,
+      "road": null,
+      "deck": 59.28,
+      "modelY": 59.26874575151482,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -5,
+      "v": -2.5,
+      "X": 3360.9558144367275,
+      "Z": -646.3251953042803,
+      "terrain": 59.10342998252159,
+      "road": null,
+      "deck": 59.230000000000004,
+      "modelY": 59.22342960914273,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -5,
+      "v": -2.8,
+      "X": 3360.946120272848,
+      "Z": -646.6246017238052,
+      "terrain": 59.05900372778682,
+      "road": null,
+      "deck": 59.18,
+      "modelY": 59.17900417938675,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -5,
+      "v": -3.15,
+      "X": 3360.9348104149885,
+      "Z": -646.9739092132509,
+      "terrain": 59.00717309726295,
+      "road": null,
+      "deck": 59.13,
+      "modelY": 59.127172740510304,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -5,
+      "v": -3.5,
+      "X": 3360.923500557129,
+      "Z": -647.3232167026965,
+      "terrain": 58.95534246673907,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -5,
+      "v": -4,
+      "X": 3360.90734361733,
+      "Z": -647.8222274019046,
+      "terrain": 58.88129870884782,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -5,
+      "v": -5,
+      "X": 3360.875029737731,
+      "Z": -648.8202488003208,
+      "terrain": 58.73321119306534,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -5,
+      "v": -6,
+      "X": 3360.8427158581326,
+      "Z": -649.818270198737,
+      "terrain": 58.63390139431305,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -4,
+      "v": -0.4,
+      "X": 3362.0216949823007,
+      "Z": -644.2616642472047,
+      "terrain": 59.62150072583858,
+      "road": null,
+      "deck": 59.71,
+      "modelY": 59.74149948403371,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -4,
+      "v": -1,
+      "X": 3362.002306654542,
+      "Z": -644.8604770862545,
+      "terrain": 59.44185687412366,
+      "road": null,
+      "deck": 59.52,
+      "modelY": 59.56185630786828,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -4,
+      "v": -1.6,
+      "X": 3361.9829183267825,
+      "Z": -645.4592899253042,
+      "terrain": 59.26221302240873,
+      "road": null,
+      "deck": 59.42,
+      "modelY": 59.382213370579635,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -4,
+      "v": -2,
+      "X": 3361.969992774943,
+      "Z": -645.8584984846707,
+      "terrain": 59.142450454598794,
+      "road": null,
+      "deck": 59.230000000000004,
+      "modelY": 59.26246539093263,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -4,
+      "v": -2.2,
+      "X": 3361.963529999023,
+      "Z": -646.058102764354,
+      "terrain": 59.09310808539574,
+      "road": null,
+      "deck": 59.230000000000004,
+      "modelY": 59.21359980176161,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -4,
+      "v": -2.5,
+      "X": 3361.9538358351438,
+      "Z": -646.3575091838788,
+      "terrain": 59.04868183066099,
+      "road": null,
+      "deck": 59.18,
+      "modelY": 59.16868279880789,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -4,
+      "v": -2.8,
+      "X": 3361.9441416712643,
+      "Z": -646.6569156034036,
+      "terrain": 59.004255575926244,
+      "road": null,
+      "deck": 59.13,
+      "modelY": 59.12425559900887,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -4,
+      "v": -3.15,
+      "X": 3361.932831813405,
+      "Z": -647.0062230928494,
+      "terrain": 58.95242494540235,
+      "road": null,
+      "deck": 59.08,
+      "modelY": 59.07242402982993,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -4,
+      "v": -3.5,
+      "X": 3361.9215219555454,
+      "Z": -647.355530582295,
+      "terrain": 58.90059431487848,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -4,
+      "v": -4,
+      "X": 3361.905365015746,
+      "Z": -647.8545412815031,
+      "terrain": 58.82655055698724,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -4,
+      "v": -5,
+      "X": 3361.8730511361473,
+      "Z": -648.8525626799193,
+      "terrain": 58.678463041204736,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -4,
+      "v": -6,
+      "X": 3361.840737256549,
+      "Z": -649.8505840783355,
+      "terrain": 58.530867866511564,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -3,
+      "v": -0.4,
+      "X": 3363.019716380717,
+      "Z": -644.2939781268034,
+      "terrain": 59.57551964926331,
+      "road": null,
+      "deck": 59.68,
+      "modelY": 59.69551949523332,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -3,
+      "v": -1,
+      "X": 3363.000328052958,
+      "Z": -644.8927909658531,
+      "terrain": 59.42678585588881,
+      "road": null,
+      "deck": 59.52,
+      "modelY": 59.54544030325684,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -3,
+      "v": -1.6,
+      "X": 3362.980939725199,
+      "Z": -645.4916038049029,
+      "terrain": 59.25251885852914,
+      "road": null,
+      "deck": 59.33,
+      "modelY": 59.372517575010974,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -3,
+      "v": -2,
+      "X": 3362.9680141733593,
+      "Z": -645.8908123642693,
+      "terrain": 59.13275629071921,
+      "road": null,
+      "deck": 59.230000000000004,
+      "modelY": 59.252757835509335,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -3,
+      "v": -2.2,
+      "X": 3362.9615513974395,
+      "Z": -646.0904166439526,
+      "terrain": 59.081916671209484,
+      "road": null,
+      "deck": 59.230000000000004,
+      "modelY": 59.201917027276565,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -3,
+      "v": -2.5,
+      "X": 3362.95185723356,
+      "Z": -646.3898230634775,
+      "terrain": 59.022035387304484,
+      "road": null,
+      "deck": 59.160000000000004,
+      "modelY": 59.142035190723476,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -3,
+      "v": -2.8,
+      "X": 3362.9421630696806,
+      "Z": -646.6892294830022,
+      "terrain": 58.962154103399556,
+      "road": null,
+      "deck": 59.1,
+      "modelY": 59.08215512547685,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -3,
+      "v": -3.15,
+      "X": 3362.930853211821,
+      "Z": -647.038536972448,
+      "terrain": 58.89767679354175,
+      "road": null,
+      "deck": 59.04,
+      "modelY": 59.018487816195105,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -3,
+      "v": -3.5,
+      "X": 3362.9195433539617,
+      "Z": -647.3878444618937,
+      "terrain": 58.84584616301786,
+      "road": null,
+      "deck": 58.99,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -3,
+      "v": -4,
+      "X": 3362.9033864141625,
+      "Z": -647.8868551611017,
+      "terrain": 58.77180240512662,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -3,
+      "v": -5,
+      "X": 3362.8710725345636,
+      "Z": -648.8848765595179,
+      "terrain": 58.62371488934414,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -3,
+      "v": -6,
+      "X": 3362.838758654965,
+      "Z": -649.8828979579341,
+      "terrain": 58.47562737356162,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -2,
+      "v": -0.4,
+      "X": 3364.017737779133,
+      "Z": -644.3262920064019,
+      "terrain": 59.51754010944288,
+      "road": null,
+      "deck": 59.64,
+      "modelY": 59.63753960099167,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -2,
+      "v": -1,
+      "X": 3363.998349451374,
+      "Z": -644.9251048454516,
+      "terrain": 59.368806316068394,
+      "road": null,
+      "deck": 59.480000000000004,
+      "modelY": 59.48880714504763,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -2,
+      "v": -1.6,
+      "X": 3363.9789611236147,
+      "Z": -645.5239176845014,
+      "terrain": 59.220072522693926,
+      "road": null,
+      "deck": 59.32,
+      "modelY": 59.34007348930309,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -2,
+      "v": -2,
+      "X": 3363.966035571775,
+      "Z": -645.9231262438678,
+      "terrain": 59.12091666044428,
+      "road": null,
+      "deck": 59.230000000000004,
+      "modelY": 59.240917524745186,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -2,
+      "v": -2.2,
+      "X": 3363.9595727958554,
+      "Z": -646.1227305235511,
+      "terrain": 59.075453895289776,
+      "road": null,
+      "deck": 59.160000000000004,
+      "modelY": 59.19527378078642,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -2,
+      "v": -2.5,
+      "X": 3363.949878631976,
+      "Z": -646.422136943076,
+      "terrain": 59.015572611384805,
+      "road": null,
+      "deck": 59.160000000000004,
+      "modelY": 59.13538487997638,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -2,
+      "v": -2.8,
+      "X": 3363.9401844680965,
+      "Z": -646.7215433626009,
+      "terrain": 58.955691327479826,
+      "road": null,
+      "deck": 59.1,
+      "modelY": 59.07549735187203,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -2,
+      "v": -3.15,
+      "X": 3363.928874610237,
+      "Z": -647.0708508520465,
+      "terrain": 58.8858298295907,
+      "road": null,
+      "deck": 59.04,
+      "modelY": 59.00562978356311,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -2,
+      "v": -3.5,
+      "X": 3363.9175647523775,
+      "Z": -647.4201583414922,
+      "terrain": 58.81596833170156,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -2,
+      "v": -4,
+      "X": 3363.9014078125783,
+      "Z": -647.9191690407002,
+      "terrain": 58.71705425326604,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -2,
+      "v": -5,
+      "X": 3363.8690939329795,
+      "Z": -648.9171904391164,
+      "terrain": 58.568966737483564,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -2,
+      "v": -6,
+      "X": 3363.836780053381,
+      "Z": -649.9152118375326,
+      "terrain": 58.42087922170106,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -1,
+      "v": -0.4,
+      "X": 3365.015759177549,
+      "Z": -644.3586058860005,
+      "terrain": 59.492418234199846,
+      "road": null,
+      "deck": 59.64,
+      "modelY": 59.624658498784484,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -1,
+      "v": -1,
+      "X": 3364.9963708497903,
+      "Z": -644.9574187250503,
+      "terrain": 59.31277438248492,
+      "road": null,
+      "deck": 59.43,
+      "modelY": 59.450728622686185,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -1,
+      "v": -1.6,
+      "X": 3364.976982522031,
+      "Z": -645.5562315641,
+      "terrain": 59.162092982873425,
+      "road": null,
+      "deck": 59.27,
+      "modelY": 59.29535416442635,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -1,
+      "v": -2,
+      "X": 3364.9640569701915,
+      "Z": -645.9554401234665,
+      "terrain": 59.062937120623815,
+      "road": null,
+      "deck": 59.19,
+      "modelY": 59.19318744996615,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -1,
+      "v": -2.2,
+      "X": 3364.9575941942717,
+      "Z": -646.1550444031498,
+      "terrain": 59.02111140965647,
+      "road": null,
+      "deck": 59.120000000000005,
+      "modelY": 59.149530291243984,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -1,
+      "v": -2.5,
+      "X": 3364.9479000303922,
+      "Z": -646.4544508226746,
+      "terrain": 58.961714833945464,
+      "road": null,
+      "deck": 59.06,
+      "modelY": 59.08728805602981,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -1,
+      "v": -2.8,
+      "X": 3364.938205866513,
+      "Z": -646.7538572421995,
+      "terrain": 58.90231825823446,
+      "road": null,
+      "deck": 59.06,
+      "modelY": 59.02526849629882,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -1,
+      "v": -3.15,
+      "X": 3364.9268960086533,
+      "Z": -647.1031647316452,
+      "terrain": 58.833022253238305,
+      "road": null,
+      "deck": 58.93,
+      "modelY": 58.95359986565443,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": -1,
+      "v": -3.5,
+      "X": 3364.915586150794,
+      "Z": -647.4524722210908,
+      "terrain": 58.76372624824214,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -1,
+      "v": -4,
+      "X": 3364.8994292109946,
+      "Z": -647.9514829202989,
+      "terrain": 58.664731955390494,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -1,
+      "v": -5,
+      "X": 3364.867115331396,
+      "Z": -648.9495043187151,
+      "terrain": 58.514218585622956,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": -1,
+      "v": -6,
+      "X": 3364.8348014517974,
+      "Z": -649.9475257171313,
+      "terrain": 58.366131069840435,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 0,
+      "v": -0.4,
+      "X": 3366.0137805759655,
+      "Z": -644.390919765599,
+      "terrain": 59.48272407032029,
+      "road": null,
+      "deck": 59.800000000000004,
+      "modelY": 59.77026784066479,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 0,
+      "v": -1,
+      "X": 3365.9943922482066,
+      "Z": -644.9897326046488,
+      "terrain": 59.303080218605366,
+      "road": null,
+      "deck": 59.65,
+      "modelY": 59.62482403779535,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 0,
+      "v": -1.6,
+      "X": 3365.9750039204473,
+      "Z": -645.5885454436985,
+      "terrain": 59.123436366890445,
+      "road": null,
+      "deck": 59.44,
+      "modelY": 59.425789353719104,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 0,
+      "v": -2,
+      "X": 3365.9620783686078,
+      "Z": -645.987754003065,
+      "terrain": 59.004957580803364,
+      "road": null,
+      "deck": 59.31,
+      "modelY": 59.268544008192464,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 0,
+      "v": -2.2,
+      "X": 3365.955615592688,
+      "Z": -646.1873582827483,
+      "terrain": 58.96474756381595,
+      "road": null,
+      "deck": 59.160000000000004,
+      "modelY": 59.200597962702055,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 0,
+      "v": -2.5,
+      "X": 3365.9459214288086,
+      "Z": -646.4867647022731,
+      "terrain": 58.90535098810494,
+      "road": null,
+      "deck": 59.06,
+      "modelY": 59.099822354320374,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 0,
+      "v": -2.8,
+      "X": 3365.936227264929,
+      "Z": -646.7861711217979,
+      "terrain": 58.845954412393965,
+      "road": null,
+      "deck": 58.97,
+      "modelY": 59.00337248117777,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 0,
+      "v": -3.15,
+      "X": 3365.9249174070696,
+      "Z": -647.1354786112437,
+      "terrain": 58.77665840739778,
+      "road": null,
+      "deck": 58.88,
+      "modelY": 58.904175373988146,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 0,
+      "v": -3.5,
+      "X": 3365.91360754921,
+      "Z": -647.4847861006893,
+      "terrain": 58.70736240240163,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 0,
+      "v": -4,
+      "X": 3365.897450609411,
+      "Z": -647.9837967998974,
+      "terrain": 58.60836810954998,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 0,
+      "v": -5,
+      "X": 3365.865136729812,
+      "Z": -648.9818181983136,
+      "terrain": 58.45947043376236,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 0,
+      "v": -6,
+      "X": 3365.8328228502137,
+      "Z": -649.9798395967298,
+      "terrain": 58.31138291797985,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 1,
+      "v": -0.4,
+      "X": 3367.011801974382,
+      "Z": -644.4232336451976,
+      "terrain": 59.44360148998152,
+      "road": null,
+      "deck": 59.95,
+      "modelY": 59.93661496915404,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 1,
+      "v": -1,
+      "X": 3366.992413646623,
+      "Z": -645.0220464842473,
+      "terrain": 59.29338605472581,
+      "road": null,
+      "deck": 59.84,
+      "modelY": 59.826593886777445,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 1,
+      "v": -1.6,
+      "X": 3366.9730253188636,
+      "Z": -645.620859323297,
+      "terrain": 59.11374220301089,
+      "road": null,
+      "deck": 59.61,
+      "modelY": 59.606276862089096,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 1,
+      "v": -2,
+      "X": 3366.960099767024,
+      "Z": -646.0200678826635,
+      "terrain": 58.9959864234673,
+      "road": null,
+      "deck": 59.45,
+      "modelY": 59.40762677171436,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 1,
+      "v": -2.2,
+      "X": 3366.9536369911043,
+      "Z": -646.2196721623468,
+      "terrain": 58.95606556753064,
+      "road": null,
+      "deck": 59.29,
+      "modelY": 59.31126144615701,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 1,
+      "v": -2.5,
+      "X": 3366.943942827225,
+      "Z": -646.5190785818717,
+      "terrain": 58.89618428362567,
+      "road": null,
+      "deck": 59.14,
+      "modelY": 59.16736819793739,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 1,
+      "v": -2.8,
+      "X": 3366.9342486633454,
+      "Z": -646.8184850013965,
+      "terrain": 58.836302999720694,
+      "road": null,
+      "deck": 58.99,
+      "modelY": 59.032214291035785,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 1,
+      "v": -3.15,
+      "X": 3366.922938805486,
+      "Z": -647.1677924908422,
+      "terrain": 58.766441501831565,
+      "road": null,
+      "deck": 58.88,
+      "modelY": 58.90119174875855,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 1,
+      "v": -3.5,
+      "X": 3366.9116289476265,
+      "Z": -647.5170999802879,
+      "terrain": 58.69658000394243,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 1,
+      "v": -4,
+      "X": 3366.8954720078273,
+      "Z": -648.0161106794959,
+      "terrain": 58.59677786410082,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 1,
+      "v": -5,
+      "X": 3366.8631581282284,
+      "Z": -649.0141320779121,
+      "terrain": 58.40472228190177,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 1,
+      "v": -6,
+      "X": 3366.83084424863,
+      "Z": -650.0121534763283,
+      "terrain": 58.25663476611926,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 2.52,
+      "v": -0.4,
+      "X": 3368.5287944999745,
+      "Z": -644.4723507421875,
+      "terrain": 59.37909012656378,
+      "road": null,
+      "deck": 59.97,
+      "modelY": 59.961553536497725,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 2.52,
+      "v": -1,
+      "X": 3368.5094061722157,
+      "Z": -645.0711635812372,
+      "terrain": 59.232209104690696,
+      "road": null,
+      "deck": 59.86,
+      "modelY": 59.84519212897055,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 2.52,
+      "v": -1.6,
+      "X": 3368.4900178444564,
+      "Z": -645.669976420287,
+      "terrain": 59.08250589492826,
+      "road": null,
+      "deck": 59.63,
+      "modelY": 59.619971353586415,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 2.52,
+      "v": -2,
+      "X": 3368.477092292617,
+      "Z": -646.0691849796534,
+      "terrain": 58.98616300406932,
+      "road": null,
+      "deck": 59.480000000000004,
+      "modelY": 59.42301394984195,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 2.52,
+      "v": -2.2,
+      "X": 3368.470629516697,
+      "Z": -646.2687892593367,
+      "terrain": 58.94624214813266,
+      "road": null,
+      "deck": 59.31,
+      "modelY": 59.32207510482378,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 2.52,
+      "v": -2.5,
+      "X": 3368.4609353528176,
+      "Z": -646.5681956788616,
+      "terrain": 58.88636086422769,
+      "road": null,
+      "deck": 59.15,
+      "modelY": 59.170683904397855,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 2.52,
+      "v": -2.8,
+      "X": 3368.451241188938,
+      "Z": -646.8676020983864,
+      "terrain": 58.82647958032271,
+      "road": null,
+      "deck": 59,
+      "modelY": 59.02892037130427,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 2.52,
+      "v": -3.15,
+      "X": 3368.4399313310787,
+      "Z": -647.2169095878321,
+      "terrain": 58.75661808243358,
+      "road": null,
+      "deck": 58.88,
+      "modelY": 58.89281429744744,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 2.52,
+      "v": -3.5,
+      "X": 3368.428621473219,
+      "Z": -647.5662170772778,
+      "terrain": 58.68675658454445,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 2.52,
+      "v": -4,
+      "X": 3368.41246453342,
+      "Z": -648.0652277764858,
+      "terrain": 58.58695444470284,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 2.52,
+      "v": -5,
+      "X": 3368.380150653821,
+      "Z": -649.063249174902,
+      "terrain": 58.3873501650196,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 2.52,
+      "v": -6,
+      "X": 3368.3478367742227,
+      "Z": -650.0612705733182,
+      "terrain": 58.18774588533636,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 3,
+      "v": -0.4,
+      "X": 3369.007844771214,
+      "Z": -644.4878614043947,
+      "terrain": 59.35203548056036,
+      "road": null,
+      "deck": 59.97,
+      "modelY": 59.96051568352849,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 3,
+      "v": -1,
+      "X": 3368.988456443455,
+      "Z": -645.0866742434445,
+      "terrain": 59.228331439138884,
+      "road": null,
+      "deck": 59.870000000000005,
+      "modelY": 59.84433291105733,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 3,
+      "v": -1.6,
+      "X": 3368.969068115696,
+      "Z": -645.6854870824942,
+      "terrain": 59.078628229376456,
+      "road": null,
+      "deck": 59.64,
+      "modelY": 59.61844942818847,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 3,
+      "v": -2,
+      "X": 3368.9561425638562,
+      "Z": -646.0846956418607,
+      "terrain": 58.98306087162787,
+      "road": null,
+      "deck": 59.480000000000004,
+      "modelY": 59.42125540238598,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 3,
+      "v": -2.2,
+      "X": 3368.9496797879365,
+      "Z": -646.284299921544,
+      "terrain": 58.94314001569121,
+      "road": null,
+      "deck": 59.32,
+      "modelY": 59.32012878919333,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 3,
+      "v": -2.5,
+      "X": 3368.939985624057,
+      "Z": -646.5837063410688,
+      "terrain": 58.88325873178624,
+      "road": null,
+      "deck": 59.160000000000004,
+      "modelY": 59.16836386972719,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 3,
+      "v": -2.8,
+      "X": 3368.9302914601776,
+      "Z": -646.8831127605936,
+      "terrain": 58.823377447881285,
+      "road": null,
+      "deck": 59.01,
+      "modelY": 59.026269309351264,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 3,
+      "v": -3.15,
+      "X": 3368.918981602318,
+      "Z": -647.2324202500394,
+      "terrain": 58.753515949992135,
+      "road": null,
+      "deck": 58.89,
+      "modelY": 58.88986622341314,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 3,
+      "v": -3.5,
+      "X": 3368.9076717444586,
+      "Z": -647.581727739485,
+      "terrain": 58.683654452103,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 3,
+      "v": -4,
+      "X": 3368.8915148046594,
+      "Z": -648.0807384386931,
+      "terrain": 58.58385231226139,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 3,
+      "v": -5,
+      "X": 3368.8592009250606,
+      "Z": -649.0787598371093,
+      "terrain": 58.38424803257815,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 3,
+      "v": -6,
+      "X": 3368.826887045462,
+      "Z": -650.0767812355255,
+      "terrain": 58.184643752894914,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 4,
+      "v": -0.4,
+      "X": 3370.0058661696303,
+      "Z": -644.5201752839934,
+      "terrain": 59.295964943201334,
+      "road": null,
+      "deck": 59.910000000000004,
+      "modelY": 59.930289953432336,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 4,
+      "v": -1,
+      "X": 3369.9864778418714,
+      "Z": -645.1189881230431,
+      "terrain": 59.17687848329781,
+      "road": null,
+      "deck": 59.84,
+      "modelY": 59.80607171968691,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 4,
+      "v": -1.6,
+      "X": 3369.967089514112,
+      "Z": -645.7178009620928,
+      "terrain": 59.05808533187583,
+      "road": null,
+      "deck": 59.620000000000005,
+      "modelY": 59.58728080646226,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 4,
+      "v": -2,
+      "X": 3369.9541639622726,
+      "Z": -646.1170095214593,
+      "terrain": 58.97659809570814,
+      "road": null,
+      "deck": 59.480000000000004,
+      "modelY": 59.40073832415154,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 4,
+      "v": -2.2,
+      "X": 3369.947701186353,
+      "Z": -646.3166138011426,
+      "terrain": 58.936677239771484,
+      "road": null,
+      "deck": 59.32,
+      "modelY": 59.302294445737175,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 4,
+      "v": -2.5,
+      "X": 3369.9380070224734,
+      "Z": -646.6160202206675,
+      "terrain": 58.87679595586651,
+      "road": null,
+      "deck": 59.160000000000004,
+      "modelY": 59.154634722704124,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 4,
+      "v": -2.8,
+      "X": 3369.928312858594,
+      "Z": -646.9154266401922,
+      "terrain": 58.816914671961584,
+      "road": null,
+      "deck": 59.01,
+      "modelY": 59.0162477201472,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 4,
+      "v": -3.15,
+      "X": 3369.9170030007344,
+      "Z": -647.264734129638,
+      "terrain": 58.747053174072406,
+      "road": null,
+      "deck": 58.89,
+      "modelY": 58.88277713303991,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 4,
+      "v": -3.5,
+      "X": 3369.905693142875,
+      "Z": -647.6140416190837,
+      "terrain": 58.67719167618327,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 4,
+      "v": -4,
+      "X": 3369.8895362030757,
+      "Z": -648.1130523182917,
+      "terrain": 58.57738953634166,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 4,
+      "v": -5,
+      "X": 3369.857222323477,
+      "Z": -649.1110737167079,
+      "terrain": 58.37778525665843,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 4,
+      "v": -6,
+      "X": 3369.8249084438785,
+      "Z": -650.1090951151241,
+      "terrain": 58.178180976975185,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 5,
+      "v": -0.4,
+      "X": 3371.0038875680466,
+      "Z": -644.5524891635919,
+      "terrain": 59.26693224705889,
+      "road": null,
+      "deck": 59.68,
+      "modelY": 59.66693214041278,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 5,
+      "v": -1,
+      "X": 3370.9844992402877,
+      "Z": -645.1513020026416,
+      "terrain": 59.16973959947168,
+      "road": null,
+      "deck": 59.61,
+      "modelY": 59.556032661051184,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 5,
+      "v": -1.6,
+      "X": 3370.9651109125284,
+      "Z": -645.7501148416914,
+      "terrain": 59.04997703166173,
+      "road": null,
+      "deck": 59.43,
+      "modelY": 59.38393547911856,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 5,
+      "v": -2,
+      "X": 3370.952185360689,
+      "Z": -646.1493234010578,
+      "terrain": 58.97013531978844,
+      "road": null,
+      "deck": 59.21,
+      "modelY": 59.24865039791692,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 5,
+      "v": -2.2,
+      "X": 3370.945722584769,
+      "Z": -646.3489276807411,
+      "terrain": 58.93021446385178,
+      "road": null,
+      "deck": 59.21,
+      "modelY": 59.1779684111086,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 5,
+      "v": -2.5,
+      "X": 3370.9360284208897,
+      "Z": -646.648334100266,
+      "terrain": 58.87033317994681,
+      "road": null,
+      "deck": 59.09,
+      "modelY": 59.07204054140624,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 5,
+      "v": -2.8,
+      "X": 3370.9263342570102,
+      "Z": -646.9477405197908,
+      "terrain": 58.81045189604183,
+      "road": null,
+      "deck": 58.980000000000004,
+      "modelY": 58.97123263937587,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 5,
+      "v": -3.15,
+      "X": 3370.9150243991508,
+      "Z": -647.2970480092365,
+      "terrain": 58.740590398152726,
+      "road": null,
+      "deck": 58.88,
+      "modelY": 58.868679225914605,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 5,
+      "v": -3.5,
+      "X": 3370.9037145412913,
+      "Z": -647.6463554986822,
+      "terrain": 58.67072890026357,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 5,
+      "v": -4,
+      "X": 3370.887557601492,
+      "Z": -648.1453661978902,
+      "terrain": 58.57092676042196,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 5,
+      "v": -5,
+      "X": 3370.855243721893,
+      "Z": -649.1433875963064,
+      "terrain": 58.37132248073872,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 5,
+      "v": -6,
+      "X": 3370.822929842295,
+      "Z": -650.1414089947226,
+      "terrain": 58.171718201055484,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 6,
+      "v": -0.4,
+      "X": 3372.001908966463,
+      "Z": -644.5848030431905,
+      "terrain": 59.212279543521426,
+      "road": null,
+      "deck": 59.370000000000005,
+      "modelY": 59.360721091217364,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6,
+      "v": -1,
+      "X": 3371.982520638704,
+      "Z": -645.1836158822402,
+      "terrain": 59.123331585728764,
+      "road": null,
+      "deck": 59.27,
+      "modelY": 59.269787180850436,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6,
+      "v": -1.6,
+      "X": 3371.9631323109447,
+      "Z": -645.78242872129,
+      "terrain": 59.03447907625927,
+      "road": null,
+      "deck": 59.21,
+      "modelY": 59.17487240169711,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6,
+      "v": -2,
+      "X": 3371.950206759105,
+      "Z": -646.1816372806564,
+      "terrain": 58.96367254386871,
+      "road": null,
+      "deck": 59.08,
+      "modelY": 59.0979232258966,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6,
+      "v": -2.2,
+      "X": 3371.9437439831854,
+      "Z": -646.3812415603397,
+      "terrain": 58.923751687932054,
+      "road": null,
+      "deck": 59.08,
+      "modelY": 59.05523750286398,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6,
+      "v": -2.5,
+      "X": 3371.934049819306,
+      "Z": -646.6806479798646,
+      "terrain": 58.86387040402708,
+      "road": null,
+      "deck": 59.01,
+      "modelY": 58.99123669244669,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6,
+      "v": -2.8,
+      "X": 3371.9243556554266,
+      "Z": -646.9800543993895,
+      "terrain": 58.80398912012211,
+      "road": null,
+      "deck": 58.94,
+      "modelY": 58.92768872394991,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6,
+      "v": -3.15,
+      "X": 3371.913045797567,
+      "Z": -647.3293618888351,
+      "terrain": 58.734127622232975,
+      "road": null,
+      "deck": 58.870000000000005,
+      "modelY": 58.854839368149,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6,
+      "v": -3.5,
+      "X": 3371.9017359397076,
+      "Z": -647.6786693782808,
+      "terrain": 58.66426612434387,
+      "road": null,
+      "deck": 58.81,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 6,
+      "v": -4,
+      "X": 3371.8855789999084,
+      "Z": -648.1776800774888,
+      "terrain": 58.56446398450223,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 6,
+      "v": -5,
+      "X": 3371.8532651203095,
+      "Z": -649.175701475905,
+      "terrain": 58.364859704819,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 6,
+      "v": -6,
+      "X": 3371.820951240711,
+      "Z": -650.1737228743212,
+      "terrain": 58.165255425135754,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 6.8,
+      "v": -0.4,
+      "X": 3372.8003260851956,
+      "Z": -644.6106541468694,
+      "terrain": 59.2084018779696,
+      "road": null,
+      "deck": 59.32,
+      "modelY": 59.32840220222352,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6.8,
+      "v": -1,
+      "X": 3372.7809377574367,
+      "Z": -645.2094669859191,
+      "terrain": 59.118579952112135,
+      "road": null,
+      "deck": 59.22,
+      "modelY": 59.23858004807607,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6.8,
+      "v": -1.6,
+      "X": 3372.7615494296774,
+      "Z": -645.8082798249688,
+      "terrain": 59.02875802625468,
+      "road": null,
+      "deck": 59.13,
+      "modelY": 59.14875947168242,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6.8,
+      "v": -2,
+      "X": 3372.748623877838,
+      "Z": -646.2074883843353,
+      "terrain": 58.95850232313294,
+      "road": null,
+      "deck": 59.06,
+      "modelY": 59.07850302173617,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6.8,
+      "v": -2.2,
+      "X": 3372.742161101918,
+      "Z": -646.4070926640186,
+      "terrain": 58.91858146719628,
+      "road": null,
+      "deck": 59.06,
+      "modelY": 59.03858167177634,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6.8,
+      "v": -2.5,
+      "X": 3372.7324669380387,
+      "Z": -646.7064990835435,
+      "terrain": 58.85870018329131,
+      "road": null,
+      "deck": 59,
+      "modelY": 58.97870089711836,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6.8,
+      "v": -2.8,
+      "X": 3372.7227727741592,
+      "Z": -647.0059055030683,
+      "terrain": 58.79881889938633,
+      "road": null,
+      "deck": 58.94,
+      "modelY": 58.918818014725865,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6.8,
+      "v": -3.15,
+      "X": 3372.7114629162998,
+      "Z": -647.355212992514,
+      "terrain": 58.728957401497205,
+      "road": null,
+      "deck": 58.870000000000005,
+      "modelY": 58.8489571586647,
+      "top": "Berenguer · sagrari-pisada · streetSetts"
+    },
+    {
+      "u": 6.8,
+      "v": -3.5,
+      "X": 3372.7001530584403,
+      "Z": -647.7045204819597,
+      "terrain": 58.65909590360807,
+      "road": null,
+      "deck": 58.81,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 6.8,
+      "v": -4,
+      "X": 3372.683996118641,
+      "Z": -648.2035311811677,
+      "terrain": 58.55929376376646,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 6.8,
+      "v": -5,
+      "X": 3372.651682239042,
+      "Z": -649.2015525795839,
+      "terrain": 58.3596894840832,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    },
+    {
+      "u": 6.8,
+      "v": -6,
+      "X": 3372.619368359444,
+      "Z": -650.1995739780001,
+      "terrain": 58.17006390329998,
+      "road": null,
+      "deck": null,
+      "modelY": null,
+      "top": null
+    }
+  ],
+  "priorNavigation": [
+    {
+      "start": [
+        0,
+        -0.7,
+        0,
+        -1
+      ],
+      "crossed": false,
+      "end": null
+    },
+    {
+      "start": [
+        0,
+        -3.25,
+        0,
+        1
+      ],
+      "crossed": false,
+      "end": {
+        "mode": "walk",
+        "landed": true,
+        "u": 0.047460652687192066,
+        "v": -2.774222075441624,
+        "eyeY": 60.7914571462877,
+        "floor": 59.091457146287695,
+        "direction": 0.9999999999999999,
+        "held": true
+      }
+    },
+    {
+      "start": [
+        -8.6,
+        -0.63,
+        1,
+        0
+      ],
+      "crossed": true,
+      "end": {
+        "mode": "walk",
+        "landed": true,
+        "u": -3.539792826907721,
+        "v": -0.628624207075926,
+        "eyeY": 61.52399442314474,
+        "floor": 59.82399442314474,
+        "direction": 2.940765155237668e-05,
+        "held": true
+      }
+    }
+  ],
+  "nativeNavigationAfter": [
+    {
+      "startLocal": [
+        -8.6,
+        -0.63,
+        1,
+        0
+      ],
+      "goal": -3.55,
+      "axis": "u",
+      "lastCamera": {
+        "mode": "walk",
+        "landed": true,
+        "u": -3.539792826907721,
+        "v": -0.628624207075926,
+        "eyeY": 61.34,
+        "floor": 59.64,
+        "direction": 2.940765155237668e-05,
+        "held": true
+      },
+      "framesSampled": 228,
+      "largestRiseM": 0.03,
+      "track": [
+        {
+          "u": -8.609686331594679,
+          "v": -0.6287733007351399,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.601715469991083,
+          "v": -0.6287730663307354,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.590881840930772,
+          "v": -0.6287727477390808,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.577743116312519,
+          "v": -0.6287723613600766,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.562748332614863,
+          "v": -0.6287719203987068,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.546259053256518,
+          "v": -0.6287714354875964,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.528566408497337,
+          "v": -0.628770915188364,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.509904815934377,
+          "v": -0.628770366394861,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.490463028224026,
+          "v": -0.6287697946574624,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.47039302868782,
+          "v": -0.6287692044458284,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.449817194042403,
+          "v": -0.6287685993587725,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.428834061815015,
+          "v": -0.6287679822940462,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.407522974257772,
+          "v": -0.6287673555849891,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.385947817618153,
+          "v": -0.6287667211103742,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.364160032995807,
+          "v": -0.6287660803827653,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.34220104067797,
+          "v": -0.6287654346203532,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.320104192211264,
+          "v": -0.6287647848038325,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.297896342203835,
+          "v": -0.6287641317230629,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.27559911394272,
+          "v": -0.6287634760139266,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.253229918460994,
+          "v": -0.6287628181884621,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.230802775093823,
+          "v": -0.6287621586588747,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.208328972186559,
+          "v": -0.6287614977570251,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.185817599095818,
+          "v": -0.6287608357505128,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.163275974555576,
+          "v": -0.6287601728543093,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.14070999159971,
+          "v": -0.628759509241744,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.118124395288637,
+          "v": -0.6287588450524195,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.095523006336093,
+          "v": -0.628758180398544,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.072908901175902,
+          "v": -0.6287575153707818,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.050284556945655,
+          "v": -0.6287568500420391,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.027651968234235,
+          "v": -0.628756184470779,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -8.005012741079705,
+          "v": -0.6287555187041765,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.982368168662134,
+          "v": -0.6287548527805105,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.959719292247732,
+          "v": -0.6287541867302076,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.937066950262627,
+          "v": -0.6287535205780119,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.914411817805094,
+          "v": -0.6287528543436995,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.8917544384644245,
+          "v": -0.6287521880433103,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.869095249937123,
+          "v": -0.6287515216897954,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.8464346046561735,
+          "v": -0.6287508552935371,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.823772786398936,
+          "v": -0.6287501888626372,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.801110023663523,
+          "v": -0.6287495224039406,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.7784465004352725,
+          "v": -0.6287488559229856,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.755782364860175,
+          "v": -0.6287481894238791,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.7331177362247026,
+          "v": -0.6287475229104121,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.710452710577037,
+          "v": -0.6287468563852694,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.687787365256238,
+          "v": -0.6287461898507183,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.665121762535048,
+          "v": -0.6287455233086884,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.642455952555639,
+          "v": -0.6287448567604274,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.619789975692,
+          "v": -0.6287441902073341,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.597123864453732,
+          "v": -0.6287435236502772,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.574457645016678,
+          "v": -0.6287428570900822,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.551791338458752,
+          "v": -0.6287421905273061,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.529124961750942,
+          "v": -0.6287415239623186,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.506458528559026,
+          "v": -0.6287408573957621,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.483792049885165,
+          "v": -0.6287401908278791,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.461125534590237,
+          "v": -0.6287395242587855,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.4384589898078906,
+          "v": -0.6287388576889219,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.415792421282186,
+          "v": -0.6287381911182673,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.393125833638754,
+          "v": -0.6287375245471576,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.3704592306014005,
+          "v": -0.6287368579756993,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.34779261516865,
+          "v": -0.6287361914038678,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.325125989755703,
+          "v": -0.6287355248315641,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.30245935630636,
+          "v": -0.6287348582590145,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.279792716385857,
+          "v": -0.6287341916862923,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.257126071255477,
+          "v": -0.6287335251135839,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.234459421929903,
+          "v": -0.6287328585406394,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.2117927692263315,
+          "v": -0.6287321919675358,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.189126113802707,
+          "v": -0.6287315253943859,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.166459456188658,
+          "v": -0.6287308588212553,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.143792796810987,
+          "v": -0.62873019224812,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.121126136013686,
+          "v": -0.6287295256748653,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.0984594740733975,
+          "v": -0.6287288591015856,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.075792811212166,
+          "v": -0.6287281925283358,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.053126147609267,
+          "v": -0.6287275259550789,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.030459483409396,
+          "v": -0.6287268593817381,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -7.007792818729033,
+          "v": -0.6287261928084129,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.985126153661909,
+          "v": -0.6287255262351105,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.962459488283563,
+          "v": -0.6287248596616736,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.939792822654048,
+          "v": -0.6287241930883274,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.917126156822509,
+          "v": -0.6287235265149259,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.89445949082808,
+          "v": -0.6287228599414366,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.871792824702604,
+          "v": -0.6287221933680343,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.849126158471565,
+          "v": -0.6287215267946766,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.826459492155898,
+          "v": -0.6287208602211667,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.803792825771975,
+          "v": -0.6287201936478347,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.781126159332541,
+          "v": -0.6287195270744321,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.758459492849431,
+          "v": -0.6287188605009071,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.7357928263299165,
+          "v": -0.628718193927507,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.713126159782192,
+          "v": -0.6287175273540564,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.6904594932108035,
+          "v": -0.6287168607807098,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.667792826621221,
+          "v": -0.6287161942071985,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.645126160016162,
+          "v": -0.6287155276338426,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.622459493399279,
+          "v": -0.6287148610603115,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.599792826772382,
+          "v": -0.6287141944868944,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.577126160138206,
+          "v": -0.6287135279134568,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.554459493497658,
+          "v": -0.6287128613400298,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.53179282685165,
+          "v": -0.6287121947666443,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.509126160202006,
+          "v": -0.6287115281931349,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.4864594935487165,
+          "v": -0.628710861619729,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.463792826892702,
+          "v": -0.6287101950462302,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.4411261602348615,
+          "v": -0.6287095284728966,
+          "floor": 59.81,
+          "landed": true
+        },
+        {
+          "u": -6.418459493575202,
+          "v": -0.6287088618995011,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.395792826914635,
+          "v": -0.6287081953260748,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.373126160252249,
+          "v": -0.6287075287525865,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.3504594935889545,
+          "v": -0.6287068621790672,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.32779282692566,
+          "v": -0.6287061956055481,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.305126160261449,
+          "v": -0.6287055290322251,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.2824594935963285,
+          "v": -0.6287048624588711,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.259792826931208,
+          "v": -0.6287041958855173,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.237126160266088,
+          "v": -0.6287035293121633,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.214459493600059,
+          "v": -0.6287028627387784,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.19179282693403,
+          "v": -0.6287021961653936,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.169126160268,
+          "v": -0.6287015295920086,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.146459493601972,
+          "v": -0.6287008630186238,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.123792826935942,
+          "v": -0.6287001964452389,
+          "floor": 59.800000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.101126160269914,
+          "v": -0.6286995298718541,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -6.078459493603884,
+          "v": -0.6286988632984691,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -6.055792826937855,
+          "v": -0.6286981967250842,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -6.033126160270917,
+          "v": -0.6286975301516684,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -6.010459493603979,
+          "v": -0.6286968635782526,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -5.98779282693704,
+          "v": -0.6286961970048368,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -5.965126160270103,
+          "v": -0.6286955304314209,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -5.942459493603164,
+          "v": -0.628694863858005,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -5.919792826936226,
+          "v": -0.6286941972845892,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -5.897126160269288,
+          "v": -0.6286935307111734,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -5.87445949360235,
+          "v": -0.6286928641377576,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -5.851792826935411,
+          "v": -0.6286921975643417,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -5.829126160268474,
+          "v": -0.6286915309909258,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -5.806459493601535,
+          "v": -0.62869086441751,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -5.783792826934597,
+          "v": -0.6286901978440942,
+          "floor": 59.78,
+          "landed": true
+        },
+        {
+          "u": -5.761126160267659,
+          "v": -0.6286895312706784,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.738459493600721,
+          "v": -0.6286888646972625,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.715792826933782,
+          "v": -0.6286881981238467,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.693126160266845,
+          "v": -0.6286875315504308,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.670459493599906,
+          "v": -0.628686864977015,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.647792826932968,
+          "v": -0.6286861984035992,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.62512616026603,
+          "v": -0.6286855318301834,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.602459493599092,
+          "v": -0.6286848652567675,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.579792826932153,
+          "v": -0.6286841986833516,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.5571261602652156,
+          "v": -0.6286835321099358,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.534459493598277,
+          "v": -0.62868286553652,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.511792826931339,
+          "v": -0.6286821989631042,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.4891261602644015,
+          "v": -0.6286815323896883,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.466459493597463,
+          "v": -0.6286808658162725,
+          "floor": 59.68,
+          "landed": true
+        },
+        {
+          "u": -5.443792826930525,
+          "v": -0.6286801992428566,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.4211261602635865,
+          "v": -0.6286795326694408,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.398459493596649,
+          "v": -0.628678866096025,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.37579282692971,
+          "v": -0.6286781995226091,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.353126160262772,
+          "v": -0.6286775329491933,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.330459493595834,
+          "v": -0.6286768663757774,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.307792826928896,
+          "v": -0.6286761998023616,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.2851261602619575,
+          "v": -0.6286755332289458,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.26245949359502,
+          "v": -0.6286748666555299,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.239792826928081,
+          "v": -0.628674200082114,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.217126160261143,
+          "v": -0.6286735335086981,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.194459493594205,
+          "v": -0.6286728669352823,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.171792826927267,
+          "v": -0.6286722003618666,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.149126160260328,
+          "v": -0.6286715337884506,
+          "floor": 59.67,
+          "landed": true
+        },
+        {
+          "u": -5.126459493593391,
+          "v": -0.6286708672150348,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -5.103792826926452,
+          "v": -0.6286702006416189,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -5.081126160259514,
+          "v": -0.6286695340682031,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -5.058459493592576,
+          "v": -0.6286688674947873,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -5.035792826925638,
+          "v": -0.6286682009213714,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -5.013126160258699,
+          "v": -0.6286675343479556,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -4.9904594935917626,
+          "v": -0.6286668677745397,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -4.967792826924824,
+          "v": -0.6286662012011239,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -4.945126160257886,
+          "v": -0.6286655346277081,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -4.922459493590948,
+          "v": -0.6286648680542922,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -4.89979282692401,
+          "v": -0.6286642014808764,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -4.877126160257071,
+          "v": -0.6286635349074605,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -4.8544594935901335,
+          "v": -0.6286628683340447,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -4.831792826923195,
+          "v": -0.6286622017606289,
+          "floor": 59.65,
+          "landed": true
+        },
+        {
+          "u": -4.809126160256257,
+          "v": -0.628661535187213,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.7864594935893185,
+          "v": -0.6286608686137972,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.763792826922381,
+          "v": -0.6286602020403813,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.741126160255442,
+          "v": -0.6286595354669655,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.7184594935885045,
+          "v": -0.6286588688935497,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.695792826921566,
+          "v": -0.6286582023201338,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.673126160254628,
+          "v": -0.628657535746718,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.6504594935876895,
+          "v": -0.6286568691733022,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.627792826920752,
+          "v": -0.6286562025998863,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.605126160253813,
+          "v": -0.6286555360264705,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.582459493586875,
+          "v": -0.6286548694530547,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.559792826919937,
+          "v": -0.6286542028796388,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.537126160252999,
+          "v": -0.628653536306223,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.5144594935860605,
+          "v": -0.6286528697328071,
+          "floor": 59.64,
+          "landed": true
+        },
+        {
+          "u": -4.491792826919123,
+          "v": -0.6286522031593913,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.469126160252184,
+          "v": -0.6286515365859755,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.446459493585246,
+          "v": -0.6286508700125596,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.423792826918308,
+          "v": -0.6286502034391438,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.40112616025137,
+          "v": -0.6286495368657279,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.378459493584431,
+          "v": -0.6286488702923121,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.355792826917494,
+          "v": -0.6286482037188963,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.333126160250555,
+          "v": -0.6286475371454805,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.310459493583617,
+          "v": -0.6286468705720646,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.28779282691668,
+          "v": -0.6286462039986487,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.265126160249741,
+          "v": -0.6286455374252329,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.242459493582803,
+          "v": -0.6286448708518171,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.219792826915865,
+          "v": -0.6286442042784013,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.197126160248927,
+          "v": -0.6286435377049854,
+          "floor": 59.620000000000005,
+          "landed": true
+        },
+        {
+          "u": -4.174459493581988,
+          "v": -0.6286428711315695,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -4.151792826915051,
+          "v": -0.6286422045581537,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -4.129126160248112,
+          "v": -0.6286415379847379,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -4.106459493581174,
+          "v": -0.6286408714113221,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -4.083792826914236,
+          "v": -0.6286402048379063,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -4.061126160247298,
+          "v": -0.6286395382644904,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -4.038459493580359,
+          "v": -0.6286388716910745,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -4.0157928269134215,
+          "v": -0.6286382051176587,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.993126160246483,
+          "v": -0.6286375385442429,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.970459493579545,
+          "v": -0.6286368719708271,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.947792826912607,
+          "v": -0.6286362053974112,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.925126160245669,
+          "v": -0.6286355388239953,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.9024594935787307,
+          "v": -0.6286348722505795,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.8797928269117925,
+          "v": -0.6286342056771637,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.8571261602448543,
+          "v": -0.6286335391037479,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.834459493577916,
+          "v": -0.628632872530332,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.811792826910978,
+          "v": -0.6286322059569162,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.78912616024404,
+          "v": -0.6286315393835002,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.7664594935771016,
+          "v": -0.6286308728100845,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.7437928269101635,
+          "v": -0.6286302062366687,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.7211261602432253,
+          "v": -0.6286295396632527,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.6984594935762876,
+          "v": -0.6286288730898368,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.6757928269093494,
+          "v": -0.628628206516421,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.653126160242411,
+          "v": -0.6286275399430052,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.630459493575473,
+          "v": -0.6286268733695893,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.6077928269085353,
+          "v": -0.6286262067961736,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.585126160241597,
+          "v": -0.6286255402227577,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.562459493574659,
+          "v": -0.6286248736493418,
+          "floor": 59.61,
+          "landed": true
+        },
+        {
+          "u": -3.539792826907721,
+          "v": -0.628624207075926,
+          "floor": 59.64,
+          "landed": true
+        }
+      ]
+    },
+    {
+      "startLocal": [
+        0,
+        -0.7,
+        0,
+        -1
+      ],
+      "goal": -3.28,
+      "axis": "v",
+      "lastCamera": {
+        "mode": "walk",
+        "landed": true,
+        "u": -9.710401227856769e-05,
+        "v": -3.3019980211142577,
+        "eyeY": 60.7,
+        "floor": 59,
+        "direction": -0.9999999999999999,
+        "held": true
+      },
+      "framesSampled": 119,
+      "largestRiseM": 0.0,
+      "track": [
+        {
+          "u": -2.066685006485436e-05,
+          "v": -0.7027711831257585,
+          "floor": 59.97,
+          "landed": true
+        },
+        {
+          "u": -2.0901254698297428e-05,
+          "v": -0.710742044729622,
+          "floor": 59.97,
+          "landed": true
+        },
+        {
+          "u": -2.121984660209686e-05,
+          "v": -0.7215756737896861,
+          "floor": 59.97,
+          "landed": true
+        },
+        {
+          "u": -2.1606225432357212e-05,
+          "v": -0.7347143984075942,
+          "floor": 59.97,
+          "landed": true
+        },
+        {
+          "u": -2.204718664286162e-05,
+          "v": -0.7497091821050594,
+          "floor": 59.97,
+          "landed": true
+        },
+        {
+          "u": -2.2532097905841875e-05,
+          "v": -0.7661984614629146,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.3052397430944893e-05,
+          "v": -0.783891106221713,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.3601190844595166e-05,
+          "v": -0.8025526987844674,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.417292819862152e-05,
+          "v": -0.8219944864951452,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.476313968438615e-05,
+          "v": -0.8420644860313302,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.5368227073854083e-05,
+          "v": -0.8626403206765002,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.5985291705440255e-05,
+          "v": -0.8836234529037035,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.6612000794162122e-05,
+          "v": -0.9049345404612584,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.724647564565641e-05,
+          "v": -0.9265096971012001,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.78872033808511e-05,
+          "v": -0.948297481723799,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.853296583615189e-05,
+          "v": -0.970256474041522,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.9182782341825864e-05,
+          "v": -0.9923533225084923,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.983586292516771e-05,
+          "v": -1.0145611725158288,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -3.0491571898487446e-05,
+          "v": -1.036858400777375,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -3.114939765049701e-05,
+          "v": -1.059227596259245,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -3.1808927633637796e-05,
+          "v": -1.0816547396265674,
+          "floor": 59.870000000000005,
+          "landed": true
+        },
+        {
+          "u": -3.246982958442918e-05,
+          "v": -1.1041285425340546,
+          "floor": 59.870000000000005,
+          "landed": true
+        },
+        {
+          "u": -3.3131836487405864e-05,
+          "v": -1.1266399156250886,
+          "floor": 59.870000000000005,
+          "landed": true
+        },
+        {
+          "u": -3.37947331188887e-05,
+          "v": -1.1491815401649763,
+          "floor": 59.870000000000005,
+          "landed": true
+        },
+        {
+          "u": -3.445834589015789e-05,
+          "v": -1.171747523120753,
+          "floor": 59.870000000000005,
+          "landed": true
+        },
+        {
+          "u": -3.512253494682843e-05,
+          "v": -1.194333119432017,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.578718890895338e-05,
+          "v": -1.2169345083844325,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.64522169417833e-05,
+          "v": -1.2395486135449418,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.711754565122183e-05,
+          "v": -1.2621729577750451,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.7783116805072126e-05,
+          "v": -1.2848055464866146,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.8448883732632166e-05,
+          "v": -1.3074447736409094,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.911480708170684e-05,
+          "v": -1.3300893460583352,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.9780857539487013e-05,
+          "v": -1.3527382224725992,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -4.0447009477022344e-05,
+          "v": -1.375390564457834,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -4.1113243282313305e-05,
+          "v": -1.398045696914874,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.1779543283423926e-05,
+          "v": -1.420703076255256,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.2445896818787965e-05,
+          "v": -1.4433622647824975,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.311229275609507e-05,
+          "v": -1.4660229100636897,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.377872336071287e-05,
+          "v": -1.48868472832099,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.444518169789691e-05,
+          "v": -1.511347491056501,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.511166313907883e-05,
+          "v": -1.5340110142842664,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.5778161941706363e-05,
+          "v": -1.5566751498592477,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.6444675881690545e-05,
+          "v": -1.579339778495116,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.711120097901367e-05,
+          "v": -1.6020048041428727,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.777773539365454e-05,
+          "v": -1.6246701494638534,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.8444277860104634e-05,
+          "v": -1.6473357521852694,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.911082656094273e-05,
+          "v": -1.6700015621648938,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.977737943530347e-05,
+          "v": -1.692667539028659,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -5.044393616070175e-05,
+          "v": -1.7153336502671859,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.111049658903383e-05,
+          "v": -1.7379998697039394,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.1777059035786055e-05,
+          "v": -1.7606661762618627,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.2443624068823635e-05,
+          "v": -1.7833325529695356,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.311019076890272e-05,
+          "v": -1.8059989861618226,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.377675864721293e-05,
+          "v": -1.8286654648351857,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.444332796716855e-05,
+          "v": -1.8513319801301238,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.5109897611399505e-05,
+          "v": -1.8739985249124873,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.577646830694227e-05,
+          "v": -1.896665093438021,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.644303909407844e-05,
+          "v": -1.9193316810817365,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.7109610220359985e-05,
+          "v": -1.9419982841191539,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.777618180008437e-05,
+          "v": -1.9646648995517568,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.84427541023419e-05,
+          "v": -1.9873315249648138,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.910932685726511e-05,
+          "v": -2.009998158414055,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.977589963759855e-05,
+          "v": -2.0326647983342303,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -6.044247257716573e-05,
+          "v": -2.05533144346451,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.110904562361963e-05,
+          "v": -2.0779980927902173,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.177561838298373e-05,
+          "v": -2.100664745493914,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.244219140337515e-05,
+          "v": -2.123331400917672,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.310876451522118e-05,
+          "v": -2.145998058531627,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.377533768178734e-05,
+          "v": -2.1686647179089773,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.444191075533068e-05,
+          "v": -2.1913313787064124,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.510848405705261e-05,
+          "v": -2.2139980406470694,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.577505696890584e-05,
+          "v": -2.2366647035084264,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.644163013831694e-05,
+          "v": -2.259331367111005,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.71082039230414e-05,
+          "v": -2.2819980313105783,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.777477773746432e-05,
+          "v": -2.3046646959906436,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.844135112388239e-05,
+          "v": -2.327331361057681,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.910792482395234e-05,
+          "v": -2.349998026436411,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.977449817542614e-05,
+          "v": -2.372664692066068,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.044107193189542e-05,
+          "v": -2.3953313578977635,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.110764561318872e-05,
+          "v": -2.4179980238921224,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.177421939294493e-05,
+          "v": -2.4406646900173,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.244079322055175e-05,
+          "v": -2.463331356248042,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.310736689071506e-05,
+          "v": -2.485998022563638,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.37739400512305e-05,
+          "v": -2.508664688947696,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.444051315833033e-05,
+          "v": -2.5313313553868078,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.510708657547382e-05,
+          "v": -2.5539980218702945,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.577365968751415e-05,
+          "v": -2.5766646883894886,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.644023273421785e-05,
+          "v": -2.599331354937346,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.710680590110319e-05,
+          "v": -2.6219980215084138,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.777337934289363e-05,
+          "v": -2.6446646880981457,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.84399531832819e-05,
+          "v": -2.6673313547029065,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.910652661381745e-05,
+          "v": -2.689998021319712,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -7.977309971957114e-05,
+          "v": -2.7126646879460607,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.043967346366143e-05,
+          "v": -2.7353313545803943,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.110624699123048e-05,
+          "v": -2.75799802122109,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.177282034865785e-05,
+          "v": -2.7806646878667856,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.243939356690488e-05,
+          "v": -2.8033313545165717,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.310596667690517e-05,
+          "v": -2.825998021169539,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.37725396941047e-05,
+          "v": -2.848664687825233,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.443911355067446e-05,
+          "v": -2.8713313544830035,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.510568734537705e-05,
+          "v": -2.893998021142592,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.577226109367231e-05,
+          "v": -2.9166646878035434,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.643883480331793e-05,
+          "v": -2.939331354465631,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.710540848204384e-05,
+          "v": -2.9619980211286285,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.777198213755222e-05,
+          "v": -2.9846646877923066,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.843855576987081e-05,
+          "v": -3.0073313544566673,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -8.910512938672954e-05,
+          "v": -3.029998021121482,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -8.977170299584447e-05,
+          "v": -3.0526646877865242,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.043827658949954e-05,
+          "v": -3.0753313544520204,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.110485017542469e-05,
+          "v": -3.0979980211177445,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.177142375359215e-05,
+          "v": -3.1206646877836954,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.243799733178737e-05,
+          "v": -3.1433313544496464,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.310457090223878e-05,
+          "v": -3.1659980211158247,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.37711444726902e-05,
+          "v": -3.188664687782003,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.443771803541168e-05,
+          "v": -3.211331354448409,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.510429159813316e-05,
+          "v": -3.233998021114814,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.577086516085465e-05,
+          "v": -3.2566646877812198,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.643743872357613e-05,
+          "v": -3.279331354447625,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.710401227856769e-05,
+          "v": -3.3019980211142577,
+          "floor": 59,
+          "landed": true
+        }
+      ]
+    },
+    {
+      "startLocal": [
+        0,
+        -3.25,
+        0,
+        1
+      ],
+      "goal": -0.71,
+      "axis": "v",
+      "lastCamera": {
+        "mode": "walk",
+        "landed": true,
+        "u": -2.0783068795333925e-05,
+        "v": -0.7067233073948855,
+        "eyeY": 61.67,
+        "floor": 59.97,
+        "direction": 0.9999999999999999,
+        "held": true
+      },
+      "framesSampled": 116,
+      "largestRiseM": 0.17,
+      "track": [
+        {
+          "u": -9.522050941963844e-05,
+          "v": -3.23795014538391,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.498610478621272e-05,
+          "v": -3.2299792837800463,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.466751288240982e-05,
+          "v": -3.2191456547199824,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.4281134052146e-05,
+          "v": -3.2060069301020744,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.384017284164159e-05,
+          "v": -3.191012146404609,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.33552615786648e-05,
+          "v": -3.174522867046754,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.283496205356179e-05,
+          "v": -3.156830222287956,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.228616863990458e-05,
+          "v": -3.138168629725201,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.171443128588863e-05,
+          "v": -3.1187268420145235,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.112421980012053e-05,
+          "v": -3.0986568424783383,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -9.051913241064913e-05,
+          "v": -3.0780810078331684,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -8.990206777907683e-05,
+          "v": -3.0570978756059652,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -8.927535869035497e-05,
+          "v": -3.03578678804841,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -8.864088383885027e-05,
+          "v": -3.0142116314084686,
+          "floor": 59,
+          "landed": true
+        },
+        {
+          "u": -8.800015610364864e-05,
+          "v": -2.9924238467858695,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.735439364834785e-05,
+          "v": -2.9704648544681467,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.670457714267388e-05,
+          "v": -2.9483680060011763,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.605149655933897e-05,
+          "v": -2.92616015599384,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.53957875860123e-05,
+          "v": -2.903862927732294,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.473796183400273e-05,
+          "v": -2.8814937322504237,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.407843185086195e-05,
+          "v": -2.8590665888831013,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.341752990007056e-05,
+          "v": -2.836592785975614,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.275552299710776e-05,
+          "v": -2.81408141288458,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.209262636561798e-05,
+          "v": -2.7915397883446924,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.142901359434185e-05,
+          "v": -2.7689738053889155,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.076482453767131e-05,
+          "v": -2.7463882090776517,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -8.010017057553942e-05,
+          "v": -2.723786820125236,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -7.943514254271644e-05,
+          "v": -2.7011727149647267,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -7.876981383328485e-05,
+          "v": -2.678548370734623,
+          "floor": 59.15,
+          "landed": true
+        },
+        {
+          "u": -7.81042426794415e-05,
+          "v": -2.655915782023054,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.743847575186757e-05,
+          "v": -2.6332765548687593,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.677255240280678e-05,
+          "v": -2.6106319824513338,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.610650194501967e-05,
+          "v": -2.5879831060370693,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.544035000749127e-05,
+          "v": -2.5653307640518346,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.477411620220031e-05,
+          "v": -2.5426756315947943,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.410781620108275e-05,
+          "v": -2.5200182522544123,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.344146266571872e-05,
+          "v": -2.497359063727171,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.277506672841161e-05,
+          "v": -2.474698418445979,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.210863612379381e-05,
+          "v": -2.4520366001886784,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.144217778660977e-05,
+          "v": -2.4293738374531677,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.077569634543479e-05,
+          "v": -2.406710314225402,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -7.010919754280032e-05,
+          "v": -2.384046178650421,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -6.944268360281614e-05,
+          "v": -2.3613815500145523,
+          "floor": 59.31,
+          "landed": true
+        },
+        {
+          "u": -6.877615850549301e-05,
+          "v": -2.338716524366796,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.810962409085908e-05,
+          "v": -2.3160511790458154,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.744308162440205e-05,
+          "v": -2.293385576324399,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.677653383252435e-05,
+          "v": -2.2707197663448055,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.610998095817056e-05,
+          "v": -2.248053789481041,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.544342423277227e-05,
+          "v": -2.2253876782425137,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.477686380444714e-05,
+          "v": -2.20272145880576,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.411030135769491e-05,
+          "v": -2.180055152247837,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.344373632465039e-05,
+          "v": -2.1573887755401637,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.277716962457824e-05,
+          "v": -2.1347223423478767,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.211060174626803e-05,
+          "v": -2.112055863674514,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.144403242630547e-05,
+          "v": -2.089389348379576,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.077746278207452e-05,
+          "v": -2.0667228035972123,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -6.0110892086517875e-05,
+          "v": -2.0440562350716784,
+          "floor": 59.480000000000004,
+          "landed": true
+        },
+        {
+          "u": -5.9444321299395586e-05,
+          "v": -2.021389647427963,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.877775017311404e-05,
+          "v": -1.9987230443905457,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.8111178593403534e-05,
+          "v": -1.9760564289579428,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.744460629113213e-05,
+          "v": -1.9533898035448858,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.677803353619504e-05,
+          "v": -1.9307231700956442,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.6111460755875475e-05,
+          "v": -1.908056530175469,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.544488781629442e-05,
+          "v": -1.88538988504519,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.4778314769868275e-05,
+          "v": -1.8627232357194823,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.4111742010490294e-05,
+          "v": -1.840056583015786,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.344516899009194e-05,
+          "v": -1.8173899275920276,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.277859587825284e-05,
+          "v": -1.7947232699780726,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.211202271169363e-05,
+          "v": -1.7720566106007223,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.144544963814335e-05,
+          "v": -1.7493899498032872,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.077887633642836e-05,
+          "v": -1.7267232878626304,
+          "floor": 59.63,
+          "landed": true
+        },
+        {
+          "u": -5.011230342457512e-05,
+          "v": -1.704056625001273,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.944573025516402e-05,
+          "v": -1.6813899613986947,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.877915647043263e-05,
+          "v": -1.6587232971991213,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.8112582656016645e-05,
+          "v": -1.636056632519056,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.74460092695847e-05,
+          "v": -1.6133899674520185,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.677943556951475e-05,
+          "v": -1.5907233020732883,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.611286221804789e-05,
+          "v": -1.5680566364436312,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.544628846157861e-05,
+          "v": -1.545389970611936,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.477971478028531e-05,
+          "v": -1.5227233046175772,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.411314100052216e-05,
+          "v": -1.5000566384923995,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.344656717292228e-05,
+          "v": -1.4773899722616575,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.277999350275896e-05,
+          "v": -1.4547233059460614,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.2113420342243524e-05,
+          "v": -1.4320566395620038,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.144684723514369e-05,
+          "v": -1.4093899731228914,
+          "floor": 59.76,
+          "landed": true
+        },
+        {
+          "u": -4.078027381800714e-05,
+          "v": -1.3867233066394051,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -4.011370070595294e-05,
+          "v": -1.364056640120211,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.9447127659263115e-05,
+          "v": -1.3413899735723533,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.8780554492363895e-05,
+          "v": -1.3187233070012858,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.811398105058039e-05,
+          "v": -1.2960566404115539,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.744740721019907e-05,
+          "v": -1.2733899738067929,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.6780833779656574e-05,
+          "v": -1.250723307189988,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.611426067388901e-05,
+          "v": -1.228056640563639,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.5447686929812594e-05,
+          "v": -1.2053899739293055,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.4781113402250485e-05,
+          "v": -1.1827233072886092,
+          "floor": 59.86,
+          "landed": true
+        },
+        {
+          "u": -3.411454004480924e-05,
+          "v": -1.1600566406429136,
+          "floor": 59.870000000000005,
+          "landed": true
+        },
+        {
+          "u": -3.34479668265622e-05,
+          "v": -1.137389973993128,
+          "floor": 59.870000000000005,
+          "landed": true
+        },
+        {
+          "u": -3.278139371656885e-05,
+          "v": -1.1147233073401606,
+          "floor": 59.870000000000005,
+          "landed": true
+        },
+        {
+          "u": -3.211482069937627e-05,
+          "v": -1.0920566406844663,
+          "floor": 59.870000000000005,
+          "landed": true
+        },
+        {
+          "u": -3.1448246842806504e-05,
+          "v": -1.069389974026696,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -3.078167304809698e-05,
+          "v": -1.0467233073671078,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -3.011509929979478e-05,
+          "v": -1.0240566407061562,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.9448525590149155e-05,
+          "v": -1.0013899740440682,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.878195191143018e-05,
+          "v": -0.9787233073810714,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.811537825591487e-05,
+          "v": -0.9560566407173927,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.744880462359628e-05,
+          "v": -0.9333899740530324,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.6782231006747953e-05,
+          "v": -0.9107233073882176,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.6115657397633024e-05,
+          "v": -0.8880566407231756,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.544908380397795e-05,
+          "v": -0.8653899740576789,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.4782510218059745e-05,
+          "v": -0.8427233073919551,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.4115936639871466e-05,
+          "v": -0.8200566407260041,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.3449363061686657e-05,
+          "v": -0.7973899740600532,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.2782789491231775e-05,
+          "v": -0.7747233073938747,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.2116215920776894e-05,
+          "v": -0.7520566407276965,
+          "floor": 59.93,
+          "landed": true
+        },
+        {
+          "u": -2.144964235805888e-05,
+          "v": -0.729389974061291,
+          "floor": 59.97,
+          "landed": true
+        },
+        {
+          "u": -2.0783068795333925e-05,
+          "v": -0.7067233073948855,
+          "floor": 59.97,
+          "landed": true
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "ready": true,
+    "presentation": "atlas-movil",
+    "mode": "3d",
+    "selected": "berenguer",
+    "stop": "berenguer-conjunto",
+    "places": 37,
+    "graphics": {
+      "backend": "Canvas 2D · proyección de malla",
+      "triangleCount": 1211,
+      "profile": "móvil"
+    },
+    "mobileOptions": 18,
+    "planAndMeshSameStop": true,
+    "meshBytes": 8575,
+    "stage": "bg-street-final"
+  },
+  "guideUnchanged": true
+}

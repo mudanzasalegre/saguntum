@@ -10,7 +10,7 @@ const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const berenguerPeriods=[{id:'house',label:'La casa y sus transformaciones',color:'#d7b36b'},{id:'courtyards',label:'Patios, galerías y desniveles',color:'#b6c593'},{id:'water',label:'El aljibe y la bóveda',color:'#7fb7c4'},{id:'wall',label:'La fábrica del muro de Diana',color:'#c99bba'},{id:'context',label:'Conservación y entorno',color:'#80aa85'}];
 const PERIODS=Object.fromEntries(berenguerPeriods.map(p=>[p.id,p.color]));
 const PATIO_UV={left:-86.42,right:-77.88,top:35.19,bottom:45.85};
-const DEFS={patioMosaic:{color:'#ffffff',roughness:1,map:'patioMosaic'},northLime:{color:'#f5efe5',roughness:.98,map:'plaster'},plinthStone:{color:'#b9afa1',roughness:.99,map:'plinthCoursed'},brickPier:{color:'#a86d55',roughness:.99,map:'brickMeter'},fadedTile:{color:'#777c7d',roughness:.89},tileBorder:{color:'#3c596b',roughness:.88},portalStone:{color:'#b88f72',roughness:.98,map:'stone'},portalJoint:{color:'#b6a591',roughness:1,map:'plaster'},portalOak:{color:'#a87556',roughness:.94,map:'wood'},portalShield:{color:'#b9ad87',roughness:.98,map:'stone'},lime:{color:'#e7e5dc',roughness:.96,map:'plaster'},stone:{color:'#b6a48d',roughness:.98,map:'stone'},trim:{color:'#d1c6b0',roughness:.95,map:'stone'},ashlar:{color:'#ba9a80',roughness:.98,map:'stone'},rubble:{color:'#9b8d76',roughness:1,map:'stone'},mortar:{color:'#b6ac96',roughness:1,map:'plaster'},brick:{color:'#a5755b',roughness:.99,map:'brick'},tiles:{color:'#a3674c',roughness:.96,map:'tiles'},paving:{color:'#b8ad97',roughness:1,map:'paving'},gravel:{color:'#dfddcc',roughness:1,map:'stone'},wood:{color:'#9a704b',roughness:.87,map:'wood'},deck:{color:'#8c8170',roughness:.95,map:'wood'},metal:{color:'#35423f',roughness:.5,metalness:.56},glass:{color:'#94aca7',roughness:.19,metalness:.12,opacity:.38},shadow:{color:'#48493e',roughness:1},leaf:{color:'#506946',roughness:.98},leafLight:{color:'#76835b',roughness:1},bark:{color:'#675343',roughness:1,map:'wood'},hypothesis:{color:'#93a6a0',roughness:.95}};
+const DEFS={streetSetts:{color:'#b5ad9e',roughness:1,map:'streetSetts'},streetKerb:{color:'#a8876e',roughness:.99,map:'stone'},retainingStone:{color:'#b6a48b',roughness:1,map:'stone'},patioMosaic:{color:'#ffffff',roughness:1,map:'patioMosaic'},northLime:{color:'#f5efe5',roughness:.98,map:'plaster'},plinthStone:{color:'#b9afa1',roughness:.99,map:'plinthCoursed'},brickPier:{color:'#a86d55',roughness:.99,map:'brickMeter'},fadedTile:{color:'#777c7d',roughness:.89},tileBorder:{color:'#3c596b',roughness:.88},portalStone:{color:'#b88f72',roughness:.98,map:'stone'},portalJoint:{color:'#b6a591',roughness:1,map:'plaster'},portalOak:{color:'#a87556',roughness:.94,map:'wood'},portalShield:{color:'#b9ad87',roughness:.98,map:'stone'},lime:{color:'#e7e5dc',roughness:.96,map:'plaster'},stone:{color:'#b6a48d',roughness:.98,map:'stone'},trim:{color:'#d1c6b0',roughness:.95,map:'stone'},ashlar:{color:'#ba9a80',roughness:.98,map:'stone'},rubble:{color:'#9b8d76',roughness:1,map:'stone'},mortar:{color:'#b6ac96',roughness:1,map:'plaster'},brick:{color:'#a5755b',roughness:.99,map:'brick'},tiles:{color:'#a3674c',roughness:.96,map:'tiles'},paving:{color:'#b8ad97',roughness:1,map:'paving'},gravel:{color:'#dfddcc',roughness:1,map:'stone'},wood:{color:'#9a704b',roughness:.87,map:'wood'},deck:{color:'#8c8170',roughness:.95,map:'wood'},metal:{color:'#35423f',roughness:.5,metalness:.56},glass:{color:'#94aca7',roughness:.19,metalness:.12,opacity:.38},shadow:{color:'#48493e',roughness:1},leaf:{color:'#506946',roughness:.98},leafLight:{color:'#76835b',roughness:1},bark:{color:'#675343',roughness:1,map:'wood'},hypothesis:{color:'#93a6a0',roughness:.95}};
 function patioMosaic(ctx,side){
  // The colour blocks and grey bands are authored from two independent patio
  // views. The textures are original; the photograph is not baked on the floor.
@@ -51,6 +51,17 @@ function texture(type){const c=document.createElement('canvas');c.width=c.height
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
  }
 const x=c.getContext('2d');
+ if(type==='streetSetts'){
+  c.width=c.height=512;x.fillStyle='#8c8579';x.fillRect(0,0,512,512);
+  const palette=['#c9c2b5','#bcb7aa','#c3beb2','#d2c8bc','#b9b3a5'];
+  for(let row=0;row<12;row++)for(let col=-1;col<10;col++){
+   const k=row*103+col*13,px=(col+(row%2)*.5)*51.2,py=row*42.67;
+   x.fillStyle=palette[Math.floor(noise(k)*palette.length)];
+   x.fillRect(px+1+noise(k+8),py+1+noise(k+21),47+noise(k+45)*2,39+noise(k+63));
+  }
+  for(let i=0;i<4100;i++){x.fillStyle=i%2?'rgba(75,61,49,.09)':'rgba(237,230,219,.13)';x.fillRect(noise(i+19)*512,noise(i+354)*512,1.2,1.1);}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
+ }
  if(type==='plinthCoursed'||type==='brickMeter'){
   const brick=type==='brickMeter';c.width=c.height=512;
   x.fillStyle=brick?'#bcb0a5':'#bcb7ac';x.fillRect(0,0,512,512);
@@ -70,7 +81,7 @@ const x=c.getContext('2d');
 class Batch{
  constructor(){this.parts=new Map();this.cube=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
  key(component,period,kind){return[component,period,kind].join('|');}
- geom(key,geo,m=ID,tint=1){const g=geo.index?geo.toNonIndexed():geo;if(!g.attributes.normal)g.computeVertexNormals();let a=this.parts.get(key);if(!a){a={p:[],n:[],u:[],c:[]};this.parts.set(key,a);}const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m),kind=key.split('|')[2];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=kind==='brickPier'?1.24:kind==='plinthStone'?2.0:kind==='brick'?1.6:kind==='paving'?2.0:kind==='wood'||kind==='deck'?2.8:3.1;a.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/(kind==='brickPier'?.72:kind==='plinthStone'?1.65:scale));a.c.push(tint,tint,tint);}if(g!==geo)g.dispose();}
+ geom(key,geo,m=ID,tint=1){const g=geo.index?geo.toNonIndexed():geo;if(!g.attributes.normal)g.computeVertexNormals();let a=this.parts.get(key);if(!a){a={p:[],n:[],u:[],c:[]};this.parts.set(key,a);}const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m),kind=key.split('|')[2];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=kind==='streetSetts'?1.38:kind==='brickPier'?1.24:kind==='plinthStone'?2.0:kind==='brick'?1.6:kind==='paving'?2.0:kind==='wood'||kind==='deck'?2.8:3.1;a.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/(kind==='brickPier'?.72:kind==='plinthStone'?1.65:scale));a.c.push(tint,tint,tint);}if(g!==geo)g.dispose();}
  box(k,x,y,z,w,h,d,yaw=0,tint=1){if(w<=0||h<=0||d<=0)return;this.geom(k,this.cube,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(UP,yaw),new THREE.Vector3(w,h,d)),tint);}
  raw(k,p,tint=1){if(!p.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geom(k,g,ID,tint);g.dispose();}
  cylinder(k,x,y,z,rt,rb,h,n=16,tint=1){const g=new THREE.CylinderGeometry(rt,rb,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
@@ -111,7 +122,7 @@ function chamberVault(b,K,f,bottom,length,radius,{start=0,end=PI}={}){const spri
 /** An inspectable, source-aware model. Interior dimensions remain interpretive. */
 export function createBerenguer({heightAt,project=projectDefault,record,visitData={},contextData={}}){
  const group=new THREE.Group();group.name='Casa dels Berenguer · casa, patios y aljibe';
- const resources={materials:[],geometries:[],textures:[]},textures=Object.fromEntries(['plaster','stone','brick','tiles','paving','wood','plinthCoursed','brickMeter','patioMosaic'].map(id=>[id,texture(id)]));resources.textures.push(...Object.values(textures));
+ const resources={materials:[],geometries:[],textures:[]},textures=Object.fromEntries(['plaster','stone','brick','tiles','paving','wood','plinthCoursed','brickMeter','patioMosaic','streetSetts'].map(id=>[id,texture(id)]));resources.textures.push(...Object.values(textures));
  const b=new Batch(),roofs=new Batch(),covers=new Batch(),vaultFront=new Batch(),sectionWalls=new Batch(),db=new Batch(),historical=new Batch(),hyp=new Batch(),modern=new Batch();
  const K=(component,period='house')=>kind=>b.key(component,period,kind),R=(component,period='house')=>kind=>roofs.key(component,period,kind),C=(component,period='house')=>kind=>covers.key(component,period,kind);
  const parts=(contextData.coreBuildings?.length?contextData.coreBuildings:FALLBACK_PARTS).map(p=>({...p,poly:clean(p.coordinates,project)}));
@@ -221,9 +232,51 @@ export function createBerenguer({heightAt,project=projectDefault,record,visitDat
  for(let i=0;i<4;i++){const u=tileX-.52+i*.31,p=ff.p(u,frontBase+tileY+tileH+.23,-.387);ellipsoid(b,K('azulejo')('rubble'),p,[.145,.145,.05],i+79,1);}
 
  for(let j=0;j<4;j++)ff.box(b,K('cornisa')('brick'),0,frontBase+frontHeight-.26+j*.085,-.09-j*.065,frontWidth+.12+j*.075,.07,.48);
- const forecourt=[ff.world(-6.2,-.30),ff.world(6.8,-.30),ff.world(6.8,-2.0),ff.world(-6.2,-2.0)];slab(b,K('acceso','courtyards')('paving'),forecourt,frontBase+.025,.40);
- railing(b,K('acceso','courtyards'),ff.world(-6.2,-1.96),ff.world(doorX-1.50,-1.96),frontBase+.03);railing(b,K('acceso','courtyards'),ff.world(doorX+1.50,-1.96),ff.world(6.8,-1.96),frontBase+.03);
- for(let i=0;i<3;i++)ff.box(b,K('acceso','courtyards')('paving'),doorX,frontBase-.15-i*.11,-2.08-i*.27,2.75,.20,.32);
+ // Two distinct edges in the street photos: raised guarded landing towards
+ // the entrance, then a sloping verge with individual bollards by the plinth.
+ // Exact threshold slopes are an interpretation against the georeferenced DEM.
+ const streetU0=-frontWidth/2+.011,streetU1=frontWidth/2-.022,streetV0=-3.70,streetV1=-.275;
+ const streetRise=(t)=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+ const streetNatural=(u,v)=>{const p=ff.world(u,v);return ground(p.x,p.z);};
+ const streetGrade=(u,v)=>{
+  const g=streetNatural(u,v)+.12;
+  const corridor=1-streetRise((Math.abs(u-doorX)-1.10)/2.70);
+  const approach=streetRise((v-streetV0)/(streetV1-streetV0));
+  return g+Math.max(0,frontBase+.008-g)*approach*corridor;
+ };
+ const paved=[],skirt=[],margin=[],kerb=[],cols=68;
+ const su=i=>streetU0+(streetU1-streetU0)*i/cols;
+ const vLines=[...Array.from({length:24},(_,i)=>streetV0+(-1.16-streetV0)*i/24),-1.16,-1.03,...Array.from({length:9},(_,i)=>-1.03+(streetV1+1.03)*(i+1)/9)];
+ const streetPoint=(u,v)=>ff.p(u,streetGrade(u,v),v);
+ for(let i=0;i<cols;i++)for(let j=0;j<vLines.length-1;j++){
+  const west=(su(i)+su(i+1))/2<doorX-panelW/2+.088;
+  const strip=west?(j===24?kerb:j>24?margin:paved):paved;
+  quad(strip,streetPoint(su(i),vLines[j]),streetPoint(su(i),vLines[j+1]),streetPoint(su(i+1),vLines[j+1]),streetPoint(su(i+1),vLines[j]));
+ }
+ const walking=kind=>K('sagrari-pisada','courtyards')(kind);
+ b.raw(walking('streetSetts'),paved,.93);
+ b.raw(walking('streetSetts'),margin,1.14);
+ b.raw(walking('streetKerb'),kerb,.99);
+ for(let i=0;i<cols;i++){
+  const u=su(i),U=su(i+1),v=streetV0;
+  quad(skirt,streetPoint(u,v),streetPoint(U,v),ff.p(U,streetNatural(U,v)-.11,v),ff.p(u,streetNatural(u,v)-.11,v));
+ }
+ b.raw(K('sagrari-cierre','courtyards')('retainingStone'),skirt);
+ // The old whole-width platform hid this lower face. Close it in its own
+ // material down to local grade, without extending the house footprint.
+ for(let i=0;i<cols;i++){
+  const u=su(i),U=su(i+1),m=(u+U)/2,v=-.26,out=[];
+  const y=streetNatural(u,v)-.20,Y=streetNatural(U,v)-.20;
+  quad(out,ff.p(u,y,v),ff.p(U,Y,v),ff.p(U,frontBase+.014,v),ff.p(u,frontBase+.014,v));
+  b.raw(K('sagrari-pie') (m<doorX-panelW/2?'plinthStone':m>doorX+panelW/2?'brickPier':'portalStone'),out,.94);
+ }
+ // Four separate posts stand in the west curb strip, not a continuous
+ // rail across the street-facing doorway. The separate garden is out of scope.
+ for(const u of[-2.08,-3.39,-4.71,-6.10]){
+  const v=-1.108,g=streetGrade(u,v),p=ff.p(u,g+.31,v);
+  b.cylinder(K('sagrari-bolardos','context')('metal'),...p,.042,.049,.62,9,.78);
+  b.cylinder(K('sagrari-bolardos','context')('trim'),...ff.p(u,g+.624,v),.033,.040,.026,9,.88);
+ }
  const fc=center(frontPart.poly);tileRoof(roofs,R('tejado-fachada'),frame(fc.x,fc.z,ff.yaw),frontWidth+.56,5.65,frontBase+frontHeight,1.15);
  // The U-shaped parcel is preserved. Its central void is not filled by a solid block.
  polygonWalls(b,K('casa'),main1.poly,lower-.12,71.75,[6,7]);
@@ -286,6 +339,8 @@ export function createBerenguer({heightAt,project=projectDefault,record,visitDat
  // Optional interpretive platform is intentionally low and has no temple superstructure.
  const interpretationPoly=[dline[0],dline[2],dline[3],project(-.2787763,39.6784915)];slab(hyp,kindKey(hyp,'diana-hipotesis','wall','hypothesis'),interpretationPoly,dianaBase+3.70,.12,.90);
  const roofGroup=new THREE.Group(),coverGroup=new THREE.Group(),vaultCutGroup=new THREE.Group();roofGroup.name='Berenguer · cubiertas desmontables';coverGroup.name='Berenguer · forjados desmontables';vaultCutGroup.name='Berenguer · media bóveda desmontable';group.add(roofGroup,coverGroup,vaultCutGroup);b.finish(group,resources,textures);
+ for(const mesh of group.children)if(mesh.userData.component==='sagrari-pisada')mesh.userData.publicWalkingSurface=true;
+
  for(const mesh of group.children){
   if(mesh.userData.materialKind!=='patioMosaic')continue;
   mesh.material.userData.bakeColor=0x9a8b7b; // neutral warm average for the lightweight Atlas mesh
@@ -372,7 +427,7 @@ roofs.finish(roofGroup,resources,textures);covers.finish(coverGroup,resources,te
  function setReadingMode(mode){state.readingMode=mode==='periods'?'periods':'materials';repaint();}
  function bindGround(finalHeightAt){if(typeof finalHeightAt!=='function')return;for(const f of Object.values(focuses)){if(f.requiresSection)continue;for(const key of['offset','closeOffset']){const o=f[key],g=finalHeightAt(f.target.x+o[0],f.target.z+o[2]);if(Number.isFinite(g)&&f.target.y+o[1]<g+.75)o[1]=g+.75-f.target.y;}}}
  const stats={sourceBuildings:parts.length,interiorCourtyards:2,levelsAtDifferentHeights:true,segmentalArcades:2,retainedAnnexArches:2,ancientBlocks,ancientWallHeight:dianaHeight,subterraneanChambers:1,stops:focusDefs.length,meshes:meshes.length,triangles:meshes.reduce((s,m)=>s+m.geometry.attributes.position.count/3,0),modelVersion:'v14',sourceKeys:['bg-turismo','bg-skrq','bg-conservacion2022','bg-anexo2025','bg-aranegui1992','bg-martinez2012','bg-osm','bg-catastro','bg-terreno'],survey:false};
- const qa={sourceParts:parts.map(p=>({id:p.id,coordinates:p.coordinates})),patioPolygons:[patio,upperPatio],portal:{center:ff.p(doorX,frontBase+2.7,-.31),width:doorW,height:doorH,frameYaw:ff.yaw},arcade:{frame:{x:af.x,z:af.z,yaw:af.yaw},openings:[-2.39,2.39].map(u=>af.p(u,lower+1.6,0)),width:arcWidth},stairs,descent,cavity:{center:{x:-89.5,z:40.5},floorY:aljibeFloor,vaultTopY:aljibeFloor+1.30+cellR,width:cellW,depth:cellL,rayOrigins:[[-90.1,68,39.2],[-90.0,68,41.8]]},sectionMask,plaza:plaza.map(p=>({...p})),dianaLine:DIANA_LINE,annexState:'consolidated-shell-last-documented-2025'};
+ const qa={sourceParts:parts.map(p=>({id:p.id,coordinates:p.coordinates})),patioPolygons:[patio,upperPatio],portal:{center:ff.p(doorX,frontBase+2.7,-.31),width:doorW,height:doorH,frameYaw:ff.yaw},arcade:{frame:{x:af.x,z:af.z,yaw:af.yaw},openings:[-2.39,2.39].map(u=>af.p(u,lower+1.6,0)),width:arcWidth},stairs,descent,cavity:{center:{x:-89.5,z:40.5},floorY:aljibeFloor,vaultTopY:aljibeFloor+1.30+cellR,width:cellW,depth:cellL,rayOrigins:[[-90.1,68,39.2],[-90.0,68,41.8]]},sectionMask,plaza:plaza.map(p=>({...p})),dianaLine:DIANA_LINE,sagrari:{bounds:[streetU0,streetU1,streetV0,streetV1],thresholdM:frontBase+.008,bolards:4,modelGrade:true},annexState:'consolidated-shell-last-documented-2025'};
  const visit={focuses,bounds:allBounds,stats,periods:berenguerPeriods,plan,sectionMask,qa,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({...state}),metadata:{model:'source-based-interpretation',interiorSurvey:false,annexSourceDate:'2025-08-04',dianaAttribution:'disputed',noAncientTempleSuperstructure:true}};
  group.userData.visit=visit;group.userData.resources=resources;group.userData.ownedResources=resources;group.userData.vegetation=vegetation;group.userData.landmarkId='berenguer';dianaGroup.userData.landmarkId='diana';dianaGroup.userData.visit=visit;
  const dp=project(-.278839,39.678594),dianaPoint=new THREE.Vector3(dp.x,dianaBase+2.4,dp.z),dianaBounds=new THREE.Box3().setFromObject(dianaGroup);
