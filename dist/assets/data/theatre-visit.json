@@ -489,7 +489,7 @@
         }
       ],
       "lookFor": "Sigue una fila hasta su encuentro con el flanco rugoso. Compara también el canto de los asientos con los peldaños de la escalera radial.",
-      "modelNote": "La separación entre revestimiento claro y fábrica rugosa se aproxima a las fotografías. Los límites de cada reparación y el desgaste de cada piedra no se han levantado individualmente.",
+      "modelNote": "La separación entre revestimiento claro y fábrica rugosa se aproxima a las fotografías. Los límites de cada reparación y el desgaste de cada piedra no se han levantado individualmente. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-portaceli-1993",
@@ -582,15 +582,24 @@
             "teatro-almagro-1979"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En la grada rehabilitada, los cortes de las losas atraviesan la huella hacia el canto. El revestimiento claro se distingue de la fábrica consolidada de los flancos.",
+          "sourceIds": [
+            "teatro-cercha-memoria-foto",
+            "teatro-foto-2014"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Sigue la escalera radial hasta el corredor horizontal. Compara la continuidad de los asientos claros con las interrupciones y los flancos de fábrica conservada.",
-      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado.",
+      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-almagro-1979",
         "teatro-foto-2014",
-        "teatro-comparativa-cavea-1989"
+        "teatro-comparativa-cavea-1989",
+        "teatro-cercha-memoria-foto"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -650,6 +659,11 @@
             "label": "Comparar el graderío en 1989 y tras la reforma",
             "url": "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
             "note": "La imagen derecha está fechada en 1989; a la izquierda aparece el Teatro rehabilitado. Crédito conjunto de la publicación: Jesús Císcar / Carles Francesc."
+          },
+          {
+            "label": "Ver la fotografía de las gradas rehabilitadas",
+            "url": "https://www.cgate.es/cercha/pdf/18.pdf#page=59",
+            "note": "Revista Cercha, núm. 18: foto inferior del artículo y ficha técnica. Consulta en el archivo original."
           }
         ]
       }
@@ -694,7 +708,7 @@
         }
       ],
       "lookFor": "Mira hacia la escena para entender el desnivel; después sigue los vomitorios y el encuentro del graderío con los paños superiores de fábrica.",
-      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación.",
+      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
@@ -2306,6 +2320,16 @@
       "year": 1984,
       "locator": "Arse 19, p. 434 (página 7 del PDF), fachada; p. 432, descripción del vestíbulo, galería y patio",
       "note": "La foto se publicó en 1984; no se indica el año de toma. La puerta, rejería, elementos altos, sillería y terraza se leen en la imagen. La orientación del lado corto hacia la explanada baja se contrasta con rasantes y ortofotos, no sustituye un plano original. No se recrea el interior.",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "teatro-cercha-memoria-foto",
+      "title": "Teatro Romano de Sagunto: ficha y fotografía de la cávea",
+      "author": "Jorge Igual / Cercha, núm. 18",
+      "url": "https://www.cgate.es/cercha/pdf/18.pdf#page=59",
+      "type": "memoria técnica y foto",
+      "locator": "Fotografía inferior junto a «La cávea está aplacada en su parte central con piedra natural»",
+      "note": "La foto de la obra permite distinguir las superficies claras escalonadas del flanco de fábrica. No proporciona un levantamiento de juntas ni una identificación de cada piedra.",
       "accessed": "2026-12-11"
     }
   ],
