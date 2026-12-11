@@ -189,7 +189,10 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
  const gateP=entrance.portal,gy=entrance.landing;
  gb.finish(gateway,resources,textures);
  for(const mesh of gateway.children){
-  const kind=mesh.userData.materialKind;
+  const {materialKind:kind,component}=mesh.userData;
+  // Only the tessellated public plaza faces, stair/threshold treads and short
+  // link are walkable. Do not treat the white walls or ornaments as decks.
+  if(component==='acceso-pisada'||component==='acceso-enlace'||(component==='acceso'&&['redSetts','pebbleField','borderStone'].includes(kind)))mesh.userData.publicWalkingSurface=true;
   if(kind!=='redSetts'&&kind!=='pebbleField')continue;
   mesh.material.userData.bakeColor=kind==='redSetts'?0xa18a7d:0xb7a58a;
   const pos=mesh.geometry.attributes.position,uv=mesh.geometry.attributes.uv;
@@ -248,7 +251,7 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
   addFocus(id,subject,heightAt(subject.x,subject.z)+(s?1.5:1.8),s?1.6:3.4,[ox*8,2.4,oz*8],[ox*4,.65,oz*4],s?['casalicios']:['camino'],'estaciones');
  }
  let selected=null,readingMode='materials',ground=heightAt;const meshes=[];group.traverse(o=>{if(o.isMesh)meshes.push(o);});
- function apply(){const pick=focuses[selected];for(const m of meshes){const d=m.userData;if(!d.baseColor)continue;const mat=m.material,next=readingMode==='periods'?null:d.baseMap;mat.map=next;mat.bumpMap=readingMode==='periods'?null:d.baseBumpMap;mat.needsUpdate=true;mat.color.copy(readingMode==='periods'?new THREE.Color(PERIODS[d.period]||'#a7afa2'):d.baseColor);mat.emissive.set(pick?.components.includes(d.component)?'#60431e':'#000000');mat.emissiveIntensity=.14;}}
+ function apply(){const pick=focuses[selected];for(const m of meshes){const d=m.userData;if(!d.baseColor)continue;const mat=m.material,next=readingMode==='periods'?null:d.baseMap;mat.map=next;mat.bumpMap=readingMode==='periods'?null:d.baseBumpMap;mat.needsUpdate=true;mat.color.copy(readingMode==='periods'?new THREE.Color(PERIODS[d.period]||'#a7afa2'):d.baseColor);mat.emissive.set(pick?.components.includes(d.component==='acceso-pisada'?'acceso':d.component)?'#60431e':'#000000');mat.emissiveIntensity=.14;}}
  function selectFocus(id){selected=id&&focuses[id]?id:null;apply();return selected?focuses[selected]:null;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';apply();return readingMode;}
  function bindGround(finalHeightAt){ground=finalHeightAt||heightAt;entrance.bindJoin(entryJoin,ground);for(const item of[...pavingBindings,...wallBindings]){const p=item.mesh.geometry.attributes.position,s=item.source;for(let i=0;i<p.count;i++){const x=s[i*3],z=s[i*3+2];p.setY(i,s[i*3+1]+ground(x,z)-heightAt(x,z));}p.needsUpdate=true;item.mesh.geometry.computeVertexNormals();item.mesh.geometry.computeBoundingBox();item.mesh.geometry.computeBoundingSphere();}for(const o of grounded)o.group.position.y=ground(o.x,o.z);for(const fo of Object.values(focuses))for(const off of[fo.offset,fo.closeOffset])off[1]=Math.max(off[1],ground(fo.target.x+off[0],fo.target.z+off[2])+2.2-fo.target.y);group.updateMatrixWorld(true);return group;}

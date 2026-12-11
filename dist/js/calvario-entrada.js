@@ -108,7 +108,7 @@ export function buildEntrance({batch,frame:makeFrame,f,route,heightAt,shape,arch
   }
   function solid(poly,level,material,bottom,surface=material){
     const world=poly.map(([u,v])=>at(u,v));
-    flat(batch,kind(surface),world,level);
+    flat(batch,batch.key('acceso-pisada','route',surface),world,level);
     for(let i=0;i<poly.length;i++){
       const j=(i+1)%poly.length,[u,v]=poly[i],[s,t]=poly[j];
       face(material,[f.p(u,level,v),f.p(s,level,t),f.p(s,bottom,t),f.p(u,bottom,v)]);
