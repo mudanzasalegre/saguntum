@@ -46,7 +46,7 @@ export function createPorticContext(options={}){
   details.clear();vegetation.clear();
  }
  function buildDetails(){
-  clearDetails();const batches=new Map(),treeQA=[],benchQA=[];
+  clearDetails();const batches=new Map(),treeQA=[],benchQA=[],seatingQA=[];
   const add=(kind,geometry,color)=>{
    const g=geometry.index?geometry.toNonIndexed():geometry.clone();geometry.dispose();
    if(!g.attributes.normal)g.computeVertexNormals();const c=new THREE.Color(color),colors=[];
@@ -75,6 +75,40 @@ export function createPorticContext(options={}){
    for(let k=0;k<3;k++){const q=at(0,.22);box('furniture-wood',q.x,base+.66+k*.105,q.z,1.75,.075,.065,yaw,'#927d60');}
    benchQA.push({id:item.id,coordinate:item.coordinate,baseM:base,interpretive:true});
   }
+  // The park's curved amphitheatre seating is contemporary, not a Roman remain.
+  // PNOA fixes the plan arc; the photographed levels guide an indicative section.
+  for(const seat of original.curvedSeating||[]){
+   const center=project(...seat.coordinate),start=THREE.MathUtils.degToRad(seat.arcDeg[0]),
+    end=THREE.MathUtils.degToRad(seat.arcDeg[1]),segments=Math.ceil((end-start)/.045),kind='plaza-seating';
+   const positions=[],iRadius=seat.innerRadiusM;
+   const point=(r,a,y)=>{
+    const x=center.x+r*Math.cos(a),z=center.z+r*Math.sin(a);
+    return [x,ground(center.x+iRadius*Math.cos(a),center.z+iRadius*Math.sin(a))+y,z];
+   };
+   const endPoint=(r,a)=>{
+    const x=center.x+r*Math.cos(a),z=center.z+r*Math.sin(a);
+    return [x,ground(x,z)-.06,z];
+   };
+   const face=(a,b,c,d)=>positions.push(...a,...b,...c,...a,...c,...d);
+   let inner=iRadius,previous=-.05;
+   const tierQA=[];
+   for(const [tier,row]of seat.tiers.entries()){
+    const outer=inner+row.widthM,y=row.heightM,drawStart=positions.length;
+    for(let i=0;i<segments;i++){
+     const a=start+(end-start)*i/segments,b=start+(end-start)*(i+1)/segments,
+      aTop=point(inner,a,y),bTop=point(inner,b,y),cTop=point(outer,b,y),dTop=point(outer,a,y);
+     face(aTop,bTop,cTop,dTop);
+     face(point(inner,a,previous),point(inner,b,previous),bTop,aTop);
+     if(tier===seat.tiers.length-1)face(dTop,cTop,endPoint(outer,b),endPoint(outer,a));
+    }
+    for(const a of[start,end])face(point(inner,a,y),point(outer,a,y),endPoint(outer,a),endPoint(inner,a));
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions.slice(drawStart),3));
+    add(kind,g,['#b7b2a1','#bdb8a7','#c5bfac'][tier%3]);
+    tierQA.push({innerRadiusM:inner,outerRadiusM:outer,riseM:y,faces:(positions.length-drawStart)/18});
+    inner=outer;previous=y;
+   }
+   seatingQA.push({id:seat.id,coordinate:seat.coordinate,arcDeg:seat.arcDeg,segments,tiers:tierQA,sourceIds:seat.sourceIds,interpretive:true});
+  }
   // Narrow edges follow sampled ground, never span the site with a level slab.
   let curbSegments=0;
   for(const patch of original.plantingAreas||[])for(const ring of[patch.coordinates,...(patch.holes||[])]){
@@ -97,7 +131,7 @@ export function createPorticContext(options={}){
    (['trunk','foliage'].includes(kind)?vegetation:details).add(mesh);
    own.geometries.push(geometry);own.materials.push(material);context.ownedResources.geometries.push(geometry);context.ownedResources.materials.push(material);
   }
-  context.qa.publicSpaceDetails={trees:treeQA,benches:benchQA,curbSegments,note:original.furnitureNote};
+  context.qa.publicSpaceDetails={trees:treeQA,benches:benchQA,curvedSeating:seatingQA,curbSegments,note:original.furnitureNote};
  }
  function normalizeSurfaces(){
   context.group.traverse(mesh=>{

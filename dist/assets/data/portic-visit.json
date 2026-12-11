@@ -176,10 +176,17 @@
             "po-casas2022"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "La plaza actual incorpora unas gradas bajas y curvas al norte. No pertenecen al yacimiento romano.",
+          "sourceIds": [
+            "portic-plaza-foto-gradas"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Mira la posición de la entrada, el arbolado y el encuentro de la plaza con los edificios.",
-      "modelNote": "Pavimento, mobiliario y pequeños desniveles se interpretan a partir de la cartografía y la ortofoto. La plaza actual no se transforma en una plaza romana hipotética.",
+      "lookFor": "Mira la posición de la entrada, el arbolado y el encuentro de la plaza con los edificios. Al norte de la plaza, busca el borde curvo de las gradas detrás del pavimento abierto.",
+      "modelNote": "Pavimento, mobiliario y pequeños desniveles se interpretan a partir de la cartografía y la ortofoto. La plaza actual no se transforma en una plaza romana hipotética. La planta de las gradas contemporáneas se ajusta al arco visible en la ortofoto; sus peldaños y alturas son orientativos.",
       "sourceIds": [
         "po-dival",
         "po-casas2022",
@@ -189,7 +196,8 @@
         "po-pnoa",
         "po-osm",
         "po-terreno",
-        "po-secuencia2021"
+        "po-secuencia2021",
+        "portic-plaza-foto-gradas"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -225,6 +233,11 @@
             "label": "Ver dónde se excavó y dónde no",
             "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=10",
             "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 3. Distingue excavaciones, sondeo, prospección y sectores sin excavar; no permite dibujar un muro en estos últimos."
+          },
+          {
+            "label": "Ver las gradas y el arbolado de la plaza",
+            "url": "https://es.wikiloc.com/rutas-senderismo/sagunto-castillo-ruta-monumental-90373981",
+            "note": "Ruta de reydepikas♠️, diciembre de 2021; punto «Plaza Antigua Morería», tercera foto."
           }
         ]
       }
@@ -1927,6 +1940,17 @@
       "year": 2021,
       "locator": "Figs. 3–5; pp. 115–117; fig. 3 en la página 10 del PDF.",
       "note": "Las áreas no excavadas y las prospecciones no se interpretan como muros confirmados. Las fases de acera, habitaciones y saneamiento no son un estado simultáneo.",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "portic-plaza-foto-gradas",
+      "title": "Plaza Antigua Morería en el recorrido de diciembre de 2021",
+      "author": "reydepikas♠️",
+      "year": 2021,
+      "url": "https://es.wikiloc.com/rutas-senderismo/sagunto-castillo-ruta-monumental-90373981",
+      "locator": "Punto Plaza Antigua Morería · tres tomas.",
+      "note": "La tercera toma permite reconocer la planta curva de las gradas contemporáneas.",
+      "type": "fotografía de contraste",
       "accessed": "2026-12-11"
     }
   ],

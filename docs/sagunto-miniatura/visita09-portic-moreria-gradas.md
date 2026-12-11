@@ -1,0 +1,9 @@
+# Visita 09 · Gradas contemporáneas de la plaça de l’Antiga Moreria
+
+**Qué cambia.** Se ha recuperado el arco de gradas en el extremo norte de la plaza. Antes sólo figuraban el pavimento, la arboleda y bordillos genéricos. La misma pieza aparece ahora en Atlas y Simulador, en la visita **La Antiga Moreria como puerta de entrada**. No es una parte del yacimiento romano y no se añade a la reconstrucción histórica.
+
+**Referencias.** Ajuste de planta a siete puntos del borde visible en la tesela 7_-2 del PNOA, píxel de 25 cm (servicio actual consultado el 22/11/2026, no fecha del vuelo), del [IGN, CC BY 4.0](https://www.ign.es/web/ign/portal/politica-datos). Centro aproximado: 39.680077° N, 0.272926° O; radio de planta aproximado: 12,6 m. La [tercera foto de la parada Plaza Antigua Morería de reydepikas♠️, diciembre de 2021](https://es.wikiloc.com/rutas-senderismo/sagunto-castillo-ruta-monumental-90373981) permite distinguir el asiento exterior más ancho y los niveles hacia el pavimento. El color, anchos de las huellas, alturas y terminaciones son una interpretación, no un levantamiento. No se reparten ni reproducen fotos de Wikiloc ni se infiere que el estado de cada elemento sea idéntico al de 2021.
+
+**Pruebas.** Antes/después de dos encuadres con cámara fija por visor, 2.808 vértices de malla compartidos, los bancos y la vegetación existentes se conservan. Se comprueba que al estado base no se le atribuya la geometría nueva, que sigan las 20 paradas y que `portic.js`, la calzada, la pasarela y el corte arqueológico no cambian. Véase [comparativa](./visita09-portic-moreria-gradas.webp) y los [resultados de los dos visores](./visita09-portic-moreria-gradas-qa.json).
+
+**Pendiente.** Afinar las fachadas bajas y la entrada del museo mediante referencias directas. No se ha situado el monolito de Camp Romeu sin evidencia suficiente sobre su posición. La visita 09 sigue abierta; el Site público no cambia.
