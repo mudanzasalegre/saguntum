@@ -1,0 +1,222 @@
+{
+  "scope": "Relieve localizado bajo el lienzo. No cambia fábrica, terreno de paso ni hipótesis.",
+  "worker": "fc89e0400ff7f0aba1a5ca55d9afe2865b925f22",
+  "basedOn": "d65a6db1591953f6d57976de0bd1bd075be91126",
+  "native": {
+    "retainedMasonryAndPaths": true,
+    "untouchedCisternAndHistoricLayers": true,
+    "allAddedRockVerticesWithinExistingForecourt": 3174,
+    "visibleVerticalRange": [
+      62.06999969482422,
+      62.48463821411133
+    ],
+    "profile": {
+      "segments": [
+        {
+          "cells": 286,
+          "raisedTriangles": 122,
+          "maxOffsetM": 0.88,
+          "connectedRelief": true,
+          "smoothWeatheredFaces": true
+        },
+        {
+          "cells": 772,
+          "raisedTriangles": 520,
+          "maxOffsetM": 1.98,
+          "connectedRelief": true,
+          "smoothWeatheredFaces": true
+        }
+      ],
+      "source": "lamorosangel March 2026; licensed 2011 oblique photos used for context",
+      "approximate": true,
+      "retainsForecourtOutline": true
+    },
+    "triangleDelta": -922
+  },
+  "visors": {
+    "atlas": {
+      "testedStop": "diana-conjunto",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "plano": {
+          "eye": [
+            -72.6,
+            64.1,
+            39.9
+          ],
+          "target": [
+            -73.2,
+            63.26,
+            44.1
+          ]
+        },
+        "oblicuo": {
+          "eye": [
+            -67.95,
+            64.25,
+            42.15
+          ],
+          "target": [
+            -75.1,
+            63.1,
+            43.6
+          ]
+        },
+        "detalle": {
+          "eye": [
+            -71.43,
+            63.4,
+            41.9
+          ],
+          "target": [
+            -74.7,
+            62.52,
+            43.22
+          ]
+        }
+      },
+      "newFabric": [
+        {
+          "name": "Berenguer · plaza-diana · dianaGravel",
+          "n": 30,
+          "color": "e4e0d4",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · dianaRock",
+          "n": 3174,
+          "color": "b8b2a5",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · paving",
+          "n": 1584,
+          "color": "b8ad97",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · trim",
+          "n": 72,
+          "color": "d1c6b0",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · metal",
+          "n": 4500,
+          "color": "35423f",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · bark",
+          "n": 696,
+          "color": "675343",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · leafLight",
+          "n": 4860,
+          "color": "76835b",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · leaf",
+          "n": 12600,
+          "color": "506946",
+          "finite": true
+        }
+      ]
+    },
+    "sim": {
+      "testedStop": "diana-conjunto",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "plano": {
+          "eye": [
+            3378.339954538039,
+            64.1,
+            -630.4476773002641
+          ],
+          "target": [
+            3377.8663372119895,
+            63.26,
+            -626.2412431016089
+          ]
+        },
+        "oblicuo": {
+          "eye": [
+            3383.0635100330815,
+            64.25,
+            -628.3452634933395
+          ],
+          "target": [
+            3375.948971633218,
+            63.1,
+            -626.6821166472965
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3379.5718498816814,
+            63.4,
+            -628.4888383139102
+          ],
+          "target": [
+            3376.3379438548354,
+            62.52,
+            -627.0732016645455
+          ]
+        }
+      },
+      "newFabric": [
+        {
+          "name": "Berenguer · plaza-diana · dianaGravel",
+          "n": 30,
+          "color": "e4e0d4",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · dianaRock",
+          "n": 3174,
+          "color": "b8b2a5",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · paving",
+          "n": 1584,
+          "color": "b8ad97",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · trim",
+          "n": 72,
+          "color": "d1c6b0",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · metal",
+          "n": 4500,
+          "color": "35423f",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · bark",
+          "n": 696,
+          "color": "675343",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · leafLight",
+          "n": 4860,
+          "color": "76835b",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · leaf",
+          "n": 12600,
+          "color": "506946",
+          "finite": true
+        }
+      ]
+    }
+  }
+}

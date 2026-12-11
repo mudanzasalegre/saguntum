@@ -10,7 +10,7 @@ const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const berenguerPeriods=[{id:'house',label:'La casa y sus transformaciones',color:'#d7b36b'},{id:'courtyards',label:'Patios, galerías y desniveles',color:'#b6c593'},{id:'water',label:'El aljibe y la bóveda',color:'#7fb7c4'},{id:'wall',label:'La fábrica del muro de Diana',color:'#c99bba'},{id:'context',label:'Conservación y entorno',color:'#80aa85'}];
 const PERIODS=Object.fromEntries(berenguerPeriods.map(p=>[p.id,p.color]));
 const PATIO_UV={left:-86.42,right:-77.88,top:35.19,bottom:45.85};
-const DEFS={gardenEarth:{color:'#77644a',roughness:1,map:'stone'},loggiaDeck:{color:'#ffffff',roughness:.96,map:'loggiaDeck'},loggiaLining:{color:'#ffffff',roughness:.95,map:'loggiaLining'},loggiaTimber:{color:'#bc9b70',roughness:.92,map:'wood'},aljibeRubble:{color:'#ffffff',roughness:1,map:'aljibeRubble'},aljibeVault:{color:'#fff7ed',roughness:1,map:'aljibeVault'},aljibeTread:{color:'#a59d89',roughness:1,map:'stone'},streetSetts:{color:'#b5ad9e',roughness:1,map:'streetSetts'},streetKerb:{color:'#a8876e',roughness:.99,map:'stone'},retainingStone:{color:'#b6a48b',roughness:1,map:'stone'},patioMosaic:{color:'#ffffff',roughness:1,map:'patioMosaic'},northLime:{color:'#f5efe5',roughness:.98,map:'plaster'},plinthStone:{color:'#b9afa1',roughness:.99,map:'plinthCoursed'},brickPier:{color:'#a86d55',roughness:.99,map:'brickMeter'},fadedTile:{color:'#777c7d',roughness:.89},tileBorder:{color:'#3c596b',roughness:.88},portalStone:{color:'#b88f72',roughness:.98,map:'stone'},portalJoint:{color:'#b6a591',roughness:1,map:'plaster'},portalOak:{color:'#a87556',roughness:.94,map:'wood'},portalShield:{color:'#b9ad87',roughness:.98,map:'stone'},lime:{color:'#e7e5dc',roughness:.96,map:'plaster'},stone:{color:'#b6a48d',roughness:.98,map:'stone'},trim:{color:'#d1c6b0',roughness:.95,map:'stone'},ashlar:{color:'#ba9a80',roughness:.98,map:'stone'},rubble:{color:'#9b8d76',roughness:1,map:'stone'},mortar:{color:'#b6ac96',roughness:1,map:'plaster'},brick:{color:'#a5755b',roughness:.99,map:'brick'},tiles:{color:'#a3674c',roughness:.96,map:'tiles'},paving:{color:'#b8ad97',roughness:1,map:'paving'},gravel:{color:'#dfddcc',roughness:1,map:'stone'},wood:{color:'#9a704b',roughness:.87,map:'wood'},deck:{color:'#8c8170',roughness:.95,map:'wood'},metal:{color:'#35423f',roughness:.5,metalness:.56},glass:{color:'#94aca7',roughness:.19,metalness:.12,opacity:.38},shadow:{color:'#48493e',roughness:1},leaf:{color:'#506946',roughness:.98},leafLight:{color:'#76835b',roughness:1},bark:{color:'#675343',roughness:1,map:'wood'},hypothesis:{color:'#93a6a0',roughness:.95}};
+const DEFS={gardenEarth:{color:'#77644a',roughness:1,map:'stone'},loggiaDeck:{color:'#ffffff',roughness:.96,map:'loggiaDeck'},loggiaLining:{color:'#ffffff',roughness:.95,map:'loggiaLining'},loggiaTimber:{color:'#bc9b70',roughness:.92,map:'wood'},aljibeRubble:{color:'#ffffff',roughness:1,map:'aljibeRubble'},aljibeVault:{color:'#fff7ed',roughness:1,map:'aljibeVault'},aljibeTread:{color:'#a59d89',roughness:1,map:'stone'},streetSetts:{color:'#b5ad9e',roughness:1,map:'streetSetts'},streetKerb:{color:'#a8876e',roughness:.99,map:'stone'},retainingStone:{color:'#b6a48b',roughness:1,map:'stone'},patioMosaic:{color:'#ffffff',roughness:1,map:'patioMosaic'},northLime:{color:'#f5efe5',roughness:.98,map:'plaster'},plinthStone:{color:'#b9afa1',roughness:.99,map:'plinthCoursed'},brickPier:{color:'#a86d55',roughness:.99,map:'brickMeter'},fadedTile:{color:'#777c7d',roughness:.89},tileBorder:{color:'#3c596b',roughness:.88},portalStone:{color:'#b88f72',roughness:.98,map:'stone'},portalJoint:{color:'#b6a591',roughness:1,map:'plaster'},portalOak:{color:'#a87556',roughness:.94,map:'wood'},portalShield:{color:'#b9ad87',roughness:.98,map:'stone'},lime:{color:'#e7e5dc',roughness:.96,map:'plaster'},stone:{color:'#b6a48d',roughness:.98,map:'stone'},trim:{color:'#d1c6b0',roughness:.95,map:'stone'},ashlar:{color:'#ba9a80',roughness:.98,map:'stone'},rubble:{color:'#9b8d76',roughness:1,map:'stone'},mortar:{color:'#b6ac96',roughness:1,map:'plaster'},brick:{color:'#a5755b',roughness:.99,map:'brick'},tiles:{color:'#a3674c',roughness:.96,map:'tiles'},paving:{color:'#b8ad97',roughness:1,map:'paving'},gravel:{color:'#dfddcc',roughness:1,map:'stone'},dianaGravel:{color:'#e4e0d4',roughness:1,map:'stone'},dianaRock:{color:'#b8b2a5',roughness:1,map:'stone'},wood:{color:'#9a704b',roughness:.87,map:'wood'},deck:{color:'#8c8170',roughness:.95,map:'wood'},metal:{color:'#35423f',roughness:.5,metalness:.56},glass:{color:'#94aca7',roughness:.19,metalness:.12,opacity:.38},shadow:{color:'#48493e',roughness:1},leaf:{color:'#506946',roughness:.98},leafLight:{color:'#76835b',roughness:1},bark:{color:'#675343',roughness:1,map:'wood'},hypothesis:{color:'#93a6a0',roughness:.95}};
 function patioMosaic(ctx,side){
  // The colour blocks and grey bands are authored from two independent patio
  // views. The textures are original; the photograph is not baked on the floor.
@@ -128,7 +128,7 @@ const x=c.getContext('2d');
 class Batch{
  constructor(){this.parts=new Map();this.cube=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
  key(component,period,kind){return[component,period,kind].join('|');}
- geom(key,geo,m=ID,tint=1){const g=geo.index?geo.toNonIndexed():geo;if(!g.attributes.normal)g.computeVertexNormals();let a=this.parts.get(key);if(!a){a={p:[],n:[],u:[],c:[]};this.parts.set(key,a);}const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m),kind=key.split('|')[2];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=kind==='streetSetts'?1.38:kind==='brickPier'?1.24:kind==='plinthStone'?2.0:kind==='brick'?1.6:kind==='paving'?2.0:kind==='loggiaDeck'?1.93:kind==='loggiaLining'?1.74:kind==='loggiaTimber'?1.1:kind==='aljibeRubble'?1.86:kind==='aljibeTread'?1.6:kind==='wood'||kind==='deck'?2.8:3.1;a.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/(kind==='brickPier'?.72:kind==='plinthStone'?1.65:scale));a.c.push(tint,tint,tint);}if(g!==geo)g.dispose();}
+ geom(key,geo,m=ID,tint=1){const g=geo.index?geo.toNonIndexed():geo;if(!g.attributes.normal)g.computeVertexNormals();let a=this.parts.get(key);if(!a){a={p:[],n:[],u:[],c:[]};this.parts.set(key,a);}const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m),kind=key.split('|')[2];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=kind==='streetSetts'?1.38:kind==='brickPier'?1.24:kind==='plinthStone'?2.0:kind==='brick'?1.6:kind==='paving'?2.0:kind==='loggiaDeck'?1.93:kind==='loggiaLining'?1.74:kind==='loggiaTimber'?1.1:kind==='aljibeRubble'?1.86:kind==='aljibeTread'?1.6:kind==='wood'||kind==='deck'?2.8:3.1;a.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/(kind==='brickPier'?.72:kind==='plinthStone'?1.65:scale));const vc=g.attributes.color;a.c.push(tint*(vc?.getX(i)??1),tint*(vc?.getY(i)??1),tint*(vc?.getZ(i)??1));}if(g!==geo)g.dispose();}
  box(k,x,y,z,w,h,d,yaw=0,tint=1){if(w<=0||h<=0||d<=0)return;this.geom(k,this.cube,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(UP,yaw),new THREE.Vector3(w,h,d)),tint);}
  raw(k,p,tint=1){if(!p.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geom(k,g,ID,tint);g.dispose();}
  cylinder(k,x,y,z,rt,rb,h,n=16,tint=1){const g=new THREE.CylinderGeometry(rt,rb,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
@@ -164,6 +164,49 @@ function stair(b,K,a,c,y0,y1,width=1.25,{rails=true,deck=false,tread=deck?'deck'
 function irregularBlock(b,k,f,u,y,w,h,z,depth,seed){const inset=.024,face=[[-w/2+inset,-h/2+inset],[-w/2+w*.18,-h/2+inset*(1+noise(seed))],[w/2-inset,-h/2+.025+noise(seed+2)*.055],[w/2-inset,h/2-.03],[-w/2+w*.08,h/2-inset],[-w/2+inset,h*.10]],p=[];const front=face.map(([x,yy])=>f.p(u+x,y+yy,z-depth/2-(noise(seed+13+x)*.055))),back=face.map(([x,yy])=>f.p(u+x,y+yy,z+depth/2));for(let i=1;i<face.length-1;i++){p.push(...front[0],...front[i],...front[i+1]);p.push(...back[0],...back[i+1],...back[i]);}for(let i=0;i<face.length;i++)quad(p,front[i],front[(i+1)%face.length],back[(i+1)%face.length],back[i]);b.raw(k,p,.82+noise(seed)*.30);}
 function masonry(b,K,a,c,base,height,depth,seed=0,large=false){const f=edgeFrame(a,c),len=Math.hypot(c.x-a.x,c.z-a.z);f.box(b,K('mortar'),0,base+height/2,.1,len,height,Math.max(.14,depth-.18));let yy=0,row=0,blocks=0;while(yy<height-.03){const h=Math.min(height-yy,large?.58+noise(seed+row*13)*.45:.39+noise(seed+row*13)*.37);let x=-len/2;while(x<len/2-.03){const w=Math.min(len/2-x,large?1.05+noise(seed+row*719+blocks)*2.05:.66+noise(seed+row*719+blocks)*1.65);irregularBlock(b,K('ashlar'),f,x+w/2,base+yy+h/2,w,h,0,depth,seed+blocks*17);x+=w;blocks++;}yy+=h;row++;}return blocks;}
 function prismRock(b,k,x,y,z,rx,ry,rz,seed){const g=new THREE.IcosahedronGeometry(1,2),p=g.attributes.position;for(let i=0;i<p.count;i++){const a=new THREE.Vector3().fromBufferAttribute(p,i);a.multiplyScalar(.83+noise(i+seed)*.26);p.setXYZ(i,a.x,a.y,a.z);}g.computeVertexNormals();b.geom(k,g,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(UP,noise(seed)*PI),new THREE.Vector3(rx,ry,rz)),.88+noise(seed+15)*.22);g.dispose();}
+function dianaBedrock(b,K,a,c,plaza,y,seed,main){
+ const f=edgeFrame(a,c),L=Math.hypot(c.x-a.x,c.z-a.z),lim=main?1.98:.88,nu=Math.ceil(L/.27),nv=9;
+ const inside=p=>{let yes=false;for(let i=0,j=plaza.length-1;i<plaza.length;j=i++){const a=plaza[j],b=plaza[i];
+  if((a.z>p.z)!==(b.z>p.z)&&p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)yes=!yes;}return yes;};
+ const depth=(u,iv)=>{const t=iv/nv,w=lim*(.76+Math.sin(1.7*u+.42)*.10+Math.sin(3.14*u+1)*.065);
+  return -.20-w*t+(t*(1-t))*.15*Math.sin(5.42*u+iv*.6);};
+ const values=(j,k)=>{
+  const t=j/nu,u=-L/2+.24+(L-.48)*t+.041*(noise(seed+j*67+k*13)-.5),iv=k/nv,v=depth(u,k),edge=Math.sin(Math.PI*t)**.44,
+    broad=.61+.24*Math.sin(u*1.1-.7)+.12*Math.cos(u*2.35+.7),ribs=.86+.14*Math.sin(u*3.4+iv*5),
+    wr=Math.max(0,Math.sin(Math.PI*Math.pow(iv,.83)))*Math.pow(1-iv,.70),rnd=noise(seed+j*63+k*9),
+    yy=y-.030+edge*wr*(main?.68:.43)*Math.max(.15,broad+.06*rnd)*ribs;
+  return {p:f.p(u,yy,v),uv:[u,v],iv,rnd,y:yy,include:inside(f.world(u,v))};
+ };
+ const grid=Array.from({length:nu+1},(_,j)=>Array.from({length:nv+1},(_,k)=>values(j,k)));
+ const vec=p=>new THREE.Vector3(...p);
+ for(let j=0;j<=nu;j++)for(let k=0;k<=nv;k++){
+  const q=grid[j][k],du=vec(grid[Math.min(nu,j+1)][k].p).sub(vec(grid[Math.max(0,j-1)][k].p)),
+   dv=vec(grid[j][Math.min(nv,k+1)].p).sub(vec(grid[j][Math.max(0,k-1)].p)),normal=du.cross(dv).normalize();
+  if(normal.y<0)normal.negate();q.normal=normal.toArray();
+  const [u,v]=q.uv,vein=.5+.5*Math.sin(10.3*v+1.15*u+.45*Math.sin(u*1.6)),
+   crevice=Math.pow(vein,17),green=q.iv>.63&&Math.sin(u*2.17+1.1)>.38?.035:0,shade=.92+.10*(.5+.5*Math.sin(u*3.21+v*1.07))-.095*crevice;
+  q.rgb=[shade-green*.66,shade,shade-green];
+ }
+ let n=0,raised=0;
+ const pts=[],normals=[],colors=[];
+ const triangles=([a,b2,c])=>{
+  if([a,b2,c].some(x=>!x.include)||Math.max(a.y,b2.y,c.y)<y-.029)return;
+  const winding=vec(b2.p).sub(vec(a.p)).cross(vec(c.p).sub(vec(a.p))).y;
+  for(const z of winding>0?[a,b2,c]:[a,c,b2]){pts.push(...z.p);normals.push(...z.normal);colors.push(...z.rgb);}
+  n++;if(Math.max(a.y,b2.y,c.y)>y+.06)raised++;
+ };
+ for(let j=0;j<nu;j++)for(let k=0;k<nv;k++){
+  const a=grid[j][k],b2=grid[j+1][k],c=grid[j+1][k+1],d=grid[j][k+1];
+  if((j+k)%2){triangles([a,c,b2],j,k);triangles([a,d,c],j,k+1);}
+  else{triangles([a,d,b2],j,k);triangles([b2,d,c],j,k+1);}
+ }
+ if(pts.length){
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+  g.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  b.geom(K('dianaRock'),g);g.dispose();
+ }
+ return {cells:n,raisedTriangles:raised,maxOffsetM:lim,connectedRelief:true,smoothWeatheredFaces:true};
+}
 function chamberVault(b,K,f,bottom,length,radius,{start=0,end=PI}={}){
  const spring=bottom+1.30,depth=.27,steps=Math.ceil((end-start)*18),p=[];
  for(let j=0;j<steps;j++){
@@ -509,9 +552,10 @@ export function createBerenguer({heightAt,project=projectDefault,record,visitDat
  for(const[u,w,h,y]of[[-len*.25,len*.29,1.2,2.45],[len*.24,len*.28,1.05,1.8]])shape(db,DK('diana-fabricas')('mortar'),[[-w/2,0],[w/2,.18],[w*.40,h*.85],[w*.1,h],[-w*.45,h*.91]],frame(f.world(u,-.31).x,f.world(u,-.31).z,f.yaw),dianaBase+dh+y,0,.03);
  }
  }
- const plaza=DIANA_FORECOURT.map(c=>project(...c)),pK=kind=>modern.key('plaza-diana','context',kind);slab(modern,pK('gravel'),plaza,dianaBase-.035,.35);
+ const plaza=DIANA_FORECOURT.map(c=>project(...c)),pK=kind=>modern.key('plaza-diana','context',kind);slab(modern,pK('dianaGravel'),plaza,dianaBase-.035,.35);
  // Narrow, jagged bedrock belt following the archaeological wall, never a fake podium.
- for(let i=0;i<dline.length-2;i++){const a=dline[i],c=dline[i+1],f=edgeFrame(c,a),len=Math.hypot(c.x-a.x,c.z-a.z);for(let u=-len/2+.6;u<len/2;u+=1.4){const p=f.world(u,-.58);prismRock(modern,pK('stone'),p.x,dianaBase-.12,p.z,.85,.35,.80,4800+Math.round(u*32+i*100));}}
+ const dianaRockProfile=[];
+ for(let i=0;i<dline.length-2;i++)dianaRockProfile.push(dianaBedrock(modern,pK,dline[i+1],dline[i],plaza,dianaBase,4800+i*193,i===1));
  const pf=edgeFrame(plaza[0],plaza[1]);const plen=Math.hypot(plaza[1].x-plaza[0].x,plaza[1].z-plaza[0].z);for(let u=-plen/2+.45;u<plen/2-.2;u+=.64)for(let row=0;row<2;row++){const v=.4+row*.63,p=pf.world(u+(row%2)*.22,v);pf.box(modern,pK('paving'),u+(row%2)*.22,dianaBase+.02,v,.61,.08,.60,0,.89+noise(u*31+row)*.17);}for(const u of[-plen*.25,plen*.22]){pf.box(modern,pK('trim'),u,dianaBase+.28,1.6,2.25,.54,.60);}
  railing(modern,pK,plaza[0],plaza[1],dianaBase,1.15);railing(modern,pK,plaza[1],plaza[2],dianaBase,1.15);
  for(const u of[-plen*.38,-plen*.25,plen*.34]){const p=pf.world(u,.25);cypress(modern,pK,p.x,dianaBase,p.z,4.1+noise(u)*1.25,3500+Math.round(u*15));}
@@ -631,7 +675,7 @@ sectionWalls.finish(group,resources,textures);db.finish(remains,resources,textur
  function setReadingMode(mode){state.readingMode=mode==='periods'?'periods':'materials';repaint();}
  function bindGround(finalHeightAt){if(typeof finalHeightAt!=='function')return;for(const f of Object.values(focuses)){if(f.requiresSection)continue;for(const key of['offset','closeOffset']){const o=f[key],g=finalHeightAt(f.target.x+o[0],f.target.z+o[2]);if(Number.isFinite(g)&&f.target.y+o[1]<g+.75)o[1]=g+.75-f.target.y;}}}
  const stats={sourceBuildings:parts.length,interiorCourtyards:2,levelsAtDifferentHeights:true,segmentalArcades:2,retainedAnnexArches:2,ancientBlocks,ancientWallHeight:dianaHeight,subterraneanChambers:1,stops:focusDefs.length,meshes:meshes.length,triangles:meshes.reduce((s,m)=>s+m.geometry.attributes.position.count/3,0),modelVersion:'v14',sourceKeys:['bg-turismo','bg-skrq','bg-conservacion2022','bg-anexo2025','bg-aranegui1992','bg-martinez2012','bg-osm','bg-catastro','bg-terreno'],survey:false};
- const qa={sourceParts:parts.map(p=>({id:p.id,coordinates:p.coordinates})),patioPolygons:[patio,upperPatio],portal:{center:ff.p(doorX,frontBase+2.7,-.31),width:doorW,height:doorH,frameYaw:ff.yaw},arcade:{frame:{x:af.x,z:af.z,yaw:af.yaw},openings:[-2.39,2.39].map(u=>af.p(u,lower+1.6,0)),width:arcWidth},stairs,descent,cavity:{center:{x:-89.5,z:40.5},floorY:aljibeFloor,vaultTopY:aljibeFloor+1.30+cellR,width:cellW,depth:cellL,rayOrigins:[[-90.1,68,39.2],[-90.0,68,41.8]]},sectionMask,plaza:plaza.map(p=>({...p})),dianaLine:DIANA_LINE,sagrari:{bounds:[streetU0,streetU1,streetV0,streetV1],thresholdM:frontBase+.008,bolards:4,modelGrade:true},gardenSteps,annexState:'consolidated-shell-last-documented-2025'};
+ const qa={dianaRockProfile:{segments:dianaRockProfile,source:'lamorosangel March 2026; licensed 2011 oblique photos used for context',approximate:true,retainsForecourtOutline:true},sourceParts:parts.map(p=>({id:p.id,coordinates:p.coordinates})),patioPolygons:[patio,upperPatio],portal:{center:ff.p(doorX,frontBase+2.7,-.31),width:doorW,height:doorH,frameYaw:ff.yaw},arcade:{frame:{x:af.x,z:af.z,yaw:af.yaw},openings:[-2.39,2.39].map(u=>af.p(u,lower+1.6,0)),width:arcWidth},stairs,descent,cavity:{center:{x:-89.5,z:40.5},floorY:aljibeFloor,vaultTopY:aljibeFloor+1.30+cellR,width:cellW,depth:cellL,rayOrigins:[[-90.1,68,39.2],[-90.0,68,41.8]]},sectionMask,plaza:plaza.map(p=>({...p})),dianaLine:DIANA_LINE,sagrari:{bounds:[streetU0,streetU1,streetV0,streetV1],thresholdM:frontBase+.008,bolards:4,modelGrade:true},gardenSteps,annexState:'consolidated-shell-last-documented-2025'};
  const visit={focuses,bounds:allBounds,stats,periods:berenguerPeriods,plan,sectionMask,qa,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({...state}),metadata:{model:'source-based-interpretation',interiorSurvey:false,annexSourceDate:'2025-08-04',dianaAttribution:'disputed',noAncientTempleSuperstructure:true}};
  group.userData.visit=visit;group.userData.resources=resources;group.userData.ownedResources=resources;group.userData.vegetation=vegetation;group.userData.landmarkId='berenguer';dianaGroup.userData.landmarkId='diana';dianaGroup.userData.visit=visit;
  const dp=project(-.278839,39.678594),dianaPoint=new THREE.Vector3(dp.x,dianaBase+2.4,dp.z),dianaBounds=new THREE.Box3().setFromObject(dianaGroup);
