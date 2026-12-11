@@ -258,7 +258,8 @@
       "sourceIds": [
         "dp-numismatica2021",
         "dp-dival2013",
-        "dp-ovando2013"
+        "dp-ovando2013",
+        "dp-nino2019"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -300,6 +301,11 @@
             "label": "Comparar el estanque excavado y el espacio musealizado",
             "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=329",
             "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 328. Fig. 2: excavación en 2003 y toma del interior tras la musealización, publicada en 2021."
+          },
+          {
+            "label": "Ver el estanque y las pasarelas desde el museo",
+            "url": "https://valenciadecartonpiedra.blogspot.com/2019/06/domus-dels-peixos-casa-de-los-peces-en.html",
+            "note": "Nino, publicación de junio de 2019. Vista panorámica tras la foto de la fachada: plataforma alta, luces y soportes modernos."
           }
         ]
       }
@@ -547,14 +553,22 @@
             "dp-excavacion2002",
             "dp-montalva2023"
           ]
+        },
+        {
+          "text": "En la foto publicada en 2019 se aprecia un pez rojizo y restos azul grisáceo sobre el enlucido. Las pérdidas interrumpen la lectura de la decoración.",
+          "confidence": "documented",
+          "sourceIds": [
+            "dp-nino2019"
+          ]
         }
       ],
-      "lookFor": "Compara las fotos de la excavación con el pretil: los motivos marinos se pintaron por fuera, no en el fondo.",
-      "modelNote": "Los peces del modelo son dibujos originales inspirados en la documentación. No son un facsímil ni un mosaico arqueológico. Las figuras de la maqueta son una interpretación, no un calco de las pinturas originales.",
+      "lookFor": "En el lateral del estanque, compara la huella tenue de pigmento con la foto en color de la galería. La reconstrucción histórica hace más legible el motivo.",
+      "modelNote": "En actual y en corte se distinguen huellas tenues y pérdidas, no cuatro frisos completos. El fragmento legible del modelo no fija la orientación ni la posición exactas de la pintura. Las figuras de la vista histórica son una interpretación, no un calco.",
       "sourceIds": [
         "dp-excavacion2002",
         "dp-dival2013",
-        "dp-montalva2023"
+        "dp-montalva2023",
+        "dp-nino2019"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -594,6 +608,11 @@
             "label": "Ver el estanque en el punto de la ruta de 2023",
             "url": "https://es.wikiloc.com/rutas-senderismo/el-pasado-romano-a-partir-de-los-restos-arqueologicos-de-sagunto-129725864",
             "note": "Publicada por Eva Montalva Ortiz, punto «Domus dels Peixos», 28 de marzo de 2023. Fecha de toma no declarada."
+          },
+          {
+            "label": "Ver el pez rojizo y el pigmento que lo rodea",
+            "url": "https://valenciadecartonpiedra.blogspot.com/2019/06/domus-dels-peixos-casa-de-los-peces-en.html",
+            "note": "Nino, publicación de junio de 2019. Primera foto del artículo: pintura tenue sobre el pretil exterior."
           }
         ]
       }
@@ -950,7 +969,8 @@
       "modelNote": "El rótulo funcional permanece abierto. El mobiliario histórico es hipotético y no identifica a un propietario concreto.",
       "sourceIds": [
         "dp-excavacion2002",
-        "dp-revision2022"
+        "dp-revision2022",
+        "dp-nino2019"
       ],
       "confidence": "disputed",
       "coordinateConfidence": "approximate",
@@ -985,6 +1005,11 @@
             "label": "Abrir la planta de las estancias excavadas",
             "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=328",
             "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 327. Fig. 1.2: planimetría de F. J. Hernández; distingue áreas excavadas y no excavadas."
+          },
+          {
+            "label": "Ver el mármol pintado que conserva la sala",
+            "url": "https://valenciadecartonpiedra.blogspot.com/2019/06/domus-dels-peixos-casa-de-los-peces-en.html",
+            "note": "Nino, publicación de junio de 2019. Foto rotulada «Imitación de mármol en la pared del Tablinium»."
           }
         ]
       }
@@ -1017,7 +1042,8 @@
       "modelNote": "La paleta sigue las descripciones y fotografías. El dibujo, extensión y repetición del acabado son una interpretación original, no una reproducción exacta.",
       "sourceIds": [
         "dp-excavacion2002",
-        "dp-vivienda2014"
+        "dp-vivienda2014",
+        "dp-nino2019"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1047,6 +1073,11 @@
             "label": "Ver el enlucido de la sala de recepción",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=13",
             "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 111. Fig. 7, foto de archivo. No confundir las vetas de esta sala con los peces del estanque."
+          },
+          {
+            "label": "Ver fragmentos originales de estuco en color",
+            "url": "https://valenciadecartonpiedra.blogspot.com/2019/06/domus-dels-peixos-casa-de-los-peces-en.html",
+            "note": "Nino, publicación de junio de 2019. Foto de los fragmentos verdes y rojos expuestos, distinta del pretil del estanque."
           }
         ]
       }
@@ -1718,6 +1749,17 @@
       "locator": "Entrada del 1 de octubre de 2012.",
       "note": "Visita presencial: llega por Carrer de València y describe el pasillo que deja ver los restos.",
       "type": "referencia documental",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "dp-nino2019",
+      "title": "Domus dels Peixos · fotografías en color",
+      "url": "https://valenciadecartonpiedra.blogspot.com/2019/06/domus-dels-peixos-casa-de-los-peces-en.html",
+      "author": "Nino, Valencia de Cartonpiedra",
+      "year": 2019,
+      "type": "fotografías por parada",
+      "locator": "Publicación de 5/06/2019. Primera fotografía: pez y enlucido.",
+      "note": "Referencia para el aspecto de los restos visibles. No documenta la fecha exacta de toma ni la orientación métrica de cada paño. Sin permiso de reutilización verificado: sólo enlaces.",
       "accessed": "2026-12-11"
     }
   ],

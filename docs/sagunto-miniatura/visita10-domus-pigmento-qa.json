@@ -1,0 +1,242 @@
+{
+  "native": {
+    "geometryUnchanged": true,
+    "existingCamerasAndCutPreserved": true,
+    "stops": 20,
+    "modes": [
+      "current",
+      "cut",
+      "historical",
+      "current"
+    ],
+    "colors": {
+      "before": {
+        "fraction": 0.8886833190917969,
+        "oxidePixels": 14925,
+        "checksum": "1c5e8bcb60c6a1735496cba6431b9bb3d97a982988eb640768ec5e086ddcdc75"
+      },
+      "trace": {
+        "fraction": 0.13677978515625,
+        "oxidePixels": 1034,
+        "checksum": "01296f513b39d35ae4faa957439004c9b368798f0d5911e204fc476f6609c9d8"
+      },
+      "subtle": {
+        "fraction": 0.08404350280761719,
+        "oxidePixels": 0,
+        "checksum": "eb3518c17fa926d94f27dfadc520e126edc102b3b9065884bf2c3dcab75450df"
+      },
+      "historical": {
+        "fraction": 1,
+        "oxidePixels": 16643,
+        "checksum": "60f456298567f30d5114f677e4f20ce8ea9fea1837a678a398d2874a7a761f41"
+      }
+    },
+    "paint": {
+      "traceFaces": 1,
+      "ghostFaces": 3,
+      "historicalIllustrationFaces": 4,
+      "fieldSurvey": false,
+      "materialSamplesOnly": true,
+      "sourceIds": [
+        "dp-excavacion2002",
+        "dp-nino2019"
+      ]
+    }
+  },
+  "screens": {
+    "atlas-base": {
+      "layers": [
+        {
+          "material": "frescoWorn",
+          "n": 24,
+          "alphaTest": 0.12,
+          "transparent": false,
+          "parent": "Domus · restos y pintura conservada"
+        },
+        {
+          "material": "fresco",
+          "n": 24,
+          "alphaTest": 0,
+          "transparent": false,
+          "parent": "Domus · restitución de la vivienda romana"
+        }
+      ],
+      "poses": {
+        "lateral": {
+          "eye": [
+            480.89464669303203,
+            44.766056841190725,
+            175.3961142309354
+          ],
+          "target": [
+            478.5455153599112,
+            43.46605684119072,
+            174.40137457667916
+          ]
+        },
+        "detalle": {
+          "eye": [
+            480.0704396618744,
+            44.27605684119072,
+            174.99763867360429
+          ],
+          "target": [
+            478.4680023661743,
+            43.446056841190725,
+            174.42116689341952
+          ]
+        }
+      },
+      "mode": "cut"
+    },
+    "atlas-nuevo": {
+      "layers": [
+        {
+          "material": "frescoWornGhost",
+          "n": 18,
+          "alphaTest": 0.046,
+          "transparent": true,
+          "parent": "Domus · restos y pintura conservada"
+        },
+        {
+          "material": "frescoWorn",
+          "n": 6,
+          "alphaTest": 0.046,
+          "transparent": true,
+          "parent": "Domus · restos y pintura conservada"
+        },
+        {
+          "material": "fresco",
+          "n": 24,
+          "alphaTest": 0,
+          "transparent": false,
+          "parent": "Domus · restitución de la vivienda romana"
+        }
+      ],
+      "poses": {
+        "lateral": {
+          "eye": [
+            480.89464669303203,
+            44.766056841190725,
+            175.3961142309354
+          ],
+          "target": [
+            478.5455153599112,
+            43.46605684119072,
+            174.40137457667916
+          ]
+        },
+        "detalle": {
+          "eye": [
+            480.0704396618744,
+            44.27605684119072,
+            174.99763867360429
+          ],
+          "target": [
+            478.4680023661743,
+            43.446056841190725,
+            174.42116689341952
+          ]
+        }
+      },
+      "mode": "cut"
+    },
+    "sim-base": {
+      "layers": [
+        {
+          "material": "frescoWorn",
+          "n": 24,
+          "alphaTest": 0.12,
+          "transparent": false,
+          "parent": "Domus · restos y pintura conservada"
+        },
+        {
+          "material": "fresco",
+          "n": 24,
+          "alphaTest": 0,
+          "transparent": false,
+          "parent": "Domus · restitución de la vivienda romana"
+        }
+      ],
+      "poses": {
+        "lateral": {
+          "eye": [
+            3936.5968918541057,
+            44.78429353685584,
+            -512.1682947204574
+          ],
+          "target": [
+            3934.21477766231,
+            43.48429353685584,
+            -513.0887017272048
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3935.759612208933,
+            44.29429353685584,
+            -512.5405513558086
+          ],
+          "target": [
+            3934.1377722775474,
+            43.46429353685584,
+            -513.0666044000884
+          ]
+        }
+      },
+      "mode": "cut"
+    },
+    "sim-nuevo": {
+      "layers": [
+        {
+          "material": "frescoWornGhost",
+          "n": 18,
+          "alphaTest": 0.046,
+          "transparent": true,
+          "parent": "Domus · restos y pintura conservada"
+        },
+        {
+          "material": "frescoWorn",
+          "n": 6,
+          "alphaTest": 0.046,
+          "transparent": true,
+          "parent": "Domus · restos y pintura conservada"
+        },
+        {
+          "material": "fresco",
+          "n": 24,
+          "alphaTest": 0,
+          "transparent": false,
+          "parent": "Domus · restitución de la vivienda romana"
+        }
+      ],
+      "poses": {
+        "lateral": {
+          "eye": [
+            3936.5968918541057,
+            44.78429353685584,
+            -512.1682947204574
+          ],
+          "target": [
+            3934.21477766231,
+            43.48429353685584,
+            -513.0887017272048
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3935.759612208933,
+            44.29429353685584,
+            -512.5405513558086
+          ],
+          "target": [
+            3934.1377722775474,
+            43.46429353685584,
+            -513.0666044000884
+          ]
+        }
+      },
+      "mode": "cut"
+    }
+  }
+}
