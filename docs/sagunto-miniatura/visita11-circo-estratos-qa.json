@@ -1,0 +1,222 @@
+{
+  "scope": "Protected pavement and analytical strata only; no release or structural changes",
+  "worker": "5f9ac90eda04718d84f5bc860d9addb3456e4434",
+  "basedOn": "f124ffd6aa8779168500d99fcc5470dccda9de7f",
+  "native": {
+    "footprintsPathsAndArchaeologyUnchanged": true,
+    "modes": [
+      "current",
+      "cut",
+      "historical",
+      "current"
+    ],
+    "visibleLayerOnlyInCut": true,
+    "protectedPaving": {
+      "unit": "UC 211",
+      "support": "UE 210",
+      "exposedM": [
+        1.1,
+        0.8
+      ],
+      "nominalStoneThicknessM": 0.2,
+      "bodyExtendedUnderNorthProfile": true,
+      "onlyAnalyticalCut": true,
+      "sectionIsInterpretive": true
+    },
+    "meshThicknessM": 0.1999969482421875,
+    "interpretedSiltEdgeSamples": 87,
+    "stops": 20
+  },
+  "visors": {
+    "sim": {
+      "testedStop": "circo-estratos",
+      "backend": "WebGL2",
+      "pose": "perfil",
+      "fixedCameras": {
+        "perfil": {
+          "eye": [
+            3659.848034987106,
+            43.47191337282769,
+            -906.2346699444059
+          ],
+          "target": [
+            3662.6221702315297,
+            42.9519133728277,
+            -904.5896844083828
+          ]
+        },
+        "losas": {
+          "eye": [
+            3660.462450337381,
+            43.211913372827695,
+            -906.6002922752936
+          ],
+          "target": [
+            3661.920349484208,
+            42.0069133728277,
+            -906.8934223792576
+          ]
+        }
+      },
+      "sectionBatches": [
+        {
+          "material": "stratBed",
+          "n": 2637,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        },
+        {
+          "material": "stratClay",
+          "n": 1611,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        },
+        {
+          "material": "stratSlab",
+          "n": 300,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        },
+        {
+          "material": "cobble",
+          "n": 5340,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        },
+        {
+          "material": "stratGravel",
+          "n": 1284,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        },
+        {
+          "material": "stratSilt",
+          "n": 624,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        },
+        {
+          "material": "stratMixed",
+          "n": 624,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        0,
+        848,
+        585
+      ]
+    },
+    "atlas": {
+      "testedStop": "circo-estratos",
+      "backend": "WebGL2",
+      "pose": "losas",
+      "fixedCameras": {
+        "perfil": {
+          "eye": [
+            216.67975102843337,
+            43.44800244513099,
+            -227.8442345220476
+          ],
+          "target": [
+            219.3982812961601,
+            42.92800244513099,
+            -226.1116877886365
+          ]
+        },
+        "losas": {
+          "eye": [
+            217.30398495227968,
+            43.18800244513099,
+            -228.19184350973265
+          ],
+          "target": [
+            218.7677638197943,
+            41.98300244513099,
+            -228.44114538902275
+          ]
+        }
+      },
+      "sectionBatches": [
+        {
+          "material": "stratBed",
+          "n": 2637,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        },
+        {
+          "material": "stratClay",
+          "n": 1611,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        },
+        {
+          "material": "stratSlab",
+          "n": 300,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        },
+        {
+          "material": "cobble",
+          "n": 5340,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        },
+        {
+          "material": "stratGravel",
+          "n": 1284,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        },
+        {
+          "material": "stratSilt",
+          "n": 624,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        },
+        {
+          "material": "stratMixed",
+          "n": 624,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · lectura de estratos",
+          "parentVisible": true
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        5,
+        0,
+        432,
+        517
+      ]
+    }
+  }
+}

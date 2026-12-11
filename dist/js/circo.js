@@ -45,6 +45,12 @@ const MATERIALS = {
   fenceBlue:{color:'#265897', roughness:.68, metalness:.19},
   fenceWire:{color:'#5d6468', roughness:.78, metalness:.20},
   fenceShoe:{color:'#6e7170', roughness:.78, metalness:.18},
+  stratBed:{color:'#897663',roughness:1,texture:'earth'},
+  stratGravel:{color:'#a59a86',roughness:1,texture:'gravel'},
+  stratSilt:{color:'#b8a78d',roughness:1,texture:'earth'},
+  stratClay:{color:'#9c8872',roughness:1,texture:'earth'},
+  stratMixed:{color:'#988b7a',roughness:1,texture:'rubble'},
+  stratSlab:{color:'#b3ab9e',roughness:.99,texture:'limestone'},
   glass:{color:'#b8d5d5', roughness:.12, metalness:.08, opacity:.14},
   dark:{color:'#393c35', roughness:1},
   label:{color:'#dbd1b6', roughness:.92},
@@ -292,10 +298,41 @@ export function createCirco({record,project=projectDefault,heightAt=()=>30,visit
   slab(a,key('interior','excavacion')('sand'),rect(f,openingX-.70,podiumZ+.64,2.25,1.00),base+.035,.08);
   block(a,key('umbral')('limestone'),f,openingX,base+.05,podiumZ,1.18,.20,.63,1920);
   a.cylinder(key('umbral')('dark'),f.p(openingX+.41,base+.255,podiumZ-.18),.06,.06,.008,14);
-  // The protected older paving patch is 1.10 × 0.80 m. It is only revealed in
-  // the analytical cut, not shown as an exposed pavement in today's enclosure.
+  // UC 211, observed during excavation, not open to the public today.
+  // ARSE 51 p.112 (fig.6): 1.10 x .80 m exposed; dolomitic limestone .20 m
+  // thick, laid on cobble-rich clay UE 210 and continuing under the profile.
   const oldPaving={x:5.73,z:-2.18,w:1.10,d:.80};
-  for(let i=0;i<2;i++)for(let j=0;j<2;j++)block(sec,key('estratos','excavacion')('limestoneWarm'),f,oldPaving.x+(i-.5)*.55,base-.01,oldPaving.z+(j-.5)*.40,.53,.11,.38,2050+i*17+j,.012,.025);
+  const pavementK=key('estratos','excavacion'),pavementTop=base+.097,pavementUnder=pavementTop-.20;
+  const slabs=[
+   [[-.54,-.055],[-.50,-.34],[-.28,-.40],[-.12,-.38],[-.05,-.265],[-.105,-.145],[-.02,-.085],[-.08,-.035],[-.32,-.035]],
+   [[-.056,-.39],[.27,-.395],[.47,-.35],[.53,-.195],[.42,-.141],[.20,-.163],[.09,-.119],[-.028,-.149],[-.082,-.263]],
+   [[-.539,.10],[-.48,-.012],[-.22,-.010],[-.091,.055],[-.137,.20],[-.082,.302],[-.23,.389],[-.50,.364]],
+   [[-.065,.031],[.12,-.093],[.356,-.114],[.524,-.092],[.55,.098],[.47,.347],[.29,.403],[.191,.32],[.169,.146],[.068,.15]],
+  ];
+  const qp=(u,v)=>f.world(oldPaving.x+u,oldPaving.z+v);
+  const slabOutline=[[-.55,-.39],[.36,-.40],[.55,-.28],[.55,.30],[.38,.40],[-.43,.40],[-.55,.28]];
+  slab(sec,pavementK('stratBed'),slabOutline.map(p=>qp(...p)),pavementUnder,.116);
+  // The cut shows the real thickness geometrically, but most edges remain
+  // bedded in sediment instead of standing as disconnected 20 cm blocks.
+  const exposedBed=pavementTop-.030;
+  slab(sec,pavementK('stratClay'),slabOutline.map(p=>qp(...p)),exposedBed,.17,.98);
+
+  for(const [i,p] of slabs.entries()){
+    const poly=p.map(v=>qp(...v)),yy=pavementTop-(i%3)*.008;
+    flat(sec,pavementK('stratSlab'),poly,yy,.94+noise(i+90)*.18);
+    const v=[];
+    for(let j=0;j<poly.length;j++){const a=poly[j],c=poly[(j+1)%poly.length];
+      quad(v,[a.x,yy,a.z],[c.x,yy,c.z],[c.x,pavementUnder,c.z],[a.x,pavementUnder,a.z]);
+    }
+    sec.raw(pavementK('stratSlab'),v,.86+noise(i+132)*.11);
+  }
+  const inPlate=(u,v)=>slabs.some(poly=>inside({x:u,z:v},poly.map(([x,z])=>({x,z}))));
+  for(let i=0;i<84;i++){
+   const u=(noise(i+910)-.5)*1.12,v=(noise(i+1224)-.5)*.81;
+   if(inPlate(u,v)||!inside({x:u,z:v},slabOutline.map(([x,z])=>({x,z}))))continue;
+   const q=qp(u,v),r=.018+noise(i+2051)*.025;
+   pebble(sec,pavementK(i%3?'stratGravel':'cobble'),[q.x,exposedBed+r*.42,q.z],[r,.014+noise(i+71)*.016,r*.72],i+2050);
+  }
   for(let i=0;i<38;i++){const x=-7.6+noise(i+18)*14.1,z=-2.8+noise(i+71)*5.6;if(!inside(f.world(x,z),outline)||Math.abs(x-openingX)<.8||inside(f.world(x,z),gateBounds)||inside(f.world(x,z),tribunePoly)||Math.abs(x-stairBox.x)<.95)continue;pebble(a,key('recinto','excavacion')('cobble'),f.p(x,base+.025,z),[.04+noise(i)*.10,.035,.04+noise(i+5)*.08],2200+i);}
 
   // Current enclosure: pale retaining concrete, blue permeable fence, timber
@@ -323,11 +360,36 @@ export function createCirco({record,project=projectDefault,heightAt=()=>30,visit
   }
   for(const x of[-3.7,4.8]){f.box(m,key('pasarela','contemporanea')('steel'),x,deckY+.53,deck.z+.39,.035,1.06,.035);f.box(m,key('pasarela','contemporanea')('label'),x,deckY+1.06,deck.z+.39,.52,.25,.028);}
 
-  // An analytical section is only shown in the cut mode. These strata are a
-  // diagram of the reported alluvial sequence, not a presently exposed wall.
-  const profileX=7.105,profileZ=.06,profileLength=5.15,profileBands=[[-.16,.22,'gravel'],[.22,.66,'clay'],[.66,1.02,'silt'],[1.02,1.75,'earth'],[1.75,2.16,'clay']];
-  for(let i=0;i<profileBands.length;i++){const[lo,hi,material]=profileBands[i];f.box(sec,key('estratos','excavacion')(material),profileX,base+(lo+hi)/2,profileZ,.12,hi-lo,profileLength,0,.94+noise(i)*.10);}
-  for(let i=0;i<32;i++)pebble(sec,key('estratos','excavacion')('cobble'),f.p(profileX-.075,base+.02+noise(i+5)*.17,profileZ-profileLength/2+noise(i+6)*profileLength),[.06,.06,.10],2600+i);
+  // Fig.7 and the text distinguish alluvial packages with varying clast
+  // size. This profile is interpretive, not a transfer of the survey to
+  // this same position or a recreation of the present protected deposit.
+  const profileX=7.105,profileZ=.06,profileLength=5.15;
+  const levels=[-.16,.23,.70,1.10,1.68,2.16],fabrics=['stratGravel','stratClay','stratSilt','stratMixed','stratClay'];
+  const border=(row,t)=>{
+   if(row===0||row===levels.length-1)return levels[row];
+   const wiggle=Math.sin(t*7.6+row*.88)*.051+Math.sin(t*15.3-row*.7)*.021;
+   const lens=row===2?-.11*Math.exp(-((t-.62)**2)/.051):row===4?.037*Math.sin(t*4.3):.0;
+   return levels[row]+wiggle+lens;
+  };
+  const n=51,sectionK=key('estratos','excavacion'),p=(t,y,v)=>f.p(profileX+v,base+y,profileZ+(t-.5)*profileLength);
+  for(let row=0;row<fabrics.length;row++)for(let i=0;i<n;i++){
+   const l=i/n,r=(i+1)/n,lo0=border(row,l),lo1=border(row,r),hi0=border(row+1,l),hi1=border(row+1,r);
+   const surf=[];
+   quad(surf,p(l,lo0,-.064),p(r,lo1,-.064),p(r,hi1,-.064),p(l,hi0,-.064));
+   quad(surf,p(r,lo1,.061),p(l,lo0,.061),p(l,hi0,.061),p(r,hi1,.061));
+   if(row===fabrics.length-1)quad(surf,p(l,hi0,-.064),p(r,hi1,-.064),p(r,hi1,.061),p(l,hi0,.061));
+   if(i===0)quad(surf,p(l,lo0,.061),p(l,lo0,-.064),p(l,hi0,-.064),p(l,hi0,.061));
+   if(i===n-1)quad(surf,p(r,lo1,-.064),p(r,lo1,.061),p(r,hi1,.061),p(r,hi1,-.064));
+   sec.raw(sectionK(fabrics[row]),surf,.91+noise(row*113+Math.floor(i/4))*.15);
+  }
+  for(const [band,count] of [[0,54],[1,24],[2,8],[3,40]]){
+   for(let i=0;i<count;i++){
+    const seed=2600+i+band*211,t=.025+noise(seed+1)*.95;
+    const top=border(band+1,t),bottom=border(band,t),yy=bottom+(top-bottom)*(.16+.70*noise(seed+14));
+    const r=(.018+noise(seed+82)*.042)*(band===2?.52:1);
+    pebble(sec,sectionK(i%3===0?'stratBed':'cobble'),p(t,yy,-.065),[r*.49,r*.73,r*1.35],seed);
+   }
+  }
 
   // The south gate is the fixed surviving anchor. The east head and spina
   // are registered against Melchor et al. (2017), figs.16–17; the western
@@ -482,7 +544,7 @@ export function createCirco({record,project=projectDefault,heightAt=()=>30,visit
   const maskCentreHistoric=cf.world((uncertainWest-2.4+curve+headDepth+2.4)/2,0);
   const cut={...currentMask,permanent:false},historicalMask={center:maskCentreHistoric,width:dimensions.uncertainLength[1]+4.8,depth:dimensions.width+4.8,yaw:historicYaw,outline:historicalWindow,floorY:base-.38,clipContext:true,clipTerrain:true,permanent:false,includeSiteContext:true};
   const stats={modelVersion:'v53',gate:[gateWidth,gateDepth,gateHeight],opening:[openingWidth,2.20],tribuneAreaPublished:9,podiumWidth:.60,podiumHeightMaximumPublished:1.50,stairBoxOnly:true,circusWorkingHypothesis:[273,70],circusLengthRange:[270,290],circusWidthRange:[68,70],conservedFoundationLength:237,spina:[151,4.5],spinaClearWidth:3.4,spinaSectionHeight:1.25,eastHeadDepth:headDepth,eastHeadDepthUncertainty:3,stops:definitions.length,gateStops:14,circusStops:6,meshes:meshes.length,triangles:meshes.reduce((sum,q)=>sum+(q.geometry.index?.count||q.geometry.attributes.position.count)/3,0),hypotheses:['timber seating','turning posts','west closure','water','tribunal elevation'],verticalPlacement:'interpretative',survey:false};
-  const qa={enclosureFinish:{panelFrames:'blue',weldedInfill:'neutral',heightM:1.72,datedComparison:['2016-06-24','2022-08'],fenceFootprintPreserved:true},gateElevationFinish:{preservedDimensions:true,corniceFragments:2,survey:false,sourceDate:'2016-06-24'},baseY:base,surfaceY:surface,deckY,frame:{x:origin.x,z:origin.z,yaw},modelRegistration:{coordinate:geo(origin),yaw,baseDepth:surface-base,gateLocal:[gx,gz],method:'Approximate photographic registration inside the OSM enclosure, with published gate dimensions; no archaeological survey coordinates'},coreOutline:outline,gate:{x:gx,z:gz,width:gateWidth,depth:gateDepth,height:gateHeight,openingX,openingWidth,openingHeight:2.20,thresholdY,courseAsymmetry:true,completeArch:false},podiumThreshold:{x:openingX,z:podiumZ,y:base+.25,pivotSockets:1},wallSegments,tribune:{polygon:tribunePoly,areaPublished:9,registration:'proportional, not a measured plan'},stairBox,deck,stair,oldPaving,analyticalSection:{onlyMode:'cut',reportedUnits:['206','207','208','210','211'],schematic:true},circus:{frame:{x:centre.x,z:centre.z,yaw:historicYaw},dimensions,gateU,outerHalfWidth:R,innerHalfWidth:innerR,headDepth,innerHeadDepth:innerDepth,headGeometry:'approximate flattened elliptical head from published raster plan; not a measured radius',documentedWest,conservedFoundationLength:237,conservedSpanPlacement:'illustrative 237 m span referenced to the eastern head; not a surveyed surviving-foundation polygon',westClosureKnown:false,westernInterval:[uncertainWest,uncertainEast],spina,registration:historic,outline:circusOutline,window:historicalWindow},sourcePlan:'López, Sañudo y Verdasco (2017), pp.103–123; Bru i Vidal (1963), reviewed by Civera (2017); Melchor et al., Tarraco Biennal (2017), pp.159–160; Melchor et al., ARSE 51 (2017), figs.16–17, pp.42–44',archaeologyElevationSurvey:false};
+  const qa={protectedPaving:{unit:'UC 211',support:'UE 210',exposedM:[1.10,.80],nominalStoneThicknessM:.20,bodyExtendedUnderNorthProfile:true,onlyAnalyticalCut:true,sectionIsInterpretive:true},enclosureFinish:{panelFrames:'blue',weldedInfill:'neutral',heightM:1.72,datedComparison:['2016-06-24','2022-08'],fenceFootprintPreserved:true},gateElevationFinish:{preservedDimensions:true,corniceFragments:2,survey:false,sourceDate:'2016-06-24'},baseY:base,surfaceY:surface,deckY,frame:{x:origin.x,z:origin.z,yaw},modelRegistration:{coordinate:geo(origin),yaw,baseDepth:surface-base,gateLocal:[gx,gz],method:'Approximate photographic registration inside the OSM enclosure, with published gate dimensions; no archaeological survey coordinates'},coreOutline:outline,gate:{x:gx,z:gz,width:gateWidth,depth:gateDepth,height:gateHeight,openingX,openingWidth,openingHeight:2.20,thresholdY,courseAsymmetry:true,completeArch:false},podiumThreshold:{x:openingX,z:podiumZ,y:base+.25,pivotSockets:1},wallSegments,tribune:{polygon:tribunePoly,areaPublished:9,registration:'proportional, not a measured plan'},stairBox,deck,stair,oldPaving,analyticalSection:{onlyMode:'cut',reportedUnits:['206','207','208','210','211'],schematic:true},circus:{frame:{x:centre.x,z:centre.z,yaw:historicYaw},dimensions,gateU,outerHalfWidth:R,innerHalfWidth:innerR,headDepth,innerHeadDepth:innerDepth,headGeometry:'approximate flattened elliptical head from published raster plan; not a measured radius',documentedWest,conservedFoundationLength:237,conservedSpanPlacement:'illustrative 237 m span referenced to the eastern head; not a surveyed surviving-foundation polygon',westClosureKnown:false,westernInterval:[uncertainWest,uncertainEast],spina,registration:historic,outline:circusOutline,window:historicalWindow},sourcePlan:'López, Sañudo y Verdasco (2017), pp.103–123; Bru i Vidal (1963), reviewed by Civera (2017); Melchor et al., Tarraco Biennal (2017), pp.159–160; Melchor et al., ARSE 51 (2017), figs.16–17, pp.42–44',archaeologyElevationSurvey:false};
   const visit={focuses,bounds:currentBounds,plan,stats,qa,periods,getFocus,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({...state}),sectionAvailable:true,metadata:{model:'documented-interpretation',interiorSurvey:false,sourcePlan:qa.sourcePlan,modern:'Open enclosure, blue mesh fence, retaining concrete, wood deck and glass rails interpreted from site photography',historical:'Working hypothesis of the full circus, separate from the preserved gate. Seating, west closure, turning posts, water and tribunal elevation are optional interpretations.',evidence:'Published gate dimensions and passage; preserved stair box, filled compartment and opus caementicium walls. The analytical profile represents a reported alluvial sequence, not the current exposed retaining wall.'},renderStops:['circo-conjunto','circo-puerta','circo-vano','circo-tribuna','circo-estratos','circo-historica']};
   group.userData.visit=visit;group.userData.resources=resources;group.userData.ownedResources=resources;group.userData.landmarkId='circo';repaint();setPresentation();
   return {id:'circo',group,remains,reconstruction,hypotheses,modern,retention,protection,sectionEvidence,point:focuses['circo-conjunto'].target.clone(),views:{offset:focuses['circo-conjunto'].offset,closeOffset:focuses['circo-conjunto'].closeOffset},view:{target:focuses['circo-conjunto'].target.clone(),offset:focuses['circo-conjunto'].offset,closeOffset:focuses['circo-conjunto'].closeOffset},cut,currentMask,historicalMask,containsSubsurface:(x,z)=>state.mode==='historical'?inside({x,z},historicalWindow):inside({x,z},outline),stats,visit,setPresentation,setSection,sampleWalkingHeight:(x,z)=>state.mode==='historical'&&inside({x,z},historicalWindow)?(inside({x,z},arenaOutline)?groundY+.007:groundY-.055):null,exclusions:[],patches:[],excludedBuildingIds:[],excludedRoadIds:[]};
