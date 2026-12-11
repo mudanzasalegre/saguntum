@@ -156,12 +156,12 @@
       "regionId": "llegada",
       "period": "mixed",
       "coordinate": [
-        -0.27901546,
-        39.67876419
+        -0.2789566,
+        39.67876692
       ],
       "coordinates": [
-        -0.27901546,
-        39.67876419
+        -0.2789566,
+        39.67876692
       ],
       "intro": "Acércate al umbral y observa cómo cambia la escala entre la calle, la puerta y la fachada.",
       "narrative": "Acércate al umbral y observa cómo cambia la escala entre la calle, la puerta y la fachada.",
@@ -187,17 +187,18 @@
         "bg-turismo",
         "bg-sorolla",
         "bg-osm",
-        "bg-catastro"
+        "bg-catastro",
+        "bg-commons-porta"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
-      "coordinateMethod": "Foco de lectura aproximado sobre la cartografía y el modelo; no equivale a una medición interior ni acredita acceso físico.",
+      "coordinateMethod": "Posición aproximada a lo largo de la fachada norte catastral, con la posición relativa de la puerta contrastada con la fotografía municipal de la fachada. No es una medición de campo.",
       "osmIds": [],
       "order": 2,
       "readingMinutes": 2,
       "coordinateSourceIds": [
-        "bg-osm",
-        "bg-catastro"
+        "bg-catastro",
+        "bg-turismo"
       ],
       "readingLayer": "house"
     },
@@ -208,12 +209,12 @@
       "regionId": "llegada",
       "period": "mixed",
       "coordinate": [
-        -0.27901546,
-        39.67876419
+        -0.2789566,
+        39.67876692
       ],
       "coordinates": [
-        -0.27901546,
-        39.67876419
+        -0.2789566,
+        39.67876692
       ],
       "intro": "Levanta la mirada hacia el centro de la portada. El pequeño relieve cambia la lectura de una entrada doméstica y ayuda a reconocer la casa.",
       "narrative": "Levanta la mirada hacia el centro de la portada. El pequeño relieve cambia la lectura de una entrada doméstica y ayuda a reconocer la casa.",
@@ -239,17 +240,18 @@
         "bg-gva",
         "bg-turismo",
         "bg-osm",
-        "bg-catastro"
+        "bg-catastro",
+        "bg-commons-porta"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
-      "coordinateMethod": "Foco de lectura aproximado sobre la cartografía y el modelo; no equivale a una medición interior ni acredita acceso físico.",
+      "coordinateMethod": "Posición aproximada a lo largo de la fachada norte catastral, con la posición relativa de la puerta contrastada con la fotografía municipal de la fachada. No es una medición de campo.",
       "osmIds": [],
       "order": 3,
       "readingMinutes": 2,
       "coordinateSourceIds": [
-        "bg-osm",
-        "bg-catastro"
+        "bg-catastro",
+        "bg-turismo"
       ],
       "readingLayer": "house"
     },
@@ -1521,6 +1523,17 @@
       "note": "La consulta en 2026 no fecha el vuelo ni acredita el estado posterior a las obras de 2025.",
       "accessed": "2026-11-19",
       "licenseUrl": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf"
+    },
+    {
+      "id": "bg-commons-porta",
+      "title": "Porta de la casa dels Berenguer, Sagunt",
+      "author": "Joanbanjo",
+      "url": "https://commons.wikimedia.org/wiki/File:Porta_de_la_casa_dels_Berenguer,_Sagunt.JPG",
+      "type": "fotografía de referencia",
+      "year": 2011,
+      "locator": "Toma de 31-08-2011, CC BY-SA 3.0",
+      "note": "Referencia para el arco de dovelas y la carpintería; no es levantamiento y no se utiliza como textura.",
+      "accessed": "2026-12-11"
     }
   ],
   "timeline": [

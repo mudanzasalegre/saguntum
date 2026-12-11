@@ -9,7 +9,7 @@ const geo=p=>[-.278+p.x/LON,39.679-p.z/111320];
 const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const berenguerPeriods=[{id:'house',label:'La casa y sus transformaciones',color:'#d7b36b'},{id:'courtyards',label:'Patios, galerías y desniveles',color:'#b6c593'},{id:'water',label:'El aljibe y la bóveda',color:'#7fb7c4'},{id:'wall',label:'La fábrica del muro de Diana',color:'#c99bba'},{id:'context',label:'Conservación y entorno',color:'#80aa85'}];
 const PERIODS=Object.fromEntries(berenguerPeriods.map(p=>[p.id,p.color]));
-const DEFS={lime:{color:'#e7e5dc',roughness:.96,map:'plaster'},stone:{color:'#b6a48d',roughness:.98,map:'stone'},trim:{color:'#d1c6b0',roughness:.95,map:'stone'},ashlar:{color:'#ba9a80',roughness:.98,map:'stone'},rubble:{color:'#9b8d76',roughness:1,map:'stone'},mortar:{color:'#b6ac96',roughness:1,map:'plaster'},brick:{color:'#a5755b',roughness:.99,map:'brick'},tiles:{color:'#a3674c',roughness:.96,map:'tiles'},paving:{color:'#b8ad97',roughness:1,map:'paving'},gravel:{color:'#dfddcc',roughness:1,map:'stone'},wood:{color:'#9a704b',roughness:.87,map:'wood'},deck:{color:'#8c8170',roughness:.95,map:'wood'},metal:{color:'#35423f',roughness:.5,metalness:.56},glass:{color:'#94aca7',roughness:.19,metalness:.12,opacity:.38},shadow:{color:'#48493e',roughness:1},leaf:{color:'#506946',roughness:.98},leafLight:{color:'#76835b',roughness:1},bark:{color:'#675343',roughness:1,map:'wood'},hypothesis:{color:'#93a6a0',roughness:.95}};
+const DEFS={portalStone:{color:'#b88f72',roughness:.98,map:'stone'},portalJoint:{color:'#b6a591',roughness:1,map:'plaster'},portalOak:{color:'#a87556',roughness:.94,map:'wood'},portalShield:{color:'#b9ad87',roughness:.98,map:'stone'},lime:{color:'#e7e5dc',roughness:.96,map:'plaster'},stone:{color:'#b6a48d',roughness:.98,map:'stone'},trim:{color:'#d1c6b0',roughness:.95,map:'stone'},ashlar:{color:'#ba9a80',roughness:.98,map:'stone'},rubble:{color:'#9b8d76',roughness:1,map:'stone'},mortar:{color:'#b6ac96',roughness:1,map:'plaster'},brick:{color:'#a5755b',roughness:.99,map:'brick'},tiles:{color:'#a3674c',roughness:.96,map:'tiles'},paving:{color:'#b8ad97',roughness:1,map:'paving'},gravel:{color:'#dfddcc',roughness:1,map:'stone'},wood:{color:'#9a704b',roughness:.87,map:'wood'},deck:{color:'#8c8170',roughness:.95,map:'wood'},metal:{color:'#35423f',roughness:.5,metalness:.56},glass:{color:'#94aca7',roughness:.19,metalness:.12,opacity:.38},shadow:{color:'#48493e',roughness:1},leaf:{color:'#506946',roughness:.98},leafLight:{color:'#76835b',roughness:1},bark:{color:'#675343',roughness:1,map:'wood'},hypothesis:{color:'#93a6a0',roughness:.95}};
 function texture(type){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#c9c2b4';x.fillRect(0,0,256,256);if(type==='wood'){for(let i=0;i<85;i++){x.fillStyle='rgba(49,34,20,'+(.07+noise(i)*.23)+')';x.fillRect(i*3,0,.5+noise(i+12)*1.1,256);}}else if(type==='tiles'||type==='brick'){for(let row=0;row<16;row++)for(let j=-1;j<20;j++){const xx=j*26+(row%2?13:0),yy=row*16;x.fillStyle='rgba(67,39,24,'+(.04+noise(row*73+j)*.21)+')';x.fillRect(xx+.6,yy+.6,24.8,14.8);x.fillStyle='rgba(240,224,202,.38)';x.fillRect(xx,yy,26,1);x.fillRect(xx,yy,1,16);}}for(let i=0;i<6800;i++){const n=noise(i+9);x.fillStyle=(i%2?'rgba(49,42,30,':'rgba(255,249,231,')+(.045+n*.15)+')';x.fillRect(noise(i)*256,noise(i+411)*256,type==='stone'?1.7:.8,type==='paving'?1.5:.8);}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
 class Batch{
  constructor(){this.parts=new Map();this.cube=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
@@ -19,7 +19,7 @@ class Batch{
  raw(k,p,tint=1){if(!p.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geom(k,g,ID,tint);g.dispose();}
  cylinder(k,x,y,z,rt,rb,h,n=16,tint=1){const g=new THREE.CylinderGeometry(rt,rb,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  beam(k,a,c,r=.035,tint=1,n=8){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...c),v=vb.clone().sub(va);if(v.length()<.001)return;const g=new THREE.CylinderGeometry(r,r,v.length(),n),m=new THREE.Matrix4().compose(va.add(vb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1));this.geom(k,g,m,tint);g.dispose();}
- finish(group,resources,textures){for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),def=DEFS[kind],mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide,transparent:!!def.opacity,opacity:def.opacity??1,depthWrite:!def.opacity});if(def.map&&kind!=='paving'){mat.bumpMap=textures[def.map];mat.bumpScale=kind==='ashlar'?.045:kind==='stone'||kind==='rubble'?.028:.012;}const g=new THREE.BufferGeometry();for(const[n,arr,size]of[['position',a.p,3],['normal',a.n,3],['uv',a.u,2],['color',a.c,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(arr,size));g.computeBoundingBox();g.computeBoundingSphere();const mesh=new THREE.Mesh(g,mat);mesh.name='Berenguer · '+component+' · '+kind;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;mesh.userData={berenguerFabric:true,component,period,materialKind:kind,baseColor:mat.color.clone(),baseMap:mat.map,baseBumpMap:mat.bumpMap};group.add(mesh);resources.materials.push(mat);resources.geometries.push(g);}this.cube.dispose();}
+ finish(group,resources,textures){for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),def=DEFS[kind],mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide,transparent:!!def.opacity,opacity:def.opacity??1,depthWrite:!def.opacity});if(def.map&&kind!=='paving'){mat.bumpMap=textures[def.map];mat.bumpScale=kind==='ashlar'?.045:kind==='portalStone'?.037:kind==='stone'||kind==='rubble'?.028:.012;}const g=new THREE.BufferGeometry();for(const[n,arr,size]of[['position',a.p,3],['normal',a.n,3],['uv',a.u,2],['color',a.c,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(arr,size));g.computeBoundingBox();g.computeBoundingSphere();const mesh=new THREE.Mesh(g,mat);mesh.name='Berenguer · '+component+' · '+kind;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;mesh.userData={berenguerFabric:true,component,period,materialKind:kind,baseColor:mat.color.clone(),baseMap:mat.map,baseBumpMap:mat.bumpMap};group.add(mesh);resources.materials.push(mat);resources.geometries.push(g);}this.cube.dispose();}
 }
 const quad=(p,a,b,c,d)=>p.push(...a,...b,...c,...a,...c,...d);
 const clean=(p,project)=>{const a=p.map(c=>Array.isArray(c)?project(...c):c);if(a.length>2&&Math.hypot(a[0].x-a.at(-1).x,a[0].z-a.at(-1).z)<.03)a.pop();return a;};
@@ -63,32 +63,80 @@ export function createBerenguer({heightAt,project=projectDefault,record,visitDat
  const anchor=project(...(record?.coordinates||[-.2790276,39.6787218]));
  const ground=(x,z)=>Number.isFinite(heightAt?.(x,z))?heightAt(x,z):61;
  const frontBase=ground(-84.48,26.27)+.28,lower=62.15,upper=65.20,gallery=66.0,aljibeFloor=59.15;
- const frontEdge=[frontPart.poly[1],frontPart.poly[2]],ff=edgeFrame(...frontEdge),frontWidth=Math.hypot(frontEdge[1].x-frontEdge[0].x,frontEdge[1].z-frontEdge[0].z),frontHeight=14.0,doorX=-2.52,doorW=2.34,doorH=3.40;
+ const frontEdge=[frontPart.poly[1],frontPart.poly[2]],ff=edgeFrame(...frontEdge),frontWidth=Math.hypot(frontEdge[1].x-frontEdge[0].x,frontEdge[1].z-frontEdge[0].z),frontHeight=14.0,doorX=2.52,doorW=2.34,doorH=3.40,groundWindowX=-4.65;
  const floorFront=frontPart.poly.map(p=>({...p}));slab(b,K('portada')('stone'),floorFront,frontBase,.55);
- const holes=[arch(doorW,doorH).map(([x,y])=>[x+doorX,y]),rect(1.56,1.90,4.65,1.12)];
+ const holes=[arch(doorW,doorH).map(([x,y])=>[x+doorX,y]),rect(1.56,1.90,groundWindowX,1.12)];
  for(const x of[-4.92,.12,5.02]){holes.push(rect(1.44,2.52,x,4.42));holes.push(rect(1.33,1.73,x,8.24));}
  for(const x of[-5.60,-1.83,1.94,5.71])holes.push(rect(.81,1.08,x,11.73));
  shape(b,K('fachada')('lime'),rect(frontWidth,frontHeight),ff,frontBase,0,.48,holes);
  for(let j=0;j<frontPart.poly.length;j++){if(j!==1)wall(b,K('fachada')('lime'),frontPart.poly[j],frontPart.poly[(j+1)%frontPart.poly.length],frontBase,frontBase+frontHeight,.4);}
- shape(b,K('portada')('trim'),rect(4.18,4.16,doorX,0),ff,frontBase,-.275,.15,[arch(doorW,doorH).map(([x,y])=>[x+doorX,y])]);
- ring(b,K('portada')('stone'),ff,doorX,frontBase,-.39,doorW,doorH,doorW/2,.39,.25);
- // Recessed double timber leaves and inset panels; portal opening is actual geometry.
- shape(b,K('portada')('wood'),arch(doorW-.10,doorH-.07),frame(...[ff.world(doorX,.10).x,ff.world(doorX,.10).z],ff.yaw),frontBase,0,.09);
- for(const side of[-1,1])for(let row=0;row<3;row++)ff.box(b,K('portada')('wood'),doorX+side*.52,frontBase+.49+row*.72,-.035,.88,.55,.035,0,.79+row*.06);
- ff.box(b,K('portada')('metal'),doorX,frontBase+1.50,-.10,.04,2.90,.028);
- for(const s of[-1,1]){const p=ff.p(doorX+s*.13,frontBase+1.30,-.13);b.cylinder(K('portada')('metal'),p[0],p[1],p[2],.035,.035,.14,10);}
- // Shield silhouette intentionally omits unsupported heraldic blazon.
- shape(b,K('escudo')('stone'),[[-.31,.47],[.31,.47],[.29,.05],[0,-.23],[-.29,.05]],frame(ff.world(doorX,-.48).x,ff.world(doorX,-.48).z,ff.yaw),frontBase+3.76,0,.16);
- ff.box(b,K('escudo')('trim'),doorX,frontBase+4.11,-.42,.80,.10,.30);
+ // Independent north-façade photos show the entrance on the east side.
+ // In the façade frame (+u) appears to the viewer's left. Keep the
+ // surveyed building edge, and do not mirror the courtyard or street.
+ const  inner=doorW/2,spring=doorH-inner,outerX=1.94,outerY=1.83,panelW=4.18,panelH=4.16;
+ shape(b,K('portada')('portalJoint'),rect(panelW,panelH,doorX,0),ff,frontBase,-.286,.16,[arch(doorW,doorH).map(([x,y])=>[x+doorX,y])]);
+ const edgeAt=y=>y<=spring?outerX:outerX*Math.sqrt(Math.max(0,1-((y-spring)/outerY)**2));
+ // The surround is the same pink-beige stone as the radial voussoirs.
+ // Thin reveals are geometry against the continuous sandstone backing.
+ for(const side of[-1,1])for(let row=0;row<8;row++){
+  const y0=row*panelH/8+.009,y1=(row+1)*panelH/8-.010;
+  const p=[],split=(y,t)=>{const a=edgeAt(y),b=panelW/2-.012;return a+(b-a)*t;};
+  for(let col=0;col<(row>5?2:1);col++){
+   const n=row>5?2:1,t0=col/n+(col?.031:.010),t1=(col+1)/n-(col+1===n?.010:.031);
+   const piece=[],z=-.376-noise(24+row*31+col+side)*.016;
+   for(let j=0;j<7;j++){
+    const y=y0+(y1-y0)*j/7,Y=y0+(y1-y0)*(j+1)/7;
+    quad(piece,ff.p(doorX+side*split(y,t0),frontBase+y,z),ff.p(doorX+side*split(Y,t0),frontBase+Y,z),ff.p(doorX+side*split(Y,t1),frontBase+Y,z),ff.p(doorX+side*split(y,t1),frontBase+y,z));
+   }
+   b.raw(K('portada')('portalStone'),piece,.87+noise(row*51+side*19+col)*.23);
+  }
+ }
+ const voussoirs=17;
+ for(let i=0;i<voussoirs;i++){
+  const a=i/ voussoirs*PI+.004,c=(i+1)/ voussoirs*PI-.004,p=[],z=-.385-.019*noise(410+i*7);
+  for(let j=0;j<5;j++){
+   const A=a+(c-a)*j/5,C=a+(c-a)*(j+1)/5;
+   const pt=(t,r,h,v)=>ff.p(doorX+r*Math.cos(t),frontBase+spring+h*Math.sin(t),v);
+   quad(p,pt(A,inner,inner,z),pt(C,inner,inner,z),pt(C,outerX,outerY,z),pt(A,outerX,outerY,z));
+   quad(p,pt(A,inner,inner,z),pt(C,inner,inner,z),pt(C,inner,inner,.074),pt(A,inner,inner,.074));
+  }
+  b.raw(K('portada')('portalStone'),p,.82+noise(500+i*29)*.32);
+ }
+ for(const side of[-1,1])for(let i=0;i<5;i++){
+  fStoneJamb(side,i);
+ }
+ function fStoneJamb(side,row){
+  const y0=row*spring/5+.009,y1=(row+1)*spring/5-.009, z=-.396-.012*noise(row+19*side);
+  ff.box(b,K('portada')('portalStone'),doorX+side*(outerX+inner)/2,frontBase+(y0+y1)/2,(z+.062)/2,outerX-inner-.014,y1-y0,.062-z,0,.92+noise(row*7+side)*.17);
+ }
+ // Closed state: a small wicket is recessed into the left leaf in the photo.
+ const leaf=ff.world(doorX,.10),lf=frame(leaf.x,leaf.z,ff.yaw);
+ shape(b,K('portada')('portalOak'),arch(doorW-.10,doorH-.07),lf,frontBase,0,.09);
+ const timberW=(doorW-.10)/2,grainZ=.047;
+ for(let i=1;i<20;i++){
+  const u=-timberW+2*timberW*i/20,top=spring+timberW*Math.sqrt(1-(u/timberW)**2)-.026;
+  ff.box(b,K('portada')('portalOak'),doorX+u,frontBase+top/2,grainZ,.010+noise(i)*.005,top,.013,0,.59+noise(i*29)*.23);
+ }
+ ff.box(b,K('portada')('portalOak'),doorX,frontBase+1.52,.038,.105,3.04,.031,0,.83);
+ for(const side of[-1,1])ff.box(b,K('portada')('portalOak'),doorX+side*.54,frontBase+1.90,.036,1.02,.16,.03,0,.93);
+ for(const side of[-1,1])ff.box(b,K('portada')('portalOak'),doorX+.52+side*.30,frontBase+.86,.026,.030,1.72,.030,0,.56);
+ ff.box(b,K('portada')('portalOak'),doorX+.52,frontBase+1.73,.026,.62,.034,.031,0,.61);
+ for(const s of[-1,1]){const p=ff.p(doorX+s*.10,frontBase+1.25,.017);b.cylinder(K('portada')('metal'),p[0],p[1],p[2],.026,.026,.066,8);}
+ const heraldicY=frontBase+3.99,sc=ff.world(doorX,-.432),shield=frame(sc.x,sc.z,ff.yaw);
+ // The surviving low relief is worn. Read the rounded stone perimeter,
+ // without engraving an unsupported decorative coat of arms.
+ const outline=[[-.29,.12],[-.27,.25],[-.16,.33],[.05,.34],[.24,.27],[.30,.16],[.27,-.04],[.18,-.21],[.04,-.30],[-.11,-.27],[-.23,-.17],[-.30,-.04]];
+ shape(b,K('escudo')('portalShield'),outline,shield,heraldicY,0,.11);
+ ellipsoid(b,K('escudo')('portalShield'),ff.p(doorX+.02,heraldicY,-.488),[.245,.254,.055],35,2);
  for(const x of[-4.92,.12,5.02]){window(b,K('balcones'),ff,x,frontBase+4.42,-.27,1.44,2.52,{balcony:true});window(b,K('fachada'),ff,x,frontBase+8.24,-.27,1.33,1.73);}
- window(b,K('portada'),ff,4.65,frontBase+1.12,-.27,1.56,1.90,{bars:true});
+ window(b,K('portada'),ff,groundWindowX,frontBase+1.12,-.27,1.56,1.90,{bars:true});
  for(const x of[-5.60,-1.83,1.94,5.71])window(b,K('desvan'),ff,x,frontBase+11.73,-.27,.81,1.08);
  for(const x of[-5.75,5.75])ff.box(b,K('fachada')('shadow'),x,frontBase+.24,-.27,.58,.25,.04);
- ff.box(b,K('fachada')('trim'),1.50,frontBase+3.07,-.29,.63,.88,.13);ff.box(b,K('fachada')('brick'),1.50,frontBase+3.07,-.37,.43,.64,.025);
- ff.box(b,K('fachada')('stone'),3.18,frontBase+2.77,-.29,.80,.45,.12);
+ ff.box(b,K('fachada')('trim'),-1.50,frontBase+3.07,-.29,.63,.88,.13);ff.box(b,K('fachada')('brick'),-1.50,frontBase+3.07,-.37,.43,.64,.025);
+ ff.box(b,K('fachada')('stone'),-3.18,frontBase+2.77,-.29,.80,.45,.12);
  for(let j=0;j<4;j++)ff.box(b,K('cornisa')('brick'),0,frontBase+frontHeight-.26+j*.085,-.09-j*.065,frontWidth+.12+j*.075,.07,.48);
  const forecourt=[ff.world(-6.2,-.30),ff.world(6.8,-.30),ff.world(6.8,-2.0),ff.world(-6.2,-2.0)];slab(b,K('acceso','courtyards')('paving'),forecourt,frontBase+.025,.40);
- railing(b,K('acceso','courtyards'),ff.world(-6.2,-1.96),ff.world(-4.1,-1.96),frontBase+.03);railing(b,K('acceso','courtyards'),ff.world(-1.1,-1.96),ff.world(6.8,-1.96),frontBase+.03);
+ railing(b,K('acceso','courtyards'),ff.world(-6.2,-1.96),ff.world(doorX-1.50,-1.96),frontBase+.03);railing(b,K('acceso','courtyards'),ff.world(doorX+1.50,-1.96),ff.world(6.8,-1.96),frontBase+.03);
  for(let i=0;i<3;i++)ff.box(b,K('acceso','courtyards')('paving'),doorX,frontBase-.15-i*.11,-2.08-i*.27,2.75,.20,.32);
  const fc=center(frontPart.poly);tileRoof(roofs,R('tejado-fachada'),frame(fc.x,fc.z,ff.yaw),frontWidth+.56,5.65,frontBase+frontHeight,1.15);
  // The U-shaped parcel is preserved. Its central void is not filled by a solid block.
@@ -201,8 +249,15 @@ export function createBerenguer({heightAt,project=projectDefault,record,visitDat
  const returnFocus=focuses['diana-retorno'];returnFocus.offset=[-1.7,5.4,.7];returnFocus.closeOffset=[-1.5,2.7,.5];returnFocus.fitBounds=false;returnFocus.closeScale=false;returnFocus.bounds=new THREE.Box3(returnFocus.target.clone().add(new THREE.Vector3(-.7,-1.6,-2.5)),returnFocus.target.clone().add(new THREE.Vector3(.7,1.6,2.5)));
 
  // Exterior directions were checked against the complete neighbouring city.
- const exteriorViews=[{"id":"berenguer-portada","target":[-86.9984,62.0335,25.6753],"bounds":[[-89.1795,59.8335,25.3672],[-84.8159,64.2335,26.3633]],"offset":[7.9696,1.3945,-13.8037],"close":[0,0,-4.2]},{"id":"berenguer-escudo","target":[-86.9984,63.8435,25.6553],"bounds":[[-87.5495,63.3335,25.3732],[-86.4458,64.2835,26.3573]],"offset":[0,1.3945,-15.9391],"close":[0,0,-3.4]},{"id":"berenguer-sorolla","target":[-84.4773,66.9335,25.946],"bounds":[[-92.0794,59.8335,25.3379],[-76.8759,74.0335,26.374]],"offset":[7.7274,4.1411,-13.3843],"close":[0,0,-13]},{"id":"berenguer-desvan","target":[-84.4773,72.2335,25.946],"bounds":[[-90.6294,71.4335,25.3428],[-78.1959,72.9835,26.3687]],"offset":[7.9696,1.3945,-13.8037],"close":[0,0,-10]},{"id":"berenguer-anexo","target":[-96.425,63.925,36.36],"bounds":[[-99.4457,62.02,35.7132],[-93.4043,65.83,37.6868]],"offset":[1.0718,15.4548,-4],"close":[0,5.1683,-1.8811]}];
+ const exteriorViews=[{"id":"berenguer-sorolla","target":[-84.4773,66.9335,25.946],"bounds":[[-92.0794,59.8335,25.3379],[-76.8759,74.0335,26.374]],"offset":[7.7274,4.1411,-13.3843],"close":[0,0,-13]},{"id":"berenguer-desvan","target":[-84.4773,72.2335,25.946],"bounds":[[-90.6294,71.4335,25.3428],[-78.1959,72.9835,26.3687]],"offset":[7.9696,1.3945,-13.8037],"close":[0,0,-10]},{"id":"berenguer-anexo","target":[-96.425,63.925,36.36],"bounds":[[-99.4457,62.02,35.7132],[-93.4043,65.83,37.6868]],"offset":[1.0718,15.4548,-4],"close":[0,5.1683,-1.8811]}];
  for(const c of exteriorViews){const f=focuses[c.id],dy=frontBase-59.9335;f.target.fromArray(c.target).add(new THREE.Vector3(0,dy,0));f.bounds=new THREE.Box3(new THREE.Vector3(...c.bounds[0]).add(new THREE.Vector3(0,dy,0)),new THREE.Vector3(...c.bounds[1]).add(new THREE.Vector3(0,dy,0)));f.offset=c.offset;f.closeOffset=c.close;f.fitBounds=true;f.closeScale=false;}
+ for(const [id,Y,half,near] of [['berenguer-portada',2.10,[2.24,2.1,.55],-5.0],['berenguer-escudo',3.99,[.54,.56,.45],-3.75]]){
+  const f=focuses[id],y=frontBase+Y, feature=new THREE.Vector3(...ff.p(doorX,y,-.31));
+  const off=(u,h,v)=>new THREE.Vector3(...ff.p(doorX+u,y+h,v)).sub(feature).toArray();
+  f.target.copy(feature);f.coordinates=geo(feature);
+  f.bounds=new THREE.Box3(feature.clone().sub(new THREE.Vector3(...half)),feature.clone().add(new THREE.Vector3(...half)));
+  f.offset=off(id==='berenguer-portada'?.75:.10,.70,-7.2);f.closeOffset=off(0,.1,near);f.fitBounds=false;f.closeScale=false;
+ }
  focuses['berenguer-patio-arcos'].fov=74;focuses['berenguer-logia'].fov=58;focuses['berenguer-aljibe'].fov=58;
  const planComponents=[
  {id:'fachada',label:'Casa: fachada y desván',period:'house',polygon:frontPart.poly.map(geo)},
