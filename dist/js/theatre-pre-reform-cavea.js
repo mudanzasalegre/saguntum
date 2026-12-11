@@ -1,4 +1,5 @@
 import * as T from '../assets/vendor/three.core.js';
+import {legacyCrownGap} from './theatre-pre-reform-crown.js';
 
 // Dominant plan lines of Almagro AA-013_02 across 16–166 degrees, in metres.
 // They are not a count of original Roman seats. The source also shows
@@ -55,6 +56,7 @@ export function createPreReformTheatreCavea(){
   const a=rad(r0<15?4:r0<25?10:17), b=Math.PI-a;
   const lines=r0<13?[]:r0<17?[90]:r0<23?[42,74,108,140]:[35,63,82,99,120,147];
   const holes=lines.map(deg=>[rad(deg)-.40/r0,rad(deg)+.40/r0]);
+  const crownGap=legacyCrownGap(r0);if(crownGap)holes.push(crownGap);
   ringShape(s,spans(a,b,holes),r0,r1,low,rise,wobble,i);
   for(const [u,v]of holes)ringShape(bed,[[Math.max(a,u),Math.min(v,b)]],r0,r1,low-.12,rise-.12,wobble,i);
  }

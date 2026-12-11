@@ -1,0 +1,7 @@
+# Teatro Romano · encuentro alto de la cávea anterior a 1990
+
+La [planta 1 de Antonio Almagro (AA-013_02)](https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_02) dibuja un paso en el eje alto, con bordes oblicuos y peldaños visibles en un lado. El lado opuesto no tiene un dibujo de escalones equivalente. En las [secciones A](https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_07) y [B](https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_08) se distinguen los niveles del graderío y el encuentro con el remate.
+
+Se modela el paso a partir de la escala del dibujo: aproximadamente entre 30,4 y 34,4 m del centro de la orquesta en el eje longitudinal. Se separan las filas altas que lo atravesaban y se introducen los retornos y machones sin inventar una cubierta. Las alturas y el acabado son interpretativos. La maqueta no certifica que el paso sea practicable ni reproduce el monumento en época romana.
+
+[Detalle del paso en el modelo](./visita15-teatro-remate-alto-3d.webp). Diez comprobaciones verifican por separado el lado escalonado y la banda opuesta; las comprobaciones del graderío siguen pasando. En el Atlas 3D se comprobaron el selector y su retorno al estado actual. Desde el propio modo anterior también se abren las dos referencias de archivo de la visita: la comparativa con el graderío en 1989 y la panorámica de Prósopon. Son enlaces a las publicaciones originales, no copias de las fotos.
