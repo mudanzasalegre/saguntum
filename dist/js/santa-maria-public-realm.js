@@ -58,6 +58,13 @@ export function createSantaMariaPublicRealm({frame,sourceSurfaces=[],project,hei
  const worldPoly=p=>{const q=p.map(v=>world(v.x,v.z));return area(q)<0?q.reverse():q;};
  const geo=p=>{const q=world(p.x,p.z);return[-.278+q.x/(111320*Math.cos(39.679*Math.PI/180)),39.679-q.z/111320];};
  const threshold=base+.12,court=threshold-.60;
+ // Three pale stone risers fan out toward the plaza in the frontal
+ // photograph. Anchor their shape to the unchanged portal and court:
+ // widths and individual finishes are an approximate visual fit.
+ const westDoorX=-1.1,westDoorZ=-27.62;
+ const westApproach=[{z0:-30.4,z1:-29.97,width:7.60},{z0:-29.97,z1:-29.54,width:6.35},{z0:-29.54,z1:-28.96,width:5.25}]
+  .map((t,i,all)=>({...t,x0:westDoorX-t.width/2,x1:westDoorX+t.width/2,y:court+(threshold-court)*(i+1)/all.length}));
+ const westLanding=westApproach.at(-1),westLips=westApproach.map(t=>[t.x0,t.z0,t.x1]);
  // Cross-square stairs follow the four OSM access axes. Wide flights, landings,
  // their exact rises and the transition to the outer street are interpretive.
  const bands=[],flights=[];
@@ -85,13 +92,16 @@ export function createSantaMariaPublicRealm({frame,sourceSurfaces=[],project,hei
   for(const band of bands){const p=strip(connector,band.x0,band.x1);appendPatch('santa-maria-connector-'+band.id,p,band.y);}
   exclusions.push(connectorWorld);
   for(const f of flights)components.push({id:f.id,coordinates:rect(f.x0,-36.8,f.x1,-28.15).map(geo),kind:'stairs',period:'contemporary',interpretive:true,sourceId:f.sourceId});
-  components.push({id:'cervantes-west-threshold',coordinates:rect(-4.2,-30.4,2,-27.62).map(geo),kind:'stairs',period:'interpretation',interpretive:true});
+  const westOutline=westApproach.flatMap(t=>[{x:t.x0,z:t.z0},{x:t.x0,z:t.z1}]);
+  westOutline.push({x:westLanding.x0,z:westDoorZ},{x:westLanding.x1,z:westDoorZ});
+  westOutline.push(...westApproach.slice().reverse().flatMap(t=>[{x:t.x1,z:t.z1},{x:t.x1,z:t.z0}]));
+  components.push({id:'cervantes-west-threshold',coordinates:westOutline.map(geo),kind:'stairs',period:'interpretation',interpretive:true});
  }
  appendPatch('santa-maria-mediodia-platform',south,threshold);
  components.push({id:'mediodia-stone-enclosure',coordinates:south.map(geo),kind:'platform',period:'mixed',interpretive:true});
  components.push({id:'mediodia-cross',coordinates:rect(-25.18,.01,-24.50,.69).map(geo),kind:'cross',period:'mixed',interpretive:true});
  const qa={
-  westernSquare:{sourceWay:'22922651',sourceOutlinePreserved:true,terraces:4,flights:flights.map(f=>({...f,rise:Math.abs(f.left-f.right)})),threshold,centralCourt: court,thresholdTreads:4,levelPolicy:'Door threshold shared with the church; relative terraces and step dimensions interpreted from photographs and OSM stair axes. Outer paving returns to the rendered ground; no new survey elevations are claimed.'},
+  westernSquare:{sourceWay:'22922651',sourceOutlinePreserved:true,terraces:4,flights:flights.map(f=>({...f,rise:Math.abs(f.left-f.right)})),threshold,centralCourt: court,thresholdTreads:westApproach.length,thresholdApproach:{treads:westApproach,center:westDoorX,nosing:westLips,landingEnd:westDoorZ,source:'Ruta monumental, source frame 59018409; relative plan is interpretive'},levelPolicy:'Door threshold shared with the church; relative terraces and step dimensions interpreted from photographs and OSM stair axes. Outer paving returns to the rendered ground; no new survey elevations are claimed.'},
   southEnclosure:{threshold,footprint:southWorld,crossLocal:[-24.84,.35],crossHeightM:2.43,benchHeightAboveThresholdM:.46,entryGaps:2,source:'User photographs; Joanbanjo, Creu i portada sud, 2011',interpretiveDimensions:true},
   pavingOwnership:'Source square replaced once; the connector and south enclosure are subtracted from adjoining paving before rendering.',
   limitations:['Las cotas, anchuras de los tramos, mobiliario y proporciones de los elementos menores se interpretan a partir de las fotografías; no constituyen un levantamiento topográfico.']
@@ -224,14 +234,14 @@ export function createSantaMariaPublicRealm({frame,sourceSurfaces=[],project,hei
     b.quad('stone',wp(a.x,Math.min(y0-.22,ground(p.x,p.z)-.4),a.z),wp(c.x,Math.min(y1-.22,ground(q.x,q.z)-.4),c.z),wp(c.x,y1,c.z),wp(a.x,y0,a.z),'#afa58d');
    }
   }
-  // Four shallow threshold risers, independently recognisable from the plaza's
-  // transverse flights, as in the supplied photographs and Cabrera's plan.
-  for(let i=0;i<4;i++){
-   const y=court+(threshold-court)*(i+1)/4,z=-30.4+i*.36;
-   box(b,'stone',-1.1,(base-1+y)/2,z+.18,6.2, y-(base-1),.36,'#c6bba5');
+  // The three visible tread fronts widen toward Tarongers. Keep the terrace
+  // surface beneath the solid stair, and keep the doorway threshold unchanged.
+  for(const [i,t] of westApproach.entries()){
+   const depth=t.z1-t.z0;
+   box(b,'stone',westDoorX,(base-1+t.y)/2,t.z0+depth/2,t.width,t.y-(base-1),depth,i%2?'#d8ceb9':'#dbd1bc');
   }
   const churchFootprint=frame.footprintLocal||[],floorTriangles=THREE.ShapeUtils.triangulateShape(churchFootprint.map(p=>new THREE.Vector2(p.x,-p.z)),[]).map(t=>worldPoly(t.map(i=>churchFootprint[i])));
-  polygonFloor(b,rect(-4.2,-28.96,2,-27.62),threshold,base-1,'#cdc2ad',floorTriangles);
+  polygonFloor(b,rect(westLanding.x0,westLanding.z1,westLanding.x1,westDoorZ),threshold,base-1,'#c7bfad',floorTriangles);
   const rail=(a,c)=>{
    const count=Math.max(1,Math.ceil(Math.hypot(c.x-a.x,c.z-a.z)/1.5)),tops=[];
    for(let i=0;i<=count;i++){const t=i/count,x=a.x+(c.x-a.x)*t,z=a.z+(c.z-a.z)*t,y=plazaHeight(x,z);box(furniture,'iron',x,y+.46,z,.045,.92,.045,'#3b4644');tops.push([x,y+.94,z]);}
