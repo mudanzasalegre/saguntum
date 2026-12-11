@@ -190,6 +190,17 @@ export function createSalvador({record,project=projectDefault,heightAt,visitData
  hemisphere(db,D('cupula-comunion','chapels'),cf,chapelSpring,cr,cr,'lime');for(const yy of[-.19,-.06])torus(b,K('anillo-comunion','chapels')('trim'),cf,0,chapelSpring+yy,0,cr+.04,.08,1,1,'horizontal');
  // This small dome has dark blue glazed tiles in the street photographs.
  const domeRoofRadius=2.58;hemisphere(rb,R('cupula-exterior','exterior'),cf,base+8.13,domeRoofRadius,2.58,'communionGlaze');for(let i=0;i<64;i++){const a=i*PI/32,pts=[];for(let j=0;j<=20;j++){const t=j*PI/2/20;pts.push(cf.p(Math.cos(a)*Math.cos(t)*domeRoofRadius,base+8.13+Math.sin(t)*2.58+.025,Math.sin(a)*Math.cos(t)*domeRoofRadius));}for(let j=0;j<pts.length-1;j++)rb.beam(R('juntas-cupula','exterior')('communionGlazeSeam'),pts[j],pts[j+1],.025,.82,5);}
+ // Eight pale meridians, distinct from the fine blue tile seams. Seen in
+ // the ICV 2025 orthophoto and in the published view from the Epistle side.
+ // Their profile/width is illustrative; the existing shell is not moved.
+ const domeRibs=R('bandas-cupula','exterior')('trim');
+ for(let i=0;i<8;i++){
+  const az=i*PI/4,at=t=>cf.p(Math.cos(az)*Math.cos(t)*domeRoofRadius,base+8.13+Math.sin(t)*2.58+.040,Math.sin(az)*Math.cos(t)*domeRoofRadius);
+  for(let j=0;j<20;j++){
+   const t0=j*PI/40,t1=(j+1)*PI/40;
+   rb.beam(domeRibs,at(t0),at(t1),.064,1,7);
+  }
+ }
  // The small pale stone finial and its simple metal cross are visible above
  // the blue dome from Aben Bahri. Profiles are interpreted, not survey heights.
  const finialY=base+8.13+2.58,M=R('remate-cupula','exterior');
