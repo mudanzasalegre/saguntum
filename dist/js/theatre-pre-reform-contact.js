@@ -32,8 +32,7 @@ function intersect(ground,cap){
  return Math.abs(area)>1e-6?poly:null;
 }
 export function caveaContactSurface(cavea){
- const index=new Map();
- let accepted=0;
+ const caps=[];
  // The upper crown and arcade are separate architectural hypotheses. Only
  // the seating and the shallow strips beneath its radial breaks count here.
  for(const mesh of [cavea.children[0],cavea.children[2]]){
@@ -56,21 +55,32 @@ export function caveaContactSurface(cavea){
    const [a,b,c]=pa,det=cross(b[0]-a[0],b[1]-a[1],c[0]-a[0],c[1]-a[1]);
    if(Math.abs(det)<1e-7)continue;
    if(det<0)pa.reverse();
-   const cap={pa,level:localY*m[5]+m[13]},bounds=limits(pa);
-   bins(bounds,k=>{if(!index.has(k))index.set(k,[]);index.get(k).push(cap);});accepted++;
+   caps.push({pa,level:localY*m[5]+m[13]});
   }
  }
+ return buildGroundContact(caps);
+}
+export function buildGroundContact(caps){
+ const index=new Map();
+ let L=Infinity,R=-Infinity,T=Infinity,B=-Infinity;
+ for(const cap of caps){
+  const area=limits(cap.pa),[l,t,r,b]=area;
+  L=Math.min(L,l);R=Math.max(R,r);T=Math.min(T,t);B=Math.max(B,b);
+  bins(area,k=>{if(!index.has(k))index.set(k,[]);index.get(k).push(cap);});
+ }
  return {
-  authoredTriangles:accepted,
-  fit(verts,triangles,clearance=.045){
-   const cut=new Float64Array(verts.length/3);let overlaps=0,needed=0;
+  authoredTriangles:caps.length,
+  fit(verts,triangles,clearance=.045,maximumAllowed=Infinity){
+   const cut=new Float64Array(verts.length/3);let overlaps=0,needed=0,ignored=0;
    for(let i=0;i<triangles.length;i+=3){
     const ix=triangles[i],iz=triangles[i+1],iw=triangles[i+2];
     const g=[ix,iz,iw].map(v=>[verts[v*3],verts[v*3+2]]),[a,b,c]=g;
+    const range=limits(g),[l,t,r,bottom]=range;
+    if(r<L||l>R||bottom<T||t>B)continue;
     const dx=b[0]-a[0],dz=b[1]-a[1],ex=c[0]-a[0],ez=c[1]-a[1],det=cross(dx,dz,ex,ez);
     if(Math.abs(det)<1e-8)continue;
     const candidates=new Set();
-    bins(limits(g),key=>{for(const t of index.get(key)||[])candidates.add(t);});
+    bins(range,key=>{for(const t of index.get(key)||[])candidates.add(t);});
     if(!candidates.size)continue;
     const ay=verts[ix*3+1],dy=verts[iz*3+1]-ay,ey=verts[iw*3+1]-ay;
     let excess=0;
@@ -78,14 +88,16 @@ export function caveaContactSurface(cavea){
      const overlap=intersect(g,k.pa);if(!overlap)continue;overlaps++;
      for(const [x,z]of overlap){
       const u=cross(x-a[0],z-a[1],ex,ez)/det,v=cross(dx,dz,x-a[0],z-a[1])/det;
-      excess=Math.max(excess,ay+u*dy+v*ey-k.level+clearance);
+      const ceiling=k.levelAt?k.levelAt(x,z):k.level;
+      excess=Math.max(excess,ay+u*dy+v*ey-ceiling+clearance);
      }
     }
+    if(excess>maximumAllowed){ignored++;continue;}
     if(excess>.001){needed++;for(const j of [ix,iz,iw])cut[j]=Math.max(cut[j],excess);}
    }
    let vertices=0,maxLowering=0;
    for(let i=0;i<cut.length;i++)if(cut[i]){verts[i*3+1]-=cut[i];vertices++;maxLowering=Math.max(maxLowering,cut[i]);}
-   return {overlaps,adjustedFaces:needed,vertices,maxLowering,clearance};
+   return {overlaps,adjustedFaces:needed,vertices,maxLowering,clearance,ignored};
   }
  };
 }

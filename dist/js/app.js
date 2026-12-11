@@ -1,3 +1,4 @@
+import {fitTheatreGraniteTerrain} from './theatre-road-rigola.js';
 import {phoneScreen} from './mobile-entry-policy.js';
 import {phoneDetailPlaces,phoneContextNames,addDistantPlaces} from './atlas-phone-detail.js';
 import {wantsPlan,armAtlasVisit,markRendered,recoverAtlas3D,atlasSafeMode} from './render-session.js';
@@ -875,6 +876,7 @@ async function buildRegion(region,ids,place){
  applySaguntoRoofPhotography(city.buildings,terrain.photo,extended.data.bounds);addToRegion(city.group);
  const {createDoctorPalosEnvelopes}=await import('./sagunto-doctor-palos.js');
  const {utmToAtlas:palosToAtlas}=await import('./sagunto-urban-extension.js');
+ fitTheatreGraniteTerrain(terrain.mesh.geometry,city.roads);
  const palos=createDoctorPalosEnvelopes({T:THREE,projectUtm:(x,z)=>project(...palosToAtlas(x,z)),heightAt:terrain.meshHeightAt,inside:saguntoInside});
  if(palos.children.length)city.buildings.add(palos);
  openPermanentExcavations([terrain.mesh,city.group,monuments.group,sacred.group,civic.group],Object.values(archaeology.sites).flatMap(s=>s.currentMasks||[s.currentMask]).filter(mask=>mask&&mask.permanent!==false));

@@ -1,9 +1,17 @@
+import {buildGroundContact} from './theatre-pre-reform-contact.js';
+
 // Plan EP.08, Z05: only the central theatre-side section near 04-A/B.
 // The two geographic controls set the longitudinal extent; the render's
 // existing pavement determines its lateral placement and triangulated grade.
 export const THEATRE_RIGOLA='theatre-rear-rigola';
 export const THEATRE_RIGOLA_ROAD='163560117';
 export const THEATRE_RIGOLA_WIDTH=.45;
+// EP.08, CC' and CO.02 A: the shallower granite border belongs to the
+// opposite side of the road, facing the slope. Use only the already
+// registered central overlap between Z05 and Z06, not its entire blueprint.
+export const THEATRE_GRANITE_WIDTH=.30;
+const projectedGranite={material:'granite',finish:'interpretive',width:THEATRE_GRANITE_WIDTH};
+
 const frame=[-.27795671425,39.67686986465],c=Math.cos(-.5027),s=Math.sin(-.5027);
 const lonScale=111320*Math.cos(39.679*Math.PI/180);
 const coordinates=(x,z)=>[frame[0]+(x*c+z*s)/lonScale,frame[1]-(-x*s+z*c)/111320];
@@ -64,9 +72,15 @@ export function createTheatreRigola(project){
    const t=clamp((u-s0)/(s1-s0)),l=mix(L0,L1,t),r=mix(R0,R1,t);
    return mix(l,r,v/Math.max(.45,Math.hypot(r[0]-l[0],r[1]-l[1])));
   };
-  const emit=(u,v,l,r,offset,rgb)=>{
-   const poly=[pick(u,l),pick(u,r),pick(v,r),pick(v,l)];
-   for(const triangle of triangles)for(const p of clipRigolaToRoad(poly,triangle,offset))out.push({p,rgb});
+  const emit=(u,v,l,r,offset,rgb,opposite=false)=>{
+   const point=(station,lateral)=>{
+    if(!opposite)return pick(station,lateral);
+    const t=clamp((station-s0)/(s1-s0)),inner=mix(L0,L1,t),outer=mix(R0,R1,t);
+    return mix(outer,inner,lateral/Math.max(.45,Math.hypot(outer[0]-inner[0],outer[1]-inner[1])));
+   };
+   const poly=[point(u,l),point(u,r),point(v,r),point(v,l)];
+   for(const triangle of triangles)for(const p of clipRigolaToRoad(poly,triangle,offset))
+    out.push(opposite?{p,rgb,finish:projectedGranite.material}:{p,rgb});
   };
   // Fine joints are an inlaid mortar colour, not gaps in the carriageway.
   emit(low,high,.008,THEATRE_RIGOLA_WIDTH-.008,.007,[.60,.53,.45]);
@@ -79,6 +93,16 @@ export function createTheatreRigola(project){
     const k=colour(j,row),h=.89+k*.23;
     emit(u,v,row*c+.005,(row+1)*c-.005,.011,[.78*h,.55*h,.40*h]);
    }
+  }
+  // The archival image shows a continuous light border. Relief stays at
+  // asphalt level; nearly flush muted joints only suggest the stone finish.
+  emit(low,high,.008,THEATRE_GRANITE_WIDTH-.005,.008,[.57,.571,.553],true);
+  const graniteStep=.53;
+  for(let n=Math.floor(low/graniteStep);n<Math.ceil(high/graniteStep);n++){
+   const k=colour(n,7),g=.603+k*.045;
+   const a=Math.max(low,n*graniteStep+.003),b=Math.min(high,(n+1)*graniteStep-.003);
+   if(b-a<.002)continue;
+   emit(a,b,.012,THEATRE_GRANITE_WIDTH-.009,.010,[g,g+.005,g-.018],true);
   }
   return high-low;
  };
@@ -105,7 +129,37 @@ export function theatreRigolaMesh(T,triangles){
  geometry.setAttribute('position',new T.Float32BufferAttribute(pos,3));
  geometry.setAttribute('color',new T.Float32BufferAttribute(col,3));geometry.computeVertexNormals();geometry.computeBoundingSphere();
  const material=new T.MeshStandardMaterial({roughness:1,vertexColors:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
- const mesh=new T.Mesh(geometry,material);mesh.name='Carrer Vell · rigola de rodeno junto al Teatro';
- mesh.userData={component:THEATRE_RIGOLA,sourceWay:THEATRE_RIGOLA_ROAD,visualOnly:true};
+ const mesh=new T.Mesh(geometry,material);mesh.name='Carrer Vell · rodeno y granito a ambos lados de la calzada';
+ const graniteFaces=triangles.flatMap((t,i)=>t.finish===projectedGranite.material?[i]:[]);
+ mesh.userData={component:THEATRE_RIGOLA,sourceWay:THEATRE_RIGOLA_ROAD,visualOnly:true,graniteTriangles:graniteFaces.length,graniteFaces};
  mesh.castShadow=false;mesh.receiveShadow=true;return mesh;
+}
+
+// Atlas draws the territory with a 2.5 m triangulated terrain mesh and
+// samples the carriageway independently. On the slope-side edge those
+// surfaces can otherwise interpenetrate. Only accommodate the already
+// authored granite footprint, leave the input DEM and road layout alone.
+export function fitTheatreGraniteTerrain(terrain,roads){
+ const mesh=roads?.children.find(m=>m.userData.component===THEATRE_RIGOLA);
+ const source=mesh?.geometry.attributes.position,ground=terrain?.attributes.position;
+ if(!source||!ground||!terrain.index||!mesh.userData.graniteFaces?.length)return null;
+ const caps=[];
+ for(const face of mesh.userData.graniteFaces){
+  const q=[0,1,2].map(j=>{const i=3*face+j;return[source.getX(i),source.getY(i),source.getZ(i)];});
+  let [a,b,c]=q;
+  let m=X(b[0]-a[0],b[2]-a[2],c[0]-a[0],c[2]-a[2]);
+  if(Math.abs(m)<1e-10)continue;
+  if(m<0){[b,c]=[c,b];m=-m;}
+  const dx=b[0]-a[0],dz=b[2]-a[2],ex=c[0]-a[0],ez=c[2]-a[2];
+  caps.push({pa:[a,b,c].map(plan),levelAt:(x,z)=>{
+   const u=X(x-a[0],z-a[2],ex,ez)/m,v=X(dx,dz,x-a[0],z-a[2])/m;
+   return a[1]+u*(b[1]-a[1])+v*(c[1]-a[1]);
+  }});
+ }
+ const result=buildGroundContact(caps).fit(ground.array,terrain.index.array,.027,.75);
+ if(result.vertices){
+  ground.needsUpdate=true;terrain.computeVertexNormals();terrain.computeBoundingSphere();
+ }
+ mesh.userData.atlasGraniteGround=result;
+ return result;
 }
