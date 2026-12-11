@@ -1070,7 +1070,7 @@
         }
       ],
       "lookFor": "Busca los accesos, pequeños locales y cambios de alineación entre los muros.",
-      "modelNote": "Se conservan los vacíos del registro. Los restos del segundo bloque se sugieren mediante muros bajos tipológicos, sin atribuir a cada tramo una unidad excavada precisa. Cubiertas, muebles y usos exactos de cada habitación no se dan por probados; los objetos son alusiones didácticas.",
+      "modelNote": "Las habitaciones del sector de la calzada se interpretan a partir de las plantas publicadas. En el segundo sector sólo se interpretan trazos documentados de B, con posición aproximada y sin atribuirles una sola fase. El área A no se rellena con muros genéricos.",
       "sourceIds": [
         "po-casas2022",
         "po-anforas2020",
@@ -1281,7 +1281,7 @@
         }
       ],
       "lookFor": "Busca estructuras que cortan o reutilizan alineaciones más antiguas.",
-      "modelNote": "La capa medieval es una lectura diferenciada. En el bloque meridional, los muros bajos son una disposición tipológica orientativa: no se dispone de una planta completa georreferenciada de ese sótano. No se dibuja una tenería demostrada ni se fija la función de cada balsa.",
+      "modelNote": "La capa medieval se distingue por fases. En el bloque meridional se ve la musealización desde el modelo, pero no se dibujan estancias sin una planta registrada. Los muros bajos del sector B se interpretan a partir de la planta, sin darles una fase única ni reconstruir sus alturas. La zona A queda sin ruinas añadidas; el sondeo y la geofísica no se presentan como una excavación completa.",
       "sourceIds": [
         "po-medieval2014",
         "po-excavacion2005",
