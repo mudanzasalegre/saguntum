@@ -1,0 +1,11 @@
+# Teatro Romano · comparación anterior a 1990 en el Simulador
+
+La visita 15 ofrece **Actual / Antes de la reforma**. No es un corte del edificio actual ni una reconstrucción del teatro romano de la Antigüedad. Cambia el conjunto y, dentro de su huella, la representación del suelo. Al comparar desde el exterior se conserva el encuadre. El modo histórico es de observación; las paradas del recorrido y la opción **A pie** devuelven al Teatro actual. Sin 3D se muestra el esquema identificado y el plano de paradas conserva su referencia actual.
+
+## Huella y ladera
+
+Se separan dos contornos: el del conjunto reconstruido y el de la fotografía del suelo. El segundo se amplía sólo lo necesario en el flanco del antiguo museo. Así no se proyecta en la vista anterior la línea blanca del acceso reciente, presente en la ortofoto actual. La comprobación desactivó por separado suelo, calles y vegetación: la línea continua desaparece al quitar el suelo, no al quitar las calles. La ampliación no borra calles, barandillas o edificios tridimensionales de contexto ni los identifica como históricos. Fuera del recinto se conserva el entorno actual.
+
+El suelo usa un recorte tonado del [vuelo interministerial «1977» del Institut Cartogràfic Valencià](https://dadesobertes.gva.es/es/dataset/ortofoto-de-1977-interministerial-de-la-comunitat-valenciana-pancromatica-y-de-25-cm-de-resoluc), licencia Creative Commons Attribution. Vuelos originales de 1976 a 1978; recorte E 733360–733560, N 4395336–4395536, ETRS89 / UTM 30N. La tonalización y la reducción a WebP no representan colores históricos. Si no carga el recorte, se utiliza el suelo neutro sin ampliar la ventana. Las formas siguen la documentación del [modelo anterior a la reforma](./visita15-teatro-anterior-registro.md).
+
+[Actual y anterior a la reforma: misma cámara del Simulador](./visita15-teatro-anterior-simulador.webp). Se comprobaron alternancia, etiquetas del plano, vuelta a la configuración actual, entrada a la parada Proscaenium y cambio a **A pie** en WebGL2; y el esquema y el retorno en modo 2D móvil. Las pruebas geométricas distinguen la ventana de mallas de la extensión fotográfica y comprueban que no aparecen saltos de altura en el borde.

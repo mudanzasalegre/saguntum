@@ -4,7 +4,7 @@ export function terrainMap({world,network,zones,places,image,onPoint}){
   const ctx=canvas.getContext('2d'),base=document.createElement('canvas');let transform,municipal=false,dirty=true,last;
   const local=visitMap(redraw);
   let visitPlace=null,useLocal=false,streetView=null,streetKey='',tiles=null,wide=false;
-  let shiftX=0,shiftZ=0;
+  let shiftX=0,shiftZ=0,contemporaryBase=false;
   function extent(){return useLocal&&local.bounds?local.bounds:municipal?world.bounds:streetView&&!wide?streetView:[1700,-2650,11700,5500];}
   function follow(p,active,stream){
     const cx=Math.round(p.x/60)*60,cz=Math.round(p.z/60)*60;
@@ -84,7 +84,8 @@ export function terrainMap({world,network,zones,places,image,onPoint}){
   };
   function labels(){
     shiftX=0;shiftZ=0;
-    document.getElementById('sim-expand').textContent=document.body.classList.contains('map-only')?(visitPlace?(useLocal?'Ver territorio':'Ver plano de paradas'):(municipal?'Ver territorio':'Ver municipio')):box.classList.contains('expanded')?'Cerrar mapa':useLocal?'Mapa de paradas':'Mapa general';
+    document.getElementById('sim-expand').textContent=document.body.classList.contains('map-only')?(visitPlace?(useLocal?'Ver territorio':'Ver plano de paradas'):(municipal?'Ver territorio':'Ver municipio')):box.classList.contains('expanded')?'Cerrar mapa':useLocal?(contemporaryBase?'Plano actual de paradas':'Mapa de paradas'):'Mapa general';
+    document.getElementById('sim-map').setAttribute('aria-label',contemporaryBase?'Base cartográfica actual, no del estado anterior a 1990. Las paradas abren el Teatro actual.':'Mapa de Sagunto. Pulsa un punto para viajar. El buscador ofrece selección por teclado.');
     document.getElementById('sim-extent').textContent=useLocal?'Ver territorio':municipal?(visitPlace?'Ver paradas':'Ver corredor'):'Ver municipio';
   }
   document.getElementById('sim-extent').onclick=()=>{
@@ -100,6 +101,9 @@ export function terrainMap({world,network,zones,places,image,onPoint}){
     shiftZ=Math.max(north-(t+b)/2,Math.min(south-(t+b)/2,shiftZ-forward*span*dt*.55));
     dirty=true;if(last)draw(...last);
   }
-  return {draw,follow,pan,setVisit(p,stop){visitPlace=p;local.set(p,stop);useLocal=!!p;municipal=false;wide=false;labels();redraw();},
+  return {draw,follow,pan,setContemporaryBase(value){
+    const next=!!value;if(next===contemporaryBase)return;
+    contemporaryBase=next;labels();
+  },setVisit(p,stop){visitPlace=p;local.set(p,stop);useLocal=!!p;municipal=false;wide=false;labels();redraw();},
     close(){box.classList.remove('expanded');document.getElementById('sim-expand').setAttribute('aria-expanded','false');labels();dirty=true;}};
 }

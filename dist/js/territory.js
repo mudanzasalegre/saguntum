@@ -65,6 +65,80 @@ export async function openSimulator({atlasMode=false}={}){
   const core={x:(sag.x+port.x)/2,z:(sag.z+grau.z)/2,anchors:zones,range:Math.max(6100,Math.hypot(port.x-sag.x,grau.z-sag.z)*.94)};
   let nav,buildings,network,heritage,atmosphere,renderer,canopy,tourPanel,selected=null,historical=false;
   let focus2D={...core},budget=1,hour=15,markerButtons=[];
+  let theatreEra='current',theatreEraToken=0;
+  // A separate comparison, not the generic Roman reconstruction or the
+  // cutaway. Reuse styling, without changing the existing circus controls.
+  const theatreToggle=document.createElement('div');theatreToggle.className='sim-circo-modes';theatreToggle.id='sim-theatre-presentation';theatreToggle.setAttribute('role','group');theatreToggle.setAttribute('aria-label','Estado del Teatro Romano');theatreToggle.hidden=true;
+  const theatreCurrent=document.createElement('button'),theatreEarlier=document.createElement('button');
+  for(const [button,id,label] of [[theatreCurrent,'sim-theatre-current','Actual'],[theatreEarlier,'sim-theatre-earlier','Antes de la reforma']]){
+    button.type='button';button.id=id;button.textContent=label;theatreToggle.append(button);
+  }
+  const theatrePlan=document.createElement('figure');theatrePlan.id='sim-theatre-plan';theatrePlan.hidden=true;theatrePlan.style.margin='.45rem 0';
+  $('circo-presentation').after(theatreToggle,theatrePlan);
+  function showTheatreControls(note){
+    const theatre=selected?.id==='theatre',old=theatreEra==='historical';
+    theatreToggle.hidden=!theatre;theatrePlan.hidden=!theatre||!old||!!heritage;
+    theatreCurrent.setAttribute('aria-pressed',String(!old));theatreEarlier.setAttribute('aria-pressed',String(old));
+    theatreEarlier.removeAttribute('aria-busy');
+    map.setContemporaryBase(theatre&&old);
+    if(!theatre)return;
+    const phase=requestedVisitMode(selected,activeStop,cameras.theatre?.[activeStop?.id]?.presentation);
+    const summary=old?(heritage?'Antes de las obras de 1990 · observación, no recorrido a pie. El entorno exterior es actual.':'Esquema del Teatro antes de las obras de 1990 · el mapa territorial es actual.'):phase==='cut'?'Sección de la visita':phase==='historical'?'Reconstrucción histórica':'';
+    $('history').hidden=true;$('era').hidden=!note&&!summary;
+    $('era').textContent=note||summary;
+    if(old&&heritage?.stats.theatreTerrain==='icv1977'&&!note){
+      const credit=document.createElement('a');credit.href='https://dadesobertes.gva.es/es/dataset/ortofoto-de-1977-interministerial-de-la-comunitat-valenciana-pancromatica-y-de-25-cm-de-resoluc';
+      credit.target='_blank';credit.rel='noopener';credit.textContent=' Suelo: ICV, vuelo de 1977, recorte tonado.';$('era').append(credit);
+    }
+    if(!theatrePlan.hidden&&!theatrePlan.firstChild){
+      const img=document.createElement('img');img.src='./assets/data/theatre-pre-reform-plan.svg';img.alt='Esquema de la planta del Teatro antes de las obras de 1990';img.width=280;img.height=175;img.style.cssText='max-width:100%;height:auto;display:block';
+      theatrePlan.append(img);
+    }
+    status.theatreEra=theatreEra;
+    if(old)status.presentationMode='theatre-pre-1990';
+    else status.presentationMode=phase;
+  }
+  function pinEraView(view){
+    if(!view||view.mode!=='orbit')return;
+    nav.frame(new T.Vector3().fromArray(view.target),new T.Vector3().fromArray(view.eye),view.fov,true,true);
+  }
+  function clearTheatreEra(update=true,note,preserveFrame=false){
+    const view=preserveFrame&&theatreEra==='historical'&&nav?.snapshot();
+    ++theatreEraToken;theatreEra='current';status.theatreEra='current';
+    if(heritage)void heritage.setTheatreEarlier(false);
+    if(view)pinEraView(view);
+    if(update)showTheatreControls(note);
+  }
+  async function changeTheatreEra(){
+    const place=selected;
+    if(place?.id!=='theatre'||theatreEra==='historical')return;
+    if(activeStop){select(place,false);writeLink(true);}
+    const token=++theatreEraToken;
+    if(!heritage){
+      if(!status.ready)return;
+      theatreEra='historical';showTheatreControls();return;
+    }
+    if(!flags.heritage){flags.heritage=true;applyFlags();}
+    theatreEarlier.setAttribute('aria-busy','true');
+    try{
+      const pose=await heritage.setTheatreEarlier(true);
+      if(!pose||token!==theatreEraToken||place!==selected)return;
+      theatreEra='historical';
+      const view=nav.snapshot(),eye=new T.Vector3().fromArray(view.eye),pivot=new T.Vector3().fromArray(view.target);
+      const distance=eye.distanceTo(pose.target);
+      // The exact viewpoint is preserved for an exterior overview. A modern
+      // interior viewpoint can end up buried under an older grade.
+      if(nav.mode!=='orbit'||pivot.distanceTo(pose.target)>38||distance<57||distance>530||eye.y<pose.target.y+8){
+        const range=Math.max(150,145*innerHeight/Math.max(260,innerWidth));
+        nav.frame(pose.target,pose.target.clone().addScaledVector(pose.direction,range),38,true,true);
+      }else pinEraView(view);
+      showTheatreControls();
+    }catch(error){
+      if(token===theatreEraToken&&place===selected){clearTheatreEra(true,'No se pudo cargar la maqueta anterior; el Teatro actual sigue disponible.');console.warn('Teatro anterior a 1990 en el Simulador',error);}
+    }finally{if(token===theatreEraToken)theatreEarlier.removeAttribute('aria-busy');}
+  }
+  theatreCurrent.onclick=()=>clearTheatreEra(true,undefined,true);
+  theatreEarlier.onclick=()=>void changeTheatreEra();
   let tier=1,pixelScale=1,peripheralPenalty=0,graphics,solarDate=solarDateInSagunto();
   let lighting='solar',lightPreference='auto',terrainPreference='auto',exterior=false;
   let weather=weatherState();
@@ -111,10 +185,11 @@ export async function openSimulator({atlasMode=false}={}){
     if(url.hash!==location.hash)history[replace?'replaceState':'pushState'](null,'',url);updateAtlasLinks();
   }
   function clear(refresh=true){
+    clearTheatreEra(false);
     if(historical)heritage?.setHistorical(selected.id,false);selected=null;activeStop=null;historical=false;
     status.stop=null;status.stopIndex=0;status.stopCount=0;status.presentationMode=null;
     if(refresh){heritage?.setVisitStop(null,null);map.setVisit(null);nav?.leaveVisit();}
-    $('location').hidden=true;status.selected=null;if(refresh&&presentationReady)applyPresentation();
+    $('location').hidden=true;status.selected=null;showTheatreControls();if(refresh&&presentationReady)applyPresentation();
   }
   function placePose(p,sample){
     if(!sample){
@@ -187,7 +262,7 @@ export async function openSimulator({atlasMode=false}={}){
       $('history').hidden=circus?wholeCircus:!p.historical||!!activeStop;$('history').textContent=circus?'Ver el circo completo':'Reconstrucción histórica';
       $('era').hidden=!['historical','cut'].includes(phase);
       $('era').textContent=phase==='historical'?'Reconstrucción histórica · '+(p.historical?.period||'Interpretación del Atlas'):'Sección de la visita';
-      $('location').hidden=false;
+      $('location').hidden=false;showTheatreControls();
     }
     if(presentationReady)applyPresentation();update2D();
   }
@@ -381,6 +456,9 @@ export async function openSimulator({atlasMode=false}={}){
     }
   }
   function onMode(mode){
+    if(mode==='walk'&&selected?.id==='theatre'&&(theatreEra==='historical'||theatreEarlier.hasAttribute('aria-busy'))){
+      clearTheatreEra(true,'El recorrido a pie usa el Teatro actual.');
+    }
     document.body.dataset.camera=mode;status.mode=mode;
     document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     $('stick').hidden=mode==='orbit';$('altitude').hidden=mode!=='fly';
@@ -405,6 +483,7 @@ export async function openSimulator({atlasMode=false}={}){
   const walkingHeight=(x,z)=>heritage.walkSurface(x,z)??(ground.grade(x,z)+network.walkingHeight(x,z)-heightAt(x,z));
   const heritageCollision=createHeritageCollision(heritage);
   const safe=(x,z,radius=.32,feetY=walkingHeight(x,z))=>{
+    if(heritage.theatreGroundContains(x,z))return false;
     if(sea.mask.isWater(x,z)&&heritage.publicDeckAt(x,z)===null&&network.bridgeHeight(x,z,true)===null)return false;
     return (heritage.historicalDeckAt(x,z)!==null||ground.canStand(x,z,heritage.publicDeckAt(x,z)!==null))&&buildings.safeToWalk(x,z,radius)&&network.safeToWalk(x,z,radius,feetY)&&heritageCollision.safeToWalk(x,z,radius,feetY);
   };
@@ -441,7 +520,7 @@ export async function openSimulator({atlasMode=false}={}){
     ground.showBuildings?.(flags.buildings);
     if(heritage.group.visible!==flags.heritage)buildings.changed();
     buildings.group.visible=flags.buildings;heritage.group.visible=flags.heritage;$('markers').hidden=!flags.labels;
-    if(!flags.heritage){heritage.clear();if(historical)clear();}
+    if(!flags.heritage){clearTheatreEra();heritage.clear();if(historical)clear();}
     else if(selected&&activeStop)heritage.setVisitStop(selected.id,activeStop.id,activeStop,cameras[selected.id]?.[activeStop.id]?.presentation);
     document.querySelectorAll('[data-flag]').forEach(b=>b.checked=flags[b.dataset.flag]);
   }
@@ -493,7 +572,7 @@ export async function openSimulator({atlasMode=false}={}){
     }
     for(const {s,b} of stopPins){
       b.hidden=true;b.setAttribute('aria-current',String(s===activeStop));
-      if(!flags.labels||!flags.heritage||range<45||range>1800||nav.mode!=='orbit')continue;
+      if(!flags.labels||!flags.heritage||theatreEra==='historical'||range<45||range>1800||nav.mode!=='orbit')continue;
       const v=new T.Vector3(s.x,heightAt(s.x,s.z)+1.8,s.z).project(camera);
       const x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2;
       if(v.z<0||v.z>1||x<22||x>innerWidth-22||y<90||y>innerHeight-85||used.some(pt=>Math.hypot(pt[0]-x,pt[1]-y)<38))continue;
@@ -612,7 +691,7 @@ export async function openSimulator({atlasMode=false}={}){
       $('stats').textContent=graphics.backend+' · '+graphics.profile+' · '+status.frameMs+' ms/fotograma · '+status.drawCalls+' llamadas · '+status.triangles.toLocaleString('es-ES')+' triángulos · '+status.geometries+' geometrías · '+status.textures+' texturas'+(status.heapMiB?' · JS '+status.heapMiB+' MiB':'')+(gpuTimer.stats.p50Ms!==null?' · GPU '+gpuTimer.stats.p50Ms.toFixed(1)+' ms (render)':'')+' · carga inicial '+(status.loadMs/1000).toFixed(1)+' s';
       $('engine-detail').textContent=graphics.limits.maxTextureDimension2D+' px de textura máxima · '+graphics.initMs+' ms de arranque · '+graphics.viewport.join(' × ')+' px de render · p95 '+status.frameP95Ms+' ms · '+status.sectors+' sectores · '+(status.fabric.bytes/1048576).toFixed(1)+' MiB de geometría en caché';
       const visit=heritage.stats.visit;
-      const reading=visit?.inspection?'Inspección marina':visit?.section?'Sección de la visita':visit?.mode==='historical'||historical?'Reconstrucción histórica':visit?.interior?'Interior de la visita':'Territorio actual';
+      const reading=theatreEra==='historical'?'Teatro anterior a 1990':visit?.inspection?'Inspección marina':visit?.section?'Sección de la visita':visit?.mode==='historical'||historical?'Reconstrucción histórica':visit?.interior?'Interior de la visita':'Territorio actual';
       const unavailable=selected&&heritage.stats.failures[selected.id];
       const loadingVisit=activeStop&&flags.heritage&&nav.atVisitFrame&&!visit&&heritage.stats.loading;
       const height=Math.round(camera.position.y-heightAt(camera.position.x,camera.position.z));

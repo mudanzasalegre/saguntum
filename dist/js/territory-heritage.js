@@ -50,9 +50,11 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
  scene.add(root);
  let desired=[],pending=false,disposed=false,historical=null,lastKey='',lastCheck=-Infinity;
  let requestedStop=null,nearNative=new Set(),lastApproach=null;
+ let theatreEarlier=null,theatreEarlierToken=0;
+ const theatreEarlierMode=()=>root.visible&&!!theatreEarlier;
  const prefetched=new Map(),warmed=new Map();let warming=0;
  let lastAltitude=0,lastQuality=0,focusX=0,focusZ=0;
- let status={requested:[],loaded:[],loading:false,failures:{},lastPreparation:null};
+ let status={requested:[],loaded:[],loading:false,failures:{},lastPreparation:null,theatreEra:'current',theatreTerrain:null};
  function warm(id,now){
   prefetched.set(id,now+45000);warming++;
   void warmHeritageModel(id,inventory.records).then(ready=>{if(ready)warmed.set(id,performance.now()+45000);})
@@ -72,6 +74,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   if(activeBarriers)return activeBarriers;
   activeBarriers=[];
   for(const [id,item] of loaded){
+   if(theatreEarlierMode()&&id==='theatre')continue;
    const phase=historical===id?'historic':requestedStop?.model===id&&item.setVisitStop?requestedStop.stop:null;
    const hiddenTownHall=item.townHallContext?.visible===false;
    if(!phase&&!hiddenTownHall){if(item.walkBarriers?.length)activeBarriers.push(excavation.clipBarriers(item.walkBarriers));continue;}
@@ -137,11 +140,17 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   roadMasks.update(root.visible?[...loaded.values()]:[]);
  }
  indexClaims();
+ function syncTheatreVisibility(){
+  const item=loaded.get('theatre'),silhouette=low.get('theatre'),shown=!theatreEarlier;
+  if(item)item.group.visible=shown;
+  if(silhouette)silhouette.visible=shown&&!item;
+ }
  function notify(){
   activeBarriers=null;
+  syncTheatreVisibility();
   const townHallContext=loaded.get('glorieta')?.townHallContext;
   if(townHallContext)townHallContext.visible=!loaded.has('ayuntamiento');
-  excavation.set(status.visit?.contextCut);
+  excavation.set(theatreEarlierMode()?theatreEarlier.ground.contextCut:status.visit?.contextCut);
   for(const [id,item] of loaded)item.sectionOccluder.value=requestedStop?.model===id?0:1;
   indexClaims();
   status.loaded=[...loaded.keys()];status.requested=desired.slice();status.loading=pending;
@@ -225,12 +234,55 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   loaded.delete(id);item.disposeVisit?.();releaseModel(item.group);
   if(low.has(id))low.get(id).visible=true;
  }
+ function clearTheatreEarlier(signal=true){
+  ++theatreEarlierToken;
+  const old=theatreEarlier;theatreEarlier=null;status.theatreEra='current';status.theatreTerrain=null;
+  if(!old)return;
+  old.ground.dispose();releaseModel(old.scene.root);
+  syncTheatreVisibility();
+  if(signal)notify();
+ }
+ async function setTheatreEarlier(enabled){
+  if(!enabled){clearTheatreEarlier();return null;}
+  if(disposed||!root.visible||!byId.has('theatre'))return null;
+  if(theatreEarlier)return theatreEarlier.pose;
+  const epoch=++theatreEarlierToken;
+  const [{createPreReformTheatre},{preReformTerritoryGround,loadPreReformTerrainTexture}]=await Promise.all([
+   import('./theatre-pre-reform-assembly.js'),import('./theatre-pre-reform-sim-ground.js')
+  ]);
+  if(disposed||!root.visible||epoch!==theatreEarlierToken)return null;
+  let map=null;
+  try{map=await loadPreReformTerrainTexture();}catch{ /* The schematic ground is still available. */ }
+  if(disposed||!root.visible||epoch!==theatreEarlierToken){map?.dispose();return null;}
+  let old,ground;
+  try{
+   old=createPreReformTheatre({project,heightAt});
+   ground=preReformTerritoryGround(old,heightAt,{map});
+   const target=old.sheet.localToWorld(new THREE.Vector3(0,5,-3));
+   const direction=old.sheet.localToWorld(new THREE.Vector3(-65,48,-60)).sub(target).normalize();
+   const pose={target,direction};
+   theatreEarlier={scene:old,ground,pose};
+   root.add(old.root,ground.mesh);
+   status.theatreEra='historical';status.theatreTerrain=map?'icv1977':'neutral';notify();return pose;
+  }catch(error){
+   if(epoch===theatreEarlierToken&&theatreEarlier)clearTheatreEarlier(false);
+   else{if(ground)ground.dispose();else map?.dispose();if(old)releaseModel(old.root);}
+   throw error;
+  }
+ }
  function clear(){
+  clearTheatreEarlier(false);
   desired=[];nearNative.clear();historical=null;requestedStop=null;status.visit=null;lastApproach=status.approach=null;lastKey='';
   for(const id of [...loaded.keys()])remove(id);
   notify();
  }
- return {places,group:root,get stats(){return status;},get relief(){return root.visible?[...loaded.values()].map(item=>item.relief):[];},
+ return {places,group:root,get stats(){return status;},setTheatreEarlier,get theatreEarlier(){return theatreEarlierMode();},
+  theatreGroundContains(x,z){return theatreEarlierMode()&&theatreEarlier.ground.contains(x,z);},
+  get relief(){
+   if(!root.visible)return [];
+   if(!theatreEarlier)return [...loaded.values()].map(item=>item.relief);
+   return [...loaded].filter(([id])=>id!=='theatre').map(([,item])=>item.relief).concat(theatreEarlier.ground.relief);
+  },
   get walkBarriers(){return walkingBarriers();},
   prepareDestination(place){
    const id=modelId(place),now=performance.now();
@@ -245,6 +297,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   maskRoadMaterial(material,ground=false){roadMasks.apply(material,ground);if(!ground)excavation.material(material);},
   setAtlasLighting(enabled){atlasLighting.value=enabled?1:0;},
   setVisitStop(place,stop,anchor,presentation={}){
+   if(place!=='theatre'||stop)clearTheatreEarlier();
    const record=byId.get(place);
    if(requestedStop?.place===place&&requestedStop.stop===stop)return;
    const previous=requestedStop?.model;
@@ -277,7 +330,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   publicDeckAt(x,z){
    if(status.visit?.place==='circo'&&status.visit.mode==='historical'&&excavation.contains(x,z))return historicalDeckAt(x,z);
    let height=null;
-   if(root.visible)for(const [id,item] of loaded)if(id!==historical){
+   if(root.visible)for(const [id,item] of loaded)if(id!==historical&&(!theatreEarlierMode()||id!=='theatre')){
     const h=heightOnPavement(item.publicDeck,x,z);if(h!==null&&(height===null||h>height))height=h;
    }
    return height;
@@ -285,7 +338,8 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   walkSurface(x,z){
    if(status.visit?.place==='circo'&&status.visit.mode==='historical'&&excavation.contains(x,z))return historicalDeckAt(x,z);
    let height=this.publicDeckAt(x,z);
-   if(root.visible)for(const {pavement} of loaded.values()){
+   if(root.visible)for(const [id,{pavement}] of loaded){
+    if(theatreEarlierMode()&&id==='theatre')continue;
     const h=heightOnPavement(pavement,x,z);if(h!==null&&(height===null||h>height))height=h;
    }
    return height;
