@@ -118,6 +118,54 @@ export function createTheatreRigola(project){
  };
 }
 
+// A single small atlas: irregular stone and mortar below, slightly worn
+// coping in the middle, and a white safe zone for existing road surfaces.
+// Its pores/bed joints are synthetic, never photographs or traced stones.
+export const THEATRE_PARAPET_FINISH=Object.freeze({
+ width:1.28,wall:[.015,.428],coping:[.53,.76],white:[.5,.95],size:256
+});
+const stoneNoise=(i,j,s)=>{const a=Math.sin(i*81.19+j*47.83+s*71.37)*41837.594;return a-Math.floor(a);};
+export function createTheatreParapetFinish(T){
+ const f=THEATRE_PARAPET_FINISH,n=f.size,texels=new Uint8Array(n*n*4),TAU=Math.PI*2;
+ const courses=[0,.123,.285,.435,.584,.769,1];
+ const masonry=courses.slice(1).map((_,r)=>{
+  const widths=Array.from({length:5},(_,i)=>.63+stoneNoise(i,r,64)*1.1);
+  const sum=widths.reduce((x,v)=>x+v,0);let t=0;
+  return {cuts:[0,...widths.map(v=>t+=v/sum)],offset:stoneNoise(r,4,89)};
+ });
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const u=(x+.5)/n,v=(y+.5)/n;
+  let tone=255;
+  if(v<.48){
+   const z=Math.max(0,Math.min(.999999,(v-f.wall[0])/(f.wall[1]-f.wall[0])));
+   // Varied beds and slightly oblique ends. Low contrast avoids a perfect
+   // grid of identical blocks on the existing unmapped masonry.
+   const vv=Math.max(0,Math.min(.999999,z+.015*Math.sin(TAU*(u*3+z))+.009*Math.sin(TAU*(u*7-z*2))));
+   let k=0;while(vv>courses[k+1])k++;
+   const {cuts,offset}=masonry[k],q=u+offset+.026*Math.sin(TAU*(z*2+u*5)),p=q-Math.floor(q);
+   let j=0;while(j<cuts.length-2&&p>cuts[j+1])j++;
+   const jy=Math.min(vv-courses[k],courses[k+1]-vv)*n*.4,jx=Math.min(p-cuts[j],cuts[j+1]-p)*n;
+   const cell=stoneNoise(x>>2,y>>2,22);
+   const seam=Math.max(0,Math.min(1,(Math.min(jy,jx)+(cell-.5)*.8-.45)/1.6));
+   const variation=stoneNoise(j,k,58);
+   tone=182+seam*(40+25*variation)+9*(stoneNoise(x,y,47)-.5)+7*(cell-.5);
+   tone-=11*Math.max(0,Math.sin(TAU*(u*4+z*.71))-.6)*(1-z*.5);
+  }else if(v<.80){
+   const z=(v-f.coping[0])/(f.coping[1]-f.coping[0]),q=(x*.151+y*.13);
+   // Smooth worn cap with restrained mottling, not a row of stone blocks.
+   tone=236+9*(stoneNoise(x,y,45)-.5)+8*(stoneNoise(x>>2,y>>2,8)-.5)+4*Math.sin(q)+3*Math.cos(TAU*(u*7+z*.4));
+  }
+  const i=4*(y*n+x),l=Math.max(0,Math.min(255,Math.round(tone)));
+  texels[i]=l;texels[i+1]=l;texels[i+2]=l;texels[i+3]=255;
+ }
+ const texture=new T.DataTexture(texels,n,n,T.RGBAFormat);
+ texture.name='Carrer Vell · fábrica sintética del pretil bajo';
+ texture.wrapS=T.RepeatWrapping;texture.wrapT=T.ClampToEdgeWrapping;
+ texture.colorSpace=T.SRGBColorSpace;texture.generateMipmaps=true;
+ texture.minFilter=T.LinearMipmapLinearFilter;texture.magFilter=T.LinearFilter;
+ texture.needsUpdate=true;return texture;
+}
+
 function appendLowParapet(out,low,high,pick,edgeHeight,colour){
  const p=THEATRE_LOW_PARAPET,l=Math.max(low,p.range[0]),r=Math.min(high,p.range[1]);
  if(r-l<.002)return;
@@ -127,12 +175,17 @@ function appendLowParapet(out,low,high,pick,edgeHeight,colour){
  const profile=[[face,-p.below],[face,.245],[face-.031,p.top],[back+.032,p.top],[back,.245],[back,-p.below]];
  const wp=(u,[v,h])=>{const [x,z]=pick(u,v);return[x,edgeHeight(u)+h,z];};
  const centre=u=>wp(u,[(face+back)/2,.045]);
- const faceTri=(a,b,c,mid,rgb)=>{
+ const faceTri=(a,b,c,mid,rgb,uv)=>{
   const u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]);
   const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
   if(normal.reduce((t,v,i)=>t+v*v,0)<1e-14)return;
   const outward=a.reduce((t,v,i)=>t+normal[i]*(v-mid[i]),0);
-  out.push({p:outward<0?[a,c,b]:[a,b,c],rgb,finish:'parapet'});
+  out.push({p:outward<0?[a,c,b]:[a,b,c],rgb,finish:'parapet',uv:outward<0?[uv[0],uv[2],uv[1]]:uv});
+ };
+ const finishUV=(u,i,onCoping)=>{
+  const f=THEATRE_PARAPET_FINISH,[v,h]=profile[i];
+  const [lo,hi]=onCoping?f.coping:f.wall;
+  return [u/f.width,lo+(hi-lo)*clamp(onCoping?(v-back)/p.width:(h+p.below)/(.245+p.below))];
  };
  const joint=.56;
  for(let j=Math.floor(l/joint);j<=Math.floor(r/joint);j++){
@@ -141,11 +194,15 @@ function appendLowParapet(out,low,high,pick,edgeHeight,colour){
   const left=profile.map(v=>wp(a,v)),right=profile.map(v=>wp(b,v)),inside=centre((a+b)*.5);
   for(let i=0;i<profile.length-1;i++){
    const k=.95+colour(j,35+i)*.12,colourRGB=(i===2?[.64,.615,.562]:[.56,.538,.489]).map(v=>v*k);
-   faceTri(left[i],right[i],right[i+1],inside,colourRGB);
-   faceTri(left[i],right[i+1],left[i+1],inside,colourRGB);
+   const cap=i>0&&i<4,ul=finishUV(a,i,cap),ur=finishUV(b,i,cap),vr=finishUV(b,i+1,cap),vl=finishUV(a,i+1,cap);
+   faceTri(left[i],right[i],right[i+1],inside,colourRGB,[ul,ur,vr]);
+   faceTri(left[i],right[i+1],left[i+1],inside,colourRGB,[ul,vr,vl]);
   }
   for(const [end,cut]of [[a,left],[b,right]])if(Math.abs(end-p.range[0])<.00001||Math.abs(end-p.range[1])<.00001){
-   for(let i=1;i<cut.length-1;i++)faceTri(cut[0],cut[i],cut[i+1],inside,[.54,.514,.46]);
+   for(let i=1;i<cut.length-1;i++)faceTri(cut[0],cut[i],cut[i+1],inside,[.54,.514,.46],[0,i,i+1].map(k=>{
+    const f=THEATRE_PARAPET_FINISH,[lo,hi]=f.wall,[v,h]=profile[k];
+    return [v/f.width,lo+(hi-lo)*clamp((h+p.below)/(p.top+p.below))];
+   }));
   }
  }
 }
@@ -163,14 +220,21 @@ export function createTheatreRigolaEra(){
 
 export function theatreRigolaMesh(T,triangles){
  if(!triangles.length)return null;
- const geometry=new T.BufferGeometry(),pos=[],col=[];
- for(const {p,rgb} of triangles){
+ const geometry=new T.BufferGeometry(),pos=[],col=[],uvData=[];
+ const withParapet=triangles.some(t=>t.finish==='parapet'&&t.uv);
+ for(const {p,rgb,uv} of triangles){
   const tone=new T.Color().setRGB(...rgb,T.SRGBColorSpace);
-  for(const a of p){pos.push(...a);col.push(tone.r,tone.g,tone.b);}
+  for(const [i,a] of p.entries()){
+   pos.push(...a);col.push(tone.r,tone.g,tone.b);
+   if(withParapet)uvData.push(...(uv?.[i]??THEATRE_PARAPET_FINISH.white));
+  }
  }
  geometry.setAttribute('position',new T.Float32BufferAttribute(pos,3));
  geometry.setAttribute('color',new T.Float32BufferAttribute(col,3));geometry.computeVertexNormals();geometry.computeBoundingSphere();
- const material=new T.MeshStandardMaterial({roughness:1,vertexColors:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+ const finish=withParapet?createTheatreParapetFinish(T):null;
+ if(finish)geometry.setAttribute('uv',new T.Float32BufferAttribute(uvData,2));
+ const material=new T.MeshStandardMaterial({roughness:1,vertexColors:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,map:finish});
+ if(finish)material.addEventListener('dispose',()=>finish.dispose());
  const mesh=new T.Mesh(geometry,material);mesh.name='Carrer Vell · rodeno y granito a ambos lados de la calzada';
  const graniteFaces=triangles.flatMap((t,i)=>t.finish===projectedGranite.material?[i]:[]);
  const parapetFaces=triangles.flatMap((t,i)=>t.finish==='parapet'?[i]:[]);
