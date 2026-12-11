@@ -1,0 +1,67 @@
+{
+  "sourceBranchBase": "0043736b242b820382e61134d18cb4935e9cc34d",
+  "stopWithNoVerifiedImage": "berenguer-patio-superior",
+  "unmodifiedGuideOutsideGalleries": true,
+  "desktopAndMobile": {
+    "plan": {
+      "stops": 18,
+      "embeddedImagesByStop": {
+        "berenguer-conjunto": "conjunto-recinto-2011-joanbanjo.webp",
+        "berenguer-portada": "portada-2011-joanbanjo.webp",
+        "berenguer-escudo": "escudo-portada-2018-joanbanjo.webp",
+        "berenguer-patio-arcos": "patio-arcos-2011-joanbanjo.webp",
+        "berenguer-logia": "galeria-alta-2011-joanbanjo.webp",
+        "berenguer-aljibe": "aljibe-2011-joanbanjo.webp",
+        "berenguer-boveda": "boveda-2011-joanbanjo.webp",
+        "diana-retorno": "diana-retorno-2018-joanbanjo.webp",
+        "berenguer-mirador": "mirador-2011-joanbanjo.webp"
+      },
+      "sourceLinksByStop": {
+        "berenguer-conjunto": 2,
+        "berenguer-patio-arcos": 1,
+        "berenguer-logia": 1,
+        "berenguer-escalera": 1,
+        "diana-conjunto": 1,
+        "diana-aparejo": 1,
+        "diana-fabricas": 1,
+        "diana-interpretaciones": 1,
+        "berenguer-desvan": 1,
+        "berenguer-anexo": 2,
+        "berenguer-sorolla": 2
+      },
+      "loadsOnDemand": true,
+      "externalPhotoRequests": 0,
+      "pageErrors": []
+    },
+    "mobile": {
+      "stops": 18,
+      "embeddedImagesByStop": {
+        "berenguer-conjunto": "conjunto-recinto-2011-joanbanjo.webp",
+        "berenguer-portada": "portada-2011-joanbanjo.webp",
+        "berenguer-escudo": "escudo-portada-2018-joanbanjo.webp",
+        "berenguer-patio-arcos": "patio-arcos-2011-joanbanjo.webp",
+        "berenguer-logia": "galeria-alta-2011-joanbanjo.webp",
+        "berenguer-aljibe": "aljibe-2011-joanbanjo.webp",
+        "berenguer-boveda": "boveda-2011-joanbanjo.webp",
+        "diana-retorno": "diana-retorno-2018-joanbanjo.webp",
+        "berenguer-mirador": "mirador-2011-joanbanjo.webp"
+      },
+      "sourceLinksByStop": {
+        "berenguer-conjunto": 2,
+        "berenguer-patio-arcos": 1,
+        "berenguer-logia": 1,
+        "berenguer-escalera": 1,
+        "diana-conjunto": 1,
+        "diana-aparejo": 1,
+        "diana-fabricas": 1,
+        "diana-interpretaciones": 1,
+        "berenguer-desvan": 1,
+        "berenguer-anexo": 2,
+        "berenguer-sorolla": 2
+      },
+      "loadsOnDemand": true,
+      "externalPhotoRequests": 0,
+      "pageErrors": []
+    }
+  }
+}

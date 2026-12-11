@@ -1,0 +1,11 @@
+# Casa dels Berenguer · detalles y memoria de las paradas
+
+La visita conserva las 18 paradas y sus cámaras. Esta tanda amplía la [primera fototeca](visita05-berenguer-fototeca.md) a 17 fichas con referencias visuales: nueve fotografías mostradas directamente y catorce enlaces. El patio superior se queda sin foto asignada: no se ha podido confirmar una vista propia y no se reutiliza el patio de los arcos como si fuera el mismo.
+
+- **El escudo:** la portada fotografiada en 2018 lleva el encuadre completo para localizar el relieve sobre el arco.
+- **La bóveda:** la foto de 2011 mira hacia el acceso desde la cámara, con la bóveda de mampostería y la pasarela a la vista. No confirma el uso original ni la posibilidad actual de bajar.
+- **Diana:** la esquina fotografiada en 2018 se separa de la imagen del lienzo en el [parte municipal de agosto de 2022](https://aytosagunto.es/es/actualidad/el-ayuntamiento-consolida-y-restaura-el-muro-del-templo-de-diana-y-la-mikve-de-la-casa-dels-berenguer/) y de la foto de archivo del [Plan Director](https://aytosagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=72). Son vistas del resto conservado, no imágenes de un templo reconstruido.
+- **El desván y la plaza:** el frente del [reportaje municipal publicado en 2025](https://aytosagunto.es/es/actualidad/2025-08-04-concluye-la-primera-fase-de-las-obras-en-el-inmueble-anexo-a-la-casa-dels-berenguer/) permite reconocer los vanos altos y el alero. La ficha del [Museo Sorolla](https://ceres.mcu.es/pages/Main?idt=5154&inventary=00258&museum=MSM&table=FMUS) documenta la pintura *Plaza de Sagunto*, hacia 1882. Es otra época y otro encuadre; la pintura no se confunde con una foto.
+- **El mirador:** en la toma de 2011 se distinguen el pequeño balcón, su suelo de tablas y los tejados más allá de la barandilla.
+
+Las cuatro nuevas fotografías integradas son de Joanbanjo: CC BY-SA 3.0 para las de 2011 y CC BY-SA 4.0 para las de 2018. Mantienen su encuadre completo en WebP reducido y llevan crédito, licencia, fecha y enlace al original. Las demás referencias se enlazan, sin incorporarlas como archivos. [Pruebas de escritorio y móvil emulado](../../research/validation-berenguer/fototeca-segunda.json). La revisión arquitectónica continúa.
