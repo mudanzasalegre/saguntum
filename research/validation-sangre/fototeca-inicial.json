@@ -1,0 +1,69 @@
+{
+  "sourceBranchBase": "d91de78537e56509b050c2d028ed59967b27862b",
+  "guideBaseBlob": "bdb9e024a69c92dd8f0869a7abbdca901daab500",
+  "unchangedGuideOutsideGalleries": true,
+  "desktopAndMobile": {
+    "plan": {
+      "stops": 16,
+      "embeddedImagesByStop": {
+        "sangre-conjunto": "fachada-noche-2024-icorresa.webp",
+        "sangre-plaza": "plaza-y-fachada-2017-vinolas.webp",
+        "sangre-escalinata": "escalinata-2011-joanbanjo.webp",
+        "sangre-portada": "portada-2017-vinolas.webp",
+        "sangre-espadana": "espadana-y-alzado-2011-joanbanjo.webp",
+        "sangre-cupula": "cupula-interior-2024-icorresa.webp",
+        "sangre-conservacion": "cupula-exterior-2011-joanbanjo.webp"
+      },
+      "sourceLinksByStop": {
+        "sangre-conjunto": 1,
+        "sangre-espadana": 1,
+        "sangre-nave": 1,
+        "sangre-capillas": 1,
+        "sangre-crucero": 1,
+        "sangre-pechinas": 1,
+        "sangre-presbiterio": 3,
+        "sangre-veracruz": 1,
+        "sangre-sacristia": 1,
+        "sangre-museo": 1,
+        "sangre-conservacion": 1,
+        "sangre-entorno": 1
+      },
+      "loadsOnDemand": true,
+      "externalPhotoRequests": 0,
+      "pageErrors": []
+    },
+    "mobile": {
+      "stops": 16,
+      "embeddedImagesByStop": {
+        "sangre-conjunto": "fachada-noche-2024-icorresa.webp",
+        "sangre-plaza": "plaza-y-fachada-2017-vinolas.webp",
+        "sangre-escalinata": "escalinata-2011-joanbanjo.webp",
+        "sangre-portada": "portada-2017-vinolas.webp",
+        "sangre-espadana": "espadana-y-alzado-2011-joanbanjo.webp",
+        "sangre-cupula": "cupula-interior-2024-icorresa.webp",
+        "sangre-conservacion": "cupula-exterior-2011-joanbanjo.webp"
+      },
+      "sourceLinksByStop": {
+        "sangre-conjunto": 1,
+        "sangre-espadana": 1,
+        "sangre-nave": 1,
+        "sangre-capillas": 1,
+        "sangre-crucero": 1,
+        "sangre-pechinas": 1,
+        "sangre-presbiterio": 3,
+        "sangre-veracruz": 1,
+        "sangre-sacristia": 1,
+        "sangre-museo": 1,
+        "sangre-conservacion": 1,
+        "sangre-entorno": 1
+      },
+      "loadsOnDemand": true,
+      "externalPhotoRequests": 0,
+      "pageErrors": []
+    }
+  },
+  "drawingsInsteadOfInventedPhotos": [
+    "sangre-crucero",
+    "sangre-sacristia"
+  ]
+}
