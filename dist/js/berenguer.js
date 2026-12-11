@@ -513,11 +513,10 @@ sectionWalls.finish(group,resources,textures);db.finish(remains,resources,textur
  focuses['berenguer-conjunto'].target.y=73.0;focuses['berenguer-conjunto'].bounds=allBounds.clone();
  focuses['berenguer-desvan'].target.z=26.0;
  for(const f of Object.values(focuses).filter(f=>f.id.startsWith('diana-'))){let chosen=null;for(let i=0;i<dline.length-1;i++){if(f.id==='diana-retorno'&&i!==2)continue;if(f.id!=='diana-retorno'&&i===2)continue;const a=dline[i],c=dline[i+1],dx=c.x-a.x,dz=c.z-a.z,len=Math.hypot(dx,dz),t=Math.max(0,Math.min(1,((f.target.x-a.x)*dx+(f.target.z-a.z)*dz)/(len*len))),p={x:a.x+dx*t,z:a.z+dz*t},distance=Math.hypot(p.x-f.target.x,p.z-f.target.z);if(!chosen||distance<chosen.distance)chosen={...p,nx:-dz/len,nz:dx/len,distance};}if(chosen){f.target.x=chosen.x+chosen.nx*.48;f.target.z=chosen.z+chosen.nz*.48;}}
- const returnFocus=focuses['diana-retorno'];returnFocus.offset=[-1.7,5.4,.7];returnFocus.closeOffset=[-1.5,2.7,.5];returnFocus.fitBounds=false;returnFocus.closeScale=false;returnFocus.bounds=new THREE.Box3(returnFocus.target.clone().add(new THREE.Vector3(-.7,-1.6,-2.5)),returnFocus.target.clone().add(new THREE.Vector3(.7,1.6,2.5)));
  // These are inspection viewpoints in the model, not visitor routes.
  // Keep the eye on the open side of the main face, avoiding the roofs of the
  // adjacent houses. The return is framed independently of the main plane.
- const dianaViews={"diana-conjunto":{"target":[-72.9,65.02,44.22],"wide":[-68.6,64.8,41.8],"close":[-71.6,64.7,41.2],"portrait":[-68.6,64.95,41.8],"fov":76},"diana-aparejo":{"target":[-71.12,64.14,44.78],"wide":[-69.9,64.8,42.1],"close":[-71.4,64.2,41.55],"portrait":[-69.9,64.8,42.1],"fov":64}};
+ const dianaViews={"diana-conjunto":{"target":[-72.9,65.02,44.22],"wide":[-68.6,64.8,41.8],"close":[-71.6,64.7,41.2],"portrait":[-68.6,64.95,41.8],"fov":76},"diana-aparejo":{"target":[-71.12,64.14,44.78],"wide":[-69.9,64.8,42.1],"close":[-71.4,64.2,41.55],"portrait":[-69.9,64.8,42.1],"fov":64},"diana-retorno":{"target":[-80.42,64.45,46.94],"wide":[-83.9,64.05,44.35],"close":[-83.86,64.32,44.55],"portrait":[-83.9,64.05,44.35],"fov":77},"diana-fabricas":{"target":[-72.5,67.48,44.45],"wide":[-68.8,67.7,41.6],"close":[-68.8,67.5,41.6],"portrait":[-68.8,67.7,41.6],"fov":71},"diana-interpretaciones":{"target":[-73.1,65.9,44.22],"wide":[-72.2,69.0,41.0],"close":[-68.8,68.4,41.6],"portrait":[-68.8,68.4,41.6],"fov":74}};
  for(const [id,v] of Object.entries(dianaViews)){
   const f=focuses[id];
   f.target.fromArray(v.target);

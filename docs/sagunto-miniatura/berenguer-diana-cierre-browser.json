@@ -1,0 +1,703 @@
+{
+  "baseline": "d359aa6ddf70ba1942c1a07dcba3c1b36610b73a",
+  "unchangedGeometryMeshCount": 136,
+  "unchangedIndependentDianaVisit": true,
+  "coordinates": {
+    "diana-retorno": {
+      "before": {
+        "target": [
+          -81.3941,
+          64.1,
+          48.1068
+        ],
+        "ground": 62.8168,
+        "wide": {
+          "eye": [
+            -83.0941,
+            69.5,
+            48.8068
+          ],
+          "fov": 38
+        },
+        "presentation": {
+          "roofOpen": true
+        },
+        "portrait": {
+          "eye": [
+            -83.0941,
+            69.5,
+            48.8068
+          ],
+          "fov": 38
+        }
+      },
+      "after": {
+        "target": [
+          -80.42,
+          64.45,
+          46.94
+        ],
+        "ground": 62.8168,
+        "wide": {
+          "eye": [
+            -83.9,
+            64.05,
+            44.35
+          ],
+          "fov": 77
+        },
+        "presentation": {
+          "roofOpen": true
+        },
+        "portrait": {
+          "eye": [
+            -83.9,
+            64.05,
+            44.35
+          ],
+          "fov": 77
+        }
+      }
+    },
+    "diana-fabricas": {
+      "before": {
+        "target": [
+          -71.7186,
+          68.9,
+          44.1831
+        ],
+        "ground": 62.2189,
+        "wide": {
+          "eye": [
+            -61.7871,
+            82.142,
+            11.0781
+          ],
+          "fov": 38
+        },
+        "presentation": {
+          "roofOpen": true
+        },
+        "portrait": {
+          "eye": [
+            -49.2218,
+            98.8957,
+            -30.8062
+          ],
+          "fov": 38
+        }
+      },
+      "after": {
+        "target": [
+          -72.5,
+          67.48,
+          44.45
+        ],
+        "ground": 62.2189,
+        "wide": {
+          "eye": [
+            -68.8,
+            67.7,
+            41.6
+          ],
+          "fov": 71
+        },
+        "presentation": {
+          "roofOpen": true
+        },
+        "portrait": {
+          "eye": [
+            -68.8,
+            67.7,
+            41.6
+          ],
+          "fov": 71
+        }
+      }
+    },
+    "diana-interpretaciones": {
+      "before": {
+        "target": [
+          -73.5065,
+          65.0,
+          43.5673
+        ],
+        "ground": 61.8381,
+        "wide": {
+          "eye": [
+            -59.835,
+            88.4368,
+            12.3182
+          ],
+          "fov": 38
+        },
+        "presentation": {
+          "roofOpen": true
+        },
+        "portrait": {
+          "eye": [
+            -36.9249,
+            127.7113,
+            -40.0478
+          ],
+          "fov": 38
+        }
+      },
+      "after": {
+        "target": [
+          -73.1,
+          65.9,
+          44.22
+        ],
+        "ground": 61.8381,
+        "wide": {
+          "eye": [
+            -72.2,
+            69.0,
+            41.0
+          ],
+          "fov": 74
+        },
+        "presentation": {
+          "roofOpen": true
+        },
+        "portrait": {
+          "eye": [
+            -68.8,
+            68.4,
+            41.6
+          ],
+          "fov": 74
+        }
+      }
+    }
+  },
+  "defaultRenderedCameras": {
+    "atlas": {
+      "diana-retorno": {
+        "eye": [
+          -83.91088301667209,
+          64.65521605051805,
+          44.34190028356875
+        ],
+        "quaternion": [
+          0.010575090241467444,
+          0.8933529007296181,
+          0.021053027938989343,
+          -0.4487377098472581
+        ],
+        "fov": 77,
+        "visibleMasonryMeshes": 8,
+        "rays": {
+          "samples": 35,
+          "hits": 31
+        }
+      },
+      "diana-fabricas": {
+        "eye": [
+          -68.80000930611637,
+          67.70024923156339,
+          41.600007168224764
+        ],
+        "quaternion": [
+          -0.010400668798832044,
+          0.8970323941244241,
+          0.021139740006726495,
+          0.4413364038603531
+        ],
+        "fov": 71,
+        "visibleMasonryMeshes": 8,
+        "rays": {
+          "samples": 35,
+          "hits": 35
+        }
+      },
+      "diana-interpretaciones": {
+        "eye": [
+          -72.2,
+          68.99999999999999,
+          41
+        ],
+        "quaternion": [
+          -0.04960981267415332,
+          0.9223086238145379,
+          0.36178845735333415,
+          0.12647047501161437
+        ],
+        "fov": 74,
+        "visibleMasonryMeshes": 8,
+        "rays": {
+          "samples": 35,
+          "hits": 34
+        }
+      }
+    },
+    "sim": {
+      "diana-retorno": {
+        "eye": [
+          3367.161310014233,
+          63.831414264185696,
+          -625.666876785689
+        ],
+        "quaternion": [
+          -0.021283447297713316,
+          0.885312496214831,
+          -0.04072109910775962,
+          -0.4627208564614808
+        ],
+        "fov": 77,
+        "visibleMasonryMeshes": 8,
+        "rays": {
+          "samples": 35,
+          "hits": 30
+        }
+      },
+      "diana-fabricas": {
+        "eye": [
+          3382.195867156867,
+          67.69371513317128,
+          -628.8678958642749
+        ],
+        "quaternion": [
+          -0.010086364345636891,
+          0.9032111101398983,
+          0.02125794586667786,
+          0.4285511119010998
+        ],
+        "fov": 71,
+        "visibleMasonryMeshes": 8,
+        "rays": {
+          "samples": 35,
+          "hits": 35
+        }
+      },
+      "diana-interpretaciones": {
+        "eye": [
+          3378.932235983755,
+          69.19522489748398,
+          -629.3399872073405
+        ],
+        "quaternion": [
+          -0.05246963327215504,
+          0.9222699198382477,
+          0.35837426927886484,
+          0.1350296843833887
+        ],
+        "fov": 74,
+        "visibleMasonryMeshes": 8,
+        "rays": {
+          "samples": 35,
+          "hits": 35
+        }
+      }
+    }
+  },
+  "routes": {
+    "atlas": {
+      "out": [
+        {
+          "id": "berenguer-conjunto",
+          "selected": "berenguer-conjunto",
+          "hash": "#berenguer/berenguer-conjunto",
+          "simulator": "#simulador/berenguer/berenguer-conjunto"
+        },
+        {
+          "id": "berenguer-portada",
+          "selected": "berenguer-portada",
+          "hash": "#berenguer/berenguer-portada",
+          "simulator": "#simulador/berenguer/berenguer-portada"
+        },
+        {
+          "id": "berenguer-escudo",
+          "selected": "berenguer-escudo",
+          "hash": "#berenguer/berenguer-escudo",
+          "simulator": "#simulador/berenguer/berenguer-escudo"
+        },
+        {
+          "id": "berenguer-patio-arcos",
+          "selected": "berenguer-patio-arcos",
+          "hash": "#berenguer/berenguer-patio-arcos",
+          "simulator": "#simulador/berenguer/berenguer-patio-arcos"
+        },
+        {
+          "id": "berenguer-logia",
+          "selected": "berenguer-logia",
+          "hash": "#berenguer/berenguer-logia",
+          "simulator": "#simulador/berenguer/berenguer-logia"
+        },
+        {
+          "id": "berenguer-escalera",
+          "selected": "berenguer-escalera",
+          "hash": "#berenguer/berenguer-escalera",
+          "simulator": "#simulador/berenguer/berenguer-escalera"
+        },
+        {
+          "id": "berenguer-patio-superior",
+          "selected": "berenguer-patio-superior",
+          "hash": "#berenguer/berenguer-patio-superior",
+          "simulator": "#simulador/berenguer/berenguer-patio-superior"
+        },
+        {
+          "id": "berenguer-aljibe",
+          "selected": "berenguer-aljibe",
+          "hash": "#berenguer/berenguer-aljibe",
+          "simulator": "#simulador/berenguer/berenguer-aljibe"
+        },
+        {
+          "id": "berenguer-boveda",
+          "selected": "berenguer-boveda",
+          "hash": "#berenguer/berenguer-boveda",
+          "simulator": "#simulador/berenguer/berenguer-boveda"
+        },
+        {
+          "id": "diana-conjunto",
+          "selected": "diana-conjunto",
+          "hash": "#berenguer/diana-conjunto",
+          "simulator": "#simulador/berenguer/diana-conjunto"
+        },
+        {
+          "id": "diana-aparejo",
+          "selected": "diana-aparejo",
+          "hash": "#berenguer/diana-aparejo",
+          "simulator": "#simulador/berenguer/diana-aparejo"
+        },
+        {
+          "id": "diana-retorno",
+          "selected": "diana-retorno",
+          "hash": "#berenguer/diana-retorno",
+          "simulator": "#simulador/berenguer/diana-retorno"
+        },
+        {
+          "id": "diana-fabricas",
+          "selected": "diana-fabricas",
+          "hash": "#berenguer/diana-fabricas",
+          "simulator": "#simulador/berenguer/diana-fabricas"
+        },
+        {
+          "id": "diana-interpretaciones",
+          "selected": "diana-interpretaciones",
+          "hash": "#berenguer/diana-interpretaciones",
+          "simulator": "#simulador/berenguer/diana-interpretaciones"
+        },
+        {
+          "id": "berenguer-desvan",
+          "selected": "berenguer-desvan",
+          "hash": "#berenguer/berenguer-desvan",
+          "simulator": "#simulador/berenguer/berenguer-desvan"
+        },
+        {
+          "id": "berenguer-anexo",
+          "selected": "berenguer-anexo",
+          "hash": "#berenguer/berenguer-anexo",
+          "simulator": "#simulador/berenguer/berenguer-anexo"
+        },
+        {
+          "id": "berenguer-sorolla",
+          "selected": "berenguer-sorolla",
+          "hash": "#berenguer/berenguer-sorolla",
+          "simulator": "#simulador/berenguer/berenguer-sorolla"
+        },
+        {
+          "id": "berenguer-mirador",
+          "selected": "berenguer-mirador",
+          "hash": "#berenguer/berenguer-mirador",
+          "simulator": "#simulador/berenguer/berenguer-mirador"
+        }
+      ],
+      "completion": "#berenguer",
+      "selected": null,
+      "selectedNewScene": {
+        "selected": "berenguer-aljibe",
+        "readingMode": "materials",
+        "sectionOpen": true,
+        "visit": {
+          "tab": "visit",
+          "selected": "berenguer-aljibe",
+          "visited": [
+            "berenguer-conjunto",
+            "berenguer-portada",
+            "berenguer-escudo",
+            "berenguer-patio-arcos",
+            "berenguer-logia",
+            "berenguer-escalera",
+            "berenguer-patio-superior",
+            "berenguer-aljibe",
+            "berenguer-boveda",
+            "diana-conjunto",
+            "diana-aparejo",
+            "diana-retorno",
+            "diana-fabricas",
+            "diana-interpretaciones",
+            "berenguer-desvan",
+            "berenguer-anexo",
+            "berenguer-sorolla",
+            "berenguer-mirador"
+          ],
+          "total": 18,
+          "active": true,
+          "complete": true,
+          "sectionOpen": true,
+          "presentationMode": "current"
+        },
+        "geometry": {
+          "sourceBuildings": 6,
+          "interiorCourtyards": 2,
+          "levelsAtDifferentHeights": true,
+          "segmentalArcades": 2,
+          "retainedAnnexArches": 2,
+          "ancientBlocks": 70,
+          "ancientWallHeight": 4,
+          "subterraneanChambers": 1,
+          "stops": 18,
+          "meshes": 136,
+          "triangles": 100433,
+          "modelVersion": "v14",
+          "sourceKeys": [
+            "bg-turismo",
+            "bg-skrq",
+            "bg-conservacion2022",
+            "bg-anexo2025",
+            "bg-aranegui1992",
+            "bg-martinez2012",
+            "bg-osm",
+            "bg-catastro",
+            "bg-terreno"
+          ],
+          "survey": false,
+          "context": {
+            "buildingParts": 23,
+            "parentParcels": 9,
+            "footprintsPreserved": true,
+            "courtyards": 0,
+            "sourceHeight": 0,
+            "ignHeight": 12,
+            "storeyHeight": 11,
+            "fallbackHeight": 0,
+            "streetSamples": 396,
+            "roofCorrections": 0,
+            "maximumRoofCorrectionM": 0,
+            "preservedSantaMaria": true,
+            "preservedPlazaMayor": true,
+            "preservedJuderia": true,
+            "preservedCalvario": true
+          }
+        }
+      },
+      "errors": [],
+      "successor": {
+        "from": "#berenguer/berenguer-aljibe",
+        "to": "#sangre/sangre-conjunto",
+        "simulatorLink": "#simulador/sangre/sangre-conjunto"
+      }
+    },
+    "sim": {
+      "stops": [
+        {
+          "id": "berenguer-conjunto",
+          "stop": "berenguer-conjunto",
+          "selected": "berenguer-conjunto",
+          "hash": "#simulador/berenguer/berenguer-conjunto",
+          "atlas": "#berenguer/berenguer-conjunto",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-portada",
+          "stop": "berenguer-portada",
+          "selected": "berenguer-portada",
+          "hash": "#simulador/berenguer/berenguer-portada",
+          "atlas": "#berenguer/berenguer-portada",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-escudo",
+          "stop": "berenguer-escudo",
+          "selected": "berenguer-escudo",
+          "hash": "#simulador/berenguer/berenguer-escudo",
+          "atlas": "#berenguer/berenguer-escudo",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-patio-arcos",
+          "stop": "berenguer-patio-arcos",
+          "selected": "berenguer-patio-arcos",
+          "hash": "#simulador/berenguer/berenguer-patio-arcos",
+          "atlas": "#berenguer/berenguer-patio-arcos",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-logia",
+          "stop": "berenguer-logia",
+          "selected": "berenguer-logia",
+          "hash": "#simulador/berenguer/berenguer-logia",
+          "atlas": "#berenguer/berenguer-logia",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-escalera",
+          "stop": "berenguer-escalera",
+          "selected": "berenguer-escalera",
+          "hash": "#simulador/berenguer/berenguer-escalera",
+          "atlas": "#berenguer/berenguer-escalera",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-patio-superior",
+          "stop": "berenguer-patio-superior",
+          "selected": "berenguer-patio-superior",
+          "hash": "#simulador/berenguer/berenguer-patio-superior",
+          "atlas": "#berenguer/berenguer-patio-superior",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-aljibe",
+          "stop": "berenguer-aljibe",
+          "selected": "berenguer-aljibe",
+          "hash": "#simulador/berenguer/berenguer-aljibe",
+          "atlas": "#berenguer/berenguer-aljibe",
+          "pose": true,
+          "section": true,
+          "interior": false
+        },
+        {
+          "id": "berenguer-boveda",
+          "stop": "berenguer-boveda",
+          "selected": "berenguer-boveda",
+          "hash": "#simulador/berenguer/berenguer-boveda",
+          "atlas": "#berenguer/berenguer-boveda",
+          "pose": true,
+          "section": true,
+          "interior": false
+        },
+        {
+          "id": "diana-conjunto",
+          "stop": "diana-conjunto",
+          "selected": "diana-conjunto",
+          "hash": "#simulador/berenguer/diana-conjunto",
+          "atlas": "#berenguer/diana-conjunto",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "diana-aparejo",
+          "stop": "diana-aparejo",
+          "selected": "diana-aparejo",
+          "hash": "#simulador/berenguer/diana-aparejo",
+          "atlas": "#berenguer/diana-aparejo",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "diana-retorno",
+          "stop": "diana-retorno",
+          "selected": "diana-retorno",
+          "hash": "#simulador/berenguer/diana-retorno",
+          "atlas": "#berenguer/diana-retorno",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "diana-fabricas",
+          "stop": "diana-fabricas",
+          "selected": "diana-fabricas",
+          "hash": "#simulador/berenguer/diana-fabricas",
+          "atlas": "#berenguer/diana-fabricas",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "diana-interpretaciones",
+          "stop": "diana-interpretaciones",
+          "selected": "diana-interpretaciones",
+          "hash": "#simulador/berenguer/diana-interpretaciones",
+          "atlas": "#berenguer/diana-interpretaciones",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-desvan",
+          "stop": "berenguer-desvan",
+          "selected": "berenguer-desvan",
+          "hash": "#simulador/berenguer/berenguer-desvan",
+          "atlas": "#berenguer/berenguer-desvan",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-anexo",
+          "stop": "berenguer-anexo",
+          "selected": "berenguer-anexo",
+          "hash": "#simulador/berenguer/berenguer-anexo",
+          "atlas": "#berenguer/berenguer-anexo",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-sorolla",
+          "stop": "berenguer-sorolla",
+          "selected": "berenguer-sorolla",
+          "hash": "#simulador/berenguer/berenguer-sorolla",
+          "atlas": "#berenguer/berenguer-sorolla",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-mirador",
+          "stop": "berenguer-mirador",
+          "selected": "berenguer-mirador",
+          "hash": "#simulador/berenguer/berenguer-mirador",
+          "atlas": "#berenguer/berenguer-mirador",
+          "pose": true,
+          "section": false,
+          "interior": false
+        }
+      ],
+      "errors": [],
+      "successor": {
+        "from": "#simulador/berenguer/berenguer-mirador",
+        "to": "#simulador/sangre/sangre-conjunto",
+        "atlasLink": "http://127.0.0.1:8815/#sangre/sangre-conjunto"
+      }
+    }
+  },
+  "mobile": {
+    "ready": true,
+    "presentation": "atlas-movil",
+    "mode": "3d",
+    "selected": "berenguer",
+    "stop": "berenguer-conjunto",
+    "places": 37,
+    "graphics": {
+      "backend": "Canvas 2D · proyección de malla",
+      "triangleCount": 1078,
+      "profile": "móvil"
+    },
+    "mobileOptions": 18,
+    "planAndMeshSameStop": true,
+    "meshBytes": 7222,
+    "stage": "bg-diana-view"
+  },
+  "raysAreFrustumIntersectionNotOcclusionTests": true,
+  "visibleReturnScope": "Framing is an interpretation and shows the visible portion. It does not expose a path or reconstruct a missing length."
+}
