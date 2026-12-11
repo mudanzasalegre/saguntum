@@ -395,7 +395,8 @@
         "teatro-arqueologia-1993",
         "teatro-portaceli-1993",
         "teatro-man-monumento-2026",
-        "teatro-fotos-turisme"
+        "teatro-fotos-turisme",
+        "teatro-foto-frente-2020-pve"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -426,6 +427,11 @@
             "label": "Consultar la planta y la excavación del teatro",
             "url": "https://revistas.um.es/car/article/download/68181/65651/283861",
             "note": "Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."
+          },
+          {
+            "label": "Ver el frente del escenario desde el graderío",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_20200225_PvE_(Q3896297).jpg",
+            "note": "Pieter van Everdingen, 25 de febrero de 2020, CC BY-SA 4.0; se distinguen los dos tramos de peldaños junto a la orchestra."
           }
         ]
       }
@@ -1070,7 +1076,8 @@
         "teatro-arqueologia-1993",
         "teatro-proyecto-1993",
         "teatro-casa-arquitectura",
-        "teatro-fotos-turisme"
+        "teatro-fotos-turisme",
+        "teatro-foto-frente-2020-pve"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1090,7 +1097,21 @@
       "fitBounds": false,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/frente-escena-2020-pve.webp",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_20200225_PvE_(Q3896297).jpg",
+            "width": 1500,
+            "height": 357,
+            "alt": "Pilastras de ladrillo coronadas de piedra clara y, entre ellas, los dos tramos de peldaños del frente del escenario.",
+            "author": "Pieter van Everdingen",
+            "dateLabel": "25 de febrero de 2020",
+            "caption": "Detalle del frente del tablado: los lados son lisos y los salientes se agrupan entre los dos huecos con peldaños. Recorte en WebP de la fotografía original. No acredita el acceso físico actual.",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "kind": "reference"
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Consultar las fotos y planos de la rehabilitación",
@@ -2227,6 +2248,17 @@
       "year": 2007,
       "locator": "Memoria 2007, p. 82 (antes); p. 83 (después)",
       "note": "La p. 82 muestra una panorámica en color del graderío, los estribos, los accesos y la ladera. La toma no lleva año, sólo la identificación anterior a las obras. La p. 83 muestra el Teatro ya rehabilitado; consulta externa.",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "teatro-foto-frente-2020-pve",
+      "title": "Frente del escenario y graderío en febrero de 2020",
+      "author": "Pieter van Everdingen",
+      "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_20200225_PvE_(Q3896297).jpg",
+      "type": "fotografía de referencia con licencia abierta",
+      "year": 2020,
+      "locator": "25 de febrero de 2020; ladrillo, remate y dos tramos de peldaños al pie de la tarima",
+      "note": "La foto acredita la posición y composición de los dos huecos, no sus cotas exactas ni el acceso actual. El Atlas muestra un recorte en WebP, con atribución y la licencia CC BY-SA 4.0.",
       "accessed": "2026-12-11"
     }
   ],

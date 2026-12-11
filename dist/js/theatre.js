@@ -18,6 +18,14 @@ const PERIODS=[
  {id:'interpretation',label:'Esquema arqueológico interpretado',color:'#929ba0'}
 ];
 const COLORS=Object.fromEntries(PERIODS.map(p=>[p.id,p.color]));
+// Front-facing archive photograph and the independent P. van Everdingen
+// view of 25 Feb 2020. These are photo-scaled models, not measured stairs.
+export const PROSCAENIUM_FACING=Object.freeze({
+ deckY:1.20,sillY:.075,z:-3.0,span:[-22,22],
+ stairs:[-11.2,11.2],clearWidth:1.12,riseCount:5,run:1.58,
+ pilasters:[[-12.22,.78],[-10.19,.92],[-8.75,.90],[-6.35,.97],[-4.82,.94],[-3.29,.89],[-.73,.91],[1.68,.92],[3.10,.88],[4.96,.89],[6.55,.88],[8.58,.91],[10.13,.86],[12.15,.84]]
+});
+
 const COMPONENTS={
  'teatro-conjunto':[],
  'teatro-aditus-oriental':['aditus-oriental'],
@@ -131,6 +139,7 @@ const MATERIALS={
  metal:{color:'#434c48',roughness:.65,metalness:.45},
  timber:{color:'#a17d52',roughness:.91},
  stageTimber:{color:'#fff8f1',roughness:.88,map:'stageTimber'},
+ stageFacingBrick:{color:'#e4d4b8',roughness:.94,map:'brick'},
  archaeology:{color:'#c5b69b',roughness:1,map:'masonry'},
  rail:{color:'#d5d6c8',roughness:.7,metalness:.27},
  rock:{color:'#a8a294',roughness:1},
@@ -145,11 +154,12 @@ class Batch{
   const n=g.index?g.toNonIndexed():g;if(!n.attributes.normal)n.computeVertexNormals();
   let batch=this.parts.get(key);if(!batch){batch={p:[],n:[],u:[],c:[]};this.parts.set(key,batch);}
   const p=n.attributes.position,no=n.attributes.normal,v=new THREE.Vector3(),norm=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(transform);
+  const uvScale=key.endsWith('|stageFacingBrick')?1.95:3.8;
   for(let i=0;i<p.count;i++){
    v.fromBufferAttribute(p,i).applyMatrix4(transform);norm.fromBufferAttribute(no,i).applyMatrix3(nm).normalize();
    batch.p.push(v.x,v.y,v.z);batch.n.push(norm.x,norm.y,norm.z);
    const ax=Math.abs(norm.x),ay=Math.abs(norm.y),az=Math.abs(norm.z);
-   batch.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/3.8,(ay>ax&&ay>az?v.z:v.y)/3.8);
+   batch.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/uvScale,(ay>ax&&ay>az?v.z:v.y)/uvScale);
    batch.c.push(tint,tint,tint);
   }
   if(n!==g)n.dispose();
@@ -164,7 +174,7 @@ class Batch{
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:kind==='stageTimber'?.005:kind==='brick'?.018:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -416,8 +426,28 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  b.box(stageKey,0,1.03,-6.2,44,.34,6.4);
  // The common 3.8 m world UV spans the main deck and all three
  // concavities. Timber courses run parallel to the stage's front edge.
- b.box(K('proscaenium','contemporary','limestone'),0,.57,-2.94,44,1.1,.22);
- for(let x=-21.6;x<22;x+=1.18)b.box(K('proscaenium','contemporary','limestone'),x,.62,-2.78,.19,1.14,.24,0,.94);
+ // The low brick frontage does not present identical piers to the ends.
+ // In both photographs the differentiated central stretch has two stairs
+ // with gaps in the coping and pilaster groups set at irregular intervals.
+ const face=PROSCAENIUM_FACING,wall=K('proscaenium','contemporary','stageFacingBrick'),cap=K('proscaenium','contemporary','limestone');
+ const [stageLeft,stageRight]=face.span,[leftStair,rightStair]=face.stairs,half=face.clearWidth/2;
+ for(const [a,d] of [[stageLeft,leftStair-half],[leftStair+half,rightStair-half],[rightStair+half,stageRight]]){
+  const x=(a+d)*.5,w=d-a;
+  b.box(wall,x,.53,face.z-.035,w,1.02,.24,0,.98);
+  b.box(cap,x,1.10,face.z-.012,w,.21,.27,0,.98);
+ }
+ for(const [x,w] of face.pilasters){
+  b.box(wall,x,.523,face.z+.18,w,1.015,.45,0,.96+noise(x)*.04);
+  b.box(cap,x,1.102,face.z+.18,w+.06,.199,.48,0,1.0);
+ }
+ for(const x of face.stairs)for(let i=0;i<face.riseCount;i++){
+  const h=(i+1)*(face.deckY-face.sillY)/face.riseCount,d=face.run/face.riseCount;
+  b.box(cap,x,face.sillY+h/2,face.z+face.run-(i+.5)*d,face.clearWidth,h,d+.009,0,.97);
+ }
+ // Both steps meet the pale forecourt, including the part just beyond
+ // the old flat orchestra clipping rectangle. Do not leave a terrain slit.
+ for(const x of face.stairs)b.box(K('orchestra','contemporary','paving'),x,face.sillY-.13,face.z+face.run,.2+face.clearWidth,.26,1.52,0,.97);
+ qa.rehabilitation.prosceniumFacing={...face,physicalAccessNotVerified:true,gateStateNotInferred:true};
 
  // The real scaenae frons is a low, three-exedra construction. The tall plane
  // belongs to the rear service body, with two freestanding piers and galleries
