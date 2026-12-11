@@ -38,12 +38,41 @@ function makeTexture(kind){
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
 }
 
+// Procedural irregular stone, not photography. The type and direction were
+// compared to the dated public photographs of the threshold and Sang Vella.
+const authoredSetts=k=>k==='setts-castell'||k==='setts-sang';
+function walkingStone(kind){
+ const c=document.createElement('canvas'),s=512,nx=23,ny=25;c.width=c.height=s;
+ const ctx=c.getContext('2d'),dx=s/nx,dy=s/ny;
+ const loop=(i,n)=>(i%n+n)%n, h=(x,y,k=0)=>noise(loop(x,nx)*113+loop(y,ny)*447+173+k*631);
+ const cool=kind==='setts-sang';
+ ctx.fillStyle=cool?'#89857b':'#868176';ctx.fillRect(0,0,s,s);
+ for(let j=-1;j<ny+1;j++)for(let i=-1;i<nx+1;i++){
+  const a=h(i,j),b=h(i,j,1),e=h(i,j,2),
+   x=(i+(Math.sin(j/ny*Math.PI*4)*.26)+.5)*dx,y=(j+.5)*dy,
+   left=dx*(.38+.07*a),ry=dy*(.38+.07*b),skew=(e-.5)*7;
+  const points=[[-left*.61,-ry], [left*.65+skew,-ry*1.04],[left,-ry*.52],
+   [left*.94,ry*.65],[left*.52,ry],[-left*.64,ry*.95],[-left,ry*.56],[-left*1.03,-ry*.53]];
+  ctx.beginPath();for(let n=0;n<points.length;n++){
+   const [u,v]=points[n],px=x+u+(h(i,j,3+n)-.5)*3.2,py=y+v+(h(i,j,17+n)-.5)*3.2;
+   if(n===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+  }ctx.closePath();
+  const warmth=cool?13:24,L=(cool?49:42)+a*22+(b>.92?4:0),S=(cool?6:9)+(e>.85?10:4)*b;
+  ctx.fillStyle=`hsl(${warmth+e*16},${S}%,${L}%)`;ctx.fill();
+  ctx.strokeStyle='rgba(59,49,42,.35)';ctx.lineWidth=1.1;ctx.stroke();
+ }
+ for(let i=0;i<7400;i++){
+  ctx.fillStyle=i%2?'rgba(26,22,18,.10)':'rgba(250,248,237,.11)';
+  ctx.fillRect(noise(i+651)*s,noise(i+319)*s,.65+noise(i+55)*1.5,.65+noise(i+188)*1.4);
+ }
+ const t=new THREE.CanvasTexture(c);t.name=kind+'-procedural';t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
+}
 class Batch{
  constructor(){this.parts=new Map();}
  triangle(kind,a,b,c,tint='#ffffff'){
   const col=color(tint);let d=this.parts.get(kind);if(!d){d={p:[],u:[],c:[]};this.parts.set(kind,d);}
   const n=new THREE.Vector3().subVectors(new THREE.Vector3(...b),new THREE.Vector3(...a)).cross(new THREE.Vector3().subVectors(new THREE.Vector3(...c),new THREE.Vector3(...a)));
-  const horizontal=Math.abs(n.y)>=Math.max(Math.abs(n.x),Math.abs(n.z)),alongX=Math.abs(n.z)>=Math.abs(n.x),repeat=kind==='paving'?2.4:kind==='tile'?3:4;
+  const horizontal=Math.abs(n.y)>=Math.max(Math.abs(n.x),Math.abs(n.z)),alongX=Math.abs(n.z)>=Math.abs(n.x),repeat=authoredSetts(kind)?2.84:kind==='paving'?2.4:kind==='tile'?3:4;
   for(const v of[a,b,c]){d.p.push(...v);d.c.push(col.r,col.g,col.b);d.u.push((horizontal?v[0]:alongX?v[0]:v[2])/repeat,(horizontal?v[2]:v[1])/repeat);}
  }
  quad(kind,a,b,c,d,tint){this.triangle(kind,a,b,c,tint);this.triangle(kind,a,c,d,tint);}
@@ -56,11 +85,11 @@ class Batch{
   const group=new THREE.Group();group.name=name;group.userData={component,period};
   for(const[k,d]of this.parts){
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(d.p,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(d.u,2));geo.setAttribute('color',new THREE.Float32BufferAttribute(d.c,3));geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
-   const map=k==='tile'?textures.tile:['paving','stone'].includes(k)?textures[k]:null;
+   const ownPaving=authoredSetts(k),map=ownPaving?textures[k]:k==='tile'?textures.tile:['paving','stone'].includes(k)?textures[k]:null;
    const material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,roughness:k==='iron'?.62:k==='glass'?.73:.95,metalness:k==='iron'?.38:0,side:THREE.DoubleSide});
-   const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!['paving','joints'].includes(k);mesh.receiveShadow=true;
-   mesh.userData={juderiaContext:true,component,period,materialKind:k,baseColor:material.color.clone(),baseMap:map,schematicFacade:true};
-   applyContextFinish(mesh,resources.contextFinish??=new Map(),resources.textures);
+   const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!ownPaving&&!['paving','joints'].includes(k);mesh.receiveShadow=true;
+   mesh.userData={juderiaContext:true,component,period,materialKind:ownPaving?'paving':k,authoredPaving:ownPaving?k:null,baseColor:material.color.clone(),baseMap:map,schematicFacade:true};
+   if(!ownPaving)applyContextFinish(mesh,resources.contextFinish??=new Map(),resources.textures);
     resources.geometries.push(geo);resources.materials.push(material);group.add(mesh);
   }
   return group;
@@ -78,6 +107,8 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.districtOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[];
  const resources={geometries:[],materials:[],textures:[]},textures={stone:makeTexture('stone'),paving:makeTexture('paving'),tile:makeTexture('tile')};resources.textures.push(...Object.values(textures));
+ const registerSetts=contextData.id==='juderia-context'&&contextData.pavementMesh?.coverage?.visita03CastellNorthApron;
+ if(registerSetts)for(const kind of['setts-castell','setts-sang']){textures[kind]=walkingStone(kind);resources.textures.push(textures[kind]);}
  const group=new THREE.Group(),grounded=new THREE.Group();group.name='Judería de Sagunto · trama urbana y accesos';grounded.name='Contexto adaptado al terreno final';group.add(grounded);
  const exclusions=[],patches=[],excludedBuildingIds=new Set((contextData.excludedBuildingIds||sourceBuildings.map(b=>b.id)).map(String)),excludedRoadIds=new Set((contextData.excludedRoadIds||[]).map(String)),components=[];
  const stats={buildingParts:sourceBuildings.length,parentParcels:new Set(sourceBuildings.map(b=>b.parentId||b.id)).size,footprintsPreserved:true,courtyards:sourceBuildings.reduce((s,b)=>s+(b.holes?.length||0),0),sourceHeight:0,ignHeight:0,storeyHeight:0,fallbackHeight:0,streetSamples:0,roofCorrections:0,maximumRoofCorrectionM:0,preservedSantaMaria:true,preservedPlazaMayor:true};
@@ -154,8 +185,10 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
    const b=batchFor(part.component),indices=part.indices;
    for(let i=0;i<indices.length;i+=3){
     const points=indices.slice(i,i+3).map(index=>vertices[index]);
-    b.triangle('paving',...points,'#bdb7a8');
     const x=(points[0][0]+points[1][0]+points[2][0])/3,z=(points[0][2]+points[1][2]+points[2][2])/3;
+    const castell=part.component==='juderia-portalet'||part.component==='juderia-memoria'&&x>=-4&&x<=9&&z>=76&&z<=105;
+    const kind=registerSetts?(castell?'setts-castell':part.component==='juderia-sang-vella'?'setts-sang':'paving'):'paving';
+    b.triangle(kind,...points,kind==='paving'?'#bdb7a8':'#e5e2dc');
     qa.groundSamples.push({x,z,y:ground(x,z)+.105,kind:'continuous-pavement'});stats.streetSamples++;
    }
   }

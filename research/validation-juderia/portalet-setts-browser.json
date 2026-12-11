@@ -1,0 +1,58 @@
+{
+  "comparisonBase": "8f3e81352226dee12fab57a18ded55ef9d8611d4",
+  "nativeBefore": {
+    "rgb": [],
+    "stats": {
+      "width": 438,
+      "height": 675,
+      "metres": 0.32,
+      "coverage": 28494,
+      "triangles": 3409,
+      "left": 3337,
+      "top": -673,
+      "hash": "158be926aaf2658fa5645c3343c1ae413f185cfcf817b96627fb5019089ff972"
+    }
+  },
+  "nativeAfter": {
+    "rgb": [
+      {
+        "name": "Pavimento \u00b7 memoria \u00b7 setts-castell",
+        "kind": "paving",
+        "faces": 107,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento \u00b7 sang-vella \u00b7 setts-sang",
+        "kind": "paving",
+        "faces": 229,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento \u00b7 portalet \u00b7 setts-castell",
+        "kind": "paving",
+        "faces": 74,
+        "texture": [
+          512,
+          512
+        ]
+      }
+    ],
+    "stats": {
+      "width": 438,
+      "height": 675,
+      "metres": 0.32,
+      "coverage": 28494,
+      "triangles": 3409,
+      "left": 3337,
+      "top": -673,
+      "hash": "158be926aaf2658fa5645c3343c1ae413f185cfcf817b96627fb5019089ff972"
+    }
+  },
+  "rasterEquality": "SHA-256 of exact native 16-bit heights and unmodified raster dimensions, resolution and origin; includes all sampled model paving heights, not a local field survey"
+}
