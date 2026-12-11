@@ -14,7 +14,7 @@ export const calvarioPeriods=[{id:'route',label:'Camino y terrazas del Calvario'
 const upperCanopies=[{"id":"U1","fromSeed":4,"coordinate":[-0.280829983,39.678338362],"canopyForm":"slender","illustrativeHeightM":7.8},{"id":"U2","fromSeed":14,"coordinate":[-0.28075311,39.678339534],"canopyForm":"slender","illustrativeHeightM":8.4},{"id":"U3","fromSeed":2,"coordinate":[-0.280686021,39.678337962],"canopyForm":"slender","illustrativeHeightM":9.3},{"id":"U4","fromSeed":16,"coordinate":[-0.280619048,39.67833342],"canopyForm":"slender","illustrativeHeightM":8.3},{"id":"U5","fromSeed":6,"coordinate":[-0.280492497,39.678329013],"canopyForm":"broader","illustrativeHeightM":6.1},{"id":"U6","fromSeed":10,"coordinate":[-0.280309752,39.678339504],"canopyForm":"slender","illustrativeHeightM":7.6},{"id":"U8","fromSeed":8,"coordinate":[-0.280089204,39.678285419],"canopyForm":"broader","illustrativeHeightM":6.4}];
 const relocatedCanopies=new Map(upperCanopies.map(p=>[p.fromSeed,p]));
 const PERIODS=Object.fromEntries(calvarioPeriods.map(p=>[p.id,p.color]));
-const DEFS={...entranceFinishes,tileOchre:{color:'#bb875f',roughness:.98,map:'tiles'},tileUmber:{color:'#936e54',roughness:.98,map:'tiles'},tileRose:{color:'#ac7055',roughness:.97,map:'tiles'},tileDull:{color:'#8a795f',roughness:.99,map:'tiles'},terraceCap:{color:'#fbfaf3',roughness:.98,map:'entryLime'},terraceStone:{color:'#faf8f0',roughness:1,map:'entryRubble'},plaster:{color:'#e7e4d6',roughness:.96,map:'plaster'},ochre:{color:'#c48b4e',roughness:.94,map:'plaster'},joint:{color:'#f1e7d3',roughness:.95},stone:{color:'#b4a38a',roughness:.98,map:'stone'},whiteStone:{color:'#dcdccf',roughness:.98,map:'stone'},tiles:{color:'#b17a58',roughness:.96,map:'tiles'},paving:{color:'#b2a38a',roughness:.99,map:'paving'},pavingEdge:{color:'#b2a38a',roughness:1,map:'paving'},wood:{color:'#686056',roughness:.89,map:'wood'},door:{color:'#767a77',roughness:.90,map:'plaster'},bark:{color:'#796246',roughness:1,map:'wood'},metal:{color:'#313d37',roughness:.59,metalness:.52},bronze:{color:'#776844',roughness:.6,metalness:.72},glass:{color:'#304c4b',roughness:.3,metalness:.12},shadow:{color:'#504a3e',roughness:1},blue:{color:'#617b82',roughness:.82},cream:{color:'#dfd6b8',roughness:.88},sepia:{color:'#9b7352',roughness:.9},leaf:{color:'#4d6343',roughness:.98},leafLight:{color:'#6e7950',roughness:1},rock:{color:'#918b75',roughness:1,map:'stone'}};
+const DEFS={...entranceFinishes,facadePlinth:{color:'#616970',roughness:.98,map:'plaster'},tileOchre:{color:'#bb875f',roughness:.98,map:'tiles'},tileUmber:{color:'#936e54',roughness:.98,map:'tiles'},tileRose:{color:'#ac7055',roughness:.97,map:'tiles'},tileDull:{color:'#8a795f',roughness:.99,map:'tiles'},terraceCap:{color:'#fbfaf3',roughness:.98,map:'entryLime'},terraceStone:{color:'#faf8f0',roughness:1,map:'entryRubble'},plaster:{color:'#e7e4d6',roughness:.96,map:'plaster'},ochre:{color:'#c48b4e',roughness:.94,map:'plaster'},joint:{color:'#f1e7d3',roughness:.95},stone:{color:'#b4a38a',roughness:.98,map:'stone'},whiteStone:{color:'#dcdccf',roughness:.98,map:'stone'},tiles:{color:'#b17a58',roughness:.96,map:'tiles'},paving:{color:'#b2a38a',roughness:.99,map:'paving'},pavingEdge:{color:'#b2a38a',roughness:1,map:'paving'},wood:{color:'#686056',roughness:.89,map:'wood'},door:{color:'#767a77',roughness:.90,map:'plaster'},bark:{color:'#796246',roughness:1,map:'wood'},metal:{color:'#313d37',roughness:.59,metalness:.52},bronze:{color:'#776844',roughness:.6,metalness:.72},glass:{color:'#304c4b',roughness:.3,metalness:.12},shadow:{color:'#504a3e',roughness:1},blue:{color:'#617b82',roughness:.82},cream:{color:'#dfd6b8',roughness:.88},sepia:{color:'#9b7352',roughness:.9},leaf:{color:'#4d6343',roughness:.98},leafLight:{color:'#6e7950',roughness:1},rock:{color:'#918b75',roughness:1,map:'stone'}};
 function texture(type){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#c9c3b2';x.fillRect(0,0,256,256);if(type==='wood'){for(let i=0;i<42;i++){x.fillStyle='rgba(47,36,25,'+(.07+noise(i)*.20)+')';x.fillRect(i*6,0,.7+noise(i+1)*2,256);}}else if(type==='tiles'){for(let r=0;r<14;r++)for(let col=0;col<18;col++){x.fillStyle='rgba(58,38,22,'+(.06+noise(r*31+col)*.14)+')';x.fillRect(col*16,r*20,1,19);x.fillRect(col*16,r*20,16,1);}}for(let i=0;i<(type==='plaster'?5200:7600);i++){const n=noise(i+17);x.fillStyle=(i%2?'rgba(40,34,24,':'rgba(255,249,228,')+(.04+n*.14)+')';x.fillRect(noise(i)*256,noise(i+211)*256,type==='stone'?2.1:.9,type==='paving'?2.2:.9);}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
 class Batch{
  constructor(){this.parts=new Map();this.boxGeo=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
@@ -59,21 +59,53 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
  // facade is modelled separately with real openings and restored white joints.
  for(let i=1;i<polygon.length;i++){const p=polygon[i],q=polygon[(i+1)%polygon.length],len=Math.hypot(q.x-p.x,q.z-p.z),ff=frame((p.x+q.x)/2,(p.z+q.z)/2,-Math.atan2(q.z-p.z,q.x-p.x)),low=Math.min(heightAt(p.x,p.z),heightAt(q.x,q.z),base)-base-.6,top=i>=3&&i<=8?5.9:4.55;shape(b,K('plaster'),rect(len,top-low),ff,base+low,0,.42);qa.footings.push({id:'perimetro-'+i,bottom:base+low,frame:{x:ff.x,z:ff.z,yaw:ff.yaw},width:len,depth:.42});}
  // Broad facade with its characteristic concave shoulders and small belfry.
- const w=width/2,frontGround=Array.from({length:25},(_,i)=>f.world(-w+width*i/24,-.27)),frontBottom=Math.min(...frontGround.map(p=>heightAt(p.x,p.z)))-base-.40,contour=[[-w,frontBottom],[w,frontBottom],[w,5.75],[w-.25,5.75],[w-.30,6.0],[4.65,6.10],[4.25,6.29],[3.90,6.62],[3.70,7.00],[3.55,7.40],[3.43,7.47],[2.95,7.47],[2.77,7.65],[2.60,8.04],[2.52,8.32],[1.15,8.32],[.93,8.50],[-.93,8.50],[-1.15,8.32],[-2.52,8.32],[-2.60,8.04],[-2.77,7.65],[-2.95,7.47],[-3.43,7.47],[-3.55,7.40],[-3.70,7.00],[-3.90,6.62],[-4.25,6.29],[-4.65,6.10],[-w+.30,6.0],[-w+.25,5.75],[-w,5.75]],doorW=2.16,doorH=3.12;
+ const w=width/2,frontGround=Array.from({length:25},(_,i)=>f.world(-w+width*i/24,-.27)),frontBottom=Math.min(...frontGround.map(p=>heightAt(p.x,p.z)))-base-.40;
+ // Curved white cornice and deliberate short ledges with finials. Keep the
+ // georeferenced facade axis, entry and footprint unchanged.
+ const bez=(p,a,b,q,n)=>Array.from({length:n},(_,i)=>{
+  const t=(i+1)/n,u=1-t;return [0,1].map(k=>u*u*u*p[k]+3*u*u*t*a[k]+3*u*t*t*b[k]+t*t*t*q[k]);
+ });
+ const edge=[ [w,5.75],[w-.25,5.75],[w-.30,6.0],
+  ...bez([w-.30,6.0],[4.30,6.00],[3.77,6.52],[3.53,7.37],14),
+  [3.47,7.47],[2.98,7.47],
+  ...bez([2.98,7.47],[2.82,7.49],[2.56,7.82],[2.52,8.32],10),
+  [1.15,8.32],[.93,8.50]];
+ const contour=[[-w,frontBottom],[w,frontBottom],...edge,...edge.slice().reverse().map(([x,y])=>[-x,y])],doorW=2.16,doorH=3.12;
  const doorHole=arch(doorW,doorH).map(([x,y])=>[x,y+.02]),niches=[{x:-3.5,y:.55,w:1.00,h:1.70},{x:3.5,y:.55,w:1.00,h:1.70},{x:0,y:4.2,w:.84,h:1.65}];
  shape(b,F('ochre'),contour,f,base,0,.52,[doorHole,...niches.map(n=>arch(n.w,n.h).map(([x,y])=>[x+n.x,y+n.y]))]);qa.footings.push({id:'fachada',bottom:base+frontBottom,frame:{x:f.x,z:f.z,yaw:f.yaw},width,depth:.52});
  // The pale plinth finishes against the leaves and continues along both sides.
  for(const side of [-1,1]){
   const inner=doorW/2+.02, span=w-inner;
-  f.box(b,F('plaster'),side*(inner+span/2),base-.27,-.272,span,.82,.045);
+  f.box(b,F('facadePlinth'),side*(inner+span/2),base-.18,-.272,span,.91,.045);
  }
  for(let i=2;i<contour.length-1;i++){const p=contour[i],q=contour[i+1];if(p[1]<5.6||q[1]<5.6)continue;for(const[dy,r]of[[0,.105],[.12,.055],[-.11,.055]])b.beam(F('joint'),f.p(p[0],base+p[1]+dy,-.04),f.p(q[0],base+q[1]+dy,-.04),r,.98,8);}
+ for(const side of[-1,1])for(const [x,y,scale] of [[w-.30,5.94,.76],[3.50,7.47,1.0]]){
+  f.box(b,F('joint'),side*x,base+y+.06,-.033,.22*scale,.105*scale,.23*scale);
+  b.cylinder(F('ochre'),...f.p(side*x,base+y+.135*scale,-.033),.051*scale,.087*scale,.115*scale,9);
+  ellipsoid(b,F('whiteStone'),f.p(side*x,base+y+.24*scale,-.033),[.073*scale,.080*scale,.073*scale],side+31,1,.91);
+ }
  for(const side of[-1,1]){f.box(b,F('joint'),side*(w-.07),base+2.62,-.29,.14,6.04,.06);f.box(b,F('stone'),side*(w-.08),base-.25,-.20,.21,.7,.28);}
  archRing(b,F('joint'),f,doorW+.08,doorH+.05,base+.01,.18,.14,-.31);
  // The restoration photograph shows a rectangular grey double leaf below a
  // white arched tympanum; the painted door is not an arched timber grille.
  shape(b,K('plaster'),arch(doorW-.025,doorH-.025),f,base+.025,-.085,.07);const leafH=2.04;f.box(b,K('door'),0,base+.025+leafH/2,-.15,doorW-.065,leafH,.09);f.box(b,K('shadow'),0,base+.025+leafH/2,-.201,.014,leafH,.012);for(const x of[-.14,.14])f.box(b,K('metal'),x,base+.99,-.22,.032,.15,.038);
  for(let i=0;i<niches.length;i++){const n=niches[i],nf=frame(...[f.world(n.x,0).x,f.world(n.x,0).z,f.yaw]);archRing(b,C('joint'),nf,n.w,n.h,base+n.y,.13,.095,-.32);shape(b,C('plaster'),arch(n.w-.03,n.h-.03),nf,base+n.y+.01,-.05,.035);ceramic(b,C,f,n.x,base+n.y+.38,-.08,n.w*.40,.55,i+31);}
+ // Hairline joints radiate around the three glazed-panel recesses in the
+ // municipal street-level photo. These strokes are not relief masonry.
+ for(const n of niches){
+  const r=n.w/2+.102, spring=n.y+n.h-n.w/2;
+  for(let i=1;i<8;i++){
+   const a=PI*i/8,Cos=Math.cos(a),Sin=Math.sin(a);
+   b.beam(F('joint'),f.p(n.x+r*Cos,base+spring+r*Sin,-.278),f.p(n.x+(r+.255)*Cos,base+spring+(r+.255)*Sin,-.278),.017,1,6);
+  }
+  const p=[];
+  for(let i=0;i<32;i++){
+   const a=i*PI/32,aa=(i+1)*PI/32;
+   const pos=(ang,rr)=>f.p(n.x+rr*Math.cos(ang),base+spring+rr*Math.sin(ang),-.279);
+   quad(p,pos(a,r+.245),pos(aa,r+.245),pos(aa,r+.272),pos(a,r+.272));
+  }
+  b.raw(F('joint'),p);
+ }
  // Closed two-pitch nave roof, low side chapels and a separate polygonal apse.
  const naveHalf=3.64,roofFront=.30,roofBack=7.12;
  for(const side of[-1,1]){const p=[];quad(p,f.p(side*naveHalf,base+eaves,roofFront),f.p(side*naveHalf,base+eaves,roofBack),f.p(0,base+ridge,roofBack),f.p(0,base+ridge,roofFront));b.raw(K('tiles'),p,.97);const gp=[];gp.push(...f.p(-naveHalf,base+eaves,roofBack),...f.p(naveHalf,base+eaves,roofBack),...f.p(0,base+ridge,roofBack));b.raw(K('plaster'),gp);}

@@ -1,0 +1,618 @@
+{
+  "baseline": "a912d404474049ef4a034d1e9ba6bb28637d0b46",
+  "sameWalkingDeck": {
+    "width": 79,
+    "height": 63,
+    "metres": 0.32,
+    "coverage": 2572,
+    "triangles": 132,
+    "left": 3275,
+    "top": -600,
+    "hash": "2631357ec52c13a1ec1b4b54d4929f874eed5f55ca9af231e65aa566c4d461f3"
+  },
+  "samePavementRaster": {
+    "width": 529,
+    "height": 469,
+    "metres": 0.32,
+    "coverage": 10240,
+    "triangles": 1130,
+    "left": 3158,
+    "top": -648,
+    "hash": "da29c4603f546fe901d8b1a0fd95ad94c03c32cf5b0aa34dc30818d6aa0c2596"
+  },
+  "samePortalVertexHash": "f9139ba8137a5fd91240ef38e3b3a5f4dbceaa299eb381bd68b96f3c890c8eb6",
+  "sameBelfryRays": {
+    "spring": [
+      "Calvario · campana · wood",
+      "Calvario · campana · wood"
+    ],
+    "apex": [],
+    "nearApexSide": [
+      "Calvario · ermita · ochre",
+      "Calvario · ermita · ochre"
+    ],
+    "leftWall": [
+      "Calvario · ermita · ochre",
+      "Calvario · ermita · ochre"
+    ],
+    "rightWall": [
+      "Calvario · ermita · ochre",
+      "Calvario · ermita · ochre"
+    ],
+    "aboveShoulder": []
+  },
+  "sameRoofBatches": [
+    {
+      "name": "Calvario · ermita · tiles",
+      "faces": 2183,
+      "map": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "Calvario · ermita · tileRose",
+      "faces": 1442,
+      "map": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "Calvario · ermita · tileOchre",
+      "faces": 1230,
+      "map": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "Calvario · ermita · tileDull",
+      "faces": 616,
+      "map": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "Calvario · ermita · tileUmber",
+      "faces": 1086,
+      "map": [
+        256,
+        256
+      ]
+    }
+  ],
+  "sameNichosAndBell": [
+    {
+      "name": "Calvario · hornacinas · joint",
+      "faces": 1044,
+      "map": null,
+      "heights": [
+        86.87171936035156,
+        92.2667236328125
+      ],
+      "positions": "e2719f491a126a8d08028021b4408ecc79b522b49870ea92ba5ecbab671cae41"
+    },
+    {
+      "name": "Calvario · hornacinas · plaster",
+      "faces": 408,
+      "map": [
+        256,
+        256
+      ],
+      "heights": [
+        86.88172149658203,
+        92.15171813964844
+      ],
+      "positions": "0eaeb1d1bf47a7f7e5a80ed7c6afafd47e3720f1621505caa67013aca44ba917"
+    },
+    {
+      "name": "Calvario · hornacinas · blue",
+      "faces": 72,
+      "map": null,
+      "heights": [
+        87.25172424316406,
+        91.45172119140625
+      ],
+      "positions": "e5ccc66d093f3e53c1d070e15b3a54da95299cc2985c46e467339e638642e845"
+    },
+    {
+      "name": "Calvario · hornacinas · cream",
+      "faces": 36,
+      "map": null,
+      "heights": [
+        87.29171752929688,
+        91.4117202758789
+      ],
+      "positions": "42d22e39b8b76ea41087beed7e40db01dd13ded8faa0c9da3c68df38daf4d586"
+    },
+    {
+      "name": "Calvario · hornacinas · sepia",
+      "faces": 234,
+      "map": null,
+      "heights": [
+        87.37183380126953,
+        91.38021850585938
+      ],
+      "positions": "4b3c84a7597f3ec8c0eec1a544ea3aacf07c84c6eb4e2b47a62c9c392ac6325d"
+    },
+    {
+      "name": "Calvario · campana · bronze",
+      "faces": 384,
+      "map": null,
+      "heights": [
+        95.04171752929688,
+        95.2417221069336
+      ],
+      "positions": "a2171d355e81c6074988c4da528cefadc09c04f28bb2014400cdd5518d4ec4de"
+    },
+    {
+      "name": "Calvario · campana · wood",
+      "faces": 12,
+      "map": [
+        256,
+        256
+      ],
+      "heights": [
+        95.2417221069336,
+        95.35172271728516
+      ],
+      "positions": "c99dd1af2537f8fe761c7276fd3a18687994353772b8249a7ed2f3b8a43c137e"
+    },
+    {
+      "name": "Calvario · campana · metal",
+      "faces": 32,
+      "map": null,
+      "heights": [
+        94.97171783447266,
+        95.20172119140625
+      ],
+      "positions": "d1f271611b09b2063c40bda9f7b918a02c3d59c13e0f8489cf070a43dadc683f"
+    }
+  ],
+  "nativeFacade": {
+    "before": [
+      {
+        "name": "Calvario · fachada · ochre",
+        "faces": 700,
+        "map": [
+          256,
+          256
+        ],
+        "heights": [
+          84.95258331298828,
+          94.82172393798828
+        ],
+        "positions": "9552cf210f2b3378ee6b8b3e5bb2ae8556c8a2212df40210e98a20e0ffbca898"
+      },
+      {
+        "name": "Calvario · fachada · plaster",
+        "faces": 24,
+        "map": [
+          256,
+          256
+        ],
+        "heights": [
+          85.6417236328125,
+          86.46172332763672
+        ],
+        "positions": "175c809dfdf5f4fcd3490c5f5c5255cd375e69d11220622262efb63a94439045"
+      },
+      {
+        "name": "Calvario · fachada · joint",
+        "faces": 3084,
+        "map": null,
+        "heights": [
+          85.92172241210938,
+          94.99347686767578
+        ],
+        "positions": "e2a09afb2778ae7ce3920b19cce1ab64ff26855c8616ee4226db49975f07e148"
+      },
+      {
+        "name": "Calvario · fachada · stone",
+        "faces": 24,
+        "map": [
+          256,
+          256
+        ],
+        "heights": [
+          85.72171783447266,
+          86.42172241210938
+        ],
+        "positions": "4d8d333edc3b820a805628c60a17dbdf7f0347a651102f112e9245706b547fd8"
+      },
+      {
+        "name": "Calvario · hornacinas · joint",
+        "faces": 1044,
+        "map": null,
+        "heights": [
+          86.87171936035156,
+          92.2667236328125
+        ],
+        "positions": "e2719f491a126a8d08028021b4408ecc79b522b49870ea92ba5ecbab671cae41"
+      },
+      {
+        "name": "Calvario · hornacinas · plaster",
+        "faces": 408,
+        "map": [
+          256,
+          256
+        ],
+        "heights": [
+          86.88172149658203,
+          92.15171813964844
+        ],
+        "positions": "0eaeb1d1bf47a7f7e5a80ed7c6afafd47e3720f1621505caa67013aca44ba917"
+      },
+      {
+        "name": "Calvario · hornacinas · blue",
+        "faces": 72,
+        "map": null,
+        "heights": [
+          87.25172424316406,
+          91.45172119140625
+        ],
+        "positions": "e5ccc66d093f3e53c1d070e15b3a54da95299cc2985c46e467339e638642e845"
+      },
+      {
+        "name": "Calvario · hornacinas · cream",
+        "faces": 36,
+        "map": null,
+        "heights": [
+          87.29171752929688,
+          91.4117202758789
+        ],
+        "positions": "42d22e39b8b76ea41087beed7e40db01dd13ded8faa0c9da3c68df38daf4d586"
+      },
+      {
+        "name": "Calvario · hornacinas · sepia",
+        "faces": 234,
+        "map": null,
+        "heights": [
+          87.37183380126953,
+          91.38021850585938
+        ],
+        "positions": "4b3c84a7597f3ec8c0eec1a544ea3aacf07c84c6eb4e2b47a62c9c392ac6325d"
+      },
+      {
+        "name": "Calvario · campana · bronze",
+        "faces": 384,
+        "map": null,
+        "heights": [
+          95.04171752929688,
+          95.2417221069336
+        ],
+        "positions": "a2171d355e81c6074988c4da528cefadc09c04f28bb2014400cdd5518d4ec4de"
+      },
+      {
+        "name": "Calvario · campana · wood",
+        "faces": 12,
+        "map": [
+          256,
+          256
+        ],
+        "heights": [
+          95.2417221069336,
+          95.35172271728516
+        ],
+        "positions": "c99dd1af2537f8fe761c7276fd3a18687994353772b8249a7ed2f3b8a43c137e"
+      },
+      {
+        "name": "Calvario · campana · metal",
+        "faces": 32,
+        "map": null,
+        "heights": [
+          94.97171783447266,
+          95.20172119140625
+        ],
+        "positions": "d1f271611b09b2063c40bda9f7b918a02c3d59c13e0f8489cf070a43dadc683f"
+      }
+    ],
+    "after": [
+      {
+        "name": "Calvario · fachada · ochre",
+        "faces": 972,
+        "map": [
+          256,
+          256
+        ],
+        "heights": [
+          84.95258331298828,
+          94.82172393798828
+        ],
+        "positions": "0e81664b52c336ce128d1bba404ed304ba6ab80cc53ae18a7cf3348fe9afd6ad"
+      },
+      {
+        "name": "Calvario · fachada · facadePlinth",
+        "faces": 24,
+        "map": [
+          256,
+          256
+        ],
+        "heights": [
+          85.68672180175781,
+          86.59671783447266
+        ],
+        "positions": "6710e249ea1d4301e1c71121b2d5bff183577f6be26cfc63e7731573a8cd9926"
+      },
+      {
+        "name": "Calvario · fachada · joint",
+        "faces": 6900,
+        "map": null,
+        "heights": [
+          85.92172241210938,
+          94.99347686767578
+        ],
+        "positions": "2dcb3c4f49a796e70c8388661213652943862190c3915da61071eb79eeee9a39"
+      },
+      {
+        "name": "Calvario · fachada · whiteStone",
+        "faces": 320,
+        "map": [
+          256,
+          256
+        ],
+        "heights": [
+          92.37774658203125,
+          94.11953735351562
+        ],
+        "positions": "ddf842a0445dc5eb2f32c955a65d26edd1b554c6b12889de18c82270e78f2d15"
+      },
+      {
+        "name": "Calvario · fachada · stone",
+        "faces": 24,
+        "map": [
+          256,
+          256
+        ],
+        "heights": [
+          85.72171783447266,
+          86.42172241210938
+        ],
+        "positions": "4d8d333edc3b820a805628c60a17dbdf7f0347a651102f112e9245706b547fd8"
+      },
+      {
+        "name": "Calvario · hornacinas · joint",
+        "faces": 1044,
+        "map": null,
+        "heights": [
+          86.87171936035156,
+          92.2667236328125
+        ],
+        "positions": "e2719f491a126a8d08028021b4408ecc79b522b49870ea92ba5ecbab671cae41"
+      },
+      {
+        "name": "Calvario · hornacinas · plaster",
+        "faces": 408,
+        "map": [
+          256,
+          256
+        ],
+        "heights": [
+          86.88172149658203,
+          92.15171813964844
+        ],
+        "positions": "0eaeb1d1bf47a7f7e5a80ed7c6afafd47e3720f1621505caa67013aca44ba917"
+      },
+      {
+        "name": "Calvario · hornacinas · blue",
+        "faces": 72,
+        "map": null,
+        "heights": [
+          87.25172424316406,
+          91.45172119140625
+        ],
+        "positions": "e5ccc66d093f3e53c1d070e15b3a54da95299cc2985c46e467339e638642e845"
+      },
+      {
+        "name": "Calvario · hornacinas · cream",
+        "faces": 36,
+        "map": null,
+        "heights": [
+          87.29171752929688,
+          91.4117202758789
+        ],
+        "positions": "42d22e39b8b76ea41087beed7e40db01dd13ded8faa0c9da3c68df38daf4d586"
+      },
+      {
+        "name": "Calvario · hornacinas · sepia",
+        "faces": 234,
+        "map": null,
+        "heights": [
+          87.37183380126953,
+          91.38021850585938
+        ],
+        "positions": "4b3c84a7597f3ec8c0eec1a544ea3aacf07c84c6eb4e2b47a62c9c392ac6325d"
+      },
+      {
+        "name": "Calvario · campana · bronze",
+        "faces": 384,
+        "map": null,
+        "heights": [
+          95.04171752929688,
+          95.2417221069336
+        ],
+        "positions": "a2171d355e81c6074988c4da528cefadc09c04f28bb2014400cdd5518d4ec4de"
+      },
+      {
+        "name": "Calvario · campana · wood",
+        "faces": 12,
+        "map": [
+          256,
+          256
+        ],
+        "heights": [
+          95.2417221069336,
+          95.35172271728516
+        ],
+        "positions": "c99dd1af2537f8fe761c7276fd3a18687994353772b8249a7ed2f3b8a43c137e"
+      },
+      {
+        "name": "Calvario · campana · metal",
+        "faces": 32,
+        "map": null,
+        "heights": [
+          94.97171783447266,
+          95.20172119140625
+        ],
+        "positions": "d1f271611b09b2063c40bda9f7b918a02c3d59c13e0f8489cf070a43dadc683f"
+      }
+    ]
+  },
+  "fixedCameras": {
+    "atlas": {
+      "from-roof": {
+        "eye": [
+          -220.02060900901816,
+          94.57146890311057,
+          117.05767520402064
+        ],
+        "target": [
+          -216.81493064323516,
+          95.28146890311058,
+          109.31554847971867
+        ],
+        "fov": 41,
+        "s": [
+          0.4,
+          8.4,
+          8.24,
+          0,
+          0.03,
+          8.95,
+          41
+        ]
+      },
+      "from-front": {
+        "eye": [
+          -212.86780996985186,
+          93.48146890311058,
+          101.52480792507625
+        ],
+        "target": [
+          -216.78296357553708,
+          95.23146890311058,
+          109.24770228172065
+        ],
+        "fov": 39,
+        "s": [
+          0.25,
+          -8.7,
+          7.15,
+          0,
+          -0.045,
+          8.9,
+          39
+        ]
+      },
+      "facade": {
+        "eye": [
+          -209.65113295534485,
+          88.43146890311057,
+          97.51320114171097
+        ],
+        "target": [
+          -216.78509471338361,
+          90.93146890311057,
+          109.25222536158718
+        ],
+        "fov": 54,
+        "s": [
+          1.45,
+          -13.7,
+          2.1,
+          0,
+          -0.04,
+          4.6,
+          54
+        ]
+      }
+    },
+    "sim": {
+      "from-roof": {
+        "eye": [
+          3233.079106646979,
+          94.56172094574478,
+          -549.0291672983345
+        ],
+        "target": [
+          3236.0544574362343,
+          95.27172094574479,
+          -556.8468845368673
+        ],
+        "fov": 41,
+        "s": [
+          0.4,
+          8.4,
+          8.24,
+          0,
+          0.03,
+          8.95,
+          41
+        ]
+      },
+      "from-front": {
+        "eye": [
+          3239.7706608831086,
+          93.47172094574479,
+          -564.735591403602
+        ],
+        "target": [
+          3236.084410687323,
+          95.22172094574479,
+          -556.9155108067616
+        ],
+        "fov": 39,
+        "s": [
+          0.25,
+          -8.7,
+          7.15,
+          0,
+          -0.045,
+          8.9,
+          39
+        ]
+      },
+      "facade": {
+        "eye": [
+          3242.869840385749,
+          88.42172094574478,
+          -568.8335995082219
+        ],
+        "target": [
+          3236.082413803917,
+          90.92172094574478,
+          -556.910935722102
+        ],
+        "fov": 54,
+        "s": [
+          1.45,
+          -13.7,
+          2.1,
+          0,
+          -0.04,
+          4.6,
+          54
+        ]
+      }
+    }
+  },
+  "mobile": {
+    "ready": true,
+    "presentation": "atlas-movil",
+    "mode": "3d",
+    "selected": "calvario",
+    "stop": "calvario-conjunto",
+    "places": 37,
+    "graphics": {
+      "backend": "Canvas 2D · proyección de malla",
+      "triangleCount": 1324,
+      "profile": "móvil"
+    },
+    "mobileOptions": 32,
+    "planAndMeshSameStop": true,
+    "meshBytes": 10702,
+    "stage": "cv-ermita-facade-final"
+  }
+}
