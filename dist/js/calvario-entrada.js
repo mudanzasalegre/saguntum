@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 
 export const entranceFinishes = {
-  lime: {color:'#faf9f2',roughness:.92},
+  lime: {color:'#faf9f2',roughness:.96,map:'entryLime'},
+  rubbleLime: {color:'#faf9f3',roughness:1,map:'entryRubble'},
   limeTrim: {color:'#fffdf6',roughness:.86},
   limeRecess: {color:'#e6e1d4',roughness:.94},
   sill: {color:'#ddd6c7',roughness:.94},
@@ -14,40 +15,53 @@ export const entranceFinishes = {
   signGreen: {color:'#335449',roughness:.91}
 };
 
-function pavingTexture(pebbles) {
-  const canvas=document.createElement('canvas');
-  canvas.width=canvas.height=256;
-  const ctx=canvas.getContext('2d');
-  let state=pebbles?15:109;
-  const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
-  ctx.fillStyle=pebbles?'#928470':'#89766a';ctx.fillRect(0,0,256,256);
-  const rows=pebbles?21:13,cols=pebbles?18:7;
-  const cellW=256/cols,cellH=256/rows;
-  for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
-    const x=(col+(row%2)*.48)*cellW,y=row*cellH;
-    const variation=Math.round(random()*33);
-    ctx.fillStyle=pebbles?
-      'rgb('+[158+variation,142+variation,117+variation].join(',')+')':
-      'rgb('+[139+variation,117+variation,105+variation].join(',')+')';
-    const outline=pebbles?Array.from({length:8},(_,i)=>{
-      const angle=i*Math.PI/4,r=.78+.21*random();
-      return [Math.cos(angle)*cellW*.51*r,Math.sin(angle)*cellH*.55*r];
-    }):[[1,2],[cellW-3,1],[cellW-1,3],[cellW-1,cellH-3],[cellW-3,cellH-1],[2,cellH-1],[1,cellH-3]];
-    for(const wrapX of [-256,0,256])for(const wrapY of pebbles?[-256,0,256]:[0]){
-      const ox=x+wrapX+(pebbles?cellW*.5:0),oy=y+wrapY+(pebbles?cellH*.5:0);
-      ctx.beginPath();outline.forEach(([a,b],i)=>i?ctx.lineTo(ox+a,oy+b):ctx.moveTo(ox+a,oy+b));ctx.closePath();ctx.fill();
+function entranceSurface(type){
+  const n=512,c=document.createElement('canvas');c.width=c.height=n;const ctx=c.getContext('2d');
+  const sin=Math.sin,cos=Math.cos,PI=Math.PI,hash=(x,y,j=0)=>{const a=sin(x*219.17+y*81.75+j*59.7+113.9)*41273.827;return a-Math.floor(a);};
+  const lime=type==='lime',rubble=type==='rubble',pebbles=type==='pebbles',tile=!lime&&!rubble&&!pebbles;
+  const mortar=lime?'#efeee7':rubble?'#e4e0d8':pebbles?'#7d6a5a':'#8c695a';ctx.fillStyle=mortar;ctx.fillRect(0,0,n,n);
+  const stroke=ps=>{ctx.beginPath();for(const [i,[x,y]] of ps.entries())i?ctx.lineTo(x,y):ctx.moveTo(x,y);ctx.closePath();};
+  if(!lime){
+   // Hand-laid field and worn ceramic strips. A periodic seed makes the
+   // generated tile seamless without repeating the same pebble on every row.
+   const rows=rubble?9:pebbles?13:10,cols=rubble?8:pebbles?13:7,h=n/rows,w=n/cols;
+   for(let iy=-1;iy<=rows;iy++)for(let ix=-1;ix<=cols;ix++){
+    const i=(ix+cols)%cols,j=(iy+rows)%rows,k=hash(i,j,7),l=hash(i,j,19);
+    const x=(ix+.5+(iy%2)*.5)*w+(hash(i,j)-.5)*w*(pebbles?.37:.16);
+    const y=(iy+.50)*h+(hash(i,j,4)-.5)*h*(pebbles?.40:.17);
+    const rx=w*(pebbles?.36+.16*l:rubble?.44+.07*l:.46+.02*l),ry=h*(pebbles?.36+.15*k:rubble?.46+.05*k:.46+.012*k);
+    const angle=(hash(i,j,8)-.5)*(pebbles?.62:tile?.07:.31);
+    const poly=tile?[[-.89,-1],[.80,-1],[1,-.82],[1,.81],[.81,1],[-.80,1],[-1,.81],[-1,-.81]]:Array.from({length:11},(_,a)=>{
+     const q=a*2*PI/11,A=.81+.18*hash(i,j,a+25);return[cos(q)*A,sin(q)*A];
+    });
+    const rgb=rubble?[236+k*16,233+k*16,226+k*18]:pebbles?
+     [122+k*67+(l>.78?21:0),106+k*61+(l>.78?12:0),91+k*53+(l>.78?7:0)]:[141+k*63,91+k*56,75+k*46];
+    const color=(f,alpha=1)=>'rgba('+rgb.map(t=>Math.round(Math.min(255,t*f))).join(',')+','+alpha+')';
+    const ps=poly.map(([a,b])=>[x+a*rx*cos(angle)-b*ry*sin(angle),y+a*rx*sin(angle)+b*ry*cos(angle)]);
+    const grad=tile?ctx.createLinearGradient(x-.30*rx,y-ry,x+.30*rx,y+ry):ctx.createRadialGradient(x-.30*rx,y-.31*ry,Math.min(rx,ry)*.12,x,y,Math.max(rx,ry)*1.19);
+    grad.addColorStop(0,color(rubble?1.033:tile?1.075:1.14));
+    grad.addColorStop(tile?.19:.61,color(1));
+    if(tile)grad.addColorStop(.86,color(.984));
+    grad.addColorStop(1,color(rubble?.92:tile?.91:.79));
+    ctx.fillStyle=grad;stroke(ps);ctx.fill();
+    ctx.save();ctx.clip();
+    for(let d=0;d<(rubble?12:36);d++){
+     const px=x+(hash(i,j,d+64)-.5)*2*rx,py=y+(hash(i,j,d+234)-.5)*2*ry,ww=.8+hash(i,j,d+11)*2.1;
+     ctx.fillStyle=color(d%3===0?.67:1.14,rubble?.11:.32);ctx.fillRect(px,py,ww,ww*.8);
     }
+    ctx.restore();
+   }
   }
-  for(let i=0;i<4300;i++){
-    ctx.fillStyle=i%2?'rgba(255,243,216,.10)':'rgba(65,52,46,.08)';
-    ctx.fillRect(random()*256,random()*256,1.1,1.1);
+  for(let i=0;i<16000;i++){
+   const x=hash(i,10)*n,y=hash(i,70)*n,w=.6+1.9*hash(i,48),a=.025+hash(i,93)*(lime?.10:.135);
+   ctx.fillStyle=i%5===0?'rgba(75,64,53,'+a+')':'rgba(255,251,240,'+a+')';ctx.fillRect(x,y,w,w*(.45+.76*hash(i,42)));
   }
-  const texture=new THREE.CanvasTexture(canvas);
-  texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
-  texture.anisotropy=4;
-  return texture;
+  const map=new THREE.CanvasTexture(c);map.name='Calvario acceso · '+type+' · procedural';
+  map.colorSpace=THREE.SRGBColorSpace;map.wrapS=map.wrapT=THREE.RepeatWrapping;map.anisotropy=4;return map;
 }
-export function entranceTextures(){return {pebbleField:pavingTexture(true),redSetts:pavingTexture(false)};}
+export function entranceTextures(){
+ return {pebbleField:entranceSurface('pebbles'),redSetts:entranceSurface('brick'),entryLime:entranceSurface('lime'),entryRubble:entranceSurface('rubble')};
+}
 
 // Looking down from the portal, the left house follows the long cadastral
 // frontage. The opposite edge curves in towards the descending approach.
@@ -92,9 +106,9 @@ export function buildEntrance({batch,frame:makeFrame,f,route,heightAt,shape,arch
     for(const [u,w] of [[right+.02,axis-band-.105],[axis+band+.105,left-.02]])
       face('borderStone',[top(u,v,.003),top(u,v-.065,.003),top(w,v-.065,.003),top(w,v,.003)]);
   }
-  function solid(poly,level,material,bottom){
+  function solid(poly,level,material,bottom,surface=material){
     const world=poly.map(([u,v])=>at(u,v));
-    flat(batch,kind(material),world,level);
+    flat(batch,kind(surface),world,level);
     for(let i=0;i<poly.length;i++){
       const j=(i+1)%poly.length,[u,v]=poly[i],[s,t]=poly[j];
       face(material,[f.p(u,level,v),f.p(s,level,t),f.p(s,bottom,t),f.p(u,bottom,v)]);
@@ -109,7 +123,7 @@ export function buildEntrance({batch,frame:makeFrame,f,route,heightAt,shape,arch
   }
   const landing=origin+.34;
   const landingPoly=[[-4.26,.23],[4.24,.23],[4.24,-.69],[4.13,-.91],[3.96,-1.05],[-3.96,-1.05],[-4.17,-.94],[-4.26,-.73]];
-  solid(landingPoly,landing,'sill',origin-.40);
+  solid(landingPoly,landing,'sill',origin-.40,'redSetts');
   solid([[-1.27,-.36],[1.27,-.36],[1.27,.45],[-1.27,.45]],threshold,'sill',landing-.04);
   // Transition into the surveyed path. Its two outer vertices must meet
   // the final rendered terrain even on the coarser regional mesh.
@@ -204,7 +218,7 @@ export function buildEntrance({batch,frame:makeFrame,f,route,heightAt,shape,arch
   beam('iron',sideRail(n,0),sideRail(n,.88),.026);
   function wall(u0,u1,v,top0,top1,depth){
     const bottom=origin-1.1,pts=[[u0,bottom],[u1,bottom],[u1,top1],[u0,top0]];
-    shape(batch,kind('lime'),pts,f,0,v,depth);
+    shape(batch,kind('rubbleLime'),pts,f,0,v,depth);
     beam('limeTrim',[u0,top0,v],[u1,top1,v],.078);
   }
   wall(3.86,7.59,.62,landing+1.81,landing+2.93,.42);
@@ -213,9 +227,9 @@ export function buildEntrance({batch,frame:makeFrame,f,route,heightAt,shape,arch
   const turnTop=landing+2.93,streetTop=grade(7.55,-7.6)+3.05;
   const sideWall=(u,v)=>f.p(u,grade(u,v)-.65,v);
   for(const u of [7.48,7.81])
-    face('lime',[sideWall(u,.67),sideWall(u,-7.6),f.p(u,streetTop,-7.6),f.p(u,turnTop,.67)]);
+    face('rubbleLime',[sideWall(u,.67),sideWall(u,-7.6),f.p(u,streetTop,-7.6),f.p(u,turnTop,.67)]);
   face('limeTrim',[f.p(7.48,turnTop,.67),f.p(7.48,streetTop,-7.6),f.p(7.81,streetTop,-7.6),f.p(7.81,turnTop,.67)]);
-  face('lime',[sideWall(7.48,-7.6),sideWall(7.81,-7.6),f.p(7.81,streetTop,-7.6),f.p(7.48,streetTop,-7.6)]);
+  face('rubbleLime',[sideWall(7.48,-7.6),sideWall(7.81,-7.6),f.p(7.81,streetTop,-7.6),f.p(7.48,streetTop,-7.6)]);
   const binBase=grade(5.83,-2.7)+edge;
   box('iron',5.83,binBase+.26,-2.7,.063,.52,.065);
   batch.cylinder(kind('signGreen'),...f.p(5.83,binBase+.62,-2.7),.18,.145,.46,10);

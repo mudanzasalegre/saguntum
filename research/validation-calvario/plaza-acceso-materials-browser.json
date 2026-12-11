@@ -1,0 +1,471 @@
+{
+  "baseline": "11f52d74291a0a5420a054a5f66ab922b977b992",
+  "sameWorldSpacePositions": "0fa783f906c3282c7a2116a9853fa16a328623bc682c3e6611998f7bca13d929",
+  "entranceFaceVertexInstances": 22560,
+  "samePavementRaster": {
+    "width": 529,
+    "height": 469,
+    "metres": 0.32,
+    "coverage": 10240,
+    "triangles": 1130,
+    "left": 3158,
+    "top": -648,
+    "hash": "da29c4603f546fe901d8b1a0fd95ad94c03c32cf5b0aa34dc30818d6aa0c2596"
+  },
+  "workerMaterialsBefore": [
+    {
+      "name": "Calvario · acceso · pebbleField",
+      "faces": 28,
+      "map": [
+        256,
+        256
+      ],
+      "bump": [
+        256,
+        256
+      ],
+      "bumpScale": 0.014
+    },
+    {
+      "name": "Calvario · acceso · borderStone",
+      "faces": 40,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · redSetts",
+      "faces": 14,
+      "map": [
+        256,
+        256
+      ],
+      "bump": [
+        256,
+        256
+      ],
+      "bumpScale": 0.014
+    },
+    {
+      "name": "Calvario · acceso · sill",
+      "faces": 262,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso-enlace · paving",
+      "faces": 24,
+      "map": [
+        256,
+        256
+      ],
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · lime",
+      "faces": 1134,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · limeTrim",
+      "faces": 3942,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · limeRecess",
+      "faces": 408,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · cream",
+      "faces": 52,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · sepia",
+      "faces": 252,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · blue",
+      "faces": 80,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · ochre",
+      "faces": 100,
+      "map": [
+        256,
+        256
+      ],
+      "bump": [
+        256,
+        256
+      ],
+      "bumpScale": 0.014
+    },
+    {
+      "name": "Calvario · acceso · iron",
+      "faces": 1120,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · signGreen",
+      "faces": 64,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    }
+  ],
+  "workerMaterialsAfter": [
+    {
+      "name": "Calvario · acceso · pebbleField",
+      "faces": 28,
+      "map": [
+        512,
+        512
+      ],
+      "bump": [
+        512,
+        512
+      ],
+      "bumpScale": 0.014
+    },
+    {
+      "name": "Calvario · acceso · borderStone",
+      "faces": 40,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · redSetts",
+      "faces": 20,
+      "map": [
+        512,
+        512
+      ],
+      "bump": [
+        512,
+        512
+      ],
+      "bumpScale": 0.005
+    },
+    {
+      "name": "Calvario · acceso · sill",
+      "faces": 256,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso-enlace · paving",
+      "faces": 24,
+      "map": [
+        256,
+        256
+      ],
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · lime",
+      "faces": 1104,
+      "map": [
+        512,
+        512
+      ],
+      "bump": [
+        512,
+        512
+      ],
+      "bumpScale": 0.008
+    },
+    {
+      "name": "Calvario · acceso · limeTrim",
+      "faces": 3942,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · limeRecess",
+      "faces": 408,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · cream",
+      "faces": 52,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · sepia",
+      "faces": 252,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · blue",
+      "faces": 80,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · ochre",
+      "faces": 100,
+      "map": [
+        256,
+        256
+      ],
+      "bump": [
+        256,
+        256
+      ],
+      "bumpScale": 0.014
+    },
+    {
+      "name": "Calvario · acceso · iron",
+      "faces": 1120,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    },
+    {
+      "name": "Calvario · acceso · rubbleLime",
+      "faces": 30,
+      "map": [
+        512,
+        512
+      ],
+      "bump": [
+        512,
+        512
+      ],
+      "bumpScale": 0.036
+    },
+    {
+      "name": "Calvario · acceso · signGreen",
+      "faces": 64,
+      "map": null,
+      "bump": null,
+      "bumpScale": 1
+    }
+  ],
+  "browserCameras": {
+    "atlas": {
+      "fixedCameras": {
+        "from-plaza": {
+          "eye": [
+            -158.8128740964332,
+            71.9784345790313,
+            79.29901749449286
+          ],
+          "target": [
+            -172.28719334665527,
+            74.0084345790313,
+            77.4516624276216
+          ],
+          "fov": 53,
+          "s": [
+            0.1,
+            -13.6,
+            1.52,
+            0,
+            0,
+            3.55,
+            53
+          ]
+        },
+        "close-gate": {
+          "eye": [
+            -163.71078628712843,
+            72.01843457903131,
+            78.96666802143896
+          ],
+          "target": [
+            -172.22769111040841,
+            73.3084345790313,
+            77.45937500706187
+          ],
+          "fov": 56,
+          "s": [
+            0.4,
+            -8.7,
+            1.56,
+            0,
+            -0.06,
+            2.85,
+            56
+          ]
+        },
+        "turn-in": {
+          "eye": [
+            -165.91638124495677,
+            72.2784345790313,
+            81.20169618278327
+          ],
+          "target": [
+            -172.46825879389135,
+            72.5584345790313,
+            78.53739503918726
+          ],
+          "fov": 58,
+          "s": [
+            2.9,
+            -6.8,
+            1.82,
+            1.1,
+            0.04,
+            2.1,
+            58
+          ]
+        },
+        "paving": {
+          "eye": [
+            -165.4940213751383,
+            72.24843457903131,
+            78.3321819137184
+          ],
+          "target": [
+            -170.50488940999082,
+            70.21843457903131,
+            76.92640755867662
+          ],
+          "fov": 57,
+          "s": [
+            0,
+            -6.85,
+            1.79,
+            -0.75,
+            -1.7,
+            -0.24,
+            57
+          ]
+        }
+      },
+      "newMeshes": [
+        "Calvario · acceso · rubbleLime"
+      ],
+      "graphics": "WebGL2"
+    },
+    "sim": {
+      "fixedCameras": {
+        "from-plaza": {
+          "eye": [
+            3293.217646419882,
+            71.91984849916854,
+            -588.540226216852
+          ],
+          "target": [
+            3279.671458501741,
+            73.94984849916854,
+            -589.973273965789
+          ],
+          "fov": 53,
+          "s": [
+            0.1,
+            -13.6,
+            1.52,
+            0,
+            0,
+            3.55,
+            53
+          ]
+        },
+        "close-gate": {
+          "eye": [
+            3288.3038668467584,
+            71.95984849916854,
+            -588.7229275808486
+          ],
+          "target": [
+            3279.731264641777,
+            73.24984849916854,
+            -589.967389705906
+          ],
+          "fov": 56,
+          "s": [
+            0.4,
+            -8.7,
+            1.56,
+            0,
+            -0.06,
+            2.85,
+            56
+          ]
+        },
+        "turn-in": {
+          "eye": [
+            3286.1632434941935,
+            72.21984849916853,
+            -586.4272080901397
+          ],
+          "target": [
+            3279.523012351093,
+            72.49984849916854,
+            -588.8850928754306
+          ],
+          "fov": 58,
+          "s": [
+            2.9,
+            -6.8,
+            1.82,
+            1.1,
+            0.04,
+            2.1,
+            58
+          ]
+        },
+        "paving": {
+          "eye": [
+            3286.49932615587,
+            72.18984849916855,
+            -589.3014876291581
+          ],
+          "target": [
+            3281.4399944781917,
+            70.15984849916855,
+            -590.551169585207
+          ],
+          "fov": 57,
+          "s": [
+            0,
+            -6.85,
+            1.79,
+            -0.75,
+            -1.7,
+            -0.24,
+            57
+          ]
+        }
+      },
+      "newMeshes": [
+        "Calvario · acceso · rubbleLime"
+      ],
+      "graphics": "WebGL2"
+    }
+  },
+  "scope": "Plot and materials only. No changes to original entrance elevations or certification of the staircase."
+}
