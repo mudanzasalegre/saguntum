@@ -73,3 +73,5 @@ Esta es una maqueta documentada, no un levantamiento topográfico o fotogramétr
 - [Contorno amarillo de la plaza](sagunto-miniatura/visita02-plaza-mayor-pavimento.md): pintura ajustada al adoquinado, sin cambiar la rasante ni el paso.
 
 - [Adoquinado gris de la plaza](sagunto-miniatura/visita02-plaza-mayor-adoquinado.md): juntas claras y pintura alineada con las hiladas, sin alterar la geometría.
+
+- [Frente estrecho del nº 17](sagunto-miniatura/visita02-almudin-frente-superior.md): antepechos junto al muro, carpintería de madera y hueco alto diferenciado.
