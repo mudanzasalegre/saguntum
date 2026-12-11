@@ -1,0 +1,22 @@
+{
+  "atlas": {
+    "profile": "atlas",
+    "stops": 20,
+    "archiveLinks": 42,
+    "imageRequestsToThirdParties": [],
+    "errors": [],
+    "failures": [],
+    "existingCoordinatesPreserved": true,
+    "existingRouteReturnPreserved": true
+  },
+  "mobile": {
+    "profile": "mobile",
+    "stops": 20,
+    "archiveLinks": 42,
+    "imageRequestsToThirdParties": [],
+    "errors": [],
+    "failures": [],
+    "existingCoordinatesPreserved": true,
+    "existingRouteReturnPreserved": true
+  }
+}

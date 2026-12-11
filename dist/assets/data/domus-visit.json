@@ -133,7 +133,23 @@
           "label": "Volver a la Vía del Pòrtic",
           "note": "Regresa a su última parada digital, en el entorno de la Morería."
         }
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Comparar el estanque excavado y el espacio musealizado",
+            "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=329",
+            "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 328. Fig. 2: excavación en 2003 y toma del interior tras la musealización, publicada en 2021."
+          },
+          {
+            "label": "Abrir la planta de las estancias excavadas",
+            "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=328",
+            "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 327. Fig. 1.2: planimetría de F. J. Hernández; distingue áreas excavadas y no excavadas."
+          }
+        ]
+      }
     },
     {
       "id": "domus-acceso",
@@ -164,7 +180,10 @@
       "sourceIds": [
         "dp-numismatica2021",
         "dp-excavacion2002",
-        "dp-osm"
+        "dp-osm",
+        "dp-cocemfe2024",
+        "dp-catastro-frente2014",
+        "dp-patrimoni2012"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -187,7 +206,28 @@
         -0.272296,
         39.677419
       ],
-      "floor": 0
+      "floor": 0,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la fachada de la parcela del museo",
+            "url": "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=4057108YJ3945E",
+            "note": "Catastro, 30 de junio de 2014: fachada del edificio actual, no acceso romano."
+          },
+          {
+            "label": "Situar el acceso en el esquema de la manzana",
+            "url": "https://www.cocemfealicante.org/wp-content/uploads/2025/01/GUIA-TAMBIEN-PARA-TI-2024_COCEMFE-CV-1.pdf#page=118",
+            "note": "COCEMFE, guía 2024, p. impresa 108. Esquema orientativo, no planta del acceso."
+          },
+          {
+            "label": "Leer cómo se entraba al museo en la visita de 2012",
+            "url": "https://pelpatrimonisagunti.blogspot.com/search/label/Activitats%202012",
+            "note": "Col·lectiu pel Patrimoni Saguntí. Crónica del 30 de septiembre de 2012; Carrer de València y pasillo acristalado."
+          }
+        ]
+      }
     },
     {
       "id": "domus-museo",
@@ -217,7 +257,8 @@
       "modelNote": "La fotografía publicada del museo guía el ambiente. El trazado exacto de barandillas, luminarias y estructura actual es una aproximación visual.",
       "sourceIds": [
         "dp-numismatica2021",
-        "dp-dival2013"
+        "dp-dival2013",
+        "dp-ovando2013"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -240,7 +281,28 @@
         -0.2724219,
         39.67744054
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el interior fotografiado en enero de 2013",
+            "url": "https://www.flickr.com/photos/ovando/8390812467/",
+            "note": "Ana Ovando. Toma del 12 de enero de 2013: muro, estanque elevado y luces de la pasarela."
+          },
+          {
+            "label": "Ver las pasarelas y la luz interior",
+            "url": "https://www.cocemfealicante.org/wp-content/uploads/2025/01/GUIA-TAMBIEN-PARA-TI-2024_COCEMFE-CV-1.pdf#page=119",
+            "note": "COCEMFE, guía 2024, p. impresa 109. Dos encuadres con los soportes contemporáneos y el recinto antiguo."
+          },
+          {
+            "label": "Comparar el estanque excavado y el espacio musealizado",
+            "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=329",
+            "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 328. Fig. 2: excavación en 2003 y toma del interior tras la musealización, publicada en 2021."
+          }
+        ]
+      }
     },
     {
       "id": "domus-vestibulo",
@@ -291,7 +353,23 @@
         -0.27248453,
         39.67742962
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el detalle del umbral en la memoria",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=5",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 103. Fig. 2: pieza de la puerta, no la entrada actual."
+          },
+          {
+            "label": "Abrir la planta de las estancias excavadas",
+            "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=328",
+            "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 327. Fig. 1.2: planimetría de F. J. Hernández; distingue áreas excavadas y no excavadas."
+          }
+        ]
+      }
     },
     {
       "id": "domus-atrio",
@@ -321,7 +399,8 @@
       "modelNote": "El nombre tradicional «atrio» se conserva en la documentación; la visita usa «patio central» para hacer visible el debate.",
       "sourceIds": [
         "dp-excavacion2002",
-        "dp-revision2022"
+        "dp-revision2022",
+        "dp-montalva2023"
       ],
       "confidence": "disputed",
       "coordinateConfidence": "approximate",
@@ -342,7 +421,28 @@
         -0.27241937,
         39.67744382
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Comparar el estanque excavado y el espacio musealizado",
+            "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=329",
+            "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 328. Fig. 2: excavación en 2003 y toma del interior tras la musealización, publicada en 2021."
+          },
+          {
+            "label": "Ver el estanque en el punto de la ruta de 2023",
+            "url": "https://es.wikiloc.com/rutas-senderismo/el-pasado-romano-a-partir-de-los-restos-arqueologicos-de-sagunto-129725864",
+            "note": "Publicada por Eva Montalva Ortiz, punto «Domus dels Peixos», 28 de marzo de 2023. Fecha de toma no declarada."
+          },
+          {
+            "label": "Ver las medidas del atrio y los apoyos",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=7",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 105. Fig. 3 y descripción de los muros y el pavimento."
+          }
+        ]
+      }
     },
     {
       "id": "domus-impluvium",
@@ -372,7 +472,8 @@
       "modelNote": "Las medidas publicadas guían el volumen; las irregularidades y la textura son una recreación. La presencia de agua pertenece a la restitución histórica.",
       "sourceIds": [
         "dp-excavacion2002",
-        "dp-dival2013"
+        "dp-dival2013",
+        "dp-montalva2023"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -393,7 +494,28 @@
         -0.27241937,
         39.67744382
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el estanque en el punto de la ruta de 2023",
+            "url": "https://es.wikiloc.com/rutas-senderismo/el-pasado-romano-a-partir-de-los-restos-arqueologicos-de-sagunto-129725864",
+            "note": "Publicada por Eva Montalva Ortiz, punto «Domus dels Peixos», 28 de marzo de 2023. Fecha de toma no declarada."
+          },
+          {
+            "label": "Ver el interior fotografiado en enero de 2013",
+            "url": "https://www.flickr.com/photos/ovando/8390812467/",
+            "note": "Ana Ovando. Toma del 12 de enero de 2013: muro, estanque elevado y luces de la pasarela."
+          },
+          {
+            "label": "Consultar las medidas y la sección del borde",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=8",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 106. Texto con cotas y media caña. La figura 4 muestra el pavimento próximo, no el vaso."
+          }
+        ]
+      }
     },
     {
       "id": "domus-peces",
@@ -417,13 +539,22 @@
             "dp-excavacion2002"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Los excavadores sitúan las pinturas sobre el enlucido exterior del estanque. No son un mosaico del fondo: en las fotografías actuales el dibujo apenas se lee.",
+          "confidence": "documented",
+          "sourceIds": [
+            "dp-excavacion2002",
+            "dp-montalva2023"
+          ]
         }
       ],
-      "lookFor": "Busca las figuras marinas sobre el enlucido claro del pretil.",
-      "modelNote": "Los peces del modelo son dibujos originales inspirados en la documentación. No son un facsímil ni un mosaico arqueológico.",
+      "lookFor": "Compara las fotos de la excavación con el pretil: los motivos marinos se pintaron por fuera, no en el fondo.",
+      "modelNote": "Los peces del modelo son dibujos originales inspirados en la documentación. No son un facsímil ni un mosaico arqueológico. Las figuras de la maqueta son una interpretación, no un calco de las pinturas originales.",
       "sourceIds": [
         "dp-excavacion2002",
-        "dp-dival2013"
+        "dp-dival2013",
+        "dp-montalva2023"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -444,7 +575,28 @@
         -0.27241353,
         39.67743347
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la pintura del pretil en la excavación",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=9",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 107. Fig. 5, fotografía de archivo en blanco y negro."
+          },
+          {
+            "label": "Ver la segunda imagen de los motivos marinos",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=10",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 108. Fig. 6, fotografía de archivo en blanco y negro."
+          },
+          {
+            "label": "Ver el estanque en el punto de la ruta de 2023",
+            "url": "https://es.wikiloc.com/rutas-senderismo/el-pasado-romano-a-partir-de-los-restos-arqueologicos-de-sagunto-129725864",
+            "note": "Publicada por Eva Montalva Ortiz, punto «Domus dels Peixos», 28 de marzo de 2023. Fecha de toma no declarada."
+          }
+        ]
+      }
     },
     {
       "id": "domus-columnas",
@@ -495,7 +647,18 @@
         -0.27241221,
         39.67743132
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el fragmento de columna pintado que se excavó",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=7",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 105. Fig. 3. La fotografía de archivo no permite recuperar exactamente los colores de la pintura."
+          }
+        ]
+      }
     },
     {
       "id": "domus-compluvium",
@@ -539,7 +702,23 @@
         -0.27241937,
         39.67744382
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Leer por qué se propone una cubierta abierta",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=7",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 105. Reconocimiento de apoyos y discusión tipológica. No es una foto de una cubierta conservada."
+          },
+          {
+            "label": "Abrir la planta de las estancias excavadas",
+            "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=328",
+            "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 327. Fig. 1.2: planimetría de F. J. Hernández; distingue áreas excavadas y no excavadas."
+          }
+        ]
+      }
     },
     {
       "id": "domus-taberna",
@@ -590,7 +769,23 @@
         -0.27250126,
         39.67747278
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver dónde se documentaron el banco y la posible tienda",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=4",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 102. Fig. 8 y texto del recinto A, con el banco UE 1047."
+          },
+          {
+            "label": "Abrir la planta de las estancias excavadas",
+            "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=328",
+            "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 327. Fig. 1.2: planimetría de F. J. Hernández; distingue áreas excavadas y no excavadas."
+          }
+        ]
+      }
     },
     {
       "id": "domus-cocina",
@@ -641,7 +836,23 @@
         -0.27245569,
         39.67748721
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ubicar la estancia de servicio en la planta",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=4",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 102. Fig. 8, recinto D. Su función se interpreta con los hallazgos, no con un fogón visible."
+          },
+          {
+            "label": "Comparar la propuesta de uso doméstico",
+            "url": "https://doi.org/10.1344/Pyrenae2019.vol50num2.5",
+            "note": "Peñalver Carrascosa, 2019, pp. 119–121, fig. 10."
+          }
+        ]
+      }
     },
     {
       "id": "domus-balneum",
@@ -693,7 +904,23 @@
         -0.2724526,
         39.67745972
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Localizar el pequeño recinto hidráulico",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=4",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 102. Fig. 8, recinto E. No confirma por sí sola el uso como baño."
+          },
+          {
+            "label": "Consultar las interpretaciones del recinto hidráulico",
+            "url": "https://doi.org/10.1344/Pyrenae2019.vol50num2.5",
+            "note": "Peñalver Carrascosa, 2019, pp. 119–121, fig. 10."
+          }
+        ]
+      }
     },
     {
       "id": "domus-tablinum",
@@ -744,7 +971,23 @@
         -0.27233953,
         39.67745951
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el paño de la sala de recepción",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=13",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 111. Fig. 7 y descripción del umbral y la sala. Coronación en el modelo interpretativa."
+          },
+          {
+            "label": "Abrir la planta de las estancias excavadas",
+            "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=328",
+            "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 327. Fig. 1.2: planimetría de F. J. Hernández; distingue áreas excavadas y no excavadas."
+          }
+        ]
+      }
     },
     {
       "id": "domus-pinturas",
@@ -795,7 +1038,18 @@
         -0.27234627,
         39.67748127
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el enlucido de la sala de recepción",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=13",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 111. Fig. 7, foto de archivo. No confundir las vetas de esta sala con los peces del estanque."
+          }
+        ]
+      }
     },
     {
       "id": "domus-umbrales",
@@ -845,7 +1099,23 @@
         -0.27236362,
         39.67745477
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la pieza de la puerta de la casa",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=5",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 103. Fig. 2, vestíbulo. No es el umbral de la sala posterior."
+          },
+          {
+            "label": "Ver dónde se describe el umbral de la recepción",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=12",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 110. Texto del tablinum. La foto de la figura 7 sigue en la página siguiente."
+          }
+        ]
+      }
     },
     {
       "id": "domus-pavimentos",
@@ -896,7 +1166,18 @@
         -0.27244683,
         39.67743035
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el paño conservado de pavimento en espiga",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=8",
+            "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 106. Fig. 4, piezas de terracota, no mosaico figurado."
+          }
+        ]
+      }
     },
     {
       "id": "domus-limites",
@@ -947,7 +1228,23 @@
         -0.27233339,
         39.67742066
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Abrir la planta de las estancias excavadas",
+            "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=328",
+            "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 327. Fig. 1.2: planimetría de F. J. Hernández; distingue áreas excavadas y no excavadas."
+          },
+          {
+            "label": "Ver la excavación abierta de 2003",
+            "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=329",
+            "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 328. Fig. 2.1: permite reconocer qué paredes se ven antes de cubrir el recinto."
+          }
+        ]
+      }
     },
     {
       "id": "domus-fases",
@@ -999,7 +1296,23 @@
         -0.27247501,
         39.67747646
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Comparar el estanque excavado y el espacio musealizado",
+            "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=329",
+            "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 328. Fig. 2: excavación en 2003 y toma del interior tras la musealización, publicada en 2021."
+          },
+          {
+            "label": "Abrir la planta de las estancias excavadas",
+            "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=328",
+            "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 327. Fig. 1.2: planimetría de F. J. Hernández; distingue áreas excavadas y no excavadas."
+          }
+        ]
+      }
     },
     {
       "id": "domus-historica",
@@ -1043,7 +1356,23 @@
         -0.27241827,
         39.67744774
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Abrir la planta de las estancias excavadas",
+            "url": "https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=328",
+            "note": "Hurtado Mullor, actas del XVI Congreso Nacional de Numismática (2021), p. 327. Fig. 1.2: planimetría de F. J. Hernández; distingue áreas excavadas y no excavadas."
+          },
+          {
+            "label": "Contrastar la lectura del eje y las estancias",
+            "url": "https://doi.org/10.1344/Pyrenae2022.vol53num2.6",
+            "note": "Benedito-Nuez, Melchor-Monserrat y Ferrer-Maestro, 2022, p. 151. No es una imagen de la casa antigua completa."
+          }
+        ]
+      }
     },
     {
       "id": "domus-entorno",
@@ -1074,7 +1403,8 @@
       "sourceIds": [
         "dp-ciudad2004",
         "dp-dival2013",
-        "dp-osm"
+        "dp-osm",
+        "dp-cocemfe2024"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1097,7 +1427,23 @@
         -0.27295,
         39.67749
       ],
-      "floor": 0
+      "floor": 0,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la posición de la Domus respecto a las calles",
+            "url": "https://www.cocemfealicante.org/wp-content/uploads/2025/01/GUIA-TAMBIEN-PARA-TI-2024_COCEMFE-CV-1.pdf#page=118",
+            "note": "COCEMFE, guía 2024, p. impresa 108. Esquema de Carrer de València y alrededores de Plaça Blasco Ibáñez."
+          },
+          {
+            "label": "Consultar el solar del antiguo cine en el estudio de ciudad",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/397_05_aproximacio_a.pdf#page=27",
+            "note": "Civera, ARSE 38 (2004), pp. 107–108. Contexto urbano, no nivel del pavimento actual."
+          }
+        ]
+      }
     }
   ],
   "regions": [
@@ -1318,6 +1664,61 @@
       "note": "Referencia urbana; no documenta por sí misma los muros antiguos, sus cotas ni las fachadas del museo.",
       "accessed": "2026-11-20",
       "licenseUrl": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "dp-catastro-frente2014",
+      "title": "Carrer de València 2 · fachada del Catastro",
+      "url": "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=4057108YJ3945E",
+      "author": "Dirección General del Catastro",
+      "year": 2014,
+      "locator": "4057108YJ3945E · fotografía fechada 30/06/2014",
+      "note": "Documenta los huecos, el ladrillo y las bandas de lamas del inmueble contemporáneo. No ubica con precisión métrica el umbral.",
+      "type": "referencia documental",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "dp-cocemfe2024",
+      "title": "Domus dels Peixos · guía inclusiva 2024",
+      "url": "https://www.cocemfealicante.org/wp-content/uploads/2025/01/GUIA-TAMBIEN-PARA-TI-2024_COCEMFE-CV-1.pdf#page=118",
+      "author": "COCEMFE Comunitat Valenciana",
+      "year": 2024,
+      "locator": "Pp. impresas 108–109 (PDF pp. 118–119).",
+      "note": "Esquema de emplazamiento y vistas del interior musealizado. No fija medidas ni distingue la fecha de toma de las imágenes.",
+      "type": "referencia documental",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "dp-ovando2013",
+      "title": "Vista del estanque y las pasarelas",
+      "url": "https://www.flickr.com/photos/ovando/8390812467/",
+      "author": "Ana Ovando",
+      "year": 2013,
+      "locator": "Foto tomada el 12/01/2013 · Flickr.",
+      "note": "Licencia CC BY-NC-SA 2.0; sólo enlazada, no se redistribuye.",
+      "type": "referencia documental",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "dp-montalva2023",
+      "title": "Domus dels Peixos · foto del punto de interés",
+      "url": "https://es.wikiloc.com/rutas-senderismo/el-pasado-romano-a-partir-de-los-restos-arqueologicos-de-sagunto-129725864",
+      "author": "Publicada por Eva Montalva Ortiz",
+      "year": 2023,
+      "locator": "Punto Domus dels Peixos · recorrido publicado el 28/03/2023.",
+      "note": "La fecha es la de publicación del recorrido, no necesariamente la de toma. La foto sitúa el vaso y los restos, sin hacer visibles todos los motivos pintados.",
+      "type": "referencia documental",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "dp-patrimoni2012",
+      "title": "Crònica de la visita del 30-09-12",
+      "url": "https://pelpatrimonisagunti.blogspot.com/search/label/Activitats%202012",
+      "author": "Col·lectiu pel Patrimoni Saguntí",
+      "year": 2012,
+      "locator": "Entrada del 1 de octubre de 2012.",
+      "note": "Visita presencial: llega por Carrer de València y describe el pasillo que deja ver los restos.",
+      "type": "referencia documental",
+      "accessed": "2026-12-11"
     }
   ],
   "timeline": [

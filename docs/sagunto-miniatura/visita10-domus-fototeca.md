@@ -1,0 +1,10 @@
+# Domus dels Peixos · referencias visuales por parada
+
+La visita 10 tenía fuentes generales pero no una fototeca por parada. Ahora las 20 paradas enlazan **42 referencias visuales**, elegidas para lo que se está viendo. No se reprodujeron fotos sin permiso suficiente ni se cambió la geometría, los encuadres o el enlace de retorno a la Morería.
+
+- **Calle y museo.** La [foto de Catastro del 30 de junio de 2014](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=4057108YJ3945E) es del inmueble actual de Carrer de València 2. El [croquis de COCEMFE](https://www.cocemfealicante.org/wp-content/uploads/2025/01/GUIA-TAMBIEN-PARA-TI-2024_COCEMFE-CV-1.pdf#page=118) lo sitúa en la manzana. La foto de Ana Ovando y la guía de COCEMFE permiten comparar el interior y la pasarela.
+- **Restos y fases.** Las [fotografías reunidas por Hurtado Mullor](https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=329) separan la excavación abierta de 2003 de la Domus musealizada. La planta de la página anterior distingue lo excavado de las áreas no excavadas o alteradas.
+- **Pinturas y pavimentos.** El informe de los excavadores documenta los peces en el [enlucido exterior del impluvium, figs. 5–6](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=9), no en un mosaico del fondo. La figura 4 enseña un pavimento distinto: las piezas de terracota en espiga. La fotografía publicada en 2023 ayuda a ver el vaso en el museo; la fecha de toma no consta.
+- **Referencias sin descarga automática.** El Atlas muestra enlaces a las fotos, plantas y figuras con autor o entidad y localizador. La foto de Ana Ovando se enlaza por su licencia no comercial (CC BY-NC-SA 2.0) y no se copia al repositorio.
+
+Prueba en Atlas WebGL2 y Atlas ligero: las 20 paradas conservan identificadores, coordenadas y enlaces previos; la galería cambia de contenido entre peces y acceso; no se solicitan imágenes a sitios externos al abrirla. Se conserva el modelo actual. Queda abierta la revisión de la geometría y los acabados.
