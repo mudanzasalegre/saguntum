@@ -1,0 +1,197 @@
+{
+  "coverage": {
+    "stops": 20,
+    "linkedEntries": 33,
+    "photos": [
+      {
+        "src": "./assets/visitas/circo/fotos/recinto-2016.webp",
+        "width": 840,
+        "height": 565,
+        "kind": "current",
+        "author": "Joanbanjo",
+        "dateLabel": "24 de junio de 2016",
+        "alt": "Vista desde la acera, con rejilla azul, bolardos y el frente de viviendas detrás del recinto.",
+        "caption": "La puerta en su recinto urbano en 2016, vista desde la calle.",
+        "url": "https://commons.wikimedia.org/wiki/File:Circ_rom%C3%A0_de_Saguntum%2C_Sagunt.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la licencia de la fotografía."
+      },
+      {
+        "src": "./assets/visitas/circo/fotos/puerta-2016.webp",
+        "width": 840,
+        "height": 614,
+        "kind": "current",
+        "author": "Joanbanjo",
+        "dateLabel": "24 de junio de 2016",
+        "alt": "Frente de piedra con vano bajo, umbral y dos remates elevados desigualados.",
+        "caption": "Vista frontal: se aprecian el dintel, los sillares y la coronación desigual.",
+        "url": "https://commons.wikimedia.org/wiki/File:Porta_meridional_del_circ_rom%C3%A0_de_Saguntum.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la licencia de la fotografía."
+      },
+      {
+        "src": "./assets/visitas/circo/fotos/coronacion-2016.webp",
+        "width": 840,
+        "height": 560,
+        "kind": "current",
+        "author": "Joanbanjo",
+        "dateLabel": "24 de junio de 2016",
+        "alt": "Detalle del bloque moldurado y varias hiladas irregulares en el remate lateral.",
+        "caption": "Primer plano de la moldura y del contacto con los sillares inferiores.",
+        "url": "https://commons.wikimedia.org/wiki/File:Restes_del_circ_rom%C3%A0_de_Saguntum%2C_detall.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la licencia de la fotografía."
+      },
+      {
+        "src": "./assets/visitas/circo/fotos/sillares-2016.webp",
+        "width": 507,
+        "height": 760,
+        "kind": "current",
+        "author": "Joanbanjo",
+        "dateLabel": "24 de junio de 2016",
+        "alt": "Costado de la puerta, con hiladas que sobresalen y juntas muy marcadas.",
+        "caption": "El perfil lateral permite distinguir las juntas y pérdidas de la fábrica.",
+        "url": "https://commons.wikimedia.org/wiki/File:Restes_del_circ_rom%C3%A0_de_Saguntum%2C_Sagunt.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la licencia de la fotografía."
+      },
+      {
+        "src": "./assets/visitas/circo/fotos/vano-2009.webp",
+        "width": 570,
+        "height": 760,
+        "kind": "archive",
+        "author": "Enrique Íñiguez Rodríguez (Qoan)",
+        "dateLabel": "26 de septiembre de 2009",
+        "alt": "Vista oblicua del vano, el dintel y el lado interior desde la excavación.",
+        "caption": "Estado fotografiado en septiembre de 2009; no documenta el mobiliario posterior.",
+        "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Circ_rom%C3%A0_2.JPG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la licencia de la fotografía."
+      },
+      {
+        "src": "./assets/visitas/circo/fotos/archivo-1911.webp",
+        "width": 840,
+        "height": 568,
+        "kind": "archive",
+        "author": "Autor desconocido · Ilustració Catalana / Biblioteca Nacional de España",
+        "dateLabel": "10 de diciembre de 1911 (publicación)",
+        "alt": "Fotografía impresa en blanco y negro del muro y de un pequeño vano junto a una cota exterior más alta.",
+        "caption": "Vista publicada en 1911, anterior al recinto musealizado. No fija las cotas actuales.",
+        "url": "https://commons.wikimedia.org/wiki/File:Sagunt_-_Circ_rom%C3%A0.jpg",
+        "license": "Dominio público (PDM 1.0)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la licencia de la fotografía."
+      }
+    ],
+    "stopsWithPhotos": 11,
+    "bytes": 602810
+  },
+  "static": {
+    "stops": 20,
+    "comparable": true,
+    "assets": 6,
+    "bytes": 602810,
+    "allGalleriesRendered": true,
+    "podiumAndStratumDistinguished": true,
+    "modelFilesChanged": 0
+  },
+  "viewers": {
+    "atlas": {
+      "view": "atlas",
+      "trace": [
+        {
+          "stop": "circo-puerta",
+          "photos": 2,
+          "firstAsset": "puerta-2016",
+          "links": 6
+        },
+        {
+          "stop": "circo-spina",
+          "photos": 0,
+          "firstAsset": null,
+          "links": 2
+        },
+        {
+          "stop": "circo-coronacion",
+          "photos": 1,
+          "firstAsset": "coronacion-2016",
+          "links": 3
+        }
+      ],
+      "requests": [
+        "http://127.0.0.1:18551/assets/visitas/circo/fotos/archivo-1911.webp",
+        "http://127.0.0.1:18551/assets/visitas/circo/fotos/coronacion-2016.webp",
+        "http://127.0.0.1:18551/assets/visitas/circo/fotos/puerta-2016.webp"
+      ],
+      "errors": [],
+      "externalRequests": [],
+      "failed": []
+    },
+    "mobile": {
+      "view": "mobile",
+      "trace": [
+        {
+          "stop": "circo-puerta",
+          "photos": 2,
+          "firstAsset": "puerta-2016",
+          "links": 6
+        },
+        {
+          "stop": "circo-spina",
+          "photos": 0,
+          "firstAsset": null,
+          "links": 2
+        },
+        {
+          "stop": "circo-coronacion",
+          "photos": 1,
+          "firstAsset": "coronacion-2016",
+          "links": 3
+        }
+      ],
+      "requests": [
+        "http://127.0.0.1:18551/assets/visitas/circo/fotos/archivo-1911.webp",
+        "http://127.0.0.1:18551/assets/visitas/circo/fotos/coronacion-2016.webp",
+        "http://127.0.0.1:18551/assets/visitas/circo/fotos/puerta-2016.webp"
+      ],
+      "errors": [],
+      "externalRequests": [],
+      "failed": []
+    },
+    "sim": {
+      "view": "sim",
+      "trace": [
+        {
+          "stop": "circo-puerta",
+          "mode": "current",
+          "atlasReturn": "#circo/circo-puerta"
+        },
+        {
+          "stop": "circo-vano",
+          "mode": "cut",
+          "atlasReturn": "#circo/circo-vano"
+        },
+        {
+          "stop": "circo-spina",
+          "mode": "historical",
+          "atlasReturn": "#circo/circo-spina"
+        },
+        {
+          "stop": "circo-acceso",
+          "mode": "current",
+          "atlasReturn": "#circo/circo-acceso"
+        }
+      ],
+      "errors": [],
+      "externalRequests": [],
+      "failed": []
+    }
+  },
+  "simulatorPhototheque": false,
+  "publication": "branch only"
+}
