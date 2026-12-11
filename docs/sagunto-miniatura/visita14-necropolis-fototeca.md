@@ -1,0 +1,9 @@
+# Visita 14 · Fototeca de la necrópolis y los hipogeos judíos
+
+Las 20 paradas tienen referencias ajustadas a su contenido. Las imágenes no se usan como texturas, como planta medida ni como prueba de acceso público.
+
+- **Cementerio alto:** la [guía de la Red de Juderías, p. 16](https://caminosdesefarad.com/wp-content/uploads/2023/05/Sagunto-Portugues.pdf#page=16) y el [recorrido de SANTINEBOT de septiembre de 2026](https://es.wikiloc.com/rutas-senderismo/sagunto-historico-casco-viejo-senda-ibera-castillo-y-teatro-romano-285934052) permiten reconocer la fábrica de las sepulturas, el relleno, el paso y su murete. Se enlazan las vistas correspondientes, sin redistribuirlas.
+- **Hipogeos:** se integran tres imágenes originales con licencia CC BY-SA 4.0, reducidas y convertidas a WebP, con autor, fecha y enlace a la ficha: [Simon Burchell, 24/03/2017](https://commons.wikimedia.org/wiki/File:Jewish_tombs,_Sagunto_Castle.jpg), [Ellywa, detalle de rejilla](https://commons.wikimedia.org/wiki/File:Jewish_cemetery_in_Sagunt_02.jpg) y [Ellywa, vista del frente](https://commons.wikimedia.org/wiki/File:Jewish_cemetery_in_Sagunt_03.jpg), ambas del 15/01/2025. Aunque las fichas de origen pueden llamarlas «cementerio», en las tres se ve el ámbito rupestre, no el recinto alto de fosas. El recorrido de 2026 y las fotos accesibles desde los enlaces permiten contrastar las bocas, el camino y el panel contemporáneo.
+- **Cámaras, hornacina y cubierta:** las fichas distinguen una vista exterior de una representación interior. No se incrustan fotografías de otra cámara o de una ladera como si fueran imágenes del interior. Las fechas de rutas indican la publicación o el recorrido, no sustituyen al EXIF.
+
+El cambio conserva los 20 identificadores, el orden, la geometría, los textos de base y el enlace a Muro de Diana. La publicación del Site queda fuera de esta revisión.

@@ -1,0 +1,234 @@
+{
+  "pass": true,
+  "scope": "Fototeca de visita 14; la geometría y el acceso físico no se validan en esta prueba",
+  "source": "Prueba Chromium de escritorio WebGL2 y móvil ligero emulado, 11/12/2026",
+  "uniqueLocalPhotos": 3,
+  "counts": {
+    "photos": 6,
+    "links": 36
+  },
+  "views": [
+    {
+      "mode": "atlas",
+      "viewport": {
+        "width": 540,
+        "height": 820
+      },
+      "stops": [
+        {
+          "id": "necro-conjunto",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-acceso",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-fosas",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-losas",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-mamposteria",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-orientacion",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-niveles",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-limites",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-historica",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-ladera",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-hipogeos",
+          "photos": 2,
+          "links": 2
+        },
+        {
+          "id": "necro-entradas",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "necro-umbral",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "necro-camara",
+          "photos": 0,
+          "links": 1
+        },
+        {
+          "id": "necro-hornacina",
+          "photos": 0,
+          "links": 1
+        },
+        {
+          "id": "necro-roca",
+          "photos": 1,
+          "links": 1
+        },
+        {
+          "id": "necro-techo",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-transformaciones",
+          "photos": 1,
+          "links": 1
+        },
+        {
+          "id": "necro-contexto",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-memoria",
+          "photos": 0,
+          "links": 2
+        }
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "mobile",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "stops": [
+        {
+          "id": "necro-conjunto",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-acceso",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-fosas",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-losas",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-mamposteria",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-orientacion",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-niveles",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-limites",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-historica",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-ladera",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-hipogeos",
+          "photos": 2,
+          "links": 2
+        },
+        {
+          "id": "necro-entradas",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "necro-umbral",
+          "photos": 1,
+          "links": 2
+        },
+        {
+          "id": "necro-camara",
+          "photos": 0,
+          "links": 1
+        },
+        {
+          "id": "necro-hornacina",
+          "photos": 0,
+          "links": 1
+        },
+        {
+          "id": "necro-roca",
+          "photos": 1,
+          "links": 1
+        },
+        {
+          "id": "necro-techo",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-transformaciones",
+          "photos": 1,
+          "links": 1
+        },
+        {
+          "id": "necro-contexto",
+          "photos": 0,
+          "links": 2
+        },
+        {
+          "id": "necro-memoria",
+          "photos": 0,
+          "links": 2
+        }
+      ],
+      "errors": [],
+      "failed": []
+    }
+  ]
+}
