@@ -1,0 +1,241 @@
+{
+  "scope": "Solo acabado de la medianera central. Pruebas locales. No se toca su volumen ni el parque.",
+  "worker": "179d6fa6a1a3febc0d93752b17e8a03ecc45bb8d",
+  "basedOn": "e9ab1d23e6819c38a4e9c437c74783cbd536009a",
+  "native": {
+    "retainedHistoricWallAndPark": true,
+    "retainedPlanAndCamera": true,
+    "cloacaReadingPreserved": true,
+    "opaqueInfillTests": [
+      [
+        2.515973926732946,
+        2.4,
+        "ghostBrick"
+      ],
+      [
+        2.515973926732946,
+        3.8,
+        "ghostBrick"
+      ],
+      [
+        2.500249089690865,
+        5.08,
+        "ghostMortar"
+      ],
+      [
+        2.500249089690865,
+        6.1,
+        "ghostPaleBrick"
+      ],
+      [
+        0.995906345998458,
+        5.25,
+        "ghostPaleBrick"
+      ],
+      [
+        0.995906345998458,
+        6.18,
+        "ghostPaleBrick"
+      ]
+    ],
+    "triangleDelta": 182
+  },
+  "visors": {
+    "atlas": {
+      "testedStop": "forum-plaza-medianeras",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "plano": {
+          "eye": [
+            234.85870691536684,
+            45.44400106994653,
+            -185.62498564386752
+          ],
+          "target": [
+            232.5123062594822,
+            46.35400106994653,
+            -178.7984928428705
+          ]
+        },
+        "oblicuo": {
+          "eye": [
+            240.91661970433006,
+            45.80400106994653,
+            -184.0744397266772
+          ],
+          "target": [
+            232.98132545498586,
+            46.48400106994653,
+            -178.6206699133898
+          ]
+        }
+      },
+      "newFabric": [
+        {
+          "name": "Plaza del Fórum · medianeras · plaster",
+          "n": 252,
+          "color": "d6c6b5",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · mortar",
+          "n": 252,
+          "color": "918675",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · rubble",
+          "n": 36036,
+          "color": "b7a68d",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · ghostMortar",
+          "n": 135,
+          "color": "aa9178",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · shadowMortar",
+          "n": 84,
+          "color": "87735d",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · ghostPlaster",
+          "n": 261,
+          "color": "c8b6a1",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · ghostBrick",
+          "n": 498,
+          "color": "b59d87",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · ghostPaleBrick",
+          "n": 864,
+          "color": "bdab95",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · plasterPatch",
+          "n": 360,
+          "color": "c7b7a4",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · brick",
+          "n": 2064,
+          "color": "b49e88",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · infillJoint",
+          "n": 612,
+          "color": "bbab99",
+          "finite": true
+        }
+      ]
+    },
+    "sim": {
+      "testedStop": "forum-plaza-medianeras",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "plano": {
+          "eye": [
+            3679.327134589388,
+            45.34819830756603,
+            -864.6869668788886
+          ],
+          "target": [
+            3677.184904920815,
+            46.258198307566026,
+            -857.8082507281531
+          ]
+        },
+        "oblicuo": {
+          "eye": [
+            3685.4389973549746,
+            45.70819830756603,
+            -863.3250795415529
+          ],
+          "target": [
+            3677.6598518778555,
+            46.38819830756603,
+            -857.6451964207336
+          ]
+        }
+      },
+      "newFabric": [
+        {
+          "name": "Plaza del Fórum · medianeras · plaster",
+          "n": 252,
+          "color": "d6c6b5",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · mortar",
+          "n": 252,
+          "color": "918675",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · rubble",
+          "n": 36036,
+          "color": "b7a68d",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · ghostMortar",
+          "n": 135,
+          "color": "aa9178",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · shadowMortar",
+          "n": 84,
+          "color": "87735d",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · ghostPlaster",
+          "n": 261,
+          "color": "c8b6a1",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · ghostBrick",
+          "n": 498,
+          "color": "b59d87",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · ghostPaleBrick",
+          "n": 864,
+          "color": "bdab95",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · plasterPatch",
+          "n": 360,
+          "color": "c7b7a4",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · brick",
+          "n": 2064,
+          "color": "b49e88",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · medianeras · infillJoint",
+          "n": 612,
+          "color": "bbab99",
+          "finite": true
+        }
+      ]
+    }
+  }
+}

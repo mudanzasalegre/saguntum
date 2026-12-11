@@ -19,6 +19,11 @@ const MATERIALS = {
   plaster:{color:'#d6c6b5',roughness:1,texture:'limestone'},
   plasterLight:{color:'#d3c3aa',roughness:1,texture:'limestone'},
   plasterPatch:{color:'#c7b7a4',roughness:1,texture:'earth'},
+  ghostBrick:{color:'#b59d87',roughness:1,texture:'limestone'},
+  ghostPaleBrick:{color:'#bdab95',roughness:1,texture:'limestone'},
+  ghostMortar:{color:'#aa9178',roughness:1,texture:'earth'},
+  ghostPlaster:{color:'#c8b6a1',roughness:1,texture:'limestone'},
+  shadowMortar:{color:'#87735d',roughness:1,texture:'limestone'},
   brick:{color:'#b49e88',roughness:1,texture:'rubble'},
   infillJoint:{color:'#bbab99',roughness:1},
   retaining:{color:'#c5c0b0',roughness:.96,texture:'concrete'},
@@ -260,6 +265,54 @@ function archedInfill(b,f,u,v,y,w,h,angle=0,seed=0,arched=true){
  for(const side of[-1,1])for(let j=0;j<Math.floor((h-(arched?radius:0))/.27);j++){if((j+Math.floor(seed))%5===0)continue;af.box(b,K('brick'),side*(radius+.045),y+j*.27+.13,-.019,.09,.23,.025,0,.95+noise(seed+j)*.1);}
  for(let j=0;j<Math.floor(h/.55);j++)af.box(b,K('infillJoint'),0,y+j*.55+.12,-.015,w*.8,.006,.003);
 }
+function centralGhosts(b,f,wall0,baseY){
+ // Opaque infill only, projected on the existing north-facing wall plane.
+ // Ratios from photos are approximate. No change to wall height or footprint.
+ const K=key('medianeras','huellas'),a=wall0.a,c=wall0.b,du=c[0]-a[0],dv=c[1]-a[1],L=Math.hypot(du,dv),p=f.world(...a);
+ const sf=frame(p.x,p.z,f.yaw-Math.atan2(dv,du)),at=(u,y,v)=>sf.p(u,baseY+y,v);
+ function facing(kind,points,depth,tint=1){
+  const vertices=[];
+  for(let i=1;i<points.length-1;i++)vertices.push(...at(...points[0],depth),...at(...points[i],depth),...at(...points[i+1],depth));
+  b.raw(K(kind),vertices,tint);
+ }
+ function rectFace(kind,l,r,low,hi,z,tint=1){facing(kind,[[l,low],[r,low],[r,hi],[l,hi]],z,tint);}
+ function trace(kind,a,c,r,z,tint=1){
+  const dx=c[0]-a[0],dy=c[1]-a[1],l=Math.hypot(dx,dy);if(!l)return;
+  const u=-dy/l*r,v=dx/l*r;
+  facing(kind,[[a[0]-u,a[1]-v],[c[0]-u,c[1]-v],[c[0]+u,c[1]+v],[a[0]+u,a[1]+v]],z,tint);
+ }
+ const rows=[{center:L*.48,y:2.22,w:1.04,h:2.14,rise:.19,kind:'ghostBrick',strong:true},
+             {center:L*.477,y:4.85,w:1.20,h:2.16,rise:.23,kind:'ghostPaleBrick',strong:false},
+             {center:L*.19,y:4.92,w:.69,h:1.89,rise:.04,kind:'ghostPaleBrick',strong:false}];
+ for(let k=0;k<rows.length;k++){
+  const r=rows[k],left=r.center-r.w/2,right=r.center+r.w/2,peak=r.y+r.h,shoulder=peak-r.rise;
+  const arch=t=>Math.sqrt(Math.max(0,1-((t-r.center)/(r.w/2))**2));
+  const top=t=>shoulder+r.rise*arch(t);
+  const corners=[...[...Array(15)].map((_,i)=>left+(right-left)*i/14)].map(t=>[t,top(t)]);
+  facing('ghostMortar',[[left,r.y],[right,r.y],...[...corners].reverse()],-.130,k===0?.91:1.01);
+  const border=r.strong?.095:.062;
+  for(let i=0;i<corners.length-1;i++)trace(r.strong?'shadowMortar':'ghostPlaster',corners[i],corners[i+1],border*.53,-.147,.88+noise(68+k+i)*.15);
+  for(const [x,side] of [[left,-1],[right,1]])trace('ghostPlaster',[x,r.y-.01],[x,shoulder+.025],border*.48,-.145,side===-1?1.05:.94);
+  for(let j=0;j<20;j++){
+   const h=r.y+.023+j*.111,hi=h+.088;if(h>peak)break;
+   let mid=(j%2?.28:.12)+left;
+   for(let x=left+.023;x<right-.025;){
+    const c=Math.min(mid,right-.023),l=x,cap=Math.min(hi,top(l)-.016,top(c)-.016);
+    if(cap>h+.023&&c-l>.05)rectFace(r.kind,l,c,h,cap,-.152,.90+noise(k*83+j*19+l)*.20);
+    x=c+.015;mid+=.277;
+   }
+  }
+  rectFace('ghostPlaster',left-.07,right+.07,r.y-.032,r.y+.029,-.155,k===0?.90:.98);
+ }
+ // Small tapered islands of missing finish are evidence of an altered
+ // party wall, not an assignment of each patch to a historical period.
+ const wear=[
+  [[.16,2.4],[.59,2.64],[.51,3.54],[.68,4.14],[.40,4.4],[.45,5.08],[.1,4.89]],
+  [[L-.92,1.33],[L-.28,1.54],[L-.17,2.35],[L-.42,2.73],[L-.26,3.29],[L-.57,3.17],[L-.80,2.77]],
+  [[L*.59,1.09],[L*.87,1.23],[L*.83,1.85],[L*.64,1.97],[L*.58,1.49]]
+ ];
+ for(let i=0;i<wear.length;i++)facing('ghostPlaster',wear[i],-.127,.98+i*.033);
+}
 function plantedWall(b,f,a,c,base,height,seed){
  const K=key('jardin-vertical','parque'),length=Math.hypot(c[0]-a[0],c[1]-a[1]),angle=-Math.atan2(c[1]-a[1],c[0]-a[0]),p=f.world((a[0]+c[0])/2,(a[1]+c[1])/2),wf=frame(p.x,p.z,f.yaw+angle);
  wf.box(b,K('blackSteel'),0,base+height/2,0,length,height,.12);
@@ -384,10 +437,11 @@ export function createForumPlaza({record,project=projectDefault,heightAt=()=>24,
   rubbleWall(a,K('medianeras','huellas'),f,w.a,w.b,baseY+.03,1.05,.31,720+i*91,false);
  });
  // Stepped bare historic facade opposite the lower promenade.
- for(const[x,y,w,hh]of[[14.3,1.8,1.0,2.1],[14.1,5.1,1.15,2.2],[19.2,1.7,.85,1.8],[21.5,1.6,.8,1.5]])archedInfill(a,f,x,29.54,baseY+y,w,hh,0,810+x,y<2);
+ centralGhosts(a,f,medianeraSegments[3],baseY);
+ for(const[x,y,w,hh]of[[19.2,1.7,.85,1.8],[21.5,1.6,.8,1.5]])archedInfill(a,f,x,29.54,baseY+y,w,hh,0,810+x,y<2);
  for(const[v,y,w,hh]of[[22.5,.15,2.8,2.0],[24.6,2.9,2.2,2.1],[27.1,5.1,1.1,2.0]])archedInfill(a,f,6.22-(v-19.5)*.056,v,baseY+y,w,hh,-PI/2,831+v,y<3);
  for(const rise of[.6,3.3])a.beam(K('medianeras','huellas')('brick'),f.p(6.28,streetY+rise+3.0,20.6),f.p(5.95,streetY+rise,26.5),.075,6);
- for(let i=0;i<8;i++)f.box(a,K('medianeras','huellas')('plasterPatch'),12.2+i*1.4,streetY+.4+noise(i)*2.9,29.52,.35+noise(i+2)*.7,.6+noise(i+3)*1.2,.035);
+ for(let i=4;i<8;i++)f.box(a,K('medianeras','huellas')('plasterPatch'),12.2+i*1.4,streetY+.4+noise(i)*2.9,29.52,.35+noise(i+2)*.7,.6+noise(i+3)*1.2,.035);
  // Two green medianeras are documented; module extents and vegetation are
  // interpreted. The third historic wall remains bare and legible.
  plantedWall(m,f,[1.85,19.08],[-2.58,18.82],streetY-.13,9.35,52);
@@ -467,7 +521,7 @@ export function createForumPlaza({record,project=projectDefault,heightAt=()=>24,
   stops:Object.values(focuses).map(q=>({id:q.id,label:q.label,coordinates:q.coordinates,regionId:q.regionId,readingLayer:q.readingLayer,floor:q.floor,sourceConfidence:q.sourceConfidence})),floors:[{id:-1,label:'Nivel arqueológico',elevation:baseY},{id:0,label:'Parque y calles',elevation:streetY}],note:'Registro aproximado sobre ortofoto IGN/PNOA y fotografías municipales. Desnivel −2,50 m documentado; perfiles, alzados y detalles interpretados. La identificación del edificio romano como segundo foro es una hipótesis.'};
  const stats={modelVersion:'v52',stops:defs.length,archaeologicalDepthM:2.5,parcelAreaApproxM2:1532.5,publishedProjectAreaM2:1608.44,conservedNorthFrontM:29.5,conservedEastFrontM:21.37,completeAncientBuilding:false,publicRoutes:ground.routes.length,verticalGardens:2,circularDeposits:1,trees:trees.length,
   meshes:meshes.length,triangles:meshes.reduce((n,q)=>n+(q.geometry.index?.count||q.geometry.attributes.position.count)/3,0),survey:false};
- const qa={streetFurniture:{model:'forked oval park lamps; slatted ochre timber seats; flush inclined museum panels',lampCount:parkLampLocations.length,lampPositionChanged:false,panelFootprintChanged:false,survey:false},frame:{...origin,yaw},streetY,baseY,outline,routeQA,deposit,porticoBases:bases,medianeraSegments,source:'Municipal photographs2018; archaeology2015–2017; PNOA; Catastro source context',registration:'approximate manual image registration',ancientForumAttribution:'hypothesis',cloacaGeometry:'schematic direction only',publicFloorCount:meshes.filter(q=>q.userData.publicWalkingSurface).length};
+ const qa={centralPartyWall:{existingSegment:3,occludedOpenings:3,openHoles:false,source:'Ayuntamiento photo 2018 and Samuel Aded, March 2026',surfaceRegistration:'approximate',sameWallsAndHeights:true},streetFurniture:{model:'forked oval park lamps; slatted ochre timber seats; flush inclined museum panels',lampCount:parkLampLocations.length,lampPositionChanged:false,panelFootprintChanged:false,survey:false},frame:{...origin,yaw},streetY,baseY,outline,routeQA,deposit,porticoBases:bases,medianeraSegments,source:'Municipal photographs2018; archaeology2015–2017; PNOA; Catastro source context',registration:'approximate manual image registration',ancientForumAttribution:'hypothesis',cloacaGeometry:'schematic direction only',publicFloorCount:meshes.filter(q=>q.userData.publicWalkingSurface).length};
  const bindGround=finalHeightAt=>{if(typeof finalHeightAt!=='function')return;for(const focus of Object.values(focuses))for(const name of['offset','closeOffset']){const off=focus[name],x=focus.target.x+off[0],z=focus.target.z+off[2],h=ground.surfaceHeight(x,z,finalHeightAt(x,z));if(Number.isFinite(h)&&focus.target.y+off[1]<h+1.5)off[1]=h+1.5-focus.target.y;}};
  const visit={focuses,bounds,plan,stats,qa,periods,getFocus:id=>focuses[id]||null,selectFocus,setReadingMode,bindGround,getState:()=>({...state}),sectionAvailable:false,
   metadata:{model:'documented-interpretation',interiorSurvey:false,sourcePlan:qa.source,modern:'Park completed2018, with two vertical gardens, sunken archaeology, public terraces, ramp and stairs; display reconstruction from photos and orthophoto',evidence:'Roman threshold and portico, later fabric and conserved party walls; original Roman elevations deliberately unresolved'},renderStops:defs.map(q=>'forum-plaza-'+q[0])};
