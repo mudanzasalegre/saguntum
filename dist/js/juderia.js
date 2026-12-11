@@ -27,6 +27,7 @@ const DEFS={
  paving:{color:'#a79d8c',roughness:.98,map:'paving'},plate:{color:'#e8e4d4',roughness:.9,map:'plate'},
  tileGreen:{color:'#234236',roughness:.72},tileWhite:{color:'#e6e5d7',roughness:.71},
  fountainStone:{color:'#8c8a83',roughness:.95,map:'stone'},
+ placetaLime:{color:'#dac7ad',roughness:.96,map:'stone'},placetaAshlar:{color:'#c6b29a',roughness:.99,map:'stone'},
  castellLime:{color:'#f4f1e8',roughness:.98,map:'plaster'},honeyWood:{color:'#c58b52',roughness:.89,map:'wood'},
  bronze:{color:'#ae9053',roughness:.76,metalness:.22},bronzePatina:{color:'#65542d',roughness:.86,metalness:.14}
 };
@@ -352,6 +353,78 @@ function sangVellaFront(b,F,f,len,top,lower,ground,mode){
  }
  return openings;
 }
+function placetaPlaque(){
+ const canvas=document.createElement('canvas');canvas.width=192;canvas.height=144;
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#eee5cd';ctx.fillRect(0,0,192,144);
+ ctx.strokeStyle='#53658d';ctx.lineWidth=7;ctx.strokeRect(4,4,184,136);
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#354963';ctx.font='bold 27px Georgia';
+ for(const [text,y] of[['PLACETA',38],['DE LA',71],['JUERIA',105]])ctx.fillText(text,96,y);
+ const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+}
+function placetaPresentFabric(b,f,wall,resources,{x,w,h,top,lo,hi,depth}){
+ const K=kind=>b.key('arco-museo-frente','interpretation',kind);
+ const near=depth/2+.055,inner=arch(w,h,'pointed').slice(1,-1),
+  outer=arch(w+.56,h+.325,'pointed').slice(1,-1);
+ // On the Castell-facing image the pointed opening remains exactly where it
+ // was; arches are individually expressed but not pushed into the opening.
+ for(let i=0;i<inner.length-1;i+=2){
+  const k=Math.min(i+2,inner.length-1),a=inner[i],c=inner[k],A=outer[i],C=outer[k],
+   q=[],gap=.030,relief=.021+.019*noise(4+i),tint=1.00+.34*noise(430+i);
+  const t=(u,v,k)=>f.p(x+u[0]+(v[0]-u[0])*k,u[1]+(v[1]-u[1])*k,near+relief);
+  const blend=(u,v,k)=>[u[0]+(v[0]-u[0])*k,u[1]+(v[1]-u[1])*k];
+  quad(q,t(blend(a,c,gap),A,.03),t(blend(c,a,gap),C,.03),
+   t(c,blend(C,A,gap),.97),t(a,blend(A,C,gap),.97));b.raw(K('placetaLime'),q,tint);
+ }
+ for(const side of[-1,1]){
+  const nearJ=x+side*w/2,outerJ=side<0?lo+.025:hi-.025,a=Math.min(nearJ,outerJ),c=Math.max(nearJ,outerJ),
+   span=c-a,end=h-w*.70;
+  if(span<.06)continue;
+  for(let i=0,y=-.12;y<end-.02;i++){
+   const h=Math.min(.27+.18*noise(i*3+side*7),end-y),split=span>.42&&i%3===1,
+     widths=split?[.58,.42]:[1];let left=a;
+   for(const [k,s] of widths.entries()){
+    const width=s*span,right=left+width,pos=(left+right)/2;
+    f.box(b,K('placetaLime'),pos,y+h*.5,near+.022+noise(i+k+52)*.025,Math.max(.018,width-.012),h-.015,.038,0,1.00+noise(i*13+k+side)*.32);
+    left=right;
+   }
+   y+=h;
+  }
+ }
+ // A small coursed field above and around the ring. Clip each stone to
+ // the highest part of the outer ring in its interval; no spandrel overlay
+ // can fall across the open pointed passage.
+ const fieldHeight=u=>{
+  let high=0;for(let i=1;i<outer.length;i++){const a=outer[i-1],c=outer[i],lo=Math.min(a[0],c[0]),hi=Math.max(a[0],c[0]);
+   if(u>=lo&&u<=hi&&hi-lo>1e-6)high=Math.max(high,a[1]+(c[1]-a[1])*(u-a[0])/(c[0]-a[0]));
+  }return high;
+ };
+ for(let row=0;row<Math.ceil((top-2.0)/.29);row++){
+  const y=2.0+.29*row,x0=lo+(row%2?-.21:0);
+  for(let col=0;col<Math.ceil((hi-x0)/.43);col++){
+   const l=Math.max(lo+.019,x0+col*.43),r=Math.min(hi-.018,x0+(col+1)*.43-.015),topY=Math.min(top-.09,y+.269);
+   if(r-l<.075)continue;
+   const lower=Math.max(y,fieldHeight(l-x)+.025,fieldHeight(r-x)+.025, l<=x&&x<=r?h+.35:0);
+   if(topY-lower<.065)continue;
+   const z=near+.010+noise(row*35+col*13+129)*.012,q=[];
+   quad(q,f.p(l,lower+.010,z),f.p(r,lower,z),f.p(r-.014,topY-.006,z),f.p(l+.010,topY,z));
+   b.raw(K('placetaAshlar'),q,.92+.23*noise(row*101+col*5+512));
+  }
+ }
+ // Thin ochre capping and utility lines visible across the actual face. These
+ // are details of the present fabric, not dates or a reconstructed fortification.
+ f.box(b,K('trim'),(lo+hi)/2,top+.035,0,hi-lo+.05,.097,depth+.07,0,.88);
+ for(const offset of[.18,.233]){
+  const span=hi-lo,v=near+.068;
+  b.beam(K('metal'),f.p(lo,top-offset+.025,v),f.p(lo+span*.43,top-offset-.01,v),.011,.75,6);
+  b.beam(K('metal'),f.p(lo+span*.43,top-offset-.01,v),f.p(hi,top-offset+.026,v),.011,.77,6);
+ }
+ const t=placetaPlaque(),geom=new THREE.PlaneGeometry(.325,.235);
+ const mat=new THREE.MeshStandardMaterial({map:t,color:'#f1e4ce',roughness:.91,side:THREE.FrontSide});
+ const panel=new THREE.Mesh(geom,mat);panel.name='Placeta de la Jueria · placa de calle';
+ panel.position.set(...f.p(hi-.185,top-.86,near+.079));panel.rotation.y=f.yaw;
+ panel.userData={juderiaFabric:true,component:'arco-museo-placa',period:'contemporary',materialKind:'plate',baseColor:mat.color.clone(),baseMap:t};
+ wall.add(panel);resources.textures.push(t);resources.geometries.push(geom);resources.materials.push(mat);
+}
 export function createJuderia({record,project,heightAt=()=>0,visitData,contextData={}}={}){
  const group=new THREE.Group();group.name='Judería · Portalet y trama documentada';
  const centre=project(...(record?.coordinate||[-.2780013,39.67818318])),resources={materials:[],textures:[],geometries:[]},textures=Object.fromEntries(['stone','plaster','tiles','wood','paving','plate'].map(k=>[k,texture(k)]));resources.textures.push(...Object.values(textures));
@@ -416,18 +489,19 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
   const radius=openingW/2,spring=openingH-(archType==='pointed'?openingW*.70:radius),stoneThickness=authentic?.30:.34,outer=arch(openingW+stoneThickness*2,openingH+stoneThickness,archType).map(([x,y])=>[x+openingX,y]);
   shape(b,S('stone'),[...outer,...[...archPts].reverse()],f,0,authentic?.007:.035,depth+.08);
   if(authentic)portaletFrontStone(b,f,{x:openingX,r:radius,spring,hi,depth,top});
-  if(!authentic)for(const side of[-1,1])for(let n=0;n<Math.ceil(spring/.38);n++){const h=Math.min(.36,spring-n*.38);if(h<=0)continue;const sw=stoneThickness+(authentic?noise(n+side*7)*.07:0);f.box(b,S(n%3?'stone':'trim'),openingX+side*(radius+sw/2),n*.38+h/2,depth/2+.055,sw-.01,h,.065,0,.81+noise(n+30+side)*.21);}
+  if(!authentic&&id!=='arco-museo')for(const side of[-1,1])for(let n=0;n<Math.ceil(spring/.38);n++){const h=Math.min(.36,spring-n*.38);if(h<=0)continue;const sw=stoneThickness+(authentic?noise(n+side*7)*.07:0);f.box(b,S(n%3?'stone':'trim'),openingX+side*(radius+sw/2),n*.38+h/2,depth/2+.055,sw-.01,h,.065,0,.81+noise(n+30+side)*.21);}
   for(let n=0;archType!=='pointed'&&n<15;n++){
    const a=PI*n/15+.006,z=PI*(n+1)/15-.006,q=[],v=(ang,outer,zz)=>f.p(openingX+Math.cos(ang)*(radius+(outer?stoneThickness:0)),spring+Math.sin(ang)*(radius+(outer?stoneThickness:0)),zz);
    if(!authentic)quad(q,v(a,false,depth/2+.105),v(z,false,depth/2+.105),v(z,true,depth/2+.105),v(a,true,depth/2+.105));quad(q,v(z,false,-depth/2-.08),v(a,false,-depth/2-.08),v(a,true,-depth/2-.08),v(z,true,-depth/2-.08));b.raw(S('trim'),q,.72+noise(n+14)*.30);
   }
-  if(archType==='pointed'){
+  if(archType==='pointed'&&id!=='arco-museo'){
    const inner=arch(openingW,openingH,'pointed').slice(1,-1),outerCurve=arch(openingW+stoneThickness*2,openingH+stoneThickness,'pointed').slice(1,-1);
    for(let n=0;n<inner.length-1;n+=3){const j=Math.min(n+3,inner.length-1),q=[],v=(points,k)=>f.p(points[k][0]+openingX,points[k][1],depth/2+.105);quad(q,v(inner,n),v(inner,j),v(outerCurve,j),v(outerCurve,n));b.raw(S('trim'),q,.79+noise(n+8)*.20);}
    for(let u=lo;u<hi;u+=.26)f.box(b,S('tiles'),u,top+.11,0,.24,.10,depth+.15);
   }
-  for(const side of(authentic?[-1]:[-1,1])){const xx=side<0?lo+.16:hi-.16;for(let n=0;n<Math.ceil(top/.45);n++)f.box(b,S('stone'),xx,n*.45+.22,depth/2+.025,.30,.42,.08,0,.80+noise(n+side)*.25);}
-  f.box(b,S('trim'),mid,top+.035,0,width+.10,.10,depth+.09,0,.90);
+  if(id!=='arco-museo')for(const side of(authentic?[-1]:[-1,1])){const xx=side<0?lo+.16:hi-.16;for(let n=0;n<Math.ceil(top/.45);n++)f.box(b,S('stone'),xx,n*.45+.22,depth/2+.025,.30,.42,.08,0,.80+noise(n+side)*.25);}
+  if(id==='arco-museo')placetaPresentFabric(b,f,wall,resources,{x:openingX,w:openingW,h:openingH,top,lo,hi,depth});
+  else f.box(b,S('trim'),mid,top+.035,0,width+.10,.10,depth+.09,0,.90);
   if(authentic){
    // Three contemporary ceramic panels are visible in the institutional
    // photographs. Only the legible street name is transcribed, no invented text.
@@ -466,7 +540,7 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
  const portal=gates.find(g=>g.authentic);if(portal){const p={x:portal.target[0],z:portal.target[2]},n=portal.normal;focus('juderia-portalet','El Portalet de la Sang',p,portal.target[1],2.0,[4.226,2.2,9.063],[3.857,.65,4.596],['portalet','portalet-dovelas','portalet-jambas','portalet-placas','portalet-font','portalet-font-base','portalet-bronce'],'accesos').minDistance=8;focus('juderia-dovelas','Piedra, dovelas y transformaciones',p,portal.archTarget[1],.75,[3.857,1.0,4.596],[3.277,.5,2.294],['portalet','portalet-dovelas','portalet-jambas'],'accesos').minDistance=6;}
  const lane=project(-.278218,39.678207);focus('juderia-sang-vella','Sang Vella, la calle del barrio',lane,heightAt(lane.x,lane.z)+1.8,6,[9.397,5,3.420],[5.638,.5,2.052],parts.filter(o=>['3557906YJ3935H','3558805YJ3935H'].includes(o.row.parentId)).map(o=>'casa-'+o.part.id),'calles');
  const houses=project(-.278155,39.678195);focus('juderia-casas','Casas, puertas y vida cotidiana',houses,heightAt(houses.x,houses.z)+3,5.2,[7,18,12],[4,7,7],parts.filter(o=>o.row.parentId==='3558805YJ3935H').map(o=>'casa-'+o.part.id),'vida');
- for(const [gateId,stopId,label]of[['arco-museo','juderia-arco-museo','El arco frente al Museo'],['portillo-sur','juderia-refugio','Hacia la protección del castillo']]){const g=gates.find(g=>g.id===gateId);if(g){const p={x:g.target[0],z:g.target[2]},n=g.normal;focus(stopId,label,p,g.target[1],2.4,gateId==='arco-museo'?[8.192,1,-5.736]:[n[0]*11,5,n[2]*11],gateId==='arco-museo'?[5.638,.5,-2.052]:[n[0]*6,1.5,n[2]*6],[gateId],'accesos').minDistance=9;}}
+ for(const [gateId,stopId,label]of[['arco-museo','juderia-arco-museo','El arco frente al Museo'],['portillo-sur','juderia-refugio','Hacia la protección del castillo']]){const g=gates.find(g=>g.id===gateId);if(g){const p={x:g.target[0],z:g.target[2]},n=g.normal;focus(stopId,label,p,g.target[1],2.4,gateId==='arco-museo'?[8.192,1,-5.736]:[n[0]*11,5,n[2]*11],gateId==='arco-museo'?[5.638,.5,-2.052]:[n[0]*6,1.5,n[2]*6],gateId==='arco-museo'?[gateId,'arco-museo-frente','arco-museo-placa']:[gateId],'accesos').minDistance=9;}}
  let selected=null,readingMode='materials',ground=heightAt;const meshes=[];group.traverse(o=>{if(o.isMesh)meshes.push(o);});
  const gradeMeshes=meshes.filter(m=>['portalet-umbral','portalet-bronce','portalet-font-base'].includes(m.userData.component)).map(mesh=>({mesh,source:mesh.geometry.attributes.position.array.slice(),zero:mesh.userData.component==='portalet-font-base'?0:.065}));
  function apply(){const selectedFocus=focuses[selected];for(const mesh of meshes){const m=mesh.material,d=mesh.userData;if(!d.baseColor)continue;const map=readingMode==='periods'?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}m.color.copy(readingMode==='periods'?new THREE.Color(PERIODS[d.period]||PERIODS.interpretation):d.baseColor);m.emissive?.set(selectedFocus?.components.includes(d.component)?'#60431e':'#000000');if(m.emissive)m.emissiveIntensity=.18;}}

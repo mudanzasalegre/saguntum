@@ -1,0 +1,563 @@
+{
+  "comparisonBase": "c18ac36afb9e60cce2ccd4e73bfbcc43c099487b",
+  "webGL2SimulatorProbe": [
+    {
+      "x": 3434.3157,
+      "z": -622.5255,
+      "safe": true,
+      "feet": 58.68,
+      "grade": 58.60539,
+      "pavement": 58.68,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3434.5059,
+      "z": -622.5873,
+      "safe": true,
+      "feet": 58.68,
+      "grade": 58.58661,
+      "pavement": 58.68,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3434.7437,
+      "z": -622.6646,
+      "safe": true,
+      "feet": 58.65,
+      "grade": 58.55917000000001,
+      "pavement": 58.65,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3434.9053,
+      "z": -622.7172,
+      "safe": true,
+      "feet": 58.65,
+      "grade": 58.53775000000001,
+      "pavement": 58.65,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.0099,
+      "z": -622.7512,
+      "safe": true,
+      "feet": 58.620000000000005,
+      "grade": 58.523889999999994,
+      "pavement": 58.620000000000005,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.1241,
+      "z": -622.7883,
+      "safe": true,
+      "feet": 58.58,
+      "grade": 58.508759999999995,
+      "pavement": 58.58,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.2382,
+      "z": -622.8254,
+      "safe": true,
+      "feet": 58.58,
+      "grade": 58.49364000000003,
+      "pavement": 58.58,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.3428,
+      "z": -622.8594,
+      "safe": true,
+      "feet": 58.550000000000004,
+      "grade": 58.479780000000005,
+      "pavement": 58.550000000000004,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.5044,
+      "z": -622.912,
+      "safe": true,
+      "feet": 58.550000000000004,
+      "grade": 58.45836000000002,
+      "pavement": 58.550000000000004,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.7422,
+      "z": -622.9893,
+      "safe": true,
+      "feet": 58.53,
+      "grade": 58.426849999999995,
+      "pavement": 58.53,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.9324,
+      "z": -623.0511,
+      "safe": true,
+      "feet": 58.51,
+      "grade": 58.40164999999999,
+      "pavement": 58.51,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3434.4147,
+      "z": -622.2212,
+      "safe": true,
+      "feet": 58.730000000000004,
+      "grade": 58.636410000000026,
+      "pavement": 58.730000000000004,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3434.6049,
+      "z": -622.283,
+      "safe": true,
+      "feet": 58.7,
+      "grade": 58.61121000000002,
+      "pavement": 58.7,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3434.8426,
+      "z": -622.3603,
+      "safe": true,
+      "feet": 58.7,
+      "grade": 58.579710000000006,
+      "pavement": 58.7,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.0043,
+      "z": -622.4129,
+      "safe": true,
+      "feet": 58.67,
+      "grade": 58.558279999999996,
+      "pavement": 58.67,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.1089,
+      "z": -622.4469,
+      "safe": true,
+      "feet": 58.620000000000005,
+      "grade": 58.54441999999998,
+      "pavement": 58.620000000000005,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.223,
+      "z": -622.484,
+      "safe": true,
+      "feet": 58.620000000000005,
+      "grade": 58.529300000000006,
+      "pavement": 58.620000000000005,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.3371,
+      "z": -622.5211,
+      "safe": true,
+      "feet": 58.59,
+      "grade": 58.51417999999998,
+      "pavement": 58.59,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.4417,
+      "z": -622.5551,
+      "safe": true,
+      "feet": 58.59,
+      "grade": 58.500320000000016,
+      "pavement": 58.59,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.6034,
+      "z": -622.6077,
+      "safe": true,
+      "feet": 58.56,
+      "grade": 58.47889000000001,
+      "pavement": 58.56,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.8411,
+      "z": -622.685,
+      "safe": true,
+      "feet": 58.56,
+      "grade": 58.44739,
+      "pavement": 58.56,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3436.0313,
+      "z": -622.7468,
+      "safe": true,
+      "feet": 58.54,
+      "grade": 58.423755,
+      "pavement": 58.54,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3434.5136,
+      "z": -621.9169,
+      "safe": true,
+      "feet": 58.77,
+      "grade": 58.66110499999998,
+      "pavement": 58.77,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3434.7038,
+      "z": -621.9787,
+      "safe": true,
+      "feet": 58.74,
+      "grade": 58.63281500000003,
+      "pavement": 58.74,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3434.9416,
+      "z": -622.056,
+      "safe": true,
+      "feet": 58.71,
+      "grade": 58.600239999999985,
+      "pavement": 58.71,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.1032,
+      "z": -622.1086,
+      "safe": true,
+      "feet": 58.71,
+      "grade": 58.57882,
+      "pavement": 58.71,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.2078,
+      "z": -622.1426,
+      "safe": true,
+      "feet": 58.67,
+      "grade": 58.564959999999985,
+      "pavement": 58.67,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.3219,
+      "z": -622.1797,
+      "safe": true,
+      "feet": 58.63,
+      "grade": 58.54984000000001,
+      "pavement": 58.63,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.4361,
+      "z": -622.2168,
+      "safe": true,
+      "feet": 58.63,
+      "grade": 58.53471000000001,
+      "pavement": 58.63,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.5407,
+      "z": -622.2508,
+      "safe": true,
+      "feet": 58.63,
+      "grade": 58.520849999999996,
+      "pavement": 58.63,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.7023,
+      "z": -622.3034,
+      "safe": true,
+      "feet": 58.6,
+      "grade": 58.49943000000001,
+      "pavement": 58.6,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3435.9401,
+      "z": -622.3807,
+      "safe": true,
+      "feet": 58.57,
+      "grade": 58.46792000000001,
+      "pavement": 58.57,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3436.1303,
+      "z": -622.4425,
+      "safe": true,
+      "feet": 58.54,
+      "grade": 58.449235000000016,
+      "pavement": 58.54,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    }
+  ],
+  "nativeBefore": {
+    "rgb": [
+      {
+        "name": "Pavimento · memoria · setts-castell",
+        "kind": "paving",
+        "faces": 107,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento · sang-vella · setts-sang",
+        "kind": "paving",
+        "faces": 254,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento · portalet · setts-castell",
+        "kind": "paving",
+        "faces": 74,
+        "texture": [
+          512,
+          512
+        ]
+      }
+    ],
+    "stats": {
+      "width": 438,
+      "height": 675,
+      "metres": 0.32,
+      "coverage": 28561,
+      "triangles": 3434,
+      "left": 3337,
+      "top": -673,
+      "hash": "bea2a663cea5d4d54433c3887a2ba835c9717883be7b2dd3d2b63d42aa57df0c"
+    },
+    "coats": [
+      {
+        "name": "Judería · arco-museo · stone",
+        "faces": 836,
+        "min": [
+          3434.418030645463,
+          58.29232329359671,
+          -623.8964644364892
+        ],
+        "max": [
+          3436.1287329395627,
+          62.62232351532599,
+          -621.0917140298267
+        ]
+      },
+      null,
+      null
+    ]
+  },
+  "nativeAfter": {
+    "rgb": [
+      {
+        "name": "Pavimento · memoria · setts-castell",
+        "kind": "paving",
+        "faces": 107,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento · sang-vella · setts-sang",
+        "kind": "paving",
+        "faces": 254,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento · portalet · setts-castell",
+        "kind": "paving",
+        "faces": 74,
+        "texture": [
+          512,
+          512
+        ]
+      }
+    ],
+    "stats": {
+      "width": 438,
+      "height": 675,
+      "metres": 0.32,
+      "coverage": 28561,
+      "triangles": 3434,
+      "left": 3337,
+      "top": -673,
+      "hash": "bea2a663cea5d4d54433c3887a2ba835c9717883be7b2dd3d2b63d42aa57df0c"
+    },
+    "coats": [
+      {
+        "name": "Judería · arco-museo · stone",
+        "faces": 524,
+        "min": [
+          3434.4182367631797,
+          58.29232329359671,
+          -623.8893519366832
+        ],
+        "max": [
+          3436.118112652336,
+          62.412323238760436,
+          -621.0917140298267
+        ]
+      },
+      {
+        "name": "Judería · arco-museo-frente · placetaLime",
+        "faces": 184,
+        "min": [
+          3435.3008070016485,
+          58.47982330849787,
+          -623.8927669846918
+        ],
+        "max": [
+          3436.1503503858066,
+          62.15578651657721,
+          -621.4012876901922
+        ]
+      },
+      {
+        "name": "Placeta de la Jueria · placa de calle",
+        "min": [
+          3435.3700913764765,
+          61.43482330581566,
+          -623.8832211483659
+        ],
+        "max": [
+          3435.47038200185,
+          61.669823305219616,
+          -623.5747783501297
+        ],
+        "indexedPlane": true
+      }
+    ]
+  },
+  "geometry": {
+    "museumArch": {
+      "widthM": 1.8961727094499279,
+      "heightM": 3.25,
+      "normal": [
+        0.9509927149664255,
+        0,
+        -0.3092132857443013
+      ],
+      "target": [
+        3435.7631169311894,
+        63.162119628517544,
+        -622.6593961000544
+      ],
+      "capFaces": 184,
+      "apertureRays": 24
+    }
+  }
+}
