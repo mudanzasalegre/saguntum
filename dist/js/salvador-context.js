@@ -81,7 +81,14 @@ function lineSampler(coordinates,project){
 
 export function createSalvadorContext(options={}){
  const originalData=options.contextData||{},heightReview=originalData.heightReview||[],reviewById=new Map(heightReview.map(row=>[String(row.id),row]));
- const renderData={...originalData,buildings:(originalData.buildings||[]).map(row=>{const review=reviewById.get(String(row.id));return review?{...row,height:review.displayHeightM}:row;})};
+ // The long stepped roof across Carrer València has two registered parts.
+ // Use the source storey heights and a flat substrate; exact slope is not known.
+ const terraceId='cat-4056926YJ3945E_part2-0',frontStripId='cat-4056926YJ3945E_part1-0';
+ const renderData={...originalData,buildings:(originalData.buildings||[]).map(row=>{
+  const review=reviewById.get(String(row.id)),base=review?{...row,height:review.displayHeightM}:row;
+  return row.id===terraceId?{...base,roofShape:'flat',roofColor:'#b9ad97'}:
+   row.id===frontStripId?{...base,roofShape:'flat',roofColor:'#aba690'}:base;
+ })};
  const context=createJuderiaContext({...options,contextData:renderData}),project=options.project||projectDefault,plateTexture=concretePlateTexture();context.ownedResources.textures.push(plateTexture);
  let currentGround=options.heightAt||(()=>0),mode='materials',disposed=false;
  const own={geometries:[],materials:[]},detail=new THREE.Group(),vegetation=new THREE.Group();detail.name='Salvador · jardín y accesos';vegetation.name='Salvador · vegetación interpretativa';context.group.add(detail,vegetation);context.vegetation=vegetation;
@@ -144,6 +151,29 @@ export function createSalvadorContext(options={}){
     for(let i=0;i<=posts;i++){const p=sample.at(i/posts),x=p.x+p.nx*width*.47*side,z=p.z+p.nz*width*.47*side,y=ground(x,z)+.105,top=[x,y+.9,z];b.beam('iron',[x,y,z],top,.024,'#58625b',component);if(last)b.beam('iron',last,top,.025,'#58625b',component);last=top;}
    }
    qa.stairs.push({id:road.id,sourceId:road.sourceId,recordedWholeWaySteps:recorded||null,modeledSteps:count,wholeWay:road.replacesWholeSource,lengthM:sample.length,widthM:width,maxGroundGapM:maxGroundGap,treads});
+  }
+  // The repeated strips were confirmed in independent orthophotos. Express
+  // their planar contrast and light dividers, not an unsurveyed roof pitch.
+  const terrace=originalData.buildings?.find(row=>row.id===terraceId),top=context.qa.buildings.find(row=>row.id===terraceId)?.roofDisplayM;
+  if(terrace?.coordinates?.length===5&&Number.isFinite(top)){
+   const [seLo,nwLo,nwHi,seHi]=terrace.coordinates.slice(0,4).map(p=>project(...p));
+   const lerp=(a,c,t)=>({x:a.x+(c.x-a.x)*t,z:a.z+(c.z-a.z)*t});
+   const at=(u,v)=>lerp(lerp(nwLo,seLo,u),lerp(nwHi,seHi,u),v);
+   const separators=[.22,.35,.49,.62,.76,.90],edges=[.026,...separators],component='salvador-valencia-15-cubierta',heights=[];
+   for(let i=0;i<edges.length-1;i++){
+    const u0=edges[i]+.012,u1=edges[i+1]-.013;
+    if(u1-u0<.046)continue;
+    const points=[at(u0,.045),at(u1,.045),at(u1,.51+i%3*.033),at(u0,.51+i%3*.033)];
+    const y=top+.053,g=new THREE.BufferGeometry(),p=points.map(v=>[v.x,y,v.z]);
+    g.setAttribute('position',new THREE.Float32BufferAttribute([...p[0],...p[2],...p[1],...p[0],...p[3],...p[2]],3));
+    b.add('roof-bay',g,['#976f5b','#9b7863','#a07c66','#93745f'][i%4],null,component);
+   }
+   for(const u of separators){
+    const from=at(u,.025),to=at(u,.925),x=(from.x+to.x)/2,z=(from.z+to.z)/2,length=Math.hypot(to.x-from.x,to.z-from.z),yaw=Math.atan2(to.x-from.x,to.z-from.z);
+    const y=top+.126;heights.push(y);
+    b.box('roof-divider',x,y,z,.16,.17,length,yaw,'#d7c6a9',component);
+   }
+   qa.roofTerrace={sourcePartId:terraceId,sidePartId:frontStripId,dividerCount:separators.length,positionFractions:separators,dividerHeightsM:heights,terrainSource:'Inherited cadastral-storey estimate',measuredPitch:false,publicWalkSurface:false};
   }
   b.finish(detail,vegetation,context.ownedResources,own,context.ownedResources.textures[0]);context.qa.publicSpaceDetails=qa;context.stats.gardenAreaM2=originalData.gardenMesh?.areaM2||0;context.stats.interpretiveTrees=qa.planting.length;context.stats.stairTreads=qa.stairs.reduce((n,s)=>n+s.modeledSteps,0);
  }

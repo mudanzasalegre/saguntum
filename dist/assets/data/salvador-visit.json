@@ -1189,14 +1189,14 @@
       "narrative": "Detente sobre el suelo cerrado y piensa en las sucesivas ocupaciones del lugar. La visita explica los hallazgos sin convertirlos en una excavación abierta.",
       "facts": [
         {
-          "text": "En 1992 se registraron cimientos de una iglesia anterior, cuya cronología exacta no pudo fijarse.",
+          "text": "En 1992 se registraron dos cimientos longitudinales y cinco machones de una estructura anterior. Otros dos machones quedaron sin confirmar; su cabecera no se localizó ni se pudo fechar con precisión el edificio.",
           "sourceIds": [
             "sv-hortelano1992"
           ],
           "confidence": "documented"
         },
         {
-          "text": "Los sondeos alcanzaron espacios domésticos tardorromanos y rellenos con restos humanos removidos.",
+          "text": "Una cata de 4 × 6 m permitió distinguir un nivel republicano y dos ámbitos de posible uso doméstico tardorromano. Es una muestra puntual: la excavación no demuestra que esas capas tengan la misma continuidad bajo toda la nave.",
           "sourceIds": [
             "sv-hortelano1992"
           ],
@@ -1210,7 +1210,7 @@
           "confidence": "disputed"
         }
       ],
-      "lookFor": "Relaciona el suelo de la nave con la planta publicada de los sondeos, sin imaginar una estratigrafía uniforme bajo todo el edificio.",
+      "lookFor": "Compara la planta de los hallazgos con el suelo que ves hoy. Distingue las estructuras dibujadas en la excavación de lo que se conserva cubierto.",
       "modelNote": "El corte sólo abre partes del edificio visible. No se reconstruyen una iglesia cidiana, una cripta intacta, enterramientos completos ni un acceso al subsuelo que no esté documentado.",
       "sourceIds": [
         "sv-hortelano1992",
@@ -1246,6 +1246,11 @@
             "label": "Ver el informe y las plantas de excavación",
             "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/444_43_Excavaciones_arqueologicas_en_27.pdf#page=2",
             "note": "Hortelano y equipo; documento de investigación, no imagen de restos abiertos al público."
+          },
+          {
+            "label": "Ver la planta general de los hallazgos de 1992",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/444_43_Excavaciones_arqueologicas_en_27.pdf#page=8",
+            "note": "Ignacio Hortelano, ARSE 27, p. impresa 51, figura 3. Es una planta de la excavación, no una imagen de restos abiertos al público."
           }
         ]
       }
@@ -1422,6 +1427,14 @@
             "sv-valencia2015"
           ],
           "confidence": "interpretive"
+        },
+        {
+          "text": "En la ortofoto del Raval se distinguen la franja clara y las divisiones de la cubierta larga enfrente del Salvador. La forma de esos paños se interpreta en la maqueta; no se confunden con la cubierta de la propia iglesia.",
+          "sourceIds": [
+            "sv-icv-raval2025",
+            "sv-pnoa"
+          ],
+          "confidence": "interpretive"
         }
       ],
       "lookFor": "Compara el jardín del noroeste con la plaza peatonal del suroeste, las pendientes y las medianeras.",
@@ -1434,7 +1447,8 @@
         "sv-terreno",
         "sv-pnoa",
         "sv-osm",
-        "sv-catastro"
+        "sv-catastro",
+        "sv-icv-raval2025"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1474,6 +1488,11 @@
             "label": "Comparar la plaza del Salvador en la lámina de 1931",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2024/12/recuerdos-graficos-ocr_compressed_compressed-1.pdf#page=27",
             "note": "Recuerdos Gráficos, lámina de la plaza del arrabal. El texto de la página 11 impresa data la toma en 1931, cuando se llamó de Galán y García Hernández. Corresponde a la plaza del arrabal, no al pavimento peatonal ganado junto al templo tras la restauración."
+          },
+          {
+            "label": "Contrastar cubiertas y plazas con la ortofoto oficial de 2025",
+            "url": "https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "note": "Institut Cartogràfic Valencià. Vista aérea del entorno; no es una fotografía a pie ni una medición de peldaños. La ficha enlaza el servicio cartográfico."
           }
         ]
       }
@@ -2056,6 +2075,17 @@
       "note": "La fecha de consulta no equivale a la fecha de vuelo. El color observado no determina por sí solo material, edad o estado de conservación.",
       "accessed": "2026-11-20",
       "licenseUrl": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf"
+    },
+    {
+      "id": "sv-icv-raval2025",
+      "title": "Ortofoto RGBI de 2025 de la provincia de Valencia",
+      "author": "Institut Cartogràfic Valencià",
+      "url": "https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+      "year": 2025,
+      "type": "ortofoto oficial, 15 cm de resolución",
+      "locator": "Raval del Salvador, tramo de la calle València que mira hacia la iglesia y plazas inmediatas.",
+      "note": "Geometría general y alternancia de divisiones; no acredita el material, el uso ni cotas exactas de cada paño.",
+      "accessed": "2026-12-11"
     }
   ],
   "modelRegistration": {

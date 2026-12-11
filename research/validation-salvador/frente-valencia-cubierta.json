@@ -1,0 +1,286 @@
+{
+  "scope": "Dos partes de una parcela del entorno, seis paños y sus divisiones, sin cota de cubierta levantada.",
+  "desktop": {
+    "atlas": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "cubierta": {
+          "eye": [
+            470.59173479971366,
+            70.95,
+            242.66083044015946
+          ],
+          "target": [
+            478.82289979178137,
+            59.150000000000006,
+            226.0928515992338
+          ],
+          "fov": 45,
+          "s": [
+            1,
+            20,
+            25,
+            18.5,
+            26,
+            13.2,
+            45
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 95647
+        },
+        "barrio": {
+          "eye": [
+            460.6771513177968,
+            71.95,
+            241.35659335277802
+          ],
+          "target": [
+            478.82289979178137,
+            58.650000000000006,
+            226.0928515992338
+          ],
+          "fov": 51,
+          "s": [
+            1,
+            10,
+            26,
+            18.5,
+            26,
+            12.7,
+            51
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 59699
+        },
+        "calle": {
+          "eye": [
+            440.4567132277487,
+            56.75,
+            241.72249422259014
+          ],
+          "target": [
+            477.63580588048245,
+            55.45,
+            227.4496154127832
+          ],
+          "fov": 54,
+          "s": [
+            -2,
+            -10,
+            10.8,
+            17,
+            25,
+            9.5,
+            54
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 2987
+        }
+      }
+    },
+    "sim": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "cubierta": {
+          "eye": [
+            3928.321849916737,
+            70.95,
+            -444.7786495371247
+          ],
+          "target": [
+            3936.0604306347104,
+            59.150000000000006,
+            -461.55077362561076
+          ],
+          "fov": 45,
+          "s": [
+            1,
+            20,
+            25,
+            18.5,
+            26,
+            13.2,
+            45
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              710,
+              512
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        },
+        "barrio": {
+          "eye": [
+            3918.355755182959,
+            71.95,
+            -445.7773041578541
+          ],
+          "target": [
+            3936.0604306347104,
+            58.650000000000006,
+            -461.55077362561076
+          ],
+          "fov": 51,
+          "s": [
+            1,
+            10,
+            26,
+            18.5,
+            26,
+            12.7,
+            51
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              710,
+              512
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        },
+        "calle": {
+          "eye": [
+            3898.122035907795,
+            56.75,
+            -444.79667336601165
+          ],
+          "target": [
+            3934.913056257529,
+            55.45,
+            -460.1616690710331
+          ],
+          "fov": 54,
+          "s": [
+            -2,
+            -10,
+            10.8,
+            17,
+            25,
+            9.5,
+            54
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              710,
+              512
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        }
+      }
+    }
+  },
+  "worker": {
+    "unchangedBatches": 122,
+    "changedSharedContextBatches": [
+      "Caserío · salvador-entorno · glass",
+      "Caserío · salvador-entorno · iron",
+      "Caserío · salvador-entorno · plaster",
+      "Caserío · salvador-entorno · stone",
+      "Caserío · salvador-entorno · tile",
+      "Caserío · salvador-entorno · wood"
+    ],
+    "newBatches": [
+      {
+        "name": "Salvador · roof-bay · salvador-valencia-15-cubierta",
+        "component": "salvador-valencia-15-cubierta",
+        "kind": "roof-bay",
+        "color": 16777215,
+        "vertices": 36,
+        "public": false,
+        "transparent": false,
+        "opacity": 1
+      },
+      {
+        "name": "Salvador · roof-divider · salvador-valencia-15-cubierta",
+        "component": "salvador-valencia-15-cubierta",
+        "kind": "roof-divider",
+        "color": 16777215,
+        "vertices": 216,
+        "public": false,
+        "transparent": false,
+        "opacity": 1
+      }
+    ],
+    "newWalkingSurfaces": 0
+  },
+  "context": {
+    "sameParts": 163,
+    "sameSamples": 1245,
+    "sameStairWays": 3,
+    "sameOwnershipRecords": 163,
+    "sameExcludedWayIds": 6,
+    "rebindSame": true,
+    "terrace": {
+      "sourcePartId": "cat-4056926YJ3945E_part2-0",
+      "sidePartId": "cat-4056926YJ3945E_part1-0",
+      "dividerCount": 6,
+      "positionFractions": [
+        0.22,
+        0.35,
+        0.49,
+        0.62,
+        0.76,
+        0.9
+      ],
+      "dividerHeightsM": [
+        61.200500643124336,
+        61.200500643124336,
+        61.200500643124336,
+        61.200500643124336,
+        61.200500643124336,
+        61.200500643124336
+      ],
+      "terrainSource": "Inherited cadastral-storey estimate",
+      "measuredPitch": false,
+      "publicWalkSurface": false
+    }
+  },
+  "views": {
+    "mobile": "No change; mobile mesh represents the exterior of the church, not the roofs of the surrounding street."
+  }
+}
