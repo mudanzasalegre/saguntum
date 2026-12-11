@@ -1,0 +1,7 @@
+# Santa María · La luz de la cabecera
+
+Los tres ventanales del ábside y los dos laterales del testero se veían casi blancos y uniformes desde la nave. El estado actual no se ha tratado como una vidriera medieval de colores: la descripción de la intervención de Juan Gomis de 1988, citada en el [estudio sobre la parroquia de Santa María (pp. 13 y 18)](https://studylib.es/doc/4522500/iglesia-parroquial-de-santa-maria-de-sagunto.), menciona la colocación de placas de alabastro. La [foto de Joanbanjo de 2011](https://commons.wikimedia.org/wiki/File:Església_de_santa_Maria_de_Sagunt,_vista_cap_a_l%27altar.JPG) y la [galería publicada en septiembre de 2026](https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html) muestran cómo sus vetas modulan la luz. El tono cambia con la iluminación.
+
+La cara hacia la nave tiene ahora placas de alabastro veteado de generación propia. Por fuera se conserva el acabado difuso anterior. No se han movido los huecos ni la tracería; son las mismas posiciones de la lámina anterior, separadas por cada cara. Se suavizó el resaltado verdoso en las paradas interiores de materiales sin alterar los colores del modo de épocas. No se reutilizaron imágenes ni se restituyó una vidriera histórica perdida.
+
+[Comparación en Atlas y Simulador](visita01-santa-maria-alabastro-visores.webp) y [mediciones de ambos lados](santa-maria-alabastro-browser.json). Las 16 paradas y los 25 huecos registrados no cambian. La malla de la versión móvil ligera conserva exactamente el mismo archivo.

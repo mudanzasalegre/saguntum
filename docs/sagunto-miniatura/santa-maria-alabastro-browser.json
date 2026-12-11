@@ -1,0 +1,358 @@
+{
+  "source": {
+    "points": [
+      {
+        "component": "traceria-abside",
+        "originalFaces": 456,
+        "outerFaces": 345,
+        "innerFaces": 111,
+        "interiorRay": "Santa María · traceria-abside · vidrioInterior",
+        "exteriorRay": "Santa María · traceria-abside · glass",
+        "sectionAndReadingRestored": true
+      },
+      {
+        "component": "cabecera-lateral",
+        "originalFaces": 304,
+        "outerFaces": 230,
+        "innerFaces": 74,
+        "interiorRay": "Santa María · cabecera-lateral · vidrioInterior",
+        "exteriorRay": "Santa María · cabecera-lateral · glass",
+        "sectionAndReadingRestored": true
+      }
+    ],
+    "stops": 16,
+    "aperturesPreserved": 25,
+    "otherMeshBatchesIdentical": 90,
+    "indoorHighlight": "766d60 × 0.065"
+  },
+  "workerBefore": {
+    "traceria-abside": {
+      "outer": {
+        "name": "Santa María · traceria-abside · glass",
+        "faces": 456,
+        "digest": "c742b94d",
+        "color": "d9e3de",
+        "opacity": 0.83,
+        "side": 2,
+        "map": null,
+        "emissive": null,
+        "width": null,
+        "height": null
+      },
+      "inner": null
+    },
+    "cabecera-lateral": {
+      "outer": {
+        "name": "Santa María · cabecera-lateral · glass",
+        "faces": 304,
+        "digest": "643c7c8d",
+        "color": "d9e3de",
+        "opacity": 0.83,
+        "side": 2,
+        "map": null,
+        "emissive": null,
+        "width": null,
+        "height": null
+      },
+      "inner": null
+    },
+    "adjacent": [
+      {
+        "name": "Santa María · traceria-abside · trim",
+        "faces": 13500,
+        "digest": "b7afb913",
+        "color": "d5cdb8",
+        "opacity": 1,
+        "side": 2,
+        "map": null,
+        "emissive": null,
+        "width": null,
+        "height": null
+      },
+      {
+        "name": "Santa María · muro-norte · glass",
+        "faces": 456,
+        "digest": "e9b9c125",
+        "color": "c4ae79",
+        "opacity": 0.47,
+        "side": 2,
+        "map": null,
+        "emissive": null,
+        "width": null,
+        "height": null
+      },
+      {
+        "name": "Pas de vianants · Carrer dels Cavallers · paint",
+        "faces": 316,
+        "digest": "d2ac3a2d",
+        "color": "ffffff",
+        "opacity": 1,
+        "side": 2,
+        "map": null,
+        "emissive": null,
+        "width": null,
+        "height": null
+      }
+    ],
+    "errors": []
+  },
+  "workerAfter": {
+    "traceria-abside": {
+      "outer": {
+        "name": "Santa María · traceria-abside · glass",
+        "faces": 345,
+        "digest": "8a691a36",
+        "color": "d9e3de",
+        "opacity": 0.83,
+        "side": 0,
+        "map": null,
+        "emissive": null,
+        "width": null,
+        "height": null
+      },
+      "inner": {
+        "name": "Santa María · traceria-abside · vidrioInterior",
+        "faces": 111,
+        "digest": "8294716e",
+        "color": "ece0c7",
+        "opacity": 1,
+        "side": 0,
+        "map": "Santa María · alabastro veteado, cara de nave",
+        "emissive": "Santa María · alabastro veteado, cara de nave",
+        "width": 384,
+        "height": 1536
+      },
+      "rays": {
+        "in": "Santa María · traceria-abside · vidrioInterior",
+        "out": "Santa María · traceria-abside · glass"
+      }
+    },
+    "cabecera-lateral": {
+      "outer": {
+        "name": "Santa María · cabecera-lateral · glass",
+        "faces": 230,
+        "digest": "d132cf15",
+        "color": "d9e3de",
+        "opacity": 0.83,
+        "side": 0,
+        "map": null,
+        "emissive": null,
+        "width": null,
+        "height": null
+      },
+      "inner": {
+        "name": "Santa María · cabecera-lateral · vidrioInterior",
+        "faces": 74,
+        "digest": "92e0afed",
+        "color": "ece0c7",
+        "opacity": 1,
+        "side": 0,
+        "map": "Santa María · alabastro veteado, cara de nave",
+        "emissive": "Santa María · alabastro veteado, cara de nave",
+        "width": 384,
+        "height": 1536
+      },
+      "rays": {
+        "in": "Santa María · cabecera-lateral · vidrioInterior",
+        "out": "Santa María · cabecera-lateral · glass"
+      }
+    },
+    "adjacent": [
+      {
+        "name": "Santa María · traceria-abside · trim",
+        "faces": 13500,
+        "digest": "b7afb913",
+        "color": "d5cdb8",
+        "opacity": 1,
+        "side": 2,
+        "map": null,
+        "emissive": null,
+        "width": null,
+        "height": null
+      },
+      {
+        "name": "Santa María · muro-norte · glass",
+        "faces": 456,
+        "digest": "e9b9c125",
+        "color": "c4ae79",
+        "opacity": 0.47,
+        "side": 2,
+        "map": null,
+        "emissive": null,
+        "width": null,
+        "height": null
+      },
+      {
+        "name": "Pas de vianants · Carrer dels Cavallers · paint",
+        "faces": 316,
+        "digest": "d2ac3a2d",
+        "color": "ffffff",
+        "opacity": 1,
+        "side": 2,
+        "map": null,
+        "emissive": null,
+        "width": null,
+        "height": null
+      }
+    ],
+    "errors": []
+  },
+  "fixedPosesAtlasSource": {
+    "nave": {
+      "eye": [
+        -116.13244653655022,
+        61.42302693802845,
+        -11.446029055214744
+      ],
+      "target": [
+        -83.12046416508008,
+        67.22302693802845,
+        2.5340109985814223
+      ],
+      "fov": 67
+    },
+    "cabecera": {
+      "eye": [
+        -88.9285406833305,
+        61.42302693802845,
+        0.09346860842547278
+      ],
+      "target": [
+        -78.87964638984961,
+        72.52302693802845,
+        4.315994331076244
+      ],
+      "fov": 61
+    },
+    "exterior": {
+      "eye": [
+        -62.856000215697975,
+        73.22302693802845,
+        6.710313291782077
+      ],
+      "target": [
+        -78.51907646008678,
+        73.72302693802845,
+        3.8709220608202477
+      ],
+      "fov": 52
+    }
+  },
+  "fixedPosesSimulatorApp": {
+    "nave": {
+      "eye": [
+        3333.1670378258054,
+        61.42790720382958,
+        -680.2336786821947
+      ],
+      "target": [
+        3366.67662041287,
+        68.92790720382958,
+        -667.389066160213
+      ]
+    },
+    "cabecera": {
+      "eye": [
+        3360.8813787939075,
+        61.327907203829575,
+        -669.610449636818
+      ],
+      "target": [
+        3368.312374095641,
+        65.52790720382957,
+        -666.7620627595584
+      ]
+    },
+    "boveda": {
+      "eye": [
+        3358.2937548074524,
+        61.327907203829575,
+        -672.6335444142733
+      ],
+      "target": [
+        3366.770092051885,
+        80.62790720382958,
+        -667.3532373944613
+      ]
+    },
+    "laterales": {
+      "eye": [
+        3342.3325463820706,
+        61.42790720382958,
+        -672.0165353075699
+      ],
+      "target": [
+        3363.894517168972,
+        69.62790720382958,
+        -669.6314530240656
+      ]
+    },
+    "exterior": {
+      "eye": [
+        3387.091117615311,
+        73.22790720382957,
+        -663.8402224518743
+      ],
+      "target": [
+        3371.3238366713235,
+        73.72790720382957,
+        -666.19572132458
+      ]
+    }
+  },
+  "mobileShapeUnchanged": "da3a72fe825786e74d356aa087a52ea65174b9b9",
+  "exteriorComparison": "The front-facing exterior material retains the tone and opacity, while removal of the earlier double-sided display affects its translucency slightly. No masonry geometry changed.",
+  "atlasAppWebGL2After": {
+    "poses": {
+      "nave": {
+        "eye": [
+          -116.17118530464793,
+          61.42302693802845,
+          -11.353837364448864
+        ],
+        "target": [
+          -83.12046416508008,
+          68.92302693802844,
+          2.534010998581423
+        ]
+      },
+      "cabecera": {
+        "eye": [
+          -88.83634899256462,
+          61.32302693802845,
+          0.13220737652318615
+        ],
+        "target": [
+          -81.50710957667718,
+          65.52302693802845,
+          3.2119394402914097
+        ]
+      },
+      "exterior": {
+        "eye": [
+          -62.856000215697975,
+          73.22302693802845,
+          6.710313291782077
+        ],
+        "target": [
+          -78.51907646008678,
+          73.72302693802845,
+          3.8709220608202477
+        ]
+      }
+    },
+    "triangles": 13500,
+    "box": [
+      [
+        -7.925322532653809,
+        3.2960000038146973,
+        15.817642211914062
+      ],
+      [
+        5.463305473327637,
+        20.7760009765625,
+        19.271312713623047
+      ]
+    ]
+  }
+}

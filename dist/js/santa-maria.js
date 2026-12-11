@@ -53,6 +53,7 @@ const STOPS=[
  ['santa-maria-berenguer','Casa dels Berenguer','entorno',-29.320773,19.929806,6,12,[-27,26,25]]
 ];
 const MATERIALS={
+ vidrioInterior:{color:'#ece0c7',roughness:.48,map:'vidrioInterior'},
  stone:{color:'#bdb4a0',roughness:.96,map:'stone'},trim:{color:'#d5cdb8',roughness:.9},
  brick:{color:'#b47461',roughness:.97,map:'brick'},tiles:{color:'#b78d63',roughness:.95,map:'tiles'},
  cartouche:{color:'#ad9783',roughness:.97},plaster:{color:'#dfdcd0',roughness:.97},paving:{color:'#bcb8ab',roughness:.98,map:'floor'},
@@ -62,6 +63,47 @@ const MATERIALS={
 };
 function texture(type){
  const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d');
+ if(type==='vidrioInterior'){
+  // Translucent alabaster sheets installed during twentieth-century work.
+  // Continuous mineral streaks, not stained-glass figures or copied pixels.
+  const W=384,H=1536,top=H*.21,C=2,R=10,dx=W/C,dy=(H-top)/R;
+  c.width=W;c.height=H;
+  ctx.fillStyle='#504c45';ctx.fillRect(0,0,W,H);
+  const chalk=['#d9cdb5','#ede1c5','#d6cabc','#dcc7a8','#bdbaad','#ddceba','#ebd9b2','#c6bdad','#c6ad90','#d4c7b1','#e1d7bc'];
+  for(let j=0;j<R;j++)for(let i=0;i<C;i++){
+   const k=i*683+j*471+18,x=i*dx,y=top+j*dy;
+   ctx.save();ctx.beginPath();ctx.rect(x+2.6,y+1.35,dx-5.2,dy-2.7);ctx.clip();
+   ctx.fillStyle=chalk[Math.floor(noise(k)*chalk.length)];ctx.fillRect(x,y,dx,dy);
+   const sign=noise(k+2)<.18?-1:1,co=.48+noise(k+19)*.58;
+   for(let jj=0;jj<20;jj++){
+    const seed=k+jj*67,y0=y-105+noise(seed+3)*(dy+218),wave=6+noise(seed+23)*17,kink=noise(seed+41)*27.;
+    ctx.beginPath();
+    for(let n=0;n<=38;n++){
+     const px=x+n*dx/38,py=y0+sign*co*n*dx/38+wave*Math.sin(n*.18+seed)+kink*Math.sin(n*.055+seed*.03)+3.6*Math.cos(n*.62+seed);
+     if(n)ctx.lineTo(px,py);else ctx.moveTo(px,py);
+    }
+    const l=noise(seed+7);
+    ctx.strokeStyle=jj%4?'rgba(246,232,194,.21)':'rgba(104,96,79,.20)';
+    ctx.lineWidth=2+l*(jj%4?17:10);ctx.stroke();
+    if(jj%3===0){ctx.strokeStyle='rgba(137,113,87,.16)';ctx.lineWidth=.85+2.4*l;ctx.stroke();}
+   }
+   for(let n=0;n<1150;n++){
+    const h=k+n*19;ctx.fillStyle=n%2?'rgba(253,245,219,.15)':'rgba(103,91,67,.12)';
+    ctx.fillRect(x+dx*noise(h),y+dy*noise(h+101),.52+noise(h+12)*1.57,.62+noise(h+16)*2.1);
+   }
+   ctx.restore();
+  }
+  // Rough glow behind the tracery crown; the model retains the carved
+  // geometrical frame. Never recreate the lost multicoloured medieval glass.
+  for(let j=0;j<20;j++){
+   const k=j*67+23,x=W*(.20+noise(k+10)*.60),y=top*(.24+noise(k+11)*.72),r=8+noise(k+3)*17;
+   const glow=ctx.createRadialGradient(x,y,2,x,y,r);glow.addColorStop(0,'rgba(239,221,176,.65)');glow.addColorStop(.55,'rgba(197,171,122,.39)');glow.addColorStop(1,'rgba(154,137,110,0)');
+   ctx.fillStyle=glow;ctx.fillRect(x-r,y-r,2*r,2*r);
+  }
+  ctx.fillStyle='#777364';ctx.fillRect(W/2-2.0,top*.57,4.0,H);
+  const t=new THREE.CanvasTexture(c);t.name='Santa María · alabastro veteado, cara de nave';
+  t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+ }
  if(type==='floor'){
   ctx.fillStyle='#c4c2b9';ctx.fillRect(0,0,256,256);
   for(let row=0;row<4;row++)for(let col=0;col<4;col++){const value=192+Math.floor(noise(row*7+col)*9);ctx.fillStyle=`rgb(${value},${value},${value-5})`;ctx.fillRect(col*64+1,row*64+1,62,62);}
@@ -96,17 +138,17 @@ class Batch{
  cylinder(k,x,y,z,rTop,rBottom,h,n=12,tint=1){const g=new THREE.CylinderGeometry(rTop,rBottom,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  beam(k,a,b,r=.07,tint=1,n=7){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b),v=vb.clone().sub(va),h=v.length();if(h<1e-5)return;const g=new THREE.CylinderGeometry(r,r,h,n),m=new THREE.Matrix4().compose(va.add(vb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1));this.geom(k,g,m,tint);g.dispose();}
  finish(group){
-  const textures={stone:texture('stone'),brick:texture('brick'),tiles:texture('tiles'),floor:texture('floor')},materials=[],geometries=[];
+  const textures={stone:texture('stone'),brick:texture('brick'),tiles:texture('tiles'),floor:texture('floor'),vidrioInterior:texture('vidrioInterior')},materials=[],geometries=[];
   for(const[key,arr]of this.parts){
-   const[component,period,kind]=key.split('|'),paleGlass=kind==='glass'&&['traceria-abside','cabecera-lateral'].includes(component);
-   // The photographed east lights read as pale diffuse panes, not as open
-   // orange holes. Keep the existing tinted glass everywhere else.
+   const[component,period,kind]=key.split('|'),paleGlass=kind==='glass'&&['traceria-abside','cabecera-lateral'].includes(component),innerGlass=kind==='vidrioInterior';
+   // The exterior remains diffuse and pale. The room-facing cap uses its
+   // own stained-glass material and cannot be seen from outside.
    const def=paleGlass?{color:'#d9e3de',roughness:.52,transparent:true,opacity:.83}:MATERIALS[kind],
-    m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,transparent:!!def.transparent,opacity:def.opacity??1,vertexColors:true,side:THREE.DoubleSide,
-     ...(paleGlass?{emissive:'#adc6bf',emissiveIntensity:.15}:{})});
+    m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,transparent:!!def.transparent,opacity:def.opacity??1,vertexColors:true,side:paleGlass||innerGlass?THREE.FrontSide:THREE.DoubleSide,
+     ...(paleGlass?{emissive:'#adc6bf',emissiveIntensity:.15}:innerGlass?{emissive:'#f3d9b1',emissiveIntensity:.52,emissiveMap:textures.vidrioInterior}:{})});
    const g=new THREE.BufferGeometry();for(const[name,a,size]of[['position',arr.p,3],['normal',arr.n,3],['uv',arr.u,2],['color',arr.c,3]])g.setAttribute(name,new THREE.Float32BufferAttribute(a,size));g.computeBoundingBox();g.computeBoundingSphere();
-   const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;
-   mesh.userData={santaMariaFabric:true,component,period,materialKind:kind,baseColor:m.color.clone(),baseMap:m.map,sourceKeys:['sm-cabrera-1987','sm-zaragoza-2000','sm-turismo'],dimensionStatus:'Approximate visual / plan registration; not a measured elevation'};
+   const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=kind!=='glass'&&!innerGlass;mesh.receiveShadow=!innerGlass;
+   mesh.userData={santaMariaFabric:true,component,period,materialKind:kind,baseColor:m.color.clone(),baseMap:m.map,baseEmissiveMap:m.emissiveMap,sourceKeys:['sm-cabrera-1987','sm-zaragoza-2000','sm-turismo'],dimensionStatus:'Approximate visual / plan registration; not a measured elevation'};
    group.add(mesh);materials.push(m);geometries.push(g);
   }
   this.boxGeo.dispose();return{materials,textures:Object.values(textures),geometries};
@@ -145,6 +187,28 @@ function onFace(x,z,yaw,u,v=0){return[x+u*Math.cos(yaw)+v*Math.sin(yaw),z-u*Math
 function star(b,k,x,y,z,r,points=5,yaw=0){
  const coords=[];for(let i=0;i<points;i++){const a=TAU*i/points;coords.push([Math.sin(a)*r,Math.cos(a)*r]);}
  const step=points===8?3:2;for(let i=0;i<points;i++){const a=coords[i],c=coords[(i+step)%points],[ax,az]=onFace(x,z,yaw,a[0]),[cx,cz]=onFace(x,z,yaw,c[0]);b.beam(k,[ax,y+a[1],az],[cx,y+c[1],cz],.048,.96,6);}
+}
+function headWindowGlass(b,k,{x,y,z,w,h,yaw}){
+ const comp=k.split('|')[0],period=k.split('|')[1],glass=b.key(comp,period,'glass'),facing=b.key(comp,period,'vidrioInterior');
+ const g=new THREE.ExtrudeGeometry(path(arch(w-.08,h-.08)),{depth:.018,bevelEnabled:false,curveSegments:18,steps:1});
+ g.translate(0,0,-.009);
+ // This is the same thin extruded pane; its exterior/edge and room-facing
+ // cap are separated by the actual normals, with neither moved nor duplicated.
+ const p=g.attributes.position,n=g.attributes.normal,m=new THREE.Matrix4().makeRotationY(yaw);
+ m.setPosition(x,y+.04,z);
+ for(const useInside of[false,true]){
+  const pos=[],norm=[],uv=[];
+  for(let q=0;q<p.count;q+=3){
+   if((n.getZ(q)<-.99)!==useInside)continue;
+   for(let j=q;j<q+3;j++){const u=p.getX(j),v=p.getY(j);pos.push(u,v,p.getZ(j));norm.push(n.getX(j),n.getY(j),n.getZ(j));uv.push(.5+u/w,v/h);}
+  }
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(norm,3));
+  const key=useInside?facing:glass;
+  b.geom(key,geo,m);
+  if(useInside){const result=b.parts.get(key);result.u.splice(result.u.length-uv.length,uv.length,...uv);}
+  geo.dispose();
+ }
+ g.dispose();
 }
 function traceriedWindow(b,k,{x,y,z,w,h,yaw=0,starPoints=0,mullions=1,glazed=true,apseTracery=false}){
  ring(b,k,{x,y,z,w,h,t:.18,d:.20,yaw,rebate:apseTracery?.021:0});const inner=b.key(k.split('|')[0],k.split('|')[1],'trim');
@@ -186,7 +250,10 @@ function traceriedWindow(b,k,{x,y,z,w,h,yaw=0,starPoints=0,mullions=1,glazed=tru
    }
   }
  }
- if(glazed)shapeMesh(b,b.key(k.split('|')[0],k.split('|')[1],'glass'),path(arch(w-.08,h-.08)),x,y+.04,z,.018,yaw);
+ if(glazed){
+  if(['traceria-abside','cabecera-lateral'].includes(k.split('|')[0]))headWindowGlass(b,k,{x,y,z,w,h,yaw});
+  else shapeMesh(b,b.key(k.split('|')[0],k.split('|')[1],'glass'),path(arch(w-.08,h-.08)),x,y+.04,z,.018,yaw);
+ }
 }
 function flatSolid(b,k,poly,y,h,tint=1){const shape=path(poly.map(([x,z])=>[x,-z])),g=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false,steps:1});g.rotateX(-PI/2);g.translate(0,y,0);b.geom(k,g,ID,tint);g.dispose();}
 function doorLeaves(b,K,{id,x,z,y=.12,yaw,w,h,finish='wood'}){
@@ -765,7 +832,23 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  const sectionRemoved=new Set(['cubiertas','remates-cubierta','cierres-cubierta','bovedas','bovedas-laterales','bovedas-capillas','boveda-abside','revestimiento-bovedas','muro-norte','muro-occidental','portada-norte','portada-principal','cupula']);
  function applyMaterials(){
   const focus=selected?focuses[selected]:null;
-  for(const mesh of meshes){const d=mesh.userData,m=mesh.material,nextMap=readingMode==='periods'?null:d.baseMap;if(m.map!==nextMap){m.map=nextMap;m.needsUpdate=true;}m.color.copy(d.baseColor);if(readingMode==='periods')m.color.set(PERIOD_COLORS[d.period]);const match=focus&&(focus.kind==='overview'||focus.components.includes(d.component));m.emissive.set(match?'#397b6f':'#000000');m.emissiveIntensity=match?.18:0;}
+  for(const mesh of meshes){
+   const d=mesh.userData,m=mesh.material,periodView=readingMode==='periods',nextMap=periodView?null:d.baseMap;
+   if(m.map!==nextMap){m.map=nextMap;m.needsUpdate=true;}
+   m.color.copy(d.baseColor);if(periodView)m.color.set(PERIOD_COLORS[d.period]);
+   if(d.materialKind==='vidrioInterior'){
+    const em=periodView?null:d.baseEmissiveMap;
+    if(m.emissiveMap!==em){m.emissiveMap=em;m.needsUpdate=true;}
+    m.emissive.set(periodView?'#000000':'#f3d9b1');m.emissiveIntensity=periodView?0:.52;
+    continue;
+   }
+   const match=focus&&(focus.kind==='overview'||focus.components.includes(d.component));
+   // In materials mode an interior guide keeps the stone neutral; the
+   // selected marker and period mode remain unchanged.
+   const natural=focus?.interiorView&&!periodView;
+   m.emissive.set(match?(natural?'#766d60':'#397b6f'):'#000000');
+   m.emissiveIntensity=match?(natural?.065:.18):0;
+  }
  }
  function selectFocus(id){selected=id&&focuses[id]?id:null;applyMaterials();marker.visible=!!selected&&selected!=='santa-maria-conjunto';if(marker.visible){const p=group.worldToLocal(focuses[selected].target.clone()),pos=[];for(let i=0;i<=64;i++){const a=i*TAU/64;pos.push(p.x+Math.cos(a)*1.9,p.y+.16,p.z+Math.sin(a)*1.9);}markerGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));markerGeo.computeBoundingSphere();}return selected?focuses[selected]:null;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';applyMaterials();return readingMode;}
