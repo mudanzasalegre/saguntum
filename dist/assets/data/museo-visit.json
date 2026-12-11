@@ -564,7 +564,7 @@
         }
       ],
       "lookFor": "Sigue el ritmo de apoyos y mira cómo se encadenan las crujías.",
-      "modelNote": "El corte retira cubierta y forjado intermedio para facilitar la lectura. El suelo permanece cerrado; no se convierte en una excavación visitable.",
+      "modelNote": "El corte retira cubierta y forjado intermedio para facilitar la lectura. El suelo permanece cerrado; no se convierte en una excavación visitable. La tarima y el paso gris junto a recepción corresponden a materiales observados tras la rehabilitación. El dibujo de la junta es aproximado y no certifica que se conserve el montaje de entonces.",
       "sourceIds": [
         "mu-jaume",
         "mu-via",
@@ -634,6 +634,11 @@
             "label": "Ver la sala del museo bajo los arcos",
             "url": "https://aytosagunto.es/media/hd5jihcx/sagunto-capitalculturalvalenciana.pdf#page=152",
             "note": "Dosier del Ajuntament de Sagunt, p. 152. La foto documenta vigas, arcos y montaje expositivo; no se republica."
+          },
+          {
+            "label": "Ver cómo se juntaban la tarima y el suelo gris",
+            "url": "https://via-arquitectura.net/arav07/096/09-096.jpg",
+            "note": "ARAV 07, Joan Roig y Servicio de Arquitectura de la Generalitat Valenciana. Sala tras la rehabilitación de 2003–2007. La foto documenta ese montaje, no su disposición actual."
           }
         ]
       }
@@ -663,7 +668,7 @@
         }
       ],
       "lookFor": "Busca la transición entre pilar, arco, muro superior y viguetas.",
-      "modelNote": "Se reproducen estructura y proporciones documentadas. La edad de cada madera y la forma exacta de cada sillar no se deducen del render.",
+      "modelNote": "Se reproducen estructura y proporciones documentadas. La edad de cada madera y la forma exacta de cada sillar no se deducen del render. Las juntas del arco siguen ahora su trazado en las dos caras, sin atribuirles un canteado o junta histórica exactos.",
       "sourceIds": [
         "mu-cid",
         "mu-proyecto2025",
@@ -721,6 +726,11 @@
             "label": "Ver el interior en el estudio de rehabilitación",
             "url": "https://www.arquitectes.cat/iframes/aadipa/2013_xxxvie-curset-aadipa2.pdf#page=63",
             "note": "Julià Esteban, AADIPA, 2013. Año de publicación, no fecha de la toma. Se enlaza la página original."
+          },
+          {
+            "label": "Mirar la fábrica del arco desde la sala",
+            "url": "https://via-arquitectura.net/arav07/096/14-096.jpg",
+            "note": "ARAV 07, Joan Roig y Servicio de Arquitectura de la Generalitat Valenciana. Vista de la sala terminada. Se distingue la piedra bajo el alfarje; no hay fecha exacta de toma."
           }
         ]
       }
@@ -786,6 +796,11 @@
             "label": "Mirar paramentos y arcos antes y después",
             "url": "https://www.cortejosoycoronado.es/upload/iblock/e6a/Dossier%20Consorcio.pdf#page=40",
             "note": "Dossier de Cortejoso y Coronado y el equipo de rehabilitación, p. 40. Obra de 2003–2007; las fechas exactas de las tomas no constan. Las fotografías inferiores conservan dos estados de la fábrica interior."
+          },
+          {
+            "label": "Comparar la piedra antes de la rehabilitación",
+            "url": "https://via-arquitectura.net/arav07/096/08-096.jpg",
+            "note": "ARAV 07, Joan Roig y Servicio de Arquitectura de la Generalitat Valenciana. Documento de obra previa al montaje: no es un estado visitable."
           }
         ]
       }
@@ -1352,6 +1367,11 @@
             "label": "Situar el patio y el porche en la obra",
             "url": "https://via-arquitectura.net/arav07/096-arav07.htm",
             "note": "ARAV 07: la memoria y las láminas distinguen el cuerpo de Dolors del principal. No acredita un recorrido abierto bajo el suelo."
+          },
+          {
+            "label": "Ver el desembarco, las guardas de vidrio y las luminarias",
+            "url": "https://via-arquitectura.net/arav07/096/11-096.jpg",
+            "note": "ARAV 07, Joan Roig y Servicio de Arquitectura de la Generalitat Valenciana. Vista del desembarco tras la rehabilitación, no una foto del fondo histórico del patio."
           }
         ]
       }
