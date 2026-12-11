@@ -896,6 +896,11 @@
             "label": "Ver el muro completo desde el recinto",
             "url": "https://saguntoturismoblog.wordpress.com/wp-content/uploads/2018/09/1-muro-templo-diana.jpg",
             "note": "Sagunto Turismo, publicada en 2018; fecha de toma no indicada. Permite distinguir el basamento de grandes bloques de las fábricas superpuestas."
+          },
+          {
+            "label": "Foto de 2026: el muro y la escalera desde el recinto",
+            "url": "https://s0.wklcdn.com/image_21/641448/256122639/150297618.400x300.jpg",
+            "note": "lamorosangel, recorrido de marzo de 2026. Se ven la base de grandes piedras, los recrecidos y el acceso escalonado. Fecha del recorrido, no dato EXIF."
           }
         ]
       },
@@ -961,14 +966,23 @@
       "readingLayer": "wall",
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
-        "archiveLinks": [
+        "photos": [
           {
-            "label": "Ver el detalle de los bloques del muro",
+            "src": "./assets/visitas/berenguer/fotos/diana-aparejo-2011-joanbanjo.webp",
+            "width": 853,
+            "height": 640,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "alt": "Detalle del aparejo conservado del muro de Diana en 2011.",
+            "caption": "Los bloques conservados en la base y sus juntas. La fecha corresponde a la fotografía, no a la datación de los sillares.",
             "url": "https://commons.wikimedia.org/wiki/File:Mur_del_Temple_de_Diana_de_Sagunt,_detall.JPG",
-            "note": "Joanbanjo, 8 de enero de 2011 (CC BY-SA 3.0). Detalle del lienzo conservado, no de una reconstrucción."
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la licencia de la fotografía."
           }
-        ]
+        ],
+        "archiveLinks": []
       }
     },
     {
@@ -1111,12 +1125,32 @@
       "readingLayer": "wall",
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/berenguer/fotos/diana-fabricas-2011-joanbanjo.webp",
+            "width": 853,
+            "height": 640,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "alt": "Vista alta oblicua del muro y de sus recrecidos junto a la escalera.",
+            "caption": "El muro en 2011, antes de la intervención anunciada en 2022. La vista oblicua permite comparar los paños y las reparaciones.",
+            "url": "https://commons.wikimedia.org/wiki/File:Mur_del_Temple_de_Diana_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la licencia de la fotografía."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Ver las fábricas del muro en el parte de conservación",
             "url": "https://aytosagunto.es/media/o0cl4ekx/c_templodediana.jpg",
             "note": "Ayuntamiento de Sagunto, publicada con la adjudicación de agosto de 2022; fecha de toma no indicada. Distingue los bloques de la base y las fábricas de encima. No es una certificación posterior a la obra."
+          },
+          {
+            "label": "Comparar el frente desde el recinto en 2026",
+            "url": "https://s0.wklcdn.com/image_21/641448/256122639/150297618.400x300.jpg",
+            "note": "lamorosangel, recorrido de marzo de 2026. Esta vista frontal complementa la foto de 2011: se ve el encuentro entre los grandes bloques y la fábrica superior."
           }
         ]
       }
@@ -1186,7 +1220,7 @@
         "archiveLinks": [
           {
             "label": "Ver la foto de archivo del lienzo conservado",
-            "url": "https://aytosagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=72",
+            "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=72",
             "note": "Plan Director del Castell de Sagunt, documento 1, página 72 del PDF. Foto histórica sin fecha de toma indicada: muestra el resto visible, no las reconstrucciones hipotéticas."
           }
         ]

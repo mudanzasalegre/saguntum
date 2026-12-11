@@ -1,0 +1,74 @@
+{
+  "atlas": {
+    "mode": "atlas",
+    "viewport": {
+      "width": 540,
+      "height": 820
+    },
+    "stops": [
+      {
+        "id": "diana-conjunto",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "diana-aparejo",
+        "photos": 1,
+        "links": 0
+      },
+      {
+        "id": "diana-retorno",
+        "photos": 1,
+        "links": 0
+      },
+      {
+        "id": "diana-fabricas",
+        "photos": 1,
+        "links": 2
+      },
+      {
+        "id": "diana-interpretaciones",
+        "photos": 0,
+        "links": 1
+      }
+    ],
+    "errors": [],
+    "failed": []
+  },
+  "mobile": {
+    "mode": "mobile",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "stops": [
+      {
+        "id": "diana-conjunto",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "diana-aparejo",
+        "photos": 1,
+        "links": 0
+      },
+      {
+        "id": "diana-retorno",
+        "photos": 1,
+        "links": 0
+      },
+      {
+        "id": "diana-fabricas",
+        "photos": 1,
+        "links": 2
+      },
+      {
+        "id": "diana-interpretaciones",
+        "photos": 0,
+        "links": 1
+      }
+    ],
+    "errors": [],
+    "failed": []
+  }
+}
