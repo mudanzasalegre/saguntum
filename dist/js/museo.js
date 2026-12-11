@@ -9,7 +9,7 @@ const geo=p=>[-.278+p.x/LON,39.679-p.z/111320];
 const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const museoPeriods=[{id:'casa',label:'Casa y fachada',color:'#d7b36b'},{id:'estructura',label:'Arcos y dos plantas',color:'#b6c593'},{id:'coleccion',label:'Colección arqueológica',color:'#c99bba'},{id:'rehabilitacion',label:'Rehabilitación contemporánea',color:'#7fb7c4'},{id:'barrio',label:'Plazoleta y barrio histórico',color:'#80aa85'}];
 const PERIODS=Object.fromEntries(museoPeriods.map(p=>[p.id,p.color]));
-const DEFS={galleryWoodFloor:{color:'#90694d',roughness:.80,map:'floorboards'},gallerySlate:{color:'#898b89',roughness:.93,map:'slab'},galleryLime:{color:'#bfb39f',roughness:.96,map:'plaster'},galleryArchStone:{color:'#b8b2a7',roughness:.98,map:'archstone'},galleryArchJoint:{color:'#b9b3a5',roughness:.98},galleryBeam:{color:'#66462e',roughness:.87,map:'wood'},galleryAmber:{color:'#b46837',roughness:.78,map:'wood'},portalStone:{color:'#9b9b93',roughness:.97,map:'portalstone'},portalJoint:{color:'#c6c1b2',roughness:.98},portalWood:{color:'#724c37',roughness:.91,map:'portalwood'},portalSteel:{color:'#8a8b82',roughness:.52,metalness:.45},eaveDark:{color:'#353c3e',roughness:.79,metalness:.32},clerestoryBlue:{color:'#214755',roughness:.53,metalness:.20},steel:{color:'#858e91',roughness:.55,metalness:.66},wallPatina:{color:'#c1ac8c',roughness:.97,map:'plaster'},floorStone:{color:'#aaa79d',roughness:.95,map:'paving'},displayWood:{color:'#a8784f',roughness:.80,map:'wood'},label:{color:'#ddd7c8',roughness:.9},ochre:{color:'#c5b28d',roughness:.96,map:'plaster'},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a5a59a',roughness:.98,map:'ashlar'},warmstone:{color:'#b49c8c',roughness:.98,map:'ashlar'},blueStone:{color:'#939c9d',roughness:.98,map:'ashlar'},ashlar:{color:'#bbb5a2',roughness:.98,map:'ashlar'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#8f8b7b',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#989286',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#78543b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
+const DEFS={dolorsCeiling:{color:'#ddd6c9',roughness:.97,map:'plaster',emissive:'#6d5f48',emissiveIntensity:.20},stairOpal:{color:'#ffdc9b',roughness:.37,emissive:'#ffbc61',emissiveIntensity:.47},galleryWoodFloor:{color:'#90694d',roughness:.80,map:'floorboards'},gallerySlate:{color:'#898b89',roughness:.93,map:'slab'},galleryLime:{color:'#bfb39f',roughness:.96,map:'plaster'},galleryArchStone:{color:'#b8b2a7',roughness:.98,map:'archstone'},galleryArchJoint:{color:'#b9b3a5',roughness:.98},galleryBeam:{color:'#66462e',roughness:.87,map:'wood'},galleryAmber:{color:'#b46837',roughness:.78,map:'wood'},portalStone:{color:'#9b9b93',roughness:.97,map:'portalstone'},portalJoint:{color:'#c6c1b2',roughness:.98},portalWood:{color:'#724c37',roughness:.91,map:'portalwood'},portalSteel:{color:'#8a8b82',roughness:.52,metalness:.45},eaveDark:{color:'#353c3e',roughness:.79,metalness:.32},clerestoryBlue:{color:'#214755',roughness:.53,metalness:.20},steel:{color:'#858e91',roughness:.55,metalness:.66},wallPatina:{color:'#c1ac8c',roughness:.97,map:'plaster'},floorStone:{color:'#aaa79d',roughness:.95,map:'paving'},displayWood:{color:'#a8784f',roughness:.80,map:'wood'},label:{color:'#ddd7c8',roughness:.9},ochre:{color:'#c5b28d',roughness:.96,map:'plaster'},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a5a59a',roughness:.98,map:'ashlar'},warmstone:{color:'#b49c8c',roughness:.98,map:'ashlar'},blueStone:{color:'#939c9d',roughness:.98,map:'ashlar'},ashlar:{color:'#bbb5a2',roughness:.98,map:'ashlar'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#8f8b7b',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#989286',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#78543b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
 function texture(type){
  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=type==='marble'?'#e6e3d8':type==='wood'?'#d8c2a2':'#dfdbcf';x.fillRect(0,0,256,256);
  if(type==='floorboards'){
@@ -56,7 +56,7 @@ class Batch{
  raw(k,p,tint=1){if(!p.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geom(k,g,ID,tint);g.dispose();}
  cylinder(k,x,y,z,rt,rb,h,n=16,tint=1){const g=new THREE.CylinderGeometry(rt,rb,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  beam(k,a,c,r=.035,tint=1,n=8){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...c),v=vb.clone().sub(va);if(v.length()<.001)return;const g=new THREE.CylinderGeometry(r,r,v.length(),n),m=new THREE.Matrix4().compose(va.add(vb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1));this.geom(k,g,m,tint);g.dispose();}
- finish(group,resources,textures){for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),def=DEFS[kind],mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide,transparent:!!def.opacity,opacity:def.opacity??1,depthWrite:!def.opacity});if(def.map&&kind!=='paving'){mat.bumpMap=textures[def.map];mat.bumpScale=kind==='galleryArchStone'?.020:kind==='gallerySlate'?.006:kind==='galleryWoodFloor'?.006:kind==='portalStone'?.017:kind==='ashlar'?.045:kind==='stone'||kind==='rubble'?.028:.012;}const g=new THREE.BufferGeometry();for(const[n,arr,size]of[['position',a.p,3],['normal',a.n,3],['uv',a.u,2],['color',a.c,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(arr,size));g.computeBoundingBox();g.computeBoundingSphere();const mesh=new THREE.Mesh(g,mat);mesh.name='Mestre Penya · '+component+' · '+kind;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;mesh.userData={museoFabric:true,component,period,materialKind:kind,baseColor:mat.color.clone(),baseMap:mat.map,baseBumpMap:mat.bumpMap};group.add(mesh);resources.materials.push(mat);resources.geometries.push(g);}this.cube.dispose();}
+ finish(group,resources,textures){for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),def=DEFS[kind],mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide,emissive:def.emissive||'#000000',emissiveIntensity:def.emissiveIntensity??0,transparent:!!def.opacity,opacity:def.opacity??1,depthWrite:!def.opacity});if(def.map&&kind!=='paving'){mat.bumpMap=textures[def.map];mat.bumpScale=kind==='galleryArchStone'?.020:kind==='gallerySlate'?.006:kind==='galleryWoodFloor'?.006:kind==='portalStone'?.017:kind==='ashlar'?.045:kind==='stone'||kind==='rubble'?.028:.012;}const g=new THREE.BufferGeometry();for(const[n,arr,size]of[['position',a.p,3],['normal',a.n,3],['uv',a.u,2],['color',a.c,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(arr,size));g.computeBoundingBox();g.computeBoundingSphere();const mesh=new THREE.Mesh(g,mat);mesh.name='Mestre Penya · '+component+' · '+kind;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;mesh.userData={museoFabric:true,component,period,materialKind:kind,baseColor:mat.color.clone(),baseMap:mat.map,baseBumpMap:mat.bumpMap,baseEmissive:mat.emissive.clone(),baseEmissiveIntensity:mat.emissiveIntensity};group.add(mesh);resources.materials.push(mat);resources.geometries.push(g);}this.cube.dispose();}
 }
 const quad=(p,a,b,c,d)=>p.push(...a,...b,...c,...a,...c,...d);
 const clean=(p,project)=>{const a=p.map(c=>Array.isArray(c)?project(...c):c);if(a.length>2&&Math.hypot(a[0].x-a.at(-1).x,a[0].z-a.at(-1).z)<.03)a.pop();return a;};
@@ -98,7 +98,7 @@ const CORE_FOOTPRINTS=[{"id":"cat-3558701YJ3935H_part1-0","parentId":"3558701YJ3
 
 // The two floors and the narrow Dolors strip fit parcel 3558701. The neighbouring
 // parcel 3558702 is explicitly NOT the museum (2025 conservation-plan, pp.9–11).
-function closedSlab(b,k,poly,top,depth=.20,tint=1,holes=[]){flat(b,k,poly,top,tint,holes);flat(b,k,poly,top-depth,tint*.85,holes);for(const ring of[poly,...holes])for(let i=0;i<ring.length;i++){const a=ring[i],c=ring[(i+1)%ring.length],p=[];quad(p,[a.x,top,a.z],[c.x,top,c.z],[c.x,top-depth,c.z],[a.x,top-depth,a.z]);b.raw(k,p,tint*.94);}}
+function closedSlab(b,k,poly,top,depth=.20,tint=1,holes=[],withTop=true){if(withTop)flat(b,k,poly,top,tint,holes);flat(b,k,poly,top-depth,tint*.85,holes);for(const ring of[poly,...holes])for(let i=0;i<ring.length;i++){const a=ring[i],c=ring[(i+1)%ring.length],p=[];quad(p,[a.x,top,a.z],[c.x,top,c.z],[c.x,top-depth,c.z],[a.x,top-depth,a.z]);b.raw(k,p,tint*.94);}}
 function insetPolygon(poly,d){const area=poly.reduce((s,p,i)=>{const q=poly[(i+1)%poly.length];return s+p.x*q.z-q.x*p.z;},0),sgn=area>=0?1:-1,ns=poly.map((p,i)=>{const q=poly[(i+1)%poly.length],len=Math.hypot(q.x-p.x,q.z-p.z);return{x:sgn*(q.z-p.z)/len,z:-sgn*(q.x-p.x)/len};});return poly.map((p,i)=>{const a=ns[(i+ns.length-1)%ns.length],c=ns[i],dv=1+a.x*c.x+a.z*c.z;return{x:p.x+(a.x+c.x)*d/dv,z:p.z+(a.z+c.z)*d/dv};});}
 function shellWall(b,k,poly,i,bottom,top,depth,holes=[]){const a=poly[i],c=poly[(i+1)%poly.length],f=edgeFrame(a,c),len=Math.hypot(c.x-a.x,c.z-a.z),outer=insetPolygon(poly,depth/2),inner=insetPolygon(poly,-depth/2),loc=p=>{const dx=p.x-f.x,dz=p.z-f.z;return{x:dx*Math.cos(f.yaw)-dz*Math.sin(f.yaw),z:dx*Math.sin(f.yaw)+dz*Math.cos(f.yaw)};},ol=loc(outer[i]),il=loc(inner[i]),or=loc(outer[(i+1)%poly.length]),ir=loc(inner[(i+1)%poly.length]),left=(ol.x-il.x)/(ol.z-il.z),right=(or.x-ir.x)/(or.z-ir.z),s=path(rect(len,top-bottom,0,bottom));for(const hole of holes)s.holes.push(path([...hole].reverse(),THREE.Path));const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:false,curveSegments:24});g.translate(0,0,-depth/2);const ps=g.attributes.position;for(let j=0;j<ps.count;j++){const x=ps.getX(j),z=ps.getZ(j);if(Math.abs(x+len/2)<.001)ps.setX(j,x+left*z);else if(Math.abs(x-len/2)<.001)ps.setX(j,x+right*z);}g.computeVertexNormals();const m=new THREE.Matrix4().makeRotationY(f.yaw);m.setPosition(f.x,0,f.z);b.geom(k,g,m);g.dispose();return f;}
 function openWindow(b,K,f,x,y,z,w,h,{balcony=false,bars=false}={}){for(const s of[-1,1])f.box(b,K('wood'),x+s*(w-.065)/2,y+h/2,z,.065,h,.10);for(const s of[0,1])f.box(b,K('wood'),x,y+h*s,z,w,.07,.10);f.box(b,K('wood'),x,y+h/2,z,.055,h,.10);f.box(b,K('glass'),x,y+h/2,z+.02,w-.1,h-.09,.025);f.box(b,K('trim'),x,y-.07,z-.13,w+.2,.14,.40);if(bars){for(let i=1;i<7;i++)f.box(b,K('metal'),x-w/2+i*w/7,y+h/2,z-.18,.022,h+.1,.022);for(const yy of[y+.15,y+h-.15])f.box(b,K('metal'),x,yy,z-.18,w+.18,.03,.035);}if(balcony){f.box(b,K('stone'),x,y-.16,z-.45,w+.55,.16,.98);railing(b,K,f.world(x-w/2-.24,z-.9),f.world(x+w/2+.24,z-.9),y-.06,.98);for(const s of[-1,1])railing(b,K,f.world(x+s*(w/2+.24),z-.9),f.world(x+s*(w/2+.24),z-.05),y-.06,.98);}}
@@ -228,8 +228,38 @@ export function createMuseo({record,project=projectDefault,heightAt,visitData={}
  // Contemporary Dolors strip, all inside the same registered parcel.
  const annTop=base+8.45,annInner=insetPolygon(annex,-.26);
  for(let i=0;i<annex.length;i++){if(i===0)continue;const ef=edgeFrame(annex[i],annex[(i+1)%annex.length]),len=Math.hypot(annex[i].x-annex[(i+1)%annex.length].x,annex[i].z-annex[(i+1)%annex.length].z),holes=[];if(i===1){holes.push(rect(1.75,2.58,0,base+.02),rect(1.0,1.90,0,upper+.64));}shellWall(b,K('anexo-dolors','rehabilitacion')('lime'),annex,i,base-.15,annTop,.42,holes);if(i===1){openWindow(b,K('balcon-dolors','casa'),ef,0,upper+.64,-.21,1,1.9,{balcony:true});ef.box(b,K('puerta-dolors','casa')('wood'),0,base+1.3,0,1.70,2.56,.12);}}
- // Upper landing stops at the actual stairwell and open patio.
- closedSlab(fb,F('forjado-dolors','rehabilitacion')('floorStone'),annInner,upper,.22,1,[stairHole,patio]);
+ // Registered slab with two permanent holes. The top is split once into
+ // non-overlapping material polygons, echoing ARAV 07 (photo 11)'s wood
+ // on the opening's window side, while the path and bridge stay stone.
+ const landingFace=F('forjado-dolors','rehabilitacion'),landingHoles=[stairHole,patio];
+ closedSlab(fb,landingFace('floorStone'),annInner,upper,.22,1,landingHoles,false);
+ {
+  const shapePts=poly=>poly.map(p=>new THREE.Vector2(p.x,-p.z)),
+   triangles=THREE.ShapeUtils.triangulateShape(shapePts(annInner),landingHoles.map(shapePts)),
+   vertices=[...annInner,...landingHoles.flat()],wood=[],slate=[],cut=-2.75;
+  const clip=(tri,sign)=>{
+   const q=[];
+   for(let i=0;i<tri.length;i++){
+    const a=tri[i],b=tri[(i+1)%tri.length],v0=sign*(local(a).u-cut),v1=sign*(local(b).u-cut);
+    if(v0>=0)q.push(a);
+    if((v0<0&&v1>0)||(v0>0&&v1<0)){
+     const t=v0/(v0-v1);q.push({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t});
+    }
+   }
+   return q;
+  };
+  for(const ix of triangles){
+   const tri=ix.map(i=>vertices[i]);
+   for(const [sign,arr]of[[-1,slate],[1,wood]]){
+    const q=clip(tri,sign);
+    for(let i=1;i<q.length-1;i++){const [a,b,c]=[q[0],q[i],q[i+1]];
+     if(Math.abs((b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x))>1.e-7)arr.push(a.x,upper,a.z,b.x,upper,b.z,c.x,upper,c.z);
+    }
+   }
+  }
+  fb.raw(landingFace('gallerySlate'),slate);
+  fb.raw(landingFace('galleryWoodFloor'),wood);
+ }
  for(let i=0;i<patio.length;i++){const a=patio[i],c=patio[(i+1)%patio.length],ef=edgeFrame(a,c),len=Math.hypot(c.x-a.x,c.z-a.z);if(i===0)continue;shape(b,K('patio','rehabilitacion')('lime'),rect(len,7.9,0,0),ef,base,0,.23,i===1?[rect(1.35,2.52,0,.01)]:[]);}
  // Switchback stair and glass guard follow the published two-flight arrangement.
  const steps=15,rise=(upper-base)/30,tread=.255,start=-2.26,sz=13.25,landingU=start+steps*tread;
@@ -240,6 +270,11 @@ export function createMuseo({record,project=projectDefault,heightAt,visitData={}
  // A landing bridges the 0.48m between the return flight and the slab edge.
  f.box(fb,F('rellano-superior','rehabilitacion')('floorStone'),-2.51,upper-.11,14.75,.48,.22,1.20);
  for(const [a,c]of[[[-2.75,12.03],[-2.75,14.12]],[[-2.75,15.38],[-2.75,16.93]],[[-2.75,16.93],[2.35,16.93]],[[2.35,16.93],[2.35,12.03]],[[2.35,12.03],[-2.75,12.03]]])railing(eb,E('barandilla-alta','rehabilitacion'),f.world(...a),f.world(...c),upper,.98,{glass:true});
+ // The upper stair photograph shows plaster above the fittings. Keep
+ // that internal plane under the domestic roof, with the separate patio
+ // still open to its existing glazed light. This ceiling belongs to the cut.
+ const dolorsCeilingY=base+7.86;
+ flat(rb,R('techo-dolors','rehabilitacion')('dolorsCeiling'),annInner,dolorsCeilingY,.99,[patio]);
  // Glass-covered patio/lantern above, distinct from archaeological fabric.
  const patioRoof=patio.map(p=>({...p}));flat(rb,R('lucernario','rehabilitacion')('glass'),patioRoof,base+8.14);for(let i=0;i<patioRoof.length;i++)wall(rb,R('marco-lucernario','rehabilitacion')('metal'),patioRoof[i],patioRoof[(i+1)%patioRoof.length],base+8.14,base+8.21,.07);
  // Restrained supports for the documented collection. Arrangement is illustrative.
@@ -278,7 +313,22 @@ export function createMuseo({record,project=projectDefault,heightAt,visitData={}
  // Warm track lighting, not a replacement for the preserved construction.
  for(const yy of[base+4.24,upper+3.84])for(const u of[-7,-2.5,2.4]){f.box(yy>upper?eb:b,(yy>upper?E:K)('carriles-luz','rehabilitacion')('metal'),u,yy,6,.028,.03,7.8);for(const v of[2.7,5.3,8.4]){const p=f.p(u,yy-.15,v);(yy>upper?eb:b).cylinder((yy>upper?E:K)('focos-luz','rehabilitacion')('steel'),p[0],p[1],p[2],.06,.06,.18,10);}}
  for(const[u,v,yy,power]of[[-7,5.5,base+3.90,35],[-2.5,6,base+3.90,42],[3,6,base+3.9,34],[-7,6,upper+3.5,34],[-2,6,upper+3.5,38],[3,7,upper+3.5,30],[-.4,14.0,upper+2.9,22]]){const light=new THREE.PointLight('#ffe6c0',power,13,2);light.position.set(...f.p(u,yy,v));light.name='Museo · iluminación de exposición';group.add(light);}
- for(let i=0;i<8;i++){const u=-1.0+(i%3)*.44,v=13.5+Math.floor(i/3)*.48,y=upper+1.95+noise(i)*.8,p=f.p(u,y,v);b.cylinder(K('lamparas-escalera','rehabilitacion')('label'),p[0],p[1],p[2],.055,.055,.50,12);b.beam(K('lamparas-escalera','rehabilitacion')('metal'),f.p(u,y+.26,v),f.p(u,base+8.72,v),.007,.9,4);}
+ // ARAV 07 picture 11: slim luminous tubes suspended individually over
+ // the void, not miniature spotlights on the walking line. The precise
+ // fixture count/installation date is not inferred from this oblique photo.
+ const stairLights=[
+  [-1.76,13.43,2.77,.68],[-1.42,13.56,2.74,.90],[-1.08,13.70,2.89,.82],
+  [-.73,13.84,2.63,1.08],[-.39,13.97,2.97,.94],[-.04,14.12,2.72,1.12],
+  [.30,14.27,3.05,.91],[.65,14.41,2.92,1.03],[1.00,14.57,3.12,.98],
+  [1.35,14.72,3.12,.93]
+ ];
+ const stairFixture=E('lamparas-escalera','rehabilitacion');
+ for(const [u,v,offset,len]of stairLights){
+  const y=upper+offset-.30-len/2,p=f.p(u,y,v),top=y+len/2;
+  eb.cylinder(stairFixture('stairOpal'),p[0],p[1],p[2],.067,.067,len,12);
+  for(const z of[top,y-len/2]){const k=f.p(u,z,v);eb.cylinder(stairFixture('steel'),k[0],k[1],k[2],.070,.070,.018,10);}
+  eb.beam(stairFixture('metal'),f.p(u,top+.011,v),f.p(u,dolorsCeilingY+.020,v),.0055,.85,5);
+ }
  const roofGroup=new THREE.Group(),floorGroup=new THREE.Group(),upperGroup=new THREE.Group();roofGroup.name='Museo · cubierta desmontable';floorGroup.name='Museo · forjado intermedio desmontable';upperGroup.name='Museo · planta alta desmontable';group.add(roofGroup,floorGroup,upperGroup);b.finish(group,resources,textures);rb.finish(roofGroup,resources,textures);fb.finish(floorGroup,resources,textures);eb.finish(upperGroup,resources,textures);
  const meshes=[];group.traverse(m=>{if(m.isMesh&&m.userData.museoFabric)meshes.push(m);});group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group),state={selected:'museo-conjunto',readingMode:'materials',sectionOpen:false};
  const rotate=o=>[o[0]*Math.cos(yaw)+o[2]*Math.sin(yaw),o[1],-o[0]*Math.sin(yaw)+o[2]*Math.cos(yaw)];
@@ -318,7 +368,11 @@ export function createMuseo({record,project=projectDefault,heightAt,visitData={}
  const plan={id:'museo',label:'Casa del Mestre Penya · museo y barrio',coordinate:record?.coordinate||geo(center(full)),outline:full.map(geo),components:planComponents,stops:Object.values(focuses).map(q=>({id:q.id,label:q.label,coordinates:q.coordinates,regionId:q.regionId,readingLayer:q.readingLayer,floor:q.floor,sourceConfidence:q.sourceConfidence})),floors:[{id:0,label:'Planta baja',elevation:base},{id:1,label:'Primera planta',elevation:upper}],contextOwnership:{coreBuildingIds:core.map(p=>p.id),sharedLandmarks:[{id:'arco-museo',owner:'juderia',meshDuplicated:false}]},note:'Huella OSM/Catastro de la parcela3558701; planta baja, primera y cubierta del proyecto GVA2025; alzados, secciones y fotografías de los arquitectos. Alturas y encaje interior aproximados. Las piezas y su disposición son interpretaciones tipológicas de una colección documentada, no réplicas ni inventario museográfico actual.'};
  const updateSection=()=>{roofGroup.visible=!state.sectionOpen;floorGroup.visible=!state.sectionOpen;upperGroup.visible=!state.sectionOpen;};
  const setSection=open=>{state.sectionOpen=!!open;updateSection();return state.sectionOpen;};
- function repaint(){for(const m of meshes){const u=m.userData,mat=m.material;mat.color.copy(u.baseColor);mat.map=u.baseMap;mat.bumpMap=u.baseBumpMap;if(state.readingMode==='periods'){mat.color.set(PERIODS[u.period]||'#b3afa3');mat.map=null;mat.bumpMap=null;}const selected=focuses[state.selected]?.components.includes(u.component);mat.emissive.set(selected?'#a5824c':'#000000');mat.emissiveIntensity=selected?.035:0;mat.needsUpdate=true;}}
+ function repaint(){for(const m of meshes){const u=m.userData,mat=m.material;mat.color.copy(u.baseColor);mat.map=u.baseMap;mat.bumpMap=u.baseBumpMap;if(state.readingMode==='periods'){mat.color.set(PERIODS[u.period]||'#b3afa3');mat.map=null;mat.bumpMap=null;}const selected=focuses[state.selected]?.components.includes(u.component);mat.emissive.copy(u.baseEmissive);
+   if(state.readingMode==='periods'){mat.emissive.set(selected?'#a5824c':'#000000');mat.emissiveIntensity=selected?.035:0;}
+   else if(u.baseEmissiveIntensity>0){mat.emissiveIntensity=u.baseEmissiveIntensity+(selected?.035:0);}
+   else{mat.emissive.set(selected?'#a5824c':'#000000');mat.emissiveIntensity=selected?.035:0;}
+   mat.needsUpdate=true;}}
  const selectFocus=id=>{state.selected=id&&focuses[id]?id:null;updateSection();repaint();return state.selected?focuses[state.selected]:null;};
  const setReadingMode=mode=>{state.readingMode=mode==='periods'?'periods':'materials';repaint();};
  const bindGround=finalHeightAt=>{if(typeof finalHeightAt!=='function')return;for(const focus of Object.values(focuses)){if(focus.interiorView)continue;for(const key of['offset','closeOffset']){const o=focus[key],g=finalHeightAt(focus.target.x+o[0],focus.target.z+o[2]);if(Number.isFinite(g)&&focus.target.y+o[1]<g+.7)o[1]=g+.7-focus.target.y;}}};
