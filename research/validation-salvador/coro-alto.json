@@ -1,0 +1,348 @@
+{
+  "scope": "Coro alto de los pies: forjado de madera, apoyos de piedra y barandilla. Interpretación sobre fotos, no levantamiento ni recorrido.",
+  "desktop": {
+    "atlas": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "nave": {
+          "eye": [
+            462.90799214167356,
+            48.35,
+            243.5664234861876
+          ],
+          "target": [
+            453.62608272802765,
+            50.85,
+            241.28636698757393
+          ],
+          "fov": 68,
+          "s": [
+            -0.9,
+            12.5,
+            2.4,
+            0.15,
+            3,
+            4.9,
+            68
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 12526
+        },
+        "tribuna": {
+          "eye": [
+            457.76146694215396,
+            48.150000000000006,
+            240.51916596987732
+          ],
+          "target": [
+            452.9255406988565,
+            50.99,
+            241.24464330886678
+          ],
+          "fov": 75,
+          "s": [
+            1.45,
+            7,
+            2.2,
+            0.1,
+            2.3,
+            5.04,
+            75
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 44662
+        },
+        "entrada": {
+          "eye": [
+            456.23659944140144,
+            47.85,
+            245.21035762074266
+          ],
+          "target": [
+            451.3355602411408,
+            48.510000000000005,
+            241.21703635173503
+          ],
+          "fov": 68,
+          "s": [
+            -3.4,
+            6.1,
+            1.9,
+            -0.08,
+            0.72,
+            2.56,
+            68
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 58744
+        }
+      }
+    },
+    "sim": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "nave": {
+          "eye": [
+            3920.6563099882524,
+            48.35,
+            -443.64161181491426
+          ],
+          "target": [
+            3911.2940554238253,
+            50.85,
+            -445.63261271626266
+          ],
+          "fov": 68,
+          "s": [
+            -0.9,
+            12.5,
+            2.4,
+            0.15,
+            3,
+            4.9,
+            68
+          ],
+          "dimensions": [
+            [
+              710,
+              512
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        },
+        "tribuna": {
+          "eye": [
+            3915.4111562339663,
+            48.150000000000006,
+            -446.5235915490681
+          ],
+          "target": [
+            3910.5914032956675,
+            50.99,
+            -445.6528862058253
+          ],
+          "fov": 75,
+          "s": [
+            1.45,
+            7,
+            2.2,
+            0.1,
+            2.3,
+            5.04,
+            75
+          ],
+          "dimensions": [
+            [
+              710,
+              512
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        },
+        "entrada": {
+          "eye": [
+            3914.026734518962,
+            47.85,
+            -441.7991340777634
+          ],
+          "target": [
+            3908.998668539274,
+            48.510000000000005,
+            -445.63199723390255
+          ],
+          "fov": 68,
+          "s": [
+            -3.4,
+            6.1,
+            1.9,
+            -0.08,
+            0.72,
+            2.56,
+            68
+          ],
+          "dimensions": [
+            [
+              710,
+              512
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        }
+      }
+    }
+  },
+  "worker": {
+    "unchangedBatches": 122,
+    "newBatches": [
+      {
+        "name": "Salvador · coro-alto · choirWood",
+        "component": "coro-alto",
+        "kind": "choirWood",
+        "color": 5388069,
+        "vertices": 900,
+        "public": false,
+        "transparent": false,
+        "opacity": 1
+      },
+      {
+        "name": "Salvador · columnas-coro · trim",
+        "component": "columnas-coro",
+        "kind": "trim",
+        "color": 12894645,
+        "vertices": 1440,
+        "public": false,
+        "transparent": false,
+        "opacity": 1
+      },
+      {
+        "name": "Salvador · columnas-coro · stone",
+        "component": "columnas-coro",
+        "kind": "stone",
+        "color": 10855834,
+        "vertices": 960,
+        "public": false,
+        "transparent": false,
+        "opacity": 1
+      },
+      {
+        "name": "Salvador · barandilla-coro · metal",
+        "component": "barandilla-coro",
+        "kind": "metal",
+        "color": 3881268,
+        "vertices": 3348,
+        "public": false,
+        "transparent": false,
+        "opacity": 1
+      },
+      {
+        "name": "Salvador · barandilla-coro · choirWood",
+        "component": "barandilla-coro",
+        "kind": "choirWood",
+        "color": 5388069,
+        "vertices": 36,
+        "public": false,
+        "transparent": false,
+        "opacity": 1
+      }
+    ],
+    "newWalkingSurfaces": 0
+  },
+  "section": {
+    "visibleClosed": [
+      [
+        "Salvador · coro-alto · choirWood",
+        true
+      ],
+      [
+        "Salvador · columnas-coro · trim",
+        true
+      ],
+      [
+        "Salvador · columnas-coro · stone",
+        true
+      ],
+      [
+        "Salvador · barandilla-coro · metal",
+        true
+      ],
+      [
+        "Salvador · barandilla-coro · choirWood",
+        true
+      ]
+    ],
+    "visibleOpen": [
+      [
+        "Salvador · coro-alto · choirWood",
+        true
+      ],
+      [
+        "Salvador · columnas-coro · trim",
+        true
+      ],
+      [
+        "Salvador · columnas-coro · stone",
+        true
+      ],
+      [
+        "Salvador · barandilla-coro · metal",
+        true
+      ],
+      [
+        "Salvador · barandilla-coro · choirWood",
+        true
+      ]
+    ],
+    "visibleRestored": [
+      [
+        "Salvador · coro-alto · choirWood",
+        true
+      ],
+      [
+        "Salvador · columnas-coro · trim",
+        true
+      ],
+      [
+        "Salvador · columnas-coro · stone",
+        true
+      ],
+      [
+        "Salvador · barandilla-coro · metal",
+        true
+      ],
+      [
+        "Salvador · barandilla-coro · choirWood",
+        true
+      ]
+    ]
+  },
+  "walking": {
+    "availableSamplesOnAxis": 31,
+    "availableSamplesAdjacent": 31,
+    "existingObstaclesAtBothColumnPositionsUnchanged": true,
+    "columnLevelSegmentsAddedByGeneral sampler": 0,
+    "walkingSurfaceOnTribune": false
+  }
+}

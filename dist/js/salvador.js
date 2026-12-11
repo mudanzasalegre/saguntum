@@ -8,7 +8,7 @@ const geo=p=>[-.278+p.x/LON,39.679-p.z/111320];
 const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const salvadorPeriods=[{id:'exterior',label:'Fachada y campanario',color:'#d7b36b'},{id:'architecture',label:'Nave y techumbres',color:'#b6c593'},{id:'chapels',label:'Cabecera y capillas',color:'#c99bba'},{id:'memory',label:'Arqueología y conservación',color:'#7fb7c4'},{id:'context',label:'Plaza y arrabal',color:'#80aa85'}];
 const PERIODS=Object.fromEntries(salvadorPeriods.map(p=>[p.id,p.color]));
-const DEFS={communionGlaze:{color:'#253961',roughness:.43,map:'glaze'},communionGlazeSeam:{color:'#5d6c86',roughness:.38,map:'glaze'},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a5a59a',roughness:.98,map:'ashlar'},warmstone:{color:'#b49c8c',roughness:.98,map:'ashlar'},blueStone:{color:'#939c9d',roughness:.98,map:'ashlar'},ashlar:{color:'#bbb5a2',roughness:.98,map:'ashlar'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#8f8b7b',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#989286',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#78543b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
+const DEFS={choirWood:{color:'#523725',roughness:.82,map:'wood'},communionGlaze:{color:'#253961',roughness:.43,map:'glaze'},communionGlazeSeam:{color:'#5d6c86',roughness:.38,map:'glaze'},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a5a59a',roughness:.98,map:'ashlar'},warmstone:{color:'#b49c8c',roughness:.98,map:'ashlar'},blueStone:{color:'#939c9d',roughness:.98,map:'ashlar'},ashlar:{color:'#bbb5a2',roughness:.98,map:'ashlar'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#8f8b7b',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#989286',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#78543b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
 function texture(type){
  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=type==='marble'?'#e6e3d8':type==='wood'?'#d8c2a2':'#dfdbcf';x.fillRect(0,0,256,256);
  if(type==='ashlar'){
@@ -118,6 +118,36 @@ export function createSalvador({record,project=projectDefault,heightAt,visitData
  const woodLen=back-front+.1,nf=subFrame(f,cx,(front+back)/2),half=6.78;
  for(const s of[-1,1]){const p=[];quad(p,nf.p(s*half,eave-.13,-woodLen/2),nf.p(0,ridge-.18,-woodLen/2),nf.p(0,ridge-.18,woodLen/2),nf.p(s*half,eave-.13,woodLen/2));tb.raw(T('tablas-cubierta')('wood'),p,1.07);for(let v=-woodLen/2+.20;v<woodLen/2;v+=.40)tb.beam(T('entablado')('wood'),nf.p(s*half,eave-.14,v),nf.p(0,ridge-.19,v),.034,.90,5);for(let v=-woodLen/2+.35;v<woodLen/2;v+=1.24)tb.beam(T('pares-madera')('wood'),nf.p(s*(half-.1),eave-.31,v),nf.p(0,ridge-.35,v),.14,.84,4);for(const u of[1.7,3.8,5.9])nf.box(tb,T('correas-madera')('wood'),s*u,eave+3.43*(1-u/half)-.39,0,.24,.26,woodLen,0,.86);}
  nf.box(tb,T('cumbrera-madera')('wood'),0,ridge-.40,0,.27,.37,woodLen);roofTiles(rb,R('tejado-nave','exterior'),nf,14.05,woodLen+.25,eave,3.43);
+ // Existing elevated choir at the foot of the nave. The dark timber deck,
+ // slender stone supports and dark rails are seen from below in 2013 images
+ // and in the current published report. The geometry is not a measured survey.
+ const choirMin=innerMin+.08,choirMax=innerMax-.08,choirWidth=choirMax-choirMin,choirU=(choirMin+choirMax)/2,
+  choirBack=front+.34,choirEdge=-12.95,choirTop=base+4.41,choirDeck=K('coro-alto','architecture'),
+  choirSupports=K('columnas-coro','architecture'),choirRail=K('barandilla-coro','architecture');
+ const choirMid=(choirBack+choirEdge)/2,choirDepth=choirEdge-choirBack;
+ f.box(b,choirDeck('choirWood'),choirU,choirTop-.083,choirMid,choirWidth,.166,choirDepth);
+ for(const [dy,h,depth,tone]of [[.17,.145,.32,.94],[.30,.126,.41,.83],[.425,.125,.51,1.04],[.54,.12,.58,.87]]){
+  f.box(b,choirDeck('choirWood'),choirU,choirTop-dy,choirEdge-depth/2,choirWidth,h,depth,0,tone);
+ }
+ for(let i=0;i<18;i++){
+  const u=choirMin+(i+.5)*choirWidth/18;
+  f.box(b,choirDeck('choirWood'),u,choirTop-.247,choirMid,.155,.235,choirDepth-.05,0,.81+.19*noise(i+57));
+ }
+ for(const s of[-1,1]){
+  const u=cx+s*2.52,v=choirEdge-.38,pt=f.p(u,base,v);
+  const drum=(kind,y,rt,rb,h)=>b.cylinder(choirSupports(kind),pt[0],base+y,pt[2],rt,rb,h,20);
+  drum('trim',.108,.245,.247,.155);drum('stone',.245,.19,.231,.120);
+  drum('stone',1.925,.132,.157,3.25);
+  drum('trim',3.598,.185,.134,.18);drum('trim',3.722,.186,.185,.076);
+  f.box(b,choirDeck('choirWood'),u,choirTop-.50,v,.37,.31,.52,0,.89);
+ }
+ const railZ=choirEdge-.115,railingSpan=choirWidth-.20;
+ for(const [y,h]of [[.050,.042],[.815,.037]])f.box(b,choirRail('metal'),choirU,choirTop+y,railZ,railingSpan,h,.045);
+ f.box(b,choirRail('choirWood'),choirU,choirTop+.852,railZ,railingSpan,.045,.080);
+ for(let i=0;i<=Math.ceil(railingSpan/.14);i++){
+  const n=Math.ceil(railingSpan/.14),th=i%10===0?.043:.014;
+  f.box(b,choirRail('metal'),choirU-railingSpan/2+i*railingSpan/n,choirTop+.432,railZ,th,.772,th);
+ }
  // Present simple benches leave the axial view and all passage mouths open.
  for(let i=0;i<13;i++)for(const side of[-1,1])pew(b,K('bancos'),f,cx+side*3.1,base,-12.9+i*1.29,4.1);
  // A lower pointed triumphal arch and the real circular oculus above it.
