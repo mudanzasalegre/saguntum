@@ -1,0 +1,138 @@
+{
+  "scope": "Pareja de cipreses del jardín. No cambia el recinto, sus recorridos ni la fábrica.",
+  "worker": "c9d779538a91fd8ef2b52ba8aac57a3689d38b7c",
+  "basedOn": "d728c3588632c3db4ccdf910b034364353e2b30f",
+  "native": {
+    "retainedNonDianaAndCistern": true,
+    "retainedFootprintPublicPathsAndMainHeight": true,
+    "untouchedTerraceHypothesisAndHistoricLayer": true,
+    "bothTrunksInForecourt": true,
+    "pair": [
+      {
+        "x": -68.04404477481512,
+        "z": 42.52778340361035,
+        "height": 5.28
+      },
+      {
+        "x": -66.80707122675348,
+        "z": 42.677015374049454,
+        "height": 4.18
+      }
+    ],
+    "triangleDelta": -3564
+  },
+  "visors": {
+    "atlas": {
+      "testedStop": "diana-conjunto",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "plano": {
+          "eye": [
+            -72.6,
+            66.1,
+            36.85
+          ],
+          "target": [
+            -71,
+            65.5,
+            44.4
+          ]
+        },
+        "oblicuo": {
+          "eye": [
+            -74.72,
+            65.5,
+            39
+          ],
+          "target": [
+            -68.5,
+            65.24,
+            43.25
+          ]
+        },
+        "detalle": {
+          "eye": [
+            -71.7,
+            65.18,
+            40.5
+          ],
+          "target": [
+            -68.5,
+            64.96,
+            41.6
+          ]
+        }
+      },
+      "newFabric": [
+        {
+          "name": "Berenguer · plaza-diana · bark",
+          "n": 552,
+          "color": "675343",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · leaf",
+          "n": 6912,
+          "color": "506946",
+          "finite": true
+        }
+      ]
+    },
+    "sim": {
+      "testedStop": "diana-conjunto",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "plano": {
+          "eye": [
+            3378.2476638852977,
+            66.1,
+            -633.4891126589374
+          ],
+          "target": [
+            3380.078003991559,
+            65.5,
+            -626.0089220055835
+          ]
+        },
+        "oblicuo": {
+          "eye": [
+            3376.1902263660595,
+            65.5,
+            -631.2807439662786
+          ],
+          "target": [
+            3382.5461479339174,
+            65.24,
+            -627.231643260316
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3379.2591692169203,
+            65.18,
+            -629.8767043441991
+          ],
+          "target": [
+            3382.496220203746,
+            64.96,
+            -628.8770099297623
+          ]
+        }
+      },
+      "newFabric": [
+        {
+          "name": "Berenguer · plaza-diana · bark",
+          "n": 552,
+          "color": "675343",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · plaza-diana · leaf",
+          "n": 6912,
+          "color": "506946",
+          "finite": true
+        }
+      ]
+    }
+  }
+}
