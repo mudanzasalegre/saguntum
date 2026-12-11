@@ -562,7 +562,71 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
   // The lateral envelope must meet both arcade walls and remain below the
   // pitched roof. Its secondary transverse rise is an interpretive fit; the
   // same function positions webs, ribs and keys, so no detail floats above it.
-  for(const[x0,x1]of[[-16.15,-8.25],[5.85,14.05]])vault(b,K,{id:'bovedas-laterales',x0,x1,z0:bayEnds[i],z1:bayEnds[i+1],spring:11.85,top:18.75,crossTop:x0<0?[16.2,18.75]:[18.75,16.2],period:i===0?'modern':'mixed',omitStartRib:i>0});
+  for(const[x0,x1]of[[-16.15,-8.25],[5.85,14.05]]){
+   const south=x0<0,side=south?'epistola':'evangelio',end=[16.2,18.75],crossTop=south?end:[18.75,16.2];
+   if(i!==0){vault(b,K,{id:'bovedas-laterales',x0,x1,z0:bayEnds[i],z1:bayEnds[i+1],spring:11.85,top:18.75,crossTop,period:'mixed',omitStartRib:true});continue;}
+   // Cabrera's plan and Gomis's section distinguish two oval ceilings at the
+   // feet. They cover only the eastern half of this bay, not the western
+   // compartment. Above-roof lantern geometry is a separate survey cue.
+   const z0=bayEnds[i],z1=bayEnds[i+1],centerX=(x0+x1)/2,Cz=-18.82;
+   const spring=11.85,a=(x1-x0)/2,d=(z1-z0)/2,cz=(z0+z1)/2;
+   const baseY=(x,z)=>spring+(crossTop[0]+(crossTop[1]-crossTop[0])*(x-x0)/(x1-x0)-spring)*
+    Math.sqrt(Math.max(0,1-Math.min(((x-centerX)/a)**2,((z-cz)/d)**2)));
+   const A=a*.845,B=2.64,opening=16.02,apex=south?17.51:17.65;
+   // Connect the outside rectangular envelope to the oval with a smooth
+   // annular spandrel. A single shared edge prevents overlapping ceilings.
+   const circle=(angle,r)=>[centerX+A*Math.cos(angle)*r,Cz+B*Math.sin(angle)*r],blend=t=>t*t*(3-2*t);
+   const maxRadius=angle=>{
+    const dx=A*Math.cos(angle),dz=B*Math.sin(angle);
+    const tx=dx>1e-8?(x1-centerX)/dx:dx< -1e-8?(x0-centerX)/dx:Infinity;
+    const tz=dz>1e-8?(z1-Cz)/dz:dz< -1e-8?(z0-Cz)/dz:Infinity;
+    return Math.min(tx,tz);
+   };
+   const angles=Array.from({length:72},(_,j)=>j*TAU/72);
+   for(const x of[x0,x1])for(const z of[z0,z1]){
+    let t=Math.atan2((z-Cz)/B,(x-centerX)/A);
+    if(t<0)t+=TAU;
+    if(!angles.some(u=>Math.abs(u-t)<1e-7))angles.push(t);
+   }
+   angles.sort((a,b)=>a-b);
+   const inside=[],rest=[],band=K('ovales-pies-'+side,'modern','plaster'),trimO=K('ovales-pies-'+side,'modern','trim');
+   const surface=(angle,t)=>{
+    const [x,z]=circle(angle,t),v=apex-(apex-opening)*(1-Math.sqrt(Math.max(0,1-t*t)));
+    return[x,v,z];
+   };
+   const spandrel=(angle,t)=>{
+    const r=1+(maxRadius(angle)-1)*t,[x,z]=circle(angle,r),[X,Z]=circle(angle,maxRadius(angle));
+    return[x,opening+(baseY(X,Z)-opening)*blend(t),z];
+   };
+   for(let j=0;j<angles.length;j++){
+    const a=angles[j],b=angles[(j+1)%angles.length];
+    for(let k=0;k<14;k++)quad(inside,surface(a,k/14),surface(b,k/14),surface(b,(k+1)/14),surface(a,(k+1)/14));
+    for(let k=0;k<17;k++)quad(rest,spandrel(a,k/17),spandrel(b,k/17),spandrel(b,(k+1)/17),spandrel(a,(k+1)/17));
+   }
+   b.raw(band,inside);b.raw(band,rest,.98);
+   for(let j=0;j<angles.length;j++){
+    const a=angles[j],d=angles[(j+1)%angles.length],u=surface(a,1),v=surface(d,1);
+    u[1]-=.085;v[1]-=.085;b.beam(trimO,u,v,.114,1,7);
+   }
+   // Retain the perimeter bands, not the former diagonal X.
+   const rim=K('nervios','modern','trim');
+   for(const [[A0,Z0],[A1,Z1]]of[[[x0,z0],[x1,z0]],[[x0,z1],[x1,z1]],[[x0,z0],[x0,z1]],[[x1,z0],[x1,z1]]]){
+    let prev=null;for(let j=0;j<=24;j++){
+     const x=A0+(A1-A0)*j/24,z=Z0+(Z1-Z0)*j/24,p=[x,baseY(x,z)-.14,z];
+     if(prev)b.beam(rim,prev,p,.13,1,6);prev=p;
+    }
+   }
+   if(!south){
+    // Cabrera records a small gilded finial in the undecorated north oval.
+    // Keep an abstract, subdued rosette without reproducing imagined detail.
+    const key=K('ovales-pies-'+side,'modern','gold');
+    b.cylinder(key,centerX,apex-.091,Cz,.143,.105,.093,14);
+    for(let i=0;i<8;i++){const a=i*TAU/8,ca=Math.cos(a),sa=Math.sin(a);
+     b.beam(key,[centerX+ca*.09,apex-.148,Cz+sa*.09],[centerX+ca*.25,apex-.17,Cz+sa*.25],.024,1,5);
+    }
+   }
+   (qa.footVaults??=[]).push({side,center:[centerX,Cz],radii:[A,B],spanZ:[z0,z1],opening,apex,section:'oval, closed roof overview',metricStatus:'Plan shape confirmed in Cabrera and Gomis; curvature and springing are approximate and the opening to the roof is not asserted.'});
+  }
  }
  for(const[x0,x1]of[[-16.15,-8.25],[5.85,14.05]])vault(b,K,{id:'bovedas-laterales',x0,x1,z0:8.8,z1:14.85,spring:11.85,top:18.75,crossTop:x0<0?[16.2,18.75]:[18.75,16.2],period:'medieval',omitStartRib:true});
 
@@ -1212,7 +1276,7 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  qa.interiorCameras=Object.entries(interiorViews).map(([id,view])=>({id,...view,sectionRequired:false,metricStatus:'Authored within modelled free space; not a surveyed visitor route.'}));
  let selected=null,readingMode='materials',sectionOpen=false,ground=heightAt;
  const markerGeo=new THREE.BufferGeometry(),markerMat=new THREE.LineBasicMaterial({color:'#85d5c8',transparent:true,opacity:.9}),marker=new THREE.Line(markerGeo,markerMat);marker.name='Parada seleccionada de Santa María';marker.visible=false;marker.userData.selectionHelper=true;group.add(marker);resources.materials.push(markerMat);resources.geometries.push(markerGeo);
- const sectionRemoved=new Set(['cubiertas','remates-cubierta','cierres-cubierta','bovedas','bovedas-laterales','bovedas-capillas','boveda-abside','revestimiento-bovedas','revestimiento-abside','muro-norte','muro-occidental','portada-norte','portada-principal','cupula','linterna-epistola']);
+ const sectionRemoved=new Set(['cubiertas','remates-cubierta','cierres-cubierta','bovedas','bovedas-laterales','bovedas-capillas','ovales-pies-evangelio','ovales-pies-epistola','boveda-abside','revestimiento-bovedas','revestimiento-abside','muro-norte','muro-occidental','portada-norte','portada-principal','cupula','linterna-epistola']);
  function applyMaterials(){
   const focus=selected?focuses[selected]:null;
   for(const mesh of meshes){
