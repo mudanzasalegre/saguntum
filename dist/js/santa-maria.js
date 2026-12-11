@@ -53,6 +53,12 @@ const STOPS=[
  ['santa-maria-berenguer','Casa dels Berenguer','entorno',-29.320773,19.929806,6,12,[-27,26,25]]
 ];
 const MATERIALS={
+ negroRetablo:{color:'#ffffff',roughness:.36,map:'negroRetablo'},
+ huecoDorado:{color:'#ac8a56',roughness:.69,metalness:.12},
+ tablaDorada:{color:'#bdab7c',roughness:.72,metalness:.06},
+ linoAltar:{color:'#e4dfd4',roughness:.96},
+ orlaAltar:{color:'#e4dfd4',roughness:.96,map:'orlaAltar',transparent:true,alphaTest:.47},
+ pañoTalla:{color:'#c7b598',roughness:.94},
  vidrioInterior:{color:'#ece0c7',roughness:.48,map:'vidrioInterior'},
  stone:{color:'#bdb4a0',roughness:.96,map:'stone'},trim:{color:'#d5cdb8',roughness:.9},
  brick:{color:'#b47461',roughness:.97,map:'brick'},tiles:{color:'#b78d63',roughness:.95,map:'tiles'},
@@ -63,6 +69,38 @@ const MATERIALS={
 };
 function texture(type){
  const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d');
+ if(type==='orlaAltar'){
+  const W=256,H=128;c.width=W;c.height=H;
+  ctx.fillStyle='#efe9df';ctx.fillRect(0,0,W,17);ctx.strokeStyle='#e2dbce';
+  ctx.lineWidth=2;
+  for(let i=0;i<16;i++){
+   const x=i*16;
+   for(let j=0;j<4;j++){
+    const y=15+j*19,dx=j%2?7:0;
+    ctx.beginPath();ctx.moveTo(x+dx,y);ctx.lineTo(x+dx+8,y+12);ctx.lineTo(x+dx+16,y);ctx.stroke();
+   }
+   if(i%2===0){ctx.beginPath();ctx.arc(x+16,69,15,0,Math.PI);ctx.stroke();}
+  }
+  ctx.fillStyle='#eee8de';for(let i=0;i<48;i++){const x=i*W/48;ctx.fillRect(x,16,2,63+(i%3)*3);}
+  const t=new THREE.CanvasTexture(c);t.name='Santa María · vorada de lli del frontal';
+  t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.anisotropy=4;return t;
+ }
+ if(type==='negroRetablo'){
+  // Original grey-white veining, no corresponding photographs are sampled.
+  const N=512;c.width=c.height=N;ctx.fillStyle='#35383b';ctx.fillRect(0,0,N,N);
+  for(let n=0;n<15000;n++){const q=n*11+23;ctx.fillStyle=n%2?'rgba(152,155,158,.084)':'rgba(24,22,25,.15)';ctx.fillRect(noise(q)*N,noise(q+62)*N,.5+noise(q+11)*2.1,.55+noise(q+56)*1.4);}
+  for(let i=0;i<18;i++){
+   const k=i*211+91,m=.32+noise(k+8)*.70,sign=i%4===0?-1:1,ph=noise(k)*8,y0=-185+noise(k+7)*880,A=4+noise(k+5)*27;
+   ctx.beginPath();
+   for(let j=0;j<=110;j++){
+    const u=j*N/110,v=y0+m*u*sign+A*Math.sin(j*.14+ph)+.37*A*Math.cos(j*.38+ph*.49);
+    if(j)ctx.lineTo(u,v);else ctx.moveTo(u,v);
+   }
+   ctx.lineWidth=.6+noise(k+18)*3.1;ctx.strokeStyle=i%4?'rgba(207,200,189,.33)':'rgba(142,145,145,.32)';ctx.stroke();
+  }
+  const t=new THREE.CanvasTexture(c);t.name='Santa María · màrmol negre vetejat de la capçalera';
+  t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
+ }
  if(type==='vidrioInterior'){
   // Translucent alabaster sheets installed during twentieth-century work.
   // Continuous mineral streaks, not stained-glass figures or copied pixels.
@@ -138,16 +176,16 @@ class Batch{
  cylinder(k,x,y,z,rTop,rBottom,h,n=12,tint=1){const g=new THREE.CylinderGeometry(rTop,rBottom,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  beam(k,a,b,r=.07,tint=1,n=7){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b),v=vb.clone().sub(va),h=v.length();if(h<1e-5)return;const g=new THREE.CylinderGeometry(r,r,h,n),m=new THREE.Matrix4().compose(va.add(vb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1));this.geom(k,g,m,tint);g.dispose();}
  finish(group){
-  const textures={stone:texture('stone'),brick:texture('brick'),tiles:texture('tiles'),floor:texture('floor'),vidrioInterior:texture('vidrioInterior')},materials=[],geometries=[];
+  const textures={stone:texture('stone'),brick:texture('brick'),tiles:texture('tiles'),floor:texture('floor'),vidrioInterior:texture('vidrioInterior'),negroRetablo:texture('negroRetablo'),orlaAltar:texture('orlaAltar')},materials=[],geometries=[];
   for(const[key,arr]of this.parts){
    const[component,period,kind]=key.split('|'),paleGlass=kind==='glass'&&['traceria-abside','cabecera-lateral'].includes(component),innerGlass=kind==='vidrioInterior';
    // The exterior remains diffuse and pale. The room-facing cap uses its
    // own stained-glass material and cannot be seen from outside.
    const def=paleGlass?{color:'#d9e3de',roughness:.52,transparent:true,opacity:.83}:MATERIALS[kind],
-    m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,transparent:!!def.transparent,opacity:def.opacity??1,vertexColors:true,side:paleGlass||innerGlass?THREE.FrontSide:THREE.DoubleSide,
+    m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,transparent:!!def.transparent,opacity:def.opacity??1,alphaTest:def.alphaTest??0,vertexColors:true,side:paleGlass||innerGlass?THREE.FrontSide:THREE.DoubleSide,
      ...(paleGlass?{emissive:'#adc6bf',emissiveIntensity:.15}:innerGlass?{emissive:'#f3d9b1',emissiveIntensity:.52,emissiveMap:textures.vidrioInterior}:{})});
    const g=new THREE.BufferGeometry();for(const[name,a,size]of[['position',arr.p,3],['normal',arr.n,3],['uv',arr.u,2],['color',arr.c,3]])g.setAttribute(name,new THREE.Float32BufferAttribute(a,size));g.computeBoundingBox();g.computeBoundingSphere();
-   const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=kind!=='glass'&&!innerGlass;mesh.receiveShadow=!innerGlass;
+   const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=kind!=='glass'&&kind!=='orlaAltar'&&!innerGlass;mesh.receiveShadow=!innerGlass;
    mesh.userData={santaMariaFabric:true,component,period,materialKind:kind,baseColor:m.color.clone(),baseMap:m.map,baseEmissiveMap:m.emissiveMap,sourceKeys:['sm-cabrera-1987','sm-zaragoza-2000','sm-turismo'],dimensionStatus:'Approximate visual / plan registration; not a measured elevation'};
    group.add(mesh);materials.push(m);geometries.push(g);
   }
@@ -469,7 +507,112 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  b.raw(K('boveda-abside','mixed','plaster'),apWeb);
  for(const[x,z]of apse.slice(1,-1)){const dx=-1.2-x,dz=12-z,len=Math.hypot(dx,dz),px=x+dx/len*.50,pz=z+dz/len*.50;b.cylinder(K('pilares-abside','medieval','stone'),px,8.12,pz,.34,.38,16.24,8);b.cylinder(K('pilares-abside','mixed','trim'),px,16.13,pz,.45,.37,.32,8);}
  qa.vaultEnvelope={mainHeight:24,mainBays:3,shortHead:true,continuousBays:true,apseFacetsClosed:6,windowLunettes:true,decoratedWebs:true,lateralRise:{arcadeSide:18.75,chapelSide:16.2,metricStatus:'Interpretive transverse fit below the existing roof, not a surveyed vault profile.'},sourceKeys:['sm-cabrera-1987','sm-zaragoza-2000','sm-interior-photo-vaults']};
- b.box(K('presbiterio','interpretation','paving'),-1.2,.24,13.3,11.4,.24,5.6);b.box(K('presbiterio','interpretation','stone'),-1.2,1.04,14.0,2.2,.24,1.15);b.box(K('presbiterio','interpretation','stone'),-1.2,.64,14.0,.70,.75,.65);
+ // The low modern sanctuary screen visible in both 2011 and the published
+ // 2026 photographs, not a reconstruction of the pre-1936 altarpiece.
+ const screenFloor=.36,sx=-1.2,pres=(k)=>K('presbiterio','interpretation',k);
+ b.box(pres('paving'),sx,.24,13.3,11.4,.24,5.6);
+ const screen=[[-4.86,14.64],[-2.13,15.56],[2.13,15.56],[4.86,14.64]];
+ for(let i=0;i<3;i++){
+  const [u0,z0]=screen[i],[u1,z1]=screen[i+1],x=sx+(u0+u1)/2,z=(z0+z1)/2;
+  const w=Math.hypot(u1-u0,z1-z0),yaw=Math.atan2(z0-z1,u1-u0);
+  wall(b,pres('negroRetablo'),{x,y:screenFloor+.16,z,w,h:1.88,d:.235,yaw,holes:i===1?[{w:1.12,h:1.44,y:.14}]:[]});
+  b.box(pres('negroRetablo'),x,screenFloor+.085,z,w+.04,.17,.48,yaw);
+  b.box(pres('trim'),x,screenFloor+2.075,z,w+.075,.18,.295,yaw);
+  const fields=i===1?[[-1.40,.74],[1.40,.74]]:[[0,1.58]];
+  for(const [u,ww]of fields){const[xx,zz]=onFace(x,z,yaw,u,-.126);
+   b.box(pres('tablaDorada'),xx,screenFloor+1.05,zz,ww,1.04,.023,yaw);
+  }
+  if(i!==1){
+   const[xx,zz]=onFace(x,z,yaw,(i===0?-1:1)*(w/2-.078),-.097);
+   b.box(pres('trim'),xx,screenFloor+1.056,zz,.14,2.12,.28,yaw);
+  }
+ }
+ const dz=15.44;
+ ring(b,pres('negroRetablo'),{x:sx,y:screenFloor+.30,z:dz,w:1.11,h:1.43,t:.135,d:.11});
+ shapeMesh(b,pres('huecoDorado'),path(arch(1.05,1.39)),sx,screenFloor+.30,15.72,.045);
+ b.box(pres('trim'),sx,screenFloor+.34,15.24,1.22,.13,.69);
+ const sagr=screenFloor+.40, tabZ=15.22;
+ for(const [h,w,d,y,col]of[[.10,.83,.44,.05,'gold'],[.11,.76,.41,.154,'gold'],[.58,.53,.30,.48,'huecoDorado'],[.12,.77,.44,.815,'gold'],[.072,.70,.42,.911,'gold']])
+  b.box(pres(col),sx,sagr+y,tabZ,w,h,d);
+ for(const side of[-1,1]){
+  const xx=sx+side*.328;
+  b.cylinder(pres('gold'),xx,sagr+.476,tabZ-.14,.052,.059,.59,12);
+  for(const yy of[.198,.760])b.box(pres('gold'),xx,sagr+yy,tabZ-.14,.135,.056,.14);
+ }
+ shapeMesh(b,pres('gold'),path(arch(.37,.53,false)),sx,sagr+.206,tabZ-.18,.037);
+ for(const i of[-1,1])b.box(pres('huecoDorado'),sx+i*.095,sagr+.44,tabZ-.202,.018,.34,.014);
+ ring(b,pres('huecoDorado'),{x:sx,y:sagr+.215,z:tabZ-.202,w:.327,h:.488,pointed:false,t:.024,d:.022});
+ for(const sign of[-1,1]){
+  const tx=sx+sign*.224;
+  b.cylinder(pres('gold'),tx,sagr+.452,tabZ-.164,.024,.026,.441,10);
+  b.box(pres('huecoDorado'),tx,sagr+.233,tabZ-.160,.063,.041,.070);
+  b.box(pres('gold'),tx,sagr+.676,tabZ-.160,.061,.041,.070);
+ }
+ for(let i=0;i<12;i++){
+  const t=i*TAU/12;
+  b.beam(pres('huecoDorado'),[sx+.023*Math.cos(t),sagr+.43+.023*Math.sin(t),tabZ-.216],[sx+.057*Math.cos(t),sagr+.43+.057*Math.sin(t),tabZ-.216],.007,1,6);
+ }
+ b.cylinder(pres('gold'),sx,sagr+.98,tabZ,.14,.30,.082,20);
+ for(let i=0;i<9;i++){
+  const theta=PI*i/8,r=.22;
+  b.beam(pres('gold'),[sx+.07*Math.cos(theta),sagr+1.05+.07*Math.sin(theta),tabZ-.07],[sx+r*Math.cos(theta),sagr+1.05+r*Math.sin(theta),tabZ-.07],.012,1,6);
+ }
+ // Location and stepped support of the figure are visible; identity details
+ // and sculptural likeness are not reconstructed.
+ for(const [yy,w,h]of[[2.14,1.21,.14],[2.247,.82,.11],[2.318,.58,.048]])b.box(pres('trim'),sx,screenFloor+yy,15.58,w,h,.58);
+ const sy=screenFloor+2.342;
+ b.cylinder(pres('gold'),sx,sy+.031,15.58,.113,.155,.065,12);
+ b.cylinder(pres('pañoTalla'),sx,sy+.222,15.58,.106,.161,.32,10);
+ b.cylinder(pres('pañoTalla'),sx,sy+.423,15.58,.088,.106,.081,10);
+ const head=new THREE.SphereGeometry(.070,12,8),headM=new THREE.Matrix4().makeTranslation(sx,sy+.531,15.56);
+ b.geom(pres('pañoTalla'),head,headM);head.dispose();
+ b.beam(pres('pañoTalla'),[sx-.081,sy+.397,15.568],[sx-.155,sy+.26,15.49],.036,1,8);
+ b.beam(pres('pañoTalla'),[sx+.08,sy+.395,15.568],[sx+.123,sy+.30,15.471],.036,1,8);
+ // A restrained Mary-and-child silhouette; no facial likeness or exact
+ // iconographic relief reconstructed from the photographs.
+ const child=new THREE.SphereGeometry(.041,10,7);
+ b.geom(pres('pañoTalla'),child,new THREE.Matrix4().makeTranslation(sx+.112,sy+.47,15.461));child.dispose();
+ b.beam(pres('pañoTalla'),[sx+.122,sy+.421,15.465],[sx+.079,sy+.329,15.463],.032,1,8);
+ for(const side of[-1,1]){
+  for(let j=0;j<6;j++){
+   const u=side*(.041+j*.011);
+   b.beam(pres('pañoTalla'),[sx+u*.72,sy+.345,15.484+Math.abs(u)*.23],[sx+u*1.25,sy+.108,15.449+Math.abs(u)*.28],.012,.88+j*.025,5);
+  }
+ }
+ for(let j=0;j<13;j++){
+  const t=j*TAU/13;
+  b.beam(pres('gold'),[sx+.068*Math.cos(t),sy+.533+.068*Math.sin(t),15.572],[sx+.111*Math.cos(t),sy+.533+.111*Math.sin(t),15.572],.0055,1,6);
+ }
+ // Freestanding dark stone mensa with a plain linen cloth. Ritual furniture
+ // and temporary holders are deliberately not fixed to the pavement.
+ const altarZ=12.92,top=screenFloor+.92;
+ b.box(pres('negroRetablo'),sx,screenFloor+.055,altarZ,3.43,.11,1.22);
+ for(const u of[-1.18,1.18]){
+  b.box(pres('negroRetablo'),sx+u,screenFloor+.465,altarZ,.41,.82,.68);
+  for(const yy of[.104,.198,.823])b.box(pres('negroRetablo'),sx+u,screenFloor+yy,altarZ,.51,.051,.77);
+ }
+ b.box(pres('negroRetablo'),sx,top-.084,altarZ,3.50,.19,1.12);
+ b.box(pres('linoAltar'),sx,top+.018,altarZ,3.57,.030,1.16);
+ const linen=[],bottom=x=>top-.44+.009*Math.sin(x*11)+.004*Math.sin(x*39);
+ for(let j=0;j<90;j++){
+  const x=-1.79+j*3.58/90,z=-1.79+(j+1)*3.58/90,at=(u,y)=>[sx+u,y,altarZ-.588-.007*Math.sin(u*19)];
+  quad(linen,at(x,bottom(x)),at(z,bottom(z)),at(z,top+.030),at(x,top+.030));
+ }
+ for(const side of[-1,1]){
+  const x=sx+side*1.79,p0=[x,top-.416,altarZ-.583],p1=[x,top-.345,altarZ+.583];
+  quad(linen,p0,p1,[x,top+.03,p1[2]],[x,top+.03,p0[2]]);
+ }
+ b.raw(pres('linoAltar'),linen);
+ const edge=[],edgeUV=[];
+ for(let j=0;j<72;j++){
+  const x=-1.79+j*3.58/72,u=-1.79+(j+1)*3.58/72,z=x=>altarZ-.596-.007*Math.sin(x*19);
+  quad(edge,[sx+x,bottom(x)-.071,z(x)],[sx+u,bottom(u)-.071,z(u)],
+   [sx+u,bottom(u)+.009,z(u)],[sx+x,bottom(x)+.009,z(x)]);
+  edgeUV.push(j/6,0,(j+1)/6,0,(j+1)/6,1,j/6,0,(j+1)/6,1,j/6,1);
+ }
+ const edgeKey=pres('orlaAltar');
+ b.raw(edgeKey,edge);b.parts.get(edgeKey).u.splice(0,edgeUV.length,...edgeUV);
+ qa.sanctuaryFittings={existingPlatformUnchanged:true,screen:'Three sections with dark veined stone and four ochre panels',iconography:'Interpretive silhouette only; not the historical altarpiece or a surveyed position.',approximate:true};
  // Reversible furnishing only establishes human scale and a central aisle.
  // Its count/layout is schematic; it is not an inventory of movable heritage.
  let pewCount=0;for(let z=-21.5;z<7.0;z+=1.8){if(Math.abs(z-.35)<2.0)continue;for(const x of[-4.75,2.35]){const wood=K('bancos','interpretation','wood');b.box(wood,x,.60,z,4.45,.11,.52);b.box(wood,x,.91,z-.26,4.45,.57,.105);for(const dx of[-1.65,1.65])b.box(wood,x+dx,.35,z,.11,.48,.46);pewCount++;}}
