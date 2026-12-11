@@ -12,19 +12,79 @@ export const preReformCaveaProfile=z=>{
  return T.MathUtils.lerp(y,v,T.MathUtils.clamp((z-a)/(b-a),0,1));
 };
 const rad=x=>x*Math.PI/180;
+const NOISE=(i,j,s)=>{const a=Math.sin(i*81.19+j*47.83+s*71.37)*41837.594;return a-Math.floor(a);};
+// Interpretative irregular masonry for the documented pre-rehabilitation
+// state. No stone is traced from the 1969 or 1989 photographs.
+export const LEGACY_CAVEA_FINISH=Object.freeze({
+ width:2.56,depth:1.75,bump:.010,era:'before-1990',
+ evidence:'uneven exposed masonry and weathered stepping; no measured stone schedule'
+});
+function legacyCaveaStone(){
+ if(typeof document==='undefined')return null;
+ const n=512,half=n/2,canvas=document.createElement('canvas');canvas.width=canvas.height=n;
+ const ctx=canvas.getContext('2d'),im=ctx.createImageData(n,n);
+ const clamp=T.MathUtils.clamp,fract=t=>t-Math.floor(t);
+ const tau=2*Math.PI,courses=[0,.14,.302,.47,.657,.81,1];
+ // The recorded faces have irregular horizontal bedding rather than a
+ // tessellation of strong polygon joints. Treads read as worn, porous
+ // stone and aggregate. Both halves are generated, never photographed.
+ const rows=courses.slice(1).map((_,r)=>{
+  const widths=Array.from({length:9},(_,i)=>.54+NOISE(i,r,60)*.96);
+  const sum=widths.reduce((x,v)=>x+v,0);let t=0;
+  return {cuts:[0,...widths.map(v=>t+=v/sum)],offset:NOISE(r,4,82)};
+ });
+ for(let row=0;row<n;row++)for(let col=0;col<n;col++){
+  const front=row>=half,s=(col+.5)/n,v=((row%half)+.5)/half;
+  const fine=16*(NOISE(col,row,97)-.5)+9*(NOISE(col>>1,row>>1,13)-.5);
+  const speck=NOISE(col>>1,row>>1,42);
+  const drift=Math.sin(tau*(s*3+v*7))+.8*Math.sin(tau*(s*8-v*2));
+  let tone,tint;
+  if(front){
+   const t=clamp(v+.013*Math.sin(tau*(s*5+v))+.0065*Math.sin(tau*(s*14+v*4)),0,.999999);
+   let k=0;while(t>courses[k+1])k++;
+   const {cuts,offset}=rows[k],p=fract(s+offset+.014*Math.sin(tau*(v*7+s*2)));
+   let m=0;while(m<cuts.length-2&&p>cuts[m+1])m++;
+   const jointY=Math.min(t-courses[k],courses[k+1]-t)*half;
+   const jointX=Math.min(p-cuts[m],cuts[m+1]-p)*n;
+   const chip=(NOISE(col>>2,row>>2,25)-.5)*1.8;
+   const rim=clamp((Math.min(jointY,jointX)+chip-.28)/3.2,0,1);
+   const variation=NOISE(m,k,17);
+   tone=203+rim*(23+18*variation)+fine+4*drift-(speck>.91?9:0);
+   tint=NOISE(m,k,33);
+  }else{
+   const worn=.55*Math.sin(tau*(s*6+v*3))+.29*Math.sin(tau*(s*19-v*11))+.16*Math.cos(tau*(s*43+v*17));
+   // Broken streaks and random aggregate, not a fully paved grid.
+   tone=222+12*worn+fine+6*drift-(speck>.87?10+10*speck:0);
+   tint=.52+.28*Math.sin(tau*(s*2+v*5));
+  }
+  const i=4*(row*n+col);
+  im.data[i]=tone;im.data[i+1]=tone-4+4*tint;im.data[i+2]=tone-13+7*tint;im.data[i+3]=255;
+ }
+ ctx.putImageData(im,0,0);
+ const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;
+ t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4;return t;
+}
 function ringShape(batch,angles,r0,r1,y0,y1,warp,band){
  const q=(r,y,a)=>[Math.cos(a)*(r+warp(a,r)),y,Math.sin(a)*(r+warp(a,r))];
- const put=(a,b,c,shade)=>{
+ const put=(a,b,c,shade,riser)=>{
   batch.p.push(...a,...b,...c);for(let i=0;i<3;i++)batch.c.push(shade,shade,shade);
+  if(batch.u)for(const [x,y,z]of[a,b,c]){
+   const depth=riser?y-y0:Math.hypot(x,z)-r0,span=LEGACY_CAVEA_FINISH.depth;
+   const width=riser?y1-y0:r1-r0+.26;
+   const phase=NOISE(band,riser?1:0,32)*Math.max(0,span-width-.08);
+   const v=T.MathUtils.clamp((depth+phase)/span,0,1);
+   batch.u.push(Math.atan2(z,x)*r0/LEGACY_CAVEA_FINISH.width+band*.271,
+    (riser?.018:.518)+v*.464);
+  }
  };
- const quad=(a,b,c,d,shade)=>{put(a,b,c,shade);put(a,c,d,shade);};
+ const quad=(a,b,c,d,shade,riser=false)=>{put(a,b,c,shade,riser);put(a,c,d,shade,riser);};
  for(const [a,end]of angles){
   const n=Math.ceil((end-a)/.0625);
   for(let i=0;i<n;i++){
    const h=T.MathUtils.lerp(a,end,i/n),k=T.MathUtils.lerp(a,end,(i+1)/n),j=(a*7+i*19+band*23);
    const v=.88+.094*Math.sin(j)+.025*Math.cos(j*.34);
    quad(q(r0,y1,h),q(r1,y1,h),q(r1,y1,k),q(r0,y1,k),v);
-   if(y1>y0+.02)quad(q(r0,y0,h),q(r0,y1,h),q(r0,y1,k),q(r0,y0,k),v*.94);
+   if(y1>y0+.02)quad(q(r0,y0,h),q(r0,y1,h),q(r0,y1,k),q(r0,y0,k),v*.94,true);
   }
  }
 }
@@ -41,12 +101,14 @@ export function createPreReformTheatreCavea(){
   const geometry=new T.BufferGeometry();
   geometry.setAttribute('position',new T.Float32BufferAttribute(batch.p,3));
   geometry.setAttribute('color',new T.Float32BufferAttribute(batch.c,3));geometry.computeVertexNormals();
-  const o=new T.Mesh(geometry,new T.MeshStandardMaterial({color,roughness:1,vertexColors:true,side:T.DoubleSide}));
+  const map=batch.u?legacyCaveaStone():null;
+  if(batch.u)geometry.setAttribute('uv',new T.Float32BufferAttribute(batch.u,2));
+  const o=new T.Mesh(geometry,new T.MeshStandardMaterial({color:map?'#b4ac9a':color,roughness:1,map,bumpMap:map,bumpScale:map?LEGACY_CAVEA_FINISH.bump:0,vertexColors:true,side:T.DoubleSide}));
   o.name='Teatro anterior a 1990 · '+title;o.castShadow=true;o.receiveShadow=true;
   o.userData={historicalEra:'before-1990',scope:'profile-test',noPhysicalAccessClaim:true};return o;
  };
  const g=new T.Group();g.name='Teatro anterior a 1990 · perfiles provisionales de cávea';
- const s={p:[],c:[]}, edge={p:[],c:[]},bed={p:[],c:[]};
+ const s={p:[],c:[],u:[]}, edge={p:[],c:[]},bed={p:[],c:[]};
  const wobble=(a,r)=>r/34*(.15*Math.sin(4*a+.2)+.10*Math.cos(3*a+.26));
  let tread=.055;
  for(let i=1;i<stations.length;i++){
@@ -65,5 +127,7 @@ export function createPreReformTheatreCavea(){
  ringShape(edge,bounds,37.18,38.40,13.8,16.75,wobble,19);
  g.add(mesh(s,'#a49d88','superficies del graderío sin placas actuales'),
   mesh(edge,'#aea591','anillo alto · límites preliminares'),mesh(bed,'#8e8876','superficie bajo las divisiones radiales'));
- g.userData.seatingStations=stations.length;g.userData.provisional=true;return g;
+ const finishTexture=g.children[0].material.map;
+ if(finishTexture)g.userData.ownedResources={textures:[finishTexture]};
+ g.userData.seatingStations=stations.length;g.userData.provisional=true;g.userData.surfaceFinish=LEGACY_CAVEA_FINISH;return g;
 }

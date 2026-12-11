@@ -177,9 +177,14 @@ function releaseTheatreEarlierLayer(){
  if(!live)return;
  if(live.rigola)live.rigola.visible=live.rigolaWasVisible;
  live.ground.dispose();live.root.removeFromParent();live.present.visible=live.wasVisible;
- const geometries=new Set(),materials=new Set();
- live.root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const mat of Array.isArray(o.material)?o.material:o.material?[o.material]:[])materials.add(mat);});
+ const geometries=new Set(),materials=new Set(),textures=new Set();
+ live.root.traverse(o=>{
+  if(o.geometry)geometries.add(o.geometry);
+  for(const mat of Array.isArray(o.material)?o.material:o.material?[o.material]:[])materials.add(mat);
+  for(const tex of o.userData.ownedResources?.textures||[])textures.add(tex);
+ });
  for(const g of geometries)g.dispose();for(const m of materials)m.dispose();
+ for(const tex of textures)tex.dispose();
 }
 async function changeTheatrePresentation(mode){
  if(selected!=='theatre'||!['current','historical'].includes(mode))return;
