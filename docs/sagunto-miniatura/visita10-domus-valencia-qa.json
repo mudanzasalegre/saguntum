@@ -1,0 +1,266 @@
+{
+  "scope": "Modern frontage only; no release or archaeological changes",
+  "worker": "cdcd708c09eb350e558393bfd045f33abda40bfb",
+  "basedOn": "e25a65fb70e0ce20e3b17b2f3d5d228af15cad03",
+  "native": {
+    "reference": {
+      "edge": [
+        [
+          -0.2723742,
+          39.6773194
+        ],
+        [
+          -0.2722237,
+          39.677518
+        ]
+      ],
+      "part": "cat-4057108YJ3945E_part7-0",
+      "length": 25.593559039090717,
+      "surface": 44.20605684119072,
+      "outward": [
+        0.8638170238825182,
+        0.5038056661558699
+      ],
+      "evidence": "cadastral-plan-and-2014-frontage-photo",
+      "survey": false,
+      "podium": {
+        "depth": 0.6076225264956358,
+        "span": 6.958047885469423,
+        "height": 6.1
+      }
+    },
+    "originalEntranceRoofTerrainAndRuinsPreserved": true,
+    "presentOpening": [
+      "glass",
+      "glass",
+      "glass",
+      "glass",
+      "glass",
+      "glass",
+      "glass",
+      "glass",
+      "glass",
+      "glass"
+    ],
+    "modes": [
+      "current",
+      "cut",
+      "historical",
+      "current"
+    ],
+    "newUpperBatches": 9,
+    "newLowerBatches": 4,
+    "netAdditionalTriangles": 4376,
+    "stops": 20
+  },
+  "visors": {
+    "sim": {
+      "testedStop": "domus-acceso",
+      "backend": "WebGL2",
+      "pose": "frente",
+      "fixedCameras": {
+        "frente": {
+          "eye": [
+            3952.3989453863214,
+            48.024293536855836,
+            -505.95275832097934
+          ],
+          "target": [
+            3943.980192009969,
+            50.97429353685584,
+            -511.4149940627707
+          ]
+        },
+        "acceso": {
+          "eye": [
+            3946.1831504275397,
+            46.62429353685584,
+            -503.75153019590687
+          ],
+          "target": [
+            3942.83249506868,
+            48.42429353685584,
+            -509.3108302311816
+          ]
+        }
+      },
+      "newBatches": [
+        {
+          "material": "valenciaBase",
+          "n": 108,
+          "parent": "Domus · cerramiento actual"
+        },
+        {
+          "material": "valenciaReveal",
+          "n": 72,
+          "parent": "Domus · cerramiento actual"
+        },
+        {
+          "material": "valenciaLouvers",
+          "n": 12,
+          "parent": "Domus · cerramiento actual"
+        },
+        {
+          "material": "valenciaSlate",
+          "n": 72,
+          "parent": "Domus · cerramiento actual"
+        },
+        {
+          "material": "valenciaSlate",
+          "n": 180,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaBrick",
+          "n": 144,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaTrim",
+          "n": 2964,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaReveal",
+          "n": 2304,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaLouvers",
+          "n": 60,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaCap",
+          "n": 2340,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaFin",
+          "n": 288,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaBlind",
+          "n": 972,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaMetal",
+          "n": 3252,
+          "parent": "Domus · edificio actual"
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        0,
+        672,
+        455
+      ]
+    },
+    "atlas": {
+      "testedStop": "domus-acceso",
+      "backend": "WebGL2",
+      "pose": "acceso",
+      "fixedCameras": {
+        "frente": {
+          "eye": [
+            496.4745684673443,
+            48.00605684119072,
+            182.10495309039155
+          ],
+          "target": [
+            488.23944276144385,
+            50.95605684119072,
+            176.3758428097269
+          ]
+        },
+        "acceso": {
+          "eye": [
+            490.2051257980975,
+            46.60605684119072,
+            184.12091157633006
+          ],
+          "target": [
+            487.03030916266977,
+            48.406056841190725,
+            178.44900366704493
+          ]
+        }
+      },
+      "newBatches": [
+        {
+          "material": "valenciaBase",
+          "n": 108,
+          "parent": "Domus · cerramiento actual"
+        },
+        {
+          "material": "valenciaReveal",
+          "n": 72,
+          "parent": "Domus · cerramiento actual"
+        },
+        {
+          "material": "valenciaLouvers",
+          "n": 12,
+          "parent": "Domus · cerramiento actual"
+        },
+        {
+          "material": "valenciaSlate",
+          "n": 72,
+          "parent": "Domus · cerramiento actual"
+        },
+        {
+          "material": "valenciaSlate",
+          "n": 180,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaBrick",
+          "n": 144,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaTrim",
+          "n": 2964,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaReveal",
+          "n": 2304,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaLouvers",
+          "n": 60,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaCap",
+          "n": 2340,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaFin",
+          "n": 288,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaBlind",
+          "n": 972,
+          "parent": "Domus · edificio actual"
+        },
+        {
+          "material": "valenciaMetal",
+          "n": 3252,
+          "parent": "Domus · edificio actual"
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        0,
+        432,
+        656
+      ]
+    }
+  }
+}

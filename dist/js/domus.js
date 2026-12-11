@@ -29,6 +29,11 @@ const DEFS={
  red:{color:'#974436',roughness:.94,map:'plaster'},blue:{color:'#477a8c',roughness:.95,map:'plaster'},
  green:{color:'#5f7964',roughness:.94,map:'plaster'},ochre:{color:'#b6a06a',roughness:.96},
  fresco:{color:'#ffffff',roughness:.98,map:'fresco'},frescoWorn:{color:'#ffffff',roughness:1,map:'frescoWorn',opacity:1},frescoWornGhost:{color:'#ffffff',roughness:1,map:'frescoWornGhost',opacity:1},
+ valenciaBrick:{color:'#bb855e',roughness:.95,map:'tiles'},valenciaFin:{color:'#ccaa71',roughness:.89,map:'plaster'},
+ valenciaCap:{color:'#8b8274',roughness:.86,map:'plaster'},valenciaTrim:{color:'#d2b58b',roughness:.90,map:'plaster'},
+ valenciaBase:{color:'#695044',roughness:.95,map:'plaster'},valenciaSlate:{color:'#595857',roughness:.87,map:'stone'},
+ valenciaBlind:{color:'#bebbb0',roughness:.72},valenciaReveal:{color:'#333335',roughness:.86},
+ valenciaLouvers:{color:'#ffffff',roughness:.88,map:'valenciaLouvers'},valenciaMetal:{color:'#665950',roughness:.68,metalness:.18},
  marbling:{color:'#ffffff',roughness:.98,map:'marbling'},panels:{color:'#ffffff',roughness:.98,map:'panels'}
 };
 function texture(type){
@@ -163,6 +168,103 @@ function paintTexture(type){
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.anisotropy=4;return t;
 }
 function face(b,k,f,x,y,z,w,h,rotation=0){const g=new THREE.PlaneGeometry(w,h);b.geom(k,g,new THREE.Matrix4().compose(new THREE.Vector3(...f.p(x,y,z)),new THREE.Quaternion().setFromAxisAngle(UP,f.yaw+rotation),new THREE.Vector3(1,1,1)),1,true);g.dispose();}
+// The cadastral edge fixes the frontage, not the fenestration survey.
+const VALENCIA_HOST='cat-4057108YJ3945E_part7-0',VALENCIA_PODIUM='cat-4057108YJ3945E_part4-0';
+const samePoint=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)<.10;
+const sameEdge=(a,b,[p,q])=>(samePoint(a,p)&&samePoint(b,q))||(samePoint(a,q)&&samePoint(b,p));
+function louversTexture(){
+ const img=document.createElement('canvas');img.width=64;img.height=128;
+ const x=img.getContext('2d');
+ for(let y=0;y<128;y++){const t=y%8;x.fillStyle=['#45413d','#4d4840','#827764','#968571','#6d6458','#514a40','#3c3934','#383732'][t];x.fillRect(0,y,64,1);}
+ const t=new THREE.CanvasTexture(img);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+}
+function valenciaFacade(b,K,f,len,surface,height,door,podium){
+ const width=len-.22,lo=-width/2,street=1;
+ const put=(mat,u,y,v,w,h,d)=>f.box(b,K(mat),u,surface+y,v*street,w,h,d);
+ const from=(x)=>lo+x*width;
+ // The short cadastral podium projects roughly 61 cm. Continue the same
+ // cladding and louver runs at the correct depth, without a second facade.
+ const spans=(a,c,y,h)=>{
+  const left=from(a),right=from(c),low=y-h/2,high=y+h/2;
+  if(!podium||low>=podium.height||right<=podium.lo||left>=podium.hi)return[[left,right,low,high,0]];
+  const u=Math.max(left,podium.lo),v=Math.min(right,podium.hi),l=Math.min(high,podium.height),out=[];
+  for(const [a0,b0,y0,y1,dz] of [[left,u,low,high,0],[u,v,low,l,podium.depth],[u,v,l,high,0],[v,right,low,high,0]])
+   if(b0-a0>.005&&y1-y0>.005)out.push([a0,b0,y0,y1,dz]);
+  return out;
+ };
+ const panel=(mat,a,c,y,h,v=.128,d=.075)=>{
+  for(const [l,r,low,high,dz] of spans(a,c,y,h))put(mat,(l+r)/2,(low+high)/2,v+dz,r-l,high-low,d);
+ };
+ const rail=(a,c,y,h,v)=>{
+  for(const [l,r,low,high,dz] of spans(a,c,y,h)){
+   const u=(l+r)/2,w=r-l,yy=(low+high)/2;
+   put('valenciaReveal',u,yy,v+dz,w+.012,high-low,.075);
+   face(b,K('valenciaLouvers'),f,u,surface+yy,v+dz+.042,w,high-low);
+  }
+ };
+ if(door){
+  // The cut-out, frame and glass already modelled retain their location and size.
+  const ranges=[[lo,door.u-door.w/2-.055],[door.u+door.w/2+.055,lo+width]];
+  for(const [a,c] of ranges)if(c>a){const q=(a-lo)/width,r=(c-lo)/width;
+   panel('valenciaBase',q,r,1.08,2.13,.185,.092);
+   const railEnd=Math.min(r,.67);if(railEnd>q+.015)rail(q,railEnd,1.91,.37,.238);
+   const slateStart=Math.max(q,.68);if(r>slateStart+.015)panel('valenciaSlate',slateStart,r,1.17,2.33,.246,.08);
+  }
+  return;
+ }
+ const scale=height/15.8,y=(v)=>v*scale;
+ panel('valenciaBrick',0,1,(height+2.34)/2,height-2.34,.139,.11);
+ panel('valenciaSlate',.68,.948,y(3.21),y(1.70),.224,.09);
+ panel('valenciaTrim',0,.681,y(3.00),y(.75),.224,.10);
+ // Two broad dark runs with brick between the upper interruptions.
+ rail(.032,.683,y(3.80),y(.84),.264);
+ rail(.049,.622,y(5.43),y(2.00),.246);
+ for(const [a,c] of [[.762,.792],[.895,.917],[.956,.979]])rail(a,c,y(5.42),y(1.96),.246);
+ for(const [a,c] of [[.80,.835],[.946,.967]])rail(a,c,y(3.37),y(1.50),.282);
+ for(const [h,depth,mat] of [[.13,.52,'valenciaCap'],[.067,.55,'valenciaTrim'],[.105,.46,'valenciaCap']])
+  panel(mat,0,1,y(4.40+h),y(h),depth/2+.10,depth);
+ // Vertical piers, tall pale glazed lookout bays and asymmetrical balcony clusters.
+ for(const at of [.156,.277,.408,.530,.626,.721,.824,.936]){
+  const u=from(at);put('valenciaFin',u,y(10.73),.266,.25,y(7.23),.31);
+  put('valenciaTrim',u-.07,y(10.76),.439,.08,y(7.20),.045);
+ }
+ const bay=(at,w,floor,large)=>{
+  const u=from(at),base=y(floor),h=y(large?2.16:1.55),zz=large?.32:.227;
+   b.box(K('valenciaReveal'),...f.p(u,surface+base+h/2,zz-.025),w+.08,h+.07,.11,f.yaw);
+   b.box(K('valenciaBlind'),...f.p(u,surface+base+h*.40,zz+.046),w-.12,h*.58,.052,f.yaw);
+   b.box(K('valenciaReveal'),...f.p(u,surface+base+h*.83,zz+.048),w-.12,h*.31,.039,f.yaw);
+   b.box(K('glass'),...f.p(u,surface+base+h*.83,zz+.073),w-.17,h*.27,.02,f.yaw);
+   for(const side of [-.5,.5])b.box(K('valenciaTrim'),...f.p(u+side*(w-.036),surface+base+h/2,zz+.075),.049,h+.06,.095,f.yaw);
+   b.box(K('valenciaMetal'),...f.p(u,surface+base+h*.67,zz+.089),w,.05,.06,f.yaw);
+   b.box(K('valenciaCap'),...f.p(u,surface+base-.029,zz+.091),w+.10,.081,.22,f.yaw);
+ };
+ for(const [at,w,large] of [[.112,1.48,false],[.217,2.19,true],[.344,1.29,false],[.467,2.16,true],[.575,1.79,true],[.671,1.60,true],[.779,2.10,true],[.879,1.86,true],[.968,1.03,false]])
+  for(const level of [7.28,10.05,12.41])bay(at,w,level,large&&level!==7.28);
+ function balcony(lo,hi,level,depth){
+  const aa=from(lo),cc=from(hi),n=8,p=[],yy=y(level),profile=i=>depth+.20*Math.sin(i/n*PI)**1.5;
+  for(let i=0;i<n;i++){const x=aa+(cc-aa)*i/n,xx=aa+(cc-aa)*(i+1)/n,v=profile(i),vv=profile(i+1);
+   quad(p,f.p(x,surface+yy,.12),f.p(xx,surface+yy,.12),f.p(xx,surface+yy,vv),f.p(x,surface+yy,v));
+   quad(p,f.p(x,surface+yy-.14,v),f.p(xx,surface+yy-.14,vv),f.p(xx,surface+yy,vv),f.p(x,surface+yy,v));
+   const rise=level===7.18?.64:.80;
+   for(const [dy,h,mat] of [[-.17,.048,'valenciaTrim'],[-.10,.052,'valenciaCap'],[-.046,.042,'valenciaTrim'],[rise,.046,'valenciaMetal']]){
+    const yy0=surface+yy+dy,panel=[];
+    quad(panel,f.p(x,yy0-h/2,v+.027),f.p(xx,yy0-h/2,vv+.027),
+     f.p(xx,yy0+h/2,vv+.027),f.p(x,yy0+h/2,v+.027));
+    if(dy===rise)quad(panel,f.p(x,yy0+h/2,v+.027),f.p(xx,yy0+h/2,vv+.027),
+     f.p(xx,yy0+h/2,vv-.024),f.p(x,yy0+h/2,v-.024));
+    b.raw(K(mat),panel);
+   }
+   put('valenciaMetal',x,yy+rise*.5,v-.02,.029,rise,.033);
+  }
+  b.raw(K('valenciaCap'),p);
+  for(const x of [aa,cc]){put('valenciaCap',x,yy-.075,(depth+.12)/2,.095,.15,depth-.12);
+   put('valenciaMetal',x,yy+.67,(depth+.12)/2,.046,.048,depth-.12);}
+ }
+ for(const [a,c,d] of [[.029,.302,.78],[.427,.672,.73],[.689,.984,.69]])balcony(a,c,7.18,d);
+ balcony(.042,.147,10.0,.62);balcony(.041,.147,12.38,.63);
+ for(const [h,t,d,mat] of [[.33,.16,.79,'valenciaCap'],[.26,.08,.91,'valenciaTrim'],[.14,.11,.95,'valenciaCap'],[.055,.046,.97,'valenciaTrim']])
+  panel(mat,0,1,height-h,t,d/2+.095,d);
+}
 function rounded(w,d,r,n=7){const points=[];for(const[cx,cz,start]of[[w/2-r,d/2-r,0],[-w/2+r,d/2-r,PI/2],[-w/2+r,-d/2+r,PI],[w/2-r,-d/2+r,PI*1.5]])for(let j=0;j<=n;j++){const a=start+j*PI/2/n;points.push([cx+Math.cos(a)*r,cz+Math.sin(a)*r]);}return points;}
 function basin(b,K,f,x,z,y,{w=4.22,d=2.46,iw=3.06,id=1.56,h=.75,worn=false,fish=false}={}){
  const outer=rounded(w,d,.17),inner=rounded(iw,id,.15),v=[];
@@ -186,7 +288,8 @@ function ringFloor(b,k,f,poly,holes,y){polygonFloor(b,k,poly.map(q=>f.world(...q
 const FALLBACK_COORDINATE=[-.2724208162395955,39.677448167445206];
 export function createDomus({record,project=projectDefault,heightAt=()=>30,visitData={},contextData={}}={}){
  const periods=domusPeriods.map(q=>({...q,...(visitData.readingLegend||[]).find(p=>p.id===q.id)})),COLORS=Object.fromEntries(periods.map(q=>[q.id,q.color]));
- const resources={materials:[],geometries:[],textures:[]},textures={};for(const k of['stone','rubble','earth','gravel','plaster','tiles','wood']){textures[k]=texture(k);resources.textures.push(textures[k]);}for(const k of['fresco','frescoWorn','frescoWornGhost','marbling','panels']){textures[k]=paintTexture(k);resources.textures.push(textures[k]);}
+ const resources={materials:[],geometries:[],textures:[]},textures={};textures.valenciaLouvers=louversTexture();resources.textures.push(textures.valenciaLouvers);
+ for(const k of['stone','rubble','earth','gravel','plaster','tiles','wood']){textures[k]=texture(k);resources.textures.push(textures[k]);}for(const k of['fresco','frescoWorn','frescoWornGhost','marbling','panels']){textures[k]=paintTexture(k);resources.textures.push(textures[k]);}
  const reg=contextData.registration||{},coordinate=reg.modelCoordinate||reg.coordinate||FALLBACK_COORDINATE,origin=project(...coordinate),yaw=reg.modelYaw??reg.yaw??.25,surface=heightAt(origin.x,origin.z),base=surface-(reg.baseDepth??1.15),ceiling=surface+2.35,deckY=base+.60,f=frame(origin.x,origin.z,yaw),c=Math.cos(yaw),s=Math.sin(yaw),local=p=>({x:(p.x-origin.x)*c-(p.z-origin.z)*s,z:(p.x-origin.x)*s+(p.z-origin.z)*c}),rotate=o=>[o[0]*c+o[2]*s,o[1],-o[0]*s+o[2]*c];
  const group=new THREE.Group();group.name='Domus dels Peixos · casa, museo y ciudad';const remains=new THREE.Group(),reconstruction=new THREE.Group(),hypotheses=new THREE.Group(),modern=new THREE.Group(),host=new THREE.Group(),ceilingGroup=new THREE.Group(),roof=new THREE.Group(),apronGroup=new THREE.Group(),modernShell=new THREE.Group();
  for(const[g,n]of[[remains,'restos y pintura conservada'],[reconstruction,'restitución de la vivienda romana'],[hypotheses,'hipótesis de alzados y usos'],[modern,'pasarelas y museografía'],[host,'edificio actual'],[ceilingGroup,'forjado e instalaciones'],[roof,'cubiertas romanas restituidas'],[apronGroup,'suelo exterior conservado'],[modernShell,'cerramiento actual']]){g.name='Domus · '+n;}
@@ -254,6 +357,29 @@ export function createDomus({record,project=projectDefault,heightAt=()=>30,visit
  const deckSegments=[{x:-10.35,z:-.20,w:1.15,d:8.3},{x:-.4,z:3.45,w:19.7,d:1.15},{x:10.05,z:.7,w:1.15,d:6.7},{x:-4.9,z:-8.55,w:8.65,d:1.05}].filter(q=>rectPoly(f,q.x,q.z,q.w,q.d).every(p=>inside(p,outline)));
  for(const q of deckSegments){box(m,'pasarela','contemporanea','wood',q.x,deckY-.07,q.z,q.w,.14,q.d);const horizontal=q.w>q.d,aa=f.world(q.x-(horizontal?q.w/2:q.w/2),q.z-(horizontal?q.d/2:q.d/2)),bb0=f.world(q.x+(horizontal?q.w/2:-q.w/2),q.z+(horizontal?-q.d/2:q.d/2));railing(m,K('pasarela','contemporanea'),aa,bb0,deckY,1.02);const ef=edgeFrame(aa,bb0);ef.box(m,K('pasarela','contemporanea')('wood'),0,deckY+1.045,0,Math.hypot(aa.x-bb0.x,aa.z-bb0.z),.045,.055);}
  const supports=[];for(const[x,z]of[[-8.7,-1.55],[-4.7,3.0],[4.45,-3.36],[9.9,-3.25],[9.8,3.55],[-10.4,-5.6]])if(inside(f.world(x,z),outline)){const round=x<9&&z<3;supports.push({x,z,w:.38,d:.42,section:round?'circular':'rectangular'});if(round){const pp=f.world(x,z);m.cylinder(K('edificio','contemporanea')('black'),pp.x,(base+ceiling)/2,pp.z,.21,.21,ceiling-base,18);}else box(m,'edificio','contemporanea','black',x,(base+ceiling)/2,z,.38,ceiling-base,.42);box(ce,'edificio','contemporanea','black',x,ceiling-.17,-.2,.42,.34,9.4);}
+ const frontCoordinates=contextData.entry?.frontage?.coordinates;
+ const frontEdge=Array.isArray(frontCoordinates)&&frontCoordinates.length===2?frontCoordinates.map(q=>project(...q)):null;
+ const mainFront=core.find(q=>q.id===VALENCIA_HOST),podiumPart=core.find(q=>q.id===VALENCIA_PODIUM);
+ let valenciaFrontage=null,streetFrame=null,podium=null,doorU=0;
+ if(frontEdge&&mainFront?.poly.some((a,i)=>sameEdge(a,mainFront.poly[(i+1)%mainFront.poly.length],frontEdge))
+    &&entrySegment&&sameEdge(entrySegment.a,entrySegment.b,frontEdge)){
+  const [p,q]=frontEdge,ff=edgeFrame(p,q),len=Math.hypot(q.x-p.x,q.z-p.z);
+  const local=(p)=>[(p.x-ff.x)*Math.cos(ff.yaw)-(p.z-ff.z)*Math.sin(ff.yaw),(p.x-ff.x)*Math.sin(ff.yaw)+(p.z-ff.z)*Math.cos(ff.yaw)];
+  if(len>24&&len<27&&ff.world(0,1).x>ff.x&&!inside(ff.world(0,1),outline)){
+   streetFrame=ff;doorU=local(entrySegment.point)[0];
+   const q2=podiumPart?.poly.map(local).sort((a,b)=>b[1]-a[1]);
+   if(q2?.length&&q2[1][1]>.40&&q2[0][1]<.90&&Math.abs(q2[0][0]-q2[1][0])>5){
+    const lo=Math.min(q2[0][0],q2[1][0]),hi=Math.max(q2[0][0],q2[1][0]);
+    const depth=(q2[0][1]+q2[1][1])/2,ph=podiumPart.modelHeight??podiumPart.surfaceHeightEstimate??(Number(podiumPart.levels)||4)*3.05;
+    podium={lo,hi,depth,height:ph,front:[ff.world(lo,depth),ff.world(hi,depth)]};
+   }
+   const probe=ff.world(0,1);
+   valenciaFrontage={edge:frontCoordinates,part:VALENCIA_HOST,length:len,surface,
+    outward:[probe.x-ff.x,probe.z-ff.z],evidence:'cadastral-plan-and-2014-frontage-photo',survey:false};
+   if(podium){valenciaFrontage.podium={depth:podium.depth,span:podium.hi-podium.lo,height:podium.height};}
+   valenciaFacade(shellBatch,K('acceso','contemporanea'),ff,len,surface,15.8,{u:doorU,w:5.2},podium);
+  }
+ }
  for(const sh of shells){polygonFloor(ce,K('edificio','contemporanea')('black'),sh.poly,ceiling,sh.holes);const area=sh.poly.reduce((v,p,i)=>v+p.x*sh.poly[(i+1)%sh.poly.length].z-sh.poly[(i+1)%sh.poly.length].x*p.z,0);
   for(let i=0;i<sh.poly.length;i++){const aa=sh.poly[i],cc=sh.poly[(i+1)%sh.poly.length],length=Math.hypot(cc.x-aa.x,cc.z-aa.z);if(length<.20)continue;const ef=edgeFrame(aa,cc,area>=0?1:-1),isEntrance=entrySegment&&Math.hypot(aa.x-entrySegment.a.x,aa.z-entrySegment.a.z)<.10&&Math.hypot(cc.x-entrySegment.b.x,cc.z-entrySegment.b.z)<.10;
    if(isEntrance&&length>6){const doorway=5.2,at=(entrySegment.t-.5)*length*(area>=0?1:-1);for(const[start,end]of[[-length/2,at-doorway/2],[at+doorway/2,length/2]])if(end>start)ef.box(shellBatch,K('edificio','contemporanea')('black'),(start+end)/2,(base-.18+ceiling)/2,0,end-start,ceiling-base+.18,.23);
@@ -261,6 +387,20 @@ export function createDomus({record,project=projectDefault,heightAt=()=>30,visit
     // Photo-based proportions; no historical date is attributed to the arch.
     ef.box(shellBatch,K('acceso','contemporanea')('brick'),at+.66,surface+1.08,.12,3.42,2.16,.12);ring(shellBatch,K('acceso','contemporanea')('ashlar'),ef,at+.66,surface,.03,3.20,2.14,1.36,.24,.19,true);
     ef.box(shellBatch,K('acceso','contemporanea')('glass'),at,surface+1.10,-.28,doorway,2.18,.018);for(const xx of[-2.6,-1.35,.45,2.6])ef.box(shellBatch,K('acceso','contemporanea')('metal'),at+xx,surface+1.10,-.30,.055,2.20,.075);for(const yy of[0,1.42,2.20])ef.box(shellBatch,K('acceso','contemporanea')('metal'),at,surface+yy,-.30,doorway,.055,.075);ef.box(shellBatch,K('acceso','contemporanea')('steel'),at-1.7,surface+1.03,-.35,.035,.36,.035);ef.box(m,K('acceso','contemporanea')('ashlar'),at,surface-.065,0,doorway+.30,.13,1.05);ef.box(shellBatch,K('acceso','contemporanea')('black'),at,surface+2.27,-.25,doorway+.24,.13,.15);
+   }else if(podium&&sh.id==='domus-host-2'){
+    // This thin curbside volume used to draw an opaque black rectangle in
+    // front of the registered entrance. Carry its original opening through
+    // the outer skin, without moving the frame, glass, threshold or arch.
+    const mat=K('edificio','contemporanea')('black');
+    if(length>5){
+     const depth=sameEdge(aa,cc,podium.front)?podium.depth:0;
+     for(const [l,r] of [[podium.lo,Math.min(podium.hi,doorU-2.60)],[Math.max(podium.lo,doorU+2.60),podium.hi]])
+      if(r>l)streetFrame.box(shellBatch,mat,(l+r)/2,(base-.18+ceiling)/2,depth,r-l,ceiling-base+.18,.22);
+    }else{
+     const probe=ef.world(0,0),x=probe.x-streetFrame.x,z=probe.z-streetFrame.z;
+     const at=x*Math.cos(streetFrame.yaw)-z*Math.sin(streetFrame.yaw);
+     wall(shellBatch,mat,aa,cc,base-.18,Math.abs(at-doorU)<2.60?surface:ceiling,.22);
+    }
    }else wall(shellBatch,K('edificio','contemporanea')('black'),aa,cc,base-.18,ceiling,.22);ef.box(ce,K('edificio','contemporanea')('concrete'),0,ceiling+.13,0,length,.26,.26);
   }
  }
@@ -271,7 +411,15 @@ export function createDomus({record,project=projectDefault,heightAt=()=>30,visit
  for(const[x,z]of[[-7.9,3.42],[2.8,3.42],[10.05,1.7]])if(inside(f.world(x,z),outline)){box(m,'pasarela','contemporanea','metal',x,deckY+.58,z,.045,1.16,.045);box(m,'pasarela','contemporanea','label',x,deckY+1.16,z,.58,.29,.028);}
  const upperRecords=core.length?core:[{id:'fallback',poly:outline,levels:5,surfaceHeightEstimate:16,holes:[]}],hostHeights=[];
  for(const part of upperRecords){const poly=part.poly;if(poly.length<3)continue;const levels=Number(part.levels)||4,estimate=part.surfaceHeightEstimate,raw=part.modelHeight??(levels===1&&estimate>7?3.05:estimate??levels*3.05),height=Math.max(3.0,Math.min(27,raw)),top=surface+height,holes=(part.holes||[]).map(q=>clean(q,project)),sgn=poly.reduce((v,p,i)=>v+p.x*poly[(i+1)%poly.length].z-poly[(i+1)%poly.length].x*p.z,0);hostHeights.push({id:part.id,height});polygonFloor(u,K('edificio','contemporanea')('roof'),poly,top,holes);
-  for(let i=0;i<poly.length;i++){const aa=poly[i],cc=poly[(i+1)%poly.length],length=Math.hypot(cc.x-aa.x,cc.z-aa.z);if(length<.20)continue;wall(u,K('edificio','contemporanea')('plaster'),aa,cc,Math.min(top-.05,ceiling+.14),top,.17);const ef=edgeFrame(aa,cc,sgn>=0?1:-1),probe=ef.world(0,-.1),outer=!core.some(q=>q!==part&&inside(probe,q.poly));if(!outer)continue;wall(u,K('edificio','contemporanea')('concrete'),aa,cc,top-.13,top+.07,.24);const floors=Math.max(0,Math.floor((height-3.2)/2.85)),cols=Math.floor(length/2.6);for(let row=0;row<floors;row++)for(let col=0;col<cols;col++){const at=-length/2+(col+.5)*length/cols;darkWindow(u,K('edificio','contemporanea'),ef,at,surface+3.25+row*2.85,-.10,Math.min(1.32,length/cols-.68),1.48,row>0&&col%3===1&&length>8);}}
+  for(let i=0;i<poly.length;i++){const aa=poly[i],cc=poly[(i+1)%poly.length],length=Math.hypot(cc.x-aa.x,cc.z-aa.z);if(length<.20)continue;wall(u,K('edificio','contemporanea')('plaster'),aa,cc,Math.min(top-.05,ceiling+.14),top,.17);if(valenciaFrontage&&part.id===VALENCIA_HOST&&sameEdge(aa,cc,frontEdge)){
+    valenciaFacade(u,K('edificio','contemporanea'),streetFrame,valenciaFrontage.length,surface,height,null,podium);
+    continue;
+   }
+   if(podium&&part.id===VALENCIA_PODIUM){
+    if(!sameEdge(aa,cc,podium.front))wall(u,K('edificio','contemporanea')('valenciaSlate'),aa,cc,ceiling+.145,top,.179);
+    continue;
+   }
+   const ef=edgeFrame(aa,cc,sgn>=0?1:-1),probe=ef.world(0,-.1),outer=!core.some(q=>q!==part&&inside(probe,q.poly));if(!outer)continue;wall(u,K('edificio','contemporanea')('concrete'),aa,cc,top-.13,top+.07,.24);const floors=Math.max(0,Math.floor((height-3.2)/2.85)),cols=Math.floor(length/2.6);for(let row=0;row<floors;row++)for(let col=0;col<cols;col++){const at=-length/2+(col+.5)*length/cols;darkWindow(u,K('edificio','contemporanea'),ef,at,surface+3.25+row*2.85,-.10,Math.min(1.32,length/cols-.68),1.48,row>0&&col%3===1&&length>8);}}
  }
  a.finish(remains,resources,textures);r.finish(reconstruction,resources,textures);h.finish(hypotheses,resources,textures);m.finish(modern,resources,textures);u.finish(host,resources,textures);ce.finish(ceilingGroup,resources,textures);ro.finish(roof,resources,textures);shellBatch.finish(modernShell,resources,textures);
  const apronData=contextData.surfaceApron;let apronMesh=null;if(apronData?.vertices?.length&&apronData?.indices?.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(apronData.vertices.flatMap(([x,z])=>[x,heightAt(x,z)+.004,z]),3));g.setIndex(apronData.indices.flat());g.computeVertexNormals();const mat=new THREE.MeshStandardMaterial({color:'#9b987e',roughness:1,side:THREE.DoubleSide});apronMesh=new THREE.Mesh(g,mat);apronMesh.name='Domus · restitución del suelo exterior';apronMesh.receiveShadow=true;apronMesh.userData={surfaceApron:true,domusFabric:true,component:'entorno',period:'contemporanea',baseColor:mat.color.clone(),baseMap:null,baseBumpMap:null};apronGroup.add(apronMesh);resources.geometries.push(g);resources.materials.push(mat);}
@@ -313,7 +461,7 @@ export function createDomus({record,project=projectDefault,heightAt=()=>30,visit
  const bindGround=finalHeightAt=>{if(typeof finalHeightAt!=='function')return;if(apronMesh){const p=apronMesh.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,finalHeightAt(p.getX(i),p.getZ(i))+.004);p.needsUpdate=true;apronMesh.geometry.computeVertexNormals();}for(const focus of Object.values(focuses)){if(focus.floor===-1)continue;for(const key of['offset','closeOffset']){const v=focus[key],y=finalHeightAt(focus.target.x+v[0],focus.target.z+v[2]);if(Number.isFinite(y)&&focus.target.y+v[1]<y+1.2)v[1]=y+1.2-focus.target.y;}}};
  const cutSpec=apronData?.cut||contextData.cut,hostBounds=localBounds(shells.flatMap(q=>q.poly),local),cutCenter=f.world((hostBounds.minX+hostBounds.maxX)/2,(hostBounds.minZ+hostBounds.maxZ)/2),cut={center:cutSpec?.center||cutCenter,width:cutSpec?.width??hostBounds.maxX-hostBounds.minX+1.4,depth:cutSpec?.depth??hostBounds.maxZ-hostBounds.minZ+1.4,yaw:cutSpec?.yaw??yaw,floorY:base-.79,clipContext:false,permanent:false};
  const stats={modelVersion:'v19',atrium:[7.31,3.5],impluviumOuter:[4.22,2.46],impluviumInner:[3.06,1.56],impluviumHeight:.75,kitchen:[3.44,3.70],balneum:[1.94,1.36],tablinum:[4.26,5.50],bench:[.58,1.12],documentedArchitecturalElements:5,restitutedSupports:6,wallSegments:walls.length,stops:defs.length,selectableRooms:rooms.length+2,interiorViews:defs.filter(q=>q[9]).length,hostBuildings:core.length,interiorLights:interiorLights.children.length,meshes:meshes.length,triangles:meshes.reduce((n,q)=>n+(q.geometry.index?.count||q.geometry.attributes.position.count)/3,0),paint:'Huellas fragmentarias de pigmento exterior en actual y corte; figuras marinas ilustradas en histórica. Columnas y sala conservan sus tratamientos.',hypocaust:false,phase:'Casa de época imperial; reformas y ocupaciones sucesivas',verticalPlacement:'interpretativa',survey:false};
- const qa={impluviumPaint:{traceFaces:1,ghostFaces:3,historicalIllustrationFaces:4,fieldSurvey:false,materialSamplesOnly:true,sourceIds:['dp-excavacion2002','dp-nino2019']},baseY:base,surfaceY:surface,ceilingY:ceiling,deckY,frame:{x:origin.x,z:origin.z,yaw},modelRegistration:{coordinate:geo(origin),yaw,baseDepth:surface-base,method:'Proportional registration of published plan inside contemporary cadastral outline; not an underground survey'},coreBuildingIds:core.map(q=>q.id),coreOutlines:shells.map(q=>({id:q.parentId,polygon:q.poly})),archaeologyOutline:archaeologyWorld,entry:entrySegment?{coordinate:geo(entrySegment.point),segment:[entrySegment.a,entrySegment.b],source:'Present entrance on Calle València; opening proportions interpreted from photography'}:null,rooms,columns,fallenColumn:{x:2.13,z:1.10,length:1.20,paint:['blue','red']},supports,deckSegments,hostHeights,sectionGroups:{host:host.name,ceiling:ceilingGroup.name},sourcePlan:'Antoni, Hernández y De Antonio2002 fig8 + F. J. Hernández plan published in Hurtado Mullor2021 fig1.2; functional revisions Peñalver2019',archaeologyElevationSurvey:false};
+ const qa={impluviumPaint:{traceFaces:1,ghostFaces:3,historicalIllustrationFaces:4,fieldSurvey:false,materialSamplesOnly:true,sourceIds:['dp-excavacion2002','dp-nino2019']},baseY:base,surfaceY:surface,ceilingY:ceiling,deckY,frame:{x:origin.x,z:origin.z,yaw},modelRegistration:{coordinate:geo(origin),yaw,baseDepth:surface-base,method:'Proportional registration of published plan inside contemporary cadastral outline; not an underground survey'},coreBuildingIds:core.map(q=>q.id),coreOutlines:shells.map(q=>({id:q.parentId,polygon:q.poly})),archaeologyOutline:archaeologyWorld,entry:entrySegment?{coordinate:geo(entrySegment.point),segment:[entrySegment.a,entrySegment.b],source:'Present entrance on Calle València; opening proportions interpreted from photography'}:null,rooms,columns,fallenColumn:{x:2.13,z:1.10,length:1.20,paint:['blue','red']},supports,deckSegments,hostHeights,sectionGroups:{host:host.name,ceiling:ceilingGroup.name},valenciaFrontage,sourcePlan:'Antoni, Hernández y De Antonio2002 fig8 + F. J. Hernández plan published in Hurtado Mullor2021 fig1.2; functional revisions Peñalver2019',archaeologyElevationSurvey:false};
  const visit={focuses,bounds,plan,stats,qa,periods,getFocus,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({...state}),sectionAvailable:true,metadata:{model:'documented-interpretation',interiorSurvey:false,sourcePlan:qa.sourcePlan,modern:'Registered host footprint; museum decking, supports, services and lights interpreted from official photographs',historical:'Measured rooms and preserved arrangements; upper walls, roofs, additional columns, water and furnishings are interpretations',evidence:'The atrium, impluvium, reception room, kitchen and hydraulic basin retain published dimensions. Function of the basin and reception room remains debated.'},renderStops:['domus-conjunto','domus-museo','domus-atrio','domus-peces','domus-tablinum','domus-historica']};
  group.userData.visit=visit;group.userData.resources=resources;group.userData.ownedResources=resources;group.userData.landmarkId='domus';repaint();setPresentation();
  return{id:'domus',group,remains,reconstruction,hypotheses,modern,host,apron:apronGroup,ceiling:ceilingGroup,roofs:[{object:roof}],roof,point:focuses['domus-conjunto'].target.clone(),views:{offset:focuses['domus-conjunto'].offset,closeOffset:focuses['domus-conjunto'].closeOffset},view:{target:focuses['domus-conjunto'].target.clone(),offset:focuses['domus-conjunto'].offset,closeOffset:focuses['domus-conjunto'].closeOffset},cut,currentMask:{...cut},historicalMask:{...cut},containsSubsurface:(x,z)=>shells.some(q=>inside({x,z},q.poly)&&!q.holes.some(hole=>inside({x,z},hole))),stats,visit,setPresentation,setSection,exclusions:shells.map(q=>q.poly),patches:[],excludedBuildingIds:[...new Set([...core.map(q=>q.id),'203064322'])],excludedRoadIds:[]};

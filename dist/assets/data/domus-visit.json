@@ -175,8 +175,8 @@
           "confidence": "interpretive"
         }
       ],
-      "lookFor": "Observa la esquina, la acera y el paso desde la calle hacia el interior.",
-      "modelNote": "El acceso actual y el antiguo vestíbulo se presentan como focos distintos. La puerta y la distribución contemporáneas se simplifican para la lectura del atlas.",
+      "lookFor": "Desde Carrer de València, fíjate en el ladrillo, los balcones salientes y las bandas oscuras de lamas sobre el acceso.",
+      "modelNote": "La entrada del museo es distinta del vestíbulo romano. El frente toma como referencia la foto catastral de 2014, no un levantamiento del alzado o de la puerta. La parada no acredita el acceso físico al museo.",
       "sourceIds": [
         "dp-numismatica2021",
         "dp-excavacion2002",
