@@ -1272,8 +1272,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue la pared posterior hasta los volúmenes laterales. Busca las aberturas del zócalo de piedra y la pasarela metálica en su encuentro con el ladrillo superior; compara sus alturas con el desnivel del terreno.",
-      "modelNote": "Se distinguen la fábrica del zócalo, sus huecos y la pasarela de la rehabilitación. Sus dimensiones menores y apoyos son aproximados, contrastados con el alzado norte del proyecto y la fotografía de 2015. Las longitudes de distintos muros publicadas en 1986 y 1993 no se usan como si fueran una sola medida del edificio.",
+      "lookFor": "Sigue la pared posterior hasta los volúmenes laterales. Busca las aberturas del zócalo y la pasarela en su encuentro con el ladrillo. Más arriba, cuatro rejas salientes se distinguen de la fila de huecos pequeños. Compara los niveles con la pendiente.",
+      "modelNote": "La fábrica del zócalo, la pasarela, las rejas en saledizo y los huecos pequeños se separan físicamente. Se contrastan con el alzado norte, la foto de Duccio Malagamba en La Casa de la Arquitectura y la fotografía de 2015. Las dimensiones menores y la profundidad de esos huecos son aproximadas. Las longitudes de distintos muros publicadas en 1986 y 1993 no se usan como si fueran una sola medida del edificio.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-estructura-1986",
@@ -1317,6 +1317,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la fotografía de la fachada posterior",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/eea41f84-5a1e-40b9-b763-1624321e3886.jpg",
+            "note": "Duccio Malagamba, archivo de La Casa de la Arquitectura. Permite distinguir el vuelo de las cuatro rejas y los huecos pequeños del ladrillo."
+          },
           {
             "label": "Ver figuras del cuerpo escénico y su subsuelo",
             "url": "https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",

@@ -18,6 +18,15 @@ const PERIODS=[
  {id:'interpretation',label:'Esquema arqueológico interpretado',color:'#929ba0'}
 ];
 const COLORS=Object.fromEntries(PERIODS.map(p=>[p.id,p.color]));
+// Local geometric reading of Grassi/Portaceli north elevation, checked
+// against the posterior close photograph by Duccio Malagamba and 2015 photo.
+export const REAR_SCENIC_FURNISHING=Object.freeze({
+ facadeZ:-23.175,
+ barred:Object.freeze([-14,-4.67,4.67,14]),
+ openingWidth:1.26,openingHeight:2.55,openingY:8.20,grilleWidth:1.67,grilleHeight:2.82,grilleDepth:.53,
+ pockets:Object.freeze([...Array.from({length:10},(_,i)=>24.50-i*2.40),...Array.from({length:9},(_,i)=>-2.91-i*2.40)]),
+ pocketY:6.62,pocketWidth:.44,pocketHeight:.57,pocketDepth:.34
+});
 // Front-facing archive photograph and the independent P. van Everdingen
 // view of 25 Feb 2020. These are photo-scaled models, not measured stairs.
 export const PROSCAENIUM_FACING=Object.freeze({
@@ -515,7 +524,28 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  const galleryDoors=Array.from({length:9},(_,i)=>({x:(i-4)*4.85,width:1.30,bottom:8.3,height:2.25}));
  perforatedWall(b,sceneKey,{z:-18.35,y0:1.2,y1:crownBase,width:52.75,depth:.72,openings:[...groundDoors,...galleryDoors,...sharedWindows]});
  crownCap(sceneKey,{z:-18.35,width:52.75,depth:.72});
- perforatedWall(b,sceneKey,{z:-22.75,y0:1.2,y1:crownBase,width:53.6,depth:.85,openings:[...groundDoors,...sharedWindows,...[-14.55,-4.85,4.85,14.55].map(x=>({x,width:1.35,bottom:8.3,height:2.5}))]});
+ const northDetail=REAR_SCENIC_FURNISHING;
+ const barredOpenings=northDetail.barred.map(x=>({x,width:northDetail.openingWidth,bottom:northDetail.openingY,height:northDetail.openingHeight}));
+ const smallRecesses=northDetail.pockets.map(x=>({x,width:northDetail.pocketWidth,bottom:northDetail.pocketY,height:northDetail.pocketHeight}));
+ perforatedWall(b,sceneKey,{z:-22.75,y0:1.2,y1:crownBase,width:53.6,depth:.85,openings:[...groundDoors,...sharedWindows,...barredOpenings,...smallRecesses]});
+ // The small square mouths have visible returns. Their join into the gallery
+ // is not documented at this resolution: finish them with a recessed reveal.
+ for(const o of smallRecesses)b.box(sceneKey,o.x,o.bottom+o.height/2,northDetail.facadeZ+northDetail.pocketDepth+.08,o.width+.038,o.height+.038,.16,0,.62);
+ // Four cages stand in front of the brickwork. Keep the space between the
+ // bars open, including the side returns and the stone hood visible in profile.
+ const grilleKey=K('escena-posterior','contemporary','metal'),hoodKey=K('escena-posterior','contemporary','concrete');
+ const jamb=northDetail.grilleWidth/2,gi=northDetail.openingY-.12,gt=gi+northDetail.grilleHeight,gz=northDetail.facadeZ-northDetail.grilleDepth;
+ for(const x of northDetail.barred){
+  for(const yy of[gi,gi+(gt-gi)/3,gi+(gt-gi)*2/3,gt]){
+   beam3(b,grilleKey,[x-jamb,yy,gz],[x+jamb,yy,gz],.028);
+   for(const k of[-1,1])beam3(b,grilleKey,[x+k*jamb,yy,gz],[x+k*jamb,yy,northDetail.facadeZ+.02],.026);
+  }
+  for(let i=0;i<=12;i++)b.box(grilleKey,x-jamb+2*jamb*i/12,(gi+gt)/2,gz,.026,gt-gi,.024);
+  for(const k of[-1,1])for(let i=1;i<=3;i++)b.box(grilleKey,x+k*jamb,(gi+gt)/2,gz+i*northDetail.grilleDepth/4,.024,gt-gi,.024);
+  b.box(hoodKey,x,gt+.043,northDetail.facadeZ-northDetail.grilleDepth*.48,northDetail.grilleWidth+.145,.085,northDetail.grilleDepth+.074,0,.78);
+  b.box(hoodKey,x,gi-.040,northDetail.facadeZ-northDetail.grilleDepth*.48,northDetail.grilleWidth+.055,.080,northDetail.grilleDepth+.030,0,.78);
+ }
+ qa.rehabilitation.rearWallDetails={source:'Alzado Norte (Portaceli/Grassi), Duccio Malagamba, Rjdeadly 2015',barredCages:northDetail.barred.length,shallowSquareRecesses:northDetail.pockets.length,approximate:true};
  for(const x of[-26.2,26.2]){b.box(sceneKey,x,(1.2+crownBase)/2,-20.55,.75,crownBase-1.2,4.6);crownCap(sceneKey,{x,z:-20.55,width:.75,depth:4.6});}
  for(const y of[1.2,8.3,13.7,16.4])b.box(K('escena-posterior','contemporary','concrete'),0,y-.13,-20.55,52.1,.26,4.4);
  // The consolidated stone podium is perforated, as shown in the author's
