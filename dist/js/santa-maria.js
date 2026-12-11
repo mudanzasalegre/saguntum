@@ -60,6 +60,8 @@ const MATERIALS={
  orlaAltar:{color:'#e4dfd4',roughness:.96,map:'orlaAltar',transparent:true,alphaTest:.47},
  pañoTalla:{color:'#c7b598',roughness:.94},
  calCabecera:{color:'#f0ece1',roughness:.95},
+ sillarNaves:{color:'#dedbd0',roughness:.97,map:'sillarNaves'},
+ dovelaNaves:{color:'#8d8980',roughness:.94},
  fileteCabecera:{color:'#b49a65',roughness:.84,metalness:.06},
  sombraClave:{color:'#63513b',roughness:.88},
  vidrioInterior:{color:'#ece0c7',roughness:.48,map:'vidrioInterior'},
@@ -145,6 +147,45 @@ function texture(type){
   const t=new THREE.CanvasTexture(c);t.name='Santa María · alabastro veteado, cara de nave';
   t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
  }
+ if(type==='sillarNaves'){
+  // Hand-generated neutral limestone ashlar. The dated photos provide the
+  // scale and contrast of the joints, never pixels sampled into the texture.
+  const N=512,R=12,C=5;c.width=c.height=N;
+  const h=N/R,w=N/C,rowH=i=>i*h+(noise(((i%R+R)%R)*139+332)-.5)*13;
+  ctx.fillStyle='#827e74';ctx.fillRect(0,0,N,N);
+  for(let row=-1;row<=R;row++)for(let col=-1;col<=C;col++){
+   const k=(row%R+R)%R,id=k*113+((col%C+C)%C)*997+45;
+   const next=k*113+(((col+1)%C+C)%C)*997+45;
+   const x=(col+(k%2)*.49)*w+(noise(id+3)-.5)*26;
+   const xx=(col+1+(k%2)*.49)*w+(noise(next+3)-.5)*26;
+   const y=rowH(row),yy=rowH(row+1);
+   const p=1.5+noise(id+2)*2.1,ry=(noise(id+4)-.5)*1.8,z=.75+noise(id+5)*.8;
+   const l=156+Math.floor(noise(id+31)*26),r=l+2+Math.floor(noise(id+78)*3),g=l,b=l-4-Math.floor(noise(id+49)*4);
+   ctx.beginPath();ctx.moveTo(x+p+2,y+z+ry);ctx.lineTo(xx-p-3,y+1.6+ry);
+   ctx.quadraticCurveTo(xx-1.6,y+z,xx-p, y+5.3);
+   ctx.lineTo(xx-p-.2,yy-5.0);ctx.quadraticCurveTo(xx-p-2.6,yy-z,xx-p-6.0,yy-1.4);
+   ctx.lineTo(x+p+4.0,yy-z);ctx.quadraticCurveTo(x+p,yy-z,x+p,yy-5.2);
+   ctx.lineTo(x+z,y+4.8);ctx.closePath();
+   ctx.fillStyle=`rgb(${r},${g},${b})`;ctx.fill();
+   ctx.strokeStyle='rgba(61,56,48,.21)';ctx.lineWidth=1.1;ctx.stroke();
+   ctx.save();ctx.clip();
+   for(let j=0;j<20;j++){
+    const seed=id*13+j*971,f=noise(seed+50);
+    ctx.fillStyle=j%3?'rgba(246,239,221,.035)':'rgba(57,49,39,.047)';
+    ctx.beginPath();ctx.ellipse(x+noise(seed+1)*(xx-x),y+noise(seed+3)*(yy-y),
+     2.3+f*10,.9+noise(seed+32)*4,noise(seed+43)*1.2-.60,0,TAU);ctx.fill();
+   }
+   ctx.fillStyle='rgba(236,226,207,.14)';ctx.fillRect(x+5,y+3,Math.max(1,xx-x-10),1.3);
+   ctx.restore();
+  }
+  for(let i=0;i<19800;i++){
+   const n=i*17+29;
+   ctx.fillStyle=i%3?'rgba(48,47,45,.083)':'rgba(242,236,226,.122)';
+   ctx.fillRect(noise(n)*N,noise(n+16)*N,.39+noise(n+29)*2.1,.42+noise(n+50)*1.8);
+  }
+  const t=new THREE.CanvasTexture(c);t.name='Santa María · carreus grisos de les naus';
+  t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
+ }
  if(type==='floor'){
   ctx.fillStyle='#c4c2b9';ctx.fillRect(0,0,256,256);
   for(let row=0;row<4;row++)for(let col=0;col<4;col++){const value=192+Math.floor(noise(row*7+col)*9);ctx.fillStyle=`rgb(${value},${value},${value-5})`;ctx.fillRect(col*64+1,row*64+1,62,62);}
@@ -167,10 +208,12 @@ class Batch{
   const g=geo.index?geo.toNonIndexed():geo;if(!g.attributes.normal)g.computeVertexNormals();
   let out=this.parts.get(key);if(!out){out={p:[],n:[],u:[],c:[]};this.parts.set(key,out);}
   const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m);
+  const wrappedColumn=key.startsWith('pilares|')&&key.endsWith('|sillarNaves')&&geo.type==='CylinderGeometry'?g.attributes.uv:null;
   for(let i=0;i<p.count;i++){
    v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();out.p.push(v.x,v.y,v.z);out.n.push(nv.x,nv.y,nv.z);
    const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=key.endsWith('|brick')?2.8:3.4;
-   out.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);out.c.push(tint,tint,tint);
+   const sideUV=wrappedColumn&&ay<.2?wrappedColumn.getX(i)*2:undefined;
+   out.u.push(sideUV??(ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);out.c.push(tint,tint,tint);
   }
   if(g!==geo)g.dispose();
  }
@@ -179,7 +222,7 @@ class Batch{
  cylinder(k,x,y,z,rTop,rBottom,h,n=12,tint=1){const g=new THREE.CylinderGeometry(rTop,rBottom,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  beam(k,a,b,r=.07,tint=1,n=7){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b),v=vb.clone().sub(va),h=v.length();if(h<1e-5)return;const g=new THREE.CylinderGeometry(r,r,h,n),m=new THREE.Matrix4().compose(va.add(vb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1));this.geom(k,g,m,tint);g.dispose();}
  finish(group){
-  const textures={stone:texture('stone'),brick:texture('brick'),tiles:texture('tiles'),floor:texture('floor'),vidrioInterior:texture('vidrioInterior'),negroRetablo:texture('negroRetablo'),orlaAltar:texture('orlaAltar')},materials=[],geometries=[];
+  const textures={stone:texture('stone'),brick:texture('brick'),tiles:texture('tiles'),floor:texture('floor'),vidrioInterior:texture('vidrioInterior'),negroRetablo:texture('negroRetablo'),orlaAltar:texture('orlaAltar'),sillarNaves:texture('sillarNaves')},materials=[],geometries=[];
   for(const[key,arr]of this.parts){
    const[component,period,kind]=key.split('|'),paleGlass=kind==='glass'&&['traceria-abside','cabecera-lateral'].includes(component),innerGlass=kind==='vidrioInterior';
    // The exterior remains diffuse and pale. The room-facing cap uses its
@@ -450,26 +493,26 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  const bayEnds=[-27.35,-15.65,-3.45,8.8,14.85],chapelEnds=[-27.35,-21.55,-15.65,-9.55,-3.45,2.65,8.8,14.85];
  for(const x of[-8.2,5.8])for(const z of bayEnds.slice(0,-1)){
   const zz=z===bayEnds[0]?z+.92:z; // west supports remain inside the later facade
-  b.cylinder(K('pilares','medieval','stone'),x,7.9,zz,.89,.96,15.8,8);b.cylinder(K('pilares','medieval','trim'),x,.31,zz,1.12,1.19,.62,8);b.cylinder(K('pilares','mixed','trim'),x,15.72,zz,1.02,.92,.36,8);
+  b.cylinder(K('pilares','medieval','sillarNaves'),x,7.9,zz,.89,.96,15.8,8);b.cylinder(K('pilares','medieval','dovelaNaves'),x,.31,zz,1.12,1.19,.62,8);b.cylinder(K('pilares','mixed','dovelaNaves'),x,15.72,zz,1.02,.92,.36,8);
  }
  for(const x of[-8.2,5.8])for(let i=0;i<bayEnds.length-1;i++){
   const z0=bayEnds[i],z1=bayEnds[i+1],z=(z0+z1)/2,w=z1-z0,pointed=i===3,openH=pointed?16.8:18.65,period=i===0?'modern':'mixed',holes=[{u:0,w:w-1.55,h:openH,y:.12,pointed}];
   if(i===1||i===2)holes.push({u:0,w:1.30,h:2.10,y:21.2,rect:true});
   // The apse owns the two lateral walls of the short eastern bay. Emitting
   // both here and below produced coincident faces over an entire arcade.
-  if(i!==3)wall(b,K('arcadas',period,'stone'),{x,z,w,h:24.9,d:.72,yaw:PI/2,holes});
+  if(i!==3)wall(b,K('arcadas',period,'sillarNaves'),{x,z,w,h:24.9,d:.72,yaw:PI/2,holes});
   const outside=x>0?PI/2:-PI/2;recordOpening('arcada-'+x+'-'+i,x+Math.sin(outside)*1.1,6,z,outside,Math.min(3,w-2),8,2.2,'arcade');
   // A shallow lip owns the exposed reveal. On the lateral arches of the
   // apse the plain surround and the cut wall otherwise share a depth plane.
-  ring(b,K('arcadas',period,'trim'),{x:x+.02,y:.12,z,w:w-1.55,h:openH,t:.25,d:.88,yaw:PI/2,pointed,openBase:true,rebate:i===3?.036:0});
+  ring(b,K('arcadas',period,'dovelaNaves'),{x:x+.02,y:.12,z,w:w-1.55,h:openH,t:.25,d:.88,yaw:PI/2,pointed,openBase:true,rebate:i===3?.036:0});
   if(i===1||i===2){for(const sign of[-1,1]){const xx=x+sign*.42;ring(b,K('claristorio','mixed','trim'),{x:xx,y:19.75,z,w:2.7,h:4.4,t:.16,d:.13,yaw:sign*PI/2});b.box(K('claristorio','mixed','trim'),xx,22.25,z,.15,2.18,.095);}}
  }
  for(const x of[-16.2,14.1])for(let i=0;i<chapelEnds.length-1;i++){
   const z0=chapelEnds[i],z1=chapelEnds[i+1],w=z1-z0,z=(z0+z1)/2,medieval=i>=2;
-  wall(b,K('capillas',medieval?'medieval':'modern','stone'),{x,z,w,h:16.45,d:.66,yaw:PI/2,holes:[{w:w-1.12,h:10.8,y:.12,pointed:medieval}]});
-  ring(b,K('capillas',medieval?'medieval':'modern','trim'),{x,y:.12,z,w:w-1.12,h:10.8,t:.20,d:.80,yaw:PI/2,pointed:medieval,openBase:true});
-  for(const zz of[z0,z1])b.box(K('pilares-capillas',medieval?'medieval':'modern','stone'),x,6.8,zz,1.15,13.6,.9);
-  const outer=x>0?19.42:-21.55;for(const zz of[z0,z1])b.box(K('capillas',medieval?'medieval':'modern','stone'),(x+outer)/2,5.6,zz,Math.abs(outer-x),11.2,.7);
+  wall(b,K('capillas',medieval?'medieval':'modern','sillarNaves'),{x,z,w,h:16.45,d:.66,yaw:PI/2,holes:[{w:w-1.12,h:10.8,y:.12,pointed:medieval}]});
+  ring(b,K('capillas',medieval?'medieval':'modern','dovelaNaves'),{x,y:.12,z,w:w-1.12,h:10.8,t:.20,d:.80,yaw:PI/2,pointed:medieval,openBase:true});
+  for(const zz of[z0,z1])b.box(K('pilares-capillas',medieval?'medieval':'modern','sillarNaves'),x,6.8,zz,1.15,13.6,.9);
+  const outer=x>0?19.42:-21.55;for(const zz of[z0,z1])b.box(K('capillas',medieval?'medieval':'modern','sillarNaves'),(x+outer)/2,5.6,zz,Math.abs(outer-x),11.2,.7);
   vault(b,K,{id:'bovedas-capillas',x0:Math.min(x,outer)+.4,x1:Math.max(x,outer)-.4,z0:z0+.4,z1:z1-.4,spring:7.7,top:11.65,period:medieval?'medieval':'modern'});
   plan('capilla-'+(x>0?'n':'s')+'-'+i,[[x,z0],[outer,z0],[outer,z1],[x,z1]],'chapel',medieval?'medieval':'modern');
  }
