@@ -835,7 +835,15 @@
           }
         ],
         "archiveLinks": []
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "berenguer",
+          "stop": "berenguer-patio-arcos",
+          "label": "Entrar al patio de la Casa dels Berenguer",
+          "note": "Continúa en la visita del edificio, bajo las arcadas."
+        }
+      ]
     },
     {
       "id": "juderia-micve",
@@ -914,7 +922,15 @@
           }
         ],
         "archiveLinks": []
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "berenguer",
+          "stop": "berenguer-aljibe",
+          "label": "Ver la cámara abovedada en sección",
+          "note": "Es un corte virtual de la estancia conservada, no un acceso físico. Su uso ritual es discutido."
+        }
+      ]
     },
     {
       "id": "juderia-museo",
@@ -1006,8 +1022,22 @@
             "adaptation": "Versión reducida en WebP, sin recorte"
           }
         ],
-        "archiveLinks": []
-      }
+        "archiveLinks": [
+          {
+            "label": "Ver la sala del museo bajo los arcos",
+            "url": "https://aytosagunto.es/media/hd5jihcx/sagunto-capitalculturalvalenciana.pdf#page=152",
+            "note": "Dosier del Ajuntament de Sagunt, p. 152. La foto documenta vigas, arcos y montaje expositivo; no se republica."
+          }
+        ]
+      },
+      "relatedPlaces": [
+        {
+          "place": "museo",
+          "stop": "museo-planta-baja",
+          "label": "Entrar en la planta baja del Museu Històric",
+          "note": "Recorre la Casa del Mestre Penya desde la sala de los arcos."
+        }
+      ]
     },
     {
       "id": "juderia-arco-museo",
@@ -1104,7 +1134,15 @@
             "note": "Abuelos Mochileros, recorrido del 28 de julio de 2021. Vista desde el paso vecino; no corresponde al arco del Portalet de medio punto."
           }
         ]
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "museo",
+          "stop": "museo-acceso",
+          "label": "Ir a la entrada del Museu Històric",
+          "note": "La puerta del museo no es el arco que cruza la placeta."
+        }
+      ]
     },
     {
       "id": "juderia-teatro",

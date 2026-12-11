@@ -293,7 +293,14 @@
         -0.27798375576722983,
         39.67854673549048
       ],
-      "floor": 0
+      "floor": 0,
+      "relatedPlaces": [
+        {
+          "place": "juderia",
+          "stop": "juderia-arco-museo",
+          "label": "Volver al arco de la Placeta"
+        }
+      ]
     },
     {
       "id": "museo-balcones",
@@ -459,7 +466,26 @@
         -0.2778939980442561,
         39.67854310693676
       ],
-      "floor": 0
+      "floor": 0,
+      "detailView": "interior",
+      "relatedPlaces": [
+        {
+          "place": "juderia",
+          "stop": "juderia-museo",
+          "label": "Volver a la Judería"
+        }
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la sala del museo bajo los arcos",
+            "url": "https://aytosagunto.es/media/hd5jihcx/sagunto-capitalculturalvalenciana.pdf#page=152",
+            "note": "Dosier del Ajuntament de Sagunt, p. 152. La foto documenta vigas, arcos y montaje expositivo; no se republica."
+          }
+        ]
+      }
     },
     {
       "id": "museo-arcos",
@@ -514,7 +540,19 @@
         -0.27789286362795,
         39.67851969812345
       ],
-      "floor": 0
+      "floor": 0,
+      "detailView": "interior",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el interior en el estudio de rehabilitación",
+            "url": "https://www.arquitectes.cat/iframes/aadipa/2013_xxxvie-curset-aadipa2.pdf#page=63",
+            "note": "Julià Esteban, AADIPA, 2013. Año de publicación, no fecha de la toma. Se enlaza la página original."
+          }
+        ]
+      }
     },
     {
       "id": "museo-canteria",
@@ -1118,7 +1156,14 @@
         -0.278350158,
         39.678523895
       ],
-      "floor": null
+      "floor": null,
+      "relatedPlaces": [
+        {
+          "place": "juderia",
+          "stop": "juderia-arco-museo",
+          "label": "Continuar por la Judería"
+        }
+      ]
     },
     {
       "id": "museo-entorno",

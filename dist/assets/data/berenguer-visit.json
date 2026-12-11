@@ -313,7 +313,14 @@
         "bg-osm",
         "bg-catastro"
       ],
-      "readingLayer": "courtyards"
+      "readingLayer": "courtyards",
+      "relatedPlaces": [
+        {
+          "place": "juderia",
+          "stop": "juderia-berenguer",
+          "label": "Volver a la Judería"
+        }
+      ]
     },
     {
       "id": "berenguer-logia",
@@ -538,7 +545,26 @@
         "bg-osm",
         "bg-catastro"
       ],
-      "readingLayer": "water"
+      "readingLayer": "water",
+      "detailView": "section",
+      "relatedPlaces": [
+        {
+          "place": "juderia",
+          "stop": "juderia-micve",
+          "label": "Volver a la Judería"
+        }
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la cámara y sus escalones en 2011",
+            "url": "https://commons.wikimedia.org/wiki/File:Micv%C3%A9_a_la_casa_dels_Berenguer_de_Sagunt.JPG",
+            "note": "Joanbanjo, 31 de agosto de 2011. La foto muestra el espacio conservado; no acredita el uso original de la cámara."
+          }
+        ]
+      }
     },
     {
       "id": "berenguer-boveda",
@@ -589,7 +615,15 @@
         "bg-osm",
         "bg-catastro"
       ],
-      "readingLayer": "water"
+      "readingLayer": "water",
+      "detailView": "section",
+      "relatedPlaces": [
+        {
+          "place": "juderia",
+          "stop": "juderia-micve",
+          "label": "Volver a la Judería"
+        }
+      ]
     },
     {
       "id": "diana-conjunto",

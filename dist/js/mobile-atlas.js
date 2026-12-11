@@ -91,7 +91,8 @@ export async function openMobileAtlas(){
   stopSelect.value=s?.id||'';
   copy.replaceChildren(node('h2',s?.title||'La visita'),node('p',s?.intro||p.description));
   if(typeof s?.narrative==='string'&&s.narrative!==s.intro)copy.append(node('p',s.narrative));
-  if(s?.relatedStops || s?.gallery) {
+  if(!sheet?.interior&&['interior','section'].includes(s?.detailView))copy.append(node('p',s.detailView==='section'?'El corte de la cámara se abre en el Atlas 3D detallado o en el Simulador. La maqueta ligera solo orienta.':'La sala se puede recorrer en el Atlas 3D detallado o en el Simulador. La maqueta ligera solo orienta.'));
+  if(s?.relatedStops || s?.relatedPlaces || s?.gallery) {
    copy.insertAdjacentHTML('beforeend',renderStopCompanion(s,p.id));
    for(const fact of s.facts||[]){const section=node('section');if(fact.title)section.append(node('h3',fact.title));section.append(node('p',fact.text));copy.append(section);}
    if(s.modelNote)copy.append(node('p',s.modelNote));

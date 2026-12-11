@@ -1,3 +1,5 @@
+import {renderStopRelatedPlaces} from './visit-related-places.js';
+
 // Data-driven, source-backed visitor notebook. All navigation remains virtual.
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = value => { try { const u = new URL(value); return /^https?:$/.test(u.protocol) ? u.href : '#'; } catch { return '#'; } };
@@ -38,10 +40,11 @@ export function renderStopPhotoCollection(gallery) {
 
 // Real hash links also work in the low-memory mobile reader and when opened in a new tab.
 export function renderStopCompanion(stop, monumentId = 'castle') {
-  if (!stop?.relatedStops && !stop?.gallery) return '';
+  if (!stop?.relatedStops && !stop?.relatedPlaces && !stop?.gallery) return '';
   const links = (stop.relatedStops || []).filter(link => /^[a-z][a-z0-9-]*$/.test(link.id));
-  const nav = links.length ? '<nav class="visit-stop-links" aria-label="Recorrer el Antiquarium">' +
+  const localNav = links.length ? '<nav class="visit-stop-links" aria-label="Recorrer el Antiquarium">' +
     links.map(link => '<a data-castle-stop="' + esc(link.id) + '" href="#' + esc(monumentId) + '/' + esc(link.id) + '">' + esc(link.label) + '</a>').join('') + '</nav>' : '';
+  const nav=localNav+renderStopRelatedPlaces(stop);
   const gallery = stop.gallery;
   if (gallery?.variant === 'phototheque-v1') return nav + renderStopPhotoCollection(gallery);
   if (!gallery?.photos?.length) return nav;

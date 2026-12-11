@@ -4,13 +4,14 @@ import {createGiletFrontage} from './sagunto-sector20-continuidad.js';
 import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blaves.js';
 import {wantsPlan,markRendered,goToPlan,retry3D} from './render-session.js';
 import * as T from 'three';
+import {renderStopRelatedPlaces} from './visit-related-places.js';
 import {project} from './territory-coordinates.js';
 import {resource,territoryBase,networkBase,loadElevation,makeSampler,buildGround} from './territory-ground.js';
 import {createHeritage} from './territory-heritage.js';
 import {movementLead} from './territory-stream-policy.js';
 import {qualityStep} from './territory-local-detail.js';
 import {requestedBackend,chooseBackend,recoverWebGL} from './territory-backend-session.js';
-import {loadHeritageCatalog,registerFrame} from './territory-heritage-catalog.js';
+import {loadHeritageCatalog,registerFrame,documentData} from './territory-heritage-catalog.js';
 import {createTerritorySea} from './territory-sea.js';
 import {createBuildings} from './territory-stream.js';
 import {createNetwork} from './territory-network.js';
@@ -50,8 +51,10 @@ export async function openSimulator({atlasMode=false}={}){
   if(!atlasMode)document.querySelector('.sim-atlas').href=atlasLink(location.href,'auto','#atlas');
   if(atlasMode)attachAtlasDiagnostic($('settings'));
   function updateAtlasLinks(){if(atlasMode){detailedLink.href=wantsPlan()?detailedPlanLink(location.href):atlasLink(location.href,'auto');detailedLink.textContent=wantsPlan()?'Atlas en plano':'Atlas completo';simulatorLink.href=compatibilityUrl(location.href);}}
+  const companionGuides=Promise.all(['juderia','berenguer','museo'].map(id=>documentData(id+'-visit').catch(()=>null)));
   const [world,index,mapImage,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),imageAt(territoryBase+'map.jpg'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
+  const relatedByStop=new Map((await companionGuides).flatMap(g=>(g?.stops||[]).filter(s=>Array.isArray(s.relatedPlaces)).map(s=>[s.id,s])));
   for(const p of places){
     p.guide??=guides[p.id];
     for(const [i,s] of (p.guide?.stops||[]).entries())Object.assign(s,project(...s.coordinate),{number:i+1});
@@ -169,6 +172,13 @@ export async function openSimulator({atlasMode=false}={}){
       $('stop').value=activeStop?.id||'';$('stop-label').textContent=activeStop?'Parada '+activeStop.number+' de '+stops.length:'Recorrido · '+stops.length+' paradas';
       $('prev').disabled=!activeStop;$('next').disabled=activeStop?.number===stops.length;
       $('stop-reading').hidden=!activeStop?.intro;$('stop-reading').open=false;$('stop-note').textContent=activeStop?.intro||'';
+      const relatedId='sim-stop-related';
+      let related=document.getElementById(relatedId);
+      const links=renderStopRelatedPlaces(relatedByStop.get(activeStop?.id)||activeStop,{mode:atlasMode?'atlas':'simulator',
+        isKnown:(site,id)=>places.some(dest=>dest.id===site&&dest.guide?.stops.some(stop=>stop.id===id))});
+      if(links&&!related){related=document.createElement('div');related.id=relatedId;$('stop-reading').after(related);}
+      if(related){related.innerHTML=links;related.hidden=!links;}
+
       framePlace(p,move);
       const phase=requestedVisitMode(p,activeStop,presentation);status.presentationMode=phase;
       const circus=p.id==='circo',wholeCircus=circus&&phase==='historical';
