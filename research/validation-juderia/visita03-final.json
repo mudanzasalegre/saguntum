@@ -1,0 +1,2945 @@
+{
+  "modelCommit": "8c1aa4064cc394e40c4978c2d7af2f05cfac41d3",
+  "visitNumber": 3,
+  "catalogueCount": 37,
+  "atlas": {
+    "engine": "WebGL2",
+    "mode": "atlas",
+    "stops": [
+      {
+        "id": "juderia-conjunto",
+        "openingSimAt": "#simulador/juderia/juderia-conjunto"
+      },
+      {
+        "id": "juderia-portalet",
+        "openingSimAt": "#simulador/juderia/juderia-portalet"
+      },
+      {
+        "id": "juderia-dovelas",
+        "openingSimAt": "#simulador/juderia/juderia-dovelas"
+      },
+      {
+        "id": "juderia-sang-vella",
+        "openingSimAt": "#simulador/juderia/juderia-sang-vella"
+      },
+      {
+        "id": "juderia-segovia",
+        "openingSimAt": "#simulador/juderia/juderia-segovia"
+      },
+      {
+        "id": "juderia-rams",
+        "openingSimAt": "#simulador/juderia/juderia-rams"
+      },
+      {
+        "id": "juderia-antigons",
+        "openingSimAt": "#simulador/juderia/juderia-antigons"
+      },
+      {
+        "id": "juderia-casas",
+        "openingSimAt": "#simulador/juderia/juderia-casas"
+      },
+      {
+        "id": "juderia-sinagoga",
+        "openingSimAt": "#simulador/juderia/juderia-sinagoga"
+      },
+      {
+        "id": "juderia-berenguer",
+        "openingSimAt": "#simulador/juderia/juderia-berenguer"
+      },
+      {
+        "id": "juderia-micve",
+        "openingSimAt": "#simulador/juderia/juderia-micve"
+      },
+      {
+        "id": "juderia-museo",
+        "openingSimAt": "#simulador/juderia/juderia-museo"
+      },
+      {
+        "id": "juderia-arco-museo",
+        "openingSimAt": "#simulador/juderia/juderia-arco-museo"
+      },
+      {
+        "id": "juderia-teatro",
+        "openingSimAt": "#simulador/juderia/juderia-teatro"
+      },
+      {
+        "id": "juderia-refugio",
+        "openingSimAt": "#simulador/juderia/juderia-refugio"
+      },
+      {
+        "id": "juderia-memoria",
+        "openingSimAt": "#simulador/juderia/juderia-memoria"
+      }
+    ],
+    "completionRoute": "#juderia"
+  },
+  "simulator": {
+    "startingRoute": "juderia-portalet",
+    "engine": "WebGL2",
+    "mode": "real change handler; synchronous selection and camera commands in the running simulator",
+    "stops": [
+      {
+        "id": "juderia-conjunto",
+        "status": "juderia-conjunto",
+        "stop": "juderia-conjunto",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-conjunto",
+        "sim": "#simulador/juderia/juderia-conjunto"
+      },
+      {
+        "id": "juderia-portalet",
+        "status": "juderia-portalet",
+        "stop": "juderia-portalet",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-portalet",
+        "sim": "#simulador/juderia/juderia-portalet"
+      },
+      {
+        "id": "juderia-dovelas",
+        "status": "juderia-dovelas",
+        "stop": "juderia-dovelas",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-dovelas",
+        "sim": "#simulador/juderia/juderia-dovelas"
+      },
+      {
+        "id": "juderia-sang-vella",
+        "status": "juderia-sang-vella",
+        "stop": "juderia-sang-vella",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-sang-vella",
+        "sim": "#simulador/juderia/juderia-sang-vella"
+      },
+      {
+        "id": "juderia-segovia",
+        "status": "juderia-segovia",
+        "stop": "juderia-segovia",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-segovia",
+        "sim": "#simulador/juderia/juderia-segovia"
+      },
+      {
+        "id": "juderia-rams",
+        "status": "juderia-rams",
+        "stop": "juderia-rams",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-rams",
+        "sim": "#simulador/juderia/juderia-rams"
+      },
+      {
+        "id": "juderia-antigons",
+        "status": "juderia-antigons",
+        "stop": "juderia-antigons",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-antigons",
+        "sim": "#simulador/juderia/juderia-antigons"
+      },
+      {
+        "id": "juderia-casas",
+        "status": "juderia-casas",
+        "stop": "juderia-casas",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-casas",
+        "sim": "#simulador/juderia/juderia-casas"
+      },
+      {
+        "id": "juderia-sinagoga",
+        "status": "juderia-sinagoga",
+        "stop": "juderia-sinagoga",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-sinagoga",
+        "sim": "#simulador/juderia/juderia-sinagoga"
+      },
+      {
+        "id": "juderia-berenguer",
+        "status": "juderia-berenguer",
+        "stop": "juderia-berenguer",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-berenguer",
+        "sim": "#simulador/juderia/juderia-berenguer"
+      },
+      {
+        "id": "juderia-micve",
+        "status": "juderia-micve",
+        "stop": "juderia-micve",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-micve",
+        "sim": "#simulador/juderia/juderia-micve"
+      },
+      {
+        "id": "juderia-museo",
+        "status": "juderia-museo",
+        "stop": "juderia-museo",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-museo",
+        "sim": "#simulador/juderia/juderia-museo"
+      },
+      {
+        "id": "juderia-arco-museo",
+        "status": "juderia-arco-museo",
+        "stop": "juderia-arco-museo",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-arco-museo",
+        "sim": "#simulador/juderia/juderia-arco-museo"
+      },
+      {
+        "id": "juderia-teatro",
+        "status": "juderia-teatro",
+        "stop": "juderia-teatro",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-teatro",
+        "sim": "#simulador/juderia/juderia-teatro"
+      },
+      {
+        "id": "juderia-refugio",
+        "status": "juderia-refugio",
+        "stop": "juderia-refugio",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-refugio",
+        "sim": "#simulador/juderia/juderia-refugio"
+      },
+      {
+        "id": "juderia-memoria",
+        "status": "juderia-memoria",
+        "stop": "juderia-memoria",
+        "selected": "juderia",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#juderia/juderia-memoria",
+        "sim": "#simulador/juderia/juderia-memoria"
+      }
+    ],
+    "issues": [],
+    "pageErrors": []
+  },
+  "mobileEmulation": {
+    "ready": true,
+    "presentation": "atlas-movil",
+    "mode": "3d",
+    "selected": "juderia",
+    "stop": "juderia-portalet",
+    "places": 37,
+    "graphics": {
+      "backend": "Canvas 2D · proyección de malla",
+      "triangleCount": 1350,
+      "profile": "móvil"
+    },
+    "mobileOptions": 16,
+    "planAndMeshSameStop": true,
+    "meshBytes": 12262,
+    "stage": "visita03-cierre"
+  },
+  "retainedPavementRaster": {
+    "width": 438,
+    "height": 675,
+    "metres": 0.32,
+    "coverage": 28561,
+    "triangles": 3434,
+    "left": 3337,
+    "top": -673,
+    "hash": "bea2a663cea5d4d54433c3887a2ba835c9717883be7b2dd3d2b63d42aa57df0c"
+  },
+  "walkCheck": {
+    "coverage": "Seven modelled street-axis segments; not a physical accessibility survey",
+    "passed": 189,
+    "points": [
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3423.087430644431,
+          -564.7872970215976
+        ],
+        "metres": 0,
+        "x": 3423.087430644431,
+        "z": -564.7872970215976,
+        "feet": 66.07000000000001,
+        "safe": true,
+        "pavement": 66.07000000000001
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3422.706291264893,
+          -563.4368574339896
+        ],
+        "metres": 1.4031943223992187,
+        "x": 3422.706291264893,
+        "z": -563.4368574339896,
+        "feet": 66.25,
+        "safe": true,
+        "pavement": 66.25
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3422.3251518853554,
+          -562.0864178463817
+        ],
+        "metres": 2.8063886447984374,
+        "x": 3422.3251518853554,
+        "z": -562.0864178463817,
+        "feet": 66.38,
+        "safe": true,
+        "pavement": 66.38
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3421.944012505817,
+          -560.7359782587737
+        ],
+        "metres": 4.209582967197656,
+        "x": 3421.944012505817,
+        "z": -560.7359782587737,
+        "feet": 66.51,
+        "safe": true,
+        "pavement": 66.51
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3421.562873126279,
+          -559.3855386711657
+        ],
+        "metres": 5.612777289596875,
+        "x": 3421.562873126279,
+        "z": -559.3855386711657,
+        "feet": 66.73,
+        "safe": true,
+        "pavement": 66.73
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3421.1817337467414,
+          -558.0350990835577
+        ],
+        "metres": 7.015971611996094,
+        "x": 3421.1817337467414,
+        "z": -558.0350990835577,
+        "feet": 66.92,
+        "safe": true,
+        "pavement": 66.92
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3420.8005943672033,
+          -556.6846594959497
+        ],
+        "metres": 8.419165934395313,
+        "x": 3420.8005943672033,
+        "z": -556.6846594959497,
+        "feet": 67.24,
+        "safe": true,
+        "pavement": 67.24
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3420.6137178527715,
+          -555.2748392421054
+        ],
+        "metres": 9.841317817914083,
+        "x": 3420.6137178527715,
+        "z": -555.2748392421054,
+        "feet": 67.4,
+        "safe": true,
+        "pavement": 67.4
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3420.4268413383397,
+          -553.865018988261
+        ],
+        "metres": 11.263469701432854,
+        "x": 3420.4268413383397,
+        "z": -553.865018988261,
+        "feet": 67.74,
+        "safe": true,
+        "pavement": 67.74
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3420.239964823908,
+          -552.4551987344166
+        ],
+        "metres": 12.685621584951623,
+        "x": 3420.239964823908,
+        "z": -552.4551987344166,
+        "feet": 67.93,
+        "safe": true,
+        "pavement": 67.93
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3420.053088309476,
+          -551.0453784805723
+        ],
+        "metres": 14.107773468470395,
+        "x": 3420.053088309476,
+        "z": -551.0453784805723,
+        "feet": 68.25,
+        "safe": true,
+        "pavement": 68.25
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3419.8662117950444,
+          -549.6355582267279
+        ],
+        "metres": 15.529925351989164,
+        "x": 3419.8662117950444,
+        "z": -549.6355582267279,
+        "feet": 68.53,
+        "safe": true,
+        "pavement": 68.53
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3419.6793352806126,
+          -548.2257379728835
+        ],
+        "metres": 16.952077235507936,
+        "x": 3419.6793352806126,
+        "z": -548.2257379728835,
+        "feet": 68.66,
+        "safe": true,
+        "pavement": 68.66
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3419.492458766181,
+          -546.8159177190391
+        ],
+        "metres": 18.374229119026705,
+        "x": 3419.492458766181,
+        "z": -546.8159177190391,
+        "feet": 68.94,
+        "safe": true,
+        "pavement": 68.94
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3419.305582251749,
+          -545.4060974651948
+        ],
+        "metres": 19.796381002545473,
+        "x": 3419.305582251749,
+        "z": -545.4060974651948,
+        "feet": 68.99,
+        "safe": true,
+        "pavement": 68.99
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3418.9236439729075,
+          -543.8865885986015
+        ],
+        "metres": 21.363156048459786,
+        "x": 3418.9236439729075,
+        "z": -543.8865885986015,
+        "feet": 69.16,
+        "safe": true,
+        "pavement": 69.16
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3418.5417056940664,
+          -542.3670797320083
+        ],
+        "metres": 22.929931094374098,
+        "x": 3418.5417056940664,
+        "z": -542.3670797320083,
+        "feet": 69.42,
+        "safe": true,
+        "pavement": 69.42
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3418.159767415225,
+          -540.847570865415
+        ],
+        "metres": 24.496706140288413,
+        "x": 3418.159767415225,
+        "z": -540.847570865415,
+        "feet": 69.52,
+        "safe": true,
+        "pavement": 69.52
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3417.7778291363834,
+          -539.3280619988218
+        ],
+        "metres": 26.063481186202726,
+        "x": 3417.7778291363834,
+        "z": -539.3280619988218,
+        "feet": 69.58,
+        "safe": true,
+        "pavement": 69.58
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3417.395890857542,
+          -537.8085531322286
+        ],
+        "metres": 27.63025623211704,
+        "x": 3417.395890857542,
+        "z": -537.8085531322286,
+        "feet": 69.62,
+        "safe": true,
+        "pavement": 69.62
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3417.013952578701,
+          -536.2890442656353
+        ],
+        "metres": 29.197031278031353,
+        "x": 3417.013952578701,
+        "z": -536.2890442656353,
+        "feet": 69.62,
+        "safe": true,
+        "pavement": 69.62
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3416.6320142998593,
+          -534.7695353990421
+        ],
+        "metres": 30.763806323945666,
+        "x": 3416.6320142998593,
+        "z": -534.7695353990421,
+        "feet": 69.73,
+        "safe": true,
+        "pavement": 69.73
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3416.2718949611067,
+          -533.3015879032513
+        ],
+        "metres": 32.27528103049627,
+        "x": 3416.2718949611067,
+        "z": -533.3015879032513,
+        "feet": 69.82000000000001,
+        "safe": true,
+        "pavement": 69.82000000000001
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3415.911775622354,
+          -531.8336404074604
+        ],
+        "metres": 33.78675573704687,
+        "x": 3415.911775622354,
+        "z": -531.8336404074604,
+        "feet": 69.98,
+        "safe": true,
+        "pavement": 69.98
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3415.551656283601,
+          -530.3656929116696
+        ],
+        "metres": 35.29823044359746,
+        "x": 3415.551656283601,
+        "z": -530.3656929116696,
+        "feet": 70.21000000000001,
+        "safe": true,
+        "pavement": 70.21000000000001
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3415.1915369448484,
+          -528.8977454158788
+        ],
+        "metres": 36.80970515014806,
+        "x": 3415.1915369448484,
+        "z": -528.8977454158788,
+        "feet": 70.46000000000001,
+        "safe": true,
+        "pavement": 70.46000000000001
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3414.831417606096,
+          -527.4297979200879
+        ],
+        "metres": 38.32117985669866,
+        "x": 3414.831417606096,
+        "z": -527.4297979200879,
+        "feet": 70.7,
+        "safe": true,
+        "pavement": 70.7
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3414.471298267343,
+          -525.9618504242972
+        ],
+        "metres": 39.832654563249264,
+        "x": 3414.471298267343,
+        "z": -525.9618504242972,
+        "feet": 71,
+        "safe": true,
+        "pavement": 71
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3414.1111789285906,
+          -524.4939029285064
+        ],
+        "metres": 41.344129269799865,
+        "x": 3414.1111789285906,
+        "z": -524.4939029285064,
+        "feet": 71.36,
+        "safe": true,
+        "pavement": 71.36
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3413.7510595898375,
+          -523.0259554327155
+        ],
+        "metres": 42.855603976350466,
+        "x": 3413.7510595898375,
+        "z": -523.0259554327155,
+        "feet": 71.62,
+        "safe": true,
+        "pavement": 71.62
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3413.390940251085,
+          -521.5580079369247
+        ],
+        "metres": 44.36707868290106,
+        "x": 3413.390940251085,
+        "z": -521.5580079369247,
+        "feet": 71.93,
+        "safe": true,
+        "pavement": 71.93
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3413.0308209123323,
+          -520.0900604411339
+        ],
+        "metres": 45.87855338945166,
+        "x": 3413.0308209123323,
+        "z": -520.0900604411339,
+        "feet": 72.14,
+        "safe": true,
+        "pavement": 72.14
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3412.6707015735797,
+          -518.622112945343
+        ],
+        "metres": 47.390028096002254,
+        "x": 3412.6707015735797,
+        "z": -518.622112945343,
+        "feet": 72.39,
+        "safe": true,
+        "pavement": 72.39
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3412.310582234827,
+          -517.1541654495522
+        ],
+        "metres": 48.901502802552855,
+        "x": 3412.310582234827,
+        "z": -517.1541654495522,
+        "feet": 72.62,
+        "safe": true,
+        "pavement": 72.62
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3411.950462896074,
+          -515.6862179537615
+        ],
+        "metres": 50.412977509103456,
+        "x": 3411.950462896074,
+        "z": -515.6862179537615,
+        "feet": 72.81,
+        "safe": true,
+        "pavement": 72.81
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3411.5903435573214,
+          -514.2182704579706
+        ],
+        "metres": 51.92445221565406,
+        "x": 3411.5903435573214,
+        "z": -514.2182704579706,
+        "feet": 73.01,
+        "safe": true,
+        "pavement": 73.01
+      },
+      {
+        "road": "163560098",
+        "name": "Calle Segovia",
+        "point": [
+          3411.2302242185688,
+          -512.7503229621798
+        ],
+        "metres": 53.43592692220466,
+        "x": 3411.2302242185688,
+        "z": -512.7503229621798,
+        "feet": 73.11,
+        "safe": true,
+        "pavement": 73.11
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3359.222794975154,
+          -544.0049821436405
+        ],
+        "metres": 0,
+        "x": 3359.222794975154,
+        "z": -544.0049821436405,
+        "feet": 74.63,
+        "safe": true,
+        "pavement": 74.63
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3359.9862492917746,
+          -545.2295205879491
+        ],
+        "metres": 1.4430373852246814,
+        "x": 3359.9862492917746,
+        "z": -545.2295205879491,
+        "feet": 74.46000000000001,
+        "safe": true,
+        "pavement": 74.46000000000001
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3360.749703608395,
+          -546.4540590322576
+        ],
+        "metres": 2.886074770449363,
+        "x": 3360.749703608395,
+        "z": -546.4540590322576,
+        "feet": 74.32000000000001,
+        "safe": true,
+        "pavement": 74.32000000000001
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3361.5131579250155,
+          -547.6785974765662
+        ],
+        "metres": 4.329112155674045,
+        "x": 3361.5131579250155,
+        "z": -547.6785974765662,
+        "feet": 74.14,
+        "safe": true,
+        "pavement": 74.14
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3362.276612241636,
+          -548.9031359208748
+        ],
+        "metres": 5.772149540898726,
+        "x": 3362.276612241636,
+        "z": -548.9031359208748,
+        "feet": 74.01,
+        "safe": true,
+        "pavement": 74.01
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3363.0400665582565,
+          -550.1276743651833
+        ],
+        "metres": 7.2151869261234065,
+        "x": 3363.0400665582565,
+        "z": -550.1276743651833,
+        "feet": 73.92,
+        "safe": true,
+        "pavement": 73.92
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3363.803520874877,
+          -551.3522128094919
+        ],
+        "metres": 8.65822431134809,
+        "x": 3363.803520874877,
+        "z": -551.3522128094919,
+        "feet": 73.84,
+        "safe": true,
+        "pavement": 73.84
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3364.5669751914975,
+          -552.5767512538005
+        ],
+        "metres": 10.10126169657277,
+        "x": 3364.5669751914975,
+        "z": -552.5767512538005,
+        "feet": 73.76,
+        "safe": true,
+        "pavement": 73.76
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3365.330429508118,
+          -553.801289698109
+        ],
+        "metres": 11.544299081797451,
+        "x": 3365.330429508118,
+        "z": -553.801289698109,
+        "feet": 73.68,
+        "safe": true,
+        "pavement": 73.68
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3365.5730973953614,
+          -554.5753094814718
+        ],
+        "metres": 12.355467577571362,
+        "x": 3365.5730973953614,
+        "z": -554.5753094814718,
+        "feet": 73.64,
+        "safe": true,
+        "pavement": 73.64
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3366.0892986327644,
+          -556.011509916652
+        ],
+        "metres": 13.881618096854465,
+        "x": 3366.0892986327644,
+        "z": -556.011509916652,
+        "feet": 73.49,
+        "safe": true,
+        "pavement": 73.49
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3366.605499870167,
+          -557.4477103518323
+        ],
+        "metres": 15.407768616137568,
+        "x": 3366.605499870167,
+        "z": -557.4477103518323,
+        "feet": 73.43,
+        "safe": true,
+        "pavement": 73.43
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3367.12170110757,
+          -558.8839107870124
+        ],
+        "metres": 16.93391913542067,
+        "x": 3367.12170110757,
+        "z": -558.8839107870124,
+        "feet": 73.32000000000001,
+        "safe": true,
+        "pavement": 73.32000000000001
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3367.6379023449726,
+          -560.3201112221926
+        ],
+        "metres": 18.460069654703773,
+        "x": 3367.6379023449726,
+        "z": -560.3201112221926,
+        "feet": 73.21000000000001,
+        "safe": true,
+        "pavement": 73.21000000000001
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3368.1541035823757,
+          -561.7563116573729
+        ],
+        "metres": 19.986220173986876,
+        "x": 3368.1541035823757,
+        "z": -561.7563116573729,
+        "feet": 73.10000000000001,
+        "safe": true,
+        "pavement": 73.10000000000001
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3368.6703048197787,
+          -563.1925120925531
+        ],
+        "metres": 21.51237069326998,
+        "x": 3368.6703048197787,
+        "z": -563.1925120925531,
+        "feet": 73.01,
+        "safe": true,
+        "pavement": 73.01
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3369.1865060571813,
+          -564.6287125277333
+        ],
+        "metres": 23.038521212553082,
+        "x": 3369.1865060571813,
+        "z": -564.6287125277333,
+        "feet": 72.91,
+        "safe": true,
+        "pavement": 72.91
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3369.7027072945843,
+          -566.0649129629135
+        ],
+        "metres": 24.564671731836185,
+        "x": 3369.7027072945843,
+        "z": -566.0649129629135,
+        "feet": 72.78,
+        "safe": true,
+        "pavement": 72.78
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3370.218908531987,
+          -567.5011133980937
+        ],
+        "metres": 26.090822251119288,
+        "x": 3370.218908531987,
+        "z": -567.5011133980937,
+        "feet": 72.56,
+        "safe": true,
+        "pavement": 72.56
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3370.73510976939,
+          -568.937313833274
+        ],
+        "metres": 27.61697277040239,
+        "x": 3370.73510976939,
+        "z": -568.937313833274,
+        "feet": 72.35000000000001,
+        "safe": true,
+        "pavement": 72.35000000000001
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3371.251311006793,
+          -570.3735142684542
+        ],
+        "metres": 29.143123289685498,
+        "x": 3371.251311006793,
+        "z": -570.3735142684542,
+        "feet": 72.11,
+        "safe": true,
+        "pavement": 72.11
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3371.7675122441956,
+          -571.8097147036344
+        ],
+        "metres": 30.669273808968597,
+        "x": 3371.7675122441956,
+        "z": -571.8097147036344,
+        "feet": 71.94,
+        "safe": true,
+        "pavement": 71.94
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3372.2837134815986,
+          -573.2459151388146
+        ],
+        "metres": 32.195424328251704,
+        "x": 3372.2837134815986,
+        "z": -573.2459151388146,
+        "feet": 71.79,
+        "safe": true,
+        "pavement": 71.79
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3372.799914719001,
+          -574.6821155739948
+        ],
+        "metres": 33.721574847534804,
+        "x": 3372.799914719001,
+        "z": -574.6821155739948,
+        "feet": 71.68,
+        "safe": true,
+        "pavement": 71.68
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3373.3161159564042,
+          -576.118316009175
+        ],
+        "metres": 35.2477253668179,
+        "x": 3373.3161159564042,
+        "z": -576.118316009175,
+        "feet": 71.51,
+        "safe": true,
+        "pavement": 71.51
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3373.8323171938073,
+          -577.5545164443553
+        ],
+        "metres": 36.77387588610101,
+        "x": 3373.8323171938073,
+        "z": -577.5545164443553,
+        "feet": 71.37,
+        "safe": true,
+        "pavement": 71.37
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3374.34851843121,
+          -578.9907168795355
+        ],
+        "metres": 38.30002640538411,
+        "x": 3374.34851843121,
+        "z": -578.9907168795355,
+        "feet": 71.22,
+        "safe": true,
+        "pavement": 71.22
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3374.864719668613,
+          -580.4269173147156
+        ],
+        "metres": 39.826176924667216,
+        "x": 3374.864719668613,
+        "z": -580.4269173147156,
+        "feet": 71.03,
+        "safe": true,
+        "pavement": 71.03
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3375.3809209060155,
+          -581.8631177498959
+        ],
+        "metres": 41.352327443950315,
+        "x": 3375.3809209060155,
+        "z": -581.8631177498959,
+        "feet": 70.85000000000001,
+        "safe": true,
+        "pavement": 70.85000000000001
+      },
+      {
+        "road": "163560105",
+        "name": "Calle de los Ramos",
+        "point": [
+          3375.8971221434185,
+          -583.2993181850761
+        ],
+        "metres": 42.87847796323342,
+        "x": 3375.8971221434185,
+        "z": -583.2993181850761,
+        "feet": 70.66,
+        "safe": true,
+        "pavement": 70.66
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3429.271025967784,
+          -587.3524703755975
+        ],
+        "metres": 0,
+        "x": 3429.271025967784,
+        "z": -587.3524703755975,
+        "feet": 62.77,
+        "safe": true,
+        "pavement": 62.77
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3428.293681588443,
+          -588.4939017117024
+        ],
+        "metres": 1.5026867707117282,
+        "x": 3428.293681588443,
+        "z": -588.4939017117024,
+        "feet": 62.870000000000005,
+        "safe": true,
+        "pavement": 62.870000000000005
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3427.3163372091017,
+          -589.6353330478072
+        ],
+        "metres": 3.0053735414234564,
+        "x": 3427.3163372091017,
+        "z": -589.6353330478072,
+        "feet": 62.97,
+        "safe": true,
+        "pavement": 62.97
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3426.3389928297606,
+          -590.7767643839121
+        ],
+        "metres": 4.508060312135184,
+        "x": 3426.3389928297606,
+        "z": -590.7767643839121,
+        "feet": 63.04,
+        "safe": true,
+        "pavement": 63.04
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3425.361648450419,
+          -591.9181957200169
+        ],
+        "metres": 6.010747082846913,
+        "x": 3425.361648450419,
+        "z": -591.9181957200169,
+        "feet": 63.11,
+        "safe": true,
+        "pavement": 63.11
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3424.384304071078,
+          -593.0596270561218
+        ],
+        "metres": 7.513433853558641,
+        "x": 3424.384304071078,
+        "z": -593.0596270561218,
+        "feet": 63.160000000000004,
+        "safe": true,
+        "pavement": 63.160000000000004
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3423.4942878622796,
+          -594.1525990054012
+        ],
+        "metres": 8.922943177343228,
+        "x": 3423.4942878622796,
+        "z": -594.1525990054012,
+        "feet": 63.21,
+        "safe": true,
+        "pavement": 63.21
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3422.6042716534807,
+          -595.2455709546805
+        ],
+        "metres": 10.332452501127818,
+        "x": 3422.6042716534807,
+        "z": -595.2455709546805,
+        "feet": 63.190000000000005,
+        "safe": true,
+        "pavement": 63.190000000000005
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3421.7142554446823,
+          -596.3385429039597
+        ],
+        "metres": 11.741961824912405,
+        "x": 3421.7142554446823,
+        "z": -596.3385429039597,
+        "feet": 63.160000000000004,
+        "safe": true,
+        "pavement": 63.160000000000004
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3420.8242392358834,
+          -597.431514853239
+        ],
+        "metres": 13.151471148696995,
+        "x": 3420.8242392358834,
+        "z": -597.431514853239,
+        "feet": 63.09,
+        "safe": true,
+        "pavement": 63.09
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3419.934223027085,
+          -598.5244868025184
+        ],
+        "metres": 14.560980472481582,
+        "x": 3419.934223027085,
+        "z": -598.5244868025184,
+        "feet": 62.99,
+        "safe": true,
+        "pavement": 62.99
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3418.74379236307,
+          -599.5016760610044
+        ],
+        "metres": 16.10111813279889,
+        "x": 3418.74379236307,
+        "z": -599.5016760610044,
+        "feet": 62.92,
+        "safe": true,
+        "pavement": 62.92
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3417.553361699055,
+          -600.4788653194904
+        ],
+        "metres": 17.641255793116205,
+        "x": 3417.553361699055,
+        "z": -600.4788653194904,
+        "feet": 62.84,
+        "safe": true,
+        "pavement": 62.84
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3416.3629310350398,
+          -601.4560545779765
+        ],
+        "metres": 19.181393453433515,
+        "x": 3416.3629310350398,
+        "z": -601.4560545779765,
+        "feet": 62.77,
+        "safe": true,
+        "pavement": 62.77
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3415.172500371025,
+          -602.4332438364625
+        ],
+        "metres": 20.721531113750828,
+        "x": 3415.172500371025,
+        "z": -602.4332438364625,
+        "feet": 62.72,
+        "safe": true,
+        "pavement": 62.72
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3413.98206970701,
+          -603.4104330949485
+        ],
+        "metres": 22.261668774068138,
+        "x": 3413.98206970701,
+        "z": -603.4104330949485,
+        "feet": 62.68,
+        "safe": true,
+        "pavement": 62.68
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3412.5096245665336,
+          -603.6736767085802
+        ],
+        "metres": 23.75746016722101,
+        "x": 3412.5096245665336,
+        "z": -603.6736767085802,
+        "feet": 62.730000000000004,
+        "safe": true,
+        "pavement": 62.730000000000004
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3411.0371794260573,
+          -603.9369203222117
+        ],
+        "metres": 25.25325156037388,
+        "x": 3411.0371794260573,
+        "z": -603.9369203222117,
+        "feet": 62.83,
+        "safe": true,
+        "pavement": 62.83
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3409.564734285581,
+          -604.2001639358433
+        ],
+        "metres": 26.74904295352675,
+        "x": 3409.564734285581,
+        "z": -604.2001639358433,
+        "feet": 63.04,
+        "safe": true,
+        "pavement": 63.04
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3408.0922891451046,
+          -604.4634075494749
+        ],
+        "metres": 28.24483434667962,
+        "x": 3408.0922891451046,
+        "z": -604.4634075494749,
+        "feet": 63.22,
+        "safe": true,
+        "pavement": 63.22
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3406.6198440046282,
+          -604.7266511631066
+        ],
+        "metres": 29.740625739832495,
+        "x": 3406.6198440046282,
+        "z": -604.7266511631066,
+        "feet": 63.4,
+        "safe": true,
+        "pavement": 63.4
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3405.147398864152,
+          -604.9898947767381
+        ],
+        "metres": 31.236417132985366,
+        "x": 3405.147398864152,
+        "z": -604.9898947767381,
+        "feet": 63.550000000000004,
+        "safe": true,
+        "pavement": 63.550000000000004
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3403.6749537236756,
+          -605.2531383903697
+        ],
+        "metres": 32.73220852613824,
+        "x": 3403.6749537236756,
+        "z": -605.2531383903697,
+        "feet": 63.67,
+        "safe": true,
+        "pavement": 63.67
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3402.459513800626,
+          -605.5551350880414
+        ],
+        "metres": 33.98460471423009,
+        "x": 3402.459513800626,
+        "z": -605.5551350880414,
+        "feet": 63.78,
+        "safe": true,
+        "pavement": 63.78
+      },
+      {
+        "road": "163560122",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3401.2440738775767,
+          -605.8571317857131
+        ],
+        "metres": 35.23700090232193,
+        "x": 3401.2440738775767,
+        "z": -605.8571317857131,
+        "feet": 63.92,
+        "safe": true,
+        "pavement": 63.92
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3375.8971221434185,
+          -583.2993181850761
+        ],
+        "metres": 0,
+        "x": 3375.8971221434185,
+        "z": -583.2993181850761,
+        "feet": 70.66,
+        "safe": true,
+        "pavement": 70.66
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3374.461537567821,
+          -583.8298216024414
+        ],
+        "metres": 1.5304695193076165,
+        "x": 3374.461537567821,
+        "z": -583.8298216024414,
+        "feet": 70.81,
+        "safe": true,
+        "pavement": 70.81
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3373.0259529922237,
+          -584.3603250198066
+        ],
+        "metres": 3.060939038615233,
+        "x": 3373.0259529922237,
+        "z": -584.3603250198066,
+        "feet": 70.95,
+        "safe": true,
+        "pavement": 70.95
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3371.590368416626,
+          -584.8908284371719
+        ],
+        "metres": 4.59140855792285,
+        "x": 3371.590368416626,
+        "z": -584.8908284371719,
+        "feet": 71,
+        "safe": true,
+        "pavement": 71
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3370.1547838410283,
+          -585.4213318545371
+        ],
+        "metres": 6.121878077230466,
+        "x": 3370.1547838410283,
+        "z": -585.4213318545371,
+        "feet": 70.9,
+        "safe": true,
+        "pavement": 70.9
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3368.719199265431,
+          -585.9518352719024
+        ],
+        "metres": 7.652347596538083,
+        "x": 3368.719199265431,
+        "z": -585.9518352719024,
+        "feet": 70.77,
+        "safe": true,
+        "pavement": 70.77
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3367.2836146898335,
+          -586.4823386892676
+        ],
+        "metres": 9.1828171158457,
+        "x": 3367.2836146898335,
+        "z": -586.4823386892676,
+        "feet": 70.53,
+        "safe": true,
+        "pavement": 70.53
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3366.328743367849,
+          -585.2353250015294
+        ],
+        "metres": 10.753429219121122,
+        "x": 3366.328743367849,
+        "z": -585.2353250015294,
+        "feet": 70.4,
+        "safe": true,
+        "pavement": 70.4
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3365.373872045864,
+          -583.9883113137912
+        ],
+        "metres": 12.324041322396543,
+        "x": 3365.373872045864,
+        "z": -583.9883113137912,
+        "feet": 70.24,
+        "safe": true,
+        "pavement": 70.24
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3364.4190007238794,
+          -582.741297626053
+        ],
+        "metres": 13.894653425671965,
+        "x": 3364.4190007238794,
+        "z": -582.741297626053,
+        "feet": 70.09,
+        "safe": true,
+        "pavement": 70.09
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3363.4641294018948,
+          -581.4942839383148
+        ],
+        "metres": 15.465265528947388,
+        "x": 3363.4641294018948,
+        "z": -581.4942839383148,
+        "feet": 70.02,
+        "safe": true,
+        "pavement": 70.02
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3362.50925807991,
+          -580.2472702505765
+        ],
+        "metres": 17.035877632222807,
+        "x": 3362.50925807991,
+        "z": -580.2472702505765,
+        "feet": 69.96000000000001,
+        "safe": true,
+        "pavement": 69.96000000000001
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3361.5543867579254,
+          -579.0002565628383
+        ],
+        "metres": 18.60648973549823,
+        "x": 3361.5543867579254,
+        "z": -579.0002565628383,
+        "feet": 69.89,
+        "safe": true,
+        "pavement": 69.89
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3360.5995154359407,
+          -577.7532428751001
+        ],
+        "metres": 20.177101838773652,
+        "x": 3360.5995154359407,
+        "z": -577.7532428751001,
+        "feet": 69.89,
+        "safe": true,
+        "pavement": 69.89
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3359.644644113956,
+          -576.5062291873619
+        ],
+        "metres": 21.747713942049074,
+        "x": 3359.644644113956,
+        "z": -576.5062291873619,
+        "feet": 69.87,
+        "safe": true,
+        "pavement": 69.87
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3358.5689667177503,
+          -575.8097098758444
+        ],
+        "metres": 23.029205655648774,
+        "x": 3358.5689667177503,
+        "z": -575.8097098758444,
+        "feet": 69.78,
+        "safe": true,
+        "pavement": 69.78
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3357.4932893215446,
+          -575.1131905643269
+        ],
+        "metres": 24.310697369248476,
+        "x": 3357.4932893215446,
+        "z": -575.1131905643269,
+        "feet": 69.73,
+        "safe": true,
+        "pavement": 69.73
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3356.417611925339,
+          -574.4166712528095
+        ],
+        "metres": 25.592189082848176,
+        "x": 3356.417611925339,
+        "z": -574.4166712528095,
+        "feet": 69.67,
+        "safe": true,
+        "pavement": 69.67
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3355.341934529133,
+          -573.720151941292
+        ],
+        "metres": 26.87368079644788,
+        "x": 3355.341934529133,
+        "z": -573.720151941292,
+        "feet": 69.62,
+        "safe": true,
+        "pavement": 69.62
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3353.9120078179985,
+          -573.577803461088
+        ],
+        "metres": 28.310675399441436,
+        "x": 3353.9120078179985,
+        "z": -573.577803461088,
+        "feet": 69.35000000000001,
+        "safe": true,
+        "pavement": 69.35000000000001
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3352.482081106864,
+          -573.4354549808842
+        ],
+        "metres": 29.747670002434994,
+        "x": 3352.482081106864,
+        "z": -573.4354549808842,
+        "feet": 69.23,
+        "safe": true,
+        "pavement": 69.23
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3351.0521543957293,
+          -573.2931065006802
+        ],
+        "metres": 31.18466460542855,
+        "x": 3351.0521543957293,
+        "z": -573.2931065006802,
+        "feet": 68.91,
+        "safe": true,
+        "pavement": 68.91
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3349.6222276845947,
+          -573.1507580204764
+        ],
+        "metres": 32.62165920842211,
+        "x": 3349.6222276845947,
+        "z": -573.1507580204764,
+        "feet": 68.73,
+        "safe": true,
+        "pavement": 68.73
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3348.19230097346,
+          -573.0084095402724
+        ],
+        "metres": 34.05865381141567,
+        "x": 3348.19230097346,
+        "z": -573.0084095402724,
+        "feet": 68.46000000000001,
+        "safe": true,
+        "pavement": 68.46000000000001
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3346.7623742623255,
+          -572.8660610600685
+        ],
+        "metres": 35.49564841440923,
+        "x": 3346.7623742623255,
+        "z": -572.8660610600685,
+        "feet": 68.25,
+        "safe": true,
+        "pavement": 68.25
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3345.332447551191,
+          -572.7237125798646
+        ],
+        "metres": 36.93264301740278,
+        "x": 3345.332447551191,
+        "z": -572.7237125798646,
+        "feet": 68.07000000000001,
+        "safe": true,
+        "pavement": 68.07000000000001
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3343.9025208400562,
+          -572.5813640996607
+        ],
+        "metres": 38.36963762039635,
+        "x": 3343.9025208400562,
+        "z": -572.5813640996607,
+        "feet": 67.74,
+        "safe": true,
+        "pavement": 67.74
+      },
+      {
+        "road": "163560125-fragment-0",
+        "name": "Calle de los Ramos",
+        "point": [
+          3342.4725941289216,
+          -572.4390156194568
+        ],
+        "metres": 39.806632223389904,
+        "x": 3342.4725941289216,
+        "z": -572.4390156194568,
+        "feet": 67.55,
+        "safe": true,
+        "pavement": 67.55
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3451.980554605252,
+          -582.2418707609177
+        ],
+        "metres": 0,
+        "x": 3451.980554605252,
+        "z": -582.2418707609177,
+        "feet": 61.1,
+        "safe": true,
+        "pavement": 61.1
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3450.5915624034824,
+          -582.0385986445472
+        ],
+        "metres": 1.4037873378367711,
+        "x": 3450.5915624034824,
+        "z": -582.0385986445472,
+        "feet": 61.21,
+        "safe": true,
+        "pavement": 61.21
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3449.2025702017127,
+          -581.8353265281767
+        ],
+        "metres": 2.8075746756735422,
+        "x": 3449.2025702017127,
+        "z": -581.8353265281767,
+        "feet": 61.26,
+        "safe": true,
+        "pavement": 61.26
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3447.813577999943,
+          -581.6320544118062
+        ],
+        "metres": 4.211362013510313,
+        "x": 3447.813577999943,
+        "z": -581.6320544118062,
+        "feet": 61.35,
+        "safe": true,
+        "pavement": 61.35
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3446.424585798173,
+          -581.4287822954357
+        ],
+        "metres": 5.6151493513470845,
+        "x": 3446.424585798173,
+        "z": -581.4287822954357,
+        "feet": 61.47,
+        "safe": true,
+        "pavement": 61.47
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3445.1138195662447,
+          -581.4297348385056
+        ],
+        "metres": 6.925915929385255,
+        "x": 3445.1138195662447,
+        "z": -581.4297348385056,
+        "feet": 61.57,
+        "safe": true,
+        "pavement": 61.57
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3443.8030533343167,
+          -581.4306873815755
+        ],
+        "metres": 8.236682507423426,
+        "x": 3443.8030533343167,
+        "z": -581.4306873815755,
+        "feet": 61.660000000000004,
+        "safe": true,
+        "pavement": 61.660000000000004
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3442.492287102388,
+          -581.4316399246454
+        ],
+        "metres": 9.547449085461597,
+        "x": 3442.492287102388,
+        "z": -581.4316399246454,
+        "feet": 61.81,
+        "safe": true,
+        "pavement": 61.81
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3441.2038748998116,
+          -581.733267821682
+        ],
+        "metres": 10.870697131754769,
+        "x": 3441.2038748998116,
+        "z": -581.733267821682,
+        "feet": 61.93,
+        "safe": true,
+        "pavement": 61.93
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3439.9154626972354,
+          -582.0348957187185
+        ],
+        "metres": 12.19394517804794,
+        "x": 3439.9154626972354,
+        "z": -582.0348957187185,
+        "feet": 62.01,
+        "safe": true,
+        "pavement": 62.01
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3438.6270504946588,
+          -582.3365236157551
+        ],
+        "metres": 13.517193224341113,
+        "x": 3438.6270504946588,
+        "z": -582.3365236157551,
+        "feet": 62.050000000000004,
+        "safe": true,
+        "pavement": 62.050000000000004
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3437.4503735454346,
+          -582.634136444889
+        ],
+        "metres": 14.730923852981851,
+        "x": 3437.4503735454346,
+        "z": -582.634136444889,
+        "feet": 62.1,
+        "safe": true,
+        "pavement": 62.1
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3436.2736965962104,
+          -582.9317492740229
+        ],
+        "metres": 15.944654481622589,
+        "x": 3436.2736965962104,
+        "z": -582.9317492740229,
+        "feet": 62.15,
+        "safe": true,
+        "pavement": 62.15
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3435.097019646986,
+          -583.2293621031567
+        ],
+        "metres": 17.158385110263325,
+        "x": 3435.097019646986,
+        "z": -583.2293621031567,
+        "feet": 62.22,
+        "safe": true,
+        "pavement": 62.22
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3433.920342697762,
+          -583.5269749322906
+        ],
+        "metres": 18.372115738904064,
+        "x": 3433.920342697762,
+        "z": -583.5269749322906,
+        "feet": 62.34,
+        "safe": true,
+        "pavement": 62.34
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3432.9625834489125,
+          -584.3201157718431
+        ],
+        "metres": 19.615649079881603,
+        "x": 3432.9625834489125,
+        "z": -584.3201157718431,
+        "feet": 62.410000000000004,
+        "safe": true,
+        "pavement": 62.410000000000004
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3432.004824200063,
+          -585.1132566113956
+        ],
+        "metres": 20.85918242085914,
+        "x": 3432.004824200063,
+        "z": -585.1132566113956,
+        "feet": 62.49,
+        "safe": true,
+        "pavement": 62.49
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3431.0470649512135,
+          -585.9063974509481
+        ],
+        "metres": 22.102715761836677,
+        "x": 3431.0470649512135,
+        "z": -585.9063974509481,
+        "feet": 62.59,
+        "safe": true,
+        "pavement": 62.59
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3430.089305702364,
+          -586.6995382905006
+        ],
+        "metres": 23.346249102814213,
+        "x": 3430.089305702364,
+        "z": -586.6995382905006,
+        "feet": 62.71,
+        "safe": true,
+        "pavement": 62.71
+      },
+      {
+        "road": "1365045242",
+        "name": "Calle de la Vieja Sangre",
+        "point": [
+          3429.271025967784,
+          -587.3524703755975
+        ],
+        "metres": 24.393102498363447,
+        "x": 3429.271025967784,
+        "z": -587.3524703755975,
+        "feet": 62.77,
+        "safe": true,
+        "pavement": 62.77
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3429.271025967784,
+          -587.3524703755975
+        ],
+        "metres": 0,
+        "x": 3429.271025967784,
+        "z": -587.3524703755975,
+        "feet": 62.77,
+        "safe": true,
+        "pavement": 62.77
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3428.7615655206027,
+          -585.8925811448134
+        ],
+        "metres": 1.5462297738051543,
+        "x": 3428.7615655206027,
+        "z": -585.8925811448134,
+        "feet": 62.84,
+        "safe": true,
+        "pavement": 62.84
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3428.2521050734213,
+          -584.4326919140294
+        ],
+        "metres": 3.0924595476103085,
+        "x": 3428.2521050734213,
+        "z": -584.4326919140294,
+        "feet": 62.870000000000005,
+        "safe": true,
+        "pavement": 62.870000000000005
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3427.8548224250376,
+          -582.9215076915347
+        ],
+        "metres": 4.6549931494966685,
+        "x": 3427.8548224250376,
+        "z": -582.9215076915347,
+        "feet": 63,
+        "safe": true,
+        "pavement": 63
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3427.4575397766534,
+          -581.4103234690399
+        ],
+        "metres": 6.217526751383029,
+        "x": 3427.4575397766534,
+        "z": -581.4103234690399,
+        "feet": 63.13,
+        "safe": true,
+        "pavement": 63.13
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3427.0602571282698,
+          -579.8991392465451
+        ],
+        "metres": 7.7800603532693895,
+        "x": 3427.0602571282698,
+        "z": -579.8991392465451,
+        "feet": 63.29,
+        "safe": true,
+        "pavement": 63.29
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3426.6629744798856,
+          -578.3879550240504
+        ],
+        "metres": 9.342593955155749,
+        "x": 3426.6629744798856,
+        "z": -578.3879550240504,
+        "feet": 63.51,
+        "safe": true,
+        "pavement": 63.51
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3426.265691831502,
+          -576.8767708015556
+        ],
+        "metres": 10.90512755704211,
+        "x": 3426.265691831502,
+        "z": -576.8767708015556,
+        "feet": 63.79,
+        "safe": true,
+        "pavement": 63.79
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3425.8684091831183,
+          -575.3655865790608
+        ],
+        "metres": 12.467661158928472,
+        "x": 3425.8684091831183,
+        "z": -575.3655865790608,
+        "feet": 64.1,
+        "safe": true,
+        "pavement": 64.1
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3425.471126534734,
+          -573.8544023565662
+        ],
+        "metres": 14.03019476081483,
+        "x": 3425.471126534734,
+        "z": -573.8544023565662,
+        "feet": 64.36,
+        "safe": true,
+        "pavement": 64.36
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3425.0738438863505,
+          -572.3432181340714
+        ],
+        "metres": 15.592728362701191,
+        "x": 3425.0738438863505,
+        "z": -572.3432181340714,
+        "feet": 64.71000000000001,
+        "safe": true,
+        "pavement": 64.71000000000001
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3424.676561237967,
+          -570.8320339115767
+        ],
+        "metres": 17.15526196458755,
+        "x": 3424.676561237967,
+        "z": -570.8320339115767,
+        "feet": 65.06,
+        "safe": true,
+        "pavement": 65.06
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3424.2792785895826,
+          -569.3208496890819
+        ],
+        "metres": 18.71779556647391,
+        "x": 3424.2792785895826,
+        "z": -569.3208496890819,
+        "feet": 65.3,
+        "safe": true,
+        "pavement": 65.3
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3423.881995941199,
+          -567.8096654665871
+        ],
+        "metres": 20.28032916836027,
+        "x": 3423.881995941199,
+        "z": -567.8096654665871,
+        "feet": 65.62,
+        "safe": true,
+        "pavement": 65.62
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3423.484713292815,
+          -566.2984812440924
+        ],
+        "metres": 21.842862770246633,
+        "x": 3423.484713292815,
+        "z": -566.2984812440924,
+        "feet": 65.87,
+        "safe": true,
+        "pavement": 65.87
+      },
+      {
+        "road": "1365045243",
+        "name": "Calle Segovia",
+        "point": [
+          3423.087430644431,
+          -564.7872970215976
+        ],
+        "metres": 23.40539637213299,
+        "x": 3423.087430644431,
+        "z": -564.7872970215976,
+        "feet": 66.07000000000001,
+        "safe": true,
+        "pavement": 66.07000000000001
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3423.087430644431,
+          -564.7872970215976
+        ],
+        "metres": 0,
+        "x": 3423.087430644431,
+        "z": -564.7872970215976,
+        "feet": 66.07000000000001,
+        "safe": true,
+        "pavement": 66.07000000000001
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3421.6127335037745,
+          -565.3657976829563
+        ],
+        "metres": 1.5841069003868835,
+        "x": 3421.6127335037745,
+        "z": -565.3657976829563,
+        "feet": 66.23,
+        "safe": true,
+        "pavement": 66.23
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3420.138036363118,
+          -565.944298344315
+        ],
+        "metres": 3.168213800773767,
+        "x": 3420.138036363118,
+        "z": -565.944298344315,
+        "feet": 66.4,
+        "safe": true,
+        "pavement": 66.4
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3418.663339222461,
+          -566.5227990056737
+        ],
+        "metres": 4.7523207011606505,
+        "x": 3418.663339222461,
+        "z": -566.5227990056737,
+        "feet": 66.59,
+        "safe": true,
+        "pavement": 66.59
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3417.1886420818046,
+          -567.1012996670324
+        ],
+        "metres": 6.336427601547534,
+        "x": 3417.1886420818046,
+        "z": -567.1012996670324,
+        "feet": 66.88,
+        "safe": true,
+        "pavement": 66.88
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3415.713944941148,
+          -567.6798003283911
+        ],
+        "metres": 7.9205345019344175,
+        "x": 3415.713944941148,
+        "z": -567.6798003283911,
+        "feet": 67.28,
+        "safe": true,
+        "pavement": 67.28
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3414.2392478004913,
+          -568.2583009897498
+        ],
+        "metres": 9.504641402321301,
+        "x": 3414.2392478004913,
+        "z": -568.2583009897498,
+        "feet": 67.46000000000001,
+        "safe": true,
+        "pavement": 67.46000000000001
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3412.7645506598346,
+          -568.8368016511085
+        ],
+        "metres": 11.088748302708185,
+        "x": 3412.7645506598346,
+        "z": -568.8368016511085,
+        "feet": 67.71000000000001,
+        "safe": true,
+        "pavement": 67.71000000000001
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3411.289853519178,
+          -569.4153023124672
+        ],
+        "metres": 12.672855203095068,
+        "x": 3411.289853519178,
+        "z": -569.4153023124672,
+        "feet": 67.91,
+        "safe": true,
+        "pavement": 67.91
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3409.8151563785214,
+          -569.993802973826
+        ],
+        "metres": 14.256962103481952,
+        "x": 3409.8151563785214,
+        "z": -569.993802973826,
+        "feet": 68.15,
+        "safe": true,
+        "pavement": 68.15
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3408.3404592378647,
+          -570.5723036351847
+        ],
+        "metres": 15.841069003868835,
+        "x": 3408.3404592378647,
+        "z": -570.5723036351847,
+        "feet": 68.4,
+        "safe": true,
+        "pavement": 68.4
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3406.865762097208,
+          -571.1508042965434
+        ],
+        "metres": 17.425175904255717,
+        "x": 3406.865762097208,
+        "z": -571.1508042965434,
+        "feet": 68.56,
+        "safe": true,
+        "pavement": 68.56
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3405.3910649565514,
+          -571.7293049579021
+        ],
+        "metres": 19.009282804642602,
+        "x": 3405.3910649565514,
+        "z": -571.7293049579021,
+        "feet": 68.77,
+        "safe": true,
+        "pavement": 68.77
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3403.916367815895,
+          -572.3078056192608
+        ],
+        "metres": 20.593389705029487,
+        "x": 3403.916367815895,
+        "z": -572.3078056192608,
+        "feet": 68.87,
+        "safe": true,
+        "pavement": 68.87
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3402.441670675238,
+          -572.8863062806195
+        ],
+        "metres": 22.17749660541637,
+        "x": 3402.441670675238,
+        "z": -572.8863062806195,
+        "feet": 69.03,
+        "safe": true,
+        "pavement": 69.03
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3400.9669735345815,
+          -573.4648069419782
+        ],
+        "metres": 23.76160350580325,
+        "x": 3400.9669735345815,
+        "z": -573.4648069419782,
+        "feet": 69.26,
+        "safe": true,
+        "pavement": 69.26
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3399.492276393925,
+          -574.0433076033369
+        ],
+        "metres": 25.345710406190136,
+        "x": 3399.492276393925,
+        "z": -574.0433076033369,
+        "feet": 69.35000000000001,
+        "safe": true,
+        "pavement": 69.35000000000001
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3398.017579253268,
+          -574.6218082646956
+        ],
+        "metres": 26.92981730657702,
+        "x": 3398.017579253268,
+        "z": -574.6218082646956,
+        "feet": 69.49,
+        "safe": true,
+        "pavement": 69.49
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3396.5428821126116,
+          -575.2003089260543
+        ],
+        "metres": 28.513924206963903,
+        "x": 3396.5428821126116,
+        "z": -575.2003089260543,
+        "feet": 69.56,
+        "safe": true,
+        "pavement": 69.56
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3395.068184971955,
+          -575.778809587413
+        ],
+        "metres": 30.098031107350785,
+        "x": 3395.068184971955,
+        "z": -575.778809587413,
+        "feet": 69.67,
+        "safe": true,
+        "pavement": 69.67
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3393.5934878312983,
+          -576.3573102487717
+        ],
+        "metres": 31.68213800773767,
+        "x": 3393.5934878312983,
+        "z": -576.3573102487717,
+        "feet": 69.77,
+        "safe": true,
+        "pavement": 69.77
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3392.1187906906416,
+          -576.9358109101304
+        ],
+        "metres": 33.266244908124555,
+        "x": 3392.1187906906416,
+        "z": -576.9358109101304,
+        "feet": 69.73,
+        "safe": true,
+        "pavement": 69.73
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3390.644093549985,
+          -577.5143115714891
+        ],
+        "metres": 34.850351808511434,
+        "x": 3390.644093549985,
+        "z": -577.5143115714891,
+        "feet": 69.68,
+        "safe": true,
+        "pavement": 69.68
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3389.1693964093283,
+          -578.0928122328478
+        ],
+        "metres": 36.43445870889832,
+        "x": 3389.1693964093283,
+        "z": -578.0928122328478,
+        "feet": 69.64,
+        "safe": true,
+        "pavement": 69.64
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3387.6946992686717,
+          -578.6713128942065
+        ],
+        "metres": 38.018565609285204,
+        "x": 3387.6946992686717,
+        "z": -578.6713128942065,
+        "feet": 69.67,
+        "safe": true,
+        "pavement": 69.67
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3386.220002128015,
+          -579.2498135555652
+        ],
+        "metres": 39.60267250967209,
+        "x": 3386.220002128015,
+        "z": -579.2498135555652,
+        "feet": 69.71000000000001,
+        "safe": true,
+        "pavement": 69.71000000000001
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3384.7453049873584,
+          -579.8283142169239
+        ],
+        "metres": 41.186779410058975,
+        "x": 3384.7453049873584,
+        "z": -579.8283142169239,
+        "feet": 69.82000000000001,
+        "safe": true,
+        "pavement": 69.82000000000001
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3383.2706078467018,
+          -580.4068148782826
+        ],
+        "metres": 42.77088631044585,
+        "x": 3383.2706078467018,
+        "z": -580.4068148782826,
+        "feet": 69.94,
+        "safe": true,
+        "pavement": 69.94
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3381.795910706045,
+          -580.9853155396413
+        ],
+        "metres": 44.35499321083274,
+        "x": 3381.795910706045,
+        "z": -580.9853155396413,
+        "feet": 70.07000000000001,
+        "safe": true,
+        "pavement": 70.07000000000001
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3380.3212135653885,
+          -581.563816201
+        ],
+        "metres": 45.939100111219624,
+        "x": 3380.3212135653885,
+        "z": -581.563816201,
+        "feet": 70.18,
+        "safe": true,
+        "pavement": 70.18
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3378.846516424732,
+          -582.1423168623587
+        ],
+        "metres": 47.5232070116065,
+        "x": 3378.846516424732,
+        "z": -582.1423168623587,
+        "feet": 70.33,
+        "safe": true,
+        "pavement": 70.33
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3377.371819284075,
+          -582.7208175237174
+        ],
+        "metres": 49.10731391199339,
+        "x": 3377.371819284075,
+        "z": -582.7208175237174,
+        "feet": 70.47,
+        "safe": true,
+        "pavement": 70.47
+      },
+      {
+        "road": "1365045244",
+        "name": "Calle de los Ramos",
+        "point": [
+          3375.8971221434185,
+          -583.2993181850761
+        ],
+        "metres": 50.69142081238027,
+        "x": 3375.8971221434185,
+        "z": -583.2993181850761,
+        "feet": 70.66,
+        "safe": true,
+        "pavement": 70.66
+      }
+    ]
+  },
+  "releaseScope": {
+    "targetBranch": "sagunto-miniatura-recopilacion",
+    "sitePublished": false,
+    "unrealChanged": false
+  }
+}
