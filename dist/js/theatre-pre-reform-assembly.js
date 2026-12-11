@@ -1,3 +1,4 @@
+import {theatreSectionDView} from './theatre-pre-reform-section-d.js';
 import * as T from '../assets/vendor/three.core.js';
 import {registerPreReformTheatre,PRE_REFORM_CONTROL} from './theatre-pre-reform-registration.js';
 import {createPreReformTheatreStage,createPreReformTheatreForecourt} from './theatre-pre-reform.js';
@@ -49,5 +50,5 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
   return baseY+localPreReformTerrain(p.x,p.z,raw-baseY);
  };
  const contact=caveaContactSurface(cavea);
- return {root,sheet,surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
+ return {root,sheet,sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
 }

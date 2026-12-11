@@ -236,7 +236,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
  }
  function clearTheatreEarlier(signal=true){
   ++theatreEarlierToken;
-  const old=theatreEarlier;theatreEarlier=null;status.theatreEra='current';status.theatreTerrain=null;
+  const old=theatreEarlier;theatreEarlier=null;status.theatreSectionD=false;status.theatreEra='current';status.theatreTerrain=null;
   if(!old)return;
   old.ground.dispose();releaseModel(old.scene.root);
   syncTheatreVisibility();
@@ -270,13 +270,19 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
    throw error;
   }
  }
+ function setTheatreSectionD(on){
+  if(!theatreEarlierMode())return null;
+  const pose=theatreEarlier.scene.sectionD.set(on);
+  status.theatreSectionD=theatreEarlier.scene.sectionD.active;
+  return pose;
+ }
  function clear(){
   clearTheatreEarlier(false);
   desired=[];nearNative.clear();historical=null;requestedStop=null;status.visit=null;lastApproach=status.approach=null;lastKey='';
   for(const id of [...loaded.keys()])remove(id);
   notify();
  }
- return {places,group:root,get stats(){return status;},setTheatreEarlier,get theatreEarlier(){return theatreEarlierMode();},
+ return {places,group:root,get stats(){return status;},setTheatreEarlier,setTheatreSectionD,get theatreEarlier(){return theatreEarlierMode();},
   theatreGroundContains(x,z){return theatreEarlierMode()&&theatreEarlier.ground.contains(x,z);},
   get relief(){
    if(!root.visible)return [];

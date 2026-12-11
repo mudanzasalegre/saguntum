@@ -820,7 +820,8 @@
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
-        "teatro-fotos-turisme"
+        "teatro-fotos-turisme",
+        "teatro-almagro-corte-d"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -870,6 +871,11 @@
             "label": "Consultar las fotos y planos de la rehabilitación",
             "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
             "note": "Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."
+          },
+          {
+            "label": "Consultar la sección D de Almagro (1979)",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_10",
+            "note": "En «Antes de la reforma» hay una vista del corte para comparar los tres huecos. No reproduce su profundidad ni habilita una ruta."
           }
         ]
       }
@@ -2384,6 +2390,17 @@
       "locator": "Memoria D01, zona 06, pp. 36–37 del PDF",
       "note": "Franja gris clara junto a la ladera y asfalto oscuro. Las vistas son anteriores a la adecuación reciente.",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-almagro-corte-d",
+      "title": "Sección D del Teatro romano de Sagunto",
+      "author": "Antonio Almagro Gorbea / Real Academia de Bellas Artes de San Fernando",
+      "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_10",
+      "type": "levantamiento arquitectónico en sección",
+      "year": 1979,
+      "locator": "AA-013_10, escala 1:200; ubicación del eje en Planta 1, AA-013_02",
+      "note": "El corte distingue tres huecos en trazo continuo. El arco superior exterior a trazos no se modela. No acredita la profundidad del espacio, su recorrido ni su apertura al público. Dibujo consultable en el archivo, no redistribuido.",
+      "accessed": "2026-12-11"
     }
   ],
   "methodology": [
