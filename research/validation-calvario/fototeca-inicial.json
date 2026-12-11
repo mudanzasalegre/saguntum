@@ -1,0 +1,72 @@
+{
+  "atlas": {
+    "kind": "atlas",
+    "checks": [
+      {
+        "stop": "calvario-acceso",
+        "asset": "portal-entrada-2018.webp",
+        "reference": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=84"
+      },
+      {
+        "stop": "calvario-escalinata",
+        "asset": "portal-entrada-2018.webp",
+        "reference": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=84"
+      },
+      {
+        "stop": "calvario-campana",
+        "asset": "soledad-espadana-2018.webp",
+        "reference": "https://campaners.com/php/campana1.php?numer=2832"
+      },
+      {
+        "stop": "calvario-fachada",
+        "asset": null,
+        "reference": "https://saguntoturismoblog.wordpress.com/wp-content/uploads/2015/09/3-soldedad.jpg"
+      },
+      {
+        "stop": "calvario-viacrucis",
+        "asset": null,
+        "reference": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=83"
+      }
+    ],
+    "noStalePhotos": true,
+    "lazyBeforeOpen": true,
+    "keptReturnLink": true,
+    "errors": []
+  },
+  "mobile": {
+    "kind": "mobile",
+    "checks": [
+      {
+        "stop": "calvario-acceso",
+        "asset": "portal-entrada-2018.webp",
+        "reference": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=84"
+      },
+      {
+        "stop": "calvario-escalinata",
+        "asset": "portal-entrada-2018.webp",
+        "reference": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=84"
+      },
+      {
+        "stop": "calvario-campana",
+        "asset": "soledad-espadana-2018.webp",
+        "reference": "https://campaners.com/php/campana1.php?numer=2832"
+      },
+      {
+        "stop": "calvario-fachada",
+        "asset": null,
+        "reference": "https://saguntoturismoblog.wordpress.com/wp-content/uploads/2015/09/3-soldedad.jpg"
+      },
+      {
+        "stop": "calvario-viacrucis",
+        "asset": null,
+        "reference": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=83"
+      }
+    ],
+    "noStalePhotos": true,
+    "lazyBeforeOpen": true,
+    "keptReturnLink": true,
+    "errors": []
+  },
+  "untouchedStopCount": 32,
+  "sitePublished": false
+}
