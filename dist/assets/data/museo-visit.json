@@ -128,7 +128,38 @@
         -0.2779038210036165,
         39.67851104121699
       ],
-      "floor": null
+      "floor": null,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/museo/fotos/fachada-castell-2011.webp",
+            "width": 780,
+            "height": 585,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "alt": "Fachada del museo vista desde la replaza, con dos alturas y alero oscuro.",
+            "caption": "Se distingue el gran vuelo de cubierta y el orden desigual de balcones y ventanas tras la rehabilitación.",
+            "url": "https://commons.wikimedia.org/wiki/File:Museu_Hist%C3%B2ric_de_Sagunt_(MUHSAG),_exterior.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Comparar la casa antes y después de la rehabilitación",
+            "url": "https://www.cortejosoycoronado.es/upload/iblock/e6a/Dossier%20Consorcio.pdf#page=40",
+            "note": "Dossier de Cortejoso y Coronado y el equipo de rehabilitación, p. 40. Obra de 2003–2007; las fechas exactas de las tomas no constan. Mira las dos fotografías superiores del mismo edificio."
+          },
+          {
+            "label": "Ver el museo desde la replaza",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html",
+            "note": "Recorriendo Europa. Publicado en junio de 2026; no consta fecha de toma. En «Casa de Mestre Peña», busca la imagen «Casa de Mestre Peña»."
+          }
+        ]
+      }
     },
     {
       "id": "museo-plaza",
@@ -184,7 +215,23 @@
         -0.278023344,
         39.678532878
       ],
-      "floor": null
+      "floor": null,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la aproximación por Castell",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html",
+            "note": "Recorriendo Europa. Publicado en junio de 2026; no consta fecha de toma. En «Casa de Mestre Peña», busca la imagen «Casa de Mestre Peña». La imagen sitúa el frente en la calle, no documenta por separado las cinco bocacalles."
+          },
+          {
+            "label": "Situar las cinco calles en los planos de los arquitectos",
+            "url": "https://via-arquitectura.net/arav07/096-arav07.htm",
+            "note": "ARAV 07: implantación de la Casa del Mestre Penya; planos de proyecto, no una foto actual."
+          }
+        ]
+      }
     },
     {
       "id": "museo-fachada",
@@ -239,7 +286,33 @@
         -0.277985,
         39.6785225
       ],
-      "floor": null
+      "floor": null,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/museo/fotos/fachada-castell-2011.webp",
+            "width": 780,
+            "height": 585,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "alt": "Fachada del museo vista desde la replaza, con dos alturas y alero oscuro.",
+            "caption": "Se distingue el gran vuelo de cubierta y el orden desigual de balcones y ventanas tras la rehabilitación.",
+            "url": "https://commons.wikimedia.org/wiki/File:Museu_Hist%C3%B2ric_de_Sagunt_(MUHSAG),_exterior.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Comparar el frente de Castell antes y después",
+            "url": "https://www.cortejosoycoronado.es/upload/iblock/e6a/Dossier%20Consorcio.pdf#page=40",
+            "note": "Dossier de Cortejoso y Coronado y el equipo de rehabilitación, p. 40. Obra de 2003–2007; las fechas exactas de las tomas no constan. Se distinguen la intervención en la planta baja y el nuevo alero."
+          }
+        ]
+      }
     },
     {
       "id": "museo-acceso",
@@ -300,7 +373,33 @@
           "stop": "juderia-arco-museo",
           "label": "Volver al arco de la Placeta"
         }
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/museo/fotos/dos-portaladas-castell-2018.webp",
+            "width": 780,
+            "height": 534,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "9 de abril de 2018",
+            "alt": "Puerta menor de madera y entrada rectangular abierta dentro de la portada de piedra.",
+            "caption": "El umbral retratado es el del carrer del Castell. No es el arco que da acceso a la Judería.",
+            "url": "https://commons.wikimedia.org/wiki/File:Portalades_del_Museu_Hist%C3%B2ric_de_Sagunt.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Consultar planta y accesos documentados",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=ihKowu21j5t8CwPcm4L4FDXBIGteKJw%2BbX4Xx1Uy701YxEe7nC3Lu31H68efJ5SUYcvrbM14rcAdZdZL6CYnAnwSmtNeOCNrKZWURXQUmMGB0nvVKRzfe4rpHcnlPhSZ&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=10",
+            "note": "Proyecto de Fernando Cos-Gayón López / Generalitat Valenciana (2025), p. 10. Plantas del estado inspeccionado. No acredita apertura física ni itinerario sin escalones hoy."
+          }
+        ]
+      }
     },
     {
       "id": "museo-balcones",
@@ -356,7 +455,18 @@
         -0.2779906789520562,
         39.67850289443048
       ],
-      "floor": null
+      "floor": null,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Comparar balcones y carpinterías",
+            "url": "https://www.cortejosoycoronado.es/upload/iblock/e6a/Dossier%20Consorcio.pdf#page=40",
+            "note": "Dossier de Cortejoso y Coronado y el equipo de rehabilitación, p. 40. Obra de 2003–2007; las fechas exactas de las tomas no constan. Las fotografías superiores permiten ver los huecos de planta alta antes y después."
+          }
+        ]
+      }
     },
     {
       "id": "museo-cubierta",
@@ -411,7 +521,23 @@
         -0.27792691625395066,
         39.67851623860662
       ],
-      "floor": null
+      "floor": null,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver las vistas de cubierta de la inspección",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=ihKowu21j5t8CwPcm4L4FDXBIGteKJw%2BbX4Xx1Uy701YxEe7nC3Lu31H68efJ5SUYcvrbM14rcAdZdZL6CYnAnwSmtNeOCNrKZWURXQUmMGB0nvVKRzfe4rpHcnlPhSZ&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=12",
+            "note": "Proyecto de Fernando Cos-Gayón López / Generalitat Valenciana (2025), p. 12. Consulta el reportaje técnico de julio de 2025, pp. 12–19. No se confunde su fecha con un final de obra."
+          },
+          {
+            "label": "Consultar secciones y fotografías del nuevo alero",
+            "url": "https://via-arquitectura.net/arav07/096-arav07.htm",
+            "note": "Joan Roig y Servicio de Arquitectura de la Generalitat. Documento de la intervención inicial."
+          }
+        ]
+      }
     },
     {
       "id": "museo-planta-baja",
@@ -477,8 +603,33 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/museo/fotos/recepcion-arcos-2011.webp",
+            "width": 487,
+            "height": 650,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "alt": "Antigua recepción con una mesa de trabajo y arcadas de piedra bajo un techo de vigas.",
+            "caption": "Montaje y mostrador fotografiados en 2011. La imagen no garantiza que se mantenga hoy la misma distribución.",
+            "url": "https://commons.wikimedia.org/wiki/File:Interior_del_MUHSAG_(Museu_Hist%C3%B2ric_de_Sagunt).JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
         "archiveLinks": [
+          {
+            "label": "Ver la planta baja y sus arcos",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html",
+            "note": "Recorriendo Europa. Publicado en junio de 2026; no consta fecha de toma. En «Casa de Mestre Peña», busca la imagen «Planta baja»."
+          },
+          {
+            "label": "Comparar la sala antes y después",
+            "url": "https://www.cortejosoycoronado.es/upload/iblock/e6a/Dossier%20Consorcio.pdf#page=40",
+            "note": "Dossier de Cortejoso y Coronado y el equipo de rehabilitación, p. 40. Obra de 2003–2007; las fechas exactas de las tomas no constan. Mira las fotografías inferiores de la misma página."
+          },
           {
             "label": "Ver la sala del museo bajo los arcos",
             "url": "https://aytosagunto.es/media/hd5jihcx/sagunto-capitalculturalvalenciana.pdf#page=152",
@@ -544,8 +695,28 @@
       "detailView": "interior",
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/museo/fotos/crujia-y-alfarje-2011.webp",
+            "width": 780,
+            "height": 585,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "enero de 2011",
+            "alt": "Arcos apuntados, vigas de madera y una figura en el eje hacia el fondo de la sala.",
+            "caption": "La toma permite comparar la altura del alfarje con los apoyos pétreos de los arcos; no equivale a un levantamiento métrico.",
+            "url": "https://commons.wikimedia.org/wiki/File:Interior_del_Museu_Hist%C3%B2ric_de_Sagunt_(MUHSAG).JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
         "archiveLinks": [
+          {
+            "label": "Ver los arcos y el alfarje en la sala",
+            "url": "https://aytosagunto.es/media/hd5jihcx/sagunto-capitalculturalvalenciana.pdf#page=152",
+            "note": "Ajuntament de Sagunt, p. 152. Imagen de la publicación cultural de 2018; no consta fecha de toma."
+          },
           {
             "label": "Ver el interior en el estudio de rehabilitación",
             "url": "https://www.arquitectes.cat/iframes/aadipa/2013_xxxvie-curset-aadipa2.pdf#page=63",
@@ -606,7 +777,18 @@
         -0.27789374802469546,
         39.67847971897791
       ],
-      "floor": 0
+      "floor": 0,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Mirar paramentos y arcos antes y después",
+            "url": "https://www.cortejosoycoronado.es/upload/iblock/e6a/Dossier%20Consorcio.pdf#page=40",
+            "note": "Dossier de Cortejoso y Coronado y el equipo de rehabilitación, p. 40. Obra de 2003–2007; las fechas exactas de las tomas no constan. Las fotografías inferiores conservan dos estados de la fábrica interior."
+          }
+        ]
+      }
     },
     {
       "id": "museo-epigrafia",
@@ -660,7 +842,33 @@
         -0.2779487388398932,
         39.67850072001522
       ],
-      "floor": 0
+      "floor": 0,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/museo/fotos/inscripcion-tiberio-2011.webp",
+            "width": 433,
+            "height": 650,
+            "kind": "archive",
+            "author": "Dorieo",
+            "dateLabel": "8 de octubre de 2011",
+            "alt": "Fragmento de inscripción honorífica con letras latinas conservadas en la piedra.",
+            "caption": "La ficha original atribuye la inscripción al reinado de Tiberio y da el Castillo de Sagunt como procedencia; es una pieza, no una vista de toda la sala.",
+            "url": "https://commons.wikimedia.org/wiki/File:Inscripcion_honor%C3%ADfica_imperial_dedicada_a_Tiberio_-_MUHSAG.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver más piezas escritas del museo",
+            "url": "https://fotoguiaespanaelblogdemanuelcervera.blogspot.com/2026/06/sagunto.html",
+            "note": "Manuel Cervera Górriz. Publicación de junio de 2026; busca la inscripción en alfabeto ibérico levantino. Fecha de toma no consignada."
+          }
+        ]
+      }
     },
     {
       "id": "museo-escultura",
@@ -714,7 +922,28 @@
         -0.2779076850794866,
         39.67857229154932
       ],
-      "floor": 0
+      "floor": 0,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la sala del toro ibérico",
+            "url": "https://aytosagunto.es/media/hd5jihcx/sagunto-capitalculturalvalenciana.pdf#page=152",
+            "note": "Ajuntament de Sagunt, p. 152, publicación de 2018. El toro está en primer plano sobre un pedestal naranja; no consta fecha de toma."
+          },
+          {
+            "label": "Ver el toro ibérico",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html",
+            "note": "Recorriendo Europa. Publicado en junio de 2026; no consta fecha de toma. En «Casa de Mestre Peña», busca la imagen «Toro ibérico»."
+          },
+          {
+            "label": "Ver en Wikimedia Commons: Cabeza de mármol atribuida a Diana, una pieza de la colección saguntina",
+            "url": "https://commons.wikimedia.org/wiki/File:Escultura_de_cap_de_Diana,_Museu_Hist%C3%B2ric_de_Sagunt_(MUSAG).JPG",
+            "note": "Joanbanjo · Toma: 2011-01-08. CC BY-SA 3.0. La identificación con Diana se conserva como atribución; no es una foto del toro ibérico ni de toda la sala."
+          }
+        ]
+      }
     },
     {
       "id": "museo-planta-alta",
@@ -769,7 +998,33 @@
         -0.27788354757823674,
         39.678541890124876
       ],
-      "floor": 1
+      "floor": 1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/museo/fotos/sala-7-vida-domestica-2011.webp",
+            "width": 780,
+            "height": 543,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "31 de agosto de 2011",
+            "alt": "Vitrina larga bajo focos suspendidos en una sala de la primera planta con una puerta acristalada al fondo.",
+            "caption": "Sala 7, dedicada a la vida doméstica en el montaje fotografiado.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sala_7,_la_vida_dom%C3%A8stica,_Museu_Hist%C3%B2ric_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Comparar el espacio de arriba",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html",
+            "note": "Recorriendo Europa. Publicado en junio de 2026; no consta fecha de toma. En «Casa de Mestre Peña», busca la imagen «Planta alta»."
+          }
+        ]
+      }
     },
     {
       "id": "museo-comercio",
@@ -823,7 +1078,38 @@
         -0.27791174035666333,
         39.678493301802575
       ],
-      "floor": 1
+      "floor": 1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/museo/fotos/cepo-ancla-grau-vell-2018.webp",
+            "width": 780,
+            "height": 525,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "9 de abril de 2018",
+            "alt": "Cepo de ancla de época romana procedente del Grau Vell.",
+            "caption": "Una pieza del museo vinculada al tráfico marítimo. Su posición en la sala actual no se ha verificado.",
+            "url": "https://commons.wikimedia.org/wiki/File:Cep_d%27%C3%A0ncora_amb_marca,_segle_I,_Grau_Vell,_museu_Arqueol%C3%B2gic_de_Sagunt.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver las ánforas del museo",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html",
+            "note": "Recorriendo Europa. Publicado en junio de 2026; no consta fecha de toma. En «Casa de Mestre Peña», busca la imagen «Ánforas romanas»."
+          },
+          {
+            "label": "Consultar el inventario histórico del depósito",
+            "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2006-18617",
+            "note": "Convenio de 2006; documenta el cepo de ancla y otras piezas sin afirmar la posición actual de las vitrinas."
+          }
+        ]
+      }
     },
     {
       "id": "museo-vida-privada",
@@ -877,7 +1163,23 @@
         -0.27791185017312736,
         39.67844565749879
       ],
-      "floor": 1
+      "floor": 1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la exposición doméstica de la sala 7",
+            "url": "https://commons.wikimedia.org/wiki/File:Sala_7,_la_vida_dom%C3%A8stica,_Museu_Hist%C3%B2ric_de_Sagunt.JPG",
+            "note": "Fotografía de Joanbanjo, 31 de agosto de 2011, CC BY-SA 3.0. Es el montaje de entonces."
+          },
+          {
+            "label": "Ver en Wikimedia Commons: Fragmentos antiguos de decoración mural pintada recuperados en la Casa del Mestre Penya",
+            "url": "https://commons.wikimedia.org/wiki/File:Fris_pintat_de_la_casa_del_Metre_Penya,_Museu_Hist%C3%B2ric_de_Sagunt.jpg",
+            "note": "Joanbanjo · Toma: 2018-04-09. CC BY-SA 4.0. Es una pieza arqueológica recuperada en el edificio, no una escena completa ni una reproducción del mosaico."
+          }
+        ]
+      }
     },
     {
       "id": "museo-dolors",
@@ -931,7 +1233,47 @@
         -0.2778354257510006,
         39.67856297161337
       ],
-      "floor": null
+      "floor": null,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/museo/fotos/arcos-acristalados-dolors-2011.webp",
+            "width": 780,
+            "height": 585,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "enero de 2011",
+            "alt": "Dos arcos apuntados de piedra cerrados con grandes paños de vidrio en Dolors.",
+            "caption": "El vidrio separa el museo de la calle; estos arcos no son accesos para el público.",
+            "url": "https://commons.wikimedia.org/wiki/File:Arcs_g%C3%B2tics_del_Museu_Hist%C3%B2ric_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          },
+          {
+            "src": "./assets/visitas/museo/fotos/arco-dolors-desde-sala-2011.webp",
+            "width": 780,
+            "height": 596,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "alt": "Ventanal apuntado con una escultura a contraluz; al otro lado se ve una calle.",
+            "caption": "Es un arco acristalado visto desde la sala, distinto de los arcos diafragma interiores.",
+            "url": "https://commons.wikimedia.org/wiki/File:Arc_i_escultura,_Museu_Hist%C3%B2ric_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Comparar el frente lateral",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html",
+            "note": "Recorriendo Europa. Publicado en junio de 2026; no consta fecha de toma. En «Casa de Mestre Peña», busca la imagen «Fachada lateral»."
+          }
+        ]
+      }
     },
     {
       "id": "museo-patio",
@@ -986,7 +1328,33 @@
         -0.277830467477258,
         39.6785178006501
       ],
-      "floor": 0
+      "floor": 0,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/museo/fotos/vista-desde-patio-2011.webp",
+            "width": 780,
+            "height": 612,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "31 de agosto de 2011",
+            "alt": "Mirada desde el patio a través de un arco hacia una sala con vigas de madera.",
+            "caption": "La sala se ve desde ese punto: el patio sirve para leer la relación entre paramentos, porche y sala. No documenta los niveles arqueológicos.",
+            "url": "https://commons.wikimedia.org/wiki/File:Museu_Hist%C3%B2ric_de_Sagunt,_pati.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Situar el patio y el porche en la obra",
+            "url": "https://via-arquitectura.net/arav07/096-arav07.htm",
+            "note": "ARAV 07: la memoria y las láminas distinguen el cuerpo de Dolors del principal. No acredita un recorrido abierto bajo el suelo."
+          }
+        ]
+      }
     },
     {
       "id": "museo-rehabilitacion",
@@ -1043,7 +1411,23 @@
         -0.27792691625395066,
         39.67851623860662
       ],
-      "floor": null
+      "floor": null,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Comparar exterior e interior antes y después",
+            "url": "https://www.cortejosoycoronado.es/upload/iblock/e6a/Dossier%20Consorcio.pdf#page=40",
+            "note": "Dossier de Cortejoso y Coronado y el equipo de rehabilitación, p. 40. Obra de 2003–2007; las fechas exactas de las tomas no constan. Cuatro imágenes de archivo: dos del edificio y dos de la sala."
+          },
+          {
+            "label": "Consultar las fotografías de la inspección de 2025",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=ihKowu21j5t8CwPcm4L4FDXBIGteKJw%2BbX4Xx1Uy701YxEe7nC3Lu31H68efJ5SUYcvrbM14rcAdZdZL6CYnAnwSmtNeOCNrKZWURXQUmMGB0nvVKRzfe4rpHcnlPhSZ&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=12",
+            "note": "Proyecto de Fernando Cos-Gayón López / Generalitat Valenciana (2025), p. 12. Reportaje de la inspección, no de trabajos terminados. Se puede hojear hasta la p. 19."
+          }
+        ]
+      }
     },
     {
       "id": "museo-arco",
@@ -1099,7 +1483,18 @@
         -0.2781812925,
         39.6785557926
       ],
-      "floor": null
+      "floor": null,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Distinguir la entrada de Castell del Portalet de la Sang",
+            "url": "https://aytosagunto.es/es/ayuntamiento/areas-y-servicios/cultura-y-educacion/campus-abierto-a-la-ciudadania/proyecto-xiuxiueig/barri-de-la-jueria/",
+            "note": "Itinerario municipal. Sigue su primera parada, frente al museo, antes de recorrer la Judería."
+          }
+        ]
+      }
     },
     {
       "id": "museo-juderia",
@@ -1163,7 +1558,18 @@
           "stop": "juderia-arco-museo",
           "label": "Continuar por la Judería"
         }
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver las calles de Sang Vella y dels Antigons",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html",
+            "note": "Recorriendo Europa; sección «Judería», publicada en junio de 2026. No consta fecha de toma. Las fotos del Portal de la Sangre no son el arco inmediato al museo."
+          }
+        ]
+      }
     },
     {
       "id": "museo-entorno",
@@ -1218,7 +1624,23 @@
         -0.277824921,
         39.678586777
       ],
-      "floor": null
+      "floor": null,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver cómo la casa se inserta en el casco histórico",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html",
+            "note": "Recorriendo Europa. Publicado en junio de 2026; no consta fecha de toma. En «Casa de Mestre Peña», busca la imagen «Casa de Mestre Peña»."
+          },
+          {
+            "label": "Consultar plano de la replaza y sus calles",
+            "url": "https://via-arquitectura.net/arav07/096-arav07.htm",
+            "note": "Plano de implantación de los arquitectos: Castell, Dolors, Sang Vella, En Jou y En Cubertorer."
+          }
+        ]
+      }
     }
   ],
   "regions": [
