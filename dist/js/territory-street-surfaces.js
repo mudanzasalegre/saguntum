@@ -163,6 +163,20 @@ function geometry(pos,uv,profiles,idx){
   g.setIndex(idx);g.computeVertexNormals();return g;
 }
 
+// The three internal rings and radial stair traces are reference lines in
+// the territorial network. The Atlas already excludes them in favour of
+// the actual Theatre mesh. Here they must not be extruded on the raw MDT
+// across the seats. Keep the network records, entrances and perimeter ways.
+const THEATRE_INTERIOR_FROM=733418146,THEATRE_INTERIOR_TO=733418164;
+const caveaStreetOrigin=project(-.27795671425,39.67686986465);
+export function isTheatreInteriorReference(road){
+ const id=Number(road.osm);
+ return Number.isInteger(id)&&id>=THEATRE_INTERIOR_FROM&&id<=THEATRE_INTERIOR_TO&&
+   /^\d+:\d+$/.test(road.id)&&Number(road.id.split(':')[0])===id&&
+   (road.kind==='path'||road.kind==='steps')&&road.foot===false&&!road.car&&!road.deck&&
+   road.points?.length>=2&&road.points.every(([x,z])=>Math.hypot(x-caveaStreetOrigin.x,z-caveaStreetOrigin.z)<36);
+}
+
 export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigolaTriangles=null){
   const rigola=rigolaTriangles?createTheatreRigola(project):null;
   const pos=[],uv=[],profiles=[],idx=[];
@@ -244,6 +258,7 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
     }
   }
   for(const road of data.roads)if(!road.tunnel){
+    if(isTheatreInteriorReference(road))continue;
     // This final fragment retraces the exterior ring of the theatre
     // across the surveyed portal. The theatre owns the rebuilt passage;
     // the two other stair fragments and the continuation stay in place.
