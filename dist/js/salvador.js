@@ -218,7 +218,7 @@ export function createSalvador({record,project=projectDefault,heightAt,visitData
  ['campanas','Tres vanos y sus campanas',-5.55,-18.5,base+14.4,[-3,.8,-8],[-1,.3,-5],['campanas','vanos-campanas','coronacion-torre'],'fachada','exterior',false,49],
  ['nave','Tres tramos de nave',cx,3.3,base+4.25,[0,-1.65,-15.4],[0,-1.65,-10.5],['muros-nave','arcos-diafragma','pavimento','bancos'],'nave','architecture',true,68],
  ['arcos','Arcos diafragma y contrafuertes',cx,.12,base+8.0,[0,-4.7,-7.8],[0,-3.6,-5.7],['arcos-diafragma','dovelas-diafragma','impostas'],'nave','architecture',true,66],
- ['techumbre','La cubierta de madera actual',cx,-3.6,base+12.7,[0,-8.9,-2.4],[0,-6.6,-1.0],['tablas-cubierta','entablado','pares-madera','correas-madera','cumbrera-madera'],'nave','architecture',true,70],
+ ['techumbre','La techumbre y el coro alto',cx,-13.05,base+5.55,[-.65,-3.15,9.5],[.45,-3.2,6.8],['tablas-cubierta','entablado','pares-madera','correas-madera','cumbrera-madera','coro-alto'],'nave','architecture',true,68],
  ['abside','Cabecera poligonal',apseCenter,13.9,base+4.75,[0,-1.85,-10.7],[0,-1.4,-7.5],['abside','arco-triunfal','lancetas','altar','cruz-presbiterio'],'cabecera','chapels',true,64],
  ['cruceria','Bóveda de crucería',apseCenter,12.6,base+10.4,[0,-7.2,-2.0],[0,-5.4,-.8],['plementos','nervios','clave-abside','columnillas','mensulas'],'cabecera','chapels',true,70],
  ['bautismo','Capilla bautismal',-6.63,-9.7,base+1.05,[.35,.65,-2.1],[.10,.60,-1.30],['capilla-bautismal','pila-bautismal'],'cabecera','chapels',true,70],

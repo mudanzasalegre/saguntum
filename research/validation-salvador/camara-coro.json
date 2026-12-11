@@ -1,0 +1,69 @@
+{
+  "from": "salvador-arcos",
+  "stop": "salvador-techumbre",
+  "normalCamera": {
+    "atlas": {
+      "err": 3.6563121214101373,
+      "facing": 1,
+      "position": [
+        463.4271521552164,
+        51.97246384557613,
+        243.41673800950716
+      ],
+      "expectedEye": [
+        462.9405980688581,
+        48.35,
+        243.31855889913967
+      ],
+      "fov": 68,
+      "condition": true,
+      "errors": []
+    },
+    "sim": {
+      "err": 0.8583237920889125,
+      "facing": 0.9999214737900208,
+      "position": [
+        3921.041524015059,
+        48.777894226219814,
+        -443.23864834669075
+      ],
+      "expectedEye": [
+        3920.68143747222,
+        48.35,
+        -443.88977348435606
+      ],
+      "fov": 68.55961332870693,
+      "condition": true,
+      "errors": []
+    }
+  },
+  "cameraFileOnlyStopChange": {
+    "target": [
+      453.6065,
+      51.5,
+      241.4351
+    ],
+    "ground": 46,
+    "wide": {
+      "eye": [
+        462.9406,
+        48.35,
+        243.3186
+      ],
+      "fov": 68
+    },
+    "presentation": {
+      "interiorView": true
+    },
+    "portrait": {
+      "eye": [
+        464.4969,
+        48.45,
+        243.372
+      ],
+      "fov": 78
+    }
+  },
+  "guideStops": 18,
+  "retainedImages": 11
+}

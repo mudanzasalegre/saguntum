@@ -659,8 +659,8 @@
     },
     {
       "id": "salvador-techumbre",
-      "title": "La madera que vemos hoy",
-      "label": "La techumbre visible",
+      "title": "La techumbre visible y el coro alto",
+      "label": "La techumbre y el coro alto",
       "regionId": "nave",
       "period": "mixed",
       "intro": "Mira hacia arriba y compara las vigas con la cubierta de piedra de la cabecera. Son soluciones distintas dentro de la misma iglesia.",
@@ -681,7 +681,7 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Observa correas, vigas y tablazón; después cambia a la parada dedicada al artesonado perdido.",
+      "lookFor": "Desde la nave, mira hacia los pies: sobre la puerta está el coro, y más arriba se distinguen las vigas y la tablazón.",
       "modelNote": "La textura de madera es una interpretación. No se presenta esta cubierta como el artesonado policromado medieval ni se atribuye una fecha precisa a cada pieza actual.",
       "sourceIds": [
         "sv-gva",
@@ -702,12 +702,12 @@
       ],
       "readingLayer": "architecture",
       "coordinate": [
-        -0.27259617768209937,
-        39.67682008992286
+        -0.272705536,
+        39.676831162
       ],
       "coordinates": [
-        -0.27259617768209937,
-        39.67682008992286
+        -0.272705536,
+        39.676831162
       ],
       "gallery": {
         "variant": "phototheque-v1",
