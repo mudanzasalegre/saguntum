@@ -186,7 +186,7 @@
         }
       ],
       "lookFor": "Compara el frente del museo con los accesos de las calles laterales.",
-      "modelNote": "La replaza se deduce de las huellas y ejes de calle. Pavimento, juntas y pequeño mobiliario tienen una colocación aproximada; no se inventa una plaza histórica regular.",
+      "modelNote": "La replaza se deduce de las huellas y ejes de calle. Pavimento, juntas y pequeño mobiliario tienen una colocación aproximada; no se inventa una plaza histórica regular. Las cuatro jardineras de madera oscura y el banco de Castell se sitúan a partir de la fotografía; sus posiciones son aproximadas y no un inventario actual.",
       "sourceIds": [
         "mu-via",
         "mu-jueria",
@@ -1506,12 +1506,32 @@
       "floor": null,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/juderia/fotos/arco-sang-vella-2011.webp",
+            "width": 840,
+            "height": 613,
+            "kind": "archive",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Arco apuntado que enmarca el Carrer de la Sang Vella desde la placeta.",
+            "caption": "Este arco apuntado en el interior del barrio no es el Portalet de medio punto del carrer del Castell.",
+            "url": "https://commons.wikimedia.org/wiki/File:Arc_al_carrer_de_la_Sang_Vella%2C_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Distinguir la entrada de Castell del Portalet de la Sang",
             "url": "https://aytosagunto.es/es/ayuntamiento/areas-y-servicios/cultura-y-educacion/campus-abierto-a-la-ciudadania/proyecto-xiuxiueig/barri-de-la-jueria/",
             "note": "Itinerario municipal. Sigue su primera parada, frente al museo, antes de recorrer la Judería."
+          },
+          {
+            "label": "Ver el arco apuntado con luz de tarde (2021)",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhc1G86OPw5hKrTan8VgyWGxSNJl04INJofELlg0gyaugkPZ5cdc1-yEO3eoig3cfpuznXOWmh-MOHV_hqQF5KHIxyR5HMTZgANgFRZLUUNf_wtB2BROuxEl4MzelbucIF3q53FORdtVxjd/s320/20210728_172710.jpg",
+            "note": "Abuelos Mochileros, recorrido del 28 de julio de 2021. Vista desde el paso vecino; no corresponde al arco del Portalet de medio punto."
           }
         ]
       }
@@ -1581,7 +1601,22 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/juderia/fotos/placeta-casas-2011.webp",
+            "width": 840,
+            "height": 560,
+            "kind": "archive",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Vista de la Placeta de la Jueria y de las fachadas que la rodean.",
+            "caption": "Mirada de vuelta a la placeta, para reconocer el entorno del arco apuntado junto al museo. Bancos y jardineras corresponden a esta fecha.",
+            "url": "https://commons.wikimedia.org/wiki/File:Placeta_de_la_jueria%2C_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Ver las calles de Sang Vella y dels Antigons",

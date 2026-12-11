@@ -48,23 +48,55 @@ export function createMuseoContext(options={}){
   };
   for(const[index,item]of(original.furniture||[]).entries()){
    const p=project(...item.coordinate),r=item.radiusM||.4,h=item.heightM||.5;
-   const samples=Array.from({length:8},(_,i)=>ground(p.x+Math.cos(i*Math.PI/4)*r,p.z+Math.sin(i*Math.PI/4)*r));
-   const base=Math.max(...samples)+.12;
-   // The photograph documents cylindrical planters, not exact dimensions or
-   // a tree inventory. Narrow feet bridge the small slope beneath each pot.
-   const profile=[[r*.78,0],[r*.93,.04],[r,h*.86],[r*1.03,h*.9],[r*1.03,h],[r*.91,h],[r*.88,h*.86]];
-   const pot=new THREE.LatheGeometry(profile.map(([x,y])=>new THREE.Vector2(x,y)),24);pot.translate(p.x,base,p.z);add('planter',pot,'#685a4d');
-   const soil=new THREE.CylinderGeometry(r*.88,r*.88,.04,20);soil.translate(p.x,base+h-.08,p.z);add('soil',soil,'#514337');
-   const treeHeight=item.treeHeightM||1.9,trunkHeight=treeHeight*.63;
-   const trunk=new THREE.CylinderGeometry(.035,.055,trunkHeight,8);trunk.translate(p.x,base+h+trunkHeight/2-.06,p.z);add('wood',trunk,'#6d6250');
-   for(let k=0;k<8;k++){
-    const a=k*2.399,spread=k?.3:0,leaf=new THREE.IcosahedronGeometry(1,2);
-    leaf.scale(.36+noise(index*9+k)*.09,.38+noise(k+81)*.09,.36+noise(k+21)*.08);
-    leaf.rotateY(a);leaf.translate(p.x+Math.cos(a)*spread,base+h+treeHeight*.78+(noise(k+4)-.5)*.18,p.z+Math.sin(a)*spread);
-    add('foliage',leaf,['#6e7a42','#65763d','#7a854b','#536d3a'][k%4]);
+   const samples=Array.from({length:12},(_,i)=>ground(p.x+Math.cos(i*Math.PI/6)*r,p.z+Math.sin(i*Math.PI/6)*r));
+   const base=Math.max(...samples)+.018,foot=Math.min(...samples)-base-.027;
+   // The dark vessels have sloped staves and two hoops. Extend the lowest
+   // course into the verified terrain under the ring, without grading it.
+   const profile=[[r*.845,foot],[r*.89,.027],[r*.995,h*.62],[r,h*.89],[r*1.006,h],[r*.898,h],[r*.885,h*.91]];
+   const pot=new THREE.LatheGeometry(profile.map(([x,y])=>new THREE.Vector2(x,y)),28);pot.translate(p.x,base,p.z);add('planter',pot,'#292824');
+   for(const [y,rr]of[[.07,r*.925],[h*.78,r*1.015]]){
+    const ring=new THREE.CylinderGeometry(rr,rr,.033,28,1,true);ring.translate(p.x,base+y,p.z);add('planter-hoop',ring,'#403d33');
    }
-   qa.push({id:item.id,coordinate:item.coordinate,baseM:base,heightM:h,treeHeightM:treeHeight,
-    maximumGroundGapM:base-Math.min(...samples),source:item.source,interpretive:true});
+   for(let j=0;j<20;j++){
+    const t=j*Math.PI/10,rr=r*.965,q=new THREE.BoxGeometry(.012,.24,.009);q.rotateY(-t);
+    q.translate(p.x+Math.sin(t)*rr,base+h*.48,p.z+Math.cos(t)*rr);add('planter-stave',q,j%3===0?'#423d32':'#272722');
+   }
+   const soil=new THREE.CylinderGeometry(r*.87,r*.87,.027,24);soil.translate(p.x,base+h-.05,p.z);add('soil',soil,'#514337');
+   const twig=(a,b,r0,r1,color)=>{
+    const v=b.clone().sub(a),y=new THREE.Vector3(0,1,0),g=new THREE.CylinderGeometry(r1,r0,v.length(),7);
+    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(y,v.normalize()));g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);add('wood',g,color);
+   };
+   const tall=item.treeHeightM||1.35,c=item.canopyRadiusM||.51,olive=item.style==='olivo-abierto';
+   const root=new THREE.Vector3(p.x,base+h-.05,p.z),fork=new THREE.Vector3(p.x+.04,base+h+tall*.48,p.z-.04);
+   twig(root,fork,.037,.023,olive?'#756d57':'#665946');
+   const colors=olive?['#7c8267','#656e53','#808675','#535c43']:['#4a5b3e','#576344','#666b4a','#354632'];
+   for(let k=0;k<11;k++){
+    const a=k*2.399+index*.6,spread=c*(.31+.47*noise(k+index*33)),pct=olive?.70+.28*noise(k+179):.68+.17*noise(k+85);
+    const loc=new THREE.Vector3(p.x+Math.cos(a)*spread,base+h+tall*pct,p.z+Math.sin(a)*spread);
+    if(k<7)twig(fork,loc,.019,.008,olive?'#766b5b':'#665946');
+    const leaf=new THREE.IcosahedronGeometry(1,1);
+    leaf.scale(c*(.32+.14*noise(k+70)),(olive?.14:.24)+.11*noise(k+81),c*(.30+.13*noise(k+21)));
+    leaf.rotateY(a);leaf.translate(loc.x,loc.y,loc.z);add('foliage',leaf,colors[k%4]);
+   }
+   qa.push({id:item.id,coordinate:item.coordinate,baseM:base,footM:base+foot,heightM:h,treeHeightM:tall,
+    maximumGroundGapM:Math.max(0,base+foot-Math.min(...samples)),source:item.source,interpretive:true});
+  }
+  const benches=[];
+  for(const item of original.benches||[]){
+   const a=project(...item.fromCoordinate),c=project(...item.toCoordinate),len=Math.hypot(c.x-a.x,c.z-a.z);
+   if(!(len>1.3&&len<2.2))continue;
+   const x=(a.x+c.x)/2,z=(a.z+c.z)/2,dx=(c.x-a.x)/len,dz=(c.z-a.z)/len,angle=-Math.atan2(dz,dx);
+   const y=Math.max(ground(a.x,a.z),ground(c.x,c.z))+.458;
+   const point=(u,v)=>[x+dx*u-dz*v,z+dz*u+dx*v];
+   const box=(kind,u,v,y,w,h,d,c)=>{const [cx,cz]=point(u,v),g=new THREE.BoxGeometry(w,h,d);g.rotateY(angle);g.translate(cx,y,cz);add(kind,g,c);};
+   for(const v of[-.14,-.07,0,.07,.14])box('bench-slats',0,v,y,len,.028,.052,'#534e43');
+   for(const v of[.155,.177,.199])box('bench-slats',0,v,y+.22+(v-.15)*4.0,len,.058,.022,'#534e43');
+   for(const u of[-len*.37,len*.37])for(const v of[-.14,.14]){
+    const [x,z]=point(u,v),g=ground(x,z)-.014;
+    box('bench-iron',u,v,(y+g)/2,.041,y-g,.042,'#312f2d');
+    if(v>0)box('bench-iron',u,.16,y+.190,.038,.39,.038,'#312f2d');
+   }
+   benches.push({id:item.id,width:len,seatHeightM:y-ground(x,z),interpretive:true});
   }
   for(const[kind,parts]of batches){
    const geometry=mergeGeometries(parts,false);parts.forEach(g=>g.dispose());geometry.computeBoundingBox();geometry.computeBoundingSphere();
@@ -77,7 +109,7 @@ export function createMuseoContext(options={}){
    (['foliage','wood'].includes(kind)?vegetation:detail).add(mesh);own.geometries.push(geometry);own.materials.push(material);
    context.ownedResources.geometries.push(geometry);context.ownedResources.materials.push(material);
   }
-  context.qa.publicSpaceDetails={planters:qa,stairs:[],note:original.furnitureNote};
+  context.qa.publicSpaceDetails={planters:qa,benches,stairs:[],note:original.furnitureNote};
  }
  function style(){
   context.group.traverse(mesh=>{
