@@ -1,0 +1,261 @@
+{
+  "scope": "Present gate elevation only; no release or structural changes",
+  "worker": "4ec59bf33589fbdb1d9d91d59944aee0d59c74fc",
+  "basedOn": "f610ae9be817b20e0359a6de09e84ca32f41e81a",
+  "native": {
+    "footprintsAndPassageUnchanged": true,
+    "existingCamerasAndMasksPreserved": true,
+    "gate": [
+      6.21,
+      2.07,
+      4.1
+    ],
+    "opening": [
+      1.2,
+      2.2
+    ],
+    "materialBatches": [
+      "gateStained",
+      "gateWorn",
+      "gateLimestone",
+      "gateLimestone",
+      "gateStained",
+      "gateLimestone",
+      "gateWorn",
+      "gateCornice",
+      "gateStained"
+    ],
+    "testedOpenRays": 9,
+    "testedClosedRays": 9,
+    "modes": [
+      "current",
+      "cut",
+      "historical",
+      "current"
+    ]
+  },
+  "visors": {
+    "sim": {
+      "testedStop": "circo-puerta",
+      "backend": "WebGL2",
+      "pose": "frontal",
+      "fixedCameras": {
+        "frontal": {
+          "eye": [
+            3652.6365829111764,
+            44.6319133728277,
+            -911.1770952799768
+          ],
+          "target": [
+            3651.494664848582,
+            43.9519133728277,
+            -906.7706243338135
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3654.5929735385253,
+            44.681913372827694,
+            -909.4210159623506
+          ],
+          "target": [
+            3651.7222586585563,
+            44.561913372827696,
+            -907.2767047605709
+          ]
+        }
+      },
+      "gateBatches": [
+        {
+          "material": "gateStained",
+          "n": 1056,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateWorn",
+          "n": 528,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateLimestone",
+          "n": 726,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateLimestone",
+          "n": 264,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateStained",
+          "n": 66,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateLimestone",
+          "n": 396,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateWorn",
+          "n": 138,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateCornice",
+          "n": 348,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateStained",
+          "n": 132,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        0,
+        864,
+        585
+      ]
+    },
+    "atlas": {
+      "testedStop": "circo-puerta",
+      "backend": "WebGL2",
+      "pose": "frontal",
+      "fixedCameras": {
+        "frontal": {
+          "eye": [
+            209.63304765685714,
+            44.60800244513099,
+            -233.01553721991942
+          ],
+          "target": [
+            208.3598713286494,
+            43.92800244513099,
+            -228.63550045782583
+          ]
+        },
+        "detalle": {
+          "eye": [
+            211.5321522699013,
+            44.65800244513099,
+            -231.19658101684186
+          ],
+          "target": [
+            208.60234103235442,
+            44.53800244513099,
+            -229.13560888885374
+          ]
+        }
+      },
+      "gateBatches": [
+        {
+          "material": "gateStained",
+          "n": 1056,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateWorn",
+          "n": 528,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateLimestone",
+          "n": 726,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateLimestone",
+          "n": 264,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateStained",
+          "n": 66,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateLimestone",
+          "n": 396,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateWorn",
+          "n": 138,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateCornice",
+          "n": 348,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "gateStained",
+          "n": 132,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        126,
+        432,
+        511
+      ]
+    }
+  }
+}
