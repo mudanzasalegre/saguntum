@@ -1,0 +1,230 @@
+{
+  "scope": "Aspecto de un solo paño conservado; no cambia su altura, base o ubicación.",
+  "worker": "f6d516055324b0075497d9bf993a6513fdc9a4d3",
+  "basedOn": "170c9f40b05fa3b30abfea4ec8f9c6c356879519",
+  "native": {
+    "retainedNonDianaAndCistern": true,
+    "retainedFootprintPublicPathsAndMainHeight": true,
+    "untouchedTerraceHypothesis": true,
+    "sameFabricInHistoricalAndCurrent": true,
+    "mainWall": {
+      "segment": 1,
+      "blocks": 30,
+      "visibleInterpretation": "block relief and optional patina; not a measured inventory",
+      "jointDepth": "recessed",
+      "mainHeightM": 4,
+      "historicalSamePreservedFabric": true
+    },
+    "triangleDelta": 2280
+  },
+  "visors": {
+    "atlas": {
+      "testedStop": "diana-conjunto",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "plano": {
+          "eye": [
+            -72.7,
+            64.85,
+            39.7
+          ],
+          "target": [
+            -73.1,
+            64.14,
+            44.15
+          ]
+        },
+        "oblicuo": {
+          "eye": [
+            -67.9,
+            64.55,
+            41.26
+          ],
+          "target": [
+            -75,
+            64.36,
+            43.7
+          ]
+        },
+        "detalle": {
+          "eye": [
+            -73.2,
+            64.7,
+            41.55
+          ],
+          "target": [
+            -74.35,
+            64.26,
+            44.3
+          ]
+        }
+      },
+      "newFabric": [
+        {
+          "name": "Berenguer · diana-antiguo · mortar",
+          "n": 36,
+          "color": "b6ac96",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · ashlar",
+          "n": 840,
+          "color": "ba9a80",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · dianaJoint",
+          "n": 36,
+          "color": "968878",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · dianaAshlarPatina",
+          "n": 2262,
+          "color": "a59f92",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · dianaAshlar",
+          "n": 2958,
+          "color": "bfad96",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · mortar",
+          "n": 36,
+          "color": "b6ac96",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · ashlar",
+          "n": 840,
+          "color": "ba9a80",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · dianaJoint",
+          "n": 36,
+          "color": "968878",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · dianaAshlarPatina",
+          "n": 2262,
+          "color": "a59f92",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · dianaAshlar",
+          "n": 2958,
+          "color": "bfad96",
+          "finite": true
+        }
+      ]
+    },
+    "sim": {
+      "testedStop": "diana-conjunto",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "plano": {
+          "eye": [
+            3378.233785009664,
+            64.85,
+            -630.6440776626105
+          ],
+          "target": [
+            3377.967967855803,
+            64.14,
+            -626.1944215273941
+          ]
+        },
+        "oblicuo": {
+          "eye": [
+            3383.086638159166,
+            64.55,
+            -629.2342833138341
+          ],
+          "target": [
+            3376.052115238552,
+            64.36,
+            -626.5854354770379
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3377.7891761744518,
+            64.7,
+            -628.784082499844
+          ],
+          "target": [
+            3376.721035711701,
+            64.26,
+            -626.0068674664004
+          ]
+        }
+      },
+      "newFabric": [
+        {
+          "name": "Berenguer · diana-antiguo · mortar",
+          "n": 36,
+          "color": "b6ac96",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · ashlar",
+          "n": 840,
+          "color": "ba9a80",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · dianaJoint",
+          "n": 36,
+          "color": "968878",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · dianaAshlarPatina",
+          "n": 2262,
+          "color": "a59f92",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · dianaAshlar",
+          "n": 2958,
+          "color": "bfad96",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · mortar",
+          "n": 36,
+          "color": "b6ac96",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · ashlar",
+          "n": 840,
+          "color": "ba9a80",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · dianaJoint",
+          "n": 36,
+          "color": "968878",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · dianaAshlarPatina",
+          "n": 2262,
+          "color": "a59f92",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-antiguo · dianaAshlar",
+          "n": 2958,
+          "color": "bfad96",
+          "finite": true
+        }
+      ]
+    }
+  }
+}
