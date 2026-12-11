@@ -1,0 +1,88 @@
+{
+  "atlas": {
+    "deployed": false,
+    "mode": "atlas",
+    "stops": 16,
+    "withPhotos": [
+      "plaza-conjunto",
+      "plaza-soportales",
+      "plaza-columnas",
+      "plaza-epigrafia",
+      "plaza-almudin",
+      "plaza-escudo",
+      "plaza-santa-maria",
+      "plaza-cavallers"
+    ],
+    "archiveOnly": [
+      "plaza-forn",
+      "plaza-peixateria"
+    ],
+    "referenceLinkCount": {
+      "plaza-conjunto": 3,
+      "plaza-soportales": 2,
+      "plaza-columnas": 0,
+      "plaza-epigrafia": 2,
+      "plaza-almudin": 0,
+      "plaza-escudo": 0,
+      "plaza-forn": 1,
+      "plaza-peixateria": 1,
+      "plaza-santa-maria": 0,
+      "plaza-cavallers": 0
+    },
+    "lazy": true,
+    "photoRequests": [
+      "plaza-frentes-2018.webp",
+      "placa-major-qoan.webp",
+      "soportal-columna-2009.webp",
+      "escalinata-romana.webp",
+      "almudin-2011.webp",
+      "almudin-2018.webp",
+      "almudin-escudo-detalle.webp",
+      "santa-maria-desde-plaza.webp",
+      "cavallers-columna.webp"
+    ]
+  },
+  "mobile": {
+    "deployed": false,
+    "mode": "mobile",
+    "stops": 16,
+    "withPhotos": [
+      "plaza-conjunto",
+      "plaza-soportales",
+      "plaza-columnas",
+      "plaza-epigrafia",
+      "plaza-almudin",
+      "plaza-escudo",
+      "plaza-santa-maria",
+      "plaza-cavallers"
+    ],
+    "archiveOnly": [
+      "plaza-forn",
+      "plaza-peixateria"
+    ],
+    "referenceLinkCount": {
+      "plaza-conjunto": 3,
+      "plaza-soportales": 2,
+      "plaza-columnas": 0,
+      "plaza-epigrafia": 2,
+      "plaza-almudin": 0,
+      "plaza-escudo": 0,
+      "plaza-forn": 1,
+      "plaza-peixateria": 1,
+      "plaza-santa-maria": 0,
+      "plaza-cavallers": 0
+    },
+    "lazy": true,
+    "photoRequests": [
+      "plaza-frentes-2018.webp",
+      "placa-major-qoan.webp",
+      "soportal-columna-2009.webp",
+      "escalinata-romana.webp",
+      "almudin-2011.webp",
+      "almudin-2018.webp",
+      "almudin-escudo-detalle.webp",
+      "santa-maria-desde-plaza.webp",
+      "cavallers-columna.webp"
+    ]
+  }
+}

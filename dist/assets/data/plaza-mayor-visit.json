@@ -251,6 +251,11 @@
             "label": "Ver las fachadas en abril de 2025",
             "url": "https://s0.wklcdn.com/image_200/6001308/208618802/127082997.700x525.jpg",
             "note": "politronko, Wikiloc · salida publicada el 12 de abril de 2025; el escenario de Semana Santa es temporal."
+          },
+          {
+            "label": "Ver las casas 7–8 y 9 antes de la reforma",
+            "url": "https://aytosagunto.es/media/fm5jh2h0/pv100930.pdf#page=30",
+            "note": "Pleno del Ajuntament de Sagunt, 30 de septiembre de 2010. La imagen del expediente muestra el frente porticado antes de la reforma; la fecha de toma no figura en su pie."
           }
         ]
       }
@@ -393,6 +398,11 @@
             "label": "Ver las fichas históricas de los soportales",
             "url": "https://aytosagunto.es/media/y1zhyqmy/04-95pl_tomoi_opt.pdf#page=133",
             "note": "Archivo Municipal de Sagunt, PEPCHAS Tomo I, fichas de soportales. Consulte las fotografías en el original."
+          },
+          {
+            "label": "Mirar el techo de madera desde dentro del soportal",
+            "url": "https://www.rondaller.cat/wp-content/uploads/2022/02/IMG_6683.jpg",
+            "note": "Rondaller, itinerario por Sagunt. El encuadre documenta el techo del paso público; fecha de toma no indicada."
           }
         ]
       }
@@ -540,7 +550,38 @@
       "coordinateSourceIds": [
         "pm-catastro",
         "pm-osm"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/escalinata-romana.webp",
+            "width": 555,
+            "height": 740,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Las dos inscripciones latinas reutilizadas en el pretil de Santa María: una encima de la otra.",
+            "caption": "Los dos bloques aparecen uno encima del otro en el pretil. Arriba, la inscripción honorífica que se atribuye a Voconio Plácido; abajo, la funeraria de Popilia.",
+            "url": "https://commons.wikimedia.org/wiki/File:Inscripcions_romanes_a_les_escales_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver la escalera y la portada norte en 1923",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2025/08/Arse_58-74-89.pdf#page=2",
+            "note": "Otto Wunderlich, imagen 1 reproducida en ARSE 58 (2024). Sitúa el pretil de las inscripciones en su entorno de entonces."
+          },
+          {
+            "label": "Ver las fotos y los dibujos de las dos lápidas",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2025/08/Arse_58-74-89.pdf#page=3",
+            "note": "María Forner Palanca y José Manuel Palomar Abascal, ARSE 58 (2024), imágenes 3 a 8. Muestran el pretil y cada inscripción por separado."
+          }
+        ]
+      }
     },
     {
       "id": "plaza-almudin",
@@ -698,18 +739,18 @@
         "variant": "phototheque-v1",
         "photos": [
           {
-            "src": "./assets/visitas/plaza-mayor/fotos/almudin-2011.webp",
-            "width": 555,
-            "height": 740,
+            "src": "./assets/visitas/plaza-mayor/fotos/almudin-escudo-detalle.webp",
+            "width": 750,
+            "height": 601,
             "kind": "documentary",
             "dateLabel": "Enero de 2011",
             "author": "Joanbanjo",
-            "alt": "Portada medieval del Almudín de Sagunto; arco de piedra, escudo y puerta de madera.",
-            "caption": "Las barras de la Corona se ven en la parte alta del arco del Almudín; esta vista mantiene visible la portada completa.",
+            "alt": "Detalle del escudo de las cuatro barras tallado en la clave del Almudín de Sagunto.",
+            "caption": "Las cuatro barras están talladas en la clave de piedra, justo encima del arco. Se conserva parte de las dovelas en el encuadre para reconocer su posición.",
             "url": "https://commons.wikimedia.org/wiki/File:Porta_de_l%27Almod%C3%AD_medieval_de_Sagunt.JPG",
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-            "adaptation": "Versión reducida en WebP, sin recorte"
+            "adaptation": "Recorte de detalle y conversión a WebP"
           }
         ],
         "archiveLinks": []
@@ -826,7 +867,18 @@
       "coordinateSourceIds": [
         "pm-catastro",
         "pm-osm"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el antiguo horno en el catálogo de 1985",
+            "url": "https://lafinestramedia.es/wp-content/uploads/2024/05/llibret_vila24-114-121.pdf#page=5",
+            "note": "Catàleg de Patrimoni Arquitectònic de Sagunt de 1985, reproducido por Carme Rosario Torrejón, figura 2. A la izquierda está el horno; sobre la puerta, el escudo de los Múzquiz. No se conoce la fecha exacta de la toma."
+          }
+        ]
+      }
     },
     {
       "id": "plaza-mustassaf",
@@ -938,7 +990,18 @@
       "coordinateSourceIds": [
         "pm-catastro",
         "pm-osm"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la Plaça de la Peixateria en 1920",
+            "url": "https://lafinestramedia.es/wp-content/uploads/2024/05/llibret_vila24-114-121.pdf#page=2",
+            "note": "Fotografía de Sarthou Carreres, publicada por Santiago Bru i Vidal y reproducida por Carme Rosario Torrejón, figura 1. Muestra el espacio vecino, no el mercado cubierto del siglo XX."
+          }
+        ]
+      }
     },
     {
       "id": "plaza-vila",
