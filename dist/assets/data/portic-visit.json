@@ -152,7 +152,15 @@
             "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 3. Distingue excavaciones, sondeo, prospección y sectores sin excavar; no permite dibujar un muro en estos últimos."
           }
         ]
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "museo",
+          "stop": "museo-entorno",
+          "label": "Volver al Museu Històric de Sagunt",
+          "note": "Vuelve a su última parada del recorrido digital. No describe un paso físico entre edificios."
+        }
+      ]
     },
     {
       "id": "portic-plaza",
@@ -248,7 +256,7 @@
       "label": "El acceso",
       "regionId": "contemporanea",
       "period": "contemporary",
-      "intro": "La entrada está en Plaça Antiga Moreria, 9. El bajo oscuro y acristalado del bloque norte contrasta con el ladrillo y los balcones del bloque sur. Desde la calle se desciende a la calzada arqueológica.",
+      "intro": "Acércate al frente acristalado y cambia a la vista interior. La perspectiva del acceso ayuda a separar las piezas antiguas de la envolvente que hoy las protege.",
       "narrative": "Acércate al frente acristalado y cambia a la vista interior. La perspectiva del acceso ayuda a separar las piezas antiguas de la envolvente que hoy las protege.",
       "facts": [
         {
@@ -266,17 +274,15 @@
           "confidence": "documented"
         },
         {
-          "text": "El Ayuntamiento registra el museo en Plaça Antiga Moreria, 9. Las imágenes catastrales permiten distinguir los dos bloques actuales sobre el yacimiento.",
+          "text": "La guía de COCEMFE señala rampas interiores y otros apoyos a la visita. La maqueta no permite comprobar pendientes, anchuras o condiciones actuales de acceso.",
           "sourceIds": [
-            "portic-direccion-2022",
-            "portic-fachada-norte-catastro",
-            "portic-fachada-sur-catastro"
+            "portic-cocemfe-acceso-2024"
           ],
           "confidence": "documented"
         }
       ],
-      "lookFor": "Desde la plaza, compara las lamas horizontales y los paños oscuros del bloque del museo con las molduras y balcones de ladrillo del bloque contiguo.",
-      "modelNote": "El acceso se registra sobre la entrada cartográfica; la comunicación interior es una aproximación visual. Los focos virtuales no acreditan un recorrido físico autorizado ni sustituyen la información de visita. Patrón de fachada contrastado con el Catastro en 2014. Modulación y detalles aproximados; no se han movido ni certificado las medidas del acceso.",
+      "lookFor": "Observa el vidrio y los soportes oscuros antes de mirar hacia el pavimento romano.",
+      "modelNote": "El acceso se registra sobre la entrada cartográfica; la comunicación interior es una aproximación visual. Los focos virtuales no acreditan un recorrido físico autorizado ni sustituyen la información de visita. En el Atlas, el botón de recorrido cambia de punto de vista y no simula una comprobación de accesibilidad. La pasarela visita las ruinas sin pisarlas.",
       "sourceIds": [
         "po-museografia",
         "po-accesibilidad2022",
@@ -286,9 +292,7 @@
         "po-catastro",
         "po-pnoa",
         "po-osm",
-        "portic-fachada-norte-catastro",
-        "portic-fachada-sur-catastro",
-        "portic-direccion-2022"
+        "portic-cocemfe-acceso-2024"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -326,14 +330,9 @@
             "note": "Plano y sección del itinerario. El acceso digital no acredita las condiciones de apertura actuales."
           },
           {
-            "label": "Comparar lamas y cristaleras del bloque del museo",
-            "url": "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=4059201YJ3945N",
-            "note": "Catastro, 30 de junio de 2014; bloque norte."
-          },
-          {
-            "label": "Comparar el ladrillo y los balcones del frente contiguo",
-            "url": "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=4059202YJ3945N",
-            "note": "Catastro, 30 de junio de 2014; bloque sur."
+            "label": "Ver el plano de llegada y la leyenda de rampas interiores",
+            "url": "https://www.cocemfealicante.org/wp-content/uploads/2025/01/GUIA-TAMBIEN-PARA-TI-2024_COCEMFE-CV-1.pdf#page=116",
+            "note": "COCEMFE, guía 2024, p. impresa 106. No sustituye una comprobación presencial de pendientes."
           }
         ]
       }
@@ -1423,7 +1422,8 @@
         "po-anforas2020",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "portic-jaureguiberry-2017"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1464,6 +1464,11 @@
             "label": "Distinguir el proyecto inmersivo del estado documentado",
             "url": "https://aytosagunto.es/es/actualidad/2026-04-24-el-ayuntamiento-de-sagunto-impulsa-un-espacio-inmersivo-en-la-via-del-portic-para-modernizar-la-experiencia-turistica/",
             "note": "Ayuntamiento de Sagunto, abril de 2026. La noticia describe la redacción del proyecto; no acredita equipamiento instalado."
+          },
+          {
+            "label": "Ver la pasarela y los apoyos fotografiados en 2017",
+            "url": "https://www.flickr.com/photos/25831000@N08/39167218481/",
+            "note": "Xavier de Jauréguiberry, 23 de agosto de 2017. Vista interior, no de la fachada."
           }
         ]
       }
@@ -1615,7 +1620,15 @@
             "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 3. Distingue excavaciones, sondeo, prospección y sectores sin excavar; no permite dibujar un muro en estos últimos."
           }
         ]
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "domus",
+          "stop": "domus-conjunto",
+          "label": "Continuar a la Domus dels Peixos",
+          "note": "Abre la primera parada de la visita 10. Es una conexión digital entre dos recintos distintos."
+        }
+      ]
     }
   ],
   "regions": [
@@ -1976,31 +1989,26 @@
       "accessed": "2026-12-11"
     },
     {
-      "id": "portic-fachada-norte-catastro",
-      "title": "Fotografía catastral del frente norte, 4059201YJ3945N",
-      "url": "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=4059201YJ3945N",
-      "author": "Dirección General del Catastro",
-      "year": 2014,
-      "locator": "30 de junio de 2014 (EXIF).",
-      "note": "Referencia de composición. No utilizar la imagen como textura ni inferir la posición exacta del fotógrafo."
+      "id": "portic-cocemfe-acceso-2024",
+      "title": "Via del Pòrtic · Guía de rutas turísticas inclusivas",
+      "author": "COCEMFE Comunitat Valenciana",
+      "year": 2024,
+      "url": "https://www.cocemfealicante.org/wp-content/uploads/2025/01/GUIA-TAMBIEN-PARA-TI-2024_COCEMFE-CV-1.pdf#page=116",
+      "locator": "P. impresa 106 · PDF p. 116: esquema de llegada y leyenda de rampas interiores.",
+      "note": "Describe elementos de accesibilidad; no aporta geometría ni medidas del recorrido.",
+      "type": "guía de accesibilidad",
+      "accessed": "2026-12-11"
     },
     {
-      "id": "portic-fachada-sur-catastro",
-      "title": "Fotografía catastral del frente sur, 4059202YJ3945N",
-      "url": "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=4059202YJ3945N",
-      "author": "Dirección General del Catastro",
-      "year": 2014,
-      "locator": "30 de junio de 2014 (EXIF).",
-      "note": "Referencia de composición. No utilizar la imagen como textura ni inferir la posición exacta del fotógrafo."
-    },
-    {
-      "id": "portic-direccion-2022",
-      "title": "Actuaciones de accesibilidad y dirección de la Vía del Pòrtic",
-      "author": "Ajuntament de Sagunt",
-      "year": 2022,
-      "url": "https://aytosagunto.es/va/actualitat/sagunt-inaugura-les-millores-d-accessibilitat-en-la-via-del-portic/",
-      "locator": "Plaça Antiga Moreria 9",
-      "note": "Identifica el acceso municipal y su contexto; no aporta medidas de la puerta."
+      "id": "portic-jaureguiberry-2017",
+      "title": "Vía del Pórtico · pasarela y apoyos de musealización",
+      "author": "Xavier de Jauréguiberry",
+      "year": 2017,
+      "url": "https://www.flickr.com/photos/25831000@N08/39167218481/",
+      "locator": "Fotografía tomada el 23 de agosto de 2017, D857_559.",
+      "note": "Muestra el interior y la separación visual entre estructuras históricas y soportes actuales. Referencia enlazada sin redistribución.",
+      "type": "fotografía de archivo",
+      "accessed": "2026-12-11"
     }
   ],
   "timeline": [

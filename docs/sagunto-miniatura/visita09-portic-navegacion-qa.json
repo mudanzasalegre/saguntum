@@ -1,0 +1,438 @@
+{
+  "atlas": {
+    "hops": [
+      {
+        "place": "museo",
+        "stop": "museo-entorno",
+        "hash": "#museo/museo-entorno"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-conjunto",
+        "hash": "#portic/portic-conjunto"
+      },
+      {
+        "place": "museo",
+        "stop": "museo-entorno",
+        "hash": "#museo/museo-entorno"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-conjunto",
+        "hash": "#portic/portic-conjunto"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-entorno",
+        "hash": "#portic/portic-entorno"
+      },
+      {
+        "place": "domus",
+        "stop": "domus-conjunto",
+        "hash": "#domus/domus-conjunto"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-entorno",
+        "hash": "#portic/portic-entorno"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-acceso",
+        "hash": "#portic/portic-acceso"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-medieval",
+        "hash": "#portic/portic-medieval"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-historica",
+        "hash": "#portic/portic-historica"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-pasarela",
+        "hash": "#portic/portic-pasarela"
+      }
+    ],
+    "stops": [
+      {
+        "id": "portic-conjunto",
+        "hash": "#portic/portic-conjunto",
+        "link": "#simulador/portic/portic-conjunto"
+      },
+      {
+        "id": "portic-plaza",
+        "hash": "#portic/portic-plaza",
+        "link": "#simulador/portic/portic-plaza"
+      },
+      {
+        "id": "portic-acceso",
+        "hash": "#portic/portic-acceso",
+        "link": "#simulador/portic/portic-acceso"
+      },
+      {
+        "id": "portic-pasarela",
+        "hash": "#portic/portic-pasarela",
+        "link": "#simulador/portic/portic-pasarela"
+      },
+      {
+        "id": "portic-calzada",
+        "hash": "#portic/portic-calzada",
+        "link": "#simulador/portic/portic-calzada"
+      },
+      {
+        "id": "portic-losado",
+        "hash": "#portic/portic-losado",
+        "link": "#simulador/portic/portic-losado"
+      },
+      {
+        "id": "portic-porticos",
+        "hash": "#portic/portic-porticos",
+        "link": "#simulador/portic/portic-porticos"
+      },
+      {
+        "id": "portic-cloaca",
+        "hash": "#portic/portic-cloaca",
+        "link": "#simulador/portic/portic-cloaca"
+      },
+      {
+        "id": "portic-desagues",
+        "hash": "#portic/portic-desagues",
+        "link": "#simulador/portic/portic-desagues"
+      },
+      {
+        "id": "portic-arco",
+        "hash": "#portic/portic-arco",
+        "link": "#simulador/portic/portic-arco"
+      },
+      {
+        "id": "portic-podio",
+        "hash": "#portic/portic-podio",
+        "link": "#simulador/portic/portic-podio"
+      },
+      {
+        "id": "portic-depositos",
+        "hash": "#portic/portic-depositos",
+        "link": "#simulador/portic/portic-depositos"
+      },
+      {
+        "id": "portic-funerario",
+        "hash": "#portic/portic-funerario",
+        "link": "#simulador/portic/portic-funerario"
+      },
+      {
+        "id": "portic-domestico",
+        "hash": "#portic/portic-domestico",
+        "link": "#simulador/portic/portic-domestico"
+      },
+      {
+        "id": "portic-letrinas",
+        "hash": "#portic/portic-letrinas",
+        "link": "#simulador/portic/portic-letrinas"
+      },
+      {
+        "id": "portic-necropolis",
+        "hash": "#portic/portic-necropolis",
+        "link": "#simulador/portic/portic-necropolis"
+      },
+      {
+        "id": "portic-medieval",
+        "hash": "#portic/portic-medieval",
+        "link": "#simulador/portic/portic-medieval"
+      },
+      {
+        "id": "portic-musealizacion",
+        "hash": "#portic/portic-musealizacion",
+        "link": "#simulador/portic/portic-musealizacion"
+      },
+      {
+        "id": "portic-historica",
+        "hash": "#portic/portic-historica",
+        "link": "#simulador/portic/portic-historica"
+      },
+      {
+        "id": "portic-entorno",
+        "hash": "#portic/portic-entorno",
+        "link": "#simulador/portic/portic-entorno"
+      }
+    ],
+    "presentations": {
+      "portic-acceso": "current",
+      "portic-medieval": "cut",
+      "portic-historica": "historical",
+      "portic-pasarela": "current"
+    },
+    "errors": [],
+    "failed": []
+  },
+  "sim": {
+    "hops": [
+      {
+        "place": "museo",
+        "stop": "museo-entorno",
+        "hash": "#simulador/museo/museo-entorno"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-conjunto",
+        "hash": "#simulador/portic/portic-conjunto"
+      },
+      {
+        "place": "museo",
+        "stop": "museo-entorno",
+        "hash": "#simulador/museo/museo-entorno"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-conjunto",
+        "hash": "#simulador/portic/portic-conjunto"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-entorno",
+        "hash": "#simulador/portic/portic-entorno"
+      },
+      {
+        "place": "domus",
+        "stop": "domus-conjunto",
+        "hash": "#simulador/domus/domus-conjunto"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-entorno",
+        "hash": "#simulador/portic/portic-entorno"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-acceso",
+        "hash": "#simulador/portic/portic-acceso"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-medieval",
+        "hash": "#simulador/portic/portic-medieval"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-historica",
+        "hash": "#simulador/portic/portic-historica"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-pasarela",
+        "hash": "#simulador/portic/portic-pasarela"
+      }
+    ],
+    "stops": [
+      {
+        "id": "portic-conjunto",
+        "hash": "#simulador/portic/portic-conjunto",
+        "mode": "current",
+        "atlas": "#portic/portic-conjunto",
+        "expected": "current"
+      },
+      {
+        "id": "portic-plaza",
+        "hash": "#simulador/portic/portic-plaza",
+        "mode": "current",
+        "atlas": "#portic/portic-plaza",
+        "expected": "current"
+      },
+      {
+        "id": "portic-acceso",
+        "hash": "#simulador/portic/portic-acceso",
+        "mode": "current",
+        "atlas": "#portic/portic-acceso",
+        "expected": "current"
+      },
+      {
+        "id": "portic-pasarela",
+        "hash": "#simulador/portic/portic-pasarela",
+        "mode": "current",
+        "atlas": "#portic/portic-pasarela",
+        "expected": "current"
+      },
+      {
+        "id": "portic-calzada",
+        "hash": "#simulador/portic/portic-calzada",
+        "mode": "current",
+        "atlas": "#portic/portic-calzada",
+        "expected": "current"
+      },
+      {
+        "id": "portic-losado",
+        "hash": "#simulador/portic/portic-losado",
+        "mode": "current",
+        "atlas": "#portic/portic-losado",
+        "expected": "current"
+      },
+      {
+        "id": "portic-porticos",
+        "hash": "#simulador/portic/portic-porticos",
+        "mode": "current",
+        "atlas": "#portic/portic-porticos",
+        "expected": "current"
+      },
+      {
+        "id": "portic-cloaca",
+        "hash": "#simulador/portic/portic-cloaca",
+        "mode": "cut",
+        "atlas": "#portic/portic-cloaca",
+        "expected": "cut"
+      },
+      {
+        "id": "portic-desagues",
+        "hash": "#simulador/portic/portic-desagues",
+        "mode": "current",
+        "atlas": "#portic/portic-desagues",
+        "expected": "current"
+      },
+      {
+        "id": "portic-arco",
+        "hash": "#simulador/portic/portic-arco",
+        "mode": "cut",
+        "atlas": "#portic/portic-arco",
+        "expected": "cut"
+      },
+      {
+        "id": "portic-podio",
+        "hash": "#simulador/portic/portic-podio",
+        "mode": "current",
+        "atlas": "#portic/portic-podio",
+        "expected": "current"
+      },
+      {
+        "id": "portic-depositos",
+        "hash": "#simulador/portic/portic-depositos",
+        "mode": "current",
+        "atlas": "#portic/portic-depositos",
+        "expected": "current"
+      },
+      {
+        "id": "portic-funerario",
+        "hash": "#simulador/portic/portic-funerario",
+        "mode": "cut",
+        "atlas": "#portic/portic-funerario",
+        "expected": "cut"
+      },
+      {
+        "id": "portic-domestico",
+        "hash": "#simulador/portic/portic-domestico",
+        "mode": "current",
+        "atlas": "#portic/portic-domestico",
+        "expected": "current"
+      },
+      {
+        "id": "portic-letrinas",
+        "hash": "#simulador/portic/portic-letrinas",
+        "mode": "current",
+        "atlas": "#portic/portic-letrinas",
+        "expected": "current"
+      },
+      {
+        "id": "portic-necropolis",
+        "hash": "#simulador/portic/portic-necropolis",
+        "mode": "cut",
+        "atlas": "#portic/portic-necropolis",
+        "expected": "cut"
+      },
+      {
+        "id": "portic-medieval",
+        "hash": "#simulador/portic/portic-medieval",
+        "mode": "cut",
+        "atlas": "#portic/portic-medieval",
+        "expected": "cut"
+      },
+      {
+        "id": "portic-musealizacion",
+        "hash": "#simulador/portic/portic-musealizacion",
+        "mode": "current",
+        "atlas": "#portic/portic-musealizacion",
+        "expected": "current"
+      },
+      {
+        "id": "portic-historica",
+        "hash": "#simulador/portic/portic-historica",
+        "mode": "historical",
+        "atlas": "#portic/portic-historica",
+        "expected": "historical"
+      },
+      {
+        "id": "portic-entorno",
+        "hash": "#simulador/portic/portic-entorno",
+        "mode": "current",
+        "atlas": "#portic/portic-entorno",
+        "expected": "current"
+      }
+    ],
+    "presentations": {
+      "portic-acceso": "current",
+      "portic-medieval": "cut",
+      "portic-historica": "historical",
+      "portic-pasarela": "current"
+    },
+    "errors": [],
+    "failed": []
+  },
+  "mobile": {
+    "hops": [
+      {
+        "place": "museo",
+        "stop": "museo-entorno",
+        "hash": "#museo/museo-entorno"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-conjunto",
+        "hash": "#portic/portic-conjunto"
+      },
+      {
+        "place": "museo",
+        "stop": "museo-entorno",
+        "hash": "#museo/museo-entorno"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-conjunto",
+        "hash": "#portic/portic-conjunto"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-calzada",
+        "hash": "#portic/portic-calzada"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-acceso",
+        "hash": "#portic/portic-acceso"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-entorno",
+        "hash": "#portic/portic-entorno"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-entorno",
+        "hash": "#portic/portic-entorno"
+      },
+      {
+        "place": "domus",
+        "stop": "domus-conjunto",
+        "hash": "#domus/domus-conjunto"
+      },
+      {
+        "place": "portic",
+        "stop": "portic-entorno",
+        "hash": "#portic/portic-entorno"
+      }
+    ],
+    "stops": [],
+    "presentations": {},
+    "errors": [],
+    "failed": []
+  }
+}

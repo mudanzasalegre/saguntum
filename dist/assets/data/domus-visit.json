@@ -125,7 +125,15 @@
         -0.27241937,
         39.67744382
       ],
-      "floor": 0
+      "floor": 0,
+      "relatedPlaces": [
+        {
+          "place": "portic",
+          "stop": "portic-entorno",
+          "label": "Volver a la Vía del Pòrtic",
+          "note": "Regresa a su última parada digital, en el entorno de la Morería."
+        }
+      ]
     },
     {
       "id": "domus-acceso",

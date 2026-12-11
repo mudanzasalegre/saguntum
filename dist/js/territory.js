@@ -51,7 +51,7 @@ export async function openSimulator({atlasMode=false}={}){
   if(!atlasMode)document.querySelector('.sim-atlas').href=atlasLink(location.href,'auto','#atlas');
   if(atlasMode)attachAtlasDiagnostic($('settings'));
   function updateAtlasLinks(){if(atlasMode){detailedLink.href=wantsPlan()?detailedPlanLink(location.href):atlasLink(location.href,'auto');detailedLink.textContent=wantsPlan()?'Atlas en plano':'Atlas completo';simulatorLink.href=compatibilityUrl(location.href);}}
-  const companionGuides=Promise.all(['juderia','berenguer','sangre','salvador','museo','calvario'].map(id=>documentData(id+'-visit').catch(()=>null)));
+  const companionGuides=Promise.all(['juderia','berenguer','sangre','salvador','museo','portic','domus','calvario'].map(id=>documentData(id+'-visit').catch(()=>null)));
   const [world,index,mapImage,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),imageAt(territoryBase+'map.jpg'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
   const relatedByStop=new Map((await companionGuides).flatMap(g=>(g?.stops||[]).filter(s=>Array.isArray(s.relatedPlaces)).map(s=>[s.id,s])));
