@@ -51,6 +51,9 @@ const MATERIALS = {
   stratClay:{color:'#9c8872',roughness:1,texture:'earth'},
   stratMixed:{color:'#988b7a',roughness:1,texture:'rubble'},
   stratSlab:{color:'#b3ab9e',roughness:.99,texture:'limestone'},
+  podiumBinder:{color:'#a79d8d',roughness:.99,texture:'concrete'},
+  podiumBroken:{color:'#8d8170',roughness:1,texture:'rubble'},
+  podiumFooting:{color:'#a29785',roughness:1,texture:'rubble'},
   glass:{color:'#b8d5d5', roughness:.12, metalness:.08, opacity:.14},
   dark:{color:'#393c35', roughness:1},
   label:{color:'#dbd1b6', roughness:.92},
@@ -159,6 +162,45 @@ function rubbleWall(b,K,f,a,c,y,height,width=.6,seed=0,footing=true) {
     const h=height/rows*(.84+noise(seed+row*37+i)*.17),x=-length/2+(i+.5)*length/n;
     block(b,K('rubble'),wf,x,y+row*height/rows,0,length/n-.025,h,width*(.91+noise(seed+11+i)*.06),seed+row*53+i,0,.045);
   }
+}
+function podiumCore(b,K,f,row,y,seed){
+ // Formed Roman opus caementicium, not evenly course-laid ashlar. The
+ // report distinguishes a continuous core from the battered foundation
+ // of river cobbles, gravel and mortar. Only the visible cut is indicated.
+ const [a,c]=[row.a,row.b],dx=c[0]-a[0],dz=c[1]-a[1],L=Math.hypot(dx,dz),p=f.world((a[0]+c[0])/2,(a[1]+c[1])/2);
+ const wf=frame(p.x,p.z,f.yaw-Math.atan2(dz,dx)),n=Math.max(9,Math.ceil(L/.45)),W=row.width*.5;
+ const at=(i,h,t)=>wf.p(-L/2+L*i/n,y+h,t);
+ const top=i=>row.height-(.020+noise(seed+i)*.047);
+ const zc=(i,s)=>s*(W-.018+noise(seed+i*11+23)*.014);
+ for(let i=0;i<n;i++){
+  const j=i+1,v=[];
+  for(const s of [-1,1]){
+   const t=zc(i,s),tt=zc(j,s);
+   const p=[at(i,0,t),at(j,0,tt),at(j,top(j),tt),at(i,top(i),t)];
+   quad(v,...(s===1?p:[...p].reverse()));
+   const base=[at(i,-.31,s*.46),at(j,-.31,s*.46),at(j,.083,s*(W-.02)),at(i,.083,s*(W-.02))],p2=[];
+   quad(p2,...(s===1?base:[...base].reverse()));
+   b.raw(K('podiumFooting'),p2,.91+noise(seed+i*17)*.13);
+  }
+  quad(v,at(i,top(i),zc(i,-1)),at(i,top(i),zc(i,1)),at(j,top(j),zc(j,1)),at(j,top(j),zc(j,-1)));
+  if(i===0)quad(v,at(i,0,zc(i,-1)),at(i,0,zc(i,1)),at(i,top(i),zc(i,1)),at(i,top(i),zc(i,-1)));
+  if(j===n)quad(v,at(j,0,zc(j,1)),at(j,0,zc(j,-1)),at(j,top(j),zc(j,-1)),at(j,top(j),zc(j,1)));
+  b.raw(K('podiumBinder'),v,.94+noise(seed+i*18)*.12);
+  for(const side of [-1,1]){
+   const u=-L/2+L*(i+.48)/n;
+   // Rounded particles only in the battered footing; weathered broken
+   // faces of the core get smaller inclusions at varied heights.
+   for(let j=0;j<4;j++){
+    const s=seed+i*41+j*16,hh=-.25+noise(s+5)*.24,r=.031+noise(s+8)*.047;
+    const v=side*(W+.018+(1-(hh+.31)/.393)*.128);
+    pebble(b,K('cobble'),wf.p(u+(noise(s+7)-.5)*.25,y+hh,v),[r,.58*r,.61*r],s);
+   }
+   for(let j=0;j<3;j++){
+    const s=seed+i*62+j*13+719,hh=.14+noise(s+5)*(row.height-.26),r=.017+noise(s+2)*.037;
+    pebble(b,K('podiumBroken'),wf.p(u+(noise(s+9)-.5)*.29,y+hh,side*(W-.010)),[r,.58*r,.21*r],s);
+   }
+  }
+ }
 }
 function glassRail(b,K,a,c,y,height=1.04) {
   const length=Math.hypot(c.x-a.x,c.z-a.z),f=frame((a.x+c.x)/2,(a.z+c.z)/2,-Math.atan2(c.z-a.z,c.x-a.x)),n=Math.max(1,Math.ceil(length/1.45));
@@ -287,7 +329,11 @@ export function createCirco({record,project=projectDefault,heightAt=()=>30,visit
     {id:'fases',a:[4.40,gz-.1],b:[4.40,-1.25],height:.44,width:.43},
     {id:'fases',a:[4.40,-1.25],b:[6.48,-1.25],height:.35,width:.43}
   ];
-  for(let i=0;i<wallSegments.length;i++){const w=wallSegments[i];rubbleWall(a,key(w.id,'excavacion'),f,w.a,w.b,base+.03,w.height,w.width,900+i*71,w.id!=='fases');}
+  for(let i=0;i<wallSegments.length;i++){
+    const w=wallSegments[i],K=key(w.id,'excavacion');
+    if(i<2)podiumCore(a,K,f,w,base+.03,900+i*71);
+    else rubbleWall(a,K,f,w.a,w.b,base+.03,w.height,w.width,900+i*71,w.id!=='fases');
+  }
   const tribunePoly=rect(f,(tribuneX0+tribuneX1)/2,(tribuneZ0+tribuneZ1)/2,tribuneX1-tribuneX0,tribuneZ1-tribuneZ0);
   slab(a,key('tribuna','excavacion')('earth'),tribunePoly,base+.89,.92,.93);
   for(let i=0;i<18;i++)pebble(a,key('tribuna','excavacion')('rubble'),f.p(tribuneX0+.2+noise(i+20)*(tribuneX1-tribuneX0-.4),base+.91,tribuneZ0+.14+noise(i+23)*(tribuneZ1-tribuneZ0-.3)),[.07+noise(i)*.06,.04,.07],1400+i);
@@ -544,7 +590,7 @@ export function createCirco({record,project=projectDefault,heightAt=()=>30,visit
   const maskCentreHistoric=cf.world((uncertainWest-2.4+curve+headDepth+2.4)/2,0);
   const cut={...currentMask,permanent:false},historicalMask={center:maskCentreHistoric,width:dimensions.uncertainLength[1]+4.8,depth:dimensions.width+4.8,yaw:historicYaw,outline:historicalWindow,floorY:base-.38,clipContext:true,clipTerrain:true,permanent:false,includeSiteContext:true};
   const stats={modelVersion:'v53',gate:[gateWidth,gateDepth,gateHeight],opening:[openingWidth,2.20],tribuneAreaPublished:9,podiumWidth:.60,podiumHeightMaximumPublished:1.50,stairBoxOnly:true,circusWorkingHypothesis:[273,70],circusLengthRange:[270,290],circusWidthRange:[68,70],conservedFoundationLength:237,spina:[151,4.5],spinaClearWidth:3.4,spinaSectionHeight:1.25,eastHeadDepth:headDepth,eastHeadDepthUncertainty:3,stops:definitions.length,gateStops:14,circusStops:6,meshes:meshes.length,triangles:meshes.reduce((sum,q)=>sum+(q.geometry.index?.count||q.geometry.attributes.position.count)/3,0),hypotheses:['timber seating','turning posts','west closure','water','tribunal elevation'],verticalPlacement:'interpretative',survey:false};
-  const qa={protectedPaving:{unit:'UC 211',support:'UE 210',exposedM:[1.10,.80],nominalStoneThicknessM:.20,bodyExtendedUnderNorthProfile:true,onlyAnalyticalCut:true,sectionIsInterpretive:true},enclosureFinish:{panelFrames:'blue',weldedInfill:'neutral',heightM:1.72,datedComparison:['2016-06-24','2022-08'],fenceFootprintPreserved:true},gateElevationFinish:{preservedDimensions:true,corniceFragments:2,survey:false,sourceDate:'2016-06-24'},baseY:base,surfaceY:surface,deckY,frame:{x:origin.x,z:origin.z,yaw},modelRegistration:{coordinate:geo(origin),yaw,baseDepth:surface-base,gateLocal:[gx,gz],method:'Approximate photographic registration inside the OSM enclosure, with published gate dimensions; no archaeological survey coordinates'},coreOutline:outline,gate:{x:gx,z:gz,width:gateWidth,depth:gateDepth,height:gateHeight,openingX,openingWidth,openingHeight:2.20,thresholdY,courseAsymmetry:true,completeArch:false},podiumThreshold:{x:openingX,z:podiumZ,y:base+.25,pivotSockets:1},wallSegments,tribune:{polygon:tribunePoly,areaPublished:9,registration:'proportional, not a measured plan'},stairBox,deck,stair,oldPaving,analyticalSection:{onlyMode:'cut',reportedUnits:['206','207','208','210','211'],schematic:true},circus:{frame:{x:centre.x,z:centre.z,yaw:historicYaw},dimensions,gateU,outerHalfWidth:R,innerHalfWidth:innerR,headDepth,innerHeadDepth:innerDepth,headGeometry:'approximate flattened elliptical head from published raster plan; not a measured radius',documentedWest,conservedFoundationLength:237,conservedSpanPlacement:'illustrative 237 m span referenced to the eastern head; not a surveyed surviving-foundation polygon',westClosureKnown:false,westernInterval:[uncertainWest,uncertainEast],spina,registration:historic,outline:circusOutline,window:historicalWindow},sourcePlan:'López, Sañudo y Verdasco (2017), pp.103–123; Bru i Vidal (1963), reviewed by Civera (2017); Melchor et al., Tarraco Biennal (2017), pp.159–160; Melchor et al., ARSE 51 (2017), figs.16–17, pp.42–44',archaeologyElevationSurvey:false};
+  const qa={podiumFabric:{segmentCount:2,material:'opus caementicium',footing:'river cobbles and gravel in mortar',publishedBodyWidthM:.60,survey:false,fullFoundationNotExposed:true},protectedPaving:{unit:'UC 211',support:'UE 210',exposedM:[1.10,.80],nominalStoneThicknessM:.20,bodyExtendedUnderNorthProfile:true,onlyAnalyticalCut:true,sectionIsInterpretive:true},enclosureFinish:{panelFrames:'blue',weldedInfill:'neutral',heightM:1.72,datedComparison:['2016-06-24','2022-08'],fenceFootprintPreserved:true},gateElevationFinish:{preservedDimensions:true,corniceFragments:2,survey:false,sourceDate:'2016-06-24'},baseY:base,surfaceY:surface,deckY,frame:{x:origin.x,z:origin.z,yaw},modelRegistration:{coordinate:geo(origin),yaw,baseDepth:surface-base,gateLocal:[gx,gz],method:'Approximate photographic registration inside the OSM enclosure, with published gate dimensions; no archaeological survey coordinates'},coreOutline:outline,gate:{x:gx,z:gz,width:gateWidth,depth:gateDepth,height:gateHeight,openingX,openingWidth,openingHeight:2.20,thresholdY,courseAsymmetry:true,completeArch:false},podiumThreshold:{x:openingX,z:podiumZ,y:base+.25,pivotSockets:1},wallSegments,tribune:{polygon:tribunePoly,areaPublished:9,registration:'proportional, not a measured plan'},stairBox,deck,stair,oldPaving,analyticalSection:{onlyMode:'cut',reportedUnits:['206','207','208','210','211'],schematic:true},circus:{frame:{x:centre.x,z:centre.z,yaw:historicYaw},dimensions,gateU,outerHalfWidth:R,innerHalfWidth:innerR,headDepth,innerHeadDepth:innerDepth,headGeometry:'approximate flattened elliptical head from published raster plan; not a measured radius',documentedWest,conservedFoundationLength:237,conservedSpanPlacement:'illustrative 237 m span referenced to the eastern head; not a surveyed surviving-foundation polygon',westClosureKnown:false,westernInterval:[uncertainWest,uncertainEast],spina,registration:historic,outline:circusOutline,window:historicalWindow},sourcePlan:'López, Sañudo y Verdasco (2017), pp.103–123; Bru i Vidal (1963), reviewed by Civera (2017); Melchor et al., Tarraco Biennal (2017), pp.159–160; Melchor et al., ARSE 51 (2017), figs.16–17, pp.42–44',archaeologyElevationSurvey:false};
   const visit={focuses,bounds:currentBounds,plan,stats,qa,periods,getFocus,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({...state}),sectionAvailable:true,metadata:{model:'documented-interpretation',interiorSurvey:false,sourcePlan:qa.sourcePlan,modern:'Open enclosure, blue mesh fence, retaining concrete, wood deck and glass rails interpreted from site photography',historical:'Working hypothesis of the full circus, separate from the preserved gate. Seating, west closure, turning posts, water and tribunal elevation are optional interpretations.',evidence:'Published gate dimensions and passage; preserved stair box, filled compartment and opus caementicium walls. The analytical profile represents a reported alluvial sequence, not the current exposed retaining wall.'},renderStops:['circo-conjunto','circo-puerta','circo-vano','circo-tribuna','circo-estratos','circo-historica']};
   group.userData.visit=visit;group.userData.resources=resources;group.userData.ownedResources=resources;group.userData.landmarkId='circo';repaint();setPresentation();
   return {id:'circo',group,remains,reconstruction,hypotheses,modern,retention,protection,sectionEvidence,point:focuses['circo-conjunto'].target.clone(),views:{offset:focuses['circo-conjunto'].offset,closeOffset:focuses['circo-conjunto'].closeOffset},view:{target:focuses['circo-conjunto'].target.clone(),offset:focuses['circo-conjunto'].offset,closeOffset:focuses['circo-conjunto'].closeOffset},cut,currentMask,historicalMask,containsSubsurface:(x,z)=>state.mode==='historical'?inside({x,z},historicalWindow):inside({x,z},outline),stats,visit,setPresentation,setSection,sampleWalkingHeight:(x,z)=>state.mode==='historical'&&inside({x,z},historicalWindow)?(inside({x,z},arenaOutline)?groundY+.007:groundY-.055):null,exclusions:[],patches:[],excludedBuildingIds:[],excludedRoadIds:[]};

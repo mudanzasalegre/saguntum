@@ -1,0 +1,202 @@
+{
+  "scope": "Two documented podium wall faces only; no release or structural changes",
+  "worker": "51f8ed18e60d582f53ece1aa0a9c2019f18cebaa",
+  "basedOn": "6d3efcffa97078790777699b5cf9ed7cea6e0dc3",
+  "native": {
+    "footprintsPathsAndOtherArchaeologyUnchanged": true,
+    "modes": [
+      "current",
+      "cut",
+      "historical",
+      "current"
+    ],
+    "clearPodiumPassageRays": 9,
+    "nominalWidthM": 0.6,
+    "fullFoundationNotExposed": true,
+    "podiumBatches": [
+      "podiumFooting",
+      "podiumBinder",
+      "cobble",
+      "podiumBroken",
+      "mortar",
+      "rubble"
+    ],
+    "historicalAndStairUnchanged": true
+  },
+  "visors": {
+    "sim": {
+      "testedStop": "circo-muros",
+      "backend": "WebGL2",
+      "pose": "muro",
+      "fixedCameras": {
+        "muro": {
+          "eye": [
+            3651.032025997435,
+            43.12191337282769,
+            -907.8866633704625
+          ],
+          "target": [
+            3650.3721373269773,
+            42.47191337282769,
+            -910.2096617835567
+          ]
+        },
+        "base": {
+          "eye": [
+            3648.9549968965534,
+            43.33191337282769,
+            -909.3657084397563
+          ],
+          "target": [
+            3650.64869973561,
+            42.431913372827694,
+            -910.1937118124224
+          ]
+        }
+      },
+      "podiumBatches": [
+        {
+          "material": "podiumFooting",
+          "n": 228,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "podiumBinder",
+          "n": 366,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "cobble",
+          "n": 12000,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "podiumBroken",
+          "n": 6840,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "mortar",
+          "n": 48,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "rubble",
+          "n": 2178,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        0,
+        768,
+        520
+      ]
+    },
+    "atlas": {
+      "testedStop": "circo-muros",
+      "backend": "WebGL2",
+      "pose": "muro",
+      "fixedCameras": {
+        "muro": {
+          "eye": [
+            207.93202823834972,
+            43.09800244513099,
+            -229.76773289424634
+          ],
+          "target": [
+            207.34394032606397,
+            42.44800244513099,
+            -232.11521081904635
+          ]
+        },
+        "base": {
+          "eye": [
+            205.90413376677162,
+            43.30800244513099,
+            -231.31280377033684
+          ],
+          "target": [
+            207.61944834600897,
+            42.40800244513099,
+            -232.0908114144226
+          ]
+        }
+      },
+      "podiumBatches": [
+        {
+          "material": "podiumFooting",
+          "n": 228,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "podiumBinder",
+          "n": 366,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "cobble",
+          "n": 12000,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "podiumBroken",
+          "n": 6840,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "mortar",
+          "n": 48,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        },
+        {
+          "material": "rubble",
+          "n": 2178,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · restos conservados",
+          "parentVisible": true
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        218,
+        432,
+        533
+      ]
+    }
+  }
+}
