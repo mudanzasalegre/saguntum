@@ -24,7 +24,10 @@ const DEFS={
  tiles:{color:'#b88d72',roughness:.96,map:'tiles'},wood:{color:'#74513c',roughness:.91,map:'wood'},
  darkWood:{color:'#453b30',roughness:.93,map:'wood'},metal:{color:'#333e38',roughness:.57,metalness:.52},
  glass:{color:'#314b4b',roughness:.32,metalness:.12},shadow:{color:'#5b554a',roughness:1},
- paving:{color:'#a79d8c',roughness:.98,map:'paving'},plate:{color:'#e8e4d4',roughness:.9,map:'plate'}
+ paving:{color:'#a79d8c',roughness:.98,map:'paving'},plate:{color:'#e8e4d4',roughness:.9,map:'plate'},
+ tileGreen:{color:'#234236',roughness:.72},tileWhite:{color:'#e6e5d7',roughness:.71},
+ fountainStone:{color:'#8c8a83',roughness:.95,map:'stone'},
+ bronze:{color:'#ae9053',roughness:.76,metalness:.22},bronzePatina:{color:'#65542d',roughness:.86,metalness:.14}
 };
 
 function texture(type){
@@ -142,6 +145,53 @@ const median=a=>[...a].sort((a,b)=>a-b)[Math.floor(a.length/2)]||0;
 
 // Visible exterior masonry of the Portalet, read from two dated photos.
 // This authors the face and its shallow relief, not a survey of the stone count.
+// Independent low-poly reproductions of the documented wall fountain
+// and 2020 ground marker. Relative position/size are photo-based estimates.
+function portaletFountain(b,f,x,v){
+ const K=kind=>b.key('portalet-font','contemporary',kind),cell=.105,panelBase=.416;
+ f.box(b,K('tileGreen'),x,panelBase+2.5*cell,v,.468,.570,.028,0,1.14);
+ for(let row=0;row<5;row++)for(let col=0;col<4;col++){
+  const u=x+(col-2)*cell+.0018,z=panelBase+row*cell+.0018,d=cell-.0036,p=[];
+  p.push(...f.p(u,z,v+.017),...f.p(u+d,z+d,v+.017),...f.p(u,z+d,v+.017));
+  b.raw(K('tileWhite'),p,.96+.09*noise(row*4+col+87));
+ }
+ const at=(u,y,z)=>f.p(x+u,y,v+z),y=panelBase+2.5*cell;
+ b.beam(K('bronze'),at(0,y,-.007),at(0,y,.090),.018,1.05,9);
+ b.beam(K('bronze'),at(0,y,.079),at(0,y-.045,.105),.012,.98,9);
+ b.beam(K('bronze'),at(-.031,y+.014,.049),at(.030,y+.014,.049),.008,1.01,8);
+ // Two shallow stone courses and a dark recessed basin. The open half-ring
+ // returns against the wall and keeps its rim outside the gate aperture.
+ const W=kind=>b.key('portalet-font-base','contemporary',kind);
+ const rim=(theta,w,d,h)=>at(Math.cos(theta)*w,h,.026+Math.sin(theta)*d);
+ for(let i=0;i<18;i++){
+  const a=Math.PI*i/18,c=Math.PI*(i+1)/18,p=[],top=.151;
+  quad(p,rim(a,.318,.288,-.029),rim(c,.318,.288,-.029),rim(c,.310,.278,.058),rim(a,.310,.278,.058));
+  quad(p,rim(a,.310,.278,.058),rim(c,.310,.278,.058),rim(c,.266,.237,.065),rim(a,.266,.237,.065));
+  quad(p,rim(a,.266,.237,.065),rim(c,.266,.237,.065),rim(c,.246,.217,top),rim(a,.246,.217,top));
+  quad(p,rim(a,.246,.217,top),rim(c,.246,.217,top),rim(c,.192,.161,top),rim(a,.192,.161,top));
+  quad(p,rim(a,.192,.161,top),rim(c,.192,.161,top),rim(c,.178,.147,.079),rim(a,.178,.147,.079));
+  b.raw(W('fountainStone'),p,.85+.24*noise(i+211));
+  b.raw(W('shadow'),[...at(0,.078,.026),...rim(c,.176,.145,.078),...rim(a,.176,.145,.078)],.62);
+ }
+}
+function portaletBronzeMarker(b,f,x,z){
+ const K=kind=>b.key('portalet-bronce','contemporary',kind);
+ // Outline suggests the Iberian-profile design without a copied texture or
+ // claims about an exact casting, inscription, or compass survey.
+ const outline=[[-.103,-.063],[-.077,-.077],[-.029,-.081],[.033,-.074],[.078,-.069],[.106,-.061],[.088,-.028],[.082,.014],[.069,.047],[.039,.061],[.011,.078],[-.017,.074],[-.043,.061],[-.070,.069],[-.077,.035],[-.084,.008],[-.095,-.024]];
+ planePolygon(b,K('bronze'),outline.map(([u,v])=>f.world(x+u,z+v)),.076,1.17);
+ for(let i=0;i<outline.length;i++){
+  const [u,v]=outline[i],[p,q]=outline[(i+1)%outline.length],face=[];
+  quad(face,f.p(x+u,.070,z+v),f.p(x+p,.070,z+q),f.p(x+p,.076,z+q),f.p(x+u,.076,z+v));b.raw(K('bronzePatina'),face,.86);
+ }
+ // Short cast patina lines suggest the relief visible in the municipal close-up.
+ const lines=[[[-.074,-.021],[-.052,-.015],[-.043,.049]],[[-.039,-.062],[-.015,.057]],[[-.021,-.015],[.003,-.012],[.023,.024],[-.007,.035]],[[.016,-.065],[.058,.050]],[[.070,-.027],[.058,-.024],[.072,.013]]];
+ for(const line of lines)for(let i=1;i<line.length;i++){
+  const [a,c]=line.slice(i-1,i+1),du=c[0]-a[0],dv=c[1]-a[1],l=Math.hypot(du,dv),h=.0015,ux=-dv/l*h,uz=du/l*h,q=[];
+  const point=([u,v],sign)=>f.p(x+u+sign*ux,.078,z+v+sign*uz);
+  quad(q,point(a,-1),point(c,-1),point(c,1),point(a,1));b.raw(K('bronzePatina'),q,1.02);
+ }
+}
 function portaletFrontStone(b,f,{x,r,spring,hi,depth,top}){
  const key=b.key('portalet-dovelas','mixed','stone'),jamb=b.key('portalet-jambas','mixed','stone'),front=depth/2+.054;
  // A varying shoulder profile makes the lime/stone boundary irregular while
@@ -253,7 +303,7 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
    // photographs. Only the legible street name is transcribed, no invented text.
    f.box(b,b.key('portalet-placas','contemporary','trim'),hi-.27,top-.85,depth/2+.10,.29,.39,.045);
    const plaque=new THREE.Mesh(new THREE.PlaneGeometry(.24,.33),new THREE.MeshStandardMaterial({color:'#e8e6d8',map:textures.plate,roughness:.9}));plaque.name='Portalet · placa de calle';plaque.position.set(...f.p(hi-.27,top-.85,depth/2+.128));plaque.rotation.y=f.yaw;plaque.userData={juderiaFabric:true,component:'portalet-placas',period:'contemporary',materialKind:'plate',baseColor:plaque.material.color.clone(),baseMap:plaque.material.map};wall.add(plaque);resources.materials.push(plaque.material);resources.geometries.push(plaque.geometry);
-   const tileX=lo+.68;f.box(b,b.key('portalet-placas','contemporary','trim'),tileX,.72,depth/2+.07,.49,.65,.045);for(let row=0;row<4;row++)for(let col=0;col<3;col++){const x=tileX-.21+col*.14,y=.44+row*.14,pts=[...f.p(x,y,depth/2+.102),...f.p(x+.13,y,depth/2+.102),...f.p(x+.13,y+.13,depth/2+.102)];b.raw(b.key('portalet-placas','contemporary','metal'),pts,.81);}
+   const tileX=lo+.68;portaletFountain(b,f,tileX,depth/2+.095);
    f.box(b,b.key('portalet-placas','contemporary','stone'),tileX,3.18,depth/2+.09,.44,.29,.04);f.box(b,b.key('portalet-placas','contemporary','orange'),tileX,3.18,depth/2+.117,.37,.23,.018,.0,.8);
    // A narrow drain follows the threshold; it is not an artificial step.
    const grate=b.key('portalet-umbral','contemporary','metal'),trench=b.key('portalet-umbral','contemporary','shadow'),
@@ -269,6 +319,7 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
     for(const v of[-1,1])f.box(b,grate,(a+c)/2,.077,z+v*(apronDepth/2-.012),step,.014,.019,0,1.40);
    }
    for(let i=1;i<bars;i++)f.box(b,grate,openingX+(i/bars-.5)*span,.077,z,.018,.014,apronDepth-.027,.025,1.36+.19*noise(i+31));
+   portaletBronzeMarker(b,f,openingX-.105,z+apronDepth/2+.187);
    f.box(b,b.key('portalet-placas','contemporary','metal'),mid,top-.10,depth/2+.13,width,.028,.035);
   }
   b.finish(wall,resources,textures);group.add(wall);exclusions.push(p);
@@ -282,20 +333,20 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
  group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group),focuses={},stops=new Map((visitData?.stops||[]).map(s=>[s.id,s]));
  function focus(id,label,p,y,radius,offset,closeOffset,components,regionId){const target=new THREE.Vector3(p.x,y,p.z),box=new THREE.Box3(target.clone().add(new THREE.Vector3(-radius,-Math.min(radius,Math.max(0,y-heightAt(p.x,p.z))),-radius)),target.clone().addScalar(radius));return focuses[id]={id,label:stops.get(id)?.title||label,coordinates:geographical(p),target,bounds:box,offset,closeOffset,components:components||[],regionId:stops.get(id)?.regionId||regionId||'barrio',kind:id==='juderia-conjunto'?'overview':'feature',requiresSection:false,sourceConfidence:'Cartographic exterior; dimensions and viewing point approximate'};}
  const overview=project(-.27855,39.67835);focus('juderia-conjunto','La judería y su entorno',overview,heightAt(overview.x,overview.z)+9,38,[65,72,-72],[31,40,-32],[],'conjunto');
- const portal=gates.find(g=>g.authentic);if(portal){const p={x:portal.target[0],z:portal.target[2]},n=portal.normal;focus('juderia-portalet','El Portalet de la Sang',p,portal.target[1],2.0,[4.226,2.2,9.063],[3.857,.65,4.596],['portalet','portalet-dovelas','portalet-jambas','portalet-placas'],'accesos').minDistance=8;focus('juderia-dovelas','Piedra, dovelas y transformaciones',p,portal.archTarget[1],.75,[3.857,1.0,4.596],[3.277,.5,2.294],['portalet','portalet-dovelas','portalet-jambas'],'accesos').minDistance=6;}
+ const portal=gates.find(g=>g.authentic);if(portal){const p={x:portal.target[0],z:portal.target[2]},n=portal.normal;focus('juderia-portalet','El Portalet de la Sang',p,portal.target[1],2.0,[4.226,2.2,9.063],[3.857,.65,4.596],['portalet','portalet-dovelas','portalet-jambas','portalet-placas','portalet-font','portalet-font-base','portalet-bronce'],'accesos').minDistance=8;focus('juderia-dovelas','Piedra, dovelas y transformaciones',p,portal.archTarget[1],.75,[3.857,1.0,4.596],[3.277,.5,2.294],['portalet','portalet-dovelas','portalet-jambas'],'accesos').minDistance=6;}
  const lane=project(-.278218,39.678207);focus('juderia-sang-vella','Sang Vella, la calle del barrio',lane,heightAt(lane.x,lane.z)+1.8,6,[9.397,5,3.420],[5.638,.5,2.052],parts.filter(o=>['3557906YJ3935H','3558805YJ3935H'].includes(o.row.parentId)).map(o=>'casa-'+o.part.id),'calles');
  const houses=project(-.278155,39.678195);focus('juderia-casas','Casas, puertas y vida cotidiana',houses,heightAt(houses.x,houses.z)+3,5.2,[7,18,12],[4,7,7],parts.filter(o=>o.row.parentId==='3558805YJ3935H').map(o=>'casa-'+o.part.id),'vida');
  for(const [gateId,stopId,label]of[['arco-museo','juderia-arco-museo','El arco frente al Museo'],['portillo-sur','juderia-refugio','Hacia la protección del castillo']]){const g=gates.find(g=>g.id===gateId);if(g){const p={x:g.target[0],z:g.target[2]},n=g.normal;focus(stopId,label,p,g.target[1],2.4,gateId==='arco-museo'?[8.192,1,-5.736]:[n[0]*11,5,n[2]*11],gateId==='arco-museo'?[5.638,.5,-2.052]:[n[0]*6,1.5,n[2]*6],[gateId],'accesos').minDistance=9;}}
  let selected=null,readingMode='materials',ground=heightAt;const meshes=[];group.traverse(o=>{if(o.isMesh)meshes.push(o);});
- const drainMeshes=meshes.filter(m=>m.userData.component==='portalet-umbral').map(mesh=>({mesh,source:mesh.geometry.attributes.position.array.slice()}));
+ const gradeMeshes=meshes.filter(m=>['portalet-umbral','portalet-bronce','portalet-font-base'].includes(m.userData.component)).map(mesh=>({mesh,source:mesh.geometry.attributes.position.array.slice(),zero:mesh.userData.component==='portalet-font-base'?0:.065}));
  function apply(){const selectedFocus=focuses[selected];for(const mesh of meshes){const m=mesh.material,d=mesh.userData;if(!d.baseColor)continue;const map=readingMode==='periods'?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}m.color.copy(readingMode==='periods'?new THREE.Color(PERIODS[d.period]||PERIODS.interpretation):d.baseColor);m.emissive?.set(selectedFocus?.components.includes(d.component)?'#60431e':'#000000');if(m.emissive)m.emissiveIntensity=.18;}}
  function selectFocus(id){selected=id&&focuses[id]?id:null;apply();return selected?focuses[selected]:null;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';apply();return readingMode;}
- function conformDrain(sample){for(const{mesh,source}of drainMeshes){const p=mesh.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,source[i*3+1]+sample(source[i*3],source[i*3+2])+.105-mesh.parent.position.y-.065);p.needsUpdate=true;mesh.geometry.computeVertexNormals();mesh.geometry.computeBoundingBox();mesh.geometry.computeBoundingSphere();}}
+ function conformThreshold(sample){for(const{mesh,source,zero}of gradeMeshes){const p=mesh.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,source[i*3+1]+sample(source[i*3],source[i*3+2])+.105-mesh.parent.position.y-zero);p.needsUpdate=true;mesh.geometry.computeVertexNormals();mesh.geometry.computeBoundingBox();mesh.geometry.computeBoundingSphere();}}
  // Do this even if the viewer has no relief patch to rebind. Otherwise the
  // first serialized worker mesh is level while the adjoining street climbs.
- conformDrain(heightAt);
- function bindGround(finalHeightAt){ground=finalHeightAt||heightAt;conformDrain(ground);
+ conformThreshold(heightAt);
+ function bindGround(finalHeightAt){ground=finalHeightAt||heightAt;conformThreshold(ground);
   for(const f of Object.values(focuses))for(const offset of[f.offset,f.closeOffset])offset[1]=Math.max(offset[1],ground(f.target.x+offset[0],f.target.z+offset[2])+2.1-f.target.y);return group;}
  const stats={stops:Object.keys(focuses).length,coreBuildings:rows.length,buildingBodies:buildings.length,documentedFacades:0,interpretedFacades:qa.facades.length,meshes:meshes.length,triangles:meshes.reduce((s,m)=>s+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0),trueApertures:qa.openings.length,sourceKeys:['jd-xiuxiueig','jd-rutas','jd-placas','jd-osm','jd-catastro'],conservedGateId:'733421700',secondaryGatesInterpreted:true,historicalInteriorInvented:false,periods:juderiaPeriods.map(p=>p.id)};
  const plan={id:'juderia',label:'Judería y Portalet de la Sang',coordinate:record?.coordinate||[-.2780013,39.67818318],outline:contextData.districtOutline||record?.districtBoundary||[],components:planComponents,stops:Object.values(focuses).map(f=>({id:f.id,label:f.label,coordinates:f.coordinates,regionId:f.regionId})),note:'Parcelas y cuerpos cartográficos; detalles domésticos interpretativos. El Portalet conservado se diferencia de los otros arcos y no se reconstruyen interiores de la sinagoga ni del posible baño ritual.'};
