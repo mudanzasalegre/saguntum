@@ -1175,15 +1175,15 @@
         "variant": "phototheque-v1",
         "photos": [
           {
-            "src": "./assets/visitas/santa-maria/fotos/boveda-presbiterio.webp",
+            "src": "./assets/visitas/santa-maria/fotos/abside-exterior.webp",
             "width": 880,
-            "height": 636,
+            "height": 660,
             "kind": "documentary",
-            "dateLabel": "31 de agosto de 2011",
+            "dateLabel": "8 de enero de 2011",
             "author": "Joanbanjo",
-            "alt": "Vista hacia arriba de la bóveda del presbiterio, con la clave, las molduras y tres ventanales altos.",
-            "caption": "La clave oscura y los filetes dorados se distinguen sobre los paños claros. En el encuadre también asoman los ventanales de la cabecera.",
-            "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_santa_Maria_de_Sagunt%2C_volta_del_presbiteri.JPG",
+            "alt": "Ábside poligonal exterior de Santa María de Sagunto; contrafuerte central entre dos ventanales góticos de alabastro.",
+            "caption": "Desde el carrer del Sagrari se distinguen los paños de piedra, dos ventanales altos y el contrafuerte que los separa.",
+            "url": "https://commons.wikimedia.org/wiki/File:Absis_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "adaptation": "Versión reducida en WebP, sin recorte"

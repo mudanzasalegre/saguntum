@@ -1,0 +1,312 @@
+{
+  "geometryReference": "7ee5e98638a40c708a9edcd73fba810646eca1d4",
+  "modelChecks": [
+    {
+      "passed": true,
+      "check": "Both destination IDs resolve to the same territorial slot"
+    },
+    {
+      "passed": true,
+      "check": "The catalog retains two independently addressable visits"
+    },
+    {
+      "passed": true,
+      "check": "Detailed southern porticoes declare their replaced Santa María context parts"
+    },
+    {
+      "passed": true,
+      "check": "Selecting Santa María builds the shared native ensemble"
+    },
+    {
+      "passed": true,
+      "check": "The shared slot contains two separate authored monument groups"
+    },
+    {
+      "passed": true,
+      "check": "The documented number 9 keeps its individual opening rhythm, painted bands and own roof without applying a photograph or modifying the adjacent frontage"
+    },
+    {
+      "passed": true,
+      "check": "Each monument has exactly one territorial identity in the scene"
+    },
+    {
+      "passed": true,
+      "check": "All editorial stops keep their own selection and sectional behavior"
+    },
+    {
+      "passed": true,
+      "check": "The nave stop enters the church with its vaulted roof visible"
+    },
+    {
+      "passed": true,
+      "check": "The optional section still reveals the authored nave construction"
+    },
+    {
+      "passed": true,
+      "check": "Opening Santa María leaves every Plaza Mayor mesh visible"
+    },
+    {
+      "passed": true,
+      "check": "Switching to Plaza Mayor closes the church section completely"
+    },
+    {
+      "passed": true,
+      "check": "Switching monuments clears the previous selection without losing the new stop"
+    },
+    {
+      "passed": true,
+      "check": "Closing a visit restores both independent selection states"
+    },
+    {
+      "passed": true,
+      "check": "Church material readings leave Plaza Mayor materials unchanged"
+    },
+    {
+      "passed": true,
+      "check": "Context buildings are rendered once across the combined scene"
+    },
+    {
+      "passed": true,
+      "check": "Replaced generic parts are omitted from actual contextual geometry"
+    },
+    {
+      "passed": true,
+      "check": "Replacement claims still hide the corresponding territorial generic buildings"
+    },
+    {
+      "passed": true,
+      "check": "Every removed generic footprint is occupied by the detailed Plaza Mayor model"
+    },
+    {
+      "passed": true,
+      "check": "plaza-mayor: authored footprints and source IDs are represented in the combined replacement claims"
+    },
+    {
+      "passed": true,
+      "check": "santa-maria: authored footprints and source IDs are represented in the combined replacement claims"
+    },
+    {
+      "passed": true,
+      "check": "The new 7–8 and 9 porticoes and their connecting passage remain open in the assembled scene"
+    },
+    {
+      "passed": true,
+      "check": "The paired monument has one finite in-memory relief raster"
+    },
+    {
+      "passed": true,
+      "check": "The shared scene retains paving and pedestrian wall geometry"
+    },
+    {
+      "passed": true,
+      "check": "Portico floors from both old and new frontages remain in the walking surface"
+    },
+    {
+      "passed": true,
+      "check": "The full Cavallers–Sagrari return has exposed paving above the final ground"
+    },
+    {
+      "passed": true,
+      "check": "The street return has one shared surface without overlapping pavement levels"
+    },
+    {
+      "passed": true,
+      "check": "The worker construction also contains both monuments"
+    },
+    {
+      "passed": true,
+      "check": "Worker and interactive construction contain the same mesh count"
+    },
+    {
+      "passed": true,
+      "check": "Worker and interactive construction grade the same ground"
+    },
+    {
+      "passed": true,
+      "check": "Worker and interactive construction retain identical pedestrian paving"
+    },
+    {
+      "passed": true,
+      "check": "All assembled geometry is finite"
+    }
+  ],
+  "visits": 2,
+  "stops": 32,
+  "meshes": 510,
+  "contextParts": 128,
+  "replacedParts": 8,
+  "connectedRoutes": {
+    "atlas": {
+      "steps": [
+        "santa-maria-escalinata",
+        "santa-maria-sagrario",
+        "plaza-santa-maria",
+        "santa-maria-escalinata"
+      ],
+      "crossingSampleCount": 9,
+      "centres": 5,
+      "gaps": 4,
+      "maxPaintOffsetM": 0.018002864463589674,
+      "genericCrossings": 0,
+      "physicalAccessibilityCertified": false
+    },
+    "sim": {
+      "steps": [
+        "santa-maria-escalinata",
+        "santa-maria-sagrario",
+        "plaza-santa-maria",
+        "santa-maria-escalinata"
+      ],
+      "crossingSampleCount": 9,
+      "centres": 5,
+      "gaps": 4,
+      "maxPaintOffsetM": 0.018001485700452236,
+      "genericCrossings": 0,
+      "physicalAccessibilityCertified": false
+    }
+  },
+  "photos": {
+    "atlas": {
+      "stops": 16,
+      "initialLazy": true,
+      "filesChecked": [
+        "placa-major-qoan.webp",
+        "portada-evangelio.webp",
+        "escalinata-romana.webp",
+        "portada-mediodia.webp",
+        "portada-occidental.webp",
+        "abside-exterior.webp",
+        "reloj-esfera.webp",
+        "casa-berenguer.webp"
+      ]
+    },
+    "mobile": {
+      "stops": 16,
+      "initialLazy": true,
+      "filesChecked": [
+        "placa-major-qoan.webp",
+        "portada-evangelio.webp",
+        "escalinata-romana.webp",
+        "portada-mediodia.webp",
+        "portada-occidental.webp",
+        "abside-exterior.webp",
+        "reloj-esfera.webp",
+        "casa-berenguer.webp"
+      ]
+    }
+  },
+  "sagrariGroundProbes": [
+    {
+      "local": [
+        8.103,
+        17.656
+      ],
+      "ground": 55.34993317996813,
+      "paved": true,
+      "highest": 55.45493194225794,
+      "clearance": 0.10499876228981009,
+      "layeredSpread": 0,
+      "components": [
+        "santa-maria-sagrario"
+      ]
+    },
+    {
+      "local": [
+        7.264,
+        16.467
+      ],
+      "ground": 55.526788607175696,
+      "paved": true,
+      "highest": 55.631787321697345,
+      "clearance": 0.1049987145216491,
+      "layeredSpread": 0,
+      "components": [
+        "santa-maria-sagrario"
+      ]
+    },
+    {
+      "local": [
+        15.339,
+        19.134
+      ],
+      "ground": 54.42767089921475,
+      "paved": true,
+      "highest": 54.53267242283683,
+      "clearance": 0.10500152362207871,
+      "layeredSpread": 0,
+      "components": [
+        "santa-maria-sagrario"
+      ]
+    },
+    {
+      "local": [
+        22.514,
+        18.074
+      ],
+      "ground": 53.90937879139867,
+      "paved": true,
+      "highest": 54.01437812574316,
+      "clearance": 0.10499933434448394,
+      "layeredSpread": 0,
+      "components": [
+        "santa-maria-sagrario"
+      ]
+    },
+    {
+      "local": [
+        25.921,
+        17.031
+      ],
+      "ground": 53.74279462978527,
+      "paved": true,
+      "highest": 53.84969213941038,
+      "clearance": 0.10689750962510658,
+      "layeredSpread": 0,
+      "components": [
+        "santa-maria-sagrario"
+      ]
+    },
+    {
+      "local": [
+        28.191,
+        18.035
+      ],
+      "ground": 53.53316309345894,
+      "paved": true,
+      "highest": 53.638371363515475,
+      "clearance": 0.10520827005653643,
+      "layeredSpread": 0,
+      "components": [
+        "santa-maria-sagrario"
+      ]
+    },
+    {
+      "local": [
+        20.852,
+        14.989
+      ],
+      "ground": 54.01754766709588,
+      "paved": true,
+      "highest": 54.12806679782072,
+      "clearance": 0.11051913072483899,
+      "layeredSpread": 0,
+      "components": [
+        "santa-maria-cavallers"
+      ]
+    },
+    {
+      "local": [
+        30.311,
+        14.907
+      ],
+      "ground": 53.22062861778416,
+      "paved": true,
+      "highest": 53.327944177638756,
+      "clearance": 0.10731555985459806,
+      "layeredSpread": 0,
+      "components": [
+        "santa-maria-cavallers"
+      ]
+    }
+  ]
+}
