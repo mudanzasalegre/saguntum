@@ -349,6 +349,31 @@ function almudinWestApron(core,square,project){
  return [shift(p,.050),shift(joint,.050),shift(tip,.050),shift(tip,3.8),shift(joint,3.8),shift(p,3.8)];
 }
 
+// The east frontage remains open at both sides. Cover the visible gap
+// between the five existing portico slabs and the already mapped square,
+// without grading the street or guessing the heights of the thresholds.
+function easternArcadesApron(core,square,project){
+ if(!square)return null;
+ const ids=['844866520','844866521','844866522','844866523','844866524'];
+ const f=ids.map(id=>clean(core.find(r=>r.id===id)?.coordinates||[],project));
+ if(f.map(g=>g.length).join(',')!=='4,4,6,7,4')return null;
+ const dist=(u,v)=>Math.hypot(u.x-v.x,u.z-v.z);
+ const line=[f[0][3],f[0][0],...f.slice(1).map(g=>g[1])];
+ if(f.slice(1).some((g,i)=>dist(g[0],line[i+1])>.075))return null;
+ const start=line[0],end=line.at(-1),d=dist(start,end);
+ if(d<34||d>39)return null;
+ const nx=(start.z-end.z)/d,nz=(end.x-start.x)/d,shift=(u,m)=>({x:u.x+nx*m,z:u.z+nz*m});
+ // Each portico slab projects 5 cm in its own local normal. Clipping
+ // those top footprints individually avoids small double floors at bends.
+ const thresholds=[];
+ for(let i=1;i<line.length;i++){
+  const a=line[i-1],b=line[i],l=dist(a,b),ux=(a.z-b.z)/l,uz=(b.x-a.x)/l;
+  const shifted=q=>({x:q.x+ux*.050,z:q.z+uz*.050});
+  for(const p of triangles([a,b,shifted(b),shifted(a)]))thresholds.push({p,bounds:polygonBounds(p)});
+ }
+ return {ring:[...line,...line.toReversed().map(q=>shift(q,3.8))],thresholds};
+}
+
 export function createPlazaMayorContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={}}={}){
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.plazaOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[],areaPavedRoadIds=new Set((contextData.areaPavedRoadIds||[]).map(String));
@@ -533,7 +558,8 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
   const squareApron=autonomia8SquareApron(sourcePolygons,a8Route,sourceSurfaces.find(s=>s.id==='plaza-pavimento-0'),project);
   const galleryApron=almudinSquareApron(contextData.coreBuildings||[],project);
   const westApron=almudinWestApron(contextData.coreBuildings||[],sourceSurfaces.find(s=>s.id==='plaza-pavimento-0'),project);
-  const a8Bounds=[...a8Rims,...[squareApron,galleryApron,westApron].filter(Boolean)].map(polygonBounds),rimsOverlap=p=>{
+  const east=easternArcadesApron(contextData.coreBuildings||[],sourceSurfaces.find(s=>s.id==='plaza-pavimento-0'),project),eastApron=east?.ring;
+  const a8Bounds=[...a8Rims,...[squareApron,galleryApron,westApron,eastApron].filter(Boolean)].map(polygonBounds),rimsOverlap=p=>{
    if(!a8Bounds.length)return false;
    const q=polygonBounds(p);return a8Bounds.some(b=>!(q.x1<b.x0||q.x0>b.x1||q.z1<b.z0||q.z0>b.z1));
   },a8RoadMasks=[];
@@ -578,9 +604,9 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
     for(const t of triangles(p))owned.push({p:t,bounds:polygonBounds(t)});
    }
   }
-  for(const [apron,id] of [[galleryApron,'plaza-almudin-atrio'],[westApron,'plaza-almudin-oeste']])if(apron){
-   const b=batchFor(id);
-   for(const base of triangles(apron))for(const p of uncoveredRoadCell(base,owned)){
+  for(const [apron,id] of [[galleryApron,'plaza-almudin-atrio'],[westApron,'plaza-almudin-oeste'],[eastApron,'plaza-soportales-este']])if(apron){
+   const b=batchFor(id),masks=apron===eastApron?[...owned,...east.thresholds]:owned;
+   for(const base of triangles(apron))for(const p of uncoveredRoadCell(base,masks)){
     paving.triangulate(p,[],(a,c,d)=>b.triangle('setts',a,c,d,'#ffffff'));
     for(const t of triangles(p))owned.push({p:t,bounds:polygonBounds(t)});
    }

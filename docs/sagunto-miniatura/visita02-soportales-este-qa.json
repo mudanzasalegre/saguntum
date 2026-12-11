@@ -1,0 +1,612 @@
+{
+  "visit": "02 Plaça Major",
+  "scope": "Pavimento de las galerías 1–5, lado este",
+  "deployed": false,
+  "assemblyChecks": 39,
+  "stopsAcrossBothVisits": 32,
+  "beforeEmptyRays": 290,
+  "afterEmptyRays": 0,
+  "paving": {
+    "triangles": 2134,
+    "squareMetres": 53.754337234226604,
+    "centroidCollisionCount": 0,
+    "centroidExamples": [],
+    "centroidsWithRasterHeight": 2120,
+    "outliers": [
+      {
+        "p": [
+          3407.0330599300332,
+          51.1911023457845,
+          -726.0470207562444
+        ],
+        "actual": 51.1911023457845,
+        "raster": 51.72
+      },
+      {
+        "p": [
+          3407.033058926364,
+          51.1911023457845,
+          -726.0470118416408
+        ],
+        "actual": 51.1911023457845,
+        "raster": 51.72
+      },
+      {
+        "p": [
+          3407.015712643298,
+          51.193784077962235,
+          -726.0420255527633
+        ],
+        "actual": 51.193784077962235,
+        "raster": 51.72
+      },
+      {
+        "p": [
+          3406.9702949132197,
+          51.30707677205403,
+          -725.6315577695848
+        ],
+        "actual": 51.30707677205403,
+        "raster": 51.72
+      },
+      {
+        "p": [
+          3406.965028348267,
+          51.31124623616536,
+          -725.5847511073258
+        ],
+        "actual": 51.31124623616536,
+        "raster": 51.72
+      },
+      {
+        "p": [
+          3407.0020665810944,
+          51.23029708862305,
+          -725.918519069258
+        ],
+        "actual": 51.23029708862305,
+        "raster": 51.72
+      },
+      {
+        "p": [
+          3406.9887348327616,
+          51.26659647623698,
+          -725.7984691723088
+        ],
+        "actual": 51.26659647623698,
+        "raster": 51.72
+      }
+    ],
+    "maxRasterDeltaM": 0.5288976542154984,
+    "rasterCellSizeM": 0.32,
+    "routes": [
+      {
+        "entry": "soportal-1-0",
+        "offset": -0.25,
+        "missing": 0,
+        "maxStep": 0.14000000000000057
+      },
+      {
+        "entry": "soportal-1-0",
+        "offset": 0,
+        "missing": 0,
+        "maxStep": 0.14000000000000057
+      },
+      {
+        "entry": "soportal-1-0",
+        "offset": 0.25,
+        "missing": 0,
+        "maxStep": 0.14000000000000057
+      },
+      {
+        "entry": "soportal-1-1",
+        "offset": -0.25,
+        "missing": 0,
+        "maxStep": 0.14000000000000057
+      },
+      {
+        "entry": "soportal-1-1",
+        "offset": 0,
+        "missing": 0,
+        "maxStep": 0.14000000000000057
+      },
+      {
+        "entry": "soportal-1-1",
+        "offset": 0.25,
+        "missing": 0,
+        "maxStep": 0.14000000000000057
+      },
+      {
+        "entry": "soportal-2-0",
+        "offset": -0.25,
+        "missing": 0,
+        "maxStep": 0.23999999999999488
+      },
+      {
+        "entry": "soportal-2-0",
+        "offset": 0,
+        "missing": 0,
+        "maxStep": 0.21000000000000085
+      },
+      {
+        "entry": "soportal-2-0",
+        "offset": 0.25,
+        "missing": 0,
+        "maxStep": 0.18999999999999773
+      },
+      {
+        "entry": "soportal-2-1",
+        "offset": -0.25,
+        "missing": 0,
+        "maxStep": 0.03999999999999915
+      },
+      {
+        "entry": "soportal-2-1",
+        "offset": 0,
+        "missing": 0,
+        "maxStep": 0.030000000000001137
+      },
+      {
+        "entry": "soportal-2-1",
+        "offset": 0.25,
+        "missing": 0,
+        "maxStep": 0.02999999999999403
+      },
+      {
+        "entry": "soportal-3-0",
+        "offset": -0.25,
+        "missing": 0,
+        "maxStep": 0.13000000000000256
+      },
+      {
+        "entry": "soportal-3-0",
+        "offset": 0,
+        "missing": 0,
+        "maxStep": 0.13000000000000256
+      },
+      {
+        "entry": "soportal-3-0",
+        "offset": 0.25,
+        "missing": 0,
+        "maxStep": 0.11999999999999744
+      },
+      {
+        "entry": "soportal-3-1",
+        "offset": -0.25,
+        "missing": 0,
+        "maxStep": 0.07000000000000028
+      },
+      {
+        "entry": "soportal-3-1",
+        "offset": 0,
+        "missing": 0,
+        "maxStep": 0.07000000000000028
+      },
+      {
+        "entry": "soportal-3-1",
+        "offset": 0.25,
+        "missing": 0,
+        "maxStep": 0.0799999999999983
+      },
+      {
+        "entry": "soportal-4-0",
+        "offset": -0.25,
+        "missing": 0,
+        "maxStep": 0.20999999999999375
+      },
+      {
+        "entry": "soportal-4-0",
+        "offset": 0,
+        "missing": 0,
+        "maxStep": 0.20999999999999375
+      },
+      {
+        "entry": "soportal-4-0",
+        "offset": 0.25,
+        "missing": 0,
+        "maxStep": 0.18999999999999773
+      },
+      {
+        "entry": "soportal-4-1",
+        "offset": -0.25,
+        "missing": 0,
+        "maxStep": 0.11999999999999744
+      },
+      {
+        "entry": "soportal-4-1",
+        "offset": 0,
+        "missing": 0,
+        "maxStep": 0.11999999999999744
+      },
+      {
+        "entry": "soportal-4-1",
+        "offset": 0.25,
+        "missing": 0,
+        "maxStep": 0.11999999999999744
+      },
+      {
+        "entry": "soportal-5-0",
+        "offset": -0.25,
+        "missing": 0,
+        "maxStep": 0.19999999999999574
+      },
+      {
+        "entry": "soportal-5-0",
+        "offset": 0,
+        "missing": 0,
+        "maxStep": 0.21000000000000085
+      },
+      {
+        "entry": "soportal-5-0",
+        "offset": 0.25,
+        "missing": 0,
+        "maxStep": 0.21000000000000085
+      },
+      {
+        "entry": "soportal-5-1",
+        "offset": -0.25,
+        "missing": 0,
+        "maxStep": 0.04999999999999716
+      },
+      {
+        "entry": "soportal-5-1",
+        "offset": 0,
+        "missing": 0,
+        "maxStep": 0.03999999999999915
+      },
+      {
+        "entry": "soportal-5-1",
+        "offset": 0.25,
+        "missing": 0,
+        "maxStep": 0.02999999999999403
+      }
+    ],
+    "longitudinal": [
+      {
+        "mOutsideFront": 0.45,
+        "samples": 106,
+        "missing": 0,
+        "maxStep": 0.0899999999999963
+      },
+      {
+        "mOutsideFront": 1.3,
+        "samples": 106,
+        "missing": 0,
+        "maxStep": 0.04000000000000625
+      },
+      {
+        "mOutsideFront": 2.2,
+        "samples": 106,
+        "missing": 0,
+        "maxStep": 0.04000000000000625
+      }
+    ],
+    "covered": 1350,
+    "additional": 290
+  },
+  "visualWebGL2": {
+    "atlas": {
+      "antes": {
+        "poses": {
+          "calle": {
+            "eye": [
+              -49.13722784085229,
+              56.73551764738034,
+              -57.05031290975273
+            ],
+            "target": [
+              -42.48720737464041,
+              51.83551764738034,
+              -51.88240929233076
+            ],
+            "fov": 70
+          },
+          "longitudinal": {
+            "eye": [
+              -43.97602434480411,
+              53.435517647380344,
+              -61.47998315395603
+            ],
+            "target": [
+              -43.25919135925696,
+              52.13551764738034,
+              -43.81168808989194
+            ],
+            "fov": 61
+          }
+        },
+        "archTrim": false,
+        "stripTriangles": 0,
+        "from": [
+          -40.030202865600586,
+          51.73551764738034,
+          -51.94367790222168
+        ],
+        "normal": [
+          -0.9904179415835191,
+          0,
+          -0.138102501749479
+        ]
+      },
+      "nuevo": {
+        "poses": {
+          "calle": {
+            "eye": [
+              -49.13722784085229,
+              56.73551764738034,
+              -57.05031290975273
+            ],
+            "target": [
+              -42.48720737464041,
+              51.83551764738034,
+              -51.88240929233076
+            ],
+            "fov": 70
+          },
+          "longitudinal": {
+            "eye": [
+              -43.97602434480411,
+              53.435517647380344,
+              -61.47998315395603
+            ],
+            "target": [
+              -43.25919135925696,
+              52.13551764738034,
+              -43.81168808989194
+            ],
+            "fov": 61
+          }
+        },
+        "archTrim": true,
+        "stripTriangles": 1803,
+        "from": [
+          -40.030202865600586,
+          51.73551764738034,
+          -51.94367790222168
+        ],
+        "normal": [
+          -0.9904179415835191,
+          0,
+          -0.138102501749479
+        ]
+      }
+    },
+    "sim": {
+      "antes": {
+        "poses": {
+          "calle": {
+            "eye": [
+              3398.908067001585,
+              56.72217481886017,
+              -727.8460663180497
+            ],
+            "target": [
+              3405.7144921096115,
+              51.82217481886017,
+              -722.8859678060406
+            ],
+            "fov": 70
+          },
+          "longitudinal": {
+            "eye": [
+              3403.9300290552133,
+              53.42217481886017,
+              -732.4329930813548
+            ],
+            "target": [
+              3405.1920857670707,
+              52.12217481886017,
+              -714.795257601536
+            ],
+            "fov": 61
+          }
+        },
+        "archTrim": false,
+        "stripTriangles": 0,
+        "from": [
+          3408.1684331401093,
+          51.72217481886017,
+          -723.0230751320241
+        ],
+        "normal": [
+          -0.9942100245175117,
+          0,
+          -0.10745430260761461
+        ]
+      },
+      "nuevo": {
+        "poses": {
+          "calle": {
+            "eye": [
+              3398.908067001585,
+              56.72217481886017,
+              -727.8460663180497
+            ],
+            "target": [
+              3405.7144921096115,
+              51.82217481886017,
+              -722.8859678060406
+            ],
+            "fov": 70
+          },
+          "longitudinal": {
+            "eye": [
+              3403.9300290552133,
+              53.42217481886017,
+              -732.4329930813548
+            ],
+            "target": [
+              3405.1920857670707,
+              52.12217481886017,
+              -714.795257601536
+            ],
+            "fov": 61
+          }
+        },
+        "archTrim": true,
+        "stripTriangles": 2134,
+        "from": [
+          3408.1684331401093,
+          51.72217481886017,
+          -723.0230751320241
+        ],
+        "normal": [
+          -0.9942100245175117,
+          0,
+          -0.10745430260761461
+        ]
+      }
+    }
+  },
+  "worker": [
+    {
+      "name": "Pavimento · soportales-este · setts",
+      "faces": 2134,
+      "min": [
+        -45.573123931884766,
+        51.08784866333008,
+        -64.94953155517578
+      ],
+      "max": [
+        -39.72590255737305,
+        52.96004867553711,
+        -27.825735092163086
+      ]
+    },
+    {
+      "name": "Pavimento · almudin-oeste · setts",
+      "faces": 322,
+      "min": [
+        -63.280948638916016,
+        51.11336135864258,
+        -67.66753387451172
+      ],
+      "max": [
+        -58.10025405883789,
+        52.059513092041016,
+        -54.9759521484375
+      ]
+    },
+    {
+      "name": "Plaça Major · soportal-2 · paving",
+      "faces": 12,
+      "min": [
+        -41.89348220825195,
+        -0.30000001192092896,
+        -55.01018142700195
+      ],
+      "max": [
+        -38.16692352294922,
+        0.11999999731779099,
+        -48.877174377441406
+      ]
+    },
+    {
+      "name": "Plaça Major · almudin-portada · trim",
+      "faces": 442,
+      "min": [
+        -60.21199035644531,
+        0.12999999523162842,
+        -75.76051330566406
+      ],
+      "max": [
+        -59.26344299316406,
+        3.27388858795166,
+        -72.97950744628906
+      ]
+    }
+  ],
+  "mobileUnchanged": {
+    "mesh": "82c19939a311d61b4de8933dc5584c03de41b84a",
+    "index": "896cde27401062aff991b2083ce1631292d0b9ed",
+    "triangles": 825
+  },
+  "liveNavigation": {
+    "settled": {
+      "antes": {
+        "rows": 100,
+        "sectorIds": [
+          "7_-1",
+          "6_-2",
+          "7_-2",
+          "6_-1",
+          "6_-3",
+          "7_-3",
+          "5_-3",
+          "5_-2",
+          "8_-1",
+          "8_-2",
+          "8_-3",
+          "5_-1"
+        ],
+        "groundSamplesOnPavement": 65,
+        "allowedByMoveCollision": 100,
+        "maxIntervalM": 0.1579709036003507,
+        "collisionGateRejects": {
+          "terrain": 0,
+          "generic": 0,
+          "road": 0,
+          "heritage": 0
+        },
+        "errors": []
+      },
+      "nuevo": {
+        "rows": 100,
+        "sectorIds": [
+          "6_-2",
+          "7_-1",
+          "6_-1",
+          "7_-2",
+          "7_-3",
+          "6_-3",
+          "5_-2",
+          "5_-3",
+          "8_-2",
+          "8_-1",
+          "5_-1",
+          "8_-3"
+        ],
+        "groundSamplesOnPavement": 100,
+        "allowedByMoveCollision": 100,
+        "maxIntervalM": 0.25,
+        "collisionGateRejects": {
+          "terrain": 0,
+          "generic": 0,
+          "road": 0,
+          "heritage": 0
+        },
+        "errors": []
+      }
+    }
+  },
+  "liveNavigationDuringLoad": {
+    "antes": {
+      "rows": 100,
+      "sectorIds": null,
+      "groundSamplesOnPavement": 65,
+      "allowedByMoveCollision": 0,
+      "maxIntervalM": 0.1579709036003507,
+      "collisionGateRejects": {
+        "terrain": 0,
+        "generic": 100,
+        "road": 0,
+        "heritage": 0
+      },
+      "errors": []
+    },
+    "nuevo": {
+      "rows": 100,
+      "sectorIds": null,
+      "groundSamplesOnPavement": 100,
+      "allowedByMoveCollision": 0,
+      "maxIntervalM": 0.25,
+      "collisionGateRejects": {
+        "terrain": 0,
+        "generic": 100,
+        "road": 0,
+        "heritage": 0
+      },
+      "errors": []
+    }
+  }
+}
