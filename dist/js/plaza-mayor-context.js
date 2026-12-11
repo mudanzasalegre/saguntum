@@ -74,12 +74,35 @@ function makeTexture(kind){
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
 }
 
+function squareSettsTexture(painted=false){
+ const size=384,c=document.createElement('canvas');c.width=c.height=size;const ctx=c.getContext('2d');
+ const rows=11,cols=10,dx=size/cols,dy=size/rows;
+ // No image sampling: muted grey stone, pale mortar and subtly rotated
+ // faces interpreted from dated ground photographs of the square.
+ ctx.fillStyle=painted?'#c7aa66':'#9e9a90';ctx.fillRect(0,0,size,size);
+ for(let row=0;row<rows;row++){
+  const cut=k=>k*dx+(noise(row*31+((k%cols)+cols)%cols+51)-.5)*9+(row%2?dx*.5:0);
+  for(let col=-1;col<=cols;col++){
+   const k=((col%cols)+cols)%cols,seed=row*37+k*3+201,a=cut(col)+1.2,b=cut(col+1)-1.2,y=row*dy,
+    flank=(noise(seed+67)-.5)*5,ul=1.5+noise(seed+6)*3.0,ur=1.4+noise(seed+91)*4,
+    dl=1.3+noise(seed+40)*4,dr=1.6+noise(seed+9)*2.1,dark=noise(seed);
+   const p=[[a+ul,y+2],[b-ur,y+1.5],[b+flank*.40,y+ur+1.4],[b+flank,y+dy-dr-1],[b-dr+flank,y+dy-1.6],[a+dl+flank,y+dy-1.4],[a+flank,y+dy-dl-2],[a,y+ul+1.5]];
+   ctx.beginPath();ctx.moveTo(...p[0]);for(const x of p.slice(1))ctx.lineTo(...x);ctx.closePath();
+   ctx.fillStyle=painted?`hsl(${39+dark*5},${50+dark*8}%,${45+dark*14}%)`:`hsl(${28+dark*24},${3+dark*8}%,${40+dark*21}%)`;ctx.fill();
+   ctx.strokeStyle=painted?'rgba(75,58,27,.21)':'rgba(48,47,44,.26)';ctx.lineWidth=1.5;ctx.stroke();
+   ctx.beginPath();ctx.moveTo(a+ul+1,y+3.1);ctx.lineTo(b-ur-1,y+2.7);ctx.strokeStyle='rgba(236,231,211,.13)';ctx.lineWidth=1;ctx.stroke();
+  }
+ }
+ for(let i=0;i<2700;i++){const shade=noise(i+377);ctx.fillStyle=shade>.5?'rgba(232,222,205,.10)':'rgba(46,45,43,.11)';ctx.fillRect(noise(i+180)*size,noise(i+31)*size,.65+noise(i+112)*1.6,.65+noise(i+111)*1.15);}
+ const t=new THREE.CanvasTexture(c);t.name=painted?'Plaça Major · pintura sobre adoquín':'Plaça Major · adoquín gris irregular';t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
+}
+
 class Batch{
  constructor(){this.parts=new Map();}
  triangle(kind,a,b,c,tint='#ffffff'){
   const col=color(tint);let d=this.parts.get(kind);if(!d){d={p:[],u:[],c:[]};this.parts.set(kind,d);}
   const n=new THREE.Vector3().subVectors(new THREE.Vector3(...b),new THREE.Vector3(...a)).cross(new THREE.Vector3().subVectors(new THREE.Vector3(...c),new THREE.Vector3(...a)));
-  const horizontal=Math.abs(n.y)>=Math.max(Math.abs(n.x),Math.abs(n.z)),alongX=Math.abs(n.z)>=Math.abs(n.x),repeat=kind==='paving'||kind==='paint'?2.4:kind==='tile'?3:4;
+  const horizontal=Math.abs(n.y)>=Math.max(Math.abs(n.x),Math.abs(n.z)),alongX=Math.abs(n.z)>=Math.abs(n.x),repeat=kind==='setts'||kind==='paint'?1.80:kind==='paving'?2.4:kind==='tile'?3:4;
   for(const v of[a,b,c]){d.p.push(...v);d.c.push(col.r,col.g,col.b);d.u.push((horizontal?v[0]:alongX?v[0]:v[2])/repeat,(horizontal?v[2]:v[1])/repeat);}
  }
  quad(kind,a,b,c,d,tint){this.triangle(kind,a,b,c,tint);this.triangle(kind,a,c,d,tint);}
@@ -92,10 +115,10 @@ class Batch{
   const group=new THREE.Group();group.name=name;group.userData={component,period};
   for(const[k,d]of this.parts){
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(d.p,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(d.u,2));geo.setAttribute('color',new THREE.Float32BufferAttribute(d.c,3));geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
-   const map=k==='tile'?textures.tile:['paving','stone','paint'].includes(k)?textures[k==='paint'?'paving':k]:null;
+   const map=textures[k]||null;
    const material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,roughness:k==='iron'?.62:k==='glass'?.73:.95,metalness:k==='iron'?.38:0,side:THREE.DoubleSide});
-   const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!['paving','joints','paint'].includes(k);mesh.receiveShadow=true;
-   mesh.userData={plazaMayorContext:true,component,period,materialKind:k,baseColor:material.color.clone(),baseMap:map,schematicFacade:true};
+   const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!['paving','setts','joints','paint'].includes(k);mesh.receiveShadow=true;
+   mesh.userData={plazaMayorContext:true,component,period,materialKind:k==='setts'?'paving':k,baseColor:material.color.clone(),baseMap:map,schematicFacade:true};
    if(k!=='paint')applyContextFinish(mesh,resources.contextFinish??=new Map(),resources.textures);
     resources.geometries.push(geo);resources.materials.push(material);group.add(mesh);
   }
@@ -141,7 +164,7 @@ function uncoveredRoadCell(cell,masks){
 export function createPlazaMayorContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={}}={}){
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.plazaOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[],areaPavedRoadIds=new Set((contextData.areaPavedRoadIds||[]).map(String));
- const resources={geometries:[],materials:[],textures:[]},textures={stone:makeTexture('stone'),paving:makeTexture('paving'),tile:makeTexture('tile')};resources.textures.push(...Object.values(textures));
+ const resources={geometries:[],materials:[],textures:[]},textures={stone:makeTexture('stone'),paving:makeTexture('paving'),tile:makeTexture('tile'),setts:squareSettsTexture(),paint:squareSettsTexture(true)};resources.textures.push(...Object.values(textures));
  const group=new THREE.Group(),grounded=new THREE.Group();group.name='Plaça Major · trama urbana y accesos';grounded.name='Contexto adaptado al terreno final';group.add(grounded);
  const exclusions=[],patches=[],excludedBuildingIds=new Set((contextData.excludedBuildingIds||sourceBuildings.map(b=>b.id)).map(String)),excludedRoadIds=new Set((contextData.excludedRoadIds||[]).map(String)),components=[];
  const stats={buildingParts:sourceBuildings.length,parentParcels:new Set(sourceBuildings.map(b=>b.parentId||b.id)).size,footprintsPreserved:true,courtyards:sourceBuildings.reduce((s,b)=>s+(b.holes?.length||0),0),sourceHeight:0,ignHeight:0,storeyHeight:0,fallbackHeight:0,streetSamples:0,roofCorrections:0,maximumRoofCorrectionM:0,preservedSantaMaria:true};
@@ -242,8 +265,9 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
   const paving=createPavingTessellator(ground);
   for(const s of sourceSurfaces){
    const p=clean(s.coordinates,project),holes=(s.holes||[]).map(r=>clean(r,project)),b=batchFor(s.component||'plaza-pavimento');
-   paving.triangulate(p,holes,(a,c,d)=>{b.triangle('paving',a,c,d,s.component==='plaza-peixateria'?'#c2b9a6':'#cfc2ac');qa.groundSamples.push({x:(a[0]+c[0]+d[0])/3,z:(a[2]+c[2]+d[2])/3,y:(a[1]+c[1]+d[1])/3,kind:'area'});});
-   if(s.id==='plaza-pavimento-0'){
+   const principal=s.id==='plaza-pavimento-0';
+   paving.triangulate(p,holes,(a,c,d)=>{b.triangle(principal?'setts':'paving',a,c,d,principal?'#ffffff':s.component==='plaza-peixateria'?'#c2b9a6':'#cfc2ac');qa.groundSamples.push({x:(a[0]+c[0]+d[0])/3,z:(a[2]+c[2]+d[2])/3,y:(a[1]+c[1]+d[1])/3,kind:'area'});});
+   if(principal){
     const [rim,inner]=marketStripe(project),lift=([x,y,z])=>[x,y+.009,z];
     // This is an appearance-only line, not a curb or navigation obstacle.
     // Reuse the exact same ground interpolation as the pavement beneath it.
@@ -251,7 +275,7 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
     if(rim.every(onSquare)&&inner.every(onSquare)){
      const emit=(a,c,d)=>{
       const ax=Math.fround(a[0]),az=Math.fround(a[2]),cx=Math.fround(c[0]),cz=Math.fround(c[2]),dx=Math.fround(d[0]),dz=Math.fround(d[2]);
-      if(Math.abs((cx-ax)*(dz-az)-(cz-az)*(dx-ax))>1e-10)b.triangle('paint',lift(a),lift(c),lift(d),'#d7ad58');
+      if(Math.abs((cx-ax)*(dz-az)-(cz-az)*(dx-ax))>1e-10)b.triangle('paint',lift(a),lift(c),lift(d),'#ffffff');
      };
      for(let i=0;i<rim.length;i++){const j=(i+1)%rim.length;paving.triangulate([rim[i],rim[j],inner[j],inner[i]],[],emit);}
     }

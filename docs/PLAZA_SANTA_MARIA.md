@@ -71,3 +71,5 @@ Esta es una maqueta documentada, no un levantamiento topográfico o fotogramétr
 - [Fachada del nº 16](sagunto-miniatura/visita02-plaza-mayor-16.md): dos balcones, carpintería de madera y un hueco alto junto al alero.
 
 - [Contorno amarillo de la plaza](sagunto-miniatura/visita02-plaza-mayor-pavimento.md): pintura ajustada al adoquinado, sin cambiar la rasante ni el paso.
+
+- [Adoquinado gris de la plaza](sagunto-miniatura/visita02-plaza-mayor-adoquinado.md): juntas claras y pintura alineada con las hiladas, sin alterar la geometría.

@@ -16,7 +16,7 @@ function verify(project,label){
  const model=createPlazaMayorContext({contextData,project,heightAt:h});
  model.group.updateMatrixWorld(true);
  const by=(suffix)=>model.group.getObjectByName('Pavimento · pavimento · '+suffix);
- const paint=by('paint'),floor=by('paving');assert(floor&&paint);
+ const paint=by('paint'),floor=by('setts')||by('paving');assert(floor&&paint);
  assert(paint.visible&&!paint.castShadow&&paint.receiveShadow);
  assert(paint.material.map&&paint.material.vertexColors);
  assert.equal(paint.userData.materialKind,'paint');
@@ -40,7 +40,7 @@ function verify(project,label){
  assert(model.qa.groundSamples.some(p=>p.kind==='area')&&model.plan.components.some(x=>x.id==='plaza-pavimento-0'));
  const old=paint.geometry;model.bindGround((x,z)=>h(x,z)+3);
  assert(by('paint').geometry!==old);
- assert(Math.abs(ray(x,z,by('paving'))[0].point.y-ray(x,z,floor)[0].point.y-3)<.00015);
+ assert(Math.abs(ray(x,z,by('setts')||by('paving'))[0].point.y-ray(x,z,floor)[0].point.y-3)<.00015);
  model.dispose();
  return {label,triangles:pos.count/3,areaM2:area,liftM:[min,max],spanM:box.max.z-box.min.z};
 }
