@@ -1,0 +1,266 @@
+{
+  "baseline": "c83d6e587a380c3f60abd80e4b8c5015eba32c08",
+  "sameWalkingDeck": {
+    "width": 79,
+    "height": 63,
+    "metres": 0.32,
+    "coverage": 2572,
+    "triangles": 132,
+    "left": 3275,
+    "top": -600,
+    "hash": "2631357ec52c13a1ec1b4b54d4929f874eed5f55ca9af231e65aa566c4d461f3"
+  },
+  "samePavementRaster": {
+    "width": 529,
+    "height": 469,
+    "metres": 0.32,
+    "coverage": 10240,
+    "triangles": 1130,
+    "left": 3158,
+    "top": -648,
+    "hash": "da29c4603f546fe901d8b1a0fd95ad94c03c32cf5b0aa34dc30818d6aa0c2596"
+  },
+  "samePortalVertexHash": "f9139ba8137a5fd91240ef38e3b3a5f4dbceaa299eb381bd68b96f3c890c8eb6",
+  "nativeWorker": {
+    "prior": {
+      "rays": {
+        "spring": [
+          "Calvario · campana · wood",
+          "Calvario · campana · wood"
+        ],
+        "apex": [
+          "Calvario · ermita · ochre",
+          "Calvario · ermita · ochre"
+        ],
+        "nearApexSide": [
+          "Calvario · ermita · ochre",
+          "Calvario · ermita · ochre"
+        ],
+        "leftWall": [
+          "Calvario · ermita · ochre",
+          "Calvario · ermita · ochre"
+        ],
+        "rightWall": [
+          "Calvario · ermita · ochre",
+          "Calvario · ermita · ochre"
+        ],
+        "aboveShoulder": [
+          "Calvario · ermita · joint",
+          "Calvario · ermita · joint"
+        ]
+      },
+      "roof": [
+        {
+          "name": "Calvario · ermita · tiles",
+          "faces": 8297,
+          "map": [
+            256,
+            256
+          ]
+        }
+      ]
+    },
+    "new": {
+      "rays": {
+        "spring": [
+          "Calvario · campana · wood",
+          "Calvario · campana · wood"
+        ],
+        "apex": [],
+        "nearApexSide": [
+          "Calvario · ermita · ochre",
+          "Calvario · ermita · ochre"
+        ],
+        "leftWall": [
+          "Calvario · ermita · ochre",
+          "Calvario · ermita · ochre"
+        ],
+        "rightWall": [
+          "Calvario · ermita · ochre",
+          "Calvario · ermita · ochre"
+        ],
+        "aboveShoulder": []
+      },
+      "roof": [
+        {
+          "name": "Calvario · ermita · tiles",
+          "faces": 2183,
+          "map": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "Calvario · ermita · tileRose",
+          "faces": 1442,
+          "map": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "Calvario · ermita · tileOchre",
+          "faces": 1230,
+          "map": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "Calvario · ermita · tileDull",
+          "faces": 616,
+          "map": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "Calvario · ermita · tileUmber",
+          "faces": 1086,
+          "map": [
+            256,
+            256
+          ]
+        }
+      ]
+    }
+  },
+  "fixedCameras": {
+    "atlas": {
+      "from-roof": {
+        "eye": [
+          -220.02060900901816,
+          94.57146890311057,
+          117.05767520402064
+        ],
+        "target": [
+          -216.81493064323516,
+          95.28146890311058,
+          109.31554847971867
+        ],
+        "fov": 41,
+        "s": [
+          0.4,
+          8.4,
+          8.24,
+          0,
+          0.03,
+          8.95,
+          41
+        ]
+      },
+      "from-front": {
+        "eye": [
+          -212.86780996985186,
+          93.48146890311058,
+          101.52480792507625
+        ],
+        "target": [
+          -216.78296357553708,
+          95.23146890311058,
+          109.24770228172065
+        ],
+        "fov": 39,
+        "s": [
+          0.25,
+          -8.7,
+          7.15,
+          0,
+          -0.045,
+          8.9,
+          39
+        ]
+      },
+      "facade": {
+        "eye": [
+          -209.65113295534485,
+          88.43146890311057,
+          97.51320114171097
+        ],
+        "target": [
+          -216.78509471338361,
+          90.93146890311057,
+          109.25222536158718
+        ],
+        "fov": 54,
+        "s": [
+          1.45,
+          -13.7,
+          2.1,
+          0,
+          -0.04,
+          4.6,
+          54
+        ]
+      }
+    },
+    "sim": {
+      "from-roof": {
+        "eye": [
+          3233.079106646979,
+          94.56172094574478,
+          -549.0291672983345
+        ],
+        "target": [
+          3236.0544574362343,
+          95.27172094574479,
+          -556.8468845368673
+        ],
+        "fov": 41,
+        "s": [
+          0.4,
+          8.4,
+          8.24,
+          0,
+          0.03,
+          8.95,
+          41
+        ]
+      },
+      "from-front": {
+        "eye": [
+          3239.7706608831086,
+          93.47172094574479,
+          -564.735591403602
+        ],
+        "target": [
+          3236.084410687323,
+          95.22172094574479,
+          -556.9155108067616
+        ],
+        "fov": 39,
+        "s": [
+          0.25,
+          -8.7,
+          7.15,
+          0,
+          -0.045,
+          8.9,
+          39
+        ]
+      },
+      "facade": {
+        "eye": [
+          3242.869840385749,
+          88.42172094574478,
+          -568.8335995082219
+        ],
+        "target": [
+          3236.082413803917,
+          90.92172094574478,
+          -556.910935722102
+        ],
+        "fov": 54,
+        "s": [
+          1.45,
+          -13.7,
+          2.1,
+          0,
+          -0.04,
+          4.6,
+          54
+        ]
+      }
+    }
+  }
+}

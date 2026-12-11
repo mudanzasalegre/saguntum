@@ -14,12 +14,12 @@ export const calvarioPeriods=[{id:'route',label:'Camino y terrazas del Calvario'
 const upperCanopies=[{"id":"U1","fromSeed":4,"coordinate":[-0.280829983,39.678338362],"canopyForm":"slender","illustrativeHeightM":7.8},{"id":"U2","fromSeed":14,"coordinate":[-0.28075311,39.678339534],"canopyForm":"slender","illustrativeHeightM":8.4},{"id":"U3","fromSeed":2,"coordinate":[-0.280686021,39.678337962],"canopyForm":"slender","illustrativeHeightM":9.3},{"id":"U4","fromSeed":16,"coordinate":[-0.280619048,39.67833342],"canopyForm":"slender","illustrativeHeightM":8.3},{"id":"U5","fromSeed":6,"coordinate":[-0.280492497,39.678329013],"canopyForm":"broader","illustrativeHeightM":6.1},{"id":"U6","fromSeed":10,"coordinate":[-0.280309752,39.678339504],"canopyForm":"slender","illustrativeHeightM":7.6},{"id":"U8","fromSeed":8,"coordinate":[-0.280089204,39.678285419],"canopyForm":"broader","illustrativeHeightM":6.4}];
 const relocatedCanopies=new Map(upperCanopies.map(p=>[p.fromSeed,p]));
 const PERIODS=Object.fromEntries(calvarioPeriods.map(p=>[p.id,p.color]));
-const DEFS={...entranceFinishes,terraceCap:{color:'#fbfaf3',roughness:.98,map:'entryLime'},terraceStone:{color:'#faf8f0',roughness:1,map:'entryRubble'},plaster:{color:'#e7e4d6',roughness:.96,map:'plaster'},ochre:{color:'#c48b4e',roughness:.94,map:'plaster'},joint:{color:'#f1e7d3',roughness:.95},stone:{color:'#b4a38a',roughness:.98,map:'stone'},whiteStone:{color:'#dcdccf',roughness:.98,map:'stone'},tiles:{color:'#b17a58',roughness:.96,map:'tiles'},paving:{color:'#b2a38a',roughness:.99,map:'paving'},pavingEdge:{color:'#b2a38a',roughness:1,map:'paving'},wood:{color:'#686056',roughness:.89,map:'wood'},door:{color:'#767a77',roughness:.90,map:'plaster'},bark:{color:'#796246',roughness:1,map:'wood'},metal:{color:'#313d37',roughness:.59,metalness:.52},bronze:{color:'#776844',roughness:.6,metalness:.72},glass:{color:'#304c4b',roughness:.3,metalness:.12},shadow:{color:'#504a3e',roughness:1},blue:{color:'#617b82',roughness:.82},cream:{color:'#dfd6b8',roughness:.88},sepia:{color:'#9b7352',roughness:.9},leaf:{color:'#4d6343',roughness:.98},leafLight:{color:'#6e7950',roughness:1},rock:{color:'#918b75',roughness:1,map:'stone'}};
+const DEFS={...entranceFinishes,tileOchre:{color:'#bb875f',roughness:.98,map:'tiles'},tileUmber:{color:'#936e54',roughness:.98,map:'tiles'},tileRose:{color:'#ac7055',roughness:.97,map:'tiles'},tileDull:{color:'#8a795f',roughness:.99,map:'tiles'},terraceCap:{color:'#fbfaf3',roughness:.98,map:'entryLime'},terraceStone:{color:'#faf8f0',roughness:1,map:'entryRubble'},plaster:{color:'#e7e4d6',roughness:.96,map:'plaster'},ochre:{color:'#c48b4e',roughness:.94,map:'plaster'},joint:{color:'#f1e7d3',roughness:.95},stone:{color:'#b4a38a',roughness:.98,map:'stone'},whiteStone:{color:'#dcdccf',roughness:.98,map:'stone'},tiles:{color:'#b17a58',roughness:.96,map:'tiles'},paving:{color:'#b2a38a',roughness:.99,map:'paving'},pavingEdge:{color:'#b2a38a',roughness:1,map:'paving'},wood:{color:'#686056',roughness:.89,map:'wood'},door:{color:'#767a77',roughness:.90,map:'plaster'},bark:{color:'#796246',roughness:1,map:'wood'},metal:{color:'#313d37',roughness:.59,metalness:.52},bronze:{color:'#776844',roughness:.6,metalness:.72},glass:{color:'#304c4b',roughness:.3,metalness:.12},shadow:{color:'#504a3e',roughness:1},blue:{color:'#617b82',roughness:.82},cream:{color:'#dfd6b8',roughness:.88},sepia:{color:'#9b7352',roughness:.9},leaf:{color:'#4d6343',roughness:.98},leafLight:{color:'#6e7950',roughness:1},rock:{color:'#918b75',roughness:1,map:'stone'}};
 function texture(type){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#c9c3b2';x.fillRect(0,0,256,256);if(type==='wood'){for(let i=0;i<42;i++){x.fillStyle='rgba(47,36,25,'+(.07+noise(i)*.20)+')';x.fillRect(i*6,0,.7+noise(i+1)*2,256);}}else if(type==='tiles'){for(let r=0;r<14;r++)for(let col=0;col<18;col++){x.fillStyle='rgba(58,38,22,'+(.06+noise(r*31+col)*.14)+')';x.fillRect(col*16,r*20,1,19);x.fillRect(col*16,r*20,16,1);}}for(let i=0;i<(type==='plaster'?5200:7600);i++){const n=noise(i+17);x.fillStyle=(i%2?'rgba(40,34,24,':'rgba(255,249,228,')+(.04+n*.14)+')';x.fillRect(noise(i)*256,noise(i+211)*256,type==='stone'?2.1:.9,type==='paving'?2.2:.9);}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
 class Batch{
  constructor(){this.parts=new Map();this.boxGeo=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
  key(component,period,kind){return[component,period,kind].join('|');}
- geom(key,geo,m=ID,tint=1){const g=geo.index?geo.toNonIndexed():geo;if(!g.attributes.normal)g.computeVertexNormals();let a=this.parts.get(key);if(!a){a={p:[],n:[],u:[],c:[]};this.parts.set(key,a);}const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m),kind=key.split('|')[2];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=kind==='tiles'?2.2:kind==='paving'?1.7:kind==='wood'?1.4:kind==='terraceStone'?1.97:3.0;a.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);a.c.push(tint,tint,tint);}if(g!==geo)g.dispose();}
+ geom(key,geo,m=ID,tint=1){const g=geo.index?geo.toNonIndexed():geo;if(!g.attributes.normal)g.computeVertexNormals();let a=this.parts.get(key);if(!a){a={p:[],n:[],u:[],c:[]};this.parts.set(key,a);}const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m),kind=key.split('|')[2];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=(kind==='tiles'||kind.startsWith('tile'))?2.2:kind==='paving'?1.7:kind==='wood'?1.4:kind==='terraceStone'?1.97:3.0;a.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);a.c.push(tint,tint,tint);}if(g!==geo)g.dispose();}
  box(k,x,y,z,w,h,d,yaw=0,tint=1){if(w<=0||h<=0||d<=0)return;this.geom(k,this.boxGeo,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(UP,yaw),new THREE.Vector3(w,h,d)),tint);}
  raw(k,p,tint=1){if(!p.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geom(k,g,ID,tint);g.dispose();}
  cylinder(k,x,y,z,r1,r2,h,n=12,tint=1){const g=new THREE.CylinderGeometry(r1,r2,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
@@ -32,6 +32,13 @@ function frame(x,z,yaw){const c=Math.cos(yaw),s=Math.sin(yaw);return{x,z,yaw,p:(
 function path(points,Class=THREE.Shape){const s=new Class();s.moveTo(...points[0]);for(const p of points.slice(1))s.lineTo(...p);s.closePath();return s;}
 const rect=(w,h,x=0,y=0)=>[[x-w/2,y],[x+w/2,y],[x+w/2,y+h],[x-w/2,y+h]];
 function arch(w,h){const r=w/2,sy=h-r,p=[[-r,0],[-r,sy]];for(let i=1;i<=32;i++){const a=PI-i*PI/32;p.push([Math.cos(a)*r,sy+Math.sin(a)*r]);}p.push([r,0]);return p;}
+// The Soledad belfry's ogee-free lancet: two arcs meet at the apex.
+function lancet(w,h){
+ const r=w/2,spring=h*.57,p=[[-r,0],[-r,spring]];
+ for(let i=1;i<=12;i++){const t=i/12;p.push([-r*(1-t*t),spring+(h-spring)*t]);}
+ for(let i=11;i>=0;i--){const t=i/12;p.push([r*(1-t*t),spring+(h-spring)*t]);}
+ p.push([r,0]);return p;
+}
 function shape(b,k,points,f,y,z,depth=.35,holes=[]){const s=path(points);for(const h of holes)s.holes.push(path([...h].reverse(),THREE.Path));const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:false,curveSegments:24,steps:1});g.translate(0,0,-depth/2);const m=new THREE.Matrix4().makeRotationY(f.yaw);m.setPosition(...f.p(0,y,z));b.geom(k,g,m);g.dispose();}
 function flat(b,k,poly,height,tint=1){const tri=THREE.ShapeUtils.triangulateShape(poly.map(p=>new THREE.Vector2(p.x,-p.z)),[]),verts=[];for(const ix of tri)verts.push(...ix.flatMap(i=>[poly[i].x,typeof height==='function'?height(poly[i].x,poly[i].z):height,poly[i].z]));b.raw(k,verts,tint);}
 function archRing(b,k,f,w,h,base,depth=.30,thick=.17,z=0){const inn=arch(w,h),out=arch(w+2*thick,h+thick);const pts=[...out,...inn.slice().reverse()];shape(b,k,pts,f,base,z,depth);}
@@ -73,13 +80,56 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
  for(const side of[-1,1]){const mid=(roofFront+roofBack)/2,wp=f.world(side*naveHalf,mid),wf=frame(wp.x,wp.z,f.yaw+side*PI/2),holes=[2.05,5.06].map(z=>rect(.58,.74,side*(mid-z),5.15));shape(b,K('plaster'),rect(roofBack-roofFront,eaves),wf,base,0,.30,holes);}
  for(const side of[-1,1]){const p=[];quad(p,f.p(side*(w+.15),base+4.55,.30),f.p(side*(w+.15),base+4.55,6.96),f.p(side*3.57,base+5.12,6.96),f.p(side*3.57,base+5.12,.30));b.raw(K('tiles'),p,.89);for(const z of[.65,3.55,6.55]){f.box(b,K('plaster'),side*3.73,base+5.35,z,.43,1.62,.47);const q=[];quad(q,f.p(side*3.47,base+6.24,z-.30),f.p(side*3.47,base+6.24,z+.30),f.p(side*4.05,base+5.98,z+.30),f.p(side*4.05,base+5.98,z-.30));b.raw(K('tiles'),q,.94);}for(const z of[2.05,5.06]){const wf=frame(f.world(side*3.72,z).x,f.world(side*3.72,z).z,f.yaw+side*PI/2);wf.box(b,K('shadow'),0,base+5.52,0,.58,.74,.055);wf.box(b,K('glass'),0,base+5.52,.035,.48,.66,.025);for(const xx of[-.19,0,.19])wf.box(b,K('metal'),xx,base+5.52,.075,.025,.68,.025);}}
  const apse=local.slice(2,11),ac={x:0,z:7.21};for(let i=0;i<apse.length;i++){const p=apse[i],q=apse[(i+1)%apse.length],v=[];v.push(...f.p(p.x,base+5.92,p.z),...f.p(q.x,base+5.92,q.z),...f.p(ac.x,base+6.95,ac.z));b.raw(K('tiles'),v,.88+noise(i)*.10);}
- // Individual convex clay tile courses along the visible roof slopes.
- const tileGeo=new THREE.CylinderGeometry(.075,.085,.36,7,1,true,0,PI);for(const side of[-1,1])for(let z=.38;z<7.08;z+=.36)for(let x=.12;x<naveHalf;x+=.24){const yy=eaves+(1-x/naveHalf)*(ridge-eaves),pos=f.p(side*x,base+yy+.065,z),q=new THREE.Quaternion().setFromUnitVectors(UP,new THREE.Vector3(side*naveHalf,-(ridge-eaves),0).normalize());const yawQ=new THREE.Quaternion().setFromAxisAngle(UP,f.yaw);q.premultiply(yawQ);b.geom(K('tiles'),tileGeo,new THREE.Matrix4().compose(new THREE.Vector3(...pos),q,new THREE.Vector3(1,1,1)),.86+noise(x*77+z*19)*.22);}tileGeo.dispose();
- for(let z=.25;z<=7.25;z+=.30)f.box(b,K('tiles'),0,base+ridge+.045,z,.19,.11,.29,0,.92);for(const side of[-1,1])f.box(b,K('stone'),side*(w+.14),base+4.49,3.63,.12,.15,6.72);
- // Espadaña with a true aperture. The inventoried bell measures 25 cm in
- // diameter and 20 cm in height; the belfry dimensions remain estimated.
- const bf=f,bellY=base+8.72,bellShape=[[-.65,0],[.65,0],[.65,.96],[.55,1.19],[.32,1.38],[0,1.47],[-.32,1.38],[-.55,1.19],[-.65,.96]];shape(b,K('ochre'),bellShape,bf,base+8.36,.04,.48,[arch(.55,.87).map(([x,y])=>[x,y+.23])]);archRing(b,K('joint'),bf,.55,.87,base+8.59,.055,.075,-.23);const lip=[];for(let i=1;i<bellShape.length-1;i++)b.beam(K('joint'),f.p(bellShape[i][0],base+8.36+bellShape[i][1],.04),f.p(bellShape[i+1][0],base+8.36+bellShape[i+1][1],.04),.06,1,8);
- const profile=[[.125,0],[.125,.025],[.105,.04],[.083,.08],[.063,.15],[.045,.19],[.027,.20]],bell=new THREE.LatheGeometry(profile.map(p=>new THREE.Vector2(...p)),32);b.geom(b.key('campana','hermitage','bronze'),bell,new THREE.Matrix4().makeTranslation(...f.p(0,bellY,.04)));bell.dispose();f.box(b,b.key('campana','hermitage','wood'),0,bellY+.255,.04,.55,.11,.11);b.cylinder(b.key('campana','hermitage','metal'),...f.p(0,bellY+.045,.04),.012,.012,.23,8);cross(b,K('metal'),f,0,base+9.89,.04,.61);
+ // Modelled curved clay covers and a continuous rounded ridge. Photo
+ // 2018: adjacent pieces differ in fired colour and surface weathering.
+ const tileKinds=['tiles','tileRose','tileOchre','tileUmber','tileDull'];
+ const roofSlope=(ridge-eaves)/naveHalf;
+ const roofY=x=>eaves+(naveHalf-x)*roofSlope;
+ function curvedTile(side,across,along,length,ra,rb,lift=0){
+  const points=[],knee=7;
+  for(let i=0;i<knee;i++){
+   const t=i*Math.PI/knee,u=(i+1)*Math.PI/knee;
+   const p=(end,theta)=>{
+    const x=across+end*length*.5,r=end<0?ra:rb;
+    return f.p(side*x,base+roofY(x)+lift+Math.sin(theta)*r,along+Math.cos(theta)*r);
+   };
+   quad(points,p(-1,t),p(+1,t),p(+1,u),p(-1,u));
+  }
+  return points;
+ }
+ for(const side of[-1,1])for(let row=0;row<20;row++){
+  const near=.47+.337*row;
+  for(let col=0;col<11;col++){
+   const x=.175+.328*col,j=row*83+col*11+(side===1?909:0),z=near+.018*(noise(j+24)-.5);
+   const r=.090+noise(j+3)*.018,variant=noise(j+53),kind=tileKinds[variant<.28?0:variant<.54?1:variant<.76?2:variant<.91?3:4];
+   b.raw(K(kind),curvedTile(side,x,z,.367,r*.93,r,.012),.76+noise(j+61)*.34);
+  }
+ }
+ for(let row=0;row<23;row++){
+  const z0=.245+.302*row,z1=z0+.318,p=[],r=.132;
+  for(let i=0;i<8;i++){
+   const t=i*PI/8,u=(i+1)*PI/8;
+   const point=(angle,z)=>f.p(r*Math.cos(angle),base+ridge-.015+r*Math.sin(angle),z);
+   quad(p,point(t,z0),point(t,z1),point(u,z1),point(u,z0));
+  }
+  b.raw(K(tileKinds[row%6===3?3:row%4===0?2:0]),p,.86+noise(row*89)*.22);
+ }
+ for(const side of[-1,1])f.box(b,K('stone'),side*(w+.14),base+4.49,3.63,.12,.15,6.72);
+ // Espadaña: triangular cap, pointed opening and pale finials independently
+ // visible in the 2018 rear photograph. The documented bell is retained.
+ const bf=f,bellY=base+8.72,belfryBase=base+8.36,bellShape=[[-.65,0],[.65,0],[.65,1.04],[0,1.53],[-.65,1.04]];
+ const bellHole=lancet(.57,.98),holeBase=.23;
+ shape(b,K('ochre'),bellShape,bf,belfryBase,.04,.48,[bellHole.map(([x,y])=>[x,y+holeBase])]);
+ const trim=[...lancet(.70,1.055),...bellHole.slice().reverse()];
+ shape(b,K('joint'),trim,bf,belfryBase+holeBase,-.224,.052);
+ for(let i=2;i<=3;i++)b.beam(K('joint'),f.p(bellShape[i][0],belfryBase+bellShape[i][1],.04),f.p(bellShape[i+1][0],belfryBase+bellShape[i+1][1],.04),.035,.98,8);
+ for(const side of[-1,1]){
+  const x=side*.885;
+  f.box(b,K('whiteStone'),x,belfryBase+.049,.055,.258,.115,.267);
+  b.cylinder(K('whiteStone'),...f.p(x,belfryBase+.168,.055),.057,.084,.127,9,.99);
+  ellipsoid(b,K('whiteStone'),f.p(x,belfryBase+.296,.055),[.088,.087,.088],side+19,1,1.03);
+ }
+ const profile=[[.125,0],[.125,.025],[.105,.04],[.083,.08],[.063,.15],[.045,.19],[.027,.20]],bell=new THREE.LatheGeometry(profile.map(p=>new THREE.Vector2(...p)),32);b.geom(b.key('campana','hermitage','bronze'),bell,new THREE.Matrix4().makeTranslation(...f.p(0,bellY,.04)));bell.dispose();f.box(b,b.key('campana','hermitage','wood'),0,bellY+.255,.04,.55,.11,.11);b.cylinder(b.key('campana','hermitage','metal'),...f.p(0,bellY+.045,.04),.012,.012,.23,8);cross(b,K('metal'),f,0,belfryBase+1.53,.04,.61);
  qa.openings.push({id:'espadaña',kind:'belfry',origin:f.p(.20,base+9.02,-.60),direction:[Math.sin(f.yaw),0,Math.cos(f.yaw)],distance:1.4,width:.12});
  // Rounded, concentric stone treads visible in the 2022 front and oblique views.
  qa.entranceSteps=[];
