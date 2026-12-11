@@ -232,6 +232,30 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
   b.raw(K(tileKinds[row%6===3?3:row%4===0?2:0]),p,.86+noise(row*89)*.22);
  }
  for(const side of[-1,1])f.box(b,K('stone'),side*(w+.14),base+4.49,3.63,.12,.15,6.72);
+  // Visible tile noses form a broken, rounded edge above the limewash.
+  // Leave the two-pitch nave, roof panes, well and route levels as authored.
+  const wingK=k=>b.key('aleros-laterales','hermitage',k);
+  for(const side of[-1,1]){
+   const start=.43, end=6.83, n=22, step=(end-start)/n;
+   for(let i=0;i<n;i++){
+    const seed=3187+(side>0?801:0)+i*93, shift=(noise(seed)-.5)*.021;
+    const z=start+(i+.50)*step+shift, nose=w+.227+.035*(noise(seed+1)-.5);
+    const tail=w-.165+.016*(noise(seed+2)-.5), outer=.089+noise(seed+3)*.008, inner=outer*.84;
+    const pos=(back,a)=>f.p(side*(back?tail:nose),base+(back?4.617:4.543)+Math.sin(a)*(back?inner:outer),
+                            z+Math.cos(a)*(back?inner:outer));
+    const top=[],lip=[];
+    for(let j=0;j<7;j++){
+     const a=j*PI/7,c=(j+1)*PI/7;
+     quad(top,pos(false,a),pos(true,a),pos(true,c),pos(false,c));
+     const p=pos(false,a),q=pos(false,c),y=.017;
+     quad(lip,p,q,[q[0],q[1]-y,q[2]],[p[0],p[1]-y,p[2]]);
+    }
+    const hue=noise(seed+6),kind=hue<.37?'tileDull':hue<.65?'tileUmber':hue<.86?'tiles':'tileOchre';
+    b.raw(wingK(kind),top,.77+noise(seed+7)*.28);
+    b.raw(wingK('tileUmber'),lip,.64+noise(seed+9)*.29);
+   }
+   (qa.ermitaWingEaves??=[]).push({side,visibleTileNoses:n,approximate:true});
+  }
  // Espadaña: triangular cap, pointed opening and pale finials independently
  // visible in the 2018 rear photograph. The documented bell is retained.
  const bf=f,bellY=base+8.72,belfryBase=base+8.36,bellShape=[[-.65,0],[.65,0],[.65,1.04],[0,1.53],[-.65,1.04]];

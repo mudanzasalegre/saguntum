@@ -1,0 +1,258 @@
+{
+  "scope": "04 · Calvari · bordes de teja de las alas laterales",
+  "workerBase": "0f80d52b983d11bf416da2c39ed6bed4647937de",
+  "workerTested": "bcad827978cfc5571a7d87ff58540ed88645c039",
+  "moduleTested": "b623d6da71c8a7708b395a5c382d7a74a0e23166",
+  "samePavement": {
+    "width": 529,
+    "height": 469,
+    "metres": 0.32,
+    "coverage": 10240,
+    "triangles": 1130,
+    "left": 3158,
+    "top": -648,
+    "hash": "da29c4603f546fe901d8b1a0fd95ad94c03c32cf5b0aa34dc30818d6aa0c2596"
+  },
+  "samePublicDeck": {
+    "width": 220,
+    "height": 147,
+    "metres": 0.32,
+    "coverage": 2965,
+    "triangles": 2216,
+    "left": 3229.88,
+    "top": -600,
+    "hash": "f3ac31dc99e54e6811c07285bcba680cc6f1e5049368da140bc98eeb2e190b8a"
+  },
+  "sameThresholdProfiles": 276,
+  "unrelatedMeshHashesUnchanged": 55,
+  "newNonWalkableDetail": [
+    {
+      "name": "Calvario · aleros-laterales · tileDull",
+      "v": 672,
+      "walking": false
+    },
+    {
+      "name": "Calvario · aleros-laterales · tileUmber",
+      "v": 2352,
+      "walking": false
+    },
+    {
+      "name": "Calvario · aleros-laterales · tileOchre",
+      "v": 378,
+      "walking": false
+    },
+    {
+      "name": "Calvario · aleros-laterales · tiles",
+      "v": 294,
+      "walking": false
+    }
+  ],
+  "viewers": {
+    "atlas": {
+      "poses": {
+        "izquierda": {
+          "eye": [
+            -203.44855181714237,
+            88.71146890311057,
+            110.27409794499303
+          ],
+          "target": [
+            -213.96883273963212,
+            89.79146890311057,
+            114.53664287870309
+          ],
+          "fov": 58,
+          "s": [
+            12.5,
+            -4.8,
+            2.38,
+            4.8,
+            3.54,
+            3.46,
+            58
+          ],
+          "changedBoundsInEavesCrop": [
+            0,
+            0,
+            239,
+            134
+          ],
+          "imagesSHA256": [
+            "aa3441d622d4f9b8f402ba3cc2f5818a22f1da188e4402b19ad596150b922a63",
+            "af5434cc10cdf35a10cc59de75b0c4464bc2c7f584abe947804ae9fbe9fd3ee1"
+          ]
+        },
+        "derecha": {
+          "eye": [
+            -226.0639511498152,
+            88.71146890311057,
+            99.61840871229953
+          ],
+          "target": [
+            -222.65314608337852,
+            89.79146890311057,
+            110.44485821334878
+          ],
+          "fov": 58,
+          "s": [
+            -12.5,
+            -4.8,
+            2.38,
+            -4.8,
+            3.54,
+            3.46,
+            58
+          ],
+          "changedBoundsInEavesCrop": [
+            0,
+            0,
+            239,
+            134
+          ],
+          "imagesSHA256": [
+            "46e6ba37892bc28f7685c200945573f6e0c214a523face38f34cfe7cd9452c15",
+            "4a3ab71b743b824711cf267d8e110564c66b80f06496a249adcf8d1f2bef328b"
+          ]
+        }
+      },
+      "shrine": [
+        {
+          "name": "Calvario · aleros-laterales · tileDull",
+          "v": 672
+        },
+        {
+          "name": "Calvario · aleros-laterales · tileUmber",
+          "v": 2352
+        },
+        {
+          "name": "Calvario · aleros-laterales · tileOchre",
+          "v": 378
+        },
+        {
+          "name": "Calvario · aleros-laterales · tiles",
+          "v": 294
+        }
+      ]
+    },
+    "sim": {
+      "poses": {
+        "izquierda": {
+          "eye": [
+            3249.4656978139224,
+            88.70172094574478,
+            -556.2968688701628
+          ],
+          "target": [
+            3239.061829672193,
+            89.78172094574478,
+            -551.7268688858238
+          ],
+          "fov": 58,
+          "s": [
+            12.5,
+            -4.8,
+            2.38,
+            4.8,
+            3.54,
+            3.46,
+            58
+          ],
+          "changedBoundsInEavesCrop": [
+            0,
+            0,
+            227,
+            134
+          ],
+          "imagesSHA256": [
+            "6cf6b2d391b4934433f96e8508f462a73f7b547c60fdb0a6d4185d87054ca2b8",
+            "373f7f0fd49797238212130b3c3114cf05d314ed88357e33df2f9ac10862a810"
+          ]
+        },
+        "derecha": {
+          "eye": [
+            3226.501195798769,
+            88.70172094574478,
+            -566.2359637659534
+          ],
+          "target": [
+            3230.243460898374,
+            89.78172094574478,
+            -555.5434813258074
+          ],
+          "fov": 58,
+          "s": [
+            -12.5,
+            -4.8,
+            2.38,
+            -4.8,
+            3.54,
+            3.46,
+            58
+          ],
+          "changedBoundsInEavesCrop": [
+            40,
+            0,
+            239,
+            92
+          ],
+          "imagesSHA256": [
+            "ed7830104f14418a3f0197aab0632895de16d91250f073fc2eab338df92c4b74",
+            "a7111bf89ed73bc40fe6cf8c71cc591d2f910a2ec940e149154697aa3835e458"
+          ]
+        }
+      },
+      "shrine": [
+        {
+          "name": "Calvario · aleros-laterales · tileDull",
+          "v": 672
+        },
+        {
+          "name": "Calvario · aleros-laterales · tileUmber",
+          "v": 2352
+        },
+        {
+          "name": "Calvario · aleros-laterales · tileOchre",
+          "v": 378
+        },
+        {
+          "name": "Calvario · aleros-laterales · tiles",
+          "v": 294
+        }
+      ]
+    }
+  },
+  "photoPanels": {
+    "desktop": {
+      "surface": "desktop",
+      "documentaryLinksByStop": {
+        "calvario-viacrucis": [
+          "https://semanasantasagunto.com/wp-content/uploads/2020/02/subida-calvario-02-800x450.jpg"
+        ],
+        "calvario-escalinata": []
+      },
+      "noThirdPartyAssetRequests": true,
+      "exactArchiveAndRecent": true,
+      "errors": []
+    },
+    "mobile": {
+      "surface": "mobile",
+      "documentaryLinksByStop": {
+        "calvario-viacrucis": [
+          "https://semanasantasagunto.com/wp-content/uploads/2020/02/subida-calvario-02-800x450.jpg"
+        ],
+        "calvario-escalinata": []
+      },
+      "noThirdPartyAssetRequests": true,
+      "exactArchiveAndRecent": true,
+      "errors": []
+    }
+  },
+  "sitePublished": false,
+  "guide": {
+    "stops": 32,
+    "withPhototheque": 20,
+    "onlyGalleryChanged": [
+      "calvario-viacrucis"
+    ]
+  }
+}
