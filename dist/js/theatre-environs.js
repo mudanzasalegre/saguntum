@@ -162,6 +162,31 @@ function theatreRearGroundA(x,z,raw,base){
  return THREE.MathUtils.lerp(g,Math.min(g,limit-.39),right*Math.max(t0,t1));
 }
 
+// EP.07: the platform is beside and higher than the pre-existing arch;
+// the +.15-m platform is not an at-grade continuation through the arch.
+const Z04B_DATUM=103.31; // model tie to the road; drawing uses relative levels
+function theatreRearDeckB(){
+ const a=[19.06,36.38],b=[24.34,33.53],d=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(...d),ux=d[0]/l,uz=d[1]/l,nx=-uz,nz=ux;
+ const station=(x,z)=>({u:(x-a[0])*ux+(z-a[1])*uz,v:(x-a[0])*nx+(z-a[1])*nz});
+ const point=(u,v)=>[a[0]+u*ux+v*nx,a[1]+u*uz+v*nz];
+ const landing=4.28*l/6.09,leg=2.98,clear=1.20;
+ const top=u=>-.36+.51*clamp(u/landing,0,1);
+ return{a,b,l,landing,leg,clear,station,point,top};
+}
+const Z04B=theatreRearDeckB();
+function theatreRearGroundB(x,z,raw,base){
+ if(x<17||x>28.5||z<31||z>38.4)return raw;
+ const {u,v}=Z04B.station(x,z),{l,landing,leg}=Z04B;
+ const datum=Z04B_DATUM+(base-Z08_BASE);
+ const main=(1-z08Smooth(Math.abs(v),.65,1.30))*z08Smooth(u,-1.15,.42)*(1-z08Smooth(u,l+.04,l+1.12));
+ const side=z08Smooth(u,landing-.25,landing+.16)*(1-z08Smooth(u,l+.04,l+.78))*
+  z08Smooth(v,.36,.78)*(1-z08Smooth(v,leg-.52,leg+.26));
+ const h0=datum+Z04B.top(u)-.18;
+ const h1=datum+.15*(1-z08Smooth(v,leg-1.77,leg))-.14;
+ const g=THREE.MathUtils.lerp(raw,Math.min(raw,h0),main);
+ return THREE.MathUtils.lerp(g,Math.min(g,h1),side);
+}
+
 export const theatreEnvironsRoadIds=new Set(PATHS.map(p=>p.id));
 export const theatreEnvironsSourceData={frame:SOURCE_FRAME,paths:PATHS,walls:WALLS,adjacentRoads:ADJACENT_ROADS,canopies:CANOPIES,vegetationCoverage:VEGETATION_COVERAGE,rockBeds:ROCK_BEDS};
 export const theatreEnvironsSources=[
@@ -195,7 +220,7 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
  const componentKinds={
   'entorno-accesos':'paths','entorno-contencion':'walls','entorno-roca':'natural',
   'entorno-arbolado':'vegetation','entorno-matorral':'vegetation',
-  'entorno-murete-04a':'walls','entorno-pasarela-trasera-a':'paths','entorno-pasarela-trasera-a-defensas':'furniture','entorno-pasarela-oeste':'paths','entorno-pasarela-oeste-defensas':'furniture','entorno-pasarela-oeste-escalera':'paths'
+  'entorno-arco-04b':'walls','entorno-arco-04b-verja':'furniture','entorno-pasarela-trasera-b':'paths','entorno-pasarela-trasera-b-defensas':'furniture','entorno-murete-04a':'walls','entorno-pasarela-trasera-a':'paths','entorno-pasarela-trasera-a-defensas':'furniture','entorno-pasarela-oeste':'paths','entorno-pasarela-oeste-defensas':'furniture','entorno-pasarela-oeste-escalera':'paths'
  };
  const ranges=new Map(),counts=new Map(),snapshots=new WeakMap(),environsBounds=new THREE.Box3();
  const pathPolygons=[],solidPolygons=[],treeExclusions=[],vegetationExclusions=[],qa={
@@ -431,6 +456,121 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   plan('borde-calzada-04a',edge,'wall','mixed',false);
   qa.rearRimA={plan:edge,source:'EP.01 alignment and D01 p34 photographs',retainsRoadGrade:true,measuredCourseHeights:false,minFootLocal:Math.min(...bottom.map(v=>v[2])),maxCopingLocal:Math.max(...top.map(v=>v[2]))};
  }
+ // The EP.07 grated L-shaped platform is separate from the masonry gate.
+ // The app does not open a new walking route or represent a surveyed profile.
+ {
+  const part='entorno-pasarela-trasera-b',guard='entorno-pasarela-trasera-b-defensas';
+  const {a,b,l,landing,leg,clear,point,top}=Z04B,datum=Z04B_DATUM-Z08_BASE;
+  const deck=[],grate=[],rail=[],supports=[],w=clear/2;
+  const P=(u,v,y)=>{const[x,z]=point(u,v);return[x,y,z];};
+  function cell(out,u0,u1,v0,v1,f,thickness=.067){
+   const ps=[[u0,v0],[u0,v1],[u1,v1],[u1,v0]].map(([u,v])=>P(u,v,f(u,v))),bs=ps.map(([x,y,z])=>[x,y-thickness,z]);
+   quad(out,...ps);quad(out,...bs.slice().reverse());
+   for(let j=0;j<4;j++){const k=(j+1)%4;quad(out,ps[j],bs[j],bs[k],ps[k]);}
+  }
+  const main=(u,v)=>datum+top(u),side=(u,v)=>datum+THREE.MathUtils.lerp(.15,0,clamp((v-(leg-1.765))/1.765,0,1));
+  cell(deck,0,landing,-w,w,main);
+  cell(deck,landing,l,-w,w,main);
+  // Flush join at v=+.60: the side arm only extends towards the live street.
+  const legWidth=1.36,legStart=l-legWidth;
+  for(const [a,b] of [[w,leg-1.765],[leg-1.765,leg]])cell(deck,legStart,l,a,b,side);
+  function bars(path,calc,h){
+   for(let i=1;i<path.length;i++){
+    const [a,b]=[path[i-1],path[i]],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),n=Math.max(1,Math.ceil(L/.102));
+    const off=(t,d,y)=>P(a[0]+t*dx-dz/L*d,a[1]+t*dz+dx/L*d,y);
+    const y0=calc(...a),y1=calc(...b);
+    // Flat painted steel, rectangular handrail and a low bottom strip.
+    for(const [z,tall] of [[h,.029],[.067,.023]]){
+     const x=off(0,-.013,y0+z),y=off(0,.013,y0+z),z1=off(1,.013,y1+z),z2=off(1,-.013,y1+z);
+     quad(rail,y,x,z2,z1);quad(rail,x,[x[0],x[1]-tall,x[2]],[z2[0],z2[1]-tall,z2[2]],z2);
+     quad(rail,z1,[z1[0],z1[1]-tall,z1[2]],[y[0],y[1]-tall,y[2]],y);
+    }
+    for(let j=0;j<n;j++){
+     const t=(j+.5)/n,u=a[0]+t*dx,v=a[1]+t*dz,y=calc(u,v);
+     cell(rail,u-.007,u+.007,v-.007,v+.007,()=>y+h-.012,h-.071);
+    }
+   }
+  }
+  // Type 1 at the inner edge. The street-side silhouette steps to follow
+  // the change in pavement grade in Sections AA' / CC'.
+  bars([[0,-w],[landing,-w],[l,-w]],main,.90);
+  bars([[0,w],[legStart,w]],main,.80);
+  bars([[legStart,w],[legStart,leg-1.765],[legStart,leg-.11]],side,.80);
+  bars([[l,w],[l,leg-1.765],[l,leg-.11]],side,.80);
+  for(let u=.071;u<l-.035;u+=.13)cell(grate,u,u+.009,-w*.94,w*.94,(u,v)=>main(u,v)+.005,.009);
+  for(let v=w+.061;v<leg-.028;v+=.13)cell(grate,legStart+.034,l-.034,v,v+.009,(u,v)=>side(u,v)+.005,.009);
+  for(const [u,v,f] of[[.75,-.38,main],[2.35,.37,main],[3.93,-.35,main],[l-.43,.32,main],[l-.39,leg-1.02,side]]){
+   const p=point(u,v),y=f(u,v),baseAt=theatreRearGroundB(...p,ground(...p)+base,base)-base;
+   cell(supports,u-.044,u+.044,v-.039,v+.039,()=>y-.065,Math.max(.22,y-baseAt+.36));
+  }
+  raw(part,'contemporary','rail',deck,.90,'fixed');raw(part,'contemporary','rail',grate,.71,'fixed');
+  raw(guard,'contemporary','metal',rail,.91,'fixed');raw(guard,'contemporary','metal',supports,.83,'fixed');
+  plan('borde-pasarela-04b',[[0,-w],[l,-w],[l,leg],[legStart,leg],[legStart,w],[0,w]].map(q=>point(...q)),'path','contemporary',true);
+  qa.rearDeckB={a,b,landingLengthM:1.81,initialRampM:4.28,streetArmM:leg,relative:[-.36,.15,0],archSillRelative:-.39,roadConnectionLocal:point(l-legWidth/2,leg),groundDatumM:Z04B_DATUM,asBuiltCertified:false,physicalAccessCertified:false};
+ }
+
+ // Transverse masonry gate seen beside, not at the top of, the modern
+ // ramps. Shape comes from EP.07 BB/CC and the D01 pre-work photograph.
+ // The recorded sill is 39 cm below the road. No tunnel is inferred.
+ {
+  const part='entorno-arco-04b',iron='entorno-arco-04b-verja';
+  const {point,l}=Z04B,u=l+.26,v=-.85,floor=Z04B_DATUM-Z08_BASE-.39;
+  const half=.52,imp=1.53,rise=.55,outer=.73,cap=2.56,thick=.47;
+  const p=(n,s,h)=>{const[x,z]=point(u+n,v+s);return[x,floor+h,z];};
+  const stone=[],arch=[],gate=[];
+  function wallBox(arr,v0,v1,y0,y1,n0=-thick/2,n1=thick/2){
+   const f0=p(n0,v0,y0),f1=p(n0,v1,y0),f2=p(n0,v1,y1),f3=p(n0,v0,y1);
+   const b0=p(n1,v0,y0),b1=p(n1,v1,y0),b2=p(n1,v1,y1),b3=p(n1,v0,y1);
+   quad(arr,f0,f1,f2,f3);quad(arr,b1,b0,b3,b2);quad(arr,f1,b1,b2,f2);quad(arr,b0,f0,f3,b3);quad(arr,f3,f2,b2,b3);
+  }
+  wallBox(stone,-1.45,-half,-.52,imp);wallBox(stone,half,1.87,-.52,imp);
+  wallBox(stone,-1.45,-outer,imp,cap+.07);wallBox(stone,outer,1.87,imp,cap-.045);
+  // Fill the head with real wedge faces around, but never across, the opening.
+  for(let j=0;j<20;j++){
+   const L=Math.PI*j/20,R=Math.PI*(j+1)/20;
+   const q=(n,r,h,t)=>p(n,r*Math.cos(t),imp+h*Math.sin(t));
+   const a0=q(-thick/2,half,rise,L),a1=q(-thick/2,half,rise,R),a2=q(-thick/2,outer,rise+.155,R),a3=q(-thick/2,outer,rise+.155,L);
+   const b0=q(thick/2,half,rise,L),b1=q(thick/2,half,rise,R),b2=q(thick/2,outer,rise+.155,R),b3=q(thick/2,outer,rise+.155,L);
+   quad(arch,a0,a3,a2,a1);quad(arch,b1,b2,b3,b0);quad(arch,b0,a0,a1,b1);
+   // Above each voussoir the masonry stays solid up to the coping.
+   const x=outer*Math.cos(L),z=outer*Math.cos(R);
+   quad(stone,a3,p(-thick/2,x,cap),p(-thick/2,z,cap),a2);
+   quad(stone,b2,p(thick/2,z,cap),p(thick/2,x,cap),b3);
+  }
+  // D01 shows an irregular crest above the left part of the arch with
+  // a flatter right end. Neither the loose stones nor joints are measured.
+  for(const [a,b,h,n] of[
+   [-1.46,-1.23,.061,.009],[-1.238,-.94,.085,.015],[-.945,-.66,.111,.025],
+   [-.664,-.42,.155,.014],[-.428,-.15,.090,.005],[-.155,.145,.077,-.009],
+   [.14,.43,.042,.013],[.425,.73,.027,.01],[.725,1.08,.019,0],
+   [1.075,1.49,.009,-.008],[1.485,1.87,.013,.008]
+  ])wallBox(stone,a,b,cap-.055,cap+h,-thick/2+n,thick/2+n);
+
+  // Fine, dark late grille shown in the 2023 survey. This isn't an access
+  // switch; the historic sill stays visibly below the separate metal deck.
+  const n=-thick*.31;
+  for(const s of[-half+.025,0,half-.025])wallBox(gate,s-.013,s+.013,.048,imp+.039,n-.018,n+.018);
+  for(const y of[.065,.432,.799,1.166,1.53])wallBox(gate,-half+.013,half-.013,y,y+.027,n-.02,n+.02);
+  function brace(x,z,aa,bb){
+   for(const [a,b] of [[x,z],[z,x]]){
+    const dx=b-a,dy=bb-aa,L=Math.hypot(dx,dy),wx=-dy/L*.009,wy=dx/L*.009;
+    quad(gate,p(n+.01,a-wx,aa-wy),p(n+.01,b-wx,bb-wy),p(n+.01,b+wx,bb+wy),p(n+.01,a+wx,aa+wy));
+    quad(gate,p(n-.01,a+wx,aa+wy),p(n-.01,b+wx,bb+wy),p(n-.01,b-wx,bb-wy),p(n-.01,a-wx,aa-wy));
+   }
+  }
+  for(const y of[.092,.459,.826,1.193])brace(-half+.026,half-.026,y,y+.31);
+  for(let i=1;i<8;i++){
+   const angle=Math.PI*i/8,x=(half-.041)*Math.cos(angle),y=imp+(rise-.029)*Math.sin(angle);
+   const tx=.008*Math.sin(angle),ty=.008*Math.cos(angle);
+   quad(gate,p(n-.012,-tx,imp-.006+ty),p(n-.012,x-tx,y+ty),p(n-.012,x+tx,y-ty),p(n-.012,tx,imp-.006-ty));
+   quad(gate,p(n+.012,tx,imp-.006-ty),p(n+.012,x+tx,y-ty),p(n+.012,x-tx,y+ty),p(n+.012,-tx,imp-.006+ty));
+  }
+  raw(part,'mixed','passageMasonry',stone,.91,'fixed');
+  raw(part,'mixed','masonry',arch,.84,'fixed');
+  raw(iron,'contemporary','metal',gate,.74,'fixed');
+  plan('arco-04b',[point(u,v-half),point(u,v+half)],'wall','mixed',false);
+  qa.rearPortalB={local:point(u,v),station:u,transverse:v,clearHalfWidthM:half,impostM:imp,riseM:rise,sillModelM:floor+Z08_BASE,deckMinusSillM:.54,certifiedDimensions:false,sources:'D01 p34; EP.07 BB/CC'};
+ }
  // Only separately mapped external retaining lines are included. Their tops
  // follow the existing slope; all unrecorded wall dimensions are estimates.
  for(const wall of WALLS){
@@ -514,7 +654,7 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   qa,environsBounds,componentKinds,componentIds:Object.keys(componentKinds),vegetationComponents:['entorno-arbolado','entorno-matorral'],
   roadIds:theatreEnvironsRoadIds,vegetationExclusions,vegetationCoverage,treeExclusions,pathPolygons,solidPolygons,
   claims:[...pathPolygons,...solidPolygons],propMask:{paths:pathPolygons,solids:solidPolygons,vegetation:vegetationExclusions},
-  surfaceHeight:(x,z,raw)=>{const p=toLocal(x,z);return theatreRearGroundA(p.x,p.z,theatreWestGround(p.x,p.z,raw,base),base);},bindGround,sources:theatreEnvironsSources,
+  surfaceHeight:(x,z,raw)=>{const p=toLocal(x,z);return theatreRearGroundB(p.x,p.z,theatreRearGroundA(p.x,p.z,theatreWestGround(p.x,p.z,raw,base),base),base);},bindGround,sources:theatreEnvironsSources,
   architectureClear:(x,z,margin=0)=>{const p=toLocal(x,z);return architectureClear(p.x,p.z,margin);}
  };
  return api;

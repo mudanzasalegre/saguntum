@@ -1,0 +1,11 @@
+# Teatro Romano · rampa y arco junto a la calzada, zona 04-B
+
+Desde la calle Vieja del Castillo se distinguen tres niveles: la calzada, el descansillo alto con el giro del tablero de rejilla y el umbral más bajo del arco. No se convierte el arco con verja en una prolongación de la rampa, ni se abre un pasaje en el simulador ni se confunde con un aditus.
+
+| Evidencia | Aplicación y límite |
+|---|---|
+| [Proyecto D06-II, láminas EP.01 y EP.07 (PDF 1 y 7)](https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC%2Fd4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq%2Fr%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D) | Traza en L y niveles relativos de las tres secciones. Rampa lateral 4,28 m, descansillo 1,81 m, enlace a la calzada cercano a 2,98 m. +0,15 m en el descansillo, 0 m en la calzada y −0,39 m en el umbral. El datum absoluto de 103,31 m es de ajuste visual al relieve del modelo. |
+| [Memoria D01, PDF 34 y 46–48](https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LhTT7AhH9rBTAdM2oBjLZhzZdPHVuhvmXAT8S7xmF8rNEICiQcz82zD6f9KpuMBs1HxIZysegCvMkRg4GFXIaSgl%2B3Wj9xNe5QAHnsLPSArVTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D) | En la foto previa se ven el arco de sillares, la coronación irregular, la verja cruzada y el antiguo tablero contiguo. En la maqueta se representa el tablero metálico del proyecto, no la rampa anterior. El despiece y la posición fina del arco son interpretativos. |
+| [Recepción municipal de marzo de 2026](https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/) | Confirma actuación en trasera, rampas y barandillas. No acredita apertura, gálibo, detalles de la verja ni estado de acceso presencial. |
+
+La prueba geométrica contrasta 159 rayos sobre el tablero y seis posiciones de luz, jambas y coronación. El tablero y la verja se mantienen separados; la diferencia de altura modelo entre el descansillo y el umbral es 0,54 m. Se conserva el resto del recorrido. El acabado de la calzada y las superficies inmediatamente exteriores siguen siendo objeto de revisión.
