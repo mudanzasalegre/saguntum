@@ -78,7 +78,32 @@ const rectangle=(x,z,w,d)=>[{x:x-w/2,z:z-d/2},{x:x+w/2,z:z-d/2},{x:x+w/2,z:z+d/2
 function clipAtZ(poly,z,below){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ai=below?a.z<=z:a.z>=z,bi=below?b.z<=z:b.z>=z;if(ai)out.push(a);if(ai!==bi){const t=(z-a.z)/(b.z-a.z);out.push({x:a.x+(b.x-a.x)*t,z});}}return out;}
 function chipped(b,k,x,y,z,w,h,d,seed=0,yaw=0,rough=.035){const cut=Math.min(w,d)*.13,raw=[[-w/2+cut,-d/2],[w/2-cut*.8,-d/2],[w/2,-d/2+cut],[w/2,d/2-cut],[w/2-cut,d/2],[-w/2+cut*.8,d/2],[-w/2,d/2-cut*.7],[-w/2,-d/2+cut]],co=Math.cos(yaw),si=Math.sin(yaw),at=(p,yy)=>[x+p[0]*co+p[1]*si,yy,z-p[0]*si+p[1]*co],lo=raw.map(p=>at(p,y)),hi=raw.map((p,i)=>at([p[0]*(.95+noise(seed+i)*.055),p[1]*(.95+noise(seed+i+18)*.055)],y+h+(noise(seed+i+36)-.5)*rough)),v=[];
  for(let i=1;i<7;i++)v.push(...hi[0],...hi[i],...hi[i+1],...lo[0],...lo[i+1],...lo[i]);for(let i=0;i<8;i++)quad(v,lo[i],lo[(i+1)%8],hi[(i+1)%8],hi[i]);b.raw(k,v,.82+noise(seed+20)*.22);}
-function stoneWall(b,component,a,c,ground,height=.62,width=.32,seed=0){const dx=c.x-a.x,dz=c.z-a.z,len=Math.hypot(dx,dz),n=Math.ceil(len/.52),angle=-Math.atan2(dz,dx);for(let i=0;i<n;i++){const f=(i+.5)/n,x=a.x+dx*f,z=a.z+dz*f,y=ground(x,z);b.box(key(component,'contemporanea','mortar'),x,y+height*.4,z,len/n,height*.8,width*.83,angle);for(let r=0;r<3;r++)chipped(b,key(component,'contemporanea','warmStone'),x,y+r*height/3,z,len/n-.025,height/3*.91,width,seed+i+r*37,angle,.04);chipped(b,key(component,'contemporanea','coping'),x,y+height,z,len/n*.98,.10,width+.08,seed+200+i,angle,.012);}}
+function stoneWall(b,component,a,c,ground,height=.62,width=.32,seed=0){
+ const dx=c.x-a.x,dz=c.z-a.z,len=Math.hypot(dx,dz),angle=-Math.atan2(dz,dx),nx=-dz/len,nz=dx/len;
+ const at=(d,offset=0)=>({x:a.x+dx*d/len+nx*offset,z:a.z+dz*d/len+nz*offset});
+ const K=kind=>key(component,'contemporanea',kind),baseN=Math.ceil(len/.47),faceN=Math.ceil(len/.42);
+ const grade=d=>{const p=at(d);return ground(p.x,p.z);};
+ // One uninterrupted backing, keeping the cartographic wall line and its
+ // height envelope. The exposed joints do not line up between courses.
+ for(let i=0;i<baseN;i++){
+  const u=len*i/baseN,v=len*(i+1)/baseN,lo=Math.min(grade(u),grade(v))-.09,hi=Math.min(grade(u),grade(v))+height*.94,p=at((u+v)/2);
+  b.box(K('mortar'),p.x,(lo+hi)/2,p.z,v-u+.008,hi-lo,width*.71,angle,.84);
+ }
+ for(let r=0;r<4;r++){
+  const n=r===3?faceN-1:faceN+(r%2),edges=[0];
+  for(let i=1;i<n;i++)edges.push((i+(noise(seed+r*97+i)-.50)*.63+(r%2?.18:-.14))*len/n);
+  edges.push(len);
+  for(let i=0;i<n;i++){
+   const u=edges[i],v=edges[i+1],d=(u+v)/2,j=seed+i+r*89;
+   if(v-u<.055)continue;
+   const shift=(noise(j+44)-.5)*.043,p=at(d,shift),y=grade(d);
+   const cap=r===3,h=cap?.105:height/3,coal=cap?height:r*height/3,w=width*(cap?.99:.99+noise(j+23)*.1);
+   const kind=cap?(i%4?'coping':'limestone'):((i+r*3)%5?'warmStone':'limestone');
+   chipped(b,K(kind),p.x,y+coal+(noise(j+58)-.5)*.035,p.z,v-u-.014,h*(.84+.19*noise(j+77)),w,j,angle+(noise(j+64)-.5)*.05,cap?.041:.047);
+  }
+ }
+}
+
 function roughPanel(b,k,a,c,bottom,top,seed=0,rough=.055){const len=Math.hypot(c.x-a.x,c.z-a.z),nx=-(c.z-a.z)/len,nz=(c.x-a.x)/len,cols=Math.max(3,Math.ceil(len/.24)),rows=8,p=[];for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const at=(u,v)=>{const f=u/cols,t=v/rows,e=u===0||u===cols||v===0||v===rows?0:(Math.sin(u*.9+v*1.7+seed)*.55+Math.sin(v*3.1+u*.3)*.45)*rough;return[a.x+(c.x-a.x)*f+nx*e,bottom+(top-bottom)*t+(v===0||v===rows?0:Math.sin(u*1.3+v*.8+seed)*rough*.32),a.z+(c.z-a.z)*f+nz*e];};quad(p,at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1));}b.raw(k,p,.86+noise(seed)*.12);}
 function scatter(b,poly,ground,holes=[],seed=0,count=110){const xs=poly.map(p=>p.x),zs=poly.map(p=>p.z),minX=Math.min(...xs),minZ=Math.min(...zs),w=Math.max(...xs)-minX,d=Math.max(...zs)-minZ;for(let i=0;i<count;i++){const x=minX+noise(seed+i)*w,z=minZ+noise(seed+i+181)*d;if(!inside({x,z},poly)||holes.some(h=>inside({x,z},h)))continue;const y=ground(x,z);if(i%9===0){const p=[];for(let n=0;n<3;n++){const a=n*PI/3+.4,r=.06+noise(i)*.1,h=.12+noise(i+12)*.15;p.push(x-Math.cos(a)*r,y,z-Math.sin(a)*r,x+Math.cos(a)*r,y,z+Math.sin(a)*r,x,y+h,z);}b.raw(key('vegetacion','contemporanea','leaf'),p,.83+noise(i)*.15);}else chipped(b,key('suelo','contemporanea','rock'),x,y,z,.06+noise(i)*.09,.035,.05+noise(i+20)*.09,seed+i,noise(i)*PI,.02);}}
 function olive(b,p,ground,seed=0){const y=ground(p.x,p.z),K=kind=>key('olivos','contemporanea',kind);b.beam(K('trunk'),[p.x,y,p.z],[p.x+.07,y+1.4,p.z],.09,8);for(let i=0;i<5;i++){const a=i*PI*2/5,tx=p.x+Math.cos(a)*.68,tz=p.z+Math.sin(a)*.68;b.beam(K('trunk'),[p.x+.04,y+.8,p.z],[tx,y+1.7,tz],.04);const g=new THREE.IcosahedronGeometry(.72,1);g.scale(1,.83,.92);b.geom(K('leaf'),g,new THREE.Matrix4().makeTranslation(tx,y+1.8,tz),.83+noise(seed+i)*.15);g.dispose();}}
@@ -140,6 +165,21 @@ export function createNecropolis({record={},project=projectDefault,heightAt=()=>
  skirt(sec,key('niveles','transformaciones','silt'),sectionBox,cemTop,sectionY-.55,.92);skirt(sec,key('niveles','transformaciones','earth'),sectionBox,sectionY-.55,sectionFloor,.88);
  for(let row=0;row<2;row++)for(let i=0;i<3;i++)chipped(sec,key('niveles','transformaciones','limestone'),sectionAt.x-.43+i*.38,sectionY-.94+row*.58,sectionAt.z+.22,.34,.13,.12,3900+i+row*100,0,.025);
  a.finish(cemBase,resources,textures);m.finish(cemModern,resources,textures);l.finish(cemLids,resources,textures);fl.finish(cemFill,resources,textures);hl.finish(cemHistorical,resources,textures);sec.finish(cemSection,resources,textures);sc.finish(cemSectionCover,resources,textures);ap.finish(cemApron,resources,textures);
+ // Surface shading follows the continuous grade already used to build the
+ // terrace instead of emphasizing every triangle edge as a ridge. The
+ // terrain receives shadows from the masonry, but does not self-shadow
+ // across the shallow overlap with a contemporary path.
+ for(const g of[cemBase,cemModern,cemSectionCover])for(const mesh of g.children){
+  if(!['cemeteryGravel','cemeteryWalk'].includes(mesh.userData.materialKind))continue;
+  const p=mesh.geometry.attributes.position,n=mesh.geometry.attributes.normal,rad=.23;
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),z=p.getZ(i),dx=(cemTop(x+rad,z)-cemTop(x-rad,z))/(2*rad),dz=(cemTop(x,z+rad)-cemTop(x,z-rad))/(2*rad);
+   const length=Math.hypot(dx,1,dz);
+   n.setXYZ(i,-dx/length,1/length,-dz/length);
+  }
+  n.needsUpdate=true;mesh.castShadow=false;
+ }
+
 
  const hypoBase=new THREE.Group(),hypoRoof=new THREE.Group(),hypoSection=new THREE.Group(),hypoModern=new THREE.Group(),hypoHistory=new THREE.Group(),hypoSpec=new THREE.Group(),hypoApron=new THREE.Group();hypoBase.name='Hipogeos · roca y cámaras tipológicas';hypoRoof.name='Hipogeos · cubierta de roca desmontable';hypoSection.name='Hipogeos · caras analíticas del corte de roca';hypoModern.name='Hipogeos · cierre contemporáneo';hypoHistory.name='Hipogeos · interpretación de usos';hypoSpec.name='Hipogeos · cierre propuesto sin inscripción';hypoApron.name='Hipogeos · contacto con la ladera';remains.add(hypoBase,hypoRoof,hypoSection,hypoModern,hypoApron);reconstruction.add(hypoHistory);hypotheses.add(hypoSpec);
  const floor=heightAt(hyp.x,hyp.z)+.12,faceX=hyp.x+1.8,topOfRock=(x,z)=>Math.max(floor+2.32,heightAt(x,z)+.09)+Math.sin(x*3.1+z*.7)*.032,hypMask={center:{x:hyp.x+2,z:hyp.z},width:16,depth:12,yaw:0,clipContext:false,clipTerrain:false,permanent:true},hypWindow=rectangle(hypMask.center.x,hypMask.center.z,hypMask.width,hypMask.depth);hypMask.floorY=Math.min(...hypWindow.map(p=>heightAt(p.x,p.z)))-.4;
