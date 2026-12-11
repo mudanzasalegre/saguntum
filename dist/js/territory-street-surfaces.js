@@ -237,6 +237,12 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null){
     }
   }
   for(const road of data.roads)if(!road.tunnel){
+    // This final fragment retraces the exterior ring of the theatre
+    // across the surveyed portal. The theatre owns the rebuilt passage;
+    // the two other stair fragments and the continuation stay in place.
+    if(road.id==='180732340:2'&&road.osm===180732340&&road.kind==='steps'&&road.foot===false&&
+      road.points?.length===2&&road.points[0][0]===3422.8&&road.points[0][1]===-455.9&&
+      road.points[1][0]===3418.3&&road.points[1][1]===-445.3)continue;
     const start=idx.length;
     ribbon(road);
     if(palmeraTriangles&&isPalmeraSimRoad(road))for(let i=start;i<idx.length;i+=3){

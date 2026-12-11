@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {appendTheatreEnvirons,theatreEnvironsRoadIds} from './theatre-environs.js';
+import {appendTheatreEnvirons,theatreEnvironsRoadIds,theatreWestPassageDesign} from './theatre-environs.js';
 
 // Architectural reading of the conserved / rehabilitated theatre. Metric
 // proportions: Hernández et al., CAR 2 (1993); current shell: Grassi / Portaceli
@@ -344,8 +344,25 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  for(const[a0,a1]of[[.012,PI*.15],[PI*.85,PI-.012]])for(let row=0;row<5;row++)rubbleArc(b,K('summa-cavea','mixed','masonry'),34.7+row*.68,35.38+row*.68,13.6+row*.48,14.8+row*.48,a0,a1,330+row*19);
  // Second-ring circulation is open above a low perimeter parapet. Its flanks
  // end before the crown, matching the cartographic outline.
+ // The low modern exit at the foot of the west retaining ring appears
+ // in the photograph on p. 40 of D01. The doorway size is interpretive;
+ // the masonry is genuinely open through the external ring only.
+ const westFabric=theatreWestPassageDesign();
+ const westAngle=Math.atan2(westFabric.gate[1],westFabric.gate[0]),westHalfAngle=1.04/41.6,westFloor=westFabric.datum+1.73;
+ let westGateLo=westAngle-westHalfAngle,westGateHi=westAngle+westHalfAngle;
  for(const[a0,a1]of[[0,.31*PI],[.69*PI,PI]]){
-  arc(b,K('segundo-anillo','mixed','masonry'),40.4,42.7,-4.9,13.1,a0,a1,44,.91);
+  const k=K('segundo-anillo','mixed','masonry');
+  if(westAngle>a0&&westAngle<a1&&westFloor+2.55<12.5){
+   for(const [a,z] of [[a0,westGateLo],[westGateHi,a1]])arc(b,k,40.4,42.7,-4.9,13.1,a,z,Math.max(3,Math.ceil(43*(z-a))),.91);
+   arc(b,k,40.4,42.7,-4.9,westFloor,westGateLo,westGateHi,16,.91);
+   for(let j=0;j<20;j++){
+    const u=j/20,v=(j+1)/20,aa=THREE.MathUtils.lerp(westGateLo,westGateHi,u),bb=THREE.MathUtils.lerp(westGateLo,westGateHi,v),h=westFloor+1.57+.89*Math.sqrt(Math.max(0,1-Math.pow(2*((u+v)/2)-1,2)));
+    arc(b,k,40.4,42.7,h,13.1,aa,bb,1,.91);
+   }
+   const at=r=>[Math.cos(westAngle)*r,Math.sin(westAngle)*r],p1=at(42.85),p2=at(40.53);
+   plan('salida-oeste-08',[p1,p2],'path','interpretation',false);
+   qa.westExit08={angle:westAngle,widthAtCenterM:2.08,level:westFloor,depthM:2.30,measuredOpening:false,beyondRingCertified:false};
+  }else arc(b,k,40.4,42.7,-4.9,13.1,a0,a1,44,.91);
   arc(b,K('segundo-anillo','mixed','paving'),38.65,42.05,12.9,13.72,a0,a1,44,.89);
   arc(b,K('segundo-anillo','mixed','masonry'),42.05,42.7,13.72,14.58,a0,a1,44,.95);
   plan('segundo-anillo',ringPlan(38.65,42.7,a0,a1),'wall','mixed');
@@ -638,7 +655,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
    return Math.min(raw,base+shell-1.7);
   }
   if(p.z< -2.8&&p.z> -25.5&&Math.abs(p.x)<37.5)return Math.min(raw,base-7.4);
-  return raw;
+  return environs.surfaceHeight(x,z,raw);
  }
  let selected=null,readingMode='materials',sectionOpen=false,ground=heightAt;
  const selectionGeo=new THREE.BufferGeometry(),selectionMat=new THREE.LineBasicMaterial({color:'#85d5c8',transparent:true,opacity:.9});

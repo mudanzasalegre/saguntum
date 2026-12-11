@@ -39,7 +39,12 @@ export function overviewModels({places,records,area,project,heightAt}){
   }
  }
  follow(area.castlePolygon,5,2.45);
- for(const w of area.castleWalls)follow(w.coordinates,Number(w.height)||2.1,1.6);
+ for(const w of area.castleWalls){
+  // The mapped exterior face of the theatre (not a castle rampart) is
+  // replaced by the theatre itself, including its open west portal.
+  if(String(w.id)==='1199467403')continue;
+  follow(w.coordinates,Number(w.height)||2.1,1.6);
+ }
  groups.set('castle',boxes(wall,0xc2a981));
  groups.get('castle').userData.claims=footprints(wall);
  const place=places.find(p=>p.id==='horno'),furnace=new THREE.Group(),centre=material(0x665951);

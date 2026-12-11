@@ -1,1 +1,2203 @@
-{"schemaVersion":1,"id":"teatro-romano","title":"Teatro Romano de Sagunto","subtitle":"Dieciséis miradas al teatro conservado y rehabilitado","introduction":"Recorre la ladera, los graderíos y el edificio escénico. Las dieciséis paradas enlazan la forma actual con planos de la rehabilitación y fotografías de distintas épocas, para reconocer los restos, las transformaciones y lo que todavía exige interpretación.","researchDate":"2026-11-26","regionsLabel":"ámbitos","mapButtonLabel":"Volver al mapa","overviewButtonLabel":"Ver el teatro completo","readingModeLabel":"Leer las capas","readingModeNote":"Los colores distinguen restos, rehabilitación contemporánea, fábricas de varias épocas y esquemas del subsuelo. Los sectores claros del graderío y sus flancos rugosos se leen por separado; la clasificación no fecha cada piedra.","regions":[{"id":"conjunto","name":"El teatro y la ciudad","aliases":[],"summary":"Comienza por la ladera y la relación entre edificio y paisaje.","coordinate":[-0.2780017,39.67680689],"sourceIds":["teatro-man-urbanismo-2026","teatro-estructura-1986","teatro-osm","teatro-arqueologia-1993","teatro-foto-2014","teatro-casa-arquitectura","teatro-entorno-pnoa"],"stopIds":["teatro-conjunto"]},{"id":"cavea","name":"El espacio del público","aliases":[],"summary":"Orchestra, gradas, accesos y galerías: ocho maneras de leer la cávea.","coordinate":[-0.27770674,39.67677229],"sourceIds":["teatro-arqueologia-1993","teatro-portaceli-1993","teatro-almagro-1979","teatro-man-monumento-2026","teatro-ivc-obras-2026","teatro-ivc-balance-2026","teatro-archivo-coam","teatro-grassi-1993","teatro-osm","teatro-roisin-1920","teatro-fotos-turisme","teatro-foto-1969","teatro-foto-2014","teatro-casa-arquitectura"],"stopIds":["teatro-aditus-oriental","teatro-orchestra","teatro-ima-cavea","teatro-media-cavea","teatro-summa-cavea","teatro-vomitoria","teatro-portico","teatro-tribunalia"]},{"id":"escena","name":"La arquitectura de la escena","aliases":[],"summary":"Escenario, frente y laterales vistos desde dentro y desde fuera.","coordinate":[-0.27792185,39.67691867],"sourceIds":["teatro-arqueologia-1993","teatro-proyecto-1993","teatro-decoracion-2022","teatro-estructura-1986","teatro-osm","teatro-casa-arquitectura","teatro-fotos-turisme","teatro-foto-2014","teatro-foto-2015"],"stopIds":["teatro-proscaenium","teatro-frons-scaenae","teatro-basilicas"]},{"id":"subsuelo","name":"Bajo el escenario","aliases":[],"summary":"Fosos, cimientos y agua: una lectura de lo que sostiene el espectáculo.","coordinate":[-0.27803088,39.6769525],"sourceIds":["teatro-arqueologia-1993","teatro-estructura-1986","teatro-osm"],"stopIds":["teatro-hyposcaenium","teatro-cloaca"]},{"id":"presente","name":"Rehabilitación y vida actual","aliases":[],"summary":"La intervención contemporánea, su debate y el uso cultural documentado.","coordinate":[-0.27788923,39.67696433],"sourceIds":["teatro-proyecto-1993","teatro-portaceli-1993","teatro-grassi-1993","teatro-debate-1993","teatro-ivc-balance-2026","teatro-plan-2026","teatro-man-monumento-2026","teatro-osm","teatro-casa-arquitectura","teatro-foto-1969","teatro-roisin-1920","teatro-foto-2014","teatro-fotos-turisme","teatro-foto-2015"],"stopIds":["teatro-restauracion","teatro-vivo"]}],"stops":[{"id":"teatro-conjunto","title":"Entre el foro y la ciudad","label":"El conjunto","regionId":"conjunto","period":"mixed","coordinate":[-0.2780017,39.67680689],"coordinates":[-0.2780017,39.67680689],"intro":"Empieza por la silueta: la cávea se apoya en la ladera y el gran volumen escénico cierra el recinto hacia la ciudad. Recorre ambos lados antes de acercarte a los accesos. Puedes ocultar el panel para observar la relación completa con el cerro.","narrative":"Empieza por la silueta: la cávea se apoya en la ladera y el gran volumen escénico cierra el recinto hacia la ciudad. Recorre ambos lados antes de acercarte a los accesos. Puedes ocultar el panel para observar la relación completa con el cerro.","facts":[{"text":"El teatro enlaza visualmente el foro elevado con la ciudad dispuesta en terrazas.","sourceIds":["teatro-man-urbanismo-2026"],"confidence":"documented"},{"text":"Su presencia en las vías de aproximación contribuía a la imagen pública de Saguntum.","sourceIds":["teatro-man-urbanismo-2026"],"confidence":"documented"},{"text":"La construcción adapta el graderío a la caliza dolomítica de la ladera norte.","sourceIds":["teatro-estructura-1986"],"confidence":"documented"},{"text":"La primera fase se atribuye a época de Claudio y Nerón, con datación arqueológica aproximada.","sourceIds":["teatro-arqueologia-1993"],"confidence":"interpretive"}],"lookFor":"Compara el arco abierto del graderío con la cubierta rectangular de la escena. Sigue el desnivel hacia el castillo y hacia la ciudad.","modelNote":"La implantación conserva la cartografía del atlas. Las copas se localizan visualmente en la ortofoto; especies, alturas, rocas y acabados son aproximados. La fecha de consulta de la imagen no es la fecha de captura.","sourceIds":["teatro-man-urbanismo-2026","teatro-estructura-1986","teatro-arqueologia-1993","teatro-foto-2014","teatro-casa-arquitectura","teatro-entorno-pnoa","teatro-ayto-accesos-2026"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":1,"readingMinutes":2,"modelLocal":{"x":0,"z":8},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":true,"gallery":{"variant":"phototheque-v1","photos":[{"src":"./assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp","width":925,"height":617,"kind":"archive","author":"Mike1979 Russia","dateLabel":"29 de julio de 2014","alt":"Vista alta de las gradas, ladera, cuerpo escénico claro y cubierta moderna.","caption":"Panorama del teatro rehabilitado en 2014, con la ladera y el volumen escénico. No muestra las obras de 2026.","url":"https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","adaptation":"Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."}],"archiveLinks":[{"label":"Ver el teatro desde la ladera en septiembre de 2026","url":"https://s2.wklcdn.com/image_78/2344234/285934064/165344501.400x300.jpg","note":"SANTINEBOT; fecha del recorrido. Se ven la cávea, el cuerpo de escena y el borde de acceso con barandilla."},{"label":"Consultar las obras de acceso recibidas en marzo de 2026","url":"https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/","note":"Ayuntamiento de Sagunto. Rampas, barandillas y acceso oeste; no confundir con el aditus oriental."}]}},{"id":"teatro-aditus-oriental","title":"Aditus: entrar a la orchestra","label":"Acceso oriental","regionId":"cavea","period":"mixed","coordinate":[-0.27770674,39.67677229],"coordinates":[-0.27770674,39.67677229],"intro":"Acércate al extremo oriental y localiza el paso abovedado bajo la plataforma lateral. Después mira hacia la orchestra: el acceso atraviesa el espesor del edificio. La postal de Roisin permite comparar este tipo de encuentro antes de las grandes intervenciones del siglo XX.","narrative":"Acércate al extremo oriental y localiza el paso abovedado bajo la plataforma lateral. Después mira hacia la orchestra: el acceso atraviesa el espesor del edificio. La postal de Roisin permite comparar este tipo de encuentro antes de las grandes intervenciones del siglo XX.","facts":[{"text":"Dos aditus maximi abovedados daban acceso a la orchestra.","sourceIds":["teatro-arqueologia-1993"],"confidence":"documented"},{"text":"Portaceli describe intervenciones anteriores en los aditus entre los elementos que condicionaron su proyecto.","sourceIds":["teatro-portaceli-1993"],"confidence":"documented"},{"text":"Las plantas archivadas por la Academia permiten comparar los accesos antes de la rehabilitación de los noventa.","sourceIds":["teatro-almagro-1979"],"confidence":"documented"},{"text":"BIVALDI conserva una postal de Roisin de acceso y cávea, datada aproximadamente hacia 1920.","sourceIds":["teatro-roisin-1920"],"confidence":"documented"}],"lookFor":"Busca la luz al fondo del paso y la superposición de bóveda, plataforma y gradas. En Fuentes puedes abrir la postal fechada hacia 1920.","modelNote":"Los pasos son huecos de la geometría. La postal muestra un estado histórico concreto; no fija por sí sola la forma romana original ni los accesos autorizados hoy.","sourceIds":["teatro-arqueologia-1993","teatro-portaceli-1993","teatro-almagro-1979","teatro-roisin-1920"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":2,"readingMinutes":2,"modelLocal":{"x":24,"z":-0.8},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":false,"interiorView":true,"closeScale":false,"minDistance":0.45,"fov":58,"gallery":{"variant":"phototheque-v1","photos":[],"archiveLinks":[{"label":"Consultar la planta y la excavación del teatro","url":"https://revistas.um.es/car/article/download/68181/65651/283861","note":"Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."},{"label":"Ver la planta y los dibujos de Almagro","url":"https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03","note":"Real Academia de Bellas Artes de San Fernando, serie AA-013; consulta documental."}]}},{"id":"teatro-orchestra","title":"Orchestra: el centro del espacio teatral","label":"Orchestra","regionId":"cavea","period":"roman","coordinate":[-0.27797358,39.67684625],"coordinates":[-0.27797358,39.67684625],"intro":"Desciende al centro visual del edificio. Desde esta posición puedes comparar la cercanía de las primeras filas, la amplitud del graderío y la altura del frente que cierra la escena.","narrative":"Desciende al centro visual del edificio. Desde esta posición puedes comparar la cercanía de las primeras filas, la amplitud del graderío y la altura del frente que cierra la escena.","facts":[{"text":"Diámetro publicado: 16 m; 22 m incluyendo las dos filas senatoriales.","sourceIds":["teatro-arqueologia-1993"],"confidence":"documented"},{"text":"El teatro romano reunía público, intérpretes y arquitectura dentro de un espacio abierto al cielo.","sourceIds":["teatro-portaceli-1993"],"confidence":"documented"},{"text":"La tradición teatral fue también vehículo de ideas y representación política, como recuerda el Museo Arqueológico Nacional.","sourceIds":["teatro-man-monumento-2026"],"confidence":"documented"}],"lookFor":"Observa la media luna libre, los dos niveles senatoriales y el borde de la tarima. Gira hacia arriba para comparar su escala con la cávea y la cubierta escénica.","modelNote":"Los diámetros publicados guían la planta. La textura terrosa del espacio central y la piedra clara de sus bordes representan el estado rehabilitado, con acabados simplificados.","sourceIds":["teatro-arqueologia-1993","teatro-portaceli-1993","teatro-man-monumento-2026","teatro-fotos-turisme"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":3,"readingMinutes":2,"modelLocal":{"x":0,"z":3},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":false,"gallery":{"variant":"phototheque-v1","photos":[],"archiveLinks":[{"label":"Ver las vistas institucionales del teatro","url":"https://www.comunitatvalenciana.com/es/valencia/sagunt-sagunto/monumentos/teatro-romano","note":"Galería de Turisme Comunitat Valenciana. Fecha de toma no publicada."},{"label":"Consultar la planta y la excavación del teatro","url":"https://revistas.um.es/car/article/download/68181/65651/283861","note":"Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."}]}},{"id":"teatro-ima-cavea","title":"Ima cavea: las primeras filas","label":"Graderío inferior","regionId":"cavea","period":"mixed","coordinate":[-0.27809579,39.6768057],"coordinates":[-0.27809579,39.6768057],"intro":"Acércate a las primeras filas y compara el sector central de piedra clara con los flancos de fábrica más irregular. La fotografía de 1969 ayuda a reconocer cuánto cambió la superficie del graderío sin confundir aquel estado con el teatro romano recién construido.","narrative":"Acércate a las primeras filas y compara el sector central de piedra clara con los flancos de fábrica más irregular. La fotografía de 1969 ayuda a reconocer cuánto cambió la superficie del graderío sin confundir aquel estado con el teatro romano recién construido.","facts":[{"text":"La ima cavea se describe con seis filas y cuatro cunei.","sourceIds":["teatro-arqueologia-1993"],"confidence":"documented"},{"text":"La rehabilitación superpuso una concha de piedra caliza al perfil original del graderío.","sourceIds":["teatro-portaceli-1993"],"confidence":"documented"},{"text":"Por eso una superficie regular del asiento no debe fecharse automáticamente en época romana.","sourceIds":["teatro-portaceli-1993"],"confidence":"interpretive"},{"text":"La fotografía de septiembre de 1969 muestra una cávea de superficie irregular, anterior a la rehabilitación de Grassi y Portaceli.","sourceIds":["teatro-foto-1969"],"confidence":"documented"}],"lookFor":"Sigue una fila hasta su encuentro con el flanco rugoso. Compara también el canto de los asientos con los peldaños de la escalera radial.","modelNote":"La separación entre revestimiento claro y fábrica rugosa se aproxima a las fotografías. Los límites de cada reparación y el desgaste de cada piedra no se han levantado individualmente.","sourceIds":["teatro-arqueologia-1993","teatro-portaceli-1993","teatro-foto-1969","teatro-foto-2014","teatro-fotos-turisme"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":4,"readingMinutes":2,"modelLocal":{"x":-7,"z":12},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":false,"gallery":{"variant":"phototheque-v1","photos":[{"src":"./assets/visitas/theatre/fotos/cavea-1969-villafruela.webp","width":925,"height":612,"kind":"archive","author":"Daniel VILLAFRUELA","dateLabel":"septiembre de 1969","alt":"Cávea descarnada, sendas entre filas y vanos que abren al graderío.","caption":"Antes de las obras de Grassi y Portaceli, pero no antes de todas las restauraciones. El nombre del archivo dice «amphithéâtre»; es un teatro.","url":"https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","adaptation":"Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."}],"archiveLinks":[{"label":"Ver las vistas institucionales del teatro","url":"https://www.comunitatvalenciana.com/es/valencia/sagunt-sagunto/monumentos/teatro-romano","note":"Galería de Turisme Comunitat Valenciana. Fecha de toma no publicada."},{"label":"Ver la planta y los dibujos de Almagro","url":"https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03","note":"Real Academia de Bellas Artes de San Fernando, serie AA-013; consulta documental."}]}},{"id":"teatro-media-cavea","title":"Media cavea: organizar al público","label":"Graderío intermedio","regionId":"cavea","period":"mixed","coordinate":[-0.27807481,39.67670456],"coordinates":[-0.27807481,39.67670456],"intro":"Detén la subida a media altura y recorre el arco con la mirada. Fíjate en cómo cambia la perspectiva sobre la orchestra y en cómo los pasos separan los sectores de asientos.","narrative":"Detén la subida a media altura y recorre el arco con la mirada. Fíjate en cómo cambia la perspectiva sobre la orchestra y en cómo los pasos separan los sectores de asientos.","facts":[{"text":"La media cavea tiene ocho filas distribuidas en seis cunei.","sourceIds":["teatro-arqueologia-1993"],"confidence":"documented"},{"text":"Las secciones de Antonio Almagro registran el edificio antes de la intervención de Grassi y Portaceli.","sourceIds":["teatro-almagro-1979"],"confidence":"documented"},{"text":"Su fondo gráfico conserva plantas sucesivas del teatro a escala 1:200.","sourceIds":["teatro-almagro-1979"],"confidence":"documented"}],"lookFor":"Sigue la escalera radial hasta el corredor horizontal. Compara la continuidad de los asientos claros con las interrupciones y los flancos de fábrica conservada.","modelNote":"Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado.","sourceIds":["teatro-arqueologia-1993","teatro-almagro-1979","teatro-foto-2014"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":5,"readingMinutes":2,"modelLocal":{"x":0,"z":21},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":false,"gallery":{"variant":"phototheque-v1","photos":[{"src":"./assets/visitas/theatre/fotos/cavea-1969-villafruela.webp","width":925,"height":612,"kind":"archive","author":"Daniel VILLAFRUELA","dateLabel":"septiembre de 1969","alt":"Cávea descarnada, sendas entre filas y vanos que abren al graderío.","caption":"Antes de las obras de Grassi y Portaceli, pero no antes de todas las restauraciones. El nombre del archivo dice «amphithéâtre»; es un teatro.","url":"https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","adaptation":"Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."},{"src":"./assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp","width":925,"height":617,"kind":"archive","author":"Mike1979 Russia","dateLabel":"29 de julio de 2014","alt":"Vista alta de las gradas, ladera, cuerpo escénico claro y cubierta moderna.","caption":"Panorama del teatro rehabilitado en 2014, con la ladera y el volumen escénico. No muestra las obras de 2026.","url":"https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","adaptation":"Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."}],"archiveLinks":[{"label":"Ver la planta y los dibujos de Almagro","url":"https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03","note":"Real Academia de Bellas Artes de San Fernando, serie AA-013; consulta documental."}]}},{"id":"teatro-summa-cavea","title":"Summa cavea: ganar altura","label":"Graderío superior","regionId":"cavea","period":"mixed","coordinate":[-0.27822105,39.67670494],"coordinates":[-0.27822105,39.67670494],"intro":"La parte alta ofrece otra lectura del recinto: el escenario se integra en el conjunto y la pendiente se vuelve protagonista. Observa las gradas y luego sus apoyos por el exterior.","narrative":"La parte alta ofrece otra lectura del recinto: el escenario se integra en el conjunto y la pendiente se vuelve protagonista. Observa las gradas y luego sus apoyos por el exterior.","facts":[{"text":"La descripción arqueológica distingue nueve filas altas y hasta catorce en los laterales.","sourceIds":["teatro-arqueologia-1993"],"confidence":"documented"},{"text":"En mayo de 2026 se anunciaron mejoras de evacuación de la cávea superior.","sourceIds":["teatro-ivc-obras-2026"],"confidence":"documented"},{"text":"El aforo de un festival depende también de accesibilidad y seguridad; no mide la capacidad antigua.","sourceIds":["teatro-ivc-balance-2026"],"confidence":"interpretive"}],"lookFor":"Mira hacia la escena para entender el desnivel; después sigue los vomitorios y el encuentro del graderío con los paños superiores de fábrica.","modelNote":"Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación.","sourceIds":["teatro-arqueologia-1993","teatro-ivc-obras-2026","teatro-ivc-balance-2026","teatro-casa-arquitectura","teatro-foto-2014","teatro-ayto-accesos-2026"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":6,"readingMinutes":2,"modelLocal":{"x":-11,"z":27},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":false,"gallery":{"variant":"phototheque-v1","photos":[{"src":"./assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp","width":925,"height":617,"kind":"archive","author":"Mike1979 Russia","dateLabel":"29 de julio de 2014","alt":"Vista alta de las gradas, ladera, cuerpo escénico claro y cubierta moderna.","caption":"Panorama del teatro rehabilitado en 2014, con la ladera y el volumen escénico. No muestra las obras de 2026.","url":"https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","adaptation":"Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."}],"archiveLinks":[{"label":"Consultar las obras de acceso recibidas en marzo de 2026","url":"https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/","note":"Ayuntamiento de Sagunto. Rampas, barandillas y acceso oeste; no confundir con el aditus oriental."},{"label":"Consultar las fotos y planos de la rehabilitación","url":"https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933","note":"Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."}]}},{"id":"teatro-vomitoria","title":"Vomitoria y galerías: circular bajo las gradas","label":"Galerías y vomitoria","regionId":"cavea","period":"mixed","coordinate":[-0.27799476,39.67663815],"coordinates":[-0.27799476,39.67663815],"intro":"Mira el graderío como una estructura atravesada por recorridos. Un hueco en las gradas cuenta una historia diferente de la de un asiento: habla de la llegada del público y de la organización del edificio.","narrative":"Mira el graderío como una estructura atravesada por recorridos. Un hueco en las gradas cuenta una historia diferente de la de un asiento: habla de la llegada del público y de la organización del edificio.","facts":[{"text":"Las galerías combinan circulación y soporte del graderío.","sourceIds":["teatro-arqueologia-1993"],"confidence":"documented"},{"text":"La documentación de 2024 incluye nuevas escaleras en vomitorios y reparación de barandillas.","sourceIds":["teatro-ivc-obras-2026"],"confidence":"documented"},{"text":"Esas actuaciones fueron comunicadas como ejecutadas, a diferencia de otras mejoras anunciadas para 2026.","sourceIds":["teatro-ivc-obras-2026"],"confidence":"documented"}],"lookFor":"Observa la abertura, el espacio bajo el graderío y el corredor al que llega. La fábrica rugosa del entorno y las barandillas claras ayudan a distinguir las capas visibles.","modelNote":"La geometría permite leer los huecos y el soporte. El detalle de las escaleras y protecciones es aproximado: el IVC documenta actuaciones posteriores a algunas fotografías de referencia.","sourceIds":["teatro-arqueologia-1993","teatro-ivc-obras-2026","teatro-fotos-turisme"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":7,"readingMinutes":2,"modelLocal":{"x":9.571238,"z":24.174189},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":false,"interiorView":true,"closeScale":false,"minDistance":0.45,"fov":58,"gallery":{"variant":"phototheque-v1","photos":[{"src":"./assets/visitas/theatre/fotos/vomitorio-2011-dorieo.webp","width":607,"height":810,"kind":"archive","author":"Dorieo","dateLabel":"6 de enero de 2011","alt":"Pasaje estrecho de piedra, escalones y un arco oscuro.","caption":"Un vomitorio fotografiado en 2011. No se asigna a una boca numerada ni se presupone que hoy esté abierto.","url":"https://commons.wikimedia.org/wiki/File:Vomitorio_del_Teatro_romano_de_Sagunto_01.JPG","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","adaptation":"Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."}],"archiveLinks":[{"label":"Consultar la planta y la excavación del teatro","url":"https://revistas.um.es/car/article/download/68181/65651/283861","note":"Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."},{"label":"Consultar las fotos y planos de la rehabilitación","url":"https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933","note":"Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."}]}},{"id":"teatro-portico","title":"El remate superior y sus preguntas","label":"Pórtico superior","regionId":"cavea","period":"mixed","coordinate":[-0.27816141,39.67658333],"coordinates":[-0.27816141,39.67658333],"intro":"En la parte más alta, sigue los tramos del remate y sus interrupciones. El conjunto conserva una forma menos regular de lo que sugiere un semicírculo perfecto. La apertura del eje y los flancos son tan importantes como los paños que permanecen en pie.","narrative":"En la parte más alta, sigue los tramos del remate y sus interrupciones. El conjunto conserva una forma menos regular de lo que sugiere un semicírculo perfecto. La apertura del eje y los flancos son tan importantes como los paños que permanecen en pie.","facts":[{"text":"El pórtico superior se estudia con un diámetro de 79 m y con interrupciones laterales y axial; existe además un segundo anillo exterior.","sourceIds":["teatro-arqueologia-1993"],"confidence":"documented"},{"text":"Los dibujos históricos registran estados diferentes y requieren comparación crítica.","sourceIds":["teatro-archivo-coam"],"confidence":"documented"},{"text":"La exposición de fondos del COAM documenta las vistas del siglo XVI de Van den Wyngaerde.","sourceIds":["teatro-archivo-coam"],"confidence":"documented"}],"lookFor":"Busca la interrupción axial, los extremos laterales y los huecos del cierre alto. Compara esa silueta con la fotografía elevada de 2014.","modelNote":"El remate actual se aproxima con paños separados. El diámetro arqueológico de 79 m corresponde al pórtico estudiado, no a toda la anchura exterior; no se añade una columnata ni un templo hipotético.","sourceIds":["teatro-arqueologia-1993","teatro-archivo-coam","teatro-casa-arquitectura","teatro-foto-2014"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":8,"readingMinutes":2,"modelLocal":{"x":0,"z":36.4},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":false,"gallery":{"variant":"phototheque-v1","photos":[],"archiveLinks":[{"label":"Ver la planta y los dibujos de Almagro","url":"https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03","note":"Real Academia de Bellas Artes de San Fernando, serie AA-013; consulta documental."},{"label":"Consultar las fotos y planos de la rehabilitación","url":"https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933","note":"Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."}]}},{"id":"teatro-tribunalia","title":"Tribunalia: una posición singular","label":"Tribunalia","regionId":"cavea","period":"roman","coordinate":[-0.27773732,39.67676678],"coordinates":[-0.27773732,39.67676678],"intro":"Desde el lateral, relaciona el paso inferior con el espacio situado sobre él. La posición del espectador forma parte de la arquitectura: cambia tanto la visión de la escena como la presencia dentro del recinto.","narrative":"Desde el lateral, relaciona el paso inferior con el espacio situado sobre él. La posición del espectador forma parte de la arquitectura: cambia tanto la visión de la escena como la presencia dentro del recinto.","facts":[{"text":"Los tribunalia se situaban sobre los aditus.","sourceIds":["teatro-arqueologia-1993"],"confidence":"documented"},{"text":"Grassi defendía que la relación entre las partes era esencial para reconocer el edificio teatral romano.","sourceIds":["teatro-grassi-1993"],"confidence":"documented"},{"text":"Esa lectura espacial es el argumento del proyecto de restitución, no una prueba de cada alzado perdido.","sourceIds":["teatro-grassi-1993"],"confidence":"interpretive"}],"lookFor":"Busca el paso abovedado bajo la plataforma y su encuentro con las primeras filas. Observa la diferencia entre el soporte de fábrica y los planos rehechos.","modelNote":"Se representa la relación entre el aditus y la plataforma lateral. Los acabados siguen la lectura del conjunto rehabilitado; no se añaden asientos ceremoniales ni mobiliario romano supuesto.","sourceIds":["teatro-arqueologia-1993","teatro-grassi-1993","teatro-casa-arquitectura"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":9,"readingMinutes":2,"modelLocal":{"x":22,"z":1},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":false,"gallery":{"variant":"phototheque-v1","photos":[],"archiveLinks":[{"label":"Consultar la planta y la excavación del teatro","url":"https://revistas.um.es/car/article/download/68181/65651/283861","note":"Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."},{"label":"Consultar las fotos y planos de la rehabilitación","url":"https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933","note":"Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."}]}},{"id":"teatro-proscaenium","title":"Proscaenium: el espacio de los intérpretes","label":"Escenario","regionId":"escena","period":"mixed","coordinate":[-0.27792185,39.67691867],"coordinates":[-0.27792185,39.67691867],"intro":"Acércate al plano de actuación y mira hacia las gradas. Después levanta la vista: el tablado, la estructura de cubierta y el cierre alto forman el espacio escénico rehabilitado. La parada siguiente acerca la cámara a las exedras y a sus puertas.","narrative":"Acércate al plano de actuación y mira hacia las gradas. Después levanta la vista: el tablado, la estructura de cubierta y el cierre alto forman el espacio escénico rehabilitado. La parada siguiente acerca la cámara a las exedras y a sus puertas.","facts":[{"text":"La profundidad publicada del proscaenium es de 6,40 m.","sourceIds":["teatro-arqueologia-1993"],"confidence":"documented"},{"text":"La obra de 1990–1993 incorporó una cubierta inclinada sobre el escenario.","sourceIds":["teatro-proyecto-1993"],"confidence":"documented"},{"text":"Una pasarela ligera permite relacionar la nueva escena con los restos del foso.","sourceIds":["teatro-proyecto-1993"],"confidence":"documented"}],"lookFor":"Distingue la tarima, las tres curvas bajas del frente y la madera visible bajo la cubierta. Desde arriba se aprecia la pendiente de su superficie clara.","modelNote":"El modelo representa la tarima y cubierta contemporáneas. El proyecto usa +1,20 para el escenario respecto a su datum; esta cota no demuestra la altura del tablado romano.","sourceIds":["teatro-arqueologia-1993","teatro-proyecto-1993","teatro-casa-arquitectura","teatro-fotos-turisme"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":10,"readingMinutes":2,"modelLocal":{"x":0,"z":-6.2},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":false,"gallery":{"variant":"phototheque-v1","photos":[],"archiveLinks":[{"label":"Consultar las fotos y planos de la rehabilitación","url":"https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933","note":"Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."},{"label":"Ver las vistas institucionales del teatro","url":"https://www.comunitatvalenciana.com/es/valencia/sagunt-sagunto/monumentos/teatro-romano","note":"Galería de Turisme Comunitat Valenciana. Fecha de toma no publicada."}]}},{"id":"teatro-frons-scaenae","title":"Scaenae frons: reconstruir a partir de fragmentos","label":"Frente escénico","regionId":"escena","period":"mixed","coordinate":[-0.27789036,39.67696275],"coordinates":[-0.27789036,39.67696275],"intro":"Lee el frente de abajo arriba: tres exedras curvas y sus pasos, pilares altos, galerías y un muro de fondo. Los fragmentos expuestos explican la decoración desaparecida. Su presencia no convierte el alzado contemporáneo en una fachada romana conservada.","narrative":"Lee el frente de abajo arriba: tres exedras curvas y sus pasos, pilares altos, galerías y un muro de fondo. Los fragmentos expuestos explican la decoración desaparecida. Su presencia no convierte el alzado contemporáneo en una fachada romana conservada.","facts":[{"text":"Los tres órdenes y 17,85 m de alzado son una hipótesis arqueológica de restitución.","sourceIds":["teatro-arqueologia-1993"],"confidence":"interpretive"},{"text":"El estudio de 2022 analiza basas, tambores, capiteles corintios de hojas lisas y cornisas del museo.","sourceIds":["teatro-decoracion-2022"],"confidence":"documented"},{"text":"Algunas piezas presentan muescas de trabajo y superficies preparadas para recibir estuco.","sourceIds":["teatro-decoracion-2022"],"confidence":"documented"},{"text":"Las diferencias de dimensiones no permiten asignar siempre cada basa a un orden concreto.","sourceIds":["teatro-decoracion-2022"],"confidence":"interpretive"},{"text":"Los arranques conservados de las valvas permiten restituir en planta tres exedras semicirculares.","sourceIds":["teatro-arqueologia-1993"],"confidence":"documented"}],"lookFor":"Distingue las tres exedras bajas, los dos pilares principales y las galerías del fondo. Sobre la galería, localiza los grupos de fragmentos expuestos; compara su escala con las columnas exentas y con la altura del cuerpo escénico.","modelNote":"El alzado contemporáneo se apoya en las plantas, secciones y fotografías del proyecto. Los cuatro grupos de piezas en la pared y las dos columnas son representaciones genéricas del antiquarium: no reproducen piezas inventariadas, inscripciones ni una decoración romana completa.","sourceIds":["teatro-arqueologia-1993","teatro-decoracion-2022","teatro-casa-arquitectura","teatro-fotos-turisme"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":11,"readingMinutes":2,"modelLocal":{"x":0,"z":-11.8},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":false,"gallery":{"variant":"phototheque-v1","photos":[],"archiveLinks":[{"label":"Consultar piezas conservadas en el Museo de Sagunto","url":"https://doi.org/10.1344/IHE2022.135.4","note":"Inventario de Gómez Robledo (2022), no aspecto original confirmado del frente."},{"label":"Consultar las fotos y planos de la rehabilitación","url":"https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933","note":"Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."}]}},{"id":"teatro-basilicas","title":"Los laterales: basílicas y cuerpos de escena","label":"Laterales de la escena","regionId":"escena","period":"mixed","coordinate":[-0.27758649,39.67685672],"coordinates":[-0.27758649,39.67685672],"intro":"Rodea el escenario para entender el edificio que lo envuelve. El exterior alto de ladrillo claro y los cuerpos laterales contrastan con la fábrica de sus apoyos. La pendiente hace que la escena tenga una altura exterior distinta de la que percibes desde la orchestra.","narrative":"Rodea el escenario para entender el edificio que lo envuelve. El exterior alto de ladrillo claro y los cuerpos laterales contrastan con la fábrica de sus apoyos. La pendiente hace que la escena tenga una altura exterior distinta de la que percibes desde la orchestra.","facts":[{"text":"Las basílicas laterales y el segundo anillo pertenecen a la reforma de mediados del siglo III.","sourceIds":["teatro-arqueologia-1993"],"confidence":"documented"},{"text":"El estudio constructivo de 1986 registra un lienzo exterior escénico de 52,75 m y 1,70 m de espesor.","sourceIds":["teatro-estructura-1986"],"confidence":"documented"},{"text":"Los muros transversales del cuerpo escénico enlazan dos paramentos apoyados sobre la roca.","sourceIds":["teatro-estructura-1986"],"confidence":"documented"},{"text":"La fotografía de Rjdeadly del 18 de julio de 2015 muestra aberturas en el zócalo de piedra y una pasarela metálica en su encuentro con el volumen rehabilitado.","sourceIds":["teatro-foto-2015"],"confidence":"documented"}],"lookFor":"Sigue la pared posterior hasta los volúmenes laterales. Busca las aberturas del zócalo de piedra y la pasarela metálica en su encuentro con el ladrillo superior; compara sus alturas con el desnivel del terreno.","modelNote":"Se distinguen la fábrica del zócalo, sus huecos y la pasarela de la rehabilitación. Sus dimensiones menores y apoyos son aproximados, contrastados con el alzado norte del proyecto y la fotografía de 2015. Las longitudes de distintos muros publicadas en 1986 y 1993 no se usan como si fueran una sola medida del edificio.","sourceIds":["teatro-arqueologia-1993","teatro-estructura-1986","teatro-casa-arquitectura","teatro-foto-2014","teatro-foto-2015","teatro-ayto-accesos-2026"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":12,"readingMinutes":2,"modelLocal":{"x":28.5,"z":-14},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":false,"gallery":{"variant":"phototheque-v1","photos":[{"src":"./assets/visitas/theatre/fotos/trasera-2015-rjdeadly.webp","width":925,"height":615,"kind":"archive","author":"Rjdeadly","dateLabel":"18 de julio de 2015","alt":"Muro posterior con base de piedra, huecos, pasarelas y volumen claro superior.","caption":"La trasera antes de las obras exteriores de 2026; los coches son circunstanciales y no se usan como referencia del estado actual.","url":"https://commons.wikimedia.org/wiki/File:Saguntum_rear_wall_of_theatre.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","adaptation":"Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."}],"archiveLinks":[{"label":"Ver figuras del cuerpo escénico y su subsuelo","url":"https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content","note":"Emilia Hernández Hervás (1986). Registra estructuras antes de la intervención actual."},{"label":"Consultar las obras de acceso recibidas en marzo de 2026","url":"https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/","note":"Ayuntamiento de Sagunto. Rampas, barandillas y acceso oeste; no confundir con el aditus oriental."}]}},{"id":"teatro-hyposcaenium","title":"Hyposcaenium: bajo el escenario","label":"Foso y telón","regionId":"subsuelo","period":"roman","coordinate":[-0.27803088,39.6769525],"coordinates":[-0.27803088,39.6769525],"intro":"Imagina que puedes retirar el plano de actuación para mirar debajo. Esta parada revela la estructura que normalmente queda oculta y la diferencia entre conservar un foso y conocer por completo la maquinaria que funcionaba en él.","narrative":"Imagina que puedes retirar el plano de actuación para mirar debajo. Esta parada revela la estructura que normalmente queda oculta y la diferencia entre conservar un foso y conocer por completo la maquinaria que funcionaba en él.","facts":[{"text":"Diecisiete tabiques delimitan dieciséis fosos asociados al aulaeum, el telón.","sourceIds":["teatro-arqueologia-1993"],"confidence":"documented"},{"text":"La altura original del escenario no puede restituirse con seguridad a partir de los restos.","sourceIds":["teatro-arqueologia-1993"],"confidence":"interpretive"},{"text":"En el cuerpo escénico se documentan muros de núcleo de hormigón y paramento de caliza local.","sourceIds":["teatro-estructura-1986"],"confidence":"documented"}],"lookFor":"Activa Corte y localiza la serie de compartimentos junto al borde del escenario. Compara su escala con la pasarela y con el tablado que se ha retirado.","modelNote":"Corte retira cubierta y tarima para explicar el subsuelo. La distribución de fosos y restos es esquemática; el estado mostrado no es una fase histórica completa ni una reconstrucción de la maquinaria.","sourceIds":["teatro-arqueologia-1993","teatro-estructura-1986"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":13,"readingMinutes":2,"modelLocal":{"x":-10,"z":-5},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"requiresSection":true,"fitBounds":false,"gallery":{"variant":"phototheque-v1","photos":[],"archiveLinks":[{"label":"Ver figuras del cuerpo escénico y su subsuelo","url":"https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content","note":"Emilia Hernández Hervás (1986). Registra estructuras antes de la intervención actual."},{"label":"Consultar la planta y la excavación del teatro","url":"https://revistas.um.es/car/article/download/68181/65651/283861","note":"Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."}]}},{"id":"teatro-cloaca","title":"El agua bajo la arquitectura","label":"Cloaca central","regionId":"subsuelo","period":"roman","coordinate":[-0.27793422,39.67690135],"coordinates":[-0.27793422,39.67690135],"intro":"Sigue el eje inferior hacia el exterior del edificio. El agua obliga a pensar el monumento en sección: junto a lo que ve el público existen soluciones técnicas que atraviesan sus cimientos.","narrative":"Sigue el eje inferior hacia el exterior del edificio. El agua obliga a pensar el monumento en sección: junto a lo que ve el público existen soluciones técnicas que atraviesan sus cimientos.","facts":[{"text":"La cloaca central cruza el hyposcaenium y sale bajo el cuerpo escénico.","sourceIds":["teatro-arqueologia-1993"],"confidence":"documented"},{"text":"El registro de 1986 describe su salida abovedada y la relación con el muro septentrional.","sourceIds":["teatro-estructura-1986"],"confidence":"documented"},{"text":"Los apoyos del escenario resuelven el fuerte descenso de la roca hacia el norte.","sourceIds":["teatro-estructura-1986"],"confidence":"documented"}],"lookFor":"Con Corte activo, sigue la conducción bajo la escena y relaciónala con el descenso de la ladera hacia la fachada posterior.","modelNote":"El trazado es un esquema del drenaje documentado. No permite recorrer una red real ni atribuir a cada tramo la forma o el funcionamiento actuales.","sourceIds":["teatro-arqueologia-1993","teatro-estructura-1986"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":14,"readingMinutes":2,"modelLocal":{"x":0,"z":-4},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"requiresSection":true,"fitBounds":false,"gallery":{"variant":"phototheque-v1","photos":[],"archiveLinks":[{"label":"Consultar la planta y la excavación del teatro","url":"https://revistas.um.es/car/article/download/68181/65651/283861","note":"Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."},{"label":"Ver figuras del cuerpo escénico y su subsuelo","url":"https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content","note":"Emilia Hernández Hervás (1986). Registra estructuras antes de la intervención actual."}]}},{"id":"teatro-restauracion","title":"1990–1993: una nueva capa de arquitectura","label":"Leer la rehabilitación","regionId":"presente","period":"contemporary","coordinate":[-0.27788923,39.67696433],"coordinates":[-0.27788923,39.67696433],"intro":"Compara tres documentos: la postal hacia 1920, la fotografía de 1969 y las plantas y fotos de la rehabilitación. Cada uno registra un momento distinto. El teatro anterior a 1990 ya acumulaba reparaciones; su imagen tampoco equivale al edificio romano original.","narrative":"Compara tres documentos: la postal hacia 1920, la fotografía de 1969 y las plantas y fotos de la rehabilitación. Cada uno registra un momento distinto. El teatro anterior a 1990 ya acumulaba reparaciones; su imagen tampoco equivale al edificio romano original.","facts":[{"text":"Giorgio Grassi y Manuel Portaceli firmaron la rehabilitación realizada entre 1990 y 1993.","sourceIds":["teatro-proyecto-1993"],"confidence":"documented"},{"text":"Portaceli explica la elección de piedra, hormigón y ladrillo, diferenciando las partes nuevas de las antiguas.","sourceIds":["teatro-portaceli-1993"],"confidence":"documented"},{"text":"El proyecto buscaba recuperar la relación entre cávea, escena y ciudad.","sourceIds":["teatro-grassi-1993"],"confidence":"documented"},{"text":"González Moreno-Navarro publicó en 1993 una crítica de su método y resultado.","sourceIds":["teatro-debate-1993"],"confidence":"documented"},{"text":"Portaceli recuerda reconstrucciones realizadas entre 1950 y 1974 que ya habían transformado el teatro antes de su proyecto.","sourceIds":["teatro-casa-arquitectura"],"confidence":"documented"}],"lookFor":"Activa Leer las capas y compara el revestimiento central, los flancos rugosos y el gran cuerpo escénico. En Fuentes puedes abrir las imágenes anteriores y posteriores a la intervención.","modelNote":"La escena principal muestra el edificio conservado y rehabilitado. Las imágenes históricas sirven para explicar cambios; no se mezclan en una reconstrucción única ni se ofrece un estado romano completo.","sourceIds":["teatro-proyecto-1993","teatro-portaceli-1993","teatro-grassi-1993","teatro-debate-1993","teatro-casa-arquitectura","teatro-foto-1969","teatro-roisin-1920","teatro-foto-2014","teatro-foto-2015"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":15,"readingMinutes":2,"modelLocal":{"x":0,"z":-12},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":false,"gallery":{"variant":"phototheque-v1","photos":[{"src":"./assets/visitas/theatre/fotos/ruina-1870-laurent.webp","width":899,"height":639,"kind":"archive","author":"Jean Laurent","dateLabel":"1870","alt":"Gradas de piedra muy erosionadas, escalera transversal y dos vanos arqueados en un extremo.","caption":"La ruina vista en 1870, mucho antes de la rehabilitación. No representa el teatro en época romana.","url":"https://commons.wikimedia.org/wiki/File:1870._Interior_del_Teatro_Romano.jpg","license":"Dominio público (PDM 1.0)","licenseUrl":"https://creativecommons.org/publicdomain/mark/1.0/","adaptation":"Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."},{"src":"./assets/visitas/theatre/fotos/cavea-1969-villafruela.webp","width":925,"height":612,"kind":"archive","author":"Daniel VILLAFRUELA","dateLabel":"septiembre de 1969","alt":"Cávea descarnada, sendas entre filas y vanos que abren al graderío.","caption":"Antes de las obras de Grassi y Portaceli, pero no antes de todas las restauraciones. El nombre del archivo dice «amphithéâtre»; es un teatro.","url":"https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","adaptation":"Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."},{"src":"./assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp","width":925,"height":617,"kind":"archive","author":"Mike1979 Russia","dateLabel":"29 de julio de 2014","alt":"Vista alta de las gradas, ladera, cuerpo escénico claro y cubierta moderna.","caption":"Panorama del teatro rehabilitado en 2014, con la ladera y el volumen escénico. No muestra las obras de 2026.","url":"https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","adaptation":"Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."}],"archiveLinks":[{"label":"Ver la postal de L. Roisin","url":"https://bivaldi.gva.es/es/consulta/registro.cmd?id=11149","note":"Biblioteca Valenciana, hacia 1920. Fecha aproximada del catálogo."},{"label":"Consultar las fotos y planos de la rehabilitación","url":"https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933","note":"Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."},{"label":"Ver el teatro desde la ladera en septiembre de 2026","url":"https://s2.wklcdn.com/image_78/2344234/285934064/165344501.400x300.jpg","note":"SANTINEBOT; fecha del recorrido. Se ven la cávea, el cuerpo de escena y el borde de acceso con barandilla."}]}},{"id":"teatro-vivo","title":"Un teatro que continúa en uso","label":"El teatro hoy","regionId":"presente","period":"contemporary","coordinate":[-0.27799608,39.67681476],"coordinates":[-0.27799608,39.67681476],"intro":"Termina mirando hacia el escenario. La visita vuelve al presente: un monumento puede seguir recibiendo público y, al mismo tiempo, exigir investigación, cuidado y decisiones sobre cómo hacerlo compatible con su conservación.","narrative":"Termina mirando hacia el escenario. La visita vuelve al presente: un monumento puede seguir recibiendo público y, al mismo tiempo, exigir investigación, cuidado y decisiones sobre cómo hacerlo compatible con su conservación.","facts":[{"text":"El balance oficial de Sagunt a Escena 2026 confirma nueve representaciones en el Teatro Romano.","sourceIds":["teatro-ivc-balance-2026"],"confidence":"documented"},{"text":"Para esa edición se habilitaron 804 localidades; en 2024 y 2025 eran 608.","sourceIds":["teatro-ivc-balance-2026"],"confidence":"documented"},{"text":"El 24 de febrero de 2026 se anunció un nuevo Plan Director para teatro y castillo.","sourceIds":["teatro-plan-2026"],"confidence":"documented"},{"text":"La declaración como Monumento Nacional consta en la Gaceta de Madrid de 28 de agosto de 1896.","sourceIds":["teatro-man-monumento-2026"],"confidence":"documented"}],"lookFor":"Vuelve a la vista completa y compara cómo la cubierta de la escena y la cávea abierta delimitan el recinto. Puedes regresar libremente a cualquier parada.","modelNote":"El modelo recoge la arquitectura estable documentada. No fija una escenografía ni reproduce cada silla de un festival; 804 es el aforo comunicado para la edición de 2026.","sourceIds":["teatro-ivc-balance-2026","teatro-plan-2026","teatro-man-monumento-2026","teatro-fotos-turisme","teatro-ayto-accesos-2026"],"confidence":"documented","coordinateConfidence":"approximate","coordinateMethod":"Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.","osmIds":[],"order":16,"readingMinutes":2,"modelLocal":{"x":0,"z":7},"coordinateSourceIds":["teatro-osm","teatro-almagro-1979","teatro-casa-arquitectura"],"fitBounds":false,"gallery":{"variant":"phototheque-v1","photos":[],"archiveLinks":[{"label":"Ver el teatro en uso durante la edición de 2026","url":"https://ivc.gva.es/es/ivc/noticias-ivc/sagunt-a-escena-reune-a-cerca-de-11000-espectadores-en-su-43-edicion","note":"Balance del Institut Valencià de Cultura. No se deduce un aforo antiguo."},{"label":"Ver el teatro desde la ladera en septiembre de 2026","url":"https://s2.wklcdn.com/image_78/2344234/285934064/165344501.400x300.jpg","note":"SANTINEBOT; fecha del recorrido. Se ven la cávea, el cuerpo de escena y el borde de acceso con barandilla."},{"label":"Consultar las obras de acceso recibidas en marzo de 2026","url":"https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/","note":"Ayuntamiento de Sagunto. Rampas, barandillas y acceso oeste; no confundir con el aditus oriental."}]}}],"timeline":[{"id":"fundacion","date":"Siglo I d. C.","title":"Claudio y Nerón","text":"Horquilla propuesta a partir de la excavación; no se fija un año de inauguración.","sourceIds":["teatro-arqueologia-1993"],"period":"roman","confidence":"interpretive"},{"id":"reforma","date":"Mediados del siglo III","title":"Ampliar y reorganizar","text":"Se incorporan basílicas y otro anillo de circulación.","sourceIds":["teatro-arqueologia-1993"],"period":"roman","confidence":"documented"},{"id":"dibujos","date":"Siglo XVI","title":"El teatro dibujado","text":"Las vistas de Van den Wyngaerde forman parte del archivo gráfico usado para estudiar la transformación del monumento.","sourceIds":["teatro-archivo-coam"],"period":"modern","confidence":"documented"},{"id":"ilustracion","date":"1702–1735","title":"Describir, medir y publicar","text":"La carta de Manuel Martí y el plano de José Manuel Minyana se incorporaron a la publicación de 1735. Son testimonios históricos que deben contrastarse.","sourceIds":["teatro-archivo-coam"],"period":"modern","confidence":"documented"},{"id":"proteccion","date":"1896","title":"Monumento Nacional","text":"La Gaceta de Madrid del 28 de agosto publicó la declaración. El MAN conmemoró su 130.º aniversario en 2026.","sourceIds":["teatro-man-monumento-2026"],"period":"modern","confidence":"documented"},{"id":"postal-roisin","date":"Hacia 1920","title":"Una vista anterior a las grandes obras","text":"La postal de L. Roisin conserva el aspecto del acceso y la cávea. BIVALDI mantiene su datación aproximada y su procedencia.","sourceIds":["teatro-roisin-1920"],"period":"modern","confidence":"documented"},{"id":"restauraciones","date":"Décadas de 1930–1970","title":"Consolidaciones del siglo XX","text":"Las consolidaciones preceden a la intervención de Grassi y Portaceli. La memoria de Portaceli destaca las reconstrucciones de 1950–1974; una imagen anterior a 1990 ya puede mostrar restauraciones.","sourceIds":["teatro-portaceli-1993","teatro-casa-arquitectura"],"period":"contemporary","confidence":"documented"},{"id":"foto-1969","date":"Septiembre de 1969","title":"El graderío antes de Grassi y Portaceli","text":"Daniel Villafruela fotografía la cávea de superficie irregular. La fecha identifica ese estado concreto, que ya incluía intervenciones del siglo XX.","sourceIds":["teatro-foto-1969","teatro-casa-arquitectura"],"period":"contemporary","confidence":"documented"},{"id":"levantamiento","date":"1979","title":"Medir el edificio","text":"La Academia vincula la serie de plantas y secciones de Almagro a su publicación de 1979. Es documentación del estado previo a la gran rehabilitación, conservada en un archivo posterior.","sourceIds":["teatro-almagro-1979"],"period":"contemporary","confidence":"documented"},{"id":"propuesta","date":"1985","title":"Presentación del proyecto","text":"La muestra documental del COAM sitúa en 1985 la presentación de la propuesta de Grassi y Portaceli.","sourceIds":["teatro-archivo-coam"],"period":"contemporary","confidence":"documented"},{"id":"rehabilitacion","date":"1990–1993","title":"Recuperar el espacio teatral","text":"La obra de Grassi y Portaceli configura el gran volumen escénico y la imagen de la cávea que caracteriza la intervención contemporánea.","sourceIds":["teatro-proyecto-1993","teatro-portaceli-1993","teatro-casa-arquitectura"],"period":"contemporary","confidence":"documented"},{"id":"debate","date":"1993","title":"Un debate de conservación","text":"Las memorias de los autores y las críticas publicadas permiten estudiar posiciones distintas sobre la restitución del monumento.","sourceIds":["teatro-portaceli-1993","teatro-grassi-1993","teatro-debate-1993"],"period":"contemporary","confidence":"documented"},{"id":"foto-2014","date":"Julio de 2014","title":"La silueta rehabilitada","text":"Una fotografía desde el castillo muestra la cubierta clara, el volumen escénico, los sectores de grada y la ladera. Es una referencia visual fechada, no una inspección de 2026.","sourceIds":["teatro-foto-2014"],"period":"contemporary","confidence":"documented"},{"id":"materiales","date":"2022","title":"Volver a las piezas","text":"Un nuevo estudio examina elementos decorativos del Museo de Sagunto y revisa su posible posición en la arquitectura escénica.","sourceIds":["teatro-decoracion-2022"],"period":"contemporary","confidence":"documented"},{"id":"mantenimiento","date":"2024","title":"Accesos y seguridad","text":"La Generalitat comunicó trabajos en accesos, escaleras de vomitorios, aseos, acometida eléctrica, redes y barandillas.","sourceIds":["teatro-ivc-obras-2026"],"period":"contemporary","confidence":"documented"},{"id":"director","date":"Febrero de 2026","title":"Planificar la conservación","text":"Se anuncia un Plan Director del teatro y el castillo. El anuncio no acredita la ejecución completa de sus futuras actuaciones.","sourceIds":["teatro-plan-2026"],"period":"contemporary","confidence":"documented"},{"id":"festival","date":"Agosto–septiembre de 2026","title":"Escena y público","text":"El balance de la 43.ª edición confirma la ampliación a 804 localidades y nueve representaciones en el teatro.","sourceIds":["teatro-ivc-balance-2026"],"period":"contemporary","confidence":"documented"}],"sources":[{"id":"teatro-arqueologia-1993","title":"El teatro romano de Sagunto","author":"Emilia Hernández, Montserrat López, Ignacio Pascual y Carmen Aranegui","url":"https://revistas.um.es/car/article/download/68181/65651/283861","type":"estudio arqueológico","year":1993,"locator":"Cuadernos de Arquitectura Romana 2, pp. 25–42; radios y filas pp. 28–30, subsuelo y escena pp. 31–33, restitución decorativa pp. 36–38","note":"La fase inicial se fecha entre Claudio y Nerón; las restituciones del alzado son hipótesis explícitas.","accessed":"2026-11-26"},{"id":"teatro-estructura-1986","title":"El teatro romano de Sagunto: sistema constructivo del cuerpo escénico, estado de la cuestión","author":"Emilia Hernández Hervás","url":"https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content","type":"estudio arqueológico","year":1986,"locator":"SAGVNTVM 20, pp. 243–256; figs. 1–3 y descripción de subestructuras","note":"Registro anterior a la rehabilitación de los años noventa. La catalogación alternativa usa la errata «Sangunto»: hdl.handle.net/10550/34981.","accessed":"2026-11-19"},{"id":"teatro-decoracion-2022","title":"Restos de decoración arquitectónica inéditos del teatro romano de Sagunto (s. I a. C.–s. III d. C.): una aproximación","author":"María Aidé Gómez Robledo","url":"https://doi.org/10.1344/IHE2022.135.4","type":"investigación de materiales","year":2022,"locator":"Índice Histórico Español 135, pp. 70–82; inventario de basas, fustes, capiteles y cornisas","note":"Estudia piezas conservadas en el Museo de Sagunto. La datación del título no sustituye la cronología estratigráfica del edificio. Texto de la autora disponible en Academia.edu/100549038.","accessed":"2026-11-19"},{"id":"teatro-portaceli-1993","title":"La rehabilitación del teatro romano de Sagunto","author":"Manuel Portaceli","url":"https://revistas.um.es/car/article/download/68281/65731/284251","type":"memoria del arquitecto","year":1993,"locator":"Cuadernos de Arquitectura Romana 2, pp. 43–45","note":"Fuente primaria de los objetivos y soluciones del proyecto; expresa la posición de uno de sus autores.","accessed":"2026-11-19"},{"id":"teatro-grassi-1993","title":"Un parere sul restauro dei monumenti (a proposito del Teatro di Sagunto)","author":"Giorgio Grassi","url":"https://revistas.um.es/car/article/download/68291/65751/284331","type":"ensayo del arquitecto","year":1993,"locator":"Cuadernos de Arquitectura Romana 2, pp. 47–50","note":"Explica el criterio de restitución espacial y el papel urbano del edificio; no equivale a consenso sobre la intervención.","accessed":"2026-11-19"},{"id":"teatro-debate-1993","title":"Restauración: método y arquitectura (a propósito del Teatro de Sagunto)","author":"Antoni González Moreno-Navarro","url":"https://doi.org/10.3989/ic.1993.v45.i428.1121","type":"crítica de conservación","year":1993,"locator":"Informes de la Construcción 45(428), pp. 3–8","note":"Testimonio crítico contemporáneo, contrapuesto a las memorias de los autores; no se infiere de él el estado judicial actual.","accessed":"2026-11-19"},{"id":"teatro-proyecto-1993","title":"Teatro romano, Sagunto","author":"Giorgio Grassi y Manuel Portaceli / Arquitectura Viva","url":"https://arquitecturaviva.com/obras/teatro-romano-sagunto","type":"ficha del proyecto","year":1993,"locator":"Ficha de obra: 1990–1993; fotografías y descripción arquitectónica","note":"Distingue la cubierta y el nuevo cuerpo escénico de los restos romanos. Las imágenes se consultan como documentación, sin incorporarlas a la aplicación.","accessed":"2026-11-19"},{"id":"teatro-almagro-1979","title":"Plantas y secciones del Teatro romano de Sagunto","author":"Antonio Almagro Gorbea / Real Academia de Bellas Artes de San Fernando","url":"https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03","type":"levantamiento archivado","year":1979,"locator":"Serie AA-013_02 a AA-013_10; ficha de Planta 2 AA-013_03, escala 1:200; bibliografía del archivo: SAGVNTVM 14 (1979), pp. 165–179","note":"La serie registra el edificio anterior a Grassi y Portaceli. Se conserva 1979 según la bibliografía de la ficha del archivo, sin atribuir esa fecha a cada archivo digital. Uso documental; planos no redistribuidos.","accessed":"2026-11-26"},{"id":"teatro-archivo-coam","title":"El teatro de Sagunto. Un recorrido por su historia y su arquitectura","author":"Biblioteca de la Fundación Arquitectura COAM","url":"https://www.fundacioncoam.org/media/Default%20Files/fundacion/biblioteca/muestras-fondos/docs/muestras-%20teatro-sagunto.pdf","type":"catálogo de fondos históricos","year":2015,"locator":"Secciones «El teatro en los libros y documentos» y «La intervención de Grassi y Portaceli»","note":"Se usa para testimonios gráficos y bibliográficos. Sus referencias a resoluciones judiciales no describen necesariamente la situación de 2026.","accessed":"2026-11-19"},{"id":"teatro-man-urbanismo-2026","title":"El teatro romano como icono político urbano: Saguntum","author":"Carmen Aranegui Gascó / Museo Arqueológico Nacional","url":"https://www.man.es/man/actividades/cursos-y-conferencias/20260915-teatro-romano-saguntum.html","type":"institución museística","year":2026,"locator":"Conferencia del 15 de septiembre de 2026; presentación del argumento urbano","note":"Relaciona el teatro con el foro, la ciudad en terrazas y la imagen monumental de Saguntum.","accessed":"2026-11-26"},{"id":"teatro-man-monumento-2026","title":"De la tragedia griega a la comedia romana: el teatro clásico","author":"Museo Arqueológico Nacional, Ministerio de Cultura","url":"https://www.man.es/man/exposiciones/vitrina0/20260714-teatro-clasico.html","type":"institución museística","year":2026,"locator":"Vitrina CERO, 14 julio–18 octubre de 2026; referencia a Gaceta de Madrid, 28 agosto de 1896, núm. 241","note":"Acredita la declaración de Monumento Nacional en 1896. No se reproduce la afirmación turística de ser el primero de España.","accessed":"2026-11-26"},{"id":"teatro-ivc-obras-2026","title":"Cultura impulsa la ampliación del aforo del Teatro Romano y nuevas mejoras en el Conjunto Monumental de Sagunto","author":"Institut Valencià de Cultura / Generalitat Valenciana","url":"https://ivc.gva.es/es/escena/cultura-impulsa-la-ampliacion-del-aforo-del-teatro-romano-y-nuevas-mejoras-en-el-conjunto-monumental-de-sagunto","type":"comunicación institucional","year":2026,"locator":"4 de mayo de 2026; actuaciones ejecutadas en 2024 y actuaciones previstas en 2026","note":"Distinguir obras ya realizadas de actuaciones anunciadas. La previsión de unas 250 plazas no es el resultado final.","accessed":"2026-11-26"},{"id":"teatro-ivc-balance-2026","title":"Sagunt a Escena reúne a cerca de 11.000 espectadores en su 43ª edición","author":"Institut Valencià de Cultura / Generalitat Valenciana","url":"https://ivc.gva.es/es/ivc/noticias-ivc/sagunt-a-escena-reune-a-cerca-de-11000-espectadores-en-su-43-edicion","type":"balance institucional","year":2026,"locator":"2 de septiembre de 2026; aforo efectivo, representaciones y balance del festival","note":"Confirma 804 localidades en la edición de 2026, frente a 608 en 2024–2025. Aforo operativo del festival, no capacidad romana.","accessed":"2026-11-26"},{"id":"teatro-plan-2026","title":"El Ministerio de Cultura elaborará un Plan Director para la actuación integral sobre el Teatro Romano y el Castillo de Sagunto","author":"Ayuntamiento de Sagunto","url":"https://aytosagunto.es/es/actualidad/2026-02-24-el-ministerio-de-cultura-elaborara-un-plan-director-para-la-actuacion-integral-sobre-el-teatro-romano-y-el-castillo-de-sagunto/","type":"anuncio institucional","year":2026,"locator":"24 de febrero de 2026; anuncio de planificación patrimonial","note":"Se cita exclusivamente el anuncio. La mención de siglo I a. C. de la noticia contradice la datación arqueológica y no se adopta.","accessed":"2026-11-26"},{"id":"teatro-osm","title":"Cartografía del Teatro Romano de Sagunto","author":"Colaboradores de OpenStreetMap","url":"https://www.openstreetmap.org/#map=19/39.67687/-0.27796","type":"cartografía colaborativa","year":null,"locator":"Trazas incluidas en cartography.json; ajuste del arco de la cávea y orientación del cuerpo escénico","note":"Base geográfica, no fuente de atribuciones arqueológicas. Coordenadas de los focos aproximadas, ligadas a la maqueta.","accessed":"2026-11-19"},{"id":"teatro-casa-arquitectura","title":"Restauración y rehabilitación del Teatro Romano de Sagunto","author":"Manuel Portaceli y Giorgio Grassi / La Casa de la Arquitectura, Ministerio de Vivienda y Agenda Urbana","url":"https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933","type":"archivo del proyecto y fotografías de obra","year":1993,"locator":"Plantas +2,90, +11,00, +13,70 y +16,40; secciones longitudinales y transversales; alzados este y norte; fotografías de Pepa Balaguer, Manuel Portaceli y Duccio Malagamba","note":"Base del volumen escénico y la cávea rehabilitados. Las cotas son relativas al proyecto. La ficha no fecha cada fotografía; no acredita por sí sola el estado exacto de noviembre de 2026.","accessed":"2026-11-26"},{"id":"teatro-foto-1969","title":"Teatro de Sagunto, fotografía de septiembre de 1969","author":"Daniel VILLAFRUELA / Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg","type":"fotografía original fechada","year":1969,"locator":"Fecha de toma: septiembre de 1969; archivo original 6240 × 4128; licencia CC BY-SA 4.0","note":"Documenta el graderío anterior a Grassi y Portaceli, ya afectado por restauraciones previas. El nombre de archivo dice «Amphitéatre»; el edificio es un teatro. Se consulta y enlaza, sin redistribuir la fotografía.","accessed":"2026-11-26"},{"id":"teatro-foto-2014","title":"Teatre Romà de Sagunt 02 — vista desde el castillo","author":"Mike1979 Russia / Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg","type":"fotografía original fechada","year":2014,"locator":"Fecha de toma: 29 de julio de 2014; archivo original 5215 × 3477; licencia CC BY-SA 3.0","note":"Referencia de silueta, cubierta, sectores del graderío y entorno en 2014. No certifica los detalles modificados después. Se consulta y enlaza, sin redistribuir la fotografía.","accessed":"2026-11-26"},{"id":"teatro-roisin-1920","title":"Teatro Romano de Sagunto — postal de L. Roisin","author":"L. Roisin / Biblioteca Valenciana Nicolau Primitiu, BIVALDI","url":"https://bivaldi.gva.es/es/consulta/registro.cmd?id=11149","type":"fotografía histórica en archivo público","year":1920,"locator":"Datación del catálogo: ca. 1920; BV Fondo gráfico, JH38/432; registro 11149","note":"Vista de acceso y cávea conservada en postal. La fecha es aproximada. BIVALDI marca la imagen como dominio público (PDM); se enlaza el registro original.","accessed":"2026-11-26"},{"id":"teatro-fotos-turisme","title":"Teatro Romano — galería oficial","author":"Turisme Comunitat Valenciana","url":"https://www.comunitatvalenciana.com/es/valencia/sagunt-sagunto/monumentos/teatro-romano","type":"fotografías institucionales","year":null,"locator":"Galería multimedia: panorámica interior, edificio escénico y exterior","note":"Contraste visual de materiales, graderíos y cubierta. Fecha de toma no indicada; imágenes consultadas, no redistribuidas. Las cifras divulgativas de aforo y diámetro no sustituyen las medidas arquitectónicas.","accessed":"2026-11-26"},{"id":"teatro-entorno-pnoa","title":"PNOA Máxima Actualidad — ortofoto incorporada al atlas","author":"Instituto Geográfico Nacional y Centro Nacional de Información Geográfica / PNOA","url":"https://pnoa.ign.es/web/portal/pnoa-imagen/visualizadores-y-servicios-web","type":"ortofotografía oficial","year":null,"locator":"Mosaico servido por https://www.ign.es/wms-inspire/pnoa-ma; ortofoto de referencia incorporada al atlas, consultada el 19 de noviembre de 2026","note":"Fecha de adquisición de esta imagen no identificada. Las copas se sitúan por lectura visual de la ortofoto; especies, alturas y contornos son interpretados. La fecha de consulta no es la fecha del vuelo. Atribución: obra derivada de IGN/PNOA, CC BY 4.0.","accessed":"2026-11-19"},{"id":"teatro-foto-2015","title":"Saguntum rear wall of theatre — muro posterior del teatro","author":"Rjdeadly / Wikimedia Commons","url":"https://commons.wikimedia.org/wiki/File:Saguntum_rear_wall_of_theatre.jpg","type":"fotografía original fechada","year":2015,"locator":"Fecha: 18 de julio de 2015; obra propia; archivo original 2560 × 1703; licencia CC BY-SA 4.0","note":"Referencia de las aberturas del zócalo de piedra y de la pasarela en el encuentro con el volumen rehabilitado. La fotografía documenta ese estado de 2015; las dimensiones de detalle del modelo son interpretadas. Se consulta y enlaza, sin redistribuir la fotografía.","accessed":"2026-11-26"},{"id":"teatro-ayto-accesos-2026","title":"Recepción de las obras del entorno del Teatro y el Castillo","author":"Ayuntamiento de Sagunto","url":"https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/","type":"comunicación municipal de obra ejecutada","year":2026,"locator":"30 de marzo de 2026; calle Vieja del Castillo, rampas, barandillas, trasera y acceso occidental","note":"Es recepción de obra exterior. La escalera de los contrafuertes del foro es distinta del aditus antiguo. Las fotografías del artículo no identifican por sí solas todas las rampas.","accessed":"2026-12-11"}],"methodology":["Maqueta interpretativa geolocalizada, construida con cartografía, plantas y medidas publicadas. No es fotogrametría ni un levantamiento arqueológico nuevo.","La escena representa el teatro conservado y rehabilitado, contrastado con plantas y secciones de la intervención, fotografías de 2014 y galerías institucionales. Las fotografías institucionales sin fecha no acreditan un levantamiento del estado exacto de 2026.","La posición de cada parada es un foco de lectura del modelo, no una coordenada centimétrica del resto ni un itinerario físico de acceso autorizado.","Se diferencian hechos documentados, propuestas interpretativas y cuestiones debatidas. Una fuente firmada por el autor de una rehabilitación documenta su criterio, no el consenso de toda la disciplina.","Los cortes y las superficies enterradas son explicaciones espaciales simplificadas. No se reconstruyen mecanismos de madera, policromías ni mobiliario sin evidencia suficiente.","Las noticias de 2026 se ordenan por fecha: el anuncio de mayo se contrasta con el balance de septiembre. Se incorpora el resultado documentado de 804 plazas del festival, sin trasladarlo a la Antigüedad.","No se reproduce la afirmación de que el teatro fuera el primer Monumento Nacional de España, ni la errata de siglo I a. C. de una noticia municipal.","Las fuentes enlazan fotografías anteriores y posteriores a la intervención: Roisin (hacia 1920), Villafruela (septiembre de 1969) y una vista de julio de 2014. La fecha de cada toma se mantiene separada de su digitalización; se consultan en los archivos de origen.","Las cotas de los planos del proyecto son alturas relativas: ±0,00 para la orchestra, +1,20 para el escenario y +20,20 para la coronación. Se usan para proporciones, sin convertirlas en altitudes geográficas ni en alturas romanas conservadas.","Los diámetros de los órdenes de asientos y del pórtico no son el diámetro exterior completo. El frente de escena, el muro posterior y sus dependencias tienen límites distintos y se contrastan por separado.","El entorno utiliza trazados OSM y la ortofoto PNOA incorporada al atlas, consultada el 19 de noviembre de 2026. No se conoce la fecha de adquisición de esa imagen. Las posiciones de copas son aproximaciones visuales y sus especies y alturas son interpretadas."],"readingLegend":[{"id":"roman","label":"Arquitectura romana","color":"#d6bd8b","note":"Estructuras o trazas arqueológicas identificadas. La forma completa y el acabado pueden ser interpretativos."},{"id":"contemporary","label":"Rehabilitación contemporánea","color":"#77b8c7","note":"Partes y materiales asociados a las intervenciones recientes; se explica especialmente la obra de 1990–1993."},{"id":"mixed","label":"Encuentro de capas","color":"#be98d6","note":"Sectores donde restos, consolidaciones y restituciones se superponen; no admiten una fecha única."},{"id":"interpretation","label":"Esquema arqueológico","color":"#929ba0","note":"Subestructuras expresadas como esquema didáctico; medidas generales documentadas, detalle y alzado aproximados."}],"confidenceLegend":[{"id":"documented","label":"Documentado","note":"El dato aparece explícitamente en la fuente citada."},{"id":"interpretive","label":"Interpretación","note":"Propuesta razonada, hipótesis o consecuencia de la comparación; admite revisión."},{"id":"disputed","label":"En debate","note":"Existe discusión o evidencia insuficiente para escoger una solución como definitiva."}]}
+{
+  "schemaVersion": 1,
+  "id": "teatro-romano",
+  "title": "Teatro Romano de Sagunto",
+  "subtitle": "Dieciséis miradas al teatro conservado y rehabilitado",
+  "introduction": "Recorre la ladera, los graderíos y el edificio escénico. Las dieciséis paradas enlazan la forma actual con planos de la rehabilitación y fotografías de distintas épocas, para reconocer los restos, las transformaciones y lo que todavía exige interpretación.",
+  "researchDate": "2026-11-26",
+  "regionsLabel": "ámbitos",
+  "mapButtonLabel": "Volver al mapa",
+  "overviewButtonLabel": "Ver el teatro completo",
+  "readingModeLabel": "Leer las capas",
+  "readingModeNote": "Los colores distinguen restos, rehabilitación contemporánea, fábricas de varias épocas y esquemas del subsuelo. Los sectores claros del graderío y sus flancos rugosos se leen por separado; la clasificación no fecha cada piedra.",
+  "regions": [
+    {
+      "id": "conjunto",
+      "name": "El teatro y la ciudad",
+      "aliases": [],
+      "summary": "Comienza por la ladera y la relación entre edificio y paisaje.",
+      "coordinate": [
+        -0.2780017,
+        39.67680689
+      ],
+      "sourceIds": [
+        "teatro-man-urbanismo-2026",
+        "teatro-estructura-1986",
+        "teatro-osm",
+        "teatro-arqueologia-1993",
+        "teatro-foto-2014",
+        "teatro-casa-arquitectura",
+        "teatro-entorno-pnoa"
+      ],
+      "stopIds": [
+        "teatro-conjunto"
+      ]
+    },
+    {
+      "id": "cavea",
+      "name": "El espacio del público",
+      "aliases": [],
+      "summary": "Orchestra, gradas, accesos y galerías: ocho maneras de leer la cávea.",
+      "coordinate": [
+        -0.27770674,
+        39.67677229
+      ],
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-portaceli-1993",
+        "teatro-almagro-1979",
+        "teatro-man-monumento-2026",
+        "teatro-ivc-obras-2026",
+        "teatro-ivc-balance-2026",
+        "teatro-archivo-coam",
+        "teatro-grassi-1993",
+        "teatro-osm",
+        "teatro-roisin-1920",
+        "teatro-fotos-turisme",
+        "teatro-foto-1969",
+        "teatro-foto-2014",
+        "teatro-casa-arquitectura"
+      ],
+      "stopIds": [
+        "teatro-aditus-oriental",
+        "teatro-orchestra",
+        "teatro-ima-cavea",
+        "teatro-media-cavea",
+        "teatro-summa-cavea",
+        "teatro-vomitoria",
+        "teatro-portico",
+        "teatro-tribunalia"
+      ]
+    },
+    {
+      "id": "escena",
+      "name": "La arquitectura de la escena",
+      "aliases": [],
+      "summary": "Escenario, frente y laterales vistos desde dentro y desde fuera.",
+      "coordinate": [
+        -0.27792185,
+        39.67691867
+      ],
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-proyecto-1993",
+        "teatro-decoracion-2022",
+        "teatro-estructura-1986",
+        "teatro-osm",
+        "teatro-casa-arquitectura",
+        "teatro-fotos-turisme",
+        "teatro-foto-2014",
+        "teatro-foto-2015"
+      ],
+      "stopIds": [
+        "teatro-proscaenium",
+        "teatro-frons-scaenae",
+        "teatro-basilicas"
+      ]
+    },
+    {
+      "id": "subsuelo",
+      "name": "Bajo el escenario",
+      "aliases": [],
+      "summary": "Fosos, cimientos y agua: una lectura de lo que sostiene el espectáculo.",
+      "coordinate": [
+        -0.27803088,
+        39.6769525
+      ],
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-estructura-1986",
+        "teatro-osm"
+      ],
+      "stopIds": [
+        "teatro-hyposcaenium",
+        "teatro-cloaca"
+      ]
+    },
+    {
+      "id": "presente",
+      "name": "Rehabilitación y vida actual",
+      "aliases": [],
+      "summary": "La intervención contemporánea, su debate y el uso cultural documentado.",
+      "coordinate": [
+        -0.27788923,
+        39.67696433
+      ],
+      "sourceIds": [
+        "teatro-proyecto-1993",
+        "teatro-portaceli-1993",
+        "teatro-grassi-1993",
+        "teatro-debate-1993",
+        "teatro-ivc-balance-2026",
+        "teatro-plan-2026",
+        "teatro-man-monumento-2026",
+        "teatro-osm",
+        "teatro-casa-arquitectura",
+        "teatro-foto-1969",
+        "teatro-roisin-1920",
+        "teatro-foto-2014",
+        "teatro-fotos-turisme",
+        "teatro-foto-2015"
+      ],
+      "stopIds": [
+        "teatro-restauracion",
+        "teatro-vivo"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "teatro-conjunto",
+      "title": "Entre el foro y la ciudad",
+      "label": "El conjunto",
+      "regionId": "conjunto",
+      "period": "mixed",
+      "coordinate": [
+        -0.2780017,
+        39.67680689
+      ],
+      "coordinates": [
+        -0.2780017,
+        39.67680689
+      ],
+      "intro": "Empieza por la silueta: la cávea se apoya en la ladera y el gran volumen escénico cierra el recinto hacia la ciudad. Recorre ambos lados antes de acercarte a los accesos. Puedes ocultar el panel para observar la relación completa con el cerro.",
+      "narrative": "Empieza por la silueta: la cávea se apoya en la ladera y el gran volumen escénico cierra el recinto hacia la ciudad. Recorre ambos lados antes de acercarte a los accesos. Puedes ocultar el panel para observar la relación completa con el cerro.",
+      "facts": [
+        {
+          "text": "El teatro enlaza visualmente el foro elevado con la ciudad dispuesta en terrazas.",
+          "sourceIds": [
+            "teatro-man-urbanismo-2026"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Su presencia en las vías de aproximación contribuía a la imagen pública de Saguntum.",
+          "sourceIds": [
+            "teatro-man-urbanismo-2026"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "La construcción adapta el graderío a la caliza dolomítica de la ladera norte.",
+          "sourceIds": [
+            "teatro-estructura-1986"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "La primera fase se atribuye a época de Claudio y Nerón, con datación arqueológica aproximada.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "interpretive"
+        }
+      ],
+      "lookFor": "Compara el arco abierto del graderío con la cubierta rectangular de la escena. Sigue el desnivel hacia el castillo y hacia la ciudad.",
+      "modelNote": "La implantación conserva la cartografía del atlas. Las copas se localizan visualmente en la ortofoto; especies, alturas, rocas y acabados son aproximados. La fecha de consulta de la imagen no es la fecha de captura.",
+      "sourceIds": [
+        "teatro-man-urbanismo-2026",
+        "teatro-estructura-1986",
+        "teatro-arqueologia-1993",
+        "teatro-foto-2014",
+        "teatro-casa-arquitectura",
+        "teatro-entorno-pnoa",
+        "teatro-ayto-accesos-2026",
+        "teatro-proyecto-accesos-08",
+        "teatro-icv-mdt-2015"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 1,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": 0,
+        "z": 8
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": true,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp",
+            "width": 925,
+            "height": 617,
+            "kind": "archive",
+            "author": "Mike1979 Russia",
+            "dateLabel": "29 de julio de 2014",
+            "alt": "Vista alta de las gradas, ladera, cuerpo escénico claro y cubierta moderna.",
+            "caption": "Panorama del teatro rehabilitado en 2014, con la ladera y el volumen escénico. No muestra las obras de 2026.",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver el teatro desde la ladera en septiembre de 2026",
+            "url": "https://s2.wklcdn.com/image_78/2344234/285934064/165344501.400x300.jpg",
+            "note": "SANTINEBOT; fecha del recorrido. Se ven la cávea, el cuerpo de escena y el borde de acceso con barandilla."
+          },
+          {
+            "label": "Consultar las obras de acceso recibidas en marzo de 2026",
+            "url": "https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/",
+            "note": "Ayuntamiento de Sagunto. Rampas, barandillas y acceso oeste; no confundir con el aditus oriental."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-aditus-oriental",
+      "title": "Aditus: entrar a la orchestra",
+      "label": "Acceso oriental",
+      "regionId": "cavea",
+      "period": "mixed",
+      "coordinate": [
+        -0.27770674,
+        39.67677229
+      ],
+      "coordinates": [
+        -0.27770674,
+        39.67677229
+      ],
+      "intro": "Acércate al extremo oriental y localiza el paso abovedado bajo la plataforma lateral. Después mira hacia la orchestra: el acceso atraviesa el espesor del edificio. La postal de Roisin permite comparar este tipo de encuentro antes de las grandes intervenciones del siglo XX.",
+      "narrative": "Acércate al extremo oriental y localiza el paso abovedado bajo la plataforma lateral. Después mira hacia la orchestra: el acceso atraviesa el espesor del edificio. La postal de Roisin permite comparar este tipo de encuentro antes de las grandes intervenciones del siglo XX.",
+      "facts": [
+        {
+          "text": "Dos aditus maximi abovedados daban acceso a la orchestra.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Portaceli describe intervenciones anteriores en los aditus entre los elementos que condicionaron su proyecto.",
+          "sourceIds": [
+            "teatro-portaceli-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Las plantas archivadas por la Academia permiten comparar los accesos antes de la rehabilitación de los noventa.",
+          "sourceIds": [
+            "teatro-almagro-1979"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "BIVALDI conserva una postal de Roisin de acceso y cávea, datada aproximadamente hacia 1920.",
+          "sourceIds": [
+            "teatro-roisin-1920"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Busca la luz al fondo del paso y la superposición de bóveda, plataforma y gradas. En Fuentes puedes abrir la postal fechada hacia 1920.",
+      "modelNote": "Los pasos son huecos de la geometría. La postal muestra un estado histórico concreto; no fija por sí sola la forma romana original ni los accesos autorizados hoy.",
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-portaceli-1993",
+        "teatro-almagro-1979",
+        "teatro-roisin-1920"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 2,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": 24,
+        "z": -0.8
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": false,
+      "interiorView": true,
+      "closeScale": false,
+      "minDistance": 0.45,
+      "fov": 58,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Consultar la planta y la excavación del teatro",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861",
+            "note": "Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."
+          },
+          {
+            "label": "Ver la planta y los dibujos de Almagro",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
+            "note": "Real Academia de Bellas Artes de San Fernando, serie AA-013; consulta documental."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-orchestra",
+      "title": "Orchestra: el centro del espacio teatral",
+      "label": "Orchestra",
+      "regionId": "cavea",
+      "period": "roman",
+      "coordinate": [
+        -0.27797358,
+        39.67684625
+      ],
+      "coordinates": [
+        -0.27797358,
+        39.67684625
+      ],
+      "intro": "Desciende al centro visual del edificio. Desde esta posición puedes comparar la cercanía de las primeras filas, la amplitud del graderío y la altura del frente que cierra la escena.",
+      "narrative": "Desciende al centro visual del edificio. Desde esta posición puedes comparar la cercanía de las primeras filas, la amplitud del graderío y la altura del frente que cierra la escena.",
+      "facts": [
+        {
+          "text": "Diámetro publicado: 16 m; 22 m incluyendo las dos filas senatoriales.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "El teatro romano reunía público, intérpretes y arquitectura dentro de un espacio abierto al cielo.",
+          "sourceIds": [
+            "teatro-portaceli-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "La tradición teatral fue también vehículo de ideas y representación política, como recuerda el Museo Arqueológico Nacional.",
+          "sourceIds": [
+            "teatro-man-monumento-2026"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Observa la media luna libre, los dos niveles senatoriales y el borde de la tarima. Gira hacia arriba para comparar su escala con la cávea y la cubierta escénica.",
+      "modelNote": "Los diámetros publicados guían la planta. La textura terrosa del espacio central y la piedra clara de sus bordes representan el estado rehabilitado, con acabados simplificados.",
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-portaceli-1993",
+        "teatro-man-monumento-2026",
+        "teatro-fotos-turisme"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 3,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": 0,
+        "z": 3
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver las vistas institucionales del teatro",
+            "url": "https://www.comunitatvalenciana.com/es/valencia/sagunt-sagunto/monumentos/teatro-romano",
+            "note": "Galería de Turisme Comunitat Valenciana. Fecha de toma no publicada."
+          },
+          {
+            "label": "Consultar la planta y la excavación del teatro",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861",
+            "note": "Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-ima-cavea",
+      "title": "Ima cavea: las primeras filas",
+      "label": "Graderío inferior",
+      "regionId": "cavea",
+      "period": "mixed",
+      "coordinate": [
+        -0.27809579,
+        39.6768057
+      ],
+      "coordinates": [
+        -0.27809579,
+        39.6768057
+      ],
+      "intro": "Acércate a las primeras filas y compara el sector central de piedra clara con los flancos de fábrica más irregular. La fotografía de 1969 ayuda a reconocer cuánto cambió la superficie del graderío sin confundir aquel estado con el teatro romano recién construido.",
+      "narrative": "Acércate a las primeras filas y compara el sector central de piedra clara con los flancos de fábrica más irregular. La fotografía de 1969 ayuda a reconocer cuánto cambió la superficie del graderío sin confundir aquel estado con el teatro romano recién construido.",
+      "facts": [
+        {
+          "text": "La ima cavea se describe con seis filas y cuatro cunei.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "La rehabilitación superpuso una concha de piedra caliza al perfil original del graderío.",
+          "sourceIds": [
+            "teatro-portaceli-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Por eso una superficie regular del asiento no debe fecharse automáticamente en época romana.",
+          "sourceIds": [
+            "teatro-portaceli-1993"
+          ],
+          "confidence": "interpretive"
+        },
+        {
+          "text": "La fotografía de septiembre de 1969 muestra una cávea de superficie irregular, anterior a la rehabilitación de Grassi y Portaceli.",
+          "sourceIds": [
+            "teatro-foto-1969"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Sigue una fila hasta su encuentro con el flanco rugoso. Compara también el canto de los asientos con los peldaños de la escalera radial.",
+      "modelNote": "La separación entre revestimiento claro y fábrica rugosa se aproxima a las fotografías. Los límites de cada reparación y el desgaste de cada piedra no se han levantado individualmente.",
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-portaceli-1993",
+        "teatro-foto-1969",
+        "teatro-foto-2014",
+        "teatro-fotos-turisme"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 4,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": -7,
+        "z": 12
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/cavea-1969-villafruela.webp",
+            "width": 925,
+            "height": 612,
+            "kind": "archive",
+            "author": "Daniel VILLAFRUELA",
+            "dateLabel": "septiembre de 1969",
+            "alt": "Cávea descarnada, sendas entre filas y vanos que abren al graderío.",
+            "caption": "Antes de las obras de Grassi y Portaceli, pero no antes de todas las restauraciones. El nombre del archivo dice «amphithéâtre»; es un teatro.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver las vistas institucionales del teatro",
+            "url": "https://www.comunitatvalenciana.com/es/valencia/sagunt-sagunto/monumentos/teatro-romano",
+            "note": "Galería de Turisme Comunitat Valenciana. Fecha de toma no publicada."
+          },
+          {
+            "label": "Ver la planta y los dibujos de Almagro",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
+            "note": "Real Academia de Bellas Artes de San Fernando, serie AA-013; consulta documental."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-media-cavea",
+      "title": "Media cavea: organizar al público",
+      "label": "Graderío intermedio",
+      "regionId": "cavea",
+      "period": "mixed",
+      "coordinate": [
+        -0.27807481,
+        39.67670456
+      ],
+      "coordinates": [
+        -0.27807481,
+        39.67670456
+      ],
+      "intro": "Detén la subida a media altura y recorre el arco con la mirada. Fíjate en cómo cambia la perspectiva sobre la orchestra y en cómo los pasos separan los sectores de asientos.",
+      "narrative": "Detén la subida a media altura y recorre el arco con la mirada. Fíjate en cómo cambia la perspectiva sobre la orchestra y en cómo los pasos separan los sectores de asientos.",
+      "facts": [
+        {
+          "text": "La media cavea tiene ocho filas distribuidas en seis cunei.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Las secciones de Antonio Almagro registran el edificio antes de la intervención de Grassi y Portaceli.",
+          "sourceIds": [
+            "teatro-almagro-1979"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Su fondo gráfico conserva plantas sucesivas del teatro a escala 1:200.",
+          "sourceIds": [
+            "teatro-almagro-1979"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Sigue la escalera radial hasta el corredor horizontal. Compara la continuidad de los asientos claros con las interrupciones y los flancos de fábrica conservada.",
+      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado.",
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-almagro-1979",
+        "teatro-foto-2014"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 5,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": 0,
+        "z": 21
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/cavea-1969-villafruela.webp",
+            "width": 925,
+            "height": 612,
+            "kind": "archive",
+            "author": "Daniel VILLAFRUELA",
+            "dateLabel": "septiembre de 1969",
+            "alt": "Cávea descarnada, sendas entre filas y vanos que abren al graderío.",
+            "caption": "Antes de las obras de Grassi y Portaceli, pero no antes de todas las restauraciones. El nombre del archivo dice «amphithéâtre»; es un teatro.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp",
+            "width": 925,
+            "height": 617,
+            "kind": "archive",
+            "author": "Mike1979 Russia",
+            "dateLabel": "29 de julio de 2014",
+            "alt": "Vista alta de las gradas, ladera, cuerpo escénico claro y cubierta moderna.",
+            "caption": "Panorama del teatro rehabilitado en 2014, con la ladera y el volumen escénico. No muestra las obras de 2026.",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver la planta y los dibujos de Almagro",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
+            "note": "Real Academia de Bellas Artes de San Fernando, serie AA-013; consulta documental."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-summa-cavea",
+      "title": "Summa cavea: ganar altura",
+      "label": "Graderío superior",
+      "regionId": "cavea",
+      "period": "mixed",
+      "coordinate": [
+        -0.27822105,
+        39.67670494
+      ],
+      "coordinates": [
+        -0.27822105,
+        39.67670494
+      ],
+      "intro": "La parte alta ofrece otra lectura del recinto: el escenario se integra en el conjunto y la pendiente se vuelve protagonista. Observa las gradas y luego sus apoyos por el exterior.",
+      "narrative": "La parte alta ofrece otra lectura del recinto: el escenario se integra en el conjunto y la pendiente se vuelve protagonista. Observa las gradas y luego sus apoyos por el exterior.",
+      "facts": [
+        {
+          "text": "La descripción arqueológica distingue nueve filas altas y hasta catorce en los laterales.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "En mayo de 2026 se anunciaron mejoras de evacuación de la cávea superior.",
+          "sourceIds": [
+            "teatro-ivc-obras-2026"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "El aforo de un festival depende también de accesibilidad y seguridad; no mide la capacidad antigua.",
+          "sourceIds": [
+            "teatro-ivc-balance-2026"
+          ],
+          "confidence": "interpretive"
+        }
+      ],
+      "lookFor": "Mira hacia la escena para entender el desnivel; después sigue los vomitorios y el encuentro del graderío con los paños superiores de fábrica.",
+      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación.",
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-ivc-obras-2026",
+        "teatro-ivc-balance-2026",
+        "teatro-casa-arquitectura",
+        "teatro-foto-2014",
+        "teatro-ayto-accesos-2026"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 6,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": -11,
+        "z": 27
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp",
+            "width": 925,
+            "height": 617,
+            "kind": "archive",
+            "author": "Mike1979 Russia",
+            "dateLabel": "29 de julio de 2014",
+            "alt": "Vista alta de las gradas, ladera, cuerpo escénico claro y cubierta moderna.",
+            "caption": "Panorama del teatro rehabilitado en 2014, con la ladera y el volumen escénico. No muestra las obras de 2026.",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Consultar las obras de acceso recibidas en marzo de 2026",
+            "url": "https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/",
+            "note": "Ayuntamiento de Sagunto. Rampas, barandillas y acceso oeste; no confundir con el aditus oriental."
+          },
+          {
+            "label": "Consultar las fotos y planos de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
+            "note": "Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-vomitoria",
+      "title": "Vomitoria y galerías: circular bajo las gradas",
+      "label": "Galerías y vomitoria",
+      "regionId": "cavea",
+      "period": "mixed",
+      "coordinate": [
+        -0.27799476,
+        39.67663815
+      ],
+      "coordinates": [
+        -0.27799476,
+        39.67663815
+      ],
+      "intro": "Mira el graderío como una estructura atravesada por recorridos. Un hueco en las gradas cuenta una historia diferente de la de un asiento: habla de la llegada del público y de la organización del edificio.",
+      "narrative": "Mira el graderío como una estructura atravesada por recorridos. Un hueco en las gradas cuenta una historia diferente de la de un asiento: habla de la llegada del público y de la organización del edificio.",
+      "facts": [
+        {
+          "text": "Las galerías combinan circulación y soporte del graderío.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "La documentación de 2024 incluye nuevas escaleras en vomitorios y reparación de barandillas.",
+          "sourceIds": [
+            "teatro-ivc-obras-2026"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Esas actuaciones fueron comunicadas como ejecutadas, a diferencia de otras mejoras anunciadas para 2026.",
+          "sourceIds": [
+            "teatro-ivc-obras-2026"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Observa la abertura, el espacio bajo el graderío y el corredor al que llega. La fábrica rugosa del entorno y las barandillas claras ayudan a distinguir las capas visibles.",
+      "modelNote": "La geometría permite leer los huecos y el soporte. El detalle de las escaleras y protecciones es aproximado: el IVC documenta actuaciones posteriores a algunas fotografías de referencia.",
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-ivc-obras-2026",
+        "teatro-fotos-turisme"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 7,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": 9.571238,
+        "z": 24.174189
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": false,
+      "interiorView": true,
+      "closeScale": false,
+      "minDistance": 0.45,
+      "fov": 58,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/vomitorio-2011-dorieo.webp",
+            "width": 607,
+            "height": 810,
+            "kind": "archive",
+            "author": "Dorieo",
+            "dateLabel": "6 de enero de 2011",
+            "alt": "Pasaje estrecho de piedra, escalones y un arco oscuro.",
+            "caption": "Un vomitorio fotografiado en 2011. No se asigna a una boca numerada ni se presupone que hoy esté abierto.",
+            "url": "https://commons.wikimedia.org/wiki/File:Vomitorio_del_Teatro_romano_de_Sagunto_01.JPG",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Consultar la planta y la excavación del teatro",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861",
+            "note": "Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."
+          },
+          {
+            "label": "Consultar las fotos y planos de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
+            "note": "Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-portico",
+      "title": "El remate superior y sus preguntas",
+      "label": "Pórtico superior",
+      "regionId": "cavea",
+      "period": "mixed",
+      "coordinate": [
+        -0.27816141,
+        39.67658333
+      ],
+      "coordinates": [
+        -0.27816141,
+        39.67658333
+      ],
+      "intro": "En la parte más alta, sigue los tramos del remate y sus interrupciones. El conjunto conserva una forma menos regular de lo que sugiere un semicírculo perfecto. La apertura del eje y los flancos son tan importantes como los paños que permanecen en pie.",
+      "narrative": "En la parte más alta, sigue los tramos del remate y sus interrupciones. El conjunto conserva una forma menos regular de lo que sugiere un semicírculo perfecto. La apertura del eje y los flancos son tan importantes como los paños que permanecen en pie.",
+      "facts": [
+        {
+          "text": "El pórtico superior se estudia con un diámetro de 79 m y con interrupciones laterales y axial; existe además un segundo anillo exterior.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Los dibujos históricos registran estados diferentes y requieren comparación crítica.",
+          "sourceIds": [
+            "teatro-archivo-coam"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "La exposición de fondos del COAM documenta las vistas del siglo XVI de Van den Wyngaerde.",
+          "sourceIds": [
+            "teatro-archivo-coam"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "En la ladera del lado oeste, los planos EP.10 y EP.11 separan la escalera de mampostería, la pasarela metálica y la boca del anillo exterior. Es un acceso contemporáneo, distinto del aditus antiguo.",
+          "sourceIds": [
+            "teatro-proyecto-accesos-08",
+            "teatro-ayto-accesos-2026"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Busca la interrupción axial, los extremos laterales y los huecos del cierre alto. Compara esa silueta con la fotografía elevada de 2014.",
+      "modelNote": "El remate actual se aproxima con paños separados. El diámetro arqueológico de 79 m corresponde al pórtico estudiado, no a toda la anchura exterior; no se añade una columnata ni un templo hipotético. En el exterior oeste, el encuentro de la pasarela con la roca se interpreta con los planos de obra y el MDT anterior. La maqueta no certifica el estado de apertura ni la accesibilidad de ese paso.",
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-archivo-coam",
+        "teatro-casa-arquitectura",
+        "teatro-foto-2014",
+        "teatro-proyecto-accesos-08",
+        "teatro-icv-mdt-2015",
+        "teatro-ayto-accesos-2026"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 8,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": 0,
+        "z": 36.4
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la planta y los dibujos de Almagro",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
+            "note": "Real Academia de Bellas Artes de San Fernando, serie AA-013; consulta documental."
+          },
+          {
+            "label": "Consultar las fotos y planos de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
+            "note": "Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-tribunalia",
+      "title": "Tribunalia: una posición singular",
+      "label": "Tribunalia",
+      "regionId": "cavea",
+      "period": "roman",
+      "coordinate": [
+        -0.27773732,
+        39.67676678
+      ],
+      "coordinates": [
+        -0.27773732,
+        39.67676678
+      ],
+      "intro": "Desde el lateral, relaciona el paso inferior con el espacio situado sobre él. La posición del espectador forma parte de la arquitectura: cambia tanto la visión de la escena como la presencia dentro del recinto.",
+      "narrative": "Desde el lateral, relaciona el paso inferior con el espacio situado sobre él. La posición del espectador forma parte de la arquitectura: cambia tanto la visión de la escena como la presencia dentro del recinto.",
+      "facts": [
+        {
+          "text": "Los tribunalia se situaban sobre los aditus.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Grassi defendía que la relación entre las partes era esencial para reconocer el edificio teatral romano.",
+          "sourceIds": [
+            "teatro-grassi-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Esa lectura espacial es el argumento del proyecto de restitución, no una prueba de cada alzado perdido.",
+          "sourceIds": [
+            "teatro-grassi-1993"
+          ],
+          "confidence": "interpretive"
+        }
+      ],
+      "lookFor": "Busca el paso abovedado bajo la plataforma y su encuentro con las primeras filas. Observa la diferencia entre el soporte de fábrica y los planos rehechos.",
+      "modelNote": "Se representa la relación entre el aditus y la plataforma lateral. Los acabados siguen la lectura del conjunto rehabilitado; no se añaden asientos ceremoniales ni mobiliario romano supuesto.",
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-grassi-1993",
+        "teatro-casa-arquitectura"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 9,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": 22,
+        "z": 1
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Consultar la planta y la excavación del teatro",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861",
+            "note": "Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."
+          },
+          {
+            "label": "Consultar las fotos y planos de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
+            "note": "Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-proscaenium",
+      "title": "Proscaenium: el espacio de los intérpretes",
+      "label": "Escenario",
+      "regionId": "escena",
+      "period": "mixed",
+      "coordinate": [
+        -0.27792185,
+        39.67691867
+      ],
+      "coordinates": [
+        -0.27792185,
+        39.67691867
+      ],
+      "intro": "Acércate al plano de actuación y mira hacia las gradas. Después levanta la vista: el tablado, la estructura de cubierta y el cierre alto forman el espacio escénico rehabilitado. La parada siguiente acerca la cámara a las exedras y a sus puertas.",
+      "narrative": "Acércate al plano de actuación y mira hacia las gradas. Después levanta la vista: el tablado, la estructura de cubierta y el cierre alto forman el espacio escénico rehabilitado. La parada siguiente acerca la cámara a las exedras y a sus puertas.",
+      "facts": [
+        {
+          "text": "La profundidad publicada del proscaenium es de 6,40 m.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "La obra de 1990–1993 incorporó una cubierta inclinada sobre el escenario.",
+          "sourceIds": [
+            "teatro-proyecto-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Una pasarela ligera permite relacionar la nueva escena con los restos del foso.",
+          "sourceIds": [
+            "teatro-proyecto-1993"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Distingue la tarima, las tres curvas bajas del frente y la madera visible bajo la cubierta. Desde arriba se aprecia la pendiente de su superficie clara.",
+      "modelNote": "El modelo representa la tarima y cubierta contemporáneas. El proyecto usa +1,20 para el escenario respecto a su datum; esta cota no demuestra la altura del tablado romano.",
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-proyecto-1993",
+        "teatro-casa-arquitectura",
+        "teatro-fotos-turisme"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 10,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": 0,
+        "z": -6.2
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Consultar las fotos y planos de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
+            "note": "Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."
+          },
+          {
+            "label": "Ver las vistas institucionales del teatro",
+            "url": "https://www.comunitatvalenciana.com/es/valencia/sagunt-sagunto/monumentos/teatro-romano",
+            "note": "Galería de Turisme Comunitat Valenciana. Fecha de toma no publicada."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-frons-scaenae",
+      "title": "Scaenae frons: reconstruir a partir de fragmentos",
+      "label": "Frente escénico",
+      "regionId": "escena",
+      "period": "mixed",
+      "coordinate": [
+        -0.27789036,
+        39.67696275
+      ],
+      "coordinates": [
+        -0.27789036,
+        39.67696275
+      ],
+      "intro": "Lee el frente de abajo arriba: tres exedras curvas y sus pasos, pilares altos, galerías y un muro de fondo. Los fragmentos expuestos explican la decoración desaparecida. Su presencia no convierte el alzado contemporáneo en una fachada romana conservada.",
+      "narrative": "Lee el frente de abajo arriba: tres exedras curvas y sus pasos, pilares altos, galerías y un muro de fondo. Los fragmentos expuestos explican la decoración desaparecida. Su presencia no convierte el alzado contemporáneo en una fachada romana conservada.",
+      "facts": [
+        {
+          "text": "Los tres órdenes y 17,85 m de alzado son una hipótesis arqueológica de restitución.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "interpretive"
+        },
+        {
+          "text": "El estudio de 2022 analiza basas, tambores, capiteles corintios de hojas lisas y cornisas del museo.",
+          "sourceIds": [
+            "teatro-decoracion-2022"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Algunas piezas presentan muescas de trabajo y superficies preparadas para recibir estuco.",
+          "sourceIds": [
+            "teatro-decoracion-2022"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Las diferencias de dimensiones no permiten asignar siempre cada basa a un orden concreto.",
+          "sourceIds": [
+            "teatro-decoracion-2022"
+          ],
+          "confidence": "interpretive"
+        },
+        {
+          "text": "Los arranques conservados de las valvas permiten restituir en planta tres exedras semicirculares.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Distingue las tres exedras bajas, los dos pilares principales y las galerías del fondo. Sobre la galería, localiza los grupos de fragmentos expuestos; compara su escala con las columnas exentas y con la altura del cuerpo escénico.",
+      "modelNote": "El alzado contemporáneo se apoya en las plantas, secciones y fotografías del proyecto. Los cuatro grupos de piezas en la pared y las dos columnas son representaciones genéricas del antiquarium: no reproducen piezas inventariadas, inscripciones ni una decoración romana completa.",
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-decoracion-2022",
+        "teatro-casa-arquitectura",
+        "teatro-fotos-turisme"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 11,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": 0,
+        "z": -11.8
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Consultar piezas conservadas en el Museo de Sagunto",
+            "url": "https://doi.org/10.1344/IHE2022.135.4",
+            "note": "Inventario de Gómez Robledo (2022), no aspecto original confirmado del frente."
+          },
+          {
+            "label": "Consultar las fotos y planos de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
+            "note": "Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-basilicas",
+      "title": "Los laterales: basílicas y cuerpos de escena",
+      "label": "Laterales de la escena",
+      "regionId": "escena",
+      "period": "mixed",
+      "coordinate": [
+        -0.27758649,
+        39.67685672
+      ],
+      "coordinates": [
+        -0.27758649,
+        39.67685672
+      ],
+      "intro": "Rodea el escenario para entender el edificio que lo envuelve. El exterior alto de ladrillo claro y los cuerpos laterales contrastan con la fábrica de sus apoyos. La pendiente hace que la escena tenga una altura exterior distinta de la que percibes desde la orchestra.",
+      "narrative": "Rodea el escenario para entender el edificio que lo envuelve. El exterior alto de ladrillo claro y los cuerpos laterales contrastan con la fábrica de sus apoyos. La pendiente hace que la escena tenga una altura exterior distinta de la que percibes desde la orchestra.",
+      "facts": [
+        {
+          "text": "Las basílicas laterales y el segundo anillo pertenecen a la reforma de mediados del siglo III.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "El estudio constructivo de 1986 registra un lienzo exterior escénico de 52,75 m y 1,70 m de espesor.",
+          "sourceIds": [
+            "teatro-estructura-1986"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Los muros transversales del cuerpo escénico enlazan dos paramentos apoyados sobre la roca.",
+          "sourceIds": [
+            "teatro-estructura-1986"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "La fotografía de Rjdeadly del 18 de julio de 2015 muestra aberturas en el zócalo de piedra y una pasarela metálica en su encuentro con el volumen rehabilitado.",
+          "sourceIds": [
+            "teatro-foto-2015"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Sigue la pared posterior hasta los volúmenes laterales. Busca las aberturas del zócalo de piedra y la pasarela metálica en su encuentro con el ladrillo superior; compara sus alturas con el desnivel del terreno.",
+      "modelNote": "Se distinguen la fábrica del zócalo, sus huecos y la pasarela de la rehabilitación. Sus dimensiones menores y apoyos son aproximados, contrastados con el alzado norte del proyecto y la fotografía de 2015. Las longitudes de distintos muros publicadas en 1986 y 1993 no se usan como si fueran una sola medida del edificio.",
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-estructura-1986",
+        "teatro-casa-arquitectura",
+        "teatro-foto-2014",
+        "teatro-foto-2015",
+        "teatro-ayto-accesos-2026"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 12,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": 28.5,
+        "z": -14
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/trasera-2015-rjdeadly.webp",
+            "width": 925,
+            "height": 615,
+            "kind": "archive",
+            "author": "Rjdeadly",
+            "dateLabel": "18 de julio de 2015",
+            "alt": "Muro posterior con base de piedra, huecos, pasarelas y volumen claro superior.",
+            "caption": "La trasera antes de las obras exteriores de 2026; los coches son circunstanciales y no se usan como referencia del estado actual.",
+            "url": "https://commons.wikimedia.org/wiki/File:Saguntum_rear_wall_of_theatre.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver figuras del cuerpo escénico y su subsuelo",
+            "url": "https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
+            "note": "Emilia Hernández Hervás (1986). Registra estructuras antes de la intervención actual."
+          },
+          {
+            "label": "Consultar las obras de acceso recibidas en marzo de 2026",
+            "url": "https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/",
+            "note": "Ayuntamiento de Sagunto. Rampas, barandillas y acceso oeste; no confundir con el aditus oriental."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-hyposcaenium",
+      "title": "Hyposcaenium: bajo el escenario",
+      "label": "Foso y telón",
+      "regionId": "subsuelo",
+      "period": "roman",
+      "coordinate": [
+        -0.27803088,
+        39.6769525
+      ],
+      "coordinates": [
+        -0.27803088,
+        39.6769525
+      ],
+      "intro": "Imagina que puedes retirar el plano de actuación para mirar debajo. Esta parada revela la estructura que normalmente queda oculta y la diferencia entre conservar un foso y conocer por completo la maquinaria que funcionaba en él.",
+      "narrative": "Imagina que puedes retirar el plano de actuación para mirar debajo. Esta parada revela la estructura que normalmente queda oculta y la diferencia entre conservar un foso y conocer por completo la maquinaria que funcionaba en él.",
+      "facts": [
+        {
+          "text": "Diecisiete tabiques delimitan dieciséis fosos asociados al aulaeum, el telón.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "La altura original del escenario no puede restituirse con seguridad a partir de los restos.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "interpretive"
+        },
+        {
+          "text": "En el cuerpo escénico se documentan muros de núcleo de hormigón y paramento de caliza local.",
+          "sourceIds": [
+            "teatro-estructura-1986"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Activa Corte y localiza la serie de compartimentos junto al borde del escenario. Compara su escala con la pasarela y con el tablado que se ha retirado.",
+      "modelNote": "Corte retira cubierta y tarima para explicar el subsuelo. La distribución de fosos y restos es esquemática; el estado mostrado no es una fase histórica completa ni una reconstrucción de la maquinaria.",
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-estructura-1986"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 13,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": -10,
+        "z": -5
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "requiresSection": true,
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver figuras del cuerpo escénico y su subsuelo",
+            "url": "https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
+            "note": "Emilia Hernández Hervás (1986). Registra estructuras antes de la intervención actual."
+          },
+          {
+            "label": "Consultar la planta y la excavación del teatro",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861",
+            "note": "Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-cloaca",
+      "title": "El agua bajo la arquitectura",
+      "label": "Cloaca central",
+      "regionId": "subsuelo",
+      "period": "roman",
+      "coordinate": [
+        -0.27793422,
+        39.67690135
+      ],
+      "coordinates": [
+        -0.27793422,
+        39.67690135
+      ],
+      "intro": "Sigue el eje inferior hacia el exterior del edificio. El agua obliga a pensar el monumento en sección: junto a lo que ve el público existen soluciones técnicas que atraviesan sus cimientos.",
+      "narrative": "Sigue el eje inferior hacia el exterior del edificio. El agua obliga a pensar el monumento en sección: junto a lo que ve el público existen soluciones técnicas que atraviesan sus cimientos.",
+      "facts": [
+        {
+          "text": "La cloaca central cruza el hyposcaenium y sale bajo el cuerpo escénico.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "El registro de 1986 describe su salida abovedada y la relación con el muro septentrional.",
+          "sourceIds": [
+            "teatro-estructura-1986"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Los apoyos del escenario resuelven el fuerte descenso de la roca hacia el norte.",
+          "sourceIds": [
+            "teatro-estructura-1986"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Con Corte activo, sigue la conducción bajo la escena y relaciónala con el descenso de la ladera hacia la fachada posterior.",
+      "modelNote": "El trazado es un esquema del drenaje documentado. No permite recorrer una red real ni atribuir a cada tramo la forma o el funcionamiento actuales.",
+      "sourceIds": [
+        "teatro-arqueologia-1993",
+        "teatro-estructura-1986"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 14,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": 0,
+        "z": -4
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "requiresSection": true,
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Consultar la planta y la excavación del teatro",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861",
+            "note": "Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."
+          },
+          {
+            "label": "Ver figuras del cuerpo escénico y su subsuelo",
+            "url": "https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
+            "note": "Emilia Hernández Hervás (1986). Registra estructuras antes de la intervención actual."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-restauracion",
+      "title": "1990–1993: una nueva capa de arquitectura",
+      "label": "Leer la rehabilitación",
+      "regionId": "presente",
+      "period": "contemporary",
+      "coordinate": [
+        -0.27788923,
+        39.67696433
+      ],
+      "coordinates": [
+        -0.27788923,
+        39.67696433
+      ],
+      "intro": "Compara tres documentos: la postal hacia 1920, la fotografía de 1969 y las plantas y fotos de la rehabilitación. Cada uno registra un momento distinto. El teatro anterior a 1990 ya acumulaba reparaciones; su imagen tampoco equivale al edificio romano original.",
+      "narrative": "Compara tres documentos: la postal hacia 1920, la fotografía de 1969 y las plantas y fotos de la rehabilitación. Cada uno registra un momento distinto. El teatro anterior a 1990 ya acumulaba reparaciones; su imagen tampoco equivale al edificio romano original.",
+      "facts": [
+        {
+          "text": "Giorgio Grassi y Manuel Portaceli firmaron la rehabilitación realizada entre 1990 y 1993.",
+          "sourceIds": [
+            "teatro-proyecto-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Portaceli explica la elección de piedra, hormigón y ladrillo, diferenciando las partes nuevas de las antiguas.",
+          "sourceIds": [
+            "teatro-portaceli-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "El proyecto buscaba recuperar la relación entre cávea, escena y ciudad.",
+          "sourceIds": [
+            "teatro-grassi-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "González Moreno-Navarro publicó en 1993 una crítica de su método y resultado.",
+          "sourceIds": [
+            "teatro-debate-1993"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Portaceli recuerda reconstrucciones realizadas entre 1950 y 1974 que ya habían transformado el teatro antes de su proyecto.",
+          "sourceIds": [
+            "teatro-casa-arquitectura"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Activa Leer las capas y compara el revestimiento central, los flancos rugosos y el gran cuerpo escénico. En Fuentes puedes abrir las imágenes anteriores y posteriores a la intervención.",
+      "modelNote": "La escena principal muestra el edificio conservado y rehabilitado. Las imágenes históricas sirven para explicar cambios; no se mezclan en una reconstrucción única ni se ofrece un estado romano completo.",
+      "sourceIds": [
+        "teatro-proyecto-1993",
+        "teatro-portaceli-1993",
+        "teatro-grassi-1993",
+        "teatro-debate-1993",
+        "teatro-casa-arquitectura",
+        "teatro-foto-1969",
+        "teatro-roisin-1920",
+        "teatro-foto-2014",
+        "teatro-foto-2015"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 15,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": 0,
+        "z": -12
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/ruina-1870-laurent.webp",
+            "width": 899,
+            "height": 639,
+            "kind": "archive",
+            "author": "Jean Laurent",
+            "dateLabel": "1870",
+            "alt": "Gradas de piedra muy erosionadas, escalera transversal y dos vanos arqueados en un extremo.",
+            "caption": "La ruina vista en 1870, mucho antes de la rehabilitación. No representa el teatro en época romana.",
+            "url": "https://commons.wikimedia.org/wiki/File:1870._Interior_del_Teatro_Romano.jpg",
+            "license": "Dominio público (PDM 1.0)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/cavea-1969-villafruela.webp",
+            "width": 925,
+            "height": 612,
+            "kind": "archive",
+            "author": "Daniel VILLAFRUELA",
+            "dateLabel": "septiembre de 1969",
+            "alt": "Cávea descarnada, sendas entre filas y vanos que abren al graderío.",
+            "caption": "Antes de las obras de Grassi y Portaceli, pero no antes de todas las restauraciones. El nombre del archivo dice «amphithéâtre»; es un teatro.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp",
+            "width": 925,
+            "height": 617,
+            "kind": "archive",
+            "author": "Mike1979 Russia",
+            "dateLabel": "29 de julio de 2014",
+            "alt": "Vista alta de las gradas, ladera, cuerpo escénico claro y cubierta moderna.",
+            "caption": "Panorama del teatro rehabilitado en 2014, con la ladera y el volumen escénico. No muestra las obras de 2026.",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver la postal de L. Roisin",
+            "url": "https://bivaldi.gva.es/es/consulta/registro.cmd?id=11149",
+            "note": "Biblioteca Valenciana, hacia 1920. Fecha aproximada del catálogo."
+          },
+          {
+            "label": "Consultar las fotos y planos de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
+            "note": "Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."
+          },
+          {
+            "label": "Ver el teatro desde la ladera en septiembre de 2026",
+            "url": "https://s2.wklcdn.com/image_78/2344234/285934064/165344501.400x300.jpg",
+            "note": "SANTINEBOT; fecha del recorrido. Se ven la cávea, el cuerpo de escena y el borde de acceso con barandilla."
+          }
+        ]
+      }
+    },
+    {
+      "id": "teatro-vivo",
+      "title": "Un teatro que continúa en uso",
+      "label": "El teatro hoy",
+      "regionId": "presente",
+      "period": "contemporary",
+      "coordinate": [
+        -0.27799608,
+        39.67681476
+      ],
+      "coordinates": [
+        -0.27799608,
+        39.67681476
+      ],
+      "intro": "Termina mirando hacia el escenario. La visita vuelve al presente: un monumento puede seguir recibiendo público y, al mismo tiempo, exigir investigación, cuidado y decisiones sobre cómo hacerlo compatible con su conservación.",
+      "narrative": "Termina mirando hacia el escenario. La visita vuelve al presente: un monumento puede seguir recibiendo público y, al mismo tiempo, exigir investigación, cuidado y decisiones sobre cómo hacerlo compatible con su conservación.",
+      "facts": [
+        {
+          "text": "El balance oficial de Sagunt a Escena 2026 confirma nueve representaciones en el Teatro Romano.",
+          "sourceIds": [
+            "teatro-ivc-balance-2026"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Para esa edición se habilitaron 804 localidades; en 2024 y 2025 eran 608.",
+          "sourceIds": [
+            "teatro-ivc-balance-2026"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "El 24 de febrero de 2026 se anunció un nuevo Plan Director para teatro y castillo.",
+          "sourceIds": [
+            "teatro-plan-2026"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "La declaración como Monumento Nacional consta en la Gaceta de Madrid de 28 de agosto de 1896.",
+          "sourceIds": [
+            "teatro-man-monumento-2026"
+          ],
+          "confidence": "documented"
+        }
+      ],
+      "lookFor": "Vuelve a la vista completa y compara cómo la cubierta de la escena y la cávea abierta delimitan el recinto. Puedes regresar libremente a cualquier parada.",
+      "modelNote": "El modelo recoge la arquitectura estable documentada. No fija una escenografía ni reproduce cada silla de un festival; 804 es el aforo comunicado para la edición de 2026.",
+      "sourceIds": [
+        "teatro-ivc-balance-2026",
+        "teatro-plan-2026",
+        "teatro-man-monumento-2026",
+        "teatro-fotos-turisme",
+        "teatro-ayto-accesos-2026"
+      ],
+      "confidence": "documented",
+      "coordinateConfidence": "approximate",
+      "coordinateMethod": "Foco interpretativo sobre planta cartográfica: centro ajustado al arco OSM y giro de −0,5027 rad; posición relativa coherente con el modelo. No es una medición topográfica del elemento.",
+      "osmIds": [],
+      "order": 16,
+      "readingMinutes": 2,
+      "modelLocal": {
+        "x": 0,
+        "z": 7
+      },
+      "coordinateSourceIds": [
+        "teatro-osm",
+        "teatro-almagro-1979",
+        "teatro-casa-arquitectura"
+      ],
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el teatro en uso durante la edición de 2026",
+            "url": "https://ivc.gva.es/es/ivc/noticias-ivc/sagunt-a-escena-reune-a-cerca-de-11000-espectadores-en-su-43-edicion",
+            "note": "Balance del Institut Valencià de Cultura. No se deduce un aforo antiguo."
+          },
+          {
+            "label": "Ver el teatro desde la ladera en septiembre de 2026",
+            "url": "https://s2.wklcdn.com/image_78/2344234/285934064/165344501.400x300.jpg",
+            "note": "SANTINEBOT; fecha del recorrido. Se ven la cávea, el cuerpo de escena y el borde de acceso con barandilla."
+          },
+          {
+            "label": "Consultar las obras de acceso recibidas en marzo de 2026",
+            "url": "https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/",
+            "note": "Ayuntamiento de Sagunto. Rampas, barandillas y acceso oeste; no confundir con el aditus oriental."
+          }
+        ]
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "id": "fundacion",
+      "date": "Siglo I d. C.",
+      "title": "Claudio y Nerón",
+      "text": "Horquilla propuesta a partir de la excavación; no se fija un año de inauguración.",
+      "sourceIds": [
+        "teatro-arqueologia-1993"
+      ],
+      "period": "roman",
+      "confidence": "interpretive"
+    },
+    {
+      "id": "reforma",
+      "date": "Mediados del siglo III",
+      "title": "Ampliar y reorganizar",
+      "text": "Se incorporan basílicas y otro anillo de circulación.",
+      "sourceIds": [
+        "teatro-arqueologia-1993"
+      ],
+      "period": "roman",
+      "confidence": "documented"
+    },
+    {
+      "id": "dibujos",
+      "date": "Siglo XVI",
+      "title": "El teatro dibujado",
+      "text": "Las vistas de Van den Wyngaerde forman parte del archivo gráfico usado para estudiar la transformación del monumento.",
+      "sourceIds": [
+        "teatro-archivo-coam"
+      ],
+      "period": "modern",
+      "confidence": "documented"
+    },
+    {
+      "id": "ilustracion",
+      "date": "1702–1735",
+      "title": "Describir, medir y publicar",
+      "text": "La carta de Manuel Martí y el plano de José Manuel Minyana se incorporaron a la publicación de 1735. Son testimonios históricos que deben contrastarse.",
+      "sourceIds": [
+        "teatro-archivo-coam"
+      ],
+      "period": "modern",
+      "confidence": "documented"
+    },
+    {
+      "id": "proteccion",
+      "date": "1896",
+      "title": "Monumento Nacional",
+      "text": "La Gaceta de Madrid del 28 de agosto publicó la declaración. El MAN conmemoró su 130.º aniversario en 2026.",
+      "sourceIds": [
+        "teatro-man-monumento-2026"
+      ],
+      "period": "modern",
+      "confidence": "documented"
+    },
+    {
+      "id": "postal-roisin",
+      "date": "Hacia 1920",
+      "title": "Una vista anterior a las grandes obras",
+      "text": "La postal de L. Roisin conserva el aspecto del acceso y la cávea. BIVALDI mantiene su datación aproximada y su procedencia.",
+      "sourceIds": [
+        "teatro-roisin-1920"
+      ],
+      "period": "modern",
+      "confidence": "documented"
+    },
+    {
+      "id": "restauraciones",
+      "date": "Décadas de 1930–1970",
+      "title": "Consolidaciones del siglo XX",
+      "text": "Las consolidaciones preceden a la intervención de Grassi y Portaceli. La memoria de Portaceli destaca las reconstrucciones de 1950–1974; una imagen anterior a 1990 ya puede mostrar restauraciones.",
+      "sourceIds": [
+        "teatro-portaceli-1993",
+        "teatro-casa-arquitectura"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
+      "id": "foto-1969",
+      "date": "Septiembre de 1969",
+      "title": "El graderío antes de Grassi y Portaceli",
+      "text": "Daniel Villafruela fotografía la cávea de superficie irregular. La fecha identifica ese estado concreto, que ya incluía intervenciones del siglo XX.",
+      "sourceIds": [
+        "teatro-foto-1969",
+        "teatro-casa-arquitectura"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
+      "id": "levantamiento",
+      "date": "1979",
+      "title": "Medir el edificio",
+      "text": "La Academia vincula la serie de plantas y secciones de Almagro a su publicación de 1979. Es documentación del estado previo a la gran rehabilitación, conservada en un archivo posterior.",
+      "sourceIds": [
+        "teatro-almagro-1979"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
+      "id": "propuesta",
+      "date": "1985",
+      "title": "Presentación del proyecto",
+      "text": "La muestra documental del COAM sitúa en 1985 la presentación de la propuesta de Grassi y Portaceli.",
+      "sourceIds": [
+        "teatro-archivo-coam"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
+      "id": "rehabilitacion",
+      "date": "1990–1993",
+      "title": "Recuperar el espacio teatral",
+      "text": "La obra de Grassi y Portaceli configura el gran volumen escénico y la imagen de la cávea que caracteriza la intervención contemporánea.",
+      "sourceIds": [
+        "teatro-proyecto-1993",
+        "teatro-portaceli-1993",
+        "teatro-casa-arquitectura"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
+      "id": "debate",
+      "date": "1993",
+      "title": "Un debate de conservación",
+      "text": "Las memorias de los autores y las críticas publicadas permiten estudiar posiciones distintas sobre la restitución del monumento.",
+      "sourceIds": [
+        "teatro-portaceli-1993",
+        "teatro-grassi-1993",
+        "teatro-debate-1993"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
+      "id": "foto-2014",
+      "date": "Julio de 2014",
+      "title": "La silueta rehabilitada",
+      "text": "Una fotografía desde el castillo muestra la cubierta clara, el volumen escénico, los sectores de grada y la ladera. Es una referencia visual fechada, no una inspección de 2026.",
+      "sourceIds": [
+        "teatro-foto-2014"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
+      "id": "materiales",
+      "date": "2022",
+      "title": "Volver a las piezas",
+      "text": "Un nuevo estudio examina elementos decorativos del Museo de Sagunto y revisa su posible posición en la arquitectura escénica.",
+      "sourceIds": [
+        "teatro-decoracion-2022"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
+      "id": "mantenimiento",
+      "date": "2024",
+      "title": "Accesos y seguridad",
+      "text": "La Generalitat comunicó trabajos en accesos, escaleras de vomitorios, aseos, acometida eléctrica, redes y barandillas.",
+      "sourceIds": [
+        "teatro-ivc-obras-2026"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
+      "id": "director",
+      "date": "Febrero de 2026",
+      "title": "Planificar la conservación",
+      "text": "Se anuncia un Plan Director del teatro y el castillo. El anuncio no acredita la ejecución completa de sus futuras actuaciones.",
+      "sourceIds": [
+        "teatro-plan-2026"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
+      "id": "festival",
+      "date": "Agosto–septiembre de 2026",
+      "title": "Escena y público",
+      "text": "El balance de la 43.ª edición confirma la ampliación a 804 localidades y nueve representaciones en el teatro.",
+      "sourceIds": [
+        "teatro-ivc-balance-2026"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    }
+  ],
+  "sources": [
+    {
+      "id": "teatro-arqueologia-1993",
+      "title": "El teatro romano de Sagunto",
+      "author": "Emilia Hernández, Montserrat López, Ignacio Pascual y Carmen Aranegui",
+      "url": "https://revistas.um.es/car/article/download/68181/65651/283861",
+      "type": "estudio arqueológico",
+      "year": 1993,
+      "locator": "Cuadernos de Arquitectura Romana 2, pp. 25–42; radios y filas pp. 28–30, subsuelo y escena pp. 31–33, restitución decorativa pp. 36–38",
+      "note": "La fase inicial se fecha entre Claudio y Nerón; las restituciones del alzado son hipótesis explícitas.",
+      "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-estructura-1986",
+      "title": "El teatro romano de Sagunto: sistema constructivo del cuerpo escénico, estado de la cuestión",
+      "author": "Emilia Hernández Hervás",
+      "url": "https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
+      "type": "estudio arqueológico",
+      "year": 1986,
+      "locator": "SAGVNTVM 20, pp. 243–256; figs. 1–3 y descripción de subestructuras",
+      "note": "Registro anterior a la rehabilitación de los años noventa. La catalogación alternativa usa la errata «Sangunto»: hdl.handle.net/10550/34981.",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "teatro-decoracion-2022",
+      "title": "Restos de decoración arquitectónica inéditos del teatro romano de Sagunto (s. I a. C.–s. III d. C.): una aproximación",
+      "author": "María Aidé Gómez Robledo",
+      "url": "https://doi.org/10.1344/IHE2022.135.4",
+      "type": "investigación de materiales",
+      "year": 2022,
+      "locator": "Índice Histórico Español 135, pp. 70–82; inventario de basas, fustes, capiteles y cornisas",
+      "note": "Estudia piezas conservadas en el Museo de Sagunto. La datación del título no sustituye la cronología estratigráfica del edificio. Texto de la autora disponible en Academia.edu/100549038.",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "teatro-portaceli-1993",
+      "title": "La rehabilitación del teatro romano de Sagunto",
+      "author": "Manuel Portaceli",
+      "url": "https://revistas.um.es/car/article/download/68281/65731/284251",
+      "type": "memoria del arquitecto",
+      "year": 1993,
+      "locator": "Cuadernos de Arquitectura Romana 2, pp. 43–45",
+      "note": "Fuente primaria de los objetivos y soluciones del proyecto; expresa la posición de uno de sus autores.",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "teatro-grassi-1993",
+      "title": "Un parere sul restauro dei monumenti (a proposito del Teatro di Sagunto)",
+      "author": "Giorgio Grassi",
+      "url": "https://revistas.um.es/car/article/download/68291/65751/284331",
+      "type": "ensayo del arquitecto",
+      "year": 1993,
+      "locator": "Cuadernos de Arquitectura Romana 2, pp. 47–50",
+      "note": "Explica el criterio de restitución espacial y el papel urbano del edificio; no equivale a consenso sobre la intervención.",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "teatro-debate-1993",
+      "title": "Restauración: método y arquitectura (a propósito del Teatro de Sagunto)",
+      "author": "Antoni González Moreno-Navarro",
+      "url": "https://doi.org/10.3989/ic.1993.v45.i428.1121",
+      "type": "crítica de conservación",
+      "year": 1993,
+      "locator": "Informes de la Construcción 45(428), pp. 3–8",
+      "note": "Testimonio crítico contemporáneo, contrapuesto a las memorias de los autores; no se infiere de él el estado judicial actual.",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "teatro-proyecto-1993",
+      "title": "Teatro romano, Sagunto",
+      "author": "Giorgio Grassi y Manuel Portaceli / Arquitectura Viva",
+      "url": "https://arquitecturaviva.com/obras/teatro-romano-sagunto",
+      "type": "ficha del proyecto",
+      "year": 1993,
+      "locator": "Ficha de obra: 1990–1993; fotografías y descripción arquitectónica",
+      "note": "Distingue la cubierta y el nuevo cuerpo escénico de los restos romanos. Las imágenes se consultan como documentación, sin incorporarlas a la aplicación.",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "teatro-almagro-1979",
+      "title": "Plantas y secciones del Teatro romano de Sagunto",
+      "author": "Antonio Almagro Gorbea / Real Academia de Bellas Artes de San Fernando",
+      "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
+      "type": "levantamiento archivado",
+      "year": 1979,
+      "locator": "Serie AA-013_02 a AA-013_10; ficha de Planta 2 AA-013_03, escala 1:200; bibliografía del archivo: SAGVNTVM 14 (1979), pp. 165–179",
+      "note": "La serie registra el edificio anterior a Grassi y Portaceli. Se conserva 1979 según la bibliografía de la ficha del archivo, sin atribuir esa fecha a cada archivo digital. Uso documental; planos no redistribuidos.",
+      "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-archivo-coam",
+      "title": "El teatro de Sagunto. Un recorrido por su historia y su arquitectura",
+      "author": "Biblioteca de la Fundación Arquitectura COAM",
+      "url": "https://www.fundacioncoam.org/media/Default%20Files/fundacion/biblioteca/muestras-fondos/docs/muestras-%20teatro-sagunto.pdf",
+      "type": "catálogo de fondos históricos",
+      "year": 2015,
+      "locator": "Secciones «El teatro en los libros y documentos» y «La intervención de Grassi y Portaceli»",
+      "note": "Se usa para testimonios gráficos y bibliográficos. Sus referencias a resoluciones judiciales no describen necesariamente la situación de 2026.",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "teatro-man-urbanismo-2026",
+      "title": "El teatro romano como icono político urbano: Saguntum",
+      "author": "Carmen Aranegui Gascó / Museo Arqueológico Nacional",
+      "url": "https://www.man.es/man/actividades/cursos-y-conferencias/20260915-teatro-romano-saguntum.html",
+      "type": "institución museística",
+      "year": 2026,
+      "locator": "Conferencia del 15 de septiembre de 2026; presentación del argumento urbano",
+      "note": "Relaciona el teatro con el foro, la ciudad en terrazas y la imagen monumental de Saguntum.",
+      "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-man-monumento-2026",
+      "title": "De la tragedia griega a la comedia romana: el teatro clásico",
+      "author": "Museo Arqueológico Nacional, Ministerio de Cultura",
+      "url": "https://www.man.es/man/exposiciones/vitrina0/20260714-teatro-clasico.html",
+      "type": "institución museística",
+      "year": 2026,
+      "locator": "Vitrina CERO, 14 julio–18 octubre de 2026; referencia a Gaceta de Madrid, 28 agosto de 1896, núm. 241",
+      "note": "Acredita la declaración de Monumento Nacional en 1896. No se reproduce la afirmación turística de ser el primero de España.",
+      "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-ivc-obras-2026",
+      "title": "Cultura impulsa la ampliación del aforo del Teatro Romano y nuevas mejoras en el Conjunto Monumental de Sagunto",
+      "author": "Institut Valencià de Cultura / Generalitat Valenciana",
+      "url": "https://ivc.gva.es/es/escena/cultura-impulsa-la-ampliacion-del-aforo-del-teatro-romano-y-nuevas-mejoras-en-el-conjunto-monumental-de-sagunto",
+      "type": "comunicación institucional",
+      "year": 2026,
+      "locator": "4 de mayo de 2026; actuaciones ejecutadas en 2024 y actuaciones previstas en 2026",
+      "note": "Distinguir obras ya realizadas de actuaciones anunciadas. La previsión de unas 250 plazas no es el resultado final.",
+      "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-ivc-balance-2026",
+      "title": "Sagunt a Escena reúne a cerca de 11.000 espectadores en su 43ª edición",
+      "author": "Institut Valencià de Cultura / Generalitat Valenciana",
+      "url": "https://ivc.gva.es/es/ivc/noticias-ivc/sagunt-a-escena-reune-a-cerca-de-11000-espectadores-en-su-43-edicion",
+      "type": "balance institucional",
+      "year": 2026,
+      "locator": "2 de septiembre de 2026; aforo efectivo, representaciones y balance del festival",
+      "note": "Confirma 804 localidades en la edición de 2026, frente a 608 en 2024–2025. Aforo operativo del festival, no capacidad romana.",
+      "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-plan-2026",
+      "title": "El Ministerio de Cultura elaborará un Plan Director para la actuación integral sobre el Teatro Romano y el Castillo de Sagunto",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://aytosagunto.es/es/actualidad/2026-02-24-el-ministerio-de-cultura-elaborara-un-plan-director-para-la-actuacion-integral-sobre-el-teatro-romano-y-el-castillo-de-sagunto/",
+      "type": "anuncio institucional",
+      "year": 2026,
+      "locator": "24 de febrero de 2026; anuncio de planificación patrimonial",
+      "note": "Se cita exclusivamente el anuncio. La mención de siglo I a. C. de la noticia contradice la datación arqueológica y no se adopta.",
+      "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-osm",
+      "title": "Cartografía del Teatro Romano de Sagunto",
+      "author": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/#map=19/39.67687/-0.27796",
+      "type": "cartografía colaborativa",
+      "year": null,
+      "locator": "Trazas incluidas en cartography.json; ajuste del arco de la cávea y orientación del cuerpo escénico",
+      "note": "Base geográfica, no fuente de atribuciones arqueológicas. Coordenadas de los focos aproximadas, ligadas a la maqueta.",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "teatro-casa-arquitectura",
+      "title": "Restauración y rehabilitación del Teatro Romano de Sagunto",
+      "author": "Manuel Portaceli y Giorgio Grassi / La Casa de la Arquitectura, Ministerio de Vivienda y Agenda Urbana",
+      "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
+      "type": "archivo del proyecto y fotografías de obra",
+      "year": 1993,
+      "locator": "Plantas +2,90, +11,00, +13,70 y +16,40; secciones longitudinales y transversales; alzados este y norte; fotografías de Pepa Balaguer, Manuel Portaceli y Duccio Malagamba",
+      "note": "Base del volumen escénico y la cávea rehabilitados. Las cotas son relativas al proyecto. La ficha no fecha cada fotografía; no acredita por sí sola el estado exacto de noviembre de 2026.",
+      "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-foto-1969",
+      "title": "Teatro de Sagunto, fotografía de septiembre de 1969",
+      "author": "Daniel VILLAFRUELA / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg",
+      "type": "fotografía original fechada",
+      "year": 1969,
+      "locator": "Fecha de toma: septiembre de 1969; archivo original 6240 × 4128; licencia CC BY-SA 4.0",
+      "note": "Documenta el graderío anterior a Grassi y Portaceli, ya afectado por restauraciones previas. El nombre de archivo dice «Amphitéatre»; el edificio es un teatro. Se consulta y enlaza, sin redistribuir la fotografía.",
+      "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-foto-2014",
+      "title": "Teatre Romà de Sagunt 02 — vista desde el castillo",
+      "author": "Mike1979 Russia / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg",
+      "type": "fotografía original fechada",
+      "year": 2014,
+      "locator": "Fecha de toma: 29 de julio de 2014; archivo original 5215 × 3477; licencia CC BY-SA 3.0",
+      "note": "Referencia de silueta, cubierta, sectores del graderío y entorno en 2014. No certifica los detalles modificados después. Se consulta y enlaza, sin redistribuir la fotografía.",
+      "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-roisin-1920",
+      "title": "Teatro Romano de Sagunto — postal de L. Roisin",
+      "author": "L. Roisin / Biblioteca Valenciana Nicolau Primitiu, BIVALDI",
+      "url": "https://bivaldi.gva.es/es/consulta/registro.cmd?id=11149",
+      "type": "fotografía histórica en archivo público",
+      "year": 1920,
+      "locator": "Datación del catálogo: ca. 1920; BV Fondo gráfico, JH38/432; registro 11149",
+      "note": "Vista de acceso y cávea conservada en postal. La fecha es aproximada. BIVALDI marca la imagen como dominio público (PDM); se enlaza el registro original.",
+      "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-fotos-turisme",
+      "title": "Teatro Romano — galería oficial",
+      "author": "Turisme Comunitat Valenciana",
+      "url": "https://www.comunitatvalenciana.com/es/valencia/sagunt-sagunto/monumentos/teatro-romano",
+      "type": "fotografías institucionales",
+      "year": null,
+      "locator": "Galería multimedia: panorámica interior, edificio escénico y exterior",
+      "note": "Contraste visual de materiales, graderíos y cubierta. Fecha de toma no indicada; imágenes consultadas, no redistribuidas. Las cifras divulgativas de aforo y diámetro no sustituyen las medidas arquitectónicas.",
+      "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-entorno-pnoa",
+      "title": "PNOA Máxima Actualidad — ortofoto incorporada al atlas",
+      "author": "Instituto Geográfico Nacional y Centro Nacional de Información Geográfica / PNOA",
+      "url": "https://pnoa.ign.es/web/portal/pnoa-imagen/visualizadores-y-servicios-web",
+      "type": "ortofotografía oficial",
+      "year": null,
+      "locator": "Mosaico servido por https://www.ign.es/wms-inspire/pnoa-ma; ortofoto de referencia incorporada al atlas, consultada el 19 de noviembre de 2026",
+      "note": "Fecha de adquisición de esta imagen no identificada. Las copas se sitúan por lectura visual de la ortofoto; especies, alturas y contornos son interpretados. La fecha de consulta no es la fecha del vuelo. Atribución: obra derivada de IGN/PNOA, CC BY 4.0.",
+      "accessed": "2026-11-19"
+    },
+    {
+      "id": "teatro-foto-2015",
+      "title": "Saguntum rear wall of theatre — muro posterior del teatro",
+      "author": "Rjdeadly / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Saguntum_rear_wall_of_theatre.jpg",
+      "type": "fotografía original fechada",
+      "year": 2015,
+      "locator": "Fecha: 18 de julio de 2015; obra propia; archivo original 2560 × 1703; licencia CC BY-SA 4.0",
+      "note": "Referencia de las aberturas del zócalo de piedra y de la pasarela en el encuentro con el volumen rehabilitado. La fotografía documenta ese estado de 2015; las dimensiones de detalle del modelo son interpretadas. Se consulta y enlaza, sin redistribuir la fotografía.",
+      "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-ayto-accesos-2026",
+      "title": "Recepción de las obras del entorno del Teatro y el Castillo",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/",
+      "type": "comunicación municipal de obra ejecutada",
+      "year": 2026,
+      "locator": "30 de marzo de 2026; calle Vieja del Castillo, rampas, barandillas, trasera y acceso occidental",
+      "note": "Es recepción de obra exterior. La escalera de los contrafuertes del foro es distinta del aditus antiguo. Las fotografías del artículo no identifican por sí solas todas las rampas.",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "teatro-proyecto-accesos-08",
+      "title": "Zona 08 · planta y secciones del acceso oeste",
+      "author": "Ayuntamiento de Sagunto · expediente 8/25-C",
+      "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC%2Fd4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq%2Fr%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+      "type": "planos oficiales de ejecución",
+      "year": 2023,
+      "locator": "D06-II, láminas EP.10 y EP.11, pp. 10–11 del PDF",
+      "note": "Escalera de mampostería, tramo metálico y sección sobre roca. El registro al terreno es aproximado y no sustituye un levantamiento posterior a obra.",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "teatro-icv-mdt-2015",
+      "title": "ICV · modelo digital del terreno LiDAR de 1 m",
+      "author": "Institut Cartogràfic Valencià",
+      "url": "https://datos.gob.es/es/catalogo/a10002983-modelo-digital-del-terreno-mdt-de-lidar-de-1-metro-de-resolucion-de-la-provincia-de-valencia-2015",
+      "type": "relieve medido antes de la intervención",
+      "year": 2015,
+      "locator": "Provincia de Valencia, hoja 0668, EPSG:25830",
+      "note": "Muestras remuestreadas en la reconstrucción local. CC BY 4.0, obra derivada. El vuelo es de 2015: no documenta el acabado ni la cota final de la obra recibida en 2026.",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "methodology": [
+    "Maqueta interpretativa geolocalizada, construida con cartografía, plantas y medidas publicadas. No es fotogrametría ni un levantamiento arqueológico nuevo.",
+    "La escena representa el teatro conservado y rehabilitado, contrastado con plantas y secciones de la intervención, fotografías de 2014 y galerías institucionales. Las fotografías institucionales sin fecha no acreditan un levantamiento del estado exacto de 2026.",
+    "La posición de cada parada es un foco de lectura del modelo, no una coordenada centimétrica del resto ni un itinerario físico de acceso autorizado.",
+    "Se diferencian hechos documentados, propuestas interpretativas y cuestiones debatidas. Una fuente firmada por el autor de una rehabilitación documenta su criterio, no el consenso de toda la disciplina.",
+    "Los cortes y las superficies enterradas son explicaciones espaciales simplificadas. No se reconstruyen mecanismos de madera, policromías ni mobiliario sin evidencia suficiente.",
+    "Las noticias de 2026 se ordenan por fecha: el anuncio de mayo se contrasta con el balance de septiembre. Se incorpora el resultado documentado de 804 plazas del festival, sin trasladarlo a la Antigüedad.",
+    "No se reproduce la afirmación de que el teatro fuera el primer Monumento Nacional de España, ni la errata de siglo I a. C. de una noticia municipal.",
+    "Las fuentes enlazan fotografías anteriores y posteriores a la intervención: Roisin (hacia 1920), Villafruela (septiembre de 1969) y una vista de julio de 2014. La fecha de cada toma se mantiene separada de su digitalización; se consultan en los archivos de origen.",
+    "Las cotas de los planos del proyecto son alturas relativas: ±0,00 para la orchestra, +1,20 para el escenario y +20,20 para la coronación. Se usan para proporciones, sin convertirlas en altitudes geográficas ni en alturas romanas conservadas.",
+    "Los diámetros de los órdenes de asientos y del pórtico no son el diámetro exterior completo. El frente de escena, el muro posterior y sus dependencias tienen límites distintos y se contrastan por separado.",
+    "El entorno utiliza trazados OSM y la ortofoto PNOA incorporada al atlas, consultada el 19 de noviembre de 2026. No se conoce la fecha de adquisición de esa imagen. Las posiciones de copas son aproximaciones visuales y sus especies y alturas son interpretadas."
+  ],
+  "readingLegend": [
+    {
+      "id": "roman",
+      "label": "Arquitectura romana",
+      "color": "#d6bd8b",
+      "note": "Estructuras o trazas arqueológicas identificadas. La forma completa y el acabado pueden ser interpretativos."
+    },
+    {
+      "id": "contemporary",
+      "label": "Rehabilitación contemporánea",
+      "color": "#77b8c7",
+      "note": "Partes y materiales asociados a las intervenciones recientes; se explica especialmente la obra de 1990–1993."
+    },
+    {
+      "id": "mixed",
+      "label": "Encuentro de capas",
+      "color": "#be98d6",
+      "note": "Sectores donde restos, consolidaciones y restituciones se superponen; no admiten una fecha única."
+    },
+    {
+      "id": "interpretation",
+      "label": "Esquema arqueológico",
+      "color": "#929ba0",
+      "note": "Subestructuras expresadas como esquema didáctico; medidas generales documentadas, detalle y alzado aproximados."
+    }
+  ],
+  "confidenceLegend": [
+    {
+      "id": "documented",
+      "label": "Documentado",
+      "note": "El dato aparece explícitamente en la fuente citada."
+    },
+    {
+      "id": "interpretive",
+      "label": "Interpretación",
+      "note": "Propuesta razonada, hipótesis o consecuencia de la comparación; admite revisión."
+    },
+    {
+      "id": "disputed",
+      "label": "En debate",
+      "note": "Existe discusión o evidencia insuficiente para escoger una solución como definitiva."
+    }
+  ]
+}

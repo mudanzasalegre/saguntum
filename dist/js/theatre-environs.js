@@ -56,12 +56,83 @@ const ROCK_BEDS=[
  {id:'este',points:[[70,-48],[76,-52],[83,-43],[81,-25],[75,-17],[69,-25]],seed:67}
 ];
 
+// Local resampling of MDT LiDAR 1 m, ICV 2015, sheet 0668 (CC BY 4.0).
+// Centimetres above 85 m. This is pre-work relief, not a 2026 survey.
+const Z08_MDT = [
+ 30,17,17,19,17,18,20,24,26,47,80,114,130,143,148,140,139,149,152,161,160,123,54,6,0,6,7,-11,
+ 31,24,19,24,28,28,31,36,44,66,99,136,156,167,167,159,154,156,168,181,183,163,122,92,88,76,59,37,
+ 34,42,40,37,39,43,43,58,63,93,139,179,183,188,182,175,180,183,191,203,203,192,182,164,152,130,107,86,
+ 40,64,62,60,62,73,82,123,135,167,186,207,201,200,198,204,210,206,212,212,209,198,194,206,200,177,154,135,
+ 58,100,98,97,117,124,144,183,188,199,201,201,201,202,205,208,211,213,216,216,212,203,195,223,235,225,202,186,
+ 89,128,145,148,157,173,179,193,197,200,203,203,203,205,210,212,214,221,222,234,228,223,225,238,260,273,250,237,
+ 134,156,166,169,179,182,193,198,205,213,223,227,215,232,244,241,240,249,263,272,270,259,258,271,284,302,299,290,
+ 158,164,174,186,208,218,220,235,234,253,268,274,270,275,288,290,285,287,302,310,301,290,281,289,309,331,347,343,
+ 172,171,197,230,253,267,274,276,287,298,314,325,328,316,325,331,331,329,333,332,327,317,299,304,329,354,377,387,
+ 207,213,242,266,280,292,300,311,331,331,354,359,353,355,364,365,362,364,374,362,357,343,321,323,353,385,407,419,
+ 254,266,294,299,302,318,328,355,368,366,371,374,376,386,391,387,392,400,414,413,397,366,339,343,372,406,423,438,
+ 288,312,332,328,328,345,376,407,413,397,389,392,394,401,406,411,422,439,455,468,451,417,381,385,406,435,446,460,
+ 330,345,357,357,359,376,406,443,448,437,421,416,434,433,430,430,457,479,496,506,500,479,448,441,465,486,500,516,
+ 362,367,372,374,384,412,439,458,463,457,458,472,495,491,483,485,512,539,543,541,533,525,503,499,513,532,551,579,
+ 377,381,381,388,407,431,456,466,476,484,503,533,553,553,546,548,584,599,596,582,571,563,551,541,554,573,602,639,
+ 385,395,401,422,438,457,465,472,496,525,556,595,617,613,605,600,611,625,628,623,605,612,597,588,597,617,659,702,
+ 403,416,431,454,463,469,476,500,539,568,608,642,659,658,654,648,643,641,651,654,649,656,652,634,652,680,722,765,
+ 430,440,454,466,473,480,495,539,582,611,653,678,688,692,703,702,694,688,694,703,714,733,720,707,720,747,784,829,
+ 460,465,472,473,485,509,541,580,623,644,680,695,702,723,755,755,746,748,762,780,791,801,796,795,796,809,845,892
+];
+const Z08_CONTROLS={"stairStartA":[-57.474,2.564],"stairStartB":[-56.107,4.498],"stairEndA":[-56.487,1.867],"stairEndB":[-55.12,3.8],"toeLandingA":[-55.368,1.137],"toeLandingB":[-54.83,1.898],"walkTurnA":[-54.817,1.087],"walkTurnB":[-54.323,1.786],"existingStairA":[-54.401,0.978],"existingStairB":[-53.913,1.712],"rockLanding":[-57.889,2.981]};
+const Z08_BASE=86.1991832522,Z08_DATUM=88.63; // interpreted metric tie of the lower steel approach
+function zone08Icv(x,z){
+ const u=x+65,v=z+4,i=clamp(Math.floor(u),0,26),j=clamp(Math.floor(v),0,17),k=j*28+i;
+ const dx=clamp(u-i,0,1),dz=clamp(v-j,0,1),mix=THREE.MathUtils.lerp;
+ return 85+.01*mix(mix(Z08_MDT[k],Z08_MDT[k+1],dx),mix(Z08_MDT[k+28],Z08_MDT[k+29],dx),dz);
+}
+const z08Smooth=(x,a,b)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u);};
+export function theatreWestGround(x,z,raw,base=Z08_BASE){
+ if(x<-63||x>-39||z< -2||z>13.5)return raw;
+ const datumShift=base-Z08_BASE;
+ const {station,length}=theatreWestPassageDesign(),{u,v}=station(x,z);
+ const left=Z08_CONTROLS.stairStartA,right=Z08_CONTROLS.stairEndA;
+ const run=Math.hypot(right[0]-left[0],right[1]-left[1]);
+ const ax=(right[0]-left[0])/run,az=(right[1]-left[1])/run;
+ const r=(x-left[0])*ax+(z-left[1])*az,along=(x-left[0])*(-az)+(z-left[1])*ax;
+ // EP.11 B–B: thin deck over a hollow rather than a terrain ramp. The project
+ // section constrains the ground envelope under the grating, not exposed rock detail.
+ const d=Math.min(length+.55,Math.max(-1.25,u));
+ const levels=[[-1.25,-.17],[0,-.25],[1.5,-.51],[3.6,-.62],[6,-.28],[8.5,.36],[10.8,.74],[13,.94],[length+1,1.31]];
+ const i=Math.max(1,levels.findIndex(p=>p[0]>=d)),[a,h]=levels[i-1],[b,j]=levels[i];
+ const floor=Z08_DATUM+THREE.MathUtils.lerp(h,j,(d-a)/(b-a));
+ const deckMask=(1-z08Smooth(Math.abs(v),1.27,3.8))*z08Smooth(u,-3.3,-1.2)*(1-z08Smooth(u,length+.55,length+2.55));
+ // Cap the terrain under the new stone treads without levelling the hillside.
+ const stairMask=z08Smooth(r,-.8,0)*(1-z08Smooth(r,run+.18,run+1.25))*z08Smooth(along,-1.12,-.14)*(1-z08Smooth(along,2.52,3.45));
+ const stairFloor=Z08_DATUM-.145-.83*clamp(r/run,0,1);
+ const local=zone08Icv(x,z),rock=THREE.MathUtils.lerp(local,Math.min(local,floor),deckMask);
+ const constrained=THREE.MathUtils.lerp(rock,Math.min(rock,stairFloor),stairMask);
+ const mask=z08Smooth(x,-63,-58)*(1-z08Smooth(x,-41,-39))*z08Smooth(z,-2,1.0)*(1-z08Smooth(z,11,13.5));
+ return THREE.MathUtils.lerp(raw,constrained+datumShift,mask);
+}
+
+export function theatreWestPassageDesign(){
+  const low=[-56.31,5.52],gate=[-42.0,9.16],length=Math.hypot(gate[0]-low[0],gate[1]-low[1]);
+  const dx=(gate[0]-low[0])/length,dz=(gate[1]-low[1])/length,nx=-dz,nz=dx,ww=1.96;
+  const get=(u,v)=>[low[0]+u*dx+v*nx,low[1]+u*dz+v*nz];
+  const sourceHorizontal=[0,.80,2.28,11.81,14.95],sourceRise=[0,.628,.628,1.70,1.73];
+  const stations=sourceHorizontal.map(t=>t/sourceHorizontal.at(-1)*length);
+  function slope(u){
+   const b=Math.min(stations.length-1,Math.max(1,stations.findIndex(x=>x>=u)));
+   return THREE.MathUtils.lerp(sourceRise[b-1],sourceRise[b],(u-stations[b-1])/(stations[b]-stations[b-1]));
+  }
+  function rise(u){if(u<stations[1])return Math.min(4,Math.floor(u/stations[1]*4)+1)*.157;return slope(u);}
+  const station=(x,z)=>({u:(x-low[0])*dx+(z-low[1])*dz,v:(x-low[0])*nx+(z-low[1])*nz});
+  return{low,gate,length,stations,sourceRise,sourceHorizontal,get,rise,station,ww,datum:Z08_DATUM-Z08_BASE};
+}
+
 export const theatreEnvironsRoadIds=new Set(PATHS.map(p=>p.id));
 export const theatreEnvironsSourceData={frame:SOURCE_FRAME,paths:PATHS,walls:WALLS,adjacentRoads:ADJACENT_ROADS,canopies:CANOPIES,vegetationCoverage:VEGETATION_COVERAGE,rockBeds:ROCK_BEDS};
 export const theatreEnvironsSources=[
  {id:'teatro-osm',url:'https://www.openstreetmap.org/copyright',label:'Trazados de caminos y contención · OpenStreetMap',license:'ODbL 1.0',retrieved:'2026-11-19'},
  {id:'teatro-entorno-pnoa',url:'https://www.ign.es/wms-inspire/pnoa-ma',label:'Mosaico PNOA Máxima Actualidad incorporado al atlas',license:'CC BY 4.0 · IGN/PNOA',retrieved:'2026-11-19',captureDate:null},
  {id:'teatro-foto-2014',url:'https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg',label:'Mike1979 Russia · 29 julio 2014',license:'CC BY-SA 3.0',referenceOnly:true},
+ {id:'teatro-icv-mdt-2015',url:'https://datos.gob.es/es/catalogo/a10002983-modelo-digital-del-terreno-mdt-de-lidar-de-1-metro-de-resolucion-de-la-provincia-de-valencia-2015',label:'ICV · MDT LiDAR 1 m 2015, hoja 0668',license:'CC BY 4.0',retrieved:'2026-12-11'},
  {id:'teatro-fotos-turisme',url:'https://www.comunitatvalenciana.com/es/valencia/sagunt-sagunto/monumentos/teatro-romano',label:'Turisme Comunitat Valenciana · galería del teatro',captureDate:null,referenceOnly:true}
 ];
 
@@ -87,20 +158,21 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
  if(!batch||typeof key!=='function'||typeof localWorld!=='function'||typeof toLocal!=='function'||typeof heightAt!=='function'||!Number.isFinite(base))throw new TypeError('Theatre environs require a batch and the registered theatre frame.');
  const componentKinds={
   'entorno-accesos':'paths','entorno-contencion':'walls','entorno-roca':'natural',
-  'entorno-arbolado':'vegetation','entorno-matorral':'vegetation'
+  'entorno-arbolado':'vegetation','entorno-matorral':'vegetation',
+  'entorno-pasarela-oeste':'paths','entorno-pasarela-oeste-defensas':'furniture','entorno-pasarela-oeste-escalera':'paths'
  };
  const ranges=new Map(),counts=new Map(),snapshots=new WeakMap(),environsBounds=new THREE.Box3();
  const pathPolygons=[],solidPolygons=[],treeExclusions=[],vegetationExclusions=[],qa={
   sourceWayIds:PATHS.map(p=>p.id),sourceRetainingWallIds:WALLS.map(p=>p.id),
   paths:[],walls:[],trees:[],rockPatches:[],rejectedCanopies:[],
   sourceFrame:SOURCE_FRAME,sourceKeys:theatreEnvironsSources.map(s=>s.id),
-  attribution:'© OpenStreetMap contributors · Obra derivada de IGN/PNOA',
+  attribution:'© OpenStreetMap contributors · Obra derivada de IGN/PNOA e ICV (MDT LiDAR 2015, CC BY 4.0)',
   limits:['Trazados OSM; anchuras, huellas y alturas de muros interpretadas.',
    'Copas localizadas visualmente en PNOA; especies y alzados estimados, sin inventario botánico.',
    'Fecha de consulta del mosaico: 19/11/2026; fecha de toma no determinada.',
-   'Roca superficial interpretada sobre el relieve IGN; no se modifica el terreno ni se crea una explanada.',
+   'Roca superficial interpretada sobre IGN y, en zona 08, MDT ICV 2015 ajustado por EP.11. No es un levantamiento posterior a obra.',
    'No se reproduce ni se sustituye arquitectura del castillo.'],
-  terrainPolicy:'No terrain modification; scenery is rebound to the final rendered ground.',
+  terrainPolicy:'Localized terrain correction only in zone 08; other scenery rebound to the rendered ground.',
   vegetationCoverage:{localOutline:VEGETATION_COVERAGE,basis:'Immediate area inspected in supplied PNOA',policy:'Replace generic scattering with registered canopies; this is not a physical boundary.'},
   rebinding:{calls:0,maximumShiftM:0}
  };
@@ -120,7 +192,7 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
  function record(k,count,anchor){
   const start=counts.get(k)||0;counts.set(k,start+count);
   if(!ranges.has(k))ranges.set(k,[]);
-  ranges.get(k).push({start,count,anchor:anchor?{x:anchor[0],z:anchor[1],ground:ground(...anchor)}:null});
+  ranges.get(k).push({start,count,anchor:anchor==='fixed'?'fixed':anchor?{x:anchor[0],z:anchor[1],ground:ground(...anchor)}:null});
  }
  function raw(component,period,material,p,tint=1,anchor=null){
   if(!p.length)return;const k=key(component,period,material);record(k,p.length/3,anchor);batch.raw(k,p,tint);
@@ -154,6 +226,96 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   qa.paths.push(item);plan('entorno-acceso-'+route.id,route.points,'path','contemporary',false);
  }
 
+ // Zona 08 of project EP.10 / EP.11: separate high west approach, NOT
+ // the ancient western aditus. End points are registered against the
+ // situation plan and PNOA. The original ground datum was not published.
+ {
+  const component='entorno-pasarela-oeste',guard='entorno-pasarela-oeste-defensas';
+  const {low,gate,length,stations,sourceRise,sourceHorizontal,get,rise,ww,datum}=theatreWestPassageDesign();
+  const P=(u,v,h)=>{const[x,z]=get(u,v);return[x,h,z];};
+  const deck=[],grate=[],supports=[],railing=[];
+  function box(out,u0,u1,v0,v1,y0,y1,y2=y0,y3=y1){
+   const a=P(u0,v0,y0),b=P(u1,v0,y2),c=P(u1,v1,y2),d=P(u0,v1,y0),A=P(u0,v0,y1),B=P(u1,v0,y3),C=P(u1,v1,y3),D=P(u0,v1,y1);
+   quad(out,A,D,C,B);quad(out,a,b,c,d);quad(out,a,A,B,b);quad(out,d,c,C,D);quad(out,a,d,D,A);quad(out,b,B,C,c);
+  }
+  const n=stations[1]/4,segments=Array.from({length:4},(_,i)=>[n*i,n*(i+1),.157*(i+1),.157*(i+1)]);
+  for(let i=1;i<stations.length-1;i++)segments.push([stations[i],stations[i+1],sourceRise[i],sourceRise[i+1]]);
+  for(const [a,b,y,z] of segments){
+   const ya=datum+y,yb=datum+z;
+   box(deck,a,b,-ww/2,ww/2,ya-.095,ya,yb-.095,yb);
+   for(const v of[-ww/2,ww/2]){
+    box(supports,a,b,v-.03,v+.03,ya-.18,ya-.012,yb-.18,yb-.012);
+    const start=v<0?v:v-.033;
+    box(railing,a,b,start,start+.033,ya+.888,ya+.929,yb+.888,yb+.929);
+    box(railing,a,b,start,start+.031,ya+.055,ya+.095,yb+.055,yb+.095);
+    for(let u=a+.058;u<b-.028;u+=.10){
+     const crossY=datum+THREE.MathUtils.lerp(y,z,(u-a)/(b-a));
+     box(railing,u-.007,u+.007,v-.010,v+.010,crossY+.086,crossY+.892);
+    }
+    if(v<0)box(railing,a,b,v+.036,v+.064,ya+.737,ya+.764,yb+.737,yb+.764);
+   }
+   for(let u=a+.085;u<b-.035;u+=.14){
+    const crossY=datum+THREE.MathUtils.lerp(y,z,(u-a)/(b-a));
+    // Screen-scale suggestion of the galvanized grate; skin underneath is
+    // continuous so neither the floor nor collision depends on tiny slots.
+    box(grate,u,u+.012,-ww*.46,ww*.46,crossY-.003,crossY+.006);
+   }
+  }
+  // The EP.11 upper landing meets the exterior wall. A short metal lip
+  // covers our approximate plan registration without creating a corridor.
+  box(deck,length,length+.50,-ww*.49,ww*.49,datum+1.635,datum+1.73);
+  for(const u of[.64,1.99,4.0,6.1,8.2,10.3,12.4,14.45]){
+   const d=Math.min(u,length-.07);
+   for(const v of[-.72,.72]){
+    const [x,z]=get(d,v),y0=theatreWestGround(x,z,ground(x,z)+base,base)-base-.55;
+    box(supports,d-.042,d+.042,v-.048,v+.048,y0,datum+rise(d)-.095);
+   }
+   const y=datum+rise(d);
+   box(supports,d-.052,d+.052,-ww*.51,ww*.51,y-.215,y-.082);
+  }
+  // Datum from the same registered model as the west arch; do not rebase this
+  // rigid assembly onto the coarser triangle mesh once terrain tessellates.
+  const anchor='fixed';
+  raw(component,'contemporary','rail',deck,.87,anchor);
+  raw(component,'contemporary','rail',grate,.68,anchor);
+  raw(guard,'contemporary','metal',railing,.94,anchor);
+  raw(guard,'contemporary','metal',supports,.83,anchor);
+  const stone='entorno-pasarela-oeste-escalera',stair=[],land=[];
+  const {stairStartA:A,stairStartB:B,stairEndA:C,stairEndB:D,toeLandingA:E,toeLandingB:F,walkTurnA:G,walkTurnB:H,existingStairA:I,existingStairB:J,rockLanding:R}=Z08_CONTROLS;
+  const mix=(a,b,t)=>a.map((v,k)=>THREE.MathUtils.lerp(v,b[k],t));
+  function slab(out,poly,heights,bases){
+   const ps=poly.map(([x,z],i)=>[x,heights[i],z]),qs=poly.map(([x,z],i)=>[x,bases[i],z]);
+   const isClockwise=poly.reduce((q,a,i)=>{const b=poly[(i+1)%poly.length];return q+a[0]*b[1]-b[0]*a[1];},0)>0;
+   if(isClockwise){ps.reverse();qs.reverse();}
+   for(let i=1;i<ps.length-1;i++)out.push(...ps[0],...ps[i],...ps[i+1]);
+   for(let i=0;i<ps.length;i++){const j=(i+1)%ps.length;quad(out,ps[i],qs[i],qs[j],ps[j]);}
+  }
+  function ledge(out,poly,heights){
+   const ys=typeof heights==='number'?poly.map(()=>heights):heights;
+   slab(out,poly,ys,poly.map((p,i)=>Math.min(ys[i]-.24,theatreWestGround(...p,ground(...p)+base,base)-base-.47)));
+  }
+  // Five new masonry risers, aligned across the width of the rectangular
+  // stone flight in EP.10, separate from the existing stair continuing NE.
+  const stoneSteps=[];
+  for(let i=0;i<5;i++){
+   const t=i/5,v=(i+1)/5,poly=[mix(A,C,t),mix(A,C,v),mix(B,D,v),mix(B,D,t)],height=datum-.166*i;
+   ledge(stair,poly,height);stoneSteps.push({corners:poly,top:height});
+  }
+  // Articulated landings only to the plotted existing stair, not a rebuilt
+  // continuation. The small paved lip meets the steel stair at model datum.
+  const lowLevel=datum-.83,near=get(0,-ww/2),far=get(0,ww/2),neck=get(-.88,-.36),outer=get(-.96,.97);
+  ledge(land,[R,A,B,near,neck],[datum-.045,datum,datum,datum,datum-.025]);
+  ledge(land,[neck,near,far,outer],[datum-.025,datum,datum,datum-.04]);
+  ledge(land,[C,E,F,D],lowLevel);ledge(land,[E,G,H,F],[lowLevel,lowLevel-.034,lowLevel-.034,lowLevel]);
+  ledge(land,[G,I,J,H],[lowLevel-.034,lowLevel-.075,lowLevel-.075,lowLevel-.034]);
+  raw(stone,'contemporary','masonry',stair,.82,anchor);
+  raw(stone,'contemporary','concrete',land,.81,anchor);
+  const walkOutline=edgePolygon(low,gate,ww);
+  plan('entorno-pasarela-oeste-08',walkOutline,'path','contemporary',true);
+  plan('entorno-escalera-oeste-08',[A,C,D,B],'path','contemporary',true);
+  qa.westAccess08={label:'Paso exterior oeste · pasarela de la zona 08',low,gate,clearWidth:ww,planLength:14.95,modelLength:length,designRises:sourceRise,designHorizontal:sourceHorizontal,meshGroundDatum:'ICV pre-work MDT and EP.11 relative section, not as-built',connectionCertified:false,
+   modelDatum:datum,stoneSteps,lowerSill:[near,far],ends:[0,length].map(u=>({local:get(u,0),deck:datum+rise(u),ground:theatreWestGround(...get(u,0),ground(...get(u,0))+base,base)-base})),slopeReference:'EP.11 Section BB; D01 p46 of PDF for material. No trace of temporary wooden decking.'};
+ }
  // Only separately mapped external retaining lines are included. Their tops
  // follow the existing slope; all unrecorded wall dimensions are estimates.
  for(const wall of WALLS){
@@ -217,7 +379,8 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
    attr.array.set(snapshot.originals);
    for(const range of items){
     let fixedShift;
-    if(range.anchor){const p=localWorld(range.anchor.x,0,range.anchor.z);fixedShift=finalHeightAt(p.x,p.z)-base-range.anchor.ground;}
+    if(range.anchor==='fixed')fixedShift=0;
+    else if(range.anchor){const p=localWorld(range.anchor.x,0,range.anchor.z);fixedShift=finalHeightAt(p.x,p.z)-base-range.anchor.ground;}
     for(let i=range.start;i<range.start+range.count;i++){
      const p=localWorld(snapshot.originals[i*3],0,snapshot.originals[i*3+2]),delta=range.anchor?fixedShift:finalHeightAt(p.x,p.z)-base-snapshot.oldGround[i];
      if(!Number.isFinite(delta))continue;attr.array[i*3+1]=snapshot.originals[i*3+1]+delta;maximumShift=Math.max(maximumShift,Math.abs(delta));
@@ -236,7 +399,7 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   qa,environsBounds,componentKinds,componentIds:Object.keys(componentKinds),vegetationComponents:['entorno-arbolado','entorno-matorral'],
   roadIds:theatreEnvironsRoadIds,vegetationExclusions,vegetationCoverage,treeExclusions,pathPolygons,solidPolygons,
   claims:[...pathPolygons,...solidPolygons],propMask:{paths:pathPolygons,solids:solidPolygons,vegetation:vegetationExclusions},
-  surfaceHeight:(x,z,raw)=>raw,bindGround,sources:theatreEnvironsSources,
+  surfaceHeight:(x,z,raw)=>{const p=toLocal(x,z);return theatreWestGround(p.x,p.z,raw,base);},bindGround,sources:theatreEnvironsSources,
   architectureClear:(x,z,margin=0)=>{const p=toLocal(x,z);return architectureClear(p.x,p.z,margin);}
  };
  return api;
