@@ -1,0 +1,642 @@
+{
+  "visit": "circo",
+  "scope": "Chromium local, WebGL2 and simulated mobile; no production deployment",
+  "originalHead": "bb58125acd6bc2d7e4cbf61fcdf484e775d28754",
+  "photoLinks": 35,
+  "uniqueLocalImages": 6,
+  "cases": {
+    "atlas": {
+      "resolution": [
+        540,
+        820
+      ],
+      "hops": [
+        {
+          "place": "domus",
+          "stop": "domus-entorno",
+          "hash": "#domus/domus-entorno"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-conjunto",
+          "hash": "#circo/circo-conjunto"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-entorno",
+          "hash": "#domus/domus-entorno"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-conjunto",
+          "hash": "#circo/circo-conjunto"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-entorno",
+          "hash": "#circo/circo-entorno"
+        },
+        {
+          "place": "forum-plaza",
+          "stop": "forum-plaza-conjunto",
+          "hash": "#forum-plaza/forum-plaza-conjunto"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-entorno",
+          "hash": "#circo/circo-entorno"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-acceso",
+          "hash": "#circo/circo-acceso"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-vano",
+          "hash": "#circo/circo-vano"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-historica",
+          "hash": "#circo/circo-historica"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-puerta",
+          "hash": "#circo/circo-puerta"
+        }
+      ],
+      "stops": [
+        {
+          "id": "circo-conjunto",
+          "hash": "#circo/circo-conjunto",
+          "link": "#simulador/circo/circo-conjunto"
+        },
+        {
+          "id": "circo-acceso",
+          "hash": "#circo/circo-acceso",
+          "link": "#simulador/circo/circo-acceso"
+        },
+        {
+          "id": "circo-puerta",
+          "hash": "#circo/circo-puerta",
+          "link": "#simulador/circo/circo-puerta"
+        },
+        {
+          "id": "circo-vano",
+          "hash": "#circo/circo-vano",
+          "link": "#simulador/circo/circo-vano"
+        },
+        {
+          "id": "circo-sillares",
+          "hash": "#circo/circo-sillares",
+          "link": "#simulador/circo/circo-sillares"
+        },
+        {
+          "id": "circo-umbral",
+          "hash": "#circo/circo-umbral",
+          "link": "#simulador/circo/circo-umbral"
+        },
+        {
+          "id": "circo-coronacion",
+          "hash": "#circo/circo-coronacion",
+          "link": "#simulador/circo/circo-coronacion"
+        },
+        {
+          "id": "circo-interior",
+          "hash": "#circo/circo-interior",
+          "link": "#simulador/circo/circo-interior"
+        },
+        {
+          "id": "circo-muros",
+          "hash": "#circo/circo-muros",
+          "link": "#simulador/circo/circo-muros"
+        },
+        {
+          "id": "circo-tribuna",
+          "hash": "#circo/circo-tribuna",
+          "link": "#simulador/circo/circo-tribuna"
+        },
+        {
+          "id": "circo-escaleras",
+          "hash": "#circo/circo-escaleras",
+          "link": "#simulador/circo/circo-escaleras"
+        },
+        {
+          "id": "circo-estratos",
+          "hash": "#circo/circo-estratos",
+          "link": "#simulador/circo/circo-estratos"
+        },
+        {
+          "id": "circo-arena",
+          "hash": "#circo/circo-arena",
+          "link": "#simulador/circo/circo-arena"
+        },
+        {
+          "id": "circo-spina",
+          "hash": "#circo/circo-spina",
+          "link": "#simulador/circo/circo-spina"
+        },
+        {
+          "id": "circo-metae",
+          "hash": "#circo/circo-metae",
+          "link": "#simulador/circo/circo-metae"
+        },
+        {
+          "id": "circo-graderio",
+          "hash": "#circo/circo-graderio",
+          "link": "#simulador/circo/circo-graderio"
+        },
+        {
+          "id": "circo-historica",
+          "hash": "#circo/circo-historica",
+          "link": "#simulador/circo/circo-historica"
+        },
+        {
+          "id": "circo-carceres",
+          "hash": "#circo/circo-carceres",
+          "link": "#simulador/circo/circo-carceres"
+        },
+        {
+          "id": "circo-fases",
+          "hash": "#circo/circo-fases",
+          "link": "#simulador/circo/circo-fases"
+        },
+        {
+          "id": "circo-entorno",
+          "hash": "#circo/circo-entorno",
+          "link": "#simulador/circo/circo-entorno"
+        }
+      ],
+      "presentations": {
+        "circo-acceso": "current",
+        "circo-vano": "cut",
+        "circo-historica": "historical",
+        "circo-puerta": "current"
+      },
+      "gallery": {},
+      "errors": [],
+      "failed": []
+    },
+    "sim": {
+      "resolution": [
+        540,
+        820
+      ],
+      "hops": [
+        {
+          "place": "domus",
+          "stop": "domus-entorno",
+          "hash": "#simulador/domus/domus-entorno"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-conjunto",
+          "hash": "#simulador/circo/circo-conjunto"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-entorno",
+          "hash": "#simulador/domus/domus-entorno"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-conjunto",
+          "hash": "#simulador/circo/circo-conjunto"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-entorno",
+          "hash": "#simulador/circo/circo-entorno"
+        },
+        {
+          "place": "forum-plaza",
+          "stop": "forum-plaza-conjunto",
+          "hash": "#simulador/forum-plaza/forum-plaza-conjunto"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-entorno",
+          "hash": "#simulador/circo/circo-entorno"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-acceso",
+          "hash": "#simulador/circo/circo-acceso"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-vano",
+          "hash": "#simulador/circo/circo-vano"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-historica",
+          "hash": "#simulador/circo/circo-historica"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-puerta",
+          "hash": "#simulador/circo/circo-puerta"
+        }
+      ],
+      "stops": [
+        {
+          "id": "circo-conjunto",
+          "hash": "#simulador/circo/circo-conjunto",
+          "mode": "current",
+          "atlas": "#circo/circo-conjunto",
+          "expected": "current"
+        },
+        {
+          "id": "circo-acceso",
+          "hash": "#simulador/circo/circo-acceso",
+          "mode": "current",
+          "atlas": "#circo/circo-acceso",
+          "expected": "current"
+        },
+        {
+          "id": "circo-puerta",
+          "hash": "#simulador/circo/circo-puerta",
+          "mode": "current",
+          "atlas": "#circo/circo-puerta",
+          "expected": "current"
+        },
+        {
+          "id": "circo-vano",
+          "hash": "#simulador/circo/circo-vano",
+          "mode": "cut",
+          "atlas": "#circo/circo-vano",
+          "expected": "cut"
+        },
+        {
+          "id": "circo-sillares",
+          "hash": "#simulador/circo/circo-sillares",
+          "mode": "cut",
+          "atlas": "#circo/circo-sillares",
+          "expected": "cut"
+        },
+        {
+          "id": "circo-umbral",
+          "hash": "#simulador/circo/circo-umbral",
+          "mode": "cut",
+          "atlas": "#circo/circo-umbral",
+          "expected": "cut"
+        },
+        {
+          "id": "circo-coronacion",
+          "hash": "#simulador/circo/circo-coronacion",
+          "mode": "cut",
+          "atlas": "#circo/circo-coronacion",
+          "expected": "cut"
+        },
+        {
+          "id": "circo-interior",
+          "hash": "#simulador/circo/circo-interior",
+          "mode": "cut",
+          "atlas": "#circo/circo-interior",
+          "expected": "cut"
+        },
+        {
+          "id": "circo-muros",
+          "hash": "#simulador/circo/circo-muros",
+          "mode": "cut",
+          "atlas": "#circo/circo-muros",
+          "expected": "cut"
+        },
+        {
+          "id": "circo-tribuna",
+          "hash": "#simulador/circo/circo-tribuna",
+          "mode": "cut",
+          "atlas": "#circo/circo-tribuna",
+          "expected": "cut"
+        },
+        {
+          "id": "circo-escaleras",
+          "hash": "#simulador/circo/circo-escaleras",
+          "mode": "cut",
+          "atlas": "#circo/circo-escaleras",
+          "expected": "cut"
+        },
+        {
+          "id": "circo-estratos",
+          "hash": "#simulador/circo/circo-estratos",
+          "mode": "cut",
+          "atlas": "#circo/circo-estratos",
+          "expected": "cut"
+        },
+        {
+          "id": "circo-arena",
+          "hash": "#simulador/circo/circo-arena",
+          "mode": "historical",
+          "atlas": "#circo/circo-arena",
+          "expected": "historical"
+        },
+        {
+          "id": "circo-spina",
+          "hash": "#simulador/circo/circo-spina",
+          "mode": "historical",
+          "atlas": "#circo/circo-spina",
+          "expected": "historical"
+        },
+        {
+          "id": "circo-metae",
+          "hash": "#simulador/circo/circo-metae",
+          "mode": "historical",
+          "atlas": "#circo/circo-metae",
+          "expected": "historical"
+        },
+        {
+          "id": "circo-graderio",
+          "hash": "#simulador/circo/circo-graderio",
+          "mode": "historical",
+          "atlas": "#circo/circo-graderio",
+          "expected": "historical"
+        },
+        {
+          "id": "circo-historica",
+          "hash": "#simulador/circo/circo-historica",
+          "mode": "historical",
+          "atlas": "#circo/circo-historica",
+          "expected": "historical"
+        },
+        {
+          "id": "circo-carceres",
+          "hash": "#simulador/circo/circo-carceres",
+          "mode": "historical",
+          "atlas": "#circo/circo-carceres",
+          "expected": "historical"
+        },
+        {
+          "id": "circo-fases",
+          "hash": "#simulador/circo/circo-fases",
+          "mode": "cut",
+          "atlas": "#circo/circo-fases",
+          "expected": "cut"
+        },
+        {
+          "id": "circo-entorno",
+          "hash": "#simulador/circo/circo-entorno",
+          "mode": "current",
+          "atlas": "#circo/circo-entorno",
+          "expected": "current"
+        }
+      ],
+      "presentations": {
+        "circo-acceso": "current",
+        "circo-vano": "cut",
+        "circo-historica": "historical",
+        "circo-puerta": "current"
+      },
+      "gallery": {},
+      "errors": [],
+      "failed": []
+    },
+    "mobile": {
+      "resolution": [
+        375,
+        812
+      ],
+      "hops": [
+        {
+          "place": "domus",
+          "stop": "domus-entorno",
+          "hash": "#domus/domus-entorno"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-conjunto",
+          "hash": "#circo/circo-conjunto"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-entorno",
+          "hash": "#domus/domus-entorno"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-conjunto",
+          "hash": "#circo/circo-conjunto"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-puerta",
+          "hash": "#circo/circo-puerta"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-spina",
+          "hash": "#circo/circo-spina"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-coronacion",
+          "hash": "#circo/circo-coronacion"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-vano",
+          "hash": "#circo/circo-vano"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-acceso",
+          "hash": "#circo/circo-acceso"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-conjunto",
+          "hash": "#circo/circo-conjunto"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-acceso",
+          "hash": "#circo/circo-acceso"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-puerta",
+          "hash": "#circo/circo-puerta"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-vano",
+          "hash": "#circo/circo-vano"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-sillares",
+          "hash": "#circo/circo-sillares"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-umbral",
+          "hash": "#circo/circo-umbral"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-coronacion",
+          "hash": "#circo/circo-coronacion"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-interior",
+          "hash": "#circo/circo-interior"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-muros",
+          "hash": "#circo/circo-muros"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-tribuna",
+          "hash": "#circo/circo-tribuna"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-escaleras",
+          "hash": "#circo/circo-escaleras"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-estratos",
+          "hash": "#circo/circo-estratos"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-arena",
+          "hash": "#circo/circo-arena"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-spina",
+          "hash": "#circo/circo-spina"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-metae",
+          "hash": "#circo/circo-metae"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-graderio",
+          "hash": "#circo/circo-graderio"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-historica",
+          "hash": "#circo/circo-historica"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-carceres",
+          "hash": "#circo/circo-carceres"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-fases",
+          "hash": "#circo/circo-fases"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-entorno",
+          "hash": "#circo/circo-entorno"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-entorno",
+          "hash": "#circo/circo-entorno"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-entorno",
+          "hash": "#circo/circo-entorno"
+        },
+        {
+          "place": "forum-plaza",
+          "stop": "forum-plaza-conjunto",
+          "hash": "#forum-plaza/forum-plaza-conjunto"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-entorno",
+          "hash": "#circo/circo-entorno"
+        }
+      ],
+      "stops": [
+        {
+          "id": "circo-conjunto"
+        },
+        {
+          "id": "circo-acceso"
+        },
+        {
+          "id": "circo-puerta"
+        },
+        {
+          "id": "circo-vano"
+        },
+        {
+          "id": "circo-sillares"
+        },
+        {
+          "id": "circo-umbral"
+        },
+        {
+          "id": "circo-coronacion"
+        },
+        {
+          "id": "circo-interior"
+        },
+        {
+          "id": "circo-muros"
+        },
+        {
+          "id": "circo-tribuna"
+        },
+        {
+          "id": "circo-escaleras"
+        },
+        {
+          "id": "circo-estratos"
+        },
+        {
+          "id": "circo-arena"
+        },
+        {
+          "id": "circo-spina"
+        },
+        {
+          "id": "circo-metae"
+        },
+        {
+          "id": "circo-graderio"
+        },
+        {
+          "id": "circo-historica"
+        },
+        {
+          "id": "circo-carceres"
+        },
+        {
+          "id": "circo-fases"
+        },
+        {
+          "id": "circo-entorno"
+        }
+      ],
+      "presentations": {},
+      "gallery": {
+        "circo-puerta": 2,
+        "circo-spina": 0,
+        "circo-coronacion": 1,
+        "circo-vano-foto-2026-link": 1,
+        "circo-acceso-foto-2026-link": 1
+      },
+      "errors": [],
+      "failed": []
+    }
+  }
+}
