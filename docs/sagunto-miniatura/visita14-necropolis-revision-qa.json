@@ -1,0 +1,449 @@
+{
+  "pass": true,
+  "scope": "Visita 14; rama GitHub, no Site",
+  "simulatorCamera": {
+    "necro-hipogeos": {
+      "state": {
+        "mode": "orbit",
+        "eye": [
+          3511.2805195986425,
+          115.0900458406386,
+          -435.3472785010944
+        ],
+        "target": [
+          3531.938628366334,
+          97.69843384344438,
+          -417.28012025979325
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 53,
+        "targetLift": -0.9945999999996928,
+        "visitPose": true,
+        "untouched": true
+      },
+      "reading": {
+        "place": "necropolis",
+        "stop": "necro-hipogeos",
+        "mode": "current",
+        "section": false,
+        "interior": false,
+        "archFocus": "hipogeos",
+        "inspection": false,
+        "waterCut": null,
+        "contextCut": null
+      },
+      "phase": "current",
+      "heightAGL": 27
+    },
+    "necro-contexto": {
+      "state": {
+        "mode": "orbit",
+        "eye": [
+          3522.289562793785,
+          122.2883557179884,
+          -442.90421965141945
+        ],
+        "target": [
+          3528.15185874291,
+          97.3240073606869,
+          -417.16523450855857
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 57.976570830322174,
+        "targetLift": 0.8721943772332565,
+        "visitPose": true,
+        "untouched": true
+      },
+      "reading": {
+        "place": "necropolis",
+        "stop": "necro-contexto",
+        "mode": "current",
+        "section": false,
+        "interior": false,
+        "archFocus": "hipogeos",
+        "inspection": false,
+        "waterCut": null,
+        "contextCut": null
+      },
+      "phase": "current",
+      "heightAGL": 31
+    },
+    "necro-techo": {
+      "state": {
+        "mode": "orbit",
+        "eye": [
+          3529.3693308113034,
+          107.23733113520979,
+          -422.69177278763607
+        ],
+        "target": [
+          3533.0369338287514,
+          97.23733113520979,
+          -417.4132523845787
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 54.99999999999999,
+        "targetLift": -2.3734000000000037,
+        "visitPose": true,
+        "untouched": true
+      },
+      "reading": {
+        "place": "necropolis",
+        "stop": "necro-techo",
+        "mode": "cut",
+        "section": true,
+        "interior": false,
+        "archFocus": "hipogeos",
+        "inspection": false,
+        "waterCut": null,
+        "contextCut": null
+      },
+      "phase": "cut",
+      "heightAGL": 11
+    },
+    "necro-camara": {
+      "state": {
+        "mode": "orbit",
+        "eye": [
+          3532.2323355548046,
+          98.02385953031471,
+          -417.50861502985464
+        ],
+        "target": [
+          3534.839111513622,
+          97.80385953031471,
+          -417.46792815252195
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 67,
+        "targetLift": -3.4199000000000126,
+        "visitPose": true,
+        "untouched": true
+      },
+      "reading": {
+        "place": "necropolis",
+        "stop": "necro-camara",
+        "mode": "current",
+        "section": false,
+        "interior": true,
+        "archFocus": "hipogeos",
+        "inspection": false,
+        "waterCut": null,
+        "contextCut": null
+      },
+      "phase": "current",
+      "heightAGL": -1
+    },
+    "necro-fosas": {
+      "state": {
+        "mode": "orbit",
+        "eye": [
+          3331.8580064513762,
+          116.86982459736312,
+          -384.5320953760268
+        ],
+        "target": [
+          3332.4378745325353,
+          112.47107023736312,
+          -381.95534102007963
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 54.003874,
+        "targetLift": -0.20577568749725117,
+        "visitPose": true,
+        "untouched": true
+      },
+      "reading": {
+        "place": "necropolis",
+        "stop": "necro-fosas",
+        "mode": "cut",
+        "section": true,
+        "interior": false,
+        "archFocus": "cementerio",
+        "inspection": false,
+        "waterCut": null,
+        "contextCut": null
+      },
+      "phase": "cut",
+      "heightAGL": 5
+    }
+  },
+  "bridge": {
+    "atlas": {
+      "pass": true,
+      "mode": "atlas",
+      "outbound": "#theatre/teatro-conjunto",
+      "returnsToMemoryStop": true,
+      "readings": {
+        "techo": {
+          "selected": "necro-techo",
+          "readingMode": "materials",
+          "mode": "cut",
+          "sector": "hipogeos",
+          "visit": {
+            "tab": "visit",
+            "selected": "necro-techo",
+            "visited": [
+              "necro-contexto",
+              "necro-techo"
+            ],
+            "total": 20,
+            "active": true,
+            "complete": false,
+            "sectionOpen": true,
+            "presentationMode": "current"
+          },
+          "geometry": {
+            "modelVersion": "v21",
+            "surfaceTombs": 12,
+            "coveredCurrentTombs": 9,
+            "representativeChambers": 3,
+            "geographicFocuses": 2,
+            "stops": 20,
+            "meshes": 49,
+            "triangles": 79262,
+            "currentEnclosureArea": 110.689695948,
+            "continuousExcavation": false,
+            "interpretiveGeometry": true,
+            "interiorSurvey": false,
+            "modernMenorahDoor": true,
+            "humanRemains": false,
+            "context": {
+              "sectorSeparationM": 193.55671412077228,
+              "sourceCemeteryAreaM2": 110.68969594822761,
+              "chamberEnvelopeAreaM2": 108,
+              "surfaceAreaM2": 556.5423947387083,
+              "vertices": 720,
+              "triangles": 36151,
+              "pathFragments": 6,
+              "retainedRoads": 4,
+              "retainedBuildings": 3,
+              "newBuildingParts": 0,
+              "retainingWallFragments": 2,
+              "trees": 20,
+              "cypresses": 7,
+              "smallLandscapeDetails": 180,
+              "uncoveredAreaM2": 6.39146756444134e-05,
+              "excessAreaM2": 5.6037794300605885e-05,
+              "triangleOverlapM2": -1.2505552149377763e-12,
+              "sourceBuildingOverlapM2": 2.3499276247834775e-06,
+              "previousPavingOverlapM2": 0,
+              "coreOverlapM2": 0,
+              "castleTheatreOverlapM2": 2.2273494786760135e-07,
+              "mappedWallOverlapM2": 7.787612127740008e-06,
+              "sectorSelectionOverlapM2": 0,
+              "plantCoreOverlapCount": 0,
+              "plantPathOverlapCount": 0,
+              "sourceFootprintsUnmodified": true,
+              "pavementTriangles": 819,
+              "buildingParts": 0,
+              "parentParcels": 0,
+              "courtyards": 0,
+              "preservedCastle": true,
+              "preservedTheatre": true,
+              "preservedPreviousContexts": true,
+              "meshes": 11
+            }
+          }
+        },
+        "camara": {
+          "selected": "necro-camara",
+          "readingMode": "materials",
+          "mode": "current",
+          "sector": "hipogeos",
+          "visit": {
+            "tab": "visit",
+            "selected": "necro-camara",
+            "visited": [
+              "necro-contexto",
+              "necro-techo",
+              "necro-camara"
+            ],
+            "total": 20,
+            "active": true,
+            "complete": false,
+            "sectionOpen": false,
+            "presentationMode": "current"
+          },
+          "geometry": {
+            "modelVersion": "v21",
+            "surfaceTombs": 12,
+            "coveredCurrentTombs": 9,
+            "representativeChambers": 3,
+            "geographicFocuses": 2,
+            "stops": 20,
+            "meshes": 49,
+            "triangles": 79262,
+            "currentEnclosureArea": 110.689695948,
+            "continuousExcavation": false,
+            "interpretiveGeometry": true,
+            "interiorSurvey": false,
+            "modernMenorahDoor": true,
+            "humanRemains": false,
+            "context": {
+              "sectorSeparationM": 193.55671412077228,
+              "sourceCemeteryAreaM2": 110.68969594822761,
+              "chamberEnvelopeAreaM2": 108,
+              "surfaceAreaM2": 556.5423947387083,
+              "vertices": 720,
+              "triangles": 36151,
+              "pathFragments": 6,
+              "retainedRoads": 4,
+              "retainedBuildings": 3,
+              "newBuildingParts": 0,
+              "retainingWallFragments": 2,
+              "trees": 20,
+              "cypresses": 7,
+              "smallLandscapeDetails": 180,
+              "uncoveredAreaM2": 6.39146756444134e-05,
+              "excessAreaM2": 5.6037794300605885e-05,
+              "triangleOverlapM2": -1.2505552149377763e-12,
+              "sourceBuildingOverlapM2": 2.3499276247834775e-06,
+              "previousPavingOverlapM2": 0,
+              "coreOverlapM2": 0,
+              "castleTheatreOverlapM2": 2.2273494786760135e-07,
+              "mappedWallOverlapM2": 7.787612127740008e-06,
+              "sectorSelectionOverlapM2": 0,
+              "plantCoreOverlapCount": 0,
+              "plantPathOverlapCount": 0,
+              "sourceFootprintsUnmodified": true,
+              "pavementTriangles": 819,
+              "buildingParts": 0,
+              "parentParcels": 0,
+              "courtyards": 0,
+              "preservedCastle": true,
+              "preservedTheatre": true,
+              "preservedPreviousContexts": true,
+              "meshes": 11
+            }
+          }
+        },
+        "fosas": {
+          "selected": "necro-fosas",
+          "readingMode": "materials",
+          "mode": "cut",
+          "sector": "cementerio",
+          "visit": {
+            "tab": "visit",
+            "selected": "necro-fosas",
+            "visited": [
+              "necro-contexto",
+              "necro-techo",
+              "necro-camara",
+              "necro-fosas"
+            ],
+            "total": 20,
+            "active": true,
+            "complete": false,
+            "sectionOpen": true,
+            "presentationMode": "current"
+          },
+          "geometry": {
+            "modelVersion": "v21",
+            "surfaceTombs": 12,
+            "coveredCurrentTombs": 9,
+            "representativeChambers": 3,
+            "geographicFocuses": 2,
+            "stops": 20,
+            "meshes": 49,
+            "triangles": 79262,
+            "currentEnclosureArea": 110.689695948,
+            "continuousExcavation": false,
+            "interpretiveGeometry": true,
+            "interiorSurvey": false,
+            "modernMenorahDoor": true,
+            "humanRemains": false,
+            "context": {
+              "sectorSeparationM": 193.55671412077228,
+              "sourceCemeteryAreaM2": 110.68969594822761,
+              "chamberEnvelopeAreaM2": 108,
+              "surfaceAreaM2": 556.5423947387083,
+              "vertices": 720,
+              "triangles": 36151,
+              "pathFragments": 6,
+              "retainedRoads": 4,
+              "retainedBuildings": 3,
+              "newBuildingParts": 0,
+              "retainingWallFragments": 2,
+              "trees": 20,
+              "cypresses": 7,
+              "smallLandscapeDetails": 180,
+              "uncoveredAreaM2": 6.39146756444134e-05,
+              "excessAreaM2": 5.6037794300605885e-05,
+              "triangleOverlapM2": -1.2505552149377763e-12,
+              "sourceBuildingOverlapM2": 2.3499276247834775e-06,
+              "previousPavingOverlapM2": 0,
+              "coreOverlapM2": 0,
+              "castleTheatreOverlapM2": 2.2273494786760135e-07,
+              "mappedWallOverlapM2": 7.787612127740008e-06,
+              "sectorSelectionOverlapM2": 0,
+              "plantCoreOverlapCount": 0,
+              "plantPathOverlapCount": 0,
+              "sourceFootprintsUnmodified": true,
+              "pavementTriangles": 819,
+              "buildingParts": 0,
+              "parentParcels": 0,
+              "courtyards": 0,
+              "preservedCastle": true,
+              "preservedTheatre": true,
+              "preservedPreviousContexts": true,
+              "meshes": 11
+            }
+          }
+        }
+      }
+    },
+    "sim": {
+      "pass": true,
+      "mode": "sim",
+      "outbound": "#simulador/theatre/teatro-conjunto",
+      "returnsToMemoryStop": true,
+      "notes": "Solo continuación virtual; no valida un paso físico."
+    },
+    "mobile": {
+      "pass": true,
+      "mode": "mobile",
+      "outbound": "#theatre/teatro-conjunto",
+      "returnsToMemoryStop": true,
+      "notes": "Solo continuación virtual; no valida un paso físico."
+    }
+  },
+  "mobile": {
+    "pass": true,
+    "viewport": [
+      375,
+      812
+    ],
+    "triangles": 1350,
+    "bytes": 10720,
+    "sha256": "7224c1b8cb6de4f655bc4cf7b1d2a4e822b3388499386ee42d02d848eb11340b",
+    "modes": [
+      "maqueta",
+      "plano",
+      "maqueta"
+    ],
+    "stops": [
+      "necro-conjunto",
+      "necro-hipogeos",
+      "necro-techo"
+    ],
+    "gallery": 2,
+    "simulatorLink": true
+  },
+  "windowSeam": {
+    "pass": true,
+    "crossings": 80,
+    "maxDeltaFromNativeTerrain": 0.04252591480037893,
+    "crossingsOnEachSide": 20,
+    "width": 0.58,
+    "terrainCutUnchanged": [
+      16,
+      12
+    ]
+  }
+}
