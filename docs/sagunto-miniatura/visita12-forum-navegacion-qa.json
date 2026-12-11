@@ -1,0 +1,405 @@
+{
+  "atlas": {
+    "mode": "atlas",
+    "viewport": {
+      "width": 540,
+      "height": 820
+    },
+    "stops": [
+      {
+        "id": "forum-plaza-conjunto",
+        "hash": "#forum-plaza/forum-plaza-conjunto",
+        "peer": "#simulador/forum-plaza/forum-plaza-conjunto"
+      },
+      {
+        "id": "forum-plaza-umbral",
+        "hash": "#forum-plaza/forum-plaza-umbral",
+        "peer": "#simulador/forum-plaza/forum-plaza-umbral"
+      },
+      {
+        "id": "forum-plaza-portico",
+        "hash": "#forum-plaza/forum-plaza-portico",
+        "peer": "#simulador/forum-plaza/forum-plaza-portico"
+      },
+      {
+        "id": "forum-plaza-cloaca",
+        "hash": "#forum-plaza/forum-plaza-cloaca",
+        "peer": "#simulador/forum-plaza/forum-plaza-cloaca"
+      },
+      {
+        "id": "forum-plaza-trinidad",
+        "hash": "#forum-plaza/forum-plaza-trinidad",
+        "peer": "#simulador/forum-plaza/forum-plaza-trinidad"
+      },
+      {
+        "id": "forum-plaza-medianeras",
+        "hash": "#forum-plaza/forum-plaza-medianeras",
+        "peer": "#simulador/forum-plaza/forum-plaza-medianeras"
+      },
+      {
+        "id": "forum-plaza-aljibes",
+        "hash": "#forum-plaza/forum-plaza-aljibes",
+        "peer": "#simulador/forum-plaza/forum-plaza-aljibes"
+      },
+      {
+        "id": "forum-plaza-jardin",
+        "hash": "#forum-plaza/forum-plaza-jardin",
+        "peer": "#simulador/forum-plaza/forum-plaza-jardin"
+      },
+      {
+        "id": "forum-plaza-accesos",
+        "hash": "#forum-plaza/forum-plaza-accesos",
+        "peer": "#simulador/forum-plaza/forum-plaza-accesos"
+      },
+      {
+        "id": "forum-plaza-ciudad-baja",
+        "hash": "#forum-plaza/forum-plaza-ciudad-baja",
+        "peer": "#simulador/forum-plaza/forum-plaza-ciudad-baja"
+      }
+    ],
+    "hops": [
+      {
+        "place": "circo",
+        "stop": "circo-entorno",
+        "hash": "#circo/circo-entorno"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-conjunto",
+        "hash": "#forum-plaza/forum-plaza-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#forum-plaza/forum-plaza-ciudad-baja"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#diana/diana-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#forum-plaza/forum-plaza-ciudad-baja"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-conjunto",
+        "hash": "#forum-plaza/forum-plaza-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-conjunto",
+        "hash": "#forum-plaza/forum-plaza-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-cloaca",
+        "hash": "#forum-plaza/forum-plaza-cloaca"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-aljibes",
+        "hash": "#forum-plaza/forum-plaza-aljibes"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-conjunto",
+        "hash": "#forum-plaza/forum-plaza-conjunto"
+      },
+      {
+        "place": "circo",
+        "stop": "circo-entorno",
+        "hash": "#circo/circo-entorno"
+      }
+    ],
+    "readings": [
+      [
+        "forum-plaza-conjunto",
+        "materials"
+      ],
+      [
+        "forum-plaza-cloaca",
+        "periods"
+      ],
+      [
+        "forum-plaza-aljibes",
+        "materials"
+      ]
+    ],
+    "errors": [],
+    "failed": []
+  },
+  "sim": {
+    "mode": "sim",
+    "viewport": {
+      "width": 540,
+      "height": 820
+    },
+    "stops": [
+      {
+        "id": "forum-plaza-conjunto",
+        "hash": "#simulador/forum-plaza/forum-plaza-conjunto",
+        "peer": "#forum-plaza/forum-plaza-conjunto",
+        "presentation": "current"
+      },
+      {
+        "id": "forum-plaza-umbral",
+        "hash": "#simulador/forum-plaza/forum-plaza-umbral",
+        "peer": "#forum-plaza/forum-plaza-umbral",
+        "presentation": "current"
+      },
+      {
+        "id": "forum-plaza-portico",
+        "hash": "#simulador/forum-plaza/forum-plaza-portico",
+        "peer": "#forum-plaza/forum-plaza-portico",
+        "presentation": "current"
+      },
+      {
+        "id": "forum-plaza-cloaca",
+        "hash": "#simulador/forum-plaza/forum-plaza-cloaca",
+        "peer": "#forum-plaza/forum-plaza-cloaca",
+        "presentation": "current"
+      },
+      {
+        "id": "forum-plaza-trinidad",
+        "hash": "#simulador/forum-plaza/forum-plaza-trinidad",
+        "peer": "#forum-plaza/forum-plaza-trinidad",
+        "presentation": "current"
+      },
+      {
+        "id": "forum-plaza-medianeras",
+        "hash": "#simulador/forum-plaza/forum-plaza-medianeras",
+        "peer": "#forum-plaza/forum-plaza-medianeras",
+        "presentation": "current"
+      },
+      {
+        "id": "forum-plaza-aljibes",
+        "hash": "#simulador/forum-plaza/forum-plaza-aljibes",
+        "peer": "#forum-plaza/forum-plaza-aljibes",
+        "presentation": "current"
+      },
+      {
+        "id": "forum-plaza-jardin",
+        "hash": "#simulador/forum-plaza/forum-plaza-jardin",
+        "peer": "#forum-plaza/forum-plaza-jardin",
+        "presentation": "current"
+      },
+      {
+        "id": "forum-plaza-accesos",
+        "hash": "#simulador/forum-plaza/forum-plaza-accesos",
+        "peer": "#forum-plaza/forum-plaza-accesos",
+        "presentation": "current"
+      },
+      {
+        "id": "forum-plaza-ciudad-baja",
+        "hash": "#simulador/forum-plaza/forum-plaza-ciudad-baja",
+        "peer": "#forum-plaza/forum-plaza-ciudad-baja",
+        "presentation": "current"
+      }
+    ],
+    "hops": [
+      {
+        "place": "circo",
+        "stop": "circo-entorno",
+        "hash": "#simulador/circo/circo-entorno"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-conjunto",
+        "hash": "#simulador/forum-plaza/forum-plaza-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#simulador/forum-plaza/forum-plaza-ciudad-baja"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#simulador/diana/diana-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#simulador/forum-plaza/forum-plaza-ciudad-baja"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-conjunto",
+        "hash": "#simulador/forum-plaza/forum-plaza-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-cloaca",
+        "hash": "#simulador/forum-plaza/forum-plaza-cloaca"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-aljibes",
+        "hash": "#simulador/forum-plaza/forum-plaza-aljibes"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-conjunto",
+        "hash": "#simulador/forum-plaza/forum-plaza-conjunto"
+      },
+      {
+        "place": "circo",
+        "stop": "circo-entorno",
+        "hash": "#simulador/circo/circo-entorno"
+      }
+    ],
+    "readings": [
+      [
+        "forum-plaza-conjunto",
+        "current"
+      ],
+      [
+        "forum-plaza-cloaca",
+        "current"
+      ],
+      [
+        "forum-plaza-aljibes",
+        "current"
+      ]
+    ],
+    "errors": [],
+    "failed": []
+  },
+  "mobile": {
+    "mode": "mobile",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "stops": [
+      {
+        "id": "forum-plaza-conjunto",
+        "hash": "#forum-plaza/forum-plaza-conjunto"
+      },
+      {
+        "id": "forum-plaza-umbral",
+        "hash": "#forum-plaza/forum-plaza-umbral"
+      },
+      {
+        "id": "forum-plaza-portico",
+        "hash": "#forum-plaza/forum-plaza-portico"
+      },
+      {
+        "id": "forum-plaza-cloaca",
+        "hash": "#forum-plaza/forum-plaza-cloaca"
+      },
+      {
+        "id": "forum-plaza-trinidad",
+        "hash": "#forum-plaza/forum-plaza-trinidad"
+      },
+      {
+        "id": "forum-plaza-medianeras",
+        "hash": "#forum-plaza/forum-plaza-medianeras"
+      },
+      {
+        "id": "forum-plaza-aljibes",
+        "hash": "#forum-plaza/forum-plaza-aljibes"
+      },
+      {
+        "id": "forum-plaza-jardin",
+        "hash": "#forum-plaza/forum-plaza-jardin"
+      },
+      {
+        "id": "forum-plaza-accesos",
+        "hash": "#forum-plaza/forum-plaza-accesos"
+      },
+      {
+        "id": "forum-plaza-ciudad-baja",
+        "hash": "#forum-plaza/forum-plaza-ciudad-baja"
+      }
+    ],
+    "hops": [
+      {
+        "place": "circo",
+        "stop": "circo-entorno",
+        "hash": "#circo/circo-entorno"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-conjunto",
+        "hash": "#forum-plaza/forum-plaza-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-conjunto",
+        "hash": "#forum-plaza/forum-plaza-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-umbral",
+        "hash": "#forum-plaza/forum-plaza-umbral"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-portico",
+        "hash": "#forum-plaza/forum-plaza-portico"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-cloaca",
+        "hash": "#forum-plaza/forum-plaza-cloaca"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-trinidad",
+        "hash": "#forum-plaza/forum-plaza-trinidad"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-medianeras",
+        "hash": "#forum-plaza/forum-plaza-medianeras"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-aljibes",
+        "hash": "#forum-plaza/forum-plaza-aljibes"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-jardin",
+        "hash": "#forum-plaza/forum-plaza-jardin"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-accesos",
+        "hash": "#forum-plaza/forum-plaza-accesos"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#forum-plaza/forum-plaza-ciudad-baja"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#diana/diana-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#forum-plaza/forum-plaza-ciudad-baja"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-conjunto",
+        "hash": "#forum-plaza/forum-plaza-conjunto"
+      },
+      {
+        "place": "circo",
+        "stop": "circo-entorno",
+        "hash": "#circo/circo-entorno"
+      }
+    ],
+    "readings": [],
+    "errors": [],
+    "failed": []
+  }
+}

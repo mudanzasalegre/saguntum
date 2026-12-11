@@ -898,7 +898,15 @@
             "note": "Sagunto Turismo, publicada en 2018; fecha de toma no indicada. Permite distinguir el basamento de grandes bloques de las fábricas superpuestas."
           }
         ]
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "forum-plaza",
+          "stop": "forum-plaza-ciudad-baja",
+          "label": "Volver a la Plaça del Fòrum",
+          "note": "Retoma la última parada de la visita 12, sobre la ciudad baja."
+        }
+      ]
     },
     {
       "id": "diana-aparejo",
