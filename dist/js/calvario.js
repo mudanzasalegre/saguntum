@@ -169,11 +169,12 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
   const radius=2.48-i*.32,depth=1.65-i*.31,top=base-.58+i*.20,outline=[];
   for(let j=0;j<=20;j++){const a=j*PI/20;outline.push(f.world(radius*Math.cos(a),-.29-depth*Math.sin(a)));}
   const bottom=Math.min(top-.18,...outline.map(p=>heightAt(p.x,p.z)-.32));
-  flat(b,K('stone'),outline,top,.79+i*.025);
+  flat(b,b.key('peldaños-ermita','hermitage','stone'),outline,top,.79+i*.025);
   const risers=[];for(let j=1;j<outline.length;j++){const a=outline[j-1],c=outline[j];quad(risers,[a.x,bottom,a.z],[c.x,bottom,c.z],[c.x,top,c.z],[a.x,top,a.z]);}
   b.raw(K('stone'),risers,.77+i*.025);qa.entranceSteps.push({index:i,top,bottom,polygon:outline});
  }
  b.finish(core,resources,textures);
+ for(const mesh of core.children)if(mesh.userData.component==='peldaños-ermita')mesh.userData.publicWalkingSurface=true;
  // A repeating painted course retains fine joints at a distance through mipmaps.
  // Each pair of courses occupies 1.12 m vertically; the front's local axis
  // keeps the pattern level around the openings even though the building is rotated.
@@ -213,9 +214,31 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
  for(let across=0;across<divisions;across++){const u=-width/2+across*width/divisions,v=u+width/divisions,pts=[[a.x+a.nx*u,a.z+a.nz*u],[c.x+c.nx*u,c.z+c.nz*u],[c.x+c.nx*v,c.z+c.nz*v],[a.x+a.nx*v,a.z+a.nz*v]],p=[];quad(p,...pts.map(([x,z])=>[x,heightAt(x,z)+.13,z]));rb.raw(R('paving'),p,.96+noise(i*3+across)*.06);}for(const side of[-1,1])pavingSkirt(rb,R('pavingEdge'),{x:a.x+a.nx*width/2*side,z:a.z+a.nz*width/2*side},{x:c.x+c.nx*width/2*side,z:c.z+c.nz*width/2*side},id);if(i%3===0)for(const side of[-1,1]){const p={x:a.x+a.nx*width/2*side,z:a.z+a.nz*width/2*side},q={x:c.x+c.nx*width/2*side,z:c.z+c.nz*width/2*side};rb.beam(R('stone'),[p.x,heightAt(p.x,p.z)+.20,p.z],[q.x,heightAt(q.x,q.z)+.20,q.z],.06,.94,6);}}
  for(const end of[sections[0],sections.at(-1)])for(let across=0;across<4;across++){const u=-width/2+across*width/4,v=u+width/4;pavingSkirt(rb,R('pavingEdge'),{x:end.x+end.nx*u,z:end.z+end.nz*u},{x:end.x+end.nx*v,z:end.z+end.nz*v},id);}
  if(stair){for(let i=1;i<sections.length;i++){const a=sections[i-1],c=sections[i],len=Math.hypot(c.x-a.x,c.z-a.z),y0=heightAt(a.x,a.z),y1=heightAt(c.x,c.z),top=Math.max(y0,y1)+.17,h=Math.abs(y1-y0)+.18;rb.box(R('stone'),(a.x+c.x)/2,top-h/2,(a.z+c.z)/2,len+.025,h,width,-Math.atan2(c.z-a.z,c.x-a.x),.95+noise(i)*.06);}}
- rb.finish(meshGroup,resources,textures);meshGroup.traverse(m=>{if(m.isMesh){pavingBindings.push({mesh:m,source:m.geometry.attributes.position.array.slice()});}});qa.paving.push({id,widthM:width,samples:sections.length,sourcePolyline:points.map(geo),groundClearanceM:.13,stair});return{group:meshGroup,sections};}
+ rb.finish(meshGroup,resources,textures);meshGroup.traverse(m=>{if(m.isMesh){if(id==='explanada'&&m.userData.materialKind==='paving')m.userData.publicWalkingSurface=true;pavingBindings.push({mesh:m,source:m.geometry.attributes.position.array.slice()});}});qa.paving.push({id,widthM:width,samples:sections.length,sourcePolyline:points.map(geo),groundClearanceM:.13,stair});return{group:meshGroup,sections};}
  const main=buildRibbon(route,2.65,'camino');const branch=buildRibbon([route[44],front],3.0,'explanada');
- const paving=new Batch();flat(paving,paving.key('explanada','route','paving'),forecourt,(x,z)=>heightAt(x,z)+.13);for(let i=0;i<forecourt.length;i++)pavingSkirt(paving,paving.key('explanada','route','pavingEdge'),forecourt[i],forecourt[(i+1)%forecourt.length],'explanada',.60);paving.finish(land,resources,textures);for(const mesh of land.children)if(mesh.isMesh)pavingBindings.push({mesh,source:mesh.geometry.attributes.position.array.slice()});
+ // Keep the four observed treads and their existing contour. Only blend
+ // the minimal bit of modelled ground in front of the bottom tread, and
+ // let the walker use the actual top faces rather than the underlying DEM.
+ const paving=new Batch(),courtFaces=[],courtU=40,courtV=24,floor0=qa.entranceSteps[0].top;
+ const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
+ const edgeU=[-5,5],edgeV=[-3.45,-.38];
+ const grade=(u,v)=>{
+  const q=f.world(u,v),outer=heightAt(q.x,q.z)+.13;
+  const along=smooth((v+3.45)/1.49)*(1-smooth((v+1.78)/.58)),across=1-smooth((Math.abs(u)-.82)/1.31);
+  return f.p(u,outer+Math.max(0,floor0-.16-outer)*along*across,v);
+ };
+ for(let i=0;i<courtU;i++)for(let j=0;j<courtV;j++){
+  const u=edgeU[0]+(edgeU[1]-edgeU[0])*i/courtU,U=edgeU[0]+(edgeU[1]-edgeU[0])*(i+1)/courtU;
+  const v=edgeV[0]+(edgeV[1]-edgeV[0])*j/courtV,V=edgeV[0]+(edgeV[1]-edgeV[0])*(j+1)/courtV;
+  quad(courtFaces,grade(u,v),grade(u,V),grade(U,V),grade(U,v));
+ }
+ paving.raw(paving.key('explanada','route','paving'),courtFaces);
+ for(let i=0;i<forecourt.length;i++)pavingSkirt(paving,paving.key('explanada','route','pavingEdge'),forecourt[i],forecourt[(i+1)%forecourt.length],'explanada',.60);
+ paving.finish(land,resources,textures);
+ for(const mesh of land.children)if(mesh.isMesh){
+  if(mesh.userData.component==='explanada'&&mesh.userData.materialKind==='paving')mesh.userData.publicWalkingSurface=true;
+  pavingBindings.push({mesh,source:mesh.geometry.attributes.position.array.slice()});
+ }
  for(const item of record.stairs||[])buildRibbon(item.coordinates.map(ll=>project(...ll)),1.8,'escalera-'+item.id,true);
  // Georeferenced limewashed rubble walls. The shallow relief preserves each
  // course's irregular masonry while the continuous backing prevents pinholes.
@@ -278,7 +301,7 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
   const {materialKind:kind,component}=mesh.userData;
   // Only the tessellated public plaza faces, stair/threshold treads and short
   // link are walkable. Do not treat the white walls or ornaments as decks.
-  if(component==='acceso-pisada'||component==='acceso-enlace'||(component==='acceso'&&['redSetts','pebbleField','borderStone'].includes(kind)))mesh.userData.publicWalkingSurface=true;
+  if(component==='acceso-pisada'||component==='acceso-enlace'||(component==='acceso'&&['redSetts','pebbleField','borderStone'].includes(kind))){mesh.userData.publicWalkingSurface=true;mesh.userData.publicDeckGridOrigin=true;}
   if(kind!=='redSetts'&&kind!=='pebbleField')continue;
   mesh.material.userData.bakeColor=kind==='redSetts'?0xa18a7d:0xb7a58a;
   const pos=mesh.geometry.attributes.position,uv=mesh.geometry.attributes.uv;
