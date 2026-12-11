@@ -1,0 +1,212 @@
+{
+  "check": "Chromium WebGL2; actual forward key; fixed navigation tick; camera/feet observed after each frame.",
+  "worldHeightsNotSurvey": true,
+  "baselineCenterFeetAtTopM": 64.12,
+  "routes": [
+    {
+      "start": [
+        0,
+        -4.3,
+        0,
+        1
+      ],
+      "goalM": -0.66,
+      "crossed": true,
+      "finalV_m": -0.642,
+      "finalFeetY_m": 65.28,
+      "treadHeightsM": [
+        64.2,
+        64.38,
+        64.56,
+        64.74,
+        64.92,
+        65.1,
+        65.28
+      ]
+    },
+    {
+      "start": [
+        0,
+        -0.66,
+        0,
+        -1
+      ],
+      "goalM": -3.65,
+      "crossed": true,
+      "finalV_m": -3.672,
+      "finalFeetY_m": 64.05,
+      "treadHeightsM": [
+        64.2,
+        64.38,
+        64.56,
+        64.74,
+        64.92,
+        65.1,
+        65.28
+      ]
+    },
+    {
+      "start": [
+        0,
+        -0.68,
+        0,
+        1
+      ],
+      "goalM": 0.22,
+      "crossed": false,
+      "finalV_m": -0.309,
+      "finalFeetY_m": 65.28,
+      "treadHeightsM": [
+        65.28
+      ]
+    },
+    {
+      "start": [
+        -1.2,
+        -4.3,
+        0,
+        1
+      ],
+      "goalM": -0.66,
+      "crossed": true,
+      "finalV_m": -0.639,
+      "finalFeetY_m": 65.28,
+      "treadHeightsM": [
+        64.19,
+        64.2,
+        64.38,
+        64.56,
+        64.74,
+        64.92,
+        65.1,
+        65.28
+      ]
+    },
+    {
+      "start": [
+        -0.6,
+        -4.3,
+        0,
+        1
+      ],
+      "goalM": -0.66,
+      "crossed": true,
+      "finalV_m": -0.638,
+      "finalFeetY_m": 65.28,
+      "treadHeightsM": [
+        64.2,
+        64.38,
+        64.56,
+        64.74,
+        64.92,
+        65.1,
+        65.28
+      ]
+    },
+    {
+      "start": [
+        0.6,
+        -4.3,
+        0,
+        1
+      ],
+      "goalM": -0.66,
+      "crossed": true,
+      "finalV_m": -0.657,
+      "finalFeetY_m": 65.28,
+      "treadHeightsM": [
+        64.2,
+        64.21,
+        64.38,
+        64.56,
+        64.74,
+        64.92,
+        65.1,
+        65.28
+      ]
+    },
+    {
+      "start": [
+        1.2,
+        -4.3,
+        0,
+        1
+      ],
+      "goalM": -0.66,
+      "crossed": true,
+      "finalV_m": -0.656,
+      "finalFeetY_m": 65.28,
+      "treadHeightsM": [
+        64.2,
+        64.38,
+        64.56,
+        64.74,
+        64.92,
+        65.1,
+        65.28
+      ]
+    },
+    {
+      "start": [
+        -1.2,
+        -0.66,
+        0,
+        -1
+      ],
+      "goalM": -3.65,
+      "crossed": true,
+      "finalV_m": -3.653,
+      "finalFeetY_m": 64.08,
+      "treadHeightsM": [
+        64.19,
+        64.2,
+        64.38,
+        64.56,
+        64.74,
+        64.92,
+        65.1,
+        65.28
+      ]
+    },
+    {
+      "start": [
+        1.2,
+        -0.66,
+        0,
+        -1
+      ],
+      "goalM": -3.65,
+      "crossed": true,
+      "finalV_m": -3.669,
+      "finalFeetY_m": 64.01,
+      "treadHeightsM": [
+        64.2,
+        64.38,
+        64.56,
+        64.74,
+        64.92,
+        65.1,
+        65.28
+      ]
+    }
+  ],
+  "guideStops": [
+    "sangre-conjunto",
+    "sangre-plaza",
+    "sangre-escalinata",
+    "sangre-portada",
+    "sangre-espadana",
+    "sangre-nave",
+    "sangre-capillas",
+    "sangre-crucero",
+    "sangre-cupula",
+    "sangre-pechinas",
+    "sangre-presbiterio",
+    "sangre-veracruz",
+    "sangre-sacristia",
+    "sangre-museo",
+    "sangre-conservacion",
+    "sangre-entorno"
+  ],
+  "browserErrors": []
+}

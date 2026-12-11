@@ -358,7 +358,11 @@ export function createSangre({record,project=projectDefault,heightAt,visitData={
  const intradosY=r=>domeBase-.05+5.35*Math.sqrt(Math.max(0,1-(r/4.25)**2));
  for(const[k,a]of db.parts){const component=k.split('|')[0];if(!['cartelas-2024','clave-2024'].includes(component))continue;for(let i=0;i<a.p.length;i+=3){const r=Math.hypot(a.p[i]-df.x,a.p[i+2]-df.z);a.p[i+1]+=component==='cartelas-2024'?intradosY(r)-intradosY(2.65)-.085:intradosY(r)-crownY-.035;}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a.p,3));g.computeVertexNormals();a.n=Array.from(g.attributes.normal.array);g.dispose();}
  const roofGroup=new THREE.Group(),vaultGroup=new THREE.Group(),domeInterior=new THREE.Group(),floorCut=new THREE.Group(),museumGroup=new THREE.Group();roofGroup.name='Sangre · cubiertas exteriores desmontables';vaultGroup.name='Sangre · bóvedas desmontables';domeInterior.name='Sangre · intradós restaurado2024';floorCut.name='Sangre · forjado desmontable';museumGroup.name='Sangre · museo, disposición interpretativa';group.add(roofGroup,vaultGroup,domeInterior,floorCut,museumGroup);b.finish(group,resources,textures);rb.finish(roofGroup,resources,textures);vb.finish(vaultGroup,resources,textures);db.finish(domeInterior,resources,textures);cutb.finish(floorCut,resources,textures);mb.finish(museumGroup,resources,textures);
- const meshes=[];group.traverse(m=>{if(m.isMesh&&m.userData.sangreFabric)meshes.push(m);});group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group);
+ const meshes=[];group.traverse(m=>{if(m.isMesh&&m.userData.sangreFabric)meshes.push(m);});
+ // Only the seven outdoor treads and door sill support the pedestrian.
+ // Keep the leaves closed; this does not add a route across the interior.
+ for(const m of meshes)if(['escalinata','umbral'].includes(m.userData.component))m.userData.publicWalkingSurface=true;
+group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group);
  const state={selected:'sangre-conjunto',readingMode:'materials',sectionOpen:false};
  const definitions=[
  ['sangre-conjunto','La Sangre y su plaza',cx,1.0,base+8.6,[20,19,-27],[13,14,-22],['fachada','cupula-azul','escalinata'],'exterior',false,38],
