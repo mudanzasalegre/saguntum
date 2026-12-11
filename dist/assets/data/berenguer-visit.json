@@ -178,7 +178,15 @@
             "note": "Ayuntamiento de Sagunto, publicada el 4 de agosto de 2025; fecha de toma no indicada. Vista oblicua del frente con tres balcones, junto a Santa María."
           }
         ]
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "calvario",
+          "stop": "calvario-estacion-14",
+          "label": "Volver a la última parada del Calvario",
+          "note": "Regresa a la parada anterior en el itinerario virtual."
+        }
+      ]
     },
     {
       "id": "berenguer-portada",
@@ -661,13 +669,14 @@
         }
       ],
       "lookFor": "Observa el descenso y la separación entre espacio subterráneo y patio.",
-      "modelNote": "No se recrean ceremonias, instalación hidráulica ni una fecha de construcción no demostradas.",
+      "modelNote": "La cámara se muestra mediante una sección explicativa. Una crónica de 2024 documenta que un grupo guiado pudo verla, no que se permita bajar ni que el acceso sea habitual.",
       "sourceIds": [
         "bg-turismo",
         "bg-dival",
         "bg-sefarad2020",
         "bg-osm",
-        "bg-catastro"
+        "bg-catastro",
+        "bg-visita2024"
       ],
       "confidence": "disputed",
       "coordinateConfidence": "approximate",
@@ -1437,7 +1446,15 @@
           }
         ],
         "archiveLinks": []
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "sangre",
+          "stop": "sangre-conjunto",
+          "label": "Siguiente visita · 06 Ermita de la Sangre",
+          "note": "Continúa el itinerario virtual; el enlace no afirma una salida física desde el mirador."
+        }
+      ]
     }
   ],
   "regions": [
@@ -1858,6 +1875,15 @@
       "locator": "Toma de 31-08-2011, CC BY-SA 3.0",
       "note": "Referencia para el arco de dovelas y la carpintería; no es levantamiento y no se utiliza como textura.",
       "accessed": "2026-12-11"
+    },
+    {
+      "id": "bg-visita2024",
+      "title": "Crònica de la visita a la Juderia del 18 de febrer de 2024",
+      "author": "Col·lectiu pel Patrimoni Saguntí",
+      "url": "https://pelpatrimonisagunti.blogspot.com/2024/02/cronica-de-la-visita-la-juderia-18-ii-24.html",
+      "type": "crónica de visita guiada",
+      "year": 2024,
+      "locator": "Relato de la visita dentro de la Casa dels Berenguer; no describe un descenso ni un horario habitual."
     }
   ],
   "timeline": [

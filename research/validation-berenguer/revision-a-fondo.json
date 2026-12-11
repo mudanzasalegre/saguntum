@@ -1,0 +1,159 @@
+{
+  "base": "d645e424a50d2de7d998e7a2de4ed853d1f84ba1",
+  "scope": "Browser run of local branch fixture, not the public Site or physical accessibility testing.",
+  "stops": [
+    "berenguer-conjunto",
+    "berenguer-portada",
+    "berenguer-escudo",
+    "berenguer-patio-arcos",
+    "berenguer-logia",
+    "berenguer-escalera",
+    "berenguer-patio-superior",
+    "berenguer-aljibe",
+    "berenguer-boveda",
+    "diana-conjunto",
+    "diana-aparejo",
+    "diana-retorno",
+    "diana-fabricas",
+    "diana-interpretaciones",
+    "berenguer-desvan",
+    "berenguer-anexo",
+    "berenguer-sorolla",
+    "berenguer-mirador"
+  ],
+  "route": {
+    "plan": {
+      "surface": "plan",
+      "orderedStops": 18,
+      "calvarioEntry": true,
+      "backlinkExposed": true,
+      "nextSangre": true,
+      "verifiedSections": [],
+      "errors": []
+    },
+    "mobile": {
+      "surface": "mobile",
+      "orderedStops": 18,
+      "calvarioEntry": true,
+      "backlinkExposed": true,
+      "nextSangre": true,
+      "verifiedSections": [],
+      "errors": []
+    },
+    "sim": {
+      "surface": "sim",
+      "orderedStops": 18,
+      "calvarioEntry": true,
+      "backlinkExposed": true,
+      "nextSangre": true,
+      "verifiedSections": [
+        "berenguer-aljibe",
+        "berenguer-boveda"
+      ],
+      "errors": []
+    },
+    "atlas": {
+      "surface": "atlas3d",
+      "orderedStops": 18,
+      "backlinkExposed": true,
+      "nextSangre": true,
+      "entryMode": "Berenguer direct; earlier transition Calvario 3D and current plan/mobile verified separately",
+      "verifiedSections": [
+        "berenguer-aljibe",
+        "berenguer-boveda"
+      ],
+      "errors": []
+    }
+  },
+  "exteriorWalk": {
+    "safeSamples": 191,
+    "runs": [
+      {
+        "start": [
+          -8.6,
+          -0.63,
+          1,
+          0
+        ],
+        "goal": -3.55,
+        "axis": "u",
+        "crossed": true,
+        "where": {
+          "mode": "walk",
+          "landed": true,
+          "u": -3.539792826907721,
+          "v": -0.628624207075926,
+          "eyeY": 61.34,
+          "floor": 59.64,
+          "direction": 2.940765155237668e-05,
+          "held": true
+        }
+      },
+      {
+        "start": [
+          0,
+          -0.7,
+          0,
+          -1
+        ],
+        "goal": -3.28,
+        "axis": "v",
+        "crossed": true,
+        "where": {
+          "mode": "walk",
+          "landed": true,
+          "u": -9.710401227856769e-05,
+          "v": -3.3019980211142577,
+          "eyeY": 60.7,
+          "floor": 59,
+          "direction": -0.9999999999999999,
+          "held": true
+        }
+      },
+      {
+        "start": [
+          0,
+          -3.25,
+          0,
+          1
+        ],
+        "goal": -0.71,
+        "axis": "v",
+        "crossed": true,
+        "where": {
+          "mode": "walk",
+          "landed": true,
+          "u": -2.0783068795333925e-05,
+          "v": -0.7067233073948855,
+          "eyeY": 61.67,
+          "floor": 59.97,
+          "direction": 0.9999999999999999,
+          "held": true
+        }
+      }
+    ],
+    "walkRestrictedToPublicApproach": true
+  },
+  "photo": {
+    "referencedStops": 17,
+    "embedded": 9,
+    "sourceLinks": 14,
+    "leftUnillustrated": "berenguer-patio-superior"
+  },
+  "inside": {
+    "onlySectionStops": [
+      "berenguer-aljibe",
+      "berenguer-boveda"
+    ],
+    "inspectedPlansNotSurveyed": true,
+    "publicDescentNotAsserted": true,
+    "didNotRebuildUnverifiedGrating": true
+  },
+  "layerLimits": {
+    "sangreEntryExists": true,
+    "calvarioBacklinkExists": true,
+    "dianaSeparateVisitUnmodified": true,
+    "noClaimAnnexPhase2Open": true
+  },
+  "fixedFrameProof": "placeta-steps.json"
+}
