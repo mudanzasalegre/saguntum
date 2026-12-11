@@ -31,7 +31,7 @@ function scope(project){
    assert(objectRay(baseM+heightM*.55,w,widthM*.7).length,'Solid wall around aperture');
    rays+=3;
   }
-  assert(objectRay(base+1.50,w).length,'No undocumented opening in the ground floor in this upper-only change');
+  assert(!objectRay(base+1.50,w).length,'Gallery front stays open at eye height after restoration');
   rays++;
  }
  const ids=model.qa.sourcePreservation.map(x=>x.id);

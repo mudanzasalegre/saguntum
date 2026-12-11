@@ -77,3 +77,5 @@ Esta es una maqueta documentada, no un levantamiento topográfico o fotogramétr
 - [Frente estrecho del nº 17](sagunto-miniatura/visita02-almudin-frente-superior.md): antepechos junto al muro, carpintería de madera y hueco alto diferenciado.
 
 - [Balcones del retorno de Autonomia 8](sagunto-miniatura/visita02-autonomia8-retorno.md): huecos y barandillas en dos cuerpos catastrales sin mover el acceso al Almudín.
+
+- [Soportal de Autonomia 8](sagunto-miniatura/visita02-autonomia8-soportal.md): tramo abierto, dos columnas de piedra, pavimento y paso comprobado.

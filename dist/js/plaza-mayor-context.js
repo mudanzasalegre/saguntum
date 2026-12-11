@@ -164,16 +164,33 @@ function uncoveredRoadCell(cell,masks){
 // Autonomia 8, not the Almudín. Two contiguous street-facing edges
 // registered to Catastro part 4 / part 3 and the municipal PEP p.132.
 const AUTONOMIA8_EAST={
- 'cat-3459610YJ3935H_part4-0':{edge:0,tag:'autonomia-8-este-sur',axis:.47},
- 'cat-3459610YJ3935H_part3-0':{edge:3,tag:'autonomia-8-este-norte',axis:.52},
+ 'cat-3459610YJ3935H_part4-0':{edge:0,tag:'autonomia-8-este-sur',axis:.47,seam:3,columnOffset:.17},
+ 'cat-3459610YJ3935H_part3-0':{edge:3,tag:'autonomia-8-este-norte',axis:.52,seam:0,columnOffset:.11},
 };
+function autonomia8Column(b,x,z,ground,cap,seed){
+ const y=ground(x,z)+.105,height=cap-y;
+ if(height<1.6)return;
+ b.box('stone',x,y+.074,z,.39,.148,.39,0,'#a59881');
+ const rings=[[y+.14,.191],[y+.21,.173],[cap-.30,.15],[cap-.23,.174]];
+ for(let n=0;n<12;n++){
+  const a=(n/12)*2*Math.PI,c=((n+1)/12)*2*Math.PI;
+  const point=([v,r],angle)=>[x+Math.cos(angle)*r,v,z+Math.sin(angle)*r];
+  for(let i=1;i<rings.length;i++)b.quad('stone',point(rings[i-1],a),point(rings[i-1],c),point(rings[i],c),point(rings[i],a),scaleColor('#b2a791',.9+.20*noise(n+seed)));
+ }
+ b.box('stone',x,cap-.167,z,.36,.13,.36,0,'#b9ae98');
+ b.box('stone',x,cap-.057,z,.45,.115,.45,0,'#beb099');
+}
+
 function autonomia8East(b,f,{a,c,l,dx,dz,nx,nz,ya,yc,roof,datum}){
  const levels=[{y:datum+3.46,h:1.88,w:1.18},{y:datum+6.46,h:1.77,w:1.10}],axis=l*f.axis;
  if(l<2.8||datum+8.23>roof-.18)return null;
- const outlines=[[0,ya],[l,yc],[l,roof],[0,roof]],holes=levels.map(({y,h,w})=>[[axis-w/2,y],[axis+w/2,y],[axis+w/2,y+h],[axis-w/2,y+h]]),
+ const soffit=datum+3.22,outlines=[[0,soffit],[l,soffit],[l,roof],[0,roof]],holes=levels.map(({y,h,w})=>[[axis-w/2,y],[axis+w/2,y],[axis+w/2,y+h],[axis-w/2,y+h]]),
   point=(u,y,v=0)=>[a.x+dx*u+nx*v,y,a.z+dz*u+nz*v],plane=p=>new THREE.Vector2(...p),coordinates=[outlines,...holes].flat(),yaw=-Math.atan2(dz,dx);
  const wall='#c17c63',wood='#77523e',iron='#363937',stone='#888880',glazing='#3e4543';
  const box=(kind,u,y,v,w,h,d,tint)=>b.box(kind,...point(u,y,v),w,h,d,yaw,tint);
+ // Ground-floor gallery: preserve the cadastral roof outline and build
+ // the actual open span, lintel and stone support without a solid front.
+ box('wood',l/2,soffit+.036,-.02,l+.015,.152,.175,'#745343');
  for(const ix of THREE.ShapeUtils.triangulateShape(outlines.map(plane),holes.map(h=>h.map(plane))))b.triangle('plaster',...ix.map(i=>point(...coordinates[i])),wall);
  for(let i=0;i<levels.length;i++){
   const {y,h,w}=levels[i],hole=holes[i],back=-.135,reach=.47;
@@ -191,7 +208,7 @@ function autonomia8East(b,f,{a,c,l,dx,dz,nx,nz,ya,yc,roof,datum}){
    for(const v of[.08,.22,.36])box('iron',axis+s*u/2,y+.53,v,.019,.82,.023,iron);
   }
  }
- return {id:f.tag,p:[...point(axis,datum)],normal:[nx,nz],widthM:l,openings:levels.map(({y,h,w})=>({baseM:y,heightM:h,widthM:w})),corniceUnchanged:true};
+ return {id:f.tag,p:[...point(axis,datum)],normal:[nx,nz],widthM:l,openings:levels.map(({y,h,w})=>({baseM:y,heightM:h,widthM:w})),corniceUnchanged:true,soffitM:soffit,column:point(l-f.columnOffset,0,-.06)};
 }
 
 export function createPlazaMayorContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={}}={}){
@@ -201,7 +218,7 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
  const group=new THREE.Group(),grounded=new THREE.Group();group.name='Plaça Major · trama urbana y accesos';grounded.name='Contexto adaptado al terreno final';group.add(grounded);
  const exclusions=[],patches=[],excludedBuildingIds=new Set((contextData.excludedBuildingIds||sourceBuildings.map(b=>b.id)).map(String)),excludedRoadIds=new Set((contextData.excludedRoadIds||[]).map(String)),components=[];
  const stats={buildingParts:sourceBuildings.length,parentParcels:new Set(sourceBuildings.map(b=>b.parentId||b.id)).size,footprintsPreserved:true,courtyards:sourceBuildings.reduce((s,b)=>s+(b.holes?.length||0),0),sourceHeight:0,ignHeight:0,storeyHeight:0,fallbackHeight:0,streetSamples:0,roofCorrections:0,maximumRoofCorrectionM:0,preservedSantaMaria:true};
- const qa={buildings:[],authoredFronts:[],groundSamples:[],sourcePreservation:[],sourceKeys:(contextData.sources||[]).map(s=>s.id),limitations:[contextData.facadeNote,contextData.roofNote,contextData.pavingNote].filter(Boolean)};
+ const qa={buildings:[],authoredFronts:[],galleries:[],groundSamples:[],sourcePreservation:[],sourceKeys:(contextData.sources||[]).map(s=>s.id),limitations:[contextData.facadeNote,contextData.roofNote,contextData.pavingNote].filter(Boolean)};
  let selected=null,readingMode='materials',currentGround=heightAt,disposed=false;
  const sourcePolygons=sourceBuildings.map(b=>({record:b,p:clean(b.coordinates,project),holes:(b.holes||[]).map(r=>clean(r,project))})).filter(b=>b.p.length>=3);
  for(const b of sourcePolygons){exclusions.push(b.p);components.push({id:'context-'+b.record.id,coordinates:b.record.coordinates,holes:b.record.holes||[],kind:'context-building',period:'mixed',sourceId:b.record.id,interpretive:false});qa.sourcePreservation.push({id:b.record.id,vertices:b.record.coordinates.length,holes:b.record.holes?.length||0});}
@@ -211,8 +228,13 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
  const disposeLayer=layer=>{layer.traverse(o=>{if(!o.isMesh)return;const g=resources.geometries.indexOf(o.geometry);if(g>=0)resources.geometries.splice(g,1);o.geometry.dispose();const m=resources.materials.indexOf(o.material);if(m>=0)resources.materials.splice(m,1);o.material.dispose();});layer.clear();};
  const streetBatches=new Map(),batchFor=id=>{if(!streetBatches.has(id))streetBatches.set(id,new Batch());return streetBatches.get(id);};
  function buildBuildings(ground){
-  const batches=new Map();qa.buildings.length=0;qa.authoredFronts.length=0;stats.sourceHeight=stats.ignHeight=stats.storeyHeight=stats.fallbackHeight=stats.roofCorrections=stats.maximumRoofCorrectionM=0;
+  const batches=new Map();qa.buildings.length=0;qa.authoredFronts.length=0;qa.galleries.length=0;stats.sourceHeight=stats.ignHeight=stats.storeyHeight=stats.fallbackHeight=stats.roofCorrections=stats.maximumRoofCorrectionM=0;
   const a8Anchor=project(-.2785749,39.6796873),a8Datum=ground(a8Anchor.x,a8Anchor.z);
+  const a8Soil=createPavingTessellator(ground);
+  const a8Active=new Set(sourcePolygons.filter(({record:r,p})=>AUTONOMIA8_EAST[r.id]&&p.length===4
+   &&median(p.map(q=>heightAt(q.x,q.z)))+(r.surfaceHeightEstimate||r.levels*3)>a8Datum+8.41).map(p=>p.record.id));
+  // Open the joint only when both cadastral front pieces are present.
+  if(a8Active.size!==2)a8Active.clear();
   for(const item of sourcePolygons){
    const {record:r,p,holes}=item,id=r.contextComponent||'plaza-caserio-este';if(!batches.has(id))batches.set(id,new Batch());const b=batches.get(id),seed=hash(r.parentId||r.id),area=Math.abs(signedArea(p))-holes.reduce((s,h)=>s+Math.abs(signedArea(h)),0),groundSamples=p.map(q=>ground(q.x,q.z)),reference=median(p.map(q=>heightAt(q.x,q.z)));
    let h=Number.parseFloat(r.height),method='height';if(!(h>0)){h=Number.parseFloat(r.surfaceHeightEstimate);method='IGN';}if(!(h>0)){h=Number.parseFloat(r.levels)*3;method='storeys';}if(!(h>0)){h=8;method='estimate';}h=clamp(h,2.5,28);stats[{height:'sourceHeight',IGN:'ignHeight',storeys:'storeyHeight',estimate:'fallbackHeight'}[method]]++;
@@ -224,10 +246,24 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
    for(const ring of rings)for(let i=0;i<ring.length;i++){
     const a=ring[i],c=ring[(i+1)%ring.length],length=Math.hypot(c.x-a.x,c.z-a.z);if(length<.12)continue;
     const dx=(c.x-a.x)/length,dz=(c.z-a.z)/length,sign=(signedArea(ring)>0?1:-1)*(ring===p?1:-1),nx=dz*sign,nz=-dx*sign,ya=ground(a.x,a.z)-.75,yc=ground(c.x,c.z)-.75;
-    const a8=ring===p?AUTONOMIA8_EAST[r.id]:null;
+    const a8=ring===p&&a8Active.has(r.id)?AUTONOMIA8_EAST[r.id]:null;
+    if(a8&&i===a8.seam){
+     // This is the joint inside the same gallery, not two opaque end walls.
+     const y=a8Datum+3.22;
+     b.quad('plaster',[a.x,y,a.z],[c.x,y,c.z],[c.x,eave,c.z],[a.x,eave,a.z],'#c17c63');
+     continue;
+    }
     if(a8&&i===a8.edge){
      const authored=new Batch(),front=autonomia8East(authored,a8,{a,c,l:length,dx,dz,nx,nz,ya,yc,roof:eave,datum:a8Datum});
-     if(front){batches.set(a8.tag,authored);qa.authoredFronts.push({...front,body:r.id,reference:'PEP p132 / Joanbanjo 2018'});continue;}
+     if(front){
+      const [x,,z]=front.column;
+      autonomia8Column(authored,x,z,ground,front.soffitM,seed+i);
+      a8Soil.triangulate(p,holes,(a,c,d)=>authored.triangle('paving',a,c,d,'#bcb19b'));
+      for(const ix of triangles(p,holes))authored.triangle('wood',...ix.map(q=>[q.x,front.soffitM,q.z]),'#8f6954');
+      batches.set(a8.tag,authored);qa.authoredFronts.push({...front,body:r.id,reference:'PEP p132 / Joanbanjo 2018'});
+      qa.galleries.push({id:a8.tag,part:r.id,column:[x,z],joint:a8.seam,soffitM:front.soffitM,footprint:p.map(q=>[q.x,q.z])});
+      continue;
+     }
     }
     const tint=scaleColor(facade,.96+noise(seed+i)*.08);
     b.quad('plaster',[a.x,ya,a.z],[c.x,yc,c.z],[c.x,eave,c.z],[a.x,eave,a.z],tint);
