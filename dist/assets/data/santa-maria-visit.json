@@ -294,7 +294,33 @@
       "coordinateSourceIds": [
         "sm-osm",
         "sm-cabrera-1987"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/placa-major-qoan.webp",
+            "width": 880,
+            "height": 660,
+            "kind": "documentary",
+            "dateLabel": "26 de septiembre de 2009",
+            "author": "Enrique Íñiguez Rodríguez (Qoan)",
+            "alt": "Plaça Major de Sagunto desde el nivel de la calle, con soportales, casas y el castillo detrás.",
+            "caption": "En 2009 se ven coches y una pancarta temporal. Los soportales y el fondo de la ladera sitúan el entorno de la iglesia.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Pla%C3%A7a_Major.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Fotografía histórica de la antigua plaza de la Constitución",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2024/12/recuerdos-graficos-ocr_compressed_compressed-1.pdf#page=23",
+            "note": "Centro Arqueológico Saguntino · enlace a la imagen del libro; no se copia al Atlas"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-cavallers",
@@ -359,7 +385,33 @@
       "coordinateSourceIds": [
         "sm-osm",
         "sm-cabrera-1987"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/cavallers-columna.webp",
+            "width": 514,
+            "height": 740,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Detalle de una columna conservada en el carrer dels Cavallers.",
+            "caption": "El itinerario por Cavallers también conserva detalles de piedra a pie de calle; esta toma no muestra el cruce completo.",
+            "url": "https://commons.wikimedia.org/wiki/File:Columna_al_carrer_dels_Cavallers_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver el inicio de Cavallers junto a Santa María",
+            "url": "https://www.endrets.cat/index.php/ca/indrets/camp-de-morvedre/sagunt/carrer-dels-cavallers/4301",
+            "note": "Endrets · ficha del carrer dels Cavallers"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-portada-norte",
@@ -1171,7 +1223,33 @@
       "coordinateSourceIds": [
         "sm-osm",
         "sm-cabrera-1987"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/contrafuertes-gargolas.webp",
+            "width": 643,
+            "height": 740,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Contrafuerte de Santa María con gárgolas de piedra sobresaliendo del muro.",
+            "caption": "El encuadre deja ver dos remates de desagüe sobre la fábrica de piedra. No permite medir su altura.",
+            "url": "https://commons.wikimedia.org/wiki/File:Contrafort_i_g%C3%A0rgoles%2C_esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver «Contrafuertes y ventanales lado de la Epístola»",
+            "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+            "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-campanario",
@@ -1233,7 +1311,47 @@
       "coordinateSourceIds": [
         "sm-osm",
         "sm-cabrera-1987"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/campanar-vila.webp",
+            "width": 555,
+            "height": 740,
+            "kind": "documentary",
+            "dateLabel": "Enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Campanar de la Vila visto desde abajo, con sillería, ladrillo, esfera y vano de campanas.",
+            "caption": "Se distingue el cambio de la base de piedra al cuerpo de ladrillo, y el reloj público bajo el cuerpo de campanas.",
+            "url": "https://commons.wikimedia.org/wiki/File:Campanar_de_l%27esgl%C3%A9sia_de_Santa_Maria_de_Sagunt.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/santa-maria/fotos/laurent-1870.webp",
+            "width": 880,
+            "height": 657,
+            "kind": "archive",
+            "dateLabel": "1870, según la ficha",
+            "author": "J. Laurent",
+            "alt": "Vista sepia de Sagunto desde el norte, con el castillo detrás y Santa María a la derecha.",
+            "caption": "El templo aún no tenía el campanario actual, inaugurado en 1913. Se conserva el encuadre del paisaje y la cartela del original.",
+            "url": "https://commons.wikimedia.org/wiki/File:1870._Vista_general_de_Sagunto.jpg",
+            "license": "Dominio público",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver «Cabecera y torre»",
+            "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+            "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-reloj",
@@ -1294,7 +1412,33 @@
       "coordinateSourceIds": [
         "sm-osm",
         "sm-cabrera-1987"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/reloj-esfera.webp",
+            "width": 880,
+            "height": 494,
+            "kind": "documentary",
+            "dateLabel": "Enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Esfera blanca con números romanos y agujas oscuras sobre el ladrillo del Campanar de la Vila.",
+            "caption": "Detalle de la esfera visible desde la calle. El mecanismo antiguo, restaurado y documentado en 2026, es otra pieza.",
+            "url": "https://commons.wikimedia.org/wiki/File:Campanar_de_l%27esgl%C3%A9sia_de_Santa_Maria_de_Sagunt.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Recorte de la esfera y versión reducida en WebP"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Fotografía del mecanismo restaurado",
+            "url": "https://aytosagunto.es/es/actualidad/2026-03-05-el-ayuntamiento-de-sagunto-recupera-y-exhibe-el-reloj-mecanico-municipal/",
+            "note": "Ayuntamiento de Sagunto · documentación publicada en marzo de 2026"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-sagrario",
@@ -1357,7 +1501,33 @@
       "coordinateSourceIds": [
         "sm-osm",
         "sm-cabrera-1987"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/carrer-sagrari.webp",
+            "width": 880,
+            "height": 660,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Vista exterior desde abajo de la cabecera con ventanales altos y contrafuertes.",
+            "caption": "Una vista de la cabecera al rodear el templo: la foto se centra en el muro y sus ventanales, no en el pavimento.",
+            "url": "https://commons.wikimedia.org/wiki/File:Absis_de_l%27esgl%C3%A9sia_de_santa_Maria_(Sagunt).JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver la fotografía desde la cabecera",
+            "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+            "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-berenguer",
@@ -1429,7 +1599,27 @@
       "coordinateSourceIds": [
         "sm-osm",
         "sm-cabrera-1987"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/casa-berenguer.webp",
+            "width": 880,
+            "height": 591,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Acceso de la Casa dels Berenguer con edificio blanco, pasarelas y ruinas de piedra junto al recorrido.",
+            "caption": "A pie de calle se distingue la entrada del centro de interpretación junto a los muros conservados.",
+            "url": "https://commons.wikimedia.org/wiki/File:Casa_dels_Berenguer%2C_centre_d%27interpretaci%C3%B3_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     }
   ],
   "timeline": [
