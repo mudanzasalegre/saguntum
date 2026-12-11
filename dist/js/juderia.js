@@ -256,7 +256,19 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
    const tileX=lo+.68;f.box(b,b.key('portalet-placas','contemporary','trim'),tileX,.72,depth/2+.07,.49,.65,.045);for(let row=0;row<4;row++)for(let col=0;col<3;col++){const x=tileX-.21+col*.14,y=.44+row*.14,pts=[...f.p(x,y,depth/2+.102),...f.p(x+.13,y,depth/2+.102),...f.p(x+.13,y+.13,depth/2+.102)];b.raw(b.key('portalet-placas','contemporary','metal'),pts,.81);}
    f.box(b,b.key('portalet-placas','contemporary','stone'),tileX,3.18,depth/2+.09,.44,.29,.04);f.box(b,b.key('portalet-placas','contemporary','orange'),tileX,3.18,depth/2+.117,.37,.23,.018,.0,.8);
    // A narrow drain follows the threshold; it is not an artificial step.
-   f.box(b,b.key('portalet-umbral','contemporary','metal'),openingX,.045,depth/2+.16,openingW,.045,.18);for(let u=-openingW/2;u<openingW/2;u+=.10)f.box(b,b.key('portalet-umbral','contemporary','shadow'),openingX+u,.072,depth/2+.16,.025,.012,.15);
+   const grate=b.key('portalet-umbral','contemporary','metal'),trench=b.key('portalet-umbral','contemporary','shadow'),
+    z=depth/2+.16,span=openingW-.022,apronDepth=.24;
+   // Sampled to the finished slope below: the black gaps and narrow grey
+   // bars remain legible without a coplanar sheet at the top of the paving.
+   // Small segments track a change in street crossfall where the two long
+   // triangles of a single slab would cut through the tessellated pavement.
+   const bars=Math.ceil(span/.083),step=span/bars;
+   for(let i=0;i<bars;i++){
+    const a=openingX-span/2+i*step,c=a+step,back=z-apronDepth/2,front=z+apronDepth/2;
+    const floor=[];quad(floor,f.p(a,.073,back),f.p(a,.073,front),f.p(c,.073,front),f.p(c,.073,back));b.raw(trench,floor,.62);
+    for(const v of[-1,1])f.box(b,grate,(a+c)/2,.077,z+v*(apronDepth/2-.012),step,.014,.019,0,1.40);
+   }
+   for(let i=1;i<bars;i++)f.box(b,grate,openingX+(i/bars-.5)*span,.077,z,.018,.014,apronDepth-.027,.025,1.36+.19*noise(i+31));
    f.box(b,b.key('portalet-placas','contemporary','metal'),mid,top-.10,depth/2+.13,width,.028,.035);
   }
   b.finish(wall,resources,textures);group.add(wall);exclusions.push(p);
@@ -279,10 +291,11 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
  function apply(){const selectedFocus=focuses[selected];for(const mesh of meshes){const m=mesh.material,d=mesh.userData;if(!d.baseColor)continue;const map=readingMode==='periods'?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}m.color.copy(readingMode==='periods'?new THREE.Color(PERIODS[d.period]||PERIODS.interpretation):d.baseColor);m.emissive?.set(selectedFocus?.components.includes(d.component)?'#60431e':'#000000');if(m.emissive)m.emissiveIntensity=.18;}}
  function selectFocus(id){selected=id&&focuses[id]?id:null;apply();return selected?focuses[selected]:null;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';apply();return readingMode;}
- function bindGround(finalHeightAt){ground=finalHeightAt||heightAt;
-  // The metal drain follows the same sloping surface as the street. Its top
-  // stays flush with the paving rather than forming a level, floating sill.
-  for(const{mesh,source}of drainMeshes){const p=mesh.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,source[i*3+1]+ground(source[i*3],source[i*3+2])+.105-mesh.parent.position.y-.0675);p.needsUpdate=true;mesh.geometry.computeVertexNormals();mesh.geometry.computeBoundingBox();mesh.geometry.computeBoundingSphere();}
+ function conformDrain(sample){for(const{mesh,source}of drainMeshes){const p=mesh.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,source[i*3+1]+sample(source[i*3],source[i*3+2])+.105-mesh.parent.position.y-.065);p.needsUpdate=true;mesh.geometry.computeVertexNormals();mesh.geometry.computeBoundingBox();mesh.geometry.computeBoundingSphere();}}
+ // Do this even if the viewer has no relief patch to rebind. Otherwise the
+ // first serialized worker mesh is level while the adjoining street climbs.
+ conformDrain(heightAt);
+ function bindGround(finalHeightAt){ground=finalHeightAt||heightAt;conformDrain(ground);
   for(const f of Object.values(focuses))for(const offset of[f.offset,f.closeOffset])offset[1]=Math.max(offset[1],ground(f.target.x+offset[0],f.target.z+offset[2])+2.1-f.target.y);return group;}
  const stats={stops:Object.keys(focuses).length,coreBuildings:rows.length,buildingBodies:buildings.length,documentedFacades:0,interpretedFacades:qa.facades.length,meshes:meshes.length,triangles:meshes.reduce((s,m)=>s+(m.geometry.index?.count||m.geometry.attributes.position.count)/3,0),trueApertures:qa.openings.length,sourceKeys:['jd-xiuxiueig','jd-rutas','jd-placas','jd-osm','jd-catastro'],conservedGateId:'733421700',secondaryGatesInterpreted:true,historicalInteriorInvented:false,periods:juderiaPeriods.map(p=>p.id)};
  const plan={id:'juderia',label:'Judería y Portalet de la Sang',coordinate:record?.coordinate||[-.2780013,39.67818318],outline:contextData.districtOutline||record?.districtBoundary||[],components:planComponents,stops:Object.values(focuses).map(f=>({id:f.id,label:f.label,coordinates:f.coordinates,regionId:f.regionId})),note:'Parcelas y cuerpos cartográficos; detalles domésticos interpretativos. El Portalet conservado se diferencia de los otros arcos y no se reconstruyen interiores de la sinagoga ni del posible baño ritual.'};
