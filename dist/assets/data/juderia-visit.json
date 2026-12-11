@@ -277,9 +277,19 @@
         ],
         "archiveLinks": [
           {
+            "label": "Ver el mismo Portalet en una foto de archivo (publicada en 2003)",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/409_06_la_juderia_de_morvedre.pdf#page=9",
+            "note": "ARSE 37, artículo de Manuel Civera i Gómez, p. 73. Fecha de toma y autor de la foto no indicados. Se ve el acceso antes de la placa de bronce de la Red de Juderías."
+          },
+          {
             "label": "Ver el Portalet durante la señalización de 2020",
             "url": "https://aytosagunto.es/media/lgchv10n/30c_rp-red-juderias-espana-135.jpg",
             "note": "Ajuntament de Sagunt, campaña municipal de julio de 2020. Se enlaza la toma original; no se copia al Atlas."
+          },
+          {
+            "label": "Ver el Portalet desde dentro de Sang Vella (2021)",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiZkE_MFnK2-FzKJRnGgQFIfwr98ZlVB-DXSlcbxPrY6__MBBfE2i-_Q4MttS8BWaePLst2ZEreFFQh1w3xtCFkZAtENl1hy_DZCS38EGfMdVaAD_4GuHkkikBItpIyvVcoJ9O43tDTz29x/s880/20210728_173410.jpg",
+            "note": "Abuelos Mochileros, recorrido del 28 de julio de 2021. La fotografía muestra la cara del arco que no se ve desde el carrer del Castell."
           }
         ]
       }
@@ -422,23 +432,19 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [
+        "photos": [],
+        "archiveLinks": [
           {
-            "src": "./assets/visitas/juderia/fotos/arco-sang-vella-2011.webp",
-            "width": 840,
-            "height": 613,
-            "kind": "documentary",
-            "dateLabel": "31 de agosto de 2011",
-            "author": "Joanbanjo",
-            "alt": "Arco apuntado que enmarca el Carrer de la Sang Vella desde la placeta.",
-            "caption": "Este arco apuntado en el interior del barrio no es el Portalet de medio punto del carrer del Castell.",
-            "url": "https://commons.wikimedia.org/wiki/File:Arc_al_carrer_de_la_Sang_Vella%2C_Sagunt.JPG",
-            "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-            "adaptation": "Versión reducida en WebP, sin recorte"
+            "label": "Ver Sang Vella desde el rótulo cerámico (2021)",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXkPvB-MlHYeg8EgiuIoj8B74F-LSIos4qbu1HvPasEOVvqTkKtwM7H8VZuZ8iS50jf5dhncmD78AZCHQ0dhfQHf2aWCDxfgBeMKtqqt1HCOqmxPX5E0Woa7nqiYDbBVRflMf0mkLKkcEK/s1174/20210728_173146.jpg",
+            "note": "Abuelos Mochileros, recorrido del 28 de julio de 2021. Vista de calle que documenta el adoquín y las fachadas; no se presupone que todo conserve ese acabado."
+          },
+          {
+            "label": "Ver el quiebro de Sang Vella (2021)",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgz-s-gpZ50U75kdlkxVl1Ds4SM2x623dnvdNUqxOGDMHurCreT7jTNTq9NhGRrw3xdS9sl2yLL9uyJCwrhTjm_IvekA93Uu7iH-5sBgSSjqDezGhAKqaA32gIhmA7IinbncWcuF9uid8L8/s1174/20210728_173232.jpg",
+            "note": "Abuelos Mochileros, recorrido del 28 de julio de 2021. La esquina lleva el segundo rótulo cerámico de la calle."
           }
-        ],
-        "archiveLinks": []
+        ]
       }
     },
     {
@@ -612,7 +618,27 @@
       "coordinateSourceIds": [
         "jd-osm",
         "jd-catastro"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/juderia/fotos/portalet-antigons-2011.webp",
+            "width": 529,
+            "height": 700,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Portalet del carrer dels Antigons con arco rebajado y rejilla delante del umbral.",
+            "caption": "La rejilla cruza el adoquín antes del paso. Es otro acceso del barrio, distinto de los dos arcos de Sang Vella.",
+            "url": "https://commons.wikimedia.org/wiki/File:Portalet_del_carrer_dels_Antigons%2C_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "juderia-casas",
@@ -789,7 +815,27 @@
       "coordinateSourceIds": [
         "jd-osm",
         "jd-catastro"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/juderia/fotos/berenguer-acceso-2011.webp",
+            "width": 840,
+            "height": 564,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Exterior de la Casa dels Berenguer con la entrada y la pasarela junto al muro de piedra.",
+            "caption": "El acceso del centro de interpretación junto al muro antiguo. La pasarela y el cerramiento muestran la intervención contemporánea.",
+            "url": "https://commons.wikimedia.org/wiki/File:Casa_dels_Berenguer%2C_centre_d%27interpretaci%C3%B3_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "juderia-micve",
@@ -848,7 +894,27 @@
       "coordinateSourceIds": [
         "jd-osm",
         "jd-catastro"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/juderia/fotos/berenguer-camara-2011.webp",
+            "width": 840,
+            "height": 609,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Interior de la cámara abovedada de Berenguer, con escalones y luz de la abertura exterior.",
+            "caption": "La foto documenta la cámara conservada, no prueba su función medieval. La identificación como baño ritual es una hipótesis; no se presupone que los peldaños visibles sean medievales.",
+            "url": "https://commons.wikimedia.org/wiki/File:Micv%C3%A9_a_la_casa_dels_Berenguer_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "juderia-museo",
@@ -907,7 +973,41 @@
       "coordinateSourceIds": [
         "jd-osm",
         "jd-catastro"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/juderia/fotos/museo-portadas-2018.webp",
+            "width": 840,
+            "height": 575,
+            "kind": "documentary",
+            "dateLabel": "9 de abril de 2018",
+            "author": "Joanbanjo",
+            "alt": "Portada de piedra y entrada abierta al Museu Històric de Sagunt.",
+            "caption": "Acceso a la Casa del Mestre Penya desde la calle, con la fábrica de piedra y las distintas puertas.",
+            "url": "https://commons.wikimedia.org/wiki/File:Portalades_del_Museu_Hist%C3%B2ric_de_Sagunt.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/juderia/fotos/museo-arcos-2011.webp",
+            "width": 840,
+            "height": 630,
+            "kind": "documentary",
+            "dateLabel": "Enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Dos arcos apuntados acristalados vistos desde la calle del Museu Històric de Sagunt.",
+            "caption": "Los arcos acristalados de la fachada no son el paso al aire libre del otro lado de la placeta.",
+            "url": "https://commons.wikimedia.org/wiki/File:Arcs_g%C3%B2tics_del_Museu_Hist%C3%B2ric_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "juderia-arco-museo",
@@ -964,7 +1064,47 @@
       "coordinateSourceIds": [
         "jd-osm",
         "jd-catastro"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/juderia/fotos/arco-sang-vella-2011.webp",
+            "width": 840,
+            "height": 613,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Arco apuntado que enmarca el Carrer de la Sang Vella desde la placeta.",
+            "caption": "Este arco apuntado en el interior del barrio no es el Portalet de medio punto del carrer del Castell.",
+            "url": "https://commons.wikimedia.org/wiki/File:Arc_al_carrer_de_la_Sang_Vella%2C_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/juderia/fotos/placeta-casas-2011.webp",
+            "width": 840,
+            "height": 560,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Vista de la Placeta de la Jueria y de las fachadas que la rodean.",
+            "caption": "Mirada de vuelta a la placeta, para reconocer el entorno del arco apuntado junto al museo. Bancos y jardineras corresponden a esta fecha.",
+            "url": "https://commons.wikimedia.org/wiki/File:Placeta_de_la_jueria%2C_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver el arco apuntado con luz de tarde (2021)",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhc1G86OPw5hKrTan8VgyWGxSNJl04INJofELlg0gyaugkPZ5cdc1-yEO3eoig3cfpuznXOWmh-MOHV_hqQF5KHIxyR5HMTZgANgFRZLUUNf_wtB2BROuxEl4MzelbucIF3q53FORdtVxjd/s320/20210728_172710.jpg",
+            "note": "Abuelos Mochileros, recorrido del 28 de julio de 2021. Vista desde el paso vecino; no corresponde al arco del Portalet de medio punto."
+          }
+        ]
+      }
     },
     {
       "id": "juderia-teatro",
