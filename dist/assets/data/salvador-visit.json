@@ -126,7 +126,18 @@
       "coordinates": [
         -0.27254757429522813,
         39.676815169157706
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la iglesia al llegar desde la calle de Valencia",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Iglesia del Salvador». Se ve el frente, el costado y el contrafuerte próximo a la plaza."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-plaza",
@@ -184,7 +195,18 @@
       "coordinates": [
         -0.272712615,
         39.676700323
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la fachada que quedó abierta a la plaza",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Lado del Evangelio». La foto muestra el frente de ese lado y sus contrafuertes, no un plano completo de la plaza."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-portada",
@@ -237,7 +259,23 @@
       "coordinates": [
         -0.27274545951320395,
         39.67683520370154
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la portada de piedra",
+            "url": "https://commons.wikimedia.org/wiki/File:Portada_de_l%27esgl%C3%A9sia_del_Salvador_de_Sagunt.JPG",
+            "note": "Joanbanjo · Toma: 2011-01. CC BY-SA 3.0. Dovelas, imposta y arco. La foto no fija la cronología de todas las piezas."
+          },
+          {
+            "label": "Comparar el acceso con marquesina",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Fachada principal»."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-torre",
@@ -297,7 +335,23 @@
       "coordinates": [
         -0.27275348118303766,
         39.67676760904073
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la torre en enero de 2011",
+            "url": "https://commons.wikimedia.org/wiki/File:Campanar_de_l%27esgl%C3%A9sia_del_Salvador_de_Sagunt.JPG",
+            "note": "Joanbanjo · Toma: 2011-01-08. CC BY-SA 3.0. Conserva el alzado anterior a la renovación reciente de yugos."
+          },
+          {
+            "label": "Mirar la torre desde el lado de la epístola",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Torre desde el lado de la Epístola»."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-campanas",
@@ -358,7 +412,23 @@
       "coordinates": [
         -0.272779945093794,
         39.67677119438357
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver los huecos altos del campanario",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Torre Campanario». Vista exterior, no identifica inscripciones ni todas las campanas."
+          },
+          {
+            "label": "Consultar el inventario de las campanas",
+            "url": "https://campaners.com/php/campanar.php?numer=375",
+            "note": "Inventario de Campaners; separa cada campana y sus intervenciones."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-nave",
@@ -411,7 +481,23 @@
       "coordinates": [
         -0.2725163292608109,
         39.676812005808685
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la nave hacia el altar en 2011",
+            "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_del_Salvador_de_Sagunt,_vista_cap_a_l%27altar_major.JPG",
+            "note": "Joanbanjo · Toma: 2011-08-31. CC BY-SA 3.0. Aquí se documentan varios tramos desde la nave, no las capillas por separado."
+          },
+          {
+            "label": "Comparar la nave hacia la cabecera",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Nave hacia la cabecera»."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-arcos",
@@ -464,7 +550,23 @@
       "coordinates": [
         -0.2725531289680134,
         39.676815731530866
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver un arco diafragma de la nave",
+            "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_del_Salvador_de_Sagunt,_arc_diafragma.JPG",
+            "note": "Joanbanjo · Toma: 2011-08-31. CC BY-SA 3.0. Vista de un apoyo y del arco que sostiene la techumbre."
+          },
+          {
+            "label": "Ver los nervios interrumpidos de la nave",
+            "url": "https://commons.wikimedia.org/wiki/File:Nervis_g%C3%B2tics_inacabats,_esgl%C3%A9sia_del_Salvador_de_Sagunt.JPG",
+            "note": "Joanbanjo · Toma: 2011-08-31. CC BY-SA 3.0. No son las siete nervaduras completas de la bóveda de la cabecera."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-techumbre",
@@ -517,7 +619,18 @@
       "coordinates": [
         -0.27259617768209937,
         39.67682008992286
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Mirar el entramado de madera sobre los pies",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Coro alto». Es la techumbre visible en la actualidad, no el artesonado policromado desaparecido."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-abside",
@@ -570,7 +683,18 @@
       "coordinates": [
         -0.2723935265634299,
         39.67680038830903
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver los paños y el altar de la cabecera",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Capilla Mayor». La toma frontal no muestra todo el ábside exterior."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-cruceria",
@@ -623,7 +747,23 @@
       "coordinates": [
         -0.27240857046889005,
         39.676801911403004
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la bóveda de crucería de la cabecera",
+            "url": "https://commons.wikimedia.org/wiki/File:Volta_del_presbiteri_de_l%27esgl%C3%A9sia_del_Salvador_-_Sagunt.JPG",
+            "note": "Joanbanjo · Toma: 2013-02-23. CC BY-SA 3.0. Vista de los paños y la unión de nervios."
+          },
+          {
+            "label": "Ver la clave del presbiterio",
+            "url": "https://commons.wikimedia.org/wiki/File:Clau_de_la_volta_del_presbiteri_de_l%27esgl%C3%A9sia_del_Salvador,_Sagunt.JPG",
+            "note": "Joanbanjo · Toma: 2011-08-31. CC BY-SA 3.0. Detalle de la pieza central, no del exterior."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-bautismo",
@@ -676,7 +816,23 @@
       "coordinates": [
         -0.272679753506534,
         39.676751265317336
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Situar el primer tramo junto a la torre",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Pies de la Iglesia». Vista del tramo y del coro, no una foto de detalle de la pila."
+          },
+          {
+            "label": "Leer la ubicación del bautismo y la torre",
+            "url": "https://www.boe.es/boe/dias/2008/01/24/pdfs/C00001-00128.pdf#page=77",
+            "note": "Ficha del monumento, no una fotografía ni confirmación de acceso."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-comunion",
@@ -729,7 +885,23 @@
       "coordinates": [
         -0.27252211120858316,
         39.676709301452966
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la capilla al fondo desde la nave",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Pies del templo. Capilla de la Comunión (fondo)». No está tomada desde dentro de la capilla."
+          },
+          {
+            "label": "Consultar la planta descrita de la capilla",
+            "url": "https://www.boe.es/boe/dias/2008/01/24/pdfs/C00001-00128.pdf#page=77",
+            "note": "Ficha descriptiva: cruz griega, bóveda de media naranja y pilastras."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-cupula",
@@ -757,7 +929,7 @@
         }
       ],
       "lookFor": "Relaciona el techo curvo interior con el volumen lateral de la iglesia.",
-      "modelNote": "El color y el despiece de la cubierta exterior son aproximados. No se adopta la gran cúpula azul de otros monumentos del atlas ni se añade un programa pictórico desconocido.",
+      "modelNote": "La cubierta tiene el azul oscuro que se ve desde el costado, pero se mantiene el volumen pequeño propio del Salvador, no la gran cúpula de la Sangre. El tono, el despiece y la geometría fina son aproximaciones; la vista exterior no demuestra el programa decorativo interior.",
       "sourceIds": [
         "sv-bic",
         "sv-catastro",
@@ -783,7 +955,23 @@
       "coordinates": [
         -0.27252211120858316,
         39.676709301452966
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la pequeña cúpula sobre el costado",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Torre desde el lado de la Epístola». Se distingue su superficie azul oscura junto a la torre, no el interior."
+          },
+          {
+            "label": "Consultar la descripción oficial de la media naranja",
+            "url": "https://www.boe.es/boe/dias/2008/01/24/pdfs/C00001-00128.pdf#page=77",
+            "note": "Descripción documental; no identifica cúpulas de otras capillas ni recrea su decoración."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-sacristia",
@@ -836,7 +1024,23 @@
       "coordinates": [
         -0.27257988910706993,
         39.67691538820103
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el lateral de la nueva plaza",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Lado del Evangelio». Enmarca el lado de la ampliación; no es una foto del interior de la sacristía."
+          },
+          {
+            "label": "Consultar cómo se liberó el entorno norte",
+            "url": "https://www.boe.es/boe/dias/2008/01/24/pdfs/C00001-00128.pdf#page=77",
+            "note": "Ficha BIC con el contexto de la intervención de 1991–1992."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-arqueologia",
@@ -896,7 +1100,18 @@
       "coordinates": [
         -0.27258229100013615,
         39.67681868398996
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el informe y las plantas de excavación",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/444_43_Excavaciones_arqueologicas_en_27.pdf#page=2",
+            "note": "Hortelano y equipo; documento de investigación, no imagen de restos abiertos al público."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-artesonado",
@@ -948,7 +1163,18 @@
       "coordinates": [
         -0.27268065499737565,
         39.676828642681336
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el fragmento original de madera y su restauración",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2025/08/Arse_58-90-97.pdf#page=3",
+            "note": "Amelia Vela Giménez, Arse 58 (2024). Las fotografías muestran un casetón separado del techo; no equivale a todo el artesonado ni a una pieza expuesta aquí."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-conservacion",
@@ -1009,7 +1235,23 @@
       "coordinates": [
         -0.272455785187565,
         39.67680669157487
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver una pieza arquitectónica reutilizada",
+            "url": "https://commons.wikimedia.org/wiki/File:Fragment_arquitect%C3%B2nic_reutilitzat_a_l%27esgl%C3%A9sia_del_Salvador_de_Sagunt.JPG",
+            "note": "Joanbanjo · Toma: 2011-01-08. CC BY-SA 3.0. Detalle de la fábrica; la foto no permite fechar todo el muro."
+          },
+          {
+            "label": "Ver una vista de archivo del Salvador",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto.Iglesia_de_El_Salvador.jpg",
+            "note": "Procedencia indicada en la ficha: Consellería de Cultura. No consta allí una fecha de toma; no se presenta como imagen actual."
+          }
+        ]
+      }
     },
     {
       "id": "salvador-entorno",
@@ -1066,7 +1308,23 @@
       "coordinates": [
         -0.272735958,
         39.677077614
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la calle desde el costado sur",
+            "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Lado de la Epístola». Sirve para comparar el ámbito cercano a la calle Valencia, no el jardín noroeste."
+          },
+          {
+            "label": "Consultar el Raval y la intervención en la plaza",
+            "url": "https://aytosagunto.es/es/ayuntamiento/areas-y-servicios/cultura-y-educacion/campus-abierto-a-la-ciudadania/proyecto-xiuxiueig/esglesia-del-salvador-i-el-raval-de-sagunt/",
+            "note": "Ficha municipal del entorno histórico, complementaria a la vista a pie."
+          }
+        ]
+      }
     }
   ],
   "regions": [

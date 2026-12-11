@@ -1,0 +1,292 @@
+{
+  "scope": "Acabado de la pequeña cúpula exterior de la capilla de la Comunión y enlaces visuales/documentales por parada.",
+  "desktop": {
+    "atlas": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "costado": {
+          "eye": [
+            463.83507220173243,
+            59.35,
+            271.0218514115039
+          ],
+          "target": [
+            469.3214912332278,
+            54.75,
+            255.00056225579473
+          ],
+          "fov": 53,
+          "s": [
+            -28,
+            17,
+            13.4,
+            -11.4,
+            20.35,
+            8.8,
+            53
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 7875
+        },
+        "cupula": {
+          "eye": [
+            471.0361280565505,
+            62.7,
+            269.95190067628755
+          ],
+          "target": [
+            469.3214912332278,
+            55.25,
+            255.00056225579473
+          ],
+          "fov": 39,
+          "s": [
+            -26,
+            24,
+            16.75,
+            -11.4,
+            20.35,
+            9.3,
+            39
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 19101
+        },
+        "llegada": {
+          "eye": [
+            445.7173500906813,
+            52.550000000000004,
+            264.60405229446
+          ],
+          "target": [
+            466.3340142773335,
+            53.150000000000006,
+            252.79206017565073
+          ],
+          "fov": 57,
+          "s": [
+            -24,
+            -1.8,
+            6.6,
+            -9.6,
+            17.1,
+            7.2,
+            57
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 0
+        }
+      }
+    },
+    "sim": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "costado": {
+          "eye": [
+            3922.417233356405,
+            59.35,
+            -416.2914922680985
+          ],
+          "target": [
+            3927.424340027645,
+            54.75,
+            -432.4348778210875
+          ],
+          "fov": 53,
+          "s": [
+            -28,
+            17,
+            13.4,
+            -11.4,
+            20.35,
+            8.8,
+            53
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        },
+        "cupula": {
+          "eye": [
+            3929.594519541788,
+            62.7,
+            -417.5777273891221
+          ],
+          "target": [
+            3927.424340027645,
+            55.25,
+            -432.4348778210875
+          ],
+          "fov": 39,
+          "s": [
+            -26,
+            24,
+            16.75,
+            -11.4,
+            20.35,
+            9.3,
+            39
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        },
+        "llegada": {
+          "eye": [
+            3904.0830150003776,
+            52.550000000000004,
+            -422.139549666138
+          ],
+          "target": [
+            3924.366277123731,
+            53.150000000000006,
+            -434.5462045928053
+          ],
+          "fov": 57,
+          "s": [
+            -24,
+            -1.8,
+            6.6,
+            -9.6,
+            17.1,
+            7.2,
+            57
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        }
+      }
+    }
+  },
+  "worker": {
+    "samePositionHashes": {
+      "cupula-exterior": [
+        9216,
+        440699109
+      ],
+      "juntas-cupula": [
+        76800,
+        3800807242
+      ]
+    },
+    "sameOtherMeshes": 118,
+    "colorHexSRGB": {
+      "communionGlaze": "#253961",
+      "communionGlazeSeam": "#5d6c86"
+    },
+    "newWalkingSurfaces": 0
+  },
+  "guide": {
+    "plan": {
+      "stops": 18,
+      "embeddedImagesByStop": {},
+      "sourceLinksByStop": {
+        "salvador-conjunto": 1,
+        "salvador-plaza": 1,
+        "salvador-portada": 2,
+        "salvador-torre": 2,
+        "salvador-campanas": 2,
+        "salvador-nave": 2,
+        "salvador-arcos": 2,
+        "salvador-techumbre": 1,
+        "salvador-abside": 1,
+        "salvador-cruceria": 2,
+        "salvador-bautismo": 2,
+        "salvador-comunion": 2,
+        "salvador-cupula": 2,
+        "salvador-sacristia": 2,
+        "salvador-arqueologia": 1,
+        "salvador-artesonado": 1,
+        "salvador-conservacion": 2,
+        "salvador-entorno": 2
+      },
+      "loadsOnDemand": true,
+      "externalPhotoRequests": 0,
+      "pageErrors": []
+    },
+    "mobile": {
+      "stops": 18,
+      "embeddedImagesByStop": {},
+      "sourceLinksByStop": {
+        "salvador-conjunto": 1,
+        "salvador-plaza": 1,
+        "salvador-portada": 2,
+        "salvador-torre": 2,
+        "salvador-campanas": 2,
+        "salvador-nave": 2,
+        "salvador-arcos": 2,
+        "salvador-techumbre": 1,
+        "salvador-abside": 1,
+        "salvador-cruceria": 2,
+        "salvador-bautismo": 2,
+        "salvador-comunion": 2,
+        "salvador-cupula": 2,
+        "salvador-sacristia": 2,
+        "salvador-arqueologia": 1,
+        "salvador-artesonado": 1,
+        "salvador-conservacion": 2,
+        "salvador-entorno": 2
+      },
+      "loadsOnDemand": true,
+      "externalPhotoRequests": 0,
+      "pageErrors": []
+    }
+  },
+  "unchangedMobileFallback": "0b28674495323a7a7e517699e462b4f9116d4a47"
+}
