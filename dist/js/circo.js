@@ -42,6 +42,9 @@ const MATERIALS = {
   woodDark:{color:'#514b40', roughness:.94, texture:'wood'},
   steel:{color:'#8b9697', roughness:.59, metalness:.5},
   blueMetal:{color:'#315d74', roughness:.64, metalness:.35},
+  fenceBlue:{color:'#265897', roughness:.68, metalness:.19},
+  fenceWire:{color:'#5d6468', roughness:.78, metalness:.20},
+  fenceShoe:{color:'#6e7170', roughness:.78, metalness:.18},
   glass:{color:'#b8d5d5', roughness:.12, metalness:.08, opacity:.14},
   dark:{color:'#393c35', roughness:1},
   label:{color:'#dbd1b6', roughness:.92},
@@ -158,11 +161,36 @@ function glassRail(b,K,a,c,y,height=1.04) {
   for(let i=0;i<n;i++)f.box(b,K('glass'),-length/2+(i+.5)*length/n,y+height*.50,0,length/n-.065,height-.15,.018);
 }
 function meshFence(b,K,a,c,y,height=1.72) {
-  const length=Math.hypot(c.x-a.x,c.z-a.z),f=frame((a.x+c.x)/2,(a.z+c.z)/2,-Math.atan2(c.z-a.z,c.x-a.x)),n=Math.max(1,Math.ceil(length/1.68));
-  for(let i=0;i<=n;i++)f.box(b,K('blueMetal'),-length/2+i*length/n,y+height/2,0,.047,height+.06,.047);
-  for(const h of[.06,height-.025])f.box(b,K('blueMetal'),0,y+h,0,length,.035,.035);
-  for(let i=1;i<Math.ceil(length/.16);i++)f.box(b,K('blueMetal'),-length/2+i*.16,y+height/2,0,.008,height-.07,.008);
-  for(let h=.22;h<height-.05;h+=.23)f.box(b,K('blueMetal'),0,y+h,0,length,.008,.008);
+  const length=Math.hypot(c.x-a.x,c.z-a.z);
+  if(length<.12)return;
+  const f=frame((a.x+c.x)/2,(a.z+c.z)/2,-Math.atan2(c.z-a.z,c.x-a.x)),n=Math.max(1,Math.ceil(length/1.82)),bay=length/n;
+  // Roll-out of individual blue frames with finer neutral wire infill.
+  // Existing enclosure coordinates and height remain the design datum.
+  for(let i=0;i<n;i++){
+    const u=-length/2+(i+.5)*bay,gap=Math.min(.045,bay*.11),w=bay-gap;
+    const border=Math.min(.039,w*.18),limit=Math.max(.025,w/2-border),t=.034,y0=y+.052,y1=y+height-.022;
+    for(const s of [-1,1]){
+      const x=u+s*(w/2-border/2);f.box(b,K('fenceBlue'),x,y+(height+.015)/2,0,border,height-.015,t);
+      f.box(b,K('fenceShoe'),x,y+.035,0,Math.min(.10,w*.25),.036,.075);
+    }
+    for(const h of [y0,y1])f.box(b,K('fenceBlue'),u,h,0,w,.031,t);
+    const det=[];
+    const wires=Math.max(2,Math.ceil(limit*2/.079));
+    for(let i=1;i<wires;i++){
+      const x=u-limit+2*limit*i/wires;
+      // Welded infill is two narrow strips, not dozens of solid blue bars.
+      quad(det,f.p(x-.00225,y0,.0),f.p(x+.00225,y0,.0),f.p(x+.00225,y1,.0),f.p(x-.00225,y1,.0));
+      quad(det,f.p(x,y0,-.002),f.p(x,y0,.002),f.p(x,y1,.002),f.p(x,y1,-.002));
+    }
+    const rows=Math.max(2,Math.round((y1-y0)/.248));
+    for(let i=1;i<rows;i++){
+      const h=y0+(y1-y0)*i/rows;
+      quad(det,f.p(u-limit,h-.002,.001),f.p(u+limit,h-.002,.001),f.p(u+limit,h+.002,.001),f.p(u-limit,h+.002,.001));
+      quad(det,f.p(u-limit,h,-.0017),f.p(u+limit,h,-.0017),f.p(u+limit,h,.0017),f.p(u-limit,h,.0017));
+    }
+    b.raw(K('fenceWire'),det,.93+noise(i+290)*.14);
+    if(i>0)for(const h of [y+.33,y+height-.29])f.box(b,K('fenceShoe'),u-bay/2,h,0,gap+.036,.038,.03);
+  }
 }
 function stadium(f,left,arc,radius,segments=48,depth=radius) {const p=[f.world(left,-radius),f.world(arc,-radius)];for(let i=1;i<=segments;i++){const a=-PI/2+i*PI/segments;p.push(f.world(arc+Math.cos(a)*depth,Math.sin(a)*radius));}p.push(f.world(left,radius));return p;}
 function arcWall(b,K,f,arc,radius,y,h,width,start=-PI/2,end=PI/2,n=40,depth=radius) {for(let i=0;i<n;i++){const a=start+(end-start)*i/n,c=start+(end-start)*(i+1)/n;wall(b,K,f.world(arc+Math.cos(a)*depth,Math.sin(a)*radius),f.world(arc+Math.cos(c)*depth,Math.sin(c)*radius),y,y+h,width,.95+noise(i)*.09);}}
@@ -454,7 +482,7 @@ export function createCirco({record,project=projectDefault,heightAt=()=>30,visit
   const maskCentreHistoric=cf.world((uncertainWest-2.4+curve+headDepth+2.4)/2,0);
   const cut={...currentMask,permanent:false},historicalMask={center:maskCentreHistoric,width:dimensions.uncertainLength[1]+4.8,depth:dimensions.width+4.8,yaw:historicYaw,outline:historicalWindow,floorY:base-.38,clipContext:true,clipTerrain:true,permanent:false,includeSiteContext:true};
   const stats={modelVersion:'v53',gate:[gateWidth,gateDepth,gateHeight],opening:[openingWidth,2.20],tribuneAreaPublished:9,podiumWidth:.60,podiumHeightMaximumPublished:1.50,stairBoxOnly:true,circusWorkingHypothesis:[273,70],circusLengthRange:[270,290],circusWidthRange:[68,70],conservedFoundationLength:237,spina:[151,4.5],spinaClearWidth:3.4,spinaSectionHeight:1.25,eastHeadDepth:headDepth,eastHeadDepthUncertainty:3,stops:definitions.length,gateStops:14,circusStops:6,meshes:meshes.length,triangles:meshes.reduce((sum,q)=>sum+(q.geometry.index?.count||q.geometry.attributes.position.count)/3,0),hypotheses:['timber seating','turning posts','west closure','water','tribunal elevation'],verticalPlacement:'interpretative',survey:false};
-  const qa={gateElevationFinish:{preservedDimensions:true,corniceFragments:2,survey:false,sourceDate:'2016-06-24'},baseY:base,surfaceY:surface,deckY,frame:{x:origin.x,z:origin.z,yaw},modelRegistration:{coordinate:geo(origin),yaw,baseDepth:surface-base,gateLocal:[gx,gz],method:'Approximate photographic registration inside the OSM enclosure, with published gate dimensions; no archaeological survey coordinates'},coreOutline:outline,gate:{x:gx,z:gz,width:gateWidth,depth:gateDepth,height:gateHeight,openingX,openingWidth,openingHeight:2.20,thresholdY,courseAsymmetry:true,completeArch:false},podiumThreshold:{x:openingX,z:podiumZ,y:base+.25,pivotSockets:1},wallSegments,tribune:{polygon:tribunePoly,areaPublished:9,registration:'proportional, not a measured plan'},stairBox,deck,stair,oldPaving,analyticalSection:{onlyMode:'cut',reportedUnits:['206','207','208','210','211'],schematic:true},circus:{frame:{x:centre.x,z:centre.z,yaw:historicYaw},dimensions,gateU,outerHalfWidth:R,innerHalfWidth:innerR,headDepth,innerHeadDepth:innerDepth,headGeometry:'approximate flattened elliptical head from published raster plan; not a measured radius',documentedWest,conservedFoundationLength:237,conservedSpanPlacement:'illustrative 237 m span referenced to the eastern head; not a surveyed surviving-foundation polygon',westClosureKnown:false,westernInterval:[uncertainWest,uncertainEast],spina,registration:historic,outline:circusOutline,window:historicalWindow},sourcePlan:'López, Sañudo y Verdasco (2017), pp.103–123; Bru i Vidal (1963), reviewed by Civera (2017); Melchor et al., Tarraco Biennal (2017), pp.159–160; Melchor et al., ARSE 51 (2017), figs.16–17, pp.42–44',archaeologyElevationSurvey:false};
+  const qa={enclosureFinish:{panelFrames:'blue',weldedInfill:'neutral',heightM:1.72,datedComparison:['2016-06-24','2022-08'],fenceFootprintPreserved:true},gateElevationFinish:{preservedDimensions:true,corniceFragments:2,survey:false,sourceDate:'2016-06-24'},baseY:base,surfaceY:surface,deckY,frame:{x:origin.x,z:origin.z,yaw},modelRegistration:{coordinate:geo(origin),yaw,baseDepth:surface-base,gateLocal:[gx,gz],method:'Approximate photographic registration inside the OSM enclosure, with published gate dimensions; no archaeological survey coordinates'},coreOutline:outline,gate:{x:gx,z:gz,width:gateWidth,depth:gateDepth,height:gateHeight,openingX,openingWidth,openingHeight:2.20,thresholdY,courseAsymmetry:true,completeArch:false},podiumThreshold:{x:openingX,z:podiumZ,y:base+.25,pivotSockets:1},wallSegments,tribune:{polygon:tribunePoly,areaPublished:9,registration:'proportional, not a measured plan'},stairBox,deck,stair,oldPaving,analyticalSection:{onlyMode:'cut',reportedUnits:['206','207','208','210','211'],schematic:true},circus:{frame:{x:centre.x,z:centre.z,yaw:historicYaw},dimensions,gateU,outerHalfWidth:R,innerHalfWidth:innerR,headDepth,innerHeadDepth:innerDepth,headGeometry:'approximate flattened elliptical head from published raster plan; not a measured radius',documentedWest,conservedFoundationLength:237,conservedSpanPlacement:'illustrative 237 m span referenced to the eastern head; not a surveyed surviving-foundation polygon',westClosureKnown:false,westernInterval:[uncertainWest,uncertainEast],spina,registration:historic,outline:circusOutline,window:historicalWindow},sourcePlan:'López, Sañudo y Verdasco (2017), pp.103–123; Bru i Vidal (1963), reviewed by Civera (2017); Melchor et al., Tarraco Biennal (2017), pp.159–160; Melchor et al., ARSE 51 (2017), figs.16–17, pp.42–44',archaeologyElevationSurvey:false};
   const visit={focuses,bounds:currentBounds,plan,stats,qa,periods,getFocus,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({...state}),sectionAvailable:true,metadata:{model:'documented-interpretation',interiorSurvey:false,sourcePlan:qa.sourcePlan,modern:'Open enclosure, blue mesh fence, retaining concrete, wood deck and glass rails interpreted from site photography',historical:'Working hypothesis of the full circus, separate from the preserved gate. Seating, west closure, turning posts, water and tribunal elevation are optional interpretations.',evidence:'Published gate dimensions and passage; preserved stair box, filled compartment and opus caementicium walls. The analytical profile represents a reported alluvial sequence, not the current exposed retaining wall.'},renderStops:['circo-conjunto','circo-puerta','circo-vano','circo-tribuna','circo-estratos','circo-historica']};
   group.userData.visit=visit;group.userData.resources=resources;group.userData.ownedResources=resources;group.userData.landmarkId='circo';repaint();setPresentation();
   return {id:'circo',group,remains,reconstruction,hypotheses,modern,retention,protection,sectionEvidence,point:focuses['circo-conjunto'].target.clone(),views:{offset:focuses['circo-conjunto'].offset,closeOffset:focuses['circo-conjunto'].closeOffset},view:{target:focuses['circo-conjunto'].target.clone(),offset:focuses['circo-conjunto'].offset,closeOffset:focuses['circo-conjunto'].closeOffset},cut,currentMask,historicalMask,containsSubsurface:(x,z)=>state.mode==='historical'?inside({x,z},historicalWindow):inside({x,z},outline),stats,visit,setPresentation,setSection,sampleWalkingHeight:(x,z)=>state.mode==='historical'&&inside({x,z},historicalWindow)?(inside({x,z},arenaOutline)?groundY+.007:groundY-.055):null,exclusions:[],patches:[],excludedBuildingIds:[],excludedRoadIds:[]};

@@ -1,0 +1,161 @@
+{
+  "scope": "Modern enclosure fence only; no release or structural changes",
+  "worker": "82627fe9c372348c27fdc4a6bafa9d65f04d39ba",
+  "basedOn": "530457f99b93d6fbd98cabf8a7514c13071f8115",
+  "native": {
+    "footprintsPathsAndArchaeologyUnchanged": true,
+    "modes": [
+      "current",
+      "cut",
+      "historical",
+      "current"
+    ],
+    "originalFenceTriangles": [
+      3900
+    ],
+    "newBatches": [
+      [
+        "fenceBlue",
+        1200
+      ],
+      [
+        "fenceShoe",
+        1080
+      ],
+      [
+        "fenceWire",
+        2412
+      ]
+    ],
+    "triangleDelta": 792,
+    "nominalHeightM": 1.72
+  },
+  "visors": {
+    "sim": {
+      "testedStop": "circo-acceso",
+      "backend": "WebGL2",
+      "pose": "frontal",
+      "fixedCameras": {
+        "frontal": {
+          "eye": [
+            3651.8805078107016,
+            46.171913372827696,
+            -898.4475752240617
+          ],
+          "target": [
+            3653.9786289559993,
+            45.19191337282769,
+            -903.7245827992493
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3658.222464078636,
+            46.11191337282769,
+            -898.7809604230888
+          ],
+          "target": [
+            3656.646301623072,
+            45.11191337282769,
+            -902.8564170674274
+          ]
+        }
+      },
+      "fenceBatches": [
+        {
+          "material": "fenceBlue",
+          "n": 3600,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · tarima y protección",
+          "parentVisible": true
+        },
+        {
+          "material": "fenceShoe",
+          "n": 3240,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · tarima y protección",
+          "parentVisible": true
+        },
+        {
+          "material": "fenceWire",
+          "n": 7236,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · tarima y protección",
+          "parentVisible": true
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        0,
+        864,
+        369
+      ]
+    },
+    "atlas": {
+      "testedStop": "circo-acceso",
+      "backend": "WebGL2",
+      "pose": "frontal",
+      "fixedCameras": {
+        "frontal": {
+          "eye": [
+            208.49254302812807,
+            46.14800244513099,
+            -220.28497363491473
+          ],
+          "target": [
+            210.7463458823865,
+            45.16800244513099,
+            -225.50808312009082
+          ]
+        },
+        "detalle": {
+          "eye": [
+            214.83152032955036,
+            46.08800244513099,
+            -220.4259231721711
+          ],
+          "target": [
+            213.3821883379767,
+            45.08800244513099,
+            -224.55706548129106
+          ]
+        }
+      },
+      "fenceBatches": [
+        {
+          "material": "fenceBlue",
+          "n": 3600,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · tarima y protección",
+          "parentVisible": true
+        },
+        {
+          "material": "fenceShoe",
+          "n": 3240,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · tarima y protección",
+          "parentVisible": true
+        },
+        {
+          "material": "fenceWire",
+          "n": 7236,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Circo · tarima y protección",
+          "parentVisible": true
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        260,
+        432,
+        390
+      ]
+    }
+  }
+}
