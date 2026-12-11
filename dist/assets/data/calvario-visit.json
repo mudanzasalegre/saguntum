@@ -987,7 +987,18 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "hermitage"
+      "readingLayer": "hermitage",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver los peldaños, la puerta y el zócalo de la Soledad en 2026",
+            "url": "https://s2.wklcdn.com/image_21/641448/256122647/150297725.400x300.jpg",
+            "note": "lamorosangel, Wikiloc, recorrido de marzo de 2026. El encuadre oblicuo enseña la puerta cerrada, el zócalo claro y los escalones curvos de la entrada de la ermita, no el arco de acceso al Calvario."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-hornacinas",

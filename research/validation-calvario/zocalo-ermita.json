@@ -1,0 +1,205 @@
+{
+  "scope": "04 · Calvari · zócalo de la ermita de la Soledad",
+  "workerBase": "f08ca748be62b3e75a7027b7a3b968ecb71cd717",
+  "workerTested": "24d90410f3eac7da975e6620bb4737e5a2b26041",
+  "moduleTested": "11c7dfb30361088695369d56f75a7e16f9d777f7",
+  "samePavement": {
+    "width": 529,
+    "height": 469,
+    "metres": 0.32,
+    "coverage": 10240,
+    "triangles": 1130,
+    "left": 3158,
+    "top": -648,
+    "hash": "da29c4603f546fe901d8b1a0fd95ad94c03c32cf5b0aa34dc30818d6aa0c2596"
+  },
+  "samePublicDeck": {
+    "width": 220,
+    "height": 147,
+    "metres": 0.32,
+    "coverage": 2965,
+    "triangles": 2216,
+    "left": 3229.88,
+    "top": -600,
+    "hash": "f3ac31dc99e54e6811c07285bcba680cc6f1e5049368da140bc98eeb2e190b8a"
+  },
+  "sameThresholdProfiles": 276,
+  "unrelatedMeshHashesUnchanged": 55,
+  "materialChanged": {
+    "from": "#616970",
+    "to": "#eeeee5",
+    "unmovedVertices": 72
+  },
+  "viewers": {
+    "atlas": {
+      "poses": {
+        "izquierda": {
+          "eye": [
+            -211.11602916719693,
+            86.90146890311057,
+            105.66651820217791
+          ],
+          "target": [
+            -216.41785342275617,
+            86.71146890311057,
+            109.27049649888886
+          ],
+          "fov": 52,
+          "s": [
+            3.6,
+            -5.7,
+            0.57,
+            0.34,
+            -0.18,
+            0.38,
+            52
+          ],
+          "captureDimensions": [
+            752,
+            538
+          ],
+          "imagesSHA256": [
+            "9307de173da0aeb60dd0972ee7d145fb6de98a821e24096f71a23de54b09861d",
+            "c5c8f4f54d0e764309b854cfa348ce0620958fc8702fecee6fdb3f468f9d3915"
+          ]
+        },
+        "derecha": {
+          "eye": [
+            -219.08240226927347,
+            87.55146890311057,
+            102.81946716671843
+          ],
+          "target": [
+            -217.8024374702627,
+            86.83146890311058,
+            108.59601372268878
+          ],
+          "fov": 54,
+          "s": [
+            -4.82,
+            -4.88,
+            1.22,
+            -1.2,
+            -0.2,
+            0.5,
+            54
+          ],
+          "captureDimensions": [
+            752,
+            538
+          ],
+          "imagesSHA256": [
+            "59f66cdfd1ac24b099ed7fe8d06923114ca6710888437cdbfdab046078504a40",
+            "e06b80f278743ca2628f23eb59c5914e499db53537e2000b68f7411a4c50688d"
+          ]
+        }
+      },
+      "shrine": [
+        {
+          "name": "Calvario · fachada · facadePlinth",
+          "v": 72,
+          "base": "#eeeee5"
+        }
+      ]
+    },
+    "sim": {
+      "poses": {
+        "izquierda": {
+          "eye": [
+            3241.649774109592,
+            86.89172094574478,
+            -560.6587018917955
+          ],
+          "target": [
+            3236.4506437666887,
+            86.70172094574478,
+            -556.9038664019886
+          ],
+          "fov": 52,
+          "s": [
+            3.6,
+            -5.7,
+            0.57,
+            0.34,
+            -0.18,
+            0.38,
+            52
+          ],
+          "captureDimensions": [
+            752,
+            538
+          ],
+          "imagesSHA256": [
+            "19bcb899bbe9d92864993465272f3ca3121700aa40b34843ba0145e87ab43f20",
+            "c9c455c492a649a80392dd555ce6a924592078563180ae01873914e7c042c636"
+          ]
+        },
+        "derecha": {
+          "eye": [
+            3233.5878409523184,
+            87.54172094574479,
+            -563.2558751685204
+          ],
+          "target": [
+            3235.0440179761786,
+            86.82172094574479,
+            -557.5344149862077
+          ],
+          "fov": 54,
+          "s": [
+            -4.82,
+            -4.88,
+            1.22,
+            -1.2,
+            -0.2,
+            0.5,
+            54
+          ],
+          "captureDimensions": [
+            752,
+            538
+          ],
+          "imagesSHA256": [
+            "67e21850f8162134121fec7ef751a0386ae8fd8052ee3b9889c3c2aefa9a9406",
+            "e92347309724920d45517c38f12ed5b618168341b3ef28e5ee1d25d3670c4dfb"
+          ]
+        }
+      },
+      "shrine": [
+        {
+          "name": "Calvario · fachada · facadePlinth",
+          "v": 72,
+          "base": "#eeeee5"
+        }
+      ]
+    }
+  },
+  "photoPanels": {
+    "desktop": {
+      "surface": "desktop",
+      "stop": "calvario-portada",
+      "exactWikilocLink": true,
+      "creditsLinked": true,
+      "onlyExternalLink": true,
+      "doesNotLeakToNeighbouringStops": true,
+      "errors": []
+    },
+    "mobile": {
+      "surface": "mobile",
+      "stop": "calvario-portada",
+      "exactWikilocLink": true,
+      "creditsLinked": true,
+      "onlyExternalLink": true,
+      "doesNotLeakToNeighbouringStops": true,
+      "errors": []
+    }
+  },
+  "sitePublished": false,
+  "guide": {
+    "stops": 32,
+    "withPhototheque": 24,
+    "onlyGalleryChanged": [
+      "calvario-portada"
+    ]
+  }
+}
