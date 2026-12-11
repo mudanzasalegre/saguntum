@@ -129,6 +129,14 @@
         39.67851104121699
       ],
       "floor": null,
+      "relatedPlaces": [
+        {
+          "place": "salvador",
+          "stop": "salvador-entorno",
+          "label": "Volver a la Iglesia del Salvador",
+          "note": "Vuelve a su última parada del itinerario digital."
+        }
+      ],
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
@@ -985,7 +993,7 @@
         }
       ],
       "lookFor": "Observa las alineaciones de muros y la luz de los balcones.",
-      "modelNote": "El plano selecciona la planta del foco. Los pasos, expositores y alturas menores se simplifican; no se atribuye a todas las salas un montaje exacto de 2026.",
+      "modelNote": "El plano selecciona la planta del foco. El paño rojizo y las juntas claras interpretan el revoco conservado que se ve en la fotografía de la planta alta. Los pasos y expositores se simplifican; no se atribuye a todas las salas un montaje exacto de 2026.",
       "sourceIds": [
         "mu-man2017",
         "mu-proyecto2025",
@@ -1680,6 +1688,14 @@
         39.678586777
       ],
       "floor": null,
+      "relatedPlaces": [
+        {
+          "place": "portic",
+          "stop": "portic-conjunto",
+          "label": "Continuar a la Vía del Pòrtic",
+          "note": "Abre la primera parada de la visita 09. El enlace digital no indica un paso peatonal entre recintos."
+        }
+      ],
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [],

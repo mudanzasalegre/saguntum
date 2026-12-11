@@ -9,10 +9,31 @@ const geo=p=>[-.278+p.x/LON,39.679-p.z/111320];
 const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const museoPeriods=[{id:'casa',label:'Casa y fachada',color:'#d7b36b'},{id:'estructura',label:'Arcos y dos plantas',color:'#b6c593'},{id:'coleccion',label:'Colección arqueológica',color:'#c99bba'},{id:'rehabilitacion',label:'Rehabilitación contemporánea',color:'#7fb7c4'},{id:'barrio',label:'Plazoleta y barrio histórico',color:'#80aa85'}];
 const PERIODS=Object.fromEntries(museoPeriods.map(p=>[p.id,p.color]));
-const DEFS={dolorsSill:{color:'#a6a7a1',roughness:.92,map:'slab'},dolorsDrain:{color:'#535655',roughness:.59,metalness:.37},dolorsGlazing:{color:'#526568',roughness:.29,metalness:.11,opacity:.50},eaveSoffit:{color:'#a7a49a',roughness:.80,metalness:.20},eaveRim:{color:'#a09f95',roughness:.79,metalness:.26},clerestoryFace:{color:'#276778',roughness:.52,metalness:.20},dolorsCeiling:{color:'#ddd6c9',roughness:.97,map:'plaster',emissive:'#6d5f48',emissiveIntensity:.20},stairOpal:{color:'#ffdc9b',roughness:.37,emissive:'#ffbc61',emissiveIntensity:.47},galleryWoodFloor:{color:'#90694d',roughness:.80,map:'floorboards'},gallerySlate:{color:'#898b89',roughness:.93,map:'slab'},galleryLime:{color:'#bfb39f',roughness:.96,map:'plaster'},galleryArchStone:{color:'#b8b2a7',roughness:.98,map:'archstone'},galleryArchJoint:{color:'#b9b3a5',roughness:.98},galleryBeam:{color:'#66462e',roughness:.87,map:'wood'},galleryAmber:{color:'#b46837',roughness:.78,map:'wood'},portalStone:{color:'#9b9b93',roughness:.97,map:'portalstone'},portalJoint:{color:'#c6c1b2',roughness:.98},portalWood:{color:'#724c37',roughness:.91,map:'portalwood'},portalSteel:{color:'#8a8b82',roughness:.52,metalness:.45},eaveDark:{color:'#353c3e',roughness:.79,metalness:.32},clerestoryBlue:{color:'#214755',roughness:.53,metalness:.20},steel:{color:'#858e91',roughness:.55,metalness:.66},wallPatina:{color:'#c1ac8c',roughness:.97,map:'plaster'},floorStone:{color:'#aaa79d',roughness:.95,map:'paving'},displayWood:{color:'#a8784f',roughness:.80,map:'wood'},label:{color:'#ddd7c8',roughness:.9},ochre:{color:'#c5b28d',roughness:.96,map:'plaster'},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a5a59a',roughness:.98,map:'ashlar'},warmstone:{color:'#b49c8c',roughness:.98,map:'ashlar'},blueStone:{color:'#939c9d',roughness:.98,map:'ashlar'},ashlar:{color:'#bbb5a2',roughness:.98,map:'ashlar'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#8f8b7b',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#989286',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#78543b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
+const DEFS={upperRedLime:{color:'#bc8d78',roughness:.98,map:'conservedLime'},upperRepairLime:{color:'#aaa599',roughness:.98,map:'plaster'},dolorsSill:{color:'#a6a7a1',roughness:.92,map:'slab'},dolorsDrain:{color:'#535655',roughness:.59,metalness:.37},dolorsGlazing:{color:'#526568',roughness:.29,metalness:.11,opacity:.50},eaveSoffit:{color:'#a7a49a',roughness:.80,metalness:.20},eaveRim:{color:'#a09f95',roughness:.79,metalness:.26},clerestoryFace:{color:'#276778',roughness:.52,metalness:.20},dolorsCeiling:{color:'#ddd6c9',roughness:.97,map:'plaster',emissive:'#6d5f48',emissiveIntensity:.20},stairOpal:{color:'#ffdc9b',roughness:.37,emissive:'#ffbc61',emissiveIntensity:.47},galleryWoodFloor:{color:'#90694d',roughness:.80,map:'floorboards'},gallerySlate:{color:'#898b89',roughness:.93,map:'slab'},galleryLime:{color:'#bfb39f',roughness:.96,map:'plaster'},galleryArchStone:{color:'#b8b2a7',roughness:.98,map:'archstone'},galleryArchJoint:{color:'#b9b3a5',roughness:.98},galleryBeam:{color:'#66462e',roughness:.87,map:'wood'},galleryAmber:{color:'#b46837',roughness:.78,map:'wood'},portalStone:{color:'#9b9b93',roughness:.97,map:'portalstone'},portalJoint:{color:'#c6c1b2',roughness:.98},portalWood:{color:'#724c37',roughness:.91,map:'portalwood'},portalSteel:{color:'#8a8b82',roughness:.52,metalness:.45},eaveDark:{color:'#353c3e',roughness:.79,metalness:.32},clerestoryBlue:{color:'#214755',roughness:.53,metalness:.20},steel:{color:'#858e91',roughness:.55,metalness:.66},wallPatina:{color:'#c1ac8c',roughness:.97,map:'plaster'},floorStone:{color:'#aaa79d',roughness:.95,map:'paving'},displayWood:{color:'#a8784f',roughness:.80,map:'wood'},label:{color:'#ddd7c8',roughness:.9},ochre:{color:'#c5b28d',roughness:.96,map:'plaster'},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a5a59a',roughness:.98,map:'ashlar'},warmstone:{color:'#b49c8c',roughness:.98,map:'ashlar'},blueStone:{color:'#939c9d',roughness:.98,map:'ashlar'},ashlar:{color:'#bbb5a2',roughness:.98,map:'ashlar'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#8f8b7b',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#989286',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#78543b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
 function texture(type){
  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=type==='marble'?'#e6e3d8':type==='wood'?'#d8c2a2':'#dfdbcf';x.fillRect(0,0,256,256);
- if(type==='floorboards'){
+ if(type==='conservedLime'){
+  x.fillStyle='#d3b39f';x.fillRect(0,0,256,256);
+  for(let i=0;i<2200;i++){
+   const k=noise(i+203), xx=noise(i+58)*256, yy=noise(i+792)*256;
+   x.fillStyle=i%4?'rgba(75,38,26,'+(.008+k*.074)+')':'rgba(242,226,207,'+(.02+k*.23)+')';
+   x.fillRect(xx,yy,.6+k*k*7,.6+noise(i+801)*4.3);
+  }
+  for(let i=0;i<59;i++){
+   const k=noise(i+903),x0=noise(i+134)*256,y0=noise(i+863)*256,rx=2+k*k*23,ry=1+noise(i+286)*rx*.6;
+   x.fillStyle=i%4?'rgba(234,216,190,'+(.055+noise(i+31)*.27)+')':'rgba(110,91,78,'+(.035+noise(i+391)*.15)+')';
+   x.beginPath();
+   for(let j=0;j<12;j++){
+    const a=2*Math.PI*j/12,r=.48+noise(i*19+j+312)*.52,xx=x0+Math.cos(a)*rx*r,yy=y0+Math.sin(a)*ry*r;
+    if(j)x.lineTo(xx,yy);else x.moveTo(xx,yy);
+   }
+   x.closePath();x.fill();
+  }
+  for(let i=0;i<64;i++){
+   const xx=noise(i+60)*256,yy=noise(i+792)*256,w=1+3.0*noise(i);
+   x.fillStyle='rgba(233,219,192,'+(.021+noise(i+51)*.12)+')';x.fillRect(xx,yy,w,2+1.6*noise(i+11));
+  }
+ }else if(type==='floorboards'){
   x.fillStyle='#c8ad94';x.fillRect(0,0,256,256);
   for(let i=0;i<19;i++){const xx=i*256/19,off=Math.floor(noise(i+157)*128);x.fillStyle='rgba(73,44,28,'+(.03+noise(i+57)*.16)+')';x.fillRect(xx,0,256/19+.1,256);
    x.fillStyle='rgba(41,32,28,.26)';x.fillRect(xx,0,.60,256);x.strokeStyle='rgba(41,32,28,.24)';x.lineWidth=.9;
@@ -51,7 +72,7 @@ function texture(type){
 class Batch{
  constructor(){this.parts=new Map();const cube=new THREE.BoxGeometry(1,1,1);this.cube=cube.toNonIndexed();cube.dispose();}
  key(component,period,kind){return[component,period,kind].join('|');}
- geom(key,geo,m=ID,tint=1){const g=geo.index?geo.toNonIndexed():geo;if(!g.attributes.normal)g.computeVertexNormals();let a=this.parts.get(key);if(!a){a={p:[],n:[],u:[],c:[]};this.parts.set(key,a);}const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m),kind=key.split('|')[2];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=kind==='brick'?1.6:kind==='paving'?2.0:kind==='gallerySlate'?2.16:kind==='galleryWoodFloor'?2.90:kind==='galleryBeam'?2.56:kind==='portalWood'?1.9:kind==='wood'||kind==='deck'?2.8:3.1;a.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);a.c.push(tint,tint,tint);}if(g!==geo)g.dispose();}
+ geom(key,geo,m=ID,tint=1){const g=geo.index?geo.toNonIndexed():geo;if(!g.attributes.normal)g.computeVertexNormals();let a=this.parts.get(key);if(!a){a={p:[],n:[],u:[],c:[]};this.parts.set(key,a);}const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m),kind=key.split('|')[2];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=kind==='brick'?1.6:kind==='paving'?2.0:kind==='upperRedLime'?6.4:kind==='gallerySlate'?2.16:kind==='galleryWoodFloor'?2.90:kind==='galleryBeam'?2.56:kind==='portalWood'?1.9:kind==='wood'||kind==='deck'?2.8:3.1;a.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);a.c.push(tint,tint,tint);}if(g!==geo)g.dispose();}
  box(k,x,y,z,w,h,d,yaw=0,tint=1){if(w<=0||h<=0||d<=0)return;this.geom(k,this.cube,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(UP,yaw),new THREE.Vector3(w,h,d)),tint);}
  raw(k,p,tint=1){if(!p.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geom(k,g,ID,tint);g.dispose();}
  cylinder(k,x,y,z,rt,rb,h,n=16,tint=1){const g=new THREE.CylinderGeometry(rt,rb,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
@@ -112,7 +133,7 @@ function bull(b,K,f,u,y,v){plinth(b,K,f,u,y,v,1.68,.85,.63);const yy=y+.91;ellip
  * attributed interpretation of published plans, never a metric interior survey. */
 export function createMuseo({record,project=projectDefault,heightAt,visitData={},contextData={}}){
  const group=new THREE.Group();group.name='Casa del Mestre Penya · museo, dos plantas y patio';
- const resources={materials:[],geometries:[],textures:[]},textures=Object.fromEntries(['plaster','stone','ashlar','brick','tiles','paving','marble','wood','portalstone','portalwood','floorboards','slab','archstone'].map(id=>[id,texture(id)]));resources.textures.push(...Object.values(textures));
+ const resources={materials:[],geometries:[],textures:[]},textures=Object.fromEntries(['plaster','stone','ashlar','brick','tiles','paving','marble','wood','portalstone','portalwood','floorboards','slab','archstone','conservedLime'].map(id=>[id,texture(id)]));resources.textures.push(...Object.values(textures));
  const origin=project(-.277985,39.6785225),yaw=1.5313044297461058,f=frame(origin.x,origin.z,yaw),base=58.62,upper=base+4.88,ceiling=base+9.27;
  const ground=(x,z)=>Number.isFinite(heightAt?.(x,z))?heightAt(x,z):base-.2;
  const core=(contextData.coreBuildings||CORE_FOOTPRINTS).filter(p=>p.id.includes('3558701')).map(p=>({...p,poly:clean(p.coordinates,project)}));
@@ -284,8 +305,36 @@ export function createMuseo({record,project=projectDefault,heightAt,visitData={}
   // Upstairs, the same bearing walls have broad rectangular circulation openings.
   const slot=len*.31,upHoles=[rect(2.15,3.30,slot,-.05)];shape(eb,E('muros-planta-alta','estructura')('wallPatina'),rect(len,ceiling-upper+.10,0,-.10),af,upper,0,.48,upHoles);
   upperOpenings.push({id:'paso-alto-'+j,center:af.p(slot,upper+1.65,0),normal:[Math.sin(af.yaw),0,Math.cos(af.yaw)],width:2.15,height:3.24});
-  // A few darker historic wall patches, kept inset from the circulation opening.
-  for(const x of[-len*.35,-len*.12])for(const side of[-1,1])af.box(eb,E('estratos','casa')('ochre'),x,upper+1.75,side*.246,1.12,2.6,.012,0,.82+noise(j+x)*.21);
+  // Documented material character of a retained upper plaster face.
+  // ARAV and the photographed gallery guide the palette, not the exact
+  // registration of marks. Do not copy contours or add speculative openings.
+  if(j===1){
+   const z=-.247,plaster=E('estratos','casa')('upperRedLime'),repair=E('juntas-recuperadas','casa')('upperRepairLime');
+   const left=-len/2+.05,right=len/2-.06,sl=slot-1.10,sr=slot+1.10;
+   const lower=.023,top=3.96;
+   const skin=(key,lo,hi,y0,y1,tint)=>{
+    if(hi-lo<.08||y1-y0<.04)return;
+    const P=(u,y,v=z)=>af.p(u,upper+y,v),p=[];
+    quad(p,P(lo,y0),P(hi,y0),P(hi,y1-.055),P(lo,y1));eb.raw(key,p,tint);
+   };
+   skin(plaster,left,sl,lower,top,1);
+   skin(plaster,sr,right,lower,top,.97);
+   skin(plaster,sl,sr,3.28,top,.955);
+   // Broaden the foot of the two repair traces. Their shape is indicative,
+   // not a tracing or a claim about a removed construction.
+   for(const sign of[-1,1]){
+    const x=-len*.114,y=[.83,1.71,2.52,3.98],u=[x+sign*.47,x+sign*.46,x+sign*.181,x+sign*.16];
+    for(let i=0;i<3;i++){
+     if(u[i]<left+.09||u[i+1]>sl-.09)continue;
+     const P=(u,y)=>af.p(u,upper+y,z-.006),p=[],w=.022+noise(x+i*7+sign)*.030;
+     quad(p,P(u[i]-w,y[i]),P(u[i]+w,y[i]),P(u[i+1]+w,y[i+1]+.015),P(u[i+1]-w,y[i+1]));
+     eb.raw(repair,p,.88+noise(x+i*7+sign)*.14);
+    }
+   }
+  }else{
+   // Adjacent rooms retain their neutral colour and the structural openings.
+   for(const x of[-len*.35,-len*.12])for(const side of[-1,1])af.box(eb,E('estratos','casa')('ochre'),x,upper+1.75,side*.246,1.12,2.6,.012,0,.82+noise(j+x)*.21);
+  }
  }
  // Recoverable wooden alfarje: beams, close joists and a closed first floor.
  closedSlab(fb,F('forjado','estructura')('galleryBeam'),principal,upper,.23);
@@ -413,7 +462,7 @@ export function createMuseo({record,project=projectDefault,heightAt,visitData={}
  ['canteria','Materia y huellas de la casa',-4.45,8.0,base+2.37,[-2.4,-.65,.35],[-1.65,-.65,.1],['canteria','dovelas','juntas-arcos'],'casa','casa',true,0,67],
  ['epigrafia','La ciudad escrita en piedra',-2.3,3.2,base+1.40,[0,.28,-1.75],[0,.15,-1.2],['epigrafia','huella-epigrafica'],'coleccion','coleccion',true,0,68],
  ['escultura','Toro ibérico y escultura antigua',5.8,6.4,base+1.25,[-.8,.45,2.0],[-.45,.35,1.45],['toro-iberico','escultura'],'coleccion','coleccion',true,0,70],
- ['planta-alta','Las salas de la primera planta',2.5,8.6,upper+1.68,[-10.6,.03,.0],[-7.4,.03,0],['muros-planta-alta','estratos','pantalla-museografica'],'estructura','estructura',true,1,74],
+ ['planta-alta','Las salas de la primera planta',2.5,8.6,upper+1.68,[-10.6,.03,.0],[-7.4,.03,0],['muros-planta-alta','estratos','juntas-recuperadas','pantalla-museografica'],'estructura','estructura',true,1,74],
  ['comercio','Saguntum y el Mediterráneo',-3.0,6.4,upper+1.18,[.25,.50,3.1],[.15,.45,2.3],['anforas','comercio','ancla'],'coleccion','coleccion',true,1,69],
  ['vida-privada','El interior de la ciudad romana',-8.3,6.6,upper+1.50,[.0,.22,-2.7],[.0,.20,-2.1],['mosaico','teselas','vitrinas-altas'],'coleccion','coleccion',true,1,69],
  ['dolors','El cuerpo doméstico de Dolors',3.5,14.6,base+4.4,[11,3,3],[8,1,2],['anexo-dolors','balcon-dolors','puerta-dolors','basa-dolors','bajante-dolors','vidrios-dolors'],'rehabilitacion','rehabilitacion',false,null,54],
