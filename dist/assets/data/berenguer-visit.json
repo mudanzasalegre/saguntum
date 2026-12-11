@@ -147,7 +147,38 @@
         "bg-osm",
         "bg-catastro"
       ],
-      "readingLayer": "house"
+      "readingLayer": "house",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/berenguer/fotos/conjunto-recinto-2011-joanbanjo.webp",
+            "width": 720,
+            "height": 483,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "31 de agosto de 2011",
+            "alt": "La Casa dels Berenguer desde el recinto, con un cuerpo blanco tras una pasarela, el muro lateral y la bajada a la derecha.",
+            "caption": "Vista de archivo desde el recinto, no desde la portada de la plaza. Ayuda a reconocer el volumen de la casa y el desnivel.",
+            "url": "https://commons.wikimedia.org/wiki/File:Casa_dels_Berenguer%2C_centre_d%27interpretaci%C3%B3_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver la fachada principal desde la plaza",
+            "url": "https://saguntoturismoblog.wordpress.com/wp-content/uploads/2018/09/11.jpg",
+            "note": "Sagunto Turismo, publicada en 2018; fecha de toma no indicada. El ángulo exterior complementa la foto de 2011 tomada desde el recinto."
+          },
+          {
+            "label": "Ver la fachada de la plaza en el reportaje municipal de 2025",
+            "url": "https://aytosagunto.es/media/afxjjexz/img_7417_c.jpg",
+            "note": "Ayuntamiento de Sagunto, publicada el 4 de agosto de 2025; fecha de toma no indicada. Vista oblicua del frente con tres balcones, junto a Santa María."
+          }
+        ]
+      }
     },
     {
       "id": "berenguer-portada",
@@ -200,7 +231,27 @@
         "bg-catastro",
         "bg-turismo"
       ],
-      "readingLayer": "house"
+      "readingLayer": "house",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/berenguer/fotos/portada-2011-joanbanjo.webp",
+            "width": 716,
+            "height": 600,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "31 de agosto de 2011",
+            "alt": "Portada de dovelas de piedra y puerta de madera de la Casa dels Berenguer.",
+            "caption": "Primer plano de la portada y su umbral. Es una vista de 2011: la cartelería y el estado de la puerta pueden haber cambiado.",
+            "url": "https://commons.wikimedia.org/wiki/File:Porta_de_la_casa_dels_Berenguer%2C_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "berenguer-escudo",
@@ -320,7 +371,33 @@
           "stop": "juderia-berenguer",
           "label": "Volver a la Judería"
         }
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/berenguer/fotos/patio-arcos-2011-joanbanjo.webp",
+            "width": 720,
+            "height": 540,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "enero de 2011",
+            "alt": "Arcada del patio de la Casa dels Berenguer, con columna esbelta y pavimento de bandas.",
+            "caption": "El patio desde el corredor, un ángulo diferente al de la cámara inicial. Se distinguen el arco, su apoyo y el encuentro con el pavimento.",
+            "url": "https://commons.wikimedia.org/wiki/File:Casa_dels_Berenguer_de_Sagunt%2C_arc.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver el patio desde la cota baja",
+            "url": "https://saguntoturismoblog.wordpress.com/wp-content/uploads/2018/09/5.jpg",
+            "note": "Sagunto Turismo, publicada en 2018; fecha de toma no indicada. Se ven la arcada a la izquierda y el frente de escalera al fondo."
+          }
+        ]
+      }
     },
     {
       "id": "berenguer-logia",
@@ -373,7 +450,33 @@
         "bg-osm",
         "bg-catastro"
       ],
-      "readingLayer": "courtyards"
+      "readingLayer": "courtyards",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/berenguer/fotos/galeria-alta-2011-joanbanjo.webp",
+            "width": 450,
+            "height": 600,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "alt": "Galería alta con dos tramos de vigas vistas, barandilla acristalada hacia el patio y pavimento oscuro.",
+            "caption": "Vista longitudinal de la galería. Las vigas y el lado abierto hacia el patio son referencias para orientar la visita.",
+            "url": "https://commons.wikimedia.org/wiki/File:Galeria%2C_casa_dels_Berenguer_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver la galería alta desde el extremo contrario",
+            "url": "https://saguntoturismoblog.wordpress.com/wp-content/uploads/2018/09/9.jpg",
+            "note": "Sagunto Turismo, publicada en 2018; fecha de toma no indicada. El ángulo inverso permite comparar la cubierta de madera y el cierre hacia el patio."
+          }
+        ]
+      }
     },
     {
       "id": "berenguer-escalera",
@@ -425,7 +528,18 @@
         "bg-osm",
         "bg-catastro"
       ],
-      "readingLayer": "courtyards"
+      "readingLayer": "courtyards",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la escalera desde el patio",
+            "url": "https://saguntoturismoblog.wordpress.com/wp-content/uploads/2018/09/5.jpg",
+            "note": "Sagunto Turismo, publicada en 2018; fecha de toma no indicada. Es el tramo visible al fondo desde la planta baja, no todo el recorrido de subida."
+          }
+        ]
+      }
     },
     {
       "id": "berenguer-patio-superior",
@@ -556,14 +670,23 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
-        "archiveLinks": [
+        "photos": [
           {
-            "label": "Ver la cámara y sus escalones en 2011",
+            "src": "./assets/visitas/berenguer/fotos/aljibe-2011-joanbanjo.webp",
+            "width": 720,
+            "height": 522,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "31 de agosto de 2011",
+            "alt": "Cámara de piedra y escalones de salida bajo la bóveda de la Casa dels Berenguer.",
+            "caption": "El aljibe visto desde dentro hacia sus escalones. La foto no demuestra el uso ritual original ni que se pueda bajar actualmente.",
             "url": "https://commons.wikimedia.org/wiki/File:Micv%C3%A9_a_la_casa_dels_Berenguer_de_Sagunt.JPG",
-            "note": "Joanbanjo, 31 de agosto de 2011. La foto muestra el espacio conservado; no acredita el uso original de la cámara."
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
           }
-        ]
+        ],
+        "archiveLinks": []
       }
     },
     {
@@ -685,7 +808,18 @@
         "bg-osm",
         "bg-catastro"
       ],
-      "readingLayer": "wall"
+      "readingLayer": "wall",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el muro completo desde el recinto",
+            "url": "https://saguntoturismoblog.wordpress.com/wp-content/uploads/2018/09/1-muro-templo-diana.jpg",
+            "note": "Sagunto Turismo, publicada en 2018; fecha de toma no indicada. Permite distinguir el basamento de grandes bloques de las fábricas superpuestas."
+          }
+        ]
+      }
     },
     {
       "id": "diana-aparejo",
@@ -737,7 +871,18 @@
         "bg-osm",
         "bg-catastro"
       ],
-      "readingLayer": "wall"
+      "readingLayer": "wall",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el detalle de los bloques del muro",
+            "url": "https://commons.wikimedia.org/wiki/File:Mur_del_Temple_de_Diana_de_Sagunt,_detall.JPG",
+            "note": "Joanbanjo, 8 de enero de 2011 (CC BY-SA 3.0). Detalle del lienzo conservado, no de una reconstrucción."
+          }
+        ]
+      }
     },
     {
       "id": "diana-retorno",
@@ -1034,7 +1179,23 @@
         "bg-osm",
         "bg-catastro"
       ],
-      "readingLayer": "context"
+      "readingLayer": "context",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el reportaje municipal de la primera fase del anexo",
+            "url": "https://aytosagunto.es/es/actualidad/2025-08-04-concluye-la-primera-fase-de-las-obras-en-el-inmueble-anexo-a-la-casa-dels-berenguer/",
+            "note": "Ayuntamiento de Sagunto, 4 de agosto de 2025. Fotos de la intervención en la plaza dels Berenguer 5; no certifican la segunda fase ni un acceso público."
+          },
+          {
+            "label": "Ver un arco del anexo durante la primera fase",
+            "url": "https://aytosagunto.es/media/yvyjgfkx/img_7460_c.jpg",
+            "note": "Ayuntamiento de Sagunto, publicada el 4 de agosto de 2025; fecha de toma no indicada. Se ve el arco junto a paramentos descarnados. Es una foto de obra, no una sala abierta."
+          }
+        ]
+      }
     },
     {
       "id": "berenguer-sorolla",

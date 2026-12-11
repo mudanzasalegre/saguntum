@@ -1,0 +1,61 @@
+{
+  "scope": "Fototeca per stop in local Atlas browser fixture; no publication or hardware certification",
+  "unchangedOriginalGuideOutsideGalleries": true,
+  "frontEndAnchor": "a1853e737185c647d00f16a7465100407620f7f2",
+  "guideParentBlob": "b507a9433f4fa5f17c02a1e5df2f9a6e10f11b02",
+  "desktopAndMobile": {
+    "plan": {
+      "stops": 18,
+      "embeddedImagesByStop": {
+        "berenguer-conjunto": "conjunto-recinto-2011-joanbanjo.webp",
+        "berenguer-portada": "portada-2011-joanbanjo.webp",
+        "berenguer-patio-arcos": "patio-arcos-2011-joanbanjo.webp",
+        "berenguer-logia": "galeria-alta-2011-joanbanjo.webp",
+        "berenguer-aljibe": "aljibe-2011-joanbanjo.webp"
+      },
+      "sourceLinksByStop": {
+        "berenguer-conjunto": 2,
+        "berenguer-patio-arcos": 1,
+        "berenguer-logia": 1,
+        "berenguer-escalera": 1,
+        "diana-conjunto": 1,
+        "diana-aparejo": 1,
+        "berenguer-anexo": 2
+      },
+      "loadsOnDemand": true,
+      "externalPhotoRequests": 0,
+      "pageErrors": []
+    },
+    "mobile": {
+      "stops": 18,
+      "embeddedImagesByStop": {
+        "berenguer-conjunto": "conjunto-recinto-2011-joanbanjo.webp",
+        "berenguer-portada": "portada-2011-joanbanjo.webp",
+        "berenguer-patio-arcos": "patio-arcos-2011-joanbanjo.webp",
+        "berenguer-logia": "galeria-alta-2011-joanbanjo.webp",
+        "berenguer-aljibe": "aljibe-2011-joanbanjo.webp"
+      },
+      "sourceLinksByStop": {
+        "berenguer-conjunto": 2,
+        "berenguer-patio-arcos": 1,
+        "berenguer-logia": 1,
+        "berenguer-escalera": 1,
+        "diana-conjunto": 1,
+        "diana-aparejo": 1,
+        "berenguer-anexo": 2
+      },
+      "loadsOnDemand": true,
+      "externalPhotoRequests": 0,
+      "pageErrors": []
+    }
+  },
+  "atlas3d": {
+    "mode": "3d",
+    "photoBoundToStop": "berenguer-aljibe",
+    "photoWidth": 720,
+    "sectionOpensAtChamber": true,
+    "closingReturnsToSurfaceAndClearsPhoto": true,
+    "directReopen": true,
+    "pageErrors": []
+  }
+}
