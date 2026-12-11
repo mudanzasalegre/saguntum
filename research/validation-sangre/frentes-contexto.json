@@ -1,0 +1,328 @@
+{
+  "scope": "Dos frentes; mismas huellas, ejes, alturas de alero, trazado y tránsito.",
+  "registration": {
+    "portalSource": "ICV Callejero.Portales, 707952 y 707024",
+    "footprints": "Catastro INSPIRE",
+    "photoObservation": "Septiembre de 2022, observación únicamente",
+    "orthophoto": "ICV 2025 RGBI 0.15 m"
+  },
+  "desktop": {
+    "atlas": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "portal11": {
+          "eye": [
+            41.96831756336195,
+            65.52759162465304,
+            81.18719611409793
+          ],
+          "target": [
+            39.62925572897519,
+            66.82673389442654,
+            77.14476000020383
+          ],
+          "fov": 71,
+          "s": [
+            -0.2775137,
+            39.6783098,
+            -0.2775612,
+            39.6783042,
+            4.35,
+            -1.7,
+            2.4,
+            4.3,
+            71
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 95389
+        },
+        "portal13": {
+          "eye": [
+            51.67515269168997,
+            66.37745499311437,
+            76.50867404103192
+          ],
+          "target": [
+            57.265581081497594,
+            67.75009010775896,
+            75.98703200051659
+          ],
+          "fov": 66,
+          "s": [
+            -0.2773366,
+            39.6782919,
+            -0.2773266,
+            39.6783429,
+            5.45,
+            -1.35,
+            2.8,
+            3.78,
+            66
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 119394
+        },
+        "tramo": {
+          "eye": [
+            36.79084542040539,
+            64.36408853406978,
+            81.06979846118796
+          ],
+          "target": [
+            39.62925572897519,
+            65.82673389442654,
+            77.14476000020383
+          ],
+          "fov": 76,
+          "s": [
+            -0.2775137,
+            39.6783098,
+            -0.2775612,
+            39.6783042,
+            3.45,
+            3.4,
+            1.76,
+            3.3,
+            76
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 79768
+        }
+      }
+    },
+    "sim": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "portal11": {
+          "eye": [
+            3494.2873478600395,
+            65.39138273997449,
+            -592.7470409205897
+          ],
+          "target": [
+            3491.8290571884136,
+            66.84700073922868,
+            -596.7180995922536
+          ],
+          "fov": 71,
+          "s": [
+            -0.2775137,
+            39.6783098,
+            -0.2775612,
+            39.6783042,
+            4.35,
+            -1.7,
+            2.4,
+            4.3,
+            71
+          ],
+          "dimensions": [
+            [
+              710,
+              512
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        },
+        "portal13": {
+          "eye": [
+            3503.8787650849276,
+            66.31578577600563,
+            -597.7209073248714
+          ],
+          "target": [
+            3509.4511939690565,
+            67.78425102769513,
+            -598.4086836921051
+          ],
+          "fov": 66,
+          "s": [
+            -0.2773366,
+            39.6782919,
+            -0.2773266,
+            39.6783429,
+            5.45,
+            -1.35,
+            2.8,
+            3.78,
+            66
+          ],
+          "dimensions": [
+            [
+              710,
+              512
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        },
+        "tramo": {
+          "eye": [
+            3489.1086748530192,
+            64.38896454032863,
+            -592.7103545967137
+          ],
+          "target": [
+            3491.8290571884136,
+            65.84700073922868,
+            -596.7180995922536
+          ],
+          "fov": 76,
+          "s": [
+            -0.2775137,
+            39.6783098,
+            -0.2775612,
+            39.6783042,
+            3.45,
+            3.4,
+            1.76,
+            3.3,
+            76
+          ],
+          "dimensions": [
+            [
+              710,
+              512
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        }
+      }
+    }
+  },
+  "worker": {
+    "meshesOutsideUpdatedContextEqual": {
+      "sangre": 159,
+      "juderia": 501,
+      "calvario": 137,
+      "berenguer": 144
+    },
+    "publicWalkingSurfacesAdded": 0
+  },
+  "sharedRenderer": {
+    "pavementMeshesIdentical": 3,
+    "juderiaMeshesIdentical": 55,
+    "unchangedWithoutCallback": 9
+  },
+  "registeredFronts": {
+    "11": {
+      "id": "cat-3558706YJ3935H_part1-0",
+      "i": 3,
+      "widthM": 4.12345525131956,
+      "eaveSourceM": 74.37279315906343,
+      "masks": {
+        "antes": {
+          "wood": 63,
+          "glass": 72,
+          "iron": 0,
+          "stone": 71,
+          "plaster": 725
+        },
+        "nuevo": {
+          "wood": 218,
+          "glass": 107,
+          "iron": 10,
+          "stone": 21,
+          "plaster": 575
+        }
+      },
+      "doorCenter": {
+        "antes": {
+          "kind": "wood",
+          "offsetM": 0.06998492445290774,
+          "color": "71624f"
+        },
+        "nuevo": {
+          "kind": "wood",
+          "offsetM": 0.050994731549188474,
+          "color": "9a663f"
+        }
+      },
+      "traces": {
+        "antes": 931,
+        "nuevo": 931
+      }
+    },
+    "13": {
+      "id": "cat-3657315YJ3935H_part4-0",
+      "i": 1,
+      "widthM": 5.728630354159591,
+      "eaveSourceM": 71.47512253319728,
+      "masks": {
+        "antes": {
+          "wood": 33,
+          "glass": 18,
+          "iron": 6,
+          "stone": 67,
+          "plaster": 465
+        },
+        "nuevo": {
+          "wood": 154,
+          "glass": 78,
+          "iron": 8,
+          "stone": 14,
+          "plaster": 335
+        }
+      },
+      "doorCenter": {
+        "antes": {
+          "kind": "wood",
+          "offsetM": 0.06998603432994199,
+          "color": "71624f"
+        },
+        "nuevo": {
+          "kind": "wood",
+          "offsetM": 0.06199037973905012,
+          "color": "755136"
+        }
+      },
+      "traces": {
+        "antes": 589,
+        "nuevo": 589
+      }
+    }
+  },
+  "mobileFallbackMesh": "2e3286df5e138b124490d11408dbf2abd04b058d"
+}

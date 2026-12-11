@@ -379,7 +379,7 @@ function addCastellOppositeBay(b,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part}){
  return true;
 }
 
-export function createJuderiaContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={}}={}){
+export function createJuderiaContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={},renderBuildingFront}={}){
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.districtOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[];
  const resources={geometries:[],materials:[],textures:[]},textures={stone:makeTexture('stone'),paving:makeTexture('paving'),tile:makeTexture('tile')};resources.textures.push(...Object.values(textures));
@@ -430,9 +430,10 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
       batches.set('juderia-magdalena-frente',authored);continue;
      }
     }
+    const mx=(a.x+c.x)/2,mz=(a.z+c.z)/2,exposed=!occupied(mx+nx*.6,mz+nz*.6,String(r.id));
+    if(!magdalena&&ring===p&&exposed&&renderBuildingFront?.(b,{record:r,i,a,c,nx,nz,eave,ground,length,ya,yc,contextComponent:id}))continue;
     b.quad('plaster',[a.x,ya,a.z],[c.x,yc,c.z],[c.x,eave,c.z],[a.x,eave,a.z],magdalena?'#ede9df':scaleColor(facade,.96+noise(seed+i)*.08));
     if(magdalena)continue;
-    const mx=(a.x+c.x)/2,mz=(a.z+c.z)/2,exposed=!occupied(mx+nx*.6,mz+nz*.6,String(r.id));
     if(!exposed||length<2.1||ring!==p)continue;
     const penya=id==='berenguer-entorno'&&penyaFront(r.id,i,'berenguer');
     if(penya&&emitPenyaFront({front:penya,a,b:c,sign,roofAt:()=>eave,groundAt:ground,emit:(points,tint)=>{

@@ -75,6 +75,109 @@ function plazaSetts(){
  return {map:texture(map,'Sang Nova · rodeno dispuesto en abanicos',true),bump:texture(relief,'Sang Nova · relieve de juntas',false)};
 }
 
+
+// Registered walls from INSPIRE footprints with ICV portal cross-check.
+// Openings and finishes are a procedural interpretation of publicly visible
+// features, not dimensions sampled from images. Keep both recorded eaves.
+const sangNovaFronts={
+ 'cat-3558706YJ3935H_part1-0':{edge:3,number:'11',width:[3.8,4.4],height:[6.5,15],plaster:'#d5b48d',name:'narrow'},
+ 'cat-3657315YJ3935H_part4-0':{edge:1,number:'13',width:[5.3,6.1],height:[4.5,9],plaster:'#eee9dc',name:'broad'}
+};
+function renderSangNovaFront(b,{record,i,a,c,nx,nz,eave,ground,length,ya,yc,contextComponent}){
+ const ref=sangNovaFronts[record.id];
+ if(!ref||ref.edge!==i||contextComponent!=='sangre-entorno'||length<ref.width[0]||length>ref.width[1])return false;
+ const gx=(a.x+c.x)/2,gz=(a.z+c.z)/2,floor=ground(gx,gz)+.025,H=eave-floor,L=length/2;
+ if(H<ref.height[0]||H>ref.height[1])return false;
+ const ux=(c.x-a.x)/length,uz=(c.z-a.z)/length;
+ const at=(u,v,d)=>[gx+ux*u+nx*d,floor+v,gz+uz*u+nz*d];
+ const rect=(k,l,bottom,r,top,d,col)=>{if(r>l&&top>bottom)b.quad(k,at(l,bottom,d),at(r,bottom,d),at(r,top,d),at(l,top,d),col);};
+ const box=(k,u,v,d,w,h,depth,col)=>{
+  const p=at(u,v,d);b.box(k,p[0],p[1],p[2],w,h,depth,-Math.atan2(uz,ux),col);
+ };
+ const zones={pale:'#e2d4bd',iron:'#2e2925',wood:'#93633d',glass:'#39352f'};
+ const facadeAt=u=>ground(gx+ux*u,gz+uz*u)-floor;
+ const yl=ya-floor,yr=yc-floor;
+ b.quad('plaster',at(-L,yl,0),at(L,yr,0),at(L,H,0),at(-L,H,0),ref.plaster);
+ const plinth=ref.name==='narrow'?.49:.27;
+ b.quad('stone',at(-L,yl,.014),at(L,yr,.014),at(L,facadeAt(L)+plinth,.014),at(-L,facadeAt(-L)+plinth,.014),'#a79a88');
+ const beam=(k,u,v,U,V,d,w,col)=>{
+  const n=Math.hypot(U-u,V-v)||1,q=(V-v)/n*w/2,r=(u-U)/n*w/2;
+  b.quad(k,at(u+q,v+r,d),at(U+q,V+r,d),at(U-q,V-r,d),at(u-q,v-r,d),col);
+ };
+ const dark='#282822';
+ function door(mid,w,h){
+  const y=Math.max(facadeAt(mid)+.065,.024),l=mid-w/2,r=mid+w/2;
+  rect('stone',l-.079,y-.064,r+.079,y+h+.072,.030,ref.name==='narrow'?'#9c7450':'#c6af95');
+  rect('wood',l,y,r,y+h,.045,'#6c4a31');
+  const tones=['#a56d3a','#99613d','#b47942','#9a663f','#aa774b','#885937','#b28454'];
+  const n=Math.ceil(w/.155),s=w/n,lower=h*.715,transom=h*.155;
+  for(let i=0;i<n;i++){
+   const x=l+i*s,t=tones[(i*5+Math.floor(i*.25))%tones.length];
+   rect('wood',x+.006,y+.021,x+s-.006,y+lower,.051,t);
+   rect('wood',x+.010,y+lower+.062,x+s-.008,y+h-transom,.051,t);
+   rect('wood',x+s*.22,y+.07,x+s*.26,y+lower-.048,.055,tones[(i+2)%tones.length]);
+  }
+  rect('wood',l+.022,y+lower,r-.022,y+lower+.048,.059,'#754e34');
+  rect('wood',mid-.027,y+.012,mid+.027,y+h-.024,.062,'#755136');
+  rect('glass',l+.038,y+h-transom+.032,r-.038,y+h-.041,.055,'#3b3a31');
+  for(let i=1;i<=5;i++){const u=l+i*w/6;rect('wood',u-.016,y+h-transom+.015,u+.016,y+h-.029,.065,'#765336');}
+  rect('wood',l,y+h-transom-.006,r,y+h-transom+.024,.064,'#9b6b46');
+  return y+h;
+ }
+ const pane=(u,v,w,h,{shutter=false,barred=false,trim='#d1c5ae',smallRail=false}={})=>{
+  const l=u-w/2,r=u+w/2;
+  rect('wood',l-.042,v-.038,r+.042,v+h+.044,.028,trim);
+  rect('glass',l+.033,v+.034,r-.033,v+h-.035,.039,shutter?'#547353':zones.glass);
+  if(shutter)for(let y=v+.058;y<v+h-.029;y+=.043)rect('wood',l+.042,y,r-.042,y+.009,.043,'#466645');
+  else {rect('wood',u-.015,v+.03,u+.015,v+h-.03,.048,'#7f5a3f');rect('wood',l+.03,v+h*.52,r-.03,v+h*.52+.031,.048,'#7b573e');}
+  box('stone',u,v-.055,.049,w+.12,.071,.149,trim);
+  if(barred||smallRail){
+   const b0=barred?v+.06:v+.015,b1=barred?v+h-.035:v+Math.min(.43,h*.42),dp=smallRail?.103:.083,n=Math.max(4,Math.floor(w/.127));
+   for(let j=0;j<=n;j++)rect('iron',l+.04+(w-.08)*j/n-.008,b0,l+.04+(w-.08)*j/n+.008,b1,dp,zones.iron);
+   for(const v0 of [b0+.036,b1-.029])rect('iron',l+.028,v0,r-.028,v0+.021,dp+.011,zones.iron);
+  }
+ };
+ const balcony=(u,v,w,dep)=>{
+  box('stone',u,v-.058,dep*.44,w+.10,.115,dep+.025,zones.pale);
+  if(ref.name==='narrow')box('iron',u,v-.119,dep*.42,w+.005,.066,dep-.04,'#50473d');
+  for(let i=0,n=Math.ceil(w/.136);i<=n;i++){
+   const x=u-w/2+i*w/n;box('iron',x,v+.445,dep,.024,.91,.023,zones.iron);
+  }
+  for(const z of [-1,1])for(let i=0;i<4;i++)box('iron',u+z*w*.5,v+.44,dep*i/4,.021,.88,.024,zones.iron);
+  for(const y of [v+.135,v+.89])box('iron',u,y,dep,w+.055,.031,.044,dark);
+  for(const z of [-1,1])box('iron',u+z*w*.5,v+.89,dep/2,.031,.030,dep,dark);
+ };
+ const numeral=(mid,y,dig)=>{
+  rect('stone',mid-.105,y-.026,mid+.105,y+.123,.073,'#e4dac3');
+  const path={'1':[[[.00,.058],[.028,.084],[.028,.004]],[[.009,.004],[.048,.004]]],
+   '3':[[[.004,.074],[.020,.088],[.048,.074],[.047,.057],[.034,.046],[.049,.030],[.045,.011],[.020,.002],[.004,.015]]]};
+  for(let j=0;j<dig.length;j++)for(const p of path[dig[j]])for(let k=1;k<p.length;k++){
+   const x=mid-.058+j*.064;beam('iron',x+p[k-1][0],y+p[k-1][1],x+p[k][0],y+p[k][1],.079,.009,'#494134');
+  }
+ };
+ if(ref.name==='narrow'){
+  const lower=Math.min(3.26,H*.36),bal=H*.405,upper=H*.72;
+  const h=door(.03,length*.76,lower);
+  numeral(.03,h+.112,ref.number);
+  pane(.02,bal,length*.39,Math.min(1.96,H*.181),{trim:'#a4825f'});
+  balcony(.02,bal,length*.65,.46);
+  pane(.02,upper,length*.36,Math.min(1.52,H*.163),{trim:'#a4825f',smallRail:true});
+  // A timber line projecting below the existing tile eave; roof itself is not refitted.
+  box('wood',0,H-.079,.107,length-.035,.105,.288,'#74543a');
+  for(let j=0;j<10;j++)box('wood',-L+.16+j*(length-.32)/9,H-.148,.108,.073,.105,.318,'#8e5f43');
+ }else{
+  const w=length*.55, mid=.015, lower=Math.min(2.86,H*.44),upper=H*.515;
+  const h=door(mid,w,lower);
+  numeral(mid,h+.111,ref.number);
+  for(const s of [-1,1])pane(s*length*.381,Math.max(.70,H*.165),length*.139,Math.min(1.03,H*.142),{trim:'#c7baa3',barred:true});
+  pane(mid,upper,length*.295,Math.min(1.88,H*.319),{shutter:true,trim:'#c5b79e'});
+  balcony(mid,upper,length*.465,.38);
+  for(const s of [-1,1])pane(s*length*.365,upper+.11,length*.161,Math.min(1.53,H*.275),{shutter:true,trim:'#c9bca6',smallRail:true});
+  box('stone',0,H-.085,.084,length-.055,.11,.247,'#eae2d0');
+ }
+ return true;
+}
+
 // Source-preserving surroundings share the established cadastral renderer.
 // Ermita and stair have independent ownership in sangre.js.
 export function createSangreContext(options={}){
@@ -85,7 +188,7 @@ export function createSangreContext(options={}){
  const renderData={...originalData,buildings:(originalData.buildings||[]).map(row=>{
   const review=reviewById.get(String(row.id));return review?{...row,height:review.displayHeightM}:row;
  })};
- const context=createJuderiaContext({...options,contextData:renderData});
+ const context=createJuderiaContext({...options,contextData:renderData,renderBuildingFront:renderSangNovaFront});
  const project=options.project||((lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320}));
  // Keep source ways and their terrain grading, while suppressing the generic
  // pavement/curb segments where this scene already owns the walking surface.

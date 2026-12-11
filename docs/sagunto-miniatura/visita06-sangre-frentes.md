@@ -1,0 +1,9 @@
+# Ermita de la Sangre · frentes del entorno en Sang Nova
+
+Al salir de la ermita, dos frentes que se veían genéricos ya se distinguen en el recorrido. El **11**, estrecho y de tres niveles, recupera el portal de madera, el vuelo oscuro del balcón, la ventana alta y un alero corto. El **13**, más ancho junto a la ermita, recupera el frente claro, la puerta de madera entre los dos huecos bajos y los tres vanos superiores con persianas verdes y balcón central. El dibujo de herrajes, huecos y acabados es interpretativo.
+
+Las dos fincas se identifican en el [callejero del ICV, capa Callejero.Portales](https://terramapas.icv.gva.es/0901_Viarias?service=WFS&request=GetCapabilities) por los portales 707952 y 707024. La forma y el registro en planta vienen de las huellas ya usadas de [Catastro INSPIRE](https://www.catastro.hacienda.gob.es/webinspire/); la [ortofoto ICV 2025, 15 cm](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion) sirve para comprobar el entorno y las cubiertas. La observación de ambos frentes en panoramas de septiembre de 2022 orientó la interpretación visual, sin copiar imágenes, texturas, mediciones ni geometría.
+
+Se preservan huellas, ejes, alturas y cubiertas existentes, pavimento, mobiliario, accesos, cámaras y vías del recorrido. Los anchos de 4,12 m y 5,73 m corresponden a los contornos registrados del modelo; no son mediciones nuevas de los huecos. En el modelo simplificado de móvil no cambia la malla. La cancela del paso entre el 13 y la ermita, visible en la referencia de 2022, todavía no se modela ni se ofrece como entrada de la visita.
+
+[Comparación en ambos visores](visita06-sangre-frentes-visores.webp) y [control de pavimento, aleros y vecindad](../../research/validation-sangre/frentes-contexto.json).
