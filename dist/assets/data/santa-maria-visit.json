@@ -191,7 +191,47 @@
       "coordinateSourceIds": [
         "sm-osm",
         "sm-cabrera-1987"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/icv-2025.webp",
+            "width": 568,
+            "height": 660,
+            "kind": "documentary",
+            "dateLabel": "Vuelo de marzo a mayo de 2025",
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+            "alt": "Ortofoto del templo: las tres cubiertas y el campanario, con las calles y edificios que rodean la cabecera.",
+            "caption": "Desde arriba se leen las tres naves, los contrafuertes y las calles de llegada. La vertiente norte está en sombra en este vuelo.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "license": "Creative Commons Attribution (CC BY)",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "adaptation": "Recorte del servicio WMS y conversión a WebP"
+          },
+          {
+            "src": "./assets/visitas/santa-maria/fotos/laurent-1870.webp",
+            "width": 880,
+            "height": 657,
+            "kind": "archive",
+            "dateLabel": "1870, según la ficha",
+            "author": "J. Laurent",
+            "alt": "Vista sepia de Sagunto desde el norte, con el castillo detrás y Santa María a la derecha.",
+            "caption": "El templo aún no tenía el campanario actual, inaugurado en 1913. Se conserva el encuadre del paisaje y la cartela del original.",
+            "url": "https://commons.wikimedia.org/wiki/File:1870._Vista_general_de_Sagunto.jpg",
+            "license": "Dominio público",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Santa María vista desde el Teatro Romano",
+            "url": "https://simurg.csic.es/view/990001379350304201/vista-parcial-de-la-ciudad-con-la-iglesia-de-santa-maria-desde-el-teatro-romano",
+            "note": "Luis Lladó · 1920–1936 según ficha · Archivo del Centro de Ciencias Humanas y Sociales, CSIC"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-plaza-mayor",
@@ -374,7 +414,33 @@
       "coordinateSourceIds": [
         "sm-osm",
         "sm-cabrera-1987"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/portada-evangelio.webp",
+            "width": 880,
+            "height": 568,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Portada gótica norte del Evangelio con sus arquivoltas, vista desde su escalinata.",
+            "caption": "El encuentro entre el arco, las jambas y la llegada desde la plaza se ve de cerca.",
+            "url": "https://commons.wikimedia.org/wiki/File:Portada_nord_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver «Portada lado del Evangelio»",
+            "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+            "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-escalinata",
@@ -436,7 +502,33 @@
       "coordinateSourceIds": [
         "sm-osm",
         "sm-cabrera-1987"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/escalinata-romana.webp",
+            "width": 555,
+            "height": 740,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Sillares de la escalinata de Santa María con inscripciones romanas reutilizadas.",
+            "caption": "Las letras conservadas son visibles en las piezas romanas integradas después en los peldaños.",
+            "url": "https://commons.wikimedia.org/wiki/File:Inscripcions_romanes_a_les_escales_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver fotografía de la escalinata",
+            "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+            "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-portada-sur",
@@ -499,7 +591,33 @@
       "coordinateSourceIds": [
         "sm-osm",
         "sm-cabrera-1987"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/portada-mediodia.webp",
+            "width": 880,
+            "height": 660,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Portada gótica del Mediodía y cruz del recinto de piedra delante de la iglesia.",
+            "caption": "La cruz, el recinto poligonal y el acceso sur forman un conjunto que se aprecia desde la calle.",
+            "url": "https://commons.wikimedia.org/wiki/File:Creu_i_portada_sud_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver «Portada lado de la Epístola»",
+            "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+            "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-portada-principal",
@@ -571,7 +689,33 @@
       "coordinateSourceIds": [
         "sm-osm",
         "sm-cabrera-1987"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/portada-occidental.webp",
+            "width": 880,
+            "height": 712,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Fachada occidental de Santa María con la portada barroca y la plaza escalonada.",
+            "caption": "Desde la Plaça dels Tarongers se leen el remate horizontal, el frente barroco y las diferencias de cota de la plaza.",
+            "url": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ana_dels_peus_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver fotografía de la fachada principal",
+            "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+            "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-naves",
@@ -639,7 +783,47 @@
       "requiresSection": false,
       "sectionRecommended": false,
       "interiorView": true,
-      "fitBounds": false
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/naves-altar.webp",
+            "width": 880,
+            "height": 599,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Nave central de Santa María mirando hacia el altar, con arcos, columnas y una hilera de bancos a cada lado.",
+            "caption": "Desde el eje de la nave se distinguen los pilares octogonales y el altar adelantado ante los ventanales.",
+            "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_santa_Maria_de_Sagunt%2C_vista_cap_a_l%27altar.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/santa-maria/fotos/naves-pies.webp",
+            "width": 880,
+            "height": 605,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Vista interior hacia los pies de la iglesia con arcos apuntados y paños de bóveda con bandas doradas.",
+            "caption": "Mirar hacia los pies ayuda a comparar los tonos de los sillares, las claves de las bóvedas y el cambio de altura entre naves.",
+            "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_santa_Maria_de_sagunt%2C_vista_cap_als_peus.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver las naves y el retablo actual",
+            "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+            "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-bovedas",
@@ -715,7 +899,33 @@
       "requiresSection": false,
       "sectionRecommended": false,
       "interiorView": true,
-      "fitBounds": false
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/boveda-presbiterio.webp",
+            "width": 880,
+            "height": 636,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Vista hacia arriba de la bóveda del presbiterio, con la clave, las molduras y tres ventanales altos.",
+            "caption": "La clave oscura y los filetes dorados se distinguen sobre los paños claros. En el encuadre también asoman los ventanales de la cabecera.",
+            "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_santa_Maria_de_Sagunt%2C_volta_del_presbiteri.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver «Bóveda del ábside»",
+            "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+            "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-capillas",
@@ -790,7 +1000,27 @@
       "requiresSection": false,
       "sectionRecommended": false,
       "interiorView": true,
-      "fitBounds": false
+      "fitBounds": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/capilla-lateral.webp",
+            "width": 880,
+            "height": 615,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Capilla lateral con crucería de piedra, revestimiento parcial y un ventanal estrecho.",
+            "caption": "Se distingue la unión del nervio con el arco y la sillería. La ficha de la fotografía no identifica la capilla por su advocación.",
+            "url": "https://commons.wikimedia.org/wiki/File:Capella_lateral_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "santa-maria-abside",
@@ -853,7 +1083,33 @@
       "coordinateSourceIds": [
         "sm-osm",
         "sm-cabrera-1987"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/boveda-presbiterio.webp",
+            "width": 880,
+            "height": 636,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Vista hacia arriba de la bóveda del presbiterio, con la clave, las molduras y tres ventanales altos.",
+            "caption": "La clave oscura y los filetes dorados se distinguen sobre los paños claros. En el encuadre también asoman los ventanales de la cabecera.",
+            "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_santa_Maria_de_Sagunt%2C_volta_del_presbiteri.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver «Cabecera y torre» y «Ábside»",
+            "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+            "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          }
+        ]
+      }
     },
     {
       "id": "santa-maria-contrafuertes",

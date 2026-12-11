@@ -7,6 +7,35 @@ export const visitPeriodLabel = value => ({iberian:'Época ibérica',andalusi:'�
 
 export const castlePeriodLabel = visitPeriodLabel;
 
+// Additive extension: the Antiquarium and other legacy galleries keep
+// their own renderer. New collections can mix photographers and dates.
+export function renderStopPhotoCollection(gallery) {
+  const cleanPhoto = p => typeof p?.src === 'string' &&
+    /^\.\/assets\/visitas\/[a-z0-9-]+\/fotos\/[a-z0-9-]+\.webp$/.test(p.src) &&
+    Number.isInteger(p.width) && p.width > 0 && p.width <= 2400 &&
+    Number.isInteger(p.height) && p.height > 0 && p.height <= 2400 &&
+    typeof p.alt === 'string' && p.alt.trim() &&
+    typeof p.author === 'string' && p.author.trim() &&
+    Boolean(p.dateLabel && p.caption && p.license && safeUrl(p.licenseUrl) !== '#' && safeUrl(p.url) !== '#');
+  const photos = Array.isArray(gallery?.photos) ? gallery.photos.filter(cleanPhoto) : [];
+  const links = Array.isArray(gallery?.archiveLinks) ? gallery.archiveLinks.filter(item => item?.label && safeUrl(item.url) !== '#') : [];
+  if (!photos.length && !links.length) return '';
+  const external=(label,url)=>'<a href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>';
+  const photo = item => '<figure class="visit-diagram visit-artifact-photo"><a href="' + esc(item.src) +
+    '" target="_blank" rel="noopener noreferrer" aria-label="' + esc('Ampliar. ' + item.alt) +
+    '"><img loading="lazy" decoding="async" src="' + esc(item.src) + '" width="' + item.width + '" height="' + item.height +
+    '" alt="' + esc(item.alt) + '"></a><figcaption><strong>' + esc(item.dateLabel) + ' · ' + esc(item.author) + '</strong><br>' +
+    esc(item.caption) + '<br>' + external('Ver original',item.url) + ' · ' + external(item.license,item.licenseUrl) +
+    (item.adaptation ? ' · ' + esc(item.adaptation) : '') + '</figcaption></figure>';
+  const group=(title,rows)=>rows.length ? '<h3>' + title + '</h3>' + rows.map(photo).join('') : '';
+  return '<details class="visit-artifact-gallery visit-photo-collection"><summary><strong>Fotografías de esta parada</strong>' +
+    (photos.length ? ' · ' + photos.length : '') + '</summary>' +
+    group('Vistas documentales',photos.filter(p=>p.kind!=='archive')) + group('Fotografía de archivo',photos.filter(p=>p.kind==='archive')) +
+    (links.length ? '<h3>Más imágenes en sus archivos</h3><ul>' + links.map(item=>'<li>' + external(item.label,item.url) +
+      (item.note ? ' · ' + esc(item.note) : '') + '</li>').join('') + '</ul>' : '') + '</details>';
+}
+
+
 // Real hash links also work in the low-memory mobile reader and when opened in a new tab.
 export function renderStopCompanion(stop, monumentId = 'castle') {
   if (!stop?.relatedStops && !stop?.gallery) return '';
@@ -14,6 +43,7 @@ export function renderStopCompanion(stop, monumentId = 'castle') {
   const nav = links.length ? '<nav class="visit-stop-links" aria-label="Recorrer el Antiquarium">' +
     links.map(link => '<a data-castle-stop="' + esc(link.id) + '" href="#' + esc(monumentId) + '/' + esc(link.id) + '">' + esc(link.label) + '</a>').join('') + '</nav>' : '';
   const gallery = stop.gallery;
+  if (gallery?.variant === 'phototheque-v1') return nav + renderStopPhotoCollection(gallery);
   if (!gallery?.photos?.length) return nav;
   const external = (label, url) => '<a href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>';
   const photo = item => '<figure class="visit-diagram visit-artifact-photo"><a href="' + esc(item.src) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc('Ampliar. ' + item.alt) + '"><img loading="lazy" decoding="async" src="' + esc(item.src) +
