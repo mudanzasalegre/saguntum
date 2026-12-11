@@ -17,3 +17,7 @@ En la ampliación se incorporaron también fotos de la Plaça Major, Cavallers, 
 La propiedad `gallery` de cada parada admite `variant: "phototheque-v1"`, `photos` con metadatos individuales y `archiveLinks` para referencias externas sin permiso de copia. Los archivos WebP viven en `dist/assets/visitas/<monumento>/fotos/`. El código compartido sirve a Atlas detallado y lector móvil. Las imágenes de una parada no se precargan al abrir otra.
 
 Al añadir cobertura, priorizar una vista reciente y una foto de archivo si ambas existen y corresponden al sitio. En arqueología, la foto es evidencia de un momento o resto material, nunca de una recreación hipotética.
+
+### Cinco enlaces de contraste a pie de calle
+
+Se asocian cuatro vistas de la [salida de politronko de abril de 2025](https://es.wikiloc.com/rutas-a-pie/castillo-y-teatro-de-sagunto-ermita-de-la-sangre-y-iglesia-de-santa-maria-desde-sagunto-208618789) a sus paradas: el Mediodía (cruz y ventanal), la portada barroca (pilastras y cartela), el Evangelio (arquivoltas y pretil) y la Plaça Major (edificios del fondo; el escenario es temporal). Para la escalinata se enlaza la [postal del pretil y las esculturas](https://centroarqueologicosaguntino.es/wp-content/uploads/2024/12/recuerdos-graficos-ocr_compressed_compressed-1.pdf#page=24), p. 23 impresa, distinta de la panorámica de la plaza de la página anterior. Son enlaces externos: no incorporan copias de esas imágenes y no mezclan las esculturas desaparecidas con la maqueta actual. Siguen existiendo 17 fotografías incorporadas en las 16 paradas.
