@@ -1,0 +1,253 @@
+{
+  "scope": "03 del Vía Crucis, visita 04",
+  "workerBase": "b7be786e2a5fb9c0cde6907b8b7701d21b72cd68",
+  "workerCandidate": "15edfd15b258894caf056609c45880c94a567294",
+  "pavementIdentical": {
+    "width": 529,
+    "height": 469,
+    "metres": 0.32,
+    "coverage": 10240,
+    "triangles": 1130,
+    "left": 3158,
+    "top": -648,
+    "hash": "da29c4603f546fe901d8b1a0fd95ad94c03c32cf5b0aa34dc30818d6aa0c2596"
+  },
+  "publicDeckIdentical": {
+    "width": 220,
+    "height": 147,
+    "metres": 0.32,
+    "coverage": 2965,
+    "triangles": 2216,
+    "left": 3229.88,
+    "top": -600,
+    "hash": "f3ac31dc99e54e6811c07285bcba680cc6f1e5049368da140bc98eeb2e190b8a"
+  },
+  "sameOtherMeshes": 53,
+  "nonWalkableDetail": [
+    {
+      "name": "Calvario · casalicio-iii · lime",
+      "v": 408,
+      "walking": false
+    },
+    {
+      "name": "Calvario · casalicio-iii · iiiFloor",
+      "v": 36,
+      "walking": false
+    },
+    {
+      "name": "Calvario · casalicio-iii · limeRecess",
+      "v": 12,
+      "walking": false
+    },
+    {
+      "name": "Calvario · casalicio-iii · limeTrim",
+      "v": 96,
+      "walking": false
+    },
+    {
+      "name": "Calvario · casalicio-iii · iiiMoulding",
+      "v": 144,
+      "walking": false
+    },
+    {
+      "name": "Calvario · casalicio-iii · iiiGlazeEdge",
+      "v": 192,
+      "walking": false
+    },
+    {
+      "name": "Calvario · casalicio-iii · iiiCeramic",
+      "v": 72,
+      "walking": false
+    },
+    {
+      "name": "Calvario · casalicio-iii · iiiIron",
+      "v": 216,
+      "walking": false
+    }
+  ],
+  "viewers": {
+    "atlas": {
+      "poses": {
+        "contexto": {
+          "eye": [
+            -244.7114598642246,
+            73.39212058666034,
+            62.722244600324025
+          ],
+          "target": [
+            -241.3457547592342,
+            72.79212058666033,
+            65.69884150723661
+          ],
+          "fov": 44,
+          "s": [
+            0.91,
+            4.4,
+            0.45,
+            0,
+            0,
+            -0.15,
+            44
+          ]
+        },
+        "detalle": {
+          "eye": [
+            -242.6656330240158,
+            73.05212058666034,
+            64.64317992976154
+          ],
+          "target": [
+            -241.3457547592342,
+            72.97212058666034,
+            65.69884150723661
+          ],
+          "fov": 44,
+          "s": [
+            0.26,
+            1.67,
+            0.11,
+            0,
+            0,
+            0.03,
+            44
+          ]
+        }
+      },
+      "shrine": [
+        {
+          "name": "Calvario · casalicio-iii · lime",
+          "v": 408
+        },
+        {
+          "name": "Calvario · casalicio-iii · iiiFloor",
+          "v": 36
+        },
+        {
+          "name": "Calvario · casalicio-iii · limeRecess",
+          "v": 12
+        },
+        {
+          "name": "Calvario · casalicio-iii · limeTrim",
+          "v": 96
+        },
+        {
+          "name": "Calvario · casalicio-iii · iiiMoulding",
+          "v": 144
+        },
+        {
+          "name": "Calvario · casalicio-iii · iiiGlazeEdge",
+          "v": 192
+        },
+        {
+          "name": "Calvario · casalicio-iii · iiiCeramic",
+          "v": 72
+        },
+        {
+          "name": "Calvario · casalicio-iii · iiiIron",
+          "v": 216
+        }
+      ]
+    },
+    "sim": {
+      "poses": {
+        "contexto": {
+          "eye": [
+            3206.7157418055567,
+            73.43074578688318,
+            -602.4623159374229
+          ],
+          "target": [
+            3210.175461048353,
+            72.83074578688317,
+            -599.5962710655841
+          ],
+          "fov": 44,
+          "s": [
+            0.91,
+            4.4,
+            0.45,
+            0,
+            0,
+            -0.15,
+            44
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3208.82209041474,
+            73.09074578688318,
+            -600.6088925960667
+          ],
+          "target": [
+            3210.175461048353,
+            73.01074578688318,
+            -599.5962710655841
+          ],
+          "fov": 44,
+          "s": [
+            0.26,
+            1.67,
+            0.11,
+            0,
+            0,
+            0.03,
+            44
+          ]
+        }
+      },
+      "shrine": [
+        {
+          "name": "Calvario · casalicio-iii · lime",
+          "v": 408
+        },
+        {
+          "name": "Calvario · casalicio-iii · iiiFloor",
+          "v": 36
+        },
+        {
+          "name": "Calvario · casalicio-iii · limeRecess",
+          "v": 12
+        },
+        {
+          "name": "Calvario · casalicio-iii · limeTrim",
+          "v": 96
+        },
+        {
+          "name": "Calvario · casalicio-iii · iiiMoulding",
+          "v": 144
+        },
+        {
+          "name": "Calvario · casalicio-iii · iiiGlazeEdge",
+          "v": 192
+        },
+        {
+          "name": "Calvario · casalicio-iii · iiiCeramic",
+          "v": 72
+        },
+        {
+          "name": "Calvario · casalicio-iii · iiiIron",
+          "v": 216
+        }
+      ]
+    }
+  },
+  "photoPanels": {
+    "atlas": {
+      "kind": "atlas",
+      "at": "calvario-estacion-03",
+      "links2019and2022Exact": true,
+      "distinctFromIIandIV": true,
+      "noExternalAssetRequests": true,
+      "errors": []
+    },
+    "mobile": {
+      "kind": "mobile",
+      "at": "calvario-estacion-03",
+      "links2019and2022Exact": true,
+      "distinctFromIIandIV": true,
+      "noExternalAssetRequests": true,
+      "errors": []
+    }
+  },
+  "sitePublished": false
+}

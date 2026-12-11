@@ -1554,7 +1554,7 @@
         }
       ],
       "lookFor": "En el giro, el talud y los cipreses enmarcan los pequeños casalicios.",
-      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos.",
+      "modelNote": "El plano fotográfico permite reconocer esta terraza. La cámara y los detalles de las cerámicas son interpretativos. El modelo distingue el marco marrón y el interior encalado de la hornacina. Las teselas son neutras; el azulejo real se puede ver en la fotografía enlazada.",
       "sourceIds": [
         "cv-fotos2022",
         "cv-cofradia",
@@ -1580,6 +1580,11 @@
             "label": "Ver la foto de la estación 3 en el recorrido de 2022",
             "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/iuNeR0NXW65LVH68lwxae.jpeg",
             "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          },
+          {
+            "label": "Ver el azulejo de la estación III, fotografiado en 2019",
+            "url": "https://commons.wikimedia.org/wiki/File:Calvario_y_ermita_de_la_Virgen_de_la_Salud_de_Sagunto_02.jpg",
+            "note": "19Tarrestnom65, 1 de septiembre de 2019. La foto muestra el interior del casalicio con marco marrón vidriado, encalado y sombras de la reja. En la cartela se lee III; el 02 del nombre del archivo no es la numeración. Se enlaza sin copiar la pintura al modelo."
           }
         ]
       }
