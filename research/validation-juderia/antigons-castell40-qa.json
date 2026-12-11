@@ -1,0 +1,104 @@
+{
+  "scope": "Castell 40 / parcela 3557913YJ3935H / entorno de la parada juderia-antigons",
+  "workerBase": "6182b8588be879443cfbe6b1d9e3d536da63a277",
+  "workerCandidate": "b7be786e2a5fb9c0cde6907b8b7701d21b72cd68",
+  "detailedAtlasModule": "cc79d746790ee860866695c7740c6fca2088d40a",
+  "pavementIdentical": {
+    "width": 438,
+    "height": 675,
+    "metres": 0.32,
+    "coverage": 28561,
+    "triangles": 3434,
+    "left": 3337,
+    "top": -673,
+    "hash": "bea2a663cea5d4d54433c3887a2ba835c9717883be7b2dd3d2b63d42aa57df0c"
+  },
+  "samePortalMeshes": 20,
+  "authoredFacade": {
+    "min": [
+      3446.5907775954292,
+      62.63811492919922,
+      -552.5281789853229
+    ],
+    "max": [
+      3448.3584052690435,
+      67.88853454589844,
+      -548.0161399833768
+    ],
+    "height": 5.250419616699219
+  },
+  "newMaterials": [
+    "Caserío · castell40-frente · stone",
+    "Caserío · castell40-frente · plaster",
+    "Caserío · castell40-frente · wood",
+    "Caserío · castell40-frente · glass",
+    "Caserío · castell40-frente · iron",
+    "Caserío · castell40-frente · tile"
+  ],
+  "basis": "Municipal elevation p.149 and photos of the same street edge, proportions only. Roof and ground preserved. No added interior access.",
+  "viewers": {
+    "atlas": {
+      "pose": {
+        "whole": {
+          "eye": [
+            0.5569612244853969,
+            66.09662925737655,
+            116.21180964648437
+          ],
+          "target": [
+            -4.157622475514603,
+            67.72662925737654,
+            123.59313524648438
+          ],
+          "fov": 65
+        },
+        "door": {
+          "eye": [
+            -0.524464275514603,
+            65.76662925737655,
+            118.02922364648438
+          ],
+          "target": [
+            -5.199343075514603,
+            66.82662925737655,
+            123.13009004648438
+          ],
+          "fov": 45
+        }
+      },
+      "mesh": 333
+    },
+    "sim": {
+      "pose": {
+        "whole": {
+          "eye": [
+            3454.140669663313,
+            66.13124179948805,
+            -556.5148265612404
+          ],
+          "target": [
+            3449.426085963313,
+            67.76124179948806,
+            -549.1335009612405
+          ],
+          "fov": 65
+        },
+        "door": {
+          "eye": [
+            3453.059244163313,
+            65.80124179948805,
+            -554.6974125612405
+          ],
+          "target": [
+            3448.3843653633135,
+            66.86124179948806,
+            -549.5965461612406
+          ],
+          "fov": 45
+        }
+      },
+      "mesh": 333
+    }
+  },
+  "sitePublished": false
+}
