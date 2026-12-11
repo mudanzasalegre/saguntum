@@ -1172,8 +1172,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Acércate a la espiga y compara su escala con el revestimiento del estanque.",
-      "modelNote": "Las texturas se generan para esta maqueta. El patrón explica la técnica, sin inventar un mosaico figurativo ni completar automáticamente toda la superficie.",
+      "lookFor": "Localiza la pequeña trama de piezas de barro cocido, con juntas diagonales y pérdidas que dejan ver el mortero. No es el revestimiento hidrófugo del estanque.",
+      "modelNote": "La excavación describe piezas romboidales de unos 6 cm. El informe de 2002 llama opus spicatum al conjunto; la publicación posterior describe reticulatum. La forma general se interpreta sin fijar el contorno o el giro exactos.",
       "sourceIds": [
         "dp-excavacion2002",
         "dp-servicio2019"
@@ -1206,6 +1206,11 @@
             "label": "Ver el paño conservado de pavimento en espiga",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=8",
             "note": "Antoni, Hernández y De Antonio, ARSE 36 (2002), p. 106. Fig. 4, piezas de terracota, no mosaico figurado."
+          },
+          {
+            "label": "Comparar la descripción publicada por la arqueóloga",
+            "url": "https://www.academia.edu/3862234/III_Jornadas_de_Arqueologia_de_Valencia_i_Castell%C3%B3n_Junio2013",
+            "note": "Carme Antoni Balanzà, La casa dels Peixos, p. 80 de las III Jornades. El mismo sector figura como reticulatum y se mantienen las piezas romboidales de 6 cm. Se enlaza la publicación, sin copiar sus fotografías."
           }
         ]
       }

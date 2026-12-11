@@ -19,7 +19,8 @@ const DEFS={
  rubble:{color:'#b8a48a',roughness:1,map:'rubble'},earth:{color:'#8f7b61',roughness:1,map:'earth'},
  gravel:{color:'#cdbd9f',roughness:1,map:'gravel'},hydraulic:{color:'#d3b8a0',roughness:.98,map:'plaster'},
  lime:{color:'#d8cbb3',roughness:.97,map:'plaster'},plaster:{color:'#e0d4ba',roughness:.96,map:'plaster'},
- tile:{color:'#aa6d4e',roughness:.97,map:'tiles'},brick:{color:'#a57457',roughness:.98,map:'tiles'},
+ tile:{color:'#aa6d4e',roughness:.97,map:'tiles'},
+ atriumCeramic:{color:'#a66e53',roughness:1,map:'plaster'},atriumBedding:{color:'#a69a82',roughness:1,map:'plaster'},brick:{color:'#a57457',roughness:.98,map:'tiles'},
  wood:{color:'#6a4c35',roughness:.85,map:'wood'},metal:{color:'#282b29',roughness:.66,metalness:.24},
  black:{color:'#2e302d',roughness:.96,map:'plaster'},concrete:{color:'#898d86',roughness:.97,map:'plaster'},
  shadow:{color:'#252d2f',roughness:1},glass:{color:'#a8c2bf',roughness:.22,metalness:.06,opacity:.20},
@@ -104,6 +105,35 @@ function chippedBlock(b,k,f,x,y,z,w,h,d,seed=0,angle=0){const pts=[],c=Math.cos(
 function ruinWall(b,K,f,a,c,y,h=.65,width=.5,seed=0){const len=Math.hypot(c[0]-a[0],c[1]-a[1]),ang=-Math.atan2(c[1]-a[1],c[0]-a[0]),n=Math.max(1,Math.ceil(len/.5)),rows=Math.max(1,Math.round(h/.22));f.box(b,K('earth'),(a[0]+c[0])/2,y+h*.40,(a[1]+c[1])/2,len,h*.8,width*.86,ang);for(let row=0;row<rows;row++)for(let i=0;i<n;i++){const t=(i+.5)/n,ch=h/rows*(.87+noise(seed+row*31+i)*.12);chippedBlock(b,K('rubble'),f,a[0]+(c[0]-a[0])*t,y+row*h/rows,a[1]+(c[1]-a[1])*t,len/n-.035,ch,width*(.84+noise(seed+i)*.13),seed+row*51+i,ang);}}
 function stoneFloor(b,k,f,poly,y,depth=.12,seed=0){const points=poly.map(([u,v])=>f.world(u,v));slab(b,k,points,y,depth,.88+noise(seed)*.18);}
 function polygonFloor(b,k,poly,y,holes=[]){flat(b,k,poly,y,1,holes);}
+function atriumCeramicPatch(b,K,f,x,z,base,worn){
+ // Excavation documents pieces of 6 cm, not the measured outline of this
+ // displayed fragment. Model a diagonal net and leave the visible losses
+ // as gaps in the coating, not a hole in the visitor floor.
+ const side=.06,pitch=.064,theta=.53,alpha=1.48;
+ const at=(u,v)=>[x+Math.cos(theta)*u+Math.cos(theta+alpha)*v,z+Math.sin(theta)*u+Math.sin(theta+alpha)*v];
+ const rim=[[-.285,-.13],[-.21,-.205],[-.09,-.217],[.023,-.198],[.12,-.204],[.239,-.143],[.294,-.045],[.29,.072],[.236,.165],[.145,.187],[.032,.201],[-.071,.177],[-.196,.186],[-.263,.113],[-.301,.011]];
+ slab(b,K('atriumBedding'),rim.map(([u,v])=>f.world(x+u,z+v)),base+.031,.014,.96);
+ const inRim=(u,v)=>inside({x:u-x,z:v-z},rim.map(([x,z])=>({x,z})));
+ const gaps=(i,j)=>(i===1&&(j===0||j===1||j===2))||(i===2&&(j===0||j===1))||(i===0&&j===1);
+ for(let i=-6;i<=6;i++)for(let j=-5;j<=5;j++){
+  const u=i*pitch,v=j*pitch,seed=i*73+j*41+325;
+  const radius=side*.5,orig=[[-radius,-radius],[radius,-radius],[radius,radius],[-radius,radius]];
+  if(!orig.every(([ds,dt])=>inRim(...at(u+ds,v+dt))))continue;
+  if(worn&&(gaps(i,j)||(j===-2&&i===-3)||(j===3&&i===-2)))continue;
+  const h=base+.047+(noise(seed)-.5)*.003,lower=base+.031,tint=.82+noise(seed+4)*.26;
+  const chamfer=.0016+noise(seed+5)*.0025,small=radius-chamfer;
+  const corner=[[-small,-radius],[small,-radius],[radius,-small],[radius,small],[small,radius],[-small,radius],[-radius,small],[-radius,-small]];
+  const poly=corner.map(([a,c],n)=>{
+   const [px,pz]=at(u+a,v+c);return f.p(px,h-(worn?noise(seed+n*7)*.0015:0),pz);
+  });
+  const a=[];for(let n=1;n<poly.length-1;n++)a.push(...poly[0],...poly[n+1],...poly[n]);
+  for(let n=0;n<poly.length;n++){
+   const p=poly[n],q=poly[(n+1)%poly.length];
+   quad(a,q,p,[p[0],lower,p[2]],[q[0],lower,q[2]]);
+  }
+  b.raw(K('atriumCeramic'),a,tint);
+ }
+}
 function localBounds(poly,local){const a=poly.map(local);return{minX:Math.min(...a.map(p=>p.x)),maxX:Math.max(...a.map(p=>p.x)),minZ:Math.min(...a.map(p=>p.z)),maxZ:Math.max(...a.map(p=>p.z))};}
 function inside(p,poly){let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],c=poly[j];if((a.z>p.z)!==(c.z>p.z)&&p.x<(c.x-a.x)*(p.z-a.z)/(c.z-a.z)+a.x)yes=!yes;}return yes;}
 function darkWindow(b,K,f,u,y,v,w,h,balcony=false){f.box(b,K('shadow'),u,y+h/2,v,w,h,.035);for(const side of[-1,1])f.box(b,K('steel'),u+side*(w-.045)/2,y+h/2,v-.035,.045,h,.06);for(const t of[0,1])f.box(b,K('steel'),u,y+h*t,v-.035,w,.045,.06);f.box(b,K('glass'),u,y+h/2,v-.05,w-.07,h-.07,.02);f.box(b,K('plaster'),u,y-.055,v-.08,w+.18,.11,.26);if(balcony){f.box(b,K('concrete'),u,y-.15,v-.43,w+.55,.18,.90);railing(b,K,f.world(u-w/2-.22,v-.83),f.world(u+w/2+.22,v-.83),y-.04,1.02);}}
@@ -386,8 +416,9 @@ export function createDomus({record,project=projectDefault,heightAt=()=>30,visit
  // Worn masonry, lost mortar and a few collapsed blocks remain local; there is
  // no uniformly tiled surface or invented regular grid of Roman dwellings.
  for(let i=0;i<45;i++){const row=walls[i%walls.length],p=row[1],q=row[2],t=noise(i+3),xx=p[0]+(q[0]-p[0])*t,zz=p[1]+(q[1]-p[1])*t;if(i%walls.length===3&&zz>-5.16&&zz<-4.15)continue;chippedBlock(a,K(row[0])('stone'),f,xx,base+row[3]-.045,zz,.12+noise(i+4)*.2,.08+noise(i+7)*.06,.11+noise(i+8)*.2,3020+i,noise(i)*PI);}
- // Preserved opus spicatum is a SMALL terracotta patch, described as 6cm pieces.
- for(const b of[a,r])for(let i=0;i<11;i++)for(let j=0;j<7;j++)box(b,'spicatum','residencial','tile',-2.93+i*.055,base+.047,.69+j*.055,.060,.012,.025,(i+j)%2?PI/4:-PI/4,.78+noise(i*19+j)*.24);
+ // The two publications use different terms for the same small section.
+ // Keep the 6 cm rhomboidal units, not an imposed repetitive herringbone.
+ for(const b of[a,r])atriumCeramicPatch(b,K('spicatum'),f,-2.65,.88,base,b===a);
  for(const b of[a,r]){
   box(b,'taberna','residencial','stone',-7.86,base+.25,-4.55,.58,.50,1.12);
   box(b,'umbrales','residencial','ashlar',4.93,base+.245,0,.48,.15,2.24);for(const z of[-.93,.93])box(b,'umbrales','residencial','shadow',4.93,base+.327,z,.10,.008,.14);
@@ -528,7 +559,7 @@ export function createDomus({record,project=projectDefault,heightAt=()=>30,visit
  const bindGround=finalHeightAt=>{if(typeof finalHeightAt!=='function')return;if(apronMesh){const p=apronMesh.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,finalHeightAt(p.getX(i),p.getZ(i))+.004);p.needsUpdate=true;apronMesh.geometry.computeVertexNormals();}for(const focus of Object.values(focuses)){if(focus.floor===-1)continue;for(const key of['offset','closeOffset']){const v=focus[key],y=finalHeightAt(focus.target.x+v[0],focus.target.z+v[2]);if(Number.isFinite(y)&&focus.target.y+v[1]<y+1.2)v[1]=y+1.2-focus.target.y;}}};
  const cutSpec=apronData?.cut||contextData.cut,hostBounds=localBounds(shells.flatMap(q=>q.poly),local),cutCenter=f.world((hostBounds.minX+hostBounds.maxX)/2,(hostBounds.minZ+hostBounds.maxZ)/2),cut={center:cutSpec?.center||cutCenter,width:cutSpec?.width??hostBounds.maxX-hostBounds.minX+1.4,depth:cutSpec?.depth??hostBounds.maxZ-hostBounds.minZ+1.4,yaw:cutSpec?.yaw??yaw,floorY:base-.79,clipContext:false,permanent:false};
  const stats={modelVersion:'v19',atrium:[7.31,3.5],impluviumOuter:[4.22,2.46],impluviumInner:[3.06,1.56],impluviumHeight:.75,kitchen:[3.44,3.70],balneum:[1.94,1.36],tablinum:[4.26,5.50],bench:[.58,1.12],documentedArchitecturalElements:5,restitutedSupports:6,wallSegments:walls.length,stops:defs.length,selectableRooms:rooms.length+2,interiorViews:defs.filter(q=>q[9]).length,hostBuildings:core.length,interiorLights:interiorLights.children.length,meshes:meshes.length,triangles:meshes.reduce((n,q)=>n+(q.geometry.index?.count||q.geometry.attributes.position.count)/3,0),paint:'Huellas fragmentarias de pigmento exterior en actual y corte; figuras marinas ilustradas en histórica. En el tablinum se distingue el zócalo fragmentario de los paneles verdes restituidos.',hypocaust:false,phase:'Casa de época imperial; reformas y ocupaciones sucesivas',verticalPlacement:'interpretativa',survey:false};
- const qa={impluviumPaint:{traceFaces:1,ghostFaces:3,historicalIllustrationFaces:4,fieldSurvey:false,materialSamplesOnly:true,sourceIds:['dp-excavacion2002','dp-nino2019']},baseY:base,surfaceY:surface,ceilingY:ceiling,deckY,frame:{x:origin.x,z:origin.z,yaw},modelRegistration:{coordinate:geo(origin),yaw,baseDepth:surface-base,method:'Proportional registration of published plan inside contemporary cadastral outline; not an underground survey'},coreBuildingIds:core.map(q=>q.id),coreOutlines:shells.map(q=>({id:q.parentId,polygon:q.poly})),archaeologyOutline:archaeologyWorld,entry:entrySegment?{coordinate:geo(entrySegment.point),segment:[entrySegment.a,entrySegment.b],source:'Present entrance on Calle València; opening proportions interpreted from photography'}:null,rooms,columns,fallenColumn:{x:2.13,z:1.10,length:1.20,paint:['blue','red']},supports,deckSegments,hostHeights,sectionGroups:{host:host.name,ceiling:ceilingGroup.name},valenciaFrontage,tablinumPaint:{documentedSkirting:true,fragmentsOnlyInRemains:true,repairsInHistoricalOnly:true,faceAndExtentSurveyed:false},sourcePlan:'Antoni, Hernández y De Antonio2002 fig8 + F. J. Hernández plan published in Hurtado Mullor2021 fig1.2; functional revisions Peñalver2019',archaeologyElevationSurvey:false};
+ const qa={impluviumPaint:{traceFaces:1,ghostFaces:3,historicalIllustrationFaces:4,fieldSurvey:false,materialSamplesOnly:true,sourceIds:['dp-excavacion2002','dp-nino2019']},baseY:base,surfaceY:surface,ceilingY:ceiling,deckY,frame:{x:origin.x,z:origin.z,yaw},modelRegistration:{coordinate:geo(origin),yaw,baseDepth:surface-base,method:'Proportional registration of published plan inside contemporary cadastral outline; not an underground survey'},coreBuildingIds:core.map(q=>q.id),coreOutlines:shells.map(q=>({id:q.parentId,polygon:q.poly})),archaeologyOutline:archaeologyWorld,entry:entrySegment?{coordinate:geo(entrySegment.point),segment:[entrySegment.a,entrySegment.b],source:'Present entrance on Calle València; opening proportions interpreted from photography'}:null,rooms,columns,fallenColumn:{x:2.13,z:1.10,length:1.20,paint:['blue','red']},supports,deckSegments,hostHeights,sectionGroups:{host:host.name,ceiling:ceilingGroup.name},valenciaFrontage,atriumCeramic:{tileSideM:.06,fragileOnly:true,estimatedLayout:true},tablinumPaint:{documentedSkirting:true,fragmentsOnlyInRemains:true,repairsInHistoricalOnly:true,faceAndExtentSurveyed:false},sourcePlan:'Antoni, Hernández y De Antonio2002 fig8 + F. J. Hernández plan published in Hurtado Mullor2021 fig1.2; functional revisions Peñalver2019',archaeologyElevationSurvey:false};
  const visit={focuses,bounds,plan,stats,qa,periods,getFocus,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({...state}),sectionAvailable:true,metadata:{model:'documented-interpretation',interiorSurvey:false,sourcePlan:qa.sourcePlan,modern:'Registered host footprint; museum decking, supports, services and lights interpreted from official photographs',historical:'Measured rooms and preserved arrangements; upper walls, roofs, additional columns, water and furnishings are interpretations',evidence:'The atrium, impluvium, reception room, kitchen and hydraulic basin retain published dimensions. Function of the basin and reception room remains debated.'},renderStops:['domus-conjunto','domus-museo','domus-atrio','domus-peces','domus-tablinum','domus-historica']};
  group.userData.visit=visit;group.userData.resources=resources;group.userData.ownedResources=resources;group.userData.landmarkId='domus';repaint();setPresentation();
  return{id:'domus',group,remains,reconstruction,hypotheses,modern,host,apron:apronGroup,ceiling:ceilingGroup,roofs:[{object:roof}],roof,point:focuses['domus-conjunto'].target.clone(),views:{offset:focuses['domus-conjunto'].offset,closeOffset:focuses['domus-conjunto'].closeOffset},view:{target:focuses['domus-conjunto'].target.clone(),offset:focuses['domus-conjunto'].offset,closeOffset:focuses['domus-conjunto'].closeOffset},cut,currentMask:{...cut},historicalMask:{...cut},containsSubsurface:(x,z)=>shells.some(q=>inside({x,z},q.poly)&&!q.holes.some(hole=>inside({x,z},hole))),stats,visit,setPresentation,setSection,exclusions:shells.map(q=>q.poly),patches:[],excludedBuildingIds:[...new Set([...core.map(q=>q.id),'203064322'])],excludedRoadIds:[]};

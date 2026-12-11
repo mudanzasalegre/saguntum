@@ -1,0 +1,9 @@
+# Visita 10 · Pavimento de terracota del atrio
+
+**Estado:** visita abierta. Este cambio se limita al pequeño paño de piezas cerámicas; no lo extiende a todo el atrio ni al interior del impluvium.
+
+- El [informe de excavación de 2002](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=8), ARSE 36, p. 106 y fig. 4, documenta piezas romboidales de terracota de 6 cm de lado y las denomina *opus spicatum*. La fotografía enseña una pérdida irregular y juntas finas. [Carme Antoni Balanzà, comunicación posterior](https://www.academia.edu/3862234/III_Jornadas_de_Arqueologia_de_Valencia_i_Castell%C3%B3n_Junio2013), p. 80 de las III Jornades, mantiene la descripción de piezas de 6 cm pero llama al acabado *opus reticulatum*. La diferencia de vocabulario queda señalada en la parada; la geometría no intenta resolverla.
+- La retícula de barritas rectangulares deja sitio a piezas romboidales de 6 cm antes de biselar, con juntas estrechas. En estado actual y corte se dejan lagunas en las piezas, no agujeros en el suelo del recorrido. La restitución conserva sólo el pequeño perímetro con las lagunas colmatadas para explicar la construcción; no crea un pavimento continuo en toda la casa.
+- El perímetro, la orientación y la posición de las pérdidas no son un levantamiento. No hay nuevas cotas arqueológicas ni nuevos datos de pavimento inferidos de perspectiva o fotografía. Las dimensiones del vaso, el pavimento hidráulico, el terreno, las demás mallas, las 20 paradas y las cámaras permanecen.
+
+[Antes y después en Atlas y Simulador](visita10-domus-pavimento-visores.webp) · [Pruebas de mallas y visores](visita10-domus-pavimento-qa.json). El encuadre fijo muestra el modelo; las cifras de piezas corresponden a la maqueta y no a un inventario arqueológico.

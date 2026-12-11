@@ -1,0 +1,173 @@
+{
+  "scope": "Small atrium ceramic pavement only; no release or structural changes",
+  "worker": "fba2be997424f17842322343e0fb6cf7782954cb",
+  "basedOn": "94506b4dfdbdbd8076dea796db5c35192c7be534",
+  "native": {
+    "geometryOutsidePatchUnchanged": true,
+    "existingCamerasAndCutPreserved": true,
+    "stops": 20,
+    "modes": [
+      "current",
+      "cut",
+      "historical",
+      "current"
+    ],
+    "meshPieces": {
+      "before": 77,
+      "exposed": 29,
+      "restituted": 36
+    },
+    "tileSideM": 0.06,
+    "chamferedMeasuredEdgesM": [
+      0.055572268858905566,
+      0.05555463374552001,
+      0.055568051774745594,
+      0.05555463374551944
+    ],
+    "limits": "patch size, loss location and rotation estimated, not surveyed"
+  },
+  "visors": {
+    "sim": {
+      "testedStop": "domus-pavimentos",
+      "backend": "WebGL2",
+      "pose": "detalle",
+      "fixedCameras": {
+        "sala": {
+          "eye": [
+            3931.129382706189,
+            44.22429353685584,
+            -512.0424058158462
+          ],
+          "target": [
+            3931.4693509549643,
+            43.12429353685584,
+            -512.669429714198
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3931.167450740558,
+            43.77429353685584,
+            -512.2713456645723
+          ],
+          "target": [
+            3931.4500996087736,
+            43.11829353685584,
+            -512.6639053824189
+          ]
+        }
+      },
+      "pavingBatches": [
+        {
+          "material": "atriumBedding",
+          "n": 129,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · restos y pintura conservada",
+          "parentVisible": true
+        },
+        {
+          "material": "atriumCeramic",
+          "n": 1914,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · restos y pintura conservada",
+          "parentVisible": true
+        },
+        {
+          "material": "atriumBedding",
+          "n": 129,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · restitución de la vivienda romana",
+          "parentVisible": false
+        },
+        {
+          "material": "atriumCeramic",
+          "n": 2376,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · restitución de la vivienda romana",
+          "parentVisible": false
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        185,
+        148,
+        614,
+        509
+      ]
+    },
+    "atlas": {
+      "testedStop": "domus-pavimentos",
+      "backend": "WebGL2",
+      "pose": "detalle",
+      "fixedCameras": {
+        "sala": {
+          "eye": [
+            475.43489760303606,
+            44.20605684119072,
+            175.35561886962148
+          ],
+          "target": [
+            475.7931777946715,
+            43.10605684119072,
+            174.7377715549218
+          ]
+        },
+        "detalle": {
+          "eye": [
+            475.47983401376365,
+            43.75605684119073,
+            175.1274068651368
+          ],
+          "target": [
+            475.77379954623734,
+            43.10005684119072,
+            174.74271963410692
+          ]
+        }
+      },
+      "pavingBatches": [
+        {
+          "material": "atriumBedding",
+          "n": 129,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · restos y pintura conservada",
+          "parentVisible": true
+        },
+        {
+          "material": "atriumCeramic",
+          "n": 1914,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · restos y pintura conservada",
+          "parentVisible": true
+        },
+        {
+          "material": "atriumBedding",
+          "n": 129,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · restitución de la vivienda romana",
+          "parentVisible": false
+        },
+        {
+          "material": "atriumCeramic",
+          "n": 2376,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · restitución de la vivienda romana",
+          "parentVisible": false
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        166,
+        420,
+        570
+      ]
+    }
+  }
+}
