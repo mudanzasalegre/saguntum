@@ -8,8 +8,63 @@ const geo=p=>[-.278+p.x/LON,39.679-p.z/111320];
 const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const sangrePeriods=[{id:'exterior',label:'Plaza y fachada barroca',color:'#d7b36b'},{id:'architecture',label:'Cruz latina y espacio interior',color:'#b6c593'},{id:'art',label:'Arte y devoción',color:'#c99bba'},{id:'memory',label:'Cofradía, archivo y museo',color:'#7fb7c4'},{id:'context',label:'Restauración y entorno',color:'#80aa85'}];
 const PERIODS=Object.fromEntries(sangrePeriods.map(p=>[p.id,p.color]));
-const DEFS={lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a8a59b',roughness:.98,map:'stone'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#887d57',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#a99c8b',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#73533b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
-function texture(type){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=type==='glaze'?'#e0e6ec':type==='marble'?'#efeee7':'#dfdbcf';x.fillRect(0,0,256,256);if(type==='marble'){for(let j=0;j<28;j++){x.beginPath();x.moveTo(-20,j*12);for(let i=0;i<=16;i++)x.lineTo(i*18,j*12+Math.sin(i*.6+j)*8+noise(i+j*39)*5);x.strokeStyle='rgba(86,86,83,'+(.025+noise(j)*.065)+')';x.lineWidth=.5+noise(j+40);x.stroke();}}else if(type==='wood'){for(let i=0;i<85;i++){x.fillStyle='rgba(49,34,20,'+(.07+noise(i)*.23)+')';x.fillRect(i*3,0,.5+noise(i+12)*1.1,256);}}else if(type==='tiles'||type==='brick'){for(let row=0;row<16;row++)for(let j=-1;j<20;j++){const xx=j*26+(row%2?13:0),yy=row*16;x.fillStyle='rgba(67,39,24,'+(.04+noise(row*73+j)*.21)+')';x.fillRect(xx+.6,yy+.6,24.8,14.8);x.fillStyle='rgba(240,224,202,.38)';x.fillRect(xx,yy,26,1);x.fillRect(xx,yy,1,16);}}for(let i=0;i<6800;i++){const n=noise(i+9);x.fillStyle=(i%2?'rgba(49,42,30,':'rgba(255,249,231,')+(.045+n*.15)+')';x.fillRect(noise(i)*256,noise(i+411)*256,type==='stone'?1.7:.8,type==='paving'?1.5:.8);}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
+const DEFS={chapaCruz:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaCruz'},chapaPaloma:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaPaloma'},marcoVentanaHoja:{color:'#a59d84',roughness:.76,metalness:.24},huecoVentanaHoja:{color:'#272926',roughness:.95},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a8a59b',roughness:.98,map:'stone'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#887d57',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#a99c8b',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#73533b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
+function texture(type){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+ // Original material for the two clad leaves. The radial panels and
+ // hammered lower field are drawn here, not taken from photographic pixels.
+ if(type==='chapaCruz'||type==='chapaPaloma'){
+  c.width=512;c.height=1024;
+  const w=c.width,h=c.height,cy=226,cx=256, b=x.createLinearGradient(0,0,w,h);
+  b.addColorStop(0,'#79716a');b.addColorStop(.32,'#69635c');b.addColorStop(.77,'#605e58');b.addColorStop(1,'#716960');
+  x.fillStyle=b;x.fillRect(0,0,w,h);
+  for(let i=0;i<4450;i++){
+   const k=i*137,xx=noise(k)*w,yy=noise(k+721)*h,rx=3+noise(k+8)*17;
+   const glow=x.createRadialGradient(xx,yy,0,xx,yy,rx);
+   glow.addColorStop(0,i%5?'rgba(147,114,82,.08)':'rgba(55,103,103,.13)');glow.addColorStop(1,'rgba(79,71,57,0)');
+   x.fillStyle=glow;x.fillRect(xx-rx,yy-rx,rx*2,rx*2);
+  }
+  for(const [x0,y0,ww,hh] of [[15,18,482,504],[24,28,464,484]]){
+   x.lineWidth=2.2;x.strokeStyle='rgba(28,27,24,.76)';x.strokeRect(x0+1,y0+2,ww,hh);
+   x.strokeStyle='rgba(170,148,114,.38)';x.strokeRect(x0,y0,ww,hh);
+  }
+  x.save();x.beginPath();x.rect(27,30,458,480);x.clip();
+  for(let i=0;i<38;i++){
+   const a=i/38*PI*2,dx=Math.cos(a),dy=Math.sin(a);
+   for(const [z,color,wid] of [[-1.6,'rgba(34,28,22,.55)',2.9],[1.3,'rgba(172,144,107,.42)',1.55]]){
+    x.strokeStyle=color;x.lineWidth=wid;x.beginPath();x.moveTo(cx+dx*35+z,cy+dy*35+z);x.lineTo(cx+dx*365+z,cy+dy*365+z);x.stroke();
+   }
+  }
+  x.restore();
+  function line(color,width,points){x.beginPath();x.moveTo(...points[0]);for(const p of points.slice(1))x.lineTo(...p);x.strokeStyle=color;x.lineWidth=width;x.stroke();}
+  for(const side of [-1,1])for(let row=0;row<8;row++){
+   const xx=cx+side*213,yy=56+row*56,p=[];
+   for(let i=0;i<=26;i++){const a=i/26*PI*2.15,r=24-i*.70;p.push([xx+side*(Math.cos(a)*r),yy+Math.sin(a)*r]);}
+   line('rgba(40,34,26,.59)',2.8,p.map(([a,b])=>[a+1.6,b+1.0]));line('rgba(168,147,114,.37)',1.8,p);
+  }
+  x.fillStyle='#62584b';x.beginPath();x.ellipse(cx,cy,34,37,0,0,2*PI);x.fill();
+  x.lineWidth=1.5;x.strokeStyle='rgba(165,141,108,.57)';x.stroke();
+  if(type==='chapaCruz'){
+   line('#40382f',7,[[cx+1,cy-24],[cx+1,cy+25]]);line('#40382f',7,[[cx-16,cy-7],[cx+16,cy-7]]);
+   line('#9a815f',2.2,[[cx-1,cy-25],[cx-1,cy+24]]);line('#9a815f',2.2,[[cx-17,cy-9],[cx+15,cy-9]]);
+  }else{
+   const dove=[[cx-27,cy-11],[cx-13,cy-9],[cx-24,cy-23],[cx-11,cy-19],[cx+0,cy-7],[cx+10,cy-23],[cx+23,cy-24],[cx+21,cy-10],[cx+12,cy-1],[cx+15,cy+10],[cx+8,cy+20],[cx+5,cy+9],[cx-8,cy+13],[cx-17,cy+22],[cx-16,cy+9],[cx-3,cy+6],[cx-4,cy+1],[cx-17,cy+3]];
+   line('rgba(35,29,25,.75)',5,dove.map(([a,b])=>[a+1.0,b+1.0]));line('#a0876b',2.0,[...dove,dove[0]]);
+  }
+  for(let row=0;row<42;row++)for(let col=-1;col<37;col++){
+   const k=row*111+col*13,xx=(col+(row%2)*.5)*14,yy=514+row*12;
+   x.beginPath();x.moveTo(xx,yy+7);x.quadraticCurveTo(xx+5,yy+1+noise(k)*4,xx+12,yy+5);
+   x.strokeStyle='rgba(26,26,23,'+(.055+noise(k+3)*.10)+')';x.lineWidth=1.25;x.stroke();
+   x.beginPath();x.moveTo(xx+1,yy+8);x.quadraticCurveTo(xx+5,yy+3+noise(k)*4,xx+12,yy+6);
+   x.strokeStyle='rgba(180,164,137,'+(.10+noise(k+8)*.04)+')';x.lineWidth=1.15;x.stroke();
+  }
+  for(const [xx,yy,ww,hh] of [[51,533,410,463],[13,13,486,998]]){
+   x.strokeStyle='#343332';x.lineWidth=2.5;x.strokeRect(xx,yy,ww,hh);
+   x.strokeStyle='rgba(137,124,102,.72)';x.lineWidth=1.3;x.strokeRect(xx+3,yy+2,ww-6,hh-4);
+  }
+  for(let i=0;i<5300;i++){const k=i*11+23;x.fillStyle=i%2?'rgba(40,38,34,.10)':'rgba(208,183,148,.105)';x.fillRect(noise(k)*w,noise(k+16)*h,1.3,.86);}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+ }
+x.fillStyle=type==='glaze'?'#e0e6ec':type==='marble'?'#efeee7':'#dfdbcf';x.fillRect(0,0,256,256);if(type==='marble'){for(let j=0;j<28;j++){x.beginPath();x.moveTo(-20,j*12);for(let i=0;i<=16;i++)x.lineTo(i*18,j*12+Math.sin(i*.6+j)*8+noise(i+j*39)*5);x.strokeStyle='rgba(86,86,83,'+(.025+noise(j)*.065)+')';x.lineWidth=.5+noise(j+40);x.stroke();}}else if(type==='wood'){for(let i=0;i<85;i++){x.fillStyle='rgba(49,34,20,'+(.07+noise(i)*.23)+')';x.fillRect(i*3,0,.5+noise(i+12)*1.1,256);}}else if(type==='tiles'||type==='brick'){for(let row=0;row<16;row++)for(let j=-1;j<20;j++){const xx=j*26+(row%2?13:0),yy=row*16;x.fillStyle='rgba(67,39,24,'+(.04+noise(row*73+j)*.21)+')';x.fillRect(xx+.6,yy+.6,24.8,14.8);x.fillStyle='rgba(240,224,202,.38)';x.fillRect(xx,yy,26,1);x.fillRect(xx,yy,1,16);}}for(let i=0;i<6800;i++){const n=noise(i+9);x.fillStyle=(i%2?'rgba(49,42,30,':'rgba(255,249,231,')+(.045+n*.15)+')';x.fillRect(noise(i)*256,noise(i+411)*256,type==='stone'?1.7:.8,type==='paving'?1.5:.8);}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
 class Batch{
  constructor(){this.parts=new Map();this.cube=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
  key(component,period,kind){return[component,period,kind].join('|');}
@@ -77,7 +132,7 @@ function ecceFigure(b,K,f,u,y,v){
 /** Registered footprints, documentary drawing and a reversible architectural section. */
 export function createSangre({record,project=projectDefault,heightAt,visitData={},contextData={}}){
  const group=new THREE.Group();group.name='Ermita de la Sangre · plaza, nave y cúpula';
- const resources={materials:[],geometries:[],textures:[]},textures=Object.fromEntries(['plaster','stone','brick','tiles','glaze','paving','marble','wood'].map(id=>[id,texture(id)]));resources.textures.push(...Object.values(textures));
+ const resources={materials:[],geometries:[],textures:[]},textures=Object.fromEntries(['plaster','stone','brick','tiles','glaze','paving','marble','wood','chapaCruz','chapaPaloma'].map(id=>[id,texture(id)]));resources.textures.push(...Object.values(textures));
  const base=65.28,yaw=1.23,anchor=project(...(record?.coordinate||record?.coordinates||[-.27730776,39.67818601])),f=frame(anchor.x,anchor.z,yaw),cx=1.72,cz=2.85,front=-8.57,back=13.02,naveRadius=3.91,spring=base+7.02,domeBase=base+12.78;
  const ground=(x,z)=>Number.isFinite(heightAt?.(x,z))?heightAt(x,z):64.5;
  const mainPoly=clean(record?.footprint||[[-.2773708,39.6782821],[-.2771283,39.678224],[-.2771895,39.6780864],[-.277418,39.6781721]],project);
@@ -108,11 +163,23 @@ export function createSangre({record,project=projectDefault,heightAt,visitData={
  for(const side of[-1,1]){const x=cx+side*(portalW/2+.37);f.box(b,K('portada','exterior')('stone'),x,base+2.33,front-.38,.54,4.66,.36);f.box(b,K('portada','exterior')('trim'),x,base+.24,front-.41,.76,.48,.43);for(const yy of[1.12,4.69])f.box(b,K('portada','exterior')('trim'),x,base+yy,front-.45,.81,.18,.52);for(let j=0;j<11;j++)f.box(b,K('portada','exterior')('stone'),x+side*.28,base+.22+j*.42,front-.25,j%2?.91:.65,.19,.19,0,.83+noise(j*9)*.17);}
  for(const[y,w,h,d]of[[4.91,4.98,.28,.52],[5.17,5.36,.16,.66],[5.30,5.62,.12,.75]])f.box(b,K('portada','exterior')('stone'),cx,base+y,front-.40,w,h,d);
  for(const side of[-1,1]){const p=f.p(cx+side*2.39,base+5.69,front-.39);b.cylinder(K('pinaculos','exterior')('stone'),...p,.045,.14,.62,4);f.box(b,K('pinaculos','exterior')('trim'),cx+side*2.39,base+5.42,front-.39,.37,.12,.39);const q=f.p(cx+side*6.36,base+8.62,front-.01);b.cylinder(K('pinaculos','exterior')('stone'),...q,.01,.19,.80,4);f.box(b,K('pinaculos','exterior')('trim'),cx+side*6.36,base+8.24,front,.43,.12,.44);}
- // Metal-clad leaves remain visibly recessed, with studs and simple documented
- // cross/dove motifs; these are small symbolic models, not facsimile reliefs.
- for(const side of[-1,1]){const x=cx+side*portalW/4;f.box(b,K('puerta','exterior')('bronze'),x,base+portalH/2,front+.07,portalW/2-.018,portalH-.03,.11);for(let j=0;j<20;j++)for(let k=0;k<8;k++)f.box(b,K('puerta','exterior')('metal'),x-portalW/4+.12+k*.22,base+.18+j*.23,front-.003,.025,.025,.021);for(const yy of[1.24,3.23])f.box(b,K('puerta','exterior')('metal'),x,base+yy,front-.03,portalW/2-.12,.09,.04);torus(b,K('puerta','exterior')('metal'),f,x-side*.24,base+1.80,front-.04,.11,.019);}
- f.box(b,K('puerta','exterior')('metal'),cx,base+3.60,front-.04,.075,1.05,.04);f.box(b,K('puerta','exterior')('metal'),cx,base+3.89,front-.04,.64,.075,.04);
- for(const side of[-1,1])b.beam(K('puerta','exterior')('metal'),f.p(cx,base+4.23,front-.05),f.p(cx+side*.41,base+4.45,front-.05),.037,1,7);
+ // Preserve both closed structural leaves and add the documented cladding
+ // on the face visible from Sang Nova. Upper radial panels are not door bars.
+ for(const side of[-1,1]){
+  const x=cx+side*portalW/4,w=portalW/2-.018,h=portalH-.03;
+  const leaf=K('puerta','exterior'),kk=side>0?'chapaCruz':'chapaPaloma';
+  f.box(b,leaf('bronze'),x,base+portalH/2,front+.07,w,h,.11);
+  const a=x-w/2,D=x+w/2,y=base+.015,Y=base+portalH-.015,z=front+.011,skin=[];
+  quad(skin,f.p(a,y,z),f.p(D,y,z),f.p(D,Y,z),f.p(a,Y,z));
+  b.raw(leaf(kk),skin);
+  // Two rectangular openings inset into the small low wicket panels.
+  const tw=.51,th=.245,wy=base+1.53;
+  f.box(b,leaf('huecoVentanaHoja'),x,wy,front+.004,tw,th,.014);
+  for(const o of[-1,1]){
+   f.box(b,leaf('marcoVentanaHoja'),x+o*tw/2,wy,front-.009,.021,th+.021,.018);
+   f.box(b,leaf('marcoVentanaHoja'),x,wy+o*th/2,front-.009,tw+.018,.021,.018);
+  }
+ }
  // Brick edicule, oval niche, double broken pediment and Ecce Homo bust.
  shape(b,K('edicula','exterior')('brick'),rect(2.83,2.28,cx,5.35),f,base,front-.36,.38,[ellipse(1.05,1.61,6.42).map(([x,y])=>[x+cx,y])]);
  shape(b,K('edicula','exterior')('lime'),ellipse(1.06,1.62,6.42).map(([x,y])=>[x+cx,y]),f,base,front-.13,.05);
@@ -247,6 +314,16 @@ export function createSangre({record,project=projectDefault,heightAt,visitData={
  function selectFocus(id){state.selected=id&&focuses[id]?id:null;updateSection();repaint();return state.selected?focuses[state.selected]:null;}
  function setReadingMode(mode){state.readingMode=mode==='periods'?'periods':'materials';repaint();}
  function bindGround(finalHeightAt){if(typeof finalHeightAt!=='function')return;for(const focus of Object.values(focuses)){if(focus.requiresSection||focus.interiorView)continue;for(const key of['offset','closeOffset']){const o=focus[key],g=finalHeightAt(focus.target.x+o[0],focus.target.z+o[2]);if(Number.isFinite(g)&&focus.target.y+o[1]<g+.65)o[1]=g+.65-focus.target.y;}}}
+ for(const m of meshes){
+  const k=m.userData.materialKind;if(k!=='chapaCruz'&&k!=='chapaPaloma')continue;
+  const side=k==='chapaCruz'?1:-1,c=cx+side*portalW/4,w=portalW/2-.018;
+  const p=m.geometry.attributes.position,uv=m.geometry.attributes.uv;
+  for(let i=0;i<p.count;i++){
+   const loc=local({x:p.getX(i),z:p.getZ(i)});
+   uv.setXY(i,1-(loc.u-c+w/2)/w,(p.getY(i)-base-.015)/(portalH-.03));
+  }
+  m.material.userData.bakeColor=0x6d665d;
+ }
  const stats={modelVersion:'v15',sourceBuildings:parts.length,stops:definitions.length,chapelBays:2,sideChapels:4,entranceSteps:7,presbyterySteps:7,retabloColumns:4,domeSides:8,domeRestorationYear:2024,hasLantern:false,obsoleteCentralChandelier:false,meshes:meshes.length,triangles:meshes.reduce((n,m)=>n+m.geometry.attributes.position.count/3,0),survey:false};
  const qa={baseY:base,presbyteryY,museumFloor,frame:{x:anchor.x,z:anchor.z,yaw},portal:{center:f.p(cx,base+2.4,front),width:portalW,height:portalH,frameYaw:yaw},chapels,entranceSteps:steps,presbyterySteps:presSteps,dome:{center:f.world(cx,cz),springY:domeBase,radius:4.25,crownY},floorRays:[f.p(cx,base+23,-5.7),f.p(cx,base+23,cz)],coreBuildingIds:parts.map(p=>p.id),stairEnvelope:rectPoly(f,cx,-10.085,7.6,2.73),sectionRemoved:['roof','vaults','dome-shell','museum-floor'],sourceDrawings:'Ribelles and team, Cofradía2001 pp166–170'};
  const visit={focuses,bounds,plan,stats,qa,periods:sangrePeriods,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({...state}),sectionAvailable:true,metadata:{model:'source-based-interpretation',sourceDrawingsYear:2001,interiorRestorationYear:2024,interiorSurvey:false,iconography:'Original schematic volumes, not exact reproductions of paintings or sculptures',museumLayout:'Typological cabinets in the documented upper annex; not an inventory or current exhibition survey',section:'Architectural roofs and vaults only; does not reveal hypothetical underground remains'},renderStops:['sangre-conjunto','sangre-nave','sangre-presbiterio','sangre-cupula']};

@@ -1,0 +1,7 @@
+# Visita 06 · Las dos hojas de la Ermita de la Sangre
+
+La puerta de Sang Nova conserva su tamaño, su posición y sus dos hojas cerradas, pero ya no aparece como una superficie oscura recorrida por dos barras y un símbolo en el centro. Cada hoja tiene su propio paño de metal envejecido y un campo radial en la parte superior. Los dos motivos, la cruz y la paloma, son relieves interpretados; abajo se leen los dos postigos rectangulares con sus cercos y mirillas.
+
+La [ficha del Ayuntamiento de Sagunt](https://aytosagunto.es/es/ayuntamiento/areas-y-servicios/cultura-y-educacion/campus-abierto-a-la-ciudadania/proyecto-xiuxiueig/ermita-de-la-purissima-sang/) documenta la puerta de madera chapada y los dos símbolos. Para su disposición se contrastaron el [detalle de Josep Maria Viñolas Esteva (2017, CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Ermita_de_la_Sang_Sagunto_DSC00272_(1).jpg), su [vista completa de la fachada](https://commons.wikimedia.org/wiki/File:Ermita_de_la_Sang_Sagunto_DSC00272_(2).jpg) y la [foto de los escalones de Joanbanjo (2011, CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Escales_de_l%27ermita_de_la_Sang_de_Sagunt.JPG). Los materiales son originales del modelo, sin pegar las fotos ni reproducir al milímetro las labores de la chapa.
+
+[Antes y después en Atlas y Simulador](visita06-sangre-puerta-visores.webp) y [verificaciones](sangre-puerta-browser.json). No se cambian el umbral, los siete peldaños, la portada de piedra ni el acceso; queda pendiente la revisión de la plaza y del resto de la visita. Site intacto.

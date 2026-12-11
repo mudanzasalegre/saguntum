@@ -1,0 +1,1198 @@
+{
+  "baseline": "36eb66237a71e3976df581f00da05ccddf694a31",
+  "closedDoorStructuralLeavesUnchanged": {
+    "before": {
+      "name": "Sangre · puerta · bronze",
+      "min": [
+        3503.646821320644,
+        65.29499816894531,
+        -589.8541327742988
+      ],
+      "max": [
+        3505.070768018284,
+        70.08499908447266,
+        -586.3639080920573
+      ],
+      "p": 72,
+      "positionDigest": "1adcceab",
+      "uv": "68fd0b2d",
+      "map": null,
+      "uvRange": [
+        16.52032470703125,
+        28.34877586364746
+      ]
+    },
+    "after": {
+      "name": "Sangre · puerta · bronze",
+      "min": [
+        3503.646821320644,
+        65.29499816894531,
+        -589.8541327742988
+      ],
+      "max": [
+        3505.070768018284,
+        70.08499908447266,
+        -586.3639080920573
+      ],
+      "p": 72,
+      "positionDigest": "1adcceab",
+      "uv": "68fd0b2d",
+      "map": null,
+      "uvRange": [
+        16.52032470703125,
+        28.34877586364746
+      ]
+    }
+  },
+  "frontCladding": [
+    {
+      "name": "Sangre · puerta · chapaPaloma",
+      "min": [
+        3503.6950869465604,
+        65.29499816894531,
+        -588.118445068229
+      ],
+      "max": [
+        3504.351333998795,
+        70.08499908447266,
+        -586.4017953397035
+      ],
+      "p": 6,
+      "positionDigest": "6011f6bd",
+      "uv": "45a94b8c",
+      "map": [
+        512,
+        1024
+      ],
+      "uvRange": [
+        -3.822661085450818e-07,
+        0.9999998211860657
+      ]
+    },
+    {
+      "name": "Sangre · puerta · chapaCruz",
+      "min": [
+        3504.253711548315,
+        65.29499816894531,
+        -589.8522055262698
+      ],
+      "max": [
+        3504.90996265077,
+        70.08499908447266,
+        -588.1355480738081
+      ],
+      "p": 6,
+      "positionDigest": "d46181de",
+      "uv": "3319af53",
+      "map": [
+        512,
+        1024
+      ],
+      "uvRange": [
+        -1.5203225984805613e-06,
+        0.9999998807907104
+      ]
+    }
+  ],
+  "unaffectedMeshes": [
+    {
+      "name": "Sangre · cupula-azul · blue",
+      "min": [
+        3510.298967630952,
+        78.16000366210938,
+        -589.5175410486045
+      ],
+      "max": [
+        3520.0681933086184,
+        83.7699966430664,
+        -579.7849862891248
+      ],
+      "p": 39456,
+      "positionDigest": "278d36f8"
+    },
+    {
+      "name": "Sangre · cupula-interior · plaster",
+      "min": [
+        3510.800010658318,
+        78.01000213623047,
+        -589.0183821792216
+      ],
+      "max": [
+        3519.5671462310324,
+        83.36000061035156,
+        -580.2841526505155
+      ],
+      "p": 10800,
+      "positionDigest": "ba5107cd"
+    },
+    {
+      "name": "Sangre · suelo · marble",
+      "min": [
+        3502.159028383323,
+        65.08499908447266,
+        -595.0196144736809
+      ],
+      "max": [
+        3527.668278407982,
+        65.3324966430664,
+        -572.5409423773394
+      ],
+      "p": 19029,
+      "positionDigest": "d01de8ac"
+    },
+    {
+      "name": "Sangre · suelo · redstone",
+      "min": [
+        3504.505577996145,
+        65.32250213623047,
+        -591.2692768172194
+      ],
+      "max": [
+        3519.5771641058054,
+        65.35749816894531,
+        -577.8424419666985
+      ],
+      "p": 72,
+      "positionDigest": "52be8968"
+    },
+    {
+      "name": "Sangre · fachada · lime",
+      "min": [
+        3501.72886938559,
+        65.27999877929688,
+        -594.365999698624
+      ],
+      "max": [
+        3506.855196260552,
+        78.33000183105469,
+        -581.8946972623773
+      ],
+      "p": 564,
+      "positionDigest": "7af602fd"
+    },
+    {
+      "name": "Sangre · escalinata · redstone",
+      "min": [
+        3500.489366622309,
+        64,
+        -592.3826273808496
+      ],
+      "max": [
+        3505.5290224115906,
+        65.27999877929688,
+        -584.4973722590926
+      ],
+      "p": 1722,
+      "positionDigest": "dd5a3529"
+    },
+    {
+      "name": "Sangre · umbral · redstone",
+      "min": [
+        3503.1020615251273,
+        65.05999755859375,
+        -590.5318521770103
+      ],
+      "max": [
+        3505.23403389611,
+        65.27999877929688,
+        -585.8080578774749
+      ],
+      "p": 30,
+      "positionDigest": "fc2b775f"
+    },
+    {
+      "name": "Sangre · portada · stone",
+      "min": [
+        3502.5323876327225,
+        65.27999877929688,
+        -591.0574447181305
+      ],
+      "max": [
+        3505.290807337593,
+        70.63999938964844,
+        -585.3775148502837
+      ],
+      "p": 972,
+      "positionDigest": "8ef207ee"
+    },
+    {
+      "name": "Sangre · portada · trim",
+      "min": [
+        3502.670644385317,
+        65.27999877929688,
+        -590.8315576656307
+      ],
+      "max": [
+        3505.055068104211,
+        70.05999755859375,
+        -585.7033280826524
+      ],
+      "p": 216,
+      "positionDigest": "ac0b7b20"
+    },
+    {
+      "name": "Sangre · edicula · brick",
+      "min": [
+        3502.963659613489,
+        70.62999725341797,
+        -589.9719534815997
+      ],
+      "max": [
+        3504.857426528714,
+        73.5036849975586,
+        -586.5324592636721
+      ],
+      "p": 3324,
+      "positionDigest": "a7b97220"
+    },
+    {
+      "name": "Sangre · edicula · lime",
+      "min": [
+        3503.9517261177357,
+        70.88999938964844,
+        -588.6825001696111
+      ],
+      "max": [
+        3504.3843733537215,
+        72.51000213623047,
+        -587.6574023928663
+      ],
+      "p": 564,
+      "positionDigest": "7a0847e1"
+    },
+    {
+      "name": "Sangre · edicula · trim",
+      "min": [
+        3502.9906437657446,
+        70.66500091552734,
+        -589.7489785278917
+      ],
+      "max": [
+        3504.3726521977624,
+        72.84500122070312,
+        -586.9016697047415
+      ],
+      "p": 864,
+      "positionDigest": "3d18df05"
+    },
+    {
+      "name": "Sangre · eccehomo · trim",
+      "min": [
+        3503.5183090356754,
+        71.04490661621094,
+        -588.5871906628995
+      ],
+      "max": [
+        3504.0752436322427,
+        71.93824768066406,
+        -588.008508643665
+      ],
+      "p": 1248,
+      "positionDigest": "b063335b"
+    },
+    {
+      "name": "Sangre · ventanal · shadow",
+      "min": [
+        3503.731831390649,
+        74.30000305175781,
+        -588.9241443342855
+      ],
+      "max": [
+        3504.327686280624,
+        76.18000030517578,
+        -587.5041086693922
+      ],
+      "p": 72,
+      "positionDigest": "118af731"
+    },
+    {
+      "name": "Sangre · ventanal · wood",
+      "min": [
+        3503.6817610184094,
+        74.26499938964844,
+        -588.9417142199909
+      ],
+      "max": [
+        3504.3300679169174,
+        76.21499633789062,
+        -587.5017752272103
+      ],
+      "p": 360,
+      "positionDigest": "cef6710"
+    },
+    {
+      "name": "Sangre · ventanal · glass",
+      "min": [
+        3503.780987549222,
+        74.34500122070312,
+        -588.8663094127917
+      ],
+      "max": [
+        3504.32621503878,
+        76.13500213623047,
+        -587.5467070313982
+      ],
+      "p": 72,
+      "positionDigest": "1e2edcb7"
+    },
+    {
+      "name": "Sangre · ventanal · trim",
+      "min": [
+        3503.4778655068353,
+        74.1500015258789,
+        -589.10934487439
+      ],
+      "max": [
+        3504.4293860499342,
+        76.375,
+        -587.3568906632436
+      ],
+      "p": 108,
+      "positionDigest": "75c4f746"
+    },
+    {
+      "name": "Sangre · ventanal · metal",
+      "min": [
+        3503.6844094913513,
+        74.30000305175781,
+        -588.7730706233508
+      ],
+      "max": [
+        3504.1271379550167,
+        76.18000030517578,
+        -587.7343954738105
+      ],
+      "p": 432,
+      "positionDigest": "5b2e092"
+    },
+    {
+      "name": "Sangre · ventanal · brick",
+      "min": [
+        3503.4838188968406,
+        76.21533966064453,
+        -589.3826397457403
+      ],
+      "max": [
+        3504.5524707384784,
+        76.68307495117188,
+        -587.0597495842458
+      ],
+      "p": 1440,
+      "positionDigest": "471a0c0e"
+    },
+    {
+      "name": "Sangre · anillo-cupula · grey",
+      "min": [
+        3510.593678014612,
+        77.6333999633789,
+        -589.2231842740682
+      ],
+      "max": [
+        3519.7734826939554,
+        78.20392608642578,
+        -580.0793506716332
+      ],
+      "p": 13140,
+      "positionDigest": "5dc1d521"
+    },
+    {
+      "name": "Sangre · anillo-cupula · plaster",
+      "min": [
+        3510.732510443743,
+        77.70500183105469,
+        -589.0856328473974
+      ],
+      "max": [
+        3519.6346502648244,
+        77.83499908447266,
+        -580.2169020983041
+      ],
+      "p": 4032,
+      "positionDigest": "d5f2065c"
+    },
+    {
+      "name": "Sangre · gradas · marble",
+      "min": [
+        3518.4813134125,
+        65.26000213623047,
+        -585.5047298553976
+      ],
+      "max": [
+        3521.7937475728795,
+        66.54000091552734,
+        -580.9136439952995
+      ],
+      "p": 252,
+      "positionDigest": "540ac4dc"
+    },
+    {
+      "name": "Sangre · retablo · darkmarble",
+      "min": [
+        3522.5836254814853,
+        66.54000091552734,
+        -583.8282341854353
+      ],
+      "max": [
+        3524.6540180749103,
+        67.94000244140625,
+        -580.0817025930692
+      ],
+      "p": 72,
+      "positionDigest": "27d09e34"
+    },
+    {
+      "name": "Sangre · retablo · gold",
+      "min": [
+        3522.459819048437,
+        66.5999984741211,
+        -584.1987337147334
+      ],
+      "max": [
+        3524.710040812,
+        72.85323333740234,
+        -579.7091525369458
+      ],
+      "p": 37104,
+      "positionDigest": "41f85695"
+    },
+    {
+      "name": "Sangre · columnas-retablo · gold",
+      "min": [
+        3522.7532750512582,
+        67.93000030517578,
+        -583.849038593549
+      ],
+      "max": [
+        3524.494825290533,
+        71.55000305175781,
+        -580.0612233032429
+      ],
+      "p": 16608,
+      "positionDigest": "b29a776f"
+    },
+    {
+      "name": "Sangre · retablo · red",
+      "min": [
+        3522.5127319493167,
+        66.7300033569336,
+        -584.069567782396
+      ],
+      "max": [
+        3524.53020791971,
+        72.77999877929688,
+        -579.834457134943
+      ],
+      "p": 504,
+      "positionDigest": "2c2039c7"
+    },
+    {
+      "name": "Sangre · eccehomo-interior · trim",
+      "min": [
+        3523.1381697685288,
+        67.98999786376953,
+        -582.4986517007935
+      ],
+      "max": [
+        3524.03363049304,
+        68.11000061035156,
+        -581.4359763792663
+      ],
+      "p": 36,
+      "positionDigest": "fe61373c"
+    },
+    {
+      "name": "Sangre · eccehomo-interior · sculpture",
+      "min": [
+        3523.2430677417146,
+        68.14628601074219,
+        -582.3719109416099
+      ],
+      "max": [
+        3523.821452137686,
+        70.37316131591797,
+        -581.6359598941654
+      ],
+      "p": 6840,
+      "positionDigest": "8c203a74"
+    },
+    {
+      "name": "Sangre · eccehomo-interior · hair",
+      "min": [
+        3523.3332190366273,
+        69.96367645263672,
+        -582.1535575912975
+      ],
+      "max": [
+        3523.770856161014,
+        70.4066390991211,
+        -581.7650025528153
+      ],
+      "p": 4740,
+      "positionDigest": "2874969d"
+    },
+    {
+      "name": "Sangre · eccehomo-interior · bronze",
+      "min": [
+        3523.225761353086,
+        69.40998077392578,
+        -582.1751348987475
+      ],
+      "max": [
+        3523.7100556351666,
+        70.3021240234375,
+        -581.7848591531472
+      ],
+      "p": 864,
+      "positionDigest": "20b262e3"
+    },
+    {
+      "name": "Sangre · eccehomo-interior · purple",
+      "min": [
+        3523.3008226637517,
+        68.26499938964844,
+        -582.3274217412295
+      ],
+      "max": [
+        3523.841078102752,
+        69.88999938964844,
+        -581.6043718977548
+      ],
+      "p": 4614,
+      "positionDigest": "86650b1a"
+    }
+  ],
+  "fixedCameras": {
+    "atlas": {
+      "sg-base": {
+        "doble-hoja": {
+          "eye": [
+            45.87057712475509,
+            67.38,
+            83.89570289353077
+          ],
+          "target": [
+            51.73044849759257,
+            67.62,
+            86.10112972156195
+          ],
+          "fov": 58,
+          "s": [
+            0.12,
+            -6.34,
+            2.1,
+            0,
+            -0.08,
+            2.34,
+            58
+          ]
+        },
+        "portada": {
+          "eye": [
+            43.49387883091563,
+            67.54,
+            84.13508798091216
+          ],
+          "target": [
+            51.805847601747104,
+            69.08,
+            86.12786873973191
+          ],
+          "fov": 64,
+          "s": [
+            -0.9,
+            -8.5,
+            2.26,
+            0,
+            0,
+            3.8,
+            64
+          ]
+        },
+        "peldaños": {
+          "eye": [
+            45.49252805628105,
+            66.8,
+            82.98708916821845
+          ],
+          "target": [
+            50.27901574261775,
+            64.76,
+            85.58640362179021
+          ],
+          "fov": 65,
+          "s": [
+            0.85,
+            -7,
+            1.52,
+            0,
+            -1.62,
+            -0.52,
+            65
+          ]
+        }
+      },
+      "sg-door": {
+        "doble-hoja": {
+          "eye": [
+            45.87057712475509,
+            67.38,
+            83.89570289353077
+          ],
+          "target": [
+            51.73044849759257,
+            67.62,
+            86.10112972156195
+          ],
+          "fov": 58,
+          "s": [
+            0.12,
+            -6.34,
+            2.1,
+            0,
+            -0.08,
+            2.34,
+            58
+          ]
+        },
+        "portada": {
+          "eye": [
+            43.49387883091563,
+            67.54,
+            84.13508798091216
+          ],
+          "target": [
+            51.805847601747104,
+            69.08,
+            86.12786873973191
+          ],
+          "fov": 64,
+          "s": [
+            -0.9,
+            -8.5,
+            2.26,
+            0,
+            0,
+            3.8,
+            64
+          ]
+        },
+        "peldaños": {
+          "eye": [
+            45.49252805628105,
+            66.8,
+            82.98708916821845
+          ],
+          "target": [
+            50.27901574261775,
+            64.76,
+            85.58640362179021
+          ],
+          "fov": 65,
+          "s": [
+            0.85,
+            -7,
+            1.52,
+            0,
+            -1.62,
+            -0.52,
+            65
+          ]
+        }
+      }
+    },
+    "sim": {
+      "sg-base": {
+        "doble-hoja": {
+          "eye": [
+            3498.2821447756605,
+            67.38,
+            -590.1758182099093
+          ],
+          "target": [
+            3504.21573521424,
+            67.62,
+            -588.1547202607047
+          ],
+          "fov": 58,
+          "s": [
+            0.12,
+            -6.34,
+            2.1,
+            0,
+            -0.08,
+            2.34,
+            58
+          ]
+        },
+        "portada": {
+          "eye": [
+            3495.9098785752813,
+            67.54,
+            -589.8648552023071
+          ],
+          "target": [
+            3504.2920332600092,
+            69.08,
+            -588.1303484065445
+          ],
+          "fov": 64,
+          "s": [
+            -0.9,
+            -8.5,
+            2.26,
+            0,
+            0,
+            3.8,
+            64
+          ]
+        },
+        "peldaños": {
+          "eye": [
+            3497.876136725666,
+            66.8,
+            -591.0703882038363
+          ],
+          "target": [
+            3502.746997833174,
+            64.76,
+            -588.6238784532887
+          ],
+          "fov": 65,
+          "s": [
+            0.85,
+            -7,
+            1.52,
+            0,
+            -1.62,
+            -0.52,
+            65
+          ]
+        }
+      },
+      "sg-door": {
+        "doble-hoja": {
+          "eye": [
+            3498.2821447756605,
+            67.38,
+            -590.1758182099093
+          ],
+          "target": [
+            3504.21573521424,
+            67.62,
+            -588.1547202607047
+          ],
+          "fov": 58,
+          "s": [
+            0.12,
+            -6.34,
+            2.1,
+            0,
+            -0.08,
+            2.34,
+            58
+          ]
+        },
+        "portada": {
+          "eye": [
+            3495.9098785752813,
+            67.54,
+            -589.8648552023071
+          ],
+          "target": [
+            3504.2920332600092,
+            69.08,
+            -588.1303484065445
+          ],
+          "fov": 64,
+          "s": [
+            -0.9,
+            -8.5,
+            2.26,
+            0,
+            0,
+            3.8,
+            64
+          ]
+        },
+        "peldaños": {
+          "eye": [
+            3497.876136725666,
+            66.8,
+            -591.0703882038363
+          ],
+          "target": [
+            3502.746997833174,
+            64.76,
+            -588.6238784532887
+          ],
+          "fov": 65,
+          "s": [
+            0.85,
+            -7,
+            1.52,
+            0,
+            -1.62,
+            -0.52,
+            65
+          ]
+        }
+      }
+    }
+  },
+  "routes": {
+    "atlas": {
+      "out": [
+        {
+          "id": "sangre-conjunto",
+          "selected": "sangre-conjunto",
+          "hash": "#sangre/sangre-conjunto",
+          "simulator": "#simulador/sangre/sangre-conjunto"
+        },
+        {
+          "id": "sangre-plaza",
+          "selected": "sangre-plaza",
+          "hash": "#sangre/sangre-plaza",
+          "simulator": "#simulador/sangre/sangre-plaza"
+        },
+        {
+          "id": "sangre-escalinata",
+          "selected": "sangre-escalinata",
+          "hash": "#sangre/sangre-escalinata",
+          "simulator": "#simulador/sangre/sangre-escalinata"
+        },
+        {
+          "id": "sangre-portada",
+          "selected": "sangre-portada",
+          "hash": "#sangre/sangre-portada",
+          "simulator": "#simulador/sangre/sangre-portada"
+        },
+        {
+          "id": "sangre-espadana",
+          "selected": "sangre-espadana",
+          "hash": "#sangre/sangre-espadana",
+          "simulator": "#simulador/sangre/sangre-espadana"
+        },
+        {
+          "id": "sangre-nave",
+          "selected": "sangre-nave",
+          "hash": "#sangre/sangre-nave",
+          "simulator": "#simulador/sangre/sangre-nave"
+        },
+        {
+          "id": "sangre-capillas",
+          "selected": "sangre-capillas",
+          "hash": "#sangre/sangre-capillas",
+          "simulator": "#simulador/sangre/sangre-capillas"
+        },
+        {
+          "id": "sangre-crucero",
+          "selected": "sangre-crucero",
+          "hash": "#sangre/sangre-crucero",
+          "simulator": "#simulador/sangre/sangre-crucero"
+        },
+        {
+          "id": "sangre-cupula",
+          "selected": "sangre-cupula",
+          "hash": "#sangre/sangre-cupula",
+          "simulator": "#simulador/sangre/sangre-cupula"
+        },
+        {
+          "id": "sangre-pechinas",
+          "selected": "sangre-pechinas",
+          "hash": "#sangre/sangre-pechinas",
+          "simulator": "#simulador/sangre/sangre-pechinas"
+        },
+        {
+          "id": "sangre-presbiterio",
+          "selected": "sangre-presbiterio",
+          "hash": "#sangre/sangre-presbiterio",
+          "simulator": "#simulador/sangre/sangre-presbiterio"
+        },
+        {
+          "id": "sangre-veracruz",
+          "selected": "sangre-veracruz",
+          "hash": "#sangre/sangre-veracruz",
+          "simulator": "#simulador/sangre/sangre-veracruz"
+        },
+        {
+          "id": "sangre-sacristia",
+          "selected": "sangre-sacristia",
+          "hash": "#sangre/sangre-sacristia",
+          "simulator": "#simulador/sangre/sangre-sacristia"
+        },
+        {
+          "id": "sangre-museo",
+          "selected": "sangre-museo",
+          "hash": "#sangre/sangre-museo",
+          "simulator": "#simulador/sangre/sangre-museo"
+        },
+        {
+          "id": "sangre-conservacion",
+          "selected": "sangre-conservacion",
+          "hash": "#sangre/sangre-conservacion",
+          "simulator": "#simulador/sangre/sangre-conservacion"
+        },
+        {
+          "id": "sangre-entorno",
+          "selected": "sangre-entorno",
+          "hash": "#sangre/sangre-entorno",
+          "simulator": "#simulador/sangre/sangre-entorno"
+        }
+      ],
+      "completion": "#sangre",
+      "selected": null,
+      "selectedNewScene": {
+        "selected": "sangre-nave",
+        "readingMode": "materials",
+        "sectionOpen": false,
+        "visit": {
+          "tab": "visit",
+          "selected": "sangre-nave",
+          "visited": [
+            "sangre-conjunto",
+            "sangre-plaza",
+            "sangre-escalinata",
+            "sangre-portada",
+            "sangre-espadana",
+            "sangre-nave",
+            "sangre-capillas",
+            "sangre-crucero",
+            "sangre-cupula",
+            "sangre-pechinas",
+            "sangre-presbiterio",
+            "sangre-veracruz",
+            "sangre-sacristia",
+            "sangre-museo",
+            "sangre-conservacion",
+            "sangre-entorno"
+          ],
+          "total": 16,
+          "active": true,
+          "complete": true,
+          "sectionOpen": false,
+          "presentationMode": "current"
+        },
+        "geometry": {
+          "modelVersion": "v15",
+          "sourceBuildings": 9,
+          "stops": 16,
+          "chapelBays": 2,
+          "sideChapels": 4,
+          "entranceSteps": 7,
+          "presbyterySteps": 7,
+          "retabloColumns": 4,
+          "domeSides": 8,
+          "domeRestorationYear": 2024,
+          "hasLantern": false,
+          "obsoleteCentralChandelier": false,
+          "meshes": 148,
+          "triangles": 190923,
+          "survey": false,
+          "context": {
+            "buildingParts": 152,
+            "parentParcels": 62,
+            "footprintsPreserved": true,
+            "courtyards": 0,
+            "sourceHeight": 0,
+            "ignHeight": 76,
+            "storeyHeight": 76,
+            "fallbackHeight": 0,
+            "streetSamples": 1495,
+            "roofCorrections": 0,
+            "maximumRoofCorrectionM": 0,
+            "preservedSantaMaria": true,
+            "preservedPlazaMayor": true,
+            "preservedJuderia": true,
+            "preservedCalvario": true,
+            "preservedBerenguer": true,
+            "heightConflictsReviewed": 4
+          }
+        }
+      },
+      "errors": []
+    },
+    "sim": {
+      "stops": [
+        {
+          "id": "sangre-conjunto",
+          "stop": "sangre-conjunto",
+          "selected": "sangre-conjunto",
+          "hash": "#simulador/sangre/sangre-conjunto",
+          "atlas": "#sangre/sangre-conjunto",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "sangre-plaza",
+          "stop": "sangre-plaza",
+          "selected": "sangre-plaza",
+          "hash": "#simulador/sangre/sangre-plaza",
+          "atlas": "#sangre/sangre-plaza",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "sangre-escalinata",
+          "stop": "sangre-escalinata",
+          "selected": "sangre-escalinata",
+          "hash": "#simulador/sangre/sangre-escalinata",
+          "atlas": "#sangre/sangre-escalinata",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "sangre-portada",
+          "stop": "sangre-portada",
+          "selected": "sangre-portada",
+          "hash": "#simulador/sangre/sangre-portada",
+          "atlas": "#sangre/sangre-portada",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "sangre-espadana",
+          "stop": "sangre-espadana",
+          "selected": "sangre-espadana",
+          "hash": "#simulador/sangre/sangre-espadana",
+          "atlas": "#sangre/sangre-espadana",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "sangre-nave",
+          "stop": "sangre-nave",
+          "selected": "sangre-nave",
+          "hash": "#simulador/sangre/sangre-nave",
+          "atlas": "#sangre/sangre-nave",
+          "pose": true,
+          "section": false,
+          "interior": true
+        },
+        {
+          "id": "sangre-capillas",
+          "stop": "sangre-capillas",
+          "selected": "sangre-capillas",
+          "hash": "#simulador/sangre/sangre-capillas",
+          "atlas": "#sangre/sangre-capillas",
+          "pose": true,
+          "section": false,
+          "interior": true
+        },
+        {
+          "id": "sangre-crucero",
+          "stop": "sangre-crucero",
+          "selected": "sangre-crucero",
+          "hash": "#simulador/sangre/sangre-crucero",
+          "atlas": "#sangre/sangre-crucero",
+          "pose": true,
+          "section": false,
+          "interior": true
+        },
+        {
+          "id": "sangre-cupula",
+          "stop": "sangre-cupula",
+          "selected": "sangre-cupula",
+          "hash": "#simulador/sangre/sangre-cupula",
+          "atlas": "#sangre/sangre-cupula",
+          "pose": true,
+          "section": false,
+          "interior": true
+        },
+        {
+          "id": "sangre-pechinas",
+          "stop": "sangre-pechinas",
+          "selected": "sangre-pechinas",
+          "hash": "#simulador/sangre/sangre-pechinas",
+          "atlas": "#sangre/sangre-pechinas",
+          "pose": true,
+          "section": false,
+          "interior": true
+        },
+        {
+          "id": "sangre-presbiterio",
+          "stop": "sangre-presbiterio",
+          "selected": "sangre-presbiterio",
+          "hash": "#simulador/sangre/sangre-presbiterio",
+          "atlas": "#sangre/sangre-presbiterio",
+          "pose": true,
+          "section": false,
+          "interior": true
+        },
+        {
+          "id": "sangre-veracruz",
+          "stop": "sangre-veracruz",
+          "selected": "sangre-veracruz",
+          "hash": "#simulador/sangre/sangre-veracruz",
+          "atlas": "#sangre/sangre-veracruz",
+          "pose": true,
+          "section": false,
+          "interior": true
+        },
+        {
+          "id": "sangre-sacristia",
+          "stop": "sangre-sacristia",
+          "selected": "sangre-sacristia",
+          "hash": "#simulador/sangre/sangre-sacristia",
+          "atlas": "#sangre/sangre-sacristia",
+          "pose": true,
+          "section": true,
+          "interior": false
+        },
+        {
+          "id": "sangre-museo",
+          "stop": "sangre-museo",
+          "selected": "sangre-museo",
+          "hash": "#simulador/sangre/sangre-museo",
+          "atlas": "#sangre/sangre-museo",
+          "pose": true,
+          "section": true,
+          "interior": false
+        },
+        {
+          "id": "sangre-conservacion",
+          "stop": "sangre-conservacion",
+          "selected": "sangre-conservacion",
+          "hash": "#simulador/sangre/sangre-conservacion",
+          "atlas": "#sangre/sangre-conservacion",
+          "pose": true,
+          "section": false,
+          "interior": true
+        },
+        {
+          "id": "sangre-entorno",
+          "stop": "sangre-entorno",
+          "selected": "sangre-entorno",
+          "hash": "#simulador/sangre/sangre-entorno",
+          "atlas": "#sangre/sangre-entorno",
+          "pose": true,
+          "section": false,
+          "interior": false
+        }
+      ],
+      "errors": []
+    }
+  },
+  "mobile": {
+    "ready": true,
+    "presentation": "atlas-movil",
+    "mode": "3d",
+    "selected": "sangre",
+    "stop": "sangre-conjunto",
+    "places": 37,
+    "graphics": {
+      "backend": "Canvas 2D · proyección de malla",
+      "triangleCount": 1357,
+      "profile": "móvil"
+    },
+    "mobileOptions": 16,
+    "planAndMeshSameStop": true,
+    "meshBytes": 11659,
+    "stage": "sg-door"
+  },
+  "noSiteChange": true
+}
