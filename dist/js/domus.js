@@ -34,7 +34,9 @@ const DEFS={
  valenciaBase:{color:'#695044',roughness:.95,map:'plaster'},valenciaSlate:{color:'#595857',roughness:.87,map:'stone'},
  valenciaBlind:{color:'#bebbb0',roughness:.72},valenciaReveal:{color:'#333335',roughness:.86},
  valenciaLouvers:{color:'#ffffff',roughness:.88,map:'valenciaLouvers'},valenciaMetal:{color:'#665950',roughness:.68,metalness:.18},
- marbling:{color:'#ffffff',roughness:.98,map:'marbling'},panels:{color:'#ffffff',roughness:.98,map:'panels'}
+ marbling:{color:'#ffffff',roughness:.98,map:'marbling'},
+ tablinumWorn:{color:'#ffffff',roughness:.98,opacity:1,map:'tablinumWorn'},
+ tablinumWornGhost:{color:'#ffffff',roughness:1,opacity:1,map:'tablinumWornGhost'},panels:{color:'#ffffff',roughness:.98,map:'panels'}
 };
 function texture(type){
  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=type==='gravel'?'#eeece4':type==='wood'?'#d8c2a2':'#dfdbcf';x.fillRect(0,0,256,256);
@@ -52,6 +54,7 @@ function texture(type){
  for(let i=0;i<6500;i++){const n=noise(i+9);x.fillStyle=(i%2?'rgba(49,42,30,':'rgba(255,249,231,')+(.018+n*.09)+')';x.fillRect(noise(i)*256,noise(i+411)*256,type==='stone'?1.7:.8,type==='paving'?1.5:.8);}
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
 }
+const isPreservedPaint=kind=>kind?.startsWith('frescoWorn')||kind?.startsWith('tablinumWorn');
 class Batch{
  constructor(){this.parts=new Map();const cube=new THREE.BoxGeometry(1,1,1);this.cube=cube.toNonIndexed();cube.dispose();}
  key(component,period,kind){return[component,period,kind].join('|');}
@@ -60,7 +63,7 @@ class Batch{
  raw(k,p,tint=1){if(!p.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geom(k,g,ID,tint);g.dispose();}
  cylinder(k,x,y,z,rt,rb,h,n=16,tint=1){const g=new THREE.CylinderGeometry(rt,rb,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  beam(k,a,c,r=.035,tint=1,n=8){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...c),v=vb.clone().sub(va);if(v.length()<.001)return;const g=new THREE.CylinderGeometry(r,r,v.length(),n),m=new THREE.Matrix4().compose(va.add(vb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1));this.geom(k,g,m,tint);g.dispose();}
- finish(group,resources,textures){for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),def=DEFS[kind],mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide,transparent:!!def.opacity,opacity:def.opacity??1,depthWrite:!def.opacity});if(def.map&&kind!=='paving'&&!kind.startsWith('frescoWorn')){mat.bumpMap=textures[def.map];mat.bumpScale=kind==='ashlar'?.045:kind==='stone'||kind==='rubble'?.028:.012;}const g=new THREE.BufferGeometry();for(const[n,arr,size]of[['position',a.p,3],['normal',a.n,3],['uv',a.u,2],['color',a.c,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(arr,size));g.computeBoundingBox();g.computeBoundingSphere();const mesh=new THREE.Mesh(g,mat);mesh.name='Domus dels Peixos · '+component+' · '+kind;mesh.castShadow=kind!=='glass'&&!kind.startsWith('frescoWorn');mesh.receiveShadow=true;if(kind==='light'){mat.emissive.set('#ffe1ac');mat.emissiveIntensity=.65;}mesh.userData={domusFabric:true,component,period,materialKind:kind,baseColor:mat.color.clone(),baseMap:mat.map,baseBumpMap:mat.bumpMap};group.add(mesh);resources.materials.push(mat);resources.geometries.push(g);}this.cube.dispose();}
+ finish(group,resources,textures){for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),def=DEFS[kind],mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide,transparent:!!def.opacity,opacity:def.opacity??1,depthWrite:!def.opacity});if(def.map&&kind!=='paving'&&!isPreservedPaint(kind)){mat.bumpMap=textures[def.map];mat.bumpScale=kind==='ashlar'?.045:kind==='stone'||kind==='rubble'?.028:.012;}const g=new THREE.BufferGeometry();for(const[n,arr,size]of[['position',a.p,3],['normal',a.n,3],['uv',a.u,2],['color',a.c,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(arr,size));g.computeBoundingBox();g.computeBoundingSphere();const mesh=new THREE.Mesh(g,mat);mesh.name='Domus dels Peixos · '+component+' · '+kind;mesh.castShadow=kind!=='glass'&&!isPreservedPaint(kind);mesh.receiveShadow=true;if(kind==='light'){mat.emissive.set('#ffe1ac');mat.emissiveIntensity=.65;}mesh.userData={domusFabric:true,component,period,materialKind:kind,baseColor:mat.color.clone(),baseMap:mat.map,baseBumpMap:mat.bumpMap};group.add(mesh);resources.materials.push(mat);resources.geometries.push(g);}this.cube.dispose();}
 }
 const quad=(p,a,b,c,d)=>p.push(...a,...b,...c,...a,...c,...d);
 const clean=(p,project)=>{const a=p.map(c=>Array.isArray(c)?project(...c):c);if(a.length>2&&Math.hypot(a[0].x-a.at(-1).x,a[0].z-a.at(-1).z)<.03)a.pop();return a;};
@@ -146,6 +149,66 @@ function survivingPigment(c,x,readable){
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.anisotropy=4;return t;
 }
 
+// The surviving skirting is not a continuous decorative scheme. Paint an
+// original fragment with losses, not a tracing or an exact position survey.
+function tablinumPigment(readable){
+ const c=document.createElement('canvas');c.width=1024;c.height=256;
+ const x=c.getContext('2d'),colors=['#9d5a50','#866851','#a88a5b','#797c62'];
+ const path=(points)=>{
+  x.beginPath();
+  points.forEach(([u,v],i)=>i?x.lineTo(u,v):x.moveTo(u,v));
+  x.closePath();
+ };
+ const polygon=readable?[[40,199],[72,164],[105,174],[142,126],[198,143],[242,113],[292,127],[311,98],[393,74],[439,87],[461,60],[511,65],[570,34],[591,41],[640,27],[663,68],[696,42],[739,71],[787,51],[825,81],[856,63],[879,115],[925,134],[955,182],[982,187],[988,234],[914,231],[844,239],[787,218],[721,235],[672,215],[622,237],[586,213],[532,232],[454,218],[394,229],[337,212],[305,223],[215,210],[179,219],[133,205],[103,226],[64,211]]:
+  [[120,205],[187,172],[248,184],[301,152],[345,165],[394,151],[447,187],[501,167],[542,184],[591,173],[644,199],[690,178],[773,186],[850,175],[922,224],[853,232],[775,216],[704,232],[605,220],[529,230],[442,218],[348,230],[273,210],[200,222]];
+ x.save();path(polygon);x.clip();
+ const gradient=x.createLinearGradient(46,8,925,254);
+ gradient.addColorStop(0,readable?'rgba(181,149,111,.68)':'rgba(169,146,109,.38)');
+ gradient.addColorStop(.54,readable?'rgba(206,180,132,.95)':'rgba(197,171,122,.54)');
+ gradient.addColorStop(1,readable?'rgba(176,143,105,.83)':'rgba(161,138,111,.32)');
+ x.fillStyle=gradient;x.fillRect(0,0,1024,256);
+ if(readable){
+  // Thin zigzags in the ochre field and interrupted warm framing survive at
+  // much lower contrast than the complete didactic restitution.
+  for(let i=0;i<33;i++){
+   const off=i*32-176,seed=i+160; x.beginPath();
+   for(let j=0;j<=28;j++){
+    const u=off+j*22+(noise(seed+j*5)-.5)*22;
+    const v=243-j*8.15+Math.sin(j*.71+seed)*7+(noise(seed+j*31)-.5)*6.5;
+    j?x.lineTo(u,v):x.moveTo(u,v);
+   }
+   x.strokeStyle=colors[i%4];x.globalAlpha=.13+noise(i+197)*.25;
+   x.lineWidth=1.1+noise(i+718)*2.1;x.stroke();
+  }
+  for(const [color,wide,alpha,pts] of [
+   ['#795849',2.4,.50,[[122,170],[378,173],[579,106],[835,88]]],
+   ['#aa7b51',2.1,.64,[[120,179],[381,182],[585,114],[843,95]]],
+   ['#a45649',8.4,.67,[[218,210],[337,208],[392,194],[432,186]]],
+   ['#8c5447',5.4,.43,[[610,155],[673,136],[706,132]]],
+  ]){
+   x.beginPath();pts.forEach(([u,v],i)=>i?x.lineTo(u,v):x.moveTo(u,v));
+   x.strokeStyle=color;x.globalAlpha=alpha;x.lineWidth=wide;x.stroke();
+  }
+ }
+ for(let i=0;i<5300;i++){
+  const n=noise(i+60);x.globalAlpha=.035+n*.19;
+  x.fillStyle=i%3?'#d8c49d':'#7d6a53';
+  x.fillRect(noise(i+125)*1024,noise(i+315)*256,.6+n*4,.35+n*2.8);
+ }
+ x.restore();x.globalCompositeOperation='destination-out';
+ for(let i=0;i<430;i++){
+  const seed=i+582,rx=1.5+noise(seed+1)*9,ry=.8+noise(seed+2)*4;
+  x.globalAlpha=.15+noise(seed+57)*.62;x.beginPath();
+  x.ellipse(noise(seed+19)*1024,noise(seed+27)*256,rx,ry,noise(seed+21)*PI,0,PI*2);x.fill();
+ }
+ for(const [u,v,rx,ry] of [[189,148,38,19],[471,90,30,11],[671,188,51,13],[792,110,24,10],[907,203,26,17]]){
+  const g=x.createRadialGradient(u,v,1,u,v,rx);
+  g.addColorStop(0,'rgba(0,0,0,.92)');g.addColorStop(.63,'rgba(0,0,0,.63)');g.addColorStop(1,'rgba(0,0,0,0)');
+  x.globalAlpha=.85;x.fillStyle=g;x.beginPath();x.ellipse(u,v,rx,ry,-.35,0,PI*2);x.fill();
+ }
+ x.globalCompositeOperation='source-over';x.globalAlpha=1;
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.anisotropy=4;return t;
+}
 function paintTexture(type){
  const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');
  if(type.startsWith('frescoWorn'))return survivingPigment(c,x,type==='frescoWorn');
@@ -290,6 +353,7 @@ export function createDomus({record,project=projectDefault,heightAt=()=>30,visit
  const periods=domusPeriods.map(q=>({...q,...(visitData.readingLegend||[]).find(p=>p.id===q.id)})),COLORS=Object.fromEntries(periods.map(q=>[q.id,q.color]));
  const resources={materials:[],geometries:[],textures:[]},textures={};textures.valenciaLouvers=louversTexture();resources.textures.push(textures.valenciaLouvers);
  for(const k of['stone','rubble','earth','gravel','plaster','tiles','wood']){textures[k]=texture(k);resources.textures.push(textures[k]);}for(const k of['fresco','frescoWorn','frescoWornGhost','marbling','panels']){textures[k]=paintTexture(k);resources.textures.push(textures[k]);}
+ for(const k of ['tablinumWorn','tablinumWornGhost']){textures[k]=tablinumPigment(k==='tablinumWorn');resources.textures.push(textures[k]);}
  const reg=contextData.registration||{},coordinate=reg.modelCoordinate||reg.coordinate||FALLBACK_COORDINATE,origin=project(...coordinate),yaw=reg.modelYaw??reg.yaw??.25,surface=heightAt(origin.x,origin.z),base=surface-(reg.baseDepth??1.15),ceiling=surface+2.35,deckY=base+.60,f=frame(origin.x,origin.z,yaw),c=Math.cos(yaw),s=Math.sin(yaw),local=p=>({x:(p.x-origin.x)*c-(p.z-origin.z)*s,z:(p.x-origin.x)*s+(p.z-origin.z)*c}),rotate=o=>[o[0]*c+o[2]*s,o[1],-o[0]*s+o[2]*c];
  const group=new THREE.Group();group.name='Domus dels Peixos · casa, museo y ciudad';const remains=new THREE.Group(),reconstruction=new THREE.Group(),hypotheses=new THREE.Group(),modern=new THREE.Group(),host=new THREE.Group(),ceilingGroup=new THREE.Group(),roof=new THREE.Group(),apronGroup=new THREE.Group(),modernShell=new THREE.Group();
  for(const[g,n]of[[remains,'restos y pintura conservada'],[reconstruction,'restitución de la vivienda romana'],[hypotheses,'hipótesis de alzados y usos'],[modern,'pasarelas y museografía'],[host,'edificio actual'],[ceilingGroup,'forjado e instalaciones'],[roof,'cubiertas romanas restituidas'],[apronGroup,'suelo exterior conservado'],[modernShell,'cerramiento actual']]){g.name='Domus · '+n;}
@@ -336,13 +400,16 @@ export function createDomus({record,project=projectDefault,heightAt=()=>30,visit
  // Fifth documented architectural element: fallen shaft and acanthus capital.
  const shaft=new THREE.CylinderGeometry(.15,.15,1.20,20);shaft.rotateZ(PI/2);a.geom(K('columnas')('plaster'),shaft,new THREE.Matrix4().makeRotationY(yaw+.12).setPosition(...f.p(2.13,base+.25,1.10)));shaft.dispose();for(const[xx,w,kind]of[[2.35,.42,'red'],[1.75,.22,'blue']]){const g=new THREE.CylinderGeometry(.151,.151,w,20);g.rotateZ(PI/2);a.geom(K('columnas','pintura')(kind),g,new THREE.Matrix4().makeRotationY(yaw+.12).setPosition(...f.p(xx,base+.25,1.10)));g.dispose();}
  box(a,'columnas','residencial','ashlar',2.96,base+.20,1.08,.43,.35,.43,.12);for(let i=0;i<6;i++)box(a,'columnas','residencial','plaster',2.80+i*.047,base+.37,1.08,.035,.13,.27,.2,.85+noise(i)*.1);
- function receptionPaint(b,full){const max=full?3.02:.63;for(const side of[-1,1]){const z=side*2.498;face(b,K('pinturas','pintura')('marbling'),f,7.04,base+.18+Math.min(.62,max-.18)/2,z,3.81,Math.min(.62,max-.18),side>0?PI:0);if(full)face(b,K('pinturas','pintura')('panels'),f,7.04,base+1.77,z,3.81,1.85,side>0?PI:0);}face(b,K('pinturas','pintura')('marbling'),f,8.927,base+.48,0,4.98,.59,-PI/2);if(full){face(b,K('pinturas','pintura')('panels'),f,8.925,base+1.77,0,4.98,1.85,-PI/2);for(const z of[-2.50,2.50])box(b,'pinturas','pintura','ochre',7.04,base+.84,z,3.83,.035,.016);}}
- receptionPaint(a,false);
+ function receptionRestitution(b){for(const side of[-1,1]){const z=side*2.498,rotation=side>0?PI:0;face(b,K('pinturas','pintura')('marbling'),f,7.04,base+.18+.62/2,z,3.81,.62,rotation);face(b,K('pinturas','pintura')('panels'),f,7.04,base+1.77,z,3.81,1.85,rotation);}face(b,K('pinturas','pintura')('marbling'),f,8.927,base+.48,0,4.98,.59,-PI/2);face(b,K('pinturas','pintura')('panels'),f,8.925,base+1.77,0,4.98,1.85,-PI/2);for(const z of[-2.50,2.50])box(b,'pinturas','pintura','ochre',7.04,base+.84,z,3.83,.035,.016);}
+ const receptionFragment=K('pinturas','pintura');
+ face(a,receptionFragment('tablinumWorn'),f,7.11,base+.399,-2.496,2.38,.426);
+ face(a,receptionFragment('tablinumWornGhost'),f,7.54,base+.336,2.496,1.58,.27,PI);
+ face(a,receptionFragment('tablinumWornGhost'),f,8.925,base+.347,.81,1.38,.33,-PI/2);
  // Full-height restitution uses the excavated alignments, with visibly separate
  // optional completions where no footprint survives. Heights are interpretive.
  for(const[id,p,q]of walls.slice(0,19)){if(id==='atrio')continue;if(id==='taberna'&&p[0]===-3.72&&q[0]===-3.72)continue;if(id==='cocina'&&p[0]===.16&&q[0]===.16)continue;if(id==='tablinum'&&p[0]===4.93&&q[0]===4.93)continue;wall(r,K(id)('stone'),f.world(...p),f.world(...q),base,base+.52,.49);wall(r,K(id,'interpretacion')('plaster'),f.world(...p),f.world(...q),base+.52,base+3.15,.46);}
  door(r,K('taberna','interpretacion'),f,[-3.72,-7.55],[-3.72,-2.18],base,3.15,.50,.94,.175);door(r,K('cocina','interpretacion'),f,[.16,-7.55],[.16,-3.35],base,3.15,.50,.88,.20);door(r,K('tablinum','interpretacion'),f,[4.93,-2.75],[4.93,2.75],base+.17,3.13,.48,2.24);
- for(const z of[-1.75,1.75])wall(r,K('atrio')('plaster'),f.world(-3.655,z),f.world(3.655,z),base,base+.55,.31);receptionPaint(r,true);
+ for(const z of[-1.75,1.75])wall(r,K('atrio')('plaster'),f.world(-3.655,z),f.world(3.655,z),base,base+.55,.31);receptionRestitution(r);
  // A four-pitched roof has a real opening; roof geometry never seals the impluvium.
  const outer=[[-4.0,-2.25],[4.0,-2.25],[4.0,2.25],[-4.0,2.25]],inner=[[-2.18,-1.27],[2.18,-1.27],[2.18,1.27],[-2.18,1.27]];
  for(let i=0;i<4;i++){const j=(i+1)%4,p=[];quad(p,f.p(outer[i][0],base+3.57,outer[i][1]),f.p(outer[j][0],base+3.57,outer[j][1]),f.p(inner[j][0],base+3.16,inner[j][1]),f.p(inner[i][0],base+3.16,inner[i][1]));ro.raw(K('cubierta','interpretacion')('tile'),p);ro.beam(K('cubierta','interpretacion')('wood'),f.p(inner[i][0],base+3.09,inner[i][1]),f.p(inner[j][0],base+3.09,inner[j][1]),.075,1,8);for(let t=0;t<=1;t+=.125){const xx=outer[i][0]+(outer[j][0]-outer[i][0])*t,zz=outer[i][1]+(outer[j][1]-outer[i][1])*t,ix=inner[i][0]+(inner[j][0]-inner[i][0])*t,iz=inner[i][1]+(inner[j][1]-inner[i][1])*t;ro.beam(K('cubierta','interpretacion')('wood'),f.p(xx,base+3.51,zz),f.p(ix,base+3.10,iz),.037,1,8);}}
@@ -423,7 +490,7 @@ export function createDomus({record,project=projectDefault,heightAt=()=>30,visit
  }
  a.finish(remains,resources,textures);r.finish(reconstruction,resources,textures);h.finish(hypotheses,resources,textures);m.finish(modern,resources,textures);u.finish(host,resources,textures);ce.finish(ceilingGroup,resources,textures);ro.finish(roof,resources,textures);shellBatch.finish(modernShell,resources,textures);
  const apronData=contextData.surfaceApron;let apronMesh=null;if(apronData?.vertices?.length&&apronData?.indices?.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(apronData.vertices.flatMap(([x,z])=>[x,heightAt(x,z)+.004,z]),3));g.setIndex(apronData.indices.flat());g.computeVertexNormals();const mat=new THREE.MeshStandardMaterial({color:'#9b987e',roughness:1,side:THREE.DoubleSide});apronMesh=new THREE.Mesh(g,mat);apronMesh.name='Domus · restitución del suelo exterior';apronMesh.receiveShadow=true;apronMesh.userData={surfaceApron:true,domusFabric:true,component:'entorno',period:'contemporanea',baseColor:mat.color.clone(),baseMap:null,baseBumpMap:null};apronGroup.add(apronMesh);resources.geometries.push(g);resources.materials.push(mat);}
- const meshes=[];group.traverse(q=>{if(q.isMesh&&q.userData.domusFabric){q.userData.archaeologicalSite='domus';if(q.userData.materialKind?.startsWith('frescoWorn'))q.material.alphaTest=.046;meshes.push(q);}});group.updateMatrixWorld(true);
+ const meshes=[];group.traverse(q=>{if(q.isMesh&&q.userData.domusFabric){q.userData.archaeologicalSite='domus';if(isPreservedPaint(q.userData.materialKind))q.material.alphaTest=q.userData.materialKind.startsWith('tablinum')?.084:.046;meshes.push(q);}});group.updateMatrixWorld(true);
  const bounds=new THREE.Box3().setFromObject(group),remainsBounds=new THREE.Box3().setFromObject(remains),state={selected:'domus-conjunto',readingMode:'materials',mode:'current',active:false,sectionOpen:false,hypotheses:true,roofOpen:true,coverShown:true,opening:1};
  const defs=[
  ['conjunto','La Domus bajo la ciudad',0,0,surface+5,[25,24,30],[18,17,21],['edificio'],'contemporanea',false,0,'current',50],
@@ -455,13 +522,13 @@ export function createDomus({record,project=projectDefault,heightAt=()=>30,visit
  planComponents.push({id:'impluvium',label:'Impluvium',period:'reforma',coordinates:rectPoly(f,0,0,4.22,2.46).map(geo),kind:'room',stopId:'domus-impluvium',closed:true,floors:[-1],interpretive:false},{id:'spicatum',label:'Opus spicatum',period:'residencial',coordinates:rectPoly(f,-2.65,.88,.65,.43).map(geo),kind:'room',stopId:'domus-pavimentos',closed:true,floors:[-1],interpretive:true});
  for(let i=0;i<walls.length;i++){const[id,p,q]=walls[i];planComponents.push({id:'muro-'+i,label:'Muro conservado',period:'residencial',coordinates:[f.world(...p),f.world(...q)].map(geo),kind:'wall',stopId:'domus-'+(id==='limites'?'limites':id),floors:[-1],interpretive:true});}for(let i=0;i<columns.length;i++){const[x,z]=columns[i];planComponents.push({id:'columna-'+i,label:'Soporte documentado',period:'residencial',coordinates:rectPoly(f,x,z,.44,.47).map(geo),kind:'room',stopId:'domus-columnas',closed:true,floors:[-1],interpretive:true});}for(let i=0;i<deckSegments.length;i++){const q=deckSegments[i];planComponents.push({id:'pasarela-'+i,label:'Pasarela museográfica',period:'contemporanea',coordinates:rectPoly(f,q.x,q.z,q.w,q.d).map(geo),kind:'path',stopId:'domus-museo',closed:true,floors:[-1],interpretive:true});}
  const plan={id:'domus',label:'Domus dels Peixos · estancias y ciudad',coordinate:geo(origin),outline:outline.map(geo),archaeologyOutline:archaeologyWorld.map(geo),components:planComponents,stops:Object.values(focuses).map(q=>({id:q.id,label:q.label,coordinates:q.coordinates,regionId:q.regionId,readingLayer:q.readingLayer,floor:q.floor,sourceConfidence:q.sourceConfidence})),floors:[{id:-1,label:'Vivienda romana',elevation:base},{id:0,label:'Ciudad actual',elevation:surface}],note:'Dimensiones de Antoni, Hernández y De Antonio (2002); disposición contrastada con la planta de Hernández publicada por Hurtado Mullor (2021, fig. 1.2). Registro gráfico aproximado dentro de la parcela actual: no es un levantamiento georreferenciado del subsuelo. Baño y sala de recepción tienen interpretaciones funcionales en debate.'};
- function repaint(){for(const mesh of meshes){const d=mesh.userData,mat=mesh.material;mat.color.copy(d.baseColor);mat.map=d.baseMap;mat.bumpMap=d.baseBumpMap;if(state.readingMode==='periods'){mat.color.set(COLORS[d.period]||'#acae9c');if(!d.materialKind?.startsWith('frescoWorn'))mat.map=null;mat.bumpMap=null;}mat.emissive.set(d.materialKind==='light'?'#ffe1ac':focuses[state.selected]?.components.includes(d.component)?'#ae8b55':'#000000');mat.emissiveIntensity=d.materialKind==='light'?.65:.038;mat.needsUpdate=true;}}
+ function repaint(){for(const mesh of meshes){const d=mesh.userData,mat=mesh.material;mat.color.copy(d.baseColor);mat.map=d.baseMap;mat.bumpMap=d.baseBumpMap;if(state.readingMode==='periods'){mat.color.set(COLORS[d.period]||'#acae9c');if(!isPreservedPaint(d.materialKind))mat.map=null;mat.bumpMap=null;}mat.emissive.set(d.materialKind==='light'?'#ffe1ac':focuses[state.selected]?.components.includes(d.component)?'#ae8b55':'#000000');mat.emissiveIntensity=d.materialKind==='light'?.65:.038;mat.needsUpdate=true;}}
  function setPresentation(settings={}){for(const key of['mode','opening','coverShown','roofOpen','hypotheses'])if(settings[key]!==undefined)state[key]=settings[key];if(settings.selected!==undefined)state.active=!!settings.selected;state.sectionOpen=state.mode==='cut';const historic=state.mode==='historical',opened=state.mode==='cut';remains.visible=!historic;modern.visible=!historic;modernShell.visible=!opened;host.visible=!historic&&(!opened||state.coverShown);ceilingGroup.visible=!historic&&(!opened||state.coverShown);const raw=opened?Math.max(0,Math.min(1,state.opening)):0,t=raw*raw*(3-2*raw),view=rotate([-18,0,24]),away=new THREE.Vector3(-view[0],0,-view[2]).normalize().multiplyScalar(77*t);away.y=19*t;host.position.copy(away);ceilingGroup.position.copy(away);for(const parent of[host,ceilingGroup])parent.traverse(q=>{if(!q.isMesh)return;const mat=q.material,original=DEFS[q.userData.materialKind]?.opacity??1;mat.opacity=original*(1-.84*t);mat.transparent=mat.opacity<1;mat.depthWrite=t<.04&&original===1;mat.needsUpdate=true;});reconstruction.visible=historic;hypotheses.visible=historic&&!!state.hypotheses;roof.visible=!state.roofOpen;interiorLights.visible=state.active&&state.mode==='current';apronGroup.visible=state.active;group.updateMatrixWorld(true);return{...state};}
  const selectFocus=id=>{state.selected=id&&focuses[id]?id:null;repaint();return getFocus(id);},setReadingMode=mode=>{state.readingMode=mode==='periods'?'periods':'materials';repaint();},setSection=open=>{setPresentation({mode:open?'cut':'current'});return state.sectionOpen;};
  const bindGround=finalHeightAt=>{if(typeof finalHeightAt!=='function')return;if(apronMesh){const p=apronMesh.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,finalHeightAt(p.getX(i),p.getZ(i))+.004);p.needsUpdate=true;apronMesh.geometry.computeVertexNormals();}for(const focus of Object.values(focuses)){if(focus.floor===-1)continue;for(const key of['offset','closeOffset']){const v=focus[key],y=finalHeightAt(focus.target.x+v[0],focus.target.z+v[2]);if(Number.isFinite(y)&&focus.target.y+v[1]<y+1.2)v[1]=y+1.2-focus.target.y;}}};
  const cutSpec=apronData?.cut||contextData.cut,hostBounds=localBounds(shells.flatMap(q=>q.poly),local),cutCenter=f.world((hostBounds.minX+hostBounds.maxX)/2,(hostBounds.minZ+hostBounds.maxZ)/2),cut={center:cutSpec?.center||cutCenter,width:cutSpec?.width??hostBounds.maxX-hostBounds.minX+1.4,depth:cutSpec?.depth??hostBounds.maxZ-hostBounds.minZ+1.4,yaw:cutSpec?.yaw??yaw,floorY:base-.79,clipContext:false,permanent:false};
- const stats={modelVersion:'v19',atrium:[7.31,3.5],impluviumOuter:[4.22,2.46],impluviumInner:[3.06,1.56],impluviumHeight:.75,kitchen:[3.44,3.70],balneum:[1.94,1.36],tablinum:[4.26,5.50],bench:[.58,1.12],documentedArchitecturalElements:5,restitutedSupports:6,wallSegments:walls.length,stops:defs.length,selectableRooms:rooms.length+2,interiorViews:defs.filter(q=>q[9]).length,hostBuildings:core.length,interiorLights:interiorLights.children.length,meshes:meshes.length,triangles:meshes.reduce((n,q)=>n+(q.geometry.index?.count||q.geometry.attributes.position.count)/3,0),paint:'Huellas fragmentarias de pigmento exterior en actual y corte; figuras marinas ilustradas en histórica. Columnas y sala conservan sus tratamientos.',hypocaust:false,phase:'Casa de época imperial; reformas y ocupaciones sucesivas',verticalPlacement:'interpretativa',survey:false};
- const qa={impluviumPaint:{traceFaces:1,ghostFaces:3,historicalIllustrationFaces:4,fieldSurvey:false,materialSamplesOnly:true,sourceIds:['dp-excavacion2002','dp-nino2019']},baseY:base,surfaceY:surface,ceilingY:ceiling,deckY,frame:{x:origin.x,z:origin.z,yaw},modelRegistration:{coordinate:geo(origin),yaw,baseDepth:surface-base,method:'Proportional registration of published plan inside contemporary cadastral outline; not an underground survey'},coreBuildingIds:core.map(q=>q.id),coreOutlines:shells.map(q=>({id:q.parentId,polygon:q.poly})),archaeologyOutline:archaeologyWorld,entry:entrySegment?{coordinate:geo(entrySegment.point),segment:[entrySegment.a,entrySegment.b],source:'Present entrance on Calle València; opening proportions interpreted from photography'}:null,rooms,columns,fallenColumn:{x:2.13,z:1.10,length:1.20,paint:['blue','red']},supports,deckSegments,hostHeights,sectionGroups:{host:host.name,ceiling:ceilingGroup.name},valenciaFrontage,sourcePlan:'Antoni, Hernández y De Antonio2002 fig8 + F. J. Hernández plan published in Hurtado Mullor2021 fig1.2; functional revisions Peñalver2019',archaeologyElevationSurvey:false};
+ const stats={modelVersion:'v19',atrium:[7.31,3.5],impluviumOuter:[4.22,2.46],impluviumInner:[3.06,1.56],impluviumHeight:.75,kitchen:[3.44,3.70],balneum:[1.94,1.36],tablinum:[4.26,5.50],bench:[.58,1.12],documentedArchitecturalElements:5,restitutedSupports:6,wallSegments:walls.length,stops:defs.length,selectableRooms:rooms.length+2,interiorViews:defs.filter(q=>q[9]).length,hostBuildings:core.length,interiorLights:interiorLights.children.length,meshes:meshes.length,triangles:meshes.reduce((n,q)=>n+(q.geometry.index?.count||q.geometry.attributes.position.count)/3,0),paint:'Huellas fragmentarias de pigmento exterior en actual y corte; figuras marinas ilustradas en histórica. En el tablinum se distingue el zócalo fragmentario de los paneles verdes restituidos.',hypocaust:false,phase:'Casa de época imperial; reformas y ocupaciones sucesivas',verticalPlacement:'interpretativa',survey:false};
+ const qa={impluviumPaint:{traceFaces:1,ghostFaces:3,historicalIllustrationFaces:4,fieldSurvey:false,materialSamplesOnly:true,sourceIds:['dp-excavacion2002','dp-nino2019']},baseY:base,surfaceY:surface,ceilingY:ceiling,deckY,frame:{x:origin.x,z:origin.z,yaw},modelRegistration:{coordinate:geo(origin),yaw,baseDepth:surface-base,method:'Proportional registration of published plan inside contemporary cadastral outline; not an underground survey'},coreBuildingIds:core.map(q=>q.id),coreOutlines:shells.map(q=>({id:q.parentId,polygon:q.poly})),archaeologyOutline:archaeologyWorld,entry:entrySegment?{coordinate:geo(entrySegment.point),segment:[entrySegment.a,entrySegment.b],source:'Present entrance on Calle València; opening proportions interpreted from photography'}:null,rooms,columns,fallenColumn:{x:2.13,z:1.10,length:1.20,paint:['blue','red']},supports,deckSegments,hostHeights,sectionGroups:{host:host.name,ceiling:ceilingGroup.name},valenciaFrontage,tablinumPaint:{documentedSkirting:true,fragmentsOnlyInRemains:true,repairsInHistoricalOnly:true,faceAndExtentSurveyed:false},sourcePlan:'Antoni, Hernández y De Antonio2002 fig8 + F. J. Hernández plan published in Hurtado Mullor2021 fig1.2; functional revisions Peñalver2019',archaeologyElevationSurvey:false};
  const visit={focuses,bounds,plan,stats,qa,periods,getFocus,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({...state}),sectionAvailable:true,metadata:{model:'documented-interpretation',interiorSurvey:false,sourcePlan:qa.sourcePlan,modern:'Registered host footprint; museum decking, supports, services and lights interpreted from official photographs',historical:'Measured rooms and preserved arrangements; upper walls, roofs, additional columns, water and furnishings are interpretations',evidence:'The atrium, impluvium, reception room, kitchen and hydraulic basin retain published dimensions. Function of the basin and reception room remains debated.'},renderStops:['domus-conjunto','domus-museo','domus-atrio','domus-peces','domus-tablinum','domus-historica']};
  group.userData.visit=visit;group.userData.resources=resources;group.userData.ownedResources=resources;group.userData.landmarkId='domus';repaint();setPresentation();
  return{id:'domus',group,remains,reconstruction,hypotheses,modern,host,apron:apronGroup,ceiling:ceilingGroup,roofs:[{object:roof}],roof,point:focuses['domus-conjunto'].target.clone(),views:{offset:focuses['domus-conjunto'].offset,closeOffset:focuses['domus-conjunto'].closeOffset},view:{target:focuses['domus-conjunto'].target.clone(),offset:focuses['domus-conjunto'].offset,closeOffset:focuses['domus-conjunto'].closeOffset},cut,currentMask:{...cut},historicalMask:{...cut},containsSubsurface:(x,z)=>shells.some(q=>inside({x,z},q.poly)&&!q.holes.some(hole=>inside({x,z},hole))),stats,visit,setPresentation,setSection,exclusions:shells.map(q=>q.poly),patches:[],excludedBuildingIds:[...new Set([...core.map(q=>q.id),'203064322'])],excludedRoadIds:[]};

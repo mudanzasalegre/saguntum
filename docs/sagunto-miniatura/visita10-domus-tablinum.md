@@ -1,0 +1,10 @@
+# Visita 10 · El mármol pintado del tablinum
+
+**Estado:** visita abierta. Esta ronda distingue lo que queda del zócalo de la decoración continua que sólo se muestra como restitución.
+
+- El [informe de excavación de Antoni, Hernández y De Antonio](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/321_06_noticia_preliminar.pdf#page=13), ARSE 36 (2002), pp. 110–111, documenta pintura *in situ* en una sala de 4,26 × 5,50 m: vetas onduladas y en zigzag sobre una base clara y, por encima, paneles verdes con filetes blancos y amarillos separados por rojo. La fig. 7 muestra la sala excavada; no es una foto en color del pigmento.
+- La [foto en color publicada por Nino en junio de 2019](https://valenciadecartonpiedra.blogspot.com/2019/06/domus-dels-peixos-casa-de-los-peces-en.html) permite ver un fragmento bajo el cristal, con veladuras y pérdidas. En estado actual y corte se representa un fragmento de zócalo mate, interrumpido, con trazos finos en varios tonos, restos de filetes y pigmento rojizo. No se repite el patrón completo en las tres paredes. Se conserva el enlace a la foto en las paradas de recepción y pinturas.
+- La textura es un dibujo procedural original, no una copia de la foto ni un levantamiento de la posición, la proporción exacta conservada o el grosor del enlucido. No se infiere que la casa tuviera placas de mármol auténtico. La sala y su umbral no se han remodelado.
+- No cambian las cotas, la geometría de los muros y restos, la cubierta, la envolvente moderna, las cámaras, las 20 paradas ni la lectura por capas. Se conserva byte a byte el mapa de la restitución anterior, incluidos los paneles verdes con encuadres de color. En modo histórico no se superpone el fragmento nuevo.
+
+[Antes y después en Atlas y Simulador](visita10-domus-tablinum-visores.webp) · [Pruebas de mallas, materiales y visores](visita10-domus-tablinum-qa.json). El encuadre es fijo por visor. Las proporciones de píxeles de los mapas sirven para comparar el modelo y no cuantifican la pintura arqueológica conservada.

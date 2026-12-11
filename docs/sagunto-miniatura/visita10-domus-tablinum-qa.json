@@ -1,0 +1,193 @@
+{
+  "scope": "Preserved painted skirting only; no release or structural changes",
+  "worker": "80b76454200d990c5bc1af060b307c8eac92eadb",
+  "basedOn": "964346e708eaf672ba2ea7b40b62784e9d091dbb",
+  "native": {
+    "geometryOutsidePaintUnchanged": true,
+    "existingCamerasAndCutPreserved": true,
+    "stops": 20,
+    "modes": [
+      "current",
+      "cut",
+      "historical",
+      "current"
+    ],
+    "colors": {
+      "before": {
+        "fraction": 1,
+        "oxidePixels": 0,
+        "checksum": "f5cd7a1b924fcee848572f5f9f1df3d6106e74a66c6b834ed69737686253573e"
+      },
+      "trace": {
+        "fraction": 0.46315765380859375,
+        "oxidePixels": 1545,
+        "checksum": "ed0a06c5ae06ddcc1a886ba93d9def05562d61890a28d45106951e2b0c5e03d2"
+      },
+      "subtle": {
+        "fraction": 0.1353607177734375,
+        "oxidePixels": 0,
+        "checksum": "401495f7a80ae243c31f153f7482af5896ffa7d074fa66cecfa4b16f00644735"
+      },
+      "historical": {
+        "fraction": 1,
+        "oxidePixels": 0,
+        "checksum": "f5cd7a1b924fcee848572f5f9f1df3d6106e74a66c6b834ed69737686253573e"
+      },
+      "panels": {
+        "fraction": 1,
+        "oxidePixels": 71680,
+        "checksum": "a90fd612c931d275c2e76dbd780e3bfaf6f64963069e1a52a1eddf8061cbad50"
+      }
+    },
+    "paint": {
+      "documentedSkirting": true,
+      "fragmentsOnlyInRemains": true,
+      "repairsInHistoricalOnly": true,
+      "faceAndExtentSurveyed": false
+    }
+  },
+  "visors": {
+    "sim": {
+      "testedStop": "domus-pinturas",
+      "backend": "WebGL2",
+      "pose": "detalle",
+      "fixedCameras": {
+        "sala": {
+          "eye": [
+            3940.3031018802803,
+            44.65429353685584,
+            -515.8272496490117
+          ],
+          "target": [
+            3940.1691971535283,
+            43.53429353685584,
+            -518.6707873356735
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3939.8269434043614,
+            43.93429353685584,
+            -517.2582503043614
+          ],
+          "target": [
+            3940.005837799939,
+            43.47729353685584,
+            -518.6228718575044
+          ]
+        }
+      },
+      "paintBatches": [
+        {
+          "material": "tablinumWorn",
+          "n": 6,
+          "alphaTest": 0.084,
+          "opaque": false,
+          "parent": "Domus · restos y pintura conservada",
+          "parentVisible": true
+        },
+        {
+          "material": "tablinumWornGhost",
+          "n": 12,
+          "alphaTest": 0.084,
+          "opaque": false,
+          "parent": "Domus · restos y pintura conservada",
+          "parentVisible": true
+        },
+        {
+          "material": "marbling",
+          "n": 18,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · restitución de la vivienda romana",
+          "parentVisible": false
+        },
+        {
+          "material": "panels",
+          "n": 18,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · restitución de la vivienda romana",
+          "parentVisible": false
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        153,
+        864,
+        444
+      ]
+    },
+    "atlas": {
+      "testedStop": "domus-pinturas",
+      "backend": "WebGL2",
+      "pose": "detalle",
+      "fixedCameras": {
+        "sala": {
+          "eye": [
+            484.7040665621134,
+            44.63605684119072,
+            171.84319708286563
+          ],
+          "target": [
+            484.65675536955183,
+            43.516056841190725,
+            168.99020958708888
+          ]
+        },
+        "detalle": {
+          "eye": [
+            484.27235183833636,
+            43.91605684119072,
+            170.39498356363782
+          ],
+          "target": [
+            484.4922876618203,
+            43.45905684119072,
+            169.03323717258388
+          ]
+        }
+      },
+      "paintBatches": [
+        {
+          "material": "tablinumWorn",
+          "n": 6,
+          "alphaTest": 0.084,
+          "opaque": false,
+          "parent": "Domus · restos y pintura conservada",
+          "parentVisible": true
+        },
+        {
+          "material": "tablinumWornGhost",
+          "n": 12,
+          "alphaTest": 0.084,
+          "opaque": false,
+          "parent": "Domus · restos y pintura conservada",
+          "parentVisible": true
+        },
+        {
+          "material": "marbling",
+          "n": 18,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · restitución de la vivienda romana",
+          "parentVisible": false
+        },
+        {
+          "material": "panels",
+          "n": 18,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · restitución de la vivienda romana",
+          "parentVisible": false
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        227,
+        432,
+        445
+      ]
+    }
+  }
+}
