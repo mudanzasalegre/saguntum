@@ -178,6 +178,66 @@ function renderSangNovaFront(b,{record,i,a,c,nx,nz,eave,ground,length,ya,yc,cont
  return true;
 }
 
+// Context only: the reticulated gate is observed closed. Register its ends
+// independently from the two cadastral outlines, not from photogrammetry.
+function registerSangNovaGate(context,data,project,heightAt){
+ const house=data.buildings?.find(b=>b.id==='cat-3657315YJ3935H_part4-0');
+ const chapel=data.coreBuildings?.find(b=>b.id==='cat-3657314YJ3935H_part9-0');
+ if(house?.coordinates?.length!==5||chapel?.coordinates?.length!==5)return null;
+ const [H,A]=house.coordinates.map(ll=>project(...ll));
+ const [C,D]=chapel.coordinates.slice(2,4).map(ll=>project(...ll));
+ const dx=D.x-C.x,dz=D.z-C.z,ss=dx*dx+dz*dz;
+ const side=Math.hypot(H.x-A.x,H.z-A.z);
+ if(!ss||side<3)return null;
+ // Set the gate just inside the mouth. The small inset and leaf height are
+ // interpretive; the adjacent building footprints are kept as received.
+ const a={x:A.x+(H.x-A.x)*.14/side,z:A.z+(H.z-A.z)*.14/side};
+ const u=((a.x-C.x)*dx+(a.z-C.z)*dz)/ss;
+ if(u<.06||u>.94)return null;
+ const b={x:C.x+dx*u,z:C.z+dz*u};
+ const span=Math.hypot(b.x-a.x,b.z-a.z);
+ if(!(span>1.3&&span<2.8))return null;
+ const rise=2.40,group=new THREE.Group(),res=context.ownedResources;
+ group.name='Sang Nova · acceso lateral cerrado';
+ context.group.add(group);
+ const make=(name,g,m)=>{
+  const o=new THREE.Mesh(g,m);o.name='Sangre · cancela lateral · '+name;
+  if(!g.getAttribute('color')){
+   const colors=new Float32Array(g.getAttribute('position').count*3);colors.fill(1);
+   g.setAttribute('color',new THREE.BufferAttribute(colors,3));
+  }
+  o.userData={component:'sangre-entorno',period:'context',materialKind:'iron',baseMap:null,baseColor:m.color.clone(),publicWalkingSurface:false};
+  res.geometries.push(g);res.materials.push(m);group.add(o);return o;
+ };
+ const shape=new THREE.BoxGeometry(1,1,1),box=shape.toNonIndexed(),p=box.attributes.position,vertices=[];
+ const add=(x,y,w,h,t,z=0)=>{for(let k=0;k<p.count;k++)vertices.push(x+w*p.getX(k),y+h*p.getY(k),z+t*p.getZ(k));};
+ const arm=span/2;
+ for(const x of[-arm+.03,arm-.03,0])add(x,rise/2,.056,rise,.058);
+ for(const y of[.038,rise-.039,rise*.52])add(0,y,span,.058,.056);
+ const cols=Math.max(9,Math.ceil(span/.122)),rows=19;
+ for(let j=1;j<cols;j++)add(span*(j/cols-.5),rise/2,.029,rise,.031,-.008);
+ for(let j=1;j<rows;j++)add(0,rise*j/rows,span,.026,.031,.009);
+ add(.082,rise*.47,.055,.116,.048,.045);
+ shape.dispose();box.dispose();
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geo.computeVertexNormals();
+ make('hierro reticulado',geo,new THREE.MeshStandardMaterial({color:'#3d382f',metalness:.20,roughness:.80}));
+ // Continuous pedestrian contact behind the open lattice. This face is not
+ // rendered, and never functions as a walkable surface or navigation link.
+ const block=make('contacto no visible',new THREE.BoxGeometry(span+.04,rise+.13,.040),
+  new THREE.MeshStandardMaterial({color:'#3d382f',opacity:0,transparent:true,colorWrite:false,depthWrite:false}));
+ block.position.y=rise/2-.055;
+ group.rotation.y=-Math.atan2(b.z-a.z,b.x-a.x);
+ const x=(a.x+b.x)/2,z=(a.z+b.z)/2;
+ const update=ground=>{
+  const levels=[ground(a.x,a.z),ground(b.x,b.z),ground(x,z)];
+  if(levels.some(y=>!Number.isFinite(y))){group.visible=false;return;}
+  group.visible=true;group.position.set(x,Math.max(...levels)+.080,z);
+  group.updateMatrixWorld(true);
+  context.qa.closedGate={between:[house.id,chapel.id],a,b,bottom:group.position.y,span,approximate:true,publicAccess:false};
+ };
+ update(heightAt);return update;
+}
+
 // Source-preserving surroundings share the established cadastral renderer.
 // Ermita and stair have independent ownership in sangre.js.
 export function createSangreContext(options={}){
@@ -193,6 +253,7 @@ export function createSangreContext(options={}){
  // Keep source ways and their terrain grading, while suppressing the generic
  // pavement/curb segments where this scene already owns the walking surface.
  for(const mask of originalData.genericStreetExclusions||[])context.exclusions.push(mask.coordinates.map(p=>project(...p)));
+ const gate=registerSangNovaGate(context,originalData,project,options.heightAt||(()=>0));
  const contextColor=options.visitData?.readingLegend?.find(layer=>layer.id==='context')?.color||options.contextData?.readingColor||'#80aa85';
  let mode='materials',plazaTextures;
  const installPlazaPaving=mesh=>{
@@ -251,7 +312,7 @@ export function createSangreContext(options={}){
   style();
  };
  const bind=context.bindGround,read=context.setReadingMode,select=context.selectFocus;
- context.bindGround=ground=>{bind(ground);normalize();return context;};
+ context.bindGround=ground=>{bind(ground);gate?.(ground);normalize();return context;};
  context.setReadingMode=value=>{mode=read(value);style();return mode;};
  context.selectFocus=id=>{const selected=select(id);style();return selected;};
  normalize();return context;
