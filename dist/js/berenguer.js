@@ -514,6 +514,18 @@ sectionWalls.finish(group,resources,textures);db.finish(remains,resources,textur
  focuses['berenguer-desvan'].target.z=26.0;
  for(const f of Object.values(focuses).filter(f=>f.id.startsWith('diana-'))){let chosen=null;for(let i=0;i<dline.length-1;i++){if(f.id==='diana-retorno'&&i!==2)continue;if(f.id!=='diana-retorno'&&i===2)continue;const a=dline[i],c=dline[i+1],dx=c.x-a.x,dz=c.z-a.z,len=Math.hypot(dx,dz),t=Math.max(0,Math.min(1,((f.target.x-a.x)*dx+(f.target.z-a.z)*dz)/(len*len))),p={x:a.x+dx*t,z:a.z+dz*t},distance=Math.hypot(p.x-f.target.x,p.z-f.target.z);if(!chosen||distance<chosen.distance)chosen={...p,nx:-dz/len,nz:dx/len,distance};}if(chosen){f.target.x=chosen.x+chosen.nx*.48;f.target.z=chosen.z+chosen.nz*.48;}}
  const returnFocus=focuses['diana-retorno'];returnFocus.offset=[-1.7,5.4,.7];returnFocus.closeOffset=[-1.5,2.7,.5];returnFocus.fitBounds=false;returnFocus.closeScale=false;returnFocus.bounds=new THREE.Box3(returnFocus.target.clone().add(new THREE.Vector3(-.7,-1.6,-2.5)),returnFocus.target.clone().add(new THREE.Vector3(.7,1.6,2.5)));
+ // These are inspection viewpoints in the model, not visitor routes.
+ // Keep the eye on the open side of the main face, avoiding the roofs of the
+ // adjacent houses. The return is framed independently of the main plane.
+ const dianaViews={"diana-conjunto":{"target":[-72.9,65.02,44.22],"wide":[-68.6,64.8,41.8],"close":[-71.6,64.7,41.2],"portrait":[-68.6,64.95,41.8],"fov":76},"diana-aparejo":{"target":[-71.12,64.14,44.78],"wide":[-69.9,64.8,42.1],"close":[-71.4,64.2,41.55],"portrait":[-69.9,64.8,42.1],"fov":64}};
+ for(const [id,v] of Object.entries(dianaViews)){
+  const f=focuses[id];
+  f.target.fromArray(v.target);
+  f.offset=v.wide.map((p,i)=>p-v.target[i]);f.closeOffset=v.close.map((p,i)=>p-v.target[i]);
+  f.bounds=new THREE.Box3(f.target.clone().add(new THREE.Vector3(-3.3,-1.7,-2.4)),f.target.clone().add(new THREE.Vector3(3.3,1.7,2.4)));
+  f.fitBounds=false;f.closeScale=false;f.fov=v.fov;
+ }
+
 
  // Exterior directions were checked against the complete neighbouring city.
  const exteriorViews=[{"id":"berenguer-sorolla","target":[-84.4773,66.9335,25.946],"bounds":[[-92.0794,59.8335,25.3379],[-76.8759,74.0335,26.374]],"offset":[7.7274,4.1411,-13.3843],"close":[0,0,-13]},{"id":"berenguer-desvan","target":[-84.4773,72.2335,25.946],"bounds":[[-90.6294,71.4335,25.3428],[-78.1959,72.9835,26.3687]],"offset":[7.9696,1.3945,-13.8037],"close":[0,0,-10]},{"id":"berenguer-anexo","target":[-96.425,63.925,36.36],"bounds":[[-99.4457,62.02,35.7132],[-93.4043,65.83,37.6868]],"offset":[1.0718,15.4548,-4],"close":[0,5.1683,-1.8811]}];
