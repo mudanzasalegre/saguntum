@@ -179,7 +179,22 @@ export function createSalvador({record,project=projectDefault,heightAt,visitData
  const bapPoly=part(6).poly;for(let i=0;i<bapPoly.length;i++){const a=bapPoly[i],c=bapPoly[(i+1)%bapPoly.length],la=local(a),lc=local(c);if(la.u> -5.35&&lc.u> -5.35)continue;wall(b,K('capilla-bautismal','chapels')('lime'),a,c,base-.15,base+5.70,.34);wall(b,K('basamento-bautismo','chapels')('stone'),a,c,base,base+.48,.40);}slab(rb,R('cubierta-bautismo','exterior')('tiles'),bapPoly,base+5.83,.16);flat(vb,V('techo-bautismo','chapels')('lime'),bapPoly,base+5.62);const font=f.p(-6.63,base+.64,-9.70),fontProfile=[[.32,-.60],[.32,-.48],[.20,-.39],[.16,.12],[.44,.32],[.53,.50],[.52,.61],[.43,.62],[.36,.43],[.13,.32]].map(([r,y])=>new THREE.Vector2(r,y)),fontG=new THREE.LatheGeometry(fontProfile,32);b.geom(K('pila-bautismal','chapels')('stone'),fontG,new THREE.Matrix4().makeTranslation(...font));fontG.dispose();f.box(b,K('pila-bautismal','chapels')('stone'),-6.63,base+.055,-9.7,1.13,.11,1.13);
  // Communion chapel: documented Greek cross and composite pilasters.
  const communionPoly=part(4).poly,cu=-9.5,cv=4.3,cr=2.13,chapelSpring=base+7.73,communionRoofY=base+7.85,cf=subFrame(f,cu,cv),crossLocal=[[-2,-3.90],[2,-3.90],[2,-2],[4.35,-2],[4.35,2],[2,2],[2,4.02],[-2,4.02],[-2,2],[-4.70,2],[-4.70,-2],[-2,-2]],crossPoly=crossLocal.map(([u,v])=>cf.world(u,v));
- for(let i=0;i<communionPoly.length;i++){const a=communionPoly[i],c=communionPoly[(i+1)%communionPoly.length],la=local(a),lc=local(c);if(la.u> -5.35&&lc.u> -5.35)continue;wall(b,K('comunion-exterior','chapels')('lime'),a,c,base-.15,base+7.80,.42);wall(b,K('comunion-zocalo','chapels')('stone'),a,c,base,base+.51,.48);}
+ // The side wall toward the entrance has a small dark round recess in
+ // the Epistle-side photograph. Its interior and glazing are not verified.
+ const chapelOutside=-Math.sign(communionPoly.reduce((s,p,i)=>{const q=communionPoly[(i+1)%communionPoly.length];return s+p.x*q.z-q.x*p.z;},0));
+ for(let i=0;i<communionPoly.length;i++){
+  const a=communionPoly[i],c=communionPoly[(i+1)%communionPoly.length],la=local(a),lc=local(c);
+  if(la.u> -5.35&&lc.u> -5.35)continue;
+  const len=Math.hypot(c.x-a.x,c.z-a.z),westFace=la.v>-.6&&la.v<.18&&lc.v>-.6&&lc.v<.18&&len>5&&len<7.5;
+  if(westFace){
+   const ef=edgeFrame(a,c),cy=6.49,u=len*.182-.5*len,w=.88,op=ellipse(w,w,cy,32).map(([x,y])=>[x+u,y]);
+   shape(b,K('comunion-exterior','chapels')('lime'),rect(len,7.95,0,-.15),ef,base,0,.42,[op]);
+   const eye=K('oculo-exterior-comunion','chapels');
+   shape(b,eye('shadow'),op,ef,base,chapelOutside*.055,.037);
+   torus(b,eye('stone'),ef,u,base+cy,chapelOutside*.215,.455,.064);
+  }else wall(b,K('comunion-exterior','chapels')('lime'),a,c,base-.15,base+7.80,.42);
+  wall(b,K('comunion-zocalo','chapels')('stone'),a,c,base,base+.51,.48);
+ }
  polygonBand(b,K('comunion-cornisa','chapels')('trim'),communionPoly,base+7.62,base+7.81,.61,communionPoly.map((a,i)=>local(a).u> -5.35&&local(communionPoly[(i+1)%communionPoly.length]).u> -5.35?i:-1).filter(i=>i>=0));
  for(let i=0;i<crossPoly.length;i++){if(i===3)continue;wall(b,K('cruz-griega','chapels')('plaster'),crossPoly[i],crossPoly[(i+1)%crossPoly.length],base+.035,base+5.55,.23);wall(b,K('comunion-zocalo','chapels')('paving'),crossPoly[i],crossPoly[(i+1)%crossPoly.length],base+.04,base+.47,.27);}
  const toralFrames=[subFrame(cf,0,-cr),subFrame(cf,0,cr),subFrame(cf,-cr,0,-PI/2),subFrame(cf,cr,0,-PI/2)];for(const tf of toralFrames){ring(b,K('arcos-comunion','chapels')('trim'),tf,0,base+.02,0,cr*2,7.64,cr,.16,.34);for(const s of[-1,1])compositePilaster(b,K('pilastras-compuestas','chapels'),tf,s*(cr+.13),base,-.05,.34,5.57);}

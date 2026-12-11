@@ -8,12 +8,22 @@ function pavement(mesh,context){
  if(context.surfaces?.getObjectById(mesh.id))return true;
  const group=mesh.parent?.name||'';
  const kind=mesh.userData.materialKind||'';
+ // The Salvador precinct models its mapped steps as separate treads.
+ // Reuse those top faces for support and masking; do not broaden the rule
+ // to sculptural steps or stairs from other heritage scenes.
+ if(kind==='stairs'&&mesh.userData.salvadorContext===true)return true;
  if(/^(Pavimento|Plaça de Cervantes|Escalinata norte)/i.test(group))
   return !['wood','metal','glass','foliage','wall','joints'].includes(kind);
  return ['asphalt','paving','gravel','garden','earth','grass','road-paint','planting','paving-inset'].includes(kind)||
         kind==='concrete'&&/aceras y suelo exterior|rotonda, plaza|pavimentos/i.test(group);
 }
 export function sampleAtlasPavement(context,arcade,select=pavement,maxDimension=896,originSelector){
+ // A detached Salvador stair can extend the mask; preserve the grid of the
+ // pre-existing plaza and streets so all their centres continue to sample
+ // the same part of the terrain.
+ if(!originSelector&&select===pavement&&context.group.userData.id==='salvador-context'){
+  originSelector=m=>!(m.userData.materialKind==='stairs'&&m.userData.salvadorContext===true);
+ }
  const bounds=new Box3(),originBounds=originSelector?new Box3():null,surfaces=[];
  function add(mesh){
   mesh.geometry.computeBoundingBox();const world=mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld);

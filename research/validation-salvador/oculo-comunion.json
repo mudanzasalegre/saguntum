@@ -1,0 +1,326 @@
+{
+  "scope": "Óculo rehundido con fondo opaco, un solo frente de la capilla. No se afirma que sea ventana funcional.",
+  "desktop": {
+    "atlas": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "oculo": {
+          "eye": [
+            453.50265652828995,
+            52.650000000000006,
+            257.55926672834596
+          ],
+          "target": [
+            464.7190591528389,
+            52.39,
+            255.10115522477034
+          ],
+          "fov": 44,
+          "s": [
+            -16,
+            5,
+            6.7,
+            -12.1,
+            15.8,
+            6.44,
+            44
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 1558
+        },
+        "calle": {
+          "eye": [
+            440.8226140975608,
+            49.95,
+            261.94293231263833
+          ],
+          "target": [
+            465.6792396271116,
+            52.35,
+            256.236079652574
+          ],
+          "fov": 55,
+          "s": [
+            -22,
+            -7,
+            4,
+            -13.1,
+            16.9,
+            6.4,
+            55
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 187
+        },
+        "perfil": {
+          "eye": [
+            462.1649342445388,
+            55.25,
+            260.71599680337266
+          ],
+          "target": [
+            464.7190591528389,
+            52.400000000000006,
+            255.10115522477034
+          ],
+          "fov": 47,
+          "s": [
+            -18,
+            14,
+            9.3,
+            -12.1,
+            15.8,
+            6.45,
+            47
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 1038
+        }
+      }
+    },
+    "sim": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "oculo": {
+          "eye": [
+            3911.664038906298,
+            52.650000000000006,
+            -429.40163794617854
+          ],
+          "target": [
+            3922.8194099686675,
+            52.39,
+            -432.19441299908243
+          ],
+          "fov": 44,
+          "s": [
+            -16,
+            5,
+            6.7,
+            -12.1,
+            15.8,
+            6.44,
+            44
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              710,
+              512
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        },
+        "calle": {
+          "eye": [
+            3899.1016656105503,
+            49.95,
+            -424.6441434244514
+          ],
+          "target": [
+            3923.815170453514,
+            52.35,
+            -431.0919143130351
+          ],
+          "fov": 55,
+          "s": [
+            -22,
+            -7,
+            4,
+            -13.1,
+            16.9,
+            6.4,
+            55
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              710,
+              512
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        },
+        "perfil": {
+          "eye": [
+            3920.432504294961,
+            55.25,
+            -426.51755543198794
+          ],
+          "target": [
+            3922.8194099686675,
+            52.400000000000006,
+            -432.19441299908243
+          ],
+          "fov": 47,
+          "s": [
+            -18,
+            14,
+            9.3,
+            -12.1,
+            15.8,
+            6.45,
+            47
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              710,
+              512
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        }
+      }
+    }
+  },
+  "worker": {
+    "unchangedBatches": 129,
+    "updatedBatches": [
+      "Salvador · comunion-exterior · lime"
+    ],
+    "newBatches": [
+      {
+        "name": "Salvador · oculo-exterior-comunion · shadow",
+        "component": "oculo-exterior-comunion",
+        "kind": "shadow",
+        "color": 3160893,
+        "vertices": 372,
+        "public": false,
+        "transparent": false,
+        "opacity": 1
+      },
+      {
+        "name": "Salvador · oculo-exterior-comunion · stone",
+        "component": "oculo-exterior-comunion",
+        "kind": "stone",
+        "color": 10855834,
+        "vertices": 720,
+        "public": false,
+        "transparent": false,
+        "opacity": 1
+      }
+    ],
+    "newWalkingSurfaces": 0
+  },
+  "horizontalRayBeforeAndAfter": [
+    {
+      "closed": [
+        {
+          "component": "comunion-exterior",
+          "kind": "lime",
+          "distance": 0.7900095290868784
+        },
+        {
+          "component": "comunion-exterior",
+          "kind": "lime",
+          "distance": 1.2100102606497367
+        }
+      ],
+      "open": [
+        {
+          "component": "comunion-exterior",
+          "kind": "lime",
+          "distance": 0.7900095290868784
+        },
+        {
+          "component": "comunion-exterior",
+          "kind": "lime",
+          "distance": 1.2100102606497367
+        }
+      ],
+      "restored": [
+        {
+          "component": "comunion-exterior",
+          "kind": "lime",
+          "distance": 0.7900095290868784
+        },
+        {
+          "component": "comunion-exterior",
+          "kind": "lime",
+          "distance": 1.2100102606497367
+        }
+      ]
+    },
+    {
+      "closed": [
+        {
+          "component": "oculo-exterior-comunion",
+          "kind": "shadow",
+          "distance": 0.9265004334622571
+        },
+        {
+          "component": "oculo-exterior-comunion",
+          "kind": "shadow",
+          "distance": 0.9634924328437231
+        }
+      ],
+      "open": [
+        {
+          "component": "oculo-exterior-comunion",
+          "kind": "shadow",
+          "distance": 0.9265004334622571
+        },
+        {
+          "component": "oculo-exterior-comunion",
+          "kind": "shadow",
+          "distance": 0.9634924328437231
+        }
+      ],
+      "restored": [
+        {
+          "component": "oculo-exterior-comunion",
+          "kind": "shadow",
+          "distance": 0.9265004334622571
+        },
+        {
+          "component": "oculo-exterior-comunion",
+          "kind": "shadow",
+          "distance": 0.9634924328437231
+        }
+      ]
+    }
+  ],
+  "sectionKeepsThisWallAndRecess": true,
+  "mobileFallbackPreserved": "dd24e1848a19973115c4c2e3fec6701f748d3650"
+}
