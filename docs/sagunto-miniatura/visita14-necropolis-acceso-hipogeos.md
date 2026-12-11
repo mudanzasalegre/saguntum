@@ -1,0 +1,7 @@
+# Visita 14 · El panel actual junto a los hipogeos
+
+La parada «Entre el teatro y la ladera» incluye el panel bajo montado en dos soportes, inclinado hacia quien llega por el camino. El [recorrido de septiembre de 2026](https://es.wikiloc.com/rutas-senderismo/sagunto-historico-casco-viejo-senda-ibera-castillo-y-teatro-romano-285934052) lo muestra en el conjunto rupestre. La [foto de detalle de 2024](https://s2.wklcdn.com/image_254/7641431/164988826/103177100.400x300.jpg) permite distinguir el soporte, la banda oscura y tres áreas gráficas. Sus dimensiones, la separación respecto a la roca y las gráficas reducidas del modelo son aproximadas. No se han copiado los textos, los logotipos o el plano de la fotografía.
+
+Es mobiliario contemporáneo. Se dibuja en el entorno de la roca, nunca en el recinto alto de tumbas, y se oculta en la lectura histórica de los hipogeos. El cambio no altera puertas, fosas, cámaras, cortes, terreno o colisiones. Las cámaras son una interpretación, no una indicación de que sea posible entrar físicamente.
+
+La prueba del modelo pasó 54 comprobaciones, incluidas las bocas, las cubiertas, el suelo de las fosas y la unión del terreno. El panel se comprobó también en la ruta real de Atlas 3D y en el nivel patrimonial del Simulador, con WebGL2; la [comparativa](visita14-necropolis-panel-visores.webp) usa cámaras de prueba, no el encuadre inicial de la visita. Sigue pendiente afinar los escalones de roca, el paso y el recinto alto.
