@@ -113,7 +113,8 @@
         "po-anforas2020",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "po-secuencia2021"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -135,7 +136,23 @@
         -0.27254054209525536,
         39.67969177984905
       ],
-      "floor": null
+      "floor": null,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver las fotografías del espacio musealizado",
+            "url": "https://www.estudiospatrimoniales.es/portfolio/via-del-portico/",
+            "note": "Equipo responsable de la musealización. Fotos del sótano acristalado y las ruinas bajo el edificio; no consta fecha de toma."
+          },
+          {
+            "label": "Ver dónde se excavó y dónde no",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=10",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 3. Distingue excavaciones, sondeo, prospección y sectores sin excavar; no permite dibujar un muro en estos últimos."
+          }
+        ]
+      }
     },
     {
       "id": "portic-plaza",
@@ -171,7 +188,8 @@
         "po-catastro",
         "po-pnoa",
         "po-osm",
-        "po-terreno"
+        "po-terreno",
+        "po-secuencia2021"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -193,7 +211,23 @@
         -0.273132804,
         39.679943227
       ],
-      "floor": 0
+      "floor": 0,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Orientarse en la Plaça Antiga Moreria",
+            "url": "https://multimedia.comunitatvalenciana.com/B7459322594B44D68DF37EE336E7B412/doc/2286A423EE0046F598411D72D2EE5522/Tambien_Para_Ti_COCEMFE_CV_2022_web_ruta_arqueologica_ES.pdf#page=6",
+            "note": "COCEMFE Comunitat Valenciana y Turisme CV, plano de situación del itinerario arqueológico. Es una ilustración de orientación, no una foto."
+          },
+          {
+            "label": "Ver dónde se excavó y dónde no",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=10",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 3. Distingue excavaciones, sondeo, prospección y sectores sin excavar; no permite dibujar un muro en estos últimos."
+          }
+        ]
+      }
     },
     {
       "id": "portic-acceso",
@@ -251,7 +285,23 @@
         -0.2728361,
         39.6796023
       ],
-      "floor": 0
+      "floor": 0,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la reforma de la pasarela",
+            "url": "https://aytosagunto.es/es/actualidad/sagunto-inaugura-las-mejoras-de-accesibilidad-en-la-via-del-portic/",
+            "note": "Ayuntamiento de Sagunto, 4 de noviembre de 2022. La intervención documenta barandilla de hierro y madera en un tramo y vidrio reforzado en gran parte del recorrido, no en toda la pasarela."
+          },
+          {
+            "label": "Ver la aproximación entre plaza y entrada",
+            "url": "https://multimedia.comunitatvalenciana.com/B7459322594B44D68DF37EE336E7B412/doc/2286A423EE0046F598411D72D2EE5522/Tambien_Para_Ti_COCEMFE_CV_2022_web_ruta_arqueologica_ES.pdf#page=6",
+            "note": "Plano y sección del itinerario. El acceso digital no acredita las condiciones de apertura actuales."
+          }
+        ]
+      }
     },
     {
       "id": "portic-pasarela",
@@ -309,7 +359,23 @@
         -0.27262223257949725,
         39.67969429101115
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la reforma de la pasarela",
+            "url": "https://aytosagunto.es/es/actualidad/sagunto-inaugura-las-mejoras-de-accesibilidad-en-la-via-del-portic/",
+            "note": "Ayuntamiento de Sagunto, 4 de noviembre de 2022. La intervención documenta barandilla de hierro y madera en un tramo y vidrio reforzado en gran parte del recorrido, no en toda la pasarela."
+          },
+          {
+            "label": "Ver las fotografías del espacio musealizado",
+            "url": "https://www.estudiospatrimoniales.es/portfolio/via-del-portico/",
+            "note": "Equipo responsable de la musealización. Fotos del sótano acristalado y las ruinas bajo el edificio; no consta fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "portic-calzada",
@@ -344,7 +410,8 @@
         "po-anforas2020",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "po-secuencia2021"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -366,7 +433,38 @@
         -0.27263362114270173,
         39.679745981358515
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/portic/fotos/calzada-2018.webp",
+            "width": 780,
+            "height": 585,
+            "kind": "archive",
+            "author": "Mentxuwiki",
+            "dateLabel": "4 de diciembre de 2018",
+            "alt": "Tramo de losas estrechas y gastadas entre márgenes de grava y muros bajos, visto desde el recorrido musealizado.",
+            "caption": "Esta vista, anterior a las mejoras de 2022, distingue la fila de losas grises, la grava clara y los bordes de piedra.",
+            "url": "https://commons.wikimedia.org/wiki/File:V%C3%ADa_romana_conservada_en_el_Museo_de_la_V%C3%ADa_del_Portic_de_Sagunto.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver dónde se excavó y dónde no",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=10",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 3. Distingue excavaciones, sondeo, prospección y sectores sin excavar; no permite dibujar un muro en estos últimos."
+          },
+          {
+            "label": "Ver el plano de las reformas en torno a la calzada",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=11",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021. Figura 4: distingue firmes y fábricas de épocas diferentes."
+          }
+        ]
+      }
     },
     {
       "id": "portic-losado",
@@ -422,7 +520,33 @@
         -0.2725984086027514,
         39.679781799740816
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/portic/fotos/calzada-2018.webp",
+            "width": 780,
+            "height": 585,
+            "kind": "archive",
+            "author": "Mentxuwiki",
+            "dateLabel": "4 de diciembre de 2018",
+            "alt": "Tramo de losas estrechas y gastadas entre márgenes de grava y muros bajos, visto desde el recorrido musealizado.",
+            "caption": "Esta vista, anterior a las mejoras de 2022, distingue la fila de losas grises, la grava clara y los bordes de piedra.",
+            "url": "https://commons.wikimedia.org/wiki/File:V%C3%ADa_romana_conservada_en_el_Museo_de_la_V%C3%ADa_del_Portic_de_Sagunto.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Consultar el estudio de las losas",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/381_03_la_excavacion_del_solar.pdf",
+            "note": "ARSE 39, 2005, informe de excavación, pp. 15–21. Registro del pavimento y su anchura variable; no documenta una superficie uniforme."
+          }
+        ]
+      }
     },
     {
       "id": "portic-porticos",
@@ -457,7 +581,8 @@
         "po-anforas2020",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "po-secuencia2021"
       ],
       "confidence": "disputed",
       "coordinateConfidence": "approximate",
@@ -479,7 +604,23 @@
         -0.27260130054464243,
         39.679731215799016
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Localizar los apoyos en el informe de excavación",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/381_03_la_excavacion_del_solar.pdf",
+            "note": "ARSE 39, 2005, pp. 15–21. El recuento de apoyos no reconstruye por sí solo el alzado."
+          },
+          {
+            "label": "Ver dónde se excavó y dónde no",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=10",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 3. Distingue excavaciones, sondeo, prospección y sectores sin excavar; no permite dibujar un muro en estos últimos."
+          }
+        ]
+      }
     },
     {
       "id": "portic-cloaca",
@@ -514,7 +655,8 @@
         "po-anforas2020",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "po-secuencia2021"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -536,7 +678,23 @@
         -0.27267587619064204,
         39.67970299929976
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver una lámina de la cloaca excavada",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/381_03_la_excavacion_del_solar.pdf#page=21",
+            "note": "ARSE 39, 2005. Imagen de campaña arqueológica, no de un pasadizo visitable."
+          },
+          {
+            "label": "La cloaca bajo la calzada",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=12",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021. Fig. 5. Documentación arqueológica de su uso posterior; no representa la pasarela pública."
+          }
+        ]
+      }
     },
     {
       "id": "portic-desagues",
@@ -570,7 +728,8 @@
         "po-anforas2020",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "po-secuencia2021"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -592,7 +751,18 @@
         -0.27263220293366014,
         39.6796640500427
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Comparar las estancias romanas y las reformas sobre la acera",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=11",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 4 y pp. 116–118. Compara los muros anteriores, las fábricas del siglo III y los pavimentos."
+          }
+        ]
+      }
     },
     {
       "id": "portic-arco",
@@ -628,7 +798,8 @@
         "po-anforas2020",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "po-secuencia2021"
       ],
       "confidence": "disputed",
       "coordinateConfidence": "approximate",
@@ -650,7 +821,18 @@
         -0.27250122199248866,
         39.67988065847597
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver dónde se excavó y dónde no",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=10",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 3. Distingue excavaciones, sondeo, prospección y sectores sin excavar; no permite dibujar un muro en estos últimos."
+          }
+        ]
+      }
     },
     {
       "id": "portic-podio",
@@ -685,7 +867,8 @@
         "po-catastro",
         "po-pnoa",
         "po-osm",
-        "po-investigacion2018"
+        "po-investigacion2018",
+        "po-secuencia2021"
       ],
       "confidence": "interpretive",
       "coordinateConfidence": "approximate",
@@ -707,7 +890,23 @@
         -0.27246161674222147,
         39.67978099605715
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Comparar las estancias romanas y las reformas sobre la acera",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=11",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 4 y pp. 116–118. Compara los muros anteriores, las fábricas del siglo III y los pavimentos."
+          },
+          {
+            "label": "Ver dónde se excavó y dónde no",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=10",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 3. Distingue excavaciones, sondeo, prospección y sectores sin excavar; no permite dibujar un muro en estos últimos."
+          }
+        ]
+      }
     },
     {
       "id": "portic-depositos",
@@ -741,7 +940,8 @@
         "po-anforas2020",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "po-secuencia2021"
       ],
       "confidence": "interpretive",
       "coordinateConfidence": "approximate",
@@ -763,7 +963,18 @@
         -0.27234574042715154,
         39.679882489038015
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Comparar las estancias romanas y las reformas sobre la acera",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=11",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 4 y pp. 116–118. Compara los muros anteriores, las fábricas del siglo III y los pavimentos."
+          }
+        ]
+      }
     },
     {
       "id": "portic-funerario",
@@ -798,7 +1009,8 @@
         "po-anforas2020",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "po-secuencia2021"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -820,7 +1032,18 @@
         -0.2726726557348041,
         39.67948146332949
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver dónde se excavó y dónde no",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=10",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 3. Distingue excavaciones, sondeo, prospección y sectores sin excavar; no permite dibujar un muro en estos últimos."
+          }
+        ]
+      }
     },
     {
       "id": "portic-domestico",
@@ -854,7 +1077,8 @@
         "po-excavacion2005",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "po-secuencia2021"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -876,7 +1100,23 @@
         -0.272616419051696,
         39.67956248870325
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Comparar las estancias romanas y las reformas sobre la acera",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=11",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 4 y pp. 116–118. Compara los muros anteriores, las fábricas del siglo III y los pavimentos."
+          },
+          {
+            "label": "Ver dónde se excavó y dónde no",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=10",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 3. Distingue excavaciones, sondeo, prospección y sectores sin excavar; no permite dibujar un muro en estos últimos."
+          }
+        ]
+      }
     },
     {
       "id": "portic-letrinas",
@@ -911,7 +1151,8 @@
         "po-anforas2020",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "po-secuencia2021"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -933,7 +1174,18 @@
         -0.2726991806548836,
         39.67958252056872
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Comparar las estancias romanas y las reformas sobre la acera",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=11",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 4 y pp. 116–118. Compara los muros anteriores, las fábricas del siglo III y los pavimentos."
+          }
+        ]
+      }
     },
     {
       "id": "portic-necropolis",
@@ -968,7 +1220,8 @@
         "po-anforas2020",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "po-secuencia2021"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -990,7 +1243,18 @@
         -0.2726836229494311,
         39.67969511925565
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Documentación del uso tardío de la cloaca",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=12",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021. Fig. 5 y texto sobre su reutilización funeraria; el documento incluye fotografías de excavación."
+          }
+        ]
+      }
     },
     {
       "id": "portic-medieval",
@@ -1047,7 +1311,33 @@
         -0.272953845,
         39.679276005
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/portic/fotos/medieval-2014.webp",
+            "width": 780,
+            "height": 501,
+            "kind": "archive",
+            "author": "Tomariba",
+            "dateLabel": "15 de febrero de 2014",
+            "alt": "Muros bajos de piedra clara y grava rodeados por pilares cilíndricos negros en el recinto arqueológico.",
+            "caption": "Tomariba identifica los muros bajos como estructuras medievales. Los pilares negros pertenecen al edificio moderno.",
+            "url": "https://commons.wikimedia.org/wiki/File:Estructuras_medievales_via_portici.jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Consultar las fábricas y balsas medievales",
+            "url": "https://dialnet.unirioja.es/descarga/articulo/5839442.pdf",
+            "note": "López Bravo y otros, 2014, pp. 241–242. Los autores no dan por cerrada la función artesanal de las balsas."
+          }
+        ]
+      }
     },
     {
       "id": "portic-musealizacion",
@@ -1105,7 +1395,28 @@
         -0.2724560319993747,
         39.679777743966575
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver las fotografías del espacio musealizado",
+            "url": "https://www.estudiospatrimoniales.es/portfolio/via-del-portico/",
+            "note": "Equipo responsable de la musealización. Fotos del sótano acristalado y las ruinas bajo el edificio; no consta fecha de toma."
+          },
+          {
+            "label": "Ver la reforma de la pasarela",
+            "url": "https://aytosagunto.es/es/actualidad/sagunto-inaugura-las-mejoras-de-accesibilidad-en-la-via-del-portic/",
+            "note": "Ayuntamiento de Sagunto, 4 de noviembre de 2022. La intervención documenta barandilla de hierro y madera en un tramo y vidrio reforzado en gran parte del recorrido, no en toda la pasarela."
+          },
+          {
+            "label": "Distinguir el proyecto inmersivo del estado documentado",
+            "url": "https://aytosagunto.es/es/actualidad/2026-04-24-el-ayuntamiento-de-sagunto-impulsa-un-espacio-inmersivo-en-la-via-del-portic-para-modernizar-la-experiencia-turistica/",
+            "note": "Ayuntamiento de Sagunto, abril de 2026. La noticia describe la redacción del proyecto; no acredita equipamiento instalado."
+          }
+        ]
+      }
     },
     {
       "id": "portic-historica",
@@ -1140,7 +1451,8 @@
         "po-casas2022",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "po-secuencia2021"
       ],
       "confidence": "interpretive",
       "coordinateConfidence": "approximate",
@@ -1162,7 +1474,23 @@
         -0.27256368869825376,
         39.67972778780576
       ],
-      "floor": -1
+      "floor": -1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Comparar las estancias romanas y las reformas sobre la acera",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=11",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 4 y pp. 116–118. Compara los muros anteriores, las fábricas del siglo III y los pavimentos."
+          },
+          {
+            "label": "Ver dónde se excavó y dónde no",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=10",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 3. Distingue excavaciones, sondeo, prospección y sectores sin excavar; no permite dibujar un muro en estos últimos."
+          }
+        ]
+      }
     },
     {
       "id": "portic-entorno",
@@ -1198,7 +1526,8 @@
         "po-anforas2020",
         "po-pnoa",
         "po-osm",
-        "po-terreno"
+        "po-terreno",
+        "po-secuencia2021"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1220,7 +1549,23 @@
         -0.2722026,
         39.6798814
       ],
-      "floor": 0
+      "floor": 0,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Volver a situar la plaza y los accesos",
+            "url": "https://multimedia.comunitatvalenciana.com/B7459322594B44D68DF37EE336E7B412/doc/2286A423EE0046F598411D72D2EE5522/Tambien_Para_Ti_COCEMFE_CV_2022_web_ruta_arqueologica_ES.pdf#page=6",
+            "note": "COCEMFE Comunitat Valenciana y Turisme CV. Orientación actual del itinerario arqueológico, sin lectura de los estratos bajo la plaza."
+          },
+          {
+            "label": "Ver dónde se excavó y dónde no",
+            "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=10",
+            "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021, fig. 3. Distingue excavaciones, sondeo, prospección y sectores sin excavar; no permite dibujar un muro en estos últimos."
+          }
+        ]
+      }
     }
   ],
   "regions": [
@@ -1557,6 +1902,17 @@
       "note": "La cartografía sitúa el lugar y las conexiones del atlas; no certifica la antigüedad de edificios ni la posición exacta de estructuras enterradas.",
       "accessed": "2026-11-20",
       "licenseUrl": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "po-secuencia2021",
+      "title": "Pervivencia y transformación: testimonios arqueológicos de la dinámica urbana de la ciudad romana de Saguntum entre los siglos III y VII",
+      "author": "Josep Benedito-Nuez, Juan José Ferrer-Maestro y José Manuel Melchor-Monserrat",
+      "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf",
+      "type": "artículo de investigación arqueológica",
+      "year": 2021,
+      "locator": "Figs. 3–5; pp. 115–117; fig. 3 en la página 10 del PDF.",
+      "note": "Las áreas no excavadas y las prospecciones no se interpretan como muros confirmados. Las fases de acera, habitaciones y saneamiento no son un estado simultáneo.",
+      "accessed": "2026-12-11"
     }
   ],
   "timeline": [
