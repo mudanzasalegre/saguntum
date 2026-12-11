@@ -1,0 +1,16 @@
+# 06 · Ermita de la Sangre y su entorno
+
+## Qué se ha contrastado
+
+- **Exterior.** La portada, el relieve, el ventanal, la espadaña y la escalinata se cotejaron con las vistas desde la plaza, la fotografía histórica y el inventario de la campana Salvador. Las huellas proceden del Catastro; las proporciones no documentadas son aproximadas. El acceso principal conserva siete peldaños de rodeno y la hoja cerrada. La prueba en el Simulador cubre cinco subidas y tres bajadas: no se cruza la puerta.
+- **Interior.** La planta, los dos tramos de capillas, crucero, cúpula y presbiterio se contrastaron con las secciones de Ribelles y equipo, el informe de Francisco Muñoz Antonino, la galería de la Cofradía y la restauración de la cúpula en 2024. Las pilastras distinguen las estrías y molduras grises de las hojas y volutas más claras. Las falsas ventanas llevan cuadrícula, sin iluminar como los vanos reales; el intradós se une a los cuatro lunetos sin claros entre paños. En sus vistas documentales, la sacristía y el museo no certifican un recorrido visitable, la distribución actual de todas las piezas ni la copia exacta de sus pinturas.
+- **Entorno.** El adoquín rojizo en abanico distingue la plaza del pavimento de las calles de llegada. Se reconocen el frente estrecho del 11 y el más ancho del 13, con persianas verdes y balcón central. En este último se recupera el paño de teja hasta el alero sin convertir la azotea contigua en otro tejado. La cancela reticulada cierra el paso lateral entre la ermita y el 13 sin alterar la ruta exterior. Su aspecto se interpreta a partir de una vista de septiembre de 2022, sin asumir el régimen actual de acceso.
+- **Fototeca del recorrido.** Las 16 paradas tienen referencias pertinentes. Siete muestran fotos reutilizables atribuidas y hay quince enlaces a fotografías o documentos. Fecha de toma y fecha de publicación se distinguen. El altar de Vicente Peydró (1919) no se mezcla con el actual; la cúpula exterior de 2011 se marca como archivo. La sacristía se apoya en una planta, no en una supuesta foto. Las referencias enlazadas al custodio no se copiaron como texturas.
+
+## Recorrido y límites
+
+Las guías de Atlas, Simulador, modo plano y móvil ligero recorren las 16 paradas en el mismo orden. Se comprueba la llegada desde Casa dels Berenguer y la continuación hacia la Iglesia del Salvador. Sacristía y museo activan únicamente sus cortes didácticos previstos en los dos visores 3D. La versión ligera conserva la malla exterior; muestra la documentación sin prometer el detalle 3D de escritorio.
+
+[Fototeca por parada](visita06-sangre-fototeca.md) · [yeserías](visita06-sangre-pilastras.md) · [lunetos](visita06-sangre-lunetos.md) · [bóveda de la nave](visita06-sangre-boveda-nave.md) · [frentes de Sang Nova](visita06-sangre-frentes.md) · [cancela](visita06-sangre-cancela-lateral.md) · [cubierta del 13](visita06-sangre-cubierta-13.md).
+
+Pruebas: [revisión final sobre la misma versión](../../research/validation-sangre/revision-a-fondo.json) · [continuidad y secciones](../../research/validation-sangre/continuidad-visita.json) · [cancela y tránsito](../../research/validation-sangre/cancela-y-paso.json) · [continuidad de la bóveda](../../research/validation-sangre/boveda-nave.json). Estas son pruebas de la maqueta; el Site público no se publica desde esta rama.

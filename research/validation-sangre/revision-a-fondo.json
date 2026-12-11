@@ -1,0 +1,322 @@
+{
+  "visit": "06 Ermita de la Sangre",
+  "scope": "Edición patrimonial desde la rama, sin despliegue. Interpretación documental, no levantamiento ni certificación de acceso.",
+  "order": [
+    "sangre-conjunto",
+    "sangre-plaza",
+    "sangre-escalinata",
+    "sangre-portada",
+    "sangre-espadana",
+    "sangre-nave",
+    "sangre-capillas",
+    "sangre-crucero",
+    "sangre-cupula",
+    "sangre-pechinas",
+    "sangre-presbiterio",
+    "sangre-veracruz",
+    "sangre-sacristia",
+    "sangre-museo",
+    "sangre-conservacion",
+    "sangre-entorno"
+  ],
+  "route": {
+    "plan": {
+      "stops": 16,
+      "arriveFromBerenguer": true,
+      "backlinkExposed": true,
+      "continuationSalvador": true,
+      "pageErrors": []
+    },
+    "mobile": {
+      "stops": 16,
+      "arriveFromBerenguer": true,
+      "backlinkExposed": true,
+      "continuationSalvador": true,
+      "pageErrors": []
+    },
+    "atlas": {
+      "stops": 16,
+      "autoSections": [
+        "sangre-sacristia",
+        "sangre-museo"
+      ],
+      "crossLinksPreserveStop": true,
+      "arriveFromBerenguer": true,
+      "arrivalVerification": "Final 3D direct entry, with arrival from Berenguer verified independently in the navigation commit",
+      "backlinkExposed": true,
+      "continuationSalvador": true,
+      "pageErrors": []
+    },
+    "sim": {
+      "stops": 16,
+      "autoSections": [
+        "sangre-sacristia",
+        "sangre-museo"
+      ],
+      "crossLinksPreserveStop": true,
+      "arriveFromBerenguer": true,
+      "arrivalVerification": "Digital entry from Berenguer in this final configuration",
+      "backlinkExposed": true,
+      "continuationSalvador": true,
+      "pageErrors": []
+    }
+  },
+  "phototheque": {
+    "embeddedImages": 7,
+    "externalReferences": 15,
+    "stops": {
+      "sangre-conjunto": {
+        "images": 1,
+        "links": 1
+      },
+      "sangre-plaza": {
+        "images": 1,
+        "links": 0
+      },
+      "sangre-escalinata": {
+        "images": 1,
+        "links": 0
+      },
+      "sangre-portada": {
+        "images": 1,
+        "links": 0
+      },
+      "sangre-espadana": {
+        "images": 1,
+        "links": 1
+      },
+      "sangre-nave": {
+        "images": 0,
+        "links": 2
+      },
+      "sangre-capillas": {
+        "images": 0,
+        "links": 1
+      },
+      "sangre-crucero": {
+        "images": 0,
+        "links": 1
+      },
+      "sangre-cupula": {
+        "images": 1,
+        "links": 0
+      },
+      "sangre-pechinas": {
+        "images": 0,
+        "links": 1
+      },
+      "sangre-presbiterio": {
+        "images": 0,
+        "links": 3
+      },
+      "sangre-veracruz": {
+        "images": 0,
+        "links": 1
+      },
+      "sangre-sacristia": {
+        "images": 0,
+        "links": 1
+      },
+      "sangre-museo": {
+        "images": 0,
+        "links": 1
+      },
+      "sangre-conservacion": {
+        "images": 1,
+        "links": 1
+      },
+      "sangre-entorno": {
+        "images": 0,
+        "links": 1
+      }
+    },
+    "planAndMobileFinalQA": {
+      "plan": {
+        "stops": 16,
+        "embeddedImagesByStop": {
+          "sangre-conjunto": "fachada-noche-2024-icorresa.webp",
+          "sangre-plaza": "plaza-y-fachada-2017-vinolas.webp",
+          "sangre-escalinata": "escalinata-2011-joanbanjo.webp",
+          "sangre-portada": "portada-2017-vinolas.webp",
+          "sangre-espadana": "espadana-y-alzado-2011-joanbanjo.webp",
+          "sangre-cupula": "cupula-interior-2024-icorresa.webp",
+          "sangre-conservacion": "cupula-exterior-2011-joanbanjo.webp"
+        },
+        "sourceLinksByStop": {
+          "sangre-conjunto": 1,
+          "sangre-espadana": 1,
+          "sangre-nave": 2,
+          "sangre-capillas": 1,
+          "sangre-crucero": 1,
+          "sangre-pechinas": 1,
+          "sangre-presbiterio": 3,
+          "sangre-veracruz": 1,
+          "sangre-sacristia": 1,
+          "sangre-museo": 1,
+          "sangre-conservacion": 1,
+          "sangre-entorno": 1
+        },
+        "loadsOnDemand": true,
+        "externalPhotoRequests": 0,
+        "pageErrors": []
+      },
+      "mobile": {
+        "stops": 16,
+        "embeddedImagesByStop": {
+          "sangre-conjunto": "fachada-noche-2024-icorresa.webp",
+          "sangre-plaza": "plaza-y-fachada-2017-vinolas.webp",
+          "sangre-escalinata": "escalinata-2011-joanbanjo.webp",
+          "sangre-portada": "portada-2017-vinolas.webp",
+          "sangre-espadana": "espadana-y-alzado-2011-joanbanjo.webp",
+          "sangre-cupula": "cupula-interior-2024-icorresa.webp",
+          "sangre-conservacion": "cupula-exterior-2011-joanbanjo.webp"
+        },
+        "sourceLinksByStop": {
+          "sangre-conjunto": 1,
+          "sangre-espadana": 1,
+          "sangre-nave": 2,
+          "sangre-capillas": 1,
+          "sangre-crucero": 1,
+          "sangre-pechinas": 1,
+          "sangre-presbiterio": 3,
+          "sangre-veracruz": 1,
+          "sangre-sacristia": 1,
+          "sangre-museo": 1,
+          "sangre-conservacion": 1,
+          "sangre-entorno": 1
+        },
+        "loadsOnDemand": true,
+        "externalPhotoRequests": 0,
+        "pageErrors": []
+      }
+    }
+  },
+  "outdoorWalk": {
+    "terrainProbes": 370,
+    "clearProbes": 325,
+    "runs": [
+      {
+        "start": [
+          0,
+          -4.3,
+          0,
+          1
+        ],
+        "crossed": true,
+        "finalFeet": 65.28,
+        "finalV": -0.6504280683652467
+      },
+      {
+        "start": [
+          0,
+          -0.66,
+          0,
+          -1
+        ],
+        "crossed": true,
+        "finalFeet": 64.05,
+        "finalV": -3.6724348497940307
+      },
+      {
+        "start": [
+          0,
+          -0.68,
+          0,
+          1
+        ],
+        "crossed": false,
+        "finalFeet": 65.28,
+        "finalV": -0.30899144947873547
+      },
+      {
+        "start": [
+          -1.2,
+          -4.3,
+          0,
+          1
+        ],
+        "crossed": true,
+        "finalFeet": 65.28,
+        "finalV": -0.6392030566193855
+      },
+      {
+        "start": [
+          -0.6,
+          -4.3,
+          0,
+          1
+        ],
+        "crossed": true,
+        "finalFeet": 65.28,
+        "finalV": -0.6376953424027162
+      },
+      {
+        "start": [
+          0.6,
+          -4.3,
+          0,
+          1
+        ],
+        "crossed": true,
+        "finalFeet": 65.28,
+        "finalV": -0.657346580635862
+      },
+      {
+        "start": [
+          1.2,
+          -4.3,
+          0,
+          1
+        ],
+        "crossed": true,
+        "finalFeet": 65.28,
+        "finalV": -0.6558388664186904
+      },
+      {
+        "start": [
+          -1.2,
+          -0.66,
+          0,
+          -1
+        ],
+        "crossed": true,
+        "finalFeet": 64.08,
+        "finalV": -3.6527836115609547
+      },
+      {
+        "start": [
+          1.2,
+          -0.66,
+          0,
+          -1
+        ],
+        "crossed": true,
+        "finalFeet": 64.01,
+        "finalV": -3.6694194213603466
+      }
+    ],
+    "mainDoorDidNotOpen": true,
+    "sideGateRemainsClosed": true
+  },
+  "modelLimits": {
+    "architecturalEvidenceSources": [
+      "Informe 2001 de Muñoz Antonino, dibujos de Ribelles y equipo",
+      "2024, restauración de la cúpula",
+      "Catastro INSPIRE y ortofoto ICV 2025",
+      "Fotografías con atribución y enlaces al custodio"
+    ],
+    "noPhysicalAccessClaim": true,
+    "museumAndSacristyIllustrative": true,
+    "noExactFrescoReproduction": true,
+    "modernAndHistoricalPhotosSeparated": true,
+    "mobileFallbackRetained": true
+  },
+  "proofs": {
+    "materials": "paleta-interior.json",
+    "lunettes": "lunetos-opacos.json",
+    "frontages": "frentes-contexto.json",
+    "vault": "boveda-nave.json",
+    "sideGate": "cancela-y-paso.json",
+    "roof": "cubierta-sang-nova-13.json"
+  }
+}
