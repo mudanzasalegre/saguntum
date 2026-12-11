@@ -1,0 +1,7 @@
+# Visita 06 · Adoquín de la plaza de Sang Nova
+
+Al pie de la escalinata el modelo usaba el mismo adoquín rectangular y claro de las calles de contexto. La [fotografía de Josep Maria Viñolas Esteva del 14 de marzo de 2017, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Ermita_de_la_Sang_Sagunto_DSC00272_(2).jpg), muestra allí piezas pequeñas rojizas y gris violáceo, en arcos, con juntas pálidas. La [ortofoto ICV 2025 de 15 cm](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion) ayuda a identificar el entorno, no a medir juntas. También se contrastó visualmente la calle desde ambos sentidos en panoramas de septiembre de 2022. No se han extraído ni incorporado píxeles de esas fuentes.
+
+Se interpreta ese aparejo con una textura original de 1024 px y un relieve leve, aplicado únicamente a los 131 triángulos del pavimento que ya pertenecía a `sangre-plaza`. Se conservan sus posiciones, desniveles, los 1 364 triángulos de las calles del entorno, el perímetro y el tránsito de la escalinata. El dibujo de una pieza concreta no equivale a un levantamiento y no se reproduce la pintura amarilla visible en fotos antiguas.
+
+La vista de materiales recupera el acabado después del modo de lectura por periodos. [Comprobaciones](sangre-plaza-browser.json) y [antes y después en ambos visores](visita06-sangre-plaza-visores.webp).
