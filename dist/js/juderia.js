@@ -140,6 +140,56 @@ const geographical=p=>[p.x/LON-.278,39.679-p.z/111320];
 const hash=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,9);
 const median=a=>[...a].sort((a,b)=>a-b)[Math.floor(a.length/2)]||0;
 
+// Visible exterior masonry of the Portalet, read from two dated photos.
+// This authors the face and its shallow relief, not a survey of the stone count.
+function portaletFrontStone(b,f,{x,r,spring,hi,depth,top}){
+ const key=b.key('portalet-dovelas','mixed','stone'),jamb=b.key('portalet-jambas','mixed','stone'),front=depth/2+.054;
+ // A varying shoulder profile makes the lime/stone boundary irregular while
+ // the semicircular intrados and the traversable aperture remain unaltered.
+ const cuts=[0,.19,.40,.65,.87,1.10,1.33,1.57,1.81,2.05,2.26,2.46,2.66,2.89,PI],
+  thickness=[.26,.322,.281,.33,.278,.303,.326,.298,.36,.33,.272,.31,.25,.318,.29];
+ const edge=(u,y,v)=>f.p(u,y,v),ring=(a,rad,v)=>edge(x+Math.cos(a)*rad,spring+Math.sin(a)*rad,v);
+ for(let i=0;i<cuts.length-1;i++){
+  const a=cuts[i]+.007,c=cuts[i+1]-.007,m=(a+c)*.5,t=thickness[i],t1=thickness[i+1],
+   lift=front+.019+.021*noise(91+i),v0=lift-.003,v1=lift+.003,v2=lift+.008,
+   shoulder=clamp((t+t1)/2+(.024*noise(123+i)-.012),.22,.37),
+   inn=[ring(a,r+.003,v0),ring(m,r+.003,v2),ring(c,r+.003,v1)],
+   out=[ring(a,r+t,v0-.007),ring(m,r+shoulder,v2-.012),ring(c,r+t1,v1-.007)],
+   mid=ring(m,r+shoulder*.56,v2+.006),face=[],sides=[];
+  const outline=[...inn,...out.reverse()];
+  for(let n=0;n<outline.length;n++)face.push(...outline[n],...outline[(n+1)%outline.length],...mid);
+  for(let n=0;n<outline.length;n++){
+   const p=outline[n],q=outline[(n+1)%outline.length],back=v=>{const local=f.local({x:v[0],z:v[2]});return edge(local.x,v[1],front-.027);};
+   quad(sides,p,q,back(q),back(p));
+  }
+  b.raw(key,face,.96+.29*noise(i+57));b.raw(key,sides,.86+.22*noise(i+57));
+ }
+ // The right jamb is exposed to its meeting with the neighbouring wall;
+ // the left stone is narrower and swells unevenly near the spring.
+ for(const sign of [-1,1]){
+  let y=0,i=0;
+  const maxY=sign>0?Math.min(top-.32,spring+1.16):spring;
+  while(y<maxY-.05){
+   const next=Math.min(maxY,y+(.28+.16*noise(17+i+sign*3))),h=next-y-.014;
+   if(h<=.035)break;
+   const width=sign>0?Math.min(hi-(x+r)-.038,.47+.10*noise(i+31)):
+    .23+.09*noise(i+27)+.14*Math.max(0,1-Math.abs(y/spring-.73)*4.5);
+   if(width>.06){
+    const inner=x+sign*(r+.004),outer=inner+sign*(width-.017),knee=outer-sign*(.017+.029*noise(i+46)),
+     base=y+.006,ceiling=base+h,z=front+.020+.026*noise(i+sign*26),
+     verts=[edge(inner,base+.008,z),edge(knee,base,z+.002),edge(outer,base+h*.25,z-.008),edge(outer-sign*.009,ceiling-.024,z-.003),edge(inner,ceiling,z+.004)],
+     centre=edge((inner+outer)/2,base+h*.53,z+.005),face=[],sides=[];
+    for(let n=0;n<verts.length;n++){
+     const p=verts[n],q=verts[(n+1)%verts.length],back=v=>{const v0=f.local({x:v[0],z:v[2]});return edge(v0.x,v[1],front-.027);};
+     face.push(...p,...q,...centre);quad(sides,p,q,back(q),back(p));
+    }
+    b.raw(jamb,face,.95+.28*noise(i+sign*36));b.raw(jamb,sides,.85+.22*noise(i+sign*36));
+   }
+   y=next;i++;
+  }
+ }
+}
+
 export function createJuderia({record,project,heightAt=()=>0,visitData,contextData={}}={}){
  const group=new THREE.Group();group.name='Judería · Portalet y trama documentada';
  const centre=project(...(record?.coordinate||[-.2780013,39.67818318])),resources={materials:[],textures:[],geometries:[]},textures=Object.fromEntries(['stone','plaster','tiles','wood','paving','plate'].map(k=>[k,texture(k)]));resources.textures.push(...Object.values(textures));
@@ -184,18 +234,19 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
   const openCut=archPts.map(([x,y],i)=>[x,i===0||i===archPts.length-1?-.30:y]).reverse();
   shape(b,S(authentic?'plaster':'stone'),[[lo,-.30],[lo,top],[hi,top],[hi,-.30],...openCut],f,0,0,depth);
   const radius=openingW/2,spring=openingH-(archType==='pointed'?openingW*.70:radius),stoneThickness=authentic?.30:.34,outer=arch(openingW+stoneThickness*2,openingH+stoneThickness,archType).map(([x,y])=>[x+openingX,y]);
-  shape(b,S('stone'),[...outer,...[...archPts].reverse()],f,0,.035,depth+.08);
-  for(const side of[-1,1])for(let n=0;n<Math.ceil(spring/.38);n++){const h=Math.min(.36,spring-n*.38);if(h<=0)continue;const sw=stoneThickness+(authentic?noise(n+side*7)*.07:0);f.box(b,S(n%3?'stone':'trim'),openingX+side*(radius+sw/2),n*.38+h/2,depth/2+.055,sw-.01,h,.065,0,.81+noise(n+30+side)*.21);}
+  shape(b,S('stone'),[...outer,...[...archPts].reverse()],f,0,authentic?.007:.035,depth+.08);
+  if(authentic)portaletFrontStone(b,f,{x:openingX,r:radius,spring,hi,depth,top});
+  if(!authentic)for(const side of[-1,1])for(let n=0;n<Math.ceil(spring/.38);n++){const h=Math.min(.36,spring-n*.38);if(h<=0)continue;const sw=stoneThickness+(authentic?noise(n+side*7)*.07:0);f.box(b,S(n%3?'stone':'trim'),openingX+side*(radius+sw/2),n*.38+h/2,depth/2+.055,sw-.01,h,.065,0,.81+noise(n+30+side)*.21);}
   for(let n=0;archType!=='pointed'&&n<15;n++){
    const a=PI*n/15+.006,z=PI*(n+1)/15-.006,q=[],v=(ang,outer,zz)=>f.p(openingX+Math.cos(ang)*(radius+(outer?stoneThickness:0)),spring+Math.sin(ang)*(radius+(outer?stoneThickness:0)),zz);
-   quad(q,v(a,false,depth/2+.105),v(z,false,depth/2+.105),v(z,true,depth/2+.105),v(a,true,depth/2+.105));quad(q,v(z,false,-depth/2-.08),v(a,false,-depth/2-.08),v(a,true,-depth/2-.08),v(z,true,-depth/2-.08));b.raw(S('trim'),q,.72+noise(n+14)*.30);
+   if(!authentic)quad(q,v(a,false,depth/2+.105),v(z,false,depth/2+.105),v(z,true,depth/2+.105),v(a,true,depth/2+.105));quad(q,v(z,false,-depth/2-.08),v(a,false,-depth/2-.08),v(a,true,-depth/2-.08),v(z,true,-depth/2-.08));b.raw(S('trim'),q,.72+noise(n+14)*.30);
   }
   if(archType==='pointed'){
    const inner=arch(openingW,openingH,'pointed').slice(1,-1),outerCurve=arch(openingW+stoneThickness*2,openingH+stoneThickness,'pointed').slice(1,-1);
    for(let n=0;n<inner.length-1;n+=3){const j=Math.min(n+3,inner.length-1),q=[],v=(points,k)=>f.p(points[k][0]+openingX,points[k][1],depth/2+.105);quad(q,v(inner,n),v(inner,j),v(outerCurve,j),v(outerCurve,n));b.raw(S('trim'),q,.79+noise(n+8)*.20);}
    for(let u=lo;u<hi;u+=.26)f.box(b,S('tiles'),u,top+.11,0,.24,.10,depth+.15);
   }
-  for(const side of[-1,1]){const xx=side<0?lo+.16:hi-.16;for(let n=0;n<Math.ceil(top/.45);n++)f.box(b,S('stone'),xx,n*.45+.22,depth/2+.025,.30,.42,.08,0,.80+noise(n+side)*.25);}
+  for(const side of(authentic?[-1]:[-1,1])){const xx=side<0?lo+.16:hi-.16;for(let n=0;n<Math.ceil(top/.45);n++)f.box(b,S('stone'),xx,n*.45+.22,depth/2+.025,.30,.42,.08,0,.80+noise(n+side)*.25);}
   f.box(b,S('trim'),mid,top+.035,0,width+.10,.10,depth+.09,0,.90);
   if(authentic){
    // Three contemporary ceramic panels are visible in the institutional
@@ -219,7 +270,7 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
  group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group),focuses={},stops=new Map((visitData?.stops||[]).map(s=>[s.id,s]));
  function focus(id,label,p,y,radius,offset,closeOffset,components,regionId){const target=new THREE.Vector3(p.x,y,p.z),box=new THREE.Box3(target.clone().add(new THREE.Vector3(-radius,-Math.min(radius,Math.max(0,y-heightAt(p.x,p.z))),-radius)),target.clone().addScalar(radius));return focuses[id]={id,label:stops.get(id)?.title||label,coordinates:geographical(p),target,bounds:box,offset,closeOffset,components:components||[],regionId:stops.get(id)?.regionId||regionId||'barrio',kind:id==='juderia-conjunto'?'overview':'feature',requiresSection:false,sourceConfidence:'Cartographic exterior; dimensions and viewing point approximate'};}
  const overview=project(-.27855,39.67835);focus('juderia-conjunto','La judería y su entorno',overview,heightAt(overview.x,overview.z)+9,38,[65,72,-72],[31,40,-32],[],'conjunto');
- const portal=gates.find(g=>g.authentic);if(portal){const p={x:portal.target[0],z:portal.target[2]},n=portal.normal;focus('juderia-portalet','El Portalet de la Sang',p,portal.target[1],2.0,[4.226,2.2,9.063],[3.857,.65,4.596],['portalet','portalet-placas'],'accesos').minDistance=8;focus('juderia-dovelas','Piedra, dovelas y transformaciones',p,portal.archTarget[1],.75,[3.857,1.0,4.596],[3.277,.5,2.294],['portalet'],'accesos').minDistance=6;}
+ const portal=gates.find(g=>g.authentic);if(portal){const p={x:portal.target[0],z:portal.target[2]},n=portal.normal;focus('juderia-portalet','El Portalet de la Sang',p,portal.target[1],2.0,[4.226,2.2,9.063],[3.857,.65,4.596],['portalet','portalet-dovelas','portalet-jambas','portalet-placas'],'accesos').minDistance=8;focus('juderia-dovelas','Piedra, dovelas y transformaciones',p,portal.archTarget[1],.75,[3.857,1.0,4.596],[3.277,.5,2.294],['portalet','portalet-dovelas','portalet-jambas'],'accesos').minDistance=6;}
  const lane=project(-.278218,39.678207);focus('juderia-sang-vella','Sang Vella, la calle del barrio',lane,heightAt(lane.x,lane.z)+1.8,6,[9.397,5,3.420],[5.638,.5,2.052],parts.filter(o=>['3557906YJ3935H','3558805YJ3935H'].includes(o.row.parentId)).map(o=>'casa-'+o.part.id),'calles');
  const houses=project(-.278155,39.678195);focus('juderia-casas','Casas, puertas y vida cotidiana',houses,heightAt(houses.x,houses.z)+3,5.2,[7,18,12],[4,7,7],parts.filter(o=>o.row.parentId==='3558805YJ3935H').map(o=>'casa-'+o.part.id),'vida');
  for(const [gateId,stopId,label]of[['arco-museo','juderia-arco-museo','El arco frente al Museo'],['portillo-sur','juderia-refugio','Hacia la protección del castillo']]){const g=gates.find(g=>g.id===gateId);if(g){const p={x:g.target[0],z:g.target[2]},n=g.normal;focus(stopId,label,p,g.target[1],2.4,gateId==='arco-museo'?[8.192,1,-5.736]:[n[0]*11,5,n[2]*11],gateId==='arco-museo'?[5.638,.5,-2.052]:[n[0]*6,1.5,n[2]*6],[gateId],'accesos').minDistance=9;}}
