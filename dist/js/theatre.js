@@ -136,7 +136,45 @@ function stageTimberTexture(){
  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=4;return tex;
 }
+// Own procedural finish for the ashlar seen from Carrer Vell (D01 p.35).
+// Colour and individual stones are interpretive; no pixels copied.
+function outerCaveaStoneTexture(){
+ if(typeof document==='undefined')return null;
+ const n=512,canvas=document.createElement('canvas');canvas.width=canvas.height=n;
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#81766a';ctx.fillRect(0,0,n,n);
+ const H=n/13;
+ for(let row=0;row<13;row++){
+  const y=row*H,weights=Array.from({length:10},(_,i)=>38+35*noise(row*117+i*13+2));
+  const unit=n/weights.reduce((sum,w)=>sum+w,0);let start=(row*17)%n;
+  for(let col=0;col<weights.length;col++){
+   const k=noise(row*117+col*13+2),w=weights[col]*unit,v=155+30*noise(row*51+col+77);
+   for(const x of[start,start-n]){
+    if(x>=n||x+w<0)continue;
+    ctx.fillStyle='rgb('+[v,v-8,v-19].map(Math.round).join(',')+')';
+    ctx.beginPath();ctx.moveTo(x+1,y+2+1.6*k);
+    ctx.lineTo(x+w*.63,y+1.3);ctx.lineTo(x+w-1.6,y+2.1+1.6*k);
+    ctx.lineTo(x+w-2.1,y+H-2);ctx.lineTo(x+1+k,y+H-1.2-1.2*k);ctx.closePath();ctx.fill();
+    ctx.fillStyle='rgba(232,222,204,.16)';ctx.fillRect(x+4,y+3,w*.56,1.6);
+    ctx.fillStyle='rgba(69,60,54,.17)';ctx.fillRect(x+5,y+H-3,w*.65,1.4);
+   }
+   start=(start+w)%n;
+  }
+ }
+ for(let i=0;i<12000;i++){
+  const k=noise(i*13+81),x=noise(i+61)*n,y=noise(i+821)*n;
+  ctx.fillStyle=k<.5?'rgba(234,223,204,.15)':'rgba(72,66,59,.16)';
+  ctx.fillRect(x,y,.5+k*1.6,.6+noise(i+328)*2.1);
+ }
+ const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
+}
+export const OUTER_CAVEA_FACE=Object.freeze({
+ radius:38.65,visibleFrom:17.15,copingFrom:20.06,crown:20.20,
+ angles:Object.freeze([[PI*.36,PI*.486],[PI*.514,PI*.64]].map(Object.freeze)),
+ source:'D01 p.35–36, project photographic record of Z05',
+ geometry:'current model elevations unchanged; stone module and colour interpreted'
+});
 const MATERIALS={
+ outerCaveaStone:{color:'#d9cdb9',roughness:1,map:'outerCaveaStone'},
  masonry:{color:'#c8bca5',roughness:1,map:'masonry'},
  passageMasonry:{color:'#aba99a',roughness:1,map:'passage'},
  limestone:{color:'#dcd4bd',roughness:.87},
@@ -159,7 +197,7 @@ const MATERIALS={
 class Batch{
  constructor(){this.parts=new Map();this.boxGeo=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
  key(component,period,kind){return component+'|'+period+'|'+kind;}
- geometry(key,g,transform=new THREE.Matrix4(),tint=1){
+ geometry(key,g,transform=new THREE.Matrix4(),tint=1,polarRadius=0){
   const n=g.index?g.toNonIndexed():g;if(!n.attributes.normal)n.computeVertexNormals();
   let batch=this.parts.get(key);if(!batch){batch={p:[],n:[],u:[],c:[]};this.parts.set(key,batch);}
   const p=n.attributes.position,no=n.attributes.normal,v=new THREE.Vector3(),norm=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(transform);
@@ -168,7 +206,8 @@ class Batch{
    v.fromBufferAttribute(p,i).applyMatrix4(transform);norm.fromBufferAttribute(no,i).applyMatrix3(nm).normalize();
    batch.p.push(v.x,v.y,v.z);batch.n.push(norm.x,norm.y,norm.z);
    const ax=Math.abs(norm.x),ay=Math.abs(norm.y),az=Math.abs(norm.z);
-   batch.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/uvScale,(ay>ax&&ay>az?v.z:v.y)/uvScale);
+   if(polarRadius)batch.u.push(Math.atan2(v.z,v.x)*polarRadius/3.2,v.y/2.10);
+   else batch.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/uvScale,(ay>ax&&ay>az?v.z:v.y)/uvScale);
    batch.c.push(tint,tint,tint);
   }
   if(n!==g)n.dispose();
@@ -177,13 +216,13 @@ class Batch{
   if(w<=0||h<=0||d<=0)return;
   const m=new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),yaw),new THREE.Vector3(w,h,d));this.geometry(key,this.boxGeo,m,tint);
  }
- raw(key,p,tint=1){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint);g.dispose();}
+ raw(key,p,tint=1,polarRadius=0){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),stageTimber:stageTimberTexture()},materials=[];
+  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),stageTimber:stageTimberTexture(),outerCaveaStone:outerCaveaStoneTexture()},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -193,14 +232,14 @@ class Batch{
  }
 }
 function quad(out,a,b,c,d){out.push(...a,...b,...c,...a,...c,...d);}
-function arc(batch,key,r0,r1,y0,y1,a0=0,a1=PI,steps=48,tint=1,origin=[0,0]){
+function arc(batch,key,r0,r1,y0,y1,a0=0,a1=PI,steps=48,tint=1,origin=[0,0],omitOuter=false){
  const p=[],at=(r,y,a)=>[origin[0]+Math.cos(a)*r,y,origin[1]+Math.sin(a)*r];
  for(let i=0;i<steps;i++){
   const a=a0+(a1-a0)*i/steps,b=a0+(a1-a0)*(i+1)/steps;
   quad(p,at(r0,y1,a),at(r0,y1,b),at(r1,y1,b),at(r1,y1,a));
   quad(p,at(r0,y0,b),at(r0,y0,a),at(r1,y0,a),at(r1,y0,b));
   quad(p,at(r0,y0,a),at(r0,y0,b),at(r0,y1,b),at(r0,y1,a));
-  quad(p,at(r1,y0,b),at(r1,y0,a),at(r1,y1,a),at(r1,y1,b));
+  if(!omitOuter)quad(p,at(r1,y0,b),at(r1,y0,a),at(r1,y1,a),at(r1,y1,b));
   if(i===0)quad(p,at(r1,y0,a),at(r0,y0,a),at(r0,y1,a),at(r1,y1,a));
   if(i===steps-1)quad(p,at(r0,y0,b),at(r1,y0,b),at(r1,y1,b),at(r0,y1,b));
  }
@@ -300,6 +339,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  ];
  const vomAngles=[PI*.18,PI*.38,PI*.62,PI*.82];
  qa.rehabilitation={source:'teatro-casa-arquitectura',datum:'project-relative orchestra datum, not elevation above sea level',stageDeck:1.20,scenicCrown:20.20,upperCaveaCrown:20.20,galleryLevels:[5.6,8.3],exedraCount:3,mainPiers:2,paleSeatingSectors:orders.map(o=>({order:o.id,angles:o.pale.slice()})),upperCentralInterruption:true,roughFabric:'visual approximation of conserved and consolidated fabric, not individually surveyed fragments',roof:'light metal single slope with visible timber underside',sectionDrawings:['Seccion Transversal','Secciones Longitudinales','Planta +16,4','Planta +2,9']};
+ qa.rehabilitation.outerCaveaFace=OUTER_CAVEA_FACE;
  qa.rehabilitation.fabricSamples=orders.flatMap(o=>{const row=Math.floor(o.rows/2),radius=o.r0+(row+.5)*(o.r1-o.r0)/o.rows,y=o.start+(row+1)*o.rise;return[[PI*.45,'contemporary'],[PI*.09,'mixed']].map(([a,period])=>({component:o.id,period,localOrigin:[Math.cos(a)*radius,y+1.5,Math.sin(a)*radius],localDirection:[0,-1,0],distance:2}));});
  qa.rehabilitation.openSpaceChecks=[{id:'space-above-low-exedras',localOrigin:[4,7.2,-5],localDirection:[0,0,-1],distance:10.1},{id:'interrupted-crown',localOrigin:[0,19,37.5],localDirection:[0,0,1],distance:2.5}];
  for(const o of orders){
@@ -382,7 +422,20 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
    arc(b,K('portico','contemporary','limestone'),ri,ro,17.10,top,a0,a1,28,.97);
    arc(b,K('portico','contemporary','edge'),ri,ri+.065,top-.08,top+.012,a0,a1,28);
   }
-  arc(b,K('portico','contemporary','limestone'),38.08,38.65,17.0,20.2,a0,a1,26,.94);
+  // Just the street-facing skin: the inside of the pale seating and the
+  // supporting lower ring remain as before. The upper and lower faces meet
+  // at 17.15 without a coincident strip. Keep the existing maximum radius.
+  const R=OUTER_CAVEA_FACE;
+  arc(b,K('portico','contemporary','limestone'),38.08,R.radius,17.,R.crown,a0,a1,26,.94,[0,0],true);
+  const face=[],cap=[];
+  for(let i=0;i<26;i++){
+   const a=a0+(a1-a0)*i/26,z=a0+(a1-a0)*(i+1)/26;
+   const o=(t,y)=>[Math.cos(t)*R.radius,y,Math.sin(t)*R.radius];
+   quad(face,o(z,R.visibleFrom),o(a,R.visibleFrom),o(a,R.copingFrom),o(z,R.copingFrom));
+   quad(cap,o(z,R.copingFrom),o(a,R.copingFrom),o(a,R.crown),o(z,R.crown));
+  }
+  b.raw(K('portico','contemporary','outerCaveaStone'),face,.96,R.radius);
+  b.raw(K('portico','contemporary','edge'),cap,.86);
   railArc(b,K('portico','contemporary','rail'),34.75,17.80,a0,a1);
   plan('portico-gradas-actuales',ringPlan(34.7,38.65,a0,a1),'seating','contemporary');
  }

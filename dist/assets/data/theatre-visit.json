@@ -867,6 +867,13 @@
       "narrative": "En la parte más alta, sigue los tramos del remate y sus interrupciones. El conjunto conserva una forma menos regular de lo que sugiere un semicírculo perfecto. La apertura del eje y los flancos son tan importantes como los paños que permanecen en pie.",
       "facts": [
         {
+          "text": "Desde el Carrer Vell se ve el muro curvo exterior con hiladas de piedra y una coronación más clara. La memoria municipal fotografía las dos superficies desde la zona 05.",
+          "sourceIds": [
+            "teatro-d01-cavea-exterior"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "El pórtico superior se estudia con un diámetro de 79 m y con interrupciones laterales y axial; existe además un segundo anillo exterior.",
           "sourceIds": [
             "teatro-arqueologia-1993"
@@ -912,7 +919,7 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Busca la interrupción axial, los extremos laterales y los huecos del cierre alto. Compara esa silueta con la fotografía elevada de 2014.",
+      "lookFor": "Busca la interrupción axial, los extremos laterales y los huecos del cierre alto. Desde el Carrer Vell, fíjate en las hiladas del muro curvo y en su remate claro. La vista desde la calle no es la misma que desde el graderío.",
       "modelNote": "El remate actual se aproxima con paños separados. El diámetro arqueológico de 79 m corresponde al pórtico estudiado, no a toda la anchura exterior; no se añade una columnata ni un templo hipotético. En el exterior oeste, el encuentro de la pasarela con la roca se interpreta con los planos de obra y el MDT anterior. La maqueta no certifica el estado de apertura ni la accesibilidad de ese paso.",
       "sourceIds": [
         "teatro-arqueologia-1993",
@@ -923,7 +930,8 @@
         "teatro-icv-mdt-2015",
         "teatro-ayto-accesos-2026",
         "teatro-proyecto-pasarela-04a",
-        "teatro-proyecto-pasarela-04b"
+        "teatro-proyecto-pasarela-04b",
+        "teatro-d01-cavea-exterior"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2221,6 +2229,17 @@
       "year": 2015,
       "locator": "Provincia de Valencia, hoja 0668, EPSG:25830",
       "note": "Muestras remuestreadas en la reconstrucción local. CC BY 4.0, obra derivada. El vuelo es de 2015: no documenta el acabado ni la cota final de la obra recibida en 2026.",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "teatro-d01-cavea-exterior",
+      "title": "Carrer Vell · muro curvo y remate exterior",
+      "author": "Ayuntamiento de Sagunto · expediente 8/25-C",
+      "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LhTT7AhH9rBTAdM2oBjLZhzZdPHVuhvmXAT8S7xmF8rNEICiQcz82zD6f9KpuMBs1HxIZysegCvMkRg4GFXIaSgl%2B3Wj9xNe5QAHnsLPSArVTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=35",
+      "type": "documentación fotográfica previa a obra",
+      "year": 2023,
+      "locator": "Memoria D01, zona 05, pp. 35–36 del PDF",
+      "note": "La foto desde la calzada distingue las hiladas del paramento y la coronación clara. No documenta los acabados recibidos en 2026 ni mide el despiece de los sillares.",
       "accessed": "2026-12-11"
     },
     {
