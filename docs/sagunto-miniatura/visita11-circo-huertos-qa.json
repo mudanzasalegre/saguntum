@@ -1,0 +1,161 @@
+{
+  "scope": "One identified Huertos frontage only; no release or structural changes",
+  "contextSource": "a38c608df8685bfb188a5bb0fabbf5b34c7bf99b",
+  "unchangedWorker": "82627fe9c372348c27fdc4a6bafa9d65f04d39ba",
+  "basedOn": "074957633cc9815801e39ae27854276a89f102c4",
+  "native": {
+    "footprintsAndProfilesUnchanged": true,
+    "streetsAndFurnitureUnchanged": true,
+    "front": {
+      "part": "cat-3760401YJ3936B_part3-0",
+      "edge": [
+        [
+          -0.2757142,
+          39.6809731
+        ],
+        [
+          -0.2754399,
+          39.6809068
+        ]
+      ],
+      "evidence": [
+        "Cadastral footprint",
+        "Joanbanjo 2016, view across the gate",
+        "Street-view visual cross-check, August 2022"
+      ],
+      "survey": false,
+      "sourceFootprintsUnchanged": true
+    },
+    "roofLevelsCompared": 91,
+    "weightedTriangleDelta": 5900,
+    "bothReadingModes": true
+  },
+  "visors": {
+    "sim": {
+      "testedStop": "circo-puerta",
+      "backend": "WebGL2",
+      "pose": "frontal",
+      "fixedCameras": {
+        "frontal": {
+          "eye": [
+            3654.124613403481,
+            48.6619133728277,
+            -915.0812527702617
+          ],
+          "target": [
+            3651.32290219678,
+            52.431913372827694,
+            -894.3011528549887
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3650.5163488194084,
+            46.73191337282769,
+            -899.7977085111629
+          ],
+          "target": [
+            3651.079633051415,
+            50.3819133728277,
+            -894.1417526601886
+          ]
+        }
+      },
+      "contextBatches": [
+        {
+          "material": "plaster",
+          "n": 21138
+        },
+        {
+          "material": "stone",
+          "n": 35130
+        },
+        {
+          "material": "wood",
+          "n": 26988
+        },
+        {
+          "material": "glass",
+          "n": 4362
+        },
+        {
+          "material": "tile",
+          "n": 7944
+        },
+        {
+          "material": "iron",
+          "n": 34620
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        0,
+        768,
+        520
+      ]
+    },
+    "atlas": {
+      "testedStop": "circo-puerta",
+      "backend": "WebGL2",
+      "pose": "frontal",
+      "fixedCameras": {
+        "frontal": {
+          "eye": [
+            211.23639077652933,
+            48.638002445130994,
+            -236.88177451742197
+          ],
+          "target": [
+            207.81035859436844,
+            52.40800244513099,
+            -216.14768897002446
+          ]
+        },
+        "detalle": {
+          "eye": [
+            207.1721385856835,
+            46.70800244513099,
+            -221.67918743070527
+          ],
+          "target": [
+            207.56275808837637,
+            50.35800244513099,
+            -215.99539323983984
+          ]
+        }
+      },
+      "contextBatches": [
+        {
+          "material": "plaster",
+          "n": 19602
+        },
+        {
+          "material": "stone",
+          "n": 27900
+        },
+        {
+          "material": "glass",
+          "n": 3594
+        },
+        {
+          "material": "wood",
+          "n": 22254
+        },
+        {
+          "material": "tile",
+          "n": 7944
+        },
+        {
+          "material": "iron",
+          "n": 28788
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        72,
+        432,
+        522
+      ]
+    }
+  }
+}

@@ -18,6 +18,90 @@ function granularTexture(soil=false){
  texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;return texture;
 }
 
+// The single street edge faces the preserved gate. Do not copy this design
+// around the corner or onto any other buildings in the shared street batch.
+const HUERTOS_FRONT={
+ part:'cat-3760401YJ3936B_part3-0',edge:[[-.2757142,39.6809731],[-.2754399,39.6809068]],
+ evidence:['Cadastral footprint','Joanbanjo 2016, view across the gate','Street-view visual cross-check, August 2022']
+};
+function huertosElevation(b,q,project){
+ const {record,a,c,nx,nz,eave,length,ground,ya,yc,wallTop}=q;
+ if(record.id!==HUERTOS_FRONT.part||q.i!==2||length<24||length>25.4||nz>-.75)return false;
+ const [A,C]=HUERTOS_FRONT.edge.map(p=>project(...p));
+ if(Math.hypot(a.x-A.x,a.z-A.z)>.12||Math.hypot(c.x-C.x,c.z-C.z)>.12)return false;
+ const dx=(c.x-a.x)/length,dz=(c.z-a.z)/length,angle=-Math.atan2(dz,dx);
+ const put=(t,y,v=0)=>[a.x+dx*t+nx*v,y,a.z+dz*t+nz*v];
+ const gd=t=>ground(a.x+dx*t,a.z+dz*t),yMid=gd(length/2),ht=(eave-yMid);
+ if(ht<13||ht>21||Math.abs(wallTop-eave)>.04)return false;
+ const box=(kind,x,y,v,w,h,d,shade)=>{
+  if(w<=0||h<=0||d<=0)return;
+  const [u,j,z]=put(x,y,v);b.box(kind,u,j,z,w,h,d,angle,shade);
+ };
+ const face=(kind,l,r,y0,y1,v,shade)=>{
+  if(r<=l||y1<=y0)return;
+  b.quad(kind,put(l,y0,v),put(r,y0,v),put(r,y1,v),put(l,y1,v),shade);
+ };
+ const u=t=>t*length,along=(t)=>yMid+ht*t;
+ b.quad('plaster',put(0,ya),put(length,yc),put(length,eave),put(0,eave),'#c69783');
+ const groundCap=along(.208);
+ for(const [a0,b0,shade] of [[0,.22,'#bea493'],[.22,.45,'#bb907d'],[.45,.63,'#be9c88'],[.63,.88,'#b67e6c'],[.88,1,'#c79c84']])
+  box('plaster',u((a0+b0)/2),(groundCap+Math.min(gd(u(a0)),gd(u(b0))))/2-.14,.065,u(b0-a0),groundCap-Math.min(gd(u(a0)),gd(u(b0)))+.28,.08,shade);
+ // Large ground-level glazing and piers do not reproduce commercial signage.
+ for(const [at,w,tall,shade] of [[.096,2.52,2.34,'#474749'],[.249,1.56,2.35,'#59463e'],[.404,2.20,2.05,'#666058'],[.567,2.56,2.32,'#696461'],[.724,1.48,2.37,'#494741'],[.902,2.69,2.22,'#51524f']]){
+  const x=u(at),sy=gd(x)+.10,top=Math.min(sy+tall,groundCap-.15);
+  face('glass',x-w/2,x+w/2,sy,top,.143,shade);
+  face('stone',x-w/2-.11,x-w/2+.065,sy-.08,top+.16,.17,'#d7c7b1');
+  face('stone',x+w/2-.065,x+w/2+.11,sy-.08,top+.16,.17,'#d7c7b1');
+  box('stone',x,top+.09,.15,w+.21,.16,.17,'#d5c7b6');
+ }
+ const tiers=[.213,.397,.578,.756].map(along);
+ const spans=[[.012,.302],[.314,.664],[.675,.989]];
+ for(const [row,y] of tiers.entries()){
+  const next=tiers[row+1]??(eave-.33);
+  for(const [l0,r0] of spans){
+   const l=u(l0),r=u(r0),len=r-l,dep=row===3?.67:.82,mid=(l+r)/2;
+   box('stone',mid,y-.115,dep*.42,len,.229,dep+.11,'#e1d9cb');
+   box('plaster',mid,y-.092,dep+.061,len,.166,.046,'#ece2d5');
+   const front=dep+.04;
+   const white='#d1c9be';
+   box('iron',mid,y+.866,front,len,.031,.034,white);
+   box('iron',mid,y+.10,front,len,.026,.031,white);
+   const posts=Math.ceil(len/1.26),rails=Math.ceil(len/.121);
+   for(let j=0;j<=posts;j++)box('iron',l+(len*j/posts),y+.476,front,.029,.86,.036,white);
+   // Thin railings in a single street-facing plane keep the malla light.
+   for(let j=1;j<rails;j++){
+    const u0=l+len*j/rails;
+    face('iron',u0-.008,u0+.008,y+.10,y+.864,front+.004,'#d9d3ca');
+   }
+   for(const at of [l,r])box('iron',at,y+.865,front*.51,.033,.031,front,white);
+  }
+  for(const [i,t] of [.08,.16,.255,.37,.449,.553,.63,.733,.818,.923].entries()){
+   const x=u(t),wide=[1.17,1.47,1.25,1.22,1.52,1.28,1.2,1.56,1.13,1.40][i],lo=y+.25,hi=Math.min(lo+1.93,next-.16);
+   face('glass',x-wide/2,x+wide/2,lo,hi,.068,'#4e5556');
+   const shutter=(i+2*row)%4;
+   if(shutter!==3){
+    const lower=lo+(hi-lo)*[.18,.50,.73][shutter];
+    face('plaster',x-wide/2+.027,x+wide/2-.027,lower,hi-.04,.087,['#baaa98','#d0c3b4','#d9cdbf'][shutter]);
+    box('wood',x,lower,.102,wide-.05,.037,.045,'#c1b6ab');
+   }
+   for(const s of [-1,1]){const u0=x+s*(wide-.052)/2;face('wood',u0-.026,u0+.026,lo,hi,.123,'#e8ddd0');}
+   for(const yy of [lo,hi])face('wood',x-wide/2,x+wide/2,yy-.03,yy+.03,.123,'#dfd2c4');
+  }
+ }
+ for(const at of [.018,.208,.299,.346,.498,.661,.694,.857,.977]){
+  const x=u(at),wide=at===.208||at===.498?.44:.31;
+  for(let row=0;row<tiers.length;row++){
+   const lo=tiers[row]+.04,hi=(tiers[row+1]??eave-.27)-.27;
+   box('plaster',x,(lo+hi)/2,.139,wide,hi-lo,.265,row%2?'#a56b53':'#b3775c');
+   for(let k=1;lo+k*.11<hi;k++){
+    const a=lo+k*.11;face('plaster',x-wide/2+.014,x+wide/2-.014,a,a+.010,.276,'#b88d76');
+   }
+  }
+ }
+ box('stone',length/2,eave-.15,.19,length-.12,.212,.46,'#d5caba');
+ return true;
+}
+
 /** Current open-air surroundings, registered in atlas world metres.
  * The archaeological model owns the excavation and retaining enclosure.
  * This module owns the intact surface apron, plaza, streets and neighbours.
@@ -34,7 +118,12 @@ export function createCircoContext(options={}){
  // or exported as a cadastral building, exclusion, or archaeological structure.
  const occlusion=(original.facadeOcclusion||[]).map(row=>({...row,id:'facade-occlusion-'+row.id}));
  const occupancyData={...(options.data||{}),buildings:[...(options.data?.buildings||original.buildings||[]),...occlusion]};
- const context=createJuderiaContext({...options,data:occupancyData,contextData:renderData});
+ let frontApplied=false;
+ const renderBuildingFront=(b,q)=>{
+  if(huertosElevation(b,q,project)){frontApplied=true;return true;}
+  return options.renderBuildingFront?.(b,q);
+ };
+ const context=createJuderiaContext({...options,data:occupancyData,contextData:renderData,renderBuildingFront});
  const details=new THREE.Group(),vegetation=new THREE.Group();
  details.name='Circo · bordillos, bolardos y espejo vial';vegetation.name='Circo · plaza arbolada al norte';
  context.group.add(details,vegetation);context.vegetation=vegetation;
@@ -176,6 +265,10 @@ export function createCircoContext(options={}){
    reusedStreetFragments:original.sharedContext?.roads?.length||0,preservedPreviousContexts:true
   });
   context.qa.heightReview=original.heightReview||[];context.qa.ownership=original.sharedContext||{};
+  if(frontApplied){
+   context.qa.huertosFront={part:HUERTOS_FRONT.part,edge:HUERTOS_FRONT.edge,evidence:HUERTOS_FRONT.evidence,survey:false,sourceFootprintsUnchanged:true};
+   context.group.userData.huertosFront=context.qa.huertosFront;
+  }
   context.qa.blankPartyWall={source:'circo-context-photo',renderingOcclusionOnly:true,sourceFootprintsUnchanged:true};
   for(const focus of Object.values(context.focuses)){
    const spec=original.focusSpecs?.[focus.id]||{};focus.closeScale=false;focus.fitBounds=false;
