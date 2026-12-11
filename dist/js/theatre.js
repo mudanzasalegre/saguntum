@@ -57,6 +57,25 @@ const STOPS=[
  ['teatro-vivo','Un teatro vivo','presente',0,7,4,34]
 ];
 
+function passageTexture(){
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#77756a';ctx.fillRect(0,0,512,512);
+ const rows=21,dy=512/rows;
+ for(let row=0;row<rows;row++){
+  let x=-43+(row%3)*15,i=0;
+  while(x<515){
+   const seed=row*79+i*23,len=27+65*noise(seed+58),shade=noise(seed+13),y=row*dy;
+   const top=y+1.1+noise(seed+83)*2.1,h=dy-1.6-noise(seed+3)*1.5;
+   ctx.fillStyle='hsl('+(35+shade*11)+', '+(7+shade*10)+'%, '+(47+shade*24)+'%)';
+   ctx.beginPath();ctx.moveTo(x+2,top+2);ctx.lineTo(x+len*.34,top-.9);ctx.lineTo(x+len-3,top+1.8);
+   ctx.lineTo(x+len-1,y+h-4.1);ctx.lineTo(x+len*.71,y+h);ctx.lineTo(x+4,y+h-1.5);ctx.closePath();ctx.fill();
+   ctx.fillStyle='rgba(236,232,216,.10)';ctx.fillRect(x+len*.23,top+3,len*.47,1.3);
+   x+=len;i++;
+  }
+ }
+ for(let i=0;i<6200;i++){ctx.fillStyle=i%3?'rgba(48,47,45,.095)':'rgba(228,225,209,.13)';ctx.fillRect(noise(i+1)*512,noise(i+197)*512,1+noise(i)*1.6,.9);}
+ const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
+}
 function stoneTexture(kind='masonry'){
  const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
  const ctx=canvas.getContext('2d'),brick=kind==='brick',rows=brick?35:19,dy=512/rows,dx=brick?60:43;
@@ -75,6 +94,7 @@ function stoneTexture(kind='masonry'){
 }
 const MATERIALS={
  masonry:{color:'#c8bca5',roughness:1,map:'masonry'},
+ passageMasonry:{color:'#aba99a',roughness:1,map:'passage'},
  limestone:{color:'#dcd4bd',roughness:.87},
  edge:{color:'#eee6cf',roughness:.82},
  paving:{color:'#c6b99d',roughness:1},
@@ -112,7 +132,7 @@ class Batch{
  }
  raw(key,p,tint=1){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick')},materials=[];
+  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture()},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
@@ -287,8 +307,8 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  for(const a of vomAngles){
   const rr=28.05,y=9.15,ax=Math.cos(a),az=Math.sin(a),yaw=PI/2-a;
   b.box(K('vomitoria','mixed','masonry'),ax*30.1,y-.1,az*30.1,1.78,.2,9.2,yaw,.88);
-  for(const side of[-1,1])b.box(K('vomitoria','mixed','masonry'),ax*rr+Math.cos(a+PI/2)*side*1.14,y+1.25,az*rr+Math.sin(a+PI/2)*side*1.14,.46,2.5,5.0,yaw,.91);
-  barrel(b,K('vomitoria','mixed','masonry'),{x:ax*32.5,y,z:az*32.5,length:5.0,width:1.78,height:2.65,thickness:.38,yaw});
+  for(const side of[-1,1])b.box(K('vomitoria','mixed','passageMasonry'),ax*rr+Math.cos(a+PI/2)*side*1.14,y+1.25,az*rr+Math.sin(a+PI/2)*side*1.14,.46,2.5,5.0,yaw,.91);
+  barrel(b,K('vomitoria','mixed','passageMasonry'),{x:ax*32.5,y,z:az*32.5,length:5.0,width:1.78,height:2.65,thickness:.38,yaw});
   qa.openings.push({id:'vomitorium-'+qa.openings.length,kind:'vomitorium',localOrigin:[ax*25.55,y+1.8,az*25.55],localDirection:[ax,0,az],distance:9.2,width:1.5,height:2.1});
   plan('vomitorium-'+a,[[ax*25.6+az*.8,az*25.6-ax*.8],[ax*35+az*.8,az*35-ax*.8],[ax*35-az*.8,az*35+ax*.8],[ax*25.6-az*.8,az*25.6+ax*.8]],'path','mixed');
  }

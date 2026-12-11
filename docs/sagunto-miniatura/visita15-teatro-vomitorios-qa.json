@@ -1,0 +1,234 @@
+{
+  "pass": true,
+  "nativeAtlas": {
+    "checks": 146,
+    "openings": [
+      {
+        "id": "vomitorium-0",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "vomitorium-1",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "vomitorium-2",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "vomitorium-3",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "portico-door-0.88",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "portico-door-1.32",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "portico-door-1.82",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "portico-door-2.26",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "aditus-occidental",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "aditus-oriental",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "scene-door--14.05",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "scene-door-0",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "scene-door-14.05",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "rear-podium-window--14.05",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "rear-podium-window-0",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "rear-podium-window-14.05",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "rear-podium-raised-access",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "scenic-upper-window--19.4",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "scenic-upper-window-19.4",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      },
+      {
+        "id": "cloaca-esquema",
+        "total": 9,
+        "clear": 9,
+        "hits": []
+      }
+    ],
+    "errors": [],
+    "terrain": {
+      "topTriangles": 9082,
+      "buried": 0,
+      "minClearance": 0.47999654387824364,
+      "buriedSamples": []
+    }
+  },
+  "nativeSimulator": {
+    "pass": true,
+    "method": "Actual buildHeritageModel(theatre), local source assets, CPU geometry comparison",
+    "architecturalMeshes": 61,
+    "environmentMeshes": 6,
+    "maxRegistrationErrorM": 4.582862941503293e-13,
+    "verticalTestShiftM": 7.25,
+    "pavementCoverageCells": 2485,
+    "vegetationMaskCount": 22,
+    "collisionValues": 102660,
+    "reliefMinimumM": -8.588129043579102,
+    "limitations": [
+      "No WebGL/WebGPU rendering performed by this CPU check."
+    ]
+  },
+  "webgl2": {
+    "atlas-nuevo": {
+      "allVisible": true,
+      "materials": [
+        {
+          "kind": "masonry",
+          "verts": 144,
+          "color": "c8bca5"
+        },
+        {
+          "kind": "passageMasonry",
+          "verts": 2880,
+          "color": "aba99a"
+        }
+      ],
+      "cam": [
+        0.9940984133279227,
+        97.04918325220935,
+        258.6058278417078
+      ],
+      "target": [
+        -0.2509056493903201,
+        97.21918325220935,
+        268.45747059222487
+      ],
+      "viewport": {
+        "width": 540,
+        "height": 820
+      }
+    },
+    "sim-nuevo": {
+      "allVisible": true,
+      "materials": [
+        {
+          "kind": "masonry",
+          "verts": 144,
+          "color": "c8bca5"
+        },
+        {
+          "kind": "passageMasonry",
+          "verts": 2880,
+          "color": "aba99a"
+        }
+      ],
+      "cam": [
+        3458.6410334686652,
+        97.0552075602696,
+        -414.5923029117464
+      ],
+      "target": [
+        3457.6927396587907,
+        97.2252075602696,
+        -404.7304872217799
+      ],
+      "viewport": {
+        "width": 790,
+        "height": 600
+      }
+    },
+    "sim-base": {
+      "allVisible": true,
+      "materials": [
+        {
+          "kind": "masonry",
+          "verts": 3024,
+          "color": "c8bca5"
+        }
+      ],
+      "cam": [
+        3458.6410334686652,
+        97.0552075602696,
+        -414.5923029117464
+      ],
+      "target": [
+        3457.6927396587907,
+        97.2252075602696,
+        -404.7304872217799
+      ],
+      "viewport": {
+        "width": 790,
+        "height": 600
+      }
+    }
+  }
+}
