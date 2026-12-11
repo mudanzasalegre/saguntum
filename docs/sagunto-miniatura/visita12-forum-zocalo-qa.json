@@ -1,0 +1,166 @@
+{
+  "scope": "Zócalo moderno solo fuera de recorridos públicos; no cambia arqueología.",
+  "worker": "276b7b6f5264ea7874c2bd6e7a2fe8c8a3462ce1",
+  "basedOn": "fbbf71787fa173adcc9f0b1a34044a1725aff6aa",
+  "native": {
+    "retainedMasonryAndPaths": true,
+    "addedGeometryVerticesOffPublicPaths": 20826,
+    "walkSamples": 168,
+    "cloacaFromSWToNE": true,
+    "cloacaSchematicOnly": true,
+    "layerChecks": [
+      [
+        "forum-plaza-conjunto",
+        "materials",
+        false
+      ],
+      [
+        "forum-plaza-cloaca",
+        "materials",
+        true
+      ],
+      [
+        "forum-plaza-aljibes",
+        "materials",
+        false
+      ],
+      [
+        "forum-plaza-aljibes",
+        "periods",
+        true
+      ],
+      [
+        "forum-plaza-conjunto",
+        "materials",
+        false
+      ]
+    ],
+    "triangleDelta": 6942
+  },
+  "visors": {
+    "atlas": {
+      "testedStop": "forum-plaza-jardin",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "plano": {
+          "eye": [
+            237.46405162818715,
+            45.80400106994653,
+            -187.78419358368694
+          ],
+          "target": [
+            235.36670585466797,
+            44.35400106994653,
+            -179.1256058982557
+          ]
+        },
+        "oblicuo": {
+          "eye": [
+            250.35746451342143,
+            47.30400106994653,
+            -186.64406018321398
+          ],
+          "target": [
+            235.21647354170756,
+            44.824001069946526,
+            -180.93942238625624
+          ]
+        }
+      },
+      "newFabric": [
+        {
+          "name": "Plaza del Fórum · zocalo-contemporaneo · retainingRender",
+          "n": 540,
+          "color": "c3b49c",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · zocalo-contemporaneo · retainingCap",
+          "n": 774,
+          "color": "d0c3ab",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · vegetacion-zocalo · ivyFoliage",
+          "n": 9744,
+          "color": "5c6e43",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · vegetacion-zocalo · ivyShade",
+          "n": 6012,
+          "color": "405436",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · vegetacion-zocalo · ivyTip",
+          "n": 3756,
+          "color": "748658",
+          "finite": true
+        }
+      ]
+    },
+    "sim": {
+      "testedStop": "forum-plaza-jardin",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "plano": {
+          "eye": [
+            3681.8700418392955,
+            45.70819830756603,
+            -866.9193784020763
+          ],
+          "target": [
+            3680.0326725231403,
+            44.258198307566026,
+            -858.2212877133304
+          ]
+        },
+        "oblicuo": {
+          "eye": [
+            3694.8128241507893,
+            47.20819830756603,
+            -866.1747146122161
+          ],
+          "target": [
+            3679.8273022256253,
+            44.728198307566025,
+            -860.0254417428531
+          ]
+        }
+      },
+      "newFabric": [
+        {
+          "name": "Plaza del Fórum · zocalo-contemporaneo · retainingRender",
+          "n": 540,
+          "color": "c3b49c",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · zocalo-contemporaneo · retainingCap",
+          "n": 774,
+          "color": "d0c3ab",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · vegetacion-zocalo · ivyFoliage",
+          "n": 9744,
+          "color": "5c6e43",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · vegetacion-zocalo · ivyShade",
+          "n": 6012,
+          "color": "405436",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · vegetacion-zocalo · ivyTip",
+          "n": 3756,
+          "color": "748658",
+          "finite": true
+        }
+      ]
+    }
+  }
+}

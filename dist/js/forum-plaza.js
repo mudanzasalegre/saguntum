@@ -27,6 +27,11 @@ const MATERIALS = {
   brick:{color:'#b49e88',roughness:1,texture:'rubble'},
   infillJoint:{color:'#bbab99',roughness:1},
   retaining:{color:'#c5c0b0',roughness:.96,texture:'concrete'},
+  retainingRender:{color:'#c3b49c',roughness:.98,texture:'limestone'},
+  retainingCap:{color:'#d0c3ab',roughness:.97,texture:'limestone'},
+  ivyShade:{color:'#405436',roughness:1},
+  ivyFoliage:{color:'#5c6e43',roughness:.97},
+  ivyTip:{color:'#748658',roughness:.97},
   blackSteel:{color:'#303936',roughness:.72,metalness:.3},
   panel:{color:'#6b6e68',roughness:.85},
   panelHeader:{color:'#4c604c',roughness:.92},
@@ -313,6 +318,48 @@ function centralGhosts(b,f,wall0,baseY){
  ];
  for(let i=0;i<wear.length;i++)facing('ghostPlaster',wear[i],-.127,.98+i*.033);
 }
+function gardenRetaining(b,f,path,y,depth=.24){
+ // Approximate photo-registered visible modern facing at the edge of the
+ // excavation. Leave passages and all archaeology levels unchanged.
+ const K=key('zocalo-contemporaneo','parque'),I=key('vegetacion-zocalo','parque');
+ for(let i=1;i<path.length;i++){
+  const p=path[i-1],q=path[i],du=q[0]-p[0],dv=q[1]-p[1],L=Math.hypot(du,dv),mid=f.world((p[0]+q[0])/2,(p[1]+q[1])/2),
+   wf=frame(mid.x,mid.z,f.yaw-Math.atan2(dv,du)),to=(u,h,z)=>wf.p(u,y+h,z),side=-1,top=p[2],end=q[2],height=t=>top+(end-top)*t,
+   front=side*depth/2;
+  for(let j=0,steps=Math.ceil(L/.52);j<steps;j++){
+   const t=j/steps,v=(j+1)/steps,u=-L/2+L*t,w=-L/2+L*v;
+   for(const sign of [-1,1]){
+    const z=sign*depth/2,mesh=[];
+    quad(mesh,to(u,-.04,z),to(w,-.04,z),to(w,height(v),z),to(u,height(t),z));
+    b.raw(K('retainingRender'),mesh,.934+noise(93+i*55+j)*.104);
+   }
+   const cap=[],d=depth*.57;
+   quad(cap,to(u,height(t),-d),to(w,height(v),-d),to(w,height(v),d),to(u,height(t),d));
+   quad(cap,to(u,height(t)-.05,-front),to(w,height(v)-.05,-front),to(w,height(v),-front),to(u,height(t),-front));
+   quad(cap,to(u,height(t)-.05,front),to(w,height(v)-.05,front),to(w,height(v),front),to(u,height(t),front));b.raw(K('retainingCap'),cap);
+  }
+  for(const [u,H] of [[-L/2,top],[L/2,end]]){
+   const cap=[],d=depth/2;quad(cap,to(u,-.04,-d),to(u,-.04,d),to(u,H,d),to(u,H,-d));b.raw(K('retainingRender'),cap);
+  }
+  // Trailing growth is interrupted, leaving the contemporary concrete
+  // legible. No botanical identification is inferred from photographs.
+  const ivyAt=(u,h,z)=>to(u,h,front+side*z),n=Math.ceil(L/.10);
+  for(let j=0;j<n;j++){
+   const t=(j+.5)/n,u=-L/2+L*t,H=height(t),p1=.5+.5*Math.sin(16*t+i*.9),p2=.5+.5*Math.sin(36*t-i),cov=(i===1?.93:.25+.75*p1)*(.71+.29*p2);
+   if(noise(j+i*512)<.24*(1-cov)||cov<.28)continue;
+   const down=Math.min(H+.04,(.22+(.98+noise(j+i*121)*.74)*cov)),rows=Math.ceil(down/.116);
+   for(let k=0;k<rows;k++){
+    const seed=382+j*37+k*73+i*600,h=Math.max(.015,H-k*.103+(.5-noise(seed+6))*.07);
+    if(k>rows*.77&&noise(seed+7)<.33)continue;
+    const x=u+(noise(seed+5)-.5)*.11,r=.047+noise(seed+4)*.057,z=.021+noise(seed+1)*.063;
+    const l=ivyAt(x-r,h,z),rgt=ivyAt(x+r,h+.008,z),mid=ivyAt(x,h+.014,z+.036),leaf=[];
+    leaf.push(...l,...ivyAt(x-.012,h+r*.7,z+.013),...mid,...mid,...ivyAt(x+.014,h-r*.73,z),...l,
+              ...rgt,...mid,...ivyAt(x-.012,h+r*.7,z+.013),...mid,...rgt,...ivyAt(x+.014,h-r*.73,z));
+    b.raw(I(noise(seed+3)>.81?'ivyTip':noise(seed+3)<.32?'ivyShade':'ivyFoliage'),leaf,.82+noise(seed+2)*.34);
+   }
+  }
+ }
+}
 function plantedWall(b,f,a,c,base,height,seed){
  const K=key('jardin-vertical','parque'),length=Math.hypot(c[0]-a[0],c[1]-a[1]),angle=-Math.atan2(c[1]-a[1],c[0]-a[0]),p=f.world((a[0]+c[0])/2,(a[1]+c[1])/2),wf=frame(p.x,p.z,f.yaw+angle);
  wf.box(b,K('blackSteel'),0,base+height/2,0,length,height,.12);
@@ -454,6 +501,8 @@ export function createForumPlaza({record,project=projectDefault,heightAt=()=>24,
  for(let i=0;i<4;i++){const p=gallery.outline[i],q=gallery.outline[i+1];blackRail(m,K('accesos','parque'),f,p,q,deckY);}
  for(const[u,v]of[[-2,17.6],[1.3,17.8],[4.8,18.1],[7.3,19.5],[7.25,21.3]])f.box(m,K('accesos','parque')('blackSteel'),u,(baseY+deckY)/2,v,.09,deckY-baseY,.09);
  for(let u=-2.2;u<5.7;u+=.10)m.beam(K('accesos','parque')('steel'),f.p(u,deckY+.014,17.43+(u+2.4)*.061),f.p(u,deckY+.014,18.47+(u+2.4)*.061),.004,3);
+ const parkRetaining=[[9.29,20.05,1.66],[9.81,26.99,1.63],[24.76,28.40,1.53]];
+ gardenRetaining(m,f,parkRetaining,baseY+.025);
  panel(m,f,6.95,21.1,deckY,-PI/2);
  archedInfill(a,f,3.8,18.83,baseY+.04,2.3,2.16,0,936);
  planComponents.push({id:'galeria-medianera',label:'Pasarela elevada junto a la medianera',coordinates:gallery.outline.map(p=>geo(f.world(...p))),kind:'path',closed:true,period:'parque',stopId:'forum-plaza-medianeras',interpretive:true});
@@ -521,7 +570,7 @@ export function createForumPlaza({record,project=projectDefault,heightAt=()=>24,
   stops:Object.values(focuses).map(q=>({id:q.id,label:q.label,coordinates:q.coordinates,regionId:q.regionId,readingLayer:q.readingLayer,floor:q.floor,sourceConfidence:q.sourceConfidence})),floors:[{id:-1,label:'Nivel arqueológico',elevation:baseY},{id:0,label:'Parque y calles',elevation:streetY}],note:'Registro aproximado sobre ortofoto IGN/PNOA y fotografías municipales. Desnivel −2,50 m documentado; perfiles, alzados y detalles interpretados. La identificación del edificio romano como segundo foro es una hipótesis.'};
  const stats={modelVersion:'v52',stops:defs.length,archaeologicalDepthM:2.5,parcelAreaApproxM2:1532.5,publishedProjectAreaM2:1608.44,conservedNorthFrontM:29.5,conservedEastFrontM:21.37,completeAncientBuilding:false,publicRoutes:ground.routes.length,verticalGardens:2,circularDeposits:1,trees:trees.length,
   meshes:meshes.length,triangles:meshes.reduce((n,q)=>n+(q.geometry.index?.count||q.geometry.attributes.position.count)/3,0),survey:false};
- const qa={centralPartyWall:{existingSegment:3,occludedOpenings:3,openHoles:false,source:'Ayuntamiento photo 2018 and Samuel Aded, March 2026',surfaceRegistration:'approximate',sameWallsAndHeights:true},streetFurniture:{model:'forked oval park lamps; slatted ochre timber seats; flush inclined museum panels',lampCount:parkLampLocations.length,lampPositionChanged:false,panelFootprintChanged:false,survey:false},frame:{...origin,yaw},streetY,baseY,outline,routeQA,deposit,porticoBases:bases,medianeraSegments,source:'Municipal photographs2018; archaeology2015–2017; PNOA; Catastro source context',registration:'approximate manual image registration',ancientForumAttribution:'hypothesis',cloacaGeometry:'schematic direction only',publicFloorCount:meshes.filter(q=>q.userData.publicWalkingSurface).length};
+ const qa={parkRetaining:{profile:parkRetaining,widthM:.24,phase:'modern',survey:false,plants:'observed growth, scale and coverage approximate',walkingChanged:false},centralPartyWall:{existingSegment:3,occludedOpenings:3,openHoles:false,source:'Ayuntamiento photo 2018 and Samuel Aded, March 2026',surfaceRegistration:'approximate',sameWallsAndHeights:true},streetFurniture:{model:'forked oval park lamps; slatted ochre timber seats; flush inclined museum panels',lampCount:parkLampLocations.length,lampPositionChanged:false,panelFootprintChanged:false,survey:false},frame:{...origin,yaw},streetY,baseY,outline,routeQA,deposit,porticoBases:bases,medianeraSegments,source:'Municipal photographs2018; archaeology2015–2017; PNOA; Catastro source context',registration:'approximate manual image registration',ancientForumAttribution:'hypothesis',cloacaGeometry:'schematic direction only',publicFloorCount:meshes.filter(q=>q.userData.publicWalkingSurface).length};
  const bindGround=finalHeightAt=>{if(typeof finalHeightAt!=='function')return;for(const focus of Object.values(focuses))for(const name of['offset','closeOffset']){const off=focus[name],x=focus.target.x+off[0],z=focus.target.z+off[2],h=ground.surfaceHeight(x,z,finalHeightAt(x,z));if(Number.isFinite(h)&&focus.target.y+off[1]<h+1.5)off[1]=h+1.5-focus.target.y;}};
  const visit={focuses,bounds,plan,stats,qa,periods,getFocus:id=>focuses[id]||null,selectFocus,setReadingMode,bindGround,getState:()=>({...state}),sectionAvailable:false,
   metadata:{model:'documented-interpretation',interiorSurvey:false,sourcePlan:qa.source,modern:'Park completed2018, with two vertical gardens, sunken archaeology, public terraces, ramp and stairs; display reconstruction from photos and orthophoto',evidence:'Roman threshold and portico, later fabric and conserved party walls; original Roman elevations deliberately unresolved'},renderStops:defs.map(q=>'forum-plaza-'+q[0])};
