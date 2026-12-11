@@ -320,6 +320,20 @@ function autonomia8SquareApron(sourcePolygons,route,square,project){
  return size>=22&&size<=75?ring:null;
 }
 
+// The two portal landings occupy the narrow space between the northwest
+// portico frontage and the mapped square. Keep the existing raised slabs.
+function almudinSquareApron(core,project){
+ const cleanBody=id=>clean(core.find(r=>r.id===id)?.coordinates,project);
+ const house17=cleanBody('core-3459611YJ3935H'),house16=cleanBody('core-3459612YJ3935G');
+ if(house17.length!==8||house16.length!==8)return null;
+ const a=house17[5],b=house17[4],c=house16[4],join=house16[5];
+ const dist=(u,v)=>Math.hypot(u.x-v.x,u.z-v.z);
+ if(dist(b,join)>.12||dist(a,b)<2.8||dist(b,c)<4.0||dist(a,c)>9.5)return null;
+ const length=dist(a,c),nx=(c.z-a.z)/length,nz=(a.x-c.x)/length;
+ const move=(u,m)=>({x:u.x+nx*m,z:u.z+nz*m});
+ return [move(a,.050),move(b,.050),move(c,.050),move(c,3.8),move(b,3.8),move(a,3.8)];
+}
+
 export function createPlazaMayorContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={}}={}){
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.plazaOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[],areaPavedRoadIds=new Set((contextData.areaPavedRoadIds||[]).map(String));
@@ -502,7 +516,8 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
   const areaMasks=sourceSurfaces.flatMap(s=>triangles(clean(s.coordinates,project),(s.holes||[]).map(r=>clean(r,project)))).map(p=>({p,bounds:polygonBounds(p)}));
   const a8Route=sourceRoads.find(r=>String(r.id)==='1365045255'),a8Rims=autonomia8Approaches(sourcePolygons,a8Route,project);
   const squareApron=autonomia8SquareApron(sourcePolygons,a8Route,sourceSurfaces.find(s=>s.id==='plaza-pavimento-0'),project);
-  const a8Bounds=[...a8Rims,...(squareApron?[squareApron]:[])].map(polygonBounds),rimsOverlap=p=>{
+  const galleryApron=almudinSquareApron(contextData.coreBuildings||[],project);
+  const a8Bounds=[...a8Rims,...(squareApron?[squareApron]:[]),...(galleryApron?[galleryApron]:[])].map(polygonBounds),rimsOverlap=p=>{
    if(!a8Bounds.length)return false;
    const q=polygonBounds(p);return a8Bounds.some(b=>!(q.x1<b.x0||q.x0>b.x1||q.z1<b.z0||q.z0>b.z1));
   },a8RoadMasks=[];
@@ -543,6 +558,13 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
   if(squareApron){
    const b=batchFor('plaza-autonomia-8-encuentro');
    for(const base of triangles(squareApron))for(const p of uncoveredRoadCell(base,owned)){
+    paving.triangulate(p,[],(a,c,d)=>b.triangle('setts',a,c,d,'#ffffff'));
+    for(const t of triangles(p))owned.push({p:t,bounds:polygonBounds(t)});
+   }
+  }
+  if(galleryApron){
+   const b=batchFor('plaza-almudin-atrio');
+   for(const base of triangles(galleryApron))for(const p of uncoveredRoadCell(base,owned)){
     paving.triangulate(p,[],(a,c,d)=>b.triangle('setts',a,c,d,'#ffffff'));
     for(const t of triangles(p))owned.push({p:t,bounds:polygonBounds(t)});
    }

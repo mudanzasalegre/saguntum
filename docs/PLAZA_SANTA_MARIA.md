@@ -87,3 +87,5 @@ Esta es una maqueta documentada, no un levantamiento topográfico o fotogramétr
 - [Frente de Autonomia 8 hacia la plaza](sagunto-miniatura/visita02-autonomia8-frente-plaza.md): dos ejes de huecos y antepechos de hierro sin losas añadidas.
 
 - [Encuentro de Autonomia con la Plaça Major](sagunto-miniatura/visita02-autonomia8-encuentro-plaza.md): continuidad adoquinada entre la calle y la plaza, con la rasante original.
+
+- [Pavimento de entrada a los soportales](sagunto-miniatura/visita02-almudin-atrio.md): desaparece la cuña desnuda del nº 16 sin cambiar los umbrales ni la puerta.
