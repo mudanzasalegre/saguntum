@@ -349,6 +349,11 @@
             "label": "Mirar la torre desde el lado de la epístola",
             "url": "https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador",
             "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Torre desde el lado de la Epístola»."
+          },
+          {
+            "label": "Ver la foto antigua del campanario en el inventario",
+            "url": "https://www.campaners.com/php/fotos_campanar.php?numer=375",
+            "note": "Reportaje de Campaners, con una foto antigua del Arxiu Llueca-Juesas d’Imatges de Sagunt. La ficha no da fecha de toma; el remate de esa foto no caracteriza la torre actual."
           }
         ]
       }
@@ -484,7 +489,22 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/salvador/fotos/nave-tres-tramos-2013.webp",
+            "width": 780,
+            "height": 521,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "23 de febrero de 2013",
+            "alt": "Nave y sus bancos con la cabecera al fondo, altares laterales y arcos.",
+            "caption": "La nave desde el lateral de los bancos. A la derecha se ve la entrada a la capilla de la Comunión y al fondo la cabecera.",
+            "url": "https://commons.wikimedia.org/wiki/File:Interior_de_l%27esgl%C3%A9sia_del_Salvador_de_Sagunt,_Camp_de_Morvedre.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Ver la nave hacia el altar en 2011",
@@ -553,13 +573,23 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
-        "archiveLinks": [
+        "photos": [
           {
-            "label": "Ver un arco diafragma de la nave",
+            "src": "./assets/visitas/salvador/fotos/arco-diafragma-2011.webp",
+            "width": 780,
+            "height": 533,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "31 de agosto de 2011",
+            "alt": "Arco diafragma de dovelas claras recortado contra las vigas, con óculo de la cabecera al fondo.",
+            "caption": "El arco que queda delante separa tramos de la nave, y la madera apoya sobre su parte alta. El óculo está en otro plano, más al fondo.",
             "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_del_Salvador_de_Sagunt,_arc_diafragma.JPG",
-            "note": "Joanbanjo · Toma: 2011-08-31. CC BY-SA 3.0. Vista de un apoyo y del arco que sostiene la techumbre."
-          },
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
+        "archiveLinks": [
           {
             "label": "Ver los nervios interrumpidos de la nave",
             "url": "https://commons.wikimedia.org/wiki/File:Nervis_g%C3%B2tics_inacabats,_esgl%C3%A9sia_del_Salvador_de_Sagunt.JPG",
@@ -622,7 +652,22 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/salvador/fotos/coro-y-techumbre-2013.webp",
+            "width": 780,
+            "height": 537,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "23 de febrero de 2013",
+            "alt": "Vista del coro alto sobre la puerta de la iglesia, con balaustrada oscura y techo de vigas.",
+            "caption": "Mirando hacia los pies se distinguen la madera de la cubierta, la tribuna y la ventana alta. No es el artesonado medieval perdido.",
+            "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_del_Salvador_de_Sagunt,_vista_cap_als_cor.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Mirar el entramado de madera sobre los pies",
@@ -686,7 +731,22 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/salvador/fotos/cabecera-poligonal-2011.webp",
+            "width": 780,
+            "height": 545,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "31 de agosto de 2011",
+            "alt": "Vista desde la nave hacia el arco de entrada de la cabecera, sus nervios y la ventana alta.",
+            "caption": "La foto se centra en el ábside: se distinguen los paños de piedra, la lanceta axial y la unión con la bóveda.",
+            "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_del_Salvador_de_Sagunt,_vista_cap_a_l%27altar_major.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Ver los paños y el altar de la cabecera",
@@ -750,19 +810,37 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
-        "archiveLinks": [
+        "photos": [
           {
-            "label": "Ver la bóveda de crucería de la cabecera",
+            "src": "./assets/visitas/salvador/fotos/cruceria-presbiterio-2013.webp",
+            "width": 780,
+            "height": 524,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "23 de febrero de 2013",
+            "alt": "Nervios de la bóveda del presbiterio cruzándose en la clave entre paños blancos.",
+            "caption": "Nervios de piedra con plementería clara en la cabecera. Esta bóveda no corresponde a la cúpula de la Comunión.",
             "url": "https://commons.wikimedia.org/wiki/File:Volta_del_presbiteri_de_l%27esgl%C3%A9sia_del_Salvador_-_Sagunt.JPG",
-            "note": "Joanbanjo · Toma: 2013-02-23. CC BY-SA 3.0. Vista de los paños y la unión de nervios."
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
           },
           {
-            "label": "Ver la clave del presbiterio",
+            "src": "./assets/visitas/salvador/fotos/clave-presbiterio-2011.webp",
+            "width": 780,
+            "height": 520,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "31 de agosto de 2011",
+            "alt": "Detalle de la clave de la bóveda del presbiterio y arranque de los nervios en la piedra.",
+            "caption": "Acercamiento específico a la unión de los nervios en la clave; no es una foto de toda la cabecera.",
             "url": "https://commons.wikimedia.org/wiki/File:Clau_de_la_volta_del_presbiteri_de_l%27esgl%C3%A9sia_del_Salvador,_Sagunt.JPG",
-            "note": "Joanbanjo · Toma: 2011-08-31. CC BY-SA 3.0. Detalle de la pieza central, no del exterior."
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
           }
-        ]
+        ],
+        "archiveLinks": []
       }
     },
     {
@@ -1238,13 +1316,23 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
-        "archiveLinks": [
+        "photos": [
           {
-            "label": "Ver una pieza arquitectónica reutilizada",
+            "src": "./assets/visitas/salvador/fotos/pieza-reutilizada-2011.webp",
+            "width": 780,
+            "height": 585,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "alt": "Detalle de un fragmento tallado encajado en el exterior del Salvador.",
+            "caption": "Fragmento arquitectónico reutilizado en el edificio. La imagen no permite asignar una fecha de reutilización.",
             "url": "https://commons.wikimedia.org/wiki/File:Fragment_arquitect%C3%B2nic_reutilitzat_a_l%27esgl%C3%A9sia_del_Salvador_de_Sagunt.JPG",
-            "note": "Joanbanjo · Toma: 2011-01-08. CC BY-SA 3.0. Detalle de la fábrica; la foto no permite fechar todo el muro."
-          },
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
+        "archiveLinks": [
           {
             "label": "Ver una vista de archivo del Salvador",
             "url": "https://commons.wikimedia.org/wiki/File:Sagunto.Iglesia_de_El_Salvador.jpg",
@@ -1322,6 +1410,11 @@
             "label": "Consultar el Raval y la intervención en la plaza",
             "url": "https://aytosagunto.es/es/ayuntamiento/areas-y-servicios/cultura-y-educacion/campus-abierto-a-la-ciudadania/proyecto-xiuxiueig/esglesia-del-salvador-i-el-raval-de-sagunt/",
             "note": "Ficha municipal del entorno histórico, complementaria a la vista a pie."
+          },
+          {
+            "label": "Comparar la plaza del Salvador en la lámina de 1931",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2024/12/recuerdos-graficos-ocr_compressed_compressed-1.pdf#page=27",
+            "note": "Recuerdos Gráficos, lámina de la plaza del arrabal. El texto de la página 11 impresa data la toma en 1931, cuando se llamó de Galán y García Hernández. Corresponde a la plaza del arrabal, no al pavimento peatonal ganado junto al templo tras la restauración."
           }
         ]
       }

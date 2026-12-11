@@ -1,0 +1,9 @@
+# 07 · Fotografías del Salvador en su parada
+
+Siete fotografías se añaden a seis paradas: nave, arcos, techumbre, ábside, crucería y conservación. En la techumbre hay una vista hacia los pies con la tribuna; en la crucería, una vista del conjunto y una de la clave. Son tomas de Joanbanjo de 2011 y 2013, no se presentan como fotografías recién tomadas. Los originales enlazados en cada pie acreditan [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Solo se redujo el tamaño y se convirtió a WebP, sin recortar ni transformar su contenido.
+
+En el entorno se enlaza la [lámina de la plaza del Salvador en Recuerdos Gráficos](https://centroarqueologicosaguntino.es/wp-content/uploads/2024/12/recuerdos-graficos-ocr_compressed_compressed-1.pdf#page=27), fechada en 1931 por el [texto de Emilio Llueca](https://centroarqueologicosaguntino.es/wp-content/uploads/2024/12/recuerdos-graficos-ocr_compressed_compressed-1.pdf#page=12). Es la plaza del arrabal que se convirtió en jardín, no el espacio ganado junto al templo tras la restauración. En campanario se enlaza [la ficha de Campaners con la foto del Arxiu Llueca-Juesas](https://www.campaners.com/php/fotos_campanar.php?numer=375), sin asignar fecha que no consta. La documentación y las fotografías del [reportaje publicado en 2026](https://www.recorriendoeuropa.es/2026/06/sagunto-valencia-comunidad-valenciana.html#salvador) se consultan en su origen. No se descargan imágenes externas desde la visita.
+
+La fototeca conserva sus 18 paradas, sin alterar el recorrido o la composición 3D. Las pruebas en mapa y vista ligera móvil comprobaron el contenido por parada, la carga a demanda, el crédito, la fecha, la licencia, el pie, el enlace original, el texto alternativo y el cambio entre los dos detalles de la crucería. No es el cierre de la visita.
+
+[Prueba funcional](../../research/validation-salvador/fototeca-fotos-por-parada.json)
