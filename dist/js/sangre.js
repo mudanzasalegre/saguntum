@@ -154,6 +154,41 @@ function rosette(b,K,f,u,y,v,r=.17,orientation='vertical',seed=0){const center=f
 // Keep the restored plaster palette distinct in the fluted shafts, mouldings and foliate relief.
 function pilaster(b,K,f,u,y,v,w,h){f.box(b,K('grey'),u,y+h/2,v,w,h,.25);f.box(b,K('darkmarble'),u,y+.62,v-.04,w+.12,1.24,.32);for(let j=-3;j<=3;j++)f.box(b,K('plasterGeom'),u+j*w/.95/9,y+1.38+(h-1.95)/2,v-.15,.045,h-1.95,.055);for(const[yy,ww,hh,dd]of[[.08,w+.30,.16,.38],[1.24,w+.17,.13,.36],[h-.46,w+.15,.10,.37],[h-.13,w+.37,.20,.46],[h+.03,w+.45,.14,.52]])f.box(b,K('plasterGeom'),u,y+yy,v-.05,ww,hh,dd);for(const side of[-1,1])torus(b,K('plasterRelief'),f,u+side*w*.40,y+h-.32,v-.24,.14,.045,.8,1);for(let j=-2;j<=2;j++){const p=f.p(u+j*w/5,y+h-.36,v-.24);ellipsoid(b,K('plasterRelief'),p,[.07,.16,.05],80+j,0);}}
 function barrel(b,K,f,y,w,len,{lunets=[],thickness=.17,kind='plaster'}={}){const radius=w/2,rows=30,cols=Math.ceil(len/.22),p=[];for(let iz=0;iz<cols;iz++){const z0=-len/2+iz*len/cols,z1=z0+len/cols,zm=(z0+z1)/2;for(let j=0;j<rows;j++){const a=j*PI/rows,c=(j+1)*PI/rows,mid=(a+c)/2,x=radius*Math.cos(mid);if(lunets.some(v=>Math.abs(zm-v)<1.12&&Math.abs(x)>radius-1.08+Math.pow((zm-v)/1.12,2)*.88))continue;const at=(a,z,r=radius)=>f.p(Math.cos(a)*r,y+Math.sin(a)*r,z);quad(p,at(a,z0),at(c,z0),at(c,z1),at(a,z1));quad(p,at(c,z0,radius+thickness),at(a,z0,radius+thickness),at(a,z1,radius+thickness),at(c,z1,radius+thickness));}}b.raw(K(kind),p);for(const z of lunets){for(const side of[-1,1]){const lf=subFrame(f,side*(radius-.7),z,PI/2),pp=[];for(let j=0;j<16;j++){const a=j*PI/16,c=(j+1)*PI/16;quad(pp,lf.p(Math.cos(a)*1.12,y+.08+Math.sin(a)*1.55,-.70),lf.p(Math.cos(c)*1.12,y+.08+Math.sin(c)*1.55,-.70),lf.p(Math.cos(c)*.12,y+2.55,.70),lf.p(Math.cos(a)*.12,y+2.55,.70));}b.raw(K(kind),pp);}}}
+// A single sewn surface represents the union of the longitudinal barrel and
+// the four transverse lunettes. Surfaces meet where their heights agree:
+// no checkerboard cutout, overlapping cone or opening through the vault.
+function naveBarrel(b,K,f,spring,R,length,centers){
+ const halfWidth=1.12,rise=2.15,rows=52,depth=.17;
+ // Explicitly include the edges and axes of each lunette in the depth grid.
+ const cuts=[-length/2,...centers.flatMap(z=>[z-halfWidth,z,z+halfWidth]),length/2].sort((a,b)=>a-b);
+ const zs=[cuts[0]];
+ for(let k=1;k<cuts.length;k++){
+  const a=cuts[k-1],len=cuts[k]-a,n=Math.ceil(len/.116);
+  for(let i=1;i<=n;i++)zs.push(a+len*i/n);
+ }
+ const pos=[],ix=[];
+ for(const upper of[false,true]){
+  const off=pos.length/3,rr=R+(upper?depth:0);
+  for(const z of zs)for(let j=0;j<=rows;j++){
+   const a=j*PI/rows,x=rr*Math.cos(a),normal=rr*Math.sin(a);
+   let cut=0;
+   for(const c of centers){const k=(z-c)/halfWidth;if(Math.abs(k)<1)cut=Math.max(cut,rise*Math.sqrt(Math.max(0,1-k*k)));}
+   // Rise and reveal are interpreted from the elevations, not measured profiles.
+   const y=spring+Math.max(normal,cut+(upper&&cut>0?depth:0));
+   pos.push(...f.p(x,y,z));
+  }
+  for(let iz=0;iz+1<zs.length;iz++)for(let j=0;j<rows;j++){
+   const a=off+iz*(rows+1)+j,c=a+rows+1;
+   if(!upper)ix.push(a,c,a+1,a+1,c,c+1);
+   else ix.push(a,a+1,c,a+1,c+1,c);
+  }
+ }
+ // The soffit and the outer skin keep independent normals; the perimeter
+ // remains behind the masonry already present on both sides.
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ g.setIndex(ix);g.computeVertexNormals();b.geom(K('plaster'),g);g.dispose();
+}
 function roof(b,K,f,w,len,eave,rise,{skipCircle=null}={}){const rows=Math.ceil(len/.58),cols=Math.ceil(w/.25),p=[];for(const side of[-1,1]){quad(p,f.p(side*w/2,eave,-len/2),f.p(0,eave+rise,-len/2),f.p(0,eave+rise,len/2),f.p(side*w/2,eave,len/2));for(let row=0;row<rows;row++)for(let j=0;j<cols/2;j++){const x=side*(j+.5)*w/cols,z=-len/2+(row+.5)*len/rows;if(skipCircle&&Math.hypot(x-skipCircle.x,z-skipCircle.z)<skipCircle.r)continue;const y=eave+rise*(1-Math.abs(x)/(w/2)),q=[];for(let a=0;a<4;a++){const t0=a*PI/4,t1=(a+1)*PI/4,r=.112,z0=z-len/rows/2,z1=z+len/rows/2;quad(q,f.p(x+Math.cos(t0)*r,y+Math.sin(t0)*r,z0),f.p(x+Math.cos(t1)*r,y+Math.sin(t1)*r,z0),f.p(x+Math.cos(t1)*r,y+Math.sin(t1)*r,z1),f.p(x+Math.cos(t0)*r,y+Math.sin(t0)*r,z1));}b.raw(K('tiles'),q,.78+noise(j*73+row)*.36);}}if(!skipCircle)b.raw(K('tiles'),p);for(const side of[-1,1]){f.box(b,K('brick'),side*(w/2+.02),eave-.12,0,.24,.22,len+.16);const p=[];p.push(...f.p(-w/2,eave,side*len/2),...f.p(w/2,eave,side*len/2),...f.p(0,eave+rise,side*len/2));b.raw(K('lime'),p);}for(let z=-len/2;z<len/2;z+=.44)b.beam(K('tiles'),f.p(0,eave+rise+.12,z),f.p(0,eave+rise+.12,Math.min(len/2,z+.46)),.14,.94,8);}
 function dome(b,K,f,y,r,h,{inside=false,octagonal=false}={}){const cols=inside?72:96,rows=inside?25:28,p=[];function at(t,a,inflate=0){const rad=Math.cos(t)*r*(octagonal?Math.cos(PI/8)/Math.cos(((a+PI/8)%(PI/4))-PI/8):1),yy=Math.sin(t)*h;return f.p(Math.cos(a)*(rad+inflate),y+yy,Math.sin(a)*(rad+inflate));}for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=i*2*PI/cols,c=(i+1)*2*PI/cols,t0=j*PI/2/rows,t1=(j+1)*PI/2/rows;quad(p,at(t0,a),at(t0,c),at(t1,c),at(t1,a));if(!inside&&j<rows-1){const seam=[];quad(seam,at(t0,a,.014),at(t0,a+.008,.014),at(t1,a+.008,.014),at(t1,a,.014));b.raw(K('blue'),seam,.68+noise(j*113+i)*.24);if(i%2===0){const edge=[];quad(edge,at(t0,a,.022),at(t0,c,.022),at(t0+.004,c,.022),at(t0+.004,a,.022));b.raw(K('blue'),edge,.58);}}}b.raw(K(inside?'plaster':'blue'),p);}
 function sail(b,K,f,y,w,d,rise){const p=[],n=14;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const at=(i,j)=>{const x=-w/2+i*w/n,z=-d/2+j*d/n;return f.p(x,y+rise*Math.sqrt(Math.max(0,1-(x/(w*.71))**2-(z/(d*.71))**2)),z);};quad(p,at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1));}b.raw(K('plaster'),p);}
@@ -325,7 +360,7 @@ export function createSangre({record,project=projectDefault,heightAt,visitData={
  const chapels=[],bayZ=[-6.35,-2.90],innerSides=[cx-naveRadius,cx+naveRadius];
  for(const side of[-1,1]){const x=cx+side*naveRadius,sf=subFrame(f,x,-4.75,side<0?-PI/2:PI/2),len=7.63,holes=bayZ.map(z=>arch(2.68,4.90,1.34).map(([u,y])=>[u+(side<0?-(z+4.75):(z+4.75)),y]));shape(b,K('capillas')('plaster'),rect(len,7.13),sf,base,0,.38,holes);for(const z of bayZ){const a=subFrame(f,x,z,PI/2);ring(b,K('arcos-capillas')('grey'),a,0,base,0,2.68,4.90,1.34,.17,.43);const chx=x+side*1.10,ch=subFrame(f,chx,z);sail(vb,V('bovedas-capillas'),ch,base+4.35,2.12,2.88,.84);chapels.push({side,center:ch.world(0,0),opening:f.p(x,base+2.45,z),normal:[Math.cos(yaw),0,-Math.sin(yaw)]});const outX=side<0?-4.56:8.23;for(const dz of[-1.65,1.65]){const mid=(x+outX)/2;f.box(b,K('contrafuertes')('plaster'),mid,base+2.65,z+dz,Math.abs(outX-x)+.25,5.3,.36);}}for(const z of[-8.26,-4.69,-1.21]){const pf=subFrame(f,x,z,side<0?-PI/2:PI/2);pilaster(b,K('pilastras'),pf,0,base,-.19,.61,6.63);}for(const yy of[6.73,6.93,7.07])f.box(b,K('cornisas')('grey'),x,base+yy,-4.70,.49,.11,7.85);}
  // Navy barrel with true intersections cut out for the transverse lunette shells.
- barrel(vb,V('boveda-nave'),subFrame(f,cx,-4.75),spring,naveRadius*2,7.63,{lunets:[-1.60,1.80]});
+ naveBarrel(vb,V('boveda-nave'),subFrame(f,cx,-4.75),spring,naveRadius,7.63,[-1.60,1.80]);
  for(const z of[-8.25,-4.68,-1.0])ring(vb,V('fajones')('grey'),f,cx,spring-3.91,z,7.82,7.82,3.91,.14,.22,false);
  // Opaque simulated windows, not openings. The 2001 section establishes two
  // per flank and the restoration photographs show the light grid with rocaille.
