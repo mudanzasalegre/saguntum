@@ -318,7 +318,27 @@
       "coordinateSourceIds": [
         "pm-catastro",
         "pm-osm"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/plaza-mayor/fotos/mercado-espacio-2011.webp",
+            "width": 880,
+            "height": 590,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Vista a pie de la Plaça Major mirando hacia Santa María. Se ven la plaza adoquinada y las casas porticadas.",
+            "caption": "Desde la plaza se ve el espacio que ocupaba el mercado y el paso resguardado de los soportales. La foto muestra el lugar en 2011, no un día de mercado histórico.",
+            "url": "https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_Major_de_Sagunt,_Camp_de_Morvedre.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "plaza-soportales",
@@ -811,7 +831,27 @@
       "coordinateSourceIds": [
         "pm-catastro",
         "pm-osm"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/plaza-mayor/fotos/almudin-2018.webp",
+            "width": 880,
+            "height": 587,
+            "kind": "documentary",
+            "dateLabel": "9 de abril de 2018",
+            "author": "Joanbanjo",
+            "alt": "Portada del Almudín y sus encuentros con los paños vecinos bajo el soportal.",
+            "caption": "En el antiguo almudín de la Plaça Major se conserva la portada del nº 17. El almacén posterior del carrer d’Abril es otro edificio y no aparece en esta imagen.",
+            "url": "https://commons.wikimedia.org/wiki/File:Portalada_de_l%27Almodi_de_Sagunt%2C_pla%C3%A7a_Major.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "plaza-forn",
@@ -1000,6 +1040,11 @@
             "label": "Ver la Plaça de la Peixateria en 1920",
             "url": "https://lafinestramedia.es/wp-content/uploads/2024/05/llibret_vila24-114-121.pdf#page=2",
             "note": "Fotografía de Sarthou Carreres, publicada por Santiago Bru i Vidal y reproducida por Carme Rosario Torrejón, figura 1. Muestra el espacio vecino, no el mercado cubierto del siglo XX."
+          },
+          {
+            "label": "Ver las fotos de la plaza de la Peixateria",
+            "url": "https://www.rutasjaumei.com/es/que-ver-en-sagunto/849/sagunto-plaza-de-la-peixcateria.php",
+            "note": "Galería de Rutas Jaume I, sin fecha de toma indicada. Es la misma plaza de la foto de 1920, no el mercado cubierto del siglo XX."
           }
         ]
       }
@@ -1059,7 +1104,27 @@
       "coordinateSourceIds": [
         "pm-catastro",
         "pm-osm"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/plaza-mayor/fotos/ayuntamiento-2011.webp",
+            "width": 760,
+            "height": 543,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Casa Consistorial de Sagunt vista desde la esquina de la Glorieta con la calle Autonomia.",
+            "caption": "El Ayuntamiento actual, en el entorno de la antigua Puerta de la Vila. La foto muestra el palacio desde la Glorieta, no la puerta medieval desaparecida.",
+            "url": "https://commons.wikimedia.org/wiki/File:Ajuntament_de_Sagunt,_Camp_de_Morverdre.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, reutilizada de la visita al Ayuntamiento"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "plaza-santa-maria",
@@ -1301,7 +1366,7 @@
             "alt": "Fachadas de las casas 45, 47, 51 y 53. El número 47 tiene balcones laterales y el 51 un cuerpo saliente con ventanas agrupadas.",
             "caption": "Las cuatro casas se muestran de frente, por número de calle.",
             "url": "https://aytosagunto.es/media/aqbhvvfn/04-95pl_tomoii_opt.pdf#page=186",
-            "sourceLabel": "Ver el Plan Especial"
+            "sourceLabel": "Ver alzados y fotos en el Plan Especial (pp. 186–189)"
           }
         ]
       }
@@ -1362,7 +1427,23 @@
       "coordinateSourceIds": [
         "pm-catastro",
         "pm-osm"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver cómo sube el carrer del Castell",
+            "url": "https://aytosagunto.es/media/hd5jihcx/sagunto-capitalculturalvalenciana.pdf#page=142",
+            "note": "Ajuntament de Sagunt, dossier Sagunt, Civitas Amabilis. Fotografía del eje de la calle; no se indica la fecha exacta de toma."
+          },
+          {
+            "label": "Ver el Museu Arqueològic en el carrer del Castell",
+            "url": "https://aytosagunto.es/media/hd5jihcx/sagunto-capitalculturalvalenciana.pdf#page=152",
+            "note": "Ajuntament de Sagunt, dossier Sagunt, Civitas Amabilis. La foto sitúa la Casa del Mestre Penya más adelante en el itinerario, no al pie de la plaza."
+          }
+        ]
+      }
     }
   ],
   "timeline": [
