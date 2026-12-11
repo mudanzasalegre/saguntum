@@ -1,0 +1,7 @@
+# Visita 14 · Las losas y el suelo del recinto alto
+
+Las fotos del [recorrido de septiembre de 2026](https://es.wikiloc.com/rutas-senderismo/sagunto-historico-casco-viejo-senda-ibera-castillo-y-teatro-romano-285934052) enseñan piezas irregulares de caliza gris, con anchos distintos y juntas visibles, sobre un suelo de gravilla más oscuro. La [Red de Juderías, p. 16 del PDF](https://caminosdesefarad.com/wp-content/uploads/2023/05/Sagunto-Portugues.pdf#page=16) y la figura 61 de la [visita documentada por Molina Soria, p. 65](https://riunet.upv.es/server/api/core/bitstreams/0605b555-9fb5-410d-9fe7-096d2c8677e4/content#page=65) corroboran que es el recinto de tumbas, no el frente de los hipogeos.
+
+Las losas dejan de usar piezas de longitud igual en cada hilera. Se conservan centros, orientación, tipología y número de losas por sepultura. Hay dos tonos de caliza desgastada y un grano más fino en el suelo y relleno de protección del recinto. Materiales procedimentales, no fotografías proyectadas. El contorno cartográfico, las tres superficies de relleno y los cortes didácticos no cambian. Son doce tumbas tipológicas, no un inventario de las tumbas fotografiadas.
+
+Las 54 comprobaciones de geometría incluyen el suelo de cada fosa con el corte abierto. [Antes y después en los visores](visita14-necropolis-losas-visores.webp). Ni se modifica la plataforma de los hipogeos ni se publica el Site.

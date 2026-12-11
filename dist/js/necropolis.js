@@ -24,7 +24,10 @@ const MATERIALS={
  innerRock:{color:'#93917e',texture:'rock',roughness:1},
  mortar:{color:'#8f8570',texture:'earth',roughness:1},
  earth:{color:'#937860',texture:'earth',roughness:1},
- graveFill:{color:'#80705b',texture:'earth',roughness:1},
+ graveFill:{color:'#817267',texture:'fineGravel',roughness:1},
+ cemeteryGravel:{color:'#8d8073',texture:'fineGravel',roughness:1},
+ lidLimestone:{color:'#adafa8',texture:'weatheredLid',roughness:1},
+ lidWarm:{color:'#b0aa9d',texture:'weatheredLid',roughness:1},
  gravel:{color:'#b6a58a',texture:'gravel',roughness:1},
  silt:{color:'#a99579',texture:'earth',roughness:1},
  dark:{color:'#5c5e51',texture:'rock',roughness:1},
@@ -40,6 +43,16 @@ function texture(kind){
  const c=document.createElement('canvas');c.width=c.height=256;const q=c.getContext('2d');q.fillStyle='#ddd8ca';q.fillRect(0,0,256,256);
  if(kind==='rock')for(let i=0;i<45;i++){const yy=i*5.8+noise(i)*2;q.beginPath();q.moveTo(0,yy);for(let x=0;x<=256;x+=8)q.lineTo(x,yy+Math.sin(x*.041+i)*1.35);q.strokeStyle='rgba(69,65,49,'+(.07+noise(i+1)*.17)+')';q.lineWidth=.4+noise(i+3)*1.5;q.stroke();}
  if(kind==='limestone')for(let i=0;i<32;i++){const x=noise(i+3)*256,y=noise(i+12)*256;q.beginPath();q.moveTo(x,y);q.lineTo(x+9+noise(i)*27,y-3+noise(i+2)*7);q.strokeStyle=i%3?'rgba(65,60,45,.10)':'rgba(255,250,228,.34)';q.lineWidth=.6+noise(i)*1.7;q.stroke();}
+ if(kind==='fineGravel')for(let i=0;i<1450;i++){
+  const x=noise(i+71)*256,y=noise(i+159)*256,r=.37+noise(i+351)*1.76;
+  q.fillStyle=i%3?'rgba(75,63,56,.20)':'rgba(242,229,210,.43)';
+  q.beginPath();q.moveTo(x-r,y-.25*r);q.lineTo(x+.1*r,y-.83*r);q.lineTo(x+r,y+.12*r);q.lineTo(x-.16*r,y+.57*r);q.closePath();q.fill();
+ }
+ if(kind==='weatheredLid')for(let i=0;i<210;i++){
+  const x=noise(i+31)*256,y=noise(i+163)*256,r=1.5+noise(i+342)*8.8;
+  q.fillStyle=i%3?'rgba(76,75,68,.10)':'rgba(251,249,230,.16)';
+  q.beginPath();q.moveTo(x-r,y);q.lineTo(x-.58*r,y-.55*r);q.lineTo(x+r,y-.29*r);q.lineTo(x+.6*r,y+.42*r);q.closePath();q.fill();
+ }
  if(kind==='wood')for(let i=0;i<80;i++){q.fillStyle='rgba(55,39,22,.08)';q.fillRect(i*3.4,0,.4+noise(i)*1.8,256);}
  for(let i=0;i<7000;i++){const light=i%3===0;q.fillStyle=(light?'rgba(255,250,229,':'rgba(51,45,32,')+(.025+noise(i+4)*.12)+')';const r=.5+noise(i+11)*(kind==='gravel'?3.5:1.45);q.fillRect(noise(i)*256,noise(i+47)*256,r,r*.7);}
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
@@ -69,7 +82,15 @@ function roughPanel(b,k,a,c,bottom,top,seed=0,rough=.055){const len=Math.hypot(c
 function scatter(b,poly,ground,holes=[],seed=0,count=110){const xs=poly.map(p=>p.x),zs=poly.map(p=>p.z),minX=Math.min(...xs),minZ=Math.min(...zs),w=Math.max(...xs)-minX,d=Math.max(...zs)-minZ;for(let i=0;i<count;i++){const x=minX+noise(seed+i)*w,z=minZ+noise(seed+i+181)*d;if(!inside({x,z},poly)||holes.some(h=>inside({x,z},h)))continue;const y=ground(x,z);if(i%9===0){const p=[];for(let n=0;n<3;n++){const a=n*PI/3+.4,r=.06+noise(i)*.1,h=.12+noise(i+12)*.15;p.push(x-Math.cos(a)*r,y,z-Math.sin(a)*r,x+Math.cos(a)*r,y,z+Math.sin(a)*r,x,y+h,z);}b.raw(key('vegetacion','contemporanea','leaf'),p,.83+noise(i)*.15);}else chipped(b,key('suelo','contemporanea','rock'),x,y,z,.06+noise(i)*.09,.035,.05+noise(i+20)*.09,seed+i,noise(i)*PI,.02);}}
 function olive(b,p,ground,seed=0){const y=ground(p.x,p.z),K=kind=>key('olivos','contemporanea',kind);b.beam(K('trunk'),[p.x,y,p.z],[p.x+.07,y+1.4,p.z],.09,8);for(let i=0;i<5;i++){const a=i*PI*2/5,tx=p.x+Math.cos(a)*.68,tz=p.z+Math.sin(a)*.68;b.beam(K('trunk'),[p.x+.04,y+.8,p.z],[tx,y+1.7,tz],.04);const g=new THREE.IcosahedronGeometry(.72,1);g.scale(1,.83,.92);b.geom(K('leaf'),g,new THREE.Matrix4().makeTranslation(tx,y+1.8,tz),.83+noise(seed+i)*.15);g.dispose();}}
 function pitPolygon(t){const{x,z,w,length}=t;return[{x:x-w*.34,z:z-length*.5},{x:x+w*.34,z:z-length*.5},{x:x+w*.50,z:z+length*.43},{x:x+w*.34,z:z+length*.5},{x:x-w*.34,z:z+length*.5},{x:x-w*.50,z:z+length*.43}];}
-function tombLids(lids,t){const n=3+t.seed%2;for(let j=0;j<n;j++){const v=j/(n-1),zz=t.z-t.length*.5+(j+.5)*t.length/n,ww=t.w*(.74+.27*v);chipped(lids,key('losas','funeraria',j%4?'limestone':'warmStone'),t.x+(noise(t.seed+j)-.5)*.08,t.y+.10,zz,ww+.24,.20+noise(t.seed+j+9)*.055,t.length/n*.97,t.seed+300+j,(noise(t.seed+j+22)-.5)*.045,.065);}}
+function tombLids(lids,t){
+ const n=3+t.seed%2,weights=Array.from({length:n},(_,i)=>.8+noise(t.seed+i*31)*.4),total=weights.reduce((a,b)=>a+b,0);let run=t.z-t.length*.50;
+ for(let j=0;j<n;j++){
+  const v=j/(n-1),span=weights[j]*t.length/total,zz=run+.5*span,ww=t.w*(.74+.27*v),seed=t.seed+300+j;
+  const kind=(t.seed+j*3)%5?'lidLimestone':'lidWarm',yaw=(noise(t.seed+j+22)-.5)*.084;
+  chipped(lids,key('losas','funeraria',kind),t.x+(noise(t.seed+j)-.5)*.09,t.y+.085,zz,ww+.20,.15+noise(t.seed+j+9)*.12,span*.954,seed,yaw,.095);
+  run+=span;
+ }
+}
 function tomb(b,lids,fill,t,closed=true){const poly=pitPolygon(t),floor=t.y-.78,K=kind=>key('fosas','funeraria',kind);surface(b,K('dark'),poly,[],floor,.85);skirt(b,K('mortar'),poly,t.y+.10,floor,.87);for(let i=0;i<poly.length;i++){const a=poly[i],c=poly[(i+1)%poly.length],len=Math.hypot(c.x-a.x,c.z-a.z),count=Math.max(1,Math.ceil(len/.44)),yaw=-Math.atan2(c.z-a.z,c.x-a.x);for(let row=0;row<3;row++)for(let j=0;j<count;j++){const f=(j+.5)/count;chipped(b,key('mamposteria','funeraria',j%3?'limestone':'warmStone'),a.x+(c.x-a.x)*f,floor+.035+row*.28,a.z+(c.z-a.z)*f,len/count*.96,.26,.22,t.seed+i*31+j+row*113,yaw,.035);}}
  surface(fill,key('rellenos','contemporanea','graveFill'),poly,[],t.y-.055,.96);
  if(closed)tombLids(lids,t);
@@ -92,7 +113,7 @@ export function createNecropolis({record={},project=projectDefault,heightAt=()=>
  const a=new Batch(),m=new Batch(),l=new Batch(),fl=new Batch(),hl=new Batch(),sec=new Batch(),sc=new Batch(),ap=new Batch(),cemHoles=tombs.map(pitPolygon);
  // A solid strip separates the illustrative cut from the grave field. Separate
  // triangulations avoid a long hole bridge crossing a neighbouring grave.
- surface(a,key('suelo','funeraria','earth'),clipAtZ(cemOutline,cem.z+3.72,true),cemHoles,cemTop,.97,.23);surface(a,key('suelo','funeraria','earth'),clipAtZ(cemOutline,cem.z+3.72,false),[sectionBox],cemTop,.97,.23);surface(ap,key('cem-apron','contemporanea','earth'),cemWindow,[cemOutline],rawTop,.97);surface(sc,key('suelo','funeraria','earth'),sectionBox,[],cemTop,.97);
+ surface(a,key('suelo','funeraria','cemeteryGravel'),clipAtZ(cemOutline,cem.z+3.72,true),cemHoles,cemTop,.97,.23);surface(a,key('suelo','funeraria','cemeteryGravel'),clipAtZ(cemOutline,cem.z+3.72,false),[sectionBox],cemTop,.97,.23);surface(ap,key('cem-apron','contemporanea','earth'),cemWindow,[cemOutline],rawTop,.97);surface(sc,key('suelo','funeraria','cemeteryGravel'),sectionBox,[],cemTop,.97);
  cemMask.floorY=Math.min(...cemWindow.map(p=>heightAt(p.x,p.z)))-1.3;
  // Grave structure exists beneath protective fills, so opening does not replace
  // painted dark polygons with a fictitious interior. Individual positions remain
