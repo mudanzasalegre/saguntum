@@ -1,0 +1,234 @@
+{
+  "scope": "04 · Calvari · casalicio de la estación XI",
+  "workerBase": "bcad827978cfc5571a7d87ff58540ed88645c039",
+  "workerTested": "f08ca748be62b3e75a7027b7a3b968ecb71cd717",
+  "moduleTested": "8e3710304cf7f5052bed49a9ae67749d73fcf80e",
+  "samePavement": {
+    "width": 529,
+    "height": 469,
+    "metres": 0.32,
+    "coverage": 10240,
+    "triangles": 1130,
+    "left": 3158,
+    "top": -648,
+    "hash": "da29c4603f546fe901d8b1a0fd95ad94c03c32cf5b0aa34dc30818d6aa0c2596"
+  },
+  "samePublicDeck": {
+    "width": 220,
+    "height": 147,
+    "metres": 0.32,
+    "coverage": 2965,
+    "triangles": 2216,
+    "left": 3229.88,
+    "top": -600,
+    "hash": "f3ac31dc99e54e6811c07285bcba680cc6f1e5049368da140bc98eeb2e190b8a"
+  },
+  "sameThresholdProfiles": 276,
+  "unrelatedMeshHashesUnchanged": 56,
+  "newNonWalkableDetail": [
+    {
+      "name": "Calvario · casalicio-xi · iiiMoulding",
+      "v": 36,
+      "walking": false
+    },
+    {
+      "name": "Calvario · casalicio-xi · iiiFloor",
+      "v": 432,
+      "walking": false
+    },
+    {
+      "name": "Calvario · casalicio-xi · limeTrim",
+      "v": 936,
+      "walking": false
+    },
+    {
+      "name": "Calvario · casalicio-xi · iiiIron",
+      "v": 360,
+      "walking": false
+    },
+    {
+      "name": "Calvario · casalicio-xi · lime",
+      "v": 36,
+      "walking": false
+    }
+  ],
+  "viewers": {
+    "atlas": {
+      "poses": {
+        "contexto": {
+          "eye": [
+            -186.10232237813003,
+            82.51069050825733,
+            104.38340811634933
+          ],
+          "target": [
+            -190.63198579422016,
+            81.77069050825732,
+            107.45289493615078
+          ],
+          "fov": 42,
+          "s": [
+            1.36,
+            5.3,
+            0.56,
+            0,
+            0,
+            -0.18,
+            42
+          ],
+          "captureDimensions": [
+            880,
+            650
+          ],
+          "pixelsAreNotIdentical": true,
+          "imagesSHA256": [
+            "7a2450388a3733b161df5875b34ba5b602a33834723215f305f84fae3f8e8d80",
+            "54ab0e9cb3bfd59cf9a8e1daa098073fad08c478e17d2c9f99a57473c56386f2"
+          ]
+        },
+        "detalle": {
+          "eye": [
+            -187.886428359552,
+            82.96069050825733,
+            105.55565631833318
+          ],
+          "target": [
+            -190.63198579422016,
+            82.35069050825733,
+            107.45289493615078
+          ],
+          "fov": 47,
+          "s": [
+            0.8,
+            3.24,
+            1.01,
+            0,
+            0,
+            0.4,
+            47
+          ],
+          "captureDimensions": [
+            880,
+            650
+          ],
+          "pixelsAreNotIdentical": true,
+          "imagesSHA256": [
+            "48239a7c9a7d0c120bcfa5899a822d261c2afb7164491688829db239aa807390",
+            "023785403e54a24f926e0f4627b5ab950c12dba9c31804baf1feb4c8a19189df"
+          ]
+        }
+      },
+      "shrine": [
+        {
+          "name": "Calvario · casalicio-xi · iiiMoulding",
+          "v": 36
+        },
+        {
+          "name": "Calvario · casalicio-xi · iiiFloor",
+          "v": 432
+        },
+        {
+          "name": "Calvario · casalicio-xi · limeTrim",
+          "v": 936
+        },
+        {
+          "name": "Calvario · casalicio-xi · iiiIron",
+          "v": 360
+        },
+        {
+          "name": "Calvario · casalicio-xi · lime",
+          "v": 36
+        }
+      ]
+    },
+    "sim": {
+      "poses": {
+        "contexto": {
+          "eye": [
+            3266.654382979566,
+            82.53213419284396,
+            -562.6976967131104
+          ],
+          "target": [
+            3262.212166574508,
+            81.79213419284395,
+            -559.4992966541162
+          ],
+          "fov": 42,
+          "s": [
+            1.36,
+            5.3,
+            0.56,
+            0,
+            0,
+            -0.18,
+            42
+          ],
+          "captureDimensions": [
+            880,
+            650
+          ],
+          "pixelsAreNotIdentical": true,
+          "imagesSHA256": [
+            "4b1e86b9d5510893eff9ca5d8b66abdc1d52003f957e74e773d41661d274a1a3",
+            "708eaabac8709a32010f9d64f60de63f1594c01f0f9d62ff66d8e22d664d5249"
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3264.903608951177,
+            82.98213419284396,
+            -561.4745700725806
+          ],
+          "target": [
+            3262.212166574508,
+            82.37213419284396,
+            -559.4992966541162
+          ],
+          "fov": 47,
+          "s": [
+            0.8,
+            3.24,
+            1.01,
+            0,
+            0,
+            0.4,
+            47
+          ],
+          "captureDimensions": [
+            880,
+            650
+          ],
+          "pixelsAreNotIdentical": true,
+          "imagesSHA256": [
+            "9087adc598ce4b392ee431c58078dce60e214529dc67c3cb3ee39cd6db0ce92a",
+            "14cae1b9509bced98444899d5c5344ea717f56affebbf61e427e6ba5cb3b9519"
+          ]
+        }
+      },
+      "shrine": [
+        {
+          "name": "Calvario · casalicio-xi · iiiMoulding",
+          "v": 36
+        },
+        {
+          "name": "Calvario · casalicio-xi · iiiFloor",
+          "v": 432
+        },
+        {
+          "name": "Calvario · casalicio-xi · limeTrim",
+          "v": 936
+        },
+        {
+          "name": "Calvario · casalicio-xi · iiiIron",
+          "v": 360
+        },
+        {
+          "name": "Calvario · casalicio-xi · lime",
+          "v": 36
+        }
+      ]
+    }
+  },
+  "sitePublished": false
+}

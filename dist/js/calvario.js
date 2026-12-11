@@ -383,7 +383,7 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
   const S=kind=>sb.key('casalicios','ceramic',kind),sg=new THREE.Group();
   sg.position.y=sy;
   const hood=arch(.58,.91).map(([u,y])=>[u,y+1.08]);
-  shape(sb,S('plaster'),rect(1.16,2.32,0,-.16),ss,0,0,.77,[hood]);
+  shape(sb,S(number===11?'lime':'plaster'),rect(1.16,2.32,0,-.16),ss,0,0,.77,[hood]);
   if(number===3){
    // The close view of III (2019) shows an off-white recess and sill with a
    // projecting brown glazed frame. Use modeled surfaces, not the photograph
@@ -427,15 +427,41 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
    }
   }else{
    shape(sb,S('shadow'),hood,ss,0,.26,.025);
-   ceramic(sb,S,ss,0,1.15,.22,.48,.64,number);
+   if(number===11){
+    // No reliable view of the individual azulejos: keep a pale backing
+    // without assigning a figurative image or fake inscription.
+    const D=k=>sb.key('casalicio-xi','ceramic',k);
+    ss.box(sb,D('iiiMoulding'),0,1.44,.22,.508,.645,.055);
+    for(let i=0;i<3;i++)for(let j=0;j<4;j++){
+     ss.box(sb,D('iiiFloor'),(i-1)*.153,1.44+(j-1.5)*.148,.188,.150,.145,.024,0,.83+noise(i*117+j*29)*.12);
+    }
+   }else ceramic(sb,S,ss,0,1.15,.22,.48,.64,number);
   }
-  for(let j=-2;j<=2;j++){
-   const u=j*.10,cap=1.70+Math.sqrt(.29*.29-u*u);
-   ss.box(sb,number===3?sb.key('casalicio-iii','ceramic','iiiIron'):S('metal'),u,(1.09+cap)/2,number===3?-.405:-.34,.014,cap-1.09,.018);
+  if(number===11){
+   // The front photograph at XI shows a pale arch around the grille and
+   // a tight cap with an outward lip; the footprint is not surveyed.
+   const D=k=>sb.key('casalicio-xi','ceramic',k);
+   archRing(sb,D('limeTrim'),frame(x,z,ss.yaw),.58,.91,1.08,.031,.040,-.389);
+   ss.box(sb,D('limeTrim'),0,1.074,-.395,.658,.063,.17);
+   for(let j=-3;j<=3;j++){
+    const u=j*.071,cap=1.7+Math.sqrt(.282*.282-u*u);
+    ss.box(sb,D('iiiIron'),u,(1.093+cap)/2,-.400,.012,cap-1.093,.019);
+   }
+   for(const y of[1.23,1.45,1.67])ss.box(sb,D('iiiIron'),0,y,-.404,.552,.012,.017);
+  }else{
+   for(let j=-2;j<=2;j++){
+    const u=j*.10,cap=1.70+Math.sqrt(.29*.29-u*u);
+    ss.box(sb,number===3?sb.key('casalicio-iii','ceramic','iiiIron'):S('metal'),u,(1.09+cap)/2,number===3?-.405:-.34,.014,cap-1.09,.018);
+   }
+   ss.box(sb,number===3?sb.key('casalicio-iii','ceramic','iiiIron'):S('metal'),0,1.55,number===3?-.405:-.34,.57,.018,.018);
   }
-  ss.box(sb,number===3?sb.key('casalicio-iii','ceramic','iiiIron'):S('metal'),0,1.55,number===3?-.405:-.34,.57,.018,.018);
   ss.box(sb,S('stone'),0,.12,0,1.27,.27,.86);
-  ss.box(sb,S('joint'),0,2.21,0,1.27,.12,.90);
+  if(number===11){
+   const D=k=>sb.key('casalicio-xi','ceramic',k);
+   ss.box(sb,D('limeTrim'),0,2.19,0,1.24,.052,.864);
+   ss.box(sb,D('limeTrim'),0,2.245,0,1.305,.056,.941);
+   ss.box(sb,D('lime'),0,2.285,0,1.27,.025,.901);
+  }else ss.box(sb,S('joint'),0,2.21,0,1.27,.12,.90);
   const roof=[],corners=[[-.65,-.48],[.65,-.48],[.65,.48],[-.65,.48]];
   for(let j=0;j<4;j++){const [u,v]=corners[j],[uu,vv]=corners[(j+1)%4];roof.push(...ss.p(u,2.27,v),...ss.p(uu,2.27,vv),...ss.p(0,2.78,0));}
   sb.raw(S('whiteStone'),roof,.91);cross(sb,S('metal'),ss,0,2.78,0,.27);
