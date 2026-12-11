@@ -310,7 +310,15 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "route"
+      "readingLayer": "route",
+      "relatedPlaces": [
+        {
+          "place": "juderia",
+          "stop": "juderia-memoria",
+          "label": "Volver a la última parada de la Judería",
+          "note": "Regresa al Portalet de la Sang, donde acaba la visita 03."
+        }
+      ]
     },
     {
       "id": "calvario-escalinata",

@@ -560,7 +560,23 @@
       "coordinateSourceIds": [
         "jd-osm",
         "jd-catastro"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la fachada de Rams 1 en la ficha histórica",
+            "url": "https://aytosagunto.es/media/vn4fu3et/04-95pl_tomoiv_opt.pdf#page=93",
+            "note": "Catálogo del Ajuntament de Sagunt, tomo IV, p. 93. La ficha incluye una foto de la fachada; fecha de toma no indicada. No se difunde una copia."
+          },
+          {
+            "label": "Comparar el mismo frente fotografiado en 2014",
+            "url": "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=3557210YJ3935H",
+            "note": "Dirección General del Catastro, 30 de junio de 2014. Se distinguen el arco, las rejas y los huecos en la parte alta. Foto del caserío, no de un taller medieval."
+          }
+        ]
+      }
     },
     {
       "id": "juderia-antigons",
@@ -1321,7 +1337,46 @@
       "coordinateSourceIds": [
         "jd-osm",
         "jd-catastro"
-      ]
+      ],
+      "relatedPlaces": [
+        {
+          "place": "calvario",
+          "stop": "calvario-acceso",
+          "label": "Siguiente visita · 04 El Calvario",
+          "note": "Abre la parada del portal de entrada y su plaza. Es un salto de la visita virtual."
+        }
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/juderia/fotos/portalet-frontal-2011.webp",
+            "width": 840,
+            "height": 630,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Portalet de la Sang visto de frente desde el carrer del Castell.",
+            "caption": "El final del recorrido vuelve al mismo Portalet. La toma de 2011 permite compararlo con la señalización incorporada en 2020.",
+            "url": "https://commons.wikimedia.org/wiki/File:Portalet_de_la_Sang%2C_Sagunt%2C_Pa%C3%ADs_Valenci%C3%A0.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver el mismo Portalet en una foto de archivo (publicada en 2003)",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/409_06_la_juderia_de_morvedre.pdf#page=9",
+            "note": "ARSE 37, artículo de Manuel Civera i Gómez, p. 73. Fecha de toma y autor de la foto no indicados. Se ve el acceso antes de la placa de bronce de la Red de Juderías."
+          },
+          {
+            "label": "Ver el Portalet durante la señalización de 2020",
+            "url": "https://aytosagunto.es/media/lgchv10n/30c_rp-red-juderias-espana-135.jpg",
+            "note": "Ajuntament de Sagunt, campaña municipal de julio de 2020. Se enlaza la toma original; no se copia al Atlas."
+          }
+        ]
+      }
     }
   ],
   "timeline": [
