@@ -496,6 +496,13 @@
           "confidence": "documented"
         },
         {
+          "text": "Una doble pareja de falsas ventanas rectangulares remata los lunetos laterales de la nave. El informe de 2001 las distingue del ventanal abierto del crucero.",
+          "sourceIds": [
+            "sg-libro2001"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "La Cofradía fecha el pavimento de mármol en 1969.",
           "sourceIds": [
             "sg-cofradia"
@@ -503,8 +510,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue las pilastras, la cornisa y las aberturas laterales.",
-      "modelNote": "Las proporciones se contrastan con planta y cortes publicados. El despiece y las vetas del pavimento son una aproximación visual.",
+      "lookFor": "Fíjate en las pilastras grises y en las falsas ventanas con cuadrícula, por encima de la cornisa. No abren al exterior como el ventanal del crucero.",
+      "modelNote": "Las proporciones se contrastan con planta y cortes publicados. El despiece y las vetas del pavimento son una aproximación visual. Se reproduce el contraste de la cuadrícula y las rocallas sobre muro macizo; el dibujo exacto de la yesería se interpreta.",
       "sourceIds": [
         "sg-libro2001",
         "sg-cofradia",
@@ -531,6 +538,11 @@
             "label": "Ver la nave desde los pies hacia el altar",
             "url": "https://semanasantasagunto.com/wp-content/uploads/2019/12/ermita02-800x450.jpg",
             "note": "Galería de la Cofradía. Se ven las pilastras, el suelo claro y los laterales; fecha de toma no indicada."
+          },
+          {
+            "label": "Comparar el enmarcado de las ventanas y su rocalla",
+            "url": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=132",
+            "note": "Mayoralía 2001, página impresa 133. Usar las tres fotografías superiores, de la Sangre; las dos inferiores son de San Martín de Valencia. La de la derecha arriba es la ventana de los pies."
           }
         ]
       }

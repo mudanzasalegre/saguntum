@@ -8,7 +8,7 @@ const geo=p=>[-.278+p.x/LON,39.679-p.z/111320];
 const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const sangrePeriods=[{id:'exterior',label:'Plaza y fachada barroca',color:'#d7b36b'},{id:'architecture',label:'Cruz latina y espacio interior',color:'#b6c593'},{id:'art',label:'Arte y devoción',color:'#c99bba'},{id:'memory',label:'Cofradía, archivo y museo',color:'#7fb7c4'},{id:'context',label:'Restauración y entorno',color:'#80aa85'}];
 const PERIODS=Object.fromEntries(sangrePeriods.map(p=>[p.id,p.color]));
-const DEFS={plasterGeom:{color:'#a7aaa9',roughness:.93,map:'plaster'},plasterRelief:{color:'#c6c8c8',roughness:.94,map:'plaster'},presbOpal:{color:'#fff2d6',roughness:.36},presbBrown:{color:'#ffffff',roughness:.71,map:'presbBrown'},presbLip:{color:'#ddd5bf',roughness:.60,map:'marble'},presbSide:{color:'#ccc8bf',roughness:.56,map:'marble'},retabloVerde:{color:'#546a60',roughness:.62,map:'marble'},retabloFondo:{color:'#ad9267',roughness:.72,map:'marble'},bellBrick:{color:'#b8a18a',roughness:.98,map:'brick'},bellYoke:{color:'#673936',roughness:.88},rodenoEscalera:{color:'#ffffff',roughness:1,map:'rodenoEscalera'},chapaCruz:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaCruz'},chapaPaloma:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaPaloma'},marcoVentanaHoja:{color:'#a59d84',roughness:.76,metalness:.24},huecoVentanaHoja:{color:'#272926',roughness:.95},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a8a59b',roughness:.98,map:'stone'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#887d57',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#a99c8b',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#73533b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
+const DEFS={lunettePanel:{color:'#c6bea9',roughness:.99},lunetteGrid:{color:'#6b6251',roughness:.92},plasterGeom:{color:'#a7aaa9',roughness:.93,map:'plaster'},plasterRelief:{color:'#c6c8c8',roughness:.94,map:'plaster'},presbOpal:{color:'#fff2d6',roughness:.36},presbBrown:{color:'#ffffff',roughness:.71,map:'presbBrown'},presbLip:{color:'#ddd5bf',roughness:.60,map:'marble'},presbSide:{color:'#ccc8bf',roughness:.56,map:'marble'},retabloVerde:{color:'#546a60',roughness:.62,map:'marble'},retabloFondo:{color:'#ad9267',roughness:.72,map:'marble'},bellBrick:{color:'#b8a18a',roughness:.98,map:'brick'},bellYoke:{color:'#673936',roughness:.88},rodenoEscalera:{color:'#ffffff',roughness:1,map:'rodenoEscalera'},chapaCruz:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaCruz'},chapaPaloma:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaPaloma'},marcoVentanaHoja:{color:'#a59d84',roughness:.76,metalness:.24},huecoVentanaHoja:{color:'#272926',roughness:.95},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a8a59b',roughness:.98,map:'stone'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#887d57',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#a99c8b',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#73533b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
 function texture(type){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
  // Original rodeno texture. A tread and the strip immediately below its
  // nosing share the same joints, even at the curved corners. Atlas pixels
@@ -327,8 +327,40 @@ export function createSangre({record,project=projectDefault,heightAt,visitData={
  // Navy barrel with true intersections cut out for the transverse lunette shells.
  barrel(vb,V('boveda-nave'),subFrame(f,cx,-4.75),spring,naveRadius*2,7.63,{lunets:[-1.60,1.80]});
  for(const z of[-8.25,-4.68,-1.0])ring(vb,V('fajones')('grey'),f,cx,spring-3.91,z,7.82,7.82,3.91,.14,.22,false);
- // Rectangular false windows and restrained plaster mouldings under the lunets.
- for(const side of[-1,1]){f.box(b,K('muros-altos')('plaster'),cx+side*4.13,base+8.36,-4.75,.42,2.46,7.63);for(const z of bayZ){const wf=subFrame(f,cx+side*3.86,z,side<0?-PI/2:PI/2);wf.box(b,K('lunetos')('smoke'),0,base+8.12,0,1.35,1.15,.035);for(const sx of[-1,1])wf.box(b,K('lunetos')('plaster'),sx*.74,base+8.12,-.03,.12,1.39,.10);for(const yy of[7.46,8.78])wf.box(b,K('lunetos')('plaster'),0,base+yy,-.03,1.60,.13,.10);torus(b,K('lunetos')('plaster'),wf,0,base+9.02,-.07,.21,.05,1,.55);}}
+ // Opaque simulated windows, not openings. The 2001 section establishes two
+ // per flank and the restoration photographs show the light grid with rocaille.
+ // Model the reading of the restored ornament, not the lost precise stucco relief.
+ for (const side of [-1,1]) {
+  f.box(b,K('muros-altos')('plaster'),cx+side*4.13,base+8.36,-4.75,.42,2.46,7.63);
+  for (const [i,z] of bayZ.entries()) {
+   const wf=subFrame(f,cx+side*3.86,z,side<0?-PI/2:PI/2);
+   const L=K('lunetos'),y=base+8.12,hw=.617,hh=.67;
+   const ground=(i===0?1:1.13), frame=-.038;
+   // The pale opaque surface is in front of the solid wall and behind the grid.
+   wf.box(b,L('lunettePanel'),0,y,-.009,hw*2,hh*2,.021);
+   for (const s of [-1,1]) {
+    wf.box(b,L('plasterGeom'),s*(hw+.064),y,-.038,.106,hh*2+.18,.080);
+    wf.box(b,L('lunetteGrid'),s*hw,y,frame,.022,hh*2+.03,.019);
+    wf.box(b,L('plasterGeom'),0,y+s*(hh+.063),-.038,hw*2+.235,.104,.080);
+    wf.box(b,L('lunetteGrid'),0,y+s*hh,frame,hw*2+.034,.024,.019);
+   }
+   for(let c=1;c<5;c++)wf.box(b,L('lunetteGrid'),(c/5*2-1)*hw,y,frame,.019,hh*2,.020);
+   for(let r=1;r<6;r++)wf.box(b,L('lunetteGrid'),0,y+(r/6*2-1)*hh,frame,hw*2,.019,.020);
+   const curve=(coords,r,kind='plasterRelief')=>{
+    for(let j=1;j<coords.length;j++){const [x0,h0]=coords[j-1],[x1,h1]=coords[j];b.beam(L(kind),wf.p(x0*ground,y+h0,-.091),wf.p(x1*ground,y+h1,-.091),r,1,7);}
+   };
+   for(const s of [-1,1]){
+    curve([[.68,.67],[.76,.75],[.69,.84],[.58,.85],[.46,.90],[.36,1.01],[.22,.96],[.13,1.07],[0,1.05]].map(([x,h])=>[s*x,h]),.028);
+    curve([[.72,-.70],[.89,-.64],[.96,-.50],[.92,-.42],[.83,-.44],[.81,-.53],[.89,-.56]].map(([x,h])=>[s*x,h]),.036);
+    curve([[.88,-.73],[.78,-.77],[.69,-.88],[.58,-.92],[.46,-.84],[.33,-.94],[.17,-.99],[0,-1.00]].map(([x,h])=>[s*x,h]),.032,'plasterGeom');
+    curve([[.78,-.67],[.72,-.74],[.63,-.83],[.51,-.85],[.42,-.80],[.28,-.88],[.14,-.94],[0,-.94]].map(([x,h])=>[s*x,h]),.028);
+   }
+   for(let k=-2;k<=2;k++){
+    const u=k*.057,v=-.873+Math.abs(k)*.017;
+    ellipsoid(b,L('plasterRelief'),wf.p(u,y+v,-.098),[.044,.086-Math.abs(k)*.013,.028],k+19,0);
+   }
+  }
+ }
  // Transept, four great arches, pendentives and the double-shell dome.
  const crossingRadius=4.25,archHeight=11.0,crossingFrames=[subFrame(f,cx,cz-crossingRadius),subFrame(f,cx,cz+crossingRadius),subFrame(f,cx-crossingRadius,cz,PI/2),subFrame(f,cx+crossingRadius,cz,PI/2)];
  crossingFrames.forEach((cf,i)=>{ring(b,K('arcos-torales')('grey'),cf,0,base,0,7.85,archHeight,3.925,.26,.50);for(const side of[-1,1])pilaster(b,K('pilastras-crucero'),cf,side*4.18,base,-.08,.72,6.63);});

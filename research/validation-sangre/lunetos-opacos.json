@@ -1,0 +1,309 @@
+{
+  "scope": "Cuatro ventanas simuladas sobre los muros altos (no aberturas ni luces); el resto del modelo se mantiene.",
+  "source": {
+    "text": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=127",
+    "photographs": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=132",
+    "drawings": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=166"
+  },
+  "desktop": {
+    "atlas": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "nave": {
+          "eye": [
+            53.6908252056105,
+            66.95,
+            86.79634419398091
+          ],
+          "target": [
+            57.755571929805164,
+            72.93,
+            87.60122559403236
+          ],
+          "fov": 68,
+          "s": [
+            0,
+            2,
+            1.67,
+            0.6,
+            6.1,
+            7.65,
+            68
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 10335
+        },
+        "luneto_cabecera": {
+          "eye": [
+            56.61497874530062,
+            69.88,
+            89.53097873561855
+          ],
+          "target": [
+            58.4399167354004,
+            73.38,
+            84.38498987707149
+          ],
+          "fov": 42,
+          "s": [
+            -1.6,
+            5.67,
+            4.6,
+            3.86,
+            5.67,
+            8.1,
+            42
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 23564
+        },
+        "luneto_pies": {
+          "eye": [
+            54.382817446366,
+            69.88,
+            85.50326773114735
+          ],
+          "target": [
+            52.608015115334894,
+            73.38,
+            90.50788326940466
+          ],
+          "fov": 42,
+          "s": [
+            1.45,
+            2.22,
+            4.6,
+            -3.86,
+            2.22,
+            8.1,
+            42
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 19747
+        }
+      }
+    },
+    "sim": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "nave": {
+          "eye": [
+            3506.19948440425,
+            66.95,
+            -587.5210520525392
+          ],
+          "target": [
+            3510.2934174644133,
+            72.93,
+            -586.8419963326683
+          ],
+          "fov": 68,
+          "s": [
+            0,
+            2,
+            1.67,
+            0.6,
+            6.1,
+            7.65,
+            68
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 13137
+        },
+        "luneto_cabecera": {
+          "eye": [
+            3509.209902015345,
+            69.88,
+            -584.8829884273664
+          ],
+          "target": [
+            3510.881191767022,
+            73.38,
+            -590.0700048605097
+          ],
+          "fov": 42,
+          "s": [
+            -1.6,
+            5.67,
+            4.6,
+            3.86,
+            5.67,
+            8.1,
+            42
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 29797
+        },
+        "luneto_pies": {
+          "eye": [
+            3506.8531447150854,
+            69.88,
+            -588.8315338177117
+          ],
+          "target": [
+            3505.227769517026,
+            73.38,
+            -583.7870178360284
+          ],
+          "fov": 42,
+          "s": [
+            1.45,
+            2.22,
+            4.6,
+            -3.86,
+            2.22,
+            8.1,
+            42
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 24892
+        }
+      }
+    }
+  },
+  "worker": {
+    "otherSameRecords": 161,
+    "publicWalkingSurfacesAdded": 0,
+    "allLunetteMaterialsOpaque": true,
+    "materials": {
+      "lunettePanel": {
+        "color": "#c6bea9",
+        "vertices": 144
+      },
+      "plasterGeom": {
+        "color": "#a7aaa9",
+        "vertices": 5280
+      },
+      "lunetteGrid": {
+        "color": "#6b6251",
+        "vertices": 1872
+      },
+      "plasterRelief": {
+        "color": "#c6c8c8",
+        "vertices": 18912
+      }
+    }
+  },
+  "guide": {
+    "plan": {
+      "stops": 16,
+      "embeddedImagesByStop": {
+        "sangre-conjunto": "fachada-noche-2024-icorresa.webp",
+        "sangre-plaza": "plaza-y-fachada-2017-vinolas.webp",
+        "sangre-escalinata": "escalinata-2011-joanbanjo.webp",
+        "sangre-portada": "portada-2017-vinolas.webp",
+        "sangre-espadana": "espadana-y-alzado-2011-joanbanjo.webp",
+        "sangre-cupula": "cupula-interior-2024-icorresa.webp",
+        "sangre-conservacion": "cupula-exterior-2011-joanbanjo.webp"
+      },
+      "sourceLinksByStop": {
+        "sangre-conjunto": 1,
+        "sangre-espadana": 1,
+        "sangre-nave": 2,
+        "sangre-capillas": 1,
+        "sangre-crucero": 1,
+        "sangre-pechinas": 1,
+        "sangre-presbiterio": 3,
+        "sangre-veracruz": 1,
+        "sangre-sacristia": 1,
+        "sangre-museo": 1,
+        "sangre-conservacion": 1,
+        "sangre-entorno": 1
+      },
+      "loadsOnDemand": true,
+      "externalPhotoRequests": 0,
+      "pageErrors": []
+    },
+    "mobile": {
+      "stops": 16,
+      "embeddedImagesByStop": {
+        "sangre-conjunto": "fachada-noche-2024-icorresa.webp",
+        "sangre-plaza": "plaza-y-fachada-2017-vinolas.webp",
+        "sangre-escalinata": "escalinata-2011-joanbanjo.webp",
+        "sangre-portada": "portada-2017-vinolas.webp",
+        "sangre-espadana": "espadana-y-alzado-2011-joanbanjo.webp",
+        "sangre-cupula": "cupula-interior-2024-icorresa.webp",
+        "sangre-conservacion": "cupula-exterior-2011-joanbanjo.webp"
+      },
+      "sourceLinksByStop": {
+        "sangre-conjunto": 1,
+        "sangre-espadana": 1,
+        "sangre-nave": 2,
+        "sangre-capillas": 1,
+        "sangre-crucero": 1,
+        "sangre-pechinas": 1,
+        "sangre-presbiterio": 3,
+        "sangre-veracruz": 1,
+        "sangre-sacristia": 1,
+        "sangre-museo": 1,
+        "sangre-conservacion": 1,
+        "sangre-entorno": 1
+      },
+      "loadsOnDemand": true,
+      "externalPhotoRequests": 0,
+      "pageErrors": []
+    }
+  },
+  "mobileFallback": {
+    "geometryRetained": "2e3286df5e138b124490d11408dbf2abd04b058d",
+    "scope": "Malla exterior simplificada conservada. El detalle de los lunetos y la sección completa no se exponen en la alternativa ligera; el texto y su referencia sí."
+  }
+}
