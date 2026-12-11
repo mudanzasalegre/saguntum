@@ -89,3 +89,5 @@ Esta es una maqueta documentada, no un levantamiento topográfico o fotogramétr
 - [Encuentro de Autonomia con la Plaça Major](sagunto-miniatura/visita02-autonomia8-encuentro-plaza.md): continuidad adoquinada entre la calle y la plaza, con la rasante original.
 
 - [Pavimento de entrada a los soportales](sagunto-miniatura/visita02-almudin-atrio.md): desaparece la cuña desnuda del nº 16 sin cambiar los umbrales ni la puerta.
+
+- [Banda adoquinada al oeste](sagunto-miniatura/visita02-soportales-oeste.md): se completa el pavimento de los números 14 y 15, conservando el suelo de los soportales.

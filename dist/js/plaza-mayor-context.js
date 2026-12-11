@@ -334,6 +334,21 @@ function almudinSquareApron(core,project){
  return [move(a,.050),move(b,.050),move(c,.050),move(c,3.8),move(b,3.8),move(a,3.8)];
 }
 
+// The mapped west boundary already meets number 14 at its southern
+// corner. Close only the taper out to the actual fronts of 14 and 15.
+function almudinWestApron(core,square,project){
+ if(!square)return null;
+ const body=id=>clean(core.find(r=>r.id===id)?.coordinates,project);
+ const n14=body('844866518'),n15=body('844866519');
+ if(n14.length!==14||n15.length!==16)return null;
+ const dist=(u,v)=>Math.hypot(u.x-v.x,u.z-v.z),p=n14[0],joint=n14[1],tip=n15[1];
+ const edge=clean(square.coordinates,project);
+ if(dist(joint,n15[0])>.08||!edge.some(q=>dist(q,p)<.04))return null;
+ const d=dist(p,tip);if(d<11||d>17)return null;
+ const nx=(p.z-tip.z)/d,nz=(tip.x-p.x)/d,shift=(u,m)=>({x:u.x+nx*m,z:u.z+nz*m});
+ return [shift(p,.050),shift(joint,.050),shift(tip,.050),shift(tip,3.8),shift(joint,3.8),shift(p,3.8)];
+}
+
 export function createPlazaMayorContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={}}={}){
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.plazaOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[],areaPavedRoadIds=new Set((contextData.areaPavedRoadIds||[]).map(String));
@@ -517,7 +532,8 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
   const a8Route=sourceRoads.find(r=>String(r.id)==='1365045255'),a8Rims=autonomia8Approaches(sourcePolygons,a8Route,project);
   const squareApron=autonomia8SquareApron(sourcePolygons,a8Route,sourceSurfaces.find(s=>s.id==='plaza-pavimento-0'),project);
   const galleryApron=almudinSquareApron(contextData.coreBuildings||[],project);
-  const a8Bounds=[...a8Rims,...(squareApron?[squareApron]:[]),...(galleryApron?[galleryApron]:[])].map(polygonBounds),rimsOverlap=p=>{
+  const westApron=almudinWestApron(contextData.coreBuildings||[],sourceSurfaces.find(s=>s.id==='plaza-pavimento-0'),project);
+  const a8Bounds=[...a8Rims,...[squareApron,galleryApron,westApron].filter(Boolean)].map(polygonBounds),rimsOverlap=p=>{
    if(!a8Bounds.length)return false;
    const q=polygonBounds(p);return a8Bounds.some(b=>!(q.x1<b.x0||q.x0>b.x1||q.z1<b.z0||q.z0>b.z1));
   },a8RoadMasks=[];
@@ -562,9 +578,9 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
     for(const t of triangles(p))owned.push({p:t,bounds:polygonBounds(t)});
    }
   }
-  if(galleryApron){
-   const b=batchFor('plaza-almudin-atrio');
-   for(const base of triangles(galleryApron))for(const p of uncoveredRoadCell(base,owned)){
+  for(const [apron,id] of [[galleryApron,'plaza-almudin-atrio'],[westApron,'plaza-almudin-oeste']])if(apron){
+   const b=batchFor(id);
+   for(const base of triangles(apron))for(const p of uncoveredRoadCell(base,owned)){
     paving.triangulate(p,[],(a,c,d)=>b.triangle('setts',a,c,d,'#ffffff'));
     for(const t of triangles(p))owned.push({p:t,bounds:polygonBounds(t)});
    }
