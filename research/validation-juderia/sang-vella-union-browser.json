@@ -1,0 +1,718 @@
+{
+  "comparisonBase": "143381616db5041448951d16934f24afec87e0e4",
+  "thresholdBaseline": "8f3e81352226dee12fab57a18ded55ef9d8611d4 (material-only child has byte-identical entire walking raster)",
+  "viewer": "running WebGL2 Simulator and native Worker",
+  "thresholdUnchanged": [
+    {
+      "x": 3452.0206,
+      "z": -582.0367,
+      "safe": true,
+      "feet": 61.13,
+      "grade": 60.99713500000001,
+      "pavement": 61.13,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.2107,
+      "z": -582.099,
+      "safe": true,
+      "feet": 61.120000000000005,
+      "grade": 60.9901,
+      "pavement": 61.120000000000005,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.4483,
+      "z": -582.1767,
+      "safe": true,
+      "feet": 61.09,
+      "grade": 60.982330000000005,
+      "pavement": 61.09,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.6099,
+      "z": -582.2296,
+      "safe": true,
+      "feet": 61.08,
+      "grade": 60.97704,
+      "pavement": 61.08,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.7144,
+      "z": -582.2639,
+      "safe": true,
+      "feet": 61.08,
+      "grade": 60.97361,
+      "pavement": 61.08,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.8284,
+      "z": -582.3012,
+      "safe": true,
+      "feet": 61.08,
+      "grade": 60.96988,
+      "pavement": 61.08,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.9425,
+      "z": -582.3385,
+      "safe": true,
+      "feet": 61.08,
+      "grade": 60.966150000000006,
+      "pavement": 61.08,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.047,
+      "z": -582.3727,
+      "safe": true,
+      "feet": 61.08,
+      "grade": 60.96273,
+      "pavement": 61.08,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.2086,
+      "z": -582.4256,
+      "safe": true,
+      "feet": 61.08,
+      "grade": 60.95744,
+      "pavement": 61.08,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.4462,
+      "z": -582.5034,
+      "safe": true,
+      "feet": 61.050000000000004,
+      "grade": 60.949659999999994,
+      "pavement": 61.050000000000004,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.6363,
+      "z": -582.5656,
+      "safe": true,
+      "feet": 61.050000000000004,
+      "grade": 60.94344,
+      "pavement": 61.050000000000004,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.1762,
+      "z": -581.5615,
+      "safe": true,
+      "feet": 61.160000000000004,
+      "grade": 61.04385,
+      "pavement": 61.160000000000004,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.3663,
+      "z": -581.6238,
+      "safe": true,
+      "feet": 61.14,
+      "grade": 61.037620000000004,
+      "pavement": 61.14,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.6039,
+      "z": -581.7016,
+      "safe": true,
+      "feet": 61.14,
+      "grade": 61.02984000000001,
+      "pavement": 61.14,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.7654,
+      "z": -581.7544,
+      "safe": true,
+      "feet": 61.14,
+      "grade": 61.02456,
+      "pavement": 61.14,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.87,
+      "z": -581.7887,
+      "safe": true,
+      "feet": 61.14,
+      "grade": 61.02113000000001,
+      "pavement": 61.14,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.984,
+      "z": -581.826,
+      "safe": true,
+      "feet": 61.11,
+      "grade": 61.0174,
+      "pavement": 61.11,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.098,
+      "z": -581.8633,
+      "safe": true,
+      "feet": 61.11,
+      "grade": 61.013670000000005,
+      "pavement": 61.11,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.2026,
+      "z": -581.8976,
+      "safe": true,
+      "feet": 61.11,
+      "grade": 61.01024,
+      "pavement": 61.11,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.3641,
+      "z": -581.9504,
+      "safe": true,
+      "feet": 61.11,
+      "grade": 61.00496000000001,
+      "pavement": 61.11,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.6017,
+      "z": -582.0282,
+      "safe": true,
+      "feet": 61.11,
+      "grade": 60.99718000000001,
+      "pavement": 61.11,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.7918,
+      "z": -582.0905,
+      "safe": true,
+      "feet": 61.11,
+      "grade": 60.99095,
+      "pavement": 61.11,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.3317,
+      "z": -581.0864,
+      "safe": true,
+      "feet": 61.21,
+      "grade": 61.09136,
+      "pavement": 61.21,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.5218,
+      "z": -581.1486,
+      "safe": true,
+      "feet": 61.21,
+      "grade": 61.08514,
+      "pavement": 61.21,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.7594,
+      "z": -581.2264,
+      "safe": true,
+      "feet": 61.17,
+      "grade": 61.07736,
+      "pavement": 61.17,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3452.921,
+      "z": -581.2793,
+      "safe": true,
+      "feet": 61.17,
+      "grade": 61.07207,
+      "pavement": 61.17,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.0255,
+      "z": -581.3135,
+      "safe": true,
+      "feet": 61.17,
+      "grade": 61.068650000000005,
+      "pavement": 61.17,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.1396,
+      "z": -581.3508,
+      "safe": true,
+      "feet": 61.17,
+      "grade": 61.06492,
+      "pavement": 61.17,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.2536,
+      "z": -581.3881,
+      "safe": true,
+      "feet": 61.17,
+      "grade": 61.06119,
+      "pavement": 61.17,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.3581,
+      "z": -581.4224,
+      "safe": true,
+      "feet": 61.17,
+      "grade": 61.05776,
+      "pavement": 61.17,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.5197,
+      "z": -581.4753,
+      "safe": true,
+      "feet": 61.15,
+      "grade": 61.050250000000005,
+      "pavement": 61.15,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.7573,
+      "z": -581.553,
+      "safe": true,
+      "feet": 61.13,
+      "grade": 61.034485,
+      "pavement": 61.13,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3453.9474,
+      "z": -581.6153,
+      "safe": true,
+      "feet": 61.120000000000005,
+      "grade": 61.021865000000005,
+      "pavement": 61.120000000000005,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    }
+  ],
+  "marginLive": [
+    {
+      "x": 3441.876,
+      "z": -579.818,
+      "safe": true,
+      "feet": 62.14,
+      "grade": 62.0335,
+      "pavement": 62.14,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3442.496,
+      "z": -579.728,
+      "safe": true,
+      "feet": 62.08,
+      "grade": 61.9664,
+      "pavement": 62.08,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3443.336,
+      "z": -579.578,
+      "safe": true,
+      "feet": 61.97,
+      "grade": 61.86290000000004,
+      "pavement": 61.97,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3444.206,
+      "z": -579.558,
+      "safe": true,
+      "feet": 61.92,
+      "grade": 61.778099999999995,
+      "pavement": 61.92,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3445.036,
+      "z": -579.538,
+      "safe": true,
+      "feet": 61.88,
+      "grade": 61.7406,
+      "pavement": 61.88,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3446.376,
+      "z": -579.428,
+      "safe": true,
+      "feet": 61.800000000000004,
+      "grade": 61.676799999999986,
+      "pavement": 61.800000000000004,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3447.366,
+      "z": -579.558,
+      "safe": true,
+      "feet": 61.7,
+      "grade": 61.55180000000001,
+      "pavement": 61.7,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    },
+    {
+      "x": 3447.846,
+      "z": -579.578,
+      "safe": true,
+      "feet": 61.58,
+      "grade": 61.49980000000001,
+      "pavement": 61.58,
+      "land": true,
+      "buildings": true,
+      "network": true,
+      "physical": true
+    }
+  ],
+  "nativeBefore": {
+    "rgb": [
+      {
+        "name": "Pavimento · memoria · setts-castell",
+        "kind": "paving",
+        "faces": 107,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento · sang-vella · setts-sang",
+        "kind": "paving",
+        "faces": 229,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento · portalet · setts-castell",
+        "kind": "paving",
+        "faces": 74,
+        "texture": [
+          512,
+          512
+        ]
+      }
+    ],
+    "stats": {
+      "width": 438,
+      "height": 675,
+      "metres": 0.32,
+      "coverage": 28494,
+      "triangles": 3409,
+      "left": 3337,
+      "top": -673,
+      "hash": "158be926aaf2658fa5645c3343c1ae413f185cfcf817b96627fb5019089ff972"
+    },
+    "samples": [
+      {
+        "local": [
+          -10.7,
+          92.88
+        ],
+        "ground": null
+      },
+      {
+        "local": [
+          -10.08,
+          92.97
+        ],
+        "ground": null
+      },
+      {
+        "local": [
+          -9.24,
+          93.12
+        ],
+        "ground": null
+      },
+      {
+        "local": [
+          -8.37,
+          93.14
+        ],
+        "ground": null
+      },
+      {
+        "local": [
+          -7.54,
+          93.16
+        ],
+        "ground": null
+      },
+      {
+        "local": [
+          -6.2,
+          93.27
+        ],
+        "ground": null
+      },
+      {
+        "local": [
+          -5.21,
+          93.14
+        ],
+        "ground": null
+      },
+      {
+        "local": [
+          -4.73,
+          93.12
+        ],
+        "ground": null
+      }
+    ]
+  },
+  "nativeAfter": {
+    "rgb": [
+      {
+        "name": "Pavimento · memoria · setts-castell",
+        "kind": "paving",
+        "faces": 107,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento · sang-vella · setts-sang",
+        "kind": "paving",
+        "faces": 254,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento · portalet · setts-castell",
+        "kind": "paving",
+        "faces": 74,
+        "texture": [
+          512,
+          512
+        ]
+      }
+    ],
+    "stats": {
+      "width": 438,
+      "height": 675,
+      "metres": 0.32,
+      "coverage": 28561,
+      "triangles": 3434,
+      "left": 3337,
+      "top": -673,
+      "hash": "bea2a663cea5d4d54433c3887a2ba835c9717883be7b2dd3d2b63d42aa57df0c"
+    },
+    "samples": [
+      {
+        "local": [
+          -10.7,
+          92.88
+        ],
+        "ground": 62.14
+      },
+      {
+        "local": [
+          -10.08,
+          92.97
+        ],
+        "ground": 62.08
+      },
+      {
+        "local": [
+          -9.24,
+          93.12
+        ],
+        "ground": 61.97
+      },
+      {
+        "local": [
+          -8.37,
+          93.14
+        ],
+        "ground": 61.92
+      },
+      {
+        "local": [
+          -7.54,
+          93.16
+        ],
+        "ground": 61.88
+      },
+      {
+        "local": [
+          -6.2,
+          93.27
+        ],
+        "ground": 61.8
+      },
+      {
+        "local": [
+          -5.21,
+          93.14
+        ],
+        "ground": 61.7
+      },
+      {
+        "local": [
+          -4.73,
+          93.12
+        ],
+        "ground": 61.58
+      }
+    ]
+  },
+  "patch": {
+    "areaM2": 6.399746,
+    "triangles": 25,
+    "terrainGridM": 2.5,
+    "newOwnerOverlapM2": 0.0,
+    "existingPavementOverlapM2": 0.0,
+    "scope": "Sang Vella immediate photographed public margin, capped to 2.42 m of the mapped lane axis and clipped to the early part of the street, buildings, courtyards and existing pavement. Neither width survey nor geometry of private parcels.",
+    "localBoundingBox": [
+      -11.45,
+      91.45,
+      -2.8,
+      93.50639009285544
+    ],
+    "anchor": [
+      -6.2,
+      93.34
+    ],
+    "datedEvidence": "Ayuntamiento (2020) earlier side of portal, Catastro official footprints and 15 cm ICV 2025 orthophoto; no public claim beyond verified corridor"
+  }
+}
