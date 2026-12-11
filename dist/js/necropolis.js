@@ -235,7 +235,26 @@ export function createNecropolis({record={},project=projectDefault,heightAt=()=>
 
  surface(hb,key('roca','rupestre','rock'),rockOutline,roofPolys,topOfRock,.97,.48);for(let i=0;i<rockOutline.length-1;i++){const aa=rockOutline[i],bb=rockOutline[i+1],n=Math.ceil(Math.hypot(bb.x-aa.x,bb.z-aa.z)/.45),p=[];for(let j=0;j<n;j++){const u=j/n,v=(j+1)/n,a={x:aa.x+(bb.x-aa.x)*u,z:aa.z+(bb.z-aa.z)*u},b={x:aa.x+(bb.x-aa.x)*v,z:aa.z+(bb.z-aa.z)*v};quad(p,[a.x,floor-.2,a.z],[b.x,floor-.2,b.z],[b.x,topOfRock(b.x,b.z),b.z],[a.x,topOfRock(a.x,a.z),a.z]);}hb.raw(key('roca','rupestre','rock'),p,.94);}
  // Complete the terrain window. The public path remains outside the cave core.
- surface(ha,key('hipo-apron','contemporanea','earth'),hypWindow,[rockOutline],approach,.96,.55);skirt(hb,key('roca','rupestre','innerRock'),rockOutline,(x,z)=>Math.min(topOfRock(x,z),floor),hypMask.floorY,.94);
+ surface(ha,key('hipo-apron','contemporanea','earth'),hypWindow,[rockOutline],approach,.96,.55);
+ // Feather the joint of the narrow model window into the site terrain.
+ // The subsoil face behind the overlap prevents a background slit at a
+ // shallow viewing angle without changing the rectangular cut or the path.
+ const collarWidth=.58,collarOuter=rectangle(hypMask.center.x,hypMask.center.z,hypMask.width+2*collarWidth,hypMask.depth+2*collarWidth),collarKey=key('hipo-junta','contemporanea','earth');
+ const collarDist=(x,z)=>Math.max(0,Math.abs(x-hypMask.center.x)-hypMask.width*.5,Math.abs(z-hypMask.center.z)-hypMask.depth*.5);
+ const collarTop=(x,z)=>heightAt(x,z)+.045*(1-THREE.MathUtils.smoothstep(collarDist(x,z),0,collarWidth));
+ const collarP=[];
+ for(let i=0;i<4;i++){
+  const a=hypWindow[i],b=hypWindow[(i+1)%4],A=collarOuter[i],B=collarOuter[(i+1)%4];
+  const n=Math.ceil(Math.hypot(B.x-A.x,B.z-A.z)/.24);
+  const position=(t,w)=>{
+   const x=(a.x+(b.x-a.x)*t)*(1-w)+(A.x+(B.x-A.x)*t)*w,z=(a.z+(b.z-a.z)*t)*(1-w)+(A.z+(B.z-A.z)*t)*w;
+   return[x,collarTop(x,z),z];
+  };
+  for(let j=0;j<n;j++)for(let row=0;row<2;row++)quad(collarP,position(j/n,row/2),position((j+1)/n,row/2),position((j+1)/n,(row+1)/2),position(j/n,(row+1)/2));
+ }
+ ha.raw(collarKey,collarP,.95);
+ skirt(ha,collarKey,hypWindow,collarTop,(x,z)=>heightAt(x,z)-.39,.90);
+skirt(hb,key('roca','rupestre','innerRock'),rockOutline,(x,z)=>Math.min(topOfRock(x,z),floor),hypMask.floorY,.94);
  const door=chambers[0].door,metalX=door.x-.045,dy=door.floor+.035,dw=door.width*.88,dh=door.height*.91,hmK=kind=>key('puerta-moderna','contemporanea',kind);
  // Modern steel leaf with an open central field and a seven-branched menorah.
  hm.box(hmK('metal'),metalX,dy+dh/2,door.z-dw/2+.08,.052,dh,.16);hm.box(hmK('metal'),metalX,dy+dh/2,door.z+dw/2-.08,.052,dh,.16);hm.box(hmK('metal'),metalX,dy+.09,door.z,.052,.18,dw);hm.box(hmK('metal'),metalX,dy+dh-.10,door.z,.052,.20,dw);
