@@ -1,0 +1,124 @@
+{
+  "atlas": {
+    "mode": "atlas",
+    "viewport": {
+      "width": 540,
+      "height": 820
+    },
+    "stops": [
+      {
+        "id": "forum-plaza-conjunto",
+        "photos": 1,
+        "links": 3
+      },
+      {
+        "id": "forum-plaza-umbral",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-portico",
+        "photos": 1,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-cloaca",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-trinidad",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-medianeras",
+        "photos": 0,
+        "links": 3
+      },
+      {
+        "id": "forum-plaza-aljibes",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-jardin",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-accesos",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-ciudad-baja",
+        "photos": 0,
+        "links": 2
+      }
+    ],
+    "errors": [],
+    "failed": []
+  },
+  "mobile": {
+    "mode": "mobile",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "stops": [
+      {
+        "id": "forum-plaza-conjunto",
+        "photos": 1,
+        "links": 3
+      },
+      {
+        "id": "forum-plaza-umbral",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-portico",
+        "photos": 1,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-cloaca",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-trinidad",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-medianeras",
+        "photos": 0,
+        "links": 3
+      },
+      {
+        "id": "forum-plaza-aljibes",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-jardin",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-accesos",
+        "photos": 0,
+        "links": 2
+      },
+      {
+        "id": "forum-plaza-ciudad-baja",
+        "photos": 0,
+        "links": 2
+      }
+    ],
+    "errors": [],
+    "failed": []
+  }
+}
