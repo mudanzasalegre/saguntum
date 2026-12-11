@@ -9,10 +9,17 @@ const geo=p=>[-.278+p.x/LON,39.679-p.z/111320];
 const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const museoPeriods=[{id:'casa',label:'Casa y fachada',color:'#d7b36b'},{id:'estructura',label:'Arcos y dos plantas',color:'#b6c593'},{id:'coleccion',label:'Colección arqueológica',color:'#c99bba'},{id:'rehabilitacion',label:'Rehabilitación contemporánea',color:'#7fb7c4'},{id:'barrio',label:'Plazoleta y barrio histórico',color:'#80aa85'}];
 const PERIODS=Object.fromEntries(museoPeriods.map(p=>[p.id,p.color]));
-const DEFS={steel:{color:'#858e91',roughness:.55,metalness:.66},wallPatina:{color:'#c1ac8c',roughness:.97,map:'plaster'},floorStone:{color:'#aaa79d',roughness:.95,map:'paving'},displayWood:{color:'#a8784f',roughness:.80,map:'wood'},label:{color:'#ddd7c8',roughness:.9},ochre:{color:'#c5b28d',roughness:.96,map:'plaster'},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a5a59a',roughness:.98,map:'ashlar'},warmstone:{color:'#b49c8c',roughness:.98,map:'ashlar'},blueStone:{color:'#939c9d',roughness:.98,map:'ashlar'},ashlar:{color:'#bbb5a2',roughness:.98,map:'ashlar'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#8f8b7b',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#989286',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#78543b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
+const DEFS={portalStone:{color:'#9b9b93',roughness:.97,map:'portalstone'},portalJoint:{color:'#c6c1b2',roughness:.98},portalWood:{color:'#724c37',roughness:.91,map:'portalwood'},portalSteel:{color:'#8a8b82',roughness:.52,metalness:.45},eaveDark:{color:'#353c3e',roughness:.79,metalness:.32},clerestoryBlue:{color:'#214755',roughness:.53,metalness:.20},steel:{color:'#858e91',roughness:.55,metalness:.66},wallPatina:{color:'#c1ac8c',roughness:.97,map:'plaster'},floorStone:{color:'#aaa79d',roughness:.95,map:'paving'},displayWood:{color:'#a8784f',roughness:.80,map:'wood'},label:{color:'#ddd7c8',roughness:.9},ochre:{color:'#c5b28d',roughness:.96,map:'plaster'},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a5a59a',roughness:.98,map:'ashlar'},warmstone:{color:'#b49c8c',roughness:.98,map:'ashlar'},blueStone:{color:'#939c9d',roughness:.98,map:'ashlar'},ashlar:{color:'#bbb5a2',roughness:.98,map:'ashlar'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#8f8b7b',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#989286',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#78543b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
 function texture(type){
  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=type==='marble'?'#e6e3d8':type==='wood'?'#d8c2a2':'#dfdbcf';x.fillRect(0,0,256,256);
- if(type==='ashlar'){
+ if(type==='portalwood'){
+  x.fillStyle='#b3947b';x.fillRect(0,0,256,256);
+  for(let j=0;j<12;j++){const y=j*256/12;x.fillStyle='rgba(57,38,28,'+(.03+noise(j+13)*.11)+')';x.fillRect(0,y,256,256/12);x.fillStyle='rgba(42,25,17,.32)';x.fillRect(0,y,256,1.3);}
+  for(let j=0;j<200;j++){const y=noise(j+45)*256;x.fillStyle='rgba(56,29,18,'+(.015+.13*noise(j))+')';x.fillRect(noise(j+229)*60,y,90+noise(j+26)*110,.4+noise(j+280)*.6);}
+ }else if(type==='portalstone'){
+  x.fillStyle='#c2bfb7';x.fillRect(0,0,256,256);
+  for(let i=0;i<8700;i++){const n=noise(i+49);x.fillStyle=i%2?'rgba(45,42,38,'+(.025+n*.30)+')':'rgba(248,245,230,'+(.025+n*.25)+')';x.fillRect(noise(i+155)*256,noise(i+321)*256,.4+n*2.7,.35+n*1.35);}
+ }else if(type==='ashlar'){
   x.fillStyle='#aaa89c';x.fillRect(0,0,256,256);
   for(let row=0;row<8;row++){const h=32,off=row%2?28:0;for(let col=-1;col<6;col++){const left=col*57+off,w=54.5,n=noise(row*61+col+33),grey=Math.floor(192+n*42);x.fillStyle='rgb('+grey+','+(grey-3)+','+(grey-12)+')';x.fillRect(left+1,row*h+1,w,h-2.5);x.fillStyle='rgba(255,248,222,.17)';x.fillRect(left+1,row*h+1,w,1);x.fillStyle='rgba(44,39,27,.11)';x.fillRect(left+1,row*h+h-2,w,1);for(let i=0;i<16;i++){x.fillStyle='rgba(55,48,35,'+(.012+noise(i+col*11+row*81)*.025)+')';x.fillRect(left+noise(i+12)*w,row*h+noise(i+90)*h,1+noise(i)*5,.6+noise(i+6)*2);}}}
  }else if(type==='wood'){
@@ -29,12 +36,12 @@ function texture(type){
 class Batch{
  constructor(){this.parts=new Map();const cube=new THREE.BoxGeometry(1,1,1);this.cube=cube.toNonIndexed();cube.dispose();}
  key(component,period,kind){return[component,period,kind].join('|');}
- geom(key,geo,m=ID,tint=1){const g=geo.index?geo.toNonIndexed():geo;if(!g.attributes.normal)g.computeVertexNormals();let a=this.parts.get(key);if(!a){a={p:[],n:[],u:[],c:[]};this.parts.set(key,a);}const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m),kind=key.split('|')[2];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=kind==='brick'?1.6:kind==='paving'?2.0:kind==='wood'||kind==='deck'?2.8:3.1;a.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);a.c.push(tint,tint,tint);}if(g!==geo)g.dispose();}
+ geom(key,geo,m=ID,tint=1){const g=geo.index?geo.toNonIndexed():geo;if(!g.attributes.normal)g.computeVertexNormals();let a=this.parts.get(key);if(!a){a={p:[],n:[],u:[],c:[]};this.parts.set(key,a);}const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m),kind=key.split('|')[2];for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=kind==='brick'?1.6:kind==='paving'?2.0:kind==='portalWood'?1.9:kind==='wood'||kind==='deck'?2.8:3.1;a.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);a.c.push(tint,tint,tint);}if(g!==geo)g.dispose();}
  box(k,x,y,z,w,h,d,yaw=0,tint=1){if(w<=0||h<=0||d<=0)return;this.geom(k,this.cube,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(UP,yaw),new THREE.Vector3(w,h,d)),tint);}
  raw(k,p,tint=1){if(!p.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geom(k,g,ID,tint);g.dispose();}
  cylinder(k,x,y,z,rt,rb,h,n=16,tint=1){const g=new THREE.CylinderGeometry(rt,rb,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  beam(k,a,c,r=.035,tint=1,n=8){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...c),v=vb.clone().sub(va);if(v.length()<.001)return;const g=new THREE.CylinderGeometry(r,r,v.length(),n),m=new THREE.Matrix4().compose(va.add(vb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1));this.geom(k,g,m,tint);g.dispose();}
- finish(group,resources,textures){for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),def=DEFS[kind],mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide,transparent:!!def.opacity,opacity:def.opacity??1,depthWrite:!def.opacity});if(def.map&&kind!=='paving'){mat.bumpMap=textures[def.map];mat.bumpScale=kind==='ashlar'?.045:kind==='stone'||kind==='rubble'?.028:.012;}const g=new THREE.BufferGeometry();for(const[n,arr,size]of[['position',a.p,3],['normal',a.n,3],['uv',a.u,2],['color',a.c,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(arr,size));g.computeBoundingBox();g.computeBoundingSphere();const mesh=new THREE.Mesh(g,mat);mesh.name='Mestre Penya · '+component+' · '+kind;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;mesh.userData={museoFabric:true,component,period,materialKind:kind,baseColor:mat.color.clone(),baseMap:mat.map,baseBumpMap:mat.bumpMap};group.add(mesh);resources.materials.push(mat);resources.geometries.push(g);}this.cube.dispose();}
+ finish(group,resources,textures){for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),def=DEFS[kind],mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide,transparent:!!def.opacity,opacity:def.opacity??1,depthWrite:!def.opacity});if(def.map&&kind!=='paving'){mat.bumpMap=textures[def.map];mat.bumpScale=kind==='portalStone'?.017:kind==='ashlar'?.045:kind==='stone'||kind==='rubble'?.028:.012;}const g=new THREE.BufferGeometry();for(const[n,arr,size]of[['position',a.p,3],['normal',a.n,3],['uv',a.u,2],['color',a.c,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(arr,size));g.computeBoundingBox();g.computeBoundingSphere();const mesh=new THREE.Mesh(g,mat);mesh.name='Mestre Penya · '+component+' · '+kind;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;mesh.userData={museoFabric:true,component,period,materialKind:kind,baseColor:mat.color.clone(),baseMap:mat.map,baseBumpMap:mat.bumpMap};group.add(mesh);resources.materials.push(mat);resources.geometries.push(g);}this.cube.dispose();}
 }
 const quad=(p,a,b,c,d)=>p.push(...a,...b,...c,...a,...c,...d);
 const clean=(p,project)=>{const a=p.map(c=>Array.isArray(c)?project(...c):c);if(a.length>2&&Math.hypot(a[0].x-a.at(-1).x,a[0].z-a.at(-1).z)<.03)a.pop();return a;};
@@ -90,7 +97,7 @@ function bull(b,K,f,u,y,v){plinth(b,K,f,u,y,v,1.68,.85,.63);const yy=y+.91;ellip
  * attributed interpretation of published plans, never a metric interior survey. */
 export function createMuseo({record,project=projectDefault,heightAt,visitData={},contextData={}}){
  const group=new THREE.Group();group.name='Casa del Mestre Penya · museo, dos plantas y patio';
- const resources={materials:[],geometries:[],textures:[]},textures=Object.fromEntries(['plaster','stone','ashlar','brick','tiles','paving','marble','wood'].map(id=>[id,texture(id)]));resources.textures.push(...Object.values(textures));
+ const resources={materials:[],geometries:[],textures:[]},textures=Object.fromEntries(['plaster','stone','ashlar','brick','tiles','paving','marble','wood','portalstone','portalwood'].map(id=>[id,texture(id)]));resources.textures.push(...Object.values(textures));
  const origin=project(-.277985,39.6785225),yaw=1.5313044297461058,f=frame(origin.x,origin.z,yaw),base=58.62,upper=base+4.88,ceiling=base+9.27;
  const ground=(x,z)=>Number.isFinite(heightAt?.(x,z))?heightAt(x,z):base-.2;
  const core=(contextData.coreBuildings||CORE_FOOTPRINTS).filter(p=>p.id.includes('3558701')).map(p=>({...p,poly:clean(p.coordinates,project)}));
@@ -112,10 +119,45 @@ export function createMuseo({record,project=projectDefault,heightAt,visitData={}
  shellWall(b,K('fachada','casa')('lime'),principal,0,base-.18,ceiling,.60,frontHoles.map(p=>p.map(([x,y])=>[x,y+base])));
  // Preserve the irregular lower ashlar zone without a coincident full cladding.
  const fk=K('canteria','casa');for(let row=0;row<8;row++)for(let col=0;col<4;col++){const u=8.9-col*.73+(row%2?.20:0),yy=.20+row*.40;if((u>6.2&&u<7.4&&yy>2.5)||u>9.4)continue;f.box(b,fk('ashlar'),u,base+yy,-.322,.69,.37,.055,0,.87+noise(row*12+col)*.16);}for(const uu of[-9.70,9.70])for(let j=0;j<10;j++)f.box(b,fk('stone'),uu,base+.22+j*.44,-.325,.55,.41,.065,0,.9+noise(j+uu)*.13);
- ring(b,K('portada','casa')('ashlar'),f,1.63,base+.015,-.35,2.54,3.69,1.27,.36,.18);ring(b,K('puerta-menor','casa')('ashlar'),f,5.15,base+.02,-.34,1.35,2.20,.675,.19,.16);
- shape(b,K('puerta-menor','casa')('wood'),arch(1.31,2.17,.655).map(([x,y])=>[x+5.15,y+.03]),f,base,-.01,.095);
+ // The stones above the lintel are blind. Keep the existing rectangular hole;
+ // stone faces and mortar below are surface geometry, not an opened historic arch.
+ const Door=K('portada','casa'),Small=K('puerta-menor','casa'),mo=.009;
+ const portalArch=(x,innerW,spring,rise,thick,kind,n)=>{
+  const at=(a,outer,z)=>f.p(x+Math.cos(a)*(innerW+(outer?thick:0)),base+spring+Math.sin(a)*(rise+(outer?thick:0)),z);
+  for(let j=0;j<n;j++){
+   const a=j*PI/n,c=(j+1)*PI/n,aa=a+mo,cc=c-mo,p=[];
+   quad(p,at(a,false,-.310),at(c,false,-.310),at(c,true,-.310),at(a,true,-.310));b.raw(kind('portalJoint'),p);
+   const v=[],z=-.321-noise(j*33+x)*.008;
+   quad(v,at(aa,false,z),at(cc,false,z),at(cc,true,z),at(aa,true,z));b.raw(kind('portalStone'),v,.91+noise(j*9+x)*.16);
+  }
+  for(const sign of[-1,1])for(let i=0,N=Math.ceil(spring/.37);i<N;i++){
+   const h=spring/N;f.box(b,kind('portalStone'),x+sign*(innerW+thick*.50),base+(i+.50)*h,-.310,thick-.015,h-.014,.030,0,.91+noise(i*11+sign+x)*.16);
+  }
+ };
+ portalArch(1.63,1.27,2.43,1.26,.36,Door,17);
+ portalArch(5.15,.675,1.545,.675,.303,Small,11);
+ // Weathered voussoirs over the rectangular opening, with joints starting
+ // exactly above the lintel. The reveal stays dark and intact.
+ {
+  const x=1.63,yLintel=.015+3.08,spring=2.43,rx=1.27,ry=1.26;
+  const a0=Math.asin((yLintel-spring)/ry),a1=PI-a0,n=9;
+  for(let i=0;i<n;i++){
+   const a=a0+(a1-a0)*i/n,c=a0+(a1-a0)*(i+1)/n;
+   const at=(q,top,z)=>f.p(x+rx*Math.cos(q),base+(top?spring+ry*Math.sin(q):yLintel),z);
+   const p=[],v=[];quad(p,at(a,false,-.310),at(c,false,-.310),at(c,true,-.310),at(a,true,-.310));
+   quad(v,at(a+.011,false,-.319),at(c-.011,false,-.319),at(c-.011,true,-.319),at(a+.011,true,-.319));
+   b.raw(Door('portalJoint'),p);b.raw(Door('portalStone'),v,.94+noise(i+21)*.11);
+  }
+ }
+ shape(b,K('puerta-menor','casa')('portalWood'),arch(1.31,2.17,.655).map(([x,y])=>[x+5.15,y+.03]),f,base,-.07,.095);
  // Museum doors are folded to the jambs; the 2.54m entrance stays physically open.
- for(const s of[-1,1]){f.box(b,K('acceso','casa')('wood'),1.63+s*1.21,base+1.54,.34,.12,3.04,.67);f.box(b,K('acceso','casa')('metal'),1.63+s*1.14,base+1.42,.03,.025,.26,.04);}
+ for(const s of[-1,1]){
+  const cx=1.63+s*1.21,k=K('acceso','casa');
+  f.box(b,k('portalWood'),cx,base+1.54,-.055,.10,3.04,.72);
+  f.box(b,k('portalSteel'),cx,base+1.54,-.422,.103,3.04,.016);
+  for(const y of[.35,1.19,1.96,2.77])f.box(b,k('metal'),cx,base+y,-.435,.047,.021,.014);
+  f.box(b,k('portalSteel'),1.63+s*1.151,base+1.43,-.234,.025,.30,.047);
+ }
  for(const w of frontWindows)openWindow(b,K('balcones','casa'),f,w.u,base+w.y,-.26,w.w,w.h,w);
  for(const w of[{u:-4.45,y:1,w:.92,h:1.7},{u:6.77,y:2.68,w:.92,h:2.05},{u:-1.58,y:3.65,w:.42,h:.62},{u:-8.15,y:3.32,w:.44,h:.72}])openWindow(b,K('rejas','casa'),f,w.u,base+w.y,-.26,w.w,w.h,{bars:true});
  for(const w of frontWindows){const p=[];quad(p,f.p(w.u-w.w/2-.13,base+w.y+w.h+.05,-.309),f.p(w.u+w.w/2+.13,base+w.y+w.h+.05,-.309),f.p(w.u+w.w/2+.08,base+w.y+w.h+.22,-.309),f.p(w.u-w.w/2-.08,base+w.y+w.h+.22,-.309));b.raw(K('dinteles','casa')('ochre'),p,.97);}
@@ -182,10 +224,10 @@ export function createMuseo({record,project=projectDefault,heightAt,visitData={}
  for(const [u,v]of[[6.50,5.3],[6.25,8.2]]){plinth(eb,E('retratos','coleccion'),f,u,upper,v,.67,.65,1.10);head(eb,E('retratos','coleccion')('marble'),f,u,upper+1.20,v,.57);}
  // Modern thin metal roof, with raised glazed band and lightweight steel trusses.
  const roofPoly=insetPolygon(principal,1.02),roofY=(x,z)=>{const q=local({x,z});return base+10.68+.058*q.u-.014*q.v;};
- flat(rb,R('cubierta-metalica','rehabilitacion')('steel'),roofPoly,roofY,.97);flat(rb,R('soffit-metalico','rehabilitacion')('steel'),roofPoly,(x,z)=>roofY(x,z)-.10,.83);
- for(let i=0;i<roofPoly.length;i++){const a=roofPoly[i],c=roofPoly[(i+1)%roofPoly.length],pts=[];quad(pts,[a.x,roofY(a.x,a.z),a.z],[c.x,roofY(c.x,c.z),c.z],[c.x,roofY(c.x,c.z)-.10,c.z],[a.x,roofY(a.x,a.z)-.10,a.z]);rb.raw(R('borde-cubierta','rehabilitacion')('steel'),pts);}
+ flat(rb,R('cubierta-metalica','rehabilitacion')('steel'),roofPoly,roofY,.97);flat(rb,R('soffit-metalico','rehabilitacion')('eaveDark'),roofPoly,(x,z)=>roofY(x,z)-.10,.83);
+ for(let i=0;i<roofPoly.length;i++){const a=roofPoly[i],c=roofPoly[(i+1)%roofPoly.length],pts=[];quad(pts,[a.x,roofY(a.x,a.z),a.z],[c.x,roofY(c.x,c.z),c.z],[c.x,roofY(c.x,c.z)-.10,c.z],[a.x,roofY(a.x,a.z)-.10,a.z]);rb.raw(R('borde-cubierta','rehabilitacion')('eaveDark'),pts);}
  flat(rb,R('techo-alto','rehabilitacion')('grey'),principal,ceiling+.04);
- for(let i=0;i<principal.length;i++){const a=principal[i],c=principal[(i+1)%principal.length],ef=edgeFrame(a,c),len=Math.hypot(c.x-a.x,c.z-a.z),points=[];quad(points,[a.x,ceiling,a.z],[c.x,ceiling,c.z],[c.x,roofY(c.x,c.z)-.19,c.z],[a.x,roofY(a.x,a.z)-.19,a.z]);rb.raw(R('banda-luz','rehabilitacion')('glass'),points);for(let k=0;k<=Math.ceil(len/.95);k++){const t=k/Math.ceil(len/.95),x=a.x+(c.x-a.x)*t,z=a.z+(c.z-a.z)*t;rb.beam(R('montantes-cubierta','rehabilitacion')('steel'),[x,ceiling,z],[x,roofY(x,z)-.12,z],.023,.88,6);}}
+ for(let i=0;i<principal.length;i++){const a=principal[i],c=principal[(i+1)%principal.length],ef=edgeFrame(a,c),len=Math.hypot(c.x-a.x,c.z-a.z),points=[];quad(points,[a.x,ceiling,a.z],[c.x,ceiling,c.z],[c.x,roofY(c.x,c.z)-.19,c.z],[a.x,roofY(a.x,a.z)-.19,a.z]);rb.raw(R('banda-luz','rehabilitacion')('clerestoryBlue'),points);for(let k=0;k<=Math.ceil(len/.95);k++){const t=k/Math.ceil(len/.95),x=a.x+(c.x-a.x)*t,z=a.z+(c.z-a.z)*t;rb.beam(R('montantes-cubierta','rehabilitacion')('eaveDark'),[x,ceiling,z],[x,roofY(x,z)-.12,z],.023,.88,6);}}
  for(let v=1.5;v<10;v+=3.6){const min=-9.982-.1495*v,max=9.982-.4179*v,n=6;for(let i=0;i<n;i++){const u=min+(max-min)*i/n,uu=min+(max-min)*(i+1)/n,p=f.world(u,v),q=f.world(uu,v);rb.beam(R('cerchas','rehabilitacion')('steel'),[p.x,ceiling+.12,p.z],[q.x,ceiling+.12,q.z],.035,.86,6);rb.beam(R('cerchas','rehabilitacion')('steel'),[p.x,roofY(p.x,p.z)-.15,p.z],[q.x,ceiling+.12,q.z],.032,.87,6);rb.beam(R('cerchas','rehabilitacion')('steel'),[q.x,ceiling+.12,q.z],[q.x,roofY(q.x,q.z)-.15,q.z],.026,.87,6);}}
  for(let u=-10.5;u<10.7;u+=.62){const p=f.world(u,-.97),q=f.world(u,.35);rb.beam(R('nervios-alero','rehabilitacion')('metal'),[p.x,roofY(p.x,p.z)-.105,p.z],[q.x,roofY(q.x,q.z)-.105,q.z],.012,.9,5);}
  // Dolors tiled roof and terrace are lower and remain domestic in scale.
