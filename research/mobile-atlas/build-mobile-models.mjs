@@ -71,11 +71,12 @@ const v=new T.Vector3(),m=new T.Matrix4(),inst=new T.Matrix4();
 function simplify(group,anchor,radius,groundAt,vertexColors=false,interiorSheet=false){
  group.updateMatrixWorld(true);
  // Bound vertex density before building the coarser visit mesh.
- const source=[],indices=[],ids=new Map(),colors=[];
+ const source=[],indices=[],stable=[],ids=new Map(),colors=[];
  const originY=groundAt(anchor.x,anchor.z);
  group.traverseVisible(mesh=>{
   if(!mesh.isMesh||!mesh.geometry.attributes.position)return;
   const g=mesh.geometry,pos=g.attributes.position,idx=g.index,materials=[].concat(mesh.material);
+  const keep=mesh.userData.mobileKeep===true;
   const ranges=g.groups.length&&Array.isArray(mesh.material)?g.groups:[{start:0,count:idx?.count||pos.count,materialIndex:0}];
   for(let instance=0;instance<(mesh.isInstancedMesh?mesh.count:1);instance++){
    m.copy(mesh.matrixWorld);if(mesh.isInstancedMesh){mesh.getMatrixAt(instance,inst);m.multiply(inst);}
@@ -90,7 +91,7 @@ function simplify(group,anchor,radius,groundAt,vertexColors=false,interiorSheet=
      if(Math.abs(x)>radius||Math.abs(z)>radius)continue;
      for(const index of [a,b,c]){
       const xyz=[0,1,2].map(k=>Math.round(points[index+k]/radius*8192));
-      const key=xyz.join(',');
+      const key=xyz.join(',')+(keep?'|detail':'');
       if(!ids.has(key)){
        ids.set(key,source.length/3);
        source.push(...xyz.map(n=>n*radius/8192));
@@ -101,14 +102,16 @@ function simplify(group,anchor,radius,groundAt,vertexColors=false,interiorSheet=
         colors.push(tint.getHex());
        }else colors.push(color);
       }
-      indices.push(ids.get(key));
+      (keep?stable:indices).push(ids.get(key));
      }
     }
    }
   }
  });
  const positions=new Float32Array(source),input=new Uint32Array(indices);
- const target=(interiorSheet?4000:radius>350?1050:850)*3;
+ const budget=(interiorSheet?4000:radius>350?1050:850)*3;
+ if(stable.length>=budget)throw Error('Preserved mobile geometry exceeds the triangle budget');
+ const target=budget-stable.length;
  let simplified=input;
  if(input.length>target){
   [simplified]=MeshoptSimplifier.simplify(input,positions,3,target,1,['Permissive']);
@@ -138,6 +141,7 @@ function simplify(group,anchor,radius,groundAt,vertexColors=false,interiorSheet=
    }
   }
  }
+ if(stable.length){const finalIndices=new Uint32Array(simplified.length+stable.length);finalIndices.set(simplified);finalIndices.set(stable,simplified.length);simplified=finalIndices;}
  const faces=[];
  for(let i=0;i<simplified.length;i+=3){
   const tri=Array.from(simplified.subarray(i,i+3));
@@ -205,7 +209,10 @@ for(const place of places.filter(p=>!specific.length||specific.includes(p.id))){
   fs.writeFileSync(out+'/'+place.id+suffix+'.mesh',body);
   console.log(place.id+suffix,body.readUInt16LE(6),'triangles');
  }
- write(root);
+ if(place.id==='salvador'){
+  const {salvadorExteriorLite}=await import('./salvador-exterior-lite.mjs');
+  write(salvadorExteriorLite(T,model.bakedSites?.salvador));
+ }else write(root);
  if(place.id==='castle')for(const [key,sheet] of Object.entries(castleSheets)){
   write(root,'-'+key,project(...sheet.coordinate),sheet.radius);
  }

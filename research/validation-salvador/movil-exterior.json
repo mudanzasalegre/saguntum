@@ -1,0 +1,53 @@
+{
+  "scope": "Solo proyección exterior Canvas 2D del Salvador en vista ligera",
+  "native": {
+    "antes": {
+      "fileTriangles": 826,
+      "stops": {
+        "conjunto": 1338,
+        "portada": 1338,
+        "torre": 1338,
+        "sacristia": 1338,
+        "cupula": 1338
+      },
+      "errors": []
+    },
+    "nuevo": {
+      "fileTriangles": 839,
+      "stops": {
+        "conjunto": 1351,
+        "portada": 1351,
+        "torre": 1351,
+        "sacristia": 1351,
+        "cupula": 1351
+      },
+      "errors": []
+    }
+  },
+  "frames": {
+    "conjunto": {
+      "canvasSize": [
+        1056,
+        765
+      ],
+      "changedPixelsAt6": 333009
+    },
+    "cupula": {
+      "canvasSize": [
+        1056,
+        765
+      ],
+      "changedPixelsAt6": 319225
+    }
+  },
+  "mesh": {
+    "gitBlob": "dd24e1848a19973115c4c2e3fec6701f748d3650",
+    "vertices": 553,
+    "triangles": 839,
+    "radius": 38.0,
+    "roofTriangles": 4,
+    "domeTriangles": 108,
+    "metalTriangles": 56
+  },
+  "unchangedControlMuseu": "e34b1af9e9b5765753e8ad2a9c3599d6d52eaa0b"
+}
