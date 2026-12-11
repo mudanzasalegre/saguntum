@@ -8,7 +8,7 @@ const geo=p=>[-.278+p.x/LON,39.679-p.z/111320];
 const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const sangrePeriods=[{id:'exterior',label:'Plaza y fachada barroca',color:'#d7b36b'},{id:'architecture',label:'Cruz latina y espacio interior',color:'#b6c593'},{id:'art',label:'Arte y devoción',color:'#c99bba'},{id:'memory',label:'Cofradía, archivo y museo',color:'#7fb7c4'},{id:'context',label:'Restauración y entorno',color:'#80aa85'}];
 const PERIODS=Object.fromEntries(sangrePeriods.map(p=>[p.id,p.color]));
-const DEFS={rodenoEscalera:{color:'#ffffff',roughness:1,map:'rodenoEscalera'},chapaCruz:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaCruz'},chapaPaloma:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaPaloma'},marcoVentanaHoja:{color:'#a59d84',roughness:.76,metalness:.24},huecoVentanaHoja:{color:'#272926',roughness:.95},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a8a59b',roughness:.98,map:'stone'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#887d57',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#a99c8b',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#73533b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
+const DEFS={bellBrick:{color:'#b8a18a',roughness:.98,map:'brick'},bellYoke:{color:'#673936',roughness:.88},rodenoEscalera:{color:'#ffffff',roughness:1,map:'rodenoEscalera'},chapaCruz:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaCruz'},chapaPaloma:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaPaloma'},marcoVentanaHoja:{color:'#a59d84',roughness:.76,metalness:.24},huecoVentanaHoja:{color:'#272926',roughness:.95},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a8a59b',roughness:.98,map:'stone'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#887d57',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#a99c8b',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#73533b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
 function texture(type){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
  // Original rodeno texture. A tread and the strip immediately below its
  // nosing share the same joints, even at the curved corners. Atlas pixels
@@ -265,7 +265,42 @@ export function createSangre({record,project=projectDefault,heightAt,visitData={
  // Rectangular stained window, curved brick hood, and the small 1950 bell.
  window(b,K('ventanal','exterior'),f,cx,base+9.02,front-.26,1.47,1.88,{bars:true});f.box(b,K('ventanal','exterior')('trim'),cx,base+10.02,front-.22,1.73,2.15,.06);window(b,K('ventanal','exterior'),f,cx,base+9.02,front-.29,1.47,1.88,{bars:true});
  const hood=[];for(let i=0;i<=20;i++){const u=-1.16+i*2.32/20;hood.push([cx+u,base+11.04+.25*(1-(u/1.16)**2)]);}profileBeam(b,K('ventanal','exterior')('brick'),f,hood,front-.29,.12);
- const bellF=subFrame(f,cx,front),bellBottom=base+12.52;shape(b,K('espadana','exterior')('brick'),[[-.85,0],[.85,0],[.85,1.85],[.69,1.98],[.62,2.36],[.41,2.36],[.40,2.0],[.12,1.94],[-.12,1.94],[-.40,2],[-.41,2.36],[-.62,2.36],[-.69,1.98],[-.85,1.85]],bellF,bellBottom,0,.52,[arch(.76,1.45,.38).map(([u,y])=>[u,y+.23])]);ring(b,K('espadana','exterior')('brick'),bellF,0,bellBottom+.23,-.04,.76,1.45,.38,.13,.57);for(const yy of[0,.12,1.84])bellF.box(b,K('espadana','exterior')('trim'),0,bellBottom+yy,-.04,1.93,.12,.68);const bp=bellF.p(0,bellBottom+.96,.02);b.cylinder(K('campana','exterior')('bronze'),bp[0],bp[1],bp[2],.07,.14,.24,20);bellF.box(b,K('campana','exterior')('wood'),0,bellBottom+1.17,0,.54,.15,.16);b.beam(K('campana','exterior')('metal'),bellF.p(0,bellBottom+.82,.02),bellF.p(0,bellBottom+.71,.02),.014,1,6);
+ const bellF=subFrame(f,cx,front),bellBottom=base+12.52,B=K('espadana','exterior'),Bell=K('campana','exterior');
+ // A single visible bell. The catalogue's second bell, Avisadoret, is inside
+ // the temple, not in a second opening of the espadaña.
+ const sill=.23,apertureW=.76,apertureH=1.45,crownRise=.38;
+ const sides=[[-.85,0],[.85,0],[.85,1.85],[.67,1.98],[.62,2.14],[.52,2.31],[.40,2.42],[.39,2.18],[.35,2.00],[-.35,2.00],[-.39,2.18],[-.40,2.42],[-.52,2.31],[-.62,2.14],[-.67,1.98],[-.85,1.85]];
+ shape(b,B('bellBrick'),sides,bellF,bellBottom,0,.52,[arch(apertureW,apertureH,crownRise).map(([u,y])=>[u,y+sill])]);
+ ring(b,B('bellBrick'),bellF,0,bellBottom+sill,-.20,apertureW,apertureH,crownRise,.13,.20);
+ for(const [y,w,h,d]of [[.03,1.88,.12,.64],[.145,1.95,.075,.69],[1.84,1.83,.085,.68],[1.96,1.93,.085,.74]])bellF.box(b,B('bellBrick'),0,bellBottom+y,-.04,w,h,d);
+ for(const side of[-1,1]){
+  // Stepped exposed brick corbels under the sill and projecting jamb pilasters.
+  for(let i=0;i<5;i++)bellF.box(b,B('bellBrick'),side*(.56+.014*i),bellBottom-.36+i*.077,-.213-i*.011,.27+i*.049,.072,.294+i*.04,0,.91+i*.027);
+  const x=side*.665;
+  bellF.box(b,B('bellBrick'),x,bellBottom+ .98,-.272,.235,1.59,.186);
+  for(const yy of[.22,1.75,1.81])bellF.box(b,B('bellBrick'),x,bellBottom+yy,-.299,.282,.069,.25);
+ }
+ // Brick sill lining conceals the underlying white façade skin.
+ bellF.box(b,B('bellBrick'),0,bellBottom+.382,-.224,.757,.314,.071,0,.91);
+ // Closed rear compartment with the small maintenance aperture noted in 2010.
+ // Depth and opening are interpreted, not survey dimensions.
+ for(const x of[-.552,.552])bellF.box(b,B('bellBrick'),x,bellBottom+.88,.40,.122,1.43,.55,0,.90);
+ bellF.box(b,B('bellBrick'),0,bellBottom+1.62,.38,1.21,.161,.55,0,.92);
+ shape(b,B('bellBrick'),rect(1.09,1.40,0,.23),bellF,bellBottom,.655,.111,[rect(.27,.33,0,.695)]);
+ for(const [y,w,h,d]of [[2.08,.48,.12,.47],[2.34,.35,.46,.39],[2.581,.43,.075,.46]])bellF.box(b,B('bellBrick'),0,bellBottom+y,-.027,w,h,d);
+ // The forged cross rests on this socket, with narrow iron braces.
+ const root=bellBottom+2.60;
+ for(const x of[-.16,.16])b.beam(K('cruz','exterior')('metal'),bellF.p(x,root,-.01),bellF.p(0,root+.18,-.01),.014,1,7);
+ // Salvador, Roses Hermanos 1950. The bronze mouth is 28 cm across.
+ const bellProfile=[[.124,0],[.140,.009],[.139,.021],[.129,.032],[.118,.052],[.106,.084],[.091,.127],[.086,.164],[.076,.181],[.054,.191],[.036,.192],[.036,.173],[.057,.172],[.069,.161],[.075,.137],[.083,.116],[.097,.071],[.108,.039],[.124,.006],[.124,0]];
+ const g=new THREE.LatheGeometry(bellProfile.map(([r,y])=>new THREE.Vector2(r,y)),44);
+ const bp=bellF.p(0,bellBottom+.73,.105);
+ b.geom(Bell('bronze'),g,new THREE.Matrix4().makeTranslation(...bp),.97);g.dispose();
+ for(const x of[-.205,.205])bellF.box(b,Bell('metal'),x,bellBottom+1.06,.105,.17,.028,.052);
+ for(const [y,w,h,d]of [[.975,.235,.085,.112],[1.047,.33,.083,.15],[1.122,.29,.070,.151]])bellF.box(b,Bell('bellYoke'),0,bellBottom+y,.105,w,h,d);
+ for(const x of[-.083,.083])bellF.box(b,Bell('metal'),x,bellBottom+1.032,.021,.014,.194,.024);
+ b.beam(Bell('metal'),bellF.p(0,bellBottom+.80,.105),bellF.p(0,bellBottom+.704,.105),.011,1,8);
+ 
  const crosses=[[cx,base+15.47,front,.72],[cx,base+19.25,cz,1.12]];for(const[x,y,z,h]of crosses){f.box(x===cx&&z===cz?rb:b,(x===cx&&z===cz?R:K)('cruz','exterior')('metal'),x,y,z,.045,h,.045);f.box(x===cx&&z===cz?rb:b,(x===cx&&z===cz?R:K)('cruz','exterior')('metal'),x,y+h*.12,z,h*.52,.04,.045);}
  // Two bays of genuine chapel openings on each side of the longitudinal nave.
  const chapels=[],bayZ=[-6.35,-2.90],innerSides=[cx-naveRadius,cx+naveRadius];

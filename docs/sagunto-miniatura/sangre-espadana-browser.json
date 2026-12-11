@@ -1,0 +1,268 @@
+{
+  "method": "Fixed camera WebGL2; rays through the bundled scene; iPhone 13 viewport emulation (not physical device).",
+  "base": {
+    "diameterM": 0.2787314434465994,
+    "dim": [
+      -0.062431248589039354,
+      1.0799972534179716,
+      0.04895740712357258
+    ],
+    "latheVertices": 240,
+    "bells": 1,
+    "crossVertices": 72,
+    "rays": {
+      "rearWall": [],
+      "maintenanceSlot": [],
+      "rearOutsideSlot": []
+    },
+    "deckFingerprint": -338571049,
+    "stops": 16,
+    "errors": []
+  },
+  "after": {
+    "diameterM": 0.2783925889376142,
+    "dim": [
+      -0.11291864301821902,
+      0.7299987792968778,
+      0.1518716816086003
+    ],
+    "latheVertices": 5016,
+    "bells": 1,
+    "crossVertices": 72,
+    "rays": {
+      "rearWall": [
+        {
+          "local": [
+            0.2488858444502493,
+            1.019999999999996,
+            0.6046706534047391
+          ],
+          "name": "Sangre · espadana · bellBrick"
+        },
+        {
+          "local": [
+            0.24888584445010245,
+            1.019999999999996,
+            0.7155526816721325
+          ],
+          "name": "Sangre · espadana · bellBrick"
+        }
+      ],
+      "maintenanceSlot": [],
+      "rearOutsideSlot": [
+        {
+          "local": [
+            0.24888584445034934,
+            1.019999999999996,
+            0.7155526816725296
+          ],
+          "name": "Sangre · espadana · bellBrick"
+        },
+        {
+          "local": [
+            0.2488858444503573,
+            1.019999999999996,
+            0.6046706534047044
+          ],
+          "name": "Sangre · espadana · bellBrick"
+        }
+      ]
+    },
+    "deckFingerprint": -338571049,
+    "stops": 16,
+    "errors": []
+  },
+  "render": {
+    "atlas": {
+      "beforeMeshes": [
+        "Sangre · cruz · metal",
+        "Sangre · espadana · brick",
+        "Sangre · espadana · trim",
+        "Sangre · campana · bronze",
+        "Sangre · campana · wood",
+        "Sangre · campana · metal",
+        "Sangre · cruz · metal"
+      ],
+      "afterMeshes": [
+        "Sangre · cruz · metal",
+        "Sangre · espadana · bellBrick",
+        "Sangre · cruz · metal",
+        "Sangre · campana · bronze",
+        "Sangre · campana · metal",
+        "Sangre · campana · bellYoke"
+      ],
+      "fixedCameraPoses": {
+        "frente": {
+          "eye": [
+            45.39692374861156,
+            79.68,
+            83.8550521952853
+          ],
+          "target": [
+            51.83412226580506,
+            79.08,
+            86.13789587154564
+          ],
+          "fov": 34,
+          "s": [
+            0,
+            -6.8,
+            14.4,
+            0,
+            0.03,
+            13.8,
+            34
+          ]
+        },
+        "oblicua": {
+          "eye": [
+            47.98786686186536,
+            79.98,
+            79.84014076613984
+          ],
+          "target": [
+            52.00437249394718,
+            78.91,
+            86.16644162109887
+          ],
+          "fov": 36,
+          "s": [
+            4.65,
+            -5.7,
+            14.7,
+            0.03,
+            0.2,
+            13.63,
+            36
+          ]
+        },
+        "trasera": {
+          "eye": [
+            54.45143941313894,
+            80.08,
+            90.03694074821377
+          ],
+          "target": [
+            52.088594242326614,
+            78.82,
+            86.22814005786925
+          ],
+          "fov": 39,
+          "s": [
+            -2.8,
+            3.8,
+            14.8,
+            0,
+            0.3,
+            13.54,
+            39
+          ]
+        }
+      }
+    },
+    "sim": {
+      "beforeMeshes": [
+        "Sangre · cruz · metal",
+        "Sangre · espadana · brick",
+        "Sangre · espadana · trim",
+        "Sangre · campana · bronze",
+        "Sangre · campana · wood",
+        "Sangre · campana · metal",
+        "Sangre · cruz · metal"
+      ],
+      "afterMeshes": [
+        "Sangre · cruz · metal",
+        "Sangre · espadana · bellBrick",
+        "Sangre · cruz · metal",
+        "Sangre · campana · bronze",
+        "Sangre · campana · metal",
+        "Sangre · campana · bellYoke"
+      ],
+      "fixedCameraPoses": {
+        "frente": {
+          "eye": [
+            3497.806699369591,
+            79.68,
+            -590.2019560101625
+          ],
+          "target": [
+            3504.3206450271728,
+            79.08,
+            -588.1212089612344
+          ],
+          "fov": 34,
+          "s": [
+            0,
+            -6.8,
+            14.4,
+            0,
+            0.03,
+            13.8,
+            34
+          ]
+        },
+        "oblicua": {
+          "eye": [
+            3500.279148661066,
+            79.98,
+            -594.2843570107191
+          ],
+          "target": [
+            3504.491961285157,
+            78.91,
+            -588.0979188614359
+          ],
+          "fov": 36,
+          "s": [
+            4.65,
+            -5.7,
+            14.7,
+            0.03,
+            0.2,
+            13.63,
+            36
+          ]
+        },
+        "trasera": {
+          "eye": [
+            3507.05911876654,
+            80.08,
+            -584.3126769066814
+          ],
+          "target": [
+            3504.5781509316453,
+            78.82,
+            -588.0389539534438
+          ],
+          "fov": 39,
+          "s": [
+            -2.8,
+            3.8,
+            14.8,
+            0,
+            0.3,
+            13.54,
+            39
+          ]
+        }
+      }
+    }
+  },
+  "mobile": {
+    "ready": true,
+    "presentation": "atlas-movil",
+    "mode": "3d",
+    "selected": "sangre",
+    "stop": "sangre-conjunto",
+    "places": 37,
+    "graphics": {
+      "backend": "Canvas 2D · proyección de malla",
+      "triangleCount": 1362,
+      "profile": "móvil"
+    },
+    "mobileOptions": 16,
+    "planAndMeshSameStop": true,
+    "meshBytes": 11698,
+    "stage": "sg-bell-refined"
+  }
+}
