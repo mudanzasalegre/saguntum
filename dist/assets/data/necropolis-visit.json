@@ -126,7 +126,15 @@
       "readingLayer": "contemporanea",
       "floor": 0,
       "order": 1,
-      "recommendedMode": "current"
+      "recommendedMode": "current",
+      "relatedPlaces": [
+        {
+          "place": "diana",
+          "stop": "diana-interpretaciones",
+          "label": "Volver al muro de Diana",
+          "note": "Vuelve a la última parada de la visita 13 del itinerario digital."
+        }
+      ]
     },
     {
       "id": "necro-acceso",

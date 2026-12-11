@@ -1224,7 +1224,15 @@
             "note": "Plan Director del Castell de Sagunt, documento 1, página 72 del PDF. Foto histórica sin fecha de toma indicada: muestra el resto visible, no las reconstrucciones hipotéticas."
           }
         ]
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "necropolis",
+          "stop": "necro-conjunto",
+          "label": "Continuar a la necrópolis y los hipogeos",
+          "note": "Siguiente lugar del recorrido digital. No implica un paso físico entre recintos."
+        }
+      ]
     },
     {
       "id": "berenguer-desvan",

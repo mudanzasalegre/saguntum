@@ -1,0 +1,405 @@
+{
+  "atlas": {
+    "mode": "atlas",
+    "viewport": {
+      "width": 540,
+      "height": 820
+    },
+    "stops": [
+      {
+        "id": "diana-conjunto",
+        "hash": "#diana/diana-conjunto",
+        "peer": "#simulador/diana/diana-conjunto"
+      },
+      {
+        "id": "diana-aparejo",
+        "hash": "#diana/diana-aparejo",
+        "peer": "#simulador/diana/diana-aparejo"
+      },
+      {
+        "id": "diana-retorno",
+        "hash": "#diana/diana-retorno",
+        "peer": "#simulador/diana/diana-retorno"
+      },
+      {
+        "id": "diana-fabricas",
+        "hash": "#diana/diana-fabricas",
+        "peer": "#simulador/diana/diana-fabricas"
+      },
+      {
+        "id": "diana-interpretaciones",
+        "hash": "#diana/diana-interpretaciones",
+        "peer": "#simulador/diana/diana-interpretaciones"
+      }
+    ],
+    "hops": [
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#forum-plaza/forum-plaza-ciudad-baja"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#diana/diana-conjunto"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-interpretaciones",
+        "hash": "#diana/diana-interpretaciones"
+      },
+      {
+        "place": "necropolis",
+        "stop": "necro-conjunto",
+        "hash": "#necropolis/necro-conjunto"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-interpretaciones",
+        "hash": "#diana/diana-interpretaciones"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-interpretaciones",
+        "hash": "#diana/diana-interpretaciones"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#diana/diana-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#forum-plaza/forum-plaza-ciudad-baja"
+      }
+    ],
+    "readings": [
+      [
+        "historical",
+        false
+      ],
+      [
+        "historical",
+        true
+      ],
+      [
+        "current",
+        false
+      ]
+    ],
+    "errors": [],
+    "failed": []
+  },
+  "sim": {
+    "mode": "sim",
+    "viewport": {
+      "width": 540,
+      "height": 820
+    },
+    "stops": [
+      {
+        "id": "diana-conjunto",
+        "hash": "#simulador/diana/diana-conjunto",
+        "peer": "#diana/diana-conjunto",
+        "presentation": "current"
+      },
+      {
+        "id": "diana-aparejo",
+        "hash": "#simulador/diana/diana-aparejo",
+        "peer": "#diana/diana-aparejo",
+        "presentation": "current"
+      },
+      {
+        "id": "diana-retorno",
+        "hash": "#simulador/diana/diana-retorno",
+        "peer": "#diana/diana-retorno",
+        "presentation": "current"
+      },
+      {
+        "id": "diana-fabricas",
+        "hash": "#simulador/diana/diana-fabricas",
+        "peer": "#diana/diana-fabricas",
+        "presentation": "current"
+      },
+      {
+        "id": "diana-interpretaciones",
+        "hash": "#simulador/diana/diana-interpretaciones",
+        "peer": "#diana/diana-interpretaciones",
+        "presentation": "current"
+      }
+    ],
+    "hops": [
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#simulador/forum-plaza/forum-plaza-ciudad-baja"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#simulador/diana/diana-conjunto"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-interpretaciones",
+        "hash": "#simulador/diana/diana-interpretaciones"
+      },
+      {
+        "place": "necropolis",
+        "stop": "necro-conjunto",
+        "hash": "#simulador/necropolis/necro-conjunto"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-interpretaciones",
+        "hash": "#simulador/diana/diana-interpretaciones"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#simulador/diana/diana-conjunto"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-aparejo",
+        "hash": "#simulador/diana/diana-aparejo"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-interpretaciones",
+        "hash": "#simulador/diana/diana-interpretaciones"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#simulador/diana/diana-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#simulador/forum-plaza/forum-plaza-ciudad-baja"
+      }
+    ],
+    "readings": [
+      [
+        "diana-conjunto",
+        "current"
+      ],
+      [
+        "diana-aparejo",
+        "current"
+      ],
+      [
+        "diana-interpretaciones",
+        "current"
+      ]
+    ],
+    "errors": [],
+    "failed": []
+  },
+  "mobile": {
+    "mode": "mobile",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "stops": [
+      {
+        "id": "diana-conjunto",
+        "hash": "#diana/diana-conjunto"
+      },
+      {
+        "id": "diana-aparejo",
+        "hash": "#diana/diana-aparejo"
+      },
+      {
+        "id": "diana-retorno",
+        "hash": "#diana/diana-retorno"
+      },
+      {
+        "id": "diana-fabricas",
+        "hash": "#diana/diana-fabricas"
+      },
+      {
+        "id": "diana-interpretaciones",
+        "hash": "#diana/diana-interpretaciones"
+      }
+    ],
+    "hops": [
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#forum-plaza/forum-plaza-ciudad-baja"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#diana/diana-conjunto"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#diana/diana-conjunto"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-aparejo",
+        "hash": "#diana/diana-aparejo"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-retorno",
+        "hash": "#diana/diana-retorno"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-fabricas",
+        "hash": "#diana/diana-fabricas"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-interpretaciones",
+        "hash": "#diana/diana-interpretaciones"
+      },
+      {
+        "place": "necropolis",
+        "stop": "necro-conjunto",
+        "hash": "#necropolis/necro-conjunto"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-interpretaciones",
+        "hash": "#diana/diana-interpretaciones"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#diana/diana-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#forum-plaza/forum-plaza-ciudad-baja"
+      }
+    ],
+    "readings": [],
+    "errors": [],
+    "failed": []
+  },
+  "simHistorica": {
+    "mode": "sim",
+    "viewport": {
+      "width": 540,
+      "height": 820
+    },
+    "stops": [
+      {
+        "id": "diana-conjunto",
+        "hash": "#simulador/diana/diana-conjunto",
+        "peer": "#diana/diana-conjunto",
+        "presentation": "current"
+      },
+      {
+        "id": "diana-aparejo",
+        "hash": "#simulador/diana/diana-aparejo",
+        "peer": "#diana/diana-aparejo",
+        "presentation": "current"
+      },
+      {
+        "id": "diana-retorno",
+        "hash": "#simulador/diana/diana-retorno",
+        "peer": "#diana/diana-retorno",
+        "presentation": "current"
+      },
+      {
+        "id": "diana-fabricas",
+        "hash": "#simulador/diana/diana-fabricas",
+        "peer": "#diana/diana-fabricas",
+        "presentation": "current"
+      },
+      {
+        "id": "diana-interpretaciones",
+        "hash": "#simulador/diana/diana-interpretaciones",
+        "peer": "#diana/diana-interpretaciones",
+        "presentation": "current"
+      }
+    ],
+    "hops": [
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#simulador/forum-plaza/forum-plaza-ciudad-baja"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#simulador/diana/diana-conjunto"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-interpretaciones",
+        "hash": "#simulador/diana/diana-interpretaciones"
+      },
+      {
+        "place": "necropolis",
+        "stop": "necro-conjunto",
+        "hash": "#simulador/necropolis/necro-conjunto"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-interpretaciones",
+        "hash": "#simulador/diana/diana-interpretaciones"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#simulador/diana/diana-conjunto"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-aparejo",
+        "hash": "#simulador/diana/diana-aparejo"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-interpretaciones",
+        "hash": "#simulador/diana/diana-interpretaciones"
+      },
+      {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "hash": "#simulador/diana/diana-conjunto"
+      },
+      {
+        "place": "forum-plaza",
+        "stop": "forum-plaza-ciudad-baja",
+        "hash": "#simulador/forum-plaza/forum-plaza-ciudad-baja"
+      }
+    ],
+    "readings": [
+      [
+        "diana-conjunto",
+        "current"
+      ],
+      [
+        "diana-aparejo",
+        "current"
+      ],
+      [
+        "diana-interpretaciones",
+        "current"
+      ],
+      [
+        "diana-overview",
+        "historical"
+      ],
+      [
+        "diana-overview",
+        "current"
+      ]
+    ],
+    "errors": [],
+    "failed": []
+  }
+}
