@@ -253,8 +253,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Busca las pasarelas, los apoyos modernos y la iluminación sobre los restos.",
-      "modelNote": "La fotografía publicada del museo guía el ambiente. El trazado exacto de barandillas, luminarias y estructura actual es una aproximación visual.",
+      "lookFor": "Busca la pasarela elevada, los soportes del edificio actual, los tubos del techo y la luz cálida sobre los restos.",
+      "modelNote": "Los focos y las canalizaciones son una aproximación visual, no un plano de instalaciones. Los niveles virtuales distinguen la calle y la excavación; no certifican el recorrido físico.",
       "sourceIds": [
         "dp-numismatica2021",
         "dp-dival2013",
@@ -293,9 +293,9 @@
             "note": "Ana Ovando. Toma del 12 de enero de 2013: muro, estanque elevado y luces de la pasarela."
           },
           {
-            "label": "Ver las pasarelas y la luz interior",
+            "label": "Ver el interior musealizado y su iluminación",
             "url": "https://www.cocemfealicante.org/wp-content/uploads/2025/01/GUIA-TAMBIEN-PARA-TI-2024_COCEMFE-CV-1.pdf#page=119",
-            "note": "COCEMFE, guía 2024, p. impresa 109. Dos encuadres con los soportes contemporáneos y el recinto antiguo."
+            "note": "COCEMFE, guía 2024, p. impresa 109. Fotografías del atrio desde la pasarela y de los soportes y luces modernos; fecha exacta de toma no publicada."
           },
           {
             "label": "Comparar el estanque excavado y el espacio musealizado",
@@ -1479,7 +1479,15 @@
             "note": "Civera, ARSE 38 (2004), pp. 107–108. Contexto urbano, no nivel del pavimento actual."
           }
         ]
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "circo",
+          "stop": "circo-conjunto",
+          "label": "Continuar a la Puerta del Circo Romano",
+          "note": "Abre la primera parada digital de la visita 11; no indica un paso físico entre recintos."
+        }
+      ]
     }
   ],
   "regions": [

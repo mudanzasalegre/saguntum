@@ -1,0 +1,455 @@
+{
+  "viewers": {
+    "atlas": {
+      "hops": [
+        {
+          "place": "portic",
+          "stop": "portic-entorno",
+          "hash": "#portic/portic-entorno"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-conjunto",
+          "hash": "#domus/domus-conjunto"
+        },
+        {
+          "place": "portic",
+          "stop": "portic-entorno",
+          "hash": "#portic/portic-entorno"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-conjunto",
+          "hash": "#domus/domus-conjunto"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-entorno",
+          "hash": "#domus/domus-entorno"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-conjunto",
+          "hash": "#circo/circo-conjunto"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-entorno",
+          "hash": "#domus/domus-entorno"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-acceso",
+          "hash": "#domus/domus-acceso"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-vestibulo",
+          "hash": "#domus/domus-vestibulo"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-historica",
+          "hash": "#domus/domus-historica"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-museo",
+          "hash": "#domus/domus-museo"
+        }
+      ],
+      "stops": [
+        {
+          "id": "domus-conjunto",
+          "hash": "#domus/domus-conjunto",
+          "link": "#simulador/domus/domus-conjunto"
+        },
+        {
+          "id": "domus-acceso",
+          "hash": "#domus/domus-acceso",
+          "link": "#simulador/domus/domus-acceso"
+        },
+        {
+          "id": "domus-museo",
+          "hash": "#domus/domus-museo",
+          "link": "#simulador/domus/domus-museo"
+        },
+        {
+          "id": "domus-vestibulo",
+          "hash": "#domus/domus-vestibulo",
+          "link": "#simulador/domus/domus-vestibulo"
+        },
+        {
+          "id": "domus-atrio",
+          "hash": "#domus/domus-atrio",
+          "link": "#simulador/domus/domus-atrio"
+        },
+        {
+          "id": "domus-impluvium",
+          "hash": "#domus/domus-impluvium",
+          "link": "#simulador/domus/domus-impluvium"
+        },
+        {
+          "id": "domus-peces",
+          "hash": "#domus/domus-peces",
+          "link": "#simulador/domus/domus-peces"
+        },
+        {
+          "id": "domus-columnas",
+          "hash": "#domus/domus-columnas",
+          "link": "#simulador/domus/domus-columnas"
+        },
+        {
+          "id": "domus-compluvium",
+          "hash": "#domus/domus-compluvium",
+          "link": "#simulador/domus/domus-compluvium"
+        },
+        {
+          "id": "domus-taberna",
+          "hash": "#domus/domus-taberna",
+          "link": "#simulador/domus/domus-taberna"
+        },
+        {
+          "id": "domus-cocina",
+          "hash": "#domus/domus-cocina",
+          "link": "#simulador/domus/domus-cocina"
+        },
+        {
+          "id": "domus-balneum",
+          "hash": "#domus/domus-balneum",
+          "link": "#simulador/domus/domus-balneum"
+        },
+        {
+          "id": "domus-tablinum",
+          "hash": "#domus/domus-tablinum",
+          "link": "#simulador/domus/domus-tablinum"
+        },
+        {
+          "id": "domus-pinturas",
+          "hash": "#domus/domus-pinturas",
+          "link": "#simulador/domus/domus-pinturas"
+        },
+        {
+          "id": "domus-umbrales",
+          "hash": "#domus/domus-umbrales",
+          "link": "#simulador/domus/domus-umbrales"
+        },
+        {
+          "id": "domus-pavimentos",
+          "hash": "#domus/domus-pavimentos",
+          "link": "#simulador/domus/domus-pavimentos"
+        },
+        {
+          "id": "domus-limites",
+          "hash": "#domus/domus-limites",
+          "link": "#simulador/domus/domus-limites"
+        },
+        {
+          "id": "domus-fases",
+          "hash": "#domus/domus-fases",
+          "link": "#simulador/domus/domus-fases"
+        },
+        {
+          "id": "domus-historica",
+          "hash": "#domus/domus-historica",
+          "link": "#simulador/domus/domus-historica"
+        },
+        {
+          "id": "domus-entorno",
+          "hash": "#domus/domus-entorno",
+          "link": "#simulador/domus/domus-entorno"
+        }
+      ],
+      "presentations": {
+        "domus-acceso": "current",
+        "domus-vestibulo": "cut",
+        "domus-historica": "historical",
+        "domus-museo": "current"
+      },
+      "gallery": {},
+      "errors": [],
+      "failed": []
+    },
+    "sim": {
+      "hops": [
+        {
+          "place": "portic",
+          "stop": "portic-entorno",
+          "hash": "#simulador/portic/portic-entorno"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-conjunto",
+          "hash": "#simulador/domus/domus-conjunto"
+        },
+        {
+          "place": "portic",
+          "stop": "portic-entorno",
+          "hash": "#simulador/portic/portic-entorno"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-conjunto",
+          "hash": "#simulador/domus/domus-conjunto"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-entorno",
+          "hash": "#simulador/domus/domus-entorno"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-conjunto",
+          "hash": "#simulador/circo/circo-conjunto"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-entorno",
+          "hash": "#simulador/domus/domus-entorno"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-acceso",
+          "hash": "#simulador/domus/domus-acceso"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-vestibulo",
+          "hash": "#simulador/domus/domus-vestibulo"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-historica",
+          "hash": "#simulador/domus/domus-historica"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-museo",
+          "hash": "#simulador/domus/domus-museo"
+        }
+      ],
+      "stops": [
+        {
+          "id": "domus-conjunto",
+          "hash": "#simulador/domus/domus-conjunto",
+          "mode": "current",
+          "atlas": "#domus/domus-conjunto",
+          "expected": "current"
+        },
+        {
+          "id": "domus-acceso",
+          "hash": "#simulador/domus/domus-acceso",
+          "mode": "current",
+          "atlas": "#domus/domus-acceso",
+          "expected": "current"
+        },
+        {
+          "id": "domus-museo",
+          "hash": "#simulador/domus/domus-museo",
+          "mode": "current",
+          "atlas": "#domus/domus-museo",
+          "expected": "current"
+        },
+        {
+          "id": "domus-vestibulo",
+          "hash": "#simulador/domus/domus-vestibulo",
+          "mode": "cut",
+          "atlas": "#domus/domus-vestibulo",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-atrio",
+          "hash": "#simulador/domus/domus-atrio",
+          "mode": "cut",
+          "atlas": "#domus/domus-atrio",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-impluvium",
+          "hash": "#simulador/domus/domus-impluvium",
+          "mode": "cut",
+          "atlas": "#domus/domus-impluvium",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-peces",
+          "hash": "#simulador/domus/domus-peces",
+          "mode": "cut",
+          "atlas": "#domus/domus-peces",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-columnas",
+          "hash": "#simulador/domus/domus-columnas",
+          "mode": "cut",
+          "atlas": "#domus/domus-columnas",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-compluvium",
+          "hash": "#simulador/domus/domus-compluvium",
+          "mode": "historical",
+          "atlas": "#domus/domus-compluvium",
+          "expected": "historical"
+        },
+        {
+          "id": "domus-taberna",
+          "hash": "#simulador/domus/domus-taberna",
+          "mode": "cut",
+          "atlas": "#domus/domus-taberna",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-cocina",
+          "hash": "#simulador/domus/domus-cocina",
+          "mode": "cut",
+          "atlas": "#domus/domus-cocina",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-balneum",
+          "hash": "#simulador/domus/domus-balneum",
+          "mode": "cut",
+          "atlas": "#domus/domus-balneum",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-tablinum",
+          "hash": "#simulador/domus/domus-tablinum",
+          "mode": "cut",
+          "atlas": "#domus/domus-tablinum",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-pinturas",
+          "hash": "#simulador/domus/domus-pinturas",
+          "mode": "cut",
+          "atlas": "#domus/domus-pinturas",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-umbrales",
+          "hash": "#simulador/domus/domus-umbrales",
+          "mode": "cut",
+          "atlas": "#domus/domus-umbrales",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-pavimentos",
+          "hash": "#simulador/domus/domus-pavimentos",
+          "mode": "cut",
+          "atlas": "#domus/domus-pavimentos",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-limites",
+          "hash": "#simulador/domus/domus-limites",
+          "mode": "cut",
+          "atlas": "#domus/domus-limites",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-fases",
+          "hash": "#simulador/domus/domus-fases",
+          "mode": "cut",
+          "atlas": "#domus/domus-fases",
+          "expected": "cut"
+        },
+        {
+          "id": "domus-historica",
+          "hash": "#simulador/domus/domus-historica",
+          "mode": "historical",
+          "atlas": "#domus/domus-historica",
+          "expected": "historical"
+        },
+        {
+          "id": "domus-entorno",
+          "hash": "#simulador/domus/domus-entorno",
+          "mode": "current",
+          "atlas": "#domus/domus-entorno",
+          "expected": "current"
+        }
+      ],
+      "presentations": {
+        "domus-acceso": "current",
+        "domus-vestibulo": "cut",
+        "domus-historica": "historical",
+        "domus-museo": "current"
+      },
+      "gallery": {},
+      "errors": [],
+      "failed": []
+    },
+    "mobile": {
+      "hops": [
+        {
+          "place": "portic",
+          "stop": "portic-entorno",
+          "hash": "#portic/portic-entorno"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-conjunto",
+          "hash": "#domus/domus-conjunto"
+        },
+        {
+          "place": "portic",
+          "stop": "portic-entorno",
+          "hash": "#portic/portic-entorno"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-conjunto",
+          "hash": "#domus/domus-conjunto"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-acceso",
+          "hash": "#domus/domus-acceso"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-pinturas",
+          "hash": "#domus/domus-pinturas"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-entorno",
+          "hash": "#domus/domus-entorno"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-entorno",
+          "hash": "#domus/domus-entorno"
+        },
+        {
+          "place": "circo",
+          "stop": "circo-conjunto",
+          "hash": "#circo/circo-conjunto"
+        },
+        {
+          "place": "domus",
+          "stop": "domus-entorno",
+          "hash": "#domus/domus-entorno"
+        }
+      ],
+      "stops": [],
+      "presentations": {},
+      "gallery": {
+        "domus-acceso": "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=4057108YJ3945E",
+        "domus-pinturas": "https://valenciadecartonpiedra.blogspot.com/2019/06/domus-dels-peixos-casa-de-los-peces-en.html"
+      },
+      "errors": [],
+      "failed": []
+    }
+  },
+  "coverage": {
+    "stops": 20,
+    "linkedEntries": 47,
+    "uniqueReferenceURLs": 21,
+    "embeddedPhotos": 0
+  },
+  "unchangedEnvironmentFileSha256": "67a7666a833ed6ddf4156ff23cb653b6e6a90b125706e5341ff528a028c0f8a3",
+  "forwardAndReturn": "Digital links between visits, no physical passage",
+  "sampledMobileGalleries": "Access and painted skirting"
+}

@@ -1,0 +1,17 @@
+# Visita 10 · Domus dels Peixos
+
+Revisión de la fachada y la llegada desde Carrer de València, del recinto musealizado y de las capas excavada e interpretativa. Abarca las veinte paradas. Se conserva la separación entre la entrada moderna, el vestíbulo romano interpretado y los miradores virtuales desde los que se examinan los restos.
+
+| Frente | Resultado y evidencia |
+| --- | --- |
+| Edificio actual y salida a la calle | [El frente de València, 2](visita10-domus-valencia.md) ya reproduce las bandas de lamas, las aletas y balcones del edificio documentado por Catastro. La parte corta de la fachada no oculta el acceso acristalado. Se conservaron las huellas, azoteas, acera, relieve y la posición original del acceso. El [esquema de entorno de COCEMFE](https://www.cocemfealicante.org/wp-content/uploads/2025/01/GUIA-TAMBIEN-PARA-TI-2024_COCEMFE-CV-1.pdf#page=118) documenta la relación con Plaça Blasco Ibáñez; no es una planimetría de la acera. |
+| Interior musealizado | La [fotografía de pasarela y atrio de COCEMFE](https://www.cocemfealicante.org/wp-content/uploads/2025/01/GUIA-TAMBIEN-PARA-TI-2024_COCEMFE-CV-1.pdf#page=119) y las tomas de 2013 y 2019 distinguen apoyos, barandilla y tubos contemporáneos. Se conservó la planta y la cota de la pasarela y se ajustaron [focos, anclajes y canalizaciones](visita10-domus-museo-visores.webp) sin modificar el forjado ni añadir iluminación a los modos de corte e histórica. Cuatro puntos de luz, no un inventario del museo. |
+| Ruinas y capas | [Pintura marina exterior del impluvium](visita10-domus-pigmento.md), [zócalo marmóreo del tablinum](visita10-domus-tablinum.md) y [parche de terracota](visita10-domus-pavimento.md) se leen como fabricaciones distintas. En histórica se muestra una restitución diferenciada; no se presenta la casa completa como conservada. Las dimensiones de las estancias principales no se recalcularon a partir de fotografías. |
+| Fotografías por parada | 47 enlaces pertinentes a 21 fuentes distintas para las 20 paradas, entre fotografías de excavación, planos, imágenes en color del museo y foto catastral de 2014. No se incrustaron las imágenes sin permiso de redistribución confirmado y no se reutilizaron como texturas. |
+
+## Recorrido y límites
+
+- Los enlaces de ida y vuelta unen 09 Vía del Pòrtic, 10 Domus dels Peixos y 11 Puerta del Circo Romano. Son enlaces del recorrido digital, no un paso físico. Se verifican el estado actual, el corte, la restitución y el regreso al museo; el modo ligero conserva su malla simplificada y muestra las referencias correspondientes a cada parada.
+- La [planta de Hernández publicada por Hurtado](https://www.museunacional.cat/pdf/Interactivo_XVI_CONGRESO_NACIONAL_DE_NUMISMATICA_1r_TOMO.pdf#page=328) distingue lo excavado de las áreas alteradas o no documentadas. La posición histórica del acceso oeste y la función de algunas estancias no se dan como hechos cerrados. No se certifican pendientes, disponibilidad ni accesibilidad física.
+- Las fotografías de museo muestran una pérdida central en un extremo corto del vaso. Se enlazan en el recorrido, pero no se ha reproducido esa rotura en un extremo concreto sin un registro visual o planimétrico que lo sitúe con certeza. El alzado de fachada, el detalle de instalaciones y la extensión exacta de cada paño pintado siguen siendo aproximaciones.
+- [Pruebas de comparación en Atlas y Simulador](visita10-domus-museo-qa.json) y [navegación por visita](visita10-domus-navegacion-qa.json). El resultado corresponde a la rama del repositorio, no al Site público.

@@ -1,0 +1,226 @@
+{
+  "scope": "Modern museum ceiling and light interpretation only; no release or structural changes",
+  "worker": "4af6af2b3f5d271f52f3bf542ff8e9f154601b81",
+  "basedOn": "385c5acaeb2b2bbbbd77c6dfd283c78ac3793e5f",
+  "native": {
+    "geometryOutsideCeilingServicesUnchanged": true,
+    "existingCamerasAndCutPreserved": true,
+    "stops": 20,
+    "modes": [
+      "current",
+      "cut",
+      "historical",
+      "current"
+    ],
+    "lamps": [
+      {
+        "type": "PointLight",
+        "power": 18,
+        "color": "ffd29b",
+        "position": [
+          473.0733900678418,
+          45.7558292783159,
+          174.87783754611527
+        ]
+      },
+      {
+        "type": "PointLight",
+        "power": 26,
+        "color": "ffd29b",
+        "position": [
+          478.71047256349317,
+          45.805886486813606,
+          175.17736319174773
+        ]
+      },
+      {
+        "type": "PointLight",
+        "power": 22,
+        "color": "ffd29b",
+        "position": [
+          481.7129876030772,
+          45.754335820671265,
+          170.63047663987027
+        ]
+      },
+      {
+        "type": "PointLight",
+        "power": 19,
+        "color": "ffd29b",
+        "position": [
+          485.72275072742013,
+          45.75076200829164,
+          172.96069220273336
+        ]
+      }
+    ],
+    "newBatches": [
+      [
+        "red",
+        1200
+      ],
+      [
+        "metal",
+        2640
+      ],
+      [
+        "black",
+        672
+      ],
+      [
+        "light",
+        672
+      ]
+    ],
+    "qa": {
+      "photoBased": true,
+      "fixtureCount": 4,
+      "lightingApproximation": true,
+      "survey": false
+    }
+  },
+  "visors": {
+    "sim": {
+      "testedStop": "domus-museo",
+      "backend": "WebGL2",
+      "pose": "detalle",
+      "fixedCameras": {
+        "sala": {
+          "eye": [
+            3929.8080214315873,
+            45.10429353685584,
+            -510.2305543487951
+          ],
+          "target": [
+            3933.861335233211,
+            44.664293536855844,
+            -513.6984256691492
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3931.4630576599666,
+            45.08429353685584,
+            -510.99616846202105
+          ],
+          "target": [
+            3934.206528406255,
+            45.67429353685584,
+            -512.3959508082836
+          ]
+        }
+      },
+      "installationBatches": [
+        {
+          "material": "red",
+          "n": 1200,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · forjado e instalaciones",
+          "parentVisible": true
+        },
+        {
+          "material": "metal",
+          "n": 2640,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · forjado e instalaciones",
+          "parentVisible": true
+        },
+        {
+          "material": "black",
+          "n": 672,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · forjado e instalaciones",
+          "parentVisible": true
+        },
+        {
+          "material": "light",
+          "n": 672,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · forjado e instalaciones",
+          "parentVisible": true
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        0,
+        514,
+        343
+      ]
+    },
+    "atlas": {
+      "testedStop": "domus-museo",
+      "backend": "WebGL2",
+      "pose": "detalle",
+      "fixedCameras": {
+        "sala": {
+          "eye": [
+            474.0613400803794,
+            45.086056841190725,
+            177.1306230194627
+          ],
+          "target": [
+            478.211328536131,
+            44.64605684119073,
+            173.77972824088062
+          ]
+        },
+        "detalle": {
+          "eye": [
+            475.7361093308673,
+            45.06605684119072,
+            176.41400041472556
+          ],
+          "target": [
+            478.5162565084733,
+            45.656056841190725,
+            175.09518212896762
+          ]
+        }
+      },
+      "installationBatches": [
+        {
+          "material": "red",
+          "n": 1200,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · forjado e instalaciones",
+          "parentVisible": true
+        },
+        {
+          "material": "metal",
+          "n": 2640,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · forjado e instalaciones",
+          "parentVisible": true
+        },
+        {
+          "material": "black",
+          "n": 672,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · forjado e instalaciones",
+          "parentVisible": true
+        },
+        {
+          "material": "light",
+          "n": 672,
+          "alphaTest": 0,
+          "opaque": true,
+          "parent": "Domus · forjado e instalaciones",
+          "parentVisible": true
+        }
+      ],
+      "modifiedFrameBoundsPx": [
+        0,
+        0,
+        432,
+        656
+      ]
+    }
+  }
+}
