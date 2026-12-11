@@ -1,0 +1,342 @@
+{
+  "plan-mobile": {
+    "plan": {
+      "stops": 18,
+      "arriveFromSangre": true,
+      "backlinkExposed": true,
+      "continuationMuseu": true,
+      "pageErrors": []
+    },
+    "mobile": {
+      "stops": 18,
+      "arriveFromSangre": true,
+      "backlinkExposed": true,
+      "continuationMuseu": true,
+      "pageErrors": []
+    }
+  },
+  "sim": {
+    "surface": "sim",
+    "orderedStops": [
+      {
+        "id": "salvador-conjunto",
+        "stop": "salvador-conjunto",
+        "modelStop": "salvador-conjunto",
+        "hash": "#simulador/salvador/salvador-conjunto",
+        "peer": "#salvador/salvador-conjunto",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-plaza",
+        "stop": "salvador-plaza",
+        "modelStop": "salvador-plaza",
+        "hash": "#simulador/salvador/salvador-plaza",
+        "peer": "#salvador/salvador-plaza",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-portada",
+        "stop": "salvador-portada",
+        "modelStop": "salvador-portada",
+        "hash": "#simulador/salvador/salvador-portada",
+        "peer": "#salvador/salvador-portada",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-torre",
+        "stop": "salvador-torre",
+        "modelStop": "salvador-torre",
+        "hash": "#simulador/salvador/salvador-torre",
+        "peer": "#salvador/salvador-torre",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-campanas",
+        "stop": "salvador-campanas",
+        "modelStop": "salvador-campanas",
+        "hash": "#simulador/salvador/salvador-campanas",
+        "peer": "#salvador/salvador-campanas",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-nave",
+        "stop": "salvador-nave",
+        "modelStop": "salvador-nave",
+        "hash": "#simulador/salvador/salvador-nave",
+        "peer": "#salvador/salvador-nave",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-arcos",
+        "stop": "salvador-arcos",
+        "modelStop": "salvador-arcos",
+        "hash": "#simulador/salvador/salvador-arcos",
+        "peer": "#salvador/salvador-arcos",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-techumbre",
+        "stop": "salvador-techumbre",
+        "modelStop": "salvador-techumbre",
+        "hash": "#simulador/salvador/salvador-techumbre",
+        "peer": "#salvador/salvador-techumbre",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-abside",
+        "stop": "salvador-abside",
+        "modelStop": "salvador-abside",
+        "hash": "#simulador/salvador/salvador-abside",
+        "peer": "#salvador/salvador-abside",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-cruceria",
+        "stop": "salvador-cruceria",
+        "modelStop": "salvador-cruceria",
+        "hash": "#simulador/salvador/salvador-cruceria",
+        "peer": "#salvador/salvador-cruceria",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-bautismo",
+        "stop": "salvador-bautismo",
+        "modelStop": "salvador-bautismo",
+        "hash": "#simulador/salvador/salvador-bautismo",
+        "peer": "#salvador/salvador-bautismo",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-comunion",
+        "stop": "salvador-comunion",
+        "modelStop": "salvador-comunion",
+        "hash": "#simulador/salvador/salvador-comunion",
+        "peer": "#salvador/salvador-comunion",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-cupula",
+        "stop": "salvador-cupula",
+        "modelStop": "salvador-cupula",
+        "hash": "#simulador/salvador/salvador-cupula",
+        "peer": "#salvador/salvador-cupula",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-sacristia",
+        "stop": "salvador-sacristia",
+        "modelStop": "salvador-sacristia",
+        "hash": "#simulador/salvador/salvador-sacristia",
+        "peer": "#salvador/salvador-sacristia",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-arqueologia",
+        "stop": "salvador-arqueologia",
+        "modelStop": "salvador-arqueologia",
+        "hash": "#simulador/salvador/salvador-arqueologia",
+        "peer": "#salvador/salvador-arqueologia",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-artesonado",
+        "stop": "salvador-artesonado",
+        "modelStop": "salvador-artesonado",
+        "hash": "#simulador/salvador/salvador-artesonado",
+        "peer": "#salvador/salvador-artesonado",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-conservacion",
+        "stop": "salvador-conservacion",
+        "modelStop": "salvador-conservacion",
+        "hash": "#simulador/salvador/salvador-conservacion",
+        "peer": "#salvador/salvador-conservacion",
+        "section": false,
+        "hasPose": true
+      },
+      {
+        "id": "salvador-entorno",
+        "stop": "salvador-entorno",
+        "modelStop": "salvador-entorno",
+        "hash": "#simulador/salvador/salvador-entorno",
+        "peer": "#salvador/salvador-entorno",
+        "section": false,
+        "hasPose": true
+      }
+    ],
+    "arriveFromSangre": true,
+    "backlinkExposed": true,
+    "continuationMuseu": true,
+    "pageErrors": []
+  },
+  "atlas": {
+    "surface": "atlas",
+    "orderedStops": [
+      {
+        "id": "salvador-conjunto",
+        "stop": "salvador-conjunto",
+        "modelStop": "salvador-conjunto",
+        "hash": "#salvador/salvador-conjunto",
+        "peer": "#simulador/salvador/salvador-conjunto",
+        "section": false
+      },
+      {
+        "id": "salvador-plaza",
+        "stop": "salvador-plaza",
+        "modelStop": "salvador-plaza",
+        "hash": "#salvador/salvador-plaza",
+        "peer": "#simulador/salvador/salvador-plaza",
+        "section": false
+      },
+      {
+        "id": "salvador-portada",
+        "stop": "salvador-portada",
+        "modelStop": "salvador-portada",
+        "hash": "#salvador/salvador-portada",
+        "peer": "#simulador/salvador/salvador-portada",
+        "section": false
+      },
+      {
+        "id": "salvador-torre",
+        "stop": "salvador-torre",
+        "modelStop": "salvador-torre",
+        "hash": "#salvador/salvador-torre",
+        "peer": "#simulador/salvador/salvador-torre",
+        "section": false
+      },
+      {
+        "id": "salvador-campanas",
+        "stop": "salvador-campanas",
+        "modelStop": "salvador-campanas",
+        "hash": "#salvador/salvador-campanas",
+        "peer": "#simulador/salvador/salvador-campanas",
+        "section": false
+      },
+      {
+        "id": "salvador-nave",
+        "stop": "salvador-nave",
+        "modelStop": "salvador-nave",
+        "hash": "#salvador/salvador-nave",
+        "peer": "#simulador/salvador/salvador-nave",
+        "section": false
+      },
+      {
+        "id": "salvador-arcos",
+        "stop": "salvador-arcos",
+        "modelStop": "salvador-arcos",
+        "hash": "#salvador/salvador-arcos",
+        "peer": "#simulador/salvador/salvador-arcos",
+        "section": false
+      },
+      {
+        "id": "salvador-techumbre",
+        "stop": "salvador-techumbre",
+        "modelStop": "salvador-techumbre",
+        "hash": "#salvador/salvador-techumbre",
+        "peer": "#simulador/salvador/salvador-techumbre",
+        "section": false
+      },
+      {
+        "id": "salvador-abside",
+        "stop": "salvador-abside",
+        "modelStop": "salvador-abside",
+        "hash": "#salvador/salvador-abside",
+        "peer": "#simulador/salvador/salvador-abside",
+        "section": false
+      },
+      {
+        "id": "salvador-cruceria",
+        "stop": "salvador-cruceria",
+        "modelStop": "salvador-cruceria",
+        "hash": "#salvador/salvador-cruceria",
+        "peer": "#simulador/salvador/salvador-cruceria",
+        "section": false
+      },
+      {
+        "id": "salvador-bautismo",
+        "stop": "salvador-bautismo",
+        "modelStop": "salvador-bautismo",
+        "hash": "#salvador/salvador-bautismo",
+        "peer": "#simulador/salvador/salvador-bautismo",
+        "section": false
+      },
+      {
+        "id": "salvador-comunion",
+        "stop": "salvador-comunion",
+        "modelStop": "salvador-comunion",
+        "hash": "#salvador/salvador-comunion",
+        "peer": "#simulador/salvador/salvador-comunion",
+        "section": false
+      },
+      {
+        "id": "salvador-cupula",
+        "stop": "salvador-cupula",
+        "modelStop": "salvador-cupula",
+        "hash": "#salvador/salvador-cupula",
+        "peer": "#simulador/salvador/salvador-cupula",
+        "section": false
+      },
+      {
+        "id": "salvador-sacristia",
+        "stop": "salvador-sacristia",
+        "modelStop": "salvador-sacristia",
+        "hash": "#salvador/salvador-sacristia",
+        "peer": "#simulador/salvador/salvador-sacristia",
+        "section": false
+      },
+      {
+        "id": "salvador-arqueologia",
+        "stop": "salvador-arqueologia",
+        "modelStop": "salvador-arqueologia",
+        "hash": "#salvador/salvador-arqueologia",
+        "peer": "#simulador/salvador/salvador-arqueologia",
+        "section": false
+      },
+      {
+        "id": "salvador-artesonado",
+        "stop": "salvador-artesonado",
+        "modelStop": "salvador-artesonado",
+        "hash": "#salvador/salvador-artesonado",
+        "peer": "#simulador/salvador/salvador-artesonado",
+        "section": false
+      },
+      {
+        "id": "salvador-conservacion",
+        "stop": "salvador-conservacion",
+        "modelStop": "salvador-conservacion",
+        "hash": "#salvador/salvador-conservacion",
+        "peer": "#simulador/salvador/salvador-conservacion",
+        "section": false
+      },
+      {
+        "id": "salvador-entorno",
+        "stop": "salvador-entorno",
+        "modelStop": "salvador-entorno",
+        "hash": "#salvador/salvador-entorno",
+        "peer": "#simulador/salvador/salvador-entorno",
+        "section": false
+      }
+    ],
+    "arriveFromSangre": true,
+    "backlinkExposed": true,
+    "continuationMuseu": true,
+    "pageErrors": []
+  }
+}

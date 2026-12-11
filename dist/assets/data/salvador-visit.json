@@ -152,7 +152,15 @@
             "note": "Recorriendo Europa, publicación de junio de 2026; no consta la fecha de toma. En el apartado del Salvador busca «Iglesia del Salvador». Se ve el frente, el costado y el contrafuerte próximo a la plaza."
           }
         ]
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "sangre",
+          "stop": "sangre-entorno",
+          "label": "Volver a la última parada de la Ermita de la Sangre",
+          "note": "Regresa a la parada anterior del itinerario digital. No describe un acceso peatonal entre recintos."
+        }
+      ]
     },
     {
       "id": "salvador-plaza",
@@ -1495,7 +1503,15 @@
             "note": "Institut Cartogràfic Valencià. Vista aérea del entorno; no es una fotografía a pie ni una medición de peldaños. La ficha enlaza el servicio cartográfico."
           }
         ]
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "museo",
+          "stop": "museo-conjunto",
+          "label": "Siguiente visita · 08 Museu Històric de Sagunt",
+          "note": "Continúa el itinerario digital al museo. No certifica que esté abierto ni indica un acceso físico entre los dos edificios."
+        }
+      ]
     }
   ],
   "regions": [
