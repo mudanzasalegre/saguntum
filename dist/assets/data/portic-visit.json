@@ -248,7 +248,7 @@
       "label": "El acceso",
       "regionId": "contemporanea",
       "period": "contemporary",
-      "intro": "Acércate al frente acristalado y cambia a la vista interior. La perspectiva del acceso ayuda a separar las piezas antiguas de la envolvente que hoy las protege.",
+      "intro": "La entrada está en Plaça Antiga Moreria, 9. El bajo oscuro y acristalado del bloque norte contrasta con el ladrillo y los balcones del bloque sur. Desde la calle se desciende a la calzada arqueológica.",
       "narrative": "Acércate al frente acristalado y cambia a la vista interior. La perspectiva del acceso ayuda a separar las piezas antiguas de la envolvente que hoy las protege.",
       "facts": [
         {
@@ -264,10 +264,19 @@
             "po-accesibilidad2022"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "El Ayuntamiento registra el museo en Plaça Antiga Moreria, 9. Las imágenes catastrales permiten distinguir los dos bloques actuales sobre el yacimiento.",
+          "sourceIds": [
+            "portic-direccion-2022",
+            "portic-fachada-norte-catastro",
+            "portic-fachada-sur-catastro"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Observa el vidrio y los soportes oscuros antes de mirar hacia el pavimento romano.",
-      "modelNote": "El acceso se registra sobre la entrada cartográfica; la comunicación interior es una aproximación visual. Los focos virtuales no acreditan un recorrido físico autorizado ni sustituyen la información de visita.",
+      "lookFor": "Desde la plaza, compara las lamas horizontales y los paños oscuros del bloque del museo con las molduras y balcones de ladrillo del bloque contiguo.",
+      "modelNote": "El acceso se registra sobre la entrada cartográfica; la comunicación interior es una aproximación visual. Los focos virtuales no acreditan un recorrido físico autorizado ni sustituyen la información de visita. Patrón de fachada contrastado con el Catastro en 2014. Modulación y detalles aproximados; no se han movido ni certificado las medidas del acceso.",
       "sourceIds": [
         "po-museografia",
         "po-accesibilidad2022",
@@ -276,7 +285,10 @@
         "po-anforas2020",
         "po-catastro",
         "po-pnoa",
-        "po-osm"
+        "po-osm",
+        "portic-fachada-norte-catastro",
+        "portic-fachada-sur-catastro",
+        "portic-direccion-2022"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -312,6 +324,16 @@
             "label": "Ver la aproximación entre plaza y entrada",
             "url": "https://multimedia.comunitatvalenciana.com/B7459322594B44D68DF37EE336E7B412/doc/2286A423EE0046F598411D72D2EE5522/Tambien_Para_Ti_COCEMFE_CV_2022_web_ruta_arqueologica_ES.pdf#page=6",
             "note": "Plano y sección del itinerario. El acceso digital no acredita las condiciones de apertura actuales."
+          },
+          {
+            "label": "Comparar lamas y cristaleras del bloque del museo",
+            "url": "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=4059201YJ3945N",
+            "note": "Catastro, 30 de junio de 2014; bloque norte."
+          },
+          {
+            "label": "Comparar el ladrillo y los balcones del frente contiguo",
+            "url": "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=4059202YJ3945N",
+            "note": "Catastro, 30 de junio de 2014; bloque sur."
           }
         ]
       }
@@ -1952,6 +1974,33 @@
       "note": "La tercera toma permite reconocer la planta curva de las gradas contemporáneas.",
       "type": "fotografía de contraste",
       "accessed": "2026-12-11"
+    },
+    {
+      "id": "portic-fachada-norte-catastro",
+      "title": "Fotografía catastral del frente norte, 4059201YJ3945N",
+      "url": "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=4059201YJ3945N",
+      "author": "Dirección General del Catastro",
+      "year": 2014,
+      "locator": "30 de junio de 2014 (EXIF).",
+      "note": "Referencia de composición. No utilizar la imagen como textura ni inferir la posición exacta del fotógrafo."
+    },
+    {
+      "id": "portic-fachada-sur-catastro",
+      "title": "Fotografía catastral del frente sur, 4059202YJ3945N",
+      "url": "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=4059202YJ3945N",
+      "author": "Dirección General del Catastro",
+      "year": 2014,
+      "locator": "30 de junio de 2014 (EXIF).",
+      "note": "Referencia de composición. No utilizar la imagen como textura ni inferir la posición exacta del fotógrafo."
+    },
+    {
+      "id": "portic-direccion-2022",
+      "title": "Actuaciones de accesibilidad y dirección de la Vía del Pòrtic",
+      "author": "Ajuntament de Sagunt",
+      "year": 2022,
+      "url": "https://aytosagunto.es/va/actualitat/sagunt-inaugura-les-millores-d-accessibilitat-en-la-via-del-portic/",
+      "locator": "Plaça Antiga Moreria 9",
+      "note": "Identifica el acceso municipal y su contexto; no aporta medidas de la puerta."
     }
   ],
   "timeline": [

@@ -1,0 +1,186 @@
+{
+  "native": {
+    "footprints": true,
+    "roofEqual": true,
+    "archaeologicalGroupsPreserved": 6,
+    "stops": 20,
+    "facades": [
+      {
+        "id": "portic-frente-norte",
+        "part": "cat-4059201YJ3945N_part4-0",
+        "len": 61.07199318869348,
+        "lowerBays": 13,
+        "upperBays": 96,
+        "sourceId": "portic-fachada-norte-catastro",
+        "wallFootprintUnchanged": true
+      },
+      {
+        "id": "portic-frente-sur",
+        "part": "cat-4059202YJ3945N_part3-0",
+        "len": 4.230318168185415,
+        "lowerBays": 1,
+        "upperBays": 4,
+        "sourceId": "portic-fachada-sur-catastro",
+        "wallFootprintUnchanged": true
+      },
+      {
+        "id": "portic-frente-sur",
+        "part": "cat-4059202YJ3945N_part12-0",
+        "len": 13.24765482195,
+        "lowerBays": 4,
+        "upperBays": 24,
+        "sourceId": "portic-fachada-sur-catastro",
+        "wallFootprintUnchanged": true
+      },
+      {
+        "id": "portic-frente-sur",
+        "part": "cat-4059202YJ3945N_part13-0",
+        "len": 10.192094572732733,
+        "lowerBays": 3,
+        "upperBays": 15,
+        "sourceId": "portic-fachada-sur-catastro",
+        "wallFootprintUnchanged": true
+      },
+      {
+        "id": "portic-frente-sur",
+        "part": "cat-4059202YJ3945N_part18-0",
+        "len": 21.727509018730135,
+        "lowerBays": 7,
+        "upperBays": 0,
+        "sourceId": "portic-fachada-sur-catastro",
+        "wallFootprintUnchanged": true
+      }
+    ],
+    "presentationModes": 4
+  },
+  "screens": {
+    "atlas-base": {
+      "north": 0,
+      "south": 0,
+      "reference": 633,
+      "road": 27972,
+      "poses": {
+        "norte": {
+          "eye": [
+            442.19643748202793,
+            46,
+            -90.85697999997707
+          ],
+          "target": [
+            450.99643748202794,
+            49.25,
+            -83.65697999997707
+          ]
+        },
+        "sur": {
+          "eye": [
+            422.2626679515769,
+            46.1,
+            -64.64111999972376
+          ],
+          "target": [
+            430.8626679515769,
+            49.1929776669998,
+            -57.44111999972375
+          ]
+        }
+      }
+    },
+    "atlas-nuevo": {
+      "north": 45384,
+      "south": 30546,
+      "reference": 633,
+      "road": 27972,
+      "poses": {
+        "norte": {
+          "eye": [
+            442.19643748202793,
+            46,
+            -90.85697999997707
+          ],
+          "target": [
+            450.99643748202794,
+            49.25,
+            -83.65697999997707
+          ]
+        },
+        "sur": {
+          "eye": [
+            422.2626679515769,
+            46.1,
+            -64.64111999972376
+          ],
+          "target": [
+            430.8626679515769,
+            49.1929776669998,
+            -57.44111999972375
+          ]
+        }
+      }
+    },
+    "sim-base": {
+      "north": 0,
+      "south": 0,
+      "reference": 633,
+      "road": 27972,
+      "poses": {
+        "norte": {
+          "eye": [
+            3890.0060208536916,
+            46,
+            -776.7837268577889
+          ],
+          "target": [
+            3898.8060208536917,
+            49.25,
+            -769.5837268577889
+          ]
+        },
+        "sur": {
+          "eye": [
+            3870.8438947383315,
+            46.1,
+            -750.0283936716617
+          ],
+          "target": [
+            3879.4438947383314,
+            49.20858031641692,
+            -742.8283936716616
+          ]
+        }
+      }
+    },
+    "sim-nuevo": {
+      "north": 46032,
+      "south": 30546,
+      "reference": 633,
+      "road": 27972,
+      "poses": {
+        "norte": {
+          "eye": [
+            3890.0060208536916,
+            46,
+            -776.7837268577889
+          ],
+          "target": [
+            3898.8060208536917,
+            49.25,
+            -769.5837268577889
+          ]
+        },
+        "sur": {
+          "eye": [
+            3870.8438947383315,
+            46.1,
+            -750.0283936716617
+          ],
+          "target": [
+            3879.4438947383314,
+            49.20858031641692,
+            -742.8283936716616
+          ]
+        }
+      }
+    }
+  }
+}

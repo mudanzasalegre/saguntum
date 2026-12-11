@@ -6,7 +6,7 @@ const noise=n=>{const v=Math.sin(n*127.13+34.19)*43758.5453;return v-Math.floor(
 const geo=p=>[-.278+p.x/LON,39.679-p.z/111320];
 const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const porticPeriods=[{id:'via',label:'La calle y el agua',color:'#d7b36b'},{id:'monumental',label:'Monumentos y primeros usos',color:'#b6c593'},{id:'domestico',label:'Casas y vida cotidiana',color:'#c99bba'},{id:'tardia',label:'Transformaciones tardías',color:'#ae927c'},{id:'medieval',label:'La ocupación medieval',color:'#80aa85'},{id:'contemporanea',label:'Museo y ciudad actual',color:'#7fb7c4'}];
-const DEFS={deckTimber:{color:'#725745',roughness:.67,map:'wood'},deckUnderlay:{color:'#514136',roughness:.86,map:'wood'},dolomiticPave:{color:'#8a8d89',roughness:.89,map:'dolomiticPave'},fineMuseumGravel:{color:'#d5d3c7',roughness:1,map:'fineMuseumGravel'},reserveBed:{color:'#77736c',roughness:1},supportCollar:{color:'#292a2a',roughness:.83},stone:{color:'#b8b09d',roughness:.98,map:'stone'},ashlar:{color:'#a5a59d',roughness:.96,map:'stone'},rubble:{color:'#b1a084',roughness:1,map:'rubble'},earth:{color:'#9c8b70',roughness:1,map:'earth'},gravel:{color:'#ddd9cb',roughness:1,map:'gravel'},sand:{color:'#c3ae88',roughness:1,map:'earth'},hydraulic:{color:'#ba9c86',roughness:.97,map:'plaster'},tile:{color:'#a5755a',roughness:.98,map:'tiles'},wood:{color:'#8b6448',roughness:.88,map:'wood'},metal:{color:'#292e31',roughness:.66,metalness:.24},black:{color:'#303639',roughness:.97,map:'plaster'},concrete:{color:'#797c79',roughness:.96,map:'plaster'},plaster:{color:'#e2d9c8',roughness:.96,map:'plaster'},brick:{color:'#ac755d',roughness:.98,map:'tiles'},shadow:{color:'#242c2e',roughness:1},glass:{color:'#a4c4c5',roughness:.20,metalness:.06,opacity:.20},steel:{color:'#9ea7a6',roughness:.56,metalness:.55},label:{color:'#c9cbbd',roughness:.96},hypothesis:{color:'#81c0c2',roughness:.86,opacity:.35},roof:{color:'#8e8d84',roughness:.97,map:'tiles'},light:{color:'#ffe6c6',roughness:.45}};
+const DEFS={screenPanel:{color:'#393c3b',roughness:.72},screenRail:{color:'#646462',roughness:.72,metalness:.22},streetGlazing:{color:'#2b3637',roughness:.29,metalness:.16},streetSill:{color:'#88674b',roughness:.91,map:'wood'},warmBrickFace:{color:'#ae806c',roughness:.94,map:'tiles'},warmTrim:{color:'#a69885',roughness:.87},warmLouver:{color:'#6e5043',roughness:.88},deckTimber:{color:'#725745',roughness:.67,map:'wood'},deckUnderlay:{color:'#514136',roughness:.86,map:'wood'},dolomiticPave:{color:'#8a8d89',roughness:.89,map:'dolomiticPave'},fineMuseumGravel:{color:'#d5d3c7',roughness:1,map:'fineMuseumGravel'},reserveBed:{color:'#77736c',roughness:1},supportCollar:{color:'#292a2a',roughness:.83},stone:{color:'#b8b09d',roughness:.98,map:'stone'},ashlar:{color:'#a5a59d',roughness:.96,map:'stone'},rubble:{color:'#b1a084',roughness:1,map:'rubble'},earth:{color:'#9c8b70',roughness:1,map:'earth'},gravel:{color:'#ddd9cb',roughness:1,map:'gravel'},sand:{color:'#c3ae88',roughness:1,map:'earth'},hydraulic:{color:'#ba9c86',roughness:.97,map:'plaster'},tile:{color:'#a5755a',roughness:.98,map:'tiles'},wood:{color:'#8b6448',roughness:.88,map:'wood'},metal:{color:'#292e31',roughness:.66,metalness:.24},black:{color:'#303639',roughness:.97,map:'plaster'},concrete:{color:'#797c79',roughness:.96,map:'plaster'},plaster:{color:'#e2d9c8',roughness:.96,map:'plaster'},brick:{color:'#ac755d',roughness:.98,map:'tiles'},shadow:{color:'#242c2e',roughness:1},glass:{color:'#a4c4c5',roughness:.20,metalness:.06,opacity:.20},steel:{color:'#9ea7a6',roughness:.56,metalness:.55},label:{color:'#c9cbbd',roughness:.96},hypothesis:{color:'#81c0c2',roughness:.86,opacity:.35},roof:{color:'#8e8d84',roughness:.97,map:'tiles'},light:{color:'#ffe6c6',roughness:.45}};
 function texture(type){
  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=type==='gravel'?'#eeece4':type==='wood'?'#d8c2a2':'#dfdbcf';x.fillRect(0,0,256,256);
  if(type==='dolomiticPave'){
@@ -275,9 +275,91 @@ export function createPortic({record,project=projectDefault,heightAt=()=>38,visi
  // Upper residential buildings: exact footprint parts and recorded height
  // estimates. Window rhythm is a restrained typological interpretation.
  const upperRecords=core.length?core:[{id:'fallback',poly:northOutline,levels:5,surfaceHeightEstimate:18,holes:[]}];
+ const fronts=(contextData.streetFacadeEvidence||[]).map(spec=>{
+  const a=project(...spec.from),b=project(...spec.to),length=Math.hypot(b.x-a.x,b.z-a.z);
+  return {...spec,a,dx:(b.x-a.x)/length,dz:(b.z-a.z)/length,length};
+ });
+ const hostFacades=[];
+ function facadeMatch(part,a,b,ef){
+  for(const spec of fronts){
+   if(spec.parcel!==part.parentId)continue;
+   const projected=p=>({t:(p.x-spec.a.x)*spec.dx+(p.z-spec.a.z)*spec.dz,d:(p.x-spec.a.x)*spec.dz-(p.z-spec.a.z)*spec.dx}),
+    A=projected(a),B=projected(b),probe=projected(ef.world(0,-.8));
+   if(Math.min(A.t,B.t)<-.25||Math.max(A.t,B.t)>spec.length+.25||Math.max(Math.abs(A.d),Math.abs(B.d))>.32||probe.d>-.45||Math.abs(A.t-B.t)<2.6)continue;
+   return {...spec,mid:(A.t+B.t)*.5};
+  }
+  return null;
+ }
+ function dressStreetFace(spec,ef,len,height,top,part){
+  const K=key=>kind=>key+'|contemporanea|'+kind,
+    band=K(spec.face==='screens'?'frente-norte-lamas':'frente-sur-lamas'),
+    glazing=K(spec.face==='screens'?'frente-norte-cristaleras':'frente-sur-bajos'),
+    upper=K(spec.face==='screens'?'frente-norte-pantallas':'frente-sur-balcones');
+  const north=spec.face==='screens',splitCount=Math.max(1,Math.round(len/(north?3.9:3.2))),span=len/splitCount;
+  const clearance=north?spec.keepGroundClearFrom:Infinity;
+  let lowerBays=0,upperBays=0;
+  const face=(material,x,y,z,w,h,tint=1)=>{
+   const p=[],Y=y-h/2,yy=y+h/2,a=x-w/2,b=x+w/2;
+   quad(p,ef.p(a,Y,z),ef.p(b,Y,z),ef.p(b,yy,z),ef.p(a,yy,z));u.raw(material,p,tint);
+  };
+  // This is a new applied front, not a cut through the museum envelope.
+  // Leave the currently modeled arrival and its clearance exactly as authored.
+  for(let i=0;i<splitCount;i++){
+   const x=-len/2+(i+.5)*span,point=ef.world(x,-.22);
+   const along=(point.x-spec.a.x)*spec.dx+(point.z-spec.a.z)*spec.dz;
+   const curb=heightAt(point.x,point.z);
+   if(along+span*.49>=clearance)continue;
+   const lowEnd=Math.min(top-.12,surface+(north?3.55:2.86)),bottom=Math.min(lowEnd-.4,curb+.34),header=Math.max(bottom+.24,lowEnd-(north?.98:.54));
+   if(lowEnd<=curb+.22)continue;
+   ef.box(u,glazing('screenPanel'),x,(bottom+header)*.5,-.106,span-.13,header-bottom,.05);
+   const n=north?3:2;
+   for(let j=0;j<n;j++){
+    const sx=x+(j+.5-n/2)*span/n;
+    ef.box(u,glazing('streetGlazing'),sx,(bottom+header)*.5,-.141,span/n-.085,header-bottom-.08,.025,0,.91+(j%2)*.08);
+    ef.box(u,glazing('screenRail'),sx-span/n*.48,(bottom+header)*.5,-.17,.085,header-bottom,.13);
+   }
+   if(north)for(let k=0;k<2;k++){
+    const y=bottom+.20+k*.16;
+    if(y<header-.1)ef.box(u,glazing('streetSill'),x,y,-.18,span-.2,.105,.10);
+   }
+   const slats=Math.max(2,Math.round((lowEnd-header)/.10)),pitch=(lowEnd-header)/slats;
+   ef.box(u,band(north?'screenPanel':'warmLouver'),x,(header+lowEnd)*.5,-.124,span-.07,lowEnd-header,.07);
+   for(let j=0;j<slats;j++)face(band(north?'screenRail':'warmLouver'),x,header+(j+.5)*pitch,-.225,span-.105,pitch*.45,north?.76:.85+(j%2)*.14);
+   lowerBays++;
+  }
+  const first=surface+(north?3.82:3.35);
+  if(top>=first+2.25){
+   const floors=Math.max(1,Math.min(north?7:6,Math.round((top-first-.36)/3.12))),pitch=(top-first-.22)/floors;
+   for(let row=0;row<floors;row++){
+    const bottom=first+pitch*row;
+    if(!north)ef.box(u,upper('warmTrim'),0,bottom-.035,-.171,len-.08,.125,.23,0,.86);
+    for(let i=0;i<splitCount;i++){
+     const x=-len/2+(i+.5)*span;
+     if(north&&i%5!==2&&i%5!==3){
+      const ww=span-.15,hh=pitch-.19;
+      face(upper('screenPanel'),x,bottom+hh*.5,-.149,ww,hh,.82+((i+row)%4)*.06);
+      face(upper('screenRail'),x,bottom+.033,-.218,ww,.038);
+      face(upper('screenRail'),x,bottom+hh-.036,-.218,ww,.039);
+      for(let j=0;j<=4;j++)face(upper('screenRail'),x+ww*(j/4-.5),bottom+hh*.5,-.206,.026,hh,.8+(j%2)*.12);
+      if((i+2*row)%7===3)ef.box(u,upper('streetGlazing'),x+ww*.243,bottom+hh*.47,-.166,ww*.215,hh*.55,.018,0,1.56);
+     }else{
+      const sill=bottom+(north?.13:.23),ww=Math.min(span-.57,north?2.45:1.55),hh=Math.min(1.95,pitch-.42);
+      darkWindow(u,upper,ef,x,sill,-.13,ww,hh,north);
+      if(!north){
+       for(let step=0;step<3;step++)ef.box(u,upper('warmTrim'),x,sill-.19+step*.055,-.29-step*.035,ww+.46+step*.085,.054,.48+step*.08);
+       for(let j=0;j<6;j++)ef.box(u,upper('metal'),x+ww*(j/5-.5),sill+.365,-.59,.024,.72,.034);
+       ef.box(u,upper('metal'),x,sill+.745,-.60,ww+.09,.045,.079);
+      }
+     }
+     upperBays++;
+    }
+   }
+  }
+  hostFacades.push({id:spec.id,part:part.id,len,lowerBays,upperBays,sourceId:spec.sourceId,wallFootprintUnchanged:true});
+ }
  const hostHeights=[];for(const part of upperRecords){const poly=part.poly;if(poly.length<3)continue;const footprintCenter=center(poly),levels=Number(part.levels)||5,estimate=part.surfaceHeightEstimate,review=levels===1&&estimate>=9,raw=part.modelHeight??(review?3.05:estimate??levels*3.05),hh=Math.max(3,Math.min(28,raw)),top=surface+hh,partHoles=(part.holes||[]).map(q=>clean(q,project));hostHeights.push({id:part.id,height:hh,heightReview:review?'single-storey part uses storeys; high DSM signal may belong to neighbours':'source estimate or recorded storeys'});
-  polygonFloor(u,K('azoteas-actuales','contemporanea')('roof'),poly,top,partHoles);for(let i=0;i<poly.length;i++){const aa=poly[i],bb=poly[(i+1)%poly.length],len=Math.hypot(bb.x-aa.x,bb.z-aa.z);if(len<.30)continue;const ef=edgeFrame(aa,bb,signed(poly)>=0?1:-1),probe=ef.world(0,-.10),isOuter=!core.some(q=>q!==part&&inside(probe,q.poly));wall(u,K('volumen-actual','contemporanea')('plaster'),aa,bb,surface,top,.16);if(!isOuter)continue;
-   wall(u,K('cornisa-actual','contemporanea')('concrete'),aa,bb,top-.13,top+.09,.24);const floors=Math.max(1,Math.floor((hh-.65)/3.03)),cols=Math.floor(len/2.5);for(let row=0;row<floors;row++)for(let col=0;col<cols;col++){const at=-len/2+(col+.5)*len/cols,w=Math.min(1.35,len/cols-.70);darkWindow(u,K('huecos-actuales','contemporanea'),ef,at,surface+.85+row*3.03,-.09,w,1.55,(row>0&&col%3===1&&len>7));}
+  polygonFloor(u,K('azoteas-actuales','contemporanea')('roof'),poly,top,partHoles);for(let i=0;i<poly.length;i++){const aa=poly[i],bb=poly[(i+1)%poly.length],len=Math.hypot(bb.x-aa.x,bb.z-aa.z);if(len<.30)continue;const ef=edgeFrame(aa,bb,signed(poly)>=0?1:-1),probe=ef.world(0,-.10),isOuter=!core.some(q=>q!==part&&inside(probe,q.poly)),specific=isOuter?facadeMatch(part,aa,bb,ef):null;wall(u,K('volumen-actual','contemporanea')(specific?.face==='brick'?'warmBrickFace':'plaster'),aa,bb,surface,top,.16);if(!isOuter)continue;
+   wall(u,K('cornisa-actual','contemporanea')('concrete'),aa,bb,top-.13,top+.09,.24);if(specific){dressStreetFace(specific,ef,len,hh,top,part);continue;}const floors=Math.max(1,Math.floor((hh-.65)/3.03)),cols=Math.floor(len/2.5);for(let row=0;row<floors;row++)for(let col=0;col<cols;col++){const at=-len/2+(col+.5)*len/cols,w=Math.min(1.35,len/cols-.70);darkWindow(u,K('huecos-actuales','contemporanea'),ef,at,surface+.85+row*3.03,-.09,w,1.55,(row>0&&col%3===1&&len>7));}
   }
  }
  // Recessed exhibit lighting, with a short rail and independently visible
@@ -345,7 +427,7 @@ export function createPortic({record,project=projectDefault,heightAt=()=>38,visi
  const bindGround=finalHeightAt=>{if(typeof finalHeightAt!=='function')return;if(apronMesh){const a=apronMesh.geometry.attributes.position;for(let i=0;i<a.count;i++)a.setY(i,finalHeightAt(a.getX(i),a.getZ(i))+.004);a.needsUpdate=true;apronMesh.geometry.computeVertexNormals();}for(const focus of Object.values(focuses)){if(focus.floor===-1)continue;for(const key of['offset','closeOffset']){const o=focus[key],y=finalHeightAt(focus.target.x+o[0],focus.target.z+o[2]);if(Number.isFinite(y)&&focus.target.y+o[1]<y+1.2)o[1]=y+1.2-focus.target.y;}}};
  const allCore=shellOutlines.flatMap(q=>q.poly),boundsLocal=localBounds(allCore,local),cutCenter=f.world((boundsLocal.minX+boundsLocal.maxX)/2,(boundsLocal.minZ+boundsLocal.maxZ)/2),cut={center:cutCenter,width:boundsLocal.maxX-boundsLocal.minX+1.4,depth:boundsLocal.maxZ-boundsLocal.minZ+1.4,yaw,floorY:base-1.5,clipContext:false,permanent:false};
  const stats={modelVersion:'v18',roadLength:60,roadWidth:[4.1,5.4],sewerClearWidth:.68,sewerClearDepth:1.25,preservedPierLocations:piers.length,westPiers:westZ.length,eastPiers:eastZ.length,slabCount,pavingCourses:pavingCourses.length,interiorLights:interiorLights.children.length,hostBuildings:core.length,sourceHostParcels:2,surfaceApronTriangles:apronData?.indices?.length?apronData.indices.flat().length/3:0,stops:defs.length,interiorViews:defs.filter(q=>q[9]).length,meshes:meshes.length,triangles:meshes.reduce((n,q)=>n+(q.geometry.index?.count||q.geometry.attributes.position.count)/3,0),phase:'Siglo II d. C.',verticalPlacement:'interpretativa',survey:false};
- const qa={baseY:base,surfaceY:surface,ceilingY:ceiling,deckY,frame:{x:origin.x,z:origin.z,yaw},coreBuildingIds:core.map(q=>q.id),apron:apronData?{triangles:apronData.indices.flat().length/3,vertices:apronData.vertices.length,source:'rectangular terrain window minus exact host exterior footprints'}:null,coreOutlines:shellOutlines.map(q=>({id:q.parentId,polygon:q.poly})),roadPoly,piers,westSpacings,eastSpacings,paving:{courseDepthRange:[Math.min(...pavingCourses),Math.max(...pavingCourses)],pieceWidthRange:[Math.min(...pavingWidths),Math.max(...pavingWidths)],interpretive:true},sewer:{width:.68,depth:1.25,probes:[f.p(roadX,base-.65,5),f.p(roadX,base-.65,8)]},supports,southSupports,southRegistration:{confidence:'approximate-plan-registration-without-vertical-survey',documentedWallRuns:south?southBWallRuns:[],regionB:south?southB:[],neutralReserveA:south?reserveA:[],typologicalWallsRemoved:south?18:0,bedIsArchaeologicalSurface:false},deckSegments,roadwayPlatforms,hostHeights,sectionGroups:{host:host.name,ceiling:ceilingGroup.name},sourcePlan:'Járrega2020 fig3, according to Melchor2013; ARSE39(2005) pp15–21; later strata are interpreted from excavation reports',archaeologyElevationSurvey:false};
+ const qa={hostFacades,baseY:base,surfaceY:surface,ceilingY:ceiling,deckY,frame:{x:origin.x,z:origin.z,yaw},coreBuildingIds:core.map(q=>q.id),apron:apronData?{triangles:apronData.indices.flat().length/3,vertices:apronData.vertices.length,source:'rectangular terrain window minus exact host exterior footprints'}:null,coreOutlines:shellOutlines.map(q=>({id:q.parentId,polygon:q.poly})),roadPoly,piers,westSpacings,eastSpacings,paving:{courseDepthRange:[Math.min(...pavingCourses),Math.max(...pavingCourses)],pieceWidthRange:[Math.min(...pavingWidths),Math.max(...pavingWidths)],interpretive:true},sewer:{width:.68,depth:1.25,probes:[f.p(roadX,base-.65,5),f.p(roadX,base-.65,8)]},supports,southSupports,southRegistration:{confidence:'approximate-plan-registration-without-vertical-survey',documentedWallRuns:south?southBWallRuns:[],regionB:south?southB:[],neutralReserveA:south?reserveA:[],typologicalWallsRemoved:south?18:0,bedIsArchaeologicalSurface:false},deckSegments,roadwayPlatforms,hostHeights,sectionGroups:{host:host.name,ceiling:ceilingGroup.name},sourcePlan:'Járrega2020 fig3, according to Melchor2013; ARSE39(2005) pp15–21; later strata are interpreted from excavation reports',archaeologyElevationSurvey:false};
  const visit={focuses,bounds,plan,stats,qa,periods,getFocus,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({...state}),sectionAvailable:true,metadata:{model:'documented-interpretation',interiorSurvey:false,sourcePlan:qa.sourcePlan,modern:'Two registered host parcels; dark enclosure, timber decks, glass and metal railings interpreted from musealization photographs',historical:'Second-century hypothesis, without late burial or medieval strata; complete monumental envelope separately optional',evidence:'Published widths and pillar spacing; individual slabs, wall heights, routes and minor details approximate'},renderStops:['portic-conjunto','portic-calzada','portic-pasarela','portic-podio','portic-cloaca','portic-historica']};
  group.userData.visit=visit;group.userData.resources=resources;group.userData.ownedResources=resources;group.userData.landmarkId='portic';repaint();setPresentation();
  return{id:'portic',group,remains,reconstruction,hypotheses,modern,host,apron:apronGroup,ceiling:ceilingGroup,roofs:[{object:roof}],roof,point:focuses['portic-conjunto'].target.clone(),views:{offset:focuses['portic-conjunto'].offset,closeOffset:focuses['portic-conjunto'].closeOffset},view:{target:focuses['portic-conjunto'].target.clone(),offset:focuses['portic-conjunto'].offset,closeOffset:focuses['portic-conjunto'].closeOffset},cut,currentMask:{...cut},historicalMask:{...cut},containsSubsurface:(x,z)=>shellOutlines.some(q=>inside({x,z},q.poly)),stats,visit,setPresentation,setSection,exclusions:shellOutlines.map(q=>q.poly),patches:[],excludedBuildingIds:[...new Set([...core.map(q=>q.id),'203064254'])],excludedRoadIds:[]};
