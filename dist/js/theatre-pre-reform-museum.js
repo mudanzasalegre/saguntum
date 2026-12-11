@@ -1,35 +1,189 @@
 import * as T from '../assets/vendor/three.core.js';
 
-// Roof and patio traced as visual controls in ICV 1977 EPSG:25830 at 0.20 m
-// output sampling (the underlying product is 0.25 m). Atlas present-day
-// surroundings are not historic. No internal plan or façade bay survey.
+// Roof and patio traced in ICV 1977 EPSG:25830 at 0.20 m output sampling
+// (underlying product 0.25 m). Atlas present-day surroundings are not historic.
 export const PRE_REFORM_MUSEUM=Object.freeze({
  roof:Object.freeze([[-7.36,-42.50],[-35.23,-47.31],[-35.8,-33.45],[-9.62,-30.17]].map(Object.freeze)),
  court:Object.freeze([[-22.42,-38.96],[-29.31,-39.12],[-29.27,-33.48],[-22.83,-33.33]].map(Object.freeze)),
  approximateBase:-9.55,approximateRoof:-4.90,heightSource:'interpreted silhouette, not measured elevations',
- sources:Object.freeze(['ICV 1977 Interministerial','AA-013_01','Boletín del Museo Arqueológico Nacional 35, 2017'])
+ sources:Object.freeze(['ICV 1977 Interministerial','AA-013_01','Boletín del Museo Arqueológico Nacional 35, 2017','Emilio Llueca Úbeda, El museo arqueológico de Sagunto, p. 434 (PDF 7)'])
 });
+
+// The side facing the lower forecourt (vertices 3–0) is inferred from
+// Llueca's frontal photograph, both historical orthophotos and the grade
+// preserved today. The opposite short side climbs to the road; the long
+// sides do not match the proportions of the photograph. Not a survey.
+export const PRE_REFORM_MUSEUM_FRONT=Object.freeze({
+ edge:[3,0],orientationConfidence:'inferred from relief, orthophoto and photograph',
+ door:{at:.50,width:1.26,height:2.46,depth:.40},
+ slits:[.08,.22,.355,.50,.65,.79],slotWidth:1.20,slotHeight:.13,slotDrop:.73,
+ terraceDepth:1.76,retainingDrop:2.08,railHeight:.94,exactDimensions:false,interiorDocumented:false
+});
+export function museumFrontFrame(){
+ const [a,b]=PRE_REFORM_MUSEUM_FRONT.edge.map(i=>PRE_REFORM_MUSEUM.roof[i]),dx=b[0]-a[0],dz=b[1]-a[1],width=Math.hypot(dx,dz);
+ const ux=dx/width,uz=dz/width,nx=-uz,nz=ux;
+ return {width,point:(u,y,v=0)=>[a[0]+u*ux+v*nx,y,a[1]+u*uz+v*nz],normal:[nx,0,nz],
+  metric(x,z){const dx=x-a[0],dz=z-a[1];return {u:dx*ux+dz*uz,v:dx*nx+dz*nz};}};
+}
+export function legacyMuseumForecourt(x,z,raw){
+ const frame=museumFrontFrame(),{u,v}=frame.metric(x,z);
+ if(v<=0||v>=9.6||u<=-2.4||u>=frame.width+2.4)return raw;
+ const edge=T.MathUtils.smoothstep(u,-2.4,.15)*(1-T.MathUtils.smoothstep(u,frame.width-.15,frame.width+2.4));
+ const exposure=T.MathUtils.smoothstep(v,.12,1.55)*(1-T.MathUtils.smoothstep(v,5.6,9.6));
+ // Llueca's image shows a retaining face and a lower forecourt, but not
+ // absolute levels or markings suitable for a survey. Never raise ground.
+ const court=PRE_REFORM_MUSEUM.approximateBase-PRE_REFORM_MUSEUM_FRONT.retainingDrop+.13;
+ return T.MathUtils.lerp(raw,Math.min(raw,court),edge*exposure);
+}
 function roofShape(roof,court){
  const p=new T.Shape();p.moveTo(roof[0][0],-roof[0][1]);roof.slice(1).forEach(([x,z])=>p.lineTo(x,-z));p.closePath();
  const hole=new T.Path();hole.moveTo(court[0][0],-court[0][1]);court.slice(1).forEach(([x,z])=>hole.lineTo(x,-z));hole.closePath();p.holes.push(hole);
  return p;
 }
+function newFace(){return {p:[],uv:[]};}
+function add(face,a,b,c,d,uv=[[0,0],[1,0],[1,1],[0,1]]){
+ face.p.push(...a,...b,...c,...a,...c,...d);
+ face.uv.push(...uv[0],...uv[1],...uv[2],...uv[0],...uv[2],...uv[3]);
+}
+function stoneMap(base=false){
+ if(typeof document==='undefined')return null;
+ const canvas=document.createElement('canvas'),s=512;canvas.width=canvas.height=s;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle=base?'#ada698':'#9d9688';ctx.fillRect(0,0,s,s);
+ let seed=base?17649:441;
+ const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ const rn=base?13:18,h=s/rn;
+ for(let j=0;j<rn;j++){
+  const y=j*h;
+  let x=0;
+  while(x<s){
+   const w=Math.min(s-x,(base?49:29)+rand()*(base?73:71));
+   const v=(base?163:139)+Math.round(rand()*(base?31:65)),t=.7+rand()*1.7,joint=base?1.5:1.10;
+   ctx.fillStyle='rgb('+v+','+(v-(base?5:6))+','+(v-(base?13:16))+')';
+   const left=x+joint,right=x+w-joint,top=y+t,bottom=y+h-joint;
+   if(right-left>2){
+    // Soft, narrow bed joints and weathered arrises, not a generic brick grid.
+    ctx.beginPath();ctx.moveTo(left,top+rand());ctx.lineTo(x+w*.51,y+.4+rand()*1.1);ctx.lineTo(right,top);
+    ctx.lineTo(right-rand(),bottom);ctx.lineTo(x+w*.40,bottom-rand()*1.2);ctx.lineTo(left+rand(),bottom-rand()*1.4);
+    ctx.closePath();ctx.fill();
+    const stone=ctx.createLinearGradient(left,top,right,bottom);
+    stone.addColorStop(0,'rgba(239,231,211,.13)');stone.addColorStop(.52,'rgba(171,165,146,0)');stone.addColorStop(1,'rgba(65,64,58,.12)');
+    ctx.fillStyle=stone;ctx.fill();
+   }
+   x+=w;
+  }
+  // Alternate a wrapped masonry offset, keeping horizontal rows seamless.
+  if(j%4){
+   const shift=17*(j%4);
+   const row=ctx.getImageData(0,Math.floor(y),s,Math.max(1,Math.floor(y+h)-Math.floor(y)));
+   ctx.putImageData(row,shift,Math.floor(y));ctx.putImageData(row,shift-s,Math.floor(y));
+  }
+ }
+ for(let i=0;i<11000;i++){
+  ctx.fillStyle=i%2?'rgba(234,224,205,.14)':'rgba(55,51,46,.13)';
+  ctx.fillRect(rand()*s,rand()*s,.4+rand()*2.2,.4+rand()*1.6);
+ }
+ const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;return tex;
+}
+function mesh(g,face,mat,name,cast=true){
+ const geo=new T.BufferGeometry();
+ geo.setAttribute('position',new T.Float32BufferAttribute(face.p,3));
+ geo.setAttribute('uv',new T.Float32BufferAttribute(face.uv,2));geo.computeVertexNormals();
+ const m=new T.Mesh(geo,mat);m.name='Antiguo museo · '+name;m.castShadow=cast;m.receiveShadow=true;g.add(m);return m;
+}
+function rod(face,A,B,d){
+ const a=new T.Vector3(...A),b=new T.Vector3(...B),r=b.clone().sub(a);
+ const g=new T.BoxGeometry(d,r.length(),d),nonIndexed=g.toNonIndexed();
+ nonIndexed.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),r.normalize()));
+ const mid=a.lerp(b,.5);nonIndexed.translate(mid.x,mid.y,mid.z);
+ face.p.push(...nonIndexed.attributes.position.array);face.uv.push(...nonIndexed.attributes.uv.array);
+ g.dispose();nonIndexed.dispose();
+}
+function front(g,lo,hi,materials){
+ const {width,point:P}=museumFrontFrame(),D=PRE_REFORM_MUSEUM_FRONT;
+ const door=[D.door.at*width-D.door.width/2,D.door.at*width+D.door.width/2,lo,lo+D.door.height,D.door.depth];
+ const slits=D.slits.map(t=>[t*width-D.slotWidth/2,t*width+D.slotWidth/2,hi-D.slotDrop-D.slotHeight,hi-D.slotDrop,.17]);
+ const cuts=[door,...slits],Xs=[0,width,...cuts.flatMap(([l,r])=>[l,r])].sort((a,b)=>a-b),Ys=[...new Set([lo,hi,...cuts.flatMap(([, ,bot,top])=>[bot,top])])].sort((a,b)=>a-b);
+ const face=newFace(),returns=newFace(),shadow=newFace(), coping=newFace(), terrace=newFace(),support=newFace(),upperFrames=newFace();
+ const f=(dest,x0,x1,y0,y1,v=0)=>add(dest,P(x0,y0,v),P(x1,y0,v),P(x1,y1,v),P(x0,y1,v),[[x0/4.6,y0/4.6],[x1/4.6,y0/4.6],[x1/4.6,y1/4.6],[x0/4.6,y1/4.6]]);
+ for(let j=0;j<Ys.length-1;j++)for(let i=0;i<Xs.length-1;i++){
+  const [a,b]=Xs.slice(i,i+2),[y,h]=Ys.slice(j,j+2),m=(a+b)*.5,n=(y+h)*.5;
+  if(!cuts.some(([l,r,bot,top])=>m>l&&m<r&&n>bot&&n<top))f(face,a,b,y,h);
+ }
+ for(const [a,b,y,h,d]of cuts){
+  add(returns,P(a,y,0),P(a,y,-d),P(a,h,-d),P(a,h,0));
+  add(returns,P(b,y,-d),P(b,y,0),P(b,h,0),P(b,h,-d));
+  add(returns,P(a,h,0),P(a,h,-d),P(b,h,-d),P(b,h,0));
+  // The door shows a grille against a dark background. Do not model a
+  // room or a route behind it; the higher apertures are shallow readings.
+  f(shadow,a,b,y,h,-d);
+ }
+ const [l,r,y,h]=door;
+ for(const [a,b]of [[l-.10,l],[r,r+.10]])f(returns,a,b,y,h+.12,.035);
+ f(returns,l-.10,r+.10,h,h+.12,.035);
+ // In Llueca's image the narrow shadows sit above shallow stone-framed
+ // panels; their lower panels are filled, not windows nor new apertures.
+ for(const [a,b,y,h]of slits){
+  const shoulder=.105,below=y-.48;
+  f(upperFrames,a-shoulder,a,below,h+.095,.034);
+  f(upperFrames,b,b+shoulder,below,h+.095,.034);
+  f(upperFrames,a-shoulder,b+shoulder,h,h+.095,.062);
+ }
+ const gate=newFace();
+ const bar=(a,b)=>rod(gate,a,b,.027);
+ for(const u of [l+.035,(l+r)/2,r-.035])bar(P(u,y+.02,-.20),P(u,h-.05,-.20));
+ for(let k=0;k<=4;k++){
+  const bot=y+.04+k*(h-y-.10)/4;
+  bar(P(l+.04,bot,-.20),P(r-.04,bot,-.20));
+  if(k<4)bar(P(l+.04,bot,-.20),P((l+r)*.5,bot+(h-y-.1)/4,-.20));
+ }
+ f(coping,-.06,width+.06,hi-.115,hi+.035,.13);
+ f(coping,-.035,width+.035,hi-.235,hi-.129,.066);
+ mesh(g,upperFrames,materials.reveal,'recercos altos conservados en la fotografía');
+ const o=D.terraceDepth;
+ add(terrace,P(0,lo,0),P(0,lo,o),P(width,lo,o),P(width,lo,0));
+ f(support,0,width,lo-D.retainingDrop,lo,o);
+ add(support,P(0,lo-D.retainingDrop,0),P(0,lo-D.retainingDrop,o),P(0,lo,o),P(0,lo,0),[[0,0],[o/4.6,0],[o/4.6,.45],[0,.45]]);
+ add(support,P(width,lo-D.retainingDrop,o),P(width,lo-D.retainingDrop,0),P(width,lo,0),P(width,lo,o),[[0,0],[o/4.6,0],[o/4.6,.45],[0,.45]]);
+ const frontRail=newFace(),v=o-.11,top=lo+D.railHeight;
+ rod(frontRail,P(.075,top,v),P(width-.075,top,v),.048);
+ rod(frontRail,P(.075,lo+.14,v),P(width-.075,lo+.14,v),.030);
+ for(let i=0,n=Math.round(width/.18);i<=n;i++){
+  const x=T.MathUtils.lerp(.075,width-.075,i/n);
+  rod(frontRail,P(x,lo+.10,v),P(x,top,v),i%9===0?.046:.022);
+ }
+ mesh(g,face,materials.wall,'fachada corta de sillería con huecos');
+ mesh(g,returns,materials.trim,'jambas y dintel de la puerta');
+ mesh(g,shadow,materials.depth,'trasdós sin interior recreado',false);
+ mesh(g,coping,materials.trim,'cornisa corrida de la fachada');
+ mesh(g,terrace,materials.deck,'terraza elevada en el frente');
+ mesh(g,support,materials.retaining,'frente del muro de la terraza');
+ mesh(g,gate,materials.metal,'reja de la puerta, imagen de archivo');
+ mesh(g,frontRail,materials.metal,'baranda frontal de la terraza, imagen de archivo');
+}
 export function createPreReformTheatreMuseum(){
  const {roof,court,approximateBase:lo,approximateRoof:hi}=PRE_REFORM_MUSEUM;
  const g=new T.Group();g.name='Teatro anterior a 1990 · antiguo museo de 1952';
  const tile=new T.MeshStandardMaterial({color:'#d2cbbc',roughness:1,side:T.DoubleSide});
- const wall=new T.MeshStandardMaterial({color:'#b8ad96',roughness:1,side:T.DoubleSide});
+ const map=stoneMap(),foundationMap=stoneMap(true);
+ const wall=new T.MeshStandardMaterial({color:map?'#e7dccc':'#b8ad96',map,bumpMap:map,bumpScale:.020,roughness:1,side:T.DoubleSide});
+ if(map)wall.addEventListener('dispose',()=>map.dispose());
+ const retaining=new T.MeshStandardMaterial({color:foundationMap?'#f0e9db':'#c5bdac',map:foundationMap,bumpMap:foundationMap,bumpScale:.009,roughness:1,side:T.DoubleSide});
+ if(foundationMap)retaining.addEventListener('dispose',()=>foundationMap.dispose());
+ const materials={wall,retaining,reveal:new T.MeshStandardMaterial({color:'#aaa08c',roughness:1,side:T.DoubleSide}),trim:new T.MeshStandardMaterial({color:'#c6beae',roughness:1,side:T.DoubleSide}),
+  depth:new T.MeshStandardMaterial({color:'#47433d',roughness:1,side:T.DoubleSide}),deck:new T.MeshStandardMaterial({color:'#c2b9a3',roughness:1,side:T.DoubleSide}),
+  metal:new T.MeshStandardMaterial({color:'#4c4a43',roughness:.7,metalness:.18})};
  const cap=new T.ShapeGeometry(roofShape(roof,court));cap.rotateX(-Math.PI/2);cap.translate(0,hi,0);
  const m=new T.Mesh(cap,tile);m.name='Cubierta plana alrededor del patio · planta ICV 1977';m.castShadow=true;m.receiveShadow=true;g.add(m);
  for(const [key,p]of Object.entries({exterior:roof,patio:court})){
-  const pos=[];
+  const face=newFace();
   for(let i=0;i<p.length;i++){
-   const [x,z]=p[i],[u,v]=p[(i+1)%p.length];
-   pos.push(x,lo,z,u,lo,v,u,hi,v,x,lo,z,u,hi,v,x,hi,z);
+   if(key==='exterior'&&i===PRE_REFORM_MUSEUM_FRONT.edge[0])continue;
+   const [x,z]=p[i],[u,v]=p[(i+1)%p.length],d=Math.hypot(u-x,v-z)/4.6;
+   add(face,[x,lo,z],[u,lo,v],[u,hi,v],[x,hi,z],[[0,0],[d,0],[d,1],[0,1]]);
   }
-  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.computeVertexNormals();
-  const o=new T.Mesh(geo,wall);o.name='Antiguo museo · '+key+' sin interiores recreados';o.castShadow=true;o.receiveShadow=true;g.add(o);
+  mesh(g,face,wall,key+' sin interiores recreados');
  }
+ front(g,lo,hi,materials);
  g.userData={historicalEra:'before-1990',documentedVolumetry:true,exactElevation:false,noHistoricalInterior:true,source:PRE_REFORM_MUSEUM.sources};
  return g;
 }

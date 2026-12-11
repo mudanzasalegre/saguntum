@@ -64,7 +64,7 @@ export function createCastleVisit(options) {
   return createMonumentVisit({...options, monumentId:'castle', monumentLabel:'CASTILLO DE SAGUNTO'});
 }
 
-export function createMonumentVisit({element, data, monumentId='castle', monumentLabel='CASTILLO DE SAGUNTO', onSelect, onNear, onMap, onReading, onSource, onSection, onPresentation}) {
+export function createMonumentVisit({element, data, monumentId='castle', monumentLabel='CASTILLO DE SAGUNTO', onSelect, onNear, onMap, onReading, onSource, onSection, onPresentation, onEraFocus}) {
   const scope = /^[a-z][a-z0-9-]*$/.test(monumentId) ? monumentId : 'castle';
   const isCastle = scope === 'castle', storageKey = 'saguntum.' + scope + '.visited.v1';
   const regionsLabel = data.regionsLabel || (isCastle ? 'recintos' : 'ámbitos');
@@ -143,8 +143,10 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
       '"><figcaption class="castle-route-note">Esquema documental. El plano pequeño del recorrido corresponde al estado actual.</figcaption></figure>' : '';
 
     const modeArchive = periodOnly && Array.isArray(mode?.archiveLinks) ? mode.archiveLinks.filter(item=>item?.label && safeUrl(item.url)!=='#') : [];
+    const museumViews = periodOnly && ready && typeof onEraFocus === 'function' && mode?.viewpoints?.length ?
+      '<div class="coast-modes" role="group" aria-label="Vistas del Teatro anterior a la reforma">' + mode.viewpoints.map(f=>'<button type="button" data-era-focus="' + esc(f.id) + '">' + esc(f.label) + '</button>').join('') + '</div>' : '';
     const historicPhotos = modeArchive.length ? '<details class="castle-route-note"><summary>Fotos del Teatro antes de las obras</summary><ul>' + modeArchive.map(item=>'<li><a href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(item.label) + '</a></li>').join('') + '</ul></details>' : '';
-    element.innerHTML = (presentationModes.length && typeof onPresentation === 'function' ? '<div class="visit-presentation"><div class="coast-modes" role="group" aria-label="' + esc(data.presentationAriaLabel || 'Época del pantalán') + '">' + presentationModes.map(mode => '<button data-visit-presentation="' + esc(mode.id) + '" aria-pressed="' + (mode.id === presentationMode) + '">' + esc(mode.label) + '</button>').join('') + '</div><p class="castle-route-note" role="status">' + esc(mode?.note || '') + '</p>' + fallback + historicPhotos + '</div>' : '') +
+    element.innerHTML = (presentationModes.length && typeof onPresentation === 'function' ? '<div class="visit-presentation"><div class="coast-modes" role="group" aria-label="' + esc(data.presentationAriaLabel || 'Época del pantalán') + '">' + presentationModes.map(mode => '<button data-visit-presentation="' + esc(mode.id) + '" aria-pressed="' + (mode.id === presentationMode) + '">' + esc(mode.label) + '</button>').join('') + '</div><p class="castle-route-note" role="status">' + esc(mode?.note || '') + '</p>' + fallback + museumViews + historicPhotos + '</div>' : '') +
       '<div class="castle-tabs" role="tablist" aria-label="' + esc(data.visitAriaLabel || 'Explorar ' + monumentLabel.toLocaleLowerCase('es')) + '">' + [['visit','Recorrido'],['timeline','Cronología'],['sources','Fuentes']].map(([id, label]) => '<button class="castle-tab" role="tab" id="' + tabId(id) + '" aria-controls="' + contentId + '" aria-selected="' + (tab === id) + '" tabindex="' + (tab === id ? 0 : -1) + '" data-castle-tab="' + id + '">' + label + '</button>').join('') + '</div>' +
       (periodOnly ? '<p class="castle-route-note">Sección y lectura de capas: disponibles en el Teatro actual.</p>' : '<div class="castle-reading-modes" role="group" aria-label="Lectura de la maqueta"><button data-castle-reading="materials" aria-pressed="' + (readingMode === 'materials') + '">' + esc(data.materialsModeLabel || 'Piedra y materiales') + '</button><button data-castle-reading="periods" aria-pressed="' + (readingMode === 'periods') + '">' + esc(readingLabel)  + '</button></div>') +
       (!periodOnly && !isCastle && tab === 'visit' && (selected || data.sectionOnOverview) && typeof onSection === 'function' ? '<div class="castle-section-control"><button class="secondary-button" data-visit-section aria-pressed="' + sectionOpen + '"' + (!ready ? ' disabled title="El desmontaje requiere WebGL"' : '') + '>' + esc(sectionOpen ? (data.sectionCloseLabel || 'Cerrar sección') : (data.sectionOpenLabel || 'Abrir sección')) + '</button><p class="castle-route-note">' + esc(data.sectionInstructions || 'Retira la cubierta y el tablado actuales para leer el subsuelo escénico.') + '</p>' + (sectionOpen ? '<p class="castle-route-note" role="status">' + esc(data.sectionNote || 'El subsuelo se muestra mediante un esquema basado en los elementos documentados. Su conservación no permite una restitución literal completa.') + '</p>' : '') + '</div>' : '') +
@@ -161,6 +163,8 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
   }
   function choose(id) { if (validIds.has(id)) { tab = 'visit'; complete = false; onSelect(id); } }
   element.addEventListener('click', event => {
+    const eraFocus=event.target.closest('button[data-era-focus]');
+    if(eraFocus){onEraFocus?.(eraFocus.dataset.eraFocus);return;}
     const internal = event.target.closest('a[data-castle-stop]');
     if (internal && element.contains(internal) && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();

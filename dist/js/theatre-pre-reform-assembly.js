@@ -4,7 +4,7 @@ import {createPreReformTheatreStage,createPreReformTheatreForecourt} from './the
 import {createPreReformTheatrePortals} from './theatre-pre-reform-portals.js';
 import {createPreReformTheatreCavea,preReformCaveaProfile} from './theatre-pre-reform-cavea.js';
 import {createPreReformTheatreCrown} from './theatre-pre-reform-crown.js';
-import {createPreReformTheatreMuseum,PRE_REFORM_MUSEUM} from './theatre-pre-reform-museum.js';
+import {createPreReformTheatreMuseum,PRE_REFORM_MUSEUM,legacyMuseumForecourt} from './theatre-pre-reform-museum.js';
 
 const clamp=(x)=>Math.max(0,Math.min(1,x));
 const blend=(u)=>clamp(u)**2*(3-2*clamp(u));
@@ -34,9 +34,9 @@ export function localPreReformTerrain(x,z,raw){
  const d=edgeDistance(x,z,PRE_REFORM_MUSEUM.roof);
  if(d<3.0){
   const w=blend((3.-d)/3);
-  return T.MathUtils.lerp(raw,PRE_REFORM_MUSEUM.approximateBase-.08,w);
+  return legacyMuseumForecourt(x,z,T.MathUtils.lerp(raw,PRE_REFORM_MUSEUM.approximateBase-.08,w));
  }
- return raw;
+ return legacyMuseumForecourt(x,z,raw);
 }
 export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.historicalOrchestraM,heightAt}={}){
  const sheet=new T.Group();

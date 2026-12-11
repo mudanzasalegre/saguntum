@@ -204,7 +204,8 @@
         "teatro-ayto-accesos-2026",
         "teatro-proyecto-accesos-08",
         "teatro-icv-mdt-2015",
-        "teatro-prosopon-panorama-preobra"
+        "teatro-prosopon-panorama-preobra",
+        "teatro-museo-1952-llueca"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -255,6 +256,11 @@
             "label": "Ver la panorámica en color anterior a las obras",
             "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
             "note": "Prósopon, Memoria 2007, p. 82. No se indica el año de la toma. La fotografía de la página siguiente ya muestra la reforma."
+          },
+          {
+            "label": "Ver la fachada del antiguo museo antes de las obras",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=7",
+            "note": "Emilio Llueca Úbeda, Arse 19 (1984), p. 434. Foto de archivo, fecha de toma no publicada."
           }
         ]
       }
@@ -1548,7 +1554,8 @@
         "teatro-foto-2014",
         "teatro-foto-2015",
         "teatro-comparativa-cavea-1989",
-        "teatro-prosopon-panorama-preobra"
+        "teatro-prosopon-panorama-preobra",
+        "teatro-museo-1952-llueca"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1637,6 +1644,11 @@
             "label": "Ver la panorámica en color anterior a las obras",
             "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
             "note": "Prósopon, Memoria 2007, p. 82. No se indica el año de la toma. La fotografía de la página siguiente ya muestra la reforma."
+          },
+          {
+            "label": "Ver la fachada del antiguo museo antes de las obras",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=7",
+            "note": "Emilio Llueca Úbeda, Arse 19 (1984), p. 434. Foto de archivo, fecha de toma no publicada."
           }
         ]
       }
@@ -2259,6 +2271,17 @@
       "year": 2020,
       "locator": "25 de febrero de 2020; ladrillo, remate y dos tramos de peldaños al pie de la tarima",
       "note": "La foto acredita la posición y composición de los dos huecos, no sus cotas exactas ni el acceso actual. El Atlas muestra un recorte en WebP, con atribución y la licencia CC BY-SA 4.0.",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "teatro-museo-1952-llueca",
+      "title": "Fachada del Museo Arqueológico junto al Teatro antes de la reforma",
+      "author": "Emilio Llueca Úbeda (publicación; fotógrafo no identificado)",
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=7",
+      "type": "fotografía de archivo publicada en Arse",
+      "year": 1984,
+      "locator": "Arse 19, p. 434 (página 7 del PDF), fachada; p. 432, descripción del vestíbulo, galería y patio",
+      "note": "La foto se publicó en 1984; no se indica el año de toma. La puerta, rejería, elementos altos, sillería y terraza se leen en la imagen. La orientación del lado corto hacia la explanada baja se contrasta con rasantes y ortofotos, no sustituye un plano original. No se recrea el interior.",
       "accessed": "2026-12-11"
     }
   ],
