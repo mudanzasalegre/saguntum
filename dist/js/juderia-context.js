@@ -379,7 +379,7 @@ function addCastellOppositeBay(b,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part}){
  return true;
 }
 
-export function createJuderiaContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={},renderBuildingFront}={}){
+export function createJuderiaContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={},renderBuildingFront,roofProfile}={}){
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.districtOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[];
  const resources={geometries:[],materials:[],textures:[]},textures={stone:makeTexture('stone'),paving:makeTexture('paving'),tile:makeTexture('tile')};resources.textures.push(...Object.values(textures));
@@ -405,11 +405,12 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
    const magdalena=r.id==='cat-3557914YJ3935H_part1-0'&&p.length===4&&!holes.length&&insideMagdalenaFace(p);
    if(magdalena)h=6.58;
    const roofColor=r.roofColor||'#b49d81',rc=color(roofColor),red=rc.r>rc.g*1.08,roofRise=!holes.length&&area>45&&r.roofShape!=='flat'&&(red||r.roofShape==='gabled')?clamp(Math.sqrt(area)*.085,.65,1.65):0;
-   const sourceRoof=reference+h,roofTop=Math.max(sourceRoof,Math.max(...groundSamples)+.7),eave=roofTop-roofRise;
+   const sourceRoof=reference+h,roofTop=Math.max(sourceRoof,Math.max(...groundSamples)+.7),baseEave=roofTop-roofRise,roof=roofProfile?.({record:r,ring:p,holes,roofTop});
    if(roofTop>sourceRoof+.001){stats.roofCorrections++;stats.maximumRoofCorrectionM=Math.max(stats.maximumRoofCorrectionM,roofTop-sourceRoof);}
    const facade=r.facadeColor||['#dedbd2','#e8e8e0','#cfc9bb','#dcb7a8','#e8dfca','#dad9d3'][seed%6],rings=[p,...holes],sgn=signedArea(p)>0?1:-1;
    for(const ring of rings)for(let i=0;i<ring.length;i++){
     const a=ring[i],c=ring[(i+1)%ring.length],length=Math.hypot(c.x-a.x,c.z-a.z);if(length<.12)continue;
+    const ea=roof?roof.heightAt(a):baseEave,ec=roof?roof.heightAt(c):baseEave,eave=Math.min(ea,ec);
     const dx=(c.x-a.x)/length,dz=(c.z-a.z)/length,sign=(signedArea(ring)>0?1:-1)*(ring===p?1:-1),nx=dz*sign,nz=-dx*sign,ya=ground(a.x,a.z)-.75,yc=ground(c.x,c.z)-.75;
     if(ring===p&&i===2&&r.id==='cat-3557210YJ3935H_part1-0'){const authored=new Batch();if(addRams1Face(authored,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part:r.id})){batches.set('juderia-rams1-frente',authored);continue;}}
     if(ring===p&&i===0&&r.id==='cat-3657302YJ3935H_part2-0'){
@@ -431,8 +432,8 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
      }
     }
     const mx=(a.x+c.x)/2,mz=(a.z+c.z)/2,exposed=!occupied(mx+nx*.6,mz+nz*.6,String(r.id));
-    if(!magdalena&&ring===p&&exposed&&renderBuildingFront?.(b,{record:r,i,a,c,nx,nz,eave,ground,length,ya,yc,contextComponent:id}))continue;
-    b.quad('plaster',[a.x,ya,a.z],[c.x,yc,c.z],[c.x,eave,c.z],[a.x,eave,a.z],magdalena?'#ede9df':scaleColor(facade,.96+noise(seed+i)*.08));
+    if(!magdalena&&ring===p&&exposed&&renderBuildingFront?.(b,{record:r,i,a,c,nx,nz,eave:baseEave,wallTop:eave,ground,length,ya,yc,contextComponent:id}))continue;
+    b.quad('plaster',[a.x,ya,a.z],[c.x,yc,c.z],[c.x,ec,c.z],[a.x,ea,a.z],magdalena?'#ede9df':scaleColor(facade,.96+noise(seed+i)*.08));
     if(magdalena)continue;
     if(!exposed||length<2.1||ring!==p)continue;
     const penya=id==='berenguer-entorno'&&penyaFront(r.id,i,'berenguer');
@@ -465,8 +466,8 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
     if(length>3.5&&length<25){const gy=ground(mx,mz),at=(u,v)=>[mx+dx*u+nx*.07,v,mz+dz*u+nz*.07];b.quad('wood',at(-.58,gy+.04),at(.58,gy+.04),at(.58,Math.min(eave-.2,gy+2.28)),at(-.58,Math.min(eave-.2,gy+2.28)),'#71624f');b.box('stone',mx+nx*.08,gy+2.35,mz+nz*.08,1.37,.13,.19,angle,'#c6bba5');}
    }
    const distance=(x,z)=>Math.min(...rings.flatMap(ring=>ring.map((a,i)=>segmentDistance(x,z,a,ring[(i+1)%ring.length]).distance)));
-   for(const triangle of triangles(p,holes))subdivide(...triangle,(a,c,d)=>{const yy=q=>eave+Math.min(roofRise,distance(q.x,q.z)*.38)+.035;b.triangle(roofRise?'tile':'plaster',[a.x,yy(a),a.z],[c.x,yy(c),c.z],[d.x,yy(d),d.z],roofRise?roofColor:scaleColor(roofColor,1.05));},roofRise?2.3:7);
-   if(!roofRise&&area>25)for(let i=0;i<p.length;i++){const a=p[i],c=p[(i+1)%p.length];b.quad('plaster',[a.x,eave,a.z],[c.x,eave,c.z],[c.x,eave+.22,c.z],[a.x,eave+.22,a.z],scaleColor(facade,.95));}
+   for(const triangle of triangles(p,holes))subdivide(...triangle,(a,c,d)=>{const yy=q=>(roof?roof.heightAt(q):baseEave+Math.min(roofRise,distance(q.x,q.z)*.38))+.035;b.triangle(roof?.kind||(roofRise?'tile':'plaster'),[a.x,yy(a),a.z],[c.x,yy(c),c.z],[d.x,yy(d),d.z],roof?.color||(roofRise?roofColor:scaleColor(roofColor,1.05)));},roof||roofRise?2.3:7);
+   if(!roof&&!roofRise&&area>25)for(let i=0;i<p.length;i++){const a=p[i],c=p[(i+1)%p.length],eave=baseEave;b.quad('plaster',[a.x,eave,a.z],[c.x,eave,c.z],[c.x,eave+.22,c.z],[a.x,eave+.22,a.z],scaleColor(facade,.95));}
    qa.buildings.push({id:r.id,parentId:r.parentId,method:magdalena?'relative municipal elevation':method,heightM:h,referenceBaseM:reference,roofSourceM:sourceRoof,roofDisplayM:roofTop,roofCorrectionM:roofTop-sourceRoof,courtyardCount:holes.length,areaM2:area});
   }
   for(const[id,b]of batches)grounded.add(b.finish('Caserío · '+id.replace('juderia-',''),id,'mixed',resources,textures));

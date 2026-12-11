@@ -83,7 +83,7 @@ const sangNovaFronts={
  'cat-3558706YJ3935H_part1-0':{edge:3,number:'11',width:[3.8,4.4],height:[6.5,15],plaster:'#d5b48d',name:'narrow'},
  'cat-3657315YJ3935H_part4-0':{edge:1,number:'13',width:[5.3,6.1],height:[4.5,9],plaster:'#eee9dc',name:'broad'}
 };
-function renderSangNovaFront(b,{record,i,a,c,nx,nz,eave,ground,length,ya,yc,contextComponent}){
+function renderSangNovaFront(b,{record,i,a,c,nx,nz,eave,wallTop=eave,ground,length,ya,yc,contextComponent}){
  const ref=sangNovaFronts[record.id];
  if(!ref||ref.edge!==i||contextComponent!=='sangre-entorno'||length<ref.width[0]||length>ref.width[1])return false;
  const gx=(a.x+c.x)/2,gz=(a.z+c.z)/2,floor=ground(gx,gz)+.025,H=eave-floor,L=length/2;
@@ -96,8 +96,8 @@ function renderSangNovaFront(b,{record,i,a,c,nx,nz,eave,ground,length,ya,yc,cont
  };
  const zones={pale:'#e2d4bd',iron:'#2e2925',wood:'#93633d',glass:'#39352f'};
  const facadeAt=u=>ground(gx+ux*u,gz+uz*u)-floor;
- const yl=ya-floor,yr=yc-floor;
- b.quad('plaster',at(-L,yl,0),at(L,yr,0),at(L,H,0),at(-L,H,0),ref.plaster);
+ const yl=ya-floor,yr=yc-floor,top=wallTop-floor;
+ b.quad('plaster',at(-L,yl,0),at(L,yr,0),at(L,top,0),at(-L,top,0),ref.plaster);
  const plinth=ref.name==='narrow'?.49:.27;
  b.quad('stone',at(-L,yl,.014),at(L,yr,.014),at(L,facadeAt(L)+plinth,.014),at(-L,facadeAt(-L)+plinth,.014),'#a79a88');
  const beam=(k,u,v,U,V,d,w,col)=>{
@@ -173,7 +173,7 @@ function renderSangNovaFront(b,{record,i,a,c,nx,nz,eave,ground,length,ya,yc,cont
   pane(mid,upper,length*.295,Math.min(1.88,H*.319),{shutter:true,trim:'#c5b79e'});
   balcony(mid,upper,length*.465,.38);
   for(const s of [-1,1])pane(s*length*.365,upper+.11,length*.161,Math.min(1.53,H*.275),{shutter:true,trim:'#c9bca6',smallRail:true});
-  box('stone',0,H-.085,.084,length-.055,.11,.247,'#eae2d0');
+  box('stone',0,top-.085,.084,length-.055,.11,.247,'#eae2d0');
  }
  return true;
 }
@@ -238,6 +238,21 @@ function registerSangNovaGate(context,data,project,heightAt){
  update(heightAt);return update;
 }
 
+// Aerial views show one tiled panel immediately behind the west eave at
+// No. 13. Only this recorded part changes; keep the modeled ridge upper bound.
+function sangreRoofProfile({record,ring,holes,roofTop}){
+ if(record.id!=='cat-3657315YJ3935H_part4-0'||record.contextComponent!=='sangre-entorno'||ring.length!==4||holes.length)return null;
+ const a=ring[1],b=ring[2],M=Math.hypot(b.x-a.x,b.z-a.z);
+ if(M<5.3||M>6.1)return null;
+ const nx=(b.z-a.z)/M,nz=(a.x-b.x)/M;
+ const depth=(q)=>(q.x-a.x)*nx+(q.z-a.z)*nz;
+ const sign=Math.sign(depth(ring[0]));
+ const D=Math.max(...ring.map(q=>depth(q)*sign));
+ if(D<4.2||D>6.7)return null;
+ const rise=.86; // interpretive rise, not a surveyed LIDAR height difference
+ return {heightAt:q=>roofTop-rise+rise*Math.max(0,Math.min(1,depth(q)*sign/D)),kind:'tile',color:'#9c8a6e'};
+}
+
 // Source-preserving surroundings share the established cadastral renderer.
 // Ermita and stair have independent ownership in sangre.js.
 export function createSangreContext(options={}){
@@ -248,7 +263,7 @@ export function createSangreContext(options={}){
  const renderData={...originalData,buildings:(originalData.buildings||[]).map(row=>{
   const review=reviewById.get(String(row.id));return review?{...row,height:review.displayHeightM}:row;
  })};
- const context=createJuderiaContext({...options,contextData:renderData,renderBuildingFront:renderSangNovaFront});
+ const context=createJuderiaContext({...options,contextData:renderData,renderBuildingFront:renderSangNovaFront,roofProfile:sangreRoofProfile});
  const project=options.project||((lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320}));
  // Keep source ways and their terrain grading, while suppressing the generic
  // pavement/curb segments where this scene already owns the walking surface.
