@@ -1439,7 +1439,18 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "route"
+      "readingLayer": "route",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver una fotografía del desenlace teatral en el Calvario",
+            "url": "https://www.elperiodicodeaqui.com/uploads/s1/17/50/04/2/morvedre.pdf#page=21",
+            "note": "Kivi Osma, foto principal de la página 21 de El Periódico de Aquí, segunda quincena de marzo de 2024. La crónica sitúa el desenlace en el Calvario. La fecha de toma no consta; es documentación de la representación, no de la fábrica o del suelo."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-mirador",
@@ -1751,17 +1762,27 @@
       "stationNumber": 3,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/calvario/fotos/estacion-03-2019-19tarrestnom65.webp",
+            "width": 450,
+            "height": 600,
+            "kind": "archive",
+            "author": "19Tarrestnom65",
+            "dateLabel": "1 de septiembre de 2019",
+            "alt": "Cerámica de la estación III, con un marco marrón, una zona de pérdida en el centro y la sombra de la reja ante el nicho.",
+            "caption": "Estación III del Calvario de Sagunt en 2019. El numeral y la inscripción de la parte inferior identifican la parada. No es una comprobación del estado actual del panel.",
+            "url": "https://commons.wikimedia.org/wiki/File:Calvario_y_ermita_de_la_Virgen_de_la_Salud_de_Sagunto_02.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Ver la foto de la estación 3 en el recorrido de 2022",
             "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/iuNeR0NXW65LVH68lwxae.jpeg",
             "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
-          },
-          {
-            "label": "Ver el azulejo de la estación III, fotografiado en 2019",
-            "url": "https://commons.wikimedia.org/wiki/File:Calvario_y_ermita_de_la_Virgen_de_la_Salud_de_Sagunto_02.jpg",
-            "note": "19Tarrestnom65, 1 de septiembre de 2019. La foto muestra el interior del casalicio con marco marrón vidriado, encalado y sombras de la reja. En la cartela se lee III; el 02 del nombre del archivo no es la numeración. Se enlaza sin copiar la pintura al modelo."
           }
         ]
       }
@@ -2380,7 +2401,15 @@
             "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
           }
         ]
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "berenguer",
+          "stop": "berenguer-conjunto",
+          "label": "Siguiente visita · 05 Casa dels Berenguer",
+          "note": "Abre el inicio de la siguiente visita desde el recorrido virtual. No es un atajo físico desde la ermita."
+        }
+      ]
     }
   ],
   "timeline": [

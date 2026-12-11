@@ -1,0 +1,186 @@
+{
+  "scope": "Local browser fixture. Neither a public Site deployment nor a physical-device test.",
+  "base": "73750f713bee49d2c879d78911fbca7a07706e60",
+  "resolvedFrontend": {
+    "app.js": "d1277f037241f81e88a3c399ea382d330a4a76a7",
+    "territory.js": "9d59a8ecd62a1de65a16c422a7cb83e42a5bc902",
+    "castle-panel.js": "88babc6a4898c59d37c903beb3690225ff3f7d23",
+    "visit-related-places.js": "0959886617bcd1d82261e152840346c6554a04b3"
+  },
+  "stops": 32,
+  "visualReferencesPerStop": {
+    "calvario-conjunto": 1,
+    "calvario-acceso": 2,
+    "calvario-escalinata": 3,
+    "calvario-zigzag": 1,
+    "calvario-casalicios": 2,
+    "calvario-ceramica": 2,
+    "calvario-muros": 1,
+    "calvario-cipreses": 1,
+    "calvario-explanada": 1,
+    "calvario-fachada": 3,
+    "calvario-portada": 1,
+    "calvario-hornacinas": 1,
+    "calvario-laterales": 2,
+    "calvario-campana": 2,
+    "calvario-viacrucis": 2,
+    "calvario-passio": 1,
+    "calvario-mirador": 1,
+    "calvario-memoria": 2,
+    "calvario-estacion-01": 1,
+    "calvario-estacion-02": 1,
+    "calvario-estacion-03": 2,
+    "calvario-estacion-04": 1,
+    "calvario-estacion-05": 1,
+    "calvario-estacion-06": 1,
+    "calvario-estacion-07": 1,
+    "calvario-estacion-08": 1,
+    "calvario-estacion-09": 1,
+    "calvario-estacion-10": 1,
+    "calvario-estacion-11": 1,
+    "calvario-estacion-12": 1,
+    "calvario-estacion-13": 1,
+    "calvario-estacion-14": 1
+  },
+  "route": {
+    "plan": {
+      "surface": "plan",
+      "orderedStops": 32,
+      "junctionIn": true,
+      "linkBackFromPortal": true,
+      "junctionOut": true,
+      "destination": "berenguer/berenguer-conjunto",
+      "sectionAccessNotShown": true,
+      "errors": []
+    },
+    "mobile": {
+      "surface": "mobile",
+      "orderedStops": 32,
+      "junctionIn": true,
+      "linkBackFromPortal": true,
+      "junctionOut": true,
+      "destination": "berenguer/berenguer-conjunto",
+      "sectionAccessNotShown": true,
+      "errors": []
+    },
+    "sim": {
+      "surface": "sim",
+      "orderedStops": 32,
+      "junctionIn": true,
+      "linkBackFromPortal": true,
+      "junctionOut": true,
+      "destination": "berenguer/berenguer-conjunto",
+      "sectionAccessNotShown": true,
+      "errors": []
+    },
+    "atlas": {
+      "surface": "atlas",
+      "orderedStops": 32,
+      "junctionIn": true,
+      "linkBackFromPortal": true,
+      "junctionOut": true,
+      "destination": "berenguer/berenguer-conjunto",
+      "sectionAccessNotShown": true,
+      "errors": []
+    }
+  },
+  "phototeca": {
+    "desktop": {
+      "surface": "desktop",
+      "exactLinksByStop": {
+        "calvario-passio": [
+          "https://www.elperiodicodeaqui.com/uploads/s1/17/50/04/2/morvedre.pdf#page=21"
+        ]
+      },
+      "creditsLinked": true,
+      "noThirdPartyAssetRequests": true,
+      "doesNotLeakToNeighbouringStops": true,
+      "errors": []
+    },
+    "mobile": {
+      "surface": "mobile",
+      "exactLinksByStop": {
+        "calvario-passio": [
+          "https://www.elperiodicodeaqui.com/uploads/s1/17/50/04/2/morvedre.pdf#page=21"
+        ]
+      },
+      "creditsLinked": true,
+      "noThirdPartyAssetRequests": true,
+      "doesNotLeakToNeighbouringStops": true,
+      "errors": []
+    },
+    "inlinePhotoStationIII": {
+      "desktop": {
+        "stop": "calvario-estacion-03",
+        "decodedWidth": 450,
+        "ownStopOnly": true,
+        "attributionAndLicense": true,
+        "errors": []
+      },
+      "mobile": {
+        "stop": "calvario-estacion-03",
+        "decodedWidth": 450,
+        "ownStopOnly": true,
+        "attributionAndLicense": true,
+        "errors": []
+      }
+    },
+    "embeddedPhotos": 5,
+    "sourceLinks": 39
+  },
+  "walk": {
+    "portal": [
+      {
+        "crossed": true,
+        "startV": -2.7,
+        "endV": 1.53137,
+        "samples": 194
+      },
+      {
+        "crossed": true,
+        "startV": 1.85,
+        "endV": -1.70224,
+        "samples": 161
+      }
+    ],
+    "ermita": [
+      {
+        "crossed": true,
+        "startV": -3.16,
+        "endV": -0.80056,
+        "samples": 110
+      },
+      {
+        "crossed": true,
+        "startV": -0.78,
+        "endV": -3.11069,
+        "samples": 107
+      }
+    ]
+  },
+  "limits": [
+    "No interior reconstruction or opening-hours claim.",
+    "Neither photo dating nor approximate geometry imply a metric survey.",
+    "Walking probes cover two local corridors in both directions."
+  ],
+  "fixedFrameLanternRender": {
+    "atlas": {
+      "posesUnchanged": true,
+      "polePositionsUnchanged": true,
+      "lanterns": 5,
+      "frames": [
+        "contexto",
+        "detalle"
+      ]
+    },
+    "sim": {
+      "posesUnchanged": true,
+      "polePositionsUnchanged": true,
+      "lanterns": 5,
+      "frames": [
+        "contexto",
+        "detalle"
+      ]
+    }
+  }
+}
