@@ -85,3 +85,5 @@ Esta es una maqueta documentada, no un levantamiento topográfico o fotogramétr
 - [Unión adoquinada con Autonomia](sagunto-miniatura/visita02-autonomia8-paso-pavimentado.md): continuidad desde los soportales a la calzada sin superponer pavimentos.
 
 - [Frente de Autonomia 8 hacia la plaza](sagunto-miniatura/visita02-autonomia8-frente-plaza.md): dos ejes de huecos y antepechos de hierro sin losas añadidas.
+
+- [Encuentro de Autonomia con la Plaça Major](sagunto-miniatura/visita02-autonomia8-encuentro-plaza.md): continuidad adoquinada entre la calle y la plaza, con la rasante original.
