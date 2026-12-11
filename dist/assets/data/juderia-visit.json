@@ -502,7 +502,18 @@
       "coordinateSourceIds": [
         "jd-osm",
         "jd-catastro"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver Segòvia 6 en la fotografía del catálogo municipal",
+            "url": "https://aytosagunto.es/media/vn4fu3et/04-95pl_tomoiv_opt.pdf#page=94",
+            "note": "Catálogo del Ajuntament de Sagunt, tomo IV, p. 94, parcela 35572-11. Se ve el chaflán del caserío junto a la parada; la fecha de toma no figura. La foto no identifica las viviendas del registro medieval."
+          }
+        ]
+      }
     },
     {
       "id": "juderia-rams",

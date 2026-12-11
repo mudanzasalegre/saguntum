@@ -1,0 +1,603 @@
+{
+  "scope": "03 Judería · latest rehearsal on branch candidate",
+  "geometryBase": "3cca3b0ede400c40f107914e78183c4c97af6757",
+  "viewers": {
+    "atlas3d": {
+      "kind": "atlas3d",
+      "stops": [
+        {
+          "id": "juderia-conjunto",
+          "check": {
+            "backend": "3d",
+            "tri": 3624002,
+            "gallery": "not assigned"
+          }
+        },
+        {
+          "id": "juderia-portalet",
+          "check": {
+            "backend": "3d",
+            "tri": 2588318,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-dovelas",
+          "check": {
+            "backend": "3d",
+            "tri": 2219022,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-sang-vella",
+          "check": {
+            "backend": "3d",
+            "tri": 1821347,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-segovia",
+          "check": {
+            "backend": "3d",
+            "tri": 1841835,
+            "gallery": "https://aytosagunto.es/media/vn4fu3et/04-95pl_tomoiv_opt.pdf#page=94"
+          }
+        },
+        {
+          "id": "juderia-rams",
+          "check": {
+            "backend": "3d",
+            "tri": 1422078,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-antigons",
+          "check": {
+            "backend": "3d",
+            "tri": 1346841,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-casas",
+          "check": {
+            "backend": "3d",
+            "tri": 1636053,
+            "gallery": "not assigned"
+          }
+        },
+        {
+          "id": "juderia-sinagoga",
+          "check": {
+            "backend": "3d",
+            "tri": 1450527,
+            "gallery": "not assigned"
+          }
+        },
+        {
+          "id": "juderia-berenguer",
+          "check": {
+            "backend": "3d",
+            "tri": 1772533,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-micve",
+          "check": {
+            "backend": "3d",
+            "tri": 1452012,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-museo",
+          "check": {
+            "backend": "3d",
+            "tri": 1464059,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-arco-museo",
+          "check": {
+            "backend": "3d",
+            "tri": 1665982,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-teatro",
+          "check": {
+            "backend": "3d",
+            "tri": 1491849,
+            "gallery": "not assigned"
+          }
+        },
+        {
+          "id": "juderia-refugio",
+          "check": {
+            "backend": "3d",
+            "tri": 1431379,
+            "gallery": "not assigned"
+          }
+        },
+        {
+          "id": "juderia-memoria",
+          "check": {
+            "backend": "3d",
+            "tri": 1493815,
+            "gallery": "present"
+          }
+        }
+      ],
+      "transition": "calvario-acceso ⇆ juderia-memoria",
+      "failedResponses": [],
+      "errors": []
+    },
+    "sim": {
+      "kind": "sim",
+      "stops": [
+        {
+          "id": "juderia-conjunto",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-conjunto",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-portalet",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-portalet",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-dovelas",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-dovelas",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-sang-vella",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-sang-vella",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-segovia",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-segovia",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-rams",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-rams",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-antigons",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-antigons",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-casas",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-casas",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-sinagoga",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-sinagoga",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-berenguer",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-berenguer",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-micve",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-micve",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-museo",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-museo",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-arco-museo",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-arco-museo",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-teatro",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-teatro",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-refugio",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-refugio",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        },
+        {
+          "id": "juderia-memoria",
+          "check": {
+            "backend": "webgl2",
+            "camera": true,
+            "visit": {
+              "place": "juderia",
+              "stop": "juderia-memoria",
+              "mode": "current",
+              "section": false,
+              "interior": false,
+              "archFocus": null,
+              "inspection": false,
+              "waterCut": null,
+              "contextCut": null
+            },
+            "failures": {}
+          }
+        }
+      ],
+      "transition": "calvario-acceso ⇆ juderia-memoria",
+      "failedResponses": [],
+      "errors": []
+    },
+    "mobile": {
+      "kind": "mobile",
+      "stops": [
+        {
+          "id": "juderia-conjunto",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "not assigned"
+          }
+        },
+        {
+          "id": "juderia-portalet",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-dovelas",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-sang-vella",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-segovia",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "https://aytosagunto.es/media/vn4fu3et/04-95pl_tomoiv_opt.pdf#page=94"
+          }
+        },
+        {
+          "id": "juderia-rams",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-antigons",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-casas",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "not assigned"
+          }
+        },
+        {
+          "id": "juderia-sinagoga",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "not assigned"
+          }
+        },
+        {
+          "id": "juderia-berenguer",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-micve",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-museo",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-arco-museo",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "present"
+          }
+        },
+        {
+          "id": "juderia-teatro",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "not assigned"
+          }
+        },
+        {
+          "id": "juderia-refugio",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "not assigned"
+          }
+        },
+        {
+          "id": "juderia-memoria",
+          "check": {
+            "backend": "Canvas 2D · proyección de malla",
+            "tri": 1325,
+            "gallery": "present"
+          }
+        }
+      ],
+      "transition": "calvario-acceso ⇆ juderia-memoria",
+      "failedResponses": [],
+      "errors": []
+    }
+  },
+  "photoPanels": {
+    "stopCount": 11,
+    "uniqueImages": 11,
+    "uniqueLinks": 12,
+    "sitesWithoutExactSources": [
+      "juderia-conjunto",
+      "juderia-casas",
+      "juderia-sinagoga",
+      "juderia-teatro",
+      "juderia-refugio"
+    ]
+  },
+  "publicSiteChanged": false
+}
