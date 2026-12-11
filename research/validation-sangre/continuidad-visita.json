@@ -1,0 +1,62 @@
+{
+  "stops": [
+    "sangre-conjunto",
+    "sangre-plaza",
+    "sangre-escalinata",
+    "sangre-portada",
+    "sangre-espadana",
+    "sangre-nave",
+    "sangre-capillas",
+    "sangre-crucero",
+    "sangre-cupula",
+    "sangre-pechinas",
+    "sangre-presbiterio",
+    "sangre-veracruz",
+    "sangre-sacristia",
+    "sangre-museo",
+    "sangre-conservacion",
+    "sangre-entorno"
+  ],
+  "routes": {
+    "plan": {
+      "stops": 16,
+      "arriveFromBerenguer": true,
+      "backlinkExposed": true,
+      "continuationSalvador": true,
+      "pageErrors": []
+    },
+    "mobile": {
+      "stops": 16,
+      "arriveFromBerenguer": true,
+      "backlinkExposed": true,
+      "continuationSalvador": true,
+      "pageErrors": []
+    },
+    "atlas": {
+      "stops": 16,
+      "autoSections": [
+        "sangre-sacristia",
+        "sangre-museo"
+      ],
+      "crossLinksPreserveStop": true,
+      "arriveFromBerenguer": true,
+      "backlinkExposed": true,
+      "continuationSalvador": true,
+      "pageErrors": []
+    },
+    "sim": {
+      "stops": 16,
+      "autoSections": [
+        "sangre-sacristia",
+        "sangre-museo"
+      ],
+      "crossLinksPreserveStop": true,
+      "arriveFromBerenguer": true,
+      "backlinkExposed": true,
+      "continuationSalvador": true,
+      "pageErrors": []
+    }
+  },
+  "scope": "Enlaces entre visitas virtuales; no conceden acceso físico a edificios.",
+  "companionGuideFix": "Simulator now loads Sangre’s own guide for related links, without replacing the territorial stop cameras."
+}

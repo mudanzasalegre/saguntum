@@ -163,7 +163,15 @@
             "note": "Galería de la Cofradía. Vista aérea del conjunto, con la cúpula y los edificios próximos; fecha de toma no indicada."
           }
         ]
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "berenguer",
+          "stop": "berenguer-mirador",
+          "label": "Volver a la última parada de la Casa dels Berenguer",
+          "note": "Vuelve a la parada anterior del itinerario virtual. El enlace no describe un acceso físico entre edificios."
+        }
+      ]
     },
     {
       "id": "sangre-plaza",
@@ -1271,7 +1279,15 @@
             "note": "Galería de la Cofradía. La misma vista aérea se usa aquí para orientarse entre las calles, no para medir las fachadas. Fecha de toma no indicada."
           }
         ]
-      }
+      },
+      "relatedPlaces": [
+        {
+          "place": "salvador",
+          "stop": "salvador-conjunto",
+          "label": "Siguiente visita · 07 Iglesia del Salvador",
+          "note": "Continúa el itinerario virtual hacia el Salvador; este enlace no abre el paso lateral de la ermita."
+        }
+      ]
     }
   ],
   "regions": [
