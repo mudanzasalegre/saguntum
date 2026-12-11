@@ -27,6 +27,7 @@ const DEFS={
  paving:{color:'#a79d8c',roughness:.98,map:'paving'},plate:{color:'#e8e4d4',roughness:.9,map:'plate'},
  tileGreen:{color:'#234236',roughness:.72},tileWhite:{color:'#e6e5d7',roughness:.71},
  fountainStone:{color:'#8c8a83',roughness:.95,map:'stone'},
+ castellLime:{color:'#f4f1e8',roughness:.98,map:'plaster'},honeyWood:{color:'#c58b52',roughness:.89,map:'wood'},
  bronze:{color:'#ae9053',roughness:.76,metalness:.22},bronzePatina:{color:'#65542d',roughness:.86,metalness:.14}
 };
 
@@ -240,6 +241,58 @@ function portaletFrontStone(b,f,{x,r,spring,hi,depth,top}){
  }
 }
 
+// Calle Castell, immediately north of the Portalet: 2014 Catastro
+// exterior for parcel 3558805YJ3935H, corroborated by the municipal route
+// photograph. The other face of this same part fronts Sang Vella.
+function portaletCastellFront(b,F,f,len,top,lower,localGrade){
+ const iWood=x=>Math.round(x*13)%3?'honeyWood':'wood';
+ const u=t=>(t-.5)*len,hole=[],floor=t=>localGrade(u(t))+.10;
+ const opening=(t,w,h,y)=>{const x=u(t);hole.push(rect(w,h,x,y-lower));return x;};
+ const glazed=(t,w,h,y)=>{const x=opening(t,w,h,y);f.box(b,F('glass'),x,y+h/2,-.18,w-.025,h-.025,.04);return x;};
+ for(const [t,w,h,balconyW] of [[.155,.87,1.66,1.44],[.495,.92,1.62,1.49],[.853,.78,1.60,1.23]]){
+  const y=top-3.17,x=glazed(t,w,h,y);
+  f.box(b,F('honeyWood'),x,y+h/2,-.065,w+.06,h+.07,.11);
+  for(const xSide of[-1,1]){
+   const xx=x+xSide*w*.247;
+   for(const yr of[.22,.72,1.23])f.box(b,F('honeyWood'),xx,y+yr,.004,w*.38,.31,.018,0,.83+yr*.06);
+  }
+  f.box(b,F('trim'),x,y-.105,.27,balconyW,.145,.56,0,.92);
+  for(let n=0;n<11;n++){const q=x+(n/10-.5)*(balconyW-.10);f.box(b,F('grey'),q,y+.36,.53,.024,.78,.024,0,.91);}
+  for(const v of[.235,.53])for(const yy of[y+.018,y+.752])f.box(b,F('grey'),x,yy,v,balconyW,.035,.038,0,.77);
+  for(const edge of[-1,1])for(const yy of[y+.018,y+.752])f.box(b,F('grey'),x+edge*(balconyW/2-.022),yy,.38,.034,.31,0,.77);
+ }
+ for(const [t,w,h] of[[.115,.69,1.45],[.655,.61,1.40]]){
+  const y=floor(t)+.36,x=glazed(t,w,h,y);
+  for(let i=0;i<6;i++)f.box(b,F('trim'),x+(i/5-.5)*w,y+h/2,.168,.026,h+.07,.021,0,.84);
+  for(const yy of[y+.035,y+h*.54,y+h-.035])f.box(b,F('trim'),x,yy,.168,w+.06,.028,.021,0,.82);
+  f.box(b,F('wood'),x,y-.038,.166,w+.11,.07,.17,0,.92);
+ }
+ for(const[t,w,h,big]of[[.414,2.13,2.12,true],[.856,.76,1.96,false]]){
+  const y=floor(t),x=opening(t,w,h,y);
+  f.box(b,F('honeyWood'),x,y+h/2,-.10,w-.02,h-.02,.105,0,1.28);
+  f.box(b,F('trim'),x,y+h+.035,.147,w+.16,.095,.13,0,.79);
+  for(let u=-w/2+.065;u<w/2;u+=big?.138:.09)f.box(b,F(iWood(u)),x+u,y+h/2,-.04,.013,h-.035,.013,0,.91);
+  if(big){
+   f.box(b,F('darkWood'),x,y+h/2,-.027,.023,h-.045,.016);
+   for(const side of[-1,1])f.box(b,F('shadow'),x+side*w*.24,y+h-.19,-.028,.24,.082,.021);
+  }else{
+   f.box(b,F('glass'),x,y+.91,-.028,.29,1.19,.017);
+   for(const side of[-1,0,1])f.box(b,F('darkWood'),x+side*.095,y+.91,-.008,.022,1.19,.023);
+  }
+  f.box(b,F('stone'),x,y-.039,.166,w+.10,.115,.22,0,.91);
+ }
+ shape(b,F('castellLime'),rect(len,top-lower),f,lower,0,.28,hole);
+ // Continuous narrow cable line, gray stone base, white wall and low eave.
+ f.box(b,F('shadow'),0,top-3.32,.152,len,.023,.020,0,.86);
+ f.box(b,F('trim'),0,top-.10,.087,len+.07,.14,.30,0,.96);
+ const base=[];for(let i=0;i<Math.ceil(len/.67);i++){
+  const n=Math.ceil(len/.67),a=u(i/n),c=u((i+1)/n),ya=localGrade(a),yc=localGrade(c);
+  const mid=(a+c)/2;if(Math.abs(mid-u(.414))<1.10||Math.abs(mid-u(.856))<.42)continue;
+  quad(base,f.p(a,ya-.09,.147),f.p(c,yc-.09,.147),f.p(c,yc+.34,.147),f.p(a,ya+.34,.147));
+ }
+ b.raw(F('grey'),base,.79);
+ return {doors:2,balconies:3,grilles:2};
+}
 export function createJuderia({record,project,heightAt=()=>0,visitData,contextData={}}={}){
  const group=new THREE.Group();group.name='Judería · Portalet y trama documentada';
  const centre=project(...(record?.coordinate||[-.2780013,39.67818318])),resources={materials:[],textures:[],geometries:[]},textures=Object.fromEntries(['stone','plaster','tiles','wood','paving','plate'].map(k=>[k,texture(k)]));resources.textures.push(...Object.values(textures));
@@ -253,6 +306,12 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
   for(const ring of[p,...holes])for(let i=0;i<ring.length;i++){
    const a=ring[i],c=ring[(i+1)%ring.length],info=visibleFace(a,c,(signedArea(ring)>0?1:-1)*(ring===p?1:-1),part.id),f=info.f,len=info.len;if(len<.05)continue;
    const lower=Math.min(heightAt(a.x,a.z),heightAt(c.x,c.z))-base-.6,apertures=[],windows=[],floorCount=Math.max(1,Math.min(4,Math.round(height/3.05))),levelHeight=height/floorCount;
+   if(ring===p&&part.id==='cat-3558805YJ3935H_part4-0'&&i===7&&info.nx>.9&&len>7.3&&len<7.6&&top>5){
+    const component='portalet-castell-nord',F=kind=>b.key(component,'mixed',kind),localGrade=x=>{const [px,,pz]=f.p(x,0,.13);return heightAt(px,pz)-base;};
+    const geometry=portaletCastellFront(b,F,f,len,top,lower,localGrade);
+    qa.documented.castellNorth={partId:part.id,edge:i,widthM:len,...geometry,sources:['Catastro 2014-06-30','Xiuxiueig; photo date not stated'],dimensionsMeasured:false};
+    continue;
+   }
    if(info.exposed&&ring===p&&len>2.0){
     const count=Math.max(1,Math.min(5,Math.floor(len/2.7)));
     for(let level=1;level<floorCount;level++)for(let n=0;n<count;n++){
