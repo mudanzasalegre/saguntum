@@ -10,6 +10,13 @@ export const THEATRE_RIGOLA_WIDTH=.45;
 // opposite side of the road, facing the slope. Use only the already
 // registered central overlap between Z05 and Z06, not its entire blueprint.
 export const THEATRE_GRANITE_WIDTH=.30;
+// EP.08 CC' and CO.01, type 5 support. This is the existing low
+// masonry parapet, not the tall curved cavea wall and not the steel rail.
+// Restrict it to a checked section between the nearby passage returns.
+export const THEATRE_LOW_PARAPET=Object.freeze({
+ width:.30,top:.30,below:.56,range:Object.freeze([9.3,12.6]),
+ source:"EP.08 CC' / CO.01 tipo 5 / D01 p.35",visualOnly:true
+});
 const projectedGranite={material:'granite',finish:'interpretive',width:THEATRE_GRANITE_WIDTH};
 
 const frame=[-.27795671425,39.67686986465],c=Math.cos(-.5027),s=Math.sin(-.5027);
@@ -59,13 +66,15 @@ export function createTheatreRigola(project){
  const closer=(p,q)=>Math.hypot(p[0]-theatre.x,p[1]-theatre.z)<Math.hypot(q[0]-theatre.x,q[1]-theatre.z);
  return function append(out,road,quad,triangles){
   if(!out||!isRoad(road)||!Number.isFinite(len)||len<1)return 0;
-  let [L0,R0,R1,L1]=quad.map(plan);
+  let [L0,R0,R1,L1]=quad.map(plan),[hL0,hR0,hR1,hL1]=quad.map(p=>p[1]);
   const mid=(p,q)=>mix(p,q,.5),a=mid(L0,R0),b=mid(L1,R1);
   // Reject the visually nearby return leg even though it shares the OSM ID.
   if(Math.min(dist(a),dist(b),dist(mid(a,b)))>3.1)return 0;
-  if(!closer(mid(L0,L1),mid(R0,R1)))[L0,L1,R0,R1]=[R0,R1,L0,L1];
+  if(!closer(mid(L0,L1),mid(R0,R1))){
+   [L0,L1,R0,R1]=[R0,R1,L0,L1];[hL0,hL1,hR0,hR1]=[hR0,hR1,hL0,hL1];
+  }
   let s0=station(a),s1=station(b);
-  if(s0>s1){[s0,s1]=[s1,s0];[L0,L1]=[L1,L0];[R0,R1]=[R1,R0];}
+  if(s0>s1){[s0,s1]=[s1,s0];[L0,L1]=[L1,L0];[R0,R1]=[R1,R0];[hL0,hL1]=[hL1,hL0];}
   const low=Math.max(0,s0),high=Math.min(len,s1);
   if(high-low<.002)return 0;
   const pick=(u,v)=>{
@@ -104,8 +113,41 @@ export function createTheatreRigola(project){
    if(b-a<.002)continue;
    emit(a,b,.012,THEATRE_GRANITE_WIDTH-.009,.010,[g,g+.005,g-.018],true);
   }
+  appendLowParapet(out,low,high,pick,u=>hL0+(hL1-hL0)*clamp((u-s0)/(s1-s0)),colour);
   return high-low;
  };
+}
+
+function appendLowParapet(out,low,high,pick,edgeHeight,colour){
+ const p=THEATRE_LOW_PARAPET,l=Math.max(low,p.range[0]),r=Math.min(high,p.range[1]);
+ if(r-l<.002)return;
+ // Cross section, distances from the actual inboard asphalt edge. The
+ // front does not cover the rodeno: it sits immediately beyond that edge.
+ const face=-.008,back=face-p.width;
+ const profile=[[face,-p.below],[face,.245],[face-.031,p.top],[back+.032,p.top],[back,.245],[back,-p.below]];
+ const wp=(u,[v,h])=>{const [x,z]=pick(u,v);return[x,edgeHeight(u)+h,z];};
+ const centre=u=>wp(u,[(face+back)/2,.045]);
+ const faceTri=(a,b,c,mid,rgb)=>{
+  const u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]);
+  const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  if(normal.reduce((t,v,i)=>t+v*v,0)<1e-14)return;
+  const outward=a.reduce((t,v,i)=>t+normal[i]*(v-mid[i]),0);
+  out.push({p:outward<0?[a,c,b]:[a,b,c],rgb,finish:'parapet'});
+ };
+ const joint=.56;
+ for(let j=Math.floor(l/joint);j<=Math.floor(r/joint);j++){
+  const a=Math.max(l,j*joint),b=Math.min(r,(j+1)*joint);
+  if(b-a<.001)continue;
+  const left=profile.map(v=>wp(a,v)),right=profile.map(v=>wp(b,v)),inside=centre((a+b)*.5);
+  for(let i=0;i<profile.length-1;i++){
+   const k=.95+colour(j,35+i)*.12,colourRGB=(i===2?[.64,.615,.562]:[.56,.538,.489]).map(v=>v*k);
+   faceTri(left[i],right[i],right[i+1],inside,colourRGB);
+   faceTri(left[i],right[i+1],left[i+1],inside,colourRGB);
+  }
+  for(const [end,cut]of [[a,left],[b,right]])if(Math.abs(end-p.range[0])<.00001||Math.abs(end-p.range[1])<.00001){
+   for(let i=1;i<cut.length-1;i++)faceTri(cut[0],cut[i],cut[i+1],inside,[.54,.514,.46]);
+  }
+ }
 }
 
 // Keep the epoch state independent from the lifespan of streamed tiles.
@@ -131,7 +173,8 @@ export function theatreRigolaMesh(T,triangles){
  const material=new T.MeshStandardMaterial({roughness:1,vertexColors:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
  const mesh=new T.Mesh(geometry,material);mesh.name='Carrer Vell · rodeno y granito a ambos lados de la calzada';
  const graniteFaces=triangles.flatMap((t,i)=>t.finish===projectedGranite.material?[i]:[]);
- mesh.userData={component:THEATRE_RIGOLA,sourceWay:THEATRE_RIGOLA_ROAD,visualOnly:true,graniteTriangles:graniteFaces.length,graniteFaces};
+ const parapetFaces=triangles.flatMap((t,i)=>t.finish==='parapet'?[i]:[]);
+ mesh.userData={component:THEATRE_RIGOLA,sourceWay:THEATRE_RIGOLA_ROAD,visualOnly:true,graniteTriangles:graniteFaces.length,graniteFaces,parapetFaces};
  mesh.castShadow=false;mesh.receiveShadow=true;return mesh;
 }
 

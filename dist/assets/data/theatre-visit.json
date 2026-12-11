@@ -953,7 +953,7 @@
         }
       ],
       "lookFor": "Busca la interrupción axial, los extremos laterales y los huecos del cierre alto. Desde el Carrer Vell, fíjate en las hiladas del muro curvo y en su remate claro. La vista desde la calle no es la misma que desde el graderío.",
-      "modelNote": "El remate actual se aproxima con paños separados. El diámetro arqueológico de 79 m corresponde al pórtico estudiado, no a toda la anchura exterior; no se añade una columnata ni un templo hipotético. En el exterior oeste, el encuentro de la pasarela con la roca se interpreta con los planos de obra y el MDT anterior. La maqueta no certifica el estado de apertura ni la accesibilidad de ese paso. El granito se representa sólo frente al tramo central de rodeno; su acabado y el enlace con el borde de asfalto son aproximados.",
+      "modelNote": "El remate actual se aproxima con paños separados. El diámetro arqueológico de 79 m corresponde al pórtico estudiado, no a toda la anchura exterior; no se añade una columnata ni un templo hipotético. En el exterior oeste, el encuentro de la pasarela con la roca se interpreta con los planos de obra y el MDT anterior. La maqueta no certifica el estado de apertura ni la accesibilidad de ese paso. El granito se representa sólo frente al tramo central de rodeno; su acabado y el enlace con el borde de asfalto son aproximados. Se dibuja un tramo corto del pretil bajo de mampostería al lado del rodeno. No es el muro curvo alto de la cávea. No se representa todavía la reja ni se acredita el estado de seguridad del recorrido.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-archivo-coam",
@@ -1002,6 +1002,11 @@
             "label": "Ver las fotos del borde de granito hacia la ladera",
             "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LhTT7AhH9rBTAdM2oBjLZhzZdPHVuhvmXAT8S7xmF8rNEICiQcz82zD6f9KpuMBs1HxIZysegCvMkRg4GFXIaSgl%2B3Wj9xNe5QAHnsLPSArVTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=36",
             "note": "Memoria de 2023, fotos previas a obra de la zona 06."
+          },
+          {
+            "label": "Ver el pretil bajo en la fotografía de la zona 05",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LhTT7AhH9rBTAdM2oBjLZhzZdPHVuhvmXAT8S7xmF8rNEICiQcz82zD6f9KpuMBs1HxIZysegCvMkRg4GFXIaSgl%2B3Wj9xNe5QAHnsLPSArVTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=35",
+            "note": "D01, p. 35. El pretil de la calzada queda por delante del muro curvo; fotografía anterior a la obra de accesos."
           }
         ]
       }
