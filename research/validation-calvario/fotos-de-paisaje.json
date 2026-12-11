@@ -1,0 +1,33 @@
+{
+  "totalStops": 32,
+  "withPhototheque": 23,
+  "thirdPartyAssetsEmbedded": false,
+  "views": {
+    "desktop": {
+      "surface": "desktop",
+      "stop": "calvario-conjunto",
+      "exactFlickrLink": true,
+      "creditsLinked": true,
+      "exact2022Stops": [
+        "calvario-mirador",
+        "calvario-explanada"
+      ],
+      "onlyExternalLink": true,
+      "doesNotLeakToNeighbouringStops": true,
+      "errors": []
+    },
+    "mobile": {
+      "surface": "mobile",
+      "stop": "calvario-conjunto",
+      "exactFlickrLink": true,
+      "creditsLinked": true,
+      "exact2022Stops": [
+        "calvario-mirador",
+        "calvario-explanada"
+      ],
+      "onlyExternalLink": true,
+      "doesNotLeakToNeighbouringStops": true,
+      "errors": []
+    }
+  }
+}

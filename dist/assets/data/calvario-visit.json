@@ -237,7 +237,18 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "route"
+      "readingLayer": "route",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el Calvario entero desde el campanario en 2012",
+            "url": "https://www.flickr.com/photos/icorresa/6912380240/in/gallery-turismosagunto-72157721165864314/",
+            "note": "Ignasi Corresa, 6 de abril de 2012. Desde Santa María se distinguen los tejados del núcleo, la sucesión de terrazas blancas, la ermita ya ocre y el castillo detrás. Fotografía con derechos reservados; enlazada desde la galería de Sagunto Turismo."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-acceso",
@@ -808,7 +819,18 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "route"
+      "readingLayer": "route",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la llegada frente a la Soledad en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/MtMiYyZU4fcpzMkmpIlce.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks, recorrido publicado en abril de 2022. Vista de la ermita durante la llegada, con los peldaños, el murete blanco, el farol y el ciprés de la explanada."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-fachada",
@@ -1392,7 +1414,18 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "landscape"
+      "readingLayer": "landscape",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver Santa María y los tejados desde el Calvario",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/hRdmftXCLRBfd5jFwhQKt.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks, recorrido publicado en abril de 2022. El campanario y los tejados de Sagunto se ven desde la terraza, entre los cipreses."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-memoria",
