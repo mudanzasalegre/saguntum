@@ -1,0 +1,282 @@
+{
+  "scope": "Remate claro con una pequeña cruz para la cúpula azul exterior, sin cotas topográficas ni cambios de acceso.",
+  "desktop": {
+    "atlas": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "costado": {
+          "eye": [
+            463.83507220173243,
+            59.35,
+            271.0218514115039
+          ],
+          "target": [
+            469.3214912332278,
+            54.75,
+            255.00056225579473
+          ],
+          "fov": 53,
+          "s": [
+            -28,
+            17,
+            13.4,
+            -11.4,
+            20.35,
+            8.8,
+            53
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 98
+        },
+        "cupula": {
+          "eye": [
+            471.0361280565505,
+            62.7,
+            269.95190067628755
+          ],
+          "target": [
+            469.3214912332278,
+            55.25,
+            255.00056225579473
+          ],
+          "fov": 39,
+          "s": [
+            -26,
+            24,
+            16.75,
+            -11.4,
+            20.35,
+            9.3,
+            39
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 302
+        },
+        "llegada": {
+          "eye": [
+            445.7173500906813,
+            52.550000000000004,
+            264.60405229446
+          ],
+          "target": [
+            466.3340142773335,
+            53.150000000000006,
+            252.79206017565073
+          ],
+          "fov": 57,
+          "s": [
+            -24,
+            -1.8,
+            6.6,
+            -9.6,
+            17.1,
+            7.2,
+            57
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 0
+        }
+      }
+    },
+    "sim": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "costado": {
+          "eye": [
+            3922.417233356405,
+            59.35,
+            -416.2914922680985
+          ],
+          "target": [
+            3927.424340027645,
+            54.75,
+            -432.4348778210875
+          ],
+          "fov": 53,
+          "s": [
+            -28,
+            17,
+            13.4,
+            -11.4,
+            20.35,
+            8.8,
+            53
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 1027
+        },
+        "cupula": {
+          "eye": [
+            3929.594519541788,
+            62.7,
+            -417.5777273891221
+          ],
+          "target": [
+            3927.424340027645,
+            55.25,
+            -432.4348778210875
+          ],
+          "fov": 39,
+          "s": [
+            -26,
+            24,
+            16.75,
+            -11.4,
+            20.35,
+            9.3,
+            39
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 345
+        },
+        "llegada": {
+          "eye": [
+            3904.0830150003776,
+            52.550000000000004,
+            -422.139549666138
+          ],
+          "target": [
+            3924.366277123731,
+            53.150000000000006,
+            -434.5462045928053
+          ],
+          "fov": 57,
+          "s": [
+            -24,
+            -1.8,
+            6.6,
+            -9.6,
+            17.1,
+            7.2,
+            57
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              639,
+              460
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 0
+        }
+      }
+    }
+  },
+  "worker": {
+    "unchangedBatches": 120,
+    "newBatches": [
+      {
+        "name": "Salvador · remate-cupula · trim",
+        "component": "remate-cupula",
+        "kind": "trim",
+        "color": 12894645,
+        "vertices": 144,
+        "public": false,
+        "transparent": false,
+        "opacity": 1
+      },
+      {
+        "name": "Salvador · remate-cupula · metal",
+        "component": "remate-cupula",
+        "kind": "metal",
+        "color": 3881268,
+        "vertices": 168,
+        "public": false,
+        "transparent": false,
+        "opacity": 1
+      }
+    ],
+    "newWalkingSurfaces": 0
+  },
+  "section": {
+    "closed": {
+      "Salvador · tejado-nave · tiles": true,
+      "Salvador · tejado-nave · brick": true,
+      "Salvador · cupula-exterior · communionGlaze": true,
+      "Salvador · remate-cupula · trim": true,
+      "Salvador · remate-cupula · metal": true,
+      "Salvador · muros-nave · lime": true
+    },
+    "open": {
+      "Salvador · tejado-nave · tiles": false,
+      "Salvador · tejado-nave · brick": false,
+      "Salvador · cupula-exterior · communionGlaze": false,
+      "Salvador · remate-cupula · trim": false,
+      "Salvador · remate-cupula · metal": false,
+      "Salvador · muros-nave · lime": true
+    },
+    "restored": {
+      "Salvador · tejado-nave · tiles": true,
+      "Salvador · tejado-nave · brick": true,
+      "Salvador · cupula-exterior · communionGlaze": true,
+      "Salvador · remate-cupula · trim": true,
+      "Salvador · remate-cupula · metal": true,
+      "Salvador · muros-nave · lime": true
+    }
+  },
+  "mobileEmulation": {
+    "selected": "salvador",
+    "stop": "salvador-cupula",
+    "graphics": {
+      "backend": "Canvas 2D · proyección de malla",
+      "triangleCount": 1338,
+      "profile": "móvil"
+    },
+    "design": null,
+    "binaryFetchedByteExact": true,
+    "bakedTriangleCount": 826,
+    "pageErrors": []
+  }
+}

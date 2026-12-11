@@ -160,6 +160,12 @@ export function createSalvador({record,project=projectDefault,heightAt,visitData
  hemisphere(db,D('cupula-comunion','chapels'),cf,chapelSpring,cr,cr,'lime');for(const yy of[-.19,-.06])torus(b,K('anillo-comunion','chapels')('trim'),cf,0,chapelSpring+yy,0,cr+.04,.08,1,1,'horizontal');
  // This small dome has dark blue glazed tiles in the street photographs.
  const domeRoofRadius=2.58;hemisphere(rb,R('cupula-exterior','exterior'),cf,base+8.13,domeRoofRadius,2.58,'communionGlaze');for(let i=0;i<64;i++){const a=i*PI/32,pts=[];for(let j=0;j<=20;j++){const t=j*PI/2/20;pts.push(cf.p(Math.cos(a)*Math.cos(t)*domeRoofRadius,base+8.13+Math.sin(t)*2.58+.025,Math.sin(a)*Math.cos(t)*domeRoofRadius));}for(let j=0;j<pts.length-1;j++)rb.beam(R('juntas-cupula','exterior')('communionGlazeSeam'),pts[j],pts[j+1],.025,.82,5);}
+ // The small pale stone finial and its simple metal cross are visible above
+ // the blue dome from Aben Bahri. Profiles are interpreted, not survey heights.
+ const finialY=base+8.13+2.58,M=R('remate-cupula','exterior');
+ for(const [dy,w,h]of [[.083,.36,.166],[.26,.235,.22],[.413,.31,.095],[.488,.255,.054]])cf.box(rb,M('trim'),0,finialY+dy,0,w,h,w);
+ rb.beam(M('metal'),cf.p(0,finialY+.51,0),cf.p(0,finialY+1.11,0),.016,1,7);
+ rb.beam(M('metal'),cf.p(-.205,finialY+.89,0),cf.p(.205,finialY+.89,0),.015,1,7);
  const drumPoly=Array.from({length:12},(_,i)=>cf.world(Math.cos(i*PI/6)*2.62,Math.sin(i*PI/6)*2.62));for(let i=0;i<12;i++)wall(rb,R('tambor-comunion','exterior')('lime'),drumPoly[i],drumPoly[(i+1)%12],base+7.35,base+8.14,.18);
  flat(rb,R('cubierta-comunion','exterior')('tiles'),communionPoly,communionRoofY,1,[Array.from({length:48},(_,i)=>cf.world(Math.cos(i*PI/24)*2.55,Math.sin(i*PI/24)*2.55))]);
  cf.box(b,K('mesa-comunion','chapels')('stone'),-3.92,base+.92,0,.56,.17,1.62);cf.box(b,K('mesa-comunion','chapels')('stone'),-3.92,base+.46,0,.40,.91,.78);for(const v of[-2.85,2.93])pew(b,K('bancos-comunion','chapels'),cf,0,base,v,2.65);
