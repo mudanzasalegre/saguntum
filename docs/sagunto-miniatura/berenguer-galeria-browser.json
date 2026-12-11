@@ -1,0 +1,1869 @@
+{
+  "baseline": "96e3d7dcba83f4cdeb5e19060dc6431a6f11ff91",
+  "deckSamePolygonAndHeight": {
+    "before": {
+      "name": "Berenguer · galeria · deck",
+      "min": [
+        3361.327909767181,
+        65.77999877929688,
+        -634.7395357761759
+      ],
+      "max": [
+        3365.4895701271616,
+        66,
+        -624.5010762676113
+      ],
+      "p": 30,
+      "positionDigest": "ffc0f3a5",
+      "uv": "a0a66b12",
+      "map": [
+        256,
+        256
+      ]
+    },
+    "after": {
+      "name": "Berenguer · galeria · loggiaDeck",
+      "min": [
+        3361.327909767181,
+        65.77999877929688,
+        -634.7395357761759
+      ],
+      "max": [
+        3365.4895701271616,
+        66,
+        -624.5010762676113
+      ],
+      "p": 30,
+      "positionDigest": "ffc0f3a5",
+      "uv": "9ce27211",
+      "map": [
+        512,
+        512
+      ]
+    }
+  },
+  "modelClearanceRays": [
+    {
+      "x": -88,
+      "z": 36,
+      "ceiling": 68.63999938964844,
+      "surface": "loggiaTimber",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -87.5,
+      "z": 36,
+      "ceiling": 68.63999938964844,
+      "surface": "loggiaTimber",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -87,
+      "z": 36,
+      "ceiling": 68.63999938964844,
+      "surface": "loggiaTimber",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -88,
+      "z": 37.5,
+      "ceiling": 68.83556154509377,
+      "surface": "loggiaTimber",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -87.5,
+      "z": 37.5,
+      "ceiling": 69.19368906982211,
+      "surface": "loggiaLining",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -87,
+      "z": 37.5,
+      "ceiling": 69.29813024206543,
+      "surface": "loggiaLining",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -88,
+      "z": 39,
+      "ceiling": 69.03484974362615,
+      "surface": "loggiaLining",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -87.5,
+      "z": 39,
+      "ceiling": 69.24302708576306,
+      "surface": "loggiaLining",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -87,
+      "z": 39,
+      "ceiling": 69.24879194625758,
+      "surface": "loggiaLining",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -88,
+      "z": 41,
+      "ceiling": 69.10063376488075,
+      "surface": "loggiaLining",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -87.5,
+      "z": 41,
+      "ceiling": 69.30881110701766,
+      "surface": "loggiaLining",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -87,
+      "z": 41,
+      "ceiling": 69.18300755184711,
+      "surface": "loggiaLining",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -88,
+      "z": 43.9,
+      "ceiling": 69.19602059569992,
+      "surface": "loggiaLining",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -87.5,
+      "z": 43.9,
+      "ceiling": 69.29579870296219,
+      "surface": "loggiaLining",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -87,
+      "z": 43.9,
+      "ceiling": 69.08762017995194,
+      "surface": "loggiaLining",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -88,
+      "z": 44.7,
+      "ceiling": 69.22233420420176,
+      "surface": "loggiaLining",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -87.5,
+      "z": 44.7,
+      "ceiling": 69.269484945198,
+      "surface": "loggiaLining",
+      "floor": 66,
+      "floorKind": "loggiaDeck"
+    },
+    {
+      "x": -87,
+      "z": 44.7,
+      "ceiling": 69.06130642218776,
+      "surface": "loggiaLining",
+      "floor": 66.18499755859375,
+      "floorKind": "stone"
+    }
+  ],
+  "sectionStates": {
+    "normal": [
+      "brick",
+      "glass",
+      "lime",
+      "loggiaDeck",
+      "loggiaLining",
+      "loggiaTimber",
+      "metal",
+      "metal",
+      "shadow",
+      "trim",
+      "wood"
+    ],
+    "cut": [
+      "brick",
+      "glass",
+      "lime",
+      "metal",
+      "shadow",
+      "trim",
+      "wood"
+    ],
+    "restored": [
+      "brick",
+      "glass",
+      "lime",
+      "loggiaDeck",
+      "loggiaLining",
+      "loggiaTimber",
+      "metal",
+      "metal",
+      "shadow",
+      "trim",
+      "wood"
+    ]
+  },
+  "chosenLongitudinalView": {
+    "p": [
+      -87.43,
+      67.7,
+      37.68
+    ],
+    "o": [
+      -0.23,
+      -0.03,
+      5.92
+    ],
+    "c": [
+      -0.2,
+      0.015,
+      4.52
+    ]
+  },
+  "unaffectedMeshes": [
+    {
+      "name": "Berenguer · tejado-fachada · tiles",
+      "min": [
+        3357.9645726695453,
+        73.97477722167969,
+        -644.2613880122819
+      ],
+      "max": [
+        3373.798346065795,
+        75.24463653564453,
+        -638.094497212257
+      ],
+      "p": 36732,
+      "positionDigest": "e399b7c0"
+    },
+    {
+      "name": "Berenguer · tejado-fachada · lime",
+      "min": [
+        3357.9645726695453,
+        73.97477722167969,
+        -644.2613880122819
+      ],
+      "max": [
+        3373.798346065795,
+        75.1247787475586,
+        -638.094497212257
+      ],
+      "p": 6,
+      "positionDigest": "c06253c2"
+    },
+    {
+      "name": "Berenguer · tejado-fachada · brick",
+      "min": [
+        3357.890749438382,
+        73.73477935791016,
+        -644.3734753917139
+      ],
+      "max": [
+        3373.8721692392437,
+        73.97477722167969,
+        -637.9824117348178
+      ],
+      "p": 72,
+      "positionDigest": "128804a6"
+    },
+    {
+      "name": "Berenguer · tejado-fachada · wood",
+      "min": [
+        3357.889901308689,
+        73.644775390625,
+        -644.3984075907293
+      ],
+      "max": [
+        3373.8730174266516,
+        75.01477813720703,
+        -637.9574776338097
+      ],
+      "p": 5496,
+      "positionDigest": "bbdf2808"
+    },
+    {
+      "name": "Berenguer · tejado-oeste · tiles",
+      "min": [
+        3357.4561079277823,
+        71.75,
+        -636.9415808697448
+      ],
+      "max": [
+        3364.9411892845674,
+        73.06986236572266,
+        -624.3108411905343
+      ],
+      "p": 36312,
+      "positionDigest": "22910919"
+    },
+    {
+      "name": "Berenguer · tejado-oeste · lime",
+      "min": [
+        3357.4561079277823,
+        71.75,
+        -636.9415808697448
+      ],
+      "max": [
+        3364.9411892845674,
+        72.94999694824219,
+        -624.3108411905343
+      ],
+      "p": 6,
+      "positionDigest": "696ede1"
+    },
+    {
+      "name": "Berenguer · tejado-oeste · brick",
+      "min": [
+        3357.343859729296,
+        71.51000213623047,
+        -637.0147258424419
+      ],
+      "max": [
+        3365.0534374830536,
+        71.75,
+        -624.2376962178373
+      ],
+      "p": 72,
+      "positionDigest": "54e4b895"
+    },
+    {
+      "name": "Berenguer · tejado-oeste · wood",
+      "min": [
+        3357.318828781048,
+        71.41999816894531,
+        -637.0154853942556
+      ],
+      "max": [
+        3365.0784684313016,
+        72.83999633789062,
+        -624.2369366660234
+      ],
+      "p": 4488,
+      "positionDigest": "49f1c9cd"
+    },
+    {
+      "name": "Berenguer · forjado-sobre-aljibe · paving",
+      "min": [
+        3357.7737289904285,
+        61.880001068115234,
+        -634.7395357761759
+      ],
+      "max": [
+        3365.4880571887275,
+        62.150001525878906,
+        -624.4430852352164
+      ],
+      "p": 30,
+      "positionDigest": "b9155243"
+    },
+    {
+      "name": "Berenguer · boveda-desmontable · aljibeVault",
+      "min": [
+        3359.6534755450716,
+        60.45000076293945,
+        -632.2277945507767
+      ],
+      "max": [
+        3361.525973583108,
+        62.14500045776367,
+        -626.3925839057748
+      ],
+      "p": 696,
+      "positionDigest": "30a78e3d"
+    },
+    {
+      "name": "Berenguer · portada · stone",
+      "min": [
+        3357.9048167967185,
+        59.42477798461914,
+        -643.9391786748569
+      ],
+      "max": [
+        3373.7287674781383,
+        59.97477722167969,
+        -638.4350043625349
+      ],
+      "p": 30,
+      "positionDigest": "da134486"
+    },
+    {
+      "name": "Berenguer · fachada · northLime",
+      "min": [
+        3358.488527867257,
+        59.97477722167969,
+        -644.178531394418
+      ],
+      "max": [
+        3373.586008815038,
+        73.97477722167969,
+        -643.1867438892293
+      ],
+      "p": 2304,
+      "positionDigest": "23b00489"
+    },
+    {
+      "name": "Berenguer · fachada · lime",
+      "min": [
+        3357.705573668226,
+        59.97477722167969,
+        -643.9584562273177
+      ],
+      "max": [
+        3373.9346086309097,
+        73.97477722167969,
+        -638.2295314510637
+      ],
+      "p": 108,
+      "positionDigest": "2e3cb09c"
+    },
+    {
+      "name": "Berenguer · portada · portalJoint",
+      "min": [
+        3366.4548285916276,
+        59.97477722167969,
+        -644.2046234577543
+      ],
+      "max": [
+        3370.645614465762,
+        64.13477325439453,
+        -643.902664324261
+      ],
+      "p": 456,
+      "positionDigest": "7544c099"
+    },
+    {
+      "name": "Berenguer · portada · portalStone",
+      "min": [
+        3366.466879145091,
+        59.9837760925293,
+        -644.2453208877893
+      ],
+      "max": [
+        3370.6399600548816,
+        64.1247787475586,
+        -643.627246590211
+      ],
+      "p": 2220,
+      "positionDigest": "f6962f06"
+    },
+    {
+      "name": "Berenguer · portada · portalOak",
+      "min": [
+        3367.439047683027,
+        59.97477722167969,
+        -643.7951114451571
+      ],
+      "max": [
+        3369.6862903102224,
+        63.30477523803711,
+        -643.5857434445035
+      ],
+      "p": 624,
+      "positionDigest": "1707609a"
+    },
+    {
+      "name": "Berenguer · portada · metal",
+      "min": [
+        3368.433567205141,
+        61.191776275634766,
+        -643.7816541543135
+      ],
+      "max": [
+        3368.6874584816273,
+        61.25777816772461,
+        -643.7214082759934
+      ],
+      "p": 192,
+      "positionDigest": "ae1d1051"
+    },
+    {
+      "name": "Berenguer · fachada · shadow",
+      "min": [
+        3360.937227042239,
+        70.19477844238281,
+        -643.8084024530575
+      ],
+      "max": [
+        3371.0113085332223,
+        71.38478088378906,
+        -643.4308023732185
+      ],
+      "p": 144,
+      "positionDigest": "692f3f9d"
+    },
+    {
+      "name": "Berenguer · fachada · wood",
+      "min": [
+        3360.934733258335,
+        70.15977478027344,
+        -643.8842921914529
+      ],
+      "max": [
+        3371.0113918358315,
+        71.4197769165039,
+        -643.4283030662916
+      ],
+      "p": 720,
+      "positionDigest": "aef7f30b"
+    },
+    {
+      "name": "Berenguer · fachada · glass",
+      "min": [
+        3360.988392516886,
+        70.23977661132812,
+        -643.7742928894761
+      ],
+      "max": [
+        3370.961839317961,
+        71.33977508544922,
+        -643.4150586643373
+      ],
+      "p": 144,
+      "positionDigest": "aaa4ff53"
+    },
+    {
+      "name": "Berenguer · fachada · trim",
+      "min": [
+        3360.8145234152084,
+        70.0447769165039,
+        -644.0342005911277
+      ],
+      "max": [
+        3371.128582591001,
+        70.19477844238281,
+        -643.3645350410708
+      ],
+      "p": 144,
+      "positionDigest": "7a886414"
+    },
+    {
+      "name": "Berenguer · sagrari-pisada · streetSetts",
+      "min": [
+        3358.382039114422,
+        58.79447937011719,
+        -647.6279837429895
+      ],
+      "max": [
+        3373.54649315301,
+        59.9827766418457,
+        -643.7002806907683
+      ],
+      "p": 13656,
+      "positionDigest": "6df72872"
+    },
+    {
+      "name": "Berenguer · sagrari-pisada · streetKerb",
+      "min": [
+        3358.4690907146437,
+        59.48432922363281,
+        -644.854126546569
+      ],
+      "max": [
+        3366.44016420216,
+        59.79636764526367,
+        -644.4534412746362
+      ],
+      "p": 216,
+      "positionDigest": "89eb31ed"
+    },
+    {
+      "name": "Berenguer · sagrari-cierre · retainingStone",
+      "min": [
+        3358.382039114422,
+        58.56447982788086,
+        -647.6275992155379
+      ],
+      "max": [
+        3373.430183943761,
+        59.18925094604492,
+        -647.1156394350614
+      ],
+      "p": 408,
+      "positionDigest": "de667ed"
+    },
+    {
+      "name": "Berenguer · sagrari-pie · plinthStone",
+      "min": [
+        3358.49965416794,
+        59.389705657958984,
+        -643.9567463590929
+      ],
+      "max": [
+        3366.4663127634008,
+        59.98877716064453,
+        -643.6857098023057
+      ],
+      "p": 216,
+      "positionDigest": "e7b2b091"
+    },
+    {
+      "name": "Berenguer · sagrari-pie · portalStone",
+      "min": [
+        3366.46495351975,
+        59.15157699584961,
+        -644.09979415354
+      ],
+      "max": [
+        3370.669583575106,
+        59.98877716064453,
+        -643.9567463590929
+      ],
+      "p": 114,
+      "positionDigest": "332b16a8"
+    },
+    {
+      "name": "Berenguer · sagrari-pie · brickPier",
+      "min": [
+        3370.6687927078074,
+        59.070350646972656,
+        -644.1976693509995
+      ],
+      "max": [
+        3373.545641247957,
+        59.98877716064453,
+        -644.09979415354
+      ],
+      "p": 78,
+      "positionDigest": "e1ebfc9a"
+    },
+    {
+      "name": "Berenguer · sagrari-bolardos · metal",
+      "min": [
+        3359.8430310209487,
+        59.54499435424805,
+        -644.7639216373833
+      ],
+      "max": [
+        3363.9676865239326,
+        60.28976058959961,
+        -644.5292690900826
+      ],
+      "p": 432,
+      "positionDigest": "e1e52095"
+    },
+    {
+      "name": "Berenguer · sagrari-bolardos · trim",
+      "min": [
+        3359.852162718223,
+        60.1559944152832,
+        -644.7552188705228
+      ],
+      "max": [
+        3363.9585383779113,
+        60.306758880615234,
+        -644.5385139248475
+      ],
+      "p": 432,
+      "positionDigest": "9177c794"
+    },
+    {
+      "name": "Berenguer · basamento · stone",
+      "min": [
+        3357.149061370445,
+        60.55936813354492,
+        -639.150824100444
+      ],
+      "max": [
+        3373.7912887493535,
+        62.79999923706055,
+        -625.3286439120596
+      ],
+      "p": 108,
+      "positionDigest": "47c5df4c"
+    },
+    {
+      "name": "Berenguer · patio · patioMosaic",
+      "min": [
+        3364.371480587122,
+        61.72999954223633,
+        -634.9737672313762
+      ],
+      "max": [
+        3373.2231670475253,
+        62.150001525878906,
+        -624.1147764577158
+      ],
+      "p": 57,
+      "positionDigest": "da05d615"
+    },
+    {
+      "name": "Berenguer · arcadas · lime",
+      "min": [
+        3364.2090040816142,
+        62.150001525878906,
+        -634.5114088777781
+      ],
+      "max": [
+        3365.660245059694,
+        66.25,
+        -624.8816917734255
+      ],
+      "p": 900,
+      "positionDigest": "5ed38432"
+    },
+    {
+      "name": "Berenguer · arcadas · trim",
+      "min": [
+        3364.181631854811,
+        64.29000091552734,
+        -634.445472595637
+      ],
+      "max": [
+        3365.6876172864972,
+        65.62999725341797,
+        -624.9476280555664
+      ],
+      "p": 1248,
+      "positionDigest": "e42c55e8"
+    },
+    {
+      "name": "Berenguer · columna · trim",
+      "min": [
+        3364.647195339948,
+        62.2400016784668,
+        -629.9740252538951
+      ],
+      "max": [
+        3365.22205380136,
+        64.33999633789062,
+        -629.4190753973085
+      ],
+      "p": 276,
+      "positionDigest": "d1d6796a"
+    },
+    {
+      "name": "Berenguer · columna · stone",
+      "min": [
+        3364.64055140668,
+        62.150001525878906,
+        -629.9895200028986
+      ],
+      "max": [
+        3365.228697619198,
+        62.349998474121094,
+        -629.4035844522901
+      ],
+      "p": 36,
+      "positionDigest": "1a2714b9"
+    },
+    {
+      "name": "Berenguer · patio-superior · paving",
+      "min": [
+        3355.7216493969077,
+        64.80000305175781,
+        -619.9816330187939
+      ],
+      "max": [
+        3369.2095134779047,
+        65.19999694824219,
+        -610.6058869421931
+      ],
+      "p": 30,
+      "positionDigest": "f514e818"
+    },
+    {
+      "name": "Berenguer · patio-superior · stone",
+      "min": [
+        3356.526817634708,
+        65.2074966430664,
+        -618.1901976089331
+      ],
+      "max": [
+        3368.2283204075366,
+        65.24250030517578,
+        -611.5934898212196
+      ],
+      "p": 468,
+      "positionDigest": "d065cda3"
+    },
+    {
+      "name": "Berenguer · mirador · metal",
+      "min": [
+        3355.960720812883,
+        65.22000122070312,
+        -618.0065061408537
+      ],
+      "max": [
+        3369.18479290285,
+        66.36250305175781,
+        -610.6836599890962
+      ],
+      "p": 648,
+      "positionDigest": "f6ad6cb7"
+    },
+    {
+      "name": "Berenguer · mirador · glass",
+      "min": [
+        3356.0074772734515,
+        65.29119873046875,
+        -617.9611786455955
+      ],
+      "max": [
+        3369.169281822017,
+        66.29119873046875,
+        -610.7013185305694
+      ],
+      "p": 72,
+      "positionDigest": "bc387e00"
+    },
+    {
+      "name": "Berenguer · aljibe · stone",
+      "min": [
+        3359.923789926379,
+        58.900001525878906,
+        -632.2710864545527
+      ],
+      "max": [
+        3362.9526536111334,
+        59.150001525878906,
+        -626.4007864627288
+      ],
+      "p": 30,
+      "positionDigest": "3174aa0f"
+    },
+    {
+      "name": "Berenguer · aljibe · aljibeRubble",
+      "min": [
+        3359.6234414625233,
+        59.150001525878906,
+        -632.2802003809701
+      ],
+      "max": [
+        3363.258297417224,
+        61.59000015258789,
+        -626.2171647109551
+      ],
+      "p": 108,
+      "positionDigest": "abdc26d1"
+    },
+    {
+      "name": "Berenguer · boveda · aljibeVault",
+      "min": [
+        3361.350469954404,
+        60.45000076293945,
+        -632.2792890115066
+      ],
+      "max": [
+        3363.2229679924408,
+        62.14500045776367,
+        -626.4440783665048
+      ],
+      "p": 696,
+      "positionDigest": "d60740a7"
+    },
+    {
+      "name": "Berenguer · escalera-aljibe · aljibeTread",
+      "min": [
+        3358.4914999283988,
+        59.0099983215332,
+        -629.9025436209422
+      ],
+      "max": [
+        3360.34970873125,
+        62,
+        -626.3512295587061
+      ],
+      "p": 720,
+      "positionDigest": "317f4c65"
+    },
+    {
+      "name": "Berenguer · escalera-aljibe · metal",
+      "min": [
+        3358.8770762298354,
+        58.974998474121094,
+        -629.886857023211
+      ],
+      "max": [
+        3359.964140183616,
+        61.875,
+        -626.3669125842348
+      ],
+      "p": 720,
+      "positionDigest": "44f0cf9"
+    },
+    {
+      "name": "Berenguer · escalera-aljibe · stone",
+      "min": [
+        3358.4014061926887,
+        60.47999954223633,
+        -630.3903136980485
+      ],
+      "max": [
+        3360.021443073775,
+        60.650001525878906,
+        -629.7433917642096
+      ],
+      "p": 30,
+      "positionDigest": "1ecbd110"
+    },
+    {
+      "name": "Berenguer · diana-antiguo · mortar",
+      "min": [
+        3372.29050476833,
+        62.099998474121094,
+        -628.4650208955783
+      ],
+      "max": [
+        3387.635310433011,
+        66.0999984741211,
+        -621.635991409903
+      ],
+      "p": 72,
+      "positionDigest": "4b4c9432"
+    },
+    {
+      "name": "Berenguer · diana-antiguo · ashlar",
+      "min": [
+        3372.3097967188896,
+        62.124000549316406,
+        -628.6883412311751
+      ],
+      "max": [
+        3387.7330719778774,
+        66.07599639892578,
+        -621.6495572893701
+      ],
+      "p": 2640,
+      "positionDigest": "93d99e74"
+    },
+    {
+      "name": "Berenguer · diana-fabricas · rubble",
+      "min": [
+        3372.3362217518693,
+        66.0999984741211,
+        -628.5715726833398
+      ],
+      "max": [
+        3387.676631239509,
+        72,
+        -621.7694700000593
+      ],
+      "p": 7488,
+      "positionDigest": "94362800"
+    },
+    {
+      "name": "Berenguer · diana-fabricas · trim",
+      "min": [
+        3373.809567091893,
+        66.1240005493164,
+        -628.1734081714607
+      ],
+      "max": [
+        3386.9025412885444,
+        67.72599792480469,
+        -622.6011583284248
+      ],
+      "p": 360,
+      "positionDigest": "7f975c"
+    },
+    {
+      "name": "Berenguer · diana-fabricas · brick",
+      "min": [
+        3372.4462211221708,
+        68.49749755859375,
+        -628.5868097536705
+      ],
+      "max": [
+        3387.4571082993375,
+        70.8125,
+        -622.2879747042873
+      ],
+      "p": 17352,
+      "positionDigest": "d2075aa4"
+    },
+    {
+      "name": "Berenguer · diana-fabricas · mortar",
+      "min": [
+        3373.663185476661,
+        67.9000015258789,
+        -628.2047925987105
+      ],
+      "max": [
+        3387.2010707821196,
+        69.75,
+        -622.5183597609754
+      ],
+      "p": 192,
+      "positionDigest": "dc1b6f77"
+    },
+    {
+      "name": "Berenguer · diana-retorno · mortar",
+      "min": [
+        3368.7904801229024,
+        62.099998474121094,
+        -627.9214461078799
+      ],
+      "max": [
+        3373.0293481167937,
+        65.6500015258789,
+        -618.8777729982164
+      ],
+      "p": 36,
+      "positionDigest": "77c7d5fc"
+    },
+    {
+      "name": "Berenguer · diana-retorno · ashlar",
+      "min": [
+        3368.5723942529303,
+        62.124000549316406,
+        -627.9874385069986
+      ],
+      "max": [
+        3373.010412688488,
+        65.5999984741211,
+        -618.8971407215716
+      ],
+      "p": 1560,
+      "positionDigest": "128c3301"
+    },
+    {
+      "name": "Berenguer · diana-antiguo · mortar",
+      "min": [
+        3372.29050476833,
+        62.099998474121094,
+        -628.4650208955783
+      ],
+      "max": [
+        3387.635310433011,
+        66.0999984741211,
+        -621.635991409903
+      ],
+      "p": 72,
+      "positionDigest": "4b4c9432"
+    },
+    {
+      "name": "Berenguer · diana-antiguo · ashlar",
+      "min": [
+        3372.3097967188896,
+        62.124000549316406,
+        -628.6883412311751
+      ],
+      "max": [
+        3387.7330719778774,
+        66.07599639892578,
+        -621.6495572893701
+      ],
+      "p": 2640,
+      "positionDigest": "93d99e74"
+    },
+    {
+      "name": "Berenguer · diana-retorno · mortar",
+      "min": [
+        3368.7904801229024,
+        62.099998474121094,
+        -627.9214461078799
+      ],
+      "max": [
+        3373.0293481167937,
+        65.6500015258789,
+        -618.8777729982164
+      ],
+      "p": 36,
+      "positionDigest": "77c7d5fc"
+    },
+    {
+      "name": "Berenguer · diana-retorno · ashlar",
+      "min": [
+        3368.5723942529303,
+        62.124000549316406,
+        -627.9874385069986
+      ],
+      "max": [
+        3373.010412688488,
+        65.5999984741211,
+        -618.8971407215716
+      ],
+      "p": 1560,
+      "positionDigest": "128c3301"
+    }
+  ],
+  "fixedCameras": {
+    "atlas": {
+      "bg-vault": {
+        "cubierta": {
+          "eye": [
+            -87.75,
+            67.56,
+            43.97
+          ],
+          "target": [
+            -87.29,
+            68.14,
+            37.15
+          ],
+          "fov": 66,
+          "s": [
+            -87.75,
+            43.97,
+            1.56,
+            -87.29,
+            37.15,
+            2.14,
+            66
+          ]
+        },
+        "paso": {
+          "eye": [
+            -87.52,
+            67.65,
+            44.1
+          ],
+          "target": [
+            -87.15,
+            67.57,
+            36.78
+          ],
+          "fov": 69,
+          "s": [
+            -87.52,
+            44.1,
+            1.65,
+            -87.15,
+            36.78,
+            1.57,
+            69
+          ]
+        },
+        "desde-patio": {
+          "eye": [
+            -81.4,
+            67.28,
+            40.5
+          ],
+          "target": [
+            -85.72,
+            67.72,
+            40.1
+          ],
+          "fov": 67,
+          "s": [
+            -81.4,
+            40.5,
+            1.28,
+            -85.72,
+            40.1,
+            1.72,
+            67
+          ]
+        }
+      },
+      "bg-loggia-release": {
+        "cubierta": {
+          "eye": [
+            -87.75,
+            67.56,
+            43.97
+          ],
+          "target": [
+            -87.29,
+            68.14,
+            37.15
+          ],
+          "fov": 66,
+          "s": [
+            -87.75,
+            43.97,
+            1.56,
+            -87.29,
+            37.15,
+            2.14,
+            66
+          ]
+        },
+        "paso": {
+          "eye": [
+            -87.52,
+            67.65,
+            44.1
+          ],
+          "target": [
+            -87.15,
+            67.57,
+            36.78
+          ],
+          "fov": 69,
+          "s": [
+            -87.52,
+            44.1,
+            1.65,
+            -87.15,
+            36.78,
+            1.57,
+            69
+          ]
+        },
+        "desde-patio": {
+          "eye": [
+            -81.4,
+            67.28,
+            40.5
+          ],
+          "target": [
+            -85.72,
+            67.72,
+            40.1
+          ],
+          "fov": 67,
+          "s": [
+            -81.4,
+            40.5,
+            1.28,
+            -85.72,
+            40.1,
+            1.72,
+            67
+          ]
+        }
+      }
+    },
+    "sim": {
+      "bg-vault": {
+        "cubierta": {
+          "eye": [
+            3363.2952807383967,
+            67.56,
+            -625.9288458752064
+          ],
+          "target": [
+            3363.5494541255694,
+            68.14,
+            -632.7436696759975
+          ],
+          "fov": 66,
+          "s": [
+            -87.75,
+            43.97,
+            1.56,
+            -87.29,
+            37.15,
+            2.14,
+            66
+          ]
+        },
+        "paso": {
+          "eye": [
+            3363.5294851076237,
+            67.65,
+            -625.8061983756991
+          ],
+          "target": [
+            3363.678422965529,
+            67.57,
+            -633.1168839172823
+          ],
+          "fov": 69,
+          "s": [
+            -87.52,
+            44.1,
+            1.65,
+            -87.15,
+            36.78,
+            1.57,
+            69
+          ]
+        },
+        "desde-patio": {
+          "eye": [
+            3369.5477540344937,
+            67.28,
+            -629.582016226788
+          ],
+          "target": [
+            3365.210566467271,
+            67.72,
+            -629.8496504521268
+          ],
+          "fov": 67,
+          "s": [
+            -81.4,
+            40.5,
+            1.28,
+            -85.72,
+            40.1,
+            1.72,
+            67
+          ]
+        }
+      },
+      "bg-loggia-release": {
+        "cubierta": {
+          "eye": [
+            3363.2952807383967,
+            67.56,
+            -625.9288458752064
+          ],
+          "target": [
+            3363.5494541255694,
+            68.14,
+            -632.7436696759975
+          ],
+          "fov": 66,
+          "s": [
+            -87.75,
+            43.97,
+            1.56,
+            -87.29,
+            37.15,
+            2.14,
+            66
+          ]
+        },
+        "paso": {
+          "eye": [
+            3363.5294851076237,
+            67.65,
+            -625.8061983756991
+          ],
+          "target": [
+            3363.678422965529,
+            67.57,
+            -633.1168839172823
+          ],
+          "fov": 69,
+          "s": [
+            -87.52,
+            44.1,
+            1.65,
+            -87.15,
+            36.78,
+            1.57,
+            69
+          ]
+        },
+        "desde-patio": {
+          "eye": [
+            3369.5477540344937,
+            67.28,
+            -629.582016226788
+          ],
+          "target": [
+            3365.210566467271,
+            67.72,
+            -629.8496504521268
+          ],
+          "fov": 67,
+          "s": [
+            -81.4,
+            40.5,
+            1.28,
+            -85.72,
+            40.1,
+            1.72,
+            67
+          ]
+        }
+      }
+    }
+  },
+  "routes": {
+    "atlas": {
+      "out": [
+        {
+          "id": "berenguer-conjunto",
+          "selected": "berenguer-conjunto",
+          "hash": "#berenguer/berenguer-conjunto",
+          "simulator": "#simulador/berenguer/berenguer-conjunto"
+        },
+        {
+          "id": "berenguer-portada",
+          "selected": "berenguer-portada",
+          "hash": "#berenguer/berenguer-portada",
+          "simulator": "#simulador/berenguer/berenguer-portada"
+        },
+        {
+          "id": "berenguer-escudo",
+          "selected": "berenguer-escudo",
+          "hash": "#berenguer/berenguer-escudo",
+          "simulator": "#simulador/berenguer/berenguer-escudo"
+        },
+        {
+          "id": "berenguer-patio-arcos",
+          "selected": "berenguer-patio-arcos",
+          "hash": "#berenguer/berenguer-patio-arcos",
+          "simulator": "#simulador/berenguer/berenguer-patio-arcos"
+        },
+        {
+          "id": "berenguer-logia",
+          "selected": "berenguer-logia",
+          "hash": "#berenguer/berenguer-logia",
+          "simulator": "#simulador/berenguer/berenguer-logia"
+        },
+        {
+          "id": "berenguer-escalera",
+          "selected": "berenguer-escalera",
+          "hash": "#berenguer/berenguer-escalera",
+          "simulator": "#simulador/berenguer/berenguer-escalera"
+        },
+        {
+          "id": "berenguer-patio-superior",
+          "selected": "berenguer-patio-superior",
+          "hash": "#berenguer/berenguer-patio-superior",
+          "simulator": "#simulador/berenguer/berenguer-patio-superior"
+        },
+        {
+          "id": "berenguer-aljibe",
+          "selected": "berenguer-aljibe",
+          "hash": "#berenguer/berenguer-aljibe",
+          "simulator": "#simulador/berenguer/berenguer-aljibe"
+        },
+        {
+          "id": "berenguer-boveda",
+          "selected": "berenguer-boveda",
+          "hash": "#berenguer/berenguer-boveda",
+          "simulator": "#simulador/berenguer/berenguer-boveda"
+        },
+        {
+          "id": "diana-conjunto",
+          "selected": "diana-conjunto",
+          "hash": "#berenguer/diana-conjunto",
+          "simulator": "#simulador/berenguer/diana-conjunto"
+        },
+        {
+          "id": "diana-aparejo",
+          "selected": "diana-aparejo",
+          "hash": "#berenguer/diana-aparejo",
+          "simulator": "#simulador/berenguer/diana-aparejo"
+        },
+        {
+          "id": "diana-retorno",
+          "selected": "diana-retorno",
+          "hash": "#berenguer/diana-retorno",
+          "simulator": "#simulador/berenguer/diana-retorno"
+        },
+        {
+          "id": "diana-fabricas",
+          "selected": "diana-fabricas",
+          "hash": "#berenguer/diana-fabricas",
+          "simulator": "#simulador/berenguer/diana-fabricas"
+        },
+        {
+          "id": "diana-interpretaciones",
+          "selected": "diana-interpretaciones",
+          "hash": "#berenguer/diana-interpretaciones",
+          "simulator": "#simulador/berenguer/diana-interpretaciones"
+        },
+        {
+          "id": "berenguer-desvan",
+          "selected": "berenguer-desvan",
+          "hash": "#berenguer/berenguer-desvan",
+          "simulator": "#simulador/berenguer/berenguer-desvan"
+        },
+        {
+          "id": "berenguer-anexo",
+          "selected": "berenguer-anexo",
+          "hash": "#berenguer/berenguer-anexo",
+          "simulator": "#simulador/berenguer/berenguer-anexo"
+        },
+        {
+          "id": "berenguer-sorolla",
+          "selected": "berenguer-sorolla",
+          "hash": "#berenguer/berenguer-sorolla",
+          "simulator": "#simulador/berenguer/berenguer-sorolla"
+        },
+        {
+          "id": "berenguer-mirador",
+          "selected": "berenguer-mirador",
+          "hash": "#berenguer/berenguer-mirador",
+          "simulator": "#simulador/berenguer/berenguer-mirador"
+        }
+      ],
+      "completion": "#berenguer",
+      "selected": null,
+      "selectedNewScene": {
+        "selected": "berenguer-aljibe",
+        "readingMode": "materials",
+        "sectionOpen": true,
+        "visit": {
+          "tab": "visit",
+          "selected": "berenguer-aljibe",
+          "visited": [
+            "berenguer-conjunto",
+            "berenguer-portada",
+            "berenguer-escudo",
+            "berenguer-patio-arcos",
+            "berenguer-logia",
+            "berenguer-escalera",
+            "berenguer-patio-superior",
+            "berenguer-aljibe",
+            "berenguer-boveda",
+            "diana-conjunto",
+            "diana-aparejo",
+            "diana-retorno",
+            "diana-fabricas",
+            "diana-interpretaciones",
+            "berenguer-desvan",
+            "berenguer-anexo",
+            "berenguer-sorolla",
+            "berenguer-mirador"
+          ],
+          "total": 18,
+          "active": true,
+          "complete": true,
+          "sectionOpen": true,
+          "presentationMode": "current"
+        },
+        "geometry": {
+          "sourceBuildings": 6,
+          "interiorCourtyards": 2,
+          "levelsAtDifferentHeights": true,
+          "segmentalArcades": 2,
+          "retainedAnnexArches": 2,
+          "ancientBlocks": 70,
+          "ancientWallHeight": 4,
+          "subterraneanChambers": 1,
+          "stops": 18,
+          "meshes": 136,
+          "triangles": 100433,
+          "modelVersion": "v14",
+          "sourceKeys": [
+            "bg-turismo",
+            "bg-skrq",
+            "bg-conservacion2022",
+            "bg-anexo2025",
+            "bg-aranegui1992",
+            "bg-martinez2012",
+            "bg-osm",
+            "bg-catastro",
+            "bg-terreno"
+          ],
+          "survey": false,
+          "context": {
+            "buildingParts": 23,
+            "parentParcels": 9,
+            "footprintsPreserved": true,
+            "courtyards": 0,
+            "sourceHeight": 0,
+            "ignHeight": 12,
+            "storeyHeight": 11,
+            "fallbackHeight": 0,
+            "streetSamples": 396,
+            "roofCorrections": 0,
+            "maximumRoofCorrectionM": 0,
+            "preservedSantaMaria": true,
+            "preservedPlazaMayor": true,
+            "preservedJuderia": true,
+            "preservedCalvario": true
+          }
+        }
+      },
+      "errors": []
+    },
+    "sim": {
+      "stops": [
+        {
+          "id": "berenguer-conjunto",
+          "stop": "berenguer-conjunto",
+          "selected": "berenguer-conjunto",
+          "hash": "#simulador/berenguer/berenguer-conjunto",
+          "atlas": "#berenguer/berenguer-conjunto",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-portada",
+          "stop": "berenguer-portada",
+          "selected": "berenguer-portada",
+          "hash": "#simulador/berenguer/berenguer-portada",
+          "atlas": "#berenguer/berenguer-portada",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-escudo",
+          "stop": "berenguer-escudo",
+          "selected": "berenguer-escudo",
+          "hash": "#simulador/berenguer/berenguer-escudo",
+          "atlas": "#berenguer/berenguer-escudo",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-patio-arcos",
+          "stop": "berenguer-patio-arcos",
+          "selected": "berenguer-patio-arcos",
+          "hash": "#simulador/berenguer/berenguer-patio-arcos",
+          "atlas": "#berenguer/berenguer-patio-arcos",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-logia",
+          "stop": "berenguer-logia",
+          "selected": "berenguer-logia",
+          "hash": "#simulador/berenguer/berenguer-logia",
+          "atlas": "#berenguer/berenguer-logia",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-escalera",
+          "stop": "berenguer-escalera",
+          "selected": "berenguer-escalera",
+          "hash": "#simulador/berenguer/berenguer-escalera",
+          "atlas": "#berenguer/berenguer-escalera",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-patio-superior",
+          "stop": "berenguer-patio-superior",
+          "selected": "berenguer-patio-superior",
+          "hash": "#simulador/berenguer/berenguer-patio-superior",
+          "atlas": "#berenguer/berenguer-patio-superior",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-aljibe",
+          "stop": "berenguer-aljibe",
+          "selected": "berenguer-aljibe",
+          "hash": "#simulador/berenguer/berenguer-aljibe",
+          "atlas": "#berenguer/berenguer-aljibe",
+          "pose": true,
+          "section": true,
+          "interior": false
+        },
+        {
+          "id": "berenguer-boveda",
+          "stop": "berenguer-boveda",
+          "selected": "berenguer-boveda",
+          "hash": "#simulador/berenguer/berenguer-boveda",
+          "atlas": "#berenguer/berenguer-boveda",
+          "pose": true,
+          "section": true,
+          "interior": false
+        },
+        {
+          "id": "diana-conjunto",
+          "stop": "diana-conjunto",
+          "selected": "diana-conjunto",
+          "hash": "#simulador/berenguer/diana-conjunto",
+          "atlas": "#berenguer/diana-conjunto",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "diana-aparejo",
+          "stop": "diana-aparejo",
+          "selected": "diana-aparejo",
+          "hash": "#simulador/berenguer/diana-aparejo",
+          "atlas": "#berenguer/diana-aparejo",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "diana-retorno",
+          "stop": "diana-retorno",
+          "selected": "diana-retorno",
+          "hash": "#simulador/berenguer/diana-retorno",
+          "atlas": "#berenguer/diana-retorno",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "diana-fabricas",
+          "stop": "diana-fabricas",
+          "selected": "diana-fabricas",
+          "hash": "#simulador/berenguer/diana-fabricas",
+          "atlas": "#berenguer/diana-fabricas",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "diana-interpretaciones",
+          "stop": "diana-interpretaciones",
+          "selected": "diana-interpretaciones",
+          "hash": "#simulador/berenguer/diana-interpretaciones",
+          "atlas": "#berenguer/diana-interpretaciones",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-desvan",
+          "stop": "berenguer-desvan",
+          "selected": "berenguer-desvan",
+          "hash": "#simulador/berenguer/berenguer-desvan",
+          "atlas": "#berenguer/berenguer-desvan",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-anexo",
+          "stop": "berenguer-anexo",
+          "selected": "berenguer-anexo",
+          "hash": "#simulador/berenguer/berenguer-anexo",
+          "atlas": "#berenguer/berenguer-anexo",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-sorolla",
+          "stop": "berenguer-sorolla",
+          "selected": "berenguer-sorolla",
+          "hash": "#simulador/berenguer/berenguer-sorolla",
+          "atlas": "#berenguer/berenguer-sorolla",
+          "pose": true,
+          "section": false,
+          "interior": false
+        },
+        {
+          "id": "berenguer-mirador",
+          "stop": "berenguer-mirador",
+          "selected": "berenguer-mirador",
+          "hash": "#simulador/berenguer/berenguer-mirador",
+          "atlas": "#berenguer/berenguer-mirador",
+          "pose": true,
+          "section": false,
+          "interior": false
+        }
+      ],
+      "errors": []
+    }
+  },
+  "defaultCamerasReached": {
+    "atlas": {
+      "eye": [
+        -87.65974761672562,
+        67.97908415401002,
+        43.59350387398109
+      ],
+      "quaternion": [
+        -0.02355532422147886,
+        -0.01940930183254619,
+        -0.00045740554871777855,
+        0.9995339996635222
+      ],
+      "fov": 68
+    },
+    "sim": {
+      "cameraRange": 0.30379427050149604,
+      "expected": [
+        3363.41330381102,
+        67.68,
+        -626.0022949358626
+      ],
+      "eye": [
+        3363.3780904445193,
+        67.51438321838941,
+        -626.2545290716535
+      ],
+      "quaternion": [
+        0.002360912897889139,
+        -0.00396508506688361,
+        9.361320155018418e-06,
+        0.9999893519948432
+      ],
+      "fov": 68.12631972548009
+    }
+  },
+  "targetCameraDiff": {
+    "before": {
+      "target": [
+        -86.2,
+        66.7,
+        40
+      ],
+      "ground": 61.9364,
+      "wide": {
+        "eye": [
+          -84,
+          69.1,
+          41.1
+        ],
+        "fov": 58
+      },
+      "presentation": {
+        "roofOpen": true
+      },
+      "portrait": {
+        "eye": [
+          -84,
+          69.1,
+          41.1
+        ],
+        "fov": 58
+      }
+    },
+    "after": {
+      "target": [
+        -87.43,
+        67.7,
+        37.68
+      ],
+      "ground": 61.9364,
+      "wide": {
+        "eye": [
+          -87.66,
+          67.67,
+          43.6
+        ],
+        "fov": 68
+      },
+      "presentation": {
+        "roofOpen": true
+      },
+      "portrait": {
+        "eye": [
+          -87.62,
+          67.7,
+          44.34
+        ],
+        "fov": 70
+      }
+    }
+  },
+  "mobile": {
+    "ready": true,
+    "presentation": "atlas-movil",
+    "mode": "3d",
+    "selected": "berenguer",
+    "stop": "berenguer-conjunto",
+    "places": 37,
+    "graphics": {
+      "backend": "Canvas 2D · proyección de malla",
+      "triangleCount": 1078,
+      "profile": "móvil"
+    },
+    "mobileOptions": 18,
+    "planAndMeshSameStop": true,
+    "meshBytes": 7222,
+    "stage": "bg-loggia-release"
+  },
+  "guideUnchanged": true
+}
