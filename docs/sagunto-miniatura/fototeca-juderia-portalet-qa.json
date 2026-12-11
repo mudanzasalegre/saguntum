@@ -1,0 +1,46 @@
+{
+  "atlas": {
+    "deployed": false,
+    "mode": "atlas",
+    "stops": 16,
+    "withPhotos": [
+      "juderia-portalet",
+      "juderia-dovelas",
+      "juderia-sang-vella"
+    ],
+    "archiveOnly": [],
+    "referenceLinkCount": {
+      "juderia-portalet": 1,
+      "juderia-dovelas": 0,
+      "juderia-sang-vella": 0
+    },
+    "lazy": true,
+    "photoRequests": [
+      "portalet-frontal-2011.webp",
+      "portalet-oblicuo-2012.webp",
+      "arco-sang-vella-2011.webp"
+    ]
+  },
+  "mobile": {
+    "deployed": false,
+    "mode": "mobile",
+    "stops": 16,
+    "withPhotos": [
+      "juderia-portalet",
+      "juderia-dovelas",
+      "juderia-sang-vella"
+    ],
+    "archiveOnly": [],
+    "referenceLinkCount": {
+      "juderia-portalet": 1,
+      "juderia-dovelas": 0,
+      "juderia-sang-vella": 0
+    },
+    "lazy": true,
+    "photoRequests": [
+      "portalet-frontal-2011.webp",
+      "portalet-oblicuo-2012.webp",
+      "arco-sang-vella-2011.webp"
+    ]
+  }
+}

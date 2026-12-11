@@ -256,7 +256,33 @@
       "coordinateSourceIds": [
         "jd-osm",
         "jd-catastro"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/juderia/fotos/portalet-frontal-2011.webp",
+            "width": 840,
+            "height": 630,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Portalet de la Sang visto de frente desde el carrer del Castell.",
+            "caption": "El medio punto deja ver el inicio de Sang Vella. Esta toma es anterior a la instalación de la placa de bronce de la Red de Juderías.",
+            "url": "https://commons.wikimedia.org/wiki/File:Portalet_de_la_Sang%2C_Sagunt%2C_Pa%C3%ADs_Valenci%C3%A0.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver el Portalet durante la señalización de 2020",
+            "url": "https://aytosagunto.es/media/lgchv10n/30c_rp-red-juderias-espana-135.jpg",
+            "note": "Ajuntament de Sagunt, campaña municipal de julio de 2020. Se enlaza la toma original; no se copia al Atlas."
+          }
+        ]
+      }
     },
     {
       "id": "juderia-dovelas",
@@ -314,7 +340,27 @@
       "coordinateSourceIds": [
         "jd-osm",
         "jd-catastro"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/juderia/fotos/portalet-oblicuo-2012.webp",
+            "width": 525,
+            "height": 700,
+            "kind": "documentary",
+            "dateLabel": "21 de mayo de 2012",
+            "author": "Xavier E. Traité",
+            "alt": "Vista oblicua del arco del Portalet de la Sang y de sus dos jambas.",
+            "caption": "La luz lateral distingue las dovelas del arco y la jamba de piedra del lado derecho.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt%2C_Portalet_de_la_Sang.jpg",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "juderia-sang-vella",
@@ -373,7 +419,27 @@
       "coordinateSourceIds": [
         "jd-osm",
         "jd-catastro"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/juderia/fotos/arco-sang-vella-2011.webp",
+            "width": 840,
+            "height": 613,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Arco apuntado que enmarca el Carrer de la Sang Vella desde la placeta.",
+            "caption": "Este arco apuntado en el interior del barrio no es el Portalet de medio punto del carrer del Castell.",
+            "url": "https://commons.wikimedia.org/wiki/File:Arc_al_carrer_de_la_Sang_Vella%2C_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "juderia-segovia",
