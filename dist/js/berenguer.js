@@ -10,7 +10,7 @@ const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const berenguerPeriods=[{id:'house',label:'La casa y sus transformaciones',color:'#d7b36b'},{id:'courtyards',label:'Patios, galerías y desniveles',color:'#b6c593'},{id:'water',label:'El aljibe y la bóveda',color:'#7fb7c4'},{id:'wall',label:'La fábrica del muro de Diana',color:'#c99bba'},{id:'context',label:'Conservación y entorno',color:'#80aa85'}];
 const PERIODS=Object.fromEntries(berenguerPeriods.map(p=>[p.id,p.color]));
 const PATIO_UV={left:-86.42,right:-77.88,top:35.19,bottom:45.85};
-const DEFS={loggiaDeck:{color:'#ffffff',roughness:.96,map:'loggiaDeck'},loggiaLining:{color:'#ffffff',roughness:.95,map:'loggiaLining'},loggiaTimber:{color:'#bc9b70',roughness:.92,map:'wood'},aljibeRubble:{color:'#ffffff',roughness:1,map:'aljibeRubble'},aljibeVault:{color:'#fff7ed',roughness:1,map:'aljibeVault'},aljibeTread:{color:'#a59d89',roughness:1,map:'stone'},streetSetts:{color:'#b5ad9e',roughness:1,map:'streetSetts'},streetKerb:{color:'#a8876e',roughness:.99,map:'stone'},retainingStone:{color:'#b6a48b',roughness:1,map:'stone'},patioMosaic:{color:'#ffffff',roughness:1,map:'patioMosaic'},northLime:{color:'#f5efe5',roughness:.98,map:'plaster'},plinthStone:{color:'#b9afa1',roughness:.99,map:'plinthCoursed'},brickPier:{color:'#a86d55',roughness:.99,map:'brickMeter'},fadedTile:{color:'#777c7d',roughness:.89},tileBorder:{color:'#3c596b',roughness:.88},portalStone:{color:'#b88f72',roughness:.98,map:'stone'},portalJoint:{color:'#b6a591',roughness:1,map:'plaster'},portalOak:{color:'#a87556',roughness:.94,map:'wood'},portalShield:{color:'#b9ad87',roughness:.98,map:'stone'},lime:{color:'#e7e5dc',roughness:.96,map:'plaster'},stone:{color:'#b6a48d',roughness:.98,map:'stone'},trim:{color:'#d1c6b0',roughness:.95,map:'stone'},ashlar:{color:'#ba9a80',roughness:.98,map:'stone'},rubble:{color:'#9b8d76',roughness:1,map:'stone'},mortar:{color:'#b6ac96',roughness:1,map:'plaster'},brick:{color:'#a5755b',roughness:.99,map:'brick'},tiles:{color:'#a3674c',roughness:.96,map:'tiles'},paving:{color:'#b8ad97',roughness:1,map:'paving'},gravel:{color:'#dfddcc',roughness:1,map:'stone'},wood:{color:'#9a704b',roughness:.87,map:'wood'},deck:{color:'#8c8170',roughness:.95,map:'wood'},metal:{color:'#35423f',roughness:.5,metalness:.56},glass:{color:'#94aca7',roughness:.19,metalness:.12,opacity:.38},shadow:{color:'#48493e',roughness:1},leaf:{color:'#506946',roughness:.98},leafLight:{color:'#76835b',roughness:1},bark:{color:'#675343',roughness:1,map:'wood'},hypothesis:{color:'#93a6a0',roughness:.95}};
+const DEFS={gardenEarth:{color:'#77644a',roughness:1,map:'stone'},loggiaDeck:{color:'#ffffff',roughness:.96,map:'loggiaDeck'},loggiaLining:{color:'#ffffff',roughness:.95,map:'loggiaLining'},loggiaTimber:{color:'#bc9b70',roughness:.92,map:'wood'},aljibeRubble:{color:'#ffffff',roughness:1,map:'aljibeRubble'},aljibeVault:{color:'#fff7ed',roughness:1,map:'aljibeVault'},aljibeTread:{color:'#a59d89',roughness:1,map:'stone'},streetSetts:{color:'#b5ad9e',roughness:1,map:'streetSetts'},streetKerb:{color:'#a8876e',roughness:.99,map:'stone'},retainingStone:{color:'#b6a48b',roughness:1,map:'stone'},patioMosaic:{color:'#ffffff',roughness:1,map:'patioMosaic'},northLime:{color:'#f5efe5',roughness:.98,map:'plaster'},plinthStone:{color:'#b9afa1',roughness:.99,map:'plinthCoursed'},brickPier:{color:'#a86d55',roughness:.99,map:'brickMeter'},fadedTile:{color:'#777c7d',roughness:.89},tileBorder:{color:'#3c596b',roughness:.88},portalStone:{color:'#b88f72',roughness:.98,map:'stone'},portalJoint:{color:'#b6a591',roughness:1,map:'plaster'},portalOak:{color:'#a87556',roughness:.94,map:'wood'},portalShield:{color:'#b9ad87',roughness:.98,map:'stone'},lime:{color:'#e7e5dc',roughness:.96,map:'plaster'},stone:{color:'#b6a48d',roughness:.98,map:'stone'},trim:{color:'#d1c6b0',roughness:.95,map:'stone'},ashlar:{color:'#ba9a80',roughness:.98,map:'stone'},rubble:{color:'#9b8d76',roughness:1,map:'stone'},mortar:{color:'#b6ac96',roughness:1,map:'plaster'},brick:{color:'#a5755b',roughness:.99,map:'brick'},tiles:{color:'#a3674c',roughness:.96,map:'tiles'},paving:{color:'#b8ad97',roughness:1,map:'paving'},gravel:{color:'#dfddcc',roughness:1,map:'stone'},wood:{color:'#9a704b',roughness:.87,map:'wood'},deck:{color:'#8c8170',roughness:.95,map:'wood'},metal:{color:'#35423f',roughness:.5,metalness:.56},glass:{color:'#94aca7',roughness:.19,metalness:.12,opacity:.38},shadow:{color:'#48493e',roughness:1},leaf:{color:'#506946',roughness:.98},leafLight:{color:'#76835b',roughness:1},bark:{color:'#675343',roughness:1,map:'wood'},hypothesis:{color:'#93a6a0',roughness:.95}};
 function patioMosaic(ctx,side){
  // The colour blocks and grey bands are authored from two independent patio
  // views. The textures are original; the photograph is not baked on the floor.
@@ -335,6 +335,79 @@ export function createBerenguer({heightAt,project=projectDefault,record,visitDat
   b.cylinder(K('sagrari-bolardos','context')('metal'),...p,.042,.049,.62,9,.78);
   b.cylinder(K('sagrari-bolardos','context')('trim'),...ff.p(u,g+.624,v),.033,.040,.026,9,.88);
  }
+
+ // The separate, non-routed garden of Placeta dels Berenguer. Its bands
+ // of steps are visible in the 2014 Catastro facade photo 3558201YJ3935G.
+ // ENU anchors are approximate from ICV/PNOA and its public-space outline,
+ // not from photographs. Local terrain ties the bottom and top; these
+ // scene details do not assert an accessible entrance or an open building.
+ const gardenSteps=(()=> {
+  const lowerPoint=project(-.279093320255371,39.678758616424);
+  const upperPoint=project(-.279119248260722,39.6786921117106);
+  const f=edgeFrame(lowerPoint,upperPoint),length=Math.hypot(upperPoint.x-lowerPoint.x,upperPoint.z-lowerPoint.z);
+  const sample=(u,v)=>{const p=f.world(u,v);return ground(p.x,p.z);};
+  const u0=-length/2,u1=length/2;
+  const bottom=Math.max(sample(u0,-1.34),sample(u0,0),sample(u0,1.34))+.045;
+  const top=Math.max(sample(u1,-1.34),sample(u1,0),sample(u1,1.34))+.085;
+  if(top-bottom<.55||top-bottom>3.1)return null;
+  const point=(u,v)=>f.world(u,v);
+  const SK=K('placeta-peldanos','context'),GK=K('placeta-murete','context');
+  const levels=[];
+  // Aprons are shallow material transitions sampled over the same ground.
+  // Stop short of the building and don't register them as public deck.
+  const CK=K('placeta-encuentros','context');
+  function feather(u0,u1,left,right,material,height,curs=12){
+   const verts=[];
+   // Two bands sample intermediate heights rather than span a blind slab.
+   for(let i=0;i<curs;i++)for(let j=0;j<4;j++){
+    const t=i/curs,T=(i+1)/curs,s=j/4,S=(j+1)/4;
+    const P=(f,k)=>{const u=u0+(u1-u0)*f,v=left(f)+(right(f)-left(f))*k,p=point(u,v);return [p.x,height(u,v,f,k),p.z];};
+    quad(verts,P(t,s),P(t,S),P(T,S),P(T,s));
+   }
+   b.raw(CK(material),verts,.95);
+  }
+  const lowApproach=u0-1.42,highApproach=u1+.83;
+  feather(lowApproach,u0,t=>-1.74+.32*t,t=>1.73-.31*t,'streetSetts',(u,v,t)=>{
+   const natural=sample(u,v)+.026,attach=sample(u0,v)+.044;
+   return natural+(attach-natural)*t*t;
+  });
+  feather(u1,highApproach,t=>-1.42+.18*t,t=>1.42-.27*t,'paving',(u,v,t)=>{
+   const natural=sample(u,v)+.038;
+   return top+(natural-top)*t;
+  });
+  // The garden is a separate sloped soft edge, not another paved route.
+  const blend=(u,v,t,k)=>sample(u,v)+.026+(1-k)*.08*Math.sin(PI*t);
+  feather(u0-.29,u1+.12,()=>1.70,t=>1.95+1.18*Math.sin(t*PI),'gardenEarth',blend,18);
+  function tread(u,U,v,V,y,tint){
+   const poly=[point(u,v),point(U,v),point(U,V),point(u,V)];
+   const min=Math.min(...poly.map(p=>ground(p.x,p.z)),y)-.15;
+   slab(b,SK('streetSetts'),poly,y,y-min,tint);
+   // Independent, low brick-colored nosings where the two rhythms split.
+   const lip=Math.min(U-u,.15);
+   flat(b,SK('streetKerb'),[point(u+.006,v+.009),point(u+lip,v+.009),point(u+lip,V-.009),point(u+.006,V-.009)],y+.006,tint*.98);
+  }
+  for(const [band,v,V,n] of [['bandas-anchas',-1.42,-.10,5],['huellas',-.09,1.42,9]]){
+   const laneBottom=Math.max(sample(u0,v),sample(u0,(v+V)/2),sample(u0,V))+.035;
+   const run=length/n,rows=[];let last=laneBottom;
+   for(let i=0;i<n;i++){
+    const u=u0+i*run,U=u+run;
+    const groundPeak=Math.max(...[u+.02,(u+U)/2,U-.02].flatMap(x=>[sample(x,v),sample(x,(v+V)/2),sample(x,V)]))+.014;
+    const nominal=laneBottom+(i+1)*(top-laneBottom)/n;
+    const y=i===n-1?top:Math.min(top-(n-i-1)*.025,Math.max(nominal,groundPeak,last+.025));
+    tread(u,U,v,V,y,.90+noise(i*23+n)*.11);
+    rows.push({u,U,y});last=y;
+   }
+   levels.push({band,v,V,rows});
+  }
+  // Inner edge against the planted ground. No temporary construction fence.
+  for(let i=1;i<9;i++){
+   const u=u0+i*length/9,U=u+length/9;
+   const a=point(u,1.55),c=point(U,1.55),base=Math.min(sample(u,1.55),sample(U,1.55))-.16;
+   const cap=levels[1].rows[i].y+.19;
+   if(cap>base+.04)wall(b,GK('retainingStone'),a,c,base,cap,.28,.95+noise(i*97)*.09);
+  }
+  return {bottom,top,length,lowerPoint,upperPoint,levels,approaches:[lowApproach,highApproach],notPublicWalkingSurface:true,approximate:true};
+ })();
  const fc=center(frontPart.poly);tileRoof(roofs,R('tejado-fachada'),frame(fc.x,fc.z,ff.yaw),frontWidth+.56,5.65,frontBase+frontHeight,1.15);
  // The U-shaped parcel is preserved. Its central void is not filled by a solid block.
  polygonWalls(b,K('casa'),main1.poly,lower-.12,71.75,[6,7]);
@@ -558,7 +631,7 @@ sectionWalls.finish(group,resources,textures);db.finish(remains,resources,textur
  function setReadingMode(mode){state.readingMode=mode==='periods'?'periods':'materials';repaint();}
  function bindGround(finalHeightAt){if(typeof finalHeightAt!=='function')return;for(const f of Object.values(focuses)){if(f.requiresSection)continue;for(const key of['offset','closeOffset']){const o=f[key],g=finalHeightAt(f.target.x+o[0],f.target.z+o[2]);if(Number.isFinite(g)&&f.target.y+o[1]<g+.75)o[1]=g+.75-f.target.y;}}}
  const stats={sourceBuildings:parts.length,interiorCourtyards:2,levelsAtDifferentHeights:true,segmentalArcades:2,retainedAnnexArches:2,ancientBlocks,ancientWallHeight:dianaHeight,subterraneanChambers:1,stops:focusDefs.length,meshes:meshes.length,triangles:meshes.reduce((s,m)=>s+m.geometry.attributes.position.count/3,0),modelVersion:'v14',sourceKeys:['bg-turismo','bg-skrq','bg-conservacion2022','bg-anexo2025','bg-aranegui1992','bg-martinez2012','bg-osm','bg-catastro','bg-terreno'],survey:false};
- const qa={sourceParts:parts.map(p=>({id:p.id,coordinates:p.coordinates})),patioPolygons:[patio,upperPatio],portal:{center:ff.p(doorX,frontBase+2.7,-.31),width:doorW,height:doorH,frameYaw:ff.yaw},arcade:{frame:{x:af.x,z:af.z,yaw:af.yaw},openings:[-2.39,2.39].map(u=>af.p(u,lower+1.6,0)),width:arcWidth},stairs,descent,cavity:{center:{x:-89.5,z:40.5},floorY:aljibeFloor,vaultTopY:aljibeFloor+1.30+cellR,width:cellW,depth:cellL,rayOrigins:[[-90.1,68,39.2],[-90.0,68,41.8]]},sectionMask,plaza:plaza.map(p=>({...p})),dianaLine:DIANA_LINE,sagrari:{bounds:[streetU0,streetU1,streetV0,streetV1],thresholdM:frontBase+.008,bolards:4,modelGrade:true},annexState:'consolidated-shell-last-documented-2025'};
+ const qa={sourceParts:parts.map(p=>({id:p.id,coordinates:p.coordinates})),patioPolygons:[patio,upperPatio],portal:{center:ff.p(doorX,frontBase+2.7,-.31),width:doorW,height:doorH,frameYaw:ff.yaw},arcade:{frame:{x:af.x,z:af.z,yaw:af.yaw},openings:[-2.39,2.39].map(u=>af.p(u,lower+1.6,0)),width:arcWidth},stairs,descent,cavity:{center:{x:-89.5,z:40.5},floorY:aljibeFloor,vaultTopY:aljibeFloor+1.30+cellR,width:cellW,depth:cellL,rayOrigins:[[-90.1,68,39.2],[-90.0,68,41.8]]},sectionMask,plaza:plaza.map(p=>({...p})),dianaLine:DIANA_LINE,sagrari:{bounds:[streetU0,streetU1,streetV0,streetV1],thresholdM:frontBase+.008,bolards:4,modelGrade:true},gardenSteps,annexState:'consolidated-shell-last-documented-2025'};
  const visit={focuses,bounds:allBounds,stats,periods:berenguerPeriods,plan,sectionMask,qa,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({...state}),metadata:{model:'source-based-interpretation',interiorSurvey:false,annexSourceDate:'2025-08-04',dianaAttribution:'disputed',noAncientTempleSuperstructure:true}};
  group.userData.visit=visit;group.userData.resources=resources;group.userData.ownedResources=resources;group.userData.vegetation=vegetation;group.userData.landmarkId='berenguer';dianaGroup.userData.landmarkId='diana';dianaGroup.userData.visit=visit;
  const dp=project(-.278839,39.678594),dianaPoint=new THREE.Vector3(dp.x,dianaBase+2.4,dp.z),dianaBounds=new THREE.Box3().setFromObject(dianaGroup);

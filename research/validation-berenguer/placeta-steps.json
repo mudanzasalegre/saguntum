@@ -1,0 +1,334 @@
+{
+  "base": "85b8601915964d19fb3c6148630ca73b30947b42",
+  "workerBaseline": "53c45e66f1a16a204d671d5210b7d974f06035a9",
+  "sameExistingMeshRecords": 138,
+  "sceneAddedGeometry": [
+    {
+      "n": "Berenguer · placeta-encuentros · streetSetts",
+      "b": [
+        [
+          3355.432128806554,
+          59.48031997680664,
+          -644.7152357438902
+        ],
+        [
+          3358.93950390227,
+          60.203128814697266,
+          -642.351855355517
+        ]
+      ],
+      "hash": 2084107422,
+      "public": false
+    },
+    {
+      "n": "Berenguer · placeta-encuentros · paving",
+      "b": [
+        [
+          3353.475986733845,
+          61.192073822021484,
+          -635.7984085332903
+        ],
+        [
+          3356.2465602852644,
+          61.303375244140625,
+          -634.1606881395824
+        ]
+      ],
+      "hash": 1315790840,
+      "public": false
+    },
+    {
+      "n": "Berenguer · placeta-encuentros · gardenEarth",
+      "b": [
+        [
+          3352.4799216415213,
+          59.68246841430664,
+          -643.5890321523473
+        ],
+        [
+          3355.515978848346,
+          61.07516860961914,
+          -635.6583634527296
+        ]
+      ],
+      "hash": 2630278729,
+      "public": false
+    },
+    {
+      "n": "Berenguer · placeta-peldanos · streetSetts",
+      "b": [
+        [
+          3353.2519684781664,
+          59.647865295410156,
+          -643.2484091565598
+        ],
+        [
+          3358.4480816490823,
+          61.24156951904297,
+          -634.9018528302548
+        ]
+      ],
+      "hash": 1371596838,
+      "public": false
+    },
+    {
+      "n": "Berenguer · placeta-peldanos · streetKerb",
+      "b": [
+        [
+          3353.464796554541,
+          60.26073455810547,
+          -643.239785053383
+        ],
+        [
+          3358.405535952901,
+          61.2475700378418,
+          -635.9690598571336
+        ]
+      ],
+      "hash": 981133880,
+      "public": false
+    },
+    {
+      "n": "Berenguer · placeta-murete · retainingStone",
+      "b": [
+        [
+          3353.01559347053,
+          59.84135818481445,
+          -642.4156606390369
+        ],
+        [
+          3355.462562513103,
+          61.43156814575195,
+          -635.7050437975528
+        ]
+      ],
+      "hash": 4093799812,
+      "public": false
+    }
+  ],
+  "terrainSampleCount": 180,
+  "terrainRelativeRangeApproximateM": [
+    0.023,
+    0.474
+  ],
+  "changedPublicDeckSampleCount": 0,
+  "visualFrames": {
+    "atlas": {
+      "desde-sagrari": {
+        "eye": [
+          -91.11246288911886,
+          60.76258002118406,
+          23.1882024290897
+        ],
+        "target": [
+          -94.21986752694312,
+          60.473471069335936,
+          30.163387748913806
+        ],
+        "fov": 68
+      },
+      "desde-la-plaza": {
+        "eye": [
+          -99.77615012150879,
+          61.13349754684144,
+          23.97722218071408
+        ],
+        "target": [
+          -94.73244647706433,
+          60.42347106933594,
+          30.599039303193933
+        ],
+        "fov": 65
+      },
+      "conjunto": {
+        "eye": [
+          -99.1817503644492,
+          69.04799498555792,
+          19.18181332948194
+        ],
+        "target": [
+          -94.50258525333443,
+          60.123471069335935,
+          29.603225986982977
+        ],
+        "fov": 65
+      }
+    },
+    "sim": {
+      "desde-sagrari": {
+        "eye": [
+          3359.3000000000466,
+          60.77750000002794,
+          -646.5499999998137
+        ],
+        "target": [
+          3356.4000000000233,
+          61.24000000000233,
+          -639.5
+        ],
+        "fov": 68
+      },
+      "desde-la-plaza": {
+        "eye": [
+          3350.6500000000233,
+          61.11749999999884,
+          -645.5
+        ],
+        "target": [
+          3355.9000000000233,
+          61.19500000001863,
+          -639.0499999998137
+        ],
+        "fov": 65
+      },
+      "conjunto": {
+        "eye": [
+          3351.0999999999767,
+          69.04500000000117,
+          -650.2999999998137
+        ],
+        "target": [
+          3356.0999999999767,
+          60.80000000003493,
+          -640.0499999998137
+        ],
+        "fov": 65
+      }
+    }
+  },
+  "approachAndLandingRays": [
+    {
+      "name": "pie-exterior",
+      "off": -0.7,
+      "x": 3356.5199377191507,
+      "z": -644.2703432295934,
+      "ground": 59.54593135408132,
+      "surface": 59.573684991241436,
+      "mesh": "Berenguer · placeta-encuentros · streetSetts",
+      "deck": null
+    },
+    {
+      "name": "pie-exterior",
+      "off": 0,
+      "x": 3357.1959999999767,
+      "z": -644.0888499998459,
+      "ground": 59.58223000003082,
+      "surface": 59.610136117200824,
+      "mesh": "Berenguer · placeta-encuentros · streetSetts",
+      "deck": null
+    },
+    {
+      "name": "pie-exterior",
+      "off": 0.7,
+      "x": 3357.8720622808028,
+      "z": -643.9073567700984,
+      "ground": 59.627792968970475,
+      "surface": 59.663435920610716,
+      "mesh": "Berenguer · placeta-encuentros · streetSetts",
+      "deck": null
+    },
+    {
+      "name": "pie-inmediato",
+      "off": -0.7,
+      "x": 3356.243937719151,
+      "z": -643.2422432295677,
+      "ground": 59.82732703112968,
+      "surface": 59.915766314263685,
+      "mesh": "Berenguer · placeta-encuentros · streetSetts",
+      "deck": null
+    },
+    {
+      "name": "pie-inmediato",
+      "off": 0,
+      "x": 3356.919999999977,
+      "z": -643.0607499998202,
+      "ground": 59.88177500005393,
+      "surface": 59.97170673008164,
+      "mesh": "Berenguer · placeta-encuentros · streetSetts",
+      "deck": null
+    },
+    {
+      "name": "pie-inmediato",
+      "off": 0.7,
+      "x": 3357.596062280803,
+      "z": -642.8792567700727,
+      "ground": 59.972063244514686,
+      "surface": 60.06645226867563,
+      "mesh": "Berenguer · placeta-encuentros · streetSetts",
+      "deck": null
+    },
+    {
+      "name": "cierre-inmediato",
+      "off": -0.7,
+      "x": 3354.1339377191507,
+      "z": -635.3824932293712,
+      "ground": 61.09262601559432,
+      "surface": 61.22119655906925,
+      "mesh": "Berenguer · placeta-encuentros · paving",
+      "deck": null
+    },
+    {
+      "name": "cierre-inmediato",
+      "off": 0,
+      "x": 3354.8099999999768,
+      "z": -635.2009999996237,
+      "ground": 61.119850000056445,
+      "surface": 61.226094562600736,
+      "mesh": "Berenguer · placeta-encuentros · paving",
+      "deck": null
+    },
+    {
+      "name": "cierre-inmediato",
+      "off": 0.7,
+      "x": 3355.486062280803,
+      "z": -635.0195067698762,
+      "ground": 61.14707398451857,
+      "surface": 61.23109240420055,
+      "mesh": "Berenguer · placeta-encuentros · paving",
+      "deck": null
+    },
+    {
+      "name": "cierre-exterior",
+      "off": -0.7,
+      "x": 3353.9839377191506,
+      "z": -634.8237432293573,
+      "ground": 61.1764385155964,
+      "surface": 61.21765817732317,
+      "mesh": "Berenguer · placeta-encuentros · paving",
+      "deck": null
+    },
+    {
+      "name": "cierre-exterior",
+      "off": 0,
+      "x": 3354.6599999999767,
+      "z": -634.6422499996098,
+      "ground": 61.20366250005853,
+      "surface": 61.241803139130134,
+      "mesh": "Berenguer · placeta-encuentros · paving",
+      "deck": null
+    },
+    {
+      "name": "cierre-exterior",
+      "off": 0.7,
+      "x": 3355.3360622808027,
+      "z": -634.4607567698623,
+      "ground": 61.23088648452065,
+      "surface": 61.26587827236975,
+      "mesh": "Berenguer · placeta-encuentros · paving",
+      "deck": null
+    }
+  ],
+  "mobile": {
+    "modelTriangles": [
+      566,
+      664
+    ],
+    "currentFileBytes": 8338,
+    "stops": 18,
+    "mapAndMeshSameStop": true
+  },
+  "limits": [
+    "The steps are a visual interpretation attached to existing terrain, not a reinstated route, anthropometry or survey.",
+    "Local rendering and emulation only, no Site deployment."
+  ]
+}
