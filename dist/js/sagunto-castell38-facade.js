@@ -24,8 +24,29 @@ export function addCastell38Facade(batch,{id,a,c,nx,nz,eave,ground,length}){
   }
  }
  // Masonry surround and wooden face under the same continuous round arch.
- rect('stone',-door-rim,0,-door,jamb,.054,'#b4976d');
- rect('stone',door,0,door+rim,jamb,.054,'#b4976d');
+ // The Civera and Red de Juderías photographs locate the empty groove
+ // on the right seen from the street. The recess profile is indicative;
+ // there is no measured section, nor a case or parchment to reconstruct.
+ const viewRight=Math.sign(nz*vx-nx*vz),rock='#b4976d';
+ const plain=-viewRight*door,plainEdge=plain-viewRight*rim;
+ rect('stone',Math.min(plain,plainEdge),0,Math.max(plain,plainEdge),jamb,.054,rock);
+ const frameAt=(u,y,z)=>at(viewRight*u,y,z),edgeIn=door,edgeOut=door+rim,
+  rows=[[1.278,.658,.681],[1.312,.654,.682],[1.390,.652,.679],[1.462,.659,.677]];
+ const st=(l,b,r,t,d,color)=>batch.quad('stone',frameAt(l,b,d),frameAt(r,b,d),frameAt(r,t,d),frameAt(l,t,d),color);
+ st(edgeIn,0,edgeOut,rows[0][0],.054,rock);
+ st(edgeIn,rows.at(-1)[0],edgeOut,jamb,.054,rock);
+ for(let i=0;i<rows.length-1;i++){
+  const [y,lo,hi]=rows[i],[Y,Lo,Hi]=rows[i+1];
+  batch.quad('stone',frameAt(edgeIn,y,.054),frameAt(lo,y,.054),frameAt(Lo,Y,.054),frameAt(edgeIn,Y,.054),rock);
+  batch.quad('stone',frameAt(hi,y,.054),frameAt(edgeOut,y,.054),frameAt(edgeOut,Y,.054),frameAt(Hi,Y,.054),rock);
+  batch.quad('stone',frameAt(lo,y,.054),frameAt(lo,y,.037),frameAt(Lo,Y,.037),frameAt(Lo,Y,.054),'#927854');
+  batch.quad('stone',frameAt(hi,y,.037),frameAt(hi,y,.054),frameAt(Hi,Y,.054),frameAt(Hi,Y,.037),'#9d8764');
+  batch.quad('stone',frameAt(lo,y,.037),frameAt(hi,y,.037),frameAt(Hi,Y,.037),frameAt(Lo,Y,.037),i%2?'#605545':'#554b3d');
+ }
+ for(const i of [0,rows.length-1]){
+  const [y,lo,hi]=rows[i];
+  batch.quad('stone',frameAt(lo,y,.037),frameAt(hi,y,.037),frameAt(hi,y,.054),frameAt(lo,y,.054),'#987c53');
+ }
  rect('wood',-door,0,door,jamb,.061,'#675038');
  for(let i=0;i<16;i++){
   const t0=i*Math.PI/16,t1=(i+1)*Math.PI/16;
@@ -61,7 +82,7 @@ export function addCastell38Facade(batch,{id,a,c,nx,nz,eave,ground,length}){
  const numeral=(x,segments)=>{
   const points=[[0,.065],[.034,.065],[.034,.033],[.034,0],[0,0],[0,.033]];
   const edges=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[5,2]];
-  for(const i of segments){const [a,b]=edges[i].map(j=>points[j]);line('wood',x+a[0],jamb+door+.195+a[1],x+b[0],jamb+door+.195+b[1],.078,.006,'#776448');}
+  for(const i of segments){const [a,b]=edges[i].map(j=>points[j]);line('wood',viewRight*(x+a[0]),jamb+door+.195+a[1],viewRight*(x+b[0]),jamb+door+.195+b[1],.078,.006,'#776448');}
  };
  numeral(-.043,[0,1,2,3,6]);numeral(.009,[0,1,2,3,4,5,6]);
  // Separate dark timber window surrounds, not a single centered generic window.

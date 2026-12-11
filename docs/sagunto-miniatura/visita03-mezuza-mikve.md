@@ -1,0 +1,22 @@
+# Judería · Castell 38 y la posible mikvé de Berenguer
+
+Se conservan las 16 paradas y su orden. Se interviene en la 8 (`juderia-casas`) y en la 11 (`juderia-micve`), con enlace de ida y vuelta a la sección existente de Berenguer.
+
+## Castell 38
+
+La [foto catastral de junio de 2014](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=3557912YJ3935H) encuadra toda la fachada. Se distingue la puerta pequeña del 38 del arco contiguo a su izquierda. La [imagen publicada por Manuel Civera i Gómez, ARSE 37 de 2003, p. impresa 75](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/409_06_la_juderia_de_morvedre.pdf#page=11) muestra la misma portada numerada. La [Red de Juderías, p. impresa 22](https://caminosdesefarad.com/wp-content/uploads/2023/05/Sagunto-web.pdf#page=12) publica dos ángulos en color: portada y detalle del surco en la jamba derecha vista desde la calle. El [recorrido de Xarrec, agosto de 2022](https://www.wikiloc.com/walking-trails/sagunt-111959815) aporta otra foto bajo el punto «Mezuzà al c/ Castell, 38». La ficha de Xiuxiueig cita el 32; la numeración de la portada fotografiada respalda el 38.
+
+Se mantiene la fachada de dos huecos altos, arco de madera con reja y placa. La jamba derecha tiene ahora un hueco geométrico: los lados y el fondo quedan detrás de la cara de la piedra. No es una mancha plana ni una pieza añadida. En catálogo, mapa y dos visores se apunta al mismo frente (aprox. 39.6779465 N, 0.2780539 O); la vista de cerca encuadra la jamba. El perfil y la altura del surco se estiman con las fotos; no son medidas de campo. Se explica el significado de la mezuzá [con referencia a la Guenizá de Cambridge](https://www.lib.cam.ac.uk/collections/departments/taylor-schechter-genizah-research-unit/fragment-month/fotm-2025/fragment-9). No se recrean el pergamino, el estuche ni el interior particular.
+
+## Sagrari 17 · Casa dels Berenguer
+
+La parada exterior encuadra el conjunto y sitúa la cámara **debajo** del edificio (foco aproximado: 39.6786362 N, 0.2790446 O). Desde ahí se abre el corte virtual existente y se puede regresar a Judería; no se señala una puerta de acceso público al subsuelo. Dos fotos de Joanbanjo de 2011 (CC BY-SA 3.0) permiten ver desde dentro los escalones y el arranque de la bóveda de mampostería. También se ofrece la foto del punto «Miqvė» de la ruta de Xarrec de 2022.
+
+Se distingue lo que se conserva de su interpretación. El [Ayuntamiento en 2020](https://aytosagunto.es/es/actualidad/el-conjunto-patrimonial-judio-de-sagunto-ya-cuenta-con-la-senalizacion-de-la-red-de-juderias-de-espana/) la señala como posible baño ritual, y [la noticia de conservación de 2022](https://aytosagunto.es/es/actualidad/el-ayuntamiento-consolida-y-restaura-el-muro-del-templo-de-diana-y-la-mikve-de-la-casa-dels-berenguer/) describe dos tramos de descenso, sin acreditar que hoy pueda visitarse el interior físico. [Civera, ARSE 37 de 2003, p. impresa 89](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/409_06_la_juderia_de_morvedre.pdf#page=25) publica una sala de 4,95 × 2,35 m, altura máxima de unos 3 m, puerta de 1,60 m y dos tramos de siete escalones unidos por un rellano. Registra un piso recrecido y otros cambios; no es un levantamiento actual. La maqueta existente del corte no reproduce esas cotas ni ese número de peldaños. No se altera una malla ya integrada sin contrastar el nivel y la planta con documentación actual. No hay prueba de que fuese de uso exclusivamente femenino ni se confunde con los restos de Sang Vella 6 o con la cisterna de la sinagoga.
+
+## Pruebas y derechos
+
+- Los dos encuadres de Castell 38, el mapa, el enlace entre visitas y la sección de Berenguer se probaron en la compilación local con el Atlas y el Simulador WebGL2. La versión ligera se probó en un perfil móvil y conserva texto, marcador, fototeca y enlaces; su maqueta simplificada no reproduce el surco.
+- `node research/validation-juderia-mezuza/test-jamba.mjs`: comprueba que el rebaje está en el lado derecho percibido desde la calle con ambas orientaciones posibles del muro y que no afecta a otras fachadas.
+- [Comparativa en los dos visores](./visita03-mezuza-mikve-visores.webp) (capturas de la maqueta, no fotos del lugar).
+- Las fotos catastrales, de la Red de Juderías y de Wikiloc se enlazan, no se redistribuyen. Se reutilizan sólo los dos archivos WebP de Joanbanjo ya acreditados en el repositorio. No se publicó el Site.

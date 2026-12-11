@@ -643,8 +643,8 @@
         -0.27904464,
         39.67863618
       ],
-      "intro": "Abre la sección y observa el volumen bajo el recorrido. La estancia permite hablar de usos sucesivos sin dar por resuelta su primera función.",
-      "narrative": "Abre la sección y observa el volumen bajo el recorrido. La estancia permite hablar de usos sucesivos sin dar por resuelta su primera función.",
+      "intro": "Bajo la Casa dels Berenguer, en Sagrari 17, se conserva la cámara abovedada. Ábrela en sección para ver la relación entre escaleras, muros y bóveda.",
+      "narrative": "Las mikvaot son baños de inmersión ritual. Algunas tradiciones incluyen inmersiones de mujeres tras la menstruación, además de otros usos. La cámara de Berenguer se interpreta como posible mikvé o aljibe; no se ha documentado que fuese de uso exclusivamente femenino.",
       "facts": [
         {
           "text": "La divulgación municipal describe un antiguo aljibe reutilizado como despensa o bodega.",
@@ -666,17 +666,27 @@
             "bg-sefarad2020"
           ],
           "confidence": "interpretive"
+        },
+        {
+          "text": "En 2003, Civera describió una cámara de 4,95 × 2,35 m, unos tres metros de altura máxima y dos tramos de siete peldaños. Señaló que el suelo había sido recrecido.",
+          "sourceIds": [
+            "bg-aljibe-civera2003"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Observa el descenso y la separación entre espacio subterráneo y patio.",
-      "modelNote": "La cámara se muestra mediante una sección explicativa. Una crónica de 2024 documenta que un grupo guiado pudo verla, no que se permita bajar ni que el acceso sea habitual.",
+      "modelNote": "Corte interpretativo, no levantamiento: la bóveda y los dos tramos se reconocen, pero el tamaño y los peldaños de esta maqueta no reproducen las cotas publicadas en 2003. No se representa el nivel del agua ni un uso ritual específico. La vista virtual no garantiza acceso físico.",
       "sourceIds": [
         "bg-turismo",
         "bg-dival",
         "bg-sefarad2020",
         "bg-osm",
         "bg-catastro",
-        "bg-visita2024"
+        "bg-visita2024",
+        "bg-mikve-uso",
+        "bg-conservacion2022",
+        "bg-aljibe-civera2003"
       ],
       "confidence": "disputed",
       "coordinateConfidence": "approximate",
@@ -694,7 +704,7 @@
         {
           "place": "juderia",
           "stop": "juderia-micve",
-          "label": "Volver a la Judería"
+          "label": "Volver a la parada de la posible mikvé en la Judería"
         }
       ],
       "gallery": {
@@ -713,9 +723,29 @@
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/berenguer/fotos/boveda-2011-joanbanjo.webp",
+            "width": 450,
+            "height": 600,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "alt": "Bóveda de piedra irregular de la cámara del aljibe, con pasarela metálica y entrada iluminada al fondo.",
+            "caption": "El ángulo permite comparar cómo arranca la bóveda sobre los muros. La pasarela que se ve en 2011 no prueba que hoy se permita el descenso.",
+            "url": "https://commons.wikimedia.org/wiki/File:Casa_dels_Berenguer_de_Sagunt%2C_Micv%C3%A9.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
           }
         ],
-        "archiveLinks": []
+        "archiveLinks": [
+          {
+            "label": "Consultar la descripción y las medidas de 2003",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/409_06_la_juderia_de_morvedre.pdf#page=25",
+            "note": "Manuel Civera i Gómez, ARSE 37, p. impresa 89."
+          }
+        ]
       }
     },
     {
@@ -1884,6 +1914,28 @@
       "type": "crónica de visita guiada",
       "year": 2024,
       "locator": "Relato de la visita dentro de la Casa dels Berenguer; no describe un descenso ni un horario habitual."
+    },
+    {
+      "id": "bg-mikve-uso",
+      "title": "Medieval Mikveh",
+      "author": "Jewish Museum London",
+      "url": "https://jewishmuseum.org.uk/50-objects/2009-16/",
+      "year": null,
+      "locator": "Usos de un baño ritual judío.",
+      "note": "Contexto cultural, no prueba de una asignación por sexo en la cámara de Sagunto.",
+      "type": "documentación patrimonial",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "bg-aljibe-civera2003",
+      "title": "La jueria de Morvedre · El Micvé",
+      "author": "Manuel Civera i Gómez",
+      "year": 2003,
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/409_06_la_juderia_de_morvedre.pdf#page=25",
+      "locator": "ARSE 37, p. impresa 89 (PDF p. 25).",
+      "note": "Describe cotas y dos tramos de siete escalones; señala alteraciones de la estancia. No es un levantamiento del estado actual.",
+      "type": "estudio",
+      "accessed": "2026-12-11"
     }
   ],
   "timeline": [
