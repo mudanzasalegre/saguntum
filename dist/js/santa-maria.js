@@ -23,7 +23,7 @@ const COMPONENTS={
  'santa-maria-portada-sur':['portada-sur','muro-sur'],
  'santa-maria-portada-principal':['portada-principal','muro-occidental'],
  'santa-maria-naves':['pilares','arcadas','pavimento','bancos'],
- 'santa-maria-bovedas':['nervios','bovedas','boveda-abside','revestimiento-bovedas'],
+ 'santa-maria-bovedas':['nervios','bovedas','boveda-abside','revestimiento-bovedas','revestimiento-abside'],
  'santa-maria-capillas':['capillas','pilares-capillas','cupula'],
  'santa-maria-abside':['abside','traceria-abside','contrafuertes-abside'],
  'santa-maria-contrafuertes':['puentes-agua','contrafuertes','gargolas'],
@@ -59,6 +59,9 @@ const MATERIALS={
  linoAltar:{color:'#e4dfd4',roughness:.96},
  orlaAltar:{color:'#e4dfd4',roughness:.96,map:'orlaAltar',transparent:true,alphaTest:.47},
  pañoTalla:{color:'#c7b598',roughness:.94},
+ calCabecera:{color:'#f0ece1',roughness:.95},
+ fileteCabecera:{color:'#b49a65',roughness:.84,metalness:.06},
+ sombraClave:{color:'#63513b',roughness:.88},
  vidrioInterior:{color:'#ece0c7',roughness:.48,map:'vidrioInterior'},
  stone:{color:'#bdb4a0',roughness:.96,map:'stone'},trim:{color:'#d5cdb8',roughness:.9},
  brick:{color:'#b47461',roughness:.97,map:'brick'},tiles:{color:'#b78d63',roughness:.95,map:'tiles'},
@@ -505,6 +508,94 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
   if(i<apse.length-1){let prev;for(let j=0;j<=32;j++){const p=P(j/32,0);p[1]-=.13;if(prev)b.beam(K('nervios','mixed','trim'),prev,p,.12);prev=p;}}
  }
  b.raw(K('boveda-abside','mixed','plaster'),apWeb);
+ // Surviving finish in both dated ceiling photographs: broad pale strips
+ // with two narrow, muted fillets. These are not added structural ribs.
+ const calAp=K('revestimiento-abside','modern','calCabecera'),fileteAp=K('revestimiento-abside','modern','fileteCabecera'),claveAp=K('revestimiento-abside','modern','sombraClave');
+ const limeAp=[],goldAp=[];
+ const stripAp=(out,A,lo,hi,start,end,drop,n)=>{
+  const at=(u,t)=>A(u,t,drop);
+  for(let j=0;j<n;j++){const v=start+(end-start)*j/n,w=start+(end-start)*(j+1)/n;
+   quad(out,at(lo,v),at(lo,w),at(hi,w),at(hi,v));}
+ };
+ // Four visible radial divides between the side walls and the three lancets.
+ for(let i=1;i<=4;i++){
+  const [x,z]=apse[i],dx=-1.2-x,dz=12-z,L=Math.hypot(dx,dz),nx=-dz/L,nz=dx/L;
+  // A single continuous strip follows the underside of each already existing
+  // radial rib. Its two fillets use the same stations and the same profile.
+  const A=(u,t,d)=>{
+   const w=u*Math.min(1,(1-t)*L*.83);
+   return[x+dx*t+nx*w,16.25+7.75*Math.sin(t*PI/2)-d+.13*Math.abs(u),z+dz*t+nz*w];
+  };
+  stripAp(limeAp,A,-.46,0,.026,.964,.305,47);stripAp(limeAp,A,0,.46,.026,.964,.305,47);
+  for(const [lo,hi]of[[-.421,-.378],[-.340,-.302],[.302,.340],[.378,.421]]){
+   stripAp(goldAp,A,lo,hi,.074,.964,.350,47);
+  }
+  for(const t of[.35,.67])for(const sg of[-1,1]){
+   const u=sg*.261;stripAp(goldAp,A,u-.047,u+.047,t,t+.018,.359,4);
+  }
+  // Narrow shadow blocks under the pale springing, not a reconstruction of carvings.
+  b.cylinder(claveAp,x+dx/L*.53,16.12,z+dz/L*.53,.42,.36,.175,8);
+ }
+ // The two shallow shoulders sweep sideways from the cluster. There is
+ // no line joining the short upright flourish to the transverse band.
+ for(const i of[0,5]){
+  const [x,z]=apse[i],dx=-1.2-x,dz=12-z,L=Math.hypot(dx,dz),nx=-dz/L,nz=dx/L;
+  const A=(u,t,d)=>{
+   const w=u*Math.min(1,(1-t)*L*.83);
+   return[x+dx*t+nx*w,16.25+7.75*Math.sin(t*PI/2)-d+.13*Math.abs(u),z+dz*t+nz*w];
+  };
+  stripAp(limeAp,A,-.39,0,.048,.952,.308,43);
+  stripAp(limeAp,A,0,.39,.048,.952,.308,43);
+  for(const [lo,hi]of[[-.329,-.284],[-.253,-.219],[.219,.253],[.284,.329]]){
+   stripAp(goldAp,A,lo,hi,.089,.952,.355,43);
+  }
+  for(const t of[.40,.67])for(const sg of[-1,1]){
+   const u=sg*.164;stripAp(goldAp,A,u-.042,u+.042,t,t+.018,.360,4);
+  }
+ }
+ // A single transverse stencilled zone at the documented bay transition.
+ // This overlays the true vault profile, without thickening the structure.
+ const westArch=(t,u,d)=>{
+  const x=-8.2+14*t,y=16.25+7.75*Math.sqrt(Math.max(0,1-(2*t-1)**2));
+  return[x,y-d,8.71+u];
+ };
+ for(const [out,ends,drop]of[
+  [limeAp,[-.39,0],.318],[limeAp,[0,.39],.318],
+  [goldAp,[-.345,-.303],.36],[goldAp,[-.247,-.22],.36],
+  [goldAp,[.22,.247],.36],[goldAp,[.303,.345],.36]
+ ]){
+  for(let n=0;n<64;n++){
+   const ta=.027+n*.946/64,tb=.027+(n+1)*.946/64;
+   quad(out,westArch(ta,ends[0],drop),westArch(tb,ends[0],drop),westArch(tb,ends[1],drop),westArch(ta,ends[1],drop));
+  }
+ }
+ for(const center of[.258,.5,.742]){
+  // Three small stylised floral stamps repeat on the band; no exact copy
+  // of the photographed motifs. Evaluate their profile on the arch itself.
+  const pt=(r,a,d)=>westArch(center+r*Math.cos(a)/14,r*Math.sin(a),d);
+  for(let i=0;i<8;i++){
+   const a=TAU*i/8;
+   b.beam(claveAp,pt(.024,a,.381),pt(.139,a,.381),.020,1,6);
+   for(const s of[-1,1])b.beam(fileteAp,pt(.077,a,.395),pt(.178,a+s*.175,.395),.011,1,6);
+  }
+  for(let i=0;i<24;i++)b.beam(fileteAp,pt(.169,TAU*i/24,.392),pt(.169,TAU*(i+1)/24,.392),.013,1,5);
+ }
+ b.raw(calAp,limeAp);b.raw(fileteAp,goldAp);
+ // Low relief read as an ochre-brown medallion. The flourish is schematic,
+ // not a tracing of the original gilding or its iconography.
+ b.cylinder(claveAp,-1.2,23.77,12,.46,.39,.14,24);
+ const collarAp=new THREE.TorusGeometry(.36,.045,7,40);
+ collarAp.rotateX(PI/2);collarAp.translate(-1.2,23.665,12);b.geom(fileteAp,collarAp);collarAp.dispose();
+ const rosetteAngles=[...apse.slice(1,-1).map(([x,z])=>Math.atan2(z-12,x+1.2)),-PI/2];
+ for(const a of rosetteAngles){
+  const at=(r,dt=0)=>[-1.2+Math.cos(a+dt)*r,23.704-.12*r,12+Math.sin(a+dt)*r];
+  b.beam(claveAp,at(.26),at(.98),.067,1,7);
+  for(const sg of[-1,1]){
+   b.beam(fileteAp,at(.33,sg*.21),at(.62,sg*.17),.025,1,5);
+   b.beam(fileteAp,at(.62,sg*.17),at(.91,sg*.07),.022,1,5);
+  }
+  const [rx,ry,rz]=at(.98);b.cylinder(fileteAp,rx,ry,rz,.083,.061,.095,9);
+ }
  for(const[x,z]of apse.slice(1,-1)){const dx=-1.2-x,dz=12-z,len=Math.hypot(dx,dz),px=x+dx/len*.50,pz=z+dz/len*.50;b.cylinder(K('pilares-abside','medieval','stone'),px,8.12,pz,.34,.38,16.24,8);b.cylinder(K('pilares-abside','mixed','trim'),px,16.13,pz,.45,.37,.32,8);}
  qa.vaultEnvelope={mainHeight:24,mainBays:3,shortHead:true,continuousBays:true,apseFacetsClosed:6,windowLunettes:true,decoratedWebs:true,lateralRise:{arcadeSide:18.75,chapelSide:16.2,metricStatus:'Interpretive transverse fit below the existing roof, not a surveyed vault profile.'},sourceKeys:['sm-cabrera-1987','sm-zaragoza-2000','sm-interior-photo-vaults']};
  // The low modern sanctuary screen visible in both 2011 and the published
@@ -972,7 +1063,7 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  qa.interiorCameras=Object.entries(interiorViews).map(([id,view])=>({id,...view,sectionRequired:false,metricStatus:'Authored within modelled free space; not a surveyed visitor route.'}));
  let selected=null,readingMode='materials',sectionOpen=false,ground=heightAt;
  const markerGeo=new THREE.BufferGeometry(),markerMat=new THREE.LineBasicMaterial({color:'#85d5c8',transparent:true,opacity:.9}),marker=new THREE.Line(markerGeo,markerMat);marker.name='Parada seleccionada de Santa María';marker.visible=false;marker.userData.selectionHelper=true;group.add(marker);resources.materials.push(markerMat);resources.geometries.push(markerGeo);
- const sectionRemoved=new Set(['cubiertas','remates-cubierta','cierres-cubierta','bovedas','bovedas-laterales','bovedas-capillas','boveda-abside','revestimiento-bovedas','muro-norte','muro-occidental','portada-norte','portada-principal','cupula']);
+ const sectionRemoved=new Set(['cubiertas','remates-cubierta','cierres-cubierta','bovedas','bovedas-laterales','bovedas-capillas','boveda-abside','revestimiento-bovedas','revestimiento-abside','muro-norte','muro-occidental','portada-norte','portada-principal','cupula']);
  function applyMaterials(){
   const focus=selected?focuses[selected]:null;
   for(const mesh of meshes){
