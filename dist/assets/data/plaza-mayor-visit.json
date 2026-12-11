@@ -208,7 +208,52 @@
       "coordinateSourceIds": [
         "pm-catastro",
         "pm-osm"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/plaza-mayor/fotos/plaza-frentes-2018.webp",
+            "width": 880,
+            "height": 587,
+            "kind": "documentary",
+            "dateLabel": "9 de abril de 2018",
+            "author": "Joanbanjo",
+            "alt": "Vista longitudinal de la Plaça Major de Sagunt con las fachadas de ambos lados.",
+            "caption": "La plaza se estrecha entre las dos hileras de casas. Coches y maceteros corresponden al año de la foto.",
+            "url": "https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_Major_%28Sagunt%29.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/santa-maria/fotos/placa-major-qoan.webp",
+            "width": 880,
+            "height": 660,
+            "kind": "documentary",
+            "dateLabel": "26 de septiembre de 2009",
+            "author": "Enrique Íñiguez Rodríguez (Qoan)",
+            "alt": "Plaça Major de Sagunto desde el nivel de la calle, con soportales, casas y el castillo detrás.",
+            "caption": "En 2009 se ven coches y una pancarta temporal. Los soportales y el fondo de la ladera sitúan el entorno de la iglesia.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Pla%C3%A7a_Major.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver la antigua plaza de la Constitución, años veinte",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2024/12/recuerdos-graficos-ocr_compressed_compressed-1.pdf#page=23",
+            "note": "Centro Arqueológico Saguntino, Recuerdos gráficos de Sagunto, p. 22 impresa. Se conserva solo el enlace al archivo."
+          },
+          {
+            "label": "Ver las fachadas en abril de 2025",
+            "url": "https://s0.wklcdn.com/image_200/6001308/208618802/127082997.700x525.jpg",
+            "note": "politronko, Wikiloc · salida publicada el 12 de abril de 2025; el escenario de Semana Santa es temporal."
+          }
+        ]
+      }
     },
     {
       "id": "plaza-mercado",
@@ -324,7 +369,33 @@
       "coordinateSourceIds": [
         "pm-catastro",
         "pm-osm"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/plaza-mayor/fotos/soportal-columna-2009.webp",
+            "width": 555,
+            "height": 740,
+            "kind": "documentary",
+            "dateLabel": "26 de septiembre de 2009",
+            "author": "Enrique Íñiguez Rodríguez (Qoan)",
+            "alt": "Una columna de piedra con capitel sostiene una viga bajo el frente porticado.",
+            "caption": "La columna, las vigas oscuras y el balcón superior muestran que cada tramo del soportal se construyó de modo distinto.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Pla%C3%A7a_Major._Soportals.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver las fichas históricas de los soportales",
+            "url": "https://aytosagunto.es/media/y1zhyqmy/04-95pl_tomoi_opt.pdf#page=133",
+            "note": "Archivo Municipal de Sagunt, PEPCHAS Tomo I, fichas de soportales. Consulte las fotografías en el original."
+          }
+        ]
+      }
     },
     {
       "id": "plaza-columnas",
@@ -393,7 +464,27 @@
       "coordinateSourceIds": [
         "pm-catastro",
         "pm-osm"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/plaza-mayor/fotos/soportal-columna-2009.webp",
+            "width": 555,
+            "height": 740,
+            "kind": "documentary",
+            "dateLabel": "26 de septiembre de 2009",
+            "author": "Enrique Íñiguez Rodríguez (Qoan)",
+            "alt": "Una columna de piedra con capitel sostiene una viga bajo el frente porticado.",
+            "caption": "En primer plano se aprecia el paso entre el capitel tallado y la viga; no se atribuye antigüedad a toda la estructura.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Pla%C3%A7a_Major._Soportals.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "plaza-epigrafia",
@@ -510,22 +601,38 @@
         "pm-rutas"
       ],
       "gallery": {
-        "title": "El portal en abril de 2018",
-        "author": "Joanbanjo",
-        "authorUrl": "https://commons.wikimedia.org/wiki/User:Joanbanjo",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "adaptation": "Copia reducida y recortes rectificados de las hojas y del escudo. Las adaptaciones conservan la misma licencia.",
+        "variant": "phototheque-v1",
         "photos": [
           {
-            "src": "./assets/almudin/portal-2018.webp",
-            "width": 660,
-            "height": 440,
-            "alt": "Portal del número 17. El escudo coronado se encuentra en la clave y la gatera al pie de la hoja izquierda.",
-            "caption": "Plaça Major 17. El arco de piedra enmarca las hojas pintadas y la clave labrada.",
-            "url": "https://commons.wikimedia.org/wiki/File:Portalada_de_l%27Almodi_de_Sagunt,_pla%C3%A7a_Major.jpg"
+            "src": "./assets/visitas/plaza-mayor/fotos/almudin-2011.webp",
+            "width": 555,
+            "height": 740,
+            "kind": "documentary",
+            "dateLabel": "Enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Portada medieval del Almudín de Sagunto; arco de piedra, escudo y puerta de madera.",
+            "caption": "Encuadre frontal del número 17. El escudo queda en la parte alta del arco, no sobre un vano separado.",
+            "url": "https://commons.wikimedia.org/wiki/File:Porta_de_l%27Almod%C3%AD_medieval_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/plaza-mayor/fotos/almudin-2018.webp",
+            "width": 880,
+            "height": 587,
+            "kind": "documentary",
+            "dateLabel": "9 de abril de 2018",
+            "author": "Joanbanjo",
+            "alt": "Portada del Almudín y sus encuentros con los paños vecinos bajo el soportal.",
+            "caption": "Se ve el retranqueo de la puerta y la separación entre la fábrica medieval y los frentes contiguos.",
+            "url": "https://commons.wikimedia.org/wiki/File:Portalada_de_l%27Almodi_de_Sagunt%2C_pla%C3%A7a_Major.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
           }
-        ]
+        ],
+        "archiveLinks": []
       }
     },
     {
@@ -586,7 +693,27 @@
         "pm-catastro",
         "pm-pep",
         "pm-rutas"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/plaza-mayor/fotos/almudin-2011.webp",
+            "width": 555,
+            "height": 740,
+            "kind": "documentary",
+            "dateLabel": "Enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Portada medieval del Almudín de Sagunto; arco de piedra, escudo y puerta de madera.",
+            "caption": "Las barras de la Corona se ven en la parte alta del arco del Almudín; esta vista mantiene visible la portada completa.",
+            "url": "https://commons.wikimedia.org/wiki/File:Porta_de_l%27Almod%C3%AD_medieval_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "plaza-abasto",
@@ -934,7 +1061,27 @@
       "coordinateSourceIds": [
         "pm-catastro",
         "pm-osm"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/plaza-mayor/fotos/santa-maria-desde-plaza.webp",
+            "width": 880,
+            "height": 660,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Fondo de la Plaça Major con la torre de Santa María y las casas porticadas.",
+            "caption": "La torre cierra visualmente este extremo de la plaza; los coches que aparecen no son parte del modelo.",
+            "url": "https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_Major_de_Sagunt%2C_Pa%C3%ADs_Valenci%C3%A0.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "plaza-cavallers",
@@ -991,7 +1138,27 @@
       "coordinateSourceIds": [
         "pm-catastro",
         "pm-osm"
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/cavallers-columna.webp",
+            "width": 514,
+            "height": 740,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Detalle de una columna conservada en el carrer dels Cavallers.",
+            "caption": "El itinerario por Cavallers también conserva detalles de piedra a pie de calle; esta toma no muestra el cruce completo.",
+            "url": "https://commons.wikimedia.org/wiki/File:Columna_al_carrer_dels_Cavallers_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": []
+      }
     },
     {
       "id": "plaza-carrer-major",
