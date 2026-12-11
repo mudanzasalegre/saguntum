@@ -67,3 +67,5 @@ Los renders de inspección se generan con las posiciones, normales y transformac
 - [Pilastras y remate de poniente](sagunto-miniatura/visita01-santa-maria-capiteles-poniente.md): órdenes compuestos, acodado con perfiles de piedra y ornamentos que apoyan en la cornisa.
 - [Tracería de la cabecera](sagunto-miniatura/visita01-santa-maria-traceria-abside.md): dos niveles de lóbulos, molduras trilobuladas y vidrio claro.
 - [Encuentros de los arcos de cabecera](sagunto-miniatura/visita01-santa-maria-arcos-cabecera.md): se elimina la doble superficie que parpadeaba cerca del ábside.
+
+Revisión 01 cerrada en la rama de trabajo: [ficha de Santa María, validación y límites](sagunto-miniatura/visita01-santa-maria.md).

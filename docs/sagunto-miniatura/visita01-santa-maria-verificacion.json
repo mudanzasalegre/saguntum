@@ -1,0 +1,37 @@
+{
+  "sourceRevision": "d53c63b28963bdde7e08573386cd985944a1a49f",
+  "editorialStops": 16,
+  "cameraPosesChecked": 36,
+  "interiorStops": [
+    "santa-maria-naves",
+    "santa-maria-bovedas",
+    "santa-maria-capillas"
+  ],
+  "maxCameraDifferenceMetres": 0.0004992826682155282,
+  "gradeChecks": 15,
+  "junctionChecks": 32,
+  "pairedStops": 32,
+  "realDeviceTested": false,
+  "streetEvidence": "Ortofotografía y cartografía para geometría; fotos fechadas como referencia, sin copiar Street View.",
+  "atlas3D": {
+    "stops": [
+      "santa-maria-naves",
+      "santa-maria-bovedas"
+    ],
+    "sectionToggle": "closed/open/closed",
+    "simHref": "#simulador/santa-maria/santa-maria-bovedas",
+    "engine": "Three.js r180"
+  },
+  "simulator3D": {
+    "backend": "webgl2",
+    "selectedStopsVerified": [
+      "santa-maria-portada-principal",
+      "santa-maria-sagrario"
+    ]
+  },
+  "planRoutes": 32,
+  "geometryChecks": 81,
+  "publicRealmChecks": 19,
+  "mobileLowMeshTriangles": 578,
+  "mobileViewportEmulated": "Chromium; iPhone 13 viewport and touch"
+}
