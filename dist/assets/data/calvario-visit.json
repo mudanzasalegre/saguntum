@@ -881,6 +881,11 @@
             "label": "Ver la fachada de la Soledad desde la explanada",
             "url": "https://saguntoturismoblog.wordpress.com/wp-content/uploads/2015/09/3-soldedad.jpg",
             "note": "Sagunto Turismo, foto publicada en 2015. Se ven la cornisa curva, los esgrafiados y las hornacinas; la fecha de toma no figura."
+          },
+          {
+            "label": "Ver la fachada de la Soledad en el recorrido de 2026",
+            "url": "https://s0.wklcdn.com/image_21/641448/256122647/150297726.400x300.jpg",
+            "note": "lamorosangel, Wikiloc. Ruta realizada en marzo de 2026 y publicada el 26 de marzo de 2026. Vista desde la terraza inferior, con la espadaña y la fachada restaurada."
           }
         ]
       }
@@ -1069,7 +1074,23 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "hermitage"
+      "readingLayer": "hermitage",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver un lateral encalado y la cubierta en 2026",
+            "url": "https://s0.wklcdn.com/image_21/641448/256122647/150297723.400x300.jpg",
+            "note": "lamorosangel, Wikiloc. Ruta realizada en marzo de 2026 y publicada el 26 de marzo de 2026. Se ven la mampostería, los orificios y los cortos contrafuertes; es una referencia del exterior."
+          },
+          {
+            "label": "Ver el lateral opuesto en el mismo recorrido",
+            "url": "https://s2.wklcdn.com/image_21/641448/256122647/150297725.400x300.jpg",
+            "note": "lamorosangel, Wikiloc. Ruta realizada en marzo de 2026 y publicada el 26 de marzo de 2026. El encuadre se toma desde el extremo contrario y muestra cómo la cal termina junto a la fachada ocre."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-campana",

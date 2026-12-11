@@ -1,0 +1,252 @@
+{
+  "scope": "04 · Calvari · laterales de la ermita de la Soledad",
+  "workerBase": "15edfd15b258894caf056609c45880c94a567294",
+  "workerTested": "0f80d52b983d11bf416da2c39ed6bed4647937de",
+  "moduleTested": "3e7857f3c856245d2897e59718398c25ab05d5a2",
+  "samePavement": {
+    "width": 529,
+    "height": 469,
+    "metres": 0.32,
+    "coverage": 10240,
+    "triangles": 1130,
+    "left": 3158,
+    "top": -648,
+    "hash": "da29c4603f546fe901d8b1a0fd95ad94c03c32cf5b0aa34dc30818d6aa0c2596"
+  },
+  "samePublicDeck": {
+    "width": 220,
+    "height": 147,
+    "metres": 0.32,
+    "coverage": 2965,
+    "triangles": 2216,
+    "left": 3229.88,
+    "top": -600,
+    "hash": "f3ac31dc99e54e6811c07285bcba680cc6f1e5049368da140bc98eeb2e190b8a"
+  },
+  "sameThresholdProfiles": 276,
+  "unrelatedMeshHashesUnchanged": 52,
+  "newNonWalkableDetail": [
+    {
+      "name": "Calvario · ermita-laterales · soledadFlank",
+      "v": 1068,
+      "walking": false
+    },
+    {
+      "name": "Calvario · ermita-laterales · flankPocket",
+      "v": 384,
+      "walking": false
+    },
+    {
+      "name": "Calvario · ermita-laterales · limeRecess",
+      "v": 240,
+      "walking": false
+    }
+  ],
+  "viewers": {
+    "atlas": {
+      "poses": {
+        "izquierda": {
+          "eye": [
+            -203.44855181714237,
+            88.71146890311057,
+            110.27409794499303
+          ],
+          "target": [
+            -213.96883273963212,
+            89.79146890311057,
+            114.53664287870309
+          ],
+          "fov": 58,
+          "s": [
+            12.5,
+            -4.8,
+            2.38,
+            4.8,
+            3.54,
+            3.46,
+            58
+          ],
+          "changedBounds": [
+            0,
+            4,
+            601,
+            430
+          ],
+          "imagesSHA256": [
+            "085a0bb61acfdb0b63a9ea386f4da6808cd8904789100830530b1420cb890083",
+            "aa3441d622d4f9b8f402ba3cc2f5818a22f1da188e4402b19ad596150b922a63"
+          ]
+        },
+        "derecha": {
+          "eye": [
+            -226.0639511498152,
+            88.71146890311057,
+            99.61840871229953
+          ],
+          "target": [
+            -222.65314608337852,
+            89.79146890311057,
+            110.44485821334878
+          ],
+          "fov": 58,
+          "s": [
+            -12.5,
+            -4.8,
+            2.38,
+            -4.8,
+            3.54,
+            3.46,
+            58
+          ],
+          "changedBounds": [
+            0,
+            4,
+            601,
+            430
+          ],
+          "imagesSHA256": [
+            "998326f6bd68ce7fa43b74757dd48f87975a9d3f2bb7207d0b42f68a9800d0e5",
+            "46e6ba37892bc28f7685c200945573f6e0c214a523face38f34cfe7cd9452c15"
+          ]
+        }
+      },
+      "shrine": [
+        {
+          "name": "Calvario · ermita-laterales · soledadFlank",
+          "v": 1068
+        },
+        {
+          "name": "Calvario · ermita-laterales · flankPocket",
+          "v": 384
+        },
+        {
+          "name": "Calvario · ermita-laterales · limeRecess",
+          "v": 240
+        }
+      ]
+    },
+    "sim": {
+      "poses": {
+        "izquierda": {
+          "eye": [
+            3249.4656978139224,
+            88.70172094574478,
+            -556.2968688701628
+          ],
+          "target": [
+            3239.061829672193,
+            89.78172094574478,
+            -551.7268688858238
+          ],
+          "fov": 58,
+          "s": [
+            12.5,
+            -4.8,
+            2.38,
+            4.8,
+            3.54,
+            3.46,
+            58
+          ],
+          "changedBounds": [
+            0,
+            0,
+            752,
+            507
+          ],
+          "imagesSHA256": [
+            "a2ca4139106cafd62ad4f7f747e1b303c6decf9612f8803cd37d2b3e74e58588",
+            "6cf6b2d391b4934433f96e8508f462a73f7b547c60fdb0a6d4185d87054ca2b8"
+          ]
+        },
+        "derecha": {
+          "eye": [
+            3226.501195798769,
+            88.70172094574478,
+            -566.2359637659534
+          ],
+          "target": [
+            3230.243460898374,
+            89.78172094574478,
+            -555.5434813258074
+          ],
+          "fov": 58,
+          "s": [
+            -12.5,
+            -4.8,
+            2.38,
+            -4.8,
+            3.54,
+            3.46,
+            58
+          ],
+          "changedBounds": [
+            0,
+            0,
+            752,
+            538
+          ],
+          "imagesSHA256": [
+            "2d7f87c455e2330755706c9aac4451eb4e1b0923daf295e97fb586cb3cc63e9b",
+            "ed7830104f14418a3f0197aab0632895de16d91250f073fc2eab338df92c4b74"
+          ]
+        }
+      },
+      "shrine": [
+        {
+          "name": "Calvario · ermita-laterales · soledadFlank",
+          "v": 1068
+        },
+        {
+          "name": "Calvario · ermita-laterales · flankPocket",
+          "v": 384
+        },
+        {
+          "name": "Calvario · ermita-laterales · limeRecess",
+          "v": 240
+        }
+      ]
+    }
+  },
+  "photoPanels": {
+    "desktop": {
+      "kind": "desktop",
+      "referencesByStop": {
+        "calvario-laterales": [
+          "https://s0.wklcdn.com/image_21/641448/256122647/150297723.400x300.jpg",
+          "https://s2.wklcdn.com/image_21/641448/256122647/150297725.400x300.jpg"
+        ],
+        "calvario-fachada": [
+          "https://s0.wklcdn.com/image_21/641448/256122647/150297726.400x300.jpg"
+        ],
+        "calvario-portada": []
+      },
+      "noThirdPartyAssetRequests": true,
+      "errors": []
+    },
+    "mobile": {
+      "kind": "mobile",
+      "referencesByStop": {
+        "calvario-laterales": [
+          "https://s0.wklcdn.com/image_21/641448/256122647/150297723.400x300.jpg",
+          "https://s2.wklcdn.com/image_21/641448/256122647/150297725.400x300.jpg"
+        ],
+        "calvario-fachada": [
+          "https://s0.wklcdn.com/image_21/641448/256122647/150297726.400x300.jpg"
+        ],
+        "calvario-portada": []
+      },
+      "noThirdPartyAssetRequests": true,
+      "errors": []
+    }
+  },
+  "sitePublished": false,
+  "guide": {
+    "stops": 32,
+    "withPhototheque": 20,
+    "onlyGalleryChanged": [
+      "calvario-laterales",
+      "calvario-fachada"
+    ]
+  }
+}
