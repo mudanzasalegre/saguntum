@@ -1,0 +1,251 @@
+{
+  "scope": "Acabados patrimoniales de pilastras. No se modifican alturas, ruta, accesos, vistas de la guía ni piezas exteriores.",
+  "source": {
+    "title": "Francisco Muñoz Antonino, Informe sobre la intervención (2001)",
+    "url": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=124",
+    "printedPages": "125–127"
+  },
+  "desktop": {
+    "atlas": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "nave": {
+          "eye": [
+            54.350567366962686,
+            66.95,
+            87.03031060296807
+          ],
+          "target": [
+            64.2466997872455,
+            69.08,
+            90.53980673777534
+          ],
+          "fov": 62,
+          "s": [
+            0,
+            2.7,
+            1.67,
+            0,
+            13.2,
+            3.8,
+            62
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 22633
+        },
+        "pilastra": {
+          "eye": [
+            57.77258418018084,
+            67.5,
+            89.19878954684837
+          ],
+          "target": [
+            60.63257326663002,
+            69.63,
+            85.1731886692909
+          ],
+          "fov": 57,
+          "s": [
+            -0.9,
+            6.65,
+            2.22,
+            3.85,
+            8,
+            4.35,
+            57
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 13760
+        },
+        "crucero": {
+          "eye": [
+            60.16990818716249,
+            67.23,
+            90.36726616430782
+          ],
+          "target": [
+            65.24339053067484,
+            70.83,
+            88.0285107452722
+          ],
+          "fov": 61,
+          "s": [
+            -1.2,
+            9.3,
+            1.95,
+            2.7,
+            13.3,
+            5.55,
+            61
+          ],
+          "dimensions": [
+            [
+              568,
+              409
+            ],
+            [
+              568,
+              409
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": 6346
+        }
+      }
+    },
+    "sim": {
+      "errorsInBothRuns": 0,
+      "renderer": "WebGL2",
+      "comparisonCamerasFixed": true,
+      "frames": {
+        "nave": {
+          "eye": [
+            3506.8670923047343,
+            66.95,
+            -587.3077983286373
+          ],
+          "target": [
+            3516.881210811998,
+            69.08,
+            -584.1089924701096
+          ],
+          "fov": 62,
+          "s": [
+            0,
+            2.7,
+            1.67,
+            0,
+            13.2,
+            3.8,
+            62
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              710,
+              512
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        },
+        "pilastra": {
+          "eye": [
+            3510.358820992905,
+            67.5,
+            -585.249435320717
+          ],
+          "target": [
+            3513.100311379821,
+            69.63,
+            -589.3506745779962
+          ],
+          "fov": 57,
+          "s": [
+            -0.9,
+            6.65,
+            2.22,
+            3.85,
+            8,
+            4.35,
+            57
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              710,
+              512
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        },
+        "crucero": {
+          "eye": [
+            3512.7943646517883,
+            67.23,
+            -584.15711674874
+          ],
+          "target": [
+            3517.803045334325,
+            70.83,
+            -586.6435357786889
+          ],
+          "fov": 61,
+          "s": [
+            -1.2,
+            9.3,
+            1.95,
+            2.7,
+            13.3,
+            5.55,
+            61
+          ],
+          "dimensions": [
+            [
+              639,
+              460
+            ],
+            [
+              710,
+              512
+            ]
+          ],
+          "changedPixelsAt6IfSameScale": null
+        }
+      }
+    }
+  },
+  "worker": {
+    "geometrySignaturesEqual": {
+      "pilastras": [
+        18864,
+        68983848
+      ],
+      "pilastras-crucero": [
+        25152,
+        3702471637
+      ],
+      "pilastras-presbiterio": [
+        12576,
+        2506108299
+      ]
+    },
+    "otherSameRecords": 151,
+    "publicWalkingSurfacesAdded": 0,
+    "colorHexSRGB": {
+      "grey": "#a8aaa9",
+      "darkmarble": "#5c6260",
+      "plasterGeom": "#a7aaa9",
+      "plasterRelief": "#c6c8c8"
+    }
+  },
+  "mobileBake": {
+    "triangles": 830,
+    "identicalBlob": "2e3286df5e138b124490d11408dbf2abd04b058d",
+    "scope": "Malla simplificada; no incluye los acabados del nivel patrimonial."
+  }
+}
