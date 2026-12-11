@@ -14,7 +14,7 @@ export const calvarioPeriods=[{id:'route',label:'Camino y terrazas del Calvario'
 const upperCanopies=[{"id":"U1","fromSeed":4,"coordinate":[-0.280829983,39.678338362],"canopyForm":"slender","illustrativeHeightM":7.8},{"id":"U2","fromSeed":14,"coordinate":[-0.28075311,39.678339534],"canopyForm":"slender","illustrativeHeightM":8.4},{"id":"U3","fromSeed":2,"coordinate":[-0.280686021,39.678337962],"canopyForm":"slender","illustrativeHeightM":9.3},{"id":"U4","fromSeed":16,"coordinate":[-0.280619048,39.67833342],"canopyForm":"slender","illustrativeHeightM":8.3},{"id":"U5","fromSeed":6,"coordinate":[-0.280492497,39.678329013],"canopyForm":"broader","illustrativeHeightM":6.1},{"id":"U6","fromSeed":10,"coordinate":[-0.280309752,39.678339504],"canopyForm":"slender","illustrativeHeightM":7.6},{"id":"U8","fromSeed":8,"coordinate":[-0.280089204,39.678285419],"canopyForm":"broader","illustrativeHeightM":6.4}];
 const relocatedCanopies=new Map(upperCanopies.map(p=>[p.fromSeed,p]));
 const PERIODS=Object.fromEntries(calvarioPeriods.map(p=>[p.id,p.color]));
-const DEFS={...entranceFinishes,soledadFlank:{color:'#ffffff',roughness:.98,map:'soledadFlank'},flankPocket:{color:'#5d5a50',roughness:.98},iiiFloor:{color:'#e4ddcb',roughness:.91,map:'entryLime'},iiiCeramic:{color:'#baa882',roughness:.41},iiiMoulding:{color:'#715039',roughness:.43},iiiGlazeEdge:{color:'#b89876',roughness:.53},iiiIron:{color:'#414138',roughness:.75,metalness:.20},facadePlinth:{color:'#eeeee5',roughness:.98,map:'entryLime'},tileOchre:{color:'#bb875f',roughness:.98,map:'tiles'},tileUmber:{color:'#936e54',roughness:.98,map:'tiles'},tileRose:{color:'#ac7055',roughness:.97,map:'tiles'},tileDull:{color:'#8a795f',roughness:.99,map:'tiles'},terraceCap:{color:'#fbfaf3',roughness:.98,map:'entryLime'},terraceStone:{color:'#faf8f0',roughness:1,map:'entryRubble'},plaster:{color:'#e7e4d6',roughness:.96,map:'plaster'},ochre:{color:'#c48b4e',roughness:.94,map:'plaster'},joint:{color:'#f1e7d3',roughness:.95},stone:{color:'#b4a38a',roughness:.98,map:'stone'},whiteStone:{color:'#dcdccf',roughness:.98,map:'stone'},tiles:{color:'#b17a58',roughness:.96,map:'tiles'},paving:{color:'#b2a38a',roughness:.99,map:'paving'},pavingEdge:{color:'#b2a38a',roughness:1,map:'paving'},wood:{color:'#686056',roughness:.89,map:'wood'},door:{color:'#767a77',roughness:.90,map:'plaster'},bark:{color:'#796246',roughness:1,map:'wood'},metal:{color:'#313d37',roughness:.59,metalness:.52},bronze:{color:'#776844',roughness:.6,metalness:.72},glass:{color:'#304c4b',roughness:.3,metalness:.12},shadow:{color:'#504a3e',roughness:1},blue:{color:'#617b82',roughness:.82},cream:{color:'#dfd6b8',roughness:.88},sepia:{color:'#9b7352',roughness:.9},leaf:{color:'#4d6343',roughness:.98},leafLight:{color:'#6e7950',roughness:1},rock:{color:'#918b75',roughness:1,map:'stone'}};
+const DEFS={...entranceFinishes,soledadFlank:{color:'#ffffff',roughness:.98,map:'soledadFlank'},flankPocket:{color:'#5d5a50',roughness:.98},iiiFloor:{color:'#e4ddcb',roughness:.91,map:'entryLime'},iiiCeramic:{color:'#baa882',roughness:.41},iiiMoulding:{color:'#715039',roughness:.43},iiiGlazeEdge:{color:'#b89876',roughness:.53},iiiIron:{color:'#414138',roughness:.75,metalness:.20},lanternGlass:{color:'#efe3b6',roughness:.40},lanternIron:{color:'#41403a',roughness:.73,metalness:.45},facadePlinth:{color:'#eeeee5',roughness:.98,map:'entryLime'},tileOchre:{color:'#bb875f',roughness:.98,map:'tiles'},tileUmber:{color:'#936e54',roughness:.98,map:'tiles'},tileRose:{color:'#ac7055',roughness:.97,map:'tiles'},tileDull:{color:'#8a795f',roughness:.99,map:'tiles'},terraceCap:{color:'#fbfaf3',roughness:.98,map:'entryLime'},terraceStone:{color:'#faf8f0',roughness:1,map:'entryRubble'},plaster:{color:'#e7e4d6',roughness:.96,map:'plaster'},ochre:{color:'#c48b4e',roughness:.94,map:'plaster'},joint:{color:'#f1e7d3',roughness:.95},stone:{color:'#b4a38a',roughness:.98,map:'stone'},whiteStone:{color:'#dcdccf',roughness:.98,map:'stone'},tiles:{color:'#b17a58',roughness:.96,map:'tiles'},paving:{color:'#b2a38a',roughness:.99,map:'paving'},pavingEdge:{color:'#b2a38a',roughness:1,map:'paving'},wood:{color:'#686056',roughness:.89,map:'wood'},door:{color:'#767a77',roughness:.90,map:'plaster'},bark:{color:'#796246',roughness:1,map:'wood'},metal:{color:'#313d37',roughness:.59,metalness:.52},bronze:{color:'#776844',roughness:.6,metalness:.72},glass:{color:'#304c4b',roughness:.3,metalness:.12},shadow:{color:'#504a3e',roughness:1},blue:{color:'#617b82',roughness:.82},cream:{color:'#dfd6b8',roughness:.88},sepia:{color:'#9b7352',roughness:.9},leaf:{color:'#4d6343',roughness:.98},leafLight:{color:'#6e7950',roughness:1},rock:{color:'#918b75',roughness:1,map:'stone'}};
 function texture(type){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#c9c3b2';x.fillRect(0,0,256,256);if(type==='wood'){for(let i=0;i<42;i++){x.fillStyle='rgba(47,36,25,'+(.07+noise(i)*.20)+')';x.fillRect(i*6,0,.7+noise(i+1)*2,256);}}else if(type==='tiles'){for(let r=0;r<14;r++)for(let col=0;col<18;col++){x.fillStyle='rgba(58,38,22,'+(.06+noise(r*31+col)*.14)+')';x.fillRect(col*16,r*20,1,19);x.fillRect(col*16,r*20,16,1);}}for(let i=0;i<(type==='plaster'?5200:7600);i++){const n=noise(i+17);x.fillStyle=(i%2?'rgba(40,34,24,':'rgba(255,249,228,')+(.04+n*.14)+')';x.fillRect(noise(i)*256,noise(i+211)*256,type==='stone'?2.1:.9,type==='paving'?2.2:.9);}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
 class Batch{
  constructor(){this.parts=new Map();this.boxGeo=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
@@ -500,11 +500,25 @@ export function createCalvario({record,project,heightAt,visitData,contextData={}
   const p=routeSample(segment,t),x=p.x-p.dz*1.9*side,z=p.z+p.dx*1.9*side;
   const lb=new Batch(),A=k=>lb.key('faroles','route',k),lg=new THREE.Group(),sy=heightAt(x,z);
   lb.cylinder(A('metal'),x,.22,z,.11,.17,.44,8);lb.cylinder(A('metal'),x,1.89,z,.045,.082,2.91,8);
-  lb.cylinder(A('metal'),x,3.36,z,.20,.09,.12,4);
-  lb.cylinder(A('cream'),x,3.62,z,.25,.18,.42,4);
-  lb.cylinder(A('metal'),x,3.90,z,.06,.31,.18,4);
-  for(let j=0;j<4;j++){const a=j*PI/2;lb.beam(A('metal'),[x+.18*Math.cos(a),3.41,z+.18*Math.sin(a)],[x+.25*Math.cos(a),3.84,z+.25*Math.sin(a)],.017);}
-  lg.position.y=sy;lb.finish(lg,resources,textures);land.add(lg);grounded.push({group:lg,x,z,base:sy});
+  // Photographs show glazing set behind a thin, dark four-sided frame,
+  // not a solid yellow block. Keep pole centres and the head height.
+  const lf=frame(x,z,0),lower=3.419,upper=3.817,r0=.124,r1=.182;
+  const corners=[[-1,-1],[1,-1],[1,1],[-1,1]],glass=[],top=[];
+  for(let i=0;i<4;i++){
+   const [u,v]=corners[i],[q,s]=corners[(i+1)%4];
+   const pt=(a,b,h,r)=>lf.p(a*r,h,b*r);
+   quad(glass,pt(u,v,lower+.010,r0-.005),pt(q,s,lower+.010,r0-.005),pt(q,s,upper-.009,r1-.005),pt(u,v,upper-.009,r1-.005));
+   quad(top,pt(u,v,upper+.058,.223),pt(q,s,upper+.058,.223),pt(q,s,3.953,.107),pt(u,v,3.953,.107));
+   lb.beam(A('lanternIron'),pt(u,v,lower,r0),pt(u,v,upper+.011,r1),.012,.98,6);
+  }
+  lb.raw(A('lanternGlass'),glass,.97);lb.raw(A('lanternIron'),top,.92);
+  for(const [h,w,d] of [[3.384,.227,.072],[3.417,.276,.034],[3.833,.410,.035],[3.870,.459,.037],[3.953,.226,.021]]){
+   lf.box(lb,A('lanternIron'),0,h,0,w,d,w);
+  }
+  lb.cylinder(A('lanternIron'),x,4.004,z,.014,.026,.097,8);
+  lb.cylinder(A('lanternIron'),x,3.342,z,.086,.041,.067,8);
+  lg.position.y=sy;lb.finish(lg,resources,textures);
+  land.add(lg);grounded.push({group:lg,x,z,base:sy});
  }
  // Cypress crowns are irregular layered volumes, with visible trunks and
  // branchlets, rather than repeated cones. Individual planting is approximate.

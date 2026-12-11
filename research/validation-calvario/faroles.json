@@ -1,0 +1,362 @@
+{
+  "scope": "04 · Calvari · linternas del camino",
+  "workerBase": "24d90410f3eac7da975e6620bb4737e5a2b26041",
+  "workerTested": "53c45e66f1a16a204d671d5210b7d974f06035a9",
+  "moduleTested": "47aa88f32b745afefae23ce597ca6ef20e36df64",
+  "samePavement": {
+    "width": 529,
+    "height": 469,
+    "metres": 0.32,
+    "coverage": 10240,
+    "triangles": 1130,
+    "left": 3158,
+    "top": -648,
+    "hash": "da29c4603f546fe901d8b1a0fd95ad94c03c32cf5b0aa34dc30818d6aa0c2596"
+  },
+  "samePublicDeck": {
+    "width": 220,
+    "height": 147,
+    "metres": 0.32,
+    "coverage": 2965,
+    "triangles": 2216,
+    "left": 3229.88,
+    "top": -600,
+    "hash": "f3ac31dc99e54e6811c07285bcba680cc6f1e5049368da140bc98eeb2e190b8a"
+  },
+  "sameThresholdProfiles": 276,
+  "unrelatedMeshHashesUnchanged": 55,
+  "poleCount": 5,
+  "maxPoleCentroidDifferenceM": 7.638454917469062e-06,
+  "viewers": {
+    "atlas": {
+      "poses": {
+        "contexto": {
+          "eye": [
+            -198.4939,
+            84.7612,
+            94.1865
+          ],
+          "target": [
+            -203.4939,
+            83.0612,
+            98.9465
+          ],
+          "fov": 42,
+          "s": [
+            5,
+            -4.76,
+            3.8,
+            0,
+            0,
+            2.1,
+            42
+          ],
+          "captureDimensions": [
+            752,
+            538
+          ],
+          "imagesSHA256": [
+            "4c36d777b8be2e5439e5e5d220902a2a4066bcfd962f24682bfda93294a620cc",
+            "71b55b62b91f191dc4fcd91ccef80aedeaa23ed5e2e0d2ee5daa2df5b5970e28"
+          ]
+        },
+        "detalle": {
+          "eye": [
+            -202.2139,
+            84.9212,
+            97.4765
+          ],
+          "target": [
+            -203.4939,
+            84.6212,
+            98.9465
+          ],
+          "fov": 35,
+          "s": [
+            1.28,
+            -1.47,
+            3.96,
+            0,
+            0,
+            3.66,
+            35
+          ],
+          "captureDimensions": [
+            752,
+            538
+          ],
+          "imagesSHA256": [
+            "90045bc3c39cf0ed13b66bbf37ea357083b0c24a92957158e31d7c827b86c967",
+            "75c91351548fdeb220dbc897f02ed2f3d85280ad69b3b69daec27d107d1e5da5"
+          ]
+        }
+      },
+      "shrine": [
+        {
+          "name": "Calvario · faroles · lanternIron",
+          "v": 684
+        },
+        {
+          "name": "Calvario · faroles · lanternGlass",
+          "v": 24
+        },
+        {
+          "name": "Calvario · faroles · lanternIron",
+          "v": 684
+        },
+        {
+          "name": "Calvario · faroles · lanternGlass",
+          "v": 24
+        },
+        {
+          "name": "Calvario · faroles · lanternIron",
+          "v": 684
+        },
+        {
+          "name": "Calvario · faroles · lanternGlass",
+          "v": 24
+        },
+        {
+          "name": "Calvario · faroles · lanternIron",
+          "v": 684
+        },
+        {
+          "name": "Calvario · faroles · lanternGlass",
+          "v": 24
+        },
+        {
+          "name": "Calvario · faroles · lanternIron",
+          "v": 684
+        },
+        {
+          "name": "Calvario · faroles · lanternGlass",
+          "v": 24
+        }
+      ],
+      "positions": [
+        [
+          -203.4939,
+          80.9612,
+          98.9465
+        ],
+        [
+          -218.6107,
+          79.9366,
+          89.3965
+        ],
+        [
+          -229.4327,
+          84.7714,
+          100.6918
+        ],
+        [
+          -230.2348,
+          74.6659,
+          74.2003
+        ],
+        [
+          -242.6414,
+          72.0029,
+          67.9408
+        ]
+      ]
+    },
+    "sim": {
+      "poses": {
+        "contexto": {
+          "eye": [
+            3254.0777,
+            84.81479999999999,
+            -572.3513
+          ],
+          "target": [
+            3249.0777,
+            83.11479999999999,
+            -567.5913
+          ],
+          "fov": 42,
+          "s": [
+            5,
+            -4.76,
+            3.8,
+            0,
+            0,
+            2.1,
+            42
+          ],
+          "captureDimensions": [
+            752,
+            538
+          ],
+          "imagesSHA256": [
+            "7612392772982500a581e8a3d759b56c3fb8d82c2a061ac72242eb188eadb816",
+            "3197beb4072b18b1eaf965d558b7cc9e96f5271427ebd4fc3f744e6086e1e26d"
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3250.3577,
+            84.97479999999999,
+            -569.0613000000001
+          ],
+          "target": [
+            3249.0777,
+            84.67479999999999,
+            -567.5913
+          ],
+          "fov": 35,
+          "s": [
+            1.28,
+            -1.47,
+            3.96,
+            0,
+            0,
+            3.66,
+            35
+          ],
+          "captureDimensions": [
+            752,
+            538
+          ],
+          "imagesSHA256": [
+            "b959c38f8dd1741a1626cb93dc3749dd02973ca46b843d42484d9aa2b5d723bb",
+            "6f00ff233b2b9a2360754df88ba10d4a4a670f1a64c88c4e9610f4637115620b"
+          ]
+        }
+      },
+      "shrine": [
+        {
+          "name": "Calvario · faroles · lanternIron",
+          "v": 684
+        },
+        {
+          "name": "Calvario · faroles · lanternGlass",
+          "v": 24
+        },
+        {
+          "name": "Calvario · faroles · lanternIron",
+          "v": 684
+        },
+        {
+          "name": "Calvario · faroles · lanternGlass",
+          "v": 24
+        },
+        {
+          "name": "Calvario · faroles · lanternIron",
+          "v": 684
+        },
+        {
+          "name": "Calvario · faroles · lanternGlass",
+          "v": 24
+        },
+        {
+          "name": "Calvario · faroles · lanternIron",
+          "v": 684
+        },
+        {
+          "name": "Calvario · faroles · lanternGlass",
+          "v": 24
+        },
+        {
+          "name": "Calvario · faroles · lanternIron",
+          "v": 684
+        },
+        {
+          "name": "Calvario · faroles · lanternGlass",
+          "v": 24
+        }
+      ],
+      "positions": [
+        [
+          3249.0777,
+          81.0148,
+          -567.5913
+        ],
+        [
+          3233.6541,
+          79.9207,
+          -576.6554
+        ],
+        [
+          3223.1609,
+          84.7873,
+          -565.0633
+        ],
+        [
+          3221.5568,
+          74.6682,
+          -591.456
+        ],
+        [
+          3208.946,
+          71.9509,
+          -597.3213
+        ]
+      ]
+    }
+  },
+  "photoPanels": {
+    "desktop": {
+      "surface": "desktop",
+      "exactLinksByStop": {
+        "calvario-casalicios": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/MsYJyhXdWt-XvmopQknja.jpeg"
+        ],
+        "calvario-ceramica": [
+          "https://commons.wikimedia.org/wiki/File:Calvario_y_ermita_de_la_Virgen_de_la_Salud_de_Sagunto_02.jpg"
+        ],
+        "calvario-muros": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/Wha7TFmmlnE5S7WQGurF0.jpeg"
+        ],
+        "calvario-cipreses": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg"
+        ],
+        "calvario-memoria": [
+          "https://upload.wikimedia.org/wikipedia/commons/c/cd/Viajes_por_tierra_espa%C3%B1ola_%28IA_viajesportierrae00hiel%29.pdf#page=143",
+          "https://commons.wikimedia.org/wiki/File:Santiago_Rusi%C3%B1ol_-_Calvario_de_Sagunto.jpg"
+        ]
+      },
+      "creditsLinked": true,
+      "noThirdPartyAssetRequests": true,
+      "doesNotLeakToNeighbouringStops": true,
+      "errors": []
+    },
+    "mobile": {
+      "surface": "mobile",
+      "exactLinksByStop": {
+        "calvario-casalicios": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/MsYJyhXdWt-XvmopQknja.jpeg"
+        ],
+        "calvario-ceramica": [
+          "https://commons.wikimedia.org/wiki/File:Calvario_y_ermita_de_la_Virgen_de_la_Salud_de_Sagunto_02.jpg"
+        ],
+        "calvario-muros": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/Wha7TFmmlnE5S7WQGurF0.jpeg"
+        ],
+        "calvario-cipreses": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg"
+        ],
+        "calvario-memoria": [
+          "https://upload.wikimedia.org/wikipedia/commons/c/cd/Viajes_por_tierra_espa%C3%B1ola_%28IA_viajesportierrae00hiel%29.pdf#page=143",
+          "https://commons.wikimedia.org/wiki/File:Santiago_Rusi%C3%B1ol_-_Calvario_de_Sagunto.jpg"
+        ]
+      },
+      "creditsLinked": true,
+      "noThirdPartyAssetRequests": true,
+      "doesNotLeakToNeighbouringStops": true,
+      "errors": []
+    }
+  },
+  "sitePublished": false,
+  "guide": {
+    "stops": 32,
+    "withPhototheque": 29,
+    "onlyGalleryChanged": [
+      "calvario-casalicios",
+      "calvario-ceramica",
+      "calvario-muros",
+      "calvario-cipreses",
+      "calvario-memoria"
+    ]
+  }
+}

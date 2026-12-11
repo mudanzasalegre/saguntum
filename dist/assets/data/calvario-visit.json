@@ -570,7 +570,18 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "ceramic"
+      "readingLayer": "ceramic",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el tejadillo y la reja del casalicio de XI",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/MsYJyhXdWt-XvmopQknja.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks, recorrido publicado en abril de 2022. La pequeña arquitectura se distingue de frente entre las personas del recorrido: cubierta piramidal, cornisa y arco enrejado."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-ceramica",
@@ -628,7 +639,18 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "ceramic"
+      "readingLayer": "ceramic",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver de cerca los azulejos de la estación III, en 2019",
+            "url": "https://commons.wikimedia.org/wiki/File:Calvario_y_ermita_de_la_Virgen_de_la_Salud_de_Sagunto_02.jpg",
+            "note": "19Tarrestnom65, Wikimedia Commons, 2019. El numeral en la imagen identifica la estación III. La foto permite ver el marco vidriado y las juntas de los azulejos; no se copia el cuadro cerámico."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-muros",
@@ -695,7 +717,18 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "route"
+      "readingLayer": "route",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la mampostería blanca en un giro de la subida",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/Wha7TFmmlnE5S7WQGurF0.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks, recorrido publicado en abril de 2022. En el borde del sendero se ve el relieve de la mampostería encalada bajo las copas. La imagen no permite medir la altura del muro."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-cipreses",
@@ -757,7 +790,18 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "landscape"
+      "readingLayer": "landscape",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el perfil de los cipreses y el farol en la subida",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks, recorrido publicado en abril de 2022. Dos copas altas recortan el tramo en el entorno de la estación VIII; no se atribuye una edad a cada ejemplar."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-explanada",
@@ -1496,7 +1540,23 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "landscape"
+      "readingLayer": "landscape",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la fotografía antigua de Kurt Hielscher desde la entrada",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Viajes_por_tierra_espa%C3%B1ola_%28IA_viajesportierrae00hiel%29.pdf#page=143",
+            "note": "Kurt Hielscher, lámina impresa 109 de Viajes por tierra española. Se ven el arco y la subida; la fecha exacta de toma no consta."
+          },
+          {
+            "label": "Ver cómo pintó el Calvario Santiago Rusiñol",
+            "url": "https://commons.wikimedia.org/wiki/File:Santiago_Rusi%C3%B1ol_-_Calvario_de_Sagunto.jpg",
+            "note": "Óleo de Santiago Rusiñol, Museo Nacional de Bellas Artes de Asunción. El archivo lo fecha hacia 1910. Es una interpretación artística, no una fotografía ni una medida del lugar."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-01",
