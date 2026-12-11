@@ -1,0 +1,287 @@
+{
+  "modelCommit": "7387c9eedb9de3993a87df71326b8ae21316321f",
+  "atlas": {
+    "engine": "WebGL2",
+    "mode": "atlas",
+    "stops": [
+      {
+        "id": "plaza-conjunto",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-conjunto"
+      },
+      {
+        "id": "plaza-mercado",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-mercado"
+      },
+      {
+        "id": "plaza-soportales",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-soportales"
+      },
+      {
+        "id": "plaza-columnas",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-columnas"
+      },
+      {
+        "id": "plaza-epigrafia",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-epigrafia"
+      },
+      {
+        "id": "plaza-almudin",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-almudin"
+      },
+      {
+        "id": "plaza-escudo",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-escudo"
+      },
+      {
+        "id": "plaza-abasto",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-abasto"
+      },
+      {
+        "id": "plaza-forn",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-forn"
+      },
+      {
+        "id": "plaza-mustassaf",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-mustassaf"
+      },
+      {
+        "id": "plaza-peixateria",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-peixateria"
+      },
+      {
+        "id": "plaza-vila",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-vila"
+      },
+      {
+        "id": "plaza-santa-maria",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-santa-maria"
+      },
+      {
+        "id": "plaza-cavallers",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-cavallers"
+      },
+      {
+        "id": "plaza-carrer-major",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-carrer-major"
+      },
+      {
+        "id": "plaza-carrer-castell",
+        "openingSimAt": "#simulador/plaza-mayor/plaza-carrer-castell"
+      }
+    ],
+    "completionRoute": "#plaza-mayor"
+  },
+  "simulator": {
+    "startingRoute": "plaza-almudin",
+    "engine": "WebGL2",
+    "mode": "real change handler; synchronous selection and camera commands in the running simulator",
+    "stops": [
+      {
+        "id": "plaza-conjunto",
+        "status": "plaza-conjunto",
+        "stop": "plaza-conjunto",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-conjunto",
+        "sim": "#simulador/plaza-mayor/plaza-conjunto"
+      },
+      {
+        "id": "plaza-mercado",
+        "status": "plaza-mercado",
+        "stop": "plaza-mercado",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-mercado",
+        "sim": "#simulador/plaza-mayor/plaza-mercado"
+      },
+      {
+        "id": "plaza-soportales",
+        "status": "plaza-soportales",
+        "stop": "plaza-soportales",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-soportales",
+        "sim": "#simulador/plaza-mayor/plaza-soportales"
+      },
+      {
+        "id": "plaza-columnas",
+        "status": "plaza-columnas",
+        "stop": "plaza-columnas",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-columnas",
+        "sim": "#simulador/plaza-mayor/plaza-columnas"
+      },
+      {
+        "id": "plaza-epigrafia",
+        "status": "plaza-epigrafia",
+        "stop": "plaza-epigrafia",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-epigrafia",
+        "sim": "#simulador/plaza-mayor/plaza-epigrafia"
+      },
+      {
+        "id": "plaza-almudin",
+        "status": "plaza-almudin",
+        "stop": "plaza-almudin",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-almudin",
+        "sim": "#simulador/plaza-mayor/plaza-almudin"
+      },
+      {
+        "id": "plaza-escudo",
+        "status": "plaza-escudo",
+        "stop": "plaza-escudo",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-escudo",
+        "sim": "#simulador/plaza-mayor/plaza-escudo"
+      },
+      {
+        "id": "plaza-abasto",
+        "status": "plaza-abasto",
+        "stop": "plaza-abasto",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-abasto",
+        "sim": "#simulador/plaza-mayor/plaza-abasto"
+      },
+      {
+        "id": "plaza-forn",
+        "status": "plaza-forn",
+        "stop": "plaza-forn",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-forn",
+        "sim": "#simulador/plaza-mayor/plaza-forn"
+      },
+      {
+        "id": "plaza-mustassaf",
+        "status": "plaza-mustassaf",
+        "stop": "plaza-mustassaf",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-mustassaf",
+        "sim": "#simulador/plaza-mayor/plaza-mustassaf"
+      },
+      {
+        "id": "plaza-peixateria",
+        "status": "plaza-peixateria",
+        "stop": "plaza-peixateria",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-peixateria",
+        "sim": "#simulador/plaza-mayor/plaza-peixateria"
+      },
+      {
+        "id": "plaza-vila",
+        "status": "plaza-vila",
+        "stop": "plaza-vila",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-vila",
+        "sim": "#simulador/plaza-mayor/plaza-vila"
+      },
+      {
+        "id": "plaza-santa-maria",
+        "status": "plaza-santa-maria",
+        "stop": "plaza-santa-maria",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-santa-maria",
+        "sim": "#simulador/plaza-mayor/plaza-santa-maria"
+      },
+      {
+        "id": "plaza-cavallers",
+        "status": "plaza-cavallers",
+        "stop": "plaza-cavallers",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-cavallers",
+        "sim": "#simulador/plaza-mayor/plaza-cavallers"
+      },
+      {
+        "id": "plaza-carrer-major",
+        "status": "plaza-carrer-major",
+        "stop": "plaza-carrer-major",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-carrer-major",
+        "sim": "#simulador/plaza-mayor/plaza-carrer-major"
+      },
+      {
+        "id": "plaza-carrer-castell",
+        "status": "plaza-carrer-castell",
+        "stop": "plaza-carrer-castell",
+        "selected": "plaza-mayor",
+        "interior": false,
+        "section": false,
+        "hasVisitPose": true,
+        "atlas": "#plaza-mayor/plaza-carrer-castell",
+        "sim": "#simulador/plaza-mayor/plaza-carrer-castell"
+      }
+    ],
+    "issues": [],
+    "pageErrors": []
+  },
+  "mobile": {
+    "presentation": "atlas-movil",
+    "mode": "3d",
+    "stop": "plaza-almudin",
+    "places": 37,
+    "mobileOptions": 16,
+    "planAndMeshSameStop": true,
+    "emulation": "iPhone 13 viewport and touch (Chromium; no physical phone)"
+  },
+  "simulatorPlanRoutes": {
+    "santa-maria": 16,
+    "plaza-mayor": 16
+  },
+  "nextVisit": {
+    "from": "#simulador/plaza-mayor/plaza-carrer-castell",
+    "placeCount": 37,
+    "nextNumber": 3,
+    "next": "juderia",
+    "to": "#simulador/juderia",
+    "stopsListed": 16,
+    "atlasTo": "#juderia"
+  },
+  "physicalChecks": {
+    "apronSamples": 43,
+    "westWorkerFaces": 322,
+    "note": "Walking sampled in the Autonomia apron before the independent west pavement extension. This verifies the model, not step-free access in the real square."
+  },
+  "limitations": "Not tested with a physical iPhone, not a survey of private interiors or exact drainage features."
+}

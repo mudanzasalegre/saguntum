@@ -91,3 +91,5 @@ Esta es una maqueta documentada, no un levantamiento topográfico o fotogramétr
 - [Pavimento de entrada a los soportales](sagunto-miniatura/visita02-almudin-atrio.md): desaparece la cuña desnuda del nº 16 sin cambiar los umbrales ni la puerta.
 
 - [Banda adoquinada al oeste](sagunto-miniatura/visita02-soportales-oeste.md): se completa el pavimento de los números 14 y 15, conservando el suelo de los soportales.
+
+- [Ficha de cierre de la visita 02](sagunto-miniatura/visita02-placa-major.md): el conjunto de mejoras, las comprobaciones y lo que no se ha reconstruido.
