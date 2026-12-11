@@ -8,8 +8,41 @@ const geo=p=>[-.278+p.x/LON,39.679-p.z/111320];
 const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const sangrePeriods=[{id:'exterior',label:'Plaza y fachada barroca',color:'#d7b36b'},{id:'architecture',label:'Cruz latina y espacio interior',color:'#b6c593'},{id:'art',label:'Arte y devoción',color:'#c99bba'},{id:'memory',label:'Cofradía, archivo y museo',color:'#7fb7c4'},{id:'context',label:'Restauración y entorno',color:'#80aa85'}];
 const PERIODS=Object.fromEntries(sangrePeriods.map(p=>[p.id,p.color]));
-const DEFS={chapaCruz:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaCruz'},chapaPaloma:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaPaloma'},marcoVentanaHoja:{color:'#a59d84',roughness:.76,metalness:.24},huecoVentanaHoja:{color:'#272926',roughness:.95},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a8a59b',roughness:.98,map:'stone'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#887d57',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#a99c8b',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#73533b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
+const DEFS={rodenoEscalera:{color:'#ffffff',roughness:1,map:'rodenoEscalera'},chapaCruz:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaCruz'},chapaPaloma:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaPaloma'},marcoVentanaHoja:{color:'#a59d84',roughness:.76,metalness:.24},huecoVentanaHoja:{color:'#272926',roughness:.95},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a8a59b',roughness:.98,map:'stone'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#887d57',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#a99c8b',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#73533b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
 function texture(type){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+ // Original rodeno texture. A tread and the strip immediately below its
+ // nosing share the same joints, even at the curved corners. Atlas pixels
+ // are authored from projected model coordinates, not photographs.
+ if(type==='rodenoEscalera'){
+  c.width=1536;c.height=2048;const w=c.width,h=c.height;
+  x.fillStyle='#9b7370';x.fillRect(0,0,w,h);
+  const palette=['#a47c78','#9b716c','#a67b73','#aa817e','#a17873','#966d65','#b28b86','#9e7561','#98756f'];
+  const dark=['#8a615d','#835c57','#93675f','#98716d','#8e635e','#805950','#9c756f','#896052','#846459'];
+  for(let i=0;i<7;i++){
+   const L=rodenoLayout(i), y0=i*256, X=u=>10+(u-L.left)/L.width*(w-20), Y=v=>y0+8+(v-L.front)/L.depth*166;
+   const R=t=>10+t/L.length*(w-20);
+   x.fillStyle=palette[(i+2)%palette.length];x.fillRect(0,y0,w,181);
+   x.fillStyle=dark[(i+2)%dark.length];x.fillRect(0,y0+182,w,72);
+   const stones=rodenoStones(L,i);
+   for(const [a,b,n]of stones){
+    const c=(i*19+n*71+7),j=Math.floor(noise(c)*palette.length),path=[];
+    for(let k=0;k<=7;k++){const t=a+(b-a)*k/7,p=L.at(t);path.push([X(p.x),Y(p.z)]);}
+    for(let k=7;k>=0;k--){const t=a+(b-a)*k/7,p=L.at(t),n=L.normal(t),f=.42+.10*noise(c+k);path.push([X(p.x+n.x*f),Y(p.z+n.z*f)]);}
+    x.beginPath();x.moveTo(...path[0]);for(const p of path.slice(1))x.lineTo(...p);x.closePath();x.fillStyle=palette[j];x.fill();
+    x.lineWidth=1.65;x.strokeStyle='rgba(52,41,38,.50)';x.stroke();
+    x.fillStyle=dark[j];x.fillRect(R(a),y0+183,Math.max(1,R(b)-R(a)),66);
+   }
+   for(let q=0;q<21000;q++){
+    const u=noise(q*3+i*293+11)*w,v=noise(q*17+i*29+5)*247+y0;
+    x.fillStyle=q%2?'rgba(75,55,49,.15)':'rgba(208,177,163,.16)';x.fillRect(u,v,.85+noise(q+2)*2.8,.65+noise(q*5+19)*1.25);
+   }
+   // Worn warm-grey rim; no borrowed paint stripe on the adjoining street.
+   const lip=x.createLinearGradient(0,y0+183,0,y0+248);
+   lip.addColorStop(0,'rgba(226,199,179,.33)');lip.addColorStop(.21,'rgba(216,191,173,.075)');lip.addColorStop(.80,'rgba(0,0,0,0)');lip.addColorStop(1,'rgba(65,49,44,.20)');
+   x.fillStyle=lip;x.fillRect(0,y0+183,w,66);
+  }
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+ }
  // Original material for the two clad leaves. The radial panels and
  // hammered lower field are drawn here, not taken from photographic pixels.
  if(type==='chapaCruz'||type==='chapaPaloma'){
@@ -106,6 +139,48 @@ function roof(b,K,f,w,len,eave,rise,{skipCircle=null}={}){const rows=Math.ceil(l
 function dome(b,K,f,y,r,h,{inside=false,octagonal=false}={}){const cols=inside?72:96,rows=inside?25:28,p=[];function at(t,a,inflate=0){const rad=Math.cos(t)*r*(octagonal?Math.cos(PI/8)/Math.cos(((a+PI/8)%(PI/4))-PI/8):1),yy=Math.sin(t)*h;return f.p(Math.cos(a)*(rad+inflate),y+yy,Math.sin(a)*(rad+inflate));}for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=i*2*PI/cols,c=(i+1)*2*PI/cols,t0=j*PI/2/rows,t1=(j+1)*PI/2/rows;quad(p,at(t0,a),at(t0,c),at(t1,c),at(t1,a));if(!inside&&j<rows-1){const seam=[];quad(seam,at(t0,a,.014),at(t0,a+.008,.014),at(t1,a+.008,.014),at(t1,a,.014));b.raw(K('blue'),seam,.68+noise(j*113+i)*.24);if(i%2===0){const edge=[];quad(edge,at(t0,a,.022),at(t0,c,.022),at(t0+.004,c,.022),at(t0+.004,a,.022));b.raw(K('blue'),edge,.58);}}}b.raw(K(inside?'plaster':'blue'),p);}
 function sail(b,K,f,y,w,d,rise){const p=[],n=14;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const at=(i,j)=>{const x=-w/2+i*w/n,z=-d/2+j*d/n;return f.p(x,y+rise*Math.sqrt(Math.max(0,1-(x/(w*.71))**2-(z/(d*.71))**2)),z);};quad(p,at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1));}b.raw(K('plaster'),p);}
 function roundedSteps(f,cx,front,back,w,r){const p=[[cx-w/2,back],[cx+w/2,back],[cx+w/2,front+r]];for(let i=1;i<=12;i++){const a=-i*PI/2/12;p.push([cx+w/2-r+Math.cos(a)*r,front+r+Math.sin(a)*r]);}p.push([cx-w/2+r,front]);for(let i=1;i<=12;i++){const a=-PI/2-i*PI/2/12;p.push([cx-w/2+r+Math.cos(a)*r,front+r+Math.sin(a)*r]);}return p.map(([u,v])=>f.world(u,v));}
+function rodenoLayout(i){
+ const width=7.6-i*.40,front=-11.45+i*.33,back=-8.72,r=Math.max(.38,1.13-i*.10),left=-width/2;
+ const poly=roundedSteps(frame(0,0),0,front,back,width,r),dists=[0];
+ for(let k=0;k<poly.length;k++){const a=poly[k],b=poly[(k+1)%poly.length];dists.push(dists[k]+Math.hypot(b.x-a.x,b.z-a.z));}
+ const length=dists.at(-1),at=t=>{
+  const q=Math.max(0,Math.min(length,t));let k=0;
+  while(k<poly.length-1&&q>dists[k+1])k++;
+  const a=poly[k],b=poly[(k+1)%poly.length],j=(q-dists[k])/Math.max(1e-8,dists[k+1]-dists[k]);
+  return{x:a.x+j*(b.x-a.x),z:a.z+j*(b.z-a.z)};
+ };
+ const normal=t=>{const a=at(t-.034),b=at(t+.034),du=b.x-a.x,dv=b.z-a.z,len=Math.hypot(du,dv)||1;return{x:dv/len,z:-du/len};};
+ return {width,front,back,depth:back-front,left,length,poly,dists,at,normal};
+}
+function rodenoStones(L,i){
+ const result=[],gap=.018;
+ let run=L.dists[1],j=0; // the rear edge is hidden under the next tread
+ while(run<L.length-.02){
+  const next=Math.min(L.length,run+.56+noise(i*163+j*19+2)*.49);
+  if(next-run>gap*2)result.push([run+gap/2,next-gap/2,j]);
+  run=next;j++;
+ }
+ return result;
+}
+function rodenoStep(batch,key,poly,top,f,cx,i){
+ const L=rodenoLayout(i), prev=batch.parts.get(key)?.p.length/3||0;
+ slab(batch,key,poly,top,.20,.975+noise(i)*.055);
+ const a=batch.parts.get(key),N=a.p.length/3,n=poly.length,firstSide=N-n*6,y0=i*256;
+ const c=Math.cos(f.yaw),s=Math.sin(f.yaw);
+ for(let j=prev;j<N;j++){
+  const dx=a.p[j*3]-f.x,dz=a.p[j*3+2]-f.z,y=a.p[j*3+1],u=dx*c-dz*s-cx,v=dx*s+dz*c;
+  let sx,sy;
+  if(j<firstSide){
+   sx=10+(u-L.left)/L.width*(1536-20);sy=y0+8+(v-L.front)/L.depth*166;
+  }else{
+   const edge=Math.floor((j-firstSide)/6),a=L.poly[edge],b=L.poly[(edge+1)%n],du=b.x-a.x,dv=b.z-a.z;
+   const t=Math.max(0,Math.min(1,((u-a.x)*du+(v-a.z)*dv)/Math.max(1e-8,du*du+dv*dv)));
+   const run=L.dists[edge]+t*(L.dists[edge+1]-L.dists[edge]);
+   sx=10+run/L.length*(1536-20);sy=y0+183+(top-y)/.20*64;
+  }
+  a.u[j*2]=sx/1536;a.u[j*2+1]=1-sy/2048;
+ }
+}
 function framedPainting(b,K,f,u,y,v,w,h){f.box(b,K('shadow'),u,y+h/2,v,w+.12,h+.12,.06);f.box(b,K('painting'),u,y+h/2,v-.05,w,h,.045);for(const s of[-1,1])f.box(b,K('gold'),u+s*(w/2+.025),y+h/2,v-.09,.055,h+.15,.075);for(const yy of[0,h])f.box(b,K('gold'),u,y+yy,v-.09,w+.16,.065,.075);}
 function curtain(b,K,f,u,y,v,w,h,kind='purple'){const p=[],n=Math.ceil(w/.09);for(let j=0;j<n;j++){const x0=u-w/2+j*w/n,x1=x0+w/n,at=(x,yy)=>f.p(x,yy,v+Math.cos((x-u)*PI*10)*.045);quad(p,at(x0,y),at(x1,y),at(x1,y+h),at(x0,y+h));}b.raw(K(kind),p);for(const yy of[y,y+h])b.beam(K('gold'),f.p(u-w/2,yy,v),f.p(u+w/2,yy,v),.025,1,6);}
 function floralPanel(b,K,f,u,y,v,w,h){
@@ -132,7 +207,7 @@ function ecceFigure(b,K,f,u,y,v){
 /** Registered footprints, documentary drawing and a reversible architectural section. */
 export function createSangre({record,project=projectDefault,heightAt,visitData={},contextData={}}){
  const group=new THREE.Group();group.name='Ermita de la Sangre · plaza, nave y cúpula';
- const resources={materials:[],geometries:[],textures:[]},textures=Object.fromEntries(['plaster','stone','brick','tiles','glaze','paving','marble','wood','chapaCruz','chapaPaloma'].map(id=>[id,texture(id)]));resources.textures.push(...Object.values(textures));
+ const resources={materials:[],geometries:[],textures:[]},textures=Object.fromEntries(['plaster','stone','brick','tiles','glaze','paving','marble','wood','chapaCruz','chapaPaloma','rodenoEscalera'].map(id=>[id,texture(id)]));resources.textures.push(...Object.values(textures));
  const base=65.28,yaw=1.23,anchor=project(...(record?.coordinate||record?.coordinates||[-.27730776,39.67818601])),f=frame(anchor.x,anchor.z,yaw),cx=1.72,cz=2.85,front=-8.57,back=13.02,naveRadius=3.91,spring=base+7.02,domeBase=base+12.78;
  const ground=(x,z)=>Number.isFinite(heightAt?.(x,z))?heightAt(x,z):64.5;
  const mainPoly=clean(record?.footprint||[[-.2773708,39.6782821],[-.2771283,39.678224],[-.2771895,39.6780864],[-.277418,39.6781721]],project);
@@ -157,7 +232,7 @@ export function createSangre({record,project=projectDefault,heightAt,visitData={
  const border=profile.slice(1,-1).filter(([u,y])=>y>7);profileBeam(b,K('cornisa','exterior')('brick'),f,border.map(([u,y])=>[u,base+y+.06]),front-.02,.087);
  profileBeam(b,K('cornisa','exterior')('trim'),f,border.map(([u,y])=>[u,base+y-.06]),front-.07,.044);
  // Seven 1915 red-stone steps, curved at the two forward corners.
- const steps=[];for(let i=0;i<7;i++){const w=7.6-i*.40,v=-11.45+i*.33,top=base-1.26+(i+1)*.18,poly=roundedSteps(f,cx,v,-8.72,w,Math.max(.38,1.13-i*.10));slab(b,K('escalinata','exterior')('redstone'),poly,top,.20,.94+noise(i)*.10);steps.push({index:i+1,top,polygon:poly});}
+ const steps=[];for(let i=0;i<7;i++){const w=7.6-i*.40,v=-11.45+i*.33,top=base-1.26+(i+1)*.18,poly=roundedSteps(f,cx,v,-8.72,w,Math.max(.38,1.13-i*.10));rodenoStep(b,K('escalinata','exterior')('rodenoEscalera'),poly,top,f,cx,i);steps.push({index:i+1,top,polygon:poly});}
  slab(b,K('umbral','exterior')('redstone'),rectPoly(f,cx,-8.70,4.82,.40),base,.22);
  // Cut stone portal: two plain shafts and alternated engaged ashlar joints.
  for(const side of[-1,1]){const x=cx+side*(portalW/2+.37);f.box(b,K('portada','exterior')('stone'),x,base+2.33,front-.38,.54,4.66,.36);f.box(b,K('portada','exterior')('trim'),x,base+.24,front-.41,.76,.48,.43);for(const yy of[1.12,4.69])f.box(b,K('portada','exterior')('trim'),x,base+yy,front-.45,.81,.18,.52);for(let j=0;j<11;j++)f.box(b,K('portada','exterior')('stone'),x+side*.28,base+.22+j*.42,front-.25,j%2?.91:.65,.19,.19,0,.83+noise(j*9)*.17);}
@@ -315,7 +390,7 @@ export function createSangre({record,project=projectDefault,heightAt,visitData={
  function setReadingMode(mode){state.readingMode=mode==='periods'?'periods':'materials';repaint();}
  function bindGround(finalHeightAt){if(typeof finalHeightAt!=='function')return;for(const focus of Object.values(focuses)){if(focus.requiresSection||focus.interiorView)continue;for(const key of['offset','closeOffset']){const o=focus[key],g=finalHeightAt(focus.target.x+o[0],focus.target.z+o[2]);if(Number.isFinite(g)&&focus.target.y+o[1]<g+.65)o[1]=g+.65-focus.target.y;}}}
  for(const m of meshes){
-  const k=m.userData.materialKind;if(k!=='chapaCruz'&&k!=='chapaPaloma')continue;
+  const k=m.userData.materialKind;if(k==='rodenoEscalera')m.material.userData.bakeColor=0xa27873;if(k!=='chapaCruz'&&k!=='chapaPaloma')continue;
   const side=k==='chapaCruz'?1:-1,c=cx+side*portalW/4,w=portalW/2-.018;
   const p=m.geometry.attributes.position,uv=m.geometry.attributes.uv;
   for(let i=0;i<p.count;i++){
