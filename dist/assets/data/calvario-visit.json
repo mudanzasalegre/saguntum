@@ -875,7 +875,22 @@
       "readingLayer": "restoration",
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/calvario/fotos/soledad-fachada-blanca-2011-alberto-g-rovi.webp",
+            "width": 900,
+            "height": 598,
+            "kind": "archive",
+            "author": "Alberto-g-rovi",
+            "dateLabel": "14 de agosto de 2011 (metadatos de toma)",
+            "alt": "La fachada encalada en blanco de la ermita de la Soledad de Sagunt, sobre los muros y cipreses del Calvario.",
+            "caption": "Antes de recuperar el esgrafiado ocre, el frente estaba encalado en blanco. La foto se tomó en 2011 y se subió a Wikimedia Commons en 2013.",
+            "url": "https://commons.wikimedia.org/wiki/File:Ermita_de_la_soledad-monte_calvario-sagunto-2011_(3).JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Ver la fachada de la Soledad desde la explanada",
@@ -1252,7 +1267,7 @@
           {
             "label": "Ver una fotografía contemporánea de la subida por las terrazas",
             "url": "https://semanasantasagunto.com/wp-content/uploads/2020/02/subida-calvario-02-800x450.jpg",
-            "note": "Confraria de la Puríssima Sang de Sagunt, ficha «Pujada al Calvari». El archivo se publicó en febrero de 2020; en la ficha no consta la fecha de toma. La fotografía muestra a los participantes subiendo entre los cipreses."
+            "note": "Confraria de la Puríssima Sang de Sagunt, ficha «Pujada al Calvari». En la ficha no consta la fecha de toma. La fotografía muestra a los participantes subiendo entre los cipreses."
           }
         ]
       }

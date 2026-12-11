@@ -1,0 +1,35 @@
+{
+  "captureDate": "2011-08-14 (DateTimeOriginal)",
+  "initialCommonsUpload": "2013-07-20",
+  "sourceJpegSHA1": "5ba05768b2d2cec57dc8e3ee8d1864e696d228f5",
+  "webpSHA256": "8a16e312d040e91d6460df59d47d8fc8a6d253b545bc10782ea9a414c1c7c8d1",
+  "credit": "Alberto-g-rovi, CC BY-SA 3.0",
+  "views": {
+    "desktop": {
+      "surface": "desktop",
+      "stop": "calvario-fachada",
+      "exactArchiveAndRecent": true,
+      "creditsLinked": true,
+      "naturalSize": [
+        900,
+        598
+      ],
+      "loadsOnlyWhenOpened": true,
+      "doesNotLeakToNeighbouringStops": true,
+      "errors": []
+    },
+    "mobile": {
+      "surface": "mobile",
+      "stop": "calvario-fachada",
+      "exactArchiveAndRecent": true,
+      "creditsLinked": true,
+      "naturalSize": [
+        900,
+        598
+      ],
+      "loadsOnlyWhenOpened": true,
+      "doesNotLeakToNeighbouringStops": true,
+      "errors": []
+    }
+  }
+}

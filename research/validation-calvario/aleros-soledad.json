@@ -71,15 +71,25 @@
             3.46,
             58
           ],
+          "captureDimensions": [
+            752,
+            538
+          ],
+          "changedBoundsAtFullResolution": [
+            269,
+            189,
+            463,
+            235
+          ],
           "changedBoundsInEavesCrop": [
-            0,
-            0,
-            239,
-            134
+            27,
+            47,
+            221,
+            93
           ],
           "imagesSHA256": [
             "aa3441d622d4f9b8f402ba3cc2f5818a22f1da188e4402b19ad596150b922a63",
-            "af5434cc10cdf35a10cc59de75b0c4464bc2c7f584abe947804ae9fbe9fd3ee1"
+            "55b4b80d44bf3478f14340649ac64dd8311fb70d965f86e552f0dfd1e11c4407"
           ]
         },
         "derecha": {
@@ -103,15 +113,25 @@
             3.46,
             58
           ],
+          "captureDimensions": [
+            752,
+            538
+          ],
+          "changedBoundsAtFullResolution": [
+            288,
+            189,
+            483,
+            235
+          ],
           "changedBoundsInEavesCrop": [
-            0,
-            0,
+            46,
+            47,
             239,
-            134
+            92
           ],
           "imagesSHA256": [
             "46e6ba37892bc28f7685c200945573f6e0c214a523face38f34cfe7cd9452c15",
-            "4a3ab71b743b824711cf267d8e110564c66b80f06496a249adcf8d1f2bef328b"
+            "4b37acac620e4c85c1befb88ec2c32affac72cdf537c3f527c9da1f6096574c5"
           ]
         }
       },
@@ -132,7 +152,8 @@
           "name": "Calvario · aleros-laterales · tiles",
           "v": 294
         }
-      ]
+      ],
+      "rendererPixelRatio": 1
     },
     "sim": {
       "poses": {
@@ -156,6 +177,16 @@
             3.54,
             3.46,
             58
+          ],
+          "captureDimensions": [
+            752,
+            538
+          ],
+          "changedBoundsAtFullResolution": [
+            0,
+            0,
+            752,
+            538
           ],
           "changedBoundsInEavesCrop": [
             0,
@@ -189,6 +220,16 @@
             3.46,
             58
           ],
+          "captureDimensions": [
+            752,
+            538
+          ],
+          "changedBoundsAtFullResolution": [
+            0,
+            0,
+            752,
+            538
+          ],
           "changedBoundsInEavesCrop": [
             40,
             0,
@@ -218,7 +259,8 @@
           "name": "Calvario · aleros-laterales · tiles",
           "v": 294
         }
-      ]
+      ],
+      "animatedBackgroundNotPixelIdentical": true
     }
   },
   "photoPanels": {
