@@ -27,6 +27,37 @@ const clean=(coordinates,project)=>{const out=(coordinates||[]).map(c=>project(.
 const color=c=>c?.isColor?c:new THREE.Color(c);
 const scaleColor=(c,n)=>color(c).clone().multiplyScalar(n);
 const rect=(x0,z0,x1,z1)=>[{x:x0,z:z0},{x:x1,z:z0},{x:x1,z:z1},{x:x0,z:z1}];
+// Footprint traced in EPSG:25830 against IGN PNOA annual 2024 and
+// cross-checked against the ICV 2025 orthophoto. Converted to geographic
+// coordinates so the shared ground owner projects it in either renderer.
+const MARKET_LINE=[
+ [-0.2786082,39.6794738],
+ [-0.2786238,39.6794624],
+ [-0.2786476,39.6794215],
+ [-0.2786714,39.6793789],
+ [-0.2786906,39.6793352],
+ [-0.2786939,39.6793100],
+ [-0.2786828,39.6792972],
+ [-0.2786667,39.6792914],
+ [-0.2786514,39.6792946],
+ [-0.2786392,39.6793087],
+ [-0.2786288,39.6793364],
+ [-0.2786191,39.6793749],
+ [-0.2786097,39.6794062],
+ [-0.2786052,39.6794332],
+ [-0.2785995,39.6794582],
+ [-0.2786015,39.6794673],
+];
+const MARKET_LINE_HALF=.075;
+function marketStripe(project){
+ const control=MARKET_LINE.map(c=>{const p=project(...c);return new THREE.Vector3(p.x,0,p.z);});
+ const curve=new THREE.CatmullRomCurve3(control,true,'centripetal'),steps=Math.ceil(curve.getLength()/.32),rings=[[],[]];
+ for(let i=0;i<steps;i++){
+  const t=i/steps,p=curve.getPointAt(t),n=curve.getTangentAt(t);
+  for(const [j,sign] of [[0,1],[1,-1]])rings[j].push({x:p.x-n.z*sign*MARKET_LINE_HALF,z:p.z+n.x*sign*MARKET_LINE_HALF});
+ }
+ return rings;
+}
 const PERIOD_COLORS={medieval:'#d6bd8b',modern:'#d4a578',contemporary:'#77b8c7',mixed:'#be98d6',interpretation:'#929ba0'};
 
 function makeTexture(kind){
@@ -48,7 +79,7 @@ class Batch{
  triangle(kind,a,b,c,tint='#ffffff'){
   const col=color(tint);let d=this.parts.get(kind);if(!d){d={p:[],u:[],c:[]};this.parts.set(kind,d);}
   const n=new THREE.Vector3().subVectors(new THREE.Vector3(...b),new THREE.Vector3(...a)).cross(new THREE.Vector3().subVectors(new THREE.Vector3(...c),new THREE.Vector3(...a)));
-  const horizontal=Math.abs(n.y)>=Math.max(Math.abs(n.x),Math.abs(n.z)),alongX=Math.abs(n.z)>=Math.abs(n.x),repeat=kind==='paving'?2.4:kind==='tile'?3:4;
+  const horizontal=Math.abs(n.y)>=Math.max(Math.abs(n.x),Math.abs(n.z)),alongX=Math.abs(n.z)>=Math.abs(n.x),repeat=kind==='paving'||kind==='paint'?2.4:kind==='tile'?3:4;
   for(const v of[a,b,c]){d.p.push(...v);d.c.push(col.r,col.g,col.b);d.u.push((horizontal?v[0]:alongX?v[0]:v[2])/repeat,(horizontal?v[2]:v[1])/repeat);}
  }
  quad(kind,a,b,c,d,tint){this.triangle(kind,a,b,c,tint);this.triangle(kind,a,c,d,tint);}
@@ -61,11 +92,11 @@ class Batch{
   const group=new THREE.Group();group.name=name;group.userData={component,period};
   for(const[k,d]of this.parts){
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(d.p,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(d.u,2));geo.setAttribute('color',new THREE.Float32BufferAttribute(d.c,3));geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
-   const map=k==='tile'?textures.tile:['paving','stone'].includes(k)?textures[k]:null;
+   const map=k==='tile'?textures.tile:['paving','stone','paint'].includes(k)?textures[k==='paint'?'paving':k]:null;
    const material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,roughness:k==='iron'?.62:k==='glass'?.73:.95,metalness:k==='iron'?.38:0,side:THREE.DoubleSide});
-   const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!['paving','joints'].includes(k);mesh.receiveShadow=true;
+   const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!['paving','joints','paint'].includes(k);mesh.receiveShadow=true;
    mesh.userData={plazaMayorContext:true,component,period,materialKind:k,baseColor:material.color.clone(),baseMap:map,schematicFacade:true};
-   applyContextFinish(mesh,resources.contextFinish??=new Map(),resources.textures);
+   if(k!=='paint')applyContextFinish(mesh,resources.contextFinish??=new Map(),resources.textures);
     resources.geometries.push(geo);resources.materials.push(material);group.add(mesh);
   }
   return group;
@@ -212,6 +243,19 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
   for(const s of sourceSurfaces){
    const p=clean(s.coordinates,project),holes=(s.holes||[]).map(r=>clean(r,project)),b=batchFor(s.component||'plaza-pavimento');
    paving.triangulate(p,holes,(a,c,d)=>{b.triangle('paving',a,c,d,s.component==='plaza-peixateria'?'#c2b9a6':'#cfc2ac');qa.groundSamples.push({x:(a[0]+c[0]+d[0])/3,z:(a[2]+c[2]+d[2])/3,y:(a[1]+c[1]+d[1])/3,kind:'area'});});
+   if(s.id==='plaza-pavimento-0'){
+    const [rim,inner]=marketStripe(project),lift=([x,y,z])=>[x,y+.009,z];
+    // This is an appearance-only line, not a curb or navigation obstacle.
+    // Reuse the exact same ground interpolation as the pavement beneath it.
+    const onSquare=q=>pointInPolygon(q.x,q.z,p)&&!holes.some(h=>pointInPolygon(q.x,q.z,h));
+    if(rim.every(onSquare)&&inner.every(onSquare)){
+     const emit=(a,c,d)=>{
+      const ax=Math.fround(a[0]),az=Math.fround(a[2]),cx=Math.fround(c[0]),cz=Math.fround(c[2]),dx=Math.fround(d[0]),dz=Math.fround(d[2]);
+      if(Math.abs((cx-ax)*(dz-az)-(cz-az)*(dx-ax))>1e-10)b.triangle('paint',lift(a),lift(c),lift(d),'#d7ad58');
+     };
+     for(let i=0;i<rim.length;i++){const j=(i+1)%rim.length;paving.triangulate([rim[i],rim[j],inner[j],inner[i]],[],emit);}
+    }
+   }
    for(const ring of[p,...holes])for(let i=0;i<ring.length;i++){const a=ring[i],c=ring[(i+1)%ring.length];b.quad('stone',[a.x,ground(a.x,a.z)+.105,a.z],[c.x,ground(c.x,c.z)+.105,c.z],[c.x,ground(c.x,c.z)-.30,c.z],[a.x,ground(a.x,a.z)-.30,a.z],'#b2a58e');}
   }
   const areaMasks=sourceSurfaces.flatMap(s=>triangles(clean(s.coordinates,project),(s.holes||[]).map(r=>clean(r,project)))).map(p=>({p,bounds:polygonBounds(p)}));
