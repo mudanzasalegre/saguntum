@@ -870,6 +870,14 @@
             "teatro-ayto-accesos-2026"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En la cara alta junto a la calle Vieja del Castillo, la zona 04-A incluye dos rampas metálicas cortas y una plataforma horizontal separadas de la salida oeste. La pasarela no representa una parte antigua del teatro.",
+          "sourceIds": [
+            "teatro-proyecto-pasarela-04a",
+            "teatro-ayto-accesos-2026"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Busca la interrupción axial, los extremos laterales y los huecos del cierre alto. Compara esa silueta con la fotografía elevada de 2014.",
@@ -881,7 +889,8 @@
         "teatro-foto-2014",
         "teatro-proyecto-accesos-08",
         "teatro-icv-mdt-2015",
-        "teatro-ayto-accesos-2026"
+        "teatro-ayto-accesos-2026",
+        "teatro-proyecto-pasarela-04a"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2141,6 +2150,17 @@
       "year": 2015,
       "locator": "Provincia de Valencia, hoja 0668, EPSG:25830",
       "note": "Muestras remuestreadas en la reconstrucción local. CC BY 4.0, obra derivada. El vuelo es de 2015: no documenta el acabado ni la cota final de la obra recibida en 2026.",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "teatro-proyecto-pasarela-04a",
+      "title": "Zona 04-A · pasarela posterior bajo la cávea",
+      "author": "Ayuntamiento de Sagunto · expediente 8/25-C",
+      "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC%2Fd4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq%2Fr%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D",
+      "type": "planos oficiales de ejecución",
+      "year": 2023,
+      "locator": "D06-II, láminas EP.01 y EP.06, pp. 1 y 6 del PDF",
+      "note": "Planta y sección de la pasarela posterior, distinta de la salida oeste. El registro y el encuentro con el terreno son interpretativos; no acreditan el acceso físico.",
       "accessed": "2026-12-11"
     }
   ],

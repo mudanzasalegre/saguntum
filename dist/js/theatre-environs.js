@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../assets/vendor/three.core.js';
 
 // Immediate setting of the theatre, in its registered local metre frame.
 // These OSM traces are a compact extract of cartography.json (2026-11-19),
@@ -126,6 +126,42 @@ export function theatreWestPassageDesign(){
   return{low,gate,length,stations,sourceRise,sourceHorizontal,get,rise,station,ww,datum:Z08_DATUM-Z08_BASE};
 }
 
+// EP.06 projects a separate metal passage below the south edge of the
+// upper seating. The metric tie is an interpreted fit to the existing MDT,
+// not a measured level of the received works. Preserve relative section.
+const Z04A_DATUM=104.792;
+function theatreRearDeckA(){
+ const a=[-4.73,40.44],b=[6.51,40.32],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz),ux=dx/length,uz=dz/length,nx=-uz,nz=ux;
+ const station=(x,z)=>({u:(x-a[0])*ux+(z-a[1])*uz,v:(x-a[0])*nx+(z-a[1])*nz});
+ const point=(u,v)=>[a[0]+u*ux+v*nx,a[1]+u*uz+v*nz];
+ const stations=[0,3.56,6.27,11.24].map(t=>t*length/11.24);
+ const relative=[-.42,0,0,-.61];
+ function rise(u){
+  const q=clamp(u,0,length),i=Math.max(1,stations.findIndex(t=>t>=q));
+  return THREE.MathUtils.lerp(relative[i-1],relative[i],(q-stations[i-1])/(stations[i]-stations[i-1]));
+ }
+ function width(u){return THREE.MathUtils.lerp(1.20,1.10,clamp(u/length,0,1));}
+ return{a,b,length,point,station,stations,relative,rise,width};
+}
+const Z04A=theatreRearDeckA();
+function theatreRearGroundA(x,z,raw,base){
+ if(x<-9.4||x>8||z<38.4||z>44)return raw;
+ const {u,v}=Z04A.station(x,z),l=Z04A.length;
+ // Only inside the documented recess. The roadside beyond the narrow
+ // pre-existing parapet does not move. The opening profile is interpretive.
+ const lateral=1-z08Smooth(Math.abs(v),.90,1.85);
+ const end=z08Smooth(u,.04,1.4)*(1-z08Smooth(u,l-1.4,l-.04));
+ const central=z08Smooth(u,0,2.1)*(1-z08Smooth(u,l-2.1,l));
+ const limit=Z04A_DATUM+(base-Z08_BASE)+Z04A.rise(u)-(.19+.43*central);
+ const g=THREE.MathUtils.lerp(raw,Math.min(raw,limit),lateral*end);
+ // At the two shoulders the road-side face remains a retaining edge, not
+ // a bank of soil crossing the metal tread. Keep the centreline grade intact.
+ const right=z08Smooth(v,.06,.36)*(1-z08Smooth(v,1.66,2.52));
+ const t0=z08Smooth(u,-2.25,-.65)*(1-z08Smooth(u,.56,2.25));
+ const t1=z08Smooth(u,l-1.95,l-.56)*(1-z08Smooth(u,l+.65,l+2.25));
+ return THREE.MathUtils.lerp(g,Math.min(g,limit-.39),right*Math.max(t0,t1));
+}
+
 export const theatreEnvironsRoadIds=new Set(PATHS.map(p=>p.id));
 export const theatreEnvironsSourceData={frame:SOURCE_FRAME,paths:PATHS,walls:WALLS,adjacentRoads:ADJACENT_ROADS,canopies:CANOPIES,vegetationCoverage:VEGETATION_COVERAGE,rockBeds:ROCK_BEDS};
 export const theatreEnvironsSources=[
@@ -159,7 +195,7 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
  const componentKinds={
   'entorno-accesos':'paths','entorno-contencion':'walls','entorno-roca':'natural',
   'entorno-arbolado':'vegetation','entorno-matorral':'vegetation',
-  'entorno-pasarela-oeste':'paths','entorno-pasarela-oeste-defensas':'furniture','entorno-pasarela-oeste-escalera':'paths'
+  'entorno-murete-04a':'walls','entorno-pasarela-trasera-a':'paths','entorno-pasarela-trasera-a-defensas':'furniture','entorno-pasarela-oeste':'paths','entorno-pasarela-oeste-defensas':'furniture','entorno-pasarela-oeste-escalera':'paths'
  };
  const ranges=new Map(),counts=new Map(),snapshots=new WeakMap(),environsBounds=new THREE.Box3();
  const pathPolygons=[],solidPolygons=[],treeExclusions=[],vegetationExclusions=[],qa={
@@ -316,6 +352,85 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   qa.westAccess08={label:'Paso exterior oeste · pasarela de la zona 08',low,gate,clearWidth:ww,planLength:14.95,modelLength:length,designRises:sourceRise,designHorizontal:sourceHorizontal,meshGroundDatum:'ICV pre-work MDT and EP.11 relative section, not as-built',connectionCertified:false,
    modelDatum:datum,stoneSteps,lowerSill:[near,far],ends:[0,length].map(u=>({local:get(u,0),deck:datum+rise(u),ground:theatreWestGround(...get(u,0),ground(...get(u,0))+base,base)-base})),slopeReference:'EP.11 Section BB; D01 p46 of PDF for material. No trace of temporary wooden decking.'};
  }
+ // Zona 04-A: a narrow consecutive pair of ramps and a level span,
+ // documented as a replacement of the prior timber boards. It does not
+ // connect to the vaulted west exit or define a public navigation route.
+ {
+  const part='entorno-pasarela-trasera-a',guard='entorno-pasarela-trasera-a-defensas';
+  const {a,b,length,point,stations,relative,rise,width}=Z04A,datum=Z04A_DATUM-Z08_BASE;
+  const edge=(u,side,y)=>{const[x,z]=point(u,side);return[x,y,z];};
+  const deck=[],grate=[],rail=[],supports=[];
+  function strip(out,u0,u1,v0,v1,w0,w1,y0,y1,t){
+   const a=edge(u0,v0,y0),b=edge(u1,v1,y1),c=edge(u1,w1,y1),d=edge(u0,w0,y0),
+    A=edge(u0,v0,y0-t),B=edge(u1,v1,y1-t),C=edge(u1,w1,y1-t),D=edge(u0,w0,y0-t);
+   quad(out,a,d,c,b);quad(out,A,B,C,D);quad(out,a,b,B,A);quad(out,d,D,C,c);quad(out,a,A,D,d);quad(out,b,c,C,B);
+  }
+  for(let i=1;i<stations.length;i++){
+   const u0=stations[i-1],u1=stations[i],w0=width(u0)/2,w1=width(u1)/2,y0=datum+relative[i-1],y1=datum+relative[i];
+   strip(deck,u0,u1,-w0,-w1,w0,w1,y0,y1,i===2?.094:.064);
+   for(const side of[-1,1]){
+    const h=side<0?.90:.80,lo=Math.min(side*w0,side*w0-.028),hi=Math.min(side*w1,side*w1-.028);
+    strip(rail,u0,u1,lo,hi,lo+.029,hi+.029,y0+h,y1+h,.029);
+    strip(rail,u0,u1,lo,hi,lo+.024,hi+.024,y0+.074,y1+.074,.023);
+    for(let u=u0+.055;u<u1-.025;u+=.10){
+     const y=datum+rise(u),v=side*width(u)/2;
+     strip(rail,u-.006,u+.006,v-.007,v-.007,v+.007,v+.007,y+h-.018,y+h-.018,h-.065);
+    }
+   }
+   for(let u=u0+.065;u<u1-.04;u+=i===2?.084:.124){
+    const y=datum+rise(u),w=width(u)*.471;
+    strip(grate,u,u+.009,-w,-w,w,w,y+.008,y+.008,.012);
+   }
+  }
+  for(const u of[.87,2.21,3.39,6.36,8.05,9.78,10.64])if(u<length-.07){
+   const d=datum+rise(u);
+   strip(supports,u-.048,u+.048,-width(u)/2,-width(u)/2,width(u)/2,width(u)/2,d-.068,d-.068,.13);
+   for(const v of[-.36,.36]){
+    const [x,z]=point(u,v),floor=theatreRearGroundA(x,z,ground(x,z)+base,base)-base;
+    strip(supports,u-.032,u+.032,v-.045,v-.045,v+.045,v+.045,d-.19,d-.19,Math.max(.26,d-floor+.42));
+   }
+  }
+  raw(part,'contemporary','rail',deck,.90,'fixed');raw(part,'contemporary','rail',grate,.71,'fixed');
+  raw(guard,'contemporary','metal',rail,.93,'fixed');raw(guard,'contemporary','metal',supports,.83,'fixed');
+  plan('entorno-acceso-04a',edgePolygon(a,b,1.16),'path','contemporary',true);
+  qa.rearDeckA={mode:'project profile and pre-work orthophoto; no as-built survey',a,b,datum,stations,relative,widths:[1.20,1.10],asBuiltCertified:false,physicalAccessCertified:false};
+ }
+
+ // Cut-side of the documented roadside parapet, read independently of
+ // the modern metal deck. EP.01 fixes alignment; D01 p34 shows stone face
+ // and coping. Wall course thicknesses are visual interpretations only.
+ {
+  const edge=[[-4.969,41.778],[2.188,41.695],[7.976,41.418]],face=[],coping=[];
+  const bottom=[],top=[];
+  for(let i=1;i<edge.length;i++){
+   const [ax,az]=edge[i-1],[bx,bz]=edge[i],dx=bx-ax,dz=bz-az,len=Math.hypot(dx,dz),nx=-dz/len,nz=dx/len,n=Math.ceil(len/.48);
+   for(let j=0;j<=n;j++){
+    if(i>1&&!j)continue;
+    const u=j/n,x=ax+u*dx,z=az+u*dz;
+    const blend=.032*Math.sin(x*2.7)+.018*Math.cos(x*5);
+    const inner=[x-.15*nx,z-.15*nz],outer=[x+.23*nx,z+.23*nz];
+    // Grade taken on the road side of the foundation, not below the deck.
+    const crown=ground(x+.45*nx,z+.45*nz)+.12+blend;
+    const foot=theatreRearGroundA(...inner,ground(...inner)+base,base)-base-.30;
+    bottom.push([inner,outer,Math.min(foot,crown-.50)]);
+    top.push([inner,outer,crown]);
+   }
+  }
+  for(let i=1;i<top.length;i++){
+   const at=(p,side,y)=>[p[side][0],y,p[side][1]],
+    a=top[i-1],b=top[i],c=bottom[i-1],d=bottom[i];
+   // Inward and road-side faces, with joined top strip and buried footing.
+   quad(face,at(a,0,a[2]-.07),at(b,0,b[2]-.07),at(d,0,d[2]),at(c,0,c[2]));
+   quad(face,at(b,1,b[2]-.07),at(a,1,a[2]-.07),at(c,1,c[2]),at(d,1,d[2]));
+   quad(coping,at(a,0,a[2]),at(a,1,a[2]),at(b,1,b[2]),at(b,0,b[2]));
+   quad(coping,at(a,0,a[2]-.07),at(a,0,a[2]),at(b,0,b[2]),at(b,0,b[2]-.07));
+   quad(coping,at(b,1,b[2]-.07),at(b,1,b[2]),at(a,1,a[2]),at(a,1,a[2]-.07));
+  }
+  raw('entorno-murete-04a','mixed','passageMasonry',face,.87,'fixed');
+  raw('entorno-murete-04a','mixed','limestone',coping,.85,'fixed');
+  plan('borde-calzada-04a',edge,'wall','mixed',false);
+  qa.rearRimA={plan:edge,source:'EP.01 alignment and D01 p34 photographs',retainsRoadGrade:true,measuredCourseHeights:false,minFootLocal:Math.min(...bottom.map(v=>v[2])),maxCopingLocal:Math.max(...top.map(v=>v[2]))};
+ }
  // Only separately mapped external retaining lines are included. Their tops
  // follow the existing slope; all unrecorded wall dimensions are estimates.
  for(const wall of WALLS){
@@ -399,7 +514,7 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   qa,environsBounds,componentKinds,componentIds:Object.keys(componentKinds),vegetationComponents:['entorno-arbolado','entorno-matorral'],
   roadIds:theatreEnvironsRoadIds,vegetationExclusions,vegetationCoverage,treeExclusions,pathPolygons,solidPolygons,
   claims:[...pathPolygons,...solidPolygons],propMask:{paths:pathPolygons,solids:solidPolygons,vegetation:vegetationExclusions},
-  surfaceHeight:(x,z,raw)=>{const p=toLocal(x,z);return theatreWestGround(p.x,p.z,raw,base);},bindGround,sources:theatreEnvironsSources,
+  surfaceHeight:(x,z,raw)=>{const p=toLocal(x,z);return theatreRearGroundA(p.x,p.z,theatreWestGround(p.x,p.z,raw,base),base);},bindGround,sources:theatreEnvironsSources,
   architectureClear:(x,z,margin=0)=>{const p=toLocal(x,z);return architectureClear(p.x,p.z,margin);}
  };
  return api;
