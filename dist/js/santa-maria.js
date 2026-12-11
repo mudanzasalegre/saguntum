@@ -24,7 +24,7 @@ const COMPONENTS={
  'santa-maria-portada-principal':['portada-principal','muro-occidental'],
  'santa-maria-naves':['pilares','arcadas','pavimento','bancos'],
  'santa-maria-bovedas':['nervios','bovedas','boveda-abside','revestimiento-bovedas','revestimiento-abside'],
- 'santa-maria-capillas':['capillas','pilares-capillas','cupula'],
+ 'santa-maria-capillas':['capillas','pilares-capillas','cupula','linterna-epistola'],
  'santa-maria-abside':['abside','traceria-abside','contrafuertes-abside'],
  'santa-maria-contrafuertes':['puentes-agua','contrafuertes','gargolas'],
  'santa-maria-campanario':['campanario-base','campanario','campanas','corona-hierro'],
@@ -60,6 +60,9 @@ const MATERIALS={
  orlaAltar:{color:'#e4dfd4',roughness:.96,map:'orlaAltar',transparent:true,alphaTest:.47},
  pañoTalla:{color:'#c7b598',roughness:.94},
  calCabecera:{color:'#f0ece1',roughness:.95},
+ blauLlanterna:{color:'#40515f',roughness:.48,metalness:.04},
+ relleuLlanterna:{color:'#58707c',roughness:.55},
+ buitLlanterna:{color:'#847760',roughness:.94},
  sillarNaves:{color:'#dedbd0',roughness:.97,map:'sillarNaves'},
  dovelaNaves:{color:'#8d8980',roughness:.94},
  fileteCabecera:{color:'#b49a65',roughness:.84,metalness:.06},
@@ -248,7 +251,45 @@ function shapeMesh(b,k,s,x,y,z,depth=.7,yaw=0,tint=1,openFloorY=null){
   const keep=[],p=g.attributes.position;for(let i=0;i<p.count;i+=3)if(![0,1,2].every(j=>Math.abs(p.getY(i+j)-openFloorY)<1e-5))keep.push(i,i+1,i+2);
   const trimmed=new THREE.BufferGeometry();for(const[name,a]of Object.entries(g.attributes)){const out=[];for(const i of keep)for(let j=0;j<a.itemSize;j++)out.push(a.array[i*a.itemSize+j]);trimmed.setAttribute(name,new THREE.Float32BufferAttribute(out,a.itemSize));}g.dispose();g=trimmed;
  }
- const m=new THREE.Matrix4().makeRotationY(yaw);m.setPosition(x,y,z);b.geom(k,g,m,tint);g.dispose();
+ const m=new THREE.Matrix4().makeRotationY(yaw);m.setPosition(x,y,z);
+ const [part,period,kind]=k.split('|');
+ const split=(part==='arcadas'||part==='capillas')&&kind==='sillarNaves'&&Math.abs(Math.cos(yaw))<.00001
+  ? (part==='arcadas'?22.53:16.05)-y : null;
+ if(split!==null){
+  // The outside face of the interior arcade continues above the aisle
+  // roof as a clerestory. Restore its exterior masonry exactly there.
+  const inside=[],outside=[],p=g.attributes.position,n=g.attributes.normal;
+  const clip=(poly,h,up)=>{
+   const q=[];const keep=val=>up?val>=h:val<=h;
+   for(let j=0;j<poly.length;j++){
+    const a=poly[(j+poly.length-1)%poly.length],e=poly[j],aIn=keep(a[1]),eIn=keep(e[1]);
+    if(aIn!==eIn){const t=(h-a[1])/(e[1]-a[1]);q.push([a[0]+(e[0]-a[0])*t,h,a[2]+(e[2]-a[2])*t]);}
+    if(eIn)q.push(e);
+   }
+   return q;
+  };
+  const emit=(out,poly)=>{
+   for(let j=1;j+1<poly.length;j++){
+    const A=new THREE.Vector3(...poly[0]),B=new THREE.Vector3(...poly[j]),C=new THREE.Vector3(...poly[j+1]);
+    if(B.clone().sub(A).cross(C.clone().sub(A)).lengthSq()>1e-14)out.push(...poly[0],...poly[j],...poly[j+1]);
+   }
+  };
+  for(let i=0;i<p.count;i+=3){
+   const pts=Array.from({length:3},(_,j)=>[p.getX(i+j),p.getY(i+j),p.getZ(i+j)]);
+   const front=n.getZ(i)*Math.sign(x)*Math.sign(Math.sin(yaw))>.99;
+   if(front&&pts.some(p=>p[1]>split)){
+    emit(outside,clip(pts,split,true));emit(inside,clip(pts,split,false));
+   }else if(n.getY(i)>.99&&pts[0][1]>split){
+    emit(outside,pts);
+   }else emit(inside,pts);
+  }
+  for(const [positions,key]of[[inside,k],[outside,b.key(part+'-cara-exterior',period,'stone')]]){
+   if(!positions.length)continue;
+   const tmp=new THREE.BufferGeometry();tmp.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+   tmp.computeVertexNormals();b.geom(key,tmp,m,tint);tmp.dispose();
+  }
+ }else b.geom(k,g,m,tint);
+ g.dispose();
 }
 function arch(w,h,pointed=true){
  const r=w/2,spring=pointed?h-w*.78:h-r,p=[[-r,0],[-r,spring]];
@@ -762,12 +803,77 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
   b.box(K('contrafuertes','mixed','stone'),outer,9.3,z,1.35,18.6,1.1);b.box(K('contrafuertes','modern','trim'),outer,18.78,z,1.6,.35,1.35);b.cylinder(K('contrafuertes','modern','trim'),outer,19.3,z,.14,.3,.7,6);
   b.beam(K('puentes-agua','mixed','trim'),[inner,24.3,z],[outer,18.4,z],.12);b.box(K('gargolas','mixed','stone'),outer+side*.65,17.95,z,1.1,.25,.32,0,.8);
  }
- // The north-west chapel's documented blue-tiled octagonal dome. Decoration
- // and imagery are omitted; the dome is an approximate external envelope.
- const domeX=10.2,domeZ=-21.2; b.cylinder(K('cupula','modern','stone'),domeX,19.6,domeZ,3.2,3.2,1.25,8);
- const dome=[],r=3.24;for(let i=0;i<32;i++)for(let j=0;j<12;j++){const a=i*TAU/32,aa=(i+1)*TAU/32,t=j*PI/24,tt=(j+1)*PI/24,P=(u,v)=>[domeX+r*Math.cos(v)*Math.cos(u),20.2+3.4*Math.sin(v),domeZ+r*Math.cos(v)*Math.sin(u)];quad(dome,P(a,t),P(aa,t),P(aa,tt),P(a,tt));}b.raw(K('cupula','modern','blue'),dome);
- for(let i=0;i<16;i++){const a=i*TAU/16;let prev;for(let j=0;j<=16;j++){const t=j*PI/32,p=[domeX+r*Math.cos(t)*Math.cos(a),20.25+3.4*Math.sin(t),domeZ+r*Math.cos(t)*Math.sin(a)];if(prev)b.beam(K('cupula','modern','trim'),prev,p,.045,.74);prev=p;}}
- b.cylinder(K('cupula','modern','trim'),domeX,24.1,domeZ,.44,.55,1.0,8);b.cylinder(K('cupula','modern','blue'),domeX,24.85,domeZ,0,.65,.65,8);
+ // Both tiled lanterns are distinguishable in registered PNOA flights;
+ // the 2025 true ortho supports the south footprint, grading north shadow
+ // as weaker evidence. Only the north side retains its existing anchor.
+ const roofAtLantern=(x,side)=>side==='evangelio'
+  ?22.5+(16.9-22.5)*(x-6.15)/(14.4-6.15)
+  :16.9+(22.5-16.9)*(x+16.5)/(-8.55+16.5);
+ const feetLanterns=[
+  {id:'cupula',side:'evangelio',x:10.20,z:-21.20,r:1.26,h:3.53,form:'ball'},
+  {id:'linterna-epistola',side:'epistola',x:-10.28,z:-18.05,r:1.22,h:3.51,form:'cross'}
+ ];
+ for(const {id,side,x,z,r,h,form}of feetLanterns){
+  const level=roofAtLantern(x,side);const stone=K(id,'modern','stone'),trim=K(id,'modern','trim');
+  const glaze=K(id,'modern','blauLlanterna'),ridge=K(id,'modern','relleuLlanterna'),niche=K(id,'modern','buitLlanterna'),metal=K(id,'modern','metal');
+  const at=(a,rad,y)=>[x+Math.sin(a)*rad,y,z+Math.cos(a)*rad],baseTop=level+.72,drumTop=level+1.93;
+  const bath=[];
+  for(let i=0;i<8;i++){
+   const a=PI/8+i*PI/4,beta=a+PI/4,A=at(a,r,baseTop),B=at(beta,r,baseTop);
+   quad(bath,[A[0],roofAtLantern(A[0],side)-.055,A[2]],[B[0],roofAtLantern(B[0],side)-.055,B[2]],B,A);
+  }
+  b.raw(stone,bath,.93);
+  b.cylinder(trim,x,baseTop+.062,z,r*1.04,r*1.08,.124,8);
+  b.cylinder(stone,x,(baseTop+drumTop)/2+.018,z,r*.84,r*.92,drumTop-baseTop,8,.95);
+  for(let i=0;i<4;i++){
+   const a=i*PI/2+PI/8; // the four major faces of the octagonal drum
+   const c=Math.cos(a),s=Math.sin(a),rFace=r*.845,fx=x+s*rFace,fz=z+c*rFace;
+   // Recesses read as dark and shallow. No unverified open window through the roof.
+   shapeMesh(b,niche,path(arch(r*.47,.65,false)),fx,baseTop+.22,fz,.028,a,.91);
+   ring(b,trim,{x:fx+s*.022,z:fz+c*.022,y:baseTop+.19,w:r*.49,h:.69,yaw:a,
+    pointed:false,openBase:true,t:.060,d:.059});
+   for(const u of[-r*.29,r*.29]){
+    const [px,pz]=onFace(fx,fz,a,u,.030);
+    b.box(trim,px,baseTop+.54,pz,.094,.82,.14,a);
+    for(const [dy,w]of[[.16,.135],[.94,.139]])b.box(trim,px,baseTop+dy,pz,w,.107,.18,a);
+   }
+  }
+  b.cylinder(trim,x,drumTop-.043,z,r*1.04,r*.91,.15,8);
+  b.cylinder(trim,x,drumTop+.071,z,r*1.12,r*1.04,.094,8);
+  const t0=drumTop+.105,t1=level+h-.22;
+  const surface=(a,t)=>{
+   const cap=Math.pow(Math.cos(t*PI/2),.78);
+   const rip=.995+.032*Math.cos(16*a)*(1-t*.58);
+   return at(a,r*(1.105*cap+.038*t)*rip,t0+(t1-t0)*t);
+  };
+  // Broad glazed blue courses and raised seams with subdued tonal variation.
+  for(let j=0;j<12;j++){
+   const row=[];
+   for(let i=0;i<48;i++){
+    const a=TAU*i/48,beta=TAU*(i+1)/48;
+    quad(row,surface(a,j/12),surface(beta,j/12),surface(beta,(j+1)/12),surface(a,(j+1)/12));
+   }
+   b.raw(glaze,row,.86+.13*noise(j*9+(side==='epistola'?253:41)));
+  }
+  for(let i=0;i<16;i++){
+   const a=TAU*i/16;
+   for(let j=0;j<14;j++){
+    const A=surface(a,j/14),B=surface(a,(j+1)/14);A[1]+=.019;B[1]+=.019;
+    b.beam(ridge,A,B,.020*(1-j/26),.84+i%4*.041,5);
+   }
+  }
+  b.cylinder(trim,x,t1+.032,z,.116,.153,.14,10);
+  if(form==='cross'){
+   b.cylinder(metal,x,t1+.226,z,.021,.028,.33,7);
+   b.beam(metal,[x-.123,t1+.286,z],[x+.123,t1+.286,z],.022,1,7);
+  }else{
+   const sphere=new THREE.SphereGeometry(.100,10,7);
+   b.geom(metal,sphere,new THREE.Matrix4().makeTranslation(x,t1+.175,z));sphere.dispose();
+  }
+ }
+ qa.roofLanterns=feetLanterns.map(({id,side,x,z,r,h})=>({id,side,x,z,r,h,
+  base:roofAtLantern(x,side),dimensionStatus:'Plan visually registered from two PNOA flights and ICV; height and moulding inferred, not surveyed.',
+  documentary:['Cabrera 1987','PNOA 2021/2024','ICV 2025']}));
 
  // West front: the photographs show a tall, flat-topped central screen and
  // stepped lateral wings. Its outline does not follow the six roof pitches.
@@ -1106,7 +1212,7 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  qa.interiorCameras=Object.entries(interiorViews).map(([id,view])=>({id,...view,sectionRequired:false,metricStatus:'Authored within modelled free space; not a surveyed visitor route.'}));
  let selected=null,readingMode='materials',sectionOpen=false,ground=heightAt;
  const markerGeo=new THREE.BufferGeometry(),markerMat=new THREE.LineBasicMaterial({color:'#85d5c8',transparent:true,opacity:.9}),marker=new THREE.Line(markerGeo,markerMat);marker.name='Parada seleccionada de Santa María';marker.visible=false;marker.userData.selectionHelper=true;group.add(marker);resources.materials.push(markerMat);resources.geometries.push(markerGeo);
- const sectionRemoved=new Set(['cubiertas','remates-cubierta','cierres-cubierta','bovedas','bovedas-laterales','bovedas-capillas','boveda-abside','revestimiento-bovedas','revestimiento-abside','muro-norte','muro-occidental','portada-norte','portada-principal','cupula']);
+ const sectionRemoved=new Set(['cubiertas','remates-cubierta','cierres-cubierta','bovedas','bovedas-laterales','bovedas-capillas','boveda-abside','revestimiento-bovedas','revestimiento-abside','muro-norte','muro-occidental','portada-norte','portada-principal','cupula','linterna-epistola']);
  function applyMaterials(){
   const focus=selected?focuses[selected]:null;
   for(const mesh of meshes){
