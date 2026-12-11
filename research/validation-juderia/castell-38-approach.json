@@ -1,0 +1,116 @@
+{
+  "baseline": "363afb423e8329f3a8120c2090469ead1523d394",
+  "mode": "Native browser Worker on identical fixed OpenGL cameras; interactive screenshot is a separate verification",
+  "samePavementRaster": true,
+  "pavement": {
+    "width": 438,
+    "height": 675,
+    "metres": 0.32,
+    "coverage": 28561,
+    "triangles": 3434,
+    "left": 3337,
+    "top": -673,
+    "hash": "bea2a663cea5d4d54433c3887a2ba835c9717883be7b2dd3d2b63d42aa57df0c"
+  },
+  "fixedCamera": {
+    "eye": [
+      3454.8,
+      65.5,
+      -556.49
+    ],
+    "target": [
+      3448.5,
+      65.88,
+      -554.73
+    ],
+    "fov": 42
+  },
+  "workerFocus": {
+    "before": [
+      null,
+      null,
+      null
+    ],
+    "after": [
+      {
+        "name": "Caserío · castell38-frente · plaster",
+        "faces": 434,
+        "min": [
+          3447.7609528191397,
+          62.71641159057617,
+          -556.9060870238868
+        ],
+        "max": [
+          3449.324573533448,
+          69.01167297363281,
+          -552.530612460397
+        ]
+      },
+      {
+        "name": "Caserío · castell38-frente · wood",
+        "faces": 80,
+        "min": [
+          3448.2638527555027,
+          63.358558654785156,
+          -555.5550280223177
+        ],
+        "max": [
+          3448.8775420460656,
+          67.35938262939453,
+          -553.832506920899
+        ]
+      },
+      {
+        "name": "Caserío · castell38-frente · iron",
+        "faces": 164,
+        "min": [
+          3448.491599549917,
+          64.10855865478516,
+          -555.0410615341087
+        ],
+        "max": [
+          3448.737075219953,
+          64.90855407714844,
+          -554.3520546151354
+        ]
+      }
+    ]
+  },
+  "interactiveSim": {
+    "report": {
+      "castell38": {
+        "eye": [
+          3455.031234347358,
+          65.51599161651556,
+          -556.5073741241144
+        ],
+        "loaded": [
+          "6_-2",
+          "7_-2",
+          "6_-1",
+          "7_-1",
+          "6_-3",
+          "5_-2",
+          "7_-3",
+          "8_-2",
+          "8_-1",
+          "6_0"
+        ],
+        "meshes": [
+          {
+            "visible": true,
+            "count": 348519
+          }
+        ],
+        "backend": "webgl2",
+        "roads": true,
+        "pending": 6,
+        "juderia": "patrimonial",
+        "heritageFailures": {},
+        "castell38": false
+      }
+    },
+    "errors": []
+  },
+  "unchangedAtlasJavaScript": true
+}
