@@ -67,3 +67,5 @@ Esta es una maqueta documentada, no un levantamiento topográfico o fotogramétr
 ## Seguimiento de la visita 02
 
 - [Piedra de la puerta del Almudín](sagunto-miniatura/visita02-almudin-portada.md): dovelas, clave y revestimiento del hueco, con el porche y el recorrido conservados.
+
+- [Fachada del nº 16](sagunto-miniatura/visita02-plaza-mayor-16.md): dos balcones, carpintería de madera y un hueco alto junto al alero.

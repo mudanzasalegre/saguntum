@@ -22,6 +22,7 @@ const DEFS={
  rose:{color:'#dca797',roughness:.98,map:'plaster'},orange:{color:'#b95736',roughness:.98,map:'plaster'},
  grey:{color:'#c2beb0',roughness:.98,map:'plaster'},terrace:{color:'#bfb3a2',roughness:.99},
  tiles:{color:'#b88d72',roughness:.96,map:'tiles'},wood:{color:'#74513c',roughness:.91,map:'wood'},
+ honeyWood:{color:'#9a613d',roughness:.89,map:'wood'},
  darkWood:{color:'#453b30',roughness:.93,map:'wood'},metal:{color:'#333e38',roughness:.57,metalness:.52},
  glass:{color:'#314b4b',roughness:.32,metalness:.12},shadow:{color:'#5b554a',roughness:1},
  paving:{color:'#a79d8c',roughness:.98,map:'paving'},plate:{color:'#e8e4d4',roughness:.9,map:'plate'}
@@ -36,7 +37,9 @@ const FACADES={
  '844866517':{number:13,page:137,colour:'plaster',h:10.65,storeys:2,cols:2,support:'pilaster',bays:1,roof:'tiles',balcony:'separate',attic:4,period:'mixed'},
  '844866518':{number:14,page:136,colour:'plaster',h:9.15,storeys:2,cols:2,support:'stone',bays:1,roof:'tiles',balcony:'continuous',attic:3,period:'mixed'},
  '844866519':{number:15,page:135,colour:'grey',h:15.25,storeys:4,cols:3,support:'pilaster',bays:2,roof:'flat',balcony:'modern',crossArch:'pointed',period:'contemporary'},
- 'core-3459612YJ3935G':{number:16,page:134,colour:'plaster',h:10.85,storeys:3,cols:1,support:'stone',bays:1,roof:'tiles',balcony:'separate',crossArch:'pointed',period:'mixed'},
+ // Nº16: two balcony doors and the much shorter opening below the eaves.
+ // Joanbanjo, 2018-04-09, and PEP p134. No measured elevation is available.
+ 'core-3459612YJ3935G':{number:16,page:134,colour:'plaster',upperColour:'limewhite',upperJoinery:'honeyWood',shortEavesWindow:true,h:10.85,storeys:3,cols:1,support:'stone',bays:1,roof:'tiles',balcony:'separate',crossArch:'pointed',period:'mixed'},
  'core-3459611YJ3935H':{number:17,page:133,colour:'orange',upperColour:'orange',h:11.05,storeys:3,cols:1,support:'stone',bays:1,roof:'tiles',balcony:'separate',almudin:true,crossArch:'lowered',period:'mixed'},
  '844866524':{number:5,page:179,colour:'ochre',h:9.85,storeys:2,cols:2,support:'doric',bays:2,roof:'tiles',balcony:'separate',attic:3,period:'mixed'},
  '844866522':{number:3,page:180,colour:'plaster',h:9.85,storeys:2,cols:3,support:'doric',bays:2,roof:'tiles',balcony:'separate',attic:3,period:'mixed'},
@@ -86,7 +89,7 @@ class Batch{
   const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(m),kind=key.split('|')[2];
   for(let i=0;i<p.count;i++){
    v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);
-   const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=kind==='tiles'?2.8:kind==='wood'||kind==='darkWood'?1.4:kind==='paving'?2.6:4;
+   const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=kind==='tiles'?2.8:kind==='wood'||kind==='darkWood'||kind==='honeyWood'?1.4:kind==='paving'?2.6:4;
    a.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);a.c.push(tint,tint,tint);
   }if(g!==geo)g.dispose();
  }
@@ -161,9 +164,21 @@ function railing(b,K,f,x,y,z,w,depth=.55){
  f.box(b,K('metal'),x,y+.95,z,w,.045,.045);f.box(b,K('metal'),x,y+.12,z,w,.035,.035);const n=Math.max(3,Math.round(w/.15));for(let i=0;i<=n;i++)f.box(b,K('metal'),x-w/2+i*w/n,y+.53,z,.023,.85,.026);
  for(const s of[-1,1]){f.box(b,K('metal'),x+s*w/2,y+.95,z-depth/2,.04,.04,depth);for(let i=0;i<=3;i++)f.box(b,K('metal'),x+s*w/2,y+.53,z-depth+i*depth/3,.024,.85,.024);}
 }
-function windowDetail(b,K,f,{x,y,w=1.05,h=1.65,balcony=false,shutters=false,arched=false,continuous=false,paintedBands=false}){
+function windowDetail(b,K,f,{x,y,w=1.05,h=1.65,balcony=false,shutters=false,arched=false,continuous=false,paintedBands=false,joinery=null,lowEaves=false}){
+ const wood=K(joinery||'darkWood'),frameWidth=lowEaves?.063:.09,railHeight=lowEaves?.07:.11;
  const holes=arched?arch(w,h,'lowered'):rect(w,h);shape(b,K('glass'),holes.map(([u,v])=>[u+x,v+y]),f,0,-.20,.025);
- f.box(b,K('darkWood'),x-w/2+.055,y+h/2,-.08,.09,h,.16);f.box(b,K('darkWood'),x+w/2-.055,y+h/2,-.08,.09,h,.16);f.box(b,K('darkWood'),x,y+.055,-.08,w,.11,.16);f.box(b,K('darkWood'),x,y+h-.055,-.08,w,.11,.16);f.box(b,K('darkWood'),x,y+h/2,-.015,.047,h,.045);f.box(b,K('darkWood'),x,y+h*.52,-.015,w,.04,.045);
+ const inset=lowEaves?.0415:.055;
+ f.box(b,wood,x-w/2+inset,y+h/2,-.08,frameWidth,h,.16);f.box(b,wood,x+w/2-inset,y+h/2,-.08,frameWidth,h,.16);
+ f.box(b,wood,x,y+(lowEaves?.035:.055),-.08,w,railHeight,.16);f.box(b,wood,x,y+h-(lowEaves?.035:.055),-.08,w,railHeight,.16);
+ f.box(b,wood,x,y+h/2,-.015,.047,h,.045);
+ if(!lowEaves)f.box(b,wood,x,y+h*.52,-.015,w,.04,.045);
+ if(joinery){
+  // Its plain rendered reveals are already cut into the wall. Keep the
+  // projecting stone lintels of other properties off this narrow front.
+  f.box(b,K('trim'),x,y-.045,.12,w+.12,.075,.27);
+  if(balcony&&!continuous){f.box(b,K('trim'),x,y-.105,.265,w+.38,.105,.60);railing(b,K,f,x,y-.045,.54,w+.31,.39);}
+  return;
+ }
  f.box(b,K('trim'),x,y-.09,.12,w+.30,.15,.42);
  const band=paintedBands?K('limeband'):K('trim'),z=paintedBands ? .213 : .10,d=paintedBands ? .01 : .15;
  for(const s of[-1,1])f.box(b,band,x+s*(w/2+.065),y+h/2,z,.13,h+.12,d);
@@ -222,9 +237,12 @@ export function createPlazaMayor({record,project,heightAt=()=>0,visitData,contex
    if(isFront&&!secondary){
     const holes=[],windows=[];
     for(let level=0;level<spec.storeys;level++)for(let n=0;n<columns;n++){
-     const wide=spec.balcony==='modern',w=wide?Math.min(1.8,len/columns-.42):Math.min(1.03,len/columns-.56),h=wide?Math.min(1.65,storey-.45):Math.min(level===0?1.85:1.6,storey-.56),x=len*((spec.upperAxes?.[n]??(n+.5)/columns)-.5),y=gh+level*storey+.55;
+     const wide=spec.balcony==='modern',lowEaves=!!spec.shortEavesWindow&&level===spec.storeys-1,
+      w=wide?Math.min(1.8,len/columns-.42):Math.min(lowEaves?.76:1.03,len/columns-.56),
+      h=lowEaves?.72:wide?Math.min(1.65,storey-.45):Math.min(level===0?1.85:1.6,storey-.56),
+      x=len*((spec.upperAxes?.[n]??(n+.5)/columns)-.5),y=lowEaves?top-h-.39:gh+level*storey+.55;
      if(y+h>top-.25)continue;const arched=spec.archedWindows&&level===1;
-     holes.push((arched?arch(w,h,'lowered'):rect(w,h)).map(([u,v])=>[u+x,v+y-gh]));openingAxes.push(x/len+.5);windows.push({x,y,w,h,arched,paintedBands:spec.paintedBands,balcony:level<2,continuous:spec.balcony==='modern'||(spec.balcony==='continuous'&&(!spec.continuousLevels||spec.continuousLevels.includes(level))),shutters:spec.number===2||spec.number===5});
+     holes.push((arched?arch(w,h,'lowered'):rect(w,h)).map(([u,v])=>[u+x,v+y-gh]));openingAxes.push(x/len+.5);windows.push({x,y,w,h,arched,joinery:spec.upperJoinery,lowEaves,paintedBands:spec.paintedBands,balcony:level<2,continuous:spec.balcony==='modern'||(spec.balcony==='continuous'&&(!spec.continuousLevels||spec.continuousLevels.includes(level))),shutters:spec.number===2||spec.number===5});
     }
     if(spec.attic){const y=top-.68;for(let n=0;n<spec.attic;n++){const x=-len/2+(n+.5)*len/spec.attic;holes.push(rect(.32,.29,x,y-gh));f.box(b,K('shadow'),x,y+.145,-.22,.32,.29,.035);}}
     shape(b,K(upper),rect(len,top-gh),f,gh,0,.42,holes);for(const win of windows)windowDetail(b,K,f,win);
