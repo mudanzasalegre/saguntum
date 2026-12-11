@@ -103,6 +103,55 @@ function subdivide(a,b,c,callback,maxEdge=2.5,depth=0){
  const i=lengths.indexOf(long),v=[a,b,c],u=v[i],w=v[(i+1)%3],opposite=v[(i+2)%3],m={x:(u.x+w.x)/2,z:(u.z+w.z)/2};subdivide(u,m,opposite,callback,maxEdge,depth+1);subdivide(m,w,opposite,callback,maxEdge,depth+1);
 }
 
+// Rams 1, Catastro 3557210YJ3935H (30 June 2014); ICV door 707620.
+ // Fix this surveyed edge only. The other doorway in the same picture is
+ // shown without assigning a street number or a different parcel to it.
+function addRams1Face(b,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part}){
+ if(length<8.8||length>9.2||nx<.20||nz>-.82)return false;
+ const dx=(c.x-a.x)/length,dz=(c.z-a.z)/length,at=(u,y,v)=>[a.x+dx*u+nx*v,y,a.z+dz*u+nz*v];
+ const gy=u=>ground(a.x+dx*u,a.z+dz*u)+.105,light='#e8dfd0',lip='#d5ccbd',dark='#59605a',iron='#a5a193';
+ const cut=(u,w,y,h,arc=false)=>{
+  const l=u-w/2,r=u+w/2,t=y+h;
+  if(!arc)return[[l,y],[r,y],[r,t],[l,t]];
+  const ry=Math.min(w*.55,.60),pts=[[l,y],[r,y],[r,t-ry]];
+  for(let i=1;i<=16;i++){const o=Math.PI*i/16;pts.push([u+Math.cos(o)*w/2,t-ry+Math.sin(o)*ry]);}
+  return pts;
+ };
+ const door=.575*length,window=.739*length,arch=.896*length,small=.784*length,upper=.65*length;
+ const y1=gy(door),y2=gy(arch),yw=gy(window);
+ const hs=[
+  {id:'portal1',loop:cut(door,1.15,y1+.045,2.50),fill:'#65706d',bars:6},
+  {id:'reja',loop:cut(window,1.34,yw+.61,1.43),fill:'#484a43',bars:8},
+  {id:'arco',loop:cut(arch,1.28,y2+.035,2.35,true),fill:'#5d5a50',bars:0},
+  {id:'ventana-alta',loop:cut(upper,.86,eave-2.27,1.18),fill:'#626756',bars:5},
+  {id:'hueco-alto',loop:cut(small,.75,eave-2.11,1.05),fill:'#807668',bars:0}
+ ];
+ if(eave<Math.max(y1,y2,yw)+3.62)return false;
+ const boundary=[[0,ya],[length,yc],[length,eave],[0,eave]],all=[boundary,...hs.map(o=>o.loop)].flat(),V=p=>new THREE.Vector2(...p);
+ const wall=THREE.ShapeUtils.triangulateShape(boundary.map(V),hs.map(o=>o.loop.map(V)));
+ for(const f of wall)b.triangle('plaster',...f.map(i=>at(...all[i],0)),light);
+ for(const o of hs){
+  const ring=o.loop,loop=ring.map(V);
+  for(const f of THREE.ShapeUtils.triangulateShape(loop,[]))b.triangle('wood',...f.map(i=>at(...ring[i],-.16)),o.fill);
+  for(let i=0;i<ring.length;i++){const l=ring[i],r=ring[(i+1)%ring.length];b.quad('plaster',at(...l,0),at(...r,0),at(...r,-.16),at(...l,-.16),i===0?dark:lip);}
+  if(o.bars){
+   const [l,h]=ring[0],r=ring[1][0],top=ring[2][1],front=o.id==='reja'?.049:-.035,angle=-Math.atan2(dz,dx);
+   for(let i=0;i<o.bars;i++){const p=at(l+(r-l)*(i+.5)/o.bars,(h+top)/2,front);b.box('iron',...p,.026,top-h-.05,.024,angle,iron);}
+   for(const t of(o.id==='portal1'?[.04,.47,.52,.96]:[.06,.94])){
+    const p=at((l+r)/2,h+(top-h)*t,front);b.box('iron',...p,r-l-.035,.039,.037,angle,iron);
+   }
+  }
+ }
+ for(const v of[.0,.047]){
+  const h=gy(length/2)+2.96+v;
+  for(let i=0;i<7;i++){
+   const l=length*i/7,r=length*(i+1)/7;
+   b.quad('iron',at(l,h+.035*Math.sin(l),.035),at(r,h+.035*Math.sin(r),.035),at(r,h+.012+.035*Math.sin(r),.035),at(l,h+.012+.035*Math.sin(l),.035),dark);
+  }
+ }
+ (qa.ramsFacades??=[]).push({part,edge:2,portal:'707620',frontLength:length,apertures:hs.map(o=>o.id),sourceDate:'2014-06-30',wallsAndRoofPreserved:true});return true;
+}
+
 export function createJuderiaContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={}}={}){
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.districtOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[];
@@ -122,7 +171,7 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
  const disposeLayer=layer=>{layer.traverse(o=>{if(!o.isMesh)return;const g=resources.geometries.indexOf(o.geometry);if(g>=0)resources.geometries.splice(g,1);o.geometry.dispose();const m=resources.materials.indexOf(o.material);if(m>=0)resources.materials.splice(m,1);o.material.dispose();});layer.clear();};
  const streetBatches=new Map(),batchFor=id=>{if(!streetBatches.has(id))streetBatches.set(id,new Batch());return streetBatches.get(id);};
  function buildBuildings(ground){
-  const batches=new Map();qa.buildings.length=0;stats.sourceHeight=stats.ignHeight=stats.storeyHeight=stats.fallbackHeight=stats.roofCorrections=stats.maximumRoofCorrectionM=0;
+  const batches=new Map();qa.buildings.length=0;qa.ramsFacades=[];stats.sourceHeight=stats.ignHeight=stats.storeyHeight=stats.fallbackHeight=stats.roofCorrections=stats.maximumRoofCorrectionM=0;
   for(const item of sourcePolygons){
    const {record:r,p,holes}=item,id=r.contextComponent||'juderia-caserio-este';if(!batches.has(id))batches.set(id,new Batch());const b=batches.get(id),seed=hash(r.parentId||r.id),area=Math.abs(signedArea(p))-holes.reduce((s,h)=>s+Math.abs(signedArea(h)),0),groundSamples=p.map(q=>ground(q.x,q.z)),reference=median(p.map(q=>heightAt(q.x,q.z)));
    let h=Number.parseFloat(r.height),method='height';if(!(h>0)){h=Number.parseFloat(r.surfaceHeightEstimate);method='IGN';}if(!(h>0)){h=Number.parseFloat(r.levels)*3;method='storeys';}if(!(h>0)){h=8;method='estimate';}h=clamp(h,2.5,28);stats[{height:'sourceHeight',IGN:'ignHeight',storeys:'storeyHeight',estimate:'fallbackHeight'}[method]]++;
@@ -133,6 +182,7 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
    for(const ring of rings)for(let i=0;i<ring.length;i++){
     const a=ring[i],c=ring[(i+1)%ring.length],length=Math.hypot(c.x-a.x,c.z-a.z);if(length<.12)continue;
     const dx=(c.x-a.x)/length,dz=(c.z-a.z)/length,sign=(signedArea(ring)>0?1:-1)*(ring===p?1:-1),nx=dz*sign,nz=-dx*sign,ya=ground(a.x,a.z)-.75,yc=ground(c.x,c.z)-.75;
+    if(ring===p&&i===2&&r.id==='cat-3557210YJ3935H_part1-0'){const authored=new Batch();if(addRams1Face(authored,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part:r.id})){batches.set('juderia-rams1-frente',authored);continue;}}
     b.quad('plaster',[a.x,ya,a.z],[c.x,yc,c.z],[c.x,eave,c.z],[a.x,eave,a.z],scaleColor(facade,.96+noise(seed+i)*.08));
     const mx=(a.x+c.x)/2,mz=(a.z+c.z)/2,exposed=!occupied(mx+nx*.6,mz+nz*.6,String(r.id));
     if(!exposed||length<2.1||ring!==p)continue;
