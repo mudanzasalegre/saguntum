@@ -129,7 +129,22 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/salvador/fotos/fachada-y-arranque-del-raval-2016.webp",
+            "width": 780,
+            "height": 534,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "24 de junio de 2016",
+            "alt": "Vista de conjunto desde la calle, con la torre, el muro lateral y la posición de la fachada entre construcciones cercanas.",
+            "caption": "El perfil de la nave, la torre y los contrafuertes se reconocen en el mismo encuadre. Es una toma de 2016, no una foto reciente.",
+            "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_del_Salvador_de_Sagunt.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Ver la iglesia al llegar desde la calle de Valencia",
@@ -262,7 +277,36 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/salvador/fotos/portada-y-ventanal-2016.webp",
+            "width": 471,
+            "height": 650,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "24 de junio de 2016",
+            "alt": "Vista casi frontal de la portada, el ventanal apuntado, la torre y el gran contrafuerte lateral.",
+            "caption": "Mirando hacia arriba, el ventanal queda centrado sobre el arco y la marquesina de la entrada.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt,_esgl%C3%A9sia_del_Salvador.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          },
+          {
+            "src": "./assets/visitas/salvador/fotos/cerrajeria-portada-2018.webp",
+            "width": 429,
+            "height": 650,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "9 de abril de 2018",
+            "alt": "Detalle de herrajes decorados, con la cerradura mayor, un segundo metal trabajado y las tablas de la puerta.",
+            "caption": "Acercamiento al metal de la propia puerta. No documenta el estado de conservación actual de cada pieza.",
+            "url": "https://commons.wikimedia.org/wiki/File:Panys_de_la_porta_de_l%27esgl%C3%A9sia_del_Salvador,_Sagunt.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Ver la portada de piedra",
@@ -338,7 +382,22 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/salvador/fotos/torre-lado-capilla-2009.webp",
+            "width": 487,
+            "height": 650,
+            "kind": "archive",
+            "author": "Enrique Íñiguez Rodríguez",
+            "dateLabel": "26 de septiembre de 2009",
+            "alt": "Torre rectangular vista desde el costado, por encima de un muro blanco, con un vano abierto y remate en terraza.",
+            "caption": "Ángulo lateral del campanario en 2009, útil para distinguir la imposta intermedia y la coronación sin el remate antiguo.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Esgl%C3%A9sia_de_El_Salvador._Torre.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Ver la torre en enero de 2011",

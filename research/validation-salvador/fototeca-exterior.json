@@ -1,0 +1,114 @@
+{
+  "plan": {
+    "stops": 18,
+    "embeddedImagesByStop": {
+      "salvador-conjunto": [
+        "fachada-y-arranque-del-raval-2016.webp"
+      ],
+      "salvador-portada": [
+        "portada-y-ventanal-2016.webp",
+        "cerrajeria-portada-2018.webp"
+      ],
+      "salvador-torre": [
+        "torre-lado-capilla-2009.webp"
+      ],
+      "salvador-nave": [
+        "nave-tres-tramos-2013.webp"
+      ],
+      "salvador-arcos": [
+        "arco-diafragma-2011.webp"
+      ],
+      "salvador-techumbre": [
+        "coro-y-techumbre-2013.webp"
+      ],
+      "salvador-abside": [
+        "cabecera-poligonal-2011.webp"
+      ],
+      "salvador-cruceria": [
+        "cruceria-presbiterio-2013.webp",
+        "clave-presbiterio-2011.webp"
+      ],
+      "salvador-conservacion": [
+        "pieza-reutilizada-2011.webp"
+      ]
+    },
+    "sourceLinksByStop": {
+      "salvador-conjunto": 1,
+      "salvador-plaza": 1,
+      "salvador-portada": 2,
+      "salvador-torre": 3,
+      "salvador-campanas": 2,
+      "salvador-nave": 2,
+      "salvador-arcos": 1,
+      "salvador-techumbre": 1,
+      "salvador-abside": 1,
+      "salvador-bautismo": 2,
+      "salvador-comunion": 2,
+      "salvador-cupula": 2,
+      "salvador-sacristia": 2,
+      "salvador-arqueologia": 1,
+      "salvador-artesonado": 1,
+      "salvador-conservacion": 1,
+      "salvador-entorno": 3
+    },
+    "loadsOnDemand": true,
+    "externalPhotoRequests": 0,
+    "pageErrors": []
+  },
+  "mobile": {
+    "stops": 18,
+    "embeddedImagesByStop": {
+      "salvador-conjunto": [
+        "fachada-y-arranque-del-raval-2016.webp"
+      ],
+      "salvador-portada": [
+        "portada-y-ventanal-2016.webp",
+        "cerrajeria-portada-2018.webp"
+      ],
+      "salvador-torre": [
+        "torre-lado-capilla-2009.webp"
+      ],
+      "salvador-nave": [
+        "nave-tres-tramos-2013.webp"
+      ],
+      "salvador-arcos": [
+        "arco-diafragma-2011.webp"
+      ],
+      "salvador-techumbre": [
+        "coro-y-techumbre-2013.webp"
+      ],
+      "salvador-abside": [
+        "cabecera-poligonal-2011.webp"
+      ],
+      "salvador-cruceria": [
+        "cruceria-presbiterio-2013.webp",
+        "clave-presbiterio-2011.webp"
+      ],
+      "salvador-conservacion": [
+        "pieza-reutilizada-2011.webp"
+      ]
+    },
+    "sourceLinksByStop": {
+      "salvador-conjunto": 1,
+      "salvador-plaza": 1,
+      "salvador-portada": 2,
+      "salvador-torre": 3,
+      "salvador-campanas": 2,
+      "salvador-nave": 2,
+      "salvador-arcos": 1,
+      "salvador-techumbre": 1,
+      "salvador-abside": 1,
+      "salvador-bautismo": 2,
+      "salvador-comunion": 2,
+      "salvador-cupula": 2,
+      "salvador-sacristia": 2,
+      "salvador-arqueologia": 1,
+      "salvador-artesonado": 1,
+      "salvador-conservacion": 1,
+      "salvador-entorno": 3
+    },
+    "loadsOnDemand": true,
+    "externalPhotoRequests": 0,
+    "pageErrors": []
+  }
+}
