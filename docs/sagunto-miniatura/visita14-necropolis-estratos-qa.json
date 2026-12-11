@@ -1,0 +1,308 @@
+{
+  "positionIdentity": true,
+  "meshes": 45,
+  "changed": [
+    "Necrópolis · roca · rock"
+  ],
+  "sameTriangles": true,
+  "nativeChecks": {
+    "pass": true,
+    "checks": 54,
+    "stats": {
+      "modelVersion": "v21",
+      "surfaceTombs": 12,
+      "coveredCurrentTombs": 9,
+      "representativeChambers": 3,
+      "geographicFocuses": 2,
+      "stops": 20,
+      "meshes": 45,
+      "triangles": 75337,
+      "currentEnclosureArea": 110.689695948,
+      "continuousExcavation": false,
+      "interpretiveGeometry": true,
+      "interiorSurvey": false,
+      "modernMenorahDoor": true,
+      "humanRemains": false
+    },
+    "results": [
+      {
+        "pass": true,
+        "label": "Two excavation sectors and twenty separate documentary focuses"
+      },
+      {
+        "pass": true,
+        "label": "No continuous excavation between the two places"
+      },
+      {
+        "pass": true,
+        "label": "All representative graves stay within the cartographic cemetery"
+      },
+      {
+        "pass": true,
+        "label": "All plan components identify their geographic sector"
+      },
+      {
+        "pass": true,
+        "label": "Every model vertex is finite"
+      },
+      {
+        "pass": true,
+        "label": "No degenerate triangles"
+      },
+      {
+        "pass": true,
+        "label": "Mouth central is genuinely open through to its chamber"
+      },
+      {
+        "pass": true,
+        "label": "The current roof closes chamber central"
+      },
+      {
+        "pass": true,
+        "label": "Mouth sur is genuinely open through to its chamber"
+      },
+      {
+        "pass": true,
+        "label": "The current roof closes chamber sur"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes the real floor of chamber oeste"
+      },
+      {
+        "pass": true,
+        "label": "The cut retains a solid upper rock face around chamber oeste"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes the real floor of chamber central"
+      },
+      {
+        "pass": true,
+        "label": "The cut retains a solid upper rock face around chamber central"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes the real floor of chamber sur"
+      },
+      {
+        "pass": true,
+        "label": "The cut retains a solid upper rock face around chamber sur"
+      },
+      {
+        "pass": true,
+        "label": "The niche has an actual recessed back, not a dark decal"
+      },
+      {
+        "pass": true,
+        "label": "Current grave tumba-1 preserves its cover or protective fill"
+      },
+      {
+        "pass": true,
+        "label": "Current grave tumba-2 preserves its cover or protective fill"
+      },
+      {
+        "pass": true,
+        "label": "Current grave tumba-3 preserves its cover or protective fill"
+      },
+      {
+        "pass": true,
+        "label": "Current grave tumba-4 preserves its cover or protective fill"
+      },
+      {
+        "pass": true,
+        "label": "Current grave tumba-5 preserves its cover or protective fill"
+      },
+      {
+        "pass": true,
+        "label": "Current grave tumba-6 preserves its cover or protective fill"
+      },
+      {
+        "pass": true,
+        "label": "Current grave tumba-7 preserves its cover or protective fill"
+      },
+      {
+        "pass": true,
+        "label": "Current grave tumba-8 preserves its cover or protective fill"
+      },
+      {
+        "pass": true,
+        "label": "Current grave tumba-9 preserves its cover or protective fill"
+      },
+      {
+        "pass": true,
+        "label": "Current grave tumba-10 preserves its cover or protective fill"
+      },
+      {
+        "pass": true,
+        "label": "Current grave tumba-11 preserves its cover or protective fill"
+      },
+      {
+        "pass": true,
+        "label": "Current grave tumba-12 preserves its cover or protective fill"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes genuine grave cavity tumba-1"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes genuine grave cavity tumba-2"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes genuine grave cavity tumba-3"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes genuine grave cavity tumba-4"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes genuine grave cavity tumba-5"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes genuine grave cavity tumba-6"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes genuine grave cavity tumba-7"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes genuine grave cavity tumba-8"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes genuine grave cavity tumba-9"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes genuine grave cavity tumba-10"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes genuine grave cavity tumba-11"
+      },
+      {
+        "pass": true,
+        "label": "Cut exposes genuine grave cavity tumba-12"
+      },
+      {
+        "pass": true,
+        "label": "The didactic profile remains inside the cemetery enclosure"
+      },
+      {
+        "pass": true,
+        "label": "The analytical profile opens physically through its ground cover"
+      },
+      {
+        "pass": true,
+        "label": "Current state conceals the interpretative analytical trench"
+      },
+      {
+        "pass": true,
+        "label": "Speculative cave closure can be hidden"
+      },
+      {
+        "pass": true,
+        "label": "The unselected cemetery remains visible in cave history"
+      },
+      {
+        "pass": true,
+        "label": "Presentation returns to its current state"
+      },
+      {
+        "pass": true,
+        "label": "The entire hypogea apron perimeter meets the native hillside within 10 cm"
+      },
+      {
+        "pass": true,
+        "label": "Apron contact survives a different inclined terrain sampler"
+      },
+      {
+        "pass": true,
+        "label": "Repeated ground binding preserves contact on all four apron boundaries"
+      },
+      {
+        "pass": true,
+        "label": "All geometry, materials and procedural textures have an explicit owner"
+      },
+      {
+        "pass": true,
+        "label": "The metal panel is visible on the modern landing and has four material batches"
+      },
+      {
+        "pass": true,
+        "label": "Panel is outside the cave on two full-height posts"
+      },
+      {
+        "pass": true,
+        "label": "Contemporary signage is hidden in the historical reading"
+      }
+    ],
+    "limitations": [
+      "Only standalone model geometry is checked here; the root validation adds final regional terrain and buildings.",
+      "Grave positions, cave chambers, elevations and the modern closure location are interpretative."
+    ]
+  },
+  "atlas": {
+    "hasPanel": true,
+    "materials": [
+      "dark",
+      "label",
+      "leaf",
+      "metal"
+    ],
+    "positions": [
+      198,
+      6,
+      6,
+      18
+    ],
+    "cam": [
+      66.61678771972656,
+      97.9559226989746,
+      254.06995086669923
+    ],
+    "target": [
+      69.81678771972656,
+      96.60592269897461,
+      255.76995086669922
+    ],
+    "viewport": {
+      "width": 540,
+      "height": 820
+    }
+  },
+  "sim": {
+    "hasPanel": true,
+    "materials": [
+      "dark",
+      "label",
+      "leaf",
+      "metal"
+    ],
+    "positions": [
+      198,
+      6,
+      6,
+      18
+    ],
+    "cam": [
+      3524.2615937038263,
+      97.93785247802734,
+      -421.2097612707715
+    ],
+    "target": [
+      3527.461593703826,
+      96.58785247802734,
+      -419.5097612707715
+    ],
+    "viewport": {
+      "width": 840,
+      "height": 650
+    }
+  }
+}

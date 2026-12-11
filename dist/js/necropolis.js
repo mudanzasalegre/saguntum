@@ -134,8 +134,33 @@ export function createNecropolis({record={},project=projectDefault,heightAt=()=>
  }
  // Perforated rock face with three irregular mouths; no black door decals.
  const faceNorth=hyp.z-5.35,faceSouth=hyp.z+5.25,faceOuter=[[faceNorth,floor-.15],[faceSouth,floor-.15],...Array.from({length:49},(_,i)=>{const z=faceSouth-(faceSouth-faceNorth)*i/48;return[z,topOfRock(faceX,z)];})],mouths=chambers.map((c,i)=>{const w=c.door.width,z=c.door.z,y=c.floor,h=c.door.height;return[[z-w*.49,y],[z-w*.54,y+h*.55],[z-w*.39,y+h*.94],[z-w*.18,y+h+.08],[z+w*.32,y+h],[z+w*.52,y+h*.73],[z+w*.48,y]];}),fv=[...faceOuter,...mouths.flat()],ft=THREE.ShapeUtils.triangulateShape(faceOuter.map(p=>new THREE.Vector2(...p)),mouths.map(h=>h.map(p=>new THREE.Vector2(...p)))),fp=[];
- function faceTriangle(a,b,c,depth=0){const es=[[a,b,c],[b,c,a],[c,a,b]].sort((u,v)=>Math.hypot(v[1][0]-v[0][0],v[1][1]-v[0][1])-Math.hypot(u[1][0]-u[0][0],u[1][1]-u[0][1]))[0];if(Math.hypot(es[1][0]-es[0][0],es[1][1]-es[0][1])>.24&&depth<14){const mid=[(es[0][0]+es[1][0])/2,(es[0][1]+es[1][1])/2];faceTriangle(es[0],mid,es[2],depth+1);faceTriangle(mid,es[1],es[2],depth+1);return;}for(const[z,y]of[a,b,c]){const mouthFade=Math.min(...chambers.map(c=>THREE.MathUtils.smoothstep(Math.max(0,Math.abs(z-c.door.z)-c.door.width*.64,y-c.floor-c.door.height-.2),0,.22))),roofFade=THREE.MathUtils.smoothstep(topOfRock(faceX,z)-y,0,.22),sideFade=THREE.MathUtils.smoothstep(Math.min(z-faceNorth,faceSouth-z),0,.22),r=(Math.sin(z*2.9+y*.8)*.10+Math.sin(y*19+z*.4)*.045)*mouthFade*roofFade*sideFade;fp.push(faceX-r,y,z);}}
- for(const t of ft)faceTriangle(...t.map(i=>fv[i]));hb.raw(key('roca','rupestre','rock'),fp,.96);
+ function rockFaceX(z,y){const mouthFade=Math.min(...chambers.map(c=>THREE.MathUtils.smoothstep(Math.max(0,Math.abs(z-c.door.z)-c.door.width*.64,y-c.floor-c.door.height-.2),0,.22))),roofFade=THREE.MathUtils.smoothstep(topOfRock(faceX,z)-y,0,.22),sideFade=THREE.MathUtils.smoothstep(Math.min(z-faceNorth,faceSouth-z),0,.22),r=(Math.sin(z*2.9+y*.8)*.10+Math.sin(y*19+z*.4)*.045)*mouthFade*roofFade*sideFade;return faceX-r;}
+ function faceTriangle(a,b,c,depth=0){const es=[[a,b,c],[b,c,a],[c,a,b]].sort((u,v)=>Math.hypot(v[1][0]-v[0][0],v[1][1]-v[0][1])-Math.hypot(u[1][0]-u[0][0],u[1][1]-u[0][1]))[0];if(Math.hypot(es[1][0]-es[0][0],es[1][1]-es[0][1])>.24&&depth<14){const mid=[(es[0][0]+es[1][0])/2,(es[0][1]+es[1][1])/2];faceTriangle(es[0],mid,es[2],depth+1);faceTriangle(mid,es[1],es[2],depth+1);return;}for(const[z,y]of[a,b,c])fp.push(rockFaceX(z,y),y,z);}
+ for(const t of ft)faceTriangle(...t.map(i=>fv[i]));
+ // Use a continuous field for normals rather than the disconnected
+ // subdivided triangles. The perforation and all vertex locations stay fixed.
+ const rockFrontGeometry=new THREE.BufferGeometry(),rockFrontNormals=[];
+ rockFrontGeometry.setAttribute('position',new THREE.Float32BufferAttribute(fp,3));
+ for(let i=0;i<fp.length;i+=9){
+  const direction=(fp[i+4]-fp[i+1])*(fp[i+8]-fp[i+2])-(fp[i+5]-fp[i+2])*(fp[i+7]-fp[i+1])>=0?1:-1;
+  for(let j=i;j<i+9;j+=3){
+   const y=fp[j+1],z=fp[j+2],rad=.115;
+   const sy=(rockFaceX(z,y+rad)-rockFaceX(z,y-rad))/(2*rad),sz=(rockFaceX(z+rad,y)-rockFaceX(z-rad,y))/(2*rad);
+   const length=Math.hypot(1,sy,sz);
+   rockFrontNormals.push(direction/length,-direction*sy/length,-direction*sz/length);
+  }
+ }
+ rockFrontGeometry.setAttribute('normal',new THREE.Float32BufferAttribute(rockFrontNormals,3));
+ const rockFrontKey=key('roca','rupestre','rock');
+ hb.geom(rockFrontKey,rockFrontGeometry,IDENTITY,.96);rockFrontGeometry.dispose();
+ const rockTones=hb.parts.get(rockFrontKey).c;
+ for(let i=0;i<fp.length;i+=3){
+  const y=fp[i+1]-floor,z=fp[i+2]-hyp.z;
+  const lamina=y-.021*z+.021*Math.sin(z*1.6),mix=Math.sin(lamina*24)+.36*Math.sin(lamina*45+.47*z),bedding=.024*Math.sin(lamina*4.6-.25);
+  const relief=.955+bedding+mix*.028;
+  rockTones[i]=relief;rockTones[i+1]=relief*(.995+mix*.005);rockTones[i+2]=relief*(.983+mix*.009);
+ }
+
  surface(hb,key('roca','rupestre','rock'),rockOutline,roofPolys,topOfRock,.97,.48);for(let i=0;i<rockOutline.length-1;i++){const aa=rockOutline[i],bb=rockOutline[i+1],n=Math.ceil(Math.hypot(bb.x-aa.x,bb.z-aa.z)/.45),p=[];for(let j=0;j<n;j++){const u=j/n,v=(j+1)/n,a={x:aa.x+(bb.x-aa.x)*u,z:aa.z+(bb.z-aa.z)*u},b={x:aa.x+(bb.x-aa.x)*v,z:aa.z+(bb.z-aa.z)*v};quad(p,[a.x,floor-.2,a.z],[b.x,floor-.2,b.z],[b.x,topOfRock(b.x,b.z),b.z],[a.x,topOfRock(a.x,a.z),a.z]);}hb.raw(key('roca','rupestre','rock'),p,.94);}
  // Complete the terrain window. The public path remains outside the cave core.
  surface(ha,key('hipo-apron','contemporanea','earth'),hypWindow,[rockOutline],approach,.96,.55);skirt(hb,key('roca','rupestre','innerRock'),rockOutline,(x,z)=>Math.min(topOfRock(x,z),floor),hypMask.floorY,.94);
