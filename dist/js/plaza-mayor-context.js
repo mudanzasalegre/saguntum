@@ -374,7 +374,33 @@ function easternArcadesApron(core,square,project){
  return {ring:[...line,...line.toReversed().map(q=>shift(q,3.8))],thresholds};
 }
 
-export function createPlazaMayorContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={}}={}){
+function otherPorticoApron(core,project,corridor){
+ const rows=coreIds=>coreIds.map(id=>clean(core.find(r=>r.id===id)?.coordinates||[],project));
+ const dist=(u,v)=>Math.hypot(u.x-v.x,u.z-v.z);
+ let line,width;
+ if(corridor==='south'){
+  const [n9]=rows(['core-3558301YJ3935G']);
+  if(n9.length!==4)return null;
+  line=[n9[3],n9[2]];width=.95;
+ }else{
+  const f=rows(['844866514','844866515','844866516','844866517']);
+  if(f.map(g=>g.length).join(',')!=='4,10,14,12')return null;
+  line=[f[0][1],f[0][2],f[1][1],f[2][1],f[3][1]];width=1.8;
+  if(f.slice(1).some((g,i)=>dist(g[0],line[i+1])>.075))return null;
+ }
+ const start=line[0],end=line.at(-1),d=dist(start,end);
+ if(corridor==='south'?(d<7||d>12):(d<22||d>31))return null;
+ const nx=(start.z-end.z)/d,nz=(end.x-start.x)/d,shift=(u,m)=>({x:u.x+nx*m,z:u.z+nz*m});
+ const thresholds=[];
+ for(let i=1;i<line.length;i++){
+  const a=line[i-1],b=line[i],l=dist(a,b),ux=(a.z-b.z)/l,uz=(b.x-a.x)/l;
+  const shifted=q=>({x:q.x+ux*.050,z:q.z+uz*.050});
+  for(const p of triangles([a,b,shifted(b),shifted(a)]))thresholds.push({p,bounds:polygonBounds(p)});
+ }
+ return {ring:[...line,...line.toReversed().map(q=>shift(q,width))],thresholds};
+}
+
+export function createPlazaMayorContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={},adjacentCorridorSurfaces=[]}={}){
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.plazaOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[],areaPavedRoadIds=new Set((contextData.areaPavedRoadIds||[]).map(String));
  const resources={geometries:[],materials:[],textures:[]},textures={stone:makeTexture('stone'),paving:makeTexture('paving'),tile:makeTexture('tile'),setts:squareSettsTexture(),paint:squareSettsTexture(true)};resources.textures.push(...Object.values(textures));
@@ -559,7 +585,8 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
   const galleryApron=almudinSquareApron(contextData.coreBuildings||[],project);
   const westApron=almudinWestApron(contextData.coreBuildings||[],sourceSurfaces.find(s=>s.id==='plaza-pavimento-0'),project);
   const east=easternArcadesApron(contextData.coreBuildings||[],sourceSurfaces.find(s=>s.id==='plaza-pavimento-0'),project),eastApron=east?.ring;
-  const a8Bounds=[...a8Rims,...[squareApron,galleryApron,westApron,eastApron].filter(Boolean)].map(polygonBounds),rimsOverlap=p=>{
+  const central=otherPorticoApron(contextData.coreBuildings||[],project,'west'),end9=otherPorticoApron(contextData.coreBuildings||[],project,'south');
+  const a8Bounds=[...a8Rims,...[squareApron,galleryApron,westApron,eastApron,central?.ring,end9?.ring].filter(Boolean)].map(polygonBounds),rimsOverlap=p=>{
    if(!a8Bounds.length)return false;
    const q=polygonBounds(p);return a8Bounds.some(b=>!(q.x1<b.x0||q.x0>b.x1||q.z1<b.z0||q.z0>b.z1));
   },a8RoadMasks=[];
@@ -590,6 +617,10 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
   // road. Remove all already paved pieces and keep both on the same height field.
   const a8Solid=nearby.filter(({p})=>rimsOverlap(p)).flatMap(({p,holes})=>triangles(p,holes)).map(p=>({p,bounds:polygonBounds(p)}));
   const owned=[...areaMasks,...a8RoadMasks,...a8Solid];
+  // The adjoining church owns its existing Cavallers–Sagrari corridor.
+  // Read its real surface outlines rather than copying and drifting a mask.
+  const churchMasks=adjacentCorridorSurfaces.flatMap(s=>triangles(clean(s.coordinates,project),(s.holes||[]).map(r=>clean(r,project))))
+   .map(p=>({p,bounds:polygonBounds(p)}));
   for(const rim of a8Rims){
    const b=batchFor('plaza-autonomia-8-lateral');
    for(const p of uncoveredRoadCell(rim,owned)){
@@ -604,10 +635,18 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
     for(const t of triangles(p))owned.push({p:t,bounds:polygonBounds(t)});
    }
   }
-  for(const [apron,id] of [[galleryApron,'plaza-almudin-atrio'],[westApron,'plaza-almudin-oeste'],[eastApron,'plaza-soportales-este']])if(apron){
-   const b=batchFor(id),masks=apron===eastApron?[...owned,...east.thresholds]:owned;
+  for(const [apron,id] of [[galleryApron,'plaza-almudin-atrio'],[westApron,'plaza-almudin-oeste'],[eastApron,'plaza-soportales-este'],[central?.ring,'plaza-soportales-central'],[end9?.ring,'plaza-soportal-nueve']])if(apron){
+   const b=batchFor(id),registered=[east,central,end9].find(x=>x?.ring===apron),masks=registered?[...owned,...registered.thresholds,...(registered===east?[]:churchMasks)]:owned;
    for(const base of triangles(apron))for(const p of uncoveredRoadCell(base,masks)){
-    paving.triangulate(p,[],(a,c,d)=>b.triangle('setts',a,c,d,'#ffffff'));
+    paving.triangulate(p,[],(a,c,d)=>{
+     if(registered&&registered!==east){
+      // Six significant figures in the rendered vertex buffers can turn
+      // exact shared edges into tiny duplicate triangles. Drop these only.
+      const ax=Math.fround(a[0]),az=Math.fround(a[2]),cx=Math.fround(c[0]),cz=Math.fround(c[2]),dx=Math.fround(d[0]),dz=Math.fround(d[2]);
+      if(Math.abs((cx-ax)*(dz-az)-(cz-az)*(dx-ax))<=2e-6)return;
+     }
+     b.triangle('setts',a,c,d,'#ffffff');
+    });
     for(const t of triangles(p))owned.push({p:t,bounds:polygonBounds(t)});
    }
   }

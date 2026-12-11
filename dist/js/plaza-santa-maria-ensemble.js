@@ -11,7 +11,7 @@ export function createPlazaSantaMaria(options){
  const {heightAt,project,records,data,visitData,contextData,santaMariaVisit,santaMariaContext}=options;
  const plaza=createPlazaMayor({...options,record:records['plaza-mayor']});
  const church=createSantaMaria({heightAt,project,record:records['santa-maria'],visitData:santaMariaVisit});
- const plazaContext=createPlazaMayorContext({heightAt,project,landmarks:records,data,contextData});
+ const plazaContext=createPlazaMayorContext({heightAt,project,landmarks:records,data,contextData,adjacentCorridorSurfaces:santaMariaContext?.corridorSurfaces});
  const churchContext=createSantaMariaContext({heightAt,project,landmarks:records,data,
   churchFrame:church.frame,contextData:santaMariaContext,
   replacedContextBuildingIds:contextData.replacedSantaMariaBuildingIds||[]});

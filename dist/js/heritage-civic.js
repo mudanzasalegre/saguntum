@@ -9,7 +9,7 @@ import { createMuseo } from './museo.js';
 import { createMuseoContext } from './museo-context.js';
 
 // Detailed civil monuments keep independent geometry, materials and context ownership.
-export function createCivicHeritage({include=()=>true,heightAt,project,landmarks,data={},plazaVisit,plazaContext,juderiaVisit,juderiaContext,berenguerVisit,berenguerContext,museoVisit,museoContext}) {
+export function createCivicHeritage({include=()=>true,heightAt,project,landmarks,data={},plazaVisit,plazaContext,santaMariaContext,juderiaVisit,juderiaContext,berenguerVisit,berenguerContext,museoVisit,museoContext}) {
   const records=Array.isArray(landmarks)?Object.fromEntries(landmarks.map(s=>[s.id,s])):landmarks;
   const group=new THREE.Group();group.name='Patrimonio civil del casco histórico';
   const points={},sites={},exclusions=[],patches=[],views={},roofs=[],stats={},excludedBuildingIds=new Set(),excludedRoadIds=new Set();
@@ -23,7 +23,7 @@ export function createCivicHeritage({include=()=>true,heightAt,project,landmarks
     const site=records?.[id];if(!site)continue;
     const model=id==='plaza-mayor'?createPlazaMayor({heightAt,project,record:site,visitData:plazaVisit||data.plazaVisit,contextData:plazaContext||data.plazaContext||{}}):id==='juderia'?createJuderia({heightAt,project,record:site,visitData:juderiaVisit||data.juderiaVisit,contextData:juderiaContext||data.juderiaContext||{}}):id==='berenguer'?createBerenguer({heightAt,project,record:site,visitData:berenguerVisit||data.berenguerVisit,contextData:selectedBerenguerContext}):create({heightAt,project,record:site,visitData:museoVisit||data.museoVisit,contextData:museoContext||data.museoContext||{}});
     if(id==='plaza-mayor'){
-      const context=createPlazaMayorContext({data,landmarks:records,project,heightAt,contextData:plazaContext||data.plazaContext||{}}),visit=model.group.userData.visit;
+      const context=createPlazaMayorContext({data,landmarks:records,project,heightAt,contextData:plazaContext||data.plazaContext||{},adjacentCorridorSurfaces:santaMariaContext?.corridorSurfaces}),visit=model.group.userData.visit;
       model.group.add(context.group);model.group.updateMatrixWorld(true);
       Object.assign(visit.focuses,context.focuses);visit.bounds.union(context.bounds);visit.plan.components.push(...context.plan.components);visit.plan.contextOutline=context.plan.outline;
       visit.plan.stops=Object.values(visit.focuses).map(f=>({id:f.id,label:f.label,coordinates:f.coordinates,regionId:f.regionId}));
