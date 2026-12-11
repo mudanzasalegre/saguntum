@@ -708,7 +708,7 @@
         }
       ],
       "lookFor": "Mira hacia la escena para entender el desnivel; después sigue los vomitorios y el encuentro del graderío con los paños superiores de fábrica.",
-      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En «Antes de la reforma», cuatro tramos entre las filas altas siguen el levantamiento de Almagro de 1979. Sus cotas y el desgaste se interpretan: no se reconstruye una escalera continua donde la planta no la acredita.",
+      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En «Antes de la reforma», cuatro tramos entre las filas altas siguen el levantamiento de Almagro de 1979. Sus cotas y el desgaste se interpretan: no se reconstruye una escalera continua donde la planta no la acredita. Las plantas permiten distinguir peldaños sólo en la cabecera de los dos tramos centrales; sus alturas son estimadas.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
@@ -757,6 +757,11 @@
             "label": "Ver las divisiones del graderío en el plano de 1979",
             "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_02",
             "note": "Antonio Almagro, Planta 1, AA-013_02. Identifica los tramos dibujados antes de la reforma; la planta no fija la altura de cada peldaño."
+          },
+          {
+            "label": "Contrastar las dos pequeñas escaleras en la Planta 2",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
+            "note": "Antonio Almagro, AA-013_03. Se ven las líneas transversales en las cabeceras. No hay un alzado de cada peldaño ni se acredita un paso visitable."
           },
           {
             "label": "Consultar las obras de acceso recibidas en marzo de 2026",
