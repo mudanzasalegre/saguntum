@@ -509,7 +509,18 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "route"
+      "readingLayer": "route",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver los dos niveles del camino antes de llegar a la ermita",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/nB4Ele3eud4uoCzUBqy6P.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks, recorrido publicado en abril de 2022. La foto mira ladera arriba: se reconocen dos franjas de los muros blancos, los faroles de la subida y la ermita. No muestra todas las revueltas."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-casalicios",
@@ -576,7 +587,12 @@
         "photos": [],
         "archiveLinks": [
           {
-            "label": "Ver el tejadillo y la reja del casalicio de XI",
+            "label": "Ver el entorno del casalicio de la estación VIII",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks, recorrido publicado en abril de 2022. La foto muestra el tramo que se está viendo. El casalicio es pequeño al fondo, junto a los cipreses. La comparación de XI permite ver la cubierta y la reja más de cerca."
+          },
+          {
+            "label": "Para comparar: ver el tejadillo y la reja del casalicio de XI",
             "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/MsYJyhXdWt-XvmopQknja.jpeg",
             "note": "José G. Lepervanche Valencia, GeoLandmarks, recorrido publicado en abril de 2022. La pequeña arquitectura se distingue de frente entre las personas del recorrido: cubierta piramidal, cornisa y arco enrejado."
           }
@@ -645,7 +661,12 @@
         "photos": [],
         "archiveLinks": [
           {
-            "label": "Ver de cerca los azulejos de la estación III, en 2019",
+            "label": "Ver el entorno de la estación VIII",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks, recorrido publicado en abril de 2022. La foto de contexto corresponde a la vista virtual. Los azulejos no se leen desde ese ángulo; la foto de III enlazada debajo es un detalle de otra estación."
+          },
+          {
+            "label": "Para comparar: ver de cerca los azulejos de la estación III, en 2019",
             "url": "https://commons.wikimedia.org/wiki/File:Calvario_y_ermita_de_la_Virgen_de_la_Salud_de_Sagunto_02.jpg",
             "note": "19Tarrestnom65, Wikimedia Commons, 2019. El numeral en la imagen identifica la estación III. La foto permite ver el marco vidriado y las juntas de los azulejos; no se copia el cuadro cerámico."
           }
@@ -723,9 +744,9 @@
         "photos": [],
         "archiveLinks": [
           {
-            "label": "Ver la mampostería blanca en un giro de la subida",
-            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/Wha7TFmmlnE5S7WQGurF0.jpeg",
-            "note": "José G. Lepervanche Valencia, GeoLandmarks, recorrido publicado en abril de 2022. En el borde del sendero se ve el relieve de la mampostería encalada bajo las copas. La imagen no permite medir la altura del muro."
+            "label": "Ver los muros blancos en el entorno de la estación VIII",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks, recorrido publicado en abril de 2022. Las paredes bajas del tramo medio se ven bajo el farol y las copas. Es una vista próxima a las terrazas de la parada; no permite medir la altura de los muros."
           }
         ]
       }
@@ -796,9 +817,9 @@
         "photos": [],
         "archiveLinks": [
           {
-            "label": "Ver el perfil de los cipreses y el farol en la subida",
-            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg",
-            "note": "José G. Lepervanche Valencia, GeoLandmarks, recorrido publicado en abril de 2022. Dos copas altas recortan el tramo en el entorno de la estación VIII; no se atribuye una edad a cada ejemplar."
+            "label": "Ver los cipreses al acercarse a la estación X",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/memAGsA49T4JhyeXdnSBI.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks, recorrido publicado en abril de 2022. Desde la subida se aprecian las copas esbeltas junto al muro blanco, en el entorno de la cámara; no se atribuye una edad a cada ejemplar."
           }
         ]
       }
@@ -1105,7 +1126,18 @@
         "cv-osm",
         "cv-catastro"
       ],
-      "readingLayer": "ceramic"
+      "readingLayer": "ceramic",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver las tres hornacinas en un mismo encuadre",
+            "url": "https://saguntoturismoblog.wordpress.com/wp-content/uploads/2015/09/3-soldedad.jpg",
+            "note": "Sagunto Turismo, fotografía publicada en 2015, fecha de toma no indicada. Se ven las dos hornacinas bajas y la de encima de la puerta, ya con el esgrafiado de juntas claras alrededor."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-laterales",

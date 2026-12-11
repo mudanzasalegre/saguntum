@@ -1,0 +1,7 @@
+# Visita 04 · Dos niveles de la subida y tres hornacinas
+
+- En **Subir cambiando de dirección**, [la vista publicada en abril de 2022 por José G. Lepervanche Valencia](https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/nB4Ele3eud4uoCzUBqy6P.jpeg) muestra dos niveles de muros, la capilla y los faroles desde abajo; no pretende mostrar todas las curvas.
+- En **Las últimas estaciones en el muro**, [la vista frontal publicada por Sagunto Turismo en 2015](https://saguntoturismoblog.wordpress.com/wp-content/uploads/2015/09/3-soldedad.jpg) permite distinguir las dos hornacinas bajas y la de encima de la puerta. La fecha exacta de toma no consta.
+- **Casalicios** y **Cerámica** miran a la estación VIII, por lo que llevan primero una vista de esa parte del camino. Las fotografías de XI y III quedan identificadas como comparaciones de otras estaciones. Las referencias de **Muros** y **Cipreses** corresponden ahora a los entornos de las estaciones VIII y X, respectivamente.
+
+Hay fotografía o enlace en 31 de las 32 paradas. **La Passió en Viu** mantiene sus fuentes documentales pero no muestra fotos de la Plaça Major atribuidas al Calvario: todavía falta identificar una toma del tramo final con el lugar reconocible. No se incrusta material de terceros y no se cambia ninguna cámara ni posición. [Comprobación de escritorio y emulación móvil](../../research/validation-calvario/revuelta-y-hornacinas.json).

@@ -1,0 +1,68 @@
+{
+  "totalStops": 32,
+  "withPhototheque": 31,
+  "noPhototheque": [
+    "calvario-passio"
+  ],
+  "thirdPartyAssetsEmbedded": false,
+  "views": {
+    "desktop": {
+      "surface": "desktop",
+      "exactLinksByStop": {
+        "calvario-zigzag": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/nB4Ele3eud4uoCzUBqy6P.jpeg"
+        ],
+        "calvario-hornacinas": [
+          "https://saguntoturismoblog.wordpress.com/wp-content/uploads/2015/09/3-soldedad.jpg"
+        ],
+        "calvario-casalicios": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg",
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/MsYJyhXdWt-XvmopQknja.jpeg"
+        ],
+        "calvario-ceramica": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg",
+          "https://commons.wikimedia.org/wiki/File:Calvario_y_ermita_de_la_Virgen_de_la_Salud_de_Sagunto_02.jpg"
+        ],
+        "calvario-muros": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg"
+        ],
+        "calvario-cipreses": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/memAGsA49T4JhyeXdnSBI.jpeg"
+        ]
+      },
+      "creditsLinked": true,
+      "noThirdPartyAssetRequests": true,
+      "doesNotLeakToNeighbouringStops": true,
+      "errors": []
+    },
+    "mobile": {
+      "surface": "mobile",
+      "exactLinksByStop": {
+        "calvario-zigzag": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/nB4Ele3eud4uoCzUBqy6P.jpeg"
+        ],
+        "calvario-hornacinas": [
+          "https://saguntoturismoblog.wordpress.com/wp-content/uploads/2015/09/3-soldedad.jpg"
+        ],
+        "calvario-casalicios": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg",
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/MsYJyhXdWt-XvmopQknja.jpeg"
+        ],
+        "calvario-ceramica": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg",
+          "https://commons.wikimedia.org/wiki/File:Calvario_y_ermita_de_la_Virgen_de_la_Salud_de_Sagunto_02.jpg"
+        ],
+        "calvario-muros": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg"
+        ],
+        "calvario-cipreses": [
+          "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/memAGsA49T4JhyeXdnSBI.jpeg"
+        ]
+      },
+      "creditsLinked": true,
+      "noThirdPartyAssetRequests": true,
+      "doesNotLeakToNeighbouringStops": true,
+      "errors": []
+    }
+  }
+}
