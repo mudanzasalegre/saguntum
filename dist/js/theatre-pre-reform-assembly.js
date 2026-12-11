@@ -1,0 +1,50 @@
+import * as T from '../assets/vendor/three.core.js';
+import {registerPreReformTheatre,PRE_REFORM_CONTROL} from './theatre-pre-reform-registration.js';
+import {createPreReformTheatreStage,createPreReformTheatreForecourt} from './theatre-pre-reform.js';
+import {createPreReformTheatrePortals} from './theatre-pre-reform-portals.js';
+import {createPreReformTheatreCavea,preReformCaveaProfile} from './theatre-pre-reform-cavea.js';
+import {createPreReformTheatreMuseum,PRE_REFORM_MUSEUM} from './theatre-pre-reform-museum.js';
+
+const clamp=(x)=>Math.max(0,Math.min(1,x));
+const blend=(u)=>clamp(u)**2*(3-2*clamp(u));
+function edgeDistance(x,z,ring){
+ let inside=false,b=Infinity;
+ for(let i=0;i<ring.length;i++){
+  const [a,p]=ring[i],[c,q]=ring[(i+1)%ring.length],dx=c-a,dz=q-p;
+  const t=clamp(((x-a)*dx+(z-p)*dz)/(dx*dx+dz*dz));
+  b=Math.min(b,Math.hypot(x-a-dx*t,z-p-dz*t));
+  if((p>z)!==(q>z)&&x<(c-a)*(z-p)/(q-p)+a)inside=!inside;
+ }
+ return inside?-b:b;
+}
+export function localPreReformTerrain(x,z,raw){
+ // Current relief is context outside the documented footprint. Limited
+ // fill/cut reconciles the recorded old seating and orchestral plane with
+ // the available modern grid. Neither earth texture nor joints are historic.
+ const r=Math.hypot(x,z);
+ if(z>0&&r<40.2){
+  const w=blend((40.2-r)/3.2)*blend(z/3.2);
+  return T.MathUtils.lerp(raw,preReformCaveaProfile(r)-.45,w);
+ }
+ if(z>=-9.60&&z<=3.3&&Math.abs(x)<20.0){
+  const w=blend((20.-Math.abs(x))/3)*blend((3.3-z)/1.8);
+  return T.MathUtils.lerp(raw,-.075,w);
+ }
+ const d=edgeDistance(x,z,PRE_REFORM_MUSEUM.roof);
+ if(d<3.0){
+  const w=blend((3.-d)/3);
+  return T.MathUtils.lerp(raw,PRE_REFORM_MUSEUM.approximateBase-.08,w);
+ }
+ return raw;
+}
+export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.historicalOrchestraM,heightAt}={}){
+ const sheet=new T.Group();
+ sheet.add(createPreReformTheatreStage(),createPreReformTheatreForecourt(),createPreReformTheatrePortals(),createPreReformTheatreCavea(),createPreReformTheatreMuseum());
+ const root=registerPreReformTheatre(sheet,project,baseY);root.updateMatrixWorld(true);
+ const surfaceHeight=(x,z,raw=heightAt?.(x,z))=>{
+  if(!Number.isFinite(raw))return raw;
+  const p=sheet.worldToLocal(new T.Vector3(x,baseY,z));
+  return baseY+localPreReformTerrain(p.x,p.z,raw-baseY);
+ };
+ return {root,sheet,surfaceHeight,context:'relieve moderno fuera de la huella',historicallyOpen:null};
+}
