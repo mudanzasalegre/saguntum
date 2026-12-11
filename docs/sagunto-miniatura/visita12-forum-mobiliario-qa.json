@@ -1,0 +1,256 @@
+{
+  "scope": "Bancos, farolas y paneles contemporáneos. Pruebas locales. No se toca la arqueología.",
+  "worker": "f2bf9dd43180919f7ad8e61ec85defb63dc108f3",
+  "basedOn": "cd300e98da78542f3f3a3523d086808f6e677750",
+  "native": {
+    "retainedMasonryAndPaths": true,
+    "verifiedWalkingSamples": 88,
+    "samePlanAndCameras": true,
+    "cloacaHiddenExceptAtStop": true,
+    "baselineTriangles": 102211,
+    "newTriangles": 104615,
+    "furnitureKeys": [
+      "Plaza del Fórum · museografia · blackSteel",
+      "Plaza del Fórum · museografia · panel",
+      "Plaza del Fórum · museografia · panelHeader",
+      "Plaza del Fórum · museografia · label",
+      "Plaza del Fórum · museografia · panelDiagram",
+      "Plaza del Fórum · mobiliario · blackSteel",
+      "Plaza del Fórum · mobiliario · parkBench",
+      "Plaza del Fórum · luminaria · blackSteel",
+      "Plaza del Fórum · luminaria · lampLens"
+    ]
+  },
+  "visors": {
+    "atlas": {
+      "testedStop": "forum-plaza-accesos",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "acceso": {
+          "eye": [
+            261.85365416147897,
+            46.34400106994653,
+            -176.7462006380449
+          ],
+          "target": [
+            254.34592707019846,
+            45.98400106994653,
+            -178.14496220559377
+          ]
+        },
+        "farola": {
+          "eye": [
+            252.82491096887622,
+            46.34400106994653,
+            -183.84509466190724
+          ],
+          "target": [
+            254.19257697756683,
+            46.88400106994653,
+            -177.6167730831292
+          ]
+        },
+        "panel": {
+          "eye": [
+            229.45756928614705,
+            46.74400106994653,
+            -189.79634181545325
+          ],
+          "target": [
+            227.8745402491255,
+            45.644001069946526,
+            -189.0063930399326
+          ]
+        },
+        "banco": {
+          "eye": [
+            260.6780158056667,
+            45.35400106994653,
+            -178.07675482947903
+          ],
+          "target": [
+            257.1108026097568,
+            44.65400106994653,
+            -179.0603655324131
+          ]
+        }
+      },
+      "newFurniture": [
+        {
+          "name": "Plaza del Fórum · museografia · blackSteel",
+          "n": 720,
+          "color": "303936",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · museografia · panel",
+          "n": 120,
+          "color": "6b6e68",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · museografia · panelHeader",
+          "n": 24,
+          "color": "4c604c",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · museografia · label",
+          "n": 120,
+          "color": "dbd1b6",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · museografia · panelDiagram",
+          "n": 96,
+          "color": "aaa697",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · mobiliario · blackSteel",
+          "n": 3360,
+          "color": "303936",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · mobiliario · parkBench",
+          "n": 1440,
+          "color": "985c39",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · luminaria · blackSteel",
+          "n": 6432,
+          "color": "303936",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · luminaria · lampLens",
+          "n": 1152,
+          "color": "a7a48a",
+          "finite": true
+        }
+      ],
+      "comparisonPoses": [
+        "farola",
+        "banco",
+        "panel"
+      ]
+    },
+    "sim": {
+      "testedStop": "forum-plaza-accesos",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "acceso": {
+          "eye": [
+            3706.6221686362733,
+            46.24819830756603,
+            -856.6544004958566
+          ],
+          "target": [
+            3699.063424832254,
+            45.88819830756603,
+            -857.8208204481409
+          ]
+        },
+        "farola": {
+          "eye": [
+            3697.367925547426,
+            46.24819830756603,
+            -863.4586759733942
+          ],
+          "target": [
+            3698.9259045588005,
+            46.78819830756603,
+            -857.2894485510337
+          ]
+        },
+        "panel": {
+          "eye": [
+            3673.7933816617315,
+            46.64819830756603,
+            -868.682288981367
+          ],
+          "target": [
+            3672.2324715069108,
+            45.548198307566025,
+            -867.8463957191532
+          ]
+        },
+        "banco": {
+          "eye": [
+            3705.4048583596345,
+            45.258198307566026,
+            -857.9454519173861
+          ],
+          "target": [
+            3701.8037381236877,
+            44.55819830756603,
+            -858.8177725624746
+          ]
+        }
+      },
+      "newFurniture": [
+        {
+          "name": "Plaza del Fórum · museografia · blackSteel",
+          "n": 720,
+          "color": "303936",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · museografia · panel",
+          "n": 120,
+          "color": "6b6e68",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · museografia · panelHeader",
+          "n": 24,
+          "color": "4c604c",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · museografia · label",
+          "n": 120,
+          "color": "dbd1b6",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · museografia · panelDiagram",
+          "n": 96,
+          "color": "aaa697",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · mobiliario · blackSteel",
+          "n": 3360,
+          "color": "303936",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · mobiliario · parkBench",
+          "n": 1440,
+          "color": "985c39",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · luminaria · blackSteel",
+          "n": 6432,
+          "color": "303936",
+          "finite": true
+        },
+        {
+          "name": "Plaza del Fórum · luminaria · lampLens",
+          "n": 1152,
+          "color": "a7a48a",
+          "finite": true
+        }
+      ],
+      "comparisonPoses": [
+        "farola",
+        "banco",
+        "panel"
+      ]
+    }
+  }
+}

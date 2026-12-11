@@ -23,7 +23,11 @@ const MATERIALS = {
   infillJoint:{color:'#bbab99',roughness:1},
   retaining:{color:'#c5c0b0',roughness:.96,texture:'concrete'},
   blackSteel:{color:'#303936',roughness:.72,metalness:.3},
-  panel:{color:'#295447',roughness:.84},
+  panel:{color:'#6b6e68',roughness:.85},
+  panelHeader:{color:'#4c604c',roughness:.92},
+  panelDiagram:{color:'#aaa697',roughness:.92},
+  parkBench:{color:'#985c39',roughness:.86,texture:'wood'},
+  lampLens:{color:'#a7a48a',roughness:.54,metalness:.08},
   rubber:{color:'#929c7d',roughness:1},
   redRubber:{color:'#a36259',roughness:1},
   blue:{color:'#3993af',roughness:.72},
@@ -95,7 +99,7 @@ class Batch {
   geom(key,geometry,matrix=IDENTITY,tint=1) {
     const g=geometry.index?geometry.toNonIndexed():geometry;if(!g.attributes.normal)g.computeVertexNormals();
     let a=this.parts.get(key);if(!a){a={p:[],n:[],u:[],c:[]};this.parts.set(key,a);}
-    const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(matrix),kind=key.split('|')[2],scale=kind==='wood'||kind==='woodDark'?2.2:kind==='limestone'?1.7:3.0;
+    const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(matrix),kind=key.split('|')[2],scale=['wood','woodDark','parkBench'].includes(kind)?2.2:kind==='limestone'?1.7:3.0;
     for(let i=0;i<p.count;i++) {
       v.fromBufferAttribute(p,i).applyMatrix4(matrix);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();
       a.p.push(v.x,v.y,v.z);a.n.push(nv.x,nv.y,nv.z);
@@ -200,16 +204,50 @@ function tree(b,f,u,v,y,seed=1,height=5.8,radius=1.8){
 }
 function bench(b,f,u,v,y,angle=0){
  const p=f.world(u,v),bf=frame(p.x,p.z,f.yaw+angle),K=key('mobiliario','parque');
- for(const x of[-.68,.68]){bf.box(b,K('blackSteel'),x,y+.24,0,.065,.48,.52);bf.box(b,K('blackSteel'),x,y+.65,.24,.06,.65,.06);}
- for(let j=0;j<4;j++)bf.box(b,K('wood'),0,y+.46,-.22+j*.13,1.85,.045,.105);
- for(let j=0;j<3;j++)bf.box(b,K('wood'),0,y+.64+j*.13,.27,1.85,.10,.045);
+ for(const x of[-.68,.68]){
+  b.beam(K('blackSteel'),bf.p(x,y,.155),bf.p(x,y+.43,.095),.027,7);
+  b.beam(K('blackSteel'),bf.p(x,y,-.195),bf.p(x,y+.43,-.105),.024,7);
+  b.beam(K('blackSteel'),bf.p(x,y+.435,-.21),bf.p(x,y+.435,.28),.026,7);
+  b.beam(K('blackSteel'),bf.p(x,y+.435,.23),bf.p(x,y+.94,.315),.022,7);
+ }
+ for(let j=0;j<4;j++)bf.box(b,K('parkBench'),0,y+.46,-.22+j*.13,1.85,.042,.105,0,.91+j*.046);
+ for(let j=0;j<4;j++)bf.box(b,K('parkBench'),0,y+.55+j*.114,.27+j*.016,1.85,.086,.036,0,1.04-j*.034);
 }
 function panel(b,f,u,v,y,angle=0){
- const p=f.world(u,v),pf=frame(p.x,p.z,f.yaw+angle),K=key('museografia','parque');
- for(const x of[-.47,.47])pf.box(b,K('blackSteel'),x,y+.48,0,.035,.96,.035);
- const top=new THREE.BoxGeometry(1.22,.035,.62);top.rotateX(-.24);b.geom(K('panel'),top,new THREE.Matrix4().compose(new THREE.Vector3(...pf.p(0,y+.99,0)),new THREE.Quaternion().setFromAxisAngle(UP,pf.yaw),new THREE.Vector3(1,1,1)));top.dispose();
- for(let j=0;j<4;j++)pf.box(b,K('label'),-.19,y+1.016+j*.012,-.18+j*.075,.48,.008,.025);
- pf.box(b,K('label'),.36,y+1.02,-.02,.22,.012,.30);
+ const p=f.world(u,v),pf=frame(p.x,p.z,f.yaw+angle),K=key('museografia','parque'),y0=y+.99,beta=-.24,s=Math.sin(beta),c=Math.cos(beta);
+ for(const x of[-.47,.47]){
+  pf.box(b,K('blackSteel'),x,y+.475,0,.038,.95,.040);
+  pf.box(b,K('blackSteel'),x,y+.013,0,.086,.022,.09);
+ }
+ const top=new THREE.BoxGeometry(1.22,.038,.62);top.rotateX(beta);
+ b.geom(K('blackSteel'),top,new THREE.Matrix4().compose(new THREE.Vector3(...pf.p(0,y0,0)),new THREE.Quaternion().setFromAxisAngle(UP,pf.yaw),new THREE.Vector3(1,1,1)));top.dispose();
+ // Every marking sits on the tilted face. The layout suggests interpreted
+ // museum furniture; no text, printed panels or photographs are reproduced.
+ const face=(material,x,z,w,d,lift)=>{
+  const at=(u,v)=>pf.p(u,y0-v*s+lift*c,v*c+lift*s),p=[];
+  quad(p,at(x-w/2,z-d/2),at(x+w/2,z-d/2),at(x+w/2,z+d/2),at(x-w/2,z+d/2)); b.raw(K(material),p);
+ };
+ face('panel',0,0,1.192,.592,.020);
+ face('panelHeader',0,.221,1.15,.095,.0208);
+ for(let i=0;i<5;i++)face('label',-.266,.10-i*.058,.46-(i%3)*.035,.010,.0214);
+ for(let i=0;i<3;i++)face('panelDiagram',-.339+i*.164,-.213,.136,.092,.0214);
+ face('panelDiagram',.330,-.050,.405,.36,.0214);
+ for(let i=0;i<4;i++)face('panel',.330,-.178+i*.071,.322-(i%2)*.072,.009,.022);
+}
+function parkLamp(b,f,u,v,y){
+ const p=f.world(u,v),lf=frame(p.x,p.z,f.yaw),K=key('luminaria','parque');
+ b.cylinder(K('blackSteel'),lf.p(0,y+2.10,0),.029,.056,4.20,10);
+ b.cylinder(K('blackSteel'),lf.p(0,y+.083,0),.073,.081,.166,12);
+ const fork=[[.019,4.15],[.086,4.29],[.161,4.51],[.207,4.70],[.220,4.85]];
+ for(const sign of[-1,1])for(let i=1;i<fork.length;i++){
+  const [a,ha]=fork[i-1],[d,hd]=fork[i];
+  b.beam(K('blackSteel'),lf.p(sign*a,y+ha,0),lf.p(sign*d,y+hd,0),i===1?.018:.014,7);
+ }
+ const cap=new THREE.SphereGeometry(1,16,8);
+ cap.scale(.276,.074,.232);
+ b.geom(K('blackSteel'),cap,new THREE.Matrix4().makeTranslation(...lf.p(0,y+4.884,0)));cap.dispose();
+ const disc=new THREE.CylinderGeometry(1,1,.028,24);disc.scale(.247,1,.207);
+ b.geom(K('lampLens'),disc,new THREE.Matrix4().makeTranslation(...lf.p(0,y+4.841,0)));disc.dispose();
 }
 function archedInfill(b,f,u,v,y,w,h,angle=0,seed=0,arched=true){
  const p=f.world(u,v),af=frame(p.x,p.z,f.yaw+angle),K=key('medianeras','huellas');
@@ -395,7 +433,8 @@ export function createForumPlaza({record,project=projectDefault,heightAt=()=>24,
  for(let j=0;j<4;j++)m.beam(pk('steel'),f.p(34.06,playY+.25+j*.24,6.82+j*.15),f.p(34.74,playY+.25+j*.24,6.82+j*.15),.025,6);
  for(let j=0;j<5;j++){const g=new THREE.TorusGeometry(.13,.025,5,12);g.rotateX(PI/2);m.geom(pk('blue'),g,new THREE.Matrix4().makeTranslation(...f.p(33.4,playY+.11+j*.07,10.5)));g.dispose();}
  m.cylinder(pk('yellow'),f.p(33.4,playY+.50,10.5),.35,.35,.09,16);
- for(const[u,v]of[[6.8,11.8],[25.5,12.5],[35.4,24.7],[28.3,36.2]]){const p=f.world(u,v),y=ground.surfaceHeight(p.x,p.z);m.cylinder(K('mobiliario','parque')('blackSteel'),f.p(u,y+2.5,v),.035,.07,5,8);const g=new THREE.TorusGeometry(.25,.034,6,18);g.rotateX(PI/2);m.geom(K('mobiliario','parque')('blackSteel'),g,new THREE.Matrix4().makeTranslation(...f.p(u,y+4.9,v)));g.dispose();f.box(m,K('mobiliario','parque')('label'),u,y+4.94,v,.24,.035,.20);}
+ const parkLampLocations=[[6.8,11.8],[25.5,12.5],[35.4,24.7],[28.3,36.2]];
+ for(const[u,v]of parkLampLocations){const p=f.world(u,v);parkLamp(m,f,u,v,ground.surfaceHeight(p.x,p.z));}
  // Cloaca orientation is an explicit reading aid. It appears only when its
  // stop or period reading is selected, and never masquerades as exposed fabric.
  const drain=F('cloaca-axis',[[15,25],[20,20],[25,15],[30,10],[35,5]]);
@@ -428,7 +467,7 @@ export function createForumPlaza({record,project=projectDefault,heightAt=()=>24,
   stops:Object.values(focuses).map(q=>({id:q.id,label:q.label,coordinates:q.coordinates,regionId:q.regionId,readingLayer:q.readingLayer,floor:q.floor,sourceConfidence:q.sourceConfidence})),floors:[{id:-1,label:'Nivel arqueológico',elevation:baseY},{id:0,label:'Parque y calles',elevation:streetY}],note:'Registro aproximado sobre ortofoto IGN/PNOA y fotografías municipales. Desnivel −2,50 m documentado; perfiles, alzados y detalles interpretados. La identificación del edificio romano como segundo foro es una hipótesis.'};
  const stats={modelVersion:'v52',stops:defs.length,archaeologicalDepthM:2.5,parcelAreaApproxM2:1532.5,publishedProjectAreaM2:1608.44,conservedNorthFrontM:29.5,conservedEastFrontM:21.37,completeAncientBuilding:false,publicRoutes:ground.routes.length,verticalGardens:2,circularDeposits:1,trees:trees.length,
   meshes:meshes.length,triangles:meshes.reduce((n,q)=>n+(q.geometry.index?.count||q.geometry.attributes.position.count)/3,0),survey:false};
- const qa={frame:{...origin,yaw},streetY,baseY,outline,routeQA,deposit,porticoBases:bases,medianeraSegments,source:'Municipal photographs2018; archaeology2015–2017; PNOA; Catastro source context',registration:'approximate manual image registration',ancientForumAttribution:'hypothesis',cloacaGeometry:'schematic direction only',publicFloorCount:meshes.filter(q=>q.userData.publicWalkingSurface).length};
+ const qa={streetFurniture:{model:'forked oval park lamps; slatted ochre timber seats; flush inclined museum panels',lampCount:parkLampLocations.length,lampPositionChanged:false,panelFootprintChanged:false,survey:false},frame:{...origin,yaw},streetY,baseY,outline,routeQA,deposit,porticoBases:bases,medianeraSegments,source:'Municipal photographs2018; archaeology2015–2017; PNOA; Catastro source context',registration:'approximate manual image registration',ancientForumAttribution:'hypothesis',cloacaGeometry:'schematic direction only',publicFloorCount:meshes.filter(q=>q.userData.publicWalkingSurface).length};
  const bindGround=finalHeightAt=>{if(typeof finalHeightAt!=='function')return;for(const focus of Object.values(focuses))for(const name of['offset','closeOffset']){const off=focus[name],x=focus.target.x+off[0],z=focus.target.z+off[2],h=ground.surfaceHeight(x,z,finalHeightAt(x,z));if(Number.isFinite(h)&&focus.target.y+off[1]<h+1.5)off[1]=h+1.5-focus.target.y;}};
  const visit={focuses,bounds,plan,stats,qa,periods,getFocus:id=>focuses[id]||null,selectFocus,setReadingMode,bindGround,getState:()=>({...state}),sectionAvailable:false,
   metadata:{model:'documented-interpretation',interiorSurvey:false,sourcePlan:qa.source,modern:'Park completed2018, with two vertical gardens, sunken archaeology, public terraces, ramp and stairs; display reconstruction from photos and orthophoto',evidence:'Roman threshold and portico, later fabric and conserved party walls; original Roman elevations deliberately unresolved'},renderStops:defs.map(q=>'forum-plaza-'+q[0])};
