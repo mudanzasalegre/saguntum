@@ -235,6 +235,35 @@ function autonomia8East(b,f,{a,l,dx,dz,nx,nz,roof,datum,roofPlane=null}){
  return {id:f.tag,p:[...point(axis,datum)],normal:[nx,nz],widthM:l,openings:levels.map(({y,h,w})=>({baseM:y,heightM:h,widthM:w})),corniceUnchanged:true,soffitM:soffit,column:point(l-f.columnOffset,0,-.06)};
 }
 
+function autonomia8Approaches(sourcePolygons,route,project){
+ if(!route||route.surface!=='sett'||route.sidewalk!=='both')return [];
+ const road=clean(route.coordinates,project),half=roadWidth(route)/2;
+ if(road.length<2)return [];
+ const patches=[];
+ for(const {record:r,p} of sourcePolygons){
+  const front=AUTONOMIA8_EAST[r.id];if(!front||p.length!==4)continue;
+  const a=p[front.edge],c=p[(front.edge+1)%p.length],length=Math.hypot(c.x-a.x,c.z-a.z);
+  if(length<3.6||length>4.2)continue;
+  const direction=Math.sign(signedArea(p)),nx=(c.z-a.z)/length*direction,nz=-(c.x-a.x)/length*direction;
+  const furthest=q=>{
+   let best=null,dd=Infinity;
+   for(let i=1;i<road.length;i++){
+    const u=road[i-1],v=road[i],hit=segmentDistance(q.x,q.z,u,v);
+    if(hit.distance<dd){dd=hit.distance;best={x:u.x+(v.x-u.x)*hit.t,z:u.z+(v.z-u.z)*hit.t};}
+   }
+   if(!best)return null;
+   const d=(best.x-q.x)*nx+(best.z-q.z)*nz;
+   if(d<3.1||d>7.5)return null;
+   // Stop at the existing road paint/base, not on the opposite sidewalk.
+   const w=Math.min(d-.55,d-half+.22);
+   return{x:q.x+nx*w,z:q.z+nz*w};
+  };
+  const b=furthest(a),e=furthest(c);
+  if(b&&e)patches.push([a,c,e,b]);
+ }
+ return patches;
+}
+
 export function createPlazaMayorContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={}}={}){
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.plazaOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[],areaPavedRoadIds=new Set((contextData.areaPavedRoadIds||[]).map(String));
@@ -410,6 +439,12 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
    for(const ring of[p,...holes])for(let i=0;i<ring.length;i++){const a=ring[i],c=ring[(i+1)%ring.length];b.quad('stone',[a.x,ground(a.x,a.z)+.105,a.z],[c.x,ground(c.x,c.z)+.105,c.z],[c.x,ground(c.x,c.z)-.30,c.z],[a.x,ground(a.x,a.z)-.30,a.z],'#b2a58e');}
   }
   const areaMasks=sourceSurfaces.flatMap(s=>triangles(clean(s.coordinates,project),(s.holes||[]).map(r=>clean(r,project)))).map(p=>({p,bounds:polygonBounds(p)}));
+  const a8Rims=autonomia8Approaches(sourcePolygons,sourceRoads.find(r=>String(r.id)==='1365045255'),project);
+  const a8Bounds=a8Rims.map(polygonBounds),rimsOverlap=p=>{
+   if(!a8Bounds.length)return false;
+   const q=polygonBounds(p);return a8Bounds.some(b=>!(q.x1<b.x0||q.x0>b.x1||q.z1<b.z0||q.z0>b.z1));
+  },a8RoadMasks=[];
+
   for(const road of sourceRoads){
    // These mapped centre lines retain their navigation/plan semantics. Their
    // visible paving belongs to the square area and the adjoining church
@@ -423,12 +458,24 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
      const q0=cross(n/count),q1=cross((n+1)/count),q=[q0[0],q0[1],q1[1],q1[0]],pieces=uncoveredRoadCell(q,areaMasks);if(!pieces.length)continue;
      stats.streetSamples++;
      for(const piece of pieces){
+      if(rimsOverlap(piece))for(const p of triangles(piece))a8RoadMasks.push({p,bounds:polygonBounds(p)});
       paving.triangulate(piece,[],(a,c,d)=>{b.triangle('paving',a,c,d,'#bdb7a8');qa.groundSamples.push({x:(a[0]+c[0]+d[0])/3,z:(a[2]+c[2]+d[2])/3,y:(a[1]+c[1]+d[1])/3,kind:'street',sourceId:String(road.id)});});
       // Keep only the exposed original road edges. The clipping boundary
       // against an adjoining paved area is a flush joint, not a kerb.
       for(let e=0;e<piece.length;e++){const v=piece[e],u=piece[(e+1)%piece.length];if(![[0,3],[1,2]].some(([j,k])=>segmentDistance(v.x,v.z,q[j],q[k]).distance<1e-6&&segmentDistance(u.x,u.z,q[j],q[k]).distance<1e-6))continue;b.quad('stone',[v.x,ground(v.x,v.z)+.105,v.z],[u.x,ground(u.x,u.z)+.105,u.z],[u.x,ground(u.x,u.z)-.3,u.z],[v.x,ground(v.x,v.z)-.3,v.z],'#afa58f');}
      }
     }
+   }
+  }
+  // A short registered shoulder connects the arcade edge to the existing
+  // road. Remove all already paved pieces and keep both on the same height field.
+  const a8Solid=nearby.filter(({p})=>rimsOverlap(p)).flatMap(({p,holes})=>triangles(p,holes)).map(p=>({p,bounds:polygonBounds(p)}));
+  const owned=[...areaMasks,...a8RoadMasks,...a8Solid];
+  for(const rim of a8Rims){
+   const b=batchFor('plaza-autonomia-8-lateral');
+   for(const p of uncoveredRoadCell(rim,owned)){
+    paving.triangulate(p,[],(a,c,d)=>b.triangle('setts',a,c,d,'#eeebe2'));
+    for(const t of triangles(p))owned.push({p:t,bounds:polygonBounds(t)});
    }
   }
   for(const[id,b]of streetBatches)grounded.add(b.finish('Pavimento · '+id.replace('plaza-',''),id,'mixed',resources,textures));

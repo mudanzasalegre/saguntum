@@ -81,3 +81,5 @@ Esta es una maqueta documentada, no un levantamiento topográfico o fotogramétr
 - [Soportal de Autonomia 8](sagunto-miniatura/visita02-autonomia8-soportal.md): tramo abierto, dos columnas de piedra, pavimento y paso comprobado.
 
 - [Remate de la esquina de Autonomia 8](sagunto-miniatura/visita02-autonomia8-remate.md): dos vanos en la logia y vertiente limitada a la parte documentada.
+
+- [Unión adoquinada con Autonomia](sagunto-miniatura/visita02-autonomia8-paso-pavimentado.md): continuidad desde los soportales a la calzada sin superponer pavimentos.
