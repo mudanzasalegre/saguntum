@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "viewport": [
+    375,
+    812
+  ],
+  "triangles": 1347,
+  "bytes": 10699,
+  "sha256": "bafcf5078adc508419b9ea0b73afaad6bab5e94b9df26ed8c75dcd98e4b6c5f9",
+  "modes": [
+    "maqueta",
+    "plano",
+    "maqueta"
+  ],
+  "stops": [
+    "necro-conjunto",
+    "necro-hipogeos",
+    "necro-techo"
+  ],
+  "gallery": 2,
+  "simulatorLink": true
+}
