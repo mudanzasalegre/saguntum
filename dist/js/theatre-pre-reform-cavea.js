@@ -12,6 +12,27 @@ export const preReformCaveaProfile=z=>{
  return T.MathUtils.lerp(y,v,T.MathUtils.clamp((z-a)/(b-a),0,1));
 };
 const rad=x=>x*Math.PI/180;
+// Four legible breaks on AA-013_02, upper cavea, coordinates in the sheet
+// frame (paper-right is geographical west). The photographic record shows
+// worn/fragmentary stairs, not four complete identical flights. Readings are
+// band-limited; the broader crooked head of the fourth break is unmodelled.
+const surveyedOuterAisles=[
+ {side:120,id:'paper-left',start:26.05,end:32.73,inner:[116.9,119.1],outer:[117.3,119.1]},
+ {side:99,id:'paper-left-centre',start:25.48,end:31.10,inner:[97.8,100.1],outer:[97.8,99.4]},
+ {side:82,id:'paper-right-centre',start:25.45,end:30.39,inner:[79.4,82.2],outer:[80.2,82.8]},
+ {side:63,id:'paper-right-stem',start:26.18,end:28.90,inner:[60.9,63.3],outer:[61.0,62.9]}
+];
+const surveyBounds=[25.40,33.85];
+const surveyCuts=[...new Set([...surveyBounds,...surveyedOuterAisles.flatMap(v=>[v.start,v.end])])].sort((a,b)=>a-b);
+function surveyedGap(v,r){
+ const t=T.MathUtils.clamp((r-v.start)/(v.end-v.start),0,1);
+ return v.inner.map((a,i)=>rad(T.MathUtils.lerp(a,v.outer[i],t)));
+}
+export const LEGACY_OUTER_AISLE_SURVEY=Object.freeze({
+ reference:'AA-013_02 · Almagro / 1979',datum:'paper-right is west',
+ widthsAndEnds:'plan reading; levels interpolated, no count of surviving risers',
+ lanes:Object.freeze(surveyedOuterAisles.map(v=>Object.freeze({id:v.id,radialM:Object.freeze([v.start,v.end])})))
+});
 const NOISE=(i,j,s)=>{const a=Math.sin(i*81.19+j*47.83+s*71.37)*41837.594;return a-Math.floor(a);};
 // Interpretative irregular masonry for the documented pre-rehabilitation
 // state. No stone is traced from the 1969 or 1989 photographs.
@@ -64,7 +85,7 @@ function legacyCaveaStone(){
  const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;
  t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4;return t;
 }
-function ringShape(batch,angles,r0,r1,y0,y1,warp,band){
+function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false}={}){
  const q=(r,y,a)=>[Math.cos(a)*(r+warp(a,r)),y,Math.sin(a)*(r+warp(a,r))];
  const put=(a,b,c,shade,riser)=>{
   batch.p.push(...a,...b,...c);for(let i=0;i<3;i++)batch.c.push(shade,shade,shade);
@@ -78,23 +99,22 @@ function ringShape(batch,angles,r0,r1,y0,y1,warp,band){
   }
  };
  const quad=(a,b,c,d,shade,riser=false)=>{put(a,b,c,shade,riser);put(a,c,d,shade,riser);};
- for(const [a,end]of angles){
-  const n=Math.ceil((end-a)/.0625);
+ for(const [a,end,outerA=a,outerEnd=end]of angles){
+  const n=Math.ceil(Math.max(end-a,outerEnd-outerA)/.0625);
   for(let i=0;i<n;i++){
    const h=T.MathUtils.lerp(a,end,i/n),k=T.MathUtils.lerp(a,end,(i+1)/n),j=(a*7+i*19+band*23);
    const v=.88+.094*Math.sin(j)+.025*Math.cos(j*.34);
-   quad(q(r0,y1,h),q(r1,y1,h),q(r1,y1,k),q(r0,y1,k),v);
-   if(y1>y0+.02)quad(q(r0,y0,h),q(r0,y1,h),q(r0,y1,k),q(r0,y0,k),v*.94,true);
+   const outerH=T.MathUtils.lerp(outerA,outerEnd,i/n),outerK=T.MathUtils.lerp(outerA,outerEnd,(i+1)/n);
+   quad(q(r0,y1,h),q(r1,y1,outerH),q(r1,y1,outerK),q(r0,y1,k),v);
+   if(rise&&y1>y0+.02)quad(q(r0,y0,h),q(r0,y1,h),q(r0,y1,k),q(r0,y0,k),v*.94,true);
+  }
+  if(edges){
+   // Weathered shoulders between the visible bed and the adjoining seating
+   // caps; the graphical section does not fix a distinct stair per row.
+   for(const [f,g]of [[a,outerA],[end,outerEnd]])
+    quad(q(r0,y1,f),q(r1,y1,g),q(r1,y1+.12,g),q(r0,y1+.12,f),.79,true);
   }
  }
-}
-function spans(a,b,breaks){
- const out=[];let x=a;
- for(const [u,v]of breaks.sort((i,j)=>i[0]-j[0])){
-  if(v<=a||u>=b)continue;
-  if(u>x+.001)out.push([x,Math.min(u,b)]);x=Math.max(x,v);if(x>b)break;
- }
- return x<b-.001?[...out,[x,b]]:out;
 }
 export function createPreReformTheatreCavea(){
  const mesh=(batch,color,title)=>{
@@ -117,10 +137,35 @@ export function createPreReformTheatreCavea(){
   tread=rise;
   const a=rad(r0<15?4:r0<25?10:17), b=Math.PI-a;
   const lines=r0<13?[]:r0<17?[90]:r0<23?[42,74,108,140]:[35,63,82,99,120,147];
-  const holes=lines.map(deg=>[rad(deg)-.40/r0,rad(deg)+.40/r0]);
-  const crownGap=legacyCrownGap(r0);if(crownGap)holes.push(crownGap);
-  ringShape(s,spans(a,b,holes),r0,r1,low,rise,wobble,i);
-  for(const [u,v]of holes)ringShape(bed,[[Math.max(a,u),Math.min(v,b)]],r0,r1,low-.12,rise-.12,wobble,i);
+  const crownGap=legacyCrownGap(r0);
+  // Split only at observed aisle ends. Both halves keep the same tread
+  // level and the original riser at r0; artificial splits add no risers.
+  const breaks=[r0,...surveyCuts.filter(r=>r>r0+.0001&&r<r1-.0001),r1];
+  for(let k=1;k<breaks.length;k++){
+   const p=breaks[k-1],q=breaks[k],mid=(p+q)/2;
+   const inSurvey=mid>=surveyBounds[0]&&mid<surveyBounds[1];
+   const holes=lines.filter(deg=>!inSurvey||!surveyedOuterAisles.some(v=>v.side===deg))
+    .map(deg=>({at:()=>[rad(deg)-.40/r0,rad(deg)+.40/r0]}));
+   if(inSurvey)for(const v of surveyedOuterAisles)if(mid>v.start&&mid<v.end)
+    holes.push({at:r=>surveyedGap(v,r),surveyed:true});
+   if(crownGap)holes.push({at:()=>crownGap});
+   holes.sort((u,v)=>u.at(mid)[0]-v.at(mid)[0]);
+   // Keep the two boundaries of each gap together while both angles
+   // follow the registered sides. All gaps are separated and inside the
+   // seating arc; a clamped boundary protects the older flank logic.
+   const seating=[],beds=[];
+   const cap=e=>e.map(n=>T.MathUtils.clamp(n,a,b));
+   let lowA=a,lowB=a;
+   for(const h of holes){
+    const [u,v]=cap(h.at(p)),[s,t]=cap(h.at(q));
+    if(u>lowA+.001&&s>lowB+.001)seating.push([lowA,u,lowB,s]);
+    if(v>u+.001&&t>s+.001)beds.push({span:[u,v,s,t],surveyed:h.surveyed});
+    lowA=Math.max(lowA,v);lowB=Math.max(lowB,t);
+   }
+   if(b>lowA+.001&&b>lowB+.001)seating.push([lowA,b,lowB,b]);
+   ringShape(s,seating,p,q,low,rise,wobble,i,{rise:k===1});
+   for(const lane of beds)ringShape(bed,[lane.span],p,q,low-.12,rise-.12,wobble,i,{rise:k===1,edges:lane.surveyed});
+  }
  }
  const bounds=[[rad(29),rad(57)],[rad(59),rad(86)],[rad(94),rad(131)],[rad(134),rad(154)]];
  ringShape(edge,bounds,33.85,37.18,13.9,14.8,wobble,66);
@@ -129,5 +174,5 @@ export function createPreReformTheatreCavea(){
   mesh(edge,'#aea591','anillo alto · límites preliminares'),mesh(bed,'#8e8876','superficie bajo las divisiones radiales'));
  const finishTexture=g.children[0].material.map;
  if(finishTexture)g.userData.ownedResources={textures:[finishTexture]};
- g.userData.seatingStations=stations.length;g.userData.provisional=true;g.userData.surfaceFinish=LEGACY_CAVEA_FINISH;return g;
+ g.userData.seatingStations=stations.length;g.userData.provisional=true;g.userData.outerAisles=LEGACY_OUTER_AISLE_SURVEY;g.userData.surfaceFinish=LEGACY_CAVEA_FINISH;return g;
 }

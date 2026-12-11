@@ -708,14 +708,15 @@
         }
       ],
       "lookFor": "Mira hacia la escena para entender el desnivel; después sigue los vomitorios y el encuentro del graderío con los paños superiores de fábrica.",
-      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido.",
+      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En «Antes de la reforma», cuatro tramos entre las filas altas siguen el levantamiento de Almagro de 1979. Sus cotas y el desgaste se interpretan: no se reconstruye una escalera continua donde la planta no la acredita.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
         "teatro-ivc-balance-2026",
         "teatro-casa-arquitectura",
         "teatro-foto-2014",
-        "teatro-ayto-accesos-2026"
+        "teatro-ayto-accesos-2026",
+        "teatro-almagro-1979"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -752,6 +753,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver las divisiones del graderío en el plano de 1979",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_02",
+            "note": "Antonio Almagro, Planta 1, AA-013_02. Identifica los tramos dibujados antes de la reforma; la planta no fija la altura de cada peldaño."
+          },
           {
             "label": "Consultar las obras de acceso recibidas en marzo de 2026",
             "url": "https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/",
