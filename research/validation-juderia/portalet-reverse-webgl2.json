@@ -1,0 +1,204 @@
+{
+  "scope": "Conserved Portalet rear elevation only, draft found with 2021 photographs. No design change to the portal opening or ground. Screen captures show the mesh, not original photos.",
+  "visors": {
+    "atlas": {
+      "poses": {
+        "rear": {
+          "eye": [
+            -5.568580391158677,
+            63.16638267043151,
+            92.22565020590821
+          ],
+          "target": [
+            -0.3321623911586762,
+            62.95638267043151,
+            91.1217064059082
+          ],
+          "fov": 58
+        },
+        "detail": {
+          "eye": [
+            -2.5454544911586763,
+            63.59638267043151,
+            92.23558730590821
+          ],
+          "target": [
+            -0.3036512911586762,
+            63.48638267043151,
+            91.11237280590821
+          ],
+          "fov": 65
+        },
+        "front": {
+          "eye": [
+            4.356662508841324,
+            63.28638267043151,
+            90.1128490059082
+          ],
+          "target": [
+            0.17153370884132385,
+            62.95638267043151,
+            90.9568128059082
+          ],
+          "fov": 56
+        }
+      },
+      "unobstructedRaysEachVersion": 40,
+      "frontRearBands": [
+        {
+          "name": "Judería · portalet-reverso-juntas · trim",
+          "v": 156
+        },
+        {
+          "name": "Judería · portalet-reverso · stone",
+          "v": 813
+        },
+        {
+          "name": "Judería · portalet-reverso · placetaLime",
+          "v": 129
+        },
+        {
+          "name": "Judería · portalet-reverso-coronacion · castellLime",
+          "v": 396
+        }
+      ]
+    },
+    "sim": {
+      "poses": {
+        "rear": {
+          "eye": [
+            3447.0013944036514,
+            63.17343512899541,
+            -580.4809101274334
+          ],
+          "target": [
+            3452.2378124036513,
+            62.96343512899541,
+            -581.5848539274334
+          ],
+          "fov": 58
+        },
+        "detail": {
+          "eye": [
+            3450.0245203036516,
+            63.60343512899541,
+            -580.4709730274334
+          ],
+          "target": [
+            3452.2663235036516,
+            63.49343512899541,
+            -581.5941875274334
+          ],
+          "fov": 65
+        },
+        "front": {
+          "eye": [
+            3456.9266373036517,
+            63.293435128995405,
+            -582.5937113274334
+          ],
+          "target": [
+            3452.7415085036514,
+            62.96343512899541,
+            -581.7497475274334
+          ],
+          "fov": 56
+        }
+      },
+      "unobstructedRaysEachVersion": 40,
+      "frontRearBands": [
+        {
+          "name": "Judería · portalet-reverso-juntas · trim",
+          "v": 156
+        },
+        {
+          "name": "Judería · portalet-reverso · stone",
+          "v": 813
+        },
+        {
+          "name": "Judería · portalet-reverso · placetaLime",
+          "v": 129
+        },
+        {
+          "name": "Judería · portalet-reverso-coronacion · castellLime",
+          "v": 396
+        }
+      ]
+    }
+  },
+  "captureChanges": {
+    "atlas": {
+      "rear": [
+        238,
+        55,
+        495,
+        435
+      ],
+      "detail": [
+        132,
+        0,
+        683,
+        532
+      ]
+    },
+    "sim": {
+      "rear": [
+        213,
+        0,
+        512,
+        451
+      ],
+      "detail": [
+        129,
+        0,
+        683,
+        532
+      ]
+    }
+  },
+  "worker": {
+    "sameFrontAndOtherDetails": 20,
+    "pavement": {
+      "width": 438,
+      "height": 675,
+      "metres": 0.32,
+      "coverage": 28561,
+      "triangles": 3434,
+      "left": 3337,
+      "top": -673,
+      "hash": "bea2a663cea5d4d54433c3887a2ba835c9717883be7b2dd3d2b63d42aa57df0c"
+    },
+    "sameBarrierCount": 22399
+  },
+  "walk": {
+    "comparedSamples": 2151,
+    "sameValues": [
+      "x",
+      "z",
+      "y",
+      "pavement",
+      "canStand",
+      "generic",
+      "road",
+      "physical"
+    ],
+    "centerAlignedWalkable": 717
+  },
+  "mobile": {
+    "ready": true,
+    "presentation": "atlas-movil",
+    "mode": "3d",
+    "selected": "juderia",
+    "stop": "juderia-portalet",
+    "places": 37,
+    "graphics": {
+      "backend": "Canvas 2D · proyección de malla",
+      "triangleCount": 1325,
+      "profile": "móvil"
+    },
+    "mobileOptions": 16,
+    "planAndMeshSameStop": true,
+    "meshBytes": 10975,
+    "stage": "reverse-deep"
+  }
+}

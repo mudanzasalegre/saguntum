@@ -242,6 +242,67 @@ function portaletFrontStone(b,f,{x,r,spring,hi,depth,top}){
  }
 }
 
+// This is the Sang Vella side, observed from the lane in the two photographs
+// of 28 July 2021. Its broken lime/ashlar contact is not the Castell elevation.
+// Keep the original intrados and do not put detail into the traversable opening.
+function portaletRearStone(b,f,{x,r,spring,lo,hi,depth,top}){
+ const surface=-depth/2-.052;
+ const key=b.key('portalet-reverso','mixed','stone');
+ const pale=b.key('portalet-reverso','mixed','placetaLime');
+ const mortar=b.key('portalet-reverso-juntas','mixed','trim');
+ const cap=b.key('portalet-reverso-coronacion','mixed','castellLime');
+ const polar=(a,rad,v)=>f.p(x+Math.cos(a)*rad,spring+Math.sin(a)*rad,v);
+ const points=[0,.18,.39,.63,.89,1.14,1.38,1.62,1.85,2.13,2.35,2.59,2.83,PI];
+ const widths=[.21,.23,.197,.273,.22,.286,.255,.375,.264,.204,.248,.18,.192,.172];
+ for(let i=0;i<points.length-1;i++){
+  const a=points[i],z=points[i+1],m=(a+z)*.5,w0=widths[i],w1=widths[i+1];
+  // Continuous mortar immediately outside the structural band; separate
+  // adjacent faces have their own joints and a soft, non-monotone relief.
+  const grout=[];
+  for(const [l,c] of [[a,m],[m,z]])
+   quad(grout,polar(l,r+.004,surface+.007),polar(c,r+.004,surface+.007),
+     polar(c,r+(l===a?(w0+w1)/2:w1)-.012,surface+.007),polar(l,r+(l===a?w0:(w0+w1)/2)-.012,surface+.007));
+  b.raw(mortar,grout,.81+.13*noise(i+340));
+  const l=a+.006,c=z-.006,lip=surface-.008-.019*noise(i+322),
+   center=polar(m,r+Math.min(w0,w1)*.49,lip-.012);
+  const corners=[polar(l,r+.005,lip+.007),polar(m,r+.003,lip+.006),polar(c,r+.006,lip+.003),
+   polar(c,r+w1-.020,lip+.004),polar(m,r+(w0+w1)/2-.025+.019*noise(i+319),lip-.005),
+   polar(l,r+w0-.017,lip+.003)],face=[],sides=[];
+  for(let n=0;n<corners.length;n++){
+   const p=corners[n],q=corners[(n+1)%corners.length],back=v=>f.p(f.local({x:v[0],z:v[2]}).x,v[1],surface+.014);
+   face.push(...p,...q,...center);quad(sides,p,q,back(q),back(p));
+  }
+  const shade=i===6?.97:.85+noise(i+474)*.32;
+  b.raw(i%4===2||i===6?pale:key,face,shade);b.raw(key,sides,shade*.83);
+ }
+ // From inside, the jamb next to the downpipe exposes more of the course
+ // ends. The opposite one merges sooner into the whitewashed return.
+ const joints=[.29,.34,.23,.31,.32,.27,.39,.28,.31,.23];
+ for(const sign of [-1,1]){
+  const inner=x+sign*(r+.005),bound=sign>0?hi-x-r:x-r-lo;
+  let y=.035;
+  for(let i=0;i<joints.length&&y<spring-.035;i++){
+   const h=Math.min(spring-y,joints[(i+(sign>0?3:0))%joints.length]),tier=(y+h/2)/spring;
+   const w=Math.min(bound-.035,
+    (sign<0?.195:.153)+(sign<0?.11:.044)*Math.sin(PI*tier)+.031*noise(i+sign*7+288));
+   if(w>0){
+    const zz=surface+.009-.024*noise(i+sign*10+71),end=inner+sign*w;
+    const foot=y+.011,head=y+h-.011;
+    const p=[f.p(inner,foot,zz),f.p(end-sign*.029,foot+.008,zz+.007),
+     f.p(end,foot+(head-foot)*.43,zz+.009),f.p(end-sign*.023,head-.008,zz+.004),
+     f.p(inner,head,zz+.002)],c=f.p(inner+sign*w*.48,(foot+head)/2,zz-.011),tri=[];
+    for(let n=0;n<p.length;n++)tri.push(...p[n],...p[(n+1)%p.length],...c);
+    b.raw(sign>0&&i%3!==1?pale:key,tri,.84+.32*noise(i+sign*4+744));
+   }
+   y+=h;
+  }
+ }
+ // The lightly segmented horizontal coping is visible from Sang Vella.
+ // It sits inside the scale of the existing cap, not on the front elevation.
+ const n=Math.ceil((hi-lo)/.42),w=(hi-lo)/n;
+ for(let i=0;i<n;i++)f.box(b,cap,lo+(i+.5)*w,top+.033,-depth/2-.055,w-.020,.051,.035,0,.83+.17*noise(i+608));
+}
+
 // Calle Castell, immediately north of the Portalet: 2014 Catastro
 // exterior for parcel 3558805YJ3935H, corroborated by the municipal route
 // photograph. The other face of this same part fronts Sang Vella.
@@ -519,11 +580,11 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
   shape(b,S(authentic?'plaster':'stone'),[[lo,-.30],[lo,top],[hi,top],[hi,-.30],...openCut],f,0,0,depth);
   const radius=openingW/2,spring=openingH-(archType==='pointed'?openingW*.70:isAntigons?openingW*.27:radius),stoneThickness=authentic?.30:.34,outer=arch(openingW+stoneThickness*2,openingH+stoneThickness,archType).map(([x,y])=>[x+openingX,y]);
   shape(b,S('stone'),[...outer,...[...archPts].reverse()],f,0,authentic?.007:.035,depth+.08);
-  if(authentic)portaletFrontStone(b,f,{x:openingX,r:radius,spring,hi,depth,top});
+  if(authentic){portaletFrontStone(b,f,{x:openingX,r:radius,spring,hi,depth,top});portaletRearStone(b,f,{x:openingX,r:radius,spring,lo,hi,depth,top});}
   if(!authentic&&id!=='arco-museo'&&!isAntigons)for(const side of[-1,1])for(let n=0;n<Math.ceil(spring/.38);n++){const h=Math.min(.36,spring-n*.38);if(h<=0)continue;const sw=stoneThickness+(authentic?noise(n+side*7)*.07:0);f.box(b,S(n%3?'stone':'trim'),openingX+side*(radius+sw/2),n*.38+h/2,depth/2+.055,sw-.01,h,.065,0,.81+noise(n+30+side)*.21);}
-  for(let n=0;archType==='round'&&n<15;n++){
+  for(let n=0;!authentic&&archType==='round'&&n<15;n++){
    const a=PI*n/15+.006,z=PI*(n+1)/15-.006,q=[],v=(ang,outer,zz)=>f.p(openingX+Math.cos(ang)*(radius+(outer?stoneThickness:0)),spring+Math.sin(ang)*(radius+(outer?stoneThickness:0)),zz);
-   if(!authentic)quad(q,v(a,false,depth/2+.105),v(z,false,depth/2+.105),v(z,true,depth/2+.105),v(a,true,depth/2+.105));quad(q,v(z,false,-depth/2-.08),v(a,false,-depth/2-.08),v(a,true,-depth/2-.08),v(z,true,-depth/2-.08));b.raw(S('trim'),q,.72+noise(n+14)*.30);
+   quad(q,v(a,false,depth/2+.105),v(z,false,depth/2+.105),v(z,true,depth/2+.105),v(a,true,depth/2+.105));quad(q,v(z,false,-depth/2-.08),v(a,false,-depth/2-.08),v(a,true,-depth/2-.08),v(z,true,-depth/2-.08));b.raw(S('trim'),q,.72+noise(n+14)*.30);
   }
   if(archType==='pointed'&&id!=='arco-museo'){
    const inner=arch(openingW,openingH,'pointed').slice(1,-1),outerCurve=arch(openingW+stoneThickness*2,openingH+stoneThickness,'pointed').slice(1,-1);
