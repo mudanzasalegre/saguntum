@@ -1,0 +1,510 @@
+{
+  "method": "Fixed camera WebGL2; rays against the bundled stair geometry; iPhone 13 viewport emulation (not physical device).",
+  "base": {
+    "step": [
+      {
+        "i": 1,
+        "y": 65.45999908447266,
+        "surface": "Sangre · gradas · marble"
+      },
+      {
+        "i": 2,
+        "y": 65.63999938964844,
+        "surface": "Sangre · gradas · marble"
+      },
+      {
+        "i": 3,
+        "y": 65.81999969482422,
+        "surface": "Sangre · gradas · marble"
+      },
+      {
+        "i": 4,
+        "y": 66,
+        "surface": "Sangre · gradas · marble"
+      },
+      {
+        "i": 5,
+        "y": 66.18000030517578,
+        "surface": "Sangre · gradas · marble"
+      },
+      {
+        "i": 6,
+        "y": 66.36000061035156,
+        "surface": "Sangre · gradas · marble"
+      },
+      {
+        "i": 7,
+        "y": 66.54000091552734,
+        "surface": "Sangre · gradas · marble"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Sangre · zocalo-presbiterio · darkmarble",
+        "n": 288,
+        "hash": "7ed508d5",
+        "map": ""
+      },
+      {
+        "name": "Sangre · gradas · marble",
+        "n": 252,
+        "hash": "540ac4dc",
+        "map": ""
+      },
+      {
+        "name": "Sangre · retablo · darkmarble",
+        "n": 72,
+        "hash": "27d09e34",
+        "map": ""
+      },
+      {
+        "name": "Sangre · retablo · gold",
+        "n": 37104,
+        "hash": "41f85695",
+        "map": null
+      },
+      {
+        "name": "Sangre · columnas-retablo · gold",
+        "n": 16608,
+        "hash": "b29a776f",
+        "map": null
+      },
+      {
+        "name": "Sangre · retablo · red",
+        "n": 504,
+        "hash": "2c2039c7",
+        "map": null
+      }
+    ],
+    "preserved": [
+      [
+        "Sangre · boveda-presbiterio · fresco",
+        "9dbb115b"
+      ],
+      [
+        "Sangre · campana · bellYoke",
+        "652388e2"
+      ],
+      [
+        "Sangre · campana · bronze",
+        "1f7b02a1"
+      ],
+      [
+        "Sangre · campana · metal",
+        "6d03c198"
+      ],
+      [
+        "Sangre · cupula-azul · blue",
+        "278d36f8"
+      ],
+      [
+        "Sangre · escalinata · rodenoEscalera",
+        "dd5a3529"
+      ],
+      [
+        "Sangre · espadana · bellBrick",
+        "c09f9c00"
+      ],
+      [
+        "Sangre · puerta · bronze",
+        "1adcceab"
+      ],
+      [
+        "Sangre · puerta · chapaCruz",
+        "d46181de"
+      ],
+      [
+        "Sangre · puerta · chapaPaloma",
+        "6011f6bd"
+      ],
+      [
+        "Sangre · puerta · huecoVentanaHoja",
+        "20aecf75"
+      ],
+      [
+        "Sangre · puerta · marcoVentanaHoja",
+        "1500f852"
+      ],
+      [
+        "Sangre · umbral · redstone",
+        "fc2b775f"
+      ]
+    ],
+    "deck": "67fde8d6",
+    "pavement": "beb8b08a",
+    "errors": []
+  },
+  "after": {
+    "step": [
+      {
+        "i": 1,
+        "y": 65.45999908447266,
+        "surface": "Sangre · gradas · presbLip"
+      },
+      {
+        "i": 2,
+        "y": 65.63999938964844,
+        "surface": "Sangre · gradas · presbLip"
+      },
+      {
+        "i": 3,
+        "y": 65.81999969482422,
+        "surface": "Sangre · gradas · presbLip"
+      },
+      {
+        "i": 4,
+        "y": 66,
+        "surface": "Sangre · gradas · presbLip"
+      },
+      {
+        "i": 5,
+        "y": 66.18000030517578,
+        "surface": "Sangre · gradas · presbLip"
+      },
+      {
+        "i": 6,
+        "y": 66.36000061035156,
+        "surface": "Sangre · gradas · presbLip"
+      },
+      {
+        "i": 7,
+        "y": 66.54000091552734,
+        "surface": "Sangre · gradas · presbLip"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Sangre · zocalo-presbiterio · presbSide",
+        "n": 288,
+        "hash": "7ed508d5",
+        "map": ""
+      },
+      {
+        "name": "Sangre · gradas · presbBrown",
+        "n": 252,
+        "hash": "c263bdcc",
+        "map": "Sang · màrmol bru vetat"
+      },
+      {
+        "name": "Sangre · gradas · presbLip",
+        "n": 252,
+        "hash": "ea835874",
+        "map": ""
+      },
+      {
+        "name": "Sangre · retablo · darkmarble",
+        "n": 36,
+        "hash": "b4f4e703",
+        "map": ""
+      },
+      {
+        "name": "Sangre · retablo · retabloVerde",
+        "n": 96,
+        "hash": "10b13f0d",
+        "map": ""
+      },
+      {
+        "name": "Sangre · retablo · gold",
+        "n": 39384,
+        "hash": "15575280",
+        "map": null
+      },
+      {
+        "name": "Sangre · columnas-retablo · gold",
+        "n": 16608,
+        "hash": "b29a776f",
+        "map": null
+      },
+      {
+        "name": "Sangre · retablo · retabloFondo",
+        "n": 36,
+        "hash": "ba321cc1",
+        "map": ""
+      },
+      {
+        "name": "Sangre · retablo · red",
+        "n": 504,
+        "hash": "7e0a2c8f",
+        "map": null
+      },
+      {
+        "name": "Sangre · lamparas-presbiterio · gold",
+        "n": 5328,
+        "hash": "4bf2418e",
+        "map": null
+      },
+      {
+        "name": "Sangre · lamparas-presbiterio · trim",
+        "n": 1728,
+        "hash": "c99cf3e5",
+        "map": ""
+      },
+      {
+        "name": "Sangre · lamparas-presbiterio · presbOpal",
+        "n": 2880,
+        "hash": "5bdc9034",
+        "map": null
+      }
+    ],
+    "preserved": [
+      [
+        "Sangre · boveda-presbiterio · fresco",
+        "9dbb115b"
+      ],
+      [
+        "Sangre · campana · bellYoke",
+        "652388e2"
+      ],
+      [
+        "Sangre · campana · bronze",
+        "1f7b02a1"
+      ],
+      [
+        "Sangre · campana · metal",
+        "6d03c198"
+      ],
+      [
+        "Sangre · cupula-azul · blue",
+        "278d36f8"
+      ],
+      [
+        "Sangre · escalinata · rodenoEscalera",
+        "dd5a3529"
+      ],
+      [
+        "Sangre · espadana · bellBrick",
+        "c09f9c00"
+      ],
+      [
+        "Sangre · puerta · bronze",
+        "1adcceab"
+      ],
+      [
+        "Sangre · puerta · chapaCruz",
+        "d46181de"
+      ],
+      [
+        "Sangre · puerta · chapaPaloma",
+        "6011f6bd"
+      ],
+      [
+        "Sangre · puerta · huecoVentanaHoja",
+        "20aecf75"
+      ],
+      [
+        "Sangre · puerta · marcoVentanaHoja",
+        "1500f852"
+      ],
+      [
+        "Sangre · umbral · redstone",
+        "fc2b775f"
+      ]
+    ],
+    "deck": "67fde8d6",
+    "pavement": "beb8b08a",
+    "errors": []
+  },
+  "render": {
+    "atlas": {
+      "beforeMeshes": [
+        "Sangre · zocalo-presbiterio · darkmarble",
+        "Sangre · gradas · marble",
+        "Sangre · retablo · darkmarble",
+        "Sangre · retablo · gold",
+        "Sangre · columnas-retablo · gold",
+        "Sangre · retablo · red"
+      ],
+      "afterMeshes": [
+        "Sangre · zocalo-presbiterio · presbSide",
+        "Sangre · gradas · presbBrown",
+        "Sangre · gradas · presbLip",
+        "Sangre · retablo · darkmarble",
+        "Sangre · retablo · retabloVerde",
+        "Sangre · retablo · gold",
+        "Sangre · columnas-retablo · gold",
+        "Sangre · retablo · retabloFondo",
+        "Sangre · retablo · red",
+        "Sangre · lamparas-presbiterio · gold",
+        "Sangre · lamparas-presbiterio · trim",
+        "Sangre · lamparas-presbiterio · presbOpal"
+      ],
+      "fixedCameraPoses": {
+        "conjunto": {
+          "eye": [
+            60.28824681913238,
+            66.95,
+            89.13600828385243
+          ],
+          "target": [
+            70.18437923941521,
+            69.11,
+            92.64550441865971
+          ],
+          "fov": 55,
+          "s": [
+            0,
+            9,
+            1.67,
+            0,
+            19.5,
+            3.83,
+            55
+          ]
+        },
+        "gradas": {
+          "eye": [
+            63.486686307755974,
+            66.78,
+            90.5885869693677
+          ],
+          "target": [
+            68.04005163587101,
+            66.2,
+            91.81078343013813
+          ],
+          "fov": 57,
+          "s": [
+            -0.3,
+            12.5,
+            1.5,
+            0.07,
+            17.2,
+            0.92,
+            57
+          ]
+        },
+        "retablo": {
+          "eye": [
+            65.4411915177172,
+            69.26,
+            90.76181913795773
+          ],
+          "target": [
+            70.51425032009129,
+            69.73,
+            92.76248762315329
+          ],
+          "fov": 51,
+          "s": [
+            0.19,
+            14.4,
+            3.98,
+            0,
+            19.85,
+            4.45,
+            51
+          ]
+        }
+      }
+    },
+    "sim": {
+      "beforeMeshes": [
+        "Sangre · zocalo-presbiterio · darkmarble",
+        "Sangre · gradas · marble",
+        "Sangre · retablo · darkmarble",
+        "Sangre · retablo · gold",
+        "Sangre · columnas-retablo · gold",
+        "Sangre · retablo · red"
+      ],
+      "afterMeshes": [
+        "Sangre · zocalo-presbiterio · presbSide",
+        "Sangre · gradas · presbBrown",
+        "Sangre · gradas · presbLip",
+        "Sangre · retablo · darkmarble",
+        "Sangre · retablo · retabloVerde",
+        "Sangre · retablo · gold",
+        "Sangre · columnas-retablo · gold",
+        "Sangre · retablo · retabloFondo",
+        "Sangre · retablo · red",
+        "Sangre · lamparas-presbiterio · gold",
+        "Sangre · lamparas-presbiterio · trim",
+        "Sangre · lamparas-presbiterio · presbOpal"
+      ],
+      "fixedCameraPoses": {
+        "conjunto": {
+          "eye": [
+            3512.8755634090926,
+            66.95,
+            -585.3885148135206
+          ],
+          "target": [
+            3522.889681916356,
+            69.11,
+            -582.1897089549929
+          ],
+          "fov": 55,
+          "s": [
+            0,
+            9,
+            1.67,
+            0,
+            19.5,
+            3.83,
+            55
+          ]
+        },
+        "gradas": {
+          "eye": [
+            3516.1217738042787,
+            66.78,
+            -584.0372452910914
+          ],
+          "target": [
+            3520.717539892167,
+            66.2,
+            -582.9568999727803
+          ],
+          "fov": 57,
+          "s": [
+            -0.3,
+            12.5,
+            1.5,
+            0.07,
+            17.2,
+            0.92,
+            57
+          ]
+        },
+        "retablo": {
+          "eye": [
+            3518.083839933124,
+            69.26,
+            -583.9239152295556
+          ],
+          "target": [
+            3523.223485866598,
+            69.73,
+            -582.0830820930419
+          ],
+          "fov": 51,
+          "s": [
+            0.19,
+            14.4,
+            3.98,
+            0,
+            19.85,
+            4.45,
+            51
+          ]
+        }
+      }
+    }
+  },
+  "mobile": {
+    "ready": true,
+    "presentation": "atlas-movil",
+    "mode": "3d",
+    "selected": "sangre",
+    "stop": "sangre-conjunto",
+    "places": 37,
+    "graphics": {
+      "backend": "Canvas 2D · proyección de malla",
+      "triangleCount": 1342,
+      "profile": "móvil"
+    },
+    "mobileOptions": 16,
+    "planAndMeshSameStop": true,
+    "meshBytes": 11422,
+    "stage": "sg-presb-lights"
+  }
+}

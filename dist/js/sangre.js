@@ -8,7 +8,7 @@ const geo=p=>[-.278+p.x/LON,39.679-p.z/111320];
 const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const sangrePeriods=[{id:'exterior',label:'Plaza y fachada barroca',color:'#d7b36b'},{id:'architecture',label:'Cruz latina y espacio interior',color:'#b6c593'},{id:'art',label:'Arte y devoción',color:'#c99bba'},{id:'memory',label:'Cofradía, archivo y museo',color:'#7fb7c4'},{id:'context',label:'Restauración y entorno',color:'#80aa85'}];
 const PERIODS=Object.fromEntries(sangrePeriods.map(p=>[p.id,p.color]));
-const DEFS={bellBrick:{color:'#b8a18a',roughness:.98,map:'brick'},bellYoke:{color:'#673936',roughness:.88},rodenoEscalera:{color:'#ffffff',roughness:1,map:'rodenoEscalera'},chapaCruz:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaCruz'},chapaPaloma:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaPaloma'},marcoVentanaHoja:{color:'#a59d84',roughness:.76,metalness:.24},huecoVentanaHoja:{color:'#272926',roughness:.95},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a8a59b',roughness:.98,map:'stone'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#887d57',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#a99c8b',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#73533b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
+const DEFS={presbOpal:{color:'#fff2d6',roughness:.36},presbBrown:{color:'#ffffff',roughness:.71,map:'presbBrown'},presbLip:{color:'#ddd5bf',roughness:.60,map:'marble'},presbSide:{color:'#ccc8bf',roughness:.56,map:'marble'},retabloVerde:{color:'#546a60',roughness:.62,map:'marble'},retabloFondo:{color:'#ad9267',roughness:.72,map:'marble'},bellBrick:{color:'#b8a18a',roughness:.98,map:'brick'},bellYoke:{color:'#673936',roughness:.88},rodenoEscalera:{color:'#ffffff',roughness:1,map:'rodenoEscalera'},chapaCruz:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaCruz'},chapaPaloma:{color:'#ffffff',roughness:.80,metalness:.27,map:'chapaPaloma'},marcoVentanaHoja:{color:'#a59d84',roughness:.76,metalness:.24},huecoVentanaHoja:{color:'#272926',roughness:.95},lime:{color:'#eeeae0',roughness:.96,map:'plaster'},plaster:{color:'#deded8',roughness:.92,map:'plaster'},grey:{color:'#a8aaa9',roughness:.93,map:'plaster'},smoke:{color:'#747b7c',roughness:.94,map:'plaster'},stone:{color:'#a8a59b',roughness:.98,map:'stone'},trim:{color:'#c4c1b5',roughness:.95,map:'stone'},brick:{color:'#ad765e',roughness:.98,map:'brick'},tiles:{color:'#887d57',roughness:.96,map:'tiles'},blue:{color:'#2552a1',roughness:.32,metalness:.05,map:'glaze'},paving:{color:'#a99c8b',roughness:.96,map:'paving'},redstone:{color:'#a16961',roughness:.94,map:'stone'},marble:{color:'#dad5c6',roughness:.43,map:'marble'},darkmarble:{color:'#5c6260',roughness:.42,map:'marble'},wood:{color:'#73533b',roughness:.88,map:'wood'},metal:{color:'#3b3934',roughness:.59,metalness:.5},bronze:{color:'#4d514a',roughness:.63,metalness:.5},gold:{color:'#c4a65a',roughness:.4,metalness:.55},red:{color:'#8f3133',roughness:.78},purple:{color:'#543d67',roughness:.94},glass:{color:'#88a1aa',roughness:.22,metalness:.10,opacity:.38},shadow:{color:'#303b3d',roughness:1},sculpture:{color:'#80725f',roughness:.74,metalness:.12},hair:{color:'#443b32',roughness:.94},painting:{color:'#9c9381',roughness:.96,map:'plaster'},fresco:{color:'#c2b6a0',roughness:.95,map:'plaster'},hypothesis:{color:'#a3aeac',roughness:.91}};
 function texture(type){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
  // Original rodeno texture. A tread and the strip immediately below its
  // nosing share the same joints, even at the curved corners. Atlas pixels
@@ -42,6 +42,24 @@ function texture(type){const c=document.createElement('canvas');c.width=c.height
    x.fillStyle=lip;x.fillRect(0,y0+183,w,66);
   }
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+ }
+ // Brown veined marble, authored without reproducing photograph pixels.
+ if(type==='presbBrown'){
+  const N=512;c.width=c.height=N;x.fillStyle='#87624d';x.fillRect(0,0,N,N);
+  for(let n=0;n<11500;n++){
+   const k=n*11+45; x.fillStyle=n%2?'rgba(234,197,158,.097)':'rgba(51,34,27,.119)';
+   x.fillRect(noise(k)*N,noise(k+8)*N,.5+noise(k+6)*3.2,.6+noise(k+9)*2.5);
+  }
+  for(let i=0;i<32;i++){
+   const k=i*211+91,phase=noise(k+2)*8,y0=-103+noise(k)*620,m=.16+noise(k+8)*.22,A=4+noise(k+5)*19;
+   x.beginPath();
+   for(let j=0;j<=96;j++){
+    const u=j*N/96,v=y0+m*u+A*Math.sin(j*.123+phase)+.36*A*Math.cos(j*.41+phase*.49)+1.55*Math.sin(j*.83+i);
+    if(j)x.lineTo(u,v);else x.moveTo(u,v);
+   }
+   x.lineWidth=.6+noise(k+9)*2.55;x.strokeStyle=i%3?'rgba(239,219,182,.24)':'rgba(57,42,37,.39)';x.stroke();
+  }
+  const t=new THREE.CanvasTexture(c);t.name='Sang · màrmol bru vetat';t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
  }
  // Original material for the two clad leaves. The radial panels and
  // hammered lower field are drawn here, not taken from photographic pixels.
@@ -207,7 +225,7 @@ function ecceFigure(b,K,f,u,y,v){
 /** Registered footprints, documentary drawing and a reversible architectural section. */
 export function createSangre({record,project=projectDefault,heightAt,visitData={},contextData={}}){
  const group=new THREE.Group();group.name='Ermita de la Sangre · plaza, nave y cúpula';
- const resources={materials:[],geometries:[],textures:[]},textures=Object.fromEntries(['plaster','stone','brick','tiles','glaze','paving','marble','wood','chapaCruz','chapaPaloma','rodenoEscalera'].map(id=>[id,texture(id)]));resources.textures.push(...Object.values(textures));
+ const resources={materials:[],geometries:[],textures:[]},textures=Object.fromEntries(['plaster','stone','brick','tiles','glaze','paving','marble','wood','chapaCruz','chapaPaloma','rodenoEscalera','presbBrown'].map(id=>[id,texture(id)]));resources.textures.push(...Object.values(textures));
  const base=65.28,yaw=1.23,anchor=project(...(record?.coordinate||record?.coordinates||[-.27730776,39.67818601])),f=frame(anchor.x,anchor.z,yaw),cx=1.72,cz=2.85,front=-8.57,back=13.02,naveRadius=3.91,spring=base+7.02,domeBase=base+12.78;
  const ground=(x,z)=>Number.isFinite(heightAt?.(x,z))?heightAt(x,z):64.5;
  const mainPoly=clean(record?.footprint||[[-.2773708,39.6782821],[-.2771283,39.678224],[-.2771895,39.6780864],[-.277418,39.6781721]],project);
@@ -349,24 +367,53 @@ export function createSangre({record,project=projectDefault,heightAt,visitData={
  roof(rb,R('tejado-nave','exterior'),subFrame(f,cx,-4.6125),13.08,7.375,base+8.17,3.74);roof(rb,R('tejado-presbiterio','exterior'),subFrame(f,.95,10.35),16.50,5.85,base+10.63,1.10);
  for(const side of[-1,1])roof(rb,R('tejado-crucero','exterior'),subFrame(f,cx+side*5.68,cz,PI/2),9.15,3.55,base+10.63,1.26);
  // Raised presbytery: seven marble steps and a polygonal interior end wall.
- const presPoly=[[cx-3.81,7.15],[cx-2.225,7.15],[cx-1.88,9.065],[cx+1.88,9.065],[cx+2.225,7.15],[cx+3.81,7.15],[cx+3.81,12.95],[cx-3.81,12.95]].map(([u,v])=>f.world(u,v));slab(b,K('presbiterio','art')('marble'),presPoly,presbyteryY,.18);for(let i=0;i<presPoly.length;i++)wall(b,K('zocalo-presbiterio','art')('darkmarble'),presPoly[i],presPoly[(i+1)%presPoly.length],base+.04,presbyteryY-.16,.14);const presSteps=[];for(let i=0;i<7;i++){const z=7.30+i*.27,w=4.45-i*.115,y=base+(i+1)*.18;f.box(b,K('gradas','art')('marble'),cx,y-.10,z,w,.20,.29);presSteps.push({index:i+1,y,z,width:w});}
+ const presPoly=[[cx-3.81,7.15],[cx-2.225,7.15],[cx-1.88,9.065],[cx+1.88,9.065],[cx+2.225,7.15],[cx+3.81,7.15],[cx+3.81,12.95],[cx-3.81,12.95]].map(([u,v])=>f.world(u,v));slab(b,K('presbiterio','art')('marble'),presPoly,presbyteryY,.18);for(let i=0;i<presPoly.length;i++)wall(b,K('zocalo-presbiterio','art')('presbSide'),presPoly[i],presPoly[(i+1)%presPoly.length],base+.04,presbyteryY-.16,.14);const presSteps=[];for(let i=0;i<7;i++){const z=7.30+i*.27,w=4.45-i*.115,y=base+(i+1)*.18;// The photographed brown treads have contrasting continuous pale nosings. Keep all seven previous walking elevations.
+ const stepK=K('gradas','art'),lip=.022;
+ f.box(b,stepK('presbBrown'),cx,y-(.20+lip)/2,z,w,.20-lip,.29);
+ f.box(b,stepK('presbLip'),cx,y-lip/2,z,w,lip,.29);presSteps.push({index:i+1,y,z,width:w});}
  const end=[[cx-3.85,12.72],[cx-3.02,12.10],[cx+3.02,12.10],[cx+3.85,12.72]];for(let i=0;i<end.length-1;i++)wall(b,K('cabecera')('plaster'),f.world(...end[i]),f.world(...end[i+1]),presbyteryY,base+10.55,.28);
  for(const side of[-1,1]){const sf=subFrame(f,cx+side*4.04,10.2,PI/2);shape(b,K('dependencias')('plaster'),rect(5.55,8.15),sf,presbyteryY,0,.32,[rect(1.05,2.25,side>0?-1.55:1.55,0)]);for(const zz of[8.21,11.82])pilaster(b,K('pilastras-presbiterio'),subFrame(f,cx+side*3.84,zz,side<0?-PI/2:PI/2),0,presbyteryY,-.12,.65,6.30);}
  barrel(vb,V('boveda-presbiterio','art'),subFrame(f,cx,10.35),spring,7.82,5.25,{kind:'fresco'});
- const altarZ=11.70;f.box(b,K('retablo','art')('darkmarble'),cx,presbyteryY+.70,altarZ,3.65,1.40,.77);f.box(b,K('retablo','art')('darkmarble'),cx,presbyteryY+.69,altarZ-.415,3.36,1.18,.065);for(const side of[-1,1]){f.box(b,K('retablo','art')('gold'),cx+side*1.63,presbyteryY+.70,altarZ-.46,.08,1.28,.06);for(const u of[1.40,1.77]){const x=cx+side*u,q=f.p(x,presbyteryY+3.21,altarZ);b.cylinder(K('columnas-retablo','art')('gold'),q[0],q[1],q[2],.103,.125,3.53,20);for(const yy of[1.48,4.92])f.box(b,K('columnas-retablo','art')('gold'),x,presbyteryY+yy,altarZ,.31,.18,.36);for(let j=0;j<16;j++){const a=j*1.14;ellipsoid(b,K('columnas-retablo','art')('gold'),f.p(x+Math.cos(a)*.104,presbyteryY+1.72+j*.19,altarZ+Math.sin(a)*.104),[.042,.07,.035],j+70,0);}}}
- shape(b,K('retablo','art')('red'),arch(2.25,3.62,1.12).map(([u,y])=>[u+cx,y+1.44]),f,presbyteryY,altarZ+.13,.15);ring(b,K('retablo','art')('gold'),f,cx,presbyteryY+1.44,altarZ-.03,2.25,3.62,1.12,.07,.15);for(const[yy,w,h]of[[1.40,4.03,.17],[5.02,4.28,.26],[5.30,4.51,.16]])f.box(b,K('retablo','art')('gold'),cx,presbyteryY+yy,altarZ,w,h,.56);shape(b,K('retablo','art')('red'),[[cx-2.18,5.38],[cx+2.18,5.38],[cx,6.24]],f,presbyteryY,altarZ,.24);for(const side of[-1,1])b.beam(K('retablo','art')('gold'),f.p(cx+side*2.26,presbyteryY+5.37,altarZ-.16),f.p(cx,presbyteryY+6.25,altarZ-.16),.072,1,8);
+ const altarZ=11.70;f.box(b,K('retablo','art')('darkmarble'),cx,presbyteryY+.70,altarZ,3.65,1.40,.77);f.box(b,K('retablo','art')('retabloVerde'),cx,presbyteryY+.69,altarZ-.415,3.36,1.18,.065);for(const side of[-1,1]){f.box(b,K('retablo','art')('gold'),cx+side*1.63,presbyteryY+.70,altarZ-.46,.08,1.28,.06);for(const u of[1.40,1.77]){const x=cx+side*u,q=f.p(x,presbyteryY+3.21,altarZ);b.cylinder(K('columnas-retablo','art')('gold'),q[0],q[1],q[2],.103,.125,3.53,20);for(const yy of[1.48,4.92])f.box(b,K('columnas-retablo','art')('gold'),x,presbyteryY+yy,altarZ,.31,.18,.36);for(let j=0;j<16;j++){const a=j*1.14;ellipsoid(b,K('columnas-retablo','art')('gold'),f.p(x+Math.cos(a)*.104,presbyteryY+1.72+j*.19,altarZ+Math.sin(a)*.104),[.042,.07,.035],j+70,0);}}}
+ f.box(b,K('retablo','art')('retabloFondo'),cx,presbyteryY+3.26,altarZ+.25,3.73,3.57,.14);
+ shape(b,K('retablo','art')('red'),arch(2.25,3.62,1.12).map(([u,y])=>[u+cx,y+1.44]),f,presbyteryY,altarZ+.13,.15);ring(b,K('retablo','art')('gold'),f,cx,presbyteryY+1.44,altarZ-.03,2.25,3.62,1.12,.07,.15);for(const[yy,w,h]of[[1.40,4.03,.17],[5.02,4.28,.26],[5.30,4.51,.16]])f.box(b,K('retablo','art')('gold'),cx,presbyteryY+yy,altarZ,w,h,.56);shape(b,K('retablo','art')('retabloVerde'),[[cx-2.18,5.38],[cx+2.18,5.38],[cx,6.24]],f,presbyteryY,altarZ,.24);
+ shape(b,K('retablo','art')('red'),[[cx-1.42,5.53],[cx+1.42,5.53],[cx,6.08]],f,presbyteryY,altarZ-.139,.028);
+ for(const side of[-1,1])b.beam(K('retablo','art')('gold'),f.p(cx+side*1.72,presbyteryY+5.48,altarZ-.165),f.p(cx,presbyteryY+6.16,altarZ-.165),.026,1,7);for(const side of[-1,1])b.beam(K('retablo','art')('gold'),f.p(cx+side*2.26,presbyteryY+5.37,altarZ-.16),f.p(cx,presbyteryY+6.25,altarZ-.16),.072,1,8);
  // Present Ecce Homo is indicated by a discrete volume, without fabricating
  // the face or copying the 1981 sculpture's precise iconography.
  const sk=K('eccehomo-interior','art');f.box(b,sk('trim'),cx,presbyteryY+1.51,altarZ-.04,.89,.12,.60);ecceFigure(b,sk,f,cx,presbyteryY+1.57,altarZ-.08);
  // Scrollwork, mouldings and tabernacle observed in the official presbytery
  // photographs. Small pictorial subjects remain deliberately unpainted.
- const rk=K('retablo','art');for(const side of[-1,1]){f.box(b,rk('red'),cx+side*1.48,presbyteryY+.71,altarZ-.46,.61,1.04,.035);floralPanel(b,rk,f,cx+side*1.48,presbyteryY+.20,altarZ-.50,.60,1.02);}
+ const rk=K('retablo','art');
+ f.box(b,rk('retabloVerde'),cx,presbyteryY+5.11,altarZ-.302,3.83,.24,.036);
+ rosette(b,rk,f,cx,presbyteryY+5.76,altarZ-.178,.150,'vertical',231);
+ for(const side of[-1,1]){f.box(b,rk('red'),cx+side*1.48,presbyteryY+.71,altarZ-.46,.61,1.04,.035);floralPanel(b,rk,f,cx+side*1.48,presbyteryY+.20,altarZ-.50,.60,1.02);}
  for(let j=0;j<9;j++){const u=cx-1.70+j*.425;torus(b,rk('gold'),f,u,presbyteryY+5.13,altarZ-.32,.116,.018,1,.68);ellipsoid(b,rk('gold'),f.p(u+.14,presbyteryY+5.12,altarZ-.335),[.077,.027,.027],640+j,0);}
  for(let j=0;j<29;j++)f.box(b,rk('gold'),cx-2.03+j*.145,presbyteryY+5.39,altarZ-.22,.061,.083,.16);
  for(const side of[-1,1])for(let j=0;j<4;j++){const u=cx+side*(.18+j*.30),y=presbyteryY+5.68-j*.095;torus(b,rk('gold'),f,u,y,altarZ-.20,.095,.018,1,.65);}
  const tz=altarZ-.64,tk=K('sagrario','art');f.box(b,tk('trim'),cx,presbyteryY+.91,tz,.63,.93,.39);shape(b,tk('trim'),[[-.42,0],[.42,0],[.30,.20],[0,.45],[-.30,.20]],subFrame(f,cx,tz),presbyteryY+1.37,0,.43);shape(b,tk('gold'),arch(.32,.55,.16).map(([u,y])=>[u+cx,y]),f,presbyteryY+.52,tz-.22,.055);for(const side of[-1,1])f.box(b,tk('gold'),cx+side*.26,presbyteryY+.93,tz-.24,.045,.94,.04);f.box(b,tk('trim'),cx,presbyteryY+1.88,tz,.025,.22,.028);f.box(b,tk('trim'),cx,presbyteryY+1.93,tz,.15,.024,.028);
  f.box(b,K('mesa-altar','art')('darkmarble'),cx,presbyteryY+.83,9.89,2.10,.16,.85);for(const x of[cx-.78,cx+.78])f.box(b,K('mesa-altar','art')('gold'),x,presbyteryY+.42,9.89,.16,.81,.60);const ak=K('mesa-altar','art');f.box(b,ak('darkmarble'),cx,presbyteryY+.42,9.47,2.10,.72,.07);f.box(b,ak('red'),cx,presbyteryY+.42,9.42,1.76,.52,.035);for(const side of[-1,1])floralPanel(b,ak,f,cx+side*.60,presbyteryY+.16,9.39,.47,.52);torus(b,ak('gold'),f,cx,presbyteryY+.42,9.35,.235,.035);shape(b,ak('trim'),ellipse(.39,.39,presbyteryY+.42).map(([u,y])=>[u+cx,y]),f,0,9.385,.025);
  for(const side of[-1,1]){const bf=subFrame(f,cx+side*2.76,11.36);curtain(b,K('estandartes','art'),bf,0,presbyteryY+1.50,-.09,.72,1.90);b.beam(K('estandartes','art')('gold'),bf.p(0,presbyteryY+1.0,0),bf.p(0,presbyteryY+4.01,0),.026,1,8);f.box(b,K('baranda','art')('gold'),cx+side*3.01,presbyteryY+1.01,8.74,1.42,.06,.06);for(let j=0;j<7;j++)f.box(b,K('baranda','art')('gold'),cx+side*(2.36+j*.22),presbyteryY+.53,8.74,.035,.94,.035);}
+ // Two side lamps of the presbytery are visible in the September 2024
+ // photograph. They are distinct from the removed central dome lamp.
+ for(const side of[-1,1]){
+  const lk=K('lamparas-presbiterio','art'),lx=cx+side*2.67,lz=10.60,y=presbyteryY+3.42;
+  const roofY=spring+Math.sqrt(3.91**2-2.67**2)-.08;
+  const swing=subFrame(f,lx,lz),p=(u,yy,v)=>swing.p(u,yy,v);
+  const hub=p(0,y-.055,0);
+  b.cylinder(lk('gold'),...hub,.250,.134,.15,26);
+  b.cylinder(lk('gold'),...p(0,y+.021,0),.273,.274,.021,28);
+  ellipsoid(b,lk('gold'),p(0,y-.169,0),[.071,.13,.073],229+side,0);
+  b.beam(lk('gold'),p(0,y+.89,0),p(0,roofY,0),.010,1,7);
+  for(let i=0;i<6;i++){
+   const a=i*PI/3,dx=Math.cos(a),dz=Math.sin(a);
+   b.beam(lk('gold'),p(dx*.172,y-.068,dz*.172),p(dx*.36,y+.041,dz*.36),.022,1,9);
+   b.cylinder(lk('gold'),...p(dx*.365,y+.059,dz*.365),.067,.057,.024,12);
+   b.cylinder(lk('trim'),...p(dx*.365,y+.101,dz*.365),.035,.035,.073,12);
+   ellipsoid(b,lk('presbOpal'),p(dx*.365,y+.181,dz*.365),[.050,.078,.050],285+i,0);
+   if(i%2===0)b.beam(lk('gold'),p(dx*.23,y+.012,dz*.23),p(0,y+.89,0),.007,1,5);
+  }
+ }
  // Framed works stay neutral: placement and frame type are documented; painted
  // subjects are explained in the visit, not invented by procedural imagery.
  for(const side of[-1,1])framedPainting(b,K('pinturas','art'),subFrame(f,cx+side*3.83,10.5,side<0?-PI/2:PI/2),0,presbyteryY+2.6,-.17,1.10,1.55);
@@ -429,7 +476,7 @@ group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group)
  function setReadingMode(mode){state.readingMode=mode==='periods'?'periods':'materials';repaint();}
  function bindGround(finalHeightAt){if(typeof finalHeightAt!=='function')return;for(const focus of Object.values(focuses)){if(focus.requiresSection||focus.interiorView)continue;for(const key of['offset','closeOffset']){const o=focus[key],g=finalHeightAt(focus.target.x+o[0],focus.target.z+o[2]);if(Number.isFinite(g)&&focus.target.y+o[1]<g+.65)o[1]=g+.65-focus.target.y;}}}
  for(const m of meshes){
-  const k=m.userData.materialKind;if(k==='rodenoEscalera')m.material.userData.bakeColor=0xa27873;if(k!=='chapaCruz'&&k!=='chapaPaloma')continue;
+  const k=m.userData.materialKind;if(k==='rodenoEscalera')m.material.userData.bakeColor=0xa27873;if(k==='presbBrown')m.material.userData.bakeColor=0x85604d;if(k==='presbOpal'){m.material.emissive.set(0xddbd86);m.material.emissiveIntensity=.20;}if(k!=='chapaCruz'&&k!=='chapaPaloma')continue;
   const side=k==='chapaCruz'?1:-1,c=cx+side*portalW/4,w=portalW/2-.018;
   const p=m.geometry.attributes.position,uv=m.geometry.attributes.uv;
   for(let i=0;i<p.count;i++){
