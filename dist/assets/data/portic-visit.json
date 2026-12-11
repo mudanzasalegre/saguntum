@@ -328,7 +328,7 @@
         }
       ],
       "lookFor": "Compara tarima, barandilla y estructura moderna con el tono y el desgaste de las piedras.",
-      "modelNote": "El trazado de la pasarela, sus anchos menores y sus encuentros se aproximan mediante fotografías. Las vigas y pilares contemporáneos no se confunden con el pórtico romano.",
+      "modelNote": "El trazado de la pasarela, sus anchos menores y sus encuentros se aproximan mediante fotografías. Las vigas y pilares contemporáneos no se confunden con el pórtico romano. Los focos de borde interpretan la iluminación rasante visible en la guía turística; su posición y número no son un inventario del museo.",
       "sourceIds": [
         "po-accesibilidad2022",
         "po-calzadas2016",
@@ -373,6 +373,11 @@
             "label": "Ver las fotografías del espacio musealizado",
             "url": "https://www.estudiospatrimoniales.es/portfolio/via-del-portico/",
             "note": "Equipo responsable de la musealización. Fotos del sótano acristalado y las ruinas bajo el edificio; no consta fecha de toma."
+          },
+          {
+            "label": "Comparar la tarima, su luz y sus barandillas",
+            "url": "https://multimedia.comunitatvalenciana.com/B7459322594B44D68DF37EE336E7B412/doc/2286A423EE0046F598411D72D2EE5522/Tambien_Para_Ti_COCEMFE_CV_2022_web_ruta_arqueologica_ES.pdf#page=7",
+            "note": "Guía «También para ti», p. impresa 17; incluye una foto acreditada a Lina Soler. No consta fecha de toma; consulta por separado la reforma municipal de 2022."
           }
         ]
       }
@@ -462,6 +467,11 @@
             "label": "Ver el plano de las reformas en torno a la calzada",
             "url": "https://www.postclassical.it/PCA_Vol.11_files/PCA11_BeneditoNuez-et-al.pdf#page=11",
             "note": "Benedito Nuez, Ferrer Maestro y Melchor Monserrat, 2021. Figura 4: distingue firmes y fábricas de épocas diferentes."
+          },
+          {
+            "label": "Ver la calzada desde la zona de visita",
+            "url": "https://multimedia.comunitatvalenciana.com/B7459322594B44D68DF37EE336E7B412/doc/2286A423EE0046F598411D72D2EE5522/Tambien_Para_Ti_COCEMFE_CV_2022_web_ruta_arqueologica_ES.pdf#page=7",
+            "note": "Guía «También para ti», p. impresa 17. La vista superior diferencia las losas de las basas y del recorrido actual."
           }
         ]
       }
@@ -491,7 +501,7 @@
         }
       ],
       "lookFor": "Busca variaciones en las piezas, bordes rotos y diferencias entre calzada y espacios laterales.",
-      "modelNote": "Se evita una calle de anchura uniforme. Cada losa y su desgaste se generan de forma interpretativa; la maqueta no copia piedra por piedra un levantamiento fotogramétrico.",
+      "modelNote": "Se evita una calle de anchura uniforme. Cada losa y su desgaste se generan de forma interpretativa; la maqueta no copia piedra por piedra un levantamiento fotogramétrico. El gris de la piedra se distingue de la grava clara instalada para la visita; la textura de desgaste es orientativa.",
       "sourceIds": [
         "po-excavacion2005",
         "po-casas2022",
@@ -544,6 +554,11 @@
             "label": "Consultar el estudio de las losas",
             "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/381_03_la_excavacion_del_solar.pdf",
             "note": "ARSE 39, 2005, informe de excavación, pp. 15–21. Registro del pavimento y su anchura variable; no documenta una superficie uniforme."
+          },
+          {
+            "label": "Ver la calzada, los pórticos y el borde de grava",
+            "url": "https://multimedia.comunitatvalenciana.com/B7459322594B44D68DF37EE336E7B412/doc/2286A423EE0046F598411D72D2EE5522/Tambien_Para_Ti_COCEMFE_CV_2022_web_ruta_arqueologica_ES.pdf#page=7",
+            "note": "Guía «También para ti», p. impresa 17. Mira la panorámica superior; la foto no está fechada. No se usa como textura."
           }
         ]
       }

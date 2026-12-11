@@ -6,10 +6,33 @@ const noise=n=>{const v=Math.sin(n*127.13+34.19)*43758.5453;return v-Math.floor(
 const geo=p=>[-.278+p.x/LON,39.679-p.z/111320];
 const projectDefault=(lon,lat)=>({x:(lon+.278)*LON,z:(39.679-lat)*111320});
 export const porticPeriods=[{id:'via',label:'La calle y el agua',color:'#d7b36b'},{id:'monumental',label:'Monumentos y primeros usos',color:'#b6c593'},{id:'domestico',label:'Casas y vida cotidiana',color:'#c99bba'},{id:'tardia',label:'Transformaciones tardías',color:'#ae927c'},{id:'medieval',label:'La ocupación medieval',color:'#80aa85'},{id:'contemporanea',label:'Museo y ciudad actual',color:'#7fb7c4'}];
-const DEFS={reserveBed:{color:'#77736c',roughness:1},supportCollar:{color:'#292a2a',roughness:.83},stone:{color:'#b8b09d',roughness:.98,map:'stone'},ashlar:{color:'#a5a59d',roughness:.96,map:'stone'},rubble:{color:'#b1a084',roughness:1,map:'rubble'},earth:{color:'#9c8b70',roughness:1,map:'earth'},gravel:{color:'#ddd9cb',roughness:1,map:'gravel'},sand:{color:'#c3ae88',roughness:1,map:'earth'},hydraulic:{color:'#ba9c86',roughness:.97,map:'plaster'},tile:{color:'#a5755a',roughness:.98,map:'tiles'},wood:{color:'#8b6448',roughness:.88,map:'wood'},metal:{color:'#292e31',roughness:.66,metalness:.24},black:{color:'#303639',roughness:.97,map:'plaster'},concrete:{color:'#797c79',roughness:.96,map:'plaster'},plaster:{color:'#e2d9c8',roughness:.96,map:'plaster'},brick:{color:'#ac755d',roughness:.98,map:'tiles'},shadow:{color:'#242c2e',roughness:1},glass:{color:'#a4c4c5',roughness:.20,metalness:.06,opacity:.20},steel:{color:'#9ea7a6',roughness:.56,metalness:.55},label:{color:'#c9cbbd',roughness:.96},hypothesis:{color:'#81c0c2',roughness:.86,opacity:.35},roof:{color:'#8e8d84',roughness:.97,map:'tiles'},light:{color:'#ffe6c6',roughness:.45}};
+const DEFS={dolomiticPave:{color:'#8a8d89',roughness:.89,map:'dolomiticPave'},fineMuseumGravel:{color:'#d5d3c7',roughness:1,map:'fineMuseumGravel'},reserveBed:{color:'#77736c',roughness:1},supportCollar:{color:'#292a2a',roughness:.83},stone:{color:'#b8b09d',roughness:.98,map:'stone'},ashlar:{color:'#a5a59d',roughness:.96,map:'stone'},rubble:{color:'#b1a084',roughness:1,map:'rubble'},earth:{color:'#9c8b70',roughness:1,map:'earth'},gravel:{color:'#ddd9cb',roughness:1,map:'gravel'},sand:{color:'#c3ae88',roughness:1,map:'earth'},hydraulic:{color:'#ba9c86',roughness:.97,map:'plaster'},tile:{color:'#a5755a',roughness:.98,map:'tiles'},wood:{color:'#8b6448',roughness:.88,map:'wood'},metal:{color:'#292e31',roughness:.66,metalness:.24},black:{color:'#303639',roughness:.97,map:'plaster'},concrete:{color:'#797c79',roughness:.96,map:'plaster'},plaster:{color:'#e2d9c8',roughness:.96,map:'plaster'},brick:{color:'#ac755d',roughness:.98,map:'tiles'},shadow:{color:'#242c2e',roughness:1},glass:{color:'#a4c4c5',roughness:.20,metalness:.06,opacity:.20},steel:{color:'#9ea7a6',roughness:.56,metalness:.55},label:{color:'#c9cbbd',roughness:.96},hypothesis:{color:'#81c0c2',roughness:.86,opacity:.35},roof:{color:'#8e8d84',roughness:.97,map:'tiles'},light:{color:'#ffe6c6',roughness:.45}};
 function texture(type){
  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=type==='gravel'?'#eeece4':type==='wood'?'#d8c2a2':'#dfdbcf';x.fillRect(0,0,256,256);
- if(type==='ashlar'){
+ if(type==='dolomiticPave'){
+  x.fillStyle='#d2d3d0';x.fillRect(0,0,256,256);
+  for(let i=0;i<142;i++){
+   const k=noise(i+1608),xx=noise(i+104)*256,yy=noise(i+53)*256;
+   x.fillStyle=i%3?'rgba(75,84,86,'+(.03+k*.10)+')':'rgba(242,236,215,'+(.04+k*.16)+')';
+   x.beginPath();x.ellipse(xx,yy,2+k*k*19,1+noise(i+673)*7,noise(i+901)*PI,0,PI*2);x.fill();
+  }
+  for(let i=0;i<14;i++){
+   x.strokeStyle=i%3?'rgba(240,237,221,.14)':'rgba(80,82,74,.08)';x.lineWidth=.25+noise(i+91)*.85;x.beginPath();
+   const bx=noise(i+731)*266-5,by=noise(i+34)*256;
+   for(let j=0;j<7;j++){
+    const u=bx+j*(4+noise(i+500)*3),v=by+j*.82+Math.sin(j*.79+i)*1.7;
+    if(j)x.lineTo(u,v);else x.moveTo(u,v);
+   }
+   x.stroke();
+  }
+ }else if(type==='fineMuseumGravel'){
+  x.fillStyle='#e7e5df';x.fillRect(0,0,256,256);
+  for(let i=0;i<6600;i++){
+   const m=noise(i+99),xx=noise(i+324)*256,yy=noise(i+43)*256;
+   x.fillStyle=i%2?'rgba(100,96,83,'+(.025+m*.28)+')':'rgba(255,255,249,'+(.03+m*.42)+')';
+   x.beginPath();x.ellipse(xx,yy,.48+m*1.27,.33+noise(i+61)*.90,m*PI,0,PI*2);x.fill();
+  }
+ }else if(type==='ashlar'){
   x.fillStyle='#aaa89c';x.fillRect(0,0,256,256);
   for(let row=0;row<8;row++){const h=32,off=row%2?28:0;for(let col=-1;col<6;col++){const left=col*57+off,w=54.5,n=noise(row*61+col+33),grey=Math.floor(192+n*42);x.fillStyle='rgb('+grey+','+(grey-3)+','+(grey-12)+')';x.fillRect(left+1,row*h+1,w,h-2.5);x.fillStyle='rgba(255,248,222,.17)';x.fillRect(left+1,row*h+1,w,1);x.fillStyle='rgba(44,39,27,.11)';x.fillRect(left+1,row*h+h-2,w,1);for(let i=0;i<16;i++){x.fillStyle='rgba(55,48,35,'+(.012+noise(i+col*11+row*81)*.025)+')';x.fillRect(left+noise(i+12)*w,row*h+noise(i+90)*h,1+noise(i)*5,.6+noise(i+6)*2);}}}
  }else if(type==='wood'){
@@ -31,7 +54,7 @@ class Batch{
  raw(k,p,tint=1){if(!p.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geom(k,g,ID,tint);g.dispose();}
  cylinder(k,x,y,z,rt,rb,h,n=16,tint=1){const g=new THREE.CylinderGeometry(rt,rb,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  beam(k,a,c,r=.035,tint=1,n=8){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...c),v=vb.clone().sub(va);if(v.length()<.001)return;const g=new THREE.CylinderGeometry(r,r,v.length(),n),m=new THREE.Matrix4().compose(va.add(vb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1));this.geom(k,g,m,tint);g.dispose();}
- finish(group,resources,textures){for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),def=DEFS[kind],mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide,transparent:!!def.opacity,opacity:def.opacity??1,depthWrite:!def.opacity});if(def.map&&kind!=='paving'){mat.bumpMap=textures[def.map];mat.bumpScale=kind==='ashlar'?.045:kind==='stone'||kind==='rubble'?.028:.012;}const g=new THREE.BufferGeometry();for(const[n,arr,size]of[['position',a.p,3],['normal',a.n,3],['uv',a.u,2],['color',a.c,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(arr,size));g.computeBoundingBox();g.computeBoundingSphere();const mesh=new THREE.Mesh(g,mat);mesh.name='Vía del Pòrtic · '+component+' · '+kind;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;if(kind==='light'){mat.emissive.set('#ffe1ac');mat.emissiveIntensity=.65;}mesh.userData={porticFabric:true,component,period,materialKind:kind,baseColor:mat.color.clone(),baseMap:mat.map,baseBumpMap:mat.bumpMap};group.add(mesh);resources.materials.push(mat);resources.geometries.push(g);}this.cube.dispose();}
+ finish(group,resources,textures){for(const[key,a]of this.parts){const[component,period,kind]=key.split('|'),def=DEFS[kind],mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,vertexColors:true,side:THREE.DoubleSide,transparent:!!def.opacity,opacity:def.opacity??1,depthWrite:!def.opacity});if(def.map&&kind!=='paving'){mat.bumpMap=textures[def.map];mat.bumpScale=kind==='dolomiticPave'?.018:kind==='fineMuseumGravel'?.009:kind==='ashlar'?.045:kind==='stone'||kind==='rubble'?.028:.012;}const g=new THREE.BufferGeometry();for(const[n,arr,size]of[['position',a.p,3],['normal',a.n,3],['uv',a.u,2],['color',a.c,3]])g.setAttribute(n,new THREE.Float32BufferAttribute(arr,size));g.computeBoundingBox();g.computeBoundingSphere();const mesh=new THREE.Mesh(g,mat);mesh.name='Vía del Pòrtic · '+component+' · '+kind;mesh.castShadow=kind!=='glass';mesh.receiveShadow=true;if(kind==='light'){mat.emissive.set('#ffe1ac');mat.emissiveIntensity=.65;}mesh.userData={porticFabric:true,component,period,materialKind:kind,baseColor:mat.color.clone(),baseMap:mat.map,baseBumpMap:mat.bumpMap};group.add(mesh);resources.materials.push(mat);resources.geometries.push(g);}this.cube.dispose();}
 }
 const quad=(p,a,b,c,d)=>p.push(...a,...b,...c,...a,...c,...d);
 const clean=(p,project)=>{const a=p.map(c=>Array.isArray(c)?project(...c):c);if(a.length>2&&Math.hypot(a[0].x-a.at(-1).x,a[0].z-a.at(-1).z)<.03)a.pop();return a;};
@@ -79,7 +102,7 @@ function gableRoof(b,K,f,x,z,w,d,y,rise=.9){const p=[];quad(p,f.p(x-w/2,y,z-d/2)
 const FALLBACK_OUTLINE=[[-.272802,39.680009],[-.272262,39.679854],[-.272592,39.679419],[-.273002,39.679582]];
 export function createPortic({record,project=projectDefault,heightAt=()=>38,visitData={},contextData={}}={}){
  const periods=porticPeriods.map(p=>({...p,...(visitData.readingLegend||[]).find(q=>q.id===p.id)})),PERIODS=Object.fromEntries(periods.map(p=>[p.id,p.color]));
- const resources={materials:[],geometries:[],textures:[]},textures={};for(const type of['stone','rubble','earth','gravel','plaster','tiles','wood']){textures[type]=texture(type);resources.textures.push(textures[type]);}
+ const resources={materials:[],geometries:[],textures:[]},textures={};for(const type of['stone','rubble','earth','gravel','plaster','tiles','wood','dolomiticPave','fineMuseumGravel']){textures[type]=texture(type);resources.textures.push(textures[type]);}
  const group=new THREE.Group();group.name='Vía del Pòrtic · yacimiento y espacio musealizado';
  const northRecord=contextData.coreOutlines?.find(q=>q.parentId?.startsWith('4059201')),rect=northRecord?.minimumRectangleXZ;
  const origin=rect?{x:(rect[0][0]+rect[2][0])/2,z:(rect[0][1]+rect[2][1])/2}:project(...(record?.coordinate||[-.27257375,39.67970795])),yaw=rect?Math.atan2(rect[1][0]-rect[0][0],rect[1][1]-rect[0][1]):-.6478,surface=heightAt(origin.x,origin.z),base=surface-3.45,ceiling=surface-.18,f=frame(origin.x,origin.z,yaw),c=Math.cos(yaw),s=Math.sin(yaw),local=p=>({x:(p.x-origin.x)*c-(p.z-origin.z)*s,z:(p.x-origin.x)*s+(p.z-origin.z)*c});
@@ -116,10 +139,18 @@ export function createPortic({record,project=projectDefault,heightAt=()=>38,visi
    const upper=u=>courseEdge(u,za,row)+.016,lower=u=>courseEdge(u,zb,row+1)-.016,mid=(ua+ub)/2;
    const uv=[[ua+du,upper(ua+du)],[mid,upper(mid)],[ub-du,upper(ub-du)],[ub,upper(ub)+cut],[ub,lower(ub)-cut],[ub-du,lower(ub-du)],[mid,lower(mid)],[ua+du,lower(ua+du)],[ua,lower(ua)-cut],[ua,upper(ua)+cut]],poly=uv.map(([u,zz])=>[roadCenter(zz)+u*roadWidth(zz),zz]);
    const isCover=za>=3&&zb<=9&&ua<.35/w&&ub>-.35/w,loss=(row===17&&col===0)||(row===31&&col===2)||(row===43&&col===1);
-   if(!loss){stoneFloor(isCover?sc:a,K('losado','via')('ashlar'),f,poly,top,.17,seed);slabCount++;}
-   stoneFloor(r,K('losado','via')('ashlar'),f,poly,base+.006,.17,seed);pavingWidths.push((ub-ua)*w);
+   if(!loss){stoneFloor(isCover?sc:a,K('losado','via')('dolomiticPave'),f,poly,top,.17,seed);slabCount++;}
+   stoneFloor(r,K('losado','via')('dolomiticPave'),f,poly,base+.006,.17,seed);pavingWidths.push((ub-ua)*w);
   }za=zb;row++;
  }}
+ // White aggregate beside the preserved pavement is modern museum fill.
+ const shoulderSegments=[[-28,-17,4.1],[-17,28,5.4]];
+ for(const[zz,ee,width]of shoulderSegments)for(const side of[-1,1]){
+  const edge=z=>roadCenter(z)+side*(width/2+.080);
+  const reach=side<0?.74:1.04;
+  const outline=[[edge(zz),zz],[edge(ee),ee],[edge(ee)+side*reach,ee],[edge(zz)+side*reach,zz]];
+  polygonFloor(a,K('grava-museografica-calzada','contemporanea')('fineMuseumGravel'),outline.map(t=>f.world(...t)),base-.153);
+ }
  // Hollow sewer, published clear width0.68m; its floor remains well below the
  // road. Separate covers reveal a short diagnostic segment in cut mode.
  for(const b of[a,r])for(const[za,zb]of[[-30,-17],[-17,30]]){const aa=f.world(roadCenter(za),za),bb=f.world(roadCenter(zb),zb),ef=edgeFrame(aa,bb),len=Math.hypot(bb.x-aa.x,bb.z-aa.z);ef.box(b,K('cloaca','via')('shadow'),0,base-1.295,0,len,.08,.68);for(const side of[-1,1])for(let j=0;j<6;j++)ef.box(b,K('cloaca','via')('ashlar'),0,base-1.20+j*.20,side*.54,len,.18,.40);}
@@ -241,7 +272,19 @@ export function createPortic({record,project=projectDefault,heightAt=()=>38,visi
  // Recessed exhibit lighting, with a short rail and independently visible
  // luminaires. These light archaeological geometry, not made-up screens.
  const interiorLights=new THREE.Group();interiorLights.name='Pòrtic · iluminación interior';modern.add(interiorLights);
- for(const z of[-22,-7,8,23]){box(m,'carriles-luz','contemporanea','metal',-5,ceiling-.25,z,8,.035,.035);for(const x of[-8,5]){const p=f.p(x,ceiling-.35,z);m.cylinder(K('focos','contemporanea')('metal'),p[0],p[1],p[2],.085,.085,.20,10);m.cylinder(K('lentes-luz','contemporanea')('light'),p[0],p[1]-.105,p[2],.074,.074,.014,10);const light=new THREE.PointLight('#ffe8ca',55,15,2);light.position.set(...f.p(x,ceiling-.42,z));interiorLights.add(light);}}
+ for(const z of[-22,-7,8,23]){box(m,'carriles-luz','contemporanea','metal',-5,ceiling-.25,z,8,.035,.035);for(const x of[-8,5]){const p=f.p(x,ceiling-.35,z);m.cylinder(K('focos','contemporanea')('metal'),p[0],p[1],p[2],.085,.085,.20,10);m.cylinder(K('lentes-luz','contemporanea')('light'),p[0],p[1]-.105,p[2],.074,.074,.014,10);const low=x===-8&&(z===-7||z===8);
+  const light=new THREE.PointLight(low?'#ffd6a8':'#ffe8ca',low?14:55,low?4.6:15,2);
+  light.name=low?'Pòrtic · facho de grava':'Pòrtic · lámpara de techo';
+  light.position.set(...(low?f.p(deckX-1.10,base+.075,z):f.p(x,ceiling-.42,z)));
+  interiorLights.add(light);}}
+ // Small ground-level fittings are visible in published views of the
+ // passage. Six modeled housings, with two nearby active lamps and no
+ // additional dynamic-light slots. They sit outside the walking surface.
+ for(const z of[-18,-12,-7,1,8,15]){
+  const x=deckX-1.10,k=K('balizas-rasantes','contemporanea');
+  f.box(m,k('metal'),x,base-.077,z,.18,.145,.29);
+  f.box(m,k('light'),x-.095,base-.048,z,.016,.075,.22);
+ }
  for(const q of[{x:deckX,z:8},{x:8,z:-10},{x:3,z:-28.1}]){box(m,'atriles','contemporanea','metal',q.x+.62,deckY+.67,q.z,.06,1.34,.06);box(m,'paneles','contemporanea','label',q.x+.62,deckY+1.30,q.z,.75,.30,.04);}
  a.finish(remains,resources,textures);r.finish(reconstruction,resources,textures);h.finish(hypotheses,resources,textures);m.finish(modern,resources,textures);u.finish(host,resources,textures);ce.finish(ceilingGroup,resources,textures);ro.finish(roof,resources,textures);sc.finish(sewerCovers,resources,textures);
  const apronGroup=new THREE.Group();apronGroup.name='Pòrtic · terreno exterior conservado';group.add(apronGroup);const apronData=contextData.surfaceApron;let apronMesh=null;
@@ -253,9 +296,9 @@ export function createPortic({record,project=projectDefault,heightAt=()=>38,visi
  ['conjunto','Vía del Pòrtic y ciudad actual',1,0,surface+9,[42,34,-48],[32,22,-34],['volumen-actual','cerramiento-cristal'],'contemporanea',false,null,'current',47],
  ['plaza','La plaza de la Antiga Moreria',-23,6,surface+1,[15,13,-18],[8,5,-10],[],'contemporanea',false,0,'current',58],
  ['acceso','Acceder al espacio arqueológico',-12.5,21,surface-.5,[-9,3,-4],[-6,1.5,-3],['cerramiento-cristal','pasarela'],'contemporanea',false,0,'current',66],
- ['pasarela','Una pasarela sobre la ciudad antigua',deckX,4,deckY+1.55,[0,.03,8.5],[0,.03,5.5],['pasarela','barandilla-pasarela'],'contemporanea',true,-1,'current',72],
+ ['pasarela','Una pasarela sobre la ciudad antigua',deckX,4,deckY+1.55,[0,.03,8.5],[0,.03,5.5],['pasarela','barandilla-pasarela','balizas-rasantes'],'contemporanea',true,-1,'current',72],
  ['calzada','Sesenta metros de calzada',roadX,0,base+.12,[5.8,2.15,12],[4.5,1.90,7],['losado','pilares-portico'],'via',true,-1,'current',72],
- ['losado','Las losas de caliza',roadX,-5,base+.10,[4.4,2.08,2.5],[3.8,1.92,1.8],['losado'],'via',true,-1,'current',67],
+ ['losado','Las losas de caliza',roadX,-5,base+.10,[4.4,2.08,2.5],[3.8,1.92,1.8],['losado','grava-museografica-calzada'],'via',true,-1,'current',67],
  ['porticos','Pilares a ambos lados de la calle',roadX+3.2,-.36,base+.6,[2.8,1.65,5.2],[2.2,1.50,3.6],['pilares-portico','aceras'],'via',true,-1,'current',67],
  ['cloaca','La cloaca bajo el pavimento',roadX,6,base-.70,[5.8,7.0,4.2],[3.6,4.6,2.3],['cloaca','losado'],'via',false,-1,'cut',61],
  ['desagues','El agua desembocaba en la calzada',-3.4,7.2,base-.12,[-1.3,2.25,3],[-1.1,2.0,2],['desagues'],'domestico',true,-1,'current',66],
