@@ -31,14 +31,16 @@ export function preReformAtlasGround(terrainMesh,historic,{radius=65,sampleRaw}=
  const remainder=new T.BufferGeometry();
  for(const [key,a]of Object.entries(original.attributes))remainder.setAttribute(key,a);
  remainder.setIndex(far);remainder.boundingBox=original.boundingBox?.clone()??null;remainder.boundingSphere=original.boundingSphere?.clone()??null;
+ const caveaContact=historic.fitCaveaTerrain?.(vertices,near);
  const patch=new T.BufferGeometry();patch.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
  patch.setAttribute('color',new T.Float32BufferAttribute(colors,3));patch.setIndex(near);patch.computeVertexNormals();patch.computeBoundingSphere();
  const m=new T.Mesh(patch,new T.MeshStandardMaterial({color:'#827861',roughness:1,vertexColors:true}));
  m.position.copy(terrainMesh.position);m.rotation.copy(terrainMesh.rotation);m.scale.copy(terrainMesh.scale);m.receiveShadow=true;m.visible=false;
  m.name='Entorno del teatro anterior a 1990 · terreno local sin ortofoto actual';
+ m.userData.visualCaveaContact=caveaContact;
  terrainMesh.parent?.add(m);
  function setEnabled(on){terrainMesh.geometry=on?remainder:original;m.visible=!!on;}
- return {patch:m,setEnabled,counts:{near:near.length/3,far:far.length/3},dispose(){
+ return {patch:m,setEnabled,counts:{near:near.length/3,far:far.length/3,caveaContact},dispose(){
   setEnabled(false);m.removeFromParent();m.geometry.dispose();m.material.dispose();
   for(const key of Object.keys(remainder.attributes))remainder.deleteAttribute(key);
   remainder.dispose();

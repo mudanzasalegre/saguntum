@@ -94,6 +94,7 @@ export function preReformTerritoryGround(historical,heightAt,{map=null}={}){
    }
   }
  }
+ const caveaContact=historical.fitCaveaTerrain?.(verts,elements);
  const geo=new T.BufferGeometry();
  geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));
  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
@@ -101,6 +102,7 @@ export function preReformTerritoryGround(historical,heightAt,{map=null}={}){
  geo.setIndex(elements);geo.computeVertexNormals();geo.computeBoundingSphere();
  const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color:map?'#fff9ee':'#928776',map,roughness:1,vertexColors:true}));
  mesh.name='Terreno local anterior a 1990 · observación sin recorrido a pie';mesh.receiveShadow=true;
- return {mesh,relief:{cuts:[],triangleCuts:triangles},contextCut,contains(x,z){return triangles.some(cut=>contains(cut,x,z));},
+ mesh.userData.visualCaveaContact=caveaContact;
+ return {mesh,caveaContact,relief:{cuts:[],triangleCuts:triangles},contextCut,contains(x,z){return triangles.some(cut=>contains(cut,x,z));},
   dispose(){mesh.removeFromParent();geo.dispose();mesh.material.dispose();map?.dispose();}};
 }

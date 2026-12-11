@@ -3,6 +3,7 @@ import {registerPreReformTheatre,PRE_REFORM_CONTROL} from './theatre-pre-reform-
 import {createPreReformTheatreStage,createPreReformTheatreForecourt} from './theatre-pre-reform.js';
 import {createPreReformTheatrePortals} from './theatre-pre-reform-portals.js';
 import {createPreReformTheatreCavea,preReformCaveaProfile} from './theatre-pre-reform-cavea.js';
+import {caveaContactSurface} from './theatre-pre-reform-contact.js';
 import {createPreReformTheatreCrown} from './theatre-pre-reform-crown.js';
 import {createPreReformTheatreMuseum,PRE_REFORM_MUSEUM,legacyMuseumForecourt} from './theatre-pre-reform-museum.js';
 
@@ -39,13 +40,14 @@ export function localPreReformTerrain(x,z,raw){
  return legacyMuseumForecourt(x,z,raw);
 }
 export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.historicalOrchestraM,heightAt}={}){
- const sheet=new T.Group();
- sheet.add(createPreReformTheatreStage(),createPreReformTheatreForecourt(),createPreReformTheatrePortals(),createPreReformTheatreCavea(),createPreReformTheatreCrown({grade:preReformCaveaProfile}),createPreReformTheatreMuseum());
+ const sheet=new T.Group(),cavea=createPreReformTheatreCavea();
+ sheet.add(createPreReformTheatreStage(),createPreReformTheatreForecourt(),createPreReformTheatrePortals(),cavea,createPreReformTheatreCrown({grade:preReformCaveaProfile}),createPreReformTheatreMuseum());
  const root=registerPreReformTheatre(sheet,project,baseY);root.updateMatrixWorld(true);
  const surfaceHeight=(x,z,raw=heightAt?.(x,z))=>{
   if(!Number.isFinite(raw))return raw;
   const p=sheet.worldToLocal(new T.Vector3(x,baseY,z));
   return baseY+localPreReformTerrain(p.x,p.z,raw-baseY);
  };
- return {root,sheet,surfaceHeight,context:'relieve moderno fuera de la huella',historicallyOpen:null};
+ const contact=caveaContactSurface(cavea);
+ return {root,sheet,surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
 }
