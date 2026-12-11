@@ -30,10 +30,40 @@ const CAVALLERS_PAINT=[
  [[-0.278893665,39.6792145],[-0.278857689,39.679204382],[-0.278857533,39.679208342],[-0.27889351,39.67921846]],
  [[-0.27889114,39.67920458],[-0.278860334,39.679196401],[-0.278860175,39.679200451],[-0.278890981,39.67920863]]
 ];
+// Two different roof bodies of the same parcel, registered on the 2025
+// ICV orthophoto. The rise of the gable is an interpretation, not survey data.
+const TARONGERS_ROOFS={
+ 'cat-3458304YJ3935G_part1-0':{type:'gable',axis:[[-.27997475,39.67923113],[-.27969125,39.67920824]],rise:1.55,
+  colors:['#b8aea2','#a39583'],source:'ICV RGB 2025 and PNOA 2024'},
+ 'cat-3458304YJ3935G_part2-0':{type:'flat',color:'#b48d73',source:'ICV RGB 2025 and PNOA 2024'}
+};
+function ridgeHalf(poly,signed,sign){
+ const out=[];for(let i=0;i<poly.length;i++){
+  const a=poly[i],c=poly[(i+1)%poly.length],u=signed(a)*sign,v=signed(c)*sign;
+  if(u>=0)out.push(a);if((u>0&&v<0)||(u<0&&v>0)){const t=u/(u-v);out.push({x:a.x+(c.x-a.x)*t,z:a.z+(c.z-a.z)*t});}
+ }
+ return out;
+}
 const PERIOD_COLORS={medieval:'#d6bd8b',modern:'#d4a578',contemporary:'#77b8c7',mixed:'#be98d6',interpretation:'#929ba0'};
 
 function makeTexture(kind){
  const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d');
+ if(kind==='roof-panel'||kind==='roof-terrace'){
+  const sheet=kind==='roof-panel';
+  ctx.fillStyle=sheet?'#eeeae1':'#e9dfd0';ctx.fillRect(0,0,256,256);
+  if(sheet){
+   // Long construction seams, oriented by the measured ridge in triangle().
+   ctx.fillStyle='rgba(75,70,62,.13)';ctx.fillRect(3,0,2,256);
+   ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(5,0,2,256);
+   for(let i=0;i<5;i++){ctx.fillStyle='rgba(80,77,70,.025)';ctx.fillRect(22+i*50,0,13,256);}
+  }else{
+   ctx.fillStyle='rgba(121,113,102,.14)';
+   for(let y=0;y<256;y+=16){ctx.fillRect(0,y,256,1);for(let x=y%32?8:0;x<256;x+=16)ctx.fillRect(x,y,1,16);}
+  }
+  for(let n=0;n<1900;n++){ctx.fillStyle=n%2?'rgba(75,68,61,.05)':'rgba(255,250,231,.12)';ctx.fillRect(noise(n+12)*256,noise(n+39)*256,1.4,.85);}
+  const t=new THREE.CanvasTexture(c);t.name=sheet?'Tarongers · juntes longitudinals de coberta':'Tarongers · gra i juntes de terrassa';
+  t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
+ }
  ctx.fillStyle=kind==='tile'?'#b8a58f':kind==='paving'?'#c3bbae':'#d6d0c3';ctx.fillRect(0,0,256,256);
  const rows=kind==='tile'?22:kind==='paving'?15:7,cols=kind==='tile'?16:kind==='paving'?8:4;
  const dx=256/cols,dy=256/rows;
@@ -48,11 +78,11 @@ function makeTexture(kind){
 
 class Batch{
  constructor(){this.parts=new Map();}
- triangle(kind,a,b,c,tint='#ffffff'){
+ triangle(kind,a,b,c,tint='#ffffff',customUV=null){
   const col=color(tint);let d=this.parts.get(kind);if(!d){d={p:[],u:[],c:[]};this.parts.set(kind,d);}
   const n=new THREE.Vector3().subVectors(new THREE.Vector3(...b),new THREE.Vector3(...a)).cross(new THREE.Vector3().subVectors(new THREE.Vector3(...c),new THREE.Vector3(...a)));
   const horizontal=Math.abs(n.y)>=Math.max(Math.abs(n.x),Math.abs(n.z)),alongX=Math.abs(n.z)>=Math.abs(n.x),repeat=kind==='paving'?2.4:kind==='tile'?3:4;
-  for(const v of[a,b,c]){d.p.push(...v);d.c.push(col.r,col.g,col.b);d.u.push((horizontal?v[0]:alongX?v[0]:v[2])/repeat,(horizontal?v[2]:v[1])/repeat);}
+  for(const [i,v]of[a,b,c].entries()){d.p.push(...v);d.c.push(col.r,col.g,col.b);d.u.push(...(customUV?.[i]??[(horizontal?v[0]:alongX?v[0]:v[2])/repeat,(horizontal?v[2]:v[1])/repeat]));}
  }
  quad(kind,a,b,c,d,tint){this.triangle(kind,a,b,c,tint);this.triangle(kind,a,c,d,tint);}
  box(kind,x,y,z,w,h,d,yaw=0,tint='#ffffff'){
@@ -71,7 +101,7 @@ class Batch{
     for(let i=0;i<positions.count;i++){const key=[positions.getX(i),positions.getY(i),positions.getZ(i)].map(v=>v.toFixed(4)).join(',');keys.push(key);if(!sums.has(key))sums.set(key,new THREE.Vector3());sums.get(key).add(new THREE.Vector3(normals.getX(i),normals.getY(i),normals.getZ(i)));}
     for(const v of sums.values())v.normalize();for(let i=0;i<positions.count;i++){const v=sums.get(keys[i]);normals.setXYZ(i,v.x,v.y,v.z);}
    }
-   const map=k==='tile'?textures.tile:['paving','stone'].includes(k)?textures[k]:null;
+   const map=textures[k]??null;
    const material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,roughness:k==='iron'?.62:k==='glass'?.73:.95,metalness:k==='iron'?.38:0,side:THREE.DoubleSide});
    const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!['paving','joints','paint'].includes(k);mesh.receiveShadow=true;
    mesh.userData={santaMariaContext:true,component,period,materialKind:k,baseColor:material.color.clone(),baseMap:map,schematicFacade:component!=='santa-maria-escalinata'};
@@ -100,7 +130,7 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
  const sourceBuildings=contextData.buildings||[],replacementIds=new Set([...replacedContextBuildingIds].map(String)),renderBuildings=sourceBuildings.filter(b=>!replacementIds.has(String(b.id))),sourceRoads=contextData.roads||(data.roads||[]).filter(r=>['87554148','1365045257','1204891837','733321159','22922651','1419209850','1419209851','1419209852','1419209853'].includes(String(r.id)));
  const sourceSurfaces=contextData.surfaces||sourceRoads.filter(r=>r.area==='yes').map(r=>({id:'santa-maria-cervantes',coordinates:r.coordinates,sourceId:r.id}));
  const corridorSurfaces=contextData.corridorSurfaces||[],corridorRoadIds=new Set((contextData.corridorRoadIds||[]).map(String));
- const resources={geometries:[],materials:[],textures:[]},textures={stone:makeTexture('stone'),paving:makeTexture('paving'),tile:makeTexture('tile')};resources.textures.push(...Object.values(textures));
+ const resources={geometries:[],materials:[],textures:[]},textures={stone:makeTexture('stone'),paving:makeTexture('paving'),tile:makeTexture('tile'),'roof-panel':makeTexture('roof-panel'),'roof-terrace':makeTexture('roof-terrace')};resources.textures.push(...Object.values(textures));
  const group=new THREE.Group(),fixed=new THREE.Group(),grounded=new THREE.Group();group.name='Santa María · calles, plaza y caserío inmediato';fixed.name='Acceso norte y pretil documentado';grounded.name='Contexto adaptado al terreno final';group.add(fixed,grounded);
  const exclusions=[],patches=[],excludedBuildingIds=new Set((contextData.excludedBuildingIds||sourceBuildings.map(b=>b.id)).map(String)),excludedRoadIds=new Set((contextData.excludedRoadIds||sourceRoads.map(r=>r.id)).map(String)),components=[];
  const stats={buildingParts:renderBuildings.length,parentParcels:new Set(renderBuildings.map(b=>b.parentId||b.id)).size,sourceBuildingParts:sourceBuildings.length,replacedBuildingParts:sourceBuildings.length-renderBuildings.length,footprintsPreserved:true,courtyards:renderBuildings.reduce((s,b)=>s+(b.holes?.length||0),0),sourceHeight:0,ignHeight:0,storeyHeight:0,fallbackHeight:0,northStairTreads:0,northApronSegments:0,corridorSurfaces:corridorSurfaces.length,corridorAreaM2:corridorSurfaces.reduce((sum,s)=>sum+(s.areaM2||0),0),streetSamples:0,roofCorrections:0,maximumRoofCorrectionM:0,inscriptionPanels:2};
@@ -197,7 +227,14 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
   for(const item of sourcePolygons){
    const {record:r,p,holes}=item,id=r.contextComponent||'santa-maria-sagrario';if(!batches.has(id))batches.set(id,new Batch());const b=batches.get(id),seed=hash(r.parentId||r.id),area=Math.abs(signedArea(p))-holes.reduce((s,h)=>s+Math.abs(signedArea(h)),0),groundSamples=p.map(q=>ground(q.x,q.z)),reference=median(p.map(q=>heightAt(q.x,q.z)));
    let h=Number.parseFloat(r.height),method='height';if(!(h>0)){h=Number.parseFloat(r.surfaceHeightEstimate);method='IGN';}if(!(h>0)){h=Number.parseFloat(r.levels)*3;method='storeys';}if(!(h>0)){h=8;method='estimate';}h=clamp(h,2.5,28);stats[{height:'sourceHeight',IGN:'ignHeight',storeys:'storeyHeight',estimate:'fallbackHeight'}[method]]++;
-   const roofColor=r.roofColor||'#b49d81',rc=color(roofColor),red=rc.r>rc.g*1.08,roofRise=!holes.length&&area>45&&r.roofShape!=='flat'&&(red||r.roofShape==='gabled')?clamp(Math.sqrt(area)*.085,.65,1.65):0;
+   const cue=p.length>2&&!holes.length?TARONGERS_ROOFS[r.id]:null,roofColor=cue?.color||r.roofColor||'#b49d81',rc=color(roofColor),red=rc.r>rc.g*1.08;
+   const roofRise=cue?.type==='flat'?0:cue?.type==='gable'?cue.rise:(!holes.length&&area>45&&r.roofShape!=='flat'&&(red||r.roofShape==='gabled')?clamp(Math.sqrt(area)*.085,.65,1.65):0);
+   let gable=null;
+   if(cue?.type==='gable'){
+    const [a,c]=cue.axis.map(q=>project(...q)),len=Math.hypot(c.x-a.x,c.z-a.z),signed=p=>(c.x-a.x)*(p.z-a.z)/len-(c.z-a.z)*(p.x-a.x)/len;
+    const offsets=p.map(signed),sides=[-1,1].map(s=>Math.max(0,...offsets.map(v=>s*v)));
+    if(sides.every(v=>v>1)){const along=q=>((c.x-a.x)*(q.x-a.x)+(c.z-a.z)*(q.z-a.z))/len;gable={signed,sides,along};}
+   }
    const sourceRoof=reference+h,roofTop=Math.max(sourceRoof,Math.max(...groundSamples)+.7),eave=roofTop-roofRise;
    if(roofTop>sourceRoof+.001){stats.roofCorrections++;stats.maximumRoofCorrectionM=Math.max(stats.maximumRoofCorrectionM,roofTop-sourceRoof);}
    const facade=['#d7c4a7','#e8ddc6','#c8b49a','#d9c5ad','#e2cfaf','#d3bea5'][seed%6],rings=[p,...holes],sgn=signedArea(p)>0?1:-1;
@@ -228,10 +265,28 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
     }
     if(length>3.5&&length<25){const gy=ground(mx,mz),at=(u,v)=>[mx+dx*u+nx*.07,v,mz+dz*u+nz*.07];b.quad('wood',at(-.58,gy+.04),at(.58,gy+.04),at(.58,Math.min(eave-.2,gy+2.28)),at(-.58,Math.min(eave-.2,gy+2.28)),'#71624f');b.box('stone',mx+nx*.08,gy+2.35,mz+nz*.08,1.37,.13,.19,angle,'#c6bba5');}
    }
-   const distance=(x,z)=>Math.min(...rings.flatMap(ring=>ring.map((a,i)=>segmentDistance(x,z,a,ring[(i+1)%ring.length]).distance)));
-   for(const triangle of triangles(p,holes))subdivide(...triangle,(a,c,d)=>{const yy=q=>eave+Math.min(roofRise,distance(q.x,q.z)*.38)+.035;b.triangle(roofRise?'tile':'plaster',[a.x,yy(a),a.z],[c.x,yy(c),c.z],[d.x,yy(d),d.z],roofRise?roofColor:scaleColor(roofColor,1.05));},roofRise?2.3:7);
+   if(gable){
+    const row=(v,y)=>[v.x,y,v.z],R=v=>{const d=gable.signed(v);return eave+roofRise*(1-Math.abs(d)/gable.sides[d<0?0:1])+.035;};
+    // Partition the actual footprint triangles at the observed ridge, not
+    // a bounding rectangle. Each half is one plane across cadastral turns.
+    for(const t of triangles(p,holes))for(const side of[-1,1]){
+     const poly=ridgeHalf(t,gable.signed,side);
+     for(let i=1;i<poly.length-1;i++){
+      const v=[poly[0],poly[i],poly[i+1]];if(Math.abs(signedArea(v))>.0000001)b.triangle('roof-panel',...v.map(q=>row(q,R(q))),cue.colors[side<0?0:1],v.map(q=>[gable.along(q)/1.30,gable.signed(q)/8]));
+     }
+    }
+    for(let i=0;i<p.length;i++){
+     const a=p[i],c=p[(i+1)%p.length],u=gable.signed(a),v=gable.signed(c),edge=[a];
+     if(u*v<0){const t=u/(u-v);edge.push({x:a.x+(c.x-a.x)*t,z:a.z+(c.z-a.z)*t});}
+     edge.push(c);
+     for(let j=1;j<edge.length;j++){const h=edge[j-1],k=edge[j];b.quad('plaster',row(h,eave),row(k,eave),row(k,R(k)),row(h,R(h)),scaleColor(facade,.98));}
+    }
+   }else{
+    const distance=(x,z)=>Math.min(...rings.flatMap(ring=>ring.map((a,i)=>segmentDistance(x,z,a,ring[(i+1)%ring.length]).distance)));
+    for(const triangle of triangles(p,holes))subdivide(...triangle,(a,c,d)=>{const yy=q=>eave+Math.min(roofRise,distance(q.x,q.z)*.38)+.035;b.triangle(roofRise?'tile':cue?.type==='flat'?'roof-terrace':'plaster',[a.x,yy(a),a.z],[c.x,yy(c),c.z],[d.x,yy(d),d.z],roofRise?roofColor:scaleColor(roofColor,1.05));},roofRise?2.3:7);
+   }
    if(!roofRise&&area>25)for(let i=0;i<p.length;i++){const a=p[i],c=p[(i+1)%p.length];b.quad('plaster',[a.x,eave,a.z],[c.x,eave,c.z],[c.x,eave+.22,c.z],[a.x,eave+.22,a.z],scaleColor(facade,.95));}
-   qa.buildings.push({id:r.id,parentId:r.parentId,method,heightM:h,referenceBaseM:reference,roofSourceM:sourceRoof,roofDisplayM:roofTop,roofCorrectionM:roofTop-sourceRoof,courtyardCount:holes.length,areaM2:area});
+   qa.buildings.push({id:r.id,parentId:r.parentId,method,heightM:h,referenceBaseM:reference,roofSourceM:sourceRoof,roofDisplayM:roofTop,roofCorrectionM:roofTop-sourceRoof,courtyardCount:holes.length,areaM2:area,...(cue&&{observedRoof:cue.type,roofRiseM:roofRise,registeredRidge:cue.axis,roofSourceNote:cue.source})});
   }
   for(const[id,b]of batches)grounded.add(b.finish('Caserío · '+id.replace('santa-maria-',''),id,'mixed',resources,textures));
  }
