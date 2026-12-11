@@ -1,0 +1,234 @@
+{
+  "scope": "Acabado del recrecido superior de un solo paño; no cambia su altura o fase.",
+  "worker": "b29eed5d4ae91e1a905f3521f8329c7cf1d6f8b7",
+  "basedOn": "b10fb1703df5955445d3d57675965c92c0a09dab",
+  "native": {
+    "retainedNonDianaAndCistern": true,
+    "retainedFootprintPublicPathsAndMainHeight": true,
+    "untouchedTerraceHypothesisAndHistoricLayer": true,
+    "upperWall": {
+      "rows": 16,
+      "reusedUprightTraces": 3,
+      "modernViewOnly": true
+    },
+    "materials": [
+      "dianaUpperCore",
+      "dianaUpperGrey",
+      "dianaUpperWarm",
+      "dianaUpperBrick",
+      "dianaReusedStone",
+      "dianaLimeTraces"
+    ],
+    "triangleDelta": -4622
+  },
+  "visors": {
+    "atlas": {
+      "testedStop": "diana-fabricas",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "plano": {
+          "eye": [
+            -69,
+            69.2,
+            38.2
+          ],
+          "target": [
+            -73.3,
+            68.55,
+            44.35
+          ]
+        },
+        "oblicuo": {
+          "eye": [
+            -68.1,
+            68.95,
+            40.5
+          ],
+          "target": [
+            -75.1,
+            68.68,
+            44.5
+          ]
+        },
+        "detalle": {
+          "eye": [
+            -70.3,
+            67.1,
+            41.8
+          ],
+          "target": [
+            -74,
+            67.57,
+            44.2
+          ]
+        }
+      },
+      "newFabric": [
+        {
+          "name": "Berenguer · diana-fabricas · rubble",
+          "n": 2052,
+          "color": "9b8d76",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · trim",
+          "n": 180,
+          "color": "d1c6b0",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · brick",
+          "n": 4608,
+          "color": "a5755b",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · mortar",
+          "n": 96,
+          "color": "b6ac96",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · dianaUpperCore",
+          "n": 36,
+          "color": "a59a89",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · dianaUpperGrey",
+          "n": 2232,
+          "color": "b8b0a1",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · dianaUpperWarm",
+          "n": 2076,
+          "color": "b29b83",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · dianaUpperBrick",
+          "n": 192,
+          "color": "9b7967",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · dianaReusedStone",
+          "n": 36,
+          "color": "cbc1af",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · dianaLimeTraces",
+          "n": 54,
+          "color": "c4b8a5",
+          "finite": true
+        }
+      ]
+    },
+    "sim": {
+      "testedStop": "diana-fabricas",
+      "backend": "WebGL2",
+      "fixedCameras": {
+        "plano": {
+          "eye": [
+            3381.892750408897,
+            69.2,
+            -632.2522723515974
+          ],
+          "target": [
+            3377.7737843372984,
+            68.55,
+            -625.9889070995608
+          ]
+        },
+        "oblicuo": {
+          "eye": [
+            3382.8634057794707,
+            68.95,
+            -629.9860731300423
+          ],
+          "target": [
+            3375.9762049405845,
+            68.68,
+            -625.7846439185078
+          ]
+        },
+        "detalle": {
+          "eye": [
+            3380.7001537685524,
+            67.1,
+            -628.6228871526653
+          ],
+          "target": [
+            3377.068421676686,
+            67.57,
+            -626.1172197348894
+          ]
+        }
+      },
+      "newFabric": [
+        {
+          "name": "Berenguer · diana-fabricas · rubble",
+          "n": 2052,
+          "color": "9b8d76",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · trim",
+          "n": 180,
+          "color": "d1c6b0",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · brick",
+          "n": 4608,
+          "color": "a5755b",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · mortar",
+          "n": 96,
+          "color": "b6ac96",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · dianaUpperCore",
+          "n": 36,
+          "color": "a59a89",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · dianaUpperGrey",
+          "n": 2232,
+          "color": "b8b0a1",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · dianaUpperWarm",
+          "n": 2076,
+          "color": "b29b83",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · dianaUpperBrick",
+          "n": 192,
+          "color": "9b7967",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · dianaReusedStone",
+          "n": 36,
+          "color": "cbc1af",
+          "finite": true
+        },
+        {
+          "name": "Berenguer · diana-fabricas · dianaLimeTraces",
+          "n": 54,
+          "color": "c4b8a5",
+          "finite": true
+        }
+      ]
+    }
+  }
+}
