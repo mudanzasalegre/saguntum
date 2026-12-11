@@ -189,14 +189,40 @@ export function buildEntrance({batch,frame:makeFrame,f,route,heightAt,shape,arch
     box('lime',s*(3.91+width/2)/2,landing+.45,-.35,3.91-width/2,.99,.11);
     box('limeTrim',s*(3.91+width/2)/2,landing+.95,-.37,3.91-width/2,.052,.13);
   }
+  // The wrought-iron crown is asymmetric in both oblique photographs:
+  // a narrow ladder at the viewer's right, and slender stays to the left.
+  // Its proportions are a visual reading, not an ironwork survey.
   const crown=landing+6.78;
-  beam('iron',[0,crown,0],[0,crown+.86,0],.024);
-  beam('iron',[-.27,crown+.61,0],[.27,crown+.61,0],.020);
+  const crossBeam=(u,y,v,U,Y,V,r)=>beam('iron',[u,crown+y,v],[U,crown+Y,V],r);
+  const crownStrip=(coords,r,v=0)=>{for(let i=1;i<coords.length;i++)crossBeam(...coords[i-1],v,...coords[i],v,r);};
+  crossBeam(0,-.035,0,0,1.015,0,.025);
+  crossBeam(-.424,.754,-.019,.424,.754,-.019,.021);
   for(const s of [-1,1]){
-    beam('iron',[s*.07,crown,0],[s*.32,crown+.60,0],.012);
-    beam('iron',[s*.14,crown+.03,0],[s*.39,crown+.56,0],.010);
-    for(let i=1;i<=4;i++)beam('iron',[s*(.075+i*.046),crown+i*.11,0],[s*(.14+i*.049),crown+i*.11,0],.009);
+    for(const n of [0,1,2]){
+      const x=s*(.11+n*.102),d=(.023+n*.004);
+      crownStrip([[x,.755],[x+d*s,.811],[x+d*2*s,.816],[x+d*2.7*s,.775]],.010,-.027);
+      crownStrip([[x,.753],[x+d*s,.708],[x+d*2*s,.704]],.010,-.018);
+    }
+    crownStrip([[s*.41,.75],[s*.46,.796],[s*.445,.828],[s*.416,.82]],.012);
+    crownStrip([[s*.41,.748],[s*.468,.718],[s*.46,.691],[s*.419,.707]],.012);
+    crownStrip([[0,.864],[s*.058,.928],[s*.079,.976],[s*.057,.993],[s*.021,.958]],.012);
+    crownStrip([[0,.895],[s*.089,.897],[s*.121,.928],[s*.092,.95]],.012);
+    crownStrip([[0,.55],[s*.048,.61],[s*.054,.660],[s*.024,.668]],.011);
   }
+  crownStrip([[0,.963],[0,1.053],[-.045,1.02],[0,1.071],[.045,1.02],[0,1.053]],.013);
+  // One ladder, not one on each side. Its rails and regular treads can
+  // be seen through against the sky when looking back at the plaza.
+  const ladder=t=>[-.095-.359*t,.014+.835*t,.041+.022*t];
+  const rail=t=>{const [u,y,v]=ladder(t);return[u-.101,y+.044,v];};
+  for(const [a,b] of [[ladder(0),ladder(1)],[rail(0),rail(1)]])crossBeam(...a,...b,.013);
+  for(let i=1;i<=9;i++){const t=i/10;crossBeam(...ladder(t),...rail(t),.0105);}
+  for(const [u0,u1,baseY,topY] of [[.055,.349,-.017,.865],[.123,.429,-.013,.765],[.164,.418,-.016,.711]]){
+    crossBeam(u0,baseY,.065,u1,topY,.025,.009);
+  }
+  // Existing narrow tie over the middle niche, visible as a small dark vertical.
+  const nicheTie=landing+5.88;
+  beam('iron',[.008,nicheTie,-.361],[.004,nicheTie+.32,-.366],.013);
+  beam('iron',[.004,nicheTie+.32,-.366],[-.025,nicheTie+.41,-.359],.011);
   // Separate stair tucked against the hillside, with crossed diagonal balusters.
   const n=9,stairLower=[7.02,-2.64],stairUpper=[4.56,.53];
   const du=stairUpper[0]-stairLower[0],dv=stairUpper[1]-stairLower[1],len=Math.hypot(du,dv);
