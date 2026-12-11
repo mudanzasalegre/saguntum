@@ -8,6 +8,7 @@ import {registerUrbanMaterial} from './territory-urban-material-record.js';
 import {realismUniforms} from './territory-realism.js';
 import {streetWeatherGLSL} from './territory-street-weather.js';
 import {project} from './territory-coordinates.js';
+import {createTheatreRigola} from './theatre-road-rigola.js';
 import {EAST_CONTEXT_PATH_ANCHOR,eastContextPathWeight,drapeEastContextTriangle} from './castle-east-paths.js';
 
 const folder=new URL('../assets/materials/streets/',import.meta.url);
@@ -162,7 +163,8 @@ function geometry(pos,uv,profiles,idx){
   g.setIndex(idx);g.computeVertexNormals();return g;
 }
 
-export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null){
+export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigolaTriangles=null){
+  const rigola=rigolaTriangles?createTheatreRigola(project):null;
   const pos=[],uv=[],profiles=[],idx=[];
   const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR);
   function ribbon(f){
@@ -210,6 +212,11 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null){
         const rise=profilePoint?profilePoint[1]:sidewalk?.32:.20;
         pos.push(vx,(deck??heightAt(vx,vz))+rise,vz);
         uv.push(lateral,length);profiles.push(slot,metres[slot],width/2,style);
+      }
+      if(rigola&&i&&columns===2&&!sidewalk&&f.id==='163560117:3'){
+        const s=first+(i-1)*columns,t=s+columns,at=k=>pos.slice(k*3,k*3+3);
+        const a=at(s),b=at(s+1),c=at(t+1),d=at(t);
+        rigola(rigolaTriangles,f,[a,b,c,d],[[a,b,d],[d,b,c]]);
       }
       if(i)for(let k=0;k+1<columns;k++){
         const a=first+(i-1)*columns+k,b=a+columns;

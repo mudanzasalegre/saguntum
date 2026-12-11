@@ -2,6 +2,7 @@ import * as T from 'three';
 import {SectorStream} from './territory-stream.js';
 import {resource,networkBase} from './territory-ground.js';
 import {streetMaterial,streetGeometry,streetAreas} from './territory-street-surfaces.js';
+import {createTheatreRigolaEra,theatreRigolaMesh} from './theatre-road-rigola.js';
 import {createPalmeraPavement} from './sagunto-sector21-palmera-pavement.js';
 import {loadStreetFronts} from './territory-street-fronts.js';
 import {createDoctorPalosCrossing,hasDoctorPalosApproaches,isReplacedPalosCrossing} from './sagunto-doctor-palos-crossing.js';
@@ -30,6 +31,7 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
   for(const sector of index.tiles)indexBounds(sectors,sector,sector.bounds);
 
   let shadowRevision=0;
+  const rigolaEra=createTheatreRigolaEra();
   const stream=new SectorStream(index.tiles,async sector=>{
     const [data,prepared,fronts]=await Promise.all([resource(networkBase+sector.url),propsReady.catch(()=>null),loadStreetFronts(sector)]);
     const rg=new T.Group(),vg=new T.Group(),solids=new MetricGrid(12),decks=new MetricGrid(16),publicWays=new MetricGrid(48),lamps=[];
@@ -38,7 +40,10 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
       const mesh=new T.Mesh(geometry,surface);mesh.receiveShadow=true;parent.add(mesh);
     };
     const palmeraTriangles=sector.id==='3_-1'?[]:null;
-    draw(streetGeometry(data,heightAt,fronts,palmeraTriangles),rg);draw(streetAreas(data.areas||[],heightAt),vg);
+    const rigolaTriangles=sector.id==='3_-1'?[]:null;
+    draw(streetGeometry(data,heightAt,fronts,palmeraTriangles,rigolaTriangles),rg);draw(streetAreas(data.areas||[],heightAt),vg);
+    const rearRigola=rigolaTriangles&&theatreRigolaMesh(T,rigolaTriangles);
+    if(rearRigola){rigolaEra.attach(rearRigola);rg.add(rearRigola);}
     const palmeraFinish=palmeraTriangles?.length?createPalmeraPavement({T,projectUtm:(x,z)=>({x,z}),triangles:palmeraTriangles}):null;
     if(palmeraFinish)rg.add(palmeraFinish);
     const palosCrossing=hasDoctorPalosApproaches(data,sector.id)
@@ -74,8 +79,9 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
     });
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish};
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola};
   },tile=>{
+    rigolaEra.detach(tile.rearRigola);tile.rearRigola?.material.dispose();
     shadowRevision++;
     tile.palosCrossing?.traverse(m=>m.material?.dispose());
     tile.benifairoCrossing?.traverse(m=>m.material?.dispose());
@@ -202,7 +208,7 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
     object.count=count;object.instanceMatrix.needsUpdate=true;if(!car)stride.needsUpdate=true;
   }
 
-  return {streets,green,stream,lightStats:localLights.stats,get shadowRevision(){return shadowRevision;},get traffic(){return {cars:cars.count,people:walkers.count};},
+  return {streets,green,stream,lightStats:localLights.stats,setTheatreRoadEra:rigolaEra.setHistorical,get shadowRevision(){return shadowRevision;},get traffic(){return {cars:cars.count,people:walkers.count};},
     update(x,z,alt,budget,flags,hint=null){
       observer=[x,z];
       stream.update(x,z,alt>1800?0:[620,1050,1500][budget],alt>1800?0:[6,12,20][budget],hint);graph(x,z);

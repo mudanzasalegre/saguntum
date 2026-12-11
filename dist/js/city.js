@@ -40,6 +40,7 @@ import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
 import { roadWidth } from './urban-surface.js';
 import {asphaltTexture} from './sagunto-doctor-palos-crossing.js';
 import {THEATRE_REAR_ROAD,theatreRearRoadCoverage} from './theatre-rear-road.js';
+import {createTheatreRigola,theatreRigolaMesh} from './theatre-road-rigola.js';
 import {EAST_CONTEXT_PATH_ANCHOR,eastContextPathWeight,drapeEastContextTriangle} from './castle-east-paths.js';
 
 // Context uses OSM / transformed Catastro plan geometry. Unobserved heights,
@@ -510,6 +511,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const visibleWays=new Set();let stairTreads=0,supportCount=0;
   const theatreRear=!data.title?theatreRearRoadCoverage(project):null;
   let theatreRoadLength=0,theatreRoadSegments=0;
+  const theatreRigolaTriangles=[],rigola=theatreRear?createTheatreRigola(project):null;
   const supportColor=color('#96968a');
   // Foundation accommodation can lower the rendered mesh outside a model's floor.
   // Close exposed pavement sides and segment ends without moving a road or its top.
@@ -589,7 +591,11 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         easternPathIds.add(String(road.osmId||road.id));
       }else{
         quad(theatreRoad?theatreAsphalt:sants?santsAsphalt:creu?creuAsphalt:natural?paths:paved,...pavement,col);
-        if(theatreRoad){theatreRoadLength+=len;theatreRoadSegments++;}
+        if(theatreRoad){
+          theatreRoadLength+=len;theatreRoadSegments++;
+          const [p,q,r,t]=pavement;
+          rigola?.(theatreRigolaTriangles,road,pavement,[[p,q,r],[p,r,t]]);
+        }
         if(!data.title&&isPalmeraAtlasRoad(road)){const [a,b,c,d]=pavement;palmeraTriangles.push([a,b,c],[a,c,d]);}
         if(terrainHeightAt)for(let i=0;i<4;i++)supportEdge(pavement[i],pavement[(i+1)%4]);
       }
@@ -618,6 +624,8 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       lengthM:Math.round(theatreRoadLength*10)/10,segments:theatreRoadSegments};
     roads.add(mesh);
   }
+  const rearRigola=theatreRigolaMesh(THREE,theatreRigolaTriangles);
+  if(rearRigola)roads.add(rearRigola);
   const palmeraFinish=palmeraTriangles.length?createPalmeraPavement({T:THREE,projectUtm:ringProject,triangles:palmeraTriangles,inside:inBounds}):null;
   if(palmeraFinish)roads.add(palmeraFinish);
   roads.userData={giletContactTriangles:giletTriangles,cristReiContactTriangles:cristReiTriangles,wayCount:visibleWays.size,stairTreads,supportCount,taggedWidths:urban?.stats.taggedWidths||0,easternGroundContact:{sourceIds:[...easternPathIds],triangles:easternPathTriangles,radiusM:60,liftM:.025},profile:'Longitudinal DEM samples; pavement widths, treads and transverse grading are interpreted.'};

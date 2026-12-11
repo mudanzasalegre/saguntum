@@ -81,6 +81,7 @@ export async function openSimulator({atlasMode=false}={}){
     theatreCurrent.setAttribute('aria-pressed',String(!old));theatreEarlier.setAttribute('aria-pressed',String(old));
     theatreEarlier.removeAttribute('aria-busy');
     map.setContemporaryBase(theatre&&old);
+    network?.setTheatreRoadEra(theatre&&old);
     if(!theatre)return;
     const phase=requestedVisitMode(selected,activeStop,cameras.theatre?.[activeStop?.id]?.presentation);
     const summary=old?(heritage?'Antes de las obras de 1990 · observación, no recorrido a pie. El entorno exterior es actual.':'Esquema del Teatro antes de las obras de 1990 · el mapa territorial es actual.'):phase==='cut'?'Sección de la visita':phase==='historical'?'Reconstrucción histórica':'';
@@ -105,6 +106,7 @@ export async function openSimulator({atlasMode=false}={}){
   function clearTheatreEra(update=true,note,preserveFrame=false){
     const view=preserveFrame&&theatreEra==='historical'&&nav?.snapshot();
     ++theatreEraToken;theatreEra='current';status.theatreEra='current';
+    network?.setTheatreRoadEra(false);
     if(heritage)void heritage.setTheatreEarlier(false);
     if(view)pinEraView(view);
     if(update)showTheatreControls(note);

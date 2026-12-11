@@ -175,6 +175,7 @@ function releaseTheatreEarlierLayer(){
  theatreEraToken++;theatreEra='current';
  const live=theatreEarlierLayer;theatreEarlierLayer=null;
  if(!live)return;
+ if(live.rigola)live.rigola.visible=live.rigolaWasVisible;
  live.ground.dispose();live.root.removeFromParent();live.present.visible=live.wasVisible;
  const geometries=new Set(),materials=new Set();
  live.root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const mat of Array.isArray(o.material)?o.material:o.material?[o.material]:[])materials.add(mat);});
@@ -204,7 +205,9 @@ async function changeTheatrePresentation(mode){
   }
   const old=createPreReformTheatre({project,heightAt:rawHeight});
   const ground=preReformAtlasGround(initialGround,old,{sampleRaw:rawHeight});
-  theatreEarlierLayer={root:old.root,sheet:old.sheet,ground,present:original,wasVisible:original.visible};
+  const rigola=city?.roads?.children.find(mesh=>mesh.userData.component==='theatre-rear-rigola');
+  theatreEarlierLayer={root:old.root,sheet:old.sheet,ground,present:original,wasVisible:original.visible,rigola,rigolaWasVisible:rigola?.visible};
+  if(rigola)rigola.visible=false;
   monuments.group.add(old.root);original.visible=false;ground.setEnabled(true);
   theatreEra='historical';theatreSectionOpen=false;
   // Preserve a usable comparison camera; otherwise establish a shared
