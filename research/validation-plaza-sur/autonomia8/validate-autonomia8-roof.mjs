@@ -1,0 +1,46 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {registerThreeTestLoader} from '../../three-test-loader.mjs';
+registerThreeTestLoader();
+const THREE=await import('three');
+const {createPlazaMayorContext}=await import('../../../dist/js/plaza-mayor-context.js');
+const {project}=await import('../../../dist/js/territory-coordinates.js');
+const ctx=new Proxy({},{get:(o,k)=>o[k]??(()=>{}),set:(o,k,v)=>(o[k]=v,true)});
+globalThis.document={createElement:()=>({width:256,height:256,getContext:()=>ctx})};
+const contextData=JSON.parse(fs.readFileSync('dist/assets/data/plaza-mayor-context.json','utf8')),p=project(...contextData.coordinate);
+const floor=(x,z)=>51+(x-p.x)*.02+(z-p.z)*.015;
+const m=createPlazaMayorContext({contextData,project,heightAt:floor}),group=m.group;
+group.updateMatrixWorld(true);
+const wanted='cat-3459610YJ3935H_part4-0',front=m.qa.authoredFronts.find(x=>x.body===wanted),piece=m.qa.buildings.find(o=>o.id===wanted);
+assert(front&&piece.method==='ICV2015-P4');
+assert(m.qa.buildings.filter(o=>o.method==='ICV2015-P4').length===1);
+const name=(d,k)=>group.getObjectByName('Caserío · autonomia-8-'+d+' · '+k);
+const tile=name('cubierta','tile'),east=name('este-sur','plaster'),south=name('cubierta','plaster');
+assert(tile&&east&&south);
+const hits=[ [733396.07,4395744.63,63.51],[733396.30,4395745.98,63.53],[733396.92,4395745.14,63.35],[733397.49,4395745.89,63.23],[733396.84,4395746.78,63.46] ].map(([E,N,z])=>{
+ const ray=new THREE.Raycaster(new THREE.Vector3(E-730000,110,4395000-N),new THREE.Vector3(0,-1,0));
+ const hit=ray.intersectObject(tile,false)[0];assert(hit);
+ return hit.point.y-z;
+});
+assert(hits.every(x=>Math.abs(x)<.021),'Five archival points on the selected fitted roof plane');
+const [x,base,z]=front.p,[nx,nz]=front.normal;
+const faceRay=(x,y,z,nx,nz)=>new THREE.Raycaster(new THREE.Vector3(x+nx*.40,y,z+nz*.40),new THREE.Vector3(-nx,0,-nz),0,.45);
+assert(!faceRay(x,base+11,z,nx,nz).intersectObject(east,false).length,'East aperture is physically open');
+assert(faceRay(x,base+9.50,z,nx,nz).intersectObject(east,false).length,'A solid parapet remains under the opening');
+const ring=m.qa.galleries.find(g=>g.part===wanted).footprint;
+const [a,b]=[ring[1],ring[2]],sign=Math.sign(ring.reduce((s,[x,z],i)=>{const [u,v]=ring[(i+1)%ring.length];return s+x*v-u*z},0));
+const dz=b[1]-a[1],dx=b[0]-a[0],l=Math.hypot(dx,dz),cx=(a[0]+b[0])/2,cz=(a[1]+b[1])/2;
+assert(!faceRay(cx,base+11,cz,dz*sign/l,-dx*sign/l).intersectObject(south,false).length,'South return is physically open');
+assert(faceRay(cx,base+9.50,cz,dz*sign/l,-dx*sign/l).intersectObject(south,false).length,'Solid south parapet');
+const stone=ring[2],next=ring[3],ldx=next[0]-stone[0],ldz=next[1]-stone[1],ll=Math.hypot(ldx,ldz);
+const positions=south.geometry.attributes.position,colors=south.geometry.attributes.color,blue=new THREE.Color('#555b77');
+let count=0,min=Infinity;
+for(let i=0;i<positions.count;i++){
+ if(Math.hypot(colors.getX(i)-blue.r,colors.getY(i)-blue.g,colors.getZ(i)-blue.b)>.00001)continue;
+ const d=((positions.getX(i)-stone[0])*ldz-(positions.getZ(i)-stone[1])*ldx)*sign/ll;
+ assert(Math.abs(d+.045)<.00025,'Blue lining is inset from the neighboring party wall');
+ count++;min=Math.min(min,positions.getY(i));
+}
+assert(count===6&&Math.abs(min-base-9.2)<.00002,'Continuous lining below the sill hides the seam');
+console.log(JSON.stringify({pass:true,roofPart:wanted,archivalPointResidualM:hits,apertures:['east','south'],liningRecessM:.045,galleryParts:m.qa.galleries.length}));
+m.dispose();

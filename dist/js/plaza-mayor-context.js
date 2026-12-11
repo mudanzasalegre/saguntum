@@ -181,10 +181,34 @@ function autonomia8Column(b,x,z,ground,cap,seed){
  b.box('stone',x,cap-.057,z,.45,.115,.45,0,'#beb099');
 }
 
-function autonomia8East(b,f,{a,c,l,dx,dz,nx,nz,ya,yc,roof,datum}){
+const A8_ROOF_PART='cat-3459610YJ3935H_part4-0';
+// Historical narrow roof plane: five interior ICV 2015 class-6 points,
+// retained only on cadastral part 4. No inference across the next body.
+const A8_ROOF_ANCHORS=[[-0.27859251931771206,39.67967369284655],[-0.2785808716740305,39.679673419693245],[-0.2785921658126902,39.6796826929627]];
+function a8RoofPlane(project){
+ const [p,e,n]=A8_ROOF_ANCHORS.map(c=>project(...c)),a=e.x-p.x,b=n.x-p.x,c=e.z-p.z,d=n.z-p.z,det=a*d-b*c;
+ return q=>63.416-.244*(d*(q.x-p.x)-b*(q.z-p.z))/det+.059*(-c*(q.x-p.x)+a*(q.z-p.z))/det;
+}
+function a8LoggiaHole(l,low,top,reserve=.20){
+ const a=reserve,b=l-reserve;
+ return [[a,low],[b,low],[b,top(b)-.13],[a,top(a)-.13]];
+}
+function a8LoggiaSide(batch,{a,c,l,dx,dz,ya,yc,roofPlane,base}){
+ const top=u=>roofPlane({x:a.x+dx*u,z:a.z+dz*u}),
+  frame=([u,y])=>[a.x+dx*u,y,a.z+dz*u],
+  outline=[[0,ya],[l,yc],[l,top(l)],[0,top(0)]],hole=a8LoggiaHole(l,base,top,.17);
+ const pts=[...outline,...hole],vec=p=>new THREE.Vector2(...p);
+ for(const ix of THREE.ShapeUtils.triangulateShape(outline.map(vec),[hole.map(vec)]))batch.triangle('plaster',...ix.map(i=>frame(pts[i])),'#c17c63');
+}
+
+function autonomia8East(b,f,{a,l,dx,dz,nx,nz,roof,datum,roofPlane=null}){
  const levels=[{y:datum+3.46,h:1.88,w:1.18},{y:datum+6.46,h:1.77,w:1.10}],axis=l*f.axis;
  if(l<2.8||datum+8.23>roof-.18)return null;
- const soffit=datum+3.22,outlines=[[0,soffit],[l,soffit],[l,roof],[0,roof]],holes=levels.map(({y,h,w})=>[[axis-w/2,y],[axis+w/2,y],[axis+w/2,y+h],[axis-w/2,y+h]]),
+ const soffit=datum+3.22,top=u=>roofPlane?roofPlane({x:a.x+dx*u,z:a.z+dz*u}):roof,
+  outlines=[[0,soffit],[l,soffit],[l,top(l)],[0,top(0)]],
+  holes=levels.map(({y,h,w})=>[[axis-w/2,y],[axis+w/2,y],[axis+w/2,y+h],[axis-w/2,y+h]]);
+ if(roofPlane)holes.push(a8LoggiaHole(l,datum+9.90,top));
+ const
   point=(u,y,v=0)=>[a.x+dx*u+nx*v,y,a.z+dz*u+nz*v],plane=p=>new THREE.Vector2(...p),coordinates=[outlines,...holes].flat(),yaw=-Math.atan2(dz,dx);
  const wall='#c17c63',wood='#77523e',iron='#363937',stone='#888880',glazing='#3e4543';
  const box=(kind,u,y,v,w,h,d,tint)=>b.box(kind,...point(u,y,v),w,h,d,yaw,tint);
@@ -231,6 +255,7 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
   const batches=new Map();qa.buildings.length=0;qa.authoredFronts.length=0;qa.galleries.length=0;stats.sourceHeight=stats.ignHeight=stats.storeyHeight=stats.fallbackHeight=stats.roofCorrections=stats.maximumRoofCorrectionM=0;
   const a8Anchor=project(-.2785749,39.6796873),a8Datum=ground(a8Anchor.x,a8Anchor.z);
   const a8Soil=createPavingTessellator(ground);
+  const a8MeasuredPlane=a8RoofPlane(project);
   const a8Active=new Set(sourcePolygons.filter(({record:r,p})=>AUTONOMIA8_EAST[r.id]&&p.length===4
    &&median(p.map(q=>heightAt(q.x,q.z)))+(r.surfaceHeightEstimate||r.levels*3)>a8Datum+8.41).map(p=>p.record.id));
   // Open the joint only when both cadastral front pieces are present.
@@ -240,6 +265,9 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
    let h=Number.parseFloat(r.height),method='height';if(!(h>0)){h=Number.parseFloat(r.surfaceHeightEstimate);method='IGN';}if(!(h>0)){h=Number.parseFloat(r.levels)*3;method='storeys';}if(!(h>0)){h=8;method='estimate';}h=clamp(h,2.5,28);stats[{height:'sourceHeight',IGN:'ignHeight',storeys:'storeyHeight',estimate:'fallbackHeight'}[method]]++;
    const roofColor=r.roofColor||'#b49d81',rc=color(roofColor),red=rc.r>rc.g*1.08,roofRise=!holes.length&&area>45&&r.roofShape!=='flat'&&(red||r.roofShape==='gabled')?clamp(Math.sqrt(area)*.085,.65,1.65):0;
    const sourceRoof=reference+h,roofTop=Math.max(sourceRoof,Math.max(...groundSamples)+.7),eave=roofTop-roofRise;
+   const roofPlane=r.id===A8_ROOF_PART&&a8Active.has(r.id)&&Math.min(...p.map(a8MeasuredPlane))>a8Datum+10.55?a8MeasuredPlane:null;
+   const a8RoofBatch=roofPlane?new Batch():null;
+   if(a8RoofBatch)batches.set('autonomia-8-cubierta',a8RoofBatch);
    if(roofTop>sourceRoof+.001){stats.roofCorrections++;stats.maximumRoofCorrectionM=Math.max(stats.maximumRoofCorrectionM,roofTop-sourceRoof);}
    const box=polygonBounds(p),terrace=palmeraTerrace(r.id,(box.x0+box.x1)*.5,(box.z0+box.z1)*.5,Math.max(...groundSamples),(x,z)=>project(...utmToAtlas(x,z)));
    const facade=['#d7c4a7','#e8ddc6','#c8b49a','#d9c5ad','#e2cfaf','#d3bea5'][seed%6],rings=[p,...holes],sgn=signedArea(p)>0?1:-1;
@@ -250,11 +278,11 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
     if(a8&&i===a8.seam){
      // This is the joint inside the same gallery, not two opaque end walls.
      const y=a8Datum+3.22;
-     b.quad('plaster',[a.x,y,a.z],[c.x,y,c.z],[c.x,eave,c.z],[a.x,eave,a.z],'#c17c63');
+     b.quad('plaster',[a.x,y,a.z],[c.x,y,c.z],[c.x,roofPlane?roofPlane(c):eave,c.z],[a.x,roofPlane?roofPlane(a):eave,a.z],'#c17c63');
      continue;
     }
     if(a8&&i===a8.edge){
-     const authored=new Batch(),front=autonomia8East(authored,a8,{a,c,l:length,dx,dz,nx,nz,ya,yc,roof:eave,datum:a8Datum});
+     const authored=new Batch(),front=autonomia8East(authored,a8,{a,l:length,dx,dz,nx,nz,roof:eave,datum:a8Datum,roofPlane});
      if(front){
       const [x,,z]=front.column;
       autonomia8Column(authored,x,z,ground,front.soffitM,seed+i);
@@ -264,6 +292,17 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
       qa.galleries.push({id:a8.tag,part:r.id,column:[x,z],joint:a8.seam,soffitM:front.soffitM,footprint:p.map(q=>[q.x,q.z])});
       continue;
      }
+    }
+    if(roofPlane&&ring===p){
+     if(i===1)a8LoggiaSide(a8RoofBatch,{a,c,l:length,dx,dz,ya,yc,roofPlane,base:a8Datum+9.90});
+     else {
+      // The gallery and loggia linings face into p4. The adjoining p6
+      // still owns its party wall at the cadastral plane behind them.
+      const recess=.045,u={x:a.x-nx*recess,z:a.z-nz*recess},v={x:c.x-nx*recess,z:c.z-nz*recess};
+      b.quad('plaster',[u.x,ya,u.z],[v.x,yc,v.z],[v.x,a8Datum+9.20,v.z],[u.x,a8Datum+9.20,u.z],'#c17c63');
+      a8RoofBatch.quad('plaster',[u.x,a8Datum+9.20,u.z],[v.x,a8Datum+9.20,v.z],[v.x,roofPlane(v)-.01,v.z],[u.x,roofPlane(u)-.01,u.z],'#555b77');
+     }
+     continue;
     }
     const tint=scaleColor(facade,.96+noise(seed+i)*.08);
     b.quad('plaster',[a.x,ya,a.z],[c.x,yc,c.z],[c.x,eave,c.z],[a.x,eave,a.z],tint);
@@ -323,6 +362,19 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
     if(length>3.5&&length<25){const gy=ground(mx,mz),at=(u,v)=>[mx+dx*u+nx*.07,v,mz+dz*u+nz*.07];b.quad('wood',at(-.58,gy+.04),at(.58,gy+.04),at(.58,Math.min(eave-.2,gy+2.28)),at(-.58,Math.min(eave-.2,gy+2.28)),'#71624f');b.box('stone',mx+nx*.08,gy+2.35,mz+nz*.08,1.37,.13,.19,angle,'#c6bba5');}
    }
    const distance=(x,z)=>Math.min(...rings.flatMap(ring=>ring.map((a,i)=>segmentDistance(x,z,a,ring[(i+1)%ring.length]).distance)));
+   if(roofPlane){
+    for(const ix of triangles(p,holes)){
+     a8RoofBatch.triangle('tile',...ix.map(q=>[q.x,roofPlane(q),q.z]),'#aa8172');
+     a8RoofBatch.triangle('wood',...ix.map(q=>[q.x,roofPlane(q)-.105,q.z]),'#765646');
+     a8RoofBatch.triangle('stone',...ix.map(q=>[q.x,a8Datum+9.05,q.z]),'#81776e');
+    }
+    for(let i=0;i<p.length;i++){
+     const a=p[i],c=p[(i+1)%p.length];
+     a8RoofBatch.quad('wood',[a.x,roofPlane(a),a.z],[c.x,roofPlane(c),c.z],[c.x,roofPlane(c)-.11,c.z],[a.x,roofPlane(a)-.11,a.z],'#79533b');
+    }
+    qa.buildings.push({id:r.id,parentId:r.parentId,method:'ICV2015-P4',heightM:Math.max(...p.map(roofPlane))-reference,referenceBaseM:reference,roofSourceM:Math.max(...p.map(roofPlane)),roofDisplayM:Math.max(...p.map(roofPlane)),roofCorrectionM:0,courtyardCount:holes.length,areaM2:area});
+    continue;
+   }
    if(terrace){
      emitPalmeraTerrace(triangles(p,holes).map(t=>t.map(q=>[q.x,q.z])),terrace,(points,heights,kind)=>{
        const section=kind==='east'?'tile':'plaster';
