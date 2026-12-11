@@ -37,6 +37,94 @@ const TARONGERS_ROOFS={
   colors:['#b8aea2','#a39583'],source:'ICV RGB 2025 and PNOA 2024'},
  'cat-3458304YJ3935G_part2-0':{type:'flat',color:'#b48d73',source:'ICV RGB 2025 and PNOA 2024'}
 };
+// Exterior openings documented by the municipal PEPCHAS, Tomo III, PDF
+// pp. 173–175. The ICV door coordinates identify the exact cadastral edge.
+// These are visual proportions, not surveyed or asserted current paint.
+const TARONGERS_FRONTS={
+ 'cat-3458304YJ3935G_part2-0':{edge:7,num:5,door:.486,page:173},
+ 'cat-3458305YJ3935G_part4-0':{edge:3,num:4,door:.571,page:174},
+ 'cat-3458306YJ3935G_part1-0':{edge:14,num:3,door:.581,page:175}
+};
+
+function buildTarongersFront(batch,cue,a,c,sign,eave,ground,facade,qa,fid){
+ const L=Math.hypot(c.x-a.x,c.z-a.z),dx=(c.x-a.x)/L,dz=(c.z-a.z)/L,nx=dz*sign,nz=-dx*sign;
+ const along=(u,y,v=0)=>[a.x+dx*u+nx*v,y,a.z+dz*u+nz*v];
+ const yAt=u=>{const [x,,z]=along(u,0);return ground(x,z);},angle=-Math.atan2(dz,dx);
+ const holes=[],W=(center,width,y,h,type)=>{const u=center*L,lo=u-width/2,hi=u+width/2;if(lo>.24&&hi<L-.24&&h>.38)holes.push({lo,hi,bottom:y,top:Math.min(eave-.40,y+h),type});};
+ const levels=cue.num===4?[.49]:[.395,.708];
+ const H=Math.max(1,eave-yAt(L*.5));
+ const x0=cue.door*L,doorBase=yAt(x0)+.025;
+ if(cue.num===5){
+  const upper=[.069,.186,.305,.425,.545,.664,.783,.912];
+  for(const z of levels)for(const u of upper)W(u,z>.6?1.00:1.04,eave-H*(1-z),1.28,'window');
+  W(cue.door,1.22,doorBase,2.50,'door');
+  for(const u of[.072,.174,.275,.384,.625,.755,.887])W(u,u>.6?1.05:.82,yAt(u*L)+.47,1.48,'bars');
+ }else if(cue.num===4){
+  W(cue.door,1.38,doorBase,2.37,'door');
+  const n=.185;W(n,.51,yAt(n*L)+.07,1.88,'door');
+  W(.60,1.02,eave-H*(1-levels[0]),1.63,'guard');
+ }else{
+  W(cue.door,1.19,doorBase,2.45,'door');
+  for(const u of[.223,.846])W(u,.90,yAt(u*L)+.52,1.46,'bars');
+  for(const z of levels)for(const u of[.269,.766])W(u,1.12,eave-H*(1-z),1.72,'window');
+ }
+ const F=(k,x0,x1,y0,y1,tint,v=0)=>batch.quad(k,along(x0,y0,v),along(x1,y0,v),along(x1,y1,v),along(x0,y1,v),tint);
+ const box=(k,u,y,v,w,h,d,tint)=>{const [x,,z]=along(u,y,v);batch.box(k,x,y,z,w,h,d,angle,tint);};
+ // Clip the facade strip to the actual holes first. Recesses have jambs
+ // and a continuous backing panel; the context does not expose an enterable interior.
+ const xs=[0,L,...holes.flatMap(o=>[o.lo,o.hi])].sort((a,b)=>a-b);
+ const plinth=cue.num===4?.76:.59;
+ for(let i=1;i<xs.length;i++){
+  const l=xs[i-1],r=xs[i],mid=(l+r)/2;if(r-l<.00001)continue;
+  const at=holes.filter(o=>o.lo<mid&&o.hi>mid).sort((a,c)=>a.bottom-c.bottom);
+  let y=[yAt(l)-.75,yAt(r)-.75];
+  for(const o of at){
+   const b0=Math.max(y[0],o.bottom),b1=Math.max(y[1],o.bottom);
+   if(b0>y[0]+1e-5||b1>y[1]+1e-5)batch.quad('plaster',along(l,y[0]),along(r,y[1]),along(r,b1),along(l,b0),facade);
+   y=[Math.max(y[0],o.top),Math.max(y[1],o.top)];
+  }
+  batch.quad('plaster',along(l,y[0]),along(r,y[1]),along(r,eave),along(l,eave),facade);
+  const lowest=at[0]?.bottom??Infinity,a0=yAt(l)-.07,c0=yAt(r)-.07;
+  const a1=Math.min(a0+plinth,lowest-.012),c1=Math.min(c0+plinth,lowest-.012);
+  if(a1>a0+.01&&c1>c0+.01)batch.quad('stone',along(l,a0,.025),along(r,c0,.025),along(r,c1,.025),along(l,a1,.025),'#b2a58d');
+ }
+ for(const o of holes){
+  if(o.top<o.bottom+.07)continue;
+  const A=along(o.lo,o.bottom),B=along(o.hi,o.bottom),C=along(o.hi,o.top),D=along(o.lo,o.top);
+  const backV=-.125,AA=along(o.lo,o.bottom,backV),BB=along(o.hi,o.bottom,backV),CC=along(o.hi,o.top,backV),DD=along(o.lo,o.top,backV);
+  for(const strip of[[A,D,DD,AA],[C,B,BB,CC],[D,C,CC,DD],[B,A,AA,BB]])batch.quad('plaster',...strip,scaleColor(facade,.92));
+  batch.quad(o.type==='door'?'wood':'glass',AA,BB,CC,DD,o.type==='door'?'#736b5e':'#586464');
+  const center=(o.lo+o.hi)/2,height=o.top-o.bottom,width=o.hi-o.lo;
+  if(o.type==='door'){
+   box('wood',center,(o.top+o.bottom)/2,backV+.03,.045,height,.035,'#5d584e');
+  }else{
+   box('stone',center,o.bottom-.052,.066,width+.20,.095,.16,'#c7bdab');
+   box('wood',center,(o.top+o.bottom)/2,backV+.018,.035,height,.032,'#6d6659');
+  }
+  if(o.type==='bars'||o.type==='guard'){
+   const v=o.type==='guard'?.067:.027,f=o.type==='guard'?.46:.91,count=o.type==='guard'?8:6;
+   for(let j=0;j<count;j++)box('iron',o.lo+width*(j+1)/(count+1),o.bottom+height*f*.5,v,.031,height*f,.037,'#4c5150');
+   for(const t of[.13,f*.93])box('iron',center,o.bottom+height*t,v,width,.034,.037,'#424a48');
+  }
+ }
+ if(cue.num===5){
+  const rest=scaleColor(facade,.92),y=yAt(L*.5)+H*.30;
+  F('stone',.02,L-.02,y,y+.083,rest,.051);F('stone',.02,L-.02,y+.19,y+.237,rest,.048);
+  for(const u of [L*.222,L*.504,L*.77])F('plaster',u-.039,u+.039,yAt(u)+.045,eave-.15,scaleColor(facade,.89),.036);
+ }
+ if(cue.num===3){
+  for(const z of levels){
+   const y=eave-H*(1-z)-.12,x0=L*.14,x1=L*.88,center=(x1+x0)/2;
+   box('stone',center,y,.44,x1-x0,.145,.88,'#c2b9a9');
+   for(let j=0;j<=30;j++)box('iron',x0+.025+(x1-x0-.05)*j/30,y+.50,.84,.025,.85,.032,'#434b49');
+   for(const h of[.19,.94])box('iron',center,y+h,.84,x1-x0,.042,.044,'#434b49');
+   for(const u of[x0,x1])box('iron',u,y+.94,.46,.039,.043,.74,'#434b49');
+  }
+ }
+ qa.push({part:fid,edge:cue.edge,number:cue.num,portal:cue.door,length:L,page:cue.page,levels:levels.length,balconies:cue.num===3?2:0,
+  apertures:holes.map(o=>({...o})),parity:'archival composition, current color unverified'});
+}
+
 function ridgeHalf(poly,signed,sign){
  const out=[];for(let i=0;i<poly.length;i++){
   const a=poly[i],c=poly[(i+1)%poly.length],u=signed(a)*sign,v=signed(c)*sign;
@@ -134,7 +222,7 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
  const group=new THREE.Group(),fixed=new THREE.Group(),grounded=new THREE.Group();group.name='Santa María · calles, plaza y caserío inmediato';fixed.name='Acceso norte y pretil documentado';grounded.name='Contexto adaptado al terreno final';group.add(fixed,grounded);
  const exclusions=[],patches=[],excludedBuildingIds=new Set((contextData.excludedBuildingIds||sourceBuildings.map(b=>b.id)).map(String)),excludedRoadIds=new Set((contextData.excludedRoadIds||sourceRoads.map(r=>r.id)).map(String)),components=[];
  const stats={buildingParts:renderBuildings.length,parentParcels:new Set(renderBuildings.map(b=>b.parentId||b.id)).size,sourceBuildingParts:sourceBuildings.length,replacedBuildingParts:sourceBuildings.length-renderBuildings.length,footprintsPreserved:true,courtyards:renderBuildings.reduce((s,b)=>s+(b.holes?.length||0),0),sourceHeight:0,ignHeight:0,storeyHeight:0,fallbackHeight:0,northStairTreads:0,northApronSegments:0,corridorSurfaces:corridorSurfaces.length,corridorAreaM2:corridorSurfaces.reduce((sum,s)=>sum+(s.areaM2||0),0),streetSamples:0,roofCorrections:0,maximumRoofCorrectionM:0,inscriptionPanels:2};
- const qa={buildings:[],stairSurfaces:[],groundSamples:[],sourcePreservation:[],sourceKeys:(contextData.sources||[]).map(s=>s.id),limitations:[contextData.facadeNote,contextData.roofNote,contextData.stairNote,contextData.streetNote].filter(Boolean)};
+ const qa={buildings:[],tarongersFronts:[],stairSurfaces:[],groundSamples:[],sourcePreservation:[],sourceKeys:(contextData.sources||[]).map(s=>s.id),limitations:[contextData.facadeNote,contextData.roofNote,contextData.stairNote,contextData.streetNote].filter(Boolean)};
  const publicRealm=createSantaMariaPublicRealm({frame:{base,yaw,toWorld:world,toLocal:local,footprintLocal:worldOutline.map(p=>local(p.x,p.z))},sourceSurfaces,project,heightAt});
  patches.push(...publicRealm.patches);exclusions.push(...publicRealm.exclusions);components.push(...publicRealm.components);qa.publicRealm=publicRealm.qa;qa.limitations.push(...publicRealm.qa.limitations);
  stats.westernTerraces=sourceSurfaces.length?publicRealm.qa.westernSquare.terraces:0;stats.southStoneEnclosure=true;
@@ -223,7 +311,7 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
  const disposeLayer=layer=>{layer.traverse(o=>{if(!o.isMesh)return;const g=resources.geometries.indexOf(o.geometry);if(g>=0)resources.geometries.splice(g,1);o.geometry.dispose();const m=resources.materials.indexOf(o.material);if(m>=0)resources.materials.splice(m,1);o.material.dispose();});layer.clear();};
  const streetBatches=new Map(),batchFor=id=>{if(!streetBatches.has(id))streetBatches.set(id,new Batch());return streetBatches.get(id);};
  function buildBuildings(ground){
-  const batches=new Map();qa.buildings.length=0;stats.sourceHeight=stats.ignHeight=stats.storeyHeight=stats.fallbackHeight=stats.roofCorrections=stats.maximumRoofCorrectionM=0;
+  const batches=new Map();qa.buildings.length=0;qa.tarongersFronts.length=0;stats.sourceHeight=stats.ignHeight=stats.storeyHeight=stats.fallbackHeight=stats.roofCorrections=stats.maximumRoofCorrectionM=0;
   for(const item of sourcePolygons){
    const {record:r,p,holes}=item,id=r.contextComponent||'santa-maria-sagrario';if(!batches.has(id))batches.set(id,new Batch());const b=batches.get(id),seed=hash(r.parentId||r.id),area=Math.abs(signedArea(p))-holes.reduce((s,h)=>s+Math.abs(signedArea(h)),0),groundSamples=p.map(q=>ground(q.x,q.z)),reference=median(p.map(q=>heightAt(q.x,q.z)));
    let h=Number.parseFloat(r.height),method='height';if(!(h>0)){h=Number.parseFloat(r.surfaceHeightEstimate);method='IGN';}if(!(h>0)){h=Number.parseFloat(r.levels)*3;method='storeys';}if(!(h>0)){h=8;method='estimate';}h=clamp(h,2.5,28);stats[{height:'sourceHeight',IGN:'ignHeight',storeys:'storeyHeight',estimate:'fallbackHeight'}[method]]++;
@@ -241,6 +329,11 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
    for(const ring of rings)for(let i=0;i<ring.length;i++){
     const a=ring[i],c=ring[(i+1)%ring.length],length=Math.hypot(c.x-a.x,c.z-a.z);if(length<.12)continue;
     const dx=(c.x-a.x)/length,dz=(c.z-a.z)/length,sign=(signedArea(ring)>0?1:-1)*(ring===p?1:-1),nx=dz*sign,nz=-dx*sign,ya=ground(a.x,a.z)-.75,yc=ground(c.x,c.z)-.75;
+    const archivalFront=ring===p&&TARONGERS_FRONTS[r.id];
+    if(archivalFront&&i===archivalFront.edge){
+     buildTarongersFront(b,archivalFront,a,c,sign,eave,ground,facade,qa.tarongersFronts,r.id);
+     continue;
+    }
     b.quad('plaster',[a.x,ya,a.z],[c.x,yc,c.z],[c.x,eave,c.z],[a.x,eave,a.z],scaleColor(facade,.96+noise(seed+i)*.08));
     const mx=(a.x+c.x)/2,mz=(a.z+c.z)/2,exposed=!occupied(mx+nx*.6,mz+nz*.6,String(r.id));
     if(!exposed||length<2.1||ring!==p)continue;
