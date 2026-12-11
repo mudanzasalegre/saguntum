@@ -1,0 +1,135 @@
+{
+  "comparisonBase": "69ecfa632d69291c9b74e1e129e6f0919c57a20b",
+  "nativeBefore": {
+    "rgb": [
+      {
+        "name": "Pavimento \u00b7 memoria \u00b7 setts-castell",
+        "kind": "paving",
+        "faces": 107,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento \u00b7 sang-vella \u00b7 setts-sang",
+        "kind": "paving",
+        "faces": 254,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento \u00b7 portalet \u00b7 setts-castell",
+        "kind": "paving",
+        "faces": 74,
+        "texture": [
+          512,
+          512
+        ]
+      }
+    ],
+    "stats": {
+      "width": 438,
+      "height": 675,
+      "metres": 0.32,
+      "coverage": 28561,
+      "triangles": 3434,
+      "left": 3337,
+      "top": -673,
+      "hash": "bea2a663cea5d4d54433c3887a2ba835c9717883be7b2dd3d2b63d42aa57df0c"
+    },
+    "coats": [
+      null,
+      null,
+      null
+    ]
+  },
+  "nativeAfter": {
+    "rgb": [
+      {
+        "name": "Pavimento \u00b7 memoria \u00b7 setts-castell",
+        "kind": "paving",
+        "faces": 107,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento \u00b7 sang-vella \u00b7 setts-sang",
+        "kind": "paving",
+        "faces": 254,
+        "texture": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Pavimento \u00b7 portalet \u00b7 setts-castell",
+        "kind": "paving",
+        "faces": 74,
+        "texture": [
+          512,
+          512
+        ]
+      }
+    ],
+    "stats": {
+      "width": 438,
+      "height": 675,
+      "metres": 0.32,
+      "coverage": 28561,
+      "triangles": 3434,
+      "left": 3337,
+      "top": -673,
+      "hash": "bea2a663cea5d4d54433c3887a2ba835c9717883be7b2dd3d2b63d42aa57df0c"
+    },
+    "coats": [
+      {
+        "name": "Juder\u00eda \u00b7 sang-vella-house3 \u00b7 castellLime",
+        "faces": 148,
+        "min": [
+          3429.618377695747,
+          61.614870293378594,
+          -583.7034073362943
+        ],
+        "max": [
+          3438.920332897924,
+          68.02709613585449,
+          -579.3050671878353
+        ]
+      },
+      {
+        "name": "Juder\u00eda \u00b7 sang-vella-portalWall \u00b7 castellLime",
+        "faces": 52,
+        "min": [
+          3449.767278225011,
+          60.57348101022595,
+          -580.4575476849038
+        ],
+        "max": [
+          3453.522497140196,
+          69.66565923574322,
+          -579.2725422837132
+        ]
+      },
+      {
+        "name": "Juder\u00eda \u00b7 sang-vella-return \u00b7 castellLime",
+        "faces": 52,
+        "min": [
+          3449.2849848400156,
+          60.689021276262935,
+          -580.2358149895164
+        ],
+        "max": [
+          3450.0101790763706,
+          69.66565971258038,
+          -577.8730321818549
+        ]
+      }
+    ]
+  },
+  "rasterEquality": "SHA-256 of exact native 16-bit heights and unmodified raster dimensions, resolution and origin; includes all sampled model paving heights, not a local field survey"
+}

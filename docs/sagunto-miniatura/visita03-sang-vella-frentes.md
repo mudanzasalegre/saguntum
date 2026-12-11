@@ -1,0 +1,8 @@
+# Visita 03 · Los primeros frentes de Sang Vella
+
+Se sustituyen tres caras genéricas por frentes apoyados en fotografías y localizados en sus piezas catastrales. Dentro del Portalet, la casa conserva el muro claro, el zócalo gris y los huecos con reja, también en el pequeño retorno. Más arriba, el frente de la casa del número 3 recupera la puerta de dos hojas, tres huecos rehundidos y la alternancia de machones y tramo de barandilla en la azotea.
+
+- **Referencias:** [frente junto al Portalet, Catastro 3557907YJ3935H](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=3557907YJ3935H), [casa del número 3, Catastro 3557906YJ3935H](https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=3557906YJ3935H) (fecha EXIF de ambas: 30-06-2014), [vista municipal de julio de 2020 hacia Sang Vella](https://aytosagunto.es/media/qxwfzitw/30c_rp-red-juderias-espana-121.jpg). Los huecos se asignan a tres alzados, no al interior del inmueble. Se mantienen huellas, alturas conservadas del modelo y tejados de las demás partes.
+- **Verificación:** mismas cámaras en Atlas y Simulador WebGL2; el Worker presenta los tres frentes y conserva idénticas las 28.561 celdas del pavimento. El recorte sustituyó sólo una coronación genérica de la cara de la azotea, no cambió la altura del edificio. Dimensiones de los huecos interpretadas, no medidas. [Evidencia del Worker](../../research/validation-juderia/sang-vella-fronts-browser.json). Móvil ligero, rutas y Site sin cambios.
+
+![Antes y después de las fachadas en ambos visores](./visita03-sang-vella-frentes-visores.webp)

@@ -114,10 +114,10 @@ function crossArch(b,component,f,x,y,depth,galleryH,type,qa){
  const outer=arch(w+.42,h+.24,type);shape(b,k,outer,cross,y-.02,0,.39,[arch(w,h,type)]);
  const origin=cross.p(0,y+1.5,.65),direction=[-Math.sin(cross.yaw),0,-Math.cos(cross.yaw)];qa.openings.push({id:component,kind:'gallery-cross-arch',origin,direction,distance:1.3,width:w});
 }
-function roof(b,component,poly,faceInfo,top,style,holes=[]){
+function roof(b,component,poly,faceInfo,top,style,holes=[],omitParapetEdge=-1){
  const K=kind=>b.key(component,'contemporary',kind),f=faceInfo.f,axis=p=>-f.local(p).z,ds=poly.map(axis),min=Math.min(...ds),max=Math.max(...ds),mid=(min+max)/2;
  if(style==='flat'){
-  planePolygonHoles(b,K('terrace'),poly,holes,top+.07);for(let i=0;i<poly.length;i++)wallSegment(b,K('plaster'),poly[i],poly[(i+1)%poly.length],top,top+.56,.18);
+  planePolygonHoles(b,K('terrace'),poly,holes,top+.07);for(let i=0;i<poly.length;i++)if(i!==omitParapetEdge)wallSegment(b,K('plaster'),poly[i],poly[(i+1)%poly.length],top,top+.56,.18);
   return;
  }
  const rise=Math.min(1.45,(max-min)*.12),y=p=>top+rise*Math.max(0,1-Math.abs(axis(p)-mid)/Math.max(.01,(max-min)/2));
@@ -293,6 +293,65 @@ function portaletCastellFront(b,F,f,len,top,lower,localGrade){
  b.raw(F('grey'),base,.79);
  return {doors:2,balconies:3,grilles:2};
 }
+function sangVellaFront(b,F,f,len,top,lower,ground,mode){
+ const u=t=>(t-.5)*len,holes=[],openings=[];
+ const cut=(t,w,h,y)=>{const x=u(t);holes.push(rect(w,h,x,y-lower));return x;};
+ const glazed=(t,w,h,y)=>{const x=cut(t,w,h,y);f.box(b,F('glass'),x,y+h/2,-.20,w-.025,h-.025,.045);return x;};
+ const grille=(t,w,h,y)=>{
+  const x=glazed(t,w,h,y),n=Math.max(4,Math.round(w/.14));
+  for(let i=0;i<n;i++)f.box(b,F('metal'),x+(i/(n-1)-.5)*(w-.055),y+h/2,.095,.023,h+.04,.023,0,.98);
+  for(const yy of[y+.035,y+h*.58,y+h-.035])f.box(b,F('metal'),x,yy,.095,w+.05,.028,.026,0,1.10);
+  f.box(b,F('honeyWood'),x,y+.055,-.095,w,.115,.14,0,.88);
+  f.box(b,F('trim'),x,y-.025,.115,w+.10,.062,.17,0,.78);
+  openings.push({type:'grille',x,w,h});
+ };
+ const gt=t=>ground(u(t));
+ if(mode==='house3'){
+  for(const t of[.19,.80])grille(t,.69,1.24,gt(t)+.69);
+  const x=cut(.49,1.26,2.14,gt(.49)+.13),y=gt(.49)+.13;
+  f.box(b,F('honeyWood'),x,y+1.062,-.098,1.24,2.124,.13,0,1.13);
+  for(const part of[-1,1]){
+   const p=x+part*.302;
+   f.box(b,F('darkWood'),p,y+.91,-.017,.315,1.50,.022,0,1.05);
+   f.box(b,F('wood'),p,y+1.80,-.004,.405,.42,.015,0,.94);
+   f.box(b,F('honeyWood'),p,y+1.80,.008,.360,.36,.019,0,.94);
+  }
+  f.box(b,F('darkWood'),x,y+1.08,-.003,.039,2.10,.026,0,1.00);
+  f.box(b,F('stone'),x,y-.045,.114,1.35,.105,.23,0,.88);
+  openings.push({type:'doubleDoor',x,w:1.26,h:2.14});
+  for(const [t,h] of[[.21,1.04],[.52,1.10],[.81,1.02]]){
+   const q=gt(.49)+2.78,k=cut(t,.65,h,q);
+   // Sunken reveals: only the central woodwork was clearly identified.
+   f.box(b,F(t===.52?'honeyWood':'grey'),k,q+h/2,-.26,.63,h-.02,.075,0,t===.52?.90:.68);
+   if(t===.52)f.box(b,F('wood'),k,q+h/2,-.207,.034,h-.055,.035,0,.72);
+   openings.push({type:'recess',x:k,w:.65,h});
+  }
+  for(const [a,c,k] of [[.013,.29,'castellLime'],[.46,.60,'orange'],[.8,.987,'castellLime']])f.box(b,F(k),(u(a)+u(c))/2,top+.17,.041,(c-a)*len,.32,.172,0,.80);
+  for(const t of[.027,.294,.451,.613,.792,.969])f.box(b,F('orange'),u(t),top+.264,.07,.159,.51,.22,0,.89+.18*noise(t*317));
+  for(const[a,c] of[[.30,.44],[.624,.781]]){
+   for(const y of[top+.155,top+.425])f.box(b,F('metal'),(u(a)+u(c))/2,y,.044,(c-a)*len,.027,.028);
+   const n=Math.max(3,Math.floor((c-a)*len/.128));for(let i=1;i<=n;i++)f.box(b,F('metal'),u(a+(c-a)*i/(n+1)),top+.283,.048,.021,.27,.021);
+  }
+  f.box(b,F('shadow'),0,gt(.49)+2.65,.147,len,.024,.024,0,.95);
+ }else if(mode==='portalWall'){
+  for(const [t,w] of[[.245,.72],[.719,.64]])grille(t,w,1.03,gt(t)+.79);
+ }else{
+  grille(.56,.73,1.23,gt(.56)+.64);
+  const y=top-1.54,x=glazed(.61,.58,.64,y);
+  f.box(b,F('honeyWood'),x,y+.038,-.073,.61,.077,.102,0,.84);
+  f.box(b,F('trim'),x,y-.045,.108,.70,.081,.21,0,.91);
+  f.box(b,F('grey'),u(.05),(lower+top)*.5,.165,.053,top-lower,.055,0,.96);
+ }
+ shape(b,F('castellLime'),rect(len,top-lower),f,lower,0,.28,holes);
+ if(mode!=='house3'){
+  const p=[],m=8;
+  for(let i=0;i<m;i++){const a=u(i/m),c=u((i+1)/m),ya=ground(a),yc=ground(c);
+   quad(p,f.p(a,ya-.09,.147),f.p(c,yc-.09,.147),f.p(c,yc+.56,.147),f.p(a,ya+.56,.147));
+  }
+  b.raw(F('grey'),p,.69);
+ }
+ return openings;
+}
 export function createJuderia({record,project,heightAt=()=>0,visitData,contextData={}}={}){
  const group=new THREE.Group();group.name='Judería · Portalet y trama documentada';
  const centre=project(...(record?.coordinate||[-.2780013,39.67818318])),resources={materials:[],textures:[],geometries:[]},textures=Object.fromEntries(['stone','plaster','tiles','wood','paving','plate'].map(k=>[k,texture(k)]));resources.textures.push(...Object.values(textures));
@@ -303,9 +362,21 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
  function buildHouse(item,index){
   const {row,part,p,holes}=item;if(p.length<3)return;const parent=row.parentId||row.id,seed=hash(parent),minGround=Math.min(...p.map(v=>heightAt(v.x,v.z))),base=median(p.map(v=>heightAt(v.x,v.z))),sourceHeight=Number(part.height)||Number(part.surfaceHeightEstimate)||Number(part.levels)*3.05||7.5,height=clamp(sourceHeight,2.6,18),roofY=Math.max(base+height,Math.max(...p.map(v=>heightAt(v.x,v.z)))+2.4),colour=parent==='3557907YJ3935H'||parent==='3558805YJ3935H'?'plaster':['plaster','plaster','grey','plaster','rose','ochre'][seed%6],building=new THREE.Group();building.name='Judería · parcela '+parent+' · '+part.id;building.position.y=base;
   const b=new Batch(),id='casa-'+part.id,K=kind=>b.key(id,'mixed',kind),faces=p.map((a,i)=>visibleFace(a,p[(i+1)%p.length],signedArea(p)>0?1:-1,part.id)),exposed=faces.filter(f=>f.exposed),front=exposed.sort((a,b)=>b.len-a.len)[0]||faces[0],top=roofY-base;
+  let omitParapetEdge=-1;
   for(const ring of[p,...holes])for(let i=0;i<ring.length;i++){
    const a=ring[i],c=ring[(i+1)%ring.length],info=visibleFace(a,c,(signedArea(ring)>0?1:-1)*(ring===p?1:-1),part.id),f=info.f,len=info.len;if(len<.05)continue;
    const lower=Math.min(heightAt(a.x,a.z),heightAt(c.x,c.z))-base-.6,apertures=[],windows=[],floorCount=Math.max(1,Math.min(4,Math.round(height/3.05))),levelHeight=height/floorCount;
+   const sourceFace=ring===p&&(
+    part.id==='cat-3557906YJ3935H_part1-0'&&i===2&&info.nz<-.89&&len>9.75&&len<9.96?'house3':
+    part.id==='cat-3557907YJ3935H_part2-0'&&i===4&&info.nz<-.94&&len>3.70&&len<3.80?'portalWall':
+    part.id==='cat-3557907YJ3935H_part2-0'&&i===3&&info.nx<-.94&&len>2.26&&len<2.40?'return':null);
+   if(sourceFace){
+    const component='sang-vella-'+sourceFace,F=kind=>b.key(component,'mixed',kind),localGrade=x=>{const [px,,pz]=f.p(x,0,.13);return heightAt(px,pz)-base;};
+    const apertures=sangVellaFront(b,F,f,len,top,lower,localGrade,sourceFace);
+    (qa.documented.sangVella??=[]).push({partId:part.id,edge:i,widthM:len,apertures,sourceFace,sources:['Catastro 2014-06-30','Ayuntamiento 2020 near threshold'],dimensionsMeasured:false});
+    if(sourceFace==='house3')omitParapetEdge=i;
+    continue;
+   }
    if(ring===p&&part.id==='cat-3558805YJ3935H_part4-0'&&i===7&&info.nx>.9&&len>7.3&&len<7.6&&top>5){
     const component='portalet-castell-nord',F=kind=>b.key(component,'mixed',kind),localGrade=x=>{const [px,,pz]=f.p(x,0,.13);return heightAt(px,pz)-base;};
     const geometry=portaletCastellFront(b,F,f,len,top,lower,localGrade);
@@ -327,7 +398,7 @@ export function createJuderia({record,project,heightAt=()=>0,visitData,contextDa
     f.box(b,K('trim'),0,top-.10,.08,len+.12,.18,.38);if(len>3.2){f.box(b,K('metal'),-len/2+.17,(lower+top)/2,.20,.075,top-lower,.075,0,.9);f.box(b,K('metal'),0,top+.05,.16,len,.08,.10,0,.82);}
    }
   }
-  const area=Math.abs(signedArea(p)),rc=new THREE.Color(part.roofColor||'#c6b7a3'),tiled=!holes.length&&area>11&&part.roofShape!=='flat'&&(rc.r>rc.g*1.04||parent==='3558805YJ3935H'),style=tiled?'tiles':'flat';roof(b,'cubierta-'+part.id,p,{f:front.f},top,style,holes);planePolygonHoles(b,K('shadow'),p,holes,minGround-base+.02);
+  const area=Math.abs(signedArea(p)),rc=new THREE.Color(part.roofColor||'#c6b7a3'),tiled=!holes.length&&area>11&&part.roofShape!=='flat'&&(rc.r>rc.g*1.04||parent==='3558805YJ3935H'),style=tiled?'tiles':'flat';roof(b,'cubierta-'+part.id,p,{f:front.f},top,style,holes,omitParapetEdge);planePolygonHoles(b,K('shadow'),p,holes,minGround-base+.02);
   b.finish(building,resources,textures);group.add(building);exclusions.push(p);/* Exterior houses keep the surveyed slope: flat foundation caps would lower adjoining 2.5 m DEM cells across these narrow lanes. */bindings.push({group:building,base,polygon:p});
   buildings.push({row,part,polygon:p,holes,base,top:roofY,style,front});qa.facades.push({id:part.id,parentId:parent,baseM:base,heightM:top,sourceHeightM:sourceHeight,heightMethod:part.height?'source':part.surfaceHeightEstimate?'IGN':'storeys',roof:style,roofAxis:{midpoint:[front.mx,front.mz],normal:[front.nx,front.nz]},footprint:part.coordinates,holes:part.holes||[],levels:part.levels,streetFaces:faces.filter(f=>f.exposed).length,elevationStatus:'Cartographic parts and height estimates; facade openings and finishes are interpretative.'});planComponents.push({id,label:'Edificación de '+parent,kind:'building',period:'mixed',coordinates:part.coordinates,holes:part.holes||[],sourceId:'jd-catastro',interpretive:true});
  }
