@@ -444,17 +444,28 @@ function roof(b,k,{x0,x1,z0,z1,y0,y1}){
  // Tile rows belong to the material. The former cylinders every .55 m were
  // almost tangent to the roof and shimmered when the camera moved away.
 }
-function vault(b,K,{id='bovedas',x0,x1,z0,z1,spring,top,crossTop=null,period='mixed',web=true,decorated=false,omitStartRib=false}){
+function vault(b,K,{id='bovedas',x0,x1,z0,z1,spring,top,crossTop=null,period='mixed',web=true,decorated=false,omitStartRib=false,diagonalRibs=true}){
  const cx=(x0+x1)/2,cz=(z0+z1)/2,a=(x1-x0)/2,d=(z1-z0)/2,k=K(id,period,'plaster'),rib=K('nervios',period,'trim');
  // Four intersecting webs; exact stereotomy and deformation are not surveyed.
  const crownAt=x=>crossTop?crossTop[0]+(crossTop[1]-crossTop[0])*(x-x0)/(x1-x0):top;
- const yAt=(x,z)=>spring+(crownAt(x)-spring)*Math.sqrt(Math.max(0,1-Math.min(((x-cx)/a)**2,((z-cz)/d)**2))),centerHeight=yAt(cx,cz);
+ const yAt=(x,z)=>{
+  const u=((x-cx)/a)**2,v=((z-cz)/d)**2;
+  let m=Math.min(u,v);
+  // A deliberately non-specific smooth web where both plans omit diagonal
+  // ribs. Keep the existing section at the four perimeter arches and do not
+  // use the smoothed sketch to assert barrel vs. sail vault geometry.
+  if(!diagonalRibs){
+   const blend=Math.max(0,1-Math.abs(u-v)/.28);
+   m=Math.max(0,m-.07*blend*blend*Math.max(0,1-u)*Math.max(0,1-v));
+  }
+  return spring+(crownAt(x)-spring)*Math.sqrt(Math.max(0,1-m));
+ },centerHeight=yAt(cx,cz);
  if(web){const p=[],N=14;for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=x0+(x1-x0)*i/N,xx=x0+(x1-x0)*(i+1)/N,z=z0+(z1-z0)*j/N,zz=z0+(z1-z0)*(j+1)/N;quad(p,[x,yAt(x,z),z],[xx,yAt(xx,z),z],[xx,yAt(xx,zz),zz],[x,yAt(x,zz),zz]);}b.raw(k,p,.98);}
- const ribPairs=[[[x0,z0],[x1,z1]],[[x1,z0],[x0,z1]],...(!omitStartRib?[[[x0,z0],[x1,z0]]]:[]),[[x0,z1],[x1,z1]],[[x0,z0],[x0,z1]],[[x1,z0],[x1,z1]]];
+ const ribPairs=[...(diagonalRibs?[[[x0,z0],[x1,z1]],[[x1,z0],[x0,z1]]]:[]),...(!omitStartRib?[[[x0,z0],[x1,z0]]]:[]),[[x0,z1],[x1,z1]],[[x0,z0],[x0,z1]],[[x1,z0],[x1,z1]]];
  for(const pair of ribPairs){
   let prev;for(let i=0;i<=24;i++){const t=i/24,x=pair[0][0]+(pair[1][0]-pair[0][0])*t,z=pair[0][1]+(pair[1][1]-pair[0][1])*t,y=yAt(x,z),p=[x,y-.14,z];if(prev)b.beam(rib,prev,p,.13,1,6);prev=p;}
  }
- b.cylinder(rib,cx,centerHeight-.18,cz,.29,.25,.26,12);
+ if(diagonalRibs)b.cylinder(rib,cx,centerHeight-.18,cz,.29,.25,.26,12);
  if(decorated){
   // Shallow Baroque stucco bands visible in the dated interior photographs.
   // They are a finish over simple rib vaulting, not a claim of extra stone ribs.
@@ -554,7 +565,11 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
   ring(b,K('capillas',medieval?'medieval':'modern','dovelaNaves'),{x,y:.12,z,w:w-1.12,h:10.8,t:.20,d:.80,yaw:PI/2,pointed:medieval,openBase:true});
   for(const zz of[z0,z1])b.box(K('pilares-capillas',medieval?'medieval':'modern','sillarNaves'),x,6.8,zz,1.15,13.6,.9);
   const outer=x>0?19.42:-21.55;for(const zz of[z0,z1])b.box(K('capillas',medieval?'medieval':'modern','sillarNaves'),(x+outer)/2,5.6,zz,Math.abs(outer-x),11.2,.7);
-  vault(b,K,{id:'bovedas-capillas',x0:Math.min(x,outer)+.4,x1:Math.max(x,outer)-.4,z0:z0+.4,z1:z1-.4,spring:7.7,top:11.65,period:medieval?'medieval':'modern'});
+  const x0=Math.min(x,outer)+.4,x1=Math.max(x,outer)-.4;
+  const diagonalRibs=!(x<0&&(i===2||i===3));
+  vault(b,K,{id:'bovedas-capillas',x0,x1,z0:z0+.4,z1:z1-.4,spring:7.7,top:11.65,period:medieval?'medieval':'modern',diagonalRibs});
+  (qa.chapelVaults??=[]).push({side:x>0?'evangelio':'epistola',bay:i,bounds:[x0,x1,z0+.4,z1-.4],spring:7.7,crown:11.65,diagonalRibs,
+    metricStatus:diagonalRibs?'Existing model; not measured in this pass.':'Both published plans omit the diagonal X. Curvature and individual chapel attribution unverified.'});
   plan('capilla-'+(x>0?'n':'s')+'-'+i,[[x,z0],[outer,z0],[outer,z1],[x,z1]],'chapel',medieval?'medieval':'modern');
  }
  for(let i=0;i<3;i++){
