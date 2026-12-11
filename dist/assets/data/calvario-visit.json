@@ -431,6 +431,11 @@
             "label": "Ver el mismo arco y la escalera en 1919",
             "url": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=84",
             "note": "Vicente Peydró, fotografía estereoscópica en vidrio. Arxiu Llueca-Juesas d’Imatges de Sagunt; libro de la Majoralia de 2001, página impresa 85. La vista antigua tiene otro ángulo."
+          },
+          {
+            "label": "Ver el pequeño casalicio junto a la escalera lateral",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDefwNNwv9FpIyP3Dc9o-1yq6NEQpogu5GP9dA17haOjcMjaFdSmz4x3KBl1FnIsskWZSNu0IEnFVjeVfNbxEQ9l18tHeye_o6Dn_D8PSFs-quZn1KEs26orYIo7g_T6UVVhEounJ83z4/s320/Primavera+2016+135.NEF",
+            "note": "Pel Patrimoni Saguntí, crónica de la visita publicada en junio de 2016. La imagen muestra el remate piramidal y el hueco enrejado junto a la barandilla; no lo numera."
           }
         ]
       }
@@ -1454,7 +1459,18 @@
         "cv-osm"
       ],
       "readingLayer": "route",
-      "stationNumber": 1
+      "stationNumber": 1,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 1 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/48hYQssfQY8QgzqAF2P1y.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-02",
@@ -1499,7 +1515,18 @@
         "cv-osm"
       ],
       "readingLayer": "route",
-      "stationNumber": 2
+      "stationNumber": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 2 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/KxhjyIqfBBfNV4KaLTN0G.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-03",
@@ -1544,7 +1571,18 @@
         "cv-osm"
       ],
       "readingLayer": "ceramic",
-      "stationNumber": 3
+      "stationNumber": 3,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 3 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/iuNeR0NXW65LVH68lwxae.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-04",
@@ -1589,7 +1627,18 @@
         "cv-osm"
       ],
       "readingLayer": "ceramic",
-      "stationNumber": 4
+      "stationNumber": 4,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 4 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/s1R_LUrKXY1MSEZmnxCzn.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-05",
@@ -1634,7 +1683,18 @@
         "cv-osm"
       ],
       "readingLayer": "ceramic",
-      "stationNumber": 5
+      "stationNumber": 5,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 5 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/yNK1UyDpxvpJSFSY2vP4p.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-06",
@@ -1679,7 +1739,18 @@
         "cv-osm"
       ],
       "readingLayer": "ceramic",
-      "stationNumber": 6
+      "stationNumber": 6,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 6 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/Y6zH2cldEiQUoBg4vnGZ6.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-07",
@@ -1724,7 +1795,18 @@
         "cv-osm"
       ],
       "readingLayer": "ceramic",
-      "stationNumber": 7
+      "stationNumber": 7,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 7 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kFMADKZQBocbNB3Fgkv_K.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-08",
@@ -1769,7 +1851,18 @@
         "cv-osm"
       ],
       "readingLayer": "ceramic",
-      "stationNumber": 8
+      "stationNumber": 8,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 8 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-09",
@@ -1814,7 +1907,18 @@
         "cv-osm"
       ],
       "readingLayer": "ceramic",
-      "stationNumber": 9
+      "stationNumber": 9,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 9 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/IX-DxKYJCtLQm3GQ9O5vm.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-10",
@@ -1859,7 +1963,18 @@
         "cv-osm"
       ],
       "readingLayer": "ceramic",
-      "stationNumber": 10
+      "stationNumber": 10,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 10 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/memAGsA49T4JhyeXdnSBI.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-11",
@@ -1904,7 +2019,18 @@
         "cv-osm"
       ],
       "readingLayer": "ceramic",
-      "stationNumber": 11
+      "stationNumber": 11,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 11 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/MsYJyhXdWt-XvmopQknja.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-12",
@@ -1949,7 +2075,18 @@
         "cv-osm"
       ],
       "readingLayer": "ceramic",
-      "stationNumber": 12
+      "stationNumber": 12,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 12 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/Yq7deqtBL02D6xq7nftwI.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-13",
@@ -1994,7 +2131,18 @@
         "cv-osm"
       ],
       "readingLayer": "ceramic",
-      "stationNumber": 13
+      "stationNumber": 13,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 13 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/Dme9R9VCDZo6_5iLgB7ea.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "calvario-estacion-14",
@@ -2039,7 +2187,18 @@
         "cv-osm"
       ],
       "readingLayer": "hermitage",
-      "stationNumber": 14
+      "stationNumber": 14,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la estación 14 en el recorrido de 2022",
+            "url": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/38WD9w8t4JDrkr5zsGgVN.jpeg",
+            "note": "José G. Lepervanche Valencia, GeoLandmarks. Imagen de la parada numerada en el itinerario publicado en abril de 2022. El encuadre documenta la llegada o la parada; no siempre permite leer el azulejo ni da la fecha de toma."
+          }
+        ]
+      }
     }
   ],
   "timeline": [

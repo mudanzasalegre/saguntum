@@ -1,0 +1,135 @@
+{
+  "atlas": {
+    "kind": "atlas",
+    "checks": [
+      {
+        "stop": "calvario-estacion-01",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/48hYQssfQY8QgzqAF2P1y.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-02",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/KxhjyIqfBBfNV4KaLTN0G.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-03",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/iuNeR0NXW65LVH68lwxae.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-04",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/s1R_LUrKXY1MSEZmnxCzn.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-05",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/yNK1UyDpxvpJSFSY2vP4p.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-06",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/Y6zH2cldEiQUoBg4vnGZ6.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-07",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kFMADKZQBocbNB3Fgkv_K.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-08",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-09",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/IX-DxKYJCtLQm3GQ9O5vm.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-10",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/memAGsA49T4JhyeXdnSBI.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-11",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/MsYJyhXdWt-XvmopQknja.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-12",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/Yq7deqtBL02D6xq7nftwI.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-13",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/Dme9R9VCDZo6_5iLgB7ea.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-14",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/38WD9w8t4JDrkr5zsGgVN.jpeg"
+      }
+    ],
+    "noStalePhotos": true,
+    "exactStairReference": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDefwNNwv9FpIyP3Dc9o-1yq6NEQpogu5GP9dA17haOjcMjaFdSmz4x3KBl1FnIsskWZSNu0IEnFVjeVfNbxEQ9l18tHeye_o6Dn_D8PSFs-quZn1KEs26orYIo7g_T6UVVhEounJ83z4/s320/Primavera+2016+135.NEF",
+    "noExternalAssetRequests": true,
+    "errors": []
+  },
+  "mobile": {
+    "kind": "mobile",
+    "checks": [
+      {
+        "stop": "calvario-estacion-01",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/48hYQssfQY8QgzqAF2P1y.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-02",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/KxhjyIqfBBfNV4KaLTN0G.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-03",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/iuNeR0NXW65LVH68lwxae.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-04",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/s1R_LUrKXY1MSEZmnxCzn.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-05",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/yNK1UyDpxvpJSFSY2vP4p.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-06",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/Y6zH2cldEiQUoBg4vnGZ6.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-07",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kFMADKZQBocbNB3Fgkv_K.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-08",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/kWf-bKI-zQhJHgJDk5cPI.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-09",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/IX-DxKYJCtLQm3GQ9O5vm.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-10",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/memAGsA49T4JhyeXdnSBI.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-11",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/MsYJyhXdWt-XvmopQknja.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-12",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/Yq7deqtBL02D6xq7nftwI.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-13",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/Dme9R9VCDZo6_5iLgB7ea.jpeg"
+      },
+      {
+        "stop": "calvario-estacion-14",
+        "reference": "https://www.arcgis.com/sharing/rest/content/items/623b6e0c31154f5c87211f09f0c751d9/resources/38WD9w8t4JDrkr5zsGgVN.jpeg"
+      }
+    ],
+    "noStalePhotos": true,
+    "exactStairReference": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDefwNNwv9FpIyP3Dc9o-1yq6NEQpogu5GP9dA17haOjcMjaFdSmz4x3KBl1FnIsskWZSNu0IEnFVjeVfNbxEQ9l18tHeye_o6Dn_D8PSFs-quZn1KEs26orYIo7g_T6UVVhEounJ83z4/s320/Primavera+2016+135.NEF",
+    "noExternalAssetRequests": true,
+    "errors": []
+  },
+  "stopCount": 32,
+  "stopsWithPhotoOrArchiveReference": 19,
+  "newGeometryPublished": false
+}
