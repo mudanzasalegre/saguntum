@@ -203,7 +203,8 @@
         "teatro-entorno-pnoa",
         "teatro-ayto-accesos-2026",
         "teatro-proyecto-accesos-08",
-        "teatro-icv-mdt-2015"
+        "teatro-icv-mdt-2015",
+        "teatro-prosopon-panorama-preobra"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -249,6 +250,11 @@
             "label": "Consultar las obras de acceso recibidas en marzo de 2026",
             "url": "https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/",
             "note": "Ayuntamiento de Sagunto. Rampas, barandillas y acceso oeste; no confundir con el aditus oriental."
+          },
+          {
+            "label": "Ver la panorámica en color anterior a las obras",
+            "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
+            "note": "Prósopon, Memoria 2007, p. 82. No se indica el año de la toma. La fotografía de la página siguiente ya muestra la reforma."
           }
         ]
       }
@@ -571,7 +577,8 @@
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-almagro-1979",
-        "teatro-foto-2014"
+        "teatro-foto-2014",
+        "teatro-comparativa-cavea-1989"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -626,6 +633,11 @@
             "label": "Ver la planta y los dibujos de Almagro",
             "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
             "note": "Real Academia de Bellas Artes de San Fernando, serie AA-013; consulta documental."
+          },
+          {
+            "label": "Comparar el graderío en 1989 y tras la reforma",
+            "url": "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
+            "note": "La imagen derecha está fechada en 1989; a la izquierda aparece el Teatro rehabilitado. Crédito conjunto de la publicación: Jesús Císcar / Carles Francesc."
           }
         ]
       }
@@ -1513,7 +1525,9 @@
         "teatro-foto-1969",
         "teatro-roisin-1920",
         "teatro-foto-2014",
-        "teatro-foto-2015"
+        "teatro-foto-2015",
+        "teatro-comparativa-cavea-1989",
+        "teatro-prosopon-panorama-preobra"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1592,6 +1606,16 @@
             "label": "Ver el teatro desde la ladera en septiembre de 2026",
             "url": "https://s2.wklcdn.com/image_78/2344234/285934064/165344501.400x300.jpg",
             "note": "SANTINEBOT; fecha del recorrido. Se ven la cávea, el cuerpo de escena y el borde de acceso con barandilla."
+          },
+          {
+            "label": "Comparar el graderío en 1989 y tras la reforma",
+            "url": "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
+            "note": "La imagen derecha está fechada en 1989; a la izquierda aparece el Teatro rehabilitado. Crédito conjunto de la publicación: Jesús Císcar / Carles Francesc."
+          },
+          {
+            "label": "Ver la panorámica en color anterior a las obras",
+            "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
+            "note": "Prósopon, Memoria 2007, p. 82. No se indica el año de la toma. La fotografía de la página siguiente ya muestra la reforma."
           }
         ]
       }
@@ -2181,6 +2205,28 @@
       "year": 2023,
       "locator": "D06-II, lámina EP.07, PDF p. 7; planta y secciones AA, BB y CC",
       "note": "La rejilla enlaza las rasantes de proyecto sin llevar directamente a través del arco, cuyo umbral queda por debajo de la plataforma alta. Posición y medidas de la fábrica son interpretativas.",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "teatro-comparativa-cavea-1989",
+      "title": "El presente y el futuro: fotografías comparadas del graderío",
+      "author": "Jesús Císcar / Carles Francesc (crédito conjunto de la publicación)",
+      "url": "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
+      "type": "comparativa fotográfica de archivo",
+      "year": 2003,
+      "locator": "25 de abril de 2003; fotografía derecha, fechada en 1989 por el pie editorial",
+      "note": "Permite comparar los peldaños del graderío y el muro superior inmediatamente antes de las obras. No establece por sí sola el ancho de las filas ni la fecha de la toma izquierda; consulta externa.",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "teatro-prosopon-panorama-preobra",
+      "title": "Memoria de Prósopon: panorámica del Teatro antes de las obras",
+      "author": "Prósopon Sagunt (compilación; autor de la toma no identificado)",
+      "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
+      "type": "fotografía de archivo publicada por la organización del festival",
+      "year": 2007,
+      "locator": "Memoria 2007, p. 82 (antes); p. 83 (después)",
+      "note": "La p. 82 muestra una panorámica en color del graderío, los estribos, los accesos y la ladera. La toma no lleva año, sólo la identificación anterior a las obras. La p. 83 muestra el Teatro ya rehabilitado; consulta externa.",
       "accessed": "2026-12-11"
     }
   ],

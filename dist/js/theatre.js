@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../assets/vendor/three.core.js';
 import {appendTheatreEnvirons,theatreEnvironsRoadIds,theatreWestPassageDesign} from './theatre-environs.js';
 
 // Architectural reading of the conserved / rehabilitated theatre. Metric
@@ -92,6 +92,33 @@ function stoneTexture(kind='masonry'){
  for(let i=0;i<4500;i++){ctx.fillStyle=i%2?'rgba(47,43,33,.07)':'rgba(245,234,206,.1)';ctx.fillRect(noise(i+14)*512,noise(i+93)*512,1+noise(i)*2,1);}
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;return texture;
 }
+// End grain and seams are generated, not sampled from the archive photo.
+function stageTimberTexture(){
+ const canvas=document.createElement('canvas'),size=512;
+ canvas.width=canvas.height=size;
+ const ctx=canvas.getContext('2d'),rows=23,dy=size/rows;
+ const seamless=(x,y,w,h)=>{ctx.fillRect(x,y,w,h);if(x+w>size)ctx.fillRect(x-size,y,w,h);};
+ ctx.fillStyle='#3e2926';ctx.fillRect(0,0,size,size);
+ for(let i=0;i<rows;i++){
+  const y=i*dy,seed=602+i*311,joints=3;
+  const start=noise(seed+13)*size,w1=114+70*noise(seed+76),w2=119+72*noise(seed+11);
+  const cuts=[0,w1,w1+w2,size];
+  for(let n=0;n<joints;n++){
+   const k=seed+29*n,c=noise(k+62),width=cuts[n+1]-cuts[n],x=(start+cuts[n])%size;
+   ctx.fillStyle='hsl('+(11+c*8)+', '+(28+c*8)+'%, '+(24+c*7)+'%)';
+   seamless(x,y+.9,width-.75,dy-1.6);
+   ctx.fillStyle='rgba(194,130,97,.13)';
+   seamless(x+.4,y+1,width-1.6,.68);
+  }
+  for(let j=0;j<68;j++){
+   const k=seed+17*j,x=noise(k+80)*size;
+   ctx.fillStyle=j%3?'rgba(246,192,146,.07)':'rgba(36,21,21,.14)';
+   seamless(x,y+2+noise(k+8)*(dy-4),9+noise(k+45)*103,.28+noise(k+89)*.54);
+  }
+ }
+ const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
+ tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=4;return tex;
+}
 const MATERIALS={
  masonry:{color:'#c8bca5',roughness:1,map:'masonry'},
  passageMasonry:{color:'#aba99a',roughness:1,map:'passage'},
@@ -103,6 +130,7 @@ const MATERIALS={
  roof:{color:'#b6b9b1',roughness:.72,metalness:.23},
  metal:{color:'#434c48',roughness:.65,metalness:.45},
  timber:{color:'#a17d52',roughness:.91},
+ stageTimber:{color:'#fff8f1',roughness:.88,map:'stageTimber'},
  archaeology:{color:'#c5b69b',roughness:1,map:'masonry'},
  rail:{color:'#d5d6c8',roughness:.7,metalness:.27},
  rock:{color:'#a8a294',roughness:1},
@@ -132,11 +160,11 @@ class Batch{
  }
  raw(key,p,tint=1){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture()},materials=[];
+  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),stageTimber:stageTimberTexture()},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:kind==='brick'?.018:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:kind==='stageTimber'?.005:kind==='brick'?.018:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -384,9 +412,10 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
 
  // Current stage: +1.20 in the authors' section. This relative project level
  // is independent of the unknown height of the ancient timber stage.
- const stageKey=K('proscaenium','contemporary','timber');
+ const stageKey=K('proscaenium','contemporary','stageTimber');
  b.box(stageKey,0,1.03,-6.2,44,.34,6.4);
- for(let i=0;i<88;i++)b.box(stageKey,-21.75+i*.5,1.204,-6.2,.014,.008,6.35,0,.74);
+ // The common 3.8 m world UV spans the main deck and all three
+ // concavities. Timber courses run parallel to the stage's front edge.
  b.box(K('proscaenium','contemporary','limestone'),0,.57,-2.94,44,1.1,.22);
  for(let x=-21.6;x<22;x+=1.18)b.box(K('proscaenium','contemporary','limestone'),x,.62,-2.78,.19,1.14,.24,0,.94);
 
@@ -400,7 +429,6 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   // The timber surface follows the concavities of the current low facade.
   // Leaving the deck as a rectangle would expose a false deep void here.
   arc(b,stageKey,0,e.r-.50,.88,1.20,PI,TAU,48,1,origin);
-  for(let dx=-e.r+.65;dx<e.r-.60;dx+=.5){const reach=Math.sqrt((e.r-.50)**2-dx**2);b.box(stageKey,e.x+dx,1.204,-9.4-reach/2,.014,.008,reach,0,.74);}
   for(const[a,z]of intervals){
    arc(b,K('frons-scaenae','contemporary','brick'),e.r-.50,e.r+.15,1.2,5.75,a,z,32,1,origin);
    arc(b,K('frons-scaenae','contemporary','brick'),e.r-.64,e.r+.36,1.2,2.1,a,z,32,.96,origin);
@@ -426,7 +454,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   quad(floorPoints,[a,1.87,fa],[z,1.87,fz],[z,2.15,fz],[a,2.15,fa]);
  }
  b.raw(K('proscaenium','contemporary','paving'),floorPoints);
- qa.rehabilitation.scenicFloors={timberConcavities:1.20,rearServiceFloor:2.15,rearLevelInterpretive:true,sectionComponent:'proscaenium',samples:[[0,1.2,-12],[-14.05,1.2,-12],[14.05,1.2,-12],[-5,2.15,-16.8],[5,2.15,-16.8]]};
+ qa.rehabilitation.scenicFloors={timberConcavities:1.20,rearServiceFloor:2.15,rearLevelInterpretive:true,sectionComponent:'proscaenium',timberCourses:'parallel to the stage front; spacing and tone approximate',samples:[[0,1.2,-12],[-14.05,1.2,-12],[14.05,1.2,-12],[-5,2.15,-16.8],[5,2.15,-16.8]]};
  for(const[x0,x1]of[[-22,-18.75],[-9.35,-7.1],[7.1,9.35],[18.75,22]]){
   b.box(K('frons-scaenae','contemporary','brick'),(x0+x1)/2,3.475,-9.4,x1-x0,4.55,.65);
   b.box(K('frons-scaenae','contemporary','concrete'),(x0+x1)/2,5.795,-9.4,x1-x0,.09,.72);
