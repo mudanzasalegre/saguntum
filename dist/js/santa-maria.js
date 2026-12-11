@@ -20,7 +20,7 @@ const COMPONENTS={
  'santa-maria-conjunto':[],
  'santa-maria-portada-norte':['portada-norte','muro-norte'],
  'santa-maria-escalinata':['santa-maria-escalinata'],
- 'santa-maria-portada-sur':['portada-sur','muro-sur'],
+ 'santa-maria-portada-sur':['portada-sur','muro-sur','faroles-mediodia'],
  'santa-maria-portada-principal':['portada-principal','muro-occidental'],
  'santa-maria-naves':['pilares','arcadas','pavimento','bancos'],
  'santa-maria-bovedas':['nervios','bovedas','boveda-abside','revestimiento-bovedas','revestimiento-abside'],
@@ -67,6 +67,8 @@ const MATERIALS={
  dovelaNaves:{color:'#8d8980',roughness:.94},
  fileteCabecera:{color:'#b49a65',roughness:.84,metalness:.06},
  sombraClave:{color:'#63513b',roughness:.88},
+ hierroFarol:{color:'#393c3b',roughness:.83,metalness:.16},
+ vidrioFarol:{color:'#bdc2c0',roughness:.7},
  vidrioInterior:{color:'#ece0c7',roughness:.48,map:'vidrioInterior'},
  stone:{color:'#bdb4a0',roughness:.96,map:'stone'},trim:{color:'#d5cdb8',roughness:.9},
  brick:{color:'#b47461',roughness:.97,map:'brick'},tiles:{color:'#b78d63',roughness:.95,map:'tiles'},
@@ -524,6 +526,33 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  portal(b,K,{id:'portada-sur',x:-21.99,z:.35,yaw:-PI/2,w:3.35,h:4.65,archH:7.2,rings:3,finish:'brass'});
  for(const z of[5.55,-5.75,-11.85]){traceriedWindow(b,K('muro-norte','medieval','trim'),{x:19.87,y:4.45,z,w:.92,h:7.1,yaw:PI/2});recordOpening('capilla-norte-'+z,20.4,7,z,PI/2,.6,3,2.1);}
  traceriedWindow(b,K('muro-sur','medieval','trim'),{x:-22.0,y:4.4,z:5.7,w:1.25,h:6.6,yaw:-PI/2});recordOpening('capilla-sur',-22.6,7,5.7,-PI/2,.8,3,2.1);
+ // Two wall lanterns bracket the Mediodía door, not a row of street lights.
+ // Rutas Jaume I views establish the pair. The close 2021 view establishes
+ // the tapered glass, iron hood and scrolls, not their measured sizes.
+ const farolInd=K('faroles-mediodia','contemporary','hierroFarol'),farolGlass=K('faroles-mediodia','contemporary','vidrioFarol');
+ const lanterns=[{z:-7.05,y:5.12},{z:8.05,y:5.17}];
+ for(const {z,y} of lanterns){
+  const pt=(u,v,d)=>[-21.96-d,y+v,z+u],ax=.50;
+  const ring=(r,h)=>[[-r,-r],[r,-r],[r,r],[-r,r]].map(([u,v])=>pt(u,h,ax+v)),lower=ring(.113,-.23),upper=ring(.248,.26),eaves=ring(.275,.27),innerWall=pt(0,-.59,.015),collar=pt(0,-.31,ax);
+  const glass=[],roofFaces=[],roofPoint=pt(0,.45,ax);
+  for(let i=0;i<4;i++){const j=(i+1)%4;
+   quad(glass,lower[i],lower[j],upper[j],upper[i]);
+   roofFaces.push(...eaves[i],...eaves[j],...roofPoint);
+   for(const [a,d,r] of [[lower[i],upper[i],.016],[upper[i],upper[j],.023],[lower[i],lower[j],.020]])b.beam(farolInd,a,d,r,1,6);
+  }
+  b.raw(farolGlass,glass);b.raw(farolInd,roofFaces);
+  b.box(farolInd,-21.96-.015,y-.59,z,.05,.22,.14,0);
+  b.beam(farolInd,innerWall,collar,.025,1,7);b.beam(farolInd,pt(0,-.34,.04),collar,.026,1,7);
+  b.beam(farolInd,collar,pt(0,-.22,ax),.034,1,7);
+  b.beam(farolInd,roofPoint,pt(0,.54,ax),.026,1,6);
+  for(const sgn of[-1,1]){
+   let prev=pt(sgn*.224,.245,ax);
+   for(let j=0;j<=15;j++){const a=j/15*TAU*1.10,r=.064*(1-.82*j/15),p=pt(sgn*(.247+r*Math.cos(a)),.347+r*Math.sin(a),ax);
+    b.beam(farolInd,prev,p,.012,1,5);prev=p;
+   }
+  }
+ }
+ qa.southLanterns={mount:'existing exterior wall, decorative; no dynamic lighting or cable invented',positions:lanterns,estimated:true};
  // The aisle heads flank the polygonal apse; the southern outer compartment
  // is a sacristy, not an additional invented continuation of the central nave.
  for(const[x,w]of[[-12.2,8.0],[9.95,8.3]]){
