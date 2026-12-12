@@ -341,8 +341,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Fíjate en el portón oscuro al aire libre, entre un pretil bajo y una fábrica más alta. El antiguo Museo Militar y los restos de la basílica quedan hacia la Plaza de Armas.",
-      "modelNote": "Esta visualización distingue las puertas de distintas épocas. El portón reproduce lo visible en mayo de 2025, con cotas estimadas. No indica si el paso está abierto en la actualidad.",
+      "lookFor": "Fíjate en el portón oscuro al aire libre, entre un pretil bajo y una fábrica más alta. El antiguo Museo Militar y los restos de la basílica quedan hacia la Plaza de Armas. Mira el antiguo museo: entre las seis columnas se ve el fondo del porche. El tejado inclinado empieza detrás de su cubierta plana.",
+      "modelNote": "Esta visualización distingue las puertas de distintas épocas. El portón reproduce lo visible en mayo de 2025, con cotas estimadas. No indica si el paso está abierto en la actualidad. El Museo Militar distingue seis columnas bajo su cubierta plana, un pórtico al aire libre y el cuerpo de teja detrás. La huella y las alturas de referencia de la maqueta se conservan; el fondo del porche y detalles de las basas son aproximaciones. No se representa acceso a la sala.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -351,7 +351,8 @@
         "ayto-caminos-2025",
         "foto-gomez-duran-1908",
         "foto-porton-armas-2025",
-        "bivaldi-jh4-387"
+        "bivaldi-jh4-387",
+        "castillo-museo-militar-mike-2014"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -389,9 +390,44 @@
             "license": "Dominio público (PDM)",
             "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
             "adaptation": "Digitalización de BIVALDI, JH4/387. Reducción y conversión a WebP de ancho 1040 px, sin recorte ni retoque."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/museo-militar-portico-visores.webp",
+            "kind": "diagram",
+            "width": 1140,
+            "height": 610,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-museo-militar-portico.md",
+            "alt": "Antes, un bloque cerrado con tejado inclinado. Después, seis columnas sostienen un porche plano delante del cuerpo de teja.",
+            "caption": "El frente del Museo Militar deja de ser un bloque cerrado. El porche de seis columnas y cubierta plana se distingue del edificio de teja. No se representa el interior ni la futura rehabilitación."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/museo-militar-2014-mike.webp",
+            "kind": "archive",
+            "width": 1110,
+            "height": 740,
+            "author": "Mike1979 Russia",
+            "dateLabel": "29 de julio de 2014",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_02.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "alt": "Antiguo Museo Militar visto en oblicuo: porche de columnas a la derecha, cuerpo de piedra con frontón y cubiertas de teja a la izquierda.",
+            "caption": "La foto de 2014 distingue el porche plano del tejado inclinado y el anexo. No es el Centro de Visitantes de Estudiantes ni el Antiquarium.",
+            "adaptation": "Conversión a WebP de 1110 × 740, sin recorte. Se mantiene la licencia."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver las seis columnas de frente · publicada en mayo de 2026",
+            "url": "https://www.elperiodicodeaqui.com/uploads/s1/18/06/54/3/morvedre-primera-maig.pdf#page=16",
+            "note": "El Periódico de Aquí, p. 16, foto inferior del recuadro. La fecha exacta de la toma no consta; la noticia describe el proyecto, no una obra terminada."
+          },
+          {
+            "label": "El proyecto de rehabilitación del antiguo museo · IVC",
+            "url": "https://ivc.gva.es/es/escena/cultura-impulsa-la-ampliacion-del-aforo-del-teatro-romano-y-nuevas-mejoras-en-el-conjunto-monumental-de-sagunto",
+            "note": "Información publicada el 4 de mayo de 2026. La maqueta no adelanta el programa futuro ni presenta el edificio como abierto."
+          },
           {
             "label": "Portón occidental de la Plaza de Armas · mayo de 2025",
             "url": "https://s1.wklcdn.com/image_262/7868035/214628692/130265659.700x525.jpg",
@@ -5094,6 +5130,17 @@
       "accessed": "2026-12-13",
       "url": "https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
       "note": "Alineación interior y oriental entre la Curia y el recinto bajo. Las alturas y el aparejo se interpretan."
+    },
+    {
+      "id": "castillo-museo-militar-mike-2014",
+      "title": "Pórtico y cubierta del antiguo Museo Militar",
+      "author": "Mike1979 Russia",
+      "year": 2014,
+      "type": "fotografía de autor",
+      "locator": "29 de julio · Wikimedia Commons",
+      "accessed": "2026-12-13",
+      "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_02.jpg",
+      "note": "La vista oblicua diferencia la cubierta plana, el cuerpo de teja y el anexo lateral."
     }
   ],
   "methodology": [

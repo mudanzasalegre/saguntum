@@ -1,3 +1,4 @@
+import {MILITARY_MUSEUM_ID,buildMilitaryMuseumPortico} from './castle-museo-militar-portico.js';
 import {SAN_FERNANDO_TRACK,isSanFernandoTrack,appendSanFernandoTrack} from './castle-san-fernando-track.js';
 import {MONEDA_PLINTH} from './castle-moneda-plinth.js';
 import {installForum2025Path} from './castle-forum-2025-path.js';
@@ -478,6 +479,10 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(EAST_REPLACED_BUILDING_IDS.has(String(building.id)))continue;
   let poly=from(building.coordinates);if(poly.length>2&&Math.hypot(poly[0].x-poly.at(-1).x,poly[0].z-poly.at(-1).z)<.02)poly=poly.slice(0,-1);
   const center={x:poly.reduce((s,p)=>s+p.x,0)/poly.length,z:poly.reduce((s,p)=>s+p.z,0)/poly.length},regionId=regionAt(center.x,center.z),ruin=building.kind==='ruins',component='edificio-'+building.id;
+  if(String(building.id)===MILITARY_MUSEUM_ID){
+   const evidence=buildMilitaryMuseumPortico({THREE,batch,keyFor,project,heightAt,poly,regionId,component,detail});
+   if(evidence){qa.buildings.push({id:building.id,component,...evidence});stats.mappedBuildings++;continue;}
+  }
   if(ruin){wall([...poly,poly[0]],{height:building.id==='733215260'?2.2:1.1,thickness:.8,component,regionId,gateCuts:false,seed:Number(building.id)%217});stats.mappedBuildings++;continue;}
   const period=['1199456167','82897960','cat-3555856YJ3935N_part1-0'].includes(building.id)?'modern':'unknown',h=({'82897960':4.0,'cat-3555856YJ3935N_part1-0':3.7,'1199456167':4.1})[building.id]||clamp(building.surfaceHeightEstimate||building.height||5,3,8),base=Math.max(...poly.map(p=>heightAt(p.x,p.z)))+.08,top=base+h;
   const key=keyFor(regionId,component,period,'stone'),clockwise=poly.reduce((s,p,i)=>s+p.x*poly[(i+1)%poly.length].z-poly[(i+1)%poly.length].x*p.z,0)>0;
