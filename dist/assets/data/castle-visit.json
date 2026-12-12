@@ -2238,8 +2238,8 @@
         -0.2831876,
         39.6768604
       ],
-      "intro": "El recorrido termina en el frente occidental, donde las superficies para artillería, las dependencias abovedadas y el foso forman un sistema defensivo. Los planos militares ayudan a comprender cómo se transformó durante la guerra de 1811.",
-      "narrative": "El recorrido termina en el frente occidental, donde las superficies para artillería, las dependencias abovedadas y el foso forman un sistema defensivo. Los planos militares ayudan a comprender cómo se transformó durante la guerra de 1811.",
+      "intro": "El frente occidental reúne una plaza, un foso y unos almacenes con cinco vanos. El modelo muestra sus embocaduras, no un interior recorrible. Los planos militares ayudan a entender cómo cambió el conjunto durante la guerra de 1811.",
+      "narrative": "El frente occidental reúne una plaza, un foso y unos almacenes con cinco vanos. El modelo muestra sus embocaduras, no un interior recorrible. Los planos militares ayudan a entender cómo cambió el conjunto durante la guerra de 1811.",
       "facts": [
         {
           "text": "El parte de Andriani describe un ataque rechazado durante la noche del 27 al 28 de septiembre de 1811 y menciona la batería del Dos de Mayo.",
@@ -2270,8 +2270,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue la forma angular del baluarte, la diferencia de cota de sus plataformas y su separación respecto a Ciudadela. Compárala con los planos españoles y franceses del archivo.",
-      "modelNote": "La lectura moderna se limita a defensas identificables. La cartografía histórica se usa como documento de una fase, sin borrar reparaciones y pérdidas posteriores.",
+      "lookFor": "Desde el patio occidental, cuenta los cinco vanos de los almacenes y fíjate en el travesaño que separa cada puerta de su hueco superior. El foso está al otro lado de la plaza, hacia Ciudadela.",
+      "modelNote": "Se distingue la fachada de los almacenes de Dos de Mayo de la de Ciudadela. El alzado y el abrigo de tierra son aproximados; los huecos muestran la embocadura, no una reconstrucción de las bóvedas completas ni un recorrido accesible. Los planos militares ilustran otra fase.",
       "sourceIds": [
         "gazeta-1811",
         "arse-guardia-2019",
@@ -2337,7 +2337,7 @@
           {
             "label": "Fachada de los almacenes con cinco vanos",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-91.jpg",
-            "note": "Fortificaciones de España (Ricsol). Fecha de toma no confirmada; galería publicada en 2022. No confundir con las dos puertas de los almacenes de Ciudadela."
+            "note": "Fortificaciones de España (Ricsol), galería publicada en 2022; toma sin fecha confirmada. El modelo muestra las embocaduras; no incluye un interior recorrible. No confundir con las dos puertas de los almacenes de Ciudadela."
           },
           {
             "label": "Interior abovedado, desde el umbral",

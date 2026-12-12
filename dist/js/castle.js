@@ -3,6 +3,7 @@ import {buildRefectorio, buildRefectorioHouse} from './castle-refectorio.js';
 import {towerFocus,centralBounds,isRefectorioPerimeter} from './castle-refectorio-plan.js';
 import {buildCiudadela,CIUDADELA_REPLACED_WALL_IDS} from './castle-ciudadela.js';
 import {buildSanFernando,SAN_FERNANDO_REPLACED_WALL_IDS,isSanFernandoPerimeterSegment} from './castle-san-fernando.js';
+import {buildDosMayoStores} from './castle-dos-mayo-almacenes.js';
 import {WEST_MAP_EXCLUSIONS} from './castle-west-plan.js';
 import {buildWestRock} from './castle-west-rock.js';
 import {westView} from './castle-west-views.js';
@@ -515,6 +516,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const westBuild={THREE,batch,keyFor,project,heightAt,ground:localGround,outline,qa,detail};
  buildCiudadela(westBuild);
  buildSanFernando(westBuild);
+ buildDosMayoStores(westBuild);
  buildWestRock(westBuild);
  const resources=batch.finish(group);
  for(const exhibit of museum.exhibits.filter(h=>h.face))attachInscription(THREE,group,resources,exhibit.id,exhibit.face.map(museum.point));
