@@ -1,0 +1,7 @@
+# Castillo · los travesaños de Dos de Mayo
+
+Los cinco vanos de la fachada occidental comparten un travesaño claro que se adelanta ligeramente al paramento. Se ve de frente en la [foto de Ricsol, n.º 91](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-91.jpg) y a distancia en la [vista de Mike1979 Russia del 29 de julio de 2014](https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_del_dos_de_maig_03.jpg). Esta segunda imagen ya constaba en la fototeca; no se añade una copia. Las fotos no miden el vuelo ni prueban el estado de cada pieza hoy.
+
+El [antes y después](visita16-dos-mayo-travesanos.webp) muestra sólo el módulo de fachada. El remate sobresale 12 cm de forma interpretativa, con 14 cm de entrega lateral dibujada por lado; las dos alturas de cada hueco, sus bases, ejes y jambas se conservan. Se diferencia el tono claro de la piedra sin deducir su composición. No se toca el camino de gravilla, la rasante, el abrigo de tierra ni las bóvedas, y no se añade acceso.
+
+Atlas y Simulador importan el mismo módulo. Verificación local sobre ese módulo a 390 y 980 px: 186 → 236 triángulos; 200 rayos por las aberturas superior e inferior pasaron igual antes y después, 15 sobre los voladizos verificaron la salida y el resto de la fábrica y el suelo conservaron sus datos. La prueba usa una rasante de ensayo para aislar la fachada; no certifica el estado físico ni constituye una prueba completa del Site.

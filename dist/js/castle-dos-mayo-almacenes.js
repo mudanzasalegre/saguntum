@@ -54,7 +54,17 @@ export function buildDosMayoStores({batch,keyFor,project,heightAt,qa={},detail='
     const {lo,hi,base,soffit,upper,high}=win;
     flank(u0,lo);u0=hi;
     xwall(lo,hi,constY(high),constY(top));
-    xwall(lo,hi,constY(soffit),constY(upper),'worn-ashlar',.88);
+    // The 2014 frontal view and Ricsol 91 show pale crosspieces with a
+    // short ledge beyond the face. Keep the two opening elevations intact.
+    const toe=wallNear+.12,heel=.005,wing=.14;
+    const lintel=key('worn-ashlar'),stoneTint=1.02;
+    xwall(lo,hi,constY(soffit),constY(upper),'worn-ashlar',.88,heel);
+    const l=lo-wing,h=hi+wing,t=y=>at(l,y,toe),s=y=>at(h,y,toe);
+    batch.raw(lintel,quad(t(soffit),s(soffit),s(upper),t(upper),front),stoneTint);
+    for(const [u,normal] of [[l,side.map(x=>-x)],[h,side]])
+      put('worn-ashlar',stoneTint,normal,at(u,soffit,heel),at(u,soffit,toe),at(u,upper,toe),at(u,upper,heel));
+    for(const [y,normal] of [[soffit,down],[upper,up]])
+      put('worn-ashlar',stoneTint,normal,at(l,y,heel),at(h,y,heel),at(h,y,toe),at(l,y,toe));
     if(Math.max(datum(lo),datum(hi))<base+.08)xwall(lo,hi,datum,constY(base),'east-masonry',.85);
     for(const [low,high] of [[base,soffit],[upper,win.high]]){
       put('east-masonry',.78,side,at(lo,low,wallNear),at(lo,low,reveal),at(lo,high,reveal),at(lo,high,wallNear));
@@ -79,6 +89,6 @@ export function buildDosMayoStores({batch,keyFor,project,heightAt,qa={},detail='
     const c=Math.ceil(length/1.6),u=length*i/c,v=length*(i+1)/c;
     put('east-earth',.96,up,at(u,cover(u,0),0),at(v,cover(v,0),0),at(v,cover(v,-6.8),-6.8),at(u,cover(u,-6.8),-6.8));
   }
-  qa.dosMayoStores={length,top,openingCount:cells.length,relativeFloor:cells.map(c=>c.base),baseline,soffit,upper,high,interpretiveReveals:true,walkingSurface:false};
+  qa.dosMayoStores={length,top,openingCount:cells.length,lintels:{count:cells.length,projectionM:.12,bearingM:.14,interpretive:true},relativeFloor:cells.map(c=>c.base),baseline,soffit,upper,high,interpretiveReveals:true,walkingSurface:false};
   return qa.dosMayoStores;
 }
