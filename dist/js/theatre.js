@@ -722,10 +722,9 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  const podiumArches=[{x:0,width:1.55,bottom:-7.2,height:3.0},{x:21.35,width:1.15,bottom:-6.7,height:2.6}];
  const podiumOpenings=[...podiumWindows,...podiumSmallWindows,podiumAccess,...podiumArches,{x:-21.45,width:1.25,bottom:-6.9,height:2.25}];
  perforatedWall(b,podiumKey,{z:-22.75,y0:-7.2,y1:1.2,width:53.95,depth:1.7,openings:podiumOpenings});
- for(const o of podiumArches){
-  if(o.x===21.35)b.raw(podiumKey,rearPodiumArchHeadVertices(o,-22.75,1.7));
-  else barrel(b,podiumKey,{x:o.x,y:o.bottom,z:-22.75,length:1.7,width:o.width,height:o.height,thickness:.16});
- }
+ // The north elevation shows both narrow heads integrated in the podium.
+ // The lower central one retains its own width and sill, not the end profile.
+ for(const o of podiumArches)b.raw(podiumKey,rearPodiumArchHeadVertices(o,-22.75,1.7));
  for(const o of [...podiumWindows,{...podiumAccess,id:'rear-podium-raised-access'}])qa.openings.push({id:o.id,kind:'rear-podium-window',localOrigin:[o.x,o.bottom+o.height/2,-24.8],localDirection:[0,0,1],distance:3.25,width:o.width,height:o.height});
 
  // Narrow metal walk at the stone / brick transition, with the three visibly
