@@ -1,3 +1,4 @@
+import {SAN_FERNANDO_TRACK,makeSanFernandoTrackTexture} from './castle-san-fernando-track.js';
 import {MONEDA_PLINTH,makeMonedaPlinthTexture} from './castle-moneda-plinth.js';
 import * as THREE from 'three';
 
@@ -7,7 +8,7 @@ const fract=n=>n-Math.floor(n);
 const rand=n=>fract(Math.sin(n*127.13+43.7)*43758.5453);
 const mod=(n,m)=>(n%m+m)%m;
 export const CASTLE_TEXTURE_METRES={stone:[4.8,3.2],rubble:[3.8,2.9],tapial:[5.5,3.1],ashlar:[4.8,3.2],brick:[2.6,2.0],paving:[9.2,9.2],path:[2.1,2.1],tile:[2.3,2.7],
- 'refectorio-tapia':[4.6,4.1],'refectorio-ashlar':[2.8,2.8],'gate-stone':[4.2,3.0],[MONEDA_PLINTH.key]:MONEDA_PLINTH.repeat,'gate-brick':[1.8,1.5],plaster:[3.6,3.6],wood:[1.8,3.2],'gate-timber':[.94,2.52],
+ 'refectorio-tapia':[4.6,4.1],'refectorio-ashlar':[2.8,2.8],'gate-stone':[4.2,3.0],[MONEDA_PLINTH.key]:MONEDA_PLINTH.repeat,[SAN_FERNANDO_TRACK.key]:[SAN_FERNANDO_TRACK.pitch,2.05],'gate-brick':[1.8,1.5],plaster:[3.6,3.6],wood:[1.8,3.2],'gate-timber':[.94,2.52],
  'forum-earth':[5.4,5.4],'forum-gravel':[3.6,3.6],'forum-stone':[3.2,2.4],'worn-ashlar':[2.8,2.8],
  'east-masonry':[3.8,2.7],'east-render':[3.8,3.4],'east-rock':[4.6,3.0],'east-earth':[4.8,4.8],'east-concrete':[2.8,2.4]};
 
@@ -147,6 +148,7 @@ function detailedTexture(kind){
 
 export function createCastleTexture(kind){
  if(kind===MONEDA_PLINTH.key)return makeMonedaPlinthTexture(THREE);
+ if(kind===SAN_FERNANDO_TRACK.key)return makeSanFernandoTrackTexture(THREE);
  if(galleryPatterns[kind])return galleryTexture(kind);
  if(detailedKinds.has(kind))return detailedTexture(kind);
  const width=256,height=256,data=new Uint8Array(width*height*4);
