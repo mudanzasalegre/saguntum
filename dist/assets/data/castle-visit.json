@@ -1991,36 +1991,89 @@
         }
       ],
       "gallery": {
-        "author": "Mike1979 Russia",
-        "authorUrl": "https://commons.wikimedia.org/wiki/User:Mike1979_Russia",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "title": "El paso y el adarve en fotografías",
-        "moreLabel": "Ver las dos caras y el adarve",
+        "variant": "phototheque-v1",
         "photos": [
           {
-            "src": "./assets/refectorio/paso-armas.webp",
+            "src": "./assets/visitas/castle/fotos/san-fernando-cara-armas-2014.webp",
             "width": 900,
             "height": 600,
             "alt": "Cara de Armas con arco rebajado de ladrillo, merlones y garita.",
             "caption": "Desde Armas se ve la rosca de ladrillo y, a la derecha, la garita.",
-            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_de_Sant_Ferran_01.jpg"
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_de_Sant_Ferran_01.jpg",
+            "kind": "documentary",
+            "author": "Mike1979 Russia",
+            "dateLabel": "29 de julio de 2014",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Reducción y conversión a WebP. Misma licencia."
           },
           {
-            "src": "./assets/refectorio/paso-fernando.webp",
+            "src": "./assets/visitas/castle/fotos/san-fernando-cara-oeste-2014.webp",
             "width": 900,
             "height": 600,
             "alt": "Cara occidental del paso con el paño de sillares a la derecha.",
             "caption": "Desde San Fernando se distingue el saliente de la garita junto al paso.",
-            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_de_Sant_Ferran_02.jpg"
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_de_Sant_Ferran_02.jpg",
+            "kind": "documentary",
+            "author": "Mike1979 Russia",
+            "dateLabel": "29 de julio de 2014",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Reducción y conversión a WebP. Misma licencia."
           },
           {
-            "src": "./assets/refectorio/adarve.webp",
+            "src": "./assets/visitas/castle/fotos/san-fernando-adarve-2014.webp",
             "width": 900,
             "height": 447,
             "alt": "Cara interior del paño con tres tramos de escalones junto a los merlones.",
             "caption": "Detalle de la panorámica. Los tramos de escaleras enlazan las distintas cotas del adarve.",
-            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_Almenara_i_Porta_de_Sant_Ferran_01.jpg"
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_Almenara_i_Porta_de_Sant_Ferran_01.jpg",
+            "kind": "documentary",
+            "author": "Mike1979 Russia",
+            "dateLabel": "29 de julio de 2014",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Detalle recortado de la panorámica; reducción y conversión a WebP. Misma licencia."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/san-fernando-cortina-2014.webp",
+            "width": 1040,
+            "height": 693,
+            "kind": "documentary",
+            "author": "Mike1979 Russia",
+            "dateLabel": "29 de julio de 2014",
+            "alt": "Lienzo ascendente de piedra hasta un torreón redondeado, con la puerta de San Fernando al fondo a la izquierda.",
+            "caption": "Vista oblicua desde la aproximación. Se distinguen el paño largo, la torre redondeada y la puerta más baja. No describe el estado actual del paso.",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_de_Sant_Ferran_03.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/san-fernando-desde-el-foro-2020.webp",
+            "width": 1040,
+            "height": 585,
+            "kind": "documentary",
+            "author": "Pieter van Everdingen",
+            "dateLabel": "25 de febrero de 2020",
+            "alt": "Ruinas del Foro en primer plano y arco de San Fernando bajo el lienzo almenado al fondo, con la Ciudadela más arriba.",
+            "caption": "Desde el Foro se entiende la posición de la puerta entre el recinto bajo y la Ciudadela. No es una vista de los recorridos instalados en 2025.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Castle,_Roman_Forum_%26_Citadel_-_20200225_PvE_(Q2892716).jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver la puerta casi de frente desde Armas",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-47.jpg",
+            "note": "Fortificaciones de España (Ricsol), reportaje publicado en 2022. La fecha de toma no consta; no se distingue el grabado."
+          },
+          {
+            "label": "Ver el arco desde el lado de San Fernando",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-48.jpg",
+            "note": "Fortificaciones de España (Ricsol). Se ve cómo se adelanta la cara lateral con respecto al arco."
           }
         ]
       }
