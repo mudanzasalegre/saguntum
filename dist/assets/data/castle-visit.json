@@ -1964,7 +1964,7 @@
         }
       ],
       "lookFor": "Sigue el cambio de aparejo hasta el dintel de la puerta secundaria. Encima queda la huella de una hornacina cegada. La escalera del otro acceso arranca por el lado de Armas. Ya dentro de la puerta secundaria, el grabado queda en la cara del sillar derecho que mira al hueco, no en la fachada ni en el arco de San Fernando.",
-      "modelNote": "Las dos caras del paso y el adarve se han cotejado con fotografías de 2014 y 2017. Sólo la puerta secundaria conserva aquí medidas publicadas. El espesor de los muros, las alturas del paso y la posición exacta de cada peldaño son aproximados. El grabado sigue las proporciones publicadas; su posición dentro del espesor, el desgaste y las ranuras son aproximados. La vista virtual no acredita el acceso físico ni la visibilidad actual.",
+      "modelNote": "Las dos caras del paso y el adarve se han cotejado con fotografías de 2014 y 2017. Sólo la puerta secundaria conserva aquí medidas publicadas. El espesor de los muros, las alturas del paso y la posición exacta de cada peldaño son aproximados. El grabado sigue las proporciones publicadas; su posición dentro del espesor, el desgaste y las ranuras son aproximados. La vista virtual no acredita el acceso físico ni la visibilidad actual. Las dos balizas del lado de San Fernando conservan su ubicación aproximada en la maqueta. Los anillos claros del difusor y el cuerpo oscuro se distinguen en dos fotos; no se simula su encendido ni se sitúan por la ortofoto todas las balizas visibles.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -2079,6 +2079,11 @@
             "label": "Ver el arco desde el lado de San Fernando",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-48.jpg",
             "note": "Fortificaciones de España (Ricsol). Se ve cómo se adelanta la cara lateral con respecto al arco."
+          },
+          {
+            "label": "Ver las balizas y el murete desde San Fernando",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7ztVpy3Cn_jIo5agAIpP8Z5LusBtuzFCaAaSecoQekw62bcXSJKAJ_ou0G3fbtyNEsH7FASzr9ryaZCk1p6ZxA6-c_3Xmyc5hxnCxVVTSd1FSrdElORIEHfhnaYf0blRLNNjiKbSzIuS94FCa7jGmlrQ04Mt6VLvUQos0dFx9wJgoaXKIr0n5e-dCLI0/s1240/655-%20Sagunto-%20%20Castillo,%20Plaza%20de%20San%20Ferr%C3%A1n%20hacia%20el%20foro%20romano.jpg",
+            "note": "Recorriendo Europa, publicación de junio de 2026; no se confirma la fecha de toma. La foto de 2014 en esta galería muestra el mismo tipo de difusor anillado."
           }
         ]
       }

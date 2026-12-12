@@ -1,5 +1,6 @@
 // Dimensions of the elevations are photographic estimates. The footprints,
 // surviving profiles and fabric are documented separately in the visit guide.
+import {appendSanFernandoBollard} from './castle-san-fernando-balizas.js';
 import {buildRefectorioMark} from './castle-refectorio-mark.js';
 import {buildRefectorioAcopio} from './castle-refectorio-acopio.js';
 import {buildRefectorioReturn} from './castle-refectorio-return.js';
@@ -95,7 +96,9 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
  qa.portals.push({...gate,height:head,openingBottom:base,openingCrown:base+head});
  stats.gates.push({id:gateId,coordinates:gate.coordinate,width:gate.width,height:head,depth:gate.depth,opening:true,planConfidence:'OSM mapped path intersection',elevationConfidence:'photographic estimate'});
  for(const [u,v] of [[-2.0,-2.6],[2.0,-3.1],[-2.28,3.4],[2.15,3.5]]){
-  const q=gateLine.point(u,v);batch.cylinder(key(gateId,'iron','modern'),q.x,ground(q)+.39,q.z,.075,.089,.83,.75,8);
+  const q=gateLine.point(u,v),y=ground(q);
+  if(full&&v<0)appendSanFernandoBollard(batch,kind=>key(gateId,kind,'modern'),q.x,y,q.z);
+  else batch.cylinder(key(gateId,'iron','modern'),q.x,y+.39,q.z,.075,.089,.83,.75,8);
  }
  const body=key('refectorio-lienzo','east-masonry'),coping=key('refectorio-lienzo','worn-ashlar');
  const wallPoints=refectorioWall.map(ll=>project(...ll));let slots=0;
