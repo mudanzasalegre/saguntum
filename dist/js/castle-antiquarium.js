@@ -3,6 +3,7 @@
 // display positions are photographic estimates; sources are in castle-visit.
 import {buildAntiquariumCollection} from './antiquarium-collection.js';
 import {buildAntiquariumEntrance} from './antiquarium-entrance.js';
+import {buildAntiquariumInteriorTimber} from './antiquarium-interior-timber.js';
 import {inscriptionTexture} from './antiquarium-inscription.js';
 
 const region='san-fernando';
@@ -156,6 +157,7 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     const v0=depth(0)*t,v1=depth(length)*t;
     beam('gallery-timber',[0,roofY(v0)-.19,v0],[length,roofY(v1)-.19,v1],.14,.15,.85);
   }
+  buildAntiquariumInteriorTimber({box,beam,length,depth,roofY});
   for(const end of [.035,.973]){
     const u=length*end,d=depth(u);
     for(const v of [d*.19,d*.82])box('panel-clay',u,1.32,v,.11,2.55,d*.29,.94);

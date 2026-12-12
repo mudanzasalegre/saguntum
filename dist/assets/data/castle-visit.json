@@ -2373,7 +2373,7 @@
         }
       ],
       "lookFor": "En la segunda línea de la dedicatoria a Verano puedes reconocer VERANO. Busca debajo las abreviaturas de sus cargos.",
-      "modelNote": "La vista de la Red de Juderías permite reconocer el pasillo, los soportes laterales y la ventana del fondo. Los cinco epígrafes romanos identificados tienen referencias propias. La colocación de las piezas y los demás fragmentos interpretan el montaje fotografiado.",
+      "modelNote": "La vista de la Red de Juderías permite reconocer el pasillo, los soportes laterales y la ventana del fondo. Los cinco epígrafes romanos identificados tienen referencias propias. La colocación de las piezas y los demás fragmentos interpretan el montaje fotografiado. La ventana de poniente distingue el marco de madera con travesaño, separado de la reja. Bajo las vigas se leen las tornapuntas del lado del muro de piedra; la distribución y sección de sus piezas se interpretan, no se han medido.",
       "sourceIds": [
         "antiquarium-veranus",
         "uc3m-isis-2018",
@@ -2430,6 +2430,17 @@
             "alt": "Placa de caliza con cinco líneas inscritas. La primera comienza con el nombre de Publio Clodio Déutero.",
             "caption": "Publio Clodio Déutero mandó preparar en vida esta placa para sí, para Cornelia Cytheris y para Fabia Calliste. HEp 18, n.º 448.",
             "url": "https://commons.wikimedia.org/wiki/File:Inscripci%C3%B3n_funeraria_de_Lucio_Bebio_Pardo.jpg"
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/antiquarium-carpinteria.webp",
+            "width": 980,
+            "height": 479,
+            "kind": "diagram",
+            "dateLabel": "12 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-antiquarium-carpinteria.md",
+            "alt": "Comparación del interior del Antiquarium: se añaden el marco partido de la ventana del fondo y soportes diagonales de madera a la izquierda.",
+            "caption": "Modelo mirando a poniente. El marco se lee por dentro de la reja y las diagonales enlazan las vigas con el muro. No cambia la ventana ni el recorrido."
           }
         ],
         "moreLabel": "Ver el detalle de Verano y la placa de Déutero",
@@ -2443,6 +2454,11 @@
             "label": "Nave del Antiquarium · diciembre de 2021",
             "url": "https://s0.wklcdn.com/image_43/1302911/90374013/59018286.400x300.jpg",
             "note": "reydepikas, Wikiloc. Firme oscuro, bancos laterales e iluminación de la sala."
+          },
+          {
+            "label": "Ver vigas, tornapuntas y ventana de la sala · agosto de 2017",
+            "url": "https://www.flickr.com/photos/25831000@N08/39021336812/",
+            "note": "Xavier de Jauréguiberry, foto del 23 de agosto de 2017. La longitud de la sala permite ver los apoyos triangulares sobre el muro y, al fondo, la ventana partida. Se enlaza la foto del autor."
           }
         ]
       },
