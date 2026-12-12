@@ -236,7 +236,8 @@
         "archivo-obras-xix",
         "foto-laurent-1870",
         "foto-ricsol-2022",
-        "foto-panorama-castell-2014-mike"
+        "foto-panorama-castell-2014-mike",
+        "bivaldi-jh3-449"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -260,6 +261,20 @@
             "alt": "Panorámica con recintos escalonados, lienzos de muralla y pinos en la ladera.",
             "caption": "Panorámica de 2014: la cresta sube por escalones y los distintos recintos no forman una sola muralla a la misma altura. El primer término incluye parte de la Plaça d’Armes.",
             "adaptation": "Conversión a WebP de 1440 × 477, sin recorte ni retoque. Se mantiene la licencia."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/panorama-castillo-ebp.webp",
+            "width": 1040,
+            "height": 655,
+            "kind": "archive",
+            "author": "Anónimo; edición E.B.P. (Enrique Bort) · Biblioteca Valenciana Nicolau Primitiu",
+            "dateLabel": "Anterior a 1911 según el catálogo",
+            "alt": "Postal antigua con la cresta del Castillo al fondo, murallas a ambos lados de la ladera y una cubierta en primer término.",
+            "caption": "La cresta fortificada y los dos lienzos que bajan por la ladera se ven juntos. En primer término queda una cubierta que ayuda a leer la escala de la imagen. El catálogo indica «1911 a. de» para la edición, no una fecha de toma.",
+            "url": "https://bivaldi.gva.es/es/catalogo_imagenes/grupo.do?path=1015584",
+            "license": "Dominio público (PDM)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "adaptation": "Digitalización de BIVALDI, JH3/449. Reducción y conversión a WebP de ancho 1040 px, sin recorte ni retoque."
           }
         ],
         "archiveLinks": [
@@ -335,7 +350,8 @@
         "ayto-2026",
         "ayto-caminos-2025",
         "foto-gomez-duran-1908",
-        "foto-porton-armas-2025"
+        "foto-porton-armas-2025",
+        "bivaldi-jh4-387"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -359,6 +375,20 @@
             "alt": "Entrada antigua del castillo en blanco y negro, con arco de piedra sobre un paso profundo.",
             "caption": "La entrada antigua, publicada en Ilustració Catalana (n.º 254, Hemeroteca Digital de la BNE). El arco histórico no corresponde al paso occidental abierto al cielo que se representa aquí.",
             "adaptation": "Conversión a WebP de 708 × 518, sin recorte ni retoque."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/puente-levadizo-crumiere.webp",
+            "width": 1040,
+            "height": 683,
+            "kind": "archive",
+            "author": "Anónimo; edición de L. Crumière · Biblioteca Valenciana Nicolau Primitiu",
+            "dateLabel": "Sin fecha en el catálogo",
+            "alt": "Postal frontal del puente levadizo con cadenas, brazos de madera y dos hojas de madera bajo el arco, con una persona al lado.",
+            "caption": "La toma frontal deja ver las dos cadenas, los brazos y el cierre de madera. Es el antiguo puente levadizo: no lo confundas con el umbral abierto al cielo que se representa hoy junto al Museo Militar ni con Almenara.",
+            "url": "https://bivaldi.gva.es/es/catalogo_imagenes/grupo.do?path=1015688",
+            "license": "Dominio público (PDM)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "adaptation": "Digitalización de BIVALDI, JH4/387. Reducción y conversión a WebP de ancho 1040 px, sin recorte ni retoque."
           }
         ],
         "archiveLinks": [
@@ -1200,6 +1230,14 @@
             "bivaldi-jh4-388"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Una postal antigua de Crumière permite ver la Puerta de Almenara al fondo y la entrada del puente levadizo en primer término. Son dos estructuras distintas.",
+          "sourceIds": [
+            "bivaldi-jh4-372",
+            "bivaldi-jh4-387"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Mira los dos óculos de tres lóbulos y atraviesa el paso para localizar el arco interior rebajado y sus tres aberturas estrechas. Desde el reverso, reconoce la escalera lateral, las bases ataludadas y la diferencia de altura entre los cuerpos. Desde Armas, la grava termina antes del arco y el firme se abre en una plataforma clara. Ya dentro, busca la hoja con dos tablones de distinto ancho, bastidor y una cerradura baja. Al salir por el arco bajo, el firme gira suavemente y se ensancha en el cruce hacia la plaza de Almenara. Mira también hacia arriba: el aparejo de ladrillo acompaña la curva de la bóveda sin cambiar de dirección al acercarse a la clave.",
@@ -1214,7 +1252,9 @@
         "almenara-restoration-2017",
         "foto-castillo-almenara-2014-mike",
         "icv-valencia-rgb-2025",
-        "segipsa-sagunt-2025"
+        "segipsa-sagunt-2025",
+        "bivaldi-jh4-372",
+        "bivaldi-jh4-387"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -1265,6 +1305,20 @@
             "alt": "Comparativa virtual de la bóveda de la Puerta de Almenara, con las hiladas más continuas al seguir la curvatura.",
             "caption": "Comparativa del interior del modelo con el mismo encuadre. Cambia el aparejo visible, no la bóveda ni el itinerario.",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/art.pablo_perales-1.pdf#page=5"
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/almenara-y-puente-crumiere.webp",
+            "width": 1040,
+            "height": 690,
+            "kind": "archive",
+            "author": "Fotógrafo no identificado; edición de L. Crumière · Biblioteca Valenciana Nicolau Primitiu",
+            "dateLabel": "Sin fecha en el catálogo",
+            "alt": "Postal del castillo con la Puerta de Almenara de dos óculos al fondo y la antigua entrada levadiza en primer término.",
+            "caption": "Una misma vista distingue dos puertas: Almenara, con arco apuntado y dos óculos al fondo, y la entrada del puente levadizo abajo, en primer término. Las cubiertas intermedias no se restituyen en la maqueta actual.",
+            "url": "https://bivaldi.gva.es/es/catalogo_imagenes/grupo.do?path=1015685",
+            "license": "Dominio público (PDM)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "adaptation": "Digitalización de BIVALDI, JH4/372. Reducción y conversión a WebP de ancho 1040 px, sin recorte ni retoque."
           }
         ],
         "archiveLinks": [
@@ -4737,6 +4791,37 @@
       "note": "Arse 44, pp. 135 y 145–147. Plano del conjunto, restos de ambas escaleras y medidas del acceso oriental. La imagen se enlaza.",
       "locator": "Arse 44, pp. 135 y 145–147 (PDF 7 y 17–19).",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "bivaldi-jh3-449",
+      "title": "Castillo: Sagunto (Valencia) · postal n.º 53",
+      "author": "Anónimo; edición E.B.P. (Enrique Bort) · Biblioteca Valenciana Nicolau Primitiu",
+      "url": "https://bivaldi.gva.es/es/consulta/registro.cmd?id=9068",
+      "type": "postal histórica",
+      "year": "antes de 1911",
+      "locator": "BV José Huguet, JH3/449; BIVALDI.",
+      "accessed": "2026-12-12",
+      "note": "Anterior a 1911 según el catálogo. La ficha identifica la copia digital con la marca de dominio público. No aporta cotas ni certifica el estado actual."
+    },
+    {
+      "id": "bivaldi-jh4-372",
+      "title": "Castillo de Sagunto · Alrededores de Valencia, 5",
+      "author": "Fotógrafo no identificado; edición de L. Crumière · Biblioteca Valenciana Nicolau Primitiu",
+      "url": "https://bivaldi.gva.es/es/consulta/registro.cmd?id=9131",
+      "type": "postal histórica",
+      "locator": "BV José Huguet, JH4/372; BIVALDI.",
+      "accessed": "2026-12-12",
+      "note": "Sin fecha en el catálogo. La ficha identifica la copia digital con la marca de dominio público. No aporta cotas ni certifica el estado actual."
+    },
+    {
+      "id": "bivaldi-jh4-387",
+      "title": "Puente Levadizo: Sagunto · Alrededores de Valencia, 26",
+      "author": "Anónimo; edición de L. Crumière · Biblioteca Valenciana Nicolau Primitiu",
+      "url": "https://bivaldi.gva.es/es/consulta/registro.cmd?id=9134",
+      "type": "postal histórica",
+      "locator": "BV José Huguet, JH4/387; BIVALDI.",
+      "accessed": "2026-12-12",
+      "note": "Sin fecha en el catálogo. La ficha identifica la copia digital con la marca de dominio público. No aporta cotas ni certifica el estado actual."
     }
   ],
   "methodology": [
