@@ -1,3 +1,4 @@
+import {addTabernaeLowTraces} from './castle-forum-tabernae-traces.js';
 import {buildTempleDryStoneCrown} from './castle-temple-dry-stone.js';
 
 // Surviving forum fabric, not a restitution of the Augustan buildings.
@@ -266,6 +267,8 @@ export function buildForum({THREE,batch,keyFor,project,heightAt,qa,stats,detail=
     block('curia',p.x,bottom,p.z,f.w,f.h,.48,curiaYaw,801+i*37,'forum-grey-limestone',f.leanTop??0);
     qa.forum.fragments.push({id:'bloque-inscripcion-'+(i+1),type:'displayed-inscription-block-shape',x:p.x,z:p.z,bottom,top:bottom+f.h,letteringRecreated:false,originalRomanPositionClaimed:false,placement:'photographic-cluster-estimate',leanTopLocalV:f.leanTop??0,leanConfidence:f.leanTop?'photographic-interpretation':null});
   }
+
+  addTabernaeLowTraces({block,heightAt,qa,detail});
 
   // A few specifically grouped fragments at the western excavation edge keep
   // the otherwise open forecourt clear. No random field of decorative rubble.
