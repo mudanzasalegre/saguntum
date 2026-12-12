@@ -4,6 +4,7 @@ import {towerFocus,centralBounds,isRefectorioPerimeter} from './castle-refectori
 import {buildCiudadela,CIUDADELA_REPLACED_WALL_IDS} from './castle-ciudadela.js';
 import {buildSanFernando,SAN_FERNANDO_REPLACED_WALL_IDS,isSanFernandoPerimeterSegment} from './castle-san-fernando.js';
 import {buildDosMayoStores} from './castle-dos-mayo-almacenes.js';
+import {buildDosMayoGravel,replacesDosMayoGravel,bindDosMayoGravel} from './castle-dos-mayo-recorrido.js';
 import {WEST_MAP_EXCLUSIONS} from './castle-west-plan.js';
 import {buildWestRock} from './castle-west-rock.js';
 import {westView} from './castle-west-views.js';
@@ -323,6 +324,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   const line=road.coordinates.map(c=>project(...c)),width=road.id==='82898197'?2.9:road.id==='733408113'?1.35:road.id==='733215257'?2.4:road.kind==='steps'?1.25:road.surface==='paved'?2.5:2.05;
   const forumLimit=installForum2025Path({road,project,heightAt,conformingPolygon,batch,keyFor,qa,stats});
   for(let k=0;k<Math.min(line.length-1,forumLimit);k++){
+   if(replacesDosMayoGravel(road.id,road.coordinates,k))continue;
    const a=line[k],b=line[k+1],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.1)continue;const nx=-dz/l,nz=dx/l,n=Math.ceil(l/1.1);
    for(let i=0;i<n;i++){
     const t=i/n,u=(i+1)/n,ax=a.x+dx*t,az=a.z+dz*t,bx=a.x+dx*u,bz=a.z+dz*u,cx=(ax+bx)/2,cz=(az+bz)/2;
@@ -517,8 +519,10 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  buildCiudadela(westBuild);
  buildSanFernando(westBuild);
  buildDosMayoStores(westBuild);
+ buildDosMayoGravel(westBuild);
  buildWestRock(westBuild);
  const resources=batch.finish(group);
+ const bindRoadGround=bindDosMayoGravel(group,heightAt);
  for(const exhibit of museum.exhibits.filter(h=>h.face))attachInscription(THREE,group,resources,exhibit.id,exhibit.face.map(museum.point));
  qa.antiquarium={floor:museum.floor,length:museum.length,exhibits:museum.exhibits.map(h=>h.id),cameras:museum.views};
  for(const mesh of group.children)if(mesh.isMesh){const d=mesh.userData;
@@ -601,6 +605,6 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  }
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';applyMaterials();return readingMode;}
  stats.triangles=0;stats.meshes=0;group.traverse(o=>{if(o.isMesh){stats.meshes++;stats.triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;}});
- group.userData={id:'castle',label:'Castillo de Sagunto',interpretation:true,cartographicOutline:true,currentMasks:east.currentMasks,vegetationExclusions:[centralBounds.map(c=>project(...c)),...east.vegetationExclusions,...WEST_MAP_EXCLUSIONS.map(poly=>poly.map(c=>project(...c)))],visit:{focuses,regions,bounds,stats,selectFocus,setReadingMode,getState:()=>({selected,readingMode}),qa,plan:{east:east.qa}},ownedResources:{materials:resources.materials,textures:resources.textures},metadata:{plan:'Mapped present-day footprints and walls; eastern crujias, interior remains, Daoiz chamber and descending Tres Castellets curtain registered to OSM/PNOA',fabric:'Surviving temple foundations distinguished from restitutions; three curia steps and fragment groups; thin Almenara facade with chamber, rear arch and physical openings; eastern roofless crujias with physical doorways, two-level northern wall walk and longitudinal stair; joined round tower with blocked exterior arch; low hollow Daoiz machine-gun position; mapped descending Tres Castellets wall and existing portillos; differentiated interior remains',west:'San Fernando west curtain, postern and access ramp; Ciudadela ditch, curved bastion, visible magazines, ruined rooms and optical tower. Ground derived from ICV 2015 LiDAR MDT01.',elevations:'Wall elevations approximate from photographs; footprints mapped; telegraph width 5.7 m from IPCE inventory; no complete historical reconstruction',cisternaNorte:'Sector focus only; no invented footprint',selection:'Camera itinerary; not a walking accessibility route'}};
+ group.userData={id:'castle',label:'Castillo de Sagunto',interpretation:true,cartographicOutline:true,currentMasks:east.currentMasks,vegetationExclusions:[centralBounds.map(c=>project(...c)),...east.vegetationExclusions,...WEST_MAP_EXCLUSIONS.map(poly=>poly.map(c=>project(...c)))],visit:{focuses,regions,bounds,stats,bindGround:bindRoadGround,selectFocus,setReadingMode,getState:()=>({selected,readingMode}),qa,plan:{east:east.qa}},ownedResources:{materials:resources.materials,textures:resources.textures},metadata:{plan:'Mapped present-day footprints and walls; eastern crujias, interior remains, Daoiz chamber and descending Tres Castellets curtain registered to OSM/PNOA',fabric:'Surviving temple foundations distinguished from restitutions; three curia steps and fragment groups; thin Almenara facade with chamber, rear arch and physical openings; eastern roofless crujias with physical doorways, two-level northern wall walk and longitudinal stair; joined round tower with blocked exterior arch; low hollow Daoiz machine-gun position; mapped descending Tres Castellets wall and existing portillos; differentiated interior remains',west:'San Fernando west curtain, postern and access ramp; Ciudadela ditch, curved bastion, visible magazines, ruined rooms and optical tower. Ground derived from ICV 2015 LiDAR MDT01.',elevations:'Wall elevations approximate from photographs; footprints mapped; telegraph width 5.7 m from IPCE inventory; no complete historical reconstruction',cisternaNorte:'Sector focus only; no invented footprint',selection:'Camera itinerary; not a walking accessibility route'}};
  return group;
 }
