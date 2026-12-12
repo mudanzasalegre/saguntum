@@ -516,6 +516,17 @@
             "alt": "Modelo aislado del rellano rectangular de 3,21 por 2,42 metros, con suelo en bandas y barandilla rojiza en tres lados; abierto hacia la escalera.",
             "caption": "Rellano exterior al Foro. La maqueta explica su planta y el borde protegido; no reproduce un desnivel medido en obra ni abre un paso en el Simulador.",
             "adaptation": "Maqueta propia a partir de las cotas del proyecto, contrastada en planta con PNOA. No se reprodujeron el plano ni la foto municipal."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/foro-z01-niveles.webp",
+            "width": 1080,
+            "height": 728,
+            "kind": "diagram",
+            "dateLabel": "Proyecto de septiembre de 2023",
+            "author": "Saguntum · Atlas vivo, a partir de EP.02–03, Javier Hidalgo Mora",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-foro-z01-cotas.md",
+            "alt": "Tres niveles relativos de la escalera exterior del Foro: Carrer Vell a cero, mirador a cuatro metros y escalera existente a trece metros y setenta y ocho centímetros.",
+            "caption": "Tres cotas relativas del proyecto. La foto de enero de 2026 permite reconocer el rellano de madera y la escalera de piedra, pero no mide la altura final de entrega."
           }
         ],
         "archiveLinks": [
@@ -538,6 +549,11 @@
             "label": "Consultar la planta y sección del rellano exterior",
             "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC/d4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq/r%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa/AEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2",
             "note": "Javier Hidalgo Mora, septiembre de 2023, EP.02 y EP.03 (pp. 2–3). Los dibujos son de proyecto; las cotas exactas de la obra terminada no se deducen de la fotografía."
+          },
+          {
+            "label": "Ver la escalera desde arriba, hacia Carrer Vell · enero de 2026",
+            "url": "https://aytosagunto.es/media/qsmf2trj/c3pb_img_6394_retoc.jpg?width=850",
+            "note": "Ayuntamiento de Sagunto, publicado el 13 de enero de 2026, durante las obras. Se distinguen la madera y la escalera de piedra en el mismo recorrido. Sin cota final ni condición de acceso."
           }
         ]
       }
