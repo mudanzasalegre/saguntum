@@ -258,13 +258,22 @@
         -0.277215,
         39.675965
       ],
-      "intro": "La entrada reúne una puerta de la fortaleza, el antiguo Museo Militar y restos del extremo de la basílica romana. Acércate a sus encuentros para distinguir ruinas bajas, edificios todavía en pie y caminos acondicionados.",
-      "narrative": "La entrada reúne una puerta de la fortaleza, el antiguo Museo Militar y restos del extremo de la basílica romana. Acércate a sus encuentros para distinguir ruinas bajas, edificios todavía en pie y caminos acondicionados.",
+      "intro": "Este umbral al oeste del foro desembocaba en la Plaza de Armas, junto al antiguo Museo Militar. No es el acceso por el torreón y el Centro de Visitantes ni la antigua puerta levadiza de la fotografía de 1908.",
+      "narrative": "Este umbral al oeste del foro desembocaba en la Plaza de Armas, junto al antiguo Museo Militar. No es el acceso por el torreón y el Centro de Visitantes ni la antigua puerta levadiza de la fotografía de 1908.",
       "facts": [
         {
-          "text": "La entrada principal se abre al oeste del foro, en la Plaza de Armas.",
+          "text": "El Plan Director documentó el antiguo acceso habitual junto al Museo Militar. La imagen de mayo de 2025 muestra el cierre opaco en un paso sin cubierta.",
           "sourceIds": [
-            "plan-director-2000"
+            "plan-director-2000",
+            "foto-porton-armas-2025"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Entre 2006 y 2010 se preparó el proyecto de otro acceso, junto al Centro de Visitantes. Es distinto del umbral representado aquí.",
+          "sourceIds": [
+            "arse-obras-2019",
+            "foto-porton-armas-2025"
           ],
           "confidence": "documented"
         },
@@ -290,15 +299,16 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Relaciona el portal de entrada, el frente del antiguo museo y los restos de la basílica. Después sigue el itinerario que cruza Armas hacia el interior.",
-      "modelNote": "El edificio del siglo XX se diferencia de las ruinas. Los recorridos virtuales no certifican la apertura física de cada estancia.",
+      "lookFor": "Fíjate en el portón oscuro al aire libre, entre un pretil bajo y una fábrica más alta. El antiguo Museo Militar y los restos de la basílica quedan hacia la Plaza de Armas.",
+      "modelNote": "Esta visualización distingue las puertas de distintas épocas. El portón reproduce lo visible en mayo de 2025, con cotas estimadas. No indica si el paso está abierto en la actualidad.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
         "ivc-2026",
         "ayto-2026",
         "ayto-caminos-2025",
-        "foto-gomez-duran-1908"
+        "foto-gomez-duran-1908",
+        "foto-porton-armas-2025"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -320,15 +330,25 @@
             "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
             "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_-_1908_-_Porta.jpg",
             "alt": "Entrada antigua del castillo en blanco y negro, con arco de piedra sobre un paso profundo.",
-            "caption": "La entrada antigua, publicada en Ilustració Catalana (n.º 254, Hemeroteca Digital de la BNE). No muestra el vano rectangular documentado en 2025.",
+            "caption": "La entrada antigua, publicada en Ilustració Catalana (n.º 254, Hemeroteca Digital de la BNE). El arco histórico no corresponde al paso occidental abierto al cielo que se representa aquí.",
             "adaptation": "Conversión a WebP de 708 × 518, sin recorte ni retoque."
           }
         ],
         "archiveLinks": [
           {
-            "label": "Umbral y edificio de recepción · mayo de 2025",
+            "label": "Portón occidental de la Plaza de Armas · mayo de 2025",
+            "url": "https://s1.wklcdn.com/image_262/7868035/214628692/130265659.700x525.jpg",
+            "note": "Ana 78, Wikiloc. Se aprecia el cierre oscuro al aire libre, entre dos muros a distinta altura."
+          },
+          {
+            "label": "Umbral occidental y rejas anteriores · enero de 2015",
+            "url": "https://castillodesagunto.blogspot.com/2015/01/el-castillo-ayer-y-hoy-ii.html",
+            "note": "Murbiter. La toma exterior y la vista alta muestran el umbral occidental sin cubrición. El cierre de 2025 es visualmente distinto."
+          },
+          {
+            "label": "Otro acceso: umbral junto al Centro de Visitantes · mayo de 2025",
             "url": "https://s2.wklcdn.com/image_262/7868035/214628694/130265717.400x300.jpg",
-            "note": "Ana 78, Wikiloc. Se distinguen el hueco rectangular del muro, la barandilla y parte del edificio contiguo. Es una vista de mayo de 2025, no una comprobación del paso actual."
+            "note": "Ana 78, Wikiloc. Se distinguen un vano rectangular, una barandilla y el edificio contiguo. No es el portón occidental junto al antiguo Museo Militar."
           },
           {
             "label": "Postal del puente levadizo y la entrada antigua",
@@ -3376,6 +3396,17 @@
       "type": "fotografía de visita",
       "year": 2025,
       "locator": "Punto «Antiquari epigrafic Castell de Sagunt», imágenes de la fachada. Recorrido de noviembre de 2025; no certifica el estado actual."
+    },
+    {
+      "id": "foto-porton-armas-2025",
+      "title": "Cierre occidental de la Plaza de Armas",
+      "author": "Ana 78 / Wikiloc",
+      "url": "https://s1.wklcdn.com/image_262/7868035/214628692/130265659.700x525.jpg",
+      "type": "fotografía de contraste",
+      "year": 2025,
+      "accessed": "2026-12-12",
+      "locator": "Parada «Puerta secundaria», ruta Castillo y teatro romano, Sagunto, mayo de 2025.",
+      "note": "Muestra el cierre oscuro entre dos muros de altura diferente, sin dintel ni arco encima."
     }
   ],
   "methodology": [

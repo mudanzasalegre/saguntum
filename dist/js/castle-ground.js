@@ -9,6 +9,7 @@ import {ALMENARA_SPEC} from './castle-almenara.js';
 import {createEastGround} from './castle-east-ground.js';
 import {createCentralGround} from './castle-refectorio-ground.js';
 import {createWestGround} from './castle-west-ground.js';
+import {createArmasThresholdGrade} from './castle-armas-umbral.js';
 
 export const castleForumCoordinates=FORUM_SURFACE_DEFS.find(p=>p.id==='foro').coordinates;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -79,7 +80,8 @@ export function createCastleGround({project,heightAt}){
  // points to recognise a final mesh without re-grading those banks.
  probes.push(...east.probes.filter(p=>sectors.every(sector=>polygonDistance(p.x,p.z,sector.polygon)>margin+2)));
  const pregraded=probes.every(p=>Math.abs(heightAt(p.x,p.z)-grade(p.x,p.z,heightAt(p.x,p.z)))<.16);
- const surfaceHeight=(x,z,raw=heightAt(x,z))=>central.grade(x,z,west.grade(x,z,pregraded?raw:grade(x,z,raw)));
+ const armasGrade=createArmasThresholdGrade(project,heightAt);
+ const surfaceHeight=(x,z,raw=heightAt(x,z))=>armasGrade.grade(x,z,central.grade(x,z,west.grade(x,z,pregraded?raw:grade(x,z,raw))));
  const sample=(x,z)=>surfaceHeight(x,z,heightAt(x,z));
  return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight,sample,east,west,
   almenara:{...gp,yaw,frontLevel,rearRise,depth,approach,departure,halfWidth:gateHalf,profile:gateProfile,world:gateWorld},
