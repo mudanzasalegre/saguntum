@@ -834,8 +834,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Mira los dos óculos de tres lóbulos y atraviesa el paso para localizar el arco interior rebajado y sus tres aberturas estrechas. Desde el reverso, reconoce la escalera lateral, las bases ataludadas y la diferencia de altura entre los cuerpos.",
-      "modelNote": "La forma se contrasta con fotografías de ambas caras, la postal de BIVALDI y documentación de restauración. Espesores, altura, asimetría y pendiente del paso son aproximaciones; la postal sin fecha no se rotula como un estado actual.",
+      "lookFor": "Mira los dos óculos de tres lóbulos y atraviesa el paso para localizar el arco interior rebajado y sus tres aberturas estrechas. Desde el reverso, reconoce la escalera lateral, las bases ataludadas y la diferencia de altura entre los cuerpos. Desde Armas, la grava termina antes del arco y el firme se abre en una plataforma clara.",
+      "modelNote": "La forma se contrasta con fotografías de ambas caras, la postal de BIVALDI y documentación de restauración. Espesores, altura, asimetría y pendiente del paso son aproximaciones; la postal sin fecha no se rotula como un estado actual. En el lado de Armas se distingue el ensanche de firme claro antes del arco, visible en la foto de SEGIPSA y en la ortofoto del ICV. No se fija su material exacto ni una cota levantada.",
       "sourceIds": [
         "plan-director-2000",
         "alfoldy-baebii-1977",
@@ -844,7 +844,9 @@
         "foto-ricsol-2022",
         "bivaldi-jh4-388",
         "almenara-restoration-2017",
-        "foto-castillo-almenara-2014-mike"
+        "foto-castillo-almenara-2014-mike",
+        "icv-valencia-rgb-2025",
+        "segipsa-sagunt-2025"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -896,6 +898,11 @@
             "label": "Fotografías municipales de la consolidación de 2017",
             "url": "https://aytosagunto.es/es/actualidad/las-obras-de-la-puerta-de-almenara-estan-finalizando/",
             "note": "Arco, óculos y bóveda durante la intervención."
+          },
+          {
+            "label": "La plataforma clara vista desde la plaza de Armas",
+            "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-6-scaled.jpg",
+            "note": "Encuadre de la intervención: el portal y su aproximación se ven a la derecha. Foto enlazada."
           }
         ]
       }

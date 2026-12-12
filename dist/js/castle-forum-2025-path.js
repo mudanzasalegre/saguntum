@@ -9,7 +9,7 @@ const bbox=[-.27760,39.67542,-.27570,39.67657],imageSize=[1350,1060];
 const marks=[
  [621,924,2.05],[634,899,2.43],[650,867,2.55],[683,742,2.75],
  [708,670,2.82],[853,636,2.98],[840,533,2.60],[827,429,2.54],
- [868,415,2.74],[909,388,2.73],[923,345,2.76],[940,329,2.40]
+ [868,415,2.74],[909,388,3.10],[923,345,3.38],[940,329,2.40]
 ];
 const start=[-.2767255,39.6755683],end=[-.2762767,39.6762128];
 const span=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
@@ -63,7 +63,7 @@ export function installForum2025Path({road,project,heightAt,conformingPolygon,ba
  }
  let gradedFaces=0,maxLocalFillM=0;
  const filled=[];
- function localStrip(quad){
+ function localStrip(quad,paving){
   const [a,b,c,d]=quad,n=Math.max(2,Math.ceil(Math.max(span(a,b),span(d,c))/.19)),m=16;
   const grid=Array.from({length:n+1},(_,i)=>{
    const west=mix(a,b,i/n),east=mix(d,c,i/n);
@@ -80,7 +80,7 @@ export function installForum2025Path({road,project,heightAt,conformingPolygon,ba
    if(sign>0)face(out,a,d,c,b);else face(out,a,b,c,d);
    gradedFaces+=2;
   }
-  batch.raw(keyFor('armas',component,'modern','forum-gravel'),out,.97);
+  batch.raw(keyFor('armas',paving.component,'modern',paving.kind),out,.97);
  }
 
  for(let i=1;i<pts.length;i++){
@@ -89,7 +89,10 @@ export function installForum2025Path({road,project,heightAt,conformingPolygon,ba
    const a=j/n,b=(j+1)/n;
    const q=[mix(west[i-1],west[i],a),mix(west[i-1],west[i],b),mix(east[i-1],east[i],b),mix(east[i-1],east[i],a)];
    const mid=mix(mix(q[0],q[1],.5),mix(q[2],q[3],.5),.5);
-   if(span(mid,join)<radius+2.2)localStrip(q);else conformingPolygon(q,floor);
+   // The final approach has a directly observed pale landing. Preserve the
+   // same walkable mesh and local grade across the seam with the gravel.
+   const paving=i>=10?{...floor,component:'almenara-antepuerta-clara',kind:'worn-ashlar'}:floor;
+   if(span(mid,join)<radius+2.2)localStrip(q,paving);else conformingPolygon(q,paving);
   }
  }
  const rails=[];
@@ -100,7 +103,7 @@ export function installForum2025Path({road,project,heightAt,conformingPolygon,ba
    for(let j=0;j<n;j++){
     // The visually identified strip begins inside the crossing and stops
     // short of the gate threshold; do not extend the metal into the vault.
-    if(i===0&&j<n*.6||i===inner.length-2&&j>=n*.36)continue;
+    if(i===0&&j<n*.6||i>=9)continue;
     const a=mix(inner[i],inner[i+1],j/n),b=mix(inner[i],inner[i+1],(j+1)/n),c=mix(outer[i],outer[i+1],(j+1)/n),d=mix(outer[i],outer[i+1],j/n);
     const pt=(q,h)=>[q.x,baseAt(q)+h,q.z],h=top+borderRaise,l=.098;
     const support=q=>[q.x,heightAt(q.x,q.z)+l,q.z];
