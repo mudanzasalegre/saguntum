@@ -323,7 +323,7 @@
         }
       ],
       "lookFor": "Busca la luz al fondo del paso y la superposición de bóveda, plataforma y gradas. En Fuentes puedes abrir la postal fechada hacia 1920.",
-      "modelNote": "Los pasos son huecos de la geometría. La postal muestra un estado histórico concreto; no fija por sí sola la forma romana original ni los accesos autorizados hoy.",
+      "modelNote": "Los pasos son huecos de la geometría. La postal muestra un estado histórico concreto; no fija por sí sola la forma romana original ni los accesos autorizados hoy. En la vista anterior a la reforma, el aditus oeste distingue el hombro bajo del graderío, de piedra irregular, de las hiladas más ordenadas junto al vano alto y al pie. Los tonos y las juntas se interpretan, no se han medido pieza a pieza.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-portaceli-1993",
@@ -369,7 +369,7 @@
           {
             "label": "Aditus este y oeste antes de la reforma · lámina V",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20",
-            "note": "La foto superior corresponde al lado este; la inferior, al oeste. La publicación es de 1979; no se atribuye aquí un año de toma exacto."
+            "note": "Arriba, aditus este. Abajo, aditus oeste: compara la piedra irregular junto al graderío y las hiladas rectas frente al vano alto. La lámina se publicó en 1979; no se conoce el año exacto de las tomas."
           },
           {
             "label": "Alzado de los arcos y la cávea antes de la reforma · sección C",
@@ -2934,7 +2934,7 @@
     {
       "label": "Aditus este y oeste antes de la reforma · lámina V",
       "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20",
-      "note": "Lámina V, p. 20 del PDF"
+      "note": "Arriba, aditus este. Abajo, aditus oeste: compara la piedra irregular junto al graderío y las hiladas rectas frente al vano alto. La lámina se publicó en 1979; no se conoce el año exacto de las tomas."
     },
     {
       "label": "Ver el Teatro desde poniente antes de la reforma",

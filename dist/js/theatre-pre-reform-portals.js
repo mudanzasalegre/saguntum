@@ -79,6 +79,45 @@ function eastFabricTexture(){
  const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
 }
 
+
+// Lower photograph of Almagro's plate V, reconciled with section C:
+// irregular fabric on the stepped shoulder; tighter, straighter joints
+// below and beside the high slit. The transition and colours are readings.
+const WEST_FABRIC_EXTENT=Object.freeze({x0:24.6,x1:36.0,y0:.25,y1:14.60});
+function westFabricTexture(){
+ if(typeof document==='undefined')return null;
+ const n=512,canvas=document.createElement('canvas');canvas.width=canvas.height=n;
+ const {x0,x1,y0,y1}=WEST_FABRIC_EXTENT;
+ const c=canvas.getContext('2d'),sx=n/(x1-x0),sy=n/(y1-y0);
+ let seed=1530972;
+ const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ const smooth=(lo,hi,x)=>{const a=Math.max(0,Math.min(1,(x-lo)/(hi-lo)));return a*a*(3-2*a);};
+ c.fillStyle='#938979';c.fillRect(0,0,n,n);
+ for(let y=-7;y<n;y+=sy*.26){
+  let x=-sx*(.21+rand()*.31);
+  while(x<n){
+   const X=x0+(x+7)/sx,Y=y1-y/sy;
+   const ordered=Math.max(smooth(31.3,33.2,X+Math.sin(Y*.51)*.24),1-smooth(2.40,4.0,Y));
+   const rough=1-ordered,w=sx*(.31+rand()*(.40+.17*rough)),h=sy*.26;
+   const s=1+rand()*2.2*rough;
+   const v=145+Math.round(30*ordered+(rand()-.48)*(31+rough*22));
+   c.fillStyle='rgb('+v+','+(v-7-Math.round(rough*5))+','+(v-16-Math.round(rough*8))+')';
+   c.beginPath();c.moveTo(x+.7+rand()*rough,y+s);
+   c.lineTo(x+w*.38,y+1+rough*rand()*2.7);c.lineTo(x+w-.9,y+1+rough*rand()*3);
+   c.lineTo(x+w-.9-rough*2.7,y+h-1-rough*rand()*2.2);c.lineTo(x+w*.50,y+h-.75-rough*rand()*2.8);
+   c.lineTo(x+1+rough*rand()*2.1,y+h-1.6);c.closePath();c.fill();
+   c.fillStyle='rgba(232,222,204,.19)';c.fillRect(x+w*.19,y+s+.5,w*.53,.66);
+   x+=w;
+  }
+ }
+ for(let i=0;i<7200;i++){
+  const x=rand()*n,y=rand()*n,z=rand();
+  c.fillStyle=z<.64?'rgba(75,63,51,.10)':'rgba(220,212,190,.16)';
+  c.fillRect(x,y,.5+z*1.6,.5+rand()*1.35);
+ }
+ const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
+}
+
 export function createPreReformTheatrePortals(){
  const g=new T.Group();g.name='Teatro anterior a 1990 · alzado preliminar de los aditus';
  const map=mortarTexture();
@@ -87,6 +126,9 @@ export function createPreReformTheatrePortals(){
  const eastMap=eastFabricTexture();
  const eastStone=new T.MeshStandardMaterial({color:eastMap?'#e4d7c1':'#a39986',map:eastMap,bumpMap:eastMap,bumpScale:.015,roughness:1,vertexColors:true});
  if(eastMap)eastStone.addEventListener('dispose',()=>eastMap.dispose());
+ const westMap=westFabricTexture();
+ const westStone=westMap?new T.MeshStandardMaterial({color:'#e4dbcb',map:westMap,bumpMap:westMap,bumpScale:.018,roughness:1,vertexColors:true}):stone;
+ if(westMap)westStone.addEventListener('dispose',()=>westMap.dispose());
  // Faces in Almagro's section C, calibrated on its 0–30 m scale.
  // The openings are shown as shallow readings; no gallery, back profile or
  // grille is inferred from this drawing.
@@ -143,18 +185,19 @@ export function createPreReformTheatrePortals(){
   geo.translate(0,0,p.z-p.depth/2);
   const a=geo.attributes.position,arr=new Float32Array(a.count*3);
   const norms=geo.attributes.normal,uv=geo.attributes.uv;
-  const east=p.x<0,field=EAST_FABRIC_EXTENT;
+  const east=p.x<0,field=east?EAST_FABRIC_EXTENT:WEST_FABRIC_EXTENT;
+  const frontStone=east?eastStone:westStone;
   for(let i=0;i<a.count;i++){
    const x=a.getX(i),y=a.getY(i),f=.965+.026*Math.sin(x*1.32+y*3.11);
    arr.set([f,f,f],i*3);
-   if(east&&norms.getZ(i)<-.96){
+   if(frontStone!==stone&&norms.getZ(i)<-.96){
     uv.setXY(i,(x-field.x0)/(field.x1-field.x0),(y-field.y0)/(field.y1-field.y0));
    }else{
     const drift=Math.abs(norms.getX(i))>Math.abs(norms.getZ(i));
     uv.setXY(i,(drift?a.getZ(i):x)/4.5,y/4.5);
    }
   }
-  if(east){
+  if(frontStone!==stone){
    // Put the front only into its own material group. Neither the old
    // jamb fabric nor the back face is migrated to the documentary patch.
    geo.clearGroups();
@@ -169,8 +212,8 @@ export function createPreReformTheatrePortals(){
    geo.addGroup(index,a.count-index,previous);
   }
   geo.setAttribute('color',new T.BufferAttribute(arr,3));
-  const m=new T.Mesh(geo,east?[stone,eastStone]:stone);m.name='Teatro anterior a 1990 · '+p.id;m.castShadow=true;m.receiveShadow=true;
-  m.userData={historicalEra:'before-1990',scope:'portal-elevation-prototype',physicalAccess:false,eastFabric:east?'qualitative repair reading':null,westCrown:east?null:'Almagro AA-013_09, section C, approximate relative envelope'};
+  const m=new T.Mesh(geo,frontStone===stone?stone:[stone,frontStone]);m.name='Teatro anterior a 1990 · '+p.id;m.castShadow=true;m.receiveShadow=true;
+  m.userData={historicalEra:'before-1990',scope:'portal-elevation-prototype',physicalAccess:false,eastFabric:east?'qualitative repair reading':null,westFabric:east?null:'Almagro plate V, lower photograph; qualitative',westCrown:east?null:'Almagro AA-013_09, section C, approximate relative envelope'};
   g.add(m);
   makeWedges(p.x,p.clearWidth,p.spring,p.head,.70,11,front,p.id);
   if(n){
@@ -182,6 +225,6 @@ export function createPreReformTheatrePortals(){
    g.add(back);
   }
  }
- g.userData.citation={section:'AA-013_09',photo:'Almagro 1979 · lámina V',upperRecesses:notes.filter(Boolean).length,physicalAccess:false,eastFabricReference:'Cortés Cotino et al. · Fundación Arquia · PDF p. 6',eastFabricScope:'relative texture; no masonry boundary or stone dimensions measured'};
+ g.userData.citation={section:'AA-013_09',photo:'Almagro 1979 · lámina V',upperRecesses:notes.filter(Boolean).length,physicalAccess:false,eastFabricReference:'Cortés Cotino et al. · Fundación Arquia · PDF p. 6',eastFabricScope:'relative texture; no masonry boundary or stone dimensions measured',westFabricScope:'relative visual reading of the western inner elevation, no block dimensions or exact colour'};
  return g;
 }
