@@ -61,13 +61,32 @@ export function buildWestRock({batch,keyFor,project,heightAt,detail='full',qa={}
           return [x,heightAt(x,z)+height,z];
         }
         const base=outline.map(([t,n])=>at(t,n,-.15));
-        const top=outline.map(([t,n],k)=>at(.49+(t-.49)*.9,n*.83,crown*(.3+.55*noise(seed*11+k))));
-        const mid=at(.45,-.05,crown),faces=[];
+        const lift=outline.map((_,k)=>.3+.55*noise(seed*11+k));
+        const top=outline.map(([t,n],k)=>at(.49+(t-.49)*.9,n*.83,crown*lift[k]));
+        const mid=at(.45,-.05,crown),faces=[],layers=[];
+        const tint=.88+noise(seed+4)*.2;
+        // A paler lip and subdued lower fractures in the exposures below
+        // Ciudadela. This is a material gradient, not a traced geologic seam.
+        const applyLayers=region==='ciudadela';
+        const low=-.15/crown;
+        const shade=(height,x)=>{
+          const light=Math.max(0,Math.min(1,(height-.06)/.83));
+          const stratum=.97+.033*Math.sin(height*9.5+noise(seed+12)*1.6+x*.38);
+          const base=tint*(.81+.27*light)*stratum;
+          return [base*(1+.026*light),base,base*(.962+.018*light)];
+        };
         for(let k=0;k<top.length;k++){
           const m=(k+1)%top.length;
           faces.push(...mid,...top[k],...top[m],...base[k],...base[m],...top[m],...base[k],...top[m],...top[k]);
+          if(applyLayers)layers.push(...shade(1,mid[0]),...shade(lift[k],top[k][0]),...shade(lift[m],top[m][0]),
+            ...shade(low,base[k][0]),...shade(low,base[m][0]),...shade(lift[m],top[m][0]),
+            ...shade(low,base[k][0]),...shade(lift[m],top[m][0]),...shade(lift[k],top[k][0]));
         }
-        batch.raw(key,faces,.88+noise(seed+4)*.2);
+        batch.raw(key,faces,tint);
+        if(applyLayers){
+          const c=batch.parts.get(key).c,first=c.length-layers.length;
+          for(let k=0;k<layers.length;k++)c[first+k]=layers[k];
+        }
         count++;triangleCount+=faces.length/9;
       }
     });
