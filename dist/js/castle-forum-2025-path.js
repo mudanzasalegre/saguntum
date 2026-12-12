@@ -1,3 +1,4 @@
+import {appendForumFurniture} from './castle-forum-furniture.js';
 // Plaza de Armas – distinguish the recent path from the surviving foundations.
 // Centre of the visible ribbon traced on ICV Valencia 2025 RGB (native 0.15 m).
 // SEGIPSA photo 6 confirms gravel and a narrow, raised edge, but not dimensions.
@@ -127,6 +128,7 @@ export function installForum2025Path({road,project,heightAt,conformingPolygon,ba
   }
  }
  stats.routeLengthM+=length;
+ appendForumFurniture({point:(x,y)=>project(...lonlat(x,y)),batch,keyFor,heightAt,qa,forumGrade:baseAt});
  qa.features.push({id:component,length,controlPoints:pts.length,cutFromSegment:first,localJoin:{gradedFaces,maxLocalFillM,interpolatedInModel:true},publicRouteCertified:false,asBuiltSources:['icv-valencia-rgb-2025','segipsa-sagunt-2025','sagunt-plenary-2025-11-06']});
  return first;
 }
