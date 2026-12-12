@@ -2,6 +2,7 @@
 // surviving profiles and fabric are documented separately in the visit guide.
 import {buildRefectorioMark} from './castle-refectorio-mark.js';
 import {buildRefectorioAcopio} from './castle-refectorio-acopio.js';
+import {buildRefectorioReturn} from './castle-refectorio-return.js';
 import {refectorioWall,towerNeck,towerReturn,towerFocus,centralTraces,southCurtain} from './castle-refectorio-plan.js';
 
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -232,7 +233,7 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
   masonry(batch,core,pts.map(p=>vertex(p,towerY-.27)),pts.map((p,j)=>vertex(p,towerY+.18*jitter((j===1||j===2)?i+1:i))),.94);
  }
  const ret=axis(...towerReturn.map(ll=>project(...ll)));
- block(ret,0,ret.length,-.85,.85,cutBottom,(p,u)=>lerp(towerY-.68,ground(ret.point(ret.length,0))+3.25,u/ret.length),key('refectorio-retorno','refectorio-tapia'),.94,.18);
+ buildRefectorioReturn({axis:ret,towerY,ground,cutBottom,block,key,qa});
  // Small standing remains at the edges of the yard and the lower approach.
  for(const [index,trace] of centralTraces.entries())for(let i=1;i<trace.length;i++){
   const line=axis(project(...trace[i-1]),project(...trace[i])),n=Math.ceil(line.length/1.25);

@@ -1494,7 +1494,7 @@
       "nearLabel": "Ver la sillería",
       "intro": "Entre la puerta de San Fernando y el Antiquarium, la muralla gira sobre un saliente de grandes sillares. Es la Torre de la Moneda, el espolón occidental del recinto del Gobernador.",
       "narrative": "Desde el camino se ve el frente curvo sobre una base cuadrada. Por detrás, un muro vuelve hacia la ladera sur y otro, con un tramo restaurado, cierra el patio por el norte. En el interior se reconocen una nave estrecha al este, muros bajos y grupos de piezas alineadas a ambos lados de los pasos.",
-      "lookFor": "Acércate para ver cómo giran las hiladas de la torre. Luego mira el patio desde arriba: el paso longitudinal y el transversal separan los grupos de piezas, que no se confunden con los muros bajos.",
+      "lookFor": "Acércate para ver cómo giran las hiladas de la torre. Luego mira el patio desde arriba: el paso longitudinal y el transversal separan los grupos de piezas, que no se confunden con los muros bajos. Al mirar desde poniente, el paño que vuelve hacia el sur tiene una coronación más baja que la torre. Desciende levemente y cae hacia el encuentro con el muro meridional.",
       "facts": [
         {
           "text": "Los restauradores describen una torre semicircular sobre cimentación cuadrada. El Plan Director distingue la base de tradición islámica y el cuerpo medieval superior.",
@@ -1528,7 +1528,7 @@
           "confidence": "documented"
         }
       ],
-      "modelNote": "Las alineaciones del acopio se trazan sobre la ortofoto ICV de 2025 y se contrastan con las fotos de la intervención. El aspecto, la altura y el número de piezas son aproximados; no es un inventario. La torre, los muros y las rasantes no cambian. Las cisternas se explican sin restituir su planta bajo los acopios.",
+      "modelNote": "Las alineaciones del acopio se trazan sobre la ortofoto ICV de 2025 y se contrastan con las fotos de la intervención. El aspecto, la altura y el número de piezas son aproximados; no es un inventario. La torre, los muros y las rasantes no cambian. Las cisternas se explican sin restituir su planta bajo los acopios. La coronación del muro de retorno se ajusta por contraste fotográfico; la huella y la torre se conservan. La cota del quiebro y la forma de cada piedra no son mediciones de obra.",
       "sourceIds": [
         "plan-director-2000",
         "refectorio-restauracion",
@@ -1554,20 +1554,38 @@
       ],
       "order": 18,
       "gallery": {
-        "author": "Simon Burchell",
-        "authorUrl": "https://commons.wikimedia.org/wiki/User:Simon_Burchell",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "title": "La torre desde el camino",
-        "moreLabel": "Ver la fotografía de la torre",
+        "variant": "phototheque-v1",
         "photos": [
           {
-            "src": "./assets/refectorio/torre-moneda.webp",
+            "src": "./assets/visitas/castle/fotos/torre-moneda-2017-burchell.webp",
             "width": 933,
             "height": 700,
             "alt": "Frente curvo de la Torre de la Moneda, muralla reparada a su izquierda y encuentro con el paramento sur.",
             "caption": "Desde poniente se distinguen el perfil de la torre, la hilera de pequeños huecos del lienzo y los restos escalonados al pie.",
-            "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_086.jpg"
+            "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_086.jpg",
+            "kind": "documentary",
+            "author": "Simon Burchell",
+            "dateLabel": "24 de marzo de 2017",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, misma licencia."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "url": "https://academiadelpartal.es/pdf/revistas/6/n6_191.pdf#page=3",
+            "label": "El lienzo antes de la intervención (p. 193)",
+            "note": "Memoria publicada en 2014. La fecha exacta de la toma no consta."
+          },
+          {
+            "url": "https://academiadelpartal.es/pdf/revistas/6/n6_191.pdf#page=9",
+            "label": "El lienzo restaurado (p. 199)",
+            "note": "Fotografía de la misma intervención, publicada en 2014."
+          },
+          {
+            "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-3-scaled.jpg",
+            "label": "Vista de suelo del patio de acopio",
+            "note": "Integrada como enlace a la galería de SEGIPSA; sin fecha precisa de toma."
           }
         ]
       }
