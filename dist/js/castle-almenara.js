@@ -222,7 +222,31 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  }
  // Upper side returns and the lateral stair are visible from the eastern side;
  // there is air behind both trefoil windows, not a second nine-metre wall.
- for(const side of[-1,1])box(stone,side*(half-.27),6.65,-1.64,.54,3.05,1.72,.96);
+ box(stone,-(half-.27),6.65,-1.64,.54,3.05,1.72,.96);
+ // In the south return, the two oblique views agree on a circular mouth.
+ // They do not measure its depth or show whether it opens into a chamber.
+ // Retain a continuous inner core: this is a shallow visual recess only.
+ const lateralRecess={v:-1.64,y:6.62,r:.32,lip:.16,through:false,measured:false};
+ const sideSpan=1.72,sideH=3.05,sideY=6.65,sideV=-1.64;
+ if(detail==='context')box(stone,half-.27,sideY,sideV,.54,sideH,sideSpan,.96);
+ else{
+  const {v,y,r:rad,lip}=lateralRecess,core=.54-lip;
+  box(stone,half-lip-core/2,sideY,sideV,core,sideH,sideSpan,.96);
+  const x=-v,z0=-sideV-sideSpan/2,z1=-sideV+sideSpan/2,y0=sideY-sideH/2,y1=sideY+sideH/2;
+  const skin=polygon([[z0,y0],[z1,y0],[z1,y1],[z0,y1]]);
+  const boundary=new THREE.Path(),rim=[];
+  for(let i=0;i<32;i++){
+   const a=-i*TAU/32,edge=rad+(.5-noise(648+i*21))*.022,xx=x+Math.cos(a)*edge,yy=y+Math.sin(a)*edge;
+   rim.push([xx,yy]);i?boundary.lineTo(xx,yy):boundary.moveTo(xx,yy);
+  }
+  boundary.closePath();skin.holes.push(boundary);
+  const sideGeom=new THREE.ExtrudeGeometry(skin,{depth:lip,steps:1,bevelEnabled:false});
+  sideGeom.rotateY(Math.PI/2);sideGeom.translate(half-lip,0,0);
+  batch.geometry(stone,sideGeom,matrix,.96);sideGeom.dispose();
+  const back=[];
+  for(let i=0;i<rim.length;i++)for(const p of [[x,y],rim[(i+1)%rim.length],rim[i]])back.push(...tr(half-lip+.0009,p[1],-p[0]));
+  raw(stone,back,.56);
+ }
  const stairU=3.75,stairW=1.05,stairStart=-4.15,stepD=.29;
  for(let i=0;i<7;i++){
   const h=.22*(i+1),v=stairStart+i*stepD;
@@ -305,7 +329,7 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  });
  const oculiQA=oculi.map(o=>({center:tr(o.x,o.y,-thick/2),axis,radius:.475,throatRadius:.23,wallThickness:thick,shape:'trefoil'}));
  const rearSlits=slits.map(x=>({center:tr(x,slitBottom+slitHeight/2,-depth+.33),axis,width:slitWidth,height:slitHeight,wallThickness:.66}));
- const modelQA={id:g.id,x:g.x,z:g.z,yaw:g.yaw,base:g.base,width:g.width,height:g.height,depth,passageDepth:depth,frontCenter,frontFloorPoint,facadeThickness:thick,walkCenterline,walkWidth:2.25,oculi:oculiQA,rearSlits,paintedMark,rearExit:{center:tr(rearCenter,rearFloor,-depth),width:rearWidth,height:rearHeight,shape:'segmental'},documented:['pointed-west-arch','two-trefoil-oculi','lower-segmental-east-arch','three-upper-slits','folded-timber-leaves','two-board-frame-and-low-lock-one-documented-face','battered-piers','lateral-rear-stair'],metricStatus:'visual-estimates-not-a-metric-survey',sourceKeys:['bivaldi-jh4-388','seranco-2019','foto-ricsol-2022','fortmed-2020','almenara-restoration-2017']};
+ const modelQA={id:g.id,x:g.x,z:g.z,yaw:g.yaw,base:g.base,width:g.width,height:g.height,depth,passageDepth:depth,frontCenter,frontFloorPoint,facadeThickness:thick,walkCenterline,walkWidth:2.25,oculi:oculiQA,rearSlits,paintedMark,lateralRecess:detail==='context'?null:lateralRecess,rearExit:{center:tr(rearCenter,rearFloor,-depth),width:rearWidth,height:rearHeight,shape:'segmental'},documented:['pointed-west-arch','two-trefoil-oculi','lower-segmental-east-arch','three-upper-slits','folded-timber-leaves','two-board-frame-and-low-lock-one-documented-face','battered-piers','lateral-rear-stair'],metricStatus:'visual-estimates-not-a-metric-survey',sourceKeys:['bivaldi-jh4-388','seranco-2019','foto-ricsol-2022','fortmed-2020','almenara-restoration-2017']};
  qa.almenara=modelQA;
  qa.portals.push({...g,...modelQA,openingBottom:floor(0,0),openingCrown:g.base+g.height,facadeSource:'seranco-2019; bivaldi-jh4-388; ricsol-front-and-reverse'});
  qa.features.push({...modelQA,id:'almenara-distinct-front-and-rear'});

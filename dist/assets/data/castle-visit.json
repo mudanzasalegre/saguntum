@@ -1301,8 +1301,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Mira los dos óculos de tres lóbulos y atraviesa el paso para localizar el arco interior rebajado y sus tres aberturas estrechas. Desde el reverso, reconoce la escalera lateral, las bases ataludadas y la diferencia de altura entre los cuerpos. Desde Armas, la grava termina antes del arco y el firme se abre en una plataforma clara. Ya dentro, busca la hoja con dos tablones de distinto ancho, bastidor y una cerradura baja. Al salir por el arco bajo, el firme gira suavemente y se ensancha en el cruce hacia la plaza de Almenara. Mira también hacia arriba: el aparejo de ladrillo acompaña la curva de la bóveda sin cambiar de dirección al acercarse a la clave. Sobre el arco bajo, desde dentro, se distingue el rótulo pintado de la puerta.",
-      "modelNote": "La forma se contrasta con fotografías de ambas caras, la postal de BIVALDI y documentación de restauración. Espesores, altura, asimetría y pendiente del paso son aproximaciones; la postal sin fecha no se rotula como un estado actual. En el lado de Armas se distingue el ensanche de firme claro antes del arco, visible en la foto de SEGIPSA y en la ortofoto del ICV. No se fija su material exacto ni una cota levantada. La cara de madera detallada sigue la figura 10 del levantamiento FORTMED de 2019 y una foto interior. Se representa una sola cara en esa resolución; la colocación y escala de la hoja son interpretativas. La huella clara del lado oriental sigue la ortofoto de 2025 y una vista del reverso. Se mantiene la rasante interpretativa; no se atribuye al paso un material exacto ni accesibilidad certificada. La superficie interior conserva la misma forma; solo se ajustó cómo se dibujan las hiladas. El número, tamaño y recorrido exacto de las juntas no se han medido. El rótulo del arco interior se representa como pintura desgastada, no como una placa, y sin recuperar por completo las zonas perdidas. Tipografía y medidas aproximadas.",
+      "lookFor": "Mira los dos óculos de tres lóbulos y atraviesa el paso para localizar el arco interior rebajado y sus tres aberturas estrechas. Desde el reverso, reconoce la escalera lateral, las bases ataludadas y la diferencia de altura entre los cuerpos. Desde Armas, la grava termina antes del arco y el firme se abre en una plataforma clara. Ya dentro, busca la hoja con dos tablones de distinto ancho, bastidor y una cerradura baja. Al salir por el arco bajo, el firme gira suavemente y se ensancha en el cruce hacia la plaza de Almenara. Mira también hacia arriba: el aparejo de ladrillo acompaña la curva de la bóveda sin cambiar de dirección al acercarse a la clave. Sobre el arco bajo, desde dentro, se distingue el rótulo pintado de la puerta. Visto desde Armas, en el lateral que queda a la derecha hay una abertura redonda distinta de los dos óculos del frente.",
+      "modelNote": "La forma se contrasta con fotografías de ambas caras, la postal de BIVALDI y documentación de restauración. Espesores, altura, asimetría y pendiente del paso son aproximaciones; la postal sin fecha no se rotula como un estado actual. En el lado de Armas se distingue el ensanche de firme claro antes del arco, visible en la foto de SEGIPSA y en la ortofoto del ICV. No se fija su material exacto ni una cota levantada. La cara de madera detallada sigue la figura 10 del levantamiento FORTMED de 2019 y una foto interior. Se representa una sola cara en esa resolución; la colocación y escala de la hoja son interpretativas. La huella clara del lado oriental sigue la ortofoto de 2025 y una vista del reverso. Se mantiene la rasante interpretativa; no se atribuye al paso un material exacto ni accesibilidad certificada. La superficie interior conserva la misma forma; solo se ajustó cómo se dibujan las hiladas. El número, tamaño y recorrido exacto de las juntas no se han medido. El rótulo del arco interior se representa como pintura desgastada, no como una placa, y sin recuperar por completo las zonas perdidas. Tipografía y medidas aproximadas. El nuevo entrante del lateral representa el contorno visible sin atravesar el muro: la profundidad real no se ha verificado.",
       "sourceIds": [
         "plan-director-2000",
         "alfoldy-baebii-1977",
@@ -1317,7 +1317,8 @@
         "bivaldi-jh4-372",
         "bivaldi-jh4-387",
         "almenara-rotulo-interior-2022",
-        "almenara-oblicua-2017-burchell"
+        "almenara-oblicua-2017-burchell",
+        "almenara-entrante-lateral-2020-2022"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -1399,6 +1400,16 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la abertura redonda en el lateral sur",
+            "url": "https://s2.wklcdn.com/image_203/6119967/199636722/122628248.700x525.jpg",
+            "note": "Toniagustí, ruta realizada en diciembre de 2020 y subida en enero de 2025. La vista oblicua distingue la abertura redonda de los dos óculos trilobulados del frente."
+          },
+          {
+            "label": "Contrastar la misma abertura desde más al sur",
+            "url": "https://s0.wklcdn.com/image_258/7749328/109577473/70660113.700x525.jpg",
+            "note": "Toñico5, ruta de agosto de 2022. El hueco se ve junto a la esquina con la muralla. Las fotos no indican su profundidad ni qué hay al otro lado."
+          },
           {
             "label": "Ver el rótulo pintado encima del arco interior",
             "url": "https://s1.wklcdn.com/image_258/7749328/109577473/70660123.700x525.jpg",
@@ -4983,6 +4994,16 @@
       "locator": "24 de marzo de 2017",
       "accessed": "2026-12-12",
       "note": "Muestra el frontis, los dos taludes y el retorno lateral desde la Plaza de Armas."
+    },
+    {
+      "id": "almenara-entrante-lateral-2020-2022",
+      "title": "Abertura circular del lateral sur de la Puerta de Almenara",
+      "author": "Toniagustí y Toñico5",
+      "url": "https://es.wikiloc.com/rutas-senderismo/sagunto-visita-interior-y-exterior-del-castillo-de-sagunto-199636701",
+      "type": "fotografías de recorrido",
+      "locator": "rutas realizadas en diciembre de 2020 y agosto de 2022",
+      "accessed": "2026-12-12",
+      "note": "La abertura circular aparece en dos vistas, en un lateral distinto del alzado con dos óculos. No hay medición ni vista interior del hueco."
     }
   ],
   "methodology": [
