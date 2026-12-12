@@ -6,8 +6,19 @@ import * as T from '../assets/vendor/three.core.js';
 export const PRE_REFORM_PORTAL_FRONTS=Object.freeze([
   {id:'lado de x negativo · exterior',x:-37.88,sill:.36,clearWidth:2.59,spring:5.33,head:6.60,crown:11.20,depth:1.55,extent:[-41.70,-34.52],z:-4.8},
   {id:'lado de x negativo · interior',x:-28.90,sill:-.05,clearWidth:2.72,spring:4.68,head:5.77,crown:13.73,depth:1.70,extent:[-34.52,-23.28],z:-4.8},
-  {id:'lado de x positivo · interior',x:29.75,sill:.36,clearWidth:2.65,spring:5.00,head:6.12,crown:13.07,depth:1.85,extent:[24.72,34.33],z:-4.8}
+  {id:'lado de x positivo · interior',x:29.75,sill:.36,clearWidth:2.65,spring:5.00,head:6.12,crown:14.48,depth:1.85,extent:[24.72,35.88],z:-4.8}
 ].map(s=>Object.freeze({...s,extent:Object.freeze(s.extent)})));
+
+// West interior: relative envelope read on Almagro's section C, compared
+// with his oblique plate V. We only change the existing documented front;
+// the farther outer tower, the actual back face and masonry joints are not
+// reconstructed from this projected profile.
+export const LEGACY_WEST_FRONT_PROFILE=Object.freeze([
+ [24.72,4.90],[24.97,6.18],[25.34,6.49],[26.54,6.53],
+ [27.08,7.11],[27.23,9.20],[28.42,9.34],[28.64,10.48],
+ [29.42,12.02],[29.98,12.56],[33.88,12.65],
+ [34.13,13.07],[34.24,14.48],[35.88,14.48]
+].map(Object.freeze));
 
 function mortarTexture(){
  if(typeof document==='undefined')return null;
@@ -112,9 +123,17 @@ export function createPreReformTheatrePortals(){
    const k=Math.PI-i*Math.PI/16;
    path.lineTo(p.x+w*Math.cos(k),p.spring+(p.head-p.spring)*Math.sin(k));
   }
-  path.lineTo(p.x+w,p.sill);path.lineTo(r,p.sill);path.lineTo(r,p.crown-.92);
-  path.lineTo(r-.92,p.crown-.92);path.lineTo(r-1.42,p.crown);path.lineTo(l+1.15,p.crown-.22);
-  path.lineTo(l+.55,p.crown-.78);path.lineTo(l,p.crown-1.38);path.closePath();
+  path.lineTo(p.x+w,p.sill);path.lineTo(r,p.sill);
+  if(p.x>0){
+   for(let j=LEGACY_WEST_FRONT_PROFILE.length-1;j>=0;j--){
+    const [x,y]=LEGACY_WEST_FRONT_PROFILE[j];
+    path.lineTo(x,y);
+   }
+  }else{
+   path.lineTo(r,p.crown-.92);path.lineTo(r-.92,p.crown-.92);path.lineTo(r-1.42,p.crown);
+   path.lineTo(l+1.15,p.crown-.22);path.lineTo(l+.55,p.crown-.78);path.lineTo(l,p.crown-1.38);
+  }
+  path.closePath();
   if(n){
    const hole=new T.Path();hole.moveTo(n.x-n.w/2,n.sill);hole.lineTo(n.x-n.w/2,n.spring);
    for(let j=1;j<=16;j++){const a=Math.PI-j*Math.PI/16;hole.lineTo(n.x+Math.cos(a)*n.w/2,n.spring+Math.sin(a)*(n.head-n.spring));}
@@ -151,7 +170,7 @@ export function createPreReformTheatrePortals(){
   }
   geo.setAttribute('color',new T.BufferAttribute(arr,3));
   const m=new T.Mesh(geo,east?[stone,eastStone]:stone);m.name='Teatro anterior a 1990 · '+p.id;m.castShadow=true;m.receiveShadow=true;
-  m.userData={historicalEra:'before-1990',scope:'portal-elevation-prototype',physicalAccess:false,eastFabric:east?'qualitative repair reading':null};
+  m.userData={historicalEra:'before-1990',scope:'portal-elevation-prototype',physicalAccess:false,eastFabric:east?'qualitative repair reading':null,westCrown:east?null:'Almagro AA-013_09, section C, approximate relative envelope'};
   g.add(m);
   makeWedges(p.x,p.clearWidth,p.spring,p.head,.70,11,front,p.id);
   if(n){
