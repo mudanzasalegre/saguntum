@@ -834,8 +834,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Mira los dos óculos de tres lóbulos y atraviesa el paso para localizar el arco interior rebajado y sus tres aberturas estrechas. Desde el reverso, reconoce la escalera lateral, las bases ataludadas y la diferencia de altura entre los cuerpos. Desde Armas, la grava termina antes del arco y el firme se abre en una plataforma clara.",
-      "modelNote": "La forma se contrasta con fotografías de ambas caras, la postal de BIVALDI y documentación de restauración. Espesores, altura, asimetría y pendiente del paso son aproximaciones; la postal sin fecha no se rotula como un estado actual. En el lado de Armas se distingue el ensanche de firme claro antes del arco, visible en la foto de SEGIPSA y en la ortofoto del ICV. No se fija su material exacto ni una cota levantada.",
+      "lookFor": "Mira los dos óculos de tres lóbulos y atraviesa el paso para localizar el arco interior rebajado y sus tres aberturas estrechas. Desde el reverso, reconoce la escalera lateral, las bases ataludadas y la diferencia de altura entre los cuerpos. Desde Armas, la grava termina antes del arco y el firme se abre en una plataforma clara. Ya dentro, busca la hoja con dos tablones de distinto ancho, bastidor y una cerradura baja.",
+      "modelNote": "La forma se contrasta con fotografías de ambas caras, la postal de BIVALDI y documentación de restauración. Espesores, altura, asimetría y pendiente del paso son aproximaciones; la postal sin fecha no se rotula como un estado actual. En el lado de Armas se distingue el ensanche de firme claro antes del arco, visible en la foto de SEGIPSA y en la ortofoto del ICV. No se fija su material exacto ni una cota levantada. La cara de madera detallada sigue la figura 10 del levantamiento FORTMED de 2019 y una foto interior. Se representa una sola cara en esa resolución; la colocación y escala de la hoja son interpretativas.",
       "sourceIds": [
         "plan-director-2000",
         "alfoldy-baebii-1977",
@@ -903,6 +903,16 @@
             "label": "La plataforma clara vista desde la plaza de Armas",
             "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-6-scaled.jpg",
             "note": "Encuadre de la intervención: el portal y su aproximación se ven a la derecha. Foto enlazada."
+          },
+          {
+            "label": "Levantamiento de la hoja de madera y su cerradura (2019)",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/be75bcef-e0c5-40b7-a0ee-07a2003e9627/content#page=7",
+            "note": "Fig. 10: ortofoto y dibujo del bastidor, los tablones y los herrajes de una hoja."
+          },
+          {
+            "label": "Una hoja de la puerta, vista desde la bóveda",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-22.jpg",
+            "note": "Fotografía en color de la hoja plegada; el reportaje se publicó en 2022."
           }
         ]
       }

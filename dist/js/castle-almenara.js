@@ -192,6 +192,35 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  // orientation is a visitor-view choice; no claim of exact hinge survey is made.
  for(const side of[-1,1]){
   const u=rearCenter+side*(rr-.065),v0=-depth+.46,leafLength=1.31,planks=8;
+  // The documented face is represented on one leaf only. Its fitted pose and
+  // size remain those of the existing model, not hinge positions from a survey.
+  if(side<0){
+   const timber=key('gate-timber'),face=u+.049,bottom=rearFloor+.095,high=2.54;
+   const x=f=>v0+f*leafLength,h=f=>bottom+f*high;
+   const part=(k,x0,x1,y0,y1,depth=.098,offset=0,tint=1)=>
+    box(k,u+offset,(h(y0)+h(y1))/2,(x(x0)+x(x1))/2,depth,(y1-y0)*high,(x1-x0)*leafLength,tint);
+   // Stiles and a short upper crosspiece frame two unequal, full-height boards.
+   part(timber,0,.108,0,1,.102,0,.82);
+   part(timber,.895,1,0,1,.104,0,.86);
+   part(timber,.108,.895,.929,1,.105,0,.92);
+   part(timber,.110,.472,.004,.934,.094,-.004,.86);
+   part(timber,.479,.894,.013,.934,.092,-.005,.96);
+   if(detail!=='context'){
+    // Non-photographic surface detail: irregular nailing, worn clefts and the
+    // low rectangular lock with short bar. No repeated ornamental rail band.
+    for(const [a,b,size] of [[.22,.84,.018],[.37,.78,.014],[.58,.89,.013],[.74,.90,.014],[.84,.85,.013],[.31,.61,.019],[.62,.65,.015],[.81,.61,.018],[.17,.54,.017],[.28,.45,.014],[.43,.40,.024],[.54,.48,.02],[.73,.42,.019],[.86,.52,.014],[.22,.30,.015],[.32,.27,.021],[.63,.32,.022],[.81,.24,.017],[.22,.14,.012],[.52,.11,.015],[.75,.15,.014]])
+     box(metal,face,h(b),x(a),.013,size,size*.84,.74);
+    for(const [a,b,hi] of [[.14,.043,.19],[.20,.12,.43],[.38,.025,.14],[.44,.004,.23],[.48,.06,.47],[.62,.042,.20],[.81,.021,.34],[.85,.17,.48]])
+     part(timber,a,a+.010,b,hi,.008,.047,.53);
+    const lock=.294,latch=.795;
+    part(metal,latch-.10,latch+.046,lock-.038,lock+.032,.035,.057,.83);
+    part(metal,latch-.157,latch-.035,lock-.006,lock+.010,.023,.070,.92);
+    for(const [a,b] of [[latch-.08,lock-.027],[latch+.023,lock-.027],[latch-.08,lock+.022],[latch+.023,lock+.022]])
+     box(metal,u+.081,h(b),x(a),.009,.013,.013,1);
+    box(metal,u+.079,h(lock+.005),x(latch-.025),.010,.026,.014,.47);
+   }
+   continue;
+  }
   for(let i=0;i<planks;i++){
    const bottom=rearFloor+.07+noise(i*7+side)*.045,h=2.55-noise(i*17+side)*.055;
    box(wood,u,bottom+h/2,v0+leafLength*(i+.5)/planks,.105,h,leafLength/planks-.009,.83+noise(i*11+side)*.17);
@@ -233,7 +262,7 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  });
  const oculiQA=oculi.map(o=>({center:tr(o.x,o.y,-thick/2),axis,radius:.475,throatRadius:.23,wallThickness:thick,shape:'trefoil'}));
  const rearSlits=slits.map(x=>({center:tr(x,slitBottom+slitHeight/2,-depth+.33),axis,width:slitWidth,height:slitHeight,wallThickness:.66}));
- const modelQA={id:g.id,x:g.x,z:g.z,yaw:g.yaw,base:g.base,width:g.width,height:g.height,depth,passageDepth:depth,frontCenter,frontFloorPoint,facadeThickness:thick,walkCenterline,walkWidth:2.25,oculi:oculiQA,rearSlits,rearExit:{center:tr(rearCenter,rearFloor,-depth),width:rearWidth,height:rearHeight,shape:'segmental'},documented:['pointed-west-arch','two-trefoil-oculi','lower-segmental-east-arch','three-upper-slits','folded-timber-leaves','battered-piers','lateral-rear-stair'],metricStatus:'visual-estimates-not-a-metric-survey',sourceKeys:['bivaldi-jh4-388','seranco-2019','foto-ricsol-2022','fortmed-2020','almenara-restoration-2017']};
+ const modelQA={id:g.id,x:g.x,z:g.z,yaw:g.yaw,base:g.base,width:g.width,height:g.height,depth,passageDepth:depth,frontCenter,frontFloorPoint,facadeThickness:thick,walkCenterline,walkWidth:2.25,oculi:oculiQA,rearSlits,rearExit:{center:tr(rearCenter,rearFloor,-depth),width:rearWidth,height:rearHeight,shape:'segmental'},documented:['pointed-west-arch','two-trefoil-oculi','lower-segmental-east-arch','three-upper-slits','folded-timber-leaves','two-board-frame-and-low-lock-one-documented-face','battered-piers','lateral-rear-stair'],metricStatus:'visual-estimates-not-a-metric-survey',sourceKeys:['bivaldi-jh4-388','seranco-2019','foto-ricsol-2022','fortmed-2020','almenara-restoration-2017']};
  qa.almenara=modelQA;
  qa.portals.push({...g,...modelQA,openingBottom:floor(0,0),openingCrown:g.base+g.height,facadeSource:'seranco-2019; bivaldi-jh4-388; ricsol-front-and-reverse'});
  qa.features.push({...modelQA,id:'almenara-distinct-front-and-rear'});

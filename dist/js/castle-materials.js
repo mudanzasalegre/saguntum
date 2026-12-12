@@ -6,7 +6,7 @@ const fract=n=>n-Math.floor(n);
 const rand=n=>fract(Math.sin(n*127.13+43.7)*43758.5453);
 const mod=(n,m)=>(n%m+m)%m;
 export const CASTLE_TEXTURE_METRES={stone:[4.8,3.2],rubble:[3.8,2.9],tapial:[5.5,3.1],ashlar:[4.8,3.2],brick:[2.6,2.0],paving:[9.2,9.2],path:[2.1,2.1],tile:[2.3,2.7],
- 'refectorio-tapia':[4.6,4.1],'refectorio-ashlar':[2.8,2.8],'gate-stone':[4.2,3.0],'gate-brick':[1.8,1.5],plaster:[3.6,3.6],wood:[1.8,3.2],
+ 'refectorio-tapia':[4.6,4.1],'refectorio-ashlar':[2.8,2.8],'gate-stone':[4.2,3.0],'gate-brick':[1.8,1.5],plaster:[3.6,3.6],wood:[1.8,3.2],'gate-timber':[.94,2.52],
  'forum-earth':[5.4,5.4],'forum-gravel':[3.6,3.6],'forum-stone':[3.2,2.4],'worn-ashlar':[2.8,2.8],
  'east-masonry':[3.8,2.7],'east-render':[3.8,3.4],'east-rock':[4.6,3.0],'east-earth':[4.8,4.8],'east-concrete':[2.8,2.4]};
 
@@ -53,7 +53,7 @@ function galleryTexture(kind){
  return tex;
 }
 const TAU=2*Math.PI;
-const detailedKinds=new Set(['refectorio-tapia','refectorio-ashlar','gate-stone','gate-brick','plaster','wood','forum-earth','forum-gravel','forum-stone','worn-ashlar','east-masonry','east-render','east-rock','east-earth','east-concrete']);
+const detailedKinds=new Set(['refectorio-tapia','refectorio-ashlar','gate-stone','gate-brick','plaster','wood','gate-timber','forum-earth','forum-gravel','forum-stone','worn-ashlar','east-masonry','east-render','east-rock','east-earth','east-concrete']);
 function detailedTexture(kind){
  const size=512,pixels=new Uint8Array(size*size*4),masonry=kind==='gate-stone'||kind==='forum-stone'||kind==='east-masonry';
  const cols=14,rows=12,cells=[];
@@ -109,6 +109,11 @@ function detailedTexture(kind){
    const flake=weather<.24;
    value=.86+(weather-.5)*.12+(fine-.5)*.065+(grain-.5)*.05-(flake?.10:0);
    green=.985;blue=.94;
+  }else if(kind==='gate-timber'){
+   const wave=u*362+Math.sin(v*TAU*2.0+Math.sin(u*TAU*3))*1.36;
+   const longGrain=smooth(u,v*.25,39),checks=Math.sin(wave*2.37);
+   value=.87+(longGrain-.5)*.24+(weather-.5)*.085+Math.sin(wave)*.048+checks*.025+(grain-.5)*.075;
+   green=.997;blue=.985;
   }else if(kind==='wood'){
    const board=Math.floor(u*8),joint=mod(u*8,1)<.018,flow=u*190+Math.sin(v*18+board)*1.8;
    value=.78+rand(board*11)*.08+Math.sin(flow)*.045+Math.sin(flow*2.9+v*6)*.022+(grain-.5)*.065-(joint?.26:0);
