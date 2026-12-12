@@ -1,6 +1,7 @@
 // Eastern enclosure: surviving fabric, hand-registered to current OSM/PNOA.
 // Vertical sections, material weathering and minor fragments are interpretive.
 // No lost roofs, palace or complete historical buildings are restituted here.
+import {appendAlmenaraCornice} from './castle-almenara-cornice.js';
 import {EAST_PLAN_FEATURES,EAST_ROUTE_DEFS} from './castle-east-layout.js';
 import {polygonDistance,pointInPolygon} from './urban-surface.js';
 import {buildEastRock} from './castle-east-rock.js';
@@ -104,6 +105,7 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
  buildEastBarracks({THREE,batch,key,platforms,ground,heightAt,section,flatFloor,inset,masks,record,detail});
  function nearestPlatform(p){let found=null,d=Infinity;for(const f of platforms){const v=polygonDistance(p.x,p.z,f.polygon);if(v<d){d=v;found=f;}}return{feature:found,distance:d};}
 
+ const bastionRim=[];
  // Preserve the exact mapped perimeter. Its section changes with the current
  // batteries: a plain broken southern crown, perforated merlons on the north,
  // and broad gun embrasures at the northeastern bastion.
@@ -116,6 +118,7 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
    top=defensive&&(f.id==='battery-n'||f.id==='battery-e')?batteryCrown(f,mid,ground):deck+(bastion?.48:northern?.47:.30),id=bastion?'bastion-ne':northern?'battery-n':defensive?f.id:'east-south-curtain';
   const crown=p=>defensive&&(f.id==='battery-n'||f.id==='battery-e')?batteryCrown(f,p,ground):top;
   section(a,b,{id,top:crown,thickness:bastion?1.35:northern?1.25:1.55,broken:!bastion&&!northern,seed:900+i});
+  if(bastion)bastionRim.push({a,b,top});
   record.perimeterSegments++;
   // Splayed corners are reinforced by irregular pale ashlar blocks.
   if(detail==='full'&&i%3===0){const base=heightAt(a.x,a.z),rows=Math.max(1,Math.min(8,Math.floor((top-base)/.5)));for(let r=0;r<rows;r++)batch.box(key(id,'worn-ashlar'),a.x,base+.24+r*.5,a.z,.72+(r%2)*.14,.43,.72,-Math.atan2(b.z-a.z,b.x-a.x),.89+rand(r+i)*.08);}
@@ -135,6 +138,7 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
    }
   }
  }
+ record.bastionCornice=appendAlmenaraCornice(bastionRim,outline,(v,tint)=>batch.raw(key('bastion-ne','worn-ashlar'),v,tint));
  // Current mapped ruins have individual sections; a historical identification
  // remains approximate. The open tank is handled separately below.
  buildEastStandingRemains({THREE,batch,key,features:EAST_PLAN_FEATURES.ruins,project,heightAt,ground,section,flatFloor,inset,record,detail});

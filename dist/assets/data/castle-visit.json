@@ -1522,8 +1522,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Observa las cañoneras del baluarte y su apoyo sobre la roca. Sigue después la muralla descendente de Tres Castellets y busca la cámara baja del nido de ametralladora próximo a Daoiz; el croquis de Fuentes documenta su acceso acodado.",
-      "modelNote": "Planta y posición se contrastan con ortofoto, cartografía y el plano municipal. El nido se representa a partir de su huella y croquis; su alzado es aproximado y no copia las torres de otros nidos del castillo. La muralla conserva quiebros y desniveles sin completar tramos desaparecidos.",
+      "lookFor": "Observa la banda clara que gira bajo el pretil del baluarte y cómo se apoya el conjunto sobre la roca. Sigue después la muralla descendente de Tres Castellets y busca la cámara baja del nido de ametralladora próximo a Daoiz; el croquis de Fuentes documenta su acceso acodado.",
+      "modelNote": "Planta y posición se contrastan con ortofoto, cartografía y el plano municipal. El nido se representa a partir de su huella y croquis; su alzado es aproximado y no copia las torres de otros nidos del castillo. La muralla conserva quiebros y desniveles sin completar tramos desaparecidos. La cornisa sigue la traza que ya tenía el muro. Su sección y su vuelo son interpretaciones de la fotografía, no medidas.",
       "sourceIds": [
         "foto-ricsol-2022",
         "plan-director-2000",
@@ -1537,7 +1537,27 @@
       "coordinateMethod": "Foco de visita contrastado con la ortofoto y las trazas cartográficas del sector oriental; no es un punto de levantamiento arqueológico.",
       "osmIds": [],
       "order": 14,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "archiveLinks": [
+          {
+            "label": "Ver la cornisa en la esquina del baluarte",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-21.jpg",
+            "note": "Ricardo, reportaje de Castillos Ricsol publicado el 6 de marzo de 2022; toma sin fecha consignada. La banda clara recorre las dos caras visibles bajo el pretil."
+          },
+          {
+            "label": "Ver el extremo de Almenara desde la ladera",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-17.jpg",
+            "note": "Ricardo, Castillos Ricsol. La vista amplia sitúa el extremo alto respecto a los muros de la ladera, pero no permite medir la cornisa."
+          },
+          {
+            "label": "Leer el recinto oriental en el Plan Director",
+            "url": "https://aytosagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=110",
+            "note": "INTEINCO, documento de 2000, hoja 110. Contexto de la plaza; no certifica el estado reciente ni permite atribuir los sillares a una fase."
+          }
+        ]
+      }
     },
     {
       "id": "almenara-dependencias",
