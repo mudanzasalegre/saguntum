@@ -694,6 +694,11 @@
             "label": "Ver la planta y los dibujos de Almagro",
             "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
             "note": "Real Academia de Bellas Artes de San Fernando, serie AA-013; consulta documental."
+          },
+          {
+            "label": "Ver el graderío antes de la reforma en la postal de Iberia",
+            "url": "https://www.celtiberia.net/es/multimedia/?id=2382",
+            "note": "FISA, colección Iberia n.º 8. La postal en color muestra huellas y bordes de gradas; no se conoce su fecha de toma y el color impreso no es una muestra del material."
           }
         ]
       }
@@ -1142,6 +1147,11 @@
             "label": "Consultar las obras de acondicionamiento citadas por el IVC",
             "url": "https://ivc.gva.es/es/escena/cultura-impulsa-la-ampliacion-del-aforo-del-teatro-romano-y-nuevas-mejoras-en-el-conjunto-monumental-de-sagunto",
             "note": "El IVC menciona la construcción de escaleras en vomitorios en 2024, sin identificar cada paso en esta noticia."
+          },
+          {
+            "label": "Ver los huecos del graderío en una postal circulada en 1976",
+            "url": "https://www.andreas-praefcke.de/carthalia/europe/e_sagunto_teatroromano.htm",
+            "note": "García Garrabella y Cía., postal n.º 1 (última imagen). El catálogo registra un envío en 1976; no fecha la toma ni asigna un número a cada paso."
           }
         ]
       }
@@ -2193,7 +2203,8 @@
         "teatro-prosopon-panorama-preobra",
         "teatro-museo-1952-llueca",
         "teatro-ferrant-fundacion-arquia",
-        "teatro-arche-comparativa-cavea-2012"
+        "teatro-arche-comparativa-cavea-2012",
+        "teatro-indice-dossier-2008"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2331,6 +2342,16 @@
             "label": "Galería abovedada y consolidaciones fotografiadas antes de la reforma",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/315_102_Un_nuevo_proyecto_de_restauracion_del_teatro_de_Sagunto-23.pdf#page=6",
             "note": "Miguel Hernández Esteban, ARSE 23 (1988), PDF p. 6. La lámina muestra un paso abovedado y otra intervención, sin fecha exacta de toma ni localización de cada foto en la planta."
+          },
+          {
+            "label": "Localizar los planos del Teatro antes de las obras",
+            "url": "https://servicios.lasprovincias.es/documentos/auto-pleno-teatro-sagunto.pdf#page=13",
+            "note": "Auto de 6 de abril de 2009, fundamento sexto, p. 13. Enumera 15 planos de estado previo y una memoria fotográfica en el dossier de 2008. El PDF no contiene las láminas."
+          },
+          {
+            "label": "Localizar el expediente de Grassi y Portaceli en el inventario",
+            "url": "https://arquitectosdevalencia.es/wp-content/uploads/2022/05/Inventario-de-Manuel-Portaceli-Roig.pdf#page=3",
+            "note": "Archivo Histórico del CTAV, inventario del legado de Manuel Portaceli, p. 3, expediente MPR/1. La ficha no es la serie P ni incluye su listado de láminas."
           }
         ]
       }
@@ -3326,6 +3347,16 @@
       "accessed": "2026-12-12",
       "locator": "ARCHÉ, núms. 6–7 (2011–2012), p. 385 impresa / p. 3 del PDF, figs. 2–3.",
       "note": "La figura 2 se sitúa en los años ochenta; la figura 3 muestra el frente ya rehabilitado. No se da año exacto ni fotógrafo de esas tomas en los pies. La figura 4 es Cartagena."
+    },
+    {
+      "id": "teatro-indice-dossier-2008",
+      "title": "Índice del proyecto de legalización del Teatro de 2008",
+      "author": "Tribunal Superior de Justicia de la Comunitat Valenciana (auto que describe el expediente)",
+      "url": "https://servicios.lasprovincias.es/documentos/auto-pleno-teatro-sagunto.pdf#page=13",
+      "year": 2009,
+      "type": "índice documental transcrito",
+      "locator": "Fundamento sexto, pp. 12–13, expediente 1529/1990",
+      "note": "La serie P corresponde al estado previo, no a excavaciones (IA) ni a obras (O). Los originales no se han consultado; el índice no aporta cotas."
     }
   ],
   "methodology": [
@@ -3439,6 +3470,16 @@
       "label": "Consultar una vista en color anterior a la reforma",
       "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
       "note": "Prósopon, Memoria 2007, p. 82. El tablero aparece claro en el borde de la escena. El encuadre no confirma la altura, trazado ni carácter permanente de los elementos del borde."
+    },
+    {
+      "label": "Localizar los planos del Teatro antes de las obras",
+      "url": "https://servicios.lasprovincias.es/documentos/auto-pleno-teatro-sagunto.pdf#page=13",
+      "note": "Auto de 6 de abril de 2009, fundamento sexto, p. 13. Enumera 15 planos de estado previo y una memoria fotográfica en el dossier de 2008. El PDF no contiene las láminas."
+    },
+    {
+      "label": "Ver los huecos del graderío en una postal circulada en 1976",
+      "url": "https://www.andreas-praefcke.de/carthalia/europe/e_sagunto_teatroromano.htm",
+      "note": "García Garrabella y Cía., postal n.º 1 (última imagen). El catálogo registra un envío en 1976; no fecha la toma ni asigna un número a cada paso."
     }
   ]
 }
