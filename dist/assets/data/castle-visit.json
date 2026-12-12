@@ -1051,7 +1051,7 @@
         }
       ],
       "lookFor": "Busca los grandes bloques agrupados junto a las ruinas de la curia y compáralos con el espacio abierto. Su exposición permite recordar la inscripción sin imaginar que su disposición actual sea la original.",
-      "modelNote": "El foco conserva el contexto del foro. Los bloques del modelo representan un grupo fotografiado, con forma y posición aproximadas; no recomponen las letras ni afirman dónde estuvo originalmente cada pieza.",
+      "modelNote": "El foco conserva el contexto del foro. Los bloques del modelo representan un grupo fotografiado, con forma y posición aproximadas; no recomponen las letras ni afirman dónde estuvo originalmente cada pieza. Solo se ajusta el acabado gris de la caliza; los anclajes y las letras se aprecian en las fotos, no se recrean en 3D.",
       "sourceIds": [
         "cebrian-conyngham-2017",
         "cebrian-epigrafia-2003",
@@ -1085,6 +1085,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Dos vistas de los bloques grises junto al foro",
+            "url": "https://www.recorriendoeuropa.es/2026/06/castillo-de-sagunto-sagunto-valencia.html#:~:text=Una%20idea%20de%20la%20monumentalidad",
+            "note": "Recorriendo Europa, reportaje de junio de 2026 (fecha de toma no indicada), fotos 661 y 662. Las losas expuestas muestran las huellas de las letras y contrastan con el muro claro. No indican cómo encajaban en el pavimento original."
+          },
           {
             "label": "Agrupación de bloques visibles en 2017",
             "url": "https://juliaeats.com/2017/08/13/day-trip-to-sagunto/",

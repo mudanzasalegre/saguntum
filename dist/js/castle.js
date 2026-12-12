@@ -36,7 +36,7 @@ export const castleBuildingIds=new Set([...MAPPED_BUILDINGS.map(b=>b.id),'141938
 const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const noise=n=>{const v=Math.sin(n*127.13+43.7)*43758.5453;return v-Math.floor(v);};
 const COLORS={stone:'#c7b99e',ashlar:'#dfd4bd',rubble:'#b6aa90',tapial:'#c3b08a',brick:'#bd9276',mortar:'#8e8470',paving:'#bdb39d',path:'#c7b998',roof:'#a99d87','visitor-roof':'#a14447','visitor-fascia':'#a04c3a',tile:'#b88769',metal:'#575e55',glass:'#424b45',wood:'#807157','gate-timber':'#a39c90',
- 'gate-stone':'#c5b9a3','gate-brick':'#be9576',plaster:'#c9b58b','forum-earth':'#b7a78f','forum-gravel':'#c0b39c','forum-stone':'#d2cbbb','worn-ashlar':'#ded9cd',
+ 'gate-stone':'#c5b9a3','gate-brick':'#be9576',plaster:'#c9b58b','forum-earth':'#b7a78f','forum-gravel':'#c0b39c','forum-stone':'#d2cbbb','worn-ashlar':'#ded9cd','forum-grey-limestone':'#a8a4a0',
  'east-concrete':'#9b968a','east-recess':'#49483d','east-masonry':'#c3bba8','east-render':'#c5b4a1','east-rock':'#bcb7a6','east-earth':'#b9ad94','east-scrub':'#707951','dry-grass':'#a19769'};
 Object.assign(COLORS,{'gallery-floor':'#4c5153','gallery-wall':'#c3b8a4','gallery-arch-render':'#b87354','gallery-ground':'#c3b398','gallery-slab':'#b6afa3','gallery-timber':'#624633','iron':'#4d4841','sign-cream':'#e6e1d0','sign-blue':'#3e677f','gallery-green':'#81918a','panel-clay':'#ac705a','lamp-glaze':'#fff9ee','vault-plaster':'#b8aa94','vault-floor':'#a9977d','blue-limestone':'#969e9c','cut-groove':'#606b68','shelter-grey':'#b5b2a4','shelter-oxide':'#9a7167','refectorio-tapia':'#c39a77','refectorio-ashlar':'#d2bca1'});
 Object.assign(COLORS,{'armas-gate-oxide':'#51352c','armas-gate-rim':'#624736','armas-paving':'#a7a29b','conejera-recess':'#52473b'});
@@ -93,6 +93,8 @@ function regionAt(x,z){
  return'armas';
 }
 function quad(out,a,b,c,d){out.push(...a,...b,...c,...a,...c,...d);}
+// Keep the limestone blocks on the same triplanar scale and share the ashlar map.
+const castleTextureFamily=kind=>kind==='forum-grey-limestone'?'worn-ashlar':kind;
 class CastleBatch{
  constructor(){this.parts=new Map();this.boxGeo=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
  geometry(key,geometry,matrix=new THREE.Matrix4(),tint=1){
@@ -102,7 +104,7 @@ class CastleBatch{
   for(let i=0;i<p.count;i++){
    v.fromBufferAttribute(p,i).applyMatrix4(matrix);normal.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();
    out.p.push(v.x,v.y,v.z);out.n.push(normal.x,normal.y,normal.z);out.c.push(tint,tint,tint);
-   const ax=Math.abs(normal.x),ay=Math.abs(normal.y),az=Math.abs(normal.z),scale=CASTLE_TEXTURE_METRES[key.split('|')[3]]||[5,4];
+   const ax=Math.abs(normal.x),ay=Math.abs(normal.y),az=Math.abs(normal.z),scale=CASTLE_TEXTURE_METRES[castleTextureFamily(key.split('|')[3])]||[5,4];
    if(uv)out.uv.push(uv.getX(i),uv.getY(i));
    else out.uv.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale[0],(ay>ax&&ay>az?v.z:v.y)/scale[1]);
   }
@@ -113,11 +115,11 @@ class CastleBatch{
  cylinder(key,x,y,z,rt,rb,h,tint=1,segments=14){const g=new THREE.CylinderGeometry(rt,rb,h,segments);this.geometry(key,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  finish(group){
   const textures=new Map(),materials=[];
-  for(const key of this.parts.keys()){const kind=key.split('|')[3],tex='vault-plaster'===kind?'east-render':'vault-floor'===kind?'gallery-ground':kind==='gallery-arch-render'?'east-render':kind;if(kind==='visitor-roof'&&!textures.has(kind))textures.set(kind,makeVisitorRoofTexture(THREE));else if(CASTLE_TEXTURE_METRES[tex]&&!textures.has(kind))textures.set(kind,createCastleTexture(tex));}
+  for(const key of this.parts.keys()){const kind=key.split('|')[3],tex='vault-plaster'===kind?'east-render':'vault-floor'===kind?'gallery-ground':kind==='gallery-arch-render'?'east-render':castleTextureFamily(kind);if(kind==='visitor-roof'&&!textures.has(kind))textures.set(kind,makeVisitorRoofTexture(THREE));else if(CASTLE_TEXTURE_METRES[tex]&&!textures.has(castleTextureFamily(kind)))textures.set(castleTextureFamily(kind),createCastleTexture(tex));}
   for(const[key,part]of this.parts){
    const[regionId,component,period,kind]=key.split('|'),g=new THREE.BufferGeometry();
    g.setAttribute('position',new THREE.Float32BufferAttribute(part.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(part.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(part.c,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(part.uv,2));g.computeBoundingSphere();g.computeBoundingBox();
-   const material=new THREE.MeshStandardMaterial({color:COLORS[kind]||COLORS.stone,roughness:kind==='gallery-floor'?.49:kind==='metal'?.63:kind==='glass'?.4:.96,metalness:kind==='metal'?.18:0,vertexColors:true,map:textures.get(kind)||null});
+   const material=new THREE.MeshStandardMaterial({color:COLORS[kind]||COLORS.stone,roughness:kind==='gallery-floor'?.49:kind==='metal'?.63:kind==='glass'?.4:.96,metalness:kind==='metal'?.18:0,vertexColors:true,map:textures.get(castleTextureFamily(kind))||null});
    material.name='Castillo · '+component+' · '+kind;materials.push(material);
    const mesh=new THREE.Mesh(g,material);mesh.name='Castillo · '+component+' · '+kind;mesh.castShadow=true;mesh.receiveShadow=true;
    mesh.userData={castleFabric:true,regionId,component,period,materialKind:kind,sourceConfidence:period==='unknown'?'cartographic-plan-undated-fabric':'identified-structure-approximate-elevation',baseColor:material.color.clone(),baseMap:material.map};group.add(mesh);

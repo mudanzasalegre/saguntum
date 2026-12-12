@@ -256,11 +256,12 @@ export function buildForum({THREE,batch,keyFor,project,heightAt,qa,stats,detail=
 
   // The displayed monumental-inscription blocks stand against the curia-side
   // remains, as photographed, rather than being printed as a fictitious complete
-  // text across the middle of the plaza. Fine letter traces are not invented.
+  // text across the middle of the plaza. The surviving grey limestone is
+  // distinct from the pale curia stairs. Carved details remain photo-only.
   const epigraphicBlocks=[{u:-8.5,w:1.12,h:.72},{u:-7.20,w:1.35,h:.76},{u:-5.72,w:1.42,h:.69},{u:-4.05,w:1.66,h:.80}];
   for(let i=0;i<epigraphicBlocks.length;i++){
     const f=epigraphicBlocks[i],p=local(f.u,1.30),bottom=heightAt(p.x,p.z)+.11;
-    block('curia',p.x,bottom,p.z,f.w,f.h,.48,curiaYaw,801+i*37,'worn-ashlar');
+    block('curia',p.x,bottom,p.z,f.w,f.h,.48,curiaYaw,801+i*37,'forum-grey-limestone');
     qa.forum.fragments.push({id:'bloque-inscripcion-'+(i+1),type:'displayed-inscription-block-shape',x:p.x,z:p.z,bottom,top:bottom+f.h,letteringRecreated:false,originalRomanPositionClaimed:false,placement:'photographic-cluster-estimate'});
   }
 

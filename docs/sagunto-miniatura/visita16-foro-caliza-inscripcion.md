@@ -1,0 +1,9 @@
+# Foro: la caliza gris de los bloques con inscripción
+
+![Comparativa local del conjunto: los cuatro bloques claros pasan a gris, sin cambiar la forma](./visita16-foro-caliza-inscripcion.webp)
+
+Los dos encuadres consecutivos 661 y 662 del [reportaje publicado el 23 de junio de 2026](https://www.recorriendoeuropa.es/2026/06/castillo-de-sagunto-sagunto-valencia.html#:~:text=Una%20idea%20de%20la%20monumentalidad) muestran el contraste entre los bloques grises expuestos y las fábricas del fondo; no consta la fecha de captura. El [Plan Director, hoja 74](https://aytosagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=76) describe las losas de caliza gris del foro. El [estudio de Rosario Cebrián](https://rodrick.uv.es/items/29f5abfd-f7ab-4354-b6c3-b651272e97ce) documenta la discusión arqueológica sobre la ubicación antigua; no atribuye ese lugar a la agrupación visible hoy.
+
+En la parada «Un nombre escrito en el foro» se conserva la agrupación aproximada existente de cuatro bloques y se diferencia su acabado del tono claro de la escalinata y las basas de la curia. El material es procedural; no incorpora píxeles de fotografías. Las huellas de las letras, los anclajes y las fracturas concretas se consultan en las fotos, no se inventan en el modelo. Se mantienen cotas, formas, terreno y recorrido.
+
+**Verificación acotada.** 112 triángulos existentes y sus UV pasan al nuevo color en ambos recorridos de render; cero triángulos añadidos. 3 200 comparaciones de rayos sin cambio de intersección, 1 266 de ellos alcanzaron el material ajustado. Capturas WebGL aisladas con la misma cámara en el módulo del Atlas y en el código del Simulador, idénticas entre ambos. Fototeca comprobada en los componentes a 390 y 980 px: imagen con licencia conservada y nuevas fotos solo como enlace. No es una prueba integral del Site ni un despliegue.
