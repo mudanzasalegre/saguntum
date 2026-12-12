@@ -886,7 +886,7 @@
         }
       ],
       "lookFor": "Mira hacia la escena para entender el desnivel; después sigue los vomitorios y el encuentro del graderío con los paños superiores de fábrica.",
-      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En «Antes de la reforma», cuatro tramos entre las filas altas siguen el levantamiento de Almagro de 1979. Sus cotas y el desgaste se interpretan: no se reconstruye una escalera continua donde la planta no la acredita. Las plantas permiten distinguir peldaños sólo en la cabecera de los dos tramos centrales; sus alturas son estimadas. El encuentro alto del eje principal distingue la mampostería de los muretes y el desgaste en los peldaños visibles en la planta. Las juntas son interpretativas y no añaden peldaños ni habilitan un paso. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas.",
+      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En «Antes de la reforma», cuatro tramos entre las filas altas siguen el levantamiento de Almagro de 1979. Sus cotas y el desgaste se interpretan: no se reconstruye una escalera continua donde la planta no la acredita. Las plantas permiten distinguir peldaños sólo en la cabecera de los dos tramos centrales; sus alturas son estimadas. El encuentro alto del eje principal distingue la mampostería de los muretes y el desgaste en los peldaños visibles en la planta. Las juntas son interpretativas y no añaden peldaños ni habilitan un paso. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. El acceso alto exterior del oeste (zona 08) muestra rejilla galvanizada en rampa y peldaños metálicos, según RACONS. No se toca la subida de piedra ni se verifica el paso presencial.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
@@ -977,6 +977,11 @@
             "label": "Graderío y ladera antes de la reforma · ARCHÉ, figura 2",
             "url": "https://riunet.upv.es/server/api/core/bitstreams/74b9cfaf-f619-43a6-9343-6414a87ae733/content#page=3",
             "note": "El pie sitúa la toma en los años ochenta. Se ven las gradas sin el cuerpo de escena alto, tramos de fábrica escalonada y la cresta del Castillo al fondo. No es una planta ni mide el trazado."
+          },
+          {
+            "label": "Rampa y peldaños metálicos del oeste · RACONS, zona 08",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LBScvu%2Bq54EtpNKsRhxlqZuYpVoTeYQqHSzHKWlTsMVmI4TGVlFETH60pU2%2FlFMt97ssx%2F3w9SL7UAfbjRQ8pZyaszU4cHalid1z3RnQ8CAC1%2FzDIE0Kw%2FPWNnLS0Z0z&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=110",
+            "note": "Mediciones, partidas 5.7 y 5.8. La malla nominal es de 35 × 70 mm. Es el proyecto, no una medición de lo ejecutado; la rampa queda fuera del aditus antiguo."
           }
         ]
       }

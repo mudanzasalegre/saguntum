@@ -299,9 +299,9 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
  // situation plan and PNOA. The original ground datum was not published.
  {
   const component='entorno-pasarela-oeste',guard='entorno-pasarela-oeste-defensas';
-  const {low,gate,length,stations,sourceRise,sourceHorizontal,get,rise,ww,datum}=theatreWestPassageDesign();
+  const {low,gate,length,stations,sourceRise,sourceHorizontal,get,rise,station,ww,datum}=theatreWestPassageDesign();
   const P=(u,v,h)=>{const[x,z]=get(u,v);return[x,h,z];};
-  const deck=[],grate=[],supports=[],railing=[],pilasters=[],lowerGrip=[];
+  const deck=[],grid=[],supports=[],railing=[],pilasters=[],lowerGrip=[];
   const design=Z08_GUARD;
   const guardCounts={plates:0,toeStrips:0,rods:0,pilasters:0,secondarySpans:0};
   function box(out,u0,u1,v0,v1,y0,y1,y2=y0,y3=y1){
@@ -321,7 +321,13 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   for(let i=1;i<stations.length-1;i++)segments.push([stations[i],stations[i+1],sourceRise[i],sourceRise[i+1]]);
   for(const [a,b,y,z] of segments){
    const ya=datum+y,yb=datum+z;
-   box(deck,a,b,-ww/2,ww/2,ya-.095,ya,yb-.095,yb);
+   // D02 5.7/5.8: the treads and sloping panels share the 35 x 70
+   // grid of 04-B. Keep the two faces and all frame triangles in place
+   // so the relief contacts and the two-sided outline do not move.
+   const panel=[];
+   box(panel,a,b,-ww/2,ww/2,ya-.095,ya,yb-.095,yb);
+   grid.push(...panel.slice(0,36)); // top and bottom; local UV on both
+   deck.push(...panel.slice(36));   // sides and step risers
    for(const v of[-ww/2,ww/2]){
     box(supports,a,b,v-.03,v+.03,ya-.18,ya-.012,yb-.18,yb-.012);
     const inside=v<0?1:-1,center=v+inside*.022,half=design.plateWidth/2;
@@ -355,12 +361,6 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
     // EP.11 and CO.01 support a low flat rail, not a second high rail.
     if(v<0){plate(lowerGrip,center+design.secondaryInset,design.secondary);guardCounts.secondarySpans++;}
    }
-   for(let u=a+.085;u<b-.035;u+=.14){
-    const crossY=datum+THREE.MathUtils.lerp(y,z,(u-a)/(b-a));
-    // Screen-scale suggestion of the galvanized grate; skin underneath is
-    // continuous so neither the floor nor collision depends on tiny slots.
-    box(grate,u,u+.012,-ww*.46,ww*.46,crossY-.003,crossY+.006);
-   }
   }
   // The EP.11 upper landing meets the exterior wall. A short metal lip
   // covers our approximate plan registration without creating a corridor.
@@ -378,7 +378,7 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   // rigid assembly onto the coarser triangle mesh once terrain tessellates.
   const anchor='fixed';
   raw(component,'contemporary','rail',deck,.87,anchor);
-  raw(component,'contemporary','rail',grate,.68,anchor);
+  raw(component,'contemporary','rearGrating04B',grid,.95,anchor,rearGratingUV(grid,station));
   raw(guard,'contemporary','metal',railing,.94,anchor);
   raw(guard,'contemporary','metal',pilasters,.87,anchor);
   raw(guard,'contemporary','metal',lowerGrip,.91,anchor);
