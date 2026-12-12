@@ -1,3 +1,4 @@
+import {shadeCiudadelaStoreFront} from './castle-ciudadela-store-front.js';
 import {MAGAZINE_FRONT} from './castle-ciudadela-undercut.js';
 import {buildCiudadelaCoping} from './castle-ciudadela-cornisa.js';
 import {buildCiudadelaVault} from './castle-ciudadela-boveda.js';
@@ -163,7 +164,9 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   let last=0;
   for(const door of doors){
     const {u,base}=door,lo=u-half,hi=u+half,spring=base+3.25;
-    panel(last,lo);last=hi;
+    if(last>0)shadeCiudadelaStoreFront({batch,key:key(magazine,'east-masonry'),u0:last,u1:lo,base0:baseY(last),base1:baseY(lo),top:coping-.018,xyz,outside,half,detail});
+    else panel(last,lo);
+    last=hi;
     const threshold=base+.025,slices=12;
     for(const side of [-1,1]){
       const x=u+side*half;
