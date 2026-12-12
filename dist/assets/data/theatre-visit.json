@@ -731,7 +731,7 @@
         }
       ],
       "lookFor": "Sigue la escalera radial hasta el corredor horizontal. Compara la continuidad de los asientos claros con las interrupciones y los flancos de fábrica conservada.",
-      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido.",
+      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-almagro-1979",
@@ -788,6 +788,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Barandilla curva junto al corredor del graderío",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrW5H2gxvAiYceFP0KZzfk_Kyw3ZZ3Xp3Fw0-YWBSPdiB8nIkjCWJEuT94mQ6tN93hUqUgF-W02inIz8RQcENjwoFVtTuALYMJkdLO0knVg64TEfzV8KYDBz0f2cpuRiZ-4yGk0r0BxHDsvHuKSk-FhD_-NqxECHV7qPEULxnSHdX02D-hb94HZ3jQrSk/s1100/535-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "note": "Foto 535, Recorriendo Europa, publicada en junio de 2026 (fecha de captura no indicada). Se reconocen el pasamanos claro y los barrotes verticales del tramo curvo. No se usa la imagen como plano de medida."
+          },
           {
             "label": "Ver la planta y los dibujos de Almagro",
             "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
@@ -846,7 +851,7 @@
         }
       ],
       "lookFor": "Mira hacia la escena para entender el desnivel; después sigue los vomitorios y el encuentro del graderío con los paños superiores de fábrica.",
-      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En «Antes de la reforma», cuatro tramos entre las filas altas siguen el levantamiento de Almagro de 1979. Sus cotas y el desgaste se interpretan: no se reconstruye una escalera continua donde la planta no la acredita. Las plantas permiten distinguir peldaños sólo en la cabecera de los dos tramos centrales; sus alturas son estimadas. El encuentro alto del eje principal distingue la mampostería de los muretes y el desgaste en los peldaños visibles en la planta. Las juntas son interpretativas y no añaden peldaños ni habilitan un paso.",
+      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En «Antes de la reforma», cuatro tramos entre las filas altas siguen el levantamiento de Almagro de 1979. Sus cotas y el desgaste se interpretan: no se reconstruye una escalera continua donde la planta no la acredita. Las plantas permiten distinguir peldaños sólo en la cabecera de los dos tramos centrales; sus alturas son estimadas. El encuentro alto del eje principal distingue la mampostería de los muretes y el desgaste en los peldaños visibles en la planta. Las juntas son interpretativas y no añaden peldaños ni habilitan un paso. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
@@ -902,6 +907,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Barandillas claras en los dos niveles del graderío",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiSwNKA9k9AwkP9rrv5U7qRV4YV4DJA0qfLhOVRRTIAQinMw1A4uAtNVgqtAPaCZ7TEEVdlr1zl-OdCw_pFuJhv-2HUzzA7LU6O6UkJfg25V8T0cNUY-Ze4RuXrV5OmE4ylycjoJgCeymnE257hyRNh95kVb_WW-_nJW8imzaXNcK4xbRcG-19MGOD2QG4/s1100/534-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "note": "Foto 534, Recorriendo Europa, publicada en junio de 2026 (fecha de captura no indicada). Se reconocen el pasamanos claro y los barrotes verticales del tramo curvo. No se usa la imagen como plano de medida."
+          },
           {
             "label": "Ver las divisiones del graderío en el plano de 1979",
             "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_02",

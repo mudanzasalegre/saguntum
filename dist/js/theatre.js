@@ -1,3 +1,4 @@
+import {appendTheatreRailPickets} from "./theatre-cavea-rail.js";
 import {makeTheatrePassageFloorTexture} from './theatre-passage-floor.js';
 import {makeTheatreOrchestraSurface} from './theatre-orchestra-surface.js';
 import {makeTheatreStageTimber} from './theatre-stage-timber.js';
@@ -324,6 +325,8 @@ function beam3(batch,key,a,z,width=.1,depth=width,tint=1){
 function railArc(batch,key,r,y,a0,a1){
  arc(batch,key,r-.027,r+.027,y+.93,y+.98,a0,a1,Math.max(4,Math.ceil((a1-a0)*r/1.8)));
  const count=Math.ceil((a1-a0)*r/.85);for(let i=0;i<=count;i++){const a=a0+(a1-a0)*i/count;batch.box(key,Math.cos(a)*r,y+.47,Math.sin(a)*r,.032,.94,.032);}
+ arc(batch,key,r-.024,r+.024,y+.067,y+.087,a0,a1,Math.max(4,Math.ceil((a1-a0)*r/1.8)));
+ appendTheatreRailPickets(batch,key,r,y,a0,a1,count);
 }
 // A cell decomposition cuts real doors and windows out of one wall. The result
 // remains open through its full thickness; no dark pane stands in for a void.
