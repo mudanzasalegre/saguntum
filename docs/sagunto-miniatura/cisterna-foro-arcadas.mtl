@@ -1,0 +1,11 @@
+# Colores didacticos; no son muestras de obra
+newmtl floor
+Kd 0.62 0.55 0.46
+newmtl wall
+Kd 0.68 0.60 0.50
+newmtl pier
+Kd 0.74 0.61 0.44
+newmtl vault
+Kd 0.60 0.55 0.48
+newmtl cut
+Kd 0.88 0.74 0.54

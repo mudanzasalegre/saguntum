@@ -831,8 +831,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue la larga franja meridional y relaciona la cubierta del depósito con la plataforma superior.",
-      "modelNote": "Foco aproximado de una estructura cubierta. Las medidas describen el interior publicado; la escena no convierte sus pilares en una columnata al aire libre.",
+      "lookFor": "Sigue la larga franja meridional y relaciona la cubierta del depósito con la plataforma superior. En el corte se ven las dos galerías y los arcos que comunican una con otra. El recorte deja ver el interior sin abrir el terreno.",
+      "modelNote": "Foco aproximado de una estructura cubierta. Las medidas describen el interior publicado; la escena no convierte sus pilares en una columnata al aire libre. El esquema se limita al espacio interior publicado. El ritmo de los 22 arcos se regulariza; el paso de cada vano, la cubierta exterior y el acceso actual no se han medido.",
       "sourceIds": [
         "civera-cisternas-2007",
         "foro-terrazas-1998"
@@ -842,7 +842,40 @@
       "coordinateMethod": "Foco aproximado sobre cartografía y planta publicada; no levantamiento topográfico.",
       "osmIds": [],
       "order": 7,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/cisterna-foro-arcadas.webp",
+            "width": 1700,
+            "height": 1200,
+            "dateLabel": "Levantamiento publicado en 2007",
+            "author": "Saguntum · Atlas vivo, a partir de Manuel Civera i Gómez",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=31",
+            "alt": "Planta de la cisterna sur del Foro con dos galerías paralelas, 22 arcos numerados y un corte tridimensional de cinco arcos.",
+            "caption": "La planta muestra toda la longitud; el corte 3D abre solo un tramo para explicar cómo los arcos unen las dos galerías. Las aberturas del dibujo no representan accesos reales."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver la foto de la inspección, desde dentro de una galería",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=23",
+            "note": "Arse 41, p. 171: Ventura y Civera aparecen en la imagen. Se ven la bóveda y la hilera de arcos. El agua de la foto corresponde a aquella inspección."
+          },
+          {
+            "label": "Consultar la planta y las secciones de campo",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=31",
+            "note": "Arse 41, p. 179. La descripción de las dimensiones está en la p. 175."
+          },
+          {
+            "label": "Situar el depósito bajo el borde sur del foro",
+            "url": "https://aytosagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=80",
+            "note": "Plano de conjunto en el Plan Director del Castillo, hoja 80. Muestra su posición bajo el pórtico, no los accesos actuales."
+          }
+        ]
+      }
     },
     {
       "id": "cisterna-norte",
