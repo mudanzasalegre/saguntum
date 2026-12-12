@@ -2831,7 +2831,7 @@
         }
       ],
       "lookFor": "Busca el saliente redondeado sobre el foso y las entradas de las dependencias abovedadas. En el interior de la plaza se leen las divisiones de las estancias a cielo abierto. La torre cuadrada que sobresale en la cresta es la del telégrafo óptico.",
-      "modelNote": "La vista cercana interpreta el tramo inicial de las dos bóvedas a partir de las fotos. En sus laterales se distingue un revoco claro en alto y un acabado más oscuro e irregular abajo. El desgaste se representa de forma orientativa, sin atribuir manchas concretas a una u otra cámara. No muestra toda su profundidad ni certifica que sus accesos estén abiertos. El plano y la ortofoto guían los muros visibles. Las cisternas se documentan por separado: no se conoce con precisión la posición de las bocas en la superficie actual.",
+      "modelNote": "La vista cercana interpreta el tramo inicial de las dos bóvedas a partir de las fotos. En sus laterales se distingue un revoco claro en alto y un acabado más oscuro e irregular abajo. El desgaste se representa de forma orientativa, sin atribuir manchas concretas a una u otra cámara. No muestra toda su profundidad ni certifica que sus accesos estén abiertos. El plano y la ortofoto guían los muros visibles. Las cisternas se documentan por separado: no se conoce con precisión la posición de las bocas en la superficie actual. El inventario distingue la puerta norte a nivel del suelo, el zócalo más alto al sur y los cierres metálicos de ambos vanos. El modelo no da paso a la torre ni reconstruye su interior.",
       "sourceIds": [
         "plan-director-2000",
         "archivo-obras-xix",
@@ -2882,6 +2882,20 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-ciudadela-enlucido.md",
             "alt": "Comparación de la superficie interior de la bóveda: antes de tono uniforme, y después con laterales más desgastados bajo el revestimiento claro.",
             "caption": "Comparación del acabado en el modelo, no fotografía. La curva superior conserva un tono claro; el desgaste de los laterales es orientativo."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/ciudadela-laurent-1870.webp",
+            "width": 1015,
+            "height": 824,
+            "kind": "archive",
+            "dateLabel": "Hacia 1870",
+            "author": "Jean Laurent",
+            "license": "Dominio público",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:1870._Vista_general_de_Sagunto.jpg",
+            "alt": "Panorámica histórica de Sagunto desde el norte, con el Castillo al fondo y una señal aproximada sobre el telégrafo de la Ciudadela.",
+            "caption": "Vista histórica desde el norte. La señal aproxima la silueta de la torre del telégrafo en la Ciudadela, tal como la identifica el inventario del IPCE.",
+            "adaptation": "Foto completa de Commons convertida a WebP, con marco y señal añadidos por Saguntum. La imagen original es de dominio público."
           }
         ],
         "archiveLinks": [
@@ -2909,6 +2923,21 @@
             "label": "Notas de campo de Civera sobre las cisternas y el entorno de la Torre de Hércules",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=17",
             "note": "ARSE 41 (2007), pág. 165; descripción y medidas en la pág. 168. Croquis orientativo, no planta georreferenciada."
+          },
+          {
+            "label": "Ver la copia de Laurent en la Biblioteca Nacional",
+            "url": "https://www.flickr.com/photos/bibliotecabne/6161408937/",
+            "note": "Biblioteca Nacional de España, fotografía de J. Laurent fechada hacia 1870. Mismo encuadre que la copia de Commons."
+          },
+          {
+            "label": "Fachada norte y ficha del telégrafo",
+            "url": "https://www.cultura.gob.es/planes-nacionales/dam/jcr%3Aacb2cbc4-d388-4f43-86c7-353b0aa89a45/telegrafia-optica-esp.pdf#page=233",
+            "note": "IPCE, ficha L2_32, p. 233 del PDF. Distingue el acceso bajo norte, el zócalo meridional y los cierres metálicos. Consulta documental, no indica que se pueda entrar."
+          },
+          {
+            "label": "Ver el zócalo y el vano del lado sur",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/tel-sagunto-3.jpg",
+            "note": "Ricsol, fotografía publicada en 2022 sin fecha de toma confirmada. La base salva el desnivel; no se usa como alzado medido."
           }
         ]
       }

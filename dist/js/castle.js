@@ -425,6 +425,10 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     box(key,side*(half-thick/2),bodyHeight+h/2,d,thick,h,.64);
    }
   }
+  // IPCE L2_32 documents metal closures to both ground-level apertures.
+  // Leave their brick jambs and level unchanged; the leaf shape is schematic.
+  const gateMetal=keyFor('ciudadela','telegrafo','modern','metal');
+  for(const side of [-1,1])batch.box(gateMetal,p.x,base+1.195,p.z+side*(half-.24),1.02,2.09,.042,0,.54);
   // A dark interior floor makes the real apertures read as depth at close range.
   batch.box(keyFor('ciudadela','telegrafo','modern','rubble'),p.x,base+.045,p.z,4.55,.08,4.55,0,.72);
   if(detail==='full')for(const dx of[-1.8,1.8])batch.cylinder(keyFor('ciudadela','telegrafo','modern','metal'),p.x+dx,base+bodyHeight+.75,p.z-1.75,.021,.021,1.5,.76,6);
