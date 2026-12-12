@@ -1,0 +1,12 @@
+# Visita 16 · Fotografías de Almenara, Conejera y la inscripción del foro
+
+Las referencias se añaden a sus propias paradas. No se modifica la geometría, el recorrido ni el orden de las 25 paradas.
+
+| Parada | Referencia | Autoría y uso |
+|---|---|---|
+| Plaza de Almenara | [Fotografía del firme, bordes y paso escalonado, 26 de septiembre de 2009](https://commons.wikimedia.org/wiki/File:Sagunt._Castell._Pla%C3%A7a_d%27Almenara.JPG) | Enrique Íñiguez Rodríguez (Qoan), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). WebP 864 × 648 sin recorte. Se ofrecen también enlaces a un encuadre del frente norte (2010) y a la vista de Toñico5 (2022). |
+| Depósitos y reserva de agua | [Lámina del vaso junto al camino de Almenara, p. 175](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=27) y [vista del patio de 2022](https://s2.wklcdn.com/image_258/7749328/109577474/70660139.400x300.jpg) | Inventario de Manuel Civera i Gómez y fotografía de Toñico5. Solo enlaces, no copias. No se asocia cada hueco visible a una identificación concluyente del inventario. |
+| Plaza de la Conejera | [Vista hacia el Teatro y la Ciudadela desde la Conejera, 26 de septiembre de 2009](https://commons.wikimedia.org/wiki/File:Sagunt._Castell._Ciutadella_i_teatre_des_de_la_pla%C3%A7a_de_la_Conillera.JPG) | Enrique Íñiguez Rodríguez (Qoan), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). WebP 864 × 648 sin recorte. La panorámica no muestra el aljibe; se enlazan por separado la [foto de la fábrica](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=25) y el [croquis de campo](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=29) de Nueve Pilares. |
+| El pavimento y su inscripción | [Fragmento de la inscripción del foro, 2 de junio de 2015](https://commons.wikimedia.org/wiki/File:Sagunto,_castillo_01-09.JPG) | Lameiro, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). WebP 864 × 575 sin recorte. No se presenta la posición fotografiada como el emplazamiento romano. Se enlaza el [estudio de Rosario Cebrián Fernández](https://doi.org/10.7203/SAGVNTVM.49.10389). |
+
+Comprobadas sin WebGL a 390 px en los dos visores: apertura de la fototeca, carga de las tres imágenes, fechas y créditos, enlaces originales y ausencia de copias para la parada de Aljibes. Los interiores mostrados en la documentación no constituyen una propuesta de acceso presencial.

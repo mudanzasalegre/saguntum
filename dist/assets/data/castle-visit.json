@@ -834,14 +834,46 @@
         "cebrian-epigrafia-2003",
         "alfoldy-baebii-1977",
         "foto-foro-2017",
-        "foto-ricsol-2022"
+        "foto-ricsol-2022",
+        "foto-inscripcion-lameiro-2015"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
       "coordinateMethod": "Foco aproximado sobre cartografía y planta publicada; no levantamiento topográfico.",
       "osmIds": [],
       "order": 9,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/castillo/fotos/inscripcion-foro-2015.webp",
+            "width": 864,
+            "height": 575,
+            "kind": "archive",
+            "dateLabel": "2 de junio de 2015",
+            "author": "Lameiro",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto,_castillo_01-09.JPG",
+            "alt": "Bloque de piedra del foro de Sagunto fotografiado de cerca, con las huellas de varias letras de la inscripción.",
+            "caption": "Un fragmento de la inscripción del foro, fotografiado en 2015. Se conservan las huellas de las letras, no las piezas metálicas. La toma no establece su posición en el pavimento original.",
+            "adaptation": "Conversión a WebP de 864 × 575, sin recorte ni retoque. La copia mantiene la licencia del original."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Agrupación de bloques visibles en 2017",
+            "url": "https://juliaeats.com/2017/08/13/day-trip-to-sagunto/",
+            "note": "Julia Eats. La fotografía del foro muestra una agrupación moderna de bloques; no es una restitución del pavimento romano."
+          },
+          {
+            "label": "Estudio de la inscripción y de las excavaciones de 1784",
+            "url": "https://doi.org/10.7203/SAGVNTVM.49.10389",
+            "note": "Rosario Cebrián Fernández, 2017. Reconstruye el contexto documental de las excavaciones y el emplazamiento de la inscripción."
+          }
+        ]
+      }
     },
     {
       "id": "puerta-almenara",
@@ -1037,7 +1069,8 @@
         "arse-guardia-2019",
         "commons-almenara-2010",
         "commons-almenara-2014",
-        "foto-almenara-2022"
+        "foto-almenara-2022",
+        "foto-plaza-almenara-qoan-2009"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -1046,7 +1079,38 @@
         "node/11125234508"
       ],
       "order": 11,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/castillo/fotos/plaza-almenara-2009.webp",
+            "width": 864,
+            "height": 648,
+            "kind": "archive",
+            "dateLabel": "26 de septiembre de 2009",
+            "author": "Enrique Íñiguez Rodríguez (Qoan)",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Castell._Pla%C3%A7a_d%27Almenara.JPG",
+            "alt": "Sendero de la plaza de Almenara entre muros bajos, con un paso escalonado y hierba seca en primer plano.",
+            "caption": "Almenara en 2009: el firme abierto, los bordes bajos y el paso escalonado ayudan a leer los desniveles de la plaza.",
+            "adaptation": "Conversión a WebP de 864 × 648, sin recorte ni retoque. La copia mantiene la licencia del original."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Patio de Almenara · agosto de 2022",
+            "url": "https://s2.wklcdn.com/image_258/7749328/109577474/70660139.400x300.jpg",
+            "note": "Toñico5. Vista del interior tomada desde otro punto, útil para distinguir la cresta y los muros del patio."
+          },
+          {
+            "label": "Frente norte en contrapunto · julio de 2010",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt,_castell_PM_51639.jpg",
+            "note": "Pol Mayer. Los huecos y las coronaciones no forman un bloque homogéneo."
+          }
+        ]
+      }
     },
     {
       "id": "almenara-bateria",
@@ -1203,7 +1267,23 @@
         "way/733215263"
       ],
       "order": 13,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Vaso al norte del camino central · fotografía del inventario",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=27",
+            "note": "Manuel Civera i Gómez, 2007, p. 175. La lámina permite distinguir el revestimiento y el borde excavado. No da coordenadas de cámara ni certifica una boca practicable."
+          },
+          {
+            "label": "Vaso y construcciones de Almenara · agosto de 2022",
+            "url": "https://s2.wklcdn.com/image_258/7749328/109577474/70660139.400x300.jpg",
+            "note": "Toñico5. El vaso y los bordes aparecen asociados al camino; la foto no identifica inequívocamente todos los depósitos del inventario."
+          }
+        ]
+      }
     },
     {
       "id": "almenara-baluarte",
@@ -1387,7 +1467,8 @@
         "spain-castillo",
         "arse-guardia-2019",
         "arse-obras-2019",
-        "civera-cisternas-2007"
+        "civera-cisternas-2007",
+        "foto-conejera-qoan-2009"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -1396,7 +1477,38 @@
         "node/11166834500"
       ],
       "order": 16,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/castillo/fotos/conejera-2009.webp",
+            "width": 864,
+            "height": 648,
+            "kind": "archive",
+            "dateLabel": "26 de septiembre de 2009",
+            "author": "Enrique Íñiguez Rodríguez (Qoan)",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Castell._Ciutadella_i_teatre_des_de_la_pla%C3%A7a_de_la_Conillera.JPG",
+            "alt": "Vista del Teatro Romano entre pinos, con la ladera y la Ciudadela del castillo al fondo, desde la Conejera.",
+            "caption": "Vista desde la Conejera en 2009. El Teatro aparece en primer término y la Ciudadela domina la ladera. La fotografía no muestra la cisterna.",
+            "adaptation": "Conversión a WebP de 864 × 648, sin recorte ni retoque. La copia mantiene la licencia del original."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Fotografía del interior de Nueve Pilares · inventario de 2007",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=25",
+            "note": "Manuel Civera i Gómez. La toma muestra la fábrica de ladrillo del depósito, no el estado de un acceso presencial actual."
+          },
+          {
+            "label": "Croquis y notas de campo de los nueve pilares",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=29",
+            "note": "El levantamiento separa el perímetro trapezoidal y las tres filas de apoyos. No identifica por sí solo una boca practicable."
+          }
+        ]
+      }
     },
     {
       "id": "puerta-san-fernando",
@@ -3407,6 +3519,39 @@
       "accessed": "2026-12-12",
       "locator": "Parada «Puerta secundaria», ruta Castillo y teatro romano, Sagunto, mayo de 2025.",
       "note": "Muestra el cierre oscuro entre dos muros de altura diferente, sin dintel ni arco encima."
+    },
+    {
+      "id": "foto-conejera-qoan-2009",
+      "title": "Vista desde la plaza de la Conejera",
+      "author": "Enrique Íñiguez Rodríguez (Qoan)",
+      "year": 2009,
+      "accessed": "2026-12-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Castell._Ciutadella_i_teatre_des_de_la_pla%C3%A7a_de_la_Conillera.JPG",
+      "type": "fotografía de autor",
+      "locator": "26 de septiembre de 2009",
+      "note": "Vista desde la Conejera en 2009. El Teatro aparece en primer término y la Ciudadela domina la ladera. La fotografía no muestra la cisterna."
+    },
+    {
+      "id": "foto-plaza-almenara-qoan-2009",
+      "title": "Plaça d’Almenara desde el interior",
+      "author": "Enrique Íñiguez Rodríguez (Qoan)",
+      "year": 2009,
+      "accessed": "2026-12-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Castell._Pla%C3%A7a_d%27Almenara.JPG",
+      "type": "fotografía de autor",
+      "locator": "26 de septiembre de 2009",
+      "note": "Almenara en 2009: el firme abierto, los bordes bajos y el paso escalonado ayudan a leer los desniveles de la plaza."
+    },
+    {
+      "id": "foto-inscripcion-lameiro-2015",
+      "title": "Fragmento de la inscripción del foro",
+      "author": "Lameiro",
+      "year": 2015,
+      "accessed": "2026-12-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Sagunto,_castillo_01-09.JPG",
+      "type": "fotografía de autor",
+      "locator": "2 de junio de 2015",
+      "note": "Un fragmento de la inscripción del foro, fotografiado en 2015. Se conservan las huellas de las letras, no las piezas metálicas. La toma no establece su posición en el pavimento original."
     }
   ],
   "methodology": [
