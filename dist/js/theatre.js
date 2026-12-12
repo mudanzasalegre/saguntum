@@ -1,3 +1,4 @@
+import {appendTheatreScenicWindowBars} from "./theatre-scenic-window-bars.js";
 import {appendTheatreRailPickets} from "./theatre-cavea-rail.js";
 import {makeTheatrePassageFloorTexture} from './theatre-passage-floor.js';
 import {makeTheatreOrchestraSurface} from './theatre-orchestra-surface.js';
@@ -671,6 +672,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  const galleryDoors=Array.from({length:9},(_,i)=>({x:(i-4)*4.85,width:1.30,bottom:8.3,height:2.25}));
  perforatedWall(b,sceneKey,{z:-18.35,y0:1.2,y1:crownBase,width:52.75,depth:.72,openings:[...groundDoors,...galleryDoors,...sharedWindows]});
  crownCap(sceneKey,{z:-18.35,width:52.75,depth:.72});
+ appendTheatreScenicWindowBars(b,K('escena-posterior','contemporary','metal'),sharedWindows.slice(0,9),-18.10);
  const northDetail=REAR_SCENIC_FURNISHING;
  const barredOpenings=northDetail.barred.map(x=>({x,width:northDetail.openingWidth,bottom:northDetail.openingY,height:northDetail.openingHeight}));
  const smallRecesses=northDetail.pockets.map(x=>({x,width:northDetail.pocketWidth,bottom:northDetail.pocketY,height:northDetail.pocketHeight}));
