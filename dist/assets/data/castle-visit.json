@@ -2727,8 +2727,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue los cambios de altura de la muralla. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela. Hacia el Teatro, diferencia los paños rojizos y el canto fino de la cubierta del Centro de Visitantes y el antiguo acceso en la muralla.",
-      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. La fotografía publicada con la reapertura orienta el nuevo acabado rojizo y el canto fino, pero no documenta la fecha exacta de toma ni mide las juntas. El paño oscuro de poniente queda como referencia de 2025; no aparece diferenciado en el encuadre de reapertura. El modelo conserva la planta y la altura de la cubierta. Ni la maqueta ni el archivo indican qué paso está abierto hoy. La lámina reconstruye solo una lectura local de los paramentos norte y este del basamento republicano excavado, sin abrir la puerta medieval ni reproducir la altura perdida de la torre. El arco antiguo se localiza aproximadamente al oeste de la cubierta del Centro de Visitantes. Los dos alzados de archivo no describen el estado actual de la hoja de la puerta.",
+      "lookFor": "Sigue los cambios de altura de la muralla. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela. Hacia el Teatro, diferencia los paños rojizos y el canto fino de la cubierta del Centro de Visitantes y el antiguo acceso en la muralla. Desde fuera, al pie norte de la Torre Central, busca la franja baja del antemural: no es el gran lienzo ni el basamento que soporta la torre.",
+      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. La fotografía publicada con la reapertura orienta el nuevo acabado rojizo y el canto fino, pero no documenta la fecha exacta de toma ni mide las juntas. El paño oscuro de poniente queda como referencia de 2025; no aparece diferenciado en el encuadre de reapertura. El modelo conserva la planta y la altura de la cubierta. Ni la maqueta ni el archivo indican qué paso está abierto hoy. La lámina reconstruye solo una lectura local de los paramentos norte y este del basamento republicano excavado, sin abrir la puerta medieval ni reproducir la altura perdida de la torre. El arco antiguo se localiza aproximadamente al oeste de la cubierta del Centro de Visitantes. Los dos alzados de archivo no describen el estado actual de la hoja de la puerta. El antemural de la Zona 10 se muestra en una lámina separada. El plano y la ortofoto orientan la planta, pero la sombra y la vegetación impiden fijar todo el contorno o una altura. No se ha añadido al terreno 3D.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -2766,6 +2766,20 @@
             "alt": "Ortofoto del Centro de Visitantes en 2025, antes de renovarse la cubierta, con una zona rojiza más oscura en poniente.",
             "caption": "La cubierta en el vuelo de primavera de 2025, antes de la renovación. El tono oscuro de poniente pertenece a esa referencia y no se diferencia en la foto publicada con la reapertura.",
             "adaptation": "Recorte RGB del servicio WMS oficial, ampliado y codificado en WebP sin cambiar el color."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/estudiantes-antemural-z10.webp",
+            "width": 1152,
+            "height": 642,
+            "kind": "diagram",
+            "dateLabel": "Proyecto de 2023 y ortofoto de primavera de 2025",
+            "author": "Saguntum · Atlas vivo, con ortofoto de ICV / Generalitat Valenciana",
+            "license": "CC BY (ortofoto de base)",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "url": "https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "alt": "Ortofoto anotada con la posición aproximada del antemural de Estudiantes al pie norte de la Torre Central y esquema del frente y sus dos retornos.",
+            "caption": "El antemural es el resto bajo al norte de la Torre Central. El plano Z10 distingue el frente y sus dos retornos. En esta lámina se sitúa el sector, no se levantan cotas ni se da por ejecutada cada línea del proyecto.",
+            "adaptation": "Recorte anotado de ortofoto ICV 2025 (CC BY) y esquema original; no se copia el plano municipal ni la foto de la memoria."
           },
           {
             "src": "./assets/visitas/castillo/fotos/torre-republicana-estudiantes-lectura.webp",
@@ -2830,6 +2844,21 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el antemural antes de la intervención · Z10",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LhTT7AhH9rBTAdM2oBjLZhzZdPHVuhvmXAT8S7xmF8rNEICiQcz82zD6f9KpuMBs1HxIZysegCvMkRg4GFXIaSgl%2B3Wj9xNe5QAHnsLPSArVTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=43",
+            "note": "Memoria RACONS registrada en 2023, p. 43 del PDF: restos al pie de la Torre Central, no el estado tras la obra."
+          },
+          {
+            "label": "Frente y retornos del antemural en el plano INT.05",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=ShXZji6UnXwY%2F%2FZn9Tnc0vFSYWrtafFxqmiY0R07AGdaIlGAg1gLdUuwn1FCiLKSsutDteCvjvhxKEKrICpSavGRyf%2B3cZEU3b8kI%2BeVUNu1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=23",
+            "note": "Proyecto RACONS (2023), ficha INT.05: la cartela y el localizador son Z10 aunque el pie del plano detalle arrastra Z09."
+          },
+          {
+            "label": "Ver el anuncio municipal de fin de obra",
+            "url": "https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/",
+            "note": "30 de marzo de 2026. La noticia explica el alcance general y no identifica el acabado final de cada tramo del antemural."
+          },
           {
             "label": "Puerta medieval con el vano estrechado · 2000",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-67.jpg",
