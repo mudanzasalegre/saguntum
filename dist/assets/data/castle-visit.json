@@ -437,7 +437,7 @@
         }
       ],
       "lookFor": "Compara la plaza abierta con los fondos excavados y los muros que sostienen sus bordes. Las piezas agrupadas junto a la curia ayudan a leer el lugar sin confundirlas con edificios completos. Tras la barandilla se ven trazas bajas y piedras aisladas. Los huecos entre ellas no dibujan estancias completas.",
-      "modelNote": "Los niveles relativos se ajustan visualmente a planos y fotografías. No son cotas arqueológicas medidas. La plaza antigua, sus pórticos y su pavimento íntegro no se restituyen. El recorrido de grava y su borde de metal pertenecen a la intervención contemporánea. Su traza visible se contrasta con la ortofoto del ICV de 2025; no sustituye los muros excavados ni certifica la accesibilidad de la visita. El atril y el tramo sur de la protección metálica se distinguen de los restos. La lámina de la aplicación recrea el soporte sin reproducir el texto ni las imágenes de la cartela. Las trazas del recinto central se muestran como restos visibles, sin darles una fecha, función o profundidad que las fuentes no acreditan. La lámina de la fototeca muestra por separado el rellano exterior de la escalera, por debajo de los contrafuertes. El desnivel de entrada no está resuelto en la maqueta territorial; la lámina no es una ruta de visita.",
+      "modelNote": "Los niveles relativos se ajustan visualmente a planos y fotografías. No son cotas arqueológicas medidas. La plaza antigua, sus pórticos y su pavimento íntegro no se restituyen. El recorrido de grava y su borde de metal pertenecen a la intervención contemporánea. Su traza visible se contrasta con la ortofoto del ICV de 2025; no sustituye los muros excavados ni certifica la accesibilidad de la visita. El atril y el tramo sur de la protección metálica se distinguen de los restos. La lámina de la aplicación recrea el soporte sin reproducir el texto ni las imágenes de la cartela. Las trazas del recinto central se muestran como restos visibles, sin darles una fecha, función o profundidad que las fuentes no acreditan. La lámina de la fototeca muestra por separado el rellano exterior de la escalera, por debajo de los contrafuertes. El desnivel de entrada no está resuelto en la maqueta territorial; la lámina no es una ruta de visita. El corte de la nave al sur del Foro se muestra por separado: cuatro salas abovedadas y un pequeño depósito entre dos de ellas. No es la sección de la gran cisterna ni modifica el terreno o el recorrido del Castillo.",
       "sourceIds": [
         "foro-terrazas-1998",
         "plan-director-2000",
@@ -527,6 +527,17 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-foro-z01-cotas.md",
             "alt": "Tres niveles relativos de la escalera exterior del Foro: Carrer Vell a cero, mirador a cuatro metros y escalera existente a trece metros y setenta y ocho centímetros.",
             "caption": "Tres cotas relativas del proyecto. La foto de enero de 2026 permite reconocer el rellano de madera y la escalera de piedra, pero no mide la altura final de entrega."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/foro-salas-lleoneres-corte.webp",
+            "width": 1440,
+            "height": 1010,
+            "alt": "Axonometría seccionada de cuatro salas abovedadas al sur del Foro. Planta con longitudes interiores 4,50, 3,65, 4,50 y 3,65 m; sección de 2,50 m de ancho y aproximadamente 3 m de alto.",
+            "caption": "Cuatro salas descritas junto a las bajadas a las Lleoneres. El intervalo entre la tercera y la cuarta contiene un pequeño depósito. Son distintas de la gran cisterna: no se dibujan niveles ni una ruta actual.",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/569_129-El-Forum-senatorial-44.pdf#page=14",
+            "kind": "diagram",
+            "author": "Saguntum, a partir de Manuel Civera i Gómez",
+            "dateLabel": "Mediciones publicadas en 2010"
           }
         ],
         "archiveLinks": [
@@ -554,6 +565,16 @@
             "label": "Ver la escalera desde arriba, hacia Carrer Vell · enero de 2026",
             "url": "https://aytosagunto.es/media/qsmf2trj/c3pb_img_6394_retoc.jpg?width=850",
             "note": "Ayuntamiento de Sagunto, publicado el 13 de enero de 2026, durante las obras. Se distinguen la madera y la escalera de piedra en el mismo recorrido. Sin cota final ni condición de acceso."
+          },
+          {
+            "label": "Leer la interpretación de las salas y del desagüe · Arse 44",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/569_129-El-Forum-senatorial-44.pdf#page=15",
+            "note": "Manuel Civera i Gómez, p. 143. Distingue la nave de la gran cisterna y describe el desagüe hacia la ladera. La función de baños y servicios es su propuesta; no confirma una ruta actual."
+          },
+          {
+            "label": "Ver fotografías de la puerta y del interior en el reportaje de 2013",
+            "url": "https://castillodesagunto.blogspot.com/2013/11/las-leoneras-una-cisterna-romana.html",
+            "note": "Murbiter distingue el tramo reutilizado y las mazmorras posteriores. El reportaje no da la posición de cada toma, no acredita el acceso actual y no se usa para fijar medidas."
           }
         ]
       }
