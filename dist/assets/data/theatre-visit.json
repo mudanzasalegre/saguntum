@@ -458,8 +458,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Observa la media luna libre, los dos niveles senatoriales y el borde de la tarima. Gira hacia arriba para comparar su escala con la cávea y la cubierta escénica.",
-      "modelNote": "En la vista actual la superficie gris de la media luna se distingue de la piedra clara del borde y del suelo delante de la tarima. Las texturas son interpretativas. No se asigna un material exacto ni se reproducen las rejillas sin una planta comprobada. El estado anterior a la reforma conserva su propio firme.",
+      "lookFor": "Observa la media luna libre, los dos niveles senatoriales y el borde de la tarima. Gira hacia arriba para comparar su escala con la cávea y la cubierta escénica. En las fotos del estado actual, distingue las dos direcciones de las rejillas: una sigue el frente escénico y la otra cruza hacia el borde curvo.",
+      "modelNote": "En la vista actual la superficie gris de la media luna se distingue de la piedra clara del borde y del suelo delante de la tarima. Las texturas son interpretativas. Las fotos muestran las dos rejillas actuales, pero sin planta comprobada no se dibujan en 3D ni se identifican con la cloaca arqueológica. El estado anterior a la reforma conserva su propio firme.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-portaceli-1993",
@@ -558,9 +558,14 @@
             "note": "Pieter van Everdingen, 25 de febrero de 2020, CC BY-SA 4.0; se distinguen los dos tramos de peldaños junto a la orchestra."
           },
           {
-            "label": "Ver la media luna gris y sus bordes claros",
+            "label": "Ver la media luna gris y las rejillas actuales",
             "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjc5h3RrzANzDRH3AdAw4vMbrU_NSn_qRPcWwYchEcD39TUO6tryj8R_6MOfhocFBrVbqoaavMU-CMxzSRnjePrzHBPMhAALpCNbdJlpgQNCYEOmyCLwELB5CsMdIQSJ_EjznOeNWusgfUgcv44Xt_9gpjqq4w_kUAsMFICEOrHXIjfnLgcsM7tVGRcsl8/s1100/543-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
-            "note": "Recorriendo Europa, fotografía 543 del reportaje publicado en junio de 2026. La fecha exacta de toma no consta."
+            "note": "Recorriendo Europa, fotografía 543 del reportaje del 17 de junio de 2026 (fecha de captura sin identificar). Se ve la unión en T de una rejilla paralela al escenario y un ramal que llega al borde curvo."
+          },
+          {
+            "label": "Ver la rejilla transversal desde el graderío",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrW5H2gxvAiYceFP0KZzfk_Kyw3ZZ3Xp3Fw0-YWBSPdiB8nIkjCWJEuT94mQ6tN93hUqUgF-W02inIz8RQcENjwoFVtTuALYMJkdLO0knVg64TEfzV8KYDBz0f2cpuRiZ-4yGk0r0BxHDsvHuKSk-FhD_-NqxECHV7qPEULxnSHdX02D-hb94HZ3jQrSk/s1100/535-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "note": "Recorriendo Europa, fotografía 535 del mismo reportaje. El ramal se distingue junto al escalón bajo. La foto no fija su anchura ni su posición en planta."
           },
           {
             "label": "Ver la orchestra antes de la reforma · Almagro, lámina III",
