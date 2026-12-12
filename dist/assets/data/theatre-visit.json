@@ -1387,14 +1387,23 @@
             "teatro-grassi-1993"
           ],
           "confidence": "interpretive"
+        },
+        {
+          "text": "En el estudio del Teatro, las puertas laterales en la parte alta de la ima cavea comunicaban los aditus con las gradas situadas sobre ellos. Es una lectura arqueológica, no una indicación del acceso actual.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Busca el paso abovedado bajo la plataforma y su encuentro con las primeras filas. Observa la diferencia entre el soporte de fábrica y los planos rehechos.",
-      "modelNote": "Se representa la relación entre el aditus y la plataforma lateral. Los acabados siguen la lectura del conjunto rehabilitado; no se añaden asientos ceremoniales ni mobiliario romano supuesto.",
+      "lookFor": "Desde la cávea, mira cómo las gradas bajas se encuentran con la plataforma lateral. Abre las fotos para distinguir la piedra del paso abovedado inferior y la gradería, sin confundir los dos niveles.",
+      "modelNote": "Se representa la relación entre el aditus y la plataforma lateral. Los acabados siguen la lectura del conjunto rehabilitado; no se añaden asientos ceremoniales ni mobiliario romano supuesto. «Acercar al detalle» ofrece un encuadre desde la cávea hacia ese encuentro; no traslada al visitante a la plataforma ni abre un paso nuevo.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-grassi-1993",
-        "teatro-casa-arquitectura"
+        "teatro-casa-arquitectura",
+        "teatro-tribunalia-joanbanjo-arco",
+        "teatro-tribunalia-joanbanjo-paso"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1414,8 +1423,42 @@
       "fitBounds": false,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/tribunalia-arco-sillares-joanbanjo.webp",
+            "width": 1040,
+            "height": 811,
+            "kind": "documentary",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "alt": "Arco bajo en el lateral del graderío, con dovelas grises regulares entre fábricas de piedra irregular.",
+            "caption": "Las dovelas de piedra labrada se distinguen de la fábrica irregular por encima. Esta vista no identifica por sí sola el arco con una tribuna concreta ni fecha sus reparaciones.",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt%2C_graderia_i_arc.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/tribunalia-paso-lateral-joanbanjo.webp",
+            "width": 801,
+            "height": 1040,
+            "kind": "documentary",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "alt": "Paso lateral abovedado del Teatro, visto desde dentro; muro de ladrillo fino a la izquierda y piedra en hiladas a la derecha.",
+            "caption": "La vista desde el interior permite distinguir el pasaje inferior de la superficie alta del graderío. A la izquierda conviven ladrillo y piedra en el paramento. No equivale a una vista desde las gradas superiores.",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt%2C_arc_lateral_d%27acc%C3%A9s.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          }
+        ],
         "archiveLinks": [
+          {
+            "label": "Dónde se situaban las gradas sobre los aditus · lámina 7",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861#page=5",
+            "note": "Hernández, López, Pascual y Aranegui (1993), p. 29. Texto y planta modular; no es un plano de circulación vigente."
+          },
           {
             "label": "Consultar la planta y la excavación del teatro",
             "url": "https://revistas.um.es/car/article/download/68181/65651/283861",
@@ -3461,6 +3504,28 @@
       "locator": "Arquitectura Viva 33, p. 34, reproducida en el Plan Director, hoja 116.",
       "note": "La pasarela es un elemento moderno separado de los muros excavados. No se la incorpora al itinerario público como un paso verificable.",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-tribunalia-joanbanjo-arco",
+      "title": "Arco de sillares junto a la gradería",
+      "author": "Joanbanjo",
+      "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt%2C_graderia_i_arc.JPG",
+      "type": "fotografía de autor",
+      "year": 2011,
+      "accessed": "2026-12-12",
+      "locator": "8 de enero de 2011 · Wikimedia Commons · CC BY-SA 3.0",
+      "note": "Las dovelas de piedra labrada se distinguen de la fábrica irregular por encima. Esta vista no identifica por sí sola el arco con una tribuna concreta ni fecha sus reparaciones."
+    },
+    {
+      "id": "teatro-tribunalia-joanbanjo-paso",
+      "title": "Paso lateral bajo el graderío",
+      "author": "Joanbanjo",
+      "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt%2C_arc_lateral_d%27acc%C3%A9s.JPG",
+      "type": "fotografía de autor",
+      "year": 2011,
+      "accessed": "2026-12-12",
+      "locator": "8 de enero de 2011 · Wikimedia Commons · CC BY-SA 3.0",
+      "note": "La vista desde el interior permite distinguir el pasaje inferior de la superficie alta del graderío. A la izquierda conviven ladrillo y piedra en el paramento. No equivale a una vista desde las gradas superiores."
     }
   ],
   "methodology": [

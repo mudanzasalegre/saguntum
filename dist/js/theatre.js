@@ -836,6 +836,8 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   let localOffset=id==='teatro-conjunto'?[77,72,92]:[radius*.36,Math.max(18,radius*1.0),Math.max(24,radius*1.45)];
   if(id==='teatro-aditus-oriental')localOffset=[9-x,2.6-y,-.8-z];
   if(id==='teatro-basilicas')localOffset=[29,24,19];
+  // Observe the junction of the lateral levels from the open cavea.
+  if(id==='teatro-tribunalia')localOffset=[-10,9,10];
   if(id==='teatro-vomitoria')localOffset=[Math.cos(PI*.38)*21.5-x,10.85-y,Math.sin(PI*.38)*21.5-z];
   if(id==='teatro-portico')localOffset=[17,21,-29];
   if(id==='teatro-summa-cavea')localOffset=[15,18,-23];
@@ -845,6 +847,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   const rotate=v=>[v[0]*c+v[2]*s,v[1],-v[0]*s+v[2]*c];
   let localClose=localOffset.map((n,i)=>n*(i===1?.76:.70));
   if(id==='teatro-aditus-oriental')localClose=[12-x,2.5-y,-.8-z];
+  if(id==='teatro-tribunalia')localClose=[-11.8,3.8,7.4];
   if(id==='teatro-vomitoria')localClose=[Math.cos(PI*.38)*23.5-x,10.85-y,Math.sin(PI*.38)*23.5-z];
   const offset=rotate(localOffset),closeOffset=rotate(localClose),interiorView=['teatro-aditus-oriental','teatro-vomitoria'].includes(id);
   if(!interiorView)for(const v of[offset,closeOffset])v[1]=Math.max(v[1],heightAt(target.x+v[0],target.z+v[2])+3-target.y);
