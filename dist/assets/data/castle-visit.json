@@ -1664,7 +1664,23 @@
       ],
       "order": 19,
       "readingMinutes": 2,
-      "nearLabel": "Ver la subida"
+      "nearLabel": "Ver la subida",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Zócalos y camino de San Fernando · enero de 2018",
+            "url": "https://s2.wklcdn.com/image_1/43512/21984216/13873910.400x300.jpg",
+            "note": "TRIKINEITOR, Wikiloc. Documenta el aspecto del recinto en ese momento."
+          },
+          {
+            "label": "Placa de la plaza de San Fernando · enero de 2018",
+            "url": "https://s0.wklcdn.com/image_1/43512/21984216/13873914.400x300.jpg",
+            "note": "TRIKINEITOR, Wikiloc. No confirma el mobiliario actual."
+          }
+        ]
+      }
     },
     {
       "id": "antiquarium",
@@ -2129,7 +2145,48 @@
       ],
       "order": 24,
       "readingMinutes": 2,
-      "nearLabel": "Ver los almacenes"
+      "nearLabel": "Ver los almacenes",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/castillo/fotos/ciudadela-conillera-2009.webp",
+            "width": 960,
+            "height": 720,
+            "kind": "archive",
+            "dateLabel": "26 de septiembre de 2009",
+            "author": "Enrique Íñiguez Rodríguez (Qoan)",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Castell._Ciutadella_i_teatre_des_de_la_pla%C3%A7a_de_la_Conillera.JPG",
+            "alt": "Vista occidental desde la Conillera: silueta de la Ciudadela sobre la ladera y Teatro Romano en primer término.",
+            "caption": "La Ciudadela vista desde la Conillera. El telégrafo se recorta sobre la cresta; el teatro está en primer término.",
+            "adaptation": "Reducción a WebP de 960 × 720, sin recorte. Misma licencia."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Las dos puertas y la cornisa de los almacenes",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-77.jpg",
+            "note": "Fortificaciones de España (Ricsol), galería publicada en 2022. Fecha de toma no confirmada."
+          },
+          {
+            "label": "Una bóveda fotografiada desde el interior",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-78.jpg",
+            "note": "Fortificaciones de España (Ricsol), galería publicada en 2022. No implica acceso presencial."
+          },
+          {
+            "label": "Perfil del terreno y muros de la Ciudadela · enero de 2018",
+            "url": "https://s1.wklcdn.com/image_1/43512/21984219/13874011.400x300.jpg",
+            "note": "TRIKINEITOR, Wikiloc. Referencia visual de los restos."
+          },
+          {
+            "label": "Notas de campo de Civera sobre las cisternas y el entorno de la Torre de Hércules",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=17",
+            "note": "ARSE 41 (2007), pág. 165; descripción y medidas en la pág. 168. Croquis orientativo, no planta georreferenciada."
+          }
+        ]
+      }
     },
     {
       "id": "dos-mayo",

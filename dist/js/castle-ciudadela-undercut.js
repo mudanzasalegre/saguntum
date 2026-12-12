@@ -14,6 +14,20 @@ export function createMagazineUndercut(project,sampleUncut){
   });
   return (x,z,h)=>{
     const ox=x-a.x,oz=z-a.z,u=ox*dx+oz*dz,v=ox*dz-oz*dx;
+    // The photograph shows a shared apron between and beside the doorways.
+    // The source height rises into two tall triangular wedges on coarse cells
+    // when clearance is only cut at the door axes. Extend the *upper cap*
+    // across the front, anchored to the same two approach samples.
+    const side=Math.max(0,-u,u-length)/1.9;
+    const front=Math.max(0,v-3.28)/4.3;
+    const rear=Math.max(0,-1.28-v)/2.05;
+    const margin=Math.hypot(side,front,rear);
+    if(margin<1){
+      const crossfall=(doors[1].h-doors[0].h)/(doors[1].u-doors[0].u);
+      const target=doors[0].h+(u-doors[0].u)*crossfall+.055-.038*Math.max(0,v-1);
+      const allowance=margin*margin*3.2/(1.012-margin);
+      h=Math.min(h,target+allowance);
+    }
     if(v>2.6||v< -5.6||u<0||u>length)return h;
     for(const door of doors){
       const d=Math.max(0,Math.abs(u-door.u)-1.97,-4.2-v,v-1.35);

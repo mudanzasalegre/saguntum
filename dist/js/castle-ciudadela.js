@@ -1,4 +1,5 @@
 import {MAGAZINE_FRONT} from './castle-ciudadela-undercut.js';
+import {buildCiudadelaCoping} from './castle-ciudadela-cornisa.js';
 
 // Ciudadela of Sagunto, surviving fabric. Lines trace the PNOA orthophoto in
 // ETRS89 / UTM 30N (733038,4395285–733198,4395425), with the existing OSM
@@ -154,9 +155,8 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   const outside=[out.x,0,out.z],toRoof=[0,1,0];
   function panel(u,v){
     if(v<=u)return;
-    const a=xyz(u,baseY(u)),b=xyz(v,baseY(v)),c=xyz(v,coping-.04),d=xyz(u,coping-.04);
+    const a=xyz(u,baseY(u)),b=xyz(v,baseY(v)),c=xyz(v,coping-.018),d=xyz(u,coping-.018);
     face(magazine,'east-masonry',directedQuad(a,b,c,d,outside));
-    face(magazine,'worn-ashlar',directedQuad(xyz(u,coping-.28,.06),xyz(v,coping-.28,.06),xyz(v,coping,.06),xyz(u,coping,.06),outside));
   }
   const half=.67,depth=2.80;
   let last=0;
@@ -180,10 +180,10 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
     }
     face(magazine,'gallery-ground',directedQuad(xyz(lo,threshold,.10),xyz(hi,threshold,.10),xyz(hi,threshold,-depth),xyz(lo,threshold,-depth),toRoof));
     const c=at(u,.02);batch.box(key(magazine,'worn-ashlar'),c.x,base+2.13,c.z,2*half+.23,.26,.42,orient,.92);
-    const band=at(u,.02);batch.box(key(magazine,'worn-ashlar'),band.x,coping-.14,band.z,2*half+.015,.28,.13,orient,.97);
     record.magazineOpenings.push({u,width:half*2,threshold,center:xyz(u,base+1.07,.08),eye:xyz(u,base+1.7,8),transom:base+2.13,spring,reveal:depth});
   }
   panel(last,length);
+  buildCiudadelaCoping({batch,material:key(magazine,'worn-ashlar'),length,coping,at,yaw:orient});
   record.magazine={front:front.map(p=>[p.x,p.z]),width:length,roof:coping,source:'Ricsol 77–79, 81; georeferencing and chamber depth approximate'};
 
   // Opposite lips of the western ditch. The mapped opening remains visibly
