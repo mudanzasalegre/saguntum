@@ -236,7 +236,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
  }
  function clearTheatreEarlier(signal=true){
   ++theatreEarlierToken;
-  const old=theatreEarlier;theatreEarlier=null;status.theatreSectionD=false;status.theatreEra='current';status.theatreTerrain=null;
+  const old=theatreEarlier;theatreEarlier=null;status.theatreSectionD=false;status.theatreDrainagePlan=false;status.theatreEra='current';status.theatreTerrain=null;
   if(!old)return;
   old.ground.dispose();releaseModel(old.scene.root);
   syncTheatreVisibility();
@@ -272,6 +272,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
  }
  function setTheatreSectionD(on){
   if(!theatreEarlierMode())return null;
+  if(on){theatreEarlier.scene.drainPlan.set(false);status.theatreDrainagePlan=false;}
   const pose=theatreEarlier.scene.sectionD.set(on);
   status.theatreSectionD=theatreEarlier.scene.sectionD.active;
   return pose;
@@ -283,7 +284,15 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   notify();
  }
  return {places,group:root,get stats(){return status;},setTheatreEarlier,setTheatreSectionD,
-  theatreEastAditusView(){return theatreEarlierMode()?theatreEarlier.scene.eastAditusView():null;},get theatreEarlier(){return theatreEarlierMode();},
+  theatreEastAditusView(){return theatreEarlierMode()?theatreEarlier.scene.eastAditusView():null;},
+  setTheatreDrainagePlan(on){
+   if(!theatreEarlierMode())return null;
+   const old=theatreEarlier.scene;
+   if(on)old.sectionD.set(false);
+   status.theatreSectionD=old.sectionD.active;
+   const pose=old.drainPlan.set(on);status.theatreDrainagePlan=old.drainPlan.active;
+   return pose;
+  },get theatreEarlier(){return theatreEarlierMode();},
   theatreGroundContains(x,z){return theatreEarlierMode()&&theatreEarlier.ground.contains(x,z);},
   get relief(){
    if(!root.visible)return [];

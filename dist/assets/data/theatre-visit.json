@@ -1599,11 +1599,12 @@
         }
       ],
       "lookFor": "Con Corte activo, sigue la conducción bajo la escena y relaciónala con el descenso de la ladera hacia la fachada posterior.",
-      "modelNote": "El trazado es un esquema del drenaje documentado. No permite recorrer una red real ni atribuir a cada tramo la forma o el funcionamiento actuales.",
+      "modelNote": "El trazado es un esquema del drenaje documentado. No permite recorrer una red real ni atribuir a cada tramo la forma o el funcionamiento actuales. El plano histórico distingue la conducción central de la oriental; el corte didáctico actual no es un levantamiento de la red.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-estructura-1986",
-        "teatro-almagro-lamina-vii"
+        "teatro-almagro-lamina-vii",
+        "teatro-almagro-planta-5"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1640,6 +1641,11 @@
             "label": "Corredor del postcenio y salida de la cloaca · lámina VII",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22",
             "note": "La foto inferior muestra la salida baja de la cloaca en el corredor. No acredita su profundidad, continuidad ni que sea un paso."
+          },
+          {
+            "label": "Consultar el trazado documentado de las cloacas",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_06",
+            "note": "Planta 5 de Almagro (1979). La lectura en planta, en «Antes de la reforma», no reconstruye sus cotas."
           }
         ]
       }
@@ -2581,6 +2587,17 @@
       "locator": "AA-013_09, escala 1:200",
       "note": "Dos vanos altos y tres arcos principales visibles en el alzado. La profundidad de los vanos altos es desconocida.",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-almagro-planta-5",
+      "title": "Planta 5 del Teatro Romano · trazado de las cloacas",
+      "author": "Antonio Almagro Gorbea",
+      "year": 1979,
+      "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_06",
+      "type": "levantamiento fotogramétrico",
+      "locator": "AA-013_06, 1:200, A2",
+      "note": "Dibuja los ramales de la orchestra y las conducciones central y oriental. No establece por sí sola el perfil vertical ni la continuidad de todos los tramos.",
+      "accessed": "2026-12-12"
     }
   ],
   "methodology": [
@@ -2654,6 +2671,11 @@
       "label": "Alzado de los arcos y la cávea antes de la reforma · sección C",
       "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_09",
       "note": "AA-013_09, escala 1:200"
+    },
+    {
+      "label": "Plano original de las cloacas · Almagro, planta 5",
+      "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_06",
+      "note": "AA-013_06, 1:200."
     }
   ]
 }

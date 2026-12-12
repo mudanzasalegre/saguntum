@@ -1,4 +1,5 @@
 import {theatreSectionDView} from './theatre-pre-reform-section-d.js';
+import {theatreDrainagePlanView} from './theatre-pre-reform-drainage.js';
 import * as T from '../assets/vendor/three.core.js';
 import {registerPreReformTheatre,PRE_REFORM_CONTROL} from './theatre-pre-reform-registration.js';
 import {createPreReformTheatreStage,createPreReformTheatreForecourt} from './theatre-pre-reform.js';
@@ -55,5 +56,5 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
   target:sheet.localToWorld(new T.Vector3(-33.15,5.75,-4.8)),
   fov:59,physicalAccess:false
  });
- return {root,sheet,eastAditusView,sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
+ return {root,sheet,eastAditusView,drainPlan:theatreDrainagePlanView(sheet),sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
 }

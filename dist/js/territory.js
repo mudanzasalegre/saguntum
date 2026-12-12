@@ -68,13 +68,13 @@ export async function openSimulator({atlasMode=false}={}){
   const core={x:(sag.x+port.x)/2,z:(sag.z+grau.z)/2,anchors:zones,range:Math.max(6100,Math.hypot(port.x-sag.x,grau.z-sag.z)*.94)};
   let nav,buildings,network,heritage,atmosphere,renderer,canopy,tourPanel,selected=null,historical=false;
   let focus2D={...core},budget=1,hour=15,markerButtons=[];
-  let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null,theatreAditusReturn=null;
+  let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null,theatreAditusReturn=null,theatreDrainReturn=null;
   const theatreSectionSource='https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_10';
   // A separate comparison, not the generic Roman reconstruction or the
   // cutaway. Reuse styling, without changing the existing circus controls.
   const theatreToggle=document.createElement('div');theatreToggle.className='sim-circo-modes';theatreToggle.id='sim-theatre-presentation';theatreToggle.setAttribute('role','group');theatreToggle.setAttribute('aria-label','Estado del Teatro Romano');theatreToggle.hidden=true;
-  const theatreCurrent=document.createElement('button'),theatreEarlier=document.createElement('button'),theatreCrossSection=document.createElement('button'),theatreAditus=document.createElement('button');
-  for(const [button,id,label] of [[theatreCurrent,'sim-theatre-current','Actual'],[theatreEarlier,'sim-theatre-earlier','Antes de la reforma'],[theatreCrossSection,'sim-theatre-cross-section','Corte D de Almagro'],[theatreAditus,'sim-theatre-east-aditus','Aditus este']]){
+  const theatreCurrent=document.createElement('button'),theatreEarlier=document.createElement('button'),theatreCrossSection=document.createElement('button'),theatreAditus=document.createElement('button'),theatreDrain=document.createElement('button');
+  for(const [button,id,label] of [[theatreCurrent,'sim-theatre-current','Actual'],[theatreEarlier,'sim-theatre-earlier','Antes de la reforma'],[theatreCrossSection,'sim-theatre-cross-section','Corte D de Almagro'],[theatreAditus,'sim-theatre-east-aditus','Aditus este'],[theatreDrain,'sim-theatre-drain-plan','Planta de las cloacas']]){
     button.type='button';button.id=id;button.textContent=label;theatreToggle.append(button);
   }
   const theatrePlan=document.createElement('figure');theatrePlan.id='sim-theatre-plan';theatrePlan.hidden=true;theatrePlan.style.margin='.45rem 0';
@@ -87,7 +87,10 @@ export async function openSimulator({atlasMode=false}={}){
     const li=document.createElement('li'),a=document.createElement('a');
     a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=entry.label;li.append(a);theatreArchiveList.append(li);
   }
-  theatreArchive.append(theatreArchiveHeading,theatreArchiveList);
+  const fallbackDrain=document.createElement('img');fallbackDrain.src='./assets/data/theatre-pre-reform-drainage.svg';
+  fallbackDrain.alt='Esquema de la cloaca central y la oriental según la planta 5 de Almagro';fallbackDrain.loading='lazy';
+  fallbackDrain.style.cssText='max-width:100%;height:auto;margin:.45rem 0';fallbackDrain.hidden=true;
+  theatreArchive.append(theatreArchiveHeading,theatreArchiveList,fallbackDrain);
   $('circo-presentation').after(theatreToggle,theatrePlan,theatreArchive);
   const theatrePhotos=document.createElement('div');theatrePhotos.id='sim-theatre-photos';theatrePhotos.hidden=true;
   $('stop-reading').after(theatrePhotos);
@@ -105,7 +108,11 @@ export async function openSimulator({atlasMode=false}={}){
     const inCrossSection=theatre&&old&&!!heritage?.stats.theatreSectionD;
     theatreArchive.hidden=!theatre||!old||!theatreArchiveList.firstChild;
     if(theatreArchive.hidden)theatreArchive.open=false;
-    const inAditus=theatre&&old&&!!theatreAditusReturn;
+    const inAditus=theatre&&old&&!!theatreAditusReturn,inDrain=theatre&&old&&!!heritage?.stats.theatreDrainagePlan;
+    fallbackDrain.hidden=!theatre||!old||!!heritage;
+    theatreDrain.hidden=!theatre||!old||!heritage;
+    theatreDrain.setAttribute('aria-pressed',String(inDrain));
+    theatreDrain.textContent=inDrain?'Volver al conjunto anterior':'Planta de las cloacas';
     theatreAditus.hidden=!theatre||!old||!heritage;
     theatreAditus.setAttribute('aria-pressed',String(inAditus));
     theatreAditus.textContent=inAditus?'Volver al conjunto anterior':'Aditus este';
@@ -118,8 +125,9 @@ export async function openSimulator({atlasMode=false}={}){
     map.setContemporaryBase(theatre&&old);
     network?.setTheatreRoadEra(theatre&&old);
     if(!theatre)return;
-    const phase=requestedVisitMode(selected,activeStop,cameras.theatre?.[activeStop?.id]?.presentation);
-    const summary=inCrossSection?'Corte de Almagro (1979). Tres huecos documentados, sin deducir su profundidad ni un paso a pie.':old?(heritage?'Antes de las obras de 1990 · observación, no recorrido a pie. El entorno exterior es actual.':'Esquema del Teatro antes de las obras de 1990 · el mapa territorial es actual.'):phase==='cut'?'Sección de la visita':phase==='historical'?'Reconstrucción histórica':'';
+    const viewPresentation=cameras.theatre?.[activeStop?.id]?.presentation;
+    const phase=viewPresentation?.requiresSection||activeStop?.requiresSection?'cut':requestedVisitMode(selected,activeStop,viewPresentation);
+    const summary=inDrain?'Planta 5 de Almagro (1979). Verde: eje central y ramales; ocre: lado este; círculo: salida. No muestra cotas ni paso a pie.':inCrossSection?'Corte de Almagro (1979). Tres huecos documentados, sin deducir su profundidad ni un paso a pie.':old?(heritage?'Antes de las obras de 1990 · observación, no recorrido a pie. El entorno exterior es actual.':'Esquema del Teatro antes de las obras de 1990 · el mapa territorial es actual.'):phase==='cut'?'Sección de la visita':phase==='historical'?'Reconstrucción histórica':'';
     $('history').hidden=true;$('era').hidden=!note&&!summary;
     $('era').textContent=note||summary;
     if(old&&(inCrossSection||!heritage)&&!note){
@@ -145,7 +153,8 @@ export async function openSimulator({atlasMode=false}={}){
     nav.frame(new T.Vector3().fromArray(view.target),new T.Vector3().fromArray(view.eye),view.fov,true,true);
   }
   function clearTheatreEra(update=true,note,preserveFrame=false){
-    const view=preserveFrame&&theatreEra==='historical'&&(theatreAditusReturn||theatreSectionReturn||nav?.snapshot());
+    const view=preserveFrame&&theatreEra==='historical'&&(theatreDrainReturn||theatreAditusReturn||theatreSectionReturn||nav?.snapshot());
+    theatreDrainReturn=null;
     theatreAditusReturn=null;
     theatreSectionReturn=null;
     ++theatreEraToken;theatreEra='current';status.theatreEra='current';
@@ -192,7 +201,8 @@ export async function openSimulator({atlasMode=false}={}){
       if(theatreSectionReturn)pinEraView(theatreSectionReturn);
       theatreSectionReturn=null;
     }else{
-      const previous=theatreAditusReturn||nav.snapshot(),pose=heritage.setTheatreSectionD(true);
+      const previous=theatreDrainReturn||theatreAditusReturn||nav.snapshot(),pose=heritage.setTheatreSectionD(true);
+      theatreDrainReturn=null;
       theatreAditusReturn=null;
       if(!pose)return;
       theatreSectionReturn=previous;
@@ -209,10 +219,25 @@ export async function openSimulator({atlasMode=false}={}){
     if(theatreAditusReturn){
       pinEraView(theatreAditusReturn);theatreAditusReturn=null;
     }else{
-      theatreAditusReturn=theatreSectionReturn||nav.snapshot();theatreSectionReturn=null;
+      theatreAditusReturn=theatreDrainReturn||theatreSectionReturn||nav.snapshot();theatreSectionReturn=null;theatreDrainReturn=null;
+      heritage.setTheatreDrainagePlan(false);
       heritage.setTheatreSectionD(false);
       const k=Math.max(1,1.08/(innerWidth/Math.max(1,innerHeight)));
       const eye=pose.eye.clone().sub(pose.target).multiplyScalar(k).add(pose.target);
+      nav.frame(pose.target,eye,pose.fov,true,true);
+    }
+    showTheatreControls();
+  };
+  theatreDrain.onclick=()=>{
+    if(selected?.id!=='theatre'||theatreEra!=='historical'||!heritage||!nav)return;
+    if(theatreDrainReturn){
+      heritage.setTheatreDrainagePlan(false);pinEraView(theatreDrainReturn);theatreDrainReturn=null;
+    }else{
+      const previous=theatreAditusReturn||theatreSectionReturn||nav.snapshot();
+      const pose=heritage.setTheatreDrainagePlan(true);if(!pose)return;
+      theatreDrainReturn=previous;theatreAditusReturn=null;theatreSectionReturn=null;
+      const aspect=innerWidth/Math.max(1,innerHeight);
+      const eye=pose.eye.clone().sub(pose.target).multiplyScalar(Math.max(1,1.30/aspect)).add(pose.target);
       nav.frame(pose.target,eye,pose.fov,true,true);
     }
     showTheatreControls();
