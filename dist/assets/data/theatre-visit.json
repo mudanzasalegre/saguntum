@@ -2021,7 +2021,7 @@
         }
       ],
       "lookFor": "Activa Leer las capas y compara el revestimiento central, los flancos rugosos y el gran cuerpo escénico. En Fuentes puedes abrir las imágenes anteriores y posteriores a la intervención.",
-      "modelNote": "La escena principal muestra el edificio conservado y rehabilitado. Las imágenes históricas sirven para explicar cambios; no se mezclan en una reconstrucción única ni se ofrece un estado romano completo.",
+      "modelNote": "La escena principal muestra el edificio conservado y rehabilitado. Las imágenes históricas sirven para explicar cambios; no se mezclan en una reconstrucción única ni se ofrece un estado romano completo. La postal de Crumière no está fechada. En otra publicación, el pie de la imagen 10 dice «Circa 1960», pero la vista muestra el edificio escénico de la reforma; por eso no se emplea como imagen de 1960.",
       "sourceIds": [
         "teatro-proyecto-1993",
         "teatro-portaceli-1993",
@@ -2069,6 +2069,20 @@
             "license": "Dominio público (PDM 1.0)",
             "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
             "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/teatro-postal-crumiere.webp",
+            "width": 1080,
+            "height": 713,
+            "kind": "archive",
+            "dateLabel": "Postal sin fecha de catálogo",
+            "author": "Fotógrafo anónimo · edición L. Crumière",
+            "license": "Dominio público",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "url": "https://bivaldi.gva.es/es/consulta/registro.cmd?id=9130",
+            "alt": "Postal sepia de la Biblioteca Valenciana: a la izquierda aparecen las gradas de piedra y a la derecha grandes arcos con luz al fondo, bajo un remate irregular.",
+            "caption": "El teatro en una postal sin fechar: se distinguen el graderío descubierto, el arco lateral abierto y la coronación irregular. No se toma como una vista fechada del modelo anterior a 1990.",
+            "adaptation": "Biblioteca Valenciana Nicolau Primitiu, fondo José Huguet, JH4/371. Postal completa convertida a WebP, sin recorte."
           },
           {
             "src": "./assets/visitas/theatre/fotos/cavea-1969-villafruela.webp",
@@ -2144,6 +2158,11 @@
             "label": "Dos fotos y memoria de las obras de Ferrant · Fundación Arquia",
             "url": "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6",
             "note": "La ficha reúne dos fotos de antes de la reforma de 1990 y resume las obras de Ferrant: muros y bóvedas, gradas de la media cávea y fábrica próxima al aditus este. La página no fecha de forma individual las dos tomas; se enlaza, no se reproduce."
+          },
+          {
+            "label": "Distinguir las dos épocas en las imágenes del INAH",
+            "url": "https://patrimoniomundialmexico.inah.gob.mx/uploads/pdf_publicaciones/7706969224.pdf#page=197",
+            "note": "Juan Ruesga, «Usar para conservar», p. 195 impresa. Imagen 8: estado anterior al cuerpo escénico actual. Imágenes 9 y 10: cuerpo de escena rehabilitado. El pie de la 10 no concuerda con lo fotografiado."
           }
         ]
       }
