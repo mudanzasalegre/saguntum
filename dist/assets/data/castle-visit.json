@@ -890,8 +890,8 @@
           "confidence": "interpretive"
         }
       ],
-      "lookFor": "Sitúa el sector al norte del templo y observa cómo las defensas posteriores pueden ocultar estructuras más antiguas.",
-      "modelNote": "Localización de sector aproximada: falta una huella georreferenciada de este depósito. Se mantiene separado de la gran cisterna sur.",
+      "lookFor": "Sitúa el sector al norte del templo y observa cómo las defensas posteriores pueden ocultar estructuras más antiguas. En la lámina, fíjate en el corte y sigue el rebosadero a través del muro oriental. El volumen se muestra vacío para poder leer el revestimiento, no porque el depósito esté abierto hoy.",
+      "modelNote": "El corte local conserva las medidas descritas por la excavadora: 6 × 2,90 m, 4 m de profundidad y rebosadero de 30 × 34 cm a través del muro oriental de 1,20 m. Sus curvas, el estrechamiento de la cavidad y la posición fina del conducto son interpretativos. La batería y el muro posterior la ocultan: no se abre el terreno ni se representa una ruta de acceso. Es distinta de la gran cisterna sur.",
       "sourceIds": [
         "cisterna-norte-1984"
       ],
@@ -900,7 +900,36 @@
       "coordinateMethod": "Foco aproximado sobre cartografía y planta publicada; no levantamiento topográfico.",
       "osmIds": [],
       "order": 8,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castillo/fotos/cisterna-norte-corte.webp",
+            "width": 1520,
+            "height": 896,
+            "dateLabel": "Planta y corte 3D del sondeo",
+            "author": "Saguntum · lectura a partir de Carmen Aranegui",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/782239a3-8e2d-43a5-810d-0e6fffb57f35/content#page=3",
+            "alt": "Planta de la cisterna de seis por 2,90 metros y corte 3D de cuatro metros de profundidad, con un rebosadero que atraviesa el muro oriental.",
+            "caption": "El revestimiento interior y el rebosadero distinguen la cavidad de su muro. Se retiran solo para la lectura la fábrica del primer plano y el relleno; el contorno fino es orientativo y el dibujo no abre una visita física.",
+            "adaptation": "Lámina propia a partir de las medidas y las figuras publicadas. No reproduce el dibujo ni una fotografía del sondeo."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Consultar la planta del sondeo · figura 1",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/782239a3-8e2d-43a5-810d-0e6fffb57f35/content#page=2",
+            "note": "Aranegui, SAGVNTVM 18 (1984), p. 196. A: cisterna; B: muro de apoyo; C: batería posterior; D: muro documentado por González Simancas."
+          },
+          {
+            "label": "Consultar la sección y el rebosadero · figura 2",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/782239a3-8e2d-43a5-810d-0e6fffb57f35/content#page=3",
+            "note": "p. 197. La sección dibuja el estrechamiento hacia el fondo y el encuentro con los sillares. El conducto no es un acceso para personas."
+          }
+        ]
+      }
     },
     {
       "id": "inscripcion",
@@ -2948,12 +2977,12 @@
       "id": "cisterna-norte-1984",
       "title": "La cisterna del flanco septentrional del foro de Saguntum",
       "author": "Carmen Aranegui Gascó",
-      "url": "https://rodrick.uv.es/items/d6ecc7c2-5dc7-428b-8e75-f750cb22fd98",
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/782239a3-8e2d-43a5-810d-0e6fffb57f35/content",
       "type": "memoria de excavación",
       "year": 1984,
       "accessed": "2026-11-19",
-      "locator": "SAGVNTVM 18, pp. 195–204; DOI 10.7203/SAGVNTVM.18.5300",
-      "note": "Excavación de julio de 1983. Copia del texto: https://www.academia.edu/34691665/La_cisterna_del_flanco_septentrional_del_foro_de_Saguntum"
+      "locator": "SAGVNTVM 18; planta p. 196 (fig. 1), corte p. 197 (fig. 2); DOI 10.7203/SAGVNTVM.18.5300",
+      "note": "Excavación de julio de 1983. El PDF del repositorio de la Universitat de València contiene las figuras originales."
     },
     {
       "id": "foro-terrazas-1998",
