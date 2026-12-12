@@ -57,6 +57,7 @@ export async function openSimulator({atlasMode=false}={}){
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
   const theatreGuideData=await documentData('theatre-visit');
   const theatreGalleries=new Map(theatreGuideData.stops.map(s=>[s.id,s.gallery]));
+  const castleGalleries=new Map((await documentData('castle-visit')).stops.filter(s=>s.gallery?.variant==='phototheque-v1').map(s=>[s.id,s.gallery]));
   const relatedByStop=new Map((await companionGuides).flatMap(g=>(g?.stops||[]).filter(s=>Array.isArray(s.relatedPlaces)).map(s=>[s.id,s])));
   for(const p of places){
     p.guide??=guides[p.id];
@@ -95,15 +96,17 @@ export async function openSimulator({atlasMode=false}={}){
   const theatrePhotos=document.createElement('div');theatrePhotos.id='sim-theatre-photos';theatrePhotos.hidden=true;
   $('stop-reading').after(theatrePhotos);
   let photoStop=null;
-  function showTheatrePhotos(id){
-    if(id===photoStop)return;
-    photoStop=id;
-    theatrePhotos.innerHTML=id?renderStopPhotoCollection(theatreGalleries.get(id)):'';
+  function showStopPhotos(collection,id){
+    const key=collection&&id?collection+':'+id:null;
+    if(key===photoStop)return;
+    photoStop=key;
+    const galleries=collection==='castle'?castleGalleries:theatreGalleries;
+    theatrePhotos.innerHTML=key?renderStopPhotoCollection(galleries.get(id)):'';
     theatrePhotos.hidden=!theatrePhotos.firstElementChild;
   }
   function showTheatreControls(note){
     const theatre=selected?.id==='theatre',old=theatreEra==='historical';
-    showTheatrePhotos(theatre&&!old?(activeStop?.id??null):null);
+    showStopPhotos(selected?.id==='castle'?'castle':theatre&&!old?'theatre':null,activeStop?.id);
     theatreToggle.hidden=!theatre;theatrePlan.hidden=!theatre||!old||!!heritage;
     const inCrossSection=theatre&&old&&!!heritage?.stats.theatreSectionD;
     theatreArchive.hidden=!theatre||!old||!theatreArchiveList.firstChild;
