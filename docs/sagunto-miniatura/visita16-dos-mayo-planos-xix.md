@@ -1,0 +1,6 @@
+# Dos de Mayo: dos lecturas del extremo occidental del Castillo
+
+- [Plano español del fuerte](https://aytosagunto.es/media/dxdotvx1/shdgr__gr_1_v_m_248_1__0001.pdf), © Service Historique de la Défense, Vincennes, **GR 1 VM 248/1**. La plaza marcada B es la primera en la cartela, que menciona el Dos de Mayo. Su plano de detalle distingue las obras ya existentes de otras nuevas y de las propuestas.
+- [Plano de la villa y el fuerte, fechado en 1813](https://aytosagunto.es/media/t1ebf1yn/shdgr__gr_1_v_m_248_6__0001.pdf), © Service Historique de la Défense, Vincennes, **GR 1 VM 248/6**. La capa urbana permite orientar el cerro: el teatro y la villa se dibujan por debajo de la cresta y el extremo occidental aparece a la derecha en la lámina. No corresponde simplemente a nuestro norte arriba. El extremo y el estrechamiento hacia el recinto contiguo se reconocen, pero el alfabeto de la leyenda no equivale al de la primera lámina ni a las paradas actuales.
+
+Se enlazan los facsímiles del Archivo Municipal sin copiar las hojas. Son referencias para la historia del conjunto, no instrucciones de visita ni cotas para reproducir los almacenes actuales. No se cambia la geometría, los dinteles ni el tramo sureste. Fototeca comprobada en ambos paneles, con anchos de 390 y 980 px.

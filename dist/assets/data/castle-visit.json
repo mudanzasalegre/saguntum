@@ -3042,7 +3042,7 @@
         }
       ],
       "lookFor": "Desde el patio occidental, cuenta los cinco vanos de los almacenes y fíjate en el travesaño que separa cada puerta de su hueco superior. El foso está al otro lado de la plaza, hacia Ciudadela.",
-      "modelNote": "Se distingue la fachada de los almacenes de Dos de Mayo de la de Ciudadela. El alzado y el abrigo de tierra son aproximados; los huecos muestran la embocadura, no una reconstrucción de las bóvedas completas ni un recorrido accesible. Los planos militares ilustran otra fase. Los cinco travesaños claros sobresalen un poco del frente según la fotografía frontal de Ricsol y la vista de 2014. La salida de 12 cm es una aproximación visual; no altera las cotas ni abre el interior. La ortofoto orienta el lienzo sur y sureste respecto a los cinco vanos. El área reparada dentro del lienzo no tiene delimitación verificada, por lo que su fábrica no se modifica.",
+      "modelNote": "Se distingue la fachada de los almacenes de Dos de Mayo de la de Ciudadela. El alzado y el abrigo de tierra son aproximados; los huecos muestran la embocadura, no una reconstrucción de las bóvedas completas ni un recorrido accesible. Los planos militares ilustran otra fase. Los cinco travesaños claros sobresalen un poco del frente según la fotografía frontal de Ricsol y la vista de 2014. La salida de 12 cm es una aproximación visual; no altera las cotas ni abre el interior. La ortofoto orienta el lienzo sur y sureste respecto a los cinco vanos. El área reparada dentro del lienzo no tiene delimitación verificada, por lo que su fábrica no se modifica. Los dos planos de archivo documentan la forma histórica del extremo occidental a escalas distintas. No se calcan sus muros sobre el relieve moderno ni se da por ejecutada toda obra proyectada.",
       "sourceIds": [
         "gazeta-1811",
         "arse-guardia-2019",
@@ -3158,6 +3158,16 @@
             "label": "Obras de emergencia y protección de 2017",
             "url": "https://aytosagunto.es/es/actualidad/el-ministerio-organiza-visitas-gratuitas-al-castillo-de-sagunto-para-explicar-su-proceso-de-restauracion/",
             "note": "Ayuntamiento de Sagunto. La memoria incluye intervenciones en Dos de Mayo y Ciudadela. No acredita la posición actual de barandillas."
+          },
+          {
+            "label": "Plano español del Castillo · el extremo del Dos de Mayo",
+            "url": "https://aytosagunto.es/media/dxdotvx1/shdgr__gr_1_v_m_248_1__0001.pdf",
+            "note": "© Service Historique de la Défense, Vincennes, GR 1 VM 248/1. Dentro de la plaza primera, la cartela menciona el Dos de Mayo. El plano separa obras antiguas, nuevas y proyectadas; no acredita que todas se ejecutaran."
+          },
+          {
+            "label": "El mismo extremo del cerro en el plano francés de 1813",
+            "url": "https://aytosagunto.es/media/t1ebf1yn/shdgr__gr_1_v_m_248_6__0001.pdf",
+            "note": "© Service Historique de la Défense, Vincennes, GR 1 VM 248/6. Compara el perfil del extremo oeste y su unión con el resto del recinto. Las letras no se trasladan al nomenclátor actual."
           }
         ]
       }
