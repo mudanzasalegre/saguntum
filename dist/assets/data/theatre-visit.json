@@ -2007,14 +2007,23 @@
             "teatro-estructura-1986"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Los tabiques de los pozos están hechos con piedras pequeñas dispuestas en hiladas. El paso ligero sobre el foso pertenece al proyecto de rehabilitación moderno, no al mecanismo romano.",
+          "sourceIds": [
+            "teatro-arqueologia-1993",
+            "teatro-proyecto-foso-1993"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Activa Corte y localiza la serie de compartimentos junto al borde del escenario. Compara su escala con la pasarela y con el tablado que se ha retirado.",
-      "modelNote": "Corte retira cubierta y tarima para explicar el subsuelo. La distribución de fosos y restos es esquemática; el estado mostrado no es una fase histórica completa ni una reconstrucción de la maquinaria.",
+      "modelNote": "Corte retira cubierta y tarima para explicar el subsuelo. La distribución de fosos y restos es esquemática; el estado mostrado no es una fase histórica completa ni una reconstrucción de la maquinaria. Se distinguen las hiladas bajas del foso y la pasarela moderna. El aparejo y el color se interpretan: no se conoce la posición exacta de cada piedra.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-estructura-1986",
-        "teatro-almagro-lamina-vii"
+        "teatro-almagro-lamina-vii",
+        "teatro-proyecto-foso-1993"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2037,6 +2046,16 @@
         "variant": "phototheque-v1",
         "photos": [],
         "archiveLinks": [
+          {
+            "label": "Los pozos del telón durante la excavación · lámina 11",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861#page=7",
+            "note": "Hernández, López, Pascual y Aranegui (1993), p. 31. Fotografía de excavación en blanco y negro; la fecha de toma no figura en el pie."
+          },
+          {
+            "label": "Cómo pasa la pasarela moderna junto al foso",
+            "url": "https://aytosagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=116",
+            "note": "Proyecto publicado en Arquitectura Viva 33 (1993), recogido en el Plan Director, hoja 116. Describe la separación entre la pasarela y los muros antiguos; no confirma que se pueda entrar hoy."
+          },
           {
             "label": "Ver figuras del cuerpo escénico y su subsuelo",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
@@ -3406,6 +3425,17 @@
       "year": 2015,
       "locator": "Nota 77, p. 86 del PDF; catálogo de obras, p. 147 del PDF.",
       "note": "Ambas referencias sitúan la interpretación en el Teatro Romano en 1989, pero discrepan en el mes. La actuación del certamen de València fue distinta.",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-proyecto-foso-1993",
+      "title": "El foso del escenario y su pasarela en la rehabilitación",
+      "author": "Giorgio Grassi y Manuel Portaceli / Plan Director del Castillo de Sagunto",
+      "url": "https://aytosagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=116",
+      "type": "memoria de arquitectura",
+      "year": 1993,
+      "locator": "Arquitectura Viva 33, p. 34, reproducida en el Plan Director, hoja 116.",
+      "note": "La pasarela es un elemento moderno separado de los muros excavados. No se la incorpora al itinerario público como un paso verificable.",
       "accessed": "2026-12-12"
     }
   ],

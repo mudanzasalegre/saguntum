@@ -1,3 +1,4 @@
+import {AULAEUM_COURSES,makeTheatreAulaeumCourses} from './theatre-aulaeum-courses.js';
 import {makeRearGrating04A,makeRearGrating04B,REAR_GRATING_04A,REAR_GRATING_04B} from './theatre-rear-grating-04b.js';
 import {appendTheatreVaultBarrel,theatreVaultCourseTexture,THEATRE_VAULT_FINISH} from './theatre-vault-courses.js';
 import { CAVEA_SLAB_FINISH,caveaSlabTexture,seatingUV,caveaSlabUV } from "./theatre-cavea-slab-finish.js";
@@ -182,6 +183,7 @@ const MATERIALS={
  stageFacingBrick:{color:'#e4d4b8',roughness:.94,map:'brick'},
  stageFacingCoping:{color:'#bdbdb7',roughness:.94},
  archaeology:{color:'#c5b69b',roughness:1,map:'masonry'},
+ aulaeumCourses:AULAEUM_COURSES,
  rail:{color:'#d5d6c8',roughness:.7,metalness:.27},
  rock:{color:'#a8a294',roughness:1},
  bark:{color:'#70614d',roughness:1},
@@ -219,11 +221,11 @@ class Batch{
  }
  raw(key,p,tint=1,polarRadius=0,surfaceUV=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius,surfaceUV);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE),rearGrating04A:makeRearGrating04A(THREE),rearGrating04B:makeRearGrating04B(THREE)},materials=[];
+  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),aulaeumCourses:makeTheatreAulaeumCourses(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE),rearGrating04A:makeRearGrating04A(THREE),rearGrating04B:makeRearGrating04B(THREE)},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,alphaTest:def.alphaTest??0,bumpMap:def.alphaTest?null:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='passageFloor'?.012:kind==='orchestraSurface'?.010:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,alphaTest:def.alphaTest??0,bumpMap:def.alphaTest?null:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='passageFloor'?.012:kind==='orchestraSurface'?.010:kind==='aulaeumCourses'?.013:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -795,10 +797,10 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  // and foundation heights are interpretive, never labelled a measured survey.
  const archK=K('hyposcaenium','interpretation','archaeology');
  b.box(archK,0,-6.4,-6.4,44,.45,6.6);
- for(const z of[-3.24,-5.31])wallWithDoors(b,K('aulaeum','interpretation','archaeology'),{z,y0:-5.275,y1:-1.725,width:43.5,depth:.65,doors:[{x:0,width:2.25,height:1.7}]});
+ for(const z of[-3.24,-5.31])wallWithDoors(b,K('aulaeum','interpretation','aulaeumCourses'),{z,y0:-5.275,y1:-1.725,width:43.5,depth:.65,doors:[{x:0,width:2.25,height:1.7}]});
  const widths=Array.from({length:16},(_,i)=>i%2?1.15:.52);widths[7]=.52;widths[8]=1.15;
  const total=widths.reduce((a,v)=>a+v,0)+17*.65;let xx=-total/2-.4;
- for(let i=0;i<17;i++){const crossesDrain=Math.abs(xx+.325)<1.45;const bottom=crossesDrain?-3.575:-5.275,top=-1.725;b.box(K('aulaeum','interpretation','archaeology'),xx+.325,(bottom+top)/2,-4.275,.65,top-bottom,1.42);xx+=.65+(widths[i]||0);}
+ for(let i=0;i<17;i++){const crossesDrain=Math.abs(xx+.325)<1.45;const bottom=crossesDrain?-3.575:-5.275,top=-1.725;b.box(K('aulaeum','interpretation','aulaeumCourses'),xx+.325,(bottom+top)/2,-4.275,.65,top-bottom,1.42);xx+=.65+(widths[i]||0);}
  for(const x of[-6.7,7.3])b.box(archK,x,-4,-7.48,.72,4.5,3.7);
  b.box(K('hyposcaenium','contemporary','metal'),0,-1.25,-8.8,43.2,.15,.72);
  for(const z of[-9.16,-8.44]){
