@@ -1,3 +1,4 @@
+import {appendTheatreProscaeniumFacing,PROSCAENIUM_FACING} from "./theatre-proscaenium-facing.js";
 import {appendTheatreScenicWindowBars} from "./theatre-scenic-window-bars.js";
 import {appendTheatreRailPickets} from "./theatre-cavea-rail.js";
 import {makeTheatrePassageFloorTexture} from './theatre-passage-floor.js';
@@ -34,13 +35,7 @@ export const REAR_SCENIC_FURNISHING=Object.freeze({
  pockets:Object.freeze([...Array.from({length:10},(_,i)=>24.50-i*2.40),...Array.from({length:9},(_,i)=>-2.91-i*2.40)]),
  pocketY:6.62,pocketWidth:.44,pocketHeight:.57,pocketDepth:.34
 });
-// Front-facing archive photograph and the independent P. van Everdingen
-// view of 25 Feb 2020. These are photo-scaled models, not measured stairs.
-export const PROSCAENIUM_FACING=Object.freeze({
- deckY:1.20,sillY:.075,z:-3.0,span:[-22,22],
- stairs:[-11.2,11.2],clearWidth:1.12,riseCount:5,run:1.58,
- pilasters:[[-12.22,.78],[-10.19,.92],[-8.75,.90],[-6.35,.97],[-4.82,.94],[-3.29,.89],[-.73,.91],[1.68,.92],[3.10,.88],[4.96,.89],[6.55,.88],[8.58,.91],[10.13,.86],[12.15,.84]]
-});
+export {PROSCAENIUM_FACING};
 
 const COMPONENTS={
  'teatro-conjunto':[],
@@ -240,6 +235,7 @@ const MATERIALS={
  timber:{color:'#a17d52',roughness:.91},
  stageTimber:{color:'#fff8f1',roughness:.88,map:'stageTimber'},
  stageFacingBrick:{color:'#e4d4b8',roughness:.94,map:'brick'},
+ stageFacingCoping:{color:'#bdbdb7',roughness:.94},
  archaeology:{color:'#c5b69b',roughness:1,map:'masonry'},
  rail:{color:'#d5d6c8',roughness:.7,metalness:.27},
  rock:{color:'#a8a294',roughness:1},
@@ -584,28 +580,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  b.box(stageKey,0,1.03,-6.2,44,.34,6.4);
  // The common 3.8 m world UV spans the main deck and all three
  // concavities. Timber courses run parallel to the stage's front edge.
- // The low brick frontage does not present identical piers to the ends.
- // In both photographs the differentiated central stretch has two stairs
- // with gaps in the coping and pilaster groups set at irregular intervals.
- const face=PROSCAENIUM_FACING,wall=K('proscaenium','contemporary','stageFacingBrick'),cap=K('proscaenium','contemporary','limestone');
- const [stageLeft,stageRight]=face.span,[leftStair,rightStair]=face.stairs,half=face.clearWidth/2;
- for(const [a,d] of [[stageLeft,leftStair-half],[leftStair+half,rightStair-half],[rightStair+half,stageRight]]){
-  const x=(a+d)*.5,w=d-a;
-  b.box(wall,x,.53,face.z-.035,w,1.02,.24,0,.98);
-  b.box(cap,x,1.10,face.z-.012,w,.21,.27,0,.98);
- }
- for(const [x,w] of face.pilasters){
-  b.box(wall,x,.523,face.z+.18,w,1.015,.45,0,.96+noise(x)*.04);
-  b.box(cap,x,1.102,face.z+.18,w+.06,.199,.48,0,1.0);
- }
- for(const x of face.stairs)for(let i=0;i<face.riseCount;i++){
-  const h=(i+1)*(face.deckY-face.sillY)/face.riseCount,d=face.run/face.riseCount;
-  b.box(cap,x,face.sillY+h/2,face.z+face.run-(i+.5)*d,face.clearWidth,h,d+.009,0,.97);
- }
- // Both steps meet the pale forecourt, including the part just beyond
- // the old flat orchestra clipping rectangle. Do not leave a terrain slit.
- for(const x of face.stairs)b.box(K('orchestra','contemporary','paving'),x,face.sillY-.13,face.z+face.run,.2+face.clearWidth,.26,1.52,0,.97);
- qa.rehabilitation.prosceniumFacing={...face,physicalAccessNotVerified:true,gateStateNotInferred:true};
+ qa.rehabilitation.prosceniumFacing=appendTheatreProscaeniumFacing(b,K);
 
  // The real scaenae frons is a low, three-exedra construction. The tall plane
  // belongs to the rear service body, with two freestanding piers and galleries

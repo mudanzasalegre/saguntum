@@ -1424,7 +1424,7 @@
         }
       ],
       "lookFor": "Distingue la tarima, las tres curvas bajas del frente y la madera visible bajo la cubierta. Desde arriba se aprecia la pendiente de su superficie clara.",
-      "modelNote": "El modelo representa la tarima y cubierta contemporáneas. El proyecto usa +1,20 para el escenario respecto a su datum; esta cota no demuestra la altura del tablado romano. En «Antes de la reforma», el hormigón de la plataforma de 1970 y su canto claro se distinguen del muro de mampostería. Es una interpretación fotográfica: no se proyectan sombras de las imágenes ni se añaden barandillas o piezas escénicas de fecha y forma inciertas. Atlas y Simulador comparten ahora el acabado de madera de la tarima actual. Las tablas se leen paralelas al frente de la escena, sin reconstruir el despiece exacto ni mover la superficie.",
+      "modelNote": "El modelo representa la tarima y cubierta contemporáneas. El proyecto usa +1,20 para el escenario respecto a su datum; esta cota no demuestra la altura del tablado romano. En «Antes de la reforma», el hormigón de la plataforma de 1970 y su canto claro se distinguen del muro de mampostería. Es una interpretación fotográfica: no se proyectan sombras de las imágenes ni se añaden barandillas o piezas escénicas de fecha y forma inciertas. Atlas y Simulador comparten ahora el acabado de madera de la tarima actual. Las tablas se leen paralelas al frente de la escena, sin reconstruir el despiece exacto ni mover la superficie. El remate gris se distingue del ladrillo y de los peldaños claros. El Atlas y el Simulador reproducen los dos tramos de subida y los salientes centrales con la misma forma aproximada; las imágenes no dan cotas de los peldaños.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-proyecto-1993",
@@ -1508,6 +1508,11 @@
             "label": "Consultar una vista en color anterior a la reforma",
             "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
             "note": "Prósopon, Memoria 2007, p. 82. El tablero aparece claro en el borde de la escena. El encuadre no confirma la altura, trazado ni carácter permanente de los elementos del borde."
+          },
+          {
+            "label": "Ladrillo, remate gris y peldaños del escenario",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjc5h3RrzANzDRH3AdAw4vMbrU_NSn_qRPcWwYchEcD39TUO6tryj8R_6MOfhocFBrVbqoaavMU-CMxzSRnjePrzHBPMhAALpCNbdJlpgQNCYEOmyCLwELB5CsMdIQSJ_EjznOeNWusgfUgcv44Xt_9gpjqq4w_kUAsMFICEOrHXIjfnLgcsM7tVGRcsl8/s4000/543-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "note": "Recorriendo Europa, publicación de junio de 2026. La toma no está fechada en el pie. El recorte de Pieter van Everdingen de 2020, en esta misma galería, permite contrastar los dos huecos."
           }
         ]
       }
