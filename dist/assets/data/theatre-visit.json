@@ -813,7 +813,7 @@
         }
       ],
       "lookFor": "Mira hacia la escena para entender el desnivel; después sigue los vomitorios y el encuentro del graderío con los paños superiores de fábrica.",
-      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En «Antes de la reforma», cuatro tramos entre las filas altas siguen el levantamiento de Almagro de 1979. Sus cotas y el desgaste se interpretan: no se reconstruye una escalera continua donde la planta no la acredita. Las plantas permiten distinguir peldaños sólo en la cabecera de los dos tramos centrales; sus alturas son estimadas.",
+      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En «Antes de la reforma», cuatro tramos entre las filas altas siguen el levantamiento de Almagro de 1979. Sus cotas y el desgaste se interpretan: no se reconstruye una escalera continua donde la planta no la acredita. Las plantas permiten distinguir peldaños sólo en la cabecera de los dos tramos centrales; sus alturas son estimadas. El encuentro alto del eje principal distingue la mampostería de los muretes y el desgaste en los peldaños visibles en la planta. Las juntas son interpretativas y no añaden peldaños ni habilitan un paso.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
@@ -855,6 +855,17 @@
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/cavea-alta-piedra.webp",
+            "width": 980,
+            "height": 479,
+            "kind": "diagram",
+            "dateLabel": "12 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-alta-acabado.md",
+            "alt": "Comparación de un tramo alto del Teatro: el mismo murete bajo y peldaños, primero lisos y después con juntas de piedra y desgaste.",
+            "caption": "Encuentro alto del graderío en el modelo anterior a 1990. Se distingue murete y peldaño sin tocar la forma ni la altura. No es una fotografía ni una ruta."
           }
         ],
         "archiveLinks": [
@@ -877,6 +888,11 @@
             "label": "Consultar las fotos y planos de la rehabilitación",
             "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
             "note": "Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."
+          },
+          {
+            "label": "Ver la piedra del graderío alto antes de la reforma",
+            "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
+            "note": "Prósopon, Memoria 2007, p. 82. La toma en color distingue coronaciones, juntas y desgaste. No está fechada ni fija el despiece de los muretes."
           }
         ]
       }
