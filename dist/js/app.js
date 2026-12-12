@@ -36,6 +36,7 @@ import {createCoastEnvironment,createWaterMask} from './coast-environment.js';
 import {registerLandscapes,createLandscapeHeritage,landscapeEvidence,landscapeRegions,isLandscape,inLandscapeBounds,landscapeRoadExclusions} from './landscapes.js';
 import {createLandscapeWaterMask,createLandscapeEnvironment} from './landscape-environment.js';
 import {registerPortHeritage,createPortHeritage,industrialEvidence,portShape,portMeshOptions,inPortBounds} from './port.js';
+import {REFECTORIO_STOP,refectorioMark,refectorioMarkView} from './castle-refectorio-view.js';
 import {createCastleVisit,createMonumentVisit,castlePeriodLabel} from './castle-panel.js';
 import {drawCastleMap} from './castle-map.js';
 import {drawTheatreMap} from './theatre-map.js';
@@ -82,6 +83,7 @@ let coastGeo,coastElevation,coastHeight,coastWater,waterMask,coastRecords={},coa
 const phoneDetail=phoneScreen(),builtPlace=new Map();
 const coastModes={},regionsBuilt=new Set(),regionLoads=new Map(),regionRoots=new Map(),regionUsed=new Map();let focusSerial=0,landmarkData,buildQueue=Promise.resolve(),tourSerial=0;
 const landscapes={},landscapeDataLoads=new Map(),baseDataLoads=new Map();let historicContext;let landscapeConfig={},landscapeRecords={},landscapeFocus=null,lastLandscape='marjal',dataSummary={};
+let refectorioDetail=false;
 let castleData=null,castleGuide=null,castleStopId=null,castleReadingMode='materials',castleFallbackMap=null,redrawDialogMap=null;
 let theatreData=null,theatreGuide=null,theatreStopId=null,theatreReadingMode='materials',theatreFallbackMap=null,theatreSectionOpen=false;
 let theatreEra='current',theatreEraToken=0,theatreEarlierLayer=null;
@@ -325,7 +327,7 @@ function castlePanel(){
  for(const id of guidedIds){
   const v=guidedVisit(id),active=selected===id;document.body.classList.toggle(id+'-mode',active);
 
-  v.guide?.setState({active,stopId:v.stopId,ready:ready&&regionsBuilt.has(regionOf(byId[id])),readingMode:v.readingMode,near:closeView,sectionOpen:v.sectionOpen,presentationMode:visitPresentationMode(v)});
+  v.guide?.setState({active,stopId:v.stopId,ready:ready&&regionsBuilt.has(regionOf(byId[id])),readingMode:v.readingMode,near:closeView,detailView:active&&id==='castle'&&refectorioDetail,sectionOpen:v.sectionOpen,presentationMode:visitPresentationMode(v)});
   const sharedActive=guidedVisit()?.model===v.model;
   if(active||!sharedActive){v.model?.setReadingMode(active?v.readingMode:'materials');v.model?.selectFocus(active?v.stopId:null);if(!archaeologicalVisitIds.has(id))v.model?.setSection?.(active&&v.sectionOpen);}
   if(active&&v.data){const stop=v.data.stops.find(s=>s.id===v.stopId);$('scene-caption-title').textContent=stop?stop.title.toUpperCase():v.label;$('scene-caption-subtitle').textContent=id==='theatre'&&theatreEra==='historical'?'Antes de la reforma de 1990':stop?castlePeriodLabel(stop.period):v.subtitle;$('map-region-title').textContent=v.mapTitle;$('map-place-count').textContent=v.data.stops.length+' paradas · '+v.data.regions.length+(id==='castle'?' recinto':' ámbito')+(v.data.regions.length===1?'':'s');$('map-scale-label').textContent=v.scale+' m';$('map-open').setAttribute('aria-label',v.mapAria);$('minimap').setAttribute('aria-label','Plano de las paradas: '+v.label);}
@@ -340,7 +342,7 @@ function archaeologicalSelection(v,id){
 function selectVisitStop(monumentId,id){
  const v=guidedVisit(monumentId);if(selected!==monumentId||!v?.data||id&&!v.data.stops.some(s=>s.id===id))return;
  if(monumentId==='theatre'&&theatreEra==='historical'&&id&&id!=='teatro-conjunto'){releaseTheatreEarlierLayer();toast('Las paradas del recorrido se muestran en el Teatro actual.');}
- dismissMapNotice();stopTour();setVisitStop(monumentId,id||null);mapFocus=id||null;closeView=false;
+ dismissMapNotice();stopTour();setVisitStop(monumentId,id||null);mapFocus=id||null;closeView=false;refectorioDetail=false;
  setVisitSection(monumentId,!!v.model?.focuses?.[id]?.requiresSection);
  if(pantalanIds.has(monumentId)){marineInspection=false;coastEnvironment?.setInspection(false);const mode=v.data.stops.find(stop=>stop.id===id)?.mode;if(mode)applyPantalanMode(monumentId,mode);}
 
@@ -352,6 +354,11 @@ function selectVisitStop(monumentId,id){
  if(id)$(monumentId+'-panel').querySelector('.castle-stop-title')?.focus({preventScroll:true});
 }
 function selectCastleStop(id){selectVisitStop('castle',id);}
+function toggleRefectorioDetail(){
+ if(selected!=='castle'||castleStopId!==REFECTORIO_STOP||!ready||!refectorioMark(monuments?.castle))return;
+ refectorioDetail=!refectorioDetail;castlePanel();fly('castle',{instant:true});updateStatus();
+ $('castle-panel').querySelector('[data-refectorio-detail]')?.focus({preventScroll:true});
+}
 function selectTheatreStop(id){
  if(theatreEra==='historical'&&id&&id!=='teatro-conjunto'){releaseTheatreEarlierLayer();toast('Las paradas del recorrido se muestran en el Teatro actual.');}
  selectVisitStop('theatre',id);
@@ -462,6 +469,10 @@ function castleFrame(w=innerWidth,h=innerHeight){
  return editorialSceneFrame(w,h,{collapsed:editorialVisibility?.collapsed,place:selected});
 }
 function preset(name,near=false){
+ if(name==='castle'&&castleStopId===REFECTORIO_STOP&&refectorioDetail){
+  const frame=castleFrame(),view=refectorioMarkView(THREE,refectorioMark(monuments?.castle),frame.width/Math.max(1,frame.height));
+  if(view)return {target:view.target,position:view.eye,fov:view.fov,minDistance:view.minDistance};
+ }
  if(name==='overview'&&isLandscape(activeRegion)){const sh=landscapeConfig[activeRegion].shape,t=new THREE.Vector3(sh.cx,5,sh.cz),r=Math.max(sh.rx,sh.rz),factor=mobile()?1.85:1.0,off=new THREE.Vector3(r*.75,r*1.45,r*1.2).multiplyScalar(factor);return{target:t,position:t.clone().add(off)};}
  if(name==='overview'&&activeRegion==='coast'){const t=new THREE.Vector3(5250,0,4140),off=new THREE.Vector3(mobile()?2250:1850,mobile()?5300:3500,mobile()?3800:3200);return{target:t,position:t.clone().add(off)};}
  if(name==='overview'&&activeRegion==='puerto'){const t=new THREE.Vector3(4800,20,2250),d=new THREE.Vector3(mobile()?1150:1150,mobile()?1950:1300,mobile()?1700:1550);return{target:t,position:t.clone().add(d)};}
@@ -554,7 +565,7 @@ function fly(name,{instant=false}={}){
  if(!ready||!regionsBuilt.has(activeRegion))return;
  controls.autoRotate=false;$('rotate-button').setAttribute('aria-pressed','false');
  const dest=preset(name,closeView),v=guidedVisit(name),part=v?.model?.getFocus?.(v.stopId||v.overviewId,pantalanIds.has(name)?coastModes[name]||'current':excavation?.state.selected===name?excavation.state.mode:'current')||v?.model?.focuses?.[v.stopId||v.overviewId];
- controls.minDistance=part?.fitBounds===false||part?.closeScale===false?1:4;
+ controls.minDistance=dest.minDistance??(part?.fitBounds===false||part?.closeScale===false?1:4);
  animation={fromPos:camera.position.clone(),fromTarget:controls.target.clone(),fromFov:camera.fov,toFov:dest.fov||38,toPos:dest.position,toTarget:dest.target,start:performance.now(),duration:instant||reduced?0:1700};
  if(!animation.duration){viewLook?.reset();camera.position.copy(dest.position);controls.target.copy(dest.target);camera.fov=animation.toFov;camera.updateProjectionMatrix();animation=null;controls.update();setShadowFraming();}
 }
@@ -640,7 +651,7 @@ async function focus(name,{instant=false,keepTour=false,castleFocus=null,theatre
   try{await ensureVisitPlans(name);}catch(error){console.warn('Plano de visita',error.message);}
   if(serial!==focusSerial)return;
  }
- castleStopId=name==='castle'&&castleData?.stops.some(s=>s.id===castleFocus)?castleFocus:null;theatreStopId=name==='theatre'&&theatreData?.stops.some(s=>s.id===theatreFocus)?theatreFocus:null;churchStopId=name==='santa-maria'&&churchData?.stops.some(s=>s.id===santaMariaFocus)?santaMariaFocus:null;plazaStopId=name==='plaza-mayor'&&plazaData?.stops.some(s=>s.id===plazaMayorFocus)?plazaMayorFocus:null;juderiaStopId=name==='juderia'&&juderiaData?.stops.some(s=>s.id===juderiaFocus)?juderiaFocus:null;calvarioStopId=name==='calvario'&&calvarioData?.stops.some(s=>s.id===calvarioFocus)?calvarioFocus:null;theatreSectionOpen=churchSectionOpen=plazaSectionOpen=false;for(const id of Object.keys(visitStates)){const state=visitStates[id],data=visitDataFor(id);state.stopId=name===id&&data?.stops.some(stop=>stop.id===visitFocus)?visitFocus:null;state.sectionOpen=false;}setRegion(nextRegion);closeView=false;mapFocus=guidedVisit()?.stopId||null;
+ refectorioDetail=false;castleStopId=name==='castle'&&castleData?.stops.some(s=>s.id===castleFocus)?castleFocus:null;theatreStopId=name==='theatre'&&theatreData?.stops.some(s=>s.id===theatreFocus)?theatreFocus:null;churchStopId=name==='santa-maria'&&churchData?.stops.some(s=>s.id===santaMariaFocus)?santaMariaFocus:null;plazaStopId=name==='plaza-mayor'&&plazaData?.stops.some(s=>s.id===plazaMayorFocus)?plazaMayorFocus:null;juderiaStopId=name==='juderia'&&juderiaData?.stops.some(s=>s.id===juderiaFocus)?juderiaFocus:null;calvarioStopId=name==='calvario'&&calvarioData?.stops.some(s=>s.id===calvarioFocus)?calvarioFocus:null;theatreSectionOpen=churchSectionOpen=plazaSectionOpen=false;for(const id of Object.keys(visitStates)){const state=visitStates[id],data=visitDataFor(id);state.stopId=name===id&&data?.stops.some(stop=>stop.id===visitFocus)?visitFocus:null;state.sectionOpen=false;}setRegion(nextRegion);closeView=false;mapFocus=guidedVisit()?.stopId||null;
  $('editorial').scrollTop=0;
  document.body.classList.toggle('detail-mode',!!c);$('intro-content').hidden=!!c;$('detail-content').hidden=!c;editorialVisibility?.sync();
  if(c){$('detail-era').textContent='Visita '+c.number+(c.era?' · '+c.era:'');$('detail-title').innerHTML=c.title;$('detail-copy').textContent=c.description;$('detail-facts').innerHTML=c.facts.map(([a,b])=>`<div><strong>${a}</strong><small>${b}</small></div>`).join('');$('detail-look').textContent=c.features.join(' · ');$('scene-caption-title').textContent=c.name.toUpperCase();$('scene-caption-subtitle').textContent=c.subCategory||c.category;}
@@ -706,7 +717,7 @@ function dismissMapNotice(){
   $('editorial').prepend(retry);const streamed=$('atlas-streamed-3d');if(streamed)$('editorial').prepend(streamed);
  }
 }
-function toggleNearView(name=selected){if(!ready)return;if(name==='theatre'&&theatreEra==='historical'){releaseTheatreEarlierLayer();toast('La vista cercana se abre en el Teatro actual.');}closeView=!closeView;$('close-view').textContent=closeView?'Vista del conjunto':'Vista cercana';$('close-view').setAttribute('aria-pressed',String(closeView));castlePanel();fly(name);updateStatus();}
+function toggleNearView(name=selected){if(!ready)return;refectorioDetail=false;if(name==='theatre'&&theatreEra==='historical'){releaseTheatreEarlierLayer();toast('La vista cercana se abre en el Teatro actual.');}closeView=!closeView;$('close-view').textContent=closeView?'Vista del conjunto':'Vista cercana';$('close-view').setAttribute('aria-pressed',String(closeView));castlePanel();fly(name);updateStatus();}
 function zoom(factor){if(!controls)return;animation=null;const d=camera.position.clone().sub(controls.target),len=Math.max(controls.minDistance,Math.min(controls.maxDistance,d.length()*factor));camera.position.copy(controls.target).add(d.setLength(len));controls.update();}
 function resize(){trimRegionCache();if(renderer){const w=innerWidth,h=innerHeight;resolution?.resize();renderer.setSize(w,h);camera.aspect=w/h;const frame=(guidedVisit()||editorialVisibility?.collapsed)?castleFrame(w,h):null,offset=frame?frame.offsetX:mobile()?0:tourStep>=0?0:-Math.min(180,w*.12),vertical=frame?frame.offsetY:mobile()?-h*(selected==='overview'?.06:(byId[selected]?.archaeological||byId[selected]?.industrial||byId[selected]?.coastal||byId[selected]?.landscape)?.21:.12):0;camera.setViewOffset(w,h,offset,vertical,w,h);camera.updateProjectionMatrix();}if(fallbackCanvas)refreshMap();redrawDialogMap?.();}
 function setupUI(){
@@ -1030,7 +1041,7 @@ async function init(){
  Object.assign(byId['plaza-mayor'],{era:'PLAZA, MERCADO Y MEMORIA',title:'Plaça<br><em>Major.</em>',description:plazaData.subtitle||plazaData.introduction,facts:[['Almudín','La memoria del grano'],[String(plazaData.stops.length)+' paradas','Plaza y entorno']],features:['Soportales y fachadas','Puerta del Almudín','Historia y vida urbana'],sources:plazaData.sources.map(s=>s.url)});
  Object.assign(byId.juderia,{era:'CALLES, UMBRALES Y MEMORIA SEFARDÍ',title:'La<br><em>judería.</em>',description:juderiaData.subtitle||juderiaData.introduction,facts:[['Portalet de la Sang','Un umbral conservado'],[String(juderiaData.stops.length)+' paradas','Barrio y entorno']],features:['Portalet y callejuelas','Arquitectura y vida cotidiana','Historia documentada'],sources:juderiaData.sources.map(s=>s.url)});
  Object.assign(byId.calvario,{era:'LA SUBIDA, EL PAISAJE Y LA MEMORIA',title:'El<br><em>Calvario.</em>',description:calvarioData.subtitle||calvarioData.introduction,facts:[['Ermita de la Soledad','El final de la subida'],[String(calvarioData.stops.length)+' paradas','Recorrido y paisaje']],features:['Ermita y casalicios','Muros y cipreses','Historia y memoria viva'],sources:calvarioData.sources.map(s=>s.url)});
- castleGuide=createCastleVisit({element:$('castle-panel'),data:castleData,onSelect:selectCastleStop,onNear:()=>toggleNearView('castle'),onMap:castleMapDialog,onReading:mode=>{castleReadingMode=mode;castlePanel();refreshMap();if(renderer)renderer.shadowMap.needsUpdate=true;updateStatus();},onSource:source=>dialog(castleGuide.sourceContent(source))});
+ castleGuide=createCastleVisit({element:$('castle-panel'),data:castleData,onSelect:selectCastleStop,onNear:()=>toggleNearView('castle'),onRefectorioDetail:toggleRefectorioDetail,onMap:castleMapDialog,onReading:mode=>{castleReadingMode=mode;castlePanel();refreshMap();if(renderer)renderer.shadowMap.needsUpdate=true;updateStatus();},onSource:source=>dialog(castleGuide.sourceContent(source))});
  theatreGuide=createMonumentVisit({element:$('theatre-panel'),data:theatreData,monumentId:'theatre',monumentLabel:'TEATRO ROMANO DE SAGUNTO',onSelect:selectTheatreStop,onNear:()=>toggleNearView('theatre'),onMap:theatreMapDialog,onPresentation:changeTheatrePresentation,onEraFocus:focusEarlierTheatreView,onReading:mode=>{theatreReadingMode=mode;castlePanel();refreshMap();if(renderer)renderer.shadowMap.needsUpdate=true;updateStatus();},onSection:open=>{if(!ready||!regionsBuilt.has('sagunto'))return;if(theatreEra==='historical')releaseTheatreEarlierLayer();theatreSectionOpen=!!open;castlePanel();if(renderer)renderer.shadowMap.needsUpdate=true;updateStatus();},onSource:source=>dialog(theatreGuide.sourceContent(source))});
  churchGuide=createMonumentVisit({element:$('santa-maria-panel'),data:churchData,monumentId:'santa-maria',monumentLabel:'IGLESIA DE SANTA MARÍA',onSelect:selectChurchStop,onNear:()=>toggleNearView('santa-maria'),onMap:()=>visitMapDialog('santa-maria'),onReading:mode=>{churchReadingMode=mode;castlePanel();refreshMap();if(renderer)renderer.shadowMap.needsUpdate=true;updateStatus();},onSection:open=>{if(!ready||!regionsBuilt.has('sagunto'))return;churchSectionOpen=!!open;castlePanel();if(renderer)renderer.shadowMap.needsUpdate=true;updateStatus();},onSource:source=>dialog(churchGuide.sourceContent(source))});
  plazaGuide=createMonumentVisit({element:$('plaza-mayor-panel'),data:plazaData,monumentId:'plaza-mayor',monumentLabel:'PLAÇA MAJOR Y PUERTA DEL ALMUDÍN',onSelect:selectPlazaStop,onNear:()=>toggleNearView('plaza-mayor'),onMap:()=>visitMapDialog('plaza-mayor'),onReading:mode=>{plazaReadingMode=mode;castlePanel();refreshMap();if(renderer)renderer.shadowMap.needsUpdate=true;updateStatus();},onSection:plazaData.sectionInstructions?open=>{if(!ready||!regionsBuilt.has('sagunto'))return;plazaSectionOpen=!!open;castlePanel();if(renderer)renderer.shadowMap.needsUpdate=true;updateStatus();}:undefined,onSource:source=>dialog(plazaGuide.sourceContent(source))});
