@@ -182,6 +182,38 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  // Repaired brick ring, including the visible curved soffit of the lower arch.
  const rearRing=polygon([...segPoints,...segPoints.slice().reverse().map(([x,y])=>[x+(x-rearCenter)*.12,y+.29])]);
  extrude(rearRing,-depth-.028,.75,brick,.9);
+ // The worn lettering above the inner arch is documented in a 2022
+ // photograph. Procedural stencil, not a tracing or a sign standing proud.
+ // Keep it above the opening and below the three lit slits.
+ const markBase=Math.max(rearFloor+rearHeight+.024,slitBottom-.232);
+ const markHeight=Math.min(.166,slitBottom-.030-markBase);
+ let paintedMark=null;
+ if(detail!=='context'&&markHeight>=.092){
+  const glyphs={
+   P:[30,17,17,30,16,16,16],U:[17,17,17,17,17,17,14],E:[31,16,16,30,16,16,31],
+   R:[30,17,17,30,20,18,17],T:[31,4,4,4,4,4,4],A:[14,17,17,31,17,17,17],
+   D:[30,17,17,17,17,17,30],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],
+   N:[17,25,21,19,17,17,17]
+  };
+  const lettering='PUERTA DE ALMENARA',cell=.022,h=markHeight/7,p=[];
+  const pointV=(u,y)=>{
+   const x=(u-rearCenter)/1.12;
+   const high=segCy+Math.sqrt(Math.max(0,segRadius*segRadius-x*x))+.29;
+   return -depth+(y<high?.7245:.6625);
+  };
+  for(let m=0;m<lettering.length;m++)for(let row=0;row<7;row++)for(let col=0;col<5;col++){
+   const line=glyphs[lettering[m]]?.[row]??0;
+   if(!(line&(1<<(4-col))))continue;
+   const wear=noise(717+m*103+row*23+col*13);
+   if(wear<((m>5&&m<11)?.17:.061))continue;
+   const x0=rearCenter+(m*6+col-(lettering.length*6-1)/2)*cell;
+   const y0=markBase+(6-row)*h+.00055,x1=x0+cell*(wear<.27?.72:1),y1=y0+h-.0007;
+   const v=pointV((x0+x1)/2,(y0+y1)/2);
+   quad(p,[x0,y0,v],[x1,y0,v],[x1,y1,v],[x0,y1,v]);
+  }
+  raw(ashlar,p,.27);
+  paintedMark={text:lettering,face:'inside-above-lower-east-arch',letterHeight:markHeight,minY:markBase,maxY:markBase+markHeight,triangles:p.length/9,measured:false};
+ }
  // Ashlar jambs on the lower exit have different widths, without closing it.
  for(const side of[-1,1]){
   const jw=side<0?.33:.44,xc=rearCenter+side*(rr+jw/2);
@@ -273,7 +305,7 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  });
  const oculiQA=oculi.map(o=>({center:tr(o.x,o.y,-thick/2),axis,radius:.475,throatRadius:.23,wallThickness:thick,shape:'trefoil'}));
  const rearSlits=slits.map(x=>({center:tr(x,slitBottom+slitHeight/2,-depth+.33),axis,width:slitWidth,height:slitHeight,wallThickness:.66}));
- const modelQA={id:g.id,x:g.x,z:g.z,yaw:g.yaw,base:g.base,width:g.width,height:g.height,depth,passageDepth:depth,frontCenter,frontFloorPoint,facadeThickness:thick,walkCenterline,walkWidth:2.25,oculi:oculiQA,rearSlits,rearExit:{center:tr(rearCenter,rearFloor,-depth),width:rearWidth,height:rearHeight,shape:'segmental'},documented:['pointed-west-arch','two-trefoil-oculi','lower-segmental-east-arch','three-upper-slits','folded-timber-leaves','two-board-frame-and-low-lock-one-documented-face','battered-piers','lateral-rear-stair'],metricStatus:'visual-estimates-not-a-metric-survey',sourceKeys:['bivaldi-jh4-388','seranco-2019','foto-ricsol-2022','fortmed-2020','almenara-restoration-2017']};
+ const modelQA={id:g.id,x:g.x,z:g.z,yaw:g.yaw,base:g.base,width:g.width,height:g.height,depth,passageDepth:depth,frontCenter,frontFloorPoint,facadeThickness:thick,walkCenterline,walkWidth:2.25,oculi:oculiQA,rearSlits,paintedMark,rearExit:{center:tr(rearCenter,rearFloor,-depth),width:rearWidth,height:rearHeight,shape:'segmental'},documented:['pointed-west-arch','two-trefoil-oculi','lower-segmental-east-arch','three-upper-slits','folded-timber-leaves','two-board-frame-and-low-lock-one-documented-face','battered-piers','lateral-rear-stair'],metricStatus:'visual-estimates-not-a-metric-survey',sourceKeys:['bivaldi-jh4-388','seranco-2019','foto-ricsol-2022','fortmed-2020','almenara-restoration-2017']};
  qa.almenara=modelQA;
  qa.portals.push({...g,...modelQA,openingBottom:floor(0,0),openingCrown:g.base+g.height,facadeSource:'seranco-2019; bivaldi-jh4-388; ricsol-front-and-reverse'});
  qa.features.push({...modelQA,id:'almenara-distinct-front-and-rear'});

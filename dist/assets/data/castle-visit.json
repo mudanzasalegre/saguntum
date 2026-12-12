@@ -1301,8 +1301,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Mira los dos óculos de tres lóbulos y atraviesa el paso para localizar el arco interior rebajado y sus tres aberturas estrechas. Desde el reverso, reconoce la escalera lateral, las bases ataludadas y la diferencia de altura entre los cuerpos. Desde Armas, la grava termina antes del arco y el firme se abre en una plataforma clara. Ya dentro, busca la hoja con dos tablones de distinto ancho, bastidor y una cerradura baja. Al salir por el arco bajo, el firme gira suavemente y se ensancha en el cruce hacia la plaza de Almenara. Mira también hacia arriba: el aparejo de ladrillo acompaña la curva de la bóveda sin cambiar de dirección al acercarse a la clave.",
-      "modelNote": "La forma se contrasta con fotografías de ambas caras, la postal de BIVALDI y documentación de restauración. Espesores, altura, asimetría y pendiente del paso son aproximaciones; la postal sin fecha no se rotula como un estado actual. En el lado de Armas se distingue el ensanche de firme claro antes del arco, visible en la foto de SEGIPSA y en la ortofoto del ICV. No se fija su material exacto ni una cota levantada. La cara de madera detallada sigue la figura 10 del levantamiento FORTMED de 2019 y una foto interior. Se representa una sola cara en esa resolución; la colocación y escala de la hoja son interpretativas. La huella clara del lado oriental sigue la ortofoto de 2025 y una vista del reverso. Se mantiene la rasante interpretativa; no se atribuye al paso un material exacto ni accesibilidad certificada. La superficie interior conserva la misma forma; solo se ajustó cómo se dibujan las hiladas. El número, tamaño y recorrido exacto de las juntas no se han medido.",
+      "lookFor": "Mira los dos óculos de tres lóbulos y atraviesa el paso para localizar el arco interior rebajado y sus tres aberturas estrechas. Desde el reverso, reconoce la escalera lateral, las bases ataludadas y la diferencia de altura entre los cuerpos. Desde Armas, la grava termina antes del arco y el firme se abre en una plataforma clara. Ya dentro, busca la hoja con dos tablones de distinto ancho, bastidor y una cerradura baja. Al salir por el arco bajo, el firme gira suavemente y se ensancha en el cruce hacia la plaza de Almenara. Mira también hacia arriba: el aparejo de ladrillo acompaña la curva de la bóveda sin cambiar de dirección al acercarse a la clave. Sobre el arco bajo, desde dentro, se distingue el rótulo pintado de la puerta.",
+      "modelNote": "La forma se contrasta con fotografías de ambas caras, la postal de BIVALDI y documentación de restauración. Espesores, altura, asimetría y pendiente del paso son aproximaciones; la postal sin fecha no se rotula como un estado actual. En el lado de Armas se distingue el ensanche de firme claro antes del arco, visible en la foto de SEGIPSA y en la ortofoto del ICV. No se fija su material exacto ni una cota levantada. La cara de madera detallada sigue la figura 10 del levantamiento FORTMED de 2019 y una foto interior. Se representa una sola cara en esa resolución; la colocación y escala de la hoja son interpretativas. La huella clara del lado oriental sigue la ortofoto de 2025 y una vista del reverso. Se mantiene la rasante interpretativa; no se atribuye al paso un material exacto ni accesibilidad certificada. La superficie interior conserva la misma forma; solo se ajustó cómo se dibujan las hiladas. El número, tamaño y recorrido exacto de las juntas no se han medido. El rótulo del arco interior se representa como pintura desgastada, no como una placa, y sin recuperar por completo las zonas perdidas. Tipografía y medidas aproximadas.",
       "sourceIds": [
         "plan-director-2000",
         "alfoldy-baebii-1977",
@@ -1315,7 +1315,9 @@
         "icv-valencia-rgb-2025",
         "segipsa-sagunt-2025",
         "bivaldi-jh4-372",
-        "bivaldi-jh4-387"
+        "bivaldi-jh4-387",
+        "almenara-rotulo-interior-2022",
+        "almenara-oblicua-2017-burchell"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -1380,9 +1382,28 @@
             "license": "Dominio público (PDM)",
             "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
             "adaptation": "Digitalización de BIVALDI, JH4/372. Reducción y conversión a WebP de ancho 1040 px, sin recorte ni retoque."
+          },
+          {
+            "kind": "archive",
+            "src": "./assets/visitas/castillo/fotos/almenara-oblicua-2017-burchell.webp",
+            "width": 1050,
+            "height": 788,
+            "dateLabel": "24 de marzo de 2017",
+            "author": "Simon Burchell",
+            "url": "https://commons.wikimedia.org/wiki/File:Puerta_de_Almenara,_Castillo_de_Sagunto_03.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "alt": "Vista oblicua del frontis de Almenara con su retorno lateral, base en talud y excavaciones delante.",
+            "caption": "Vista desde Armas anterior a las obras de consolidación iniciadas en mayo de 2017. Se leen el grosor del frente, los taludes y el encuentro con el terreno arqueológico.",
+            "adaptation": "Versión reducida en WebP, sin recorte ni retoque. Se mantiene la licencia."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el rótulo pintado encima del arco interior",
+            "url": "https://s1.wklcdn.com/image_258/7749328/109577473/70660123.700x525.jpg",
+            "note": "Toñico5, foto de la ruta realizada en agosto de 2022. Se ve el rótulo desgastado, la curva de ladrillo y la luz del arco bajo. No es un plano ni una comprobación de apertura actual."
+          },
           {
             "label": "Ficha de la postal histórica en la Biblioteca Valenciana",
             "url": "https://bivaldi.gva.es/es/consulta/registro.cmd?id=9135",
@@ -4940,6 +4961,28 @@
       "locator": "29 de julio de 2014",
       "accessed": "2026-12-12",
       "note": "La pieza mayor se inclina hacia atrás delante del grupo. La foto no documenta su asiento romano ni mide su ángulo."
+    },
+    {
+      "id": "almenara-rotulo-interior-2022",
+      "title": "Rótulo de la Puerta de Almenara desde la bóveda",
+      "author": "Toñico5",
+      "year": 2022,
+      "url": "https://es.wikiloc.com/rutas-senderismo/castillo-de-sagunto-y-su-sendero-ibero-sl-cv-42-109577456",
+      "type": "fotografía de recorrido",
+      "locator": "agosto de 2022 · foto 70660123",
+      "accessed": "2026-12-12",
+      "note": "La foto visible desde dentro distingue el nombre desgastado, inmediatamente por encima del arco bajo. Se enlaza sin republicarla."
+    },
+    {
+      "id": "almenara-oblicua-2017-burchell",
+      "title": "Vista oblicua de la Puerta de Almenara antes de su consolidación",
+      "author": "Simon Burchell",
+      "year": 2017,
+      "url": "https://commons.wikimedia.org/wiki/File:Puerta_de_Almenara,_Castillo_de_Sagunto_03.jpg",
+      "type": "fotografía de autor",
+      "locator": "24 de marzo de 2017",
+      "accessed": "2026-12-12",
+      "note": "Muestra el frontis, los dos taludes y el retorno lateral desde la Plaza de Armas."
     }
   ],
   "methodology": [
