@@ -23,6 +23,9 @@ export const POSTCENIUM_PLAN=Object.freeze({
  northWallRecess:.7,
  outletProjection:.5,
  outletNominalWidth:2,
+ // Hernández Hervás (1986), p. 252, and Fig. 3: two measured recesses
+ // on each immediate flank, separated by a projecting segment.
+ nearOutletRecess:Object.freeze({length:.8,fullThicknessRun:1.7}),
  physicalAccess:false,
  elevationKnown:false
 });
@@ -39,23 +42,31 @@ function addPostcenium(target){
  wash.userData={physicalAccess:false,elevationKnown:false};
  const edges=mat('#aeb5a2'),dashes=[];
  ribbon(target,[[left,near],[right,near]],.16,edges,'Cara posterior del cuerpo escénico',84);
- // Outline only a measured extent and maximum thickness on the east
- // side; show the uncertain face with dashes, not a restored elevation.
- for(let x=left;x<cx-1-.01;x+=1.36){
-  const to=Math.min(x+.71,cx-1);
+ // The near flanks have dimensions. Keep the more distant east side
+ // dashed, and retain the independent reading of Almagro in the west.
+ const {length:q,fullThicknessRun:p}=a.nearOutletRecess,half=a.outletNominalWidth/2;
+ const thin=n+a.northWallRecess, reach=half+q+p+q;
+ const nearSkin=mat('#fae1a6');
+ const nearProfile=sign=>[
+  [half,far],[half,thin],[half+q,thin],[half+q,far],
+  [half+q+p,far],[half+q+p,thin],[reach,thin],[reach,far]
+ ].map(([dx,z])=>[cx+sign*dx,z]);
+ ribbon(target,nearProfile(-1),.18,nearSkin,'Muro septentrional · retranqueos inmediatos de levante',85);
+ ribbon(target,nearProfile(+1),.18,nearSkin,'Muro septentrional · retranqueos inmediatos de poniente',85);
+ for(let x=left;x<cx-reach-.01;x+=1.36){
+  const to=Math.min(x+.71,cx-reach);
   dashes.push([[x,far],[to,far]]);
  }
- const half=a.outletNominalWidth/2;
  ribbon(target,[[left,n],[cx-half,n],[cx-half,cz]],.17,edges,'Contorno norte · lado este de la salida',84);
  ribbon(target,[[cx+half,cz],[cx+half,n],[right,n]],.17,edges,'Contorno norte · lado oeste de la salida',84);
- // Recognisable modulation from the solid western portion of Planta 5.
- // These approximate intervals are graphical reads, not surveyed vertices.
+ // Approximate solid intervals of Planta 5 beyond the measured piece.
+ // Do not display a second rough outline over the immediate recesses.
  const recesses=[[1269,1291],[1328,1350],[1385,1406],[1442,1468],[1537,1557],[1580,1607]];
- const line=[[cx+half,far]];
+ const line=[[cx+reach,far]];
  for(const [px0,px1] of recesses){
   const [[x0],[x1]]=fromPixels([[px0,0],[px1,0]]);
-  const start=Math.max(cx+half,x0),end=Math.min(right,x1);
-  if(end>start&&start>line[line.length-1][0])line.push([start,far],[start,n+a.northWallRecess],[end,n+a.northWallRecess],[end,far]);
+  const start=Math.max(cx+reach,x0),end=Math.min(right,x1);
+  if(end>start&&start>line[line.length-1][0])line.push([start,far],[start,thin],[end,thin],[end,far]);
  }
  const measuredLimit=line[line.length-1][0]+1.7;
  line.push([measuredLimit,far]);ribbon(target,line,.19,edges,'Muro septentrional · retranqueos de poniente',84);
@@ -65,7 +76,7 @@ function addPostcenium(target){
  ribbonPaths(target,dashes,.16,edges,'Cara norte · tramos sin perfil detallado',84);
  ribbon(target,[[left,n],[left,near]],.16,edges,'Límite lateral este · orientativo',84);
  ribbon(target,[[right,n],[right,near]],.16,edges,'Límite lateral oeste · orientativo',84);
- return {northLine:n,clearLimits:[far,near]};
+ return {northLine:n,clearLimits:[far,near],nearOutletProfiles:[nearProfile(-1),nearProfile(+1)]};
 }
 const planar=(points,mat)=>{const s=new T.Shape(points.map(([x,z])=>new T.Vector2(x,z))),g=new T.ShapeGeometry(s);g.rotateX(Math.PI/2);return new T.Mesh(g,mat);};
 const mat=(color)=>new T.MeshBasicMaterial({color,side:T.DoubleSide,depthTest:false,depthWrite:false});

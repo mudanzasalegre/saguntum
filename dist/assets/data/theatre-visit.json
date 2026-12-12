@@ -2119,10 +2119,24 @@
             "teatro-almagro-planta-5"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Junto a la salida, el muro se retranquea dos veces a cada lado: entrantes de 0,80 m con espesor de 0,70 m, separados por un tramo de 1,70 m en el que el espesor alcanza 1,50 m.",
+          "sourceIds": [
+            "teatro-estructura-1986"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Tras retirar el escenario de hormigón en 1990, la excavación documentó dos bóvedas superpuestas en la salida. La planta no fija su altura, profundidad ni posibilidad de acceso.",
+          "sourceIds": [
+            "teatro-arqueologia-1993"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "En «Antes de la reforma», abre «Ver planta de las cloacas» y localiza la franja del postcenio entre los dos muros. Los ejes de desagüe la cruzan en planta; no eran zanjas abiertas que se pudieran seguir a pie.",
-      "modelNote": "La franja representa los 3 m entre muros descritos en 1986. El plano indica los retranqueos documentados en poniente, pero no restituye cotas, pavimentos ni bóvedas. No acredita un recorrido físico. En «Actual», el corte sigue siendo explicativo.",
+      "lookFor": "En «Antes de la reforma», abre «Ver planta de las cloacas». Las líneas claras destacan los dos entrantes del muro a cada lado de la salida central. Los ejes de desagüe cruzan el espacio entre los muros: no eran zanjas que se pudieran seguir a pie.",
+      "modelNote": "La franja representa los 3 m entre muros descritos en 1986. El plano indica los retranqueos documentados en poniente, pero no restituye cotas, pavimentos ni bóvedas. No acredita un recorrido físico. En «Actual», el corte sigue siendo explicativo. La planta distingue los entrantes inmediatos medidos en los dos lados de la salida. No se dibujan en 3D las dos bóvedas superpuestas que documentó la excavación.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-estructura-1986",
@@ -2150,6 +2164,16 @@
         "variant": "phototheque-v1",
         "photos": [],
         "archiveLinks": [
+          {
+            "label": "Las dos bóvedas superpuestas · foto de excavación, lámina 12",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861#page=8",
+            "note": "Hernández, López, Pascual y Aranegui (1993), p. 32. Se enlaza la foto original. No permite fijar las cotas ni representa el acceso actual."
+          },
+          {
+            "label": "Cómo se escalona el muro a los lados de la salida",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content#page=10",
+            "note": "Hernández Hervás (1986), p. 252. Dimensiones de los entrantes inmediatos; los tramos más alejados siguen la lectura del plano de Almagro."
+          },
           {
             "label": "Consultar la planta y la excavación del teatro",
             "url": "https://revistas.um.es/car/article/download/68181/65651/283861",
