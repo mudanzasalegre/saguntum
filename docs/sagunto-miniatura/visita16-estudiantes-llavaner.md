@@ -1,0 +1,12 @@
+# Castillo · el Llavaner de Estudiantes
+
+La parada **Estudiantes: el acceso antiguo** incorpora un [corte virtual](../../dist/assets/visitas/castillo/fotos/estudiantes-llavaner-corte.webp) y una [vista superior explicada](../../dist/assets/visitas/castillo/fotos/estudiantes-llavaner-losa.webp). El corte no es una apertura física ni una nueva ruta. El modelo no excava el terreno, no identifica la boca en la ortofoto y no da a entender que la cisterna sea visitable.
+
+## Qué se pudo reproducir
+
+- El vaso oblongo mide **4,30 × 1,73 m** según los [datos de Civera, ARSE 41, p. 167](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=19), n.º 17 de la serie ibérica. Conserva cubierta de losas, visible en la [foto de inspección, p. 155](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=7).
+- El [croquis de campo, p. 163](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=15), anota **2,10 m** entre el fondo dibujado y el intradós, **69 cm** de luz en el brocal cuadrado y **50 cm** de diámetro interior en la cubeta de decantación. La tabla de capacidades, p. 160, da 2,50 m: no se presupone que mida desde la misma referencia. El corte usa la cota del croquis, no la altura total desde el pavimento de hoy.
+- La forma local del vaso y las posiciones relativas proceden del croquis. Curvaturas, cuatro juntas entre losas, cantos, espesor, acabado y profundidad de cubeta son interpretativos. No se asigna al trazado una coordenada o altitud, ni se reconstruye un canal entre cubeta y cisterna.
+- La **cisterna fonda** es otra entrada del inventario ([p. 178, serie romana n.º 21](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=30)). Sus dos brocales, bóveda y portillo oriental no se trasladan al Llavaner. El depósito descrito por Perales junto al Centro de Visitantes tampoco se identifica sólo por proximidad.
+
+[Geometría paramétrica de las dos vistas](estudiantes-llavaner.mjs) · [corte en OBJ](estudiantes-llavaner-corte.obj). Verificadas la huella y la cota bajo losas, ausencia de triángulos degenerados, 18 rayos que pasan por el brocal y 24 sobre las losas. Renders WebGL de 768 y 1.234 triángulos. Las dos imágenes se decodifican con sus enlaces de archivo en los componentes de Atlas y Simulador a 390 y 980 px. Se conservan las 25 paradas, los recorridos y el Site.

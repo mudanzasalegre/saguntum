@@ -2596,6 +2596,13 @@
             "estudiantes-pascual-aranegui-1993"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "El Llavaner es un vaso oblongo de 4,30 × 1,73 m cubierto con losas. El croquis de Civera distingue el brocal cuadrado y una cubeta circular al lado. Es un depósito distinto de la cisterna fonda de Estudiantes.",
+          "sourceIds": [
+            "civera-cisternas-2007"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Sigue los cambios de altura de la muralla. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela. Hacia el Teatro, diferencia la cubierta rojiza del Centro de Visitantes y el antiguo acceso en la muralla.",
@@ -2676,6 +2683,28 @@
             "alt": "Ortofoto con la puerta antigua al oeste del Centro de Visitantes.",
             "caption": "El punto aproximado se sitúa donde la rampa encuentra el lienzo, al oeste de la cubierta del Centro de Visitantes. No es una indicación de acceso habilitado.",
             "adaptation": "Ortofoto ICV CC BY, con anotaciones de posición orientativas sobre OpenStreetMap."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/estudiantes-llavaner-corte.webp",
+            "width": 980,
+            "height": 685,
+            "kind": "diagram",
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Civera, 2007 · corte 3D",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=15",
+            "alt": "Corte didáctico del Llavaner de Estudiantes que muestra el vaso oblongo de 4,30 por 1,73 metros y el techo de losas. En el croquis figuran 2,10 metros bajo la cubierta.",
+            "caption": "Sección virtual para ver la cámara cubierta de losas. La altura de 2,10 m se lee en el croquis. La apertura lateral es sólo del dibujo; no indica una entrada practicable."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/estudiantes-llavaner-losa.webp",
+            "width": 980,
+            "height": 685,
+            "kind": "diagram",
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Civera, 2007 · vista de la cubierta",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=15",
+            "alt": "Vista superior del Llavaner: cubierta de losas con brocal cuadrado, y cubeta circular de decantación junto al lado largo.",
+            "caption": "El brocal cuadrado y la cubeta de decantación son elementos distintos. Su posición relativa es orientativa; no se dibuja un conducto ni se llevan estas cotas al terreno."
           }
         ],
         "archiveLinks": [
@@ -2733,6 +2762,16 @@
             "label": "Grafitos del lienzo exterior de Estudiantes · croquis de Facundo Roca",
             "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/361_06_grafitos_en_la_muralla.pdf#page=2",
             "note": "ARSE 40, pp. 65–66, fig. 1. El autor documentó un panel de enlucido de cal entre el torreón de la puerta antigua y el situado sobre el Calvario. Su posición exacta y visibilidad actual no están verificadas; el croquis no prueba la datación."
+          },
+          {
+            "label": "Fotografía de inspección bajo las losas del Llavaner",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=7",
+            "note": "Manuel Civera i Gómez, ARSE 41, p. 155. La foto muestra el techo plano visto desde dentro; no documenta la apertura al público."
+          },
+          {
+            "label": "Llavaner y cisterna fonda · distinguir las fichas",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=19",
+            "note": "P. 167, n.º 17 de la serie ibérica: Llavaner. La cisterna fonda figura aparte, p. 178, n.º 21 de la serie romana. No se asigna al Llavaner su bóveda ni su entrada oriental."
           }
         ]
       }
