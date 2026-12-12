@@ -467,7 +467,7 @@
         }
       ],
       "lookFor": "Compara la plaza abierta con los fondos excavados y los muros que sostienen sus bordes. Las piezas agrupadas junto a la curia ayudan a leer el lugar sin confundirlas con edificios completos. Tras la barandilla se ven trazas bajas y piedras aisladas. Los huecos entre ellas no dibujan estancias completas.",
-      "modelNote": "Los niveles relativos se ajustan visualmente a planos y fotografías. No son cotas arqueológicas medidas. La plaza antigua, sus pórticos y su pavimento íntegro no se restituyen. El recorrido de grava y su borde de metal pertenecen a la intervención contemporánea. Su traza visible se contrasta con la ortofoto del ICV de 2025; no sustituye los muros excavados ni certifica la accesibilidad de la visita. El atril y el tramo sur de la protección metálica se distinguen de los restos. La lámina de la aplicación recrea el soporte sin reproducir el texto ni las imágenes de la cartela. Las trazas del recinto central se muestran como restos visibles, sin darles una fecha, función o profundidad que las fuentes no acreditan. La lámina de la fototeca muestra por separado el rellano exterior de la escalera, por debajo de los contrafuertes. El desnivel de entrada no está resuelto en la maqueta territorial; la lámina no es una ruta de visita. El corte de la nave al sur del Foro se muestra por separado: cuatro salas abovedadas y un pequeño depósito entre dos de ellas. No es la sección de la gran cisterna ni modifica el terreno o el recorrido del Castillo.",
+      "modelNote": "Los niveles relativos se ajustan visualmente a planos y fotografías. No son cotas arqueológicas medidas. La plaza antigua, sus pórticos y su pavimento íntegro no se restituyen. El recorrido de grava y su borde de metal pertenecen a la intervención contemporánea. Su traza visible se contrasta con la ortofoto del ICV de 2025; no sustituye los muros excavados ni certifica la accesibilidad de la visita. El atril y el tramo sur de la protección metálica se distinguen de los restos. La lámina de la aplicación recrea el soporte sin reproducir el texto ni las imágenes de la cartela. Las trazas del recinto central se muestran como restos visibles, sin darles una fecha, función o profundidad que las fuentes no acreditan. La lámina de la fototeca muestra por separado el rellano exterior de la escalera, por debajo de los contrafuertes. El desnivel de entrada no está resuelto en la maqueta territorial; la lámina no es una ruta de visita. El corte de la nave al sur del Foro se muestra por separado: cuatro salas abovedadas y un pequeño depósito entre dos de ellas. No es la sección de la gran cisterna ni modifica el terreno o el recorrido del Castillo. Otro detalle 3D explica el apoyo de mampostería, las dos traviesas por peldaño y la diferencia entre las barandillas de los tramos inclinados y los descansillos. No sitúa la escalera en la malla territorial.",
       "sourceIds": [
         "foro-terrazas-1998",
         "plan-director-2000",
@@ -559,6 +559,18 @@
             "caption": "Tres cotas relativas del proyecto. La foto de enero de 2026 permite reconocer el rellano de madera y la escalera de piedra, pero no mide la altura final de entrega."
           },
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/castillo/fotos/foro-z01-traviesas.webp",
+            "width": 1200,
+            "height": 850,
+            "dateLabel": "Detalle 3D del proyecto, septiembre de 2023",
+            "author": "Saguntum · Atlas vivo, a partir de Javier Hidalgo Mora",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC/d4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq/r%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa/AEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3",
+            "alt": "Detalle 3D de dos tramos de escalera de traviesas de pino, unidos por un descansillo. La barandilla rojiza tiene segundo pasamanos donde hay escalones. Debajo se distingue el apoyo de mampostería.",
+            "caption": "Peldaños de dos traviesas de pino de 20 × 16 cm, huella de 30 cm y contrahuella de 16 cm. El descansillo cambia de barandilla inclinada tipo 4 a horizontal tipo 3. Es una lectura del plano, no una cota medida sobre el terreno.",
+            "adaptation": "Modelo propio de un tramo representativo, separado de la maqueta territorial; madera y color contrastados con la foto municipal de marzo de 2026."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/foro-salas-lleoneres-corte.webp",
             "width": 1440,
             "height": 1010,
@@ -605,6 +617,11 @@
             "label": "Ver fotografías de la puerta y del interior en el reportaje de 2013",
             "url": "https://castillodesagunto.blogspot.com/2013/11/las-leoneras-una-cisterna-romana.html",
             "note": "Murbiter distingue el tramo reutilizado y las mazmorras posteriores. El reportaje no da la posición de cada toma, no acredita el acceso actual y no se usa para fijar medidas."
+          },
+          {
+            "label": "La actuación anterior en la ladera del Foro · 2020",
+            "url": "https://aytosagunto.es/es/actualidad/la-junta-de-gobierno-local-aprueba-la-licitacion-de-la-adecuacion-del-entorno-de-las-construcciones-ibero-romanas-exteriores-al-foro/",
+            "note": "El Ayuntamiento sitúa la escalera entre el acceso al Castillo y el Teatro, junto a los contrafuertes del Foro, y distingue el acondicionamiento de los restos. Anuncio de licitación, no recepción de la obra de 2026."
           }
         ]
       }
