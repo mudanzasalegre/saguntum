@@ -1,5 +1,6 @@
 import {appendTheatreCanopyLattice,appendTheatreCanopyCrossing} from './theatre-canopy-lattice.js';
 import * as THREE from '../assets/vendor/three.core.js';
+import {rearEndRecesses,appendRearEndRecessBacks} from './theatre-rear-end-recesses.js';
 import {appendTheatreEnvirons,theatreEnvironsRoadIds,theatreWestPassageDesign} from './theatre-environs.js';
 
 // Architectural reading of the conserved / rehabilitated theatre. Metric
@@ -690,7 +691,8 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  const northDetail=REAR_SCENIC_FURNISHING;
  const barredOpenings=northDetail.barred.map(x=>({x,width:northDetail.openingWidth,bottom:northDetail.openingY,height:northDetail.openingHeight}));
  const smallRecesses=northDetail.pockets.map(x=>({x,width:northDetail.pocketWidth,bottom:northDetail.pocketY,height:northDetail.pocketHeight}));
- perforatedWall(b,sceneKey,{z:-22.75,y0:1.2,y1:crownBase,width:53.6,depth:.85,openings:[...groundDoors,...sharedWindows,...barredOpenings,...smallRecesses]});
+ perforatedWall(b,sceneKey,{z:-22.75,y0:1.2,y1:crownBase,width:53.6,depth:.85,openings:[...groundDoors,...sharedWindows,...barredOpenings,...smallRecesses,...rearEndRecesses]});
+ appendRearEndRecessBacks(b,sceneKey);
  // The small square mouths have visible returns. Their join into the gallery
  // is not documented at this resolution: finish them with a recessed reveal.
  for(const o of smallRecesses)b.box(sceneKey,o.x,o.bottom+o.height/2,northDetail.facadeZ+northDetail.pocketDepth+.08,o.width+.038,o.height+.038,.16,0,.62);
@@ -708,7 +710,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   b.box(hoodKey,x,gt+.043,northDetail.facadeZ-northDetail.grilleDepth*.48,northDetail.grilleWidth+.145,.085,northDetail.grilleDepth+.074,0,.78);
   b.box(hoodKey,x,gi-.040,northDetail.facadeZ-northDetail.grilleDepth*.48,northDetail.grilleWidth+.055,.080,northDetail.grilleDepth+.030,0,.78);
  }
- qa.rehabilitation.rearWallDetails={source:'Alzado Norte (Portaceli/Grassi), Duccio Malagamba, Rjdeadly 2015',barredCages:northDetail.barred.length,shallowSquareRecesses:northDetail.pockets.length,approximate:true};
+ qa.rehabilitation.rearWallDetails={source:'Alzado Norte (Portaceli/Grassi), Duccio Malagamba, Rjdeadly 2015',barredCages:northDetail.barred.length,shallowSquareRecesses:northDetail.pockets.length,endRecesses:rearEndRecesses.length,approximate:true};
  for(const x of[-26.2,26.2]){b.box(sceneKey,x,(1.2+crownBase)/2,-20.55,.75,crownBase-1.2,4.6);crownCap(sceneKey,{x,z:-20.55,width:.75,depth:4.6});}
  for(const y of[1.2,8.3,13.7,16.4])b.box(K('escena-posterior','contemporary','concrete'),0,y-.13,-20.55,52.1,.26,4.4);
  // The consolidated stone podium is perforated, as shown in the author's
