@@ -2070,7 +2070,7 @@
         }
       ],
       "lookFor": "Sigue la pared posterior hasta los volúmenes laterales. Busca las aberturas del zócalo y la pasarela en su encuentro con el ladrillo. Más arriba, cuatro rejas salientes se distinguen de la fila de huecos pequeños. Compara los niveles con la pendiente.",
-      "modelNote": "La fábrica del zócalo, la pasarela, las rejas en saledizo y los huecos pequeños se separan físicamente. Se contrastan con el alzado norte, la foto de Duccio Malagamba en La Casa de la Arquitectura y la fotografía de 2015. Las dimensiones menores y la profundidad de esos huecos son aproximadas. Las longitudes de distintos muros publicadas en 1986 y 1993 no se usan como si fueran una sola medida del edificio. En «Antes de la reforma», el frente interior del acceso occidental baja por escalones hacia la grada, según la sección C y la foto de Almagro. El fondo del vano alto y el perfil del cuerpo exterior no se deducen de ese alzado. El vano estrecho del extremo izquierdo en la foto exterior tiene la cabeza curvada dentro del zócalo: no es un hueco rectangular con una rosca superpuesta. Su tamaño y la profundidad visible siguen siendo aproximados y no acreditan un paso. El plano de la fototeca orienta las fotos de la subida por el este. El dibujo del pavimento corresponde a la vista de 2017, no reproduce una cota ni un acabado confirmado tras las obras de 2026. El balcón central se distingue de los dos laterales por tres tornapuntas, visibles en la foto de Duccio Malagamba. Los dinteles claros de los dos huecos inferiores de ese encuadre se representan sin variar los vanos. El arco estrecho de la parte baja, alineado con el balcón central, también se integra en la fábrica continua del alzado norte. No reproduce la cota del umbral ni certifica que sea un paso. Se leen seis huecos pequeños en los extremos del paño alto a partir de la vista de 2019 y del alzado. El modelo representa entrantes con fondo, no conductos confirmados ni filas repetidas por simetría. El vano rectangular extremo de poniente tiene una escalera visible en una toma de 2025. El arranque, la entrega y las alturas aún no están verificadas; el modelo no la convierte en un acceso. La foto frontal de la puerta baja y la vista de la escalera junto al muro no se han combinado como si fueran el mismo tramo. El alzado oeste ayuda a orientar la comparación, pero no se ha fijado la cota de los peldaños.",
+      "modelNote": "La fábrica del zócalo, la pasarela, las rejas en saledizo y los huecos pequeños se separan físicamente. Se contrastan con el alzado norte, la foto de Duccio Malagamba en La Casa de la Arquitectura y la fotografía de 2015. Las dimensiones menores y la profundidad de esos huecos son aproximadas. Las longitudes de distintos muros publicadas en 1986 y 1993 no se usan como si fueran una sola medida del edificio. En «Antes de la reforma», el frente interior del acceso occidental baja por escalones hacia la grada, según la sección C y la foto de Almagro. El fondo del vano alto y el perfil del cuerpo exterior no se deducen de ese alzado. El vano estrecho del extremo izquierdo en la foto exterior tiene la cabeza curvada dentro del zócalo: no es un hueco rectangular con una rosca superpuesta. Su tamaño y la profundidad visible siguen siendo aproximados y no acreditan un paso. El plano de la fototeca orienta las fotos de la subida por el este. El dibujo del pavimento corresponde a la vista de 2017, no reproduce una cota ni un acabado confirmado tras las obras de 2026. El balcón central se distingue de los dos laterales por tres tornapuntas, visibles en la foto de Duccio Malagamba. Los dinteles claros de los dos huecos inferiores de ese encuadre se representan sin variar los vanos. El arco estrecho de la parte baja, alineado con el balcón central, también se integra en la fábrica continua del alzado norte. No reproduce la cota del umbral ni certifica que sea un paso. Se leen seis huecos pequeños en los extremos del paño alto a partir de la vista de 2019 y del alzado. El modelo representa entrantes con fondo, no conductos confirmados ni filas repetidas por simetría. El vano rectangular extremo de poniente tiene una escalera visible en una toma de 2025. El arranque, la entrega y las alturas aún no están verificadas; el modelo no la convierte en un acceso. La foto frontal de la puerta baja y la vista de la escalera junto al muro no se han combinado como si fueran el mismo tramo. El alzado oeste ayuda a orientar la comparación, pero no se ha fijado la cota de los peldaños. El retorno oeste del cuerpo escénico incorpora la pasarela volada de barandilla vertical y cinco tornapuntas legibles en la foto de julio de 2026. Posición y resalte se interpretan con el alzado; no se abre una puerta ni se añade un itinerario.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-estructura-1986",
@@ -2085,7 +2085,8 @@
         "teatro-molina-2020",
         "teatro-icv-subida-2025",
         "teatro-foto-trasera-2019-tarrestnom",
-        "teatro-gomez-duran-1908"
+        "teatro-gomez-duran-1908",
+        "teatro-pasarela-escena-oeste-2026"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2106,6 +2107,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/pasarela-volada-oeste-visores.webp",
+            "width": 1060,
+            "height": 517,
+            "kind": "diagram",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/8d68aef5-4156-4633-9a89-fd03ab025fc5_670.jpg",
+            "alt": "Dos vistas de la maqueta. Antes un muro liso; después el tablero volado, la barandilla abierta y cinco apoyos diagonales.",
+            "caption": "El alzado oeste y la foto de julio de 2026 permiten situar este tablero volado. Se representan cinco tornapuntas en el paño; no se reconstruye el acceso detrás de sus extremos."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/trasera-2015-rjdeadly.webp",
             "width": 925,
@@ -2194,6 +2206,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la pasarela volada del costado oeste · julio de 2026",
+            "url": "https://s1.wklcdn.com/image_72/2161540/272585523/158065633.400x300.jpg",
+            "note": "Fernando Posteguillo, Wikiloc. Se distinguen el tablero, la barandilla y cinco tornapuntas en el paño. Consulta del original, no se republica la foto."
+          },
           {
             "label": "Ver la fotografía de la fachada posterior",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/eea41f84-5a1e-40b9-b763-1624321e3886.jpg",
@@ -3978,6 +3995,17 @@
       "accessed": "2026-12-13",
       "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
       "note": "La sección muestra dos bocas, dos tramos de peldaños y muretes de distinto ancho. No acredita la profundidad ni la conexión subterránea de ambos pasajes."
+    },
+    {
+      "id": "teatro-pasarela-escena-oeste-2026",
+      "title": "Pasarela volada en el costado oeste del cuerpo escénico",
+      "author": "Fernando Posteguillo",
+      "url": "https://s1.wklcdn.com/image_72/2161540/272585523/158065633.400x300.jpg",
+      "type": "fotografía original",
+      "year": 2026,
+      "locator": "Wikiloc, punto del Teatro Romano · imagen 158065633; ruta subida el 5 de julio de 2026",
+      "note": "La foto de Wikiloc permite contrastar los cinco apoyos visibles y la barandilla con el alzado oeste. No se reutiliza el archivo.",
+      "accessed": "2026-12-12"
     }
   ],
   "methodology": [

@@ -1,3 +1,4 @@
+import {appendTheatreWestScenicWalkway} from './theatre-west-scenic-walkway.js';
 import {appendScenicGalleryUpperRail} from './theatre-scenic-gallery-rail.js';
 import {AULAEUM_COURSES,makeTheatreAulaeumCourses} from './theatre-aulaeum-courses.js';
 import {makeRearGrating04A,makeRearGrating04B,REAR_GRATING_04A,REAR_GRATING_04B} from './theatre-rear-grating-04b.js';
@@ -686,6 +687,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
    const sideX=x+side*(w/2-.42);
    perforatedWall(b,k,{x:sideX,z,y0:1.2,y1:crownBase,width:d,depth:.85,yaw:PI/2,openings:side===-sign?[{x:0,width:2,bottom:1.2,height:3.5},{x:0,width:1.35,bottom:8.3,height:2.1},{x:0,width:1.05,bottom:14.7,height:1.5}]:[{x:-d*.22,width:.85,bottom:9.8,height:1.2},{x:d*.2,width:.75,bottom:15.8,height:.85}]});
    crownCap(k,{x:sideX,z,width:.85,depth:d});
+   if(sign<0&&side<0)qa.rehabilitation.westScenicWalkway=appendTheatreWestScenicWalkway(THREE,b,K('basilicas','contemporary','metal'),K('basilicas','contemporary','concrete'),sideX,z,d);
   }
   for(const y of[1.2,8.3,13.7])b.box(K('basilicas','contemporary','limestone'),x,y-.15,z,w-1.7,.3,d-1.7);
   // The end walls are centred on z +/- d/2: their inner faces are only .425
