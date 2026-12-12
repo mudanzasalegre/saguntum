@@ -1388,6 +1388,14 @@
           "confidence": "documented"
         },
         {
+          "title": "Un grabado en una jamba reutilizada",
+          "text": "En la cara interior del penúltimo sillar de la jamba derecha, al mirar desde el sur, se documentó un círculo de unos 25 cm con un eje y varios trazos. Lo acompañan una estrella y un pequeño círculo partido. Su lectura y la orientación que pudo tener antes de reutilizarse no están demostradas.",
+          "sourceIds": [
+            "refectorio-puerta-norte"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "La memoria municipal registra obras de consolidación del Palacio del Gobernador y Armas entre 2023 y 2025.",
           "sourceIds": [
             "consolidacion-gobernador"
@@ -1395,8 +1403,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue el cambio de aparejo hasta el dintel de la puerta secundaria. Encima queda la huella de una hornacina cegada. La escalera del otro acceso arranca por el lado de Armas.",
-      "modelNote": "Las dos caras del paso y el adarve se han cotejado con fotografías de 2014 y 2017. Sólo la puerta secundaria conserva aquí medidas publicadas. El espesor de los muros, las alturas del paso y la posición exacta de cada peldaño son aproximados.",
+      "lookFor": "Sigue el cambio de aparejo hasta el dintel de la puerta secundaria. Encima queda la huella de una hornacina cegada. La escalera del otro acceso arranca por el lado de Armas. Ya dentro de la puerta secundaria, el grabado queda en la cara del sillar derecho que mira al hueco, no en la fachada ni en el arco de San Fernando.",
+      "modelNote": "Las dos caras del paso y el adarve se han cotejado con fotografías de 2014 y 2017. Sólo la puerta secundaria conserva aquí medidas publicadas. El espesor de los muros, las alturas del paso y la posición exacta de cada peldaño son aproximados. El grabado sigue las proporciones publicadas; su posición dentro del espesor, el desgaste y las ranuras son aproximados. La vista virtual no acredita el acceso físico ni la visibilidad actual.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -2930,8 +2938,9 @@
       "author": "J. Á. Carruana Martínez y M. Civera i Gómez",
       "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/545_17%20El%20critograma%20de%20la%20porta%20nord%20de%20la%20placa%20del%20refectori%20del%20castell%20de%20Sagunt%2034.pdf#page=2",
       "type": "estudio de campo",
-      "locator": "Pp. 18–19. Accesos, medidas de la puerta secundaria y fotografía del dintel y la hornacina.",
-      "accessed": "2026-11-30"
+      "locator": "Pp. 18–21. Medidas, dintel y hornacina, jambas, posición y trazos del grabado conservado.",
+      "accessed": "2026-11-30",
+      "note": "La orientación de la foto en la p. 22 es la que proponen los autores para una etapa anterior a la reutilización. No es la que describe el texto para la jamba. El artículo se enlaza, no se copian sus láminas."
     },
     {
       "id": "refectorio-foto-paso",

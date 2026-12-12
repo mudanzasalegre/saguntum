@@ -1,5 +1,6 @@
 // Dimensions of the elevations are photographic estimates. The footprints,
 // surviving profiles and fabric are documented separately in the visit guide.
+import {buildRefectorioMark} from './castle-refectorio-mark.js';
 import {refectorioWall,towerNeck,towerReturn,towerFocus,centralTraces,southCurtain} from './castle-refectorio-plan.js';
 
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -163,6 +164,7 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
  block(northWall,sideU-.24,sideU+.24,.802,.834,lintelY+.55,lintelY+1.03,sideKey('east-recess'),.88);
  block(northWall,sideU-.17,sideU+.17,.83,.85,lintelY+.59,lintelY+1.0,sideKey('refectorio-tapia'),.94);
  qa.refectorioSideDoor={width:1.75,height:2.50,center:northWall.point(sideU,0),floor:sideFloor};
+ buildRefectorioMark({batch,key,wall:northWall,edge:sideLeft,floor:sideFloor,qa});
  // Four terraces of the wall walk rise towards the crossing. The photo shows
  // three short stair flights on its inward (southern) edge.
  const tiers=4,stepsPerFlight=3,segment=northWall.length/tiers;
