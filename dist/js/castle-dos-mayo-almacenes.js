@@ -42,18 +42,25 @@ export function buildDosMayoStores({batch,keyFor,project,heightAt,qa={},detail='
   };
   const datum=u=>Math.min(g(u,.16),floor(u))-.24;
   const constY=y=>()=>y;
+  // The refreshed oblique view shows a lighter rim above the ordinary
+  // masonry, not a raised wall. Split the same face without adding height.
+  const crestY=top-.23;
+  const cappedFace=(lo,hi,base,tint=.88)=>{
+    xwall(lo,hi,base,constY(crestY),'east-masonry',tint);
+    xwall(lo,hi,constY(crestY),constY(top),'worn-ashlar',.92);
+  };
   const flank=(a,b)=>{
     const count=Math.ceil((b-a)/(detail==='full'?1.45:3));
     for(let i=0;i<count;i++){
       const lo=mix(a,b,i/count),hi=mix(a,b,(i+1)/count);
-      xwall(lo,hi,datum,constY(top),'east-masonry',.88+.02*Math.sin(lo*.29));
+      cappedFace(lo,hi,datum,.88+.02*Math.sin(lo*.29));
     }
   };
   let u0=0;
   for(const win of cells){
     const {lo,hi,base,soffit,upper,high}=win;
     flank(u0,lo);u0=hi;
-    xwall(lo,hi,constY(high),constY(top));
+    cappedFace(lo,hi,constY(high));
     // The 2014 frontal view and Ricsol 91 show pale crosspieces with a
     // short ledge beyond the face. Keep the two opening elevations intact.
     const toe=wallNear+.12,heel=.005,wing=.14;

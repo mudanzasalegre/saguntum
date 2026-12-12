@@ -3160,7 +3160,7 @@
         }
       ],
       "lookFor": "Desde el patio occidental, cuenta los cinco vanos de los almacenes y fíjate en el travesaño que separa cada puerta de su hueco superior. El foso está al otro lado de la plaza, hacia Ciudadela.",
-      "modelNote": "Se distingue la fachada de los almacenes de Dos de Mayo de la de Ciudadela. El alzado y el abrigo de tierra son aproximados; los huecos muestran la embocadura, no una reconstrucción de las bóvedas completas ni un recorrido accesible. Los planos militares ilustran otra fase. Los cinco travesaños claros sobresalen un poco del frente según la fotografía frontal de Ricsol y la vista de 2014. La salida de 12 cm es una aproximación visual; no altera las cotas ni abre el interior. La ortofoto orienta el lienzo sur y sureste respecto a los cinco vanos. El área reparada dentro del lienzo no tiene delimitación verificada, por lo que su fábrica no se modifica. Los dos planos de archivo documentan la forma histórica del extremo occidental a escalas distintas. No se calcan sus muros sobre el relieve moderno ni se da por ejecutada toda obra proyectada.",
+      "modelNote": "Se distingue la fachada de los almacenes de Dos de Mayo de la de Ciudadela. El alzado y el abrigo de tierra son aproximados; los huecos muestran la embocadura, no una reconstrucción de las bóvedas completas ni un recorrido accesible. Los planos militares ilustran otra fase. Los cinco travesaños claros sobresalen un poco del frente según la fotografía frontal de Ricsol y la vista de 2014. La salida de 12 cm es una aproximación visual; no altera las cotas ni abre el interior. La ortofoto orienta el lienzo sur y sureste respecto a los cinco vanos. El área reparada dentro del lienzo no tiene delimitación verificada, por lo que su fábrica no se modifica. Los dos planos de archivo documentan la forma histórica del extremo occidental a escalas distintas. No se calcan sus muros sobre el relieve moderno ni se da por ejecutada toda obra proyectada. El remate claro se distingue del resto del frente por el tono; ni la coronación ni la cubierta de tierra suben de altura.",
       "sourceIds": [
         "gazeta-1811",
         "arse-guardia-2019",
@@ -3237,6 +3237,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Los cinco almacenes y el remate claro vistos desde arriba",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj18i_6-UMg82hzk1nZof3LChgkE9EmZyha2RsUEx1-cx-pPEObR8p29YDBh1wVkBnC8KHztQ5FaakKfKGkx9foQzhH4PpA9VhVDCJ2m6PzZ0w-G2EckwDVrHHG1v1BtZLwGnil_EPSIm3KpgV-zIAOVT0GHAYtfqeyLaftuOhh6CJ_BwBl6DUQ9SD0b6g/s1100/649-%20Sagunto-%20%20Castillo,%20Plaza%20del%20Dos%20de%20Mayo.jpg",
+            "note": "Recorriendo Europa, foto 649 publicada el 23 de junio de 2026 (fecha de captura sin identificar). El borde claro se distingue por encima de los cinco vanos. El encuadre no mide su altura ni explica de qué fase procede."
+          },
           {
             "label": "Camino de gravilla y llegada a Dos de Mayo · mayo de 2025",
             "url": "https://s1.wklcdn.com/image_262/7868035/214628703/130474963.700x525.jpg",
