@@ -712,16 +712,24 @@
             "templo-aranegui-1991"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "La escalera hacia la plaza oriental es distinta de la que sube al podio de la curia. Civera documentó un ancho de 2,60 m y escalones de 16 cm de alto; el primero tiene 60 cm de huella, y los siguientes, 30 cm.",
+          "sourceIds": [
+            "civera-foro-2010-acceso-oriental"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Acércate a los peldaños y distingue las molduras redondeadas de las basas, los arranques estriados y los fragmentos cortos del antepatio. Después compara el rellano con el nivel de la plaza.",
-      "modelNote": "Los tres peldaños y las formas de las basas se contrastan con documentación y fotografías. Su altura conjunta aproximada de 0,60 metros y la colocación de piezas son decisiones de modelado; no se recompone el pórtico antiguo.",
+      "modelNote": "Los tres peldaños y las formas de las basas se contrastan con documentación y fotografías. Su altura conjunta aproximada de 0,60 metros y la colocación de piezas son decisiones de modelado; no se recompone el pórtico antiguo. La fototeca compara el podio con el acceso hacia la plaza oriental, que no se incorpora al recorrido ni se sitúa en 3D sobre el terreno.",
       "sourceIds": [
         "aranegui-2004",
         "templo-aranegui-1991",
         "foto-ricsol-2022",
         "foto-foro-2013",
-        "foto-foro-2017"
+        "foto-foro-2017",
+        "civera-foro-2010-acceso-oriental"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -734,8 +742,31 @@
       "readingMinutes": 2,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castillo/fotos/curia-escalera-oriental.webp",
+            "width": 1440,
+            "height": 1000,
+            "dateLabel": "Lectura 3D comparativa",
+            "author": "Saguntum · a partir de Manuel Civera",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/569_129-El-Forum-senatorial-44.pdf#page=17",
+            "alt": "Comparativa 3D del acceso a la curia y la escalera hacia la plaza oriental. A la izquierda, los tres peldaños del modelo; a la derecha, dos peldaños tipo de 16 cm de alto, con huellas de 60 y 30 cm y 2,60 m de anchura.",
+            "caption": "La escalera oriental es otra pieza junto a la curia. Solo se representan dos peldaños tipo a partir de las medidas publicadas, sin reconstruir el tramo entero. Las medidas del podio son las de la maqueta.",
+            "adaptation": "Lámina propia. Los dos volúmenes son una comparación de proporciones; no se reutilizan el plano ni las fotografías originales."
+          }
+        ],
         "archiveLinks": [
+          {
+            "label": "Los dos accesos vistos de cerca · foto de Federic Aznar",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/569_129-El-Forum-senatorial-44.pdf#page=17",
+            "note": "Publicada en Arse 44 (2010), p. 145. La escalera del podio se ve a la izquierda; los peldaños orientales quedan junto al muro de la derecha. La fecha de toma no consta."
+          },
+          {
+            "label": "Situación del acceso oriental junto a la curia · planta",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/569_129-El-Forum-senatorial-44.pdf#page=7",
+            "note": "Manuel Civera, Arse 44 (2010), p. 135. «Ae» indica el acceso oriental y «Pc» el pórtico de la curia. No es un plano de circulación vigente."
+          },
           {
             "label": "Fotografía de los peldaños y las piezas de la curia",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-34.jpg",
@@ -4695,6 +4726,17 @@
       "url": "https://mupreva.org/dedalo/media/pdf/publicaciones/standar/mupreva194_mupreva153_1056.pdf#page=4",
       "locator": "Archivo de Prehistoria Levantina XXXIII, tabla 1, p. 234 (PDF p. 4)",
       "note": "MT1S procede de un sillar de arenisca roja de grano fino de la torre. Una muestra no identifica el material o la procedencia de todos los bloques."
+    },
+    {
+      "id": "civera-foro-2010-acceso-oriental",
+      "title": "El Forum Senatorial · acceso oriental y curia",
+      "author": "Manuel Civera i Gómez; fotografía de Federic Aznar",
+      "year": 2010,
+      "type": "Estudio arqueológico",
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/569_129-El-Forum-senatorial-44.pdf#page=17",
+      "note": "Arse 44, pp. 135 y 145–147. Plano del conjunto, restos de ambas escaleras y medidas del acceso oriental. La imagen se enlaza.",
+      "locator": "Arse 44, pp. 135 y 145–147 (PDF 7 y 17–19).",
+      "accessed": "2026-12-12"
     }
   ],
   "methodology": [
