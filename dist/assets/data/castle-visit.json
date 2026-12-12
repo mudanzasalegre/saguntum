@@ -1458,17 +1458,25 @@
             "arse-obras-2019"
           ],
           "confidence": "interpretive"
+        },
+        {
+          "text": "En la terraza norte se distinguen dos anillos en las ortofotos de 2022, 2024 y 2025. No se ha comprobado si ambos comunican con la cisterna.",
+          "sourceIds": [
+            "icv-conejera-2022-2025"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Recorre visualmente la explanada y el borde de la ladera. En Fuentes, el croquis y la fotografía de Civera permiten reconocer el depósito cubierto y sus nueve apoyos.",
-      "modelNote": "Foco de recinto: no se añade una envolvente del aljibe sin una huella georreferenciada inequívoca. Las medidas y la organización interior publicadas por Civera se ofrecen como documentación.",
+      "lookFor": "En el extremo norte, busca dos anillos de borde claro y centro oscuro. Más allá, la vista hacia el Teatro y la Ciudadela explica la posición de este recinto exterior.",
+      "modelNote": "Los dos anillos reproducen rasgos visibles en tres ortofotos. Su altura se estima; su función, profundidad y relación con la cisterna no se dan por confirmadas. La maqueta no abre un acceso subterráneo.",
       "sourceIds": [
         "plan-director-2000",
         "spain-castillo",
         "arse-guardia-2019",
         "arse-obras-2019",
         "civera-cisternas-2007",
-        "foto-conejera-qoan-2009"
+        "foto-conejera-qoan-2009",
+        "icv-conejera-2022-2025"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -1506,6 +1514,11 @@
             "label": "Croquis y notas de campo de los nueve pilares",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=29",
             "note": "El levantamiento separa el perímetro trapezoidal y las tres filas de apoyos. No identifica por sí solo una boca practicable."
+          },
+          {
+            "label": "Dos anillos de la terraza norte · ortofoto ICV 2025",
+            "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:25830&BBOX=733548,4395449,733603,4395490&WIDTH=550&HEIGHT=410&FORMAT=image/jpeg",
+            "note": "La vista vertical acredita la posición y el contorno. No documenta una bajada ni permite medir la altura del borde."
           }
         ]
       }
@@ -3552,6 +3565,17 @@
       "type": "fotografía de autor",
       "locator": "2 de junio de 2015",
       "note": "Un fragmento de la inscripción del foro, fotografiado en 2015. Se conservan las huellas de las letras, no las piezas metálicas. La toma no establece su posición en el pavimento original."
+    },
+    {
+      "id": "icv-conejera-2022-2025",
+      "title": "Terraza norte de la Conejera en tres vuelos",
+      "author": "Institut Cartogràfic Valencià",
+      "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:25830&BBOX=733548,4395449,733603,4395490&WIDTH=550&HEIGHT=410&FORMAT=image/jpeg",
+      "type": "ortofoto",
+      "year": 2025,
+      "accessed": "2026-12-12",
+      "locator": "ETRS89 / UTM 30N: E733568,43 N4395462,35 y E733586,25 N4395467,86; contrastados con ortofotos ICV RGB 2022 y 2024.",
+      "note": "Las dos formas circulares visibles no prueban una conexión con la cisterna de Nueve Pilares."
     }
   ],
   "methodology": [

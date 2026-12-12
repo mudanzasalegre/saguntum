@@ -10,6 +10,7 @@ import {buildWestRock} from './castle-west-rock.js';
 import {westView} from './castle-west-views.js';
 import {antiquariumViews,buildAntiquarium,attachInscription} from './castle-antiquarium.js';
 import {ARMAS_THRESHOLD,buildArmasThreshold,frameArmasThreshold} from './castle-armas-umbral.js';
+import {buildConejeraRims,bindConejeraRims,coneJeraClose} from './castle-conejera-anillos.js';
 import * as THREE from 'three';
 import {createCastleTexture,CASTLE_TEXTURE_METRES} from './castle-materials.js';
 import {ALMENARA_SPEC,buildAlmenara} from './castle-almenara.js';
@@ -37,7 +38,7 @@ const COLORS={stone:'#c7b99e',ashlar:'#dfd4bd',rubble:'#b6aa90',tapial:'#c3b08a'
  'gate-stone':'#c5b9a3','gate-brick':'#be9576',plaster:'#c9b58b','forum-earth':'#b7a78f','forum-gravel':'#c0b39c','forum-stone':'#d2cbbb','worn-ashlar':'#ded9cd',
  'east-concrete':'#9b968a','east-recess':'#49483d','east-masonry':'#c3bba8','east-render':'#c5b4a1','east-rock':'#bcb7a6','east-earth':'#b9ad94','east-scrub':'#707951','dry-grass':'#a19769'};
 Object.assign(COLORS,{'gallery-floor':'#4c5153','gallery-wall':'#c3b8a4','gallery-ground':'#c3b398','gallery-slab':'#b6afa3','gallery-timber':'#624633','iron':'#4d4841','sign-cream':'#e6e1d0','sign-blue':'#3e677f','gallery-green':'#81918a','panel-clay':'#ac705a','lamp-glaze':'#fff9ee','vault-plaster':'#b8aa94','vault-floor':'#a9977d','blue-limestone':'#969e9c','cut-groove':'#606b68','shelter-grey':'#b5b2a4','shelter-oxide':'#9a7167','refectorio-tapia':'#c39a77','refectorio-ashlar':'#d2bca1'});
-Object.assign(COLORS,{'armas-gate-oxide':'#51352c','armas-gate-rim':'#624736','armas-paving':'#a7a29b'});
+Object.assign(COLORS,{'armas-gate-oxide':'#51352c','armas-gate-rim':'#624736','armas-paving':'#a7a29b','conejera-recess':'#52473b'});
 const PERIOD_COLORS={ancient:'#e1c18b',medieval:'#8ad3ca',modern:'#f0b192',unknown:'#c0cbc9'};
 const ROMAN_WALL_IDS=new Set(['733215272','733215273','733215274','733215275','733215276','733215277','733215278','733215279','733215280','733215281','733215282','733215283','733215284','733215285','733215286','1199456162','1199456163','1419350908','1419350909','1419350910','1419350911','1419350912','1419350913','1419350914']);
 // Precinct limits are a visitor-oriented segmentation of the mapped footprint,
@@ -496,9 +497,11 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  buildSanFernando(westBuild);
  buildDosMayoStores(westBuild);
  buildDosMayoGravel(westBuild);
+ buildConejeraRims(westBuild);
  buildWestRock(westBuild);
  const resources=batch.finish(group);
- const bindRoadGround=bindDosMayoGravel(group,heightAt);
+ const bindRoadGround=bindDosMayoGravel(group,heightAt),bindNorthGround=bindConejeraRims(group,heightAt);
+ const bindGround=heightAt=>{bindRoadGround(heightAt);bindNorthGround(heightAt);};
  for(const exhibit of museum.exhibits.filter(h=>h.face))attachInscription(THREE,group,resources,exhibit.id,exhibit.face.map(museum.point));
  qa.antiquarium={floor:museum.floor,length:museum.length,exhibits:museum.exhibits.map(h=>h.id),cameras:museum.views};
  for(const mesh of group.children)if(mesh.isMesh){const d=mesh.userData;
@@ -555,7 +558,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    target.fromArray(galleryView.target);
    for(const [out,eye] of [[offset,galleryView.eye],[closeOffset,galleryView.near]])out.splice(0,3,...eye.map((n,i)=>n-(out===closeOffset&&galleryView.nearTarget?galleryView.nearTarget:galleryView.target)[i]));
   }
-  focuses[id]={id,label:source?.title||source?.label||label,regionId,coordinates:coord,target,offset,closeOffset,bounds:focusBounds,sourceConfidence:source?.coordinateConfidence||'approximate documented sector',components:componentFor[id]||[],kind:REGION_DEFS.some(r=>r.id===id)?'precinct':id==='conjunto'?'overview':'feature',...eastCamera,...westernCamera,...(id==='acceso'?{fitBounds:false,closeScale:false,fov:49}:{}),...(sectorView?{fitBounds:false,closeScale:false,closeTarget:sectorNear,markerTarget:sectorNear,fov:51}:{}),...(galleryView?{fitBounds:false,closeScale:false,interiorView:galleryView.interior,requiresSection:false,closeTarget:galleryView.nearTarget&&new THREE.Vector3(...galleryView.nearTarget),fov:galleryView.fov}:{})};
+  focuses[id]={id,label:source?.title||source?.label||label,regionId,coordinates:coord,target,offset,closeOffset,bounds:focusBounds,sourceConfidence:source?.coordinateConfidence||'approximate documented sector',components:componentFor[id]||[],kind:REGION_DEFS.some(r=>r.id===id)?'precinct':id==='conjunto'?'overview':'feature',...eastCamera,...westernCamera,...(id==='acceso'?{fitBounds:false,closeScale:false,fov:49}:{}),...(id==='conejera'?coneJeraClose({T:THREE,project,heightAt,target,offset:closeOffset}):{}),...(sectorView?{fitBounds:false,closeScale:false,closeTarget:sectorNear,markerTarget:sectorNear,fov:51}:{}),...(galleryView?{fitBounds:false,closeScale:false,interiorView:galleryView.interior,requiresSection:false,closeTarget:galleryView.nearTarget&&new THREE.Vector3(...galleryView.nearTarget),fov:galleryView.fov}:{})};
  }
  // Subtle ground ring marks the selected *visit point*; it does not pretend to
  // outline an excavation for which no georeferenced plan exists.
@@ -568,7 +571,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    m.color.copy(d.baseColor);
    if(readingMode==='periods')m.color.set(PERIOD_COLORS[d.period]||PERIOD_COLORS.unknown);
    const match=focus&&(focus.kind==='overview'||focus.kind==='precinct'&&d.regionId===focus.regionId||focus.components.includes(d.component));
-   if(d.materialKind.startsWith('armas-gate-')){m.emissive.set('#000000');m.emissiveIntensity=0;}
+   if(d.materialKind.startsWith('armas-gate-')||d.materialKind==='conejera-recess'){m.emissive.set('#000000');m.emissiveIntensity=0;}
    else if(d.materialKind==='lamp-glaze'){m.emissive.set('#fff5e8');m.emissiveIntensity=.65;}
    else if(d.materialKind==='vault-plaster'||d.materialKind==='vault-floor'){m.emissive.set('#000000');m.emissiveIntensity=0;}
    else if(d.materialKind==='gallery-floor'&&readingMode==='materials'){m.emissive.set(match?'#505051':'#000000');m.emissiveIntensity=match?.07:0;}
@@ -582,6 +585,6 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  }
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';applyMaterials();return readingMode;}
  stats.triangles=0;stats.meshes=0;group.traverse(o=>{if(o.isMesh){stats.meshes++;stats.triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;}});
- group.userData={id:'castle',label:'Castillo de Sagunto',interpretation:true,cartographicOutline:true,currentMasks:armasApproachMask?[...east.currentMasks,armasApproachMask]:east.currentMasks,vegetationExclusions:[centralBounds.map(c=>project(...c)),...east.vegetationExclusions,...WEST_MAP_EXCLUSIONS.map(poly=>poly.map(c=>project(...c)))],visit:{focuses,regions,bounds,stats,bindGround:bindRoadGround,selectFocus,setReadingMode,getState:()=>({selected,readingMode}),qa,plan:{east:east.qa}},ownedResources:{materials:resources.materials,textures:resources.textures},metadata:{plan:'Mapped present-day footprints and walls; eastern crujias, interior remains, Daoiz chamber and descending Tres Castellets curtain registered to OSM/PNOA',fabric:'Surviving temple foundations distinguished from restitutions; three curia steps and fragment groups; thin Almenara facade with chamber, rear arch and physical openings; eastern roofless crujias with physical doorways, two-level northern wall walk and longitudinal stair; joined round tower with blocked exterior arch; low hollow Daoiz machine-gun position; mapped descending Tres Castellets wall and existing portillos; differentiated interior remains',west:'San Fernando west curtain, postern and access ramp; Ciudadela ditch, curved bastion, visible magazines, ruined rooms and optical tower. Ground derived from ICV 2015 LiDAR MDT01.',elevations:'Wall elevations approximate from photographs; footprints mapped; telegraph width 5.7 m from IPCE inventory; no complete historical reconstruction',cisternaNorte:'Sector focus only; no invented footprint',selection:'Camera itinerary; not a walking accessibility route'}};
+ group.userData={id:'castle',label:'Castillo de Sagunto',interpretation:true,cartographicOutline:true,currentMasks:armasApproachMask?[...east.currentMasks,armasApproachMask]:east.currentMasks,vegetationExclusions:[centralBounds.map(c=>project(...c)),...east.vegetationExclusions,...WEST_MAP_EXCLUSIONS.map(poly=>poly.map(c=>project(...c)))],visit:{focuses,regions,bounds,stats,bindGround,selectFocus,setReadingMode,getState:()=>({selected,readingMode}),qa,plan:{east:east.qa}},ownedResources:{materials:resources.materials,textures:resources.textures},metadata:{plan:'Mapped present-day footprints and walls; eastern crujias, interior remains, Daoiz chamber and descending Tres Castellets curtain registered to OSM/PNOA',fabric:'Surviving temple foundations distinguished from restitutions; three curia steps and fragment groups; thin Almenara facade with chamber, rear arch and physical openings; eastern roofless crujias with physical doorways, two-level northern wall walk and longitudinal stair; joined round tower with blocked exterior arch; low hollow Daoiz machine-gun position; mapped descending Tres Castellets wall and existing portillos; differentiated interior remains',west:'San Fernando west curtain, postern and access ramp; Ciudadela ditch, curved bastion, visible magazines, ruined rooms and optical tower. Ground derived from ICV 2015 LiDAR MDT01.',elevations:'Wall elevations approximate from photographs; footprints mapped; telegraph width 5.7 m from IPCE inventory; no complete historical reconstruction',cisternaNorte:'Sector focus only; no invented footprint',selection:'Camera itinerary; not a walking accessibility route'}};
  return group;
 }
