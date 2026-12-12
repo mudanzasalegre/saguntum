@@ -862,11 +862,25 @@
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/almenara-postal-crumiere-jh4-388.webp",
+            "width": 616,
+            "height": 940,
+            "kind": "archive",
+            "author": "Anónimo; edición de L. Crumière · Biblioteca Valenciana Nicolau Primitiu",
+            "dateLabel": "Sin fecha en el catálogo",
+            "alt": "Postal vertical de la Puerta de Almenara vista desde la plaza de Armas.",
+            "caption": "La postal JH4/388 documenta la portada, el paso en sombra y el aspecto antiguo del suelo y la vegetación al pie del arco. No se conoce la fecha de la toma.",
+            "url": "https://bivaldi.gva.es/es/catalogo_imagenes/grupo.do?path=1015689",
+            "license": "Dominio público (PDM)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "adaptation": "Digitalización de la Biblioteca Valenciana; reducción del archivo y conversión a WebP, sin recorte."
           }
         ],
         "archiveLinks": [
           {
-            "label": "Postal histórica de la Puerta de Almenara",
+            "label": "Ficha de la postal histórica en la Biblioteca Valenciana",
             "url": "https://bivaldi.gva.es/es/consulta/registro.cmd?id=9135",
             "note": "Biblioteca Valenciana, JH4/388, sin fecha. Se ven las hojas de madera en un estado anterior."
           },
