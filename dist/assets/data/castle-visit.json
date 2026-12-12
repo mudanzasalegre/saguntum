@@ -1700,6 +1700,14 @@
           "confidence": "documented"
         },
         {
+          "title": "El rótulo y la reja del Antiquari",
+          "text": "Las fotografías de noviembre de 2025 muestran el rótulo de dos líneas y la reja de hierro con motivos geométricos. En la maqueta las hojas se muestran abiertas para leer el paso y la nave. La fotografía documenta el detalle de la puerta, no su horario de acceso.",
+          "sourceIds": [
+            "antiquarium-entrada-2025"
+          ],
+          "confidence": "documented"
+        },
+        {
           "title": "Dos piedras de la calle Padre Morató",
           "text": "Pablo Perales documentó junto a la entrada un bloque calizo de 2,24 m de largo, acanalado por dos caras, y una segunda pieza con dos molduras redondeadas. Ambas se habían encontrado en la calle Padre Morató en 2014.",
           "sourceIds": [
@@ -1708,13 +1716,14 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue las acanaladuras del bloque largo. Cambian de cuatro en la cara ancha a tres en la más estrecha.",
-      "modelNote": "La planta sigue la huella del edificio en la cartografía. Las alturas, el acabado y la posición de las dos piezas exteriores interpretan imágenes y medidas de distintas fechas.",
+      "lookFor": "Sigue las acanaladuras del bloque largo. Cambian de cuatro en la cara ancha a tres en la más estrecha. Sobre la puerta está el rótulo «Antiquari Epigràfic». En las hojas de reja se distinguen los rombos y travesaños.",
+      "modelNote": "La planta sigue la huella del edificio en la cartografía. Las alturas, el acabado y la posición de las dos piezas exteriores interpretan imágenes y medidas de distintas fechas. Se reproduce el patrón general de la reja, no cada punto de forja ni su posición de apertura en un día concreto. El paso virtual no confirma que la sala esté abierta.",
       "sourceIds": [
         "plan-director-2000",
         "foto-antiquarium-2022",
         "antiquarium-padre-morato",
-        "osm-castillo"
+        "osm-castillo",
+        "antiquarium-entrada-2025"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1729,7 +1738,23 @@
           "id": "antiquarium-sala",
           "label": "Entrar en el Antiquarium"
         }
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Rótulo y reja desde la plaza (noviembre de 2025)",
+            "url": "https://s0.wklcdn.com/image_331/9933817/238883431/142115895.400x300.jpg",
+            "note": "Frank Rutas Senderismo, Wikiloc. Enlace a la imagen del autor."
+          },
+          {
+            "label": "Puerta y placa en una fotografía publicada en 2017",
+            "url": "https://s2.wklcdn.com/image_31/943818/20041946/12563024.400x300.jpg",
+            "note": "Cerca de las Estrellas, Wikiloc. Publicada el 2 de octubre de 2017; fecha de toma no confirmada."
+          }
+        ]
+      }
     },
     {
       "id": "antiquarium-sala",
@@ -3120,6 +3145,15 @@
       "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-3-scaled.jpg",
       "type": "fotografía de intervención",
       "locator": "Vista de suelo: piezas de distintas dimensiones y pasos despejados. Sin fecha exacta de toma confirmada; se enlaza la fotografía."
+    },
+    {
+      "id": "antiquarium-entrada-2025",
+      "title": "Rótulo y reja del Antiquari Epigràfic",
+      "author": "Frank Rutas Senderismo · Wikiloc",
+      "url": "https://es.wikiloc.com/rutas-senderismo/arte-urbano-iglesia-de-santa-maria-ermita-de-la-sangre-y-castillo-de-sagunto-desde-sagunto-238883396",
+      "type": "fotografía de visita",
+      "year": 2025,
+      "locator": "Punto «Antiquari epigrafic Castell de Sagunt», imágenes de la fachada. Recorrido de noviembre de 2025; no certifica el estado actual."
     }
   ],
   "methodology": [

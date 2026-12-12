@@ -2,6 +2,7 @@
 // measured from the same footprint as the surrounding castle. Heights and
 // display positions are photographic estimates; sources are in castle-visit.
 import {buildAntiquariumCollection} from './antiquarium-collection.js';
+import {buildAntiquariumEntrance} from './antiquarium-entrance.js';
 import {inscriptionTexture} from './antiquarium-inscription.js';
 
 const region='san-fernando';
@@ -101,12 +102,8 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     box('worn-ashlar',u,top+.155,.14,w+.55,.31,.46,.93);
     if(sill)box('ashlar',u,sill-.035,.14,w+.19,.07,.45,.87);
     if(aperture.door){
-      // Open leaves flank the passage. The approach and interior share a threshold.
-      for(const sign of [-1,1]){
-        const x=u+sign*(w/2-.038);
-        for(const v of [.04,.22,.40,.58,.75])box('iron',x,1.13,v,.025,2.22,.023);
-        for(const y of [.13,1.12,2.18])box('iron',x,y,.39,.035,.04,.77);
-      }
+      // Keep the virtual threshold free. The local joinery follows the documented detail.
+      buildAntiquariumEntrance({box,solid,u,w,top});
     }else{
       for(const x of [-.32,-.16,0,.16,.32])box('iron',u+x,(sill+top)/2,.075,.023,top-sill,.025);
       for(const y of [sill+.18,sill+.70,top-.12])box('iron',u,y,.073,w,.027,.027);
