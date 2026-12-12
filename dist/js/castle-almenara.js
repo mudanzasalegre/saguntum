@@ -131,7 +131,11 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  }
  // Intrados and extrados are lofted only across the chamber. Their inner shape
  // gently lowers toward the separate, segmental exit; the passage remains open.
- const vault=[];
+ const vault=[],intrados=[],uv=[];
+ // Lay the brick pattern on the curved surface rather than switching world
+ // projection half way up the span. One UV unit corresponds to one repeat.
+ const arc=[0];
+ for(let i=1;i<pointed.length;i++)arc.push(arc[i-1]+Math.hypot(pointed[i][0]-pointed[i-1][0],pointed[i][1]-pointed[i-1][1]));
  const vaultSections=[[-thick,0],[-2.25,-.08],[-4.3,-.13],[bodyRear,-.18]];
  const profile=(i,v,dy,outer=false)=>{
   const a=pointed[i],y=a[1]+dy+(outer?.39:0);
@@ -140,13 +144,20 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  for(let k=0;k<vaultSections.length-1;k++){
   const [va,ya]=vaultSections[k],[vb,yb]=vaultSections[k+1];
   for(let i=0;i<pointed.length-1;i++){
-   quad(vault,profile(i+1,va,ya),profile(i,va,ya),profile(i,vb,yb),profile(i+1,vb,yb));
+   quad(intrados,profile(i+1,va,ya),profile(i,va,ya),profile(i,vb,yb),profile(i+1,vb,yb));
+   for(const [section,long] of [[i+1,va],[i,va],[i,vb],[i+1,va],[i,vb],[i+1,vb]])uv.push(-long/1.8,arc[section]/1.5);
    quad(vault,profile(i,va,ya,true),profile(i+1,va,ya,true),profile(i+1,vb,yb,true),profile(i,vb,yb,true));
   }
  }
  // Close the thickness at the rear of the vault only; no transverse box cuts it.
  for(let i=0;i<pointed.length-1;i++)quad(vault,profile(i+1,bodyRear,-.18),profile(i,bodyRear,-.18),profile(i,bodyRear,-.18,true),profile(i+1,bodyRear,-.18,true));
  raw(brick,vault,.94);
+ const soffit=new THREE.BufferGeometry();
+ soffit.setAttribute('position',new THREE.Float32BufferAttribute(intrados,3));
+ soffit.setAttribute('castleSurfaceUv',new THREE.Float32BufferAttribute(uv,2));
+ soffit.computeVertexNormals();
+ batch.geometry(brick,soffit,new THREE.Matrix4(),.94);
+ soffit.dispose();
  // A continuous, thin masonry cap joins both side walls and the rear screen.
  // It does not enter the vaulted void or close the three high eastern slits.
  box(stone,0,bodyTop-.025,(bodyRear-thick)/2,2*r,.05,-bodyRear-thick,.95);

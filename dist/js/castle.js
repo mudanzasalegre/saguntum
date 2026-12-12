@@ -97,12 +97,13 @@ class CastleBatch{
  geometry(key,geometry,matrix=new THREE.Matrix4(),tint=1){
   const g=geometry.index?geometry.toNonIndexed():geometry;if(!g.attributes.normal)g.computeVertexNormals();
   let out=this.parts.get(key);if(!out){out={p:[],n:[],c:[],uv:[]};this.parts.set(key,out);}
-  const p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),normal=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(matrix);
+  const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.castleSurfaceUv,v=new THREE.Vector3(),normal=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(matrix);
   for(let i=0;i<p.count;i++){
    v.fromBufferAttribute(p,i).applyMatrix4(matrix);normal.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();
    out.p.push(v.x,v.y,v.z);out.n.push(normal.x,normal.y,normal.z);out.c.push(tint,tint,tint);
    const ax=Math.abs(normal.x),ay=Math.abs(normal.y),az=Math.abs(normal.z),scale=CASTLE_TEXTURE_METRES[key.split('|')[3]]||[5,4];
-   out.uv.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale[0],(ay>ax&&ay>az?v.z:v.y)/scale[1]);
+   if(uv)out.uv.push(uv.getX(i),uv.getY(i));
+   else out.uv.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale[0],(ay>ax&&ay>az?v.z:v.y)/scale[1]);
   }
   if(g!==geometry)g.dispose();
  }

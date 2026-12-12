@@ -1145,8 +1145,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Mira los dos óculos de tres lóbulos y atraviesa el paso para localizar el arco interior rebajado y sus tres aberturas estrechas. Desde el reverso, reconoce la escalera lateral, las bases ataludadas y la diferencia de altura entre los cuerpos. Desde Armas, la grava termina antes del arco y el firme se abre en una plataforma clara. Ya dentro, busca la hoja con dos tablones de distinto ancho, bastidor y una cerradura baja. Al salir por el arco bajo, el firme gira suavemente y se ensancha en el cruce hacia la plaza de Almenara.",
-      "modelNote": "La forma se contrasta con fotografías de ambas caras, la postal de BIVALDI y documentación de restauración. Espesores, altura, asimetría y pendiente del paso son aproximaciones; la postal sin fecha no se rotula como un estado actual. En el lado de Armas se distingue el ensanche de firme claro antes del arco, visible en la foto de SEGIPSA y en la ortofoto del ICV. No se fija su material exacto ni una cota levantada. La cara de madera detallada sigue la figura 10 del levantamiento FORTMED de 2019 y una foto interior. Se representa una sola cara en esa resolución; la colocación y escala de la hoja son interpretativas. La huella clara del lado oriental sigue la ortofoto de 2025 y una vista del reverso. Se mantiene la rasante interpretativa; no se atribuye al paso un material exacto ni accesibilidad certificada.",
+      "lookFor": "Mira los dos óculos de tres lóbulos y atraviesa el paso para localizar el arco interior rebajado y sus tres aberturas estrechas. Desde el reverso, reconoce la escalera lateral, las bases ataludadas y la diferencia de altura entre los cuerpos. Desde Armas, la grava termina antes del arco y el firme se abre en una plataforma clara. Ya dentro, busca la hoja con dos tablones de distinto ancho, bastidor y una cerradura baja. Al salir por el arco bajo, el firme gira suavemente y se ensancha en el cruce hacia la plaza de Almenara. Mira también hacia arriba: el aparejo de ladrillo acompaña la curva de la bóveda sin cambiar de dirección al acercarse a la clave.",
+      "modelNote": "La forma se contrasta con fotografías de ambas caras, la postal de BIVALDI y documentación de restauración. Espesores, altura, asimetría y pendiente del paso son aproximaciones; la postal sin fecha no se rotula como un estado actual. En el lado de Armas se distingue el ensanche de firme claro antes del arco, visible en la foto de SEGIPSA y en la ortofoto del ICV. No se fija su material exacto ni una cota levantada. La cara de madera detallada sigue la figura 10 del levantamiento FORTMED de 2019 y una foto interior. Se representa una sola cara en esa resolución; la colocación y escala de la hoja son interpretativas. La huella clara del lado oriental sigue la ortofoto de 2025 y una vista del reverso. Se mantiene la rasante interpretativa; no se atribuye al paso un material exacto ni accesibilidad certificada. La superficie interior conserva la misma forma; solo se ajustó cómo se dibujan las hiladas. El número, tamaño y recorrido exacto de las juntas no se han medido.",
       "sourceIds": [
         "plan-director-2000",
         "alfoldy-baebii-1977",
@@ -1197,6 +1197,17 @@
             "license": "Dominio público (PDM)",
             "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
             "adaptation": "Digitalización de la Biblioteca Valenciana; reducción del archivo y conversión a WebP, sin recorte."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/almenara-boveda-hiladas.webp",
+            "width": 980,
+            "height": 479,
+            "kind": "diagram",
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "alt": "Comparativa virtual de la bóveda de la Puerta de Almenara, con las hiladas más continuas al seguir la curvatura.",
+            "caption": "Comparativa del interior del modelo con el mismo encuadre. Cambia el aparejo visible, no la bóveda ni el itinerario.",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/art.pablo_perales-1.pdf#page=5"
           }
         ],
         "archiveLinks": [
@@ -1211,6 +1222,11 @@
             "note": "Arco, óculos y bóveda durante la intervención."
           },
           {
+            "label": "Ficha de la bóveda y la consolidación de 2017",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/art.pablo_perales-1.pdf#page=5",
+            "note": "Pablo Perales Cabrejas, ARSE (2019), pp. 194–195. Fotografía municipal de la intervención: no fija el número de hiladas ni sus cotas."
+          },
+          {
             "label": "La plataforma clara vista desde la plaza de Armas",
             "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-6-scaled.jpg",
             "note": "Encuadre de la intervención: el portal y su aproximación se ven a la derecha. Foto enlazada."
@@ -1223,7 +1239,7 @@
           {
             "label": "Una hoja de la puerta, vista desde la bóveda",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-22.jpg",
-            "note": "Fotografía en color de la hoja plegada; el reportaje se publicó en 2022."
+            "note": "Fotografía en color de la hoja plegada y las hiladas en la curva de la bóveda. Reportaje publicado en 2022; fecha de toma sin confirmar."
           },
           {
             "label": "La puerta y la subida desde la plaza de Almenara",
