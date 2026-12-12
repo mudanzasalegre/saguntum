@@ -1,3 +1,4 @@
+import { CAVEA_SLAB_FINISH,caveaSlabTexture,seatingUV,caveaSlabUV } from "./theatre-cavea-slab-finish.js";
 import {appendTheatreProscaeniumFacing,PROSCAENIUM_FACING} from "./theatre-proscaenium-facing.js";
 import {appendTheatreScenicWindowBars} from "./theatre-scenic-window-bars.js";
 import {appendTheatreRailPickets} from "./theatre-cavea-rail.js";
@@ -179,40 +180,7 @@ export const OUTER_CAVEA_FACE=Object.freeze({
 });
 // The shell is modern. Sizes in this synthetic slab finish suggest the
 // visible stone module; they do not inventory individual as-built joints.
-export const CAVEA_SLAB_FINISH=Object.freeze({
- width:2.64,depth:.96,bump:.006,observed:'pale slabs with radially aligned joints; local weathering',
- modelled:'procedural slab module; seating profile and conservation fabric unaltered'
-});
-function caveaSlabTexture(){
- if(typeof document==='undefined')return null;
- const n=512,canvas=document.createElement('canvas');canvas.width=canvas.height=n;
- const ctx=canvas.getContext('2d'),cuts=[0,147,322,n],tones=[236,229,233];
- ctx.fillStyle='#ada99a';ctx.fillRect(0,0,n,n);
- const wrap=(x,y,w,h)=>{
-  ctx.fillRect(x,y,w,h);
-  if(x+w>n)ctx.fillRect(x-n,y,w,h);
-  if(y+h>n){ctx.fillRect(x,y-n,w,h);if(x+w>n)ctx.fillRect(x-n,y-n,w,h);}
- };
- for(let i=0;i<3;i++){
-  const x=cuts[i],w=cuts[i+1]-x,v=tones[i];
-  ctx.fillStyle='rgb('+[v,v-3,v-10].join(',')+')';
-  ctx.fillRect(x+1.25,0,w-2.5,n);
-  ctx.fillStyle='rgba(254,248,229,.48)';ctx.fillRect(x+1.25,0,1.15,n);
-  ctx.fillStyle='rgba(121,113,99,.25)';ctx.fillRect(x+w-2.25,0,1,n);
- }
- for(let i=0;i<7100;i++){
-  const k=noise(i*13+2),x=noise(i*17+27)*n,y=noise(i*31+77)*n;
-  ctx.fillStyle=k<.70?'rgba(130,123,110,.14)':'rgba(255,253,239,.29)';
-  wrap(x,y,.6+k*2.7,.45+noise(i*3+74)*1.25);
- }
- for(let i=0;i<30;i++){
-  const x=noise(i*111+4)*n,y=noise(i*73+570)*n;
-  ctx.fillStyle='rgba(111,102,91,.08)';
-  wrap(x,y,1+noise(i+90)*6,2+noise(i+229)*4);
- }
- const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
-}
-const seatingUV=(radius,top,seed)=>({radius,top,phase:noise(seed)*.83});
+export { CAVEA_SLAB_FINISH };
 const MATERIALS={
  caveaSlab:{color:'#fffcf4',roughness:.92,map:'caveaSlab'},
  caveaSlabEdge:{color:'#fffdf7',roughness:.90,map:'caveaSlab'},
@@ -261,8 +229,7 @@ class Batch{
     // Keep theta's metre scale fixed for the whole tread: the same
     // joint angle reaches its nose and its upright, rather than shearing
     // outwards as it would under planar X/Z mapping.
-    const across=ay>.9?Math.hypot(v.x,v.z)-radius:v.y-top;
-    batch.u.push(Math.atan2(v.z,v.x)*radius/CAVEA_SLAB_FINISH.width+phase,across/CAVEA_SLAB_FINISH.depth);
+    batch.u.push(...caveaSlabUV(v.x,v.y,v.z,norm.y,{radius,top,phase}));
    }else if(polarRadius)batch.u.push(Math.atan2(v.z,v.x)*polarRadius/3.2,v.y/2.10);
    else batch.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/uvScale,(ay>ax&&ay>az?v.z:v.y)/uvScale);
    batch.c.push(tint,tint,tint);
@@ -275,7 +242,7 @@ class Batch{
  }
  raw(key,p,tint=1,polarRadius=0,surfaceUV=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius,surfaceUV);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:vaultCourseTexture(),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture()},materials=[];
+  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:vaultCourseTexture(),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE)},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
