@@ -1493,8 +1493,8 @@
       "readingMinutes": 2,
       "nearLabel": "Ver la sillería",
       "intro": "Entre la puerta de San Fernando y el Antiquarium, la muralla gira sobre un saliente de grandes sillares. Es la Torre de la Moneda, el espolón occidental del recinto del Gobernador.",
-      "narrative": "Desde el camino se ve el frente curvo sobre una base cuadrada. Por detrás, un muro vuelve hacia la ladera sur y otro, con un tramo restaurado, cierra el patio por el norte. En el interior se reconocen una nave estrecha al este, muros bajos y dos zonas de piedra acumulada.",
-      "lookFor": "Acércate para ver cómo las hiladas giran con la torre. Después mira al patio desde arriba. El pasillo central separa los dos grupos de restos.",
+      "narrative": "Desde el camino se ve el frente curvo sobre una base cuadrada. Por detrás, un muro vuelve hacia la ladera sur y otro, con un tramo restaurado, cierra el patio por el norte. En el interior se reconocen una nave estrecha al este, muros bajos y grupos de piezas alineadas a ambos lados de los pasos.",
+      "lookFor": "Acércate para ver cómo giran las hiladas de la torre. Luego mira el patio desde arriba: el paso longitudinal y el transversal separan los grupos de piezas, que no se confunden con los muros bajos.",
       "facts": [
         {
           "text": "Los restauradores describen una torre semicircular sobre cimentación cuadrada. El Plan Director distingue la base de tradición islámica y el cuerpo medieval superior.",
@@ -1517,9 +1517,18 @@
             "refectorio-restauracion"
           ],
           "confidence": "documented"
+        },
+        {
+          "title": "El acopio del patio en 2025",
+          "text": "Las fotografías de la intervención y la ortofoto de 2025 muestran piezas dispuestas en grupos separados por pasos. No son cuatro estancias de un edificio ni se conoce por esas imágenes el origen o la fecha de cada pieza.",
+          "sourceIds": [
+            "refectorio-icv-2025-acopio",
+            "refectorio-segipsa-acopio"
+          ],
+          "confidence": "documented"
         }
       ],
-      "modelNote": "La planta, los quiebros del muro y las zonas de acopio se han contrastado con la ortofoto. El diámetro aparente, las alturas, las piezas individuales y la cubierta de la nave son aproximaciones. Las cisternas se explican en la ficha; sólo se modelan las trazas visibles en superficie.",
+      "modelNote": "Las alineaciones del acopio se trazan sobre la ortofoto ICV de 2025 y se contrastan con las fotos de la intervención. El aspecto, la altura y el número de piezas son aproximados; no es un inventario. La torre, los muros y las rasantes no cambian. Las cisternas se explican sin restituir su planta bajo los acopios.",
       "sourceIds": [
         "plan-director-2000",
         "refectorio-restauracion",
@@ -1529,7 +1538,9 @@
         "fortmed-2020",
         "pnoa-refectorio",
         "consolidacion-gobernador",
-        "mdt-icv-refectorio"
+        "mdt-icv-refectorio",
+        "refectorio-icv-2025-acopio",
+        "refectorio-segipsa-acopio"
       ],
       "relatedStops": [
         {
@@ -3074,6 +3085,23 @@
       "year": 2025,
       "note": "Describe grava de canto rodado y bastidores con lámina metálica, distinguibles de los materiales del proyecto autorizado.",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "refectorio-icv-2025-acopio",
+      "title": "Ortofoto verdadera del patio del Refectorio",
+      "author": "Institut Cartogràfic Valencià",
+      "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+      "type": "ortofoto oficial",
+      "year": 2025,
+      "locator": "RGB, 15 cm de origen. Se aprecian las alineaciones del acopio y la trama de pasos."
+    },
+    {
+      "id": "refectorio-segipsa-acopio",
+      "title": "Piezas alineadas en el patio del antiguo Refectorio",
+      "author": "SEGIPSA · galería de la actuación",
+      "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-3-scaled.jpg",
+      "type": "fotografía de intervención",
+      "locator": "Vista de suelo: piezas de distintas dimensiones y pasos despejados. Sin fecha exacta de toma confirmada; se enlaza la fotografía."
     }
   ],
   "methodology": [

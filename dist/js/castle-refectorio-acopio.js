@@ -1,0 +1,52 @@
+// Plan read on ICV true ortho 2025, RGB, 15 cm native. Two EPSG:25830
+// anchors (733423.389,4395308.422) and (733433.128,4395310.692) define
+// the court-aligned axes. Dimensions and kinds of individual stones are
+// illustrative; the painted stone footprints are not an inventory.
+const ANCHORS=[[-.278436511336151,39.6757310006517],[-.278322278981561,39.6757487707015]];
+export const refectorioBanks=[
+ {id:'noroeste',limits:[1.1,8.5,.4,6.1],rows:[5,5,7,5,6],bias:.46},
+ {id:'noreste',limits:[12.8,20.2,.6,6.2],rows:[6,5,6,6,7],bias:.40},
+ {id:'suroeste',limits:[1.0,8.6,8.65,13.55],rows:[5,5,4,5,4],bias:.57},
+ {id:'sureste',limits:[12.35,21.2,8.5,14.7],rows:[7,8,7,7,8,7],bias:.33},
+];
+function random(seed){const p=Math.sin(seed*48.132+.781)*19141.21;return p-Math.floor(p);}
+export function buildRefectorioAcopio({project,heightAt,qa,part}){
+ const [a,b]=ANCHORS.map(ll=>project(...ll)),dx=b.x-a.x,dz=b.z-a.z;
+ const norm=Math.hypot(dx,dz),x=dx/norm,z=dz/norm;
+ const point=(u,v)=>({x:a.x+x*u-z*v,z:a.z+z*u+x*v});
+ const id='refectorio-acopio-2025';let count=0,maxHeight=0;
+ for(const [g,{limits,rows,bias}] of refectorioBanks.entries()){
+  const [u0,u1,v0,v1]=limits;
+  const pitchV=(v1-v0)/rows.length;
+  for(const [j,lots] of rows.entries()){
+   const pitchU=(u1-u0)/lots;
+   for(let i=0;i<lots;i++){
+    const seed=1009*(g+1)+57*j+19*i;
+    const u=u0+pitchU*(i+.50)+pitchU*(random(seed)-.5)*.24;
+    const v=v0+pitchV*(j+.50)+pitchV*(random(seed+1)-.5)*.23;
+    const slab=random(seed+2)<bias;
+    const w=Math.min(pitchU*.7,.40+random(seed+3)*.51);
+    const d=Math.min(pitchV*.69,.28+random(seed+4)*.43);
+    const h=slab?.12+random(seed+5)*.15:.20+random(seed+5)*.32;
+    const twist=(random(seed+6)-.5)*.25,cs=Math.cos(twist),sn=Math.sin(twist);
+    const foot=[];
+    // Chamfers vary by fragment; the identically aligned outer courtyards
+    // are documentary, not individual stone silhouettes or inscriptions.
+    const bevel=.09+random(seed+7)*.14;
+    for(const [s,t] of [[-1+bevel,-1],[1-bevel,-1],[1,-1+bevel],[1,1-bevel],[1-bevel,1],[-1+bevel,1],[-1,1-bevel],[-1,-1+bevel]]){
+     const x0=s*w/2,z0=t*d/2;
+     foot.push(point(u+x0*cs-z0*sn,v+x0*sn+z0*cs));
+    }
+    const p=point(u,v),floor=Math.min(...foot.map(q=>heightAt(q.x,q.z)));
+    const shape=foot.map(q=>[q.x,floor-.035,q.z]);
+    const cap=foot.map((q,k)=>{
+     const scale=.86+random(seed+17+k)*.10;
+     return [p.x+(q.x-p.x)*scale,Math.max(floor+.06,heightAt(p.x,p.z)+h+(random(seed+32+k)-.5)*.04),p.z+(q.z-p.z)*scale];
+    });
+    part(id,slab?'worn-ashlar':'forum-stone',shape,cap,.79+.21*random(seed+13));
+    count++;maxHeight=Math.max(maxHeight,h);
+   }
+  }
+ }
+ qa.refectorioStorage={count,maxHeight,layout:refectorioBanks.map(({id,limits,rows})=>({id,limits,rows:rows.length})),anchors:ANCHORS,source:'ICV true ortho RGB 2025; SEGIPSA reference photographs 2+3'};
+}
