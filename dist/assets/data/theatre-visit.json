@@ -864,7 +864,8 @@
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
         "teatro-fotos-turisme",
-        "teatro-almagro-corte-d"
+        "teatro-almagro-corte-d",
+        "foto-pasillo-pve-2020"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -902,6 +903,20 @@
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
             "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/pasillo-2020-pve.webp",
+            "width": 541,
+            "height": 960,
+            "kind": "archive",
+            "dateLabel": "25 de febrero de 2020",
+            "author": "Pieter van Everdingen",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_Corridor_20200225_PvE_(Q3896297).jpg",
+            "alt": "Galería de piedra del teatro con bóveda curva, huecos a ambos lados y un giro iluminado al fondo.",
+            "caption": "En esta galería se ven las juntas de la bóveda y el cambio en la luz entre los huecos laterales y el giro del fondo. La ficha de la foto no identifica el pasillo con un número de vomitorio.",
+            "adaptation": "Conversión a WebP de 541 × 960, sin recorte ni retoque. Se mantiene la licencia."
           }
         ],
         "archiveLinks": [
@@ -1015,7 +1030,8 @@
         "teatro-proyecto-pasarela-04b",
         "teatro-d01-cavea-exterior",
         "teatro-proyecto-carrer-vell-z06",
-        "teatro-d01-carrer-vell-z06"
+        "teatro-d01-carrer-vell-z06",
+        "foto-muro-exterior-joanbanjo-2011"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1035,7 +1051,22 @@
       "fitBounds": false,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/muro-exterior-2011-joanbanjo.webp",
+            "width": 720,
+            "height": 960,
+            "kind": "archive",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Detall_del_mur_exterior_del_teatre_rom%C3%A0_de_Sagunt.JPG",
+            "alt": "Mampostería de tonos grises y rojizos, con tamaños irregulares, juntas y reparaciones.",
+            "caption": "Detalle del aparejo de un muro exterior del teatro. Muestra contraste de piedras y juntas, pero no identifica por sí solo el lienzo del pórtico ni su estado actual.",
+            "adaptation": "Conversión a WebP de 720 × 960, sin recorte ni retoque. Se mantiene la licencia."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Ver la planta y los dibujos de Almagro",
@@ -1419,7 +1450,8 @@
         "teatro-casa-arquitectura",
         "teatro-foto-2014",
         "teatro-foto-2015",
-        "teatro-ayto-accesos-2026"
+        "teatro-ayto-accesos-2026",
+        "foto-arco-lateral-dorieo-2011"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1453,6 +1485,20 @@
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
             "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/arco-lateral-2011-dorieo.webp",
+            "width": 720,
+            "height": 960,
+            "kind": "archive",
+            "dateLabel": "6 de enero de 2011",
+            "author": "Jerónimo Roure Pérez (Dorieo)",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Arco_lateral_del_Teatro_romano_de_Sagunto_01.JPG",
+            "alt": "Paso abovedado entre paramentos de piedra, con un hueco alto y un borde de muro irregular.",
+            "caption": "El arco lateral en 2011 distingue el hueco grande, el hueco alto y varios aparejos. No se usa la imagen por sí sola para identificar el lado ni el nivel exacto de cada tramo.",
+            "adaptation": "Conversión a WebP de 720 × 960, sin recorte ni retoque. Se mantiene la licencia."
           }
         ],
         "archiveLinks": [
@@ -1811,6 +1857,16 @@
             "label": "Ver la fachada del antiguo museo antes de las obras",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=7",
             "note": "Emilio Llueca Úbeda, Arse 19 (1984), p. 434. Foto de archivo, fecha de toma no publicada."
+          },
+          {
+            "label": "Teatro antes de la rehabilitación · fotografía de 1985",
+            "url": "https://gdocu.upv.es/alfresco/service/api/node/content/workspace/SpacesStore/f9276b9c-9656-447d-a066-8906d64d2cab/6080.pdf?guest=true#page=55",
+            "note": "García Poveda, edición de la UPV, p. 55. La fecha es anterior a la intervención integral, no a todas las consolidaciones. No se reproduce la imagen."
+          },
+          {
+            "label": "Fotografía de mediados de los años 80 · figura 4.2",
+            "url": "https://doi.org/10.4324/9781003323662-5",
+            "note": "Arxiu Històric de la Comunitat Valenciana, recogida por Manuel López Segura. Sirve de contraste a la silueta previa al cuerpo escénico actual; no es un alzado medido."
           }
         ]
       }
@@ -2598,6 +2654,39 @@
       "locator": "AA-013_06, 1:200, A2",
       "note": "Dibuja los ramales de la orchestra y las conducciones central y oriental. No establece por sí sola el perfil vertical ni la continuidad de todos los tramos.",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "foto-pasillo-pve-2020",
+      "title": "Pasillo en el Teatro Romano de Sagunto",
+      "author": "Pieter van Everdingen",
+      "year": 2020,
+      "accessed": "2026-12-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_Corridor_20200225_PvE_(Q3896297).jpg",
+      "type": "fotografía de autor",
+      "locator": "25 de febrero de 2020",
+      "note": "En esta galería se ven las juntas de la bóveda y el cambio en la luz entre los huecos laterales y el giro del fondo. La ficha de la foto no identifica el pasillo con un número de vomitorio."
+    },
+    {
+      "id": "foto-arco-lateral-dorieo-2011",
+      "title": "Arco lateral del Teatro Romano",
+      "author": "Jerónimo Roure Pérez (Dorieo)",
+      "year": 2011,
+      "accessed": "2026-12-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Arco_lateral_del_Teatro_romano_de_Sagunto_01.JPG",
+      "type": "fotografía de autor",
+      "locator": "6 de enero de 2011",
+      "note": "El arco lateral en 2011 distingue el hueco grande, el hueco alto y varios aparejos. No se usa la imagen por sí sola para identificar el lado ni el nivel exacto de cada tramo."
+    },
+    {
+      "id": "foto-muro-exterior-joanbanjo-2011",
+      "title": "Detalle de un muro exterior del teatro",
+      "author": "Joanbanjo",
+      "year": 2011,
+      "accessed": "2026-12-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Detall_del_mur_exterior_del_teatre_rom%C3%A0_de_Sagunt.JPG",
+      "type": "fotografía de autor",
+      "locator": "8 de enero de 2011",
+      "note": "Detalle del aparejo de un muro exterior del teatro. Muestra contraste de piedras y juntas, pero no identifica por sí solo el lienzo del pórtico ni su estado actual."
     }
   ],
   "methodology": [
