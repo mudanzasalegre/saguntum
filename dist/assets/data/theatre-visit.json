@@ -261,6 +261,11 @@
             "label": "Ver la fachada del antiguo museo antes de las obras",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=7",
             "note": "Emilio Llueca Úbeda, Arse 19 (1984), p. 434. Foto de archivo, fecha de toma no publicada."
+          },
+          {
+            "label": "Ver el teatro y la ladera del Castillo en la ruta de julio de 2026",
+            "url": "https://s0.wklcdn.com/image_72/2161540/272585523/158065602.400x300.jpg",
+            "note": "Fernando Posteguillo, recorrido cargado el 5 de julio de 2026. Enseña la coronación del escenario y el murete del paseo, con la ladera del Castillo detrás. Solo enlace."
           }
         ]
       }
@@ -1386,8 +1391,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Distingue las tres exedras bajas, los dos pilares principales y las galerías del fondo. Sobre la galería, localiza los grupos de fragmentos expuestos; compara su escala con las columnas exentas y con la altura del cuerpo escénico. Mira hacia arriba: entre los perfiles de madera se distingue una celosía metálica fina que corre paralela al frente del escenario.",
-      "modelNote": "El alzado contemporáneo se apoya en las plantas, secciones y fotografías del proyecto. Los cuatro grupos de piezas en la pared y las dos columnas son representaciones genéricas del antiquarium: no reproducen piezas inventariadas, inscripciones ni una decoración romana completa. La columna fotografiada se distingue por un pedestal de dos hiladas grises, los empalmes claros del fuste y el bloque de unión central. El montaje es contemporáneo; las proporciones menores no son cotas medidas. La cara inferior de la cubierta distingue el entramado oscuro y las líneas de madera, tomando como referencia dos vistas interiores. El paso, las secciones y los anclajes no se han medido. No cambia la cubierta por fuera ni el modelo anterior a 1990.",
+      "lookFor": "Distingue las tres exedras bajas, los dos pilares principales y las galerías del fondo. Sobre la galería, localiza los grupos de fragmentos expuestos; compara su escala con las columnas exentas y con la altura del cuerpo escénico. Mira hacia arriba: entre los perfiles de madera se distingue una celosía metálica fina que corre paralela al frente del escenario. Mira también en la otra dirección: unas parejas de perfiles oscuros cruzan la trama de madera siguiendo la pendiente.",
+      "modelNote": "El alzado contemporáneo se apoya en las plantas, secciones y fotografías del proyecto. Los cuatro grupos de piezas en la pared y las dos columnas son representaciones genéricas del antiquarium: no reproducen piezas inventariadas, inscripciones ni una decoración romana completa. La columna fotografiada se distingue por un pedestal de dos hiladas grises, los empalmes claros del fuste y el bloque de unión central. El montaje es contemporáneo; las proporciones menores no son cotas medidas. La cara inferior de la cubierta distingue el entramado oscuro y las líneas de madera, tomando como referencia dos vistas interiores. Las dos direcciones se distinguen en fotos frontales y oblicuas; la sección, el paso y los anclajes no se han medido. No cambia la cubierta por fuera ni el modelo anterior a 1990.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-decoracion-2022",
@@ -1479,6 +1484,11 @@
             "label": "Ver la cubierta desde un lateral del escenario",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/8c718f2d-51db-446a-9beb-37dbba0e3507_670.jpg",
             "note": "Duccio Malagamba, imagen facilitada por La Casa de la Arquitectura. Permite distinguir las diagonales finas; no se usa como plano de estructura ni se redistribuye."
+          },
+          {
+            "label": "Ver la cubierta de frente y los perfiles que la cruzan",
+            "url": "https://whattodoinvalencia.com/storage/media/ultra_X4W8kgkcjt.jpeg",
+            "note": "Fotografía de la ficha de What to do in Valencia; sin autor ni fecha de toma consignados. Se distinguen las parejas metálicas y las líneas de madera. Solo enlace."
           }
         ]
       }

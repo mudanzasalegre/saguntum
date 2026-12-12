@@ -23,3 +23,24 @@ export function appendTheatreCanopyLattice(beam,roofBack,roofFront,roofTop) {
  }
  return {rows,members};
 }
+
+// In the oblique and frontal photos there are thin dark pairs in the direction
+// of the slope. Spacing here follows the existing model bay rhythm, not an
+// as-built count. The profile is nominal; no joints or anchors are inferred.
+export const THEATRE_CANOPY_CROSSING=Object.freeze({
+ startX:-25.5,lastX:25.6,bay:4.25,halfPair:.073,
+ backInset:.16,frontInset:.09,offsetFromSlope:.465,width:.058,depth:.088,
+ alignment:'downslope double metal profiles on the underside',asBuilt:false
+});
+export function appendTheatreCanopyCrossing(beam,roofBack,roofFront,roofTop) {
+ const s=THEATRE_CANOPY_CROSSING,z0=roofBack+s.backInset,z1=roofFront-s.frontInset;
+ let pairs=0,members=0;
+ for(let x=s.startX;x<=s.lastX;x+=s.bay){
+  for(const sign of [-1,1]){
+   const at=x+sign*s.halfPair;
+   beam([at,roofTop(z0)-s.offsetFromSlope,z0],[at,roofTop(z1)-s.offsetFromSlope,z1],s.width,s.depth);members++;
+  }
+  pairs++;
+ }
+ return {pairs,members};
+}
