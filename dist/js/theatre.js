@@ -355,6 +355,20 @@ function perforatedWall(batch,key,{x=0,z,y0,y1,width,depth,openings=[],yaw=0}){
   for(const[bottom,top]of segmentIntervals(y0,y1,holes)){const u=mid;batch.box(key,x+u*Math.cos(yaw),(bottom+top)/2,z-u*Math.sin(yaw),hi-lo,top-bottom,depth,yaw);}
  }
 }
+function rearPodiumArchHeadVertices(o,z,depth){
+ const r=o.width/2,top=o.bottom+o.height,spring=top-r,front=z-depth/2,back=z+depth/2,out=[];
+ const q=(a,b,c,d)=>out.push(...a,...b,...c,...a,...c,...d);
+ for(let i=0;i<24;i++){
+  const a=Math.PI*(1-i/24),b=Math.PI*(1-(i+1)/24);
+  const x0=o.x+r*Math.cos(a),x1=o.x+r*Math.cos(b),y0=spring+r*Math.sin(a),y1=spring+r*Math.sin(b);
+  // Fill the two rectangular corner leaks with continuous masonry. The
+  // underside is a shallow reveal through the already modelled wall only.
+  if(top-y0>1e-8){out.push(x0,top,front,x1,y1,front,x0,y0,front,x0,top,back,x0,y0,back,x1,y1,back);}
+  if(top-y1>1e-8){out.push(x0,top,front,x1,top,front,x1,y1,front,x0,top,back,x1,y1,back,x1,top,back);}
+  q([x0,y0,front],[x1,y1,front],[x1,y1,back],[x0,y0,back]);
+ }
+ return out;
+}
 function segmentIntervals(start,end,cuts){
  let intervals=[[start,end]];for(const[a,b]of cuts){const next=[];for(const[x,y]of intervals){if(b<=x||a>=y)next.push([x,y]);else{if(a>x)next.push([x,a]);if(b<y)next.push([b,y]);}}intervals=next;}return intervals;
 }
@@ -708,7 +722,10 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  const podiumArches=[{x:0,width:1.55,bottom:-7.2,height:3.0},{x:21.35,width:1.15,bottom:-6.7,height:2.6}];
  const podiumOpenings=[...podiumWindows,...podiumSmallWindows,podiumAccess,...podiumArches,{x:-21.45,width:1.25,bottom:-6.9,height:2.25}];
  perforatedWall(b,podiumKey,{z:-22.75,y0:-7.2,y1:1.2,width:53.95,depth:1.7,openings:podiumOpenings});
- for(const o of podiumArches)barrel(b,podiumKey,{x:o.x,y:o.bottom,z:-22.75,length:1.7,width:o.width,height:o.height,thickness:.16});
+ for(const o of podiumArches){
+  if(o.x===21.35)b.raw(podiumKey,rearPodiumArchHeadVertices(o,-22.75,1.7));
+  else barrel(b,podiumKey,{x:o.x,y:o.bottom,z:-22.75,length:1.7,width:o.width,height:o.height,thickness:.16});
+ }
  for(const o of [...podiumWindows,{...podiumAccess,id:'rear-podium-raised-access'}])qa.openings.push({id:o.id,kind:'rear-podium-window',localOrigin:[o.x,o.bottom+o.height/2,-24.8],localDirection:[0,0,1],distance:3.25,width:o.width,height:o.height});
 
  // Narrow metal walk at the stone / brick transition, with the three visibly
