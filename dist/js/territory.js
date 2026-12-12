@@ -55,7 +55,8 @@ export async function openSimulator({atlasMode=false}={}){
   const companionGuides=Promise.all(['juderia','berenguer','sangre','salvador','museo','portic','domus','circo','forum-plaza','necropolis','calvario'].map(id=>documentData(id+'-visit').catch(()=>null)));
   const [world,index,mapImage,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),imageAt(territoryBase+'map.jpg'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
-  const theatreGalleries=new Map((await documentData('theatre-visit')).stops.map(s=>[s.id,s.gallery]));
+  const theatreGuideData=await documentData('theatre-visit');
+  const theatreGalleries=new Map(theatreGuideData.stops.map(s=>[s.id,s.gallery]));
   const relatedByStop=new Map((await companionGuides).flatMap(g=>(g?.stops||[]).filter(s=>Array.isArray(s.relatedPlaces)).map(s=>[s.id,s])));
   for(const p of places){
     p.guide??=guides[p.id];
@@ -67,17 +68,27 @@ export async function openSimulator({atlasMode=false}={}){
   const core={x:(sag.x+port.x)/2,z:(sag.z+grau.z)/2,anchors:zones,range:Math.max(6100,Math.hypot(port.x-sag.x,grau.z-sag.z)*.94)};
   let nav,buildings,network,heritage,atmosphere,renderer,canopy,tourPanel,selected=null,historical=false;
   let focus2D={...core},budget=1,hour=15,markerButtons=[];
-  let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null;
+  let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null,theatreAditusReturn=null;
   const theatreSectionSource='https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_10';
   // A separate comparison, not the generic Roman reconstruction or the
   // cutaway. Reuse styling, without changing the existing circus controls.
   const theatreToggle=document.createElement('div');theatreToggle.className='sim-circo-modes';theatreToggle.id='sim-theatre-presentation';theatreToggle.setAttribute('role','group');theatreToggle.setAttribute('aria-label','Estado del Teatro Romano');theatreToggle.hidden=true;
-  const theatreCurrent=document.createElement('button'),theatreEarlier=document.createElement('button'),theatreCrossSection=document.createElement('button');
-  for(const [button,id,label] of [[theatreCurrent,'sim-theatre-current','Actual'],[theatreEarlier,'sim-theatre-earlier','Antes de la reforma'],[theatreCrossSection,'sim-theatre-cross-section','Corte D de Almagro']]){
+  const theatreCurrent=document.createElement('button'),theatreEarlier=document.createElement('button'),theatreCrossSection=document.createElement('button'),theatreAditus=document.createElement('button');
+  for(const [button,id,label] of [[theatreCurrent,'sim-theatre-current','Actual'],[theatreEarlier,'sim-theatre-earlier','Antes de la reforma'],[theatreCrossSection,'sim-theatre-cross-section','Corte D de Almagro'],[theatreAditus,'sim-theatre-east-aditus','Aditus este']]){
     button.type='button';button.id=id;button.textContent=label;theatreToggle.append(button);
   }
   const theatrePlan=document.createElement('figure');theatrePlan.id='sim-theatre-plan';theatrePlan.hidden=true;theatrePlan.style.margin='.45rem 0';
-  $('circo-presentation').after(theatreToggle,theatrePlan);
+  const theatreArchive=document.createElement('details');theatreArchive.hidden=true;
+  const theatreArchiveHeading=document.createElement('summary');theatreArchiveHeading.textContent='Fuentes del Teatro anterior';
+  const theatreArchiveList=document.createElement('ul');
+  for(const entry of theatreGuideData.historicalArchive||[]){
+    const u=new URL(entry.url,location.href);
+    if(u.protocol!=='https:')continue;
+    const li=document.createElement('li'),a=document.createElement('a');
+    a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=entry.label;li.append(a);theatreArchiveList.append(li);
+  }
+  theatreArchive.append(theatreArchiveHeading,theatreArchiveList);
+  $('circo-presentation').after(theatreToggle,theatrePlan,theatreArchive);
   const theatrePhotos=document.createElement('div');theatrePhotos.id='sim-theatre-photos';theatrePhotos.hidden=true;
   $('stop-reading').after(theatrePhotos);
   let photoStop=null;
@@ -92,6 +103,12 @@ export async function openSimulator({atlasMode=false}={}){
     showTheatrePhotos(theatre&&!old?(activeStop?.id??null):null);
     theatreToggle.hidden=!theatre;theatrePlan.hidden=!theatre||!old||!!heritage;
     const inCrossSection=theatre&&old&&!!heritage?.stats.theatreSectionD;
+    theatreArchive.hidden=!theatre||!old||!theatreArchiveList.firstChild;
+    if(theatreArchive.hidden)theatreArchive.open=false;
+    const inAditus=theatre&&old&&!!theatreAditusReturn;
+    theatreAditus.hidden=!theatre||!old||!heritage;
+    theatreAditus.setAttribute('aria-pressed',String(inAditus));
+    theatreAditus.textContent=inAditus?'Volver al conjunto anterior':'Aditus este';
     theatreCrossSection.hidden=!theatre||!old||!heritage;
     theatreCrossSection.setAttribute('aria-pressed',String(inCrossSection));
     theatreCrossSection.textContent=inCrossSection?'Volver al conjunto anterior':'Corte D de Almagro';
@@ -128,7 +145,8 @@ export async function openSimulator({atlasMode=false}={}){
     nav.frame(new T.Vector3().fromArray(view.target),new T.Vector3().fromArray(view.eye),view.fov,true,true);
   }
   function clearTheatreEra(update=true,note,preserveFrame=false){
-    const view=preserveFrame&&theatreEra==='historical'&&(theatreSectionReturn||nav?.snapshot());
+    const view=preserveFrame&&theatreEra==='historical'&&(theatreAditusReturn||theatreSectionReturn||nav?.snapshot());
+    theatreAditusReturn=null;
     theatreSectionReturn=null;
     ++theatreEraToken;theatreEra='current';status.theatreEra='current';
     network?.setTheatreRoadEra(false);
@@ -174,11 +192,27 @@ export async function openSimulator({atlasMode=false}={}){
       if(theatreSectionReturn)pinEraView(theatreSectionReturn);
       theatreSectionReturn=null;
     }else{
-      const previous=nav.snapshot(),pose=heritage.setTheatreSectionD(true);
+      const previous=theatreAditusReturn||nav.snapshot(),pose=heritage.setTheatreSectionD(true);
+      theatreAditusReturn=null;
       if(!pose)return;
       theatreSectionReturn=previous;
       const aspect=innerWidth/Math.max(1,innerHeight);
       const eye=pose.eye.clone().sub(pose.target).multiplyScalar(Math.max(1,1.04/aspect)).add(pose.target);
+      nav.frame(pose.target,eye,pose.fov,true,true);
+    }
+    showTheatreControls();
+  };
+  theatreAditus.onclick=()=>{
+    if(selected?.id!=='theatre'||theatreEra!=='historical'||!heritage||!nav)return;
+    const pose=heritage.theatreEastAditusView();
+    if(!pose)return;
+    if(theatreAditusReturn){
+      pinEraView(theatreAditusReturn);theatreAditusReturn=null;
+    }else{
+      theatreAditusReturn=theatreSectionReturn||nav.snapshot();theatreSectionReturn=null;
+      heritage.setTheatreSectionD(false);
+      const k=Math.max(1,1.08/(innerWidth/Math.max(1,innerHeight)));
+      const eye=pose.eye.clone().sub(pose.target).multiplyScalar(k).add(pose.target);
       nav.frame(pose.target,eye,pose.fov,true,true);
     }
     showTheatreControls();

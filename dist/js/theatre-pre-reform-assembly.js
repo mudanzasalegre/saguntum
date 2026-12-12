@@ -50,5 +50,10 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
   return baseY+localPreReformTerrain(p.x,p.z,raw-baseY);
  };
  const contact=caveaContactSurface(cavea);
- return {root,sheet,sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
+ const eastAditusView=()=>({
+  eye:sheet.localToWorld(new T.Vector3(-34,11,-19)),
+  target:sheet.localToWorld(new T.Vector3(-33.15,5.75,-4.8)),
+  fov:59,physicalAccess:false
+ });
+ return {root,sheet,eastAditusView,sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
 }

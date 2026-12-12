@@ -32,7 +32,35 @@ export function createPreReformTheatrePortals(){
  const map=mortarTexture();
  const stone=new T.MeshStandardMaterial({color:map?'#e1d8c1':'#aaa18c',map,bumpMap:map,bumpScale:.035,roughness:1,vertexColors:true});
  if(map)stone.addEventListener('dispose',()=>map.dispose());
- for(const p of PRE_REFORM_PORTAL_FRONTS){
+ // Faces in Almagro's section C, calibrated on its 0–30 m scale.
+ // The openings are shown as shallow readings; no gallery, back profile or
+ // grille is inferred from this drawing.
+ const notes = Object.freeze([
+  null,{x:-32.55,w:.98,sill:9.12,spring:11.35,head:11.84},
+  {x:33.43,w:.92,sill:9.44,spring:11.52,head:11.97}
+ ]);
+ const ashlar=new T.MeshStandardMaterial({color:'#b8ad96',roughness:1,vertexColors:true,side:T.DoubleSide});
+ const shadow=new T.MeshStandardMaterial({color:'#625d50',roughness:1,side:T.DoubleSide});
+ const makeWedges=(x,w,spring,head,thick,count,front,tag)=>{
+  const pos=[],rgb=[];
+  const point=(angle,outer,z)=>[x+Math.cos(angle)*(w*.5+(outer?thick:0)),spring+Math.sin(angle)*(head-spring+(outer?thick:0)),z];
+  const quad=(a,b,c,d,shade)=>{pos.push(...a,...b,...c,...a,...c,...d);for(let i=0;i<6;i++)rgb.push(shade,shade,shade);};
+  for(let i=0;i<count;i++){
+   const off=i===0?0:.012,end=i===count-1?0:.012;
+   const a=Math.PI*i/count+off,b=Math.PI*(i+1)/count-end;
+   const z=front-.019-.012*(i%3),shade=.87+.112*((19*i+3)%count)/count;
+   const rim=(a,b)=>{quad(point(a,false,z),point(b,false,z),point(b,true,z),point(a,true,z),shade);
+    quad(point(a,false,front+.045),point(b,false,front+.045),point(b,false,z),point(a,false,z),shade*.95);};
+   for(let j=0;j<3;j++)rim(a+(b-a)*j/3,a+(b-a)*(j+1)/3);
+  }
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3));geo.computeVertexNormals();
+  const mesh=new T.Mesh(geo,ashlar);mesh.name='Dovelas documentadas · '+tag;
+  mesh.userData={historicalEra:'before-1990',ashlarReading:true,approximateMoulding:true};
+  mesh.castShadow=true;mesh.receiveShadow=true;g.add(mesh);
+ };
+ for(const [i,p] of PRE_REFORM_PORTAL_FRONTS.entries()){
+  const n=notes[i],front=p.z-p.depth/2;
   const [l,r]=p.extent,w=p.clearWidth*.5;
   const path=new T.Shape();path.moveTo(l,p.sill);
   path.lineTo(p.x-w,p.sill);path.lineTo(p.x-w,p.spring);
@@ -43,6 +71,11 @@ export function createPreReformTheatrePortals(){
   path.lineTo(p.x+w,p.sill);path.lineTo(r,p.sill);path.lineTo(r,p.crown-.92);
   path.lineTo(r-.92,p.crown-.92);path.lineTo(r-1.42,p.crown);path.lineTo(l+1.15,p.crown-.22);
   path.lineTo(l+.55,p.crown-.78);path.lineTo(l,p.crown-1.38);path.closePath();
+  if(n){
+   const hole=new T.Path();hole.moveTo(n.x-n.w/2,n.sill);hole.lineTo(n.x-n.w/2,n.spring);
+   for(let j=1;j<=16;j++){const a=Math.PI-j*Math.PI/16;hole.lineTo(n.x+Math.cos(a)*n.w/2,n.spring+Math.sin(a)*(n.head-n.spring));}
+   hole.lineTo(n.x+n.w/2,n.sill);hole.closePath();path.holes.push(hole);
+  }
   const geo=new T.ExtrudeGeometry(path,{depth:p.depth,bevelEnabled:false,steps:1});
   geo.translate(0,0,p.z-p.depth/2);
   const a=geo.attributes.position,arr=new Float32Array(a.count*3);
@@ -54,6 +87,16 @@ export function createPreReformTheatrePortals(){
   const m=new T.Mesh(geo,stone);m.name='Teatro anterior a 1990 · '+p.id;m.castShadow=true;m.receiveShadow=true;
   m.userData={historicalEra:'before-1990',scope:'portal-elevation-prototype',physicalAccess:false};
   g.add(m);
+  makeWedges(p.x,p.clearWidth,p.spring,p.head,.70,11,front,p.id);
+  if(n){
+   makeWedges(n.x,n.w,n.spring,n.head,.23,7,front,p.id+' · vano superior');
+   const back=new T.Mesh(new T.PlaneGeometry(n.w+.12,n.head-n.sill+.12),shadow);
+   back.position.set(n.x,(n.head+n.sill)/2,front+.39);
+   back.name='Fondo neutro · vano superior · '+p.id;
+   back.userData={historicalEra:'before-1990',depthNotEstablished:true,physicalAccess:false};
+   g.add(back);
+  }
  }
+ g.userData.citation={section:'AA-013_09',photo:'Almagro 1979 · lámina V',upperRecesses:notes.filter(Boolean).length,physicalAccess:false};
  return g;
 }

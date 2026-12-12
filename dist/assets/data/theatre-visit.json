@@ -317,7 +317,9 @@
         "teatro-arqueologia-1993",
         "teatro-portaceli-1993",
         "teatro-almagro-1979",
-        "teatro-roisin-1920"
+        "teatro-roisin-1920",
+        "teatro-almagro-lamina-v",
+        "teatro-almagro-seccion-c"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -352,6 +354,16 @@
             "label": "Ver la planta y los dibujos de Almagro",
             "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
             "note": "Real Academia de Bellas Artes de San Fernando, serie AA-013; consulta documental."
+          },
+          {
+            "label": "Aditus este y oeste antes de la reforma · lámina V",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20",
+            "note": "La foto superior corresponde al lado este; la inferior, al oeste. La publicación es de 1979; no se atribuye aquí un año de toma exacto."
+          },
+          {
+            "label": "Alzado de los arcos y la cávea antes de la reforma · sección C",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_09",
+            "note": "Dos vanos altos y tres arcos principales visibles en el alzado. La profundidad de los vanos altos es desconocida."
           }
         ]
       }
@@ -1505,7 +1517,8 @@
       "modelNote": "Corte retira cubierta y tarima para explicar el subsuelo. La distribución de fosos y restos es esquemática; el estado mostrado no es una fase histórica completa ni una reconstrucción de la maquinaria.",
       "sourceIds": [
         "teatro-arqueologia-1993",
-        "teatro-estructura-1986"
+        "teatro-estructura-1986",
+        "teatro-almagro-lamina-vii"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1537,6 +1550,11 @@
             "label": "Consultar la planta y la excavación del teatro",
             "url": "https://revistas.um.es/car/article/download/68181/65651/283861",
             "note": "Hernández, López, Pascual y Aranegui (1993). Distingue restos y restituciones."
+          },
+          {
+            "label": "Corredor del postcenio y salida de la cloaca · lámina VII",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22",
+            "note": "La foto inferior muestra la salida baja de la cloaca en el corredor. No acredita su profundidad, continuidad ni que sea un paso."
           }
         ]
       }
@@ -1584,7 +1602,8 @@
       "modelNote": "El trazado es un esquema del drenaje documentado. No permite recorrer una red real ni atribuir a cada tramo la forma o el funcionamiento actuales.",
       "sourceIds": [
         "teatro-arqueologia-1993",
-        "teatro-estructura-1986"
+        "teatro-estructura-1986",
+        "teatro-almagro-lamina-vii"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1616,6 +1635,11 @@
             "label": "Ver figuras del cuerpo escénico y su subsuelo",
             "url": "https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
             "note": "Emilia Hernández Hervás (1986). Registra estructuras antes de la intervención actual."
+          },
+          {
+            "label": "Corredor del postcenio y salida de la cloaca · lámina VII",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22",
+            "note": "La foto inferior muestra la salida baja de la cloaca en el corredor. No acredita su profundidad, continuidad ni que sea un paso."
           }
         ]
       }
@@ -2524,6 +2548,39 @@
       "locator": "6 de enero de 2011 · CC BY-SA 4.0",
       "note": "Contraste del perfil de las dos secciones y sus juntas. La imagen se enlaza, no se usa como textura ni acredita cotas exactas.",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-almagro-lamina-v",
+      "title": "Aditus este y oeste antes de la reforma · lámina V",
+      "author": "Antonio Almagro Gorbea",
+      "year": 1979,
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20",
+      "type": "levantamiento y consulta documental",
+      "locator": "Lámina V, p. 20 del PDF",
+      "note": "La foto superior corresponde al lado este; la inferior, al oeste. La publicación es de 1979; no se atribuye aquí un año de toma exacto.",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-almagro-lamina-vii",
+      "title": "Corredor del postcenio y salida de la cloaca · lámina VII",
+      "author": "Antonio Almagro Gorbea",
+      "year": 1979,
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22",
+      "type": "levantamiento y consulta documental",
+      "locator": "Lámina VII, p. 22 del PDF",
+      "note": "La foto inferior muestra la salida baja de la cloaca en el corredor. No acredita su profundidad, continuidad ni que sea un paso.",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-almagro-seccion-c",
+      "title": "Alzado de los arcos y la cávea antes de la reforma · sección C",
+      "author": "Antonio Almagro Gorbea",
+      "year": 1979,
+      "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_09",
+      "type": "levantamiento y consulta documental",
+      "locator": "AA-013_09, escala 1:200",
+      "note": "Dos vanos altos y tres arcos principales visibles en el alzado. La profundidad de los vanos altos es desconocida.",
+      "accessed": "2026-12-12"
     }
   ],
   "methodology": [
@@ -2580,6 +2637,23 @@
       "id": "disputed",
       "label": "En debate",
       "note": "Existe discusión o evidencia insuficiente para escoger una solución como definitiva."
+    }
+  ],
+  "historicalArchive": [
+    {
+      "label": "Aditus este y oeste antes de la reforma · lámina V",
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20",
+      "note": "Lámina V, p. 20 del PDF"
+    },
+    {
+      "label": "Corredor del postcenio y salida de la cloaca · lámina VII",
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22",
+      "note": "Lámina VII, p. 22 del PDF"
+    },
+    {
+      "label": "Alzado de los arcos y la cávea antes de la reforma · sección C",
+      "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_09",
+      "note": "AA-013_09, escala 1:200"
     }
   ]
 }

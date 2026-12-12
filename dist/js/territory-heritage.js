@@ -282,7 +282,8 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   for(const id of [...loaded.keys()])remove(id);
   notify();
  }
- return {places,group:root,get stats(){return status;},setTheatreEarlier,setTheatreSectionD,get theatreEarlier(){return theatreEarlierMode();},
+ return {places,group:root,get stats(){return status;},setTheatreEarlier,setTheatreSectionD,
+  theatreEastAditusView(){return theatreEarlierMode()?theatreEarlier.scene.eastAditusView():null;},get theatreEarlier(){return theatreEarlierMode();},
   theatreGroundContains(x,z){return theatreEarlierMode()&&theatreEarlier.ground.contains(x,z);},
   get relief(){
    if(!root.visible)return [];
