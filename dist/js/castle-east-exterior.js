@@ -2,6 +2,7 @@
 // OSM/PNOA establish the horizontal traces; photographs establish the character
 // of the surviving masonry. Relative heights and small details are estimates.
 import {EAST_EXTERIOR_FEATURES} from './castle-east-exterior-layout.js';
+import {recessBrickRepair} from './castle-north-recess-repair.js';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const noise=n=>{const v=Math.sin(n*91.37+51.2)*43758.5453;return v-Math.floor(v);};
@@ -117,6 +118,7 @@ export function buildEastExterior({THREE,batch,keyFor,project,heightAt,ground,qa
    quad(rim,p(s0,h0,back),p(s1,h1,back),p(s1,h1,front+.018),p(s0,h0,front+.018));
   }
   batch.raw(key(f.id),head,.98);batch.raw(key(def.id,'east-recess'),dark,.90);batch.raw(key(def.id,'gate-brick'),rim,.9);
+  const repair=recessBrickRepair({batch,key,quad,p,curve,half,width:def.widthM,crown:spring+def.riseM,top,front,pieces,detail,id:def.id});
   // Individual jamb courses and thin radial joints retain the small arch scale.
   for(const sign of[-1,1]){
    const s=sign*(half+jamb/2),q=shift({x:c.x+u.x*s,z:c.z+u.z*s},n,front-def.depthM/2);
@@ -133,7 +135,7 @@ export function buildEastExterior({THREE,batch,keyFor,project,heightAt,ground,qa
   section(o1,o2,{id:f.id,top:sill-.015,thickness:thick,seed:54});
   const sillCenter=shift(c,n,front-def.depthM*.5);batch.box(key(def.id,'worn-ashlar'),sillCenter.x,sill-.035,sillCenter.z,def.widthM+.08,.08,def.depthM+.05,yaw,.88);
   merlons(a,b,top,{id:f.id,width:1.06,height:f.merlonHeightM,spacing:1.85,thickness:.68,perforated:true});
-  record.openings.push({id:def.id,center:c,normal:n,width:def.widthM,sillY:sill,springY:spring,crownY:spring+def.riseM,depth:def.depthM,blocked:true,walkable:false,backMaterialCertain:false});
+  record.openings.push({id:def.id,center:c,normal:n,width:def.widthM,sillY:sill,springY:spring,crownY:spring+def.riseM,depth:def.depthM,blocked:true,walkable:false,backMaterialCertain:false,relief:repair});
   record.walls.push({id:f.id,path:ps,topY:top,thickness:thick,joined:true});
  }
 

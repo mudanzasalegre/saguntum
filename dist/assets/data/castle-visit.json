@@ -997,7 +997,7 @@
         }
       ],
       "lookFor": "Sigue la escalera y observa cómo cambia la altura del adarve. Mira a través de los huecos de la fachada para reconocer las crujías sin cubierta; al otro lado del patio, compara la ventana del extremo norte del edificio oriental.",
-      "modelNote": "Las plantas se contrastan con cartografía y ortofoto; las fachadas, la escalera y los huecos, con fotografías fechadas. Los alzados son aproximados y no constituyen una medición del edificio. No se atribuye una función concreta a cada habitación.",
+      "modelNote": "Las plantas se contrastan con cartografía y ortofoto; las fachadas, la escalera y los huecos, con fotografías fechadas. Los alzados son aproximados y no constituyen una medición del edificio. No se atribuye una función concreta a cada habitación. Desde fuera se distingue un paño de ladrillo sobre el hueco junto a la torre curva. Se modela como receso cerrado; no es una salida ni una ruta a pie.",
       "sourceIds": [
         "foto-ricsol-2022",
         "civera-cisternas-2007",
@@ -1013,7 +1013,18 @@
       "coordinateMethod": "Foco de visita contrastado con la ortofoto y las trazas cartográficas del sector oriental; no es un punto de levantamiento arqueológico.",
       "osmIds": [],
       "order": 12,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Ver el receso exterior junto a la torre curva",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-26.jpg",
+            "note": "Fotografía de Ricardo (Castillos Ricsol), publicada en 2022. El ladrillo rodea el hueco; la toma no permite identificar con certeza el fondo ni su uso."
+          }
+        ]
+      }
     },
     {
       "id": "almenara-aljibes",
