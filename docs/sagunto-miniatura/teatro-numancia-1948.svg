@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img">
+<title>Numancia, 1948: el público miró hacia el graderío</title>
+<desc>Dos esquemas del Teatro. Hoy el público mira desde la cávea a la escena. En 1948 los espectadores se situaron en la antigua escena y miraron hacia la orquesta, las gradas y la ladera del castillo.</desc>
+<defs>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#f3e7cb"/></marker>
+ <path id="cavea" d="M20 207C24 96 111 27 195 27S366 96 370 207H20Z"/>
+ <path id="orchestra" d="M139 206C139 174 163 151 195 151S251 174 251 206Z"/>
+ <path id="tiers" d="M50 207C50 119 118 54 195 54S340 119 340 207M76 207C76 136 128 81 195 81S314 136 314 207M105 207C105 157 144 111 195 111S285 157 285 207"/>
+</defs>
+<rect width="1000" height="760" fill="#152829"/>
+<rect x="22" y="22" width="956" height="716" rx="19" fill="none" stroke="#486461" stroke-width="2"/>
+<g font-family="DejaVu Sans" fill="#f3e7cb">
+ <text x="54" y="77" font-size="44" font-weight="bold">Numancia, 1948</text>
+ <text x="54" y="123" font-size="31">Cuando el público miró hacia el graderío</text>
+ <text x="54" y="163" font-size="22" fill="#bccec6">Teatro Romano de Sagunto · esquema de usos, no a escala</text>
+ <g transform="translate(40 199)">
+  <rect x="0" y="0" width="445" height="420" rx="18" fill="#1e3434"/>
+  <text x="26" y="43" font-size="31" font-weight="bold">Disposición habitual</text>
+  <g transform="translate(26 64)">
+   <use href="#cavea" fill="#3c817d" stroke="#acd4cb" stroke-width="3"/><use href="#tiers" fill="none" stroke="#acd4cb" stroke-width="2"/>
+   <use href="#orchestra" fill="#273c3b" stroke="#a3b09e" stroke-width="2"/>
+   <rect x="24" y="219" width="342" height="54" rx="6" fill="#be7755" stroke="#e9b995" stroke-width="3"/>
+   <path d="M195 114V213" fill="none" stroke="#f3e7cb" stroke-width="4" marker-end="url(#arrow)"/>
+  </g>
+  <text x="26" y="372" font-size="24">Público en la cávea.</text>
+  <text x="26" y="402" font-size="24">Intérpretes en la escena.</text>
+ </g>
+ <g transform="translate(515 199)">
+  <rect x="0" y="0" width="445" height="420" rx="18" fill="#1e3434"/>
+  <text x="26" y="43" font-size="31" font-weight="bold">Montaje de 1948</text>
+  <g transform="translate(26 64)">
+   <use href="#cavea" fill="#be7755" stroke="#e9b995" stroke-width="3"/><use href="#tiers" fill="none" stroke="#edba96" stroke-width="2"/>
+   <use href="#orchestra" fill="#be7755" stroke="#f0c4a4" stroke-width="3"/>
+   <rect x="24" y="219" width="342" height="54" rx="6" fill="#3c817d" stroke="#acd4cb" stroke-width="3"/>
+   <path d="M195 239V115" fill="none" stroke="#f3e7cb" stroke-width="4" marker-end="url(#arrow)"/>
+   <text x="195" y="17" text-anchor="middle" font-size="22">Ladera y castillo al fondo</text>
+  </g>
+  <text x="26" y="372" font-size="24">Público en la antigua escena.</text>
+  <text x="26" y="402" font-size="24">Acción en orquesta y graderío.</text>
+ </g>
+ <rect x="54" y="654" width="24" height="24" rx="4" fill="#3c817d" stroke="#acd4cb" stroke-width="2"/>
+ <text x="90" y="674" font-size="25">Público</text>
+ <rect x="265" y="654" width="24" height="24" rx="4" fill="#be7755" stroke="#e9b995" stroke-width="2"/>
+ <text x="301" y="674" font-size="25">Acción escénica</text>
+ <path d="M574 666H625" marker-end="url(#arrow)" stroke="#f3e7cb" stroke-width="3" fill="none"/>
+ <text x="644" y="674" font-size="25">Sentido de la mirada</text>
+ <text x="54" y="711" font-size="21" fill="#bccec6">Fuentes: archivo Joaquín Rodrigo, P 05-09; Muñoz Carabantes, pp. 82–84.</text>
+</g>
+</svg>

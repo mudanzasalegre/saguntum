@@ -416,6 +416,13 @@
             "teatro-man-monumento-2026"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En el montaje de Numancia de 1948 se invirtió el sentido de la mirada: los espectadores se sentaron en la antigua escena y la acción ocupó la orquesta y el graderío, con el castillo al fondo.",
+          "sourceIds": [
+            "teatro-numancia-munoz-carabantes"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Observa la media luna libre, los dos niveles senatoriales y el borde de la tarima. Gira hacia arriba para comparar su escala con la cávea y la cubierta escénica.",
@@ -427,7 +434,9 @@
         "teatro-fotos-turisme",
         "teatro-foto-frente-2020-pve",
         "teatro-foto-orchestra-2009-qoan",
-        "teatro-foto-orchestra-2012-filpo"
+        "teatro-foto-orchestra-2012-filpo",
+        "teatro-numancia-munoz-carabantes",
+        "teatro-numancia-rodrigo-programa"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -475,6 +484,17 @@
             "license": "CC BY 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
             "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/teatro-numancia-1948.webp",
+            "width": 1000,
+            "height": 760,
+            "kind": "diagram",
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "1948 · esquema comparativo",
+            "url": "https://www.academia.edu/83773847/Puesta_en_escena_y_recepci%C3%B3n_del_teatro_cl%C3%A1sico_y_medieval_en_Espa%C3%B1a_desde_1939_a_nuestros_d%C3%ADas",
+            "alt": "Teatro Romano de Sagunto: disposición habitual con público en la cávea y escena al frente. En 1948 público y acción se invierten: los asistentes miran hacia la orquesta, las gradas y la ladera del castillo.",
+            "caption": "La Numancia de 1948 cambió dónde se sentó el público, no la forma del teatro. El dibujo compara usos; no es una reconstrucción de sillas, escenografía ni cotas."
           }
         ],
         "archiveLinks": [
@@ -497,6 +517,16 @@
             "label": "Ver la orchestra antes de la reforma · Almagro, lámina III",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=18",
             "note": "Estudio fotogramétrico publicado en 1979, vista desde poniente. Se ve el suelo junto a las primeras gradas y su encuentro con la plataforma."
+          },
+          {
+            "label": "Numancia y Joaquín Rodrigo · programa de 1948",
+            "url": "https://www.joaquin-rodrigo.com/index.php/es/programas?start=340",
+            "note": "Archivo Joaquín Rodrigo, ficha P 05-09. El catálogo describe también una postal sin reformar; no indica la fecha de toma ni permite emplearla como un plano."
+          },
+          {
+            "label": "Cómo se invirtió el teatro · testimonio del director",
+            "url": "https://www.academia.edu/83773847/Puesta_en_escena_y_recepci%C3%B3n_del_teatro_cl%C3%A1sico_y_medieval_en_Espa%C3%B1a_desde_1939_a_nuestros_d%C3%ADas",
+            "note": "Muñoz Carabantes, pp. 82–84, reproduce el relato de Sánchez-Castañer: la antigua escena recibió al público y la acción ocupó la orquesta y la cávea."
           }
         ]
       }
@@ -2102,6 +2132,14 @@
             "teatro-man-monumento-2026"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En 1948, Joaquín Rodrigo compuso la Danza ritual de los tristes augurios para la Numancia de Cervantes representada aquí con dirección de Francisco Sánchez-Castañer.",
+          "sourceIds": [
+            "teatro-numancia-rodrigo-programa",
+            "teatro-numancia-munoz-carabantes"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Vuelve a la vista completa y compara cómo la cubierta de la escena y la cávea abierta delimitan el recinto. Puedes regresar libremente a cualquier parada.",
@@ -2111,7 +2149,10 @@
         "teatro-plan-2026",
         "teatro-man-monumento-2026",
         "teatro-fotos-turisme",
-        "teatro-ayto-accesos-2026"
+        "teatro-ayto-accesos-2026",
+        "teatro-numancia-rodrigo-programa",
+        "teatro-numancia-munoz-carabantes",
+        "teatro-rodrigo-archivo-1977"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2147,6 +2188,16 @@
             "label": "Consultar las obras de acceso recibidas en marzo de 2026",
             "url": "https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/",
             "note": "Ayuntamiento de Sagunto. Rampas, barandillas y acceso oeste; no confundir con el aditus oriental."
+          },
+          {
+            "label": "Numancia y Joaquín Rodrigo · programa de 1948",
+            "url": "https://www.joaquin-rodrigo.com/index.php/es/programas?start=340",
+            "note": "Archivo Joaquín Rodrigo, ficha P 05-09. El catálogo describe también una postal sin reformar; no indica la fecha de toma ni permite emplearla como un plano."
+          },
+          {
+            "label": "Joaquín Rodrigo en el Teatro Romano · marzo de 1977",
+            "url": "https://joaquin-rodrigo.com/index.php/en/photos-archive?start=120",
+            "note": "Archivo fotográfico Joaquín Rodrigo, dos retratos de 1977, uno con sus nietas. Cronología distinta del montaje de 1948; son retratos de archivo, no mediciones del teatro."
           }
         ]
       }
@@ -2227,6 +2278,19 @@
       "sourceIds": [
         "teatro-portaceli-1993",
         "teatro-casa-arquitectura"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
+      "id": "numancia-1948",
+      "stopId": "teatro-orchestra",
+      "date": "1948",
+      "title": "El teatro se da la vuelta",
+      "text": "En la Numancia de Sánchez-Castañer, el público vio la función desde la antigua escena mirando a la orquesta y la cávea. Joaquín Rodrigo compuso música para el montaje.",
+      "sourceIds": [
+        "teatro-numancia-munoz-carabantes",
+        "teatro-numancia-rodrigo-programa"
       ],
       "period": "contemporary",
       "confidence": "documented"
@@ -2950,6 +3014,39 @@
       "accessed": "2026-12-12",
       "locator": "Vuelo de primavera de 2025; capa WMS 2025PVAL0015_RGB.",
       "note": "Orienta el tramo bajo del corredor que sube por el este. La sombra y la resolución no permiten identificar el aparejo de cada pieza ni documentan la obra recibida en 2026."
+    },
+    {
+      "id": "teatro-numancia-rodrigo-programa",
+      "title": "Archivo Joaquín Rodrigo · programa P 05-09",
+      "author": "Archivo Joaquín Rodrigo",
+      "url": "https://www.joaquin-rodrigo.com/index.php/es/programas?start=340",
+      "type": "catálogo de programa",
+      "year": 1948,
+      "locator": "Ficha P 05-09, página de programas 340.",
+      "note": "Identifica la composición de Rodrigo y la obra para la que fue escrita. Otras fuentes asocian la función a fechas distintas; se muestra sólo 1948. Postal de consulta, no reproducida.",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-numancia-munoz-carabantes",
+      "title": "Puesta en escena y recepción del teatro clásico y medieval en España",
+      "author": "Manuel Muñoz Carabantes",
+      "url": "https://www.academia.edu/83773847/Puesta_en_escena_y_recepci%C3%B3n_del_teatro_cl%C3%A1sico_y_medieval_en_Espa%C3%B1a_desde_1939_a_nuestros_d%C3%ADas",
+      "type": "estudio de puesta en escena",
+      "year": 1992,
+      "locator": "§2.4, pp. 82–84, sobre Numancia; pp. 83–84 recogen el relato de Sánchez-Castañer.",
+      "note": "Sustenta la colocación relativa del público y la acción. No se usa para fijar geometría de anillos, una cota o una ubicación de la lápida.",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-rodrigo-archivo-1977",
+      "title": "Álbum de Joaquín Rodrigo · visita de marzo de 1977",
+      "author": "Archivo Joaquín Rodrigo",
+      "url": "https://joaquin-rodrigo.com/index.php/en/photos-archive?start=120",
+      "type": "fichas de retratos",
+      "year": 1977,
+      "locator": "Página de fotos 120, registros del Teatro Romano de Sagunto.",
+      "note": "La foto que apareció en ABC en noviembre de 1984 se describe como una toma de 1977. No se redistribuyen fotografías.",
+      "accessed": "2026-12-12"
     }
   ],
   "methodology": [
