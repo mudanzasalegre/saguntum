@@ -1386,8 +1386,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Distingue las tres exedras bajas, los dos pilares principales y las galerías del fondo. Sobre la galería, localiza los grupos de fragmentos expuestos; compara su escala con las columnas exentas y con la altura del cuerpo escénico.",
-      "modelNote": "El alzado contemporáneo se apoya en las plantas, secciones y fotografías del proyecto. Los cuatro grupos de piezas en la pared y las dos columnas son representaciones genéricas del antiquarium: no reproducen piezas inventariadas, inscripciones ni una decoración romana completa. La columna fotografiada se distingue por un pedestal de dos hiladas grises, los empalmes claros del fuste y el bloque de unión central. El montaje es contemporáneo; las proporciones menores no son cotas medidas.",
+      "lookFor": "Distingue las tres exedras bajas, los dos pilares principales y las galerías del fondo. Sobre la galería, localiza los grupos de fragmentos expuestos; compara su escala con las columnas exentas y con la altura del cuerpo escénico. Mira hacia arriba: entre los perfiles de madera se distingue una celosía metálica fina que corre paralela al frente del escenario.",
+      "modelNote": "El alzado contemporáneo se apoya en las plantas, secciones y fotografías del proyecto. Los cuatro grupos de piezas en la pared y las dos columnas son representaciones genéricas del antiquarium: no reproducen piezas inventariadas, inscripciones ni una decoración romana completa. La columna fotografiada se distingue por un pedestal de dos hiladas grises, los empalmes claros del fuste y el bloque de unión central. El montaje es contemporáneo; las proporciones menores no son cotas medidas. La cara inferior de la cubierta distingue el entramado oscuro y las líneas de madera, tomando como referencia dos vistas interiores. El paso, las secciones y los anclajes no se han medido. No cambia la cubierta por fuera ni el modelo anterior a 1990.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-decoracion-2022",
@@ -1443,6 +1443,20 @@
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/theatre/fotos/cubierta-intrados-2020-pve.webp",
+            "width": 1400,
+            "height": 258,
+            "dateLabel": "25 de febrero de 2020",
+            "author": "Pieter van Everdingen",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_20200225_PvE_(Q3896297).jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "alt": "Cubierta del escenario vista desde la cávea: líneas de madera, entramado metálico y luz entre las ventanas superiores.",
+            "caption": "La vista frontal deja leer la dirección del entramado y los claros de las ventanas. Recorte de la foto original, sin alterar su color.",
+            "adaptation": "Recorte y reducción a WebP centrados en el intradós. Misma licencia."
           }
         ],
         "archiveLinks": [
@@ -1460,6 +1474,11 @@
             "label": "Ver de cerca la columna montada en el frente",
             "url": "https://commons.wikimedia.org/wiki/File:Columna_del_Teatro_romano_de_Sagunto_-_Anastilosis.JPG",
             "note": "Jerónimo Roure Pérez (Dorieo), 6 de enero de 2011, CC BY-SA 4.0. Se leen el fuste a tramos y las uniones claras."
+          },
+          {
+            "label": "Ver la cubierta desde un lateral del escenario",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/8c718f2d-51db-446a-9beb-37dbba0e3507_670.jpg",
+            "note": "Duccio Malagamba, imagen facilitada por La Casa de la Arquitectura. Permite distinguir las diagonales finas; no se usa como plano de estructura ni se redistribuye."
           }
         ]
       }

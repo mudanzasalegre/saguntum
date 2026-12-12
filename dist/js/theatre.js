@@ -1,3 +1,4 @@
+import {appendTheatreCanopyLattice} from './theatre-canopy-lattice.js';
 import * as THREE from '../assets/vendor/three.core.js';
 import {appendTheatreEnvirons,theatreEnvironsRoadIds,theatreWestPassageDesign} from './theatre-environs.js';
 
@@ -863,16 +864,8 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   beam3(b,K('cubierta','contemporary','timber'),[x,roofTop(roofBack)-.43,roofBack],[x,roofTop(roofFront)-.43,roofFront],.17,.23);
   beam3(b,K('cubierta','contemporary','roof'),[x,roofTop(roofBack)+.025,roofBack],[x,roofTop(roofFront)+.025,roofFront],.025,.04);
  }
- for(const x of[-24.8,-8.22,8.22,24.8]){
-  const pz=[-22.3,-18.4,-14.5,-10.6,-6.7,-3.8];
-  for(let i=0;i<pz.length-1;i++){
-   const a=pz[i],z=pz[i+1],ya=roofTop(a)-.58,yz=roofTop(z)-.58;
-   beam3(b,K('cubierta','contemporary','metal'),[x,ya,a],[x,yz,z],.13);
-   beam3(b,K('cubierta','contemporary','metal'),[x,ya-.7,a],[x,yz-.7,z],.13);
-   beam3(b,K('cubierta','contemporary','metal'),[x,ya-.7,a],[x,yz,z],.09);
-  }
- }
- qa.rehabilitation.roof={front:roofFront,back:roofBack,width:52.1,frontTop:20.2,rearTop:roofTop(roofBack),slopeInterpretive:true};
+ const roofLattice=appendTheatreCanopyLattice((a,z,w)=>beam3(b,K('cubierta','contemporary','metal'),a,z,w),roofBack,roofFront,roofTop);
+ qa.rehabilitation.roof={front:roofFront,back:roofBack,width:52.1,frontTop:20.2,rearTop:roofTop(roofBack),slopeInterpretive:true,lattice:roofLattice};
  plan('proscaenium',[[-22,-3],[22,-3],[22,-9.4],[-22,-9.4]],'stage','contemporary');
  plan('cubierta',[[-26.05,roofFront],[26.05,roofFront],[26.05,roofBack],[-26.05,roofBack]],'stage','contemporary');
 
