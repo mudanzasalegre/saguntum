@@ -17,6 +17,14 @@ export const THEATRE_LOW_PARAPET=Object.freeze({
  width:.30,top:.30,below:.56,range:Object.freeze([9.3,12.6]),
  source:"EP.08 CC' / CO.01 tipo 5 / D01 p.35",visualOnly:true
 });
+// EP.08 AA'/CC' and CO.01 type 5. Only the supported demonstration
+// segment above the already aligned cap is drawn, not the complete
+// alignment or its present surveyed terminal points.
+export const THEATRE_Z05_RAIL=Object.freeze({
+ height:.80,bottomClearance:.08,flatDepth:.05,flatThickness:.01,
+ barDiameter:.012,nominalPitch:.10,postPitch:1.50,sixFacets:6,
+ source:"EP.08 AA'/CC' / CO.01 tipo 5",coverage:'central model fragment'
+});
 const projectedGranite={material:'granite',finish:'interpretive',width:THEATRE_GRANITE_WIDTH};
 
 const frame=[-.27795671425,39.67686986465],c=Math.cos(-.5027),s=Math.sin(-.5027);
@@ -205,6 +213,56 @@ function appendLowParapet(out,low,high,pick,edgeHeight,colour){
    }));
   }
  }
+ appendZ05Rail(out,l,r,wp,face-p.width/2);
+}
+
+function appendZ05Rail(out,l,r,wp,axis){
+ const cap=THEATRE_LOW_PARAPET.top,s=THEATRE_Z05_RAIL;
+ const [start,end]=THEATRE_LOW_PARAPET.range,lower=cap+s.bottomClearance,top=cap+s.height;
+ const steel=[.34,.265,.25],mount=[.30,.24,.23];
+ function face(a,b,c,inside,rgb){
+  const u=b.map((v,i)=>v-a[i]),v=c.map((t,i)=>t-a[i]);
+  const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  if(normal.reduce((t,v)=>t+v*v,0)<1e-14)return;
+  const outward=a.reduce((t,v,i)=>t+normal[i]*(v-inside[i]),0);
+  out.push({p:outward<0?[a,c,b]:[a,b,c],rgb,finish:'z05-steel'});
+ }
+ function solid(lowerRing,upperRing,rgb){
+  const n=lowerRing.length,inside=lowerRing.reduce((p,a,i)=>p.map((v,j)=>v+(a[j]+upperRing[i][j])/(2*n)),[0,0,0]);
+  for(let i=0;i<n;i++){
+   const j=(i+1)%n;face(lowerRing[i],lowerRing[j],upperRing[j],inside,rgb);
+   face(lowerRing[i],upperRing[j],upperRing[i],inside,rgb);
+  }
+  for(let i=1;i<n-1;i++){
+   face(lowerRing[0],lowerRing[i],lowerRing[i+1],inside,rgb);
+   face(upperRing[0],upperRing[i],upperRing[i+1],inside,rgb);
+  }
+ }
+ function strip(a,b,w,y0,y1,rgb){
+  a=Math.max(a,l);b=Math.min(b,r);
+  if(b-a<1e-6)return;
+  const corners=[[a,axis-w/2],[b,axis-w/2],[b,axis+w/2],[a,axis+w/2]];
+  const ring=h=>corners.map(([u,o])=>wp(u,[o,h]));
+  solid(ring(y0),ring(y1),rgb);
+ }
+ strip(start,end,s.flatDepth,lower,lower+s.flatThickness,steel);
+ strip(start,end,s.flatDepth,top-s.flatThickness,top,steel);
+ const inset=.038,run=end-start-2*inset,nPost=Math.max(1,Math.round(run/s.postPitch));
+ const posts=Array.from({length:nPost+1},(_,i)=>start+inset+run*i/nPost);
+ for(const u of posts){
+  strip(u-.025,u+.025,.084,cap,cap+s.flatThickness,mount);
+  strip(u-.005,u+.005,s.flatDepth,cap+s.flatThickness,top-s.flatThickness,steel);
+ }
+ const n=Math.max(1,Math.round(run/s.nominalPitch)),rad=s.barDiameter/2;
+ for(let j=1;j<n;j++){
+  const u=start+inset+run*j/n;
+  if(u+rad<=l||u-rad>=r||posts.some(st=>Math.abs(u-st)<.024))continue;
+  const ring=h=>Array.from({length:s.sixFacets},(_,i)=>{
+   const a=2*Math.PI*i/s.sixFacets;
+   return wp(Math.min(r,Math.max(l,u+rad*Math.cos(a))),[axis+rad*Math.sin(a),h]);
+  });
+  solid(ring(lower+s.flatThickness),ring(top-s.flatThickness),steel);
+ }
 }
 
 // Keep the epoch state independent from the lifespan of streamed tiles.
@@ -235,10 +293,11 @@ export function theatreRigolaMesh(T,triangles){
  if(finish)geometry.setAttribute('uv',new T.Float32BufferAttribute(uvData,2));
  const material=new T.MeshStandardMaterial({roughness:1,vertexColors:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,map:finish});
  if(finish)material.addEventListener('dispose',()=>finish.dispose());
- const mesh=new T.Mesh(geometry,material);mesh.name='Carrer Vell · rodeno y granito a ambos lados de la calzada';
+ const mesh=new T.Mesh(geometry,material);mesh.name='Carrer Vell · rigolas, pretil y fragmento de reja';
  const graniteFaces=triangles.flatMap((t,i)=>t.finish===projectedGranite.material?[i]:[]);
  const parapetFaces=triangles.flatMap((t,i)=>t.finish==='parapet'?[i]:[]);
- mesh.userData={component:THEATRE_RIGOLA,sourceWay:THEATRE_RIGOLA_ROAD,visualOnly:true,graniteTriangles:graniteFaces.length,graniteFaces,parapetFaces};
+ const z05RailTriangles=triangles.filter(t=>t.finish==='z05-steel').length;
+ mesh.userData={component:THEATRE_RIGOLA,sourceWay:THEATRE_RIGOLA_ROAD,visualOnly:true,graniteTriangles:graniteFaces.length,graniteFaces,parapetFaces,z05RailTriangles};
  mesh.castShadow=false;mesh.receiveShadow=true;return mesh;
 }
 

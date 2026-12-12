@@ -1047,7 +1047,7 @@
         }
       ],
       "lookFor": "Busca la interrupción axial, los extremos laterales y los huecos del cierre alto. Desde el Carrer Vell, fíjate en las hiladas del muro curvo y en su remate claro. La vista desde la calle no es la misma que desde el graderío.",
-      "modelNote": "El remate actual se aproxima con paños separados. El diámetro arqueológico de 79 m corresponde al pórtico estudiado, no a toda la anchura exterior; no se añade una columnata ni un templo hipotético. En el exterior oeste, el encuentro de la pasarela con la roca se interpreta con los planos de obra y el MDT anterior. La maqueta no certifica el estado de apertura ni la accesibilidad de ese paso. El granito se representa sólo frente al tramo central de rodeno; su acabado y el enlace con el borde de asfalto son aproximados. Se dibuja un tramo corto del pretil bajo de mampostería al lado del rodeno. No es el muro curvo alto de la cávea. No se representa todavía la reja ni se acredita el estado de seguridad del recorrido. El aparejo irregular y el desgaste de la coronación del pretil son acabados interpretados, no un registro piedra a piedra. La barandilla de la pasarela alta del oeste es distinta de esa reja junto al Carrer Vell. Sus dos lados se leen con el plano de proyecto: pletinas, varillas, rodapié y segundo pasamanos en un lado, sin cambiar ni la anchura del tablero ni el recorrido.",
+      "modelNote": "El remate actual se aproxima con paños separados. El diámetro arqueológico de 79 m corresponde al pórtico estudiado, no a toda la anchura exterior; no se añade una columnata ni un templo hipotético. En el exterior oeste, el encuentro de la pasarela con la roca se interpreta con los planos de obra y el MDT anterior. La maqueta no certifica el estado de apertura ni la accesibilidad de ese paso. El granito se representa sólo frente al tramo central de rodeno; su acabado y el enlace con el borde de asfalto son aproximados. Se dibuja un tramo central de 3,30 m del pretil bajo de mampostería al lado del rodeno, con la reja tipo 5 de 0,80 m sobre él. No es el muro curvo alto de la cávea. La sección de la reja sigue el proyecto de 2023; quedan por contrastar el trazado completo y sus extremos tras la obra. El aparejo irregular y el desgaste de la coronación del pretil son acabados interpretados, no un registro piedra a piedra. La barandilla de la pasarela alta del oeste es distinta de esa reja junto al Carrer Vell. Sus dos lados se leen con el plano de proyecto: pletinas, varillas, rodapié y segundo pasamanos en un lado, sin cambiar ni la anchura del tablero ni el recorrido.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-archivo-coam",
@@ -1123,6 +1123,16 @@
             "label": "Ver el detalle de las barandillas de la pasarela oeste · CO.01",
             "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC%2Fd4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq%2Fr%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=13",
             "note": "El proyecto distingue dos barandillas en la pasarela alta del oeste: pasamanos de pletina, varilla de 12 mm, rodapié y, en un lado, un segundo pasamanos. El detalle del plano no certifica el estado actual del paso."
+          },
+          {
+            "label": "Consultar la sección del pretil y la reja de la calle · EP.08",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC%2Fd4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq%2Fr%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=8",
+            "note": "Zona 05, AA’ y CC’. El tramo mostrado sigue la pendiente del borde ya modelado. No reproduce toda la barandilla dibujada por el proyecto."
+          },
+          {
+            "label": "Ver la foto de la parte alta y su encuentro con la calle (2026)",
+            "url": "https://s2.wklcdn.com/image_78/2344234/285934064/165344501.jpg",
+            "note": "SANTINEBOT / Wikiloc. Referencia de conjunto posterior a las obras. La barandilla visible en primer plano está en otra escalera: no confirma la longitud ni el acabado del tramo modelado."
           }
         ]
       }
