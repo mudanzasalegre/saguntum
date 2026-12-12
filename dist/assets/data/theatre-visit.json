@@ -402,7 +402,9 @@
         "teatro-portaceli-1993",
         "teatro-man-monumento-2026",
         "teatro-fotos-turisme",
-        "teatro-foto-frente-2020-pve"
+        "teatro-foto-frente-2020-pve",
+        "teatro-foto-orchestra-2009-qoan",
+        "teatro-foto-orchestra-2012-filpo"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -422,7 +424,36 @@
       "fitBounds": false,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/orchestra-2009-qoan.webp",
+            "width": 1040,
+            "height": 780,
+            "kind": "documentary",
+            "author": "Enrique Íñiguez Rodríguez (Qoan)",
+            "dateLabel": "26 de septiembre de 2009",
+            "alt": "Media luna de la orchestra, asientos bajos y paso abovedado junto al lateral del escenario.",
+            "caption": "La orchestra desde la cávea. La pasarela roja y las sillas blancas eran mobiliario de la toma, no parte del edificio.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Teatre._Orchaestra.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/orchestra-2012-filpo.webp",
+            "width": 1040,
+            "height": 585,
+            "kind": "documentary",
+            "author": "José Luis Filpo Cabana",
+            "dateLabel": "diciembre de 2012",
+            "alt": "Borde de la tarima, pavimento semicircular y primeros peldaños de la cávea.",
+            "caption": "El encuentro entre tarima, orchestra y gradas sin la pasarela roja de la foto de 2009. La fotografía es anterior a las obras de accesos de 2026.",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatro_romano_de_Sagunto.jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Ver las vistas institucionales del teatro",
@@ -1250,7 +1281,9 @@
         "teatro-arqueologia-1993",
         "teatro-decoracion-2022",
         "teatro-casa-arquitectura",
-        "teatro-fotos-turisme"
+        "teatro-fotos-turisme",
+        "teatro-foto-frons-2011-joanbanjo",
+        "teatro-foto-frons-detalle-2011-joanbanjo"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1270,7 +1303,36 @@
       "fitBounds": false,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/frons-2011-joanbanjo.webp",
+            "width": 1040,
+            "height": 776,
+            "kind": "documentary",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "alt": "Frente escénico rehabilitado bajo el entramado de cubierta, con pilares, galerías y columnas exentas.",
+            "caption": "Vista del conjunto rehabilitado: la galería y los grandes pilares se distinguen de los fragmentos expuestos. No es el aspecto romano ni el anterior a la reforma.",
+            "url": "https://commons.wikimedia.org/wiki/File:Escenari%2C_teatre_rom%C3%A0_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/frons-detalle-2011-joanbanjo.webp",
+            "width": 1040,
+            "height": 770,
+            "kind": "documentary",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "alt": "Base de columna y fábrica antigua junto a la fábrica clara del fondo escénico.",
+            "caption": "Al pie del frente escénico se ven bloques y juntas irregulares junto a los paramentos regulares de la intervención contemporánea.",
+            "url": "https://commons.wikimedia.org/wiki/File:Detall_de_l%27escenari_del_teatre_rom%C3%A0_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Consultar piezas conservadas en el Museo de Sagunto",
@@ -2401,6 +2463,50 @@
       "locator": "AA-013_10, escala 1:200; ubicación del eje en Planta 1, AA-013_02",
       "note": "El corte distingue tres huecos en trazo continuo. El arco superior exterior a trazos no se modela. No acredita la profundidad del espacio, su recorrido ni su apertura al público. Dibujo consultable en el archivo, no redistribuido.",
       "accessed": "2026-12-11"
+    },
+    {
+      "id": "teatro-foto-orchestra-2009-qoan",
+      "title": "Media luna de la orchestra, asientos bajos y paso abovedado junto al lateral del escenario.",
+      "author": "Enrique Íñiguez Rodríguez (Qoan) / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Teatre._Orchaestra.JPG",
+      "type": "fotografía de referencia con licencia abierta",
+      "year": 2009,
+      "locator": "26 de septiembre de 2009 · CC BY-SA 3.0",
+      "note": "La orchestra desde la cávea. La pasarela roja y las sillas blancas eran mobiliario de la toma, no parte del edificio. Reducción y conversión a WebP, sin recorte. Misma licencia.",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-foto-orchestra-2012-filpo",
+      "title": "Borde de la tarima, pavimento semicircular y primeros peldaños de la cávea.",
+      "author": "José Luis Filpo Cabana / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Teatro_romano_de_Sagunto.jpg",
+      "type": "fotografía de referencia con licencia abierta",
+      "year": 2012,
+      "locator": "diciembre de 2012 · CC BY 3.0",
+      "note": "El encuentro entre tarima, orchestra y gradas sin la pasarela roja de la foto de 2009. La fotografía es anterior a las obras de accesos de 2026. Reducción y conversión a WebP, sin recorte. Misma licencia.",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-foto-frons-2011-joanbanjo",
+      "title": "Frente escénico rehabilitado bajo el entramado de cubierta, con pilares, galerías y columnas exentas.",
+      "author": "Joanbanjo / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Escenari%2C_teatre_rom%C3%A0_de_Sagunt.JPG",
+      "type": "fotografía de referencia con licencia abierta",
+      "year": 2011,
+      "locator": "8 de enero de 2011 · CC BY-SA 3.0",
+      "note": "Vista del conjunto rehabilitado: la galería y los grandes pilares se distinguen de los fragmentos expuestos. No es el aspecto romano ni el anterior a la reforma. Reducción y conversión a WebP, sin recorte. Misma licencia.",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-foto-frons-detalle-2011-joanbanjo",
+      "title": "Base de columna y fábrica antigua junto a la fábrica clara del fondo escénico.",
+      "author": "Joanbanjo / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Detall_de_l%27escenari_del_teatre_rom%C3%A0_de_Sagunt.JPG",
+      "type": "fotografía de referencia con licencia abierta",
+      "year": 2011,
+      "locator": "8 de enero de 2011 · CC BY-SA 3.0",
+      "note": "Al pie del frente escénico se ven bloques y juntas irregulares junto a los paramentos regulares de la intervención contemporánea. Reducción y conversión a WebP, sin recorte. Misma licencia.",
+      "accessed": "2026-12-12"
     }
   ],
   "methodology": [

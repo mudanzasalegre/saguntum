@@ -157,3 +157,14 @@
 @media(max-width:365px){.atlas-compatible .sim-top h1{font-size:13px}.atlas-compatible #sim-brand .brand{font-size:10px}.atlas-compatible .sim-atlas{padding:5px 3px}}
 
 .mobile-guide-return{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:1100;background:#173337;color:#ffe1a4;border:1px solid #81928b;border-radius:8px;padding:10px 14px;font:600 14px/1.4 system-ui;text-decoration:none}
+
+/* Teatro: let the photograph notebook scroll without growing the HUD. */
+#sim-theatre-photos{margin-top:.4rem;font-size:12px}
+#sim-theatre-photos summary{cursor:pointer;color:#e9dfc4}
+#sim-theatre-photos details[open]{max-height:min(230px,26dvh);overflow:auto;overscroll-behavior:contain}
+#sim-theatre-photos figure{margin:.5rem 0}
+#sim-theatre-photos img{display:block;width:100%;height:auto;border-radius:4px}
+#sim-theatre-photos figcaption{margin:.3rem 0}
+#sim-theatre-photos h3{margin:.45rem 0;font-size:inherit}
+#sim-theatre-photos ul{padding-left:1.35rem}
+#sim-theatre-photos a{color:#efd6a4;text-underline-offset:3px}
