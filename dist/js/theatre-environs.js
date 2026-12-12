@@ -81,6 +81,12 @@ const Z08_MDT = [
 ];
 const Z08_CONTROLS={"stairStartA":[-57.474,2.564],"stairStartB":[-56.107,4.498],"stairEndA":[-56.487,1.867],"stairEndB":[-55.12,3.8],"toeLandingA":[-55.368,1.137],"toeLandingB":[-54.83,1.898],"walkTurnA":[-54.817,1.087],"walkTurnB":[-54.323,1.786],"existingStairA":[-54.401,0.978],"existingStairB":[-53.913,1.712],"rockLanding":[-57.889,2.981]};
 const Z08_BASE=86.1991832522,Z08_DATUM=88.63; // interpreted metric tie of the lower steel approach
+// CO.01 types 1 and 2, the two runs shown at the west bridge on EP.10–11.
+// These are project profiles, not an inspection of installed guardrails.
+const Z08_GUARD=Object.freeze({
+ plateWidth:.050,plateDepth:.010,top:.90,toe:.140,rodDiameter:.012,
+ rodPitch:.10,pilasterPitch:1.50,secondary:.75,secondaryInset:.050
+});
 function zone08Icv(x,z){
  const u=x+65,v=z+4,i=clamp(Math.floor(u),0,26),j=clamp(Math.floor(v),0,17),k=j*28+i;
  const dx=clamp(u-i,0,1),dz=clamp(v-j,0,1),mix=THREE.MathUtils.lerp;
@@ -294,10 +300,21 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   const component='entorno-pasarela-oeste',guard='entorno-pasarela-oeste-defensas';
   const {low,gate,length,stations,sourceRise,sourceHorizontal,get,rise,ww,datum}=theatreWestPassageDesign();
   const P=(u,v,h)=>{const[x,z]=get(u,v);return[x,h,z];};
-  const deck=[],grate=[],supports=[],railing=[];
+  const deck=[],grate=[],supports=[],railing=[],pilasters=[],lowerGrip=[];
+  const design=Z08_GUARD;
+  const guardCounts={plates:0,toeStrips:0,rods:0,pilasters:0,secondarySpans:0};
   function box(out,u0,u1,v0,v1,y0,y1,y2=y0,y3=y1){
    const a=P(u0,v0,y0),b=P(u1,v0,y2),c=P(u1,v1,y2),d=P(u0,v1,y0),A=P(u0,v0,y1),B=P(u1,v0,y3),C=P(u1,v1,y3),D=P(u0,v1,y1);
    quad(out,A,D,C,B);quad(out,a,b,c,d);quad(out,a,A,B,b);quad(out,d,c,C,D);quad(out,a,d,D,A);quad(out,b,B,C,c);
+  }
+  function rod(u,v,y0,y1){
+   const radius=design.rodDiameter/2;
+   for(let i=0;i<6;i++){
+    const a=TAU*i/6,b=TAU*(i+1)/6;
+    const at=(t,y)=>P(u+radius*Math.cos(t),v+radius*Math.sin(t),y);
+    quad(railing,at(a,y0),at(a,y1),at(b,y1),at(b,y0));
+   }
+   guardCounts.rods++;
   }
   const n=stations[1]/4,segments=Array.from({length:4},(_,i)=>[n*i,n*(i+1),.157*(i+1),.157*(i+1)]);
   for(let i=1;i<stations.length-1;i++)segments.push([stations[i],stations[i+1],sourceRise[i],sourceRise[i+1]]);
@@ -306,14 +323,36 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
    box(deck,a,b,-ww/2,ww/2,ya-.095,ya,yb-.095,yb);
    for(const v of[-ww/2,ww/2]){
     box(supports,a,b,v-.03,v+.03,ya-.18,ya-.012,yb-.18,yb-.012);
-    const start=v<0?v:v-.033;
-    box(railing,a,b,start,start+.033,ya+.888,ya+.929,yb+.888,yb+.929);
-    box(railing,a,b,start,start+.031,ya+.055,ya+.095,yb+.055,yb+.095);
-    for(let u=a+.058;u<b-.028;u+=.10){
-     const crossY=datum+THREE.MathUtils.lerp(y,z,(u-a)/(b-a));
-     box(railing,u-.007,u+.007,v-.010,v+.010,crossY+.086,crossY+.892);
+    const inside=v<0?1:-1,center=v+inside*.022,half=design.plateWidth/2;
+    // EP.11 BB: the handrails over the steps follow a continuous inclined
+    // line, while the toe strip and inner base still follow each tread.
+    const tip=u=>u<=stations[1]?datum+THREE.MathUtils.lerp(.157,sourceRise[1],u/stations[1]):datum+rise(u);
+    const plate=(out,centre,h,followPitch=true)=>{
+     const pa=followPitch?tip(a):ya,pb=followPitch?tip(b):yb;
+     box(out,a,b,centre-half,centre+half,pa+h-design.plateDepth,pa+h,pb+h-design.plateDepth,pb+h);
+    };
+    plate(railing,center,design.top);plate(railing,center,.022,false);guardCounts.plates+=2;
+    box(railing,a,b,v-.005,v+.005,ya+.002,ya+design.toe,yb+.002,yb+design.toe);
+    guardCounts.toeStrips++;
+    const baseAt=u=>datum+THREE.MathUtils.lerp(y,z,(u-a)/(b-a));
+    const posts=[];
+    for(let u=.084+Math.max(0,Math.ceil((a+.050-.084)/design.pilasterPitch))*design.pilasterPitch;u<=b-.050;u+=design.pilasterPitch){
+     posts.push(u);const h=baseAt(u),cap=tip(u);
+     box(pilasters,u-.025,u+.025,center-.005,center+.005,h+.015,cap+design.top-.005);
+     box(pilasters,u-.034,u+.034,center-.050,center+.050,h+.005,h+.015);
+     if(v<0){
+      const offset=design.secondaryInset-.011;
+      box(pilasters,u-.006,u+.006,center-.004,center+offset,cap+design.secondary-.021,cap+design.secondary-.009);
+     }
+     guardCounts.pilasters++;
     }
-    if(v<0)box(railing,a,b,v+.036,v+.064,ya+.737,ya+.764,yb+.737,yb+.764);
+    for(let u=a+.049;u<b-.040;u+=design.rodPitch){
+     if(posts.some(x=>Math.abs(x-u)<.032))continue;
+     const h=baseAt(u);rod(u,center,h+.017,tip(u)+design.top-.008);
+    }
+    // The existing model's inner grip is on only one side (type 2).
+    // EP.11 and CO.01 support a low flat rail, not a second high rail.
+    if(v<0){plate(lowerGrip,center+design.secondaryInset,design.secondary);guardCounts.secondarySpans++;}
    }
    for(let u=a+.085;u<b-.035;u+=.14){
     const crossY=datum+THREE.MathUtils.lerp(y,z,(u-a)/(b-a));
@@ -340,6 +379,8 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   raw(component,'contemporary','rail',deck,.87,anchor);
   raw(component,'contemporary','rail',grate,.68,anchor);
   raw(guard,'contemporary','metal',railing,.94,anchor);
+  raw(guard,'contemporary','metal',pilasters,.87,anchor);
+  raw(guard,'contemporary','metal',lowerGrip,.91,anchor);
   raw(guard,'contemporary','metal',supports,.83,anchor);
   const stone='entorno-pasarela-oeste-escalera',stair=[],land=[];
   const {stairStartA:A,stairStartB:B,stairEndA:C,stairEndB:D,toeLandingA:E,toeLandingB:F,walkTurnA:G,walkTurnB:H,existingStairA:I,existingStairB:J,rockLanding:R}=Z08_CONTROLS;
@@ -375,6 +416,7 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   plan('entorno-pasarela-oeste-08',walkOutline,'path','contemporary',true);
   plan('entorno-escalera-oeste-08',[A,C,D,B],'path','contemporary',true);
   qa.westAccess08={label:'Paso exterior oeste · pasarela de la zona 08',low,gate,clearWidth:ww,planLength:14.95,modelLength:length,designRises:sourceRise,designHorizontal:sourceHorizontal,meshGroundDatum:'ICV pre-work MDT and EP.11 relative section, not as-built',connectionCertified:false,
+   guardProfile:{source:'EP.11 BB and CO.01 types 1/2 · D06 Planos II pp. 11, 13',dimensions:Z08_GUARD,counts:guardCounts,asBuiltMeasured:false},
    modelDatum:datum,stoneSteps,lowerSill:[near,far],ends:[0,length].map(u=>({local:get(u,0),deck:datum+rise(u),ground:theatreWestGround(...get(u,0),ground(...get(u,0))+base,base)-base})),slopeReference:'EP.11 Section BB; D01 p46 of PDF for material. No trace of temporary wooden decking.'};
  }
  // Zona 04-A: a narrow consecutive pair of ramps and a level span,
