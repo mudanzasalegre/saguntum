@@ -1867,7 +1867,8 @@
         "teatro-subida-2017",
         "teatro-molina-2020",
         "teatro-icv-subida-2025",
-        "teatro-foto-trasera-2019-tarrestnom"
+        "teatro-foto-trasera-2019-tarrestnom",
+        "teatro-gomez-duran-1908"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1957,6 +1958,22 @@
             "alt": "Ortofoto del Teatro y su entorno con un punto orientativo en el extremo occidental de la fachada trasera. El umbral del modelo queda a unos 2 metros sobre el relieve bruto en la cara del muro; no es una medición de la escalera.",
             "caption": "El alzado y la foto de 2025 distinguen una escalera bajo el vano rectangular del extremo oeste. La ortofoto lo deja en sombra. Se muestra la discrepancia con el relieve del modelo, no una cota real; no se añade un paso.",
             "adaptation": "Recorte del servicio ICV WMS RGB con anotaciones propias y datos del relieve de la maqueta."
+          },
+          {
+            "kind": "archive",
+            "src": "./assets/visitas/theatre/fotos/gomez-duran-1908-arco.webp",
+            "width": 708,
+            "height": 487,
+            "dateLabel": "Publicada el 12 de abril de 1908",
+            "author": "Gómez Durán",
+            "authorUrl": "https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/7-art.tarsilo.pdf#page=7",
+            "license": "Dominio público",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "alt": "Un arco de piedra con dovelas salientes y parte del paso en sombra, en una fotografía en blanco y negro.",
+            "caption": "Vano del entorno escénico en la serie de 1908. Las dovelas se distinguen en la foto, pero no se fija el lado ni se identifica con un acceso actual.",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_Sagunt_-_1908_-_porta_escenari.jpg",
+            "sourceLabel": "Ver la fotografía y su ficha de archivo",
+            "adaptation": "Conversión a WebP, sin recorte ni retoque."
           }
         ],
         "archiveLinks": [
@@ -2314,7 +2331,7 @@
         }
       ],
       "lookFor": "Activa Leer las capas y compara el revestimiento central, los flancos rugosos y el gran cuerpo escénico. En Fuentes puedes abrir las imágenes anteriores y posteriores a la intervención.",
-      "modelNote": "La escena principal muestra el edificio conservado y rehabilitado. Las imágenes históricas sirven para explicar cambios; no se mezclan en una reconstrucción única ni se ofrece un estado romano completo. La postal de Crumière no está fechada. En otra publicación, el pie de la imagen 10 dice «Circa 1960», pero la vista muestra el edificio escénico de la reforma; por eso no se emplea como imagen de 1960. Las fotografías de consolidaciones publicadas en 1988 no sitúan cada imagen en planta. No se asigna a un paso concreto la abertura que se ve en la bóveda de la lámina.",
+      "modelNote": "La escena principal muestra el edificio conservado y rehabilitado. Las imágenes históricas sirven para explicar cambios; no se mezclan en una reconstrucción única ni se ofrece un estado romano completo. La postal de Crumière no está fechada. En otra publicación, el pie de la imagen 10 dice «Circa 1960», pero la vista muestra el edificio escénico de la reforma; por eso no se emplea como imagen de 1960. Las fotografías de consolidaciones publicadas en 1988 no sitúan cada imagen en planta. No se asigna a un paso concreto la abertura que se ve en la bóveda de la lámina. La serie de Gómez Durán, publicada en 1908, permite distinguir una fase más antigua que las fotos de los años sesenta y ochenta. No se usa para fijar detalles de la vista inmediatamente anterior a 1990.",
       "sourceIds": [
         "teatro-proyecto-1993",
         "teatro-portaceli-1993",
@@ -2330,7 +2347,8 @@
         "teatro-museo-1952-llueca",
         "teatro-ferrant-fundacion-arquia",
         "teatro-arche-comparativa-cavea-2012",
-        "teatro-indice-dossier-2008"
+        "teatro-indice-dossier-2008",
+        "teatro-gomez-duran-1908"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2364,6 +2382,38 @@
             "license": "Dominio público (PDM 1.0)",
             "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
             "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          },
+          {
+            "kind": "archive",
+            "src": "./assets/visitas/theatre/fotos/gomez-duran-1908-graderio.webp",
+            "width": 680,
+            "height": 469,
+            "dateLabel": "Publicada el 12 de abril de 1908",
+            "author": "Gómez Durán",
+            "authorUrl": "https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/7-art.tarsilo.pdf#page=7",
+            "license": "Dominio público",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "alt": "Graderío de piedra irregular y arcos laterales abiertos; se ve parte de la ciudad a través del gran arco.",
+            "caption": "La cávea y los arcos en la serie publicada en 1908. La forma que tienen aquí precede a las consolidaciones de buena parte del siglo XX.",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_Sagunt_-_1908.jpg",
+            "sourceLabel": "Ver la fotografía y su ficha de archivo",
+            "adaptation": "Conversión a WebP, sin recorte ni retoque."
+          },
+          {
+            "kind": "archive",
+            "src": "./assets/visitas/theatre/fotos/gomez-duran-1908-estancias.webp",
+            "width": 732,
+            "height": 453,
+            "dateLabel": "Publicada el 12 de abril de 1908",
+            "author": "Gómez Durán",
+            "authorUrl": "https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/7-art.tarsilo.pdf#page=7",
+            "license": "Dominio público",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "alt": "Muros de piedra paralelos, con recintos abiertos y una construcción clara al fondo.",
+            "caption": "Muros y estancias visibles en la serie de 1908. No se ha identificado cada recinto ni se toma la foto como planta del foso del telón.",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_Sagunt_-_1908_-_habitacions.jpg",
+            "sourceLabel": "Ver la fotografía y su ficha de archivo",
+            "adaptation": "Conversión a WebP, sin recorte ni retoque."
           },
           {
             "src": "./assets/visitas/theatre/fotos/teatro-postal-crumiere.webp",
@@ -2478,6 +2528,11 @@
             "label": "Localizar el expediente de Grassi y Portaceli en el inventario",
             "url": "https://arquitectosdevalencia.es/wp-content/uploads/2022/05/Inventario-de-Manuel-Portaceli-Roig.pdf#page=3",
             "note": "Archivo Histórico del CTAV, inventario del legado de Manuel Portaceli, p. 3, expediente MPR/1. La ficha no es la serie P ni incluye su listado de láminas."
+          },
+          {
+            "label": "La prensa de 1908 identifica al fotógrafo",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/7-art.tarsilo.pdf#page=7",
+            "note": "Társilo Caruana Puig, Arse, pág. 167, recoge una noticia de 18 de abril de 1908 que atribuye a Gómez Durán las fotos del reportaje. No es la fecha de toma ni la de publicación de la revista."
           }
         ]
       }
@@ -2673,6 +2728,18 @@
       "text": "La Gaceta de Madrid del 28 de agosto publicó la declaración. El MAN conmemoró su 130.º aniversario en 2026.",
       "sourceIds": [
         "teatro-man-monumento-2026"
+      ],
+      "period": "modern",
+      "confidence": "documented"
+    },
+    {
+      "id": "foto-gomez-duran-1908",
+      "stopId": "teatro-restauracion",
+      "date": "12 de abril de 1908",
+      "title": "Gómez Durán fotografía las ruinas",
+      "text": "La Ilustració Catalana publicó vistas del graderío, los arcos y otras estructuras del Teatro. Son anteriores a las grandes consolidaciones del siglo XX y no representan cómo era en vísperas de la reforma de 1990.",
+      "sourceIds": [
+        "teatro-gomez-duran-1908"
       ],
       "period": "modern",
       "confidence": "documented"
@@ -3541,6 +3608,17 @@
       "accessed": "2026-12-12",
       "locator": "8 de enero de 2011 · Wikimedia Commons · CC BY-SA 3.0",
       "note": "La vista desde el interior permite distinguir el pasaje inferior de la superficie alta del graderío. A la izquierda conviven ladrillo y piedra en el paramento. No equivale a una vista desde las gradas superiores."
+    },
+    {
+      "id": "teatro-gomez-duran-1908",
+      "title": "Fotografías del Teatro Romano publicadas en La Ilustració Catalana",
+      "author": "Gómez Durán",
+      "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_Sagunt_-_1908.jpg",
+      "type": "fotografías de archivo",
+      "year": 1908,
+      "locator": "La Ilustració Catalana, 2.ª época, n.º 254, 12 de abril de 1908; Hemeroteca Digital de la BNE, ejemplar 0001410947.",
+      "note": "Wikimedia Commons identifica las tres reproducciones como dominio público. Una reseña de abril de 1908 recogida en Arse atestigua la atribución. No consta una fecha de toma más precisa.",
+      "accessed": "2026-12-12"
     }
   ],
   "methodology": [
