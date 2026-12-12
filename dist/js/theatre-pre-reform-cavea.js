@@ -1,4 +1,5 @@
 import * as T from '../assets/vendor/three.core.js';
+import {appendLegacyOuterWall,LEGACY_OUTER_WALL} from './theatre-pre-reform-outer-wall.js';
 import {legacyCrownGap} from './theatre-pre-reform-crown.js';
 
 // Dominant plan lines of Almagro AA-013_02 across 16–166 degrees, in metres.
@@ -141,11 +142,11 @@ function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false,edg
  }
 }
 export function createPreReformTheatreCavea(){
- const mesh=(batch,color,title)=>{
+ const mesh=(batch,color,title,providedMap=null)=>{
   const geometry=new T.BufferGeometry();
   geometry.setAttribute('position',new T.Float32BufferAttribute(batch.p,3));
   geometry.setAttribute('color',new T.Float32BufferAttribute(batch.c,3));geometry.computeVertexNormals();
-  const map=batch.u?legacyCaveaStone():null;
+  const map=batch.u?(providedMap||legacyCaveaStone()):null;
   if(batch.u)geometry.setAttribute('uv',new T.Float32BufferAttribute(batch.u,2));
   const o=new T.Mesh(geometry,new T.MeshStandardMaterial({color:map?'#b4ac9a':color,roughness:1,map,bumpMap:map,bumpScale:map?LEGACY_CAVEA_FINISH.bump:0,vertexColors:true,side:T.DoubleSide}));
   o.name='Teatro anterior a 1990 · '+title;o.castShadow=true;o.receiveShadow=true;
@@ -224,9 +225,13 @@ export function createPreReformTheatreCavea(){
  }
  const bounds=[[rad(29),rad(57)],[rad(59),rad(86)],[rad(94),rad(131)],[rad(134),rad(154)]];
  ringShape(edge,bounds,33.85,37.18,13.9,14.8,wobble,66);
- ringShape(edge,bounds,37.18,38.40,13.8,16.75,wobble,19);
- g.add(mesh(s,'#a49d88','superficies del graderío sin placas actuales'),
-  mesh(edge,'#aea591','anillo alto · límites preliminares'),mesh(bed,'#8e8876','superficie bajo las divisiones radiales'));
+ const outer={p:[],c:[],u:[]};
+ appendLegacyOuterWall(outer,wobble);
+ const seating=mesh(s,'#a49d88','superficies del graderío sin placas actuales');
+ g.add(seating,
+  mesh(edge,'#aea591','plataforma baja del anillo alto'),mesh(bed,'#8e8876','superficie bajo las divisiones radiales'),
+  mesh(outer,'#a69b85','muro alto · cinco huecos documentados',seating.material.map));
+ g.children[3].userData.apertures=LEGACY_OUTER_WALL;
  const finishTexture=g.children[0].material.map;
  if(finishTexture)g.userData.ownedResources={textures:[finishTexture]};
  g.userData.seatingStations=stations.length;g.userData.provisional=true;g.userData.outerAisles=LEGACY_OUTER_AISLE_SURVEY;g.userData.stairHeads=LEGACY_CAVEA_STAIR_HEADS;g.userData.surfaceFinish=LEGACY_CAVEA_FINISH;return g;

@@ -1,0 +1,68 @@
+// Antonio Almagro (1979), Sección C. Both halves share the plotted A axis
+// and 0–30 m scale. x is projected on the section, not measured along the arc.
+// y is relative to the orchestra. The inside-wall profile uses the existing
+// plan envelope; the depth of the five reveals is deliberately interpretive.
+export const LEGACY_OUTER_WALL=Object.freeze({
+ reference:'Almagro, sección C (1979), PDF 24–25',
+ innerRadius:37.18,outerRadius:38.40, revealDepth:.60,
+ segments:Object.freeze([[29,86],[94,154]].map(Object.freeze)),
+ openings:Object.freeze([
+  {x:-27.60,width:.76,sill:14.81,head:17.35},
+  {x:-19.27,width:1.04,sill:14.85,head:17.30},
+  {x:-10.30,width:.90,sill:14.76,head:17.15},
+  {x: 10.63,width:.92,sill:14.72,head:17.12},
+  {x: 20.10,width:.94,sill:14.75,head:17.18}
+ ].map(Object.freeze)),
+ physicalAccess:false
+});
+export function appendLegacyOuterWall(batch,warp) {
+ const spec=LEGACY_OUTER_WALL,R=spec.innerRadius,D=spec.outerRadius,F=R+spec.revealDepth;
+ const rad=a=>a*Math.PI/180;
+ const bottom=14.52,top=a=>18.26+.20*Math.sin(a*4.1)+.09*Math.sin(a*19);
+ const point=(r,y,a)=>[(r+warp(a,r))*Math.cos(a),y,(r+warp(a,r))*Math.sin(a)];
+ function angleAtX(x) {
+  let a=0,b=Math.PI;
+  for(let i=0;i<32;i++) {
+   let m=(a+b)*.5;
+   if(point(R,0,m)[0]>x)a=m;else b=m;
+  }
+  return (a+b)*.5;
+ }
+ const openings=spec.openings.map(o=>({...o,a:angleAtX(o.x+o.width/2),b:angleAtX(o.x-o.width/2)})).sort((a,b)=>a.a-b.a);
+ function quad(A,B,C,E,tone,face) {
+  for(const p of [A,B,C,A,C,E]){
+   batch.p.push(...p);batch.c.push(tone,tone,tone);
+   const texU=Math.atan2(p[2],p[0])*R/2.75;
+   // Atlas stone texture: the top half is aggregate, the bottom is coursed.
+   const frac=v=>v-Math.floor(v);
+   batch.u.push(texU,face==='top'?.53+.43*frac(Math.hypot(p[0],p[2])/.92):.023+.447*frac((p[1]-bottom)/4.3));
+  }
+ }
+ for(const [a0,b0] of spec.segments) {
+  const a=rad(a0),b=rad(b0);
+  const cuts=[a,b,...openings.flatMap(o=>[o.a,o.b]).filter(t=>t>a&&t<b)].sort((u,v)=>u-v);
+  for(let i=1;i<cuts.length;i++){
+   const u=cuts[i-1],v=cuts[i],hole=openings.find(o=>(u+v)*.5>o.a&&(u+v)*.5<o.b);
+   const n=Math.ceil((v-u)/.039);
+   for(let j=0;j<n;j++){
+    const a=u+(v-u)*j/n,b=u+(v-u)*(j+1)/n,ha=top(a),hb=top(b);
+    const face=(r,y0,y1,y2,y3,t)=>quad(point(r,y0,a),point(r,y1,b),point(r,y2,b),point(r,y3,a),t);
+    face(D,bottom,bottom,hb,ha,.92);
+    quad(point(R,ha,a),point(R,hb,b),point(D,hb,b),point(D,ha,a),1,'top');
+    if(!hole)face(R,bottom,bottom,hb,ha,.96);
+    else {
+     const {sill,head}=hole;
+     face(R,bottom,bottom,sill,sill,.96);
+     face(R,head,head,hb,ha,.96);
+     face(F,sill,sill,head,head,.43);
+     quad(point(R,sill,a),point(R,sill,b),point(F,sill,b),point(F,sill,a),.80,'top');
+     quad(point(R,head,a),point(R,head,b),point(F,head,b),point(F,head,a),.70,'top');
+    }
+   }
+  }
+  for(const c of [a,b])quad(point(R,bottom,c),point(D,bottom,c),point(D,top(c),c),point(R,top(c),c),.91);
+ }
+ for(const {a,b,sill,head} of openings)for(const c of [a,b]){
+  quad(point(R,sill,c),point(F,sill,c),point(F,head,c),point(R,head,c),.71);
+ }
+}

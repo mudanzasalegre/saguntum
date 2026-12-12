@@ -915,8 +915,8 @@
           "confidence": "interpretive"
         }
       ],
-      "lookFor": "Mira hacia la escena para entender el desnivel; después sigue los vomitorios y el encuentro del graderío con los paños superiores de fábrica.",
-      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En «Antes de la reforma», cuatro tramos entre las filas altas siguen el levantamiento de Almagro de 1979. Sus cotas y el desgaste se interpretan: no se reconstruye una escalera continua donde la planta no la acredita. Las plantas permiten distinguir peldaños sólo en la cabecera de los dos tramos centrales; sus alturas son estimadas. El encuentro alto del eje principal distingue la mampostería de los muretes y el desgaste en los peldaños visibles en la planta. Las juntas son interpretativas y no añaden peldaños ni habilitan un paso. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. El acceso alto exterior del oeste (zona 08) muestra rejilla galvanizada en rampa y peldaños metálicos, según RACONS. No se toca la subida de piedra ni se verifica el paso presencial.",
+      "lookFor": "Mira hacia la escena para entender el desnivel; después sigue los vomitorios y el encuentro del graderío con los paños superiores de fábrica. En «Antes de la reforma», mira el cierre alto desde el graderío: los cinco huecos estrechos no son los vomitorios de arco.",
+      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En «Antes de la reforma», cuatro tramos entre las filas altas siguen el levantamiento de Almagro de 1979. Sus cotas y el desgaste se interpretan: no se reconstruye una escalera continua donde la planta no la acredita. Las plantas permiten distinguir peldaños sólo en la cabecera de los dos tramos centrales; sus alturas son estimadas. El encuentro alto del eje principal distingue la mampostería de los muretes y el desgaste en los peldaños visibles en la planta. Las juntas son interpretativas y no añaden peldaños ni habilitan un paso. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. El acceso alto exterior del oeste (zona 08) muestra rejilla galvanizada en rampa y peldaños metálicos, según RACONS. No se toca la subida de piedra ni se verifica el paso presencial. El muro alto anterior a la reforma sigue las dos mitades de la sección C. Se ven cinco huecos bajo dintel, separados del corte central. Su fondo es una aproximación visual y no un acceso reconstruido.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
@@ -925,7 +925,9 @@
         "teatro-foto-2014",
         "teatro-ayto-accesos-2026",
         "teatro-almagro-1979",
-        "teatro-arche-comparativa-cavea-2012"
+        "teatro-arche-comparativa-cavea-2012",
+        "teatro-almagro-cierre-alto-c",
+        "teatro-comparativa-cavea-1989"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -974,6 +976,21 @@
         ],
         "archiveLinks": [
           {
+            "label": "Ver los tres huecos a la izquierda del eje · Almagro 1979",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
+            "note": "Sección C, primera mitad. Las ventanas altas no son los accesos abovedados del graderío inferior."
+          },
+          {
+            "label": "Ver los otros dos huecos · Almagro 1979",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25",
+            "note": "Segunda mitad de la misma sección. La escala y el eje A permiten proyectar ambas medidas juntas."
+          },
+          {
+            "label": "Contrastar la foto del graderío de 1989",
+            "url": "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
+            "note": "Imagen derecha, año según el pie publicado en 2003. Créditos conjuntos: Jesús Císcar / Carles Francesc. Conservada como enlace, no como textura."
+          },
+          {
             "label": "Barandillas claras en los dos niveles del graderío",
             "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiSwNKA9k9AwkP9rrv5U7qRV4YV4DJA0qfLhOVRRTIAQinMw1A4uAtNVgqtAPaCZ7TEEVdlr1zl-OdCw_pFuJhv-2HUzzA7LU6O6UkJfg25V8T0cNUY-Ze4RuXrV5OmE4ylycjoJgCeymnE257hyRNh95kVb_WW-_nJW8imzaXNcK4xbRcG-19MGOD2QG4/s1100/534-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
             "note": "Foto 534, Recorriendo Europa, publicada en junio de 2026 (fecha de captura no indicada). Se reconocen el pasamanos claro y los barrotes verticales del tramo curvo. No se usa la imagen como plano de medida."
@@ -1012,6 +1029,40 @@
             "label": "Rampa y peldaños metálicos del oeste · RACONS, zona 08",
             "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LBScvu%2Bq54EtpNKsRhxlqZuYpVoTeYQqHSzHKWlTsMVmI4TGVlFETH60pU2%2FlFMt97ssx%2F3w9SL7UAfbjRQ8pZyaszU4cHalid1z3RnQ8CAC1%2FzDIE0Kw%2FPWNnLS0Z0z&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=110",
             "note": "Mediciones, partidas 5.7 y 5.8. La malla nominal es de 35 × 70 mm. Es el proyecto, no una medición de lo ejecutado; la rampa queda fuera del aditus antiguo."
+          }
+        ]
+      },
+      "historicalGallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/summa-muro-cinco-huecos.webp",
+            "width": 1140,
+            "height": 610,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
+            "alt": "Dos vistas del graderío antiguo. A la derecha, el muro de coronación tiene cinco huecos estrechos con dintel, a ambos lados de la abertura central.",
+            "caption": "Los cinco huecos que se leen en la sección C y el corte central del muro ya se distinguen en «Antes de la reforma». Las posiciones y proporciones se apoyan en el dibujo de 1979. No se recrean los pasos al otro lado.",
+            "adaptation": "Comparativa rendida a partir del modelo de Saguntum. No reutiliza las fotografías de archivo."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver los tres huecos a la izquierda del eje · Almagro 1979",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
+            "note": "Sección C, primera mitad. Las ventanas altas no son los accesos abovedados del graderío inferior."
+          },
+          {
+            "label": "Ver los otros dos huecos · Almagro 1979",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25",
+            "note": "Segunda mitad de la misma sección. La escala y el eje A permiten proyectar ambas medidas juntas."
+          },
+          {
+            "label": "Contrastar la foto del graderío de 1989",
+            "url": "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
+            "note": "Imagen derecha, año según el pie publicado en 2003. Créditos conjuntos: Jesús Císcar / Carles Francesc. Conservada como enlace, no como textura."
           }
         ]
       }
@@ -1359,7 +1410,8 @@
         "foto-muro-exterior-joanbanjo-2011",
         "teatro-proyecto-barandillas-co01",
         "teatro-d01-reja-oeste-08",
-        "teatro-foto-reja-2020-pve"
+        "teatro-foto-reja-2020-pve",
+        "teatro-almagro-cierre-alto-c"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1422,6 +1474,16 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver los tres huecos a la izquierda del eje · Almagro 1979",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
+            "note": "Sección C, primera mitad. Las ventanas altas no son los accesos abovedados del graderío inferior."
+          },
+          {
+            "label": "Ver los otros dos huecos · Almagro 1979",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25",
+            "note": "Segunda mitad de la misma sección. La escala y el eje A permiten proyectar ambas medidas juntas."
+          },
           {
             "label": "Ver la reja desde fuera · acceso alto oeste (zona 08)",
             "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LhTT7AhH9rBTAdM2oBjLZhzZdPHVuhvmXAT8S7xmF8rNEICiQcz82zD6f9KpuMBs1HxIZysegCvMkRg4GFXIaSgl%2B3Wj9xNe5QAHnsLPSArVTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=40",
@@ -3854,6 +3916,17 @@
       "type": "memoria de proyecto · foto documental",
       "locator": "p. 35 (PDF 40), foto inferior",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-almagro-cierre-alto-c",
+      "title": "Cinco huecos del muro alto en la sección C",
+      "author": "Antonio Almagro Gorbea",
+      "year": 1979,
+      "type": "levantamiento fotogramétrico",
+      "locator": "Sección C, escala 1:200 · PDF 24–25",
+      "accessed": "2026-12-13",
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
+      "note": "Tres huecos altos quedan a la izquierda del eje A y dos a la derecha en el dibujo. Las fotos contrastan el alzado; no se conocen la profundidad ni la continuidad de todos los pasos."
     }
   ],
   "methodology": [
@@ -3977,6 +4050,21 @@
       "label": "Ver los huecos del graderío en una postal circulada en 1976",
       "url": "https://www.andreas-praefcke.de/carthalia/europe/e_sagunto_teatroromano.htm",
       "note": "García Garrabella y Cía., postal n.º 1 (última imagen). El catálogo registra un envío en 1976; no fecha la toma ni asigna un número a cada paso."
+    },
+    {
+      "label": "Ver los tres huecos a la izquierda del eje · Almagro 1979",
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
+      "note": "Sección C, primera mitad. Las ventanas altas no son los accesos abovedados del graderío inferior."
+    },
+    {
+      "label": "Ver los otros dos huecos · Almagro 1979",
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25",
+      "note": "Segunda mitad de la misma sección. La escala y el eje A permiten proyectar ambas medidas juntas."
+    },
+    {
+      "label": "Contrastar la foto del graderío de 1989",
+      "url": "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
+      "note": "Imagen derecha, año según el pie publicado en 2003. Créditos conjuntos: Jesús Císcar / Carles Francesc. Conservada como enlace, no como textura."
     }
   ]
 }
