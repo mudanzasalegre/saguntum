@@ -2361,7 +2361,7 @@
         }
       ],
       "lookFor": "Sigue las acanaladuras del bloque largo. Cambian de cuatro en la cara ancha a tres en la más estrecha. Sobre la puerta está el rótulo «Antiquari Epigràfic». En las hojas de reja se distinguen los rombos y travesaños.",
-      "modelNote": "La planta sigue la huella del edificio en la cartografía. Las alturas, el acabado y la posición de las dos piezas exteriores interpretan imágenes y medidas de distintas fechas. Se reproduce el patrón general de la reja, no cada punto de forja ni su posición de apertura en un día concreto. El paso virtual no confirma que la sala esté abierta.",
+      "modelNote": "La planta sigue la huella del edificio en la cartografía. Las alturas, el acabado y la posición de las dos piezas exteriores interpretan imágenes y medidas de distintas fechas. Se reproduce el patrón general de la reja, no cada punto de forja ni su posición de apertura en un día concreto. El paso virtual no confirma que la sala esté abierta. La vista de la plaza distingue la banda lisa y clara situada bajo la madera del alero. Su altura en la maqueta es orientativa; la cubierta, la reja y los huecos no se mueven.",
       "sourceIds": [
         "plan-director-2000",
         "foto-antiquarium-2022",
@@ -2396,6 +2396,11 @@
             "label": "Puerta y placa en una fotografía publicada en 2017",
             "url": "https://s2.wklcdn.com/image_31/943818/20041946/12563024.400x300.jpg",
             "note": "Cerca de las Estrellas, Wikiloc. Publicada el 2 de octubre de 2017; fecha de toma no confirmada."
+          },
+          {
+            "label": "La franja clara bajo el alero del Antiquarium",
+            "url": "https://zagalesviajeros.es/wp-content/uploads/2026/04/Captura-de-pantalla-2026-04-07-141710.webp",
+            "note": "Zagales viajeros, montaje publicado en abril de 2026. La imagen de la izquierda muestra la fachada desde la plaza; no se fecha por separado ni acredita acceso físico."
           }
         ]
       }

@@ -1,3 +1,4 @@
+import {antiquariumWallFront} from './antiquarium-facade-band.js';
 // Present-day lapidarium on OSM way 180732338. The skew at each end is
 // measured from the same footprint as the surrounding castle. Heights and
 // display positions are photographic estimates; sources are in castle-visit.
@@ -64,6 +65,7 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     solid(kind,vertices,[[0,1,2,3],[4,7,6,5],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]],tint);
   };
   const frontEave=3.52,roofY=v=>frontEave+.30*v;
+  const frontPanel=antiquariumWallFront({batch,box,key,world,floor,tx,tz,frontEave});
   // The interior floor is level. The continuous plinth meets the descending
   // terrain beneath the wall instead of leaving a visible gap at the ends.
   // Vertex shading follows the two banks of displays and the side windows.
@@ -96,9 +98,9 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
   let cursor=0;
   for(const aperture of openings){
     const {u,w,sill,top}=aperture,left=u-w/2,right=u+w/2;
-    box('east-masonry',(cursor+left)/2,frontEave/2,.19,left-cursor,frontEave,.38,.96);
+    frontPanel((cursor+left)/2,left-cursor,0);
     box('east-masonry',u,sill/2,.19,w,sill,.38,.96);
-    box('east-masonry',u,(top+frontEave)/2,.19,w,frontEave-top,.38,.96);
+    frontPanel(u,w,top);
     for(const side of [-1,1]){
       const x=u+side*(w/2+.095);
       box('gate-brick',x,(top+sill)/2,.18,.19,top-sill,.42,.95);
@@ -115,7 +117,7 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     }
     cursor=right;
   }
-  box('east-masonry',(cursor+length)/2,frontEave/2,.19,length-cursor,frontEave,.38,.96);
+  frontPanel((cursor+length)/2,length-cursor,0);
   box('sign-cream',door+1.30,1.84,-.06,.45,.74,.035);
   box('gallery-green',door+1.30,1.98,-.081,.16,.028,.01);
   for(const z of [1.87,1.83,1.79])box('iron',door+1.30,z,-.081,.24,.013,.01,.85);
