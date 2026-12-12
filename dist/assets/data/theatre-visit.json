@@ -1074,7 +1074,8 @@
         "foto-passadis-joanbanjo-2011",
         "foto-vomitori-joanbanjo-2011",
         "teatro-foto-reja-2020-pve",
-        "teatro-foto-red-boveda-2026"
+        "teatro-foto-red-boveda-2026",
+        "teatro-d01-reja-oeste-08"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1110,7 +1111,7 @@
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
             "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_Iron_Fence_-_20200225_PvE_(Q3896297).jpg",
             "alt": "Vano de piedra visto desde dentro: reja de hierro con rombos abajo y barrotes en abanico arriba, con luz y vegetación al otro lado.",
-            "caption": "Una reja bajo un arco del teatro en 2020. Se ven la malla de rombos y el remate en abanico. La foto no identifica el acceso exacto ni confirma su estado tras las obras de 2026.",
+            "caption": "Vista interior en 2020. Los aros y radios son compatibles con la reja del acceso alto oeste (zona 08) fotografiada desde fuera en la memoria de 2023. No se asigna a un aditus inferior ni se acredita su estado tras las obras de 2026.",
             "adaptation": "Versión reducida en WebP, sin recorte ni retoque. Se mantiene la licencia."
           },
           {
@@ -1194,6 +1195,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la reja desde fuera · acceso alto oeste (zona 08)",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LhTT7AhH9rBTAdM2oBjLZhzZdPHVuhvmXAT8S7xmF8rNEICiQcz82zD6f9KpuMBs1HxIZysegCvMkRg4GFXIaSgl%2B3Wj9xNe5QAHnsLPSArVTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=40",
+            "note": "Memoria del proyecto registrada en octubre de 2023, p. 35 (PDF 40). La foto inferior muestra el abanico y el aro detrás de la antigua pasarela. No es una foto posterior a las obras de 2026."
+          },
           {
             "label": "Ver la red y los focos en la galería · marzo de 2026",
             "url": "https://s0.wklcdn.com/image_21/641448/256122623/150297480.700x525.jpg",
@@ -1351,7 +1357,9 @@
         "teatro-proyecto-carrer-vell-z06",
         "teatro-d01-carrer-vell-z06",
         "foto-muro-exterior-joanbanjo-2011",
-        "teatro-proyecto-barandillas-co01"
+        "teatro-proyecto-barandillas-co01",
+        "teatro-d01-reja-oeste-08",
+        "teatro-foto-reja-2020-pve"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1385,9 +1393,40 @@
             "alt": "Mampostería de tonos grises y rojizos, con tamaños irregulares, juntas y reparaciones.",
             "caption": "Detalle del aparejo de un muro exterior del teatro. Muestra contraste de piedras y juntas, pero no identifica por sí solo el lienzo del pórtico ni su estado actual.",
             "adaptation": "Conversión a WebP de 720 × 960, sin recorte ni retoque. Se mantiene la licencia."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/reja-alta-oeste-lectura.webp",
+            "width": 1140,
+            "height": 610,
+            "dateLabel": "Lectura 3D · referencias de 2020 a 2023",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LhTT7AhH9rBTAdM2oBjLZhzZdPHVuhvmXAT8S7xmF8rNEICiQcz82zD6f9KpuMBs1HxIZysegCvMkRg4GFXIaSgl%2B3Wj9xNe5QAHnsLPSArVTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=40",
+            "alt": "Dos vistas de una reja oscura con dos hojas de rombos y un remate fijo de radios dentro de un arco de piedra.",
+            "caption": "Detalle de la reja del acceso alto oeste antes de las obras del entorno. Se distinguen las hojas de rombos, el montante central y el abanico fijo. Es una pieza de consulta: no cierra el paso en la maqueta ni certifica que la reja siga igual en 2026.",
+            "adaptation": "Modelo interpretativo original. El arco da escala; ni el espesor de las barras ni el anclaje se han medido sobre el terreno."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/reja-abanico-2020-pve.webp",
+            "width": 653,
+            "height": 960,
+            "kind": "documental",
+            "dateLabel": "25 de febrero de 2020",
+            "author": "Pieter van Everdingen",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_Iron_Fence_-_20200225_PvE_(Q3896297).jpg",
+            "alt": "Vano de piedra visto desde dentro: reja de hierro con rombos abajo y barrotes en abanico arriba, con luz y vegetación al otro lado.",
+            "caption": "Vista interior en 2020. Los aros y radios son compatibles con la reja del acceso alto oeste (zona 08) fotografiada desde fuera en la memoria de 2023. No se asigna a un aditus inferior ni se acredita su estado tras las obras de 2026.",
+            "adaptation": "Versión reducida en WebP, sin recorte ni retoque. Se mantiene la licencia."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la reja desde fuera · acceso alto oeste (zona 08)",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LhTT7AhH9rBTAdM2oBjLZhzZdPHVuhvmXAT8S7xmF8rNEICiQcz82zD6f9KpuMBs1HxIZysegCvMkRg4GFXIaSgl%2B3Wj9xNe5QAHnsLPSArVTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=40",
+            "note": "Memoria del proyecto registrada en octubre de 2023, p. 35 (PDF 40). La foto inferior muestra el abanico y el aro detrás de la antigua pasarela. No es una foto posterior a las obras de 2026."
+          },
           {
             "label": "Ver la planta y los dibujos de Almagro",
             "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
@@ -3804,6 +3843,17 @@
       "locator": "marzo de 2026 · foto 150297480",
       "accessed": "2026-12-12",
       "note": "La foto de marzo de 2026 muestra una red bajo la bóveda y puntos de luz cálida y lateral más fría. La ficha de la ruta no identifica el número del vomitorio."
+    },
+    {
+      "id": "teatro-d01-reja-oeste-08",
+      "title": "Reja de la boca alta oeste · memoria, p. 35",
+      "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LhTT7AhH9rBTAdM2oBjLZhzZdPHVuhvmXAT8S7xmF8rNEICiQcz82zD6f9KpuMBs1HxIZysegCvMkRg4GFXIaSgl%2B3Wj9xNe5QAHnsLPSArVTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=40",
+      "note": "La foto exterior de la pasarela antigua, inferior de la zona 08, muestra el abanico en el arco. Expediente 2081859X; memoria registrada en octubre de 2023. No documenta el estado final de 2026.",
+      "author": "Javier Hidalgo Mora",
+      "year": 2023,
+      "type": "memoria de proyecto · foto documental",
+      "locator": "p. 35 (PDF 40), foto inferior",
+      "accessed": "2026-12-12"
     }
   ],
   "methodology": [
