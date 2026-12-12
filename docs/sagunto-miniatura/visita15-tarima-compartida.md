@@ -1,0 +1,9 @@
+# Teatro Romano: acabado compartido de la tarima contemporánea
+
+![Comparativa acotada de la tarima del Simulador](../../dist/assets/visitas/theatre/fotos/tarima-acabado-compartido.webp)
+
+La [vista junto a la orchestra](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjc5h3RrzANzDRH3AdAw4vMbrU_NSn_qRPcWwYchEcD39TUO6tryj8R_6MOfhocFBrVbqoaavMU-CMxzSRnjePrzHBPMhAALpCNbdJlpgQNCYEOmyCLwELB5CsMdIQSJ_EjznOeNWusgfUgcv44Xt_9gpjqq4w_kUAsMFICEOrHXIjfnLgcsM7tVGRcsl8/s1100/543-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg) permite distinguir el plano de madera del frente bajo, la piedra del borde y los peldaños. La foto, publicada en junio de 2026 y sin fecha exacta de toma, no permite inventariar todas las juntas ni medir el ancho de cada tabla. El Simulador aplicaba tiras que atravesaban el tablero de delante a atrás. El Atlas ya usaba una lectura de madera oscura con cursos paralelos a la escena. Ahora ambos usan el mismo patrón generado en código, sin copiar la fotografía. Si el navegador no puede generar la textura, se conserva un tono de madera.
+
+La tarima principal de 44 × 6,4 m y las tres piezas junto a las exedras mantienen la cota de modelo +1,20 y sus dimensiones. Se retiran solo las 148 tiras decorativas del Simulador, sin tocar el paso o el frente escénico. La plataforma de hormigón de 1970 y los dos modos temporales permanecen separados.
+
+**Pruebas acotadas.** Coinciden los cuatro componentes y sus posiciones entre los dos renderizadores. En Chrome, la textura de 512 × 512 se ha generado en ventana y en un worker con los mismos píxeles; el aspecto anterior del Atlas se conserva, con diferencia media inferior a un valor de canal de 8 bits. Comparativa WebGL del componente aislado y fototeca local a 390 y 980 px. Sin actualización del Site.

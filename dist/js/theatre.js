@@ -1,5 +1,6 @@
 import {makeTheatrePassageFloorTexture} from './theatre-passage-floor.js';
 import {makeTheatreOrchestraSurface} from './theatre-orchestra-surface.js';
+import {makeTheatreStageTimber} from './theatre-stage-timber.js';
 import {appendTheatreCanopyLattice,appendTheatreCanopyCrossing} from './theatre-canopy-lattice.js';
 import * as THREE from '../assets/vendor/three.core.js';
 import {rearEndRecesses,appendRearEndRecessBacks} from './theatre-rear-end-recesses.js';
@@ -142,32 +143,6 @@ function stoneTexture(kind='masonry'){
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;return texture;
 }
 // End grain and seams are generated, not sampled from the archive photo.
-function stageTimberTexture(){
- const canvas=document.createElement('canvas'),size=512;
- canvas.width=canvas.height=size;
- const ctx=canvas.getContext('2d'),rows=23,dy=size/rows;
- const seamless=(x,y,w,h)=>{ctx.fillRect(x,y,w,h);if(x+w>size)ctx.fillRect(x-size,y,w,h);};
- ctx.fillStyle='#3e2926';ctx.fillRect(0,0,size,size);
- for(let i=0;i<rows;i++){
-  const y=i*dy,seed=602+i*311,joints=3;
-  const start=noise(seed+13)*size,w1=114+70*noise(seed+76),w2=119+72*noise(seed+11);
-  const cuts=[0,w1,w1+w2,size];
-  for(let n=0;n<joints;n++){
-   const k=seed+29*n,c=noise(k+62),width=cuts[n+1]-cuts[n],x=(start+cuts[n])%size;
-   ctx.fillStyle='hsl('+(11+c*8)+', '+(28+c*8)+'%, '+(24+c*7)+'%)';
-   seamless(x,y+.9,width-.75,dy-1.6);
-   ctx.fillStyle='rgba(194,130,97,.13)';
-   seamless(x+.4,y+1,width-1.6,.68);
-  }
-  for(let j=0;j<68;j++){
-   const k=seed+17*j,x=noise(k+80)*size;
-   ctx.fillStyle=j%3?'rgba(246,192,146,.07)':'rgba(36,21,21,.14)';
-   seamless(x,y+2+noise(k+8)*(dy-4),9+noise(k+45)*103,.28+noise(k+89)*.54);
-  }
- }
- const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
- tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=4;return tex;
-}
 // Own procedural finish for the ashlar seen from Carrer Vell (D01 p.35).
 // Colour and individual stones are interpretive; no pixels copied.
 function outerCaveaStoneTexture(){
@@ -302,11 +277,11 @@ class Batch{
  }
  raw(key,p,tint=1,polarRadius=0,surfaceUV=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius,surfaceUV);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:vaultCourseTexture(),stageTimber:stageTimberTexture(),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture()},materials=[];
+  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:vaultCourseTexture(),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture()},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?.014:kind==='passageFloor'?.012:kind==='orchestraSurface'?.010:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?.014:kind==='passageFloor'?.012:kind==='orchestraSurface'?.010:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;
