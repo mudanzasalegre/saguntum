@@ -235,14 +235,41 @@
         "cronologia-2013",
         "archivo-obras-xix",
         "foto-laurent-1870",
-        "foto-ricsol-2022"
+        "foto-ricsol-2022",
+        "foto-panorama-castell-2014-mike"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
       "coordinateMethod": "Foco aproximado sobre cartografía y planta publicada; no levantamiento topográfico.",
       "osmIds": [],
       "order": 1,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/castillo/fotos/panorama-castell-2014-mike.webp",
+            "width": 1440,
+            "height": 477,
+            "kind": "archive",
+            "dateLabel": "29 de julio de 2014",
+            "author": "Mike1979 Russia",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Panorama.jpg",
+            "alt": "Panorámica con recintos escalonados, lienzos de muralla y pinos en la ladera.",
+            "caption": "Panorámica de 2014: la cresta sube por escalones y los distintos recintos no forman una sola muralla a la misma altura. El primer término incluye parte de la Plaça d’Armes.",
+            "adaptation": "Conversión a WebP de 1440 × 477, sin recorte ni retoque. Se mantiene la licencia."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Castillo desde uno de sus patios · Jean Laurent, 1870",
+            "url": "https://commons.wikimedia.org/wiki/File:1870._El_castillo_visto_desde_uno_de_sus_patios.jpg",
+            "note": "Fotografía histórica en Wikimedia Commons. Compara los volúmenes del siglo XIX con la panorámica de 2014; no son dos tomas desde el mismo punto."
+          }
+        ]
+      }
     },
     {
       "id": "acceso",
@@ -422,7 +449,8 @@
         "foto-castillo-foro-2020-van-everdingen",
         "icv-valencia-rgb-2025",
         "segipsa-sagunt-2025",
-        "sagunt-plenary-2025-11-06"
+        "sagunt-plenary-2025-11-06",
+        "foto-foro-terrazas-2014-mike"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -460,6 +488,20 @@
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
             "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/foro-terrazas-2014-mike.webp",
+            "width": 1000,
+            "height": 667,
+            "kind": "archive",
+            "dateLabel": "29 de julio de 2014",
+            "author": "Mike1979 Russia",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_03.jpg",
+            "alt": "Cimientos y muros bajos en la plaza del foro, con un edificio porticado y defensas de la cresta al fondo.",
+            "caption": "Vista de 2014 para comparar el escalonamiento de la plaza. Los muros bajos del primer plano no deben confundirse con el edificio porticado posterior que se ve detrás.",
+            "adaptation": "Conversión a WebP de 1000 × 667, sin recorte ni retoque. Se mantiene la licencia."
           }
         ],
         "archiveLinks": [
@@ -1476,7 +1518,9 @@
         "arse-obras-2019",
         "civera-cisternas-2007",
         "foto-conejera-qoan-2009",
-        "icv-conejera-2022-2025"
+        "icv-conejera-2022-2025",
+        "foto-conejera-mirador-2014-mike",
+        "foto-conejera-pie-muros-2014-mike"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -1502,6 +1546,34 @@
             "alt": "Vista del Teatro Romano entre pinos, con la ladera y la Ciudadela del castillo al fondo, desde la Conejera.",
             "caption": "Vista desde la Conejera en 2009. El Teatro aparece en primer término y la Ciudadela domina la ladera. La fotografía no muestra la cisterna.",
             "adaptation": "Conversión a WebP de 864 × 648, sin recorte ni retoque. La copia mantiene la licencia del original."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/conejera-mirador-2014-mike.webp",
+            "width": 1000,
+            "height": 667,
+            "kind": "archive",
+            "dateLabel": "29 de julio de 2014",
+            "author": "Mike1979 Russia",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_de_la_Conillera_03.jpg",
+            "alt": "Vista elevada de la Conejera con la roca, el camino pedregoso y los muros de contención y terrazas.",
+            "caption": "En 2014 se distinguían la roca aflorante, el camino de gravilla y los planos de tierra separados por muros. La toma no identifica las dos piezas circulares ni una bajada al aljibe.",
+            "adaptation": "Conversión a WebP de 1000 × 667, sin recorte ni retoque. Se mantiene la licencia."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/conejera-pie-muros-2014-mike.webp",
+            "width": 1000,
+            "height": 667,
+            "kind": "archive",
+            "dateLabel": "29 de julio de 2014",
+            "author": "Mike1979 Russia",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_de_la_Conillera_05.jpg",
+            "alt": "Tierra clara, hierba seca, un árbol y muros de piedra a varias alturas en el recinto.",
+            "caption": "Foto a pie de 2014: el suelo no es uniforme. Se alternan tierra clara, vegetación baja y piedra al descubierto junto a muros de distinto acabado. No sirve para medir las cotas actuales.",
+            "adaptation": "Conversión a WebP de 1000 × 667, sin recorte ni retoque. Se mantiene la licencia."
           }
         ],
         "archiveLinks": [
@@ -3576,6 +3648,50 @@
       "accessed": "2026-12-12",
       "locator": "ETRS89 / UTM 30N: E733568,43 N4395462,35 y E733586,25 N4395467,86; contrastados con ortofotos ICV RGB 2022 y 2024.",
       "note": "Las dos formas circulares visibles no prueban una conexión con la cisterna de Nueve Pilares."
+    },
+    {
+      "id": "foto-panorama-castell-2014-mike",
+      "title": "Castell de Sagunt Panorama",
+      "author": "Mike1979 Russia",
+      "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Panorama.jpg",
+      "type": "fotografía de autor",
+      "year": 2014,
+      "accessed": "2026-12-12",
+      "locator": "29 de julio de 2014",
+      "note": "Panorámica de 2014: la cresta sube por escalones y los distintos recintos no forman una sola muralla a la misma altura. El primer término incluye parte de la Plaça d’Armes."
+    },
+    {
+      "id": "foto-foro-terrazas-2014-mike",
+      "title": "Plaça d’Armes y terraza del foro",
+      "author": "Mike1979 Russia",
+      "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_03.jpg",
+      "type": "fotografía de autor",
+      "year": 2014,
+      "accessed": "2026-12-12",
+      "locator": "29 de julio de 2014",
+      "note": "Vista de 2014 para comparar el escalonamiento de la plaza. Los muros bajos del primer plano no deben confundirse con el edificio porticado posterior que se ve detrás."
+    },
+    {
+      "id": "foto-conejera-mirador-2014-mike",
+      "title": "Conejera desde la roca y sus terrazas",
+      "author": "Mike1979 Russia",
+      "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_de_la_Conillera_03.jpg",
+      "type": "fotografía de autor",
+      "year": 2014,
+      "accessed": "2026-12-12",
+      "locator": "29 de julio de 2014",
+      "note": "En 2014 se distinguían la roca aflorante, el camino de gravilla y los planos de tierra separados por muros. La toma no identifica las dos piezas circulares ni una bajada al aljibe."
+    },
+    {
+      "id": "foto-conejera-pie-muros-2014-mike",
+      "title": "Conejera a pie · fábrica y terreno",
+      "author": "Mike1979 Russia",
+      "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_de_la_Conillera_05.jpg",
+      "type": "fotografía de autor",
+      "year": 2014,
+      "accessed": "2026-12-12",
+      "locator": "29 de julio de 2014",
+      "note": "Foto a pie de 2014: el suelo no es uniforme. Se alternan tierra clara, vegetación baja y piedra al descubierto junto a muros de distinto acabado. No sirve para medir las cotas actuales."
     }
   ],
   "methodology": [
