@@ -354,7 +354,7 @@
         }
       ],
       "lookFor": "Compara la plaza abierta con los fondos excavados y los muros que sostienen sus bordes. Las piezas agrupadas junto a la curia ayudan a leer el lugar sin confundirlas con edificios completos.",
-      "modelNote": "Los niveles relativos se ajustan visualmente a planos y fotografías. No son cotas arqueológicas medidas. La plaza antigua, sus pórticos y su pavimento íntegro no se restituyen.",
+      "modelNote": "Los niveles relativos se ajustan visualmente a planos y fotografías. No son cotas arqueológicas medidas. La plaza antigua, sus pórticos y su pavimento íntegro no se restituyen. El recorrido de grava y su borde de metal pertenecen a la intervención contemporánea. Su traza visible se contrasta con la ortofoto del ICV de 2025; no sustituye los muros excavados ni certifica la accesibilidad de la visita.",
       "sourceIds": [
         "foro-terrazas-1998",
         "plan-director-2000",
@@ -363,7 +363,10 @@
         "foto-ricsol-2022",
         "foto-foro-2013",
         "foto-castillo-foro-2009-qoan",
-        "foto-castillo-foro-2020-van-everdingen"
+        "foto-castillo-foro-2020-van-everdingen",
+        "icv-valencia-rgb-2025",
+        "segipsa-sagunt-2025",
+        "sagunt-plenary-2025-11-06"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -408,6 +411,11 @@
             "label": "Excavaciones de González Simancas (años treinta)",
             "url": "https://dialnet.unirioja.es/descarga/articulo/5239230.pdf#page=5",
             "note": "Archivo Municipal de Sagunto, reproducida en la fig. 1, p. 13. El artículo es de 2015."
+          },
+          {
+            "label": "Fotografía del firme actual de la plaza de Armas",
+            "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-6-scaled.jpg",
+            "note": "Galería de obra de SEGIPSA. Se distinguen el árido, el borde del camino y los restos de la plaza. No constan el día de la toma ni las cotas."
           }
         ]
       }
@@ -3001,6 +3009,39 @@
       "year": 2014,
       "locator": "29 de julio de 2014 · CC BY-SA 3.0",
       "note": "La cara de Armas antes de la intervención de 2017: se distinguen los dos óculos, el perfil superior y el arco al fondo del paso. No muestra la otra cara del portal. Reducción y conversión a WebP, sin recorte. Misma licencia.",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "icv-valencia-rgb-2025",
+      "title": "Ortofoto de Valencia de 2025, RGB, hoja del Castillo de Sagunt",
+      "author": "Institut Cartogràfic Valencià",
+      "url": "https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+      "locator": "WMS 2025PVAL0015_RGB · Plaza de Armas",
+      "type": "ortofoto actual",
+      "year": 2025,
+      "note": "Último tramo visible entre la entrada de Armas, la esquina del foso de excavación y Almenara; no documenta cotas ni grosor del borde.",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "segipsa-sagunt-2025",
+      "title": "Consolidación y restauración del Castillo de Sagunto",
+      "author": "SEGIPSA / IPCE",
+      "url": "https://www.segipsa.es/proyecto/consolidacion-y-restauracion-del-castillo-de-sagunto/",
+      "locator": "Galería de obra, fotografía 6",
+      "type": "memoria de intervención y fotografía",
+      "year": 2025,
+      "note": "Foto del itinerario de grava, la perfilería clara, los frentes excavados y la Puerta de Almenara. Año de publicación, no fecha comprobada de toma.",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "sagunt-plenary-2025-11-06",
+      "title": "Pleno de Sagunto sobre los acabados ejecutados en el Castillo",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://aytosagunto.es/es/actualidad/2025-11-10-el-ayuntamiento-de-sagunto-pide-que-se-finalicen-las-obras-en-el-castillo-conforme-a-lo-establecido-en-la-autorizacion-patrimonial-y-arqueologica/",
+      "locator": "Acuerdo de 6 de noviembre de 2025",
+      "type": "documentación municipal",
+      "year": 2025,
+      "note": "Describe grava de canto rodado y bastidores con lámina metálica, distinguibles de los materiales del proyecto autorizado.",
       "accessed": "2026-12-12"
     }
   ],
