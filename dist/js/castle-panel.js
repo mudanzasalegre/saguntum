@@ -18,7 +18,8 @@ export function renderStopPhotoCollection(gallery) {
     Number.isInteger(p.height) && p.height > 0 && p.height <= 2400 &&
     typeof p.alt === 'string' && p.alt.trim() &&
     typeof p.author === 'string' && p.author.trim() &&
-    Boolean(p.dateLabel && p.caption && p.license && safeUrl(p.licenseUrl) !== '#' && safeUrl(p.url) !== '#');
+    Boolean(p.dateLabel && p.caption && safeUrl(p.url) !== '#' &&
+      (p.kind === 'diagram' || (p.license && safeUrl(p.licenseUrl) !== '#')));
   const photos = Array.isArray(gallery?.photos) ? gallery.photos.filter(cleanPhoto) : [];
   const links = Array.isArray(gallery?.archiveLinks) ? gallery.archiveLinks.filter(item => item?.label && safeUrl(item.url) !== '#') : [];
   if (!photos.length && !links.length) return '';
@@ -27,12 +28,16 @@ export function renderStopPhotoCollection(gallery) {
     '" target="_blank" rel="noopener noreferrer" aria-label="' + esc('Ampliar. ' + item.alt) +
     '"><img loading="lazy" decoding="async" src="' + esc(item.src) + '" width="' + item.width + '" height="' + item.height +
     '" alt="' + esc(item.alt) + '"></a><figcaption><strong>' + esc(item.dateLabel) + ' · ' + esc(item.author) + '</strong><br>' +
-    esc(item.caption) + '<br>' + external('Ver original',item.url) + ' · ' + external(item.license,item.licenseUrl) +
+    esc(item.caption) + '<br>' + (item.kind === 'diagram' ? external('Consultar la fuente del esquema',item.url) :
+    external('Ver original',item.url) + ' · ' + external(item.license,item.licenseUrl)) +
     (item.adaptation ? ' · ' + esc(item.adaptation) : '') + '</figcaption></figure>';
   const group=(title,rows)=>rows.length ? '<h3>' + title + '</h3>' + rows.map(photo).join('') : '';
-  return '<details class="visit-artifact-gallery visit-photo-collection"><summary><strong>Fotografías de esta parada</strong>' +
+  const diagrams=photos.filter(p=>p.kind==='diagram');
+  const title=diagrams.length?'Imágenes de esta parada':'Fotografías de esta parada';
+  return '<details class="visit-artifact-gallery visit-photo-collection"><summary><strong>'+title+'</strong>' +
     (photos.length ? ' · ' + photos.length : '') + '</summary>' +
-    group('Vistas documentales',photos.filter(p=>p.kind!=='archive')) + group('Fotografía de archivo',photos.filter(p=>p.kind==='archive')) +
+    group('Esquemas',diagrams) + group('Vistas documentales',photos.filter(p=>p.kind!=='archive'&&p.kind!=='diagram')) +
+    group('Fotografía de archivo',photos.filter(p=>p.kind==='archive')) +
     (links.length ? '<h3>Más imágenes en sus archivos</h3><ul>' + links.map(item=>'<li>' + external(item.label,item.url) +
       (item.note ? ' · ' + esc(item.note) : '') + '</li>').join('') + '</ul>' : '') + '</details>';
 }

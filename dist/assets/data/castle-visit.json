@@ -1509,8 +1509,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Entre la terraza norte y la explanada, una franja clara de piedra sigue el borde de la loma. Aparte, en la terraza, se ven dos anillos de borde claro y centro oscuro. La vista hacia el Teatro y la Ciudadela sitúa el recinto.",
-      "modelNote": "La franja de piedra se modela pegada a la pendiente. Su trazado se reconoce en dos ortofotos y el pequeño resalte es sólo visual. No es un camino ni un muro reconstruido. Los dos anillos reproducen rasgos visibles en tres ortofotos: su altura se estima y siguen sin confirmarse su función, profundidad o relación con la cisterna. La maqueta no abre un acceso subterráneo.",
+      "lookFor": "Entre la terraza norte y la explanada, una franja clara de piedra sigue el borde de la loma. Aparte, en la terraza, se ven dos anillos de borde claro y centro oscuro. La vista hacia el Teatro y la Ciudadela sitúa el recinto. Abre el esquema de esta parada para distinguir el orden de los nueve pilares de los dos anillos de la superficie.",
+      "modelNote": "La franja de piedra se modela pegada a la pendiente. Su trazado se reconoce en dos ortofotos y el pequeño resalte es sólo visual. No es un camino ni un muro reconstruido. Los dos anillos reproducen rasgos visibles en tres ortofotos: su altura se estima y siguen sin confirmarse su función, profundidad o relación con la cisterna. La maqueta no abre un acceso subterráneo. La planta y el corte 3D se muestran como un esquema en la galería. No fijan la altura de la cubierta respecto de la terraza.",
       "sourceIds": [
         "plan-director-2000",
         "spain-castillo",
@@ -1534,6 +1534,18 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castillo/fotos/conejera-nueve-pilares-lectura.webp",
+            "width": 1440,
+            "height": 1010,
+            "dateLabel": "Esquema 3D",
+            "author": "Saguntum · lectura a partir de Manuel Civera",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=29",
+            "alt": "Planta trapezoidal de 18,56 y 18,72 metros de largo por 14,52 de ancho, con nueve apoyos en tres filas y un corte 3D de las arcadas.",
+            "caption": "La planta distingue los nueve apoyos, las arcadas de 3,27 m y las galerías de 4,45 m. La vista deja los pilares a la vista sin restituir la cubierta completa. Es una lectura independiente del terreno, no una toma del interior ni una indicación de acceso.",
+            "adaptation": "Lámina original del proyecto a partir de las cotas publicadas en Arse 41 (2007); no reproduce la fotografía ni el croquis."
+          },
           {
             "src": "./assets/visitas/castillo/fotos/conejera-2009.webp",
             "width": 864,
