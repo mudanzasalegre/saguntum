@@ -647,13 +647,14 @@
         }
       ],
       "lookFor": "Sigue una fila hasta su encuentro con el flanco rugoso. Compara también el canto de los asientos con los peldaños de la escalera radial.",
-      "modelNote": "La separación entre revestimiento claro y fábrica rugosa se aproxima a las fotografías. Los límites de cada reparación y el desgaste de cada piedra no se han levantado individualmente. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta.",
+      "modelNote": "La separación entre revestimiento claro y fábrica rugosa se aproxima a las fotografías. Los límites de cada reparación y el desgaste de cada piedra no se han levantado individualmente. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta. El paso curvo revestido de piedra clara gana juntas de losa en la superficie. El despiece es interpretativo; el ancho, los niveles, el borde y el itinerario no se cambian.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-portaceli-1993",
         "teatro-foto-1969",
         "teatro-foto-2014",
-        "teatro-fotos-turisme"
+        "teatro-fotos-turisme",
+        "teatro-gradas-orchestra-2011-joanbanjo"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -674,6 +675,20 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/cavea-desde-orchestra-2011.webp",
+            "width": 1050,
+            "height": 774,
+            "kind": "archive",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Graderia_del_teatre_rom%C3%A0_de_Sagunt_des_de_l%27orquestra.JPG",
+            "alt": "Las primeras filas y el graderío rehabilitado vistos desde la orchestra, con escaleras radiales y dos bandas claras bajo las barandillas.",
+            "caption": "Vista desde la orchestra. Los cambios de nivel se leen en las bandas claras bajo las barandillas y las juntas de las losas. Es una toma de 2011, anterior a las obras de accesos más recientes.",
+            "adaptation": "Versión reducida en WebP, sin recorte ni retoque. Se mantiene la licencia."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/cavea-1969-villafruela.webp",
             "width": 925,
@@ -761,13 +776,14 @@
         }
       ],
       "lookFor": "Sigue la escalera radial hasta el corredor horizontal. Compara la continuidad de los asientos claros con las interrupciones y los flancos de fábrica conservada.",
-      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta.",
+      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta. El paso curvo revestido de piedra clara gana juntas de losa en la superficie. El despiece es interpretativo; el ancho, los niveles, el borde y el itinerario no se cambian.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-almagro-1979",
         "teatro-foto-2014",
         "teatro-comparativa-cavea-1989",
-        "teatro-cercha-memoria-foto"
+        "teatro-cercha-memoria-foto",
+        "teatro-gradas-pasillo-2011-joanbanjo"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -788,6 +804,20 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/cavea-pasillo-curvo-2011.webp",
+            "width": 707,
+            "height": 980,
+            "kind": "archive",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Graderia_del_teatre_rom%C3%A0_de_Sagunt,_Camp_de_Morvedre,_Pa%C3%ADs_Valenci%C3%A0.JPG",
+            "alt": "Pasillo de losas claras entre los asientos curvos de piedra y una barandilla; al fondo, escaleras radiales y huecos oscuros.",
+            "caption": "El paso curvo tiene losas pálidas y juntas transversales visibles junto al borde de la barandilla. La foto no da medidas ni confirma el estado de cada tramo tras 2026.",
+            "adaptation": "Versión reducida en WebP, sin recorte ni retoque. Se mantiene la licencia."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/cavea-1969-villafruela.webp",
             "width": 925,
@@ -3710,6 +3740,28 @@
       "locator": "p. 53 impresa · «Honores y distinciones»",
       "accessed": "2026-12-12",
       "note": "La crónica transcribe la inscripción fechada en 1951 y recoge el homenaje municipal. Su referencia al castillo no identifica el punto exacto del teatro que muestra la fotografía de 2020."
+    },
+    {
+      "id": "teatro-gradas-orchestra-2011-joanbanjo",
+      "title": "El graderío del Teatro visto desde la orchestra",
+      "author": "Joanbanjo",
+      "year": 2011,
+      "url": "https://commons.wikimedia.org/wiki/File:Graderia_del_teatre_rom%C3%A0_de_Sagunt_des_de_l%27orquestra.JPG",
+      "type": "fotografía de autor",
+      "locator": "8 de enero de 2011",
+      "accessed": "2026-12-12",
+      "note": "Vista desde la orchestra. Los cambios de nivel se leen en las bandas claras bajo las barandillas y las juntas de las losas. Es una toma de 2011, anterior a las obras de accesos más recientes."
+    },
+    {
+      "id": "teatro-gradas-pasillo-2011-joanbanjo",
+      "title": "Juntas del paso curvo de las gradas rehabilitadas",
+      "author": "Joanbanjo",
+      "year": 2011,
+      "url": "https://commons.wikimedia.org/wiki/File:Graderia_del_teatre_rom%C3%A0_de_Sagunt,_Camp_de_Morvedre,_Pa%C3%ADs_Valenci%C3%A0.JPG",
+      "type": "fotografía de autor",
+      "locator": "8 de enero de 2011",
+      "accessed": "2026-12-12",
+      "note": "El paso curvo tiene losas pálidas y juntas transversales visibles junto al borde de la barandilla. La foto no da medidas ni confirma el estado de cada tramo tras 2026."
     }
   ],
   "methodology": [

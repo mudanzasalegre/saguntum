@@ -412,7 +412,12 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  // Walking ledges retain the same radial spacing as the seating; they are not
  // abstract decorative stripes around an otherwise solid bowl.
  for(const[o,r0,r1,y0,y1]of[[orders[0],17,18,3.85,4.55],[orders[1],24.5,25.65,8.05,9.15],[orders[2],33.5,34.7,13.55,14.35]]){
-  for(const[a,z,modern]of[[.012,o.pale[0],false],[...o.pale,true],[o.pale[1],PI-.012,false]])arc(b,K(o.id,modern?'contemporary':'mixed',modern?'paving':'masonry'),r0,r1,y0,y1,a,z,Math.ceil((z-a)*r1),modern?.96:.87);
+  for(const[a,z,modern]of[[.012,o.pale[0],false],[...o.pale,true],[o.pale[1],PI-.012,false]]){
+   // The two lower pale passages have readable slab joints in the photographs.
+   // Change their finish only, not the walkable bands or the upper ledge.
+   const slabs=modern&&r0<=24.5;
+   arc(b,K(o.id,modern?'contemporary':'mixed',slabs?'caveaSlab':modern?'paving':'masonry'),r0,r1,y0,y1,a,z,Math.ceil((z-a)*r1),modern?.96:.87,[0,0],false,slabs?seatingUV(r0,y1,350+r0):0);
+  }
   railArc(b,K(o.id,'contemporary','rail'),r0+.08,y1,o.pale[0],o.pale[1]);
  }
  qa.vomitoriaFinish={source:'Teatro de Sagunto · Joanbanjo (2011) y Pieter van Everdingen (2020)',surface:'intrados readable from the void, joints in longitudinal courses',dimensionsUnchanged:true,individualPhotographStationsUnconfirmed:true};
