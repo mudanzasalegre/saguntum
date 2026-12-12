@@ -17,7 +17,7 @@ export const PRE_REFORM_MUSEUM_FRONT=Object.freeze({
  edge:[3,0],orientationConfidence:'inferred from relief, orthophoto and photograph',
  door:{at:.50,width:1.26,height:2.46,depth:.40},
  slits:[.08,.22,.355,.50,.65,.79],slotWidth:1.20,slotHeight:.13,slotDrop:.73,
- terraceDepth:1.76,retainingDrop:2.08,railHeight:.94,exactDimensions:false,interiorDocumented:false
+ terraceDepth:1.76,retainingDrop:2.08,railHeight:.94,capBand:.125,bedJoint:.035,exactDimensions:false,interiorDocumented:false
 });
 export function museumFrontFrame(){
  const [a,b]=PRE_REFORM_MUSEUM_FRONT.edge.map(i=>PRE_REFORM_MUSEUM.roof[i]),dx=b[0]-a[0],dz=b[1]-a[1],width=Math.hypot(dx,dz);
@@ -122,7 +122,7 @@ function front(g,lo,hi,materials){
  const door=[D.door.at*width-D.door.width/2,D.door.at*width+D.door.width/2,lo,lo+D.door.height,D.door.depth];
  const slits=D.slits.map(t=>[t*width-D.slotWidth/2,t*width+D.slotWidth/2,hi-D.slotDrop-D.slotHeight,hi-D.slotDrop,.17]);
  const cuts=[door,...slits],Xs=[0,width,...cuts.flatMap(([l,r])=>[l,r])].sort((a,b)=>a-b),Ys=[...new Set([lo,hi,...cuts.flatMap(([, ,bot,top])=>[bot,top])])].sort((a,b)=>a-b);
- const face=newFace(),returns=newFace(),shadow=newFace(), coping=newFace(), terrace=newFace(),support=newFace(),upperFrames=newFace();
+ const face=newFace(),returns=newFace(),shadow=newFace(), coping=newFace(), terrace=newFace(),support=newFace(),capBand=newFace(),bedJoint=newFace(),upperFrames=newFace();
  const f=(dest,x0,x1,y0,y1,v=0)=>add(dest,P(x0,y0,v),P(x1,y0,v),P(x1,y1,v),P(x0,y1,v),[[x0/4.6,y0/4.6],[x1/4.6,y0/4.6],[x1/4.6,y1/4.6],[x0/4.6,y1/4.6]]);
  for(let j=0;j<Ys.length-1;j++)for(let i=0;i<Xs.length-1;i++){
   const [a,b]=Xs.slice(i,i+2),[y,h]=Ys.slice(j,j+2),m=(a+b)*.5,n=(y+h)*.5;
@@ -160,7 +160,12 @@ function front(g,lo,hi,materials){
  mesh(g,upperFrames,materials.reveal,'recercos altos conservados en la fotografía');
  const o=D.terraceDepth;
  add(terrace,P(0,lo,0),P(0,lo,o),P(width,lo,o),P(width,lo,0));
- f(support,0,width,lo-D.retainingDrop,lo,o);
+ // Pale coping and its thin bed joint are visible below the balusters
+ // in the Llueca photograph. Keep this front coplanar with the old
+ // retaining face; the heights are visual estimates, not measured courses.
+ f(support,0,width,lo-D.retainingDrop,lo-D.capBand-D.bedJoint,o);
+ f(bedJoint,0,width,lo-D.capBand-D.bedJoint,lo-D.capBand,o);
+ f(capBand,0,width,lo-D.capBand,lo,o);
  add(support,P(0,lo-D.retainingDrop,0),P(0,lo-D.retainingDrop,o),P(0,lo,o),P(0,lo,0),[[0,0],[o/4.6,0],[o/4.6,.45],[0,.45]]);
  add(support,P(width,lo-D.retainingDrop,o),P(width,lo-D.retainingDrop,0),P(width,lo,0),P(width,lo,o),[[0,0],[o/4.6,0],[o/4.6,.45],[0,.45]]);
  const frontRail=newFace(),v=o-.11,top=lo+D.railHeight;
@@ -176,6 +181,8 @@ function front(g,lo,hi,materials){
  mesh(g,coping,materials.trim,'cornisa corrida de la fachada');
  mesh(g,terrace,materials.deck,'terraza elevada en el frente');
  mesh(g,support,materials.retaining,'frente del muro de la terraza');
+ mesh(g,capBand,materials.capBand,'remate claro al pie de la baranda');
+ mesh(g,bedJoint,materials.bedJoint,'junta bajo el remate de la terraza');
  mesh(g,gate,materials.metal,'reja de la puerta, imagen de archivo');
  mesh(g,frontRail,materials.metal,'baranda frontal de la terraza, imagen de archivo');
 }
@@ -231,7 +238,10 @@ export function createPreReformTheatreMuseum(){
  if(map)wall.addEventListener('dispose',()=>map.dispose());
  const retaining=new T.MeshStandardMaterial({color:foundationMap?'#f0e9db':'#c5bdac',map:foundationMap,bumpMap:foundationMap,bumpScale:.009,roughness:1,side:T.DoubleSide});
  if(foundationMap)retaining.addEventListener('dispose',()=>foundationMap.dispose());
- const materials={wall,retaining,reveal:new T.MeshStandardMaterial({color:'#aaa08c',roughness:1,side:T.DoubleSide}),trim:new T.MeshStandardMaterial({color:'#c6beae',roughness:1,side:T.DoubleSide}),
+ const materials={wall,retaining,
+  capBand:new T.MeshStandardMaterial({color:'#d4cebf',roughness:.96,side:T.DoubleSide}),
+  bedJoint:new T.MeshStandardMaterial({color:'#7a7467',roughness:1,side:T.DoubleSide}),
+  reveal:new T.MeshStandardMaterial({color:'#aaa08c',roughness:1,side:T.DoubleSide}),trim:new T.MeshStandardMaterial({color:'#c6beae',roughness:1,side:T.DoubleSide}),
   depth:new T.MeshStandardMaterial({color:'#47433d',roughness:1,side:T.DoubleSide}),deck:new T.MeshStandardMaterial({color:'#c2b9a3',roughness:1,side:T.DoubleSide}),
   metal:new T.MeshStandardMaterial({color:'#4c4a43',roughness:.7,metalness:.18}),
   courtGlass:new T.MeshStandardMaterial({color:'#4e5651',roughness:.62,metalness:.12,side:T.DoubleSide}),
