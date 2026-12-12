@@ -41,13 +41,62 @@ export function createPreReformTheatreForecourt(){
  const mesh=planeMesh(arena,.025,mat,'orquesta y anteplano de la escena, antes de 1990');
  mesh.castShadow=false;return mesh;
 }
+export const PRE_REFORM_CONCRETE_FINISH=Object.freeze({
+ reference:'Dossier UV, p. 6; Fundación Arquia, p. 6; Memoria Prósopon 2007, p. 82',
+ note:'Interpretation of the pale slab and its visible concrete lip. Shadows, exact joints, edge equipment and colour are not surveyed.'
+});
+const hash=(x,y,n)=>{
+ const v=Math.sin(x*147.03+y*179.13+n*63.21)*43758.546;
+ return v-Math.floor(v);
+};
+// Repeatable band-limited noise for ordinary concrete, not an aerial
+// projection. Seams, stains, shadows and stones in photos are not traced.
+export function preReformConcreteTexture(lip=false){
+ const n=128,pixels=new Uint8Array(n*n*4),smooth=t=>t*t*(3-2*t);
+ function field(x,y,period,seed){
+  const u=x*period/n,v=y*period/n,i=Math.floor(u),j=Math.floor(v),t=smooth(u-i),f=smooth(v-j);
+  const a=hash(i%period,j%period,seed),b=hash((i+1)%period,j%period,seed);
+  const c=hash(i%period,(j+1)%period,seed),d=hash((i+1)%period,(j+1)%period,seed);
+  return ((a+(b-a)*t)*(1-f)+(c+(d-c)*t)*f)-.5;
+ }
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const i=4*(y*n+x),base=lip?216:226;
+  const mottling=31*field(x,y,7,5)+18*field(x,y,18,12)+14*field(x,y,48,8)+12*(hash(x,y,3)-.5);
+  const tone=Math.max(0,Math.min(255,Math.round(base+mottling)));
+  pixels[i]=tone;pixels[i+1]=Math.max(0,tone-1);pixels[i+2]=Math.max(0,tone-3);pixels[i+3]=255;
+ }
+ const texture=new THREE.DataTexture(pixels,n,n,THREE.RGBAFormat);
+ texture.name=lip?'Hormigón de 1970 · canto':'Hormigón de 1970 · superficie';
+ texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+ texture.magFilter=THREE.LinearFilter;
+ texture.minFilter=THREE.LinearMipmapLinearFilter;
+ texture.generateMipmaps=true;texture.colorSpace=THREE.SRGBColorSpace;texture.needsUpdate=true;
+ return texture;
+}
+function stageUv(mesh,lip=false){
+ const {position:pos,normal}=mesh.geometry.attributes,uv=[];
+ for(let i=0;i<pos.count;i++){
+  const x=pos.getX(i)+mesh.position.x,y=pos.getY(i)+mesh.position.y,z=pos.getZ(i)+mesh.position.z;
+  // Unchanged plane and world-space scale for the treads and deck. The
+  // thin vertical lip has its own projection rather than crushed x/z UVs.
+  const vertical=lip||Math.abs(normal.getY(i))<.5;
+  const u=lip?x+z*.91:vertical&&Math.abs(normal.getX(i))>.5?z:x;
+  uv.push(u*.41,vertical?y*.57:z*.41);
+ }
+ mesh.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ return mesh;
+}
 export function createPreReformTheatreStage(){
  const design=PRE_REFORM_STAGE,g=new THREE.Group(),deckY=design.deckY;
  g.name='Teatro anterior a 1990 · escena documentada';
- const slab=new THREE.MeshStandardMaterial({color:'#bbb6a9',roughness:.98,side:THREE.DoubleSide});
+ const deckFinish=preReformConcreteTexture(),lipFinish=preReformConcreteTexture(true);
+ const slab=new THREE.MeshStandardMaterial({color:'#d7d4cb',roughness:.98,map:deckFinish,side:THREE.DoubleSide});
+ const concreteLip=new THREE.MeshStandardMaterial({color:'#c1bdb0',roughness:1,map:lipFinish,side:THREE.DoubleSide});
  const edge=new THREE.MeshStandardMaterial({color:'#858173',roughness:1,side:THREE.DoubleSide});
- const deck=planeMesh(design.outline,deckY,slab,'tablero de hormigón de 1970');
- const fascia=faceBand(design.outline,deckY,deckY-.21,edge,'canto del tablero');
+ slab.addEventListener('dispose',()=>deckFinish.dispose());
+ concreteLip.addEventListener('dispose',()=>lipFinish.dispose());
+ const deck=stageUv(planeMesh(design.outline,deckY,slab,'tablero de hormigón de 1970'));
+ const fascia=stageUv(faceBand(design.outline,deckY,deckY-.21,concreteLip,'canto del tablero'),true);
  const front=faceBand([design.outline[0],design.outline[1]],deckY-.21,-.12,edge,'frente bajo de la escena',false);
  g.add(deck,fascia,front);
  const rearSupport=new THREE.MeshStandardMaterial({color:'#827a6b',roughness:1,side:THREE.DoubleSide});
@@ -80,7 +129,7 @@ export function createPreReformTheatreStage(){
   const depth=(step.front-step.back)/step.treads,z=step.front-(i+.5)*depth;
   const top=(i+1)*deckY/step.treads,h=top+.03;
   const m=name(new THREE.Mesh(new THREE.BoxGeometry(step.right-step.left,h,depth),slab),'escalón del tablero '+(i+1));
-  m.position.set((step.left+step.right)/2,top-h/2,z);g.add(m);
+  m.position.set((step.left+step.right)/2,top-h/2,z);g.add(stageUv(m));
  }
  // No hypothetical 1990 excavated foundations in view, no new walkable
  // layer in the modern simulator. This group is a documented first piece.

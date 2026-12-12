@@ -1256,7 +1256,7 @@
         }
       ],
       "lookFor": "Distingue la tarima, las tres curvas bajas del frente y la madera visible bajo la cubierta. Desde arriba se aprecia la pendiente de su superficie clara.",
-      "modelNote": "El modelo representa la tarima y cubierta contemporáneas. El proyecto usa +1,20 para el escenario respecto a su datum; esta cota no demuestra la altura del tablado romano.",
+      "modelNote": "El modelo representa la tarima y cubierta contemporáneas. El proyecto usa +1,20 para el escenario respecto a su datum; esta cota no demuestra la altura del tablado romano. En «Antes de la reforma», el hormigón de la plataforma de 1970 y su canto claro se distinguen del muro de mampostería. Es una interpretación fotográfica: no se proyectan sombras de las imágenes ni se añaden barandillas o piezas escénicas de fecha y forma inciertas.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-proyecto-1993",
@@ -1295,6 +1295,18 @@
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
             "kind": "reference"
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/teatro-tablero-1970-contraste.webp",
+            "width": 1400,
+            "height": 842,
+            "dateLabel": "Comparación 3D · Antes de la reforma",
+            "author": "Saguntum",
+            "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
+            "alt": "Comparación del tablero histórico antes y después de distinguir la superficie y el canto claro del hormigón.",
+            "caption": "El canto claro se separa de la mampostería bajo el tablero de 1970. Se comparan dos versiones del modelo anterior a 1990; no es una fotografía ni la tarima actual.",
+            "adaptation": "Lámina propia de la geometría del Atlas y el Simulador. Textura generada, sin reutilizar las fotos."
           }
         ],
         "archiveLinks": [
@@ -1307,6 +1319,16 @@
             "label": "Ver las vistas institucionales del teatro",
             "url": "https://www.comunitatvalenciana.com/es/valencia/sagunt-sagunto/monumentos/teatro-romano",
             "note": "Galería de Turisme Comunitat Valenciana. Fecha de toma no publicada."
+          },
+          {
+            "label": "Ver la plataforma de 1970 antes de la reforma",
+            "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
+            "note": "Universitat de València, dossier de visita, p. 6. La foto en blanco y negro distingue tablero y trasera de piedra; la fecha exacta de la toma no consta."
+          },
+          {
+            "label": "Consultar una vista en color anterior a la reforma",
+            "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
+            "note": "Prósopon, Memoria 2007, p. 82. El tablero aparece claro en el borde de la escena. El encuadre no confirma la altura, trazado ni carácter permanente de los elementos del borde."
           }
         ]
       }
@@ -2865,6 +2887,16 @@
       "label": "Dos fotos y memoria de las obras de Ferrant · Fundación Arquia",
       "url": "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6",
       "note": "La ficha reúne dos fotos de antes de la reforma de 1990 y resume las obras de Ferrant: muros y bóvedas, gradas de la media cávea y fábrica próxima al aditus este. La página no fecha de forma individual las dos tomas; se enlaza, no se reproduce."
+    },
+    {
+      "label": "Ver la plataforma de 1970 antes de la reforma",
+      "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
+      "note": "Universitat de València, dossier de visita, p. 6. La foto en blanco y negro distingue tablero y trasera de piedra; la fecha exacta de la toma no consta."
+    },
+    {
+      "label": "Consultar una vista en color anterior a la reforma",
+      "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
+      "note": "Prósopon, Memoria 2007, p. 82. El tablero aparece claro en el borde de la escena. El encuadre no confirma la altura, trazado ni carácter permanente de los elementos del borde."
     }
   ]
 }
