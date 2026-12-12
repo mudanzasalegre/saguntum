@@ -2559,7 +2559,7 @@
         }
       ],
       "lookFor": "Sigue los cambios de altura de la muralla. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela. Hacia el Teatro, diferencia la cubierta rojiza del Centro de Visitantes y el antiguo acceso en la muralla.",
-      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. El modelo conserva la planta y un rojizo aproximado. El paño oscuro de poniente queda en la foto de 2025: no hay una vista posterior que confirme si sigue ahí. Ni la maqueta ni el archivo indican qué paso está abierto hoy. La lámina reconstruye solo una lectura local de los paramentos norte y este del basamento republicano excavado, sin abrir la puerta medieval ni reproducir la altura perdida de la torre.",
+      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. El modelo conserva la planta y un rojizo aproximado. El paño oscuro de poniente queda en la foto de 2025: no hay una vista posterior que confirme si sigue ahí. Ni la maqueta ni el archivo indican qué paso está abierto hoy. La lámina reconstruye solo una lectura local de los paramentos norte y este del basamento republicano excavado, sin abrir la puerta medieval ni reproducir la altura perdida de la torre. El arco antiguo se localiza aproximadamente al oeste de la cubierta del Centro de Visitantes. Los dos alzados de archivo no describen el estado actual de la hoja de la puerta.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -2569,7 +2569,9 @@
         "estudiantes-cubierta-reapertura-2026",
         "estudiantes-casva-2025",
         "estudiantes-exposicion-2022",
-        "estudiantes-pascual-aranegui-1993"
+        "estudiantes-pascual-aranegui-1993",
+        "estudiantes-ricsol-puerta-2000-2016",
+        "estudiantes-osm-enlace-rampa"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -2608,23 +2610,49 @@
             "alt": "Maqueta aislada del basamento romano: dos muros visibles forman un ángulo; la planta continúa en líneas discontinuas.",
             "caption": "Basamento de la torre republicana bajo la torre medieval. Norte y este se muestran con el escalonamiento aproximado que registró la excavación. La línea discontinua indica el perímetro, no un muro recreado ni un acceso.",
             "adaptation": "Maqueta interpretativa en coordenadas locales; no se han utilizado imágenes de la publicación como textura."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/estudiantes-puerta-2000-2016.webp",
+            "width": 1010,
+            "height": 570,
+            "kind": "diagram",
+            "author": "SAGUNTUM · Atlas vivo, a partir de las fotos de Ricsol",
+            "dateLabel": "Archivo de 2000 y 2016",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-66.jpg",
+            "alt": "Comparativa de dos maquetas de la puerta medieval: cierre con vano rectangular en 2000 y arco con hoja de madera en 2016.",
+            "caption": "No es una puerta distinta. Los dos encuadres reproducen aproximadamente el cierre y ventanuco de la foto de 2000, y el arco visible con hoja de madera de la foto de 2016. No describen su estado de apertura actual.",
+            "adaptation": "Maquetas locales: la anchura del arco se toma del informe de 1993. Las fotos externas no se han usado como textura."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/estudiantes-puerta-localizacion.webp",
+            "width": 890,
+            "height": 459,
+            "kind": "diagram",
+            "author": "SAGUNTUM · Atlas vivo, sobre ortofoto del Institut Cartogràfic Valencià",
+            "dateLabel": "Ortofoto de primavera de 2025",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "license": "CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "alt": "Ortofoto con la puerta antigua al oeste del Centro de Visitantes.",
+            "caption": "El punto aproximado se sitúa donde la rampa encuentra el lienzo, al oeste de la cubierta del Centro de Visitantes. No es una indicación de acceso habilitado.",
+            "adaptation": "Ortofoto ICV CC BY, con anotaciones de posición orientativas sobre OpenStreetMap."
           }
         ],
         "archiveLinks": [
           {
-            "label": "La posible puerta medieval del lienzo norte · 2000",
+            "label": "Puerta medieval con el vano estrechado · 2000",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-67.jpg",
-            "note": "Fortificaciones de España (Ricsol). Fecha indicada en el pie de la galería. El umbral aparece antes de la rehabilitación."
+            "note": "Ricsol. El arco amplio sigue definiendo el frente; el cierre contiene un vano rectangular y un ventanuco. Fecha según el pie del archivo."
           },
           {
-            "label": "El mismo arco después de la rehabilitación · 2016",
+            "label": "El mismo arco, ya rehabilitado · 2016",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-66.jpg",
-            "note": "Fortificaciones de España (Ricsol). Fecha indicada en el pie de la galería. Se distinguen las obras y el acceso de ese momento, no su estado de apertura actual."
+            "note": "Ricsol. Se distinguen el arco, la hoja de madera y el remate claro. No se toma la valla de la foto ni la posición de la hoja como detalle permanente."
           },
           {
-            "label": "Los quiebros de la muralla de Estudiantes",
+            "label": "Vista oblicua · puerta, rampa y centro",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-65.jpg",
-            "note": "Fortificaciones de España (Ricsol). Galería publicada en 2022; fecha de toma no confirmada. Vista de conjunto del lienzo septentrional y sus salientes."
+            "note": "Ricsol. La galería se publicó en 2022; fecha de toma no confirmada. Se distingue el arco en el encuentro con la rampa delante del centro."
           },
           {
             "label": "Abrir la ortofoto original del acceso norte",
@@ -4105,6 +4133,27 @@
       "accessed": "2026-12-12",
       "locator": "SAGVNTVM 26, pp. 189, 191–193, figuras 2–5 y lámina I.",
       "note": "Lados mayores orientados al norte y al sur, muros de 1,60 m y apoyo sobre roca con zapatas ensanchadas. El basamento se distingue de la torre y puerta medievales y de las intervenciones posteriores."
+    },
+    {
+      "id": "estudiantes-ricsol-puerta-2000-2016",
+      "title": "Dos fotografías del umbral medieval y vista de relación con el centro",
+      "author": "Fortificaciones de España · Ricsol",
+      "type": "fotografías de archivo",
+      "year": 2022,
+      "accessed": "2026-12-12",
+      "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-65.jpg",
+      "locator": "Galería de Sagunto, fotos 65, 66 y 67; pies 2000 y 2016 en las dos últimas.",
+      "note": "Autoriza comparar dos estados del frente, no deducir la profundidad del paso, el uso ni la apertura actual."
+    },
+    {
+      "id": "estudiantes-osm-enlace-rampa",
+      "title": "Encuentro cartográfico de la rampa y el lienzo",
+      "author": "Colaboradores de OpenStreetMap",
+      "type": "cartografía de referencia",
+      "accessed": "2026-12-12",
+      "url": "https://www.openstreetmap.org/way/733215288",
+      "locator": "Way 733215288 y caminos 203325144 / 733224021; cruce orientativo E 733356,2 / N 4395385,1.",
+      "note": "Se usa como referencia, contrastada con ortofoto y vista oblicua. No es la coordenada levantada del ojo del arco ni un itinerario recomendado."
     }
   ],
   "methodology": [
