@@ -1793,7 +1793,8 @@
         "teatro-foto-2015",
         "teatro-comparativa-cavea-1989",
         "teatro-prosopon-panorama-preobra",
-        "teatro-museo-1952-llueca"
+        "teatro-museo-1952-llueca",
+        "teatro-ferrant-fundacion-arquia"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1897,6 +1898,11 @@
             "label": "Fotografía de mediados de los años 80 · figura 4.2",
             "url": "https://doi.org/10.4324/9781003323662-5",
             "note": "Arxiu Històric de la Comunitat Valenciana, recogida por Manuel López Segura. Sirve de contraste a la silueta previa al cuerpo escénico actual; no es un alzado medido."
+          },
+          {
+            "label": "Dos fotos y memoria de las obras de Ferrant · Fundación Arquia",
+            "url": "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6",
+            "note": "La ficha reúne dos fotos de antes de la reforma de 1990 y resume las obras de Ferrant: muros y bóvedas, gradas de la media cávea y fábrica próxima al aditus este. La página no fecha de forma individual las dos tomas; se enlaza, no se reproduce."
           }
         ]
       }
@@ -2739,6 +2745,16 @@
       "type": "fotografía de autor",
       "locator": "8 de enero de 2011",
       "note": "Salida al graderío en 2011. Complementa la vista interior: en este punto hay escalones de piedra y una boca más estrecha hacia la sombra. No se asigna a una boca numerada."
+    },
+    {
+      "id": "teatro-ferrant-fundacion-arquia",
+      "title": "El Teatro Romano de Sagunto. Intervenciones en el edificio y adecuación de su entorno",
+      "author": "Pepa Cortés Cotino, Mónica Ibáñez Paricio e Inés Llop Martínez",
+      "url": "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6",
+      "type": "memoria con fotografía histórica",
+      "accessed": "2026-12-12",
+      "locator": "Fundación Arquia · p. 6 del PDF",
+      "note": "La ficha reúne dos fotos de antes de la reforma de 1990 y resume las obras de Ferrant: muros y bóvedas, gradas de la media cávea y fábrica próxima al aditus este. La página no fecha de forma individual las dos tomas; se enlaza, no se reproduce."
     }
   ],
   "methodology": [
@@ -2817,6 +2833,11 @@
       "label": "Plano original de las cloacas · Almagro, planta 5",
       "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_06",
       "note": "AA-013_06, 1:200."
+    },
+    {
+      "label": "Dos fotos y memoria de las obras de Ferrant · Fundación Arquia",
+      "url": "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6",
+      "note": "La ficha reúne dos fotos de antes de la reforma de 1990 y resume las obras de Ferrant: muros y bóvedas, gradas de la media cávea y fábrica próxima al aditus este. La página no fecha de forma individual las dos tomas; se enlaza, no se reproduce."
     }
   ]
 }
