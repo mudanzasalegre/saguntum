@@ -47,7 +47,8 @@ export function renderStopCompanion(stop, monumentId = 'castle') {
   const nav=localNav+renderStopRelatedPlaces(stop);
   const gallery = stop.gallery;
   if (gallery?.variant === 'phototheque-v1') return nav + renderStopPhotoCollection(gallery);
-  if (!gallery?.photos?.length) return nav;
+  const archive = monumentId === 'castle' ? renderStopPhotoCollection({archiveLinks:gallery?.archiveLinks}) : '';
+  if (!gallery?.photos?.length) return nav + archive;
   const external = (label, url) => '<a href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>';
   const photo = item => '<figure class="visit-diagram visit-artifact-photo"><a href="' + esc(item.src) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc('Ampliar. ' + item.alt) + '"><img loading="lazy" decoding="async" src="' + esc(item.src) +
     '" width="' + esc(item.width) + '" height="' + esc(item.height) + '" alt="' + esc(item.alt) + '"></a><figcaption>' + esc(item.caption) +
@@ -57,14 +58,14 @@ export function renderStopCompanion(stop, monumentId = 'castle') {
     (others.length ? '<details><summary>' + esc(gallery.moreLabel || 'Ver más fotografías') + '</summary>' + others.map(photo).join('') + '</details>' : '') +
     (gallery.credit ? '<p class="visit-photo-credit">' + esc(gallery.credit) + '</p></section>' :
     '<p class="visit-photo-credit">' + esc(gallery.creditPrefix || 'Fotografías de') + ' ' + external(gallery.author, gallery.authorUrl) + ' · ' +
-    external(gallery.license, gallery.licenseUrl) + '. ' + esc(gallery.adaptation || 'Copias reducidas en WebP.') + '</p></section>');
+    external(gallery.license, gallery.licenseUrl) + '. ' + esc(gallery.adaptation || 'Copias reducidas en WebP.') + '</p></section>') + archive;
 }
 
 export function createCastleVisit(options) {
   return createMonumentVisit({...options, monumentId:'castle', monumentLabel:'CASTILLO DE SAGUNTO'});
 }
 
-export function createMonumentVisit({element, data, monumentId='castle', monumentLabel='CASTILLO DE SAGUNTO', onSelect, onNear, onMap, onReading, onSource, onSection, onPresentation, onEraFocus, onRefectorioDetail}) {
+export function createMonumentVisit({element, data, monumentId='castle', monumentLabel='CASTILLO DE SAGUNTO', onSelect, onNear, onMap, onReading, onSource, onSection, onPresentation, onEraFocus}) {
   const scope = /^[a-z][a-z0-9-]*$/.test(monumentId) ? monumentId : 'castle';
   const isCastle = scope === 'castle', storageKey = 'saguntum.' + scope + '.visited.v1';
   const regionsLabel = data.regionsLabel || (isCastle ? 'recintos' : 'ámbitos');
@@ -75,7 +76,6 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
   const timelineNote = data.timelineIntroduction || (isCastle ? 'Las épocas explican las transformaciones del cerro. La maqueta interpreta el conjunto conservado.' : 'La cronología relaciona el teatro romano, sus transformaciones y las intervenciones contemporáneas. La maqueta interpreta el conjunto conservado.');
   const tabId = id => scope + '-tab-' + id, contentId = scope + '-tab-content';
   const stops = data.stops || [], regions = data.regions || [], sources = new Map((data.sources || []).map(s => [s.id, s]));
-  let detailView=false;
   let tab = 'visit', active = false, selected = null, ready = false, readingMode = 'materials', near = false, sectionOpen = false, complete = false, presentationMode = 'current';
   const presentationModes = (data.presentationModes || []).filter(mode => ['current','historical'].includes(mode.id));
   const visited = new Set(), validIds = new Set(stops.map(s => s.id));
@@ -120,8 +120,6 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
     return '<article class="castle-current"><div class="castle-progress"><span>' + progress + '</span><span>' + visited.size + (visited.size === 1 ? ' explorada' : ' exploradas') + '</span></div><div class="castle-visit-actions"><button class="secondary-button" data-castle-prev' + (index === 0 || stop.stationNumber === 1 ? ' disabled' : '') + '>Anterior</button><button class="text-button" data-castle-overview>' + esc(overviewLabel) + '</button><button class="primary-button small" data-castle-next>' + (index === stops.length - 1 ? 'Terminar' : 'Siguiente') + '</button></div>' +
       '<p class="castle-stop-kicker">' + esc([region?.name, visitPeriodLabel(stop.period)].filter(Boolean).join(' · ')) + '</p><h2 class="castle-stop-title" tabindex="-1">' + esc(stop.title) + '</h2><p class="castle-stop-intro">' + esc(stop.intro) + '</p>' +
       '<div class="castle-visit-actions"><button class="secondary-button" data-castle-near aria-pressed="' + near + '"' + (!ready ? ' disabled title="La vista tridimensional requiere WebGL"' : '') + '>' + (near ? esc(stop.farLabel||'Ver el conjunto') : esc(stop.nearLabel||'Acercar al detalle')) + '</button><button class="text-button" data-castle-map>Situar en el plano</button></div>' +
-      (isCastle && stop.id === 'puerta-san-fernando' && typeof onRefectorioDetail === 'function' ?
-        '<div class="castle-visit-actions"><button class="secondary-button" data-refectorio-detail aria-pressed="' + detailView + '"' + (!ready ? ' disabled title="La vista tridimensional requiere WebGL"' : '') + '>' + (detailView ? 'Volver a la vista anterior' : 'Ver el grabado de la jamba') + '</button></div>' : '') +
       (scope === 'theatre' && presentationMode === 'historical' ? '' : renderStopCompanion(stop, scope)) +
       '<div class="castle-facts">' + facts.map(f => '<section class="castle-fact">' + (f.title ? '<h3>' + esc(f.title) + '</h3>' : '') + '<p>' + esc(f.text) + '</p><div class="castle-fact-meta"><span class="castle-evidence-badge">' + esc(certainty(f.confidence)) + '</span>' + sourceButtons(f.sourceIds) + '</div></section>').join('') + '</div>' +
       (stop.diagram ? '<figure class="visit-diagram"><img alt="'+esc(stop.diagram.alt)+'" src="'+esc(stop.diagram.src)+'"></figure>' : '') +
@@ -188,7 +186,6 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
     else if (button.hasAttribute('data-castle-next')) { const index = stops.findIndex(s => s.id === selected); if (index >= stops.length - 1) { complete = true; onSelect(null); } else choose(stops[index + 1]?.id); }
     else if (button.hasAttribute('data-castle-map')) onMap();
     else if (button.hasAttribute('data-castle-near')) onNear();
-    else if (button.hasAttribute('data-refectorio-detail') && typeof onRefectorioDetail === 'function') onRefectorioDetail();
     else if (button.dataset.castleReading) onReading(button.dataset.castleReading);
     else if (button.dataset.visitPresentation && typeof onPresentation === 'function') onPresentation(button.dataset.visitPresentation);
     else if (button.hasAttribute('data-visit-section') && typeof onSection === 'function') onSection(!sectionOpen);
@@ -202,7 +199,7 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
   });
   return {
     setState(next) {
-      const changed = selected !== next.stopId; detailView=!!next.detailView;
+      const changed = selected !== next.stopId;
       active = !!next.active; selected = validIds.has(next.stopId) ? next.stopId : null; ready = !!next.ready; readingMode = next.readingMode || 'materials'; near = !!next.near; sectionOpen = !!next.sectionOpen; presentationMode = next.presentationMode === 'historical' ? 'historical' : 'current';
       if (selected) { visited.add(selected); persist(); }
       if (changed) tab = 'visit';

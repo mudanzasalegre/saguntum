@@ -28,7 +28,6 @@ import {surfacePhotoMetrics,setTerrainAppearance} from './territory-surface-phot
 import {terrainMap} from './territory-map.js';
 import {createCanopy} from './territory-canopy.js';
 import {setTerritoryWeather,weatherState} from './territory-realism.js';
-import {REFECTORIO_STOP,refectorioMark,refectorioMarkView} from './castle-refectorio-view.js';
 import {guidedTourPanel} from './territory-tour-panel.js';
 import {modelId} from './territory-heritage-models.js';
 import {cameraNearPlane} from './camera-depth.js';
@@ -58,7 +57,7 @@ export async function openSimulator({atlasMode=false}={}){
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
   const theatreGuideData=await documentData('theatre-visit');
   const theatreGalleries=new Map(theatreGuideData.stops.map(s=>[s.id,s.gallery]));
-  const castleGalleries=new Map((await documentData('castle-visit')).stops.filter(s=>s.gallery?.variant==='phototheque-v1').map(s=>[s.id,s.gallery]));
+  const castleGalleries=new Map((await documentData('castle-visit')).stops.filter(s=>(s.gallery?.variant==='phototheque-v1'||s.gallery?.archiveLinks?.length)).map(s=>[s.id,s.gallery]));
   const relatedByStop=new Map((await companionGuides).flatMap(g=>(g?.stops||[]).filter(s=>Array.isArray(s.relatedPlaces)).map(s=>[s.id,s])));
   for(const p of places){
     p.guide??=guides[p.id];
@@ -69,7 +68,6 @@ export async function openSimulator({atlasMode=false}={}){
   const zones=[{...sag,name:'Sagunto histórico',short:'Sagunto'},{...port,name:'Puerto de Sagunto',short:'Puerto'},{...grau,name:'Grau Vell',short:'Grau Vell'}].map(p=>({...p,zone:true}));
   const core={x:(sag.x+port.x)/2,z:(sag.z+grau.z)/2,anchors:zones,range:Math.max(6100,Math.hypot(port.x-sag.x,grau.z-sag.z)*.94)};
   let nav,buildings,network,heritage,atmosphere,renderer,canopy,tourPanel,selected=null,historical=false;
-  let refectorioDetail=false;
   let focus2D={...core},budget=1,hour=15,markerButtons=[];
   let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null,theatreAditusReturn=null,theatreDrainReturn=null;
   const theatreSectionSource='https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_10';
@@ -292,33 +290,12 @@ export async function openSimulator({atlasMode=false}={}){
     url.hash=selected?(atlasMode?'':'simulador/')+$('visit').hash.slice(1):(atlasMode?'atlas':'simulador');
     if(url.hash!==location.hash)history[replace?'replaceState':'pushState'](null,'',url);updateAtlasLinks();
   }
-  function updateRefectorioControl(){
-    const button=$('refectorio-detail');
-    const shown=selected?.id==='castle'&&activeStop?.id===REFECTORIO_STOP;
-    button.hidden=!shown;if(!shown)return;
-    const available=!!nav&&!document.body.classList.contains('map-only')&&flags.heritage&&!!refectorioMark(heritage?.group);
-    button.disabled=!available&&!refectorioDetail;
-    button.title=available?'':'La vista se activa cuando se carga la puerta en 3D';
-    button.setAttribute('aria-pressed',String(refectorioDetail));
-    button.textContent=refectorioDetail?'Volver a la parada':'Ver el grabado de la jamba';
-  }
-  $('refectorio-detail').onclick=()=>{
-    if(selected?.id!=='castle'||activeStop?.id!==REFECTORIO_STOP||!nav)return;
-    if(refectorioDetail){refectorioDetail=false;framePlace(selected,true,true);}
-    else{
-      const view=refectorioMarkView(T,refectorioMark(heritage?.group),innerWidth/Math.max(1,innerHeight));
-      if(!view)return;
-      tourPanel?.close('selection',false);refectorioDetail=true;nav.frame(view.target,view.eye,view.fov,true,true);
-    }
-    updateRefectorioControl();
-  };
   function clear(refresh=true){
-    refectorioDetail=false;
     clearTheatreEra(false);
     if(historical)heritage?.setHistorical(selected.id,false);selected=null;activeStop=null;historical=false;
     status.stop=null;status.stopIndex=0;status.stopCount=0;status.presentationMode=null;
     if(refresh){heritage?.setVisitStop(null,null);map.setVisit(null);nav?.leaveVisit();}
-    $('location').hidden=true;status.selected=null;showTheatreControls();updateRefectorioControl();if(refresh&&presentationReady)applyPresentation();
+    $('location').hidden=true;status.selected=null;showTheatreControls();if(refresh&&presentationReady)applyPresentation();
   }
   function placePose(p,sample){
     if(!sample){
@@ -331,7 +308,7 @@ export async function openSimulator({atlasMode=false}={}){
     const vector=([x,y,z])=>{const v=local.world(x,z);return new T.Vector3(v.x,y+dy,v.z);};
     return {target:vector(sample.target),eye:vector(sample.eye),fov:sample.fov};
   }
-  function framePlace(p,move,instant=false){
+  function framePlace(p,move){
     const views=frames[p.id],which=exterior?views?.exterior:views;
     const sample=which?.[innerWidth/innerHeight<.85?'portrait':'wide'];
     $('frame').hidden=!nav||(!activeStop&&!views?.exterior);
@@ -342,8 +319,8 @@ export async function openSimulator({atlasMode=false}={}){
       const frame=cameras[p.id]?.[activeStop.id];
       if(frame){
         const pose=stopCamera(activeStop,p,{heightAt,project,aspect:innerWidth/innerHeight,frame});
-        nav.frame(pose.target,pose.eye,pose.fov,instant,true);
-      }else nav.flyTo(activeStop.x,activeStop.z,65,instant);
+        nav.frame(pose.target,pose.eye,pose.fov,false,true);
+      }else nav.flyTo(activeStop.x,activeStop.z,65);
       return;
     }
     if(!sample){nav.flyTo(p.x,p.z,100);return;}
@@ -391,7 +368,7 @@ export async function openSimulator({atlasMode=false}={}){
       $('history').hidden=circus?wholeCircus:!p.historical||!!activeStop;$('history').textContent=circus?'Ver el circo completo':'Reconstrucción histórica';
       $('era').hidden=!['historical','cut'].includes(phase);
       $('era').textContent=phase==='historical'?'Reconstrucción histórica · '+(p.historical?.period||'Interpretación del Atlas'):'Sección de la visita';
-      $('location').hidden=false;showTheatreControls();updateRefectorioControl();
+      $('location').hidden=false;showTheatreControls();
     }
     if(presentationReady)applyPresentation();update2D();
   }
@@ -774,7 +751,6 @@ export async function openSimulator({atlasMode=false}={}){
     const measuredSpeed=camera.position.distanceTo(previousEye)/Math.max(.001,ms/1000);
     speed=T.MathUtils.lerp(speed,measuredSpeed,1-Math.exp(-dt*7));previousEye.copy(camera.position);
     if(now-lastUpdate>180){
-      if(selected?.id==='castle'&&activeStop?.id===REFECTORIO_STOP)updateRefectorioControl();
       const lead=previousFocus?.mode===nav.mode?movementLead(near.x,near.z,near.x-previousFocus.x,near.z-previousFocus.z,
         (now-lastUpdate)/1000,nav.mode,budget,detail.range,detail.range-previousFocus.range,mobile):null;
       previousFocus={x:near.x,z:near.z,range:detail.range,mode:nav.mode};

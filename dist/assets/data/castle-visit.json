@@ -1867,7 +1867,19 @@
             "url": "https://commons.wikimedia.org/wiki/File:Inscripci%C3%B3n_funeraria_de_Lucio_Bebio_Pardo.jpg"
           }
         ],
-        "moreLabel": "Ver el detalle de Verano y la placa de Déutero"
+        "moreLabel": "Ver el detalle de Verano y la placa de Déutero",
+        "archiveLinks": [
+          {
+            "label": "Nave del Antiquarium · enero de 2018",
+            "url": "https://s0.wklcdn.com/image_1/43512/21984231/13874313.400x300.jpg",
+            "note": "TRIKINEITOR, Wikiloc. Luz de la ventana al fondo y los soportes del eje central."
+          },
+          {
+            "label": "Nave del Antiquarium · diciembre de 2021",
+            "url": "https://s0.wklcdn.com/image_43/1302911/90374013/59018286.400x300.jpg",
+            "note": "reydepikas, Wikiloc. Firme oscuro, bancos laterales e iluminación de la sala."
+          }
+        ]
       },
       "nearLabel": "Acercar la inscripción de Verano",
       "farLabel": "Volver a ver la nave"
@@ -1965,6 +1977,13 @@
             "caption": "El dibujo permite comparar las letras recogidas en la edición de 1852 con los fragmentos conservados.",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2023/10/INSCRIPCIONES-Y-ANTIGUEDADES-MORVEDRE.pdf#page=33",
             "sourceLabel": "Consultar la lámina completa"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "La hilera central de los túmulos · guía de 2023",
+            "url": "https://caminosdesefarad.com/wp-content/uploads/2023/05/Sagunto-Portugues.pdf#page=16",
+            "note": "Red de Juderías de España, pág. impresa 31. Fecha de toma no confirmada."
           }
         ]
       }

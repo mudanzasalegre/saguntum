@@ -71,7 +71,11 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
   const floorKey=key('gallery-floor');
   const vertex=(u,t)=>{
     const v=t*depth(u),edge=Math.min(v,depth(u)-v);
-    const ambient=.67+.26*Math.min(1,edge/1.45)+.075*Math.cos((u/length-.12)*Math.PI*2);
+    // Graphite floor with subdued daylight around the existing end windows.
+    // These are broad diffuse gradients, not painted copies of a photo or reflections.
+    const diffuse=Math.exp(-((u/length-.115)**2)/.011)+.66*Math.exp(-((u/length-.89)**2)/.013);
+    const aisle=Math.exp(-((t-.48)**2)/.049);
+    const ambient=.73+.15*Math.min(1,edge/1.45)+.23*diffuse*aisle;
     return {xyz:point([u,0,v]),ambient};
   };
   for(let i=0;i<48;i++)for(let j=0;j<12;j++){
@@ -179,7 +183,8 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     const u=(i+.55)*length/7,v=depth(u)*t,y=roofY(v)-.50;
     cylinder('iron',u,y+.14,v,.012,.012,.30,.9,6);
     cylinder('iron',u,y-.015,v,.10,.20,.12,.92);
-    cylinder('lamp-glaze',u,y-.083,v,.185,.18,.025,.99);
+    cylinder('iron',u,y-.081,v,.197,.191,.021,.84,20);
+    cylinder('lamp-glaze',u,y-.102,v,.183,.182,.021,.99,20);
   }
 
   component='antiquarium-coleccion';
