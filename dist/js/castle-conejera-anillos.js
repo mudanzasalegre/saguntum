@@ -5,7 +5,59 @@ export const CONEJERA_RIMS=[
  {id:'oeste',ll:[-.276692836243,39.6770767409045],radius:.94,inside:.345,height:.24},
  {id:'este',ll:[-.276483335984,39.6771214155811],radius:.84,inside:.306,height:.22}
 ];
+// Pale exposed band on the crown of the interior slope. Plan traced
+// on the 0.25 m PNOA tiles 6_-1/7_-1 and checked on the ICV 2025
+// layer as served at 0.5 m. No photographed shadow becomes geometry.
+export const CONEJERA_ROCK_LINE=Object.freeze([
+ Object.freeze([-0.27683820139,39.67670765451,0.65]),
+ Object.freeze([-0.27682174895,39.67677032728,0.77]),
+ Object.freeze([-0.27678119117,39.67682342598,0.89]),
+ Object.freeze([-0.27673946861,39.67687649734,1.00]),
+ Object.freeze([-0.27669075769,39.67692940467,1.02]),
+ Object.freeze([-0.27662260022,39.67697284721,1.12]),
+ Object.freeze([-0.27655515015,39.67699828950,0.79]),
+ Object.freeze([-0.27651392517,39.67700903293,0.57])
+]);
 const TAU=Math.PI*2;
+function rockBand({batch,keyFor,project,heightAt,qa,detail}){
+ const axis=CONEJERA_ROCK_LINE.map(([lon,lat,width])=>({...project(lon,lat),width}));
+ const across=[-1,-.60,-.16,.33,.68,1],shape=[.028,.105,.165,.135,.074,.028];
+ const out=[];
+ let length=0;
+ const levels=[];
+ for(let i=0;i<axis.length-1;i++){
+  const a=axis[i],b=axis[i+1],dx=b.x-a.x,dz=b.z-a.z,run=Math.hypot(dx,dz);
+  if(run<.001)continue;
+  const count=Math.ceil(run/(detail==='full'?.73:1.55));
+  const norm=(u,v)=>{const l=Math.hypot(v.x-u.x,v.z-u.z)||1;return [-(v.z-u.z)/l,(v.x-u.x)/l];};
+  const u=norm(axis[Math.max(0,i-1)],b),v=norm(a,axis[Math.min(axis.length-1,i+2)]);
+  for(let n=(i?1:0);n<=count;n++){
+   const t=n/count,k=length+run*t,x=a.x+dx*t,z=a.z+dz*t;
+   const wx=u[0]+(v[0]-u[0])*t,wz=u[1]+(v[1]-u[1])*t,w=Math.hypot(wx,wz)||1;
+   const width=(a.width+(b.width-a.width)*t)*(.93+.13*Math.sin(k*1.35)+.035*Math.cos(k*3.1));
+   const centerFade=Math.min(1,.24+k*.38,i===axis.length-2?.24+(1-t)*run*.36:1);
+   levels.push(across.map((j,m)=>{
+    const uneven=.025*Math.sin(k*2.7+m*3.91);
+    const s=j*width,px=x+wx/w*s,pz=z+wz/w*s;
+    const h=Math.max(.020,(shape[m]+uneven)*centerFade);
+    return [px,heightAt(px,pz)+h,pz];
+   }));
+  }
+  length+=run;
+ }
+ for(let i=1;i<levels.length;i++){
+  const a=levels[i-1],b=levels[i];
+  for(let j=1;j<across.length;j++){
+   const k=j-1,pts=[a[k],b[k],b[j],a[j]];
+   const tri=(u,v,w)=>{const n=(v[2]-u[2])*(w[0]-u[0])-(v[0]-u[0])*(w[2]-u[2]);out.push(...u,...(n>=0?v:w),...(n>=0?w:v));};
+   tri(pts[0],pts[1],pts[2]);tri(pts[0],pts[2],pts[3]);
+  }
+ }
+ if(out.length)batch.raw(keyFor('conejera','conejera-afloramiento','unknown','east-rock'),out,.99);
+ qa.conejeraExposedRock={planSupported:true,source:'PNOA 0.25 m and Atlas ICV 2025 0.5 m',lengthM:length,
+  facetedSurface:true,reliefMeasured:false,terrainCut:false,walkable:false};
+}
+
 export function buildConejeraRims({batch,keyFor,project,heightAt,qa,detail='full'}){
  const edge=[],inner=[],shade=[];
  const n=detail==='full'?28:20;
@@ -33,10 +85,11 @@ export function buildConejeraRims({batch,keyFor,project,heightAt,qa,detail='full
  }
  for(const [i,p] of parts.entries())batch.raw(keyFor('conejera','conejera-anillos','unknown',kinds[i]),p,i===0?1.00:i===1?.92:.76);
  qa.conejeraRims={documentedPlane:true,verticalEstimates:true,openCavity:false,rings:CONEJERA_RIMS};
+ rockBand({batch,keyFor,project,heightAt,qa,detail});
 }
 
 export function bindConejeraRims(group,initialHeightAt){
- const items=group.children.filter(o=>o.isMesh&&o.userData.component==='conejera-anillos').map(mesh=>{
+ const items=group.children.filter(o=>o.isMesh&&['conejera-anillos','conejera-afloramiento'].includes(o.userData.component)).map(mesh=>{
   const attr=mesh.geometry.attributes.position,y=[];
   for(let i=0;i<attr.count;i++)y.push(attr.getY(i)-initialHeightAt(attr.getX(i),attr.getZ(i)));
   return{mesh,attr,y};

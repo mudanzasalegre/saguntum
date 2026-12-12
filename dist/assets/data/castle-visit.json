@@ -1509,8 +1509,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "En el extremo norte, busca dos anillos de borde claro y centro oscuro. Más allá, la vista hacia el Teatro y la Ciudadela explica la posición de este recinto exterior.",
-      "modelNote": "Los dos anillos reproducen rasgos visibles en tres ortofotos. Su altura se estima; su función, profundidad y relación con la cisterna no se dan por confirmadas. La maqueta no abre un acceso subterráneo.",
+      "lookFor": "Entre la terraza norte y la explanada, una franja clara de piedra sigue el borde de la loma. Aparte, en la terraza, se ven dos anillos de borde claro y centro oscuro. La vista hacia el Teatro y la Ciudadela sitúa el recinto.",
+      "modelNote": "La franja de piedra se modela pegada a la pendiente. Su trazado se reconoce en dos ortofotos y el pequeño resalte es sólo visual. No es un camino ni un muro reconstruido. Los dos anillos reproducen rasgos visibles en tres ortofotos: su altura se estima y siguen sin confirmarse su función, profundidad o relación con la cisterna. La maqueta no abre un acceso subterráneo.",
       "sourceIds": [
         "plan-director-2000",
         "spain-castillo",
@@ -1520,7 +1520,8 @@
         "foto-conejera-qoan-2009",
         "icv-conejera-2022-2025",
         "foto-conejera-mirador-2014-mike",
-        "foto-conejera-pie-muros-2014-mike"
+        "foto-conejera-pie-muros-2014-mike",
+        "pnoa-conejera-alineacion"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -3692,6 +3693,16 @@
       "accessed": "2026-12-12",
       "locator": "29 de julio de 2014",
       "note": "Foto a pie de 2014: el suelo no es uniforme. Se alternan tierra clara, vegetación baja y piedra al descubierto junto a muros de distinto acabado. No sirve para medir las cotas actuales."
+    },
+    {
+      "id": "pnoa-conejera-alineacion",
+      "title": "Ortofoto del recinto de Conejera · PNOA",
+      "author": "IGN / CNIG",
+      "url": "https://pnoa.ign.es/pnoa-imagen/ortofotos-pnoa-maxima-actualidad",
+      "type": "ortofoto",
+      "accessed": "2026-12-12",
+      "locator": "Teselas 6_-1 y 7_-1 del paquete territorial a 0,25 m/píxel",
+      "note": "Para la huella se contrastan las teselas PNOA de 25 cm del Simulador y la ortofoto ICV del Atlas de 2025, servida a 50 cm. La franja coincide en planta; esos vuelos no miden el resalte de la piedra."
     }
   ],
   "methodology": [
