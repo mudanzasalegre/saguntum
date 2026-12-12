@@ -62,7 +62,7 @@ function* segments(group,heightAt,includeMesh=()=>true) {
   group.updateWorldMatrix(true,true);
   const meshes=[];
   group.traverseVisible(mesh=>{
-    if(mesh.isMesh&&!mesh.userData.territoryInstances&&!decoration.test(mesh.userData.materialKind||mesh.name)&&includeMesh(mesh))meshes.push(mesh);
+    if(mesh.isMesh&&!mesh.userData.territoryInstances&&!decoration.test(mesh.userData.materialKind||mesh.name)&&!mesh.userData.component?.startsWith('san-fernando-talud-')&&includeMesh(mesh))meshes.push(mesh);
   });
   let count=0;
   for(const mesh of meshes){

@@ -1,4 +1,5 @@
 import {splitSanFernandoRamp} from './castle-san-fernando-rampa.js';
+import {buildSanFernandoTalud} from './castle-san-fernando-talud.js';
 
 // Present west and south faces of San Fernando. OSM perimeter, IGN PNOA-MA,
 // Ricsol views 49, 55–60 and 74, and the published IPCE restoration photographs.
@@ -247,6 +248,8 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   }
   crown.dispose();
   report.surfaceTraces=exposedTraces.length;report.hatch=hatch;report.tree=treeLL;
+  const talud=buildSanFernandoTalud({batch,project,heightAt,key,detail});
+  report.talud={plants:talud.count,triangles:talud.triangles};
   qa.sanFernandoWest=report;
   return report;
 }
