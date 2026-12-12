@@ -437,7 +437,7 @@
         }
       ],
       "lookFor": "Compara la plaza abierta con los fondos excavados y los muros que sostienen sus bordes. Las piezas agrupadas junto a la curia ayudan a leer el lugar sin confundirlas con edificios completos. Tras la barandilla se ven trazas bajas y piedras aisladas. Los huecos entre ellas no dibujan estancias completas.",
-      "modelNote": "Los niveles relativos se ajustan visualmente a planos y fotografías. No son cotas arqueológicas medidas. La plaza antigua, sus pórticos y su pavimento íntegro no se restituyen. El recorrido de grava y su borde de metal pertenecen a la intervención contemporánea. Su traza visible se contrasta con la ortofoto del ICV de 2025; no sustituye los muros excavados ni certifica la accesibilidad de la visita. El atril y el tramo sur de la protección metálica se distinguen de los restos. La lámina de la aplicación recrea el soporte sin reproducir el texto ni las imágenes de la cartela. Las trazas del recinto central se muestran como restos visibles, sin darles una fecha, función o profundidad que las fuentes no acreditan.",
+      "modelNote": "Los niveles relativos se ajustan visualmente a planos y fotografías. No son cotas arqueológicas medidas. La plaza antigua, sus pórticos y su pavimento íntegro no se restituyen. El recorrido de grava y su borde de metal pertenecen a la intervención contemporánea. Su traza visible se contrasta con la ortofoto del ICV de 2025; no sustituye los muros excavados ni certifica la accesibilidad de la visita. El atril y el tramo sur de la protección metálica se distinguen de los restos. La lámina de la aplicación recrea el soporte sin reproducir el texto ni las imágenes de la cartela. Las trazas del recinto central se muestran como restos visibles, sin darles una fecha, función o profundidad que las fuentes no acreditan. La lámina de la fototeca muestra por separado el rellano exterior de la escalera, por debajo de los contrafuertes. El desnivel de entrada no está resuelto en la maqueta territorial; la lámina no es una ruta de visita.",
       "sourceIds": [
         "foro-terrazas-1998",
         "plan-director-2000",
@@ -450,7 +450,9 @@
         "icv-valencia-rgb-2025",
         "segipsa-sagunt-2025",
         "sagunt-plenary-2025-11-06",
-        "foto-foro-terrazas-2014-mike"
+        "foto-foro-terrazas-2014-mike",
+        "foro-racons-z01-ep02-03",
+        "foro-racons-recepcion-2026"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -502,6 +504,18 @@
             "alt": "Cimientos y muros bajos en la plaza del foro, con un edificio porticado y defensas de la cresta al fondo.",
             "caption": "Vista de 2014 para comparar el escalonamiento de la plaza. Los muros bajos del primer plano no deben confundirse con el edificio porticado posterior que se ve detrás.",
             "adaptation": "Conversión a WebP de 1000 × 667, sin recorte ni retoque. Se mantiene la licencia."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castillo/fotos/foro-rellano-z01-lectura.webp",
+            "width": 1000,
+            "height": 620,
+            "dateLabel": "Lectura 3D del proyecto de 2023",
+            "author": "Saguntum · Atlas vivo, a partir de Javier Hidalgo Mora",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC/d4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq/r%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa/AEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2",
+            "alt": "Modelo aislado del rellano rectangular de 3,21 por 2,42 metros, con suelo en bandas y barandilla rojiza en tres lados; abierto hacia la escalera.",
+            "caption": "Rellano exterior al Foro. La maqueta explica su planta y el borde protegido; no reproduce un desnivel medido en obra ni abre un paso en el Simulador.",
+            "adaptation": "Maqueta propia a partir de las cotas del proyecto, contrastada en planta con PNOA. No se reprodujeron el plano ni la foto municipal."
           }
         ],
         "archiveLinks": [
@@ -514,6 +528,16 @@
             "label": "Fotografía del firme actual de la plaza de Armas",
             "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-6-scaled.jpg",
             "note": "Galería de obra de SEGIPSA. Se distinguen el árido, el borde del camino y los restos de la plaza. No constan el día de la toma ni las cotas."
+          },
+          {
+            "label": "Ver la escalera exterior junto al Foro · marzo de 2026",
+            "url": "https://aytosagunto.es/media/kkdfvxsp/img_1165_c.jpg?width=850",
+            "note": "Ayuntamiento de Sagunto, galería de finalización. Muestra los peldaños y la barandilla rojiza camino de los restos por debajo del Foro; no mide el replanteo del rellano."
+          },
+          {
+            "label": "Consultar la planta y sección del rellano exterior",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC/d4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq/r%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa/AEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2",
+            "note": "Javier Hidalgo Mora, septiembre de 2023, EP.02 y EP.03 (pp. 2–3). Los dibujos son de proyecto; las cotas exactas de la obra terminada no se deducen de la fotografía."
           }
         ]
       }
@@ -3953,6 +3977,28 @@
       "accessed": "2026-12-12",
       "locator": "Vuelo 30 marzo–24 mayo 2025, mosaico original de 15 cm; servicio 2025PVAL0015_RGB, recorte WGS84.",
       "note": "Identifica la cubierta cartografiada por su planta y su tono general. No señala el material, la pendiente exacta ni el acceso habilitado."
+    },
+    {
+      "id": "foro-racons-z01-ep02-03",
+      "title": "Rellano exterior al Foro · planos EP.02 y EP.03 de RACONS",
+      "author": "Javier Hidalgo Mora · Ayuntamiento de Sagunto",
+      "type": "proyecto arquitectónico",
+      "year": 2023,
+      "accessed": "2026-12-12",
+      "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC/d4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq/r%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa/AEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=2",
+      "locator": "D06 planos II, págs. 2 y 3; zona 01.",
+      "note": "Rellano de 3,21 × 2,42 m en el plano, con entrada al oeste, lateral del sur reducido y barandilla tipo 3. Es proyecto, no levantamiento de 2026."
+    },
+    {
+      "id": "foro-racons-recepcion-2026",
+      "title": "Obras terminadas en el entorno del Castillo y del Teatro",
+      "author": "Ayuntamiento de Sagunto",
+      "type": "comunicación municipal y fotografías",
+      "year": 2026,
+      "accessed": "2026-12-12",
+      "url": "https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/",
+      "locator": "30 de marzo de 2026; fotografía IMG_1165.",
+      "note": "Se confirma la intervención en la escalera junto a los contrafuertes y se ven huellas y barandilla. No certifica el estado de apertura ni las cotas del rellano."
     }
   ],
   "methodology": [
