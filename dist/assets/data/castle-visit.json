@@ -565,7 +565,7 @@
         }
       ],
       "lookFor": "Observa los muros gruesos, los dos compartimentos conservados y la interrupción del lado oriental. El espacio transversal de la pronaos evita confundir la planta con tres habitaciones largas e iguales.",
-      "modelNote": "La maqueta sigue los restos dibujados en la figura 6 de Aranegui. La figura 7 es una restitución: su tercera cella y la fachada completa no se levantan. Posición, altura residual y profundidad de excavación son aproximadas.",
+      "modelNote": "La maqueta sigue los restos dibujados en la figura 6 de Aranegui. La figura 7 es una restitución: su tercera cella y la fachada completa no se levantan. Las juntas de la hilada a la vista y los cantos desgastados ayudan a leer la fábrica en seco. No son un registro individual de las piedras. Se conservan la planta y las alturas aproximadas del modelo.",
       "sourceIds": [
         "templo-aranegui-1991",
         "plan-director-2000",
@@ -576,7 +576,36 @@
       "coordinateMethod": "Foco aproximado sobre cartografía y planta publicada; no levantamiento topográfico.",
       "osmIds": [],
       "order": 4,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castillo/fotos/templo-coronacion-contraste.webp",
+            "width": 1400,
+            "height": 800,
+            "dateLabel": "Comparación 3D",
+            "author": "Saguntum · lectura a partir de Carmen Aranegui",
+            "url": "https://revistas.um.es/car/article/download/68051/125201/526121#page=5",
+            "alt": "Cimientos del templo republicano antes y después, con detalle de juntas y cantos de la hilada superior.",
+            "caption": "Se ve el cambio de bloques repetidos a juntas irregulares en los muros conservados. La imagen no restituye el edificio, ni sitúa la cisterna que aparece delante en la planta del estudio.",
+            "adaptation": "Lámina propia de las mallas del modelo, sin reproducir la planta ni las fotografías de archivo."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Fotografía arqueológica de la base del templo",
+            "url": "https://www.marqalicante.com/contenido/publicaciones/pub_115.pdf#page=114",
+            "note": "Publicación del MARQ, fig. 6, p. impresa 112. Se ven las fábricas conservadas y el borde de roca; el día de la toma no consta."
+          },
+          {
+            "label": "Planta de los restos conservados y cisterna delantera",
+            "url": "https://revistas.um.es/car/article/download/68051/125201/526121#page=5",
+            "note": "Aranegui, fig. 6, p. impresa 71. La fig. 7 de la página siguiente es una restitución, no otro levantamiento."
+          }
+        ]
+      }
     },
     {
       "id": "curia",
@@ -641,7 +670,23 @@
         "way/733215273"
       ],
       "order": 5,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Fotografía de los peldaños y las piezas de la curia",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-34.jpg",
+            "note": "Ricardo / Castillos Ricsol, fotografía 34, publicada en 2022. Los peldaños se ven delante de la muralla. No consta la fecha exacta de la toma ni el estado de ese paso después de las obras."
+          },
+          {
+            "label": "Panorámica histórica del foro y localización de la curia",
+            "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=80",
+            "note": "Plan Director de 2000, hoja 80. Vista desde Almenara; no representa el estado actual."
+          }
+        ]
+      }
     },
     {
       "id": "basilica",

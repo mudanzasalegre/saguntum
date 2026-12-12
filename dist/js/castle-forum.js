@@ -1,3 +1,5 @@
+import {buildTempleDryStoneCrown} from './castle-temple-dry-stone.js';
+
 // Surviving forum fabric, not a restitution of the Augustan buildings.
 // Planimetric anchors: mapped OSM remains and the municipal Plan Director (2000,
 // sheet 80). Local archaeological form: Aranegui 1991, figs 6 and 7, pp 71–72.
@@ -113,7 +115,11 @@ export function buildForum({THREE,batch,keyFor,project,heightAt,qa,stats,detail=
         const across=full&&thickness>1.15?2:1;
         for(let row=0;row<rows;row++)for(let k=0;k<across;k++){
           const u=(k-(across-1)/2)*thickness/across,xx=x+Math.sin(yaw)*u,zz=z+Math.cos(yaw)*u;
-          block(component,xx,floor+top*row/rows,zz,len/n-.022,top/rows-.015,thickness/across-.025,yaw,seed+j*137+i*13+row*31+k*19,'forum-stone');
+          const courseSeed=seed+j*137+i*13+row*31+k*19;
+          if(component==='templo'&&row===rows-1)
+            buildTempleDryStoneCrown((positions,shade)=>batch.raw(key(component,'worn-ashlar'),positions,shade),
+              xx,floor+top*row/rows,zz,len/n-.022,top/rows-.015,thickness/across-.025,yaw,courseSeed);
+          else block(component,xx,floor+top*row/rows,zz,len/n-.022,top/rows-.015,thickness/across-.025,yaw,courseSeed,'forum-stone');
         }
         qa.wallBases.push({x,z,bottom:floor,top:floor+top,component,kind:'forum-stone',thickness});
         qa.forum.walls.push({component,x,z,bottom:floor,top:floor+top,thickness});
