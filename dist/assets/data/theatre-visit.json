@@ -2433,6 +2433,14 @@
             "teatro-numancia-munoz-carabantes"
           ],
           "confidence": "documented"
+        },
+        {
+          "title": "Antes de la reforma",
+          "text": "En 1989, la Lira Saguntina interpretó aquí el poema sinfónico Sagunto, de Bernardo Adam Ferrero. Dirigió Nicanor Sanz y narró Vicente Vayá.",
+          "sourceIds": [
+            "teatro-lira-saguntina-1989"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Vuelve a la vista completa y compara cómo la cubierta de la escena y la cávea abierta delimitan el recinto. Puedes regresar libremente a cualquier parada.",
@@ -2445,7 +2453,8 @@
         "teatro-ayto-accesos-2026",
         "teatro-numancia-rodrigo-programa",
         "teatro-numancia-munoz-carabantes",
-        "teatro-rodrigo-archivo-1977"
+        "teatro-rodrigo-archivo-1977",
+        "teatro-lira-saguntina-1989"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2501,6 +2510,11 @@
             "label": "Ficha de Filmoteca: ensayos y escenas de La destrucción de Sagunto",
             "url": "https://www.rtve.es/play/videos/revista-imagenes/teatro-aire-libre/2856034/",
             "note": "RTVE cataloga material del Teatro Romano dentro del número Teatro al aire libre. Para reproducirlo, RTVE Play pide una cuenta. El vídeo incluye otros recintos y no se indica un minuto sin verificarlo."
+          },
+          {
+            "label": "La Lira Saguntina en el Teatro Romano · 1989",
+            "url": "https://roderic.uv.es/bitstream/10550/42919/1/TESIS%2BDOCTORAL.pdf#page=86",
+            "note": "En 1989, la Lira Saguntina interpretó aquí el poema sinfónico Sagunto, de Bernardo Adam Ferrero. Dirigió Nicanor Sanz y narró Vicente Vayá. La tesis da dos fechas distintas para ese concierto; aquí se indica sólo el año."
           }
         ]
       }
@@ -3382,6 +3396,17 @@
       "type": "índice documental transcrito",
       "locator": "Fundamento sexto, pp. 12–13, expediente 1529/1990",
       "note": "La serie P corresponde al estado previo, no a excavaciones (IA) ni a obras (O). Los originales no se han consultado; el índice no aporta cotas."
+    },
+    {
+      "id": "teatro-lira-saguntina-1989",
+      "title": "Bernardo Adam Ferrero en el mundo de las bandas de música valencianas",
+      "author": "Raquel Mínguez Bargues (Universitat de València)",
+      "url": "https://roderic.uv.es/bitstream/10550/42919/1/TESIS%2BDOCTORAL.pdf#page=86",
+      "type": "tesis doctoral",
+      "year": 2015,
+      "locator": "Nota 77, p. 86 del PDF; catálogo de obras, p. 147 del PDF.",
+      "note": "Ambas referencias sitúan la interpretación en el Teatro Romano en 1989, pero discrepan en el mes. La actuación del certamen de València fue distinta.",
+      "accessed": "2026-12-12"
     }
   ],
   "methodology": [
