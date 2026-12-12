@@ -31,7 +31,7 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
   for(const t of triangles){const a=poly[t[0]],b=poly[t[1]],c=poly[t[2]],cross=(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);for(const p of cross>0?[a,c,b]:[a,b,c])out.push(p.x,y,p.z);}
   batch.raw(key(id,kind),out,tint);
  }
- function section(a,b,{id,top,bottom,thickness=.7,kind='east-masonry',broken=false,seed=1,tint=1}={}){
+ function section(a,b,{id,top,bottom,thickness=.7,kind='east-masonry',broken=false,seed=1,tint=1,crownTint=1}={}){
   const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.02)return;
   const nx=-dz/l,nz=dx/l,n=Math.ceil(l/1.05);
   const base=p=>typeof bottom==='function'?bottom(p):Number.isFinite(bottom)?bottom:Math.min(heightAt(p.x+nx*thickness*.6,p.z+nz*thickness*.6),heightAt(p.x-nx*thickness*.6,p.z-nz*thickness*.6))-.35;
@@ -49,14 +49,17 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
     }
     lo[0]-=drop;lo[1]-=drop;
    }
-   const hi=[Math.max(lo[0]+.08,crown(p,i/n)),Math.max(lo[1]+.08,crown(q,(i+1)/n))],v=[];
+   const hi=[Math.max(lo[0]+.08,crown(p,i/n)),Math.max(lo[1]+.08,crown(q,(i+1)/n))];let v=[];
    const c=(r,y,side,atTop)=>[r.x+nx*side*thickness*(atTop?.5:.55),y,r.z+nz*side*thickness*(atTop?.5:.55)];
    quad(v,c(p,lo[0],1,false),c(q,lo[1],1,false),c(q,hi[1],1,true),c(p,hi[0],1,true));
    quad(v,c(q,lo[1],-1,false),c(p,lo[0],-1,false),c(p,hi[0],-1,true),c(q,hi[1],-1,true));
+   const tone=tint*(.94+rand(i*13+seed)*.08);
+   if(crownTint!==1){batch.raw(key(id,kind),v,tone);v=[];}
    quad(v,c(p,hi[0],-1,true),c(p,hi[0],1,true),c(q,hi[1],1,true),c(q,hi[1],-1,true));
+   if(crownTint!==1){batch.raw(key(id,kind),v,tone*crownTint);v=[];}
    if(i===0)quad(v,c(p,lo[0],-1,false),c(p,lo[0],1,false),c(p,hi[0],1,true),c(p,hi[0],-1,true));
    if(i===n-1)quad(v,c(q,lo[1],1,false),c(q,lo[1],-1,false),c(q,hi[1],-1,true),c(q,hi[1],1,true));
-   batch.raw(key(id,kind),v,tint*(.94+rand(i*13+seed)*.08));
+   if(v.length)batch.raw(key(id,kind),v,tone);
   }
  }
  function inset(poly,d){

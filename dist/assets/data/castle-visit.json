@@ -1599,14 +1599,15 @@
           "confidence": "interpretive"
         }
       ],
-      "lookFor": "Compara el muro largo más alto con los retornos bajos y las brechas. Observa cómo la construcción se apoya en el borde rocoso y deja de conservar la altura completa de sus antiguas estancias.",
-      "modelNote": "Se mantienen la huella cartográfica, el muro norte más alto y los retornos fragmentarios leídos en la ortofoto. Los alzados son aproximados. No se identifica esta ruina como polvorín, cocina, dormitorio o cisterna, ni se le añade una cubierta sin correspondencia demostrada.",
+      "lookFor": "Compara el coronamiento claro del muro norte con los retornos bajos y las brechas. En la ortofoto, el sendero curvo rodea la ruina por abajo; el fragmento más corto está al norte del muro largo.",
+      "modelNote": "Se mantienen la huella y las alturas aproximadas del modelo. La ortofoto de 2025 distingue el coronamiento claro del muro norte, visible desde arriba. El tono se interpreta: la diferencia puede incluir luz y sombra. No se asigna a la ruina un uso ni se reconstruye una cubierta.",
       "sourceIds": [
         "arse-guardia-2019",
         "arse-obras-2019",
         "foto-ricsol-2022",
         "plan-director-2000",
-        "osm-castillo"
+        "osm-castillo",
+        "icv-almenara-ruinas-2025"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -1615,7 +1616,38 @@
         "way/733215260"
       ],
       "order": 15,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/castillo/fotos/almenara-ruina-sur-icv-2025.webp",
+            "width": 735,
+            "height": 675,
+            "kind": "documentary",
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+            "dateLabel": "Vuelo de primavera de 2025",
+            "license": "Creative Commons Attribution (CC BY)",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "alt": "Ortofoto de un recinto sin cubierta, con el muro largo al norte, un retorno más corto y el sendero curvo a su pie.",
+            "caption": "Vista cenital de la ruina meridional de Almenara. Se distingue el coronamiento claro del muro largo y el sendero que bordea los restos por el sur. La toma no identifica el uso de las estancias ni permite medir la altura de los muros.",
+            "adaptation": "Recorte del servicio WMS oficial y conversión a WebP, ampliado para lectura sin cambiar color ni añadir elementos."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Abrir el recorte original del ICV",
+            "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:4326&BBOX=-0.27634,39.675865,-0.27482,39.67700&WIDTH=875&HEIGHT=845&FORMAT=image%2Fjpeg",
+            "note": "Ortofoto verdadera RGB de 2025. El centro de la parada queda hacia la esquina suroeste del recinto fotografiado."
+          },
+          {
+            "label": "Leer las referencias a los volúmenes del recinto en el Plan Director",
+            "url": "https://aytosagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=110",
+            "note": "La descripción arquitectónica menciona volúmenes adosados a la muralla. No identifica con un uso concreto la huella de esta parada."
+          }
+        ]
+      }
     },
     {
       "id": "conejera",
@@ -3876,6 +3908,19 @@
       "accessed": "2026-12-12",
       "locator": "Teselas 6_-1 y 7_-1 del paquete territorial a 0,25 m/píxel",
       "note": "Para la huella se contrastan las teselas PNOA de 25 cm del Simulador y la ortofoto ICV del Atlas de 2025, servida a 50 cm. La franja coincide en planta; esos vuelos no miden el resalte de la piedra."
+    },
+    {
+      "id": "icv-almenara-ruinas-2025",
+      "title": "Ortofoto verdadera de la ruina meridional de Almenara",
+      "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+      "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:4326&BBOX=-0.27634,39.675865,-0.27482,39.67700&WIDTH=875&HEIGHT=845&FORMAT=image%2Fjpeg",
+      "type": "ortofoto",
+      "year": 2025,
+      "accessed": "2026-12-12",
+      "locator": "Vuelo 30 marzo–24 mayo 2025, mosaico original de 15 cm; servicio 2025PVAL0015_RGB, recorte WGS84.",
+      "note": "Permite separar los retornos y el coronamiento del suelo. No mide altura, material ni fecha de intervención.",
+      "license": "Creative Commons Attribution (CC BY)",
+      "licenseUrl": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion"
     }
   ],
   "methodology": [

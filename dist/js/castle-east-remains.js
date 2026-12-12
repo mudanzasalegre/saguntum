@@ -40,10 +40,10 @@ export function buildEastStandingRemains({THREE,batch,key,features,project,heigh
     if(i===3){
      section(a,mix(a,b,.40),{id:f.id,top:crown,bottom:floor-.25,thickness:.69,broken:true,seed:203});
      section(mix(a,b,.50),b,{id:f.id,top:crown,bottom:floor-.25,thickness:.69,broken:true,seed:204});
-    }else section(a,b,{id:f.id,top:crown,bottom:q=>Math.min(floor-.25,heightAt(q.x,q.z)-.18),thickness:i===1?.88:.67,broken:true,seed:60+i});
+    }else section(a,b,{id:f.id,top:crown,bottom:q=>Math.min(floor-.25,heightAt(q.x,q.z)-.18),thickness:i===1?.88:.67,broken:true,seed:60+i,crownTint:i===1?1.17:1});
     if(i===1)section(inner[i],inner[(i+1)%inner.length],{id:f.id,top:floor+high-.22,bottom:floor+.04,thickness:.025,kind:'east-render',broken:true,tint:.91});
    }
-   record.ruins.push({id:f.id,polygon:poly,floorY:floor,roof:false,functionAssigned:false,profile:'high northern face, low L-shaped returns and interrupted front',source:'mapped current footprint and PNOA; elevations interpretive'});
+   record.ruins.push({id:f.id,polygon:poly,floorY:floor,roof:false,functionAssigned:false,profile:'high northern face with a lighter exposed crown, low L-shaped returns and interrupted front',source:'mapped footprint, PNOA and ICV true ortho 2025; relative crown finish interpreted, elevations unchanged'});
   }else if(f.osmId==='733215261'){
    // Later openings in a reused cistern are described by Civera, but their
    // exact correspondence to this mapped shell is not established. Retain
