@@ -1,4 +1,5 @@
 import * as THREE from '../assets/vendor/three.core.js';
+import {rearGratingUV} from './theatre-rear-grating-04b.js';
 
 // Immediate setting of the theatre, in its registered local metre frame.
 // These OSM traces are a compact extract of cartography.json (2026-11-19),
@@ -261,8 +262,8 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   if(!ranges.has(k))ranges.set(k,[]);
   ranges.get(k).push({start,count,anchor:anchor==='fixed'?'fixed':anchor?{x:anchor[0],z:anchor[1],ground:ground(...anchor)}:null});
  }
- function raw(component,period,material,p,tint=1,anchor=null){
-  if(!p.length)return;const k=key(component,period,material);record(k,p.length/3,anchor);batch.raw(k,p,tint);
+ function raw(component,period,material,p,tint=1,anchor=null,uv=null){
+  if(!p.length)return;const k=key(component,period,material);record(k,p.length/3,anchor);batch.raw(k,p,tint,0,uv);
   for(let i=0;i<p.length;i+=3)environsBounds.expandByPoint(localWorld(p[i],p[i+1],p[i+2]));
  }
  function geometry(component,material,g,m,tint,anchor){
@@ -502,20 +503,20 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
  // The app does not open a new walking route or represent a surveyed profile.
  {
   const part='entorno-pasarela-trasera-b',guard='entorno-pasarela-trasera-b-defensas';
-  const {a,b,l,landing,leg,clear,point,top}=Z04B,datum=Z04B_DATUM-Z08_BASE;
-  const deck=[],grate=[],rail=[],supports=[],w=clear/2;
+  const {a,b,l,landing,leg,clear,point,top,station}=Z04B,datum=Z04B_DATUM-Z08_BASE;
+  const deck=[],straightGrid=[],turnGrid=[],rail=[],supports=[],w=clear/2;
   const P=(u,v,y)=>{const[x,z]=point(u,v);return[x,y,z];};
-  function cell(out,u0,u1,v0,v1,f,thickness=.067){
+  function cell(out,u0,u1,v0,v1,f,thickness=.067,skin=out){
    const ps=[[u0,v0],[u0,v1],[u1,v1],[u1,v0]].map(([u,v])=>P(u,v,f(u,v))),bs=ps.map(([x,y,z])=>[x,y-thickness,z]);
-   quad(out,...ps);quad(out,...bs.slice().reverse());
+   quad(skin,...ps);quad(skin,...bs.slice().reverse());
    for(let j=0;j<4;j++){const k=(j+1)%4;quad(out,ps[j],bs[j],bs[k],ps[k]);}
   }
   const main=(u,v)=>datum+top(u),side=(u,v)=>datum+THREE.MathUtils.lerp(.15,0,clamp((v-(leg-1.765))/1.765,0,1));
-  cell(deck,0,landing,-w,w,main);
-  cell(deck,landing,l,-w,w,main);
+  cell(deck,0,landing,-w,w,main,.067,straightGrid);
+  cell(deck,landing,l,-w,w,main,.067,straightGrid);
   // Flush join at v=+.60: the side arm only extends towards the live street.
   const legWidth=1.36,legStart=l-legWidth;
-  for(const [a,b] of [[w,leg-1.765],[leg-1.765,leg]])cell(deck,legStart,l,a,b,side);
+  for(const [a,b] of [[w,leg-1.765],[leg-1.765,leg]])cell(deck,legStart,l,a,b,side,.067,turnGrid);
   function bars(path,calc,h){
    for(let i=1;i<path.length;i++){
     const [a,b]=[path[i-1],path[i]],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),n=Math.max(1,Math.ceil(L/.102));
@@ -539,13 +540,15 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   bars([[0,w],[legStart,w]],main,.80);
   bars([[legStart,w],[legStart,leg-1.765],[legStart,leg-.11]],side,.80);
   bars([[l,w],[l,leg-1.765],[l,leg-.11]],side,.80);
-  for(let u=.071;u<l-.035;u+=.13)cell(grate,u,u+.009,-w*.94,w*.94,(u,v)=>main(u,v)+.005,.009);
-  for(let v=w+.061;v<leg-.028;v+=.13)cell(grate,legStart+.034,l-.034,v,v+.009,(u,v)=>side(u,v)+.005,.009);
   for(const [u,v,f] of[[.75,-.38,main],[2.35,.37,main],[3.93,-.35,main],[l-.43,.32,main],[l-.39,leg-1.02,side]]){
    const p=point(u,v),y=f(u,v),baseAt=theatreRearGroundB(...p,ground(...p)+base,base)-base;
    cell(supports,u-.044,u+.044,v-.039,v+.039,()=>y-.065,Math.max(.22,y-baseAt+.36));
   }
-  raw(part,'contemporary','rail',deck,.90,'fixed');raw(part,'contemporary','rail',grate,.71,'fixed');
+  raw(part,'contemporary','rail',deck,.90,'fixed');
+  // Keep the frame and walking surface at their existing levels. The
+  // cutout only affects drawing, so the deck's ray targets are continuous.
+  raw(part,'contemporary','rearGrating04B',straightGrid,.95,'fixed',rearGratingUV(straightGrid,station));
+  raw(part,'contemporary','rearGrating04B',turnGrid,.95,'fixed',rearGratingUV(turnGrid,station,true));
   raw(guard,'contemporary','metal',rail,.91,'fixed');raw(guard,'contemporary','metal',supports,.83,'fixed');
   plan('borde-pasarela-04b',[[0,-w],[l,-w],[l,leg],[legStart,leg],[legStart,w],[0,w]].map(q=>point(...q)),'path','contemporary',true);
   qa.rearDeckB={a,b,landingLengthM:1.81,initialRampM:4.28,streetArmM:leg,relative:[-.36,.15,0],archSillRelative:-.39,roadConnectionLocal:point(l-legWidth/2,leg),groundDatumM:Z04B_DATUM,asBuiltCertified:false,physicalAccessCertified:false};

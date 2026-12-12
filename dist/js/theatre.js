@@ -1,3 +1,4 @@
+import {makeRearGrating04B,REAR_GRATING_04B} from './theatre-rear-grating-04b.js';
 import {appendTheatreVaultBarrel,theatreVaultCourseTexture,THEATRE_VAULT_FINISH} from './theatre-vault-courses.js';
 import { CAVEA_SLAB_FINISH,caveaSlabTexture,seatingUV,caveaSlabUV } from "./theatre-cavea-slab-finish.js";
 import {appendTheatreProscaeniumFacing,PROSCAENIUM_FACING} from "./theatre-proscaenium-facing.js";
@@ -156,6 +157,7 @@ export const OUTER_CAVEA_FACE=Object.freeze({
 // visible stone module; they do not inventory individual as-built joints.
 export { CAVEA_SLAB_FINISH };
 const MATERIALS={
+ rearGrating04B:{color:'#cdd1cb',roughness:.71,metalness:.32,map:'rearGrating04B',alphaTest:REAR_GRATING_04B.cutoff},
  caveaSlab:{color:'#fffcf4',roughness:.92,map:'caveaSlab'},
  caveaSlabEdge:{color:'#fffdf7',roughness:.90,map:'caveaSlab'},
  outerCaveaStone:{color:'#d9cdb9',roughness:1,map:'outerCaveaStone'},
@@ -216,11 +218,11 @@ class Batch{
  }
  raw(key,p,tint=1,polarRadius=0,surfaceUV=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius,surfaceUV);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE)},materials=[];
+  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE),rearGrating04B:makeRearGrating04B(THREE)},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='passageFloor'?.012:kind==='orchestraSurface'?.010:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,alphaTest:def.alphaTest??0,bumpMap:def.alphaTest?null:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='passageFloor'?.012:kind==='orchestraSurface'?.010:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;
