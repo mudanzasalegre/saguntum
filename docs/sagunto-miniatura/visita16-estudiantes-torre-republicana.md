@@ -1,0 +1,13 @@
+# Estudiantes · basamento de la torre republicana
+
+![Lectura del basamento excavado](../../dist/assets/visitas/castillo/fotos/torre-republicana-estudiantes-lectura.webp)
+
+El lado norte de la plaza conserva bajo la torre medieval un basamento romano. La [excavación de Pascual Buyé y Aranegui Gascó, 1993](https://hdl.handle.net/10550/34861), lo acota a **9,5 × 8,3 m**, con los lados largos al norte y sur y muros de **1,60 m**. La cimentación apoya sobre roca: al norte se documenta una zapata más ancha y ordenada, en el lado de mayor pendiente. El [texto inicial, p. 189](https://rodrick.uv.es/rest/api/core/bitstreams/e5434d4a-f139-4446-abe5-2238b2649331/content#page=1) describe junto a la torre el arco medieval de **2 m de luz** tal como se reconocía en la excavación. Es otro elemento y no se extrapola a su acceso actual.
+
+- [Plantas, fig. 2 y 3](https://rodrick.uv.es/rest/api/core/bitstreams/e5434d4a-f139-4446-abe5-2238b2649331/content#page=3): separan torre, puerta, muralla y agregados. La recreación no hace de ello un volumen de una sola época.
+- [Fotografías de paramentos, lámina I](https://rodrick.uv.es/rest/api/core/bitstreams/e5434d4a-f139-4446-abe5-2238b2649331/content#page=4), y [alzados norte, este y sur, fig. 4 y 5](https://rodrick.uv.es/rest/api/core/bitstreams/e5434d4a-f139-4446-abe5-2238b2649331/content#page=5): los perfiles de norte y este se simplifican en cotas relativas. Los bloques y juntas se dibujan para sugerir la fábrica. El relieve de esquina se inspira en los 7–20 cm que se describen en los ángulos norte; no se ubican piedras concretas. No se calcan las fotografías.
+- [Plan Director municipal, p. 237](https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=237): menciona al exterior la puerta, la torre y el muro de la rampa. La comprobación no fija una cota en la malla actual ni acredita una ruta abierta. No se interpreta el arco como parte original de la torre romana.
+
+La [maqueta local OBJ](visita16-estudiantes-torre-republicana.obj) dibuja solo el ángulo conservado en las caras norte y este; la silueta de sur y oeste en la lámina indica el perímetro, no añade fábrica. No se recrean coronación perdida, muros medievales, cierres posteriores, uso del interior ni terreno moderno. No hay un supuesto modelo completo de la torre ni una ruta navegable.
+
+**Comprobación:** 1.404 triángulos y 4.212 vértices exportados, orientación exterior verificada por volumen positivo de cada sólido, luz y encuadre WebGL aislados. La fototeca «Estudiantes: el acceso antiguo» muestra la lámina y los tres enlaces tanto en el componente del Atlas como en el del Simulador, a 390 y 980 px, sin cambiar las 25 paradas. No se ha modificado la geometría del mundo ni el Site.

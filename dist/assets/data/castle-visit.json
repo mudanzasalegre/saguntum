@@ -2549,10 +2549,17 @@
             "icv-estudiantes-centro-2025"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Bajo la torre medieval se excavó un basamento romano republicano de 9,5 × 8,3 m, con muros de 1,60 m de grosor apoyados sobre la roca. Junto a él se conserva el arco de la puerta medieval, de 2 m de luz en la documentación de la excavación.",
+          "sourceIds": [
+            "estudiantes-pascual-aranegui-1993"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Sigue los cambios de altura de la muralla. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela. Hacia el Teatro, diferencia la cubierta rojiza del Centro de Visitantes y el antiguo acceso en la muralla.",
-      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. El modelo conserva la planta y un rojizo aproximado. El paño oscuro de poniente queda en la foto de 2025: no hay una vista posterior que confirme si sigue ahí. Ni la maqueta ni el archivo indican qué paso está abierto hoy.",
+      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. El modelo conserva la planta y un rojizo aproximado. El paño oscuro de poniente queda en la foto de 2025: no hay una vista posterior que confirme si sigue ahí. Ni la maqueta ni el archivo indican qué paso está abierto hoy. La lámina reconstruye solo una lectura local de los paramentos norte y este del basamento republicano excavado, sin abrir la puerta medieval ni reproducir la altura perdida de la torre.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -2561,7 +2568,8 @@
         "icv-estudiantes-centro-2025",
         "estudiantes-cubierta-reapertura-2026",
         "estudiantes-casva-2025",
-        "estudiantes-exposicion-2022"
+        "estudiantes-exposicion-2022",
+        "estudiantes-pascual-aranegui-1993"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -2587,6 +2595,19 @@
             "alt": "Ortofoto del Centro de Visitantes en 2025, antes de renovarse la cubierta, con una zona rojiza más oscura en poniente.",
             "caption": "La cubierta en el vuelo de primavera de 2025, antes de la renovación. El tono más oscuro de poniente se ve en esta imagen histórica, no está verificado en la cubierta renovada.",
             "adaptation": "Recorte RGB del servicio WMS oficial, ampliado y codificado en WebP sin cambiar el color."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/torre-republicana-estudiantes-lectura.webp",
+            "width": 1020,
+            "height": 660,
+            "kind": "diagram",
+            "author": "SAGUNTUM · Atlas vivo, a partir de Pascual y Aranegui",
+            "dateLabel": "Levantamiento y fotografías publicados en 1993",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/e5434d4a-f139-4446-abe5-2238b2649331/content#page=3",
+            "license": "Ilustración propia",
+            "alt": "Maqueta aislada del basamento romano: dos muros visibles forman un ángulo; la planta continúa en líneas discontinuas.",
+            "caption": "Basamento de la torre republicana bajo la torre medieval. Norte y este se muestran con el escalonamiento aproximado que registró la excavación. La línea discontinua indica el perímetro, no un muro recreado ni un acceso.",
+            "adaptation": "Maqueta interpretativa en coordenadas locales; no se han utilizado imágenes de la publicación como textura."
           }
         ],
         "archiveLinks": [
@@ -2624,6 +2645,21 @@
             "label": "La maqueta histórica dentro del Centro de Visitantes · agosto de 2022",
             "url": "https://s1.wklcdn.com/image_258/7749328/109577460/70659814.400x300.jpg",
             "note": "Toñico5. Fotografía de una pieza de la exposición, no de restos reales ni del estado actual del interior. Consulta en la fuente."
+          },
+          {
+            "label": "Planta del basamento y de la puerta medieval · figuras 2 y 3",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/e5434d4a-f139-4446-abe5-2238b2649331/content#page=3",
+            "note": "Ignacio Pascual Buyé y Carmen Aranegui Gascó, 1993, p. 191. El arco medieval y las estructuras superpuestas no forman parte del basamento republicano."
+          },
+          {
+            "label": "Cuatro fotos de los paramentos excavados · lámina I",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/e5434d4a-f139-4446-abe5-2238b2649331/content#page=4",
+            "note": "Fotografías de excavación publicadas en 1993, p. 192. Muestran grandes bloques irregulares y la roca de apoyo; no muestran el estado visitable de hoy."
+          },
+          {
+            "label": "Alzados del basamento excavado · figuras 4 y 5",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/e5434d4a-f139-4446-abe5-2238b2649331/content#page=5",
+            "note": "Paramentos norte, este y sur con cotas relativas, p. 193. No permiten recrear la torre completa."
           }
         ]
       }
@@ -4058,6 +4094,17 @@
       "url": "https://es.wikiloc.com/rutas-senderismo/castillo-de-sagunto-y-su-sendero-ibero-sl-cv-42-109577456",
       "locator": "3 de agosto de 2022, punto Centro de Visitantes.",
       "note": "Se ven el plano general, paneles y la maqueta histórica. No registra la geometría de la sala ni el estado de la cubierta."
+    },
+    {
+      "id": "estudiantes-pascual-aranegui-1993",
+      "title": "Una torre defensiva de época republicana en el Castell de Sagunt",
+      "author": "Ignacio Pascual Buyé y Carmen Aranegui Gascó",
+      "url": "https://hdl.handle.net/10550/34861",
+      "type": "documentación arqueológica primaria",
+      "year": 1993,
+      "accessed": "2026-12-12",
+      "locator": "SAGVNTVM 26, pp. 189, 191–193, figuras 2–5 y lámina I.",
+      "note": "Lados mayores orientados al norte y al sur, muros de 1,60 m y apoyo sobre roca con zapatas ensanchadas. El basamento se distingue de la torre y puerta medievales y de las intervenciones posteriores."
     }
   ],
   "methodology": [
