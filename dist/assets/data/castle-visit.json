@@ -2986,8 +2986,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Busca el saliente redondeado sobre el foso y las entradas de las dependencias abovedadas. En el interior de la plaza se leen las divisiones de las estancias a cielo abierto. La torre cuadrada que sobresale en la cresta es la del telégrafo óptico.",
-      "modelNote": "La vista cercana interpreta el tramo inicial de las dos bóvedas a partir de las fotos. En sus laterales se distingue un revoco claro en alto y un acabado más oscuro e irregular abajo. El desgaste se representa de forma orientativa, sin atribuir manchas concretas a una u otra cámara. No muestra toda su profundidad ni certifica que sus accesos estén abiertos. El plano y la ortofoto guían los muros visibles. Las cisternas se documentan por separado: no se conoce con precisión la posición de las bocas en la superficie actual. El inventario distingue la puerta norte a nivel del suelo, el zócalo más alto al sur y los cierres metálicos de ambos vanos. El modelo no da paso a la torre ni reconstruye su interior.",
+      "lookFor": "Busca el saliente redondeado sobre el foso y las entradas de las dependencias abovedadas. En el interior de la plaza se leen las divisiones de las estancias a cielo abierto. La torre cuadrada que sobresale en la cresta es la del telégrafo óptico. Compara en las fotos el paño de losas grandes junto a la piedra de borde con el resto de la plaza, donde se ve tierra.",
+      "modelNote": "La vista cercana interpreta el tramo inicial de las dos bóvedas a partir de las fotos. En sus laterales se distingue un revoco claro en alto y un acabado más oscuro e irregular abajo. El desgaste se representa de forma orientativa, sin atribuir manchas concretas a una u otra cámara. No muestra toda su profundidad ni certifica que sus accesos estén abiertos. El plano y la ortofoto guían los muros visibles. Las cisternas se documentan por separado: no se conoce con precisión la posición de las bocas en la superficie actual. El inventario distingue la puerta norte a nivel del suelo, el zócalo más alto al sur y los cierres metálicos de ambos vanos. El modelo no da paso a la torre ni reconstruye su interior. El vuelo ICV 2025 y las fotos no fijan los límites del pequeño enlosado ni su fecha. La mención histórica de un pavimento con fragmentos cerámicos no se atribuye al enlosado visible. No se repavimenta la plaza en 3D.",
       "sourceIds": [
         "plan-director-2000",
         "archivo-obras-xix",
@@ -3055,6 +3055,21 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Losas grandes y tierra en el recinto · 646",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZzc3qho9yFSGtTMGIxXAJ30Tk-vpPwlkwd7mw_hHhmqK5SpdI6_PawBO1wWaIXq_JWTVBh-txK10Rp-LkW0KVOqPd-sdHTjuSjLf2L5wnCgcwNbDsV3gohZAf10GNstSsIvUm3328Eqg2dOarXi7nKCy37qxAhr6snsqmNmWOGTjq6WGH5ywA174uNOc/s1100/646-%20Sagunto-%20%20Castillo,%20Plaza%20de%20la%20Ciudadela.jpg",
+            "note": "Recorriendo Europa, 23 de junio de 2026 (publicación, no fecha de toma). Las juntas del paño de losas se ven junto a un borde de piedra. No consta su datación ni su huella exacta."
+          },
+          {
+            "label": "Tramo de tierra camino del telégrafo · 647",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi2N0_PTnjPNJXrcXoa_vmoMkp5DaL5naCHNkVDDeSgNPYeUZAA_Q464298saJN8DhrokHINNgT17F0Z-3ZJcTCk0w76rl1hlruQzhbiFSrGARGnJuDTaP8nd_rvYssARDGP2FVmsBBFSgFeU-EqNm60UsLBnDcaY6xyisqlOBTaTN_c4OUNnyoetDJK38/s1100/647-%20Sagunto-%20%20Castillo,%20Plaza%20de%20la%20Ciudadela.jpg",
+            "note": "Recorriendo Europa, mismo reportaje. El otro encuadre muestra un firme distinto: tierra y piedra suelta, no enlosado continuo."
+          },
+          {
+            "label": "Los pavimentos que se describían en 1816 · ARSE 38",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/399_07_nuevas_aportaciones.pdf#page=8",
+            "note": "Trinidad Pasíes Oviedo, 2004, pp. 176–177, nota 13. El relato de Ribelles habla de fragmentos cerámicos embutidos, no identifica el paño de losas de las fotos de hoy."
+          },
           {
             "label": "Las dos puertas y la cornisa de los almacenes",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-77.jpg",
