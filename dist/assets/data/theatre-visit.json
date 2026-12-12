@@ -486,6 +486,11 @@
             "label": "Ver el frente del escenario desde el graderío",
             "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_20200225_PvE_(Q3896297).jpg",
             "note": "Pieter van Everdingen, 25 de febrero de 2020, CC BY-SA 4.0; se distinguen los dos tramos de peldaños junto a la orchestra."
+          },
+          {
+            "label": "Ver la orchestra antes de la reforma · Almagro, lámina III",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=18",
+            "note": "Estudio fotogramétrico publicado en 1979, vista desde poniente. Se ve el suelo junto a las primeras gradas y su encuentro con la plataforma."
           }
         ]
       }
@@ -2901,6 +2906,11 @@
       "label": "Corredor del postcenio y salida de la cloaca · lámina VII",
       "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22",
       "note": "Lámina VII, p. 22 del PDF"
+    },
+    {
+      "label": "Ver la orchestra antes de la reforma · Almagro, lámina III",
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=18",
+      "note": "Estudio fotogramétrico publicado en 1979, vista desde poniente. Se ve el suelo junto a las primeras gradas y su encuentro con la plataforma."
     },
     {
       "label": "Alzado de los arcos y la cávea antes de la reforma · sección C",

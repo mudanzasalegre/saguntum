@@ -31,15 +31,59 @@ function faceBand(outline,high,low,material,id,closed=true){
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();
  return name(new THREE.Mesh(g,material),id);
 }
+// The aerial view and the oblique archival image both show an open, matte
+// surface from the foot of the cavea to the concrete steps. There is no
+// measured material boundary, tile pattern or dated survey of the finish.
+export const LEGACY_ORCHESTRA_FINISH=Object.freeze({
+ minX:-15,maxX:15,minZ:-9,maxZ:9,pixels:384,
+ reference:'Prósopon p. 82; Fundación Arquia p. 6; Dossier UV p. 6',
+ geometryUnchanged:true,surveyedSurface:false
+});
+export function preReformOrchestraTexture(){
+ const p=LEGACY_ORCHESTRA_FINISH,n=p.pixels,pixels=new Uint8Array(n*n*4);
+ const smooth=v=>{const t=THREE.MathUtils.clamp(v,0,1);return t*t*(3-2*t);};
+ function field(x,z,period,salt){
+  const u=x*period/n,v=z*period/n,i=Math.floor(u),j=Math.floor(v),a=smooth(u-i),b=smooth(v-j);
+  const F=(x,z)=>hash(x,z,salt);
+  return THREE.MathUtils.lerp(THREE.MathUtils.lerp(F(i,j),F(i+1,j),a),THREE.MathUtils.lerp(F(i,j+1),F(i+1,j+1),a),b)-.5;
+ }
+ for(let z=0;z<n;z++)for(let x=0;x<n;x++){
+  const i=4*(z*n+x),l=p.minZ+(p.maxZ-p.minZ)*z/(n-1);
+  // Blend warm / more neutral reading continuously; do not create a line
+  // that could be mistaken for an excavated pavement or mortar joint.
+  const warmth=smooth((l+2.4)/6.7+.14*field(x,z,7,90));
+  const variation=13*field(x,z,7,75)+16*field(x,z,32,89)+14*field(x,z,96,98);
+  const grain=20*(hash(x,z,91)-.5);
+  const light=variation+grain;
+  pixels[i]=Math.round(174+15*warmth+light);
+  pixels[i+1]=Math.round(166+7*warmth+light);
+  pixels[i+2]=Math.round(147-5*warmth+light);
+  pixels[i+3]=255;
+ }
+ const m=new THREE.DataTexture(pixels,n,n,THREE.RGBAFormat);
+ m.colorSpace=THREE.SRGBColorSpace;m.magFilter=THREE.LinearFilter;
+ m.minFilter=THREE.LinearMipmapLinearFilter;m.generateMipmaps=true;
+ m.name='Orchestra antes de 1990 · suelo mate interpretativo';m.needsUpdate=true;
+ return m;
+}
+// Keep the modeled floor and the historical-only terrain cap on exactly
+// the same footprint. These joins are not topographic observations.
+export const LEGACY_ORCHESTRA_LEVEL=.025;
+export const LEGACY_ORCHESTRA_OUTLINE=Object.freeze([
+ ...Array.from({length:49},(_,i)=>{const a=i*Math.PI/48;return [Math.cos(a)*8.55,Math.sin(a)*8.55];}),
+ [-12.9,-.15],[-14.6,-7.41],[-13.6,-8.7],[13.2,-8.7],[14.5,-7.3],[13.3,-.25]
+].map(Object.freeze));
 export function createPreReformTheatreForecourt(){
  // Almagro's open orchestra and slab approach stay readable without stage
  // cloth, furniture or a conjectural historical seating layout.
- const arena=[];
- for(let i=0;i<=48;i++){const a=i*Math.PI/48;arena.push([Math.cos(a)*8.55,Math.sin(a)*8.55]);}
- arena.push([-12.9,-.15],[-14.6,-7.41],[-13.6,-8.7],[13.2,-8.7],[14.5,-7.3],[13.3,-.25]);
- const mat=new THREE.MeshStandardMaterial({color:'#aaa18c',roughness:1,side:THREE.DoubleSide});
- const mesh=planeMesh(arena,.025,mat,'orquesta y anteplano de la escena, antes de 1990');
- mesh.castShadow=false;return mesh;
+ const surface=preReformOrchestraTexture();
+ const mat=new THREE.MeshStandardMaterial({color:'#ffffff',map:surface,bumpMap:surface,bumpScale:.018,roughness:1,side:THREE.DoubleSide});
+ mat.addEventListener('dispose',()=>surface.dispose());
+ const mesh=planeMesh(LEGACY_ORCHESTRA_OUTLINE,LEGACY_ORCHESTRA_LEVEL,mat,'orquesta y anteplano de la escena, antes de 1990');
+ const {minX,maxX,minZ,maxZ}=LEGACY_ORCHESTRA_FINISH,positions=mesh.geometry.attributes.position,uv=[];
+ for(let i=0;i<positions.count;i++)uv.push((positions.getX(i)-minX)/(maxX-minX),(positions.getZ(i)-minZ)/(maxZ-minZ));
+ mesh.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ mesh.userData.finish=LEGACY_ORCHESTRA_FINISH;mesh.castShadow=false;return mesh;
 }
 export const PRE_REFORM_CONCRETE_FINISH=Object.freeze({
  reference:'Dossier UV, p. 6; Fundación Arquia, p. 6; Memoria Prósopon 2007, p. 82',
