@@ -138,7 +138,11 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
  }
  const panel=(a,b,lower,upper,k,t)=>block(northWall,a,b,-.89,.80,lower,upper,k,t);
  const floorAt=(q,u)=>Math.min(ground(q)-.36,sideFloor-.32);
- for(const [a,b] of [[0,sideLeft],[sideRight,northWall.length]]){
+ // Behind the reused jambs, the backing masonry is recessed 8 mm. The
+ // ashlar surfaces still define the 1.75 m opening; their bed joints no
+ // longer fight a second face in the same plane in near views.
+ const jambBackset=.008;
+ for(const [a,b] of [[0,sideLeft-jambBackset],[sideRight+jambBackset,northWall.length]]){
   panel(a,b,floorAt,(q,u)=>wallHeight(u),key('refectorio-lienzo','gate-stone'),.92);
  }
  panel(sideLeft,sideRight,lintelY,(q,u)=>Math.max(wallHeight(u),lintelY+1.15),key('refectorio-lienzo','east-masonry'),.94);
