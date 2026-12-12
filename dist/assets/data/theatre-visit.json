@@ -1611,7 +1611,7 @@
           },
           {
             "label": "Ver figuras del cuerpo escénico y su subsuelo",
-            "url": "https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
             "note": "Emilia Hernández Hervás (1986). Registra estructuras antes de la intervención actual."
           },
           {
@@ -1691,7 +1691,7 @@
         "archiveLinks": [
           {
             "label": "Ver figuras del cuerpo escénico y su subsuelo",
-            "url": "https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
             "note": "Emilia Hernández Hervás (1986). Registra estructuras antes de la intervención actual."
           },
           {
@@ -1744,10 +1744,18 @@
             "teatro-estructura-1986"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "El estudio de 1986 documenta 3 m entre el cuerpo escénico y su muro de cierre al norte, y 52,75 m de longitud de ese cierre. La salida central sobresale medio metro del frente.",
+          "sourceIds": [
+            "teatro-estructura-1986",
+            "teatro-almagro-planta-5"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Con Corte activo, sigue la conducción bajo la escena y relaciónala con el descenso de la ladera hacia la fachada posterior.",
-      "modelNote": "El trazado es un esquema del drenaje documentado. No permite recorrer una red real ni atribuir a cada tramo la forma o el funcionamiento actuales. El plano histórico distingue la conducción central de la oriental; el corte didáctico actual no es un levantamiento de la red.",
+      "lookFor": "En «Antes de la reforma», abre «Ver planta de las cloacas» y localiza la franja del postcenio entre los dos muros. Los ejes de desagüe la cruzan en planta; no eran zanjas abiertas que se pudieran seguir a pie.",
+      "modelNote": "La franja representa los 3 m entre muros descritos en 1986. El plano indica los retranqueos documentados en poniente, pero no restituye cotas, pavimentos ni bóvedas. No acredita un recorrido físico. En «Actual», el corte sigue siendo explicativo.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-estructura-1986",
@@ -1782,13 +1790,18 @@
           },
           {
             "label": "Ver figuras del cuerpo escénico y su subsuelo",
-            "url": "https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
             "note": "Emilia Hernández Hervás (1986). Registra estructuras antes de la intervención actual."
           },
           {
             "label": "Corredor del postcenio y salida de la cloaca · lámina VII",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22",
             "note": "La foto inferior muestra la salida baja de la cloaca en el corredor. No acredita su profundidad, continuidad ni que sea un paso."
+          },
+          {
+            "label": "Frente abovedado del desagüe · Hernández Hervás, lámina I",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content#page=8",
+            "note": "Fotografía publicada en 1986 (p. 250). Complementa la vista longitudinal de Almagro. No se conoce la fecha exacta de la toma. El original se enlaza, no se reproduce."
           },
           {
             "label": "Consultar el trazado documentado de las cloacas",
@@ -2282,14 +2295,14 @@
     },
     {
       "id": "teatro-estructura-1986",
-      "title": "El teatro romano de Sagunto: sistema constructivo del cuerpo escénico, estado de la cuestión",
+      "title": "El cuerpo escénico del teatro de Sagunto: sistema constructivo",
       "author": "Emilia Hernández Hervás",
-      "url": "https://roderic.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
       "type": "estudio arqueológico",
       "year": 1986,
       "locator": "SAGVNTVM 20, pp. 243–256; figs. 1–3 y descripción de subestructuras",
       "note": "Registro anterior a la rehabilitación de los años noventa. La catalogación alternativa usa la errata «Sangunto»: hdl.handle.net/10550/34981.",
-      "accessed": "2026-11-19"
+      "accessed": "2026-12-12"
     },
     {
       "id": "teatro-decoracion-2022",
@@ -2906,6 +2919,11 @@
       "label": "Corredor del postcenio y salida de la cloaca · lámina VII",
       "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22",
       "note": "Lámina VII, p. 22 del PDF"
+    },
+    {
+      "label": "Frente abovedado del desagüe · Hernández Hervás, lámina I",
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content#page=8",
+      "note": "Fotografía publicada en 1986 (p. 250). Complementa la vista longitudinal de Almagro. No se conoce la fecha exacta de la toma. El original se enlaza, no se reproduce."
     },
     {
       "label": "Ver la orchestra antes de la reforma · Almagro, lámina III",

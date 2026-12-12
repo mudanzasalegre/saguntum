@@ -11,11 +11,71 @@ export const DRAIN_TRACE=Object.freeze({
  transverse:fromPixels([[1042,948],[1042,978],[1291,973],[1468,974],[1468,946]]),
  eastern:fromPixels([[350,1070],[442,1155],[452,1182],[458,1299],[476,1330],[721,1325],[803,1474]])
 });
+// A separate reading of the postscaenium, not a reconstruction of its
+// elevation. Hernández Hervás (1986), pp. 249, 252: 3 m between walls,
+// 52.75 m along the north closure, with a maximum thickness of 1.5 m.
+// Register against the existing central outlet; retain the theatre datum.
+export const POSTCENIUM_PLAN=Object.freeze({
+ reference:'Hernández Hervás (1986), pp. 249–252; Almagro (1979), AA-013_06 y lám. VII',
+ extent:Object.freeze([-26.5,26.25]),
+ clearWidth:3,
+ northWallMax:1.5,
+ northWallRecess:.7,
+ outletProjection:.5,
+ outletNominalWidth:2,
+ physicalAccess:false,
+ elevationKnown:false
+});
+function addPostcenium(target){
+ const a=POSTCENIUM_PLAN, [left,right]=a.extent, [cx,cz]=DRAIN_TRACE.outlet;
+ const n=cz+a.outletProjection, far=n+a.northWallMax, near=far+a.clearWidth;
+ const rect=(x0,x1,z0,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
+ const area=(outline,color,name,order)=>{
+  const mesh=planar(outline,mat(color));mesh.name=name;mesh.renderOrder=order;target.add(mesh);return mesh;
+ };
+ // The painted infill represents the gap between the walls, not the
+ // paving or an accessible 3D surface. The two drains cross in projection.
+ const wash=area(rect(left,right,far,near),'#34504b','Postcenio · franja entre dos muros (3 m)',83);
+ wash.userData={physicalAccess:false,elevationKnown:false};
+ const edges=mat('#aeb5a2'),dashes=[];
+ ribbon(target,[[left,near],[right,near]],.16,edges,'Cara posterior del cuerpo escénico',84);
+ // Outline only a measured extent and maximum thickness on the east
+ // side; show the uncertain face with dashes, not a restored elevation.
+ for(let x=left;x<cx-1-.01;x+=1.36){
+  const to=Math.min(x+.71,cx-1);
+  dashes.push([[x,far],[to,far]]);
+ }
+ const half=a.outletNominalWidth/2;
+ ribbon(target,[[left,n],[cx-half,n],[cx-half,cz]],.17,edges,'Contorno norte · lado este de la salida',84);
+ ribbon(target,[[cx+half,cz],[cx+half,n],[right,n]],.17,edges,'Contorno norte · lado oeste de la salida',84);
+ // Recognisable modulation from the solid western portion of Planta 5.
+ // These approximate intervals are graphical reads, not surveyed vertices.
+ const recesses=[[1269,1291],[1328,1350],[1385,1406],[1442,1468],[1537,1557],[1580,1607]];
+ const line=[[cx+half,far]];
+ for(const [px0,px1] of recesses){
+  const [[x0],[x1]]=fromPixels([[px0,0],[px1,0]]);
+  const start=Math.max(cx+half,x0),end=Math.min(right,x1);
+  if(end>start&&start>line[line.length-1][0])line.push([start,far],[start,n+a.northWallRecess],[end,n+a.northWallRecess],[end,far]);
+ }
+ const measuredLimit=line[line.length-1][0]+1.7;
+ line.push([measuredLimit,far]);ribbon(target,line,.19,edges,'Muro septentrional · retranqueos de poniente',84);
+ for(let x=measuredLimit;x<right-.01;x+=1.36){
+  dashes.push([[x,far],[Math.min(x+.71,right),far]]);
+ }
+ ribbonPaths(target,dashes,.16,edges,'Cara norte · tramos sin perfil detallado',84);
+ ribbon(target,[[left,n],[left,near]],.16,edges,'Límite lateral este · orientativo',84);
+ ribbon(target,[[right,n],[right,near]],.16,edges,'Límite lateral oeste · orientativo',84);
+ return {northLine:n,clearLimits:[far,near]};
+}
 const planar=(points,mat)=>{const s=new T.Shape(points.map(([x,z])=>new T.Vector2(x,z))),g=new T.ShapeGeometry(s);g.rotateX(Math.PI/2);return new T.Mesh(g,mat);};
 const mat=(color)=>new T.MeshBasicMaterial({color,side:T.DoubleSide,depthTest:false,depthWrite:false});
 function ribbon(target,points,width,skin,name,order){
+ return ribbonPaths(target,[points],width,skin,name,order);
+}
+function ribbonPaths(target,paths,width,skin,name,order){
  const d=width/2,values=[];
  const v=(x,z)=>[x,0,z];
+ for(const points of paths){
  for(let i=1;i<points.length;i++){
   const [a,b]=points[i-1],[x,z]=points[i],len=Math.hypot(x-a,z-b),p=-(z-b)*d/len,q=(x-a)*d/len;
   const A=v(a+p,b+q),B=v(x+p,z+q),C=v(x-p,z-q),D=v(a-p,b-q);
@@ -25,13 +85,14 @@ function ribbon(target,points,width,skin,name,order){
   const a=i*Math.PI/6,b=a+Math.PI/6;
   values.push(x,0,z,x+d*Math.cos(a),0,z+d*Math.sin(a),x+d*Math.cos(b),0,z+d*Math.sin(b));
  }
+ }
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(values,3));geo.computeBoundingSphere();
  const m=new T.Mesh(geo,skin);m.name=name;m.renderOrder=order;target.add(m);return m;
 }
 export function createPreReformDrainagePlan(){
  const group=new T.Group();
  group.name='Teatro anterior a 1990 · Planta 5 del drenaje';
- group.userData={historicalEra:'before-1990',kind:'orthographic-document-reading',physicalAccess:false,reference:DRAIN_TRACE.reference,outlet:DRAIN_TRACE.outlet};
+ group.userData={historicalEra:'before-1990',kind:'orthographic-document-reading',physicalAccess:false,reference:DRAIN_TRACE.reference,outlet:DRAIN_TRACE.outlet,postcenium:POSTCENIUM_PLAN};
  const board=planar([[-180,-140],[180,-140],[180,140],[-180,140]],mat('#172c2c'));
  board.name='Fondo neutro del plano de drenaje';board.renderOrder=81;group.add(board);
  const contour=[];
@@ -42,7 +103,7 @@ export function createPreReformDrainagePlan(){
  orchestra.push(orchestra[0]);ribbon(group,orchestra,.23,mat('#748e83'),'Orchestra esquemática',82);
  const stage=planar([[-18.56,-9.60],[18.46,-9.60],[18.49,-17.74],[-18.59,-17.73]],mat('#374d47'));
  stage.name='Tablero de hormigón de referencia';stage.renderOrder=82;group.add(stage);
- ribbon(group,[[-21.9,-18.31],[26.6,-18.31],[26.6,-21.31],[-21.9,-21.31],[-21.9,-18.31]],.25,mat('#708078'),'Corredor del postcenio · referencia',83);
+ group.userData.postceniumBounds=addPostcenium(group);
  const central=mat('#80dcc9');
  ribbon(group,DRAIN_TRACE.transverse,.40,central,'Ramales de la orchestra',84);
  ribbon(group,DRAIN_TRACE.central,.58,central,'Cloaca central · eje en planta',85);

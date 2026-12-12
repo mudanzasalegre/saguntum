@@ -89,7 +89,7 @@ export async function openSimulator({atlasMode=false}={}){
     a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=entry.label;li.append(a);theatreArchiveList.append(li);
   }
   const fallbackDrain=document.createElement('img');fallbackDrain.src='./assets/data/theatre-pre-reform-drainage.svg';
-  fallbackDrain.alt='Esquema de la cloaca central y la oriental según la planta 5 de Almagro';fallbackDrain.loading='lazy';
+  fallbackDrain.alt='Plano de las cloacas y de la franja de 3 m entre los muros del postcenio';fallbackDrain.loading='lazy';
   fallbackDrain.style.cssText='max-width:100%;height:auto;margin:.45rem 0';fallbackDrain.hidden=true;
   theatreArchive.append(theatreArchiveHeading,theatreArchiveList,fallbackDrain);
   $('circo-presentation').after(theatreToggle,theatrePlan,theatreArchive);
@@ -130,7 +130,7 @@ export async function openSimulator({atlasMode=false}={}){
     if(!theatre)return;
     const viewPresentation=cameras.theatre?.[activeStop?.id]?.presentation;
     const phase=viewPresentation?.requiresSection||activeStop?.requiresSection?'cut':requestedVisitMode(selected,activeStop,viewPresentation);
-    const summary=inDrain?'Planta 5 de Almagro (1979). Verde: eje central y ramales; ocre: lado este; círculo: salida. No muestra cotas ni paso a pie.':inCrossSection?'Corte de Almagro (1979). Tres huecos documentados, sin deducir su profundidad ni un paso a pie.':old?(heritage?'Antes de las obras de 1990 · observación, no recorrido a pie. El entorno exterior es actual.':'Esquema del Teatro antes de las obras de 1990 · el mapa territorial es actual.'):phase==='cut'?'Sección de la visita':phase==='historical'?'Reconstrucción histórica':'';
+    const summary=inDrain?'Planta 5 de Almagro (1979). Gris verdoso: 3 m entre los muros del postcenio. Verde: eje central y ramales; ocre: lado este; círculo: salida. Sin cotas ni paso a pie.':inCrossSection?'Corte de Almagro (1979). Tres huecos documentados, sin deducir su profundidad ni un paso a pie.':old?(heritage?'Antes de las obras de 1990 · observación, no recorrido a pie. El entorno exterior es actual.':'Esquema del Teatro antes de las obras de 1990 · el mapa territorial es actual.'):phase==='cut'?'Sección de la visita':phase==='historical'?'Reconstrucción histórica':'';
     $('history').hidden=true;$('era').hidden=!note&&!summary;
     $('era').textContent=note||summary;
     if(old&&(inCrossSection||!heritage)&&!note){
