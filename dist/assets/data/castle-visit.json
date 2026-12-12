@@ -735,8 +735,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue las habitaciones bajas y las cimentaciones que llegan al borde de la terraza. Compara sus huecos excavados con el volumen cerrado del antiguo Museo Militar.",
-      "modelNote": "La geometría conserva las trazas cartografiadas y distingue tierra excavada de fábrica. El fondo se adapta a un nivel relativo aproximado; no se restituyen la sala, su cubierta ni una visita subterránea.",
+      "lookFor": "Sigue las habitaciones bajas y las cimentaciones que llegan al borde de la terraza. Compara sus huecos excavados con el volumen cerrado del antiguo Museo Militar. En la imagen de detalle, distingue los listeles de las jambas y los fragmentos del arco; la parte desaparecida solo está dibujada a trazos.",
+      "modelNote": "La geometría conserva las trazas cartografiadas y distingue tierra excavada de fábrica. El fondo se adapta a un nivel relativo aproximado; no se restituyen la sala, su cubierta ni una visita subterránea. La puerta occidental se muestra como un esquema 3D aparte, con la luz documentada de 1,20 m. No está colocada sobre el terreno ni se presenta como paso abierto hoy.",
       "sourceIds": [
         "aranegui-2004",
         "foro-terrazas-1998",
@@ -749,7 +749,41 @@
       "coordinateMethod": "Foco aproximado sobre cartografía y planta publicada; no levantamiento topográfico.",
       "osmIds": [],
       "order": 6,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castillo/fotos/basilica-puerta-oeste-lectura.webp",
+            "width": 1440,
+            "height": 895,
+            "dateLabel": "Lectura 3D del alzado",
+            "author": "Saguntum · a partir de Aranegui, Hernández y López Piñol",
+            "url": "https://publicacions.iec.cat/repository/pdf/00000451/00000022.pdf#page=10",
+            "alt": "Alzado y vista oblicua del vano de la basílica: jambas con listel de 1,20 metros de luz, tres dovelas a la derecha y el fragmento del arranque izquierdo.",
+            "caption": "Se distinguen los cuatro fragmentos recogidos en el estudio. Las líneas discontinuas explican el arco perdido; la profundidad de la vista oblicua es interpretativa y no señala un acceso actual.",
+            "adaptation": "Lámina propia. No reutiliza el dibujo ni las fotografías del artículo."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Fotografía arqueológica del vano occidental",
+            "url": "https://publicacions.iec.cat/repository/pdf/00000451/00000022.pdf#page=11",
+            "note": "Aranegui, Hernández y López Piñol, Ítaca, 1998, lámina 4. La puerta de Almenara queda al fondo de la imagen: no es el arco que se explica en primer plano."
+          },
+          {
+            "label": "La plaza excavada en los años treinta",
+            "url": "https://dialnet.unirioja.es/descarga/articulo/5239230.pdf#page=5",
+            "note": "Archivo Municipal de Sagunto; figura 1 del artículo de Josep Benedito Nuez (2015). Se observan los compartimentos de la excavación y el desnivel de la terraza, no cómo se visita hoy."
+          },
+          {
+            "label": "La basílica y el antiguo Museo Militar",
+            "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=79",
+            "note": "Plan Director de 2000, hoja 79, apartado «La basílica». El texto explica la superposición; la fotografía de esa hoja es de la escalera de la Curia."
+          }
+        ]
+      }
     },
     {
       "id": "cisterna-foro",
