@@ -193,7 +193,7 @@
         }
       ],
       "lookFor": "Compara el arco abierto del graderío con la cubierta rectangular de la escena. Sigue el desnivel hacia el castillo y hacia la ciudad.",
-      "modelNote": "La implantación conserva la cartografía del atlas. Las copas se localizan visualmente en la ortofoto; especies, alturas, rocas y acabados son aproximados. La fecha de consulta de la imagen no es la fecha de captura.",
+      "modelNote": "La implantación conserva la cartografía del atlas. Las copas se localizan visualmente en la ortofoto; especies, alturas, rocas y acabados son aproximados. La fecha de consulta de la imagen no es la fecha de captura. En «Antes de la reforma», el patio del museo de 1952 distingue dos caras acristaladas. La fotografía y la ortofoto guían la lectura, no las cotas ni los interiores.",
       "sourceIds": [
         "teatro-man-urbanismo-2026",
         "teatro-estructura-1986",
@@ -240,6 +240,17 @@
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/museo-patio-acristalado.webp",
+            "width": 980,
+            "height": 503,
+            "kind": "diagram",
+            "dateLabel": "12 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-antiguo-museo-patio.md",
+            "alt": "Comparativa del patio del museo: a la izquierda, dos frentes ciegos; a la derecha, los huecos acristalados y el despiece de la cubierta.",
+            "caption": "Modelo del antiguo museo. En la vista anterior a la reforma se distinguen los acristalamientos del patio y las juntas de la cubierta. Su tamaño y ubicación precisos son orientativos."
           }
         ],
         "archiveLinks": [
@@ -272,6 +283,11 @@
             "label": "Ver el Teatro desde poniente antes de la reforma",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22",
             "note": "Antonio Almagro, lámina VII, fotografía superior (publicada en 1979), distinta de la vista del desagüe en la mitad inferior. Contrasta los arcos y el encuentro con la ladera del Castillo. No se conoce la fecha exacta de toma."
+          },
+          {
+            "label": "Ver el patio del museo en una foto anterior a la reforma",
+            "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
+            "note": "Universitat de València, dossier de visita, p. 6. El patio del museo queda abajo a la derecha, con acristalamientos en dos caras y juntas visibles en la cubierta. No consta la fecha exacta de toma."
           }
         ]
       }

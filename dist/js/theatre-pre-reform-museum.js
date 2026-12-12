@@ -84,6 +84,25 @@ function stoneMap(base=false){
  }
  const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;return tex;
 }
+function museumRoofMap(){
+ if(typeof document==='undefined')return null;
+ const canvas=document.createElement('canvas'),s=512,n=16,unit=s/n;
+ canvas.width=canvas.height=s;const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#bab4a9';ctx.fillRect(0,0,s,s);
+ let seed=12725;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+  const x=i*unit,y=j*unit,v=192+Math.round(rand()*32);
+  ctx.fillStyle=`rgb(${v},${v-5},${v-15})`;ctx.fillRect(x+.7,y+.7,unit-1.4,unit-1.4);
+  ctx.fillStyle='rgba(236,227,212,.23)';ctx.fillRect(x+1.6,y+1.6,unit-3.2,1.05);
+  ctx.fillStyle='rgba(91,83,75,.14)';ctx.fillRect(x+1.6,y+unit-2.7,unit-3.2,1.05);
+ }
+ for(let i=0;i<6300;i++){
+  ctx.fillStyle=i%2?'rgba(234,229,219,.13)':'rgba(60,57,51,.10)';
+  ctx.fillRect(rand()*s,rand()*s,.4+rand()*1.8,.4+rand()*1.7);
+ }
+ const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
+ map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=4;return map;
+}
 function mesh(g,face,mat,name,cast=true){
  const geo=new T.BufferGeometry();
  geo.setAttribute('position',new T.Float32BufferAttribute(face.p,3));
@@ -160,10 +179,53 @@ function front(g,lo,hi,materials){
  mesh(g,gate,materials.metal,'reja de la puerta, imagen de archivo');
  mesh(g,frontRail,materials.metal,'baranda frontal de la terraza, imagen de archivo');
 }
+
+// Two patio faces can be read in the photograph on p. 6 of the Universitat
+// de València visit dossier (before 1990). The 1977 orthophoto gives the
+// courtyard outline; the photograph and the stage fix the near/far reading.
+// Fractions describe only the visibly glazed groups. Not surveyed joinery.
+const COURT_GLAZING=Object.freeze({
+ 1:Object.freeze([[.22,.42,2,4],[.57,.91,3,5]].map(Object.freeze)),
+ 2:Object.freeze([[.09,.22,1,4],[.31,.45,1,4]].map(Object.freeze))
+});
+function courtFacade(g,p,index,lo,hi,materials){
+ const [x,z]=p[index],[endX,endZ]=p[(index+1)%p.length],length=Math.hypot(endX-x,endZ-z);
+ const ux=(endX-x)/length,uz=(endZ-z)/length,nx=uz,nz=-ux;
+ const P=(u,y,v=0)=>[x+ux*u+nx*v,y,z+uz*u+nz*v];
+ const ranges=COURT_GLAZING[index].map(([a,b,cols,rows])=>[a*length,b*length,lo+.60,hi-.64,cols,rows]);
+ const divisions=[0,length,...ranges.flatMap(([l,r])=>[l,r])].sort((a,b)=>a-b);
+ const levels=[lo,lo+.60,hi-.64,hi];
+ const walls=newFace(),returns=newFace(),glazing=newFace(),mullions=newFace(),edges=newFace();
+ const f=(dest,l,r,b,t,v=0)=>add(dest,P(l,b,v),P(r,b,v),P(r,t,v),P(l,t,v),[[l/4.6,b/4.6],[r/4.6,b/4.6],[r/4.6,t/4.6],[l/4.6,t/4.6]]);
+ for(let j=0;j<levels.length-1;j++)for(let i=0;i<divisions.length-1;i++){
+  const [l,r]=divisions.slice(i,i+2),u=(l+r)/2;
+  if(j!==1||!ranges.some(([a,b])=>u>a&&u<b))f(walls,l,r,levels[j],levels[j+1]);
+ }
+ const d=.16;
+ for(const [l,r,b,t,cols,rows] of ranges){
+  add(returns,P(l,b,0),P(l,b,-d),P(l,t,-d),P(l,t,0));
+  add(returns,P(r,b,-d),P(r,b,0),P(r,t,0),P(r,t,-d));
+  add(returns,P(l,b,-d),P(l,b,0),P(r,b,0),P(r,b,-d));
+  add(returns,P(l,t,0),P(l,t,-d),P(r,t,-d),P(r,t,0));
+  f(glazing,l,r,b,t,-d);
+  const a=.032;
+  for(let i=0;i<=cols;i++){const u=T.MathUtils.lerp(l+a,r-a,i/cols);f(mullions,u-a,u+a,b,t,-d+.012);}
+  for(let j=0;j<=rows;j++){const h=T.MathUtils.lerp(b+a,t-a,j/rows);f(mullions,l,r,h-a,h+a,-d+.007);}
+  add(edges,P(l-.045,b-.045,-.025),P(l-.045,b-.045,.055),P(r+.045,b-.045,.055),P(r+.045,b-.045,-.025));
+ }
+ mesh(g,walls,materials.wall,'patio · paño '+index);
+ mesh(g,returns,materials.trim,'patio · jambas y alféizares '+index);
+ mesh(g,glazing,materials.courtGlass,'patio · vidrios opacos '+index,false);
+ mesh(g,mullions,materials.courtFrame,'patio · carpintería interpretada '+index);
+ mesh(g,edges,materials.trim,'patio · repisas indicativas '+index);
+}
+
 export function createPreReformTheatreMuseum(){
  const {roof,court,approximateBase:lo,approximateRoof:hi}=PRE_REFORM_MUSEUM;
  const g=new T.Group();g.name='Teatro anterior a 1990 · antiguo museo de 1952';
- const tile=new T.MeshStandardMaterial({color:'#d2cbbc',roughness:1,side:T.DoubleSide});
+ const roofMap=museumRoofMap();
+ const tile=new T.MeshStandardMaterial({color:roofMap?'#eee8df':'#d2cbbc',map:roofMap,bumpMap:roofMap,bumpScale:.011,roughness:1,side:T.DoubleSide});
+ if(roofMap)tile.addEventListener('dispose',()=>roofMap.dispose());
  const map=stoneMap(),foundationMap=stoneMap(true);
  const wall=new T.MeshStandardMaterial({color:map?'#e7dccc':'#b8ad96',map,bumpMap:map,bumpScale:.020,roughness:1,side:T.DoubleSide});
  if(map)wall.addEventListener('dispose',()=>map.dispose());
@@ -171,19 +233,30 @@ export function createPreReformTheatreMuseum(){
  if(foundationMap)retaining.addEventListener('dispose',()=>foundationMap.dispose());
  const materials={wall,retaining,reveal:new T.MeshStandardMaterial({color:'#aaa08c',roughness:1,side:T.DoubleSide}),trim:new T.MeshStandardMaterial({color:'#c6beae',roughness:1,side:T.DoubleSide}),
   depth:new T.MeshStandardMaterial({color:'#47433d',roughness:1,side:T.DoubleSide}),deck:new T.MeshStandardMaterial({color:'#c2b9a3',roughness:1,side:T.DoubleSide}),
-  metal:new T.MeshStandardMaterial({color:'#4c4a43',roughness:.7,metalness:.18})};
+  metal:new T.MeshStandardMaterial({color:'#4c4a43',roughness:.7,metalness:.18}),
+  courtGlass:new T.MeshStandardMaterial({color:'#4e5651',roughness:.62,metalness:.12,side:T.DoubleSide}),
+  courtFrame:new T.MeshStandardMaterial({color:'#6e7167',roughness:.82,side:T.DoubleSide})};
  const cap=new T.ShapeGeometry(roofShape(roof,court));cap.rotateX(-Math.PI/2);cap.translate(0,hi,0);
+ // Set the UV axes along the long roof edge. The paving is an interpretation
+ // of the photographed grid, not a reconstruction of individually measured tiles.
+ const rp=cap.attributes.position,ruv=cap.attributes.uv;
+ const rx=roof[1][0]-roof[0][0],rz=roof[1][1]-roof[0][1],rl=Math.hypot(rx,rz),repeat=5.44;
+ for(let i=0;i<rp.count;i++){
+  const x=rp.getX(i)-roof[0][0],z=rp.getZ(i)-roof[0][1];
+  ruv.setXY(i,(x*rx+z*rz)/rl/repeat,(-x*rz+z*rx)/rl/repeat);
+ }
  const m=new T.Mesh(cap,tile);m.name='Cubierta plana alrededor del patio · planta ICV 1977';m.castShadow=true;m.receiveShadow=true;g.add(m);
  for(const [key,p]of Object.entries({exterior:roof,patio:court})){
   const face=newFace();
   for(let i=0;i<p.length;i++){
    if(key==='exterior'&&i===PRE_REFORM_MUSEUM_FRONT.edge[0])continue;
+   if(key==='patio'&&COURT_GLAZING[i]){courtFacade(g,p,i,lo,hi,materials);continue;}
    const [x,z]=p[i],[u,v]=p[(i+1)%p.length],d=Math.hypot(u-x,v-z)/4.6;
    add(face,[x,lo,z],[u,lo,v],[u,hi,v],[x,hi,z],[[0,0],[d,0],[d,1],[0,1]]);
   }
   mesh(g,face,wall,key+' sin interiores recreados');
  }
  front(g,lo,hi,materials);
- g.userData={historicalEra:'before-1990',documentedVolumetry:true,exactElevation:false,noHistoricalInterior:true,source:PRE_REFORM_MUSEUM.sources};
+ g.userData={historicalEra:'before-1990',documentedVolumetry:true,exactElevation:false,courtyardGlazing:'visible in archive; orientation and dimensions interpreted',noHistoricalInterior:true,source:PRE_REFORM_MUSEUM.sources};
  return g;
 }
