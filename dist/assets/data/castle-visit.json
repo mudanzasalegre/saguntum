@@ -2831,7 +2831,7 @@
         }
       ],
       "lookFor": "Busca el saliente redondeado sobre el foso y las entradas de las dependencias abovedadas. En el interior de la plaza se leen las divisiones de las estancias a cielo abierto. La torre cuadrada que sobresale en la cresta es la del telégrafo óptico.",
-      "modelNote": "La vista cercana interpreta el tramo inicial de las dos bóvedas a partir de las fotos. No muestra toda su profundidad ni certifica que sus accesos estén abiertos. El plano y la ortofoto guían los muros visibles. Las cisternas se documentan por separado: no se conoce con precisión la posición de las bocas en la superficie actual.",
+      "modelNote": "La vista cercana interpreta el tramo inicial de las dos bóvedas a partir de las fotos. En sus laterales se distingue un revoco claro en alto y un acabado más oscuro e irregular abajo. El desgaste se representa de forma orientativa, sin atribuir manchas concretas a una u otra cámara. No muestra toda su profundidad ni certifica que sus accesos estén abiertos. El plano y la ortofoto guían los muros visibles. Las cisternas se documentan por separado: no se conoce con precisión la posición de las bocas en la superficie actual.",
       "sourceIds": [
         "plan-director-2000",
         "archivo-obras-xix",
@@ -2871,6 +2871,17 @@
             "alt": "Vista occidental desde la Conillera: silueta de la Ciudadela sobre la ladera y Teatro Romano en primer término.",
             "caption": "La Ciudadela vista desde la Conillera. El telégrafo se recorta sobre la cresta; el teatro está en primer término.",
             "adaptation": "Reducción a WebP de 960 × 720, sin recorte. Misma licencia."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/ciudadela-enlucido.webp",
+            "width": 980,
+            "height": 479,
+            "kind": "diagram",
+            "dateLabel": "12 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-ciudadela-enlucido.md",
+            "alt": "Comparación de la superficie interior de la bóveda: antes de tono uniforme, y después con laterales más desgastados bajo el revestimiento claro.",
+            "caption": "Comparación del acabado en el modelo, no fotografía. La curva superior conserva un tono claro; el desgaste de los laterales es orientativo."
           }
         ],
         "archiveLinks": [
