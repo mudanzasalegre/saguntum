@@ -2519,13 +2519,14 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue los cambios de altura de la muralla y sus remates. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela.",
-      "modelNote": "El punto encuadra la plaza; no identifica cada tumba ni presenta una excavación completa del subsuelo.",
+      "lookFor": "Sigue los cambios de altura de la muralla y sus remates. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela. Hacia el Teatro, busca la cubierta rojiza del Centro de Visitantes y el pequeño paño más oscuro en su extremo de poniente.",
+      "modelNote": "El punto encuadra la plaza; no identifica cada tumba ni presenta una excavación completa del subsuelo. La ortofoto de 2025 distingue dos tonos en la cubierta contemporánea. El modelo representa ese contraste sin deducir material, caída de la cubierta ni disponibilidad del acceso.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
         "civera-cisternas-2007",
-        "foto-ricsol-2022"
+        "foto-ricsol-2022",
+        "icv-estudiantes-centro-2025"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -2537,7 +2538,22 @@
       "readingMinutes": 2,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/castillo/fotos/estudiantes-centro-visitantes-icv-2025.webp",
+            "width": 870,
+            "height": 570,
+            "kind": "documentary",
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+            "dateLabel": "Vuelo de primavera de 2025",
+            "license": "Creative Commons Attribution (CC BY)",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "alt": "Vista cenital de la cubierta rojiza del Centro de Visitantes, una zona más oscura a poniente y junto a ella el antiguo acceso.",
+            "caption": "El Centro de Visitantes visto desde arriba: el paño de poniente tiene un tono más intenso. El color no identifica el material o una fecha de reparación. El acceso y los muros están a la izquierda; la fotografía no acredita su apertura.",
+            "adaptation": "Recorte RGB del servicio WMS oficial, ampliado y codificado en WebP sin cambiar el color."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "La posible puerta medieval del lienzo norte · 2000",
@@ -2553,6 +2569,11 @@
             "label": "Los quiebros de la muralla de Estudiantes",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-65.jpg",
             "note": "Fortificaciones de España (Ricsol). Galería publicada en 2022; fecha de toma no confirmada. Vista de conjunto del lienzo septentrional y sus salientes."
+          },
+          {
+            "label": "Abrir la ortofoto original del acceso norte",
+            "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:4326&BBOX=-0.2823,39.67552,-0.2782,39.67694&WIDTH=2260&HEIGHT=1020&FORMAT=image%2Fjpeg",
+            "note": "Vuelo ICV 2025. El centro se reconoce por la cubierta rojiza junto al camino que sube desde la plaza."
           }
         ]
       }
@@ -3921,6 +3942,17 @@
       "note": "Permite separar los retornos y el coronamiento del suelo. No mide altura, material ni fecha de intervención.",
       "license": "Creative Commons Attribution (CC BY)",
       "licenseUrl": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion"
+    },
+    {
+      "id": "icv-estudiantes-centro-2025",
+      "title": "Cubierta del Centro de Visitantes y acceso norte · ortofoto verdadera 2025",
+      "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+      "type": "ortofoto",
+      "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:4326&BBOX=-0.2823,39.67552,-0.2782,39.67694&WIDTH=2260&HEIGHT=1020&FORMAT=image%2Fjpeg",
+      "year": 2025,
+      "accessed": "2026-12-12",
+      "locator": "Vuelo 30 marzo–24 mayo 2025, mosaico original de 15 cm; servicio 2025PVAL0015_RGB, recorte WGS84.",
+      "note": "Identifica la cubierta cartografiada por su planta y su tono general. No señala el material, la pendiente exacta ni el acceso habilitado."
     }
   ],
   "methodology": [

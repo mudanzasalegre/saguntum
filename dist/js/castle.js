@@ -34,7 +34,7 @@ export const castleBuildingIds=new Set([...MAPPED_BUILDINGS.map(b=>b.id),'141938
 
 const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const noise=n=>{const v=Math.sin(n*127.13+43.7)*43758.5453;return v-Math.floor(v);};
-const COLORS={stone:'#c7b99e',ashlar:'#dfd4bd',rubble:'#b6aa90',tapial:'#c3b08a',brick:'#bd9276',mortar:'#8e8470',paving:'#bdb39d',path:'#c7b998',roof:'#a99d87',tile:'#b88769',metal:'#575e55',glass:'#424b45',wood:'#807157','gate-timber':'#a39c90',
+const COLORS={stone:'#c7b99e',ashlar:'#dfd4bd',rubble:'#b6aa90',tapial:'#c3b08a',brick:'#bd9276',mortar:'#8e8470',paving:'#bdb39d',path:'#c7b998',roof:'#a99d87','visitor-roof':'#c48975','visitor-roof-patch':'#b36d56',tile:'#b88769',metal:'#575e55',glass:'#424b45',wood:'#807157','gate-timber':'#a39c90',
  'gate-stone':'#c5b9a3','gate-brick':'#be9576',plaster:'#c9b58b','forum-earth':'#b7a78f','forum-gravel':'#c0b39c','forum-stone':'#d2cbbb','worn-ashlar':'#ded9cd',
  'east-concrete':'#9b968a','east-recess':'#49483d','east-masonry':'#c3bba8','east-render':'#c5b4a1','east-rock':'#bcb7a6','east-earth':'#b9ad94','east-scrub':'#707951','dry-grass':'#a19769'};
 Object.assign(COLORS,{'gallery-floor':'#4c5153','gallery-wall':'#c3b8a4','gallery-ground':'#c3b398','gallery-slab':'#b6afa3','gallery-timber':'#624633','iron':'#4d4841','sign-cream':'#e6e1d0','sign-blue':'#3e677f','gallery-green':'#81918a','panel-clay':'#ac705a','lamp-glaze':'#fff9ee','vault-plaster':'#b8aa94','vault-floor':'#a9977d','blue-limestone':'#969e9c','cut-groove':'#606b68','shelter-grey':'#b5b2a4','shelter-oxide':'#9a7167','refectorio-tapia':'#c39a77','refectorio-ashlar':'#d2bca1'});
@@ -486,7 +486,14 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   const pitched=['82897960','cat-3555856YJ3935N_part1-0'].includes(building.id);
   const roof=pitched?pitchedRoof(poly,top,{regionId,component,period,rise:1.55}):{type:'flat',ridgeHeight:top,source:'mapped-current-footprint'};
   if(!pitched){
-   roofPolygon(poly,top,keyFor(regionId,component,period,'roof'),.95);
+   const visitorRoof=String(building.id)==='1199456167';
+   roofPolygon(poly,top,keyFor(regionId,component,period,visitorRoof?'visitor-roof':'roof'),.95);
+   if(visitorRoof){
+    // Colour contrast of the west patch in ICV 2025, not a roof fitting
+    // or a new volume. Keep the existing parapet, pitch and elevations.
+    roofPolygon(from([[-0.27908712,39.67643604],[-0.2790073,39.67644161],[-0.27900549,39.67641376],[-0.2790835,39.6764082]]),top+.018,keyFor(regionId,component,period,'visitor-roof-patch'),.96);
+    roof.finishReference='ICV true ortho 2025 · mapped roof and west colour patch';
+   }
    for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],l=Math.hypot(b.x-a.x,b.z-a.z);batch.box(keyFor(regionId,component,period,'ashlar'),(a.x+b.x)/2,top+.10,(a.z+b.z)/2,l,.20,.21,-Math.atan2(b.z-a.z,b.x-a.x),.94);}
   }
   qa.buildings.push({id:building.id,component,base,top:roof.ridgeHeight,eaveHeight:top,terrainMaximum:Math.max(...poly.map(p=>heightAt(p.x,p.z))),period,roof,polygon:poly});stats.mappedBuildings++;
