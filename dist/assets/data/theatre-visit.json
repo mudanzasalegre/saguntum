@@ -1567,7 +1567,7 @@
         }
       ],
       "lookFor": "Sigue la pared posterior hasta los volúmenes laterales. Busca las aberturas del zócalo y la pasarela en su encuentro con el ladrillo. Más arriba, cuatro rejas salientes se distinguen de la fila de huecos pequeños. Compara los niveles con la pendiente.",
-      "modelNote": "La fábrica del zócalo, la pasarela, las rejas en saledizo y los huecos pequeños se separan físicamente. Se contrastan con el alzado norte, la foto de Duccio Malagamba en La Casa de la Arquitectura y la fotografía de 2015. Las dimensiones menores y la profundidad de esos huecos son aproximadas. Las longitudes de distintos muros publicadas en 1986 y 1993 no se usan como si fueran una sola medida del edificio. En «Antes de la reforma», el frente interior del acceso occidental baja por escalones hacia la grada, según la sección C y la foto de Almagro. El fondo del vano alto y el perfil del cuerpo exterior no se deducen de ese alzado. El vano estrecho del extremo izquierdo en la foto exterior tiene la cabeza curvada dentro del zócalo: no es un hueco rectangular con una rosca superpuesta. Su tamaño y la profundidad visible siguen siendo aproximados y no acreditan un paso. El plano de la fototeca orienta las fotos de la subida por el este. El dibujo del pavimento corresponde a la vista de 2017, no reproduce una cota ni un acabado confirmado tras las obras de 2026.",
+      "modelNote": "La fábrica del zócalo, la pasarela, las rejas en saledizo y los huecos pequeños se separan físicamente. Se contrastan con el alzado norte, la foto de Duccio Malagamba en La Casa de la Arquitectura y la fotografía de 2015. Las dimensiones menores y la profundidad de esos huecos son aproximadas. Las longitudes de distintos muros publicadas en 1986 y 1993 no se usan como si fueran una sola medida del edificio. En «Antes de la reforma», el frente interior del acceso occidental baja por escalones hacia la grada, según la sección C y la foto de Almagro. El fondo del vano alto y el perfil del cuerpo exterior no se deducen de ese alzado. El vano estrecho del extremo izquierdo en la foto exterior tiene la cabeza curvada dentro del zócalo: no es un hueco rectangular con una rosca superpuesta. Su tamaño y la profundidad visible siguen siendo aproximados y no acreditan un paso. El plano de la fototeca orienta las fotos de la subida por el este. El dibujo del pavimento corresponde a la vista de 2017, no reproduce una cota ni un acabado confirmado tras las obras de 2026. El balcón central se distingue de los dos laterales por tres tornapuntas, visibles en la foto de Duccio Malagamba. Los dinteles claros de los dos huecos inferiores de ese encuadre se representan sin variar los vanos.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-estructura-1986",
@@ -1648,7 +1648,7 @@
           {
             "label": "Ver la fotografía de la fachada posterior",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/eea41f84-5a1e-40b9-b763-1624321e3886.jpg",
-            "note": "Duccio Malagamba, archivo de La Casa de la Arquitectura. Permite distinguir el vuelo de las cuatro rejas y los huecos pequeños del ladrillo."
+            "note": "Duccio Malagamba, archivo de La Casa de la Arquitectura. El encuadre reúne dos rejas salientes, tres tornapuntas bajo el balcón central y dos dinteles claros en el zócalo."
           },
           {
             "label": "Ver figuras del cuerpo escénico y su subsuelo",
@@ -1679,6 +1679,11 @@
             "label": "El mismo lado en una fotografía publicada en 2020",
             "url": "https://riunet.upv.es/server/api/core/bitstreams/0605b555-9fb5-410d-9fe7-096d2c8677e4/content#page=70",
             "note": "Melissa Molina Soria, TFG UPV, p. 70, figura 74 inferior. Quedan en la misma vista la barandilla, la subida y la trasera del Teatro. La página no fecha de forma individual la toma."
+          },
+          {
+            "label": "Ver la trasera completa desde la ladera",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/167dc15e-f930-41a9-9209-5b847614d726_670.jpg",
+            "note": "Pepa Balaguer, La Casa de la Arquitectura. El volumen, la pasarela y los apoyos se sitúan en relación con la ladera. No consta una fecha exacta de toma."
           }
         ]
       }

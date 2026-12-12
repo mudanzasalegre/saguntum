@@ -744,11 +744,19 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   const lo=o.x-o.width/2,hi=o.x+o.width/2,outer=-25.16;
   b.box(exteriorMetal,o.x,walkY-.045,-24.075,o.width,.09,2.17);
   metalRail([lo,outer],[hi,outer],walkY);metalRail([lo,outer],[lo,walkZ],walkY);metalRail([hi,walkZ],[hi,outer],walkY);
-  for(const x of[lo+.25,hi-.25])beam3(b,exteriorMetal,[x,-.95,-23.61],[x,walkY-.09,outer+.08],.075);
+  // Three braces only on the central landing: they are visible together
+  // in Malagamba's close view. The side landings retain their two supports.
+  const braceXs=o.x===0?[lo+.25,o.x,hi-.25]:[lo+.25,hi-.25];
+  for(const x of braceXs)beam3(b,exteriorMetal,[x,-.95,-23.61],[x,walkY-.09,outer+.08],.075);
  }
  b.box(exteriorMetal,podiumAccess.x,podiumAccess.bottom-.045,-24.05,2.15,.09,1.35);
  for(const x of[podiumAccess.x-.78,podiumAccess.x+.78])beam3(b,exteriorMetal,[x,-5.15,-23.61],[x,podiumAccess.bottom-.09,-24.7],.065);
- qa.rehabilitation.rearPodium={sources:['teatro-casa-arquitectura','teatro-foto-2015'],geometry:'Physical openings and narrow metal walkway; small dimensions and placement approximated from the north elevation and photograph, not a measured survey.',openings:podiumOpenings.map(o=>({...o})),walkway:{level:walkY,span:44.3,width:1.04,outerZ:walkZ,railHeight:1.04,projectingLandings:3},approximateMinorDimensions:true};
+ // Straight, lighter lintels just above the two central openings in the
+ // same image. Tone and projection are approximations, not material IDs.
+ const lintelFinish=K('escena-posterior','mixed','limestone');
+ for(const o of [podiumWindows.find(o=>o.x===0),podiumAccess])
+  b.box(lintelFinish,o.x,o.bottom+o.height+.087,-23.608,o.width+.22,.15,.13,0,.91);
+ qa.rehabilitation.rearPodium={sources:['teatro-casa-arquitectura','teatro-foto-2015'],geometry:'Physical openings and narrow metal walkway; small dimensions and placement approximated from the north elevation and photograph, not a measured survey.',openings:podiumOpenings.map(o=>({...o})),walkway:{level:walkY,span:44.3,width:1.04,outerZ:walkZ,railHeight:1.04,projectingLandings:3,centralBraces:3},contrastLintels:[0,-4.3],approximateMinorDimensions:true};
  plan('escena-posterior-pasarela',[[walkEnds[0],-23.11],[walkEnds[1],-23.11],[walkEnds[1],walkZ],[walkEnds[0],walkZ]],'path','contemporary');
  // The balconies are thin platforms with open metal rails; daylight passes
  // through the upper windows and the lower circulation stays visible.
