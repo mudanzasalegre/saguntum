@@ -180,7 +180,7 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     const start=ramp.at[i-1],end=ramp.at[i],n=Math.ceil((end-start)/2.4);
     for(let j=0;j<n;j++){
       const a=mix(start,end,j/n),b=mix(start,end,(j+1)/n);
-      if(!splitSanFernandoRamp({batch,axis:ramp,start:a,end:b,placement:position,foundation,upper,stone:key(rampId,'east-masonry'),foot:key(rampId,'rubble')}))slab(ramp,key(rampId,'east-masonry'),a,b,-.15,.36,foundation,upper,.82,{batter:.16});
+      if(!splitSanFernandoRamp({batch,axis:ramp,start:a,end:b,placement:position,foundation,upper,stone:key(rampId,'east-masonry'),foot:key(rampId,'rubble'),crest:key(rampId,'worn-ashlar','modern')}))slab(ramp,key(rampId,'east-masonry'),a,b,-.15,.36,foundation,upper,.82,{batter:.16});
       const p=position(ramp,a,.1,upper), q=position(ramp,b,.1,upper);
       batch.box(railKey,p[0],p[1]+.51,p[2],.061,1.05,.061,0,.9);
       if(i===ramp.at.length-1&&j===n-1)batch.box(railKey,q[0],q[1]+.51,q[2],.061,1.05,.061,0,.9);

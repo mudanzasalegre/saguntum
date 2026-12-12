@@ -2292,7 +2292,7 @@
         }
       ],
       "lookFor": "Localiza el portón verde al pie de la muralla y sigue con la vista el paso de ronda que discurre por encima. En el parapeto se distinguen merlones perforados por aspilleras.",
-      "modelNote": "La ortofoto sitúa los quiebros del muro y la horquilla. Las fotografías de la restauración guían la altura del parapeto y el aspecto de sus aspilleras. El LiDAR describe el suelo y la ladera.",
+      "modelNote": "La ortofoto sitúa los quiebros del muro y la horquilla. Las fotografías de la restauración guían la altura del parapeto y el aspecto de sus aspilleras. El LiDAR describe el suelo y la ladera. El borde superior de la rampa hacia la Ciudadela se lee más claro que la mampostería inferior, como en la fotografía de Ricsol. El acabado no añade bordillo ni modifica anchuras o pendientes. La grava fotografiada en la plaza es otra superficie.",
       "sourceIds": [
         "plan-director-2000",
         "arse-guardia-2019",
@@ -2336,6 +2336,21 @@
             "label": "La subida a la Ciudadela desde San Fernando",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-74.jpg",
             "note": "Fortificaciones de España (Ricsol), galería publicada en 2022. Fecha de toma no confirmada."
+          },
+          {
+            "label": "Camino de grava y placa de San Fernando · noviembre de 2025",
+            "url": "https://s1.wklcdn.com/image_331/9933817/238883430/142115890.400x300.jpg",
+            "note": "Frank Rutas Senderismo, Wikiloc, 4 de noviembre de 2025. Se distinguen el árido gris y los dos bordes oscuros del camino de la plaza. No es el tramo en pendiente de la foto de Ricsol."
+          },
+          {
+            "label": "La plaza de San Fernando y el firme gris · septiembre de 2026",
+            "url": "https://s2.wklcdn.com/image_78/2344234/285934066/165344522.700x525.jpg",
+            "note": "SANTINEBOT, ruta publicada el 15 de septiembre de 2026. La imagen muestra el camino junto a los restos bajos de la plaza. No permite fijar su ancho ni garantizar accesibilidad."
+          },
+          {
+            "label": "La intervención en el oeste de San Fernando · IPCE, 2016",
+            "url": "https://www.cultura.gob.es/actualidad/2016/02/20160224-sagunto.html",
+            "note": "La nota de inicio localiza las obras junto a una de las rampas de la Ciudadela. No es un plano ni una comprobación del estado actual."
           }
         ]
       }
