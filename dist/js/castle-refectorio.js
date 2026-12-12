@@ -1,3 +1,4 @@
+import {shadeMonedaStone} from './castle-moneda-tones.js';
 // Dimensions of the elevations are photographic estimates. The footprints,
 // surviving profiles and fabric are documented separately in the visit guide.
 import {appendSanFernandoBollard} from './castle-san-fernando-balizas.js';
@@ -224,7 +225,7 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
    const r=radiusT+.035+.10*jitter(j*81+i),y=lerp(footing,towerY-.22,j/rings);
    const y2=lerp(footing,towerY-.22,(j+1)/rings)-.012;
    const outline=[drum(a,r),drum(mid,r),drum(b,r),drum(b,r-.38),drum(mid,r-.38),drum(a,r-.38)];
-   masonry(batch,stone,outline.map(q=>vertex(q,y)),outline.map((q,k)=>vertex(q,y2+(jitter(i*21+k+j)-.5)*.045)),.70+.34*jitter(i*35+j*6));
+   shadeMonedaStone(batch,stone,j,i,()=>masonry(batch,stone,outline.map(q=>vertex(q,y)),outline.map((q,k)=>vertex(q,y2+(jitter(i*21+k+j)-.5)*.045)),.70+.34*jitter(i*35+j*6)));
   }
   for(const edge of [0,lineEnd])for(let i=0;i<5;i++){
    const a=i*noseShift/5+.009,b=(i+1)*noseShift/5-.009;

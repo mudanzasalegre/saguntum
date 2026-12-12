@@ -2165,7 +2165,7 @@
           "confidence": "documented"
         }
       ],
-      "modelNote": "Las alineaciones del acopio se trazan sobre la ortofoto ICV de 2025 y se contrastan con las fotos de la intervención. El aspecto, la altura y el número de piezas son aproximados; no es un inventario. La torre, los muros y las rasantes no cambian. Las cisternas se explican sin restituir su planta bajo los acopios. La coronación del muro de retorno se ajusta por contraste fotográfico; la huella y la torre se conservan. La cota del quiebro y la forma de cada piedra no son mediciones de obra.",
+      "modelNote": "Las alineaciones del acopio se trazan sobre la ortofoto ICV de 2025 y se contrastan con las fotos de la intervención. El aspecto, la altura y el número de piezas son aproximados; no es un inventario. La torre, los muros y las rasantes no cambian. Las cisternas se explican sin restituir su planta bajo los acopios. La coronación del muro de retorno se ajusta por contraste fotográfico; la huella y la torre se conservan. La cota del quiebro y la forma de cada piedra no son mediciones de obra. Los tonos del cuerpo curvo distinguen piedras ocres, rojizas y grises que aparecen juntas en las fotografías. La variación es orientativa y no asigna cantera ni fecha a cada pieza.",
       "sourceIds": [
         "plan-director-2000",
         "refectorio-restauracion",
@@ -2177,7 +2177,8 @@
         "consolidacion-gobernador",
         "mdt-icv-refectorio",
         "refectorio-icv-2025-acopio",
-        "refectorio-segipsa-acopio"
+        "refectorio-segipsa-acopio",
+        "torre-moneda-apl-2020"
       ],
       "relatedStops": [
         {
@@ -2223,6 +2224,16 @@
             "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-3-scaled.jpg",
             "label": "Vista de suelo del patio de acopio",
             "note": "Integrada como enlace a la galería de SEGIPSA; sin fecha precisa de toma."
+          },
+          {
+            "label": "Ver los sillares del arranque cuadrado y los tonos del cuerpo curvo",
+            "url": "https://castillodesagunto.blogspot.com/2015/02/una-torre-islamica-construida-con.html",
+            "note": "Murbiter, entrada de febrero de 2015, primeras dos fotos. La piedra del cuerpo superior no tiene un único tono. No identifica la procedencia de cada sillar."
+          },
+          {
+            "label": "Contrastar la torre y los restos al pie en noviembre de 2025",
+            "url": "https://s2.wklcdn.com/image_331/9933817/238883432/142115906.400x300.jpg",
+            "note": "Punto Torre de la Moneda de la ruta Wikiloc del 4 de noviembre de 2025. El encuadre no mide la altura ni las dimensiones del basamento."
           }
         ]
       }
@@ -4618,6 +4629,16 @@
       "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/2.-art.gianni.pdf#page=4",
       "locator": "ARSE 54, p. 18 (PDF, p. 4), fig. 1A, reproducida de Gallello et al. (2017).",
       "note": "La foto deja ver el arranque de la torre y su relación con el terreno, no los tres tramos completos ni su remate actual."
+    },
+    {
+      "id": "torre-moneda-apl-2020",
+      "title": "Análisis químicos de los sillares de arenisca del Castillo de Sagunto",
+      "author": "M. Ramacciotti, G. Gallello, C. Aranegui Gascó, E. Hernández y A. Pastor",
+      "year": 2020,
+      "type": "estudio arqueométrico",
+      "url": "https://mupreva.org/dedalo/media/pdf/publicaciones/standar/mupreva194_mupreva153_1056.pdf#page=4",
+      "locator": "Archivo de Prehistoria Levantina XXXIII, tabla 1, p. 234 (PDF p. 4)",
+      "note": "MT1S procede de un sillar de arenisca roja de grano fino de la torre. Una muestra no identifica el material o la procedencia de todos los bloques."
     }
   ],
   "methodology": [
