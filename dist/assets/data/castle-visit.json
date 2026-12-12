@@ -2631,7 +2631,7 @@
           "confidence": "documented"
         },
         {
-          "text": "El Centro de Visitantes reabrió el 9 de octubre de 2026 tras renovar la cubierta. La noticia describe el acabado como similar al anterior, sin confirmar el paño oscuro que aparece en 2025.",
+          "text": "El Centro de Visitantes reabrió el 9 de octubre de 2026 tras renovar la cubierta. La foto publicada al anunciar la reapertura muestra paños rojos y un remate rojizo fino.",
           "sourceIds": [
             "estudiantes-cubierta-reapertura-2026",
             "icv-estudiantes-centro-2025"
@@ -2653,8 +2653,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue los cambios de altura de la muralla. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela. Hacia el Teatro, diferencia la cubierta rojiza del Centro de Visitantes y el antiguo acceso en la muralla.",
-      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. El modelo conserva la planta y un rojizo aproximado. El paño oscuro de poniente queda en la foto de 2025: no hay una vista posterior que confirme si sigue ahí. Ni la maqueta ni el archivo indican qué paso está abierto hoy. La lámina reconstruye solo una lectura local de los paramentos norte y este del basamento republicano excavado, sin abrir la puerta medieval ni reproducir la altura perdida de la torre. El arco antiguo se localiza aproximadamente al oeste de la cubierta del Centro de Visitantes. Los dos alzados de archivo no describen el estado actual de la hoja de la puerta.",
+      "lookFor": "Sigue los cambios de altura de la muralla. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela. Hacia el Teatro, diferencia los paños rojizos y el canto fino de la cubierta del Centro de Visitantes y el antiguo acceso en la muralla.",
+      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. La fotografía publicada con la reapertura orienta el nuevo acabado rojizo y el canto fino, pero no documenta la fecha exacta de toma ni mide las juntas. El paño oscuro de poniente queda como referencia de 2025; no aparece diferenciado en el encuadre de reapertura. El modelo conserva la planta y la altura de la cubierta. Ni la maqueta ni el archivo indican qué paso está abierto hoy. La lámina reconstruye solo una lectura local de los paramentos norte y este del basamento republicano excavado, sin abrir la puerta medieval ni reproducir la altura perdida de la torre. El arco antiguo se localiza aproximadamente al oeste de la cubierta del Centro de Visitantes. Los dos alzados de archivo no describen el estado actual de la hoja de la puerta.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -2690,7 +2690,7 @@
             "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
             "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
             "alt": "Ortofoto del Centro de Visitantes en 2025, antes de renovarse la cubierta, con una zona rojiza más oscura en poniente.",
-            "caption": "La cubierta en el vuelo de primavera de 2025, antes de la renovación. El tono más oscuro de poniente se ve en esta imagen histórica, no está verificado en la cubierta renovada.",
+            "caption": "La cubierta en el vuelo de primavera de 2025, antes de la renovación. El tono oscuro de poniente pertenece a esa referencia y no se diferencia en la foto publicada con la reapertura.",
             "adaptation": "Recorte RGB del servicio WMS oficial, ampliado y codificado en WebP sin cambiar el color."
           },
           {
@@ -2780,6 +2780,11 @@
             "label": "Renovación de la cubierta y reapertura · octubre de 2026",
             "url": "https://www.elperiodic.com/sagunto/centro-visitantes-castillo-sagunto-reabre-puertas-coincidiendo-doctubre_1096993",
             "note": "La noticia describe un acabado similar al anterior. La fotografía difundida en octubre es de archivo, no documenta el estado tras la intervención."
+          },
+          {
+            "label": "Ver los paños de cubierta y el remate de borde",
+            "url": "https://actualidadvalencia.com/wp-content/uploads/2026/10/261008_EDUC_Foto-Centre-de-Visitants-Castell-de-Sagunt.webp",
+            "note": "Fotografía difundida con la noticia de reapertura del 8 de octubre de 2026. La imagen no incluye una fecha de toma ni una licencia de reutilización."
           },
           {
             "label": "El acceso tradicional y el Centro de Visitantes en 2025",
