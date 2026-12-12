@@ -1328,6 +1328,20 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/castillo/fotos/almenara-vista-ciudadela-2009.webp",
+            "width": 1120,
+            "height": 840,
+            "kind": "archive",
+            "dateLabel": "26 de septiembre de 2009",
+            "author": "Enrique Íñiguez Rodríguez (Qoan)",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Castell._Ciutadella_des_de_la_pla%C3%A7a_d%27Almenara.JPG",
+            "alt": "Desde Almenara, una muralla con garita en primer plano y la Ciudadela en la cresta del fondo.",
+            "caption": "Vista desde la plaza de Almenara. La garita del frente cercano y la torre cuadrada de la Ciudadela pertenecen a recintos distintos.",
+            "adaptation": "Reducción a WebP de 1120 × 840, sin recorte. Misma licencia."
+          },
+          {
             "src": "./assets/visitas/castillo/fotos/plaza-almenara-2009.webp",
             "width": 864,
             "height": 648,
@@ -1352,6 +1366,11 @@
             "label": "Frente norte en contrapunto · julio de 2010",
             "url": "https://commons.wikimedia.org/wiki/File:Sagunt,_castell_PM_51639.jpg",
             "note": "Pol Mayer. Los huecos y las coronaciones no forman un bloque homogéneo."
+          },
+          {
+            "label": "Ciudadela vista desde Almenara: dos épocas",
+            "url": "https://castillodesagunto.blogspot.com/2015/01/el-castillo-ayer-y-hoy-i.html",
+            "note": "Murbiter, entrada de enero de 2015, pareja n.º 2. La vista antigua es de fecha y autor no confirmados; las dos tomas muestran la misma cresta, no son una repetición métrica del encuadre."
           }
         ]
       }
@@ -3050,6 +3069,20 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/castillo/fotos/ciudadela-cresta-2020.webp",
+            "width": 1320,
+            "height": 744,
+            "kind": "current",
+            "dateLabel": "25 de febrero de 2020",
+            "author": "Pieter van Everdingen",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Castle_%26_Citadel_-_20200225_PvE_(Q2892716).jpg",
+            "alt": "Vista de la cresta de la Ciudadela: torre cuadrada, muros escalonados y afloramiento rocoso debajo.",
+            "caption": "La torre del telégrafo se recorta sobre la cresta. Se distinguen los muros escalonados y la roca a su pie; el frente cercano queda a la izquierda, en otro plano.",
+            "adaptation": "Reducción a WebP de 1320 × 744, sin recorte. Misma licencia."
+          },
+          {
             "src": "./assets/visitas/castillo/fotos/ciudadela-conillera-2009.webp",
             "width": 960,
             "height": 720,
@@ -3144,6 +3177,11 @@
             "label": "Ver el zócalo y el vano del lado sur",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/tel-sagunto-3.jpg",
             "note": "Ricsol, fotografía publicada en 2022 sin fecha de toma confirmada. La base salva el desnivel; no se usa como alzado medido."
+          },
+          {
+            "label": "Ciudadela vista desde Almenara: dos épocas",
+            "url": "https://castillodesagunto.blogspot.com/2015/01/el-castillo-ayer-y-hoy-i.html",
+            "note": "Murbiter, entrada de enero de 2015, pareja n.º 2. La vista antigua es de fecha y autor no confirmados; las dos tomas muestran la misma cresta, no son una repetición métrica del encuadre."
           }
         ]
       }
