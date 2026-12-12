@@ -1034,7 +1034,8 @@
         "teatro-almagro-corte-d",
         "foto-pasillo-pve-2020",
         "foto-passadis-joanbanjo-2011",
-        "foto-vomitori-joanbanjo-2011"
+        "foto-vomitori-joanbanjo-2011",
+        "teatro-foto-reja-2020-pve"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1059,6 +1060,20 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/reja-abanico-2020-pve.webp",
+            "width": 653,
+            "height": 960,
+            "kind": "documental",
+            "dateLabel": "25 de febrero de 2020",
+            "author": "Pieter van Everdingen",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_Iron_Fence_-_20200225_PvE_(Q3896297).jpg",
+            "alt": "Vano de piedra visto desde dentro: reja de hierro con rombos abajo y barrotes en abanico arriba, con luz y vegetación al otro lado.",
+            "caption": "Una reja bajo un arco del teatro en 2020. Se ven la malla de rombos y el remate en abanico. La foto no identifica el acceso exacto ni confirma su estado tras las obras de 2026.",
+            "adaptation": "Versión reducida en WebP, sin recorte ni retoque. Se mantiene la licencia."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/vomitorio-2011-dorieo.webp",
             "width": 607,
@@ -2597,6 +2612,15 @@
             "teatro-lira-saguntina-1989"
           ],
           "confidence": "documented"
+        },
+        {
+          "title": "La lápida de 1951",
+          "text": "El Ayuntamiento mandó grabar una lápida de mármol en 1951 para recordar la Numancia de 1948. Esa inscripción y la fotografía de 2020 documentan la pieza, no la fecha en que llegó al muro que se ve en la imagen.",
+          "sourceIds": [
+            "teatro-anales-numancia-1951",
+            "teatro-lapida-numancia-2020"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Vuelve a la vista completa y compara cómo la cubierta de la escena y la cávea abierta delimitan el recinto. Puedes regresar libremente a cualquier parada.",
@@ -2610,7 +2634,9 @@
         "teatro-numancia-rodrigo-programa",
         "teatro-numancia-munoz-carabantes",
         "teatro-rodrigo-archivo-1977",
-        "teatro-lira-saguntina-1989"
+        "teatro-lira-saguntina-1989",
+        "teatro-lapida-numancia-2020",
+        "teatro-anales-numancia-1951"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2630,8 +2656,28 @@
       "fitBounds": false,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/numancia-lapida-2020-pve.webp",
+            "width": 1100,
+            "height": 620,
+            "kind": "documental",
+            "dateLabel": "25 de febrero de 2020",
+            "author": "Pieter van Everdingen",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_Stone_Plaque_-_20200225_PvE_(Q3896297).jpg",
+            "alt": "Lápida de mármol con marco, grabada con el nombre de la Numancia de Miguel de Cervantes y el año de 1951.",
+            "caption": "El mármol, fechado en 1951, recuerda la representación de la Numancia de Cervantes en la primavera de 1948 bajo la dirección de Francisco Sánchez-Castañer. La foto no sitúa el muro exacto.",
+            "adaptation": "Versión reducida en WebP, sin recorte ni retoque. Se mantiene la licencia."
+          }
+        ],
         "archiveLinks": [
+          {
+            "label": "Leer la inscripción en los Anales de la Universitat de València",
+            "url": "https://roderic.uv.es/rest/api/core/bitstreams/d61d495a-af33-454a-aeaa-9a32dedfd55f/content#page=50",
+            "note": "Crónica del curso 1950–51, p. 53 impresa. Transcribe la inscripción y sitúa el homenaje a Francisco Sánchez-Castañer el 17 de junio de 1951."
+          },
           {
             "label": "Ver el teatro en uso durante la edición de 2026",
             "url": "https://ivc.gva.es/es/ivc/noticias-ivc/sagunt-a-escena-reune-a-cerca-de-11000-espectadores-en-su-43-edicion",
@@ -2776,6 +2822,19 @@
       "sourceIds": [
         "teatro-numancia-munoz-carabantes",
         "teatro-numancia-rodrigo-programa"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
+      "id": "lapida-numancia-1951",
+      "stopId": "teatro-vivo",
+      "date": "1951",
+      "title": "Un mármol recuerda la Numancia",
+      "text": "El Ayuntamiento conmemoró la representación de 1948 y nombró hijo adoptivo de Sagunto a su director, Francisco Sánchez-Castañer. En la última parada puede verse el mármol fotografiado en 2020.",
+      "sourceIds": [
+        "teatro-anales-numancia-1951",
+        "teatro-lapida-numancia-2020"
       ],
       "period": "contemporary",
       "confidence": "documented"
@@ -3619,6 +3678,38 @@
       "locator": "La Ilustració Catalana, 2.ª época, n.º 254, 12 de abril de 1908; Hemeroteca Digital de la BNE, ejemplar 0001410947.",
       "note": "Wikimedia Commons identifica las tres reproducciones como dominio público. Una reseña de abril de 1908 recogida en Arse atestigua la atribución. No consta una fecha de toma más precisa.",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-lapida-numancia-2020",
+      "title": "Lápida conmemorativa de la Numancia de 1948",
+      "author": "Pieter van Everdingen",
+      "year": 2020,
+      "accessed": "2026-12-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_Stone_Plaque_-_20200225_PvE_(Q3896297).jpg",
+      "type": "fotografía de autor",
+      "locator": "25 de febrero de 2020",
+      "note": "El mármol, fechado en 1951, recuerda la representación de la Numancia de Cervantes en la primavera de 1948 bajo la dirección de Francisco Sánchez-Castañer. La foto no sitúa el muro exacto."
+    },
+    {
+      "id": "teatro-foto-reja-2020-pve",
+      "title": "Reja de hierro bajo un arco del Teatro Romano",
+      "author": "Pieter van Everdingen",
+      "year": 2020,
+      "accessed": "2026-12-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_Iron_Fence_-_20200225_PvE_(Q3896297).jpg",
+      "type": "fotografía de autor",
+      "locator": "25 de febrero de 2020",
+      "note": "Una reja bajo un arco del teatro en 2020. Se ven la malla de rombos y el remate en abanico. La foto no identifica el acceso exacto ni confirma su estado tras las obras de 2026."
+    },
+    {
+      "id": "teatro-anales-numancia-1951",
+      "title": "Anales de la Universidad de Valencia. Crónica del curso 1950–51",
+      "author": "Universitat de València",
+      "url": "https://roderic.uv.es/rest/api/core/bitstreams/d61d495a-af33-454a-aeaa-9a32dedfd55f/content#page=50",
+      "type": "crónica universitaria",
+      "locator": "p. 53 impresa · «Honores y distinciones»",
+      "accessed": "2026-12-12",
+      "note": "La crónica transcribe la inscripción fechada en 1951 y recoge el homenaje municipal. Su referencia al castillo no identifica el punto exacto del teatro que muestra la fotografía de 2020."
     }
   ],
   "methodology": [
