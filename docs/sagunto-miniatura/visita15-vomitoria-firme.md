@@ -1,0 +1,10 @@
+# Visita 15 · Teatro actual · firme continuo en los pasos abovedados
+
+Los cuatro pasos radiales ya modelados usaban en el suelo la textura de los sillares del muro. Ahora su firme tiene un acabado continuo de tono cálido, con variación fina de grano y desgaste, separado de los paramentos y del intradós. No se altera la planta, la sección, la cota, la iluminación ni el recorrido del modelo.
+
+[Comparación de acabados](../../dist/assets/visitas/theatre/fotos/vomitoria-firme.webp). Se muestra el material en un paso de prueba con las mismas dimensiones de suelo; no es una fotografía ni la reconstrucción de la cámara exacta de la fuente.
+
+- [SANTINEBOT, recorrido del 15 de septiembre de 2026](https://es.wikiloc.com/rutas-senderismo/sagunto-historico-casco-viejo-senda-ibera-castillo-y-teatro-romano-285934052): en la [foto 165344557](https://s1.wklcdn.com/image_78/2344234/285934071/165344557.400x300.jpg) se aprecia el cambio entre fábrica de los laterales y suelo continuo, sin motivo de sillares. Se enlaza la foto, no se usa como mapa de textura. No acredita cuál de los cuatro vomitorios se ve, la composición del firme ni la posición de instalaciones o huecos concretos.
+- [Pieter van Everdingen, 25 de febrero de 2020](https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_Corridor_20200225_PvE_(Q3896297).jpg): contraste anterior de galería, no prueba de ejecución de una intervención en 2026. La intervención distingue la textura de muros del acabado de suelo sin suponer la fecha de colocación.
+
+**Comprobaciones.** Los cuatro sólidos de firme de Atlas y del trabajador del Simulador se ejecutaron con los mismos valores de posición, sección, giro y tonalidad de vértice; sólo se cambió la clave de material. La textura común es repetible, de 256 × 256 px. El material se vio en WebGL aislado y la comparativa más el enlace se comprobaron en los componentes de galería a 390 y 980 px. Sin actualización del Site, cambios en el Teatro histórico o validación integral de la aplicación.

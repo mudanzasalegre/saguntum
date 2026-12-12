@@ -937,7 +937,7 @@
         }
       ],
       "lookFor": "Observa la abertura, el espacio bajo el graderío y el corredor al que llega. La fábrica rugosa del entorno y las barandillas claras ayudan a distinguir las capas visibles.",
-      "modelNote": "La geometría permite leer los huecos y el soporte. El detalle de las escaleras y protecciones es aproximado: el IVC documenta actuaciones posteriores a algunas fotografías de referencia.",
+      "modelNote": "La geometría permite leer los huecos y el soporte. El detalle de las escaleras y protecciones es aproximado: el IVC documenta actuaciones posteriores a algunas fotografías de referencia. El suelo del paso se diferencia de los muros: el firme es continuo, con grano y desgaste, sin juntas de sillares. El acabado no modifica la sección ni presupone que los cuatro pasos sean visitables hoy.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
@@ -1025,6 +1025,17 @@
             "alt": "Boca estrecha de mampostería, escalones irregulares y barandillas claras en el graderío.",
             "caption": "Salida al graderío en 2011. Complementa la vista interior: en este punto hay escalones de piedra y una boca más estrecha hacia la sombra. No se asigna a una boca numerada.",
             "adaptation": "Conversión a WebP de 741 × 960, sin recorte ni retoque. Se mantiene la licencia."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/vomitoria-firme.webp",
+            "width": 980,
+            "height": 479,
+            "kind": "diagram",
+            "dateLabel": "12 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-vomitoria-firme.md",
+            "alt": "Comparación de un paso abovedado: el pavimento con trama de sillares se sustituye por un acabado continuo de árido.",
+            "caption": "Prueba del material del firme, con la misma sección. La textura del suelo ya no repite los sillares del muro. No es una localización de la fotografía."
           }
         ],
         "archiveLinks": [
@@ -1042,6 +1053,11 @@
             "label": "Consultar la sección D de Almagro (1979)",
             "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_10",
             "note": "En «Antes de la reforma» hay una vista del corte para comparar los tres huecos. No reproduce su profundidad ni habilita una ruta."
+          },
+          {
+            "label": "Ver el firme de una galería · septiembre de 2026",
+            "url": "https://s1.wklcdn.com/image_78/2344234/285934071/165344557.400x300.jpg",
+            "note": "SANTINEBOT, Wikiloc, ruta del 15 de septiembre de 2026. La toma muestra suelo continuo, luz lateral e intradós; no identifica qué vomitorio es ni establece sus dimensiones."
           }
         ]
       }

@@ -1,3 +1,4 @@
+import {makeTheatrePassageFloorTexture} from './theatre-passage-floor.js';
 import {appendTheatreCanopyLattice,appendTheatreCanopyCrossing} from './theatre-canopy-lattice.js';
 import * as THREE from '../assets/vendor/three.core.js';
 import {rearEndRecesses,appendRearEndRecessBacks} from './theatre-rear-end-recesses.js';
@@ -245,6 +246,7 @@ const MATERIALS={
  outerCaveaStone:{color:'#d9cdb9',roughness:1,map:'outerCaveaStone'},
  masonry:{color:'#c8bca5',roughness:1,map:'masonry'},
  passageMasonry:{color:'#aba99a',roughness:1,map:'passage'},
+ passageFloor:{color:'#c7b9a2',roughness:1,map:'passageFloor'},
  vaultCourses:{color:'#bbb5a5',roughness:1,map:'vault'},
  limestone:{color:'#dcd4bd',roughness:.87},
  displayAshlar:{color:'#a7a5a1',roughness:1},
@@ -298,11 +300,11 @@ class Batch{
  }
  raw(key,p,tint=1,polarRadius=0,surfaceUV=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius,surfaceUV);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),vault:vaultCourseTexture(),stageTimber:stageTimberTexture(),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture()},materials=[];
+  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),vault:vaultCourseTexture(),stageTimber:stageTimberTexture(),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture()},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?.014:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?.014:kind==='passageFloor'?.012:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -503,7 +505,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  qa.vomitoriaFinish={source:'Teatro de Sagunto · Joanbanjo (2011) y Pieter van Everdingen (2020)',surface:'intrados readable from the void, joints in longitudinal courses',dimensionsUnchanged:true,individualPhotographStationsUnconfirmed:true};
  for(const a of vomAngles){
   const rr=28.05,y=9.15,ax=Math.cos(a),az=Math.sin(a),yaw=PI/2-a;
-  b.box(K('vomitoria','mixed','masonry'),ax*30.1,y-.1,az*30.1,1.78,.2,9.2,yaw,.88);
+  b.box(K('vomitoria','mixed','passageFloor'),ax*30.1,y-.1,az*30.1,1.78,.2,9.2,yaw,.88);
   for(const side of[-1,1])b.box(K('vomitoria','mixed','passageMasonry'),ax*rr+Math.cos(a+PI/2)*side*1.14,y+1.25,az*rr+Math.sin(a+PI/2)*side*1.14,.46,2.5,5.0,yaw,.91);
   barrel(b,K('vomitoria','mixed','passageMasonry'),{x:ax*32.5,y,z:az*32.5,length:5.0,width:1.78,height:2.65,thickness:.38,yaw,courseKey:K('vomitoria','mixed','vaultCourses')});
   qa.openings.push({id:'vomitorium-'+qa.openings.length,kind:'vomitorium',localOrigin:[ax*25.55,y+1.8,az*25.55],localDirection:[ax,0,az],distance:9.2,width:1.5,height:2.1});
