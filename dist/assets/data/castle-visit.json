@@ -2075,7 +2075,28 @@
         "node/11125234505"
       ],
       "order": 23,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "La posible puerta medieval del lienzo norte · 2000",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-67.jpg",
+            "note": "Fortificaciones de España (Ricsol). Fecha indicada en el pie de la galería. El umbral aparece antes de la rehabilitación."
+          },
+          {
+            "label": "El mismo arco después de la rehabilitación · 2016",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-66.jpg",
+            "note": "Fortificaciones de España (Ricsol). Fecha indicada en el pie de la galería. Se distinguen las obras y el acceso de ese momento, no su estado de apertura actual."
+          },
+          {
+            "label": "Los quiebros de la muralla de Estudiantes",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-65.jpg",
+            "note": "Fortificaciones de España (Ricsol). Galería publicada en 2022; fecha de toma no confirmada. Vista de conjunto del lienzo septentrional y sus salientes."
+          }
+        ]
+      }
     },
     {
       "id": "ciudadela",
@@ -2265,7 +2286,76 @@
         "node/11125234507"
       ],
       "order": 25,
-      "readingMinutes": 2
+      "readingMinutes": 2,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/castillo/fotos/dos-mayo-mike-2014-03.webp",
+            "width": 960,
+            "height": 640,
+            "kind": "archive",
+            "dateLabel": "29 de julio de 2014",
+            "author": "Mike1979 Russia",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_del_dos_de_maig_03.jpg",
+            "alt": "Patio del Dos de Mayo entre dos murallas, con los cinco huecos de los almacenes al fondo.",
+            "caption": "Dos de Mayo mirando hacia el extremo occidental. El foso queda en primer plano y los almacenes al fondo.",
+            "adaptation": "Versión WebP de 960 × 640, sin recorte. Misma licencia."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/dos-mayo-mike-2014-02.webp",
+            "width": 960,
+            "height": 640,
+            "kind": "archive",
+            "dateLabel": "29 de julio de 2014",
+            "author": "Mike1979 Russia",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_del_dos_de_maig_02.jpg",
+            "alt": "Muro de la plaza visto en oblicuo y extremo de la fachada de los almacenes.",
+            "caption": "El lado sur en oblicuo. Se distingue el encuentro entre el muro de la plaza y los almacenes.",
+            "adaptation": "Versión WebP de 960 × 640, sin recorte. Misma licencia."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/dos-mayo-mike-2014-01.webp",
+            "width": 960,
+            "height": 640,
+            "kind": "archive",
+            "dateLabel": "29 de julio de 2014",
+            "author": "Mike1979 Russia",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_del_dos_de_maig_01.jpg",
+            "alt": "Camino del Dos de Mayo mirando hacia la Ciudadela y su torre cuadrada.",
+            "caption": "Vista en sentido contrario, hacia Ciudadela. No es el frente de los almacenes de Dos de Mayo.",
+            "adaptation": "Versión WebP de 960 × 640, sin recorte. Misma licencia."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Fachada de los almacenes con cinco vanos",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-91.jpg",
+            "note": "Fortificaciones de España (Ricsol). Fecha de toma no confirmada; galería publicada en 2022. No confundir con las dos puertas de los almacenes de Ciudadela."
+          },
+          {
+            "label": "Interior abovedado, desde el umbral",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-92.jpg",
+            "note": "Fortificaciones de España (Ricsol). Fecha de toma no confirmada; galería publicada en 2022. La foto no se asigna a un vano concreto."
+          },
+          {
+            "label": "La abertura alta vista bajo la bóveda",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-94.jpg",
+            "note": "Fortificaciones de España (Ricsol). Fecha de toma no confirmada; galería publicada en 2022. No se presupone que los recintos sean visitables."
+          },
+          {
+            "label": "Planos históricos y obras del siglo XIX",
+            "url": "https://www.sagunto.es/es/ayuntamiento/areas-y-servicios/archivo-municipal/documentos-digitalizados/intervenciones-en-el-castillo-s-xix/",
+            "note": "Archivo Municipal de Sagunto. Documenta una fase histórica; no es levantamiento del estado actual."
+          }
+        ]
+      }
     }
   ],
   "timeline": [
