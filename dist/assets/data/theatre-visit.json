@@ -864,7 +864,8 @@
         "teatro-casa-arquitectura",
         "teatro-foto-2014",
         "teatro-ayto-accesos-2026",
-        "teatro-almagro-1979"
+        "teatro-almagro-1979",
+        "teatro-arche-comparativa-cavea-2012"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -941,6 +942,11 @@
             "label": "Ver la piedra del graderío alto antes de la reforma",
             "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
             "note": "Prósopon, Memoria 2007, p. 82. La toma en color distingue coronaciones, juntas y desgaste. No está fechada ni fija el despiece de los muretes."
+          },
+          {
+            "label": "Graderío y ladera antes de la reforma · ARCHÉ, figura 2",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/74b9cfaf-f619-43a6-9343-6414a87ae733/content#page=3",
+            "note": "El pie sitúa la toma en los años ochenta. Se ven las gradas sin el cuerpo de escena alto, tramos de fábrica escalonada y la cresta del Castillo al fondo. No es una planta ni mide el trazado."
           }
         ]
       }
@@ -2171,7 +2177,8 @@
         "teatro-comparativa-cavea-1989",
         "teatro-prosopon-panorama-preobra",
         "teatro-museo-1952-llueca",
-        "teatro-ferrant-fundacion-arquia"
+        "teatro-ferrant-fundacion-arquia",
+        "teatro-arche-comparativa-cavea-2012"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2269,6 +2276,11 @@
             "label": "Comparar el graderío en 1989 y tras la reforma",
             "url": "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
             "note": "La imagen derecha está fechada en 1989; a la izquierda aparece el Teatro rehabilitado. Crédito conjunto de la publicación: Jesús Císcar / Carles Francesc."
+          },
+          {
+            "label": "El antes y el después de la reforma · ARCHÉ, figuras 2 y 3",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/74b9cfaf-f619-43a6-9343-6414a87ae733/content#page=3",
+            "note": "Arriba: años ochenta, con el graderío y la ladera visibles detrás de los restos. Debajo: la fachada escénica nueva ya domina la vista. Son encuadres distintos; la tercera foto de la página es de Cartagena."
           },
           {
             "label": "Ver la panorámica en color anterior a las obras",
@@ -3288,6 +3300,17 @@
       "locator": "1 septiembre 2019. Wikimedia Commons, CC BY-SA 4.0.",
       "note": "Vista desde el caserío con la fachada norte y el castillo detrás. El zócalo central no se ve; no prueba su forma ni su estado actual.",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-arche-comparativa-cavea-2012",
+      "title": "Teatros romanos de Hispania: introducción a su estado de conservación y criterios de restauración",
+      "author": "Juan Francisco Noguera Giménez, Guillermo Guimaraens Igual, Salvador Lara Ortega y Miguel Noguera Mayén",
+      "url": "https://riunet.upv.es/server/api/core/bitstreams/74b9cfaf-f619-43a6-9343-6414a87ae733/content#page=3",
+      "type": "artículo de investigación con fotografías",
+      "year": 2012,
+      "accessed": "2026-12-12",
+      "locator": "ARCHÉ, núms. 6–7 (2011–2012), p. 385 impresa / p. 3 del PDF, figs. 2–3.",
+      "note": "La figura 2 se sitúa en los años ochenta; la figura 3 muestra el frente ya rehabilitado. No se da año exacto ni fotógrafo de esas tomas en los pies. La figura 4 es Cartagena."
     }
   ],
   "methodology": [
@@ -3356,6 +3379,11 @@
       "label": "Ver el Teatro desde poniente antes de la reforma",
       "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22",
       "note": "Antonio Almagro, lámina VII, fotografía superior (publicada en 1979), distinta de la vista del desagüe en la mitad inferior. Contrasta los arcos y el encuentro con la ladera del Castillo. No se conoce la fecha exacta de toma."
+    },
+    {
+      "label": "Graderío y ladera antes de la reforma · ARCHÉ, figura 2",
+      "url": "https://riunet.upv.es/server/api/core/bitstreams/74b9cfaf-f619-43a6-9343-6414a87ae733/content#page=3",
+      "note": "El pie sitúa la toma en los años ochenta. Se ven las gradas sin el cuerpo de escena alto, tramos de fábrica escalonada y la cresta del Castillo al fondo. No es una planta ni mide el trazado."
     },
     {
       "label": "Corredor del postcenio y salida de la cloaca · lámina VII",
