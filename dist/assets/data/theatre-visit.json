@@ -1053,10 +1053,18 @@
             "teatro-ivc-obras-2026"
           ],
           "confidence": "documented"
+        },
+        {
+          "title": "Protección bajo la bóveda",
+          "text": "La foto de marzo de 2026 muestra una red bajo la bóveda y puntos de luz cálida y lateral más fría. La ficha de la ruta no identifica el número del vomitorio.",
+          "sourceIds": [
+            "teatro-foto-red-boveda-2026"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Observa la abertura, el espacio bajo el graderío y el corredor al que llega. La fábrica rugosa del entorno y las barandillas claras ayudan a distinguir las capas visibles.",
-      "modelNote": "La geometría permite leer los huecos y el soporte. El detalle de las escaleras y protecciones es aproximado: el IVC documenta actuaciones posteriores a algunas fotografías de referencia. El suelo del paso se diferencia de los muros: el firme es continuo, con grano y desgaste, sin juntas de sillares. El acabado no modifica la sección ni presupone que los cuatro pasos sean visitables hoy. El reportaje publicado en junio de 2026 muestra soluciones distintas: pasos escalonados, un tramo de firme rugoso y una galería de firme más liso. Sin orientar las tomas no se asigna cada acabado o rasante a un vomitorio concreto.",
+      "modelNote": "La geometría permite leer los huecos y el soporte. El detalle de las escaleras y protecciones es aproximado: el IVC documenta actuaciones posteriores a algunas fotografías de referencia. El suelo del paso se diferencia de los muros: el firme es continuo, con grano y desgaste, sin juntas de sillares. El acabado no modifica la sección ni presupone que los cuatro pasos sean visitables hoy. El reportaje publicado en junio de 2026 muestra soluciones distintas: pasos escalonados, un tramo de firme rugoso y una galería de firme más liso. Sin orientar las tomas no se asigna cada acabado o rasante a un vomitorio concreto. La fototeca incluye un detalle 3D independiente para leer la red y las luces que se ven en la foto de 2026; no se coloca el sistema en los cuatro pasos modelados ni se abre un tramo nuevo.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
@@ -1065,7 +1073,8 @@
         "foto-pasillo-pve-2020",
         "foto-passadis-joanbanjo-2011",
         "foto-vomitori-joanbanjo-2011",
-        "teatro-foto-reja-2020-pve"
+        "teatro-foto-reja-2020-pve",
+        "teatro-foto-red-boveda-2026"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1170,9 +1179,31 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-vomitoria-firme.md",
             "alt": "Comparación de un paso abovedado: el pavimento con trama de sillares se sustituye por un acabado continuo de árido.",
             "caption": "Prueba del material del firme, con la misma sección. La textura del suelo ya no repite los sillares del muro. No es una localización de la fotografía."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/vomitorio-red-luz-lectura.webp",
+            "width": 1140,
+            "height": 600,
+            "dateLabel": "Lectura 3D · diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://s0.wklcdn.com/image_21/641448/256122623/150297480.700x525.jpg",
+            "alt": "Dos vistas 3D de una galería: una red clara sigue la curva de la bóveda, con luz cálida arriba y un foco más frío en el lateral.",
+            "caption": "Detalle de lectura basado en una foto de marzo de 2026. La red y la luz se reproducen por separado de la piedra. No es un levantamiento ni se sitúa en un vomitorio concreto.",
+            "adaptation": "Lámina original de la maqueta; no se reutilizaron los píxeles de la foto."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la red y los focos en la galería · marzo de 2026",
+            "url": "https://s0.wklcdn.com/image_21/641448/256122623/150297480.700x525.jpg",
+            "note": "lamorosangel, foto 150297480 de una ruta subida el 26 de marzo. Se ve la red bajo la bóveda, la luz cálida del techo y el aplique frío del lado izquierdo. La ficha no da medidas ni un acceso concreto."
+          },
+          {
+            "label": "Intervenciones y redes de protección · Institut Valencià de Cultura",
+            "url": "https://ivc.gva.es/es/escena/cultura-impulsa-la-ampliacion-del-aforo-del-teatro-romano-y-nuevas-mejoras-en-el-conjunto-monumental-de-sagunto",
+            "note": "El balance menciona redes colocadas en las obras de 2024. No identifica este arco ni confirma que el montaje de la foto sea de esa campaña."
+          },
           {
             "label": "Consultar la planta y la excavación del teatro",
             "url": "https://revistas.um.es/car/article/download/68181/65651/283861",
@@ -3762,6 +3793,17 @@
       "locator": "8 de enero de 2011",
       "accessed": "2026-12-12",
       "note": "El paso curvo tiene losas pálidas y juntas transversales visibles junto al borde de la barandilla. La foto no da medidas ni confirma el estado de cada tramo tras 2026."
+    },
+    {
+      "id": "teatro-foto-red-boveda-2026",
+      "title": "Red y luminarias bajo una bóveda del Teatro Romano",
+      "author": "lamorosangel",
+      "year": 2026,
+      "url": "https://es.wikiloc.com/rutas-senderismo/visita-a-centro-historico-de-sagunto-teatro-romano-iglesia-de-santa-maria-vuelta-a-castillo-por-sen-256122617",
+      "type": "fotografía de recorrido",
+      "locator": "marzo de 2026 · foto 150297480",
+      "accessed": "2026-12-12",
+      "note": "La foto de marzo de 2026 muestra una red bajo la bóveda y puntos de luz cálida y lateral más fría. La ficha de la ruta no identifica el número del vomitorio."
     }
   ],
   "methodology": [
