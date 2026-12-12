@@ -1,3 +1,4 @@
+import {ALMENARA_RENDER,almenaraRenderOnCourtFace} from './castle-almenara-north-render.js';
 // Eastern enclosure: surviving fabric, hand-registered to current OSM/PNOA.
 // Vertical sections, material weathering and minor fragments are interpretive.
 // No lost roofs, palace or complete historical buildings are restituted here.
@@ -52,6 +53,7 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
    const hi=[Math.max(lo[0]+.08,crown(p,i/n)),Math.max(lo[1]+.08,crown(q,(i+1)/n))];let v=[];
    const c=(r,y,side,atTop)=>[r.x+nx*side*thickness*(atTop?.5:.55),y,r.z+nz*side*thickness*(atTop?.5:.55)];
    quad(v,c(p,lo[0],1,false),c(q,lo[1],1,false),c(q,hi[1],1,true),c(p,hi[0],1,true));
+   if(almenaraRenderOnCourtFace(id,kind,thickness)){batch.raw(key(id,ALMENARA_RENDER),v,tint*(.94+rand(i*13+seed)*.08));v=[];}
    quad(v,c(q,lo[1],-1,false),c(p,lo[0],-1,false),c(p,hi[0],-1,true),c(q,hi[1],-1,true));
    const tone=tint*(.94+rand(i*13+seed)*.08);
    if(crownTint!==1){batch.raw(key(id,kind),v,tone);v=[];}

@@ -1,3 +1,4 @@
+import {ALMENARA_RENDER,ALMENARA_RENDER_REPEAT,finishAlmenaraNorthRender} from './castle-almenara-north-render.js';
 import {SAN_FERNANDO_TRACK,makeSanFernandoTrackTexture} from './castle-san-fernando-track.js';
 import {MONEDA_PLINTH,makeMonedaPlinthTexture} from './castle-moneda-plinth.js';
 import * as THREE from 'three';
@@ -10,7 +11,7 @@ const mod=(n,m)=>(n%m+m)%m;
 export const CASTLE_TEXTURE_METRES={stone:[4.8,3.2],rubble:[3.8,2.9],tapial:[5.5,3.1],ashlar:[4.8,3.2],brick:[2.6,2.0],paving:[9.2,9.2],path:[2.1,2.1],tile:[2.3,2.7],
  'refectorio-tapia':[4.6,4.1],'refectorio-ashlar':[2.8,2.8],'gate-stone':[4.2,3.0],[MONEDA_PLINTH.key]:MONEDA_PLINTH.repeat,[SAN_FERNANDO_TRACK.key]:[SAN_FERNANDO_TRACK.pitch,2.05],'gate-brick':[1.8,1.5],plaster:[3.6,3.6],wood:[1.8,3.2],'gate-timber':[.94,2.52],
  'forum-earth':[5.4,5.4],'forum-gravel':[3.6,3.6],'forum-stone':[3.2,2.4],'worn-ashlar':[2.8,2.8],
- 'east-masonry':[3.8,2.7],'east-render':[3.8,3.4],'east-rock':[4.6,3.0],'east-earth':[4.8,4.8],'east-concrete':[2.8,2.4]};
+ 'east-masonry':[3.8,2.7],'east-render':[3.8,3.4],[ALMENARA_RENDER]:ALMENARA_RENDER_REPEAT,'east-rock':[4.6,3.0],'east-earth':[4.8,4.8],'east-concrete':[2.8,2.4]};
 
 const galleryPatterns={'gallery-floor':[1.5,1.5], 'gallery-timber':[1.5,2.0], 'gallery-wall':[1.85,1.25], 'gallery-ground':[3.2,3.2], 'gallery-slab':[.90,.90]};
 Object.assign(CASTLE_TEXTURE_METRES,galleryPatterns);
@@ -147,6 +148,7 @@ function detailedTexture(kind){
 }
 
 export function createCastleTexture(kind){
+ if(kind===ALMENARA_RENDER)return finishAlmenaraNorthRender(detailedTexture('east-render'));
  if(kind===MONEDA_PLINTH.key)return makeMonedaPlinthTexture(THREE);
  if(kind===SAN_FERNANDO_TRACK.key)return makeSanFernandoTrackTexture(THREE);
  if(galleryPatterns[kind])return galleryTexture(kind);

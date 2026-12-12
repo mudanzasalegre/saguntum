@@ -1529,8 +1529,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue la escalera y observa cómo cambia la altura del adarve. Mira a través de los huecos de la fachada para reconocer las crujías sin cubierta; al otro lado del patio, compara la ventana del extremo norte del edificio oriental.",
-      "modelNote": "Las plantas se contrastan con cartografía y ortofoto; las fachadas, la escalera y los huecos, con fotografías fechadas. Los alzados son aproximados y no constituyen una medición del edificio. No se atribuye una función concreta a cada habitación. Desde fuera se distingue un paño de ladrillo sobre el hueco junto a la torre curva. Se modela como receso cerrado; no es una salida ni una ruta a pie.",
+      "lookFor": "Sigue la escalera y observa cómo cambia la altura del adarve. Mira a través de los huecos de la fachada para reconocer las crujías sin cubierta; al otro lado del patio, compara la ventana del extremo norte del edificio oriental. En la cara que mira al patio, bajo el adarve, el revestimiento claro conserva manchas oscuras que bajan en vertical.",
+      "modelNote": "Las plantas se contrastan con cartografía y ortofoto; las fachadas, la escalera y los huecos, con fotografías fechadas. Los alzados son aproximados y no constituyen una medición del edificio. No se atribuye una función concreta a cada habitación. Desde fuera se distingue un paño de ladrillo sobre el hueco junto a la torre curva. Se modela como receso cerrado; no es una salida ni una ruta a pie. Se distingue ese desgaste solo en la cara interior del lienzo norte. Su distribución es aproximada y no cambia la fábrica, los peldaños, los huecos ni el paso.",
       "sourceIds": [
         "foto-ricsol-2022",
         "civera-cisternas-2007",
@@ -1549,8 +1549,28 @@
       "readingMinutes": 2,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/castillo/fotos/almenara-adarve-mike2014.webp",
+            "kind": "documentary",
+            "width": 1040,
+            "height": 693,
+            "author": "Mike1979 Russia",
+            "dateLabel": "29 de julio de 2014",
+            "alt": "Escalera del adarve de la batería norte de Almenara y paño interior claro con marcas oscuras que bajan en vertical.",
+            "caption": "Desde el patio se ven la escalera y las marcas oscuras bajo el borde del adarve. El contraste con la piedra de los muros bajos ayuda a distinguir ambos cuerpos.",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Almenara_01.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          }
+        ],
         "archiveLinks": [
+          {
+            "label": "Las marcas verticales bajo el adarve · foto 24",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-24.jpg",
+            "note": "Ricardo / Castillos Ricsol. Toma publicada en 2022; fecha de captura no indicada. La escalera y la cara que mira al patio se distinguen en el mismo encuadre."
+          },
           {
             "label": "Ver el receso exterior junto a la torre curva",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-26.jpg",
