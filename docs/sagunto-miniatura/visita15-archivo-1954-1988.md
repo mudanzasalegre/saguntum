@@ -1,0 +1,7 @@
+# Teatro Romano: el estreno de 1954 y las imágenes de consolidaciones publicadas en 1988
+
+- [Programa original P 08-09](https://joaquin-rodrigo.com/index.php/en/programs/item/4136-): el archivo de Joaquín Rodrigo fecha el estreno de *La destrucción de Sagunto* en el 8 de junio de 1954. Es una producción distinta del montaje de *Numancia* de 1948.
+- [Ficha de *Teatro al aire libre*](https://www.rtve.es/play/videos/revista-imagenes/teatro-aire-libre/2856034/): la Filmoteca incluye el Teatro Romano de Sagunto en la sinopsis de este número junto con otros teatros. RTVE Play pidió una cuenta al intentar abrir el vídeo; no se han comprobado fotogramas, minuto de inicio ni el carácter de ningún elemento visible. La fecha del estreno se toma del programa, no de la datación genérica de la ficha de vídeo.
+- [Miguel Hernández Esteban, ARSE 23 (1988), PDF p. 6](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/315_102_Un_nuevo_proyecto_de_restauracion_del_teatro_de_Sagunto-23.pdf#page=6): se ha contrastado la lámina de una galería que recibe luz a través de la bóveda. No identifica el paso, la fase de la reparación ni la fecha exacta de toma. La maqueta de antes de la reforma no abre un hueco basándose en esa foto.
+
+Los enlaces se muestran en las paradas de teatro vivo y restauración en ambos visores; no se reproducen fotos ni vídeo ni se altera la 3D. Fototeca comprobada a 390 y 980 px sin actualizar el Site.

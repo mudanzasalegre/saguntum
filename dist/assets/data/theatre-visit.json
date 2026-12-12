@@ -2099,7 +2099,7 @@
         }
       ],
       "lookFor": "Activa Leer las capas y compara el revestimiento central, los flancos rugosos y el gran cuerpo escénico. En Fuentes puedes abrir las imágenes anteriores y posteriores a la intervención.",
-      "modelNote": "La escena principal muestra el edificio conservado y rehabilitado. Las imágenes históricas sirven para explicar cambios; no se mezclan en una reconstrucción única ni se ofrece un estado romano completo. La postal de Crumière no está fechada. En otra publicación, el pie de la imagen 10 dice «Circa 1960», pero la vista muestra el edificio escénico de la reforma; por eso no se emplea como imagen de 1960.",
+      "modelNote": "La escena principal muestra el edificio conservado y rehabilitado. Las imágenes históricas sirven para explicar cambios; no se mezclan en una reconstrucción única ni se ofrece un estado romano completo. La postal de Crumière no está fechada. En otra publicación, el pie de la imagen 10 dice «Circa 1960», pero la vista muestra el edificio escénico de la reforma; por eso no se emplea como imagen de 1960. Las fotografías de consolidaciones publicadas en 1988 no sitúan cada imagen en planta. No se asigna a un paso concreto la abertura que se ve en la bóveda de la lámina.",
       "sourceIds": [
         "teatro-proyecto-1993",
         "teatro-portaceli-1993",
@@ -2241,6 +2241,11 @@
             "label": "Distinguir las dos épocas en las imágenes del INAH",
             "url": "https://patrimoniomundialmexico.inah.gob.mx/uploads/pdf_publicaciones/7706969224.pdf#page=197",
             "note": "Juan Ruesga, «Usar para conservar», p. 195 impresa. Imagen 8: estado anterior al cuerpo escénico actual. Imágenes 9 y 10: cuerpo de escena rehabilitado. El pie de la 10 no concuerda con lo fotografiado."
+          },
+          {
+            "label": "Galería abovedada y consolidaciones fotografiadas antes de la reforma",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/315_102_Un_nuevo_proyecto_de_restauracion_del_teatro_de_Sagunto-23.pdf#page=6",
+            "note": "Miguel Hernández Esteban, ARSE 23 (1988), PDF p. 6. La lámina muestra un paso abovedado y otra intervención, sin fecha exacta de toma ni localización de cada foto en la planta."
           }
         ]
       }
@@ -2355,6 +2360,16 @@
             "label": "Joaquín Rodrigo en el Teatro Romano · marzo de 1977",
             "url": "https://joaquin-rodrigo.com/index.php/en/photos-archive?start=120",
             "note": "Archivo fotográfico Joaquín Rodrigo, dos retratos de 1977, uno con sus nietas. Cronología distinta del montaje de 1948; son retratos de archivo, no mediciones del teatro."
+          },
+          {
+            "label": "Programa original del estreno de La destrucción de Sagunto · 8 de junio de 1954",
+            "url": "https://joaquin-rodrigo.com/index.php/en/programs/item/4136-",
+            "note": "Archivo Joaquín Rodrigo, P 08-09. El estreno de 1954 es distinto de la representación de Numancia en 1948."
+          },
+          {
+            "label": "Ficha de Filmoteca: ensayos y escenas de La destrucción de Sagunto",
+            "url": "https://www.rtve.es/play/videos/revista-imagenes/teatro-aire-libre/2856034/",
+            "note": "RTVE cataloga material del Teatro Romano dentro del número Teatro al aire libre. Para reproducirlo, RTVE Play pide una cuenta. El vídeo incluye otros recintos y no se indica un minuto sin verificarlo."
           }
         ]
       }
