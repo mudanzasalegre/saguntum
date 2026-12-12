@@ -1,3 +1,4 @@
+import {MONEDA_PLINTH} from './castle-moneda-plinth.js';
 import {installForum2025Path} from './castle-forum-2025-path.js';
 import {buildRefectorio, buildRefectorioHouse} from './castle-refectorio.js';
 import {towerFocus,centralBounds,isRefectorioPerimeter} from './castle-refectorio-plan.js';
@@ -36,7 +37,7 @@ export const castleBuildingIds=new Set([...MAPPED_BUILDINGS.map(b=>b.id),'141938
 const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const noise=n=>{const v=Math.sin(n*127.13+43.7)*43758.5453;return v-Math.floor(v);};
 const COLORS={stone:'#c7b99e',ashlar:'#dfd4bd',rubble:'#b6aa90',tapial:'#c3b08a',brick:'#bd9276',mortar:'#8e8470',paving:'#bdb39d',path:'#c7b998',roof:'#a99d87','visitor-roof':'#a14447','visitor-fascia':'#a04c3a',tile:'#b88769',metal:'#575e55',glass:'#424b45',wood:'#807157','gate-timber':'#a39c90',
- 'gate-stone':'#c5b9a3','gate-brick':'#be9576',plaster:'#c9b58b','forum-earth':'#b7a78f','forum-gravel':'#c0b39c','forum-stone':'#d2cbbb','worn-ashlar':'#ded9cd','forum-grey-limestone':'#a8a4a0',
+ 'gate-stone':'#c5b9a3',[MONEDA_PLINTH.key]:MONEDA_PLINTH.colour,'gate-brick':'#be9576',plaster:'#c9b58b','forum-earth':'#b7a78f','forum-gravel':'#c0b39c','forum-stone':'#d2cbbb','worn-ashlar':'#ded9cd','forum-grey-limestone':'#a8a4a0',
  'east-concrete':'#9b968a','east-recess':'#49483d','east-masonry':'#c3bba8','east-render':'#c5b4a1','east-rock':'#bcb7a6','east-earth':'#b9ad94','east-scrub':'#707951','dry-grass':'#a19769'};
 Object.assign(COLORS,{'gallery-floor':'#4c5153','gallery-wall':'#c3b8a4','gallery-arch-render':'#b87354','gallery-ground':'#c3b398','gallery-slab':'#b6afa3','gallery-timber':'#624633','iron':'#4d4841','sign-cream':'#e6e1d0','sign-blue':'#3e677f','gallery-green':'#81918a','panel-clay':'#ac705a','lamp-glaze':'#fff9ee','vault-plaster':'#b8aa94','vault-floor':'#a9977d','blue-limestone':'#969e9c','cut-groove':'#606b68','shelter-grey':'#b5b2a4','shelter-oxide':'#9a7167','refectorio-tapia':'#c39a77','refectorio-ashlar':'#d2bca1'});
 Object.assign(COLORS,{'armas-gate-oxide':'#51352c','armas-gate-rim':'#624736','armas-paving':'#a7a29b','conejera-recess':'#52473b'});
@@ -120,6 +121,7 @@ class CastleBatch{
    const[regionId,component,period,kind]=key.split('|'),g=new THREE.BufferGeometry();
    g.setAttribute('position',new THREE.Float32BufferAttribute(part.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(part.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(part.c,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(part.uv,2));g.computeBoundingSphere();g.computeBoundingBox();
    const material=new THREE.MeshStandardMaterial({color:COLORS[kind]||COLORS.stone,roughness:kind==='gallery-floor'?.49:kind==='metal'?.63:kind==='glass'?.4:.96,metalness:kind==='metal'?.18:0,vertexColors:true,map:textures.get(castleTextureFamily(kind))||null});
+   if(kind===MONEDA_PLINTH.key){material.bumpMap=material.map;material.bumpScale=MONEDA_PLINTH.bump;}
    material.name='Castillo · '+component+' · '+kind;materials.push(material);
    const mesh=new THREE.Mesh(g,material);mesh.name='Castillo · '+component+' · '+kind;mesh.castShadow=true;mesh.receiveShadow=true;
    mesh.userData={castleFabric:true,regionId,component,period,materialKind:kind,sourceConfidence:period==='unknown'?'cartographic-plan-undated-fabric':'identified-structure-approximate-elevation',baseColor:material.color.clone(),baseMap:material.map};group.add(mesh);
@@ -581,6 +583,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   const focus=selected?focuses[selected]:null;
   for(const mesh of group.children){if(!mesh.isMesh||!mesh.userData.castleFabric)continue;const d=mesh.userData,m=mesh.material;
    const nextMap=readingMode==='periods'?null:d.baseMap;if(m.map!==nextMap){m.map=nextMap;m.needsUpdate=true;}
+   if(d.materialKind===MONEDA_PLINTH.key)m.bumpMap=nextMap;
    m.color.copy(d.baseColor);
    if(readingMode==='periods')m.color.set(PERIOD_COLORS[d.period]||PERIOD_COLORS.unknown);
    const match=focus&&(focus.kind==='overview'||focus.kind==='precinct'&&d.regionId===focus.regionId||focus.components.includes(d.component));

@@ -206,7 +206,7 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
  // footing and bonds into the walls at the east along the chord.
  const centerU=radiusT,noseShift=3.85;
  function drum(theta,r,shift=noseShift){return neckLine.point(centerU+r*Math.cos(theta),shift+r*Math.sin(theta));}
- const tower='torre-moneda',plinth=key(tower,'gate-stone','medieval'),stone=key(tower,'refectorio-ashlar','medieval'),core=key(tower,'east-masonry','medieval');
+ const tower='torre-moneda',plinth=key(tower,'moneda-plinth','medieval'),stone=key(tower,'refectorio-ashlar','medieval'),core=key(tower,'east-masonry','medieval');
  const footing=towerY-5.25;
  block(neckLine,-.30,2*radiusT+.30,-.22,noseShift+radiusT-.10,cutBottom,footing,plinth,.93,.18);
  const lineEnd=2*radiusT;
