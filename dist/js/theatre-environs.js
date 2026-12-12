@@ -1,5 +1,5 @@
 import * as THREE from '../assets/vendor/three.core.js';
-import {rearGratingUV} from './theatre-rear-grating-04b.js';
+import {rearGratingUV,REAR_GRATING_04A} from './theatre-rear-grating-04b.js';
 
 // Immediate setting of the theatre, in its registered local metre frame.
 // These OSM traces are a compact extract of cartography.json (2026-11-19),
@@ -425,17 +425,17 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
  // connect to the vaulted west exit or define a public navigation route.
  {
   const part='entorno-pasarela-trasera-a',guard='entorno-pasarela-trasera-a-defensas';
-  const {a,b,length,point,stations,relative,rise,width}=Z04A,datum=Z04A_DATUM-Z08_BASE;
+  const {a,b,length,point,stations,relative,rise,width,station}=Z04A,datum=Z04A_DATUM-Z08_BASE;
   const edge=(u,side,y)=>{const[x,z]=point(u,side);return[x,y,z];};
-  const deck=[],grate=[],rail=[],supports=[];
-  function strip(out,u0,u1,v0,v1,w0,w1,y0,y1,t){
+  const deck=[],grid=[],rail=[],supports=[];
+  function strip(out,u0,u1,v0,v1,w0,w1,y0,y1,t,skin=out){
    const a=edge(u0,v0,y0),b=edge(u1,v1,y1),c=edge(u1,w1,y1),d=edge(u0,w0,y0),
     A=edge(u0,v0,y0-t),B=edge(u1,v1,y1-t),C=edge(u1,w1,y1-t),D=edge(u0,w0,y0-t);
-   quad(out,a,d,c,b);quad(out,A,B,C,D);quad(out,a,b,B,A);quad(out,d,D,C,c);quad(out,a,A,D,d);quad(out,b,c,C,B);
+   quad(skin,a,d,c,b);quad(skin,A,B,C,D);quad(out,a,b,B,A);quad(out,d,D,C,c);quad(out,a,A,D,d);quad(out,b,c,C,B);
   }
   for(let i=1;i<stations.length;i++){
    const u0=stations[i-1],u1=stations[i],w0=width(u0)/2,w1=width(u1)/2,y0=datum+relative[i-1],y1=datum+relative[i];
-   strip(deck,u0,u1,-w0,-w1,w0,w1,y0,y1,i===2?.094:.064);
+   strip(deck,u0,u1,-w0,-w1,w0,w1,y0,y1,i===2?.094:.064,grid);
    for(const side of[-1,1]){
     const h=side<0?.90:.80,lo=Math.min(side*w0,side*w0-.028),hi=Math.min(side*w1,side*w1-.028);
     strip(rail,u0,u1,lo,hi,lo+.029,hi+.029,y0+h,y1+h,.029);
@@ -444,10 +444,6 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
      const y=datum+rise(u),v=side*width(u)/2;
      strip(rail,u-.006,u+.006,v-.007,v-.007,v+.007,v+.007,y+h-.018,y+h-.018,h-.065);
     }
-   }
-   for(let u=u0+.065;u<u1-.04;u+=i===2?.084:.124){
-    const y=datum+rise(u),w=width(u)*.471;
-    strip(grate,u,u+.009,-w,-w,w,w,y+.008,y+.008,.012);
    }
   }
   for(const u of[.87,2.21,3.39,6.36,8.05,9.78,10.64])if(u<length-.07){
@@ -458,7 +454,9 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
     strip(supports,u-.032,u+.032,v-.045,v-.045,v+.045,v+.045,d-.19,d-.19,Math.max(.26,d-floor+.42));
    }
   }
-  raw(part,'contemporary','rail',deck,.90,'fixed');raw(part,'contemporary','rail',grate,.71,'fixed');
+  raw(part,'contemporary','rail',deck,.90,'fixed');
+  // D02 5.9: 04-A uses a tighter 34 x 38 mm mesh, not the 04-B grid.
+  raw(part,'contemporary','rearGrating04A',grid,.95,'fixed',rearGratingUV(grid,station,false,REAR_GRATING_04A));
   raw(guard,'contemporary','metal',rail,.93,'fixed');raw(guard,'contemporary','metal',supports,.83,'fixed');
   plan('entorno-acceso-04a',edgePolygon(a,b,1.16),'path','contemporary',true);
   qa.rearDeckA={mode:'project profile and pre-work orthophoto; no as-built survey',a,b,datum,stations,relative,widths:[1.20,1.10],asBuiltCertified:false,physicalAccessCertified:false};

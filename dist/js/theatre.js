@@ -1,4 +1,4 @@
-import {makeRearGrating04B,REAR_GRATING_04B} from './theatre-rear-grating-04b.js';
+import {makeRearGrating04A,makeRearGrating04B,REAR_GRATING_04A,REAR_GRATING_04B} from './theatre-rear-grating-04b.js';
 import {appendTheatreVaultBarrel,theatreVaultCourseTexture,THEATRE_VAULT_FINISH} from './theatre-vault-courses.js';
 import { CAVEA_SLAB_FINISH,caveaSlabTexture,seatingUV,caveaSlabUV } from "./theatre-cavea-slab-finish.js";
 import {appendTheatreProscaeniumFacing,PROSCAENIUM_FACING} from "./theatre-proscaenium-facing.js";
@@ -157,6 +157,7 @@ export const OUTER_CAVEA_FACE=Object.freeze({
 // visible stone module; they do not inventory individual as-built joints.
 export { CAVEA_SLAB_FINISH };
 const MATERIALS={
+ rearGrating04A:{color:'#cdd1cb',roughness:.71,metalness:.32,map:'rearGrating04A',alphaTest:REAR_GRATING_04A.cutoff},
  rearGrating04B:{color:'#cdd1cb',roughness:.71,metalness:.32,map:'rearGrating04B',alphaTest:REAR_GRATING_04B.cutoff},
  caveaSlab:{color:'#fffcf4',roughness:.92,map:'caveaSlab'},
  caveaSlabEdge:{color:'#fffdf7',roughness:.90,map:'caveaSlab'},
@@ -218,7 +219,7 @@ class Batch{
  }
  raw(key,p,tint=1,polarRadius=0,surfaceUV=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius,surfaceUV);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE),rearGrating04B:makeRearGrating04B(THREE)},materials=[];
+  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE),rearGrating04A:makeRearGrating04A(THREE),rearGrating04B:makeRearGrating04B(THREE)},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
