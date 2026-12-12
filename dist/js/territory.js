@@ -69,13 +69,13 @@ export async function openSimulator({atlasMode=false}={}){
   const core={x:(sag.x+port.x)/2,z:(sag.z+grau.z)/2,anchors:zones,range:Math.max(6100,Math.hypot(port.x-sag.x,grau.z-sag.z)*.94)};
   let nav,buildings,network,heritage,atmosphere,renderer,canopy,tourPanel,selected=null,historical=false;
   let focus2D={...core},budget=1,hour=15,markerButtons=[];
-  let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null,theatreAditusReturn=null,theatreDrainReturn=null;
+  let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null,theatreAditusReturn=null,theatreAditusSide=null,theatreDrainReturn=null;
   const theatreSectionSource='https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_10';
   // A separate comparison, not the generic Roman reconstruction or the
   // cutaway. Reuse styling, without changing the existing circus controls.
   const theatreToggle=document.createElement('div');theatreToggle.className='sim-circo-modes';theatreToggle.id='sim-theatre-presentation';theatreToggle.setAttribute('role','group');theatreToggle.setAttribute('aria-label','Estado del Teatro Romano');theatreToggle.hidden=true;
-  const theatreCurrent=document.createElement('button'),theatreEarlier=document.createElement('button'),theatreCrossSection=document.createElement('button'),theatreAditus=document.createElement('button'),theatreDrain=document.createElement('button');
-  for(const [button,id,label] of [[theatreCurrent,'sim-theatre-current','Actual'],[theatreEarlier,'sim-theatre-earlier','Antes de la reforma'],[theatreCrossSection,'sim-theatre-cross-section','Corte D de Almagro'],[theatreAditus,'sim-theatre-east-aditus','Aditus este'],[theatreDrain,'sim-theatre-drain-plan','Planta de las cloacas']]){
+  const theatreCurrent=document.createElement('button'),theatreEarlier=document.createElement('button'),theatreCrossSection=document.createElement('button'),theatreAditus=document.createElement('button'),theatreWestAditus=document.createElement('button'),theatreDrain=document.createElement('button');
+  for(const [button,id,label] of [[theatreCurrent,'sim-theatre-current','Actual'],[theatreEarlier,'sim-theatre-earlier','Antes de la reforma'],[theatreCrossSection,'sim-theatre-cross-section','Corte D de Almagro'],[theatreAditus,'sim-theatre-east-aditus','Aditus este'],[theatreWestAditus,'sim-theatre-west-aditus','Aditus oeste'],[theatreDrain,'sim-theatre-drain-plan','Planta de las cloacas']]){
     button.type='button';button.id=id;button.textContent=label;theatreToggle.append(button);
   }
   const theatrePlan=document.createElement('figure');theatrePlan.id='sim-theatre-plan';theatrePlan.hidden=true;theatrePlan.style.margin='.45rem 0';
@@ -116,9 +116,12 @@ export async function openSimulator({atlasMode=false}={}){
     theatreDrain.hidden=!theatre||!old||!heritage;
     theatreDrain.setAttribute('aria-pressed',String(inDrain));
     theatreDrain.textContent=inDrain?'Volver al conjunto anterior':'Planta de las cloacas';
-    theatreAditus.hidden=!theatre||!old||!heritage;
-    theatreAditus.setAttribute('aria-pressed',String(inAditus));
-    theatreAditus.textContent=inAditus?'Volver al conjunto anterior':'Aditus este';
+    for(const [button,side,label] of [[theatreAditus,'east','Aditus este'],[theatreWestAditus,'west','Aditus oeste']]){
+      button.hidden=!theatre||!old||!heritage;
+      const active=inAditus&&theatreAditusSide===side;
+      button.setAttribute('aria-pressed',String(active));
+      button.textContent=active?'Volver al conjunto anterior':label;
+    }
     theatreCrossSection.hidden=!theatre||!old||!heritage;
     theatreCrossSection.setAttribute('aria-pressed',String(inCrossSection));
     theatreCrossSection.textContent=inCrossSection?'Volver al conjunto anterior':'Corte D de Almagro';
@@ -130,7 +133,7 @@ export async function openSimulator({atlasMode=false}={}){
     if(!theatre)return;
     const viewPresentation=cameras.theatre?.[activeStop?.id]?.presentation;
     const phase=viewPresentation?.requiresSection||activeStop?.requiresSection?'cut':requestedVisitMode(selected,activeStop,viewPresentation);
-    const summary=inDrain?'Planta 5 de Almagro (1979). Gris verdoso: 3 m entre los muros del postcenio. Verde: eje central y ramales; ocre: lado este; círculo: salida. Sin cotas ni paso a pie.':inCrossSection?'Corte de Almagro (1979). Tres huecos documentados, sin deducir su profundidad ni un paso a pie.':old?(heritage?'Antes de las obras de 1990 · observación, no recorrido a pie. El entorno exterior es actual.':'Esquema del Teatro antes de las obras de 1990 · el mapa territorial es actual.'):phase==='cut'?'Sección de la visita':phase==='historical'?'Reconstrucción histórica':'';
+    const summary=inAditus&&theatreAditusSide==='west'?'Aditus oeste antes de la reforma · encuadre virtual del frente, no recorrido a pie.':inDrain?'Planta 5 de Almagro (1979). Gris verdoso: 3 m entre los muros del postcenio. Verde: eje central y ramales; ocre: lado este; círculo: salida. Sin cotas ni paso a pie.':inCrossSection?'Corte de Almagro (1979). Tres huecos documentados, sin deducir su profundidad ni un paso a pie.':old?(heritage?'Antes de las obras de 1990 · observación, no recorrido a pie. El entorno exterior es actual.':'Esquema del Teatro antes de las obras de 1990 · el mapa territorial es actual.'):phase==='cut'?'Sección de la visita':phase==='historical'?'Reconstrucción histórica':'';
     $('history').hidden=true;$('era').hidden=!note&&!summary;
     $('era').textContent=note||summary;
     if(old&&(inCrossSection||!heritage)&&!note){
@@ -158,7 +161,7 @@ export async function openSimulator({atlasMode=false}={}){
   function clearTheatreEra(update=true,note,preserveFrame=false){
     const view=preserveFrame&&theatreEra==='historical'&&(theatreDrainReturn||theatreAditusReturn||theatreSectionReturn||nav?.snapshot());
     theatreDrainReturn=null;
-    theatreAditusReturn=null;
+    theatreAditusReturn=null;theatreAditusSide=null;
     theatreSectionReturn=null;
     ++theatreEraToken;theatreEra='current';status.theatreEra='current';
     network?.setTheatreRoadEra(false);
@@ -206,7 +209,7 @@ export async function openSimulator({atlasMode=false}={}){
     }else{
       const previous=theatreDrainReturn||theatreAditusReturn||nav.snapshot(),pose=heritage.setTheatreSectionD(true);
       theatreDrainReturn=null;
-      theatreAditusReturn=null;
+      theatreAditusReturn=null;theatreAditusSide=null;
       if(!pose)return;
       theatreSectionReturn=previous;
       const aspect=innerWidth/Math.max(1,innerHeight);
@@ -215,22 +218,26 @@ export async function openSimulator({atlasMode=false}={}){
     }
     showTheatreControls();
   };
-  theatreAditus.onclick=()=>{
+  function focusTheatreAditus(side){
     if(selected?.id!=='theatre'||theatreEra!=='historical'||!heritage||!nav)return;
-    const pose=heritage.theatreEastAditusView();
+    const pose=side==='west'?heritage.theatreWestAditusView():heritage.theatreEastAditusView();
     if(!pose)return;
-    if(theatreAditusReturn){
-      pinEraView(theatreAditusReturn);theatreAditusReturn=null;
+    if(theatreAditusReturn&&theatreAditusSide===side){
+      pinEraView(theatreAditusReturn);theatreAditusReturn=null;theatreAditusSide=null;
     }else{
-      theatreAditusReturn=theatreDrainReturn||theatreSectionReturn||nav.snapshot();theatreSectionReturn=null;theatreDrainReturn=null;
+      // Changing sides keeps the original overview, not the other close-up.
+      theatreAditusReturn=theatreAditusReturn||theatreDrainReturn||theatreSectionReturn||nav.snapshot();
+      theatreAditusSide=side;theatreSectionReturn=null;theatreDrainReturn=null;
       heritage.setTheatreDrainagePlan(false);
       heritage.setTheatreSectionD(false);
-      const k=Math.max(1,1.08/(innerWidth/Math.max(1,innerHeight)));
+      const k=Math.max(1,(side==='west'?1.12:1.08)/(innerWidth/Math.max(1,innerHeight)));
       const eye=pose.eye.clone().sub(pose.target).multiplyScalar(k).add(pose.target);
       nav.frame(pose.target,eye,pose.fov,true,true);
     }
     showTheatreControls();
-  };
+  }
+  theatreAditus.onclick=()=>focusTheatreAditus('east');
+  theatreWestAditus.onclick=()=>focusTheatreAditus('west');
   theatreDrain.onclick=()=>{
     if(selected?.id!=='theatre'||theatreEra!=='historical'||!heritage||!nav)return;
     if(theatreDrainReturn){
@@ -238,7 +245,7 @@ export async function openSimulator({atlasMode=false}={}){
     }else{
       const previous=theatreAditusReturn||theatreSectionReturn||nav.snapshot();
       const pose=heritage.setTheatreDrainagePlan(true);if(!pose)return;
-      theatreDrainReturn=previous;theatreAditusReturn=null;theatreSectionReturn=null;
+      theatreDrainReturn=previous;theatreAditusReturn=null;theatreAditusSide=null;theatreSectionReturn=null;
       const aspect=innerWidth/Math.max(1,innerHeight);
       const eye=pose.eye.clone().sub(pose.target).multiplyScalar(Math.max(1,1.30/aspect)).add(pose.target);
       nav.frame(pose.target,eye,pose.fov,true,true);

@@ -67,5 +67,12 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
   target:sheet.localToWorld(new T.Vector3(-33.15,5.75,-4.8)),
   fov:59,physicalAccess:false
  });
- return {root,sheet,eastAditusView,drainPlan:theatreDrainagePlanView(sheet),sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
+ // View across the documented western front. The eye is an exterior virtual
+ // viewpoint, not a waypoint, doorway or certified position on the ground.
+ const westAditusView=()=>({
+  eye:sheet.localToWorld(new T.Vector3(36.8,11.4,-26.4)),
+  target:sheet.localToWorld(new T.Vector3(30.35,7.36,-5.73)),
+  fov:44,physicalAccess:false
+ });
+ return {root,sheet,eastAditusView,westAditusView,drainPlan:theatreDrainagePlanView(sheet),sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
 }

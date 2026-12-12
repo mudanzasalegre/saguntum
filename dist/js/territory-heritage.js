@@ -285,6 +285,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
  }
  return {places,group:root,get stats(){return status;},setTheatreEarlier,setTheatreSectionD,
   theatreEastAditusView(){return theatreEarlierMode()?theatreEarlier.scene.eastAditusView():null;},
+  theatreWestAditusView(){return theatreEarlierMode()?theatreEarlier.scene.westAditusView():null;},
   setTheatreDrainagePlan(on){
    if(!theatreEarlierMode())return null;
    const old=theatreEarlier.scene;
