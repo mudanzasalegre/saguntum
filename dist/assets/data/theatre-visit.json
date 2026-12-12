@@ -865,7 +865,9 @@
         "teatro-ivc-obras-2026",
         "teatro-fotos-turisme",
         "teatro-almagro-corte-d",
-        "foto-pasillo-pve-2020"
+        "foto-pasillo-pve-2020",
+        "foto-passadis-joanbanjo-2011",
+        "foto-vomitori-joanbanjo-2011"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -917,6 +919,34 @@
             "alt": "Galería de piedra del teatro con bóveda curva, huecos a ambos lados y un giro iluminado al fondo.",
             "caption": "En esta galería se ven las juntas de la bóveda y el cambio en la luz entre los huecos laterales y el giro del fondo. La ficha de la foto no identifica el pasillo con un número de vomitorio.",
             "adaptation": "Conversión a WebP de 541 × 960, sin recorte ni retoque. Se mantiene la licencia."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/passadis-2011-joanbanjo.webp",
+            "width": 737,
+            "height": 960,
+            "kind": "archive",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Passad%C3%ADs_d%27acc%C3%A9s_a_les_grades%2C_teatre_rom%C3%A0_de_Sagunt.JPG",
+            "alt": "Pasadizo abovedado, con pequeñas lámparas y una boca iluminada al fondo.",
+            "caption": "El pasaje de acceso a las gradas en 2011. De cerca se ven las juntas longitudinales y el arranque de la bóveda. No identifica un vomitorio concreto ni su recorrido actual.",
+            "adaptation": "Conversión a WebP de 737 × 960, sin recorte ni retoque. Se mantiene la licencia."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/vomitori-2011-joanbanjo.webp",
+            "width": 741,
+            "height": 960,
+            "kind": "archive",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Vomitori_del_teatre_rom%C3%A0_de_Sagunt.JPG",
+            "alt": "Boca estrecha de mampostería, escalones irregulares y barandillas claras en el graderío.",
+            "caption": "Salida al graderío en 2011. Complementa la vista interior: en este punto hay escalones de piedra y una boca más estrecha hacia la sombra. No se asigna a una boca numerada.",
+            "adaptation": "Conversión a WebP de 741 × 960, sin recorte ni retoque. Se mantiene la licencia."
           }
         ],
         "archiveLinks": [
@@ -2687,6 +2717,28 @@
       "type": "fotografía de autor",
       "locator": "8 de enero de 2011",
       "note": "Detalle del aparejo de un muro exterior del teatro. Muestra contraste de piedras y juntas, pero no identifica por sí solo el lienzo del pórtico ni su estado actual."
+    },
+    {
+      "id": "foto-passadis-joanbanjo-2011",
+      "title": "Passadís d'accés a les grades",
+      "author": "Joanbanjo",
+      "year": 2011,
+      "accessed": "2026-12-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Passad%C3%ADs_d%27acc%C3%A9s_a_les_grades%2C_teatre_rom%C3%A0_de_Sagunt.JPG",
+      "type": "fotografía de autor",
+      "locator": "8 de enero de 2011",
+      "note": "El pasaje de acceso a las gradas en 2011. De cerca se ven las juntas longitudinales y el arranque de la bóveda. No identifica un vomitorio concreto ni su recorrido actual."
+    },
+    {
+      "id": "foto-vomitori-joanbanjo-2011",
+      "title": "Vomitori del teatre romà de Sagunt",
+      "author": "Joanbanjo",
+      "year": 2011,
+      "accessed": "2026-12-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Vomitori_del_teatre_rom%C3%A0_de_Sagunt.JPG",
+      "type": "fotografía de autor",
+      "locator": "8 de enero de 2011",
+      "note": "Salida al graderío en 2011. Complementa la vista interior: en este punto hay escalones de piedra y una boca más estrecha hacia la sombra. No se asigna a una boca numerada."
     }
   ],
   "methodology": [

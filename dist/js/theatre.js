@@ -93,6 +93,34 @@ function passageTexture(){
  for(let i=0;i<6200;i++){ctx.fillStyle=i%3?'rgba(48,47,45,.095)':'rgba(228,225,209,.13)';ctx.fillRect(noise(i+1)*512,noise(i+197)*512,1+noise(i)*1.6,.9);}
  const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
 }
+// The courses seen in the 2011 and 2020 passage photos run along the
+// tunnel, not across the silhouette as a world-planar material would.
+// The joints are procedural, not sampled from either picture.
+function vaultCourseTexture(){
+ const canvas=document.createElement('canvas'),n=512;
+ canvas.width=canvas.height=n;const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#777269';ctx.fillRect(0,0,n,n);
+ const forTiles=(x,y,w,h,draw)=>{for(const u of[0,-n])for(const v of[0,-n])if(x+u+w>0&&y+v+h>0)draw(x+u,y+v);};
+ const rows=13;
+ for(let row=0;row<rows;row++){
+  const y=row*n/rows,h=n/rows,offset=Math.floor(noise(row*29+8)*n);
+  const cuts=[0,97+noise(row*31)*29,211+noise(row*32)*29,336+noise(row*33)*28,429+noise(row*37)*26,n];
+  for(let i=0;i<cuts.length-1;i++){
+   const k=noise(row*101+i*53+7),x=(offset+cuts[i])%n,w=cuts[i+1]-cuts[i];
+   forTiles(x,y,w,h,(u,v)=>{
+    ctx.fillStyle='hsl('+(35+8*k)+','+(9+5*k)+'%,'+(53+16*k)+'%)';
+    ctx.fillRect(u+1.55,v+1.5,w-2.8,h-3);
+    ctx.fillStyle='rgba(236,225,199,.18)';ctx.fillRect(u+2,v+2,w-4,1.3);
+   });
+  }
+ }
+ for(let i=0;i<7350;i++){
+  const x=noise(i*13+1)*n,y=noise(i*29+8)*n,w=.6+noise(i*7+11)*2.1,h=.7+noise(i*17+2)*1.8;
+  ctx.fillStyle=i%4?'rgba(63,57,51,.10)':'rgba(226,215,195,.13)';
+  forTiles(x,y,w,h,(u,v)=>ctx.fillRect(u,v,w,h));
+ }
+ const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
+}
 function stoneTexture(kind='masonry'){
  const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
  const ctx=canvas.getContext('2d'),brick=kind==='brick',rows=brick?35:19,dy=512/rows,dx=brick?60:43;
@@ -215,6 +243,7 @@ const MATERIALS={
  outerCaveaStone:{color:'#d9cdb9',roughness:1,map:'outerCaveaStone'},
  masonry:{color:'#c8bca5',roughness:1,map:'masonry'},
  passageMasonry:{color:'#aba99a',roughness:1,map:'passage'},
+ vaultCourses:{color:'#bbb5a5',roughness:1,map:'vault'},
  limestone:{color:'#dcd4bd',roughness:.87},
  displayAshlar:{color:'#a7a5a1',roughness:1},
  displayFill:{color:'#e4dfd1',roughness:.88},
@@ -238,7 +267,7 @@ const MATERIALS={
 class Batch{
  constructor(){this.parts=new Map();this.boxGeo=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
  key(component,period,kind){return component+'|'+period+'|'+kind;}
- geometry(key,g,transform=new THREE.Matrix4(),tint=1,polarRadius=0){
+ geometry(key,g,transform=new THREE.Matrix4(),tint=1,polarRadius=0,surfaceUV=null){
   const n=g.index?g.toNonIndexed():g;if(!n.attributes.normal)n.computeVertexNormals();
   let batch=this.parts.get(key);if(!batch){batch={p:[],n:[],u:[],c:[]};this.parts.set(key,batch);}
   const p=n.attributes.position,no=n.attributes.normal,v=new THREE.Vector3(),norm=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(transform);
@@ -247,7 +276,8 @@ class Batch{
    v.fromBufferAttribute(p,i).applyMatrix4(transform);norm.fromBufferAttribute(no,i).applyMatrix3(nm).normalize();
    batch.p.push(v.x,v.y,v.z);batch.n.push(norm.x,norm.y,norm.z);
    const ax=Math.abs(norm.x),ay=Math.abs(norm.y),az=Math.abs(norm.z);
-   if(typeof polarRadius==='object'){
+   if(surfaceUV)batch.u.push(surfaceUV[2*i],surfaceUV[2*i+1]);
+   else if(typeof polarRadius==='object'){
     const {radius,top,phase}=polarRadius;
     // Keep theta's metre scale fixed for the whole tread: the same
     // joint angle reaches its nose and its upright, rather than shearing
@@ -264,13 +294,13 @@ class Batch{
   if(w<=0||h<=0||d<=0)return;
   const m=new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),yaw),new THREE.Vector3(w,h,d));this.geometry(key,this.boxGeo,m,tint);
  }
- raw(key,p,tint=1,polarRadius=0){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius);g.dispose();}
+ raw(key,p,tint=1,polarRadius=0,surfaceUV=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius,surfaceUV);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),stageTimber:stageTimberTexture(),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture()},materials=[];
+  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),vault:vaultCourseTexture(),stageTimber:stageTimberTexture(),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture()},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?.014:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -338,19 +368,33 @@ function wallWithDoors(batch,key,{x=0,z,y0,y1,width,depth,doors}){
  if(cursor<width/2)batch.box(key,x+(cursor+width/2)/2,(y0+y1)/2,z,width/2-cursor,y1-y0,depth);
 }
 // Barrel shell: its axis is local Z. No dark rectangle or end cap closes a door.
-function barrel(batch,key,{x,y,z,length,width,height,thickness=.6,yaw=0}){
+function barrel(batch,key,{x,y,z,length,width,height,thickness=.6,yaw=0,courseKey=null}){
  const radius=width/2,spring=height-radius,out=[];
  const point=(u,v,w)=>[x+u*Math.cos(yaw)+w*Math.sin(yaw),y+v,z-u*Math.sin(yaw)+w*Math.cos(yaw)];
  const box=(u,v,w,a,b,c)=>batch.box(key,...point(u,v,w),a,b,c,yaw);
  box(-radius-thickness/2,spring/2,0,thickness,spring,length);box(radius+thickness/2,spring/2,0,thickness,spring,length);
- for(let i=0;i<24;i++){
-  const a=i*PI/24,b=(i+1)*PI/24;
+ const inner=[],uv=[],segments=courseKey?48:24;
+ for(let i=0;i<segments;i++){
+  const a=i*PI/segments,b=(i+1)*PI/segments;
   const P=(r,t,d)=>point(Math.cos(t)*r,spring+Math.sin(t)*r,d);
-  for(const depth of[-length/2,length/2])quad(out,P(radius,a,depth),P(radius,b,depth),P(radius+thickness,b,depth),P(radius+thickness,a,depth));
-  quad(out,P(radius,a,-length/2),P(radius,b,-length/2),P(radius,b,length/2),P(radius,a,length/2));
-  quad(out,P(radius+thickness,b,-length/2),P(radius+thickness,a,-length/2),P(radius+thickness,a,length/2),P(radius+thickness,b,length/2));
+  const w=-length/2,e=length/2,R=radius+thickness;
+  if(courseKey){
+   // Correct front faces without making stone materials two-sided. The
+   // ceiling faces into the void; the exterior and each end face away.
+   quad(inner,P(radius,b,w),P(radius,a,w),P(radius,a,e),P(radius,b,e));
+   const u=length/3.6,v0=radius*a/2.5,v1=radius*b/2.5;
+   uv.push(0,v1,0,v0,u,v0,0,v1,u,v0,u,v1);
+   quad(out,P(R,a,w),P(R,b,w),P(R,b,e),P(R,a,e));
+   quad(out,P(radius,a,w),P(radius,b,w),P(R,b,w),P(R,a,w));
+   quad(out,P(radius,b,e),P(radius,a,e),P(R,a,e),P(R,b,e));
+  }else{
+   for(const depth of[w,e])quad(out,P(radius,a,depth),P(radius,b,depth),P(R,b,depth),P(R,a,depth));
+   quad(out,P(radius,a,w),P(radius,b,w),P(radius,b,e),P(radius,a,e));
+   quad(out,P(R,b,w),P(R,a,w),P(R,a,e),P(R,b,e));
+  }
  }
  batch.raw(key,out);
+ if(courseKey)batch.raw(courseKey,inner,1,0,uv);
 }
 function strip(batch,key,a,b,width,height){const dx=b[0]-a[0],dz=b[2]-a[2],length=Math.hypot(dx,dz);batch.box(key,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,length,height,width,-Math.atan2(dz,dx));}
 const ringPlan=(r0,r1,a0=0,a1=PI,steps=48)=>{const p=[];for(let i=0;i<=steps;i++){const a=a0+(a1-a0)*i/steps;p.push([Math.cos(a)*r1,Math.sin(a)*r1]);}for(let i=steps;i>=0;i--){const a=a0+(a1-a0)*i/steps;p.push([Math.cos(a)*r0,Math.sin(a)*r0]);}return p;};
@@ -440,11 +484,12 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   for(const[a,z,modern]of[[.012,o.pale[0],false],[...o.pale,true],[o.pale[1],PI-.012,false]])arc(b,K(o.id,modern?'contemporary':'mixed',modern?'paving':'masonry'),r0,r1,y0,y1,a,z,Math.ceil((z-a)*r1),modern?.96:.87);
   railArc(b,K(o.id,'contemporary','rail'),r0+.08,y1,o.pale[0],o.pale[1]);
  }
+ qa.vomitoriaFinish={source:'Teatro de Sagunto · Joanbanjo (2011) y Pieter van Everdingen (2020)',surface:'intrados readable from the void, joints in longitudinal courses',dimensionsUnchanged:true,individualPhotographStationsUnconfirmed:true};
  for(const a of vomAngles){
   const rr=28.05,y=9.15,ax=Math.cos(a),az=Math.sin(a),yaw=PI/2-a;
   b.box(K('vomitoria','mixed','masonry'),ax*30.1,y-.1,az*30.1,1.78,.2,9.2,yaw,.88);
   for(const side of[-1,1])b.box(K('vomitoria','mixed','passageMasonry'),ax*rr+Math.cos(a+PI/2)*side*1.14,y+1.25,az*rr+Math.sin(a+PI/2)*side*1.14,.46,2.5,5.0,yaw,.91);
-  barrel(b,K('vomitoria','mixed','passageMasonry'),{x:ax*32.5,y,z:az*32.5,length:5.0,width:1.78,height:2.65,thickness:.38,yaw});
+  barrel(b,K('vomitoria','mixed','passageMasonry'),{x:ax*32.5,y,z:az*32.5,length:5.0,width:1.78,height:2.65,thickness:.38,yaw,courseKey:K('vomitoria','mixed','vaultCourses')});
   qa.openings.push({id:'vomitorium-'+qa.openings.length,kind:'vomitorium',localOrigin:[ax*25.55,y+1.8,az*25.55],localDirection:[ax,0,az],distance:9.2,width:1.5,height:2.1});
   plan('vomitorium-'+a,[[ax*25.6+az*.8,az*25.6-ax*.8],[ax*35+az*.8,az*35-ax*.8],[ax*35-az*.8,az*35+ax*.8],[ax*25.6-az*.8,az*25.6+ax*.8]],'path','mixed');
  }
