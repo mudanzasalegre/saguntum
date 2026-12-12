@@ -2541,16 +2541,27 @@
             "civera-cisternas-2007"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "El Centro de Visitantes reabrió el 9 de octubre de 2026 tras renovar la cubierta. La noticia describe el acabado como similar al anterior, sin confirmar el paño oscuro que aparece en 2025.",
+          "sourceIds": [
+            "estudiantes-cubierta-reapertura-2026",
+            "icv-estudiantes-centro-2025"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue los cambios de altura de la muralla y sus remates. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela. Hacia el Teatro, busca la cubierta rojiza del Centro de Visitantes y el pequeño paño más oscuro en su extremo de poniente.",
-      "modelNote": "El punto encuadra la plaza; no identifica cada tumba ni presenta una excavación completa del subsuelo. La ortofoto de 2025 distingue dos tonos en la cubierta contemporánea. El modelo representa ese contraste sin deducir material, caída de la cubierta ni disponibilidad del acceso.",
+      "lookFor": "Sigue los cambios de altura de la muralla. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela. Hacia el Teatro, diferencia la cubierta rojiza del Centro de Visitantes y el antiguo acceso en la muralla.",
+      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. El modelo conserva la planta y un rojizo aproximado. El paño oscuro de poniente queda en la foto de 2025: no hay una vista posterior que confirme si sigue ahí. Ni la maqueta ni el archivo indican qué paso está abierto hoy.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
         "civera-cisternas-2007",
         "foto-ricsol-2022",
-        "icv-estudiantes-centro-2025"
+        "icv-estudiantes-centro-2025",
+        "estudiantes-cubierta-reapertura-2026",
+        "estudiantes-casva-2025",
+        "estudiantes-exposicion-2022"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -2573,8 +2584,8 @@
             "license": "Creative Commons Attribution (CC BY)",
             "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
             "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
-            "alt": "Vista cenital de la cubierta rojiza del Centro de Visitantes, una zona más oscura a poniente y junto a ella el antiguo acceso.",
-            "caption": "El Centro de Visitantes visto desde arriba: el paño de poniente tiene un tono más intenso. El color no identifica el material o una fecha de reparación. El acceso y los muros están a la izquierda; la fotografía no acredita su apertura.",
+            "alt": "Ortofoto del Centro de Visitantes en 2025, antes de renovarse la cubierta, con una zona rojiza más oscura en poniente.",
+            "caption": "La cubierta en el vuelo de primavera de 2025, antes de la renovación. El tono más oscuro de poniente se ve en esta imagen histórica, no está verificado en la cubierta renovada.",
             "adaptation": "Recorte RGB del servicio WMS oficial, ampliado y codificado en WebP sin cambiar el color."
           }
         ],
@@ -2597,7 +2608,22 @@
           {
             "label": "Abrir la ortofoto original del acceso norte",
             "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:4326&BBOX=-0.2823,39.67552,-0.2782,39.67694&WIDTH=2260&HEIGHT=1020&FORMAT=image%2Fjpeg",
-            "note": "Vuelo ICV 2025. El centro se reconoce por la cubierta rojiza junto al camino que sube desde la plaza."
+            "note": "Vuelo ICV 2025, anterior a la renovación. La diferencia de color no prueba el material ni el aspecto actual."
+          },
+          {
+            "label": "Renovación de la cubierta y reapertura · octubre de 2026",
+            "url": "https://www.elperiodic.com/sagunto/centro-visitantes-castillo-sagunto-reabre-puertas-coincidiendo-doctubre_1096993",
+            "note": "La noticia describe un acabado similar al anterior. La fotografía difundida en octubre es de archivo, no documenta el estado tras la intervención."
+          },
+          {
+            "label": "El acceso tradicional y el Centro de Visitantes en 2025",
+            "url": "https://www.academia.edu/144809352/CASVA_7_Julio_Agosto_Septiembre_2025",
+            "note": "Miguel Aparici Navarro, CASVA 7, pp. 13–15. Distingue la antigua puerta del acceso junto al centro y describe la sala expositiva. No es una comprobación de accesos actuales."
+          },
+          {
+            "label": "La maqueta histórica dentro del Centro de Visitantes · agosto de 2022",
+            "url": "https://s1.wklcdn.com/image_258/7749328/109577460/70659814.400x300.jpg",
+            "note": "Toñico5. Fotografía de una pieza de la exposición, no de restos reales ni del estado actual del interior. Consulta en la fuente."
           }
         ]
       }
@@ -3976,7 +4002,7 @@
       "year": 2025,
       "accessed": "2026-12-12",
       "locator": "Vuelo 30 marzo–24 mayo 2025, mosaico original de 15 cm; servicio 2025PVAL0015_RGB, recorte WGS84.",
-      "note": "Identifica la cubierta cartografiada por su planta y su tono general. No señala el material, la pendiente exacta ni el acceso habilitado."
+      "note": "Identifica la cubierta cartografiada por su planta y su tono general. No señala el material, la pendiente exacta ni el acceso habilitado. Fotografía anterior a la renovación de 2026."
     },
     {
       "id": "foro-racons-z01-ep02-03",
@@ -3999,6 +4025,39 @@
       "url": "https://aytosagunto.es/es/actualidad/2026-03-30-el-ayuntamiento-de-sagunto-finaliza-las-obras-para-mejorar-el-entorno-monumental-del-castillo-y-del-teatro-romano/",
       "locator": "30 de marzo de 2026; fotografía IMG_1165.",
       "note": "Se confirma la intervención en la escalera junto a los contrafuertes y se ven huellas y barandilla. No certifica el estado de apertura ni las cotas del rellano."
+    },
+    {
+      "id": "estudiantes-cubierta-reapertura-2026",
+      "title": "Reapertura del Centro de Visitantes tras renovar la cubierta",
+      "author": "El Periòdic",
+      "type": "noticia",
+      "year": 2026,
+      "accessed": "2026-12-12",
+      "url": "https://www.elperiodic.com/sagunto/centro-visitantes-castillo-sagunto-reabre-puertas-coincidiendo-doctubre_1096993",
+      "locator": "8 de octubre de 2026; reapertura anunciada para el 9.",
+      "note": "Indica acabado similar al anterior, no un registro visual del resultado."
+    },
+    {
+      "id": "estudiantes-casva-2025",
+      "title": "Visitantes en el Castillo de Sagunto",
+      "author": "Miguel Aparici Navarro",
+      "type": "reportaje de campo",
+      "year": 2025,
+      "accessed": "2026-12-12",
+      "url": "https://www.academia.edu/144809352/CASVA_7_Julio_Agosto_Septiembre_2025",
+      "locator": "CASVA 7, julio–septiembre, pp. 13–15.",
+      "note": "Fotografías y observaciones anteriores a la renovación. Distingue acceso tradicional, acceso del centro y sala expositiva."
+    },
+    {
+      "id": "estudiantes-exposicion-2022",
+      "title": "Centro de Visitantes, parada de la ruta Castillo de Sagunto y su sendero íbero",
+      "author": "Toñico5",
+      "type": "serie fotográfica",
+      "year": 2022,
+      "accessed": "2026-12-12",
+      "url": "https://es.wikiloc.com/rutas-senderismo/castillo-de-sagunto-y-su-sendero-ibero-sl-cv-42-109577456",
+      "locator": "3 de agosto de 2022, punto Centro de Visitantes.",
+      "note": "Se ven el plano general, paneles y la maqueta histórica. No registra la geometría de la sala ni el estado de la cubierta."
     }
   ],
   "methodology": [
