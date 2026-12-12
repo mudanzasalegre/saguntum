@@ -2725,10 +2725,17 @@
             "civera-cisternas-2007"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "La excavación documentó tres tramos bajos al norte de la Torre Central: 5,6 m al este, 9 m al norte y 1,9 m al oeste, con 0,60–0,70 m de ancho. Otro lienzo más al oeste, de unos 1,30 m de grosor, es un resto distinto.",
+          "sourceIds": [
+            "estudiantes-aranegui-muros-bajos-2015"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Sigue los cambios de altura de la muralla. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela. Hacia el Teatro, diferencia los paños rojizos y el canto fino de la cubierta del Centro de Visitantes y el antiguo acceso en la muralla. Desde fuera, al pie norte de la Torre Central, busca la franja baja del antemural: no es el gran lienzo ni el basamento que soporta la torre.",
-      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. La fotografía publicada con la reapertura orienta el nuevo acabado rojizo y el canto fino, pero no documenta la fecha exacta de toma ni mide las juntas. El paño oscuro de poniente queda como referencia de 2025; no aparece diferenciado en el encuadre de reapertura. El modelo conserva la planta y la altura de la cubierta. Ni la maqueta ni el archivo indican qué paso está abierto hoy. La lámina reconstruye solo una lectura local de los paramentos norte y este del basamento republicano excavado, sin abrir la puerta medieval ni reproducir la altura perdida de la torre. El arco antiguo se localiza aproximadamente al oeste de la cubierta del Centro de Visitantes. Los dos alzados de archivo no describen el estado actual de la hoja de la puerta. El antemural de la Zona 10 se muestra en una lámina separada. El plano y la ortofoto orientan la planta, pero la sombra y la vegetación impiden fijar todo el contorno o una altura. No se ha añadido al terreno 3D.",
+      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. La fotografía publicada con la reapertura orienta el nuevo acabado rojizo y el canto fino, pero no documenta la fecha exacta de toma ni mide las juntas. El paño oscuro de poniente queda como referencia de 2025; no aparece diferenciado en el encuadre de reapertura. El modelo conserva la planta y la altura de la cubierta. Ni la maqueta ni el archivo indican qué paso está abierto hoy. La lámina reconstruye solo una lectura local de los paramentos norte y este del basamento republicano excavado, sin abrir la puerta medieval ni reproducir la altura perdida de la torre. El arco antiguo se localiza aproximadamente al oeste de la cubierta del Centro de Visitantes. Los dos alzados de archivo no describen el estado actual de la hoja de la puerta. La lámina Z10 sitúa los restos bajos al pie de la Torre Central. «Antemural» es el nombre del proyecto; su función original es discutida. Las medidas de la excavación son de planta, no alturas ni un levantamiento tras la obra. El contorno tras la consolidación y la coronación siguen sin confirmar; por eso los restos no se han añadido al terreno 3D.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -2740,7 +2747,10 @@
         "estudiantes-exposicion-2022",
         "estudiantes-pascual-aranegui-1993",
         "estudiantes-ricsol-puerta-2000-2016",
-        "estudiantes-osm-enlace-rampa"
+        "estudiantes-osm-enlace-rampa",
+        "estudiantes-aranegui-muros-bajos-2015",
+        "estudiantes-martinez-lectura-2012",
+        "estudiantes-archaechemis-torre-2020"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -2778,7 +2788,7 @@
             "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
             "url": "https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
             "alt": "Ortofoto anotada con la posición aproximada del antemural de Estudiantes al pie norte de la Torre Central y esquema del frente y sus dos retornos.",
-            "caption": "El antemural es el resto bajo al norte de la Torre Central. El plano Z10 distingue el frente y sus dos retornos. En esta lámina se sitúa el sector, no se levantan cotas ni se da por ejecutada cada línea del proyecto.",
+            "caption": "Restos bajos al norte de la Torre Central. El proyecto Z10 los llama antemural. El esquema los sitúa; las medidas excavadas enlazadas debajo son de planta, no del remate que se ve hoy.",
             "adaptation": "Recorte anotado de ortofoto ICV 2025 (CC BY) y esquema original; no se copia el plano municipal ni la foto de la memoria."
           },
           {
@@ -2853,6 +2863,21 @@
             "label": "Frente y retornos del antemural en el plano INT.05",
             "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=ShXZji6UnXwY%2F%2FZn9Tnc0vFSYWrtafFxqmiY0R07AGdaIlGAg1gLdUuwn1FCiLKSsutDteCvjvhxKEKrICpSavGRyf%2B3cZEU3b8kI%2BeVUNu1aXEvq3KHa%2FAEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=23",
             "note": "Proyecto RACONS (2023), ficha INT.05: la cartela y el localizador son Z10 aunque el pie del plano detalle arrastra Z09."
+          },
+          {
+            "label": "Medidas de los tres tramos excavados · Aranegui, p. 101",
+            "url": "https://www.academia.edu/35403773/Sag_II_G_Pu_nica_pdf_Sagunto_en_la_encrucijada",
+            "note": "Tres tramos angulares a 1,5 m de la torre. La distancia y los anchos se miden en planta."
+          },
+          {
+            "label": "Foto de la base de la torre · ArchaeChemis, fig. 1A",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/2.-art.gianni.pdf#page=4",
+            "note": "Foto de estudio reproducida en ARSE 54. Se ve el arranque de la torre, no el trazado entero del murete."
+          },
+          {
+            "label": "¿Antemural o borde de un camino? · ARSE 46",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/589_109_CONJETURAS.pdf#page=41",
+            "note": "El estudio de 2012 plantea distintas funciones. Ninguna permite dibujar un recorrido actual."
           },
           {
             "label": "Ver el anuncio municipal de fin de obra",
@@ -4493,6 +4518,39 @@
       "url": "https://www.openstreetmap.org/way/733215288",
       "locator": "Way 733215288 y caminos 203325144 / 733224021; cruce orientativo E 733356,2 / N 4395385,1.",
       "note": "Se usa como referencia, contrastada con ortofoto y vista oblicua. No es la coordenada levantada del ojo del arco ni un itinerario recomendado."
+    },
+    {
+      "id": "estudiantes-aranegui-muros-bajos-2015",
+      "title": "Sagunto en la encrucijada. Topografía de las fortificaciones del oppidum",
+      "author": "Carmen Aranegui Gascó",
+      "type": "estudio arqueológico",
+      "year": 2015,
+      "accessed": "2026-12-12",
+      "url": "https://www.academia.edu/35403773/Sag_II_G_Pu_nica_pdf_Sagunto_en_la_encrucijada",
+      "locator": "p. 101; fig. 9, ortofoto posexcavación de J. Esteban Chapapría en p. 100.",
+      "note": "Describe la planta excavada y separa los tres tramos angulares de otro lienzo al oeste. No mide la coronación actual."
+    },
+    {
+      "id": "estudiantes-martinez-lectura-2012",
+      "title": "Conjeturas sobre las defensas arsetanas",
+      "author": "Enrique Javier Martínez López",
+      "type": "estudio arqueológico",
+      "year": 2012,
+      "accessed": "2026-12-12",
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/589_109_CONJETURAS.pdf#page=41",
+      "locator": "ARSE 46, pp. 149–150 (PDF, pp. 41–42).",
+      "note": "Plantea varias interpretaciones del murete, entre ellas que delimitara un camino de ronda."
+    },
+    {
+      "id": "estudiantes-archaechemis-torre-2020",
+      "title": "El proyecto de ArchaeChemis en el Castillo de Sagunto",
+      "author": "Gianni Gallello, Agustín Pastor y Emilia Hernández",
+      "type": "fotografía de estudio arqueológico",
+      "year": 2020,
+      "accessed": "2026-12-12",
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/2.-art.gianni.pdf#page=4",
+      "locator": "ARSE 54, p. 18 (PDF, p. 4), fig. 1A, reproducida de Gallello et al. (2017).",
+      "note": "La foto deja ver el arranque de la torre y su relación con el terreno, no los tres tramos completos ni su remate actual."
     }
   ],
   "methodology": [
