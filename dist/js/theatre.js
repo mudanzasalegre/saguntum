@@ -216,6 +216,9 @@ const MATERIALS={
  masonry:{color:'#c8bca5',roughness:1,map:'masonry'},
  passageMasonry:{color:'#aba99a',roughness:1,map:'passage'},
  limestone:{color:'#dcd4bd',roughness:.87},
+ displayAshlar:{color:'#a7a5a1',roughness:1},
+ displayFill:{color:'#e4dfd1',roughness:.88},
+ displayCarved:{color:'#d6c6ab',roughness:.94},
  edge:{color:'#eee6cf',roughness:.82},
  paving:{color:'#c6b99d',roughness:1},
  concrete:{color:'#b5aa94',roughness:.97},
@@ -720,9 +723,64 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   for(let i=0;i<17;i++)b.box(K('basilicas','contemporary','limestone'),sign*(23.4+i*.49),.22+i*.31,-5.65,.51,.32,1.55,0,.96);
   plan('basilicas',[[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'wall','contemporary');
  }
- // Two displayed column fragments recall the photographed antiquarium. Their
- // simplified profile and placement do not claim a recovered complete order.
- for(const spec of[{x:9.48,z:-8.98,h:10.8},{x:-20.1,z:-10.0,h:6.2}]){
+ // Anastilosis visible ante el pilar (Joanbanjo y Dorieo, enero de 2011).
+ // Una lectura del montaje actual, no dos columnas romanas completas.
+ // Eje y altura total del modelo conservados; perfiles relativos de las fotos.
+ const anastylosis={x:9.48,z:-8.98,deck:1.2,height:11.16};
+ const ashlar=K('fragmentos','interpretation','displayAshlar'),fill=K('fragmentos','interpretation','displayFill'),carved=K('fragmentos','interpretation','displayCarved');
+ const displayBox=(key,w,d,y0,y1,dx=0,dz=0,tint=1)=>{
+  const {x,z,deck}=anastylosis;
+  b.box(key,x+dx,deck+(y0+y1)/2,z+dz,w,y1-y0,d,0,tint);
+ };
+ function chippedBlock(key,w,d,y0,y1,seed,dx=0,dz=0){
+  const {x,z,deck}=anastylosis;
+  const cut=Math.min(w,d)*.078,rx=w/2,rz=d/2;
+  const ring=[[-rx+cut,-rz],[-rx,-rz+cut],[-rx,rz-cut],[-rx+cut,rz],[rx-cut,rz],[rx,rz-cut],[rx,-rz+cut],[rx-cut,-rz]];
+  const loop=(y,s)=>ring.map(([a,c],i)=>[x+dx+a*s,z+dz+c*s,deck+y+(noise(seed+i)*2-1)*.019]).map(([a,c,h])=>[a,h,c]);
+  const bottom=loop(y0,.96),top=loop(y1,.99);
+  for(let i=0;i<8;i++){
+   const j=(i+1)%8,p=[];
+   quad(p,bottom[i],bottom[j],top[j],top[i]);
+   p.push(x+dx,deck+y1,z+dz,...top[i],...top[j]);
+   p.push(x+dx,deck+y0,z+dz,...bottom[j],...bottom[i]);
+   // Gentle variation by face, not a copied photograph or fake inscription.
+   b.raw(key,p,.87+noise(seed+i*11)*.13);
+  }
+ }
+ function mouldedProfile(key,levels,tint=1,facets=24){
+  const {x,z,deck}=anastylosis;
+  const points=levels.map(([y,r])=>new THREE.Vector2(r,deck+y));
+  const g=new THREE.LatheGeometry(points,facets);
+  b.geometry(key,g,new THREE.Matrix4().makeTranslation(x,0,z),tint);g.dispose();
+ }
+ // Gris a dos hiladas, juntas de pocas centésimas y reverso de soporte claro.
+ displayBox(fill,1.30,1.14,0,.24);
+ displayBox(fill,1.02,.52,.24,1.62,0,-.31);
+ chippedBlock(ashlar,1.02,.64,.24,.84,379,0,.18);
+ chippedBlock(ashlar,1.01,.64,.87,1.45,907,0,.18);
+ chippedBlock(carved,1.33,.79,1.45,1.56,329,0,.11);
+ chippedBlock(carved,1.48,.86,1.56,1.66,855,0,.10);
+ mouldedProfile(fill,[[1.65,.43],[1.72,.43],[1.77,.35],[1.83,.34],[1.88,.28]]);
+ mouldedProfile(ashlar,[[1.88,.29],[3.57,.267]],.92,28);
+ mouldedProfile(fill,[[3.57,.267],[5.29,.251]],1,28);
+ // Transiciones visibles y relieves de silueta, sin inventar hojas ni talla.
+ mouldedProfile(carved,[[5.29,.252],[5.40,.27],[5.48,.28],[5.62,.35],[5.77,.31],[5.91,.37],[6.02,.42]],.92,16);
+ chippedBlock(carved,.93,.84,6.00,6.12,841);
+ chippedBlock(carved,1.06,.92,6.12,6.35,810);
+ chippedBlock(carved,1.13,.97,6.39,6.49,920);
+ displayBox(fill,1.01,.90,6.50,7.23);
+ displayBox(fill,1.58,.26,6.52,6.76,-.55,-.49);
+ mouldedProfile(fill,[[7.24,.39],[7.34,.37],[7.41,.295]]);
+ mouldedProfile(ashlar,[[7.41,.291],[8.49,.282]],.91,28);
+ mouldedProfile(ashlar,[[8.48,.266],[8.52,.266]],.74,28);
+ mouldedProfile(ashlar,[[8.51,.279],[9.66,.264]],.94,28);
+ mouldedProfile(ashlar,[[9.65,.25],[9.70,.25]],.73,28);
+ mouldedProfile(ashlar,[[9.69,.266],[10.61,.251]],.89,28);
+ mouldedProfile(K('fragmentos','interpretation','metal'),[[10.51,.260],[10.61,.259]],.91);
+ mouldedProfile(carved,[[10.60,.252],[10.75,.263],[10.88,.315],[11.00,.379],[11.06,.329],[11.11,.368]],.93,16);
+ chippedBlock(carved,.73,.68,11.06,11.16,909);
+ // No reinterpretar la otra pieza sin el mismo contraste fotográfico.
+ for(const spec of[{x:-20.1,z:-10.0,h:6.2}]){
   const{x,z,h}=spec,k=K('fragmentos','interpretation','limestone');
   b.box(k,x,1.48,z,1,.56,1);
   let y=1.76;for(const fraction of[.38,.23,.39]){const hh=(h-1)*fraction,g=new THREE.CylinderGeometry(.27,.33,hh,16),m=new THREE.Matrix4().makeTranslation(x,y+hh/2,z);b.geometry(k,g,m,.94);g.dispose();y+=hh;b.box(k,x,y,z,.72,.20,.72);y+=.20;}
@@ -748,7 +806,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   }
   b.raw(fragmentKey,p,.84+noise(seed+57)*.13);
  }
- qa.rehabilitation.antiquarium={source:'teatro-casa-arquitectura',wallGroups:displayGroups.map(g=>({center:[g.x,g.y,-17.97],pieces:g.pieces.length})),wallPieces:fragmentIndex,columns:2,representation:'Generic plain fragment silhouettes and display groupings observed in the author photograph; minor positions and dimensions approximate, no reconstructed inscriptions or ornament.'};
+ qa.rehabilitation.antiquarium={source:'teatro-casa-arquitectura',wallGroups:displayGroups.map(g=>({center:[g.x,g.y,-17.97],pieces:g.pieces.length})),wallPieces:fragmentIndex,columns:2,anastylosis:{...anastylosis,sources:['teatro-foto-frons-2011-joanbanjo','teatro-foto-frons-detalle-2011-joanbanjo','teatro-foto-frons-anastilosis-2011-dorieo'],relativeLevels:true,asBuiltSurvey:false},representation:'Photographic reading of a stage column mounting with approximate dimensions, and simpler silhouettes for the remaining fragments; no reconstructed inscriptions or carving.'};
  // A broad, pale, shallowly inclined canopy shelters the timber stage. The
  // underside is modelled independently so interior views read the wood and
  // sparse truss structure instead of the roof's exterior metal colour.
@@ -882,7 +940,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  }
  qa.drainOpening={id:'cloaca-esquema',localOrigin:[0,-4.85,-3.5],localDirection:[0,0,-1],distance:19,width:1.3,height:1.7};
  for(const opening of [...qa.openings,qa.drainOpening]){opening.origin=localWorld(...opening.localOrigin).toArray();const[x,y,z]=opening.localDirection;opening.direction=[x*c+z*s,y,-x*s+z*c];}
- const stats={stops:Object.keys(focuses).length,components:new Set(meshes.map(m=>m.userData.component)).size,meshes:meshes.length,triangles:meshes.reduce((sum,m)=>sum+m.geometry.attributes.position.count/3,0),seatingRows:23,senatorialRows:2,upperRestitutedRows:4,trueOpenPassages:qa.openings.filter(o=>!o.kind.includes('window')).length,checkedOpenings:qa.openings.length,cartographicOutline:true,undergroundReconstruction:'schematic',sourceKeys:[...new Set(['teatro-arqueologia-1993','teatro-estructura-1986','teatro-portaceli-1993','teatro-proyecto-1993','teatro-casa-arquitectura','teatro-foto-2015','teatro-almagro-1979','teatro-osm',...environs.qa.sourceKeys])],periods:PERIODS.map(p=>p.id)};
+ const stats={stops:Object.keys(focuses).length,components:new Set(meshes.map(m=>m.userData.component)).size,meshes:meshes.length,triangles:meshes.reduce((sum,m)=>sum+m.geometry.attributes.position.count/3,0),seatingRows:23,senatorialRows:2,upperRestitutedRows:4,trueOpenPassages:qa.openings.filter(o=>!o.kind.includes('window')).length,checkedOpenings:qa.openings.length,cartographicOutline:true,undergroundReconstruction:'schematic',sourceKeys:[...new Set(['teatro-arqueologia-1993','teatro-estructura-1986','teatro-portaceli-1993','teatro-proyecto-1993','teatro-casa-arquitectura','teatro-foto-2015','teatro-foto-frons-anastilosis-2011-dorieo','teatro-almagro-1979','teatro-osm',...environs.qa.sourceKeys])],periods:PERIODS.map(p=>p.id)};
  const footprint=data.theatrePolygon?.length?data.theatrePolygon: [...ringPlan(0,42.7),[-27,-23],[27,-23]].map(([x,z])=>geographical(x,z));
  group.userData={id:'theatre',label:'Teatro Romano de Sagunto',interpretation:true,cartographicOutline:true,ownedResources:resources,layout:{center:CENTER,worldCenter:center,base,yaw:YAW},surfaceHeight,environs,vegetationExclusions:environs.vegetationExclusions,visit:{focuses,bounds,stats,periods:PERIODS,selectFocus,setReadingMode,setSection,bindGround,getState:()=>({selected,readingMode,sectionOpen}),qa,plan:{outline:footprint,components:planComponents,center:CENTER,yaw:YAW},metadata:{state:'Conserved and rehabilitated state informed by the authors\' drawings and post-intervention photographs; this is not a new measured survey.',elevations:'Project-relative +1.20 stage and +20.20 crowns; terrain registration and smaller profiles remain approximate.',fabric:'The pale central seating shell is distinguished from exposed, consolidated masonry; irregular fragments are not individually surveyed.',section:'Didactic removal of the contemporary canopy and stage deck. Archaeological substructures are schematic, not a surveyed or accessible interior.',ancientScenicFacade:'Not reconstructed as a complete Roman elevation.',historicalReference:'Almagro 1979 records the pre-intervention fabric; it is a reference for interpretation, not a complete ancient reconstruction.',registration:'Circle fit to 20 OSM cavea points and stage orientation checked against PNOA; this is not survey-grade georeferencing.'}}};
  return group;

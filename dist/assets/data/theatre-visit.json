@@ -1276,14 +1276,15 @@
         }
       ],
       "lookFor": "Distingue las tres exedras bajas, los dos pilares principales y las galerías del fondo. Sobre la galería, localiza los grupos de fragmentos expuestos; compara su escala con las columnas exentas y con la altura del cuerpo escénico.",
-      "modelNote": "El alzado contemporáneo se apoya en las plantas, secciones y fotografías del proyecto. Los cuatro grupos de piezas en la pared y las dos columnas son representaciones genéricas del antiquarium: no reproducen piezas inventariadas, inscripciones ni una decoración romana completa.",
+      "modelNote": "El alzado contemporáneo se apoya en las plantas, secciones y fotografías del proyecto. Los cuatro grupos de piezas en la pared y las dos columnas son representaciones genéricas del antiquarium: no reproducen piezas inventariadas, inscripciones ni una decoración romana completa. La columna fotografiada se distingue por un pedestal de dos hiladas grises, los empalmes claros del fuste y el bloque de unión central. El montaje es contemporáneo; las proporciones menores no son cotas medidas.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-decoracion-2022",
         "teatro-casa-arquitectura",
         "teatro-fotos-turisme",
         "teatro-foto-frons-2011-joanbanjo",
-        "teatro-foto-frons-detalle-2011-joanbanjo"
+        "teatro-foto-frons-detalle-2011-joanbanjo",
+        "teatro-foto-frons-anastilosis-2011-dorieo"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1343,6 +1344,11 @@
             "label": "Consultar las fotos y planos de la rehabilitación",
             "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
             "note": "Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."
+          },
+          {
+            "label": "Ver de cerca la columna montada en el frente",
+            "url": "https://commons.wikimedia.org/wiki/File:Columna_del_Teatro_romano_de_Sagunto_-_Anastilosis.JPG",
+            "note": "Jerónimo Roure Pérez (Dorieo), 6 de enero de 2011, CC BY-SA 4.0. Se leen el fuste a tramos y las uniones claras."
           }
         ]
       }
@@ -2506,6 +2512,17 @@
       "year": 2011,
       "locator": "8 de enero de 2011 · CC BY-SA 3.0",
       "note": "Al pie del frente escénico se ven bloques y juntas irregulares junto a los paramentos regulares de la intervención contemporánea. Reducción y conversión a WebP, sin recorte. Misma licencia.",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-foto-frons-anastilosis-2011-dorieo",
+      "title": "Detalle de la columna montada en el frente escénico",
+      "author": "Jerónimo Roure Pérez (Dorieo) / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Columna_del_Teatro_romano_de_Sagunto_-_Anastilosis.JPG",
+      "type": "fotografía de referencia con licencia abierta",
+      "year": 2011,
+      "locator": "6 de enero de 2011 · CC BY-SA 4.0",
+      "note": "Contraste del perfil de las dos secciones y sus juntas. La imagen se enlaza, no se usa como textura ni acredita cotas exactas.",
       "accessed": "2026-12-12"
     }
   ],
