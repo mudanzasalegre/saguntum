@@ -2292,7 +2292,7 @@
         }
       ],
       "lookFor": "Localiza el portón verde al pie de la muralla y sigue con la vista el paso de ronda que discurre por encima. En el parapeto se distinguen merlones perforados por aspilleras.",
-      "modelNote": "La ortofoto sitúa los quiebros del muro y la horquilla. Las fotografías de la restauración guían la altura del parapeto y el aspecto de sus aspilleras. El LiDAR describe el suelo y la ladera. El borde superior de la rampa hacia la Ciudadela se lee más claro que la mampostería inferior, como en la fotografía de Ricsol. El acabado no añade bordillo ni modifica anchuras o pendientes. La grava fotografiada en la plaza es otra superficie. El tramo central junto al murete norte distingue grava gris y dos bordes oscuros sin alterar el firme del modelo. El ancho de la grava y los bordes son aproximados; no se extrapola a la rampa hacia la Ciudadela ni se acredita accesibilidad.",
+      "modelNote": "La ortofoto sitúa los quiebros del muro y la horquilla. Las fotografías de la restauración guían la altura del parapeto y el aspecto de sus aspilleras. El LiDAR describe el suelo y la ladera. El borde superior de la rampa hacia la Ciudadela se lee más claro que la mampostería inferior, como en la fotografía de Ricsol. El acabado no añade bordillo ni modifica anchuras o pendientes. La grava fotografiada en la plaza es otra superficie. El tramo central junto al murete norte distingue grava gris y dos bordes oscuros sin alterar el firme del modelo. El ancho de la grava y los bordes son aproximados; no se extrapola a la rampa hacia la Ciudadela ni se acredita accesibilidad. El vano de servicio del baluarte occidental conserva la hoja verde cerrada. La franja superior oscura y las bandas horizontales siguen dos fotos de fecha no confirmada; no se han añadido huecos ni herrajes.",
       "sourceIds": [
         "plan-director-2000",
         "arse-guardia-2019",
@@ -2336,6 +2336,11 @@
             "label": "La subida a la Ciudadela desde San Fernando",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-74.jpg",
             "note": "Ricsol, galería publicada en 2022; fecha de toma no confirmada. La puerta verde, los quiebros del muro y la roca sitúan la rampa respecto a la panorámica de la obra. No es el camino de grava de la plaza."
+          },
+          {
+            "label": "La puerta verde bajo el parapeto escalonado",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-56.jpg",
+            "note": "Ricsol, fecha de toma no confirmada. La vista cercana permite comparar el remate oscuro y las bandas de la hoja cerrada. Es el vano de servicio del baluarte oeste, no la puerta que comunica con Armas."
           },
           {
             "label": "El mismo flanco occidental durante las obras · 2016",

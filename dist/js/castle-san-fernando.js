@@ -1,5 +1,6 @@
 import {splitSanFernandoRamp} from './castle-san-fernando-rampa.js';
 import {buildSanFernandoTalud} from './castle-san-fernando-talud.js';
+import {shadeSanFernandoDoor,sanFernandoDoorBandTint} from './castle-san-fernando-door.js';
 
 // Present west and south faces of San Fernando. OSM perimeter, IGN PNOA-MA,
 // Ricsol views 49, 55–60 and 74, and the published IPCE restoration photographs.
@@ -165,9 +166,9 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   // Both current photographs show the shut rectilinear service entrance.
   // It is recessed behind a real opening on both faces, never a traversable gate.
   for(const [a,b] of [[g0+.05,at[4]-.028],[at[4]+.028,g1-.05]]){
-    slab(curtain,key(west,'gallery-green','modern'),a,b,1.78,1.87,gateFloor-.24,gateHead-.05,.49);
+    shadeSanFernandoDoor({batch,key:key(west,'gallery-green','modern'),axis:curtain,start:a,end:b,foot:gateFloor-.24,head:gateHead-.05});
     if(full){
-      for(const y of [.20,1.43,2.28]) slab(curtain,key(west,'iron','modern'),a+.035,b-.035,1.74,1.90,gateFloor+y,gateFloor+y+.055,.68);
+      for(const y of [.20,1.43,2.28]) slab(curtain,key(west,'gallery-green','modern'),a+.035,b-.035,1.74,1.90,gateFloor+y,gateFloor+y+.055,sanFernandoDoorBandTint(y));
     }
   }
   report.threshold.floor=gateFloor;report.threshold.soffit=gateHead;report.threshold.width=g1-g0;
