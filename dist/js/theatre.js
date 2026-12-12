@@ -1,4 +1,5 @@
 import {makeTheatrePassageFloorTexture} from './theatre-passage-floor.js';
+import {makeTheatreOrchestraSurface} from './theatre-orchestra-surface.js';
 import {appendTheatreCanopyLattice,appendTheatreCanopyCrossing} from './theatre-canopy-lattice.js';
 import * as THREE from '../assets/vendor/three.core.js';
 import {rearEndRecesses,appendRearEndRecessBacks} from './theatre-rear-end-recesses.js';
@@ -254,6 +255,7 @@ const MATERIALS={
  displayCarved:{color:'#d6c6ab',roughness:.94},
  edge:{color:'#eee6cf',roughness:.82},
  paving:{color:'#c6b99d',roughness:1},
+ orchestraSurface:{color:'#a9a49a',roughness:1,map:'orchestraSurface'},
  concrete:{color:'#b5aa94',roughness:.97},
  brick:{color:'#e0ceb0',roughness:.94,map:'brick'},
  roof:{color:'#b6b9b1',roughness:.72,metalness:.23},
@@ -300,11 +302,11 @@ class Batch{
  }
  raw(key,p,tint=1,polarRadius=0,surfaceUV=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius,surfaceUV);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),vault:vaultCourseTexture(),stageTimber:stageTimberTexture(),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture()},materials=[];
+  const textures={masonry:stoneTexture('masonry'),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:vaultCourseTexture(),stageTimber:stageTimberTexture(),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture()},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?.014:kind==='passageFloor'?.012:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,bumpMap:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?.014:kind==='passageFloor'?.012:kind==='orchestraSurface'?.010:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -430,8 +432,9 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  function plan(id,coordinates,kind,period,closed=true){planComponents.push({id,coordinates:coordinates.map(([x,z])=>geographical(x,z)),kind,period,closed,interpretive:period==='interpretation'});}
 
  // Orchestra: clear diameter 16 m. Two broad senator seating levels occupy the
- // next 3 m of radius. The pale contemporary cover is not labelled Roman marble.
- arc(b,K('orchestra','contemporary','paving'),0,8,-.45,.08,0,PI,80);
+ // next 3 m of radius. The grey central surface is distinct from the pale
+ // tread and forecourt, but its exact fabric and drainage are not surveyed.
+ arc(b,K('orchestra','contemporary','orchestraSurface'),0,8,-.45,.08,0,PI,80);
  b.box(K('orchestra','contemporary','paving'),0,-.18,-1.5,22,.52,3);
  arc(b,K('proedria','contemporary','limestone'),8,9.35,-.3,.32,0,PI,80);
  arc(b,K('proedria','contemporary','limestone'),9.35,10.8,-.3,.72,0,PI,80);

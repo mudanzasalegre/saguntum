@@ -442,7 +442,7 @@
         }
       ],
       "lookFor": "Observa la media luna libre, los dos niveles senatoriales y el borde de la tarima. Gira hacia arriba para comparar su escala con la cávea y la cubierta escénica.",
-      "modelNote": "Los diámetros publicados guían la planta. La textura terrosa del espacio central y la piedra clara de sus bordes representan el estado rehabilitado, con acabados simplificados.",
+      "modelNote": "En la vista actual la superficie gris de la media luna se distingue de la piedra clara del borde y del suelo delante de la tarima. Las texturas son interpretativas. No se asigna un material exacto ni se reproducen las rejillas sin una planta comprobada. El estado anterior a la reforma conserva su propio firme.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-portaceli-1993",
@@ -511,6 +511,17 @@
             "url": "https://www.academia.edu/83773847/Puesta_en_escena_y_recepci%C3%B3n_del_teatro_cl%C3%A1sico_y_medieval_en_Espa%C3%B1a_desde_1939_a_nuestros_d%C3%ADas",
             "alt": "Teatro Romano de Sagunto: disposición habitual con público en la cávea y escena al frente. En 1948 público y acción se invierten: los asistentes miran hacia la orquesta, las gradas y la ladera del castillo.",
             "caption": "La Numancia de 1948 cambió dónde se sentó el público, no la forma del teatro. El dibujo compara usos; no es una reconstrucción de sillas, escenografía ni cotas."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/orchestra-firme-gris.webp",
+            "width": 980,
+            "height": 479,
+            "kind": "diagram",
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "alt": "Media luna de la orchestra con suelo liso antes y con un acabado gris texturado después; el borde se conserva.",
+            "caption": "Comparativa aislada del firme rehabilitado. Se han mantenido las dimensiones y la altura.",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjc5h3RrzANzDRH3AdAw4vMbrU_NSn_qRPcWwYchEcD39TUO6tryj8R_6MOfhocFBrVbqoaavMU-CMxzSRnjePrzHBPMhAALpCNbdJlpgQNCYEOmyCLwELB5CsMdIQSJ_EjznOeNWusgfUgcv44Xt_9gpjqq4w_kUAsMFICEOrHXIjfnLgcsM7tVGRcsl8/s1100/543-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg"
           }
         ],
         "archiveLinks": [
@@ -528,6 +539,11 @@
             "label": "Ver el frente del escenario desde el graderío",
             "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_20200225_PvE_(Q3896297).jpg",
             "note": "Pieter van Everdingen, 25 de febrero de 2020, CC BY-SA 4.0; se distinguen los dos tramos de peldaños junto a la orchestra."
+          },
+          {
+            "label": "Ver la media luna gris y sus bordes claros",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjc5h3RrzANzDRH3AdAw4vMbrU_NSn_qRPcWwYchEcD39TUO6tryj8R_6MOfhocFBrVbqoaavMU-CMxzSRnjePrzHBPMhAALpCNbdJlpgQNCYEOmyCLwELB5CsMdIQSJ_EjznOeNWusgfUgcv44Xt_9gpjqq4w_kUAsMFICEOrHXIjfnLgcsM7tVGRcsl8/s1100/543-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "note": "Recorriendo Europa, fotografía 543 del reportaje publicado en junio de 2026. La fecha exacta de toma no consta."
           },
           {
             "label": "Ver la orchestra antes de la reforma · Almagro, lámina III",
@@ -937,7 +953,7 @@
         }
       ],
       "lookFor": "Observa la abertura, el espacio bajo el graderío y el corredor al que llega. La fábrica rugosa del entorno y las barandillas claras ayudan a distinguir las capas visibles.",
-      "modelNote": "La geometría permite leer los huecos y el soporte. El detalle de las escaleras y protecciones es aproximado: el IVC documenta actuaciones posteriores a algunas fotografías de referencia. El suelo del paso se diferencia de los muros: el firme es continuo, con grano y desgaste, sin juntas de sillares. El acabado no modifica la sección ni presupone que los cuatro pasos sean visitables hoy.",
+      "modelNote": "La geometría permite leer los huecos y el soporte. El detalle de las escaleras y protecciones es aproximado: el IVC documenta actuaciones posteriores a algunas fotografías de referencia. El suelo del paso se diferencia de los muros: el firme es continuo, con grano y desgaste, sin juntas de sillares. El acabado no modifica la sección ni presupone que los cuatro pasos sean visitables hoy. El reportaje publicado en junio de 2026 muestra soluciones distintas: pasos escalonados, un tramo de firme rugoso y una galería de firme más liso. Sin orientar las tomas no se asigna cada acabado o rasante a un vomitorio concreto.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
@@ -1058,6 +1074,26 @@
             "label": "Ver el firme de una galería · septiembre de 2026",
             "url": "https://s1.wklcdn.com/image_78/2344234/285934071/165344557.400x300.jpg",
             "note": "SANTINEBOT, Wikiloc, ruta del 15 de septiembre de 2026. La toma muestra suelo continuo, luz lateral e intradós; no identifica qué vomitorio es ni establece sus dimensiones."
+          },
+          {
+            "label": "Ver los escalones bajo la bóveda",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgr46OQ8kmXn7TxzgP27sYAvwfa7fKWwCToqdQeI-01CSVL_y6G_fRuh45LdKOWeOzSba7Jlz8wvuVGkoLCUEKNKnbbp5aWt7jYnlEwsbymp-xYMfBBhHZN9EQFjXwweqAojZwo5DGPM3jegzzMHAGDipKuFvMFsQ78_DRkqQVxSR35-pmUPEKPFGZ2-78/s1100/520-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "note": "Recorriendo Europa, foto 520 del reportaje de junio de 2026. La posición exacta del paso en el plano no está verificada."
+          },
+          {
+            "label": "Comparar otro firme rugoso, sin peldaños visibles en este tramo",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhXO-asyTdxPGH4WOa3sAnTd7eXLyRoXtSF24B15-knDx_V-Tyi1VcZbgoyqLbUK2WOj5ZZMdVobhOgwzDavFES0Onp211kcfj0XFK0Y7zFCR2nZcJHzkLvYqRcIowdUDAcF7G3M8QbMfwQkuoyHwTdGdiJ_hmOK6A1ZDcFtoBDjNR4K770NU2ilYIzZ44/s1100/525-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "note": "Foto 525 del mismo reportaje. El encuadre no prueba que todo el recorrido tenga el mismo suelo."
+          },
+          {
+            "label": "Ver un tramo de galería con el firme más liso",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiQhFjkZvnmS-rYpT7zK2mnVM4jre7iljghJSt8HH5fb4kXV3jCFvjvzYjNp1yq2p-HCGjpzjgup4tC5f6DAa4VO0Zqf2qJXu7oVHQK5oAKKOk7xhD4h41RpDqcgIweVbXiLW3kefsFMeaB1sE-k0W_S_3qtu3btb-n5ypv2svB79oWGq73ELRn_g-XdjU/s1100/527-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "note": "Foto 527 del mismo reportaje. Los balizamientos y apoyos visibles no se atribuyen al estado permanente."
+          },
+          {
+            "label": "Consultar las obras de acondicionamiento citadas por el IVC",
+            "url": "https://ivc.gva.es/es/escena/cultura-impulsa-la-ampliacion-del-aforo-del-teatro-romano-y-nuevas-mejoras-en-el-conjunto-monumental-de-sagunto",
+            "note": "El IVC menciona la construcción de escaleras en vomitorios en 2024, sin identificar cada paso en esta noticia."
           }
         ]
       }
