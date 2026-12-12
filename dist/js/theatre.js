@@ -293,18 +293,19 @@ class Batch{
  }
 }
 function quad(out,a,b,c,d){out.push(...a,...b,...c,...a,...c,...d);}
-function arc(batch,key,r0,r1,y0,y1,a0=0,a1=PI,steps=48,tint=1,origin=[0,0],omitOuter=false,uv=0){
- const p=[],at=(r,y,a)=>[origin[0]+Math.cos(a)*r,y,origin[1]+Math.sin(a)*r];
+function arc(batch,key,r0,r1,y0,y1,a0=0,a1=PI,steps=48,tint=1,origin=[0,0],omitOuter=false,uv=0,capFinish=null){
+ const p=[],caps=[],at=(r,y,a)=>[origin[0]+Math.cos(a)*r,y,origin[1]+Math.sin(a)*r];
  for(let i=0;i<steps;i++){
   const a=a0+(a1-a0)*i/steps,b=a0+(a1-a0)*(i+1)/steps;
   quad(p,at(r0,y1,a),at(r0,y1,b),at(r1,y1,b),at(r1,y1,a));
   quad(p,at(r0,y0,b),at(r0,y0,a),at(r1,y0,a),at(r1,y0,b));
   quad(p,at(r0,y0,a),at(r0,y0,b),at(r0,y1,b),at(r0,y1,a));
   if(!omitOuter)quad(p,at(r1,y0,b),at(r1,y0,a),at(r1,y1,a),at(r1,y1,b));
-  if(i===0)quad(p,at(r1,y0,a),at(r0,y0,a),at(r0,y1,a),at(r1,y1,a));
-  if(i===steps-1)quad(p,at(r0,y0,b),at(r1,y0,b),at(r1,y1,b),at(r0,y1,b));
+  if(i===0)quad(capFinish?.atStart?caps:p,at(r1,y0,a),at(r0,y0,a),at(r0,y1,a),at(r1,y1,a));
+  if(i===steps-1)quad(capFinish?.atEnd?caps:p,at(r0,y0,b),at(r1,y0,b),at(r1,y1,b),at(r0,y1,b));
  }
  batch.raw(key,p,tint,uv);
+ if(caps.length)batch.raw(capFinish.key,caps,tint,uv);
 }
 // Broken seating fabric retains a legible radial profile but has an irregular
 // silhouette, granular joints and a different material from the inserted shell.
@@ -617,7 +618,10 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   // Leaving the deck as a rectangle would expose a false deep void here.
   arc(b,stageKey,0,e.r-.50,.88,1.20,PI,TAU,48,1,origin);
   for(const[a,z]of intervals){
-   arc(b,K('frons-scaenae','contemporary','brick'),e.r-.50,e.r+.15,1.2,5.75,a,z,32,1,origin);
+   // The lateral doorway next to the mounted column has gray returns in
+   // photos 540–541. Keep the end faces in place and the curved brick walls.
+   const cap=e.x>0?{key:K('frons-scaenae','contemporary','displayAshlar'),atStart:a>PI,atEnd:z<TAU}:null;
+   arc(b,K('frons-scaenae','contemporary','brick'),e.r-.50,e.r+.15,1.2,5.75,a,z,32,1,origin,false,0,cap);
    arc(b,K('frons-scaenae','contemporary','brick'),e.r-.64,e.r+.36,1.2,2.1,a,z,32,.96,origin);
    arc(b,K('frons-scaenae','contemporary','concrete'),e.r-.67,e.r+.39,2.1,2.23,a,z,32,1,origin);
    arc(b,K('frons-scaenae','contemporary','concrete'),e.r-.52,e.r+.17,5.75,5.84,a,z,32,1,origin);
