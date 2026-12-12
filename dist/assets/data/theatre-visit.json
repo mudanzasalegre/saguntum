@@ -1114,8 +1114,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Observa la abertura, el espacio bajo el graderío y el corredor al que llega. La fábrica rugosa del entorno y las barandillas claras ayudan a distinguir las capas visibles.",
-      "modelNote": "La geometría permite leer los huecos y el soporte. El detalle de las escaleras y protecciones es aproximado: el IVC documenta actuaciones posteriores a algunas fotografías de referencia. El suelo del paso se diferencia de los muros: el firme es continuo, con grano y desgaste, sin juntas de sillares. El acabado no modifica la sección ni presupone que los cuatro pasos sean visitables hoy. El reportaje publicado en junio de 2026 muestra soluciones distintas: pasos escalonados, un tramo de firme rugoso y una galería de firme más liso. Sin orientar las tomas no se asigna cada acabado o rasante a un vomitorio concreto. La fototeca incluye un detalle 3D independiente para leer la red y las luces que se ven en la foto de 2026; no se coloca el sistema en los cuatro pasos modelados ni se abre un tramo nuevo.",
+      "lookFor": "Observa la abertura, el espacio bajo el graderío y el corredor al que llega. La fábrica rugosa del entorno y las barandillas claras ayudan a distinguir las capas visibles. En «Antes de la reforma», compara cómo se ensanchan los dos accesos estrechos dibujados cerca del eje.",
+      "modelNote": "La geometría permite leer los huecos y el soporte. El detalle de las escaleras y protecciones es aproximado: el IVC documenta actuaciones posteriores a algunas fotografías de referencia. El suelo del paso se diferencia de los muros: el firme es continuo, con grano y desgaste, sin juntas de sillares. El acabado no modifica la sección ni presupone que los cuatro pasos sean visitables hoy. El reportaje publicado en junio de 2026 muestra soluciones distintas: pasos escalonados, un tramo de firme rugoso y una galería de firme más liso. Sin orientar las tomas no se asigna cada acabado o rasante a un vomitorio concreto. La fototeca incluye un detalle 3D independiente para leer la red y las luces que se ven en la foto de 2026; no se coloca el sistema en los cuatro pasos modelados ni se abre un tramo nuevo. La fototeca histórica separa dos bocas con arco y los peldaños visibles. No las coloca en una galería concreta ni afirma que se pudiera atravesar el tramo.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
@@ -1126,7 +1126,8 @@
         "foto-vomitori-joanbanjo-2011",
         "teatro-foto-reja-2020-pve",
         "teatro-foto-red-boveda-2026",
-        "teatro-d01-reja-oeste-08"
+        "teatro-d01-reja-oeste-08",
+        "teatro-almagro-bocas-c-1979"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1310,6 +1311,45 @@
             "label": "Ver el graderío antes de 1990 desde la escena · Almagro, lámina IV",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
             "note": "Dos fotografías publicadas en 1979. Se aprecian el canto gastado de los peldaños y los huecos de los muros altos. El encuadre frontal no identifica todos los recorridos ni fecha cada reparación."
+          }
+        ]
+      },
+      "historicalGallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/vomitoria-bocas-historicas-lectura.webp",
+            "width": 1140,
+            "height": 610,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
+            "alt": "A la misma escala, dos entradas estrechas con arco. Las escaleras se ensanchan de distinta manera, y sus muretes no son simétricos.",
+            "caption": "Dos bocas próximas al eje del Teatro anterior a la reforma. La luz del arco y la diferencia entre muretes se apoyan en la sección C. Son vistas aisladas: el fondo y la longitud de los tramos son orientativos.",
+            "adaptation": "Dos modelos 3D originales, no fotografías ni accesos simulados."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "La boca de la izquierda y su escalera · sección C",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
+            "note": "La boca más cercana al eje en la primera mitad de la sección, no la entrada mayor del extremo. Se leen su arco y los peldaños visibles."
+          },
+          {
+            "label": "La boca de la derecha y su escalera · sección C",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25",
+            "note": "Los muretes se abren de otro modo. Ambas mitades comparten escala; no fijan por sí solas la longitud de la galería."
+          },
+          {
+            "label": "Contrastar ambas bocas desde escena · lámina IV",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "note": "Las fotografías publicadas por Almagro en 1979 distinguen los arcos intermedios de los huecos con dintel del remate alto."
+          },
+          {
+            "label": "Otra época: consolidación de pilares y bóvedas · 1933",
+            "url": "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20",
+            "note": "Arquitectura, revista del COAM, n.º 172, p. 213. Dos vistas de la infraestructura documentan otro frente de obra; no se usan para datar ni situar las dos bocas de la cávea de esta lámina."
           }
         ]
       }
@@ -3927,6 +3967,17 @@
       "accessed": "2026-12-13",
       "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
       "note": "Tres huecos altos quedan a la izquierda del eje A y dos a la derecha en el dibujo. Las fotos contrastan el alzado; no se conocen la profundidad ni la continuidad de todos los pasos."
+    },
+    {
+      "id": "teatro-almagro-bocas-c-1979",
+      "title": "Dos bocas abovedadas próximas al eje",
+      "author": "Antonio Almagro Gorbea",
+      "year": 1979,
+      "type": "levantamiento fotogramétrico",
+      "locator": "Sección C, escala 1:200 · PDF 24–25 y lámina IV",
+      "accessed": "2026-12-13",
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
+      "note": "La sección muestra dos bocas, dos tramos de peldaños y muretes de distinto ancho. No acredita la profundidad ni la conexión subterránea de ambos pasajes."
     }
   ],
   "methodology": [
@@ -4065,6 +4116,26 @@
       "label": "Contrastar la foto del graderío de 1989",
       "url": "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
       "note": "Imagen derecha, año según el pie publicado en 2003. Créditos conjuntos: Jesús Císcar / Carles Francesc. Conservada como enlace, no como textura."
+    },
+    {
+      "label": "La boca de la izquierda y su escalera · sección C",
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
+      "note": "La boca más cercana al eje en la primera mitad de la sección, no la entrada mayor del extremo. Se leen su arco y los peldaños visibles."
+    },
+    {
+      "label": "La boca de la derecha y su escalera · sección C",
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25",
+      "note": "Los muretes se abren de otro modo. Ambas mitades comparten escala; no fijan por sí solas la longitud de la galería."
+    },
+    {
+      "label": "Contrastar ambas bocas desde escena · lámina IV",
+      "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+      "note": "Las fotografías publicadas por Almagro en 1979 distinguen los arcos intermedios de los huecos con dintel del remate alto."
+    },
+    {
+      "label": "Otra época: consolidación de pilares y bóvedas · 1933",
+      "url": "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20",
+      "note": "Arquitectura, revista del COAM, n.º 172, p. 213. Dos vistas de la infraestructura documentan otro frente de obra; no se usan para datar ni situar las dos bocas de la cávea de esta lámina."
     }
   ]
 }
