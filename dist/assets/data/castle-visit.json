@@ -2122,7 +2122,7 @@
         }
       ],
       "lookFor": "Busca el saliente redondeado sobre el foso y las entradas de las dependencias abovedadas. En el interior de la plaza se leen las divisiones de las estancias a cielo abierto. La torre cuadrada que sobresale en la cresta es la del telégrafo óptico.",
-      "modelNote": "El plano, la ortofoto y las fotografías permiten seguir los muros que afloran. La altura de los restos y la profundidad visible de las bóvedas son aproximadas. Las cisternas se documentan en la ficha; se desconoce con precisión la posición de sus bocas en la superficie actual.",
+      "modelNote": "La vista cercana interpreta el tramo inicial de las dos bóvedas a partir de las fotos. No muestra toda su profundidad ni certifica que sus accesos estén abiertos. El plano y la ortofoto guían los muros visibles. Las cisternas se documentan por separado: no se conoce con precisión la posición de las bocas en la superficie actual.",
       "sourceIds": [
         "plan-director-2000",
         "archivo-obras-xix",
@@ -2174,6 +2174,11 @@
             "label": "Una bóveda fotografiada desde el interior",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-78.jpg",
             "note": "Fortificaciones de España (Ricsol), galería publicada en 2022. No implica acceso presencial."
+          },
+          {
+            "label": "Otra vista bajo bóveda de los almacenes",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-79.jpg",
+            "note": "Fortificaciones de España (Ricsol), galería publicada en 2022. No se asigna esta vista a una puerta concreta."
           },
           {
             "label": "Perfil del terreno y muros de la Ciudadela · enero de 2018",

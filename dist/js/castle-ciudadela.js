@@ -1,5 +1,6 @@
 import {MAGAZINE_FRONT} from './castle-ciudadela-undercut.js';
 import {buildCiudadelaCoping} from './castle-ciudadela-cornisa.js';
+import {buildCiudadelaVault} from './castle-ciudadela-boveda.js';
 
 // Ciudadela of Sagunto, surviving fabric. Lines trace the PNOA orthophoto in
 // ETRS89 / UTM 30N (733038,4395285–733198,4395425), with the existing OSM
@@ -165,8 +166,7 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
     panel(last,lo);last=hi;
     const threshold=base+.025,slices=12;
     for(const side of [-1,1]){
-      const x=u+side*half,n=[-along.x*side,0,-along.z*side];
-      face(magazine,'east-render',directedQuad(xyz(x,threshold),xyz(x,threshold,-depth),xyz(x,spring,-depth),xyz(x,spring),n));
+      const x=u+side*half;
       const leg=at(x+side*.105,.04);
       batch.box(key(magazine,'gate-brick'),leg.x,(threshold+spring)/2,leg.z,.21,spring-threshold,.12,orient,.95);
     }
@@ -175,12 +175,11 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
       const x=u+half*Math.cos(a),xx=u+half*Math.cos(b),y=spring+.25*Math.sin(a),yy=spring+.25*Math.sin(b);
       face(magazine,'east-masonry',directedQuad(xyz(x,y),xyz(xx,yy),xyz(xx,coping),xyz(x,coping),outside));
       face(magazine,'gate-brick',directedQuad(xyz(x,y,.05),xyz(xx,yy,.05),xyz(u+(half+.18)*Math.cos(b),spring+.45*Math.sin(b),.05),xyz(u+(half+.18)*Math.cos(a),spring+.45*Math.sin(a),.05),outside));
-      face(magazine,'east-render',directedQuad(xyz(x,y),xyz(xx,yy),xyz(xx,yy,-depth),xyz(x,y,-depth),[0,-1,0]));
-      face(magazine,'east-render',directedQuad(xyz(x,threshold,-depth),xyz(xx,threshold,-depth),xyz(xx,yy,-depth),xyz(x,y,-depth),outside));
     }
     face(magazine,'gallery-ground',directedQuad(xyz(lo,threshold,.10),xyz(hi,threshold,.10),xyz(hi,threshold,-depth),xyz(lo,threshold,-depth),toRoof));
     const c=at(u,.02);batch.box(key(magazine,'worn-ashlar'),c.x,base+2.13,c.z,2*half+.23,.26,.42,orient,.92);
-    record.magazineOpenings.push({u,width:half*2,threshold,center:xyz(u,base+1.07,.08),eye:xyz(u,base+1.7,8),transom:base+2.13,spring,reveal:depth});
+    const vault=buildCiudadelaVault({batch,key:kind=>key(magazine,kind),u,base,half,threshold,xyz,along,outside,unitWalk:depth});
+    record.magazineOpenings.push({u,width:half*2,threshold,center:xyz(u,base+1.07,.08),eye:xyz(u,base+1.7,8),transom:base+2.13,spring,reveal:depth,vault});
   }
   panel(last,length);
   buildCiudadelaCoping({batch,material:key(magazine,'worn-ashlar'),length,coping,at,yaw:orient});

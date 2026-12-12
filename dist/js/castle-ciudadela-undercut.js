@@ -28,6 +28,15 @@ export function createMagazineUndercut(project,sampleUncut){
       const allowance=margin*margin*3.2/(1.012-margin);
       h=Math.min(h,target+allowance);
     }
+    // Inside the two original reveals, coarse terrain triangles could still
+    // cut through the vault floor between vertices. Carry a low shoulder
+    // behind the facade, leaving the measured .95 m approach anchors intact.
+    for(const door of doors){
+      const blend=Math.max(0,Math.abs(u-door.u)-3.12,-5.95-v,v-.33);
+      const depth=Math.max(0,Math.min(1,(-v-.72)/1.55));
+      const allowance=.63*depth*depth*(3-2*depth);
+      if(blend<1.49)h=Math.min(h,door.h-.16-allowance+blend*blend*3.2/(1.50-blend));
+    }
     if(v>2.6||v< -5.6||u<0||u>length)return h;
     for(const door of doors){
       const d=Math.max(0,Math.abs(u-door.u)-1.97,-4.2-v,v-1.35);
