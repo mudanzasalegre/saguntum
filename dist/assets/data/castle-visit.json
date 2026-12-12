@@ -464,6 +464,13 @@
             "benedito-foro-2015"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "El levantamiento presentado en EUBIM 2020 cubrió la curia, las tabernas, la plaza y una cisterna no identificada en la figura. La basílica y el templo se registraron solo parcialmente.",
+          "sourceIds": [
+            "foro-eubim-2020-escaneo"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Compara la plaza abierta con los fondos excavados y los muros que sostienen sus bordes. Las piezas agrupadas junto a la curia ayudan a leer el lugar sin confundirlas con edificios completos. Tras la barandilla se ven trazas bajas y piedras aisladas. Los huecos entre ellas no dibujan estancias completas.",
@@ -482,7 +489,8 @@
         "sagunt-plenary-2025-11-06",
         "foto-foro-terrazas-2014-mike",
         "foro-racons-z01-ep02-03",
-        "foro-racons-recepcion-2026"
+        "foro-racons-recepcion-2026",
+        "foro-eubim-2020-escaneo"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -583,6 +591,21 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Levantamiento láser del Foro · figura 2",
+            "url": "https://gdocu.upv.es/alfresco/service/api/node/content/workspace/SpacesStore/508e0d2c-5e99-4c10-b6f2-ee261980f30e/6618.pdf?guest=true#page=55",
+            "note": "EUBIM 2020, p. 53 impresa. Se ven las ruinas hacia el antiguo Museo Histórico-Militar. La vista del escaneo no mide por sí sola el desnivel del acceso actual."
+          },
+          {
+            "label": "Panorámica 360° de las ruinas · modelo universitario",
+            "url": "https://view.mylumion.com/?p=hmnfdwaji8khldp8",
+            "note": "MyLumion, enlace original de los autores en EUBIM 2020, figura 5. Representa el yacimiento modelado entonces, no una foto ni la nube de puntos descargable."
+          },
+          {
+            "label": "Panorámica 360° del foro augusteo · hipótesis",
+            "url": "https://view.mylumion.com/?p=9pcdxe3hxkrby4ur",
+            "note": "MyLumion, enlace original de los autores en la misma figura. Distingue la propuesta de reconstrucción de los restos que se conservan."
+          },
           {
             "label": "Excavaciones de González Simancas (años treinta)",
             "url": "https://dialnet.unirioja.es/descarga/articulo/5239230.pdf#page=5",
@@ -776,7 +799,8 @@
         "foto-ricsol-2022",
         "foto-foro-2013",
         "foto-foro-2017",
-        "civera-foro-2010-acceso-oriental"
+        "civera-foro-2010-acceso-oriental",
+        "foro-eubim-2020-escaneo"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -804,6 +828,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Levantamiento láser del Foro · figura 2",
+            "url": "https://gdocu.upv.es/alfresco/service/api/node/content/workspace/SpacesStore/508e0d2c-5e99-4c10-b6f2-ee261980f30e/6618.pdf?guest=true#page=55",
+            "note": "EUBIM 2020, p. 53 impresa. Se ven las ruinas hacia el antiguo Museo Histórico-Militar. La vista del escaneo no mide por sí sola el desnivel del acceso actual."
+          },
           {
             "label": "Los dos accesos vistos de cerca · foto de Federic Aznar",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/569_129-El-Forum-senatorial-44.pdf#page=17",
@@ -1150,14 +1179,15 @@
         }
       ],
       "lookFor": "Busca los grandes bloques agrupados junto a las ruinas de la curia y compáralos con el espacio abierto. Su exposición permite recordar la inscripción sin imaginar que su disposición actual sea la original.",
-      "modelNote": "El foco conserva el contexto del foro. Los bloques del modelo representan un grupo fotografiado, con forma y posición aproximadas; no recomponen las letras ni afirman dónde estuvo originalmente cada pieza. Solo se ajusta el acabado gris de la caliza; los anclajes y las letras se aprecian en las fotos, no se recrean en 3D.",
+      "modelNote": "El foco conserva el contexto del foro. Los bloques del modelo representan un grupo fotografiado, con forma y posición aproximadas; no recomponen las letras ni afirman dónde estuvo originalmente cada pieza. Solo se ajusta el acabado gris de la caliza; los anclajes y las letras se aprecian en las fotos, no se recrean en 3D. La pieza grande conserva el pie de la maqueta y se inclina ligeramente hacia el muro, como en la fotografía de 2014 y en la vista 662 publicada en 2026. El ángulo no está medido.",
       "sourceIds": [
         "cebrian-conyngham-2017",
         "cebrian-epigrafia-2003",
         "alfoldy-baebii-1977",
         "foto-foro-2017",
         "foto-ricsol-2022",
-        "foto-inscripcion-lameiro-2015"
+        "foto-inscripcion-lameiro-2015",
+        "foro-inscripcion-2014-mike"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1168,6 +1198,20 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/castillo/fotos/inscripcion-foro-2014-mike.webp",
+            "width": 1020,
+            "height": 680,
+            "kind": "archive",
+            "dateLabel": "29 de julio de 2014",
+            "author": "Mike1979 Russia",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_04.jpg",
+            "alt": "Grupo de bloques grises junto al muro del foro; el de delante se inclina hacia atrás y deja ver parte de sus letras.",
+            "caption": "La pieza grande del primer término tiene la cara inclinada hacia atrás, a diferencia de las contiguas. La maqueta interpreta esa inclinación sin grabar letras ni mostrar la posición romana original.",
+            "adaptation": "Versión reducida en WebP, sin recorte ni retoque. Se mantiene la licencia."
+          },
           {
             "src": "./assets/visitas/castillo/fotos/inscripcion-foro-2015.webp",
             "width": 864,
@@ -4874,6 +4918,28 @@
       "locator": "BV José Huguet, JH4/387; BIVALDI.",
       "accessed": "2026-12-12",
       "note": "Sin fecha en el catálogo. La ficha identifica la copia digital con la marca de dominio público. No aporta cotas ni certifica el estado actual."
+    },
+    {
+      "id": "foro-eubim-2020-escaneo",
+      "title": "Levantamiento y recreación por fases del Foro Romano de Sagunto",
+      "author": "Fernando Cos-Gayón López, Yira Linares Jáquez y Joan Cordón Llácer",
+      "year": 2020,
+      "url": "https://gdocu.upv.es/alfresco/service/api/node/content/workspace/SpacesStore/508e0d2c-5e99-4c10-b6f2-ee261980f30e/6618.pdf?guest=true#page=55",
+      "type": "actas de investigación",
+      "locator": "EUBIM 2020, pp. 53 y 56 impresas, figuras 2 y 5",
+      "accessed": "2026-12-12",
+      "note": "La figura 2 muestra la nube de puntos hacia el Museo Histórico-Militar. Se escanearon diez posiciones; la basílica y el templo tienen cobertura parcial. El panorama augusteo de la figura 5 es una hipótesis, no un registro del terreno."
+    },
+    {
+      "id": "foro-inscripcion-2014-mike",
+      "title": "Los bloques de la inscripción junto a la curia",
+      "author": "Mike1979 Russia",
+      "year": 2014,
+      "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_04.jpg",
+      "type": "fotografía de autor",
+      "locator": "29 de julio de 2014",
+      "accessed": "2026-12-12",
+      "note": "La pieza mayor se inclina hacia atrás delante del grupo. La foto no documenta su asiento romano ni mide su ángulo."
     }
   ],
   "methodology": [

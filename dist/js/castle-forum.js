@@ -78,7 +78,7 @@ export function buildForum({THREE,batch,keyFor,project,heightAt,qa,stats,detail=
 
   // Worn individual blocks. The small bevels and chips affect silhouettes rather
   // than repeating a masonry bitmap over an already modelled stone block.
-  function block(component,x,bottom,z,w,h,d,yaw=0,seed=1,kind='worn-ashlar'){
+  function block(component,x,bottom,z,w,h,d,yaw=0,seed=1,kind='worn-ashlar',leanTop=0){
     if(h<=0||w<=0||d<=0)return;
     const b=Math.min(w,d)*.085;
     const outline=[[-w/2+b,-d/2],[w/2-b,-d/2],[w/2,-d/2+b],[w/2,d/2-b],[w/2-b,d/2],[-w/2+b,d/2],[-w/2,d/2-b],[-w/2,-d/2+b]];
@@ -86,7 +86,7 @@ export function buildForum({THREE,batch,keyFor,project,heightAt,qa,stats,detail=
     for(let i=0;i<outline.length;i++){
       const[u,v]=outline[i],edge=(variation(seed+i*11)-.5)*Math.min(.055,h*.13);
       lower.push([x+u*c+v*s,bottom,z-u*s+v*c]);
-      upper.push([x+u*c+v*s,bottom+h+edge,z-u*s+v*c]);
+      upper.push([x+u*c+(v+leanTop)*s,bottom+h+edge,z-u*s+(v+leanTop)*c]);
     }
     for(let i=0;i<outline.length;i++){
       const j=(i+1)%outline.length;
@@ -258,11 +258,13 @@ export function buildForum({THREE,batch,keyFor,project,heightAt,qa,stats,detail=
   // remains, as photographed, rather than being printed as a fictitious complete
   // text across the middle of the plaza. The surviving grey limestone is
   // distinct from the pale curia stairs. Carved details remain photo-only.
-  const epigraphicBlocks=[{u:-8.5,w:1.12,h:.72},{u:-7.20,w:1.35,h:.76},{u:-5.72,w:1.42,h:.69},{u:-4.05,w:1.66,h:.80}];
+  // In the 2014 photo and view 662 published in 2026 the large slab tilts
+  // back unlike the adjoining ones. Preserve the existing foot and height.
+  const epigraphicBlocks=[{u:-8.5,w:1.12,h:.72},{u:-7.20,w:1.35,h:.76},{u:-5.72,w:1.42,h:.69},{u:-4.05,w:1.66,h:.80,leanTop:-.16}];
   for(let i=0;i<epigraphicBlocks.length;i++){
     const f=epigraphicBlocks[i],p=local(f.u,1.30),bottom=heightAt(p.x,p.z)+.11;
-    block('curia',p.x,bottom,p.z,f.w,f.h,.48,curiaYaw,801+i*37,'forum-grey-limestone');
-    qa.forum.fragments.push({id:'bloque-inscripcion-'+(i+1),type:'displayed-inscription-block-shape',x:p.x,z:p.z,bottom,top:bottom+f.h,letteringRecreated:false,originalRomanPositionClaimed:false,placement:'photographic-cluster-estimate'});
+    block('curia',p.x,bottom,p.z,f.w,f.h,.48,curiaYaw,801+i*37,'forum-grey-limestone',f.leanTop??0);
+    qa.forum.fragments.push({id:'bloque-inscripcion-'+(i+1),type:'displayed-inscription-block-shape',x:p.x,z:p.z,bottom,top:bottom+f.h,letteringRecreated:false,originalRomanPositionClaimed:false,placement:'photographic-cluster-estimate',leanTopLocalV:f.leanTop??0,leanConfidence:f.leanTop?'photographic-interpretation':null});
   }
 
   // A few specifically grouped fragments at the western excavation edge keep
