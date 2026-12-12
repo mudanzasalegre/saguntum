@@ -232,6 +232,10 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
   const a=Math.PI*i/sides,b=Math.PI*(i+1)/sides,pts=[drum(a,radiusT+.045),drum(b,radiusT+.045),drum(b,radiusT-.65),drum(a,radiusT-.65)];
   masonry(batch,core,pts.map(p=>vertex(p,towerY-.27)),pts.map((p,j)=>vertex(p,towerY+.18*jitter((j===1||j===2)?i+1:i))),.94);
  }
+ // Close the sliver at the north junction where the historic curtain and
+ // the curved tower meet. Keep the repair inside the shoulder, below the
+ // crest; this is a mesh joint, not a reconstruction of individual stones.
+ block(neckLine,-.135,.045,-.20,.045,towerY-2.10,towerY-.29,key('refectorio-junta-norte','east-masonry'),.93);
  const ret=axis(...towerReturn.map(ll=>project(...ll)));
  buildRefectorioReturn({axis:ret,towerY,ground,cutBottom,block,key,qa});
  // Small standing remains at the edges of the yard and the lower approach.
