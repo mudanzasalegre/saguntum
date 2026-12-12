@@ -10,6 +10,7 @@ import {antiquariumViews,buildAntiquarium,attachInscription} from './castle-anti
 import * as THREE from 'three';
 import {createCastleTexture,CASTLE_TEXTURE_METRES} from './castle-materials.js';
 import {ALMENARA_SPEC,buildAlmenara} from './castle-almenara.js';
+import {almenaraDeparture} from './castle-almenara-departure.js';
 import {buildForum,FORUM_REPLACED_WALL_IDS} from './castle-forum.js';
 import {createCastleGround} from './castle-ground.js';
 import {buildCastleEast,EAST_REPLACED_BUILDING_IDS,isEastPerimeterSegment} from './castle-east.js';
@@ -313,6 +314,8 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   for(const t of triangles)drapedTriangle(poly[t[0]],poly[t[1]],poly[t[2]],positions,offset,cell,component);
   batch.raw(key,positions,.97);qa.surfaces.push({component,offset,box:{x0,x1,z0,z1},sampled:true});
  }
+ const eastDeparture=almenaraDeparture(almenaraGate,conformingPolygon);
+ eastDeparture.draw();
  // Mapped pedestrian tracks are independent of the circuit's camera jumps.
  const roads=MAPPED_ROADS.map(r=>EAST_ROUTE_DEFS.find(s=>s.id===r.id)||(data.roads||[]).find(s=>s.id===r.id)||r);
  for(const road of roads){
@@ -323,7 +326,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    for(let i=0;i<n;i++){
     const t=i/n,u=(i+1)/n,ax=a.x+dx*t,az=a.z+dz*t,bx=a.x+dx*u,bz=a.z+dz*u,cx=(ax+bx)/2,cz=(az+bz)/2;
     const polygon=[{x:ax+nx*width/2,z:az+nz*width/2},{x:bx+nx*width/2,z:bz+nz*width/2},{x:bx-nx*width/2,z:bz-nz*width/2},{x:ax-nx*width/2,z:az-nz*width/2}],p=[];
-    for(const piece of outsideGateFloor(polygon))for(let j=1;j<piece.length-1;j++)drapedTriangle(piece[0],piece[j],piece[j+1],p,.095,1.4,'caminos');
+    for(const piece of outsideGateFloor(polygon).flatMap(p=>eastDeparture.cut(road.id,p)))for(let j=1;j<piece.length-1;j++)drapedTriangle(piece[0],piece[j],piece[j+1],p,.095,1.4,'caminos');
     batch.raw(keyFor(regionAt(cx,cz),'caminos','modern','path'),p,.92+noise(i+k*13)*.09);
     if(['180732342','733215256'].includes(road.id)){
      // The 9.5 cm visual clearance keeps tracks above the terrain. Give their
@@ -518,7 +521,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  qa.antiquarium={floor:museum.floor,length:museum.length,exhibits:museum.exhibits.map(h=>h.id),cameras:museum.views};
  for(const mesh of group.children)if(mesh.isMesh){const d=mesh.userData;
   const westDeck=d.materialKind==='worn-ashlar'&&['san-fernando-muralla-oeste','san-fernando-baluarte-sur'].includes(d.component);
-  d.publicWalkingSurface=westDeck||(d.component==='ciudadela-baluarte'&&d.materialKind==='east-earth')||(d.component==='ciudadela-almacenes'&&d.materialKind==='gallery-ground')||(d.component==='antiquarium'&&d.materialKind==='gallery-floor')||(d.component==='antiquarium-plaza'&&d.materialKind==='forum-gravel')||d.component==='almenara-suelo'&&d.materialKind==='path'||d.component==='foro'&&d.materialKind==='forum-earth'||d.component==='foro-recorrido-2025'&&d.materialKind==='forum-gravel'||d.component==='almenara-antepuerta-clara'&&d.materialKind==='worn-ashlar'||d.component.endsWith('-floor')&&d.materialKind==='east-earth'||d.component==='east-stairs'&&d.materialKind==='worn-ashlar';
+  d.publicWalkingSurface=westDeck||(d.component==='ciudadela-baluarte'&&d.materialKind==='east-earth')||(d.component==='ciudadela-almacenes'&&d.materialKind==='gallery-ground')||(d.component==='antiquarium'&&d.materialKind==='gallery-floor')||(d.component==='antiquarium-plaza'&&d.materialKind==='forum-gravel')||d.component==='almenara-suelo'&&d.materialKind==='path'||d.component==='foro'&&d.materialKind==='forum-earth'||d.component==='foro-recorrido-2025'&&d.materialKind==='forum-gravel'||(d.component==='almenara-antepuerta-clara'||d.component==='almenara-salida-oriental')&&d.materialKind==='worn-ashlar'||d.component.endsWith('-floor')&&d.materialKind==='east-earth'||d.component==='east-stairs'&&d.materialKind==='worn-ashlar';
  }
  group.updateMatrixWorld(true);
  const bounds=new THREE.Box3().setFromObject(group),regions=REGION_DEFS.map(region=>{
