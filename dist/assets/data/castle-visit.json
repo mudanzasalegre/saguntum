@@ -2441,8 +2441,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "En la segunda línea de la dedicatoria a Verano puedes reconocer VERANO. Busca debajo las abreviaturas de sus cargos.",
-      "modelNote": "La vista de la Red de Juderías permite reconocer el pasillo, los soportes laterales y la ventana del fondo. Los cinco epígrafes romanos identificados tienen referencias propias. La colocación de las piezas y los demás fragmentos interpretan el montaje fotografiado. La ventana de poniente distingue el marco de madera con travesaño, separado de la reja. Bajo las vigas se leen las tornapuntas del lado del muro de piedra; la distribución y sección de sus piezas se interpretan, no se han medido.",
+      "lookFor": "En la segunda línea de la dedicatoria a Verano puedes reconocer VERANO. Busca debajo las abreviaturas de sus cargos. Mira el zócalo de mampostería al pie del tabique y el enlucido rojizo que rodea el arco.",
+      "modelNote": "La vista de la Red de Juderías permite reconocer el pasillo, los soportes laterales y la ventana del fondo. Los cinco epígrafes romanos identificados tienen referencias propias. La colocación de las piezas y los demás fragmentos interpretan el montaje fotografiado. La ventana de poniente distingue el marco de madera con travesaño, separado de la reja. Bajo las vigas se leen las tornapuntas del lado del muro de piedra; la distribución y sección de sus piezas se interpretan, no se han medido. El tabique interior distingue un enlucido cálido de su zócalo con piedra vista. La altura del zócalo y el tono se estiman a partir de la foto, sin ajustar el ancho o los perfiles del arco ni añadir cintas de balizamiento.",
       "sourceIds": [
         "antiquarium-veranus",
         "uc3m-isis-2018",
@@ -2510,6 +2510,17 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-antiquarium-carpinteria.md",
             "alt": "Comparación del interior del Antiquarium: se añaden el marco partido de la ventana del fondo y soportes diagonales de madera a la izquierda.",
             "caption": "Modelo mirando a poniente. El marco se lee por dentro de la reja y las diagonales enlazan las vigas con el muro. No cambia la ventana ni el recorrido."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/antiquarium-arco-enlucido.webp",
+            "width": 980,
+            "height": 479,
+            "kind": "diagram",
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "alt": "Arco interior antes con pared ocre uniforme y después con enlucido rojizo sobre dos tramos de zócalo gris.",
+            "caption": "Encuadre aislado del tabique interior. Las dimensiones del arco y la rasante del paso no cambian.",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQ3pNdw9SCyJshKWr_hMpHfSfyh2BQiksBYa5sdehXElUgyVHgb60MU9c-K8Rb2f-irhxWK4B-MHhvFN2RVhfx9p5BsOTibFrtUaP2NIr5juKJL7Dk1Hxp4Wad2sjM_2DljrEKt1qCcrMtnj9J46PuSvZhXemUwrZ_eGRF_-1lRxAXiTocEbfJ4IkttQw/s1100/641-%20Sagunto-%20%20Castillo,%20Centro%20de%20visitantes.jpg"
           }
         ],
         "moreLabel": "Ver el detalle de Verano y la placa de Déutero",
@@ -2528,6 +2539,11 @@
             "label": "Ver vigas, tornapuntas y ventana de la sala · agosto de 2017",
             "url": "https://www.flickr.com/photos/25831000@N08/39021336812/",
             "note": "Xavier de Jauréguiberry, foto del 23 de agosto de 2017. La longitud de la sala permite ver los apoyos triangulares sobre el muro y, al fondo, la ventana partida. Se enlaza la foto del autor."
+          },
+          {
+            "label": "Ver el tabique rojizo y el zócalo de piedra desde la sala",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQ3pNdw9SCyJshKWr_hMpHfSfyh2BQiksBYa5sdehXElUgyVHgb60MU9c-K8Rb2f-irhxWK4B-MHhvFN2RVhfx9p5BsOTibFrtUaP2NIr5juKJL7Dk1Hxp4Wad2sjM_2DljrEKt1qCcrMtnj9J46PuSvZhXemUwrZ_eGRF_-1lRxAXiTocEbfJ4IkttQw/s1100/641-%20Sagunto-%20%20Castillo,%20Centro%20de%20visitantes.jpg",
+            "note": "Recorriendo Europa, fotografía 641 del reportaje publicado el 23 de junio de 2026. La foto no indica la fecha exacta de toma; el balizamiento del suelo no se reproduce."
           }
         ]
       },

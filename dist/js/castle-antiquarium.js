@@ -165,15 +165,18 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
   // Painted round arch photographed between the vestibule and display hall.
   const archU=length*.095,archWidth=depth(archU),radius=archWidth*.37,mid=archWidth*.5,spring=1.55;
   for(const [a,b] of [[0,mid-radius],[mid+radius,archWidth]]){
-    sheet('plaster',[archU,0,a],[archU,0,b],[archU,roofY(b),b],[archU,roofY(a),a]);
+    // The painted wall stops at the exposed, low rubble plinth seen in photo 641.
+    const plinth=.44;
+    sheet('east-masonry',[archU,0,a],[archU,0,b],[archU,plinth,b],[archU,plinth,a],.91);
+    sheet('gallery-arch-render',[archU,plinth,a],[archU,plinth,b],[archU,roofY(b),b],[archU,roofY(a),a]);
   }
   for(let j=0;j<20;j++){
     const section=k=>{const angle=Math.PI*k/20;return [spring+Math.sin(angle)*radius,mid-radius*Math.cos(angle)];};
     const [ya,va]=section(j),[yb,vb]=section(j+1);
-    for(const u of [archU,archU+.28])sheet('plaster',[u,ya,va],[u,yb,vb],[u,roofY(vb),vb],[u,roofY(va),va],.98);
-    sheet('plaster',[archU,ya,va],[archU+.28,ya,va],[archU+.28,yb,vb],[archU,yb,vb],.90);
+    for(const u of [archU,archU+.28])sheet('gallery-arch-render',[u,ya,va],[u,yb,vb],[u,roofY(vb),vb],[u,roofY(va),va],.98);
+    sheet('gallery-arch-render',[archU,ya,va],[archU+.28,ya,va],[archU+.28,yb,vb],[archU,yb,vb],.90);
   }
-  for(const v of [mid-radius,mid+radius])sheet('plaster',[archU,0,v],[archU+.28,0,v],[archU+.28,spring,v],[archU,spring,v],.92);
+  for(const v of [mid-radius,mid+radius])sheet('gallery-arch-render',[archU,0,v],[archU+.28,0,v],[archU+.28,spring,v],[archU,spring,v],.92);
   for(const t of [.19,.28,.46,.53,.65,.76,.84]){
     const u=t*length;
     box('gallery-green',u,1.05,.45,1.48,1.96,.08,.89+(u%3)*.035);
