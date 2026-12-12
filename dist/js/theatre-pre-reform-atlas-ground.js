@@ -1,3 +1,4 @@
+import {attachLegacyMuseumPaving} from './theatre-pre-reform-museum-paving.js';
 import * as T from '../assets/vendor/three.core.js';
 
 // Scoped replacement for the historical reading. Do not drape the modern
@@ -39,9 +40,10 @@ export function preReformAtlasGround(terrainMesh,historic,{radius=65,sampleRaw}=
  m.name='Entorno del teatro anterior a 1990 · terreno local sin ortofoto actual';
  m.userData.visualCaveaContact=caveaContact;
  terrainMesh.parent?.add(m);
+ const museumPaving=attachLegacyMuseumPaving(m,historic.sheet);
  function setEnabled(on){terrainMesh.geometry=on?remainder:original;m.visible=!!on;}
  return {patch:m,setEnabled,counts:{near:near.length/3,far:far.length/3,caveaContact},dispose(){
-  setEnabled(false);m.removeFromParent();m.geometry.dispose();m.material.dispose();
+  setEnabled(false);museumPaving?.dispose();m.removeFromParent();m.geometry.dispose();m.material.dispose();
   for(const key of Object.keys(remainder.attributes))remainder.deleteAttribute(key);
   remainder.dispose();
  }};

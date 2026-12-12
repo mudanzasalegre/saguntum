@@ -1,3 +1,4 @@
+import {attachLegacyMuseumPaving} from './theatre-pre-reform-museum-paving.js';
 import * as T from '../assets/vendor/three.core.js';
 
 // This is the replacement window, not a reconstruction of a parcel line.
@@ -103,6 +104,7 @@ export function preReformTerritoryGround(historical,heightAt,{map=null}={}){
  const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color:map?'#fff9ee':'#928776',map,roughness:1,vertexColors:true}));
  mesh.name='Terreno local anterior a 1990 · observación sin recorrido a pie';mesh.receiveShadow=true;
  mesh.userData.visualCaveaContact=caveaContact;
+ const museumPaving=attachLegacyMuseumPaving(mesh,sheet);
  return {mesh,caveaContact,relief:{cuts:[],triangleCuts:triangles},contextCut,contains(x,z){return triangles.some(cut=>contains(cut,x,z));},
-  dispose(){mesh.removeFromParent();geo.dispose();mesh.material.dispose();map?.dispose();}};
+  dispose(){museumPaving?.dispose();mesh.removeFromParent();geo.dispose();mesh.material.dispose();map?.dispose();}};
 }
