@@ -50,7 +50,8 @@ const NOISE=(i,j,s)=>{const a=Math.sin(i*81.19+j*47.83+s*71.37)*41837.594;return
 // state. No stone is traced from the 1969 or 1989 photographs.
 export const LEGACY_CAVEA_FINISH=Object.freeze({
  width:2.56,depth:1.75,bump:.010,era:'before-1990',
- evidence:'uneven exposed masonry and weathered stepping; no measured stone schedule'
+ nosing:'broken pale leading edge; qualitative reading of photos, not a measured profile',
+ evidence:'Almagro 1979, plates III–IV, and García Garrabella postcard circulated by 1976; no measured stone schedule'
 });
 function legacyCaveaStone(){
  if(typeof document==='undefined')return null;
@@ -87,7 +88,11 @@ function legacyCaveaStone(){
   }else{
    const worn=.55*Math.sin(tau*(s*6+v*3))+.29*Math.sin(tau*(s*19-v*11))+.16*Math.cos(tau*(s*43+v*17));
    // Broken streaks and random aggregate, not a fully paved grid.
-   tone=222+12*worn+fine+6*drift-(speck>.87?10+10*speck:0);
+   // Lighter exposed lips are interrupted, not a continuous painted line.
+   const reach=.145+.038*Math.sin(tau*s*7)+.028*Math.cos(tau*s*17);
+   const patch=clamp(.65+.26*Math.sin(tau*(s*11+.07))+.22*Math.cos(tau*(s*27+.18)),.20,1);
+   const lip=clamp(1-v/reach,0,1)*patch;
+   tone=220+12*worn+fine*(1-.32*lip)+6*drift+22*lip-(speck>.87?10+10*speck:0);
    tint=.52+.28*Math.sin(tau*(s*2+v*5));
   }
   const i=4*(row*n+col);
@@ -97,7 +102,7 @@ function legacyCaveaStone(){
  const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;
  t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4;return t;
 }
-function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false,edgeHeight=y1+.12,tone=1}={}){
+function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false,edgeHeight=y1+.12,tone=1,seatBand=null}={}){
  const q=(r,y,a)=>[Math.cos(a)*(r+warp(a,r)),y,Math.sin(a)*(r+warp(a,r))];
  const put=(a,b,c,shade,riser)=>{
   batch.p.push(...a,...b,...c);for(let i=0;i<3;i++)batch.c.push(shade,shade,shade);
@@ -105,8 +110,15 @@ function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false,edg
    const depth=riser?y-y0:Math.hypot(x,z)-r0,span=LEGACY_CAVEA_FINISH.depth;
    const width=riser?y1-y0:r1-r0+.26;
    const phase=NOISE(band,riser?1:0,32)*Math.max(0,span-width-.08);
-   const v=T.MathUtils.clamp((depth+phase)/span,0,1);
-   batch.u.push(Math.atan2(z,x)*r0/LEGACY_CAVEA_FINISH.width+band*.271,
+   const angle=Math.atan2(z,x);
+   // Key the worn lip to the beginning of each actual tread, not to the
+   // subsegments split at aisle ends. Only the UVs change.
+   const top=!riser&&seatBand;
+   const start=top?seatBand[0]:r0;
+   const distance=top?Math.hypot(x,z)/(1+warp(angle,1))-start:depth+phase;
+   const height=top?seatBand[1]-start:span;
+   const v=T.MathUtils.clamp(distance/height,0,1);
+   batch.u.push(angle*start/LEGACY_CAVEA_FINISH.width+band*.271,
     (riser?.018:.518)+v*.464);
   }
  };
@@ -206,7 +218,7 @@ export function createPreReformTheatreCavea(){
     lowA=Math.max(lowA,v);lowB=Math.max(lowB,t);
    }
    if(b>lowA+.001&&b>lowB+.001)seating.push([lowA,b,lowB,b]);
-   ringShape(s,seating,p,q,low,rise,wobble,i,{rise:k===1});
+   ringShape(s,seating,p,q,low,rise,wobble,i,{rise:k===1,seatBand:[r0,r1]});
    for(const lane of beds)layBed(lane,p,q,low,rise,wobble,i,k===1);
   }
  }

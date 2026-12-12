@@ -642,7 +642,7 @@
         }
       ],
       "lookFor": "Sigue una fila hasta su encuentro con el flanco rugoso. Compara también el canto de los asientos con los peldaños de la escalera radial.",
-      "modelNote": "La separación entre revestimiento claro y fábrica rugosa se aproxima a las fotografías. Los límites de cada reparación y el desgaste de cada piedra no se han levantado individualmente. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido.",
+      "modelNote": "La separación entre revestimiento claro y fábrica rugosa se aproxima a las fotografías. Los límites de cada reparación y el desgaste de cada piedra no se han levantado individualmente. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-portaceli-1993",
@@ -699,6 +699,11 @@
             "label": "Ver el graderío antes de la reforma en la postal de Iberia",
             "url": "https://www.celtiberia.net/es/multimedia/?id=2382",
             "note": "FISA, colección Iberia n.º 8. La postal en color muestra huellas y bordes de gradas; no se conoce su fecha de toma y el color impreso no es una muestra del material."
+          },
+          {
+            "label": "Ver el graderío antes de 1990 desde la escena · Almagro, lámina IV",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "note": "Dos fotografías publicadas en 1979. Se aprecian el canto gastado de los peldaños y los huecos de los muros altos. El encuadre frontal no identifica todos los recorridos ni fecha cada reparación."
           }
         ]
       }
@@ -751,7 +756,7 @@
         }
       ],
       "lookFor": "Sigue la escalera radial hasta el corredor horizontal. Compara la continuidad de los asientos claros con las interrupciones y los flancos de fábrica conservada.",
-      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas.",
+      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-almagro-1979",
@@ -827,6 +832,11 @@
             "label": "Ver la fotografía de las gradas rehabilitadas",
             "url": "https://www.cgate.es/cercha/pdf/18.pdf#page=59",
             "note": "Revista Cercha, núm. 18: foto inferior del artículo y ficha técnica. Consulta en el archivo original."
+          },
+          {
+            "label": "Ver el graderío antes de 1990 desde la escena · Almagro, lámina IV",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "note": "Dos fotografías publicadas en 1979. Se aprecian el canto gastado de los peldaños y los huecos de los muros altos. El encuadre frontal no identifica todos los recorridos ni fecha cada reparación."
           }
         ]
       }
@@ -1152,6 +1162,11 @@
             "label": "Ver los huecos del graderío en una postal circulada en 1976",
             "url": "https://www.andreas-praefcke.de/carthalia/europe/e_sagunto_teatroromano.htm",
             "note": "García Garrabella y Cía., postal n.º 1 (última imagen). El catálogo registra un envío en 1976; no fecha la toma ni asigna un número a cada paso."
+          },
+          {
+            "label": "Ver el graderío antes de 1990 desde la escena · Almagro, lámina IV",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "note": "Dos fotografías publicadas en 1979. Se aprecian el canto gastado de los peldaños y los huecos de los muros altos. El encuadre frontal no identifica todos los recorridos ni fecha cada reparación."
           }
         ]
       }
