@@ -1429,7 +1429,14 @@
           "confidence": "documented"
         },
         {
-          "text": "Otro depósito al norte del camino es oblongo y mide 6 × 1,70 metros. El situado en la cima aprovecha una cavidad irregular de la roca. Son estructuras diferentes.",
+          "text": "El vaso oblongo n.º 5 del inventario, al norte del camino, mide 6 × 1,70 m. Conservaba más de 1,20 m de profundidad excavada y revestida. El situado en la cima aprovecha una cavidad irregular de la roca; es otra estructura.",
+          "sourceIds": [
+            "civera-cisternas-2007"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Civera registró junto al pabellón de Daoiz sólo los dos metros visibles del extremo sur de un depósito parcialmente cubierto de tierra. La anchura observada era de 1,75 m; no conocemos el fondo ni la longitud total.",
           "sourceIds": [
             "civera-cisternas-2007"
           ],
@@ -1477,7 +1484,30 @@
       "readingMinutes": 2,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/castillo/fotos/almenara-aljibes-comparativa.webp",
+            "width": 960,
+            "height": 630,
+            "kind": "diagram",
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Civera, 2007",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=27",
+            "alt": "A la misma escala, el depósito oblongo n.º 5 mide 6 por 1,70 metros y la caja construida n.º 10 mide 3,90 por 2,30 metros.",
+            "caption": "Dos depósitos distintos al norte del camino. La forma se resume para comparar medidas, no para asignar el vaso de la maqueta a uno de ellos."
+          },
+          {
+            "src": "./assets/visitas/castillo/fotos/almenara-aljibes-seccion.webp",
+            "width": 960,
+            "height": 630,
+            "kind": "diagram",
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Civera, 2007",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=16",
+            "alt": "Sección abierta del depósito n.º 5: más de 1,20 m conservados. Planta parcial de Daoiz: 2,00 por 1,75 m visibles en 2007, sin cierre al norte ni fondo inferido.",
+            "caption": "El revestimiento del vaso excavado y el extremo sur visible en Daoiz. El relleno se distingue del borde de obra; no se reconstruyen ni el fondo ni la parte tapada."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Vaso al norte del camino central · fotografía del inventario",
@@ -1488,6 +1518,16 @@
             "label": "Vaso y construcciones de Almenara · agosto de 2022",
             "url": "https://s2.wklcdn.com/image_258/7749328/109577474/70660139.400x300.jpg",
             "note": "Toñico5. El vaso y los bordes aparecen asociados al camino; la foto no identifica inequívocamente todos los depósitos del inventario."
+          },
+          {
+            "label": "Vaso oblongo del camino y fragmento de Daoiz · descripción de campo",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=16",
+            "note": "Manuel Civera i Gómez, 2007, p. 164, entradas 5–6. Son medidas conservadas a la vista en el inventario, no pruebas del acceso o de su estado actual."
+          },
+          {
+            "label": "Bordes y revestimientos en la Plaza de Almenara · 2013",
+            "url": "https://castillodesagunto.blogspot.com/2013/12/las-cisternas-del-castillo-i.html",
+            "note": "Murbiter. Serie de campo de diciembre de 2013; pies sin coordenadas que descarten confundir depósitos."
           }
         ]
       }
@@ -2688,6 +2728,11 @@
             "label": "Alzados del basamento excavado · figuras 4 y 5",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/e5434d4a-f139-4446-abe5-2238b2649331/content#page=5",
             "note": "Paramentos norte, este y sur con cotas relativas, p. 193. No permiten recrear la torre completa."
+          },
+          {
+            "label": "Grafitos del lienzo exterior de Estudiantes · croquis de Facundo Roca",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/361_06_grafitos_en_la_muralla.pdf#page=2",
+            "note": "ARSE 40, pp. 65–66, fig. 1. El autor documentó un panel de enlucido de cal entre el torreón de la puerta antigua y el situado sobre el Calvario. Su posición exacta y visibilidad actual no están verificadas; el croquis no prueba la datación."
           }
         ]
       }
