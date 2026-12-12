@@ -1,3 +1,4 @@
+import {finishAntiquariumEnd} from './antiquarium-end-finish.js';
 import {antiquariumWallFront} from './antiquarium-facade-band.js';
 // Present-day lapidarium on OSM way 180732338. The skew at each end is
 // measured from the same footprint as the surrounding castle. Heights and
@@ -129,6 +130,7 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
       const x=u===0?u+.10:u-.10;
       sheet('east-masonry',[x,lo,a],[x,lo,b],[x,hi??roofY(b),b],[x,hi??roofY(a),a]);
     }
+    finishAntiquariumEnd({sheet,u,length,v0,v1,width});
     for(let v=v0;v<=v1+.001;v+=.155)box('iron',u,1.62,v,.065,1.43,.023);
     for(const y of [1.06,1.54,2.11])box('iron',u,y,(v0+v1)/2,.065,.025,v1-v0);
     for(const v of [v0-.11,v1+.11])box('gate-brick',u,1.64,v,.32,1.56,.22,.88);
@@ -160,10 +162,6 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     beam('gallery-timber',[0,roofY(v0)-.19,v0],[length,roofY(v1)-.19,v1],.14,.15,.85);
   }
   buildAntiquariumInteriorTimber({box,beam,length,depth,roofY});
-  for(const end of [.035,.973]){
-    const u=length*end,d=depth(u);
-    for(const v of [d*.19,d*.82])box('panel-clay',u,1.32,v,.11,2.55,d*.29,.94);
-  }
   // Painted round arch photographed between the vestibule and display hall.
   const archU=length*.095,archWidth=depth(archU),radius=archWidth*.37,mid=archWidth*.5,spring=1.55;
   for(const [a,b] of [[0,mid-radius],[mid+radius,archWidth]]){
