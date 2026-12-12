@@ -1,3 +1,4 @@
+import {buildMonedaWestTrace} from './castle-moneda-restos.js';
 import {shadeMonedaStone} from './castle-moneda-tones.js';
 // Dimensions of the elevations are photographic estimates. The footprints,
 // surviving profiles and fabric are documented separately in the visit guide.
@@ -247,7 +248,11 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
   const line=axis(project(...trace[i-1]),project(...trace[i])),n=Math.ceil(line.length/1.25);
   for(let j=0;j<n;j++){
    const lo=line.length*j/n,hi=line.length*(j+1)/n,w=index===0?.5:.36;
-   block(line,lo,hi,-w,w,cutBottom,p=>ground(p)+(.32+jitter(j+index)*.24)*(index===3?.62:1),key('refectorio-patio','forum-stone'),.88+jitter(j)*.12,.09);
+   const crown=p=>ground(p)+(.32+jitter(j+index)*.24)*(index===3?.62:1);
+   const stoneKey=key('refectorio-patio','forum-stone'),tint=.88+jitter(j)*.12;
+   if(index===3&&(detail==='full'||detail==='low')) {
+    buildMonedaWestTrace({line,lo,hi,block,key:stoneKey,cutBottom,ground,crown,tint,seed:i*900+j});
+   } else block(line,lo,hi,-w,w,cutBottom,crown,stoneKey,tint,.09);
   }
  }
  function rubble(ll,radX,radZ,count,kind){

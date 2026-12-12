@@ -2350,7 +2350,7 @@
       "nearLabel": "Ver la sillería",
       "intro": "Entre la puerta de San Fernando y el Antiquarium, la muralla gira sobre un saliente de grandes sillares. Es la Torre de la Moneda, el espolón occidental del recinto del Gobernador.",
       "narrative": "Desde el camino se ve el frente curvo sobre una base cuadrada. Por detrás, un muro vuelve hacia la ladera sur y otro, con un tramo restaurado, cierra el patio por el norte. En el interior se reconocen una nave estrecha al este, muros bajos y grupos de piezas alineadas a ambos lados de los pasos.",
-      "lookFor": "Acércate para ver cómo giran las hiladas de la torre. Luego mira el patio desde arriba: el paso longitudinal y el transversal separan los grupos de piezas, que no se confunden con los muros bajos. Al mirar desde poniente, el paño que vuelve hacia el sur tiene una coronación más baja que la torre. Desciende levemente y cae hacia el encuentro con el muro meridional.",
+      "lookFor": "Acércate para ver cómo giran las hiladas de la torre. Luego mira el patio desde arriba: el paso longitudinal y el transversal separan los grupos de piezas, que no se confunden con los muros bajos. Al mirar desde poniente, el paño que vuelve hacia el sur tiene una coronación más baja que la torre. Desciende levemente y cae hacia el encuentro con el muro meridional. Mira también el murete bajo por el lado del camino: los bloques cortos y sus juntas interrumpen la coronación.",
       "facts": [
         {
           "text": "Los restauradores describen una torre semicircular sobre cimentación cuadrada. El Plan Director distingue la base de tradición islámica y el cuerpo medieval superior.",
@@ -2384,7 +2384,7 @@
           "confidence": "documented"
         }
       ],
-      "modelNote": "Las alineaciones del acopio se trazan sobre la ortofoto ICV de 2025 y se contrastan con las fotos de la intervención. El aspecto, la altura y el número de piezas son aproximados; no es un inventario. La torre, los muros y las rasantes no cambian. Las cisternas se explican sin restituir su planta bajo los acopios. La coronación del muro de retorno se ajusta por contraste fotográfico; la huella y la torre se conservan. La cota del quiebro y la forma de cada piedra no son mediciones de obra. Los tonos del cuerpo curvo distinguen piedras ocres, rojizas y grises que aparecen juntas en las fotografías. La variación es orientativa y no asigna cantera ni fecha a cada pieza.",
+      "modelNote": "Las alineaciones del acopio se trazan sobre la ortofoto ICV de 2025 y se contrastan con las fotos de la intervención. El aspecto, la altura y el número de piezas son aproximados; no es un inventario. La torre, los muros y las rasantes no cambian. Las cisternas se explican sin restituir su planta bajo los acopios. La coronación del muro de retorno se ajusta por contraste fotográfico; la huella y la torre se conservan. La cota del quiebro y la forma de cada piedra no son mediciones de obra. Los tonos del cuerpo curvo distinguen piedras ocres, rojizas y grises que aparecen juntas en las fotografías. La variación es orientativa y no asigna cantera ni fecha a cada pieza. En la traza baja occidental se distingue el aparejo sin rehacer la planta, la rasante ni las alturas de la torre. El despiece y la posición de las juntas son aproximados.",
       "sourceIds": [
         "plan-director-2000",
         "refectorio-restauracion",
@@ -2397,7 +2397,8 @@
         "mdt-icv-refectorio",
         "refectorio-icv-2025-acopio",
         "refectorio-segipsa-acopio",
-        "torre-moneda-apl-2020"
+        "torre-moneda-apl-2020",
+        "castillo-moneda-burchell-087"
       ],
       "relatedStops": [
         {
@@ -2426,9 +2427,39 @@
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
             "adaptation": "Versión reducida en WebP, misma licencia."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/moneda-restos-bajos.webp",
+            "kind": "diagram",
+            "width": 1140,
+            "height": 610,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-moneda-restos-bajos.md",
+            "alt": "Comparativa del mismo tramo bajo: el muro liso de la izquierda muestra piezas pequeñas y juntas en la vista de la derecha.",
+            "caption": "El frente bajo al oeste de la torre conserva el mismo trazado. La maqueta ahora distingue piezas pequeñas en la cara y en la coronación. No se asigna una fecha ni un uso a los restos."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/moneda-restos-2017-burchell.webp",
+            "kind": "archive",
+            "width": 1000,
+            "height": 750,
+            "author": "Simon Burchell",
+            "dateLabel": "24 de marzo de 2017",
+            "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_087.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "alt": "Vista lejana de la Torre de la Moneda y su muralla, con piedras dispersas y pequeños muros en la pendiente del primer plano.",
+            "caption": "La vista amplia sitúa el murete bajo respecto al camino y a la torre. La imagen no permite levantar cada piedra por separado.",
+            "adaptation": "Conversión a WebP de 1000 × 750, sin recorte. Se mantiene la licencia."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Los muretes desde más cerca · noviembre de 2025",
+            "url": "https://s0.wklcdn.com/image_331/9933817/238883432/142115907.400x300.jpg",
+            "note": "Frank Rutas Senderismo, foto 142115907, grupo Torre de la Moneda. Se ven las discontinuidades y la piedra pequeña entre los bloques mayores. Enlace al original, sin incorporar sus píxeles."
+          },
           {
             "url": "https://academiadelpartal.es/pdf/revistas/6/n6_191.pdf#page=3",
             "label": "El lienzo antes de la intervención (p. 193)",
@@ -5004,6 +5035,17 @@
       "locator": "rutas realizadas en diciembre de 2020 y agosto de 2022",
       "accessed": "2026-12-12",
       "note": "La abertura circular aparece en dos vistas, en un lateral distinto del alzado con dos óculos. No hay medición ni vista interior del hueco."
+    },
+    {
+      "id": "castillo-moneda-burchell-087",
+      "title": "Torre de la Moneda y restos bajos desde el camino",
+      "author": "Simon Burchell",
+      "year": 2017,
+      "type": "fotografía de autor",
+      "locator": "24 de marzo · Wikimedia Commons",
+      "accessed": "2026-12-13",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_087.jpg",
+      "note": "Vista amplia de los restos al pie de la torre, que no permite asignar una cronología ni medir las piezas."
     }
   ],
   "methodology": [
