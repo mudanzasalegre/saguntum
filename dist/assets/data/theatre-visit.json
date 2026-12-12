@@ -339,7 +339,7 @@
         }
       ],
       "lookFor": "Busca la luz al fondo del paso y la superposición de bóveda, plataforma y gradas. En Fuentes puedes abrir la postal fechada hacia 1920.",
-      "modelNote": "Los pasos son huecos de la geometría. La postal muestra un estado histórico concreto; no fija por sí sola la forma romana original ni los accesos autorizados hoy. En la vista anterior a la reforma, el aditus oeste distingue el hombro bajo del graderío, de piedra irregular, de las hiladas más ordenadas junto al vano alto y al pie. Los tonos y las juntas se interpretan, no se han medido pieza a pieza.",
+      "modelNote": "Los pasos son huecos de la geometría. La postal muestra un estado histórico concreto; no fija por sí sola la forma romana original ni los accesos autorizados hoy. En la vista anterior a la reforma, el aditus oeste distingue el hombro bajo del graderío, de piedra irregular, de las hiladas más ordenadas junto al vano alto y al pie. Los tonos y las juntas se interpretan, no se han medido pieza a pieza. En la cara de poniente se distinguen dos líneas claras en la fábrica baja, sugeridas en el acabado de la maqueta. No se asigna a estas líneas un resalte físico o una cota medida.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-portaceli-1993",
@@ -370,7 +370,19 @@
       "fov": 58,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/aditus-oeste-bandas-claras.webp",
+            "width": 980,
+            "height": 479,
+            "kind": "diagram",
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "alt": "Aparejo del acceso occidental antes de 1990, con dos juntas claras cerca del pie del muro en el acabado nuevo.",
+            "caption": "Se compara la cara de poniente en un encuadre del modelo. El arco y su silueta son los mismos.",
+            "url": "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1981-1986/docs/revista-articulos/revista-arquitectura-1986-n263-pag19-27-37.pdf#page=3"
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Consultar la planta y la excavación del teatro",
@@ -391,6 +403,11 @@
             "label": "Alzado de los arcos y la cávea antes de la reforma · sección C",
             "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_09",
             "note": "Dos vanos altos y tres arcos principales visibles en el alzado. La profundidad de los vanos altos es desconocida."
+          },
+          {
+            "label": "Ver el acceso occidental antes de la reforma · foto publicada en 1986",
+            "url": "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1981-1986/docs/revista-articulos/revista-arquitectura-1986-n263-pag19-27-37.pdf#page=3",
+            "note": "Grassi y Portaceli, Arquitectura 263 (COAM), p. 28 impresa, foto de la derecha. El grabado de Laborde a la izquierda es otra época. La fecha exacta de la fotografía no está indicada."
           }
         ]
       }

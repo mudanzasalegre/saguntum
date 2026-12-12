@@ -115,6 +115,21 @@ function westFabricTexture(){
   c.fillStyle=z<.64?'rgba(75,63,51,.10)':'rgba(220,212,190,.16)';
   c.fillRect(x,y,.5+z*1.6,.5+rand()*1.35);
  }
+ // Photo in Arquitectura 263, p. 28, matched to Almagro's lower Plate V:
+ // thin pale breaks separate the lower repaired shoulder on the right in this
+ // view. These are colour/texture bands only, not a reconstruction of ledges.
+ for(const level of [1.32,2.64]){
+  const y=(y1-level)*sy;
+  for(let px=0;px<n;px++){
+   const X=x0+px/sx,keep=smooth(31.52,32.25,X)*(1-smooth(35.62,35.9,X));
+   if(keep<.01)continue;
+   const uneven=.42*Math.sin(px*.057)+.24*Math.sin(px*.223),grain=.91+.09*rand();
+   c.fillStyle='rgba(227,217,199,'+(.62*keep*grain)+')';
+   c.fillRect(px,y+uneven,1.03,sy*.095);
+   c.fillStyle='rgba(95,81,69,'+(.28*keep*grain)+')';
+   c.fillRect(px,y+uneven+sy*.095,1.03,sy*.045);
+  }
+ }
  const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
 }
 
@@ -213,7 +228,7 @@ export function createPreReformTheatrePortals(){
   }
   geo.setAttribute('color',new T.BufferAttribute(arr,3));
   const m=new T.Mesh(geo,frontStone===stone?stone:[stone,frontStone]);m.name='Teatro anterior a 1990 · '+p.id;m.castShadow=true;m.receiveShadow=true;
-  m.userData={historicalEra:'before-1990',scope:'portal-elevation-prototype',physicalAccess:false,eastFabric:east?'qualitative repair reading':null,westFabric:east?null:'Almagro plate V, lower photograph; qualitative',westCrown:east?null:'Almagro AA-013_09, section C, approximate relative envelope'};
+  m.userData={historicalEra:'before-1990',scope:'portal-elevation-prototype',physicalAccess:false,eastFabric:east?'qualitative repair reading':null,westFabric:east?null:'Almagro plate V lower photograph and Arquitectura 263 p. 28; qualitative',westCrown:east?null:'Almagro AA-013_09, section C, approximate relative envelope'};
   g.add(m);
   makeWedges(p.x,p.clearWidth,p.spring,p.head,.70,11,front,p.id);
   if(n){
