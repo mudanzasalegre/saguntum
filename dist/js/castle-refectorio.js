@@ -1,4 +1,5 @@
 import {appendSanFernandoBastionQuoins} from './castle-san-fernando-bastion-quoins.js';
+import {appendSanFernandoScreenCourse} from './castle-san-fernando-screen-course.js';
 import {buildSanFernandoSentryBox} from './castle-san-fernando-garita.js';
 import {buildMonedaWestTrace} from './castle-moneda-restos.js';
 import {shadeMonedaStone} from './castle-moneda-tones.js';
@@ -93,6 +94,7 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
   const lo=lerp(bastionSouth+.16,lastSouth-.75,i/count);
   pier(lo,lo+.69,-depth+.07,-depth+.84,top-.04,top+.88+jitter(i)*.13,'gate-stone',.91);
  }
+ appendSanFernandoScreenCourse(pier,{start:bastionSouth+.36,end:lastSouth-1.42,depth,top});
  const cutBottom=q=>ground(q)-.45;
  qa.portals.push({...gate,height:head,openingBottom:base,openingCrown:base+head});
  stats.gates.push({id:gateId,coordinates:gate.coordinate,width:gate.width,height:head,depth:gate.depth,opening:true,planConfidence:'OSM mapped path intersection',elevationConfidence:'photographic estimate'});
