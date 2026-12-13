@@ -7,7 +7,7 @@ const mat=(color,p={})=>new T.MeshStandardMaterial({color,roughness:.89,...p});
 function fabric(mode){
  const c=document.createElement('canvas');c.width=768;c.height=640;const g=c.getContext('2d');
  const tones={
-  fine:[139,139,139,13,38,'#78787a'],block:[147,114,83,43,82,'#64513e'],
+  fine:[139,139,139,13,38,'#78787a'],coolBlocks:[122,124,122,34,73,'#635f58'],block:[147,114,83,43,82,'#64513e'],
   vault:[100,80,61,31,66,'#4c4137'],rubble:[153,122,91,65,112,'#6d5641']
  };
  const [R,G,B,h,w0,bg]=tones[mode];
@@ -39,13 +39,43 @@ function grit(){
 export function buildLateralPassageStudy() {
  const group=new T.Group(),bound=1.48,spring=2.40,R=1.48;
  const tex=mode=>{const map=fabric(mode);return mat('#ffffff',{side:T.DoubleSide,map,bumpMap:map,bumpScale:mode==='fine'?.025:.043});};
- const fine=tex('fine'),block=tex('block'),rub=tex('rubble'),vault=tex('vault');
+ const fine=tex('fine'),coolBlock=tex('coolBlocks'),block=tex('block'),rub=tex('rubble'),vault=tex('vault');
  const sill=mat('#a39782'),bright=mat('#998e7c'),f=grit(),floor=mat('#fff',{map:f,bumpMap:f,bumpScale:.035});
  const box=(label,w,h,d,x,y,z,material)=>{
   const o=new T.Mesh(new T.BoxGeometry(w,h,d),material);o.name=label;o.position.set(x,y,z);group.add(o);return o;
  };
  box('Firme continuo con árido',3.04,.10,10.48,0,-.055,-.85,floor);
- box('Muro izquierdo: hiladas más finas',.18,4.78,10.10,-1.58,2.39,-1.27,fine);
+ const left=box('Muro izquierdo: envolvente del estudio',.18,4.78,10.10,-1.58,2.39,-1.27,fine);
+ // Split only the original inside face. The 2011 image shows a wedge of
+ // cooler, coarser courses beside the fine brick; its extent is not surveyed.
+ const originalFaces=left.geometry.groups.slice(1);
+ left.geometry.clearGroups();
+ for(const x of originalFaces)left.geometry.addGroup(x.start,x.count,0);
+ left.material=[fine];
+ const courseCuts=[0,.34,.68,1.02,1.36,1.70,2.04,2.38,2.72,3.06,3.40,3.74,4.08,4.42,4.78];
+ const seam=[2.19,2.09,1.96,1.68,1.52,1.31,1.11,.86,.54,.30,-.02,-.31,-.68,-1.04];
+ const skins=[{p:[],uv:[]},{p:[],uv:[]}],xLeft=-1.49,zFar=-6.32,zNear=3.78;
+ function facing(k,z0,z1,y0,y1){
+  const skin=skins[k];
+  for(const [z,y] of [[z1,y0],[z0,y0],[z0,y1],[z1,y0],[z0,y1],[z1,y1]]){
+   skin.p.push(xLeft,y,z);
+   skin.uv.push((z-zFar)/(zNear-zFar),y/4.78);
+  }
+ }
+ for(let i=0;i<seam.length;i++){
+  const y0=courseCuts[i],y1=courseCuts[i+1];
+  facing(0,seam[i],zNear,y0,y1);
+  facing(1,zFar,seam[i],y0,y1);
+ }
+ for(let i=0;i<skins.length;i++){
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(skins[i].p,3));
+  geo.setAttribute('uv',new T.Float32BufferAttribute(skins[i].uv,2));
+  geo.computeVertexNormals();
+  const face=new T.Mesh(geo,i===0?fine:coolBlock);
+  face.name=i===0?'Cara izquierda de ladrillo fino':'Paño escalonado de hiladas gruesas';
+  group.add(face);
+ }
  box('Muro derecho: bloques cálidos más anchos',.17,2.57,10.10,1.57,1.285,-1.27,block);
  box('Piedra irregular sobre el muro derecho',.17,1.97,10.10,1.60,3.55,-1.27,rub);
  // Broken transition on the upper part of the near right wall, photographed.
@@ -100,7 +130,7 @@ export function buildLateralPassageStudy() {
  return group;
 }
 const el=s=>document.querySelector(s),views={
- along:{eye:[.02,1.45,3.23],to:[-.08,1.75,-4.79],label:'A un lado se ven hiladas claras y más finas; al otro, bloques de tono cálido bajo la piedra irregular.'},
+ along:{eye:[.02,1.45,3.23],to:[-.08,1.75,-4.79],label:'A la izquierda, hiladas más gruesas y frías se encuentran en escalones con el ladrillo fino. A la derecha, los bloques son más cálidos.'},
  vault:{eye:[-.25,1.57,1.66],to:[.12,3.28,-2.14],label:'La mirada sube al intradós y a su encuentro con las dos fábricas, sin reconstruir el espesor de la bóveda.'}
 };
 function fallback(){
