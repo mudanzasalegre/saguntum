@@ -118,6 +118,41 @@ export function preReformConcreteTexture(lip=false){
  texture.generateMipmaps=true;texture.colorSpace=THREE.SRGBColorSpace;texture.needsUpdate=true;
  return texture;
 }
+// The aerial view and the UV/Arquia photographs distinguish a lighter
+// stretch along the town-side edge of the concrete deck. The transition
+// is tonal: no joint, thickness, new material or exact width is surveyed.
+const PRE_REFORM_TOP_RANGE=Object.freeze({x0:-18.59,x1:18.49,z0:-17.74,z1:-9.60});
+export function preReformDeckTopTexture(grain){
+ const {x0,x1,z0,z1}=PRE_REFORM_TOP_RANGE,src=grain.image.data,n=grain.image.width,w=512,h=128;
+ const rgba=new Uint8Array(w*h*4);
+ const wrap=x=>x-Math.floor(x);
+ const smooth=(x,a,b)=>{const t=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+ function sample(s,t){
+  const u=wrap(s)*n,v=wrap(t)*n,i=Math.floor(u),j=Math.floor(v),m=u-i,f=v-j;
+  const at=(a,b)=>src[(a%n+(b%n)*n)*4];
+  return (at(i,j)*(1-m)+at(i+1,j)*m)*(1-f)+(at(i,j+1)*(1-m)+at(i+1,j+1)*m)*f;
+ }
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const u=(x+.5)/w,v=(y+.5)/h,idx=(x+y*w)*4;
+  const boundary=.176+.027*Math.sin(u*19+.27)+.013*Math.sin(u*43);
+  const broad=(1-smooth(v,boundary-.035,boundary+.21))*(.72+.28*Math.sin(u*7.9+.9)**2);
+  const middle=4.4*Math.cos(u*23-.4+2*v)+2.6*Math.sin(u*39+v*11);
+  const tone=Math.round(THREE.MathUtils.clamp(sample(THREE.MathUtils.lerp(x0,x1,u)*.41,THREE.MathUtils.lerp(z0,z1,v)*.41)-4+18*broad+middle,0,255));
+  rgba[idx]=tone;rgba[idx+1]=Math.max(0,tone-1);rgba[idx+2]=Math.max(0,tone-3);rgba[idx+3]=255;
+ }
+ const tex=new THREE.DataTexture(rgba,w,h,THREE.RGBAFormat);
+ tex.name='Hormigón de 1970 · tono junto al borde hacia la ciudad';
+ tex.colorSpace=THREE.SRGBColorSpace;tex.magFilter=THREE.LinearFilter;
+ tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.needsUpdate=true;
+ return tex;
+}
+function stageTopUv(mesh){
+ const {x0,x1,z0,z1}=PRE_REFORM_TOP_RANGE,pos=mesh.geometry.attributes.position,uv=[];
+ for(let i=0;i<pos.count;i++)uv.push((pos.getX(i)-x0)/(x1-x0),(pos.getZ(i)-z0)/(z1-z0));
+ mesh.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ return mesh;
+}
+
 function stageUv(mesh,lip=false){
  const {position:pos,normal}=mesh.geometry.attributes,uv=[];
  for(let i=0;i<pos.count;i++){
@@ -176,7 +211,9 @@ export function createPreReformTheatreStage(){
  const edge=new THREE.MeshStandardMaterial({color:'#858173',roughness:1,side:THREE.DoubleSide});
  slab.addEventListener('dispose',()=>deckFinish.dispose());
  concreteLip.addEventListener('dispose',()=>lipFinish.dispose());
- const deck=stageUv(planeMesh(design.outline,deckY,slab,'tablero de hormigón de 1970'));
+ const deckTop=preReformDeckTopTexture(deckFinish),deckMaterial=slab.clone();
+ deckMaterial.map=deckTop;deckMaterial.addEventListener('dispose',()=>deckTop.dispose());
+ const deck=stageTopUv(planeMesh(design.outline,deckY,deckMaterial,'tablero de hormigón de 1970'));
  const fascia=stageUv(faceBand(design.outline,deckY,deckY-.21,concreteLip,'canto del tablero'),true);
  const front=faceBand([design.outline[0],design.outline[1]],deckY-.21,-.12,edge,'frente bajo de la escena',false);
  g.add(deck,fascia,front);

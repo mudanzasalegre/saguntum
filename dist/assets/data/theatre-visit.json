@@ -383,6 +383,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/tablero-1970-hormigon-borde-visores.webp",
+            "width": 1200,
+            "height": 710,
+            "kind": "diagram",
+            "dateLabel": "Tablero anterior a 1990 · contraste en fotos y en el vuelo de 1988",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "La misma tarima de hormigón en los dos encuadres. Se distingue una franja clara e irregular junto a la baranda del lado de la ciudad.",
+            "caption": "El acabado diferencia el borde hacia la ciudad y la parte central. Es una lectura del tono: no se ha añadido una junta, una línea pintada ni un peldaño.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-tablero-1970-hormigon-borde.md"
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/museo-preobra-cubierta-rtve-visores.webp",
             "width": 1200,
             "height": 720,
@@ -2349,7 +2360,7 @@
         }
       ],
       "lookFor": "Distingue la tarima, las tres curvas bajas del frente y la madera visible bajo la cubierta. Desde arriba se aprecia la pendiente de su superficie clara.",
-      "modelNote": "El modelo representa la tarima y cubierta contemporáneas. El proyecto usa +1,20 para el escenario respecto a su datum; esta cota no demuestra la altura del tablado romano. En «Antes de la reforma», el hormigón de la plataforma de 1970 y su canto claro se distinguen del muro de mampostería. Es una interpretación fotográfica: no se proyectan sombras de las imágenes ni se añaden barandillas o piezas escénicas de fecha y forma inciertas. Atlas y Simulador comparten ahora el acabado de madera de la tarima actual. Las tablas se leen paralelas al frente de la escena, sin reconstruir el despiece exacto ni mover la superficie. El remate gris se distingue del ladrillo y de los peldaños claros. El Atlas y el Simulador reproducen los dos tramos de subida y los salientes centrales con la misma forma aproximada; las imágenes no dan cotas de los peldaños. El remate gris de los salientes tiene un canto biselado, que se distingue del ladrillo vertical con la luz rasante. El bisel se interpreta: no se cambian la tarima, los peldaños ni el paso. La foto de 2020 muestra las dos rejas; no se presupone que hoy estén en esa posición.",
+      "modelNote": "El modelo representa la tarima y cubierta contemporáneas. El proyecto usa +1,20 para el escenario respecto a su datum; esta cota no demuestra la altura del tablado romano. En «Antes de la reforma», el hormigón de la plataforma de 1970 y su canto claro se distinguen del muro de mampostería. El vuelo de 1988 y las dos vistas de archivo muestran un tono más claro en el tablero cerca del borde hacia la ciudad. El límite se interpreta, sin asignarlo a una junta ni atribuirlo a un material distinto. Es una interpretación fotográfica: no se proyectan sombras de las imágenes ni se añaden barandillas o piezas escénicas de fecha y forma inciertas. Atlas y Simulador comparten ahora el acabado de madera de la tarima actual. Las tablas se leen paralelas al frente de la escena, sin reconstruir el despiece exacto ni mover la superficie. El remate gris se distingue del ladrillo y de los peldaños claros. El Atlas y el Simulador reproducen los dos tramos de subida y los salientes centrales con la misma forma aproximada; las imágenes no dan cotas de los peldaños. El remate gris de los salientes tiene un canto biselado, que se distingue del ladrillo vertical con la luz rasante. El bisel se interpreta: no se cambian la tarima, los peldaños ni el paso. La foto de 2020 muestra las dos rejas; no se presupone que hoy estén en esa posición.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-proyecto-1993",
@@ -2481,6 +2492,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/tablero-1970-hormigon-borde-visores.webp",
+            "width": 1200,
+            "height": 710,
+            "kind": "diagram",
+            "dateLabel": "Tablero anterior a 1990 · contraste en fotos y en el vuelo de 1988",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "La misma tarima de hormigón en los dos encuadres. Se distingue una franja clara e irregular junto a la baranda del lado de la ciudad.",
+            "caption": "El acabado diferencia el borde hacia la ciudad y la parte central. Es una lectura del tono: no se ha añadido una junta, una línea pintada ni un peldaño.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-tablero-1970-hormigon-borde.md"
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-podio-piedra-visores.webp",
