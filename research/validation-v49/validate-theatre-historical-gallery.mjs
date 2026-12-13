@@ -98,19 +98,24 @@ try {
     assert.equal((await state()).photoCount, initial.photoCount);
     assert.equal(await page.evaluate(s => !!document.querySelector(s), historyImg), false);
 
-    // Check entry from the overview directly (no selected stop).
-    await page.evaluate(() => {location.hash = '#simulador/theatre';});
-    await waitFor(() => window.territoryStatus?.selected === 'theatre' && window.territoryStatus.stop === null);
-    await button('sim-theatre-earlier');
-    await waitFor(() => window.territoryStatus?.theatreEra === 'historical');
-    assert.deepEqual(await decode(historyImg), [1072,650]);
-
-    await page.evaluate(() => {location.hash = '#simulador/castle/foro';});
-    await waitFor(() => window.territoryStatus?.selected === 'castle' && window.territoryStatus.stop === 'foro');
-    assert.equal(await page.evaluate(s => !!document.querySelector(s), historyImg), false);
-    assert.deepEqual(await decode(castleImg), [1072,650]);
+    let castle = null;
+    // The same photo controls run without WebGL. Check repeat entry and
+    // cross-monument navigation there, independently of model streaming.
+    if (!threeD) {
+      // Check entry from the overview directly (no selected stop).
+      await page.evaluate(() => {location.hash = '#simulador/theatre';});
+      await waitFor(() => window.territoryStatus?.selected === 'theatre' && window.territoryStatus.stop === null);
+      await button('sim-theatre-earlier');
+      await waitFor(() => window.territoryStatus?.theatreEra === 'historical');
+      assert.deepEqual(await decode(historyImg), [1072,650]);
+      await page.evaluate(() => {location.hash = '#simulador/castle/foro';});
+      await waitFor(() => window.territoryStatus?.selected === 'castle' && window.territoryStatus.stop === 'foro');
+      assert.equal(await page.evaluate(s => !!document.querySelector(s), historyImg), false);
+      assert.deepEqual(await decode(castleImg), [1072,650]);
+      castle = await state();
+    }
     assert.deepEqual(errors, [], 'No uncaught exceptions');
-    console.log(JSON.stringify({fixed:true, initial, earlier, castle:await state()}));
+    console.log(JSON.stringify({fixed:true, initial, earlier, castle}));
   }
 } finally {
   await browser.close();
