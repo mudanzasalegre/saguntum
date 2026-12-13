@@ -41,6 +41,9 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
     : studyPath==='./assets/visitas/castle/modelos/horno-ciudadela.html' ? 'Abrir el estudio 3D del horno'
     : studyPath==='./assets/visitas/castle/modelos/basilica-puerta-oeste.html' ? 'Ver la puerta occidental en 3D' : 'Abrir el estudio 3D de la cisterna';
   const study=studyText?'<p class="visit-interior-study"><a href="'+esc(studyPath)+'" target="_blank" rel="noopener noreferrer">'+studyTitle+' <span aria-hidden="true">↗</span></a><br>'+studyText+'</p>':'';
+  const studyLaterPath='./assets/visitas/castle/modelos/centro-visitantes-sala-2025.html';
+  const studyLater=gallery?.interiorStudyLater===studyLaterPath
+    ? '<p class="visit-interior-study"><a href="'+esc(studyLaterPath)+'" target="_blank" rel="noopener noreferrer">Explorar la sala de exposiciones en 2025 <span aria-hidden="true">↗</span></a><br>Dos vistas desde el módulo ocre y las vitrinas; antes de la renovación de la cubierta.</p>' : '';
   const courtyardStudy=gallery?.exteriorStudy==='./assets/visitas/theatre/modelos/anteplaza-museo-preobra.html';
   const buttressStudy=gallery?.exteriorStudy==='./assets/visitas/castle/modelos/contrafuertes-foro.html';
   const accessPavingStudy=gallery?.exteriorStudy==='./assets/visitas/theatre/modelos/acceso-castell-adoquin.html';
@@ -51,7 +54,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
   const constructiveStudy=constructivePath?'<p class="visit-interior-study"><a href="'+esc(constructivePath)+'" target="_blank" rel="noopener noreferrer">Explorar la escalera exterior del Foro en 3D <span aria-hidden="true">↗</span></a><br>Tramo, barandilla y corte del apoyo. Medidas del proyecto, no de la obra terminada.</p>':'';
   const photos = Array.isArray(gallery?.photos) ? gallery.photos.filter(cleanPhoto) : [];
   const links = Array.isArray(gallery?.archiveLinks) ? gallery.archiveLinks.filter(item => item?.label && safeUrl(item.url) !== '#') : [];
-  if (!photos.length && !links.length && !study && !exteriorStudy && !constructiveStudy) return '';
+  if (!photos.length && !links.length && !study && !studyLater && !exteriorStudy && !constructiveStudy) return '';
   const external=(label,url)=>'<a href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>';
   const photo = item => '<figure class="visit-diagram visit-artifact-photo"><a href="' + esc(item.src) +
     '" target="_blank" rel="noopener noreferrer" aria-label="' + esc('Ampliar. ' + item.alt) +
@@ -66,7 +69,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
   const title=summaryLabel||(diagrams.length||engravings.length?'Imágenes de esta parada':'Fotografías de esta parada');
   return '<details class="visit-artifact-gallery visit-photo-collection"><summary><strong>'+esc(title)+'</strong>' +
     (photos.length ? ' · ' + photos.length : '') + '</summary>' +
-    study + exteriorStudy + constructiveStudy + group('Esquemas',diagrams) + group('Vistas documentales',photos.filter(p=>!['archive','diagram','engraving'].includes(p.kind))) +
+    study + studyLater + exteriorStudy + constructiveStudy + group('Esquemas',diagrams) + group('Vistas documentales',photos.filter(p=>!['archive','diagram','engraving'].includes(p.kind))) +
     group('Fotografía de archivo',photos.filter(p=>p.kind==='archive')) + group('Grabados de archivo',engravings) +
     (links.length ? '<h3>Más imágenes en sus archivos</h3><ul>' + links.map(item=>'<li>' + external(item.label,item.url) +
       (item.note ? ' · ' + esc(item.note) : '') + '</li>').join('') + '</ul>' : '') + '</details>';

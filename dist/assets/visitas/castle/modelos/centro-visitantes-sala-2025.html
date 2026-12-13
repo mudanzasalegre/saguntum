@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro de Visitantes en 2025 · Saguntum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102527;color:#f5ead7;font:16px/1.5 system-ui}
+main{width:min(100%,74rem);margin:auto;padding:clamp(14px,4vw,36px)}h1{font-size:clamp(1.55rem,4vw,2.4rem);line-height:1.13;margin:6px 0}
+p{margin:.48rem 0;color:#d9e3db}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:#ebc895;font-size:.81rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:#f9ecd4;background:#1f3639;border:1px solid #718481;border-radius:6px;padding:.52rem .8rem}
+button[aria-pressed=true]{background:#e8c38b;color:#162721;border-color:#e8c38b}a{color:#f3d09d}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#scene{width:100%;height:clamp(260px,53vh,516px);background:#253738;border:1px solid #557270;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}.fallback{display:block;max-width:100%;height:auto}.missing #scene,.missing .controls{display:none}
+</style>
+<main><div class="eyebrow">Saguntum · Castillo · Plaza de Estudiantes</div>
+<h1>La sala de exposición en 2025</h1>
+<p>Dos vistas interpretativas de la sala que fotografió Miguel Aparici Navarro en 2025, antes de la renovación de la cubierta. No reconstruyen el montaje actual ni el acceso.</p>
+<div class="controls" role="group" aria-label="Encuadres del estudio">
+<button type="button" data-view="ochre" aria-pressed="true" disabled>Junto al módulo ocre</button>
+<button type="button" data-view="cases" aria-pressed="false" disabled>Entre las vitrinas</button>
+</div>
+<div id="scene" role="img" aria-label="Módulo ocre, techo oscuro y conducto de ventilación de la sala expositiva"></div>
+<p id="caption" aria-live="polite">El conducto metálico acompaña al muro de piedra a la izquierda; el módulo ocre queda cerca y la exposición se prolonga al fondo.</p>
+<details id="fallback" open><summary>Ver las dos vistas sin 3D</summary>
+<img class="fallback" src="../fotos/estudiantes-sala-2025-visores.webp" width="1180" height="624" alt="Dos encuadres de la maqueta. Primero se ve el módulo ocre; después, las vitrinas de vidrio y el conducto bajo el techo oscuro.">
+</details>
+<p>La sala es longitudinal. El modelo distingue el módulo ocre, las vitrinas y las líneas de luz, sin medir la sala, reproducir paneles ni inventariar piezas.</p>
+<p><a href="https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=15" target="_blank" rel="noopener noreferrer">Ver las dos fotografías de Miguel Aparici · CASVA 7, p. 15</a> · <a href="./centro-visitantes-sala.html">Comparar con el fragmento publicado en 2013</a></p>
+</main><script type="module" src="./centro-visitantes-sala-2025.js"></script></html>

@@ -3851,7 +3851,7 @@
         }
       ],
       "lookFor": "Sigue los cambios de altura de la muralla. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela. Hacia el Teatro, diferencia los paños rojizos y el canto fino de la cubierta del Centro de Visitantes y el antiguo acceso en la muralla. Desde fuera, al pie norte de la Torre Central, busca la franja baja del antemural: no es el gran lienzo ni el basamento que soporta la torre.",
-      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. La fotografía publicada con la reapertura orienta el nuevo acabado rojizo y el canto fino, pero no documenta la fecha exacta de toma ni mide las juntas. El paño oscuro de poniente queda como referencia de 2025; no aparece diferenciado en el encuadre de reapertura. El modelo conserva la planta y la altura de la cubierta. Ni la maqueta ni el archivo indican qué paso está abierto hoy. La lámina reconstruye solo una lectura local de los paramentos norte y este del basamento republicano excavado, sin abrir la puerta medieval ni reproducir la altura perdida de la torre. El arco antiguo se localiza aproximadamente al oeste de la cubierta del Centro de Visitantes. Los dos alzados de archivo no describen el estado actual de la hoja de la puerta. La lámina Z10 sitúa los restos bajos al pie de la Torre Central. «Antemural» es el nombre del proyecto; su función original es discutida. Las medidas de la excavación son de planta, no alturas ni un levantamiento tras la obra. El contorno tras la consolidación y la coronación siguen sin confirmar; por eso los restos no se han añadido al terreno 3D. El costado occidental del Centro de Visitantes distingue dos huecos superpuestos y los sillares grises de la esquina. El fondo del vidrio y las medidas del despiece se interpretan. No se modifica la circulación.",
+      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. La fotografía publicada con la reapertura orienta el nuevo acabado rojizo y el canto fino, pero no documenta la fecha exacta de toma ni mide las juntas. El paño oscuro de poniente queda como referencia de 2025; no aparece diferenciado en el encuadre de reapertura. El modelo conserva la planta y la altura de la cubierta. Ni la maqueta ni el archivo indican qué paso está abierto hoy. La lámina reconstruye solo una lectura local de los paramentos norte y este del basamento republicano excavado, sin abrir la puerta medieval ni reproducir la altura perdida de la torre. El arco antiguo se localiza aproximadamente al oeste de la cubierta del Centro de Visitantes. Los dos alzados de archivo no describen el estado actual de la hoja de la puerta. La lámina Z10 sitúa los restos bajos al pie de la Torre Central. «Antemural» es el nombre del proyecto; su función original es discutida. Las medidas de la excavación son de planta, no alturas ni un levantamiento tras la obra. El contorno tras la consolidación y la coronación siguen sin confirmar; por eso los restos no se han añadido al terreno 3D. El costado occidental del Centro de Visitantes distingue dos huecos superpuestos y los sillares grises de la esquina. El fondo del vidrio y las medidas del despiece se interpretan. No se modifica la circulación. Dos fotografías de 2025 permiten leer por separado la sala larga de exposición, con el conducto metálico, el módulo ocre, las vitrinas y los carriles de focos. Este segundo estudio no es un levantamiento ni confirma cómo quedó el montaje tras la reapertura de 2026.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -3882,6 +3882,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/castle/fotos/estudiantes-sala-2025-visores.webp",
+            "width": 1180,
+            "height": 624,
+            "kind": "diagram",
+            "alt": "Dos vistas de la maqueta de la sala en 2025 con módulo ocre, techo oscuro, conducto metálico y vitrinas.",
+            "caption": "Dos encuadres del estudio 3D sobre las fotografías de 2025. No muestran el diseño actual confirmado ni reproducen los gráficos de exposición.",
+            "dateLabel": "Estudio de la sala en 2025",
+            "author": "Saguntum Atlas vivo",
+            "url": "https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=15"
+          },
           {
             "src": "./assets/visitas/castillo/fotos/estudiantes-centro-visitantes-icv-2025.webp",
             "width": 870,
@@ -4043,6 +4054,16 @@
         ],
         "archiveLinks": [
           {
+            "label": "Las dos vistas de la sala de exposiciones · CASVA 7, 2025",
+            "url": "https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=15",
+            "note": "Miguel Aparici Navarro, julio–septiembre de 2025, p. 15. Vistas desde el módulo ocre y hacia las vitrinas. No describen el montaje tras la reforma de la cubierta."
+          },
+          {
+            "label": "El banco y los paneles al abrir el centro · abril de 2022",
+            "url": "https://www.elperiodicodeaqui.com/uploads/s1/17/49/74/9/morvedre.pdf#page=12",
+            "note": "El Periódico de Aquí, edición del Camp de Morvedre, p. 12. Foto publicada en abril de 2022; útil como contraste, sin cota ni posición medida."
+          },
+          {
             "label": "Ver el portón bajo el alero · Museo Arqueológico, fig. 6.87",
             "url": "https://www.mela-project.polimi.it/upl/cms/attach/20131029/165134178_5998.pdf#page=61",
             "note": "Imagen inferior derecha de la p. 633, publicada en 2013. Se ven las hojas de madera, no se documenta el estado actual del paso."
@@ -4203,7 +4224,8 @@
             "note": "P. 167, n.º 17 de la serie ibérica: Llavaner. La cisterna fonda figura aparte, p. 178, n.º 21 de la serie romana. No se asigna al Llavaner su bóveda ni su entrada oriental."
           }
         ],
-        "interiorStudy": "./assets/visitas/castle/modelos/centro-visitantes-sala.html"
+        "interiorStudy": "./assets/visitas/castle/modelos/centro-visitantes-sala.html",
+        "interiorStudyLater": "./assets/visitas/castle/modelos/centro-visitantes-sala-2025.html"
       }
     },
     {
