@@ -365,6 +365,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/castle/fotos/museo-portico-intrados-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-museo-portico-intrados.md",
+            "alt": "Comparativa de dos vistas del porche antes y después; se ven resaltos longitudinales bajo el techo plano.",
+            "caption": "Encuadres del modelo: el intradós ya no es liso. Se reproducen los resaltos visibles, sin atribuirles un material ni abrir el interior del edificio."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/museo-militar-anexo-visores.webp",
             "width": 1040,
             "height": 474,
@@ -388,6 +399,20 @@
             "alt": "Vista desde la plaza del porche del museo y de las dependencias con tejado de teja, dos portadas y ventanas con reja.",
             "caption": "La foto muestra el cuerpo junto al museo: dos portadas con remate triangular y dos ventanas en el paño contiguo. Es una vista de 2014, no prueba su estado posterior a las obras recientes.",
             "adaptation": "Versión de 960 × 640 convertida a WebP, sin recorte ni retoque. Se mantiene la licencia."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/museo-portico-2015-delso.webp",
+            "width": 1000,
+            "height": 619,
+            "kind": "archive",
+            "author": "Diego Delso (delso.photo)",
+            "dateLabel": "3 de enero de 2015",
+            "alt": "Vista baja del antiguo Museo Militar al atardecer; bajo la cornisa recta se ven las columnas y el techo del porche.",
+            "caption": "Desde la rampa de la plaza de Armas se distingue el relieve del techo bajo la cubierta plana. La imagen es anterior al nuevo recorrido de la fortaleza.",
+            "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto,_Espa%C3%B1a,_2015-01-03,_DD_12-14_HDR.JPG",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
           },
           {
             "src": "./assets/visitas/castillo/fotos/acceso-puerta-antigua-1908.webp",
@@ -444,6 +469,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver de cerca el intradós del pórtico · 2014",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_01.jpg",
+            "note": "Mike1979 Russia, 29 de julio de 2014. La vista baja deja ver los resaltos entre el frente y el muro de fondo. No identifica su material ni su función estructural."
+          },
           {
             "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=187",
             "label": "Distinguir el Museo Militar y las dependencias de su trasera",

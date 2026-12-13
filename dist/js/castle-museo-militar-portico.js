@@ -66,6 +66,23 @@ export function buildMilitaryMuseumPortico({THREE,batch,keyFor,project,heightAt,
  edgeWalls(porch,()=>cap,()=>eave,'ashlar',.93,(a,b)=>[a,b].every(p=>Math.abs(cross(p)-DEPTH)<.00001));
  capPoly(porch,()=>cap,'ashlar',.84,false);
  capPoly(porch,()=>eave,'roof',.91);
+ // Seen beneath the flat porch in the 2014 frontal photograph and Delso's
+ // January 2015 view. Only the visible downstands, not a structural survey:
+ // continue them behind the front rank inside the existing porch footprint.
+ for(let i=1;i<COLUMNS-1;i++){
+  const u=.49+(span-.98)*i/(COLUMNS-1),lo=.54,hi=DEPTH-.045,w=.23;
+  const fits=(u,v)=>{
+   const p=pt(u,v);let inside=false;
+   for(let j=0,k=porch.length-1;j<porch.length;k=j++){
+    const a=porch[j],b=porch[k];
+    if((a.z>p.z)!==(b.z>p.z)&&p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)inside=!inside;
+   }
+   return inside;
+  };
+  if([u-w/2,u+w/2].every(x=>fits(x,lo)&&fits(x,hi)))
+   boxAt('plaster',u,(lo+hi)/2,cap-.045,w,.102,hi-lo,i%2?.85:.88);
+ }
+
  // Only a narrow stone lip goes forward of the slab. No triangular front
  // faces, no inserted wall between columns, and no open room behind it.
  boxAt('worn-ashlar',span/2,.095,eave-.07,span,.14,.29,.93);
