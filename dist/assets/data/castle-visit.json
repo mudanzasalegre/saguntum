@@ -2306,7 +2306,7 @@
         }
       ],
       "lookFor": "Sigue el cambio de aparejo hasta el dintel de la puerta secundaria. Encima queda la huella de una hornacina cegada. La escalera del otro acceso arranca por el lado de Armas. Ya dentro de la puerta secundaria, el grabado queda en la cara del sillar derecho que mira al hueco, no en la fachada ni en el arco de San Fernando.",
-      "modelNote": "Las dos caras del paso y el adarve se han cotejado con fotografías de 2014 y 2017. Sólo la puerta secundaria conserva aquí medidas publicadas. El espesor de los muros, las alturas del paso y la posición exacta de cada peldaño son aproximados. El grabado sigue las proporciones publicadas; su posición dentro del espesor, el desgaste y las ranuras son aproximados. La vista virtual no acredita el acceso físico ni la visibilidad actual. Las dos balizas del lado de San Fernando conservan su ubicación aproximada en la maqueta. Los anillos claros del difusor y el cuerpo oscuro se distinguen en dos fotos; no se simula su encendido ni se sitúan por la ortofoto todas las balizas visibles.",
+      "modelNote": "Las dos caras del paso y el adarve se han cotejado con fotografías de 2014 y 2017. Sólo la puerta secundaria conserva aquí medidas publicadas. El espesor de los muros, las alturas del paso y la posición exacta de cada peldaño son aproximados. El grabado sigue las proporciones publicadas; su posición dentro del espesor, el desgaste y las ranuras son aproximados. La vista virtual no acredita el acceso físico ni la visibilidad actual. Las dos balizas del lado de San Fernando conservan su ubicación aproximada en la maqueta. Los anillos claros del difusor y el cuerpo oscuro se distinguen en dos fotos; no se simula su encendido ni se sitúan por la ortofoto todas las balizas visibles. La garita alta del bastión distingue la puerta hacia el adarve y las dos aspilleras que se ven desde Armas y San Fernando. La cornisa de ladrillo, la cubierta abombada y su remate oscuro se interpretan con las fotos de 2014; la silueta se vuelve a ver en 2025. No se abre un itinerario hacia la garita.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -2318,7 +2318,8 @@
         "pnoa-refectorio",
         "consolidacion-gobernador",
         "refectorio-adarve",
-        "mdt-icv-refectorio"
+        "mdt-icv-refectorio",
+        "castillo-garita-sf-barberan-2025"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2340,6 +2341,45 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/castle/fotos/san-fernando-garita-visores.webp",
+            "width": 1100,
+            "height": 688,
+            "kind": "diagram",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_de_Sant_Ferran_01.jpg",
+            "alt": "Dos vistas antes y después de la garita. La cubierta abombada sustituye al remate truncado y se abren las dos aspilleras y el hueco hacia el adarve.",
+            "caption": "Comparativa desde Armas y San Fernando. Las dos aspilleras tienen profundidad y la puerta mira al adarve; no se abre una ruta nueva."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/san-fernando-garita-armas-mike.webp",
+            "width": 568,
+            "height": 452,
+            "kind": "archive",
+            "dateLabel": "29 de julio de 2014",
+            "author": "Mike1979 Russia",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_de_Sant_Ferran_01.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "alt": "Garita vista desde Armas: se ven el hueco vertical lateral, una aspillera y la cubierta redondeada.",
+            "caption": "Lado de Armas. La aspillera está en la cara del bastión y el hueco largo se abre en el retorno hacia el adarve.",
+            "adaptation": "Recorte de la versión de 3840 píxeles para mostrar la garita, conversión a WebP sin retoque. Se mantiene la licencia."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/san-fernando-garita-oeste-mike.webp",
+            "width": 548,
+            "height": 440,
+            "kind": "archive",
+            "dateLabel": "29 de julio de 2014",
+            "author": "Mike1979 Russia",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_de_Sant_Ferran_02.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "alt": "Garita desde San Fernando: aspillera en el lado opuesto y la puerta hacia el muro almenado.",
+            "caption": "Lado de San Fernando. Aparece otra aspillera, y al otro lado de la esquina vuelve a verse la misma entrada alta.",
+            "adaptation": "Recorte de la versión de 3840 píxeles para mostrar la garita, conversión a WebP sin retoque. Se mantiene la licencia."
+          },
           {
             "src": "./assets/visitas/castle/fotos/san-fernando-cara-armas-2014.webp",
             "width": 900,
@@ -2412,6 +2452,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la garita y el lienzo desde San Fernando · julio de 2025",
+            "url": "https://s2.wklcdn.com/image_3/108287/230178534/137774987.400x300.jpg",
+            "note": "Alfredo Barberan, recorrido del 19 de julio de 2025. La vista del camino confirma la garita sobre el bastión, pero no permite medir sus vanos. Solo enlace."
+          },
           {
             "label": "Ver la puerta casi de frente desde Armas",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-47.jpg",
@@ -5183,6 +5228,17 @@
       "accessed": "2026-12-13",
       "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_03.jpg",
       "note": "Dos portadas triangulares y dos ventanas con rejas en los cuerpos contiguos. El archivo no fija las cotas ni los cambios más recientes."
+    },
+    {
+      "id": "castillo-garita-sf-barberan-2025",
+      "title": "Garita de la Puerta de San Fernando desde el camino de grava",
+      "author": "Alfredo Barberan",
+      "year": 2025,
+      "type": "fotografía original",
+      "locator": "Wikiloc · recorrido del 19 de julio de 2025 · foto 137774987",
+      "accessed": "2026-12-13",
+      "url": "https://s2.wklcdn.com/image_3/108287/230178534/137774987.400x300.jpg",
+      "note": "Persiste la silueta de la garita en la esquina del bastión. La vista general no mide el remate ni los huecos; sólo se enlaza."
     }
   ],
   "methodology": [

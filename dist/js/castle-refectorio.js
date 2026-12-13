@@ -1,3 +1,4 @@
+import {buildSanFernandoSentryBox} from './castle-san-fernando-garita.js';
 import {buildMonedaWestTrace} from './castle-moneda-restos.js';
 import {shadeMonedaStone} from './castle-moneda-tones.js';
 // Dimensions of the elevations are photographic estimates. The footprints,
@@ -82,13 +83,9 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
  pier(bastionNorth,bastionSouth,-4.4,.71,-1.45,bastionTop,'gate-stone',.91);
  for(const y of [1.76,3.53,5.55,7.48])pier(bastionNorth-.025,bastionSouth+.025,-4.435,.72,y,y+.075,'worn-ashlar',.77);
  pier(northU-1.72,bastionSouth,-4.4,.72,bastionTop,bastionTop+.32,'gate-stone',.89);
- // A small brick sentry box and slit stand at the north end of the gate.
+ // The hut is still independent of the portal and its route.
  const hutU=northU-.7,hutV=-3.03,hutBase=bastionTop+.31;
- pier(hutU-.59,hutU+.59,hutV-.54,hutV+.54,hutBase,hutBase+1.46,'gate-brick',.83);
- pier(hutU-.10,hutU+.10,hutV-.56,hutV-.54,hutBase+.64,hutBase+1.08,'east-recess',.69);
- pier(hutU-.65,hutU+.65,hutV-.59,hutV+.59,hutBase+1.46,hutBase+1.57,'worn-ashlar',.81);
- const hutRing=(w,d,h)=>[[-w,-d],[w,-d],[w,d],[-w,d]].map(([u,v])=>tr(hutU+u,h,hutV+v));
- masonry(batch,key(gateId,'gate-brick'),hutRing(.65,.59,hutBase+1.57),hutRing(.34,.30,hutBase+1.81),.84);
+ qa.sanFernandoSentry=buildSanFernandoSentryBox({u:hutU,v:hutV,base:hutBase,point:tr,pier,raw:(kind,positions,tint)=>batch.raw(key(gateId,kind),positions,tint)});
  const count=10;
  for(let i=0;i<count;i++){
   const lo=lerp(bastionSouth+.16,lastSouth-.75,i/count);
