@@ -962,8 +962,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Acércate a los peldaños y distingue las molduras redondeadas de las basas, los arranques estriados y los fragmentos cortos del antepatio. Después compara el rellano con el nivel de la plaza.",
-      "modelNote": "Los tres peldaños y las formas de las basas se contrastan con documentación y fotografías. Su altura conjunta aproximada de 0,60 metros y la colocación de piezas son decisiones de modelado; no se recompone el pórtico antiguo. La fototeca compara el podio con el acceso hacia la plaza oriental, que no se incorpora al recorrido ni se sitúa en 3D sobre el terreno. Dos pretiles bajos de sillería flanquean ahora el acceso del podio. Sólo su anchura se apoya en una medida publicada; la longitud, altura y disposición de las piezas son orientativas. No se repone un cuarto peldaño ni se toca el acceso de la otra plaza.",
+      "lookFor": "Acércate a los peldaños: la pieza del oeste conserva un arranque estriado muy corto; la del este se queda en un perfil bajo de molduras. No son dos columnas simétricas. Después distingue los fragmentos del antepatio y compara el rellano con el nivel de la plaza.",
+      "modelNote": "Los tres peldaños y las formas de las basas se contrastan con documentación y fotografías. Su altura conjunta aproximada de 0,60 metros y la colocación de piezas son decisiones de modelado; no se recompone el pórtico antiguo. La fototeca compara el podio con el acceso hacia la plaza oriental, que no se incorpora al recorrido ni se sitúa en 3D sobre el terreno. Dos pretiles bajos de sillería flanquean ahora el acceso del podio. Sólo su anchura se apoya en una medida publicada; la longitud, altura y disposición de las piezas son orientativas. No se repone un cuarto peldaño ni se toca el acceso de la otra plaza. Las dos piezas del acceso se distinguen con perfiles diferentes: un fragmento estriado corto al oeste y una moldura baja rota al este. El estudio de Arse da diámetros de referencia de 60 cm para la basa y 50 cm para el fuste, no la altura de rotura de cada resto. Se conservan las posiciones aproximadas existentes y los tres escalones del podio.",
       "sourceIds": [
         "aranegui-2004",
         "templo-aranegui-1991",
@@ -985,6 +985,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/curia-bases-asimetricas-visores.webp",
+            "width": 1200,
+            "height": 752,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-curia-bases-asimetricas.md",
+            "alt": "Las dos piezas a ambos lados de los peldaños de la Curia antes y después. A la izquierda queda un resto corto estriado; a la derecha, una moldura baja.",
+            "caption": "Se distinguen los perfiles que se ven en las fotos, sin completar columnas ni añadir un plinto clásico. Los tres peldaños y los pretiles conservan su geometría."
+          },
           {
             "src": "./assets/visitas/castle/fotos/curia-pretiles-podio-visores.webp",
             "width": 1072,
@@ -1010,6 +1021,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Distinguir las dos piezas a los lados de los peldaños · foto 663",
+            "url": "https://www.recorriendoeuropa.es/2026/06/castillo-de-sagunto-sagunto-valencia.html",
+            "note": "Recorriendo Europa, publicada en 2026; no consta fecha de toma. La foto 663 muestra cómo la pieza de la izquierda y la moldura baja de la derecha no tienen la misma silueta."
+          },
           {
             "label": "La Curia y sus dos pretiles · foto de Federic Aznar",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/569_129-El-Forum-senatorial-44.pdf#page=19",

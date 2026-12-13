@@ -1,3 +1,4 @@
+import {appendCuriaBaseFragments} from './castle-curia-base-fragments.js';
 import {appendCuriaCheeks} from './castle-curia-stair-cheeks.js';
 import {addTabernaeLowTraces} from './castle-forum-tabernae-traces.js';
 import {buildTempleDryStoneCrown} from './castle-temple-dry-stone.js';
@@ -160,8 +161,7 @@ export function buildForum({THREE,batch,keyFor,project,heightAt,qa,stats,detail=
   qa.features.push({id:'templo-restos',count:2,source:'templo-aranegui-1991',condition:'two-preserved-compartments-broken-east-edge',reconstructedCellaCount:3,reconstructedThirdCellaDrawn:false});
 
   // Curia: a raised portico/sala is reached by three stone steps. The surviving
-  // bases are moulded Attic bases without a square plinth, with short fluted
-  // shafts. No complete five-column ancient facade is restored here.
+  // fragments retain rounded mouldings and uneven breaks, not paired shafts. No complete five-column ancient facade is restored here.
   const curiaOrigin=project(-.2764478,39.6762914),curiaYaw=.187;
   const c=Math.cos(curiaYaw),s=Math.sin(curiaYaw);
   const local=(u,v)=>({x:curiaOrigin.x+u*c+v*s,z:curiaOrigin.z-u*s+v*c});
@@ -241,13 +241,7 @@ export function buildForum({THREE,batch,keyFor,project,heightAt,qa,stats,detail=
     }
     batch.raw(key(component,'worn-ashlar'),positions,.94);
   }
-  for(const spec of [{u:-2.42,v:-.45,h:.44},{u:2.42,v:-.45,h:.66}]){
-    const p=local(spec.u,spec.v),profile=[[.37,0],[.43,.055],[.44,.105],[.38,.15],[.32,.19],[.34,.235],[.35,.275],[.29,.31]];
-    const geo=new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),full?32:16);
-    batch.geometry(key('curia','worn-ashlar'),geo,new THREE.Matrix4().makeTranslation(p.x,landing,p.z),.96);geo.dispose();
-    shaft('curia',p,landing+.30,.285,spec.h,{fluted:true,seed:Math.round(spec.u*81)});
-    qa.forum.fragments.push({id:'curia-basa-'+(spec.u<0?'oeste':'este'),type:'attic-base-with-fluted-shaft',x:p.x,z:p.z,bottom:landing,top:landing+.30+spec.h,plinth:false,placement:'photographic-plan-alignment-estimate'});
-  }
+  appendCuriaBaseFragments({batch,key,block,local,yaw:curiaYaw,landing,full,fragments:qa.forum.fragments});
   // Four low, detached shaft fragments are visible along the fenced apron in
   // the photograph of the present excavation. They are not an entire colonnade.
   const apronStumps=[{u:3.6,v:4.45,h:.58,r:.28},{u:5.8,v:4.62,h:.47,r:.30},{u:7.8,v:4.36,h:.66,r:.29},{u:10.0,v:4.51,h:.50,r:.30}];
@@ -289,4 +283,3 @@ export function buildForum({THREE,batch,keyFor,project,heightAt,qa,stats,detail=
   stats.forum={surfaceCount:qa.forum.surfaces.length,fragmentCount:qa.forum.fragments.length,preservedTempleCompartments:2,curiaSteps:3,fullAncientReconstruction:false};
   return qa.forum;
 }
-
