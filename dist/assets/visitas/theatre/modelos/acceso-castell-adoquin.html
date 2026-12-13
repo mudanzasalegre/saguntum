@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adoquinado del acceso al Teatro Romano</title>
+<style>
+:root{color-scheme:dark;font:16px/1.53 system-ui,sans-serif;background:#101b22;color:#e8e7e0}
+body{max-width:72rem;margin:auto;padding:clamp(1rem,4vw,2.4rem)}
+h1{font:clamp(1.7rem,5vw,2.75rem)/1.07 Georgia,serif;color:#f5e4bd;margin:.32rem 0 .6rem}
+.meta{letter-spacing:.13em;color:#e0c591;font-size:.73rem;text-transform:uppercase}
+p{margin:.65rem 0 1rem;max-width:75ch}a{color:#f3d9a3}
+figure{margin:0}.stage{position:relative;background:#25343b;border:1px solid #536167;border-radius:.65rem;overflow:hidden}
+canvas,.stage img{display:block;width:100%;height:auto}.stage[hidden],canvas[hidden],img[hidden],nav[hidden]{display:none}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .75rem}
+button{color:#f8efd9;background:#21343e;min-height:44px;padding:.42rem .85rem;font:inherit;border:1px solid #566e77;border-radius:.4rem;cursor:pointer}
+button[aria-pressed=true]{background:#e8cb93;color:#13232a}button:focus-visible,a:focus-visible{outline:2px solid #f3d9a3;outline-offset:3px}
+figcaption,#estado{font-size:.875rem;color:#c1ccd0}footer{margin-top:1.55rem}
+</style>
+<main>
+<header><div class="meta">Saguntum · Teatro Romano · Visita 15</div><h1>La piedra de la subida</h1>
+<p>Desde la calle Castell, el adoquín se abre en abanicos. Junto a la barandilla se convierte en una banda de piezas rectas. La muestra reproduce ese cambio sin asignarle una pendiente ni una anchura medida.</p></header>
+<nav id="vistas" aria-label="Encuadres del estudio" hidden>
+<button type="button" data-view="oblicua" aria-pressed="true">Vista oblicua</button>
+<button type="button" data-view="cenital" aria-pressed="false">Vista desde arriba</button>
+<button type="button" data-view="detalle" aria-pressed="false">Acercarse a las juntas</button>
+</nav>
+<figure><div class="stage"><canvas id="adoquines" aria-label="Malla del pavimento, sin terreno ni ruta de visita" hidden></canvas><img id="lamina" src="../fotos/acceso-castell-adoquin-lectura.webp" width="950" height="640" alt="Vista oblicua y detalle en planta que comparan las hiladas curvas con la franja recta y el bordillo."></div>
+<figcaption id="estado" aria-live="polite">Lámina de lectura. No es una fotografía ni una medición de la calle.</figcaption></figure>
+<footer><p>El Ayuntamiento presentó el pavimento en abril de 2017, en sustitución del hormigón. Las fotos de día distinguen la franja recta; la luz rasante nocturna deja ver el relieve de los abanicos. No muestran por sí solas la rasante, el límite de toda la obra ni el paso actual.</p>
+<p><a href="https://aytosagunto.es/es/actualidad/finalizan-las-obras-del-acceso-al-teatro-romano-de-la-calle-castell/" target="_blank" rel="noopener noreferrer">Obra y galería municipal de 2017 ↗</a></p></footer>
+</main><script type="module" src="./acceso-castell-adoquin.js"></script></html>

@@ -193,7 +193,7 @@
         }
       ],
       "lookFor": "Compara el arco abierto del graderío con la cubierta rectangular de la escena. Sigue el desnivel hacia el castillo y hacia la ciudad.",
-      "modelNote": "La implantación conserva la cartografía del atlas. Las copas se localizan visualmente en la ortofoto; especies, alturas, rocas y acabados son aproximados. La fecha de consulta de la imagen no es la fecha de captura. En «Antes de la reforma», el patio del museo de 1952 distingue dos caras acristaladas. La fotografía y la ortofoto guían la lectura, no las cotas ni los interiores. La foto de Llueca deja ver el remate claro bajo la baranda del museo y la junta que lo separaba del muro de contención. El detalle se incorpora sólo a «Antes de la reforma». En la pasarela 04-B del Carrer Vell, la rejilla visible se basa en la partida 5.8 de RACONS. Se conserva el apoyo del modelo; el acabado no acredita el paso presencial. La pasarela contigua 04-A conserva el perfil del modelo, pero muestra una malla más cerrada y pletinas más anchas, según la partida 5.9. El suelo bajo la terraza del museo distingue los paños oscuros y las bandas claras visibles en la foto de Llueca. Es una interpretación visual, sólo en «Antes de la reforma», sin coches ni marcas medidas. La fototeca compara el murete bajo, la rigola rojiza del lado del Teatro y la rigola de granito del lado de la ladera. La sección CC’ reproduce el detalle del proyecto: no da por medido el ancho del asfalto ni instala una barandilla nueva en la maqueta. La puerta del museo de 1952 se lee sólo en «Antes de la reforma»: la reja diagonal no es simétrica y el paño inferior es oscuro. El rectángulo claro se representa sin texto ni material atribuido. En la vista anterior a la reforma aparece una pequeña masa arbolada entre el antiguo museo y el lateral del Teatro. Tres copas interpretativas evocan la mancha que se distingue en las ortofotos, sin atribuirles especie, árbol individual ni escala exacta.",
+      "modelNote": "La implantación conserva la cartografía del atlas. Las copas se localizan visualmente en la ortofoto; especies, alturas, rocas y acabados son aproximados. La fecha de consulta de la imagen no es la fecha de captura. En «Antes de la reforma», el patio del museo de 1952 distingue dos caras acristaladas. La fotografía y la ortofoto guían la lectura, no las cotas ni los interiores. La foto de Llueca deja ver el remate claro bajo la baranda del museo y la junta que lo separaba del muro de contención. El detalle se incorpora sólo a «Antes de la reforma». En la pasarela 04-B del Carrer Vell, la rejilla visible se basa en la partida 5.8 de RACONS. Se conserva el apoyo del modelo; el acabado no acredita el paso presencial. La pasarela contigua 04-A conserva el perfil del modelo, pero muestra una malla más cerrada y pletinas más anchas, según la partida 5.9. El suelo bajo la terraza del museo distingue los paños oscuros y las bandas claras visibles en la foto de Llueca. Es una interpretación visual, sólo en «Antes de la reforma», sin coches ni marcas medidas. La fototeca compara el murete bajo, la rigola rojiza del lado del Teatro y la rigola de granito del lado de la ladera. La sección CC’ reproduce el detalle del proyecto: no da por medido el ancho del asfalto ni instala una barandilla nueva en la maqueta. La puerta del museo de 1952 se lee sólo en «Antes de la reforma»: la reja diagonal no es simétrica y el paño inferior es oscuro. El rectángulo claro se representa sin texto ni material atribuido. En la vista anterior a la reforma aparece una pequeña masa arbolada entre el antiguo museo y el lateral del Teatro. Tres copas interpretativas evocan la mancha que se distingue en las ortofotos, sin atribuirles especie, árbol individual ni escala exacta. El adoquinado desde Castell se muestra en un estudio de material separado: distingue los abanicos, la franja recta y el borde. La muestra no reubica la superficie territorial ni añade una ruta.",
       "sourceIds": [
         "teatro-man-urbanismo-2026",
         "teatro-estructura-1986",
@@ -228,6 +228,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/acceso-castell-adoquin-lectura.webp",
+            "width": 950,
+            "height": 640,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-acceso-castell-adoquin.md",
+            "alt": "Estudio del pavimento de acceso al Teatro, con piezas en hiladas curvas junto a una banda de adoquines rectos.",
+            "caption": "Modelo de detalle, no una foto. Se distingue el campo de adoquines en abanico de la banda recta junto al borde. La muestra no cambia la calle ni sus desniveles."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/carrer-vell-seccion-05-06.webp",
             "width": 1100,
@@ -266,6 +277,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el pavimento terminado y las vistas nocturnas de 2017",
+            "url": "https://aytosagunto.es/es/actualidad/finalizan-las-obras-del-acceso-al-teatro-romano-de-la-calle-castell/",
+            "note": "Abril de 2017. Las fotos documentan el nuevo acabado y la noticia precisa que sustituyó al hormigón. No corresponde a la pasarela alta de las obras de 2026."
+          },
           {
             "label": "Ver la sección CC’ del Carrer Vell · zonas 05 y 06",
             "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC/d4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq/r%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa/AEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=8",
@@ -326,7 +342,8 @@
             "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LBScvu%2Bq54EtpNKsRhxlqZuYpVoTeYQqHSzHKWlTsMVmI4TGVlFETH60pU2%2FlFMt97ssx%2F3w9SL7UAfbjRQ8pZyaszU4cHalid1z3RnQ8CAC1%2FzDIE0Kw%2FPWNnLS0Z0z&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=110",
             "note": "D02, p. 110 del PDF. La pasarela 04-A usa una rejilla galvanizada nominal de 34 × 38 mm (5.9); la 04-B especifica 35 × 70 mm (5.8). Son medidas de proyecto, no una toma in situ."
           }
-        ]
+        ],
+        "exteriorStudy": "./assets/visitas/theatre/modelos/acceso-castell-adoquin.html"
       },
       "historicalGallery": {
         "variant": "phototheque-v1",
