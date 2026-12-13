@@ -1,3 +1,4 @@
+import {appendAditusOuterRing} from './theatre-aditus-outer-ring.js';
 import {appendStageStoneBesideColumn} from './theatre-stage-stone-by-column.js';
 import {RIGHT_DISPLAY,appendRightScenicDisplay} from './theatre-scenic-display-right.js';
 import {appendWestScenicTubes} from './theatre-west-scenic-tubes.js';
@@ -319,7 +320,7 @@ function wallWithDoors(batch,key,{x=0,z,y0,y1,width,depth,doors}){
  if(cursor<width/2)batch.box(key,x+(cursor+width/2)/2,(y0+y1)/2,z,width/2-cursor,y1-y0,depth);
 }
 // Barrel shell: its axis is local Z. No dark rectangle or end cap closes a door.
-function barrel(batch,key,{x,y,z,length,width,height,thickness=.6,yaw=0}){
+function barrel(batch,key,{x,y,z,length,width,height,thickness=.6,yaw=0,outerRing=null}){
  const radius=width/2,spring=height-radius,out=[];
  const point=(u,v,w)=>[x+u*Math.cos(yaw)+w*Math.sin(yaw),y+v,z-u*Math.sin(yaw)+w*Math.cos(yaw)];
  const box=(u,v,w,a,b,c)=>batch.box(key,...point(u,v,w),a,b,c,yaw);
@@ -328,11 +329,12 @@ function barrel(batch,key,{x,y,z,length,width,height,thickness=.6,yaw=0}){
   const a=i*PI/24,b=(i+1)*PI/24;
   const P=(r,t,d)=>point(Math.cos(t)*r,spring+Math.sin(t)*r,d);
   const w=-length/2,e=length/2,R=radius+thickness;
-  for(const depth of[w,e])quad(out,P(radius,a,depth),P(radius,b,depth),P(R,b,depth),P(R,a,depth));
+  for(const depth of[w,e])if(!outerRing||depth!==outerRing.sign*length/2)quad(out,P(radius,a,depth),P(radius,b,depth),P(R,b,depth),P(R,a,depth));
   quad(out,P(radius,a,w),P(radius,b,w),P(radius,b,e),P(radius,a,e));
   quad(out,P(R,b,w),P(R,a,w),P(R,a,e),P(R,b,e));
  }
  batch.raw(key,out);
+ if(outerRing)appendAditusOuterRing(batch,{...outerRing,shoulder:key},{radius,outerRadius:radius+thickness,spring,point,sign:outerRing.sign,depth:outerRing.sign*length/2});
 }
 function strip(batch,key,a,b,width,height){const dx=b[0]-a[0],dz=b[2]-a[2],length=Math.hypot(dx,dz);batch.box(key,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,length,height,width,-Math.atan2(dz,dx));}
 const ringPlan=(r0,r1,a0=0,a1=PI,steps=48)=>{const p=[];for(let i=0;i<=steps;i++){const a=a0+(a1-a0)*i/steps;p.push([Math.cos(a)*r1,Math.sin(a)*r1]);}for(let i=steps;i>=0;i--){const a=a0+(a1-a0)*i/steps;p.push([Math.cos(a)*r0,Math.sin(a)*r0]);}return p;};
@@ -514,7 +516,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  // They lead horizontally from each flank to the orchestra, below the tribunalia.
  for(const sign of[-1,1]){
   const component=sign>0?'aditus-oriental':'aditus-occidental';
-  barrel(b,K(component,'mixed','masonry'),{x:sign*24.4,y:.12,z:-.8,length:25.8,width:3.8,height:4.65,thickness:.8,yaw:PI/2});
+  barrel(b,K(component,'mixed','masonry'),{x:sign*24.4,y:.12,z:-.8,length:25.8,width:3.8,height:4.65,thickness:.8,yaw:PI/2,outerRing:{sign,stone:K(component,'mixed','limestone')}});
   b.box(K(component,'contemporary','paving'),sign*24.4,-.02,-.8,25.8,.23,3.8);
   b.box(K('tribunalia','contemporary','limestone'),sign*23.3,5.48,-.8,17.8,.7,5.6);
   for(let i=0;i<3;i++)b.box(K('tribunalia','contemporary','limestone'),sign*(17.2+i*1.15),5.8+i*.38,-.8,1.12,.4,5.2,0,.95);

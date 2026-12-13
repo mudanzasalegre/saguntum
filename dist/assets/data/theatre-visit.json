@@ -500,6 +500,31 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/aditus-dovelas-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-aditus-dovelas.md",
+            "alt": "Las dos bocas laterales del modelo antes y después; se distingue el arco claro de dovelas respecto al resto de la fábrica.",
+            "caption": "Encuadres del modelo actual: se distingue el anillo de piedra trabajada del resto de la boca. No cambian la luz ni el perfil de la bóveda; el reparto de juntas es orientativo."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/aditus-accesos-2011-joanbanjo.webp",
+            "width": 960,
+            "height": 723,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt%2C_acc%C3%A9s.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "alt": "Dos bocas de arco junto al edificio escénico, separadas por un paño de piedra con un vano alto.",
+            "caption": "La foto permite distinguir los arcos, no deducir que ambos pasen al mismo lugar. A la izquierda se ve la entrada con peldaños; a la derecha, el arranque de otra bóveda.",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/aditus-oeste-bandas-claras.webp",
             "width": 980,
             "height": 479,
@@ -512,6 +537,21 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Distinguir el arco de entrada en el alzado este",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/be8470e7-ea04-4b69-acc6-0d0ad4f0222b.jpg",
+            "note": "Grassi y Portaceli. El dibujo distingue en el frente las dovelas del arco principal y otros huecos de la ladera. No es un levantamiento de la sillería piedra a piedra."
+          },
+          {
+            "label": "Comparar con la boca de poniente",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/8d68aef5-4156-4633-9a89-fd03ab025fc5.jpg",
+            "note": "Grassi y Portaceli. El alzado oeste dibuja también un anillo alrededor de la boca baja; no se copia alzado ni se igualan todas las fábricas."
+          },
+          {
+            "label": "Detalle de las juntas del arco lateral · 2011",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt%2C_arc.JPG",
+            "note": "Joanbanjo. Vista de las juntas radiales y el intradós; no se extrapola su número ni su despiece al otro lado."
+          },
           {
             "label": "Consultar la planta y la excavación del teatro",
             "url": "https://revistas.um.es/car/article/download/68181/65651/283861",
