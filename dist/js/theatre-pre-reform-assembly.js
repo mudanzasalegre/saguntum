@@ -113,5 +113,38 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
   pose.eye.copy(pose.target).addScaledVector(ray,dolly(hi));pose.fov=lens(hi);
   return pose;
  };
- return {root,sheet,eastAditusView,westAditusView,museumFacadeView,drainPlan:theatreDrainagePlanView(sheet),sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
+ // The FISA/Iberia postcard documents a reading from the scene towards
+ // the grade. These are authored virtual positions, not camera recovery.
+ const caveaFromStageView=(viewport)=>{
+  const fallback={eye:[-8,5.6,-21],target:[0,7.8,13],fov:51};
+  const resolve=(local)=>sheet.localToWorld(new T.Vector3(...local));
+  if(!viewport?.width||!viewport?.height)return {eye:resolve(fallback.eye),target:resolve(fallback.target),fov:51,physicalAccess:false};
+  const {width:w,height:h}=viewport;
+  const frame=viewport.frame??{left:0,top:0,right:w,bottom:h,width:w,height:h,offsetX:0,offsetY:0};
+  const target=resolve(fallback.target);
+  // Portrait readers show the central cavea rather than retreating far
+  // into the modern town to try to contain both lateral extremes.
+  const span=Math.min(1,Math.max(.32,(frame.right-frame.left)/h/.72));
+  const pts=[[0,.08,4],[-14,1.35,8],[14,1.35,8],[-29,11.8,9],[29,11.8,9],[0,17.4,39],[-17,15.2,32],[17,15.2,32]]
+   .map(([x,y,z])=>resolve([x*span,y,z]));
+  const camera=new T.PerspectiveCamera(51,w/h,.12,25000);
+  camera.setViewOffset(w,h,frame.offsetX,frame.offsetY,w,h);
+  const padX=Math.min(14,(frame.right-frame.left)*.04),padY=Math.min(12,(frame.bottom-frame.top)*.04);
+  const fit=(dolly,fov)=>{
+   const eye=resolve([-8,5.6,-21-dolly]);
+   camera.position.copy(eye);camera.fov=fov;camera.updateProjectionMatrix();
+   camera.lookAt(target);camera.updateMatrixWorld(true);
+   const fits=pts.every(p=>{
+    const v=p.clone().project(camera),x=(v.x+1)*w/2,y=(1-v.y)*h/2;
+    return v.z>=-1&&v.z<=1&&x>=frame.left+padX&&x<=frame.right-padX&&y>=frame.top+padY&&y<=frame.bottom-padY;
+   });
+   return {eye,target,fov,physicalAccess:false,fits};
+  };
+  const options=[];
+  for(let dolly=0;dolly<=36;dolly+=4)for(let fov=51;fov<=83;fov+=4)options.push([dolly,fov]);
+  options.sort(([a,b],[c,d])=>.68*(a-c)+.9*(b-d));
+  for(const [dolly,fov] of options){const p=fit(dolly,fov);if(p.fits)return p;}
+  return fit(36,83);
+ };
+ return {root,sheet,eastAditusView,westAditusView,museumFacadeView,caveaFromStageView,drainPlan:theatreDrainagePlanView(sheet),sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
 }

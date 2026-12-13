@@ -212,7 +212,8 @@
         "teatro-boe-museo-recepcion-1956",
         "teatro-icv-orto-1945",
         "teatro-icv-orto-1956",
-        "teatro-malcovati-planos-aereas"
+        "teatro-malcovati-planos-aereas",
+        "teatro-postal-fisa-iberia-8"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -365,6 +366,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/preobra-mirada-cavea-visores.webp",
+            "width": 1270,
+            "height": 500,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-mirada-cavea.md",
+            "alt": "Dos encuadres de la maqueta anterior a 1990 mirando de la escena hacia el graderío, uno panorámico y otro más centrado.",
+            "caption": "El encuadre virtual permite ver juntos el tablero bajo y las gradas anteriores a la reforma. En pantallas estrechas prioriza la zona central. No reproduce el punto exacto de la postal."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/preobra-museo-borde-patio-visores.webp",
             "width": 1072,
             "height": 724,
@@ -437,6 +449,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el graderío desde el lado de la escena · postal FISA/Iberia n.º 8",
+            "url": "https://www.celtiberia.net/es/multimedia/?id=2382",
+            "note": "Postal en color y sin fecha de toma acreditada, reproducida en Celtiberia. Se ve el graderío anterior a la reforma, con restos laterales delante. Solo enlace; no se usan sus colores como textura."
+          },
           {
             "label": "Planos y vistas aéreas del Teatro · antes y durante la reforma",
             "url": "https://engramma.it/eOS/resources/images/103/103_Malcovati_09.jpg",
@@ -5296,6 +5313,16 @@
       "url": "https://commons.wikimedia.org/wiki/File:Sagunto_Teatro.JPG",
       "accessed": "2026-12-13",
       "note": "Contraste del canto claro sobre la madera del intradós. No da el despiece ni certifica una cota."
+    },
+    {
+      "id": "teatro-postal-fisa-iberia-8",
+      "title": "Sagunto. Teatro Romano · Colección Iberia: Ciudades n.º 8",
+      "author": "FISA / Iberia",
+      "type": "postal de archivo · signatura Postals_025/287",
+      "locator": "Biblioteca de Catalunya, inventario de postales, página 214 del PDF. No fecha la toma ni el ejemplar.",
+      "url": "https://www.bnc.cat/cat/content/download/106266/1618883/file/Reculls_UG_Postals_Vistes_Espanya.pdf#page=214",
+      "accessed": "2026-12-13",
+      "note": "La postal en color orienta el encuadre desde la escena hacia el graderío. El modelo no recupera la cámara ni reproduce la postal."
     }
   ],
   "methodology": [
@@ -5474,6 +5501,11 @@
       "label": "Diagonales de la baranda · vista en color anterior a las obras",
       "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
       "note": "Memoria Prósopon 2007, p. 82: el encuadre deja ver el arriostramiento. No fecha la toma, ni demuestra si la baranda era fija, temporal o de todo el perímetro. Original enlazado, no reproducido."
+    },
+    {
+      "label": "Ver el graderío desde el lado de la escena · postal FISA/Iberia n.º 8",
+      "url": "https://www.celtiberia.net/es/multimedia/?id=2382",
+      "note": "Postal en color y sin fecha de toma acreditada, reproducida en Celtiberia. Se ve el graderío anterior a la reforma, con restos laterales delante. Solo enlace; no se usan sus colores como textura."
     }
   ]
 }
