@@ -2466,7 +2466,8 @@
         "teatro-fotos-turisme",
         "teatro-foto-frons-2011-joanbanjo",
         "teatro-foto-frons-detalle-2011-joanbanjo",
-        "teatro-foto-frons-anastilosis-2011-dorieo"
+        "teatro-foto-frons-anastilosis-2011-dorieo",
+        "teatro-frente-columna-balaguercasa"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2487,6 +2488,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/frente-columna-recuadro-visores.webp",
+            "width": 928,
+            "height": 435,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-frente-columna-recuadro.md",
+            "alt": "Antes y después de la maqueta: la cara que mira a las gradas del bloque claro intermedio de la columna distingue ahora un recuadro somero.",
+            "caption": "El recuadro de la cara hacia las gradas ya no queda completamente plano. El pequeño relieve es interpretativo: no se añade talla ni se cambia el tamaño de la columna."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/escena-piedra-junto-columna-visores.webp",
             "width": 1072,
@@ -2599,6 +2611,11 @@
         ],
         "archiveLinks": [
           {
+            "label": "Ver la columna y su recuadro · foto de Pepa Balaguer",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/58eee218-64d1-4400-a9fd-b2e94307f0c4.jpg",
+            "note": "La Casa de la Arquitectura. Se distingue el recuadro claro encima de las molduras y, al fondo, el perfil inferior sobre el canto de la galería. No consta la fecha de toma ni se deducen cotas."
+          },
+          {
             "label": "Resto de piedra junto a la columna, en primer plano",
             "url": "https://commons.wikimedia.org/wiki/File:Detall_de_l%27escenari_del_teatre_rom%C3%A0_de_Sagunt.JPG",
             "note": "Joanbanjo, 8 de enero de 2011. Se distinguen dos niveles de mampostería, juntas irregulares y piezas ocres junto a los bloques grises del pedestal. El despiece del modelo no copia la foto."
@@ -2662,11 +2679,6 @@
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/f2f3b23f-e716-46a6-9ea1-45e814d1d47b.jpg",
             "label": "Barandilla de la galería alta · vista de frente",
             "note": "Duccio Malagamba, archivo de La Casa de la Arquitectura. Se distinguen los postes de cada tramo y los barrotes intermedios. La ficha no fecha la toma."
-          },
-          {
-            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/58eee218-64d1-4400-a9fd-b2e94307f0c4.jpg",
-            "label": "Barandilla junto a la columna · vista de cerca",
-            "note": "Pepa Balaguer, archivo de La Casa de la Arquitectura. Se distingue el perfil inferior sobre el canto de la galería; sin fecha de toma consignada."
           },
           {
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/7b051d08-0a53-4aad-83ed-5e3f85e8e397.jpg",
@@ -5199,6 +5211,16 @@
       "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1956-1957-de-la-comunitat-valenciana-pancromatica-y-50-cm-de-resolucion",
       "accessed": "2026-12-13",
       "note": "En el extremo oriental del Teatro ya se distingue la cubierta del antiguo museo. La serie se adquirió del 5 de mayo de 1956 al 1 de agosto de 1957; no se ha identificado la fecha de toma local."
+    },
+    {
+      "id": "teatro-frente-columna-balaguercasa",
+      "title": "Detalle del bloque intermedio en la columna montada",
+      "author": "Pepa Balaguer",
+      "type": "fotografía original de la rehabilitación",
+      "locator": "La Casa de la Arquitectura, ficha de la rehabilitación, fotografía de detalle de la columna.",
+      "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/58eee218-64d1-4400-a9fd-b2e94307f0c4_670.jpg",
+      "accessed": "2026-12-13",
+      "note": "La foto muestra el recuadro claro encima de las molduras. No consta cuándo se tomó ni cuánto sobresalen los bordes. Se enlaza sin copiar."
     }
   ],
   "methodology": [

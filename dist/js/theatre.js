@@ -796,7 +796,16 @@ function appendStageEastGrilles(b,key,sideX,z){
  chippedBlock(carved,.93,.84,6.00,6.12,841);
  chippedBlock(carved,1.06,.92,6.12,6.35,810);
  chippedBlock(carved,1.13,.97,6.39,6.49,920);
- displayBox(fill,1.01,.90,6.50,7.23);
+ // The front of the interposed light block shows a shallow framed
+ // panel in Pepa Balaguer’s close-up and Dorieo’s oblique view. Keep the
+ // original envelope, make only the face toward the cavea recessed.
+ const panel={width:1.01,depth:.90,base:6.50,top:7.23,reveal:.036,border:.091,upper:.105,lower:.088};
+ const {width:pw,depth:pd,base:pb,top:pt,reveal:pr,border:pe,upper:pu,lower:pl}=panel;
+ displayBox(fill,pw,pd-pr,pb,pt,0,-pr/2,.935);
+ const faceZ=(pd-pr)/2;
+ displayBox(fill,pw,pr,pb,pb+pl,0,faceZ,.975);
+ displayBox(fill,pw,pr,pt-pu,pt,0,faceZ,.99);
+ for(const side of [-1,1])displayBox(fill,pe,pr,pb+pl,pt-pu,side*(pw-pe)/2,faceZ,.985);
  displayBox(fill,1.58,.26,6.52,6.76,-.55,-.49);
  mouldedProfile(fill,[[7.24,.39],[7.34,.37],[7.41,.295]]);
  mouldedProfile(ashlar,[[7.41,.291],[8.49,.282]],.91,28);
@@ -837,7 +846,7 @@ function appendStageEastGrilles(b,key,sideX,z){
   b.raw(fragmentKey,p,.84+noise(seed+57)*.13);
   }
  }
- qa.rehabilitation.antiquarium={source:'teatro-casa-arquitectura',wallGroups:displayGroups.map(g=>({center:[g.x,g.y,-17.97],pieces:g.pieces.length})),wallPieces:fragmentIndex,columns:2,anastylosis:{...anastylosis,sources:['teatro-foto-frons-2011-joanbanjo','teatro-foto-frons-detalle-2011-joanbanjo','teatro-foto-frons-anastilosis-2011-dorieo'],relativeLevels:true,asBuiltSurvey:false},representation:'Photographic reading of a stage column mounting with approximate dimensions, and simpler silhouettes for the remaining fragments; no reconstructed inscriptions or carving.'};
+ qa.rehabilitation.antiquarium={source:'teatro-casa-arquitectura',wallGroups:displayGroups.map(g=>({center:[g.x,g.y,-17.97],pieces:g.pieces.length})),wallPieces:fragmentIndex,columns:2,anastylosis:{...anastylosis,sources:['teatro-foto-frons-2011-joanbanjo','teatro-foto-frons-detalle-2011-joanbanjo','teatro-foto-frons-anastilosis-2011-dorieo'],relativeLevels:true,asBuiltSurvey:false,scenicBlockFront:{...panel,interpretive:true,open:false}},representation:'Photographic reading of a stage column mounting with approximate dimensions, and simpler silhouettes for the remaining fragments; no reconstructed inscriptions or carving.'};
  qa.rehabilitation.scenicPatternPanel=appendScenicPatternPanel(b,K('escena-posterior','contemporary','brick'));
  qa.rehabilitation.canopyWallPlates=appendCanopyWallPlates(b,K('escena-posterior','contemporary','metal'),K('escena-posterior','contemporary','rail'));
  // A broad, pale, shallowly inclined canopy shelters the timber stage. The
