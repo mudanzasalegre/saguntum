@@ -2712,7 +2712,7 @@
           "confidence": "documented"
         }
       ],
-      "modelNote": "Las alineaciones del acopio se trazan sobre la ortofoto ICV de 2025 y se contrastan con las fotos de la intervención. El aspecto, la altura y el número de piezas son aproximados; no es un inventario. La torre, los muros y las rasantes no cambian. Las cisternas se explican sin restituir su planta bajo los acopios. La coronación del muro de retorno se ajusta por contraste fotográfico; la huella y la torre se conservan. La cota del quiebro y la forma de cada piedra no son mediciones de obra. Los tonos del cuerpo curvo distinguen piedras ocres, rojizas y grises que aparecen juntas en las fotografías. La variación es orientativa y no asigna cantera ni fecha a cada pieza. En la traza baja occidental se distingue el aparejo sin rehacer la planta, la rasante ni las alturas de la torre. El despiece y la posición de las juntas son aproximados.",
+      "modelNote": "Las alineaciones del acopio se trazan sobre la ortofoto ICV de 2025 y se contrastan con las fotos de la intervención. El aspecto, la altura y el número de piezas son aproximados; no es un inventario. La torre, los muros y las rasantes no cambian. Las cisternas se explican sin restituir su planta bajo los acopios. La coronación del muro de retorno se ajusta por contraste fotográfico; la huella y la torre se conservan. La cota del quiebro y la forma de cada piedra no son mediciones de obra. Los tonos del cuerpo curvo distinguen piedras ocres, rojizas y grises que aparecen juntas en las fotografías. La variación es orientativa y no asigna cantera ni fecha a cada pieza. En la traza baja occidental se distingue el aparejo sin rehacer la planta, la rasante ni las alturas de la torre. El despiece y la posición de las juntas son aproximados. En el basamento cuadrado se distinguen caras de sillar más largas y más cortas, con hiladas de mayor altura que en el cuerpo curvo. El ritmo es interpretativo: no localiza cada piedra ni dice cómo entra en el muro. El núcleo curvo ya no cruza hacia abajo la cara del basamento. Se conserva el apoyo cuadrado y no se cambia la traza, la rasante ni la altura exterior.",
       "sourceIds": [
         "plan-director-2000",
         "refectorio-restauracion",
@@ -2780,9 +2780,25 @@
             "alt": "Vista lejana de la Torre de la Moneda y su muralla, con piedras dispersas y pequeños muros en la pendiente del primer plano.",
             "caption": "La vista amplia sitúa el murete bajo respecto al camino y a la torre. La imagen no permite levantar cada piedra por separado.",
             "adaptation": "Conversión a WebP de 1000 × 750, sin recorte. Se mantiene la licencia."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/moneda-aparejo-basamento-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-moneda-aparejo-basamento.md",
+            "alt": "Comparativa del basamento de la Torre de la Moneda: hiladas más anchas y alternancia de caras largas y cortas de sillar en Atlas y Simulador.",
+            "caption": "Encuadres del modelo: el zócalo se distingue por el tamaño de las piezas y las juntas. También se elimina la cuña curva que sobresalía por debajo de la unión."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Los sillares largos y cortos del basamento · vista cercana",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhxMPgvNHFv7q9huSCLHt2ZBomuEeEw2nn5NhIQifOoQ2vCXCV_guZ6NbjuaMZzKavJyYTgWyAf5XAbymC9xr-VpTHK40y4mSjurhi4tMoUn3vuDAWfUVZ2h3KU6890yoS6177JXTLnYw/s1600/20150207_121000_Burst01.jpg",
+            "note": "Murbiter, publicada en febrero de 2015. Se ven las hiladas del zócalo con caras de distinto ancho. No acredita la longitud completa de cada sillar ni un ritmo idéntico en todos los lados."
+          },
           {
             "label": "Los muretes desde más cerca · noviembre de 2025",
             "url": "https://s0.wklcdn.com/image_331/9933817/238883432/142115907.400x300.jpg",

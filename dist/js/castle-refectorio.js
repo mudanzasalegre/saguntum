@@ -215,7 +215,9 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
  for(let i=0;i<sides;i++){
   const a=Math.PI*i/sides,b=Math.PI*(i+1)/sides,C=neckLine.point(centerU,noseShift);
   const ps=[C,drum(a,radiusT),drum(b,radiusT)];
-  masonry(batch,core,ps.map(q=>vertex(q,Math.min(footing-.06,ground(q)-.12))),ps.map(q=>vertex(q,towerY-.23)),.95);
+  // The straight plinth already reaches the ground. Start the drum backing
+  // just below its own seam so a curved core wedge cannot run down the plinth.
+  masonry(batch,core,ps.map(q=>vertex(q,footing-.06)),ps.map(q=>vertex(q,towerY-.23)),.95);
  }
  for(let j=0;j<rings;j++){
   const count=(full?12:8)+(j%3),delta=Math.PI/count;
