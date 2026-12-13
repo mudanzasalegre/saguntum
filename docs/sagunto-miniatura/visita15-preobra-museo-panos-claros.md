@@ -1,0 +1,7 @@
+# Visita 15 · El contraste de los sillares del antiguo museo
+
+En la [fotografía frontal publicada por Emilio Llueca Úbeda en 1984](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=7), p. 42 / 434 de la recopilación, los sillares pálidos destacan entre los de tonos medios, sobre todo por debajo de la línea de recercos. La fecha exacta de la toma no figura y la publicación es en blanco y negro. La [imagen general anterior a la reforma del dossier de la Universitat de València](https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6) ayuda a distinguir el museo del graderío. No se usa para fijar el color o el despiece. Los originales se enlazan, no se incorporan.
+
+En **Antes de la reforma**, sólo la cara corta hacia la anteplaza usa un acabado nuevo. Se dibujan sillares no repetidos a lo largo del paño, con contraste de tonos más visible abajo. No se ha calcado ninguna piedra ni se atribuye un color exacto. Geometría, recercos, puerta, cornisa, terraza, patio, medianeras, terreno y recorrido quedan intactos; tampoco cambia el Teatro actual.
+
+Atlas y Simulador importan el mismo museo histórico. [Comparativa del componente en WebGL](../../dist/assets/visitas/theatre/fotos/preobra-museo-panos-claros-visores.webp), en el mismo detalle antes y después. Los rayos de prueba conservan las intersecciones. La visita histórica conserva sus otras imágenes y su acceso desde los dos visores. Sin cambios en la web pública.

@@ -382,6 +382,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/preobra-museo-panos-claros-visores.webp",
+            "width": 1180,
+            "height": 624,
+            "kind": "diagram",
+            "dateLabel": "Contraste con la foto publicada en 1984",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Antes y después de la maqueta del museo antiguo. La fachada distingue sillares más claros entre los de tono medio, especialmente bajo los recercos.",
+            "caption": "Se distingue la variedad de tonos del aparejo de la fachada. La foto en blanco y negro documenta el contraste, no el color ni la posición exacta de cada piedra.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-museo-panos-claros.md"
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/silueta-ciudad-antes-actual.webp",
             "width": 1270,
             "height": 490,

@@ -85,6 +85,41 @@ function stoneMap(base=false){
  }
  const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;return tex;
 }
+// Llueca's frontal photograph, published in 1984, distinguishes scattered
+// lighter blocks on the lower body from the more even upper strip. This is
+// a tonal reading, not a tracing of stone-by-stone positions or historic hue.
+function museumFrontStoneMap(){
+ if(typeof document==='undefined')return null;
+ const canvas=document.createElement('canvas'),W=1536,H=512;
+ canvas.width=W;canvas.height=H;
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#938c7d';ctx.fillRect(0,0,W,H);
+ let seed=762593;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ let y=0;
+ for(let j=0;y<H;j++){
+  const h=21+rand()*12;let x=-34*rand();
+  while(x<W){
+   const w=25+rand()*53,q=rand(),irregular=(Math.sin(x*.018+j*.87)+Math.cos(x*.025-j*.91))*.069;
+   const pale=q<(y>128?.235+irregular:.07);
+   const v=pale?195+rand()*23:145+rand()*38;
+   const top=y+1.1+rand()*1.7,low=y+h-1.6-rand()*1.2;
+   ctx.fillStyle='rgb('+Math.round(v)+','+Math.round(v-5)+','+Math.round(v-13)+')';
+   ctx.beginPath();ctx.moveTo(x+2,top+2);ctx.lineTo(x+w*.33,top);ctx.lineTo(x+w-2,top+rand()*2);
+   ctx.lineTo(x+w-1.7,low-1);ctx.lineTo(x+w*.65,low);ctx.lineTo(x+1.2,low-1.8);ctx.closePath();ctx.fill();
+   ctx.fillStyle=pale?'rgba(246,239,222,.14)':'rgba(233,219,192,.12)';ctx.fillRect(x+4,top+2,w-8,1.3);
+   x+=w;
+  }
+  y+=h;
+ }
+ for(let i=0;i<32000;i++){
+  const shade=rand(),x=rand()*W,y=rand()*H;
+  ctx.fillStyle=shade<.5?'rgba(237,229,205,.14)':'rgba(52,47,37,.14)';
+  ctx.fillRect(x,y,.5+rand()*2.9,.45+rand()*2.1);
+ }
+ const t=new T.CanvasTexture(canvas),{width}=museumFrontFrame();
+ t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.repeat.set(4.6/width,4.6/(PRE_REFORM_MUSEUM.approximateRoof-PRE_REFORM_MUSEUM.approximateBase));
+ t.offset.y=-PRE_REFORM_MUSEUM.approximateBase/(PRE_REFORM_MUSEUM.approximateRoof-PRE_REFORM_MUSEUM.approximateBase);
+ return t;
+}
 function museumRoofMap(){
  if(typeof document==='undefined')return null;
  const canvas=document.createElement('canvas'),s=512,n=16,unit=s/n;
@@ -202,7 +237,7 @@ function front(g,lo,hi,materials){
   const x=T.MathUtils.lerp(.075,width-.075,i/n);
   rod(frontRail,P(x,lo+.10,v),P(x,top,v),i%9===0?.046:.022);
  }
- mesh(g,face,materials.wall,'fachada corta de sillería con huecos');
+ mesh(g,face,materials.frontWall,'fachada corta de sillería con huecos');
  mesh(g,returns,materials.trim,'jambas y dintel de la puerta');
  mesh(g,shadow,materials.depth,'trasdós sin interior recreado',false);
  mesh(g,coping,materials.trim,'cornisa corrida de la fachada');
@@ -291,9 +326,16 @@ export function createPreReformTheatreMuseum(){
  const map=stoneMap(),foundationMap=stoneMap(true);
  const wall=new T.MeshStandardMaterial({color:map?'#e7dccc':'#b8ad96',map,bumpMap:map,bumpScale:.020,roughness:1,side:T.DoubleSide});
  if(map)wall.addEventListener('dispose',()=>map.dispose());
+ const frontMap=museumFrontStoneMap(),frontWall=frontMap?wall.clone():wall;
+ if(frontMap){
+  frontWall.map=frontMap;
+  // Retain the old low-amplitude height treatment, as the archive does not
+  // tell us the actual depth of one joint versus another.
+  frontWall.addEventListener('dispose',()=>frontMap.dispose());
+ }
  const retaining=new T.MeshStandardMaterial({color:foundationMap?'#f0e9db':'#c5bdac',map:foundationMap,bumpMap:foundationMap,bumpScale:.009,roughness:1,side:T.DoubleSide});
  if(foundationMap)retaining.addEventListener('dispose',()=>foundationMap.dispose());
- const materials={wall,retaining,
+ const materials={wall,frontWall,retaining,
   capBand:new T.MeshStandardMaterial({color:'#d4cebf',roughness:.96,side:T.DoubleSide}),
   tablet:new T.MeshStandardMaterial({color:'#dad3bf',roughness:.98,side:T.DoubleSide}),
   bedJoint:new T.MeshStandardMaterial({color:'#7a7467',roughness:1,side:T.DoubleSide}),
