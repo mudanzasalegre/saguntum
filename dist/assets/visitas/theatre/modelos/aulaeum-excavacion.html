@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los pozos del telón · Teatro Romano · Saguntum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102527;color:#f5ead7;font:16px/1.5 system-ui}
+main{width:min(100%,74rem);margin:auto;padding:clamp(14px,4vw,36px)}h1{font-size:clamp(1.55rem,4vw,2.4rem);line-height:1.13;margin:6px 0}
+p{margin:.48rem 0;color:#d9e3db}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:#ebc895;font-size:.81rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:#f9ecd4;background:#1f3639;border:1px solid #718481;border-radius:6px;padding:.52rem .8rem}
+button[aria-pressed=true]{background:#e8c38b;color:#162721;border-color:#e8c38b}a{color:#f3d09d}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#scene{width:100%;height:clamp(260px,53vh,516px);background:#253738;border:1px solid #557270;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}.fallback{display:block;max-width:100%;height:auto}.missing #scene,.missing .controls{display:none}
+</style>
+<main>
+<div class="eyebrow">Saguntum · Teatro Romano · Foso y telón</div>
+<h1>Los pozos del telón bajo el escenario</h1>
+<p>La excavación documentó dieciséis celdas entre dos muros. Los tabiques, de piedra pequeña en hiladas, dejan huecos desiguales. Mira la serie completa o acércate a la fábrica.</p>
+<div class="controls" role="group" aria-label="Encuadres del estudio">
+<button type="button" data-view="serie" aria-pressed="true" disabled>Serie de pozos</button>
+<button type="button" data-view="fabrica" aria-pressed="false" disabled>Detalle de los tabiques</button>
+</div>
+<div id="scene" role="img" aria-label="Vista oblicua de las dieciséis celdas de piedra del foso del telón"></div>
+<p id="caption" aria-live="polite">Los tramos libres de los extremos tienen distinta longitud. El borde de primer plano se recorta para ver los pozos.</p>
+<details id="fallback" open><summary>Ver las dos vistas sin 3D</summary>
+<img class="fallback" src="../fotos/aulaeum-excavacion-visores.webp" width="1180" height="624" alt="Vista oblicua de la serie y acercamiento a los tabiques de piedra. En el acercamiento, una línea marca el ancho de 1,42 m del compartimento.">
+</details>
+<p>El ancho transversal de 1,42 m y el número de celdas están publicados. La forma de cada piedra, la altura del recorte, el fondo y el color son interpretaciones. No se repone el mecanismo del telón ni se muestra un itinerario transitable.</p>
+<p><a href="https://revistas.um.es/car/article/download/68181/65651/283861#page=7" target="_blank" rel="noopener noreferrer">Fotografía de la excavación y medidas · Hernández, López, Pascual y Aranegui (1993), lámina 11, p. 31</a><br>
+<a href="https://revistas.um.es/car/article/download/68181/65651/283861#page=3" target="_blank" rel="noopener noreferrer">Planta de la cimentación y la cloaca · lámina 2, p. 27</a></p>
+</main><script type="module" src="./aulaeum-excavacion.js"></script></html>

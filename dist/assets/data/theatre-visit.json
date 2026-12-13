@@ -3432,6 +3432,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/aulaeum-excavacion-visores.webp",
+            "width": 1180,
+            "height": 624,
+            "kind": "diagram",
+            "dateLabel": "Estudio de la excavación publicada en 1993",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Vista de las dieciséis celdas del foso del telón y acercamiento a su fábrica, con el ancho transversal de 1,42 m.",
+            "caption": "Un recorte del muro delantero permite ver la sucesión desigual de pozos. La cota amarilla es el ancho transversal publicado. La altura de los tabiques y el fondo se simplifican para mostrar las hiladas.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-aulaeum-excavacion.md"
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/foso-telon-asimetria-visores.webp",
             "width": 1072,
             "height": 724,
@@ -3474,7 +3485,8 @@
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22",
             "note": "La foto inferior muestra la salida baja de la cloaca en el corredor. No acredita su profundidad, continuidad ni que sea un paso."
           }
-        ]
+        ],
+        "interiorStudy": "./assets/visitas/theatre/modelos/aulaeum-excavacion.html"
       }
     },
     {
