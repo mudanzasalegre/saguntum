@@ -2860,7 +2860,7 @@
           "confidence": "documented"
         }
       ],
-      "modelNote": "Las alineaciones del acopio se trazan sobre la ortofoto ICV de 2025 y se contrastan con las fotos de la intervención. El aspecto, la altura y el número de piezas son aproximados; no es un inventario. La torre, los muros y las rasantes no cambian. Las cisternas se explican sin restituir su planta bajo los acopios. La coronación del muro de retorno se ajusta por contraste fotográfico; la huella y la torre se conservan. La cota del quiebro y la forma de cada piedra no son mediciones de obra. Los tonos del cuerpo curvo distinguen piedras ocres, rojizas y grises que aparecen juntas en las fotografías. La variación es orientativa y no asigna cantera ni fecha a cada pieza. En la traza baja occidental se distingue el aparejo sin rehacer la planta, la rasante ni las alturas de la torre. El despiece y la posición de las juntas son aproximados. En el basamento cuadrado se distinguen caras de sillar más largas y más cortas, con hiladas de mayor altura que en el cuerpo curvo. El ritmo es interpretativo: no localiza cada piedra ni dice cómo entra en el muro. El núcleo curvo ya no cruza hacia abajo la cara del basamento. Se conserva el apoyo cuadrado y no se cambia la traza, la rasante ni la altura exterior. El patio muestra ejemplares interpretados de molduras escalonadas, piezas circulares y tambores tumbados, que se distinguen en la fotografía de SEGIPSA. Se mantienen los cuatro grupos y sus pasos; los perfiles y la ubicación de cada pieza no son un inventario arqueológico. Dos ejemplos circulares incorporan un rebaje con fondo, a partir de la fotografía del patio. Son formas interpretadas, no piezas reconocidas una por una ni perforaciones medidas. La foto de catálogo del capitel S.5-127 documenta otra pieza: no se ha identificado en la foto reciente ni situado en la maqueta.",
+      "modelNote": "Las alineaciones del acopio se trazan sobre la ortofoto ICV de 2025 y se contrastan con las fotos de la intervención. El aspecto, la altura y el número de piezas son aproximados; no es un inventario. La torre, los muros y las rasantes no cambian. Las cisternas se explican sin restituir su planta bajo los acopios. La coronación del muro de retorno se ajusta por contraste fotográfico; la huella y la torre se conservan. La cota del quiebro y la forma de cada piedra no son mediciones de obra. Los tonos del cuerpo curvo distinguen piedras ocres, rojizas y grises que aparecen juntas en las fotografías. La variación es orientativa y no asigna cantera ni fecha a cada pieza. En la traza baja occidental se distingue el aparejo sin rehacer la planta, la rasante ni las alturas de la torre. El despiece y la posición de las juntas son aproximados. En el basamento cuadrado se distinguen caras de sillar más largas y más cortas, con hiladas de mayor altura que en el cuerpo curvo. El ritmo es interpretativo: no localiza cada piedra ni dice cómo entra en el muro. El núcleo curvo ya no cruza hacia abajo la cara del basamento. Se conserva el apoyo cuadrado y no se cambia la traza, la rasante ni la altura exterior. El patio muestra ejemplares interpretados de molduras escalonadas, piezas circulares y tambores tumbados, que se distinguen en la fotografía de SEGIPSA. Se mantienen los cuatro grupos y sus pasos; los perfiles y la ubicación de cada pieza no son un inventario arqueológico. Dos ejemplos circulares incorporan un rebaje con fondo, a partir de la fotografía del patio. Son formas interpretadas, no piezas reconocidas una por una ni perforaciones medidas. La foto de catálogo del capitel S.5-127 documenta otra pieza: no se ha identificado en la foto reciente ni situado en la maqueta. El paño alto junto a la torre conserva los huecos bajo una coronación corrida de mampostería. Se representan el perfil y el contraste de la foto, no el despiece exacto.",
       "sourceIds": [
         "plan-director-2000",
         "refectorio-restauracion",
@@ -2890,6 +2890,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/castle/fotos/moneda-coronacion-huecos-visores.webp",
+            "width": 1072,
+            "height": 650,
+            "kind": "diagram",
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-moneda-coronacion-huecos.md",
+            "alt": "Comparativa del lienzo junto a la Torre de la Moneda: las ranuras quedan debajo de un remate de piedra bajo y corrido.",
+            "caption": "La coronación corrida del paño alto se distingue de las almenas escalonadas de San Fernando. Los huecos siguen abiertos. Comparativa de la maqueta, no levantamiento."
+          },
           {
             "src": "./assets/visitas/castle/fotos/refectorio-circulares-entrantes-visores.webp",
             "width": 950,
@@ -2964,6 +2975,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "La línea continua de piedra sobre los huecos · álbum SEGIPSA, 2025",
+            "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-5-scaled.jpg",
+            "note": "Se ve el cambio del perfil escalonado de San Fernando al remate corrido junto a la Torre de la Moneda. La fecha exacta de toma no está indicada. No da el despiece ni las cotas del muro."
+          },
           {
             "label": "Ver el capitel de pilastra S.5-127 · foto de catálogo",
             "url": "https://www.condadodecastilla.es/wp-content/uploads/2021/11/capiteles-tardorromanos-visigodos-peninsula-iberica-ss-iv-viii.pdf#page=270",

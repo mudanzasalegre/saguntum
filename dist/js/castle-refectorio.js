@@ -122,9 +122,15 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
    block(line,a,b,.12,.78,(p,u)=>deck(u)+.1,(p,u)=>deck(u)+.57,body,.92);
    for(const [lo,hi] of [[a,m-.095],[m+.095,b]]){
     block(line,lo,hi,.13,.78,(p,u)=>deck(u)+.55,(p,u)=>deck(u)+1.19,body,.95);
-    block(line,lo+.046,hi-.045,.18,.73,(p,u)=>deck(u)+1.18,(p,u)=>deck(u)+1.26,coping,.87,.045);
    }
-   block(line,m-.095,m+.095,.13,.78,(p,u)=>deck(u)+1.02,(p,u)=>deck(u)+1.25,coping,.90);
+   block(line,m-.095,m+.095,.13,.78,(p,u)=>deck(u)+1.02,(p,u)=>deck(u)+1.19,body,.95);
+   // The long curtain beside the tower has a low, continuous crest, not
+   // individual bright caps. It crosses the existing slots without filling
+   // their throats. Keep the existing top envelope and step in only at the rim.
+   const rim=(u,v,h)=>vertex(line.point(u,v),deck(u)+h);
+   masonry(batch,body,
+    [rim(a,.13,1.19),rim(b,.13,1.19),rim(b,.78,1.19),rim(a,.78,1.19)],
+    [rim(a,.162,1.26),rim(b,.162,1.26),rim(b,.748,1.26),rim(a,.748,1.26)],.935);
    slots++;
   }
  }
