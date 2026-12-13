@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cisterna dels Tres Pouets · Saguntum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102527;color:#f5ead7;font:16px/1.5 system-ui}
+main{width:min(100%,70rem);margin:auto;padding:clamp(14px,4vw,36px)}h1{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.13;margin:6px 0}
+p{margin:.48rem 0;color:#d9e3db}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:#ebc895;font-size:.81rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:#f9ecd4;background:#1f3639;border:1px solid #718481;border-radius:6px;padding:.5rem .85rem}
+button[aria-pressed=true]{background:#e8c38b;color:#162721;border-color:#e8c38b}a{color:#f3d09d}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#scene{width:100%;height:clamp(235px,50vh,490px);background:#253738;border:1px solid #557270;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}.refs{padding-left:1.15rem}.fallback{max-width:100%;height:auto}.missing #scene,.missing .controls{display:none}
+</style>
+<main><div class="eyebrow">Saguntum · Castillo · Entorno suroeste</div>
+<h1>Cisterna dels Tres Pouets</h1>
+<p>El nombre habla de tres pozos, pero el inventario distingue un depósito, dos bocas y una pequeña balsa de decantación. Esta vista no sitúa un acceso en el terreno.</p>
+<div class="controls" role="group" aria-label="Encuadres del estudio">
+<button type="button" data-view="cut" aria-pressed="true" disabled>Corte de la bóveda</button>
+<button type="button" data-view="plan" aria-pressed="false" disabled>Planta y dos bocas</button>
+</div>
+<div id="scene" role="img" aria-label="Corte esquemático de la cisterna"></div>
+<p id="caption" aria-live="polite">Corte: caja de 4 × 3 m y 3,50 m de altura en la clave según el croquis. La bóveda está seccionada; su espesor se desconoce.</p>
+<details id="fallback"><summary>Ver la planta y el corte sin 3D</summary>
+<img class="fallback" src="../fotos/tres-pouets-cisterna-lectura.webp" alt="Lámina: bóveda seccionada, caja de cuatro por tres metros y dos bocas esquemáticas junto a la balsa" width="1200" height="740" loading="lazy"></details>
+<p><strong>Altura:</strong> la descripción y el croquis indican 3,50 m en la clave; la tabla resume la profundidad como 3,00 m. Se usa el corte del croquis, sin inferir una cota respecto al exterior.</p>
+<p>El color del revestimiento y la curva de la media caña son ilustrativos. Las bocas y la balsa se señalan con símbolos, no se levantan sus dimensiones ni el itinerario del agua.</p>
+<ul class="refs"><li><a href="https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=30">Descripción n.º 24 · Arse 41, p. 178</a></li><li><a href="https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=35">Croquis de campo · Arse 41, p. 183</a></li><li><a href="https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=24">Tabla de profundidades · Arse 41, p. 172</a></li></ul>
+</main><script type="module" src="./tres-pouets.js"></script></html>

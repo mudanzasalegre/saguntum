@@ -64,9 +64,11 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
   const constructivePath=gallery?.constructiveStudy;
   const constructiveSpec=typeof constructivePath==='string'&&Object.hasOwn(constructiveStudies,constructivePath)?constructiveStudies[constructivePath]:null;
   const constructiveStudy=constructiveSpec?'<p class="visit-interior-study"><a href="'+esc(constructivePath)+'" target="_blank" rel="noopener noreferrer">'+constructiveSpec[0]+' <span aria-hidden="true">↗</span></a><br>'+constructiveSpec[1]+'</p>':'';
+  const hydraulicPath='./assets/visitas/castle/modelos/tres-pouets.html';
+  const hydraulicContext=gallery?.hydraulicContextStudy===hydraulicPath?'<p class="visit-interior-study"><a href="'+esc(hydraulicPath)+'" target="_blank" rel="noopener noreferrer">Explorar la cisterna de Tres Pouets</a><br>Un depósito con dos bocas y balsa de decantación en el entorno suroeste. El corte no sitúa un acceso.</p>':'';
   const photos = Array.isArray(gallery?.photos) ? gallery.photos.filter(cleanPhoto) : [];
   const links = Array.isArray(gallery?.archiveLinks) ? gallery.archiveLinks.filter(item => item?.label && safeUrl(item.url) !== '#') : [];
-  if (!photos.length && !links.length && !study && !studyLater && !exteriorStudy && !constructiveStudy) return '';
+  if (!photos.length && !links.length && !study && !studyLater && !exteriorStudy && !constructiveStudy && !hydraulicContext) return '';
   const external=(label,url)=>'<a href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>';
   const photo = item => '<figure class="visit-diagram visit-artifact-photo"><a href="' + esc(item.src) +
     '" target="_blank" rel="noopener noreferrer" aria-label="' + esc('Ampliar. ' + item.alt) +
@@ -81,7 +83,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
   const title=summaryLabel||(diagrams.length||engravings.length?'Imágenes de esta parada':'Fotografías de esta parada');
   return '<details class="visit-artifact-gallery visit-photo-collection"><summary><strong>'+esc(title)+'</strong>' +
     (photos.length ? ' · ' + photos.length : '') + '</summary>' +
-    study + studyLater + exteriorStudy + constructiveStudy + group('Esquemas',diagrams) + group('Vistas documentales',photos.filter(p=>!['archive','diagram','engraving'].includes(p.kind))) +
+    study + studyLater + exteriorStudy + constructiveStudy + hydraulicContext + group('Esquemas',diagrams) + group('Vistas documentales',photos.filter(p=>!['archive','diagram','engraving'].includes(p.kind))) +
     group('Fotografía de archivo',photos.filter(p=>p.kind==='archive')) + group('Grabados de archivo',engravings) +
     (links.length ? '<h3>Más imágenes en sus archivos</h3><ul>' + links.map(item=>'<li>' + external(item.label,item.url) +
       (item.note ? ' · ' + esc(item.note) : '') + '</li>').join('') + '</ul>' : '') + '</details>';

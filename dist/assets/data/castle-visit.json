@@ -4400,7 +4400,19 @@
       "gallery": {
         "variant": "phototheque-v1",
         "constructiveStudy": "./assets/visitas/castle/modelos/telegrafo-ciudadela-linea.html",
+        "hydraulicContextStudy": "./assets/visitas/castle/modelos/tres-pouets.html",
         "photos": [
+          {
+            "src": "./assets/visitas/castle/fotos/tres-pouets-cisterna-lectura.webp",
+            "width": 1200,
+            "height": 740,
+            "kind": "diagram",
+            "dateLabel": "Corte interpretativo · inventario de Manuel Civera, 2007",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Corte de una cisterna rectangular con bóveda de cañón; en planta se señalan dos bocas de formas distintas y una pequeña balsa de decantación.",
+            "caption": "Tres Pouets es un depósito con dos bocas y una balsa de decantación según el inventario. El corte sigue la altura del croquis; no indica una entrada al Castillo ni una planta georreferenciada.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-tres-pouets-cisterna.md"
+          },
           {
             "src": "./assets/visitas/castle/fotos/telegrafo-zocalo-sur-visores.webp",
             "width": 1200,
