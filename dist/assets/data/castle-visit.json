@@ -855,7 +855,8 @@
             "note": "El Ayuntamiento sitúa la escalera entre el acceso al Castillo y el Teatro, junto a los contrafuertes del Foro, y distingue el acondicionamiento de los restos. Anuncio de licitación, no recepción de la obra de 2026."
           }
         ],
-        "exteriorStudy": "./assets/visitas/castle/modelos/contrafuertes-foro.html"
+        "exteriorStudy": "./assets/visitas/castle/modelos/contrafuertes-foro.html",
+        "constructiveStudy": "./assets/visitas/castle/modelos/foro-z01-traviesas.html"
       }
     },
     {

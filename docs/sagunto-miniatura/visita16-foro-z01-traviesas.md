@@ -11,3 +11,9 @@ La fototeca de «El foro y sus terrazas» incluye un detalle 3D de la escalera d
 El detalle es representativo: no reproduce todos los tramos, ni la anchura exacta, ni un tratamiento de piedra levantado bloque por bloque. El [modelo del detalle](./modelos/foro-z01-detalle.mjs) está separado del terreno. Para ajustar la escalera completa sigue faltando resolver el enlace vertical entre Carrer Vell y la escalera existente. La diferencia respecto a las cotas relativas del proyecto se documenta [en la comprobación anterior](./visita16-foro-z01-cotas.md). No se crea una superficie navegable ni se afirma el acceso presencial.
 
 **Pruebas.** El modelo 3D verifica dimensiones nominales, 20 traviesas ilustrativas, 3 secciones de barandilla con segundo perfil sólo en las inclinadas y que no existe registro geográfico ni de navegación. La lámina y su fuente se comprobaron en los componentes de galería del Atlas y del Simulador en WebKit, a 390 y 980 px. Se conservan las 25 paradas y no se cambia el Site publicado.
+
+## Explorar el detalle en el Atlas y el Simulador
+
+En la fototeca de «El foro y sus terrazas», [Explorar la escalera exterior en 3D](../../dist/assets/visitas/castle/modelos/foro-z01-traviesas.html) abre tres encuadres de la misma maqueta: desde abajo, al lado de las dos barandillas y desde el corte del apoyo. Las caras superiores de las traviesas se distinguen ahora de sus frentes más oscuros, como en la foto de marzo. Es una lectura de materiales, no una medición de color ni de desgaste. Si no hay WebGL, se conserva la lámina anterior y se pueden abrir las vistas originales y la sección EP.03. Sigue siendo un estudio independiente: no modifica terreno, ruta, escala del modelo ni acceso presencial.
+
+[Ver la lámina de los tres encuadres](../../dist/assets/visitas/castle/fotos/foro-z01-escalera-tres-vistas.webp). Son capturas de la maqueta, no fotografías ni vistas georreferenciadas.
