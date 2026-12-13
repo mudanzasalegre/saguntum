@@ -1808,7 +1808,8 @@
         "commons-almenara-2010",
         "commons-almenara-2014",
         "foto-almenara-2022",
-        "foto-plaza-almenara-qoan-2009"
+        "foto-plaza-almenara-qoan-2009",
+        "almenara-interior-aparici-2007"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -1821,6 +1822,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-interior-2007-visores.webp",
+            "width": 1072,
+            "height": 446,
+            "author": "Saguntum · estudio de la maqueta",
+            "dateLabel": "A partir de la fotografía de septiembre de 2007",
+            "url": "https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=24",
+            "alt": "Dos vistas del estudio digital del antiguo almacén: desde el interior con un arco bajo y, a su lado, una vista del fragmento desde fuera del corte.",
+            "caption": "El vano bajo y el revoco se distinguen en la vista interior. La vista cortada muestra los límites de lo reconstruido, no una planta real ni un acceso. Proporciones aproximadas."
+          },
           {
             "src": "./assets/visitas/castillo/fotos/almenara-vista-ciudadela-2009.webp",
             "width": 1120,
@@ -1865,8 +1877,14 @@
             "label": "Ciudadela vista desde Almenara: dos épocas",
             "url": "https://castillodesagunto.blogspot.com/2015/01/el-castillo-ayer-y-hoy-i.html",
             "note": "Murbiter, entrada de enero de 2015, pareja n.º 2. La vista antigua es de fecha y autor no confirmados; las dos tomas muestran la misma cresta, no son una repetición métrica del encuadre."
+          },
+          {
+            "label": "Dos momentos del almacén de Almenara · 2007 y 2025",
+            "url": "https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=24",
+            "note": "Miguel Aparici. A la derecha, el vano bajo y los muros revocados del interior en 2007; a la izquierda, el exterior en 2025. No confundirlos con las tres imágenes del espacio al sur del Foro, más abajo en la página."
           }
-        ]
+        ],
+        "interiorStudy": "./assets/visitas/castle/modelos/almenara-interior-2007.html"
       }
     },
     {
@@ -6088,6 +6106,17 @@
       "url": "https://www.mela-project.polimi.it/upl/cms/attach/20131029/165134178_5998.pdf#page=61",
       "accessed": "2026-12-13",
       "note": "La foto muestra el portón con dos hojas de madera rojiza y un dintel gris. La foto exterior de Mònica Torres publicada en 2021 permite situarlo junto a la esquina; no es el vano de la escalera metálica."
+    },
+    {
+      "id": "almenara-interior-aparici-2007",
+      "title": "Interior fotografiado en septiembre de 2007 y vista exterior posterior",
+      "author": "Miguel Aparici Navarro",
+      "url": "https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=24",
+      "type": "fotografías de campo",
+      "year": 2025,
+      "locator": "CASVA 7, p. impresa 22 (PDF p. 24), las dos fotos superiores",
+      "note": "La foto derecha es del interior en septiembre de 2007; la izquierda ilustra el exterior en 2025. El artículo identifica el edificio como antiguo almacén de la pólvora de Almenara. No aporta plano ni cotas que permitan asignarle una de las huellas de la escena.",
+      "accessed": "2026-12-13"
     }
   ],
   "methodology": [
