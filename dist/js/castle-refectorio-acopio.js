@@ -18,9 +18,12 @@ const sampleForms=[
  ['3:0:2','moulding'],['3:2:5','round'],['3:4:3','horizontal'],
 ];
 const forms=new Map(sampleForms);
+// Two documented types of recessed circular stone can be read in SEGIPSA
+// photo 4. These remain representative forms, not identified objects.
+const recessedRound=new Set(['0:4:2','3:2:5']);
 const angular=[[-.84,-1],[.84,-1],[1,-.84],[1,.84],[.84,1],[-.84,1],[-1,.84],[-1,-.84]];
 const circle=Array.from({length:12},(_,i)=>[Math.cos(i*Math.PI/6),Math.sin(i*Math.PI/6)]);
-function detailedFragment(type,at,y0,y1,emit,seed){
+function detailedFragment(type,at,y0,y1,emit,seed,recess=false){
  const y=t=>y0+(y1-y0)*t;
  if(type==='horizontal'){
   const end=(u,broken)=>circle.map(([c,s],k)=>at(u+(broken?(random(seed+93+k)-.5)*.11:0),c*.90,y(.49+s*.49)));
@@ -30,7 +33,23 @@ function detailedFragment(type,at,y0,y1,emit,seed){
  const outline=type==='moulding'?angular:circle;
  const ring=([f,scale])=>outline.map(([u,v])=>at(u*scale,v*scale,y(f)));
  const kind=type==='moulding'?'worn-ashlar':'forum-stone';
- for(let i=1;i<profile.length;i++)emit(kind,ring(profile[i-1]),ring(profile[i]),type==='moulding'?.96:.91);
+ const layers=profile.length-(recess?1:0);
+ for(let i=1;i<layers;i++)emit(kind,ring(profile[i-1]),ring(profile[i]),type==='moulding'?.96:.91);
+ if(recess){
+  const base=ring(profile.at(-2)),lip=ring(profile.at(-1));
+  const innerAt=height=>circle.map(([u,v],k)=>{
+   const width=.18+.024*(random(seed+68+k)-.5);
+   return at(.045+u*width,-.037+v*width,y(height));
+  });
+  const innerLow=innerAt(profile.at(-2)[0]),innerHigh=innerAt(1);
+  // A stone rim surrounds a dark pocket, not a see-through shaft. Segment
+  // the top itself so no surviving cap overlaps or covers the opening.
+  for(let i=0;i<circle.length;i++){
+   const j=(i+1)%circle.length;
+   emit(kind,[base[i],base[j],innerLow[j],innerLow[i]],[lip[i],lip[j],innerHigh[j],innerHigh[i]],.89+.065*random(seed+109+i));
+  }
+  emit('worn-ashlar',innerAt(.752),innerAt(.782),.76);
+ }
 }
 function random(seed){const p=Math.sin(seed*48.132+.781)*19141.21;return p-Math.floor(p);}
 export function buildRefectorioAcopio({project,heightAt,qa,part}){
@@ -38,7 +57,7 @@ export function buildRefectorioAcopio({project,heightAt,qa,part}){
  const norm=Math.hypot(dx,dz),x=dx/norm,z=dz/norm;
  const point=(u,v)=>({x:a.x+x*u-z*v,z:a.z+z*u+x*v});
  const id='refectorio-acopio-2025';let count=0,maxHeight=0;
- const visibleForms={moulding:0,round:0,horizontal:0};
+ const visibleForms={moulding:0,round:0,horizontal:0};let recessedRoundExamples=0;
  for(const [g,{limits,rows,bias}] of refectorioBanks.entries()){
   const [u0,u1,v0,v1]=limits;
   const pitchV=(v1-v0)/rows.length;
@@ -67,15 +86,16 @@ export function buildRefectorioAcopio({project,heightAt,qa,part}){
      const scale=.86+random(seed+17+k)*.10;
      return [p.x+(q.x-p.x)*scale,Math.max(floor+.06,heightAt(p.x,p.z)+h+(random(seed+32+k)-.5)*.04),p.z+(q.z-p.z)*scale];
     });
-    const type=forms.get(`${g}:${j}:${i}`);
+    const formKey=`${g}:${j}:${i}`,type=forms.get(formKey);
     if(type){
      const at=(s,t,y)=>{const a=s*w/2,b=t*d/2,q=point(u+a*cs-b*sn,v+a*sn+b*cs);return [q.x,y,q.z];};
-     detailedFragment(type,at,floor-.035,Math.min(...cap.map(q=>q[1])),(kind,a,b,t)=>part(id,kind,a,b,t),seed);
-     visibleForms[type]++;
+     const recess=type==='round'&&recessedRound.has(formKey);
+     detailedFragment(type,at,floor-.035,Math.min(...cap.map(q=>q[1])),(kind,a,b,t)=>part(id,kind,a,b,t),seed,recess);
+     visibleForms[type]++;if(recess)recessedRoundExamples++;
     }else part(id,slab?'worn-ashlar':'forum-stone',shape,cap,.79+.21*random(seed+13));
     count++;maxHeight=Math.max(maxHeight,h);
    }
   }
  }
- qa.refectorioStorage={count,maxHeight,visibleForms,layout:refectorioBanks.map(({id,limits,rows})=>({id,limits,rows:rows.length})),anchors:ANCHORS,source:'ICV true ortho RGB 2025; SEGIPSA gallery, file 4 (published 2025)'};
+ qa.refectorioStorage={count,maxHeight,visibleForms,recessedRoundExamples,layout:refectorioBanks.map(({id,limits,rows})=>({id,limits,rows:rows.length})),anchors:ANCHORS,source:'ICV true ortho RGB 2025; SEGIPSA gallery, file 4 (published 2025)'};
 }
