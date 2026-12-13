@@ -20,8 +20,12 @@ export function renderStopPhotoCollection(gallery) {
     typeof p.author === 'string' && p.author.trim() &&
     Boolean(p.dateLabel && p.caption && safeUrl(p.url) !== '#' &&
       (p.kind === 'diagram' || (p.license && safeUrl(p.licenseUrl) !== '#')));
-  const study = gallery?.interiorStudy === './assets/visitas/castle/modelos/nou-pilars.html'
-    ? '<p class="visit-interior-study"><a href="./assets/visitas/castle/modelos/nou-pilars.html" target="_blank" rel="noopener noreferrer">Abrir el estudio 3D de la cisterna <span aria-hidden="true">↗</span></a><br>Vista de conjunto y encuadre bajo el arco, sin abrir el depósito en el mapa.</p>' : '';
+  const studyPath=gallery?.interiorStudy;
+  const studyText=studyPath==='./assets/visitas/castle/modelos/nou-pilars.html'
+    ? 'Vista de conjunto y encuadre bajo el arco, sin abrir el depósito en el mapa.'
+    : studyPath==='./assets/visitas/castle/modelos/cisterna-sur-foro.html'
+      ? 'Planta, interior y corte transversal de las dos galerías, sin abrir el depósito en el mapa.' : '';
+  const study=studyText?'<p class="visit-interior-study"><a href="'+esc(studyPath)+'" target="_blank" rel="noopener noreferrer">Abrir el estudio 3D de la cisterna <span aria-hidden="true">↗</span></a><br>'+studyText+'</p>':'';
   const photos = Array.isArray(gallery?.photos) ? gallery.photos.filter(cleanPhoto) : [];
   const links = Array.isArray(gallery?.archiveLinks) ? gallery.archiveLinks.filter(item => item?.label && safeUrl(item.url) !== '#') : [];
   if (!photos.length && !links.length && !study) return '';

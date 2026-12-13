@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cisterna sur del Foro · Saguntum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102527;color:#f5ead7;font:16px/1.5 system-ui}
+main{width:min(100%,70rem);margin:auto;padding:clamp(14px,4vw,36px)}h1{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.13;margin:6px 0}
+p{margin:.48rem 0;color:#d9e3db}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:#ebc895;font-size:.81rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:#f9ecd4;background:#1f3639;border:1px solid #718481;border-radius:6px;padding:.5rem .85rem}
+button[aria-pressed=true]{background:#e8c38b;color:#162721;border-color:#e8c38b}a{color:#f3d09d}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#scene{width:100%;height:clamp(235px,50vh,490px);background:#253738;border:1px solid #557270;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}.refs{padding-left:1.15rem}.fallback{max-width:100%;height:auto}.missing #scene,.missing .controls{display:none}
+</style>
+<main><div class="eyebrow">Saguntum · Castillo · Plaza de Armas</div>
+<h1>Cisterna sur del Foro</h1>
+<p>Estudio 3D de las dos galerías bajo el lado sur de la plaza. Es un corte separado del terreno, no una indicación de entrada.</p>
+<div class="controls" role="group" aria-label="Encuadres del estudio">
+<button type="button" data-view="axon" aria-pressed="true" disabled>Planta abierta</button>
+<button type="button" data-view="near" aria-pressed="false" disabled>Dentro de una galería</button>
+<button type="button" data-view="cross" aria-pressed="false" disabled>Corte transversal</button>
+</div>
+<div id="scene" role="img" aria-label="Planta de dos galerías paralelas con veintidós arcos entre ellas"></div>
+<p id="caption" aria-live="polite">Las dos galerías y su hilera de 22 arcos. La cubierta se oculta en este encuadre.</p>
+<details id="fallback"><summary>Ver la planta y el esquema sin 3D</summary>
+<img class="fallback" src="../fotos/cisterna-foro-arcadas.webp" alt="Planta acotada de ambas galerías de la cisterna sur del Foro y corte de cinco arcos" width="1700" height="1200" loading="lazy"></details>
+<p><strong>Cotas publicadas:</strong> 65,60 m de largo por 4,14 m de ancho; 3,45 m bajo las bóvedas y 2,18 m en las arcadas, según el levantamiento de 2007. Las medidas difieren levemente de la publicación de 2010.</p>
+<ul class="refs"><li><a href="https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=23">Fotografía de la inspección · Arse 41, p. 171</a></li><li><a href="https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=31">Planta y secciones · Arse 41, p. 179</a></li><li><a href="https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/569_129-El-Forum-senatorial-44.pdf#page=12">Medidas publicadas en Arse 44 (2010), p. 140</a></li></ul>
+<p>Las impostas y las hiladas de los apoyos se distinguen en la foto. El despiece y la posición particular de cada vano son interpretativos. No se modelan el agua, las bocas ni un acceso real.</p>
+</main><script type="module" src="./cisterna-sur-foro.js"></script></html>
