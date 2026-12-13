@@ -112,8 +112,38 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  function battered(side){
   const outer=side*(half+.16),inner=side*(r+.025),h=2.6+(side<0?.04:.24),p=[];
   const a=[inner,-1,.92],b=[outer,-1,.92],d=[inner,h,.01],e=[side*half,h,.01];
-  if(side>0){quad(p,a,b,e,d);quad(p,b,[outer,-1,-thick],[side*half,h,-thick],e);}
-  else{quad(p,b,a,d,e);quad(p,[outer,-1,-thick],b,e,[side*half,h,-thick]);}
+  if(detail==='context'){
+   if(side>0)quad(p,a,b,e,d);else quad(p,b,a,d,e);
+  }else{
+   // In the 2014 front and 2020 oblique the two battered faces are
+   // mottled cool stone, not extensions of the brighter mixed front.
+   // Split each existing plane in place: no coating, ledge or extra relief.
+   const rows=6,cols=6,knots=[];
+   const at=(u,t)=>{
+    const hi=outer+(side*half-outer)*t;
+    return [inner+(hi-inner)*u,-1+(h+1)*t,.92-.91*t];
+   };
+   for(let j=0;j<=rows;j++){
+    const row=[];
+    for(let i=0;i<=cols;i++){
+     const du=i===0||i===cols?0:(noise(413+i*31+j*19+side)-.5)*.069;
+     const dt=j===0||j===rows?0:(noise(833+i*13+j*43-side)-.5)*.061;
+     row.push(at(i/cols+du,j/rows+dt));
+    }
+    knots.push(row);
+   }
+   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+    const [a,b]=knots[j].slice(i,i+2),[d,e]=knots[j+1].slice(i,i+2);
+    const mid=Math.sin(Math.PI*(j+.5)/rows),width=(i+.5)/cols;
+    const stain=(side>0?.157:.129)*mid*(.78+.22*Math.sin(Math.PI*width));
+    const tint=(side>0?.91:.875)-stain+(noise(521+i*23+j*31+side)-.5)*.069;
+    const face=[];
+    if(side>0)quad(face,a,b,e,d);else quad(face,b,a,d,e);
+    raw(stone,face,tint);
+   }
+  }
+  if(side>0)quad(p,b,[outer,-1,-thick],[side*half,h,-thick],e);
+  else quad(p,[outer,-1,-thick],b,e,[side*half,h,-thick]);
   if(side>0){quad(p,[inner,-1,-thick],a,d,[inner,h,-thick]);quad(p,d,e,[side*half,h,-thick],[inner,h,-thick]);}
   else{quad(p,a,[inner,-1,-thick],[inner,h,-thick],d);quad(p,e,d,[inner,h,-thick],[side*half,h,-thick]);}
   raw(stone,p,side<0?.83:.87);

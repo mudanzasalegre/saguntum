@@ -1624,6 +1624,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-taludes-armas-visores.webp",
+            "width": 1072,
+            "height": 440,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-taludes-armas.md",
+            "alt": "Comparación con la misma cámara desde Armas. Las bases inclinadas a los dos lados de la Puerta de Almenara muestran tonos más irregulares en el modelo actualizado.",
+            "caption": "Las dos bases inclinadas se distinguen de la fachada superior por sus zonas oscuras e irregulares. El acabado es interpretativo: no cambia la piedra saliente, el arco ni el paso."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/almenara-2014-mike.webp",
             "width": 1040,
             "height": 693,
@@ -1716,7 +1727,7 @@
           {
             "label": "Ver la abertura redonda en el lateral sur",
             "url": "https://s2.wklcdn.com/image_203/6119967/199636722/122628248.700x525.jpg",
-            "note": "Toniagustí, ruta realizada en diciembre de 2020 y subida en enero de 2025. La vista oblicua distingue la abertura redonda de los dos óculos trilobulados del frente."
+            "note": "Toniagustí, ruta realizada en diciembre de 2020 y subida en enero de 2025. La vista oblicua distingue la abertura redonda de los dos óculos trilobulados del frente. La misma toma permite comparar la piedra de los dos taludes con la fábrica más clara del frente."
           },
           {
             "label": "Contrastar la misma abertura desde más al sur",
