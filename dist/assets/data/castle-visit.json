@@ -681,6 +681,7 @@
       "order": 3,
       "readingMinutes": 2,
       "gallery": {
+        "interiorStudy": "./assets/visitas/castle/modelos/foro-lleoneres.html",
         "variant": "phototheque-v1",
         "photos": [
           {
