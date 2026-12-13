@@ -1096,6 +1096,43 @@
             "note": "Dos fotografías publicadas en 1979. Se aprecian el canto gastado de los peldaños y los huecos de los muros altos. El encuadre frontal no identifica todos los recorridos ni fecha cada reparación."
           }
         ]
+      },
+      "historicalGallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/media-cavea-remates-1979-visores.webp",
+            "width": 1072,
+            "height": 864,
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-media-cavea-hjpd-1979.md",
+            "alt": "Dos comparaciones de las filas intermedias del Teatro antes de la reforma. La luz de los cantos superiores es discontinua y las caras verticales quedan más apagadas.",
+            "caption": "Comparativa del modelo común del Atlas y del Simulador. La piedra del graderío intermedio se ajusta a la lectura de las fotos de 1979. No se cambian niveles ni grietas del perfil."
+          },
+          {
+            "kind": "archive",
+            "src": "./assets/visitas/theatre/fotos/media-cavea-hjpd-1979.webp",
+            "width": 1260,
+            "height": 831,
+            "dateLabel": "Mayo de 1979",
+            "author": "HJPD · Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto-1.jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "alt": "Gradas del Teatro en 1979 con cantos quebrados, pasos abovedados y muro alto al fondo.",
+            "caption": "Panorámica anterior a la rehabilitación integral. Las superficies de asiento claras destacan frente a las caras irregulares en sombra. Los huecos con dintel del remate no son las bocas abovedadas del graderío.",
+            "adaptation": "Versión reducida en WebP, sin recorte ni retoques."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Contrastar la cávea antes de la reforma en las fotos de Almagro",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "note": "Lámina IV. Las perspectivas permiten contrastar el desgaste, no deducir una altura de peldaño ni el color exacto."
+          }
+        ]
       }
     },
     {
@@ -1572,6 +1609,20 @@
             "alt": "A la misma escala, dos entradas estrechas con arco. Las escaleras se ensanchan de distinta manera, y sus muretes no son simétricos.",
             "caption": "Dos bocas próximas al eje del Teatro anterior a la reforma. La luz del arco y la diferencia entre muretes se apoyan en la sección C. Son vistas aisladas: el fondo y la longitud de los tramos son orientativos.",
             "adaptation": "Dos modelos 3D originales, no fotografías ni accesos simulados."
+          },
+          {
+            "kind": "archive",
+            "src": "./assets/visitas/theatre/fotos/vomitoria-hjpd-1979.webp",
+            "width": 583,
+            "height": 1060,
+            "dateLabel": "Mayo de 1979",
+            "author": "HJPD · Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto-3.jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "alt": "Dos bocas de arco a distinta altura y cantos rotos en las gradas, vistos entre dos paramentos de piedra en 1979.",
+            "caption": "Vista vertical anterior a 1990. Ayuda a distinguir las bocas y las gradas inmediatas; el encuadre no identifica por sí solo el punto exacto de toma ni permite seguir el interior de los pasos.",
+            "adaptation": "Versión reducida en WebP, sin recorte ni retoques."
           }
         ],
         "archiveLinks": [

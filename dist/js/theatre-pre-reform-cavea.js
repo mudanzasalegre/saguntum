@@ -120,6 +120,20 @@ export function legacyLowerSeatTint(r0,r1,angle,riser,localV){
  // Keep neutral rather than assigning a stone quarry or a historic paint.
  return [1+weight*(tone-.012-1),1+weight*(tone+.012-1),1+weight*(tone+.033-1)];
 }
+// HJPD, May 1979: worn treads in the middle register show a pale,
+// broken leading edge, while the faces below read as a darker mixture.
+// The photos constrain contrast, not the exact position of each patch.
+export function legacyMiddleSeatTint(r0,r1,angle,riser,localV){
+ if(r0<17.03||r1>25.83001)return [1,1,1];
+ const at=(r0+r1)*.5;
+ const band=T.MathUtils.smoothstep(at,17.1,18.5)*(1-T.MathUtils.smoothstep(at,24.5,26.0));
+ const phase=angle*17+r0*.74;
+ const grain=.52+.27*Math.sin(phase*1.52)+.21*Math.cos(phase*3.13+r0*.51);
+ const breakInEdge=T.MathUtils.smoothstep(grain,.23,.69);
+ const atLip=(1-T.MathUtils.smoothstep(localV,.08,.72))*breakInEdge;
+ const face=riser?.85+.125*grain:.94+.075*grain+.12*atLip;
+ return [1+band*(face+.008-1),1+band*(face-1),1+band*(face-.027*(1-breakInEdge)-1)];
+}
 function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false,edgeHeight=y1+.12,tone=1,seatBand=null}={}){
  const q=(r,y,a)=>[Math.cos(a)*(r+warp(a,r)),y,Math.sin(a)*(r+warp(a,r))];
  const put=(a,b,c,shade,riser)=>{
@@ -140,7 +154,10 @@ function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false,edg
     const v=T.MathUtils.clamp(distance/height,0,1);
     batch.u.push(angle*start/LEGACY_CAVEA_FINISH.width+band*.271,
      (riser?.018:.518)+v*.464);
-    if(seatBand)k=legacyLowerSeatTint(seatBand[0],seatBand[1],angle,riser,v);
+    if(seatBand){
+     const [a,b]=seatBand;
+     k=a>=17.03?legacyMiddleSeatTint(a,b,angle,riser,v):legacyLowerSeatTint(a,b,angle,riser,v);
+    }
    }
    batch.c.push(...k.map(n=>n*shade));
   }
