@@ -101,11 +101,80 @@ export function buildMilitaryMuseumPortico({THREE,batch,keyFor,project,heightAt,
   sideWindows.push({side:east?'east':'west',width:w,height:h,sill,depth,closed:true,center:P(mid,sill+h*.5)});
   return true;
  }
- function edgeWalls(poly,low,top,kind,tint,skip=()=>false,sideDetail=false){
+ const frontDoors=[];
+ // Delso's 3 Jan 2015 front shows three dark closures. The side grilles
+ // use stacked arcuate wire. Only the centre has a smaller grille over
+ // the studded lower leaves. Push them into the face, not behind it.
+ function frontWall(a,b,low,top,kind,tint){
+  if([a,b].some(p=>Math.abs(cross(p)-DEPTH)>1e-5))return false;
+  const [l,h]=[a,b].sort((a,b)=>along(a)-along(b));
+  const u0=along(l),u1=along(h),p0=low(l),p1=low(h),ceil=top(l),sill=deck+.025,recess=.15;
+  if(u1-u0<span-.85||Math.abs(top(h)-ceil)>.01||sill<Math.max(p0,p1)+.04)return false;
+  const P=(u,y,v=0)=>{const a=pt(u,DEPTH+v);return [a.x,y,a.z];};
+  const below=u=>p0+(p1-p0)*(u-u0)/(u1-u0);
+  const defs=[{t:.22,w:.99,h:2.43,type:'side'},{t:.50,w:1.26,h:2.62,type:'centre'},{t:.78,w:1.13,h:2.54,type:'side'}];
+  const openings=defs.map(item=>({...item,lo:span*item.t-item.w/2,hi:span*item.t+item.w/2}));
+  if(openings[0].lo<u0+.12||openings.at(-1).hi>u1-.12||Math.max(...defs.map(x=>sill+x.h))>ceil-.30)return false;
+  const wall=[],jamb=[],plate=[],grilles=[],corners=[],studs=[];
+  const field=(out,a,b,al,ar,bl,br,v=0)=>face(out,P(b,ar,v),P(a,al,v),P(a,bl,v),P(b,br,v));
+  const safeQuad=(out,a,b,c,d,normal)=>{
+   const u=b.map((x,i)=>x-a[i]),v=c.map((x,i)=>x-a[i]);
+   const cross=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+   if(cross.reduce((d,x,i)=>d+x*normal[i],0)>0)face(out,a,b,c,d);else face(out,a,d,c,b);
+  };
+  let cursor=u0;
+  for(const def of openings){
+   const {lo,hi,h,type}=def,head=sill+h,centre=type==='centre';
+   field(wall,cursor,lo,below(cursor),below(lo),ceil,ceil);
+   field(wall,lo,hi,below(lo),below(hi),sill,sill);
+   field(wall,lo,hi,head,head,ceil,ceil);
+   for(const [u,sign] of [[lo,1],[hi,-1]])safeQuad(jamb,P(u,sill),P(u,sill,recess),P(u,head,recess),P(u,head),[tx*sign,0,tz*sign]);
+   safeQuad(jamb,P(lo,sill),P(hi,sill),P(hi,sill,recess),P(lo,sill,recess),[0,1,0]);
+   safeQuad(jamb,P(lo,head),P(lo,head,recess),P(hi,head,recess),P(hi,head),[0,-1,0]);
+   const frameDepth=recess-.033,gridBottom=centre?head-.67:sill+.045,mid=(lo+hi)/2;
+   field(plate,lo,hi,sill,sill,head,head,recess);
+   const bar=(out,a,b,y,h,v=frameDepth)=>field(out,a,b,y,y,y+h,y+h,v);
+   // Smooth jamb strip and rectangular perimeter, with a central upright
+   // pattern in the photograph. The plane behind each grille stays closed.
+   for(const u of [lo+.023,mid,hi-.029])bar(corners,u-.013,u+.013,sill,head-sill);
+   bar(corners,lo,hi,head-.034,.030);
+   bar(corners,lo,hi,sill+.012,.025);
+   if(centre)bar(corners,lo,hi,gridBottom-.027,.042);
+   if(detail==='full'){
+    const a=lo+.034,b=hi-.034,top=head-.047,r=.095,stepY=.105,band=.012;
+    function segment(x,y,u,v){
+     const n=Math.hypot(u-x,v-y),dx=(v-y)*band/n,dz=(x-u)*band/n;
+     const w=frameDepth-.004,q=(a,b)=>P(a,b,w);
+     safeQuad(grilles,q(x-dx,y-dz),q(u-dx,v-dz),q(u+dx,v+dz),q(x+dx,y+dz),[tz,0,-tx]);
+    }
+    for(let row=0;gridBottom+row*stepY+r<top;row++)for(let u=a+(row%2)*r;u+2*r<=b+.005;u+=2*r){
+     const arc=t=>[u+r-r*Math.cos(t),gridBottom+row*stepY+.114*Math.sin(t)];
+     for(let k=0;k<6;k++){const [x,y]=arc(k*Math.PI/6),[v,z]=arc((k+1)*Math.PI/6);segment(x,y,v,z);}
+    }
+    if(centre){
+     for(let i=1;i<=6;i++)for(let j=1;j<=6;j++){
+      const u=lo+(hi-lo)*i/7,y=sill+(gridBottom-sill)*j/7,d=.021,v=frameDepth-.008;
+      if(Math.abs(u-mid)>.08)safeQuad(studs,P(u-d,y,v),P(u,y+d,v),P(u+d,y,v),P(u,y-d,v),[tz,0,-tx]);
+     }
+    }
+   }
+   cursor=hi;
+   frontDoors.push({type,lo,hi,sill,head,depth:recess,closed:true,center:P(mid,(sill+head)*.5)});
+  }
+  field(wall,cursor,u1,below(cursor),below(u1),ceil,ceil);
+  batch.raw(K(kind),wall,tint);
+  batch.raw(K('ashlar'),jamb,.77);
+  batch.raw(K('gate-timber'),plate,.52);
+  batch.raw(K('metal'),corners,.67);
+  if(grilles.length)batch.raw(K('metal'),grilles,.90);
+  if(studs.length)batch.raw(K('worn-ashlar'),studs,.77);
+  return true;
+ }
+ function edgeWalls(poly,low,top,kind,tint,skip=()=>false,sideDetail=false,frontDetail=false){
   const winding=area(poly)>0,pos=[];
   for(let i=0;i<poly.length;i++){
    const a=poly[i],b=poly[(i+1)%poly.length];
-   if(skip(a,b)||sideDetail&&windowWall(a,b,low,top,kind,tint,winding))continue;
+   if(skip(a,b)||(frontDetail&&frontWall(a,b,low,top,kind,tint))||(sideDetail&&windowWall(a,b,low,top,kind,tint,winding)))continue;
    if(winding)face(pos,v(b,low(b)),v(a,low(a)),v(a,top(a)),v(b,top(b)));
    else face(pos,v(a,low(a)),v(b,low(b)),v(b,top(b)),v(a,top(a)));
   }
@@ -118,7 +187,7 @@ export function buildMilitaryMuseumPortico({THREE,batch,keyFor,project,heightAt,
   capPoly(half,roofY,'tile',side>0?.83:.79);
   edgeWalls(half,()=>eave,roofY,'ashlar',.88,(a,b)=>Math.abs(cross(a)-roofRidge)<1e-5&&Math.abs(cross(b)-roofRidge)<1e-5);
  }
- edgeWalls(body,p=>Math.min(base,heightAt(p.x,p.z)-.20),()=>eave,'stone',.92,()=>false,true);
+ edgeWalls(body,p=>Math.min(base,heightAt(p.x,p.z)-.20),()=>eave,'stone',.92,()=>false,true,true);
  edgeWalls(porch,p=>Math.min(base-.06,heightAt(p.x,p.z)-.17),()=>deck,'ashlar',.87,(a,b)=>[a,b].every(p=>Math.abs(cross(p)-DEPTH)<.00001));
  capPoly(porch,()=>deck,'paving',.90);
  edgeWalls(porch,()=>cap,()=>eave,'ashlar',.93,(a,b)=>[a,b].every(p=>Math.abs(cross(p)-DEPTH)<.00001));
@@ -159,10 +228,10 @@ export function buildMilitaryMuseumPortico({THREE,batch,keyFor,project,heightAt,
  }
  // Dark panels read from the photograph, not doors that open into an
  // assumed interior. Their side reveals are kept inside the fitted lip.
- for(const t of [.22,.50,.78])boxAt('gate-timber',span*t,DEPTH-.021,deck+1.23,.83,2.38,.043,.55);
+ if(!frontDoors.length)for(const t of [.22,.50,.78])boxAt('gate-timber',span*t,DEPTH-.021,deck+1.23,.83,2.38,.043,.55);
  return {base,top:eave+rise,eaveHeight:eave,terrainMaximum,period:'modern',polygon:poly,
   roof:{type:'pitched',ridgeHeight:eave+rise,portico:'flat',porticoDepth:DEPTH,columnCount:columns.length,
   source:'ICV 2025; dated photographs 2014/2020; press photo May 2026',elevation:'visual-estimate'},
-  portico:{columns,porch,physicalAccess:false,openBays:columns.length-1,sideWindows}
+  portico:{columns,porch,physicalAccess:false,openBays:columns.length-1,sideWindows,frontDoors}
  };
 }

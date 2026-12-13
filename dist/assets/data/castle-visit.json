@@ -342,7 +342,7 @@
         }
       ],
       "lookFor": "Fíjate en el portón oscuro al aire libre, entre un pretil bajo y una fábrica más alta. El antiguo Museo Militar y los restos de la basílica quedan hacia la Plaza de Armas. Mira el antiguo museo: entre las seis columnas se ve el fondo del porche. El tejado inclinado empieza detrás de su cubierta plana.",
-      "modelNote": "Esta visualización distingue las puertas de distintas épocas. El portón reproduce lo visible en mayo de 2025, con cotas estimadas. No indica si el paso está abierto en la actualidad. El Museo Militar distingue seis columnas bajo su cubierta plana, un pórtico al aire libre y el cuerpo de teja detrás. La huella y las alturas de referencia de la maqueta se conservan; el fondo del porche y detalles de las basas son aproximaciones. No se representa acceso a la sala. Las dependencias contiguas son otro cuerpo: se distinguen dos portadas con remate triangular y dos ventanas con rejas, según las vistas de 2014. La ortofoto de 2025 sitúa la huella, no fecha los vanos; ambos accesos se muestran cerrados en la maqueta. No se modifica la cubierta.",
+      "modelNote": "Esta visualización distingue las puertas de distintas épocas. El portón reproduce lo visible en mayo de 2025, con cotas estimadas. No indica si el paso está abierto en la actualidad. El Museo Militar distingue seis columnas bajo su cubierta plana, un pórtico al aire libre y el cuerpo de teja detrás. La huella y las alturas de referencia de la maqueta se conservan; el fondo del porche y detalles de las basas son aproximaciones. No se representa acceso a la sala. Las dependencias contiguas son otro cuerpo: se distinguen dos portadas con remate triangular y dos ventanas con rejas, según las vistas de 2014. La ortofoto de 2025 sitúa la huella, no fecha los vanos; ambos accesos se muestran cerrados en la maqueta. No se modifica la cubierta. Bajo el pórtico del Museo Militar, los tres cierres quedan retranqueados. Los dos laterales tienen reja de arcos pequeños superpuestos; el central distingue la reja superior y las hojas oscuras con clavos. El despiece es interpretativo: no se recrean el interior, el cartel exento ni la futura rehabilitación.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -477,9 +477,25 @@
             "alt": "Antiguo Museo Militar visto en oblicuo: porche de columnas a la derecha, cuerpo de piedra con frontón y cubiertas de teja a la izquierda.",
             "caption": "La foto de 2014 distingue el porche plano del tejado inclinado y el anexo. No es el Centro de Visitantes de Estudiantes ni el Antiquarium.",
             "adaptation": "Conversión a WebP de 1110 × 740, sin recorte. Se mantiene la licencia."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/museo-militar-cierres-portico-visores.webp",
+            "width": 1072,
+            "height": 610,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "13 de diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-museo-militar-cierres-portico.md",
+            "alt": "Las tres placas lisas del pórtico se convierten en cierres retranqueados; a ambos lados hay rejas y el centro luce un paño superior de arcos sobre dos hojas.",
+            "caption": "El cierre central muestra una reja superior y dos hojas oscuras con clavos, bajo la misma cubierta. Los cierres siguen sin abrirse. Comparación desde el mismo punto."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Por dentro del pórtico · postal de la primera mitad del siglo XX",
+            "url": "https://www.man.es/man/en/dam/jcr%3A2af29bca-7dbf-405c-8896-b59669f1a389/man-bol-2017-35-257.pdf#page=2",
+            "note": "Emilia Hernández Hervás, Boletín del Museo Arqueológico Nacional 35 (2017), p. 2429, fig. 1. Se ven las rejas en el muro y las piezas arqueológicas que se exhibían en el pórtico. No es el montaje actual ni la sala interior."
+          },
           {
             "label": "Ver la reja del costado oeste desde el suelo",
             "url": "https://s0.wklcdn.com/image_203/6119967/199636720/122628315.700x525.jpg",
