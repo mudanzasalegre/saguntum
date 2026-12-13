@@ -1,3 +1,4 @@
+import {appendTelegraphNorthSight} from './castle-telegraph-north-sight.js';
 import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,appendDosMayoUpperBlocks} from './castle-dos-mayo-tapia-clara.js';
 import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins} from './castle-telegraph-north-lintel.js';
 import {matchMuseumAnnexWall,buildMuseumAnnexWall} from "./castle-museo-militar-anexo.js";
@@ -524,7 +525,10 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    // East and west faces are solid. The narrow cap is irregular, not crenellated.
    box(key,side*(half-thick/2),bodyHeight/2,0,thick,bodyHeight,5.7);
    const z=side*(half-thick/2),opening=1.02,leg=(5.7-opening)/2;
-   for(const sign of[-1,1])box(key,sign*(opening+leg)/2,bodyHeight/2,z,leg,bodyHeight,thick);
+   for(const sign of[-1,1]){
+    if(side===-1&&sign===1)appendTelegraphNorthSight({batch,stone:key,brick,p,base,half,thick,opening,height:bodyHeight});
+    else box(key,sign*(opening+leg)/2,bodyHeight/2,z,leg,bodyHeight,thick);
+   }
    box(key,0,.075,z,opening,.15,thick);
    box(key,0,(2.24+3.68)/2,z,opening,3.68-2.24,thick);
    // The upper opening is a small square, rather than an invented balcony.
