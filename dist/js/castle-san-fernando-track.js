@@ -11,6 +11,45 @@ export function isSanFernandoTrack(road,k){
  if(String(road.id)!==s.road||!a||!b)return false;
  return a.every((v,i)=>Math.abs(v-s.from[i])<1e-8)&&b.every((v,i)=>Math.abs(v-s.to[i])<1e-8);
 }
+
+// Low edging follows the already draped road, and does not change its walk
+// surface or terrain. The dark rims are visible in 2025 and 2026 photographs;
+// height/width are visual approximations, not measured construction levels.
+export const SAN_FERNANDO_EDGING=Object.freeze({reveal:.044,halfWidth:.016});
+export function sanFernandoEdging(p,uv,width){
+ const out=[],tex=[],eps=1e-8,half=SAN_FERNANDO_EDGING.halfWidth/width,up=SAN_FERNANDO_EDGING.reveal;
+ if(!Number.isFinite(half)||half<=0||half>.08||p.length%9||uv.length!==p.length/3*2)return {positions:out,uv:tex};
+ const at=i=>[p[i*3],p[i*3+1],p[i*3+2],uv[i*2],uv[i*2+1]];
+ const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+ function clip(poly,value,dir){
+  const res=[];
+  for(let i=0;i<poly.length;i++){
+   const a=poly[i],b=poly[(i+1)%poly.length],d=(a[4]-value)*dir,e=(b[4]-value)*dir;
+   if(d>=-eps)res.push(a);
+   if((d>eps&&e< -eps)||(d< -eps&&e>eps)){const v=lerp(a,b,d/(d-e));v[4]=value;res.push(v);}
+  }
+  return res;
+ }
+ function tri(a,b,c,ha,hb,hc){
+  const dx=b[0]-a[0],dy=b[1]+hb-a[1]-ha,dz=b[2]-a[2],ex=c[0]-a[0],ey=c[1]+hc-a[1]-ha,ez=c[2]-a[2];
+  if(Math.hypot(dy*ez-dz*ey,dz*ex-dx*ez,dx*ey-dy*ex)<1e-10)return;
+  for(const [v,h] of [[a,ha],[b,hb],[c,hc]]){out.push(v[0],v[1]+h,v[2]);tex.push(v[3],v[4]);}
+ }
+ for(const edge of [SAN_FERNANDO_TRACK.edgeSouth,SAN_FERNANDO_TRACK.edgeNorth]){
+  const lo=edge-half,hi=edge+half;
+  for(let i=0;i<p.length/3;i+=3){
+   const poly=clip(clip([at(i),at(i+1),at(i+2)],lo,1),hi,-1);
+   if(poly.length<3)continue;
+   for(let j=1;j<poly.length-1;j++)tri(poly[0],poly[j],poly[j+1],up,up,up);
+   for(let j=0;j<poly.length;j++){
+    const a=poly[j],b=poly[(j+1)%poly.length];
+    if(![lo,hi].some(value=>Math.abs(a[4]-value)<eps&&Math.abs(b[4]-value)<eps))continue;
+    tri(b,a,a,up,up,0);tri(b,a,b,up,0,0);
+   }
+  }
+ }
+ return {positions:out,uv:tex};
+}
 export function appendSanFernandoTrack({THREE,batch,key,p,a,b,width,tint}){
  if(!p.length)return;
  const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz),u=[],s=SAN_FERNANDO_TRACK;
@@ -22,6 +61,12 @@ export function appendSanFernandoTrack({THREE,batch,key,p,a,b,width,tint}){
  g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
  g.setAttribute('castleSurfaceUv',new THREE.Float32BufferAttribute(u,2));
  g.computeVertexNormals();batch.geometry(key,g,new THREE.Matrix4(),tint);g.dispose();
+ const edge=sanFernandoEdging(p,u,width);
+ if(!edge.positions.length)return;
+ const e=new THREE.BufferGeometry();
+ e.setAttribute('position',new THREE.Float32BufferAttribute(edge.positions,3));
+ e.setAttribute('castleSurfaceUv',new THREE.Float32BufferAttribute(edge.uv,2));
+ e.computeVertexNormals();batch.geometry(key,e,new THREE.Matrix4(),tint*.96);e.dispose();
 }
 export function makeSanFernandoTrackTexture(THREE){
  const N=512,K=256,C=98,R=124,s=SAN_FERNANDO_TRACK,im=new Uint8Array(N*K*4);

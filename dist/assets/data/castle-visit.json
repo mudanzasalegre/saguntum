@@ -2962,6 +2962,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/castle/fotos/san-fernando-bordes-grava-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-san-fernando-bordes-grava.md",
+            "alt": "Las dos orillas oscuras del camino de grava de San Fernando tienen ahora relieve sobre el firme, visto en dos encuadres de la maqueta.",
+            "caption": "Los rebordes longitudinales siguen el desnivel del firme existente. La altura es ilustrativa; no se presenta como medida de obra ni se añaden los travesaños no localizados."
+          },
+          {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/san-fernando-muro-norte-visores.webp",
             "width": 1072,
@@ -2975,6 +2986,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Distinguir el acabado ejecutado del previsto · Ayuntamiento, noviembre de 2025",
+            "url": "https://aytosagunto.es/es/actualidad/2025-11-10-el-ayuntamiento-de-sagunto-pide-que-se-finalicen-las-obras-en-el-castillo-conforme-a-lo-establecido-en-la-autorizacion-patrimonial-y-arqueologica/",
+            "note": "El informe municipal distingue los bastidores revestidos y la grava ejecutada de los materiales del proyecto. No aporta altura ni posición exacta de cada junta de San Fernando."
+          },
           {
             "label": "Ver la mampostería desde la plaza · 19 de julio de 2025",
             "url": "https://s1.wklcdn.com/image_3/108287/230178533/137774980.700x525.jpg",
