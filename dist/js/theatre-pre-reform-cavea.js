@@ -103,24 +103,46 @@ function legacyCaveaStone(){
  const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;
  t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4;return t;
 }
+// The lowest documented treads are visually flatter and their exposed
+// leading stone is more uneven in brightness than a continuous pale rim.
+// Use coarse, broken patches only in the first seats, not a reconstruction
+// of their precise repaired sections or a measured colour survey.
+export function legacyLowerSeatTint(r0,r1,angle,riser,localV){
+ if(r0<11.03||r1>15.65001)return [1,1,1];
+ const distance=Math.abs(angle-Math.PI/2);
+ const weight=1-T.MathUtils.smoothstep(distance,.45,.95);
+ if(!weight)return [1,1,1];
+ const phase=angle*11+r0*.52;
+ const joint=.5+.3*Math.sin(phase*1.78)+.2*Math.sin(phase*4.29+.6);
+ const patches=T.MathUtils.smoothstep(joint,.34,.72);
+ const lip=(1-T.MathUtils.smoothstep(localV,.07,.45))*.06;
+ const tone=riser?(.87+.16*patches):(.91+.15*patches+lip*patches);
+ // Keep neutral rather than assigning a stone quarry or a historic paint.
+ return [1+weight*(tone-.012-1),1+weight*(tone+.012-1),1+weight*(tone+.033-1)];
+}
 function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false,edgeHeight=y1+.12,tone=1,seatBand=null}={}){
  const q=(r,y,a)=>[Math.cos(a)*(r+warp(a,r)),y,Math.sin(a)*(r+warp(a,r))];
  const put=(a,b,c,shade,riser)=>{
-  batch.p.push(...a,...b,...c);for(let i=0;i<3;i++)batch.c.push(shade,shade,shade);
-  if(batch.u)for(const [x,y,z]of[a,b,c]){
-   const depth=riser?y-y0:Math.hypot(x,z)-r0,span=LEGACY_CAVEA_FINISH.depth;
-   const width=riser?y1-y0:r1-r0+.26;
-   const phase=NOISE(band,riser?1:0,32)*Math.max(0,span-width-.08);
-   const angle=Math.atan2(z,x);
-   // Key the worn lip to the beginning of each actual tread, not to the
-   // subsegments split at aisle ends. Only the UVs change.
-   const top=!riser&&seatBand;
-   const start=top?seatBand[0]:r0;
-   const distance=top?Math.hypot(x,z)/(1+warp(angle,1))-start:depth+phase;
-   const height=top?seatBand[1]-start:span;
-   const v=T.MathUtils.clamp(distance/height,0,1);
-   batch.u.push(angle*start/LEGACY_CAVEA_FINISH.width+band*.271,
-    (riser?.018:.518)+v*.464);
+  batch.p.push(...a,...b,...c);
+  for(const [x,y,z]of[a,b,c]){
+   let k=[1,1,1];
+   if(batch.u){
+    const depth=riser?y-y0:Math.hypot(x,z)-r0,span=LEGACY_CAVEA_FINISH.depth;
+    const width=riser?y1-y0:r1-r0+.26;
+    const phase=NOISE(band,riser?1:0,32)*Math.max(0,span-width-.08);
+    const angle=Math.atan2(z,x);
+    // Keep the existing UVs and the rough outer wall unaffected. The lip
+    // tint is keyed to the actual tread before the split at aisle ends.
+    const top=!riser&&seatBand;
+    const start=top?seatBand[0]:r0;
+    const distance=top?Math.hypot(x,z)/(1+warp(angle,1))-start:depth+phase;
+    const height=top?seatBand[1]-start:span;
+    const v=T.MathUtils.clamp(distance/height,0,1);
+    batch.u.push(angle*start/LEGACY_CAVEA_FINISH.width+band*.271,
+     (riser?.018:.518)+v*.464);
+    if(seatBand)k=legacyLowerSeatTint(seatBand[0],seatBand[1],angle,riser,v);
+   }
+   batch.c.push(...k.map(n=>n*shade));
   }
  };
  const quad=(a,b,c,d,shade,riser=false)=>{put(a,b,c,shade,riser);put(a,c,d,shade,riser);};

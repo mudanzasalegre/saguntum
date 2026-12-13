@@ -890,6 +890,48 @@
             "note": "Dos fotografías publicadas en 1979. Se aprecian el canto gastado de los peldaños y los huecos de los muros altos. El encuadre frontal no identifica todos los recorridos ni fecha cada reparación."
           }
         ]
+      },
+      "historicalGallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/ima-cavea-piedra-preobra-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-ima-cavea-piedra-preobra.md",
+            "alt": "Las primeras filas del Teatro antes de la reforma. Distintos tonos y bordes desgastados rompen la uniformidad de los peldaños bajos.",
+            "caption": "Comparativa de «Antes de la reforma». Se diferencian las caras más oscuras y las manchas claras en las primeras filas. El acabado es interpretativo; el perfil de las gradas no se cambia."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/cavea-1969-villafruela.webp",
+            "width": 925,
+            "height": 612,
+            "kind": "archive",
+            "author": "Daniel VILLAFRUELA",
+            "dateLabel": "septiembre de 1969",
+            "alt": "Cávea descarnada, sendas entre filas y vanos que abren al graderío.",
+            "caption": "Antes de las obras de Grassi y Portaceli, pero no antes de todas las restauraciones. El nombre del archivo dice «amphithéâtre»; es un teatro.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "La cávea baja desde oriente · Almagro, publicado en 1979",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=17",
+            "note": "Lámina II. Se distingue el escalonamiento no uniforme de las filas más próximas al suelo. La fotografía es en blanco y negro y no fija los colores ni las cotas."
+          },
+          {
+            "label": "Dos vistas del graderío desde el escenario · Almagro",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "note": "Lámina IV. Sirve para contrastar la relación entre las primeras filas y el resto de la cávea, no para contar juntas o atribuirlas a una fase romana."
+          }
+        ]
       }
     },
     {
