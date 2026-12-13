@@ -1552,6 +1552,11 @@
             "label": "Otra época: consolidación de pilares y bóvedas · 1933",
             "url": "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20",
             "note": "Arquitectura, revista del COAM, n.º 172, p. 213. Dos vistas de la infraestructura documentan otro frente de obra; no se usan para datar ni situar las dos bocas de la cávea de esta lámina."
+          },
+          {
+            "label": "Ver restauraciones de galerías antes de 1990 · imágenes publicadas en 1988",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/315_102_Un_nuevo_proyecto_de_restauracion_del_teatro_de_Sagunto-23.pdf#page=6",
+            "note": "Miguel Hernández Esteban, Arse 23, pp. 108–109. Se ven fábrica, bóveda y pasos a distinto nivel; ni la toma ni el tramo concreto están fechados o identificados."
           }
         ]
       }
@@ -2020,6 +2025,40 @@
             "label": "Ladrillo, remate gris y peldaños del escenario",
             "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjc5h3RrzANzDRH3AdAw4vMbrU_NSn_qRPcWwYchEcD39TUO6tryj8R_6MOfhocFBrVbqoaavMU-CMxzSRnjePrzHBPMhAALpCNbdJlpgQNCYEOmyCLwELB5CsMdIQSJ_EjznOeNWusgfUgcv44Xt_9gpjqq4w_kUAsMFICEOrHXIjfnLgcsM7tVGRcsl8/s4000/543-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
             "note": "Recorriendo Europa, publicación de junio de 2026. La toma no está fechada en el pie. El recorte de Pieter van Everdingen de 2020, en esta misma galería, permite contrastar los dos huecos."
+          }
+        ]
+      },
+      "historicalGallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-baranda-escena-visores.webp",
+            "width": 1072,
+            "height": 704,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · detalle de antes de 1990",
+            "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
+            "alt": "Dos vistas del tablero histórico. A la derecha aparece una baranda de perfiles finos y diagonales cruzadas en el borde trasero.",
+            "caption": "Baranda ligera en el borde posterior de la plataforma de 1970, visible en dos fotos anteriores a las obras. La altura, el reparto de los vanos y el tono son interpretativos. No se dibujan retornos ni se presume que fuera permanente.",
+            "adaptation": "Comparativa del modelo común del Atlas y del Simulador, aislado para ver el detalle. No reproduce las fotos de archivo."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Baranda trasera de la plataforma · foto del dossier de visita",
+            "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
+            "note": "Universitat de València, dossier de visita, p. 6. Vista alta en blanco y negro, anterior a 1990; se distingue el riel al borde del tablero claro. Fecha exacta y autor de la toma no indicados."
+          },
+          {
+            "label": "Diagonales de la baranda · vista en color anterior a las obras",
+            "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
+            "note": "Memoria Prósopon 2007, p. 82: el encuadre deja ver el arriostramiento. No fecha la toma, ni demuestra si la baranda era fija, temporal o de todo el perímetro. Original enlazado, no reproducido."
+          },
+          {
+            "label": "No confundir la plataforma con un decorado · testimonio de 1988",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/315_102_Un_nuevo_proyecto_de_restauracion_del_teatro_de_Sagunto-23.pdf#page=3",
+            "note": "Miguel Hernández Esteban, Arse 23 (1988), p. 105. Describe como decorado temporal lo que aparece en una fotografía de Levante del 29 de octubre de 1987. No se usa esa escena como base del modelo."
           }
         ]
       }
@@ -2633,6 +2672,27 @@
             "label": "Ver el escalonamiento de los cuerpos del teatro en el alzado oeste",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/8d68aef5-4156-4633-9a89-fd03ab025fc5_670.jpg",
             "note": "Grassi y Portaceli, alzado del proyecto conservado por La Casa de la Arquitectura. Permite distinguir volúmenes del retorno; no mide la escalera fotografiada."
+          }
+        ]
+      },
+      "historicalGallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Situar el museo de 1952 junto al Teatro · vista histórica",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/0605b555-9fb5-410d-9fe7-096d2c8677e4/content#page=52",
+            "note": "Melissa Molina Soria, UPV (2020), fig. 30 de la p. 52: la flecha señala el museo adosado, no el Museo Militar del Castillo (figura anterior). La fecha de la foto no está consignada."
+          },
+          {
+            "label": "Fachada y entrada del antiguo museo · fotografía publicada en 1984",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=7",
+            "note": "Emilio Llueca Úbeda, Arse 19, p. 42. Al pie de la fachada se ven coches y marcas del pavimento. No se dan su trazado completo, permanencia ni cotas."
+          },
+          {
+            "label": "Qué eliminó la intervención y dónde estaba el museo · memoria de los arquitectos",
+            "url": "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6",
+            "note": "La memoria lo sitúa junto a la torre este y separa ese derribo de las actuaciones en la torre oeste. No convierte las plantas de proyecto en un levantamiento de los accesos del museo."
           }
         ]
       }
