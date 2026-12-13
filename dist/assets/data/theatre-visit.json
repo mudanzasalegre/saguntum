@@ -2038,7 +2038,7 @@
         }
       ],
       "lookFor": "Distingue las tres exedras bajas, los dos pilares principales y las galerías del fondo. Sobre la galería, localiza los grupos de fragmentos expuestos; compara su escala con las columnas exentas y con la altura del cuerpo escénico. Mira hacia arriba: entre los perfiles de madera se distingue una celosía metálica fina que corre paralela al frente del escenario. Mira también en la otra dirección: unas parejas de perfiles oscuros cruzan la trama de madera siguiendo la pendiente. Detrás de la columna, fíjate en cómo los postes más gruesos separan los tramos de barrotes de la galería alta. Mira las dos filas del conjunto de piezas de la derecha: la baja acaba antes de la última puerta.",
-      "modelNote": "El alzado contemporáneo se apoya en las plantas, secciones y fotografías del proyecto. Se muestran cuatro grupos de piezas en la pared y dos columnas del montaje expositivo. Se afinan los contornos cuando se distinguen en fotos, sin reproducir inscripciones ni completar una decoración romana. La columna fotografiada se distingue por un pedestal de dos hiladas grises, los empalmes claros del fuste y el bloque de unión central. El montaje es contemporáneo; las proporciones menores no son cotas medidas. La cara inferior de la cubierta distingue el entramado oscuro y las líneas de madera, tomando como referencia dos vistas interiores. Las dos direcciones se distinguen en fotos frontales y oblicuas; la sección, el paso y los anclajes no se han medido. No cambia la cubierta por fuera ni el modelo anterior a 1990. Los dos perfiles horizontales de cada hueco grande se muestran en el lado de la escena. Su sección y profundidad son orientativas. No se cierran los vanos ni se tocan las ranuras bajo la cubierta. El acabado gris diferencia los retornos del vano lateral próximo a la columna montada. Se aplica a las caras existentes y no se atribuye ese acabado a las otras dos exedras. La barandilla de la galería alta muestra ahora postes de tramo, barrotes más finos y un perfil inferior, como se ve en las fotos del proyecto. El paso y la sección de esas piezas son estimaciones visuales; no cambia el balcón ni se afirma que la galería pueda visitarse. En la galería baja (+5,60 del proyecto), los dos tramos de baranda distinguen varillas finas y postes, sin unirlos sobre el hueco central ni alterar el tablero o los escalones. El grupo del extremo derecho, mirando desde el graderío, distingue cuatro piezas arriba y dos abajo, a la izquierda de la última puerta. Se modela el contorno visible, no la talla ni el sistema de anclaje. El centro de la galería alta (+8,30) es un paño ciego, conforme a la planta y a las vistas desde el graderío. Se conservan las ocho puertas laterales modeladas, la ventana superior y el gran paso inferior; no se modifican barandas ni recorridos.",
+      "modelNote": "El alzado contemporáneo se apoya en las plantas, secciones y fotografías del proyecto. Se muestran cuatro grupos de piezas en la pared y dos columnas del montaje expositivo. Se afinan los contornos cuando se distinguen en fotos, sin reproducir inscripciones ni completar una decoración romana. La columna fotografiada se distingue por un pedestal de dos hiladas grises, los empalmes claros del fuste y el bloque de unión central. El montaje es contemporáneo; las proporciones menores no son cotas medidas. La cara inferior de la cubierta distingue el entramado oscuro y las líneas de madera, tomando como referencia dos vistas interiores. Las dos direcciones se distinguen en fotos frontales y oblicuas; la sección, el paso y los anclajes no se han medido. No cambia la cubierta por fuera ni el modelo anterior a 1990. Los dos perfiles horizontales de cada hueco grande se muestran en el lado de la escena. Su sección y profundidad son orientativas. No se cierran los vanos ni se tocan las ranuras bajo la cubierta. El acabado gris diferencia los retornos del vano lateral próximo a la columna montada. Se aplica a las caras existentes y no se atribuye ese acabado a las otras dos exedras. La barandilla de la galería alta muestra ahora postes de tramo, barrotes más finos y un perfil inferior, como se ve en las fotos del proyecto. El paso y la sección de esas piezas son estimaciones visuales; no cambia el balcón ni se afirma que la galería pueda visitarse. En la galería baja (+5,60 del proyecto), los dos tramos de baranda distinguen varillas finas y postes, sin unirlos sobre el hueco central ni alterar el tablero o los escalones. El grupo del extremo derecho, mirando desde el graderío, distingue cuatro piezas arriba y dos abajo, a la izquierda de la última puerta. Se modela el contorno visible, no la talla ni el sistema de anclaje. El centro de la galería alta (+8,30) es un paño ciego, conforme a la planta y a las vistas desde el graderío. Se conservan las ocho puertas laterales modeladas, la ventana superior y el gran paso inferior; no se modifican barandas ni recorridos. El tramo bajo de piedra junto a la columna se lee como un resto continuo con dos niveles y un ligero escalón entre ellos. El despiece y la posición se interpretan en la huella ya modelada; no se cambia la columna ni sus apoyos.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-decoracion-2022",
@@ -2067,6 +2067,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/escena-piedra-junto-columna-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-escena-piedra-junto-columna.md",
+            "alt": "Antes y después del tramo bajo junto a la columna. Los bloques sueltos del modelo dan paso a dos niveles de mampostería irregular.",
+            "caption": "Encuadres del modelo, no fotos: el murete bajo se distingue de la columna y de su pedestal. No se toca la tarima."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/frente-galeria-eje-visores.webp",
             "width": 1072,
@@ -2145,6 +2156,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Resto de piedra junto a la columna, en primer plano",
+            "url": "https://commons.wikimedia.org/wiki/File:Detall_de_l%27escenari_del_teatre_rom%C3%A0_de_Sagunt.JPG",
+            "note": "Joanbanjo, 8 de enero de 2011. Se distinguen dos niveles de mampostería, juntas irregulares y piezas ocres junto a los bloques grises del pedestal. El despiece del modelo no copia la foto."
+          },
           {
             "label": "El centro ciego de la galería · planta +8,30",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/7b051d08-0a53-4aad-83ed-5e3f85e8e397.jpg",

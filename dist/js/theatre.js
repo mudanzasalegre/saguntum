@@ -1,3 +1,4 @@
+import {appendStageStoneBesideColumn} from './theatre-stage-stone-by-column.js';
 import {RIGHT_DISPLAY,appendRightScenicDisplay} from './theatre-scenic-display-right.js';
 import {appendWestScenicTubes} from './theatre-west-scenic-tubes.js';
 import {appendTheatreOrchestraGrates} from './theatre-orchestra-grates.js';
@@ -575,7 +576,10 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  }
  for(const x of[-8.22,8.22])b.box(K('frons-scaenae','contemporary','brick'),x,10.35,-10.45,1.55,18.3,1.65);
  // Small, uneven remains stay distinct from the contemporary curved shell.
- for(const x of[-20.1,10.65,19.9])for(let i=0;i<5;i++){const xx=x+(i-2)*.39,h=.42+noise(i+x)*.52;b.box(K('frons-scaenae','ancient','masonry'),xx,1.2+h/2,-9.02, .37,h,.70,0,.85+noise(xx)*.1);}
+ for(const x of[-20.1,10.65,19.9]){
+  if(x===10.65){appendStageStoneBesideColumn(b,K('frons-scaenae','ancient','masonry'));continue;}
+  for(let i=0;i<5;i++){const xx=x+(i-2)*.39,h=.42+noise(i+x)*.52;b.box(K('frons-scaenae','ancient','masonry'),xx,1.2+h/2,-9.02,.37,h,.70,0,.85+noise(xx)*.1);}
+ }
 
  const sceneKey=K('escena-posterior','contemporary','brick'),rearDoorXs=[-14.05,0,14.05];
  // All adjoining wall / roof caps end at +20.20. Partition their footprints
