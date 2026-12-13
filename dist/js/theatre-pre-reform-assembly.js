@@ -9,7 +9,7 @@ import {createPreReformTheatrePortals,legacyWestPortalGrade} from './theatre-pre
 import {createPreReformTheatreCavea,preReformCaveaProfile} from './theatre-pre-reform-cavea.js';
 import {caveaContactSurface} from './theatre-pre-reform-contact.js';
 import {createPreReformTheatreCrown} from './theatre-pre-reform-crown.js';
-import {createPreReformTheatreMuseum,PRE_REFORM_MUSEUM,legacyMuseumForecourt} from './theatre-pre-reform-museum.js';
+import {createPreReformTheatreMuseum,PRE_REFORM_MUSEUM,PRE_REFORM_MUSEUM_FRONT,museumFrontFrame,legacyMuseumForecourt} from './theatre-pre-reform-museum.js';
 
 const clamp=(x)=>Math.max(0,Math.min(1,x));
 const blend=(u)=>clamp(u)**2*(3-2*clamp(u));
@@ -79,10 +79,39 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
  });
  // Both viewers use the same oblique exterior camera at the former museum.
  // This authored view is not a walkable position or surveyed ground level.
- const museumFacadeView=()=>({
-  eye:sheet.localToWorld(new T.Vector3(11,-6.7,-38.5)),
-  target:sheet.localToWorld(new T.Vector3(-8.5,-8,-36.5)),
-  fov:48,physicalAccess:false
- });
+ const museumFacadeView=(viewport)=>{
+  const pose={eye:sheet.localToWorld(new T.Vector3(11,-6.7,-38.5)),
+   target:sheet.localToWorld(new T.Vector3(-8.5,-8,-36.5)),fov:48,physicalAccess:false};
+  if(!viewport)return pose; // Simulador keeps its own full-viewport fit.
+  const {width:w,height:h,frame}=viewport;
+  if(!(w>0&&h>0&&frame?.width>0&&frame?.height>0))return pose;
+  const near=PRE_REFORM_MUSEUM.approximateBase,top=PRE_REFORM_MUSEUM.approximateRoof;
+  const {terraceDepth,retainingDrop,railHeight}=PRE_REFORM_MUSEUM_FRONT,face=museumFrontFrame();
+  const corners=[0,face.width].flatMap(u=>[[u,near-retainingDrop,terraceDepth],
+   [u,near+railHeight,terraceDepth],[u,top,0]].map(p=>sheet.localToWorld(new T.Vector3(...face.point(...p)))));
+  const camera=new T.PerspectiveCamera(pose.fov,w/h,.12,25000);
+  camera.setViewOffset(w,h,frame.offsetX,frame.offsetY,w,h);
+  const xPad=Math.min(14,frame.width*.04),yPad=Math.min(12,frame.height*.06);
+  const ray=pose.eye.clone().sub(pose.target),baseTan=Math.tan(T.MathUtils.degToRad(pose.fov)/2);
+  // A narrow tablet panel can be only a fraction of the canvas. Prefer a
+  // modest zoom out before widening the lens, rather than crossing the ladera.
+  const dolly=k=>Math.min(k,1.8);
+  const lens=k=>Math.min(82,T.MathUtils.radToDeg(2*Math.atan(baseTan*k/dolly(k))));
+  const fits=k=>{
+   camera.position.copy(pose.target).addScaledVector(ray,dolly(k));
+   camera.fov=lens(k);camera.updateProjectionMatrix();camera.lookAt(pose.target);camera.updateMatrixWorld(true);
+   return corners.every(p=>{
+    const v=p.clone().project(camera),x=(v.x+1)*w/2,y=(1-v.y)*h/2;
+    return v.z>=-1&&v.z<=1&&x>=frame.left+xPad&&x<=frame.right-xPad&&y>=frame.top+yPad&&y<=frame.bottom-yPad;
+   });
+  };
+  if(fits(1))return pose;
+  let lo=1,hi=2;
+  while(hi<16&&!fits(hi))hi*=2;
+  if(!fits(hi))return pose;
+  for(let i=0;i<14;i++){const middle=(lo+hi)/2;if(fits(middle))hi=middle;else lo=middle;}
+  pose.eye.copy(pose.target).addScaledVector(ray,dolly(hi));pose.fov=lens(hi);
+  return pose;
+ };
  return {root,sheet,eastAditusView,westAditusView,museumFacadeView,drainPlan:theatreDrainagePlanView(sheet),sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
 }

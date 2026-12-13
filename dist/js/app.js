@@ -246,7 +246,7 @@ function focusEarlierTheatreView(id){
  if(id!=='section-d')sectionD.set(false);
  if(id!=='drain-plan')drainPlan.set(false);
  const d=id==='section-d'?sectionD.set(true):id==='drain-plan'?drainPlan.set(true):null;
- const frame=d??(id==='east-aditus'?eastAditusView():id==='west-aditus'?westAditusView():id==='museum'?museumFacadeView():id==='overview'?{eye:[-65,42,-60],target:[0,5,-3],fov:38}:null);
+ const frame=d??(id==='east-aditus'?eastAditusView():id==='west-aditus'?westAditusView():id==='museum'?museumFacadeView({width:innerWidth,height:innerHeight,frame:castleFrame()}):id==='overview'?{eye:[-65,42,-60],target:[0,5,-3],fov:38}:null);
  if(!frame)return;
  const target=frame.target.isVector3?frame.target:sheet.localToWorld(new THREE.Vector3(...frame.target));
  const eye=frame.eye.isVector3?frame.eye:sheet.localToWorld(new THREE.Vector3(...frame.eye));
