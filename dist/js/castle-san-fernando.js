@@ -1,3 +1,4 @@
+import {appendSanFernandoDividerSkin} from './castle-san-fernando-divider-skin.js';
 import {splitSanFernandoRamp} from './castle-san-fernando-rampa.js';
 import {buildSanFernandoTalud} from './castle-san-fernando-talud.js';
 import {shadeSanFernandoDoor,sanFernandoDoorBandTint} from './castle-san-fernando-door.js';
@@ -197,18 +198,20 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   const dividing=axisOf(dividingWall), dividerId='san-fernando-paso-estudiantes';
   const dividerBottom=(u,v,x,z)=>heightAt(x,z)-.34;
   const dividerTop=u=>Math.max(yAt(dividing,u,1),yAt(dividing,u,-1))+1.88;
+  let dividerStones=0;
   for(let i=1;i<dividing.at.length;i++){
     const start=dividing.at[i-1],end=dividing.at[i],n=Math.ceil((end-start)/2.8);
     for(let j=0;j<n;j++){
       const a=mix(start,end,j/n),b=mix(start,end,(j+1)/n);
       slab(dividing,key(dividerId,'east-masonry'),a,b,-.49,.52,dividerBottom,dividerTop,.87+(j%4)*.021,{batter:.14});
+      dividerStones+=appendSanFernandoDividerSkin({batch,axis:dividing,start:a,end:b,placement:position,bottom:dividerBottom,top:dividerTop,faceKey:key(dividerId,'east-render'),stoneKey:key(dividerId,'forum-stone'),stoneAltKey:key(dividerId,'refectorio-ashlar')});
       slab(dividing,key(dividerId,'worn-ashlar'),a,b,-.51,.54,dividerTop,u=>dividerTop(u)+.10,.84);
     }
   }
   const last=dividing.length;
   slab(dividing,key(dividerId,'east-masonry'),last-1.5,last+.0,-.77,.80,dividerBottom,u=>dividerTop(u)+.98,.91);
   slab(dividing,key(dividerId,'gate-brick'),last-.38,last,-.67,.69,u=>dividerTop(u)+.24,u=>dividerTop(u)+1.22,.82);
-  report.dividingWallM=dividing.length;
+  report.dividingWallM=dividing.length;report.dividerStones=dividerStones;
 
   // In the open yard the orthophoto shows a few short traces and a single
   // framed rectangle. Its use and the form below ground are undetermined.

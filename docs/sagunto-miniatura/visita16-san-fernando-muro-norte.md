@@ -1,0 +1,9 @@
+# Castillo · San Fernando · muro norte desde la plaza
+
+La [foto cercana de Alfredo Barberan, 19 de julio de 2025](https://s1.wklcdn.com/image_3/108287/230178533/137774980.700x525.jpg) muestra piedra irregular con juntas y zonas de mortero claro, con el escarpe de Ciudadela detrás. Su [otra toma desde el camino](https://s2.wklcdn.com/image_3/108287/230178533/137774981.400x300.jpg) y la [ortofoto ICV 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:25830&BBOX=733195,4395256,733405,4395360&WIDTH=1400&HEIGHT=693&FORMAT=image%2Fjpeg) sitúan el paño en el muro que separa San Fernando de Estudiantes; no en el camino de subida a Ciudadela ni en la muralla exterior. [Ruta y autor de las fotos](https://es.wikiloc.com/rutas-senderismo/paseo-por-sagunto-castillo-y-teatro-romano-barrio-judio-y-ermitas-de-la-localidad-230178521). Las fotos se enlazan, no se incorporan al repositorio.
+
+Se retoca únicamente la cara meridional de la parte larga del muro que mira al camino de la plaza. Quedan intactos los extremos, la abertura hacia Estudiantes, coronación, trazado, terreno y la cara opuesta. El relieve máximo del acabado es **3,4 cm de maqueta**. Los contornos, juntas y tonos describen la apariencia general de la foto, no son un inventario de piedras ni una cota levantada.
+
+[Comparación de la cara en los dos visores](../../dist/assets/visitas/castle/fotos/san-fernando-muro-norte-visores.webp), incorporada a la parada «San Fernando: vida de guarnición».
+
+Se contrastaron los módulos locales de Atlas y del Simulador con el mismo terreno: superficies nuevas idénticas en alta y baja, umbral y barandilla sin cambios, y 21 lotes existentes sin alterar. Galería de 25 paradas y carga de la imagen a 390 y 1040 px. No publicado en el Site.

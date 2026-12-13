@@ -2691,7 +2691,7 @@
         }
       ],
       "lookFor": "Localiza el portón verde al pie de la muralla y sigue con la vista el paso de ronda que discurre por encima. En el parapeto se distinguen merlones perforados por aspilleras.",
-      "modelNote": "La ortofoto sitúa los quiebros del muro y la horquilla. Las fotografías de la restauración guían la altura del parapeto y el aspecto de sus aspilleras. El LiDAR describe el suelo y la ladera. El borde superior de la rampa hacia la Ciudadela se lee más claro que la mampostería inferior, como en la fotografía de Ricsol. El acabado no añade bordillo ni modifica anchuras o pendientes. La grava fotografiada en la plaza es otra superficie. El tramo central junto al murete norte distingue grava gris y dos bordes oscuros sin alterar el firme del modelo. El ancho de la grava y los bordes son aproximados; no se extrapola a la rampa hacia la Ciudadela ni se acredita accesibilidad. El vano de servicio del baluarte occidental conserva la hoja verde cerrada. La franja superior oscura y las bandas horizontales siguen dos fotos de fecha no confirmada; no se han añadido huecos ni herrajes.",
+      "modelNote": "La ortofoto sitúa los quiebros del muro y la horquilla. Las fotografías de la restauración guían la altura del parapeto y el aspecto de sus aspilleras. El LiDAR describe el suelo y la ladera. El borde superior de la rampa hacia la Ciudadela se lee más claro que la mampostería inferior, como en la fotografía de Ricsol. El acabado no añade bordillo ni modifica anchuras o pendientes. La grava fotografiada en la plaza es otra superficie. El tramo central junto al murete norte distingue grava gris y dos bordes oscuros sin alterar el firme del modelo. El ancho de la grava y los bordes son aproximados; no se extrapola a la rampa hacia la Ciudadela ni se acredita accesibilidad. El vano de servicio del baluarte occidental conserva la hoja verde cerrada. La franja superior oscura y las bandas horizontales siguen dos fotos de fecha no confirmada; no se han añadido huecos ni herrajes. El tramo largo del muro que separa San Fernando y Estudiantes distingue la piedra irregular y el mortero claro del lado de la plaza. La fotografía no fija el despiece ni la elevación de cada piedra.",
       "sourceIds": [
         "plan-director-2000",
         "arse-guardia-2019",
@@ -2714,8 +2714,31 @@
       "nearLabel": "Ver la subida",
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/san-fernando-muro-norte-visores.webp",
+            "width": 1072,
+            "height": 681,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://s1.wklcdn.com/image_3/108287/230178533/137774980.700x525.jpg",
+            "alt": "Comparativa del paño norte desde la plaza. La versión revisada muestra piedras de contorno irregular entre el mortero más claro.",
+            "caption": "Cara del muro que da a San Fernando. En la foto de julio de 2025 se distingue la mampostería entre juntas claras. El despiece y el relieve son interpretativos; se conservan el paso, la planta y la coronación.",
+            "adaptation": "Dos encuadres de la malla aislada del Atlas y del Simulador, con el terreno de base. No se reproduce la foto."
+          }
+        ],
         "archiveLinks": [
+          {
+            "label": "Ver la mampostería desde la plaza · 19 de julio de 2025",
+            "url": "https://s1.wklcdn.com/image_3/108287/230178533/137774980.700x525.jpg",
+            "note": "Alfredo Barberan, segunda imagen del punto Plaza de San Fernando. El paño en primer término deja ver contraste entre piedra irregular y mortero; al fondo, escarpe de la Ciudadela."
+          },
+          {
+            "label": "Vista longitudinal del murete junto al camino · 19 de julio de 2025",
+            "url": "https://s2.wklcdn.com/image_3/108287/230178533/137774981.400x300.jpg",
+            "note": "Alfredo Barberan, tercera imagen del mismo punto, desde el otro sentido respecto al detalle. Contrasta el tramo junto al camino de grava; no da cotas ni despiece de todo el recinto."
+          },
           {
             "label": "Zócalos y camino de San Fernando · enero de 2018",
             "url": "https://s2.wklcdn.com/image_1/43512/21984216/13873910.400x300.jpg",
