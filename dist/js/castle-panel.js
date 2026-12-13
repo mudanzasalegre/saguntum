@@ -11,7 +11,7 @@ export const castlePeriodLabel = visitPeriodLabel;
 
 // Additive extension: the Antiquarium and other legacy galleries keep
 // their own renderer. New collections can mix photographers and dates.
-export function renderStopPhotoCollection(gallery) {
+export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
   const cleanPhoto = p => typeof p?.src === 'string' &&
     /^\.\/assets\/visitas\/[a-z0-9-]+\/fotos\/[a-z0-9-]+\.webp$/.test(p.src) &&
     Number.isInteger(p.width) && p.width > 0 && p.width <= 2400 &&
@@ -61,8 +61,8 @@ export function renderStopPhotoCollection(gallery) {
     (item.adaptation ? ' · ' + esc(item.adaptation) : '') + '</figcaption></figure>';
   const group=(title,rows)=>rows.length ? '<h3>' + title + '</h3>' + rows.map(photo).join('') : '';
   const diagrams=photos.filter(p=>p.kind==='diagram');
-  const title=diagrams.length?'Imágenes de esta parada':'Fotografías de esta parada';
-  return '<details class="visit-artifact-gallery visit-photo-collection"><summary><strong>'+title+'</strong>' +
+  const title=summaryLabel||(diagrams.length?'Imágenes de esta parada':'Fotografías de esta parada');
+  return '<details class="visit-artifact-gallery visit-photo-collection"><summary><strong>'+esc(title)+'</strong>' +
     (photos.length ? ' · ' + photos.length : '') + '</summary>' +
     study + exteriorStudy + constructiveStudy + group('Esquemas',diagrams) + group('Vistas documentales',photos.filter(p=>p.kind!=='archive'&&p.kind!=='diagram')) +
     group('Fotografía de archivo',photos.filter(p=>p.kind==='archive')) +
@@ -136,7 +136,13 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
     const featured=data.featuredRoute;
     const routeLink=featured&&stops.some(stop=>stop.id===featured.firstStop)?'<button class="secondary-button" data-castle-stop="'+esc(featured.firstStop)+'">'+esc(featured.label)+'</button>':'';
     const general = stops.filter(s => !regions.some(r => r.id === s.regionId));
-    return '<div class="castle-overview"><div class="castle-visit-actions"><button class="primary-button" data-castle-start>Iniciar visita</button><button class="secondary-button" data-castle-map>' + esc(mapLabel) + '</button>'+routeLink+'</div><p>' + esc(data.introduction) + '</p><div class="castle-stats"><div><strong>' + regions.length + '</strong><span>' + esc(regionsLabel) + '</span></div><div><strong>' + stops.length + '</strong><span>paradas</span></div><div><strong>' + visited.size + '/' + stops.length + '</strong><span>exploradas</span></div></div>' +
+    // Historical evidence belongs to the overview as well as the first stop.
+    // Opening the album must not visit a stop or move the camera.
+    const historicOverview = scope === 'theatre' && presentationMode === 'historical'
+      ? renderStopPhotoCollection(stops.find(s => s.id === 'teatro-conjunto')?.historicalGallery, {
+          summaryLabel: 'Imágenes del Teatro antes de la reforma'
+        }) : '';
+    return '<div class="castle-overview"><div class="castle-visit-actions"><button class="primary-button" data-castle-start>Iniciar visita</button><button class="secondary-button" data-castle-map>' + esc(mapLabel) + '</button>'+routeLink+'</div><p>' + esc(data.introduction) + '</p>' + historicOverview + '<div class="castle-stats"><div><strong>' + regions.length + '</strong><span>' + esc(regionsLabel) + '</span></div><div><strong>' + stops.length + '</strong><span>paradas</span></div><div><strong>' + visited.size + '/' + stops.length + '</strong><span>exploradas</span></div></div>' +
       (complete ? '<p class="castle-complete" role="status">Has llegado al final de la visita. Puedes volver a cualquier parada o consultar la cronología.</p>' : '') +
       '<p class="castle-route-note">Elige una parada o avanza a tu ritmo. Los saltos de cámara forman una visita virtual.</p></div>' +
       (general.length ? '<div class="castle-stop-list">' + general.map(s => stopButton(s, stops.indexOf(s))).join('') + '</div>' : '') +
