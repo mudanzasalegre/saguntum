@@ -1,3 +1,4 @@
+import {appendCuriaCheeks} from './castle-curia-stair-cheeks.js';
 import {addTabernaeLowTraces} from './castle-forum-tabernae-traces.js';
 import {buildTempleDryStoneCrown} from './castle-temple-dry-stone.js';
 
@@ -218,6 +219,7 @@ export function buildForum({THREE,batch,keyFor,project,heightAt,qa,stats,detail=
     qa.forum.stairs.push({id:'curia-'+(i+1),polygon,height:top,rise:.20});
     qa.forum.surfaces.push({id:'curia-peldano-'+(i+1),component:'curia',polygon,walkable:true,height:top,maxInteriorStep:.245,materialKind:'worn-ashlar'});
   }
+  appendCuriaCheeks({block,local,yaw:curiaYaw,floor,heightAt});
   // The expanded platform already reaches beneath the top tread. Its surface
   // is the landing: a second exactly coplanar stone face here caused a black
   // seam in the inspection render and depth fighting in the browser.

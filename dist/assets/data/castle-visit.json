@@ -896,7 +896,7 @@
         }
       ],
       "lookFor": "Acércate a los peldaños y distingue las molduras redondeadas de las basas, los arranques estriados y los fragmentos cortos del antepatio. Después compara el rellano con el nivel de la plaza.",
-      "modelNote": "Los tres peldaños y las formas de las basas se contrastan con documentación y fotografías. Su altura conjunta aproximada de 0,60 metros y la colocación de piezas son decisiones de modelado; no se recompone el pórtico antiguo. La fototeca compara el podio con el acceso hacia la plaza oriental, que no se incorpora al recorrido ni se sitúa en 3D sobre el terreno.",
+      "modelNote": "Los tres peldaños y las formas de las basas se contrastan con documentación y fotografías. Su altura conjunta aproximada de 0,60 metros y la colocación de piezas son decisiones de modelado; no se recompone el pórtico antiguo. La fototeca compara el podio con el acceso hacia la plaza oriental, que no se incorpora al recorrido ni se sitúa en 3D sobre el terreno. Dos pretiles bajos de sillería flanquean ahora el acceso del podio. Sólo su anchura se apoya en una medida publicada; la longitud, altura y disposición de las piezas son orientativas. No se repone un cuarto peldaño ni se toca el acceso de la otra plaza.",
       "sourceIds": [
         "aranegui-2004",
         "templo-aranegui-1991",
@@ -919,6 +919,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/castle/fotos/curia-pretiles-podio-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-curia-pretiles-podio.md",
+            "alt": "Comparativa del modelo en Atlas y Simulador: los pretiles bajos flanquean los tres peldaños de la Curia.",
+            "caption": "Prueba del modelo. Los dos pretiles de piedra quedan fuera de los tres peldaños actuales; la altura y el despiece se interpretan a partir de las fotos."
+          },
+          {
             "kind": "diagram",
             "src": "./assets/visitas/castillo/fotos/curia-escalera-oriental.webp",
             "width": 1440,
@@ -932,6 +943,21 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "La Curia y sus dos pretiles · foto de Federic Aznar",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/569_129-El-Forum-senatorial-44.pdf#page=19",
+            "note": "Arse 44 (2010), p. 147. Se distinguen las caras de los sillares al pie de la escalera. No dan cotas de cada piedra ni el estado de conservación posterior."
+          },
+          {
+            "label": "El pretil de poniente junto a los bloques · vista publicada en 2017",
+            "url": "https://juliaeats.com/wp-content/uploads/2017/08/sagunto-roman-forum.jpg",
+            "note": "Julia Eats, publicada el 13 de agosto de 2017. Corrobora las hiladas del lado próximo a los bloques de inscripción; la imagen no muestra completo el lado contrario."
+          },
+          {
+            "label": "Anchura de los pretiles de la Curia",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/569_129-El-Forum-senatorial-44.pdf#page=18",
+            "note": "Manuel Civera, Arse 44, p. 146: 89 cm. Distingue la escalera antigua, descrita con cuatro peldaños, del estado visible representado aquí con tres."
+          },
           {
             "label": "Levantamiento láser del Foro · figura 2",
             "url": "https://gdocu.upv.es/alfresco/service/api/node/content/workspace/SpacesStore/508e0d2c-5e99-4c10-b6f2-ee261980f30e/6618.pdf?guest=true#page=55",
