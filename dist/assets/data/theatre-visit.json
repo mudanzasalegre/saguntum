@@ -570,8 +570,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Observa la media luna libre, los dos niveles senatoriales y el borde de la tarima. Gira hacia arriba para comparar su escala con la cávea y la cubierta escénica. En las fotos del estado actual, distingue las dos direcciones de las rejillas: una sigue el frente escénico y la otra cruza hacia el borde curvo.",
-      "modelNote": "En la vista actual la superficie gris de la media luna se distingue de la piedra clara del borde y del suelo delante de la tarima. Las texturas son interpretativas. Las fotos muestran las dos rejillas actuales, pero sin planta comprobada no se dibujan en 3D ni se identifican con la cloaca arqueológica. El estado anterior a la reforma conserva su propio firme.",
+      "lookFor": "Observa la media luna libre, los dos niveles senatoriales y el borde de la tarima. Gira hacia arriba para comparar su escala con la cávea y la cubierta escénica. En las fotos del estado actual, distingue las dos direcciones de las rejillas: una sigue el frente escénico y la otra cruza hacia el borde curvo. Mira el suelo de la media luna: la rejilla corta llega al borde curvo y se une a la que corre delante del escenario.",
+      "modelNote": "En la vista actual la superficie gris de la media luna se distingue de la piedra clara del borde y del suelo delante de la tarima. Las texturas son interpretativas. Tres vistas permiten distinguir las dos rejillas modernas en T: una paralela al escenario y un ramal que llega al borde curvo por el lado izquierdo visto desde el graderío. Se representan al ras, con posición y anchura aproximadas; no se atribuyen a la cloaca romana ni se reconstruye un desagüe soterrado. El estado anterior a la reforma conserva su propio firme.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-portaceli-1993",
@@ -602,6 +602,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/orchestra-rejillas-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-orchestra-rejillas.md",
+            "alt": "Comparativa del suelo de la orchestra: las dos rejillas modernas se unen en T, con un ramal hacia la grada curva.",
+            "caption": "Las rejillas de la orchestra actual se distinguen en la vista 3D. Su posición y ancho se estiman a partir de las fotos; no representan una red enterrada."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/orchestra-2009-qoan.webp",
             "width": 1040,
@@ -667,7 +678,7 @@
           {
             "label": "Ver el frente del escenario desde el graderío",
             "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_20200225_PvE_(Q3896297).jpg",
-            "note": "Pieter van Everdingen, 25 de febrero de 2020, CC BY-SA 4.0; se distinguen los dos tramos de peldaños junto a la orchestra."
+            "note": "Pieter van Everdingen, 25 de febrero de 2020, CC BY-SA 4.0. El encuadre permite contrastar los peldaños y la T descentrada en el suelo."
           },
           {
             "label": "Ver la media luna gris y las rejillas actuales",

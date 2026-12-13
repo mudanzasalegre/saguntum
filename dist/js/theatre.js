@@ -1,3 +1,4 @@
+import {appendTheatreOrchestraGrates} from './theatre-orchestra-grates.js';
 import {appendMediaCaveaRadialPickets} from './theatre-media-radial-rail.js';
 import {appendAulaeumDividers} from './theatre-aulaeum-layout.js';
 import {theatreEastScenicSlot,appendEastScenicSlot,splitEastScenicHorizontal} from './theatre-east-scenic-slot.js';
@@ -350,6 +351,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  // tread and forecourt, but its exact fabric and drainage are not surveyed.
  arc(b,K('orchestra','contemporary','orchestraSurface'),0,8,-.45,.08,0,PI,80);
  b.box(K('orchestra','contemporary','paving'),0,-.18,-1.5,22,.52,3);
+ appendTheatreOrchestraGrates(b,K);
  arc(b,K('proedria','contemporary','limestone'),8,9.35,-.3,.32,0,PI,80);
  arc(b,K('proedria','contemporary','limestone'),9.35,10.8,-.3,.72,0,PI,80);
  arc(b,K('proedria','mixed','masonry'),10.8,11.15,-.4,.85,0,PI,80,.92);
