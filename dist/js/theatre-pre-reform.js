@@ -1,3 +1,4 @@
+import {preReformPodiumFabric,preReformPodiumGrain} from './theatre-pre-reform-podium-fabric.js';
 import * as THREE from '../assets/vendor/three.core.js';
 
 // Pre-1990 document coordinates use the orchestra floor as y=0,
@@ -180,27 +181,22 @@ export function createPreReformTheatreStage(){
  const front=faceBand([design.outline[0],design.outline[1]],deckY-.21,-.12,edge,'frente bajo de la escena',false);
  g.add(deck,fascia,front);
  const rearSupport=new THREE.MeshStandardMaterial({color:'#827a6b',roughness:1,side:THREE.DoubleSide});
- const {outline}=design;const pos=[],cols=[];
- // The pre-reform photos and the sections show a masonry/ground step below
- // the concrete. Model the visible rear retaining face, not a hollow gallery.
- // Below-deck fabric and returns are approximate; do not reveal the 1990 dig.
- const add=(a,b,c,d,shade)=>{pos.push(...a,...b,...c,...a,...c,...d);for(let i=0;i<6;i++)cols.push(shade,shade,shade);};
- const rearRight=outline[2],rearLeft=outline[3],top=deckY-.21,rowH=.32;
- for(let j=0;j<20;j++){
-  const h=top-j*rowH,low=h-rowH+.033;
-  const n=1.48;
-  for(let f=(j%2?-.5:0);f<25.1;){
-   const t=Math.max(0,f/25.1),f1=f+n*.68+.21*Math.sin(f*12+j),q=Math.min(1,f1/25.1);
-   const p=[rearRight[0]+(rearLeft[0]-rearRight[0])*t,rearRight[1]+(rearLeft[1]-rearRight[1])*t],p2=[rearRight[0]+(rearLeft[0]-rearRight[0])*q,rearRight[1]+(rearLeft[1]-rearRight[1])*q];
-   if(q<=t)break;
-   const shade=.91+.105*Math.sin(f*17+j*2.7),d1=.03+.023*Math.sin(f*9+j*2.7);
-   add([p[0],h,p[1]-d1],[p2[0]+.035,h,p2[1]-d1],[p2[0]+.035,low,p2[1]-d1],[p[0],low,p[1]-d1],shade);
-   f=f1+.018;
-  }
- }
+ const {outline}=design;
+ const rearRight=outline[2],rearLeft=outline[3],top=deckY-.21;
+ // The retaining face remains on its original line below the 1970 slab.
+ // The irregular relief is a visual approximation, not a reconstruction
+ // of the void behind the slab or of the later excavation.
+ const {pos,cols}=preReformPodiumFabric(rearRight,rearLeft,top);
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));geo.computeVertexNormals();
- rearSupport.vertexColors=true;
+ const uv=[];
+ for(let i=0;i<pos.length;i+=3)uv.push(pos[i]*1.3,pos[i+1]*1.3);
+ geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ const surface=new THREE.DataTexture(preReformPodiumGrain(),128,128,THREE.RGBAFormat);
+ surface.colorSpace=THREE.SRGBColorSpace;surface.wrapS=surface.wrapT=THREE.RepeatWrapping;
+ surface.magFilter=THREE.LinearFilter;surface.minFilter=THREE.LinearMipmapLinearFilter;surface.generateMipmaps=true;surface.needsUpdate=true;
+ rearSupport.map=surface;rearSupport.bumpMap=surface;rearSupport.bumpScale=.009;rearSupport.vertexColors=true;
+ rearSupport.addEventListener('dispose',()=>surface.dispose());
  const joints=new THREE.MeshStandardMaterial({color:'#5d584d',roughness:1,side:THREE.DoubleSide});
  g.add(faceBand([rearRight,rearLeft],top,-5.70,joints,'trasera del podio · trasdós interpretado',false),
   name(new THREE.Mesh(geo,rearSupport),'trasera de mampostería · lectura de las secciones'));

@@ -2237,6 +2237,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-podio-piedra-visores.webp",
+            "width": 1200,
+            "height": 752,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-podio-piedra.md",
+            "alt": "Muro trasero de la tarima de 1970 antes y después; pequeñas piedras irregulares se distinguen bajo la losa clara de hormigón.",
+            "caption": "Bajo la losa de 1970, el muro se lee como mampostería irregular y no como una rejilla de bloques. No se rectifica su posición ni se muestran las excavaciones posteriores."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-escalera-tablero-visores.webp",
             "width": 1064,
             "height": 375,
@@ -2261,6 +2272,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Contrastar la trasera en la vista aérea en color · Fundación Arquia, p. 6",
+            "url": "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6",
+            "note": "Imagen reproducida por Cortés Cotino, Ibáñez Paricio y Llop Martínez. Se distingue el hormigón superior del muro pétreo oscuro. La memoria no fecha la toma de manera inequívoca; el tablero sitúa el estado después de 1970 y antes de 1990."
+          },
           {
             "label": "Ver la escalera de la plataforma y el patio del museo · foto publicada en 1989",
             "url": "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49",
