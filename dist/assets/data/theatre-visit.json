@@ -873,7 +873,7 @@
         }
       ],
       "lookFor": "Sigue la escalera radial hasta el corredor horizontal. Compara la continuidad de los asientos claros con las interrupciones y los flancos de fábrica conservada.",
-      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta. El paso curvo revestido de piedra clara gana juntas de losa en la superficie. El despiece es interpretativo; el ancho, los niveles, el borde y el itinerario no se cambian.",
+      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta. El paso curvo revestido de piedra clara gana juntas de losa en la superficie. El despiece es interpretativo; el ancho, los niveles, el borde y el itinerario no se cambian. Los dos cierres inclinados en el borde de la sillería clara distinguen las varillas finas que completan los postes. La modulación y el grosor son orientativos. No se repite el herraje en todas las escaleras ni se verifica el acceso presencial.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-almagro-1979",
@@ -901,6 +901,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/cavea-media-barandillas-radiales-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-media-barandillas-radiales.md",
+            "alt": "Comparativa del modelo en Atlas y Simulador: varillas verticales finas entre los postes de la barandilla radial de la cávea media.",
+            "caption": "Prueba del detalle lateral. Las varillas se incorporan sólo entre los postes de las dos barandillas que bordean las gradas claras de la cávea media, sin variar el paso ni dibujar una reja en cada escalera."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/cavea-pasillo-curvo-2011.webp",
             "width": 707,
@@ -945,6 +956,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Los tramos inclinados vistos desde la escena · Manuel Portaceli",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/5af18c3b-f45d-4533-9f65-bb90efc5c29d.jpg",
+            "note": "La Casa de la Arquitectura, archivo de la rehabilitación. Se distinguen las varillas del cierre inclinado y el tramo curvo del pasillo. El archivo no fecha la toma ni da medidas del herraje."
+          },
           {
             "label": "Barandilla curva junto al corredor del graderío",
             "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrW5H2gxvAiYceFP0KZzfk_Kyw3ZZ3Xp3Fw0-YWBSPdiB8nIkjCWJEuT94mQ6tN93hUqUgF-W02inIz8RQcENjwoFVtTuALYMJkdLO0knVg64TEfzV8KYDBz0f2cpuRiZ-4yGk0r0BxHDsvHuKSk-FhD_-NqxECHV7qPEULxnSHdX02D-hb94HZ3jQrSk/s1100/535-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",

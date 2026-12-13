@@ -1,3 +1,4 @@
+import {appendMediaCaveaRadialPickets} from './theatre-media-radial-rail.js';
 import {appendAulaeumDividers} from './theatre-aulaeum-layout.js';
 import {theatreEastScenicSlot,appendEastScenicSlot,splitEastScenicHorizontal} from './theatre-east-scenic-slot.js';
 import {theatreWestScenicSlot,appendWestScenicSlot,splitWestScenicHorizontal} from './theatre-west-scenic-walkway.js';
@@ -407,6 +408,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
     b.box(K(o.id,'contemporary','rail'),Math.cos(a)*r,y+.45,Math.sin(a)*r,.035,.9,.035);
     const rn=r+rowDepth,yn=Math.min(o.start+o.rows*o.rise,y+o.rise);
     if(row<o.rows-1)beam3(b,K(o.id,'contemporary','rail'),[Math.cos(a)*r,y+.92,Math.sin(a)*r],[Math.cos(a)*rn,yn+.92,Math.sin(a)*rn],.045);
+    if(row<o.rows-1&&o.id==='media-cavea')appendMediaCaveaRadialPickets(b,K(o.id,'contemporary','rail'),a,r,y,rn,yn);
    }
   }
   plan(o.id,ringPlan(o.r0,o.r1,o.pale[0],o.pale[1]),'seating','contemporary');

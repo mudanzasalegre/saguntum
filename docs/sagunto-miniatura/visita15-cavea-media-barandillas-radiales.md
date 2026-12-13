@@ -1,0 +1,7 @@
+# Teatro 15 · las varillas de los cierres de la cávea media
+
+La [vista de Manuel Portaceli desde la escena](https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/5af18c3b-f45d-4533-9f65-bb90efc5c29d.jpg), conservada en La Casa de la Arquitectura, permite distinguir las varillas claras de la barandilla inclinada en el límite del revestimiento de las gradas. La [panorámica de Mike1979 Russia del 29 de julio de 2014](https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg) permite distinguir el cierre lateral y el pasillo curvo en otro encuadre. No se asigna a estas fotografías una inspección después de las obras de 2026.
+
+Las dos barandillas laterales de la cávea media conservan sus postes, extremos, pasamanos y rasantes. Entre postes se añaden varillas de sección y separación aproximadas. No se añaden cierres en otras escaleras, no cambia el modelo anterior a 1990 y no se presume acceso físico. Las imágenes se enlazan o se conservan con su licencia ya consignada; no se usan como texturas.
+
+[Comparativa WebGL del detalle aislado en ambos visores](../../dist/assets/visitas/theatre/fotos/cavea-media-barandillas-radiales-visores.webp). Se comparan las salidas de los bucles y lotes reales de Atlas y Simulador: 70 varillas nuevas, 30 piezas preexistentes idénticas y ningún cambio en los otros dos órdenes del graderío. Los rayos distinguen las nuevas varillas en los dos lados y la galería abre la comparación sólo en Actual a 390 y 1040 px. No se publica el Site.
