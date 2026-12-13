@@ -1,3 +1,4 @@
+import {almenaraNorthLowFront} from './castle-almenara-north-low-front.js';
 import {almenaraEastFloorStones} from './castle-almenara-east-floor-stones.js';
 import {finishAlmenaraEastWindow} from './castle-almenara-east-window.js';
 // Surviving military buildings in Almenara. Plan: OSM + PNOA; sections:
@@ -24,7 +25,7 @@ export function batteryCrown(f,p,ground){
 
 export function buildEastBarracks({THREE,batch,key,platforms,ground,heightAt,section,flatFloor,inset,masks,record,detail}){
  record.barracks=[];record.openings=[];
- function panel(a,b,{id,floor,top,thickness=.6,openings=[],kind='east-render',broken=false,tint=.96}){
+ function panel(a,b,{id,floor,top,thickness=.6,openings=[],kind='east-render',broken=false,tint=.96,genericLintel=true}){
   const length=distance(a,b),holes=openings.map(o=>({...o,lo:Math.max(0,o.at-o.width/2),hi:Math.min(length,o.at+o.width/2)})).sort((a,b)=>a.lo-b.lo);
   const at=u=>lerp(a,b,u/length),height=p=>typeof top==='function'?top(p):top,
    nx=-(b.z-a.z)/length,nz=(b.x-a.x)/length,
@@ -37,7 +38,7 @@ export function buildEastBarracks({THREE,batch,key,platforms,ground,heightAt,sec
    if(hole.head<Math.min(height(at(hole.lo)),height(at(hole.hi)))-floor-.08)
     section(at(hole.lo),at(hole.hi),{id,bottom:floor+hole.head,top,thickness,kind,broken,tint});
    const p=at((hole.lo+hole.hi)/2),yaw=-Math.atan2(b.z-a.z,b.x-a.x);
-   if(hole.head>0&&hole.head<height(p)-floor-.08)
+   if(genericLintel&&hole.head>0&&hole.head<height(p)-floor-.08)
     batch.box(key(id,'brick'),p.x,floor+hole.head+.065,p.z,hole.width+.24,.13,thickness+.055,yaw,.82);
    record.openings.push({building:id,kind:hole.sill>.03?'window':'door',center:[p.x,floor+(hole.head+hole.sill)/2,p.z],width:hole.width,height:hole.head-hole.sill,physical:true,photographicEstimate:true});
    cursor=hole.hi;
@@ -80,8 +81,9 @@ export function buildEastBarracks({THREE,batch,key,platforms,ground,heightAt,sec
    }
    panel(backW,backE,{id:f.id,floor,top:tread,openings:[{at:length*.33,width:.85,sill:0,head:1.83},{at:length*.78,width:.92,sill:0,head:1.72}],thickness:.64});
    // Surviving outer face of roofless rooms: lower and interrupted, not a roof.
-   panel(innerW,innerE,{id:f.id,floor,top:p=>floor+(batteryLongitudinalPosition(f,p)<.49?1.37:1.12),
-    openings:[{at:distance(innerW,innerE)*.25,width:1.12,sill:0,head:3},{at:distance(innerW,innerE)*.66,width:1.0,sill:0,head:3}],thickness:.48,kind:'east-masonry',broken:true});
+   const front=almenaraNorthLowFront({batch,key,id:f.id,a:innerW,b:innerE,center:f.center,floor});
+   panel(innerW,innerE,{id:f.id,floor,top:front.top,openings:front.openings,thickness:.48,kind:'east-masonry',broken:true,genericLintel:false});
+   record.northLowLintels=front.trim();
    for(const t of [0,.36,.65,1]){
     const a=lerp(backW,backE,t),b=lerp(innerW,innerE,t),len=distance(a,b);
     panel(a,b,{id:f.id,floor,top:p=>floor+1.34+(1-distance(a,p)/len)*.55,thickness:.45,kind:'east-masonry',broken:true,
