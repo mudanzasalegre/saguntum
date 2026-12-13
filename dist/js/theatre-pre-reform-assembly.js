@@ -4,7 +4,7 @@ import {theatreDrainagePlanView} from './theatre-pre-reform-drainage.js';
 import * as T from '../assets/vendor/three.core.js';
 import {registerPreReformTheatre,PRE_REFORM_CONTROL} from './theatre-pre-reform-registration.js';
 import {createPreReformTheatreStage,createPreReformTheatreForecourt,LEGACY_ORCHESTRA_OUTLINE,LEGACY_ORCHESTRA_LEVEL} from './theatre-pre-reform.js';
-import {createPreReformTheatrePortals} from './theatre-pre-reform-portals.js';
+import {createPreReformTheatrePortals,legacyWestPortalGrade} from './theatre-pre-reform-portals.js';
 import {createPreReformTheatreCavea,preReformCaveaProfile} from './theatre-pre-reform-cavea.js';
 import {caveaContactSurface} from './theatre-pre-reform-contact.js';
 import {createPreReformTheatreCrown} from './theatre-pre-reform-crown.js';
@@ -44,7 +44,7 @@ function historicSurroundingGrade(x,z,raw){
 }
 export const LEGACY_ORCHESTRA_GROUND_JOIN=Object.freeze({margin:1.55,clearance:.13});
 export function localPreReformTerrain(x,z,raw){
- const existing=historicSurroundingGrade(x,z,raw);
+ const existing=legacyWestPortalGrade(x,z,historicSurroundingGrade(x,z,raw));
  if(x< -16.3||x>16.3||z< -10.3||z>10.2)return existing;
  const {margin,clearance}=LEGACY_ORCHESTRA_GROUND_JOIN,d=edgeDistance(x,z,LEGACY_ORCHESTRA_OUTLINE);
  if(d>=margin)return existing;

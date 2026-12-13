@@ -165,6 +165,69 @@ export function preReformEastUpperGrille(n,front){
  return mesh;
 }
 
+// Low stepped toe at the foot of the west portal. The projected profile
+// and the 1986 oblique photo identify the side; projection and stone joints
+// are interpretive. The opening and its sill are not replaced.
+export const LEGACY_WEST_FOOTING=Object.freeze({
+ reference:'Almagro AA-013_09, sección C; Arquitectura 263, p. 28',
+ tiers:Object.freeze([
+  Object.freeze({left:31.39,right:34.04,reach:.93,lo:-.32,hi:.27}),
+  Object.freeze({left:31.57,right:33.92,reach:.58,lo:.27,hi:.61})
+ ]),
+ surveyedDepth:false,physicalAccess:false
+});
+// Smooth visual contact near the photographed sill. Outside this window
+// the modern relief remains a context proxy. Neither the blend nor the
+// small slope is a reconstruction of the wider historical lane.
+export const LEGACY_WEST_CONTACT=Object.freeze({x0:26.3,x1:37.5,z0:-12.85,z1:-2.45});
+export function legacyWestPortalGrade(x,z,raw){
+ const {x0,x1,z0,z1}=LEGACY_WEST_CONTACT;
+ if(x<=x0||x>=x1||z<=z0||z>=z1)return raw;
+ const smooth=(x,a,b)=>T.MathUtils.smoothstep(x,a,b);
+ const w=smooth(x,x0,28.8)*(1-smooth(x,34.45,x1))*smooth(z,z0,-7.65)*(1-smooth(z,-5.45,z1));
+ const reference=T.MathUtils.clamp(.235-.054*(x-31.35)+.022*(z+5.72),.09,.365);
+ return T.MathUtils.lerp(raw,Math.max(raw,reference),w);
+}
+
+export function createLegacyWestPortalFooting(portal,material){
+ const front=portal.z-portal.depth*.5,datum=portal.sill,xyz=[],col=[],uv=[];
+ function add(a,b,c,d,shade,vertical=true){
+  for(const p of [a,b,c,a,c,d]){
+   xyz.push(...p);col.push(shade,shade,shade);
+   uv.push((p[0]+p[2]*.73)/4.2,(vertical?p[1]:p[2])/4.2);
+  }
+ }
+ for(const [tierIndex,tier] of LEGACY_WEST_FOOTING.tiers.entries()){
+  const {left,right,reach,lo,hi}=tier,z=front-reach,x0=left+.14,x1=right-.18,z0=front+.08;
+  const ring=[[left,z+.13],[x0,z],[x1,z+.021],[right,z+.17],[right,z0],[left,z0]];
+  for(let i=0;i<ring.length;i++){
+   const [x,z]=ring[i],[u,v]=ring[(i+1)%ring.length],y=datum+lo,h=datum+hi;
+   add([u,y,v],[x,y,z],[x,h,z],[u,h,v],.84+.07*Math.sin(i*1.35+tierIndex));
+  }
+  // Triangulate the convex, chamfered top without creating a walking step.
+  for(let i=1;i<ring.length-1;i++){
+   const points=[ring[0],ring[i+1],ring[i]].map(([x,z])=>[x,datum+hi,z]);
+   for(const p of points){xyz.push(...p);col.push(.97,.97,.97);uv.push((p[0]+p[2]*.73)/4.2,p[2]/4.2);}
+  }
+  const span=x1-x0;
+  for(let i=0;i<4;i++){
+   const a=x0+span*i/4+.018,b=x0+span*(i+1)/4-.018;
+   const y=datum+lo+.018,h=datum+hi-.009;
+   const at=x=>z+.021*((x-x0)/span)-.016;
+   add([b,y,at(b)],[a,y,at(a)],[a,h,at(a)],[b,h,at(b)],.91+.045*Math.sin(i*8.6+tierIndex*2));
+  }
+ }
+ const geo=new T.BufferGeometry();
+ geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+ geo.setAttribute('color',new T.Float32BufferAttribute(col,3));
+ geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+ geo.computeVertexNormals();
+ const mesh=new T.Mesh(geo,material);
+ mesh.name='Aditus oeste antes de 1990 · dos resaltes bajos de la jamba';
+ mesh.userData={historicalEra:'before-1990',component:'west-portal-footing',documentarySketch:true,physicalAccess:false};
+ mesh.castShadow=true;mesh.receiveShadow=true;return mesh;
+}
+
 export function createPreReformTheatrePortals(){
  const g=new T.Group();g.name='Teatro anterior a 1990 · alzado preliminar de los aditus';
  const map=mortarTexture();
@@ -262,6 +325,7 @@ export function createPreReformTheatrePortals(){
   const m=new T.Mesh(geo,frontStone===stone?stone:[stone,frontStone]);m.name='Teatro anterior a 1990 · '+p.id;m.castShadow=true;m.receiveShadow=true;
   m.userData={historicalEra:'before-1990',scope:'portal-elevation-prototype',physicalAccess:false,eastFabric:east?'qualitative repair reading':null,westFabric:east?null:'Almagro plate V lower photograph and Arquitectura 263 p. 28; qualitative',westCrown:east?null:'Almagro AA-013_09, section C, approximate relative envelope'};
   g.add(m);
+  if(p.x>0)g.add(createLegacyWestPortalFooting(p,stone));
   makeWedges(p.x,p.clearWidth,p.spring,p.head,.70,11,front,p.id);
   if(n){
    makeWedges(n.x,n.w,n.spring,n.head,.23,7,front,p.id+' · vano superior');

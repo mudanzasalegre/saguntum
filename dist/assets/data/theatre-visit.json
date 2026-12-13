@@ -2912,7 +2912,19 @@
       },
       "historicalGallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/aditus-oeste-arranque-preobra.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo anterior a 1990",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-aditus-oeste-pie-preobra.md",
+            "alt": "Antes y después del pie de la jamba occidental: dos resaltes de piedra junto al vano, sin estrecharlo.",
+            "caption": "Maqueta anterior a la reforma: dos resaltes bajos al pie de la jamba. El entorno de contacto se aproxima a la sección y la foto; no es una medición ni un recorrido."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Situar el museo de 1952 junto al Teatro · vista histórica",
@@ -2928,6 +2940,16 @@
             "label": "Qué eliminó la intervención y dónde estaba el museo · memoria de los arquitectos",
             "url": "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6",
             "note": "La memoria lo sitúa junto a la torre este y separa ese derribo de las actuaciones en la torre oeste. No convierte las plantas de proyecto en un levantamiento de los accesos del museo."
+          },
+          {
+            "label": "Ver los dos resaltes bajos junto al arco · foto publicada en 1986",
+            "url": "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1981-1986/docs/revista-articulos/revista-arquitectura-1986-n263-pag19-27-37.pdf#page=3",
+            "note": "Arquitectura 263, página impresa 28. Fotografía de la derecha; la izquierda es un grabado de Laborde. La foto no aporta cotas ni una fecha exacta de toma."
+          },
+          {
+            "label": "Distinguir el lado oeste del este · fotografías del levantamiento publicado en 1979",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20",
+            "note": "Antonio Almagro Gorbea, lámina V. Fotografía occidental abajo; arriba, el aditus este. El encuadre del oeste corta parte del pie de la jamba."
           }
         ]
       }
