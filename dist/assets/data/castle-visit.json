@@ -2628,6 +2628,17 @@
           "confidence": "documented"
         },
         {
+          "title": "La antigua Puerta del Ídolo",
+          "text": "Los restauradores identifican un vano adintelado de piezas reutilizadas y señalan el nicho tapiado de encima como lugar probable de la estatua. No la sitúan en el arco de ladrillo del recorrido ni en la puerta norte del Refectorio. El joven romano lleva una bulla, un amuleto colgado del cuello; consta como S.16-20, registro 1236.",
+          "sourceIds": [
+            "san-fernando-partal-idolo",
+            "san-fernando-elices-togado",
+            "san-fernando-ayto-wyngaerde",
+            "san-fernando-boe-togado"
+          ],
+          "confidence": "interpretive"
+        },
+        {
           "text": "Los trabajos militares españoles de 1810–1811 fueron seguidos por reparaciones y ampliaciones francesas tras el asedio.",
           "sourceIds": [
             "archivo-obras-xix"
@@ -2657,7 +2668,7 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue el cambio de aparejo hasta el dintel de la puerta secundaria. Encima queda la huella de una hornacina cegada. La escalera del otro acceso arranca por el lado de Armas. Ya dentro de la puerta secundaria, el grabado queda en la cara del sillar derecho que mira al hueco, no en la fachada ni en el arco de San Fernando. Mira también la hilada de piedras claras bajo las almenas desde el lado de Armas.",
+      "lookFor": "Distingue el arco de ladrillo del paso y el dintel de la puerta secundaria del Refectorio. La memoria de restauración atribuye el nicho tapiado a la antigua Puerta del Ídolo, en el entorno del Palacio del Gobernador. Ya dentro de la puerta secundaria, el grabado queda en la cara del sillar derecho que mira al hueco, no en la fachada ni en el arco de San Fernando. Mira también la hilada de piedras claras bajo las almenas desde el lado de Armas.",
       "modelNote": "Las dos caras del paso y el adarve se han cotejado con fotografías de 2014 y 2017. Sólo la puerta secundaria conserva aquí medidas publicadas. El espesor de los muros, las alturas del paso y la posición exacta de cada peldaño son aproximados. El grabado sigue las proporciones publicadas; su posición dentro del espesor, el desgaste y las ranuras son aproximados. La vista virtual no acredita el acceso físico ni la visibilidad actual. Las dos balizas del lado de San Fernando conservan su ubicación aproximada en la maqueta. Los anillos claros del difusor y el cuerpo oscuro se distinguen en dos fotos; no se simula su encendido ni se sitúan por la ortofoto todas las balizas visibles. La garita alta del bastión distingue la puerta hacia el adarve y las dos aspilleras que se ven desde Armas y San Fernando. La cornisa de ladrillo, la cubierta abombada y su remate oscuro se interpretan con las fotos de 2014; la silueta se vuelve a ver en 2025. No se abre un itinerario hacia la garita. Desde San Fernando se distinguen los sillares grandes de las dos aristas del bastión. En la más próxima al vano se representa también el giro hacia el retorno visible; en la otra no se completa la cara oculta. La modulación y el relieve son orientativos. Por la cara de Armas, una hilada de piezas claras e irregulares recorre el frente principal bajo las almenas. Su despiece y pequeño resalte son orientativos. No se repite al oeste ni se modifica el arco, las almenas o la rasante.",
       "sourceIds": [
         "plan-director-2000",
@@ -2671,7 +2682,11 @@
         "consolidacion-gobernador",
         "refectorio-adarve",
         "mdt-icv-refectorio",
-        "castillo-garita-sf-barberan-2025"
+        "castillo-garita-sf-barberan-2025",
+        "san-fernando-partal-idolo",
+        "san-fernando-elices-togado",
+        "san-fernando-ayto-wyngaerde",
+        "san-fernando-boe-togado"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2826,6 +2841,21 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la foto del joven togado con bulla · fig. 6",
+            "url": "https://evemuseografia.com/wp-content/uploads/2024/02/1239-1030-PB.pdf#page=38",
+            "note": "Jorge Elices Ocón, 2023; p. 38. La foto identifica este togado con bulla (amuleto), S.16-20. La ubicación sobre la antigua Puerta del Ídolo sigue siendo probable; no corresponde al arco del recorrido ni a la puerta norte del Refectorio."
+          },
+          {
+            "label": "El dibujo de Wijngaerde en 1563 y la pieza conservada",
+            "url": "https://aytosagunto.es/es/actualidad/cultura-apoya-la-divulgacion-de-la-historia-de-sagunto/",
+            "note": "El Ayuntamiento relaciona la estatua que se encontraba en la Puerta de Mahoma con el joven togado que se conserva en Sagunto. El texto no sitúa la estatua en el arco actual."
+          },
+          {
+            "label": "Leer dónde sitúa la puerta la memoria de restauración",
+            "url": "https://academiadelpartal.es/pdf/revistas/6/n6_191.pdf#page=4",
+            "note": "Moliner Cantos y equipo, 2014; pp. 193–194. Vano adintelado y posible nicho de la estatua, distintos de la puerta norte del Refectorio."
+          },
           {
             "label": "Ver la garita y el lienzo desde San Fernando · julio de 2025",
             "url": "https://s2.wklcdn.com/image_3/108287/230178534/137774987.400x300.jpg",
@@ -6146,6 +6176,50 @@
       "locator": "El Museo Histórico-Militar de Sagunto, 12 de marzo de 2014; imagen en blanco y negro del pórtico",
       "note": "El pie sitúa la vista en 1925. La línea de letras y el motivo central se distinguen en el friso. No se calcan ni se trasladan al estado contemporáneo. La publicación no identifica al autor ni una licencia de reutilización.",
       "accessed": "2026-12-13"
+    },
+    {
+      "id": "san-fernando-partal-idolo",
+      "title": "La Puerta del Ídolo y el nicho tapiado del Palacio del Gobernador",
+      "author": "María Elisa Moliner Cantos, Luis Manuel Almena Gil, Concha Camps García y Santiago Tormo Esteve",
+      "year": 2014,
+      "type": "memoria de restauración",
+      "url": "https://academiadelpartal.es/pdf/revistas/6/n6_191.pdf#page=4",
+      "locator": "Papeles del Partal, 6, pp. 193–194 (PDF pp. 3–4), sector 1.",
+      "accessed": "2026-12-13",
+      "note": "La memoria distingue el vano adintelado de fábrica reutilizada. El nicho tapiado por encima es un emplazamiento probable, no una cota o posición confirmada."
+    },
+    {
+      "id": "san-fernando-elices-togado",
+      "title": "Fotografía del joven togado con bulla de Sagunto",
+      "author": "Jorge Elices Ocón (autor del estudio)",
+      "year": 2023,
+      "type": "fotografía identificada en estudio",
+      "url": "https://evemuseografia.com/wp-content/uploads/2024/02/1239-1030-PB.pdf#page=38",
+      "locator": "Anuario del Departamento de Historia y Teoría del Arte, 35, p. 38, fig. 6.",
+      "accessed": "2026-12-13",
+      "note": "Identifica la pieza con la tradición de la Puerta del Ídolo o de Mahoma. La bulla era un amuleto; la fotografía muestra el estado conservado, no su montaje antiguo."
+    },
+    {
+      "id": "san-fernando-ayto-wyngaerde",
+      "title": "Wijngaerde y el togado conservado en Sagunto",
+      "author": "Ayuntamiento de Sagunto",
+      "year": 2015,
+      "type": "información municipal de la exposición",
+      "url": "https://aytosagunto.es/es/actualidad/cultura-apoya-la-divulgacion-de-la-historia-de-sagunto/",
+      "locator": "20 de febrero de 2015, exposición Personajes ilustres del Museo de Arqueología de Sagunto.",
+      "accessed": "2026-12-13",
+      "note": "Relaciona la estatua de la antigua Puerta de Mahoma con un dibujo de antigüedades de la visita de Wijngaerde de 1563 y la pieza arqueológica conservada."
+    },
+    {
+      "id": "san-fernando-boe-togado",
+      "title": "Togado con bulla, S.16-20, registro 1236",
+      "author": "Ministerio de Cultura",
+      "year": 2006,
+      "type": "inventario oficial",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2006-18617",
+      "locator": "BOE núm. 255 de 25 de octubre de 2006, anexo, registro 1236.",
+      "accessed": "2026-12-13",
+      "note": "Identificación de la pieza en la colección arqueológica; no certifica que esté expuesta hoy."
     }
   ],
   "methodology": [
