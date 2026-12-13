@@ -251,7 +251,7 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
  // crest; this is a mesh joint, not a reconstruction of individual stones.
  block(neckLine,-.135,.045,-.20,.045,towerY-2.10,towerY-.29,key('refectorio-junta-norte','east-masonry'),.93);
  const ret=axis(...towerReturn.map(ll=>project(...ll)));
- buildRefectorioReturn({axis:ret,towerY,ground,cutBottom,block,key,qa});
+ buildRefectorioReturn({axis:ret,towerY,ground,cutBottom,block,key,qa,batch});
  // Small standing remains at the edges of the yard and the lower approach.
  for(const [index,trace] of centralTraces.entries())for(let i=1;i<trace.length;i++){
   const line=axis(project(...trace[i-1]),project(...trace[i])),n=Math.ceil(line.length/1.25);

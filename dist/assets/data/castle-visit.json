@@ -3032,6 +3032,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/castle/fotos/moneda-retorno-tonal-visores.webp",
+            "width": 1180,
+            "height": 624,
+            "kind": "diagram",
+            "dateLabel": "Contraste con las fotos de Murbiter (2015) y Ramacciotti",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Comparativa del retorno sur de la Torre de la Moneda, visto desde el oeste. La base del paño es más cálida que la mampostería alta.",
+            "caption": "Sólo cambia el tono del lado occidental del retorno. El pie más ocre se distingue de la fábrica alta, sin escalar las piedras, atribuirles fechas o alterar el perfil.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-moneda-retorno-tonal.md"
+          },
+          {
             "src": "./assets/visitas/castle/fotos/moneda-coronacion-huecos-visores.webp",
             "width": 1072,
             "height": 650,
@@ -3127,6 +3138,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la diferencia de tonos a la derecha de la torre · tesis de Ramacciotti, fig. 12",
+            "url": "https://webges.uv.es/public/uvEntreuWeb/tesis/tesis-1960129-HJO6JISJ1CVQNH2V.pdf#page=52",
+            "note": "Vista del basamento y del paño desde poniente. No fija la fecha de toma ni permite fechar la zona por su color."
+          },
           {
             "label": "La línea continua de piedra sobre los huecos · álbum SEGIPSA, 2025",
             "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-5-scaled.jpg",
