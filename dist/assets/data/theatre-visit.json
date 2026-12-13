@@ -2389,6 +2389,17 @@
             "alt": "Cubierta del escenario vista desde la cávea: líneas de madera, entramado metálico y luz entre las ventanas superiores.",
             "caption": "La vista frontal deja leer la dirección del entramado y los claros de las ventanas. Recorte de la foto original, sin alterar su color.",
             "adaptation": "Recorte y reducción a WebP centrados en el intradós. Misma licencia."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/frente-pano-motivos-visores.webp",
+            "kind": "diagram",
+            "width": 1072,
+            "height": 724,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-frente-pano-motivos.md",
+            "alt": "Antes y después del muro que mira al público; aparece un paño rectangular con pequeños motivos alrededor de rombos.",
+            "caption": "Maqueta del teatro rehabilitado. El diseño del paño se aproxima a lo que se distingue en las fotos; no se atribuye a un mosaico concreto ni se abre un vano."
           }
         ],
         "archiveLinks": [
@@ -2466,6 +2477,16 @@
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/7b051d08-0a53-4aad-83ed-5e3f85e8e397.jpg",
             "label": "La galería en la planta del proyecto a +8,30 m",
             "note": "Giorgio Grassi y Manuel Portaceli. La cota es relativa al proyecto, no una altitud. El plano encuadra la galería, pero no mide cada perfil."
+          },
+          {
+            "label": "Paño de motivos repetidos sobre la galería · vista oblicua",
+            "url": "https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6406-%E5%89%AF%E6%9C%AC.jpg",
+            "note": "Chen Hao, galería de los autores publicada en marzo de 2023; fecha de toma no confirmada. Se distingue el rectángulo a la izquierda del eje en la fachada que mira a la cávea."
+          },
+          {
+            "label": "Detalle de los motivos del paño · desde el escenario",
+            "url": "https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6368.jpg",
+            "note": "Chen Hao, mismo reportaje. La ampliación muestra el patrón visual, pero no identifica el material, la procedencia ni si alguna pieza es original."
           }
         ]
       }
@@ -3603,6 +3624,11 @@
             "label": "La Lira Saguntina en el Teatro Romano · 1989",
             "url": "https://roderic.uv.es/bitstream/10550/42919/1/TESIS%2BDOCTORAL.pdf#page=86",
             "note": "En 1989, la Lira Saguntina interpretó aquí el poema sinfónico Sagunto, de Bernardo Adam Ferrero. Dirigió Nicanor Sanz y narró Vicente Vayá. La tesis da dos fechas distintas para ese concierto; aquí se indica sólo el año."
+          },
+          {
+            "label": "Concert de Festes de la Lira Saguntina · 18 de julio de 2026",
+            "url": "https://lirasaguntina.org/agenda/concert-de-festes-al-teatre-roma-de-sagunt/",
+            "note": "Programa público de la Banda Simfònica, con Daniel Olmos Herrero. El repertorio anunciado cerraba con el Himne a Sagunt y el Himne Regional. Continúa el hilo del concierto documentado de 1989."
           }
         ]
       }
