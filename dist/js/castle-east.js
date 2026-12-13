@@ -1,3 +1,4 @@
+import {almenaraSalientFace,appendAlmenaraSalientCourses} from './castle-almenara-salient.js';
 import {ALMENARA_RENDER,almenaraRenderOnCourtFace} from './castle-almenara-north-render.js';
 // Eastern enclosure: surviving fabric, hand-registered to current OSM/PNOA.
 // Vertical sections, material weathering and minor fragments are interpretive.
@@ -32,7 +33,7 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
   for(const t of triangles){const a=poly[t[0]],b=poly[t[1]],c=poly[t[2]],cross=(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);for(const p of cross>0?[a,c,b]:[a,b,c])out.push(p.x,y,p.z);}
   batch.raw(key(id,kind),out,tint);
  }
- function section(a,b,{id,top,bottom,thickness=.7,kind='east-masonry',broken=false,seed=1,tint=1,crownTint=1}={}){
+ function section(a,b,{id,top,bottom,thickness=.7,kind='east-masonry',broken=false,seed=1,tint=1,crownTint=1,salient=0}={}){
   const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.02)return;
   const nx=-dz/l,nz=dx/l,n=Math.ceil(l/1.05);
   const base=p=>typeof bottom==='function'?bottom(p):Number.isFinite(bottom)?bottom:Math.min(heightAt(p.x+nx*thickness*.6,p.z+nz*thickness*.6),heightAt(p.x-nx*thickness*.6,p.z-nz*thickness*.6))-.35;
@@ -53,6 +54,7 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
    const hi=[Math.max(lo[0]+.08,crown(p,i/n)),Math.max(lo[1]+.08,crown(q,(i+1)/n))];let v=[];
    const c=(r,y,side,atTop)=>[r.x+nx*side*thickness*(atTop?.5:.55),y,r.z+nz*side*thickness*(atTop?.5:.55)];
    quad(v,c(p,lo[0],1,false),c(q,lo[1],1,false),c(q,hi[1],1,true),c(p,hi[0],1,true));
+   if(salient)appendAlmenaraSalientCourses(batch,key(id,'worn-ashlar'),[c(p,lo[0],1,false),c(p,hi[0],1,true)],[c(q,lo[1],1,false),c(q,hi[1],1,true)],salient,nx,nz,l*(salient===1?i/n:1-i/n),l*(salient===1?(i+1)/n:1-(i+1)/n));
    if(almenaraRenderOnCourtFace(id,kind,thickness)){batch.raw(key(id,ALMENARA_RENDER),v,tint*(.94+rand(i*13+seed)*.08));v=[];}
    quad(v,c(q,lo[1],-1,false),c(p,lo[0],-1,false),c(p,hi[0],-1,true),c(q,hi[1],-1,true));
    const tone=tint*(.94+rand(i*13+seed)*.08);
@@ -122,11 +124,12 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
    deck=defensive?f.deck:ground.east.plane(mid.x,mid.z)+(northern?2.10:.85),
    top=defensive&&(f.id==='battery-n'||f.id==='battery-e')?batteryCrown(f,mid,ground):deck+(bastion?.48:northern?.47:.30),id=bastion?'bastion-ne':northern?'battery-n':defensive?f.id:'east-south-curtain';
   const crown=p=>defensive&&(f.id==='battery-n'||f.id==='battery-e')?batteryCrown(f,p,ground):top;
-  section(a,b,{id,top:crown,thickness:bastion?1.35:northern?1.25:1.55,broken:!bastion&&!northern,seed:900+i});
+  const salient=bastion?almenaraSalientFace(outline[i],outline[i+1]):0;
+  section(a,b,{id,top:crown,thickness:bastion?1.35:northern?1.25:1.55,broken:!bastion&&!northern,seed:900+i,salient});
   if(bastion)bastionRim.push({a,b,top});
   record.perimeterSegments++;
   // Splayed corners are reinforced by irregular pale ashlar blocks.
-  if(detail==='full'&&i%3===0){const base=heightAt(a.x,a.z),rows=Math.max(1,Math.min(8,Math.floor((top-base)/.5)));for(let r=0;r<rows;r++)batch.box(key(id,'worn-ashlar'),a.x,base+.24+r*.5,a.z,.72+(r%2)*.14,.43,.72,-Math.atan2(b.z-a.z,b.x-a.x),.89+rand(r+i)*.08);}
+  if(detail==='full'&&i%3===0&&salient!==1){const base=heightAt(a.x,a.z),rows=Math.max(1,Math.min(8,Math.floor((top-base)/.5)));for(let r=0;r<rows;r++)batch.box(key(id,'worn-ashlar'),a.x,base+.24+r*.5,a.z,.72+(r%2)*.14,.43,.72,-Math.atan2(b.z-a.z,b.x-a.x),.89+rand(r+i)*.08);}
   if(northern||bastion){
    const spacing=bastion?4.0:1.85,width=bastion?2.5:1.06,height=bastion?.88:1.10,thickness=bastion?1.05:.68,yaw=-Math.atan2(b.z-a.z,b.x-a.x),dx=(b.x-a.x)/l,dz=(b.z-a.z)/l;
    const count=Math.max(0,Math.floor(l/spacing));

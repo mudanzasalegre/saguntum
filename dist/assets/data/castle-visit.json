@@ -2086,8 +2086,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Observa la banda clara que gira bajo el pretil del baluarte y cómo se apoya el conjunto sobre la roca. Sigue después la muralla descendente de Tres Castellets y busca la cámara baja del nido de ametralladora próximo a Daoiz; el croquis de Fuentes documenta su acceso acodado.",
-      "modelNote": "Planta y posición se contrastan con ortofoto, cartografía y el plano municipal. El nido se representa a partir de su huella y croquis; su alzado es aproximado y no copia las torres de otros nidos del castillo. La muralla conserva quiebros y desniveles sin completar tramos desaparecidos. La cornisa sigue la traza que ya tenía el muro. Su sección y su vuelo son interpretaciones de la fotografía, no medidas.",
+      "lookFor": "Observa la banda clara que gira bajo el pretil del baluarte y cómo se apoya el conjunto sobre la roca. Sigue después la muralla descendente de Tres Castellets y busca la cámara baja del nido de ametralladora próximo a Daoiz; el croquis de Fuentes documenta su acceso acodado. Distingue la cornisa continua de los sillares claros que giran en la esquina inmediatamente debajo.",
+      "modelNote": "Planta y posición se contrastan con ortofoto, cartografía y el plano municipal. El nido se representa a partir de su huella y croquis; su alzado es aproximado y no copia las torres de otros nidos del castillo. La muralla conserva quiebros y desniveles sin completar tramos desaparecidos. La cornisa sigue la traza que ya tenía el muro. Su sección y su vuelo son interpretaciones de la fotografía, no medidas. Bajo la cornisa, la esquina noreste muestra las hiladas de sillares grandes en las dos caras fotografiadas. El despiece y el resalte son orientativos. No se rectifica la curva de la muralla a partir de una sola vista oblicua.",
       "sourceIds": [
         "foto-ricsol-2022",
         "plan-director-2000",
@@ -2111,6 +2111,11 @@
             "note": "Ricardo, reportaje de Castillos Ricsol publicado el 6 de marzo de 2022; toma sin fecha consignada. La banda clara recorre las dos caras visibles bajo el pretil."
           },
           {
+            "label": "Situar la esquina noreste desde arriba · ortofoto ICV 2025",
+            "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:4326&BBOX=-0.27522,39.67654,-0.27471,39.67689&WIDTH=875&HEIGHT=780&FORMAT=image%2Fjpeg",
+            "note": "Vuelo de primavera de 2025. Localiza la esquina y los dos frentes; no confirma el tamaño de los sillares ni mide su altura."
+          },
+          {
             "label": "Ver el extremo de Almenara desde la ladera",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-17.jpg",
             "note": "Ricardo, Castillos Ricsol. La vista amplia sitúa el extremo alto respecto a los muros de la ladera, pero no permite medir la cornisa."
@@ -2119,6 +2124,19 @@
             "label": "Leer el recinto oriental en el Plan Director",
             "url": "https://aytosagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=110",
             "note": "INTEINCO, documento de 2000, hoja 110. Contexto de la plaza; no certifica el estado reciente ni permite atribuir los sillares a una fase."
+          }
+        ],
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-baluarte-sillares-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-baluarte-sillares.md",
+            "alt": "Comparativa de la esquina de Almenara: los sillares grandes giran bajo la cornisa en las dos caras visibles.",
+            "caption": "El detalle de sillería del extremo noreste sustituye los bloques genéricos de la esquina. La cornisa, el perfil del muro y el paso no cambian. Las juntas de la maqueta son orientativas."
           }
         ]
       }
