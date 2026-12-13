@@ -147,14 +147,24 @@ function front(g,lo,hi,materials){
   f(upperFrames,b,b+shoulder,below,h+.095,.034);
   f(upperFrames,a-shoulder,b+shoulder,h,h+.095,.062);
  }
- const gate=newFace();
- const bar=(a,b)=>rod(gate,a,b,.027);
- for(const u of [l+.035,(l+r)/2,r-.035])bar(P(u,y+.02,-.20),P(u,h-.05,-.20));
- for(let k=0;k<=4;k++){
-  const bot=y+.04+k*(h-y-.10)/4;
-  bar(P(l+.04,bot,-.20),P(r-.04,bot,-.20));
-  if(k<4)bar(P(l+.04,bot,-.20),P((l+r)*.5,bot+(h-y-.1)/4,-.20));
- }
+ const gate=newFace(),panel=newFace(),reflection=newFace();
+ const w=r-l,hDoor=h-y,split=l+w*.53,near=-.19;
+ const Y=t=>y+t*hDoor;
+ const fold=(u,v)=>P(u,Y(v),near),bar=(u0,y0,u1,y1,d=.027)=>rod(gate,fold(u0,y0),fold(u1,y1),d);
+ const j0=l+.034,j1=r-.034;
+ // The archive photo reads asymmetrically: a braced grille in the left
+ // leaf and a darker leaf on the right, with a light patch at mid-height.
+ // Matte backing only: do not infer a notice, a reflection or a room.
+ f(panel,j0,j1,Y(.018),Y(.273),near-.049);
+ f(reflection,j0,split-.008,Y(.285),Y(.965),near-.059);
+ f(reflection,split+.035,j1-.037,Y(.371),Y(.607),near-.055);
+ for(const u of [j0,split,j1])bar(u,.019,u,.982,.038);
+ for(const t of [.019,.273,.414,.554,.687,.834,.982])bar(j0,t,split,t,t===.982?.033:.022);
+ for(const t of [.019,.273,.482,.607,.982])bar(split,t,j1,t,.029);
+ for(const [a,b] of [[.28,.549],[.541,.826],[.826,.961]])bar(j0,a,split,b,.04);
+ bar(j0,.788,split,.49,.032);
+ mesh(g,panel,materials.depth,'paño ciego inferior del acceso',false);
+ mesh(g,reflection,materials.gateTone,'tonos de la puerta, lectura de archivo',false);
  f(coping,-.06,width+.06,hi-.115,hi+.035,.13);
  f(coping,-.035,width+.035,hi-.235,hi-.129,.066);
  mesh(g,upperFrames,materials.reveal,'recercos altos conservados en la fotografía');
@@ -244,6 +254,7 @@ export function createPreReformTheatreMuseum(){
   reveal:new T.MeshStandardMaterial({color:'#aaa08c',roughness:1,side:T.DoubleSide}),trim:new T.MeshStandardMaterial({color:'#c6beae',roughness:1,side:T.DoubleSide}),
   depth:new T.MeshStandardMaterial({color:'#47433d',roughness:1,side:T.DoubleSide}),deck:new T.MeshStandardMaterial({color:'#c2b9a3',roughness:1,side:T.DoubleSide}),
   metal:new T.MeshStandardMaterial({color:'#4c4a43',roughness:.7,metalness:.18}),
+  gateTone:new T.MeshStandardMaterial({color:'#948d7e',roughness:.98,side:T.DoubleSide}),
   courtGlass:new T.MeshStandardMaterial({color:'#4e5651',roughness:.62,metalness:.12,side:T.DoubleSide}),
   courtFrame:new T.MeshStandardMaterial({color:'#6e7167',roughness:.82,side:T.DoubleSide})};
  const cap=new T.ShapeGeometry(roofShape(roof,court));cap.rotateX(-Math.PI/2);cap.translate(0,hi,0);

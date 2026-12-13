@@ -193,7 +193,7 @@
         }
       ],
       "lookFor": "Compara el arco abierto del graderío con la cubierta rectangular de la escena. Sigue el desnivel hacia el castillo y hacia la ciudad.",
-      "modelNote": "La implantación conserva la cartografía del atlas. Las copas se localizan visualmente en la ortofoto; especies, alturas, rocas y acabados son aproximados. La fecha de consulta de la imagen no es la fecha de captura. En «Antes de la reforma», el patio del museo de 1952 distingue dos caras acristaladas. La fotografía y la ortofoto guían la lectura, no las cotas ni los interiores. La foto de Llueca deja ver el remate claro bajo la baranda del museo y la junta que lo separaba del muro de contención. El detalle se incorpora sólo a «Antes de la reforma». En la pasarela 04-B del Carrer Vell, la rejilla visible se basa en la partida 5.8 de RACONS. Se conserva el apoyo del modelo; el acabado no acredita el paso presencial. La pasarela contigua 04-A conserva el perfil del modelo, pero muestra una malla más cerrada y pletinas más anchas, según la partida 5.9. El suelo bajo la terraza del museo distingue los paños oscuros y las bandas claras visibles en la foto de Llueca. Es una interpretación visual, sólo en «Antes de la reforma», sin coches ni marcas medidas. La fototeca compara el murete bajo, la rigola rojiza del lado del Teatro y la rigola de granito del lado de la ladera. La sección CC’ reproduce el detalle del proyecto: no da por medido el ancho del asfalto ni instala una barandilla nueva en la maqueta.",
+      "modelNote": "La implantación conserva la cartografía del atlas. Las copas se localizan visualmente en la ortofoto; especies, alturas, rocas y acabados son aproximados. La fecha de consulta de la imagen no es la fecha de captura. En «Antes de la reforma», el patio del museo de 1952 distingue dos caras acristaladas. La fotografía y la ortofoto guían la lectura, no las cotas ni los interiores. La foto de Llueca deja ver el remate claro bajo la baranda del museo y la junta que lo separaba del muro de contención. El detalle se incorpora sólo a «Antes de la reforma». En la pasarela 04-B del Carrer Vell, la rejilla visible se basa en la partida 5.8 de RACONS. Se conserva el apoyo del modelo; el acabado no acredita el paso presencial. La pasarela contigua 04-A conserva el perfil del modelo, pero muestra una malla más cerrada y pletinas más anchas, según la partida 5.9. El suelo bajo la terraza del museo distingue los paños oscuros y las bandas claras visibles en la foto de Llueca. Es una interpretación visual, sólo en «Antes de la reforma», sin coches ni marcas medidas. La fototeca compara el murete bajo, la rigola rojiza del lado del Teatro y la rigola de granito del lado de la ladera. La sección CC’ reproduce el detalle del proyecto: no da por medido el ancho del asfalto ni instala una barandilla nueva en la maqueta. La puerta del museo de 1952 se lee sólo en «Antes de la reforma»: la reja diagonal no es simétrica y el paño inferior es oscuro. El rectángulo claro se representa sin texto ni material atribuido.",
       "sourceIds": [
         "teatro-man-urbanismo-2026",
         "teatro-estructura-1986",
@@ -333,6 +333,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-museo-puerta-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · detalle de antes de 1990",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=7",
+            "alt": "Antes y después de la puerta del museo de 1952, con barrotes y diagonales a la izquierda y paño oscuro con un rectángulo claro a la derecha.",
+            "caption": "La foto publicada en 1984 deja ver que las dos mitades de la puerta no eran iguales. Se interpreta la reja y la diferencia de tonos; no se añade texto, interior ni acceso nuevo.",
+            "adaptation": "Dos encuadres de la maqueta histórica del Atlas y del Simulador. La fotografía de archivo permanece enlazada."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-baranda-escena-visores.webp",
             "width": 1072,
             "height": 704,
@@ -345,6 +357,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Puerta del museo de 1952 · foto publicada en 1984",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=7",
+            "note": "Emilio Llueca Úbeda, ARSE 19, p. 42 (p. 434 de la recopilación). La reja diagonal de un lado contrasta con el lado en sombra. No consta la fecha exacta de toma. La fotografía se enlaza, no se reproduce."
+          },
           {
             "label": "Baranda trasera de la plataforma · foto del dossier de visita",
             "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
