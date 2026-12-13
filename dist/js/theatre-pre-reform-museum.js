@@ -17,6 +17,7 @@ export const PRE_REFORM_MUSEUM_FRONT=Object.freeze({
  edge:[3,0],orientationConfidence:'inferred from relief, orthophoto and photograph',
  door:{at:.50,width:1.26,height:2.46,depth:.40},
  slits:[.08,.22,.355,.50,.65,.79],slotWidth:1.20,slotHeight:.13,slotDrop:.73,
+ centreSlotWidth:1.56,doorTablet:{width:.33,height:.24,aboveLintel:.27,relief:.049},
  terraceDepth:1.76,retainingDrop:2.08,railHeight:.94,capBand:.125,bedJoint:.035,exactDimensions:false,interiorDocumented:false
 });
 export function museumFrontFrame(){
@@ -120,7 +121,10 @@ function rod(face,A,B,d){
 function front(g,lo,hi,materials){
  const {width,point:P}=museumFrontFrame(),D=PRE_REFORM_MUSEUM_FRONT;
  const door=[D.door.at*width-D.door.width/2,D.door.at*width+D.door.width/2,lo,lo+D.door.height,D.door.depth];
- const slits=D.slits.map(t=>[t*width-D.slotWidth/2,t*width+D.slotWidth/2,hi-D.slotDrop-D.slotHeight,hi-D.slotDrop,.17]);
+ const slits=D.slits.map(t=>{
+  const span=t===D.door.at?D.centreSlotWidth:D.slotWidth;
+  return [t*width-span/2,t*width+span/2,hi-D.slotDrop-D.slotHeight,hi-D.slotDrop,.17];
+ });
  const cuts=[door,...slits],Xs=[0,width,...cuts.flatMap(([l,r])=>[l,r])].sort((a,b)=>a-b),Ys=[...new Set([lo,hi,...cuts.flatMap(([, ,bot,top])=>[bot,top])])].sort((a,b)=>a-b);
  const face=newFace(),returns=newFace(),shadow=newFace(), coping=newFace(), terrace=newFace(),support=newFace(),capBand=newFace(),bedJoint=newFace(),upperFrames=newFace();
  const f=(dest,x0,x1,y0,y1,v=0)=>add(dest,P(x0,y0,v),P(x1,y0,v),P(x1,y1,v),P(x0,y1,v),[[x0/4.6,y0/4.6],[x1/4.6,y0/4.6],[x1/4.6,y1/4.6],[x0/4.6,y1/4.6]]);
@@ -139,6 +143,19 @@ function front(g,lo,hi,materials){
  const [l,r,y,h]=door;
  for(const [a,b]of [[l-.10,l],[r,r+.10]])f(returns,a,b,y,h+.12,.035);
  f(returns,l-.10,r+.10,h,h+.12,.035);
+ // The old frontal photograph shows a small pale, shaped patch in the
+ // gap below the wider central panel. No legible device or text survives
+ // at this resolution; the neutral stone face is a visual approximation.
+ const tablet=newFace(),spec=D.doorTablet,mid=(l+r)/2,bottom=h+spec.aboveLintel;
+ const outline=[[-.36,0],[.36,0],[.50,.72],[.27,1],[-.27,1],[-.50,.72]];
+ const tabletPoint=([dx,dy],v)=>P(mid+dx*spec.width,bottom+dy*spec.height,v);
+ for(let i=0;i<outline.length;i++){
+  const a=outline[i],b=outline[(i+1)%outline.length],A=tabletPoint(a,spec.relief),B=tabletPoint(b,spec.relief);
+  const c=tabletPoint([0,.52],spec.relief);
+  tablet.p.push(...c,...A,...B);tablet.uv.push(.5,.52,a[0]+.5,a[1],b[0]+.5,b[1]);
+  add(tablet,tabletPoint(a,.004),tabletPoint(b,.004),B,A);
+ }
+ mesh(g,tablet,materials.tablet,'pequeño motivo claro sobre el dintel');
  // In Llueca's image the narrow shadows sit above shallow stone-framed
  // panels; their lower panels are filled, not windows nor new apertures.
  for(const [a,b,y,h]of slits){
@@ -278,6 +295,7 @@ export function createPreReformTheatreMuseum(){
  if(foundationMap)retaining.addEventListener('dispose',()=>foundationMap.dispose());
  const materials={wall,retaining,
   capBand:new T.MeshStandardMaterial({color:'#d4cebf',roughness:.96,side:T.DoubleSide}),
+  tablet:new T.MeshStandardMaterial({color:'#dad3bf',roughness:.98,side:T.DoubleSide}),
   bedJoint:new T.MeshStandardMaterial({color:'#7a7467',roughness:1,side:T.DoubleSide}),
   reveal:new T.MeshStandardMaterial({color:'#aaa08c',roughness:1,side:T.DoubleSide}),trim:new T.MeshStandardMaterial({color:'#c6beae',roughness:1,side:T.DoubleSide}),
   depth:new T.MeshStandardMaterial({color:'#47433d',roughness:1,side:T.DoubleSide}),deck:new T.MeshStandardMaterial({color:'#c2b9a3',roughness:1,side:T.DoubleSide}),
