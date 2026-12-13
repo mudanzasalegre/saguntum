@@ -2185,6 +2185,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-escalera-tablero-visores.webp",
+            "width": 1064,
+            "height": 375,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del Teatro anterior a 1990",
+            "url": "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49",
+            "alt": "La misma escalera del tablero de 1970 vista desde la orchestra; a la derecha se distingue la parte vertical más oscura de cada peldaño.",
+            "caption": "La foto superior publicada por El Temps en 1989 muestra las huellas claras y el frente de los peldaños en sombra. Se interpreta el contraste, no un material distinto ni un cambio de forma.",
+            "adaptation": "Lámina propia, con la misma cámara en ambas versiones. No reproduce la fotografía de prensa."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-baranda-escena-visores.webp",
             "width": 1072,
             "height": 704,

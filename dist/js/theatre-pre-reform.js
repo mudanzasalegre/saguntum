@@ -206,10 +206,15 @@ export function createPreReformTheatreStage(){
   name(new THREE.Mesh(geo,rearSupport),'trasera de mampostería · lectura de las secciones'));
  addStageRearRail(g,design);
  const step=design.stairs;
+ // In the 1989 photograph the treads catch the light; the risers read
+ // darker below them. Preserve the plan, profiles and five modeled steps:
+ // monochrome prints do not establish different materials or survey colours.
+ const riser=new THREE.MeshStandardMaterial({color:'#aaa69c',roughness:1,map:lipFinish,side:THREE.DoubleSide});
+ const stepFaces=[slab,slab,slab,slab,riser,slab]; // BoxGeometry +Z faces the orchestra.
  for(let i=0;i<step.treads;i++){
   const depth=(step.front-step.back)/step.treads,z=step.front-(i+.5)*depth;
   const top=(i+1)*deckY/step.treads,h=top+.03;
-  const m=name(new THREE.Mesh(new THREE.BoxGeometry(step.right-step.left,h,depth),slab),'escalón del tablero '+(i+1));
+  const m=name(new THREE.Mesh(new THREE.BoxGeometry(step.right-step.left,h,depth),stepFaces),'escalón del tablero '+(i+1));
   m.position.set((step.left+step.right)/2,top-h/2,z);g.add(stageUv(m));
  }
  // No hypothetical 1990 excavated foundations in view, no new walkable
