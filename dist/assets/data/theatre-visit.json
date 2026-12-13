@@ -3398,6 +3398,18 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/reforma-antes-obra-terminada.webp",
+            "width": 1000,
+            "height": 1110,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Antes de 1990 · obras de 1990–1993 · publicado en enero de 1994",
+            "url": "https://www.anparq.org.br/dvd-enanparq-4/SESSAO%2024/S24-01-ALMEIDA%2C%20E%3B%20BOGEA%2C%20M.pdf#page=12",
+            "alt": "Tres esquemas: antes de la reforma, tablero bajo y antiguo museo con patio; durante la obra, volumen alto sin cubierta y grúa; en la publicación de 1994, frente escénico cubierto.",
+            "caption": "No todas las fotos del «después» muestran la obra acabada. La toma aérea con grúa y sin cubierta corresponde a la intervención en curso. Las páginas de Domus muestran el Teatro rehabilitado; no son referencias del estado reciente de los accesos.",
+            "adaptation": "Lámina original sin escala. Los archivos que permiten comparar los tres momentos están enlazados aquí."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/ruina-1870-laurent.webp",
             "width": 899,
             "height": 639,
@@ -3488,6 +3500,16 @@
         ],
         "archiveLinks": [
           {
+            "label": "La vista aérea anterior y la obra con grúa · ENANPARQ, figura 4",
+            "url": "https://www.anparq.org.br/dvd-enanparq-4/SESSAO%2024/S24-01-ALMEIDA%2C%20E%3B%20BOGEA%2C%20M.pdf#page=12",
+            "note": "La vista de la izquierda muestra el recinto anterior; en la de la derecha se ve la grúa sobre el volumen en obra. Las dos fotografías tienen encuadres distintos: no sirven por sí solas para tomar medidas."
+          },
+          {
+            "label": "El frente y la cubierta recién terminados · Domus, n.º 756",
+            "url": "https://www.domusweb.it/en/from-the-archive/2024/01/11/giorgio-grassi-and-the-sagunto-theater-from-the-domus-archive.html",
+            "note": "Enero de 1994, archivo reeditado en 2024. Las fotos y los planos muestran la rehabilitación, no fijan la fecha de cada toma ni el estado de 2026."
+          },
+          {
             "label": "Comparar la foto anterior a la reforma con el dibujo del proyecto · 1989",
             "url": "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49",
             "note": "Nel·lo Pellicer, El Temps, 24 de julio de 1989, p. 49, arriba. Se distinguen los peldaños junto a la orchestra y el patio abierto del antiguo museo. Abajo se muestra el proyecto, no el estado de la foto."
@@ -3566,6 +3588,55 @@
             "label": "La prensa de 1908 identifica al fotógrafo",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/7-art.tarsilo.pdf#page=7",
             "note": "Társilo Caruana Puig, Arse, pág. 167, recoge una noticia de 18 de abril de 1908 que atribuye a Gómez Durán las fotos del reportaje. No es la fecha de toma ni la de publicación de la revista."
+          }
+        ]
+      },
+      "historicalGallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/reforma-antes-obra-terminada.webp",
+            "width": 1000,
+            "height": 1110,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Antes de 1990 · obras de 1990–1993 · publicado en enero de 1994",
+            "url": "https://www.anparq.org.br/dvd-enanparq-4/SESSAO%2024/S24-01-ALMEIDA%2C%20E%3B%20BOGEA%2C%20M.pdf#page=12",
+            "alt": "Tres esquemas: antes de la reforma, tablero bajo y antiguo museo con patio; durante la obra, volumen alto sin cubierta y grúa; en la publicación de 1994, frente escénico cubierto.",
+            "caption": "No todas las fotos del «después» muestran la obra acabada. La toma aérea con grúa y sin cubierta corresponde a la intervención en curso. Las páginas de Domus muestran el Teatro rehabilitado; no son referencias del estado reciente de los accesos.",
+            "adaptation": "Lámina original sin escala. Los archivos que permiten comparar los tres momentos están enlazados aquí."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "La vista aérea anterior y la obra con grúa · ENANPARQ, figura 4",
+            "url": "https://www.anparq.org.br/dvd-enanparq-4/SESSAO%2024/S24-01-ALMEIDA%2C%20E%3B%20BOGEA%2C%20M.pdf#page=12",
+            "note": "La vista de la izquierda muestra el recinto anterior; en la de la derecha se ve la grúa sobre el volumen en obra. Las dos fotografías tienen encuadres distintos: no sirven por sí solas para tomar medidas."
+          },
+          {
+            "label": "El frente y la cubierta recién terminados · Domus, n.º 756",
+            "url": "https://www.domusweb.it/en/from-the-archive/2024/01/11/giorgio-grassi-and-the-sagunto-theater-from-the-domus-archive.html",
+            "note": "Enero de 1994, archivo reeditado en 2024. Las fotos y los planos muestran la rehabilitación, no fijan la fecha de cada toma ni el estado de 2026."
+          },
+          {
+            "label": "Comparar la foto anterior a la reforma con el dibujo del proyecto · 1989",
+            "url": "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49",
+            "note": "Nel·lo Pellicer, El Temps, 24 de julio de 1989, p. 49, arriba. Se distinguen los peldaños junto a la orchestra y el patio abierto del antiguo museo. Abajo se muestra el proyecto, no el estado de la foto."
+          },
+          {
+            "label": "Comparar el graderío en 1989 y tras la reforma",
+            "url": "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
+            "note": "La imagen derecha está fechada en 1989; a la izquierda aparece el Teatro rehabilitado. Crédito conjunto de la publicación: Jesús Císcar / Carles Francesc."
+          },
+          {
+            "label": "Ver la fachada del antiguo museo antes de las obras",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=7",
+            "note": "Emilio Llueca Úbeda, Arse 19 (1984), p. 434. Foto de archivo, fecha de toma no publicada."
+          },
+          {
+            "label": "Teatro antes de la rehabilitación · fotografía de 1985",
+            "url": "https://gdocu.upv.es/alfresco/service/api/node/content/workspace/SpacesStore/f9276b9c-9656-447d-a066-8906d64d2cab/6080.pdf?guest=true#page=55",
+            "note": "García Poveda, edición de la UPV, p. 55. La fecha es anterior a la intervención integral, no a todas las consolidaciones. No se reproduce la imagen."
           }
         ]
       }
