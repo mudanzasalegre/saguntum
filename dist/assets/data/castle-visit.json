@@ -1290,7 +1290,7 @@
         }
       ],
       "lookFor": "Sitúa el sector al norte del templo y observa cómo las defensas posteriores pueden ocultar estructuras más antiguas. En la lámina, fíjate en el corte y sigue el rebosadero a través del muro oriental. El volumen se muestra vacío para poder leer el revestimiento, no porque el depósito esté abierto hoy.",
-      "modelNote": "El corte local conserva las medidas descritas por la excavadora: 6 × 2,90 m, 4 m de profundidad y rebosadero de 30 × 34 cm a través del muro oriental de 1,20 m. Sus curvas, el estrechamiento de la cavidad y la posición fina del conducto son interpretativos. La batería y el muro posterior la ocultan: no se abre el terreno ni se representa una ruta de acceso. Es distinta de la gran cisterna sur.",
+      "modelNote": "El corte local conserva las medidas descritas por la excavadora: 6 × 2,90 m, 4 m de profundidad y rebosadero de 30 × 34 cm a través del muro oriental de 1,20 m. Sus curvas, el estrechamiento de la cavidad y la posición fina del conducto son interpretativos. La batería y el muro posterior la ocultan: no se abre el terreno ni se representa una ruta de acceso. Es distinta de la gran cisterna sur. El estudio interactivo permite mirar el revoco y el conducto sin situar una cámara recorrible en el mapa.",
       "sourceIds": [
         "cisterna-norte-1984"
       ],
@@ -1326,8 +1326,14 @@
             "label": "Consultar la sección y el rebosadero · figura 2",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/782239a3-8e2d-43a5-810d-0e6fffb57f35/content#page=3",
             "note": "p. 197. La sección dibuja el estrechamiento hacia el fondo y el encuentro con los sillares. El conducto no es un acceso para personas."
+          },
+          {
+            "label": "Abrir el PDF en el repositorio de la Universitat de València",
+            "url": "https://roderic.uv.es/bitstream/handle/10550/43997/195.pdf#page=3",
+            "note": "Otra dirección para el mismo artículo. La memoria describe las cotas y el revoco; no acredita el aspecto ni el acceso actuales."
           }
-        ]
+        ],
+        "interiorStudy": "./assets/visitas/castle/modelos/cisterna-norte-foro.html"
       }
     },
     {

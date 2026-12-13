@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cisterna norte del Foro · Saguntum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102527;color:#f5ead7;font:16px/1.5 system-ui}
+main{width:min(100%,70rem);margin:auto;padding:clamp(14px,4vw,36px)}h1{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.13;margin:6px 0}
+p{margin:.48rem 0;color:#d9e3db}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:#ebc895;font-size:.81rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:#f9ecd4;background:#1f3639;border:1px solid #718481;border-radius:6px;padding:.5rem .85rem}
+button[aria-pressed=true]{background:#e8c38b;color:#162721;border-color:#e8c38b}a{color:#f3d09d}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#scene{width:100%;height:clamp(235px,50vh,490px);background:#253738;border:1px solid #557270;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}.refs{padding-left:1.15rem}.fallback{max-width:100%;height:auto}.missing #scene,.missing .controls{display:none}
+</style>
+<main><div class="eyebrow">Saguntum · Castillo · Plaza de Armas</div>
+<h1>Cisterna norte del Foro</h1>
+<p>Estudio 3D del depósito del sondeo de 1983. Es una pieza separada del terreno y no representa una entrada ni el estado de conservación actual.</p>
+<div class="controls" role="group" aria-label="Encuadres del estudio">
+<button type="button" data-view="axon" aria-pressed="true" disabled>Cavidad abierta</button>
+<button type="button" data-view="inside" aria-pressed="false" disabled>Desde el fondo</button>
+<button type="button" data-view="outlet" aria-pressed="false" disabled>Rebosadero oriental</button>
+</div>
+<div id="scene" role="img" aria-label="Corte oblicuo de la cisterna del flanco norte"></div>
+<p id="caption" aria-live="polite">Corte oblicuo del depósito, sin relleno ni cubierta reconstruida.</p>
+<details id="fallback"><summary>Ver la planta y el corte sin 3D</summary>
+<img class="fallback" src="../../castillo/fotos/cisterna-norte-corte.webp" alt="Planta acotada y corte con el rebosadero oriental de la cisterna norte" width="1520" height="896" loading="lazy"></details>
+<p><strong>Cotas publicadas:</strong> 6 × 2,90 m de planta y 4 m de profundidad. El rebosadero tiene 30 × 34 cm y atraviesa el muro oriental de 1,20 m.</p>
+<p>El revoco de cal y arena está documentado. Curvas, posición fina del conducto y color se muestran de forma orientativa. El corte no representa toda la altura del muro oriental. No se recrean la cubierta, el agua ni la conexión exterior.</p>
+<ul class="refs"><li><a href="https://roderic.uv.es/bitstream/handle/10550/43997/195.pdf#page=2">Carmen Aranegui · planta del sondeo, p. 196</a></li><li><a href="https://roderic.uv.es/bitstream/handle/10550/43997/195.pdf#page=3">Sección y flanco oriental, p. 197</a></li></ul>
+</main><script type="module" src="./cisterna-norte-foro.js"></script></html>

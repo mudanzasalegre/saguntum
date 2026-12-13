@@ -24,7 +24,9 @@ export function renderStopPhotoCollection(gallery) {
   const studyText=studyPath==='./assets/visitas/castle/modelos/nou-pilars.html'
     ? 'Vista de conjunto y encuadre bajo el arco, sin abrir el depósito en el mapa.'
     : studyPath==='./assets/visitas/castle/modelos/cisterna-sur-foro.html'
-      ? 'Planta, interior y corte transversal de las dos galerías, sin abrir el depósito en el mapa.' : '';
+      ? 'Planta, interior y corte transversal de las dos galerías, sin abrir el depósito en el mapa.'
+      : studyPath==='./assets/visitas/castle/modelos/cisterna-norte-foro.html'
+        ? 'Cavidad, revoco y rebosadero oriental de la cisterna pequeña, sin abrir el depósito en el mapa.' : '';
   const study=studyText?'<p class="visit-interior-study"><a href="'+esc(studyPath)+'" target="_blank" rel="noopener noreferrer">Abrir el estudio 3D de la cisterna <span aria-hidden="true">↗</span></a><br>'+studyText+'</p>':'';
   const photos = Array.isArray(gallery?.photos) ? gallery.photos.filter(cleanPhoto) : [];
   const links = Array.isArray(gallery?.archiveLinks) ? gallery.archiveLinks.filter(item => item?.label && safeUrl(item.url) !== '#') : [];
