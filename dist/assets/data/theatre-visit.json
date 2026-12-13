@@ -2035,7 +2035,8 @@
         "teatro-proyecto-1993",
         "teatro-casa-arquitectura",
         "teatro-fotos-turisme",
-        "teatro-foto-frente-2020-pve"
+        "teatro-foto-frente-2020-pve",
+        "teatro-foto-pellicer-1989"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2138,6 +2139,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la escalera de la plataforma y el patio del museo · foto publicada en 1989",
+            "url": "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49",
+            "note": "Nel·lo Pellicer, El Temps, 24 de julio de 1989, p. 49, arriba. Se distinguen los peldaños junto a la orchestra y el patio abierto del antiguo museo. Abajo se muestra el proyecto, no el estado de la foto."
+          },
           {
             "label": "Baranda trasera de la plataforma · foto del dossier de visita",
             "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
@@ -3150,7 +3156,8 @@
         "teatro-ferrant-fundacion-arquia",
         "teatro-arche-comparativa-cavea-2012",
         "teatro-indice-dossier-2008",
-        "teatro-gomez-duran-1908"
+        "teatro-gomez-duran-1908",
+        "teatro-foto-pellicer-1989"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -3261,6 +3268,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Comparar la foto anterior a la reforma con el dibujo del proyecto · 1989",
+            "url": "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49",
+            "note": "Nel·lo Pellicer, El Temps, 24 de julio de 1989, p. 49, arriba. Se distinguen los peldaños junto a la orchestra y el patio abierto del antiguo museo. Abajo se muestra el proyecto, no el estado de la foto."
+          },
           {
             "label": "Ver la postal de L. Roisin",
             "url": "https://bivaldi.gva.es/es/consulta/registro.cmd?id=11149",
@@ -4585,6 +4597,17 @@
       "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC/d4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq/r%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa/AEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=13",
       "accessed": "2026-12-13",
       "note": "Distingue el murete existente, las barras de 12 mm, la pletina baja separada de la piedra y el anclaje al murete."
+    },
+    {
+      "id": "teatro-foto-pellicer-1989",
+      "title": "La plataforma y el patio del museo antes de la reforma",
+      "author": "Nel·lo Pellicer",
+      "year": 1989,
+      "type": "fotografía original publicada en prensa",
+      "locator": "El Temps, n.º 266, 24 de julio de 1989, p. 49 · foto superior",
+      "url": "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49",
+      "accessed": "2026-12-13",
+      "note": "La foto superior, en blanco y negro, muestra la plataforma clara frente a la orchestra, su escalera y el patio abierto del antiguo museo. La fecha es la de publicación, no la de la toma. El dibujo inferior es del proyecto; la foto de la p. 48 es de Tarragona. Solo enlace."
     }
   ],
   "methodology": [
@@ -4644,6 +4667,11 @@
     }
   ],
   "historicalArchive": [
+    {
+      "label": "Ver la escalera de la plataforma y el patio del museo · foto publicada en 1989",
+      "url": "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49",
+      "note": "Nel·lo Pellicer, El Temps, 24 de julio de 1989, p. 49, arriba. Se distinguen los peldaños junto a la orchestra y el patio abierto del antiguo museo. Abajo se muestra el proyecto, no el estado de la foto."
+    },
     {
       "label": "Aditus este y oeste antes de la reforma · lámina V",
       "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20",
