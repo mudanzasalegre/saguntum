@@ -18,7 +18,7 @@ import {appendTheatreVaultBarrel,theatreVaultCourseTexture,THEATRE_VAULT_FINISH}
 import { CAVEA_SLAB_FINISH,caveaSlabTexture,seatingUV,caveaSlabUV,CAVEA_TREAD_FINISH,caveaTreadTexture } from "./theatre-cavea-slab-finish.js";
 import {appendTheatreProscaeniumFacing,PROSCAENIUM_FACING} from "./theatre-proscaenium-facing.js";
 import {appendTheatreScenicWindowBars} from "./theatre-scenic-window-bars.js";
-import {appendTheatreRailPickets} from "./theatre-cavea-rail.js";
+import {appendTheatreRailPickets,appendTheatreWornHandrail} from "./theatre-cavea-rail.js";
 import {makeTheatrePassageFloorTexture} from './theatre-passage-floor.js';
 import {makeTheatreOrchestraSurface} from './theatre-orchestra-surface.js';
 import {makeTheatreStageTimber} from './theatre-stage-timber.js';
@@ -200,6 +200,7 @@ const MATERIALS={
  archaeology:{color:'#c5b69b',roughness:1,map:'masonry'},
  aulaeumCourses:AULAEUM_COURSES,
  rail:{color:'#d5d6c8',roughness:.7,metalness:.27},
+ railPatina:{color:'#a9774d',roughness:.84,metalness:.15},
  rock:{color:'#a8a294',roughness:1},
  bark:{color:'#70614d',roughness:1},
  foliage:{color:'#627449',roughness:1},
@@ -281,8 +282,9 @@ function beam3(batch,key,a,z,width=.1,depth=width,tint=1){
  const A=new THREE.Vector3(...a),B=new THREE.Vector3(...z),axis=B.clone().sub(A),length=axis.length();if(length<.001)return;
  const transform=new THREE.Matrix4().compose(A.add(B).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),axis.normalize()),new THREE.Vector3(width,length,depth));batch.geometry(key,batch.boxGeo,transform,tint);
 }
-function railArc(batch,key,r,y,a0,a1){
- arc(batch,key,r-.027,r+.027,y+.93,y+.98,a0,a1,Math.max(4,Math.ceil((a1-a0)*r/1.8)));
+function railArc(batch,key,r,y,a0,a1,patinaKey=null){
+ if(patinaKey)appendTheatreWornHandrail(batch,key,patinaKey,r,y,a0,a1);
+ else arc(batch,key,r-.027,r+.027,y+.93,y+.98,a0,a1,Math.max(4,Math.ceil((a1-a0)*r/1.8)));
  const count=Math.ceil((a1-a0)*r/.85);for(let i=0;i<=count;i++){const a=a0+(a1-a0)*i/count;batch.box(key,Math.cos(a)*r,y+.47,Math.sin(a)*r,.032,.94,.032);}
  arc(batch,key,r-.024,r+.024,y+.067,y+.087,a0,a1,Math.max(4,Math.ceil((a1-a0)*r/1.8)));
  appendTheatreRailPickets(batch,key,r,y,a0,a1,count);
@@ -435,7 +437,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
    const slabs=modern&&r0<=24.5;
    arc(b,K(o.id,modern?'contemporary':'mixed',slabs?'caveaSlab':modern?'paving':'masonry'),r0,r1,y0,y1,a,z,Math.ceil((z-a)*r1),modern?.96:.87,[0,0],false,slabs?seatingUV(r0,y1,350+r0):0);
   }
-  railArc(b,K(o.id,'contemporary','rail'),r0+.08,y1,o.pale[0],o.pale[1]);
+  railArc(b,K(o.id,'contemporary','rail'),r0+.08,y1,o.pale[0],o.pale[1],r0<=24.5?K(o.id,'contemporary','railPatina'):null);
  }
  qa.vomitoriaFinish={source:'Teatro de Sagunto · Joanbanjo (2011) y Pieter van Everdingen (2020)',surface:'intrados readable from the void, joints in longitudinal courses',dimensionsUnchanged:true,individualPhotographStationsUnconfirmed:true};
  for(const a of vomAngles){

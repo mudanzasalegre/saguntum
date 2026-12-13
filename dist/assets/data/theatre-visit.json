@@ -862,7 +862,7 @@
         }
       ],
       "lookFor": "Sigue una fila hasta su encuentro con el flanco rugoso. Compara también el canto de los asientos con los peldaños de la escalera radial.",
-      "modelNote": "La separación entre revestimiento claro y fábrica rugosa se aproxima a las fotografías. Los límites de cada reparación y el desgaste de cada piedra no se han levantado individualmente. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta. El paso curvo revestido de piedra clara gana juntas de losa en la superficie. El despiece es interpretativo; el ancho, los niveles, el borde y el itinerario no se cambian.",
+      "modelNote": "La separación entre revestimiento claro y fábrica rugosa se aproxima a las fotografías. Los límites de cada reparación y el desgaste de cada piedra no se han levantado individualmente. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta. El paso curvo revestido de piedra clara gana juntas de losa en la superficie. El despiece es interpretativo; el ancho, los niveles, el borde y el itinerario no se cambian. El acabado de los pasamanos curvos de las dos terrazas bajas deja ver zonas ocres en la cara superior y el canto. Los barrotes permanecen claros; el desgaste es interpretativo, no un registro de manchas individuales.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-portaceli-1993",
@@ -890,6 +890,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/cavea-pasamanos-patina-visores.webp",
+            "width": 950,
+            "height": 665,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-pasamanos-patina.md",
+            "alt": "El mismo pasamanos de la cávea antes y después: perfiles claros al principio y manchas ocres en la cara superior tras el ajuste.",
+            "caption": "Comparativa de las mallas del Atlas y del Simulador, con el mismo encuadre. El desgaste irregular distingue las zonas ocres de los barrotes claros. No se reprodujeron manchas individuales ni se cambiaron los perfiles."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/cavea-desde-orchestra-2011.webp",
             "width": 1050,
@@ -920,6 +931,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el graderío desde el panorama de marzo de 2024",
+            "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgID9ipizLQ",
+            "note": "Robert Morgan · Google Maps. Permite distinguir el pasamanos superior y los barrotes claros al girar desde la grada. El panorama se enlaza, no se incluye como imagen."
+          },
           {
             "label": "Ver las vistas institucionales del teatro",
             "url": "https://www.comunitatvalenciana.com/es/valencia/sagunt-sagunto/monumentos/teatro-romano",
@@ -1033,7 +1049,7 @@
         }
       ],
       "lookFor": "Sigue la escalera radial hasta el corredor horizontal. Compara la continuidad de los asientos claros con las interrupciones y los flancos de fábrica conservada.",
-      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta. El paso curvo revestido de piedra clara gana juntas de losa en la superficie. El despiece es interpretativo; el ancho, los niveles, el borde y el itinerario no se cambian. Los dos cierres inclinados en el borde de la sillería clara distinguen las varillas finas que completan los postes. La modulación y el grosor son orientativos. No se repite el herraje en todas las escaleras ni se verifica el acceso presencial. Los peldaños radiales claros llevan un acabado de poro fino sin las juntas radiales de los asientos. Se distingue la superficie de los escalones sin tocar su forma ni su número.",
+      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta. El paso curvo revestido de piedra clara gana juntas de losa en la superficie. El despiece es interpretativo; el ancho, los niveles, el borde y el itinerario no se cambian. Los dos cierres inclinados en el borde de la sillería clara distinguen las varillas finas que completan los postes. La modulación y el grosor son orientativos. No se repite el herraje en todas las escaleras ni se verifica el acceso presencial. Los peldaños radiales claros llevan un acabado de poro fino sin las juntas radiales de los asientos. Se distingue la superficie de los escalones sin tocar su forma ni su número. El acabado de los pasamanos curvos de las dos terrazas bajas deja ver zonas ocres en la cara superior y el canto. Los barrotes permanecen claros; el desgaste es interpretativo, no un registro de manchas individuales.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-almagro-1979",
@@ -1061,6 +1077,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/cavea-pasamanos-patina-visores.webp",
+            "width": 950,
+            "height": 665,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-pasamanos-patina.md",
+            "alt": "El mismo pasamanos de la cávea antes y después: perfiles claros al principio y manchas ocres en la cara superior tras el ajuste.",
+            "caption": "Comparativa de las mallas del Atlas y del Simulador, con el mismo encuadre. El desgaste irregular distingue las zonas ocres de los barrotes claros. No se reprodujeron manchas individuales ni se cambiaron los perfiles."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/cavea-media-barandillas-radiales-visores.webp",
             "width": 1072,
@@ -1130,6 +1157,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el graderío desde el panorama de marzo de 2024",
+            "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgID9ipizLQ",
+            "note": "Robert Morgan · Google Maps. Permite distinguir el pasamanos superior y los barrotes claros al girar desde la grada. El panorama se enlaza, no se incluye como imagen."
+          },
           {
             "label": "Distinguir la caliza clara de la fábrica rugosa bajo la barandilla",
             "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt,_detall_dels_materials.JPG",
