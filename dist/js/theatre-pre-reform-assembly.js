@@ -113,6 +113,36 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
   pose.eye.copy(pose.target).addScaledVector(ray,dolly(hi));pose.fov=lens(hi);
   return pose;
  };
+ // A virtual reading of the open patio from above, not a reconstruction
+ // of the camera position in the 1988 film.
+ const museumCourtyardView=(viewport={})=>{
+  const roof=PRE_REFORM_MUSEUM.roof,y=PRE_REFORM_MUSEUM.approximateRoof;
+  const resolve=(p)=>sheet.localToWorld(new T.Vector3(...p));
+  const target=resolve([-22,y,-38.5]),eye0=resolve([-6,23,-59]);
+  const ray=eye0.clone().sub(target),baseFov=42;
+  const w=viewport.width||1024,h=viewport.height||720;
+  const screen=viewport.frame??{left:0,top:0,right:w,bottom:h,width:w,height:h,offsetX:0,offsetY:0};
+  const camera=new T.PerspectiveCamera(baseFov,w/h,.12,25000);
+  camera.setViewOffset(w,h,screen.offsetX||0,screen.offsetY||0,w,h);
+  const corners=roof.map(([x,z])=>resolve([x,y,z]));
+  const xPad=Math.min(16,screen.width*.05),yPad=Math.min(13,screen.height*.05);
+  const tan=Math.tan(T.MathUtils.degToRad(baseFov)/2);
+  const fit=k=>{
+   const d=Math.min(k,2.1),fov=Math.min(80,T.MathUtils.radToDeg(2*Math.atan(tan*k/d)));
+   const eye=target.clone().addScaledVector(ray,d);
+   camera.position.copy(eye);camera.fov=fov;camera.updateProjectionMatrix();camera.lookAt(target);camera.updateMatrixWorld(true);
+   const wholeRoof=corners.every(p=>{
+    const v=p.clone().project(camera),x=(v.x+1)*w/2,y=(1-v.y)*h/2;
+    return v.z>=-1&&v.z<=1&&x>=screen.left+xPad&&x<=screen.right-xPad&&y>=screen.top+yPad&&y<=screen.bottom-yPad;
+   });
+   return {eye,target,fov,physicalAccess:false,fits:wholeRoof};
+  };
+  if(fit(1).fits)return fit(1);
+  let min=1,max=8;
+  if(!fit(max).fits)return fit(max);
+  for(let i=0;i<14;i++){const k=(min+max)/2;if(fit(k).fits)max=k;else min=k;}
+  return fit(max);
+ };
  // The FISA/Iberia postcard documents a reading from the scene towards
  // the grade. These are authored virtual positions, not camera recovery.
  const caveaFromStageView=(viewport)=>{
@@ -146,5 +176,5 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
   for(const [dolly,fov] of options){const p=fit(dolly,fov);if(p.fits)return p;}
   return fit(36,83);
  };
- return {root,sheet,eastAditusView,westAditusView,museumFacadeView,caveaFromStageView,drainPlan:theatreDrainagePlanView(sheet),sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
+ return {root,sheet,eastAditusView,westAditusView,museumFacadeView,museumCourtyardView,caveaFromStageView,drainPlan:theatreDrainagePlanView(sheet),sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
 }

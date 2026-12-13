@@ -383,6 +383,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/museo-patio-vista-aerea-visores.webp",
+            "width": 1200,
+            "height": 710,
+            "kind": "diagram",
+            "dateLabel": "Encuadre aéreo virtual del museo anterior a 1990",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Vista 3D del contorno del museo antiguo. El patio rectangular queda abierto en el centro de la cubierta rosada.",
+            "caption": "El encuadre del patio permite distinguir la cubierta y el hueco central, sin deducir cuántas hojas tenía la carpintería. No reproduce la posición del helicóptero ni añade un acceso.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-museo-patio-vista-aerea.md"
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/tablero-1970-hormigon-borde-visores.webp",
             "width": 1200,
             "height": 710,
