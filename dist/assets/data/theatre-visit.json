@@ -2666,17 +2666,36 @@
           },
           {
             "kind": "diagram",
-            "src": "./assets/visitas/theatre/fotos/escena-rejas-retorno-oriental-visores.webp",
+            "src": "./assets/visitas/theatre/fotos/escena-vanos-retorno-oriental-visores.webp",
             "width": 1072,
             "height": 864,
             "dateLabel": "13 de diciembre de 2026",
             "author": "Saguntum · Atlas vivo",
-            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-rejas-retorno-oriental.md",
-            "alt": "Comparativa del retorno oriental del escenario con dos rejas verticales en vanos existentes, por encima de un paso abierto.",
-            "caption": "Las dos rejas quedan retranqueadas del ladrillo. Se reproducen sus líneas verticales, no un número de barrotes comprobado. El paso inferior sigue abierto en la maqueta."
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-vanos-retorno-oriental-seccion.md",
+            "alt": "Comparativa del retorno oriental. Sobre dos rejas se abre un vano menor; la reja del medio queda más ancha y más abajo y el paso inferior se conserva.",
+            "caption": "Se leen el vano de arriba, las dos rejas distintas y la puerta inferior. Las cotas del modelo se aproximan a la sección de proyecto, no equivalen a una medición de lo construido."
+          },
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/theatre/fotos/retorno-oriental-hueco-alto-pve-2020.webp",
+            "width": 500,
+            "height": 930,
+            "dateLabel": "25 de febrero de 2020",
+            "author": "Pieter van Everdingen",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_20200225_PvE_(Q3896297).jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "alt": "Parte del retorno oriental bajo la cubierta: ranura iluminada en lo alto y dos huecos con reja a distinta altura.",
+            "caption": "El vano de arriba deja ver una cara clara más atrás. No es una tercera reja ni se interpreta como una abertura hacia la fachada exterior.",
+            "adaptation": "Recorte del retorno oriental y conversión a WebP, sin alterar los colores. Misma licencia."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Distinguir los cuatro niveles del retorno · sección transversal A–A",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/202c92c2-833f-49bd-aa7d-4977b68cf550.jpg",
+            "note": "Grassi y Portaceli. La sección sitúa la abertura alta bajo la cubierta y muestra dimensiones distintas para las dos rejas. Dibujo del proyecto, no levantamiento de la obra actual."
+          },
           {
             "label": "Ver las dos rejas desde la cávea · febrero de 2020",
             "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_20200225_PvE_(Q3896297).jpg",
