@@ -3551,7 +3551,8 @@
         "estudiantes-martinez-lectura-2012",
         "estudiantes-archaechemis-torre-2020",
         "estudiantes-mela-sala-2013",
-        "estudiantes-torres-frente-sur-2021"
+        "estudiantes-torres-frente-sur-2021",
+        "estudiantes-porton-mela-2013"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -3696,9 +3697,30 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-estudiantes-huecos-ala-suroeste.md",
             "alt": "Comparativa: varias ventanas genéricas grandes dan paso a dos huecos más pequeños y retranqueados bajo el alero del ala suroeste.",
             "caption": "Se destacan los dos huecos que se ven desde la ladera. El primero tiene dintel gris. Las dimensiones son aproximadas y la vegetación de las fotos oculta parte del paño."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/estudiantes-porton-madera-visores.webp",
+            "width": 1072,
+            "height": 486,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "13 de diciembre de 2026 · estudio aislado, no integrado en el terreno",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-estudiantes-porton-retorno-oeste.md",
+            "alt": "Comparación de la fachada que se ve ahora en el modelo y una propuesta aislada con el portón de madera entre los huecos y la esquina.",
+            "caption": "Estudio del portón de dos hojas y dintel gris. No se añade a la maqueta exterior: el relieve no encaja todavía con el umbral observado. No se abre un paso."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el portón bajo el alero · Museo Arqueológico, fig. 6.87",
+            "url": "https://www.mela-project.polimi.it/upl/cms/attach/20131029/165134178_5998.pdf#page=61",
+            "note": "Imagen inferior derecha de la p. 633, publicada en 2013. Se ven las hojas de madera, no se documenta el estado actual del paso."
+          },
+          {
+            "label": "Situar el portón entre los huecos y la esquina · 2021",
+            "url": "https://imagenes.elpais.com/resizer/v2/WB73Y64HRNDHBJCTNJN5QWRQNA.JPG?auth=63406bcecaee8a04f2350962260820216f2f19a17b60a678bc3d0e71833ea9e2&width=1960",
+            "note": "Mònica Torres, El País, 29 de abril de 2021. El portón está a la derecha de las ventanas superpuestas y es distinto del vano al final de la escalera metálica."
+          },
           {
             "label": "Ver los dos huecos bajos desde la ladera del Castillo",
             "url": "https://actualidadvalencia.com/wp-content/uploads/2026/10/261008_EDUC_Foto-Centre-de-Visitants-Castell-de-Sagunt.webp",
@@ -5712,6 +5734,17 @@
       "url": "https://elpais.com/cultura/2021-04-29/el-castillo-romano-de-sagunto-una-historia-milenaria-descuidada-que-no-se-cuenta-al-visitante.html",
       "accessed": "2026-12-13",
       "note": "La foto muestra el dintel gris y el primer hueco de la pared bajo el alero. La ladera oculta el resto del paño. No es una medición ni una foto posterior a la renovación de 2026."
+    },
+    {
+      "id": "estudiantes-porton-mela-2013",
+      "title": "Portón de dos hojas del retorno oeste del Centro de Visitantes",
+      "author": "Museo Arqueológico de Sagunto · Politecnico di Milano (MeLa)",
+      "year": 2013,
+      "type": "fotografía original reproducida",
+      "locator": "Vol. 3, p. 633, fig. 6.87, imagen inferior derecha.",
+      "url": "https://www.mela-project.polimi.it/upl/cms/attach/20131029/165134178_5998.pdf#page=61",
+      "accessed": "2026-12-13",
+      "note": "La foto muestra el portón con dos hojas de madera rojiza y un dintel gris. La foto exterior de Mònica Torres publicada en 2021 permite situarlo junto a la esquina; no es el vano de la escalera metálica."
     }
   ],
   "methodology": [
