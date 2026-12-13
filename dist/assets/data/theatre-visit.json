@@ -2663,9 +2663,30 @@
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "adaptation": "Versión reducida en WebP, sin recorte. Se mantiene la indicación de derechos."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-rejas-retorno-oriental-visores.webp",
+            "width": 1072,
+            "height": 864,
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-rejas-retorno-oriental.md",
+            "alt": "Comparativa del retorno oriental del escenario con dos rejas verticales en vanos existentes, por encima de un paso abierto.",
+            "caption": "Las dos rejas quedan retranqueadas del ladrillo. Se reproducen sus líneas verticales, no un número de barrotes comprobado. El paso inferior sigue abierto en la maqueta."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver las dos rejas desde la cávea · febrero de 2020",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_20200225_PvE_(Q3896297).jpg",
+            "note": "Pieter van Everdingen, 25 de febrero de 2020. En el retorno derecho bajo la cubierta aparecen las dos rejas por encima de las gradas laterales, separadas del pequeño hueco próximo al techo."
+          },
+          {
+            "label": "Contrastar los barrotes verticales desde más cerca · enero de 2011",
+            "url": "https://commons.wikimedia.org/wiki/File:Escenari%2C_teatre_rom%C3%A0_de_Sagunt.JPG",
+            "note": "Joanbanjo, 8 de enero de 2011. Se distingue el perfil vertical de las dos rejas y el hueco inferior sin reja. No mide la longitud o sección de cada barra."
+          },
           {
             "label": "Los dos salientes circulares · alzado oeste de proyecto",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/8d68aef5-4156-4633-9a89-fd03ab025fc5.jpg",

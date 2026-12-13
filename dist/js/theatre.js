@@ -690,6 +690,21 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  for(const x of[-19.4,19.4])qa.openings.push({id:'scenic-upper-window-'+x,kind:'scenic-window',localOrigin:[x,15,-17.8],localDirection:[0,0,-1],distance:5.6,width:1.55,height:1.8});
  plan('escena-posterior',[[-26.8,-18],[26.8,-18],[26.8,-23.2],[-26.8,-23.2]],'wall','contemporary');
 
+function appendStageEastGrilles(b,key,sideX,z){
+ // Two recessed grilles visible from the stage; no change to the openings.
+ const members=[];
+ const x=sideX-.24;
+ for(const [w,base,h,count] of [[1.35,8.3,2.1,7],[1.05,14.7,1.5,7]]){
+  const y=base+h*.5,limit=w*.5-.028;
+  const piece=(xx,yy,zz,dx,dy,dz)=>{b.box(key,xx,yy,zz,dx,dy,dz,0,.78);members.push([xx,yy,zz,dx,dy,dz]);};
+  for(const s of [-1,1]){
+   piece(x,base+(s>0?h-.024:.024),z,.035,.032,w-.023);
+   piece(x,y,z+s*limit,.036,h-.049,.032);
+  }
+  for(let i=1;i<=count;i++)piece(x,y,z-limit+2*limit*i/(count+1),.027,h-.057,.031);
+ }
+ return {members:members.length,side:'east-inner-return',existingOpenings:true,lowerPassageUnchanged:true};
+}
  // Lateral scenic masses are full-height volumes. Their slight asymmetry and
  // stepped contacts follow the registered plan; their openings are physical.
  for(const spec of[{x:-29.2,z:-15.65,w:13.7,d:17.2},{x:29.1,z:-15.15,w:13.3,d:15.8}]){
@@ -705,6 +720,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
    if(eastSlot&&side>0){qa.rehabilitation.eastScenicSlot=appendEastScenicSlot(THREE,b,{slot:eastSlot,key:k,metal:K('basilicas','contemporary','metal'),deck:K('basilicas','contemporary','concrete'),stone:K('basilicas','mixed','masonry'),y0:1.2,y1:crownBase,wall:part=>perforatedWall(b,k,part),cap:(x,z,width,depth)=>crownCap(k,{x,z,width,depth})});continue;}
    perforatedWall(b,k,{x:sideX,z,y0:1.2,y1:crownBase,width:d,depth:.85,yaw:PI/2,openings:side===-sign?[{x:0,width:2,bottom:1.2,height:3.5},{x:0,width:1.35,bottom:8.3,height:2.1},{x:0,width:1.05,bottom:14.7,height:1.5}]:[{x:-d*.22,width:.85,bottom:9.8,height:1.2},{x:d*.2,width:.75,bottom:15.8,height:.85}]});
    crownCap(k,{x:sideX,z,width:.85,depth:d});
+   if(sign>0&&side<0)qa.rehabilitation.eastWingGrilles=appendStageEastGrilles(b,K('basilicas','contemporary','metal'),sideX,z);
   }
   const shape=(width,depth,draw)=>eastSlot?splitEastScenicHorizontal(eastSlot,x,z,width,depth,draw):westSlot?splitWestScenicHorizontal(westSlot,x,z,width,depth,draw):draw(x,z,width,depth);
   for(const y of[1.2,8.3,13.7])shape(w-1.7,d-1.7,(X,Z,W,D)=>b.box(K('basilicas','contemporary','limestone'),X,y-.15,Z,W,.3,D));
