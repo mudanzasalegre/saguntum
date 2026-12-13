@@ -1,3 +1,4 @@
+import {westStageOpenings,appendWestStageReturn} from './theatre-west-stage-return.js';
 import {appendStageStairCheek} from './theatre-stage-stair-cheeks.js';
 import {appendCanopyWallPlates} from './theatre-canopy-wall-plates.js';
 import {appendScenicPatternPanel} from './theatre-frons-pattern.js';
@@ -730,9 +731,10 @@ function appendStageEastGrilles(b,key,sideX,z){
    const sideX=x+side*(w/2-.42);
    if(westSlot&&side<0){appendWestScenicTubes(b,K('basilicas','contemporary','metal'),westSlot);qa.rehabilitation.westScenicWalkway=appendWestScenicSlot(THREE,b,{slot:westSlot,key:k,metal:K('basilicas','contemporary','metal'),soffit:K('basilicas','contemporary','concrete'),y0:1.2,y1:crownBase,wall:part=>perforatedWall(b,k,part),cap:(x,z,width,depth)=>crownCap(k,{x,z,width,depth})});continue;}
    if(eastSlot&&side>0){qa.rehabilitation.eastScenicSlot=appendEastScenicSlot(THREE,b,{slot:eastSlot,key:k,metal:K('basilicas','contemporary','metal'),deck:K('basilicas','contemporary','concrete'),stone:K('basilicas','mixed','masonry'),y0:1.2,y1:crownBase,wall:part=>perforatedWall(b,k,part),cap:(x,z,width,depth)=>crownCap(k,{x,z,width,depth})});continue;}
-   perforatedWall(b,k,{x:sideX,z,y0:1.2,y1:crownBase,width:d,depth:.85,yaw:PI/2,openings:side===-sign?(sign>0?stageEastInnerOpenings():[{x:0,width:2,bottom:1.2,height:3.5},{x:0,width:1.35,bottom:8.3,height:2.1},{x:0,width:1.05,bottom:14.7,height:1.5}]):[{x:-d*.22,width:.85,bottom:9.8,height:1.2},{x:d*.2,width:.75,bottom:15.8,height:.85}]});
+   perforatedWall(b,k,{x:sideX,z,y0:1.2,y1:crownBase,width:d,depth:.85,yaw:PI/2,openings:side===-sign?(sign>0?stageEastInnerOpenings():westStageOpenings()):[{x:-d*.22,width:.85,bottom:9.8,height:1.2},{x:d*.2,width:.75,bottom:15.8,height:.85}]});
    crownCap(k,{x:sideX,z,width:.85,depth:d});
    if(sign>0&&side<0){qa.rehabilitation.eastWingGrilles=appendStageEastGrilles(b,K('basilicas','contemporary','metal'),sideX,z);qa.rehabilitation.eastInnerHighOpening={...stageEastInnerOpenings().at(-1),section:'A–A',outerWallUnchanged:true};}
+    if(sign<0&&side>0)qa.rehabilitation.westWingReturn=appendWestStageReturn(b,{metal:K('basilicas','contemporary','metal'),concrete:K('basilicas','contemporary','concrete')},sideX,z);
   }
   const shape=(width,depth,draw)=>eastSlot?splitEastScenicHorizontal(eastSlot,x,z,width,depth,draw):westSlot?splitWestScenicHorizontal(westSlot,x,z,width,depth,draw):draw(x,z,width,depth);
   for(const y of[1.2,8.3,13.7])shape(w-1.7,d-1.7,(X,Z,W,D)=>b.box(K('basilicas','contemporary','limestone'),X,y-.15,Z,W,.3,D));
