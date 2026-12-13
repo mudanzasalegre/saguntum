@@ -1522,7 +1522,7 @@
         }
       ],
       "lookFor": "Mira los dos óculos de tres lóbulos y atraviesa el paso para localizar el arco interior rebajado y sus tres aberturas estrechas. Desde el reverso, reconoce la escalera lateral, las bases ataludadas y la diferencia de altura entre los cuerpos. Desde Armas, la grava termina antes del arco y el firme se abre en una plataforma clara. Ya dentro, busca la hoja con dos tablones de distinto ancho, bastidor y una cerradura baja. Al salir por el arco bajo, el firme gira suavemente y se ensancha en el cruce hacia la plaza de Almenara. Mira también hacia arriba: el aparejo de ladrillo acompaña la curva de la bóveda sin cambiar de dirección al acercarse a la clave. Sobre el arco bajo, desde dentro, se distingue el rótulo pintado de la puerta. Visto desde Armas, en el lateral que queda a la derecha hay una abertura redonda distinta de los dos óculos del frente.",
-      "modelNote": "La forma se contrasta con fotografías de ambas caras, la postal de BIVALDI y documentación de restauración. Espesores, altura, asimetría y pendiente del paso son aproximaciones; la postal sin fecha no se rotula como un estado actual. En el lado de Armas se distingue el ensanche de firme claro antes del arco, visible en la foto de SEGIPSA y en la ortofoto del ICV. No se fija su material exacto ni una cota levantada. La cara de madera detallada sigue la figura 10 del levantamiento FORTMED de 2019 y una foto interior. Se representa una sola cara en esa resolución; la colocación y escala de la hoja son interpretativas. La huella clara del lado oriental sigue la ortofoto de 2025 y una vista del reverso. Se mantiene la rasante interpretativa; no se atribuye al paso un material exacto ni accesibilidad certificada. La superficie interior conserva la misma forma; solo se ajustó cómo se dibujan las hiladas. El número, tamaño y recorrido exacto de las juntas no se han medido. El rótulo del arco interior se representa como pintura desgastada, no como una placa, y sin recuperar por completo las zonas perdidas. Tipografía y medidas aproximadas. El nuevo entrante del lateral representa el contorno visible sin atravesar el muro: la profundidad real no se ha verificado.",
+      "modelNote": "La forma se contrasta con fotografías de ambas caras, la postal de BIVALDI y documentación de restauración. Espesores, altura, asimetría y pendiente del paso son aproximaciones; la postal sin fecha no se rotula como un estado actual. En el lado de Armas se distingue el ensanche de firme claro antes del arco, visible en la foto de SEGIPSA y en la ortofoto del ICV. No se fija su material exacto ni una cota levantada. La cara de madera detallada sigue la figura 10 del levantamiento FORTMED de 2019 y una foto interior. Se representa una sola cara en esa resolución; la colocación y escala de la hoja son interpretativas. La huella clara del lado oriental sigue la ortofoto de 2025 y una vista del reverso. Se mantiene la rasante interpretativa; no se atribuye al paso un material exacto ni accesibilidad certificada. La superficie interior conserva la misma forma; solo se ajustó cómo se dibujan las hiladas. El número, tamaño y recorrido exacto de las juntas no se han medido. El rótulo del arco interior se representa como pintura desgastada, no como una placa, y sin recuperar por completo las zonas perdidas. Tipografía y medidas aproximadas. El nuevo entrante del lateral representa el contorno visible sin atravesar el muro: la profundidad real no se ha verificado. Desde el lado de la plaza de Almenara, a la derecha al mirar el arco bajo, se distingue una isla de revoco y una placa de obra. No es el rótulo pintado dentro de la bóveda. Los límites, la altura y el acabado son orientativos; no se transcribe el texto ni se representa el cartel independiente del suelo como un punto medido.",
       "sourceIds": [
         "plan-director-2000",
         "alfoldy-baebii-1977",
@@ -1617,9 +1617,30 @@
             "alt": "Vista oblicua del frontis de Almenara con su retorno lateral, base en talud y excavaciones delante.",
             "caption": "Vista desde Armas anterior a las obras de consolidación iniciadas en mayo de 2017. Se leen el grosor del frente, los taludes y el encuentro con el terreno arqueológico.",
             "adaptation": "Versión reducida en WebP, sin recorte ni retoque. Se mantiene la licencia."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/almenara-revoco-placa-visores.webp",
+            "width": 1200,
+            "height": 642,
+            "kind": "diagram",
+            "dateLabel": "Diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-revoco-placa.md",
+            "alt": "Comparativa del reverso oriental de Almenara: un paño de revoco cálido y una placa pequeña aparecen al lado derecho del arco bajo.",
+            "caption": "Revoco y placa a la derecha al mirar el arco desde Almenara. No son el rótulo interior y no cambian el paso. La placa se sugiere sin copiar su inscripción."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "La placa de obra y el revoco · salida hacia Almenara",
+            "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-2.jpg",
+            "note": "SEGIPSA, publicada en 2025, sin fecha de toma declarada. Primer plano del paño a la derecha del arco bajo. El panel azul exento es otra pieza."
+          },
+          {
+            "label": "Situar el revoco junto al arco bajo · vista abierta",
+            "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-1.jpg",
+            "note": "SEGIPSA, publicada en 2025. El conjunto sitúa la placa en el reverso de Almenara; no está en la portada apuntada de Armas."
+          },
           {
             "label": "Ver la abertura redonda en el lateral sur",
             "url": "https://s2.wklcdn.com/image_203/6119967/199636722/122628248.700x525.jpg",

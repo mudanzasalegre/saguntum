@@ -179,6 +179,28 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  const slitWidth=.14,slitHeight=.4,slitBottom=4.08,slits=[rearCenter-.66,rearCenter+.02,rearCenter+.69];
  for(const x of slits)rearShape.holes.push(holeRect(x-slitWidth/2,slitBottom,x+slitWidth/2,slitBottom+slitHeight));
  extrude(rearShape,-depth,.66,stone,.95);
+ // East exit, north jamb side as seen from the lower square. The same
+ // render island predates the new plaque in the older oblique photograph.
+ // No mapped signpost or opening is added; the face stays in front of the
+ // closed wall, safely clear of the arch, the floor and the lateral return.
+ const rearRender={side:'north',face:'almenara-square',width:.51,height:.36,locallyRelative:true,measured:false};
+ const outlineRender=[[-4.48,.06],[-3.72,.10],[-3.42,.09],[-2.90,.20],[-2.57,.33],[-2.36,.63],[-2.52,.80],[-2.42,1.05],[-2.55,1.24],[-2.30,1.39],[-2.48,1.70],[-2.32,1.83],[-2.44,2.13],[-2.40,2.33],[-2.69,2.57],[-3.12,2.74],[-3.64,2.69],[-3.82,2.78],[-4.43,2.69]];
+ const behind=-depth-.009,renderPhoto=outlineRender.map(([u,y])=>new THREE.Vector2(u,y));
+ const coats=[];
+ for(const ids of THREE.ShapeUtils.triangulateShape(renderPhoto,[])){
+  const [a,b,c0]=ids.map(i=>outlineRender[i]);
+  const idsEast=(b[0]-a[0])*(c0[1]-a[1])-(b[1]-a[1])*(c0[0]-a[0])>0?[a,c0,b]:[a,b,c0];
+  for(const [u,y] of idsEast)coats.push(...tr(u,rearFloor+y,behind));
+ }
+ raw(key('east-render'),coats,.93);
+ const plateU=-3.29,plateY=rearFloor+1.58,plateV=behind-.008;
+ box(key('east-render'),plateU,plateY,plateV,rearRender.width,rearRender.height,.012,1.05);
+ if(detail!=='context'){
+  for(const [y,w,t] of [[.125,.40,.55],[.089,.36,.78],[.062,.37,.79],[.016,.26,.81],[-.016,.34,.77],[-.045,.37,.76],[-.081,.21,.70]]){
+   box(ashlar,plateU,plateY+y,plateV-.007,w,.005,.002,t);
+  }
+  for(const x of [-.235,.235])for(const y of [-.157,.157])box(ashlar,plateU+x,plateY+y,plateV-.007,.014,.014,.003,1.19);
+ }
  // Repaired brick ring, including the visible curved soffit of the lower arch.
  const rearRing=polygon([...segPoints,...segPoints.slice().reverse().map(([x,y])=>[x+(x-rearCenter)*.12,y+.29])]);
  extrude(rearRing,-depth-.028,.75,brick,.9);
@@ -329,7 +351,7 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  });
  const oculiQA=oculi.map(o=>({center:tr(o.x,o.y,-thick/2),axis,radius:.475,throatRadius:.23,wallThickness:thick,shape:'trefoil'}));
  const rearSlits=slits.map(x=>({center:tr(x,slitBottom+slitHeight/2,-depth+.33),axis,width:slitWidth,height:slitHeight,wallThickness:.66}));
- const modelQA={id:g.id,x:g.x,z:g.z,yaw:g.yaw,base:g.base,width:g.width,height:g.height,depth,passageDepth:depth,frontCenter,frontFloorPoint,facadeThickness:thick,walkCenterline,walkWidth:2.25,oculi:oculiQA,rearSlits,paintedMark,lateralRecess:detail==='context'?null:lateralRecess,rearExit:{center:tr(rearCenter,rearFloor,-depth),width:rearWidth,height:rearHeight,shape:'segmental'},documented:['pointed-west-arch','two-trefoil-oculi','lower-segmental-east-arch','three-upper-slits','folded-timber-leaves','two-board-frame-and-low-lock-one-documented-face','battered-piers','lateral-rear-stair'],metricStatus:'visual-estimates-not-a-metric-survey',sourceKeys:['bivaldi-jh4-388','seranco-2019','foto-ricsol-2022','fortmed-2020','almenara-restoration-2017']};
+ const modelQA={id:g.id,x:g.x,z:g.z,yaw:g.yaw,base:g.base,width:g.width,height:g.height,depth,passageDepth:depth,frontCenter,frontFloorPoint,facadeThickness:thick,walkCenterline,walkWidth:2.25,oculi:oculiQA,rearSlits,paintedMark,rearRender,lateralRecess:detail==='context'?null:lateralRecess,rearExit:{center:tr(rearCenter,rearFloor,-depth),width:rearWidth,height:rearHeight,shape:'segmental'},documented:['pointed-west-arch','two-trefoil-oculi','lower-segmental-east-arch','three-upper-slits','folded-timber-leaves','two-board-frame-and-low-lock-one-documented-face','battered-piers','lateral-rear-stair'],metricStatus:'visual-estimates-not-a-metric-survey',sourceKeys:['bivaldi-jh4-388','seranco-2019','foto-ricsol-2022','fortmed-2020','almenara-restoration-2017']};
  qa.almenara=modelQA;
  qa.portals.push({...g,...modelQA,openingBottom:floor(0,0),openingCrown:g.base+g.height,facadeSource:'seranco-2019; bivaldi-jh4-388; ricsol-front-and-reverse'});
  qa.features.push({...modelQA,id:'almenara-distinct-front-and-rear'});
