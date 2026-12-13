@@ -321,7 +321,9 @@ export function createPreReformTheatreMuseum(){
  const {roof,court,approximateBase:lo,approximateRoof:hi}=PRE_REFORM_MUSEUM;
  const g=new T.Group();g.name='Teatro anterior a 1990 · antiguo museo de 1952';
  const roofMap=museumRoofMap();
- const tile=new T.MeshStandardMaterial({color:roofMap?'#eee8df':'#d2cbbc',map:roofMap,bumpMap:roofMap,bumpScale:.011,roughness:1,side:T.DoubleSide});
+ // The 1988 RTVE flyover distinguishes this muted pink roof from the stone walls.
+ // It does not establish a measured colour or a roofing material.
+ const tile=new T.MeshStandardMaterial({color:roofMap?'#f4cfc5':'#c29b90',map:roofMap,bumpMap:roofMap,bumpScale:.011,roughness:1,side:T.DoubleSide});
  if(roofMap)tile.addEventListener('dispose',()=>roofMap.dispose());
  const map=stoneMap(),foundationMap=stoneMap(true);
  const wall=new T.MeshStandardMaterial({color:map?'#e7dccc':'#b8ad96',map,bumpMap:map,bumpScale:.020,roughness:1,side:T.DoubleSide});

@@ -193,7 +193,7 @@
         }
       ],
       "lookFor": "Compara el arco abierto del graderío con la cubierta rectangular de la escena. Sigue el desnivel hacia el castillo y hacia la ciudad.",
-      "modelNote": "La implantación conserva la cartografía del atlas. Las copas se localizan visualmente en la ortofoto; especies, alturas, rocas y acabados son aproximados. La fecha de consulta de la imagen no es la fecha de captura. En «Antes de la reforma», el patio del museo de 1952 distingue dos caras acristaladas. La fotografía y la ortofoto guían la lectura, no las cotas ni los interiores. La foto de Llueca deja ver el remate claro bajo la baranda del museo y la junta que lo separaba del muro de contención. El detalle se incorpora sólo a «Antes de la reforma». En la pasarela 04-B del Carrer Vell, la rejilla visible se basa en la partida 5.8 de RACONS. Se conserva el apoyo del modelo; el acabado no acredita el paso presencial. La pasarela contigua 04-A conserva el perfil del modelo, pero muestra una malla más cerrada y pletinas más anchas, según la partida 5.9. El suelo bajo la terraza del museo distingue los paños oscuros y las bandas claras visibles en la foto de Llueca. Es una interpretación visual, sólo en «Antes de la reforma», sin coches ni marcas medidas. La fototeca compara el murete bajo, la rigola rojiza del lado del Teatro y la rigola de granito del lado de la ladera. La sección CC’ reproduce el detalle del proyecto: no da por medido el ancho del asfalto ni instala una barandilla nueva en la maqueta. La puerta del museo de 1952 se lee sólo en «Antes de la reforma»: la reja diagonal no es simétrica y el paño inferior es oscuro. El rectángulo claro se representa sin texto ni material atribuido. En la vista anterior a la reforma aparece una pequeña masa arbolada entre el antiguo museo y el lateral del Teatro. Tres copas interpretativas evocan la mancha que se distingue en las ortofotos, sin atribuirles especie, árbol individual ni escala exacta. La parte central de la subida baja desde Castell muestra el adoquín en abanicos y la franja recta junto al lado del Teatro. Es el acabado de 2017, sin añadir camino ni cambiar cotas. En «Antes de la reforma» se conserva el pavimento base de la maqueta, no una restitución de la calle histórica. El recerco situado sobre la puerta del antiguo museo es algo más ancho que sus vecinos. En la foto destaca un motivo claro sobre el dintel: aparece sin letras, escudo ni atribución.",
+      "modelNote": "La implantación conserva la cartografía del atlas. Las copas se localizan visualmente en la ortofoto; especies, alturas, rocas y acabados son aproximados. La fecha de consulta de la imagen no es la fecha de captura. En «Antes de la reforma», el patio del museo de 1952 distingue dos caras acristaladas. La fotografía y la ortofoto guían la lectura, no las cotas ni los interiores. La foto de Llueca deja ver el remate claro bajo la baranda del museo y la junta que lo separaba del muro de contención. El detalle se incorpora sólo a «Antes de la reforma». En la pasarela 04-B del Carrer Vell, la rejilla visible se basa en la partida 5.8 de RACONS. Se conserva el apoyo del modelo; el acabado no acredita el paso presencial. La pasarela contigua 04-A conserva el perfil del modelo, pero muestra una malla más cerrada y pletinas más anchas, según la partida 5.9. El suelo bajo la terraza del museo distingue los paños oscuros y las bandas claras visibles en la foto de Llueca. Es una interpretación visual, sólo en «Antes de la reforma», sin coches ni marcas medidas. La fototeca compara el murete bajo, la rigola rojiza del lado del Teatro y la rigola de granito del lado de la ladera. La sección CC’ reproduce el detalle del proyecto: no da por medido el ancho del asfalto ni instala una barandilla nueva en la maqueta. La puerta del museo de 1952 se lee sólo en «Antes de la reforma»: la reja diagonal no es simétrica y el paño inferior es oscuro. El rectángulo claro se representa sin texto ni material atribuido. En la vista anterior a la reforma aparece una pequeña masa arbolada entre el antiguo museo y el lateral del Teatro. Tres copas interpretativas evocan la mancha que se distingue en las ortofotos, sin atribuirles especie, árbol individual ni escala exacta. La parte central de la subida baja desde Castell muestra el adoquín en abanicos y la franja recta junto al lado del Teatro. Es el acabado de 2017, sin añadir camino ni cambiar cotas. En «Antes de la reforma» se conserva el pavimento base de la maqueta, no una restitución de la calle histórica. El vuelo emitido en 1988 muestra un tono rosado apagado en la cubierta, alrededor del patio abierto. Se conserva la planta y no se deducen las losas ni el material de la cubierta. El recerco situado sobre la puerta del antiguo museo es algo más ancho que sus vecinos. En la foto destaca un motivo claro sobre el dintel: aparece sin letras, escudo ni atribución.",
       "sourceIds": [
         "teatro-man-urbanismo-2026",
         "teatro-estructura-1986",
@@ -213,7 +213,8 @@
         "teatro-icv-orto-1945",
         "teatro-icv-orto-1956",
         "teatro-malcovati-planos-aereas",
-        "teatro-postal-fisa-iberia-8"
+        "teatro-postal-fisa-iberia-8",
+        "teatro-rtve-vuelo-1988"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -382,6 +383,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/museo-preobra-cubierta-rtve-visores.webp",
+            "width": 1200,
+            "height": 720,
+            "kind": "diagram",
+            "dateLabel": "Cubierta del museo antes de la reforma · vuelo emitido en 1988",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Las dos vistas de la maqueta muestran el mismo patio abierto del antiguo museo. La cubierta gris pasa a un tono rosado, que se distingue de los muros.",
+            "caption": "El vuelo de RTVE de 1988 ayuda a distinguir el tono rosado de la cubierta que bordea el patio. No se han inferido el material, la fecha de colocación ni un despiece exacto.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-museo-preobra-cubierta-rtve-1988.md"
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/cavea-preobra-piedra-contrahuellas.webp",
             "width": 1180,
             "height": 690,
@@ -512,6 +524,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Vuelo de RTVE de 1988 · escena baja, graderío y patio antiguo (0:49)",
+            "url": "https://www.youtube.com/watch?v=O_4Gn-ZSCnI&t=49s",
+            "note": "Emisión del 6 de marzo de 1988; extracto del Centro Arqueológico Saguntino. Hacia 0:49–0:54 se ven el patio abierto con cubierta rosada y la tarima baja delante de la cávea. No es una toma del teatro romano original ni un plano medido."
+          },
           {
             "label": "Panorámica histórica del Teatro y el Castillo · Josep Santesmases, 1984",
             "url": "https://www.ccepc.cat/publicacions/20/patrimoni-oblidat-memoria-literaria",
@@ -2502,6 +2519,11 @@
         ],
         "archiveLinks": [
           {
+            "label": "La tarima de hormigón y la cávea en el vuelo de 1988 (0:52)",
+            "url": "https://www.youtube.com/watch?v=O_4Gn-ZSCnI&t=52s",
+            "note": "En el extracto de RTVE, la plataforma baja se ve delante de la cávea y entre los cuerpos laterales. El plano no determina el grosor ni la disposición de los elementos que aparecen en la superficie."
+          },
+          {
             "label": "Contrastar la trasera en la vista aérea en color · Fundación Arquia, p. 6",
             "url": "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6",
             "note": "Imagen reproducida por Cortés Cotino, Ibáñez Paricio y Llop Martínez. Se distingue el hormigón superior del muro pétreo oscuro. La memoria no fecha la toma de manera inequívoca; el tablero sitúa el estado después de 1970 y antes de 1990."
@@ -4372,8 +4394,9 @@
       "id": "proteccion",
       "date": "1896",
       "title": "Monumento Nacional",
-      "text": "La Gaceta de Madrid del 28 de agosto publicó la declaración. El MAN conmemoró su 130.º aniversario en 2026.",
+      "text": "La Gaceta de Madrid publicó el 28 de agosto la ley del día 26. El MAN conmemoró su 130.º aniversario en 2026.",
       "sourceIds": [
+        "teatro-gaceta-1896",
         "teatro-man-monumento-2026"
       ],
       "period": "modern",
@@ -4700,6 +4723,28 @@
       "locator": "Conferencia del 15 de septiembre de 2026; presentación del argumento urbano",
       "note": "Relaciona el teatro con el foro, la ciudad en terrazas y la imagen monumental de Saguntum.",
       "accessed": "2026-11-26"
+    },
+    {
+      "id": "teatro-gaceta-1896",
+      "title": "Ley de 26 de agosto de 1896: declaración del Teatro Romano de Sagunto como Monumento Nacional",
+      "author": "Ministerio de Fomento · Gaceta de Madrid",
+      "url": "https://www.boe.es/gazeta/dias/1896/08/28/pdfs/GMD-1896-241.pdf#page=1",
+      "type": "publicación oficial",
+      "year": 1896,
+      "locator": "N.º 241, primera página del PDF, p. 735 impresa. Publicada el 28 de agosto de 1896.",
+      "note": "El artículo 1 declara el monumento; el artículo 2 atribuye la custodia a la comisión provincial. No supone una declaración de prioridad frente a otros monumentos.",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "teatro-rtve-vuelo-1988",
+      "title": "A vista de pájaro · Valencia: vuelo sobre el Teatro de Sagunto",
+      "author": "RTVE; extracto publicado por el Centro Arqueológico Saguntino",
+      "url": "https://www.youtube.com/watch?v=O_4Gn-ZSCnI&t=49s",
+      "type": "archivo audiovisual",
+      "year": 1988,
+      "locator": "Emisión del 6 de marzo de 1988; 00:49–00:54 del extracto, no del programa completo.",
+      "note": "Se reconocen la tarima baja de hormigón, la cávea y el patio abierto rodeado por una cubierta de tono rosado. Color interpretativo: el vídeo no acredita material, medidas ni fecha exacta de filmación. Sólo enlace, sin copiar fotogramas.",
+      "accessed": "2026-12-13"
     },
     {
       "id": "teatro-man-monumento-2026",
