@@ -103,6 +103,21 @@ function legacyCaveaStone(){
  const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;
  t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4;return t;
 }
+// Almagro, lámina III (1979), and Nel·lo Pellicer, El Temps p. 49
+// (published 1989), show the rims of the first two treads separating
+// the matte orchestra from the broken seating behind. Only existing
+// vertices receive a more legible edge. The photographs give no colour survey.
+export function legacyOrchestraSeatTint(r0,r1,angle,riser,localV){
+ const i=Math.abs(r0-8.78)<.001&&Math.abs(r1-9.88)<.001?1:
+  Math.abs(r0-9.88)<.001&&Math.abs(r1-11.03)<.001?2:0;
+ if(!i)return [1,1,1];
+ const presence=T.MathUtils.smoothstep(Math.min(angle,Math.PI-angle),.06,.27);
+ const grain=.52+.26*Math.sin(angle*12.2+i*.71)+.22*Math.cos(angle*27.3+.81);
+ const atLip=(1-T.MathUtils.smoothstep(localV,.06,.65));
+ const tone=riser?.035+.071*grain:.052+.081*atLip+.049*grain;
+ const f=(i===1?1:.71)*presence;
+ return [1+f*(tone-.004),1+f*tone,1+f*(tone+.012)];
+}
 // The lowest documented treads are visually flatter and their exposed
 // leading stone is more uneven in brightness than a continuous pale rim.
 // Use coarse, broken patches only in the first seats, not a reconstruction
@@ -156,7 +171,7 @@ function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false,edg
      (riser?.018:.518)+v*.464);
     if(seatBand){
      const [a,b]=seatBand;
-     k=a>=17.03?legacyMiddleSeatTint(a,b,angle,riser,v):legacyLowerSeatTint(a,b,angle,riser,v);
+     k=a<11.03?legacyOrchestraSeatTint(a,b,angle,riser,v):a>=17.03?legacyMiddleSeatTint(a,b,angle,riser,v):legacyLowerSeatTint(a,b,angle,riser,v);
     }
    }
    batch.c.push(...k.map(n=>n*shade));

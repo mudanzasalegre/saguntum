@@ -637,7 +637,8 @@
         "teatro-foto-orchestra-2009-qoan",
         "teatro-foto-orchestra-2012-filpo",
         "teatro-numancia-munoz-carabantes",
-        "teatro-numancia-rodrigo-programa"
+        "teatro-numancia-rodrigo-programa",
+        "teatro-foto-pellicer-1989"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -760,6 +761,34 @@
             "label": "Cómo se invirtió el teatro · testimonio del director",
             "url": "https://www.academia.edu/83773847/Puesta_en_escena_y_recepci%C3%B3n_del_teatro_cl%C3%A1sico_y_medieval_en_Espa%C3%B1a_desde_1939_a_nuestros_d%C3%ADas",
             "note": "Muñoz Carabantes, pp. 82–84, reproduce el relato de Sánchez-Castañer: la antigua escena recibió al público y la acción ocupó la orquesta y la cávea."
+          }
+        ]
+      },
+      "historicalGallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/orchestra-dos-peldanos-preobra-visores.webp",
+            "width": 1072,
+            "height": 486,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "13 de diciembre de 2026 · comparación del modelo anterior a 1990",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-orchestra-dos-peldanos.md",
+            "alt": "Antes y después en el modelo histórico: los dos peldaños bajos se distinguen con un borde más claro junto a la orchestra.",
+            "caption": "Encuadres del modelo, no fotos: el borde claro de los dos primeros peldaños hace legible el encuentro con el suelo. No se retoca la forma del graderío ni se añade un pavimento antiguo."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ver el borde de la orchestra desde poniente · Almagro, lámina III",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=18",
+            "note": "Estudio publicado en 1979. Vista de la cávea desde el oeste. El borde de los peldaños bajos se lee más claro que la superficie mate. No consta la fecha exacta de la toma."
+          },
+          {
+            "label": "Contrastar la franja baja de gradas · foto publicada en 1989",
+            "url": "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49",
+            "note": "Nel·lo Pellicer, El Temps, 24 de julio de 1989, p. 49, arriba. La foto en blanco y negro corrobora el contraste, no el tono o la anchura exacta de las huellas."
           }
         ]
       }
