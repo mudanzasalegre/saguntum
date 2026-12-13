@@ -3693,8 +3693,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Busca el saliente redondeado sobre el foso y las entradas de las dependencias abovedadas. En el interior de la plaza se leen las divisiones de las estancias a cielo abierto. La torre cuadrada que sobresale en la cresta es la del telégrafo óptico. Compara en las fotos el paño de losas grandes junto a la piedra de borde con el resto de la plaza, donde se ve tierra. Mira las franjas verticales oscuras entre las dos puertas de los almacenes.",
-      "modelNote": "La vista cercana interpreta el tramo inicial de las dos bóvedas a partir de las fotos. En sus laterales se distingue un revoco claro en alto y un acabado más oscuro e irregular abajo. El desgaste se representa de forma orientativa, sin atribuir manchas concretas a una u otra cámara. No muestra toda su profundidad ni certifica que sus accesos estén abiertos. El plano y la ortofoto guían los muros visibles. Las cisternas se documentan por separado: no se conoce con precisión la posición de las bocas en la superficie actual. El inventario distingue la puerta norte a nivel del suelo, el zócalo más alto al sur y los cierres metálicos de ambos vanos. El modelo no da paso a la torre ni reconstruye su interior. El vuelo ICV 2025 y las fotos no fijan los límites del pequeño enlosado ni su fecha. La mención histórica de un pavimento con fragmentos cerámicos no se atribuye al enlosado visible. No se repavimenta la plaza en 3D. El acabado de los afloramientos del flanco sur distingue el borde claro de la roca y sus planos inferiores desgastados. Es una interpretación visual, no una datación de la roca o de la muralla. El frente de los dos almacenes distingue las tres franjas de desgaste que bajan del remate entre los vanos. El tono se interpreta a partir de dos fotografías, sin dar una causa o fecha a las manchas ni mover el plano del muro. Desde el foso seco, el pie del bastión redondeado se lee más pardo y oscuro que la mampostería bajo la cornisa. Es una interpretación visual de dos fotos, no una mancha fechada ni una cota levantada.",
+      "lookFor": "Busca el saliente redondeado sobre el foso y las entradas de las dependencias abovedadas. En el interior de la plaza se leen las divisiones de las estancias a cielo abierto. La torre cuadrada que sobresale en la cresta es la del telégrafo óptico. Compara en las fotos el paño de losas grandes junto a la piedra de borde con el resto de la plaza, donde se ve tierra. Mira las franjas verticales oscuras entre las dos puertas de los almacenes. Mira el ladrillo colocado de canto en el dintel de su ventana alta norte.",
+      "modelNote": "La vista cercana interpreta el tramo inicial de las dos bóvedas a partir de las fotos. En sus laterales se distingue un revoco claro en alto y un acabado más oscuro e irregular abajo. El desgaste se representa de forma orientativa, sin atribuir manchas concretas a una u otra cámara. No muestra toda su profundidad ni certifica que sus accesos estén abiertos. El plano y la ortofoto guían los muros visibles. Las cisternas se documentan por separado: no se conoce con precisión la posición de las bocas en la superficie actual. El inventario distingue la puerta norte a nivel del suelo, el zócalo más alto al sur y los cierres metálicos de ambos vanos. El modelo no da paso a la torre ni reconstruye su interior. El vuelo ICV 2025 y las fotos no fijan los límites del pequeño enlosado ni su fecha. La mención histórica de un pavimento con fragmentos cerámicos no se atribuye al enlosado visible. No se repavimenta la plaza en 3D. El acabado de los afloramientos del flanco sur distingue el borde claro de la roca y sus planos inferiores desgastados. Es una interpretación visual, no una datación de la roca o de la muralla. El frente de los dos almacenes distingue las tres franjas de desgaste que bajan del remate entre los vanos. El tono se interpreta a partir de dos fotografías, sin dar una causa o fecha a las manchas ni mover el plano del muro. Desde el foso seco, el pie del bastión redondeado se lee más pardo y oscuro que la mampostería bajo la cornisa. Es una interpretación visual de dos fotos, no una mancha fechada ni una cota levantada. El dintel alto norte distingue piezas verticales en el frente y ladrillo en el intradós. Su despiece es interpretativo; el vano, los cierres bajos y el acceso no cambian. No se calcan las piezas al sur.",
       "sourceIds": [
         "plan-director-2000",
         "archivo-obras-xix",
@@ -3798,9 +3798,25 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-ciudadela-bastion-foso.md",
             "alt": "Comparativa del modelo en Atlas y Simulador: el pie del bastión redondeado se distingue por un tono pardo bajo la mampostería clara.",
             "caption": "Prueba del modelo desde el foso seco. La transición de tonos se interpreta a partir de las fotos; no se han movido piedras, el remate ni el suelo."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/ciudadela-telegrafo-dintel-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-ciudadela-telegrafo-dintel.md",
+            "alt": "Comparativa del dintel alto norte de la torre de la Ciudadela: una banda uniforme antes y ladrillos de canto después, en ambos visores.",
+            "caption": "Detalle del modelo, no foto: piezas verticales sobre la ventana norte y ladrillo en el intradós. La abertura y el acceso siguen igual."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Dintel de la ventana alta del telégrafo",
+            "url": "https://forohistorico.coit.es/index.php/wiki-telegrafia-optica/item/lb032",
+            "note": "Foro Histórico COIT, detalle de la ventana en la galería. El IPCE orienta el frente al norte. Fecha de toma sin verificar; enlace, sin copiar la foto."
+          },
           {
             "label": "Losas grandes y tierra en el recinto · 646",
             "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZzc3qho9yFSGtTMGIxXAJ30Tk-vpPwlkwd7mw_hHhmqK5SpdI6_PawBO1wWaIXq_JWTVBh-txK10Rp-LkW0KVOqPd-sdHTjuSjLf2L5wnCgcwNbDsV3gohZAf10GNstSsIvUm3328Eqg2dOarXi7nKCy37qxAhr6snsqmNmWOGTjq6WGH5ywA174uNOc/s1100/646-%20Sagunto-%20%20Castillo,%20Plaza%20de%20la%20Ciudadela.jpg",

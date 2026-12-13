@@ -1,3 +1,4 @@
+import {appendTelegraphNorthLintel} from './castle-telegraph-north-lintel.js';
 import {matchMuseumAnnexWall,buildMuseumAnnexWall} from "./castle-museo-militar-anexo.js";
 import {MILITARY_MUSEUM_ID,buildMilitaryMuseumPortico} from './castle-museo-militar-portico.js';
 import {SAN_FERNANDO_TRACK,isSanFernandoTrack,appendSanFernandoTrack} from './castle-san-fernando-track.js';
@@ -437,6 +438,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     box(key,side*(half-thick/2),bodyHeight+h/2,d,thick,h,.64);
    }
   }
+  if(detail==='full')appendTelegraphNorthLintel({batch,brick,p,base,half,thick});
   // IPCE L2_32 documents metal closures to both ground-level apertures.
   // Leave their brick jambs and level unchanged; the leaf shape is schematic.
   const gateMetal=keyFor('ciudadela','telegrafo','modern','metal');
