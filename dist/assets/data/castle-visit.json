@@ -2566,7 +2566,7 @@
         }
       ],
       "lookFor": "Entre la terraza norte y la explanada, una franja clara de piedra sigue el borde de la loma. Aparte, en la terraza, se ven dos anillos de borde claro y centro oscuro. La vista hacia el Teatro y la Ciudadela sitúa el recinto. Abre el esquema de esta parada para distinguir el orden de los nueve pilares de los dos anillos de la superficie.",
-      "modelNote": "La franja de piedra se modela pegada a la pendiente. Su trazado se reconoce en dos ortofotos y el pequeño resalte es sólo visual. No es un camino ni un muro reconstruido. Los dos anillos reproducen rasgos visibles en tres ortofotos: su altura se estima y siguen sin confirmarse su función, profundidad o relación con la cisterna. La maqueta no abre un acceso subterráneo. La planta y el corte 3D se muestran como un esquema en la galería. No fijan la altura de la cubierta respecto de la terraza. El estudio 3D separado deja mirar la arcada de ladrillo desde un encuadre bajo, sin abrir el depósito en el mapa.",
+      "modelNote": "La franja de piedra se modela pegada a la pendiente. Su trazado se reconoce en dos ortofotos y el pequeño resalte es sólo visual. No es un camino ni un muro reconstruido. Los dos anillos reproducen rasgos visibles en tres ortofotos: su altura se estima y siguen sin confirmarse su función, profundidad o relación con la cisterna. La maqueta no abre un acceso subterráneo. La planta y el corte 3D se muestran como un esquema en la galería. No fijan la altura de la cubierta respecto de la terraza. El estudio 3D separado deja mirar la arcada de ladrillo desde un encuadre bajo, sin abrir el depósito en el mapa. Otra vista muestra el suelo fisurado y el revestimiento desigual en los pies; no se identifican las manchas como depósitos de agua ni se copian las grietas una a una.",
       "sourceIds": [
         "plan-director-2000",
         "spain-castillo",
@@ -2590,6 +2590,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/castle/fotos/conejera-pie-pilares-visores.webp",
+            "width": 1200,
+            "height": 730,
+            "kind": "diagram",
+            "dateLabel": "Estudio de la cisterna · contraste con fotografía de 2007",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Detalle 3D del pie de los pilares de Nueve Pilares. El revestimiento deja zonas de tono irregular, y el suelo deja de ser liso en la vista nueva.",
+            "caption": "El acabado interpreta las fisuras del suelo y las zonas de revestimiento que se ven en la foto de Civera. Se conserva la planta y no se fija la profundidad de una fisura ni se abre la cisterna.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-conejera-pie-pilares.md"
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castillo/fotos/conejera-nueve-pilares-lectura.webp",
