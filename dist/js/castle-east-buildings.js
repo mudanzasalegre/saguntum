@@ -1,3 +1,4 @@
+import {finishAlmenaraEastWindow} from './castle-almenara-east-window.js';
 // Surviving military buildings in Almenara. Plan: OSM + PNOA; sections:
 // Ricsol 24/28/29 and Mike1979 Russia, Plaça Almenara 01/02 (2014).
 // Openings and relative heights are photographic estimates, not a survey.
@@ -101,8 +102,9 @@ export function buildEastBarracks({THREE,batch,key,platforms,ground,heightAt,sec
    masks.push({id:f.id+'-rooms',outline:room,polygon:room,center:f.center,width:length,depth:distance(innerS,outerS),floorY:floor,permanent:true,clipContext:false});
    panel(innerS,innerN,{id:f.id,floor,top:frontTop,thickness:.63,
     openings:doorTs.map((t,i)=>({at:length*t,width:i===2?1.07:.85,sill:0,head:1.93+(i%2)*.10})),broken:true,tint:.90});
-   panel(innerN,outerN,{id:f.id,floor,top:floor+2.95,thickness:.70,
-    openings:[{at:distance(innerN,outerN)*.53,width:1.07,sill:.94,head:2.25}],tint:.93});
+   const northWindow={at:distance(innerN,outerN)*.53,width:1.07,sill:.94,head:2.25};
+   panel(innerN,outerN,{id:f.id,floor,top:floor+2.95,thickness:.70,openings:[northWindow],tint:.93});
+   record.eastWindowTrim=finishAlmenaraEastWindow({batch,key,id:f.id,a:innerN,b:outerN,floor,center:f.center,window:northWindow,thickness:.70});
    panel(outerS,innerS,{id:f.id,floor,top:floor+2.75,thickness:.65,
     openings:[{at:distance(outerS,innerS)*.45,width:.95,sill:0,head:2.04}],broken:true,tint:.9});
    // Back wall is the mapped curtain built by castle-east.js. Its inner face

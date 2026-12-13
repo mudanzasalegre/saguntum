@@ -1,0 +1,7 @@
+# Castillo · ventana de la nave oriental de Almenara
+
+En la [vista interior de Mike1979 Russia, 29 de julio de 2014](https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Almenara_02.jpg), la ventana del testero norte conserva un dintel oscuro de madera, tramos de ladrillo en ambas jambas y un alféizar. Una [vista exterior de Ricsol](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-28.jpg) confirma el paso de luz a través del mismo testero. No se infiere que la carpintería actual coincida con la de la foto ni se identifica una fase constructiva.
+
+El modelo añade esos detalles **solo por dentro**. El dintel mide **2,08 m de maqueta**, estimados por proporción al hueco, y se prolonga visiblemente a ambos lados. Se conserva la luz que ya tenía el modelo (**1,07 × 1,31 m**), la anchura del muro, el entorno, el techo abierto y los pasos. La posición de cada ladrillo y el desgaste son interpretativos. No se recupera una cubierta ni se añaden huecos.
+
+[Antes y después, Atlas y Simulador](../../dist/assets/visitas/castle/fotos/almenara-ventana-norte-visores.webp) · [Foto interior incorporada a la parada](../../dist/assets/visitas/castle/fotos/almenara-nave-este-mike-2014.webp). La foto está reducida y convertida a WebP, sin recorte, bajo [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), con autoría y original enlazados en la fototeca. La geometría se comprobó localmente en ambos visores; la galería abre a 390 y 1040 px. No publicado en el Site.

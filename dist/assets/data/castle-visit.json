@@ -1727,7 +1727,7 @@
         }
       ],
       "lookFor": "Sigue la escalera y observa cómo cambia la altura del adarve. Mira a través de los huecos de la fachada para reconocer las crujías sin cubierta; al otro lado del patio, compara la ventana del extremo norte del edificio oriental. En la cara que mira al patio, bajo el adarve, el revestimiento claro conserva manchas oscuras que bajan en vertical.",
-      "modelNote": "Las plantas se contrastan con cartografía y ortofoto; las fachadas, la escalera y los huecos, con fotografías fechadas. Los alzados son aproximados y no constituyen una medición del edificio. No se atribuye una función concreta a cada habitación. Desde fuera se distingue un paño de ladrillo sobre el hueco junto a la torre curva. Se modela como receso cerrado; no es una salida ni una ruta a pie. Se distingue ese desgaste solo en la cara interior del lienzo norte. Su distribución es aproximada y no cambia la fábrica, los peldaños, los huecos ni el paso.",
+      "modelNote": "Las plantas se contrastan con cartografía y ortofoto; las fachadas, la escalera y los huecos, con fotografías fechadas. Los alzados son aproximados y no constituyen una medición del edificio. No se atribuye una función concreta a cada habitación. Desde fuera se distingue un paño de ladrillo sobre el hueco junto a la torre curva. Se modela como receso cerrado; no es una salida ni una ruta a pie. Se distingue ese desgaste solo en la cara interior del lienzo norte. Su distribución es aproximada y no cambia la fábrica, los peldaños, los huecos ni el paso. En el testero norte del pabellón oriental se lee el dintel de madera por la cara interior, con alféizar y restos de ladrillo en las jambas. No se estrecha el hueco ni se reconstruye la cubierta.",
       "sourceIds": [
         "foto-ricsol-2022",
         "civera-cisternas-2007",
@@ -1748,6 +1748,32 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-ventana-norte-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Almenara_02.jpg",
+            "alt": "Comparativa del interior del recinto oriental. La ventana añade dintel de madera, alféizar y ladrillo en las jambas sin estrechar la luz.",
+            "caption": "Testero norte de la nave oriental sin cubierta. El dintel largo y los ladrillos de las jambas se distinguen en la vista interior de 2014. El tamaño de la carpintería y de cada pieza no se ha medido.",
+            "adaptation": "Dos encuadres de la malla aislada del Atlas y del Simulador, no fotografías."
+          },
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/castle/fotos/almenara-nave-este-mike-2014.webp",
+            "width": 1135,
+            "height": 757,
+            "author": "Mike1979 Russia",
+            "dateLabel": "29 de julio de 2014",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Almenara_02.jpg",
+            "alt": "Interior sin cubierta de la nave oriental de Almenara, con una hilera de aberturas a la izquierda y la ventana del testero al fondo.",
+            "caption": "Nave oriental de Almenara, mirando hacia el testero norte. La madera sobresale por ambos lados de la ventana y el alféizar de ladrillo queda debajo.",
+            "adaptation": "Reducción a 1135 × 757 y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
             "src": "./assets/visitas/castillo/fotos/almenara-adarve-mike2014.webp",
             "kind": "documentary",
             "width": 1040,
@@ -1763,6 +1789,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la ventana norte desde fuera",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-28.jpg",
+            "note": "Ricsol, galería de Fortificaciones de España publicada en 2022, fecha de toma no confirmada. La luz del hueco atraviesa el testero. No se usa para fijar la altura del edificio."
+          },
           {
             "label": "Las marcas verticales bajo el adarve · foto 24",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-24.jpg",
