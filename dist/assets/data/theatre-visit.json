@@ -1011,7 +1011,7 @@
         }
       ],
       "lookFor": "Sigue la escalera radial hasta el corredor horizontal. Compara la continuidad de los asientos claros con las interrupciones y los flancos de fábrica conservada.",
-      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta. El paso curvo revestido de piedra clara gana juntas de losa en la superficie. El despiece es interpretativo; el ancho, los niveles, el borde y el itinerario no se cambian. Los dos cierres inclinados en el borde de la sillería clara distinguen las varillas finas que completan los postes. La modulación y el grosor son orientativos. No se repite el herraje en todas las escaleras ni se verifica el acceso presencial.",
+      "modelNote": "Se conserva la organización de ocho filas como referencia arqueológica. El acabado visible interpreta el edificio rehabilitado; la comparación con Almagro y las fotos permite distinguir geometría general de detalle conservado. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. En la vista anterior a 1990, el desgaste irregular del borde de las gradas se inspira en las fotos, no cambia el perfil ni copia una piedra concreta. El paso curvo revestido de piedra clara gana juntas de losa en la superficie. El despiece es interpretativo; el ancho, los niveles, el borde y el itinerario no se cambian. Los dos cierres inclinados en el borde de la sillería clara distinguen las varillas finas que completan los postes. La modulación y el grosor son orientativos. No se repite el herraje en todas las escaleras ni se verifica el acceso presencial. Los peldaños radiales claros llevan un acabado de poro fino sin las juntas radiales de los asientos. Se distingue la superficie de los escalones sin tocar su forma ni su número.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-almagro-1979",
@@ -1049,6 +1049,20 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-media-barandillas-radiales.md",
             "alt": "Comparativa del modelo en Atlas y Simulador: varillas verticales finas entre los postes de la barandilla radial de la cávea media.",
             "caption": "Prueba del detalle lateral. Las varillas se incorporan sólo entre los postes de las dos barandillas que bordean las gradas claras de la cávea media, sin variar el paso ni dibujar una reja en cada escalera."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/gradas-peldanos-2011-joanbanjo.webp",
+            "width": 1100,
+            "height": 840,
+            "kind": "archive",
+            "author": "Joanbanjo",
+            "dateLabel": "8 de enero de 2011",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Graons_de_les_grades_del_teatre_rom%C3%A0,_Sagunt.JPG",
+            "alt": "Primer plano de peldaños de piedra clara, con pequeños poros oscuros y los laterales verticales de las gradas.",
+            "caption": "Los peldaños claros tienen un poro irregular y no dibujan las juntas que atraviesan los asientos contiguos. Esta toma de 2011 no sitúa cada escalera ni documenta las obras posteriores.",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
           },
           {
             "src": "./assets/visitas/theatre/fotos/cavea-pasillo-curvo-2011.webp",
@@ -1094,6 +1108,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Distinguir la caliza clara de la fábrica rugosa bajo la barandilla",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt,_detall_dels_materials.JPG",
+            "note": "Joanbanjo, 8 de enero de 2011. La toma de cerca aclara el contraste de superficies, no la fecha de la mampostería ni la posición de cada escalón."
+          },
           {
             "label": "Los tramos inclinados vistos desde la escena · Manuel Portaceli",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/5af18c3b-f45d-4533-9f65-bb90efc5c29d.jpg",

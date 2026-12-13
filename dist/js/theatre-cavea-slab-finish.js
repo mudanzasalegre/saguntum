@@ -38,3 +38,30 @@ export function caveaSlabUV(x,y,z,ny,{radius,top,phase}){
  const across=Math.abs(ny)>.9?Math.hypot(x,z)-radius:y-top;
  return [Math.atan2(z,x)*radius/CAVEA_SLAB_FINISH.width+phase,across/CAVEA_SLAB_FINISH.depth];
 }
+
+/** Unjointed finish for the existing pale radial treads, not the seat slabs.
+ *  Close view: Joanbanjo, 8 Jan 2011. Generate pores rather than copying the
+ *  photograph; no exact pore size, material boundary or plant placement. */
+export const CAVEA_TREAD_FINISH=Object.freeze({repeatMetres:.94,bump:.003});
+export function caveaTreadTexture(THREE){
+ const n=256,half=n*.5,bytes=new Uint8Array(n*n*4),delta=new Float32Array(n*n);
+ for(let i=0;i<2240;i++){
+  const cx=noise(i*13+311)*n,cy=noise(i*27+29)*n,k=noise(i*37+83);
+  const xRadius=.56+k*1.72,yRadius=.36+noise(i*47+881)*.95;
+  for(let y=Math.floor(cy-yRadius);y<=Math.ceil(cy+yRadius);y++)for(let x=Math.floor(cx-xRadius);x<=Math.ceil(cx+xRadius);x++){
+   const a=(x+.5-cx)/xRadius,b=(y+.5-cy)/yRadius,fall=Math.max(0,1-a*a-b*b);
+   delta[((y+n)&(n-1))*n+((x+n)&(n-1))]-=(15+37*k)*fall;
+  }
+ }
+ for(let p=0;p<n*n;p++){
+  const x=p%n,y=Math.floor(p/n),v=236+7*(noise(p*17+2)-.5)
+   +2.6*Math.sin(x/n*2*Math.PI)*Math.cos(y/n*4*Math.PI)
+   +1.25*Math.cos((x-y+half)/n*6*Math.PI)+Math.max(-55,delta[p]);
+  const q=p*4;bytes[q]=Math.round(v);bytes[q+1]=Math.round(v-3);bytes[q+2]=Math.round(v-7);bytes[q+3]=255;
+ }
+ const tex=new THREE.DataTexture(bytes,n,n,THREE.RGBAFormat);
+ tex.name='Teatro · poros de la caliza de los peldaños radiales';
+ tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+ tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.anisotropy=4;tex.needsUpdate=true;
+ return tex;
+}
