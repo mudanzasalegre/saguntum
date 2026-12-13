@@ -1289,8 +1289,8 @@
           "confidence": "interpretive"
         }
       ],
-      "lookFor": "Sitúa el sector al norte del templo y observa cómo las defensas posteriores pueden ocultar estructuras más antiguas. En la lámina, fíjate en el corte y sigue el rebosadero a través del muro oriental. El volumen se muestra vacío para poder leer el revestimiento, no porque el depósito esté abierto hoy.",
-      "modelNote": "El corte local conserva las medidas descritas por la excavadora: 6 × 2,90 m, 4 m de profundidad y rebosadero de 30 × 34 cm a través del muro oriental de 1,20 m. Sus curvas, el estrechamiento de la cavidad y la posición fina del conducto son interpretativos. La batería y el muro posterior la ocultan: no se abre el terreno ni se representa una ruta de acceso. Es distinta de la gran cisterna sur. El estudio interactivo permite mirar el revoco y el conducto sin situar una cámara recorrible en el mapa.",
+      "lookFor": "Sitúa el sector al norte del templo. Compara los 4 m del vaso con el muro oriental, que asciende por encima. En la sección original se aprecia el fondo más estrecho y el rebosadero junto al borde superior. El depósito se muestra vacío para leer el revestimiento, no porque esté abierto hoy.",
+      "modelNote": "El estudio usa las cotas publicadas: vaso de 6 × 2,90 m y 4 m de profundidad, rebosadero de 30 × 34 cm a través del muro oriental de 1,20 m y coronación de ese muro a 6,93 m del fondo. La figura 2 guía el estrechamiento y la posición aproximada del conducto; no se ha topografiado la ubicación fina ni el estado de conservación actual. La batería y el muro posterior la ocultan: no se abre el terreno ni se representa una ruta de acceso. Es distinta de la gran cisterna sur.",
       "sourceIds": [
         "cisterna-norte-1984"
       ],
@@ -1305,15 +1305,14 @@
         "photos": [
           {
             "kind": "diagram",
-            "src": "./assets/visitas/castillo/fotos/cisterna-norte-corte.webp",
-            "width": 1520,
-            "height": 896,
-            "dateLabel": "Planta y corte 3D del sondeo",
-            "author": "Saguntum · lectura a partir de Carmen Aranegui",
+            "src": "./assets/visitas/castle/fotos/cisterna-norte-seccion-1983.webp",
+            "width": 1072,
+            "height": 920,
+            "dateLabel": "Sección del sondeo de 1983",
+            "author": "Saguntum · Atlas vivo, a partir de Carmen Aranegui",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/782239a3-8e2d-43a5-810d-0e6fffb57f35/content#page=3",
-            "alt": "Planta de la cisterna de seis por 2,90 metros y corte 3D de cuatro metros de profundidad, con un rebosadero que atraviesa el muro oriental.",
-            "caption": "El revestimiento interior y el rebosadero distinguen la cavidad de su muro. Se retiran solo para la lectura la fábrica del primer plano y el relleno; el contorno fino es orientativo y el dibujo no abre una visita física.",
-            "adaptation": "Lámina propia a partir de las medidas y las figuras publicadas. No reproduce el dibujo ni una fotografía del sondeo."
+            "alt": "Corte acotado: el vaso se estrecha en el fondo, el rebosadero queda cerca del borde superior y el muro oriental llega a 6,93 m.",
+            "caption": "Renders del estudio 3D, no una copia del dibujo del sondeo. Se interpreta el estrechamiento y el rebosadero; no se modela una entrada física."
           }
         ],
         "archiveLinks": [
@@ -1328,9 +1327,9 @@
             "note": "p. 197. La sección dibuja el estrechamiento hacia el fondo y el encuentro con los sillares. El conducto no es un acceso para personas."
           },
           {
-            "label": "Abrir el PDF en el repositorio de la Universitat de València",
-            "url": "https://roderic.uv.es/bitstream/handle/10550/43997/195.pdf#page=3",
-            "note": "Otra dirección para el mismo artículo. La memoria describe las cotas y el revoco; no acredita el aspecto ni el acceso actuales."
+            "label": "Otra copia del artículo depositada por su autora",
+            "url": "https://www.researchgate.net/profile/Carmen-Aranegui/publication/307804758_La_cisterna_del_flanco_septentrional_del_foro_de_Saguntum/links/5d665dce458515b5b41e13d8/La-cisterna-del-flanco-septentrional-del-foro-de-Saguntum.pdf#page=3",
+            "note": "Mismo artículo cotejado con el PDF de la Universitat; se enlaza sin reproducir sus páginas."
           }
         ],
         "interiorStudy": "./assets/visitas/castle/modelos/cisterna-norte-foro.html"
