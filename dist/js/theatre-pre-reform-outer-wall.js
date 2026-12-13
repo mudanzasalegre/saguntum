@@ -72,3 +72,53 @@ export function appendLegacyOuterWall(batch,warp) {
   quad(point(R,sill,c),point(F,sill,c),point(F,head,c),point(R,head,c),.71);
  }
 }
+
+// A separate finish for the vertical masonry, not stone seating stretched
+// up the wall. Almagro (pl. IV) and HJPD (May 1979) show relatively small,
+// loosely bedded rubble and occasional pale stones. The map is procedural:
+// no measured stone schedule, no colour matching, no photographic pixels.
+// The original cap/floor band (top half of the source canvas) is untouched.
+export function refineLegacyOuterWallMap(texture){
+ if(!texture?.image)return texture;
+ const {width:w,height:h}=texture.image,half=h/2;
+ const ctx=texture.image.getContext('2d'),image=ctx.getImageData(0,half,w,half),pixels=image.data;
+ const fract=x=>x-Math.floor(x),clamp=x=>Math.max(0,Math.min(1,x)),tau=2*Math.PI;
+ const hash=(a,b,c)=>fract(Math.sin(a*128.317+b*71.43+c*47.19)*46291.63);
+ const weights=Array.from({length:21},(_,r)=>.75+.50*hash(r,7,3));
+ const total=weights.reduce((a,b)=>a+b,0);let height=0;
+ const levels=[0,...weights.map(w=>height+=w/total)];levels[21]=1;
+ const beds=weights.map((_,r)=>{
+  const n=9+Math.floor(hash(r,21,5)*5);
+  const widths=Array.from({length:n},(_,i)=>.51+1.10*hash(i,r,9));
+  const sum=widths.reduce((a,b)=>a+b,0);let s=0;
+  const cuts=[0,...widths.map(v=>s+=v/sum)];cuts[n]=1;
+  return {cuts,offset:hash(r,19,8)};
+ });
+ const joints=Array.from({length:w},(_,x)=>{
+  const u=(x+.5)/w;
+  return levels.map((y,r)=>r===0||r===21?y:y+.0038*Math.sin(tau*(u*(3+r%4)+hash(r,7,12)))+.0019*Math.sin(tau*(u*(8+r%6)+hash(r,3,7))));
+ });
+ for(let y=0;y<half;y++)for(let x=0;x<w;x++){
+  const u=(x+.5)/w,v=(y+.5)/half;
+  const z=v,edges=joints[x];
+  let row=0;while(z>edges[row+1])row++;
+  const {cuts,offset}=beds[row],p=fract(u+offset+.013*Math.sin(tau*(v*7+u*4)));
+  let i=0;while(p>cuts[i+1])i++;
+  const hLocal=(z-edges[row])/(edges[row+1]-edges[row]),uLocal=(p-cuts[i])/(cuts[i+1]-cuts[i]);
+  const inset=Math.min((z-edges[row])*half,(edges[row+1]-z)*half,(p-cuts[i])*w,(cuts[i+1]-p)*w);
+  const chip=hash(x>>1,y>>1,12),border=clamp((inset+(chip-.5)*1.7-.14)/2.20);
+  const smooth=border*border*(3-2*border);
+  const base=hash(i,row,4),pale=base>.86?16*(base-.86)/.14:0;
+  const coarse=6*Math.sin(tau*(u*4+v*3))+4.5*Math.cos(tau*(u*9-v*2));
+  const noise=9*(hash(x,y,7)-.5)+7*(chip-.5);
+  const wear=7*Math.sin(tau*(uLocal*.43-hLocal*.77+base));
+  const value=174+coarse*.43+noise*.65+smooth*(15+35*base+pale+wear+coarse*.62)-(chip>.95?7:0);
+  const tint=hash(i,row,19);
+  const j=(y*w+x)*4;
+  pixels[j]=value;pixels[j+1]=value-4+3*tint;pixels[j+2]=value-12+7*tint;pixels[j+3]=255;
+ }
+ ctx.putImageData(image,0,half);
+ texture.name='Pre-1990 · small rubble, upper cavea curtain';
+ texture.needsUpdate=true;
+ return texture;
+}

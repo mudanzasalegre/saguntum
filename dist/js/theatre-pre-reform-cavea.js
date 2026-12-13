@@ -1,5 +1,5 @@
 import * as T from '../assets/vendor/three.core.js';
-import {appendLegacyOuterWall,LEGACY_OUTER_WALL} from './theatre-pre-reform-outer-wall.js';
+import {appendLegacyOuterWall,refineLegacyOuterWallMap,LEGACY_OUTER_WALL} from './theatre-pre-reform-outer-wall.js';
 import {legacyCrownGap} from './theatre-pre-reform-crown.js';
 
 // Dominant plan lines of Almagro AA-013_02 across 16–166 degrees, in metres.
@@ -292,11 +292,11 @@ export function createPreReformTheatreCavea(){
  ringShape(edge,bounds,33.85,37.18,13.9,14.8,wobble,66);
  const outer={p:[],c:[],u:[]};
  appendLegacyOuterWall(outer,wobble);
- // Preserve the original atlas on the separate upper retaining wall.
+ // Keep the coping band; use small masonry only on the wall's vertical band.
  const seating=mesh(s,'#a49d88','superficies del graderío sin placas actuales',legacyCaveaStone(true));
  g.add(seating,
   mesh(edge,'#aea591','plataforma baja del anillo alto'),mesh(bed,'#8e8876','superficie bajo las divisiones radiales'),
-  mesh(outer,'#a69b85','muro alto · cinco huecos documentados',legacyCaveaStone()));
+  mesh(outer,'#a69b85','muro alto · cinco huecos documentados',refineLegacyOuterWallMap(legacyCaveaStone())));
  g.children[3].userData.apertures=LEGACY_OUTER_WALL;
  const finishTextures=[seating.material.map,g.children[3].material.map].filter(Boolean);
  if(finishTextures.length)g.userData.ownedResources={textures:[...new Set(finishTextures)]};

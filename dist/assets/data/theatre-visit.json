@@ -382,6 +382,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+            {
+              "kind": "diagram",
+              "src": "./assets/visitas/theatre/fotos/summa-aparejo-1979-visores.webp",
+              "width": 1240,
+              "height": 758,
+              "dateLabel": "Diciembre de 2026 · comparación del modelo",
+              "author": "Saguntum · Atlas vivo",
+              "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-summa-aparejo-1979.md",
+              "alt": "Antes y después del muro curvo alto del Teatro anterior a la reforma. El nuevo aparejo tiene piedras más pequeñas y juntas menos marcadas, con los mismos huecos rectos.",
+              "caption": "El muro detrás de la grada alta se distingue mejor de los asientos. Se conservan el remate de arriba, la interrupción central y los cinco huecos documentados. El despiece y el color son interpretativos."
+            },
           {
             "src": "./assets/visitas/theatre/fotos/museo-patio-vista-aerea-visores.webp",
             "width": 1200,
@@ -1609,6 +1620,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+            {
+              "kind": "diagram",
+              "src": "./assets/visitas/theatre/fotos/summa-aparejo-1979-visores.webp",
+              "width": 1240,
+              "height": 758,
+              "dateLabel": "Diciembre de 2026 · comparación del modelo",
+              "author": "Saguntum · Atlas vivo",
+              "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-summa-aparejo-1979.md",
+              "alt": "Antes y después del muro curvo alto del Teatro anterior a la reforma. El nuevo aparejo tiene piedras más pequeñas y juntas menos marcadas, con los mismos huecos rectos.",
+              "caption": "El muro detrás de la grada alta se distingue mejor de los asientos. Se conservan el remate de arriba, la interrupción central y los cinco huecos documentados. El despiece y el color son interpretativos."
+            },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/summa-coronacion-preobra-visores.webp",
@@ -1635,6 +1657,11 @@
           }
         ],
         "archiveLinks": [
+            {
+              "label": "Ver la piedra menuda del muro alto · HJPD, mayo de 1979",
+              "url": "https://commons.wikimedia.org/wiki/File:Sagunto-1.jpg",
+              "note": "La foto en color observa la cara curva de la grada alta. El contraste ayuda a distinguir piedras y juntas de los cantos de los asientos. No permite fijar tamaños individuales ni colorimetría."
+            },
           {
             "label": "Distinguir el remate claro del muro alto · vista en color anterior a 1990",
             "url": "https://riunet.upv.es/server/api/core/bitstreams/0605b555-9fb5-410d-9fe7-096d2c8677e4/content#page=69",
