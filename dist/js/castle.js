@@ -40,7 +40,7 @@ export const castleBuildingIds=new Set([...MAPPED_BUILDINGS.map(b=>b.id),'141938
 
 const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const noise=n=>{const v=Math.sin(n*127.13+43.7)*43758.5453;return v-Math.floor(v);};
-const COLORS={stone:'#c7b99e',ashlar:'#dfd4bd',rubble:'#b6aa90',tapial:'#c3b08a',brick:'#bd9276',mortar:'#8e8470',paving:'#bdb39d',path:'#c7b998',roof:'#a99d87','visitor-roof':'#a14447','visitor-fascia':'#a04c3a',tile:'#b88769',metal:'#575e55',glass:'#424b45',wood:'#807157','gate-timber':'#a39c90',
+const COLORS={stone:'#c7b99e',ashlar:'#dfd4bd',rubble:'#b6aa90',tapial:'#c3b08a',brick:'#bd9276',mortar:'#8e8470',paving:'#bdb39d',path:'#c7b998',roof:'#a99d87','visitor-roof':'#a14447','visitor-fascia':'#a04c3a','visitor-quoin':'#aaa7a0',tile:'#b88769',metal:'#575e55',glass:'#424b45',wood:'#807157','gate-timber':'#a39c90',
  'gate-stone':'#c5b9a3',[MONEDA_PLINTH.key]:MONEDA_PLINTH.colour,[SAN_FERNANDO_TRACK.key]:'#f4f3ef','gate-brick':'#be9576',plaster:'#c9b58b','forum-earth':'#b7a78f','forum-gravel':'#c0b39c','forum-stone':'#d2cbbb','worn-ashlar':'#ded9cd','forum-grey-limestone':'#a8a4a0',
  'east-concrete':'#9b968a','east-recess':'#49483d','east-masonry':'#c3bba8','east-render':'#c5b4a1','almenara-north-render':'#c5b4a1','east-rock':'#bcb7a6','east-earth':'#b9ad94','east-scrub':'#707951','dry-grass':'#a19769'};
 Object.assign(COLORS,{'gallery-floor':'#4c5153','gallery-wall':'#c3b8a4','gallery-arch-render':'#b87354','gallery-ground':'#c3b398','gallery-slab':'#b6afa3','gallery-timber':'#624633','iron':'#4d4841','sign-cream':'#e6e1d0','sign-blue':'#3e677f','gallery-green':'#81918a','panel-clay':'#ac705a','lamp-glaze':'#fff9ee','vault-plaster':'#b8aa94','vault-floor':'#a9977d','blue-limestone':'#969e9c','cut-groove':'#606b68','shelter-grey':'#b5b2a4','shelter-oxide':'#9a7167','refectorio-tapia':'#c39a77','refectorio-ashlar':'#d2bca1'});
@@ -85,6 +85,56 @@ const DEFAULT_STOPS=[
  ['ciudadela','Plaza de la Ciudadela','ciudadela',[-.2818811,39.6763446],65],
  ['dos-mayo','Plaza del Dos de Mayo','dos-mayo',[-.2831876,39.6768604],70]
 ];
+function visitorWestFacadePart(id,index,points){
+ if(String(id)!=='1199456167'||points.length!==13)return '';
+ return index===2?'recesses':index===3?'quoin-west':index===4?'quoin-south':'';
+}
+function appendVisitorWestWindows(batch,key,a,b,top,clockwise,bottomA,bottomB,tint){
+ // El hueco doble consta en fotografías; no se abre un paso a un interior.
+ const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz),yaw=-Math.atan2(dz,dx),orient=clockwise?1:-1;
+ const nx=-dz/l*orient,nz=dx/l*orient,mid=l*.48,half=.225;
+ const breaks=[0,mid-half,mid+half,l];
+ const windows=[[top-2.87,top-1.96],[top-1.80,top-.86]];
+ const on=(u,y,v=0)=>[a.x+dx*u/l+nx*v,y,a.z+dz*u/l+nz*v];
+ const base=u=>bottomA+(bottomB-bottomA)*u/l;
+ const face=(u,v,y0,y1,y2,y3)=>{
+  const o=[on(u,y0),on(v,y1),on(v,y2),on(u,y3)];
+  const p=clockwise?[...o[3],...o[2],...o[1],...o[3],...o[1],...o[0]]:[...o[0],...o[1],...o[2],...o[0],...o[2],...o[3]];
+  batch.raw(key('stone'),p,tint);
+ };
+ for(let i=0;i<3;i++){
+  const u=breaks[i],v=breaks[i+1];
+  if(i===1){
+   face(u,v,base(u),base(v),windows[0][0],windows[0][0]);
+   face(u,v,windows[0][1],windows[0][1],windows[1][0],windows[1][0]);
+   face(u,v,windows[1][1],windows[1][1],top,top);
+  }else face(u,v,base(u),base(v),top,top);
+ }
+ const add=(name,u,y,v,w,h,d,t)=>{const [x,,z]=on(u,y,v);batch.box(key(name),x,y,z,w,h,d,yaw,t);};
+ for(const [lo,hi] of windows){
+  add('glass',mid,(lo+hi)/2,.195,2*half,hi-lo,.030,.67);
+  for(const s of [-1,1])add('visitor-quoin',mid+s*(half-.014),(lo+hi)/2,.085,.028,hi-lo,.21,.94);
+  add('visitor-quoin',mid,lo+.021,.080,2*half,.042,.22,.93);
+  add('visitor-quoin',mid,hi-.019,.081,2*half,.038,.216,.96);
+ }
+ add('visitor-quoin',mid,windows[0][1]+.077,.018,.55,.145,.116,1);
+ add('visitor-quoin',mid,windows[1][1]+.035,.018,.53,.071,.11,1);
+}
+function appendVisitorWestQuoins(batch,key,a,b,top,clockwise,part){
+ const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz),yaw=-Math.atan2(dz,dx),orient=clockwise?1:-1;
+ const nx=-dz/l*orient,nz=dx/l*orient,west=part==='quoin-west';
+ const heights=[.37,.34,.41,.30,.38,.35,.32,.39];
+ let y=top-3.57;
+ for(let i=0;i<heights.length;i++){
+  const h=heights[i],wide=(i%2===0)===west;
+  const w=(wide?.48:.31)+.032*Math.sin(i*3.71);
+  const u=west?l-w*.5:w*.5;
+  batch.box(key('visitor-quoin'),a.x+dx*u/l-nx*.016,y+h*.5,a.z+dz*u/l-nz*.016,w,h-.014,.032,yaw,
+   .88+.085*Math.cos(i*2.35)+.035*Math.sin(i*3.19));
+  y+=h;
+ }
+}
+
 function visitorClerestoryEdge(id,index,points){
  // South-facing wings of the mapped footprint; the alternating returns
  // between them are solid and the north wall is intentionally unchanged.
@@ -522,7 +572,10 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    }
    const clerestory=visitorClerestoryEdge(building.id,i,poly),wallTop=clerestory?top-.66:top;
    const positions=[],bottomA=Math.min(base,heightAt(a.x,a.z)-.2),bottomB=Math.min(base,heightAt(b.x,b.z)-.2);
-   if(clockwise)quad(positions,[b.x,bottomB,b.z],[a.x,bottomA,a.z],[a.x,wallTop,a.z],[b.x,wallTop,b.z]);else quad(positions,[a.x,bottomA,a.z],[b.x,bottomB,b.z],[b.x,wallTop,b.z],[a.x,wallTop,a.z]);batch.raw(key,positions,.94+noise(i*19)*.09);
+   const visitorWestPart=visitorWestFacadePart(building.id,i,poly),visitorWestKey=kind=>keyFor(regionId,component,period,kind);
+   if(visitorWestPart==='recesses')appendVisitorWestWindows(batch,visitorWestKey,a,b,top,clockwise,bottomA,bottomB,.94+noise(i*19)*.09);
+   else{if(clockwise)quad(positions,[b.x,bottomB,b.z],[a.x,bottomA,a.z],[a.x,wallTop,a.z],[b.x,wallTop,b.z]);else quad(positions,[a.x,bottomA,a.z],[b.x,bottomB,b.z],[b.x,wallTop,b.z],[a.x,wallTop,a.z]);batch.raw(key,positions,.94+noise(i*19)*.09); }
+   if(visitorWestPart.startsWith('quoin-'))appendVisitorWestQuoins(batch,visitorWestKey,a,b,top,clockwise,visitorWestPart);
    // A roof edge and modest recesses describe the mapped present building;
    // opening counts and elevations remain explicitly interpretive.
    const yaw=-Math.atan2(b.z-a.z,b.x-a.x),nx=-(b.z-a.z)/l,nz=(b.x-a.x)/l;
