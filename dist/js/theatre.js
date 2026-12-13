@@ -1,3 +1,4 @@
+import {appendStageStairCheek} from './theatre-stage-stair-cheeks.js';
 import {appendCanopyWallPlates} from './theatre-canopy-wall-plates.js';
 import {appendScenicPatternPanel} from './theatre-frons-pattern.js';
 import {appendAditusOuterRing} from './theatre-aditus-outer-ring.js';
@@ -743,6 +744,7 @@ function appendStageEastGrilles(b,key,sideX,z){
   b.box(K('basilicas','contemporary','limestone'),x-sign*3,1.05,z+d/2-.35,2.1,.3,1.1);
   // Exterior steps join the aditus level to the side stage door.
   for(let i=0;i<17;i++)b.box(K('basilicas','contemporary','limestone'),sign*(23.4+i*.49),.22+i*.31,-5.65,.51,.32,1.55,0,.96);
+   (qa.rehabilitation.stageStairCheeks??=[]).push(appendStageStairCheek(b,K('basilicas','contemporary','brick'),sign));
   plan('basilicas',[[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'wall','contemporary');
  }
  // Anastilosis visible ante el pilar (Joanbanjo y Dorieo, enero de 2011).
