@@ -5,7 +5,7 @@ import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blav
 import {wantsPlan,markRendered,goToPlan,retry3D} from './render-session.js';
 import * as T from 'three';
 import {renderStopRelatedPlaces} from './visit-related-places.js';
-import {renderStopPhotoCollection} from './castle-panel.js';
+import {renderStopPhotoCollection,CASTLE_OVERVIEW_ALBUM} from './castle-panel.js';
 import {project} from './territory-coordinates.js';
 import {resource,territoryBase,networkBase,loadElevation,makeSampler,buildGround} from './territory-ground.js';
 import {createHeritage} from './territory-heritage.js';
@@ -102,14 +102,15 @@ export async function openSimulator({atlasMode=false}={}){
     if(key===photoStop)return;
     photoStop=key;
     const galleries=collection==='castle'?castleGalleries:collection==='theatre-historical'?theatreHistoricalGalleries:theatreGalleries;
-    theatrePhotos.innerHTML=key?renderStopPhotoCollection(galleries.get(id)):'';
+    const albumOptions=collection==='castle'&&id==='conjunto'?{summaryLabel:CASTLE_OVERVIEW_ALBUM}:undefined;
+    theatrePhotos.innerHTML=key?renderStopPhotoCollection(galleries.get(id),albumOptions):'';
     theatrePhotos.hidden=!theatrePhotos.firstElementChild;
   }
   function showTheatreControls(note){
     const theatre=selected?.id==='theatre',old=theatreEra==='historical';
     // Before the reform uses an overview without a present-day stop or pose.
     // Keep its photographs available without selecting a stop or moving the camera.
-    const photoId=activeStop?.id??(theatre&&old?'teatro-conjunto':null);
+    const photoId=activeStop?.id??(theatre&&old?'teatro-conjunto':selected?.id==='castle'?'conjunto':null);
     showStopPhotos(selected?.id==='castle'?'castle':theatre?(old?'theatre-historical':'theatre'):null,photoId);
     theatreToggle.hidden=!theatre;theatrePlan.hidden=!theatre||!old||!!heritage;
     const inCrossSection=theatre&&old&&!!heritage?.stats.theatreSectionD;

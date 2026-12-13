@@ -237,7 +237,9 @@
         "foto-laurent-1870",
         "foto-ricsol-2022",
         "foto-panorama-castell-2014-mike",
-        "bivaldi-jh3-449"
+        "bivaldi-jh3-449",
+        "bivaldi-castillo-molinos-1795",
+        "bivaldi-castillo-geissler-palancia"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -275,6 +277,34 @@
             "license": "Dominio público (PDM)",
             "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
             "adaptation": "Digitalización de BIVALDI, JH3/449. Reducción y conversión a WebP de ancho 1040 px, sin recorte ni retoque."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/castillo-cerro-molinos-1795.webp",
+            "width": 1240,
+            "height": 852,
+            "kind": "engraving",
+            "dateLabel": "Publicado en 1795",
+            "author": "Tomás López Enguídanos, a partir de Antonio José Cavanilles · BIVALDI",
+            "url": "https://bivaldi.gva.es/es/catalogo_imagenes/grupo.do?path=1019229",
+            "license": "Dominio público (PDM)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "alt": "Grabado del Castillo de Murviedro desde el cerro de los Molinos: torres y paños discontinuos sobre una cresta rocosa.",
+            "caption": "La cresta antes de las grandes obras de comienzos del XIX. El grabado destaca torres separadas, lienzos interrumpidos y barrancos. Sirve para leer una silueta, no para medirla.",
+            "adaptation": "Biblioteca Valenciana Nicolau Primitiu, registro 10044. Hoja completa reducida y convertida a WebP, sin recorte ni retoque."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/castillo-desde-palancia-laborde.webp",
+            "width": 1240,
+            "height": 830,
+            "kind": "engraving",
+            "dateLabel": "Edición 1806–1820 según BIVALDI",
+            "author": "Liger, F. Geissler y François-Jacques Dequevauviller · BIVALDI",
+            "url": "https://bivaldi.gva.es/es/catalogo_imagenes/grupo.do?path=1017288",
+            "license": "Dominio público (PDM)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "alt": "Grabado con el Palancia en primer término, el caserío de Sagunto en la ladera y el Castillo que corona el cerro.",
+            "caption": "Desde la otra orilla se leen tres niveles: el río, la villa y la fortaleza. El rango corresponde a la edición; no permite fechar el dibujo ni atribuir cada muro a una campaña.",
+            "adaptation": "Biblioteca Valenciana Nicolau Primitiu, registro 9813. Hoja completa reducida y convertida a WebP, sin recorte ni retoque."
           }
         ],
         "archiveLinks": [
@@ -4869,6 +4899,17 @@
       "confidence": "documented"
     },
     {
+      "id": "castillo-vista-molinos-1795",
+      "date": "1795",
+      "title": "Una vista anterior a la reconstrucción",
+      "text": "El grabado a partir del dibujo de Cavanilles muestra paños interrumpidos sobre la ladera. Es una vista de época: no tiene escala ni localiza cada torre.",
+      "sourceIds": [
+        "bivaldi-castillo-molinos-1795"
+      ],
+      "period": "modern",
+      "confidence": "documented"
+    },
+    {
       "id": "fortificacion-1811",
       "date": "1810–1813",
       "title": "Asedio y reconstrucción",
@@ -6258,6 +6299,27 @@
       "locator": "BOE núm. 255 de 25 de octubre de 2006, anexo, registro 1236.",
       "accessed": "2026-12-13",
       "note": "Identificación de la pieza en la colección arqueológica; no certifica que esté expuesta hoy."
+    },
+    {
+      "id": "bivaldi-castillo-molinos-1795",
+      "title": "Vista del Castillo de Murviedro tomada del Cerro de los Molinos",
+      "author": "Tomás López Enguídanos, por dibujo de Antonio José Cavanilles",
+      "type": "grabado de archivo · buril",
+      "year": 1795,
+      "url": "https://bivaldi.gva.es/es/consulta/registro.cmd?id=10044",
+      "locator": "BIVALDI, objeto digital 1019229. Cavanilles, Observaciones…, vol. I, p. 121.",
+      "accessed": "2026-12-13",
+      "note": "La biblioteca marca el facsímil como dominio público (PDM). Vista paisajística anterior a las obras de 1810–1813; no es una planta ni un alzado a escala."
+    },
+    {
+      "id": "bivaldi-castillo-geissler-palancia",
+      "title": "Vista general de Sagunto",
+      "author": "Liger, dibujo; F. Geissler, aguafuerte; François-Jacques Dequevauviller, grabado",
+      "type": "grabado de archivo · aguafuerte",
+      "url": "https://bivaldi.gva.es/es/consulta/registro.cmd?id=9813",
+      "locator": "BIVALDI, objeto digital 1017288. Laborde, Voyage pittoresque et historique de l’Espagne, t. I, 2.ª parte. Edición 1806–1820 según catálogo.",
+      "accessed": "2026-12-13",
+      "note": "La biblioteca marca el facsímil como dominio público (PDM). Vista desde la orilla opuesta del Palancia; el rango de la edición no fecha con precisión el paisaje representado."
     }
   ],
   "methodology": [
