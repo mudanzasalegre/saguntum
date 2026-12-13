@@ -22,7 +22,7 @@ import {appendTheatreRailPickets,appendTheatreWornHandrail} from "./theatre-cave
 import {makeTheatrePassageFloorTexture} from './theatre-passage-floor.js';
 import {makeTheatreOrchestraSurface} from './theatre-orchestra-surface.js';
 import {makeTheatreStageTimber} from './theatre-stage-timber.js';
-import {appendTheatreCanopyLattice,appendTheatreCanopyCrossing} from './theatre-canopy-lattice.js';
+import {appendTheatreCanopyLattice,appendTheatreCanopyCrossing,appendTheatreCanopyFront} from './theatre-canopy-lattice.js';
 import * as THREE from '../assets/vendor/three.core.js';
 import {rearEndRecesses,appendRearEndRecessBacks} from './theatre-rear-end-recesses.js';
 import {appendTheatreEnvirons,theatreEnvironsRoadIds,theatreWestPassageDesign} from './theatre-environs.js';
@@ -854,7 +854,7 @@ function appendStageEastGrilles(b,key,sideX,z){
  // sparse truss structure instead of the roof's exterior metal colour.
  const roofFront=-3.5,roofBack=-23,slope=.075,roofTop=z=>20.2+(z-roofFront)*slope,roofCenter=(roofFront+roofBack)/2,roofAngle=-Math.atan(slope);
  const roofGeo=new THREE.BoxGeometry(52.1,.24,(roofFront-roofBack)/Math.cos(roofAngle)),roofMatrix=new THREE.Matrix4().compose(new THREE.Vector3(0,roofTop(roofCenter)-.12,roofCenter),new THREE.Quaternion().setFromEuler(new THREE.Euler(roofAngle,0,0)),new THREE.Vector3(1,1,1));
- b.geometry(K('cubierta','contemporary','roof'),roofGeo,roofMatrix);roofGeo.dispose();
+ appendTheatreCanopyFront(THREE,b,K('cubierta','contemporary','roof'),roofGeo,roofMatrix);roofGeo.dispose();
  for(let z=roofBack+.15;z<roofFront;z+=.49)b.box(K('cubierta','contemporary','timber'),0,roofTop(z)-.31,z,51.6,.18,.17);
  for(let x=-25.5;x<=25.6;x+=4.25){
   beam3(b,K('cubierta','contemporary','roof'),[x,roofTop(roofBack)+.025,roofBack],[x,roofTop(roofFront)+.025,roofFront],.025,.04);

@@ -2479,7 +2479,8 @@
         "teatro-foto-frons-2011-joanbanjo",
         "teatro-foto-frons-detalle-2011-joanbanjo",
         "teatro-foto-frons-anastilosis-2011-dorieo",
-        "teatro-frente-columna-balaguercasa"
+        "teatro-frente-columna-balaguercasa",
+        "teatro-cubierta-cavea-falconaumanni-2010"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2500,6 +2501,31 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/canto-cubierta-visores.webp",
+            "width": 1072,
+            "height": 426,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-canto-cubierta.md",
+            "alt": "Comparativa del canto de la cubierta del escenario: se distingue la franja clara sobre el labio inferior en sombra.",
+            "caption": "El canto exterior se lee en tres tonos sobre el mismo plano. No cambia la forma de la cubierta ni lo que se ve por debajo."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/cubierta-cavea-falconaumanni-2010.webp",
+            "width": 1100,
+            "height": 825,
+            "kind": "documentary",
+            "dateLabel": "6 de febrero de 2010",
+            "author": "Falconaumanni",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_Teatro.JPG",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "alt": "Vista desde la cávea de Sagunto: la cubierta inclinada presenta un canto claro sobre las líneas de madera y el volumen escénico.",
+            "caption": "Vista desde el graderío del Teatro rehabilitado. En lo alto se sigue el canto claro sobre la madera. Es anterior a las obras de accesibilidad de 2026.",
+            "adaptation": "Reducción y conversión a WebP, sin recorte ni retoque; CC BY 3.0."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/frente-columna-recuadro-visores.webp",
@@ -2622,6 +2648,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el borde claro de la cubierta desde la ladera · mayo de 2025",
+            "url": "https://s0.wklcdn.com/image_262/7868035/214628704/130475166.700x525.jpg",
+            "note": "Ana 78, Wikiloc. Desde la ladera se separan el canto claro y el frente inferior más oscuro. La imagen no permite medir grosor, anclajes ni flecha. Se enlaza sin copiar."
+          },
           {
             "label": "Ver la columna y su recuadro · foto de Pepa Balaguer",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/58eee218-64d1-4400-a9fd-b2e94307f0c4.jpg",
@@ -5255,6 +5286,16 @@
       "url": "https://cvcultura.es/wp-content/uploads/5.pdf",
       "accessed": "2026-12-13",
       "note": "El informe distingue los arranques de dos aberturas en el resto de hormigón y la conexión incompleta entre cávea y escena, frente a la solución que se proponía. No sustituye a un levantamiento."
+    },
+    {
+      "id": "teatro-cubierta-cavea-falconaumanni-2010",
+      "title": "Vista del canto de la cubierta desde la cávea",
+      "author": "Falconaumanni",
+      "type": "fotografía original · Wikimedia Commons",
+      "locator": "6 de febrero de 2010 según EXIF coherente con el mes de la ficha; licencia CC BY 3.0.",
+      "url": "https://commons.wikimedia.org/wiki/File:Sagunto_Teatro.JPG",
+      "accessed": "2026-12-13",
+      "note": "Contraste del canto claro sobre la madera del intradós. No da el despiece ni certifica una cota."
     }
   ],
   "methodology": [

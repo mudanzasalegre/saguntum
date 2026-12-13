@@ -44,3 +44,30 @@ export function appendTheatreCanopyCrossing(beam,roofBack,roofFront,roofTop) {
  }
  return {pairs,members};
 }
+
+// The canopy reads as pale metal with a narrow darker lip in the reference
+// views. Split only the existing front-facing skin; all five other faces
+// keep their exact vertex data and no geometry extends beyond the slab.
+export function appendTheatreCanopyFront(THREE,batch,key,slab,transform){
+  const front=slab.groups.find(g=>g.materialIndex===4);
+  const position=slab.getAttribute('position'),normal=slab.getAttribute('normal');
+  const indices=Array.from(slab.index.array);
+  const face=indices.slice(front.start,front.start+front.count);
+  if(face.length!==6||face.some(i=>normal.getZ(i)!==1))throw new Error('Canopy front is not the +Z side');
+  const x0=Math.min(...face.map(i=>position.getX(i))),x1=Math.max(...face.map(i=>position.getX(i)));
+  const y0=Math.min(...face.map(i=>position.getY(i))),y1=Math.max(...face.map(i=>position.getY(i)));
+  const z=position.getZ(face[0]);
+  slab.setIndex(indices.slice(0,front.start).concat(indices.slice(front.start+front.count)));
+  slab.clearGroups();
+  batch.geometry(key,slab,transform);
+  const limits=[y0,y0+(y1-y0)*.20,y0+(y1-y0)*.84,y1];
+  for(let i=0;i<3;i++){
+    const a=limits[i],b=limits[i+1],strip=new THREE.BufferGeometry();
+    strip.setAttribute('position',new THREE.Float32BufferAttribute([
+      x0,a,z,x1,a,z,x1,b,z,x0,a,z,x1,b,z,x0,b,z,
+    ],3));
+    strip.computeVertexNormals();
+    batch.geometry(key,strip,transform,[.63,1.04,1.16][i]);
+    strip.dispose();
+  }
+}
