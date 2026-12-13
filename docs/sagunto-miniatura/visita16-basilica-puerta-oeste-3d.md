@@ -1,0 +1,9 @@
+# Visita 16 · Estudio 3D de la puerta occidental de la basílica
+
+[Visor de la puerta](../../dist/assets/visitas/castle/modelos/basilica-puerta-oeste.html), accesible desde la parada «La basílica y sus subestructuras». [Vista oblicua del modelo](../../dist/assets/visitas/castillo/fotos/basilica-puerta-oeste-3d.webp). Se puede mirar de frente para leer el ancho o en oblicuo para distinguir los fragmentos. El botón del arco perdido dibuja dos curvas a trazos y no añade fábrica.
+
+La [figura 2, p. 60](https://publicacions.iec.cat/repository/pdf/00000451/00000022.pdf#page=10) y la [lámina 4 y descripción, p. 61](https://publicacions.iec.cat/repository/pdf/00000451/00000022.pdf#page=11) de Carmen Aranegui, Emilia Hernández y Milagro López Piñol (1998) registran una **luz de 1,20 m**, jambas con listel y cuatro dovelas incompletas de caliza conchífera de Viver. La figura permite leer tres tramos a la derecha y el arranque opuesto. La foto arqueológica muestra detrás la puerta de Almenara: no se confunden ambos vanos.
+
+El modelo aísla los restos descritos. Alturas, cantos, textura y espesor de las piedras se interpretan a partir del alzado y la fotografía. No se recompone el arco perdido ni se sitúan en 3D los sótanos o lo que queda detrás. Tampoco se deduce una cota sobre el terreno ni el acceso físico actual. Sin WebGL permanece [la lámina anterior](../../dist/assets/visitas/castillo/fotos/basilica-puerta-oeste-lectura.webp), con las dos fuentes originales enlazadas.
+
+**Comprobación:** 63 sondeos no interceptan obstáculos dentro de la luz modelada. Solo hay cuatro mallas de dovela y el arco ausente es una capa de líneas, desactivada al abrir. WebKit probó enlace en Atlas y Simulador a 390 y 1040 px, cambio de encuadre y activación por teclado, y alternativa sin WebGL. No cambian el recorrido, la cartografía ni otras paradas.

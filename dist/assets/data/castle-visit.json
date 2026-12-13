@@ -1101,7 +1101,7 @@
         }
       ],
       "lookFor": "Sigue las habitaciones bajas y las cimentaciones que llegan al borde de la terraza. Compara sus huecos excavados con el volumen cerrado del antiguo Museo Militar. En la imagen de detalle, distingue los listeles de las jambas y los fragmentos del arco; la parte desaparecida solo está dibujada a trazos.",
-      "modelNote": "La geometría conserva las trazas cartografiadas y distingue tierra excavada de fábrica. El fondo se adapta a un nivel relativo aproximado; no se restituyen la sala, su cubierta ni una visita subterránea. La puerta occidental se muestra como un esquema 3D aparte, con la luz documentada de 1,20 m. No está colocada sobre el terreno ni se presenta como paso abierto hoy.",
+      "modelNote": "La geometría conserva las trazas cartografiadas y distingue tierra excavada de fábrica. El fondo se adapta a un nivel relativo aproximado; no se restituyen la sala, su cubierta ni una visita subterránea. La puerta occidental tiene un estudio 3D aparte, con la luz documentada de 1,20 m. Se pueden comparar el alzado y el canto oblicuo y activar la curva perdida como dibujo discontinuo, sin volumen. No está colocada sobre el terreno ni se presenta como paso abierto hoy.",
       "sourceIds": [
         "aranegui-2004",
         "foro-terrazas-1998",
@@ -1117,6 +1117,7 @@
       "readingMinutes": 2,
       "gallery": {
         "variant": "phototheque-v1",
+        "interiorStudy": "./assets/visitas/castle/modelos/basilica-puerta-oeste.html",
         "photos": [
           {
             "kind": "diagram",
