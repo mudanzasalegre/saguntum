@@ -4294,6 +4294,17 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-dos-mayo-huecos-foso.md",
             "alt": "Antes y después del muro bajo del foso entre Ciudadela y Dos de Mayo. Después se distinguen dos huecos bajos, sin cambiar el paso.",
             "caption": "Maqueta del lado del foso: se representan dos embocaduras bajas y su sombra. Las fotos no confirman su función ni lo que hay detrás. El paso a la derecha conserva su anchura."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/dos-mayo-merlones-sur-visores.webp",
+            "kind": "diagram",
+            "width": 1072,
+            "height": 724,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-dos-mayo-merlones-sur.md",
+            "alt": "Antes y después de un tramo meridional de Dos de Mayo; tras el ajuste el muro claro muestra bloques y huecos alternos en su borde alto.",
+            "caption": "Maqueta del tramo restaurado hacia el sur. La sucesión de merlones se aproxima a las fotos; no fija su inventario ni sus cotas. No se toca el paso hacia la Ciudadela."
           }
         ],
         "archiveLinks": [
@@ -4381,6 +4392,11 @@
             "label": "Planta del cuello entre Dos de Mayo y Ciudadela",
             "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=184",
             "note": "Plan Director, hoja 30/63 del bloque histórico. El esquema superior es Sagunto; el inferior corresponde al Morro de La Habana y no se usa como referencia de sus detalles."
+          },
+          {
+            "label": "Dos de Mayo: fotografías antes y después de recuperar el lienzo",
+            "url": "https://academiadelpartal.es/pdf/revistas/10/n10_101_116.pdf#page=7",
+            "note": "Elisa Moliner Cantos y Santiago Tormo Esteve, Papeles del Partal 10 (2018), p. 107. El pie del artículo sitúa ambas vistas en la cara interior del recinto. No se incluyen las imágenes del artículo."
           }
         ]
       }

@@ -1,4 +1,4 @@
-import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA} from './castle-dos-mayo-tapia-clara.js';
+import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,appendDosMayoUpperBlocks} from './castle-dos-mayo-tapia-clara.js';
 import {appendTelegraphNorthLintel} from './castle-telegraph-north-lintel.js';
 import {matchMuseumAnnexWall,buildMuseumAnnexWall} from "./castle-museo-militar-anexo.js";
 import {MILITARY_MUSEUM_ID,buildMilitaryMuseumPortico} from './castle-museo-militar-portico.js';
@@ -299,7 +299,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   }
   return outside;
  }
- function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0}={}){
+ function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null}={}){
   for(let k=0;k<line.length-1;k++){
    const a=line[k],b=line[k+1],dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);if(length<.07)continue;
    const nx=-dz/length,nz=dx/length,n=Math.max(1,Math.ceil(length/1.8)),yaw=-Math.atan2(dz,dx);
@@ -325,6 +325,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     quad(v,p(pa,ha,-1,false),p(pa,ha,1,false),p(pa,ha,1,true),p(pa,ha,-1,true));
     quad(v,p(pb,hb,1,false),p(pb,hb,-1,false),p(pb,hb,-1,true),p(pb,hb,1,true));
     batch.raw(key,v,.91+noise(seed+j+k*17)*.16);
+    if(dosMayoCrown&&dosMayoFinish)appendDosMayoUpperBlocks(batch,keyFor(region,'dos-mayo-merlones-sur',period,PALER_DOS_MAYO_TAPIA),dosMayoCrown,ta,tb,pa,pb,ha,hb,nx,nz,dosMayoFinish,thickness);
     if(coursed&&j%2===0&&height>2.5){
      const base=Math.max(heightAt(cx+nx*thickness*.51,cz+nz*thickness*.51),heightAt(cx-nx*thickness*.51,cz-nz*thickness*.51));
      for(let y=base+.8;y<Math.min(ha.top,hb.top)-.4;y+=.95)for(const side of[-1,1])batch.box(keyFor(region,component,period,'mortar'),cx+nx*side*thickness*.507,y,cz+nz*side*thickness*.507,segmentLength*.94,.025,.025,yaw,.83);
@@ -383,7 +384,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
   wall([a,b],{height,thickness,fabric,crown,topCap:museumCrown,arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
-   dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0});
+   dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1])});
   perimeterArc+=length;
  }
  // Both photographed faces show the gateway rising above its immediate
