@@ -4674,6 +4674,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/castle/fotos/dos-mayo-almacen-interior-visores.webp",
+            "width": 1180,
+            "height": 624,
+            "kind": "diagram",
+            "dateLabel": "Estudio de fotografías publicadas en 2022",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Dos vistas interpretativas de los almacenes abovedados: hacia el muro de fondo y hacia los dos vanos, con pequeños restos de azul en la bóveda.",
+            "caption": "Dos registros que no se asignan a una de las cinco puertas: desde el umbral, revoco claro y piedra; desde el interior, dos huecos separados y manchas de azul. Los colores y las dimensiones no se han medido.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-dos-mayo-almacen-interior.md"
+          },
+          {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/dos-mayo-arranque-bovedas-visores.webp",
             "width": 1072,
@@ -4766,6 +4777,11 @@
         ],
         "archiveLinks": [
           {
+            "label": "Contrastar la fábrica de piedra en otro fondo abovedado",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-93.jpg",
+            "note": "Otra vista del mismo reportaje de Ricsol (publicado en 2022, fecha de toma no indicada). El revoco parece más perdido junto al suelo. No identifica una puerta ni demuestra que sea la misma cámara que la otra foto."
+          },
+          {
             "label": "Distinguir la franja clara de la base de mampostería",
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-dos-mayo-tapia-clara.md",
             "note": "Comparación con las fotos de 2014 y la planta ICV de 2025, en el tramo orientado hacia el interior. No muestra la extensión medida de las obras."
@@ -4855,7 +4871,8 @@
             "url": "https://academiadelpartal.es/pdf/revistas/10/n10_101_116.pdf#page=7",
             "note": "Elisa Moliner Cantos y Santiago Tormo Esteve, Papeles del Partal 10 (2018), p. 107. El pie del artículo sitúa ambas vistas en la cara interior del recinto. No se incluyen las imágenes del artículo."
           }
-        ]
+        ],
+        "interiorStudy": "./assets/visitas/castle/modelos/dos-mayo-almacen-interior.html"
       }
     }
   ],

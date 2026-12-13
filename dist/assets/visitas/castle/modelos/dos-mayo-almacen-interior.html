@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bajo las bóvedas de Dos de Mayo · Saguntum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102527;color:#f5ead7;font:16px/1.5 system-ui}
+main{width:min(100%,74rem);margin:auto;padding:clamp(14px,4vw,36px)}h1{font-size:clamp(1.55rem,4vw,2.4rem);line-height:1.13;margin:6px 0}
+p{margin:.48rem 0;color:#d9e3db}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:#ebc895;font-size:.81rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:#f9ecd4;background:#1f3639;border:1px solid #718481;border-radius:6px;padding:.52rem .8rem}
+button[aria-pressed=true]{background:#e8c38b;color:#162721;border-color:#e8c38b}a{color:#f3d09d}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#scene{width:100%;height:clamp(260px,53vh,516px);background:#253738;border:1px solid #557270;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}.fallback{display:block;max-width:100%;height:auto}.missing #scene,.missing .controls{display:none}
+</style>
+<main>
+<div class="eyebrow">Saguntum · Castillo · Plaza del Dos de Mayo</div>
+<h1>Bajo las bóvedas de Dos de Mayo</h1>
+<p>Dos miradas a los almacenes a partir de las fotos publicadas en 2022. No sabemos si las dos vistas corresponden a la misma cámara ni a cuál de las cinco puertas.</p>
+<div class="controls" role="group" aria-label="Encuadres del estudio">
+<button type="button" data-view="fondo" aria-pressed="true" disabled>Desde el umbral</button>
+<button type="button" data-view="vanos" aria-pressed="false" disabled>Desde el interior</button>
+</div>
+<div id="scene" role="img" aria-label="Interior abovedado visto desde el umbral, con piedra irregular bajo el revoco claro"></div>
+<p id="caption" aria-live="polite">La curva de la bóveda se aclara cerca de la entrada; bajo el revoco asoma la piedra, especialmente en el lateral derecho.</p>
+<details id="fallback" open><summary>Ver las dos vistas sin 3D</summary>
+<img class="fallback" src="../fotos/dos-mayo-almacen-interior-visores.webp" width="1180" height="624" alt="Dos estancias abovedadas interpretadas: vista hacia un muro de fondo y vista del paño con una abertura alta, un vano bajo y restos azules variables en el revoco.">
+</details>
+<p>Se reproducen el contraste del revoco con la piedra y los dos huecos separados. La posición de los desconchones, el color exacto, la profundidad y las cotas se interpretan. Esto no es un recorrido abierto bajo la plaza.</p>
+<p><a href="https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-92.jpg" target="_blank" rel="noopener noreferrer">Fotografía desde la embocadura</a> ·
+<a href="https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-94.jpg" target="_blank" rel="noopener noreferrer">Fotografía de los dos huecos y el azul</a> ·
+<a href="https://castillosricsol.es/castillo-de-sagunto/" target="_blank" rel="noopener noreferrer">Reportaje original de Ricsol (publicado en 2022)</a></p>
+</main><script type="module" src="./dos-mayo-almacen-interior.js"></script></html>
