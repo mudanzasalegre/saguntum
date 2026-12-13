@@ -1,3 +1,4 @@
+import {appendCanopyWallPlates} from './theatre-canopy-wall-plates.js';
 import {appendScenicPatternPanel} from './theatre-frons-pattern.js';
 import {appendAditusOuterRing} from './theatre-aditus-outer-ring.js';
 import {appendStageStoneBesideColumn} from './theatre-stage-stone-by-column.js';
@@ -832,6 +833,7 @@ function appendStageEastGrilles(b,key,sideX,z){
  }
  qa.rehabilitation.antiquarium={source:'teatro-casa-arquitectura',wallGroups:displayGroups.map(g=>({center:[g.x,g.y,-17.97],pieces:g.pieces.length})),wallPieces:fragmentIndex,columns:2,anastylosis:{...anastylosis,sources:['teatro-foto-frons-2011-joanbanjo','teatro-foto-frons-detalle-2011-joanbanjo','teatro-foto-frons-anastilosis-2011-dorieo'],relativeLevels:true,asBuiltSurvey:false},representation:'Photographic reading of a stage column mounting with approximate dimensions, and simpler silhouettes for the remaining fragments; no reconstructed inscriptions or carving.'};
  qa.rehabilitation.scenicPatternPanel=appendScenicPatternPanel(b,K('escena-posterior','contemporary','brick'));
+ qa.rehabilitation.canopyWallPlates=appendCanopyWallPlates(b,K('escena-posterior','contemporary','metal'),K('escena-posterior','contemporary','rail'));
  // A broad, pale, shallowly inclined canopy shelters the timber stage. The
  // underside is modelled independently so interior views read the wood and
  // sparse truss structure instead of the roof's exterior metal colour.
