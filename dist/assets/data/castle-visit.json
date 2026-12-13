@@ -3650,9 +3650,30 @@
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=15",
             "alt": "Vista superior del Llavaner: cubierta de losas con brocal cuadrado, y cubeta circular de decantación junto al lado largo.",
             "caption": "El brocal cuadrado y la cubeta de decantación son elementos distintos. Su posición relativa es orientativa; no se dibuja un conducto ni se llevan estas cotas al terreno."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/estudiantes-franja-alero-visores.webp",
+            "width": 1072,
+            "height": 864,
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-estudiantes-franja-bajo-alero.md",
+            "alt": "Comparativa de las dos alas del Centro de Visitantes. Bajo el canto rojizo de la cubierta se distingue una banda oscura y retranqueada.",
+            "caption": "Se distingue la banda bajo el alero sin mover el perímetro ni la cubierta. Su carpintería se interpreta de forma sencilla; no indica un acceso ni certifica el estado tras la reforma de 2026."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Distinguir la franja acristalada y sus montantes · exterior en 2021",
+            "url": "https://elpais.com/cultura/2021-04-29/el-castillo-romano-de-sagunto-una-historia-milenaria-descuidada-que-no-se-cuenta-al-visitante.html",
+            "note": "Mònica Torres, fotografía exterior publicada el 29 de abril de 2021. Se ve la banda oscura tras el alero y sus divisiones; la repisa, el portón y la escalera quedan aparte."
+          },
+          {
+            "label": "Situar las dos alas del alero · vista publicada en octubre de 2026",
+            "url": "https://fotos.europapress.es/fotonoticia/f7828665",
+            "note": "Europa Press, imagen difundida con la noticia de reapertura. Se distinguen las dos alas al sur y su franja bajo la cubierta; el encuadre no acredita fecha de toma ni dimensiones de carpintería."
+          },
           {
             "label": "Ver el antemural antes de la intervención · Z10",
             "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=LhTT7AhH9rBTAdM2oBjLZhzZdPHVuhvmXAT8S7xmF8rNEICiQcz82zD6f9KpuMBs1HxIZysegCvMkRg4GFXIaSgl%2B3Wj9xNe5QAHnsLPSArVTD3T98KC0nSgQFM0q%2B5s&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=43",

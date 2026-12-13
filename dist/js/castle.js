@@ -85,6 +85,28 @@ const DEFAULT_STOPS=[
  ['ciudadela','Plaza de la Ciudadela','ciudadela',[-.2818811,39.6763446],65],
  ['dos-mayo','Plaza del Dos de Mayo','dos-mayo',[-.2831876,39.6768604],70]
 ];
+function visitorClerestoryEdge(id,index,points){
+ // South-facing wings of the mapped footprint; the alternating returns
+ // between them are solid and the north wall is intentionally unchanged.
+ return String(id)==='1199456167'&&points.length===13&&(index===4||index===7);
+}
+function appendVisitorClerestory(batch,key,a,b,top,clockwise,index){
+ const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz),yaw=-Math.atan2(dz,dx),orient=clockwise?1:-1;
+ const nx=-dz/l*orient,nz=dx/l*orient;
+ const center=t=>[a.x+dx*t,a.z+dz*t];
+ const add=(name,t,inside,y,w,h,d,tint)=>{
+  const [x,z]=center(t);batch.box(key(name),x+nx*inside,y,z+nz*inside,w,h,d,yaw,tint);
+ };
+ // References determine the continuous recessed band, but not its exact
+ // height, divisions or material; glazing remains a non-walkable surface.
+ add('glass',.5,.32,top-.428,l-.29,.472,.062,.61);
+ add('metal',.5,.29,top-.216,l-.18,.065,.09,.75);
+ add('metal',.5,.26,top-.644,l-.14,.052,.11,.73);
+ for(const end of [.075,l-.075])add('stone',end/l,.135,top-.43,.15,.46,.28,1);
+ const divisions=index===4?[.08,.15,.21,.33,.41,.53,.59,.65,.78,.91]:[.07,.15,.24,.31,.39,.45,.56,.64,.78,.84,.93];
+ for(let i=0;i<divisions.length;i++)add('stone',divisions[i],.225,top-.433,i%3===0?.104:.092,.453,.11,.68+(i%3)*.10);
+}
+
 function inside(x,z,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.z>z)!==(b.z>z)&&x<(b.x-a.x)*(z-a.z)/(b.z-a.z)+a.x)c=!c;}return c;}
 function distanceToSegment(p,a,b){const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz,t=l?clamp(((p.x-a.x)*dx+(p.z-a.z)*dz)/l,0,1):0;return Math.hypot(p.x-a.x-dx*t,p.z-a.z-dz*t);}
 function distanceToOutline(p,poly){let d=Infinity;for(let i=0;i<poly.length;i++)d=Math.min(d,distanceToSegment(p,poly[i],poly[(i+1)%poly.length]));return d;}
@@ -498,12 +520,14 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     batch.box(keyFor(regionId,component,period,'ashlar'),(a.x+b.x)/2,top-.20,(a.z+b.z)/2,l,.2,.38,-Math.atan2(b.z-a.z,b.x-a.x),.94);
     continue;
    }
+   const clerestory=visitorClerestoryEdge(building.id,i,poly),wallTop=clerestory?top-.66:top;
    const positions=[],bottomA=Math.min(base,heightAt(a.x,a.z)-.2),bottomB=Math.min(base,heightAt(b.x,b.z)-.2);
-   if(clockwise)quad(positions,[b.x,bottomB,b.z],[a.x,bottomA,a.z],[a.x,top,a.z],[b.x,top,b.z]);else quad(positions,[a.x,bottomA,a.z],[b.x,bottomB,b.z],[b.x,top,b.z],[a.x,top,a.z]);batch.raw(key,positions,.94+noise(i*19)*.09);
+   if(clockwise)quad(positions,[b.x,bottomB,b.z],[a.x,bottomA,a.z],[a.x,wallTop,a.z],[b.x,wallTop,b.z]);else quad(positions,[a.x,bottomA,a.z],[b.x,bottomB,b.z],[b.x,wallTop,b.z],[a.x,wallTop,a.z]);batch.raw(key,positions,.94+noise(i*19)*.09);
    // A roof edge and modest recesses describe the mapped present building;
    // opening counts and elevations remain explicitly interpretive.
    const yaw=-Math.atan2(b.z-a.z,b.x-a.x),nx=-(b.z-a.z)/l,nz=(b.x-a.x)/l;
-   batch.box(keyFor(regionId,component,period,'ashlar'),(a.x+b.x)/2,top-.20,(a.z+b.z)/2,l,.2,.38,yaw,.94);
+   if(clerestory)appendVisitorClerestory(batch,kind=>keyFor(regionId,component,period,kind),a,b,top,clockwise,i);
+   else batch.box(keyFor(regionId,component,period,'ashlar'),(a.x+b.x)/2,top-.20,(a.z+b.z)/2,l,.2,.38,yaw,.94);
    if(l>7&&h>4&&detail==='full')for(let j=1;j<Math.floor(l/4.7);j++){
     const t=j/Math.floor(l/4.7),x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;
     for(const side of[-1,1]){
