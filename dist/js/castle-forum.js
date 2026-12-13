@@ -38,6 +38,38 @@ const CURIA_WALLS=[
   [[-.276469,39.6763428],[-.2764106,39.676346],[-.2764067,39.6763311],[-.2762814,39.6763513]]
 ];
 
+// Low marks are visible along two displayed inscription blocks. Read the
+// small irregular mouths, not their purpose, original count or lettering.
+// Work only on the outward flat face of the un-leaned blocks.
+export function forumInscriptionImpressions(T, {lowerLeft,lowerRight,upperLeft,upperRight,seed,count}){
+  const w=Math.hypot(lowerRight[0]-lowerLeft[0],lowerRight[2]-lowerLeft[2]);
+  const dx=(lowerRight[0]-lowerLeft[0])/w,dz=(lowerRight[2]-lowerLeft[2])/w;
+  const hL=upperLeft[1]-lowerLeft[1],hR=upperRight[1]-lowerRight[1];
+  const p=(v,depth=0)=>[lowerLeft[0]+dx*v.x+dz*depth,lowerLeft[1]+v.y,lowerLeft[2]+dz*v.x-dx*depth];
+  const v=(x,y)=>new T.Vector2(x,y);
+  const contour=[v(0,0),v(w,0),v(w,hR),v(0,hL)],rings=[],border=[],shade=[];
+  for(let i=0;i<count;i++){
+    const run=seed*53+i*17,cx=w*(.10+.80*(i+.44)/count)+(variation(run)-.5)*.021;
+    const cy=.088+(variation(run+1)-.5)*.027,rx=.013+variation(run+2)*.012,ry=.011+variation(run+3)*.016;
+    const center=v(cx,cy),angles=Array.from({length:7},(_,k)=>k*TAU/7+(variation(run+k+25)-.5)*.26);
+    const outer=angles.map((a,k)=>v(cx+Math.cos(a)*rx*(.79+variation(run+k+43)*.35),cy+Math.sin(a)*ry*(.82+variation(run+k+59)*.32)));
+    const inner=outer.map(o=>center.clone().lerp(o,.62));
+    rings.push(outer);
+    for(let k=0;k<outer.length;k++){
+      const n=(k+1)%outer.length,a=p(outer[k]),b=p(outer[n]),c=p(inner[n],.012),d=p(inner[k],.012);
+      border.push(...a,...b,...c,...a,...c,...d);
+      shade.push(...d,...c,...p(center,.016));
+    }
+  }
+  const pts=contour.concat(...rings),surface=[];
+  for(const [i,j,k] of T.ShapeUtils.triangulateShape(contour,rings)){
+    const [a,b,c]=[pts[i],pts[j],pts[k]],cross=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+    if(cross>0)surface.push(...p(a),...p(b),...p(c));
+    else if(cross<0)surface.push(...p(a),...p(c),...p(b));
+  }
+  return {surface,border,shade};
+}
+
 /** Build conserved foundations, excavation finishes and identifiable fragments.
  * Relative grades are supplied by the common castle ground model. The optional
  * level is its local forum datum, not a measured archaeological altitude.
@@ -81,7 +113,7 @@ export function buildForum({THREE,batch,keyFor,project,heightAt,qa,stats,detail=
 
   // Worn individual blocks. The small bevels and chips affect silhouettes rather
   // than repeating a masonry bitmap over an already modelled stone block.
-  function block(component,x,bottom,z,w,h,d,yaw=0,seed=1,kind='worn-ashlar',leanTop=0){
+  function block(component,x,bottom,z,w,h,d,yaw=0,seed=1,kind='worn-ashlar',leanTop=0,impressions=0){
     if(h<=0||w<=0||d<=0)return;
     const b=Math.min(w,d)*.085;
     const outline=[[-w/2+b,-d/2],[w/2-b,-d/2],[w/2,-d/2+b],[w/2,d/2-b],[w/2-b,d/2],[-w/2+b,d/2],[-w/2,d/2-b],[-w/2,-d/2+b]];
@@ -93,13 +125,21 @@ export function buildForum({THREE,batch,keyFor,project,heightAt,qa,stats,detail=
     }
     for(let i=0;i<outline.length;i++){
       const j=(i+1)%outline.length;
+      if(i===4&&impressions&&!leanTop)continue;
       addQuad(positions,lower[j],lower[i],upper[i],upper[j]);
     }
     for(let i=1;i<outline.length-1;i++){
       positions.push(...upper[0],...upper[i+1],...upper[i]);
       positions.push(...lower[0],...lower[i],...lower[i+1]);
     }
-    batch.raw(key(component,kind),positions,.91+variation(seed*7)*.10);
+    const colour=.91+variation(seed*7)*.10;
+    if(impressions&&!leanTop){
+      const cut=forumInscriptionImpressions(THREE,{lowerLeft:lower[5],lowerRight:lower[4],upperLeft:upper[5],upperRight:upper[4],seed,count:impressions});
+      positions.push(...cut.surface);
+      batch.raw(key(component,kind),cut.border,colour*.81);
+      batch.raw(key(component,kind),cut.shade,colour*.50);
+    }
+    batch.raw(key(component,kind),positions,colour);
   }
 
   // A low, incomplete foundation is represented with exposed courses of stones.
@@ -254,13 +294,16 @@ export function buildForum({THREE,batch,keyFor,project,heightAt,qa,stats,detail=
   // The displayed monumental-inscription blocks stand against the curia-side
   // remains, as photographed, rather than being printed as a fictitious complete
   // text across the middle of the plaza. The surviving grey limestone is
-  // distinct from the pale curia stairs. Carved details remain photo-only.
+  // distinct from the pale curia stairs. No lettering is carved into the model.
   // In the 2014 photo and view 662 published in 2026 the large slab tilts
   // back unlike the adjoining ones. Preserve the existing foot and height.
   const epigraphicBlocks=[{u:-8.5,w:1.12,h:.72},{u:-7.20,w:1.35,h:.76},{u:-5.72,w:1.42,h:.69},{u:-4.05,w:1.66,h:.80,leanTop:-.16}];
   for(let i=0;i<epigraphicBlocks.length;i++){
     const f=epigraphicBlocks[i],p=local(f.u,1.30),bottom=heightAt(p.x,p.z)+.11;
-    block('curia',p.x,bottom,p.z,f.w,f.h,.48,curiaYaw,801+i*37,'forum-grey-limestone',f.leanTop??0);
+    // The aligned low impressions are visible on the two upright blocks.
+    // Keep them shallow and omit them from the reduced detail mesh.
+    const marks=full?(i===0?8:i===1?7:0):0;
+    block('curia',p.x,bottom,p.z,f.w,f.h,.48,curiaYaw,801+i*37,'forum-grey-limestone',f.leanTop??0,marks);
     qa.forum.fragments.push({id:'bloque-inscripcion-'+(i+1),type:'displayed-inscription-block-shape',x:p.x,z:p.z,bottom,top:bottom+f.h,letteringRecreated:false,originalRomanPositionClaimed:false,placement:'photographic-cluster-estimate',leanTopLocalV:f.leanTop??0,leanConfidence:f.leanTop?'photographic-interpretation':null});
   }
 

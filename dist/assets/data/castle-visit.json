@@ -1501,7 +1501,7 @@
         }
       ],
       "lookFor": "Busca los grandes bloques agrupados junto a las ruinas de la curia y compáralos con el espacio abierto. Su exposición permite recordar la inscripción sin imaginar que su disposición actual sea la original.",
-      "modelNote": "El foco conserva el contexto del foro. Los bloques del modelo representan un grupo fotografiado, con forma y posición aproximadas; no recomponen las letras ni afirman dónde estuvo originalmente cada pieza. Solo se ajusta el acabado gris de la caliza; los anclajes y las letras se aprecian en las fotos, no se recrean en 3D. La pieza grande conserva el pie de la maqueta y se inclina ligeramente hacia el muro, como en la fotografía de 2014 y en la vista 662 publicada en 2026. El ángulo no está medido.",
+      "modelNote": "El foco conserva el contexto del foro. El grupo expuesto es aproximado y no indica la posición original de cada pieza. En las dos losas erguidas de la izquierda se lee una hilera baja de rebajes superficiales por losa: forma, número y tamaño interpretados, sin atribuirles un uso. Las letras quedan en las fotografías. La pieza grande conserva el pie de la maqueta y se inclina ligeramente hacia el muro como en la fotografía de 2014 y en la vista 662 publicada en 2026; el ángulo no está medido.",
       "sourceIds": [
         "cebrian-conyngham-2017",
         "cebrian-epigrafia-2003",
@@ -1520,6 +1520,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/castle/fotos/foro-huellas-bloques-visores.webp",
+            "width": 1270,
+            "height": 424,
+            "kind": "diagram",
+            "alt": "Comparativa de dos bloques del Foro: antes la cara era lisa; ahora se distinguen pequeños rebajes alineados junto al suelo.",
+            "caption": "Detalle comparado de la malla compartida por Atlas y Simulador. La foto de 2014 documenta las hileras; el modelo interpreta los rebajes y no restaura el texto ni el emplazamiento romano original.",
+            "dateLabel": "Comparativa de la maqueta",
+            "author": "Saguntum Atlas vivo",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_04.jpg"
+          },
           {
             "src": "./assets/visitas/castillo/fotos/inscripcion-foro-2014-mike.webp",
             "width": 1020,
