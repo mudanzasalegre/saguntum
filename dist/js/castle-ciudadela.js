@@ -1,5 +1,6 @@
 import {appendDitchMouthFace} from './castle-dos-mayo-huecos-foso.js';
 import {ciudadelaNoseFace,ciudadelaNoseRaw} from './castle-ciudadela-nose-finish.js';
+import {appendCiudadelaToeRest} from './castle-ciudadela-toe-rest.js';
 import {shadeCiudadelaStoreFront} from './castle-ciudadela-store-front.js';
 import {MAGAZINE_FRONT} from './castle-ciudadela-undercut.js';
 import {buildCiudadelaCoping} from './castle-ciudadela-cornisa.js';
@@ -100,6 +101,7 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
           co:at(width/2+.045,y-.04),ci:at(-width/2-.045,y-.04),
           lo:at(width/2+.065,y-band),li:at(-width/2-.065,y-band)};
       }
+      if(shadeNose&&i===2)appendCiudadelaToeRest(batch,key('ciudadela-pie-bastion','worn-ashlar'),t=>profile(t*steps),normal,heightAt);
       for(let j=0;j<steps;j++){
         const u=profile(j),v=profile(j+1),reverse=normal.map(e=>-e);
         const exterior=directedQuad(u.bo,v.bo,v.o,u.o,normal);
