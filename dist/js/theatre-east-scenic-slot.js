@@ -80,6 +80,11 @@ export function appendEastScenicSlot(THREE,batch,{slot:e,key,metal,deck,stone,y0
  };
  for(const y of levels){
   batch.box(deck,(back+edge)/2,y-.07,mid,edge-back,.14,span-.12,0,.92);
+  // Chen Hao and the photograph reproduced on sheet 119 of the Plan
+  // Director show a dark, thin edge beneath the bars on both landings.
+  // Read it as a fascia, not a second slab. Deck height and brackets stay put.
+  batch.box(metal,edge+.014,y-.057,mid,.037,.114,span-.13,0,.77);
+  batch.box(metal,edge+.008,y-.124,mid,.041,.018,span-.13,0,.73);
   for(const yy of [y+.09,y+.96])batch.box(metal,edge,yy,mid,.043,.045,span-.12,0,.95);
   for(let i=0;i<=18;i++)batch.box(metal,edge,y+.50,right+.07+i*(span-.14)/18,.026,.87,.024,0,.88);
   for(const f of [.18,.51,.84]){
