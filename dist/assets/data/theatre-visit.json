@@ -3719,6 +3719,14 @@
       "narrative": "Compara tres documentos: la postal hacia 1920, la fotografía de 1969 y las plantas y fotos de la rehabilitación. Cada uno registra un momento distinto. El teatro anterior a 1990 ya acumulaba reparaciones; su imagen tampoco equivale al edificio romano original.",
       "facts": [
         {
+          "text": "En el graderío rehabilitado hay una malla plástica azul entre la base de piedra y la obra nueva. Una fotografía de detalle muestra algunas hebras; no permite situarlas en una fila concreta.",
+          "sourceIds": [
+            "teatro-malla-azul-upv",
+            "teatro-malla-azul-plan"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "Giorgio Grassi y Manuel Portaceli firmaron la rehabilitación realizada entre 1990 y 1993.",
           "sourceIds": [
             "teatro-proyecto-1993"
@@ -3757,6 +3765,8 @@
       "lookFor": "Activa Leer las capas y compara el revestimiento central, los flancos rugosos y el gran cuerpo escénico. En Fuentes puedes abrir las imágenes anteriores y posteriores a la intervención.",
       "modelNote": "La escena principal muestra el edificio conservado y rehabilitado. Las imágenes históricas sirven para explicar cambios; no se mezclan en una reconstrucción única ni se ofrece un estado romano completo. La postal de Crumière no está fechada. En otra publicación, el pie de la imagen 10 dice «Circa 1960», pero la vista muestra el edificio escénico de la reforma; por eso no se emplea como imagen de 1960. Las fotografías de consolidaciones publicadas en 1988 no sitúan cada imagen en planta. No se asigna a un paso concreto la abertura que se ve en la bóveda de la lámina. La serie de Gómez Durán, publicada en 1908, permite distinguir una fase más antigua que las fotos de los años sesenta y ochenta. No se usa para fijar detalles de la vista inmediatamente anterior a 1990.",
       "sourceIds": [
+        "teatro-malla-azul-upv",
+        "teatro-malla-azul-plan",
         "teatro-proyecto-1993",
         "teatro-portaceli-1993",
         "teatro-grassi-1993",
@@ -3795,7 +3805,20 @@
       "fitBounds": false,
       "gallery": {
         "variant": "phototheque-v1",
+        "constructiveStudy": "./assets/visitas/theatre/modelos/malla-azul-graderio.html",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/malla-azul-graderio-visores.webp",
+            "width": 1180,
+            "height": 674,
+            "kind": "diagram",
+            "dateLabel": "Estudio de la rehabilitación · diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Una junta de piedra con hilos azules. Al lado, un corte de lectura muestra una pequeña muestra de malla entre la base pétrea y la obra nueva.",
+            "caption": "El encuentro fotografiado y un corte explicativo. Sólo se reproducen unas hebras visibles. El corte abre el contacto para entenderlo, no para indicar su espesor, extensión o ubicación exactos.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-malla-azul-graderio.md",
+            "adaptation": "Lámina original de un fragmento interpretativo. No reutiliza la fotografía."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/silueta-ciudad-antes-actual.webp",
             "width": 1270,
@@ -3909,6 +3932,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el primer plano de los hilos azules · UPV, 2020",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/0605b555-9fb5-410d-9fe7-096d2c8677e4/content#page=73",
+            "note": "Melissa Molina Soria, p. 73 (foto inferior). Reproduce el contacto entre piedras pero no ubica la fotografía en el graderío."
+          },
           {
             "label": "Panorámica histórica del Teatro y el Castillo · Josep Santesmases, 1984",
             "url": "https://www.ccepc.cat/publicacions/20/patrimoni-oblidat-memoria-literaria",
@@ -4506,6 +4534,27 @@
     }
   ],
   "sources": [
+    {
+      "id": "teatro-malla-azul-upv",
+      "title": "La malla azul vista entre las piedras del graderío",
+      "author": "Melissa Molina Soria",
+      "year": 2020,
+      "accessed": "2026-12-13",
+      "url": "https://riunet.upv.es/server/api/core/bitstreams/0605b555-9fb5-410d-9fe7-096d2c8677e4/content#page=73",
+      "type": "fotografía de autora en trabajo académico",
+      "locator": "Visita al casco histórico artístico de la ciudad antigua de Sagunto · TFG UPV, p. 73, foto inferior",
+      "note": "Primer plano de hebras azules asomando junto a varias piedras. No localiza la junta en planta ni mide el fragmento. Se enlaza la fotografía; no se republica."
+    },
+    {
+      "id": "teatro-malla-azul-plan",
+      "title": "La separación entre el graderío moderno y su base",
+      "author": "Plan Director del Castillo de Sagunto · Ayuntamiento de Sagunto",
+      "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=119",
+      "type": "documento municipal",
+      "accessed": "2026-12-13",
+      "locator": "Documento 1, PDF p. 119",
+      "note": "Identifica la malla plástica azul entre el hormigón del graderío nuevo y la base del graderío romano. No indica dónde quedan hilos a la vista."
+    },
     {
       "id": "teatro-arqueologia-1993",
       "title": "El teatro romano de Sagunto",
