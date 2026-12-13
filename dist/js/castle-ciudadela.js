@@ -1,3 +1,4 @@
+import {ciudadelaNoseFace,ciudadelaNoseRaw} from './castle-ciudadela-nose-finish.js';
 import {shadeCiudadelaStoreFront} from './castle-ciudadela-store-front.js';
 import {MAGAZINE_FRONT} from './castle-ciudadela-undercut.js';
 import {buildCiudadelaCoping} from './castle-ciudadela-cornisa.js';
@@ -64,7 +65,7 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   const traces=Object.fromEntries(Object.entries(lines).map(([id,coords])=>[id,coords.map(c=>project(...c))]));
   const grade=p=>heightAt(p.x,p.z);
   const key=(id,kind)=>keyFor('ciudadela',id,'unknown',kind);
-  const buffers=new Map();
+  const buffers=new Map(),noseTones=new Map();
   function face(id,kind,positions) {
     const k=key(id,kind);if(!buffers.has(k))buffers.set(k,[]);
     buffers.get(k).push(...positions);
@@ -84,7 +85,7 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   }
   // A continuous, joined strip. Face depths follow terrain under the foot
   // independently of the parapet, allowing the ditch and the ramp to descend.
-  function wall(points,{id,kind='east-masonry',width=.85,top,base,worn=.10,batter=.16,band=0}){
+  function wall(points,{id,kind='east-masonry',width=.85,top,base,worn=.10,batter=.16,band=0,shadeNose=false}){
     const ns=joins(points);
     for(let i=1;i<points.length;i++){
       const a=points[i-1],b=points[i],l=dist(a,b),steps=Math.ceil(l/(detail==='full'?1.55:2.5));
@@ -100,7 +101,12 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
       }
       for(let j=0;j<steps;j++){
         const u=profile(j),v=profile(j+1),reverse=normal.map(e=>-e);
-        face(id,kind,directedQuad(u.bo,v.bo,v.o,u.o,normal));
+        const exterior=directedQuad(u.bo,v.bo,v.o,u.o,normal);
+        if(shadeNose){
+          const k=key(id,kind);
+          ciudadelaNoseFace(noseTones,k,buffers.get(k)?.length??0,exterior,u.bo,v.bo,u.o,v.o,i-1+j/steps,i-1+(j+1)/steps);
+        }
+        face(id,kind,exterior);
         face(id,kind,directedQuad(v.bi,u.bi,u.i,v.i,reverse));
         face(id,band?'worn-ashlar':kind,directedQuad(u.o,v.o,v.i,u.i,[0,1,0]));
         if(band){
@@ -128,7 +134,7 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   }
   const bastion='ciudadela-baluarte',magazine='ciudadela-almacenes',ditch='ciudadela-foso';
   const outer=traces['platform-west-north'];
-  wall(outer,{id:bastion,width:1.04,batter:.68,worn:.065,top:p=>roofY(p)+.25,band:.30});
+  wall(outer,{id:bastion,width:1.04,batter:.68,worn:.065,top:p=>roofY(p)+.25,band:.30,shadeNose:true});
   wall(traces.coverReturn,{id:bastion,width:.72,batter:.25,worn:.23,top:p=>roofY(p)+.02});
   // Low fragmentary brick parapet on the curved projection above the ditch.
   wall(outer.slice(3,8),{id:bastion,kind:'gate-brick',width:.49,batter:.02,worn:.28,top:p=>roofY(p)+.63,base:p=>roofY(p)+.30});
@@ -212,7 +218,7 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
     };
     wall(pts,{id:rooms,kind:h>.8?'east-masonry':'rubble',width:h>.8?.86:.49,batter:h>.8?.15:.08,worn:h>.8?.29:.14,top:height});
   }
-  for(const [k,pos] of buffers)batch.raw(k,pos,1);
+  for(const [k,pos] of buffers)ciudadelaNoseRaw(batch,k,pos,noseTones.get(k));
   record.bastion={westNose:outer.slice(2,9).map(p=>[p.x,p.z]),roofFootprint:roofLoop.map(p=>[p.x,p.z])};
   qa.ciudadela=record;
   return record;

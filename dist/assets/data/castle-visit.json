@@ -3614,7 +3614,7 @@
         }
       ],
       "lookFor": "Busca el saliente redondeado sobre el foso y las entradas de las dependencias abovedadas. En el interior de la plaza se leen las divisiones de las estancias a cielo abierto. La torre cuadrada que sobresale en la cresta es la del telégrafo óptico. Compara en las fotos el paño de losas grandes junto a la piedra de borde con el resto de la plaza, donde se ve tierra. Mira las franjas verticales oscuras entre las dos puertas de los almacenes.",
-      "modelNote": "La vista cercana interpreta el tramo inicial de las dos bóvedas a partir de las fotos. En sus laterales se distingue un revoco claro en alto y un acabado más oscuro e irregular abajo. El desgaste se representa de forma orientativa, sin atribuir manchas concretas a una u otra cámara. No muestra toda su profundidad ni certifica que sus accesos estén abiertos. El plano y la ortofoto guían los muros visibles. Las cisternas se documentan por separado: no se conoce con precisión la posición de las bocas en la superficie actual. El inventario distingue la puerta norte a nivel del suelo, el zócalo más alto al sur y los cierres metálicos de ambos vanos. El modelo no da paso a la torre ni reconstruye su interior. El vuelo ICV 2025 y las fotos no fijan los límites del pequeño enlosado ni su fecha. La mención histórica de un pavimento con fragmentos cerámicos no se atribuye al enlosado visible. No se repavimenta la plaza en 3D. El acabado de los afloramientos del flanco sur distingue el borde claro de la roca y sus planos inferiores desgastados. Es una interpretación visual, no una datación de la roca o de la muralla. El frente de los dos almacenes distingue las tres franjas de desgaste que bajan del remate entre los vanos. El tono se interpreta a partir de dos fotografías, sin dar una causa o fecha a las manchas ni mover el plano del muro.",
+      "modelNote": "La vista cercana interpreta el tramo inicial de las dos bóvedas a partir de las fotos. En sus laterales se distingue un revoco claro en alto y un acabado más oscuro e irregular abajo. El desgaste se representa de forma orientativa, sin atribuir manchas concretas a una u otra cámara. No muestra toda su profundidad ni certifica que sus accesos estén abiertos. El plano y la ortofoto guían los muros visibles. Las cisternas se documentan por separado: no se conoce con precisión la posición de las bocas en la superficie actual. El inventario distingue la puerta norte a nivel del suelo, el zócalo más alto al sur y los cierres metálicos de ambos vanos. El modelo no da paso a la torre ni reconstruye su interior. El vuelo ICV 2025 y las fotos no fijan los límites del pequeño enlosado ni su fecha. La mención histórica de un pavimento con fragmentos cerámicos no se atribuye al enlosado visible. No se repavimenta la plaza en 3D. El acabado de los afloramientos del flanco sur distingue el borde claro de la roca y sus planos inferiores desgastados. Es una interpretación visual, no una datación de la roca o de la muralla. El frente de los dos almacenes distingue las tres franjas de desgaste que bajan del remate entre los vanos. El tono se interpreta a partir de dos fotografías, sin dar una causa o fecha a las manchas ni mover el plano del muro. Desde el foso seco, el pie del bastión redondeado se lee más pardo y oscuro que la mampostería bajo la cornisa. Es una interpretación visual de dos fotos, no una mancha fechada ni una cota levantada.",
       "sourceIds": [
         "plan-director-2000",
         "archivo-obras-xix",
@@ -3707,6 +3707,17 @@
             "alt": "Panorámica histórica de Sagunto desde el norte, con el Castillo al fondo y una señal aproximada sobre el telégrafo de la Ciudadela.",
             "caption": "Vista histórica desde el norte. La señal aproxima la silueta de la torre del telégrafo en la Ciudadela, tal como la identifica el inventario del IPCE.",
             "adaptation": "Foto completa de Commons convertida a WebP, con marco y señal añadidos por Saguntum. La imagen original es de dominio público."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/ciudadela-bastion-foso-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-ciudadela-bastion-foso.md",
+            "alt": "Comparativa del modelo en Atlas y Simulador: el pie del bastión redondeado se distingue por un tono pardo bajo la mampostería clara.",
+            "caption": "Prueba del modelo desde el foso seco. La transición de tonos se interpreta a partir de las fotos; no se han movido piedras, el remate ni el suelo."
           }
         ],
         "archiveLinks": [
@@ -3779,6 +3790,16 @@
             "label": "Marcas verticales entre las dos puertas · marzo de 2026",
             "url": "https://s2.wklcdn.com/image_79/2378511/253268334/148955339.400x300.jpg",
             "note": "Samuel Aded, Wikiloc, ruta realizada y publicada en marzo de 2026. La vista oblicua confirma el contraste sobre la piedra, sin aportar cotas ni indicar que los almacenes estén abiertos."
+          },
+          {
+            "label": "Bastión redondeado desde el foso · vista baja",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-86.jpg",
+            "note": "Ricardo / Fortificaciones de España. Publicada en 2022; toma sin fecha confirmada. La fábrica clara bajo la cornisa contrasta con el pie, pardo y más irregular. No se calcan las piedras."
+          },
+          {
+            "label": "Bastión redondeado y foso · vista alta",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-87.jpg",
+            "note": "Mismo reportaje, tomada desde arriba. Sitúa el frente en el foso seco, entre la Ciudadela y Dos de Mayo; la sombra de esta vista no se traslada al modelo."
           }
         ]
       }
