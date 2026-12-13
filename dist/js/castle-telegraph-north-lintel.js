@@ -9,3 +9,30 @@ export function appendTelegraphNorthLintel({batch,brick,p,base,half,thick}){
   }
  }
 }
+
+// Brick corners are visibly interrupted by pale irregular blocks. Preserve
+// the previous corner envelope and do not assume the hidden SW bond.
+const surveyReadings={
+ '-1:-1':[3,6,9,13,16,19],
+ '1:-1':[2,6,9,13,17,20],
+ '1:1':[2,3,6,13,16,20]
+};
+export function appendTelegraphMixedQuoins({batch,brick,stone,p,base,half}){
+ const send=(kind,x,y,z,w,h,d,tint=.97)=>batch.box(kind,p.x+x,base+y,p.z+z,w,h,d,0,tint);
+ for(const x of [-1,1])for(const z of [-1,1])for(let row=0;row<22;row++){
+  const y=.13+row*.255,w=row%2?.42:.62,zf=z*(half+.008),xf=x*(half+.008);
+  const x0=x*(half-.20),z0=z*(half-.20);
+  if(!surveyReadings[x+':'+z]?.includes(row)){
+   send(brick,x0,y,zf,w,.225,.055);send(brick,xf,y,z0,.055,.225,w);continue;
+  }
+  // One pale block turns the corner, then gives way to brick. The vertical
+  // facets vary but stay below the original quoin row height at both ends.
+  const length=w*(.59+(row%4)*.068),local=(w-length)/2,h=.205+(row%3)*.008;
+  const shade=1.09+(row%5)*.046;
+  send(stone,x0+x*local,y,zf,length,h,.055,shade);
+  send(stone,xf,y,z0+z*local,.055,h,length,shade*.97);
+  const remain=w-length;
+  send(brick,x0-x*length/2,y,zf,remain,.225,.055,.94);
+  send(brick,xf,y,z0-z*length/2,.055,.225,remain,.94);
+ }
+}

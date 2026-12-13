@@ -1,5 +1,5 @@
 import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,appendDosMayoUpperBlocks} from './castle-dos-mayo-tapia-clara.js';
-import {appendTelegraphNorthLintel} from './castle-telegraph-north-lintel.js';
+import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins} from './castle-telegraph-north-lintel.js';
 import {matchMuseumAnnexWall,buildMuseumAnnexWall} from "./castle-museo-militar-anexo.js";
 import {MILITARY_MUSEUM_ID,buildMilitaryMuseumPortico} from './castle-museo-militar-portico.js';
 import {SAN_FERNANDO_TRACK,isSanFernandoTrack,appendSanFernandoTrack} from './castle-san-fernando-track.js';
@@ -538,11 +538,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    }
   }
   // Brick quoins and the band between floors are the tower's identifying fabric.
-  for(const x of[-1,1])for(const z of[-1,1])for(let row=0;row<22;row++){
-   const y=.13+row*.255,w=row%2?.42:.62;
-   box(brick,x*(half-.20),y,z*(half+.008),w,.225,.055);
-   box(brick,x*(half+.008),y,z*(half-.20),.055,.225,w);
-  }
+  appendTelegraphMixedQuoins({batch,brick,stone:key,p,base,half});
   for(const side of[-1,1]){
    box(brick,0,2.70,side*(half+.045),5.78,.17,.13);
    box(brick,side*(half+.045),2.70,0,.13,.17,5.78);

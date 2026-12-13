@@ -1,0 +1,11 @@
+# Visita 16 · Piedra y ladrillo en las esquinas del telégrafo
+
+Las aristas de la torre de la Ciudadela no son bandas de ladrillo uniformes. En las caras fotografiadas se distinguen piezas claras entre los ladrillos, más grandes que sus hiladas. La maqueta separa los dos materiales en los ángulos noroeste, noreste y sureste. El ángulo suroeste mantiene la lectura anterior: no se le aplica el mismo ritmo por simetría.
+
+- [Inventario del IPCE, ficha L2_32](https://www.cultura.gob.es/planes-nacionales/dam/jcr%3Aacb2cbc4-d388-4f43-86c7-353b0aa89a45/telegrafia-optica-esp.pdf#page=233): identifica la torre, la planta de 5,7 m por lado, las caras ciegas y el aparejo mixto. La ficha no da las medidas ni la posición de cada pieza del encintado.
+- [Vista norte y esquina del lado oeste](https://castillosricsol.es/wp-content/uploads/2022/03/tel-sagunto-1.jpg), [otra esquina desde el norte](https://castillosricsol.es/wp-content/uploads/2022/03/tel-sagunto-4.jpg) y [zócalo de la puerta sur](https://castillosricsol.es/wp-content/uploads/2022/03/tel-sagunto-3.jpg), de Ricsol y publicadas en 2022, sin fecha exacta de toma confirmada. La entrada más alta respecto al terreno orienta la cara sur. Las fotografías se enlazan, no se usan como textura.
+- El inventario también documenta pequeños orificios junto a las ventanas. No se han abierto en esta revisión: la posición precisa y las dos caras de cada perforación aún no se han fijado.
+
+## Comprobación
+
+El módulo `dist/js/castle-telegraph-north-lintel.js` contiene ahora la función compartida para las aristas. Se ajustan 18 niveles locales, con piedra que gira en el ángulo; no se reproducen piezas individualizadas ni se les da una cronología. Los límites de la torre y los vanos, las hojas metálicas, la coronación sin cubierta y los firmes quedan iguales. Ambos ensambladores producen las mismas caras. En normal, completo y contexto se compararon 3612 rayos en la zona de puertas y ventanas, sin cambios. Se añade sólo el despiece dentro de la envolvente existente. La [captura comparativa](../../dist/assets/visitas/castle/fotos/telegrafo-esquinas-mixtas-visores.webp) usa el mismo encuadre y luz, con contexto simplificado. Galería de Ciudadela comprobada en ambos visores a 390 y 1040 px, con alternativa sin WebGL y sin mostrar el detalle en Dos de Mayo.
