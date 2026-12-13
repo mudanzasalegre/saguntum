@@ -122,6 +122,23 @@ export function createPreReformDrainagePlan(){
  const markGeo=new T.RingGeometry(.69,1.02,36);markGeo.rotateX(Math.PI/2);
  const mark=new T.Mesh(markGeo,mat('#faf0d7'));mark.renderOrder=86;
  mark.name='Salida central registrada en el plano';mark.position.set(DRAIN_TRACE.outlet[0],0,DRAIN_TRACE.outlet[1]);group.add(mark);
+ // Dimension witnesses refer to the 1986 plan reading only. Their
+ // display offsets do not change the path or width of the green axis.
+ const [x,z]=DRAIN_TRACE.outlet,{outletProjection,outletNominalWidth}=POSTCENIUM_PLAN;
+ const span=outletNominalWidth/2, zDim=z-1.10, xDim=x+2.10;
+ const dim=mat('#d9b8ec');
+ const width=ribbonPaths(group,[
+  [[x-span,zDim],[x+span,zDim]],
+  [[x-span,zDim-.28],[x-span,zDim+.34]],
+  [[x+span,zDim-.28],[x+span,zDim+.34]]
+ ],.095,dim,'Cota de la salida central · 2 m de ancho',87);
+ const projection=ribbonPaths(group,[
+  [[xDim,z],[xDim,z+outletProjection]],
+  [[xDim-.21,z],[xDim+.36,z]],
+  [[xDim-.21,z+outletProjection],[xDim+.36,z+outletProjection]]
+ ],.075,dim,'Cota de la proyección hacia el norte · 0,50 m',87);
+ width.userData={planMeasurementM:outletNominalWidth,axis:'x',physicalAccess:false};
+ projection.userData={planMeasurementM:outletProjection,axis:'z',physicalAccess:false};
  ribbon(group,[[27,-28],[37,-28]],.22,mat('#ded6be'),'Escala gráfica · diez metros',86);
  group.visible=false;
  return group;

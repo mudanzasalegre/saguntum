@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1000" viewBox="0 0 900 1000" role="img" aria-labelledby="tit desc">
+<title id="tit">La salida de la cloaca central: planta y alzado</title>
+<desc id="desc">En planta, la salida de dos metros se proyecta medio metro más allá del muro norte. En alzado, la excavación registró dos bóvedas superpuestas; sus siluetas aquí son símbolos sin escala.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="#78d8c0"/></marker>
+<pattern id="walls" width="62" height="24" patternUnits="userSpaceOnUse"><rect width="62" height="24" fill="#56695e"/><path d="M0 .6H62M24 0v12m24 0v12M0 12H62" stroke="#859184" stroke-opacity=".63" stroke-width="1"/></pattern>
+</defs>
+<rect width="900" height="1000" rx="14" fill="#172c2c"/>
+<g font-family="DejaVu Sans,sans-serif">
+<text x="54" y="52" fill="#bbcbc1" font-size="21" letter-spacing="3">TEATRO ROMANO · SAGUNTO</text>
+<text x="52" y="111" fill="#f3e8cd" font-weight="700" font-size="47">La salida de la cloaca</text>
+<text x="54" y="150" fill="#bbcbc1" font-size="23">Dos lecturas del mismo punto, no un túnel visitable.</text>
+<rect x="38" y="195" width="824" height="385" rx="11" fill="#253b38" stroke="#517166"/>
+<text x="67" y="237" fill="#f3e8cd" font-size="29" font-weight="700">1 · Planta del muro norte</text>
+<text x="67" y="269" fill="#c6d6c9" font-size="19">En violeta: ancho y saliente documentados.</text>
+<path d="M97 316H136V364H184V316H286V364H334V316H382V436H97Z" fill="url(#walls)" stroke="#b3bbab" stroke-width="2"/>
+<path d="M503 316H551V364H600V316H702V364H750V316H802V436H503Z" fill="url(#walls)" stroke="#b3bbab" stroke-width="2"/>
+<path d="M382 436v30m121-30v30" stroke="#b3bbab" stroke-width="3"/><path d="M442 292v179" stroke="#78d8c0" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="96" y="464" fill="#c6d6c9" font-size="17">Frente exterior</text>
+<path d="M382 494H503m-121-10v20m121-20v20M548 436v30m-10-30h20m-20 30h20m-45 0h25" fill="none" stroke="#e1c4f1" stroke-width="2.5"/>
+<text x="443" y="527" fill="#e1c4f1" font-weight="700" font-size="23" text-anchor="middle">2 m de ancho</text>
+<text x="566" y="456" fill="#e1c4f1" font-weight="700" font-size="21">0,50 m de saliente</text>
+<text x="67" y="555" fill="#c6d6c9" font-size="18">Almagro, planta 5 (1979) · Hernández Hervás (1986), pp. 249 y 252.</text>
+<rect x="38" y="608" width="824" height="325" rx="11" fill="#253b38" stroke="#517166"/>
+<text x="67" y="650" fill="#f3e8cd" font-size="29" font-weight="700">2 · Lo que se vio en la excavación</text>
+<text x="67" y="682" fill="#c6d6c9" font-size="19">Las dos bóvedas se leen una sobre otra en el alzado.</text>
+<path d="M151 789v-29a48 48 0 0 1 96 0v29M151 882v-29a48 48 0 0 1 96 0v29" fill="none" stroke="#f0d7a4" stroke-width="6" stroke-dasharray="9 6"/>
+<path d="M199 710v183" stroke="#7ea195" stroke-width="1.5" stroke-dasharray="6 7"/>
+<path d="M261 758h46m-46 93h46" stroke="#f0d7a4" stroke-width="2"/>
+<text x="321" y="766" fill="#f0d7a4" font-size="23">Bóveda superior</text>
+<text x="321" y="858" fill="#f0d7a4" font-size="23">Bóveda inferior</text>
+<text x="640" y="751" fill="#c6d6c9" font-size="19" text-anchor="middle">Símbolos sin escala.</text>
+<text x="640" y="786" fill="#c6d6c9" font-size="19" text-anchor="middle">Sin altura, luz ni</text>
+<text x="640" y="815" fill="#c6d6c9" font-size="19" text-anchor="middle">profundidad medidas.</text>
+<text x="67" y="911" fill="#c6d6c9" font-size="18">Excavación de 1990 · Hernández, López, Pascual y Aranegui (1993), lám. 12.</text>
+<text x="54" y="971" fill="#aebbae" font-size="18">Saguntum · Lámina propia. Las fotografías originales se consultan en sus archivos.</text>
+</g></svg>

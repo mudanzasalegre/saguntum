@@ -3158,7 +3158,7 @@
           "confidence": "documented"
         },
         {
-          "text": "El estudio de 1986 documenta 3 m entre el cuerpo escénico y su muro de cierre al norte, y 52,75 m de longitud de ese cierre. La salida central sobresale medio metro del frente.",
+          "text": "El estudio de 1986 documenta 3 m entre el cuerpo escénico y su muro de cierre al norte, y 52,75 m de longitud de ese cierre. La cloaca central tiene 2 m de ancho y su salida sobresale 0,50 m del frente.",
           "sourceIds": [
             "teatro-estructura-1986",
             "teatro-almagro-planta-5"
@@ -3181,7 +3181,7 @@
         }
       ],
       "lookFor": "En «Antes de la reforma», abre «Ver planta de las cloacas». Las líneas claras destacan los dos entrantes del muro a cada lado de la salida central. Los ejes de desagüe cruzan el espacio entre los muros: no eran zanjas que se pudieran seguir a pie.",
-      "modelNote": "La franja representa los 3 m entre muros descritos en 1986. El plano indica los retranqueos documentados en poniente, pero no restituye cotas, pavimentos ni bóvedas. No acredita un recorrido físico. En «Actual», el corte sigue siendo explicativo. La planta distingue los entrantes inmediatos medidos en los dos lados de la salida. No se dibujan en 3D las dos bóvedas superpuestas que documentó la excavación.",
+      "modelNote": "La franja representa los 3 m entre muros descritos en 1986. El plano indica los retranqueos documentados en poniente, pero no restituye cotas, pavimentos ni bóvedas. No acredita un recorrido físico. En «Actual», el corte sigue siendo explicativo. La planta distingue los entrantes inmediatos medidos en los dos lados de la salida. No se dibujan en 3D las dos bóvedas superpuestas que documentó la excavación. La lámina de esta parada separa las cotas en planta de la lectura en alzado sin escala.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-estructura-1986",
@@ -3207,7 +3207,20 @@
       "fitBounds": false,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/cloaca-salida-planta-y-alzado.webp",
+            "width": 900,
+            "height": 1000,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Levantamiento de 1979, estudio de 1986 y excavación de 1990",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861#page=8",
+            "alt": "Arriba, planta de la salida de la cloaca, de dos metros de ancho y medio metro de saliente. Abajo, dos símbolos de bóvedas superpuestas, sin escala.",
+            "caption": "Las cotas pertenecen a la planta publicada en 1986. Las dos bóvedas se registraron al retirar el escenario de hormigón en 1990. La parte de abajo no reconstruye sus alturas, sus luces ni su profundidad.",
+            "adaptation": "Lámina propia. Enlaces al levantamiento y las fotografías originales más abajo."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Las dos bóvedas superpuestas · foto de excavación, lámina 12",
@@ -3228,6 +3241,50 @@
             "label": "Ver figuras del cuerpo escénico y su subsuelo",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content",
             "note": "Emilia Hernández Hervás (1986). Registra estructuras antes de la intervención actual."
+          },
+          {
+            "label": "Corredor del postcenio y salida de la cloaca · lámina VII",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22",
+            "note": "La foto inferior muestra la salida baja de la cloaca en el corredor. No acredita su profundidad, continuidad ni que sea un paso."
+          },
+          {
+            "label": "Frente abovedado del desagüe · Hernández Hervás, lámina I",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content#page=8",
+            "note": "Fotografía publicada en 1986 (p. 250). Complementa la vista longitudinal de Almagro. No se conoce la fecha exacta de la toma. El original se enlaza, no se reproduce."
+          },
+          {
+            "label": "Consultar el trazado documentado de las cloacas",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_06",
+            "note": "Planta 5 de Almagro (1979). La lectura en planta, en «Antes de la reforma», no reconstruye sus cotas."
+          }
+        ]
+      },
+      "historicalGallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/cloaca-salida-planta-y-alzado.webp",
+            "width": 900,
+            "height": 1000,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Levantamiento de 1979, estudio de 1986 y excavación de 1990",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861#page=8",
+            "alt": "Arriba, planta de la salida de la cloaca, de dos metros de ancho y medio metro de saliente. Abajo, dos símbolos de bóvedas superpuestas, sin escala.",
+            "caption": "Las cotas pertenecen a la planta publicada en 1986. Las dos bóvedas se registraron al retirar el escenario de hormigón en 1990. La parte de abajo no reconstruye sus alturas, sus luces ni su profundidad.",
+            "adaptation": "Lámina propia. Enlaces al levantamiento y las fotografías originales más abajo."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Las dos bóvedas superpuestas · foto de excavación, lámina 12",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861#page=8",
+            "note": "Hernández, López, Pascual y Aranegui (1993), p. 32. Se enlaza la foto original. No permite fijar las cotas ni representa el acceso actual."
+          },
+          {
+            "label": "Cómo se escalona el muro a los lados de la salida",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content#page=10",
+            "note": "Hernández Hervás (1986), p. 252. Dimensiones de los entrantes inmediatos; los tramos más alejados siguen la lectura del plano de Almagro."
           },
           {
             "label": "Corredor del postcenio y salida de la cloaca · lámina VII",
