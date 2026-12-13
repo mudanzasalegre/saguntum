@@ -1,0 +1,7 @@
+# Teatro · el retranqueo de la pasarela de poniente
+
+El [alzado oeste de Portaceli y Grassi](https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/8d68aef5-4156-4633-9a89-fd03ab025fc5.jpg) y una [fotografía de Fernando Posteguillo publicada en julio de 2026](https://s1.wklcdn.com/image_72/2161540/272585523/158065633.700x525.jpg) muestran que la única pasarela oeste queda entre dos retornos altos, no adosada al plano de fachada más exterior. En la foto se ven cinco tornapuntas, una baranda ligera y dos huecos en uno de los retornos. [Recorrido y autor](https://es.wikiloc.com/rutas-senderismo/paseo-por-sagunto-casco-antiguo-y-castillo-valencia-272585513). Las fotos se enlazan, no se incorporan al repositorio.
+
+Se retira el paño que aplanaba el entrante. El tablero conserva sus cinco apoyos, su desarrollo de **7,14 m** y el nivel **+10,20 m** del modelo, pero se coloca contra el plano interior. El retranqueo se interpreta como **1,72 m** de maqueta; el fondo, la envolvente y los huecos no son un levantamiento. Los huecos tienen un fondo ciego y no abren acceso. Se mantiene la alineación del volumen exterior y el modelo oriental de dos pasarelas. Sin cambios en el aditus, terreno, itinerarios ni estado anterior a 1990.
+
+[Comparativa Atlas y Simulador](../../dist/assets/visitas/theatre/fotos/entrante-oeste-pasarela-visores.webp), incorporada a «Los laterales: basílicas y cuerpos de escena». Verificación local de geometría y fototeca a 390 y 1040 px. No publicado en el Site.
