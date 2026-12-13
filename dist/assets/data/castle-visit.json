@@ -4368,9 +4368,25 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-telegrafo-esquinas-mixtas.md",
             "alt": "Antes y después de la torre del telégrafo: piezas calizas claras interrumpen el ladrillo de las esquinas de la maqueta.",
             "caption": "Las aristas fotografiadas distinguen mampostería clara y ladrillo. Se conserva la silueta y no se reconocen piezas individuales ni se completa la esquina no confirmada."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/telegrafo-cordon-visores.webp",
+            "width": 1072,
+            "height": 806,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-telegrafo-cordon.md",
+            "alt": "Comparativa de dos ángulos de la torre: el cordón de ladrillo entre las plantas deja de ser un listón uniforme y muestra dos líneas de sombra.",
+            "caption": "El cordón de ladrillo gira por las esquinas. Las molduras son una lectura de las fotografías, no cotas medidas; se mantienen los vanos, el zócalo y la coronación."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el cordón entre los dos pisos · Emilio Borque, COIT",
+            "url": "https://forohistorico.coit.es/images/biblioteca/wiki-telopt/lb032/31518585486_6cc19dff5d_b.jpg",
+            "note": "Vista de las fachadas norte y este. Se distinguen las líneas del cordón de ladrillo al doblar la esquina. La fecha de toma y el relieve exacto no están acreditados; enlace a la foto original."
+          },
           {
             "label": "Ver la boca de ladrillo junto a la ventana · Emilio Borque, Foro Histórico COIT",
             "url": "https://forohistorico.coit.es/images/biblioteca/wiki-telopt/lb032/31184455610_dd2e4f7163_b.jpg",

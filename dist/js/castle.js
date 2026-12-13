@@ -1,7 +1,7 @@
 import {FORUM_ROUTE_GRAVEL,FORUM_ROUTE_GRAVEL_TINT,forumRouteGravelApplies,makeForumRouteGravel} from './castle-forum-route-gravel.js';
 import {appendTelegraphNorthSight} from './castle-telegraph-north-sight.js';
 import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,appendDosMayoUpperBlocks} from './castle-dos-mayo-tapia-clara.js';
-import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins} from './castle-telegraph-north-lintel.js';
+import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins,appendTelegraphCordon} from './castle-telegraph-north-lintel.js';
 import {matchMuseumAnnexWall,buildMuseumAnnexWall} from "./castle-museo-militar-anexo.js";
 import {MILITARY_MUSEUM_ID,buildMilitaryMuseumPortico} from './castle-museo-militar-portico.js';
 import {SAN_FERNANDO_TRACK,isSanFernandoTrack,appendSanFernandoTrack} from './castle-san-fernando-track.js';
@@ -546,9 +546,8 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   }
   // Brick quoins and the band between floors are the tower's identifying fabric.
   appendTelegraphMixedQuoins({batch,brick,stone:key,p,base,half});
+ appendTelegraphCordon({batch,brick,p,base,half});
   for(const side of[-1,1]){
-   box(brick,0,2.70,side*(half+.045),5.78,.17,.13);
-   box(brick,side*(half+.045),2.70,0,.13,.17,5.78);
    // Surviving rough cap: the missing roof and upper loss remain visible.
    for(let i=0;i<9;i++){
     const d=-2.52+i*.63,h=.06+noise(i+side*37)*.18;

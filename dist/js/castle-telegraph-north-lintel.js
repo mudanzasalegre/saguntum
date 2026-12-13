@@ -36,3 +36,21 @@ export function appendTelegraphMixedQuoins({batch,brick,stone,p,base,half}){
   send(brick,xf,y,z0-z*length/2,.055,.225,remain,.94);
  }
 }
+
+// The inter-floor cordon shows two narrow shadow lines in the opposite
+// COIT/Ricsol views. The profile is interpreted inside the old band envelope.
+export const TELEGRAPH_CORDON=Object.freeze([
+  Object.freeze({y:2.642,height:.053,out:.043,tint:.86}),
+  Object.freeze({y:2.700,height:.064,out:.105,tint:.98}),
+  Object.freeze({y:2.757,height:.056,out:.061,tint:1.04}),
+]);
+export function appendTelegraphCordon({batch,brick,p,base,half}){
+  const inner=half-.020;
+  for(const {y,height,out,tint} of TELEGRAPH_CORDON){
+    const outside=half+out,center=(inner+outside)/2,depth=outside-inner;
+    for(const sign of [-1,1]){
+      batch.box(brick,p.x,base+y,p.z+sign*center,outside*2,height,depth,0,tint);
+      batch.box(brick,p.x+sign*center,base+y,p.z,depth,height,inner*2,0,tint);
+    }
+  }
+}
