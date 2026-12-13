@@ -1,0 +1,9 @@
+# Teatro antes de la reforma · baranda de la escena de 1970
+
+La [vista alta publicada por la Universitat de València, p. 6](https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6) muestra una línea de protección fina sobre el borde trasero de la plataforma, con el muro del podio por debajo. En la [vista en color de la Memoria Prósopon 2007, p. 82](https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82) se distinguen los cruces diagonales. Son dos imágenes de antes de la obra integral; sus fechas exactas, autoría y cuánto tiempo estuvo montada la baranda no constan. Se enlazan los originales sin copiarlos.
+
+El borde del tablero procede del levantamiento [AA-013_02 de Antonio Almagro](https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_02), contrastado con sus secciones. El modelo añade una sola baranda por el lado trasero, sin cerrar ni el frente hacia la orchestra ni los retornos cortos. La altura de **0,81 m**, el retranqueo de **0,12 m**, el reparto de **14 vanos** y la tonalidad son valores de maqueta, no mediciones. No se asigna un año o una función a la baranda ni se dibujan anclajes desconocidos.
+
+[Comparativa del modelo común, sin terreno](../../dist/assets/visitas/theatre/fotos/preobra-baranda-escena-visores.webp). Se añade también a la fototeca histórica de «Entre el foro y la ciudad», sin tocar las fotos del estado actual.
+
+**Comprobaciones.** Los dos visores cargan el mismo conjunto anterior a 1990. En la prueba local, al mismo conjunto se añaden 540 triángulos en un solo lote; no cambian las posiciones del tablero, el muro, los peldaños ni el resto de la escena. El estado actual, el terreno, los itinerarios, las paradas y la publicación quedan sin cambios. En la galería se contrasta el estado actual con el anterior en escritorio y a 390 px.

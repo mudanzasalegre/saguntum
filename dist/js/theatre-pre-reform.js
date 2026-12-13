@@ -130,6 +130,42 @@ function stageUv(mesh,lip=false){
  mesh.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
  return mesh;
 }
+// Archival cuts: the UV dossier p. 6 shows a thin guard on the back of the
+// slab; the colour view reproduced by Prósopon p. 82 resolves diagonal
+// bracing. Dimensions/panel count are visual approximations, not a survey.
+// No short-side returns, sockets or assertion of a permanent installation.
+export const LEGACY_STAGE_REAR_RAIL=Object.freeze({
+ reference:'Dossier UV, p. 6 / Prósopon, Memoria 2007, p. 82',
+ outlineIndices:Object.freeze([3,2]),height:.81,from:.025,to:.975,
+ inset:.12,bays:14,measured:false,physicalAccess:false
+});
+function addStageRearRail(g,design){
+ const m=LEGACY_STAGE_REAR_RAIL;
+ const a=design.outline[m.outlineIndices[0]],b=design.outline[m.outlineIndices[1]];
+ const p=(t,h)=>new THREE.Vector3(THREE.MathUtils.lerp(a[0],b[0],t),design.deckY+h,THREE.MathUtils.lerp(a[1],b[1],t)+m.inset);
+ const pos=[];const rod=(A,B,w)=>{
+  const up=B.clone().sub(A),box=new THREE.BoxGeometry(w,up.length(),w);
+  box.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),up.normalize()));
+  const c=A.clone().add(B).multiplyScalar(.5);box.translate(c.x,c.y,c.z);
+  const xyz=box.attributes.position;
+  for(let i=0;i<box.index.count;i++){const j=box.index.getX(i);pos.push(xyz.getX(j),xyz.getY(j),xyz.getZ(j));}
+  box.dispose();
+ };
+ rod(p(m.from,m.height),p(m.to,m.height),.048);
+ rod(p(m.from,.17),p(m.to,.17),.035);
+ for(let i=0;i<=m.bays;i++){
+  const t=THREE.MathUtils.lerp(m.from,m.to,i/m.bays);
+  rod(p(t,-.013),p(t,m.height),.052);
+  if(i===m.bays)break;
+  const n=THREE.MathUtils.lerp(m.from,m.to,(i+1)/m.bays);
+  rod(p(t,.18),p(n,m.height-.035),.025);
+  rod(p(t,m.height-.035),p(n,.18),.025);
+ }
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.computeVertexNormals();
+ const rail=name(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:'#63584a',roughness:.89,metalness:.18})),'baranda trasera ligera de la plataforma');
+ rail.userData.reference=m;g.add(rail);
+}
 export function createPreReformTheatreStage(){
  const design=PRE_REFORM_STAGE,g=new THREE.Group(),deckY=design.deckY;
  g.name='Teatro anterior a 1990 · escena documentada';
@@ -168,6 +204,7 @@ export function createPreReformTheatreStage(){
  const joints=new THREE.MeshStandardMaterial({color:'#5d584d',roughness:1,side:THREE.DoubleSide});
  g.add(faceBand([rearRight,rearLeft],top,-5.70,joints,'trasera del podio · trasdós interpretado',false),
   name(new THREE.Mesh(geo,rearSupport),'trasera de mampostería · lectura de las secciones'));
+ addStageRearRail(g,design);
  const step=design.stairs;
  for(let i=0;i<step.treads;i++){
   const depth=(step.front-step.back)/step.treads,z=step.front-(i+.5)*depth;

@@ -327,6 +327,35 @@
             "note": "D02, p. 110 del PDF. La pasarela 04-A usa una rejilla galvanizada nominal de 34 × 38 mm (5.9); la 04-B especifica 35 × 70 mm (5.8). Son medidas de proyecto, no una toma in situ."
           }
         ]
+      },
+      "historicalGallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-baranda-escena-visores.webp",
+            "width": 1072,
+            "height": 704,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · detalle de antes de 1990",
+            "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
+            "alt": "Dos vistas del tablero histórico. A la derecha aparece una baranda de perfiles finos y diagonales cruzadas en el borde trasero.",
+            "caption": "Baranda ligera en el borde posterior de la plataforma de 1970, visible en dos fotos anteriores a las obras. La altura, el reparto de los vanos y el tono son interpretativos. No se dibujan retornos ni se presume que fuera permanente.",
+            "adaptation": "Comparativa del modelo común del Atlas y del Simulador, aislado para ver el detalle. No reproduce las fotos de archivo."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Baranda trasera de la plataforma · foto del dossier de visita",
+            "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
+            "note": "Universitat de València, dossier de visita, p. 6. Vista alta en blanco y negro, anterior a 1990; se distingue el riel al borde del tablero claro. Fecha exacta y autor de la toma no indicados."
+          },
+          {
+            "label": "Diagonales de la baranda · vista en color anterior a las obras",
+            "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
+            "note": "Memoria Prósopon 2007, p. 82: el encuadre deja ver el arriostramiento. No fecha la toma, ni demuestra si la baranda era fija, temporal o de todo el perímetro. Original enlazado, no reproducido."
+          }
+        ]
       }
     },
     {
@@ -4197,6 +4226,16 @@
       "label": "Otra época: consolidación de pilares y bóvedas · 1933",
       "url": "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20",
       "note": "Arquitectura, revista del COAM, n.º 172, p. 213. Dos vistas de la infraestructura documentan otro frente de obra; no se usan para datar ni situar las dos bocas de la cávea de esta lámina."
+    },
+    {
+      "label": "Baranda trasera de la plataforma · foto del dossier de visita",
+      "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
+      "note": "Universitat de València, dossier de visita, p. 6. Vista alta en blanco y negro, anterior a 1990; se distingue el riel al borde del tablero claro. Fecha exacta y autor de la toma no indicados."
+    },
+    {
+      "label": "Diagonales de la baranda · vista en color anterior a las obras",
+      "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
+      "note": "Memoria Prósopon 2007, p. 82: el encuadre deja ver el arriostramiento. No fecha la toma, ni demuestra si la baranda era fija, temporal o de todo el perímetro. Original enlazado, no reproducido."
     }
   ]
 }
