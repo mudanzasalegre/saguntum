@@ -1,3 +1,4 @@
+import {CASTELL_PAVING,setCastellPavingEra} from './theatre-castell-paving.js';
 import {fitTheatreGraniteTerrain} from './theatre-road-rigola.js';
 import {phoneScreen} from './mobile-entry-policy.js';
 import {phoneDetailPlaces,phoneContextNames,addDistantPlaces} from './atlas-phone-detail.js';
@@ -179,6 +180,7 @@ function releaseTheatreEarlierLayer(){
  const live=theatreEarlierLayer;theatreEarlierLayer=null;
  if(!live)return;
  if(live.rigola)live.rigola.visible=live.rigolaWasVisible;
+ if(live.castell)setCastellPavingEra(live.castell,false);
  live.ground.dispose();live.root.removeFromParent();live.present.visible=live.wasVisible;
  const geometries=new Set(),materials=new Set(),textures=new Set();
  live.root.traverse(o=>{
@@ -215,8 +217,11 @@ async function changeTheatrePresentation(mode){
   const old=createPreReformTheatre({project,heightAt:rawHeight});
   const ground=preReformAtlasGround(initialGround,old,{sampleRaw:rawHeight});
   const rigola=city?.roads?.children.find(mesh=>mesh.userData.component==='theatre-rear-rigola');
-  theatreEarlierLayer={root:old.root,sheet:old.sheet,sectionD:old.sectionD,drainPlan:old.drainPlan,eastAditusView:old.eastAditusView,westAditusView:old.westAditusView,ground,present:original,wasVisible:original.visible,rigola,rigolaWasVisible:rigola?.visible};
+  const castell={modern:city?.roads?.children.find(mesh=>mesh.userData.component===CASTELL_PAVING),
+    legacy:city?.roads?.children.find(mesh=>mesh.userData.component===CASTELL_PAVING+'-legacy')};
+  theatreEarlierLayer={root:old.root,sheet:old.sheet,sectionD:old.sectionD,drainPlan:old.drainPlan,eastAditusView:old.eastAditusView,westAditusView:old.westAditusView,ground,present:original,wasVisible:original.visible,rigola,rigolaWasVisible:rigola?.visible,castell};
   if(rigola)rigola.visible=false;
+  setCastellPavingEra(castell,true);
   monuments.group.add(old.root);original.visible=false;ground.setEnabled(true);
   theatreEra='historical';theatreSectionOpen=false;
   // Preserve a usable comparison camera; otherwise establish a shared

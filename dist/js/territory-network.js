@@ -1,3 +1,4 @@
+import {CASTELL_PAVING,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
 import * as T from 'three';
 import {SectorStream} from './territory-stream.js';
 import {resource,networkBase} from './territory-ground.js';
@@ -31,7 +32,7 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
   for(const sector of index.tiles)indexBounds(sectors,sector,sector.bounds);
 
   let shadowRevision=0;
-  const rigolaEra=createTheatreRigolaEra();
+  const rigolaEra=createTheatreRigolaEra(),castellSurfaces=new Set();
   const stream=new SectorStream(index.tiles,async sector=>{
     const [data,prepared,fronts]=await Promise.all([resource(networkBase+sector.url),propsReady.catch(()=>null),loadStreetFronts(sector)]);
     const rg=new T.Group(),vg=new T.Group(),solids=new MetricGrid(12),decks=new MetricGrid(16),publicWays=new MetricGrid(48),lamps=[];
@@ -41,7 +42,15 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
     };
     const palmeraTriangles=sector.id==='3_-1'?[]:null;
     const rigolaTriangles=sector.id==='3_-1'?[]:null;
-    draw(streetGeometry(data,heightAt,fronts,palmeraTriangles,rigolaTriangles),rg);draw(streetAreas(data.areas||[],heightAt),vg);
+    const pavers=sector.id==='3_-1'?{indices:[],uv:[]}:null;
+    draw(streetGeometry(data,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers),rg);draw(streetAreas(data.areas||[],heightAt),vg);
+    let castell=null;
+    if(pavers?.modern){
+      const modern=new T.Mesh(pavers.modern,castellPavingMaterial(T)),legacy=new T.Mesh(pavers.legacy,surface);
+      modern.name='Castell · adoquinado de la subida baja (2017)';modern.userData={component:CASTELL_PAVING,sourceWay:'82322788:0'};
+      modern.receiveShadow=legacy.receiveShadow=true;castell={modern,legacy};
+      setCastellPavingEra(castell,rigolaEra.historical);castellSurfaces.add(castell);rg.add(modern,legacy);
+    }
     const rearRigola=rigolaTriangles&&theatreRigolaMesh(T,rigolaTriangles);
     if(rearRigola){rigolaEra.attach(rearRigola);rg.add(rearRigola);}
     const palmeraFinish=palmeraTriangles?.length?createPalmeraPavement({T,projectUtm:(x,z)=>({x,z}),triangles:palmeraTriangles}):null;
@@ -79,8 +88,9 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
     });
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola};
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell};
   },tile=>{
+    if(tile.castell){castellSurfaces.delete(tile.castell);tile.castell.modern.material.dispose();}
     rigolaEra.detach(tile.rearRigola);tile.rearRigola?.material.dispose();
     shadowRevision++;
     tile.palosCrossing?.traverse(m=>m.material?.dispose());
@@ -208,7 +218,7 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
     object.count=count;object.instanceMatrix.needsUpdate=true;if(!car)stride.needsUpdate=true;
   }
 
-  return {streets,green,stream,lightStats:localLights.stats,setTheatreRoadEra:rigolaEra.setHistorical,get shadowRevision(){return shadowRevision;},get traffic(){return {cars:cars.count,people:walkers.count};},
+  return {streets,green,stream,lightStats:localLights.stats,setTheatreRoadEra(historical){rigolaEra.setHistorical(historical);for(const mesh of castellSurfaces)setCastellPavingEra(mesh,historical);},get shadowRevision(){return shadowRevision;},get traffic(){return {cars:cars.count,people:walkers.count};},
     update(x,z,alt,budget,flags,hint=null){
       observer=[x,z];
       stream.update(x,z,alt>1800?0:[620,1050,1500][budget],alt>1800?0:[6,12,20][budget],hint);graph(x,z);

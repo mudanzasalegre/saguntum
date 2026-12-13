@@ -1,3 +1,4 @@
+import {CASTELL_PAVING,castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
 import {ESCOLA28_UPPER_PART,escola28Roof} from './sagunto-sector21-escola28-roof.js';
 import {isRomaAtlasParentRoof,remainingRomaAtlasRoof} from './sagunto-sector21-roma-parent-roof.js';
 import {hasRomaRoofPart,romaRoof} from './sagunto-sector21-roma-roof.js';
@@ -503,13 +504,14 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   }
   buildings.userData={...(saguntoFabric?{saguntoFabric:fabricStats}:{}),footprintCount:buildingCount,petresHistoricalHeightCount,empiricalHeightCount:measuredHeights,ignSurfaceHeightCount:surfaceHeights,osmLevelCount:levelHeights,cadastralLevelCount:cadastralLevelHeights,estimatedHeightCount:buildingCount-petresHistoricalHeightCount-measuredHeights-surfaceHeights-levelHeights-cadastralLevelHeights,sampledRoofColorCount:sampledRoofs,contextFacadeCount:contextFacades,terrainRoofCorrections,maximumRoofCorrectionM,terrainRoofNote:"Display roof raised only where source terrain would intersect it; original height estimates are retained in data.",otherHeights:'OSM height > IGN normalized surface estimate > attributed OSM / DGC storeys × 3 m > deterministic visual estimate.',facades:saguntoFabric?'Street-facing bays derived from Catastro/OSM frontage samples and cadastral use/year. Opening positions and finishes are interpretive.':'Generic repeated facade bays outside detailed areas; not surveyed window positions. Roof colours sampled from PNOA where available.'};
 
-  const paved=buffers(),palanciaRamp=buffers(),santsAsphalt=buffers(),creuAsphalt=buffers(),theatreAsphalt=buffers(),giletContact=buffers(),cristReiContact=buffers(),paths=buffers(),easternPaths=buffers(),curbs=buffers(),stepsBuffer=buffers(),supports=buffers();
+  const paved=buffers(),palanciaRamp=buffers(),santsAsphalt=buffers(),creuAsphalt=buffers(),theatreAsphalt=buffers(),castellModern=buffers(),castellLegacy=buffers(),giletContact=buffers(),cristReiContact=buffers(),paths=buffers(),easternPaths=buffers(),curbs=buffers(),stepsBuffer=buffers(),supports=buffers();
   const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR),easternPathIds=new Set();let easternPathTriangles=0;
   const giletAnchor=project(...GILET_CONTACT_ANCHOR);let giletTriangles=0,cristReiTriangles=0;
   const cristReiAnchors=CRIST_REI_CONTACTS.map(({anchor,...spec})=>({...spec,...project(...anchor)}));
   const palanciaAnchor=ringProject(PALANCIA_RAMP_CONTACT.x,PALANCIA_RAMP_CONTACT.z);
   const visibleWays=new Set();let stairTreads=0,supportCount=0;
   const theatreRear=!data.title?theatreRearRoadCoverage(project):null;
+  const castell=!data.title?castellPavingAxes(project):null;
   let theatreRoadLength=0,theatreRoadSegments=0;
   const theatreRigolaTriangles=[],rigola=theatreRear?createTheatreRigola(project):null;
   const supportColor=color('#96968a');
@@ -590,7 +592,11 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         drapeEastContextTriangle([pavement[0],pavement[2],pavement[3]],terrainHeightAt,weight,emit);
         easternPathIds.add(String(road.osmId||road.id));
       }else{
-        quad(theatreRoad?theatreAsphalt:sants?santsAsphalt:creu?creuAsphalt:natural?paths:paved,...pavement,col);
+        if(!theatreRoad&&!sants&&!creu&&!natural&&castell&&isCastellPavingRoad(road)&&coversCastellPavingCell(pavement,castell)){
+          const uv=pavement.flatMap((p,i)=>castellPavingUV(p,(i===0||i===3)?w/2:-w/2,w,castell));
+          quad(castellModern,...pavement,col,uv);
+          quad(castellLegacy,...pavement,col);
+        }else quad(theatreRoad?theatreAsphalt:sants?santsAsphalt:creu?creuAsphalt:natural?paths:paved,...pavement,col);
         if(theatreRoad){
           theatreRoadLength+=len;theatreRoadSegments++;
           const [p,q,r,t]=pavement;
@@ -623,6 +629,12 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     mesh.castShadow=false;mesh.userData={component:'theatre-rear-asphalt',sourceWay:THEATRE_REAR_ROAD,
       lengthM:Math.round(theatreRoadLength*10)/10,segments:theatreRoadSegments};
     roads.add(mesh);
+  }
+  if(castellModern.p.length){
+    const modern=meshFrom(castellModern,castellPavingMaterial(THREE),'Castell · adoquinado de la subida baja (2017)');
+    const legacy=meshFrom(castellLegacy,roadMat,'Castell · pavimento base para la comparación histórica');
+    modern.userData={component:CASTELL_PAVING,sourceWay:'82322788'};legacy.userData={component:CASTELL_PAVING+'-legacy'};
+    modern.castShadow=legacy.castShadow=false;setCastellPavingEra({modern,legacy},false);roads.add(modern,legacy);
   }
   const rearRigola=theatreRigolaMesh(THREE,theatreRigolaTriangles);
   if(rearRigola)roads.add(rearRigola);

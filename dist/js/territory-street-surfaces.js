@@ -1,3 +1,4 @@
+import {castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV} from './theatre-castell-paving.js';
 import {palePalanciaRamp} from './sagunto-palancia-ramp.js';
 import * as T from 'three';
 import {isPalmeraSimRoad} from './sagunto-sector21-palmera-pavement.js';
@@ -177,9 +178,10 @@ export function isTheatreInteriorReference(road){
    road.points?.length>=2&&road.points.every(([x,z])=>Math.hypot(x-caveaStreetOrigin.x,z-caveaStreetOrigin.z)<36);
 }
 
-export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigolaTriangles=null){
+export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigolaTriangles=null,castellPaving=null){
   const rigola=rigolaTriangles?createTheatreRigola(project):null;
-  const pos=[],uv=[],profiles=[],idx=[];
+  const pos=[],uv=[],profiles=[],idx=[],castellIndices=new Set();
+  const castellAxes=castellPaving?castellPavingAxes(project):null;
   const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR);
   function ribbon(f){
     const points=f.points;if(!points||points.length<2)return;
@@ -265,12 +267,25 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
     if(road.id==='180732340:2'&&road.osm===180732340&&road.kind==='steps'&&road.foot===false&&
       road.points?.length===2&&road.points[0][0]===3422.8&&road.points[0][1]===-455.9&&
       road.points[1][0]===3418.3&&road.points[1][1]===-445.3)continue;
+    const shouldDrape=!road.deck&&!road.offset&&road.points?.some(([x,z])=>eastContextPathWeight(road,x,z,easternPathAnchor)>0);
     const start=idx.length;
     ribbon(road);
+    if(!shouldDrape&&castellAxes&&road.width>0&&road.width<5&&isCastellPavingRoad(road,true)){
+      for(let i=start;i+5<idx.length;i+=6){
+        const ids=idx.slice(i,i+6),points=ids.map(k=>pos.slice(k*3,k*3+3));
+        if(!coversCastellPavingCell(points,castellAxes))continue;
+        for(let j=0;j<6;j++){
+          const k=ids[j],p=points[j];
+          castellIndices.add(i+j);
+          castellPaving.indices.push(k);
+          castellPaving.uv.push(...castellPavingUV(p,uv[k*2],road.width,castellAxes));
+        }
+      }
+    }
     if(palmeraTriangles&&isPalmeraSimRoad(road))for(let i=start;i<idx.length;i+=3){
       palmeraTriangles.push(idx.slice(i,i+3).map(k=>pos.slice(k*3,k*3+3)));
     }
-    if(!road.deck&&!road.offset&&road.points?.some(([x,z])=>eastContextPathWeight(road,x,z,easternPathAnchor)>0)){
+    if(shouldDrape){
       const source=idx.splice(start),weight=(x,z)=>eastContextPathWeight(road,x,z,easternPathAnchor);
       for(let k=0;k<source.length;k+=3){
         const ids=source.slice(k,k+3),points=ids.map(i=>pos.slice(i*3,i*3+3));
@@ -292,7 +307,20 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
   }
   for(const rail of data.rail||[])ribbon({...rail,kind:'rail',width:3.1});
   appendStreetFronts(fronts,heightAt,pos,uv,profiles,idx);
-  return geometry(pos,uv,profiles,idx);
+  const result=geometry(pos,uv,profiles,idx);
+  if(castellPaving?.indices.length){
+    castellPaving.legacy=new T.BufferGeometry();
+    for(const name of ['position','normal','uv','streetProfile']){
+      const original=result.getAttribute(name),selected=[];
+      for(const i of castellPaving.indices)for(let k=0;k<original.itemSize;k++)selected.push(original.array[i*original.itemSize+k]);
+      castellPaving.legacy.setAttribute(name,new T.Float32BufferAttribute(selected,original.itemSize));
+    }
+    castellPaving.modern=new T.BufferGeometry();
+    for(const name of ['position','normal'])castellPaving.modern.setAttribute(name,castellPaving.legacy.getAttribute(name).clone());
+    castellPaving.modern.setAttribute('uv',new T.Float32BufferAttribute(castellPaving.uv,2));
+    result.setIndex(idx.filter((_,i)=>!castellIndices.has(i)));
+  }
+  return result;
 }
 
 export function streetAreas(areas,heightAt){
