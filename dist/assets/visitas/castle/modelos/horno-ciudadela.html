@@ -7,9 +7,9 @@
 <main>
 <small>VISITA 16 · CASTILLO · PLAZA DE LA CIUDADELA</small>
 <h1>El frente conservado del horno</h1>
-<p>Estudio 3D del fragmento visible. Las proporciones son orientativas: no es un levantamiento ni muestra la cámara oculta.</p>
-<nav id="views" aria-label="Encuadres del estudio" hidden><button data-frame="front" aria-pressed="true">Frente completo</button><button data-frame="mouth" aria-pressed="false">Boca y repisa</button><button data-frame="arch" aria-pressed="false">Arco de ladrillo</button></nav>
-<div id="viewport" role="img" aria-label="Frente del horno, con arco de ladrillo, boca irregular y tres huecos pequeños"><img id="fallback" src="../fotos/ciudadela-horno-frente.webp" width="1000" height="760" alt="Dos encuadres del estudio: frente completo y boca irregular sobre la repisa, sin reconstruir el interior."></div>
+<p>Estudio 3D del fragmento visible. Las proporciones son orientativas: no es un levantamiento ni muestra la cámara oculta. Los muros laterales terminan donde se corta el estudio.</p>
+<nav id="views" aria-label="Encuadres del estudio" hidden><button data-frame="front" aria-pressed="true">Frente completo</button><button data-frame="mouth" aria-pressed="false">Boca y repisa</button><button data-frame="arch" aria-pressed="false">Arco de ladrillo</button><button data-frame="returns" aria-pressed="false">Muros a los lados</button></nav>
+<div id="viewport" role="img" aria-label="Frente del horno, con arco de ladrillo, boca irregular y tres huecos pequeños y el arranque de dos muros laterales"><img id="fallback" src="../fotos/ciudadela-horno-retornos.webp" width="1000" height="760" alt="Comparación del frente del horno antes y después de añadir los arranques de dos muros laterales. No se reconstruye el interior."></div>
 <p id="description" aria-live="polite">El arco de ladrillo permanece cegado. Debajo se distingue la boca del horno, enmarcada por piezas grandes, y tres huecos menores cuya función no se atribuye.</p>
 <p><a href="https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-80.jpg" target="_blank" rel="noopener noreferrer">Fotografía del frente · Fortificaciones de España</a> · <a href="https://aytosagunto.es/es/ayuntamiento/areas-y-servicios/cultura-y-educacion/campus-abierto-a-la-ciudadania/proyecto-xiuxiueig/pagina-con-texto-img-y-leyenda-centrada-listado-docs/" target="_blank" rel="noopener noreferrer">Contexto patrimonial · Ayuntamiento</a></p>
 </main>
@@ -24,7 +24,7 @@ catch {document.documentElement.dataset.study='fallback';}
 if(renderer){
  const scene=new T.Scene();scene.background=new T.Color('#b6c4cc');
  scene.add(new T.HemisphereLight('#fff1d2','#57534c',2.45));
- const sun=new T.DirectionalLight('#fff0d6',2.2);sun.position.set(-7,6,3);scene.add(sun);
+ const sun=new T.DirectionalLight('#fff0d6',2.2);sun.position.set(7,6,3);scene.add(sun);
  const group=new T.Group();scene.add(group);
  const palette=['#b09a81','#b2a08a','#947c62','#aa9578','#c1ab8c','#ab906c','#8b7967','#a18e76'];
  const bricks=['#8a6758','#a77c63','#877368','#b29176','#7c665d','#a88972','#8b6b5b'];
@@ -89,12 +89,49 @@ if(renderer){
  plate([[.34,.68],[.73,.65],[.74,1.095],[.34,1.10]],.057,.014,stones[0]);
  plate([[-.37,1.43],[-.18,1.285],[.19,1.22],[.36,1.105],[.52,1.13],[.52,1.69],[-.43,1.72]],.055,.019,stones[6]);
  plate([[-.95,.58],[.90,.57],[.86,.68],[-1,.70]],.27,.01,stones[4]);
+ // Only the two short returns visible at the photograph's edges.
+ // Their forward cuts mark the limits of this study, not a room footprint.
+ function addReturn(side){
+  const left=side<0,x=left?-3.128:3.154,depth=left?.89:.96,top=left?4.63:3.84;
+  const root=new T.Group();root.name=left?'Retorno claro · inicio visible':'Retorno de mampostería · inicio visible';root.position.set(x,0,0);
+  root.rotation.y=Math.PI*.5*side;
+  const S=u=>-side*u;
+  // Material faces outward on the exterior and inwards towards the front.
+  const ln=polygon([[S(0),0],[S(depth+.02),0],[S(depth),top-.04],[S(depth-.17),top+.09],[S(depth-.41),top-.095],[S(.14),top+.08],[S(0),top-.045]]);
+  const body=new T.Mesh(new T.ExtrudeGeometry(ln,{depth:.26,bevelEnabled:false,curveSegments:2}),mat(left?'#b9a588':'#947559'));
+  root.add(body);
+  const local=left?['#c9b99d','#c4b293','#bca789','#baa488','#c5b699']:['#ae9474','#856e55','#9f856d','#92705b','#a0856d'];
+  const ms=local.map(mat);
+  for(let row=0;row<20;row++){
+   const y=.035+row*.226;
+   if(y+.18>top-.09)continue;
+   for(let z=.008+(row%2)*.037,j=0;z<depth-.035;j++){
+    const seed=1000+row*9+j+(left?50:0),w=Math.min(.16+.27*rnd(seed+5),depth-z),h=.14+.052*rnd(seed),m=.026+.014*rnd(seed+4);
+    if(w>.060){
+     const pright=z+w-.008;
+     const q=[[S(z+m),y],[S(pright-.027),y+.008],[S(pright),y+.023],[S(pright-m),y+h],[S(z+.019),y+h-.012],[S(z),y+.025]];
+     const brick=new T.Mesh(new T.ExtrudeGeometry(polygon(q),{depth:.014+.012*rnd(seed+8),bevelEnabled:false,curveSegments:2}),ms[Math.floor(rnd(seed+81)*ms.length)]);
+     brick.position.z=-.017-.011*rnd(seed+36);root.add(brick);
+    }
+    z+=w+.016;
+   }
+  }
+  // Patch of warm, smoother finish on the left; no plaster boundary is surveyed.
+  if(left){
+   const smoothed=polygon([[S(.02),.39],[S(.33),.33],[S(.79),.58],[S(.82),2.70],[S(.56),2.93],[S(.19),3.22],[S(.08),3.07]]);
+   const skin=new T.Mesh(new T.ShapeGeometry(smoothed),mat('#c5b399'));
+   skin.material.side=T.DoubleSide;skin.position.z=-.029;root.add(skin);
+  }
+  root.userData={fragmentOnly:true,depthMeasured:false,route:false};group.add(root);
+ }
+ addReturn(-1);addReturn(1);
  const floor=new T.Mesh(new T.PlaneGeometry(19,18),mat('#a48a6f'));floor.rotation.x=-Math.PI/2;floor.position.set(0,-.025,5);scene.add(floor);
  const cam=new T.PerspectiveCamera(42,1,.05,30);
  const frames={
    front:[[.35,2.34,8.52],[0,2.28,0],'El arco de ladrillo permanece cegado. Debajo se distingue la boca del horno, enmarcada por piezas grandes, y tres huecos menores cuya función no se atribuye.'],
    mouth:[[.47,1.48,3.62],[0,1.20,0],'La boca tiene un contorno irregular y se sitúa inmediatamente sobre una pieza saliente. Solo se muestra el umbral; el espacio posterior no está reconstruido.'],
-   arch:[[-.67,2.45,5.08],[.16,2.67,0],'El frente del arco se distingue por las piezas rojizas dispuestas en abanico. Su número, espesor y cotas no se han medido.']
+   arch:[[-.67,2.45,5.08],[.16,2.67,0],'El frente del arco se distingue por las piezas rojizas dispuestas en abanico. Su número, espesor y cotas no se han medido.'],
+   returns:[[1.25,2.38,7.88],[.06,2.12,.0],'A la izquierda se distingue el paño claro; al otro lado, la fábrica más oscura. Solo se representan los dos arranques visibles, no la planta completa de la estancia.']
  };
  let selected='front';
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));

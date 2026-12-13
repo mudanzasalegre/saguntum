@@ -3960,7 +3960,7 @@
         }
       ],
       "lookFor": "Busca el saliente redondeado sobre el foso y las entradas de las dependencias abovedadas. En el interior de la plaza se leen las divisiones de las estancias a cielo abierto. La torre cuadrada que sobresale en la cresta es la del telégrafo óptico. Compara en las fotos el paño de losas grandes junto a la piedra de borde con el resto de la plaza, donde se ve tierra. Mira las franjas verticales oscuras entre las dos puertas de los almacenes. Mira el ladrillo colocado de canto en el dintel de su ventana alta norte. En el estudio del horno, distingue el arco cegado de ladrillo de la boca pequeña sobre la repisa.",
-      "modelNote": "La vista cercana interpreta el tramo inicial de las dos bóvedas a partir de las fotos. En sus laterales se distingue un revoco claro en alto y un acabado más oscuro e irregular abajo. El desgaste se representa de forma orientativa, sin atribuir manchas concretas a una u otra cámara. No muestra toda su profundidad ni certifica que sus accesos estén abiertos. El plano y la ortofoto guían los muros visibles. Las cisternas se documentan por separado: no se conoce con precisión la posición de las bocas en la superficie actual. El inventario distingue la puerta norte a nivel del suelo, el zócalo más alto al sur y los cierres metálicos de ambos vanos. El modelo no da paso a la torre ni reconstruye su interior. El vuelo ICV 2025 y las fotos no fijan los límites del pequeño enlosado ni su fecha. La mención histórica de un pavimento con fragmentos cerámicos no se atribuye al enlosado visible. No se repavimenta la plaza en 3D. El acabado de los afloramientos del flanco sur distingue el borde claro de la roca y sus planos inferiores desgastados. Es una interpretación visual, no una datación de la roca o de la muralla. El frente de los dos almacenes distingue las tres franjas de desgaste que bajan del remate entre los vanos. El tono se interpreta a partir de dos fotografías, sin dar una causa o fecha a las manchas ni mover el plano del muro. Desde el foso seco, el pie del bastión redondeado se lee más pardo y oscuro que la mampostería bajo la cornisa. Es una interpretación visual de dos fotos, no una mancha fechada ni una cota levantada. El dintel alto norte distingue piezas verticales en el frente y ladrillo en el intradós. Su despiece es interpretativo; el vano, los cierres bajos y el acceso no cambian. No se calcan las piezas al sur. El horno se muestra aparte, con el arco cegado, la boca irregular y su repisa. No se han recreado la cámara posterior, la planta de la estancia ni su implantación en el mapa.",
+      "modelNote": "La vista cercana interpreta el tramo inicial de las dos bóvedas a partir de las fotos. En sus laterales se distingue un revoco claro en alto y un acabado más oscuro e irregular abajo. El desgaste se representa de forma orientativa, sin atribuir manchas concretas a una u otra cámara. No muestra toda su profundidad ni certifica que sus accesos estén abiertos. El plano y la ortofoto guían los muros visibles. Las cisternas se documentan por separado: no se conoce con precisión la posición de las bocas en la superficie actual. El inventario distingue la puerta norte a nivel del suelo, el zócalo más alto al sur y los cierres metálicos de ambos vanos. El modelo no da paso a la torre ni reconstruye su interior. El vuelo ICV 2025 y las fotos no fijan los límites del pequeño enlosado ni su fecha. La mención histórica de un pavimento con fragmentos cerámicos no se atribuye al enlosado visible. No se repavimenta la plaza en 3D. El acabado de los afloramientos del flanco sur distingue el borde claro de la roca y sus planos inferiores desgastados. Es una interpretación visual, no una datación de la roca o de la muralla. El frente de los dos almacenes distingue las tres franjas de desgaste que bajan del remate entre los vanos. El tono se interpreta a partir de dos fotografías, sin dar una causa o fecha a las manchas ni mover el plano del muro. Desde el foso seco, el pie del bastión redondeado se lee más pardo y oscuro que la mampostería bajo la cornisa. Es una interpretación visual de dos fotos, no una mancha fechada ni una cota levantada. El dintel alto norte distingue piezas verticales en el frente y ladrillo en el intradós. Su despiece es interpretativo; el vano, los cierres bajos y el acceso no cambian. No se calcan las piezas al sur. El horno se muestra aparte, con el arco cegado, la boca irregular y su repisa. No se han recreado la cámara posterior, la planta de la estancia ni su implantación en el mapa. El estudio del horno permite mirar también los arranques de ambos muros laterales. El claro y el más oscuro se leen a partir de la foto, sin atribuirles materiales o cotas medidos. Los puntos O y P del plano francés de 1813 no se utilizan para plantar el horno en el terreno.",
       "sourceIds": [
         "plan-director-2000",
         "archivo-obras-xix",
@@ -4078,17 +4078,27 @@
           },
           {
             "kind": "diagram",
-            "src": "./assets/visitas/castle/fotos/ciudadela-horno-frente.webp",
+            "src": "./assets/visitas/castle/fotos/ciudadela-horno-retornos.webp",
             "width": 1000,
             "height": 760,
             "author": "Saguntum · Atlas vivo",
-            "dateLabel": "13 de diciembre de 2026 · estudio 3D del fragmento visible",
-            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-ciudadela-horno-frente.md",
-            "alt": "Dos vistas del estudio muestran el arco cegado y la boca irregular sobre una repisa. No se representa el interior.",
-            "caption": "El frente conserva el arco de ladrillo, la repisa saliente y tres huecos pequeños. Se muestra como detalle independiente: aún no se conocen la posición y las cotas necesarias para encajarlo en el terreno."
+            "dateLabel": "13 de diciembre de 2026 · comparación del estudio 3D",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-ciudadela-horno-retornos.md",
+            "alt": "Antes y después del frente del horno: aparecen dos arranques de muros a los lados, sin representar la cámara oculta.",
+            "caption": "La foto deja ver el inicio de dos muros junto al frente del horno. En el estudio se distingue el paño claro de un lado y la fábrica más oscura del otro. Se corta justo al seguir hacia la estancia: no se reconstruye su planta."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Distinguir las marcas de hornos en el plano francés de 1813",
+            "url": "https://www.sagunto.es/media/t1ebf1yn/shdgr__gr_1_v_m_248_6__0001.pdf",
+            "note": "Service Historique de la Défense, Vincennes, GR 1 VM 248, plano n.º 6. La leyenda y el dibujo sitúan O y P en el sector oriental de esa hoja. No dan la ubicación del frente fotografiado en la Ciudadela."
+          },
+          {
+            "label": "El horno de pan de la Ciudadela en la descripción de Barcia",
+            "url": "https://lalengua.es/d/barcia/sagunto",
+            "note": "Roque Barcia, 1880–1883, vol. 4, p. 843. Distingue el horno, los dos almacenes y un pequeño aljibe de la Ciudadela. No es un plano ni una comprobación del estado presente."
+          },
           {
             "label": "Fotografía del frente conservado del horno",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-80.jpg",

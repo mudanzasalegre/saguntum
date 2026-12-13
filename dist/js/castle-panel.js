@@ -30,7 +30,7 @@ export function renderStopPhotoCollection(gallery) {
         : studyPath==='./assets/visitas/castle/modelos/centro-visitantes-sala.html'
           ? 'Vista interior y corte de un fragmento documentado en 2013; no es un acceso desde el mapa.'
           : studyPath==='./assets/visitas/castle/modelos/horno-ciudadela.html'
-            ? 'Tres encuadres del frente visible: arco, boca y repisa. No reconstruye la cámara oculta ni abre un acceso.' : '';
+            ? 'Cuatro encuadres: frente, boca y repisa, arco y arranques laterales. No reconstruye la cámara oculta ni abre un acceso.' : '';
   const studyTitle=studyPath==='./assets/visitas/castle/modelos/centro-visitantes-sala.html' ? 'Abrir el estudio 3D del Centro de Visitantes'
     : studyPath==='./assets/visitas/castle/modelos/horno-ciudadela.html' ? 'Abrir el estudio 3D del horno' : 'Abrir el estudio 3D de la cisterna';
   const study=studyText?'<p class="visit-interior-study"><a href="'+esc(studyPath)+'" target="_blank" rel="noopener noreferrer">'+studyTitle+' <span aria-hidden="true">↗</span></a><br>'+studyText+'</p>':'';
