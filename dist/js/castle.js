@@ -1,3 +1,4 @@
+import {FORUM_ROUTE_GRAVEL,FORUM_ROUTE_GRAVEL_TINT,forumRouteGravelApplies,makeForumRouteGravel} from './castle-forum-route-gravel.js';
 import {appendTelegraphNorthSight} from './castle-telegraph-north-sight.js';
 import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,appendDosMayoUpperBlocks} from './castle-dos-mayo-tapia-clara.js';
 import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins} from './castle-telegraph-north-lintel.js';
@@ -233,7 +234,9 @@ class CastleBatch{
   for(const[key,part]of this.parts){
    const[regionId,component,period,kind]=key.split('|'),g=new THREE.BufferGeometry();
    g.setAttribute('position',new THREE.Float32BufferAttribute(part.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(part.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(part.c,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(part.uv,2));g.computeBoundingSphere();g.computeBoundingBox();
-   const material=new THREE.MeshStandardMaterial({color:COLORS[kind]||COLORS.stone,roughness:kind==='gallery-floor'?.49:kind==='metal'?.63:kind==='glass'?.4:.96,metalness:kind==='metal'?.18:0,vertexColors:true,map:textures.get(castleTextureFamily(kind))||null});
+   const forumGravel=forumRouteGravelApplies(component,kind);
+   if(forumGravel&&!textures.has(FORUM_ROUTE_GRAVEL))textures.set(FORUM_ROUTE_GRAVEL,makeForumRouteGravel(THREE));
+   const material=new THREE.MeshStandardMaterial({color:forumGravel?FORUM_ROUTE_GRAVEL_TINT:(COLORS[kind]||COLORS.stone),roughness:kind==='gallery-floor'?.49:kind==='metal'?.63:kind==='glass'?.4:.96,metalness:kind==='metal'?.18:0,vertexColors:true,map:textures.get(forumGravel?FORUM_ROUTE_GRAVEL:castleTextureFamily(kind))||null});
    if(kind===MONEDA_PLINTH.key){material.bumpMap=material.map;material.bumpScale=MONEDA_PLINTH.bump;}
    material.name='Castillo · '+component+' · '+kind;materials.push(material);
    const mesh=new THREE.Mesh(g,material);mesh.name='Castillo · '+component+' · '+kind;mesh.castShadow=true;mesh.receiveShadow=true;
