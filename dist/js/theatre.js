@@ -1,3 +1,4 @@
+import {theatreEastScenicSlot,appendEastScenicSlot,splitEastScenicHorizontal} from './theatre-east-scenic-slot.js';
 import {appendTheatreWestScenicWalkway} from './theatre-west-scenic-walkway.js';
 import {appendScenicGalleryUpperRail} from './theatre-scenic-gallery-rail.js';
 import {AULAEUM_COURSES,makeTheatreAulaeumCourses} from './theatre-aulaeum-courses.js';
@@ -683,17 +684,20 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   crownCap(k,{x,z:z+d/2,width:w,depth:.85});
   perforatedWall(b,k,{x,z:z-d/2,y0:1.2,y1:crownBase,width:w,depth:.85,openings:[{x:0,width:1.1,bottom:10.6,height:1.7}]});
   crownCap(k,{x,z:z-d/2,width:w,depth:.85});
+  const eastSlot=sign>0?theatreEastScenicSlot(x,z,w,d):null;
   for(const side of[-1,1]){
    const sideX=x+side*(w/2-.42);
+   if(eastSlot&&side>0){qa.rehabilitation.eastScenicSlot=appendEastScenicSlot(THREE,b,{slot:eastSlot,key:k,metal:K('basilicas','contemporary','metal'),deck:K('basilicas','contemporary','concrete'),y0:1.2,y1:crownBase,wall:part=>perforatedWall(b,k,part),cap:(x,z,width,depth)=>crownCap(k,{x,z,width,depth})});continue;}
    perforatedWall(b,k,{x:sideX,z,y0:1.2,y1:crownBase,width:d,depth:.85,yaw:PI/2,openings:side===-sign?[{x:0,width:2,bottom:1.2,height:3.5},{x:0,width:1.35,bottom:8.3,height:2.1},{x:0,width:1.05,bottom:14.7,height:1.5}]:[{x:-d*.22,width:.85,bottom:9.8,height:1.2},{x:d*.2,width:.75,bottom:15.8,height:.85}]});
    crownCap(k,{x:sideX,z,width:.85,depth:d});
    if(sign<0&&side<0)qa.rehabilitation.westScenicWalkway=appendTheatreWestScenicWalkway(THREE,b,K('basilicas','contemporary','metal'),K('basilicas','contemporary','concrete'),sideX,z,d);
   }
-  for(const y of[1.2,8.3,13.7])b.box(K('basilicas','contemporary','limestone'),x,y-.15,z,w-1.7,.3,d-1.7);
+  const shape=(width,depth,draw)=>eastSlot?splitEastScenicHorizontal(eastSlot,x,z,width,depth,draw):draw(x,z,width,depth);
+  for(const y of[1.2,8.3,13.7])shape(w-1.7,d-1.7,(X,Z,W,D)=>b.box(K('basilicas','contemporary','limestone'),X,y-.15,Z,W,.3,D));
   // The end walls are centred on z +/- d/2: their inner faces are only .425
   // inside, whereas the side-wall inner faces are .845 inside in X. Use those
   // exact faces to close the roof edge, then subtract occupied crown caps.
-  crownCap(K('basilicas','contemporary','limestone'),{x,z,width:w-1.69,depth:d-.85},19.9);
+  shape(w-1.69,d-.85,(x,z,width,depth)=>crownCap(K('basilicas','contemporary','limestone'),{x,z,width,depth},19.9));
   b.box(K('basilicas','mixed','masonry'),x,-3.175,z,w,8.45,d);
   b.box(K('basilicas','contemporary','limestone'),x-sign*3,1.05,z+d/2-.35,2.1,.3,1.1);
   // Exterior steps join the aditus level to the side stage door.
