@@ -1,7 +1,7 @@
 import {FORUM_ROUTE_GRAVEL,FORUM_ROUTE_GRAVEL_TINT,forumRouteGravelApplies,makeForumRouteGravel} from './castle-forum-route-gravel.js';
 import {appendTelegraphNorthSight} from './castle-telegraph-north-sight.js';
 import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,appendDosMayoUpperBlocks} from './castle-dos-mayo-tapia-clara.js';
-import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins,appendTelegraphCordon} from './castle-telegraph-north-lintel.js';
+import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins,appendTelegraphCordon,appendTelegraphSouthPlinth} from './castle-telegraph-north-lintel.js';
 import {matchMuseumAnnexWall,buildMuseumAnnexWall} from "./castle-museo-militar-anexo.js";
 import {MILITARY_MUSEUM_ID,buildMilitaryMuseumPortico} from './castle-museo-militar-portico.js';
 import {SAN_FERNANDO_TRACK,isSanFernandoTrack,appendSanFernandoTrack} from './castle-san-fernando-track.js';
@@ -522,7 +522,8 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   const box=(kind,x,y,z,w,h,d)=>batch.box(kind,p.x+x,base+y,p.z+z,w,h,d,0,.97);
   for(let i=0;i<4;i++){
    const a=corners[i],b=corners[(i+1)%4],positions=[],bottomA=heightAt(a.x,a.z)-.23,bottomB=heightAt(b.x,b.z)-.23;
-   quad(positions,[b.x,bottomB,b.z],[a.x,bottomA,a.z],[a.x,base+.05,a.z],[b.x,base+.05,b.z]);batch.raw(key,positions,.93);
+   if(i===2)appendTelegraphSouthPlinth({batch,key,a,b,loA:bottomA,loB:bottomB,top:base+.05});
+   else{quad(positions,[b.x,bottomB,b.z],[a.x,bottomA,a.z],[a.x,base+.05,a.z],[b.x,base+.05,b.z]);batch.raw(key,positions,.93);}
   }
   for(const side of[-1,1]){
    // East and west faces are solid. The narrow cap is irregular, not crenellated.
