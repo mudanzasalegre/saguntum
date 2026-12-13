@@ -1,0 +1,7 @@
+# Teatro actual · barandas de la galería baja de la escena
+
+La [vista frontal de Duccio Malagamba](https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/f2f3b23f-e716-46a6-9ea1-45e814d1d47b.jpg) y la [oblicua de Manuel Portaceli](https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/8c718f2d-51db-446a-9beb-37dbba0e3507.jpg) distinguen la galería baja de la continua que queda por encima. Se ven varillas apretadas y postes de tramo. La [planta de Grassi y Portaceli en la cota de proyecto +5,60](https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/f606571a-5a3c-4b0d-b379-7687e903d231.jpg) confirma dos plataformas y la discontinuidad central. Las tomas no tienen fecha exacta consignada. Se enlazan las fotografías sin copiarlas.
+
+Los dos tramos bajos conservan su longitud y altura en la maqueta, con elementos finos entre postes y un perfil inferior. El reparto, la sección y los anclajes son interpretaciones visuales, no un levantamiento. No se toca la baranda superior, el hueco central, las plataformas, escaleras, estado de antes de 1990 ni itinerario. El detalle no acredita acceso presencial.
+
+[Comparativa Atlas y Simulador](../../dist/assets/visitas/theatre/fotos/baranda-galeria-baja-visores.webp), en «Scaenae frons: reconstruir a partir de fragmentos». No publicado en el Site.

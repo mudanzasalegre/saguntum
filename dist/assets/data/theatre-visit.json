@@ -1944,7 +1944,7 @@
         }
       ],
       "lookFor": "Distingue las tres exedras bajas, los dos pilares principales y las galerías del fondo. Sobre la galería, localiza los grupos de fragmentos expuestos; compara su escala con las columnas exentas y con la altura del cuerpo escénico. Mira hacia arriba: entre los perfiles de madera se distingue una celosía metálica fina que corre paralela al frente del escenario. Mira también en la otra dirección: unas parejas de perfiles oscuros cruzan la trama de madera siguiendo la pendiente. Detrás de la columna, fíjate en cómo los postes más gruesos separan los tramos de barrotes de la galería alta.",
-      "modelNote": "El alzado contemporáneo se apoya en las plantas, secciones y fotografías del proyecto. Los cuatro grupos de piezas en la pared y las dos columnas son representaciones genéricas del antiquarium: no reproducen piezas inventariadas, inscripciones ni una decoración romana completa. La columna fotografiada se distingue por un pedestal de dos hiladas grises, los empalmes claros del fuste y el bloque de unión central. El montaje es contemporáneo; las proporciones menores no son cotas medidas. La cara inferior de la cubierta distingue el entramado oscuro y las líneas de madera, tomando como referencia dos vistas interiores. Las dos direcciones se distinguen en fotos frontales y oblicuas; la sección, el paso y los anclajes no se han medido. No cambia la cubierta por fuera ni el modelo anterior a 1990. Los dos perfiles horizontales de cada hueco grande se muestran en el lado de la escena. Su sección y profundidad son orientativas. No se cierran los vanos ni se tocan las ranuras bajo la cubierta. El acabado gris diferencia los retornos del vano lateral próximo a la columna montada. Se aplica a las caras existentes y no se atribuye ese acabado a las otras dos exedras. La barandilla de la galería alta muestra ahora postes de tramo, barrotes más finos y un perfil inferior, como se ve en las fotos del proyecto. El paso y la sección de esas piezas son estimaciones visuales; no cambia el balcón ni se afirma que la galería pueda visitarse.",
+      "modelNote": "El alzado contemporáneo se apoya en las plantas, secciones y fotografías del proyecto. Los cuatro grupos de piezas en la pared y las dos columnas son representaciones genéricas del antiquarium: no reproducen piezas inventariadas, inscripciones ni una decoración romana completa. La columna fotografiada se distingue por un pedestal de dos hiladas grises, los empalmes claros del fuste y el bloque de unión central. El montaje es contemporáneo; las proporciones menores no son cotas medidas. La cara inferior de la cubierta distingue el entramado oscuro y las líneas de madera, tomando como referencia dos vistas interiores. Las dos direcciones se distinguen en fotos frontales y oblicuas; la sección, el paso y los anclajes no se han medido. No cambia la cubierta por fuera ni el modelo anterior a 1990. Los dos perfiles horizontales de cada hueco grande se muestran en el lado de la escena. Su sección y profundidad son orientativas. No se cierran los vanos ni se tocan las ranuras bajo la cubierta. El acabado gris diferencia los retornos del vano lateral próximo a la columna montada. Se aplica a las caras existentes y no se atribuye ese acabado a las otras dos exedras. La barandilla de la galería alta muestra ahora postes de tramo, barrotes más finos y un perfil inferior, como se ve en las fotos del proyecto. El paso y la sección de esas piezas son estimaciones visuales; no cambia el balcón ni se afirma que la galería pueda visitarse. En la galería baja (+5,60 del proyecto), los dos tramos de baranda distinguen varillas finas y postes, sin unirlos sobre el hueco central ni alterar el tablero o los escalones.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-decoracion-2022",
@@ -1973,6 +1973,18 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/baranda-galeria-baja-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo actual",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/f606571a-5a3c-4b0d-b379-7687e903d231.jpg",
+            "alt": "Antes y después de la galería baja de la escena, con postes y varillas finas en las dos barandas, separadas por un hueco central.",
+            "caption": "Dos barandas ligeras en la galería baja, entre el tablero de +5,60 del proyecto y la galería alta. Se conservan el hueco central y los encuentros con los peldaños; el reparto de barrotes es aproximado.",
+            "adaptation": "Dos encuadres de la escena de Atlas y Simulador. Las fotografías del proyecto no se reproducen."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/frons-2011-joanbanjo.webp",
             "width": 1040,
@@ -2018,6 +2030,16 @@
         ],
         "archiveLinks": [
           {
+            "label": "La galería baja vista de frente",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/f2f3b23f-e716-46a6-9ea1-45e814d1d47b.jpg",
+            "note": "Duccio Malagamba, frente de escena en La Casa de la Arquitectura. Bajo la baranda alta se distinguen los dos paños de varillas finas. Fecha de toma no consignada."
+          },
+          {
+            "label": "Planta de la galería baja · +5,60",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/f606571a-5a3c-4b0d-b379-7687e903d231.jpg",
+            "note": "Grassi y Portaceli. Se distinguen las dos plataformas y la separación en el centro. Es una cota del proyecto, no una medición de los perfiles."
+          },
+          {
             "label": "Consultar piezas conservadas en el Museo de Sagunto",
             "url": "https://doi.org/10.1344/IHE2022.135.4",
             "note": "Inventario de Gómez Robledo (2022), no aspecto original confirmado del frente."
@@ -2035,7 +2057,7 @@
           {
             "label": "Ver la cubierta desde un lateral del escenario",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/8c718f2d-51db-446a-9beb-37dbba0e3507_670.jpg",
-            "note": "Duccio Malagamba, imagen facilitada por La Casa de la Arquitectura. Permite distinguir las diagonales finas; no se usa como plano de estructura ni se redistribuye."
+            "note": "Manuel Portaceli, imagen «Escena» facilitada por La Casa de la Arquitectura. Permite distinguir las diagonales finas; no se usa como plano de estructura ni se redistribuye."
           },
           {
             "label": "Ver la cubierta de frente y los perfiles que la cruzan",
