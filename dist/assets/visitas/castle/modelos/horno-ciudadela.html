@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horno de la Ciudadela · Saguntum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#142b31;color:#f5e8ce;font:16px/1.48 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:16px}h1{font:clamp(1.7rem,5vw,2.7rem) Georgia,serif;margin:4px 0 8px}p{margin:8px 0 14px}small{color:#d6be8f}a{color:#f2d896}canvas{display:block;width:100%;height:100%}#viewport{border:1px solid #799193;border-radius:10px;overflow:hidden;aspect-ratio:16/10;position:relative;background:#b9a284}#viewport img{width:100%;height:100%;object-fit:contain;display:block}button{border:1px solid #9db8b5;background:#1f3a43;color:#faf0d9;border-radius:6px;padding:8px 14px;min-height:44px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#e5ca9b;color:#1b2b30}nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#description{min-height:3em}ul{padding-left:22px}[hidden]{display:none!important}
+</style>
+<main>
+<small>VISITA 16 · CASTILLO · PLAZA DE LA CIUDADELA</small>
+<h1>El frente conservado del horno</h1>
+<p>Estudio 3D del fragmento visible. Las proporciones son orientativas: no es un levantamiento ni muestra la cámara oculta.</p>
+<nav id="views" aria-label="Encuadres del estudio" hidden><button data-frame="front" aria-pressed="true">Frente completo</button><button data-frame="mouth" aria-pressed="false">Boca y repisa</button><button data-frame="arch" aria-pressed="false">Arco de ladrillo</button></nav>
+<div id="viewport" role="img" aria-label="Frente del horno, con arco de ladrillo, boca irregular y tres huecos pequeños"><img id="fallback" src="../fotos/ciudadela-horno-frente.webp" width="1000" height="760" alt="Dos encuadres del estudio: frente completo y boca irregular sobre la repisa, sin reconstruir el interior."></div>
+<p id="description" aria-live="polite">El arco de ladrillo permanece cegado. Debajo se distingue la boca del horno, enmarcada por piezas grandes, y tres huecos menores cuya función no se atribuye.</p>
+<p><a href="https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-80.jpg" target="_blank" rel="noopener noreferrer">Fotografía del frente · Fortificaciones de España</a> · <a href="https://aytosagunto.es/es/ayuntamiento/areas-y-servicios/cultura-y-educacion/campus-abierto-a-la-ciudadania/proyecto-xiuxiueig/pagina-con-texto-img-y-leyenda-centrada-listado-docs/" target="_blank" rel="noopener noreferrer">Contexto patrimonial · Ayuntamiento</a></p>
+</main>
+<script type="importmap">{"imports":{"three":"../../../vendor/three.core.js"}}</script>
+<script type="module">
+import * as T from '../../../vendor/three.module.js';
+
+const viewport=document.querySelector('#viewport');
+let renderer;
+try {renderer=new T.WebGLRenderer({antialias:true,alpha:false});}
+catch {document.documentElement.dataset.study='fallback';}
+if(renderer){
+ const scene=new T.Scene();scene.background=new T.Color('#b6c4cc');
+ scene.add(new T.HemisphereLight('#fff1d2','#57534c',2.45));
+ const sun=new T.DirectionalLight('#fff0d6',2.2);sun.position.set(-7,6,3);scene.add(sun);
+ const group=new T.Group();scene.add(group);
+ const palette=['#b09a81','#b2a08a','#947c62','#aa9578','#c1ab8c','#ab906c','#8b7967','#a18e76'];
+ const bricks=['#8a6758','#a77c63','#877368','#b29176','#7c665d','#a88972','#8b6b5b'];
+ const rnd=i=>{const x=Math.sin(81.93*i+19.57)*19471.74;return x-Math.floor(x);};
+ // Procedural finish; neither the photo nor any scanned texture is embedded.
+ const texCanvas=document.createElement('canvas');texCanvas.width=texCanvas.height=128;
+ const ctx=texCanvas.getContext('2d'), pixels=ctx.createImageData(128,128);
+ for(let y=0;y<128;y++)for(let x=0;x<128;x++){
+  const i=y*128+x,k=((y>>2)%32)*32+((x>>2)%32),l=((y>>4)%8)*8+((x>>4)%8);
+  const c=Math.trunc(168+38*rnd(i)+27*rnd(k+103)+20*rnd(l+901)),j=i*4;
+  pixels.data[j]=pixels.data[j+1]=pixels.data[j+2]=c;pixels.data[j+3]=255;
+ }
+ ctx.putImageData(pixels,0,0);
+ const tex=new T.CanvasTexture(texCanvas);tex.wrapS=tex.wrapT=T.RepeatWrapping;
+ const mat=(c,texture=true)=>new T.MeshStandardMaterial({color:c,roughness:.98,...(texture?{map:tex,bumpMap:tex,bumpScale:.035}:{})});
+ function polygon(points){const s=new T.Shape();points.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));s.closePath();return s;}
+ function plate(points,depth,z,material){
+  const g=new T.ExtrudeGeometry(polygon(points),{depth,bevelEnabled:false,curveSegments:2});
+  const m=new T.Mesh(g,material);m.position.z=z;group.add(m);return m;
+ }
+ const mouth=[[-.34,.68],[.34,.68],[.34,1.10],[.20,1.20],[-.17,1.26],[-.34,1.42]];
+ const small=[[-1.42,1.30,.16,.22],[-.76,1.27,.15,.14],[.87,1.23,.20,.14]];
+ const rect=(x,y,w,h)=>[[x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]];
+ const holes=[mouth,...small.map(r=>rect(...r))];
+ const rim=[[-3.13,0],[3.16,0],[3.16,3.54],[2.83,3.56],[2.35,3.67],[1.97,3.76],[1.50,3.80],[.95,3.94],[.30,3.93],[-.08,4.01],[-.66,4.05],[-1.04,4.12],[-1.48,4.23],[-1.87,4.42],[-2.25,4.56],[-2.69,4.64],[-3.13,4.62]];
+ const p=polygon(rim);p.holes=holes.map(polygon);
+ const wall=new T.Mesh(new T.ExtrudeGeometry(p,{depth:.30,bevelEnabled:false,curveSegments:2}),
+   [mat('#a2876c'),mat('#78614e')]);wall.position.z=-.30;group.add(wall);
+ for(const hole of holes)plate(hole,.015,-.27,mat('#28201b',false)); // Fondo de la maqueta, no de la cavidad real.
+ const stones=palette.map(mat), tiles=bricks.map(mat);
+ function stone(x,y,w,h,i,z=.004,d=.014){
+  const c=Math.min(.09,.23*w,.24*h),a=.018*(rnd(13*i)-.5),b=.029*(rnd(5*i+2)-.5);
+  const pts=[[x+c+a,y+b],[x+w-c*.55,y+.020*rnd(i)],[x+w,y+c+a],[x+w-c*.27,y+h-c*.44],[x+w-c,y+h+b],[x+c*.8,y+h-.020*rnd(i+5)],[x+b,y+h-c],[x+.016*rnd(i+4),y+c+b]];
+  plate(pts,d,z,stones[Math.floor(rnd(i+81)*stones.length)]);
+ }
+ function arch(t,r=1){return [ .23+2.56*r*Math.cos(t),1.25+2.39*r*Math.sin(t) ];}
+ const crest=x=>{for(let i=3;i<rim.length;i++){const a=rim[i-1],b=rim[i];if(x>=b[0]&&x<=a[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);}return 3.52;};
+ // El muro sube hasta una cresta rota. Paño ciego, arco y fábrica inferior
+ // tienen despieces distintos. Los huecos verdaderos quedan fuera del revestimiento.
+ let n=0;
+ for(let row=0;row<21;row++){
+  const y=.025+row*.217;
+  for(let x=-3.10+(row%2)*.12;x<3.05;){
+   const i=++n,w=Math.min(.25+.31*rnd(i),3.12-x),h=.14+.069*rnd(i+3),xc=x+w/2,yc=y+h/2;
+   const dr=Math.hypot((xc-.23)/2.56,(yc-1.25)/2.39);
+   const overlaps=holes.some(hole=>x<Math.max(...hole.map(a=>a[0]))+.025&&x+w>Math.min(...hole.map(a=>a[0]))-.025&&y<Math.max(...hole.map(a=>a[1]))+.025&&y+h>Math.min(...hole.map(a=>a[1]))-.025);
+   const inBand=xc>-2.37&&xc<2.77&&yc>1.3&&dr>.77&&dr<1.055;
+   const frame=yc>.65&&yc<1.46&&xc>-.96&&xc<.95;
+   if(y+h<Math.min(crest(x),crest(x+w))-.035&&!overlaps&&!inBand&&!frame&&w>.075)
+     stone(x,y,w-.014,h,i,.004,.018+.022*rnd(i+12));
+   x+=w+.016;
+  }
+ }
+ const thetaA=.18,thetaB=2.90,count=25;
+ for(let i=0;i<count;i++){
+  const a=thetaA+(thetaB-thetaA)*i/count+.005,b=thetaA+(thetaB-thetaA)*(i+1)/count-.005;
+  const r=.82+.025*rnd(i+19),q=1-.04*rnd(i+97);
+  const pts=[arch(a,r),arch(b,r+.015*rnd(i+1)),arch(b,q),arch(a,q-.018*rnd(i+222))];
+  if(pts.every(([x,y])=>y<crest(x)-.02))plate(pts,.028+.016*rnd(172+i),.016,tiles[i%tiles.length]);
+ }
+ plate([[-.87,.67],[-.34,.68],[-.34,1.11],[-.92,1.09]],.061,.014,stones[2]);
+ plate([[.34,.68],[.73,.65],[.74,1.095],[.34,1.10]],.057,.014,stones[0]);
+ plate([[-.37,1.43],[-.18,1.285],[.19,1.22],[.36,1.105],[.52,1.13],[.52,1.69],[-.43,1.72]],.055,.019,stones[6]);
+ plate([[-.95,.58],[.90,.57],[.86,.68],[-1,.70]],.27,.01,stones[4]);
+ const floor=new T.Mesh(new T.PlaneGeometry(19,18),mat('#a48a6f'));floor.rotation.x=-Math.PI/2;floor.position.set(0,-.025,5);scene.add(floor);
+ const cam=new T.PerspectiveCamera(42,1,.05,30);
+ const frames={
+   front:[[.35,2.34,8.52],[0,2.28,0],'El arco de ladrillo permanece cegado. Debajo se distingue la boca del horno, enmarcada por piezas grandes, y tres huecos menores cuya función no se atribuye.'],
+   mouth:[[.47,1.48,3.62],[0,1.20,0],'La boca tiene un contorno irregular y se sitúa inmediatamente sobre una pieza saliente. Solo se muestra el umbral; el espacio posterior no está reconstruido.'],
+   arch:[[-.67,2.45,5.08],[.16,2.67,0],'El frente del arco se distingue por las piezas rojizas dispuestas en abanico. Su número, espesor y cotas no se han medido.']
+ };
+ let selected='front';
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+ function draw(){
+  renderer.setSize(viewport.clientWidth,viewport.clientHeight,false);
+  cam.aspect=viewport.clientWidth/viewport.clientHeight;cam.updateProjectionMatrix();renderer.render(scene,cam);
+ }
+ function select(id){
+  const [eye,at,label]=frames[id];
+  selected=id;cam.position.set(...eye);cam.lookAt(...at);draw();
+  document.querySelectorAll('[data-frame]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.frame===id)));
+  document.querySelector('#description').textContent=label;
+  viewport.dataset.frame=id;
+ }
+ viewport.replaceChildren(renderer.domElement);
+ new ResizeObserver(draw).observe(viewport);
+ document.querySelector('#views').hidden=false;
+ document.querySelector('#views').addEventListener('click',e=>{const id=e.target.dataset.frame;if(id&&id!==selected)select(id);});
+ select('front');document.documentElement.dataset.study='webgl';
+}
+</script>
+</html>
