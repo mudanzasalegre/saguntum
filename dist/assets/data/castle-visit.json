@@ -4653,6 +4653,20 @@
       "narrative": "El frente occidental reúne una plaza, un foso y unos almacenes con cinco vanos. El modelo muestra sus embocaduras, no un interior recorrible. Los planos militares ayudan a entender cómo cambió el conjunto durante la guerra de 1811.",
       "facts": [
         {
+          "text": "En el centro-sur de la plaza se documentó una cisterna excavada en la roca: mide 2,85 × 1,40 m en planta y supera 1,50 m de profundidad. Un revestimiento fino de cal recubre la roca.",
+          "sourceIds": [
+            "civera-dos-mayo-cisterna-25"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "La fortaleza se alza sobre roca del Triásico, con dolomías y calizas dolomíticas. Los sillares de los almacenes no tienen por qué ser de la misma roca que la ladera.",
+          "sourceIds": [
+            "archaechemis-roca-cerro"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "El parte de Andriani describe un ataque rechazado durante la noche del 27 al 28 de septiembre de 1811 y menciona la batería del Dos de Mayo.",
           "sourceIds": [
             "gazeta-1811"
@@ -4684,6 +4698,8 @@
       "lookFor": "Desde el patio occidental, cuenta los cinco vanos de los almacenes y fíjate en el travesaño que separa cada puerta de su hueco superior. El foso está al otro lado de la plaza, hacia Ciudadela.",
       "modelNote": "Se distingue la fachada de los almacenes de Dos de Mayo de la de Ciudadela. El alzado y el abrigo de tierra son aproximados; los huecos muestran la embocadura y un arranque abovedado de lectura común. El corte en sombra no es el fondo de la sala. No se reconstruyen las bóvedas completas ni se indica un recorrido accesible. Los planos militares ilustran otra fase. Los cinco travesaños claros sobresalen un poco del frente según la fotografía frontal de Ricsol y la vista de 2014. La salida de 12 cm es una aproximación visual; no altera las cotas ni abre el interior. La ortofoto orienta el lienzo sur y sureste respecto a los cinco vanos. En la cara interior del tramo sureste se distingue la franja alta clara que aparece en las fotos de 2014, frente a la base de mampostería. Se aplica al tramo visible entre el quiebro y el paso hacia Ciudadela como aproximación; no delimita toda la restauración ni cambia altura, almenas o acceso. Los dos planos de archivo documentan la forma histórica del extremo occidental a escalas distintas. No se calcan sus muros sobre el relieve moderno ni se da por ejecutada toda obra proyectada. El remate claro se distingue del resto del frente por el tono; ni la coronación ni la cubierta de tierra suben de altura.",
       "sourceIds": [
+        "civera-dos-mayo-cisterna-25",
+        "archaechemis-roca-cerro",
         "gazeta-1811",
         "arse-guardia-2019",
         "archivo-obras-xix",
@@ -4700,7 +4716,19 @@
       "readingMinutes": 2,
       "gallery": {
         "variant": "phototheque-v1",
+        "constructiveStudy": "./assets/visitas/castle/modelos/dos-mayo-cisterna-roca.html",
         "photos": [
+          {
+            "src": "./assets/visitas/castle/fotos/dos-mayo-cisterna-roca-visores.webp",
+            "width": 1180,
+            "height": 700,
+            "kind": "diagram",
+            "dateLabel": "Estudio a partir del inventario de 2007",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Una cisterna excavada en roca, en dos vistas esquemáticas. Las medidas son 2,85 × 1,40 m, y la profundidad supera 1,50 m. El corte está abierto por debajo de esa cota, sin fondo reconstruido.",
+            "caption": "El depósito n.º 25 según Civera. Las guías muestran las dos medidas y la profundidad mínima, no una planta real. La pared clara representa la capa de cal. No se dibuja un fondo ni se sitúa la boca sobre el mapa.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-dos-mayo-cisterna-roca.md"
+          },
           {
             "src": "./assets/visitas/castle/fotos/dos-mayo-almacen-interior-visores.webp",
             "width": 1180,
@@ -4804,6 +4832,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Leer el inventario del depósito excavado en la roca · n.º 25",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=20",
+            "note": "Manuel Civera, ARSE 41, p. 168 (PDF p. 20). Describe dimensiones y revestimiento. Sin sección medida ni foto identificada de la boca actual."
+          },
           {
             "label": "Contrastar la fábrica de piedra en otro fondo abovedado",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-93.jpg",
@@ -5096,6 +5129,28 @@
     }
   ],
   "sources": [
+    {
+      "id": "civera-dos-mayo-cisterna-25",
+      "title": "La cisterna excavada al centro-sur de Dos de Mayo",
+      "author": "Manuel Civera i Gómez",
+      "year": 2007,
+      "accessed": "2026-12-13",
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=20",
+      "type": "inventario arqueológico",
+      "locator": "ARSE 41 (2007), p. 168, n.º 25 (PDF p. 20)",
+      "note": "Registra 285 × 140 cm y más de 1,50 m de profundidad. Describe una capa fina de cal y propone que contenga cerámica desmenuzada. No sitúa la boca actual ni acota el fondo."
+    },
+    {
+      "id": "archaechemis-roca-cerro",
+      "title": "La roca del cerro de Sagunto y los sillares analizados",
+      "author": "Gianni Gallello, Agustín Pastor y Emilia Hernández",
+      "year": 2020,
+      "accessed": "2026-12-13",
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/2.-art.gianni.pdf#page=8",
+      "type": "investigación arqueométrica",
+      "locator": "ARSE 54 (2020), pp. 21–22, sección 2.2.1",
+      "note": "Dolomías y calizas dolomíticas del Triásico (Muschelkalk) en el afloramiento que sostiene el Castillo. Las muestras de roca de construcción abarcan además otras litologías. No atribuye materiales a cada bloque de los almacenes."
+    },
     {
       "id": "plan-director-2000",
       "title": "Plan Director del Castillo de Sagunto: conocimiento del bien y estado de conservación",
