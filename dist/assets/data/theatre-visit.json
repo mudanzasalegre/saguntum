@@ -193,7 +193,7 @@
         }
       ],
       "lookFor": "Compara el arco abierto del graderío con la cubierta rectangular de la escena. Sigue el desnivel hacia el castillo y hacia la ciudad.",
-      "modelNote": "La implantación conserva la cartografía del atlas. Las copas se localizan visualmente en la ortofoto; especies, alturas, rocas y acabados son aproximados. La fecha de consulta de la imagen no es la fecha de captura. En «Antes de la reforma», el patio del museo de 1952 distingue dos caras acristaladas. La fotografía y la ortofoto guían la lectura, no las cotas ni los interiores. La foto de Llueca deja ver el remate claro bajo la baranda del museo y la junta que lo separaba del muro de contención. El detalle se incorpora sólo a «Antes de la reforma». En la pasarela 04-B del Carrer Vell, la rejilla visible se basa en la partida 5.8 de RACONS. Se conserva el apoyo del modelo; el acabado no acredita el paso presencial. La pasarela contigua 04-A conserva el perfil del modelo, pero muestra una malla más cerrada y pletinas más anchas, según la partida 5.9. El suelo bajo la terraza del museo distingue los paños oscuros y las bandas claras visibles en la foto de Llueca. Es una interpretación visual, sólo en «Antes de la reforma», sin coches ni marcas medidas.",
+      "modelNote": "La implantación conserva la cartografía del atlas. Las copas se localizan visualmente en la ortofoto; especies, alturas, rocas y acabados son aproximados. La fecha de consulta de la imagen no es la fecha de captura. En «Antes de la reforma», el patio del museo de 1952 distingue dos caras acristaladas. La fotografía y la ortofoto guían la lectura, no las cotas ni los interiores. La foto de Llueca deja ver el remate claro bajo la baranda del museo y la junta que lo separaba del muro de contención. El detalle se incorpora sólo a «Antes de la reforma». En la pasarela 04-B del Carrer Vell, la rejilla visible se basa en la partida 5.8 de RACONS. Se conserva el apoyo del modelo; el acabado no acredita el paso presencial. La pasarela contigua 04-A conserva el perfil del modelo, pero muestra una malla más cerrada y pletinas más anchas, según la partida 5.9. El suelo bajo la terraza del museo distingue los paños oscuros y las bandas claras visibles en la foto de Llueca. Es una interpretación visual, sólo en «Antes de la reforma», sin coches ni marcas medidas. La fototeca compara el murete bajo, la rigola rojiza del lado del Teatro y la rigola de granito del lado de la ladera. La sección CC’ reproduce el detalle del proyecto: no da por medido el ancho del asfalto ni instala una barandilla nueva en la maqueta.",
       "sourceIds": [
         "teatro-man-urbanismo-2026",
         "teatro-estructura-1986",
@@ -206,7 +206,8 @@
         "teatro-icv-mdt-2015",
         "teatro-prosopon-panorama-preobra",
         "teatro-museo-1952-llueca",
-        "teatro-almagro-lamina-vii"
+        "teatro-almagro-lamina-vii",
+        "teatro-carrer-vell-co01"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -227,6 +228,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/carrer-vell-seccion-05-06.webp",
+            "width": 1100,
+            "height": 649,
+            "kind": "diagram",
+            "dateLabel": "Proyecto de septiembre de 2023 · lámina interpretativa",
+            "author": "Saguntum · Atlas vivo, a partir de EP.08 y CO.01",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC/d4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq/r%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa/AEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=8",
+            "alt": "Sección 3D del Carrer Vell, con barandilla sobre el murete y canaletas rojiza y gris a distinto lado del asfalto.",
+            "caption": "Lado del Teatro: murete, barandilla tipo 5 y rigola de rodeno de 45 cm. Lado de la ladera: granito de 30 cm. La franja central se interrumpe porque el detalle no representa todo el ancho de calzada."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp",
             "width": 925,
@@ -254,6 +266,16 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la sección CC’ del Carrer Vell · zonas 05 y 06",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC/d4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq/r%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa/AEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=8",
+            "note": "Javier Hidalgo Mora, EP.08, septiembre de 2023. El plano separa la rigola de rodeno de 45 cm de la de granito de 30 cm; la separación central es esquemática."
+          },
+          {
+            "label": "Ver el anclaje de la barandilla sobre el murete",
+            "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC/d4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq/r%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa/AEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=13",
+            "note": "CO.01, detalle de la barandilla tipo 5. El murete de unos 30 cm se rotula como existente. No identifica qué anclajes se instalaron."
+          },
           {
             "label": "Ver el teatro desde la ladera en septiembre de 2026",
             "url": "https://s2.wklcdn.com/image_78/2344234/285934064/165344501.400x300.jpg",
@@ -4006,6 +4028,17 @@
       "locator": "Wikiloc, punto del Teatro Romano · imagen 158065633; ruta subida el 5 de julio de 2026",
       "note": "La foto de Wikiloc permite contrastar los cinco apoyos visibles y la barandilla con el alzado oeste. No se reutiliza el archivo.",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-carrer-vell-co01",
+      "title": "CO.01 · barandilla tipo 5 del Carrer Vell",
+      "author": "Javier Hidalgo Mora / Ajuntament de Sagunt",
+      "year": 2023,
+      "type": "plano técnico de proyecto",
+      "locator": "D06, PDF p. 13. Complementa EP.08, sección CC’, PDF p. 8.",
+      "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC/d4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq/r%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa/AEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=13",
+      "accessed": "2026-12-13",
+      "note": "Distingue el murete existente, las barras de 12 mm, la pletina baja separada de la piedra y el anclaje al murete."
     }
   ],
   "methodology": [
