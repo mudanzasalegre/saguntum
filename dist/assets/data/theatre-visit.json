@@ -209,7 +209,9 @@
         "teatro-almagro-lamina-vii",
         "teatro-carrer-vell-co01",
         "teatro-boe-museo-proyecto-1952",
-        "teatro-boe-museo-recepcion-1956"
+        "teatro-boe-museo-recepcion-1956",
+        "teatro-icv-orto-1945",
+        "teatro-icv-orto-1956"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -417,9 +419,28 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-museo-anteplaza.md",
             "alt": "Vista del antiguo museo de Sagunto desde abajo, con terraza alta y retícula clara en el firme de la explanada inferior.",
             "caption": "La foto publicada en 1984 distingue la terraza alta de la anteplaza inferior. La retícula se reconstruye como estudio visual separado, sin asignar a las franjas límites, materiales o cotas medidos."
+          },
+          {
+            "kind": "archive",
+            "src": "./assets/visitas/theatre/fotos/preobra-museo-vuelos-historicos.webp",
+            "width": 1120,
+            "height": 473,
+            "author": "Institut Cartogràfic Valencià",
+            "dateLabel": "1945, 1956–1957 y 1982–1986 · ortofotos históricas",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1956-1957-de-la-comunitat-valenciana-pancromatica-y-50-cm-de-resolucion",
+            "license": "CC BY 4.0 Generalitat",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "alt": "Tres vistas aéreas del Teatro en el mismo encuadre. El marco señala dónde aparece la cubierta del antiguo museo en el vuelo de 1956–1957 y el patio claro y abierto en el vuelo nacional posterior.",
+            "caption": "El mosaico de 1945 no permite distinguir el volumen. En 1956–1957 se reconoce la cubierta y el mosaico de 1982–1986 muestra mejor el patio. Las imágenes no datan la apertura del museo ni representan por sí solas el estado de 1989.",
+            "adaptation": "Recortes de ortofotos de 50 cm, alineados a la misma escala y anotados. El marco indica la ubicación, no el contorno del edificio."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ortofoto de 1945 · serie A del ICV",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1945-de-la-comunitat-valenciana-pancromatica-y-de-50-cm-de-resolucion",
+            "note": "Primer encuadre de la comparación. La imagen no permite distinguir el edificio, ni descartar construcciones previas."
+          },
           {
             "label": "Ver la vista aérea con el arbolado del antiguo museo · 1986",
             "url": "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1981-1986/docs/revista-articulos/revista-arquitectura-1986-n263-pag19-27-37.pdf#page=4",
@@ -5160,6 +5181,24 @@
       "locator": "BOE núm. 322, 17 de noviembre de 1956, p. 7278 (PDF p. 24)",
       "note": "El anuncio, fechado el 31 de octubre, indica que las obras ya habían sido recibidas definitivamente. No fecha la recepción ni la apertura al público.",
       "accessed": "2026-12-13"
+    },
+    {
+      "id": "teatro-icv-orto-1945",
+      "title": "Ortofoto de 1945, vuelo americano serie A",
+      "author": "Institut Cartogràfic Valencià",
+      "type": "ortofoto histórica · 50 cm",
+      "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1945-de-la-comunitat-valenciana-pancromatica-y-de-50-cm-de-resolucion",
+      "accessed": "2026-12-13",
+      "note": "En la ventana del Teatro no se distingue el volumen del museo que aparece en tomas posteriores. Baja definición local: no acredita la ausencia de otras construcciones ni permite medir gradas."
+    },
+    {
+      "id": "teatro-icv-orto-1956",
+      "title": "Ortofoto de 1956–1957, vuelo americano serie B",
+      "author": "Institut Cartogràfic Valencià",
+      "type": "ortofoto histórica · 50 cm",
+      "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1956-1957-de-la-comunitat-valenciana-pancromatica-y-50-cm-de-resolucion",
+      "accessed": "2026-12-13",
+      "note": "En el extremo oriental del Teatro ya se distingue la cubierta del antiguo museo. La serie se adquirió del 5 de mayo de 1956 al 1 de agosto de 1957; no se ha identificado la fecha de toma local."
     }
   ],
   "methodology": [
