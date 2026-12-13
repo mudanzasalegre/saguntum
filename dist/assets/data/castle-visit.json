@@ -1727,7 +1727,7 @@
         }
       ],
       "lookFor": "Sigue la escalera y observa cómo cambia la altura del adarve. Mira a través de los huecos de la fachada para reconocer las crujías sin cubierta; al otro lado del patio, compara la ventana del extremo norte del edificio oriental. En la cara que mira al patio, bajo el adarve, el revestimiento claro conserva manchas oscuras que bajan en vertical.",
-      "modelNote": "Las plantas se contrastan con cartografía y ortofoto; las fachadas, la escalera y los huecos, con fotografías fechadas. Los alzados son aproximados y no constituyen una medición del edificio. No se atribuye una función concreta a cada habitación. Desde fuera se distingue un paño de ladrillo sobre el hueco junto a la torre curva. Se modela como receso cerrado; no es una salida ni una ruta a pie. Se distingue ese desgaste solo en la cara interior del lienzo norte. Su distribución es aproximada y no cambia la fábrica, los peldaños, los huecos ni el paso. En el testero norte del pabellón oriental se lee el dintel de madera por la cara interior, con alféizar y restos de ladrillo en las jambas. No se estrecha el hueco ni se reconstruye la cubierta. Dos fotografías, de 2010 y 2014, muestran una hilera de piezas de piedra con rebaje circular en el suelo de la nave. El modelo representa seis distinguibles, con posición, proporciones y resalte aproximados. No les atribuye uso ni abre un paso nuevo. En el muro bajo de la batería norte, hacia el patio, se distinguen cinco vanos bajo dintel claro en dos fotografías opuestas. Su tamaño y el perfil del muro se interpretan, sin abrir el retorno corto ni cambiar la escalera, el adarve o el recorrido.",
+      "modelNote": "Las plantas se contrastan con cartografía y ortofoto; las fachadas, la escalera y los huecos, con fotografías fechadas. Los alzados son aproximados y no constituyen una medición del edificio. No se atribuye una función concreta a cada habitación. Desde fuera se distingue un paño de ladrillo sobre el hueco junto a la torre curva. Se modela como receso cerrado; no es una salida ni una ruta a pie. Se distingue ese desgaste solo en la cara interior del lienzo norte. Su distribución es aproximada y no cambia la fábrica, los peldaños, los huecos ni el paso. En el testero norte del pabellón oriental se lee el dintel de madera por la cara interior, con alféizar y restos de ladrillo en las jambas. No se estrecha el hueco ni se reconstruye la cubierta. Dos fotografías, de 2010 y 2014, muestran una hilera de piezas de piedra con rebaje circular en el suelo de la nave. El modelo representa seis distinguibles, con posición, proporciones y resalte aproximados. No les atribuye uso ni abre un paso nuevo. En el muro bajo de la batería norte, hacia el patio, se distinguen cinco vanos bajo dintel claro en dos fotografías opuestas. Su tamaño y el perfil del muro se interpretan, sin abrir el retorno corto ni cambiar la escalera, el adarve o el recorrido. En la escalera occidental del adarve norte, las huellas son más oscuras que las caras verticales, según dos encuadres. Se representa ese contraste sin atribuirlo a una causa concreta ni modificar los 16 peldaños de la maqueta.",
       "sourceIds": [
         "foto-ricsol-2022",
         "civera-cisternas-2007",
@@ -1747,6 +1747,18 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-escalera-huellas-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Almenara_01.jpg",
+            "alt": "Antes y después de la escalera hacia el adarve norte: las superficies horizontales son más oscuras que el canto vertical de cada peldaño.",
+            "caption": "Las huellas se distinguen de las caras verticales desde el arranque de la escalera. Los 16 peldaños de la maqueta y el perfil lateral conservan su forma. El tono se interpreta; no acredita su causa ni el acceso.",
+            "adaptation": "Dos encuadres de la geometría del Atlas y del Simulador aislada para ver el detalle; no son fotografías."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/almenara-frente-norte-dinteles-visores.webp",
@@ -1849,7 +1861,7 @@
           {
             "label": "Las marcas verticales bajo el adarve · foto 24",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-24.jpg",
-            "note": "Ricardo / Castillos Ricsol. Toma publicada en 2022; fecha de captura no indicada. La escalera y la cara que mira al patio se distinguen en el mismo encuadre."
+            "note": "Ricardo / Castillos Ricsol. Toma publicada en 2022; fecha de captura no indicada. La escalera y la cara que mira al patio se distinguen en el mismo encuadre. Las superficies horizontales tienen un tono más oscuro que las caras verticales; la toma no da medidas."
           },
           {
             "label": "Ver el receso exterior junto a la torre curva",

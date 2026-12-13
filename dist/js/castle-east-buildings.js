@@ -1,3 +1,4 @@
+import {addAlmenaraNorthStep} from './castle-almenara-north-stair-finish.js';
 import {almenaraNorthLowFront} from './castle-almenara-north-low-front.js';
 import {almenaraEastFloorStones} from './castle-almenara-east-floor-stones.js';
 import {finishAlmenaraEastWindow} from './castle-almenara-east-window.js';
@@ -59,7 +60,7 @@ export function buildEastBarracks({THREE,batch,key,platforms,ground,heightAt,sec
   const l=distance(a,b),yaw=-Math.atan2(b.z-a.z,b.x-a.x);
   for(let i=0;i<steps;i++){
    const p=lerp(a,b,(i+.5)/steps),h=floor+(landing-floor)*(i+1)/steps,base=Math.min(floor-.08,heightAt(p.x,p.z)-.12);
-   batch.box(key('east-stairs','worn-ashlar'),p.x,(h+base)/2,p.z,l/steps+.025,h-base,width,yaw,.91+rand(i+21)*.05);
+   addAlmenaraNorthStep(batch,key('east-stairs','worn-ashlar'),[p.x,(h+base)/2,p.z,l/steps+.025,h-base,width,yaw],i);
   }
   record.stairs.push({platform:id,from:[a.x,floor,a.z],to:[b.x,landing,b.z],steps,width,estimated:true,orientation:'longitudinal'});
  }
