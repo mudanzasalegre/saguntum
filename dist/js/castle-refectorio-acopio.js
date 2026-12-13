@@ -9,12 +9,36 @@ export const refectorioBanks=[
  {id:'suroeste',limits:[1.0,8.6,8.65,13.55],rows:[5,5,4,5,4],bias:.57},
  {id:'sureste',limits:[12.35,21.2,8.5,14.7],rows:[7,8,7,7,8,7],bias:.33},
 ];
+// A few examples of the forms visible in SEGIPSA photo 4. This is not a
+// placement or identification of those individual fragments.
+const sampleForms=[
+ ['0:1:2','moulding'],['0:2:4','horizontal'],['0:4:2','round'],
+ ['1:1:1','moulding'],['1:3:3','horizontal'],['1:4:4','horizontal'],
+ ['2:1:2','round'],['2:2:1','moulding'],['2:4:2','horizontal'],
+ ['3:0:2','moulding'],['3:2:5','round'],['3:4:3','horizontal'],
+];
+const forms=new Map(sampleForms);
+const angular=[[-.84,-1],[.84,-1],[1,-.84],[1,.84],[.84,1],[-.84,1],[-1,.84],[-1,-.84]];
+const circle=Array.from({length:12},(_,i)=>[Math.cos(i*Math.PI/6),Math.sin(i*Math.PI/6)]);
+function detailedFragment(type,at,y0,y1,emit,seed){
+ const y=t=>y0+(y1-y0)*t;
+ if(type==='horizontal'){
+  const end=(u,broken)=>circle.map(([c,s],k)=>at(u+(broken?(random(seed+93+k)-.5)*.11:0),c*.90,y(.49+s*.49)));
+  emit('forum-stone',end(-.87,true),end(.92,false),.90);return;
+ }
+ const profile=type==='moulding'?[[0,.96],[.18,.96],[.24,.90],[.28,.90],[.35,.72],[.48,.70],[.60,.60],[.77,.59],[.83,.56],[1,.54]]:[[0,.96],[.18,.95],[.34,.83],[.54,.80],[.61,.70],[.75,.71],[1,.63]];
+ const outline=type==='moulding'?angular:circle;
+ const ring=([f,scale])=>outline.map(([u,v])=>at(u*scale,v*scale,y(f)));
+ const kind=type==='moulding'?'worn-ashlar':'forum-stone';
+ for(let i=1;i<profile.length;i++)emit(kind,ring(profile[i-1]),ring(profile[i]),type==='moulding'?.96:.91);
+}
 function random(seed){const p=Math.sin(seed*48.132+.781)*19141.21;return p-Math.floor(p);}
 export function buildRefectorioAcopio({project,heightAt,qa,part}){
  const [a,b]=ANCHORS.map(ll=>project(...ll)),dx=b.x-a.x,dz=b.z-a.z;
  const norm=Math.hypot(dx,dz),x=dx/norm,z=dz/norm;
  const point=(u,v)=>({x:a.x+x*u-z*v,z:a.z+z*u+x*v});
  const id='refectorio-acopio-2025';let count=0,maxHeight=0;
+ const visibleForms={moulding:0,round:0,horizontal:0};
  for(const [g,{limits,rows,bias}] of refectorioBanks.entries()){
   const [u0,u1,v0,v1]=limits;
   const pitchV=(v1-v0)/rows.length;
@@ -43,10 +67,15 @@ export function buildRefectorioAcopio({project,heightAt,qa,part}){
      const scale=.86+random(seed+17+k)*.10;
      return [p.x+(q.x-p.x)*scale,Math.max(floor+.06,heightAt(p.x,p.z)+h+(random(seed+32+k)-.5)*.04),p.z+(q.z-p.z)*scale];
     });
-    part(id,slab?'worn-ashlar':'forum-stone',shape,cap,.79+.21*random(seed+13));
+    const type=forms.get(`${g}:${j}:${i}`);
+    if(type){
+     const at=(s,t,y)=>{const a=s*w/2,b=t*d/2,q=point(u+a*cs-b*sn,v+a*sn+b*cs);return [q.x,y,q.z];};
+     detailedFragment(type,at,floor-.035,Math.min(...cap.map(q=>q[1])),(kind,a,b,t)=>part(id,kind,a,b,t),seed);
+     visibleForms[type]++;
+    }else part(id,slab?'worn-ashlar':'forum-stone',shape,cap,.79+.21*random(seed+13));
     count++;maxHeight=Math.max(maxHeight,h);
    }
   }
  }
- qa.refectorioStorage={count,maxHeight,layout:refectorioBanks.map(({id,limits,rows})=>({id,limits,rows:rows.length})),anchors:ANCHORS,source:'ICV true ortho RGB 2025; SEGIPSA reference photographs 2+3'};
+ qa.refectorioStorage={count,maxHeight,visibleForms,layout:refectorioBanks.map(({id,limits,rows})=>({id,limits,rows:rows.length})),anchors:ANCHORS,source:'ICV true ortho RGB 2025; SEGIPSA gallery, file 4 (published 2025)'};
 }

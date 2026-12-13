@@ -2785,7 +2785,7 @@
           "confidence": "documented"
         }
       ],
-      "modelNote": "Las alineaciones del acopio se trazan sobre la ortofoto ICV de 2025 y se contrastan con las fotos de la intervención. El aspecto, la altura y el número de piezas son aproximados; no es un inventario. La torre, los muros y las rasantes no cambian. Las cisternas se explican sin restituir su planta bajo los acopios. La coronación del muro de retorno se ajusta por contraste fotográfico; la huella y la torre se conservan. La cota del quiebro y la forma de cada piedra no son mediciones de obra. Los tonos del cuerpo curvo distinguen piedras ocres, rojizas y grises que aparecen juntas en las fotografías. La variación es orientativa y no asigna cantera ni fecha a cada pieza. En la traza baja occidental se distingue el aparejo sin rehacer la planta, la rasante ni las alturas de la torre. El despiece y la posición de las juntas son aproximados. En el basamento cuadrado se distinguen caras de sillar más largas y más cortas, con hiladas de mayor altura que en el cuerpo curvo. El ritmo es interpretativo: no localiza cada piedra ni dice cómo entra en el muro. El núcleo curvo ya no cruza hacia abajo la cara del basamento. Se conserva el apoyo cuadrado y no se cambia la traza, la rasante ni la altura exterior.",
+      "modelNote": "Las alineaciones del acopio se trazan sobre la ortofoto ICV de 2025 y se contrastan con las fotos de la intervención. El aspecto, la altura y el número de piezas son aproximados; no es un inventario. La torre, los muros y las rasantes no cambian. Las cisternas se explican sin restituir su planta bajo los acopios. La coronación del muro de retorno se ajusta por contraste fotográfico; la huella y la torre se conservan. La cota del quiebro y la forma de cada piedra no son mediciones de obra. Los tonos del cuerpo curvo distinguen piedras ocres, rojizas y grises que aparecen juntas en las fotografías. La variación es orientativa y no asigna cantera ni fecha a cada pieza. En la traza baja occidental se distingue el aparejo sin rehacer la planta, la rasante ni las alturas de la torre. El despiece y la posición de las juntas son aproximados. En el basamento cuadrado se distinguen caras de sillar más largas y más cortas, con hiladas de mayor altura que en el cuerpo curvo. El ritmo es interpretativo: no localiza cada piedra ni dice cómo entra en el muro. El núcleo curvo ya no cruza hacia abajo la cara del basamento. Se conserva el apoyo cuadrado y no se cambia la traza, la rasante ni la altura exterior. El patio muestra ejemplares interpretados de molduras escalonadas, piezas circulares y tambores tumbados, que se distinguen en la fotografía de SEGIPSA. Se mantienen los cuatro grupos y sus pasos; los perfiles y la ubicación de cada pieza no son un inventario arqueológico.",
       "sourceIds": [
         "plan-director-2000",
         "refectorio-restauracion",
@@ -2864,6 +2864,17 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-moneda-aparejo-basamento.md",
             "alt": "Comparativa del basamento de la Torre de la Moneda: hiladas más anchas y alternancia de caras largas y cortas de sillar en Atlas y Simulador.",
             "caption": "Encuadres del modelo: el zócalo se distingue por el tamaño de las piezas y las juntas. También se elimina la cuña curva que sobresalía por debajo de la unión."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/refectorio-acopio-perfiles-visores.webp",
+            "width": 1200,
+            "height": 695,
+            "kind": "diagram",
+            "dateLabel": "Diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-refectorio-acopio-perfiles.md",
+            "alt": "Comparativa de las piedras del patio: los volúmenes genéricos dejan paso a piezas circulares, tambores tumbados y molduras escalonadas.",
+            "caption": "El mismo encuadre antes y después en los dos visores. Las piezas recrean formas que se ven en el patio, no el lugar exacto ni el origen de cada fragmento."
           }
         ],
         "archiveLinks": [
@@ -2888,9 +2899,9 @@
             "note": "Fotografía de la misma intervención, publicada en 2014."
           },
           {
-            "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-3-scaled.jpg",
-            "label": "Vista de suelo del patio de acopio",
-            "note": "Integrada como enlace a la galería de SEGIPSA; sin fecha precisa de toma."
+            "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-4-scaled.jpg",
+            "label": "Molduras, piezas circulares y tambores en el patio · SEGIPSA",
+            "note": "Detalle de la imagen 4 de la galería (publicada en 2025, sin fecha exacta de toma). Enlace original; no identifica la procedencia de los fragmentos."
           },
           {
             "label": "Ver los sillares del arranque cuadrado y los tonos del cuerpo curvo",
@@ -5442,9 +5453,9 @@
       "id": "refectorio-segipsa-acopio",
       "title": "Piezas alineadas en el patio del antiguo Refectorio",
       "author": "SEGIPSA · galería de la actuación",
-      "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-3-scaled.jpg",
+      "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-4-scaled.jpg",
       "type": "fotografía de intervención",
-      "locator": "Vista de suelo: piezas de distintas dimensiones y pasos despejados. Sin fecha exacta de toma confirmada; se enlaza la fotografía."
+      "locator": "Imagen 4, publicada en 2025: vista a pie del patio, con molduras, piezas circulares y tambores tumbados. Fecha de toma no confirmada; se enlaza la fotografía."
     },
     {
       "id": "antiquarium-entrada-2025",
