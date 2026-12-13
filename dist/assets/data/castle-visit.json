@@ -3549,7 +3549,8 @@
         "estudiantes-osm-enlace-rampa",
         "estudiantes-aranegui-muros-bajos-2015",
         "estudiantes-martinez-lectura-2012",
-        "estudiantes-archaechemis-torre-2020"
+        "estudiantes-archaechemis-torre-2020",
+        "estudiantes-mela-sala-2013"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -3672,9 +3673,35 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-estudiantes-frente-oeste.md",
             "alt": "El costado de poniente del Centro de Visitantes gana dos huecos estrechos superpuestos y una esquina de sillares grises de ancho alterno.",
             "caption": "Los vidrios se retranquean y una pieza clara separa los dos huecos. La puerta, la escalera contigua, el suelo y el perfil del tejado no cambian. Las cotas del detalle son aproximadas."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/estudiantes-sala-centro-estudio.webp",
+            "width": 1000,
+            "height": 920,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Modelo interpretativo · referencia publicada en 2013",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-estudiantes-sala-centro.md",
+            "alt": "Dos vistas interpretadas de parte del Centro de Visitantes: muro de piedra, mueble ocre y paso a su derecha bajo una cubierta gris.",
+            "caption": "Arriba, desde la sala; abajo, corte sin techo ni muro lateral. Solo se representan relaciones visibles en la foto de archivo. No es una planta medida ni el montaje actual."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la foto de la sala y del alero del Centro · figs. 6.86 y 6.87",
+            "url": "https://www.mela-project.polimi.it/upl/cms/attach/20131029/165134178_5998.pdf#page=61",
+            "note": "Fotos cortesía del Museo Arqueológico de Sagunto, editadas en 2013. Arriba, interior; debajo, exterior. La fecha de las tomas no consta."
+          },
+          {
+            "label": "Comparar la pasarela y el acceso al torreón en 2013 y 2025",
+            "url": "https://www.mela-project.polimi.it/upl/cms/attach/20131029/165134178_5998.pdf#page=58",
+            "note": "Fig. 6.79 del Museo Arqueológico de Sagunto. El encuadre se compara con el de Miguel Aparici de 2025, no acredita el color actual ni el estado de apertura."
+          },
+          {
+            "label": "Ver en CASVA la puerta y la pasarela en 2025",
+            "url": "https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=14",
+            "note": "Miguel Aparici, n.º 7, p. 14, arriba a la derecha. La foto superior izquierda corresponde al acceso tradicional. Publicación de 2025, anterior a las obras de 2026."
+          },
           {
             "label": "Ver los dos huecos y la esquina del costado oeste · 2021",
             "url": "https://elpais.com/cultura/2021-04-29/el-castillo-romano-de-sagunto-una-historia-milenaria-descuidada-que-no-se-cuenta-al-visitante.html",
@@ -3790,7 +3817,8 @@
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=19",
             "note": "P. 167, n.º 17 de la serie ibérica: Llavaner. La cisterna fonda figura aparte, p. 178, n.º 21 de la serie romana. No se asigna al Llavaner su bóveda ni su entrada oriental."
           }
-        ]
+        ],
+        "interiorStudy": "./assets/visitas/castle/modelos/centro-visitantes-sala.html"
       }
     },
     {
@@ -5640,6 +5668,17 @@
       "accessed": "2026-12-13",
       "url": "https://s2.wklcdn.com/image_3/108287/230178534/137774987.400x300.jpg",
       "note": "Persiste la silueta de la garita en la esquina del bastión. La vista general no mide el remate ni los huecos; sólo se enlaza."
+    },
+    {
+      "id": "estudiantes-mela-sala-2013",
+      "title": "Interior y acceso del Centro de Visitantes del Castillo",
+      "author": "Museo Arqueológico de Sagunto · Politecnico di Milano (MeLa)",
+      "year": 2013,
+      "type": "fotografías de archivo publicadas",
+      "locator": "Vol. 3, pp. 626 y 632–633, figs. 6.79 y 6.84–6.87",
+      "url": "https://www.mela-project.polimi.it/upl/cms/attach/20131029/165134178_5998.pdf#page=61",
+      "accessed": "2026-12-13",
+      "note": "La fig. 6.86 muestra parte del interior del Centro antes de su apertura al público. Su pie no fecha la toma. No es un plano ni una comprobación del montaje de 2026. Fotos enlazadas, no reproducidas."
     }
   ],
   "methodology": [

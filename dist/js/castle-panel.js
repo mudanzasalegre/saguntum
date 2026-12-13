@@ -26,8 +26,11 @@ export function renderStopPhotoCollection(gallery) {
     : studyPath==='./assets/visitas/castle/modelos/cisterna-sur-foro.html'
       ? 'Planta, interior y corte transversal de las dos galerías, sin abrir el depósito en el mapa.'
       : studyPath==='./assets/visitas/castle/modelos/cisterna-norte-foro.html'
-        ? 'Cavidad, revoco y rebosadero oriental de la cisterna pequeña, sin abrir el depósito en el mapa.' : '';
-  const study=studyText?'<p class="visit-interior-study"><a href="'+esc(studyPath)+'" target="_blank" rel="noopener noreferrer">Abrir el estudio 3D de la cisterna <span aria-hidden="true">↗</span></a><br>'+studyText+'</p>':'';
+        ? 'Cavidad, revoco y rebosadero oriental de la cisterna pequeña, sin abrir el depósito en el mapa.'
+        : studyPath==='./assets/visitas/castle/modelos/centro-visitantes-sala.html'
+          ? 'Vista interior y corte de un fragmento documentado en 2013; no es un acceso desde el mapa.' : '';
+  const studyTitle=studyPath==='./assets/visitas/castle/modelos/centro-visitantes-sala.html' ? 'Abrir el estudio 3D del Centro de Visitantes' : 'Abrir el estudio 3D de la cisterna';
+  const study=studyText?'<p class="visit-interior-study"><a href="'+esc(studyPath)+'" target="_blank" rel="noopener noreferrer">'+studyTitle+' <span aria-hidden="true">↗</span></a><br>'+studyText+'</p>':'';
   const photos = Array.isArray(gallery?.photos) ? gallery.photos.filter(cleanPhoto) : [];
   const links = Array.isArray(gallery?.archiveLinks) ? gallery.archiveLinks.filter(item => item?.label && safeUrl(item.url) !== '#') : [];
   if (!photos.length && !links.length && !study) return '';
