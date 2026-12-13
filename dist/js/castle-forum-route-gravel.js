@@ -2,7 +2,7 @@
 // Original procedural material. Keeping the former 3.6 m UV repeat makes
 // this a finish only; no surveyed grain size or aggregate provenance.
 export const FORUM_ROUTE_GRAVEL='forum-route-gravel-2025';
-export const forumRouteGravelApplies=(component,kind)=>component==='foro-recorrido-2025'&&kind==='forum-gravel';
+export const forumRouteGravelApplies=(component,kind)=>(component==='foro-recorrido-2025'||component==='refectorio-acopio-suelo')&&kind==='forum-gravel';
 export const FORUM_ROUTE_GRAVEL_TINT='#efece5';
 const palette=[[92,94,92],[113,111,101],[135,133,126],[146,138,121],[158,151,134],[166,164,151],[186,181,163],[132,115,105]];
 const hash=n=>{n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),0x45d9f3b);return ((n^(n>>>16))>>>0)/4294967296;};

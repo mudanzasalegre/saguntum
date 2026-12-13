@@ -3060,6 +3060,17 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-refectorio-acopio-perfiles.md",
             "alt": "Comparativa de las piedras del patio: los volúmenes genéricos dejan paso a piezas circulares, tambores tumbados y molduras escalonadas.",
             "caption": "El mismo encuadre antes y después en los dos visores. Las piezas recrean formas que se ven en el patio, no el lugar exacto ni el origen de cada fragmento."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/refectorio-acopio-grava-visores.webp",
+            "width": 1072,
+            "height": 440,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-refectorio-acopio-grava.md",
+            "alt": "Comparativa del modelo aislado del patio del Refectorio: el acabado cambia de suelo liso a grava entre las piedras, que permanecen en su sitio.",
+            "caption": "La grava clara de la foto de SEGIPSA se recrea entre las piezas. Es un acabado visual sobre el terreno existente: no delimita un itinerario ni cambia el nivel del patio."
           }
         ],
         "archiveLinks": [

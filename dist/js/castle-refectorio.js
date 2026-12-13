@@ -273,7 +273,7 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
    masonry(batch,key('refectorio-patio',kind),points.map(q=>vertex(q,Math.min(y,ground(q))-.12)),points.map((q,j)=>[lerp(q.x,x,.23),ground(q)+h*(.7+.3*jitter(j+i)),lerp(q.z,z,.23)]),.76+.25*jitter(i+31));
   }
  }
- buildRefectorioAcopio({project,heightAt,qa,part:(id,kind,base,cap,tint)=>masonry(batch,key(id,kind,'modern'),base,cap,tint)});
+ buildRefectorioAcopio({project,heightAt,qa,part:(id,kind,base,cap,tint)=>masonry(batch,key(id,kind,'modern'),base,cap,tint),surface:(id,kind,p,tint)=>batch.raw(key(id,kind,'modern'),p,tint)});
  rubble([-.278735,39.675730],2.1,3.1,full?23:9,'east-rock');
  // Exposed southern limestone follows the fall line. Thin ledges use the
  // digital terrain at every vertex so the outer slope remains continuous.

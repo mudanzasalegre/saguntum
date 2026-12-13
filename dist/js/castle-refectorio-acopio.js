@@ -52,10 +52,38 @@ function detailedFragment(type,at,y0,y1,emit,seed,recess=false){
  }
 }
 function random(seed){const p=Math.sin(seed*48.132+.781)*19141.21;return p-Math.floor(p);}
-export function buildRefectorioAcopio({project,heightAt,qa,part}){
+// Documentary gravel finish within the existing acopio envelope,
+// not a new walking surface or a surveyed edge of the restoration.
+const gravelRows=[[.4,1.1,19.65],[.63,1.05,20.17],[6.12,1.02,20.20],[8.52,1,21.14],[13.46,1.04,21.19],[14.68,12.41,21.16]];
+const lerp=(a,b,t)=>a+(b-a)*t;
+function addGravel(point,heightAt,surface,qa){
+ if(typeof surface!=='function')return;
+ const trim=.045,columns=32,triangles=[];
+ const pt=(u,v)=>{const p=point(u,v);return[p.x,heightAt(p.x,p.z)+trim,p.z];};
+ let prior=null;
+ for(let k=1;k<gravelRows.length;k++){
+  const [v0,l0,r0]=gravelRows[k-1],[v1,l1,r1]=gravelRows[k],rows=Math.max(1,Math.ceil((v1-v0)/.56));
+  for(let j=k===1?0:1;j<=rows;j++){
+   const t=j/rows,v=lerp(v0,v1,t),l=lerp(l0,l1,t),r=lerp(r0,r1,t);
+   // Clip the southern edge to the two bank outlines; no long invented
+   // diagonal across the left bank where its edge steps inward.
+   const left=k===gravelRows.length-1?lerp(l,12.41,Math.min(1,t*3.1)):l;
+   const curr=Array.from({length:columns+1},(_,i)=>pt(lerp(left,r,i/columns),v));
+   if(prior)for(let i=0;i<columns;i++){
+    const a=prior[i],b=prior[i+1],c=curr[i+1],d=curr[i];
+    triangles.push(...a,...d,...c,...a,...c,...b);
+   }
+   prior=curr;
+  }
+ }
+ surface('refectorio-acopio-suelo','forum-gravel',triangles,.96);
+ qa.refectorioGravel={triangles:triangles.length/9,visualOnly:true,physicalAccess:false};
+}
+export function buildRefectorioAcopio({project,heightAt,qa,part,surface}){
  const [a,b]=ANCHORS.map(ll=>project(...ll)),dx=b.x-a.x,dz=b.z-a.z;
  const norm=Math.hypot(dx,dz),x=dx/norm,z=dz/norm;
  const point=(u,v)=>({x:a.x+x*u-z*v,z:a.z+z*u+x*v});
+ addGravel(point,heightAt,surface,qa);
  const id='refectorio-acopio-2025';let count=0,maxHeight=0;
  const visibleForms={moulding:0,round:0,horizontal:0};let recessedRoundExamples=0;
  for(const [g,{limits,rows,bias}] of refectorioBanks.entries()){
