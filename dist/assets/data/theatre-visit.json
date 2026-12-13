@@ -332,6 +332,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/preobra-museo-borde-patio-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-museo-borde-patio.md",
+            "alt": "Comparación del museo antes de 1990 en el Atlas y el Simulador: una banda estrecha y clara perfila los dos bordes observados del patio abierto.",
+            "caption": "Encuadres del modelo, no fotos: el borde claro de los dos paños visibles queda al ras y el patio sigue abierto."
+          },
+          {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-museo-puerta-visores.webp",
             "width": 1072,
@@ -357,6 +368,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Los bordes de la cubierta alrededor del patio · Almagro, lámina I",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=16",
+            "note": "Estudio fotogramétrico publicado en 1979. En la vista general superior se ve la banda clara que recorre dos lados del patio del museo adosado. No permite medir su altura o identificar el material."
+          },
           {
             "label": "Puerta del museo de 1952 · foto publicada en 1984",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=7",

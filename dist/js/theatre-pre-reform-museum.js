@@ -237,6 +237,34 @@ function courtFacade(g,p,index,lo,hi,materials){
  mesh(g,edges,materials.trim,'patio · repisas indicativas '+index);
 }
 
+// Pale strip at the two documented faces of the patio. This is a finish
+// only, not a parapet or a measured kerb. Leave unobserved edges untouched.
+export const PRE_REFORM_COURT_EDGE=Object.freeze({
+ edges:Object.freeze([1,2]),width:.145,measured:false,
+ sources:Object.freeze(['Almagro 1979, lám. I','UV, dossier de visita p. 6'])
+});
+function courtRoofEdge(g,court,hi){
+ const spec=PRE_REFORM_COURT_EDGE,mid=court.reduce(([x,z],p)=>[x+p[0]/4,z+p[1]/4],[0,0]);
+ const normals=court.map((p,i)=>{
+  const q=court[(i+1)%court.length],dx=q[0]-p[0],dz=q[1]-p[1],l=Math.hypot(dx,dz);
+  let u=-dz/l,v=dx/l;if((mid[0]-p[0])*u+(mid[1]-p[1])*v>0){u=-u;v=-v;}
+  return [u,v];
+ });
+ const P=(i,offset)=>{
+  const prev=(i+court.length-1)%court.length,p=court[i];
+  const a=spec.edges.includes(prev)?normals[prev]:null,b=spec.edges.includes(i)?normals[i]:null;
+  const n=a&&b?[(a[0]+b[0])/(1+a[0]*b[0]+a[1]*b[1]),(a[1]+b[1])/(1+a[0]*b[0]+a[1]*b[1])]:a||b||[0,0];
+  return [p[0]+n[0]*offset,hi,p[1]+n[1]*offset];
+ };
+ const face=newFace();
+ for(const i of spec.edges){
+  const j=(i+1)%court.length;
+  add(face,P(i,0),P(j,0),P(j,spec.width),P(i,spec.width));
+ }
+ const m=new T.MeshStandardMaterial({color:'#eee9dc',roughness:.98,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
+ const band=mesh(g,face,m,'patio · faja clara del borde a ras',false);
+ band.raycast=()=>{}; // Same finish plane, ignored for picking or traversal.
+}
 export function createPreReformTheatreMuseum(){
  const {roof,court,approximateBase:lo,approximateRoof:hi}=PRE_REFORM_MUSEUM;
  const g=new T.Group();g.name='Teatro anterior a 1990 · antiguo museo de 1952';
@@ -278,6 +306,7 @@ export function createPreReformTheatreMuseum(){
   mesh(g,face,wall,key+' sin interiores recreados');
  }
  front(g,lo,hi,materials);
+ courtRoofEdge(g,court,hi);
  g.userData={historicalEra:'before-1990',documentedVolumetry:true,exactElevation:false,courtyardGlazing:'visible in archive; orientation and dimensions interpreted',noHistoricalInterior:true,source:PRE_REFORM_MUSEUM.sources};
  return g;
 }
