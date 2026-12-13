@@ -608,7 +608,7 @@
         }
       ],
       "lookFor": "Compara la plaza abierta con los fondos excavados y los muros que sostienen sus bordes. Las piezas agrupadas junto a la curia ayudan a leer el lugar sin confundirlas con edificios completos. Tras la barandilla se ven trazas bajas y piedras aisladas. Los huecos entre ellas no dibujan estancias completas. Mira también bajo la Curia hacia el este: quedan dos alineaciones distinguibles, no una fila de salas reconstruidas.",
-      "modelNote": "Los niveles relativos se ajustan visualmente a planos y fotografías. No son cotas arqueológicas medidas. La plaza antigua, sus pórticos y su pavimento íntegro no se restituyen. El recorrido de grava y su borde de metal pertenecen a la intervención contemporánea. Su traza visible se contrasta con la ortofoto del ICV de 2025; no sustituye los muros excavados ni certifica la accesibilidad de la visita. El atril y el tramo sur de la protección metálica se distinguen de los restos. La lámina de la aplicación recrea el soporte sin reproducir el texto ni las imágenes de la cartela. Las trazas del recinto central se muestran como restos visibles, sin darles una fecha, función o profundidad que las fuentes no acreditan. La lámina de la fototeca muestra por separado el rellano exterior de la escalera, por debajo de los contrafuertes. El desnivel de entrada no está resuelto en la maqueta territorial; la lámina no es una ruta de visita. El corte de la nave al sur del Foro se muestra por separado: cuatro salas abovedadas y un pequeño depósito entre dos de ellas. No es la sección de la gran cisterna ni modifica el terreno o el recorrido del Castillo. Otro detalle 3D explica el apoyo de mampostería, las dos traviesas por peldaño y la diferencia entre las barandillas de los tramos inclinados y los descansillos. No sitúa la escalera en la malla territorial. Al sur de la Curia se marcan dos alineaciones bajas, una al borde de la plaza y otra en la franja oriental. Se encajan en la ortofoto de 2025; no representan el alzado ni se interpretan como cuatro habitaciones completas.",
+      "modelNote": "Los niveles relativos se ajustan visualmente a planos y fotografías. No son cotas arqueológicas medidas. La plaza antigua, sus pórticos y su pavimento íntegro no se restituyen. El recorrido de grava y su borde de metal pertenecen a la intervención contemporánea. Su traza visible se contrasta con la ortofoto del ICV de 2025; no sustituye los muros excavados ni certifica la accesibilidad de la visita. El atril y el tramo sur de la protección metálica se distinguen de los restos. La lámina de la aplicación recrea el soporte sin reproducir el texto ni las imágenes de la cartela. Las trazas del recinto central se muestran como restos visibles, sin darles una fecha, función o profundidad que las fuentes no acreditan. La lámina de la fototeca muestra por separado el rellano exterior de la escalera, por debajo de los contrafuertes. El desnivel de entrada no está resuelto en la maqueta territorial; la lámina no es una ruta de visita. El corte de la nave al sur del Foro se muestra por separado: cuatro salas abovedadas y un pequeño depósito entre dos de ellas. No es la sección de la gran cisterna ni modifica el terreno o el recorrido del Castillo. Otro detalle 3D explica el apoyo de mampostería, las dos traviesas por peldaño y la diferencia entre las barandillas de los tramos inclinados y los descansillos. No sitúa la escalera en la malla territorial. Al sur de la Curia se marcan dos alineaciones bajas, una al borde de la plaza y otra en la franja oriental. Se encajan en la ortofoto de 2025; no representan el alzado ni se interpretan como cuatro habitaciones completas. El estudio del muro norte permite comparar tres contrafuertes registrados: uno corto con resalte y banda lisa de esquina, uno largo adosado y otro corto sin esa decoración anotada. Se comparan anchura y profundidad medias; sus alturas, posiciones en el terreno y estado actual de cada sillar no se deducen de las fotos.",
       "sourceIds": [
         "foro-terrazas-1998",
         "plan-director-2000",
@@ -636,6 +636,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/contrafuertes-foro-lectura.webp",
+            "width": 1200,
+            "height": 752,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Estudio del modelo, diciembre de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-foro-contrafuertes.md",
+            "alt": "Vista oblicua y planta comparadas de tres muestras de contrafuertes del muro norte, con 0,780, 5,980 y 0,896 metros de profundidad en la tabla arqueológica.",
+            "caption": "Tres tipos del muro norte del Foro a la misma escala. La profundidad comparada es la media publicada; el alzado mostrado no es una medición de lo conservado."
+          },
           {
             "src": "./assets/visitas/castle/fotos/foro-2009-qoan.webp",
             "width": 1040,
@@ -753,6 +764,21 @@
         ],
         "archiveLinks": [
           {
+            "label": "Ver cotas y aparejos de los contrafuertes 8, 14 y 19 · Ítaca, pp. 54–55",
+            "url": "https://publicacions.iec.cat/repository/pdf/00000451/00000022.pdf#page=4",
+            "note": "Aranegui, Hernández y López Piñol. La tabla distingue contrafuertes trabados y adosados. No proporciona la altura modelada en el estudio."
+          },
+          {
+            "label": "Comparar la foto del tramo nororiental y el contrafuerte largo · láminas 1 y 2",
+            "url": "https://publicacions.iec.cat/repository/pdf/00000451/00000022.pdf#page=9",
+            "note": "Fotos publicadas en 1998. Identifican los tramos; no permiten asignar cada bloque visible a una ficha numérica."
+          },
+          {
+            "label": "Ver el muro sobre la escalera exterior · Ayuntamiento, 30 de marzo de 2026",
+            "url": "https://aytosagunto.es/media/kkdfvxsp/img_1165_c.jpg?width=850",
+            "note": "La foto muestra el frente y su relación con la ladera. No fija las cotas ni la correspondencia exacta de los contrafuertes numerados."
+          },
+          {
             "label": "Localizar la franja de las tabernae en el plano del Foro",
             "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=80",
             "note": "Plan Director, hoja 80. Las tabernae se sitúan al este de la plaza, al sur de la Curia. El dibujo no fija el alzado actual de cada pared."
@@ -817,7 +843,8 @@
             "url": "https://aytosagunto.es/es/actualidad/la-junta-de-gobierno-local-aprueba-la-licitacion-de-la-adecuacion-del-entorno-de-las-construcciones-ibero-romanas-exteriores-al-foro/",
             "note": "El Ayuntamiento sitúa la escalera entre el acceso al Castillo y el Teatro, junto a los contrafuertes del Foro, y distingue el acondicionamiento de los restos. Anuncio de licitación, no recepción de la obra de 2026."
           }
-        ]
+        ],
+        "exteriorStudy": "./assets/visitas/castle/modelos/contrafuertes-foro.html"
       }
     },
     {
