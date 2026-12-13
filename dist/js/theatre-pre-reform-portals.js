@@ -133,6 +133,38 @@ function westFabricTexture(){
  const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
 }
 
+
+// Section C draws a two-by-two set of diagonal crosses in the lower
+// part of the eastern high opening. It does not show bars in the
+// equivalent western opening; it does not resolve depth or fastenings.
+export function preReformEastUpperGrille(n,front){
+ const {x,w,sill,head}=n,left=x-w/2+.033,right=x+w/2-.033;
+ const heel=sill+.033,top=sill+(head-sill)*.39,z=front+.078,bars=[];
+ const A=(u,v)=>new T.Vector3(u,v,z);
+ const rail=(u0,v0,u1,v1,d)=>{
+  const p=A(u0,v0),q=A(u1,v1),u=q.clone().sub(p),g=new T.BoxGeometry(d,u.length(),d);
+  g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),u.normalize()));
+  g.translate(...p.lerp(q,.5).toArray());
+  const xyz=g.attributes.position;
+  for(let i=0;i<g.index.count;i++){const j=g.index.getX(i);bars.push(xyz.getX(j),xyz.getY(j),xyz.getZ(j));}
+  g.dispose();
+ };
+ const columns=[left,x,right],rows=[heel,(heel+top)/2,top];
+ for(const u of columns)rail(u,heel,u,top,.033);
+ for(const v of rows)rail(left,v,right,v,.032);
+ for(let i=0;i<2;i++)for(let j=0;j<2;j++){
+  const u=columns[i],v=rows[j],x1=columns[i+1],y1=rows[j+1];
+  rail(u,v,x1,y1,.023);rail(u,y1,x1,v,.023);
+ }
+ const geo=new T.BufferGeometry();
+ geo.setAttribute('position',new T.Float32BufferAttribute(bars,3));geo.computeVertexNormals();
+ const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color:'#514c42',roughness:.92,metalness:.14}));
+ mesh.name='Reja baja de cuatro aspas · vano alto oriental';
+ mesh.castShadow=true;mesh.receiveShadow=true;
+ mesh.userData={historicalEra:'before-1990',source:'Almagro AA-013_09, sección C',approximateDepth:true,physicalAccess:false};
+ return mesh;
+}
+
 export function createPreReformTheatrePortals(){
  const g=new T.Group();g.name='Teatro anterior a 1990 · alzado preliminar de los aditus';
  const map=mortarTexture();
@@ -145,8 +177,8 @@ export function createPreReformTheatrePortals(){
  const westStone=westMap?new T.MeshStandardMaterial({color:'#e4dbcb',map:westMap,bumpMap:westMap,bumpScale:.018,roughness:1,vertexColors:true}):stone;
  if(westMap)westStone.addEventListener('dispose',()=>westMap.dispose());
  // Faces in Almagro's section C, calibrated on its 0–30 m scale.
- // The openings are shown as shallow readings; no gallery, back profile or
- // grille is inferred from this drawing.
+ // The openings are shallow readings. Only the eastern high grille is
+ // drawn in section; no gallery or back profile is inferred.
  const notes = Object.freeze([
   null,{x:-32.55,w:.98,sill:9.12,spring:11.35,head:11.84},
   {x:33.43,w:.92,sill:9.44,spring:11.52,head:11.97}
@@ -238,6 +270,7 @@ export function createPreReformTheatrePortals(){
    back.name='Fondo neutro · vano superior · '+p.id;
    back.userData={historicalEra:'before-1990',depthNotEstablished:true,physicalAccess:false};
    g.add(back);
+   if(east)g.add(preReformEastUpperGrille(n,front));
   }
  }
  g.userData.citation={section:'AA-013_09',photo:'Almagro 1979 · lámina V',upperRecesses:notes.filter(Boolean).length,physicalAccess:false,eastFabricReference:'Cortés Cotino et al. · Fundación Arquia · PDF p. 6',eastFabricScope:'relative texture; no masonry boundary or stone dimensions measured',westFabricScope:'relative visual reading of the western inner elevation, no block dimensions or exact colour'};

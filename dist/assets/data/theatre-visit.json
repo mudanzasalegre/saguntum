@@ -422,7 +422,36 @@
         }
       ],
       "lookFor": "Busca la luz al fondo del paso y la superposición de bóveda, plataforma y gradas. En Fuentes puedes abrir la postal fechada hacia 1920.",
-      "modelNote": "Los pasos son huecos de la geometría. La postal muestra un estado histórico concreto; no fija por sí sola la forma romana original ni los accesos autorizados hoy. En la vista anterior a la reforma, el aditus oeste distingue el hombro bajo del graderío, de piedra irregular, de las hiladas más ordenadas junto al vano alto y al pie. Los tonos y las juntas se interpretan, no se han medido pieza a pieza. En la cara de poniente se distinguen dos líneas claras en la fábrica baja, sugeridas en el acabado de la maqueta. No se asigna a estas líneas un resalte físico o una cota medida.",
+      "modelNote": "Los pasos son huecos de la geometría. La postal muestra un estado histórico concreto; no fija por sí sola la forma romana original ni los accesos autorizados hoy. En la vista anterior a la reforma, el aditus oeste distingue el hombro bajo del graderío, de piedra irregular, de las hiladas más ordenadas junto al vano alto y al pie. Los tonos y las juntas se interpretan, no se han medido pieza a pieza. En la cara de poniente se distinguen dos líneas claras en la fábrica baja, sugeridas en el acabado de la maqueta. No se asigna a estas líneas un resalte físico o una cota medida. La sección C dibuja una reja de cuatro aspas en la parte baja del vano alto oriental. Sólo aparece en «Antes de la reforma», sin copiarla al oeste ni reconstruir lo que había detrás.",
+      "historicalGallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-reja-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · detalle de antes de 1990",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_09",
+            "alt": "Antes y después del vano alto oriental: una reja de cuatro aspas ocupa sólo la parte inferior y deja libre el arco superior.",
+            "caption": "La sección C de Almagro dibuja cuatro aspas en la reja baja del vano oriental. No se repite en el vano occidental. El arco, el hueco y el fondo interpretativo siguen iguales.",
+            "adaptation": "Dos encuadres de la maqueta histórica del Atlas y del Simulador. El original del levantamiento permanece enlazado."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Ampliar la reja oriental en la sección C · Almagro",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_09",
+            "note": "Real Academia de Bellas Artes de San Fernando, AA-013_09, levantamiento publicado en 1979. Cuatro aspas distribuidas en dos por dos. No se mide la profundidad de la reja."
+          },
+          {
+            "label": "Reconocer el mismo vano en la foto del extremo este",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=21",
+            "note": "Almagro, lámina VI superior, estudio publicado en 1979. Se reconoce la posición de la abertura; la foto no resuelve los perfiles de la reja. Fecha exacta de toma no indicada."
+          }
+        ]
+      },
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-portaceli-1993",
