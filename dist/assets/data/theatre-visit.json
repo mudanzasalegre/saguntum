@@ -2507,7 +2507,7 @@
         }
       ],
       "lookFor": "Activa Corte y localiza la serie de compartimentos junto al borde del escenario. Compara su escala con la pasarela y con el tablado que se ha retirado.",
-      "modelNote": "Corte retira cubierta y tarima para explicar el subsuelo. La distribución de fosos y restos es esquemática; el estado mostrado no es una fase histórica completa ni una reconstrucción de la maquinaria. Se distinguen las hiladas bajas del foso y la pasarela moderna. El aparejo y el color se interpretan: no se conoce la posición exacta de cada piedra.",
+      "modelNote": "Corte retira cubierta y tarima para explicar el subsuelo. La distribución de fosos y restos es esquemática; el estado mostrado no es una fase histórica completa ni una reconstrucción de la maquinaria. Se distinguen las hiladas bajas del foso y la pasarela moderna. El aparejo y el color se interpretan: no se conoce la posición exacta de cada piedra. La planta de la excavación muestra que la serie de fosos no se centra sobre la cloaca. Conservando dieciséis celdas, el corte distingue ahora el espacio libre mayor en poniente. Las posiciones y anchuras particulares son aproximadas; no se añade la maquinaria del telón.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-estructura-1986",
@@ -2533,8 +2533,25 @@
       "fitBounds": false,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/foso-telon-asimetria-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-foso-telon-asimetria.md",
+            "alt": "Comparativa del modelo en Atlas y Simulador: los dieciséis fosos del telón se desplazan respecto al eje de la cloaca, con más espacio libre en un extremo.",
+            "caption": "Comparativa del corte virtual. La serie de fosos no se centra en la cloaca: se ajusta la separación que muestra la planta de excavación. Se conservan el paso inferior y la pasarela de la rehabilitación."
+          }
+        ],
         "archiveLinks": [
+          {
+            "label": "La asimetría respecto a la cloaca · planta de la excavación, lámina 2",
+            "url": "https://revistas.um.es/car/article/download/68181/65651/283861#page=3",
+            "note": "Hernández, López, Pascual y Aranegui (1993), p. 27. La serie de tabiques y su posición respecto a la salida se distinguen en planta. Las fotos y la escala de la lámina no dan medidas individuales de todos los fosos."
+          },
           {
             "label": "Los pozos del telón durante la excavación · lámina 11",
             "url": "https://revistas.um.es/car/article/download/68181/65651/283861#page=7",

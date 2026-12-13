@@ -1,3 +1,4 @@
+import {appendAulaeumDividers} from './theatre-aulaeum-layout.js';
 import {theatreEastScenicSlot,appendEastScenicSlot,splitEastScenicHorizontal} from './theatre-east-scenic-slot.js';
 import {theatreWestScenicSlot,appendWestScenicSlot,splitWestScenicHorizontal} from './theatre-west-scenic-walkway.js';
 import {appendScenicGalleryUpperRail,appendScenicGalleryLowerRail} from './theatre-scenic-gallery-rail.js';
@@ -809,9 +810,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  const archK=K('hyposcaenium','interpretation','archaeology');
  b.box(archK,0,-6.4,-6.4,44,.45,6.6);
  for(const z of[-3.24,-5.31])wallWithDoors(b,K('aulaeum','interpretation','aulaeumCourses'),{z,y0:-5.275,y1:-1.725,width:43.5,depth:.65,doors:[{x:0,width:2.25,height:1.7}]});
- const widths=Array.from({length:16},(_,i)=>i%2?1.15:.52);widths[7]=.52;widths[8]=1.15;
- const total=widths.reduce((a,v)=>a+v,0)+17*.65;let xx=-total/2-.4;
- for(let i=0;i<17;i++){const crossesDrain=Math.abs(xx+.325)<1.45;const bottom=crossesDrain?-3.575:-5.275,top=-1.725;b.box(K('aulaeum','interpretation','aulaeumCourses'),xx+.325,(bottom+top)/2,-4.275,.65,top-bottom,1.42);xx+=.65+(widths[i]||0);}
+ appendAulaeumDividers(b,K('aulaeum','interpretation','aulaeumCourses'));
  for(const x of[-6.7,7.3])b.box(archK,x,-4,-7.48,.72,4.5,3.7);
  b.box(K('hyposcaenium','contemporary','metal'),0,-1.25,-8.8,43.2,.15,.72);
  for(const z of[-9.16,-8.44]){
