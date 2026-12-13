@@ -1,0 +1,15 @@
+# Visita 16 · Dos de Mayo: franja alta del lienzo sureste
+
+Desde el interior de la plaza, las fotografías de 2014 distinguen una parte alta clara sobre una base de mampostería más oscura. Antes, la maqueta usaba una sola fábrica en toda la cara. Atlas y Simulador separan esos dos acabados en el tramo orientado hacia la plaza. No se repinta la cara exterior.
+
+## Localización y pruebas documentales
+
+- [María Elisa Moliner Cantos y Luis Manuel Almena Gil, *Restauración de tres sectores de la muralla del castillo de Sagunto*](https://academiadelpartal.es/pdf/revistas/6/n6_191.pdf#page=14), *Papeles del Partal* 6, 2014, pp. 191–204 ([ficha bibliográfica](https://dialnet.unirioja.es/servlet/articulo?codigo=7215696)). El texto indexado describe el sector 3 como un lienzo sureste quebrado de unos 42 m entre el lado de Ciudadela y el cubo. Distingue varias fases y describe los trabajos de reposición y el uso de tapial. No se ha podido abrir directamente la lámina del PDF en esta comprobación.
+- [Vista de Mike1979 Russia desde Ciudadela, 2014](https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_del_dos_de_maig_03.jpg) y [segunda vista oblicua](https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_del_dos_de_maig_02.jpg). El lienzo de borde queda a la izquierda; los cinco almacenes se ven al fondo y son otra fábrica. Las fotos ya están acreditadas en la galería. [Ricsol, vista de conjunto](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-89.jpg), confirma el contraste entre el cuerpo alto claro y la base, sin reutilizar la foto.
+- [Ortofoto del ICV, primavera de 2025, 15 cm](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion). Permite identificar el quiebro del lienzo junto al cubo y la llegada al foso. Combinada con las dos vistas oblicuas, orienta el encuadre; la ortofoto no permite medir la junta en el alzado.
+
+Se aplica el acabado solo a cuatro aristas del perímetro existente, desde el quiebro situado en `−0,2828545°, 39,6765865°` hasta el encuentro con el paso situado en `−0,2824521°, 39,6764655°` (aprox. 38 m de eje en el modelo). La extensión no es un levantamiento de la restauración. Se subdivide la superficie existente sin desviar su plano; la proporción entre paños es orientativa. El tramo no recibe almenas nuevas ni cambios de cota, relieve, espesor, almacenes o circulación.
+
+Las dos galerías se verificaron en WebKit a 390 y 1040 px, con los enlaces y la fotografía de 2014. El Site público no se publica desde esta rama.
+
+[Comparación aislada, antes a la izquierda y después a la derecha](evidencias/visita16-dos-mayo-tapia-visores.webp). Se capturaron los mismos segmentos con las cotas del relieve regional; la lámina no incluye la superficie del terreno. El constructor extraído del Atlas y el correspondiente del Simulador produjeron exactamente las mismas piezas y conservaron los segmentos adyacentes. De 192 rayos de prueba, 24 vieron el paño claro sólo por el lado interior; la distancia a la superficie y la silueta no variaron. La prueba es del tramo, no una revisión integral del castillo en producción.
