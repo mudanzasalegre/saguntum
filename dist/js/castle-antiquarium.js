@@ -1,3 +1,4 @@
+import {appendAntiquariumPendantLamps} from './antiquarium-pendant-lamps.js';
 import {finishAntiquariumEnd} from './antiquarium-end-finish.js';
 import {antiquariumWallFront} from './antiquarium-facade-band.js';
 // Present-day lapidarium on OSM way 180732338. The skew at each end is
@@ -182,13 +183,7 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     box('panel-clay',u,1.59,.504,.62,.026,.012);
     for(let j=0;j<6;j++)box('gallery-green',u,1.46-j*.065,.504,.79-(j%3)*.08,.012,.013);
   }
-  for(let i=0;i<7;i++)for(const t of [.30,.73]){
-    const u=(i+.55)*length/7,v=depth(u)*t,y=roofY(v)-.50;
-    cylinder('iron',u,y+.14,v,.012,.012,.30,.9,6);
-    cylinder('iron',u,y-.015,v,.10,.20,.12,.92);
-    cylinder('iron',u,y-.081,v,.197,.191,.021,.84,20);
-    cylinder('lamp-glaze',u,y-.102,v,.183,.182,.021,.99,20);
-  }
+  appendAntiquariumPendantLamps({cylinder,length,depth,roofY});
 
   component='antiquarium-coleccion';
   const exhibits=buildAntiquariumCollection({box,solid,cylinder,length,widthAt:depth,detail,setPeriod:p=>{artifactPeriod=p;}});
