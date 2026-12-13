@@ -3580,6 +3580,20 @@
             "adaptation": "Recorte RGB del servicio WMS oficial, ampliado y codificado en WebP sin cambiar el color."
           },
           {
+            "src": "./assets/visitas/castle/fotos/estudiantes-vista-2009-qoan.webp",
+            "width": 1100,
+            "height": 653,
+            "kind": "archive",
+            "author": "Enrique Íñiguez Rodríguez (Qoan)",
+            "dateLabel": "26 de septiembre de 2009",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Castell._Pla%C3%A7a_dels_estudiants._Vista.JPG",
+            "alt": "Vista de Sagunto desde Estudiantes, con el cuerpo escénico del Teatro a la izquierda, Santa María en el casco urbano y la sierra al fondo.",
+            "caption": "Panorámica tomada desde la plaza de Estudiantes. A la izquierda asoma el cuerpo escénico del Teatro; el campanario de Santa María ayuda a orientarse. El primer plano muestra la ladera y la muralla, no el rellano del portón.",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
             "src": "./assets/visitas/castillo/fotos/estudiantes-antemural-z10.webp",
             "width": 1152,
             "height": 642,
@@ -3715,6 +3729,16 @@
             "label": "Ver el portón bajo el alero · Museo Arqueológico, fig. 6.87",
             "url": "https://www.mela-project.polimi.it/upl/cms/attach/20131029/165134178_5998.pdf#page=61",
             "note": "Imagen inferior derecha de la p. 633, publicada en 2013. Se ven las hojas de madera, no se documenta el estado actual del paso."
+          },
+          {
+            "label": "Separar la torre y los pabellones en los dibujos del proyecto",
+            "url": "https://www.academia.edu/115078882/La_reconstrucci%C3%B3n_parcial_en_la_rehabilitaci%C3%B3n_del_patrimonio_arquitect%C3%B3nico_en_Espa%C3%B1a_desde_los_a%C3%B1os_80",
+            "note": "Luis Bosch Roig, UPV, 2010, pp. 140–144, figs. 178–185. La sección de la figura 182 atraviesa la torre y su acceso; no verifica el umbral del portón del pabellón."
+          },
+          {
+            "label": "Comparar las cotas del terreno bajo el portón",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-estudiantes-panoramica-2009-y-cotas.md",
+            "note": "Contraste del relieve representado con el MDT05 del IGN. Ambos bajan hacia fuera en este tramo; ninguno mide la superficie de un rellano construido."
           },
           {
             "label": "Situar el portón entre los huecos y la esquina · 2021",
