@@ -365,6 +365,17 @@
             "alt": "Dos vistas del tablero histórico. A la derecha aparece una baranda de perfiles finos y diagonales cruzadas en el borde trasero.",
             "caption": "Baranda ligera en el borde posterior de la plataforma de 1970, visible en dos fotos anteriores a las obras. La altura, el reparto de los vanos y el tono son interpretativos. No se dibujan retornos ni se presume que fuera permanente.",
             "adaptation": "Comparativa del modelo común del Atlas y del Simulador, aislado para ver el detalle. No reproduce las fotos de archivo."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/preobra-museo-anteplaza.webp",
+            "width": 1200,
+            "height": 642,
+            "kind": "diagram",
+            "dateLabel": "Diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-museo-anteplaza.md",
+            "alt": "Vista del antiguo museo de Sagunto desde abajo, con terraza alta y retícula clara en el firme de la explanada inferior.",
+            "caption": "La foto publicada en 1984 distingue la terraza alta de la anteplaza inferior. La retícula se reconstruye como estudio visual separado, sin asignar a las franjas límites, materiales o cotas medidos."
           }
         ],
         "archiveLinks": [
@@ -398,7 +409,8 @@
             "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
             "note": "Memoria Prósopon 2007, p. 82: el encuadre deja ver el arriostramiento. No fecha la toma, ni demuestra si la baranda era fija, temporal o de todo el perímetro. Original enlazado, no reproducido."
           }
-        ]
+        ],
+        "exteriorStudy": "./assets/visitas/theatre/modelos/anteplaza-museo-preobra.html"
       }
     },
     {
@@ -1402,6 +1414,11 @@
             "label": "Contrastar la foto del graderío de 1989",
             "url": "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
             "note": "Imagen derecha, año según el pie publicado en 2003. Créditos conjuntos: Jesús Císcar / Carles Francesc. Conservada como enlace, no como textura."
+          },
+          {
+            "label": "Restauración de pasos y graderío alto de Ferrant · IPCE, 1971–1972",
+            "url": "https://catalogos.cultura.gob.es/opac/permalink/1@oai_albadoc_com_albala7_1082",
+            "note": "Expediente PI-1001-5. El catálogo no ofrece adjuntos; la ficha no demuestra qué trazas se construyeron ni da cotas."
           }
         ]
       }
@@ -1708,6 +1725,11 @@
             "label": "Ver restauraciones de galerías antes de 1990 · imágenes publicadas en 1988",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/315_102_Un_nuevo_proyecto_de_restauracion_del_teatro_de_Sagunto-23.pdf#page=6",
             "note": "Miguel Hernández Esteban, Arse 23, pp. 108–109. Se ven fábrica, bóveda y pasos a distinto nivel; ni la toma ni el tramo concreto están fechados o identificados."
+          },
+          {
+            "label": "Conservación de muro y bóvedas · IPCE, 1970–1972",
+            "url": "https://catalogos.cultura.gob.es/opac/permalink/1@oai_albadoc_com_albala7_1084",
+            "note": "Expediente PI-1001-4. Registro sin adjuntos; no se atribuye ninguna boca a una intervención concreta."
           }
         ]
       }

@@ -37,8 +37,9 @@ export function renderStopPhotoCollection(gallery) {
     : studyPath==='./assets/visitas/castle/modelos/horno-ciudadela.html' ? 'Abrir el estudio 3D del horno'
     : studyPath==='./assets/visitas/castle/modelos/basilica-puerta-oeste.html' ? 'Ver la puerta occidental en 3D' : 'Abrir el estudio 3D de la cisterna';
   const study=studyText?'<p class="visit-interior-study"><a href="'+esc(studyPath)+'" target="_blank" rel="noopener noreferrer">'+studyTitle+' <span aria-hidden="true">↗</span></a><br>'+studyText+'</p>':'';
-  const exteriorPath=gallery?.exteriorStudy==='./assets/visitas/castle/modelos/san-fernando-senales.html' ? gallery.exteriorStudy : null;
-  const exteriorStudy=exteriorPath?'<p class="visit-interior-study"><a href="'+esc(exteriorPath)+'" target="_blank" rel="noopener noreferrer">Comparar las dos señales en 3D <span aria-hidden="true">↗</span></a><br>Placa de 2018 y señal fotografiada en 2025. Sin fijar ubicación ni tamaño.</p>':'';
+  const courtyardStudy=gallery?.exteriorStudy==='./assets/visitas/theatre/modelos/anteplaza-museo-preobra.html';
+  const exteriorPath=courtyardStudy||gallery?.exteriorStudy==='./assets/visitas/castle/modelos/san-fernando-senales.html' ? gallery.exteriorStudy : null;
+  const exteriorStudy=exteriorPath?'<p class="visit-interior-study"><a href="'+esc(exteriorPath)+'" target="_blank" rel="noopener noreferrer">'+(courtyardStudy?'Ver la anteplaza del antiguo museo en 3D':'Comparar las dos señales en 3D')+' <span aria-hidden="true">↗</span></a><br>'+(courtyardStudy?'Lectura de la foto publicada en 1984, sin fijar cotas ni recorrido.':'Placa de 2018 y señal fotografiada en 2025. Sin fijar ubicación ni tamaño.')+'</p>':'';
 
   const photos = Array.isArray(gallery?.photos) ? gallery.photos.filter(cleanPhoto) : [];
   const links = Array.isArray(gallery?.archiveLinks) ? gallery.archiveLinks.filter(item => item?.label && safeUrl(item.url) !== '#') : [];
