@@ -54,7 +54,7 @@ export const LEGACY_CAVEA_FINISH=Object.freeze({
  nosing:'broken pale leading edge; qualitative reading of photos, not a measured profile',
  evidence:'Almagro 1979, plates III–IV, and García Garrabella postcard circulated by 1976; no measured stone schedule'
 });
-function legacyCaveaStone(){
+function legacyCaveaStone(weatheredFront=false){
  if(typeof document==='undefined')return null;
  const n=512,half=n/2,canvas=document.createElement('canvas');canvas.width=canvas.height=n;
  const ctx=canvas.getContext('2d'),im=ctx.createImageData(n,n);
@@ -75,7 +75,10 @@ function legacyCaveaStone(){
   const drift=Math.sin(tau*(s*3+v*7))+.8*Math.sin(tau*(s*8-v*2));
   let tone,tint;
   if(front){
-   const t=clamp(v+.013*Math.sin(tau*(s*5+v))+.0065*Math.sin(tau*(s*14+v*4)),0,.999999);
+   // The archived faces read as worn, with pale chips on the blocks and
+   // pockets of shadow at the joints. Move only texels, not the seat profile.
+   const irregular=weatheredFront?.021*Math.sin(tau*(s*7+v*.5))+.010*Math.sin(tau*(s*19-v*3)):0;
+   const t=clamp(v+.013*Math.sin(tau*(s*5+v))+.0065*Math.sin(tau*(s*14+v*4))+irregular,0,.999999);
    let k=0;while(t>courses[k+1])k++;
    const {cuts,offset}=rows[k],p=fract(s+offset+.014*Math.sin(tau*(v*7+s*2)));
    let m=0;while(m<cuts.length-2&&p>cuts[m+1])m++;
@@ -86,6 +89,14 @@ function legacyCaveaStone(){
    const variation=NOISE(m,k,17);
    tone=203+rim*(23+18*variation)+fine+4*drift-(speck>.91?9:0);
    tint=NOISE(m,k,33);
+   if(weatheredFront){
+    const uStone=(p-cuts[m])/(cuts[m+1]-cuts[m]),vStone=(t-courses[k])/(courses[k+1]-courses[k]);
+    const grain=.52+.27*Math.sin(tau*(s*31+v*17))+.21*Math.cos(tau*(s*57-v*23));
+    const wear=clamp((grain-.43)*2.5,0,1)*clamp((.55-vStone)*2.8,0,1);
+    const coarse=13*Math.sin(tau*(vStone*.84+uStone*1.1+tint))+18*(NOISE(m,k,56)-.5);
+    const pits=clamp((.36-grain)*4,0,1);
+    tone+=rim*(30*wear+coarse-18*pits)-(1-rim)*26;
+   }
   }else{
    const worn=.55*Math.sin(tau*(s*6+v*3))+.29*Math.sin(tau*(s*19-v*11))+.16*Math.cos(tau*(s*43+v*17));
    // Broken streaks and random aggregate, not a fully paved grid.
@@ -281,12 +292,13 @@ export function createPreReformTheatreCavea(){
  ringShape(edge,bounds,33.85,37.18,13.9,14.8,wobble,66);
  const outer={p:[],c:[],u:[]};
  appendLegacyOuterWall(outer,wobble);
- const seating=mesh(s,'#a49d88','superficies del graderío sin placas actuales');
+ // Preserve the original atlas on the separate upper retaining wall.
+ const seating=mesh(s,'#a49d88','superficies del graderío sin placas actuales',legacyCaveaStone(true));
  g.add(seating,
   mesh(edge,'#aea591','plataforma baja del anillo alto'),mesh(bed,'#8e8876','superficie bajo las divisiones radiales'),
-  mesh(outer,'#a69b85','muro alto · cinco huecos documentados',seating.material.map));
+  mesh(outer,'#a69b85','muro alto · cinco huecos documentados',legacyCaveaStone()));
  g.children[3].userData.apertures=LEGACY_OUTER_WALL;
- const finishTexture=g.children[0].material.map;
- if(finishTexture)g.userData.ownedResources={textures:[finishTexture]};
+ const finishTextures=[seating.material.map,g.children[3].material.map].filter(Boolean);
+ if(finishTextures.length)g.userData.ownedResources={textures:[...new Set(finishTextures)]};
  g.userData.seatingStations=stations.length;g.userData.provisional=true;g.userData.outerAisles=LEGACY_OUTER_AISLE_SURVEY;g.userData.stairHeads=LEGACY_CAVEA_STAIR_HEADS;g.userData.surfaceFinish=LEGACY_CAVEA_FINISH;return g;
 }

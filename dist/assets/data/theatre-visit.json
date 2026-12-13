@@ -382,6 +382,31 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/cavea-preobra-piedra-contrahuellas.webp",
+            "width": 1180,
+            "height": 690,
+            "kind": "diagram",
+            "dateLabel": "Graderío anterior a 1990 · contraste con fotografías de 1969 y 1979",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Dos vistas del graderío anterior a 1990: las caras verticales distinguen juntas oscuras y desconchones claros; la huella de las gradas conserva su forma.",
+            "caption": "Se acentúa la textura de la piedra irregular en las caras que miran a la orquesta. Los desconchones son interpretativos. La huella, la altura de los peldaños y el muro alto no cambian.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-preobra-piedra-contrahuellas.md"
+          },
+          {
+            "kind": "archive",
+            "src": "./assets/visitas/theatre/fotos/media-cavea-hjpd-1979.webp",
+            "width": 1260,
+            "height": 831,
+            "dateLabel": "Mayo de 1979",
+            "author": "HJPD · Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto-1.jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "alt": "Gradas del Teatro en 1979 con cantos quebrados, pasos abovedados y muro alto al fondo.",
+            "caption": "Panorámica anterior a la rehabilitación integral. Las superficies de asiento claras destacan frente a las caras irregulares en sombra. Los huecos con dintel del remate no son las bocas abovedadas del graderío.",
+            "adaptation": "Versión reducida en WebP, sin recorte ni retoques."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/preobra-museo-panos-claros-visores.webp",
             "width": 1180,
             "height": 624,
@@ -1340,6 +1365,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/cavea-preobra-piedra-contrahuellas.webp",
+            "width": 1180,
+            "height": 690,
+            "kind": "diagram",
+            "dateLabel": "Graderío anterior a 1990 · contraste con fotografías de 1969 y 1979",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Dos vistas del graderío anterior a 1990: las caras verticales distinguen juntas oscuras y desconchones claros; la huella de las gradas conserva su forma.",
+            "caption": "Se acentúa la textura de la piedra irregular en las caras que miran a la orquesta. Los desconchones son interpretativos. La huella, la altura de los peldaños y el muro alto no cambian.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-preobra-piedra-contrahuellas.md"
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/media-cavea-remates-1979-visores.webp",
