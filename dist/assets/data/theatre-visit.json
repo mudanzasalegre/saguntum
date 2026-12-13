@@ -1029,7 +1029,7 @@
         }
       ],
       "lookFor": "Mira hacia la escena para entender el desnivel; después sigue los vomitorios y el encuentro del graderío con los paños superiores de fábrica. En «Antes de la reforma», mira el cierre alto desde el graderío: los cinco huecos estrechos no son los vomitorios de arco.",
-      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En «Antes de la reforma», cuatro tramos entre las filas altas siguen el levantamiento de Almagro de 1979. Sus cotas y el desgaste se interpretan: no se reconstruye una escalera continua donde la planta no la acredita. Las plantas permiten distinguir peldaños sólo en la cabecera de los dos tramos centrales; sus alturas son estimadas. El encuentro alto del eje principal distingue la mampostería de los muretes y el desgaste en los peldaños visibles en la planta. Las juntas son interpretativas y no añaden peldaños ni habilitan un paso. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. El acceso alto exterior del oeste (zona 08) muestra rejilla galvanizada en rampa y peldaños metálicos, según RACONS. No se toca la subida de piedra ni se verifica el paso presencial. El muro alto anterior a la reforma sigue las dos mitades de la sección C. Se ven cinco huecos bajo dintel, separados del corte central. Su fondo es una aproximación visual y no un acceso reconstruido.",
+      "modelNote": "Los niveles altos y sus cambios de acabado se contrastan con secciones y fotografías. Las mejoras de accesos de 2024–2026 no convierten este modelo en un plano actualizado de evacuación. Las juntas radiales y el desgaste fino de las losas reconstruidas se interpretan visualmente; no reproducen un despiece medido. En «Antes de la reforma», cuatro tramos entre las filas altas siguen el levantamiento de Almagro de 1979. Sus cotas y el desgaste se interpretan: no se reconstruye una escalera continua donde la planta no la acredita. Las plantas permiten distinguir peldaños sólo en la cabecera de los dos tramos centrales; sus alturas son estimadas. El encuentro alto del eje principal distingue la mampostería de los muretes y el desgaste en los peldaños visibles en la planta. Las juntas son interpretativas y no añaden peldaños ni habilitan un paso. Los barrotes claros del tramo curvo se representan con una separación orientativa, sin cambiar el ancho del corredor ni las aperturas. El acceso alto exterior del oeste (zona 08) muestra rejilla galvanizada en rampa y peldaños metálicos, según RACONS. No se toca la subida de piedra ni se verifica el paso presencial. El muro alto anterior a la reforma sigue las dos mitades de la sección C. Se ven cinco huecos bajo dintel, separados del corte central. Su fondo es una aproximación visual y no un acceso reconstruido. El remate claro de los dos paños altos se interpreta sólo como acabado superficial en «Antes de la reforma». No se añade albardilla ni se modifica el perfil.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
@@ -1150,6 +1150,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/summa-coronacion-preobra-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-summa-coronacion-preobra.md",
+            "alt": "Antes y después de la maqueta histórica: el remate más claro sigue la curva de los dos paños del muro alto, sin cerrar el corte central.",
+            "caption": "Comparativa de «Antes de la reforma». Se separa visualmente la superficie superior clara del muro de mampostería. Se conservan el perfil, los cinco huecos y el corte central. No se asigna un material histórico concreto.",
+            "adaptation": "Modelo propio. No reproduce píxeles de las fotos de archivo."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/summa-muro-cinco-huecos.webp",
             "width": 1140,
             "height": 610,
@@ -1162,6 +1174,16 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Distinguir el remate claro del muro alto · vista en color anterior a 1990",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/0605b555-9fb5-410d-9fe7-096d2c8677e4/content#page=69",
+            "note": "TFG conservado en RiuNet (UPV), p. 69, fig. 71. El pie atribuye la foto a 1984, pero remite a una presentación sin identificar fotógrafo ni negativo. La vista se enlaza, no se reproduce."
+          },
+          {
+            "label": "Contrastar la coronación desde otra vista anterior a la reforma",
+            "url": "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82",
+            "note": "Prósopon, Memoria 2007, p. 82. Otra vista elevada; no consta fecha de la toma. El sombreado y el color exacto no son datos de medida."
+          },
           {
             "label": "Ver los tres huecos a la izquierda del eje · Almagro 1979",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",

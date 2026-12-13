@@ -31,11 +31,17 @@ export function appendLegacyOuterWall(batch,warp) {
  const openings=spec.openings.map(o=>({...o,a:angleAtX(o.x+o.width/2),b:angleAtX(o.x-o.width/2)})).sort((a,b)=>a.a-b.a);
  function quad(A,B,C,E,tone,face) {
   for(const p of [A,B,C,A,C,E]){
-   batch.p.push(...p);batch.c.push(tone,tone,tone);
+   batch.p.push(...p);
+   // The pre-reform elevated views distinguish a pale wall crown from
+   // the rough vertical face. This is a relative finish, not new coping.
+   if(face==='crown'){
+    const a=Math.atan2(p[2],p[0]),mix=1.27+.045*Math.sin(a*19)+.025*Math.cos(a*34.7);
+    batch.c.push(tone*mix,tone*mix*.984,tone*mix*.952);
+   }else batch.c.push(tone,tone,tone);
    const texU=Math.atan2(p[2],p[0])*R/2.75;
    // Atlas stone texture: the top half is aggregate, the bottom is coursed.
    const frac=v=>v-Math.floor(v);
-   batch.u.push(texU,face==='top'?.53+.43*frac(Math.hypot(p[0],p[2])/.92):.023+.447*frac((p[1]-bottom)/4.3));
+   batch.u.push(texU,(face==='top'||face==='crown')?.53+.43*frac(Math.hypot(p[0],p[2])/.92):.023+.447*frac((p[1]-bottom)/4.3));
   }
  }
  for(const [a0,b0] of spec.segments) {
@@ -48,7 +54,7 @@ export function appendLegacyOuterWall(batch,warp) {
     const a=u+(v-u)*j/n,b=u+(v-u)*(j+1)/n,ha=top(a),hb=top(b);
     const face=(r,y0,y1,y2,y3,t)=>quad(point(r,y0,a),point(r,y1,b),point(r,y2,b),point(r,y3,a),t);
     face(D,bottom,bottom,hb,ha,.92);
-    quad(point(R,ha,a),point(R,hb,b),point(D,hb,b),point(D,ha,a),1,'top');
+    quad(point(R,ha,a),point(R,hb,b),point(D,hb,b),point(D,ha,a),1,'crown');
     if(!hole)face(R,bottom,bottom,hb,ha,.96);
     else {
      const {sill,head}=hole;
