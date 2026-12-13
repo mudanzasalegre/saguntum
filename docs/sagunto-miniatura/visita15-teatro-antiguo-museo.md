@@ -1,6 +1,6 @@
 # Visita 15 · El antiguo museo junto al Teatro
 
-El selector **Antes de la reforma** recupera el frente del museo abierto en 1952, no el del museo actual de la calle Castillo. En el Atlas, **Ver el antiguo museo** encuadra la fachada desde la explanada baja y **Ver el conjunto** vuelve a la vista general. El Simulador usa el mismo volumen al cambiar de época. No hay recorrido dentro del antiguo museo ni se ha añadido una parada con acceso físico.
+El selector **Antes de la reforma** recupera el frente del antiguo museo adosado al Teatro, no el del museo actual de la calle Castillo. En el Atlas, **Ver el antiguo museo** encuadra la fachada desde la explanada baja y **Ver el conjunto** vuelve a la vista general. El Simulador usa el mismo volumen al cambiar de época. No hay recorrido dentro del antiguo museo ni se ha añadido una parada con acceso físico.
 
 ## Lo que sabemos y lo que se interpreta
 
@@ -9,6 +9,12 @@ El selector **Antes de la reforma** recupera el frente del museo abierto en 1952
 - [ICV · vuelo Interministerial de 1977](https://dadesobertes.gva.es/es/dataset/ortofoto-de-1977-interministerial-de-la-comunitat-valenciana-pancromatica-y-de-25-cm-de-resoluc) y [ICV · vuelo Nacional 1985 (vuelos 1982–1986)](https://dadesobertes.gva.es/es/dataset/ortofoto-de-1985-nacional-de-la-comunitat-valenciana-pancromatica-y-de-50-cm-de-resolucion): corroboran huella de cubierta y patio antes de las obras integrales. La comprobación de planta usa la misma ventana EPSG:25830 (733360–733560 E; 4395336–4395536 N), con 0,25 m y 0,50 m de resolución nativa, respectivamente.
 - **Orientación inferida, no levantada.** El lado corto que da a la explanada baja encaja mejor con la foto que el lado corto opuesto, donde el MDT moderno sube hacia el camino. El frente resultante mide unos 12,5 m en la maqueta. Ancho de huecos, altura, color de piedra y cotas de solado son interpretaciones; el MDT moderno no es un levantamiento histórico.
 - La puerta, recercos y barandilla son mallas propias. Los paneles inferiores se mantienen ciegos y sólo se rehundió el hueco visible. La terraza se apoya en un muro de piedra más clara. El rebaje topográfico es local y no se extrapola a la ladera. La foto documenta una explanada utilizada como aparcamiento; el pavimento, sus marcas exactas y el resto de la ciudad quedan sin reconstrucción histórica en esta revisión.
+
+## Proyecto, recepción y apertura
+
+El [BOE de julio de 1952](https://www.boe.es/gazeta/dias/1952/07/25/pdfs/BOE-1952-207.pdf#page=12) fecha la aprobación del proyecto el 4 de julio y anuncia la licitación de la obra. El [anuncio firmado el 31 de octubre y publicado en noviembre de 1956](https://www.boe.es/gazeta/dias/1956/11/17/pdfs/BOE-1956-322.pdf#page=24) confirma que las obras ya se habían recibido definitivamente. Los anuncios no fijan la fecha de recepción ni la de apertura al público. Aquí «museo de 1952» identifica el proyecto; la maqueta representa el aspecto documentado antes de las obras de 1990.
+
+El [concurso municipal de 1955 sobre el entorno y los accesos](https://www.boe.es/gazeta/dias/1955/08/02/pdfs/BOE-U-1955-214.pdf#page=6) ofrecía a los concursantes un plano base a escala 1:1.000 y fotografías (art. 2). El anuncio no reproduce esas piezas ni prueba que se ejecutara un anteproyecto. Sin el plano, las fotos o una comprobación posterior, no se cambian geometría ni rasante.
 
 ## Comprobaciones
 

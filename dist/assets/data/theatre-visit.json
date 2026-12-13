@@ -207,7 +207,9 @@
         "teatro-prosopon-panorama-preobra",
         "teatro-museo-1952-llueca",
         "teatro-almagro-lamina-vii",
-        "teatro-carrer-vell-co01"
+        "teatro-carrer-vell-co01",
+        "teatro-boe-museo-proyecto-1952",
+        "teatro-boe-museo-recepcion-1956"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -437,6 +439,16 @@
             "label": "Puerta del museo de 1952 · foto publicada en 1984",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=7",
             "note": "Emilio Llueca Úbeda, ARSE 19, p. 42 (p. 434 de la recopilación). La reja diagonal de un lado contrasta con el lado en sombra. No consta la fecha exacta de toma. La fotografía se enlaza, no se reproduce."
+          },
+          {
+            "label": "Proyecto aprobado y licitación del antiguo museo · BOE 1952",
+            "url": "https://www.boe.es/gazeta/dias/1952/07/25/pdfs/BOE-1952-207.pdf#page=12",
+            "note": "La aprobación es del 4 de julio. El anuncio no aporta una fecha de inauguración."
+          },
+          {
+            "label": "Las obras del antiguo museo ya estaban recibidas · BOE 1956",
+            "url": "https://www.boe.es/gazeta/dias/1956/11/17/pdfs/BOE-1956-322.pdf#page=24",
+            "note": "El anuncio de Regiones Devastadas no data el acta de recepción ni la apertura al público."
           },
           {
             "label": "Baranda trasera de la plataforma · foto del dossier de visita",
@@ -4134,6 +4146,19 @@
       "confidence": "documented"
     },
     {
+      "id": "antiguo-museo-proyecto-y-recepcion",
+      "stopId": "teatro-conjunto",
+      "date": "1952–1956",
+      "title": "El antiguo museo junto al Teatro",
+      "text": "El proyecto se aprobó el 4 de julio de 1952. En un anuncio de 1956 consta que las obras ya se habían recibido. Ninguno de los dos documentos fija la fecha de apertura al público. La vista «Antes de la reforma» muestra el edificio según referencias de los años setenta y ochenta, no según el proyecto de 1952.",
+      "sourceIds": [
+        "teatro-boe-museo-proyecto-1952",
+        "teatro-boe-museo-recepcion-1956"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
       "id": "foto-1969",
       "date": "Septiembre de 1969",
       "title": "El graderío antes de Grassi y Portaceli",
@@ -5113,6 +5138,28 @@
       "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=119",
       "accessed": "2026-12-13",
       "note": "La foto muestra el canto oscuro y los apoyos bajo las dos pasarelas; no fija su anchura ni la fecha exacta de toma. La fotografía superior derecha es la trasera, no el entrante oriental."
+    },
+    {
+      "id": "teatro-boe-museo-proyecto-1952",
+      "title": "Proyecto y licitación del Museo de Antigüedades junto al Teatro",
+      "author": "Dirección General de Regiones Devastadas",
+      "url": "https://www.boe.es/gazeta/dias/1952/07/25/pdfs/BOE-1952-207.pdf#page=12",
+      "type": "documento oficial",
+      "year": 1952,
+      "locator": "BOE núm. 207, 25 de julio de 1952, p. 3448 (PDF p. 12)",
+      "note": "El proyecto se aprobó el 4 de julio de 1952. El anuncio convoca la licitación de las obras; no documenta una apertura.",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "teatro-boe-museo-recepcion-1956",
+      "title": "Recepción definitiva de las obras del Museo de Antigüedades",
+      "author": "Dirección General de Regiones Devastadas",
+      "url": "https://www.boe.es/gazeta/dias/1956/11/17/pdfs/BOE-1956-322.pdf#page=24",
+      "type": "documento oficial",
+      "year": 1956,
+      "locator": "BOE núm. 322, 17 de noviembre de 1956, p. 7278 (PDF p. 24)",
+      "note": "El anuncio, fechado el 31 de octubre, indica que las obras ya habían sido recibidas definitivamente. No fecha la recepción ni la apertura al público.",
+      "accessed": "2026-12-13"
     }
   ],
   "methodology": [

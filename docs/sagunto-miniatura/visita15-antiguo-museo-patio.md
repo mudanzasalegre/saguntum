@@ -1,6 +1,6 @@
 # Visita 15 · Teatro antes de 1990 · patio del antiguo Museo Arqueológico
 
-El museo construido junto al Teatro en 1952 ya tenía la planta, el patio y la fachada principal en el modelo histórico. En esta revisión se distinguen los paños acristalados de dos caras del patio y las juntas de la cubierta plana. El Teatro actual, la planta, las cotas del modelo, el terreno y la navegación no cambian.
+El antiguo museo junto al Teatro ya tenía la planta, el patio y la fachada principal en el modelo histórico. [El proyecto se aprobó en 1952](visita15-teatro-antiguo-museo.md#proyecto-recepción-y-apertura); esa fecha no acredita la apertura al público. En esta revisión se distinguen los paños acristalados de dos caras del patio y las juntas de la cubierta plana. El Teatro actual, la planta, las cotas del modelo, el terreno y la navegación no cambian.
 
 [Antes y después, con la misma cámara](../../dist/assets/visitas/theatre/fotos/museo-patio-acristalado.webp). La figura es un render aislado, no una fotografía. Los vidrios son opacos y sólo se representa su embocadura desde el patio; no se reconstruyen las salas tras ellos.
 
