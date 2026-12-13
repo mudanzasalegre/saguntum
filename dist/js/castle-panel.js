@@ -34,9 +34,12 @@ export function renderStopPhotoCollection(gallery) {
   const studyTitle=studyPath==='./assets/visitas/castle/modelos/centro-visitantes-sala.html' ? 'Abrir el estudio 3D del Centro de Visitantes'
     : studyPath==='./assets/visitas/castle/modelos/horno-ciudadela.html' ? 'Abrir el estudio 3D del horno' : 'Abrir el estudio 3D de la cisterna';
   const study=studyText?'<p class="visit-interior-study"><a href="'+esc(studyPath)+'" target="_blank" rel="noopener noreferrer">'+studyTitle+' <span aria-hidden="true">↗</span></a><br>'+studyText+'</p>':'';
+  const exteriorPath=gallery?.exteriorStudy==='./assets/visitas/castle/modelos/san-fernando-senales.html' ? gallery.exteriorStudy : null;
+  const exteriorStudy=exteriorPath?'<p class="visit-interior-study"><a href="'+esc(exteriorPath)+'" target="_blank" rel="noopener noreferrer">Comparar las dos señales en 3D <span aria-hidden="true">↗</span></a><br>Placa de 2018 y señal fotografiada en 2025. Sin fijar ubicación ni tamaño.</p>':'';
+
   const photos = Array.isArray(gallery?.photos) ? gallery.photos.filter(cleanPhoto) : [];
   const links = Array.isArray(gallery?.archiveLinks) ? gallery.archiveLinks.filter(item => item?.label && safeUrl(item.url) !== '#') : [];
-  if (!photos.length && !links.length && !study) return '';
+  if (!photos.length && !links.length && !study && !exteriorStudy) return '';
   const external=(label,url)=>'<a href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>';
   const photo = item => '<figure class="visit-diagram visit-artifact-photo"><a href="' + esc(item.src) +
     '" target="_blank" rel="noopener noreferrer" aria-label="' + esc('Ampliar. ' + item.alt) +
@@ -50,7 +53,7 @@ export function renderStopPhotoCollection(gallery) {
   const title=diagrams.length?'Imágenes de esta parada':'Fotografías de esta parada';
   return '<details class="visit-artifact-gallery visit-photo-collection"><summary><strong>'+title+'</strong>' +
     (photos.length ? ' · ' + photos.length : '') + '</summary>' +
-    study + group('Esquemas',diagrams) + group('Vistas documentales',photos.filter(p=>p.kind!=='archive'&&p.kind!=='diagram')) +
+    study + exteriorStudy + group('Esquemas',diagrams) + group('Vistas documentales',photos.filter(p=>p.kind!=='archive'&&p.kind!=='diagram')) +
     group('Fotografía de archivo',photos.filter(p=>p.kind==='archive')) +
     (links.length ? '<h3>Más imágenes en sus archivos</h3><ul>' + links.map(item=>'<li>' + external(item.label,item.url) +
       (item.note ? ' · ' + esc(item.note) : '') + '</li>').join('') + '</ul>' : '') + '</details>';

@@ -2981,7 +2981,20 @@
       "nearLabel": "Ver la subida",
       "gallery": {
         "variant": "phototheque-v1",
+        "exteriorStudy": "./assets/visitas/castle/modelos/san-fernando-senales.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/san-fernando-senales-2018-2025.webp",
+            "width": 1064,
+            "height": 487,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Enero de 2018 y noviembre de 2025 · modelos interpretativos",
+            "url": "https://s1.wklcdn.com/image_331/9933817/238883430/142115890.400x300.jpg",
+            "alt": "Placa oscura con un soporte lateral y el nombre en castellano junto a un panel claro de bandas azules, con el nombre en valenciano y soportes finos.",
+            "caption": "Dos señales documentadas en San Fernando: placa oscura fotografiada en 2018 y panel claro junto a la grava en 2025. No se sabe si ocuparon el mismo punto o si coexistieron.",
+            "adaptation": "Reconstrucciones gráficas propias y tamaños normalizados. Las dos fotografías originales están enlazadas más abajo."
+          },
           {
             "src": "./assets/visitas/castle/fotos/san-fernando-bordes-grava-visores.webp",
             "width": 1072,

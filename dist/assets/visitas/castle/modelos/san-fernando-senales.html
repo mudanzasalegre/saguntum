@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Señales de San Fernando · Saguntum</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f1eee5;color:#182c30;font:1rem/1.55 system-ui,sans-serif}main{max-width:56rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}h1{line-height:1.15;margin:.3rem 0 1rem;font-size:clamp(1.6rem,6vw,2.5rem)}p{max-width:65ch;margin:.7rem 0}img{display:block;width:100%;height:auto}button{font:inherit;background:#f2eee3;border:1px solid #536669;color:#182c30;border-radius:.35rem;padding:.5rem .85rem;margin:.25rem .25rem .25rem 0;cursor:pointer}button[aria-pressed=true]{background:#263e44;color:white}button:focus-visible,a:focus-visible{outline:2px solid #8a5700;outline-offset:3px}a{color:#1a5265}#visor{height:clamp(270px,53vh,490px);background:#eae8df;border:1px solid #c7c1af;border-radius:.4rem;overflow:hidden}#visor canvas{display:block;width:100%;height:100%}
+</style>
+<main>
+<p>CASTILLO DE SAGUNTO · SAN FERNANDO</p>
+<h1>Dos señales, dos fotografías</h1>
+<p>La placa oscura fotografiada en 2018 y la señal clara visible junto a la grava en 2025 se muestran por separado. Sus tamaños se han normalizado: no conocemos las medidas ni si se sustituyeron en el mismo punto.</p>
+<div id="controls" hidden aria-label="Tipo de señal">
+ <button type="button" data-era="earlier" aria-pressed="true">Placa de 2018</button>
+ <button type="button" data-era="later" aria-pressed="false">Señal de 2025</button>
+ <button type="button" id="side" aria-pressed="false">Vista oblicua</button>
+</div>
+<div id="visor" role="img" aria-label="Modelo 3D de la señal seleccionada" hidden></div>
+<p id="reading" role="status" hidden></p>
+<img id="fallback" src="../fotos/san-fernando-senales-2018-2025.webp" width="1064" height="487" alt="Dos reconstrucciones esquemáticas: a la izquierda, placa metálica oscura; a la derecha, panel claro y azul con el nombre en valenciano sobre soportes finos.">
+<p><a href="https://s0.wklcdn.com/image_1/43512/21984216/13873914.400x300.jpg" target="_blank" rel="noopener noreferrer">Fotografía de 2018 · TRIKINEITOR</a> · <a href="https://s1.wklcdn.com/image_331/9933817/238883430/142115890.400x300.jpg" target="_blank" rel="noopener noreferrer">Fotografía de 2025 · Frank Rutas Senderismo</a></p>
+</main>
+<script type="importmap">{"imports":{"three":"../../../vendor/three.core.js"}}</script>
+<script type="module">
+import * as T from '../../../vendor/three.module.js';
+import {createSanFernandoSignStudy} from '../../../../js/castle-san-fernando-sign-study.js';
+const host=document.querySelector('#visor'),fallback=document.querySelector('#fallback'),controls=document.querySelector('#controls');
+const reading=document.querySelector('#reading'),angle=document.querySelector('#side');
+const buttons=[...controls.querySelectorAll('[data-era]')];
+try{
+ const r=new T.WebGLRenderer({antialias:true});
+ r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ const s=new T.Scene();s.background=new T.Color('#eae8df');
+ s.add(new T.HemisphereLight('#fff8eb','#8b8b85',2.45));
+ const sun=new T.DirectionalLight('#fff3dd',1.55);sun.position.set(-4,7,5);s.add(sun);
+ const a=createSanFernandoSignStudy(T,{era:'earlier'}),b=createSanFernandoSignStudy(T,{era:'later'});
+ s.add(a,b);
+ const c=new T.PerspectiveCamera(26,1,.1,95);
+ let era='earlier',oblique=false;
+ function draw(){
+  if(!host.clientWidth)return;
+  r.setSize(host.clientWidth,host.clientHeight,false);
+  c.aspect=host.clientWidth/host.clientHeight;c.updateProjectionMatrix();
+  const back=c.aspect<1?4.65:3.98;
+  c.position.set(oblique?1.95:.39,oblique?1.56:1.12,back);
+  c.lookAt(0,.68,0);a.visible=era==='earlier';b.visible=!a.visible;
+  r.render(s,c);
+  host.setAttribute('aria-label',a.visible?'Placa oscura de 2018 en 3D':'Señal clara de 2025 en 3D');
+  reading.textContent=a.visible?'Enero de 2018 · placa oscura con el nombre en castellano y un contorno esquemático.':'Noviembre de 2025 · panel claro con bandas azules, soportes finos y el nombre en valenciano.';
+ }
+ host.append(r.domElement);host.hidden=false;draw();
+ fallback.hidden=true;controls.hidden=false;reading.hidden=false;
+ for(const el of buttons)el.addEventListener('click',()=>{era=el.dataset.era;for(const b of buttons)b.setAttribute('aria-pressed',String(b===el));draw();});
+ angle.addEventListener('click',()=>{oblique=!oblique;angle.setAttribute('aria-pressed',String(oblique));draw();});
+ new ResizeObserver(draw).observe(host);
+ r.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();host.hidden=true;controls.hidden=true;reading.hidden=true;fallback.hidden=false;});
+}catch{host.hidden=true;controls.hidden=true;reading.hidden=true;fallback.hidden=false;}
+</script>
+</html>
