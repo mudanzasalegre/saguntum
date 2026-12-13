@@ -1,3 +1,4 @@
+import {appendSanFernandoBastionQuoins} from './castle-san-fernando-bastion-quoins.js';
 import {buildSanFernandoSentryBox} from './castle-san-fernando-garita.js';
 import {buildMonedaWestTrace} from './castle-moneda-restos.js';
 import {shadeMonedaStone} from './castle-moneda-tones.js';
@@ -83,6 +84,7 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
  pier(bastionNorth,bastionSouth,-4.4,.71,-1.45,bastionTop,'gate-stone',.91);
  for(const y of [1.76,3.53,5.55,7.48])pier(bastionNorth-.025,bastionSouth+.025,-4.435,.72,y,y+.075,'worn-ashlar',.77);
  pier(northU-1.72,bastionSouth,-4.4,.72,bastionTop,bastionTop+.32,'gate-stone',.89);
+ appendSanFernandoBastionQuoins(pier,bastionNorth,bastionSouth);
  // The hut is still independent of the portal and its route.
  const hutU=northU-.7,hutV=-3.03,hutBase=bastionTop+.31;
  qa.sanFernandoSentry=buildSanFernandoSentryBox({u:hutU,v:hutV,base:hutBase,point:tr,pier,raw:(kind,positions,tint)=>batch.raw(key(gateId,kind),positions,tint)});
