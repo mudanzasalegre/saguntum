@@ -12,6 +12,7 @@ import {appendAulaeumDividers} from './theatre-aulaeum-layout.js';
 import {theatreEastScenicSlot,appendEastScenicSlot,splitEastScenicHorizontal} from './theatre-east-scenic-slot.js';
 import {theatreWestScenicSlot,appendWestScenicSlot,splitWestScenicHorizontal} from './theatre-west-scenic-walkway.js';
 import {appendScenicGalleryUpperRail,appendScenicGalleryLowerRail} from './theatre-scenic-gallery-rail.js';
+import {appendHighGallerySoffit} from './theatre-gallery-soffit.js';
 import {AULAEUM_COURSES,makeTheatreAulaeumCourses} from './theatre-aulaeum-courses.js';
 import {makeRearGrating04A,makeRearGrating04B,REAR_GRATING_04A,REAR_GRATING_04B} from './theatre-rear-grating-04b.js';
 import {appendTheatreVaultBarrel,theatreVaultCourseTexture,THEATRE_VAULT_FINISH} from './theatre-vault-courses.js';
@@ -688,7 +689,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  plan('escena-posterior-pasarela',[[walkEnds[0],-23.11],[walkEnds[1],-23.11],[walkEnds[1],walkZ],[walkEnds[0],walkZ]],'path','contemporary');
  // The balconies are thin platforms with open metal rails; daylight passes
  // through the upper windows and the lower circulation stays visible.
- b.box(K('escena-posterior','contemporary','concrete'),0,8.17,-16.95,44.4,.26,2.3);appendScenicGalleryUpperRail(b,K('escena-posterior','contemporary','rail'));
+ appendHighGallerySoffit(THREE,b,K('escena-posterior','contemporary','concrete'));appendScenicGalleryUpperRail(b,K('escena-posterior','contemporary','rail'));
  for(const sign of[-1,1]){
   b.box(K('escena-posterior','contemporary','concrete'),sign*12.1,5.49,-17.05,19.8,.22,2.15);appendScenicGalleryLowerRail(b,K('escena-posterior','contemporary','rail'),sign<0?-22:2.2,sign<0?-2.2:22,5.6,-15.98);
   for(let step=0;step<20;step++){const top=1.2+(step+1)*.22;b.box(K('escena-posterior','contemporary','concrete'),sign*20.85,top-.11,-10.3-step*.28,1.32,.22,.30);}
