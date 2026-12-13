@@ -2285,7 +2285,7 @@
         }
       ],
       "lookFor": "Entre la terraza norte y la explanada, una franja clara de piedra sigue el borde de la loma. Aparte, en la terraza, se ven dos anillos de borde claro y centro oscuro. La vista hacia el Teatro y la Ciudadela sitúa el recinto. Abre el esquema de esta parada para distinguir el orden de los nueve pilares de los dos anillos de la superficie.",
-      "modelNote": "La franja de piedra se modela pegada a la pendiente. Su trazado se reconoce en dos ortofotos y el pequeño resalte es sólo visual. No es un camino ni un muro reconstruido. Los dos anillos reproducen rasgos visibles en tres ortofotos: su altura se estima y siguen sin confirmarse su función, profundidad o relación con la cisterna. La maqueta no abre un acceso subterráneo. La planta y el corte 3D se muestran como un esquema en la galería. No fijan la altura de la cubierta respecto de la terraza.",
+      "modelNote": "La franja de piedra se modela pegada a la pendiente. Su trazado se reconoce en dos ortofotos y el pequeño resalte es sólo visual. No es un camino ni un muro reconstruido. Los dos anillos reproducen rasgos visibles en tres ortofotos: su altura se estima y siguen sin confirmarse su función, profundidad o relación con la cisterna. La maqueta no abre un acceso subterráneo. La planta y el corte 3D se muestran como un esquema en la galería. No fijan la altura de la cubierta respecto de la terraza. El estudio 3D separado deja mirar la arcada de ladrillo desde un encuadre bajo, sin abrir el depósito en el mapa.",
       "sourceIds": [
         "plan-director-2000",
         "spain-castillo",
@@ -2362,6 +2362,17 @@
             "alt": "Tierra clara, hierba seca, un árbol y muros de piedra a varias alturas en el recinto.",
             "caption": "Foto a pie de 2014: el suelo no es uniforme. Se alternan tierra clara, vegetación baja y piedra al descubierto junto a muros de distinto acabado. No sirve para medir las cotas actuales.",
             "adaptation": "Conversión a WebP de 1000 × 667, sin recorte ni retoque. Se mantiene la licencia."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/conejera-estudio-visores.webp",
+            "width": 1072,
+            "height": 1045,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-conejera-estudio-nou-pilars.md",
+            "alt": "Dos vistas del estudio 3D: conjunto de nueve pilares y detalle bajo las arcadas de ladrillo.",
+            "caption": "Encuadres del estudio 3D. No se repone la cubierta ni se sitúa una entrada en el recinto."
           }
         ],
         "archiveLinks": [
@@ -2380,7 +2391,8 @@
             "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:25830&BBOX=733548,4395449,733603,4395490&WIDTH=550&HEIGHT=410&FORMAT=image/jpeg",
             "note": "La vista vertical acredita la posición y el contorno. No documenta una bajada ni permite medir la altura del borde."
           }
-        ]
+        ],
+        "interiorStudy": "./assets/visitas/castle/modelos/nou-pilars.html"
       }
     },
     {

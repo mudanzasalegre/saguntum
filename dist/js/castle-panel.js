@@ -20,9 +20,11 @@ export function renderStopPhotoCollection(gallery) {
     typeof p.author === 'string' && p.author.trim() &&
     Boolean(p.dateLabel && p.caption && safeUrl(p.url) !== '#' &&
       (p.kind === 'diagram' || (p.license && safeUrl(p.licenseUrl) !== '#')));
+  const study = gallery?.interiorStudy === './assets/visitas/castle/modelos/nou-pilars.html'
+    ? '<p class="visit-interior-study"><a href="./assets/visitas/castle/modelos/nou-pilars.html" target="_blank" rel="noopener noreferrer">Abrir el estudio 3D de la cisterna <span aria-hidden="true">↗</span></a><br>Vista de conjunto y encuadre bajo el arco, sin abrir el depósito en el mapa.</p>' : '';
   const photos = Array.isArray(gallery?.photos) ? gallery.photos.filter(cleanPhoto) : [];
   const links = Array.isArray(gallery?.archiveLinks) ? gallery.archiveLinks.filter(item => item?.label && safeUrl(item.url) !== '#') : [];
-  if (!photos.length && !links.length) return '';
+  if (!photos.length && !links.length && !study) return '';
   const external=(label,url)=>'<a href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>';
   const photo = item => '<figure class="visit-diagram visit-artifact-photo"><a href="' + esc(item.src) +
     '" target="_blank" rel="noopener noreferrer" aria-label="' + esc('Ampliar. ' + item.alt) +
@@ -36,7 +38,7 @@ export function renderStopPhotoCollection(gallery) {
   const title=diagrams.length?'Imágenes de esta parada':'Fotografías de esta parada';
   return '<details class="visit-artifact-gallery visit-photo-collection"><summary><strong>'+title+'</strong>' +
     (photos.length ? ' · ' + photos.length : '') + '</summary>' +
-    group('Esquemas',diagrams) + group('Vistas documentales',photos.filter(p=>p.kind!=='archive'&&p.kind!=='diagram')) +
+    study + group('Esquemas',diagrams) + group('Vistas documentales',photos.filter(p=>p.kind!=='archive'&&p.kind!=='diagram')) +
     group('Fotografía de archivo',photos.filter(p=>p.kind==='archive')) +
     (links.length ? '<h3>Más imágenes en sus archivos</h3><ul>' + links.map(item=>'<li>' + external(item.label,item.url) +
       (item.note ? ' · ' + esc(item.note) : '') + '</li>').join('') + '</ul>' : '') + '</details>';
