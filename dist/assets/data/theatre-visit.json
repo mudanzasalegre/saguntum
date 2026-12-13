@@ -3422,8 +3422,9 @@
           "confidence": "documented"
         },
         {
-          "text": "Para esa edición se habilitaron 804 localidades; en 2024 y 2025 eran 608.",
+          "text": "En mayo de 2026 se preveían unas 250 plazas más. El balance de septiembre confirma 804 localidades para el festival: 196 más que las 608 de 2024 y 2025.",
           "sourceIds": [
+            "teatro-ivc-obras-2026",
             "teatro-ivc-balance-2026"
           ],
           "confidence": "documented"
@@ -3469,9 +3470,10 @@
         }
       ],
       "lookFor": "Vuelve a la vista completa y compara cómo la cubierta de la escena y la cávea abierta delimitan el recinto. Puedes regresar libremente a cualquier parada.",
-      "modelNote": "El modelo recoge la arquitectura estable documentada. No fija una escenografía ni reproduce cada silla de un festival; 804 es el aforo comunicado para la edición de 2026.",
+      "modelNote": "804 es el aforo operativo de Sagunt a Escena 2026. El balance no indica qué filas se habilitaron. El modelo no añade gradas, sillas ni montajes temporales a partir de esa cifra.",
       "sourceIds": [
         "teatro-ivc-balance-2026",
+        "teatro-ivc-obras-2026",
         "teatro-plan-2026",
         "teatro-man-monumento-2026",
         "teatro-fotos-turisme",
@@ -3524,9 +3526,19 @@
             "note": "Crónica del curso 1950–51, p. 53 impresa. Transcribe la inscripción y sitúa el homenaje a Francisco Sánchez-Castañer el 17 de junio de 1951."
           },
           {
-            "label": "Ver el teatro en uso durante la edición de 2026",
+            "label": "Consultar el balance del festival de 2026 · IVC",
             "url": "https://ivc.gva.es/es/ivc/noticias-ivc/sagunt-a-escena-reune-a-cerca-de-11000-espectadores-en-su-43-edicion",
-            "note": "Balance del Institut Valencià de Cultura. No se deduce un aforo antiguo."
+            "note": "2 de septiembre de 2026. Cifras de la edición, no un plano de asientos ni un inventario de obras."
+          },
+          {
+            "label": "Ver la foto de la pancarta de Sagunt a Escena 2026",
+            "url": "https://aytosagunto.es/es/actualidad/2026-09-02-sagunt-a-escena-re%C3%BAne-a-cerca-de-11-000-espectadores-en-su-43%C2%AA-edici%C3%B3n/",
+            "note": "Imagen nocturna publicada por el Ajuntament de Sagunt el 2 de septiembre de 2026; autor y fecha de toma no indicados. Muestra la pancarta del festival ante un muro, no el público ni las gradas."
+          },
+          {
+            "label": "El estreno de El Narciso en su opinión · programa de apertura",
+            "url": "https://ivc.gva.es/es/escena/noticias-escena/sagunt-a-escena-inaugura-su-43-edicion-con-el-estreno-de-el-narciso-en-su-opinion",
+            "note": "IVC, 31 de julio de 2026. Identifica el Teatro Romano como sede del estreno del 1 de agosto y de la segunda función del día 2."
           },
           {
             "label": "Ver el teatro desde la ladera en septiembre de 2026",
