@@ -2239,6 +2239,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/castle/fotos/almenara-vasos-camino-visores.webp",
+            "width": 1180,
+            "height": 624,
+            "kind": "diagram",
+            "dateLabel": "Estudio del inventario de 2007",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Las plantas de dos aljibes a la misma escala: uno oblongo tallado en roca, el otro rectangular y revestido. Un segundo encuadre muestra la caja.",
+            "caption": "El vaso de roca conserva una planta de 6 × 1,70 m; la caja rectangular, de 3,90 × 2,30 m. Se comparan en 3D sin fijar una profundidad completa o una posición exacta dentro de la plaza.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-vasos-camino-3d.md"
+          },
+          {
             "src": "./assets/visitas/castillo/fotos/almenara-aljibes-comparativa.webp",
             "width": 960,
             "height": 630,
@@ -2282,7 +2293,8 @@
             "url": "https://castillodesagunto.blogspot.com/2013/12/las-cisternas-del-castillo-i.html",
             "note": "Murbiter. Serie de campo de diciembre de 2013; pies sin coordenadas que descarten confundir depósitos."
           }
-        ]
+        ],
+        "interiorStudy": "./assets/visitas/castle/modelos/almenara-vasos-camino.html"
       }
     },
     {

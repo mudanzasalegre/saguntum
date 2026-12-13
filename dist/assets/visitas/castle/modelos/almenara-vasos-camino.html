@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dos depósitos junto al camino de Almenara · Saguntum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102527;color:#f5ead7;font:16px/1.5 system-ui}
+main{width:min(100%,74rem);margin:auto;padding:clamp(14px,4vw,36px)}h1{font-size:clamp(1.55rem,4vw,2.4rem);line-height:1.13;margin:6px 0}
+p{margin:.48rem 0;color:#d9e3db}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:#ebc895;font-size:.81rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:#f9ecd4;background:#1f3639;border:1px solid #718481;border-radius:6px;padding:.52rem .8rem}
+button[aria-pressed=true]{background:#e8c38b;color:#162721;border-color:#e8c38b}a{color:#f3d09d}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#scene{width:100%;height:clamp(260px,53vh,516px);background:#253738;border:1px solid #557270;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}.fallback{display:block;max-width:100%;height:auto}.missing #scene,.missing .controls{display:none}
+</style>
+<main>
+<div class="eyebrow">Saguntum · Castillo · Los depósitos de agua de Almenara</div>
+<h1>Dos depósitos junto al camino de Almenara</h1>
+<p>El inventario distingue un vaso oblongo tallado en la roca y una caja rectangular construida. Se muestran a la misma escala horizontal y por separado, sin deducir su orientación exacta en la plaza.</p>
+<div class="controls" role="group" aria-label="Encuadres del estudio">
+<button type="button" data-view="ambos" aria-pressed="true" disabled>Comparar los dos</button>
+<button type="button" data-view="caja" aria-pressed="false" disabled>Ver la caja de cerca</button>
+</div>
+<div id="scene" role="img" aria-label="Dos depósitos de Almenara, con perfiles redondeado y rectangular a la misma escala horizontal"></div>
+<p id="caption" aria-live="polite">A la izquierda, 6 × 1,70 m; a la derecha, 3,90 × 2,30 m. Las dimensiones son las publicadas para las plantas.</p>
+<details id="fallback" open><summary>Ver las dos vistas sin 3D</summary>
+<img class="fallback" src="../fotos/almenara-vasos-camino-visores.webp" width="1180" height="624" alt="Comparativa del vaso oblongo y de la caja rectangular a la misma escala horizontal, con un detalle del revestimiento conservado en la caja.">
+</details>
+<p>Las formas del corte y los tonos no están medidos. No se repone un fondo del vaso tallado, ni se afirma la profundidad de la caja o un modo de entrar. La parte de Daoiz se sigue consultando en la lámina de la visita.</p>
+<p><a href="https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=16" target="_blank" rel="noopener noreferrer">Civera (2007), p. 164 · el vaso tallado</a> ·
+<a href="https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=27" target="_blank" rel="noopener noreferrer">Civera (2007), p. 175 · la caja y su fotografía</a></p>
+</main><script type="module" src="./almenara-vasos-camino.js"></script></html>
