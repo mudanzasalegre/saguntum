@@ -4,7 +4,7 @@ import {antiquariumWallFront} from './antiquarium-facade-band.js';
 // measured from the same footprint as the surrounding castle. Heights and
 // display positions are photographic estimates; sources are in castle-visit.
 import {buildAntiquariumCollection} from './antiquarium-collection.js';
-import {buildAntiquariumEntrance} from './antiquarium-entrance.js';
+import {buildAntiquariumEntrance,buildAntiquariumPlaques} from './antiquarium-entrance.js';
 import {buildAntiquariumInteriorTimber} from './antiquarium-interior-timber.js';
 import {inscriptionTexture} from './antiquarium-inscription.js';
 
@@ -119,9 +119,7 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     cursor=right;
   }
   frontPanel((cursor+length)/2,length-cursor,0);
-  box('sign-cream',door+1.30,1.84,-.06,.45,.74,.035);
-  box('gallery-green',door+1.30,1.98,-.081,.16,.028,.01);
-  for(const z of [1.87,1.83,1.79])box('iron',door+1.30,z,-.081,.24,.013,.01,.85);
+  buildAntiquariumPlaques({box,u:door});
   // Flat end walls have barred openings. The western end also meets the
   // former barrack. Behind the exhibits is the inside of the southern curtain.
   for(const u of [0,length]){

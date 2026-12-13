@@ -3128,7 +3128,7 @@
         },
         {
           "title": "El rótulo y la reja del Antiquari",
-          "text": "Las fotografías de noviembre de 2025 muestran el rótulo de dos líneas y la reja de hierro con motivos geométricos. En la maqueta las hojas se muestran abiertas para leer el paso y la nave. La fotografía documenta el detalle de la puerta, no su horario de acceso.",
+          "text": "La foto de noviembre de 2025 muestra el rótulo en una placa blanca a la izquierda, una marca pequeña encima y dos hojas de hierro de cuadrícula recta. La placa blanca se lee con más detalle en la imagen publicada en 2017. La apertura que se muestra en la maqueta no confirma el acceso presencial.",
           "sourceIds": [
             "antiquarium-entrada-2025"
           ],
@@ -3143,8 +3143,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue las acanaladuras del bloque largo. Cambian de cuatro en la cara ancha a tres en la más estrecha. Sobre la puerta está el rótulo «Antiquari Epigràfic». En las hojas de reja se distinguen los rombos y travesaños.",
-      "modelNote": "La planta sigue la huella del edificio en la cartografía. Las alturas, el acabado y la posición de las dos piezas exteriores interpretan imágenes y medidas de distintas fechas. Se reproduce el patrón general de la reja, no cada punto de forja ni su posición de apertura en un día concreto. El paso virtual no confirma que la sala esté abierta. La vista de la plaza distingue la banda lisa y clara situada bajo la madera del alero. Su altura en la maqueta es orientativa; la cubierta, la reja y los huecos no se mueven.",
+      "lookFor": "Sigue las acanaladuras del bloque largo. Cambian de cuatro en la cara ancha a tres en la más estrecha. A la izquierda de la puerta se lee «Antiquari epigràfic · Castell de Sagunt». Mira la cuadrícula recta de las dos hojas, por fuera del marco de madera.",
+      "modelNote": "La planta sigue la huella del edificio en la cartografía. Las alturas, el acabado y la posición de las dos piezas exteriores interpretan imágenes y medidas de distintas fechas. Las hojas en retícula quedan hacia la plaza. Su ángulo, el grosor de sus barras y la colocación de las placas son aproximados; la marca superior no se transcribe. El paso virtual conserva su anchura y no confirma que la sala esté abierta. La vista de la plaza distingue la banda lisa y clara situada bajo la madera del alero. Su altura en la maqueta es orientativa; la cubierta y los huecos no se mueven.",
       "sourceIds": [
         "plan-director-2000",
         "foto-antiquarium-2022",
@@ -3168,7 +3168,20 @@
       ],
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/antiquarium-entrada-desde-plaza.webp",
+            "width": 1064,
+            "height": 854,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Referencias de 2017 y 2025 y montaje publicado en 2026",
+            "url": "https://s0.wklcdn.com/image_331/9933817/238883431/142115895.400x300.jpg",
+            "alt": "Antes y después de la puerta, de frente y en oblicuo: se sustituyen los rombos por una cuadrícula recta y se traslada el nombre a la placa de la izquierda.",
+            "caption": "Las hojas quedan a ambos lados del umbral, como en la fotografía de noviembre de 2025. El rótulo está en la placa blanca a la izquierda; el dintel no lleva un rótulo por encima. Ángulos, dimensiones y despiece aproximados.",
+            "adaptation": "Dos cámaras del modelo, comparadas con la misma luz. La foto original se enlaza, no se reproduce."
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Rótulo y reja desde la plaza (noviembre de 2025)",

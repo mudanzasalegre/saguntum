@@ -1,5 +1,5 @@
-// The iron pattern is an interpretation of the visible 2025 ironwork.
-// Leaves are parked open in the 3D itinerary; this is not physical access advice.
+// Photographic interpretation of the visible entrance, not a survey of
+// the hinges or an assertion that the real building can be entered today.
 const glyphs={
  A:['01110','10001','10001','11111','10001','10001','10001'],
  N:['10001','11001','11001','10101','10011','10011','10001'],
@@ -13,64 +13,75 @@ const glyphs={
  G:['01111','10000','10000','10011','10001','10001','01111'],
  F:['11111','10000','10000','11110','10000','10000','10000'],
  C:['01111','10000','10000','10000','10000','10000','01111'],
+ S:['01111','10000','10000','01110','00001','00001','11110'],
+ L:['10000','10000','10000','10000','10000','10000','11111'],
+ D:['11110','10001','10001','10001','10001','10001','11110'],
+ ' ':['00','00','00','00','00','00','00'],
 };
-const faces=[[0,1,2,3],[4,7,6,5],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]];
+const FACES=[[0,1,2,3],[4,7,6,5],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]];
+export const ANTIQUARIUM_ENTRANCE=Object.freeze({
+ reference:'Frank Rutas Senderismo, noviembre 2025; Zagales viajeros, publicación abril 2026',
+ panelWidth:.78,leafAlongW:Object.freeze([.743,.574]),leafOutsideV:Object.freeze([.135,.529]),
+ measuredAngles:false,physicalAccess:false
+});
 export function buildAntiquariumEntrance({box,solid,u,w,top}){
- const frameStart=.046,frameEnd=.774,fromY=.10,toY=top-.09,mid=(frameStart+frameEnd)/2;
- for(const side of [-1,1]){
-  const x=u+side*(w/2-.038),thick=.023,half=.010;
-  const bar=(y,v,h,d,k=.88)=>box('iron',x,y,v,thick,h,d,k);
-  function stroke(a,b,width=.019){
-   const [ay,av]=a,[by,bv]=b,dy=by-ay,dv=bv-av,L=Math.hypot(dy,dv);
-   if(L<.001)return;
-   const v=width*dy/(2*L),y=-width*dv/(2*L);
-   const p=[[ay+y,av+v],[by+y,bv+v],[by-y,bv-v],[ay-y,av-v]];
-   const vs=[x-half,x+half].flatMap(X=>p.map(([y,v])=>[X,y,v]));
-   solid('iron',vs,faces,.88);
+ const frameStart=.035,frameEnd=ANTIQUARIUM_ENTRANCE.panelWidth,fromY=.085,toY=top-.035;
+ for(const [i,side] of [-1,1].entries()){
+  const dx=side*ANTIQUARIUM_ENTRANCE.leafAlongW[i]/frameEnd;
+  const dz=-ANTIQUARIUM_ENTRANCE.leafOutsideV[i]/frameEnd;
+  const x=u+side*(w/2-.022),hingeV=-.085;
+  const point=(s,y,t)=>[x+dx*s-dz*t,y,hingeV+dz*s+dx*t];
+  function bar(kind,s0,s1,y0,y1,d,tint,t=0){
+   const ps=[t-d/2,t+d/2].flatMap(a=>[point(s0,y0,a),point(s1,y0,a),point(s1,y1,a),point(s0,y1,a)]);
+   solid(kind,ps,FACES,tint);
   }
-  function line(ps,width){for(let i=1;i<ps.length;i++)stroke(ps[i-1],ps[i],width);}
-  for(const v of [frameStart,frameEnd])bar((fromY+toY)/2,v,toY-fromY,.035);
-  for(const y of [fromY,.42,1.08,1.70,toY])bar(y,mid,.036,frameEnd-frameStart);
-  for(const v of [.175,.293,.527,.645]){
-   bar(1.37,v,1.85,.017,.89);
+  for(const s of [frameStart,frameEnd])bar('iron',s-.017,s+.017,fromY,toY,.034,.79);
+  for(const y of [fromY,.36,1.10,1.76,toY])bar('iron',frameStart,frameEnd,y-.015,y+.015,.033,.82);
+  // Long straight rods and the finer transverse grid, not ornamental scrolls.
+  for(const f of [.15,.28,.43,.58,.73,.87]){
+   const s=frameStart+(frameEnd-frameStart)*f;
+   bar('iron',s-.008,s+.008,fromY,toY,.019,.88);
   }
-  for(const y of [.66,1.43,1.97]){
-   const h=y>1.8?.17:.19;
-   line([[y-h,mid],[y,mid+.24],[y+h,mid],[y,mid-.24],[y-h,mid]],.022);
-   bar(y,mid,.30,.024);
+  for(const y of [.22,.52,.73,.93,1.31,1.52,1.98,2.14]){
+   if(y<toY-.025)bar('iron',frameStart,frameEnd,y-.008,y+.008,.017,.88);
   }
-  // The repeated scrolls read at close range but leave the opening free.
-  for(const s of [-1,1]){
-   const ps=[];
-   for(let i=0;i<10;i++){
-    const a=i/9*Math.PI*1.52;
-    ps.push([1.13+.14*Math.sin(a),mid+s*(.155+.095*Math.cos(a))]);
-   }
-   line(ps,.019);
-  }
+  bar('iron',frameEnd-.11,frameEnd-.015,1.00,1.16,.032,.72);
+  for(const y of [.32,top-.24])box('iron',x,y,hingeV,.046,.09,.049,.79);
  }
- const y=top+.51;
- box('sign-cream',u,y,-.066,.58,.243,.057,.95);
- for(const side of [-1,1])box('gallery-green',u+.263*side,y,-.097,.012,.014,.006,.84);
+ // Wood inside the surround is visible behind the iron leaves. Place it
+ // outside the modeled opening, keeping the sill and its clear width.
+ for(const side of [-1,1])box('gallery-timber',u+side*(w/2+.032),top/2,.006,.062,top,.09,.97);
+ box('gallery-timber',u,top+.033,.006,w+.126,.062,.09,1.04);
+}
+export function buildAntiquariumPlaques({box,u}){
+ // Source: same left-hand plaque in the 2017 and 2025 views. The small
+ // coloured tile above it is not legible; no logos or invented lettering.
+ const x=u+1.99,y=1.84;
+ box('sign-cream',x,y,-.066,.50,.66,.035,1.06);
+ for(const dx of [-.224,.224])for(const dy of [-.3,.3])box('iron',x+dx,y+dy,-.086,.014,.014,.006,.83);
+ box('sign-cream',x,2.40,-.060,.193,.257,.027,1.02);
+ box('sign-blue',x,2.43,-.075,.154,.134,.006,.78);
+ box('sign-blue',x,2.32,-.075,.154,.038,.006,.72);
+ box('sign-cream',x,2.478,-.079,.070,.022,.005,.99);
  function label(word,Y){
-  const pitch=.0102,h=.0104,chars=[...word],grid=chars.map(c=>glyphs[c==='À'?'A':c]),count=grid.reduce((a,g)=>a+g[0].length+1,-1);
-  // The outside viewer looks south: screen right is towards decreasing
-  // longitudinal u. Map every glyph column in that direction.
+  const pitch=.0072,h=.0083,chars=[...word],grid=chars.map(c=>glyphs[c==='À'?'A':c]),count=grid.reduce((a,g)=>a+g[0].length+1,-1);
+  // The exterior viewer sees the longitudinal axis reversed.
   let left=-count*pitch/2;
   for(const [i,g] of grid.entries()){
-   for(const [row,run] of g.entries()){
-    for(const found of run.matchAll(/1+/g)){
-     const n=found[0].length,start=found.index;
-     box('gallery-green',u-left-(start+n/2)*pitch,Y+(3-row)*h,-.097,n*pitch+.0004,h*.96,.005,.78);
-    }
+   for(const [row,run] of g.entries())for(const found of run.matchAll(/1+/g)){
+    const n=found[0].length,start=found.index;
+    box('panel-clay',x-left-(start+n/2)*pitch,Y+(3-row)*h,-.086,n*pitch+.0004,h*.96,.005,.73);
    }
    if(chars[i]==='À'){
-    box('gallery-green',u-left-1.6*pitch,Y+4.4*h,-.097,.009,.009,.005,.78);
-    box('gallery-green',u-left-2.3*pitch,Y+3.9*h,-.097,.009,.009,.005,.78);
+    box('panel-clay',x-left-1.6*pitch,Y+4.4*h,-.086,.007,.007,.005,.73);
+    box('panel-clay',x-left-2.3*pitch,Y+3.9*h,-.086,.007,.007,.005,.73);
    }
    left+=(g[0].length+1)*pitch;
   }
  }
- label('ANTIQUARI',y+.056);
- label('EPIGRÀFIC',y-.054);
+ label('ANTIQUARI',y+.211);
+ label('EPIGRÀFIC',y+.102);
+ label('CASTELL DE',y-.017);
+ label('SAGUNT',y-.124);
+ box('iron',x,y-.233,-.086,.135,.007,.006,.82);
 }
