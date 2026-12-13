@@ -2153,7 +2153,7 @@
         }
       ],
       "lookFor": "Desde la cávea, mira cómo las gradas bajas se encuentran con la plataforma lateral. Abre las fotos para distinguir la piedra del paso abovedado inferior y la gradería, sin confundir los dos niveles.",
-      "modelNote": "Se representa la relación entre el aditus y la plataforma lateral. Los acabados siguen la lectura del conjunto rehabilitado; no se añaden asientos ceremoniales ni mobiliario romano supuesto. «Acercar al detalle» ofrece un encuadre desde la cávea hacia ese encuentro; no traslada al visitante a la plataforma ni abre un paso nuevo.",
+      "modelNote": "Se representa la relación entre el aditus y la plataforma lateral. Los acabados siguen la lectura del conjunto rehabilitado; no se añaden asientos ceremoniales ni mobiliario romano supuesto. «Acercar al detalle» ofrece un encuadre desde la cávea hacia ese encuentro; no traslada al visitante a la plataforma ni abre un paso nuevo. El estudio interior reproduce lo visible en una toma de 2011: la bóveda, las dos caras de distinta fábrica y la luz al fondo. No asigna con seguridad un lado, ni representa la circulación o el estado tras las obras de 2024.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-grassi-1993",
@@ -2180,6 +2180,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/tribunalia-paso-lateral-2011-visores.webp",
+            "width": 1180,
+            "height": 624,
+            "kind": "diagram",
+            "alt": "Dos vistas de un paso estrecho bajo bóveda, con muro de hiladas finas a un lado y piedra irregular al otro.",
+            "caption": "Detalle interpretativo de la foto de 2011. El encuadre alto permite leer el intradós, no determina el lado del paso ni sus cotas actuales.",
+            "dateLabel": "Estudio del paso en 2011",
+            "author": "Saguntum Atlas vivo",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt,_arc_lateral_d%27acc%C3%A9s.JPG"
+          },
           {
             "src": "./assets/visitas/theatre/fotos/tribunalia-arco-sillares-joanbanjo.webp",
             "width": 1040,
@@ -2211,6 +2222,11 @@
         ],
         "archiveLinks": [
           {
+            "label": "Las obras de 2024 en accesos y vomitorios · IVC",
+            "url": "https://ivc.gva.es/es/escena/cultura-impulsa-la-ampliacion-del-aforo-del-teatro-romano-y-nuevas-mejoras-en-el-conjunto-monumental-de-sagunto",
+            "note": "El IVC recoge intervenciones posteriores a la toma de 2011, pero no identifica en esta nota la geometría ni el estado de ese paso concreto."
+          },
+          {
             "label": "Dónde se situaban las gradas sobre los aditus · lámina 7",
             "url": "https://revistas.um.es/car/article/download/68181/65651/283861#page=5",
             "note": "Hernández, López, Pascual y Aranegui (1993), p. 29. Texto y planta modular; no es un plano de circulación vigente."
@@ -2225,7 +2241,8 @@
             "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
             "note": "Ficha del proyecto de Grassi y Portaceli. Las fotos y los planos describen la intervención; no son un estado romano."
           }
-        ]
+        ],
+        "interiorStudy": "./assets/visitas/theatre/modelos/paso-lateral-2011.html"
       }
     },
     {

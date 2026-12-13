@@ -1,0 +1,129 @@
+import * as T from '../../../vendor/three.module.js';
+
+// A photographic study of the visible fragment. No survey or association
+// with an east/west access, exterior cadastral geometry or travel surface.
+const rand=n=>{const x=Math.sin(n*61.37+3.4)*43758.55;return x-Math.floor(x);};
+const mat=(color,p={})=>new T.MeshStandardMaterial({color,roughness:.89,...p});
+function fabric(mode){
+ const c=document.createElement('canvas');c.width=768;c.height=640;const g=c.getContext('2d');
+ const tones={
+  fine:[139,139,139,13,38,'#78787a'],block:[147,114,83,43,82,'#64513e'],
+  vault:[100,80,61,31,66,'#4c4137'],rubble:[153,122,91,65,112,'#6d5641']
+ };
+ const [R,G,B,h,w0,bg]=tones[mode];
+ g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
+ for(let row=0;row<c.height/h+1;row++){
+  let x=-30-(row%2)*w0/2,n=0;
+  while(x<c.width){
+   const k=n+++row*115,w=w0*(.59+rand(k+33)*.79),y=row*h+(rand(k+26)-.51)*h*(mode==='rubble'?.62:.17);
+   const v=rand(k+1)*45-22;
+   g.fillStyle=`rgb(${R+v},${G+v*.93},${B+v*.78})`;
+   if(mode==='rubble'){
+    g.beginPath();g.moveTo(x,y+.30*h);g.lineTo(x+.18*w,y+.07*h);g.lineTo(x+w*.78,y+.04*h);g.lineTo(x+w*.97,y+.42*h);g.lineTo(x+w*.72,y+.91*h);g.lineTo(x+w*.19,y+.89*h);g.fill();
+   }else{g.fillRect(x+1.35,y+1.8,w-2.6,h-3.1);}
+   g.fillStyle='rgba(236,218,191,.16)';g.fillRect(x+2,y+2,w-5,1.8);
+   x+=w;
+  }
+ }
+ for(let i=0;i<19000;i++){
+  const a=rand(i*3),b=rand(i*3+1),n=rand(i*3+2);
+  g.fillStyle=n<.5?'rgba(234,216,190,.19)':'rgba(42,33,26,.17)';g.fillRect(a*768,b*640,1+n*2.7,1+n*1.6);
+ }
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(mode==='fine'?1.68:1.28,1.0);return t;
+}
+function grit(){
+ const c=document.createElement('canvas');c.width=c.height=320;const g=c.getContext('2d');g.fillStyle='#68696c';g.fillRect(0,0,320,320);
+ for(let i=0;i<16000;i++){const n=rand(i+8);g.fillStyle=n<.52?'rgba(44,43,48,.48)':'rgba(175,167,155,.42)';g.fillRect(rand(i*2+21)*320,rand(i*3+17)*320,n*1.7+.3,n*1.2+.4);}
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3.2,7);return t;
+}
+export function buildLateralPassageStudy() {
+ const group=new T.Group(),bound=1.48,spring=2.40,R=1.48;
+ const tex=mode=>{const map=fabric(mode);return mat('#ffffff',{side:T.DoubleSide,map,bumpMap:map,bumpScale:mode==='fine'?.025:.043});};
+ const fine=tex('fine'),block=tex('block'),rub=tex('rubble'),vault=tex('vault');
+ const sill=mat('#a39782'),bright=mat('#998e7c'),f=grit(),floor=mat('#fff',{map:f,bumpMap:f,bumpScale:.035});
+ const box=(label,w,h,d,x,y,z,material)=>{
+  const o=new T.Mesh(new T.BoxGeometry(w,h,d),material);o.name=label;o.position.set(x,y,z);group.add(o);return o;
+ };
+ box('Firme continuo con árido',3.04,.10,10.48,0,-.055,-.85,floor);
+ box('Muro izquierdo: hiladas más finas',.18,4.78,10.10,-1.58,2.39,-1.27,fine);
+ box('Muro derecho: bloques cálidos más anchos',.17,2.57,10.10,1.57,1.285,-1.27,block);
+ box('Piedra irregular sobre el muro derecho',.17,1.97,10.10,1.60,3.55,-1.27,rub);
+ // Broken transition on the upper part of the near right wall, photographed.
+ const browns=['#756146','#a18865','#846c53','#938067','#b19674'].map(c=>mat(c));
+ for(let row=0;row<5;row++)for(let i=0;i<18;i++){
+  if(rand(i+row*18+15)<.21)continue;
+  const n=i+row*18,shape=new T.DodecahedronGeometry(.088+rand(n+8)*.098,0),o=new T.Mesh(shape,browns[n%5]);
+  o.name='Piedra rugosa junto al arranque';o.scale.set(.55+rand(n)*.37,1.18,.92);
+  o.position.set(1.471+rand(n+9)*.026,2.61+row*.239+(rand(n+34)-.5)*.11,.25-i*.29);
+  o.rotation.set(rand(n+13)*1.6,rand(n+17)*1.28,rand(n+25)*1.9);group.add(o);
+ }
+ const zA=.89,zB=-5.79;
+ const shell=(outer,r0,r1,fore,aft,m,name)=>{
+  const verts=[],uv=[],place=(a,z,r)=>[Math.cos(a)*r,spring+Math.sin(a)*r,z];
+  for(let i=0;i<38;i++){
+   const a=i/38*Math.PI,b=(i+1)/38*Math.PI;
+   if(outer)verts.push(...place(a,fore,r0),...place(b,fore,r0),...place(b,fore,r1),...place(a,fore,r0),...place(b,fore,r1),...place(a,fore,r1));
+   else verts.push(...place(a,fore,r0),...place(a,aft,r0),...place(b,aft,r0),...place(a,fore,r0),...place(b,aft,r0),...place(b,fore,r0));
+   if(outer)uv.push(i/38,0,(i+1)/38,0,(i+1)/38,1,i/38,0,(i+1)/38,1,i/38,1);
+   else uv.push(i/38,0,i/38,1,(i+1)/38,1,i/38,0,(i+1)/38,1,(i+1)/38,0);
+  }
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals();
+  const o=new T.Mesh(geo,m);o.name=name;group.add(o);
+ };
+ shell(false,R,0,zA,zB,vault,'Intradós abierto de la bóveda');
+ shell(true,R,R+.21,zA,zA,block,'Boca superior de la bóveda');
+ for(const side of [-1,1]){
+  const m=side===-1?sill:block;
+  box('Jamba clara en el tramo del arco',.105,2.40,.23,side*(bound-.03),1.2,-4.85,m);
+  box('Pequeño resalte que marca el arranque',.17,.085,.24,side*(bound-.05),2.39,-4.85,m);
+ }
+ box('Muro de fondo visible por la abertura, esquemático',4.04,1.62,.24,.1,.79,-7.21,rub);
+ box('Umbral de luz no navegable',3.5,.10,2.15,0,-.053,-6.43,bright);
+ // A small procedural backdrop for the glimpse outside, not mapped
+ // species, tree positions or a photograph-derived texture.
+ const canvas=document.createElement('canvas');canvas.width=400;canvas.height=380;
+ const paint=canvas.getContext('2d'),wash=paint.createLinearGradient(0,0,0,380);
+ wash.addColorStop(0,'#556763');wash.addColorStop(.9,'#7f8a73');paint.fillStyle=wash;paint.fillRect(0,0,400,380);
+ for(let i=0;i<4;i++){const x=44+i*108;paint.strokeStyle=i%2?'#47534a':'#5f6557';paint.lineWidth=7+i;paint.beginPath();paint.moveTo(x,380);paint.lineTo(x-25+(i%2)*18,140);paint.lineTo(x-31,0);paint.stroke();
+  paint.lineWidth=3.0;for(let j=0;j<4;j++){const y=250-j*49;paint.beginPath();paint.moveTo(x-15,y);paint.lineTo(x+36*(j%2?1:-1),y-37);paint.stroke();}
+ }
+ for(let i=0;i<1580;i++){const x=rand(i*3+33)*400,y=rand(i*3+91)*300,n=rand(i*3+22);if(y>146+43*Math.sin(x*.027)+91*n)continue;
+  paint.fillStyle=['#313e33','#3e4c3b','#49583f','#59664e','#44584a'][i%5];
+  paint.beginPath();paint.ellipse(x,y,1.8+n*7,1+n*3.2,n*3,0,Math.PI*2);paint.fill();
+ }
+ const leaves=new T.CanvasTexture(canvas);leaves.colorSpace=T.SRGBColorSpace;
+ const background=new T.Mesh(new T.PlaneGeometry(5,4.4),new T.MeshBasicMaterial({map:leaves}));background.name='Vegetación esquemática detrás de la abertura';background.position.set(0,2.52,-8.73);group.add(background);
+ const amb=new T.HemisphereLight('#e4e6ed','#92775c',1.72),sun=new T.DirectionalLight('#f7e6bf',1.50);sun.position.set(-5,9,-7);group.add(amb,sun);
+ const near=new T.PointLight('#d5e0ff',4.4,10,1.30);near.position.set(-.98,3.23,2.9);group.add(near);
+ const far=new T.PointLight('#fff0c8',9.5,9,1.42);far.position.set(.13,2.12,-6.63);group.add(far);
+ group.userData={year:2011,measured:false,georeferenced:false,navigable:false};
+ return group;
+}
+const el=s=>document.querySelector(s),views={
+ along:{eye:[.02,1.45,3.23],to:[-.08,1.75,-4.79],label:'A un lado se ven hiladas claras y más finas; al otro, bloques de tono cálido bajo la piedra irregular.'},
+ vault:{eye:[-.25,1.57,1.66],to:[.12,3.28,-2.14],label:'La mirada sube al intradós y a su encuentro con las dos fábricas, sin reconstruir el espesor de la bóveda.'}
+};
+function fallback(){
+ document.documentElement.classList.add('missing');el('#fallback').open=true;el('#caption').textContent='Debajo están los dos encuadres fijos del mismo modelo.';
+}
+function start(){
+ if(new URLSearchParams(location.search).get('vista')==='imagen'){fallback();return;}
+ const area=el('#scene'),renderer=new T.WebGLRenderer({antialias:true});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();});area.append(renderer.domElement);
+ const sc=new T.Scene();sc.background=new T.Color('#a7b3b0');sc.add(buildLateralPassageStudy());
+ let mode='along';
+ function draw(){
+  const {clientWidth:w,clientHeight:h}=area;if(!w||!h)return;
+  const {eye,to,label}=views[mode],a=w/h;
+  const c=new T.PerspectiveCamera(a<1.17?68:56,a,.04,66);
+  renderer.setSize(w,h,false);c.position.fromArray(eye);c.lookAt(...to);renderer.render(sc,c);
+  area.setAttribute('aria-label',label);
+ }
+ for(const b of document.querySelectorAll('[data-view]')){
+  b.disabled=false;
+  b.addEventListener('click',()=>{mode=b.dataset.view;for(const x of document.querySelectorAll('[data-view]'))x.setAttribute('aria-pressed',String(x===b));el('#caption').textContent=views[mode].label;draw();});
+ }
+ draw();new ResizeObserver(draw).observe(area);el('#fallback').open=false;
+}
+if(typeof document!=='undefined')try{start();}catch(e){fallback();}

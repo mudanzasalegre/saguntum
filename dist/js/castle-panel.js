@@ -22,8 +22,9 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
     Boolean(p.dateLabel && p.caption && safeUrl(p.url) !== '#' &&
       (p.kind === 'diagram' || (p.license && safeUrl(p.licenseUrl) !== '#')));
   const studyPath=gallery?.interiorStudy;
+  const theatreLateral=studyPath==='./assets/visitas/theatre/modelos/paso-lateral-2011.html';
   const almenaraInterior=studyPath==='./assets/visitas/castle/modelos/almenara-interior-2007.html';
-  const studyText=almenaraInterior ? 'Estancia fotografiada en 2007: revoco y vano bajo. Sin planta medida ni acceso desde el mapa.'
+  const studyText=theatreLateral ? 'Dos miradas virtuales a una galería fotografiada en 2011. No es un itinerario practicable.' : almenaraInterior ? 'Estancia fotografiada en 2007: revoco y vano bajo. Sin planta medida ni acceso desde el mapa.'
     : studyPath==='./assets/visitas/castle/modelos/nou-pilars.html'
     ? 'Vista de conjunto y encuadre bajo el arco, sin abrir el depósito en el mapa.'
     : studyPath==='./assets/visitas/castle/modelos/cisterna-sur-foro.html'
@@ -36,7 +37,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
             ? 'Cuatro encuadres: frente, boca y repisa, arco y arranques laterales. No reconstruye la cámara oculta ni abre un acceso.'
             : studyPath==='./assets/visitas/castle/modelos/basilica-puerta-oeste.html'
               ? 'Alzado, vista oblicua y la curva desaparecida a trazos. Sin sótanos reconstruidos ni acceso desde el mapa.' : '';
-  const studyTitle=almenaraInterior ? 'Ver el interior de Almenara fotografiado en 2007'
+  const studyTitle=theatreLateral ? 'Mirar el paso lateral desde dentro en 3D' : almenaraInterior ? 'Ver el interior de Almenara fotografiado en 2007'
     : studyPath==='./assets/visitas/castle/modelos/centro-visitantes-sala.html' ? 'Abrir el estudio 3D del Centro de Visitantes'
     : studyPath==='./assets/visitas/castle/modelos/horno-ciudadela.html' ? 'Abrir el estudio 3D del horno'
     : studyPath==='./assets/visitas/castle/modelos/basilica-puerta-oeste.html' ? 'Ver la puerta occidental en 3D' : 'Abrir el estudio 3D de la cisterna';
