@@ -2352,7 +2352,7 @@
         }
       ],
       "lookFor": "Observa la banda clara que gira bajo el pretil del baluarte y cómo se apoya el conjunto sobre la roca. Sigue después la muralla descendente de Tres Castellets y busca la cámara baja del nido de ametralladora próximo a Daoiz; el croquis de Fuentes documenta su acceso acodado. Distingue la cornisa continua de los sillares claros que giran en la esquina inmediatamente debajo.",
-      "modelNote": "Planta y posición se contrastan con ortofoto, cartografía y el plano municipal. El nido se representa a partir de su huella y croquis; su alzado es aproximado y no copia las torres de otros nidos del castillo. La muralla conserva quiebros y desniveles sin completar tramos desaparecidos. La cornisa sigue la traza que ya tenía el muro. Su sección y su vuelo son interpretaciones de la fotografía, no medidas. Bajo la cornisa, la esquina noreste muestra las hiladas de sillares grandes en las dos caras fotografiadas. El despiece y el resalte son orientativos. No se rectifica la curva de la muralla a partir de una sola vista oblicua.",
+      "modelNote": "Planta y posición se contrastan con ortofoto, cartografía y el plano municipal. El nido se representa a partir de su huella y croquis; su alzado es aproximado y no copia las torres de otros nidos del castillo. La muralla conserva quiebros y desniveles sin completar tramos desaparecidos. La cornisa sigue la traza que ya tenía el muro. Su sección y su vuelo son interpretaciones de la fotografía, no medidas. Bajo la cornisa, la esquina noreste muestra las hiladas de sillares grandes en las dos caras fotografiadas. El despiece y el resalte son orientativos. No se rectifica la curva de la muralla a partir de una sola vista oblicua. En el baluarte, el contraste del vuelo de 1988 y la foto posterior permite distinguir el remate más pardo sobre la cornisa clara, sin cambiar alturas, huecos ni coronación.",
       "sourceIds": [
         "foto-ricsol-2022",
         "plan-director-2000",
@@ -2370,6 +2370,11 @@
       "gallery": {
         "variant": "phototheque-v1",
         "archiveLinks": [
+          {
+            "label": "Baluarte desde el aire en el vuelo de RTVE de 1988 · 0:09",
+            "url": "https://www.youtube.com/watch?v=O_4Gn-ZSCnI&t=9s",
+            "note": "RTVE, emisión del 6 de marzo de 1988; extracto del Centro Arqueológico Saguntino. La vuelta de la cornisa y el pretil sobre el cortado identifican el saliente noreste. No permite medir las juntas ni fechar el remate arqueológico."
+          },
           {
             "label": "Ver la cornisa en la esquina del baluarte",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-21.jpg",
@@ -2392,6 +2397,17 @@
           }
         ],
         "photos": [
+          {
+            "src": "./assets/visitas/castle/fotos/almenara-baluarte-coronacion-visores.webp",
+            "width": 1200,
+            "height": 710,
+            "kind": "diagram",
+            "dateLabel": "Diciembre de 2026 · comparación en la maqueta",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Vista exterior del baluarte. En la maqueta las piezas de coronación adquieren tonos pardos irregulares y se separan de la banda clara inferior, sin cambiar la silueta.",
+            "caption": "El pretil irregular se distingue de la cornisa continua y clara. Las fotos y el vuelo orientan el acabado, no la fecha, la altura o el número de piedras.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-baluarte-coronacion-rtve.md"
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/almenara-baluarte-sillares-visores.webp",

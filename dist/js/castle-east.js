@@ -3,7 +3,7 @@ import {ALMENARA_RENDER,almenaraRenderOnCourtFace} from './castle-almenara-north
 // Eastern enclosure: surviving fabric, hand-registered to current OSM/PNOA.
 // Vertical sections, material weathering and minor fragments are interpretive.
 // No lost roofs, palace or complete historical buildings are restituted here.
-import {appendAlmenaraCornice} from './castle-almenara-cornice.js';
+import {appendAlmenaraCornice,appendAlmenaraBastionCrown} from './castle-almenara-cornice.js';
 import {EAST_PLAN_FEATURES,EAST_ROUTE_DEFS} from './castle-east-layout.js';
 import {polygonDistance,pointInPolygon} from './urban-surface.js';
 import {buildEastRock} from './castle-east-rock.js';
@@ -135,14 +135,14 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
    const count=Math.max(0,Math.floor(l/spacing));
    for(let j=0;j<count;j++){
     const p=point(a,b,(j+.5)/count),base=crown(p)-.025;
-    if(bastion)batch.box(key(id),p.x,base+height/2,p.z,width,height,thickness,yaw,.96);
+    if(bastion)appendAlmenaraBastionCrown({batch,stone:key(id),cap:key(id,'worn-ashlar'),p,base,width,height,thickness,yaw});
     else{
      const slit=.145,w=(width-slit)/2;
      for(const sign of[-1,1])batch.box(key(id,'east-render'),p.x+dx*sign*(slit+w)/2,base+height/2,p.z+dz*sign*(slit+w)/2,w,height,thickness,yaw,.97);
      batch.box(key(id,'east-render'),p.x,base+.20,p.z,slit,.40,thickness,yaw,.98);
      batch.box(key(id,'east-render'),p.x,base+height-.18,p.z,slit,.36,thickness,yaw,.98);
     }
-    batch.box(key(id,'worn-ashlar'),p.x,base+height+.025,p.z,width+.045,.05,thickness+.045,yaw,.9);
+    if(!bastion)batch.box(key(id,'worn-ashlar'),p.x,base+height+.025,p.z,width+.045,.05,thickness+.045,yaw,.9);
    }
   }
  }

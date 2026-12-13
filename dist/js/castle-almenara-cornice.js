@@ -45,3 +45,23 @@ export function appendAlmenaraCornice(runs,outline,raw){
  }
  return {segments:seg.length,triangles,lengthM,measured:false};
 }
+
+
+// The rough crowning blocks stand out against the pale continuous cornice in
+// the archival flyover and the later ground photograph. Keep both original
+// boxes, all their normals/UVs and the full parapet profile; colour only.
+export function appendAlmenaraBastionCrown({batch,stone,cap,p,base,width,height,thickness,yaw}){
+ function box(key,y,w,h,d,tone,isCap){
+  const first=batch.parts.get(key)?.c.length||0;
+  batch.box(key,p.x,y,p.z,w,h,d,yaw,tone);
+  const a=batch.parts.get(key);if(!a)return;
+  for(let i=first;i<a.c.length;i+=3){
+   const x=a.p[i],z=a.p[i+2],h=a.p[i+1];
+   const spatial=.5+.5*Math.sin(x*2.7+z*2.9+h*.7)*Math.sin(z*1.6-x*1.5);
+   const v=(isCap?.78:.87)+spatial*(isCap?.16:.13);
+   a.c[i]*=v;a.c[i+1]*=v*.976;a.c[i+2]*=v*.920;
+  }
+ }
+ box(stone,base+height/2,width,height,thickness,.96,false);
+ box(cap,base+height+.025,width+.045,.05,thickness+.045,.90,true);
+}
