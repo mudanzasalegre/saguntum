@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasarela de Estudiantes · Saguntum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102527;color:#f5ead7;font:16px/1.5 system-ui}
+main{width:min(100%,74rem);margin:auto;padding:clamp(14px,4vw,36px)}h1{font-size:clamp(1.55rem,4vw,2.4rem);line-height:1.13;margin:6px 0}
+p{margin:.48rem 0;color:#d9e3db}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:#ebc895;font-size:.81rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:#f9ecd4;background:#1f3639;border:1px solid #718481;border-radius:6px;padding:.52rem .8rem}
+button[aria-pressed=true]{background:#e8c38b;color:#162721;border-color:#e8c38b}a{color:#f3d09d}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#scene{width:100%;height:clamp(260px,53vh,516px);background:#253738;border:1px solid #557270;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}.fallback{display:block;max-width:100%;height:auto}.missing #scene,.missing .controls{display:none}
+</style>
+<main><div class="eyebrow">Saguntum · Castillo · Plaza de Estudiantes</div>
+<h1>La pasarela junto a la muralla</h1>
+<p>La foto de 2025 distingue la rejilla gris del suelo y la baranda rojiza que gira a su lado. Este detalle 3D permite mirar el tramo sin recrear el recorrido ni señalar un acceso abierto.</p>
+<div class="controls" role="group" aria-label="Encuadres del estudio">
+<button type="button" data-view="along" aria-pressed="true" disabled>Sobre la rejilla</button>
+<button type="button" data-view="above" aria-pressed="false" disabled>Ver el quiebro desde arriba</button>
+</div>
+<div id="scene" role="img" aria-label="Rejilla de cuadros grises entre la muralla y la baranda rojiza"></div>
+<p id="caption" aria-live="polite">La malla deja ver el fondo entre las barras; la baranda queda en el borde exterior y el muro al lado contrario.</p>
+<details id="fallback" open><summary>Ver las dos vistas sin 3D</summary>
+<img class="fallback" src="../fotos/estudiantes-pasarela-2025-visores.webp" width="1180" height="624" alt="Dos vistas interpretativas de la rejilla, el cambio de dirección de la baranda y los estratos de piedra al lado.">
+</details>
+<p>El ancho, la malla, los postes y el quiebro se interpretan. No se dispone aquí de cotas ejecutadas, de la estructura bajo el tablero ni de una comprobación de la pendiente o del acceso actual.</p>
+<p><a href="https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=14" target="_blank" rel="noopener noreferrer">Ver la foto de Miguel Aparici · CASVA 7, p. 14, arriba a la derecha</a></p>
+</main><script type="module" src="./estudiantes-pasarela-2025.js"></script></html>

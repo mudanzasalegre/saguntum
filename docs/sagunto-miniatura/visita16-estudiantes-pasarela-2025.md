@@ -1,0 +1,9 @@
+# Visita 16 · La pasarela fotografiada junto a la muralla de Estudiantes
+
+**Parada:** Estudiantes: el acceso antiguo. Este estudio 3D separa la pasarela exterior del antiguo acceso por Armas y del fragmento de la sala de exposiciones. Puede mirarse al ras y desde arriba, con alternativa fija. Es un tramo interpretativo fuera de la navegación, no una rampa transitable añadida al mapa.
+
+En la [fotografía superior derecha de Miguel Aparici Navarro](https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=14), CASVA 7, p. 14 (2025), se ve la rejilla gris formada por barras en dos direcciones. La baranda rojiza cambia de dirección a su lado; al otro lado se ve una fábrica de piedra de escala heterogénea. La foto superior izquierda de esa página muestra otro umbral, el tradicional. El texto institucional publicado con [la apertura de 2022](https://www.europapress.es/comunitat-valenciana/noticia-centro-visitantes-castillo-sagunto-abre-puertas-publico-20220413182350.html) también distingue la entrada recuperada del paso de Armas, pero no acredita cuál se utiliza hoy.
+
+En la maqueta se aprecian las aberturas de la rejilla entre las barras y la alineación del pasamanos. El número de barras y postes, su ancho, el ángulo y la altura del modelado son orientativos. No se repone un portal, una estructura portante por debajo, una cota ni la pendiente real. La lámina de proyecto reproducida en [ARCHÉ, fig. 9](https://files.core.ac.uk/download/pdf/14018562.pdf#page=8) pertenece a un ejercicio académico sobre el entorno y no se toma por un plano de obra ejecutada. La panorámica de julio de 2017 disponible en Google Maps se consultó sólo para orientación de la plaza; no ha aportado geometría, imágenes ni textura al modelo.
+
+![Vista al ras de la rejilla y vista alta del quiebro, en el estudio 3D](../../dist/assets/visitas/castle/fotos/estudiantes-pasarela-2025-visores.webp)
