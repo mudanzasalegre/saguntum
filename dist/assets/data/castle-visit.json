@@ -3221,7 +3221,7 @@
         },
         {
           "title": "Un nombre en la cara superior",
-          "text": "El cipo de Yehudah ben Reba es de caliza azul de Sagunto. Se conservan dos fragmentos separados. En la cara superior se grabó el epitafio en hebreo y en uno de los frentes se añadió después una inscripción latina.",
+          "text": "El cipo de Yehudah ben Reba es de caliza azul de Sagunto. Se conservan dos fragmentos separados. En la cara superior se grabó el epitafio en hebreo y en uno de los frentes se añadió después una inscripción latina. Corell midió 43 y 103 cm en los dos fragmentos conservados: el corto mantiene la fractura y en el largo se serró esa cara.",
           "sourceIds": [
             "antiquarium-corell-hebreo",
             "antiquarium-sefarad"
@@ -3245,8 +3245,8 @@
           "confidence": "interpretive"
         }
       ],
-      "lookFor": "Compara el perfil en lomo de las piezas más enteras con el fragmento corto. El croquis de Roca permite seguir los bordes y reconocer la cara retallada.",
-      "modelNote": "La reconstrucción aproxima los perfiles conservados y la hilera central que se ve en la sala. La atribución individual de las piezas sigue el grado de certeza de las fuentes.",
+      "lookFor": "Compara el perfil en lomo de las piezas más enteras con el fragmento corto. El croquis de Roca permite seguir los bordes y reconocer la cara retallada. En la pieza de Yehudah ben Reba, mira los extremos que se enfrentan: la rotura del fragmento corto no encaja en el corte plano del largo.",
+      "modelNote": "La reconstrucción aproxima los perfiles conservados y la hilera central que se ve en la sala. La atribución individual de las piezas sigue el grado de certeza de las fuentes. El fragmento corto de Yehudah ben Reba conserva la rotura irregular. El extremo enfrentado del largo es plano porque fue serrado. Las facetas de la maqueta son orientativas; no se juntan las piezas ni se completa el texto perdido.",
       "sourceIds": [
         "antiquarium-sefarad",
         "antiquarium-lapidas-roca",
@@ -3271,25 +3271,50 @@
         }
       ],
       "gallery": {
-        "title": "El epitafio en un grabado de 1852",
-        "author": "Conde de Lumiares",
-        "authorUrl": "https://www.cervantesvirtual.com/obra/inscripciones-y-antiguedades-del-reino-de-valencia/",
-        "creditPrefix": "Grabado del",
-        "license": "Dominio público",
-        "licenseUrl": "https://www.cervantesvirtual.com/obra/inscripciones-y-antiguedades-del-reino-de-valencia/",
-        "adaptation": "Recorte de la figura 195, lámina XXII.",
+        "variant": "phototheque-v1",
         "photos": [
           {
-            "src": "./assets/antiquarium/yehuda-lumiares-1852.webp",
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/yehudah-fractura-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-antiquarium-yehudah-fractura.md",
+            "alt": "Comparativa de las dos piezas de Yehudah ben Reba: frente irregular en el fragmento corto y corte plano en el largo.",
+            "caption": "El cipo se conserva en dos fragmentos. La maqueta distingue la rotura irregular del corto y el corte plano del largo. No repone la parte perdida ni las letras que faltan."
+          },
+          {
+            "kind": "archive",
+            "src": "./assets/visitas/castle/fotos/yehuda-lumiares-1852.webp",
             "width": 710,
             "height": 190,
+            "dateLabel": "Edición de 1852",
+            "author": "Conde de Lumiares",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2023/10/INSCRIPCIONES-Y-ANTIGUEDADES-MORVEDRE.pdf#page=33",
             "alt": "Dibujo histórico de las líneas hebreas de la inscripción de Yehudá ben Reba.",
             "caption": "El dibujo permite comparar las letras recogidas en la edición de 1852 con los fragmentos conservados.",
-            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2023/10/INSCRIPCIONES-Y-ANTIGUEDADES-MORVEDRE.pdf#page=33",
-            "sourceLabel": "Consultar la lámina completa"
+            "license": "Dominio público",
+            "licenseUrl": "https://www.cervantesvirtual.com/obra/inscripciones-y-antiguedades-del-reino-de-valencia/",
+            "adaptation": "Recorte de la figura 195, lámina XXII."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Las medidas y la diferencia entre la fractura y el corte · Corell, p. 84",
+            "url": "https://revistaseug.ugr.es/index.php/meahhebreo/article/download/12838/11061/0#page=2",
+            "note": "La nota 2 distingue las dos superficies. Los anchos de 43 y 103 cm son fragmentarios."
+          },
+          {
+            "label": "Ver la foto de la inscripción conservada · Corell, p. 96",
+            "url": "https://revistaseug.ugr.es/index.php/meahhebreo/article/download/12838/11061/0#page=14",
+            "note": "Fotos publicadas en 1994, sin fecha de toma indicada. Muestran las letras y la moldura; no se usan como texturas ni como modelo de la fractura."
+          },
+          {
+            "label": "Contrastar la rotura en el croquis de las cuatro lápidas",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/361_06_grafitos_en_la_muralla.pdf#page=4",
+            "note": "Facundo Roca Ribelles, ARSE 40 (2006), p. 68. El dibujo no mide la profundidad de cada faceta."
+          },
           {
             "label": "La hilera central de los túmulos · guía de 2023",
             "url": "https://caminosdesefarad.com/wp-content/uploads/2023/05/Sagunto-Portugues.pdf#page=16",

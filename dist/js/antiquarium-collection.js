@@ -1,3 +1,4 @@
+import {appendYehudahFragment} from './antiquarium-yehudah-fracture.js';
 import {ShapeUtils, Vector2} from 'three';
 
 // The display arrangement follows the photographed hall in Caminos de Sefarad,
@@ -153,13 +154,7 @@ export function buildAntiquariumCollection({box, solid, cylinder, length, widthA
     [-.147,.482],[-.16,.455],[-.159,.423],[-.145,.395],[-.14,.367],[-.159,.33]];
   const profileTris=ShapeUtils.triangulateShape(crossSection.map(([v,y])=>new Vector2(v,y)),[]);
   for(const [start,size,broken] of [[leftEnd,.43,true],[leftEnd+.43+gap,1.03,false]]){
-    const vertices=[],n=crossSection.length;
-    for(const end of [0,1])for(const [v,y] of crossSection){
-      const damage=broken&&end===1 ? .064*(1-y/.53)*(.63+.35*v/.175) : 0;
-      vertices.push([start+size*end-damage,table+y,yt.v+v]);
-    }
-    const sides=crossSection.map((_,j)=>[j,(j+1)%n,(j+1)%n+n,j+n]);
-    solid(limestone,vertices,[...profileTris,...profileTris.map(([a,b,c])=>[c+n,b+n,a+n]),...sides],.82);
+    appendYehudahFragment({solid,material:limestone,start,size,v:yt.v,y:table,profile:crossSection,tris:profileTris,broken});
     const surfacePoint=(x,y)=>[start+x,table+.5315,yt.v+y];
     stroke(surfacePoint,[.025,.080],[size-.026,.080],.004,limestone,.68);
     stroke(surfacePoint,[.025,-.081],[size-.026,-.081],.004,limestone,.68);
