@@ -1,3 +1,4 @@
+import {RIGHT_DISPLAY,appendRightScenicDisplay} from './theatre-scenic-display-right.js';
 import {appendWestScenicTubes} from './theatre-west-scenic-tubes.js';
 import {appendTheatreOrchestraGrates} from './theatre-orchestra-grates.js';
 import {appendMediaCaveaRadialPickets} from './theatre-media-radial-rail.js';
@@ -779,10 +780,12 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   {x:-19.3,y:10.95,pieces:[[-2.1,.22,1.05,.63],[-.8,.52,.77,.87],[.3,.10,1.15,.58],[1.7,.36,.88,.72],[-1.4,1.48,.58,.62]]},
   {x:-7.2,y:10.95,pieces:[[-1.55,.12,.86,.61],[-.25,.25,.68,.82],[1.15,.06,1.0,.56]]},
   {x:5.5,y:10.9,pieces:[[-1.5,.20,.82,.68],[-.25,.12,1.05,.57],[1.15,.34,.74,.88]]},
-  {x:17.5,y:11.1,pieces:[[-2.55,.17,1.1,.72],[-1.15,.20,1.22,.66],[.35,.06,1.35,.62],[1.95,.40,1.05,.84],[-2.0,1.22,.64,.63],[.1,1.18,1.1,.54]]}
+  RIGHT_DISPLAY
  ];
  const fragmentKey=K('fragmentos','interpretation','limestone');let fragmentIndex=0;
- for(const g of displayGroups)for(const[dx,dy,w,h]of g.pieces){
+ for(const g of displayGroups){
+  if(g.rightPanel){appendRightScenicDisplay(b,fragmentKey);fragmentIndex+=g.pieces.length;continue;}
+  for(const[dx,dy,w,h]of g.pieces){
   const x=g.x+dx,y=g.y+dy,seed=fragmentIndex++,back=-17.97,front=back+.16+noise(seed)*.12,p=[];
   const shape=[[-w*.5,-h*.42],[w*.42,-h*.5],[w*.5,h*.32],[w*.29,h*.5],[-w*.45,h*.44]];
   for(let i=0;i<shape.length;i++){
@@ -791,6 +794,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
    quad(p,[x+a[0],y+a[1],back],[x+z[0],y+z[1],back],[x+z[0],y+z[1],front],[x+a[0],y+a[1],front]);
   }
   b.raw(fragmentKey,p,.84+noise(seed+57)*.13);
+  }
  }
  qa.rehabilitation.antiquarium={source:'teatro-casa-arquitectura',wallGroups:displayGroups.map(g=>({center:[g.x,g.y,-17.97],pieces:g.pieces.length})),wallPieces:fragmentIndex,columns:2,anastylosis:{...anastylosis,sources:['teatro-foto-frons-2011-joanbanjo','teatro-foto-frons-detalle-2011-joanbanjo','teatro-foto-frons-anastilosis-2011-dorieo'],relativeLevels:true,asBuiltSurvey:false},representation:'Photographic reading of a stage column mounting with approximate dimensions, and simpler silhouettes for the remaining fragments; no reconstructed inscriptions or carving.'};
  // A broad, pale, shallowly inclined canopy shelters the timber stage. The
