@@ -17,7 +17,7 @@ export function splitEastScenicHorizontal(e,x,z,width,depth,visit){
  const piece=(a,b,c,d)=>{if(b-a>.001&&d-c>.001)visit((a+b)/2,(c+d)/2,b-a,d-c);};
  piece(x0,cutX,z0,z1);piece(cutX,x1,z0,low);piece(cutX,x1,high,z1);
 }
-export function appendEastScenicSlot(THREE,batch,{slot:e,key,metal,deck,y0,y1,wall,cap}){
+export function appendEastScenicSlot(THREE,batch,{slot:e,key,metal,deck,stone,y0,y1,wall,cap}){
  const {fa,back,outer,left,right,ends:[z0,z1],levels}=e;
  const openings=[{z:z1-(z1-z0)*.28,width:.85,bottom:9.8,height:1.2},{z:z1-(z1-z0)*.7,width:.75,bottom:15.8,height:.85}];
  for(const [a,b] of [[z0,right],[left,z1]]){
@@ -34,6 +34,45 @@ export function appendEastScenicSlot(THREE,batch,{slot:e,key,metal,deck,y0,y1,wa
   openings:levels.map(y=>({x:-.06,width:.68,bottom:y,height:1.75}))});
  for(const y of levels)batch.box(key,back+depth/2-.06,y+.875,left+.224,.68,1.75,.026,0,.62);
  cap(back-.15,mid,.30,span);cap(back+depth/2,right-.12,depth,.24);cap(back+depth/2,left+.12,depth,.24);
+ // Remnant of rough masonry below the lower bridge, against the south
+ // reveal. Chen Hao's two views show a rounded break on that side and
+ // a short return onto the rear plane. The individual stones and depth
+ // are interpretive; leave the second side and all the openings untouched.
+ if(stone){
+  const upper=[1.02,1.10,1.20,1.24,1.27,1.35,1.39,1.41,1.42,1.45,1.47,1.44,1.41,1.37,1.30,1.23,1.13,1.02];
+  const r=(i,j)=>{const a=Math.sin(i*53.17+j*117.81+4.21)*43181.83;return a-Math.floor(a);};
+  const chip=(x,y,z,dx,dy,dz,i,j,tone)=>{
+   const rx=dx/2,rz=dz/2,bevel=Math.min(dx,dz)*(.17+.16*r(i+2,j));
+   const base=[[-rx+bevel,-rz],[rx-bevel,-rz],[rx,-rz+bevel],[rx,rz-bevel],
+    [rx-bevel,rz],[-rx+bevel,rz],[-rx,rz-bevel],[-rx,-rz+bevel]];
+   const ang=(r(i,j+13)-.5)*.51,c=Math.cos(ang),s=Math.sin(ang);
+   const v=(q,k,top)=>[x+(q[0]*c-q[1]*s)*(top?.92:1),y+(top?1:-1)*dy*(.44+.07*r(i+k,j+33)),z+(q[0]*s+q[1]*c)*(top?.92:1)];
+   const a=base.map((q,k)=>v(q,k,false)),b=base.map((q,k)=>v(q,k,true)),out=[];
+   const tri=(a,b,c)=>out.push(...a,...b,...c);
+   for(let k=0;k<8;k++){const n=(k+1)%8;tri(a[k],b[k],b[n]);tri(a[k],b[n],a[n]);}
+   for(let k=1;k<7;k++){tri(b[0],b[k+1],b[k]);tri(a[0],a[k],a[k+1]);}
+   batch.raw(stone,out,tone);
+  };
+  const courses=(lengths,bend)=>{
+   for(let j=0;j<lengths.length;j++){
+    const y=y0+.115+j*.228,span=lengths[j];
+    const depth=.069+(j%3)*.008;
+    if(bend)batch.box(stone,back+.20*depth,y,left-span/2,.100+depth,.230,span-.075,0,.62);
+    else batch.box(stone,back+span/2,y,left-.20*depth,span-.075,.230,.100+depth,0,.65);
+    for(let i=0,u=.02;u<span-.055;i++){
+     const v=Math.min(span,u+.115+r(i,j)*.19),size=v-u-.021;
+     if(size>.04){
+      const offset=(u+v)/2,depth=.142+r(i+37,j)*.087,hh=.189+r(i+9,j)*.031,tone=.71+r(i+88,j)*.21;
+      if(bend)chip(back+.4*depth,y,left-offset,depth,hh,size,i,j,tone);
+      else chip(back+offset,y,left-.39*depth,size,hh,depth,i,j,tone);
+     }
+     u=v;
+    }
+   }
+  };
+  courses(upper,false);
+  courses([1.05,1.10,1.12,1.07,1.04,1.02,.92,.78,.62,.44,.28],true);
+ }
  const beam=(A,B,w)=>{
   const a=new THREE.Vector3(...A),v=new THREE.Vector3(...B).sub(a),L=v.length();
   const g=new THREE.BoxGeometry(w,L,w),m=new THREE.Matrix4().compose(a.addScaledVector(v,.5),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize()),new THREE.Vector3(1,1,1));

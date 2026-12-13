@@ -1,0 +1,7 @@
+# Teatro · el fragmento de piedra bajo las pasarelas orientales
+
+El [alzado este de Manuel Portaceli y Giorgio Grassi](https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/be8470e7-ea04-4b69-acc6-0d0ad4f0222b.jpg) marca una fábrica irregular en la parte baja del entrante. Las dos vistas de Chen Hao, [desde la base](https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6346.jpg) y [desde la ladera](https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6422-%E5%89%AF%E6%9C%AC.jpg), publicadas en marzo de 2023, permiten distinguirla del ladrillo nuevo: la piedra sobresale junto a un retorno y desaparece en la sombra del fondo. La fecha exacta de toma no está confirmada. Se enlazan las fotos sin copiarlas.
+
+El modelo actual añade la silueta irregular y la textura en relieve en la cara del retorno y en un tramo corto del fondo. Se han aproximado las piezas y su resalte; los documentos no permiten reconstruir el grosor ni atribuir todo el paño a una fase concreta. No se continúa por el otro lado, no se añade una ruina exenta y se conservan ambos tableros, sus apoyos, las puertas, el nivel del suelo, el itinerario y el selector anterior a la reforma.
+
+[Comparativa Atlas y Simulador](../../dist/assets/visitas/theatre/fotos/fabrica-entrante-este-visores.webp), en la parada «Los laterales: basílicas y cuerpos de escena». No publicado en el Site.
