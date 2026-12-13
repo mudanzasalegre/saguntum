@@ -1,3 +1,4 @@
+import {legacyEastPortalGrade} from './theatre-pre-reform-east-foot.js';
 import {createLegacyMuseumGrove} from './theatre-pre-reform-museum-grove.js';
 import {theatreSectionDView} from './theatre-pre-reform-section-d.js';
 import {theatreDrainagePlanView} from './theatre-pre-reform-drainage.js';
@@ -44,7 +45,7 @@ function historicSurroundingGrade(x,z,raw){
 }
 export const LEGACY_ORCHESTRA_GROUND_JOIN=Object.freeze({margin:1.55,clearance:.13});
 export function localPreReformTerrain(x,z,raw){
- const existing=legacyWestPortalGrade(x,z,historicSurroundingGrade(x,z,raw));
+ const existing=legacyEastPortalGrade(x,z,legacyWestPortalGrade(x,z,historicSurroundingGrade(x,z,raw)));
  if(x< -16.3||x>16.3||z< -10.3||z>10.2)return existing;
  const {margin,clearance}=LEGACY_ORCHESTRA_GROUND_JOIN,d=edgeDistance(x,z,LEGACY_ORCHESTRA_OUTLINE);
  if(d>=margin)return existing;

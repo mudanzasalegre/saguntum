@@ -1,4 +1,5 @@
 import * as T from '../assets/vendor/three.core.js';
+import {createLegacyEastPortalCheek,LEGACY_EAST_CHEEK} from './theatre-pre-reform-east-foot.js';
 
 // Read openings in Almagro's AA-013_09, section C, calibrated on its
 // graphical scale. x = theatre transverse axis. y = historical orchestra.
@@ -326,6 +327,7 @@ export function createPreReformTheatrePortals(){
   m.userData={historicalEra:'before-1990',scope:'portal-elevation-prototype',physicalAccess:false,eastFabric:east?'qualitative repair reading':null,westFabric:east?null:'Almagro plate V lower photograph and Arquitectura 263 p. 28; qualitative',westCrown:east?null:'Almagro AA-013_09, section C, approximate relative envelope'};
   g.add(m);
   if(p.x>0)g.add(createLegacyWestPortalFooting(p,stone));
+  if(p.x===LEGACY_EAST_CHEEK.bay)g.add(createLegacyEastPortalCheek(p,stone));
   makeWedges(p.x,p.clearWidth,p.spring,p.head,.70,11,front,p.id);
   if(n){
    makeWedges(n.x,n.w,n.spring,n.head,.23,7,front,p.id+' · vano superior');

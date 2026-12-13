@@ -2923,6 +2923,17 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-aditus-oeste-pie-preobra.md",
             "alt": "Antes y después del pie de la jamba occidental: dos resaltes de piedra junto al vano, sin estrecharlo.",
             "caption": "Maqueta anterior a la reforma: dos resaltes bajos al pie de la jamba. El entorno de contacto se aproxima a la sección y la foto; no es una medición ni un recorrido."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/aditus-este-jamba-preobra.webp",
+            "width": 1072,
+            "height": 724,
+            "dateLabel": "13 de diciembre de 2026 · comparación del modelo histórico",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-aditus-este-jamba-preobra.md",
+            "alt": "Comparación con el mismo encuadre del aditus este anterior a la reforma: la jamba junto al arco interior gana un cuerpo saliente con pie de piedra más claro.",
+            "caption": "El frente plano gana el cuerpo saliente y su zócalo de dos hiladas. Se conserva libre el arco interior y no se cambia el acceso oriental exterior. Vuelo y cotas interpretados: no es una escalera visitable."
           }
         ],
         "archiveLinks": [
@@ -2949,7 +2960,17 @@
           {
             "label": "Distinguir el lado oeste del este · fotografías del levantamiento publicado en 1979",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20",
-            "note": "Antonio Almagro Gorbea, lámina V. Fotografía occidental abajo; arriba, el aditus este. El encuadre del oeste corta parte del pie de la jamba."
+            "note": "Antonio Almagro Gorbea, lámina V. Arriba, el aditus este con su jamba saliente y pie claro; abajo, el occidental, distinto. Publicación de 1979, sin fecha exacta de toma."
+          },
+          {
+            "label": "Planta del Teatro antes de la reforma · lado oriental",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_02",
+            "note": "Antonio Almagro Gorbea, 1979, Real Academia de Bellas Artes de San Fernando. Sitúa los dos pasos orientales; no mide el despiece de su fábrica."
+          },
+          {
+            "label": "El pie de la jamba oriental desde la grada · postal circulada en 1976",
+            "url": "https://www.andreas-praefcke.de/carthalia/europe/e_sagunto_teatroromano.htm",
+            "note": "García Garrabella y Cía., n.º 1 (última imagen). El archivo de Andreas Praefcke registra el envío en 1976. El encuadre confirma el saliente junto al paso, no sus cotas ni la fecha de toma."
           }
         ]
       }
