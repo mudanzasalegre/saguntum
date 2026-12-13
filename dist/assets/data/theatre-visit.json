@@ -2087,7 +2087,7 @@
         }
       ],
       "lookFor": "Distingue la tarima, las tres curvas bajas del frente y la madera visible bajo la cubierta. Desde arriba se aprecia la pendiente de su superficie clara.",
-      "modelNote": "El modelo representa la tarima y cubierta contemporáneas. El proyecto usa +1,20 para el escenario respecto a su datum; esta cota no demuestra la altura del tablado romano. En «Antes de la reforma», el hormigón de la plataforma de 1970 y su canto claro se distinguen del muro de mampostería. Es una interpretación fotográfica: no se proyectan sombras de las imágenes ni se añaden barandillas o piezas escénicas de fecha y forma inciertas. Atlas y Simulador comparten ahora el acabado de madera de la tarima actual. Las tablas se leen paralelas al frente de la escena, sin reconstruir el despiece exacto ni mover la superficie. El remate gris se distingue del ladrillo y de los peldaños claros. El Atlas y el Simulador reproducen los dos tramos de subida y los salientes centrales con la misma forma aproximada; las imágenes no dan cotas de los peldaños.",
+      "modelNote": "El modelo representa la tarima y cubierta contemporáneas. El proyecto usa +1,20 para el escenario respecto a su datum; esta cota no demuestra la altura del tablado romano. En «Antes de la reforma», el hormigón de la plataforma de 1970 y su canto claro se distinguen del muro de mampostería. Es una interpretación fotográfica: no se proyectan sombras de las imágenes ni se añaden barandillas o piezas escénicas de fecha y forma inciertas. Atlas y Simulador comparten ahora el acabado de madera de la tarima actual. Las tablas se leen paralelas al frente de la escena, sin reconstruir el despiece exacto ni mover la superficie. El remate gris se distingue del ladrillo y de los peldaños claros. El Atlas y el Simulador reproducen los dos tramos de subida y los salientes centrales con la misma forma aproximada; las imágenes no dan cotas de los peldaños. El remate gris de los salientes tiene un canto biselado, que se distingue del ladrillo vertical con la luz rasante. El bisel se interpreta: no se cambian la tarima, los peldaños ni el paso. La foto de 2020 muestra las dos rejas; no se presupone que hoy estén en esa posición.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-proyecto-1993",
@@ -2150,9 +2150,39 @@
             "alt": "Tarima contemporánea del Teatro con tiras transversales en el Simulador anterior y vetas longitudinales tras igualar el acabado al del Atlas.",
             "caption": "Encuadre aislado de la tarima. La cota del tablero y el Teatro anterior a la reforma quedan como estaban.",
             "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjc5h3RrzANzDRH3AdAw4vMbrU_NSn_qRPcWwYchEcD39TUO6tryj8R_6MOfhocFBrVbqoaavMU-CMxzSRnjePrzHBPMhAALpCNbdJlpgQNCYEOmyCLwELB5CsMdIQSJ_EjznOeNWusgfUgcv44Xt_9gpjqq4w_kUAsMFICEOrHXIjfnLgcsM7tVGRcsl8/s1100/543-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg"
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/proscaenium-canto-visores.webp",
+            "width": 1200,
+            "height": 642,
+            "kind": "diagram",
+            "dateLabel": "Diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-proscaenium-canto.md",
+            "alt": "Comparativa del remate gris sobre el ladrillo, de aristas rectas a un canto biselado visible en el modelo actual.",
+            "caption": "El frente de la tarima conserva las proporciones. El canto gris del muro y de sus salientes recibe un bisel interpretativo, sin estrechar los peldaños."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/proscaenium-canto-pve-2020.webp",
+            "width": 1260,
+            "height": 262,
+            "kind": "documentary",
+            "dateLabel": "25 de febrero de 2020",
+            "author": "Pieter van Everdingen",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_20200225_PvE_(Q3896297).jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Recorte del frente bajo y conversión a WebP, con la misma licencia.",
+            "alt": "Frente bajo del escenario de Sagunto: salientes de ladrillo rematados en gris y dos rejas oscuras junto a los peldaños.",
+            "caption": "El acabado gris gira sobre el canto del ladrillo. Las dos rejas oscuras quedan documentadas en la fotografía de 2020, no se incorporan al itinerario virtual."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el remate de los salientes con luz rasante",
+            "url": "https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6368.jpg",
+            "note": "Chen Hao, publicado por HIC en marzo de 2023, fecha de toma no especificada. El encuadre oblicuo distingue los cantos grises y la tarima de madera; no permite medir el bisel."
+          },
           {
             "label": "Consultar las fotos y planos de la rehabilitación",
             "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
