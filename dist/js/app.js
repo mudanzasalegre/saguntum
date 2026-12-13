@@ -219,7 +219,7 @@ async function changeTheatrePresentation(mode){
   const rigola=city?.roads?.children.find(mesh=>mesh.userData.component==='theatre-rear-rigola');
   const castell={modern:city?.roads?.children.find(mesh=>mesh.userData.component===CASTELL_PAVING),
     legacy:city?.roads?.children.find(mesh=>mesh.userData.component===CASTELL_PAVING+'-legacy')};
-  theatreEarlierLayer={root:old.root,sheet:old.sheet,sectionD:old.sectionD,drainPlan:old.drainPlan,eastAditusView:old.eastAditusView,westAditusView:old.westAditusView,ground,present:original,wasVisible:original.visible,rigola,rigolaWasVisible:rigola?.visible,castell};
+  theatreEarlierLayer={root:old.root,sheet:old.sheet,sectionD:old.sectionD,drainPlan:old.drainPlan,eastAditusView:old.eastAditusView,westAditusView:old.westAditusView,museumFacadeView:old.museumFacadeView,ground,present:original,wasVisible:original.visible,rigola,rigolaWasVisible:rigola?.visible,castell};
   if(rigola)rigola.visible=false;
   setCastellPavingEra(castell,true);
   monuments.group.add(old.root);original.visible=false;ground.setEnabled(true);
@@ -242,11 +242,11 @@ async function changeTheatrePresentation(mode){
 }
 function focusEarlierTheatreView(id){
  if(selected!=='theatre'||theatreEra!=='historical'||!theatreEarlierLayer||!renderer)return;
- const {sheet,sectionD,drainPlan,eastAditusView,westAditusView}=theatreEarlierLayer;
+ const {sheet,sectionD,drainPlan,eastAditusView,westAditusView,museumFacadeView}=theatreEarlierLayer;
  if(id!=='section-d')sectionD.set(false);
  if(id!=='drain-plan')drainPlan.set(false);
  const d=id==='section-d'?sectionD.set(true):id==='drain-plan'?drainPlan.set(true):null;
- const frame=d??(id==='east-aditus'?eastAditusView():id==='west-aditus'?westAditusView():id==='museum'?{eye:[11,-6.7,-38.5],target:[-8.5,-8,-36.5],fov:48}:id==='overview'?{eye:[-65,42,-60],target:[0,5,-3],fov:38}:null);
+ const frame=d??(id==='east-aditus'?eastAditusView():id==='west-aditus'?westAditusView():id==='museum'?museumFacadeView():id==='overview'?{eye:[-65,42,-60],target:[0,5,-3],fov:38}:null);
  if(!frame)return;
  const target=frame.target.isVector3?frame.target:sheet.localToWorld(new THREE.Vector3(...frame.target));
  const eye=frame.eye.isVector3?frame.eye:sheet.localToWorld(new THREE.Vector3(...frame.eye));

@@ -77,5 +77,12 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
   target:sheet.localToWorld(new T.Vector3(30.35,7.36,-5.73)),
   fov:44,physicalAccess:false
  });
- return {root,sheet,eastAditusView,westAditusView,drainPlan:theatreDrainagePlanView(sheet),sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
+ // Both viewers use the same oblique exterior camera at the former museum.
+ // This authored view is not a walkable position or surveyed ground level.
+ const museumFacadeView=()=>({
+  eye:sheet.localToWorld(new T.Vector3(11,-6.7,-38.5)),
+  target:sheet.localToWorld(new T.Vector3(-8.5,-8,-36.5)),
+  fov:48,physicalAccess:false
+ });
+ return {root,sheet,eastAditusView,westAditusView,museumFacadeView,drainPlan:theatreDrainagePlanView(sheet),sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
 }
