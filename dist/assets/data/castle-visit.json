@@ -2006,7 +2006,7 @@
         }
       ],
       "lookFor": "Sigue la escalera y observa cómo cambia la altura del adarve. Mira a través de los huecos de la fachada para reconocer las crujías sin cubierta; al otro lado del patio, compara la ventana del extremo norte del edificio oriental. En la cara que mira al patio, bajo el adarve, el revestimiento claro conserva manchas oscuras que bajan en vertical.",
-      "modelNote": "Las plantas se contrastan con cartografía y ortofoto; las fachadas, la escalera y los huecos, con fotografías fechadas. Los alzados son aproximados y no constituyen una medición del edificio. No se atribuye una función concreta a cada habitación. Desde fuera se distingue un paño de ladrillo sobre el hueco junto a la torre curva. Se modela como receso cerrado; no es una salida ni una ruta a pie. Se distingue ese desgaste solo en la cara interior del lienzo norte. Su distribución es aproximada y no cambia la fábrica, los peldaños, los huecos ni el paso. En el testero norte del pabellón oriental se lee el dintel de madera por la cara interior, con alféizar y restos de ladrillo en las jambas. No se estrecha el hueco ni se reconstruye la cubierta. Dos fotografías, de 2010 y 2014, muestran una hilera de piezas de piedra con rebaje circular en el suelo de la nave. El modelo representa seis distinguibles, con posición, proporciones y resalte aproximados. No les atribuye uso ni abre un paso nuevo. En el muro bajo de la batería norte, hacia el patio, se distinguen cinco vanos bajo dintel claro en dos fotografías opuestas. Su tamaño y el perfil del muro se interpretan, sin abrir el retorno corto ni cambiar la escalera, el adarve o el recorrido. En la escalera occidental del adarve norte, las huellas son más oscuras que las caras verticales, según dos encuadres. Se representa ese contraste sin atribuirlo a una causa concreta ni modificar los 16 peldaños de la maqueta.",
+      "modelNote": "Las plantas se contrastan con cartografía y ortofoto; las fachadas, la escalera y los huecos, con fotografías fechadas. Los alzados son aproximados y no constituyen una medición del edificio. No se atribuye una función concreta a cada habitación. Desde fuera se distingue un paño de ladrillo sobre el hueco junto a la torre curva. Se modela como receso cerrado; no es una salida ni una ruta a pie. Se distingue ese desgaste solo en la cara interior del lienzo norte. Su distribución es aproximada y no cambia la fábrica, los peldaños, los huecos ni el paso. En el testero norte del pabellón oriental se lee el dintel de madera por la cara interior, con alféizar y restos de ladrillo en las jambas. No se estrecha el hueco ni se reconstruye la cubierta. Dos fotografías, de 2010 y 2014, muestran una hilera de piezas de piedra con rebaje circular en el suelo de la nave. El modelo representa seis distinguibles, con posición, proporciones y resalte aproximados. No les atribuye uso ni abre un paso nuevo. En el muro bajo de la batería norte, hacia el patio, se distinguen cinco vanos bajo dintel claro en dos fotografías opuestas. Su tamaño y el perfil del muro se interpretan, sin abrir el retorno corto ni cambiar la escalera, el adarve o el recorrido. En la escalera occidental del adarve norte, las huellas son más oscuras que las caras verticales, según dos encuadres. Se representa ese contraste sin atribuirlo a una causa concreta ni modificar los 16 peldaños de la maqueta. La cara interior del lienzo largo de la nave oriental distingue una franja baja de revoco irregular y las hiladas más juntas que se ven encima en las fotos de 2010 y 2014. La transición es interpretativa y no se extiende a la fachada exterior.",
       "sourceIds": [
         "foto-ricsol-2022",
         "civera-cisternas-2007",
@@ -2026,6 +2026,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/castle/fotos/almenara-nave-oriental-muro-antes-despues.webp",
+            "width": 1120,
+            "height": 440,
+            "kind": "diagram",
+            "dateLabel": "14 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-muro-nave-oriental.md",
+            "alt": "Dos vistas del interior de la nave oriental de Almenara: la pared derecha pasa de una mampostería uniforme a una franja inferior irregular con hiladas finas por encima.",
+            "caption": "Comparativa del modelo en el mismo encuadre. Sólo se modifica el acabado de la cara interior del lienzo; el exterior, el suelo y los vanos no cambian."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/almenara-escalera-huellas-visores.webp",
