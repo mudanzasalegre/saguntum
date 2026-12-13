@@ -194,8 +194,14 @@ function releaseTheatreEarlierLayer(){
 async function changeTheatrePresentation(mode){
  if(selected!=='theatre'||!['current','historical'].includes(mode))return;
  if(mode==='current'){
-  if(theatreEarlierLayer?.sectionD?.active||theatreEarlierLayer?.drainPlan?.active)focusEarlierTheatreView('overview');
-  releaseTheatreEarlierLayer();castlePanel();refreshMap();if(renderer)renderer.shadowMap.needsUpdate=true;updateStatus();
+  const comparison=theatreEarlierLayer?.comparisonFrame;
+  releaseTheatreEarlierLayer();
+  if(comparison&&renderer){
+   animation=null;controls.autoRotate=false;$('rotate-button').setAttribute('aria-pressed','false');
+   viewLook?.reset();camera.position.copy(comparison.eye);controls.target.copy(comparison.target);camera.fov=comparison.fov;
+   camera.updateProjectionMatrix();controls.update();setShadowFraming();
+  }
+  castlePanel();refreshMap();if(renderer)renderer.shadowMap.needsUpdate=true;updateStatus();
   $('theatre-panel').querySelector('[data-visit-presentation="current"]')?.focus({preventScroll:true});
   return;
  }
@@ -248,6 +254,10 @@ function focusEarlierTheatreView(id){
  const d=id==='section-d'?sectionD.set(true):id==='drain-plan'?drainPlan.set(true):null;
  const frame=d??(id==='east-aditus'?eastAditusView():id==='west-aditus'?westAditusView():id==='museum'?museumFacadeView({width:innerWidth,height:innerHeight,frame:castleFrame()}):id==='museum-courtyard'?museumCourtyardView({width:innerWidth,height:innerHeight,frame:castleFrame()}):id==='stage-cavea'?caveaFromStageView({width:innerWidth,height:innerHeight,frame:castleFrame()}):id==='overview'?{eye:[-65,42,-60],target:[0,5,-3],fov:38}:null);
  if(!frame)return;
+ // A detail is for the earlier model only. Keep the outside comparison view
+ // so returning to today's theatre does not leave the camera inside a wall.
+ if(id==='overview')theatreEarlierLayer.comparisonFrame=null;
+ else if(!theatreEarlierLayer.comparisonFrame)theatreEarlierLayer.comparisonFrame={eye:camera.position.clone(),target:controls.target.clone(),fov:camera.fov};
  const target=frame.target.isVector3?frame.target:sheet.localToWorld(new THREE.Vector3(...frame.target));
  const eye=frame.eye.isVector3?frame.eye:sheet.localToWorld(new THREE.Vector3(...frame.eye));
  if(id==='east-aditus'||id==='west-aditus'||id==='drain-plan'){
