@@ -3735,7 +3735,7 @@
         }
       ],
       "lookFor": "Desde el patio occidental, cuenta los cinco vanos de los almacenes y fíjate en el travesaño que separa cada puerta de su hueco superior. El foso está al otro lado de la plaza, hacia Ciudadela.",
-      "modelNote": "Se distingue la fachada de los almacenes de Dos de Mayo de la de Ciudadela. El alzado y el abrigo de tierra son aproximados; los huecos muestran la embocadura, no una reconstrucción de las bóvedas completas ni un recorrido accesible. Los planos militares ilustran otra fase. Los cinco travesaños claros sobresalen un poco del frente según la fotografía frontal de Ricsol y la vista de 2014. La salida de 12 cm es una aproximación visual; no altera las cotas ni abre el interior. La ortofoto orienta el lienzo sur y sureste respecto a los cinco vanos. El área reparada dentro del lienzo no tiene delimitación verificada, por lo que su fábrica no se modifica. Los dos planos de archivo documentan la forma histórica del extremo occidental a escalas distintas. No se calcan sus muros sobre el relieve moderno ni se da por ejecutada toda obra proyectada. El remate claro se distingue del resto del frente por el tono; ni la coronación ni la cubierta de tierra suben de altura.",
+      "modelNote": "Se distingue la fachada de los almacenes de Dos de Mayo de la de Ciudadela. El alzado y el abrigo de tierra son aproximados; los huecos muestran la embocadura y un arranque abovedado de lectura común. El corte en sombra no es el fondo de la sala. No se reconstruyen las bóvedas completas ni se indica un recorrido accesible. Los planos militares ilustran otra fase. Los cinco travesaños claros sobresalen un poco del frente según la fotografía frontal de Ricsol y la vista de 2014. La salida de 12 cm es una aproximación visual; no altera las cotas ni abre el interior. La ortofoto orienta el lienzo sur y sureste respecto a los cinco vanos. El área reparada dentro del lienzo no tiene delimitación verificada, por lo que su fábrica no se modifica. Los dos planos de archivo documentan la forma histórica del extremo occidental a escalas distintas. No se calcan sus muros sobre el relieve moderno ni se da por ejecutada toda obra proyectada. El remate claro se distingue del resto del frente por el tono; ni la coronación ni la cubierta de tierra suben de altura.",
       "sourceIds": [
         "gazeta-1811",
         "arse-guardia-2019",
@@ -3754,6 +3754,18 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/dos-mayo-arranque-bovedas-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-92.jpg",
+            "alt": "Comparativa de una de las cinco entradas: tras el travesaño se insinúa el arranque de una bóveda clara sobre los laterales de piedra.",
+            "caption": "Primer tramo abovedado tras las embocaduras de Dos de Mayo. La parte alta reaparece en curva y el plano inferior distingue la piedra vista. Las fotos no identifican cada cámara; se representa el carácter común, no su profundidad ni su fondo.",
+            "adaptation": "Dos encuadres de la maqueta aislada, no fotografías ni recorrido subterráneo."
+          },
           {
             "src": "./assets/visitas/castillo/fotos/dos-mayo-mike-2014-03.webp",
             "width": 960,
@@ -3830,12 +3842,12 @@
           {
             "label": "Interior abovedado, desde el umbral",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-92.jpg",
-            "note": "Fortificaciones de España (Ricsol). Fecha de toma no confirmada; galería publicada en 2022. La foto no se asigna a un vano concreto."
+            "note": "Fortificaciones de España (Ricsol). Fecha de toma no confirmada; galería publicada en 2022. La foto no se asigna a un vano concreto. La bóveda es curva y el revoco claro se distingue de la fábrica inferior."
           },
           {
             "label": "La abertura alta vista bajo la bóveda",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-94.jpg",
-            "note": "Fortificaciones de España (Ricsol). Fecha de toma no confirmada; galería publicada en 2022. No se presupone que los recintos sean visitables."
+            "note": "Fortificaciones de España (Ricsol). Fecha de toma no confirmada; galería publicada en 2022. No se presupone que los recintos sean visitables. Se ven el vano bajo y el alto en un mismo testero. El azul de los restos de pintura no se reproduce en las cinco cámaras porque no se conoce su ubicación precisa."
           },
           {
             "label": "Planos históricos y obras del siglo XIX",

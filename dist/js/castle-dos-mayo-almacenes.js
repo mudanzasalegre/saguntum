@@ -1,3 +1,4 @@
+import {appendDosMayoLining,DOS_MAYO_LININGS} from './castle-dos-mayo-lining.js';
 // West storehouse front in Dos de Mayo (not the two vaults in Ciudadela).
 // The ICV 2025 orthophoto gives the outline of the face crest; Ricsol 91 and
 // Mike1979 Russia 03 show five divided rectangular openings. Heights and the
@@ -31,7 +32,7 @@ export function buildDosMayoStores({batch,keyFor,project,heightAt,qa={},detail='
   // Terrain must not lift any individual lintel when it slopes across the apron.
   const baseline=[...sample].sort((a,b)=>a-b)[2]-.035;
   const soffit=baseline+1.95,upper=baseline+2.24,high=baseline+3.45,top=baseline+5.23;
-  const w=Math.min(1.48,length*.055),wallNear=.02,reveal=-.63,limit=-1.52;
+  const w=Math.min(1.48,length*.055),wallNear=.02,reveal=-.63;
   const cells=DOS_MAYO_WINDOW_RATIOS.map((t,i)=>{
     const u=t*length,base=Math.min(sample[i],baseline+.07);
     return {u,lo:u-w*.5,hi:u+w*.5,base,soffit,upper,high};
@@ -79,9 +80,7 @@ export function buildDosMayoStores({batch,keyFor,project,heightAt,qa={},detail='
       put('worn-ashlar',.72,down,at(lo,high,wallNear),at(hi,high,wallNear),at(hi,high,reveal),at(lo,high,reveal));
       put('east-earth',.72,up,at(lo,low,wallNear),at(hi,low,wallNear),at(hi,low,reveal),at(lo,low,reveal));
     }
-    // A shadow stop, not the measured rear of a chamber. Taller gallery
-    // geometry can later be substituted for this if reliable sections appear.
-    put('east-recess',.65,front,at(lo-.035,base-.17,limit),at(hi+.035,base-.17,limit),at(hi+.035,high+.075,limit),at(lo-.035,high+.075,limit));
+    appendDosMayoLining({ at,put,cell:win,w,detail });
   }
   flank(u0,length);
   // Earthen cover runs back toward the platform; only the outline of the face
@@ -96,6 +95,6 @@ export function buildDosMayoStores({batch,keyFor,project,heightAt,qa={},detail='
     const c=Math.ceil(length/1.6),u=length*i/c,v=length*(i+1)/c;
     put('east-earth',.96,up,at(u,cover(u,0),0),at(v,cover(v,0),0),at(v,cover(v,-6.8),-6.8),at(u,cover(u,-6.8),-6.8));
   }
-  qa.dosMayoStores={length,top,openingCount:cells.length,lintels:{count:cells.length,projectionM:.12,bearingM:.14,interpretive:true},relativeFloor:cells.map(c=>c.base),baseline,soffit,upper,high,interpretiveReveals:true,walkingSurface:false};
+  qa.dosMayoStores={length,top,openingCount:cells.length,lintels:{count:cells.length,projectionM:.12,bearingM:.14,interpretive:true},relativeFloor:cells.map(c=>c.base),baseline,soffit,upper,high,interpretiveReveals:true,lining:DOS_MAYO_LININGS,walkingSurface:false};
   return qa.dosMayoStores;
 }
