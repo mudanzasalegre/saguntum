@@ -4283,6 +4283,17 @@
             "alt": "Ortofoto del extremo occidental del Castillo. Una línea pálida señala al oeste la fachada de cinco almacenes y una línea naranja sigue de forma orientativa la muralla sur y sureste de la Plaza del Dos de Mayo.",
             "caption": "Dónde mirar: los almacenes y el lienzo sureste son frentes distintos. La línea naranja orienta en el borde de la plaza, no delimita la restauración ni identifica el acabado de los paños.",
             "adaptation": "Ventana del WMS ICV con etiquetas y líneas orientativas propias; no modifican el color de la ortofoto."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/dos-mayo-huecos-foso-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-dos-mayo-huecos-foso.md",
+            "alt": "Antes y después del muro bajo del foso entre Ciudadela y Dos de Mayo. Después se distinguen dos huecos bajos, sin cambiar el paso.",
+            "caption": "Maqueta del lado del foso: se representan dos embocaduras bajas y su sombra. Las fotos no confirman su función ni lo que hay detrás. El paso a la derecha conserva su anchura."
           }
         ],
         "archiveLinks": [
@@ -4350,6 +4361,26 @@
             "label": "El mismo extremo del cerro en el plano francés de 1813",
             "url": "https://aytosagunto.es/media/t1ebf1yn/shdgr__gr_1_v_m_248_6__0001.pdf",
             "note": "© Service Historique de la Défense, Vincennes, GR 1 VM 248/6. Compara el perfil del extremo oeste y su unión con el resto del recinto. Las letras no se trasladan al nomenclátor actual."
+          },
+          {
+            "label": "Los dos huecos bajos del muro transversal · vista frontal",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-90.jpg",
+            "note": "Ricardo / Fortificaciones de España. Galería publicada en 2022; toma sin fecha confirmada. La abertura grande de paso queda aparte, a la derecha de ambos huecos."
+          },
+          {
+            "label": "Los dos huecos desde el baluarte · vista superior",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-89.jpg",
+            "note": "Mismo reportaje. El paredón transversal del primer plano no es el frente de cinco almacenes del fondo. La foto no permite seguir el interior de las aberturas."
+          },
+          {
+            "label": "Llegada a la plaza tras la obra del camino · septiembre de 2026",
+            "url": "https://s2.wklcdn.com/image_78/2344234/285934068/165344540.700x525.jpg",
+            "note": "SANTINEBOT, Wikiloc. Los dos paneles y la gravilla ayudan a reconocer la llegada desde el foso; este encuadre no confirma el fondo de los huecos ni cómo aparecen hoy del otro lado."
+          },
+          {
+            "label": "Planta del cuello entre Dos de Mayo y Ciudadela",
+            "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=184",
+            "note": "Plan Director, hoja 30/63 del bloque histórico. El esquema superior es Sagunto; el inferior corresponde al Morro de La Habana y no se usa como referencia de sus detalles."
           }
         ]
       }

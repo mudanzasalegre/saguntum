@@ -1,3 +1,4 @@
+import {appendDitchMouthFace} from './castle-dos-mayo-huecos-foso.js';
 import {ciudadelaNoseFace,ciudadelaNoseRaw} from './castle-ciudadela-nose-finish.js';
 import {shadeCiudadelaStoreFront} from './castle-ciudadela-store-front.js';
 import {MAGAZINE_FRONT} from './castle-ciudadela-undercut.js';
@@ -85,7 +86,7 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   }
   // A continuous, joined strip. Face depths follow terrain under the foot
   // independently of the parapet, allowing the ditch and the ramp to descend.
-  function wall(points,{id,kind='east-masonry',width=.85,top,base,worn=.10,batter=.16,band=0,shadeNose=false}){
+  function wall(points,{id,kind='east-masonry',width=.85,top,base,worn=.10,batter=.16,band=0,shadeNose=false,ditchMouths=false}){
     const ns=joins(points);
     for(let i=1;i<points.length;i++){
       const a=points[i-1],b=points[i],l=dist(a,b),steps=Math.ceil(l/(detail==='full'?1.55:2.5));
@@ -107,7 +108,9 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
           ciudadelaNoseFace(noseTones,k,buffers.get(k)?.length??0,exterior,u.bo,v.bo,u.o,v.o,i-1+j/steps,i-1+(j+1)/steps);
         }
         face(id,kind,exterior);
-        face(id,kind,directedQuad(v.bi,u.bi,u.i,v.i,reverse));
+        if(!(ditchMouths&&i===1&&appendDitchMouthFace((material,data)=>face(id,material,data),directedQuad,u,v,reverse,j/steps,(j+1)/steps,kind))){
+          face(id,kind,directedQuad(v.bi,u.bi,u.i,v.i,reverse));
+        }
         face(id,band?'worn-ashlar':kind,directedQuad(u.o,v.o,v.i,u.i,[0,1,0]));
         if(band){
           face(id,'worn-ashlar',directedQuad(u.lo,v.lo,v.co,u.co,normal));
@@ -197,7 +200,7 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   // Opposite lips of the western ditch. The mapped opening remains visibly
   // open, and the inside toe follows the measured bare-earth ditch floor.
   for(const tr of ['ditchWest','ditchEast','counter']){
-    wall(traces[tr],{id:ditch,width:.85,batter:.22,worn:.20,top:p=>grade(p)+(tr==='counter'?.86:1.22)});
+    wall(traces[tr],{id:ditch,width:.85,batter:.22,worn:.20,ditchMouths:tr==='ditchWest',top:p=>grade(p)+(tr==='counter'?.86:1.22)});
   }
   // A few remains are only foundations; the successive cross-walls on the
   // northern terrace are distinctly unlike the high battered southern skirt.
