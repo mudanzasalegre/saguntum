@@ -1,3 +1,4 @@
+import {createLegacyMuseumGrove} from './theatre-pre-reform-museum-grove.js';
 import {theatreSectionDView} from './theatre-pre-reform-section-d.js';
 import {theatreDrainagePlanView} from './theatre-pre-reform-drainage.js';
 import * as T from '../assets/vendor/three.core.js';
@@ -61,6 +62,7 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
   const p=sheet.worldToLocal(new T.Vector3(x,baseY,z));
   return baseY+localPreReformTerrain(p.x,p.z,raw-baseY);
  };
+ sheet.add(createLegacyMuseumGrove(sheet,(x,z)=>surfaceHeight(x,z)));
  const contact=caveaContactSurface(cavea);
  const eastAditusView=()=>({
   eye:sheet.localToWorld(new T.Vector3(-34,11,-19)),
