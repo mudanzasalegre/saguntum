@@ -1,0 +1,9 @@
+# Visita 15 · El ladrillo bajo la pasarela occidental
+
+[Comparativa de Atlas y Simulador](../../dist/assets/visitas/theatre/fotos/pasarela-oeste-marcas-visores.webp), en la parada «Los laterales: basílicas y cuerpos de escena». Los dos encuadres tienen la misma cámara, luz y materiales.
+
+La [foto de Fernando Posteguillo, publicada en julio de 2026](https://s1.wklcdn.com/image_72/2161540/272585523/158065633.700x525.jpg), muestra varias marcas pardas y verticales por debajo de los cinco tornapuntas de la pasarela. El [alzado oeste de Grassi y Portaceli](https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/8d68aef5-4156-4633-9a89-fd03ab025fc5.jpg) permite reconocer el entrante con una sola pasarela. La [imagen del lado este de Chen Hao](https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6422-%E5%89%AF%E6%9C%AC.jpg) muestra una pareja de pasarelas distinta. Las fotos y los planos se enlazan, no se vuelven a publicar.
+
+Se matiza el ladrillo del **mismo plano** del muro oeste. La lectura no atribuye una causa a las manchas ni fija el color, la extensión y el ritmo de todas las marcas. El método mantiene el aparejo, la orientación de la textura, las tornapuntas y aberturas, el tablero, la barandilla y las cotas. No se añaden tuberías, piezas ni accesos, y el lado este y el Teatro anterior a la reforma permanecen intactos.
+
+**Comprobación:** 380 rayos por ensamblador encuentran el mismo plano. Los 250 triángulos restantes del lote de ladrillo, los soportes y los demás materiales son idénticos. Los dos ensambladores producen el mismo búfer de la cara retocada, con 1.872 triángulos coplanares para graduar el tono; el render WebKit de ambos coincide píxel a píxel. La galería decodifica a 390 y 1040 px y no enseña esta comparación en el estado histórico ni en otra parada.
