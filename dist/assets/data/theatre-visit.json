@@ -235,6 +235,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/silueta-ciudad-antes-actual.webp",
+            "width": 1270,
+            "height": 490,
+            "kind": "diagram",
+            "alt": "Teatro desde el norte con la misma cámara en las dos etapas: antes de 1990 el frente queda bajo; en el estado actual el cuerpo de escena eleva el perfil.",
+            "caption": "Comparación con la misma cámara y el mismo relieve actual de referencia (IGN/CNIG). Los modelos de las dos fechas conservan sus encajes de terreno; no se reconstruye el barrio histórico.",
+            "dateLabel": "Comparativa de las dos épocas",
+            "author": "Saguntum Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-silueta-desde-la-ciudad.md"
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/acceso-castell-adoquin-calle-visores.webp",
             "width": 950,
             "height": 650,
@@ -294,6 +305,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Panorámica histórica del Teatro y el Castillo · Josep Santesmases, 1984",
+            "url": "https://www.ccepc.cat/publicacions/20/patrimoni-oblidat-memoria-literaria",
+            "note": "El pie del catálogo, p. 43 impresa / 45 PDF, atribuye la toma de 1984 a Josep Santesmases i Ollé. No confundir la fotografía con la fecha del texto de Vicent Ventura, de 1978."
+          },
           {
             "label": "Ver el pavimento terminado y las vistas nocturnas de 2017",
             "url": "https://aytosagunto.es/es/actualidad/finalizan-las-obras-del-acceso-al-teatro-romano-de-la-calle-castell/",
@@ -365,6 +381,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/theatre/fotos/silueta-ciudad-antes-actual.webp",
+            "width": 1270,
+            "height": 490,
+            "kind": "diagram",
+            "alt": "Teatro desde el norte con la misma cámara en las dos etapas: antes de 1990 el frente queda bajo; en el estado actual el cuerpo de escena eleva el perfil.",
+            "caption": "Comparación con la misma cámara y el mismo relieve actual de referencia (IGN/CNIG). Los modelos de las dos fechas conservan sus encajes de terreno; no se reconstruye el barrio histórico.",
+            "dateLabel": "Comparativa de las dos épocas",
+            "author": "Saguntum Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-silueta-desde-la-ciudad.md"
+          },
           {
             "src": "./assets/visitas/theatre/fotos/preobra-mirada-cavea-visores.webp",
             "width": 1270,
@@ -449,6 +476,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Panorámica histórica del Teatro y el Castillo · Josep Santesmases, 1984",
+            "url": "https://www.ccepc.cat/publicacions/20/patrimoni-oblidat-memoria-literaria",
+            "note": "El pie del catálogo, p. 43 impresa / 45 PDF, atribuye la toma de 1984 a Josep Santesmases i Ollé. No confundir la fotografía con la fecha del texto de Vicent Ventura, de 1978."
+          },
           {
             "label": "Ver el graderío desde el lado de la escena · postal FISA/Iberia n.º 8",
             "url": "https://www.celtiberia.net/es/multimedia/?id=2382",
@@ -3709,6 +3741,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/silueta-ciudad-antes-actual.webp",
+            "width": 1270,
+            "height": 490,
+            "kind": "diagram",
+            "alt": "Teatro desde el norte con la misma cámara en las dos etapas: antes de 1990 el frente queda bajo; en el estado actual el cuerpo de escena eleva el perfil.",
+            "caption": "Comparación con la misma cámara y el mismo relieve actual de referencia (IGN/CNIG). Los modelos de las dos fechas conservan sus encajes de terreno; no se reconstruye el barrio histórico.",
+            "dateLabel": "Comparativa de las dos épocas",
+            "author": "Saguntum Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-silueta-desde-la-ciudad.md"
+          },
+          {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/reforma-antes-obra-terminada.webp",
             "width": 1000,
@@ -3811,6 +3854,11 @@
         ],
         "archiveLinks": [
           {
+            "label": "Panorámica histórica del Teatro y el Castillo · Josep Santesmases, 1984",
+            "url": "https://www.ccepc.cat/publicacions/20/patrimoni-oblidat-memoria-literaria",
+            "note": "El pie del catálogo, p. 43 impresa / 45 PDF, atribuye la toma de 1984 a Josep Santesmases i Ollé. No confundir la fotografía con la fecha del texto de Vicent Ventura, de 1978."
+          },
+          {
             "label": "Separar los restos de la solución propuesta · informe de 1987",
             "url": "https://cvcultura.es/wp-content/uploads/5.pdf#page=4",
             "note": "Consell Valencià de Cultura, pp. 4–5. Estas páginas explican la propuesta de enlazar el graderío con la escena y conservar el resto de hormigón. No describen una obra ya realizada ni aportan medidas del estado anterior."
@@ -3911,6 +3959,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/silueta-ciudad-antes-actual.webp",
+            "width": 1270,
+            "height": 490,
+            "kind": "diagram",
+            "alt": "Teatro desde el norte con la misma cámara en las dos etapas: antes de 1990 el frente queda bajo; en el estado actual el cuerpo de escena eleva el perfil.",
+            "caption": "Comparación con la misma cámara y el mismo relieve actual de referencia (IGN/CNIG). Los modelos de las dos fechas conservan sus encajes de terreno; no se reconstruye el barrio histórico.",
+            "dateLabel": "Comparativa de las dos épocas",
+            "author": "Saguntum Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-silueta-desde-la-ciudad.md"
+          },
+          {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/reforma-antes-obra-terminada.webp",
             "width": 1000,
@@ -3924,6 +3983,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Panorámica histórica del Teatro y el Castillo · Josep Santesmases, 1984",
+            "url": "https://www.ccepc.cat/publicacions/20/patrimoni-oblidat-memoria-literaria",
+            "note": "El pie del catálogo, p. 43 impresa / 45 PDF, atribuye la toma de 1984 a Josep Santesmases i Ollé. No confundir la fotografía con la fecha del texto de Vicent Ventura, de 1978."
+          },
           {
             "label": "El frente y la cubierta recién terminados · Domus, n.º 756",
             "url": "https://www.domusweb.it/en/from-the-archive/2024/01/11/giorgio-grassi-and-the-sagunto-theater-from-the-domus-archive.html",
