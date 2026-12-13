@@ -365,6 +365,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/castle/fotos/museo-ventanas-laterales-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "kind": "diagram",
+            "dateLabel": "13 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-museo-ventanas-laterales.md",
+            "alt": "Comparativa de los dos paños laterales del antiguo museo. En cada fachada se ve ahora una ventana oscura con reja, sin acceso al interior.",
+            "caption": "Se distingue una ventana en la sala, a cada lado del pórtico, del conjunto de ventanas y portadas del anexo. Los tamaños y el paso de la reja son aproximados."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/museo-portico-intrados-visores.webp",
             "width": 1072,
             "height": 724,
@@ -469,6 +480,16 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la reja del costado oeste desde el suelo",
+            "url": "https://s0.wklcdn.com/image_203/6119967/199636720/122628315.700x525.jpg",
+            "note": "Toniagustí, publicada el 29 de enero de 2025 en una ruta que Wikiloc fecha en diciembre de 2020. Se distingue el dibujo de la reja detrás del tronco. La foto no tiene fecha independiente."
+          },
+          {
+            "label": "Vista lateral hacia el Foro · antes de las obras",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/0605b555-9fb5-410d-9fe7-096d2c8677e4/content#page=52",
+            "note": "Melissa Molina Soria, UPV (2020), fig. 29; fotografía de Europa en Fotos. Confirma la ventana de levante, entre el porche y el anexo. No da cotas."
+          },
           {
             "label": "Ver de cerca el intradós del pórtico · 2014",
             "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_01.jpg",
