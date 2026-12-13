@@ -1727,7 +1727,7 @@
         }
       ],
       "lookFor": "Sigue la escalera y observa cómo cambia la altura del adarve. Mira a través de los huecos de la fachada para reconocer las crujías sin cubierta; al otro lado del patio, compara la ventana del extremo norte del edificio oriental. En la cara que mira al patio, bajo el adarve, el revestimiento claro conserva manchas oscuras que bajan en vertical.",
-      "modelNote": "Las plantas se contrastan con cartografía y ortofoto; las fachadas, la escalera y los huecos, con fotografías fechadas. Los alzados son aproximados y no constituyen una medición del edificio. No se atribuye una función concreta a cada habitación. Desde fuera se distingue un paño de ladrillo sobre el hueco junto a la torre curva. Se modela como receso cerrado; no es una salida ni una ruta a pie. Se distingue ese desgaste solo en la cara interior del lienzo norte. Su distribución es aproximada y no cambia la fábrica, los peldaños, los huecos ni el paso. En el testero norte del pabellón oriental se lee el dintel de madera por la cara interior, con alféizar y restos de ladrillo en las jambas. No se estrecha el hueco ni se reconstruye la cubierta.",
+      "modelNote": "Las plantas se contrastan con cartografía y ortofoto; las fachadas, la escalera y los huecos, con fotografías fechadas. Los alzados son aproximados y no constituyen una medición del edificio. No se atribuye una función concreta a cada habitación. Desde fuera se distingue un paño de ladrillo sobre el hueco junto a la torre curva. Se modela como receso cerrado; no es una salida ni una ruta a pie. Se distingue ese desgaste solo en la cara interior del lienzo norte. Su distribución es aproximada y no cambia la fábrica, los peldaños, los huecos ni el paso. En el testero norte del pabellón oriental se lee el dintel de madera por la cara interior, con alféizar y restos de ladrillo en las jambas. No se estrecha el hueco ni se reconstruye la cubierta. Dos fotografías, de 2010 y 2014, muestran una hilera de piezas de piedra con rebaje circular en el suelo de la nave. El modelo representa seis distinguibles, con posición, proporciones y resalte aproximados. No les atribuye uso ni abre un paso nuevo.",
       "sourceIds": [
         "foto-ricsol-2022",
         "civera-cisternas-2007",
@@ -1747,6 +1747,32 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-nave-piezas-suelo-visores.webp",
+            "width": 1072,
+            "height": 724,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt,_castell_PM_51644.jpg",
+            "alt": "Antes y después de la nave oriental: seis piezas bajas y circulares, con hueco central, alineadas sobre el suelo.",
+            "caption": "Seis piezas que se distinguen en dos fotos de la nave. Sus pequeñas bases y el rebaje circular se leen desde dentro, sin reconstruir el techo ni atribuirles una función.",
+            "adaptation": "Dos encuadres de la geometría del Atlas y del Simulador aislada para ver el detalle; no son fotografías."
+          },
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/castle/fotos/almenara-nave-este-pol-mayer-2010.webp",
+            "width": 850,
+            "height": 567,
+            "author": "Pol Mayer (PMRMaeyaert)",
+            "dateLabel": "16 de julio de 2010",
+            "license": "CC BY-SA 3.0 ES",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/es/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt,_castell_PM_51644.jpg",
+            "alt": "Vista de la nave oriental de Almenara tomada desde el sur, con una hilera de piezas de piedra y la ventana del testero norte al fondo.",
+            "caption": "Vista desde el sur. La luz lateral muestra las piezas bajas con rebaje circular sobre pequeñas bases. En el testero se reconoce el mismo hueco fotografiado en 2014.",
+            "adaptation": "Conversión a WebP de la imagen de 850 × 567, sin recorte. Misma licencia."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/almenara-ventana-norte-visores.webp",
