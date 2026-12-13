@@ -342,7 +342,7 @@
         }
       ],
       "lookFor": "Fíjate en el portón oscuro al aire libre, entre un pretil bajo y una fábrica más alta. El antiguo Museo Militar y los restos de la basílica quedan hacia la Plaza de Armas. Mira el antiguo museo: entre las seis columnas se ve el fondo del porche. El tejado inclinado empieza detrás de su cubierta plana.",
-      "modelNote": "Esta visualización distingue las puertas de distintas épocas. El portón reproduce lo visible en mayo de 2025, con cotas estimadas. No indica si el paso está abierto en la actualidad. El Museo Militar distingue seis columnas bajo su cubierta plana, un pórtico al aire libre y el cuerpo de teja detrás. La huella y las alturas de referencia de la maqueta se conservan; el fondo del porche y detalles de las basas son aproximaciones. No se representa acceso a la sala.",
+      "modelNote": "Esta visualización distingue las puertas de distintas épocas. El portón reproduce lo visible en mayo de 2025, con cotas estimadas. No indica si el paso está abierto en la actualidad. El Museo Militar distingue seis columnas bajo su cubierta plana, un pórtico al aire libre y el cuerpo de teja detrás. La huella y las alturas de referencia de la maqueta se conservan; el fondo del porche y detalles de las basas son aproximaciones. No se representa acceso a la sala. Las dependencias contiguas son otro cuerpo: se distinguen dos portadas con remate triangular y dos ventanas con rejas, según las vistas de 2014. La ortofoto de 2025 sitúa la huella, no fecha los vanos; ambos accesos se muestran cerrados en la maqueta. No se modifica la cubierta.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -352,7 +352,8 @@
         "foto-gomez-duran-1908",
         "foto-porton-armas-2025",
         "bivaldi-jh4-387",
-        "castillo-museo-militar-mike-2014"
+        "castillo-museo-militar-mike-2014",
+        "castillo-museo-militar-anexo-mike-2014"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -363,6 +364,31 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/castle/fotos/museo-militar-anexo-visores.webp",
+            "width": 1040,
+            "height": 474,
+            "kind": "diagram",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_03.jpg",
+            "alt": "Comparativa de los muros lisos y del modelo con dos portadas triangulares y dos ventanas con rejas junto al antiguo Museo Militar.",
+            "caption": "Las portadas se encastran en el retorno hacia la plaza; las ventanas son bajas y tienen rejas. Son entrantes cerrados, no pasos nuevos."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/museo-militar-2014-mike-este.webp",
+            "width": 960,
+            "height": 640,
+            "kind": "archive",
+            "dateLabel": "29 de julio de 2014",
+            "author": "Mike1979 Russia",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_03.jpg",
+            "alt": "Vista desde la plaza del porche del museo y de las dependencias con tejado de teja, dos portadas y ventanas con reja.",
+            "caption": "La foto muestra el cuerpo junto al museo: dos portadas con remate triangular y dos ventanas en el paño contiguo. Es una vista de 2014, no prueba su estado posterior a las obras recientes.",
+            "adaptation": "Versión de 960 × 640 convertida a WebP, sin recorte ni retoque. Se mantiene la licencia."
+          },
           {
             "src": "./assets/visitas/castillo/fotos/acceso-puerta-antigua-1908.webp",
             "width": 708,
@@ -418,6 +444,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=187",
+            "label": "Distinguir el Museo Militar y las dependencias de su trasera",
+            "note": "Plan Director del Castillo, p. 187. Enumera por separado el antiguo museo y una ermita usada como almacén; no identifica qué puerta concreta daba a cada dependencia."
+          },
           {
             "label": "Ver las seis columnas de frente · publicada en mayo de 2026",
             "url": "https://www.elperiodicodeaqui.com/uploads/s1/18/06/54/3/morvedre-primera-maig.pdf#page=16",
@@ -5141,6 +5172,17 @@
       "accessed": "2026-12-13",
       "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_02.jpg",
       "note": "La vista oblicua diferencia la cubierta plana, el cuerpo de teja y el anexo lateral."
+    },
+    {
+      "id": "castillo-museo-militar-anexo-mike-2014",
+      "title": "Anexo del antiguo Museo Militar desde levante",
+      "author": "Mike1979 Russia",
+      "type": "fotografía original",
+      "year": 2014,
+      "locator": "29 de julio de 2014 · Wikimedia Commons · CC BY-SA 3.0",
+      "accessed": "2026-12-13",
+      "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Armes_03.jpg",
+      "note": "Dos portadas triangulares y dos ventanas con rejas en los cuerpos contiguos. El archivo no fija las cotas ni los cambios más recientes."
     }
   ],
   "methodology": [

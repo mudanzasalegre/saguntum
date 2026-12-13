@@ -1,3 +1,4 @@
+import {matchMuseumAnnexWall,buildMuseumAnnexWall} from "./castle-museo-militar-anexo.js";
 import {MILITARY_MUSEUM_ID,buildMilitaryMuseumPortico} from './castle-museo-militar-portico.js';
 import {SAN_FERNANDO_TRACK,isSanFernandoTrack,appendSanFernandoTrack} from './castle-san-fernando-track.js';
 import {MONEDA_PLINTH} from './castle-moneda-plinth.js';
@@ -488,6 +489,13 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   const key=keyFor(regionId,component,period,'stone'),clockwise=poly.reduce((s,p,i)=>s+p.x*poly[(i+1)%poly.length].z-poly[(i+1)%poly.length].x*p.z,0)>0;
   for(let i=0;i<poly.length;i++){
    const a=poly[i],b=poly[(i+1)%poly.length],l=Math.hypot(b.x-a.x,b.z-a.z);if(l<.05)continue;
+   const annexSpec=matchMuseumAnnexWall(building.id,a,b,project);
+   if(annexSpec){
+    const feature=buildMuseumAnnexWall({batch,keyFor,regionId,component,period,a,b,base,top,clockwise,heightAt,spec:annexSpec});
+    (qa.museumAnnexFacades??=[]).push(feature);
+    batch.box(keyFor(regionId,component,period,'ashlar'),(a.x+b.x)/2,top-.20,(a.z+b.z)/2,l,.2,.38,-Math.atan2(b.z-a.z,b.x-a.x),.94);
+    continue;
+   }
    const positions=[],bottomA=Math.min(base,heightAt(a.x,a.z)-.2),bottomB=Math.min(base,heightAt(b.x,b.z)-.2);
    if(clockwise)quad(positions,[b.x,bottomB,b.z],[a.x,bottomA,a.z],[a.x,top,a.z],[b.x,top,b.z]);else quad(positions,[a.x,bottomA,a.z],[b.x,bottomB,b.z],[b.x,top,b.z],[a.x,top,a.z]);batch.raw(key,positions,.94+noise(i*19)*.09);
    // A roof edge and modest recesses describe the mapped present building;
