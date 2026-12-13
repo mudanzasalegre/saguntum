@@ -45,19 +45,19 @@ export function appendTheatreCanopyCrossing(beam,roofBack,roofFront,roofTop) {
  return {pairs,members};
 }
 
-// The canopy reads as pale metal with a narrow darker lip in the reference
-// views. Split only the existing front-facing skin; all five other faces
-// keep their exact vertex data and no geometry extends beyond the slab.
+// The pale front and the upper skin carry different tonal readings. Keep
+// the four remaining faces exact; no new rib, thickness or displacement.
 export function appendTheatreCanopyFront(THREE,batch,key,slab,transform){
-  const front=slab.groups.find(g=>g.materialIndex===4);
+  const front=slab.groups.find(g=>g.materialIndex===4),top=slab.groups.find(g=>g.materialIndex===2);
   const position=slab.getAttribute('position'),normal=slab.getAttribute('normal');
   const indices=Array.from(slab.index.array);
-  const face=indices.slice(front.start,front.start+front.count);
+  const face=indices.slice(front.start,front.start+front.count),topFace=indices.slice(top.start,top.start+top.count);
   if(face.length!==6||face.some(i=>normal.getZ(i)!==1))throw new Error('Canopy front is not the +Z side');
+  if(topFace.length!==6||topFace.some(i=>normal.getY(i)!==1))throw new Error('Canopy top is not the +Y side');
   const x0=Math.min(...face.map(i=>position.getX(i))),x1=Math.max(...face.map(i=>position.getX(i)));
   const y0=Math.min(...face.map(i=>position.getY(i))),y1=Math.max(...face.map(i=>position.getY(i)));
   const z=position.getZ(face[0]);
-  slab.setIndex(indices.slice(0,front.start).concat(indices.slice(front.start+front.count)));
+  slab.setIndex(indices.filter((_,i)=>!(i>=front.start&&i<front.start+front.count)&&!(i>=top.start&&i<top.start+top.count)));
   slab.clearGroups();
   batch.geometry(key,slab,transform);
   const limits=[y0,y0+(y1-y0)*.20,y0+(y1-y0)*.84,y1];
@@ -69,5 +69,21 @@ export function appendTheatreCanopyFront(THREE,batch,key,slab,transform){
     strip.computeVertexNormals();
     batch.geometry(key,strip,transform,[.63,1.04,1.16][i]);
     strip.dispose();
+  }
+  // ICV's orthophoto shows weak light/dark variation parallel to the slope.
+  // This is not a seam count or a mapping of the aerial photograph. The
+  // strips remain exactly coplanar to the old upper face.
+  const zz0=Math.min(...topFace.map(i=>position.getZ(i))),zz1=Math.max(...topFace.map(i=>position.getZ(i)));
+  const topY=position.getY(topFace[0]),strips=34;
+  for(let i=0;i<strips;i++){
+    const a=THREE.MathUtils.lerp(x0,x1,i/strips),b=THREE.MathUtils.lerp(x0,x1,(i+1)/strips);
+    const k=Math.sin(i*37.56+6.17)*43758.5463,r=k-Math.floor(k);
+    const tint=.987+.022*Math.sin(i*.43)+.017*Math.cos(i*1.35)+.051*(r-.5);
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute([
+       a,topY,zz1,b,topY,zz1,b,topY,zz0,a,topY,zz1,b,topY,zz0,a,topY,zz0
+    ],3));g.computeVertexNormals();
+    batch.geometry(key,g,transform,tint);
+    g.dispose();
   }
 }

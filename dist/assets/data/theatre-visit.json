@@ -2579,6 +2579,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/cubierta-estrias-superiores-visores.webp",
+            "width": 1180,
+            "height": 624,
+            "kind": "diagram",
+            "dateLabel": "Contraste con ortofotos de 2024 y 2025",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Comparativa cenital del modelo de la cubierta del Teatro. La cara superior revisada muestra variaciones de tono suaves en la dirección de la pendiente.",
+            "caption": "Las ortofotos dejan distinguir franjas suaves en la cara superior. Se representan sólo como variación de tono, sin crear más nervios o juntas físicas, sin cambiar la pendiente o el canto.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cubierta-estrias-superiores.md"
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/frente-galeria-juntas-visores.webp",
             "width": 1270,
             "height": 424,
@@ -2736,6 +2747,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la cubierta desde arriba · ortofoto ICV 2025",
+            "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:25830&BBOX=733377,4395400,733497,4395510&WIDTH=900&HEIGHT=825&FORMAT=image/jpeg",
+            "note": "ICV, producto RGB de la ortofoto provincial de 15 cm. Se leen bandas débiles; no permiten contar chapas ni medir las juntas."
+          },
           {
             "label": "Las juntas vistas desde la tarima · Domus, n.º 756",
             "url": "https://www.domusweb.it/content/dam/domusweb/it/from-the-archive/2024/01/11/giorgio-grassi-e-il-teatro-di-sagunto-dallarchivio-domus/domus-sagunto-5.JPG.foto.rmedium.jpg",
