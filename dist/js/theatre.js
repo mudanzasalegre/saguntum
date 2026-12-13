@@ -1,5 +1,5 @@
 import {westStageOpenings,appendWestStageReturn} from './theatre-west-stage-return.js';
-import {appendStageStairCheek} from './theatre-stage-stair-cheeks.js';
+import {appendStageStairCheek,appendStageSideTreads} from './theatre-stage-stair-cheeks.js';
 import {appendCanopyWallPlates} from './theatre-canopy-wall-plates.js';
 import {appendScenicPatternPanel} from './theatre-frons-pattern.js';
 import {appendAditusOuterRing} from './theatre-aditus-outer-ring.js';
@@ -748,7 +748,7 @@ function appendStageEastGrilles(b,key,sideX,z){
   b.box(K('basilicas','mixed','masonry'),x,-3.175,z,w,8.45,d);
   b.box(K('basilicas','contemporary','limestone'),x-sign*3,1.05,z+d/2-.35,2.1,.3,1.1);
   // Exterior steps join the aditus level to the side stage door.
-  for(let i=0;i<17;i++)b.box(K('basilicas','contemporary','limestone'),sign*(23.4+i*.49),.22+i*.31,-5.65,.51,.32,1.55,0,.96);
+  appendStageSideTreads(b,K('basilicas','contemporary','limestone'),sign);
    (qa.rehabilitation.stageStairCheeks??=[]).push(appendStageStairCheek(b,K('basilicas','contemporary','brick'),sign));
   plan('basilicas',[[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'wall','contemporary');
  }

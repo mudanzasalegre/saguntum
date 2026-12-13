@@ -30,3 +30,24 @@ export function appendStageStairCheek(batch,key,sign){
   batch.raw(key,points,.94);
   return {side:sign===1?'east':'west',treadsPreserved:s.count,body:'interpretive visible brick cheeks',opensNoNewRoute:true};
 }
+
+// Both side stairs in the Portaceli/Chen Hao photographs read as pale
+// nosings against more muted horizontal treads. Only vertex tint changes;
+// do not add a lip, rescale steps, or move a landing from a photograph.
+const treadVariation=[.938,.921,.929,.910,.940,.925,.914,.934];
+export function appendStageSideTreads(batch,key,sign){
+  if(sign!==-1&&sign!==1)throw new RangeError('Stage side must be -1 or 1');
+  const s=STAGE_SIDE_STAIR;
+  for(let step=0;step<s.count;step++){
+    const c=s.firstX+step*s.run,begin=batch.parts.get(key)?.c.length??0;
+    batch.box(key,sign*c,s.firstY+step*s.rise,s.z,s.treadWidth,s.treadHeight,s.treadDepth,0,.96);
+    const part=batch.parts.get(key), variation=treadVariation[(step+(sign>0?3:0))%treadVariation.length];
+    for(let i=begin;i<part.c.length;i+=3){
+      const front=part.n[i]*sign<-.995, top=part.n[i+1]>.995;
+      if(!front&&!top)continue;
+      const back=sign*part.p[i]>c;
+      const value=front?.995:variation-(back?.081:0);
+      part.c[i]=value;part.c[i+1]=value;part.c[i+2]=value*(top?.984:1);
+    }
+  }
+}
