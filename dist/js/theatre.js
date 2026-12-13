@@ -596,7 +596,9 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  crownCap(K('escena-posterior','contemporary','limestone'),{z:-22.75,width:53.9,depth:1.05});
  const sharedWindows=[...Array.from({length:9},(_,i)=>({x:(i-4)*4.85,width:1.55,bottom:14.15,height:1.8})),...Array.from({length:15},(_,i)=>({x:(i-7)*2.95,width:.9,bottom:17.35,height:.85}))];
  const groundDoors=rearDoorXs.map(x=>({x,width:x===0?3.35:2.5,bottom:1.2,height:x===0?6.65:3.6}));
- const galleryDoors=Array.from({length:9},(_,i)=>({x:(i-4)*4.85,width:1.30,bottom:8.3,height:2.25}));
+ // The +8.30 plan and the stage-facing photograph show solid brick on
+ // the gallery axis. Keep the eight flanking openings and the nine upper windows.
+ const galleryDoors=[-4,-3,-2,-1,1,2,3,4].map(i=>({x:i*4.85,width:1.30,bottom:8.3,height:2.25}));
  perforatedWall(b,sceneKey,{z:-18.35,y0:1.2,y1:crownBase,width:52.75,depth:.72,openings:[...groundDoors,...galleryDoors,...sharedWindows]});
  crownCap(sceneKey,{z:-18.35,width:52.75,depth:.72});
  appendTheatreScenicWindowBars(b,K('escena-posterior','contemporary','metal'),sharedWindows.slice(0,9),-18.10);
