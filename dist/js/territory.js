@@ -107,7 +107,10 @@ export async function openSimulator({atlasMode=false}={}){
   }
   function showTheatreControls(note){
     const theatre=selected?.id==='theatre',old=theatreEra==='historical';
-    showStopPhotos(selected?.id==='castle'?'castle':theatre?(old?'theatre-historical':'theatre'):null,activeStop?.id);
+    // Before the reform uses an overview without a present-day stop or pose.
+    // Keep its photographs available without selecting a stop or moving the camera.
+    const photoId=activeStop?.id??(theatre&&old?'teatro-conjunto':null);
+    showStopPhotos(selected?.id==='castle'?'castle':theatre?(old?'theatre-historical':'theatre'):null,photoId);
     theatreToggle.hidden=!theatre;theatrePlan.hidden=!theatre||!old||!!heritage;
     const inCrossSection=theatre&&old&&!!heritage?.stats.theatreSectionD;
     theatreArchive.hidden=!theatre||!old||!theatreArchiveList.firstChild;
