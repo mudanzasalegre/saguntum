@@ -3550,7 +3550,8 @@
         "estudiantes-aranegui-muros-bajos-2015",
         "estudiantes-martinez-lectura-2012",
         "estudiantes-archaechemis-torre-2020",
-        "estudiantes-mela-sala-2013"
+        "estudiantes-mela-sala-2013",
+        "estudiantes-torres-frente-sur-2021"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -3684,9 +3685,30 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-estudiantes-sala-centro.md",
             "alt": "Dos vistas interpretadas de parte del Centro de Visitantes: muro de piedra, mueble ocre y paso a su derecha bajo una cubierta gris.",
             "caption": "Arriba, desde la sala; abajo, corte sin techo ni muro lateral. Solo se representan relaciones visibles en la foto de archivo. No es una planta medida ni el montaje actual."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/estudiantes-huecos-ala-suroeste-visores.webp",
+            "width": 1072,
+            "height": 486,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "13 de diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-estudiantes-huecos-ala-suroeste.md",
+            "alt": "Comparativa: varias ventanas genéricas grandes dan paso a dos huecos más pequeños y retranqueados bajo el alero del ala suroeste.",
+            "caption": "Se destacan los dos huecos que se ven desde la ladera. El primero tiene dintel gris. Las dimensiones son aproximadas y la vegetación de las fotos oculta parte del paño."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver los dos huecos bajos desde la ladera del Castillo",
+            "url": "https://actualidadvalencia.com/wp-content/uploads/2026/10/261008_EDUC_Foto-Centre-de-Visitants-Castell-de-Sagunt.webp",
+            "note": "Imagen difundida con la noticia de octubre de 2026; no consta cuándo se tomó. La vegetación oculta el resto de la pared. Solo enlace."
+          },
+          {
+            "label": "Ver el dintel gris del primer hueco · Mònica Torres, 2021",
+            "url": "https://imagenes.elpais.com/resizer/v2/WB73Y64HRNDHBJCTNJN5QWRQNA.JPG?auth=63406bcecaee8a04f2350962260820216f2f19a17b60a678bc3d0e71833ea9e2&width=1960",
+            "note": "El País, publicada el 29 de abril de 2021. Es el hueco del paño sur, al otro lado de la esquina de sillares grises, no las dos ventanas superpuestas de poniente."
+          },
           {
             "label": "Ver la foto de la sala y del alero del Centro · figs. 6.86 y 6.87",
             "url": "https://www.mela-project.polimi.it/upl/cms/attach/20131029/165134178_5998.pdf#page=61",
@@ -5679,6 +5701,17 @@
       "url": "https://www.mela-project.polimi.it/upl/cms/attach/20131029/165134178_5998.pdf#page=61",
       "accessed": "2026-12-13",
       "note": "La fig. 6.86 muestra parte del interior del Centro antes de su apertura al público. Su pie no fecha la toma. No es un plano ni una comprobación del montaje de 2026. Fotos enlazadas, no reproducidas."
+    },
+    {
+      "id": "estudiantes-torres-frente-sur-2021",
+      "title": "Esquina de poniente y primer hueco del frente sur del Centro de Visitantes",
+      "author": "Mònica Torres",
+      "year": 2021,
+      "type": "fotografía original",
+      "locator": "El País, 29 de abril de 2021 · foto «Aspecto exterior del centro de recepción»",
+      "url": "https://elpais.com/cultura/2021-04-29/el-castillo-romano-de-sagunto-una-historia-milenaria-descuidada-que-no-se-cuenta-al-visitante.html",
+      "accessed": "2026-12-13",
+      "note": "La foto muestra el dintel gris y el primer hueco de la pared bajo el alero. La ladera oculta el resto del paño. No es una medición ni una foto posterior a la renovación de 2026."
     }
   ],
   "methodology": [

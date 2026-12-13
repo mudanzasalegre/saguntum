@@ -135,6 +135,41 @@ function appendVisitorWestQuoins(batch,key,a,b,top,clockwise,part){
  }
 }
 
+function appendVisitorSouthWindows(batch,key,a,b,roofY,wallY,clockwise,bottomA,bottomB,tint){
+ // Foto difundida en octubre de 2026: dos huecos legibles bajo el alero
+ // del ala occidental. Posiciones aproximadas y sin encuesta de huecos.
+ const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz),yaw=-Math.atan2(dz,dx),orient=clockwise?1:-1;
+ const nx=-dz/l*orient,nz=dx/l*orient;
+ const spans=[
+  {u:l*.28,half:.40,lo:roofY-2.37,hi:roofY-1.42},
+  {u:l*.54,half:.36,lo:roofY-2.33,hi:roofY-1.43}
+ ];
+ const on=(u,y,v=0)=>[a.x+dx*u/l+nx*v,y,a.z+dz*u/l+nz*v];
+ const base=u=>bottomA+(bottomB-bottomA)*u/l;
+ const face=(u,v,y0,y1,y2,y3)=>{
+  const o=[on(u,y0),on(v,y1),on(v,y2),on(u,y3)];
+  const p=clockwise?[...o[3],...o[2],...o[1],...o[3],...o[1],...o[0]]:[...o[0],...o[1],...o[2],...o[0],...o[2],...o[3]];
+  batch.raw(key('stone'),p,tint);
+ };
+ const add=(name,u,y,v,width,height,depth,value)=>{
+  const [x,,z]=on(u,y,v);batch.box(key(name),x,y,z,width,height,depth,yaw,value);
+ };
+ let start=0;
+ for(const {u,half,lo,hi} of spans){
+  const left=u-half,right=u+half;
+  face(start,left,base(start),base(left),wallY,wallY);
+  face(left,right,base(left),base(right),lo,lo);face(left,right,hi,hi,wallY,wallY);
+  add('glass',u,(lo+hi)/2,.195,2*half,hi-lo,.030,.62);
+  for(const s of [-1,1])add('stone',u+s*(half-.018),(lo+hi)/2,.089,.036,hi-lo,.21,.79);
+  add('stone',u,lo+.018,.089,2*half,.036,.21,.89);
+  add('stone',u,hi-.018,.089,2*half,.036,.21,.80);
+  // El dintel gris solo se confirma en el hueco próximo a la esquina.
+  if(start===0)add('visitor-quoin',u,hi+.032,-.012,2*half+.14,.077,.071,.96);
+  start=right;
+ }
+ face(start,l,base(start),base(l),wallY,wallY);
+}
+
 function visitorClerestoryEdge(id,index,points){
  // South-facing wings of the mapped footprint; the alternating returns
  // between them are solid and the north wall is intentionally unchanged.
@@ -573,7 +608,9 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    const clerestory=visitorClerestoryEdge(building.id,i,poly),wallTop=clerestory?top-.66:top;
    const positions=[],bottomA=Math.min(base,heightAt(a.x,a.z)-.2),bottomB=Math.min(base,heightAt(b.x,b.z)-.2);
    const visitorWestPart=visitorWestFacadePart(building.id,i,poly),visitorWestKey=kind=>keyFor(regionId,component,period,kind);
+   const lowerSouth=visitorWestPart==='quoin-south';
    if(visitorWestPart==='recesses')appendVisitorWestWindows(batch,visitorWestKey,a,b,top,clockwise,bottomA,bottomB,.94+noise(i*19)*.09);
+   else if(lowerSouth)appendVisitorSouthWindows(batch,visitorWestKey,a,b,top,wallTop,clockwise,bottomA,bottomB,.94+noise(i*19)*.09);
    else{if(clockwise)quad(positions,[b.x,bottomB,b.z],[a.x,bottomA,a.z],[a.x,wallTop,a.z],[b.x,wallTop,b.z]);else quad(positions,[a.x,bottomA,a.z],[b.x,bottomB,b.z],[b.x,wallTop,b.z],[a.x,wallTop,a.z]);batch.raw(key,positions,.94+noise(i*19)*.09); }
    if(visitorWestPart.startsWith('quoin-'))appendVisitorWestQuoins(batch,visitorWestKey,a,b,top,clockwise,visitorWestPart);
    // A roof edge and modest recesses describe the mapped present building;
@@ -581,7 +618,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    const yaw=-Math.atan2(b.z-a.z,b.x-a.x),nx=-(b.z-a.z)/l,nz=(b.x-a.x)/l;
    if(clerestory)appendVisitorClerestory(batch,kind=>keyFor(regionId,component,period,kind),a,b,top,clockwise,i);
    else batch.box(keyFor(regionId,component,period,'ashlar'),(a.x+b.x)/2,top-.20,(a.z+b.z)/2,l,.2,.38,yaw,.94);
-   if(l>7&&h>4&&detail==='full')for(let j=1;j<Math.floor(l/4.7);j++){
+   if(!lowerSouth&&l>7&&h>4&&detail==='full')for(let j=1;j<Math.floor(l/4.7);j++){
     const t=j/Math.floor(l/4.7),x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;
     for(const side of[-1,1]){
      batch.box(keyFor(regionId,component,period,'glass'),x+nx*.025*side,base+h*.54,z+nz*.025*side,1.05,1.6,.055,yaw,.9);
