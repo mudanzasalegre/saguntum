@@ -342,7 +342,7 @@
         }
       ],
       "lookFor": "Fíjate en el portón oscuro al aire libre, entre un pretil bajo y una fábrica más alta. El antiguo Museo Militar y los restos de la basílica quedan hacia la Plaza de Armas. Mira el antiguo museo: entre las seis columnas se ve el fondo del porche. El tejado inclinado empieza detrás de su cubierta plana.",
-      "modelNote": "Esta visualización distingue las puertas de distintas épocas. El portón reproduce lo visible en mayo de 2025, con cotas estimadas. No indica si el paso está abierto en la actualidad. El Museo Militar distingue seis columnas bajo su cubierta plana, un pórtico al aire libre y el cuerpo de teja detrás. La huella y las alturas de referencia de la maqueta se conservan; el fondo del porche y detalles de las basas son aproximaciones. No se representa acceso a la sala. Las dependencias contiguas son otro cuerpo: se distinguen dos portadas con remate triangular y dos ventanas con rejas, según las vistas de 2014. La ortofoto de 2025 sitúa la huella, no fecha los vanos; ambos accesos se muestran cerrados en la maqueta. No se modifica la cubierta. Bajo el pórtico del Museo Militar, los tres cierres quedan retranqueados. Los dos laterales tienen reja de arcos pequeños superpuestos; el central distingue la reja superior y las hojas oscuras con clavos. El despiece es interpretativo: no se recrean el interior, el cartel exento ni la futura rehabilitación.",
+      "modelNote": "Esta visualización distingue las puertas de distintas épocas. El portón reproduce lo visible en mayo de 2025, con cotas estimadas. No indica si el paso está abierto en la actualidad. El Museo Militar distingue seis columnas bajo su cubierta plana, un pórtico al aire libre y el cuerpo de teja detrás. La huella y las alturas de referencia de la maqueta se conservan; el fondo del porche y detalles de las basas son aproximaciones. No se representa acceso a la sala. Las dependencias contiguas son otro cuerpo: se distinguen dos portadas con remate triangular y dos ventanas con rejas, según las vistas de 2014. La ortofoto de 2025 sitúa la huella, no fecha los vanos; ambos accesos se muestran cerrados en la maqueta. No se modifica la cubierta. Bajo el pórtico del Museo Militar, los tres cierres quedan retranqueados. Los dos laterales tienen reja de arcos pequeños superpuestos; el central distingue la reja superior y las hojas oscuras con clavos. El despiece es interpretativo: no se recrean el interior, el cartel exento ni la futura rehabilitación. En el Museo Militar, el remate frontal distingue la cornisa, el friso y el pequeño rectángulo oscuro que se ve entre las columnas centrales en 2015. La foto hacia 1925 conserva un rótulo; no se repone en el estado contemporáneo.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -353,7 +353,8 @@
         "foto-porton-armas-2025",
         "bivaldi-jh4-387",
         "castillo-museo-militar-mike-2014",
-        "castillo-museo-militar-anexo-mike-2014"
+        "castillo-museo-militar-anexo-mike-2014",
+        "castillo-museo-militar-friso-archivo-1925"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -364,6 +365,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/museo-militar-friso-visores.webp",
+            "width": 1072,
+            "height": 620,
+            "author": "Saguntum · maqueta",
+            "dateLabel": "A partir de la fotografía de enero de 2015",
+            "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto,_Espa%C3%B1a,_2015-01-03,_DD_12-14_HDR.JPG",
+            "alt": "Dos versiones del friso entre la cornisa y las seis columnas, con el pequeño rectángulo oscuro entre los dos soportes centrales en la que se acaba de ajustar.",
+            "caption": "El friso se distingue de la cornisa y del filete inferior. Se representa la pequeña diferencia de tono visible en 2015, sin letras, escudo ni atribuir la función del rectángulo."
+          },
           {
             "src": "./assets/visitas/castle/fotos/museo-ventanas-laterales-visores.webp",
             "width": 1072,
@@ -491,6 +503,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "El friso y el pórtico del museo al terminarse · hacia 1925",
+            "url": "https://castillodesagunto.blogspot.com/2014/03/el-museo-historico-militar-de-sagunto.html",
+            "note": "Imagen atribuida al archivo García Simancas en el blog por el nombre del archivo. Al ampliar la vista en blanco y negro se distingue el rótulo antiguo; no es el museo desaparecido junto al Teatro."
+          },
           {
             "label": "Por dentro del pórtico · postal de la primera mitad del siglo XX",
             "url": "https://www.man.es/man/en/dam/jcr%3A2af29bca-7dbf-405c-8896-b59669f1a389/man-bol-2017-35-257.pdf#page=2",
@@ -6117,6 +6134,17 @@
       "year": 2025,
       "locator": "CASVA 7, p. impresa 22 (PDF p. 24), las dos fotos superiores",
       "note": "La foto derecha es del interior en septiembre de 2007; la izquierda ilustra el exterior en 2025. El artículo identifica el edificio como antiguo almacén de la pólvora de Almenara. No aporta plano ni cotas que permitan asignarle una de las huellas de la escena.",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "castillo-museo-militar-friso-archivo-1925",
+      "title": "El Museo Histórico-Militar recién acabado, según el pie de la imagen",
+      "author": "Fotógrafo no identificado; copia rotulada García Simancas difundida por Murbiter",
+      "url": "https://castillodesagunto.blogspot.com/2014/03/el-museo-historico-militar-de-sagunto.html",
+      "type": "fotografía de archivo",
+      "year": 2014,
+      "locator": "El Museo Histórico-Militar de Sagunto, 12 de marzo de 2014; imagen en blanco y negro del pórtico",
+      "note": "El pie sitúa la vista en 1925. La línea de letras y el motivo central se distinguen en el friso. No se calcan ni se trasladan al estado contemporáneo. La publicación no identifica al autor ni una licencia de reutilización.",
       "accessed": "2026-12-13"
     }
   ],

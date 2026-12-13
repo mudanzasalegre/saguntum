@@ -212,8 +212,21 @@ export function buildMilitaryMuseumPortico({THREE,batch,keyFor,project,heightAt,
 
  // Only a narrow stone lip goes forward of the slab. No triangular front
  // faces, no inserted wall between columns, and no open room behind it.
- boxAt('worn-ashlar',span/2,.095,eave-.07,span,.14,.29,.93);
- boxAt('ashlar',span/2,.14,cap+.035,span,.07,.29,.86);
+ // Delso's 2015 view distinguishes the narrow cornice, exposed smooth
+ // frieze, and lower bead. Keep the existing slab/eave and the column datum.
+ boxAt('worn-ashlar',span/2,.095,eave-.042,span,.084,.29,.93);
+ boxAt('ashlar',span/2,.14,cap+.018,span,.036,.29,.86);
+ // Shallow, dark area between the central columns, as photographed in 2015.
+ // Do not engrave the inscription visible only in the published 1925 image.
+ const friezeCentre={u:span*.5,y:cap+.109,width:.194,height:.120};
+ function friezeFinish(u0,u1,y0,y1,tone){
+  const at=(u,y)=>v(pt(u,-.004),y),p=[];
+  face(p,at(u1,y0),at(u0,y0),at(u0,y1),at(u1,y1));
+  batch.raw(K('ashlar'),p,tone);
+ }
+ friezeFinish(.025,span-.025,cap+.044,cap+.054,.76);
+ if(detail==='full')friezeFinish(friezeCentre.u-friezeCentre.width*.5,friezeCentre.u+friezeCentre.width*.5,
+  friezeCentre.y-friezeCentre.height*.5+.011,friezeCentre.y+friezeCentre.height*.5,.70);
  const columns=[];
  for(let i=0;i<COLUMNS;i++){
   const u=.49+(span-.98)*i/(COLUMNS-1),side=.49,p=pt(u,side);
