@@ -1716,7 +1716,7 @@
         }
       ],
       "lookFor": "Observa la abertura, el espacio bajo el graderío y el corredor al que llega. La fábrica rugosa del entorno y las barandillas claras ayudan a distinguir las capas visibles. En «Antes de la reforma», compara cómo se ensanchan los dos accesos estrechos dibujados cerca del eje.",
-      "modelNote": "La geometría permite leer los huecos y el soporte. El detalle de las escaleras y protecciones es aproximado: el IVC documenta actuaciones posteriores a algunas fotografías de referencia. El suelo del paso se diferencia de los muros: el firme es continuo, con grano y desgaste, sin juntas de sillares. El acabado no modifica la sección ni presupone que los cuatro pasos sean visitables hoy. El reportaje publicado en junio de 2026 muestra soluciones distintas: pasos escalonados, un tramo de firme rugoso y una galería de firme más liso. Sin orientar las tomas no se asigna cada acabado o rasante a un vomitorio concreto. La fototeca incluye un detalle 3D independiente para leer la red y las luces que se ven en la foto de 2026; no se coloca el sistema en los cuatro pasos modelados ni se abre un tramo nuevo. La fototeca histórica separa dos bocas con arco y los peldaños visibles. No las coloca en una galería concreta ni afirma que se pudiera atravesar el tramo.",
+      "modelNote": "La geometría permite leer los huecos y el soporte. El detalle de las escaleras y protecciones es aproximado: el IVC documenta actuaciones posteriores a algunas fotografías de referencia. El suelo del paso se diferencia de los muros: el firme es continuo, con grano y desgaste, sin juntas de sillares. El acabado no modifica la sección ni presupone que los cuatro pasos sean visitables hoy. El reportaje publicado en junio de 2026 muestra soluciones distintas: pasos escalonados, un tramo de firme rugoso y una galería de firme más liso. Sin orientar las tomas no se asigna cada acabado o rasante a un vomitorio concreto. La fototeca incluye un detalle 3D independiente para leer la red y las luces que se ven en la foto de 2026; no se coloca el sistema en los cuatro pasos modelados ni se abre un tramo nuevo. La fototeca histórica separa dos bocas con arco y los peldaños visibles. No las coloca en una galería concreta ni afirma que se pudiera atravesar el tramo. En el estudio se puede ocultar la red para mirar el intradós y acercar el encuadre al hueco lateral por el que entra la luz. Su profundidad y el remate inferior no se conocen: el detalle no sitúa un vano nuevo sobre el mapa.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-ivc-obras-2026",
@@ -1752,6 +1752,7 @@
       "fov": 58,
       "gallery": {
         "variant": "phototheque-v1",
+        "constructiveStudy": "./assets/visitas/theatre/modelos/galeria-malla-2026.html",
         "photos": [
           {
             "src": "./assets/visitas/theatre/fotos/reja-abanico-2020-pve.webp",

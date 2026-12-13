@@ -59,6 +59,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
     './assets/visitas/castle/modelos/telegrafo-ciudadela-linea.html':['Abrir el mapa de la línea del telégrafo','Rumbos a Almenara y a la posición propuesta de Puig. No es un recorrido ni un mapa de visibilidad.'],
     './assets/visitas/castle/modelos/foro-z01-traviesas.html':['Explorar la escalera exterior del Foro en 3D','Tramo, barandilla y corte del apoyo. Medidas del proyecto, no de la obra terminada.'],
     './assets/visitas/theatre/modelos/malla-azul-graderio.html':['Ver la malla azul del graderío en 3D','Hebras que asoman entre las piedras y un corte de lectura, sin localizar la junta en el graderío.'],
+    './assets/visitas/theatre/modelos/galeria-malla-2026.html':['Mirar la galería, la red y la luz en 3D','Tres encuadres de la galería fotografiada en 2026. Puedes ocultar la red para leer la bóveda; no es un recorrido.'],
     './assets/visitas/castle/modelos/dos-mayo-cisterna-roca.html':['Ver la cisterna de Dos de Mayo excavada en la roca','Medidas del inventario, capa de cal y corte sin fondo. No se sitúa la boca en el mapa.']
   };
   const constructivePath=gallery?.constructiveStudy;
