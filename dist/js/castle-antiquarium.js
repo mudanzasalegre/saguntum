@@ -1,4 +1,5 @@
 import {appendAntiquariumPendantLamps} from './antiquarium-pendant-lamps.js';
+import {appendAntiquariumEaveTiles} from './antiquarium-eave-tiles.js';
 import {finishAntiquariumEnd} from './antiquarium-end-finish.js';
 import {antiquariumWallFront} from './antiquarium-facade-band.js';
 // Present-day lapidarium on OSM way 180732338. The skew at each end is
@@ -145,13 +146,7 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
   beam('gallery-timber',[left,roofY(edge)+.10,edge],[right,roofY(edge)+.10,edge],.13,.18);
   box('iron',length/2,roofY(edge)+.085,edge-.065,length+.47,.105,.12,.89);
   for(const u of [length*.16,length*.65,.985*length])cylinder('iron',u,1.50,-.18,.047,.047,3,.84,8);
-  // Shallow rolls produce an oblique tile silhouette without instancing
-  // thousands of individual tiles on a phone.
-  const tileRows=Math.ceil(length/.24);
-  for(let i=0;i<tileRows;i++){
-    const u=mix(left,right,i/tileRows),d=depth(u);
-    beam('tile',[u,roofY(edge)+.175,edge-.035],[u,roofY(d)+.175,d],.093,.065,.87+(i%5)*.035);
-  }
+  appendAntiquariumEaveTiles({beam,solid,left,right,length,edge,roofY,depth,rounded:detail==='full'});
   for(let i=0;i<=27;i++){
     const u=mix(.16,length-.16,i/27),d=depth(u);
     beam('gallery-timber',[u,roofY(-.44)-.015,-.44],[u,roofY(d)-.015,d],i%3===0?.18:.09,i%3===0?.22:.12,.88+(i%3)*.04);

@@ -3408,7 +3408,7 @@
         }
       ],
       "lookFor": "Sigue las acanaladuras del bloque largo. Cambian de cuatro en la cara ancha a tres en la más estrecha. A la izquierda de la puerta se lee «Antiquari epigràfic · Castell de Sagunt». Mira la cuadrícula recta de las dos hojas, por fuera del marco de madera.",
-      "modelNote": "La planta sigue la huella del edificio en la cartografía. Las alturas, el acabado y la posición de las dos piezas exteriores interpretan imágenes y medidas de distintas fechas. Las hojas en retícula quedan hacia la plaza. Su ángulo, el grosor de sus barras y la colocación de las placas son aproximados; la marca superior no se transcribe. El paso virtual conserva su anchura y no confirma que la sala esté abierta. La vista de la plaza distingue la banda lisa y clara situada bajo la madera del alero. Su altura en la maqueta es orientativa; la cubierta y los huecos no se mueven.",
+      "modelNote": "La planta sigue la huella del edificio en la cartografía. Las alturas, el acabado y la posición de las dos piezas exteriores interpretan imágenes y medidas de distintas fechas. Las hojas en retícula quedan hacia la plaza. Su ángulo, el grosor de sus barras y la colocación de las placas son aproximados; la marca superior no se transcribe. El paso virtual conserva su anchura y no confirma que la sala esté abierta. La vista de la plaza distingue la banda lisa y clara situada bajo la madera del alero. Su altura en la maqueta es orientativa; la cubierta y los huecos no se mueven. En detalle alto se distinguen las cabezas curvas de las tejas en el lado de la plaza, por delante de la madera. La forma se interpreta a partir de dos vistas; no se cambia la pendiente, el vuelo ni el interior.",
       "sourceIds": [
         "plan-director-2000",
         "foto-antiquarium-2022",
@@ -3433,6 +3433,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/castle/fotos/antiquarium-tejas-alero-visores.webp",
+            "width": 1270,
+            "height": 445,
+            "kind": "diagram",
+            "alt": "Detalle comparado del alero: los remates rectos pasan a ser curvos en el borde de la teja sobre la madera.",
+            "caption": "Detalle aislado de la malla de Atlas y Simulador, con el mismo vuelo y altura. El remate se interpreta en dos fotografías; no es un recuento de las tejas.",
+            "dateLabel": "Comparativa de la maqueta",
+            "author": "Saguntum Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-antiquarium-tejas-alero.md"
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/antiquarium-entrada-desde-plaza.webp",
