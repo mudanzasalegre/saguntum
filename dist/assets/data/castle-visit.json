@@ -4302,6 +4302,13 @@
       "narrative": "La Ciudadela ocupa la cresta entre San Fernando y Dos de Mayo. El muro sur sigue los quiebros de la roca. Al otro lado, un foso seco separa la posición alta del recinto occidental.",
       "facts": [
         {
+          "text": "En el inventario de la línea Madrid–Barcelona, la torre L2_32 de Sagunto se lee entre la estación desaparecida de Puig y la torre conservada en el municipio de Almenara.",
+          "sourceIds": [
+            "ipce-telegrafia"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "Entre San Fernando y Dos de Mayo, Ciudadela conserva los emplazamientos de Hércules y del Penó.",
           "sourceIds": [
             "plan-director-2000"
@@ -4365,7 +4372,19 @@
       "nearLabel": "Ver los almacenes",
       "gallery": {
         "variant": "phototheque-v1",
+        "constructiveStudy": "./assets/visitas/castle/modelos/telegrafo-ciudadela-linea.html",
         "photos": [
+          {
+            "src": "./assets/visitas/castle/fotos/telegrafo-ciudadela-linea.webp",
+            "width": 1180,
+            "height": 690,
+            "kind": "diagram",
+            "dateLabel": "Torre de la Ciudadela · 1849–1850",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Mapa orientado al norte. Desde Sagunto, la torre de Almenara queda al noreste, a 10,5 km, y la posición propuesta de Puig al sur-suroeste, a unos 9,7 km.",
+            "caption": "Las tres estaciones se sitúan a partir del inventario del IPCE. El trazo discontinuo indica que la posición exacta de Puig se desconoce. No es un mapa de visibilidad ni un itinerario para llegar a las torres.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-telegrafo-linea.md"
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/telegrafo-anteojo-norte-visores.webp",
@@ -4501,6 +4520,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver las fotos orientadas hacia las estaciones vecinas · IPCE, p. 234",
+            "url": "https://www.cultura.gob.es/planes-nacionales/dam/jcr%3Aacb2cbc4-d388-4f43-86c7-353b0aa89a45/telegrafia-optica-esp.pdf#page=234",
+            "note": "Los encuadres del inventario indican dónde buscar Puig y Almenara. No son vistas garantizadas desde un anteojo que se use hoy."
+          },
           {
             "label": "Ver el cordón entre los dos pisos · Emilio Borque, COIT",
             "url": "https://forohistorico.coit.es/images/biblioteca/wiki-telopt/lb032/31518585486_6cc19dff5d_b.jpg",
