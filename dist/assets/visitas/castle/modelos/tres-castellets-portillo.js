@@ -38,15 +38,49 @@ function stoneSkin(){
    x+=w;i++;}
   y+=h;
  }
- // Broad pale cap following the descending crown; the joints/stones are
- // generated rather than traced. Separate only the returns visible in photo.
+ // The second exterior view separates a coarse continuous cap from the
+ // stones below it. The joint is illustrative, not a phase or material date.
  for(let i=0;i<crown.length-1;i++){
   const [a,b]=crown[i],[c,d]=crown[i+1];if(c-a<.02)continue;
   const [x0,y0]=xy(a,b),[x1,y1]=xy(c,d);
   ctx.save();ctx.translate(x0,y0);ctx.rotate(Math.atan2(y1-y0,x1-x0));
   const len=Math.hypot(x1-x0,y1-y0);
-  for(let t=0,k=0;t<len;k++){const w=Math.min(len-t,37+35*noise(k,i,11));stone(i,k,t,0,w,25,true);t+=w;}
+  ctx.fillStyle='#bba688';ctx.beginPath();
+  ctx.moveTo(0,0);ctx.lineTo(len,0);ctx.lineTo(len,25);
+  for(let x=len;x>0;x-=14)ctx.lineTo(x,25+5*noise(x,i,9));
+  ctx.lineTo(0,25);ctx.fill();
+  for(let n=0;n<len*7;n++){
+   const x=len*noise(n,i,15),y=24*noise(n,i,16);
+   ctx.fillStyle=n%3?'rgba(75,58,39,.2)':'rgba(248,226,194,.26)';
+   ctx.fillRect(x,y,1+2*noise(n,i,17),1);
+  }
   ctx.restore();
+ }
+ // Narrow brick arch band in the close photograph. Solely a face texture:
+ // keep the aperture silhouette and the existing graphic cut unchanged.
+ const {left,right,jambTop,archTop}=PORTILLO;
+ const intrados=x=>archTop-(archTop-jambTop)*(x/right)**2;
+ function archPoint(x,out){
+  return xy(x+out*.56*x,jambTop+(intrados(x)-jambTop)+out);
+ }
+ function archBand(x0,x1,inner,outer,color){
+  const poly=[archPoint(x0,inner),archPoint(x1,inner),archPoint(x1,outer),archPoint(x0,outer)];
+  ctx.fillStyle=color;ctx.beginPath();poly.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.closePath();ctx.fill();
+ }
+ archBand(left,right,-.13,.185,'#8e745b');
+ for(let i=0;i<18;i++){
+  const x0=left+(right-left)*i/18+.003,x1=left+(right-left)*(i+1)/18-.003;
+  const t=Math.round(156+22*noise(i,9,13));
+  archBand(x0,x1,-.005,.168+.014*noise(i,10,9),'rgb('+t+','+(t-30)+','+(t-53)+')');
+ }
+ // Two visible dark recesses below the first lower crown. No depth or
+ // function is inferred; the marks do not become holes in the mesh.
+ for(const [x,y,w,h] of [[2.66,2.52,.11,.08],[3.07,2.20,.14,.12]]){
+  const [px,py]=xy(x,y),[qx,qy]=xy(x+w,y-h);
+  ctx.fillStyle='#8c7557';ctx.fillRect(px-2,py-2,qx-px+4,qy-py+4);
+  ctx.fillStyle='#554738';ctx.beginPath();ctx.moveTo(px,py+1);ctx.lineTo(qx-1,py);
+  ctx.lineTo(qx,qy-2);ctx.lineTo(px+2,qy);ctx.closePath();ctx.fill();
  }
  // Short irregular bands immediately below the aperture, not navigable steps.
  const [x,y]=xy(-.54,.66);
