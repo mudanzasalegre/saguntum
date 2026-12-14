@@ -2,7 +2,7 @@ import {appendDitchMouthFace} from './castle-dos-mayo-huecos-foso.js';
 import {ciudadelaNoseFace,ciudadelaNoseRaw} from './castle-ciudadela-nose-finish.js';
 import {registerCiudadelaArchUV,applyCiudadelaArchUV} from './castle-ciudadela-arch-uv.js';
 import {appendCiudadelaToeRest} from './castle-ciudadela-toe-rest.js';
-import {shadeCiudadelaStoreFront} from './castle-ciudadela-store-front.js';
+import {shadeCiudadelaStoreFront,cutCiudadelaStoreScar} from './castle-ciudadela-store-front.js';
 import {MAGAZINE_FRONT} from './castle-ciudadela-undercut.js';
 import {buildCiudadelaCoping,appendCiudadelaVisibleRail} from './castle-ciudadela-cornisa.js';
 import {buildCiudadelaVault} from './castle-ciudadela-boveda.js';
@@ -177,7 +177,11 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   for(const door of doors){
     const {u,base}=door,lo=u-half,hi=u+half,spring=base+3.25;
     if(last>0)shadeCiudadelaStoreFront({batch,key:key(magazine,'east-masonry'),u0:last,u1:lo,base0:baseY(last),base1:baseY(lo),top:coping-.018,xyz,outside,half,detail});
-    else panel(last,lo);
+    else {
+      const scar=cutCiudadelaStoreScar({emit:data=>face(magazine,'east-masonry',data),batch,key:key('ciudadela-almacenes-muesca','east-masonry'),
+        u0:last,u1:lo,base0:baseY(last),base1:baseY(lo),top:coping-.018,doorBase:base,xyz,outside,along,quad:directedQuad});
+      if(scar)record.magazineScar=scar;else panel(last,lo);
+    }
     last=hi;
     const threshold=base+.025,slices=12;
     for(const side of [-1,1]){

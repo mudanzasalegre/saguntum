@@ -4740,6 +4740,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/ciudadela-almacenes-muesca-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación de la maqueta",
+            "alt": "Dos vistas del mismo paño de los almacenes muestran la muesca horizontal en la piedra a la derecha del arco.",
+            "caption": "A la derecha del vano aparece la muesca horizontal que se ve en las fotos. Es un pequeño entrante ciego; no modifica el arco ni comunica con el almacén.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-ciudadela-almacenes-muesca.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/ciudadela-almacenes-barandilla-visores.webp",
             "width": 1240,
             "height": 694,
@@ -4995,6 +5006,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la muesca al lado del arco · noviembre de 2025",
+            "url": "https://s2.wklcdn.com/image_331/9933817/238883441/142115954.400x300.jpg",
+            "note": "Frank Rutas Senderismo, Wikiloc. El hueco oscuro se distingue a la derecha de la jamba. La imagen no permite medir profundidad ni atribuir su función."
+          },
           {
             "label": "Els Tres Pouets: frente de la esquina conservada",
             "url": "https://s1.wklcdn.com/image_15/451345/35624778/23024704.400x300.jpg",
