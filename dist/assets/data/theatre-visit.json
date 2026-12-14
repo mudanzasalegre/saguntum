@@ -417,6 +417,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/vomitoria-bocas-historicas-en-graderio.webp",
+            "width": 1240,
+            "height": 734,
+            "author": "Saguntum · Atlas vivo, a partir de Antonio Almagro",
+            "dateLabel": "Teatro anterior a la reforma · comparativa de diciembre de 2026",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "alt": "Los dos arcos históricos aparecen al final de las dos escaleras centrales en la misma vista de la cávea de antes de la reforma.",
+            "caption": "Dos bocas documentadas delante del muro alto. Sus luces difieren; no se abren las galerías que quedan detrás."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/teatro-ortofotos-1977-2025.webp",
             "width": 1280,
             "height": 657,
@@ -614,6 +625,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Localizar las dos bocas a partir de la Planta 1 de Almagro",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_02",
+            "note": "Levantamiento fotogramétrico publicado en 1979. Las dos escaleras próximas al eje de esta planta orientan la posición de las embocaduras. La silueta se contrastó con la sección C y la lámina IV."
+          },
           {
             "label": "Ver el Teatro y el museo en una vista aérea de todo el cerro",
             "url": "https://www.auntirdepedra.com/2011/08/la-telegrafia-optica-al-pais-valencia.html",
@@ -2063,6 +2079,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/vomitoria-bocas-historicas-en-graderio.webp",
+            "width": 1240,
+            "height": 734,
+            "author": "Saguntum · Atlas vivo, a partir de Antonio Almagro",
+            "dateLabel": "Teatro anterior a la reforma · comparativa de diciembre de 2026",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "alt": "Los dos arcos históricos aparecen al final de las dos escaleras centrales en la misma vista de la cávea de antes de la reforma.",
+            "caption": "Dos bocas documentadas delante del muro alto. Sus luces difieren; no se abren las galerías que quedan detrás."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/vomitoria-bocas-historicas-lectura.webp",
             "width": 1140,
             "height": 610,
@@ -2089,6 +2116,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Localizar las dos bocas a partir de la Planta 1 de Almagro",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_02",
+            "note": "Levantamiento fotogramétrico publicado en 1979. Las dos escaleras próximas al eje de esta planta orientan la posición de las embocaduras. La silueta se contrastó con la sección C y la lámina IV."
+          },
           {
             "label": "La boca de la izquierda y su escalera · sección C",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",

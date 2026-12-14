@@ -1,6 +1,7 @@
 import * as T from '../assets/vendor/three.core.js';
 import {appendLegacyOuterWall,refineLegacyOuterWallMap,LEGACY_OUTER_WALL} from './theatre-pre-reform-outer-wall.js';
 import {legacyCrownGap} from './theatre-pre-reform-crown.js';
+import {createLegacyMidMouths} from './theatre-pre-reform-mid-mouths.js';
 
 // Dominant plan lines of Almagro AA-013_02 across 16–166 degrees, in metres.
 // They are not a count of original Roman seats. The source also shows
@@ -298,6 +299,7 @@ export function createPreReformTheatreCavea(){
   mesh(edge,'#aea591','plataforma baja del anillo alto'),mesh(bed,'#8e8876','superficie bajo las divisiones radiales'),
   mesh(outer,'#a69b85','muro alto · cinco huecos documentados',refineLegacyOuterWallMap(legacyCaveaStone())));
  g.children[3].userData.apertures=LEGACY_OUTER_WALL;
+ g.add(createLegacyMidMouths(bedY));
  const finishTextures=[seating.material.map,g.children[3].material.map].filter(Boolean);
  if(finishTextures.length)g.userData.ownedResources={textures:[...new Set(finishTextures)]};
  g.userData.seatingStations=stations.length;g.userData.provisional=true;g.userData.outerAisles=LEGACY_OUTER_AISLE_SURVEY;g.userData.stairHeads=LEGACY_CAVEA_STAIR_HEADS;g.userData.surfaceFinish=LEGACY_CAVEA_FINISH;return g;
