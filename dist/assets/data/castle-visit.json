@@ -5510,7 +5510,19 @@
       "gallery": {
         "variant": "phototheque-v1",
         "constructiveStudy": "./assets/visitas/castle/modelos/dos-mayo-cisterna-roca.html",
+        "constructiveStudyIntermediate": "./assets/visitas/castle/modelos/dos-mayo-senales.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/dos-mayo-senales-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Estudio comparativo, diciembre de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-dos-mayo-senales.md",
+            "alt": "Dos vistas del panel alto a la izquierda de la gravilla y la placa baja a la derecha.",
+            "caption": "Las dos señales modernas permiten reconocer la entrada a la plaza desde el lado del foso. El estudio no fija sus coordenadas ni añade una ruta."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/dos-mayo-tapia-tongadas-visores.webp",
