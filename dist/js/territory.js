@@ -75,8 +75,8 @@ export async function openSimulator({atlasMode=false}={}){
   // A separate comparison, not the generic Roman reconstruction or the
   // cutaway. Reuse styling, without changing the existing circus controls.
   const theatreToggle=document.createElement('div');theatreToggle.className='sim-circo-modes';theatreToggle.id='sim-theatre-presentation';theatreToggle.setAttribute('role','group');theatreToggle.setAttribute('aria-label','Estado del Teatro Romano');theatreToggle.hidden=true;
-  const theatreCurrent=document.createElement('button'),theatreEarlier=document.createElement('button'),theatreCrossSection=document.createElement('button'),theatreAditus=document.createElement('button'),theatreWestAditus=document.createElement('button'),theatreMuseum=document.createElement('button'),theatreMuseumCourt=document.createElement('button'),theatreStageCavea=document.createElement('button'),theatrePassage=document.createElement('button'),theatreDrain=document.createElement('button');
-  for(const [button,id,label] of [[theatreCurrent,'sim-theatre-current','Actual'],[theatreEarlier,'sim-theatre-earlier','Antes de la reforma'],[theatreCrossSection,'sim-theatre-cross-section','Corte D de Almagro'],[theatreAditus,'sim-theatre-east-aditus','Aditus este'],[theatreWestAditus,'sim-theatre-west-aditus','Aditus oeste'],[theatreMuseum,'sim-theatre-museum','Ver el antiguo museo'],[theatreMuseumCourt,'sim-theatre-museum-court','Ver el patio desde arriba'],[theatreStageCavea,'sim-theatre-stage-cavea','Mirar el graderío desde la escena'],[theatrePassage,'sim-theatre-early-passage','Acercarse a la franja entre gradas'],[theatreDrain,'sim-theatre-drain-plan','Planta de las cloacas']]){
+  const theatreCurrent=document.createElement('button'),theatreEarlier=document.createElement('button'),theatreCrossSection=document.createElement('button'),theatreAditus=document.createElement('button'),theatreWestAditus=document.createElement('button'),theatreMuseum=document.createElement('button'),theatreMuseumCourt=document.createElement('button'),theatreStageCavea=document.createElement('button'),theatreObliqueCavea=document.createElement('button'),theatrePassage=document.createElement('button'),theatreDrain=document.createElement('button');
+  for(const [button,id,label] of [[theatreCurrent,'sim-theatre-current','Actual'],[theatreEarlier,'sim-theatre-earlier','Antes de la reforma'],[theatreCrossSection,'sim-theatre-cross-section','Corte D de Almagro'],[theatreAditus,'sim-theatre-east-aditus','Aditus este'],[theatreWestAditus,'sim-theatre-west-aditus','Aditus oeste'],[theatreMuseum,'sim-theatre-museum','Ver el antiguo museo'],[theatreMuseumCourt,'sim-theatre-museum-court','Ver el patio desde arriba'],[theatreStageCavea,'sim-theatre-stage-cavea','Mirar el graderío desde la escena'],[theatreObliqueCavea,'sim-theatre-oblique-cavea','Ver la cávea en oblicuo'],[theatrePassage,'sim-theatre-early-passage','Acercarse a la franja entre gradas'],[theatreDrain,'sim-theatre-drain-plan','Planta de las cloacas']]){
     button.type='button';button.id=id;button.textContent=label;theatreToggle.append(button);
   }
   const theatrePlan=document.createElement('figure');theatrePlan.id='sim-theatre-plan';theatrePlan.hidden=true;theatrePlan.style.margin='.45rem 0';
@@ -125,7 +125,7 @@ export async function openSimulator({atlasMode=false}={}){
     theatreDrain.hidden=!theatre||!old||!heritage;
     theatreDrain.setAttribute('aria-pressed',String(inDrain));
     theatreDrain.textContent=inDrain?'Volver al conjunto anterior':'Planta de las cloacas';
-    for(const [button,view,label] of [[theatreAditus,'east','Aditus este'],[theatreWestAditus,'west','Aditus oeste'],[theatreMuseum,'museum','Ver el antiguo museo'],[theatreMuseumCourt,'museum-courtyard','Ver el patio desde arriba'],[theatreStageCavea,'stage-cavea','Mirar el graderío desde la escena'],[theatrePassage,'early-passage','Acercarse a la franja entre gradas']]){
+    for(const [button,view,label] of [[theatreAditus,'east','Aditus este'],[theatreWestAditus,'west','Aditus oeste'],[theatreMuseum,'museum','Ver el antiguo museo'],[theatreMuseumCourt,'museum-courtyard','Ver el patio desde arriba'],[theatreStageCavea,'stage-cavea','Mirar el graderío desde la escena'],[theatreObliqueCavea,'oblique-cavea','Ver la cávea en oblicuo'],[theatrePassage,'early-passage','Acercarse a la franja entre gradas']]){
       button.hidden=!theatre||!old||!heritage;
       const active=inDetail&&theatreDetailView===view;
       button.setAttribute('aria-pressed',String(active));
@@ -142,7 +142,7 @@ export async function openSimulator({atlasMode=false}={}){
     if(!theatre)return;
     const viewPresentation=cameras.theatre?.[activeStop?.id]?.presentation;
     const phase=viewPresentation?.requiresSection||activeStop?.requiresSection?'cut':requestedVisitMode(selected,activeStop,viewPresentation);
-    const summary=inDetail&&theatreDetailView==='early-passage'?'Franja entre las gradas bajas y medias antes de 1990 · encuadre virtual, no un acceso.':inDetail&&theatreDetailView==='stage-cavea'?'Graderío anterior a 1990 · encuadre virtual desde el lado de la escena, no un acceso.':inDetail&&theatreDetailView==='museum'?'Antiguo museo antes de la reforma · fachada hacia la explanada, en un encuadre virtual. No se recrea el interior.':inDetail&&theatreDetailView==='museum-courtyard'?'Patio abierto del antiguo museo · vista aérea virtual. No es un acceso.':inDetail&&theatreDetailView==='west'?'Aditus oeste antes de la reforma · encuadre virtual del frente, no recorrido a pie.':inDrain?'Planta 5 de Almagro (1979). Gris verdoso: 3 m entre los muros del postcenio. Verde: eje central y ramales; ocre: lado este; círculo: salida. Líneas claras: entrantes. Cotas violetas: 2 m de ancho y 0,50 m de saliente. Sin cotas verticales ni paso a pie.':inCrossSection?'Corte de Almagro (1979). Tres huecos documentados, sin deducir su profundidad ni un paso a pie.':old?(heritage?'Antes de las obras de 1990 · observación, no recorrido a pie. El entorno exterior es actual.':'Esquema del Teatro antes de las obras de 1990 · el mapa territorial es actual.'):phase==='cut'?'Sección de la visita':phase==='historical'?'Reconstrucción histórica':'';
+    const summary=inDetail&&theatreDetailView==='early-passage'?'Franja entre las gradas bajas y medias antes de 1990 · encuadre virtual, no un acceso.':inDetail&&theatreDetailView==='oblique-cavea'?'Vista elevada del graderío y los accesos laterales antes de 1990 · encuadre virtual, no un acceso.':inDetail&&theatreDetailView==='stage-cavea'?'Graderío anterior a 1990 · encuadre virtual desde el lado de la escena, no un acceso.':inDetail&&theatreDetailView==='museum'?'Antiguo museo antes de la reforma · fachada hacia la explanada, en un encuadre virtual. No se recrea el interior.':inDetail&&theatreDetailView==='museum-courtyard'?'Patio abierto del antiguo museo · vista aérea virtual. No es un acceso.':inDetail&&theatreDetailView==='west'?'Aditus oeste antes de la reforma · encuadre virtual del frente, no recorrido a pie.':inDrain?'Planta 5 de Almagro (1979). Gris verdoso: 3 m entre los muros del postcenio. Verde: eje central y ramales; ocre: lado este; círculo: salida. Líneas claras: entrantes. Cotas violetas: 2 m de ancho y 0,50 m de saliente. Sin cotas verticales ni paso a pie.':inCrossSection?'Corte de Almagro (1979). Tres huecos documentados, sin deducir su profundidad ni un paso a pie.':old?(heritage?'Antes de las obras de 1990 · observación, no recorrido a pie. El entorno exterior es actual.':'Esquema del Teatro antes de las obras de 1990 · el mapa territorial es actual.'):phase==='cut'?'Sección de la visita':phase==='historical'?'Reconstrucción histórica':'';
     $('history').hidden=true;$('era').hidden=!note&&!summary;
     $('era').textContent=note||(summary+(old&&theatreEraReturnStop?' Al volver a Actual se recuperará la parada.':''));
     if(old&&(inCrossSection||!heritage)&&!note){
@@ -236,7 +236,7 @@ export async function openSimulator({atlasMode=false}={}){
   };
   function focusTheatreHistoricDetail(view){
     if(selected?.id!=='theatre'||theatreEra!=='historical'||!heritage||!nav)return;
-    const pose=view==='early-passage'?heritage.theatreCaveaPassageView({width:innerWidth,height:innerHeight}):view==='stage-cavea'?heritage.theatreCaveaFromStageView({width:innerWidth,height:innerHeight}):view==='museum'?heritage.theatreMuseumFacadeView():view==='museum-courtyard'?heritage.theatreMuseumCourtyardView({width:innerWidth,height:innerHeight}):view==='west'?heritage.theatreWestAditusView():heritage.theatreEastAditusView();
+    const pose=view==='early-passage'?heritage.theatreCaveaPassageView({width:innerWidth,height:innerHeight}):(view==='stage-cavea'||view==='oblique-cavea')?heritage.theatreCaveaFromStageView({width:innerWidth,height:innerHeight,oblique:view==='oblique-cavea',reserveLeft:!mobile&&view==='oblique-cavea'?$('location').getBoundingClientRect().right:0}):view==='museum'?heritage.theatreMuseumFacadeView():view==='museum-courtyard'?heritage.theatreMuseumCourtyardView({width:innerWidth,height:innerHeight}):view==='west'?heritage.theatreWestAditusView():heritage.theatreEastAditusView();
     if(!pose)return;
     if(theatreDetailReturn&&theatreDetailView===view){
       pinEraView(theatreDetailReturn);theatreDetailReturn=null;theatreDetailView=null;
@@ -246,7 +246,7 @@ export async function openSimulator({atlasMode=false}={}){
       theatreDetailView=view;theatreSectionReturn=null;theatreDrainReturn=null;
       heritage.setTheatreDrainagePlan(false);
       heritage.setTheatreSectionD(false);
-      const k=view==='early-passage'||view==='stage-cavea'||view==='museum-courtyard'?1:Math.max(1,(view==='west'?1.12:view==='museum'?1.03:1.08)/(innerWidth/Math.max(1,innerHeight)));
+      const k=view==='early-passage'||view==='stage-cavea'||view==='oblique-cavea'||view==='museum-courtyard'?1:Math.max(1,(view==='west'?1.12:view==='museum'?1.03:1.08)/(innerWidth/Math.max(1,innerHeight)));
       const eye=pose.eye.clone().sub(pose.target).multiplyScalar(k).add(pose.target);
       nav.frame(pose.target,eye,pose.fov,true,true);
     }
@@ -257,6 +257,7 @@ export async function openSimulator({atlasMode=false}={}){
   theatreMuseum.onclick=()=>focusTheatreHistoricDetail('museum');
   theatreMuseumCourt.onclick=()=>focusTheatreHistoricDetail('museum-courtyard');
   theatreStageCavea.onclick=()=>focusTheatreHistoricDetail('stage-cavea');
+  theatreObliqueCavea.onclick=()=>focusTheatreHistoricDetail('oblique-cavea');
   theatrePassage.onclick=()=>focusTheatreHistoricDetail('early-passage');
   theatreDrain.onclick=()=>{
     if(selected?.id!=='theatre'||theatreEra!=='historical'||!heritage||!nav)return;

@@ -148,11 +148,16 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
  // The FISA/Iberia postcard documents a reading from the scene towards
  // the grade. These are authored virtual positions, not camera recovery.
  const caveaFromStageView=(viewport)=>{
-  const fallback={eye:[-8,5.6,-21],target:[0,7.8,13],fov:51};
+  // The archival views suggest an elevated oblique study angle, not a
+  // surveyed camera station. Keep the existing stage view unchanged.
+  const oblique=viewport?.oblique===true;
+  const fallback=oblique?{eye:[-47,28,-33],target:[0,7,10],fov:51}:
+    {eye:[-8,5.6,-21],target:[0,7.8,13],fov:51};
   const resolve=(local)=>sheet.localToWorld(new T.Vector3(...local));
   if(!viewport?.width||!viewport?.height)return {eye:resolve(fallback.eye),target:resolve(fallback.target),fov:51,physicalAccess:false};
   const {width:w,height:h}=viewport;
-  const frame=viewport.frame??{left:0,top:0,right:w,bottom:h,width:w,height:h,offsetX:0,offsetY:0};
+  const reserve=oblique?Math.min(w*.48,Math.max(0,Number(viewport.reserveLeft)||0)):0;
+  const frame=viewport.frame??{left:reserve,top:0,right:w,bottom:h,width:w-reserve,height:h,offsetX:0,offsetY:0};
   const target=resolve(fallback.target);
   // Portrait readers show the central cavea rather than retreating far
   // into the modern town to try to contain both lateral extremes.
@@ -163,14 +168,21 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
   camera.setViewOffset(w,h,frame.offsetX,frame.offsetY,w,h);
   const padX=Math.min(14,(frame.right-frame.left)*.04),padY=Math.min(12,(frame.bottom-frame.top)*.04);
   const fit=(dolly,fov)=>{
-   const eye=resolve([-8,5.6,-21-dolly]);
+   const eye=oblique?resolve([-47-0.66*dolly,28+0.29*dolly,-33-0.70*dolly]):resolve([-8,5.6,-21-dolly]);
+   const aim=target.clone();
+   // The Simulador panel overlays a full-width canvas with no view offset.
+   // Aim just left of the subject so it sits in the unoccluded rectangle.
+   if(reserve){
+    const towards=target.clone().sub(eye),right=towards.clone().cross(new T.Vector3(0,1,0)).normalize();
+    aim.addScaledVector(right,-reserve/h*towards.length()*Math.tan(T.MathUtils.degToRad(fov)/2));
+   }
    camera.position.copy(eye);camera.fov=fov;camera.updateProjectionMatrix();
-   camera.lookAt(target);camera.updateMatrixWorld(true);
+   camera.lookAt(aim);camera.updateMatrixWorld(true);
    const fits=pts.every(p=>{
     const v=p.clone().project(camera),x=(v.x+1)*w/2,y=(1-v.y)*h/2;
     return v.z>=-1&&v.z<=1&&x>=frame.left+padX&&x<=frame.right-padX&&y>=frame.top+padY&&y<=frame.bottom-padY;
    });
-   return {eye,target,fov,physicalAccess:false,fits};
+   return {eye,target:aim,fov,physicalAccess:false,fits};
   };
   const options=[];
   for(let dolly=0;dolly<=36;dolly+=4)for(let fov=51;fov<=83;fov+=4)options.push([dolly,fov]);
