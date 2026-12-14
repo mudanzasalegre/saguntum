@@ -4187,6 +4187,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/estudiantes-sala-rejillas-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del estudio de la sala de 2025",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-estudiantes-sala-rejillas.md",
+            "alt": "Antes y después del conducto metálico longitudinal: pequeñas rejillas oscuras con lamas completan la cara del tubo que se ve desde la sala.",
+            "caption": "La tercera vista del estudio de 2025 permite mirar el conducto de cerca. Las cuatro rejillas modeladas no indican un inventario completo ni el estado de la instalación tras la reapertura."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/estudiantes-tres-cisternas.webp",
             "width": 1280,
             "height": 858,

@@ -66,6 +66,28 @@ export function buildLaterVisitorStudy(){
  put('Luz vertical en el fondo',.53,.81,.018,.58,2.79,-9.018,windowInk);
  put('Dintel del vano del fondo',.69,.23,.17,.58,3.355,-8.98,ws);
  tube('Conducto metálico longitudinal',.215,15.1,-2.62,3.035,.13,duct);
+ // Four slots readable in Aparici's long view. The shape and spacing
+ // are relative. These are surface details, not a reconstruction of HVAC.
+ const grilleMetal=mat('#585750',{metalness:.22,roughness:.62}),grilleDark=mat('#252627');
+ const surface=(name,z0,z1,t0,t1,r,m)=>{
+  const at=(z,t)=>[-2.62+r*Math.cos(t),3.035+r*Math.sin(t),z],v=[];
+  for(let i=0;i<5;i++){
+   const a=t0+(t1-t0)*i/5,b=t0+(t1-t0)*(i+1)/5;
+   v.push(...at(z0,a),...at(z0,b),...at(z1,b),...at(z0,a),...at(z1,b),...at(z1,a));
+  }
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(v,3));geo.computeVertexNormals();
+  const o=new T.Mesh(geo,m);o.name=name;group.add(o);
+ };
+ for(const [z,len] of [[4.41,.43],[2.24,.39],[-.50,.40],[-3.61,.39]]){
+  const a=z-len/2,b=z+len/2;
+  surface('Cerco de rejilla del conducto',a,b,-.29,.115,.218,grilleMetal);
+  surface('Fondo oscuro de rejilla',a+.014,b-.014,-.248,.074,.219,grilleDark);
+  for(let i=1;i<=13;i++){
+   const t=a+.014+(b-a-.028)*i/14;
+   surface('Lama vertical de rejilla',t-.0019,t+.0019,-.249,.075,.221,grilleMetal);
+  }
+ }
+
  for(let i=0;i<10;i++){
   const z=-6.93+i*1.48;
   tube('Arillo de unión del conducto',.222,.052,-2.62,3.035,z,bands);
@@ -115,10 +137,11 @@ export function buildLaterVisitorStudy(){
 }
 const el=s=>document.querySelector(s),views={
  ochre:{eye:[.65,1.69,7.49],to:[-.65,1.57,-1.0],label:'El conducto metálico acompaña al muro de piedra a la izquierda; el módulo ocre queda cerca y la exposición se prolonga al fondo.'},
- cases:{eye:[.98,1.68,3.25],to:[.62,1.48,-4.6],label:'Desde el pasillo destacan dos vitrinas junto al muro, los paneles al fondo y los carriles de luz bajo el techo oscuro.'}
+ cases:{eye:[.98,1.68,3.25],to:[.62,1.48,-4.6],label:'Desde el pasillo destacan dos vitrinas junto al muro, los paneles al fondo y los carriles de luz bajo el techo oscuro.'},
+ duct:{eye:[.25,2.43,6.12],to:[-2.52,3.07,.6],label:'El conducto tiene rejillas rectangulares con lamas finas; no se confunden con los anillos que unen sus tramos.'}
 };
 function fallback(){
- document.documentElement.classList.add('missing');el('#fallback').open=true;el('#caption').textContent='Debajo están los dos encuadres fijos del mismo modelo.';
+ document.documentElement.classList.add('missing');el('#fallback').open=true;el('#caption').textContent='Debajo están las vistas fijas del estudio y el detalle del conducto.';
 }
 function start(){
  if(new URLSearchParams(location.search).get('vista')==='imagen'){fallback();return;}
