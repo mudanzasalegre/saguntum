@@ -122,5 +122,21 @@ export function appendEastScenicSlot(THREE,batch,{slot:e,key,metal,deck,stone,y0
  batch.box(metal,closureFace+.013,y0+closureHeight-frame/2,closureZ,.022,frame,closureWidth-2*frame,0,.68);
  for(const dz of [-.16,0,.16])batch.box(metal,closureFace+.007,closureY-.024,closureZ+dz,.012,closureHeight-.068,.012,0,.64);
  e.lowClosure={center:[closureFace,closureY,closureZ],width:closureWidth,height:closureHeight,measured:false,physicalAccess:false};
+ // Chen Hao 6346 and 6422 also show a separate, round-based rod on
+ // the broad panel south of this recess. Its use is not inferred.
+ // Keep the new piece independent of the longer arm on the north panel.
+ const southStart=new THREE.Vector3(face,14.95,left+(z1-left)*.48);
+ const southTip=southStart.clone().add(new THREE.Vector3(.58,.061,-.024));
+ const southAxis=southTip.clone().sub(southStart),southDirection=southAxis.clone().normalize();
+ const southRot=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),southDirection);
+ const southTube=(center,t,b,long,tint,open)=>{
+  const geometry=new THREE.CylinderGeometry(t,b,long,12,1,open);
+  const local=new THREE.Matrix4().compose(center,southRot,new THREE.Vector3(1,1,1));
+  batch.geometry(metal,geometry,local,tint);geometry.dispose();
+ };
+ southTube(southStart.clone().addScaledVector(southDirection,.034),.082,.088,.061,.74,false);
+ southTube(southStart.clone().lerp(southTip,.5),.029,.035,southAxis.length(),.86,true);
+ southTube(southTip.clone().addScaledVector(southDirection,-.020),.027,.029,.019,.53,false);
+ e.southOuterMetalArm={face:'wide panel on the south side of the eastern recess',anchor:southStart.toArray(),tip:southTip.toArray(),length:southAxis.length(),measured:false,noShadowMesh:true};
  return e;
 }

@@ -3355,6 +3355,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-brazo-sur-oriente-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo rehabilitado",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-brazo-sur-oriente.md",
+            "alt": "Dos vistas iguales del lateral oriental del Teatro. En la revisada se ve un segundo brazo metálico más corto a la izquierda de la pasarela alta; el de la derecha ya estaba en el modelo.",
+            "caption": "Desde la ladera y desde la base se distingue una pieza corta con apoyo redondo en el paño sur. No se asigna un uso ni se añaden sombras a la geometría."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-cierre-bajo-este-visores.webp",
             "width": 1240,
             "height": 694,
