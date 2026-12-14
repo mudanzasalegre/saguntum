@@ -735,7 +735,19 @@
         "constructiveStudyLater": "./assets/visitas/castle/modelos/foro-mirador-alto-2021.html",
         "constructiveStudyIntermediate": "./assets/visitas/castle/modelos/foro-pino-graderio-2021.html",
         "archaeologicalStudy": "./assets/visitas/castle/modelos/foro-templete-bronces.html",
+        "historicalPlanStudy": "./assets/visitas/castle/modelos/foro-huellas-simancas.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/foro-huellas-simancas-visores.webp",
+            "width": 1240,
+            "height": 760,
+            "author": "Saguntum · Atlas vivo, a partir de González Simancas y el Plan Director",
+            "dateLabel": "Diciembre de 2026 · lectura de la memoria de 1923",
+            "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=89",
+            "alt": "Planta simplificada de dos sectores excavados en Plaza de Armas: huella circular D a la izquierda; canal y zona O a la derecha, sin unión dibujada entre ellos.",
+            "caption": "La memoria separa la superficie circular D del sector O y su canal. El dibujo ayuda a leer las excavaciones históricas; no sitúa los restos en la superficie de hoy."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/foro-atril-canto-visores.webp",
@@ -951,6 +963,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver las huellas D y O en el plano histórico de Plaza de Armas",
+            "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=90",
+            "note": "Planta en la hoja 89 y lectura en la 90. Se propone molino aceitero o lagar para D. No se asigna al canal una conexión o una fecha común con el círculo."
+          },
           {
             "label": "Ver el templete en el plano de excavación y los bronces en la lámina siguiente",
             "url": "https://revistas.um.es/car/article/download/68051/125201/526121#page=11",
