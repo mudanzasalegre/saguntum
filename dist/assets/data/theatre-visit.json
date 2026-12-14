@@ -3226,6 +3226,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-mamposteria-piedra-grano-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "alt": "Mampostería irregular junto a la columna: el antes tiene líneas de hiladas dibujadas sobre las piedras; después muestra solo el relieve de las piezas y grano irregular.",
+            "caption": "El resto junto a la columna conserva su forma y sus dos niveles. Se retira la textura de hiladas que se repetía en las caras y se distingue el grano de piedra y mortero.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-escena-mamposteria-piedra-grano.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/columna-piedra-relleno-visores.webp",
             "width": 1240,
             "height": 694,

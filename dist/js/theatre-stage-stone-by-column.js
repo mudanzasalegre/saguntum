@@ -45,3 +45,33 @@ export function appendStageStoneBesideColumn(batch,key){
   if(c0&&(m===1||m===5||m===9))for(let k=base;k<c0.length;k+=3){c0[k]*=1.11;c0[k+1]*=.95;c0[k+2]*=.84;}
  }
 }
+
+
+// The original geometry already carries the outline of each fragment.
+// A second map of generic masonry adds false courses within the stones.
+// Use only irregular fine aggregate, grey grains and restrained warm patches.
+export const STAGE_RUBBLE_FINISH=Object.freeze({color:'#bdb3a7',roughness:1,bump:.013});
+export function makeStageRubbleFinish(T){
+ const n=512,canvas=document.createElement('canvas');
+ canvas.width=canvas.height=n;
+ const ctx=canvas.getContext('2d'),img=ctx.createImageData(n,n),d=img.data;
+ const rnd=n=>{const f=Math.sin(773.71+n*57.17)*42297.23;return f-Math.floor(f);};
+ const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+ function field(x,y,step,salt){
+  const u=x/step,v=y/step,i=u|0,j=v|0,p=n/step;
+  const at=(a,b)=>rnd((a%p)*1571+(b%p)*2837+salt);
+  return lerp(lerp(at(i,j),at(i+1,j),ease(u-i)),lerp(at(i,j+1),at(i+1,j+1),ease(u-i)),ease(v-j));
+ }
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const broad=field(x,y,32,701),chips=field(x,y,8,1573),grain=field(x,y,2,6739),pigment=field(x,y,16,2541);
+  const scatter=rnd(1070+x*41+y*667);
+  const pits=Math.max(0,.35-chips)*(46+grain*35)*(broad*.78+.61);
+  const light=(broad-.5)*27+(chips-.5)*42+(grain-.5)*36+(scatter-.5)*19-pits;
+  const warm=Math.max(0,pigment-.54)*32;
+  const i=4*(y*n+x);
+  d[i]=224+light+warm;d[i+1]=222+light-warm*.10;d[i+2]=219+light-warm*.55;d[i+3]=255;
+ }
+ ctx.putImageData(img,0,0);
+ const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
+ map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=4;return map;
+}
