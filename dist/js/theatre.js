@@ -266,7 +266,11 @@ function arc(batch,key,r0,r1,y0,y1,a0=0,a1=PI,steps=48,tint=1,origin=[0,0],omitO
   const a=a0+(a1-a0)*i/steps,b=a0+(a1-a0)*(i+1)/steps;
   quad(p,at(r0,y1,a),at(r0,y1,b),at(r1,y1,b),at(r1,y1,a));
   quad(p,at(r0,y0,b),at(r0,y0,a),at(r1,y0,a),at(r1,y0,b));
-  quad(p,at(r0,y0,a),at(r0,y0,b),at(r0,y1,b),at(r0,y1,a));
+  const lip=capFinish?.innerBandTop;
+  if(lip>y0&&lip<y1){
+   quad(caps,at(r0,y0,a),at(r0,y0,b),at(r0,lip,b),at(r0,lip,a));
+   quad(p,at(r0,lip,a),at(r0,lip,b),at(r0,y1,b),at(r0,y1,a));
+  }else quad(p,at(r0,y0,a),at(r0,y0,b),at(r0,y1,b),at(r0,y1,a));
   if(!omitOuter)quad(p,at(r1,y0,b),at(r1,y0,a),at(r1,y1,a),at(r1,y1,b));
   if(i===0)quad(capFinish?.atStart?caps:p,at(r1,y0,a),at(r0,y0,a),at(r0,y1,a),at(r1,y1,a));
   if(i===steps-1)quad(capFinish?.atEnd?caps:p,at(r0,y0,b),at(r1,y0,b),at(r1,y1,b),at(r0,y1,b));
@@ -467,7 +471,10 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   const holes=porticoDoors.map(a=>[a-.62/34.7,a+.62/34.7]);
   for(const[a,z]of segmentIntervals(a0,a1,holes))arc(b,K('portico','mixed','masonry'),34.55,35.25,14.28,17.15,a,z,Math.max(2,Math.ceil((z-a)*35)),.92);
   for(const a of porticoDoors.filter(a=>a>a0&&a<a1)){
-   arc(b,K('portico','mixed','masonry'),34.55,35.25,16.66,17.15,a-.62/34.7,a+.62/34.7,3,.95);
+   // Two visibly continuous heads flank the axial break in the 2011 and
+   // 2019 photographs. Distinguish only their inward face, not the soffit.
+   const band=Math.abs(a/PI-.5)<.10?{key:K('portico','mixed','displayAshlar'),innerBandTop:16.84}:null;
+   arc(b,K('portico','mixed','masonry'),34.55,35.25,16.66,17.15,a-.62/34.7,a+.62/34.7,3,.95,[0,0],false,0,band);
    qa.openings.push({id:'portico-door-'+a.toFixed(2),kind:'upper-portico',localOrigin:[Math.cos(a)*34.2,15.45,Math.sin(a)*34.2],localDirection:[Math.cos(a),0,Math.sin(a)],distance:3.4,width:1.24,height:2.38});
   }
   arc(b,K('portico','mixed','masonry'),38.05,38.65,14.0,17.15,a0,a1,60,.91);

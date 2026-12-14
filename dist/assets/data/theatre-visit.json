@@ -2397,7 +2397,7 @@
         }
       ],
       "lookFor": "Busca la interrupción axial, los extremos laterales y los huecos del cierre alto. Desde el Carrer Vell, fíjate en las hiladas del muro curvo y en su remate claro. La vista desde la calle no es la misma que desde el graderío.",
-      "modelNote": "El remate actual se aproxima con paños separados. El diámetro arqueológico de 79 m corresponde al pórtico estudiado, no a toda la anchura exterior; no se añade una columnata ni un templo hipotético. En el exterior oeste, el encuentro de la pasarela con la roca se interpreta con los planos de obra y el MDT anterior. La maqueta no certifica el estado de apertura ni la accesibilidad de ese paso. El granito se representa sólo frente al tramo central de rodeno; su acabado y el enlace con el borde de asfalto son aproximados. Se dibuja un tramo central de 3,30 m del pretil bajo de mampostería al lado del rodeno, con la reja tipo 5 de 0,80 m sobre él. No es el muro curvo alto de la cávea. La sección de la reja sigue el proyecto de 2023; quedan por contrastar el trazado completo y sus extremos tras la obra. El aparejo irregular y el desgaste de la coronación del pretil son acabados interpretados, no un registro piedra a piedra. La barandilla de la pasarela alta del oeste es distinta de esa reja junto al Carrer Vell. Sus dos lados se leen con el plano de proyecto: pletinas, varillas, rodapié y segundo pasamanos en un lado, sin cambiar ni la anchura del tablero ni el recorrido.",
+      "modelNote": "El remate actual se aproxima con paños separados. El diámetro arqueológico de 79 m corresponde al pórtico estudiado, no a toda la anchura exterior; no se añade una columnata ni un templo hipotético. En el exterior oeste, el encuentro de la pasarela con la roca se interpreta con los planos de obra y el MDT anterior. La maqueta no certifica el estado de apertura ni la accesibilidad de ese paso. El granito se representa sólo frente al tramo central de rodeno; su acabado y el enlace con el borde de asfalto son aproximados. Se dibuja un tramo central de 3,30 m del pretil bajo de mampostería al lado del rodeno, con la reja tipo 5 de 0,80 m sobre él. No es el muro curvo alto de la cávea. La sección de la reja sigue el proyecto de 2023; quedan por contrastar el trazado completo y sus extremos tras la obra. El aparejo irregular y el desgaste de la coronación del pretil son acabados interpretados, no un registro piedra a piedra. La barandilla de la pasarela alta del oeste es distinta de esa reja junto al Carrer Vell. Sus dos lados se leen con el plano de proyecto: pletinas, varillas, rodapié y segundo pasamanos en un lado, sin cambiar ni la anchura del tablero ni el recorrido. Desde el graderío se distinguen dos dinteles a los lados del corte axial, según las vistas de 2011 y 2019. No se modifican los huecos.",
       "sourceIds": [
         "teatro-arqueologia-1993",
         "teatro-archivo-coam",
@@ -2436,6 +2436,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+            {
+              "kind": "diagram",
+              "src": "./assets/visitas/theatre/fotos/portico-dinteles-eje-visores.webp",
+              "width": 1240,
+              "height": 694,
+              "author": "Saguntum · Atlas vivo",
+              "dateLabel": "Diciembre de 2026 · comparación de la maqueta",
+              "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-portico-dinteles-eje.md",
+              "alt": "Mismo encuadre del pórtico desde la cávea. Después se distinguen los dos dinteles bajo el muro, uno a cada lado de la interrupción central.",
+              "caption": "Los dos vanos cercanos al eje ganan un dintel de tono distinto en su cara visible desde el graderío. Las aberturas y el paso no cambian."
+            },
             {
               "kind": "diagram",
               "src": "./assets/visitas/theatre/fotos/oeste-08-bastidor-visores.webp",
@@ -2489,6 +2500,11 @@
           }
         ],
         "archiveLinks": [
+            {
+              "label": "La cávea desde el escenario · Universidad de Sevilla, 2019",
+              "url": "https://grupo.us.es/piaatre/pic/Sagunto/IMG_2273.JPG",
+              "note": "PIAATRE, trabajo de campo del 28 de octubre de 2019. Distingue los dinteles a los dos lados de la interrupción central. No fija las dimensiones ni el estado de los accesos."
+            },
             {
               "label": "Ver el esquema de bastidor bajo la rejilla · CO.03, p. 15",
               "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC/d4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq/r%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa/AEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=15",
