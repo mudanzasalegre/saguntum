@@ -3616,6 +3616,34 @@
             "adaptation": "Dos encuadres de la escena de Atlas y Simulador. Las fotografías del proyecto no se reproducen."
           },
           {
+            "src": "./assets/visitas/theatre/fotos/frente-frontal-2015-lameiro.webp",
+            "width": 1200,
+            "height": 799,
+            "kind": "documentary",
+            "author": "Lameiro",
+            "dateLabel": "2 de junio de 2015",
+            "alt": "Vista frontal del escenario con la columna recompuesta, las galerías, los pilares y la cubierta de la rehabilitación.",
+            "caption": "La vista frontal permite seguir las dos filas del alzado y distinguir los fragmentos expuestos de los pilares y las galerías contemporáneas. El entramado de la cubierta queda a la vista.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto,_teatro_romano_01-05a.JPG",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
+            "src": "./assets/visitas/theatre/fotos/frente-oblicuo-2015-lameiro.webp",
+            "width": 1200,
+            "height": 799,
+            "kind": "documentary",
+            "author": "Lameiro",
+            "dateLabel": "2 de junio de 2015",
+            "alt": "Vista oblicua bajo la cubierta, con una escalera clara y un arco de mampostería al extremo del escenario.",
+            "caption": "La toma oblicua muestra el encuentro de la escena con el lateral: la escalera clara y el arco pétreo se leen como elementos distintos. La foto no acredita cotas ni el estado de los accesos tras las obras de 2026.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto,_teatro_romano_01-02b.JPG",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/frons-2011-joanbanjo.webp",
             "width": 1040,
             "height": 776,
