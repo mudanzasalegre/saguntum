@@ -96,6 +96,12 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
    }
    return true;
   };
+  // From Armas in the 2017 municipal frontal view, warmer horizontal
+  // repairs concentrate above the oculi and in broken bands towards the
+  // outer edges. Below them the wall reads as mixed, greyer fabric. Use
+  // soft relative zones, not a tracing of stone-by-stone boundaries.
+  const palerMixedFabric=key('almenara-mixed-fabric');
+  const band=(x,y,cx,cy,w,h)=>Math.exp(-(((x-cx)/w)**2+((y-cy)/h)**2));
   for(let row=0;row<37;row++){
    const y=3.12+row*.145;
    for(let col=0;col<31;col++){
@@ -104,7 +110,10 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
     if(noise(row*157+col*37)>.41+patch)continue;
     const w=.264+noise(row*67+col)*.020,h=.069+noise(col*19+row)*.013;
     if([-1,1].some(a=>[-1,1].some(b=>!fabricAt(x+a*w/2,y+b*h/2))))continue;
-    box(brick,x,y,.006,w,h,.026,.77+noise(row*29+col*13)*.22);
+    const warmBands=Math.max(.87*band(x,y,.37,7.19,3.83,.48),
+     .77*band(x,y,-3.39,5.86,1.10,.37),.72*band(x,y,3.29,5.93,1.16,.41));
+    const finish=noise(row*211+col*107+421)<.025+.91*warmBands?brick:palerMixedFabric;
+    box(finish,x,y,.006,w,h,.026,.77+noise(row*29+col*13)*.22);
    }
   }
  }

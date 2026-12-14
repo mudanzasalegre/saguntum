@@ -1935,6 +1935,17 @@
         "variant": "phototheque-v1",
         "constructiveStudy": "./assets/visitas/castle/modelos/almenara-escalera-baja.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-ladrillo-fabrica-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "dateLabel": "14 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Antes y después de la Puerta de Almenara desde Plaza de Armas. La piedra más gris destaca en el paño bajo; el ladrillo cálido queda en franjas y el arco mantiene su forma.",
+            "caption": "Desde Plaza de Armas, el ladrillo cálido se concentra en franjas; el paño bajo recupera un tono más gris. Comparación del modelo del Atlas y del Simulador, con el mismo arco, óculos y acceso.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-ladrillo-fabrica.md"
+          },
             {
               "kind": "diagram",
               "src": "./assets/visitas/castle/fotos/almenara-arco-exterior-tono-visores.webp",
