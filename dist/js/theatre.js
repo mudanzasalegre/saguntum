@@ -191,7 +191,8 @@ const MATERIALS={
  displayCarved:{color:'#d6c6ab',roughness:.94},
  edge:{color:'#eee6cf',roughness:.82},
  paving:{color:'#c6b99d',roughness:1},
- orchestraSurface:{color:'#a9a49a',roughness:1,map:'orchestraSurface'},
+ orchestraSurface:{color:'#aba79f',roughness:1,map:'orchestraSurface'},
+ orchestraApron:{color:'#b2aea6',roughness:1,map:'orchestraSurface'},
  concrete:{color:'#b5aa94',roughness:.97},
  scenicPlinth:SCENIC_PLINTH_FINISH,scenicPlinthLip:SCENIC_PLINTH_LIP_FINISH,
  brick:{color:'#e0ceb0',roughness:.94,map:'brick'},
@@ -246,7 +247,7 @@ class Batch{
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,alphaTest:def.alphaTest??0,bumpMap:def.alphaTest?null:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='caveaTread'?CAVEA_TREAD_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='passageFloor'?.012:kind==='orchestraSurface'?.010:kind==='aulaeumCourses'?.013:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,alphaTest:def.alphaTest??0,bumpMap:def.alphaTest?null:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='caveaTread'?CAVEA_TREAD_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='passageFloor'?.012:def.map==='orchestraSurface'?.006:kind==='aulaeumCourses'?.013:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -364,10 +365,10 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  function plan(id,coordinates,kind,period,closed=true){planComponents.push({id,coordinates:coordinates.map(([x,z])=>geographical(x,z)),kind,period,closed,interpretive:period==='interpretation'});}
 
  // Orchestra: clear diameter 16 m. Two broad senator seating levels occupy the
- // next 3 m of radius. The grey central surface is distinct from the pale
- // tread and forecourt, but its exact fabric and drainage are not surveyed.
+ // next 3 m of radius. The warmer pale apron and the darker semicircle
+ // share a fine mineral pattern so the contact does not look like a colour cut.
  arc(b,K('orchestra','contemporary','orchestraSurface'),0,8,-.45,.08,0,PI,80);
- b.box(K('orchestra','contemporary','paving'),0,-.18,-1.5,22,.52,3);
+ b.box(K('orchestra','contemporary','orchestraApron'),0,-.18,-1.5,22,.52,3);
  appendTheatreOrchestraGrates(b,K);
  arc(b,K('proedria','contemporary','limestone'),8,9.35,-.3,.32,0,PI,80);
  arc(b,K('proedria','contemporary','limestone'),9.35,10.8,-.3,.72,0,PI,80);

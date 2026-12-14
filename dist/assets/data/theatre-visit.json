@@ -990,6 +990,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/orchestra-firme-junto-tarima-visores.webp",
+            "width": 1240,
+            "height": 700,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo rehabilitado",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6410.jpg",
+            "alt": "Antes y después del suelo de la orchestra del Teatro. El tramo recto pierde el ocre intenso y la media luna deja de parecer un damero; el trazado de las rejillas es el mismo.",
+            "caption": "El grano fino enlaza la media luna gris con el tramo algo más claro delante de la tarima. Rasantes, rejillas y peldaños se mantienen."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/orchestra-rejillas-modulos-visores.webp",
             "width": 1240,
             "height": 700,
@@ -1062,6 +1073,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el cambio de tono del suelo desde la orchestra · Chen Hao, DSC6410",
+            "url": "https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6410.jpg",
+            "note": "HIC, marzo de 2023, con material de Manuel Portaceli. Permite cotejar la textura y relación entre paños. No fija el color, el material ni la fecha exacta de la toma."
+          },
           {
             "label": "Ver el dibujo de la rejilla desde el paso lateral · Chen Hao, DSC6356",
             "url": "https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6356.jpg",
