@@ -382,6 +382,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-cierre-vial-visores.webp",
+            "width": 1240,
+            "height": 680,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · lectura de la lámina I de Almagro (1979)",
+            "url": "https://roderic.uv.es/items/c3ac3f50-a4d1-4a6f-b7dc-bad6fda6a40d",
+            "alt": "Dos vistas esquemáticas de una verja entre dos pilares de piedra, seguida por un muro inclinado y bloques bajos al borde del vial.",
+            "caption": "El cierre del vial antes de la reforma, separado de la puerta del museo y de la baranda del escenario. Las medidas y el color no se han reconstruido como datos históricos."
+          },
             {
               "kind": "diagram",
               "src": "./assets/visitas/theatre/fotos/summa-aparejo-1979-visores.webp",
@@ -623,6 +634,7 @@
             "note": "Memoria Prósopon 2007, p. 82: el encuadre deja ver el arriostramiento. No fecha la toma, ni demuestra si la baranda era fija, temporal o de todo el perímetro. Original enlazado, no reproducido."
           }
         ],
+        "constructiveStudy": "./assets/visitas/theatre/modelos/cierre-vial-preobra.html",
         "exteriorStudy": "./assets/visitas/theatre/modelos/anteplaza-museo-preobra.html"
       }
     },
