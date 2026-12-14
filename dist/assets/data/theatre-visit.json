@@ -3355,6 +3355,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-cierre-bajo-este-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo rehabilitado",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cierre-bajo-oriente.md",
+            "alt": "Antes el paño de ladrillo oriental era uniforme. Después se distingue junto al entrante un cierre rectangular oscuro al pie del muro.",
+            "caption": "La foto permite distinguir la pieza oscura y su posición, no medir el umbral ni confirmar qué hay detrás. El modelo no añade un paso."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-brazo-metal-oriente-visores.webp",
             "width": 1240,
             "height": 694,

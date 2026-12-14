@@ -112,5 +112,15 @@ export function appendEastScenicSlot(THREE,batch,{slot:e,key,metal,deck,stone,y0
  cyl(start.clone().lerp(tip,.50),.044,.049,axis.length(),.92,true);
  cyl(tip.clone().addScaledVector(direction,-.060),.038,.037,.020,.49,false);
  e.outerMetalArm={face:'wide panel on the north side of the eastern recess',anchor:start.toArray(),tip:tip.toArray(),length:axis.length(),measured:false,noShadowMesh:true};
+ // Chen Hao 6346 shows a narrow, closed-looking dark rectangle at the
+ // foot of the wide outer panel. Keep the brick behind it solid: this is
+ // an applied visual reading, not a surveyed threshold or passable door.
+ const closureZ=right-.77,closureWidth=.68,closureHeight=1.46;
+ const closureFace=outer+.012,frame=.038,closureY=y0+closureHeight/2;
+ batch.box(metal,closureFace,closureY,closureZ,.016,closureHeight,closureWidth,0,.58);
+ for(const side of [-1,1])batch.box(metal,closureFace+.013,closureY,closureZ+side*(closureWidth-frame)/2,.022,closureHeight,frame,0,.68);
+ batch.box(metal,closureFace+.013,y0+closureHeight-frame/2,closureZ,.022,frame,closureWidth-2*frame,0,.68);
+ for(const dz of [-.16,0,.16])batch.box(metal,closureFace+.007,closureY-.024,closureZ+dz,.012,closureHeight-.068,.012,0,.64);
+ e.lowClosure={center:[closureFace,closureY,closureZ],width:closureWidth,height:closureHeight,measured:false,physicalAccess:false};
  return e;
 }
