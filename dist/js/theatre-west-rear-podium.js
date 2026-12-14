@@ -69,3 +69,50 @@ export function appendLowerRearLanding(THREE,batch,structure,finish,{x,y,z,w,h,d
   batch.geometry(i?finish:structure,geometry,m);geometry.dispose();
  });
 }
+
+// Thin, pale heads above the two flanking podium windows (Malagamba,
+// DM-010 and the 2015 rear view). Split only the existing front plane;
+// neither the real stone thickness nor a forward projection is known.
+export function appendRearFlankLintels(batch,masonry,finish,windows,front){
+ const base=batch.parts.get(masonry),pick=windows.filter(v=>v.x!==0);
+ if(!base||pick.length!==2)return false;
+ const cols=[['p',3],['n',3],['u',2],['c',3]],eps=1e-5;
+ const make=()=>Object.fromEntries(cols.map(([k])=>[k,[]]));
+ const partition=make(),light=make(),seen=pick.map(()=>0);
+ const point=i=>Object.fromEntries(cols.map(([k,n])=>[k,base[k].slice(i*n,(i+1)*n)]));
+ const emit=(out,ps)=>{
+  for(let i=1;i<ps.length-1;i++)for(const p of [ps[0],ps[i],ps[i+1]])for(const [k] of cols)out[k].push(...p[k]);
+ };
+ function cut(ps,y,towardTop){
+  const out=[],k=towardTop?1:-1;
+  for(let i=0;i<ps.length;i++){
+   const a=ps[i],b=ps[(i+1)%ps.length],m=(a.p[1]-y)*k,n=(b.p[1]-y)*k;
+   if(m>=0)out.push(a);
+   if((m>=0)!==(n>=0)){
+    const t=m/(m-n),q=Object.fromEntries(cols.map(([k])=>[k,a[k].map((v,j)=>v+(b[k][j]-v)*t)]));
+    q.p[1]=y;out.push(q);
+   }
+  }
+  return out;
+ }
+ for(let i=0;i<base.p.length/3;i+=3){
+  const ps=[point(i),point(i+1),point(i+2)];
+  const j=ps.every(v=>Math.abs(v.p[2]-front)<eps&&v.n[2]<-.999)?pick.findIndex(o=>{
+   const l=o.x-o.width/2,r=o.x+o.width/2,head=o.bottom+o.height;
+   return ps.every(v=>v.p[0]>=l-eps&&v.p[0]<=r+eps&&v.p[1]>=head-eps)
+     &&Math.abs(Math.min(...ps.map(v=>v.p[1]))-head)<eps;
+  }): -1;
+  if(j<0){emit(partition,ps);continue;}
+  seen[j]++;
+  const o=pick[j],cutAt=o.bottom+o.height+.128;
+  emit(partition,cut(ps,cutAt,true));
+  const l=cut(ps,cutAt,false).map(v=>({...v,c:[.88,.89,.90]}));
+  emit(light,l);
+ }
+ if(seen.some(n=>n!==2))return false;
+ for(const [k] of cols)base[k]=partition[k];
+ const dest=batch.parts.get(finish)||make();
+ for(const [k] of cols)dest[k].push(...light[k]);
+ batch.parts.set(finish,dest);
+ return true;
+}

@@ -3443,6 +3443,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/trasera-dinteles-laterales-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del Teatro rehabilitado",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-trasera-dinteles-laterales.md",
+            "alt": "Antes y después de un vano lateral de la trasera: un dintel fino y claro se separa de la mampostería, sin modificar la abertura.",
+            "caption": "Lectura exterior de los dos vanos laterales bajo las pasarelas. Sólo cambia el acabado de los dinteles, que siguen a ras."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/trasera-tablero-bajo-visores.webp",
             "width": 1240,
             "height": 694,
