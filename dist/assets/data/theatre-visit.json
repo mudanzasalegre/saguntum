@@ -413,8 +413,20 @@
         "exteriorStudy": "./assets/visitas/theatre/modelos/acceso-castell-adoquin.html"
       },
       "historicalGallery": {
+        "archaeologicalStudy": "./assets/visitas/theatre/modelos/teatro-fotograma-1988.html",
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-fotograma-1988-visores.webp",
+            "width": 1240,
+            "height": 756,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Septiembre de 1988 · guía para leer el original",
+            "url": "https://geofototeca.gva.es/visor_fototeca/?idioma=es&vuelo=0201_1988SAGU1500",
+            "alt": "Tres números sobre la maqueta anterior a la reforma señalan la abertura del patio del museo, la tarima baja de 1970 y la cávea.",
+            "caption": "El vuelo municipal de septiembre de 1988 deja ver las tres referencias en el mismo fotograma, 6-8707. La lámina es una vista del modelo, no una copia de la foto."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-tablero-resto-piedra-visores.webp",
@@ -636,6 +648,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Abrir Fototeca ICV: vuelo de Sagunto de septiembre de 1988",
+            "url": "https://geofototeca.gva.es/visor_fototeca/?idioma=es&vuelo=0201_1988SAGU1500",
+            "note": "Vuelo 0201_1988SAGU1500, fotograma 6-8707. Para encontrarlo, centra el visor en X 733474, Y 4395460 (UTM 30 ETRS89) y pulsa sobre el Teatro. No confundir con el vídeo de RTVE de marzo."
+          },
           {
             "label": "Ver el resto bajo junto al tablero en el dossier de la Universitat de València",
             "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
