@@ -1,4 +1,5 @@
 import {preReformPodiumFabric,preReformPodiumGrain} from './theatre-pre-reform-podium-fabric.js';
+import {createLegacyStageStone} from './theatre-pre-reform-stage-stone.js';
 import * as THREE from '../assets/vendor/three.core.js';
 
 // Pre-1990 document coordinates use the orchestra floor as y=0,
@@ -256,5 +257,6 @@ export function createPreReformTheatreStage(){
  g.userData.scope='pre-reform-stage-only';
  g.userData.foundationsExposed=false;
  g.userData.sourcePlates=design.sources;
+ g.add(createLegacyStageStone(deckY));
  return g;
 }

@@ -417,6 +417,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-tablero-resto-piedra-visores.webp",
+            "width": 1240,
+            "height": 734,
+            "dateLabel": "Antes de 1990 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
+            "alt": "En la vista anterior a la reforma, un resto bajo de mampostería interrumpe el borde del tablero claro de 1970 cerca del lado oriental; no ocupa toda la tarima.",
+            "caption": "Resto bajo de piedra documentado junto al borde oriental del tablero de 1970. El relieve está interpretado; no se ha abierto una cavidad ni se ha rehecho la plataforma."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/vomitoria-bocas-historicas-en-graderio.webp",
             "width": 1240,
             "height": 734,
@@ -625,6 +636,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el resto bajo junto al tablero en el dossier de la Universitat de València",
+            "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
+            "note": "PDF p. 6. La foto anterior a la rehabilitación distingue un resalte de piedra. Las plantas 1–3 de Almagro permiten orientarlo; ninguna fija el despiece ni la altura exacta."
+          },
           {
             "label": "Localizar las dos bocas a partir de la Planta 1 de Almagro",
             "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_02",
@@ -2727,6 +2743,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-tablero-resto-piedra-visores.webp",
+            "width": 1240,
+            "height": 734,
+            "dateLabel": "Antes de 1990 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
+            "alt": "En la vista anterior a la reforma, un resto bajo de mampostería interrumpe el borde del tablero claro de 1970 cerca del lado oriental; no ocupa toda la tarima.",
+            "caption": "Resto bajo de piedra documentado junto al borde oriental del tablero de 1970. El relieve está interpretado; no se ha abierto una cavidad ni se ha rehecho la plataforma."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/tablero-1970-hormigon-borde-visores.webp",
             "width": 1200,
             "height": 710,
@@ -2774,6 +2801,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el resto bajo junto al tablero en el dossier de la Universitat de València",
+            "url": "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6",
+            "note": "PDF p. 6. La foto anterior a la rehabilitación distingue un resalte de piedra. Las plantas 1–3 de Almagro permiten orientarlo; ninguna fija el despiece ni la altura exacta."
+          },
           {
             "label": "La tarima de hormigón y la cávea en el vuelo de 1988 (0:52)",
             "url": "https://www.youtube.com/watch?v=O_4Gn-ZSCnI&t=52s",
