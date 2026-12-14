@@ -2024,6 +2024,20 @@
             "caption": "Las dos bases inclinadas se distinguen de la fachada superior por sus zonas oscuras e irregulares. El acabado es interpretativo: no cambia la piedra saliente, el arco ni el paso."
           },
           {
+            "src": "./assets/visitas/castle/fotos/almenara-entorno-armas-2015-lameiro.webp",
+            "width": 1500,
+            "height": 999,
+            "kind": "documentary",
+            "author": "Lameiro",
+            "dateLabel": "2 de junio de 2015",
+            "alt": "Vista amplia de la puerta de Almenara desde Armas, con restos bajos en primer plano, la ladera rocosa y el lienzo alto contiguo.",
+            "caption": "Desde Armas se distingue cómo enlazan la portada, el lienzo de la derecha y el terreno escalonado delante de ellos. El primer plano muestra restos bajos, no el firme del paso junto al arco. Aspecto de 2015, anterior a la intervención de 2017.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto,_castillo_01-03.JPG",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/almenara-2014-mike.webp",
             "width": 1040,
             "height": 693,
