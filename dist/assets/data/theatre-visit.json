@@ -3252,6 +3252,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-remate-piedra-columna-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "alt": "Acercamiento elevado al resto de piedra del escenario, al lado del pedestal. La cara superior muestra un tono más claro y un patrón irregular de fragmentos.",
+            "caption": "Desde arriba se distingue la coronación de mampostería cubierta de grano y fragmentos de formas irregulares. El contorno, las alturas y las caras del frente se conservan.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-escena-remate-piedra-columna.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-mamposteria-piedra-grano-visores.webp",
             "width": 1240,
             "height": 694,

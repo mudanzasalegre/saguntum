@@ -6,7 +6,7 @@ import {appendCanopyWallPlates} from './theatre-canopy-wall-plates.js';
 import {appendScenicCentralLeaves} from "./theatre-scenic-central-leaves.js";
 import {appendScenicPatternPanel} from './theatre-frons-pattern.js';
 import {appendAditusOuterRing} from './theatre-aditus-outer-ring.js';
-import {appendStageStoneBesideColumn,STAGE_RUBBLE_FINISH,makeStageRubbleFinish} from './theatre-stage-stone-by-column.js';
+import {appendStageStoneBesideColumn,STAGE_RUBBLE_FINISH,makeStageRubbleFinish,STAGE_RUBBLE_CROWN,makeStageRubbleCrown} from './theatre-stage-stone-by-column.js';
 import {appendMountedStageColumn,COLUMN_STONE_FINISH,makeColumnStoneGrain} from './theatre-mounted-column.js';
 import { SCENIC_PLINTH_FINISH, SCENIC_PLINTH_LIP_FINISH } from './theatre-scenic-plinth.js';
 import {RIGHT_DISPLAY,appendRightScenicDisplay} from './theatre-scenic-display-right.js';
@@ -187,6 +187,7 @@ const MATERIALS={
  outerCaveaStone:{color:'#d9cdb9',roughness:1,map:'outerCaveaStone'},
  masonry:{color:'#c8bca5',roughness:1,map:'masonry'},
  stageRubbleGrain:{...STAGE_RUBBLE_FINISH,map:'stageRubbleGrain'},
+ stageRubbleCrown:{...STAGE_RUBBLE_CROWN,map:'stageRubbleCrown'},
  westRearPodium:{color:'#fffdf8',roughness:1,map:'westRearPodium'},
  passageMasonry:{color:'#aba99a',roughness:1,map:'passage'},
  passageFloor:{color:'#c7b9a2',roughness:1,map:'passageFloor'},
@@ -251,11 +252,11 @@ class Batch{
  }
  raw(key,p,tint=1,polarRadius=0,surfaceUV=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius,surfaceUV);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),westRearPodium:makeWestRearPodiumTexture(THREE),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),columnStoneGrain:makeColumnStoneGrain(THREE),stageRubbleGrain:makeStageRubbleFinish(THREE),aulaeumCourses:makeTheatreAulaeumCourses(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE),caveaTread:caveaTreadTexture(THREE),rearGrating04A:makeRearGrating04A(THREE),rearGrating04B:makeRearGrating04B(THREE)},materials=[];
+  const textures={masonry:stoneTexture('masonry'),westRearPodium:makeWestRearPodiumTexture(THREE),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),columnStoneGrain:makeColumnStoneGrain(THREE),stageRubbleGrain:makeStageRubbleFinish(THREE),stageRubbleCrown:makeStageRubbleCrown(THREE),aulaeumCourses:makeTheatreAulaeumCourses(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE),caveaTread:caveaTreadTexture(THREE),rearGrating04A:makeRearGrating04A(THREE),rearGrating04B:makeRearGrating04B(THREE)},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,alphaTest:def.alphaTest??0,bumpMap:def.alphaTest?null:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='caveaTread'?CAVEA_TREAD_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='westRearPodium'?.014:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='displayStoneGrain'?COLUMN_STONE_FINISH.bump:kind==='stageRubbleGrain'?STAGE_RUBBLE_FINISH.bump:kind==='passageFloor'?.012:def.map==='orchestraSurface'?.006:kind==='aulaeumCourses'?.013:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,alphaTest:def.alphaTest??0,bumpMap:def.alphaTest?null:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='caveaTread'?CAVEA_TREAD_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='westRearPodium'?.014:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='displayStoneGrain'?COLUMN_STONE_FINISH.bump:kind==='stageRubbleGrain'?STAGE_RUBBLE_FINISH.bump:kind==='stageRubbleCrown'?STAGE_RUBBLE_CROWN.bump:kind==='passageFloor'?.012:def.map==='orchestraSurface'?.006:kind==='aulaeumCourses'?.013:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -613,7 +614,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  for(const x of[-8.22,8.22])b.box(K('frons-scaenae','contemporary','brick'),x,10.35,-10.45,1.55,18.3,1.65);
  // Small, uneven remains stay distinct from the contemporary curved shell.
  for(const x of[-20.1,10.65,19.9]){
-  if(x===10.65){appendStageStoneBesideColumn(b,K('frons-scaenae','ancient','stageRubbleGrain'));continue;}
+  if(x===10.65){appendStageStoneBesideColumn(b,K('frons-scaenae','ancient','stageRubbleGrain'),K('frons-scaenae','ancient','stageRubbleCrown'));continue;}
   for(let i=0;i<5;i++){const xx=x+(i-2)*.39,h=.42+noise(i+x)*.52;b.box(K('frons-scaenae','ancient','masonry'),xx,1.2+h/2,-9.02,.37,h,.70,0,.85+noise(xx)*.1);}
  }
 
