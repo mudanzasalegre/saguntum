@@ -683,7 +683,19 @@
       "gallery": {
         "interiorStudy": "./assets/visitas/castle/modelos/foro-lleoneres.html",
         "variant": "phototheque-v1",
+        "constructiveStudyLater": "./assets/visitas/castle/modelos/foro-mirador-alto-2021.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/foro-mirador-alto-2021-visores.webp",
+            "width": 1240,
+            "height": 760,
+            "author": "Saguntum · Atlas vivo, a partir de Vicente Pañego Lozano",
+            "dateLabel": "Obra de 2021 · estudio propio",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2023/07/8-PUESTA-EN-VALOR-DE-LAS-CONSTRUCCIONES-IBERO-ROMANAS-AL-FORO-arse-55.pdf#page=8",
+            "alt": "Modelo del mirador alto en la ladera del Foro. Una vista muestra el acabado claro y la otra el metro de voladizo sobre la pared.",
+            "caption": "Hormigón lavado sobre el canto de acero corten. Este es el rellano alto de 2021, no el tramo de traviesas."
+          },
             {
               "kind": "diagram",
               "src": "./assets/visitas/castle/fotos/foro-ladera-noroeste-visores.webp",
@@ -833,6 +845,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el mirador y el primer tramo al terminar la obra de 2021",
+            "url": "https://aytosagunto.es/es/actualidad/finaliza-la-adecuacion-de-la-zona-entre-el-teatro-romano-y-el-castillo-de-sagunto/",
+            "note": "Ayuntamiento de Sagunto, 25 de mayo de 2021. La galería distingue el rellano alto, la ladera con los restos y la escalera. Fotografías enlazadas, no copiadas."
+          },
             {
               "label": "Mirar el conjunto desde la ladera · diciembre de 2022",
               "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgID-hegi&viewpoint=39.6760077%2C-0.2772955&heading=61.98&pitch=14.93",

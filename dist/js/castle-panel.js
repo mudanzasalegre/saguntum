@@ -60,6 +60,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
     './assets/visitas/castle/modelos/estudiantes-cisterna-fonda.html':['Explorar la cisterna fonda de Estudiantes en 3D','Corte y bóveda documentados. Es un depósito distinto del Llavaner; no se abre un acceso.'],
     './assets/visitas/theatre/modelos/cierre-vial-preobra.html':['Ver en 3D la verja y el muro junto al vial','Dos vistas del cierre anterior a la reforma. Sin cotas ni recorrido.'],
     './assets/visitas/castle/modelos/telegrafo-ciudadela-linea.html':['Abrir el mapa de la línea del telégrafo','Rumbos a Almenara y a la posición propuesta de Puig. No es un recorrido ni un mapa de visibilidad.'],
+    './assets/visitas/castle/modelos/foro-mirador-alto-2021.html':['Ver el mirador alto de 2021 en 3D','El metro de voladizo, el canto de acero y el rellano junto a la subida.'],
     './assets/visitas/castle/modelos/foro-z01-traviesas.html':['Explorar la escalera exterior del Foro en 3D','Tramo, barandilla y corte del apoyo. Medidas del proyecto, no de la obra terminada.'],
     './assets/visitas/theatre/modelos/postcenio-perfil38.html':['Ver las tres fábricas del postcenio en 3D','Perfil de 80 cm con una vista frontal y otra oblicua; posición exacta no confirmada.'],
     './assets/visitas/theatre/modelos/ima-cavea-seccion-1996.html':['Comparar dos gradas medidas en 3D','Perfiles P200 y P100, con un detalle separado de la losa y su apoyo.'],
@@ -67,9 +68,9 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
     './assets/visitas/theatre/modelos/galeria-malla-2026.html':['Mirar la galería, la red y la luz en 3D','Tres encuadres de la galería fotografiada en 2026. Puedes ocultar la red para leer la bóveda; no es un recorrido.'],
     './assets/visitas/castle/modelos/dos-mayo-cisterna-roca.html':['Ver la cisterna de Dos de Mayo excavada en la roca','Medidas del inventario, capa de cal y corte sin fondo. No se sitúa la boca en el mapa.']
   };
-  const constructivePath=gallery?.constructiveStudy;
-  const constructiveSpec=typeof constructivePath==='string'&&Object.hasOwn(constructiveStudies,constructivePath)?constructiveStudies[constructivePath]:null;
-  const constructiveStudy=constructiveSpec?'<p class="visit-interior-study"><a href="'+esc(constructivePath)+'" target="_blank" rel="noopener noreferrer">'+constructiveSpec[0]+' <span aria-hidden="true">↗</span></a><br>'+constructiveSpec[1]+'</p>':'';
+  const constructiveStudy=[gallery?.constructiveStudy,gallery?.constructiveStudyLater]
+    .filter((path,i,paths)=>typeof path==='string'&&paths.indexOf(path)===i&&Object.hasOwn(constructiveStudies,path))
+    .map(path=>'<p class="visit-interior-study"><a href="'+esc(path)+'" target="_blank" rel="noopener noreferrer">'+constructiveStudies[path][0]+' <span aria-hidden="true">↗</span></a><br>'+constructiveStudies[path][1]+'</p>').join('');
   const hydraulicPath='./assets/visitas/castle/modelos/tres-pouets.html';
   const hydraulicContext=gallery?.hydraulicContextStudy===hydraulicPath?'<p class="visit-interior-study"><a href="'+esc(hydraulicPath)+'" target="_blank" rel="noopener noreferrer">Explorar la cisterna de Tres Pouets</a><br>Un depósito con dos bocas y balsa de decantación en el entorno suroeste. El corte no sitúa un acceso.</p>':'';
   const herculesWaterPath='./assets/visitas/castle/modelos/ciudadela-cisternas-hercules.html';
