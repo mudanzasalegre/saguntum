@@ -2024,6 +2024,17 @@
             "caption": "Las dos bases inclinadas se distinguen de la fachada superior por sus zonas oscuras e irregulares. El acabado es interpretativo: no cambia la piedra saliente, el arco ni el paso."
           },
           {
+            "src": "./assets/visitas/castle/fotos/almenara-oculo-lateral-marcas-visores.webp",
+            "width": 1240,
+            "height": 475,
+            "kind": "diagram",
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "alt": "Dos imágenes del lateral de Almenara con la misma cámara; en la revisada se aprecian tres pequeñas marcas oscuras junto al hueco redondo.",
+            "caption": "Tres marcas del paño sur visibles en las fotos de 2020 y 2022. Son detalles superficiales de tono; no se supone que atraviesen la fábrica ni se cambia el óculo.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-oculo-lateral-marcas.md"
+          },
+          {
             "src": "./assets/visitas/castle/fotos/almenara-entorno-armas-2015-lameiro.webp",
             "width": 1500,
             "height": 999,

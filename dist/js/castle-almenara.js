@@ -398,6 +398,13 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
   const back=[];
   for(let i=0;i<rim.length;i++)for(const p of [[x,y],rim[(i+1)%rim.length],rim[i]])back.push(...tr(half-lip+.0009,p[1],-p[0]));
   raw(stone,back,.56);
+  // The documented south return has a few dark marks around the round
+  // mouth (dated views of 2020 and 2022). Tint only; unknown depth/use.
+  for(const [v,y,w,h] of [[-1.10,6.91,.083,.115],[-1.12,6.37,.091,.092],[-1.89,6.16,.093,.106]]){
+   const b=[],u=half+.008;
+   quad(b,[u,y-h*.47,v-w*.51],[u,y+h*.54,v-w*.34],[u,y+h*.43,v+w*.54],[u,y-h*.38,v+w*.39]);
+   raw(stone,b,.47);
+  }
  }
  const stairU=3.75,stairW=1.05,stairStart=-4.15,stepD=.29;
  for(let i=0;i<7;i++){
