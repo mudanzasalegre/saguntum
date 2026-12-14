@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-dovelas-visores.webp",
+            "author": "Saguntum · Atlas vivo",
+            "width": 1240,
+            "height": 694,
+            "dateLabel": "Antes de la reforma · el arco interior del aditus oriental",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-aditus-este-dovelas.md",
+            "alt": "Comparativa del arco interior oriental del Teatro anterior a la reforma. Las dovelas se distinguen en tono más claro en el frente, sin aclarar el intradós.",
+            "caption": "El frente de las dovelas del arco interior se diferencia de la cara inferior. El arco exterior y el vano superior conservan su acabado."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-vial-bloques-visores.webp",
             "width": 1240,
             "height": 746,
@@ -737,6 +748,11 @@
         ],
         "archiveLinks": [
           {
+            "label": "Ver el arco interior oriental en el levantamiento de 1979",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20",
+            "note": "Almagro, lámina V superior. Se aprecia una banda clara en la cara del arco interior, junto a la jamba saliente. No es el arco exterior ni una carta de color."
+          },
+          {
             "label": "La cávea antes de la reforma · foto en color de mayo de 1979",
             "url": "https://commons.wikimedia.org/wiki/File:Sagunto-1.jpg",
             "note": "HJPD / Wikimedia Commons, CC BY 3.0. Fotografía completa, de la que procede el recorte de los dinteles."
@@ -899,6 +915,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-dovelas-visores.webp",
+            "author": "Saguntum · Atlas vivo",
+            "width": 1240,
+            "height": 694,
+            "dateLabel": "Antes de la reforma · el arco interior del aditus oriental",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-aditus-este-dovelas.md",
+            "alt": "Comparativa del arco interior oriental del Teatro anterior a la reforma. Las dovelas se distinguen en tono más claro en el frente, sin aclarar el intradós.",
+            "caption": "El frente de las dovelas del arco interior se diferencia de la cara inferior. El arco exterior y el vano superior conservan su acabado."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-aditus-oeste-frente-visores.webp",
             "width": 1240,
             "height": 694,
@@ -944,6 +971,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el arco interior oriental en el levantamiento de 1979",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20",
+            "note": "Almagro, lámina V superior. Se aprecia una banda clara en la cara del arco interior, junto a la jamba saliente. No es el arco exterior ni una carta de color."
+          },
           {
             "label": "Ampliar la reja oriental en la sección C · Almagro",
             "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_09",

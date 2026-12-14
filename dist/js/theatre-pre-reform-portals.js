@@ -270,7 +270,7 @@ export function createPreReformTheatrePortals(){
  ]);
  const ashlar=new T.MeshStandardMaterial({color:'#b8ad96',roughness:1,vertexColors:true,side:T.DoubleSide});
  const shadow=new T.MeshStandardMaterial({color:'#625d50',roughness:1,side:T.DoubleSide});
- const makeWedges=(x,w,spring,head,thick,count,front,tag,paleWestFace=false)=>{
+ const makeWedges=(x,w,spring,head,thick,count,front,tag,frontalStone='plain')=>{
   const pos=[],rgb=[];
   const point=(angle,outer,z)=>[x+Math.cos(angle)*(w*.5+(outer?thick:0)),spring+Math.sin(angle)*(head-spring+(outer?thick:0)),z];
   const quad=(a,b,c,d,shade,face=false)=>{
@@ -281,7 +281,9 @@ export function createPreReformTheatrePortals(){
     // In plate VI the frontal band of the main western arch reads lighter
     // than its inner face. Shade the existing stones only; not a measured
     // colour or a baked shadow. The photographed joints stay interpretive.
-    const diffuse=1.285+(inner?.025:0)+.026*Math.sin(v[0]*2.81+v[1]*.92);
+    const wave=Math.sin(v[0]*2.81+v[1]*.92);
+    const diffuse=frontalStone==='west'?1.285+(inner?.025:0)+.026*wave:
+     1.275+(inner?.016:0)+.023*wave; // anillo frontal más claro al este, l. V (1979)
     rgb.push(shade*diffuse,shade*diffuse*.995,shade*diffuse*.982);
    }
   };
@@ -289,7 +291,7 @@ export function createPreReformTheatrePortals(){
    const off=i===0?0:.012,end=i===count-1?0:.012;
    const a=Math.PI*i/count+off,b=Math.PI*(i+1)/count-end;
    const z=front-.019-.012*(i%3),shade=.87+.112*((19*i+3)%count)/count;
-   const rim=(a,b)=>{quad(point(a,false,z),point(b,false,z),point(b,true,z),point(a,true,z),shade,paleWestFace);
+   const rim=(a,b)=>{quad(point(a,false,z),point(b,false,z),point(b,true,z),point(a,true,z),shade,frontalStone!=='plain');
     quad(point(a,false,front+.045),point(b,false,front+.045),point(b,false,z),point(a,false,z),shade*.95);};
    for(let j=0;j<3;j++)rim(a+(b-a)*j/3,a+(b-a)*(j+1)/3);
   }
@@ -363,7 +365,8 @@ export function createPreReformTheatrePortals(){
   g.add(m);
   if(p.x>0)g.add(createLegacyWestPortalFooting(p,stone));
   if(p.x===LEGACY_EAST_CHEEK.bay)g.add(createLegacyEastPortalCheek(p,stone));
-  makeWedges(p.x,p.clearWidth,p.spring,p.head,.70,11,front,p.id,p.x>0);
+  makeWedges(p.x,p.clearWidth,p.spring,p.head,.70,11,front,p.id,
+   p.x>0?'west':p.x===LEGACY_EAST_CHEEK.bay?'east-inner':'plain');
   if(n){
    makeWedges(n.x,n.w,n.spring,n.head,.23,7,front,p.id+' · vano superior');
    const back=new T.Mesh(new T.PlaneGeometry(n.w+.12,n.head-n.sill+.12),shadow);
