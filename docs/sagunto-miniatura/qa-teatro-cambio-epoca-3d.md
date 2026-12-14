@@ -16,6 +16,8 @@
 - **Límite visual del ensayo móvil:** en la captura WebKit de escritorio con perfil móvil, el Frente escénico muestra los controles pero no el modelo, aun quitando el panel y activando la luz de día; el motor sí registra triángulos y sigue sin pérdida de contexto. La prueba pasa en navegación y carga, no certifica el encuadre visible en el iPhone. Queda por distinguir encuadre, composición de WebKit o un artefacto de la captura. La imagen de escritorio sí muestra la puerta y la escena. El recorrido entero volvió al Atlas en ambos perfiles. En escritorio se registraron avisos de lectura de píxeles y de búfer; no hubo excepción JavaScript ni pérdida de contexto observada.
 - El salto a la vista general al cambiar de época desde la parada de la puerta es intencional: ambos estados comparten una vista exterior, pero no el mismo interior. Al pasar del Atlas al Simulador, y de vuelta, se espera un documento nuevo.
 
+**Seguimiento:** la [prueba del fotograma y su composición](qa-teatro-webkit-composite.md) reprodujo la anomalía de la captura tanto en el Teatro como en un lienzo de dos colores. No equivale a una prueba en el iPhone físico.
+
 ## Cómo repetir
 
 Desde el repositorio, con la copia de `dist` de la rama y Node instalado:
