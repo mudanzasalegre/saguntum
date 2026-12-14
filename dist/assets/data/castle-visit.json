@@ -397,6 +397,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/museo-militar-enlucido-este-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-museo-militar-enlucido-este.md",
+            "alt": "Dos vistas iguales del lateral del antiguo Museo Militar. El paño oriental cambia de bloques aparentes a enlucido claro y desgastado, con tonos más cálidos en los desconchados.",
+            "caption": "Desde el Foro se distingue un paño claro y enlucido, con zonas de desgaste junto a los bordes. Se mantiene la misma ventana con su reja y el mismo frontón."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/museo-militar-fronton-este-visores.webp",
             "width": 1240,
             "height": 694,

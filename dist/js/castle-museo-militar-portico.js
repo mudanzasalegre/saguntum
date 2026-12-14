@@ -1,3 +1,4 @@
+import {MUSEUM_EAST_COAT,batchMuseumEastCoat} from './castle-museo-militar-render.js';
 // Museo Histórico-Militar, plaza de Armas. The model preserves the mapped
 // outer footprint (OSM 82897960). The front lip and split in the roof were
 // distinguished in the 2025 ICV orthophoto; columns are visible in 2014/2020
@@ -94,7 +95,8 @@ export function buildMilitaryMuseumPortico({THREE,batch,keyFor,project,heightAt,
    }
    if(east)front(iron,mid-.014/len,mid+.014/len,sill,sill,head,head,depth*.50);
   }
-  batch.raw(K(kind),walls,tint);
+  if(east)batchMuseumEastCoat(THREE,batch,K(MUSEUM_EAST_COAT.key),walls,{cross,dMin:loDepth,dMax:hiDepth,yMin:Math.min(low(a),low(b)),yMax:Math.max(top(a),top(b))},tint);
+  else batch.raw(K(kind),walls,tint);
   batch.raw(K('ashlar'),cheeks,.76);
   batch.raw(K('gate-timber'),backing,.33);
   if(iron.length)batch.raw(K('metal'),iron,.84);
