@@ -1526,6 +1526,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/cavea-baja-barandillas-visores.webp",
+            "width": 1240,
+            "height": 475,
+            "dateLabel": "Teatro rehabilitado · barandillas laterales de las primeras gradas",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Antes, pasamanos con postes separados. Después, varillas finas entre los mismos postes en las primeras gradas.",
+            "caption": "Las varillas completan los dos tramos inclinados que ya tenía el modelo de la cávea baja. No se prolongan hacia el graderío antiguo.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-baja-barandillas.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/ima-cavea-seccion-1996-visores.webp",
             "width": 1240,
             "height": 760,
@@ -1601,6 +1612,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Graderío bajo y barandillas en la vista general del IVC",
+            "url": "https://ivc.gva.es/admin/assets/images/2/6/260503educteatro-romano-sagunto.jpg",
+            "note": "Fotografía publicada por el IVC en 2026, sin datación de captura validada. Sirve de contraste visual, no acredita el estado de cada pieza tras las obras de 2026."
+          },
           {
             "label": "Ver el graderío desde el panorama de marzo de 2024",
             "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgID9ipizLQ",
