@@ -4046,6 +4046,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/antiquarium-carpinteria-ventanas-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "alt": "Las ventanas de la nave antes solo con reja y luego con el marco de madera y un travesaño entre los dos paños.",
+            "caption": "Desde la nave se distinguen la madera interior de los vanos hacia la plaza y las rejas exteriores. El hueco y el alféizar no cambian.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-antiquarium-carpinteria-ventanas.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/antiquarium-tablero-intrados-visores.webp",
             "width": 1240,
             "height": 694,

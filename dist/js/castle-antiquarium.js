@@ -1,4 +1,5 @@
 import {ANTIQUARIUM_SOFFIT,appendAntiquariumSoffit} from './antiquarium-soffit.js';
+import {appendAntiquariumWindowTimber} from './antiquarium-window-timber.js';
 import * as THREE from '../assets/vendor/three.core.js';
 import {ANTIQUARIUM_REAR_FABRIC,appendAntiquariumRearFaces} from './antiquarium-rear-fabric.js';
 import {appendAntiquariumPendantLamps} from './antiquarium-pendant-lamps.js';
@@ -120,6 +121,7 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     }else{
       for(const x of [-.32,-.16,0,.16,.32])box('iron',u+x,(sill+top)/2,.075,.023,top-sill,.025);
       for(const y of [sill+.18,sill+.70,top-.12])box('iron',u,y,.073,w,.027,.027);
+      appendAntiquariumWindowTimber(box,u,w,sill,top);
     }
     cursor=right;
   }
