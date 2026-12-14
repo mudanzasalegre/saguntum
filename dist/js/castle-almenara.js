@@ -61,7 +61,10 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  extrude(outline,-thick,thick,stone,.99);
  for(const o of oculi){
   const frame=new THREE.Shape();frame.absarc(o.x,o.y,.60,0,TAU,false);frame.holes.push(trefoil(o.x,o.y,true));
-  extrude(frame,.006,.105,ashlar,.92);
+  // The documented appearance after the 2017 repair is pale on
+  // both round surrounds. Change the shallow frame finish only;
+  // the lobe outline, passage of light and rear mouth stay as built.
+  extrude(frame,.006,.105,key('east-render'),o.x<0?1.98:1.93);
   // From Plaza de Almenara the two mouths read as round, in small pale
   // surrounds. Keep the trefoils on the Armas face. Only the inner lip is
   // inferred: the photograph does not establish a profile through the wall.

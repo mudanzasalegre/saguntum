@@ -1794,6 +1794,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-oculos-cerco-armas-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-oculos-cerco-armas.md",
+            "alt": "Dos vistas iguales de la puerta desde Armas. En la revisada se distinguen los dos recercos claros alrededor de los huecos trilobulados.",
+            "caption": "La foto municipal de octubre de 2017 muestra claros los dos recercos del frente de Armas. Sus huecos no se han modificado."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/almenara-oculos-dos-caras-visores.webp",
             "width": 1500,
             "height": 625,
