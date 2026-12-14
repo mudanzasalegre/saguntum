@@ -1,5 +1,6 @@
 import {appendSanFernandoBastionQuoins} from './castle-san-fernando-bastion-quoins.js';
 import {appendSanFernandoScreenCourse} from './castle-san-fernando-screen-course.js';
+import {appendSanFernandoArmasArchTrim,appendSanFernandoArmasJambTrim} from './castle-san-fernando-arch-trim.js';
 import {buildSanFernandoSentryBox} from './castle-san-fernando-garita.js';
 import {buildMonedaWestTrace} from './castle-moneda-restos.js';
 import {shadeMonedaStone} from './castle-moneda-tones.js';
@@ -70,14 +71,19 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
   gatePrism([D,C,[C[0],top],[D[0],top]],-depth,depth,'east-masonry',.95);
   for(const face of [-1,1]){
    const f=face*depth;
-   gatePrism([curve(crownRadius-.012,a+.0005),curve(crownRadius-.012,b-.0005),curve(crownRadius+band,b-.0005),curve(crownRadius+band,a+.0005)],f+face*.012,f+face*.06,'gate-brick',.83+jitter(i)*.16);
+   const shape=[curve(crownRadius-.012,a+.0005),curve(crownRadius-.012,b-.0005),curve(crownRadius+band,b-.0005),curve(crownRadius+band,a+.0005)];
+   const shade=.83+jitter(i)*.16;
+   if(face>0)appendSanFernandoArmasArchTrim(gatePrism,shape,f,shade);
+   else gatePrism(shape,f+face*.012,f+face*.06,'gate-brick',shade);
   }
  }
  for(const sign of [-1,1]){
   const edge=sign*radius;
   for(let row=0;row<16;row++)for(const face of [-1,1]){
    const a=edge,b=edge+sign*.23,f=face*depth;
-   pier(Math.min(a,b),Math.max(a,b),Math.min(f,f+face*.07),Math.max(f,f+face*.07),spring*row/16,spring*(row+1)/16-.009,'gate-brick',.86+jitter(row)*.12);
+   const lo=spring*row/16,hi=spring*(row+1)/16-.009,shade=.86+jitter(row)*.12;
+   if(face>0)appendSanFernandoArmasJambTrim(pier,Math.min(a,b),Math.max(a,b),f,lo,hi,shade);
+   else pier(Math.min(a,b),Math.max(a,b),Math.min(f,f+face*.07),Math.max(f,f+face*.07),lo,hi,'gate-brick',shade);
   }
  }
  // The northern bastion projects several metres west of the pierced screen.

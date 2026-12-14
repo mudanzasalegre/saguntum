@@ -3000,6 +3000,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/san-fernando-arco-ladrillo-armas-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-san-fernando-arco-ladrillo-armas.md",
+            "alt": "Puerta de San Fernando vista desde Plaza de Armas. Las juntas de la banda de ladrillo son más finas y radiales; la abertura no cambia.",
+            "caption": "Desde Armas se distinguen piezas estrechas en el arco y hiladas más finas en las jambas. No se modifica la abertura ni se repite ese detalle por la otra cara."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/san-fernando-hilada-armas-visores.webp",
             "width": 950,
             "height": 665,
