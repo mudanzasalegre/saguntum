@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-coronacion-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo anterior a 1990",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-aditus-este-coronacion.md",
+            "alt": "Comparación del arco interior del aditus este. El paño alto recto del modelo anterior se sustituye por un hombro escalonado que desciende hacia el graderío.",
+            "caption": "La sección C de Almagro distingue el frente interior del muro alto situado al fondo. La maqueta recoge el descenso escalonado sin cambiar los arcos ni el hueco de la reja."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-museo-hiladas-terraza-visores.webp",
             "width": 1240,
             "height": 694,
@@ -815,6 +826,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-coronacion-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo anterior a 1990",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-aditus-este-coronacion.md",
+            "alt": "Comparación del arco interior del aditus este. El paño alto recto del modelo anterior se sustituye por un hombro escalonado que desciende hacia el graderío.",
+            "caption": "La sección C de Almagro distingue el frente interior del muro alto situado al fondo. La maqueta recoge el descenso escalonado sin cambiar los arcos ni el hueco de la reja."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-reja-visores.webp",

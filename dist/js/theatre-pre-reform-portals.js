@@ -21,6 +21,17 @@ export const LEGACY_WEST_FRONT_PROFILE=Object.freeze([
  [34.13,13.07],[34.24,14.48],[35.88,14.48]
 ].map(Object.freeze));
 
+// East inner front, section C (Almagro, 1979). Read the shoulder
+// descending into the cavea, not the higher curtain drawn behind it.
+// Model coordinates are approximate; bypasses and the distant wall stay put.
+export const LEGACY_EAST_INNER_CROWN=Object.freeze([
+ [-34.52,13.73],[-33.83,13.73],[-33.56,13.47],[-33.36,12.95],
+ [-30.47,12.95],[-30.07,12.63],[-29.79,11.67],[-29.32,11.41],
+ [-29.22,10.64],[-28.13,10.64],[-27.96,9.79],[-27.41,9.79],
+ [-27.41,8.84],[-25.93,8.84],[-25.93,8.11],[-25.33,8.11],
+ [-25.21,7.19],[-24.81,6.65],[-24.41,6.34],[-23.28,5.51]
+].map(Object.freeze));
+
 function mortarTexture(){
  if(typeof document==='undefined')return null;
  const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
@@ -280,6 +291,11 @@ export function createPreReformTheatrePortals(){
   if(p.x>0){
    for(let j=LEGACY_WEST_FRONT_PROFILE.length-1;j>=0;j--){
     const [x,y]=LEGACY_WEST_FRONT_PROFILE[j];
+    path.lineTo(x,y);
+   }
+  }else if(p.id==='lado de x negativo · interior'){
+   for(let j=LEGACY_EAST_INNER_CROWN.length-1;j>=0;j--){
+    const [x,y]=LEGACY_EAST_INNER_CROWN[j];
     path.lineTo(x,y);
    }
   }else{
