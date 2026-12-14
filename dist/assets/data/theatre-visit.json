@@ -2817,7 +2817,19 @@
       "fitBounds": false,
       "gallery": {
         "variant": "phototheque-v1",
+        "constructiveStudy": "./assets/visitas/theatre/modelos/postcenio-perfil38.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "width": 1240,
+            "height": 760,
+            "dateLabel": "Fotografía publicada en 2001",
+            "url": "https://upcommons.upc.edu/bitstream/handle/2117/93528/21capitulo12.pdf#page=13",
+            "src": "./assets/visitas/theatre/fotos/postcenio-perfil38-visores.webp",
+            "alt": "Estudio 3D del perfil 38 del postcenio, frontal con escala y de lado.",
+            "caption": "80 cm de muro detrás de la escena. El hormigón de 1990–1993, una reparación anterior y la fábrica romana aparecen juntos.",
+            "author": "Lámina propia de Saguntum a partir de Vega Pérez Gracia, UPC, 2001, fig. 12.6."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-zocalos-exedras-visores.webp",
@@ -3009,6 +3021,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el perfil 38 en la foto del postcenio",
+            "url": "https://upcommons.upc.edu/bitstream/handle/2117/93528/21capitulo12.pdf#page=13",
+            "note": "Vega Pérez Gracia, tesis UPC, 2001, p. 563 / figura 12.6. Foto con marcas cada 20 cm. Solo enlace; la toma no está fechada en el pie."
+          },
           {
             "label": "Ver la cubierta desde arriba · ortofoto ICV 2025",
             "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:25830&BBOX=733377,4395400,733497,4395510&WIDTH=900&HEIGHT=825&FORMAT=image/jpeg",
