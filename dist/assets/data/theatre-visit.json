@@ -236,6 +236,19 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/teatro-ortofotos-1977-2025.webp",
+            "width": 1280,
+            "height": 657,
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana; anotaciones de Saguntum",
+            "dateLabel": "1977 y 2025 · el Teatro visto desde arriba",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-ortofotos-1977-2025.md",
+            "license": "Creative Commons Attribution (ambos vuelos)",
+            "alt": "Dos ortofotos del Teatro a la misma escala. En 1977 se ven el escenario bajo de 1970, el patio del museo y la grada irregular. En 2025 aparecen la cubierta del edificio escénico y bandas claras en el graderío.",
+            "caption": "Desde el mismo encuadre se distingue el paso del escenario bajo a la cubierta rehabilitada. El patio que se ve en la imagen de 1977 pertenece al antiguo museo, no a la escena. El vuelo de 2025 no documenta las obras de acceso de 2026.",
+            "adaptation": "Recortes de ambas ortofotos a la misma escala y con norte arriba; se añaden rótulos y marcadores, sin regenerar las imágenes."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/silueta-ciudad-antes-actual.webp",
             "width": 1270,
             "height": 490,
@@ -306,6 +319,21 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Consultar la ortofoto interministerial de 1977",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1977-interministerial-de-la-comunitat-valenciana-pancromatica-y-de-25-cm-de-resoluc",
+            "note": "Institut Cartogràfic Valencià. Mosaico pancromático de vuelos de 1976 a 1978; malla nativa de 25 cm. El catálogo no da un día exacto para el recorte."
+          },
+          {
+            "label": "Consultar la ortofoto verdadera en color de 2025",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "note": "Institut Cartogràfic Valencià. Vuelo entre el 30 de marzo y el 24 de mayo, malla nativa de 15 cm; la lámina utiliza la capa RGB."
+          },
+          {
+            "label": "Ver dos encuadres de la galería municipal: años sesenta y tras la reforma",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/131496f8-7ff0-47c8-a8a4-62196dac42fb/content#page=13",
+            "note": "Galería fotográfica del Ayuntamiento, reproducida por M.ª Lorena Ramos Albert (UPV, 2016, p. 13, figs. 2 y 3). La primera fotografía está rotulada como de la década de 1960; ninguna tiene fecha exacta de toma. No se republican las fotos ni se confunde la primera con el estado de finales de los ochenta."
+          },
           {
             "label": "Panorámica histórica del Teatro y el Castillo · Josep Santesmases, 1984",
             "url": "https://www.ccepc.cat/publicacions/20/patrimoni-oblidat-memoria-literaria",
@@ -382,6 +410,19 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/teatro-ortofotos-1977-2025.webp",
+            "width": 1280,
+            "height": 657,
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana; anotaciones de Saguntum",
+            "dateLabel": "1977 y 2025 · el Teatro visto desde arriba",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-ortofotos-1977-2025.md",
+            "license": "Creative Commons Attribution (ambos vuelos)",
+            "alt": "Dos ortofotos del Teatro a la misma escala. En 1977 se ven el escenario bajo de 1970, el patio del museo y la grada irregular. En 2025 aparecen la cubierta del edificio escénico y bandas claras en el graderío.",
+            "caption": "Desde el mismo encuadre se distingue el paso del escenario bajo a la cubierta rehabilitada. El patio que se ve en la imagen de 1977 pertenece al antiguo museo, no a la escena. El vuelo de 2025 no documenta las obras de acceso de 2026.",
+            "adaptation": "Recortes de ambas ortofotos a la misma escala y con norte arriba; se añaden rótulos y marcadores, sin regenerar las imágenes."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-cierre-vial-visores.webp",
@@ -568,6 +609,21 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Consultar la ortofoto interministerial de 1977",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1977-interministerial-de-la-comunitat-valenciana-pancromatica-y-de-25-cm-de-resoluc",
+            "note": "Institut Cartogràfic Valencià. Mosaico pancromático de vuelos de 1976 a 1978; malla nativa de 25 cm. El catálogo no da un día exacto para el recorte."
+          },
+          {
+            "label": "Consultar la ortofoto verdadera en color de 2025",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "note": "Institut Cartogràfic Valencià. Vuelo entre el 30 de marzo y el 24 de mayo, malla nativa de 15 cm; la lámina utiliza la capa RGB."
+          },
+          {
+            "label": "Ver dos encuadres de la galería municipal: años sesenta y tras la reforma",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/131496f8-7ff0-47c8-a8a4-62196dac42fb/content#page=13",
+            "note": "Galería fotográfica del Ayuntamiento, reproducida por M.ª Lorena Ramos Albert (UPV, 2016, p. 13, figs. 2 y 3). La primera fotografía está rotulada como de la década de 1960; ninguna tiene fecha exacta de toma. No se republican las fotos ni se confunde la primera con el estado de finales de los ochenta."
+          },
           {
             "label": "Vuelo de RTVE de 1988 · escena baja, graderío y patio antiguo (0:49)",
             "url": "https://www.youtube.com/watch?v=O_4Gn-ZSCnI&t=49s",
