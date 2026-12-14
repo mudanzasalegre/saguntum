@@ -173,6 +173,13 @@ export function legacyPassageTreadTint(r0,r1,angle,riser,localV){
  const light=end*(.105+.056*patch+edge);
  return [1+.91*light,1+light,1+1.14*light];
 }
+// Stone wear reads as diffuse, irregular patches in the 1979 photos, not
+// alternating angular panels. Use position for a continuous base tint on
+// shared vertices; keep all documented band and leading-edge accents below.
+function legacySeatBaseTint(x,z){
+ return .88+.037*Math.sin(.71*x+.29*z+.63)
+  +.023*Math.cos(.16*x-.83*z+.41)+.010*Math.sin(1.37*x+.69*z);
+}
 function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false,edgeHeight=y1+.12,tone=1,seatBand=null}={}){
  const q=(r,y,a)=>[Math.cos(a)*(r+warp(a,r)),y,Math.sin(a)*(r+warp(a,r))];
  const put=(a,b,c,shade,riser)=>{
@@ -198,7 +205,8 @@ function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false,edg
      k=a<11.03?legacyOrchestraSeatTint(a,b,angle,riser,v):a>=17.03?legacyMiddleSeatTint(a,b,angle,riser,v):a>=15.65?legacyPassageTreadTint(a,b,angle,riser,v):legacyLowerSeatTint(a,b,angle,riser,v);
     }
    }
-   batch.c.push(...k.map(n=>n*shade));
+   const base=seatBand?tone*legacySeatBaseTint(x,z)*(riser?.94:1):shade;
+   batch.c.push(...k.map(n=>n*base));
   }
  };
  const quad=(a,b,c,d,shade,riser=false)=>{put(a,b,c,shade,riser);put(a,c,d,shade,riser);};
