@@ -36,13 +36,21 @@ export function appendDitchMouthFace(add,quad,u,v,normal,start,end,kind){
     if(h<=f)return corners[0].map((e,k)=>e+(1-f)*(corners[1][k]-e)+h*(corners[3][k]-e));
     return corners[2].map((e,k)=>e+f*(corners[3][k]-e)+(1-h)*(corners[1][k]-e));
   };
-  const rects=[[start,lo,0,1],[hi,end,0,1],[lo,hi,0,low],[lo,hi,high,1]];
-  for(let i=0;i<6;i+=3)for(const [a,b,c,d] of rects){
+  // Two views distinguish a single light, straight lintel by the path.
+  // Partition only its visible face; do not infer a beam inside the wall.
+  const pathLintel=hit===DITCH_MOUTHS[1], head=high+.09;
+  const left=Math.max(start,l-.008),right=Math.min(end,r+.008),pale='worn-ashlar';
+  const shoulder=(a,b)=>[[a,b,0,high,kind],[a,b,high,head,pale],[a,b,head,1,kind]];
+  const rects=pathLintel?[
+    [start,left,0,1,kind],...shoulder(left,lo),[lo,hi,0,low,kind],
+    [lo,hi,high,head,pale],[lo,hi,head,1,kind],...shoulder(hi,right),[right,end,0,1,kind]
+  ]:[[start,lo,0,1,kind],[hi,end,0,1,kind],[lo,hi,0,low,kind],[lo,hi,high,1,kind]];
+  for(let i=0;i<6;i+=3)for(const [a,b,c,d,material] of rects){
     if(b-a<1e-8)continue;
     const poly=clip(clip(clip(clip(order.slice(i,i+3).map(j=>params[j]),0,a,1),0,b,-1),1,c,1),1,d,-1);
     for(let n=1;n+1<poly.length;n++){
       const [x,y,z]=[poly[0],poly[n],poly[n+1]],area=(y[0]-x[0])*(z[1]-x[1])-(y[1]-x[1])*(z[0]-x[0]);
-      if(Math.abs(area)>1e-10)add(kind,[x,y,z].flatMap(point));
+      if(Math.abs(area)>1e-10)add(material,[x,y,z].flatMap(point));
     }
   }
   const back=p=>p.map((e,i)=>e-normal[i]*DITCH_DEPTH), along=[-normal[2],0,normal[0]];
