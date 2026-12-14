@@ -1613,6 +1613,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/cavea-losas-poro-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Teatro actual · acabado de la piedra clara",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-losas-poro.md",
+            "alt": "Mismo encuadre del graderío en ambos modelos. La revisión distingue pequeñas agrupaciones de poros, sin cambiar las juntas ni los cantos.",
+            "caption": "Las zonas más porosas contrastan con otras lisas. El patrón es sintético; las dimensiones de las losas y su despiece no cambian."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/cavea-pasamanos-patina-visores.webp",
             "width": 950,
             "height": 665,

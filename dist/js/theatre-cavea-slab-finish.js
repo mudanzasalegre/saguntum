@@ -1,7 +1,7 @@
 // Procedural finish from the Atlas seating study, shared with the Simulator.
 const noise=n=>{const f=Math.sin(n*127.13+43.7)*43758.5453;return f-Math.floor(f);};
 export const CAVEA_SLAB_FINISH=Object.freeze({
- width:2.64,depth:.96,bump:.006,observed:'pale slabs with radially aligned joints; local weathering',
+ width:2.64,depth:.96,bump:.006,observed:'pale slabs with radially aligned joints; clean surfaces alternate with patches of clustered pores',
  modelled:'procedural slab module; seating profile and conservation fabric unaltered'
 });
 export function caveaSlabTexture(THREE){
@@ -31,6 +31,40 @@ export function caveaSlabTexture(THREE){
   ctx.fillStyle='rgba(111,102,91,.08)';
   wrap(x,y,1+noise(i+90)*6,2+noise(i+229)*4);
  }
+ // Several pale faces have distinct pockets of small, sometimes joined,
+ // dark pores, while others are fairly quiet. This goes on the existing
+ // stone only: no photographed pixels, new joints, geometry or damp pattern.
+ const pores=ctx.getImageData(0,0,n,n),rgba=pores.data;
+ function fleck(px,py,rx,ry,phi,alpha,a,b,tone){
+  const c=Math.cos(phi),s=Math.sin(phi),margin=Math.max(rx,ry)+1;
+  for(let y=Math.floor(py-margin);y<=Math.ceil(py+margin);y++)
+   for(let x=Math.max(Math.ceil(a),Math.floor(px-margin));x<Math.min(Math.floor(b),Math.ceil(px+margin));x++){
+    const dx=x+.5-px,dy=y+.5-py,u=(c*dx+s*dy)/rx,v=(c*dy-s*dx)/ry;
+    const k=alpha*Math.max(0,1.12-.99*Math.sqrt(u*u+v*v));
+    if(k<=0)continue;
+    const at=4*(((y+n)%n)*n+x);
+    for(let i=0;i<3;i++)rgba[at+i]=Math.round(rgba[at+i]+k*(tone[i]-rgba[at+i]));
+   }
+ }
+ for(let slab=0;slab<3;slab++){
+  const a=cuts[slab]+3.2,b=cuts[slab+1]-3.2,W=b-a;
+  const clusters=[16,10,19][slab];
+  for(let j=0;j<clusters;j++){
+   const k=j+slab*83,cx=a+noise(k*37+835)*W,cy=noise(k*53+154)*n;
+   const wx=8+22*noise(k*41+103),wy=13+27*noise(k*67+877);
+   const count=21+Math.floor(37*noise(k*71+224));
+   for(let i=0;i<count;i++){
+    const seed=1+k*101+i,f=Math.sqrt(noise(seed*43+216)),o=noise(seed*73+54)*Math.PI*2;
+    const px=cx+Math.cos(o)*wx*f,py=(n+cy+Math.sin(o)*wy*f)%n;
+    const sz=noise(seed*89+329),phi=noise(seed*41+811)*Math.PI;
+    const rx=.58+3.12*sz**2.5,ry=.42+1.50*noise(seed*93+553)**2.1;
+    const alpha=(.12+.54*sz)*(1-.42*f);
+    fleck(px,py,rx,ry,phi,alpha,a,b,[102,91,77]);
+    if(sz>.78)fleck(px+rx*.49,py-ry*.25,rx*.74,ry*.76,phi+.34,alpha*.52,a,b,[88,77,64]);
+   }
+  }
+ }
+ ctx.putImageData(pores,0,0);
  const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
 }
 export const seatingUV=(radius,top,seed)=>({radius,top,phase:noise(seed)*.83});
