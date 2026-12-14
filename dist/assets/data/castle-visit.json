@@ -4046,6 +4046,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/antiquarium-ventanas-jambas-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "alt": "Las jambas interiores antes naranjas se distinguen ahora en tonos tenues de arena y gris, con las hiladas aún a la vista.",
+            "caption": "Desde la nave se atenúa el color del ladrillo alrededor de las ventanas. Se conserva el espesor de las jambas y la carpintería.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-antiquarium-ventanas-jambas.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/antiquarium-muro-ventanas-piedra-visores.webp",
             "width": 1240,
             "height": 694,

@@ -6,12 +6,12 @@ export const ANTIQUARIUM_PLAZA_FABRIC=Object.freeze({
 
 // Partition only this newly appended run. Copy the original face attributes,
 // keeping exterior faces in their original batch and preserving winding.
-export function refineAntiquariumInsideWall({batch,key,tx,tz,build}){
- const oldKey=key('east-masonry'),start=batch.parts.get(oldKey)?.p.length??0;
+export function refineAntiquariumInsideWall({batch,key,tx,tz,build,original='east-masonry',finish=ANTIQUARIUM_PLAZA_FABRIC.key}){
+ const oldKey=key(original),start=batch.parts.get(oldKey)?.p.length??0;
  build();
  const old=batch.parts.get(oldKey);
  if(!old||old.p.length===start)return;
- const insideKey=key(ANTIQUARIUM_PLAZA_FABRIC.key);
+ const insideKey=key(finish);
  let inside=batch.parts.get(insideKey),keep=start;
  for(let src=start;src<old.p.length;src+=9){
   const n=old.n;
@@ -65,4 +65,19 @@ export function makeAntiquariumPlazaFabric(T){
  tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipmapLinearFilter;tex.generateMipmaps=true;
  tex.anisotropy=4;tex.needsUpdate=true;
  return tex;
+}
+
+// Only the window jamb faces seen from the nave use this quieter palette.
+// Preserve the visible brick coursing and keep both the reveal and exterior.
+export const ANTIQUARIUM_JAMB_FINISH=Object.freeze({
+ key:'gallery-jamb-muted',color:'#b8ad9f',repeat:Object.freeze([1.8,1.35])
+});
+export function muteAntiquariumJamb(texture){
+ const data=texture.image.data;
+ for(let i=0;i<data.length;i+=4){
+  const tone=Math.round(15+.94*(.26*data[i]+.64*data[i+1]+.10*data[i+2]));
+  data[i]=Math.min(255,tone+3);data[i+1]=Math.min(255,tone+1);data[i+2]=Math.min(255,tone);
+ }
+ texture.needsUpdate=true;
+ return texture;
 }

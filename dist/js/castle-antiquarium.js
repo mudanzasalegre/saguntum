@@ -1,6 +1,6 @@
 import {ANTIQUARIUM_SOFFIT,appendAntiquariumSoffit} from './antiquarium-soffit.js';
 import {appendAntiquariumWindowTimber} from './antiquarium-window-timber.js';
-import {refineAntiquariumInsideWall} from './antiquarium-plaza-fabric.js';
+import {ANTIQUARIUM_JAMB_FINISH,refineAntiquariumInsideWall} from './antiquarium-plaza-fabric.js';
 import * as THREE from '../assets/vendor/three.core.js';
 import {ANTIQUARIUM_REAR_FABRIC,appendAntiquariumRearFaces} from './antiquarium-rear-fabric.js';
 import {appendAntiquariumPendantLamps} from './antiquarium-pendant-lamps.js';
@@ -111,7 +111,9 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     frontPanel(u,w,top);
     for(const side of [-1,1]){
       const x=u+side*(w/2+.095);
-      box('gate-brick',x,(top+sill)/2,.18,.19,top-sill,.42,.95);
+      const build=()=>box('gate-brick',x,(top+sill)/2,.18,.19,top-sill,.42,.95);
+      if(aperture.door)build();
+      else refineAntiquariumInsideWall({batch,key,tx,tz,build,original:'gate-brick',finish:ANTIQUARIUM_JAMB_FINISH.key});
       for(let y=sill+.09;y<top-.025;y+=.108)box('mortar',x,y,-.037,.18,.009,.012,0.90);
     }
     box('worn-ashlar',u,top+.155,.14,w+.55,.31,.46,.93);
