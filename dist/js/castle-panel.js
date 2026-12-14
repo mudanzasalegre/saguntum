@@ -110,6 +110,28 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
 }
 
 
+// The older model has no walking route. Expose its stop evidence without
+// selecting a current-day stop or loading all of the images at once.
+export function renderTheatreHistoricalAlbums(stops){
+  const options=stops.filter(s=>s.id!=='teatro-conjunto' &&
+    (s.historicalGallery?.photos?.length || s.historicalGallery?.archiveLinks?.length ||
+      s.historicalGallery?.exteriorStudy || s.historicalGallery?.constructiveStudy));
+  if(!options.length)return '';
+  return '<div class="castle-route-note" data-theatre-archive-area><label>Archivo por zona<br>' +
+    '<select data-theatre-archive-select style="max-width:100%"><option value="">Elige una zona</option>' +
+    options.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.title)+'</option>').join('') +
+    '</select></label><div data-theatre-archive-result></div></div>';
+}
+export function changeTheatreHistoricalAlbum(event,stops){
+  const select=event.target;
+  if(!select.matches?.('[data-theatre-archive-select]'))return;
+  const host=select.closest('[data-theatre-archive-area]')?.querySelector('[data-theatre-archive-result]');
+  if(!host)return;
+  const stop=stops.find(s=>s.id===select.value && s.id!=='teatro-conjunto');
+  host.innerHTML=renderStopPhotoCollection(stop?.historicalGallery,{summaryLabel:'Imágenes y fuentes de esta zona'});
+  if(host.firstElementChild)host.firstElementChild.open=true;
+}
+
 // Real hash links also work in the low-memory mobile reader and when opened in a new tab.
 export function renderStopCompanion(stop, monumentId = 'castle') {
   if (!stop?.relatedStops && !stop?.relatedPlaces && !stop?.gallery) return '';
@@ -180,7 +202,7 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
     const overviewAlbum = scope === 'theatre' && presentationMode === 'historical'
       ? renderStopPhotoCollection(stops.find(s => s.id === 'teatro-conjunto')?.historicalGallery, {
           summaryLabel: 'Imágenes del Teatro antes de la reforma'
-        }) : scope === 'castle'
+        }) + renderTheatreHistoricalAlbums(stops) : scope === 'castle'
       ? renderStopPhotoCollection(stops.find(s => s.id === 'conjunto')?.gallery, {summaryLabel: CASTLE_OVERVIEW_ALBUM}) : '';
     return '<div class="castle-overview"><div class="castle-visit-actions"><button class="primary-button" data-castle-start>Iniciar visita</button><button class="secondary-button" data-castle-map>' + esc(mapLabel) + '</button>'+routeLink+'</div><p>' + esc(data.introduction) + '</p>' + overviewAlbum + '<div class="castle-stats"><div><strong>' + regions.length + '</strong><span>' + esc(regionsLabel) + '</span></div><div><strong>' + stops.length + '</strong><span>paradas</span></div><div><strong>' + visited.size + '/' + stops.length + '</strong><span>exploradas</span></div></div>' +
       (complete ? '<p class="castle-complete" role="status">Has llegado al final de la visita. Puedes volver a cualquier parada o consultar la cronología.</p>' : '') +
@@ -247,6 +269,7 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
     scroller.scrollTop = Math.max(0, scroller.scrollTop + anchor.getBoundingClientRect().top - scroller.getBoundingClientRect().top - (tabs?.getBoundingClientRect().height || 44) - 16);
   }
   function choose(id) { if (validIds.has(id)) { tab = 'visit'; complete = false; onSelect(id); } }
+  if(scope==='theatre')element.addEventListener('change',event=>changeTheatreHistoricalAlbum(event,stops));
   element.addEventListener('click', event => {
     const eraFocus=event.target.closest('button[data-era-focus]');
     if(eraFocus){onEraFocus?.(eraFocus.dataset.eraFocus);return;}

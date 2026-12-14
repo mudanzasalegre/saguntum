@@ -5,7 +5,7 @@ import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blav
 import {wantsPlan,markRendered,goToPlan,retry3D} from './render-session.js';
 import * as T from 'three';
 import {renderStopRelatedPlaces} from './visit-related-places.js';
-import {renderStopPhotoCollection,CASTLE_OVERVIEW_ALBUM} from './castle-panel.js';
+import {renderStopPhotoCollection,renderTheatreHistoricalAlbums,changeTheatreHistoricalAlbum,CASTLE_OVERVIEW_ALBUM} from './castle-panel.js';
 import {project} from './territory-coordinates.js';
 import {resource,territoryBase,networkBase,loadElevation,makeSampler,buildGround} from './territory-ground.js';
 import {createHeritage} from './territory-heritage.js';
@@ -96,6 +96,7 @@ export async function openSimulator({atlasMode=false}={}){
   $('circo-presentation').after(theatreToggle,theatrePlan,theatreArchive);
   const theatrePhotos=document.createElement('div');theatrePhotos.id='sim-theatre-photos';theatrePhotos.hidden=true;
   $('stop-reading').after(theatrePhotos);
+  theatrePhotos.addEventListener('change',event=>changeTheatreHistoricalAlbum(event,theatreGuideData.stops));
   let photoStop=null;
   function showStopPhotos(collection,id){
     const key=collection&&id?collection+':'+id:null;
@@ -104,6 +105,9 @@ export async function openSimulator({atlasMode=false}={}){
     const galleries=collection==='castle'?castleGalleries:collection==='theatre-historical'?theatreHistoricalGalleries:theatreGalleries;
     const albumOptions=collection==='castle'&&id==='conjunto'?{summaryLabel:CASTLE_OVERVIEW_ALBUM}:undefined;
     theatrePhotos.innerHTML=key?renderStopPhotoCollection(galleries.get(id),albumOptions):'';
+    if(collection==='theatre-historical'&&id==='teatro-conjunto'){
+      theatrePhotos.insertAdjacentHTML('beforeend',renderTheatreHistoricalAlbums(theatreGuideData.stops));
+    }
     theatrePhotos.hidden=!theatrePhotos.firstElementChild;
   }
   function showTheatreControls(note){
