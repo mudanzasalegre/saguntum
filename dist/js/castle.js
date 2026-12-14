@@ -1,3 +1,4 @@
+import {buildEspolonFront} from './castle-espolon-front.js';
 import {MUSEUM_EAST_COAT,MUSEUM_SHAFT_FINISH,MUSEUM_PORCH_WALL} from './castle-museo-militar-render.js';
 import {EST_TAPIA,isEstudiantesTapiaEdge,appendEstudiantesTapiaFace} from './castle-estudiantes-tapia.js';
 import {addForumLaderaRetaining} from './castle-forum-ladera.js';
@@ -380,10 +381,12 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  // Present silhouettes follow different surviving defensive runs. Heights and
  // crenel dimensions are estimated from dated photographs, not a restitution of
  // the nineteenth-century military drawings. The OSM footprint stays unchanged.
+ const espolon=buildEspolonFront({outline,world,batch,keyFor,heightAt,qa,stats,inside,noise});
  let perimeterArc=0;
  for(let i=0;i<world.length-1;i++){
   const a=world[i],b=world[i+1],cx=(a.x+b.x)/2,cz=(a.z+b.z)/2,r=regionAt(cx,cz),length=Math.hypot(b.x-a.x,b.z-a.z);
   if(length<.07)continue;
+  if(espolon&&i>=espolon[0]&&i<espolon[1]){perimeterArc+=length;continue;}
   if(isRefectorioPerimeter(outline[i],outline[i+1])||isEastPerimeterSegment(outline[i],outline[i+1])||isSanFernandoPerimeterSegment(outline[i],outline[i+1])){perimeterArc+=length;stats.perimeterLengthM+=length;continue;}
   const nx=-(b.z-a.z)/length,nz=(b.x-a.x)/length,inward=inside(cx+nx*3,cz+nz*3,world)?1:-1,northFace=-inward*nz<-.34,southFace=-inward*nz>.34;
   let height=4.3,thickness=2.25,fabric='stone',crown=null,broken=true;

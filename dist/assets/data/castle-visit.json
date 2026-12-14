@@ -5199,7 +5199,7 @@
         }
       ],
       "lookFor": "Desde el patio occidental, cuenta los cinco vanos de los almacenes y fíjate en el travesaño que separa cada puerta de su hueco superior. El foso está al otro lado de la plaza, hacia Ciudadela.",
-      "modelNote": "Se distingue la fachada de los almacenes de Dos de Mayo de la de Ciudadela. El alzado y el abrigo de tierra son aproximados; los huecos muestran la embocadura y un arranque abovedado de lectura común. El corte en sombra no es el fondo de la sala. No se reconstruyen las bóvedas completas ni se indica un recorrido accesible. Los planos militares ilustran otra fase. Los cinco travesaños claros sobresalen un poco del frente según la fotografía frontal de Ricsol y la vista de 2014. La salida de 12 cm es una aproximación visual; no altera las cotas ni abre el interior. La ortofoto orienta el lienzo sur y sureste respecto a los cinco vanos. En la cara interior del tramo sureste se distingue la franja alta clara que aparece en las fotos de 2014, frente a la base de mampostería. Se aplica al tramo visible entre el quiebro y el paso hacia Ciudadela como aproximación; no delimita toda la restauración ni cambia altura, almenas o acceso. Los dos planos de archivo documentan la forma histórica del extremo occidental a escalas distintas. No se calcan sus muros sobre el relieve moderno ni se da por ejecutada toda obra proyectada. El remate claro se distingue del resto del frente por el tono; ni la coronación ni la cubierta de tierra suben de altura. Sobre el hueco bajo próximo al paso se distingue un dintel claro en dos vistas del foso; no se atribuyen material, fecha o función.",
+      "modelNote": "Se distingue la fachada de los almacenes de Dos de Mayo de la de Ciudadela. El alzado y el abrigo de tierra son aproximados; los huecos muestran la embocadura y un arranque abovedado de lectura común. El corte en sombra no es el fondo de la sala. No se reconstruyen las bóvedas completas ni se indica un recorrido accesible. Los planos militares ilustran otra fase. Los cinco travesaños claros sobresalen un poco del frente según la fotografía frontal de Ricsol y la vista de 2014. La salida de 12 cm es una aproximación visual; no altera las cotas ni abre el interior. La ortofoto orienta el lienzo sur y sureste respecto a los cinco vanos. En la cara interior del tramo sureste se distingue la franja alta clara que aparece en las fotos de 2014, frente a la base de mampostería. Se aplica al tramo visible entre el quiebro y el paso hacia Ciudadela como aproximación; no delimita toda la restauración ni cambia altura, almenas o acceso. Los dos planos de archivo documentan la forma histórica del extremo occidental a escalas distintas. No se calcan sus muros sobre el relieve moderno ni se da por ejecutada toda obra proyectada. El remate claro se distingue del resto del frente por el tono; ni la coronación ni la cubierta de tierra suben de altura. Sobre el hueco bajo próximo al paso se distingue un dintel claro en dos vistas del foso; no se atribuyen material, fecha o función. En el Espolón occidental, el saliente curvo es continuo y se distingue el pie inclinado. Las dimensiones son aproximadas; no se cambia el retorno angular ni el paso de la plaza.",
       "sourceIds": [
         "civera-dos-mayo-cisterna-25",
         "archaechemis-roca-cerro",
@@ -5221,6 +5221,19 @@
         "variant": "phototheque-v1",
         "constructiveStudy": "./assets/visitas/castle/modelos/dos-mayo-cisterna-roca.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/espolon-frente-curvo-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo / Ortofoto: Institut Cartogràfic Valencià, Generalitat Valenciana",
+            "dateLabel": "Diciembre de 2026 · comparación de la maqueta; ortofoto de 2025",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-espolon-frente-curvo.md",
+            "license": "Ortofoto: CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "alt": "Mismo encuadre del Espolón desde la ladera. La segunda vista muestra el frente curvo unido, con un pie inclinado y sin los merlones genéricos. Abajo, un plano distingue el retorno angular.",
+            "caption": "El frente curvo gana continuidad, pie inclinado y un borde alto sin merlones genéricos. Se mantiene el retorno angular y el itinerario de Dos de Mayo."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/dos-mayo-dintel-foso-visores.webp",
@@ -5372,6 +5385,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "El Espolón desde el exterior · vista del pie ataludado",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-98.jpg",
+            "note": "Ricardo / Fortificaciones de España. Galería publicada en 2022; toma sin fecha indicada. Se distingue el tramo curvo del retorno angular, sin dar cotas."
+          },
           {
             "label": "Leer el inventario del depósito excavado en la roca · n.º 25",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=20",
