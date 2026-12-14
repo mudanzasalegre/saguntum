@@ -3979,6 +3979,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/estudiantes-tres-cisternas.webp",
+            "width": 1280,
+            "height": 858,
+            "author": "Saguntum · Atlas vivo, a partir de Manuel Civera i Gómez",
+            "dateLabel": "Tres depósitos de Estudiantes · medidas de ARSE 41 (2007)",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-estudiantes-tres-cisternas.md",
+            "alt": "Tres cisternas de Estudiantes en planta y sección, a la misma escala: Fonda con bóveda, depósito central con caja conservada y Llavaner bajo losas.",
+            "caption": "La cisterna central, de 4,12 × 2,02 m y 3,10 m de caja conservada, no es la Fonda ni el Llavaner. El trazo discontinuo no reconstruye una cubierta."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/estudiantes-cisterna-fonda-visores.webp",
             "width": 1240,
             "height": 750,
@@ -4181,6 +4192,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Leer las medidas de la cisterna central de Estudiantes",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=30",
+            "note": "Manuel Civera i Gómez, ARSE 41 (2007), p. 178, n.º 22 de la serie romana. La profundidad conservada no permite atribuirle una cubierta ni situar su boca."
+          },
             {
               "label": "Mirar el paño exterior desde la ladera · noviembre de 2016",
               "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDEqqDw3wE&viewpoint=39.6763763%2C-0.27943&heading=192&pitch=7",
