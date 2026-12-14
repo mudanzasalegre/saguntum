@@ -2999,6 +2999,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/frente-galeria-canto-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del Teatro rehabilitado",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-frente-galeria-canto.md",
+            "alt": "El canto de la galería alta del escenario se distingue en un tono más claro que los tramos inferiores. La barandilla y los huecos no han cambiado.",
+            "caption": "Desde la cávea, el canto frontal de la galería alta se lee ahora como línea clara continua. Se conservan el intradós con sus juntas, los tramos inferiores y la circulación del modelo."
+          },
+          {
+            "kind": "diagram",
             "width": 1240,
             "height": 760,
             "dateLabel": "Fotografía publicada en 2001",

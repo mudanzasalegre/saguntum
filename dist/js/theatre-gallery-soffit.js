@@ -4,17 +4,26 @@
 export const HIGH_GALLERY_DECK=Object.freeze({x:0,y:8.17,z:-16.95,w:44.4,h:.26,d:2.3});
 const add=(a,p,q,r,s)=>a.push(...p,...q,...r,...p,...r,...s);
 
-export function appendHighGallerySoffit(T,batch,key) {
+// The fascia facing the cavea reads lighter than the side returns and
+// the jointed underside (Malagamba DM-019; Balaguer, archive photograph).
+// Keep the box faces exactly where they are: only assign a different finish
+// to the two triangles we already render at local +Z.
+export function appendHighGallerySoffit(T,batch,key,fasciaKey) {
   const {x,y,z,w,h,d}=HIGH_GALLERY_DECK;
-  const g=new T.BoxGeometry(1,1,1),bottom=g.groups.find(s=>s.materialIndex===3),idx=Array.from(g.index.array);
+  const g=new T.BoxGeometry(1,1,1),idx=Array.from(g.index.array);
   const normal=g.getAttribute('normal');
-  if(!bottom||idx.slice(bottom.start,bottom.start+bottom.count).some(i=>normal.getY(i)!==-1)){
-    throw new Error('High gallery: expected a bottom face');
-  }
-  g.setIndex(idx.slice(0,bottom.start).concat(idx.slice(bottom.start+bottom.count)));
-  g.clearGroups();
-  batch.geometry(key,g,new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z));
-  g.dispose();
+  const faceIndices=(axis,value)=>{
+    const groups=g.groups.filter(o=>idx.slice(o.start,o.start+o.count).every(i=>normal[axis](i)===value));
+    if(groups.length!==1||groups[0].count!==6)throw new Error('High gallery: expected a box face');
+    const {start,count}=groups[0];return idx.slice(start,start+count);
+  };
+  const soffit=faceIndices('getY',-1),fascia=faceIndices('getZ',1);
+  const omitted=new Set([...soffit,...fascia]),front=g.clone(),matrix=new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z);
+  g.setIndex(idx.filter(i=>!omitted.has(i)));g.clearGroups();
+  front.setIndex(fascia);front.clearGroups();
+  batch.geometry(key,g,matrix);
+  batch.geometry(fasciaKey,front,matrix,.92);
+  g.dispose();front.dispose();
 
   const x0=x-w/2,x1=x+w/2,z0=z-d/2,z1=z+d/2,low=y-h/2,inside=z0+.08,lip=z1-.075;
   const base=[],bevel=[],slot=[];

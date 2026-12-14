@@ -698,7 +698,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  plan('escena-posterior-pasarela',[[walkEnds[0],-23.11],[walkEnds[1],-23.11],[walkEnds[1],walkZ],[walkEnds[0],walkZ]],'path','contemporary');
  // The balconies are thin platforms with open metal rails; daylight passes
  // through the upper windows and the lower circulation stays visible.
- appendHighGallerySoffit(THREE,b,K('escena-posterior','contemporary','concrete'));appendScenicGalleryUpperRail(b,K('escena-posterior','contemporary','rail'));
+ appendHighGallerySoffit(THREE,b,K('escena-posterior','contemporary','concrete'),K('escena-posterior','contemporary','displayFill'));appendScenicGalleryUpperRail(b,K('escena-posterior','contemporary','rail'));
  for(const sign of[-1,1]){
   b.box(K('escena-posterior','contemporary','concrete'),sign*12.1,5.49,-17.05,19.8,.22,2.15);appendScenicGalleryLowerRail(b,K('escena-posterior','contemporary','rail'),sign<0?-22:2.2,sign<0?-2.2:22,5.6,-15.98);
   for(let step=0;step<20;step++){const top=1.2+(step+1)*.22;b.box(K('escena-posterior','contemporary','concrete'),sign*20.85,top-.11,-10.3-step*.28,1.32,.22,.30);}
