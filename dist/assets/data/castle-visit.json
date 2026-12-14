@@ -5159,6 +5159,19 @@
         "constructiveStudy": "./assets/visitas/castle/modelos/dos-mayo-cisterna-roca.html",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/dos-mayo-gravilla-giro-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo / Ortofoto: Institut Cartogràfic Valencià, Generalitat Valenciana",
+            "dateLabel": "Ortofoto de 2025 y comparación de la maqueta de diciembre de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-dos-mayo-gravilla-giro.md",
+            "license": "Ortofoto: CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "alt": "Dos vistas cenitales de Dos de Mayo: la gravilla gira hacia el encuentro de los caminos y deja de desviarse hacia la muralla. Abajo, detalle de la ortofoto ICV 2025.",
+            "caption": "La plaza recupera el giro del camino principal de gravilla y desaparece el tramo duplicado. Se conserva el ramal del sur que ya tenía el modelo."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/dos-mayo-cisterna-roca-visores.webp",
             "width": 1180,
             "height": 700,

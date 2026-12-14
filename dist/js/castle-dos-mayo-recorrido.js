@@ -1,10 +1,14 @@
 // Gravel route observed in the ICV 2025 orthophoto and May 2025 ground photo.
 // The two edging strips belong to the present path, not to the defensive fabric.
 // End inside the patio: the eastern approach is not projected through the existing wall.
-export const DOS_MAYO_GRAVEL_LINE=[[-0.28341181,39.67710114],[-0.2833423,39.67707937],[-0.28328092,39.67704974],[-0.28322759,39.67701426],[-0.28317725,39.67696879],[-0.28313717,39.67692757],[-0.2830866,39.67688813],[-0.28302743,39.67686862],[-0.28295248,39.67685277],[-0.28286972,39.67683674],[-0.28277702,39.67680839],[-0.28270563,39.67676846]];
+// Only the common eastward leg is registered here. The final point is the
+// existing general path's node; the branch to the southwest remains separate.
+export const DOS_MAYO_GRAVEL_LINE=[[-0.28341181,39.67710114],[-0.2833423,39.67707937],[-0.28328092,39.67704974],[-0.28322759,39.67701426],[-0.28317725,39.67696879],[-0.28313717,39.67692757],[-0.2830866,39.67688813],[-0.28304833,39.67685682],[-0.28299594,39.67682541],[-0.28292792,39.6768058],[-0.28283568,39.67677977],[-0.28276816,39.67674756],[-0.2827399,39.6767197]];
 const side=(a,b)=>{const x=b.x-a.x,z=b.z-a.z,l=Math.hypot(x,z);return{x:-z/l,z:x/l,l};};
 const mix=(a,b,t)=>a+(b-a)*t;
-const w=(i,len)=>1.14+.15*Math.sin(.82*Math.PI*i/(len-1));
+// Preserve the width of the retained western stations. The replacement
+// points do not rescale any of those cross-sections.
+const w=i=>1.14+.15*Math.sin(.82*Math.PI*Math.min(i,11)/11);
 
 export function replacesDosMayoGravel(roadId,coordinates,k){
   if(String(roadId)!=='180732348'||!coordinates||k<0||k+1>=coordinates.length)return false;
@@ -19,7 +23,9 @@ const CUTOVER=new Set([
   '-0.2833863,39.6770995>-0.2833179,39.6770789',
   '-0.2833179,39.6770789>-0.2832817,39.6770438',
   '-0.2832817,39.6770438>-0.2831878,39.6770025',
-  '-0.2831878,39.6770025>-0.2831207,39.6769158'
+  '-0.2831878,39.6770025>-0.2831207,39.6769158',
+  '-0.2831207,39.6769158>-0.2829223,39.6768136',
+  '-0.2829223,39.6768136>-0.2827399,39.6767197'
 ]);
 
 export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='full'}){
@@ -34,7 +40,7 @@ export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='
   const facets={gravel:[],edge:[],contact:[]};
   const xyz=(p,y)=>[p.x,y,p.z];
   const state=(i,t,v)=>{
-    const a=src[i],b=src[i+1],q=miter[i],r=miter[i+1],u=v*mix(w(i,n),w(i+1,n),t);
+    const a=src[i],b=src[i+1],q=miter[i],r=miter[i+1],u=v*mix(w(i),w(i+1),t);
     return {x:mix(a.x,b.x,t)+u*mix(q.x,r.x,t),z:mix(a.z,b.z,t)+u*mix(q.z,r.z,t)};
   };
   const top=(p,lift)=>xyz(p,heightAt(p.x,p.z)+lift);
