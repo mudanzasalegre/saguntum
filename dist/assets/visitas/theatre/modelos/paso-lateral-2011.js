@@ -31,16 +31,43 @@ function fabric(mode){
  }
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(mode==='fine'?1.68:1.28,1.0);return t;
 }
+// Continuous aggregate and a pale, flush mark seen on the left in the 2011
+// photograph. This is a local material reading. The object's function,
+// outline and dimensions are not established; it is not an opening.
 function grit(){
- const c=document.createElement('canvas');c.width=c.height=320;const g=c.getContext('2d');g.fillStyle='#68696c';g.fillRect(0,0,320,320);
- for(let i=0;i<16000;i++){const n=rand(i+8);g.fillStyle=n<.52?'rgba(44,43,48,.48)':'rgba(175,167,155,.42)';g.fillRect(rand(i*2+21)*320,rand(i*3+17)*320,n*1.7+.3,n*1.2+.4);}
- const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3.2,7);return t;
+ const w=512,h=1024,c=document.createElement('canvas'),b=document.createElement('canvas');
+ c.width=b.width=w;c.height=b.height=h;
+ const g=c.getContext('2d',{alpha:false}),z=b.getContext('2d',{alpha:false}),im=g.createImageData(w,h),bump=z.createImageData(w,h);
+ const smooth=(x,a,b)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);};
+ const hash=(i,j,s)=>rand(i*73.481+j*162.71+s*3.873);
+ const noise=(x,y,n,s)=>{
+  const X=x*n,Y=y*n*2,i=Math.floor(X),j=Math.floor(Y),u=smooth(X-i,0,1),v=smooth(Y-j,0,1);
+  return ((1-u)*hash(i,j,s)+u*hash(i+1,j,s))*(1-v)+((1-u)*hash(i,j+1,s)+u*hash(i+1,j+1,s))*v-.5;
+ };
+ for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++,k+=4){
+  const u=(i+.5)/w,v=(j+.5)/h,c0=hash(i,j,5),c1=noise(u,v,88,17);
+  const scatter=37*(c0-.5)+33*c1;
+  const coarse=23*noise(u,v,6,2)+14*noise(u,v,21,6),n=116+coarse+scatter;
+  // Rectangle belongs only to albedo. Keep the floor plane and the
+  // grain map continuous rather than cutting a slot for a guessed cover.
+  const dx=Math.abs(u-.218+(v-.392)*.19),dy=Math.abs(v-.392);
+  const patch=(1-smooth(dx,.058,.068))*(1-smooth(dy,.010,.017));
+  const intensity=n+(50+14*c1)*patch;
+  im.data[k]=intensity+1;im.data[k+1]=intensity+1;im.data[k+2]=intensity+3;im.data[k+3]=255;
+  bump.data[k]=bump.data[k+1]=bump.data[k+2]=Math.round(128+scatter*.86);
+  bump.data[k+3]=255;
+ }
+ g.putImageData(im,0,0);z.putImageData(bump,0,0);
+ const map=new T.CanvasTexture(c), relief=new T.CanvasTexture(b);
+ map.colorSpace=T.SRGBColorSpace;map.anisotropy=relief.anisotropy=4;
+ map.name='Árido del paso lateral y mancha clara a ras';relief.name='Grano continuo sin marca en relieve';
+ return {map,relief};
 }
 export function buildLateralPassageStudy() {
  const group=new T.Group(),bound=1.48,spring=2.40,R=1.48;
  const tex=mode=>{const map=fabric(mode);return mat('#ffffff',{side:T.DoubleSide,map,bumpMap:map,bumpScale:mode==='fine'?.025:.043});};
  const fine=tex('fine'),coolBlock=tex('coolBlocks'),block=tex('block'),rub=tex('rubble'),vault=tex('vault');
- const sill=mat('#a39782'),bright=mat('#998e7c'),f=grit(),floor=mat('#fff',{map:f,bumpMap:f,bumpScale:.035});
+ const sill=mat('#a39782'),bright=mat('#998e7c'),f=grit(),floor=mat('#fff',{map:f.map,bumpMap:f.relief,bumpScale:.009});
  const box=(label,w,h,d,x,y,z,material)=>{
   const o=new T.Mesh(new T.BoxGeometry(w,h,d),material);o.name=label;o.position.set(x,y,z);group.add(o);return o;
  };
