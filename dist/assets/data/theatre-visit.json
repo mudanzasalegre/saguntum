@@ -2140,6 +2140,17 @@
         "constructiveStudy": "./assets/visitas/theatre/modelos/galeria-malla-2026.html",
         "photos": [
           {
+            "src": "./assets/visitas/theatre/fotos/vomitoria-piedra-boveda-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "kind": "diagram",
+            "dateLabel": "Teatro actual · la superficie de los sillares de la bóveda",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-vomitoria-piedra-boveda.md",
+            "alt": "Comparativa de un paso abovedado. Las manchas pequeñas varían dentro de cada piedra y dejan las juntas en su sitio.",
+            "caption": "Se distingue el grano de la piedra dentro de los sillares. Se conservan las juntas y las dimensiones del paso. El encuadre es del modelo, no de una galería identificada."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/reja-abanico-2020-pve.webp",
             "width": 653,
             "height": 960,
