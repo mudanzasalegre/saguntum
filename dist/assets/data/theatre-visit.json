@@ -1116,6 +1116,31 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "documentary",
+            "src": "./assets/visitas/theatre/fotos/peldanos-frente-joanbanjo-2011.webp",
+            "width": 850,
+            "height": 633,
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo · Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Graons_de_les_grades_del_teatre_rom%C3%A0_de_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "alt": "Escalera radial clara del Teatro: se ven las pisadas porosas, los frentes más oscuros y el contorno de las losas contiguas.",
+            "caption": "Peldaños fotografiados en enero de 2011. El encuadre no permite identificar todos los tramos ni confirma cómo están después de las obras.",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia que el original."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/peldanos-contrahuella-visores.webp",
+            "width": 1240,
+            "height": 720,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://commons.wikimedia.org/wiki/File:Graons_de_les_grades_del_teatre_rom%C3%A0_de_Sagunt.JPG",
+            "alt": "Dos vistas del mismo tramo de escalera radial. En la segunda las caras verticales hacia la grada baja distinguen su sombreado de las superficies claras de las pisadas.",
+            "caption": "Las contrahuellas del Teatro actual se distinguen mejor de la superficie pisada sin cambiar cotas, aberturas ni juntas."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/cavea-pasamanos-patina-visores.webp",
             "width": 950,
             "height": 665,

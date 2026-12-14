@@ -16,7 +16,7 @@ import {appendHighGallerySoffit} from './theatre-gallery-soffit.js';
 import {AULAEUM_COURSES,makeTheatreAulaeumCourses} from './theatre-aulaeum-courses.js';
 import {makeRearGrating04A,makeRearGrating04B,REAR_GRATING_04A,REAR_GRATING_04B} from './theatre-rear-grating-04b.js';
 import {appendTheatreVaultBarrel,theatreVaultCourseTexture,THEATRE_VAULT_FINISH} from './theatre-vault-courses.js';
-import { CAVEA_SLAB_FINISH,caveaSlabTexture,seatingUV,caveaSlabUV,CAVEA_TREAD_FINISH,caveaTreadTexture } from "./theatre-cavea-slab-finish.js";
+import { CAVEA_SLAB_FINISH,caveaSlabTexture,seatingUV,caveaSlabUV,CAVEA_TREAD_FINISH,caveaTreadTexture,caveaTreadRiserTint } from "./theatre-cavea-slab-finish.js";
 import {appendTheatreProscaeniumFacing,PROSCAENIUM_FACING} from "./theatre-proscaenium-facing.js";
 import {appendTheatreScenicWindowBars} from "./theatre-scenic-window-bars.js";
 import {appendTheatreRailPickets,appendTheatreWornHandrail} from "./theatre-cavea-rail.js";
@@ -228,7 +228,8 @@ class Batch{
     batch.u.push(...caveaSlabUV(v.x,v.y,v.z,norm.y,{radius,top,phase}));
    }else if(polarRadius)batch.u.push(Math.atan2(v.z,v.x)*polarRadius/3.2,v.y/2.10);
    else batch.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/uvScale,(ay>ax&&ay>az?v.z:v.y)/uvScale);
-   batch.c.push(tint,tint,tint);
+   const shade=key.endsWith('|caveaTread')?caveaTreadRiserTint(no.getZ(i),p.getY(i),tint):tint;
+   batch.c.push(shade,shade,shade);
   }
   if(n!==g)n.dispose();
  }

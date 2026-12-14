@@ -65,3 +65,12 @@ export function caveaTreadTexture(THREE){
  tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.anisotropy=4;tex.needsUpdate=true;
  return tex;
 }
+
+// The photographs distinguish the pale top from a quieter, slightly
+// shaded riser with an uneven transition. The surface/colour change is
+// qualitative: we do not infer a different stone, new joints or step sizes.
+export function caveaTreadRiserTint(localNormalZ,localY,tint){
+ if(localNormalZ>-.9)return tint;
+ const upper=Math.min(1,Math.max(0,localY+.5));
+ return tint*(.80+.19*upper);
+}
