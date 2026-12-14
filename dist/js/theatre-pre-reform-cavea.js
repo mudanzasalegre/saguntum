@@ -291,8 +291,8 @@ export function createPreReformTheatreCavea(){
  }
  const bounds=[[rad(29),rad(57)],[rad(59),rad(86)],[rad(94),rad(131)],[rad(134),rad(154)]];
  ringShape(edge,bounds,33.85,37.18,13.9,14.8,wobble,66);
- const outer={p:[],c:[],u:[]};
- appendLegacyOuterWall(outer,wobble);
+ const outer={p:[],c:[],u:[]},lintels={p:[],c:[]};
+ appendLegacyOuterWall(outer,wobble,lintels);
  // Keep the coping band; use small masonry only on the wall's vertical band.
  const seating=mesh(s,'#a49d88','superficies del graderío sin placas actuales',legacyCaveaStone(true));
  g.add(seating,
@@ -300,6 +300,7 @@ export function createPreReformTheatreCavea(){
   mesh(outer,'#a69b85','muro alto · cinco huecos documentados',refineLegacyOuterWallMap(legacyCaveaStone())));
  g.children[3].userData.apertures=LEGACY_OUTER_WALL;
  g.add(createLegacyMidMouths(bedY));
+ if(lintels.p.length)g.add(mesh(lintels,'#a9a69c','caras claras de dos dinteles del muro alto'));
  const finishTextures=[seating.material.map,g.children[3].material.map].filter(Boolean);
  if(finishTextures.length)g.userData.ownedResources={textures:[...new Set(finishTextures)]};
  g.userData.seatingStations=stations.length;g.userData.provisional=true;g.userData.outerAisles=LEGACY_OUTER_AISLE_SURVEY;g.userData.stairHeads=LEGACY_CAVEA_STAIR_HEADS;g.userData.surfaceFinish=LEGACY_CAVEA_FINISH;return g;

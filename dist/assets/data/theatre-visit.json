@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-muro-alto-dinteles-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación de la maqueta histórica",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-muro-alto-dinteles.md",
+            "alt": "Dos encuadres iguales del muro alto anterior a la reforma. En el segundo se distinguen los dinteles claros sobre dos vanos estrechos; el tercero queda igual.",
+            "caption": "Dos bandas rectas sobre los vanos central e interior del paño de tres huecos. No se cierran aberturas ni se añaden piezas salientes."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-cierre-retorno-museo-visores.webp",
             "width": 1240,
             "height": 694,
@@ -714,6 +725,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "La cávea antes de la reforma · foto en color de mayo de 1979",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto-1.jpg",
+            "note": "HJPD / Wikimedia Commons, CC BY 3.0. Fotografía completa, de la que procede el recorte de los dinteles."
+          },
           {
             "label": "Abrir Fototeca ICV: vuelo de Sagunto de septiembre de 1988",
             "url": "https://geofototeca.gva.es/visor_fototeca/?idioma=es&vuelo=0201_1988SAGU1500",
@@ -1917,6 +1933,17 @@
         "photos": [
             {
               "kind": "diagram",
+              "src": "./assets/visitas/theatre/fotos/preobra-muro-alto-dinteles-visores.webp",
+              "width": 1240,
+              "height": 694,
+              "author": "Saguntum · Atlas vivo",
+              "dateLabel": "Diciembre de 2026 · comparación de la maqueta histórica",
+              "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-muro-alto-dinteles.md",
+              "alt": "Dos encuadres iguales del muro alto anterior a la reforma. En el segundo se distinguen los dinteles claros sobre dos vanos estrechos; el tercero queda igual.",
+              "caption": "Dos bandas rectas sobre los vanos central e interior del paño de tres huecos. No se cierran aberturas ni se añaden piezas salientes."
+            },
+            {
+              "kind": "diagram",
               "src": "./assets/visitas/theatre/fotos/summa-aparejo-1979-visores.webp",
               "width": 1240,
               "height": 758,
@@ -1936,7 +1963,10 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-summa-coronacion-preobra.md",
             "alt": "Antes y después de la maqueta histórica: el remate más claro sigue la curva de los dos paños del muro alto, sin cerrar el corte central.",
             "caption": "Comparativa de «Antes de la reforma». Se separa visualmente la superficie superior clara del muro de mampostería. Se conservan el perfil, los cinco huecos y el corte central. No se asigna un material histórico concreto.",
-            "adaptation": "Modelo propio. No reproduce píxeles de las fotos de archivo."
+            "adaptation": "Modelo propio. No reproduce píxeles de las fotos de archivo.",
+            "license": "Fotografía: CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "adaptation": "Recorte de Sagunto-1, HJPD, mayo de 1979, Commons; sin retoque de color."
           },
           {
             "kind": "diagram",

@@ -15,7 +15,12 @@ export const LEGACY_OUTER_WALL=Object.freeze({
  ].map(Object.freeze)),
  physicalAccess:false
 });
-export function appendLegacyOuterWall(batch,warp) {
+// The middle and inner openings of the three-opening side have a
+// clearer straight band in HJPD (1979). Heights are visual approximations.
+export const LEGACY_LINTEL_FACES=Object.freeze({
+ [-19.27]:.155,[-10.30]:.169
+});
+export function appendLegacyOuterWall(batch,warp,lintels=null) {
  const spec=LEGACY_OUTER_WALL,R=spec.innerRadius,D=spec.outerRadius,F=R+spec.revealDepth;
  const rad=a=>a*Math.PI/180;
  const bottom=14.52,top=a=>18.26+.20*Math.sin(a*4.1)+.09*Math.sin(a*19);
@@ -59,7 +64,14 @@ export function appendLegacyOuterWall(batch,warp) {
     else {
      const {sill,head}=hole;
      face(R,bottom,bottom,sill,sill,.96);
-     face(R,head,head,hb,ha,.96);
+     const cap=lintels?LEGACY_LINTEL_FACES[hole.x]:0;
+     if(cap&&head+cap<Math.min(ha,hb)){
+      const y=head+cap,P=point(R,head,a),Q=point(R,head,b),U=point(R,y,b),V=point(R,y,a);
+      lintels.p.push(...P,...Q,...U,...P,...U,...V);
+      const t=hole.x===-10.30?.98:.93;
+      for(let k=0;k<6;k++)lintels.c.push(t,t,t*.982);
+      face(R,y,y,hb,ha,.96);
+     }else face(R,head,head,hb,ha,.96);
      face(F,sill,sill,head,head,.43);
      quad(point(R,sill,a),point(R,sill,b),point(F,sill,b),point(F,sill,a),.80,'top');
      quad(point(R,head,a),point(R,head,b),point(F,head,b),point(F,head,a),.70,'top');
