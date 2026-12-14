@@ -2808,6 +2808,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-zocalos-exedras-visores.webp",
+            "width": 1240,
+            "height": 700,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo rehabilitado",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/f2f3b23f-e716-46a6-9ea1-45e814d1d47b.jpg",
+            "alt": "Dos vistas del frente del escenario. Las bases de los tres muros curvos se distinguen en tonos grises y con un borde claro, debajo de los paños cálidos.",
+            "caption": "El acabado de los zócalos curvos se distingue de la fábrica superior. Los perfiles y los vanos no se han movido; el tono es interpretativo."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-una-columna-montada-visores.webp",
             "width": 1240,
             "height": 720,

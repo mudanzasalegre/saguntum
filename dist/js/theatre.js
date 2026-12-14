@@ -5,6 +5,7 @@ import {appendScenicPatternPanel} from './theatre-frons-pattern.js';
 import {appendAditusOuterRing} from './theatre-aditus-outer-ring.js';
 import {appendStageStoneBesideColumn} from './theatre-stage-stone-by-column.js';
 import {appendMountedStageColumn} from './theatre-mounted-column.js';
+import { SCENIC_PLINTH_FINISH, SCENIC_PLINTH_LIP_FINISH } from './theatre-scenic-plinth.js';
 import {RIGHT_DISPLAY,appendRightScenicDisplay} from './theatre-scenic-display-right.js';
 import {appendWestScenicTubes} from './theatre-west-scenic-tubes.js';
 import {appendTheatreOrchestraGrates} from './theatre-orchestra-grates.js';
@@ -192,6 +193,7 @@ const MATERIALS={
  paving:{color:'#c6b99d',roughness:1},
  orchestraSurface:{color:'#a9a49a',roughness:1,map:'orchestraSurface'},
  concrete:{color:'#b5aa94',roughness:.97},
+ scenicPlinth:SCENIC_PLINTH_FINISH,scenicPlinthLip:SCENIC_PLINTH_LIP_FINISH,
  brick:{color:'#e0ceb0',roughness:.94,map:'brick'},
  roof:{color:'#b6b9b1',roughness:.72,metalness:.23},
  metal:{color:'#434c48',roughness:.65,metalness:.45},
@@ -558,8 +560,8 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
    // photos 540–541. Keep the end faces in place and the curved brick walls.
    const cap=e.x>0?{key:K('frons-scaenae','contemporary','displayAshlar'),atStart:a>PI,atEnd:z<TAU}:null;
    arc(b,K('frons-scaenae','contemporary','brick'),e.r-.50,e.r+.15,1.2,5.75,a,z,32,1,origin,false,0,cap);
-   arc(b,K('frons-scaenae','contemporary','brick'),e.r-.64,e.r+.36,1.2,2.1,a,z,32,.96,origin);
-   arc(b,K('frons-scaenae','contemporary','concrete'),e.r-.67,e.r+.39,2.1,2.23,a,z,32,1,origin);
+   arc(b,K('frons-scaenae','contemporary','scenicPlinth'),e.r-.64,e.r+.36,1.2,2.1,a,z,32,.96,origin);
+   arc(b,K('frons-scaenae','contemporary','scenicPlinthLip'),e.r-.67,e.r+.39,2.1,2.23,a,z,32,1,origin);
    arc(b,K('frons-scaenae','contemporary','concrete'),e.r-.52,e.r+.17,5.75,5.84,a,z,32,1,origin);
    const poly=[];for(let i=0;i<=24;i++){const t=a+(z-a)*i/24;poly.push([e.x+Math.cos(t)*(e.r+.15),-9.4+Math.sin(t)*(e.r+.15)]);}for(let i=24;i>=0;i--){const t=a+(z-a)*i/24;poly.push([e.x+Math.cos(t)*(e.r-.5),-9.4+Math.sin(t)*(e.r-.5)]);}plan('frons-scaenae',poly,'wall','contemporary');
   }
