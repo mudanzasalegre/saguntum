@@ -56,3 +56,45 @@ export function cutCiudadelaStoreScar({emit,batch,key,u0,u1,base0,base1,top,door
  batch.raw(key,back,.34);batch.raw(key,returns,.63);
  return {center,height:h,width:last.u-first.u,depth,blind:true,absoluteDimensions:'visual approximation'};
 }
+
+// The two visible transom faces have different finishes. Subdivide only the
+// front of the existing box, using its own corner positions, normals and UVs.
+export function finishCiudadelaTransom({batch,key,x,y,z,width,height,depth,yaw,along,outside,left}){
+ const start=(batch.parts.get(key)?.p.length??0)/3;
+ batch.box(key,x,y,z,width,height,depth,yaw,.92);
+ const dst=batch.parts.get(key),which=[];
+ for(let i=start;i<dst.p.length/3;i++){
+  const n=3*i;
+  if(dst.n[n]*outside[0]+dst.n[n+2]*outside[2]>.999){
+   const point=dst.p.slice(n,n+3),ax=(point[0]-x)*along.x+(point[2]-z)*along.z;
+   which.push({i,points:point,normal:dst.n.slice(n,n+3),uv:dst.uv.slice(i*2,i*2+2),ax});
+  }
+ }
+ if(which.length!==6)return;
+ const corner=(s,t)=>which.find(v=>(v.ax>0)===s&&(v.points[1]>y)===t);
+ const [a,b,c,d]=[corner(false,false),corner(true,false),corner(true,true),corner(false,true)];
+ if(!a||!b||!c||!d)return;
+ for(const {i} of which.slice().reverse()){
+  for(const name of ['p','n','c'])dst[name].splice(i*3,3);
+  dst.uv.splice(i*2,2);
+ }
+ const mix=(l,r,t)=>l+(r-l)*t;
+ function interp(field,j,s,t){return mix(mix(a[field][j],b[field][j],s),mix(d[field][j],c[field][j],s),t);}
+ function vertex(s,t){
+  const grain=.026*Math.sin(s*211+t*13)+.017*Math.cos(s*78-t*51);
+  const lip=Math.min(1,t/.18,(1-t)/.10);
+  const spot=(x,y,w,h)=>Math.exp(-(((s-x)/w)**2+((t-y)/h)**2));
+  const warmer=left?(spot(.24,.42,.18,.38)+.46*spot(.72,.72,.19,.33)):0;
+  const stain=left?spot(.53,.72,.29,.39):spot(.69,.20,.31,.34);
+  const grey=(left?.91:1.04)+grain-.073*stain-.065*(1-lip);
+  dst.p.push(...[0,1,2].map(j=>interp('points',j,s,t)));
+  dst.n.push(...a.normal);
+  dst.uv.push(interp('uv',0,s,t),interp('uv',1,s,t));
+  dst.c.push(grey+.040*warmer-(left?0:.048),grey+(left?0:.010),grey-.075*warmer+(left?0:.030));
+ }
+ for(let j=0;j<7;j++)for(let i=0;i<24;i++){
+  const u=i/24,v=(i+1)/24,h=j/7,k=(j+1)/7;
+  // Face the exterior: positive height cross positive u.
+  vertex(u,h);vertex(v,k);vertex(v,h);vertex(u,h);vertex(u,k);vertex(v,k);
+ }
+}

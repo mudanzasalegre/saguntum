@@ -2,7 +2,7 @@ import {appendDitchMouthFace} from './castle-dos-mayo-huecos-foso.js';
 import {ciudadelaNoseFace,ciudadelaNoseRaw} from './castle-ciudadela-nose-finish.js';
 import {registerCiudadelaArchUV,applyCiudadelaArchUV} from './castle-ciudadela-arch-uv.js';
 import {appendCiudadelaToeRest} from './castle-ciudadela-toe-rest.js';
-import {shadeCiudadelaStoreFront,cutCiudadelaStoreScar} from './castle-ciudadela-store-front.js';
+import {shadeCiudadelaStoreFront,cutCiudadelaStoreScar,finishCiudadelaTransom} from './castle-ciudadela-store-front.js';
 import {MAGAZINE_FRONT} from './castle-ciudadela-undercut.js';
 import {buildCiudadelaCoping,appendCiudadelaVisibleRail} from './castle-ciudadela-cornisa.js';
 import {buildCiudadelaVault} from './castle-ciudadela-boveda.js';
@@ -199,7 +199,8 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
       face(magazine,'gate-brick',strip);
     }
     face(magazine,'gallery-ground',directedQuad(xyz(lo,threshold,.10),xyz(hi,threshold,.10),xyz(hi,threshold,-depth),xyz(lo,threshold,-depth),toRoof));
-    const c=at(u,.02);batch.box(key(magazine,'worn-ashlar'),c.x,base+2.13,c.z,2*half+.23,.26,.42,orient,.92);
+    const c=at(u,.02);
+    finishCiudadelaTransom({batch,key:key(magazine,'worn-ashlar'),x:c.x,y:base+2.13,z:c.z,width:2*half+.23,height:.26,depth:.42,yaw:orient,along,outside,left:u>length/2});
     const vault=buildCiudadelaVault({batch,key:kind=>key(magazine,kind),u,base,half,threshold,xyz,along,outside,unitWalk:depth});
     record.magazineOpenings.push({u,width:half*2,threshold,center:xyz(u,base+1.07,.08),eye:xyz(u,base+1.7,8),transom:base+2.13,spring,reveal:depth,vault});
   }

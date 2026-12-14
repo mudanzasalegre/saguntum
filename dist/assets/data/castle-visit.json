@@ -4740,6 +4740,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/ciudadela-almacenes-travesanos-tono-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación de la maqueta",
+            "alt": "Dos vistas de los travesaños muestran tonos distintos a la izquierda y a la derecha, sin cambiar su forma.",
+            "caption": "Las fotos muestran tonos y desgaste distintos en los travesaños. El cambio afecta al acabado de sus caras visibles, no a las aberturas.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-ciudadela-almacenes-travesanos-tono.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/ciudadela-almacenes-muesca-visores.webp",
             "width": 1240,
             "height": 694,
