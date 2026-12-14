@@ -1483,6 +1483,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/cisterna-foro-respiradero-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · estudio de superficie",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-cisterna-foro-respiradero.md",
+            "alt": "Vista del exterior de un respiradero de la cisterna del Foro: piedra irregular, ladrillo, revoco lateral y pedestal ancho. Aparte, corte de las dos naves subterráneas.",
+            "caption": "La nueva vista del respiradero se consulta por separado. Su relación con el depósito es documental: no se fija el trazado del conducto ni se abre la cisterna en el terreno."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/cisterna-foro-arcadas.webp",
             "width": 1700,
             "height": 1200,
@@ -1505,6 +1516,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el respiradero desde la plaza de Armas",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-35.jpg",
+            "note": "Ricsol, publicada en 2022 sin fecha de toma. La fotografía distingue piedras, fragmentos de ladrillo, revoco lateral y el arranque más ancho."
+          },
           {
             "label": "Ver la foto de la inspección, desde dentro de una galería",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=23",

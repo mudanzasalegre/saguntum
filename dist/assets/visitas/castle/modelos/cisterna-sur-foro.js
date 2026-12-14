@@ -1,4 +1,5 @@
 import * as T from '../../../vendor/three.module.js';
+import {buildForumVentExterior} from './cisterna-sur-vent.js';
 
 // Modelo independiente del levantamiento Civera 2007, Arse 41, pp. 171,
 // 175 y 179. La revisión de 2010 da otra longitud; no se mezclan datums.
@@ -91,23 +92,31 @@ export function buildForumSouthCistern(){
  return group;
 }
 const $=q=>document.querySelector(q);
+function fallback(){
+ document.documentElement.classList.add('missing');$('#fallback').open=true;
+ $('#caption').textContent='Debajo están la planta, el corte y la vista fija del respiradero.';
+}
 function start(){
+ if(new URLSearchParams(location.search).get('vista')==='imagen'){fallback();return;}
  const area=$('#scene'),renderer=new T.WebGLRenderer({antialias:true,alpha:false});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));area.append(renderer.domElement);
+ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();});
  const scene=new T.Scene();scene.background=new T.Color('#243839');
- const structure=buildForumSouthCistern();scene.add(structure);
+ const structure=buildForumSouthCistern(),vent=buildForumVentExterior();scene.add(structure,vent);vent.visible=false;
  const fill=new T.HemisphereLight('#fff0d5','#625850',2.45);scene.add(fill);
  const key=new T.DirectionalLight('#fff1dd',1.8);key.position.set(-6,8,7);scene.add(key);
  const localLight=new T.PointLight('#f5e4ce',8,14,1.35);localLight.position.set(-25,1.94,.97);scene.add(localLight);
  const a={axon:{eye:[1,36,26],target:[0,.48,0],label:'Las dos galerías y su hilera de 22 arcos. La cubierta se oculta en este encuadre.'},
    near:{eye:[-28.7,1.56,1.29],target:[-16.2,1.42,.51],label:'La bóveda de cañón y las impostas desde dentro de una galería. El suelo no indica si hoy hay agua.'},
-   cross:{eye:[-51,3.8,5.3],target:[-32.72,1.75,0],label:'Corte transversal de las dos bóvedas: los extremos abiertos pertenecen al modelo, no son accesos.'}};
+   cross:{eye:[-51,3.8,5.3],target:[-32.72,1.75,0],label:'Corte transversal de las dos bóvedas: los extremos abiertos pertenecen al modelo, no son accesos.'},
+   vent:{eye:[.36,1.12,3.54],target:[0,.67,0],label:'En superficie: el respiradero fotografiado tiene piedras desiguales, fragmentos de ladrillo y una franja lisa de revoco. Se muestra solo su exterior.'}};
  let mode='axon';
  function draw(){
   const {clientWidth:w,clientHeight:h}=area;if(!w||!h)return;
-  renderer.setSize(w,h,false);const aspect=w/h,p=mode==='axon'?Math.max(3.2,35.6/aspect):Math.max(2.40,3.72/aspect);
+  renderer.setSize(w,h,false);const aspect=w/h,p=mode==='axon'?Math.max(3.2,35.6/aspect):mode==='vent'?Math.max(.91,.70/aspect):Math.max(2.40,3.72/aspect);
   const c=mode==='near'?new T.PerspectiveCamera(aspect<1?79:62,aspect,.04,110):new T.OrthographicCamera(-p*aspect,p*aspect,p,-p,.04,130);
   c.position.fromArray(a[mode].eye);c.lookAt(...a[mode].target);
+  structure.visible=mode!=='vent';vent.visible=mode==='vent';
   structure.userData.body.visible=mode!=='axon';structure.userData.section.visible=mode==='axon';
   localLight.visible=mode==='near';fill.intensity=mode==='near'?1.25:2.45;
   renderer.render(scene,c);area.setAttribute('aria-label',a[mode].label);
@@ -119,4 +128,4 @@ function start(){
  }
  new ResizeObserver(draw).observe(area);draw();
 }
-if(typeof document!=='undefined')try{start();}catch(e){document.documentElement.classList.add('missing');$('#fallback').open=true;$('#caption').textContent='El visor no está disponible en este dispositivo. Abre la planta y el esquema debajo.';}
+if(typeof document!=='undefined')try{start();}catch(e){fallback();}
