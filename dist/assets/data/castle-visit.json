@@ -4687,6 +4687,17 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-estudiantes-porton-retorno-oeste.md",
             "alt": "Comparación de la fachada que se ve ahora en el modelo y una propuesta aislada con el portón de madera entre los huecos y la esquina.",
             "caption": "Estudio del portón de dos hojas y dintel gris. No se añade a la maqueta exterior: el relieve no encaja todavía con el umbral observado. No se abre un paso."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/estudiantes-porton-rasante-1m.webp",
+            "width": 1120,
+            "height": 620,
+            "author": "Saguntum · Atlas vivo, con datos del Institut Cartogràfic Valencià y del CNIG",
+            "dateLabel": "Ortofoto ICV 2025 y terreno LiDAR ICV 2015 · contraste del 14 de diciembre de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-estudiantes-porton-rasante-1m.md",
+            "alt": "Ortofoto de Estudiantes con el emplazamiento aproximado del portón y perfil del suelo en los ocho metros exteriores.",
+            "caption": "La ladera baja de 119,5 a 118,1 m en ocho metros. El terreno y la superficie vista desde arriba no miden el rellano bajo el alero: el portón se conserva como estudio separado."
           }
         ],
         "archiveLinks": [
