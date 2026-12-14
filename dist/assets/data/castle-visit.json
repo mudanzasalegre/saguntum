@@ -684,7 +684,19 @@
         "interiorStudy": "./assets/visitas/castle/modelos/foro-lleoneres.html",
         "variant": "phototheque-v1",
         "constructiveStudyLater": "./assets/visitas/castle/modelos/foro-mirador-alto-2021.html",
+        "constructiveStudyIntermediate": "./assets/visitas/castle/modelos/foro-pino-graderio-2021.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/foro-pino-graderio-2021-visores.webp",
+            "width": 1240,
+            "height": 760,
+            "author": "Saguntum · Atlas vivo, a partir de Vicente Pañego Lozano",
+            "dateLabel": "Obra de 2021 · estudio propio",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2023/07/8-PUESTA-EN-VALOR-DE-LAS-CONSTRUCCIONES-IBERO-ROMANAS-AL-FORO-arse-55.pdf#page=10",
+            "alt": "Gradas irregulares de piedra junto a la escalera de traviesas de la ladera. El dibujo de detalle muestra el solape entre peldaños.",
+            "caption": "Mirador intermedio de 2021. Reutiliza piedras de la escalera anterior como asientos junto al paso de traviesas de madera."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/foro-mirador-alto-2021-visores.webp",
@@ -845,6 +857,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el graderío y el paso de madera durante la obra",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2023/07/8-PUESTA-EN-VALOR-DE-LAS-CONSTRUCCIONES-IBERO-ROMANAS-AL-FORO-arse-55.pdf#page=10",
+            "note": "Vicente Pañego Lozano, ARSE 55 (2021), p. 122. La fotografía distingue las gradas de piedra y los peldaños de madera; la p. 121 da las medidas de las traviesas. Fotografía enlazada, no copiada."
+          },
           {
             "label": "Ver el mirador y el primer tramo al terminar la obra de 2021",
             "url": "https://aytosagunto.es/es/actualidad/finaliza-la-adecuacion-de-la-zona-entre-el-teatro-romano-y-el-castillo-de-sagunto/",
