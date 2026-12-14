@@ -4477,6 +4477,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/telegrafo-mamposteria-matices-visores.webp",
+            "width": 1240,
+            "height": 695,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del cuerpo de la torre",
+            "url": "https://forohistorico.coit.es/images/biblioteca/wiki-telopt/lb032/31518585486_6cc19dff5d_b.jpg",
+            "alt": "Dos vistas del cuerpo de la torre del telégrafo. En la segunda, los paños principales muestran piedras más pequeñas con juntas mates y en tonos grises y ocres.",
+            "caption": "La fábrica parda y gris se distingue de los ladrillos de las aristas. La textura es interpretativa y no cambia la orientación, los apoyos ni los huecos."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/telegrafo-orientacion-visores.webp",
             "width": 1240,
             "height": 698,

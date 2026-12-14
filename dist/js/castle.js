@@ -3,6 +3,7 @@ import {addForumLaderaRetaining} from './castle-forum-ladera.js';
 import {FORUM_ROUTE_GRAVEL,FORUM_ROUTE_GRAVEL_TINT,forumRouteGravelApplies,makeForumRouteGravel} from './castle-forum-route-gravel.js';
 import {appendTelegraphNorthSight} from './castle-telegraph-north-sight.js';
 import {telegraphFootprintFrame} from './castle-telegraph-footprint.js';
+import {TELEGRAPH_MASONRY} from './castle-telegraph-masonry.js';
 import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,appendDosMayoUpperBlocks} from './castle-dos-mayo-tapia-clara.js';
 import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins,appendTelegraphCordon,appendTelegraphSouthPlinth} from './castle-telegraph-north-lintel.js';
 import {matchMuseumAnnexWall,buildMuseumAnnexWall} from "./castle-museo-militar-anexo.js";
@@ -46,7 +47,7 @@ export const castleBuildingIds=new Set([...MAPPED_BUILDINGS.map(b=>b.id),'141938
 
 const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const noise=n=>{const v=Math.sin(n*127.13+43.7)*43758.5453;return v-Math.floor(v);};
-const COLORS={stone:'#c7b99e',ashlar:'#dfd4bd',rubble:'#b6aa90',tapial:'#c3b08a',[PALER_DOS_MAYO_TAPIA]:'#e4d7bf',brick:'#bd9276',mortar:'#8e8470',paving:'#bdb39d',path:'#c7b998',roof:'#a99d87','visitor-roof':'#a14447','visitor-fascia':'#a04c3a','visitor-quoin':'#aaa7a0',tile:'#b88769',metal:'#575e55',glass:'#424b45',wood:'#807157','gate-timber':'#a39c90',
+const COLORS={stone:'#c7b99e',[TELEGRAPH_MASONRY.key]:TELEGRAPH_MASONRY.colour,ashlar:'#dfd4bd',rubble:'#b6aa90',tapial:'#c3b08a',[PALER_DOS_MAYO_TAPIA]:'#e4d7bf',brick:'#bd9276',mortar:'#8e8470',paving:'#bdb39d',path:'#c7b998',roof:'#a99d87','visitor-roof':'#a14447','visitor-fascia':'#a04c3a','visitor-quoin':'#aaa7a0',tile:'#b88769',metal:'#575e55',glass:'#424b45',wood:'#807157','gate-timber':'#a39c90',
  'gate-stone':'#c5b9a3',[MONEDA_PLINTH.key]:MONEDA_PLINTH.colour,[SAN_FERNANDO_TRACK.key]:'#f4f3ef','gate-brick':'#be9576',plaster:'#c9b58b','forum-earth':'#b7a78f','forum-gravel':'#c0b39c','forum-stone':'#d2cbbb','worn-ashlar':'#ded9cd','forum-grey-limestone':'#a8a4a0',
  'east-concrete':'#9b968a','east-recess':'#49483d','east-masonry':'#c3bba8','east-render':'#c5b4a1','almenara-north-render':'#c5b4a1','almenara-east-hall-wall':'#c5b4a1','east-rock':'#bcb7a6','east-earth':'#b9ad94','east-scrub':'#707951','dry-grass':'#a19769'};
 Object.assign(COLORS,{'gallery-floor':'#4c5153','gallery-wall':'#c3b8a4','gallery-arch-render':'#b87354','gallery-ground':'#c3b398','gallery-slab':'#b6afa3','gallery-timber':'#624633','iron':'#4d4841','sign-cream':'#e6e1d0','sign-blue':'#3e677f','gallery-green':'#81918a','panel-clay':'#ac705a','lamp-glaze':'#fff9ee','vault-plaster':'#b8aa94','vault-floor':'#a9977d','blue-limestone':'#969e9c','cut-groove':'#606b68','shelter-grey':'#b5b2a4','shelter-oxide':'#9a7167','refectorio-tapia':'#c39a77','refectorio-ashlar':'#d2bca1'});
@@ -533,20 +534,21 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    if(i===2)appendTelegraphSouthPlinth({batch,key,a,b,loA:bottomA,loB:bottomB,top:base+.05});
    else{quad(positions,[b.x,bottomB,b.z],[a.x,bottomA,a.z],[a.x,base+.05,a.z],[b.x,base+.05,b.z]);batch.raw(key,positions,.93);}
   }
+  const faceStone=keyFor('ciudadela','telegrafo','modern',TELEGRAPH_MASONRY.key);
   for(const side of[-1,1]){
    // East and west faces are solid. The narrow cap is irregular, not crenellated.
-   box(key,side*(half-thick/2),bodyHeight/2,0,thick,bodyHeight,5.7);
+   box(faceStone,side*(half-thick/2),bodyHeight/2,0,thick,bodyHeight,5.7);
    const z=side*(half-thick/2),opening=1.02,leg=(5.7-opening)/2;
    for(const sign of[-1,1]){
-    if(side===-1&&sign===1)appendTelegraphNorthSight({batch,stone:key,brick,p,base,half,thick,opening,height:bodyHeight});
-    else box(key,sign*(opening+leg)/2,bodyHeight/2,z,leg,bodyHeight,thick);
+    if(side===-1&&sign===1)appendTelegraphNorthSight({batch,stone:faceStone,brick,p,base,half,thick,opening,height:bodyHeight});
+    else box(faceStone,sign*(opening+leg)/2,bodyHeight/2,z,leg,bodyHeight,thick);
    }
-   box(key,0,.075,z,opening,.15,thick);
-   box(key,0,(2.24+3.68)/2,z,opening,3.68-2.24,thick);
+   box(faceStone,0,.075,z,opening,.15,thick);
+   box(faceStone,0,(2.24+3.68)/2,z,opening,3.68-2.24,thick);
    // The upper opening is a small square, rather than an invented balcony.
    const upper=.62;
-   for(const sign of[-1,1])box(key,sign*(upper+(opening-upper)/2)/2,(3.68+4.40)/2,z,(opening-upper)/2,4.40-3.68,thick);
-   box(key,0,(4.40+bodyHeight)/2,z,opening,bodyHeight-4.40,thick);
+   for(const sign of[-1,1])box(faceStone,sign*(upper+(opening-upper)/2)/2,(3.68+4.40)/2,z,(opening-upper)/2,4.40-3.68,thick);
+   box(faceStone,0,(4.40+bodyHeight)/2,z,opening,bodyHeight-4.40,thick);
    for(const [y,w,h]of[[.15,1.02,2.09],[3.68,.62,.72]]){
     for(const sign of[-1,1])box(brick,sign*(w/2+.11),y+h/2,side*(half+.015),.22,h+.22,.07);
     box(brick,0,y+h+.105,side*(half+.018),w+.44,.21,.08);
