@@ -188,6 +188,38 @@ export function buildMilitaryMuseumPortico({THREE,batch,keyFor,project,heightAt,
   edgeWalls(half,()=>eave,roofY,'ashlar',.88,(a,b)=>Math.abs(cross(a)-roofRidge)<1e-5&&Math.abs(cross(b)-roofRidge)<1e-5);
  }
  edgeWalls(body,p=>Math.min(base,heightAt(p.x,p.z)-.20),()=>eave,'stone',.92,()=>false,true,true);
+ // At the east gable, two strands separate the triangular field from
+ // the window wall. The two raking edges have a much thinner lip; keep
+ // its top below the roof plane. This is a visual profile, not a survey.
+ const eastGable=[];
+ const winding=area(body)>0;
+ for(let i=0;i<body.length;i++){
+  const a=body[i],b=body[(i+1)%body.length],d0=cross(a),d1=cross(b);
+  if(Math.abs(Math.min(d0,d1)-DEPTH)>.04||Math.max(d0,d1)<9||
+   Math.min(along(a),along(b))<=span-.24||Math.max(along(a),along(b))>=span+1.7)continue;
+  const dx=b.x-a.x,dz=b.z-a.z,scale=Math.hypot(dx,dz),sign=winding?1:-1;
+  const nx=sign*dz/scale,nz=-sign*dx/scale;
+  const at=t=>({x:a.x+dx*t,z:a.z+dz*t});
+  const P=(u,y,v)=>{const a=at(u);return [a.x+nx*v,y,a.z+nz*v];};
+  const mould=(lo,hi,profile,depth,kind,tint,label)=>{
+   const [bot0,top0]=profile(lo),[bot1,top1]=profile(hi),back=-.012;
+   if(hi-lo<.005||bot0>=top0||bot1>=top1)return;
+   const q=[P(lo,bot0,depth),P(hi,bot1,depth),P(hi,top1,depth),P(lo,top0,depth)];
+   const r=[P(lo,bot0,back),P(hi,bot1,back),P(hi,top1,back),P(lo,top0,back)];
+   const out=[],side=(a,b,c,d)=>winding?face(out,d,c,b,a):face(out,a,b,c,d);
+   side(...q);side(q[3],q[2],r[2],r[3]);side(r[0],r[1],q[1],q[0]);side(r[0],q[0],q[3],r[3]);side(q[1],r[1],r[2],q[2]);
+   batch.raw(K(kind),out,tint);
+   eastGable.push({profile:label,projection:depth,a:q[0],b:q[1]});
+  };
+  mould(.017,.984,()=>[eave-.237,eave-.164],.057,'ashlar',.88,'lower-rule');
+  mould(.010,.991,()=>[eave-.160,eave-.077],.084,'worn-ashlar',.90,'upper-rule');
+  const peak=(roofRidge-d0)/(d1-d0);
+  if(peak>.02&&peak<.98){
+   const rake=t=>{const y=roofY(at(t));return [Math.max(eave-.072,y-.132),y-.033];};
+   mould(.013,peak,rake,.063,'ashlar',.93,'raking-left');
+   mould(peak,.987,rake,.063,'ashlar',.93,'raking-right');
+  }
+ }
  edgeWalls(porch,p=>Math.min(base-.06,heightAt(p.x,p.z)-.17),()=>deck,'ashlar',.87,(a,b)=>[a,b].every(p=>Math.abs(cross(p)-DEPTH)<.00001));
  capPoly(porch,()=>deck,'paving',.90);
  edgeWalls(porch,()=>cap,()=>eave,'ashlar',.93,(a,b)=>[a,b].every(p=>Math.abs(cross(p)-DEPTH)<.00001));
@@ -245,6 +277,6 @@ export function buildMilitaryMuseumPortico({THREE,batch,keyFor,project,heightAt,
  return {base,top:eave+rise,eaveHeight:eave,terrainMaximum,period:'modern',polygon:poly,
   roof:{type:'pitched',ridgeHeight:eave+rise,portico:'flat',porticoDepth:DEPTH,columnCount:columns.length,
   source:'ICV 2025; dated photographs 2014/2020; press photo May 2026',elevation:'visual-estimate'},
-  portico:{columns,porch,physicalAccess:false,openBays:columns.length-1,sideWindows,frontDoors}
+  portico:{columns,porch,physicalAccess:false,openBays:columns.length-1,sideWindows,frontDoors,eastGable}
  };
 }

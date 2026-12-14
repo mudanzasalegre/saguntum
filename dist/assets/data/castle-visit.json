@@ -397,6 +397,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/museo-militar-fronton-este-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-museo-militar-fronton-este.md",
+            "alt": "Dos vistas iguales del lateral del antiguo Museo Militar. En la revisada, dos filetes horizontales y los bordes inclinados enmarcan el frontón sobre la ventana.",
+            "caption": "Desde levante se distingue el triángulo entre el tejado y la ventana. El perfil del remate es interpretativo; no cambia el tejado ni el pórtico."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/museo-militar-friso-visores.webp",
             "width": 1072,
             "height": 620,
@@ -533,6 +544,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el frontón oriental del Museo Militar · figura 29",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/0605b555-9fb5-410d-9fe7-096d2c8677e4/content#page=52",
+            "note": "Melissa Molina Soria, UPV (2020), fotografía de Europa en Fotos. Se distinguen el triángulo, la línea horizontal y la ventana. Fecha de toma no declarada."
+          },
           {
             "label": "El friso y el pórtico del museo al terminarse · hacia 1925",
             "url": "https://castillodesagunto.blogspot.com/2014/03/el-museo-historico-militar-de-sagunto.html",
