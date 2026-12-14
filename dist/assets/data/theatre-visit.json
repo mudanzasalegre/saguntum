@@ -3204,6 +3204,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/columna-piedra-relleno-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "alt": "Comparativa de las dos hiladas y del fuste bajo de la columna: piedra gris rugosa frente al relleno claro y liso",
+            "caption": "Piedra y relleno de la columna · actual. Las dos hiladas del pedestal y la parte baja del fuste tienen un acabado rugoso; la pieza clara intercalada conserva su superficie lisa. Comparación sintética desde el mismo encuadre.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-columna-piedra-relleno.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/columna-pedestal-junta-visores.webp",
             "width": 1240,
             "height": 694,

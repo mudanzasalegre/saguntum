@@ -7,7 +7,7 @@ import {appendScenicCentralLeaves} from "./theatre-scenic-central-leaves.js";
 import {appendScenicPatternPanel} from './theatre-frons-pattern.js';
 import {appendAditusOuterRing} from './theatre-aditus-outer-ring.js';
 import {appendStageStoneBesideColumn} from './theatre-stage-stone-by-column.js';
-import {appendMountedStageColumn} from './theatre-mounted-column.js';
+import {appendMountedStageColumn,COLUMN_STONE_FINISH,makeColumnStoneGrain} from './theatre-mounted-column.js';
 import { SCENIC_PLINTH_FINISH, SCENIC_PLINTH_LIP_FINISH } from './theatre-scenic-plinth.js';
 import {RIGHT_DISPLAY,appendRightScenicDisplay} from './theatre-scenic-display-right.js';
 import {appendWestScenicTubes} from './theatre-west-scenic-tubes.js';
@@ -193,6 +193,7 @@ const MATERIALS={
  limestone:{color:'#dcd4bd',roughness:.87},
  scenicDoorLeaf:{color:"#a1abae",roughness:.80},scenicDoorRail:{color:"#b1b8b8",roughness:.82},scenicDoorJoint:{color:"#515b5c",roughness:.96},scenicDoorUpper:{color:"#74736c",roughness:.96},
  displayAshlar:{color:'#a7a5a1',roughness:1},
+ displayStoneGrain:{...COLUMN_STONE_FINISH,map:'columnStoneGrain'},
  displayFill:{color:'#e4dfd1',roughness:.88},
  displayCarved:{color:'#d6c6ab',roughness:.94},
  edge:{color:'#eee6cf',roughness:.82},
@@ -249,11 +250,11 @@ class Batch{
  }
  raw(key,p,tint=1,polarRadius=0,surfaceUV=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius,surfaceUV);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),westRearPodium:makeWestRearPodiumTexture(THREE),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),aulaeumCourses:makeTheatreAulaeumCourses(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE),caveaTread:caveaTreadTexture(THREE),rearGrating04A:makeRearGrating04A(THREE),rearGrating04B:makeRearGrating04B(THREE)},materials=[];
+  const textures={masonry:stoneTexture('masonry'),westRearPodium:makeWestRearPodiumTexture(THREE),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),columnStoneGrain:makeColumnStoneGrain(THREE),aulaeumCourses:makeTheatreAulaeumCourses(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE),caveaTread:caveaTreadTexture(THREE),rearGrating04A:makeRearGrating04A(THREE),rearGrating04B:makeRearGrating04B(THREE)},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,alphaTest:def.alphaTest??0,bumpMap:def.alphaTest?null:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='caveaTread'?CAVEA_TREAD_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='westRearPodium'?.014:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='passageFloor'?.012:def.map==='orchestraSurface'?.006:kind==='aulaeumCourses'?.013:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,alphaTest:def.alphaTest??0,bumpMap:def.alphaTest?null:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='caveaTread'?CAVEA_TREAD_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='westRearPodium'?.014:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='displayStoneGrain'?COLUMN_STONE_FINISH.bump:kind==='passageFloor'?.012:def.map==='orchestraSurface'?.006:kind==='aulaeumCourses'?.013:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;

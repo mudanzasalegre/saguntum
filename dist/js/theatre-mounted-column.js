@@ -6,6 +6,7 @@ const quad=(out,a,b,c,d)=>out.push(...a,...b,...c,...a,...c,...d);
 export function appendMountedStageColumn(b,K){
  const anastylosis={x:9.48,z:-8.98,deck:1.2,height:11.16};
  const ashlar=K('fragmentos','interpretation','displayAshlar'),fill=K('fragmentos','interpretation','displayFill'),carved=K('fragmentos','interpretation','displayCarved');
+ const grain=K('fragmentos','interpretation','displayStoneGrain');
  const displayBox=(key,w,d,y0,y1,dx=0,dz=0,tint=1)=>{
   const {x,z,deck}=anastylosis;
   b.box(key,x+dx,deck+(y0+y1)/2,z+dz,w,y1-y0,d,0,tint);
@@ -50,12 +51,12 @@ export function appendMountedStageColumn(b,K){
  // Gris a dos hiladas, juntas de pocas centésimas y reverso de soporte claro.
  displayBox(fill,1.30,1.14,0,.24);
  displayBox(fill,1.02,.52,.24,1.62,0,-.31);
- chippedBlock(ashlar,1.02,.64,.24,.84,379,0,.18);
- chippedBlock(ashlar,1.01,.64,.87,1.45,907,0,.18);
+ chippedBlock(grain,1.02,.64,.24,.84,379,0,.18);
+ chippedBlock(grain,1.01,.64,.87,1.45,907,0,.18);
  chippedBlock(carved,1.33,.79,1.45,1.56,329,0,.11,[.48,.506]);
  chippedBlock(carved,1.48,.86,1.56,1.66,855,0,.10,[.506,.49]);
  mouldedProfile(fill,[[1.65,.43],[1.72,.43],[1.77,.35],[1.83,.34],[1.88,.28]]);
- mouldedProfile(ashlar,[[1.88,.29],[3.57,.267]],.92,28);
+ mouldedProfile(grain,[[1.88,.29],[3.57,.267]],.92,28);
  mouldedProfile(fill,[[3.57,.267],[5.29,.251]],1,28);
  // Transiciones visibles y relieves de silueta, sin inventar hojas ni talla.
  mouldedProfile(carved,[[5.29,.252],[5.40,.27],[5.48,.28],[5.62,.35],[5.77,.31],[5.91,.37],[6.02,.42]],.92,16);
@@ -95,4 +96,32 @@ export function appendMountedStageColumn(b,K){
  mouldedProfile(carved,[[10.60,.252],[10.75,.263],[10.88,.315],[11.00,.379],[11.06,.329],[11.11,.368]],.93,16);
  chippedBlock(carved,.73,.68,11.06,11.16,909);
  return {...anastylosis,scenicBlockFront:{...panel,interpretive:true,open:false}};
+}
+
+// A synthetic, tileable surface. The two rough courses and the lower shaft
+// are contrasted in the reference photos with the plain, light infill.
+// Do not derive a lithology, a scale of wear, or masonry joints from these.
+export const COLUMN_STONE_FINISH=Object.freeze({color:'#b8b2a7',roughness:1,bump:.010});
+export function makeColumnStoneGrain(T){
+ const n=512,canvas=document.createElement('canvas');
+ canvas.width=canvas.height=n;
+ const ctx=canvas.getContext('2d'),img=ctx.createImageData(n,n),d=img.data;
+ const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+ function field(x,y,step,salt){
+  const u=x/step,v=y/step,i=u|0,j=v|0,p=n/step;
+  const at=(a,b)=>noise((a%p)*1777+(b%p)*4729+salt);
+  return lerp(lerp(at(i,j),at(i+1,j),ease(u-i)),lerp(at(i,j+1),at(i+1,j+1),ease(u-i)),ease(v-j));
+ }
+ for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+  const mottles=field(x,y,32,331),facets=field(x,y,8,1213),fine=field(x,y,2,8711);
+  const scatter=noise(1673+x*29+y*557),hue=field(x,y,16,3311)-.5;
+  const pore=Math.max(0,.27-facets)*(-68-26*fine)*(mottles*.62+.69);
+  const lift=(mottles-.5)*22+(facets-.5)*30+(fine-.5)*36+(scatter-.5)*16+pore;
+  const i=4*(y*n+x);
+  d[i]=224+lift+hue*12;d[i+1]=222+lift;d[i+2]=218+lift-hue*10;d[i+3]=255;
+ }
+ ctx.putImageData(img,0,0);
+ const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
+ map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=4;
+ return map;
 }
