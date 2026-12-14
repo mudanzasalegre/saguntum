@@ -4,7 +4,7 @@ import {registerCiudadelaArchUV,applyCiudadelaArchUV} from './castle-ciudadela-a
 import {appendCiudadelaToeRest} from './castle-ciudadela-toe-rest.js';
 import {shadeCiudadelaStoreFront} from './castle-ciudadela-store-front.js';
 import {MAGAZINE_FRONT} from './castle-ciudadela-undercut.js';
-import {buildCiudadelaCoping} from './castle-ciudadela-cornisa.js';
+import {buildCiudadelaCoping,appendCiudadelaVisibleRail} from './castle-ciudadela-cornisa.js';
 import {buildCiudadelaVault} from './castle-ciudadela-boveda.js';
 
 // Ciudadela of Sagunto, surviving fabric. Lines trace the PNOA orthophoto in
@@ -201,6 +201,7 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   }
   panel(last,length);
   buildCiudadelaCoping({batch,material:key(magazine,'worn-ashlar'),length,coping,at,yaw:orient});
+  appendCiudadelaVisibleRail({batch,material:keyFor('ciudadela',magazine,'modern','metal'),length,coping,at,yaw:orient});
   record.magazine={front:front.map(p=>[p.x,p.z]),width:length,roof:coping,source:'Ricsol 77–79, 81; georeferencing and chamber depth approximate'};
 
   // Opposite lips of the western ditch. The mapped opening remains visibly

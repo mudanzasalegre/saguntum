@@ -16,3 +16,18 @@ export function buildCiudadelaCoping({batch,material,length,coping,at,yaw}) {
       .87+.049*Math.sin(i*1.713)+.030*Math.cos(i*2.237));
   }
 }
+
+// Only the stretch readable over the two-bay facade in Samuel Aded's
+// photograph (March 2026). Ends, pitch and height are local approximations;
+// this is not a continuous parapet or evidence of access to the platform.
+export function appendCiudadelaVisibleRail({batch,material,length,coping,at,yaw}){
+ const start=length*.43,end=length*.70,offset=-.11,height=.90;
+ const foot=coping+.005,mid=at((start+end)/2,offset);
+ batch.box(material,mid.x,foot+height,mid.z,end-start+.042,.041,.039,yaw,.86);
+ const n=Math.max(2,Math.round((end-start)/.154));
+ for(let i=0;i<=n;i++){
+  const p=at(start+(end-start)*i/n,offset),strong=i%8===0||i===n;
+  const w=strong?.034:.017;
+  batch.box(material,p.x,foot+(height-.016)/2,p.z,w,height-.016,w,yaw,strong?.87:.91);
+ }
+}

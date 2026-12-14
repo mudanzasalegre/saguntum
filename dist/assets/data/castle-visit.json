@@ -4724,6 +4724,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/ciudadela-almacenes-barandilla-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo de Ciudadela",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-ciudadela-almacenes-barandilla.md",
+            "alt": "Antes y después de la coronación de los almacenes: el tramo central incorpora un pasamanos oscuro con barrotes verticales delgados.",
+            "caption": "Se muestra el segmento de barandilla que se reconoce sobre la cornisa en la fotografía de marzo de 2026. Sus extremos en la maqueta no acreditan el final de la protección real."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/tres-pouets-muralla-visores.webp",
             "width": 1240,
             "height": 730,
