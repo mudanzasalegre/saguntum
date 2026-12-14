@@ -4461,6 +4461,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/ciudadela-arcos-juntas-radiales-visores.webp",
+            "width": 1240,
+            "height": 720,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-77.jpg",
+            "alt": "Dos vistas del mismo arco rebajado de uno de los almacenes de la Ciudadela. En la segunda, las juntas de ladrillo siguen la curva en vez de continuar horizontales.",
+            "caption": "Las juntas de ladrillo abren en abanico en los dos arcos. Las jambas, los travesaños, el hueco y el terreno conservan su forma."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/ciudadela-cisternas-hercules-visores.webp",
             "width": 1240,
             "height": 750,

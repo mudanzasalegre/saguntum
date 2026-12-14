@@ -1,5 +1,6 @@
 import {appendDitchMouthFace} from './castle-dos-mayo-huecos-foso.js';
 import {ciudadelaNoseFace,ciudadelaNoseRaw} from './castle-ciudadela-nose-finish.js';
+import {registerCiudadelaArchUV,applyCiudadelaArchUV} from './castle-ciudadela-arch-uv.js';
 import {appendCiudadelaToeRest} from './castle-ciudadela-toe-rest.js';
 import {shadeCiudadelaStoreFront} from './castle-ciudadela-store-front.js';
 import {MAGAZINE_FRONT} from './castle-ciudadela-undercut.js';
@@ -67,7 +68,7 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   const traces=Object.fromEntries(Object.entries(lines).map(([id,coords])=>[id,coords.map(c=>project(...c))]));
   const grade=p=>heightAt(p.x,p.z);
   const key=(id,kind)=>keyFor('ciudadela',id,'unknown',kind);
-  const buffers=new Map(),noseTones=new Map();
+  const buffers=new Map(),noseTones=new Map(),archUvs=new Map();
   function face(id,kind,positions) {
     const k=key(id,kind);if(!buffers.has(k))buffers.set(k,[]);
     buffers.get(k).push(...positions);
@@ -188,7 +189,10 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
       const a=Math.PI*j/slices,b=Math.PI*(j+1)/slices;
       const x=u+half*Math.cos(a),xx=u+half*Math.cos(b),y=spring+.25*Math.sin(a),yy=spring+.25*Math.sin(b);
       face(magazine,'east-masonry',directedQuad(xyz(x,y),xyz(xx,yy),xyz(xx,coping),xyz(x,coping),outside));
-      face(magazine,'gate-brick',directedQuad(xyz(x,y,.05),xyz(xx,yy,.05),xyz(u+(half+.18)*Math.cos(b),spring+.45*Math.sin(b),.05),xyz(u+(half+.18)*Math.cos(a),spring+.45*Math.sin(a),.05),outside));
+      const corners=[xyz(x,y,.05),xyz(xx,yy,.05),xyz(u+(half+.18)*Math.cos(b),spring+.45*Math.sin(b),.05),xyz(u+(half+.18)*Math.cos(a),spring+.45*Math.sin(a),.05)];
+      const strip=directedQuad(...corners,outside),arcKey=key(magazine,'gate-brick');
+      registerCiudadelaArchUV(archUvs,arcKey,buffers.get(arcKey)?.length??0,strip,corners,j);
+      face(magazine,'gate-brick',strip);
     }
     face(magazine,'gallery-ground',directedQuad(xyz(lo,threshold,.10),xyz(hi,threshold,.10),xyz(hi,threshold,-depth),xyz(lo,threshold,-depth),toRoof));
     const c=at(u,.02);batch.box(key(magazine,'worn-ashlar'),c.x,base+2.13,c.z,2*half+.23,.26,.42,orient,.92);
@@ -223,7 +227,10 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
     };
     wall(pts,{id:rooms,kind:h>.8?'east-masonry':'rubble',width:h>.8?.86:.49,batter:h>.8?.15:.08,worn:h>.8?.29:.14,top:height});
   }
-  for(const [k,pos] of buffers)ciudadelaNoseRaw(batch,k,pos,noseTones.get(k));
+  for(const [k,pos] of buffers){
+    const offset=batch.parts.get(k)?.uv.length??0;
+    ciudadelaNoseRaw(batch,k,pos,noseTones.get(k));applyCiudadelaArchUV(batch,k,offset,archUvs.get(k));
+  }
   record.bastion={westNose:outer.slice(2,9).map(p=>[p.x,p.z]),roofFootprint:roofLoop.map(p=>[p.x,p.z])};
   qa.ciudadela=record;
   return record;
