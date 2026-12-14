@@ -743,6 +743,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/foro-lleoneres-reja-2013-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Lectura de la fotografía de 2013",
+            "alt": "Reja arqueada con cinco barras altas, una incompleta y un dintel detrás del marco.",
+            "caption": "Reja exterior fotografiada en 2013. El vano arqueado y su travesaño se ven por delante de un dintel retranqueado; no es la boca de la bajada vecina.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-foro-lleoneres-reja.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/foro-z01-piedra-madera-visores.webp",
             "width": 1240,
             "height": 694,

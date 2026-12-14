@@ -1,4 +1,5 @@
 import * as T from '../../../vendor/three.module.js';
+import {buildLleoneresGate} from './foro-lleoneres-gate.js';
 
 // Arse 44 (2010), pp. 142–143. X increases from west to east.
 // Longitudinal spacing is diagrammatic, not a registered survey. Plan
@@ -101,6 +102,7 @@ export function buildLleoneres(){
  return {group,section,nearWalls,roof,roofHalf,symbols};
 }
 const captions={
+ gate:'Exterior fotografiado en 2013. Marco curvo, cinco barras altas y una que termina sobre el travesaño. El dintel se ve detrás; no se reconstruye el fondo.',
  cut:'Corte longitudinal. De oeste a este: 4,50 · 3,65 · 4,50 · 3,65 m interiores. El corte abre la vista, no abre la bóveda real.',
  plan:'Planta. Ancho de 2,50 m, pasos documentados de 0,80 m y un intervalo exterior de 2,15 m antes de la última sala. Los círculos son símbolos de los óculos.',
  inside:'Desde dentro: sección de medio punto, aproximadamente 3 m hasta la clave. Los colores y el aparejo interpretan las fotos, no identifican una sala fotografiada.'
@@ -109,13 +111,14 @@ export function start(){
  const area=document.querySelector('#scene'),caption=document.querySelector('#caption'),fallback=document.querySelector('#fallback');
  const buttons=Array.from(document.querySelectorAll('[data-view]'));
  const unavailable=()=>{
-  document.documentElement.classList.add('missing');fallback.open=true;
+  document.documentElement.classList.add('missing');fallback.open=true;document.querySelector('#gate-fallback').open=true;
   caption.textContent='El 3D no está disponible. Debajo tienes la planta, el corte y las medidas.';
   for(const b of buttons)b.disabled=true;
  };
+ if(new URLSearchParams(location.search).get('vista')==='plano'){unavailable();return;}
  let r;try{r=new T.WebGLRenderer({antialias:true});}catch{unavailable();return;}
  r.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));area.append(r.domElement);
- const scene=new T.Scene();scene.background=new T.Color('#24373a');const m=buildLleoneres();scene.add(m.group);
+ const scene=new T.Scene();scene.background=new T.Color('#24373a');const m=buildLleoneres(),gate=buildLleoneresGate();scene.add(m.group,gate.group);
  scene.add(new T.HemisphereLight('#fff0d6','#64524e',1.80));
  const key=new T.DirectionalLight('#fce9cc',1.45);key.position.set(1,9,10);scene.add(key);
  const roomLight=new T.PointLight('#f0d7b6',3.3,9);roomLight.position.set(rooms[0].start+1.25,1.85,.18);scene.add(roomLight);
@@ -126,7 +129,14 @@ export function start(){
   const zFit=DIM.width/2,aspect=w/h,span=Math.max(2.35,10.15/aspect),top=view==='plan',inside=view==='inside';
   const c=inside?new T.PerspectiveCamera(70,aspect,.04,110):new T.OrthographicCamera(-aspect*span,aspect*span,span,-span,.01,110);
   m.nearWalls.visible=inside;m.roof.visible=inside;m.roofHalf.visible=view==='cut';m.symbols.visible=!inside;roomLight.visible=inside;
-  if(top){c.position.set(0,14,0);c.up.set(0,0,-1);c.lookAt(0,0,0);}
+  const front=view==='gate';
+  m.group.visible=!front;gate.group.visible=front;
+  if(front){
+   const f=Math.max(1.32,1.12/aspect);
+   c.left=-aspect*f;c.right=aspect*f;c.top=f;c.bottom=-f;c.updateProjectionMatrix();
+   c.position.set(-1.22,1.47,5.7);c.lookAt(0,1.16,0);
+  }
+  else if(top){c.position.set(0,14,0);c.up.set(0,0,-1);c.lookAt(0,0,0);}
   else if(inside){const x=rooms[0].start;c.position.set(x+.38,1.29,.49);c.lookAt(x+3.38,1.60,-.20);}
   else {
    c.position.set(aspect<1?8:5.2,9.5,15.2);c.lookAt(0,1.30,0);c.updateMatrixWorld(true);
