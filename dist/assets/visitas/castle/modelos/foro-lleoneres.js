@@ -1,5 +1,6 @@
 import * as T from '../../../vendor/three.module.js';
 import {buildLleoneresGate} from './foro-lleoneres-gate.js';
+import {buildLleoneresInterior} from './foro-lleoneres-interior.js';
 
 // Arse 44 (2010), pp. 142–143. X increases from west to east.
 // Longitudinal spacing is diagrammatic, not a registered survey. Plan
@@ -102,6 +103,7 @@ export function buildLleoneres(){
  return {group,section,nearWalls,roof,roofHalf,symbols};
 }
 const captions={
+ low:'Paso bajo visto en una foto de 2013: curva rota a la izquierda, borde recto a la derecha y baldosas discontinuas. No se asigna a una de las cuatro salas.',
  gate:'Exterior fotografiado en 2013. Marco curvo, cinco barras altas y una que termina sobre el travesaño. El dintel se ve detrás; no se reconstruye el fondo.',
  cut:'Corte longitudinal. De oeste a este: 4,50 · 3,65 · 4,50 · 3,65 m interiores. El corte abre la vista, no abre la bóveda real.',
  plan:'Planta. Ancho de 2,50 m, pasos documentados de 0,80 m y un intervalo exterior de 2,15 m antes de la última sala. Los círculos son símbolos de los óculos.',
@@ -111,30 +113,36 @@ export function start(){
  const area=document.querySelector('#scene'),caption=document.querySelector('#caption'),fallback=document.querySelector('#fallback');
  const buttons=Array.from(document.querySelectorAll('[data-view]'));
  const unavailable=()=>{
-  document.documentElement.classList.add('missing');fallback.open=true;document.querySelector('#gate-fallback').open=true;
-  caption.textContent='El 3D no está disponible. Debajo tienes la planta, el corte y las medidas.';
+  document.documentElement.classList.add('missing');fallback.open=true;document.querySelector('#gate-fallback').open=true;document.querySelector('#low-fallback').open=true;
+  caption.textContent='El 3D no está disponible. Debajo tienes la planta, el corte y las vistas de detalle.';
   for(const b of buttons)b.disabled=true;
  };
  if(new URLSearchParams(location.search).get('vista')==='plano'){unavailable();return;}
  let r;try{r=new T.WebGLRenderer({antialias:true});}catch{unavailable();return;}
  r.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));area.append(r.domElement);
- const scene=new T.Scene();scene.background=new T.Color('#24373a');const m=buildLleoneres(),gate=buildLleoneresGate();scene.add(m.group,gate.group);
+ const scene=new T.Scene();scene.background=new T.Color('#24373a');const m=buildLleoneres(),gate=buildLleoneresGate();const low=buildLleoneresInterior();scene.add(m.group,gate.group,low.group);
  scene.add(new T.HemisphereLight('#fff0d6','#64524e',1.80));
  const key=new T.DirectionalLight('#fce9cc',1.45);key.position.set(1,9,10);scene.add(key);
  const roomLight=new T.PointLight('#f0d7b6',3.3,9);roomLight.position.set(rooms[0].start+1.25,1.85,.18);scene.add(roomLight);
+ const lowLight=new T.PointLight('#f8dfc0',6.1,7.1);lowLight.position.set(-.60,1.64,2.33);scene.add(lowLight);
  let view='cut',lost=false;
  function draw(){
   if(lost)return;
   const w=area.clientWidth,h=area.clientHeight;if(!w||!h)return;r.setSize(w,h,false);
   const zFit=DIM.width/2,aspect=w/h,span=Math.max(2.35,10.15/aspect),top=view==='plan',inside=view==='inside';
-  const c=inside?new T.PerspectiveCamera(70,aspect,.04,110):new T.OrthographicCamera(-aspect*span,aspect*span,span,-span,.01,110);
+  const lowView=view==='low';
+  const c=inside||lowView?new T.PerspectiveCamera(70,aspect,.04,110):new T.OrthographicCamera(-aspect*span,aspect*span,span,-span,.01,110);
   m.nearWalls.visible=inside;m.roof.visible=inside;m.roofHalf.visible=view==='cut';m.symbols.visible=!inside;roomLight.visible=inside;
   const front=view==='gate';
-  m.group.visible=!front;gate.group.visible=front;
+  m.group.visible=!front&&!lowView;gate.group.visible=front;low.group.visible=lowView;lowLight.visible=lowView;
   if(front){
    const f=Math.max(1.32,1.12/aspect);
    c.left=-aspect*f;c.right=aspect*f;c.top=f;c.bottom=-f;c.updateProjectionMatrix();
    c.position.set(-1.22,1.47,5.7);c.lookAt(0,1.16,0);
+  }
+  else if(lowView){
+   c.fov=aspect<1?72:62;c.updateProjectionMatrix();
+   c.position.set(-.12,1.43,2.94);c.lookAt(.10,1.04,.04);
   }
   else if(top){c.position.set(0,14,0);c.up.set(0,0,-1);c.lookAt(0,0,0);}
   else if(inside){const x=rooms[0].start;c.position.set(x+.38,1.29,.49);c.lookAt(x+3.38,1.60,-.20);}

@@ -743,6 +743,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/foro-lleoneres-paso-bajo-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Lectura de una foto de 2013",
+            "alt": "Vista interior de la bóveda con un paso bajo asimétrico, revoco irregular y tramos de baldosas entre tierra.",
+            "caption": "El paso bajo se interpreta desde una foto de 2013. No se completa el pavimento, no se prolonga la estancia y no se asigna el encuadre a una sala del plano.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-foro-lleoneres-paso-bajo.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/foro-lleoneres-reja-2013-visores.webp",
             "width": 1240,
             "height": 694,
