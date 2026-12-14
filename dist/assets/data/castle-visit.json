@@ -3001,6 +3001,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/san-fernando-intrados-oeste-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-san-fernando-intrados-oeste.md",
+            "alt": "Puerta de San Fernando vista desde la plaza del mismo nombre. Una franja más clara marca la cara inferior del arco junto a su desembocadura occidental.",
+            "caption": "Desde San Fernando se distingue una franja clara bajo el arco, diferente del ladrillo que enmarca la puerta por Armas. La abertura conserva su tamaño."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/san-fernando-arco-ladrillo-armas-visores.webp",
             "width": 1240,
             "height": 694,

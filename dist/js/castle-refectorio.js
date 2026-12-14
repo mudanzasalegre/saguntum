@@ -1,6 +1,6 @@
 import {appendSanFernandoBastionQuoins} from './castle-san-fernando-bastion-quoins.js';
 import {appendSanFernandoScreenCourse} from './castle-san-fernando-screen-course.js';
-import {appendSanFernandoArmasArchTrim,appendSanFernandoArmasJambTrim} from './castle-san-fernando-arch-trim.js';
+import {appendSanFernandoArmasArchTrim,appendSanFernandoArmasJambTrim,appendSanFernandoWestSoffit} from './castle-san-fernando-arch-trim.js';
 import {buildSanFernandoSentryBox} from './castle-san-fernando-garita.js';
 import {buildMonedaWestTrace} from './castle-moneda-restos.js';
 import {shadeMonedaStone} from './castle-moneda-tones.js';
@@ -67,7 +67,9 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
  for(let i=0;i<19;i++){
   const a=lerp(-angle,angle,i/19),b=lerp(-angle,angle,(i+1)/19);
   const A=curve(crownRadius,a),B=curve(crownRadius,b),C=curve(crownRadius+band,b),D=curve(crownRadius+band,a);
-  gatePrism([A,B,C,D],-depth,depth,'gate-brick',.93);
+  const arch=[A,B,C,D];
+  appendSanFernandoWestSoffit(batch,key(gateId,'gate-brick'),key(gateId,'sign-cream'),
+   arch.map(([u,y])=>tr(u,y,-depth)),arch.map(([u,y])=>tr(u,y,depth)),.34);
   gatePrism([D,C,[C[0],top],[D[0],top]],-depth,depth,'east-masonry',.95);
   for(const face of [-1,1]){
    const f=face*depth;

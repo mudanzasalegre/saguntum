@@ -15,3 +15,27 @@ export function appendSanFernandoArmasJambTrim(pier,left,right,front,lo,hi,shade
  pier(left,right,front,front+.07,lo,mid-gap,'gate-brick',shade*.983);
  pier(left,right,front,front+.07,mid+gap,hi,'gate-brick',shade);
 }
+
+// A warmer, lighter strip is visible under the western mouth. Split its
+// existing inclined soffit, not the opening, and leave the opposite rim intact.
+export function appendSanFernandoWestSoffit(batch,material,finish,base,cap,width){
+ const center=[0,0,0],rest=[],strip=[];
+ for(const point of [...base,...cap])for(let i=0;i<3;i++)center[i]+=point[i]/8;
+ function face(out,a,b,c){
+  const u=b.map((x,i)=>x-a[i]),v=c.map((x,i)=>x-a[i]);
+  const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  if(n.every(v=>Math.abs(v)<1e-7))return;
+  const outward=n.reduce((s,v,i)=>s+v*(a[i]-center[i]),0)>=0;
+  out.push(...a,...(outward?b:c),...(outward?c:b));
+ }
+ for(let i=1;i<3;i++){face(rest,base[0],base[i],base[i+1]);face(rest,cap[0],cap[i],cap[i+1]);}
+ for(let i=1;i<4;i++){const j=(i+1)%4;face(rest,base[i],base[j],cap[j]);face(rest,base[i],cap[j],cap[i]);}
+ const distance=Math.hypot(cap[0][0]-base[0][0],cap[0][2]-base[0][2]);
+ const frac=Math.min(.35,width/distance);
+ const at=i=>base[i].map((x,k)=>x+(cap[i][k]-x)*frac);
+ const [p,q]=[at(0),at(1)];
+ face(strip,base[0],base[1],q);face(strip,base[0],q,p);
+ face(rest,p,q,cap[1]);face(rest,p,cap[1],cap[0]);
+ batch.raw(material,rest,.93);
+ batch.raw(finish,strip,.88);
+}
