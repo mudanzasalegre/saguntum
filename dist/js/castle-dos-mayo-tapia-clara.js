@@ -54,3 +54,40 @@ export function appendDosMayoUpperBlocks(batch,key,chain,ta,tb,pa,pb,ha,hb,nx,nz
   });
   if(buf.length)batch.raw(key,buf,.98);
 }
+
+// The high restored face is not the generic tapial family: two soft
+// horizontal bands read at a distance, smaller lifts and lime grain close up.
+// Keep the existing 5.5 × 3.1 m UV repeat; these are not measured seam levels.
+export function makeDosMayoPaleFinish(T){
+  const n=256,bytes=new Uint8Array(n*n*4),TAU=2*Math.PI;
+  const rand=(x,y)=>{const a=Math.sin(x*114.97+y*37.31+12.65)*43927.53;return a-Math.floor(a);};
+  const fract=x=>x-Math.floor(x);
+  const wrapped=(x,y,px,py)=>{
+    const iu=Math.floor(x*px),iv=Math.floor(y*py),u=fract(x*px),v=fract(y*py);
+    const a=rand(iu%px,iv%py),b=rand((iu+1)%px,iv%py),c=rand(iu%px,(iv+1)%py),d=rand((iu+1)%px,(iv+1)%py);
+    const su=u*u*(3-2*u),sv=v*v*(3-2*v);
+    return (a+(b-a)*su)*(1-sv)+(c+(d-c)*su)*sv;
+  };
+  const gauss=(d,w)=>Math.exp(-((d/w)**2));
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const u=x/n,v=y/n,m=wrapped(u,v,8,7),p=wrapped(u,v,57,51),grain=rand(x+920,y+621);
+    const v1=v+.012*Math.sin(u*TAU)+.006*Math.sin(u*TAU*3+.97);
+    const c=fract(v1*2+.18),d=Math.min(c,1-c);
+    const lift=fract((v+.0026*Math.cos(u*TAU*3))*14+.7);
+    const strength=.65+.35*wrapped(u,v,4,3);
+    const joint=(gauss(d,.048)*.108-gauss(c-.076,.034)*.022)*strength;
+    const band=.018*Math.sin((v1+.14)*TAU*2)+.013*Math.sin(v1*TAU);
+    const fine=.039*gauss(Math.min(lift,1-lift),.052)*(.28+.72*m);
+    const pore=grain>.986?.14+.08*p:0;
+    const q=.882+band+(m-.5)*.084+(p-.5)*.09+(grain-.5)*.063-joint-fine-pore;
+    const i=4*(y*n+x);
+    for(const [j,z] of [1,.994,.981].entries())bytes[i+j]=Math.min(255,Math.max(0,Math.round(q*z*255)));
+    bytes[i+3]=255;
+  }
+  const tex=new T.DataTexture(bytes,n,n,T.RGBAFormat);
+  tex.name='Dos de Mayo · cal y tongadas del paño alto';tex.colorSpace=T.SRGBColorSpace;
+  tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.magFilter=T.LinearFilter;
+  tex.minFilter=T.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.needsUpdate=true;
+  tex.userData={originalProcedural:true,materialFamily:PALER_DOS_MAYO_TAPIA,repeatMetres:[5.5,3.1],observational:true,dimensionsMeasured:false};
+  return tex;
+}

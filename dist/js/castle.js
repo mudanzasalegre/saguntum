@@ -6,7 +6,7 @@ import {FORUM_ROUTE_GRAVEL,FORUM_ROUTE_GRAVEL_TINT,forumRouteGravelApplies,makeF
 import {appendTelegraphNorthSight} from './castle-telegraph-north-sight.js';
 import {telegraphFootprintFrame} from './castle-telegraph-footprint.js';
 import {TELEGRAPH_MASONRY} from './castle-telegraph-masonry.js';
-import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,appendDosMayoUpperBlocks} from './castle-dos-mayo-tapia-clara.js';
+import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,appendDosMayoUpperBlocks,makeDosMayoPaleFinish} from './castle-dos-mayo-tapia-clara.js';
 import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins,appendTelegraphCordon,appendTelegraphSouthPlinth,appendTelegraphEastSkirt} from './castle-telegraph-north-lintel.js';
 import {matchMuseumAnnexWall,buildMuseumAnnexWall} from "./castle-museo-militar-anexo.js";
 import {MILITARY_MUSEUM_ID,buildMilitaryMuseumPortico} from './castle-museo-militar-portico.js';
@@ -237,13 +237,13 @@ class CastleBatch{
  cylinder(key,x,y,z,rt,rb,h,tint=1,segments=14){const g=new THREE.CylinderGeometry(rt,rb,h,segments);this.geometry(key,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  finish(group){
   const textures=new Map(),materials=[];
-  for(const key of this.parts.keys()){const kind=key.split('|')[3],tex='vault-plaster'===kind?'east-render':'vault-floor'===kind?'gallery-ground':kind==='gallery-arch-render'?'east-render':castleTextureFamily(kind);if(kind==='visitor-roof'&&!textures.has(kind))textures.set(kind,makeVisitorRoofTexture(THREE));else if(CASTLE_TEXTURE_METRES[tex]&&!textures.has(castleTextureFamily(kind)))textures.set(castleTextureFamily(kind),createCastleTexture(tex));}
+  for(const key of this.parts.keys()){const kind=key.split('|')[3],tex='vault-plaster'===kind?'east-render':'vault-floor'===kind?'gallery-ground':kind==='gallery-arch-render'?'east-render':castleTextureFamily(kind);if(kind===PALER_DOS_MAYO_TAPIA){if(!textures.has(kind))textures.set(kind,makeDosMayoPaleFinish(THREE));continue;}if(kind==='visitor-roof'&&!textures.has(kind))textures.set(kind,makeVisitorRoofTexture(THREE));else if(CASTLE_TEXTURE_METRES[tex]&&!textures.has(castleTextureFamily(kind)))textures.set(castleTextureFamily(kind),createCastleTexture(tex));}
   for(const[key,part]of this.parts){
    const[regionId,component,period,kind]=key.split('|'),g=new THREE.BufferGeometry();
    g.setAttribute('position',new THREE.Float32BufferAttribute(part.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(part.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(part.c,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(part.uv,2));g.computeBoundingSphere();g.computeBoundingBox();
    const forumGravel=forumRouteGravelApplies(component,kind);
    if(forumGravel&&!textures.has(FORUM_ROUTE_GRAVEL))textures.set(FORUM_ROUTE_GRAVEL,makeForumRouteGravel(THREE));
-   const material=new THREE.MeshStandardMaterial({color:forumGravel?FORUM_ROUTE_GRAVEL_TINT:(COLORS[kind]||COLORS.stone),roughness:kind==='gallery-floor'?.49:kind==='metal'?.63:kind==='glass'?.4:.96,metalness:kind==='metal'?.18:0,vertexColors:true,map:textures.get(forumGravel?FORUM_ROUTE_GRAVEL:castleTextureFamily(kind))||null});
+   const material=new THREE.MeshStandardMaterial({color:forumGravel?FORUM_ROUTE_GRAVEL_TINT:(COLORS[kind]||COLORS.stone),roughness:kind==='gallery-floor'?.49:kind==='metal'?.63:kind==='glass'?.4:.96,metalness:kind==='metal'?.18:0,vertexColors:true,map:textures.get(forumGravel?FORUM_ROUTE_GRAVEL:kind===PALER_DOS_MAYO_TAPIA?kind:castleTextureFamily(kind))||null});
    if(kind===EST_TAPIA.key){material.bumpMap=material.map;material.bumpScale=EST_TAPIA.bump;}
    if(kind===MONEDA_PLINTH.key){material.bumpMap=material.map;material.bumpScale=MONEDA_PLINTH.bump;}
    if(kind===MUSEUM_EAST_COAT.key){material.bumpMap=material.map;material.bumpScale=MUSEUM_EAST_COAT.bump;}

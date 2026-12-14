@@ -5381,6 +5381,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/dos-mayo-tapia-tongadas-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-dos-mayo-tapia-tongadas.md",
+            "alt": "Antes y después del acabado claro del paño interior de Dos de Mayo; tras el cambio se leen bandas horizontales finas bajo la coronación.",
+            "caption": "El tapial claro distingue sus bandas reales de la mampostería. Se elimina el dibujo regular de huecos; el muro conserva su relieve y perfil."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/espolon-retorno-angular-visores.webp",
             "width": 1240,
             "height": 694,
