@@ -1,4 +1,5 @@
 import {westStageOpenings,appendWestStageReturn} from './theatre-west-stage-return.js';
+import {finishEastGrilleHead} from './theatre-east-grille-head.js';
 import {appendStageStairCheek,appendStageSideTreads} from './theatre-stage-stair-cheeks.js';
 import {appendCanopyWallPlates} from './theatre-canopy-wall-plates.js';
 import {appendScenicPatternPanel} from './theatre-frons-pattern.js';
@@ -747,7 +748,7 @@ function appendStageEastGrilles(b,key,sideX,z){
    if(eastSlot&&side>0){qa.rehabilitation.eastScenicSlot=appendEastScenicSlot(THREE,b,{slot:eastSlot,key:k,metal:K('basilicas','contemporary','metal'),deck:K('basilicas','contemporary','concrete'),stone:K('basilicas','mixed','masonry'),y0:1.2,y1:crownBase,wall:part=>perforatedWall(b,k,part),cap:(x,z,width,depth)=>crownCap(k,{x,z,width,depth})});continue;}
    perforatedWall(b,k,{x:sideX,z,y0:1.2,y1:crownBase,width:d,depth:.85,yaw:PI/2,openings:side===-sign?(sign>0?stageEastInnerOpenings():westStageOpenings()):[{x:-d*.22,width:.85,bottom:9.8,height:1.2},{x:d*.2,width:.75,bottom:15.8,height:.85}]});
    crownCap(k,{x:sideX,z,width:.85,depth:d});
-   if(sign>0&&side<0){qa.rehabilitation.eastWingGrilles=appendStageEastGrilles(b,K('basilicas','contemporary','metal'),sideX,z);qa.rehabilitation.eastInnerHighOpening={...stageEastInnerOpenings().at(-1),section:'A–A',outerWallUnchanged:true};}
+   if(sign>0&&side<0){finishEastGrilleHead(b,k,K('basilicas','contemporary','displayAshlar'),{sideX,z,opening:stageEastInnerOpenings()[2]});qa.rehabilitation.eastWingGrilles=appendStageEastGrilles(b,K('basilicas','contemporary','metal'),sideX,z);qa.rehabilitation.eastInnerHighOpening={...stageEastInnerOpenings().at(-1),section:'A–A',outerWallUnchanged:true};}
     if(sign<0&&side>0)qa.rehabilitation.westWingReturn=appendWestStageReturn(b,{metal:K('basilicas','contemporary','metal'),concrete:K('basilicas','contemporary','concrete')},sideX,z);
   }
   const shape=(width,depth,draw)=>eastSlot?splitEastScenicHorizontal(eastSlot,x,z,width,depth,draw):westSlot?splitWestScenicHorizontal(westSlot,x,z,width,depth,draw):draw(x,z,width,depth);

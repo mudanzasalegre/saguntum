@@ -3470,6 +3470,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-reja-alta-dintel-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del Teatro rehabilitado",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-escena-reja-alta-dintel.md",
+            "alt": "Antes y después de la reja superior del retorno oriental. Un borde gris y fino se distingue del ladrillo justo sobre la abertura.",
+            "caption": "Solo se distingue el remate de la reja superior, no el pequeño vano de arriba ni la reja inferior. La abertura y sus barrotes se conservan."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/trasera-jambas-centrales-visores.webp",
             "width": 1240,
             "height": 694,
@@ -3797,6 +3808,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "La reja superior desde la tarima · PIAATRE, 2019",
+            "url": "https://grupo.us.es/piaatre/pic/Sagunto/IMG_2368.JPG",
+            "note": "Universidad de Sevilla, 28 de octubre de 2019. IMG_2368 muestra el remate visto desde la tarima. Los equipos fotografiados pertenecen a la sesión de medidas."
+          },
           {
             "label": "Ver la reja estrecha y el recuadro alto · Chen Hao, DSC6356",
             "url": "https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6356.jpg",
