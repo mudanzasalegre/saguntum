@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-museo-hiladas-terraza-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo anterior a 1990",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-museo-hiladas-terraza.md",
+            "alt": "Dos vistas iguales del antiguo museo. En la revisada se distinguen bloques rectangulares claros en hiladas horizontales en el muro inferior, bajo la barandilla.",
+            "caption": "En la foto de archivo, el muro que sostiene la terraza se distingue de la fachada superior por sus hiladas rectangulares y claras. Se conserva el plano del muro."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-fotograma-1988-visores.webp",
             "width": 1240,
             "height": 756,

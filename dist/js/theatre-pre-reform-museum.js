@@ -120,6 +120,36 @@ function museumFrontStoneMap(){
  t.offset.y=-PRE_REFORM_MUSEUM.approximateBase/(PRE_REFORM_MUSEUM.approximateRoof-PRE_REFORM_MUSEUM.approximateBase);
  return t;
 }
+// The terrace retaining wall is a different fabric from the front above.
+// Llueca's archive image shows broader, lighter courses with restrained
+// vertical joints. This is a generated reading, not a mapped stone count.
+function museumRetainingFrontMap(){
+ if(typeof document==='undefined')return null;
+ const canvas=document.createElement('canvas'),W=1024,H=256;
+ canvas.width=W;canvas.height=H;
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#b8b2a6';ctx.fillRect(0,0,W,H);
+ let seed=12733;
+ const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ const breaks=[0,39,81,121,165,208,256];
+ for(let i=0;i<breaks.length-1;i++){
+  const y=breaks[i],h=breaks[i+1]-y;let x=i%2?-49:-10;
+  while(x<W){
+   const w=59+rand()*53,v=182+Math.round(rand()*35),a=y+1.35+rand()*.63,b=y+h-1.10-rand()*.52;
+   ctx.fillStyle='rgb('+v+','+(v-4)+','+(v-11)+')';
+   ctx.beginPath();ctx.moveTo(x+1.4,a+1);ctx.lineTo(x+w*.61,a);ctx.lineTo(x+w-1.3,a+1.3);
+   ctx.lineTo(x+w-1.6,b);ctx.lineTo(x+w*.42,b+.3);ctx.lineTo(x+1.8,b-1.1);ctx.closePath();ctx.fill();
+   const grad=ctx.createLinearGradient(x,y,x+w,y+h);
+   grad.addColorStop(0,'rgba(249,242,224,.16)');grad.addColorStop(.7,'rgba(161,149,123,.025)');grad.addColorStop(1,'rgba(95,89,75,.12)');
+   ctx.fillStyle=grad;ctx.fillRect(x+2,a+1.35,w-4,b-a-2);
+   x+=w;
+  }
+ }
+ for(let i=0;i<9600;i++){
+  ctx.fillStyle=rand()<.52?'rgba(246,239,222,.10)':'rgba(72,65,58,.12)';
+  ctx.fillRect(rand()*W,rand()*H,.4+rand()*2.2,.35+rand()*1.25);
+ }
+ const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
+}
 function museumRoofMap(){
  if(typeof document==='undefined')return null;
  const canvas=document.createElement('canvas'),s=512,n=16,unit=s/n;
@@ -161,7 +191,7 @@ function front(g,lo,hi,materials){
   return [t*width-span/2,t*width+span/2,hi-D.slotDrop-D.slotHeight,hi-D.slotDrop,.17];
  });
  const cuts=[door,...slits],Xs=[0,width,...cuts.flatMap(([l,r])=>[l,r])].sort((a,b)=>a-b),Ys=[...new Set([lo,hi,...cuts.flatMap(([, ,bot,top])=>[bot,top])])].sort((a,b)=>a-b);
- const face=newFace(),returns=newFace(),shadow=newFace(), coping=newFace(), terrace=newFace(),support=newFace(),capBand=newFace(),bedJoint=newFace(),upperFrames=newFace();
+ const face=newFace(),returns=newFace(),shadow=newFace(), coping=newFace(), terrace=newFace(),support=newFace(),supportFront=newFace(),capBand=newFace(),bedJoint=newFace(),upperFrames=newFace();
  const f=(dest,x0,x1,y0,y1,v=0)=>add(dest,P(x0,y0,v),P(x1,y0,v),P(x1,y1,v),P(x0,y1,v),[[x0/4.6,y0/4.6],[x1/4.6,y0/4.6],[x1/4.6,y1/4.6],[x0/4.6,y1/4.6]]);
  for(let j=0;j<Ys.length-1;j++)for(let i=0;i<Xs.length-1;i++){
   const [a,b]=Xs.slice(i,i+2),[y,h]=Ys.slice(j,j+2),m=(a+b)*.5,n=(y+h)*.5;
@@ -225,7 +255,8 @@ function front(g,lo,hi,materials){
  // Pale coping and its thin bed joint are visible below the balusters
  // in the Llueca photograph. Keep this front coplanar with the old
  // retaining face; the heights are visual estimates, not measured courses.
- f(support,0,width,lo-D.retainingDrop,lo-D.capBand-D.bedJoint,o);
+ const base=lo-D.retainingDrop,head=lo-D.capBand-D.bedJoint;
+ add(supportFront,P(0,base,o),P(width,base,o),P(width,head,o),P(0,head,o));
  f(bedJoint,0,width,lo-D.capBand-D.bedJoint,lo-D.capBand,o);
  f(capBand,0,width,lo-D.capBand,lo,o);
  add(support,P(0,lo-D.retainingDrop,0),P(0,lo-D.retainingDrop,o),P(0,lo,o),P(0,lo,0),[[0,0],[o/4.6,0],[o/4.6,.45],[0,.45]]);
@@ -242,7 +273,8 @@ function front(g,lo,hi,materials){
  mesh(g,shadow,materials.depth,'trasdós sin interior recreado',false);
  mesh(g,coping,materials.trim,'cornisa corrida de la fachada');
  mesh(g,terrace,materials.deck,'terraza elevada en el frente');
- mesh(g,support,materials.retaining,'frente del muro de la terraza');
+ mesh(g,supportFront,materials.retainingFront,'hiladas claras en el frente de la terraza');
+ mesh(g,support,materials.retaining,'retornos del muro de la terraza');
  mesh(g,capBand,materials.capBand,'remate claro al pie de la baranda');
  mesh(g,bedJoint,materials.bedJoint,'junta bajo el remate de la terraza');
  mesh(g,gate,materials.metal,'reja de la puerta, imagen de archivo');
@@ -337,7 +369,12 @@ export function createPreReformTheatreMuseum(){
  }
  const retaining=new T.MeshStandardMaterial({color:foundationMap?'#f0e9db':'#c5bdac',map:foundationMap,bumpMap:foundationMap,bumpScale:.009,roughness:1,side:T.DoubleSide});
  if(foundationMap)retaining.addEventListener('dispose',()=>foundationMap.dispose());
- const materials={wall,frontWall,retaining,
+ const retainingFrontMap=museumRetainingFrontMap(),retainingFront=retainingFrontMap?retaining.clone():retaining;
+ if(retainingFrontMap){
+  retainingFront.map=retainingFront.bumpMap=retainingFrontMap;
+  retainingFront.addEventListener('dispose',()=>retainingFrontMap.dispose());
+ }
+ const materials={wall,frontWall,retaining,retainingFront,
   capBand:new T.MeshStandardMaterial({color:'#d4cebf',roughness:.96,side:T.DoubleSide}),
   tablet:new T.MeshStandardMaterial({color:'#dad3bf',roughness:.98,side:T.DoubleSide}),
   bedJoint:new T.MeshStandardMaterial({color:'#7a7467',roughness:1,side:T.DoubleSide}),
