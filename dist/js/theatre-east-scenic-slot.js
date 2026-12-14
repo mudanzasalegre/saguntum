@@ -19,13 +19,12 @@ export function splitEastScenicHorizontal(e,x,z,width,depth,visit){
 }
 export function appendEastScenicSlot(THREE,batch,{slot:e,key,metal,deck,stone,y0,y1,wall,cap}){
  const {fa,back,outer,left,right,ends:[z0,z1],levels}=e;
- // The high brick panel to the north of the recess is continuous in the
- // elevation and both oblique photographs. Do not copy a high window onto
- // it from the generic lateral bays or treat the projecting arm as an opening.
- const openings=[{z:z1-(z1-z0)*.28,width:.85,bottom:9.8,height:1.2}];
+ // Both outer brick panels are continuous in the east elevation
+ // and in Chen Hao's two photographs. The doors are on the return
+ // below: do not copy windows from the generic lateral bays.
  for(const [a,b] of [[z0,right],[left,z1]]){
   const z=(a+b)/2;
-  wall({x:fa,z,y0,y1,width:b-a,depth:.85,yaw:Math.PI/2,openings:openings.filter(o=>o.z>a&&o.z<b).map(o=>({...o,x:z-o.z}))});
+  wall({x:fa,z,y0,y1,width:b-a,depth:.85,yaw:Math.PI/2});
   cap(fa,z,.85,b-a);
  }
  const depth=outer-back,mid=(left+right)/2,span=left-right,edge=outer-.36;

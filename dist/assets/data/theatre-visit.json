@@ -3355,6 +3355,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-pano-sur-continuo-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo rehabilitado",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-pano-sur-continuo.md",
+            "alt": "En la vista de antes aparece un hueco rectangular a la izquierda de las dos pasarelas. La vista después lo sustituye por ladrillo continuo y conserva las dos pasarelas.",
+            "caption": "Las fotos y el alzado separan la pared de ladrillo de los huecos en el retorno de las pasarelas. El hueco genérico que abría la maqueta en el paño sur no aparece en las fuentes."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-brazo-sur-oriente-visores.webp",
             "width": 1240,
             "height": 694,
