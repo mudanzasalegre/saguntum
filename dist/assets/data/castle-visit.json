@@ -5160,6 +5160,19 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/dos-mayo-gravilla-ramal-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo / Ortofoto: Institut Cartogràfic Valencià, Generalitat Valenciana",
+            "dateLabel": "Ortofoto de 2025 y comparación de la maqueta de diciembre de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-dos-mayo-gravilla-ramal.md",
+            "license": "Ortofoto: CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "alt": "Antes y después de la maqueta de Dos de Mayo: el ramal sur de color claro termina en el camino principal sin una traviesa entre ambos. Abajo se ve la unión en la ortofoto.",
+            "caption": "Se distingue el ramal sur claro y su encuentro abierto con la gravilla del eje principal. Se conserva el resto del recorrido."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/dos-mayo-gravilla-giro-visores.webp",
             "width": 1240,
             "height": 694,

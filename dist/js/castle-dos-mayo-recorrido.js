@@ -1,9 +1,15 @@
 // Gravel route observed in the ICV 2025 orthophoto and May 2025 ground photo.
 // The two edging strips belong to the present path, not to the defensive fabric.
 // End inside the patio: the eastern approach is not projected through the existing wall.
-// Only the common eastward leg is registered here. The final point is the
-// existing general path's node; the branch to the southwest remains separate.
+// Main leg, including the corrected eastward turn. The final point meets
+// the existing general path's node. Neither axis opens a new route.
 export const DOS_MAYO_GRAVEL_LINE=[[-0.28341181,39.67710114],[-0.2833423,39.67707937],[-0.28328092,39.67704974],[-0.28322759,39.67701426],[-0.28317725,39.67696879],[-0.28313717,39.67692757],[-0.2830866,39.67688813],[-0.28304833,39.67685682],[-0.28299594,39.67682541],[-0.28292792,39.6768058],[-0.28283568,39.67677977],[-0.28276816,39.67674756],[-0.2827399,39.6767197]];
+// Southern leg read on the spring 2025 orthophoto, checked from the west
+// in SANTINEBOT's September 2026 photograph. The first point retains the
+// old path junction; the last is trimmed to the main leg, not projected
+// over it. Widths and present-day construction details are not surveyed.
+export const DOS_MAYO_SOUTH_LINE=Object.freeze([[-0.2834587,39.6767816],[-0.28340601,39.67680303],[-0.28332259,39.67678982],[-0.28325265,39.67678953],[-0.28316586,39.67680282],[-0.28310367,39.67681307],[-0.28303451,39.67682271],[-0.28295073,39.67681886]].map(Object.freeze));
+const SOUTH_WIDTH=[1.025,1.31,1.45,1.48,1.51,1.39,1.30,1.20];
 const side=(a,b)=>{const x=b.x-a.x,z=b.z-a.z,l=Math.hypot(x,z);return{x:-z/l,z:x/l,l};};
 const mix=(a,b,t)=>a+(b-a)*t;
 // Preserve the width of the retained western stations. The replacement
@@ -13,13 +19,17 @@ const w=i=>1.14+.15*Math.sin(.82*Math.PI*Math.min(i,11)/11);
 export function replacesDosMayoGravel(roadId,coordinates,k){
   if(String(roadId)!=='180732348'||!coordinates||k<0||k+1>=coordinates.length)return false;
   const [a,b]=[coordinates[k],coordinates[k+1]];
-  // Match the exact OSM trace of the already-rendered loop overlapping the
-  // gravel. Keep the older loops to the south and the link to Ciudadela.
+  // Match only the segments superseded by the two photographed gravel legs.
+  // Keep the remaining western loop and the link to Ciudadela.
   const key=([x,z])=>x.toFixed(7)+','+z.toFixed(7);
   const old=key(a)+'>'+key(b);
   return CUTOVER.has(old);
 }
 const CUTOVER=new Set([
+  '-0.2829223,39.6768136>-0.2831476,39.6767795',
+  '-0.2831476,39.6767795>-0.2832200,39.6767919',
+  '-0.2832200,39.6767919>-0.2834077,39.6767630',
+  '-0.2834077,39.6767630>-0.2834587,39.6767816',
   '-0.2833863,39.6770995>-0.2833179,39.6770789',
   '-0.2833179,39.6770789>-0.2832817,39.6770438',
   '-0.2832817,39.6770438>-0.2831878,39.6770025',
@@ -28,47 +38,142 @@ const CUTOVER=new Set([
   '-0.2829223,39.6768136>-0.2827399,39.6767197'
 ]);
 
-export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='full'}){
-  const key=kind=>keyFor('dos-mayo','dos-mayo-gravilla','modern',kind);
-  const src=DOS_MAYO_GRAVEL_LINE.map(c=>project(...c)),n=src.length;
+function projectedRibbon(src,width){
   const unit=src.slice(1).map((b,i)=>side(src[i],b));
-  if(unit.some(f=>!Number.isFinite(f.l)||f.l<.1))return;
-  const miter=src.map((_,i)=>{
+  if(unit.some(f=>!Number.isFinite(f.l)||f.l<.1))return null;
+  const miters=src.map((_,i)=>{
     const a=unit[Math.max(0,i-1)],b=unit[Math.min(unit.length-1,i)],d=Math.max(.65,1+a.x*b.x+a.z*b.z);
     return {x:(a.x+b.x)/d,z:(a.z+b.z)/d};
   });
-  const facets={gravel:[],edge:[],contact:[]};
-  const xyz=(p,y)=>[p.x,y,p.z];
   const state=(i,t,v)=>{
-    const a=src[i],b=src[i+1],q=miter[i],r=miter[i+1],u=v*mix(w(i),w(i+1),t);
-    return {x:mix(a.x,b.x,t)+u*mix(q.x,r.x,t),z:mix(a.z,b.z,t)+u*mix(q.z,r.z,t)};
+    const a=src[i],b=src[i+1],m=miters[i],n=miters[i+1],u=v*mix(width(i),width(i+1),t);
+    return {x:mix(a.x,b.x,t)+u*mix(m.x,n.x,t),z:mix(a.z,b.z,t)+u*mix(m.z,n.z,t)};
   };
+  return {state,unit};
+}
+function containsPoint(p,poly){
+  let inside=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const a=poly[i],b=poly[j];
+    if((a.z>p.z)!==(b.z>p.z)&&p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)inside=!inside;
+  }
+  return inside;
+}
+function clip2D(poly,f){
+  const out=[];
+  for(let i=0;i<poly.length;i++){
+    const a=poly[i],b=poly[(i+1)%poly.length],m=f(a),n=f(b);
+    if(m>=0)out.push(a);
+    if((m>=0)!==(n>=0)){
+      const t=m/(m-n);
+      out.push({x:mix(a.x,b.x,t),z:mix(a.z,b.z,t)});
+    }
+  }
+  return out;
+}
+function clipSouthOfRim(poly,segments){
+  const minX=Math.min(...poly.map(p=>p.x)),maxX=Math.max(...poly.map(p=>p.x));
+  if(maxX<segments[0].a.x)return [poly];
+  const result=[];
+  // The documented southern leg begins after this bound; the escape
+  // clause also preserves it with test projections or incomplete coverage.
+  if(minX<segments[0].a.x)result.push(clip2D(poly,p=>segments[0].a.x-p.x));
+  for(const {a,b} of segments){
+    if(b.x<=minX||a.x>=maxX)continue;
+    const dx=b.x-a.x,dz=b.z-a.z,q=clip2D(clip2D(poly,p=>p.x-a.x),p=>b.x-p.x);
+    const c=clip2D(q,p=>p.z-a.z-(p.x-a.x)*dz/dx);
+    if(c.length>=3)result.push(c);
+  }
+  const last=segments.at(-1).b.x;
+  if(maxX>last)result.push(clip2D(poly,p=>p.x-last));
+  return result;
+}
+
+export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='full'}){
+  const key=kind=>keyFor('dos-mayo','dos-mayo-gravilla','modern',kind);
+  const surveyed=projectedRibbon(DOS_MAYO_GRAVEL_LINE.map(c=>project(...c)),w);
+  const south=projectedRibbon(DOS_MAYO_SOUTH_LINE.map(c=>project(...c)),i=>SOUTH_WIDTH[i]);
+  if(!surveyed||!south)return;
+  const {unit,state}=surveyed,facets={gravel:[],edge:[],contact:[]};
+  const xyz=(p,y)=>[p.x,y,p.z];
+  const sample=rows=>rows.unit.flatMap((f,i)=>{
+    const count=Math.ceil(f.l/(detail==='full'?.235:.39));
+    return Array.from({length:count},(_,j)=>[i,j/count,(j+1)/count]);
+  });
+  const primaryStations=sample(surveyed),southStations=sample(south);
+  const outlineAt=(def,stations,v)=>[...stations.map(([i,a])=>def.state(i,a,v)),def.state(stations.at(-1)[0],1,v)];
+  const southOutline=[...outlineAt(south,southStations,-1),...outlineAt(south,southStations,1).reverse()];
+  const rim=outlineAt(surveyed,primaryStations,1);
+  // Clip against the sampled south edge of the actual main mesh. One
+  // continuous top surface, with no overlapping or diagonal edging at the fork.
+  const chunks=rim.slice(1).map((b,i)=>({a:rim[i],b})).filter(({a,b})=>b.x>a.x);
   const top=(p,lift)=>xyz(p,heightAt(p.x,p.z)+lift);
   const faces=(a,b,c,d,buffer)=>{
     const upwards=(b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0])<0;
     buffer.push(...(upwards?[a,b,c,a,c,d]:[a,c,b,a,d,c]).flat());
   };
-  for(let i=0;i<unit.length;i++){
-    const count=Math.ceil(unit[i].l/(detail==='full'?.235:.39));
-    for(let k=0;k<count;k++){
-      const a=k/count,b=(k+1)/count;
-      const va=[-1,-.75,-.5,-.25,0,.25,.5,.75,1];
-      for(let j=1;j<va.length;j++){
-        const l=va[j-1],r=va[j];
-        faces(top(state(i,a,l),.115),top(state(i,b,l),.115),top(state(i,b,r),.115),top(state(i,a,r),.115),facets.gravel);
+  const ruler=def=>(i,a,b,s=1)=>[def.state(i,a,s),def.state(i,b,s)];
+  const primaryEdge=ruler(surveyed);
+  const southCut=(a,b)=>{
+    const out=[0,1],dx=b.x-a.x,dz=b.z-a.z;
+    for(let i=0;i<southOutline.length;i++){
+      const p=southOutline[i],q=southOutline[(i+1)%southOutline.length];
+      const ex=q.x-p.x,ez=q.z-p.z,ux=p.x-a.x,uz=p.z-a.z,det=dx*ez-dz*ex;
+      if(Math.abs(det)<1e-10)continue;
+      const t=(ux*ez-uz*ex)/det,u=(ux*dz-uz*dx)/det;
+      if(t>0&&t<1&&u>=0&&u<=1)out.push(t);
+    }
+    out.sort((a,b)=>a-b);
+    return out.slice(1).flatMap((hi,i)=>{
+      const lo=out[i],t=(lo+hi)/2,p={x:mix(a.x,b.x,t),z:mix(a.z,b.z,t)};
+      return hi-lo>1e-7&&!containsPoint(p,southOutline)?[[lo,hi]]:[];
+    });
+  };
+  const topLanes=[-1,-.75,-.5,-.25,0,.25,.5,.75,1];
+  const strip=(def,i,a,b,l,r)=>[def.state(i,a,l),def.state(i,b,l),def.state(i,b,r),def.state(i,a,r)];
+  const sideFaces=(a,b)=>{
+    const j=top(a,-.065),k=top(b,-.065),l=top(b,.122),m=top(a,.122);
+    facets.contact.push(...j,...k,...l,...j,...l,...m,...l,...k,...j,...m,...l,...j);
+  };
+  for(const [i,a,b] of primaryStations){
+    for(let j=1;j<topLanes.length;j++){
+      const v=strip(surveyed,i,a,b,topLanes[j-1],topLanes[j]).map(p=>top(p,.115));
+      faces(...v,facets.gravel);
+    }
+    for(const s of [-1,1]){
+      const intervals=s<0?[[0,1]]:southCut(...primaryEdge(i,a,b,s));
+      for(const [lo,hi] of intervals){
+        const m=mix(a,b,lo),n=mix(a,b,hi);
+        faces(...strip(surveyed,i,m,n,s,s*1.055).map(p=>top(p,.122)),facets.edge);
+        sideFaces(state(i,m,s*1.055),state(i,n,s*1.055));
       }
-      for(const s of [-1,1]){
-        const end=(t,v,d)=>top(state(i,t,s*v),d);
-        faces(end(a,1,.122),end(b,1,.122),end(b,1.055,.122),end(a,1.055,.122),facets.edge);
-        const j=end(a,1.055,-.065),k=end(b,1.055,-.065),l=end(b,1.055,.122),m=end(a,1.055,.122);
-        facets.contact.push(...j,...k,...l,...j,...l,...m,...l,...k,...j,...m,...l,...j);
+    }
+  }
+  const clipped=(poly,lift,dest)=>{
+    for(const q of clipSouthOfRim(poly,chunks))for(let i=1;i<q.length-1;i++){
+      const [a,b,c]=[q[0],q[i],q[i+1]],sign=(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
+      if(Math.abs(sign)<1e-9)continue;
+      for(const p of sign<0?[a,b,c]:[a,c,b])dest.push(...top(p,lift));
+    }
+  };
+  for(const [i,a,b] of southStations){
+    for(let j=1;j<topLanes.length;j++)
+      clipped(strip(south,i,a,b,topLanes[j-1],topLanes[j]),.115,facets.gravel);
+    for(const s of [-1,1]){
+      clipped(strip(south,i,a,b,s,s*1.055),.122,facets.edge);
+      const q=strip(south,i,a,b,s*1.0549,s*1.055);
+      for(const c of clipSouthOfRim(q,chunks)){
+        // The clipped outside edge lies in the same tiny interval as the
+        // clipping mesh. Its returns are below the open joining surface.
+        const by=Array.from(c).sort((a,b)=>a.x-b.x);
+        if(by.length>2&&by.at(-1).x-by[0].x>.0002)sideFaces(by[0],by.at(-1));
       }
     }
   }
   batch.raw(key('forum-gravel'),facets.gravel,1.10);
   batch.raw(key('iron'),facets.edge,1.23);
   batch.raw(key('east-earth'),facets.contact,.81);
-  qa.dosMayoGravel={segments:unit.length,length:unit.reduce((s,n)=>s+n.l,0),bins:Object.fromEntries(Object.entries(facets).map(([k,v])=>[k,v.length/9])),terrainModified:false};
+  qa.dosMayoGravel={segments:unit.length,length:unit.reduce((s,n)=>s+n.l,0),bins:Object.fromEntries(Object.entries(facets).map(([k,v])=>[k,v.length/9])),terrainModified:false,southLegLength:south.unit.reduce((l,f)=>l+f.l,0),southLegStations:south.unit.length};
   return qa.dosMayoGravel;
 }
 
