@@ -214,6 +214,10 @@ const conejeraCourseEdge=(a,b)=>CONEJERA_COURSE_EDGE.every(p=>samePoint(a,p)||sa
 
 // Partition the existing two triangles instead of pasting a second face over
 // the stone. Depth here is a visual scale below the surviving crest, not a survey.
+// Only the photographed northeast face; no inferred continuation on the return.
+const CONEJERA_QUOIN_WIDTH=.62;
+const CONEJERA_QUOIN_EDGE=[[-.2764269,39.6771302],CONEJERA_COURSE_EDGE[0]];
+const conejeraQuoinEdge=(a,b)=>CONEJERA_QUOIN_EDGE.every(p=>samePoint(a,p)||samePoint(b,p));
 function conejeraCourses(A,B,C,D){
  const a={p:A,y:D[1]-A[1]},b={p:B,y:C[1]-B[1]},c={p:C,y:0},d={p:D,y:0};
  const clip=(poly,h,lower)=>{
@@ -350,7 +354,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   }
   return outside;
  }
- function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0}={}){
+ function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false}={}){
   for(let k=0;k<line.length-1;k++){
    const a=line[k],b=line[k+1],dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);if(length<.07)continue;
    const nx=-dz/length,nz=dx/length,n=Math.max(1,Math.ceil(length/1.8)),yaw=-Math.atan2(dz,dx);
@@ -380,7 +384,25 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     const addFace=(side,A,B,C,D)=>{
      if(side===dosMayoFinish)appendDosMayoPaleFace(batch,keyFor(region,component,period,PALER_DOS_MAYO_TAPIA),v,A,B,C,D,faceTint);
      else if(side===estTapiaSide)appendEstudiantesTapiaFace(THREE,batch,keyFor(region,component,period,EST_TAPIA.key),[A,B,C,D],side>0?ta:tb,side>0?tb:ta,faceTint);
-     else if(side===conejeraCourseSide){
+     else if(side===conejeraQuoinSide&&(conejeraQuoinAtEnd?(1-tb)*length:ta*length)<CONEJERA_QUOIN_WIDTH){
+      const meters=Math.min(segmentLength,CONEJERA_QUOIN_WIDTH-(conejeraQuoinAtEnd?(1-tb)*length:ta*length));
+      const fromA=conejeraQuoinAtEnd===(side<0),r=fromA?meters/segmentLength:1-meters/segmentLength;
+      // Preserve the original quad diagonal: clip its triangles, not a second
+      // coplanar plate. Keep the existing masonry color beyond the quoin.
+      const vs=[{p:A,t:0},{p:B,t:1},{p:C,t:1},{p:D,t:0}],stone=[],other=[];
+      for(const tri of [[vs[0],vs[1],vs[2]],[vs[0],vs[2],vs[3]]]){
+       const u=[],z=[];
+       for(let i=0;i<3;i++){
+        const a=tri[i],b=tri[(i+1)%3],as=fromA?a.t<=r:a.t>=r,bs=fromA?b.t<=r:b.t>=r;
+        (as?u:z).push(a.p);
+        if(as!==bs){const t=(r-a.t)/(b.t-a.t),p=a.p.map((x,k)=>x+(b.p[k]-x)*t);u.push(p);z.push(p);}
+       }
+       for(const [poly,array]of[[u,stone],[z,other]])for(let i=1;i+1<poly.length;i++)array.push(...poly[0],...poly[i],...poly[i+1]);
+      }
+      batch.raw(keyFor(region,component,period,'ashlar'),stone,faceTint*1.03);
+      v.push(...other);
+      qa.conejeraQuoin={edge:CONEJERA_QUOIN_EDGE,widthM:CONEJERA_QUOIN_WIDTH,measuredWidth:false};
+     }else if(side===conejeraCourseSide){
       const [lower,edge,upper]=conejeraCourses(A,B,C,D);
       v.push(...lower);
       batch.raw(keyFor(region,component,period,'worn-ashlar'),edge,faceTint*.94);
@@ -457,7 +479,8 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
   wall([a,b],{height,thickness,fabric,crown,topCap:museumCrown,arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
-   dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0});
+   dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
+   conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
   perimeterArc+=length;
  }
  // Both photographed faces show the gateway rising above its immediate

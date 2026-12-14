@@ -2971,6 +2971,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/conejera-esquina-norte-visores.webp",
+            "author": "Saguntum · Atlas vivo",
+            "width": 1240,
+            "height": 475,
+            "dateLabel": "Comparativa del modelo · esquina norte",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-conejera-esquina-norte.md",
+            "alt": "Dos vistas de la esquina norte de la Conejera. En la de la derecha se distingue la franja clara de sillares.",
+            "caption": "Sillares claros en el encuentro visible de la muralla. Se conserva el trazado; la anchura del detalle es una estimación visual."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/conejera-cornisa-oeste-visores.webp",
             "author": "Saguntum · Atlas vivo",
             "width": 1240,
@@ -3069,6 +3080,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "La esquina norte de la Conejera desde la ladera",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-15.jpg",
+            "note": "Galería publicada en 2022; toma sin fecha declarada. La luz permite distinguir los sillares claros en una cara, no confirmar el acabado de todo el retorno."
+          },
           {
             "label": "El frente exterior de la Conejera visto desde poniente",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-13.jpg",
