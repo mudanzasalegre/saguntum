@@ -1745,6 +1745,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-oculos-dos-caras-visores.webp",
+            "width": 1500,
+            "height": 625,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-oculos-dos-caras.md",
+            "alt": "Dos vistas del reverso alto de la Puerta de Almenara a la misma escala muestran el cambio a bocas redondas con recercos claros. Una tercera vista, desde Armas, conserva los dos trilóbulos.",
+            "caption": "Desde la plaza de Almenara se ven dos bocas redondas con un recerco claro. Al otro lado, mirando desde Armas, se conservan los trilóbulos. Las medidas y la sección entre las dos caras son aproximadas."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/almenara-taludes-armas-visores.webp",
             "width": 1072,
             "height": 440,
@@ -1892,7 +1903,7 @@
           {
             "label": "La puerta y la subida desde la plaza de Almenara",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-20.jpg",
-            "note": "Vista en color del reverso, el arco bajo, la escalera lateral y la pendiente de entrada. Reportaje publicado en 2022."
+            "note": "Vista en color del reverso: dos bocas redondas con recerco claro en el muro alto, separadas de los tres huecos cuadrados del cuerpo bajo. Reportaje publicado en 2022; fecha de toma sin confirmar."
           }
         ]
       }

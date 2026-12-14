@@ -56,12 +56,23 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
   }
   p.closePath();return p;
  }
- const oculi=[{x:-2.15,y:6.40},{x:2.15,y:6.57}];
+ const oculi=[{x:-2.15,y:6.40,r:.143},{x:2.15,y:6.57,r:.153}];
  for(const o of oculi)outline.holes.push(trefoil(o.x,o.y,true));
  extrude(outline,-thick,thick,stone,.99);
  for(const o of oculi){
   const frame=new THREE.Shape();frame.absarc(o.x,o.y,.60,0,TAU,false);frame.holes.push(trefoil(o.x,o.y,true));
   extrude(frame,.006,.105,ashlar,.92);
+  // From Plaza de Almenara the two mouths read as round, in small pale
+  // surrounds. Keep the trefoils on the Armas face. Only the inner lip is
+  // inferred: the photograph does not establish a profile through the wall.
+  const circle=()=>new THREE.Path().absarc(o.x,o.y,o.r,0,TAU,true);
+  const lip=new THREE.Shape(trefoil(o.x,o.y).getPoints());
+  lip.holes.push(circle());
+  extrude(lip,-thick-.012,.067,stone,.90);
+  const a=o.x<0?.035:-.015;
+  const surround=polygon([[-.37,-.20],[-.34,.16],[-.11,.22],[.30,.20],[.36,.13],[.34,-.19],[.08,-.24]].map(([x,y])=>[o.x+x,o.y+y+a*x]));
+  surround.holes.push(circle());
+  extrude(surround,-thick-.029,.017,plaster,o.x<0?1.17:1.20);
  }
  // Photographs show horizontal brick repairs threaded through the upper
  // mixed masonry, especially beside the oculi. Small embedded brick faces keep
@@ -379,9 +390,9 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  const walkCenterline=[3,1,0,-thick,-2,-3.5,-5,-depth,-7.3,-8.8,-10.4].map(v=>{
   const u=rearCenter*clamp(-v/depth,0,1),p=tr(u,0,v);return[p[0],floor(u,v),p[2]];
  });
- const oculiQA=oculi.map(o=>({center:tr(o.x,o.y,-thick/2),axis,radius:.475,throatRadius:.23,wallThickness:thick,shape:'trefoil'}));
+ const oculiQA=oculi.map(o=>({center:tr(o.x,o.y,-thick/2),axis,radius:.475,throatRadius:o.r,wallThickness:thick,shape:'trefoil',innerMouth:'round',innerCenter:tr(o.x,o.y,-thick-.029)}));
  const rearSlits=slits.map(x=>({center:tr(x,slitBottom+slitHeight/2,-depth+.33),axis,width:slitWidth,height:slitHeight,wallThickness:.66}));
- const modelQA={id:g.id,x:g.x,z:g.z,yaw:g.yaw,base:g.base,width:g.width,height:g.height,depth,passageDepth:depth,frontCenter,frontFloorPoint,facadeThickness:thick,walkCenterline,walkWidth:2.25,oculi:oculiQA,rearSlits,paintedMark,rearRender,lateralRecess:detail==='context'?null:lateralRecess,rearExit:{center:tr(rearCenter,rearFloor,-depth),width:rearWidth,height:rearHeight,shape:'segmental'},documented:['pointed-west-arch','two-trefoil-oculi','lower-segmental-east-arch','three-upper-slits','folded-timber-leaves','two-board-frame-and-low-lock-one-documented-face','battered-piers','lateral-rear-stair'],metricStatus:'visual-estimates-not-a-metric-survey',sourceKeys:['bivaldi-jh4-388','seranco-2019','foto-ricsol-2022','fortmed-2020','almenara-restoration-2017']};
+ const modelQA={id:g.id,x:g.x,z:g.z,yaw:g.yaw,base:g.base,width:g.width,height:g.height,depth,passageDepth:depth,frontCenter,frontFloorPoint,facadeThickness:thick,walkCenterline,walkWidth:2.25,oculi:oculiQA,rearSlits,paintedMark,rearRender,lateralRecess:detail==='context'?null:lateralRecess,rearExit:{center:tr(rearCenter,rearFloor,-depth),width:rearWidth,height:rearHeight,shape:'segmental'},documented:['pointed-west-arch','two-trefoil-oculi','two-round-inner-mouths','lower-segmental-east-arch','three-upper-slits','folded-timber-leaves','two-board-frame-and-low-lock-one-documented-face','battered-piers','lateral-rear-stair'],metricStatus:'visual-estimates-not-a-metric-survey',sourceKeys:['bivaldi-jh4-388','seranco-2019','foto-ricsol-2022','fortmed-2020','almenara-restoration-2017']};
  qa.almenara=modelQA;
  qa.portals.push({...g,...modelQA,openingBottom:floor(0,0),openingCrown:g.base+g.height,facadeSource:'seranco-2019; bivaldi-jh4-388; ricsol-front-and-reverse'});
  qa.features.push({...modelQA,id:'almenara-distinct-front-and-rear'});
