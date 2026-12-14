@@ -1849,6 +1849,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-esquina-clara-visores.webp",
+            "author": "Saguntum · Atlas vivo",
+            "width": 1240,
+            "height": 694,
+            "dateLabel": "Almenara · la esquina del revoco junto a la plaza",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-esquina-clara.md",
+            "alt": "Mismo encuadre del reverso de Almenara; el borde vertical junto a la placa se distingue por su tono claro.",
+            "caption": "La banda clara queda entre el revoco y el retorno del muro. No cambia la forma del quiebro, la puerta ni la señal de plaza."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/almenara-senal-plaza-visores.webp",
             "author": "Saguntum · Atlas vivo",
             "width": 1240,

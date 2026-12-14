@@ -222,7 +222,56 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  const rearShape=polygon([[-half,-3],[rearCenter-rr,-3],[rearCenter-rr,segSpring],...segPoints,[rearCenter+rr,-3],[half-.26,-3],[half-.26,bodyTop],[-half,bodyTop]]);
  const slitWidth=.14,slitHeight=.4,slitBottom=4.08,slits=[rearCenter-.66,rearCenter+.02,rearCenter+.69];
  for(const x of slits)rearShape.holes.push(holeRect(x-slitWidth/2,slitBottom,x+slitWidth/2,slitBottom+slitHeight));
- extrude(rearShape,-depth,.66,stone,.95);
+ // The two SEGIPSA views separate the light vertical face of the return
+ // from the render behind the plaque. Retain the masonry's exact plane and
+ // coverage; no added jamb, thickness, surveyed height or new material claim.
+ const returnBand={west:-half+.015,east:-half+.264,bottom:rearFloor+.048,top:rearFloor+3.095};
+ if(detail==='context')extrude(rearShape,-depth,.66,stone,.95);
+ else{
+  const rearGeometry=new THREE.ExtrudeGeometry(rearShape,{depth:.66,bevelEnabled:false,steps:1,curveSegments:24});
+  const positions=rearGeometry.attributes.position,uncoloured=[],band=[];
+  const toTriangles=(dst,path)=>{
+   for(let p=1;p+1<path.length;p++){
+    const [a,b,c]=[path[0],path[p],path[p+1]];
+    const area=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+    if(Math.abs(area)>1e-8)dst.push(...a,...b,...c);
+   }
+  };
+  const divide=(poly,axis,val,insideSign)=>{
+   const kept=[],out=[];
+   for(let i=0;i<poly.length;i++){
+    const a=poly[i],b=poly[(i+1)%poly.length];
+    const d=(a[axis]-val)*insideSign,e=(b[axis]-val)*insideSign;
+    (d>=0?kept:out).push(a);
+    if((d>=0)!==(e>=0)){
+     const q=d/(d-e),c=a.map((x,j)=>x+(b[j]-x)*q);
+     kept.push(c);out.push(c);
+    }
+   }
+   return [kept,out];
+  };
+  const clipping=[[0,returnBand.west,1],[0,returnBand.east,-1],[1,returnBand.bottom,1],[1,returnBand.top,-1]];
+  for(let i=0;i<positions.count;i+=3){
+   const poly=[i,i+1,i+2].map(j=>[positions.getX(j),positions.getY(j),positions.getZ(j)]);
+   if(!poly.every(q=>q[2]===0)||poly.every(q=>q[0]>returnBand.east)||poly.every(q=>q[1]>returnBand.top)||poly.every(q=>q[1]<returnBand.bottom)){
+    uncoloured.push(...poly.flat());continue;
+   }
+   let kept=poly;
+   for(const clip of clipping){
+    const [inside,out]=divide(kept,...clip);toTriangles(uncoloured,out);kept=inside;
+    if(kept.length<3)break;
+   }
+   toTriangles(band,kept);
+  }
+  function finishFace(points,k,tint){
+   const mesh=new THREE.BufferGeometry();mesh.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
+   mesh.computeVertexNormals();mesh.translate(0,0,-depth);batch.geometry(k,mesh,matrix,tint);mesh.dispose();
+  }
+  finishFace(uncoloured,stone,.95);
+  finishFace(band,keyFor(g.regionId,'almenara-esquina-clara',g.period,'east-render'),1.47);
+  rearGeometry.dispose();
+  qa.features.push({id:'almenara-esquina-clara',bounds:returnBand,surveyed:false,paintOnly:true});
+ }
  // East exit, north jamb side as seen from the lower square. The same
  // render island predates the new plaque in the older oblique photograph.
  // No mapped signpost or opening is added; the face stays in front of the
