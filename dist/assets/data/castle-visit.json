@@ -1935,6 +1935,17 @@
         "variant": "phototheque-v1",
         "constructiveStudy": "./assets/visitas/castle/modelos/almenara-escalera-baja.html",
         "photos": [
+            {
+              "kind": "diagram",
+              "src": "./assets/visitas/castle/fotos/almenara-arco-exterior-tono-visores.webp",
+              "author": "Saguntum · Atlas vivo",
+              "width": 1240,
+              "height": 694,
+              "dateLabel": "Almenara · arco visto desde Armas",
+              "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-arco-exterior-tono.md",
+              "alt": "Comparación del arco apuntado en el mismo encuadre. Sólo se matiza el tono de sus dovelas exteriores.",
+              "caption": "Desde Armas la rosca del arco es de tono arena. Se mantienen los huecos, las piezas y la tonalidad del interior."
+            },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/almenara-escalera-baja-lectura.webp",

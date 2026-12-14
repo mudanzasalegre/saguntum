@@ -110,12 +110,16 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
  }
  // Thin, individually laid voussoirs on the outer pointed arch. The ring is
  // kept out of the opening and uses brick rather than the roof tile material.
+ // In the 2017 restoration photo and later oblique views its face reads
+ // muted sand/beige rather than the deeper brick of the vault.
+ // This is a relative finish, not a mineral or phase identification.
+ const outerArch=key('almenara-outer-arch');
  for(const side of[-1,1])for(let i=0;i<28;i++){
   const a=peakAngle*(i+.025)/28,b=peakAngle*(i+.975)/28,t=.32+noise(i*19+side)*.07;
   const at=(rr,angle)=>[side<0?q-rr*Math.cos(angle):-q+rr*Math.cos(angle),spring+rr*Math.sin(angle)];
-  extrude(polygon([at(R,a),at(R,b),at(R+t,b),at(R+t,a)]),.012,.118,brick,.84+noise(i*23+side)*.19);
+  extrude(polygon([at(R,a),at(R,b),at(R+t,b),at(R+t,a)]),.012,.118,outerArch,.84+noise(i*23+side)*.19);
  }
- extrude(polygon([[0,g.height],[-.12,g.height+.36],[.12,g.height+.36]]),.012,.118,brick,.94);
+ extrude(polygon([[0,g.height],[-.12,g.height+.36],[.12,g.height+.36]]),.012,.118,outerArch,.94);
  // Imposts and repaired jambs are deliberately unequal, as in the photographs.
  for(const side of[-1,1]){
   const iw=side<0?.29:.42;
