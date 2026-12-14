@@ -178,5 +178,17 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
   for(const [dolly,fov] of options){const p=fit(dolly,fov);if(p.fits)return p;}
   return fit(36,83);
  };
- return {root,sheet,eastAditusView,westAditusView,museumFacadeView,museumCourtyardView,caveaFromStageView,drainPlan:theatreDrainagePlanView(sheet),sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
+ // An elevated view of the broad tread below the middle seats. Keep the
+ // camera above the historical bed and never use the modern stop's pose.
+ const caveaPassageView=(viewport)=>{
+  const frame=viewport?.frame,usable=frame?frame.right-frame.left:viewport?.width;
+  const a=usable&&viewport?.height?usable/viewport.height:1.55;
+  const zoom=T.MathUtils.clamp((1.0-a)*.30,0,.22);
+  return {
+   eye:sheet.localToWorld(new T.Vector3(-6.3,7.7+2.6*zoom,10.5-4.9*zoom)),
+   target:sheet.localToWorld(new T.Vector3(-6.1,3.8,16.9)),
+   fov:48+5*zoom,physicalAccess:false
+  };
+ };
+ return {root,sheet,eastAditusView,westAditusView,museumFacadeView,museumCourtyardView,caveaFromStageView,caveaPassageView,drainPlan:theatreDrainagePlanView(sheet),sectionD:theatreSectionDView(sheet),surfaceHeight,fitCaveaTerrain:contact.fit,context:'relieve moderno fuera de la huella',historicallyOpen:null};
 }
