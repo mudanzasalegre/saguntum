@@ -3355,6 +3355,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-brazo-metal-oriente-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo rehabilitado",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-brazo-metal-oriente.md",
+            "alt": "Dos vistas iguales del lateral oriental del Teatro. En la revisada se ve un brazo metálico corto fijado a un paño continuo, sin la ventana genérica que no muestran las fuentes.",
+            "caption": "La pieza sale del muro. La diagonal larga de las fotos es su sombra, no una segunda barra. El paño alto se conserva ciego como en las fotos. El tamaño y la sección de la pieza son aproximados."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/trasera-zocalo-torre-oeste-visores.webp",
             "width": 1240,
             "height": 690,

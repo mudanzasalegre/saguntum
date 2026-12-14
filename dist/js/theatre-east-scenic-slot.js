@@ -19,7 +19,10 @@ export function splitEastScenicHorizontal(e,x,z,width,depth,visit){
 }
 export function appendEastScenicSlot(THREE,batch,{slot:e,key,metal,deck,stone,y0,y1,wall,cap}){
  const {fa,back,outer,left,right,ends:[z0,z1],levels}=e;
- const openings=[{z:z1-(z1-z0)*.28,width:.85,bottom:9.8,height:1.2},{z:z1-(z1-z0)*.7,width:.75,bottom:15.8,height:.85}];
+ // The high brick panel to the north of the recess is continuous in the
+ // elevation and both oblique photographs. Do not copy a high window onto
+ // it from the generic lateral bays or treat the projecting arm as an opening.
+ const openings=[{z:z1-(z1-z0)*.28,width:.85,bottom:9.8,height:1.2}];
  for(const [a,b] of [[z0,right],[left,z1]]){
   const z=(a+b)/2;
   wall({x:fa,z,y0,y1,width:b-a,depth:.85,yaw:Math.PI/2,openings:openings.filter(o=>o.z>a&&o.z<b).map(o=>({...o,x:z-o.z}))});
@@ -93,5 +96,21 @@ export function appendEastScenicSlot(THREE,batch,{slot:e,key,metal,deck,stone,y0
    beam([back+.007,y-1.13,z],[edge-.09,y-.15,z],.065);
   }
  }
+ // Chen Hao 6346/6422 and the east elevation show a short metal arm
+ // projecting from the wide north-side brick panel. The long dark diagonal
+ // is a shadow, not a second element applied to the wall. Its use is unknown.
+ const pointZ=right-(right-z0)*.22,pointY=16.04,face=outer+.009;
+ const start=new THREE.Vector3(face,pointY,pointZ),tip=start.clone().add(new THREE.Vector3(.84,.059,.034));
+ const axis=tip.clone().sub(start),direction=axis.clone().normalize();
+ const rot=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),direction);
+ const cyl=(center,t,b,long,tint,open)=>{
+  const geometry=new THREE.CylinderGeometry(t,b,long,12,1,open);
+  const local=new THREE.Matrix4().compose(center,rot,new THREE.Vector3(1,1,1));
+  batch.geometry(metal,geometry,local,tint);geometry.dispose();
+ };
+ cyl(start.clone().addScaledVector(direction,.037),.106,.108,.072,.77,false);
+ cyl(start.clone().lerp(tip,.50),.044,.049,axis.length(),.92,true);
+ cyl(tip.clone().addScaledVector(direction,-.060),.038,.037,.020,.49,false);
+ e.outerMetalArm={face:'wide panel on the north side of the eastern recess',anchor:start.toArray(),tip:tip.toArray(),length:axis.length(),measured:false,noShadowMesh:true};
  return e;
 }
