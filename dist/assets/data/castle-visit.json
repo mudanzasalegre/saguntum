@@ -251,6 +251,20 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/castle/fotos/castillo-ladera-rafesmar-2014.webp",
+            "width": 1500,
+            "height": 1000,
+            "kind": "documentary",
+            "author": "Rafa Esteve (Rafesmar)",
+            "dateLabel": "9 de diciembre de 2014",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Castillo_Sagunto.jpg",
+            "alt": "Vista exterior del Castillo de Sagunto desde abajo, con murallas de piedra sobre una ladera de vegetación densa, peñascos y un arco en el extremo derecho.",
+            "caption": "Desde abajo se distinguen la roca, la vegetación y los paños de muro escalonados que se superponen en el perfil. El encuadre complementa la panorámica de 2014, pero no localiza los accesos del recorrido ni muestra el estado actual de la ladera.",
+            "adaptation": "Encuadre completo reducido a WebP, sin recorte ni retoque. Misma licencia."
+          },
+          {
             "src": "./assets/visitas/castillo/fotos/panorama-castell-2014-mike.webp",
             "width": 1440,
             "height": 477,
