@@ -1,3 +1,4 @@
+import {addForumLaderaRetaining} from './castle-forum-ladera.js';
 import {FORUM_ROUTE_GRAVEL,FORUM_ROUTE_GRAVEL_TINT,forumRouteGravelApplies,makeForumRouteGravel} from './castle-forum-route-gravel.js';
 import {appendTelegraphNorthSight} from './castle-telegraph-north-sight.js';
 import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,appendDosMayoUpperBlocks} from './castle-dos-mayo-tapia-clara.js';
@@ -403,6 +404,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   return original+(Math.min(original,cap)-original)*weight;
  };
  const allWays=data.castleWalls||[];
+ addForumLaderaRetaining({ways:allWays,project,wall,isInside:(x,z)=>inside(x,z,world),qa});
  for(const source of allWays){
   if(['733219598','733219595'].includes(String(source.id)))continue; // Surveyed western annex, with open apertures.
   if(CIUDADELA_REPLACED_WALL_IDS.has(String(source.id))||SAN_FERNANDO_REPLACED_WALL_IDS.has(String(source.id)))continue;

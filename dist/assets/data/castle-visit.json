@@ -684,6 +684,17 @@
         "interiorStudy": "./assets/visitas/castle/modelos/foro-lleoneres.html",
         "variant": "phototheque-v1",
         "photos": [
+            {
+              "kind": "diagram",
+              "src": "./assets/visitas/castle/fotos/foro-ladera-noroeste-visores.webp",
+              "width": 1240,
+              "height": 780,
+              "author": "Saguntum · Atlas vivo",
+              "dateLabel": "Diciembre de 2026 · comparación del modelo",
+              "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-foro-ladera-noroeste.md",
+              "alt": "Vista y planta del pequeño muro quebrado al pie de Armas, fuera del recinto actual y próximo a la ladera del Foro.",
+              "caption": "Un muro bajo y su retorno vuelven a verse en la ladera exterior. Se conserva la alineación cartografiada; el alzado es orientativo. No es una nueva rampa, ni uno de los grandes contrafuertes del aterrazamiento."
+            },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/foro-recorrido-grava-visores.webp",
@@ -822,6 +833,11 @@
           }
         ],
         "archiveLinks": [
+            {
+              "label": "Mirar el conjunto desde la ladera · diciembre de 2022",
+              "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgID-hegi&viewpoint=39.6760077%2C-0.2772955&heading=61.98&pitch=14.93",
+              "note": "Panorámica esférica de jmfperez59. Orienta el conjunto de muros bajos y los escalones previos a la obra municipal; no da cotas ni el estado de la visita actual."
+            },
           {
             "label": "Ver cotas y aparejos de los contrafuertes 8, 14 y 19 · Ítaca, pp. 54–55",
             "url": "https://publicacions.iec.cat/repository/pdf/00000451/00000022.pdf#page=4",
