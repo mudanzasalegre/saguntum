@@ -2,6 +2,7 @@ import {EST_TAPIA,isEstudiantesTapiaEdge,appendEstudiantesTapiaFace} from './cas
 import {addForumLaderaRetaining} from './castle-forum-ladera.js';
 import {FORUM_ROUTE_GRAVEL,FORUM_ROUTE_GRAVEL_TINT,forumRouteGravelApplies,makeForumRouteGravel} from './castle-forum-route-gravel.js';
 import {appendTelegraphNorthSight} from './castle-telegraph-north-sight.js';
+import {telegraphFootprintFrame} from './castle-telegraph-footprint.js';
 import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,appendDosMayoUpperBlocks} from './castle-dos-mayo-tapia-clara.js';
 import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins,appendTelegraphCordon,appendTelegraphSouthPlinth} from './castle-telegraph-north-lintel.js';
 import {matchMuseumAnnexWall,buildMuseumAnnexWall} from "./castle-museo-militar-anexo.js";
@@ -523,11 +524,12 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  // from present photographs; the southern plinth follows the actual mesh.
  function telegraphTower(){
   const coordinate=[-.281978,39.676237],p=project(...coordinate),half=2.85,thick=.56,bodyHeight=5.8;
+  const footprint=telegraphFootprintFrame(batch,p,heightAt);
   const corners=[[-half,-half],[half,-half],[half,half],[-half,half]].map(([x,z])=>({x:p.x+x,z:p.z+z}));
   const base=Math.max(...corners.map(q=>heightAt(q.x,q.z)))+.08,key=keyFor('ciudadela','telegrafo','modern','stone'),brick=keyFor('ciudadela','telegrafo','modern','brick');
   const box=(kind,x,y,z,w,h,d)=>batch.box(kind,p.x+x,base+y,p.z+z,w,h,d,0,.97);
   for(let i=0;i<4;i++){
-   const a=corners[i],b=corners[(i+1)%4],positions=[],bottomA=heightAt(a.x,a.z)-.23,bottomB=heightAt(b.x,b.z)-.23;
+   const a=corners[i],b=corners[(i+1)%4],positions=[],bottomA=Math.min(footprint.ground(a.x,a.z)-.23,base-.12),bottomB=Math.min(footprint.ground(b.x,b.z)-.23,base-.12);
    if(i===2)appendTelegraphSouthPlinth({batch,key,a,b,loA:bottomA,loB:bottomB,top:base+.05});
    else{quad(positions,[b.x,bottomB,b.z],[a.x,bottomA,a.z],[a.x,base+.05,a.z],[b.x,base+.05,b.z]);batch.raw(key,positions,.93);}
   }
@@ -570,7 +572,8 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   // A dark interior floor makes the real apertures read as depth at close range.
   batch.box(keyFor('ciudadela','telegrafo','modern','rubble'),p.x,base+.045,p.z,4.55,.08,4.55,0,.72);
   if(detail==='full')for(const dx of[-1.8,1.8])batch.cylinder(keyFor('ciudadela','telegrafo','modern','metal'),p.x+dx,base+bodyHeight+.75,p.z-1.75,.021,.021,1.5,.76,6);
-  qa.features.push({id:'telegrafo',coordinate,width:5.7,depth:5.7,base,bodyHeight,roof:false,openings:['north-door','south-door','north-window','south-window'],blindFaces:['east','west'],orientation:'approximately-cardinal',source:'ipce-telegrafia',heightConfidence:'photographic-estimate'});
+  footprint.apply();
+  qa.features.push({id:'telegrafo',coordinate,width:5.7,depth:5.7,base,bodyHeight,roof:false,openings:['north-door','south-door','north-window','south-window'],blindFaces:['east','west'],orientation:'grid-east edge 18 degrees clockwise (ICV 2025; ICV 2020 cross-check)',source:'ipce-telegrafia',heightConfidence:'photographic-estimate'});
  }
  telegraphTower();
  function pitchedRoof(poly,top,{regionId,component,period,rise=1.15,kind='tile'}={}){

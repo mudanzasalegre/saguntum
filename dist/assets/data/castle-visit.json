@@ -4477,6 +4477,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/telegrafo-orientacion-visores.webp",
+            "width": 1240,
+            "height": 698,
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana; anotaciones de Saguntum",
+            "dateLabel": "2025 · orientación de la torre del telégrafo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-telegrafo-orientacion.md",
+            "license": "Creative Commons Attribution (ortofoto)",
+            "alt": "Dos vistas cenitales de la torre del telégrafo. El cuadrado de la maqueta, antes alineado con los ejes, gira para seguir los cuatro muros visibles en la ortofoto.",
+            "caption": "La torre gira unos 18° respecto a los ejes de la cuadrícula. Conserva su centro, anchura, altura y aberturas; la ortofoto no fija las cotas del edificio."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/ciudadela-arcos-juntas-radiales-visores.webp",
             "width": 1240,
             "height": 720,
