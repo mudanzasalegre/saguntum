@@ -1,5 +1,6 @@
 import {ANTIQUARIUM_SOFFIT,appendAntiquariumSoffit} from './antiquarium-soffit.js';
 import {appendAntiquariumWindowTimber} from './antiquarium-window-timber.js';
+import {refineAntiquariumInsideWall} from './antiquarium-plaza-fabric.js';
 import * as THREE from '../assets/vendor/three.core.js';
 import {ANTIQUARIUM_REAR_FABRIC,appendAntiquariumRearFaces} from './antiquarium-rear-fabric.js';
 import {appendAntiquariumPendantLamps} from './antiquarium-pendant-lamps.js';
@@ -106,7 +107,7 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
   for(const aperture of openings){
     const {u,w,sill,top}=aperture,left=u-w/2,right=u+w/2;
     frontPanel((cursor+left)/2,left-cursor,0);
-    box('east-masonry',u,sill/2,.19,w,sill,.38,.96);
+    refineAntiquariumInsideWall({batch,key,tx,tz,build:()=>box('east-masonry',u,sill/2,.19,w,sill,.38,.96)});
     frontPanel(u,w,top);
     for(const side of [-1,1]){
       const x=u+side*(w/2+.095);

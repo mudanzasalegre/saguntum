@@ -4046,6 +4046,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/antiquarium-muro-ventanas-piedra-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "alt": "El muro interior de las ventanas visto antes con manchas azuladas y anaranjadas repetidas, y ahora con piedra irregular en tonos pardos y grises.",
+            "caption": "La piedra vista desde la nave junto a las ventanas tiene tonos más apagados y juntas irregulares. No cambia la fachada desde la plaza.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-antiquarium-muro-ventanas-piedra.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/antiquarium-carpinteria-ventanas-visores.webp",
             "width": 1240,
             "height": 694,
