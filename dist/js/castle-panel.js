@@ -58,6 +58,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
 
   const constructiveStudies={
     './assets/visitas/castle/modelos/almenara-escalera-baja.html':['Ver en 3D la escalera baja junto al arco','Lectura de los peldaños visibles en 2014. Sin medidas ni acceso comprobado.'],
+    './assets/visitas/castle/modelos/foro-refuerzo-noroeste.html':['Ver en 3D el refuerzo de la esquina del Foro','Cuatro resaltes bajos y el giro del muro alto. Es un estudio local, no una cota ni un paso.'],
     './assets/visitas/castle/modelos/foro-ladera-restos-racons.html':['Ver en 3D los muros bajos de la ladera','Dos alineaciones y el paño del fondo. Sin medidas, función ni acceso comprobados.'],
     './assets/visitas/castle/modelos/tres-castellets-portillo.html':['Ver el portillo de Tres Castellets en 3D','El hueco oriental y el remate escalonado de la foto. Estudio local, sin acceso ni coordenada comprobada.'],
     './assets/visitas/theatre/modelos/teatro-fotograma-1988.html':['Orientarse en el fotograma de 1988','Tres referencias para comparar la maqueta con la toma de septiembre: museo, tarima y cávea.'],
@@ -76,7 +77,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
     './assets/visitas/theatre/modelos/galeria-malla-2026.html':['Mirar la galería, la red y la luz en 3D','Tres encuadres de la galería fotografiada en 2026. Puedes ocultar la red para leer la bóveda; no es un recorrido.'],
     './assets/visitas/castle/modelos/dos-mayo-cisterna-roca.html':['Ver la cisterna de Dos de Mayo excavada en la roca','Medidas del inventario, capa de cal y corte sin fondo. No se sitúa la boca en el mapa.']
   };
-  const constructiveStudy=[gallery?.hillsideStudy,gallery?.historicalPlanStudy,gallery?.archaeologicalStudy,gallery?.constructiveStudyLater,gallery?.constructiveStudyIntermediate,gallery?.constructiveStudy]
+  const constructiveStudy=[gallery?.cornerStudy,gallery?.hillsideStudy,gallery?.historicalPlanStudy,gallery?.archaeologicalStudy,gallery?.constructiveStudyLater,gallery?.constructiveStudyIntermediate,gallery?.constructiveStudy]
     .filter((path,i,paths)=>typeof path==='string'&&paths.indexOf(path)===i&&Object.hasOwn(constructiveStudies,path))
     .map(path=>'<p class="visit-interior-study"><a href="'+esc(path)+'" target="_blank" rel="noopener noreferrer">'+constructiveStudies[path][0]+' <span aria-hidden="true">↗</span></a><br>'+constructiveStudies[path][1]+'</p>').join('');
   const hydraulicPath='./assets/visitas/castle/modelos/tres-pouets.html';

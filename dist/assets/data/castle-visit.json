@@ -722,7 +722,8 @@
         "foro-racons-recepcion-2026",
         "foro-eubim-2020-escaneo",
         "castillo-foro-tabernae-icv-2025",
-        "foro-ladera-restos-racons-2026"
+        "foro-ladera-restos-racons-2026",
+        "foro-refuerzo-noroeste-2021"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -738,7 +739,19 @@
         "archaeologicalStudy": "./assets/visitas/castle/modelos/foro-templete-bronces.html",
         "historicalPlanStudy": "./assets/visitas/castle/modelos/foro-huellas-simancas.html",
         "hillsideStudy": "./assets/visitas/castle/modelos/foro-ladera-restos-racons.html",
+        "cornerStudy": "./assets/visitas/castle/modelos/foro-refuerzo-noroeste.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/foro-refuerzo-noroeste-lectura.webp",
+            "author": "Saguntum · Atlas vivo",
+            "width": 1240,
+            "height": 694,
+            "dateLabel": "Foro · el refuerzo de la esquina noroeste",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-foro-refuerzo-noroeste.md",
+            "alt": "Dos vistas del estudio de la esquina del aterrazamiento: cuatro resaltes bajos con paños cálidos al fondo, bajo un muro de piedra gris que gira en ángulo.",
+            "caption": "Se distingue el refuerzo del quiebro del muro alto. Los paños entre piedras no son puertas. La parte de arriba y el terreno se cortan para ver el detalle."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/foro-ladera-restos-racons-lectura.webp",
@@ -995,6 +1008,11 @@
             "label": "Ver el mirador y el primer tramo al terminar la obra de 2021",
             "url": "https://aytosagunto.es/es/actualidad/finaliza-la-adecuacion-de-la-zona-entre-el-teatro-romano-y-el-castillo-de-sagunto/",
             "note": "Ayuntamiento de Sagunto, 25 de mayo de 2021. La galería distingue el rellano alto, la ladera con los restos y la escalera. Fotografías enlazadas, no copiadas."
+          },
+          {
+            "label": "Reconocer el refuerzo de esquina · fotografía municipal de 2021",
+            "url": "https://aytosagunto.es/media/yzod323g/91c_c2castillo.jpg",
+            "note": "Se ven los resaltes de piedra frente a los paños bajos. Es un encuadre distinto de la foto de 2026 de las dos alineaciones de la ladera."
           },
           {
             "label": "Ver los zócalos al pie de los contrafuertes · imagen municipal de 2026",
@@ -6815,6 +6833,17 @@
       "year": 2026,
       "locator": "Galería del 30 de marzo de 2026, imagen IMG_1225; fecha de toma no declarada.",
       "note": "Permite distinguir el muro bajo del fondo y dos alineaciones que avanzan por delante. No identifica la función o fecha de cada paramento, ni aporta medidas.",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "foro-refuerzo-noroeste-2021",
+      "title": "Detalle del ángulo noroeste del muro de aterrazamiento",
+      "author": "Ajuntament de Sagunt",
+      "url": "https://aytosagunto.es/media/yzod323g/91c_c2castillo.jpg",
+      "type": "fotografía municipal de la intervención",
+      "year": 2021,
+      "locator": "Galería del 25 de mayo de 2021 · foto c2.",
+      "note": "Permite reconocer los resaltes del refuerzo de esquina mediante los paños cálidos y el sillar redondeado en el tercero. No aporta medidas, cronología o coordenadas precisas.",
       "accessed": "2026-12-14"
     },
     {
