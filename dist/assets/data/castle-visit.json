@@ -3340,6 +3340,17 @@
             "adaptation": "Reducción y conversión a WebP. Misma licencia."
           },
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/san-fernando-bastion-juntas-visores.webp",
+            "width": 1240,
+            "height": 475,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-san-fernando-bastion-juntas.md",
+            "alt": "Antes y después del bastión desde San Fernando. Los cuatro listones rectos se sustituyen por juntas oscuras discontinuas en la cara del muro.",
+            "caption": "Las fotografías de 2014 y 2015 muestran cortes y cambios de grosor en las juntas del bastión. La maqueta lo representa sin ampliar el arco ni retocar los sillares de las esquinas."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/san-fernando-bastion-frontal-2015.webp",
             "width": 1240,
             "height": 826,

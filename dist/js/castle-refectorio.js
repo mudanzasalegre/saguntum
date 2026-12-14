@@ -91,7 +91,34 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
  // The northern bastion projects several metres west of the pierced screen.
  const bastionSouth=northU+2.6,bastionNorth=northU-1.76,bastionTop=8.06;
  pier(bastionNorth,bastionSouth,-4.4,.71,-1.45,bastionTop,'gate-stone',.91);
- for(const y of [1.76,3.53,5.55,7.48])pier(bastionNorth-.025,bastionSouth+.025,-4.435,.72,y,y+.075,'worn-ashlar',.77);
+ // Seen from San Fernando in the 2014 and 2015 photographs: broken mortar
+ // seams, not continuous projecting shelves. Keep the unreviewed returns.
+ const bastionSeamLevels=[1.76,3.53,5.55,7.48];
+ const seamRuns=[
+  [[.09,.24],[.28,.47],[.53,.71],[.75,.87]],
+  [[.08,.32],[.36,.51],[.56,.75],[.79,.92]],
+  [[.10,.23],[.27,.45],[.49,.62],[.68,.90]],
+  [[.11,.34],[.39,.59],[.64,.81],[.84,.93]]
+ ];
+ for(const [row,y] of bastionSeamLevels.entries()){
+  pier(bastionNorth-.025,bastionNorth,-4.4,.72,y,y+.075,'worn-ashlar',.77);
+  pier(bastionSouth,bastionSouth+.025,-4.4,.72,y,y+.075,'worn-ashlar',.77);
+  pier(bastionNorth,bastionSouth,.71,.72,y,y+.075,'worn-ashlar',.77);
+  for(const [i,[start,end]] of seamRuns[row].entries()){
+   const u0=lerp(bastionNorth,bastionSouth,start),u1=lerp(bastionNorth,bastionSouth,end);
+   const p=[],v=-4.404;
+   const pair=k=>{
+    const f=k/3,u=lerp(u0,u1,f),w=(row+2)*41+i*7+k;
+    const h=y+.031*(jitter(w)-.5);
+    return [tr(u,h,v),tr(u,h+.025+.04*jitter(w+61),v)];
+   };
+   for(let j=0;j<3;j++){
+    const [a,A]=pair(j),[b,B]=pair(j+1);
+    p.push(...a,...b,...A,...A,...b,...B);
+   }
+   batch.raw(key(gateId,'worn-ashlar'),p,.43+.10*jitter(row*10+i));
+  }
+ }
  pier(northU-1.72,bastionSouth,-4.4,.72,bastionTop,bastionTop+.32,'gate-stone',.89);
  appendSanFernandoBastionQuoins(pier,bastionNorth,bastionSouth);
  // The hut is still independent of the portal and its route.
