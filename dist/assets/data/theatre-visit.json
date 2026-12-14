@@ -683,6 +683,17 @@
             "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-museo-preobra-cubierta-rtve-1988.md"
           },
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-divisiones-arido-visores.webp",
+            "width": 1240,
+            "height": 475,
+            "dateLabel": "Antes de 1990 · divisiones radiales",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "La misma cávea antes y después: a la derecha, la superficie de los pasos radiales tiene grano de piedra irregular.",
+            "caption": "La textura distingue el árido expuesto entre los sectores de gradas. Los huecos, las huellas y los niveles no cambian.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-divisiones-arido.md"
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/cavea-preobra-piedra-contrahuellas.webp",
             "width": 1180,
             "height": 690,

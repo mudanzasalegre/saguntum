@@ -202,12 +202,41 @@ function legacySeatBaseTint(x,z){
  return .88+.037*Math.sin(.71*x+.29*z+.63)
   +.023*Math.cos(.16*x-.83*z+.41)+.010*Math.sin(1.37*x+.69*z);
 }
+// Only the beds/shoulders between the pre-reform seating sectors. The
+// photographed chips do not describe individual stones or a restored stair.
+function legacyAisleAggregate(){
+ const n=128,grid=17,rgba=new Uint8Array(n*n*4);
+ const wrap=i=>((i%grid)+grid)%grid;
+ const sites=Array.from({length:grid*grid},(_,i)=>[
+  .17+NOISE(i,9,119)*.66,.17+NOISE(i,12,119)*.66,NOISE(i,21,119)
+ ]);
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+  const u=(i+.5)*grid/n,v=(j+.5)*grid/n,x=Math.floor(u),y=Math.floor(v);
+  let nearest=Infinity,next=Infinity,tone=.5;
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+   const a=x+dx,b=y+dy,[du,dv,t]=sites[wrap(b)*grid+wrap(a)];
+   const d=(u-a-du)**2+(v-b-dv)**2;
+   if(d<nearest){next=nearest;nearest=d;tone=t;}else if(d<next)next=d;
+  }
+  const granule=1.6*NOISE(i,j,7)-.8,chip=T.MathUtils.smoothstep(next-nearest+granule*.075,.055,.25);
+  const c=173+granule*12+chip*(27+tone*36),k=(j*n+i)*4;
+  rgba[k]=c;rgba[k+1]=c-2;rgba[k+2]=c-5;rgba[k+3]=255;
+ }
+ const m=new T.DataTexture(rgba,n,n);m.name='Miga pétrea interpretativa de las divisiones radiales';
+ m.wrapS=m.wrapT=T.RepeatWrapping;m.colorSpace=T.SRGBColorSpace;
+ m.magFilter=T.LinearFilter;m.minFilter=T.LinearMipmapLinearFilter;m.generateMipmaps=true;m.needsUpdate=true;
+ return m;
+}
 function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false,edgeHeight=y1+.12,tone=1,seatBand=null}={}){
  const q=(r,y,a)=>[Math.cos(a)*(r+warp(a,r)),y,Math.sin(a)*(r+warp(a,r))];
  const put=(a,b,c,shade,riser)=>{
   batch.p.push(...a,...b,...c);
   for(const [x,y,z]of[a,b,c]){
    let k=[1,1,1];
+   if(batch.aisleUv){
+    // Project in metres onto the bed, with Y on the near-vertical faces.
+    batch.aisleUv.push((riser?.81*x+.58*z:x)/1.62,(riser?y:z)/1.62);
+   }
    if(batch.u){
     const depth=riser?y-y0:Math.hypot(x,z)-r0,span=LEGACY_CAVEA_FINISH.depth;
     const width=riser?y1-y0:r1-r0+.26;
@@ -261,7 +290,7 @@ export function createPreReformTheatreCavea(){
   o.userData={historicalEra:'before-1990',scope:'profile-test',noPhysicalAccessClaim:true};return o;
  };
  const g=new T.Group();g.name='Teatro anterior a 1990 · perfiles provisionales de cávea';
- const s={p:[],c:[],u:[]}, edge={p:[],c:[]},bed={p:[],c:[]};
+ const s={p:[],c:[],u:[]}, edge={p:[],c:[]},bed={p:[],c:[],aisleUv:[]};
  const wobble=(a,r)=>r/34*(.15*Math.sin(4*a+.2)+.10*Math.cos(3*a+.26));
  let tread=.055;
  const bands=stations.slice(1).map((r1,j)=>{
@@ -337,13 +366,18 @@ export function createPreReformTheatreCavea(){
  appendLegacyOuterWall(outer,wobble,lintels);
  // Keep the coping band; use small masonry only on the wall's vertical band.
  const seating=mesh(s,'#a49d88','superficies del graderío sin placas actuales',legacyCaveaStone(true));
+ const aisle=mesh(bed,'#b3a68a','superficie bajo las divisiones radiales');
+ const aggregate=legacyAisleAggregate();
+ aisle.geometry.setAttribute('uv',new T.Float32BufferAttribute(bed.aisleUv,2));
+ aisle.material.map=aggregate;aisle.material.roughness=1;
+ aisle.userData.photoFinish={photo:'HJPD · mayo de 1979',materialInterpretation:true,physicalAccess:false};
  g.add(seating,
-  mesh(edge,'#aea591','plataforma baja del anillo alto'),mesh(bed,'#8e8876','superficie bajo las divisiones radiales'),
+  mesh(edge,'#aea591','plataforma baja del anillo alto'),aisle,
   mesh(outer,'#a69b85','muro alto · cinco huecos documentados',refineLegacyOuterWallMap(legacyCaveaStone())));
  g.children[3].userData.apertures=LEGACY_OUTER_WALL;
  g.add(createLegacyMidMouths(bedY));
  if(lintels.p.length)g.add(mesh(lintels,'#a9a69c','caras claras de dos dinteles del muro alto'));
- const finishTextures=[seating.material.map,g.children[3].material.map].filter(Boolean);
+ const finishTextures=[seating.material.map,g.children[3].material.map,aggregate].filter(Boolean);
  if(finishTextures.length)g.userData.ownedResources={textures:[...new Set(finishTextures)]};
  g.userData.seatingStations=stations.length;g.userData.provisional=true;g.userData.outerAisles=LEGACY_OUTER_AISLE_SURVEY;g.userData.stairHeads=LEGACY_CAVEA_STAIR_HEADS;g.userData.surfaceFinish=LEGACY_CAVEA_FINISH;return g;
 }
