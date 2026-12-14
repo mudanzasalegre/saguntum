@@ -246,6 +246,30 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
   for(const x of [-.235,.235])for(const y of [-.157,.157])box(ashlar,plateU+x,plateY+y,plateV-.007,.014,.014,.003,1.19);
  }
  // Repaired brick ring, including the visible curved soffit of the lower arch.
+ // SEGIPSA frames 1/2 locate a separate blue-and-white place sign beyond
+ // the return jamb, not on the render panel. Register it approximately
+ // against that corner, outside the gateway; exact offsets and height are
+ // not surveyed. No copied letters, coats of arms, paint or logos.
+ if(detail!=='context'){
+  const id='almenara-senal-plaza',u=-5.22,v=-depth-.78,w=.382,h=.274,high=1.242;
+  const sk=kind=>keyFor(g.regionId,id,'modern',kind);
+  const localGround=(u)=>{
+   const [x,,z]=tr(u,0,v),y=heightAt?.(x,z);return Number.isFinite(y)?y-g.base:floorLocal(u,v);
+  };
+  const top=localGround(u)+high,bottom=top-h;
+  for(const a of [-.154,.154]){
+   const foot=localGround(u+a)-.019,poleHead=top-.017;
+   box(sk('shelter-grey'),u+a,(foot+poleHead)/2,v,.042,poleHead-foot,.044,.98);
+  }
+  box(sk('shelter-grey'),u,(top+bottom)/2,v,w,h,.043,1.08);
+  const f=v-.024;
+  box(sk('sign-cream'),u,(top+bottom)/2,f,w-.031,h-.030,.004,1.095);
+  for(const [delta,w0,h0,t] of [[-.024,w-.042,.023,1.08],[-h+.031,w-.052,.021,.88],[-.090,.157,.008,.82],[-.115,.202,.007,.81],[-.146,.178,.006,.81],[-.171,.143,.005,.84]]){
+   box(sk('sign-blue'),u,top+delta,f-.003,w0,h0,.002,t);
+  }
+  const squareSign={id,center:tr(u,(top+bottom)/2,v),ground:tr(u,localGround(u),v),relative:'beyond the rear return on the Almenara square side',surveyed:false};
+  qa.features.push(squareSign);
+ }
  const rearRing=polygon([...segPoints,...segPoints.slice().reverse().map(([x,y])=>[x+(x-rearCenter)*.12,y+.29])]);
  extrude(rearRing,-depth-.028,.75,brick,.9);
  // The worn lettering above the inner arch is documented in a 2022

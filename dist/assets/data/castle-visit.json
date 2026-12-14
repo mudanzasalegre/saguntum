@@ -1849,6 +1849,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-senal-plaza-visores.webp",
+            "author": "Saguntum · Atlas vivo",
+            "width": 1240,
+            "height": 694,
+            "dateLabel": "Almenara · la señal al salir a la plaza",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-senal-plaza.md",
+            "alt": "Mismo encuadre del reverso de Almenara, sin y con el pequeño cartel azul sobre dos patas.",
+            "caption": "Cartel de la plaza junto al quiebro del muro. No es la placa de obra adosada al revoco ni el rótulo pintado dentro del arco."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/almenara-oculos-cerco-armas-visores.webp",
             "width": 1240,
             "height": 694,
