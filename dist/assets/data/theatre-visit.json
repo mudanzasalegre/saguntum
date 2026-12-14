@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-vial-bloques-visores.webp",
+            "width": 1240,
+            "height": 746,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Antes de 1990 · la subida del antiguo museo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-vial-bloques.md",
+            "alt": "Comparación de la maqueta histórica que muestra un tramo de seis bloques bajos separados junto a la subida. El patio del antiguo museo sirve de referencia.",
+            "caption": "Almagro fotografió los bloques claros del borde de la subida. Se distingue un tramo junto al antiguo museo; la planta y la ortofoto ubican el borde, pero no cada piedra."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-muro-alto-dinteles-visores.webp",
             "width": 1240,
             "height": 694,

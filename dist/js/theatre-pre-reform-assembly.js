@@ -1,4 +1,5 @@
 import {legacyEastPortalGrade} from './theatre-pre-reform-east-foot.js';
+import {createLegacyVialBlocks} from './theatre-pre-reform-vial-blocks.js';
 import {createLegacyMuseumGrove} from './theatre-pre-reform-museum-grove.js';
 import {theatreSectionDView} from './theatre-pre-reform-section-d.js';
 import {theatreDrainagePlanView} from './theatre-pre-reform-drainage.js';
@@ -64,6 +65,7 @@ export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.histori
   return baseY+localPreReformTerrain(p.x,p.z,raw-baseY);
  };
  sheet.add(createLegacyMuseumGrove(sheet,(x,z)=>surfaceHeight(x,z)));
+ sheet.add(createLegacyVialBlocks(sheet,(x,z)=>surfaceHeight(x,z)));
  const contact=caveaContactSurface(cavea);
  const eastAditusView=()=>({
   eye:sheet.localToWorld(new T.Vector3(-34,11,-19)),
