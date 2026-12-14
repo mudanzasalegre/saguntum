@@ -3443,6 +3443,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/trasera-jambas-centrales-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del Teatro rehabilitado",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-trasera-jambas-centrales.md",
+            "alt": "Antes y después de dos vanos bajos de la trasera: en el lado derecho de cada hueco, grandes bandas lisas sustituyen la textura de mampostería menuda.",
+            "caption": "Cambian solo las dos caras laterales visibles en el detalle fotográfico; dinteles, tablero y abertura se mantienen. El fondo uniforme solo indica que la vista aísla este tramo del modelo."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/trasera-dinteles-laterales-visores.webp",
             "width": 1240,
             "height": 694,

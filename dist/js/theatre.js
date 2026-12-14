@@ -22,7 +22,7 @@ import { CAVEA_SLAB_FINISH,caveaSlabTexture,seatingUV,caveaSlabUV,CAVEA_TREAD_FI
 import {appendTheatreProscaeniumFacing,PROSCAENIUM_FACING} from "./theatre-proscaenium-facing.js";
 import {appendTheatreScenicWindowBars} from "./theatre-scenic-window-bars.js";
 import {appendTheatreRailPickets,appendTheatreWornHandrail} from "./theatre-cavea-rail.js";
-import {appendWestRearPodium,appendLowerRearLanding,appendRearFlankLintels,makeWestRearPodiumTexture} from './theatre-west-rear-podium.js';
+import {appendWestRearPodium,appendLowerRearLanding,appendRearFlankLintels,finishCentralPodiumReveals,makeWestRearPodiumTexture} from './theatre-west-rear-podium.js';
 import {makeTheatrePassageFloorTexture} from './theatre-passage-floor.js';
 import {makeTheatreOrchestraSurface} from './theatre-orchestra-surface.js';
 import {makeTheatreStageTimber} from './theatre-stage-timber.js';
@@ -660,6 +660,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  const podiumOpenings=[...podiumWindows,...podiumSmallWindows,podiumAccess,...podiumArches,{x:-21.45,width:1.25,bottom:-6.9,height:2.25}];
  perforatedWall(b,podiumKey,{z:-22.75,y0:-7.2,y1:1.2,width:53.95,depth:1.7,openings:podiumOpenings});
  appendRearFlankLintels(b,podiumKey,K('escena-posterior','mixed','limestone'),podiumWindows,-23.60);
+ finishCentralPodiumReveals(b,podiumKey,K('escena-posterior','mixed','displayAshlar'),[podiumWindows.find(o=>o.x===0),podiumAccess]);
  // The north elevation shows both narrow heads integrated in the podium.
  // The lower central one retains its own width and sill, not the end profile.
  for(const o of podiumArches)b.raw(podiumKey,rearPodiumArchHeadVertices(o,-22.75,1.7));

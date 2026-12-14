@@ -116,3 +116,64 @@ export function appendRearFlankLintels(batch,masonry,finish,windows,front){
  batch.parts.set(finish,dest);
  return true;
 }
+
+// Malagamba DM-011 shows broad horizontal courses in the return visible
+// beside each of the two central low openings. Refinish that visible jamb
+// in place. Keep the opposite side, aperture and unknown space behind it.
+export function finishCentralPodiumReveals(batch,masonry,finish,openings){
+ const base=batch.parts.get(masonry);
+ if(!base||openings.length!==2)return false;
+ const cols=[['p',3],['n',3],['u',2],['c',3]],eps=1e-5;
+ const make=()=>Object.fromEntries(cols.map(([k])=>[k,[]]));
+ const stone=make(),reveal=make(),area=[0,0];
+ const get=i=>Object.fromEntries(cols.map(([k,n])=>[k,base[k].slice(i*n,(i+1)*n)]));
+ const emit=(o,ps,tone=null)=>{
+  let sum=0;
+  for(let i=1;i<ps.length-1;i++){
+   const [a,b,c]=[ps[0],ps[i],ps[i+1]],p=a.p,q=b.p,r=c.p;
+   const ay=q[1]-p[1],az=q[2]-p[2],by=r[1]-p[1],bz=r[2]-p[2];
+   const surface=Math.abs(ay*bz-az*by)/2;
+   if(tone!==null&&surface<1e-10)continue;
+   for(const v of [a,b,c])for(const [k] of cols)o[k].push(...(k==='c'&&tone!==null?
+    [tone*1.03,tone,tone*.94].map(n=>n*(1-.09*(v.p[2]+23.60)/1.70)):v[k]));
+   sum+=surface;
+  }
+  return sum;
+ };
+ const clip=(ps,y,side)=>{
+  const out=[];
+  for(let i=0;i<ps.length;i++){
+   const a=ps[i],b=ps[(i+1)%ps.length],m=(a.p[1]-y)*side,n=(b.p[1]-y)*side;
+   if(m>=0)out.push(a);
+   if((m>=0)!==(n>=0)){
+    const t=m/(m-n),v=Object.fromEntries(cols.map(([k])=>[k,a[k].map((x,j)=>x+(b[k][j]-x)*t)]));
+    v.p[1]=y;out.push(v);
+   }
+  }
+  return out;
+ };
+ for(let i=0;i<base.p.length/3;i+=3){
+  const ps=[get(i),get(i+1),get(i+2)];
+  const j=openings.findIndex(o=>ps.every(v=>v.n[0]>.999&&Math.abs(v.p[0]-(o.x-o.width/2))<eps
+    &&v.p[2]>=-23.60-eps&&v.p[2]<=-21.90+eps));
+  if(j<0){emit(stone,ps);continue;}
+  const {bottom,height}=openings[j],top=bottom+height;
+  if(ps.every(v=>v.p[1]<=bottom)||ps.every(v=>v.p[1]>=top)){emit(stone,ps);continue;}
+  emit(stone,clip(ps,bottom,-1));emit(stone,clip(ps,top,1));
+  const inside=clip(clip(ps,bottom,1),top,-1);
+  const cuts=(j===0?[0,.23,.49,.73,1]:[0,.13,.31,.52,.70,.86,1]).map(n=>bottom+height*n);
+  let lower=bottom;
+  for(let k=1;k<cuts.length;k++){
+   const at=cuts[k],last=k===cuts.length-1,upper=last?at:at-.013;
+   area[j]+=emit(reveal,clip(clip(inside,lower,1),upper,-1),[.80,.74,.83,.77,.81,.76][k-1]);
+   if(!last)area[j]+=emit(reveal,clip(clip(inside,upper,1),at,-1),.56);
+   lower=at;
+  }
+ }
+ if(area.some((a,i)=>Math.abs(a-openings[i].height*1.7)>1e-3))return false;
+ for(const [k] of cols)base[k]=stone[k];
+ const dest=batch.parts.get(finish)||make();
+ for(const [k] of cols)dest[k].push(...reveal[k]);
+ batch.parts.set(finish,dest);
+ return true;
+}
