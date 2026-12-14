@@ -397,6 +397,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/museo-militar-fustes-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-museo-militar-fustes.md",
+            "alt": "Dos vistas iguales del pórtico del Museo Militar. A la derecha, el acabado de los seis fustes es más continuo y se distinguen pequeños desconchados junto a la base y a media altura.",
+            "caption": "Las seis columnas conservan su forma. Cambia la lectura del acabado: los fustes son lisos, con desgaste disperso, no de bloques aparentes."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/museo-militar-enlucido-este-visores.webp",
             "width": 1240,
             "height": 694,

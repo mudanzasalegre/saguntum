@@ -55,3 +55,49 @@ export function batchMuseumEastCoat(THREE,batch,key,points,{cross,dMin,dMax,yMin
  g.setAttribute('castleSurfaceUv',new THREE.Float32BufferAttribute(uv,2));
  g.computeVertexNormals();batch.geometry(key,g,new THREE.Matrix4(),tint);g.dispose();
 }
+
+
+// Cylindrical UV strips keep the six shafts from repeating the same chips.
+// The 2015 front and the closer 2022 view show more wear lower down.
+// This is original, procedural material, not a reconstruction of each mark.
+export const MUSEUM_SHAFT_FINISH=Object.freeze({
+ key:'museum-portico-shafts',repeat:Object.freeze([1,1]),color:'#fffdf8',bump:.012
+});
+export function makeMuseumShaftFinish(THREE){
+ const N=6,S=96,H=384,W=N*S,data=new Uint8Array(W*H*4);
+ const marks=[
+  [[.31,.17,.055,.020],[.49,.47,.036,.027],[.76,.28,.044,.020]],
+  [[.29,.34,.047,.024],[.43,.13,.063,.029],[.67,.22,.034,.023]],
+  [[.28,.25,.041,.019],[.43,.42,.040,.026],[.71,.15,.051,.035]],
+  [[.27,.14,.030,.018],[.40,.26,.061,.031],[.74,.35,.035,.021]],
+  [[.30,.44,.055,.020],[.49,.29,.039,.020],[.66,.19,.054,.024]],
+  [[.30,.27,.030,.018],[.49,.15,.062,.032],[.76,.44,.040,.019]]
+ ];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const i=Math.floor(x/S),u=(x%S)/(S-1),v=y/(H-1),angle=2*Math.PI*u;
+  const a=Math.sin(angle),b=Math.cos(angle);
+  const surface=10*noise(.5+.18*a,v,6,38+i)+5*noise(.5+.18*b,v,43,134)+8*hash(x,y,7);
+  const wash=(1-blend(v/.41))*(8+13*noise(.5+.23*a,v*.14,11,45+i));
+  let loss=0;
+  for(const [ac,vc,ra,rv] of marks[i]){
+   const ud=Math.abs(u-ac),r=Math.hypot(Math.min(ud,1-ud)/ra,(v-vc)/rv);
+   const chipped=(1-blend((r-.61+.25*noise(u,v,85,21+i))/.48))*.85;
+   loss=Math.max(loss,chipped);
+  }
+  const shade=surface-wash,at=(y*W+x)*4;
+  for(let k=0;k<3;k++)data[at+k]=Math.max(0,Math.min(255,Math.round([195,191,180][k]+shade-loss*[75,83,81][k])));
+  data[at+3]=255;
+ }
+ const tex=new THREE.DataTexture(data,W,H,THREE.RGBAFormat);
+ tex.name='Museo Militar: acabado de los fustes';
+ tex.colorSpace=THREE.SRGBColorSpace;tex.magFilter=THREE.LinearFilter;
+ tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.anisotropy=4;tex.needsUpdate=true;
+ return tex;
+}
+export function batchMuseumShaft(THREE,batch,key,x,y,z,rt,rb,h,segments,column){
+ const g=new THREE.CylinderGeometry(rt,rb,h,segments),uv=g.attributes.uv.clone();
+ const m=6,margin=1/96;
+ for(let i=0;i<uv.count;i++)uv.setX(i,(column+margin+uv.getX(i)*(1-2*margin))/m);
+ g.setAttribute('castleSurfaceUv',uv);
+ batch.geometry(key,g,new THREE.Matrix4().makeTranslation(x,y,z),.91);g.dispose();
+}

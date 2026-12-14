@@ -1,4 +1,4 @@
-import {MUSEUM_EAST_COAT} from './castle-museo-militar-render.js';
+import {MUSEUM_EAST_COAT,MUSEUM_SHAFT_FINISH} from './castle-museo-militar-render.js';
 import {EST_TAPIA,isEstudiantesTapiaEdge,appendEstudiantesTapiaFace} from './castle-estudiantes-tapia.js';
 import {addForumLaderaRetaining} from './castle-forum-ladera.js';
 import {FORUM_ROUTE_GRAVEL,FORUM_ROUTE_GRAVEL_TINT,forumRouteGravelApplies,makeForumRouteGravel} from './castle-forum-route-gravel.js';
@@ -49,7 +49,7 @@ export const castleBuildingIds=new Set([...MAPPED_BUILDINGS.map(b=>b.id),'141938
 const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const noise=n=>{const v=Math.sin(n*127.13+43.7)*43758.5453;return v-Math.floor(v);};
 const COLORS={stone:'#c7b99e',[TELEGRAPH_MASONRY.key]:TELEGRAPH_MASONRY.colour,ashlar:'#dfd4bd',rubble:'#b6aa90',tapial:'#c3b08a',[PALER_DOS_MAYO_TAPIA]:'#e4d7bf',brick:'#bd9276',mortar:'#8e8470',paving:'#bdb39d',path:'#c7b998',roof:'#a99d87','visitor-roof':'#a14447','visitor-fascia':'#a04c3a','visitor-quoin':'#aaa7a0',tile:'#b88769',metal:'#575e55',glass:'#424b45',wood:'#807157','gate-timber':'#a39c90',
- 'gate-stone':'#c5b9a3',[MONEDA_PLINTH.key]:MONEDA_PLINTH.colour,[MUSEUM_EAST_COAT.key]:MUSEUM_EAST_COAT.color,[SAN_FERNANDO_TRACK.key]:'#f4f3ef','gate-brick':'#be9576',plaster:'#c9b58b','forum-earth':'#b7a78f','forum-gravel':'#c0b39c','forum-stone':'#d2cbbb','worn-ashlar':'#ded9cd','forum-grey-limestone':'#a8a4a0',
+ 'gate-stone':'#c5b9a3',[MONEDA_PLINTH.key]:MONEDA_PLINTH.colour,[MUSEUM_EAST_COAT.key]:MUSEUM_EAST_COAT.color,[MUSEUM_SHAFT_FINISH.key]:MUSEUM_SHAFT_FINISH.color,[SAN_FERNANDO_TRACK.key]:'#f4f3ef','gate-brick':'#be9576',plaster:'#c9b58b','forum-earth':'#b7a78f','forum-gravel':'#c0b39c','forum-stone':'#d2cbbb','worn-ashlar':'#ded9cd','forum-grey-limestone':'#a8a4a0',
  'east-concrete':'#9b968a','east-recess':'#49483d','east-masonry':'#c3bba8','east-render':'#c5b4a1','almenara-north-render':'#c5b4a1','almenara-east-hall-wall':'#c5b4a1','east-rock':'#bcb7a6','east-earth':'#b9ad94','east-scrub':'#707951','dry-grass':'#a19769'};
 Object.assign(COLORS,{'gallery-floor':'#4c5153','gallery-wall':'#c3b8a4','gallery-arch-render':'#b87354','gallery-ground':'#c3b398','gallery-slab':'#b6afa3','gallery-timber':'#624633','iron':'#4d4841','sign-cream':'#e6e1d0','sign-blue':'#3e677f','gallery-green':'#81918a','panel-clay':'#ac705a','lamp-glaze':'#fff9ee','vault-plaster':'#b8aa94','vault-floor':'#a9977d','blue-limestone':'#969e9c','cut-groove':'#606b68','shelter-grey':'#b5b2a4','shelter-oxide':'#9a7167','refectorio-tapia':'#c39a77','refectorio-ashlar':'#d2bca1'});
 COLORS[EST_TAPIA.key]=EST_TAPIA.color;
@@ -246,6 +246,7 @@ class CastleBatch{
    if(kind===EST_TAPIA.key){material.bumpMap=material.map;material.bumpScale=EST_TAPIA.bump;}
    if(kind===MONEDA_PLINTH.key){material.bumpMap=material.map;material.bumpScale=MONEDA_PLINTH.bump;}
    if(kind===MUSEUM_EAST_COAT.key){material.bumpMap=material.map;material.bumpScale=MUSEUM_EAST_COAT.bump;}
+   if(kind===MUSEUM_SHAFT_FINISH.key){material.bumpMap=material.map;material.bumpScale=MUSEUM_SHAFT_FINISH.bump;}
    material.name='Castillo · '+component+' · '+kind;materials.push(material);
    const mesh=new THREE.Mesh(g,material);mesh.name='Castillo · '+component+' · '+kind;mesh.castShadow=true;mesh.receiveShadow=true;
    mesh.userData={castleFabric:true,regionId,component,period,materialKind:kind,sourceConfidence:period==='unknown'?'cartographic-plan-undated-fabric':'identified-structure-approximate-elevation',baseColor:material.color.clone(),baseMap:material.map};group.add(mesh);
