@@ -63,7 +63,19 @@ export function appendMountedStageColumn(b,K){
  mouldedProfile(ashlar,[[8.51,.279],[9.66,.264]],.94,28);
  mouldedProfile(ashlar,[[9.65,.25],[9.70,.25]],.73,28);
  mouldedProfile(ashlar,[[9.69,.266],[10.61,.251]],.89,28);
- mouldedProfile(K('fragmentos','interpretation','metal'),[[10.51,.260],[10.61,.259]],.91);
+ const metal=K('fragmentos','interpretation','metal');
+ mouldedProfile(metal,[[10.51,.260],[10.61,.259]],.91);
+ // PIAATRE IMG_2367 (28 Oct 2019) and Dorieo (2011) show the visible
+ // tie returning from the dark collar to the adjacent brick pier.
+ // Align it within the existing model, without inventing fixtures.
+ const h=anastylosis.deck+10.56;
+ const from=new THREE.Vector3(anastylosis.x,h,anastylosis.z),to=new THREE.Vector3(8.63,h,-9.650);
+ const direction=to.clone().sub(from).normalize();
+ from.addScaledVector(direction,.254);
+ const axis=to.clone().sub(from),length=axis.length(),size=.035;
+ const transform=new THREE.Matrix4().compose(from.clone().lerp(to,.5),
+  new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),axis.normalize()),new THREE.Vector3(size,length,size));
+ b.geometry(metal,b.boxGeo,transform,.91);
  mouldedProfile(carved,[[10.60,.252],[10.75,.263],[10.88,.315],[11.00,.379],[11.06,.329],[11.11,.368]],.93,16);
  chippedBlock(carved,.73,.68,11.06,11.16,909);
  return {...anastylosis,scenicBlockFront:{...panel,interpretive:true,open:false}};

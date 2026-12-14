@@ -3032,6 +3032,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-columna-tirante-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del Teatro rehabilitado",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-escena-columna-tirante.md",
+            "alt": "Antes y después de la columna montada: una barra recta oscura une la abrazadera de la columna y el pilar de ladrillo.",
+            "caption": "La unión se distingue en la foto desde la galería alta del escenario tomada en 2019. Es parte del montaje moderno, no un elemento reconstruido de la escena romana."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/frente-galeria-canto-visores.webp",
             "width": 1240,
             "height": 694,
@@ -3243,6 +3254,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "La barra y la abrazadera en la foto PIAATRE de 2019",
+            "url": "https://grupo.us.es/piaatre/pic/Sagunto/IMG_2367.JPG",
+            "note": "Universidad de Sevilla, sesión del 28 de octubre de 2019. IMG_2367 muestra de lado la unión entre el fuste montado y el pilar junto al escenario. Solo enlace; no muestra el empotramiento."
+          },
           {
             "label": "Ver el perfil 38 en la foto del postcenio",
             "url": "https://upcommons.upc.edu/bitstream/handle/2117/93528/21capitulo12.pdf#page=13",
