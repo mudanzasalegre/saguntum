@@ -7,7 +7,7 @@ import {shadeMonedaStone} from './castle-moneda-tones.js';
 // Dimensions of the elevations are photographic estimates. The footprints,
 // surviving profiles and fabric are documented separately in the visit guide.
 import {appendSanFernandoBollard} from './castle-san-fernando-balizas.js';
-import {buildRefectorioMark} from './castle-refectorio-mark.js';
+import {buildRefectorioMark,buildRefectorioLintel} from './castle-refectorio-mark.js';
 import {buildRefectorioAcopio} from './castle-refectorio-acopio.js';
 import {buildRefectorioReturn} from './castle-refectorio-return.js';
 import {refectorioWall,towerNeck,towerReturn,towerFocus,centralTraces,southCurtain} from './castle-refectorio-plan.js';
@@ -184,9 +184,7 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
  for(const edge of [sideLeft-.19,sideRight+.19])for(let j=0;j<4;j++){
   block(northWall,edge-.19,edge+.19,-.95,.96,sideFloor+j*.625,sideFloor+(j+1)*.625-.012,sideKey('worn-ashlar'),.92+jitter(j)*.08);
  }
- for(const [a,b] of [[sideLeft-.43,sideU-.014],[sideU+.014,sideRight+.43]]){
-  block(northWall,a,b,-.94,.98,lintelY,lintelY+.43,sideKey('worn-ashlar'),.94);
- }
+ buildRefectorioLintel({batch,key:sideKey,wall:northWall,block,left:sideLeft,right:sideRight,center:sideU,y:lintelY});
  block(northWall,sideU-.24,sideU+.24,.802,.834,lintelY+.55,lintelY+1.03,sideKey('east-recess'),.88);
  block(northWall,sideU-.17,sideU+.17,.83,.85,lintelY+.59,lintelY+1.0,sideKey('refectorio-tapia'),.94);
  qa.refectorioSideDoor={width:1.75,height:2.50,center:northWall.point(sideU,0),floor:sideFloor};

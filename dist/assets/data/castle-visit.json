@@ -3015,6 +3015,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/refectorio-dintel-grieta-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-refectorio-dintel-grieta.md",
+            "alt": "Antes y después de la puerta norte del Refectorio. Dos bloques separados se sustituyen por un dintel continuo con una línea irregular en el centro.",
+            "caption": "La puerta secundaria del Refectorio no es el gran arco de San Fernando. En la maqueta se distingue un solo dintel con la grieta que el estudio de 2000 describe en el centro."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/san-fernando-intrados-oeste-visores.webp",
             "width": 1240,
             "height": 694,

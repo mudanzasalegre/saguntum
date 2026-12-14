@@ -54,3 +54,20 @@ export function buildRefectorioMark({batch,key,wall,edge,floor,qa}){
   diameter:.255,axisHeight:.18,minorDiameter:.045,minorSpacing:.12,checkPoints:checks,
   documentation:'Arse, pp. 18–21 (as recorded on the reused ashlar)'}; 
 }
+
+// Arse 34, p. 18 describes one lintel with a crack near its middle.
+// The outline, width and darkness of this north-face mark are interpretive.
+// Do not cut the straight opening or infer a through fracture.
+export function buildRefectorioLintel({batch,key,wall,block,left,right,center,y}){
+ const k=key('worn-ashlar');
+ block(wall,left-.43,right+.43,-.94,.98,y,y+.43,k,.94);
+ const trace=[[.009,0,.005],[-.008,.065,.016],[.012,.12,.021],[-.017,.196,.012],[-.023,.242,.018],[.006,.308,.011],[-.012,.364,.014],[.003,.43,.005]];
+ const point=(u,h)=>{const p=wall.point(center+u,.9811);return [p.x,y+h,p.z];};
+ const tris=[];
+ for(let i=1;i<trace.length;i++){
+  const [a,b,c]=trace[i-1],[u,v,d]=trace[i];
+  const A=point(a-c*.5,b),B=point(a+c*.5,b),C=point(u+d*.5,v),D=point(u-d*.5,v);
+  tris.push(...A,...B,...C,...A,...C,...D);
+ }
+ batch.raw(key('east-recess'),tris,.81);
+}
