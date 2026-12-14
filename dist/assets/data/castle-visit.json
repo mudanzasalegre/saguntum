@@ -1273,7 +1273,19 @@
       "readingMinutes": 2,
       "gallery": {
         "variant": "phototheque-v1",
+        "curiaSupportsStudy": "./assets/visitas/castle/modelos/curia-tres-contrafuertes.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/curia-tres-contrafuertes-lectura.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Estudio 3D a partir del levantamiento publicado en 1998",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-curia-tres-contrafuertes.md",
+            "alt": "Muro continuo con tres contrafuertes y vista superior de su alineación con las estancias de la Curia.",
+            "caption": "Un apoyo se alinea con la sala menor y dos con la mayor. Consulta la foto arqueológica para el estado documentado."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/curia-bases-asimetricas-visores.webp",
@@ -1310,6 +1322,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Distinguir los apoyos bajo la Curia · lámina 1",
+            "url": "https://publicacions.iec.cat/repository/pdf/00000451/00000022.pdf#page=9",
+            "note": "Aranegui, Hernández y López Piñol, 1998, p. 59. Vista exterior del tramo nororiental, distinta de los contrafuertes largos que aparecen debajo en la misma lámina."
+          },
           {
             "label": "Distinguir las dos piezas a los lados de los peldaños · foto 663",
             "url": "https://www.recorriendoeuropa.es/2026/06/castillo-de-sagunto-sagunto-valencia.html",

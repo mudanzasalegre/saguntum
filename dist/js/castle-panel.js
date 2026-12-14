@@ -57,6 +57,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
   const exteriorStudy=exteriorPath?'<p class="visit-interior-study"><a href="'+esc(exteriorPath)+'" target="_blank" rel="noopener noreferrer">'+(walkwayStudy?'Mirar la pasarela de Estudiantes en 3D':courtyardStudy?'Ver la anteplaza del antiguo museo en 3D':buttressStudy?'Comparar tres contrafuertes del Foro en 3D' :accessPavingStudy?'Explorar el adoquinado de la subida en 3D':'Comparar las dos señales en 3D')+' <span aria-hidden="true">↗</span></a><br>'+(walkwayStudy?'Rejilla y baranda documentadas en 2025, sin señalar paso ni cota actual.':courtyardStudy?'Lectura de la foto publicada en 1984, sin fijar cotas ni recorrido.':buttressStudy?'Tres muestras a la misma escala. Anchuras y profundidades de la tabla; alzados esquemáticos sin colocar en el mapa.' :accessPavingStudy?'Abanicos, franja recta y borde. Muestra no georreferenciada.':'Placa de 2018 y señal fotografiada en 2025. Sin fijar ubicación ni tamaño.')+'</p>':'';
 
   const constructiveStudies={
+    './assets/visitas/castle/modelos/curia-tres-contrafuertes.html':['Ver los tres contrafuertes bajo la Curia','Dos vistas para seguir los apoyos y su relación con las salas. Sin ruta o remate añadido.'],
     './assets/visitas/castle/modelos/almenara-escalera-baja.html':['Ver en 3D la escalera baja junto al arco','Lectura de los peldaños visibles en 2014. Sin medidas ni acceso comprobado.'],
     './assets/visitas/castle/modelos/foro-refuerzo-noroeste.html':['Ver en 3D el refuerzo de la esquina del Foro','Cuatro resaltes bajos y el giro del muro alto. Es un estudio local, no una cota ni un paso.'],
     './assets/visitas/castle/modelos/foro-ladera-restos-racons.html':['Ver en 3D los muros bajos de la ladera','Dos alineaciones y el paño del fondo. Sin medidas, función ni acceso comprobados.'],
@@ -77,7 +78,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
     './assets/visitas/theatre/modelos/galeria-malla-2026.html':['Mirar la galería, la red y la luz en 3D','Tres encuadres de la galería fotografiada en 2026. Puedes ocultar la red para leer la bóveda; no es un recorrido.'],
     './assets/visitas/castle/modelos/dos-mayo-cisterna-roca.html':['Ver la cisterna de Dos de Mayo excavada en la roca','Medidas del inventario, capa de cal y corte sin fondo. No se sitúa la boca en el mapa.']
   };
-  const constructiveStudy=[gallery?.cornerStudy,gallery?.hillsideStudy,gallery?.historicalPlanStudy,gallery?.archaeologicalStudy,gallery?.constructiveStudyLater,gallery?.constructiveStudyIntermediate,gallery?.constructiveStudy]
+  const constructiveStudy=[gallery?.curiaSupportsStudy,gallery?.cornerStudy,gallery?.hillsideStudy,gallery?.historicalPlanStudy,gallery?.archaeologicalStudy,gallery?.constructiveStudyLater,gallery?.constructiveStudyIntermediate,gallery?.constructiveStudy]
     .filter((path,i,paths)=>typeof path==='string'&&paths.indexOf(path)===i&&Object.hasOwn(constructiveStudies,path))
     .map(path=>'<p class="visit-interior-study"><a href="'+esc(path)+'" target="_blank" rel="noopener noreferrer">'+constructiveStudies[path][0]+' <span aria-hidden="true">↗</span></a><br>'+constructiveStudies[path][1]+'</p>').join('');
   const hydraulicPath='./assets/visitas/castle/modelos/tres-pouets.html';
