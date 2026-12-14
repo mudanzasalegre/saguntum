@@ -4925,6 +4925,15 @@
             "teatro-lapida-numancia-2020"
           ],
           "confidence": "documented"
+        },
+        {
+          "title": "El Teatro en Eurovisión",
+          "text": "En 2023, la BBC rodó aquí la presentación de Blanca Paloma. En Sagunto se grabó el vídeo que precedía a la actuación; la actuación del festival tuvo lugar en Liverpool.",
+          "sourceIds": [
+            "teatro-rodaje-2023-film-office",
+            "teatro-rodaje-2023-rtve"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Vuelve a la vista completa y compara cómo la cubierta de la escena y la cávea abierta delimitan el recinto. Puedes regresar libremente a cualquier parada.",
@@ -4941,7 +4950,9 @@
         "teatro-rodrigo-archivo-1977",
         "teatro-lira-saguntina-1989",
         "teatro-lapida-numancia-2020",
-        "teatro-anales-numancia-1951"
+        "teatro-anales-numancia-1951",
+        "teatro-rodaje-2023-film-office",
+        "teatro-rodaje-2023-rtve"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -5042,6 +5053,16 @@
             "label": "Concert de Festes de la Lira Saguntina · 18 de julio de 2026",
             "url": "https://lirasaguntina.org/agenda/concert-de-festes-al-teatre-roma-de-sagunt/",
             "note": "Programa público de la Banda Simfònica, con Daniel Olmos Herrero. El repertorio anunciado cerraba con el Himne a Sagunt y el Himne Regional. Continúa el hilo del concierto documentado de 1989."
+          },
+          {
+            "label": "La BBC en el Teatro Romano · imágenes del rodaje, 2023",
+            "url": "https://aytosagunto.es/es/actualidad/la-film-office-de-turismo-sagunto-facilito-que-la-bbc-grabara-la-presentacion-de-blanca-paloma-en-el-teatro-romano-de-sagunto/",
+            "note": "Sagunto Film Office. La publicación del 8 de mayo cuenta que se apartaron temporalmente algunos elementos de obra para grabar."
+          },
+          {
+            "label": "Blanca Paloma entre el escenario y las gradas · RTVE",
+            "url": "https://www.rtve.es/play/noticias/20230507/eurovision-blanca-paloma-postal-final-making-of-teatro-sagunto/2444206.shtml",
+            "note": "Reportaje del 7 de mayo de 2023 sobre la presentación. El vídeo se grabó en Sagunto; la actuación fue en Liverpool."
           }
         ]
       }
@@ -5256,6 +5277,18 @@
       "text": "Un nuevo estudio examina elementos decorativos del Museo de Sagunto y revisa su posible posición en la arquitectura escénica.",
       "sourceIds": [
         "teatro-decoracion-2022"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
+      "id": "rodaje-bbc-2023",
+      "date": "2023",
+      "title": "El Teatro en la presentación de Eurovisión",
+      "text": "La BBC filma en el Teatro Romano la presentación de Blanca Paloma. Es la pieza previa a su actuación en Liverpool, no un concierto del festival celebrado en Sagunto.",
+      "sourceIds": [
+        "teatro-rodaje-2023-film-office",
+        "teatro-rodaje-2023-rtve"
       ],
       "period": "contemporary",
       "confidence": "documented"
@@ -6103,6 +6136,28 @@
       "locator": "p. 53 impresa · «Honores y distinciones»",
       "accessed": "2026-12-12",
       "note": "La crónica transcribe la inscripción fechada en 1951 y recoge el homenaje municipal. Su referencia al castillo no identifica el punto exacto del teatro que muestra la fotografía de 2020."
+    },
+    {
+      "id": "teatro-rodaje-2023-film-office",
+      "title": "La BBC rueda en el Teatro Romano la presentación de Blanca Paloma",
+      "author": "Ajuntament de Sagunt · Sagunto Film Office",
+      "url": "https://aytosagunto.es/es/actualidad/la-film-office-de-turismo-sagunto-facilito-que-la-bbc-grabara-la-presentacion-de-blanca-paloma-en-el-teatro-romano-de-sagunto/",
+      "type": "documentación municipal del rodaje",
+      "year": 2023,
+      "locator": "8 de mayo de 2023; publicación con imágenes.",
+      "note": "Identifica el rodaje en Sagunto y la retirada temporal de algunos elementos de obras. Las imágenes no acreditan el mobiliario permanente, los accesos ni las dimensiones del modelo. Sólo enlace.",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "teatro-rodaje-2023-rtve",
+      "title": "La presentación de Blanca Paloma en Eurovisión 2023",
+      "author": "Marina Segovia · RTVE",
+      "url": "https://www.rtve.es/play/noticias/20230507/eurovision-blanca-paloma-postal-final-making-of-teatro-sagunto/2444206.shtml",
+      "type": "crónica audiovisual",
+      "year": 2023,
+      "locator": "7 de mayo de 2023; apartado sobre la postal de presentación.",
+      "note": "Distingue los planos rodados en el centro y las gradas del Teatro Romano de la actuación en Liverpool. Sólo enlace, sin copiar fotos ni fotogramas.",
+      "accessed": "2026-12-14"
     },
     {
       "id": "teatro-gradas-orchestra-2011-joanbanjo",
