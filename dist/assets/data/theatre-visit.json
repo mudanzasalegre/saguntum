@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-cierre-retorno-museo-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del estudio histórico",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-cierre-retorno-museo.md",
+            "alt": "Antes y después de la verja anterior a la reforma: baja un murete desde el pilar hacia el antiguo museo y aparece un zócalo opaco bajo los barrotes.",
+            "caption": "La vista «Lado del museo» distingue el murete del muro en cuesta del lado contrario. Es un detalle separado del terreno del Atlas, no un acceso reconstruido."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-museo-panel-central-visores.webp",
             "width": 1240,
             "height": 694,

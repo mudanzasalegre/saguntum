@@ -60,7 +60,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
     './assets/visitas/theatre/modelos/teatro-fotograma-1988.html':['Orientarse en el fotograma de 1988','Tres referencias para comparar la maqueta con la toma de septiembre: museo, tarima y cávea.'],
     './assets/visitas/castle/modelos/tres-pouets-muralla.html':['Ver la esquina de Els Tres Pouets en 3D','Dos caras del tramo ibérico fotografiado en 2019. Estudio local, sin reconstruir lo que no se ve.'],
     './assets/visitas/castle/modelos/estudiantes-cisterna-fonda.html':['Explorar la cisterna fonda de Estudiantes en 3D','Corte y bóveda documentados. Es un depósito distinto del Llavaner; no se abre un acceso.'],
-    './assets/visitas/theatre/modelos/cierre-vial-preobra.html':['Ver en 3D la verja y el muro junto al vial','Dos vistas del cierre anterior a la reforma. Sin cotas ni recorrido.'],
+    './assets/visitas/theatre/modelos/cierre-vial-preobra.html':['Ver en 3D la verja y el muro junto al vial','Vistas del cierre anterior a la reforma. Sin cotas ni recorrido.'],
     './assets/visitas/castle/modelos/telegrafo-ciudadela-linea.html':['Abrir el mapa de la línea del telégrafo','Rumbos a Almenara y a la posición propuesta de Puig. No es un recorrido ni un mapa de visibilidad.'],
     './assets/visitas/castle/modelos/foro-pino-graderio-2021.html':['Ver el graderío bajo el pino en 3D','Mirador intermedio de 2021: piedra recuperada junto a las traviesas de madera.'],
     './assets/visitas/castle/modelos/foro-huellas-simancas.html':['Explorar dos huellas de la excavación de Plaza de Armas','Planta y relieve gráfico: la forma circular D y el sector O del plano histórico.'],
