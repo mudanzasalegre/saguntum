@@ -3636,6 +3636,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/acceso-castell-barandilla-visores.webp",
+            "author": "Saguntum · Atlas vivo",
+            "width": 1240,
+            "height": 694,
+            "dateLabel": "Subida oriental · la barandilla rojiza del antiguo acceso",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-acceso-castell-barandilla.md",
+            "alt": "Comparativa del borde del acceso bajo de Castell. En lugar de un muro macizo alto se ve el zócalo de piedra, los postes, los anclajes y los barrotes rojizos.",
+            "caption": "Se distingue la barandilla del tramo documentado desde 2017, sobre el lado del Teatro. El trazado y las cotas del vial no cambian. No se fija su extensión actual."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-reja-alta-dintel-visores.webp",
             "width": 1240,
             "height": 694,

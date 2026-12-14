@@ -225,6 +225,7 @@ function edgePolygon(a,b,w){const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz),
 export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,heightAt,base}){
  if(!batch||typeof key!=='function'||typeof localWorld!=='function'||typeof toLocal!=='function'||typeof heightAt!=='function'||!Number.isFinite(base))throw new TypeError('Theatre environs require a batch and the registered theatre frame.');
  const componentKinds={
+  'entorno-castell-barandilla':'furniture',
   'entorno-accesos':'paths','entorno-contencion':'walls','entorno-roca':'natural',
   'entorno-arbolado':'vegetation','entorno-matorral':'vegetation',
   'entorno-arco-04b':'walls','entorno-arco-04b-verja':'furniture','entorno-pasarela-trasera-b':'paths','entorno-pasarela-trasera-b-defensas':'furniture','entorno-murete-04a':'walls','entorno-pasarela-trasera-a':'paths','entorno-pasarela-trasera-a-defensas':'furniture','entorno-pasarela-oeste':'paths','entorno-pasarela-oeste-defensas':'furniture','entorno-pasarela-oeste-escalera':'paths'
@@ -654,6 +655,45 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
  }
  // Only separately mapped external retaining lines are included. Their tops
  // follow the existing slope; all unrecorded wall dimensions are estimates.
+
+ // The municipality's views in both directions (2017), contrasted with
+ // Molina Soria fig. 74, distinguish a brick-red open rail and small
+ // dark anchors on the theatre side; do not extend it to the upper lane.
+ const castRail={id:'entorno-castell-barandilla',edgeId:'1419279909',segmentIndices:[2,3,4],curb:.17,height:.91,measured:false,physicalAccess:false};
+ const railPos=[];
+ function castellRail(p,q,tieStart){
+  const [dx,dz]=[q[0]-p[0],q[1]-p[1]],l=Math.hypot(dx,dz),nx=-dz/l,nz=dx/l;
+  const get=(s,o,h)=>{const a=s/l,x=p[0]+a*dx+o*nx,z=p[1]+a*dz+o*nz;
+   return [x,THREE.MathUtils.lerp(ground(...p),ground(...q),a)+castRail.curb+h,z];};
+  function block(arr,a,b,u,v,lo,hi){
+   const f0=get(a,u,lo),f1=get(b,u,lo),f2=get(b,u,hi),f3=get(a,u,hi);
+   const t0=get(a,v,lo),t1=get(b,v,lo),t2=get(b,v,hi),t3=get(a,v,hi);
+   quad(arr,f0,f1,f2,f3);quad(arr,t1,t0,t3,t2);quad(arr,f3,f2,t2,t3);
+   quad(arr,f0,t0,t1,f1);quad(arr,f0,f3,t3,t0);quad(arr,f1,t1,t2,f2);
+  }
+  const rail=[],foot=[],cap=[];
+  block(cap,0,l,-.237,.237,-.031,0.008);
+  block(rail,0,l,-.030,.030,.855,.91);
+  block(rail,0,l,-.026,.026,.072,.113);
+  const heightCount=Math.max(2,Math.round(l/.115));
+  for(let i=1;i<heightCount;i++){
+   const t=l*i/heightCount;block(rail,t-.010,t+.010,-.011,.011,.10,.863);
+  }
+  const bays=Math.max(1,Math.round(l/1.26));
+  for(let i=tieStart?0:1;i<=bays;i++){
+   const t=Math.min(l-.027,Math.max(.027,l*i/bays));
+   block(rail,t-.024,t+.024,-.017,.017,0,.892);
+   block(foot,t-.09,t+.09,-.052,.216,.009,.031);
+   const A=get(t-.034,.18,.029),B=get(t-.034,.024,.153),C=get(t-.034,.024,.026);
+   const D=get(t+.034,.18,.029),E=get(t+.034,.024,.153),F=get(t+.034,.024,.026);
+   foot.push(...A,...C,...B,...D,...E,...F);quad(foot,A,B,E,D);
+  }
+  raw(castRail.id,'contemporary','metal',rail,.92);
+  raw(castRail.id,'contemporary','rail',foot,.68);
+  raw(castRail.id,'contemporary','limestone',cap,.90);
+  railPos.push({p,q,length:l,relativeHeight:castRail.height});
+ }
+
  for(const wall of WALLS){
   const item={id:wall.id,interpretedHeightM:wall.height,interpretedWidthM:wall.width,segments:0,clippedSegments:0};
   for(let i=1;i<wall.points.length;i++){
@@ -661,7 +701,9 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
    for(let j=0;j<n;j++){
     const p=[a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n],q=[a[0]+(b[0]-a[0])*(j+1)/n,a[1]+(b[1]-a[1])*(j+1)/n],outline=edgePolygon(p,q,wall.width);
     if(!outline.every(v=>architectureClear(...v,.6))){item.clippedSegments++;continue;}
-    const v=[],top=outline.map(([x,z])=>[x,ground(x,z)+wall.height,z]);quad(v,...top);
+    const railing=wall.id===castRail.edgeId&&castRail.segmentIndices.includes(i);
+    const v=[],top=outline.map(([x,z])=>[x,ground(x,z)+(railing?castRail.curb:wall.height),z]);quad(v,...top);
+    if(railing)castellRail(p,q,i===castRail.segmentIndices[0]&&j===0);
     for(let e=0;e<4;e++){const A=top[e],B=top[(e+1)%4];quad(v,A,[A[0],ground(A[0],A[2])-.28,A[2]],[B[0],ground(B[0],B[2])-.28,B[2]],B);}
     raw('entorno-contencion','mixed','masonry',v,.83+noise(i*23+j)*.11);solidPolygons.push(worldPolygon(outline));item.segments++;
    }
@@ -669,6 +711,7 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   qa.walls.push(item);plan('entorno-muro-'+wall.id,wall.points,'wall','mixed',false);
  }
 
+ qa.castellRailing={...castRail,parts:railPos};
  const crownGeometry=new THREE.IcosahedronGeometry(1,2),trunkGeometry=new THREE.CylinderGeometry(.68,1,1,8),cypressGeometry=new THREE.SphereGeometry(1,10,9);
  for(const [i,spec]of CANOPIES.entries()){
   const[x,z,h,r,form]=spec;
@@ -710,6 +753,10 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
    if(!mesh.isMesh||!componentKinds[mesh.userData.component])return;
    const k=key(mesh.userData.component,mesh.userData.period,mesh.userData.materialKind),items=ranges.get(k),attr=mesh.geometry.attributes.position;
    if(!items||!attr)return;
+   if(mesh.userData.component===castRail.id&&mesh.userData.materialKind==='metal'&&mesh.material?.color){
+    mesh.material.color.set('#91534a');
+    mesh.userData.baseColor?.copy(mesh.material.color);
+   }
    let snapshot=snapshots.get(mesh.geometry);
    if(!snapshot){const originals=attr.array.slice(),oldGround=new Float64Array(attr.count);for(let i=0;i<attr.count;i++)oldGround[i]=ground(originals[i*3],originals[i*3+2]);snapshot={originals,oldGround};snapshots.set(mesh.geometry,snapshot);}
    attr.array.set(snapshot.originals);
