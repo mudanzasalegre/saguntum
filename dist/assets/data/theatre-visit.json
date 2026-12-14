@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-arco-exterior-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo anterior a 1990",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-aditus-este-arco-exterior.md",
+            "alt": "Comparación del arco exterior del aditus este. La coronación que antes era recta ahora sube suavemente y cae en un perfil irregular sobre el vano menor.",
+            "caption": "La sección C y la foto de Almagro permiten separar el perfil más bajo del arco exterior del frente alto. Se conservan el paso dibujado, las dovelas y la jamba."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-coronacion-visores.webp",
             "width": 1240,
             "height": 694,
@@ -826,6 +837,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-arco-exterior-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo anterior a 1990",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-aditus-este-arco-exterior.md",
+            "alt": "Comparación del arco exterior del aditus este. La coronación que antes era recta ahora sube suavemente y cae en un perfil irregular sobre el vano menor.",
+            "caption": "La sección C y la foto de Almagro permiten separar el perfil más bajo del arco exterior del frente alto. Se conservan el paso dibujado, las dovelas y la jamba."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-coronacion-visores.webp",

@@ -32,6 +32,16 @@ export const LEGACY_EAST_INNER_CROWN=Object.freeze([
  [-25.21,7.19],[-24.81,6.65],[-24.41,6.34],[-23.28,5.51]
 ].map(Object.freeze));
 
+// Outer eastern entrance in section C, confirmed by its separate
+// silhouette in plate VI. The far join is hidden by the higher front:
+// carry the last visible line only to the existing model junction.
+export const LEGACY_EAST_OUTER_CROWN=Object.freeze([
+ [-41.70,10.06],[-41.43,10.45],[-40.88,10.76],[-40.45,11.05],
+ [-39.78,11.16],[-38.88,11.27],[-38.27,11.58],[-37.82,11.70],
+ [-37.46,12.00],[-37.02,12.00],[-36.65,11.80],[-36.04,11.62],
+ [-35.42,11.62],[-34.52,11.62]
+].map(Object.freeze));
+
 function mortarTexture(){
  if(typeof document==='undefined')return null;
  const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
@@ -293,14 +303,12 @@ export function createPreReformTheatrePortals(){
     const [x,y]=LEGACY_WEST_FRONT_PROFILE[j];
     path.lineTo(x,y);
    }
-  }else if(p.id==='lado de x negativo · interior'){
-   for(let j=LEGACY_EAST_INNER_CROWN.length-1;j>=0;j--){
-    const [x,y]=LEGACY_EAST_INNER_CROWN[j];
+  }else{
+   const crown=p.id==='lado de x negativo · interior'?LEGACY_EAST_INNER_CROWN:LEGACY_EAST_OUTER_CROWN;
+   for(let j=crown.length-1;j>=0;j--){
+    const [x,y]=crown[j];
     path.lineTo(x,y);
    }
-  }else{
-   path.lineTo(r,p.crown-.92);path.lineTo(r-.92,p.crown-.92);path.lineTo(r-1.42,p.crown);
-   path.lineTo(l+1.15,p.crown-.22);path.lineTo(l+.55,p.crown-.78);path.lineTo(l,p.crown-1.38);
   }
   path.closePath();
   if(n){
