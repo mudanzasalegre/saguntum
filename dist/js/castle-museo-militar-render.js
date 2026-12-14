@@ -45,7 +45,7 @@ export function makeMuseumEastCoat(THREE){
  tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.anisotropy=4;tex.needsUpdate=true;
  return tex;
 }
-export function batchMuseumEastCoat(THREE,batch,key,points,{cross,dMin,dMax,yMin,yMax},tint){
+export function batchMuseumWallCoat(THREE,batch,key,points,{cross,dMin,dMax,yMin,yMax},tint){
  const g=new THREE.BufferGeometry(),uv=[];
  for(let i=0;i<points.length;i+=3){
   const u=(dMax-cross({x:points[i],z:points[i+2]}))/(dMax-dMin);
@@ -100,4 +100,31 @@ export function batchMuseumShaft(THREE,batch,key,x,y,z,rt,rb,h,segments,column){
  for(let i=0;i<uv.count;i++)uv.setX(i,(column+margin+uv.getX(i)*(1-2*margin))/m);
  g.setAttribute('castleSurfaceUv',uv);
  batch.geometry(key,g,new THREE.Matrix4().makeTranslation(x,y,z),.91);g.dispose();
+}
+
+
+// The sheltered porch wall is warmer than the east gable. Delso 2015
+// and Toñico5 2022 show a fairly continuous finish with eroded edges.
+export const MUSEUM_PORCH_WALL=Object.freeze({
+ key:'museum-portico-wall',repeat:Object.freeze([1,1]),color:'#fffdf8',bump:.010
+});
+export function makeMuseumPorchWall(THREE){
+ const W=512,H=256,data=new Uint8Array(W*H*4);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const u=(x+.5)/W,v=(y+.5)/H;
+  const wash=noise(u,v,6,68),erosion=noise(u,v,22,17),dust=hash(x,y,36);
+  const patches=noise(u,v,13,9),edge=1-blend(Math.min(u,1-u)/.15);
+  const base=(1-blend(v/.26))*(.25+.24*Math.sin(u*19)+.2*wash);
+  const exposed=blend((edge*.24+base*.56+patches*.68+erosion*.43-.24)/.28);
+  const streak=12*noise(u*2.7,v*.34,14,140)*blend((.97-v)*2.1);
+  const shade=17*wash+17*patches+13*erosion+10*dust+streak;
+  const i=(y*W+x)*4;
+  for(let k=0;k<3;k++)data[i+k]=Math.max(0,Math.min(255,Math.round([177,151,117][k]+shade+([-37,-31,-17][k]+[59,50,32][k]*blend((patches+.01)*5))*exposed)));
+  data[i+3]=255;
+ }
+ const tex=new THREE.DataTexture(data,W,H,THREE.RGBAFormat);
+ tex.name='Museo Militar: acabado de la pared del pórtico';
+ tex.colorSpace=THREE.SRGBColorSpace;tex.magFilter=THREE.LinearFilter;
+ tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.anisotropy=4;tex.needsUpdate=true;
+ return tex;
 }

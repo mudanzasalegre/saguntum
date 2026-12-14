@@ -397,6 +397,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/museo-militar-muro-portico-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-museo-militar-muro-portico.md",
+            "alt": "Dos vistas iguales del pórtico del Museo Militar. La pared posterior cambia de grandes bloques aparentes a un acabado ocre continuo y erosionado, con las tres rejas conservadas.",
+            "caption": "La pared al fondo del pórtico muestra un acabado continuo de tono cálido. Se conservan el retranqueo y las rejas de los tres cierres."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/museo-militar-fustes-visores.webp",
             "width": 1240,
             "height": 694,

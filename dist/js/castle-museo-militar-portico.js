@@ -1,4 +1,4 @@
-import {MUSEUM_EAST_COAT,batchMuseumEastCoat,MUSEUM_SHAFT_FINISH,batchMuseumShaft} from './castle-museo-militar-render.js';
+import {MUSEUM_EAST_COAT,batchMuseumWallCoat,MUSEUM_SHAFT_FINISH,batchMuseumShaft,MUSEUM_PORCH_WALL} from './castle-museo-militar-render.js';
 // Museo Histórico-Militar, plaza de Armas. The model preserves the mapped
 // outer footprint (OSM 82897960). The front lip and split in the roof were
 // distinguished in the 2025 ICV orthophoto; columns are visible in 2014/2020
@@ -95,7 +95,7 @@ export function buildMilitaryMuseumPortico({THREE,batch,keyFor,project,heightAt,
    }
    if(east)front(iron,mid-.014/len,mid+.014/len,sill,sill,head,head,depth*.50);
   }
-  if(east)batchMuseumEastCoat(THREE,batch,K(MUSEUM_EAST_COAT.key),walls,{cross,dMin:loDepth,dMax:hiDepth,yMin:Math.min(low(a),low(b)),yMax:Math.max(top(a),top(b))},tint);
+  if(east)batchMuseumWallCoat(THREE,batch,K(MUSEUM_EAST_COAT.key),walls,{cross,dMin:loDepth,dMax:hiDepth,yMin:Math.min(low(a),low(b)),yMax:Math.max(top(a),top(b))},tint);
   else batch.raw(K(kind),walls,tint);
   batch.raw(K('ashlar'),cheeks,.76);
   batch.raw(K('gate-timber'),backing,.33);
@@ -164,7 +164,7 @@ export function buildMilitaryMuseumPortico({THREE,batch,keyFor,project,heightAt,
    frontDoors.push({type,lo,hi,sill,head,depth:recess,closed:true,center:P(mid,(sill+head)*.5)});
   }
   field(wall,cursor,u1,below(cursor),below(u1),ceil,ceil);
-  batch.raw(K(kind),wall,tint);
+  batchMuseumWallCoat(THREE,batch,K(MUSEUM_PORCH_WALL.key),wall,{cross:along,dMin:u0,dMax:u1,yMin:Math.min(p0,p1),yMax:ceil},tint);
   batch.raw(K('ashlar'),jamb,.77);
   batch.raw(K('gate-timber'),plate,.52);
   batch.raw(K('metal'),corners,.67);
