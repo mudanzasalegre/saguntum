@@ -1,3 +1,4 @@
+import {appendPorticoAxisBacking} from './theatre-portico-axis.js';
 import {westStageOpenings,appendWestStageReturn} from './theatre-west-stage-return.js';
 import {finishEastGrilleHead} from './theatre-east-grille-head.js';
 import {appendStageStairCheek,appendStageSideTreads} from './theatre-stage-stair-cheeks.js';
@@ -481,6 +482,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   for(const[a,z]of segmentIntervals(a0,a1,upperModern))rubbleArc(b,K('portico','mixed','masonry'),35.22,38.64,16.8,17.2,a,z,881);
   plan('portico',ringPlan(34.55,38.65,a0,a1),'wall','mixed');
  }
+ appendPorticoAxisBacking(b,K);
  for(const[a0,a1]of upperModern){
   for(let row=0;row<4;row++){
    const ri=34.7+row*.975,ro=row===3?38.08:ri+.975,top=17.8+row*.8;
