@@ -1834,7 +1834,8 @@
         "bivaldi-jh4-387",
         "almenara-rotulo-interior-2022",
         "almenara-oblicua-2017-burchell",
-        "almenara-entrante-lateral-2020-2022"
+        "almenara-entrante-lateral-2020-2022",
+        "almenara-escalera-baja-2014"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -1846,7 +1847,19 @@
       "readingMinutes": 2,
       "gallery": {
         "variant": "phototheque-v1",
+        "constructiveStudy": "./assets/visitas/castle/modelos/almenara-escalera-baja.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-escalera-baja-lectura.webp",
+            "author": "Saguntum · Atlas vivo",
+            "width": 1240,
+            "height": 694,
+            "dateLabel": "Almenara · escalera baja al lado del arco",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-escalera-baja.md",
+            "alt": "Dos vistas del estudio de ocho peldaños visibles junto al muro lateral del arco bajo; el pie queda cortado.",
+            "caption": "Reconstrucción de lectura a partir de la toma de 2014. El arco sólo sitúa el tramo. No es la escalera superior ni el adarve norte; no se ha atribuido acceso."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/almenara-esquina-clara-visores.webp",
@@ -1991,6 +2004,11 @@
             "label": "Situar el revoco junto al arco bajo · vista abierta",
             "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-1.jpg",
             "note": "SEGIPSA, publicada en 2025. El conjunto sitúa la placa en el reverso de Almenara; no está en la portada apuntada de Armas."
+          },
+          {
+            "label": "La escalera baja junto al arco · fotografía de 2014",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_Almenara_03.jpg",
+            "note": "Mike1979 Russia. La vista oblicua desde la plaza muestra el tramo corto, con el arranque fuera de encuadre. Distinto del adarve norte."
           },
           {
             "label": "Ver la abertura redonda en el lateral sur",
@@ -6544,6 +6562,17 @@
       "locator": "29 de julio de 2014 · CC BY-SA 3.0",
       "note": "La cara de Armas antes de la intervención de 2017: se distinguen los dos óculos, el perfil superior y el arco al fondo del paso. No muestra la otra cara del portal. Reducción y conversión a WebP, sin recorte. Misma licencia.",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "almenara-escalera-baja-2014",
+      "title": "Vista oblicua del arco bajo y la escalera contigua",
+      "author": "Mike1979 Russia / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_Almenara_03.jpg",
+      "type": "fotografía de autor",
+      "year": 2014,
+      "locator": "29 de julio de 2014 · foto 03 de la Puerta de Almenara",
+      "note": "Se distinguen ocho cantos de peldaño y el encuentro con el muro lateral. El encuadre corta el pie. La imagen no acredita medidas, el remate inferior ni el uso posterior a la intervención. Sólo enlace.",
+      "accessed": "2026-12-14"
     },
     {
       "id": "icv-valencia-rgb-2025",

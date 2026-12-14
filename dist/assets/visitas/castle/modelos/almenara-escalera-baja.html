@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La escalera baja de Almenara · Saguntum</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#142b31;color:#f5e8ce;font:1rem/1.53 system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,2.4rem)}
+h1{line-height:1.13;font-size:clamp(1.7rem,6vw,2.6rem);margin:.35rem 0 1rem}
+p{max-width:66ch;margin:.65rem 0}img{display:block;width:100%;height:auto}
+button{font:inherit;background:#203d40;border:1px solid #75908d;color:#f5e8ce;border-radius:.35rem;padding:.5rem .85rem;margin:.25rem .25rem .3rem 0;cursor:pointer}
+button[aria-pressed=true]{background:#e5c383;color:#183037;border-color:#e5c383}
+button:focus-visible,a:focus-visible{outline:2px solid #edc483;outline-offset:3px}
+a{color:#b4e2d5}.muted{color:#b8c6ba}strong{color:#eacb91}
+#visor{height:clamp(300px,52vh,485px);background:#253a3a;border:1px solid #587570;border-radius:.4rem;overflow:hidden}
+#visor canvas{display:block;width:100%;height:100%}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5rem;margin:.8rem 0}
+dl div{padding:.75rem;border:1px solid #547473;border-radius:.3rem}
+dt{font-weight:bold;color:#edce95}dd{margin:0;color:#e5dfcb}
+</style></head>
+<body><main>
+<p class="muted">CASTILLO DE SAGUNTO · PUERTA DE ALMENARA</p>
+<h1>La escalera baja de Almenara</h1>
+<p>A la derecha del arco bajo, en el lado de la plaza de Almenara, hay un tramo de escalera pegado al muro. La foto de 2014 deja ver <strong>ocho cantos de peldaño</strong>; el pie queda cortado.</p>
+<div id="controls" hidden aria-label="Controles del estudio">
+ <button type="button" data-frame="front" aria-pressed="true">Desde la plaza</button>
+ <button type="button" data-frame="oblique" aria-pressed="false">Vista oblicua</button>
+</div>
+<div id="visor" role="img" aria-label="Estudio de los peldaños visibles en 2014" hidden></div>
+<p id="reading" role="status" hidden></p>
+<img id="fallback" src="../fotos/almenara-escalera-baja-lectura.webp" width="1240" height="694" alt="Dos vistas del tramo bajo junto al arco. El fondo limita el detalle, no representa la plaza completa.">
+<p class="muted">Es una aproximación visual, no un levantamiento. El arranque, la continuación superior y el uso del paso quedan sin confirmar. No confundir este tramo con los peldaños altos de la puerta ni con la escalera larga del adarve norte.</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_Almenara_03.jpg" target="_blank" rel="noopener noreferrer">Fotografía original, 29 de julio de 2014</a> · <a href="https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-1.jpg" target="_blank" rel="noopener noreferrer">Vista de SEGIPSA, publicada en 2025</a></p>
+</main>
+<script type="module">
+const visor=document.querySelector('#visor'),controls=document.querySelector('#controls'),reading=document.querySelector('#reading'),fallback=document.querySelector('#fallback');
+if(new URLSearchParams(location.search).get('vista')!=='plana'){
+ try{
+  const [T,{stepStudy}]=await Promise.all([import('../../../vendor/three.module.js'),import('./almenara-escalera-baja.js')]);
+  const r=new T.WebGLRenderer({antialias:true});
+  r.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
+  const scene=new T.Scene();scene.background=new T.Color('#253a3a');
+  const sun=new T.DirectionalLight('#fff0d6',2.2);sun.position.set(-5,9,10);
+  scene.add(new T.HemisphereLight('#f0ead8','#433e35',2.05),sun,stepStudy());
+  const c=new T.OrthographicCamera(-7,7,5,-5,.1,65);
+  const frames={
+   front:{eye:[1.2,2.4,8],at:[-.61,1.86,-1.19],width:4.85,height:4.02,alt:'Escalera corta y arco bajo desde la plaza.',note:'Ocho cantos se distinguen en la vista oblicua de 2014. El arco bajo aparece a su izquierda.'},
+   oblique:{eye:[-4.1,3.8,5.1],at:[-.49,1.81,-1.1],width:4.8,height:4.10,alt:'Escalera baja y muro que la acompaña, en vista oblicua.',note:'El tramo sube pegado al muro. El corte del dibujo deja fuera lo que no se puede medir ni ver en la foto.'}
+  };
+  let frame='front';
+  const draw=()=>{
+   const p=frames[frame],ratio=Math.max(.2,visor.clientWidth/Math.max(1,visor.clientHeight)),dy=Math.max(p.height,p.width/ratio),dx=dy*ratio;
+   Object.assign(c,{left:-dx/2,right:dx/2,top:dy/2,bottom:-dy/2});c.position.set(...p.eye);
+   c.lookAt(...p.at);c.updateProjectionMatrix();
+   r.setSize(visor.clientWidth,visor.clientHeight,false);r.render(scene,c);
+   visor.setAttribute('aria-label',p.alt);reading.textContent=p.note;
+   for(const b of controls.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.frame===frame));
+   visor.dataset.frame=frame;
+  };
+  visor.append(r.domElement);visor.hidden=false;controls.hidden=false;reading.hidden=false;draw();fallback.hidden=true;
+  const observer=new ResizeObserver(draw);observer.observe(visor);
+  controls.addEventListener('click',e=>{const f=e.target.closest('button')?.dataset.frame;if(Object.hasOwn(frames,f)){frame=f;draw();}});
+  r.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();observer.disconnect();visor.hidden=true;controls.hidden=true;reading.hidden=true;fallback.hidden=false;});
+ }catch{visor.hidden=true;controls.hidden=true;reading.hidden=true;fallback.hidden=false;}
+}
+</script>
+</body></html>
