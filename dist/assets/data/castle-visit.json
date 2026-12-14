@@ -685,7 +685,19 @@
         "variant": "phototheque-v1",
         "constructiveStudyLater": "./assets/visitas/castle/modelos/foro-mirador-alto-2021.html",
         "constructiveStudyIntermediate": "./assets/visitas/castle/modelos/foro-pino-graderio-2021.html",
+        "archaeologicalStudy": "./assets/visitas/castle/modelos/foro-templete-bronces.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/foro-templete-bronces-visores.webp",
+            "width": 1240,
+            "height": 760,
+            "author": "Saguntum · Atlas vivo, a partir de las plantas de Aranegui y Pañego",
+            "dateLabel": "Estudio propio · diciembre de 2026",
+            "url": "https://revistas.um.es/car/article/download/68051/125201/526121#page=11",
+            "alt": "Base cuadrada interpretada como templete, con un muro interior que delimita dos ambientes. En la planta se indica el lado de 7,50 metros.",
+            "caption": "El posible templete donde aparecieron trece bronces es una construcción distinta del templo republicano de la plaza de Armas. Aquí se muestran sólo la base y su división."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/foro-pino-graderio-2021-visores.webp",
@@ -857,6 +869,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el templete en el plano de excavación y los bronces en la lámina siguiente",
+            "url": "https://revistas.um.es/car/article/download/68051/125201/526121#page=11",
+            "note": "Carmen Aranegui Gascó, fig. 13, p. 77; fig. 14, p. 78. La planta identifica restos, no sus alturas. Las piezas no se colocan en el modelo como si se conociera su posición."
+          },
           {
             "label": "Ver el graderío y el paso de madera durante la obra",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2023/07/8-PUESTA-EN-VALOR-DE-LAS-CONSTRUCCIONES-IBERO-ROMANAS-AL-FORO-arse-55.pdf#page=10",
