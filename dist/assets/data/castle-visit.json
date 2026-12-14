@@ -3976,6 +3976,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+            {
+              "kind": "diagram",
+              "src": "./assets/visitas/castle/fotos/estudiantes-tapia-exterior-visores.webp",
+              "width": 1240,
+              "height": 755,
+              "author": "Saguntum · Atlas vivo",
+              "dateLabel": "Diciembre de 2026 · comparación del modelo",
+              "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-estudiantes-tapia-exterior.md",
+              "alt": "Comparativa de un paño de la muralla de Estudiantes: el zócalo tiene piedra irregular y arriba se distinguen bandas oscuras con pequeñas marcas.",
+              "caption": "Un solo tramo exterior bajo Estudiantes. Se distingue el zócalo de mampostería del paño alto, con franjas y marcas de pequeño tamaño. No se perfora el muro ni se altera la planta."
+            },
           {
             "src": "./assets/visitas/castle/fotos/estudiantes-pasarela-2025-visores.webp",
             "width": 1180,
@@ -4158,6 +4169,11 @@
           }
         ],
         "archiveLinks": [
+            {
+              "label": "Mirar el paño exterior desde la ladera · noviembre de 2016",
+              "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDEqqDw3wE&viewpoint=39.6763763%2C-0.27943&heading=192&pitch=7",
+              "note": "ERV Fotos, panorama «Cementeri Jueu». La toma muestra el detalle del muro por el lado exterior; no documenta el estado actual de las vallas ni el acceso."
+            },
           {
             "label": "La rejilla y la baranda junto a la muralla · CASVA 7, 2025",
             "url": "https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=14",

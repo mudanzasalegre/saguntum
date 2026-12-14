@@ -1,3 +1,4 @@
+import {EST_TAPIA,isEstudiantesTapiaEdge,appendEstudiantesTapiaFace} from './castle-estudiantes-tapia.js';
 import {addForumLaderaRetaining} from './castle-forum-ladera.js';
 import {FORUM_ROUTE_GRAVEL,FORUM_ROUTE_GRAVEL_TINT,forumRouteGravelApplies,makeForumRouteGravel} from './castle-forum-route-gravel.js';
 import {appendTelegraphNorthSight} from './castle-telegraph-north-sight.js';
@@ -48,6 +49,7 @@ const COLORS={stone:'#c7b99e',ashlar:'#dfd4bd',rubble:'#b6aa90',tapial:'#c3b08a'
  'gate-stone':'#c5b9a3',[MONEDA_PLINTH.key]:MONEDA_PLINTH.colour,[SAN_FERNANDO_TRACK.key]:'#f4f3ef','gate-brick':'#be9576',plaster:'#c9b58b','forum-earth':'#b7a78f','forum-gravel':'#c0b39c','forum-stone':'#d2cbbb','worn-ashlar':'#ded9cd','forum-grey-limestone':'#a8a4a0',
  'east-concrete':'#9b968a','east-recess':'#49483d','east-masonry':'#c3bba8','east-render':'#c5b4a1','almenara-north-render':'#c5b4a1','almenara-east-hall-wall':'#c5b4a1','east-rock':'#bcb7a6','east-earth':'#b9ad94','east-scrub':'#707951','dry-grass':'#a19769'};
 Object.assign(COLORS,{'gallery-floor':'#4c5153','gallery-wall':'#c3b8a4','gallery-arch-render':'#b87354','gallery-ground':'#c3b398','gallery-slab':'#b6afa3','gallery-timber':'#624633','iron':'#4d4841','sign-cream':'#e6e1d0','sign-blue':'#3e677f','gallery-green':'#81918a','panel-clay':'#ac705a','lamp-glaze':'#fff9ee','vault-plaster':'#b8aa94','vault-floor':'#a9977d','blue-limestone':'#969e9c','cut-groove':'#606b68','shelter-grey':'#b5b2a4','shelter-oxide':'#9a7167','refectorio-tapia':'#c39a77','refectorio-ashlar':'#d2bca1'});
+COLORS[EST_TAPIA.key]=EST_TAPIA.color;
 Object.assign(COLORS,{'armas-gate-oxide':'#51352c','armas-gate-rim':'#624736','armas-paving':'#a7a29b','conejera-recess':'#52473b'});
 const PERIOD_COLORS={ancient:'#e1c18b',medieval:'#8ad3ca',modern:'#f0b192',unknown:'#c0cbc9'};
 const ROMAN_WALL_IDS=new Set(['733215272','733215273','733215274','733215275','733215276','733215277','733215278','733215279','733215280','733215281','733215282','733215283','733215284','733215285','733215286','1199456162','1199456163','1419350908','1419350909','1419350910','1419350911','1419350912','1419350913','1419350914']);
@@ -238,6 +240,7 @@ class CastleBatch{
    const forumGravel=forumRouteGravelApplies(component,kind);
    if(forumGravel&&!textures.has(FORUM_ROUTE_GRAVEL))textures.set(FORUM_ROUTE_GRAVEL,makeForumRouteGravel(THREE));
    const material=new THREE.MeshStandardMaterial({color:forumGravel?FORUM_ROUTE_GRAVEL_TINT:(COLORS[kind]||COLORS.stone),roughness:kind==='gallery-floor'?.49:kind==='metal'?.63:kind==='glass'?.4:.96,metalness:kind==='metal'?.18:0,vertexColors:true,map:textures.get(forumGravel?FORUM_ROUTE_GRAVEL:castleTextureFamily(kind))||null});
+   if(kind===EST_TAPIA.key){material.bumpMap=material.map;material.bumpScale=EST_TAPIA.bump;}
    if(kind===MONEDA_PLINTH.key){material.bumpMap=material.map;material.bumpScale=MONEDA_PLINTH.bump;}
    material.name='Castillo · '+component+' · '+kind;materials.push(material);
    const mesh=new THREE.Mesh(g,material);mesh.name='Castillo · '+component+' · '+kind;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -304,7 +307,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   }
   return outside;
  }
- function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null}={}){
+ function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0}={}){
   for(let k=0;k<line.length-1;k++){
    const a=line[k],b=line[k+1],dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);if(length<.07)continue;
    const nx=-dz/length,nz=dx/length,n=Math.max(1,Math.ceil(length/1.8)),yaw=-Math.atan2(dz,dx);
@@ -322,6 +325,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     const faceTint=.91+noise(seed+j+k*17)*.16;
     const addFace=(side,A,B,C,D)=>{
      if(side===dosMayoFinish)appendDosMayoPaleFace(batch,keyFor(region,component,period,PALER_DOS_MAYO_TAPIA),v,A,B,C,D,faceTint);
+     else if(side===estTapiaSide)appendEstudiantesTapiaFace(THREE,batch,keyFor(region,component,period,EST_TAPIA.key),[A,B,C,D],side>0?ta:tb,side>0?tb:ta,faceTint);
      else quad(v,A,B,C,D);
     };
     addFace(1,p(pa,ha,1,false),p(pb,hb,1,false),p(pb,hb,1,true),p(pa,ha,1,true));
@@ -389,7 +393,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
   wall([a,b],{height,thickness,fabric,crown,topCap:museumCrown,arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
-   dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1])});
+   dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0});
   perimeterArc+=length;
  }
  // Both photographed faces show the gateway rising above its immediate
