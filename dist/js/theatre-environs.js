@@ -365,15 +365,52 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   // The EP.11 upper landing meets the exterior wall. A short metal lip
   // covers our approximate plan registration without creating a corridor.
   box(deck,length,length+.50,-ww*.49,ww*.49,datum+1.635,datum+1.73);
-  for(const u of[.64,1.99,4.0,6.1,8.2,10.3,12.4,14.45]){
-   const d=Math.min(u,length-.07);
-   for(const v of[-.72,.72]){
-    const [x,z]=get(d,v),y0=theatreWestGround(x,z,ground(x,z)+base,base)-base-.55;
-    box(supports,d-.042,d+.042,v-.048,v+.048,y0,datum+rise(d)-.095);
-   }
-   const y=datum+rise(d);
-   box(supports,d-.052,d+.052,-ww*.51,ww*.51,y-.215,y-.082);
+  // CO.03 (zone 08) distinguishes 9 double support axes, edge beams
+  // marked HEB 160 and five closely spaced HEB 100 cross pieces. Positions
+  // below are scaled along our existing deck, not surveyed anchor points.
+  // Keep the terminal interface schematic: the skew at the real wall
+  // is not determined by the rectangular plan envelope in this scene.
+  const primary=[0,1.33,3.70,6.07,8.44,10.81,11.50,13.03,14.52];
+  const secondary=[3.04,4.61,6.18,7.75,9.32];
+  const axis=u=>.18+u/primary.at(-1)*(length-.50);
+  const beamSide=ww/2-.078;
+  const endY=u=>datum+rise(u)-.096;
+  const details={mainFrames:0,crossPieces:0,pipes:0,edgePieces:0};
+  function edgeBeam(a,b,v,y0,y1){
+   const h=.16,f=.013,half=.074,web=.008/2;
+   box(supports,a,b,v-half,v+half,y0-f,y0,y1-f,y1);
+   box(supports,a,b,v-web,v+web,y0-h+f,y0-f,y1-h+f,y1-f);
+   box(supports,a,b,v-half,v+half,y0-h,y0-h+f,y1-h,y1-h+f);
+   details.edgePieces++;
   }
+  for(const [a,b,y,z] of segments)
+   for(const v of [-beamSide,beamSide])edgeBeam(a,b,v,datum+y-.096,datum+z-.096);
+  function cross(u,h,half,f,web){
+   const y=endY(u);
+   box(supports,u-half,u+half,-beamSide,beamSide,y-f,y);
+   box(supports,u-web,u+web,-beamSide,beamSide,y-h+f,y-f);
+   box(supports,u-half,u+half,-beamSide,beamSide,y-h,y-h+f);
+  }
+  function tube(u,v,bottom,top){
+   const R=.05,r=.038,point=(a,h,r)=>P(u+Math.cos(a)*r,v+Math.sin(a)*r,h);
+   for(let i=0;i<10;i++){
+    const a=TAU*i/10,b=TAU*(i+1)/10;
+    quad(supports,point(a,bottom,R),point(a,top,R),point(b,top,R),point(b,bottom,R));
+    quad(supports,point(a,top,R),point(a,top,r),point(b,top,r),point(b,top,R));
+   }
+   details.pipes++;
+  }
+  for(const u of primary.map(axis)){
+   cross(u,.16,.074,.013,.004);details.mainFrames++;
+   for(const v of [-beamSide,beamSide]){
+    const [x,z]=get(u,v);
+    const top=endY(u)-.158;
+    const floor=theatreWestGround(x,z,ground(x,z)+base,base)-base;
+    // Do not infer the form or elevation of a buried foundation.
+    tube(u,v,Math.min(floor-.24,top-.045),top);
+   }
+  }
+  for(const u of secondary.map(axis)){cross(u,.10,.045,.010,.003);details.crossPieces++;}
   // Datum from the same registered model as the west arch; do not rebase this
   // rigid assembly onto the coarser triangle mesh once terrain tessellates.
   const anchor='fixed';
@@ -418,6 +455,7 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   plan('entorno-escalera-oeste-08',[A,C,D,B],'path','contemporary',true);
   qa.westAccess08={label:'Paso exterior oeste · pasarela de la zona 08',low,gate,clearWidth:ww,planLength:14.95,modelLength:length,designRises:sourceRise,designHorizontal:sourceHorizontal,meshGroundDatum:'ICV pre-work MDT and EP.11 relative section, not as-built',connectionCertified:false,
    guardProfile:{source:'EP.11 BB and CO.01 types 1/2 · D06 Planos II pp. 11, 13',dimensions:Z08_GUARD,counts:guardCounts,asBuiltMeasured:false},
+   frameReading:{source:'CO.03 zone 08, D06-II p. 15',projectAxes:primary,secondaryAxes:secondary,layoutScale:'existing deck',asBuiltMeasured:false,...details},
    modelDatum:datum,stoneSteps,lowerSill:[near,far],ends:[0,length].map(u=>({local:get(u,0),deck:datum+rise(u),ground:theatreWestGround(...get(u,0),ground(...get(u,0))+base,base)-base})),slopeReference:'EP.11 Section BB; D01 p46 of PDF for material. No trace of temporary wooden decking.'};
  }
  // Zona 04-A: a narrow consecutive pair of ramps and a level span,

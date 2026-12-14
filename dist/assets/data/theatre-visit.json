@@ -2125,6 +2125,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+            {
+              "kind": "diagram",
+              "src": "./assets/visitas/theatre/fotos/oeste-08-bastidor-visores.webp",
+              "width": 1240,
+              "height": 755,
+              "author": "Saguntum · Atlas vivo",
+              "dateLabel": "Diciembre de 2026 · comparación del modelo",
+              "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-oeste-08-bastidor.md",
+              "alt": "Antes y después bajo la pasarela alta de poniente. El nuevo bastidor tiene largueros de alas, travesaños principales e intermedios y apoyos circulares.",
+              "caption": "Se distingue el bastidor bajo la rejilla según el plano de proyecto. El tablero conserva sus peldaños, descansos y pendiente. La posición de los anclajes y la entrega al muro no son mediciones de obra."
+            },
           {
             "src": "./assets/visitas/theatre/fotos/muro-exterior-2011-joanbanjo.webp",
             "width": 720,
@@ -2167,6 +2178,11 @@
           }
         ],
         "archiveLinks": [
+            {
+              "label": "Ver el esquema de bastidor bajo la rejilla · CO.03, p. 15",
+              "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=zWWxIMrr6WjF1fvYCbnQQHlPfqYXOGNofWNYwUDrmQiC/d4wsQCdTAKbl%2BA%2BsXM9BJbmxDNhpUX3c781lCdq/r%2BEXtChEKU0dXUfMEFdo1C1aXEvq3KHa/AEHgtDrQw0&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=15",
+              "note": "RACONS, septiembre de 2023. La parte inferior de la hoja distingue la pasarela 08 de las traseras 04-A y 04-B. Son planos de ejecución, no un levantamiento de los apoyos instalados."
+            },
           {
             "label": "Ver los tres huecos a la izquierda del eje · Almagro 1979",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
