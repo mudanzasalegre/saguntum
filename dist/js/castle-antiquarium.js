@@ -1,3 +1,5 @@
+import * as THREE from '../assets/vendor/three.core.js';
+import {ANTIQUARIUM_REAR_FABRIC,appendAntiquariumRearFaces} from './antiquarium-rear-fabric.js';
 import {appendAntiquariumPendantLamps} from './antiquarium-pendant-lamps.js';
 import {appendAntiquariumEaveTiles} from './antiquarium-eave-tiles.js';
 import {finishAntiquariumEnd} from './antiquarium-end-finish.js';
@@ -137,8 +139,7 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     box('worn-ashlar',u,2.45,(v0+v1)/2,.34,.20,1.64);
     box('ashlar',u,.89,(v0+v1)/2,.36,.12,1.55,.89);
   }
-  sheet('east-masonry',[0,0,depth(0)-.21],[length,0,depth(length)-.21],
-    [length,roofY(depth(length)),depth(length)-.21],[0,roofY(depth(0)),depth(0)-.21],.87);
+  appendAntiquariumRearFaces({THREE,batch,insideKey:key(ANTIQUARIUM_REAR_FABRIC.key),outsideKey:key('east-masonry'),point,length,depth,roofY});
 
   const left=-.20,right=length+.18,backL=depth(left)+.06,backR=depth(right)+.06,edge=-.42;
   sheet('tile',[left,roofY(edge)+.12,edge],[right,roofY(edge)+.12,edge],[right,roofY(backR)+.12,backR],[left,roofY(backL)+.12,backL]);

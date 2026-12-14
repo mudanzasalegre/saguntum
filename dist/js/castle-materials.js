@@ -1,3 +1,4 @@
+import {ANTIQUARIUM_REAR_FABRIC,makeAntiquariumRearFabric} from './antiquarium-rear-fabric.js';
 import {MUSEUM_EAST_COAT,makeMuseumEastCoat,MUSEUM_SHAFT_FINISH,makeMuseumShaftFinish,MUSEUM_PORCH_WALL,makeMuseumPorchWall} from './castle-museo-militar-render.js';
 import {EST_TAPIA,makeEstudiantesTapiaTexture} from './castle-estudiantes-tapia.js';
 import {ALMENARA_HALL,HALL_REPEAT,makeAlmenaraHallTexture} from './castle-almenara-east-wall.js';
@@ -17,7 +18,7 @@ export const CASTLE_TEXTURE_METRES={stone:[4.8,3.2],[TELEGRAPH_MASONRY.key]:TELE
  'forum-earth':[5.4,5.4],'forum-gravel':[3.6,3.6],'forum-stone':[3.2,2.4],'worn-ashlar':[2.8,2.8],
  'east-masonry':[3.8,2.7],'east-render':[3.8,3.4],[ALMENARA_RENDER]:ALMENARA_RENDER_REPEAT,[ALMENARA_HALL]:HALL_REPEAT,'east-rock':[4.6,3.0],'east-earth':[4.8,4.8],'east-concrete':[2.8,2.4]};
 
-const galleryPatterns={'gallery-floor':[1.5,1.5], 'gallery-timber':[1.5,2.0], 'gallery-wall':[1.85,1.25], 'gallery-ground':[3.2,3.2], 'gallery-slab':[.90,.90]};
+const galleryPatterns={[ANTIQUARIUM_REAR_FABRIC.key]:ANTIQUARIUM_REAR_FABRIC.repeat,'gallery-floor':[1.5,1.5], 'gallery-timber':[1.5,2.0], 'gallery-wall':[1.85,1.25], 'gallery-ground':[3.2,3.2], 'gallery-slab':[.90,.90]};
 Object.assign(CASTLE_TEXTURE_METRES,galleryPatterns);
 function galleryTexture(kind){
  const size=256,pixels=new Uint8Array(size*size*4);
@@ -152,6 +153,7 @@ function detailedTexture(kind){
 }
 
 export function createCastleTexture(kind){
+ if(kind===ANTIQUARIUM_REAR_FABRIC.key)return makeAntiquariumRearFabric(THREE);
  if(kind===TELEGRAPH_MASONRY.key)return makeTelegraphMasonry(THREE);
  if(kind===ALMENARA_HALL)return makeAlmenaraHallTexture(THREE);
  if(kind===ALMENARA_RENDER)return finishAlmenaraNorthRender(detailedTexture('east-render'));
