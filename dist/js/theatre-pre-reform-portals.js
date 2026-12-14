@@ -91,6 +91,31 @@ function tintEastFaceMarks(c,extent,sx,sy){
  }
 }
 
+// Horizontal trace above the lower opening. The position is a relative
+// reading from Almagro's Plate VI and the pre-reform UV oblique, not a cut
+// in the wall and not a claim about mortar date or structural movement.
+export const LEGACY_EAST_OVERARCH_JOINT=Object.freeze({
+ x0:-30.43,x1:-27.20,y:6.96,width:.115,measured:false
+});
+function tintEastOverarchJoint(ctx,ext,sx,sy){
+ const {x0,x1,y,width}=LEGACY_EAST_OVERARCH_JOINT;
+ const from=Math.floor((x0-ext.x0)*sx),to=Math.ceil((x1-ext.x0)*sx);
+ for(let i=from;i<to;i++){
+  const t=(i-from)/(to-from),u=(i+.5)/sx+ext.x0;
+  const edge=Math.min(1,Math.min(t,1-t)*17);
+  const height=y+.017*Math.sin(u*6.4)+.011*Math.cos(u*14.8);
+  const at=(ext.y1-height)*sy,q=.84+.16*Math.cos(u*25.4);
+  // A thin dark continuous line and small highlights below it, with
+  // enough discontinuity for the existing joints to remain legible.
+  ctx.fillStyle='rgba(81,70,53,'+(.35*edge*q)+')';
+  ctx.fillRect(i,at-.14*width*sy,1,width*sy);
+  ctx.fillStyle='rgba(48,40,31,'+(.40*edge*q)+')';
+  ctx.fillRect(i,at+width*.11*sy,1,width*.34*sy);
+  ctx.fillStyle='rgba(216,204,182,'+(.35*edge*q)+')';
+  ctx.fillRect(i,at+width*.97*sy,1,width*.26*sy);
+ }
+}
+
 function eastFabricTexture(){
  if(typeof document==='undefined')return null;
  const n=1024,canvas=document.createElement('canvas');canvas.width=canvas.height=n;
@@ -126,6 +151,7 @@ function eastFabricTexture(){
   c.fillRect(x,y,1+z*2,.7+rand()*1.7);
  }
  tintEastFaceMarks(c,EAST_FABRIC_EXTENT,sx,sy);
+ tintEastOverarchJoint(c,EAST_FABRIC_EXTENT,sx,sy);
  const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
 }
 

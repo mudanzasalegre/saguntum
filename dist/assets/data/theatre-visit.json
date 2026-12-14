@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-junta-dovelaje-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo anterior a 1990",
+            "alt": "Comparativa del arco interior oriental: una junta fina y oscura atraviesa el paño por encima de las dovelas.",
+            "caption": "El paño oriental muestra una línea horizontal por encima del arco interior. El acabado interpreta su contraste sin abrir una grieta ni atribuirle una función.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-aditus-este-junta-dovelaje.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-marcas-visores.webp",
             "width": 1240,
             "height": 694,
@@ -924,6 +935,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-junta-dovelaje-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo anterior a 1990",
+            "alt": "Comparativa del arco interior oriental: una junta fina y oscura atraviesa el paño por encima de las dovelas.",
+            "caption": "El paño oriental muestra una línea horizontal por encima del arco interior. El acabado interpreta su contraste sin abrir una grieta ni atribuirle una función.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-aditus-este-junta-dovelaje.md"
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-marcas-visores.webp",
