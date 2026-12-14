@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/fletcher-cavea-1955-1959-cronologia.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Guía para leer las fotos de 1955–1959",
+            "alt": "Cronología con dos series de fotografías: el extremo izquierdo antes, durante y después de las obras y el extremo derecho en 1958 y 1959. Las fotografías originales se abren mediante enlaces.",
+            "caption": "Fletcher fotografió los dos extremos desde puntos documentados. Su «izquierda» y «derecha» son las de un espectador sentado. Esta lámina orienta la consulta del archivo; no representa otra reconstrucción del Teatro.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-fletcher-obras-1955-1959.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-junta-dovelaje-visores.webp",
             "width": 1240,
             "height": 694,
@@ -769,6 +780,21 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el mismo extremo en enero de 1956 y julio de 1958",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/61_06_Las_obras_de_restauracion_en_el_Teatro_romano%204.pdf#page=9",
+            "note": "Domingo Fletcher Valls, Arse 4 (1959), p. 14 impresa, figs. 8–9. La «izquierda» es la de quien se sienta en el graderío. El texto y las fotos documentan consolidaciones previas, no la reforma integral de 1990."
+          },
+          {
+            "label": "Ver el otro extremo en marzo de 1958 y mayo de 1959",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/61_06_Las_obras_de_restauracion_en_el_Teatro_romano%204.pdf#page=5",
+            "note": "Figs. 4–5, pp. 10–11 impresas. La fig. 5 vuelve a la zona que muestra la fig. 4. La foto de Montoro en la p. 7 impresa es de 1929, no de esas obras."
+          },
+          {
+            "label": "Consultar la planta de Facundo Roca de 1958",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/72_36_Plano_de_planta_del_teatro_4.pdf",
+            "note": "La firma de la planta dice 1958 y el número de la revista es de 1959. Las dos páginas forman una hoja; no documentan la plataforma de 1970."
+          },
           {
             "label": "Ver el arco interior oriental en el levantamiento de 1979",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20",
@@ -4929,6 +4955,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/fletcher-cavea-1955-1959-cronologia.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Guía para leer las fotos de 1955–1959",
+            "alt": "Cronología con dos series de fotografías: el extremo izquierdo antes, durante y después de las obras y el extremo derecho en 1958 y 1959. Las fotografías originales se abren mediante enlaces.",
+            "caption": "Fletcher fotografió los dos extremos desde puntos documentados. Su «izquierda» y «derecha» son las de un espectador sentado. Esta lámina orienta la consulta del archivo; no representa otra reconstrucción del Teatro.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-fletcher-obras-1955-1959.md"
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/silueta-ciudad-antes-actual.webp",
             "width": 1270,
             "height": 490,
@@ -4953,6 +4990,21 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el mismo extremo en enero de 1956 y julio de 1958",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/61_06_Las_obras_de_restauracion_en_el_Teatro_romano%204.pdf#page=9",
+            "note": "Domingo Fletcher Valls, Arse 4 (1959), p. 14 impresa, figs. 8–9. La «izquierda» es la de quien se sienta en el graderío. El texto y las fotos documentan consolidaciones previas, no la reforma integral de 1990."
+          },
+          {
+            "label": "Ver el otro extremo en marzo de 1958 y mayo de 1959",
+            "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/61_06_Las_obras_de_restauracion_en_el_Teatro_romano%204.pdf#page=5",
+            "note": "Figs. 4–5, pp. 10–11 impresas. La fig. 5 vuelve a la zona que muestra la fig. 4. La foto de Montoro en la p. 7 impresa es de 1929, no de esas obras."
+          },
+          {
+            "label": "Consultar la planta de Facundo Roca de 1958",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/72_36_Plano_de_planta_del_teatro_4.pdf",
+            "note": "La firma de la planta dice 1958 y el número de la revista es de 1959. Las dos páginas forman una hoja; no documentan la plataforma de 1970."
+          },
           {
             "label": "Panorámica histórica del Teatro y el Castillo · Josep Santesmases, 1984",
             "url": "https://www.ccepc.cat/publicacions/20/patrimoni-oblidat-memoria-literaria",
@@ -5331,6 +5383,19 @@
       "confidence": "documented"
     },
     {
+      "id": "teatro-fletcher-1955-1959",
+      "stopId": "teatro-restauracion",
+      "date": "1955–1959",
+      "title": "Dos extremos de la cávea antes y después de consolidar",
+      "text": "Fletcher documentó el extremo izquierdo antes de las obras en mayo de 1955, durante los trabajos en diciembre, y al terminar en julio de 1958. El par del otro extremo compara marzo de 1958 y mayo de 1959. La izquierda y la derecha son las de un espectador sentado. La vista «Antes de la reforma» no equivale a una ruina sin restauraciones ni al Teatro de 1955.",
+      "sourceIds": [
+        "teatro-fletcher-arse-1959",
+        "teatro-roca-planta-1958"
+      ],
+      "period": "contemporary",
+      "confidence": "documented"
+    },
+    {
       "id": "foto-1969",
       "date": "Septiembre de 1969",
       "title": "El graderío antes de Grassi y Portaceli",
@@ -5459,6 +5524,26 @@
     }
   ],
   "sources": [
+    {
+      "id": "teatro-fletcher-arse-1959",
+      "title": "Las obras de restauración en el Teatro Romano de Sagunto",
+      "author": "Domingo Fletcher Valls · Centro Arqueológico Saguntino",
+      "type": "informe de obra y reportaje fotográfico · Arse 4 (1959)",
+      "locator": "Pp. 7–16 impresas, figs. 1–14; pp. 10–11 y 14–16 para las comparaciones.",
+      "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/61_06_Las_obras_de_restauracion_en_el_Teatro_romano%204.pdf",
+      "accessed": "2026-12-14",
+      "note": "La vista numerada de Montoro es de 1929. Las fotografías de obra de Fletcher se fechan en sus pies. Las vistas no muestran la plataforma de hormigón de 1970."
+    },
+    {
+      "id": "teatro-roca-planta-1958",
+      "title": "Teatro Romano de Sagunto. Planta y gradas",
+      "author": "Facundo Roca · Centro Arqueológico Saguntino",
+      "type": "planta firmada en 1958, publicada en Arse 4 (1959)",
+      "locator": "Dos mitades en pp. 1–2 del PDF; firma y año en p. 2.",
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/72_36_Plano_de_planta_del_teatro_4.pdf",
+      "accessed": "2026-12-14",
+      "note": "Plano de conjunto anterior a la plataforma de 1970 y al levantamiento de Almagro. No se digitalizó su dibujo ni se cambian cotas del modelo."
+    },
     {
       "id": "teatro-malla-azul-upv",
       "title": "La malla azul vista entre las piedras del graderío",
