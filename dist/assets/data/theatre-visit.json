@@ -990,6 +990,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/orchestra-rejillas-modulos-visores.webp",
+            "width": 1240,
+            "height": 700,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo rehabilitado",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6356.jpg",
+            "alt": "Modelo a ras de suelo de las rejillas del Teatro, antes simplificadas con un solo nervio y ahora con una trama rectangular y juntas dobles entre paneles.",
+            "caption": "Las rejillas de la orchestra muestran su trama y la separación de los módulos. Se conserva el trazado en T; la posición y el despiece siguen siendo aproximados."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/orchestra-rejillas-visores.webp",
             "width": 1072,
             "height": 724,
@@ -1051,6 +1062,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver el dibujo de la rejilla desde el paso lateral · Chen Hao, DSC6356",
+            "url": "https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6356.jpg",
+            "note": "Imagen publicada por HIC en marzo de 2023, con material de Manuel Portaceli. Permite distinguir la malla rectangular y las uniones entre paneles. No es un plano ni da un recuento de piezas."
+          },
           {
             "label": "Ver las vistas institucionales del teatro",
             "url": "https://www.comunitatvalenciana.com/es/valencia/sagunt-sagunto/monumentos/teatro-romano",
