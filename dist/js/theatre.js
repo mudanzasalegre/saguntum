@@ -263,7 +263,7 @@ class Batch{
  }
 }
 function quad(out,a,b,c,d){out.push(...a,...b,...c,...a,...c,...d);}
-function arc(batch,key,r0,r1,y0,y1,a0=0,a1=PI,steps=48,tint=1,origin=[0,0],omitOuter=false,uv=0,capFinish=null){
+function arc(batch,key,r0,r1,y0,y1,a0=0,a1=PI,steps=48,tint=1,origin=[0,0],omitOuter=false,uv=0,capFinish=null,nosingBottom=null){
  const p=[],caps=[],at=(r,y,a)=>[origin[0]+Math.cos(a)*r,y,origin[1]+Math.sin(a)*r];
  for(let i=0;i<steps;i++){
   const a=a0+(a1-a0)*i/steps,b=a0+(a1-a0)*(i+1)/steps;
@@ -273,7 +273,12 @@ function arc(batch,key,r0,r1,y0,y1,a0=0,a1=PI,steps=48,tint=1,origin=[0,0],omitO
   if(lip>y0&&lip<y1){
    quad(caps,at(r0,y0,a),at(r0,y0,b),at(r0,lip,b),at(r0,lip,a));
    quad(p,at(r0,lip,a),at(r0,lip,b),at(r0,y1,b),at(r0,y1,a));
-  }else quad(p,at(r0,y0,a),at(r0,y0,b),at(r0,y1,b),at(r0,y1,a));
+  }else{
+   // The existing nosing owns the upper strip in the middle order. Avoid
+   // two coplanar faces at the same radius; the nosing itself stays put.
+   const innerTop=nosingBottom??y1;
+   quad(p,at(r0,y0,a),at(r0,y0,b),at(r0,innerTop,b),at(r0,innerTop,a));
+  }
   if(!omitOuter)quad(p,at(r1,y0,b),at(r1,y0,a),at(r1,y1,a),at(r1,y1,b));
   if(i===0)quad(capFinish?.atStart?caps:p,at(r1,y0,a),at(r0,y0,a),at(r0,y1,a),at(r1,y1,a));
   if(i===steps-1)quad(capFinish?.atEnd?caps:p,at(r0,y0,b),at(r1,y0,b),at(r1,y1,b),at(r0,y1,b));
@@ -410,7 +415,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
     for(const[a,z]of segmentIntervals(lo,hi,cuts)){
      const steps=Math.max(2,Math.ceil((z-a)*r1/.9)),bottom=Math.max(-.6,top-1.5);
      if(modern){
-      arc(b,K(o.id,'contemporary','caveaSlab'),r0,r1,bottom,top,a,z,steps,.96+noise(row*31+steps)*.035,[0,0],false,uv);
+      arc(b,K(o.id,'contemporary','caveaSlab'),r0,r1,bottom,top,a,z,steps,.96+noise(row*31+steps)*.035,[0,0],false,uv,null,o.id==='media-cavea'?top-.085:null);
       arc(b,K(o.id,'contemporary','caveaSlabEdge'),r0,r0+.075,top-.085,top+.012,a,z,steps,.98,[0,0],false,uv);
      }else rubbleArc(b,K(o.id,'mixed','masonry'),r0,r1,bottom,top,a,z,row*31+o.rows*97);
     }

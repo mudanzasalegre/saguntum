@@ -1614,6 +1614,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/media-cavea-canto-sin-solape.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Teatro actual · el canto de las filas de la cávea media",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-media-cavea-canto-sin-solape.md",
+            "alt": "Perfiles de la misma grada con dos caras superpuestas antes y una sola superficie arriba después. La altura y la anchura no cambian.",
+            "caption": "El borde y la contrahuella conservan el perfil. Se retira la cara que duplicaba el canto y competía con él al dibujarse."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/cavea-losas-poro-visores.webp",
             "width": 1240,
             "height": 694,
