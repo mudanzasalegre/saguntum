@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-huellas-grano-visores.webp",
+            "width": 1240,
+            "height": 798,
+            "dateLabel": "14 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Antes y después de las huellas del graderío sin placas modernas. El damero repetido deja paso a piedra de grano irregular; los escalones mantienen la forma.",
+            "caption": "Graderío intermedio · La textura deja de mostrar un damero en las huellas, sin cambiar el perfil ni el modelo actual. Comparación basada en el acabado observado en la fotografía de HJPD de 1979.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-huellas-grano.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-franja-entre-gradas-visores.webp",
             "width": 1240,
             "height": 694,
@@ -1872,6 +1883,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-huellas-grano-visores.webp",
+            "width": 1240,
+            "height": 798,
+            "dateLabel": "14 de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Antes y después de las huellas del graderío sin placas modernas. El damero repetido deja paso a piedra de grano irregular; los escalones mantienen la forma.",
+            "caption": "Atlas y Simulador: el desgaste de la superficie horizontal se lee como piedra irregular, con cantos claros interrumpidos. Textura interpretativa contrastada con la fotografía de HJPD de 1979. No se modifican los peldaños ni el modelo actual.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-huellas-grano.md"
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-franja-entre-gradas-visores.webp",

@@ -48,6 +48,18 @@ export const LEGACY_OUTER_AISLE_SURVEY=Object.freeze({
  lanes:Object.freeze(surveyedOuterAisles.map(v=>Object.freeze({id:v.id,radialM:Object.freeze([v.start,v.end])})))
 });
 const NOISE=(i,j,s)=>{const a=Math.sin(i*81.19+j*47.83+s*71.37)*41837.594;return a-Math.floor(a);};
+// Small periodic value-noise tiles. Smooth across the horizontal UV seam
+// without the directional waves that made the seat treads look chequered.
+function legacyTreadNoise(nx,ny,seed){
+ const nodes=Float32Array.from({length:nx*(ny+1)},(_,i)=>NOISE(i%nx,Math.floor(i/nx),seed));
+ const smooth=f=>f*f*(3-2*f);
+ return (s,v)=>{
+  const u=s*nx,t=v*ny,x=Math.floor(u),y=Math.floor(t),a=smooth(u-x),b=smooth(t-y);
+  const x1=(x+1)%nx,j=y*nx,k=j+nx;
+  const lo=nodes[j+x]+a*(nodes[j+x1]-nodes[j+x]),hi=nodes[k+x]+a*(nodes[k+x1]-nodes[k+x]);
+  return lo+b*(hi-lo);
+ };
+}
 // Interpretative irregular masonry for the documented pre-rehabilitation
 // state. No stone is traced from the 1969 or 1989 photographs.
 export const LEGACY_CAVEA_FINISH=Object.freeze({
@@ -69,6 +81,9 @@ function legacyCaveaStone(weatheredFront=false){
   const sum=widths.reduce((x,v)=>x+v,0);let t=0;
   return {cuts:[0,...widths.map(v=>t+=v/sum)],offset:NOISE(r,4,82)};
  });
+ // HJPD (May 1979) shows irregular exposed chips on the horizontal seats,
+ // not regular diagonals. The riser half and outer wall use the old map.
+ const tread=weatheredFront?[legacyTreadNoise(11,8,121),legacyTreadNoise(29,17,125),legacyTreadNoise(73,51,128)]:null;
  for(let row=0;row<n;row++)for(let col=0;col<n;col++){
   const front=row>=half,s=(col+.5)/n,v=((row%half)+.5)/half;
   const fine=16*(NOISE(col,row,97)-.5)+9*(NOISE(col>>1,row>>1,13)-.5);
@@ -98,6 +113,13 @@ function legacyCaveaStone(weatheredFront=false){
     const pits=clamp((.36-grain)*4,0,1);
     tone+=rim*(30*wear+coarse-18*pits)-(1-rim)*26;
    }
+  }else if(tread){
+   const broad=tread[0](s,v),grit=tread[1](s,v),chips=tread[2](s,v);
+   const reach=.090+.168*tread[0](s,.13);
+   const broken=clamp((tread[1](s,.065)*.71+tread[2](s,.032)*.29-.17)*1.8,.12,1);
+   const lip=clamp(1-v/reach,0,1)*broken;
+   tone=221+43*(broad-.5)+24*(grit-.5)+23*(chips-.5)+fine*(1-.25*lip)+23*lip-(speck>.87?10+10*speck:0);
+   tint=.52+.30*(grit-.5)+.13*(broad-.5);
   }else{
    const worn=.55*Math.sin(tau*(s*6+v*3))+.29*Math.sin(tau*(s*19-v*11))+.16*Math.cos(tau*(s*43+v*17));
    // Broken streaks and random aggregate, not a fully paved grid.
