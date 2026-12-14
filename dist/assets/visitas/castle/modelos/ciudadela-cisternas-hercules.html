@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres cisternas junto a la Torre de Hércules · Saguntum</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#142b31;color:#f5e8ce;font:1rem/1.53 system-ui,sans-serif}
+main{max-width:62rem;margin:auto;padding:clamp(1rem,4vw,2.4rem)}h1{line-height:1.13;font-size:clamp(1.7rem,6vw,2.8rem);margin:.35rem 0 1rem}
+p{max-width:75ch;margin:.7rem 0}img{display:block;width:100%;height:auto}button{font:inherit;background:#203d40;border:1px solid #75908d;color:#f5e8ce;border-radius:.35rem;padding:.5rem .85rem;margin:.25rem .25rem .25rem 0;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:#e5c383;color:#183037;border-color:#e5c383}button:focus-visible,a:focus-visible{outline:2px solid #edc483;outline-offset:3px}
+a{color:#b4e2d5}#visor{position:relative;height:clamp(290px,52vh,500px);background:#253a3a;border:1px solid #587570;border-radius:.4rem;overflow:hidden}
+#visor canvas{display:block;width:100%;height:100%}.muted{color:#b8c6ba}strong{color:#edce9c}
+#ids{position:absolute;inset:0;pointer-events:none}#ids span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#162c31;color:#ffdd9e;border-radius:.25em;padding:.1em .33em;font-weight:700;font-size:clamp(.78rem,2.2vw,1rem)}
+li{margin:.25rem 0}
+</style>
+<main>
+<p class="muted">VISITA 16 · CASTILLO · PLAZA DE LA CIUDADELA</p>
+<h1>Tres cisternas junto a la Torre de Hércules</h1>
+<p>El croquis de Manuel Civera recoge tres depósitos de este a oeste, cada uno algo más al sur que el anterior. Se muestran <strong>solo los restos descritos</strong>, a la misma escala en planta. Las separaciones no están medidas. En la vista oblicua se exagera la altura de los fragmentos para distinguirlos.</p>
+<div id="controls" hidden aria-label="Vistas de las cisternas">
+ <button data-view="plan" type="button" aria-pressed="true">Las tres en planta</button>
+ <button data-view="detail" type="button" aria-pressed="false">Mirar el lado sur</button>
+ <button data-view="stone" type="button" aria-pressed="false">Piedras labradas del 22</button>
+</div>
+<div id="visor" role="img" aria-label="Planta comparativa de los tres depósitos" hidden><div id="ids" aria-hidden="true"><span>24</span><span>23</span><span>22</span></div></div>
+<p id="reading" role="status" hidden></p>
+<img id="fallback" src="../fotos/ciudadela-cisternas-hercules-visores.webp" width="1240" height="750" alt="Planta comparada de los depósitos 22, 23 y 24. Del primero se conserva el fondo y el lado sur; del segundo, el fondo y el arranque sur; del tercero, solo el fondo.">
+<ul>
+ <li><strong>22 · 9,15 × 1,00 m:</strong> fondo excavado y lado sur con algunas piedras labradas.</li>
+ <li><strong>23 · 7,46 × 1,20 m:</strong> fondo y arranque meridional en la roca.</li>
+ <li><strong>24 · 2,85 × 0,73 m:</strong> solo el fondo excavado.</li>
+</ul>
+<p><a href="https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=17" target="_blank" rel="noopener noreferrer">Croquis de campo, p. 165</a> · <a href="https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=20" target="_blank" rel="noopener noreferrer">Descripción y medidas, p. 168</a>. Las tres corresponden a la primera serie del inventario de ARSE 41 (2007), no a la serie romana de numeración propia. El estudio no indica bocas ni un acceso.</p>
+</main>
+<script type="module">
+import * as T from '../../../vendor/three.module.js';
+const host=document.querySelector('#visor'),fallback=document.querySelector('#fallback'),controls=document.querySelector('#controls'),reading=document.querySelector('#reading');
+const show=mode=>{host.hidden=!mode;controls.hidden=!mode;reading.hidden=!mode;fallback.hidden=mode;};
+const basins=Object.freeze([
+ {id:24,x:-9.40,z:2.08,length:2.85,width:.73,retained:'floor'},
+ {id:23,x:-3.48,z:.96,length:7.46,width:1.20,retained:'rock'},
+ {id:22,x:6.16,z:0,length:9.15,width:1.00,retained:'stone'}
+].map(Object.freeze));
+try{
+ const r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ const s=new T.Scene();s.background=new T.Color('#314b4f');
+ s.add(new T.HemisphereLight('#fff0d6','#54534e',2.05));
+ const sun=new T.DirectionalLight('#fff4e2',1.8);sun.position.set(-5,9,2);s.add(sun);
+ const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.96});
+ const stone=['#a79677','#b1a288','#92856f','#b9ac92'].map(mat),
+       rock=['#8c7965','#9d8b72','#b2a087','#7e6d5e'].map(mat),
+       bedding=mat('#665b4e'),floor=mat('#a38f77'),accent=mat('#f2cc81'),guide=mat('#8cae9f');
+ const common=new T.Group();common.name='Restos conservados descritos por Civera';s.add(common);
+ function box(group,m,x,y,z,w,h,d){
+  const g=new T.Mesh(new T.BoxGeometry(w,h,d),m);g.position.set(x,y,z);group.add(g);return g;
+ }
+ function bar(group,a,b,w,m){
+  const A=new T.Vector3(...a),B=new T.Vector3(...b),v=B.clone().sub(A),C=A.lerp(B,.5);
+  const piece=box(group,m,C.x,C.y,C.z,w,v.length(),w);piece.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());
+ }
+ function cut(p){
+  const group=new T.Group();group.name='Cisterna '+p.id;group.userData={length:p.length,width:p.width,retained:p.retained,verticalScale:'illustrative'};
+  group.position.set(p.x,0,p.z);common.add(group);
+  const half=p.length/2,side=p.width/2;
+  const shape=new T.Shape();
+  for(let i=0;i<32;i++){
+   const t=i*Math.PI/16,co=Math.cos(t),si=Math.sin(t),n=1+.016*Math.sin(i*3.4);
+   const x=half*Math.sign(co)*Math.abs(co)**.53*n,z=side*Math.sign(si)*Math.abs(si)**.68*n;
+   if(i===0)shape.moveTo(x,z);else shape.lineTo(x,z);
+  }
+  const geo=new T.ShapeGeometry(shape);geo.rotateX(Math.PI/2);
+  // One thin visible floor surface; no enclosing walls or estimated depth.
+  const mesh=new T.Mesh(geo,floor);floor.side=T.DoubleSide;mesh.position.y=.008;group.add(mesh);
+  const n=Math.max(2,Math.round(p.length/.41));
+  for(let i=0;i<n;i++){
+   const t=(i+.5)/n,u=t*2-1;
+   const x=-half+t*p.length;
+   for(let j=0;j<2;j++){
+    const z=(j===0?-1:1)*side*(.32+.34*Math.cos(i*1.72+j*2.7))*(1-.46*Math.abs(u)**5);
+    const w=.08+.08*(1+Math.sin(j*2.1+i*3.4));
+    const a=box(group,rock[(i*7+j)%4],x,.014,z,w,.012,.075+.015*Math.cos(i));
+    a.rotation.y=.72*Math.sin(i*2.3+j);
+   }
+  }
+  if(p.retained==='floor')return;
+  const run=p.retained==='stone'?.86:.77,d=p.retained==='stone'?.23:.18,b=p.retained==='stone'?.19:.09;
+  box(group,bedding,0,b*.25,side*.88,p.length*run,b*.50,d);
+  for(let i=0,n=Math.round(p.length*run/.36);i<n;i++){
+   const x=-p.length*run/2+(i+.50)*p.length*run/n,z=side*(.87+.04*Math.sin(i*1.13));
+   const hi=b*(.68+.26*Math.cos(i*1.18)+.12*Math.sin(i*2.3));
+   const g=box(group,p.retained==='stone'?stone[(i*13)%4]:rock[(i*11)%4],x,hi*.5,z,p.length*run/n-.012,hi,d*(.86+.15*Math.sin(i)));
+   g.rotation.y=.16*Math.sin(i*1.4);
+   if(p.retained==='stone'&&[2,3,7,10,14,16,19].includes(i))box(group,stone[(i+2)%4],x,hi+.069,z+.022,p.length*run/n-.028,.14,d*.79);
+  }
+ }
+ for(const p of basins)cut(p);
+ const measures=new T.Group();measures.name='Guías de las dimensiones descritas en planta';s.add(measures);
+ for(const p of basins){
+  const z=p.z-p.width*.5-.48,L=p.x-p.length*.5,R=p.x+p.length*.5;
+  bar(measures,[L,.014,z],[R,.014,z],.028,accent);
+  for(const x of [L,R])bar(measures,[x,.014,z-.13],[x,.014,z+.13],.023,accent);
+ }
+ bar(measures,[8.9,.016,-2.60],[10.78,.016,-2.60],.034,guide);
+ for(const d of [-1,1])bar(measures,[10.43,.016,-2.60+d*.18],[10.78,.016,-2.60],.034,guide);
+ const cam=new T.OrthographicCamera(-12,12,4,-4,.1,95),tags=[...host.querySelectorAll('#ids span')],buttons=[...controls.querySelectorAll('button')];let view='plan';
+ function draw(){
+  if(!host.clientWidth)return;const w=host.clientWidth,h=host.clientHeight,wide=w/h;
+  const plan=view==='plan',stone=view==='stone';
+  const half=stone?3.5:12.28;
+  cam.left=-half;cam.right=half;cam.top=half/wide;cam.bottom=-cam.top;cam.updateProjectionMatrix();r.setSize(w,h,false);
+  cam.up.set(0,plan?0:1,plan?-1:0);
+  common.scale.y=plan?1:1.75;
+  if(stone){cam.position.set(9.2,4.1,7.8);cam.lookAt(6.16,.22,.28);}
+  else{cam.position.set(0,plan?22:9.6,plan?.32:16.5);cam.lookAt(0,0,.32);}
+  cam.updateMatrixWorld(true);
+  for(let i=0;i<tags.length;i++){
+   const p=basins[i],y=plan?0:.18,z=p.z+p.width/2+(plan?.57:.72),v=new T.Vector3(p.x,y,z).project(cam);
+   tags[i].hidden=stone&&p.id!==22;
+   tags[i].style.left=(v.x+1)*w/2+'px';tags[i].style.top=(1-v.y)*h/2+'px';
+  }
+  measures.visible=plan;r.render(s,cam);
+ }
+ function choose(id){
+  view=id;for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===view));
+  const msg=id==='stone'?'En el lado sur del 22 se describen piedras labradas. Su número, tamaño y colocación individual en el dibujo son interpretativos.':id==='plan'?'El este queda a la derecha (flecha verde); la línea ámbar marca la longitud de cada resto. No mide la separación entre ellos.':'El 22 conserva el lado sur con algunas piedras trabajadas; el 23 solo conserva el arranque rocoso y el 24, el fondo.';
+  reading.textContent=msg;host.setAttribute('aria-label',msg);draw();
+ }
+ for(const b of buttons)b.addEventListener('click',()=>choose(b.dataset.view));
+ r.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();show(false);});
+ host.prepend(r.domElement);show(true);choose('plan');new ResizeObserver(draw).observe(host);
+}catch{show(false);}
+</script>
+</html>

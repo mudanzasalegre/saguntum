@@ -4442,10 +4442,22 @@
       "readingMinutes": 2,
       "nearLabel": "Ver los almacenes",
       "gallery": {
+        "herculesWaterStudy": "./assets/visitas/castle/modelos/ciudadela-cisternas-hercules.html",
         "variant": "phototheque-v1",
         "constructiveStudy": "./assets/visitas/castle/modelos/telegrafo-ciudadela-linea.html",
         "hydraulicContextStudy": "./assets/visitas/castle/modelos/tres-pouets.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/ciudadela-cisternas-hercules-visores.webp",
+            "width": 1240,
+            "height": 750,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · lectura de Civera (2007)",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=17",
+            "alt": "Las cisternas 24, 23 y 22 aparecen con longitudes diferentes. La 22 tiene un lado con algunas piedras labradas, la 23 conserva el arranque en roca y la 24 solo el fondo.",
+            "caption": "Tres cortes junto a la Torre de Hércules, a igual escala en planta. El orden este–oeste sigue el croquis; las alturas y separaciones del esquema no son medidas."
+          },
           {
             "src": "./assets/visitas/castle/fotos/ciudadela-pie-bastion-visores.webp",
             "width": 1120,
