@@ -561,6 +561,17 @@
           },
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-museo-baranda-pie-visores.webp",
+            "width": 1240,
+            "height": 695,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Contraste con la fotografía publicada en 1984",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-museo-baranda-pie.md",
+            "alt": "Antes y después de la terraza del antiguo museo. En la revisada, los postes principales de la baranda llegan al borde claro de la terraza.",
+            "caption": "El travesaño sigue elevado; los postes principales llegan a la piedra. La fotografía documenta el encuentro, no la separación exacta ni el anclaje oculto."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-museo-hiladas-terraza-visores.webp",
             "width": 1240,
             "height": 694,

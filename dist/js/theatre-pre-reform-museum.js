@@ -285,7 +285,11 @@ function front(g,lo,hi,materials){
  rod(frontRail,P(.075,lo+.14,v),P(width-.075,lo+.14,v),.030);
  for(let i=0,n=Math.round(width/.18);i<=n;i++){
   const x=T.MathUtils.lerp(.075,width-.075,i/n);
-  rod(frontRail,P(x,lo+.10,v),P(x,top,v),i%9===0?.046:.022);
+  // In the archival front view the darker uprights carry the lower rail
+  // down to the pale terrace edge. Reuse the model cadence, not a counted
+  // original post spacing or a claim about hidden fixings.
+  const support=i%9===0;
+  rod(frontRail,P(x,support?lo-.008:lo+.10,v),P(x,top,v),support?.046:.022);
  }
  mesh(g,face,materials.frontWall,'fachada corta de sillería con huecos');
  mesh(g,centreInfill,materials.centreInfill,'paño mate bajo la ranura central');
