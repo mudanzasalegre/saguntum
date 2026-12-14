@@ -3037,6 +3037,7 @@
         {
           "text": "Los tres órdenes y 17,85 m de alzado son una hipótesis arqueológica de restitución.",
           "sourceIds": [
+        "teatro-escena-puerta-piaatre-2019",
             "teatro-arqueologia-1993"
           ],
           "confidence": "interpretive"
@@ -3103,6 +3104,17 @@
         "variant": "phototheque-v1",
         "constructiveStudy": "./assets/visitas/theatre/modelos/postcenio-perfil38.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-puerta-central-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación de la maqueta",
+            "alt": "Dos vistas desde la orchestra comparan el vano vacío y las dos hojas grises en retranqueo al fondo del escenario.",
+            "caption": "Las hojas con tres filas de cuarterones se ven al fondo del frente escénico en fotos de 2011 y 2019. Al fondo del vano, por encima de las hojas, se distingue un paño en sombra. No se alteran los bordes del hueco.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-escena-puerta-central.md"
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-columna-tirante-visores.webp",
@@ -3327,6 +3339,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver las hojas grises desde la orchestra · octubre de 2019",
+            "url": "https://grupo.us.es/piaatre/pic/Sagunto/IMG_2493.JPG",
+            "note": "Proyecto PIAATRE, Universidad de Sevilla. Se distinguen dos hojas y la junta central. La instrumentación de las mediciones no está en la maqueta."
+          },
           {
             "label": "La barra y la abrazadera en la foto PIAATRE de 2019",
             "url": "https://grupo.us.es/piaatre/pic/Sagunto/IMG_2367.JPG",
@@ -4984,6 +5001,11 @@
             "note": "En 1989, la Lira Saguntina interpretó aquí el poema sinfónico Sagunto, de Bernardo Adam Ferrero. Dirigió Nicanor Sanz y narró Vicente Vayá. La tesis da dos fechas distintas para ese concierto; aquí se indica sólo el año."
           },
           {
+            "label": "Ficha de la partitura de Sagunto · Archivo SGAE",
+            "url": "https://archivo.sgae.es/heritageobject/sagunto--poema-sinfonico/",
+            "note": "Signatura AS-Caja 394. Identifica el manuscrito para banda sinfónica encargado por la Lira Saguntina; no acredita el día del concierto de 1989."
+          },
+          {
             "label": "Concert de Festes de la Lira Saguntina · 18 de julio de 2026",
             "url": "https://lirasaguntina.org/agenda/concert-de-festes-al-teatre-roma-de-sagunt/",
             "note": "Programa público de la Banda Simfònica, con Daniel Olmos Herrero. El repertorio anunciado cerraba con el Himne a Sagunt y el Himne Regional. Continúa el hilo del concierto documentado de 1989."
@@ -5699,6 +5721,17 @@
       "locator": "diciembre de 2012 · CC BY 3.0",
       "note": "El encuentro entre tarima, orchestra y gradas sin la pasarela roja de la foto de 2009. La fotografía es anterior a las obras de accesos de 2026. Reducción y conversión a WebP, sin recorte. Misma licencia.",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "teatro-escena-puerta-piaatre-2019",
+      "title": "Frente escénico desde la orchestra durante las mediciones de PIAATRE",
+      "author": "Equipo PIAATRE, Universidad de Sevilla",
+      "url": "https://grupo.us.es/piaatre/trabajo_de_campo.html",
+      "type": "fotografía de trabajo de campo",
+      "year": 2019,
+      "locator": "Actividad 6, 28 de octubre, imagen 4",
+      "note": "La fotografía muestra dos hojas grises con tres niveles de paneles y un fondo oscuro por encima. Instrumentos y cables temporales. Imagen enlazada, no reproducida.",
+      "accessed": "2026-12-14"
     },
     {
       "id": "teatro-foto-frons-2011-joanbanjo",

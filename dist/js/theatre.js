@@ -3,6 +3,7 @@ import {westStageOpenings,appendWestStageReturn} from './theatre-west-stage-retu
 import {finishEastGrilleHead} from './theatre-east-grille-head.js';
 import {appendStageStairCheek,appendStageSideTreads} from './theatre-stage-stair-cheeks.js';
 import {appendCanopyWallPlates} from './theatre-canopy-wall-plates.js';
+import {appendScenicCentralLeaves} from "./theatre-scenic-central-leaves.js";
 import {appendScenicPatternPanel} from './theatre-frons-pattern.js';
 import {appendAditusOuterRing} from './theatre-aditus-outer-ring.js';
 import {appendStageStoneBesideColumn} from './theatre-stage-stone-by-column.js';
@@ -190,6 +191,7 @@ const MATERIALS={
  passageFloor:{color:'#c7b9a2',roughness:1,map:'passageFloor'},
  vaultCourses:{...THEATRE_VAULT_FINISH,map:'vault'},
  limestone:{color:'#dcd4bd',roughness:.87},
+ scenicDoorLeaf:{color:"#a1abae",roughness:.80},scenicDoorRail:{color:"#b1b8b8",roughness:.82},scenicDoorJoint:{color:"#515b5c",roughness:.96},scenicDoorUpper:{color:"#74736c",roughness:.96},
  displayAshlar:{color:'#a7a5a1',roughness:1},
  displayFill:{color:'#e4dfd1',roughness:.88},
  displayCarved:{color:'#d6c6ab',roughness:.94},
@@ -632,6 +634,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  const galleryDoors=[-4,-3,-2,-1,1,2,3,4].map(i=>({x:i*4.85,width:1.30,bottom:8.3,height:2.25}));
  perforatedWall(b,sceneKey,{z:-18.35,y0:1.2,y1:crownBase,width:52.75,depth:.72,openings:[...groundDoors,...galleryDoors,...sharedWindows]});
  crownCap(sceneKey,{z:-18.35,width:52.75,depth:.72});
+ qa.rehabilitation.scenicCentralLeaves=appendScenicCentralLeaves(b,K);
  appendTheatreScenicWindowBars(b,K('escena-posterior','contemporary','metal'),sharedWindows.slice(0,9),-18.10);
  const northDetail=REAR_SCENIC_FURNISHING;
  const barredOpenings=northDetail.barred.map(x=>({x,width:northDetail.openingWidth,bottom:northDetail.openingY,height:northDetail.openingHeight}));
