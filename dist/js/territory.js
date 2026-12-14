@@ -70,7 +70,7 @@ export async function openSimulator({atlasMode=false}={}){
   const core={x:(sag.x+port.x)/2,z:(sag.z+grau.z)/2,anchors:zones,range:Math.max(6100,Math.hypot(port.x-sag.x,grau.z-sag.z)*.94)};
   let nav,buildings,network,heritage,atmosphere,renderer,canopy,tourPanel,selected=null,historical=false;
   let focus2D={...core},budget=1,hour=15,markerButtons=[];
-  let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null,theatreDetailReturn=null,theatreDetailView=null,theatreDrainReturn=null;
+  let theatreEra='current',theatreEraToken=0,theatreSectionReturn=null,theatreDetailReturn=null,theatreDetailView=null,theatreDrainReturn=null,theatreEraReturnStop=null;
   const theatreSectionSource='https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_10';
   // A separate comparison, not the generic Roman reconstruction or the
   // cutaway. Reuse styling, without changing the existing circus controls.
@@ -144,7 +144,7 @@ export async function openSimulator({atlasMode=false}={}){
     const phase=viewPresentation?.requiresSection||activeStop?.requiresSection?'cut':requestedVisitMode(selected,activeStop,viewPresentation);
     const summary=inDetail&&theatreDetailView==='early-passage'?'Franja entre las gradas bajas y medias antes de 1990 · encuadre virtual, no un acceso.':inDetail&&theatreDetailView==='stage-cavea'?'Graderío anterior a 1990 · encuadre virtual desde el lado de la escena, no un acceso.':inDetail&&theatreDetailView==='museum'?'Antiguo museo antes de la reforma · fachada hacia la explanada, en un encuadre virtual. No se recrea el interior.':inDetail&&theatreDetailView==='museum-courtyard'?'Patio abierto del antiguo museo · vista aérea virtual. No es un acceso.':inDetail&&theatreDetailView==='west'?'Aditus oeste antes de la reforma · encuadre virtual del frente, no recorrido a pie.':inDrain?'Planta 5 de Almagro (1979). Gris verdoso: 3 m entre los muros del postcenio. Verde: eje central y ramales; ocre: lado este; círculo: salida. Líneas claras: entrantes. Cotas violetas: 2 m de ancho y 0,50 m de saliente. Sin cotas verticales ni paso a pie.':inCrossSection?'Corte de Almagro (1979). Tres huecos documentados, sin deducir su profundidad ni un paso a pie.':old?(heritage?'Antes de las obras de 1990 · observación, no recorrido a pie. El entorno exterior es actual.':'Esquema del Teatro antes de las obras de 1990 · el mapa territorial es actual.'):phase==='cut'?'Sección de la visita':phase==='historical'?'Reconstrucción histórica':'';
     $('history').hidden=true;$('era').hidden=!note&&!summary;
-    $('era').textContent=note||summary;
+    $('era').textContent=note||(summary+(old&&theatreEraReturnStop?' Al volver a Actual se recuperará la parada.':''));
     if(old&&(inCrossSection||!heritage)&&!note){
       const citation=document.createElement('a');citation.href=theatreSectionSource;citation.target='_blank';citation.rel='noopener';
       citation.textContent=' Consultar el corte D original.';$('era').append(citation);
@@ -172,7 +172,7 @@ export async function openSimulator({atlasMode=false}={}){
     theatreDrainReturn=null;
     theatreDetailReturn=null;theatreDetailView=null;
     theatreSectionReturn=null;
-    ++theatreEraToken;theatreEra='current';status.theatreEra='current';
+    ++theatreEraToken;theatreEra='current';status.theatreEra='current';theatreEraReturnStop=null;
     network?.setTheatreRoadEra(false);
     if(heritage)void heritage.setTheatreEarlier(false);
     if(view)pinEraView(view);
@@ -181,7 +181,9 @@ export async function openSimulator({atlasMode=false}={}){
   async function changeTheatreEra(){
     const place=selected;
     if(place?.id!=='theatre'||theatreEra==='historical')return;
-    if(activeStop){select(place,false);writeLink(true);}
+    const returnStop=activeStop?.id;
+    if(returnStop){select(place,false);writeLink(true);}
+    theatreEraReturnStop=returnStop||null;
     const token=++theatreEraToken;
     if(!heritage){
       if(!status.ready)return;
@@ -206,7 +208,12 @@ export async function openSimulator({atlasMode=false}={}){
       if(token===theatreEraToken&&place===selected){clearTheatreEra(true,'No se pudo cargar la maqueta anterior; el Teatro actual sigue disponible.');console.warn('Teatro anterior a 1990 en el Simulador',error);}
     }finally{if(token===theatreEraToken)theatreEarlier.removeAttribute('aria-busy');}
   }
-  theatreCurrent.onclick=()=>clearTheatreEra(true,undefined,true);
+  theatreCurrent.onclick=()=>{
+    const returnStop=theatreEra==='historical'&&theatreEraReturnStop;
+    if(returnStop&&selected?.id==='theatre'){
+      select(selected,true,returnStop);writeLink(true);theatreCurrent.focus({preventScroll:true});
+    }else clearTheatreEra(true,undefined,true);
+  };
   theatreEarlier.onclick=()=>void changeTheatreEra();
   theatreCrossSection.onclick=()=>{
     if(selected?.id!=='theatre'||theatreEra!=='historical'||!heritage||!nav)return;

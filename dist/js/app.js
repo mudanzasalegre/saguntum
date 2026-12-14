@@ -87,7 +87,7 @@ const landscapes={},landscapeDataLoads=new Map(),baseDataLoads=new Map();let his
 let refectorioDetail=false;
 let castleData=null,castleGuide=null,castleStopId=null,castleReadingMode='materials',castleFallbackMap=null,redrawDialogMap=null;
 let theatreData=null,theatreGuide=null,theatreStopId=null,theatreReadingMode='materials',theatreFallbackMap=null,theatreSectionOpen=false;
-let theatreEra='current',theatreEraToken=0,theatreEarlierLayer=null;
+let theatreEra='current',theatreEraToken=0,theatreEarlierLayer=null,theatreEraReturnStop=null;
 let churchData=null,churchContextData=null,churchGuide=null,churchStopId=null,churchReadingMode='materials',churchFallbackMap=null,churchSectionOpen=false;
 let plazaData=null,plazaContextData=null,plazaGuide=null,plazaStopId=null,plazaReadingMode='materials',plazaFallbackMap=null,plazaSectionOpen=false;
 let juderiaData=null,juderiaContextData=null,juderiaGuide=null,juderiaStopId=null,juderiaReadingMode='materials',juderiaFallbackMap=null;
@@ -176,7 +176,7 @@ function visitPresentationMode(v){
  return focus?.recommendedMode||stop?.recommendedMode||stop?.mode||(v.id==='circo'&&stop?.mapScope==='circus'?'historical':'current');
 }
 function releaseTheatreEarlierLayer(){
- theatreEraToken++;theatreEra='current';
+ theatreEraToken++;theatreEra='current';theatreEraReturnStop=null;
  const live=theatreEarlierLayer;theatreEarlierLayer=null;
  if(!live)return;
  if(live.rigola)live.rigola.visible=live.rigolaWasVisible;
@@ -194,9 +194,10 @@ function releaseTheatreEarlierLayer(){
 async function changeTheatrePresentation(mode){
  if(selected!=='theatre'||!['current','historical'].includes(mode))return;
  if(mode==='current'){
-  const comparison=theatreEarlierLayer?.comparisonFrame;
+  const comparison=theatreEarlierLayer?.comparisonFrame,returnStop=theatreEraReturnStop;
   releaseTheatreEarlierLayer();
-  if(comparison&&renderer){
+  if(returnStop)selectVisitStop('theatre',returnStop);
+  else if(comparison&&renderer){
    animation=null;controls.autoRotate=false;$('rotate-button').setAttribute('aria-pressed','false');
    viewLook?.reset();camera.position.copy(comparison.eye);controls.target.copy(comparison.target);camera.fov=comparison.fov;
    camera.updateProjectionMatrix();controls.update();setShadowFraming();
@@ -207,6 +208,7 @@ async function changeTheatrePresentation(mode){
  }
  if(theatreEra==='historical')return;
  if(!renderer){
+  theatreEraReturnStop=theatreStopId!=='teatro-conjunto'?theatreStopId:null;
   if(theatreStopId&&theatreStopId!=='teatro-conjunto')selectVisitStop('theatre',null);
   theatreEra='historical';theatreSectionOpen=false;castlePanel();updateStatus();$('theatre-panel').querySelector('[data-visit-presentation="historical"]')?.focus({preventScroll:true});return;
  }
@@ -218,7 +220,7 @@ async function changeTheatrePresentation(mode){
   // A modern detail stop can sit inside the missing scene wall. Use the
   // shared outside overview, not the current cut camera in the old epoch.
   if((theatreStopId&&theatreStopId!=='teatro-conjunto')||closeView||theatreSectionOpen){
-   selectVisitStop('theatre',null);toast('La comparación anterior a 1990 se abre en la vista del conjunto.');
+   theatreEraReturnStop=theatreStopId;selectVisitStop('theatre',null);toast('La comparación anterior a 1990 se abre en la vista del conjunto.');
   }
   const old=createPreReformTheatre({project,heightAt:rawHeight});
   const ground=preReformAtlasGround(initialGround,old,{sampleRaw:rawHeight,project});
