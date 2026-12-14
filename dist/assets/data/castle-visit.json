@@ -700,6 +700,17 @@
           },
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/foro-templete-situacion-visores.webp",
+            "width": 1240,
+            "height": 805,
+            "author": "Ortofotos © Institut Cartogràfic Valencià · Generalitat Valenciana (CC BY). Anotaciones de Saguntum · Atlas vivo.",
+            "dateLabel": "ICV 2020 y 2025 · mismo encuadre",
+            "url": "https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "alt": "Comparación aérea de la misma ladera en 2020 y 2025. Un círculo indica la zona del templete, junto al muro del Foro y a un lado de la escalera; la vegetación y la sombra impiden ver todo el contorno.",
+            "caption": "Ubicación orientativa del templete en la ladera, entre la escalera y el muro alto del Foro. El círculo indica una zona, no un perímetro ni un acceso."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/foro-pino-graderio-2021-visores.webp",
             "width": 1240,
             "height": 760,
