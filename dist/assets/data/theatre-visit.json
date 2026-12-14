@@ -3388,6 +3388,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/trasera-tablero-bajo-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo actual",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-trasera-tablero-bajo.md",
+            "alt": "Dos vistas iguales del tablero bajo: la superficie superior se aclara y se diferencia del canto oscuro y los dos soportes diagonales.",
+            "caption": "La foto de Malagamba distingue la cara clara del pequeño tablero bajo en la trasera. Sus tornapuntas, hueco y altura no cambian."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-pano-sur-continuo-visores.webp",
             "width": 1240,
             "height": 694,

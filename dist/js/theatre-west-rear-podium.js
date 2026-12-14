@@ -51,3 +51,21 @@ export function appendWestRearPodium(THREE,b,{x,y,z,w,h,d,masonry,finish}){
   g.dispose();
  });
 }
+
+// Malagamba's detail of the lower exterior landing shows a pale upper
+// face and a dark edge borne by two braces. Retain the existing box and
+// split only its upper triangles; no new obstacle or projection.
+export function appendLowerRearLanding(THREE,batch,structure,finish,{x,y,z,w,h,d}){
+ const parts=[{p:[],n:[]},{p:[],n:[]}],g=batch.boxGeo,p=g.attributes.position,n=g.attributes.normal;
+ for(let i=0;i<p.count;i++){
+  const out=n.getY(i)===1?parts[1]:parts[0];
+  out.p.push(p.getX(i),p.getY(i),p.getZ(i));out.n.push(n.getX(i),n.getY(i),n.getZ(i));
+ }
+ const m=new THREE.Matrix4().makeScale(w,h,d).setPosition(x,y,z);
+ parts.forEach(({p,n},i)=>{
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
+  geometry.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));
+  batch.geometry(i?finish:structure,geometry,m);geometry.dispose();
+ });
+}

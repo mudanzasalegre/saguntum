@@ -22,7 +22,7 @@ import { CAVEA_SLAB_FINISH,caveaSlabTexture,seatingUV,caveaSlabUV,CAVEA_TREAD_FI
 import {appendTheatreProscaeniumFacing,PROSCAENIUM_FACING} from "./theatre-proscaenium-facing.js";
 import {appendTheatreScenicWindowBars} from "./theatre-scenic-window-bars.js";
 import {appendTheatreRailPickets,appendTheatreWornHandrail} from "./theatre-cavea-rail.js";
-import {appendWestRearPodium,makeWestRearPodiumTexture} from './theatre-west-rear-podium.js';
+import {appendWestRearPodium,appendLowerRearLanding,makeWestRearPodiumTexture} from './theatre-west-rear-podium.js';
 import {makeTheatrePassageFloorTexture} from './theatre-passage-floor.js';
 import {makeTheatreOrchestraSurface} from './theatre-orchestra-surface.js';
 import {makeTheatreStageTimber} from './theatre-stage-timber.js';
@@ -685,7 +685,9 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   const braceXs=o.x===0?[lo+.25,o.x,hi-.25]:[lo+.25,hi-.25];
   for(const x of braceXs)beam3(b,exteriorMetal,[x,-.95,-23.61],[x,walkY-.09,outer+.08],.075);
  }
- b.box(exteriorMetal,podiumAccess.x,podiumAccess.bottom-.045,-24.05,2.15,.09,1.35);
+ appendLowerRearLanding(THREE,b,exteriorMetal,K('escena-posterior','contemporary','displayAshlar'),{
+  x:podiumAccess.x,y:podiumAccess.bottom-.045,z:-24.05,w:2.15,h:.09,d:1.35
+ });
  for(const x of[podiumAccess.x-.78,podiumAccess.x+.78])beam3(b,exteriorMetal,[x,-5.15,-23.61],[x,podiumAccess.bottom-.09,-24.7],.065);
  // Straight, lighter lintels just above the two central openings in the
  // same image. Tone and projection are approximations, not material IDs.
