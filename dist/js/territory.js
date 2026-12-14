@@ -79,6 +79,34 @@ export async function openSimulator({atlasMode=false}={}){
   for(const [button,id,label] of [[theatreCurrent,'sim-theatre-current','Actual'],[theatreEarlier,'sim-theatre-earlier','Antes de la reforma'],[theatreCrossSection,'sim-theatre-cross-section','Corte D de Almagro'],[theatreAditus,'sim-theatre-east-aditus','Aditus este'],[theatreWestAditus,'sim-theatre-west-aditus','Aditus oeste'],[theatreMuseum,'sim-theatre-museum','Ver el antiguo museo'],[theatreMuseumCourt,'sim-theatre-museum-court','Ver el patio desde arriba'],[theatreStageCavea,'sim-theatre-stage-cavea','Mirar el graderío desde la escena'],[theatreObliqueCavea,'sim-theatre-oblique-cavea','Ver la cávea en oblicuo'],[theatrePassage,'sim-theatre-early-passage','Acercarse a la franja entre gradas'],[theatreDrain,'sim-theatre-drain-plan','Planta de las cloacas']]){
     button.type='button';button.id=id;button.textContent=label;theatreToggle.append(button);
   }
+  const theatrePortrait=matchMedia('(max-width:620px) and (orientation:portrait)');
+  const theatreClearPanel=document.createElement('button'),theatreRestorePanel=document.createElement('button');
+  let theatrePanelCleared=false;
+  for(const [button,id,text,expanded] of [
+    [theatreClearPanel,'sim-theatre-clear-panel','Despejar la vista',true],
+    [theatreRestorePanel,'sim-theatre-restore-panel','Mostrar información',false]
+  ]){
+    button.type='button';button.id=id;button.textContent=text;button.hidden=true;
+    button.setAttribute('aria-controls','sim-location');button.setAttribute('aria-expanded',String(expanded));
+  }
+  theatreToggle.append(theatreClearPanel);
+  $('location').after(theatreRestorePanel);
+  function refreshTheatrePanel(){
+    const available=theatrePortrait.matches&&selected?.id==='theatre'&&theatreEra==='historical'&&!!heritage&&!!theatreDetailReturn&&theatreDetailView==='oblique-cavea';
+    if(!available)theatrePanelCleared=false;
+    const restoreHadFocus=document.activeElement===theatreRestorePanel;
+    $('location').classList.toggle('sim-theatre-panel-cleared',theatrePanelCleared);
+    theatreClearPanel.hidden=!available||theatrePanelCleared;
+    theatreRestorePanel.hidden=!available||!theatrePanelCleared;
+    if(restoreHadFocus&&!available&&selected?.id==='theatre'&&!theatreObliqueCavea.hidden)theatreObliqueCavea.focus({preventScroll:true});
+  }
+  theatrePortrait.addEventListener('change',refreshTheatrePanel);
+  theatreClearPanel.onclick=()=>{
+    theatrePanelCleared=true;refreshTheatrePanel();if(!theatreRestorePanel.hidden)theatreRestorePanel.focus({preventScroll:true});
+  };
+  theatreRestorePanel.onclick=()=>{
+    theatrePanelCleared=false;refreshTheatrePanel();if(!theatreClearPanel.hidden)theatreClearPanel.focus({preventScroll:true});
+  };
   const theatrePlan=document.createElement('figure');theatrePlan.id='sim-theatre-plan';theatrePlan.hidden=true;theatrePlan.style.margin='.45rem 0';
   const theatreArchive=document.createElement('details');theatreArchive.hidden=true;
   const theatreArchiveHeading=document.createElement('summary');theatreArchiveHeading.textContent='Fuentes del Teatro anterior';
@@ -135,6 +163,7 @@ export async function openSimulator({atlasMode=false}={}){
     theatreCrossSection.setAttribute('aria-pressed',String(inCrossSection));
     theatreCrossSection.textContent=inCrossSection?'Volver al conjunto anterior':'Corte D de Almagro';
     status.theatreSectionD=inCrossSection;status.theatreDetail=inDetail?theatreDetailView:null;
+    refreshTheatrePanel();
     theatreCurrent.setAttribute('aria-pressed',String(!old));theatreEarlier.setAttribute('aria-pressed',String(old));
     theatreEarlier.removeAttribute('aria-busy');
     map.setContemporaryBase(theatre&&old);
@@ -250,7 +279,9 @@ export async function openSimulator({atlasMode=false}={}){
       const eye=pose.eye.clone().sub(pose.target).multiplyScalar(k).add(pose.target);
       nav.frame(pose.target,eye,pose.fov,true,true);
     }
+    if(theatrePortrait.matches&&theatreDetailReturn&&theatreDetailView==='oblique-cavea')theatrePanelCleared=true;
     showTheatreControls();
+    if(theatrePanelCleared)theatreRestorePanel.focus({preventScroll:true});
   }
   theatreAditus.onclick=()=>focusTheatreHistoricDetail('east');
   theatreWestAditus.onclick=()=>focusTheatreHistoricDetail('west');

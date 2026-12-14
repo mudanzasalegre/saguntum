@@ -71,6 +71,10 @@
 .sim-foot {position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:7px clamp(12px,3.5vw,58px);min-height:32px;background:#152e2e;color:#dce1d7;font-size:12px}
 .sim-foot a {text-decoration:underline}.sim-foot #sim-status {margin-left:auto}
 #sim-location {left:clamp(14px,3.5vw,58px);bottom:116px;max-width:min(398px,83vw);padding:14px 40px 14px 17px}
+#sim-location.sim-theatre-panel-cleared{display:none}
+#sim-theatre-restore-panel:not([hidden]){position:absolute;z-index:3;left:14px;bottom:100px;min-height:44px;padding:8px 13px;background:var(--panel);color:var(--paper);border:1px solid #ced6bd80;border-radius:5px}
+#sim-theatre-restore-panel:focus-visible,#sim-theatre-clear-panel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-height:520px){#sim-theatre-restore-panel:not([hidden]){bottom:74px}}
 #sim-location h2 {margin:3px 0 10px}.sim-visit-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sim-visit-actions a,.sim-visit-actions button{color:#efd6a4;text-decoration:underline;text-underline-offset:3px;font-size:13px}
 #sim-era {font-size:13px;line-height:1.45}.sim-kicker {letter-spacing:.06em}#sim-clear {position:absolute;top:4px;right:2px}
 #sim-stick {bottom:118px;left:15px;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;touch-action:none}
