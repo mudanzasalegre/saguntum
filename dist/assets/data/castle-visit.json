@@ -2818,8 +2818,20 @@
       "order": 16,
       "readingMinutes": 2,
       "gallery": {
+        "constructiveStudy": "./assets/visitas/castle/modelos/tres-castellets-portillo.html",
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/tres-castellets-portillo-lectura.webp",
+            "author": "Saguntum · Atlas vivo",
+            "width": 1240,
+            "height": 694,
+            "dateLabel": "Tres Castellets · estudio del frente oriental",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-tres-castellets-portillo.md",
+            "alt": "Estudio 3D del portillo visto desde fuera. El hueco, cubierto por un arco bajo, se abre cerca del extremo alto del muro.",
+            "caption": "El portillo de Tres Castellets está en el recinto vecino a la Conejera. El estudio muestra lo visible desde la ladera, no una entrada a la cisterna."
+          },
           {
             "src": "./assets/visitas/castle/fotos/conejera-pie-pilares-visores.webp",
             "width": 1200,
@@ -2898,6 +2910,16 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Foto del portillo oriental de Tres Castellets",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-12.jpg",
+            "note": "Galería de Ricsol, publicada en 2022. La foto no tiene fecha de toma declarada."
+          },
+          {
+            "label": "Distinguir Tres Castellets de la Conejera en el plano histórico",
+            "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=63",
+            "note": "El Plan Director reproduce el plano de González Simancas e identifica los dos recintos; no mide ni identifica esta abertura concreta."
+          },
           {
             "label": "Fotografía del interior de Nueve Pilares · inventario de 2007",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=25",
