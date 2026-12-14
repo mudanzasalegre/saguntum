@@ -1988,6 +1988,14 @@
             "teatro-ivc-balance-2026"
           ],
           "confidence": "interpretive"
+        },
+        {
+          "text": "En marzo de 2026 el Ayuntamiento anunció la finalización de la mejora de acceso a la cávea oeste. En julio, un contrato distinto del IVC adjudicó la adecuación de la rampa este y la nivelación del suelo anillado. No deben confundirse con los aditus antiguos.",
+          "sourceIds": [
+            "teatro-ayto-accesos-2026",
+            "teatro-ivc-rampa-este-2026"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Mira hacia la escena para entender el desnivel; después sigue los vomitorios y el encuentro del graderío con los paños superiores de fábrica. En «Antes de la reforma», mira el cierre alto desde el graderío: los cinco huecos estrechos no son los vomitorios de arco.",
@@ -2002,7 +2010,8 @@
         "teatro-almagro-1979",
         "teatro-arche-comparativa-cavea-2012",
         "teatro-almagro-cierre-alto-c",
-        "teatro-comparativa-cavea-1989"
+        "teatro-comparativa-cavea-1989",
+        "teatro-ivc-rampa-este-2026"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2023,6 +2032,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/accesos-teatro-oeste-este-2026.webp",
+            "width": 1080,
+            "height": 620,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "2026 · cronología documental de los accesos",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-accesos-teatro-oeste-este-2026.md",
+            "alt": "Cronología del Teatro Romano: obra municipal terminada en el oeste en marzo, rampa este adjudicada por el IVC en julio, y ampliación del aforo del festival confirmada en septiembre.",
+            "caption": "El acceso municipal de la cávea oeste y la rampa este del IVC son actuaciones distintas de 2026. La adjudicación no mide la rampa ni demuestra dónde enlaza con el suelo anillado."
+          },
           {
             "src": "./assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp",
             "width": 925,
@@ -2050,6 +2070,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Rampa este y suelo anillado · contrato del IVC de julio de 2026",
+            "url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20260821_030613_2.atom",
+            "note": "PLACSP, expediente MEN/2026/000496-2026/12654. Es el anuncio de adjudicación: no aporta plano de lo ejecutado ni identifica el extremo exacto del anillo."
+          },
           {
             "label": "Ver los tres huecos a la izquierda del eje · Almagro 1979",
             "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24",
@@ -6667,6 +6692,17 @@
       "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=119",
       "accessed": "2026-12-14",
       "note": "Contrasta la versura conservada en la imagen histórica con la unión rehabilitada. No es una sección levantada ni identifica cotas o el estado inmediatamente anterior a 1990."
+    },
+    {
+      "id": "teatro-ivc-rampa-este-2026",
+      "title": "Actuación en la rampa de acceso este y nivelación del suelo anillado",
+      "author": "Institut Valencià de Cultura / Plataforma de Contratación del Sector Público",
+      "url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20260821_030613_2.atom",
+      "type": "adjudicación · datos abiertos",
+      "year": 2026,
+      "locator": "Expediente MEN/2026/000496-2026/12654; 8 de julio de 2026; publicado el 20 de agosto",
+      "note": "El registro no fija rasantes, dimensiones ni ubicación exacta en planta y no equivale a una certificación de final de obra.",
+      "accessed": "2026-12-14"
     }
   ],
   "methodology": [
