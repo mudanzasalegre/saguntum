@@ -2843,6 +2843,13 @@
             "teatro-arqueologia-1993"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "El Plan Director compara lo que quedaba de la unión entre la escena y el graderío en una fotografía histórica con el encuentro reconstruido en la rehabilitación.",
+          "sourceIds": [
+            "teatro-versura-plan-director"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Desde la cávea, mira cómo las gradas bajas se encuentran con la plataforma lateral. Abre las fotos para distinguir la piedra del paso abovedado inferior y la gradería, sin confundir los dos niveles.",
@@ -2852,7 +2859,8 @@
         "teatro-grassi-1993",
         "teatro-casa-arquitectura",
         "teatro-tribunalia-joanbanjo-arco",
-        "teatro-tribunalia-joanbanjo-paso"
+        "teatro-tribunalia-joanbanjo-paso",
+        "teatro-versura-plan-director"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -2873,6 +2881,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/tribunalia-encuentro-escena-cavea.webp",
+            "width": 980,
+            "height": 680,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Vista de conjunto de la maqueta del Teatro rehabilitado",
+            "alt": "Maqueta: escenario de madera a la izquierda, arco y fábrica irregular en el centro y gradas claras a la derecha.",
+            "caption": "Desde la cávea se lee el paso bajo y, por encima, el encuentro de la escena con las gradas. En las fotos del archivo, busca el escalonamiento claro junto a la piedra irregular. El encuadre de la maqueta orienta; no fija su perfil exacto.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-tribunalia-encuentro-escena-cavea.md"
+          },
           {
             "src": "./assets/visitas/theatre/fotos/tribunalia-paso-lateral-2011-visores.webp",
             "width": 1180,
@@ -2914,6 +2933,16 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Comparar la foto histórica y la vista rehabilitada · Plan Director, hoja 119",
+            "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=119",
+            "note": "Mira las dos imágenes de la izquierda. El Plan Director llama versura al encuentro de la escena con el graderío. La imagen histórica no representa por sí sola el estado inmediatamente anterior a 1990."
+          },
+          {
+            "label": "Ver las fotos «3F cavea» y «7F Teatro» · La Casa de la Arquitectura",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-y-rehabilitacion-del-teatro-romano/3a26830f-f701-4c15-9cc6-c75f14d29933",
+            "note": "Manuel Portaceli y Duccio Malagamba. Las dos vistas permiten distinguir la masa escalonada clara del muro irregular junto al paso. La ficha no da fecha de toma para cada imagen."
+          },
           {
             "label": "Las obras de 2024 en accesos y vomitorios · IVC",
             "url": "https://ivc.gva.es/es/escena/cultura-impulsa-la-ampliacion-del-aforo-del-teatro-romano-y-nuevas-mejoras-en-el-conjunto-monumental-de-sagunto",
@@ -6628,6 +6657,16 @@
       "url": "https://www.bnc.cat/cat/content/download/106266/1618883/file/Reculls_UG_Postals_Vistes_Espanya.pdf#page=214",
       "accessed": "2026-12-13",
       "note": "La postal en color orienta el encuadre desde la escena hacia el graderío. El modelo no recupera la cámara ni reproduce la postal."
+    },
+    {
+      "id": "teatro-versura-plan-director",
+      "title": "El encuentro de la escena con la cávea en dos épocas",
+      "author": "DiseñoInterior / Ajuntament de Sagunt; autoría fotográfica no indicada en la hoja",
+      "type": "Plan Director municipal con dos fotografías",
+      "locator": "Plan Director del Castillo, documento 1, hoja 119, dos imágenes de la izquierda.",
+      "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=119",
+      "accessed": "2026-12-14",
+      "note": "Contrasta la versura conservada en la imagen histórica con la unión rehabilitada. No es una sección levantada ni identifica cotas o el estado inmediatamente anterior a 1990."
     }
   ],
   "methodology": [
