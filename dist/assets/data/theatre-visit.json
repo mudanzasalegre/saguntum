@@ -1170,7 +1170,19 @@
       "fitBounds": false,
       "gallery": {
         "variant": "phototheque-v1",
+        "constructiveStudy": "./assets/visitas/theatre/modelos/ima-cavea-seccion-1996.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/ima-cavea-seccion-1996-visores.webp",
+            "width": 1240,
+            "height": 760,
+            "author": "Saguntum · Atlas vivo, a partir de Vega Pérez Gracia (UPC)",
+            "dateLabel": "Mediciones de dos gradas · estudio de enero de 1996",
+            "url": "https://upcommons.upc.edu/bitstream/handle/2117/93528/21capitulo12.pdf#page=17",
+            "alt": "Cortes iguales en escala de dos gradas: la central tiene 67 cm de recrecido, la superior 70. Se ilustra aparte la losa de 5 cm y el apoyo de 7 cm.",
+            "caption": "Dos medidas del graderío inferior, no una sección uniforme del Teatro. El acabado se muestra en un detalle independiente."
+          },
           {
             "kind": "documentary",
             "src": "./assets/visitas/theatre/fotos/peldanos-frente-joanbanjo-2011.webp",
