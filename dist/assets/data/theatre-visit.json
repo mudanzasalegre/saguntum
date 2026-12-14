@@ -3204,6 +3204,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/columna-pedestal-junta-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-columna-pedestal-junta.md",
+            "alt": "Antes y después del remate moldurado bajo la columna: dos piezas quedan separadas por una junta estrecha.",
+            "caption": "El frente distingue dos fragmentos junto al apoyo claro, sin abrir el pedestal ni tocar el fuste."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-puerta-central-visores.webp",
             "width": 1240,
             "height": 694,

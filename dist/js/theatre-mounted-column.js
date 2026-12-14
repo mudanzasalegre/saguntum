@@ -10,7 +10,7 @@ export function appendMountedStageColumn(b,K){
   const {x,z,deck}=anastylosis;
   b.box(key,x+dx,deck+(y0+y1)/2,z+dz,w,y1-y0,d,0,tint);
  };
- function chippedBlock(key,w,d,y0,y1,seed,dx=0,dz=0){
+ function chippedBlock(key,w,d,y0,y1,seed,dx=0,dz=0,frontJoint=null){
   const {x,z,deck}=anastylosis;
   const cut=Math.min(w,d)*.078,rx=w/2,rz=d/2;
   const ring=[[-rx+cut,-rz],[-rx,-rz+cut],[-rx,rz-cut],[-rx+cut,rz],[rx-cut,rz],[rx,rz-cut],[rx,-rz+cut],[rx-cut,-rz]];
@@ -18,7 +18,23 @@ export function appendMountedStageColumn(b,K){
   const bottom=loop(y0,.96),top=loop(y1,.99);
   for(let i=0;i<8;i++){
    const j=(i+1)%8,p=[];
-   quad(p,bottom[i],bottom[j],top[j],top[i]);
+   if(i===3&&frontJoint){
+    // Visible joint between both moulded fragments. Balaguer and Dorieo
+    // show the seam in the front, not the assembly behind the stones.
+    const blend=(a,c,t)=>a.map((v,k)=>v+(c[k]-v)*t);
+    const uv=(a,c,u)=>blend(a,c,u);
+    const [lo,hi]=frontJoint,half=.018/w;
+    const a=bottom[i],c=bottom[j],d=top[j],e=top[i];
+    const l=uv(a,c,lo-half),r=uv(a,c,lo+half),t=uv(e,d,hi-half),u=uv(e,d,hi+half);
+    const inset=k=>[k[0],k[1],k[2]-.037];
+    const kl=inset(l),kr=inset(r),kt=inset(t),ku=inset(u);
+    quad(p,a,l,t,e);quad(p,r,c,d,u);
+    const rim=[],bed=[];
+    quad(rim,l,kl,kt,t);quad(rim,kr,r,u,ku);
+    quad(rim,l,r,kr,kl);quad(rim,kt,ku,u,t);
+    quad(bed,kl,kr,ku,kt);
+    b.raw(key,rim,.77);b.raw(key,bed,.635);
+   }else quad(p,bottom[i],bottom[j],top[j],top[i]);
    p.push(x+dx,deck+y1,z+dz,...top[i],...top[j]);
    p.push(x+dx,deck+y0,z+dz,...bottom[j],...bottom[i]);
    // Gentle variation by face, not a copied photograph or fake inscription.
@@ -36,8 +52,8 @@ export function appendMountedStageColumn(b,K){
  displayBox(fill,1.02,.52,.24,1.62,0,-.31);
  chippedBlock(ashlar,1.02,.64,.24,.84,379,0,.18);
  chippedBlock(ashlar,1.01,.64,.87,1.45,907,0,.18);
- chippedBlock(carved,1.33,.79,1.45,1.56,329,0,.11);
- chippedBlock(carved,1.48,.86,1.56,1.66,855,0,.10);
+ chippedBlock(carved,1.33,.79,1.45,1.56,329,0,.11,[.48,.506]);
+ chippedBlock(carved,1.48,.86,1.56,1.66,855,0,.10,[.506,.49]);
  mouldedProfile(fill,[[1.65,.43],[1.72,.43],[1.77,.35],[1.83,.34],[1.88,.28]]);
  mouldedProfile(ashlar,[[1.88,.29],[3.57,.267]],.92,28);
  mouldedProfile(fill,[[3.57,.267],[5.29,.251]],1,28);
