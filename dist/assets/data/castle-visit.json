@@ -3340,6 +3340,20 @@
             "adaptation": "Reducción y conversión a WebP. Misma licencia."
           },
           {
+            "src": "./assets/visitas/castle/fotos/san-fernando-bastion-frontal-2015.webp",
+            "width": 1240,
+            "height": 826,
+            "alt": "Vista frontal en color desde San Fernando: bastión saliente a la izquierda y arco bajo entre los muros.",
+            "caption": "La vista de 2015 muestra cómo el bastión se adelanta respecto al arco visto desde San Fernando. En la cara de piedra se distinguen juntas oscuras discontinuas. La foto no acredita el estado actual del paso ni la posición actual de las balizas.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto,_castillo_01-16a.JPG",
+            "kind": "documentary",
+            "author": "Lameiro (Wikimedia Commons)",
+            "dateLabel": "2 de junio de 2015",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/san-fernando-cara-oeste-2014.webp",
             "width": 900,
             "height": 600,
