@@ -253,8 +253,21 @@ function front(g,lo,hi,materials){
  bar(j0,.788,split,.49,.032);
  mesh(g,panel,materials.depth,'paño ciego inferior del acceso',false);
  mesh(g,reflection,materials.gateTone,'tonos de la puerta, lectura de archivo',false);
- f(coping,-.06,width+.06,hi-.115,hi+.035,.13);
- f(coping,-.035,width+.035,hi-.235,hi-.129,.066);
+ // The front photograph (Llueca, p. 434) separates a projecting cap
+ // from a narrower shadow line below it. Close the profile of both bands
+ // at the existing facade, rather than leaving floating front planes.
+ // Projection and heights retain the existing visual interpretation.
+ const copingBand=(a,b,y,h,v)=>{
+  const back=-.015;
+  f(coping,a,b,y,h,v);
+  add(coping,P(a,h,back),P(a,h,v),P(b,h,v),P(b,h,back));
+  add(coping,P(a,y,v),P(a,y,back),P(b,y,back),P(b,y,v));
+  add(coping,P(a,y,back),P(a,y,v),P(a,h,v),P(a,h,back));
+  add(coping,P(b,y,v),P(b,y,back),P(b,h,back),P(b,h,v));
+  add(coping,P(b,y,back),P(a,y,back),P(a,h,back),P(b,h,back));
+ };
+ copingBand(-.06,width+.06,hi-.115,hi+.035,.13);
+ copingBand(-.035,width+.035,hi-.235,hi-.129,.066);
  mesh(g,upperFrames,materials.reveal,'recercos altos conservados en la fotografía');
  const o=D.terraceDepth;
  add(terrace,P(0,lo,0),P(0,lo,o),P(width,lo,o),P(width,lo,0));
