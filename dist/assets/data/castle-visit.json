@@ -2971,6 +2971,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/conejera-cornisa-oeste-visores.webp",
+            "author": "Saguntum · Atlas vivo",
+            "width": 1240,
+            "height": 475,
+            "dateLabel": "Comparativa del modelo · muralla oeste",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-conejera-cornisa-oeste.md",
+            "alt": "Dos vistas 3D del lienzo occidental. A la derecha, una faja más clara bajo el borde de la muralla.",
+            "caption": "La faja clara se distingue en el lienzo que da al Teatro. Se suaviza el borde sin mover las esquinas ni completar el adarve."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/tres-castellets-portillo-lectura.webp",
             "author": "Saguntum · Atlas vivo",
             "width": 1240,
@@ -3058,6 +3069,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "El frente exterior de la Conejera visto desde poniente",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-13.jpg",
+            "note": "Galería publicada en 2022, sin fecha de toma declarada. Se distingue la faja bajo el borde, no se puede medir su altura."
+          },
           {
             "label": "Foto del portillo oriental de Tres Castellets",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-12.jpg",

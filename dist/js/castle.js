@@ -206,6 +206,35 @@ function appendVisitorClerestory(batch,key,a,b,top,clockwise,index){
  for(let i=0;i<divisions.length;i++)add('stone',divisions[i],.225,top-.433,i%3===0?.104:.092,.453,.11,.68+(i%3)*.10);
 }
 
+// The west-facing run from the north corner to the first small projection:
+// ICV 2025 fixes the line; the two photo angles constrain the visible band.
+const CONEJERA_COURSE_EDGE=[[-.2765699,39.6772773],[-.2768621,39.6770558]];
+const samePoint=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<.0000006;
+const conejeraCourseEdge=(a,b)=>CONEJERA_COURSE_EDGE.every(p=>samePoint(a,p)||samePoint(b,p));
+
+// Partition the existing two triangles instead of pasting a second face over
+// the stone. Depth here is a visual scale below the surviving crest, not a survey.
+function conejeraCourses(A,B,C,D){
+ const a={p:A,y:D[1]-A[1]},b={p:B,y:C[1]-B[1]},c={p:C,y:0},d={p:D,y:0};
+ const clip=(poly,h,lower)=>{
+  const keep=q=>lower?q.y>=h:q.y<=h;
+  return poly.flatMap((u,i)=>{
+   const v=poly[(i+1)%poly.length],k=keep(u),j=keep(v);
+   if(k===j)return k?[u]:[];
+   const t=(h-u.y)/(v.y-u.y),cross={y:h,p:u.p.map((p,n)=>p+(v.p[n]-p)*t)};
+   return k?[u,cross]:[cross];
+  });
+ };
+ const parts=[[],[],[]];
+ for(const tri of [[a,b,c],[a,c,d]]){
+  const zones=[clip(tri,.47,true),clip(clip(tri,.47,false),.31,true),clip(tri,.31,false)];
+  zones.forEach((poly,i)=>{
+   for(let j=1;j+1<poly.length;j++)parts[i].push(...poly[0].p,...poly[j].p,...poly[j+1].p);
+  });
+ }
+ return parts;
+}
+
 function inside(x,z,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.z>z)!==(b.z>z)&&x<(b.x-a.x)*(z-a.z)/(b.z-a.z)+a.x)c=!c;}return c;}
 function distanceToSegment(p,a,b){const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz,t=l?clamp(((p.x-a.x)*dx+(p.z-a.z)*dz)/l,0,1):0;return Math.hypot(p.x-a.x-dx*t,p.z-a.z-dz*t);}
 function distanceToOutline(p,poly){let d=Infinity;for(let i=0;i<poly.length;i++)d=Math.min(d,distanceToSegment(p,poly[i],poly[(i+1)%poly.length]));return d;}
@@ -321,7 +350,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   }
   return outside;
  }
- function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0}={}){
+ function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0}={}){
   for(let k=0;k<line.length-1;k++){
    const a=line[k],b=line[k+1],dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);if(length<.07)continue;
    const nx=-dz/length,nz=dx/length,n=Math.max(1,Math.ceil(length/1.8)),yaw=-Math.atan2(dz,dx);
@@ -334,13 +363,31 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     const ha=at(pa),hb=at(pb),v=[];
     const weather=height<.3?.02:broken?Math.min(1.12,height*.32):Math.min(.32,height*.08);
     ha.top+=(noise(seed+k*71+j)-.5)*weather;hb.top+=(noise(seed+k*71+j+1)-.5)*weather;
+    if(conejeraCourseSide){
+     // The photographed coping is nearly continuous within the run. Suppress
+     // short DEM ripples without moving either corner or setting a surveyed level.
+     const y0=at(a).top+(noise(seed+k*71)-.5)*weather,y1=at(b).top+(noise(seed+k*71+n)-.5)*weather;
+     const follow=(h,t)=>{
+      const continuity=Math.min(1,length*Math.min(t,1-t)*.50);
+      const delta=y0+(y1-y0)*t-h.top;
+      h.top+=Math.min(.78,Math.max(-.78,delta))*continuity;
+     };
+     follow(ha,ta);follow(hb,tb);
+    }
     if(topCap){ha.top=Math.max(ha.base+.45,topCap(pa,ha.top));hb.top=Math.max(hb.base+.45,topCap(pb,hb.top));}
     const p=(a,h,side,top)=>[a.x+nx*side*thickness*(top?.5:.57),top?h.top:h.base,a.z+nz*side*thickness*(top?.5:.57)];
     const faceTint=.91+noise(seed+j+k*17)*.16;
     const addFace=(side,A,B,C,D)=>{
      if(side===dosMayoFinish)appendDosMayoPaleFace(batch,keyFor(region,component,period,PALER_DOS_MAYO_TAPIA),v,A,B,C,D,faceTint);
      else if(side===estTapiaSide)appendEstudiantesTapiaFace(THREE,batch,keyFor(region,component,period,EST_TAPIA.key),[A,B,C,D],side>0?ta:tb,side>0?tb:ta,faceTint);
-     else quad(v,A,B,C,D);
+     else if(side===conejeraCourseSide){
+      const [lower,edge,upper]=conejeraCourses(A,B,C,D);
+      v.push(...lower);
+      batch.raw(keyFor(region,component,period,'worn-ashlar'),edge,faceTint*.94);
+      batch.raw(key,upper,faceTint*.86);
+      qa.conejeraCornice??={edges:CONEJERA_COURSE_EDGE,segments:0,lengthM:0,depthsBelowCrown:[.31,.47],measuredElevation:false};
+      qa.conejeraCornice.segments++;qa.conejeraCornice.lengthM+=segmentLength;
+     }else quad(v,A,B,C,D);
     };
     addFace(1,p(pa,ha,1,false),p(pb,hb,1,false),p(pb,hb,1,true),p(pa,ha,1,true));
     addFace(-1,p(pb,hb,-1,false),p(pa,ha,-1,false),p(pa,ha,-1,true),p(pb,hb,-1,true));
@@ -410,7 +457,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
   wall([a,b],{height,thickness,fabric,crown,topCap:museumCrown,arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
-   dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0});
+   dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0});
   perimeterArc+=length;
  }
  // Both photographed faces show the gateway rising above its immediate
