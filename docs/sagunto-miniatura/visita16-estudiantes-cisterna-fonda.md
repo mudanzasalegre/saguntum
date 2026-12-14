@@ -1,0 +1,9 @@
+# Castillo · La cisterna fonda de la entrada antigua
+
+La parada **Estudiantes** muestra una sección, un perfil longitudinal y una vista interior orientativa de la cisterna profunda. No es el **Llavaner**, un depósito diferente con cubierta de losas. No se añade una boca al mapa ni se abre el depósito a una visita física.
+
+- [Civera, ARSE 41 (2007), croquis p. 181](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=33). Planta de **13,85 × 3,50 m**, **5,50 m** del fondo al arranque y **6,25 m** a la clave. Los **0,75 m** de flecha se obtienen por diferencia. El modelo conserva las cuatro medidas; el arco circular que une esas cotas es una aproximación al trazo de campo, no un levantamiento de cada junta.
+- [Descripción del número 21, serie romana, p. 178](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=30). Dos brocales, portillo oriental, caja de hormigón y opus signinum desconchado. También se describen bases de columna y una base de pedestal. El estudio los menciona sin perforar la cubierta ni situar las piezas sueltas; el croquis no da sus coordenadas y no se presume acceso actual.
+- [Foto de la cisterna de la entrada antigua, p. 169](https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=21). Contraste para el aspecto discontinuo de las paredes; se enlaza y no se reproducen sus píxeles. La distribución y tonalidad del acabado son interpretativas.
+
+Las superficies claras y la retirada de la pared próxima en el perfil señalan el corte virtual, no el espesor de las paredes ni una entrada. La escala de la sección no implica que se mida una cota desde el pavimento de hoy. El terreno y los recorridos de los visores no cambian.

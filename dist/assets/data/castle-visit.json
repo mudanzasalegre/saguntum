@@ -3974,8 +3974,20 @@
       "order": 23,
       "readingMinutes": 2,
       "gallery": {
+        "constructiveStudy": "./assets/visitas/castle/modelos/estudiantes-cisterna-fonda.html",
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/estudiantes-cisterna-fonda-visores.webp",
+            "width": 1240,
+            "height": 750,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · lectura de Civera (2007)",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=33",
+            "alt": "Corte transversal y vista oblicua de la cisterna fonda. Se distinguen las alturas de 5,50 y 6,25 metros de la bóveda y las dimensiones en planta de 13,85 por 3,50 metros.",
+            "caption": "Depósito profundo de la entrada antigua, distinto del Llavaner. El corte lee la bóveda documentada sin situar bocas ni un acceso actual."
+          },
             {
               "kind": "diagram",
               "src": "./assets/visitas/castle/fotos/estudiantes-tapia-exterior-visores.webp",
