@@ -61,3 +61,62 @@ export function buildEspolonFront({outline,world,batch,keyFor,heightAt,qa,stats,
  qa.espolonFront={first,last,length,stations:section.map(({head,inHead,inFoot,foot,shoulder})=>({head,inHead,inFoot,foot,shoulder})),triangles:(torso.length+base.length)/9,dimensions:'approximate',walkable:false};
  return [first,last];
 }
+
+// Photograph 98 shows a solid angled return, not separate cuboids.
+// Match only the next five mapped runs, leaving horseshoe, path, and terrace alone.
+export const ESPOLON_RETURN_REGISTER=Object.freeze([...ESPOLON_REGISTER.slice(7),
+ [-.2837034,39.6770022],[-.2837119,39.6769856],[-.2836895,39.6769585],
+ [-.2835582,39.6768416],[-.2835791,39.6768073]].map(Object.freeze));
+export function buildEspolonReturn({outline,world,batch,keyFor,heightAt,qa,stats,inside,noise}){
+ const at=outline.findIndex((_p,i)=>ESPOLON_RETURN_REGISTER.every((q,j)=>near(outline[i+j],q)));
+ if(at<0||qa.espolonFront?.last!==at+1)return null;
+ const first=at+1,last=at+6,nodes=world.slice(first,last+1);
+ const side=(a,b)=>{
+  const dx=b.x-a.x,dz=b.z-a.z,l=H(dx,dz),nx=-dz/l,nz=dx/l;
+  const inner=inside((a.x+b.x)*.5+nx*3,(a.z+b.z)*.5+nz*3,world)?1:-1;
+  return {x:-inner*nx,z:-inner*nz,len:l};
+ };
+ const normals=nodes.slice(1).map((b,i)=>side(nodes[i],b)),out=side(nodes.at(-1),world[last+1]);
+ const field=(p,n,k)=>heightAt(p.x+n.x*k,p.z+n.z*k);
+ const triple=(p,n)=>[field(p,n,-THICKNESS*.6),field(p,n,0),field(p,n,THICKNESS*.6)];
+ const topAt=(p,n,bump=0)=>Math.max(...triple(p,n))+(n.z<-.34?4.25:4.85)+bump;
+ const sectionAt=(p,n,top,flare,seam=false)=>{
+  const base=Math.min(...triple(p,n))-.35,w=THICKNESS*.57,tw=THICKNESS*.5;
+  const to=(k,y)=>[p.x+n.x*k,y,p.z+n.z*k];
+  const toe=to(w+flare,seam?base:Math.min(base,field(p,n,w+flare)-.22));
+  return {head:to(tw,top),inHead:to(-tw,top),inFoot:to(-w,base),foot:toe,
+   shoulder:to(seam?lerp(w,tw,.32):w*.97,seam?lerp(base,top,.32):Math.min(top-1.10,base+1.66)),p};
+ };
+ const seam0={...qa.espolonFront.stations.at(-1),p:nodes[0]};
+ const seam1=sectionAt(nodes.at(-1),out,topAt(nodes.at(-1),out,(noise(400+last*13)-.5)*(out.z<-.34?.32:1.12)),0,true);
+ const cornerTop=[seam0.head[1],null,null,null,null,seam1.head[1]];
+ const cornerSections=nodes.map((p,i)=>{
+  if(i===0)return seam0;if(i===nodes.length-1)return seam1;
+  const a=normals[i-1],b=normals[i],f=Math.max(1.05,1+a.x*b.x+a.z*b.z);
+  const n={x:(a.x+b.x)/f,z:(a.z+b.z)/f};
+  const t=cornerTop[i]=topAt(p,n,i===3?.24:.04);
+  return sectionAt(p,n,t,[0,.36,.53,.45,.17,0][i]);
+ });
+ const wall=[],foot=[],corner=[],stations=[cornerSections[0]];let length=0;
+ for(let i=0;i<normals.length;i++){
+  const n=normals[i],ext=[n.x,0,n.z],a=nodes[i],b=nodes[i+1];
+  const slices=Math.max(2,Math.ceil(n.len/2.1));let prev=cornerSections[i];
+  const k0=[0,.36,.53,.45,.17,0];
+  for(let j=1;j<=slices;j++){
+   const u=j/slices,pt={x:lerp(a.x,b.x,u),z:lerp(a.z,b.z,u)};
+   const next=j===slices?cornerSections[i+1]:sectionAt(pt,n,lerp(cornerTop[i],cornerTop[i+1],u),lerp(k0[i],k0[i+1],u));
+   quad(wall,prev.shoulder,next.shoulder,next.head,prev.head,ext);
+   quad((i===2&&j===slices)||(i===3&&j===1)?corner:foot,prev.foot,next.foot,next.shoulder,prev.shoulder,ext);
+   quad(wall,prev.inFoot,next.inFoot,next.inHead,prev.inHead,[-n.x,0,-n.z]);
+   quad(wall,prev.head,next.head,next.inHead,prev.inHead,[0,1,0]);
+   stations.push(next);prev=next;
+  }
+  qa.wallBases.push({x:(a.x+b.x)*.5,z:(a.z+b.z)*.5,bottom:Math.min(cornerSections[i].foot[1],cornerSections[i+1].foot[1]),top:Math.max(cornerTop[i],cornerTop[i+1]),component:'espolon-retorno-angular',kind:'east-masonry',thickness:THICKNESS});
+  length+=n.len;
+ }
+ const key=keyFor('dos-mayo','espolon-retorno-angular','unknown','east-masonry');
+ batch.raw(key,wall,.92);batch.raw(key,foot,.80);batch.raw(key,corner,.87);
+ stats.wallLengthM+=length;stats.perimeterLengthM+=length;
+ qa.espolonReturn={first,last,length,stations:stations.map(({p,...q})=>q),triangles:(wall.length+foot.length+corner.length)/9,dimensions:'approximate',walkable:false};
+ return [first,last];
+}

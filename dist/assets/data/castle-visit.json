@@ -5223,6 +5223,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/espolon-retorno-angular-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación de la maqueta",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-espolon-retorno-angular.md",
+            "alt": "Dos vistas desde la ladera del Espolón comparan el retorno antiguo, fragmentado en bloques, y los paños unidos de la versión nueva.",
+            "caption": "El retorno angular enlaza con el frente curvo y tiene un pie diferenciado. El ajuste no abre un paso nuevo ni modifica el terreno."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/espolon-frente-curvo-visores.webp",
             "width": 1240,
             "height": 694,
