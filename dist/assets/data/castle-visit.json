@@ -2414,8 +2414,8 @@
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Almenara_01.jpg",
-            "alt": "Escalera del adarve norte de Almenara: un pretil claro sube a su izquierda, y un muro bajo de piedra irregular sale hacia el patio a la derecha.",
-            "caption": "Desde el arranque occidental se distinguen el pretil inclinado que acompaña a la escalera y el muro bajo de mampostería que sale hacia el patio. No son las dos caras de un mismo muro.",
+            "alt": "Escalera del adarve norte de Almenara, con un pretil claro inclinado a la izquierda, marcas oscuras verticales en el paño y un muro bajo de piedra irregular separado hacia el patio.",
+            "caption": "Desde el arranque occidental se distinguen el pretil inclinado, las marcas oscuras bajo el adarve y el muro bajo de mampostería que sale hacia el patio. El pretil y ese muro son elementos distintos.",
             "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
           },
           {
@@ -2518,20 +2518,6 @@
             "alt": "Interior sin cubierta de la nave oriental de Almenara, con una hilera de aberturas a la izquierda y la ventana del testero al fondo.",
             "caption": "Nave oriental de Almenara, mirando hacia el testero norte. La madera sobresale por ambos lados de la ventana y el alféizar de ladrillo queda debajo.",
             "adaptation": "Reducción a 1135 × 757 y conversión a WebP, sin recorte. Misma licencia."
-          },
-          {
-            "src": "./assets/visitas/castillo/fotos/almenara-adarve-mike2014.webp",
-            "kind": "documentary",
-            "width": 1040,
-            "height": 693,
-            "author": "Mike1979 Russia",
-            "dateLabel": "29 de julio de 2014",
-            "alt": "Escalera del adarve de la batería norte de Almenara y paño interior claro con marcas oscuras que bajan en vertical.",
-            "caption": "Desde el patio se ven la escalera y las marcas oscuras bajo el borde del adarve. El contraste con la piedra de los muros bajos ayuda a distinguir ambos cuerpos.",
-            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Placa_Almenara_01.jpg",
-            "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-            "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
           }
         ],
         "archiveLinks": [
