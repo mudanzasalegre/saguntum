@@ -4543,11 +4543,23 @@
       "readingMinutes": 2,
       "nearLabel": "Ver los almacenes",
       "gallery": {
+        "archaeologicalStudy": "./assets/visitas/castle/modelos/tres-pouets-muralla.html",
         "herculesWaterStudy": "./assets/visitas/castle/modelos/ciudadela-cisternas-hercules.html",
         "variant": "phototheque-v1",
         "constructiveStudy": "./assets/visitas/castle/modelos/telegrafo-ciudadela-linea.html",
         "hydraulicContextStudy": "./assets/visitas/castle/modelos/tres-pouets.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/tres-pouets-muralla-visores.webp",
+            "width": 1240,
+            "height": 730,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · lectura de las fotos de 2019",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-tres-pouets-muralla.md",
+            "alt": "Dos vistas de los bloques conservados en la esquina ibérica de Els Tres Pouets, con un frente escalonado y su retorno de piedra.",
+            "caption": "La esquina ibérica al pie de la Ciudadela conserva dos caras con bloques desiguales. Las proporciones son interpretativas y la maqueta no abre un acceso."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/telegrafo-zocalo-este-visores.webp",
@@ -4783,6 +4795,21 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Els Tres Pouets: frente de la esquina conservada",
+            "url": "https://s1.wklcdn.com/image_15/451345/35624778/23024704.400x300.jpg",
+            "note": "eoc, abril de 2019. Fotografía a pie de ladera; no es una escala de medición."
+          },
+          {
+            "label": "La otra cara de la misma esquina ibérica",
+            "url": "https://s2.wklcdn.com/image_15/451345/35624778/23031266.400x300.jpg",
+            "note": "eoc, abril de 2019. Se reconoce la continuidad de las hiladas al girar."
+          },
+          {
+            "label": "Planta de excavación del tramo ibérico de Els Tres Pouets",
+            "url": "https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=43",
+            "note": "Levantamiento de Rouillard, reproducido en la hoja 43. No prueba alturas ni acceso actual."
+          },
           {
             "label": "Girar hacia las piedras del pie · panorama desde el foso",
             "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.6764877%2C-0.2821925&heading=166&pitch=-6",
