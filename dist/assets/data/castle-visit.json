@@ -4477,6 +4477,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/telegrafo-zocalo-este-visores.webp",
+            "width": 1240,
+            "height": 695,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa de diciembre de 2026",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/tel-sagunto-3.jpg",
+            "alt": "Comparativa al pie de la cara este. Se distingue el escalón suave entre el muro superior y el zócalo de piedra.",
+            "caption": "El pie de piedra asoma por delante del paño este. La magnitud del saliente no está medida; no se ha cambiado el suelo ni la altura de la entrada."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/telegrafo-mamposteria-matices-visores.webp",
             "width": 1240,
             "height": 695,

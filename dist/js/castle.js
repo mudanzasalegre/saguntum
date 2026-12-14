@@ -5,7 +5,7 @@ import {appendTelegraphNorthSight} from './castle-telegraph-north-sight.js';
 import {telegraphFootprintFrame} from './castle-telegraph-footprint.js';
 import {TELEGRAPH_MASONRY} from './castle-telegraph-masonry.js';
 import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,appendDosMayoUpperBlocks} from './castle-dos-mayo-tapia-clara.js';
-import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins,appendTelegraphCordon,appendTelegraphSouthPlinth} from './castle-telegraph-north-lintel.js';
+import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins,appendTelegraphCordon,appendTelegraphSouthPlinth,appendTelegraphEastSkirt} from './castle-telegraph-north-lintel.js';
 import {matchMuseumAnnexWall,buildMuseumAnnexWall} from "./castle-museo-militar-anexo.js";
 import {MILITARY_MUSEUM_ID,buildMilitaryMuseumPortico} from './castle-museo-militar-portico.js';
 import {SAN_FERNANDO_TRACK,isSanFernandoTrack,appendSanFernandoTrack} from './castle-san-fernando-track.js';
@@ -532,6 +532,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   for(let i=0;i<4;i++){
    const a=corners[i],b=corners[(i+1)%4],positions=[],bottomA=Math.min(footprint.ground(a.x,a.z)-.23,base-.12),bottomB=Math.min(footprint.ground(b.x,b.z)-.23,base-.12);
    if(i===2)appendTelegraphSouthPlinth({batch,key,a,b,loA:bottomA,loB:bottomB,top:base+.05});
+   else if(i===1)appendTelegraphEastSkirt({batch,key,a,b,ground:footprint.ground,top:base+.05});
    else{quad(positions,[b.x,bottomB,b.z],[a.x,bottomA,a.z],[a.x,base+.05,a.z],[b.x,base+.05,b.z]);batch.raw(key,positions,.93);}
   }
   const faceStone=keyFor('ciudadela','telegrafo','modern',TELEGRAPH_MASONRY.key);

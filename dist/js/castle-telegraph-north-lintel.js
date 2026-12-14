@@ -104,3 +104,23 @@ export function appendTelegraphSouthPlinth({batch,key,a,b,loA,loB,top}){
   if(c)for(let i=0,start=c.length-colors.length;i<colors.length;i++)c[start+i]=colors[i];
  }
 }
+
+// The east face stands back over an exposed stone foot in NE and SE photos.
+// Photo-derived envelope only. Do not assign a surveyed width, change the
+// terrain or extend this inference past the two east corners.
+export function appendTelegraphEastSkirt({batch,key,a,b,ground,top}){
+ const row=[0,.075,.27,.49,.70,.92,1],shift=[0,.132,.155,.145,.160,.120,0];
+ const face=[],edge=[];
+ const strip=(target,q,p,r,s)=>target.push(...q,...p,...r,...q,...r,...s);
+ const stations=row.map((u,i)=>{
+  const z=a.z+(b.z-a.z)*u,x=a.x+(b.x-a.x)*u;
+  const footX=x+shift[i],bottom=Math.min(ground(footX,z)-.23,top-.17);
+  return {top:[x,top,z],shoulder:[footX,top-.101,z],foot:[footX,bottom,z]};
+ });
+ for(let i=1;i<stations.length;i++){
+  const p=stations[i-1],q=stations[i];
+  strip(edge,q.shoulder,p.shoulder,p.top,q.top);
+  strip(face,q.foot,p.foot,p.shoulder,q.shoulder);
+ }
+ batch.raw(key,face,.93);batch.raw(key,edge,.96);
+}
