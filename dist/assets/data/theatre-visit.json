@@ -3337,6 +3337,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/trasera-zocalo-torre-oeste-visores.webp",
+            "width": 1240,
+            "height": 690,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-trasera-zocalo-torre-oeste.md",
+            "alt": "Dos vistas iguales del zócalo de la torre trasera situada al oeste. La versión revisada separa la fábrica cálida e irregular del pie y las hiladas claras superiores.",
+            "caption": "Desde la calle, el zócalo occidental se reconoce por el encuentro de dos aparejos. Se mantiene la forma del muro; el límite y el color exactos son interpretativos."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/escaleras-laterales-huellas-visores.webp",
             "width": 1120,
             "height": 735,
