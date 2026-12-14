@@ -2873,6 +2873,20 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "src": "./assets/visitas/castle/fotos/almenara-ruina-sur-icv-2020-2025.webp",
+            "width": 1120,
+            "height": 525,
+            "kind": "diagram",
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+            "dateLabel": "Vuelos de 2020 y 2025",
+            "license": "Creative Commons Attribution (CC BY)",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-almenara-ruina-sur-dos-vuelos.md",
+            "alt": "Dos ortofotos de la misma ruina meridional de Almenara. Se reconoce un muro largo claro, su retorno y el camino curvo al sur. En 2025 el firme se ve más continuo.",
+            "caption": "Los dos vuelos permiten reconocer el mismo muro largo y su retorno. En 2025 destaca más la franja clara del camino. La comparación no fecha una obra, no confirma el acceso a pie ni permite medir la altura de los muros.",
+            "adaptation": "Recortes WMS a igual extensión y escala, sin retoque de color, con rótulos, flecha del norte y escala añadidos. Ortofotos bajo Creative Commons Attribution (CC BY)."
+          },
+          {
             "src": "./assets/visitas/castillo/fotos/almenara-ruina-sur-icv-2025.webp",
             "width": 735,
             "height": 675,
