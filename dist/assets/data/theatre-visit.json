@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-museo-panel-central-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del museo anterior a 1990",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-museo-panel-central.md",
+            "alt": "Antes y después de la fachada del antiguo museo: el rectángulo bajo la ranura central se distingue de las hiladas de sillares que lo rodean.",
+            "caption": "La foto de archivo muestra un paño menos articulado por juntas bajo la ranura central. El modelo lo distingue sin enrasar la ranura, añadir un hueco ni modificar el pequeño motivo de la puerta."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-aditus-oeste-frente-visores.webp",
             "width": 1240,
             "height": 694,

@@ -190,12 +190,18 @@ function front(g,lo,hi,materials){
   const span=t===D.door.at?D.centreSlotWidth:D.slotWidth;
   return [t*width-span/2,t*width+span/2,hi-D.slotDrop-D.slotHeight,hi-D.slotDrop,.17];
  });
+ // The matte face visible under the wider central slot is not a new opening.
+ const [panelLeft,panelRight,panelTop]=slits[D.slits.indexOf(D.door.at)],panelFoot=panelTop-.48;
  const cuts=[door,...slits],Xs=[0,width,...cuts.flatMap(([l,r])=>[l,r])].sort((a,b)=>a-b),Ys=[...new Set([lo,hi,...cuts.flatMap(([, ,bot,top])=>[bot,top])])].sort((a,b)=>a-b);
- const face=newFace(),returns=newFace(),shadow=newFace(), coping=newFace(), terrace=newFace(),support=newFace(),supportFront=newFace(),capBand=newFace(),bedJoint=newFace(),upperFrames=newFace();
+ const face=newFace(),centreInfill=newFace(),returns=newFace(),shadow=newFace(), coping=newFace(), terrace=newFace(),support=newFace(),supportFront=newFace(),capBand=newFace(),bedJoint=newFace(),upperFrames=newFace();
  const f=(dest,x0,x1,y0,y1,v=0)=>add(dest,P(x0,y0,v),P(x1,y0,v),P(x1,y1,v),P(x0,y1,v),[[x0/4.6,y0/4.6],[x1/4.6,y0/4.6],[x1/4.6,y1/4.6],[x0/4.6,y1/4.6]]);
  for(let j=0;j<Ys.length-1;j++)for(let i=0;i<Xs.length-1;i++){
   const [a,b]=Xs.slice(i,i+2),[y,h]=Ys.slice(j,j+2),m=(a+b)*.5,n=(y+h)*.5;
-  if(!cuts.some(([l,r,bot,top])=>m>l&&m<r&&n>bot&&n<top))f(face,a,b,y,h);
+  if(cuts.some(([l,r,bot,top])=>m>l&&m<r&&n>bot&&n<top))continue;
+  if(m>panelLeft&&m<panelRight&&h===panelTop&&y<panelFoot){
+   f(face,a,b,y,panelFoot);
+   f(centreInfill,a,b,panelFoot,h);
+  }else f(face,a,b,y,h);
  }
  for(const [a,b,y,h,d]of cuts){
   add(returns,P(a,y,0),P(a,y,-d),P(a,h,-d),P(a,h,0));
@@ -269,6 +275,7 @@ function front(g,lo,hi,materials){
   rod(frontRail,P(x,lo+.10,v),P(x,top,v),i%9===0?.046:.022);
  }
  mesh(g,face,materials.frontWall,'fachada corta de sillería con huecos');
+ mesh(g,centreInfill,materials.centreInfill,'paño mate bajo la ranura central');
  mesh(g,returns,materials.trim,'jambas y dintel de la puerta');
  mesh(g,shadow,materials.depth,'trasdós sin interior recreado',false);
  mesh(g,coping,materials.trim,'cornisa corrida de la fachada');
@@ -374,7 +381,25 @@ export function createPreReformTheatreMuseum(){
   retainingFront.map=retainingFront.bumpMap=retainingFrontMap;
   retainingFront.addEventListener('dispose',()=>retainingFrontMap.dispose());
  }
- const materials={wall,frontWall,retaining,retainingFront,
+ // Low-contrast procedural grain only; the archival photo establishes
+ // a less jointed appearance, not an exact finish or a lithology.
+ const panelMap=(()=> {
+  if(typeof document==='undefined')return null;
+  const c=document.createElement('canvas'),n=128;c.width=c.height=n;
+  const g=c.getContext('2d'),im=g.createImageData(n,n);
+  let seed=29817;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+   const wave=Math.sin(x*Math.PI/16)*Math.cos(y*Math.PI/16);
+   const v=224+wave*5+(seed>>>29)-4,i=(y*n+x)*4;
+   im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;
+  }
+  g.putImageData(im,0,0);
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,3);return t;
+ })();
+ const centreInfill=new T.MeshStandardMaterial({color:panelMap?'#bfb9ab':'#aaa497',map:panelMap,roughness:1,side:T.DoubleSide});
+ if(panelMap)centreInfill.addEventListener('dispose',()=>panelMap.dispose());
+ const materials={wall,frontWall,retaining,retainingFront,centreInfill,
   capBand:new T.MeshStandardMaterial({color:'#d4cebf',roughness:.96,side:T.DoubleSide}),
   tablet:new T.MeshStandardMaterial({color:'#dad3bf',roughness:.98,side:T.DoubleSide}),
   bedJoint:new T.MeshStandardMaterial({color:'#7a7467',roughness:1,side:T.DoubleSide}),
