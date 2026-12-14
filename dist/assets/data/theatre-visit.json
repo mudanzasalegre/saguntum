@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-aditus-oeste-frente-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo anterior a 1990",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-aditus-oeste-frente.md",
+            "alt": "El arco bajo del aditus occidental antes de la reforma. Las dovelas se distinguen mejor, en tono claro en el frente, sin cambiar la abertura ni el intradós.",
+            "caption": "La cara de las dovelas que se ve desde fuera se lee más clara que la cara inferior del arco. No se repone ningún sillar ni se transforma el paso."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-arco-exterior-visores.webp",
             "width": 1240,
             "height": 694,
@@ -837,6 +848,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-aditus-oeste-frente-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo anterior a 1990",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-aditus-oeste-frente.md",
+            "alt": "El arco bajo del aditus occidental antes de la reforma. Las dovelas se distinguen mejor, en tono claro en el frente, sin cambiar la abertura ni el intradós.",
+            "caption": "La cara de las dovelas que se ve desde fuera se lee más clara que la cara inferior del arco. No se repone ningún sillar ni se transforma el paso."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-arco-exterior-visores.webp",
