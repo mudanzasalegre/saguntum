@@ -743,6 +743,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/foro-z01-piedra-madera-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Estudio de la vista de enero de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-foro-z01-piedra-madera.md",
+            "alt": "Estudio de la llegada entre piedra y madera: huellas de piedra de distintos tonos y un rellano de tablas.",
+            "caption": "El encuentro se explica en una cuarta vista del estudio de la escalera. No se fija su cota ni se añade un paso a la maqueta navegable."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/foro-refuerzo-noroeste-lectura.webp",
             "author": "Saguntum · Atlas vivo",
             "width": 1240,
