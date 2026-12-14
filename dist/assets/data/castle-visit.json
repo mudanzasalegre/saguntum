@@ -3938,6 +3938,17 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/antiquarium-dintel-exterior-visores.webp",
+            "width": 1240,
+            "height": 395,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa de la maqueta",
+            "alt": "Antes y después de la puerta del Antiquarium desde la plaza: el frente del dintel muestra un grano fino y un tono gris claro, separado de los ladrillos y la madera.",
+            "caption": "El frente del dintel se lee como una sola pieza clara, con grano fino en lugar de juntas marcadas. El marco de madera, las jambas y la luz de paso no cambian.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-antiquarium-dintel-exterior.md"
+          },
+          {
             "src": "./assets/visitas/castle/fotos/antiquarium-tejas-alero-visores.webp",
             "width": 1270,
             "height": 445,

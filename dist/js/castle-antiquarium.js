@@ -116,7 +116,11 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
       else refineAntiquariumInsideWall({batch,key,tx,tz,build,original:'gate-brick',finish:ANTIQUARIUM_JAMB_FINISH.key});
       for(let y=sill+.09;y<top-.025;y+=.108)box('mortar',x,y,-.037,.18,.009,.012,0.90);
     }
-    box('worn-ashlar',u,top+.155,.14,w+.55,.31,.46,.93);
+    const lintel=()=>box('worn-ashlar',u,top+.155,.14,w+.55,.31,.46,.93);
+    // Only the flat face seen from the plaza reads as a single fine-grained slab.
+    // Reuse the partition helper with the opposite normal, leaving the soffit as drawn.
+    if(aperture.door)refineAntiquariumInsideWall({batch,key,tx:-tx,tz:-tz,build:lintel,original:'worn-ashlar',finish:'gallery-lintel-face'});
+    else lintel();
     if(sill)box('ashlar',u,sill-.035,.14,w+.19,.07,.45,.87);
     if(aperture.door){
       // Keep the virtual threshold free. The local joinery follows the documented detail.
