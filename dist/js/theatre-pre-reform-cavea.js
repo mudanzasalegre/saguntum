@@ -161,6 +161,18 @@ export function legacyMiddleSeatTint(r0,r1,angle,riser,localV){
  const face=riser?.85+.125*grain:.94+.075*grain+.12*atLip;
  return [1+band*(face+.008-1),1+band*(face-1),1+band*(face-.027*(1-breakInEdge)-1)];
 }
+// The broader tread at the low/middle break reads as a paler, less jointed
+// circulation band in HJPD (May 1979), and as the separated interval in
+// Almagro AA-013_02. This affects the horizontal face alone, not the posts,
+// levels, perimeter or the adjacent seat fronts.
+export function legacyPassageTreadTint(r0,r1,angle,riser,localV){
+ if(riser||Math.abs(r0-15.65)>.001||Math.abs(r1-17.03)>.001)return [1,1,1];
+ const end=T.MathUtils.smoothstep(Math.min(angle,Math.PI-angle),.12,.28);
+ const patch=.54+.29*Math.sin(angle*43+.8)+.17*Math.cos(angle*97+.4);
+ const edge=(1-T.MathUtils.smoothstep(localV,.08,.66))*(.035+.078*patch);
+ const light=end*(.105+.056*patch+edge);
+ return [1+.91*light,1+light,1+1.14*light];
+}
 function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false,edgeHeight=y1+.12,tone=1,seatBand=null}={}){
  const q=(r,y,a)=>[Math.cos(a)*(r+warp(a,r)),y,Math.sin(a)*(r+warp(a,r))];
  const put=(a,b,c,shade,riser)=>{
@@ -183,7 +195,7 @@ function ringShape(batch,angles,r0,r1,y0,y1,warp,band,{rise=true,edges=false,edg
      (riser?.018:.518)+v*.464);
     if(seatBand){
      const [a,b]=seatBand;
-     k=a<11.03?legacyOrchestraSeatTint(a,b,angle,riser,v):a>=17.03?legacyMiddleSeatTint(a,b,angle,riser,v):legacyLowerSeatTint(a,b,angle,riser,v);
+     k=a<11.03?legacyOrchestraSeatTint(a,b,angle,riser,v):a>=17.03?legacyMiddleSeatTint(a,b,angle,riser,v):a>=15.65?legacyPassageTreadTint(a,b,angle,riser,v):legacyLowerSeatTint(a,b,angle,riser,v);
     }
    }
    batch.c.push(...k.map(n=>n*shade));

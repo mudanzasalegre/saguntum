@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-franja-entre-gradas-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "alt": "En el graderío anterior a 1990, la franja horizontal entre las gradas bajas y las medias se distingue de las filas vecinas.",
+            "caption": "La franja ancha que se aprecia en las fotos de 1979 se lee mejor entre las gradas bajas y las medias. Se conservan el perfil y las divisiones del modelo.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-franja-entre-gradas.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/fletcher-cavea-1955-1959-cronologia.webp",
             "width": 1240,
             "height": 694,
@@ -1861,6 +1872,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-franja-entre-gradas-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "alt": "En el graderío anterior a 1990, la franja horizontal entre las gradas bajas y las medias se distingue de las filas vecinas.",
+            "caption": "La franja ancha que se aprecia en las fotos de 1979 se lee mejor entre las gradas bajas y las medias. Se conservan el perfil y las divisiones del modelo.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-franja-entre-gradas.md"
+          },
           {
             "src": "./assets/visitas/theatre/fotos/cavea-preobra-piedra-contrahuellas.webp",
             "width": 1180,
