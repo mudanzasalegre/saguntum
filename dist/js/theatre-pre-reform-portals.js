@@ -64,6 +64,33 @@ function mortarTexture(){
 // is a qualitative reading of the interwar and later repaired fabric
 // visible on the Fundación Arquia archive page, not a survey of stones.
 const EAST_FABRIC_EXTENT=Object.freeze({x0:-42.0,x1:-23.0,y0:-.3,y1:14.2});
+
+// Five marks that can be read on both historical angles near the cavea side
+// of the inner east aditus. Placement is approximate, not a measured socket.
+// Render them as surface tint: no drilled void, structural or functional claim.
+export const LEGACY_EAST_FACE_MARKS=Object.freeze([
+  [-26.28,6.51,.165,.175],[-26.24,4.87,.155,.190],[-26.30,2.44,.200,.172],
+  [-24.18,4.83,.148,.178],[-23.94,2.50,.184,.171]
+].map(Object.freeze));
+function tintEastFaceMarks(c,extent,sx,sy){
+ for(const [i,[x,y,w,h]] of LEGACY_EAST_FACE_MARKS.entries()){
+  c.save();
+  c.translate((x-extent.x0)*sx,(extent.y1-y)*sy);
+  c.scale(w*sx,h*sy);
+  c.rotate(i%2?.055:-.105);
+  c.fillStyle='rgba(233,214,178,.43)';
+  c.fillRect(-.66,.25,1.26,.33);
+  c.fillStyle='rgba(115,105,90,.40)';
+  c.fillRect(-.68,-.65,1.31,1.02);
+  c.fillStyle='rgba(52,47,37,.62)';
+  c.beginPath();c.moveTo(-.52,-.45);c.lineTo(.48,-.50);c.lineTo(.41,.37);
+  c.lineTo(-.54,.48);c.closePath();c.fill();
+  c.fillStyle='rgba(31,28,21,.47)';
+  c.fillRect(-.33,-.32,.62,.62);
+  c.restore();
+ }
+}
+
 function eastFabricTexture(){
  if(typeof document==='undefined')return null;
  const n=1024,canvas=document.createElement('canvas');canvas.width=canvas.height=n;
@@ -98,6 +125,7 @@ function eastFabricTexture(){
   c.fillStyle=z<.64?'rgba(75,63,51,.12)':'rgba(224,210,182,.18)';
   c.fillRect(x,y,1+z*2,.7+rand()*1.7);
  }
+ tintEastFaceMarks(c,EAST_FABRIC_EXTENT,sx,sy);
  const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
 }
 

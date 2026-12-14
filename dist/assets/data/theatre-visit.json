@@ -418,6 +418,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-marcas-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Modelo del Teatro antes de la reforma · diciembre de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-aditus-este-marcas.md",
+            "alt": "Comparación del muro histórico al lado del arco interior oriental, antes y después de distinguir cinco marcas oscuras pequeñas.",
+            "caption": "Tres marcas próximas al arco y dos hacia la cávea. Lectura de superficie, no cavidades ni atribución de uso."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-dovelas-visores.webp",
             "author": "Saguntum · Atlas vivo",
             "width": 1240,
@@ -913,6 +924,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-marcas-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Modelo del Teatro antes de la reforma · diciembre de 2026",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-aditus-este-marcas.md",
+            "alt": "Comparación del muro histórico al lado del arco interior oriental, antes y después de distinguir cinco marcas oscuras pequeñas.",
+            "caption": "Tres marcas próximas al arco y dos hacia la cávea. Lectura de superficie, no cavidades ni atribución de uso."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-aditus-este-dovelas-visores.webp",
