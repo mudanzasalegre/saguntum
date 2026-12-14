@@ -738,6 +738,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/foro-proteccion-oriental-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-foro-proteccion-oriental.md",
+            "alt": "Dos vistas iguales del recorrido del Foro. A la derecha se ve la barandilla incorporada a un lado del firme de grava, sin cerrarlo.",
+            "caption": "La barandilla del borde oriental queda entre los restos y la grava. Se muestra sólo el tramo recto documentado, sin completar las esquinas ni las cancelas."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/foro-templete-bronces-visores.webp",
             "width": 1240,
             "height": 760,

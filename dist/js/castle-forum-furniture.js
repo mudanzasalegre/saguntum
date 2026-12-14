@@ -1,42 +1,53 @@
-// Current interpretive furniture at the south edge of the Forum excavation.
+// Current furniture at the observed south and east edges of the Forum excavation.
 // Source: SEGIPSA gallery photo 6 (linked, not copied); alignment: ICV 2025.
 // Heights and individual spacings are visual approximations, not a survey.
-const metalComponent='foro-proteccion-sur-2025', lectern='foro-atril-2025';
+const metalComponent='foro-proteccion-sur-2025',eastComponent='foro-proteccion-este-2025',lectern='foro-atril-2025';
 const quad=(out,a,b,c,d)=>out.push(...a,...b,...c,...a,...c,...d);
 const mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t});
 
 export function appendForumFurniture({point,batch,keyFor,heightAt,qa,forumGrade}){
  const key=(id,kind)=>keyFor('armas',id,'modern',kind);
- // Only the south fence shown in detail; do not close the whole ruin or add
+ // The south fence stays as previously documented; do not close the whole ruin or add
  // an inferred gate. Avoid crossing the gravel strip towards the portal.
- const a=point(714,654),b=point(842,621),length=Math.hypot(b.x-a.x,b.z-a.z);
- const dx=(b.x-a.x)/length,dz=(b.z-a.z)/length,nx=-dz,nz=dx;
- const at=(s,v)=>({x:a.x+dx*s+nx*v,z:a.z+dz*s+nz*v});
- const base=q=>forumGrade(q)+.19;
- const y=(s,h,v)=>{const q=at(s,v);return[q.x,base(q)+h,q.z];};
- const rail=(out,s0,s1,v,half,h,thick)=>{
-  const a=y(s0,h,v-half),b=y(s1,h,v-half),c=y(s1,h,v+half),d=y(s0,h,v+half);
-  const a1=y(s0,h+thick,v-half),b1=y(s1,h+thick,v-half),c1=y(s1,h+thick,v+half),d1=y(s0,h+thick,v+half);
-  quad(out,b,a,a1,b1);quad(out,d,c,c1,d1);quad(out,a1,d1,c1,b1);
- };
- const face=[],n=Math.max(1,Math.ceil(length/1.76)),kind=key(metalComponent,'shelter-grey');
- const baseDo=(x,h,v=0)=>{const q=at(x,v);return base(q)+h;};
- for(let i=0;i<n;i++){
-  const l=length*i/n,r=length*(i+1)/n;
-  rail(face,l,r,0,.022,.89,.036);
-  rail(face,l,r,0,.017,.127,.025);
-  const bars=Math.max(1,Math.round((r-l)/.118)-1);
-  for(let j=1;j<=bars;j++){
-   const s=l+(r-l)*j/(bars+1),q=at(s,0),h=.89-.152;
-   batch.box(kind,q.x,baseDo(s,.152+h/2),q.z,.016,h,.016,-Math.atan2(dz,dx),.94);
+ const a=point(714,654),b=point(842,621);
+ function fence(a,b,id,caption){
+  const length=Math.hypot(b.x-a.x,b.z-a.z);
+  const dx=(b.x-a.x)/length,dz=(b.z-a.z)/length,nx=-dz,nz=dx;
+  const at=(s,v)=>({x:a.x+dx*s+nx*v,z:a.z+dz*s+nz*v});
+  const base=q=>forumGrade(q)+.19;
+  const y=(s,h,v)=>{const q=at(s,v);return[q.x,base(q)+h,q.z];};
+  const rail=(out,s0,s1,v,half,h,thick)=>{
+   const a=y(s0,h,v-half),b=y(s1,h,v-half),c=y(s1,h,v+half),d=y(s0,h,v+half);
+   const a1=y(s0,h+thick,v-half),b1=y(s1,h+thick,v-half),c1=y(s1,h+thick,v+half),d1=y(s0,h+thick,v+half);
+   quad(out,b,a,a1,b1);quad(out,d,c,c1,d1);quad(out,a1,d1,c1,b1);
+  };
+  const face=[],n=Math.max(1,Math.ceil(length/1.76)),kind=key(id,'shelter-grey');
+  const baseDo=(x,h,v=0)=>{const q=at(x,v);return base(q)+h;};
+  for(let i=0;i<n;i++){
+   const l=length*i/n,r=length*(i+1)/n;
+   rail(face,l,r,0,.022,.89,.036);
+   rail(face,l,r,0,.017,.127,.025);
+   const bars=Math.max(1,Math.round((r-l)/.118)-1);
+   for(let j=1;j<=bars;j++){
+    const s=l+(r-l)*j/(bars+1),q=at(s,0),h=.89-.152;
+    batch.box(kind,q.x,baseDo(s,.152+h/2),q.z,.016,h,.016,-Math.atan2(dz,dx),.94);
+   }
   }
+  for(let i=0;i<=n;i++){
+   const s=i*length/n,q=at(s,0);
+   batch.box(kind,q.x,baseDo(s,.461),q.z,.039,.922,.039,-Math.atan2(dz,dx),.89);
+   batch.box(kind,q.x,baseDo(s,.021),q.z,.10,.018,.105,-Math.atan2(dz,dx),.86);
+  }
+  batch.raw(kind,face,.98);
+  return {id,panels:n,length,label:caption,source:'segipsa-sagunt-2025',metricSurvey:false};
  }
- for(let i=0;i<=n;i++){
-  const s=i*length/n,q=at(s,0);
-  batch.box(kind,q.x,baseDo(s,.461),q.z,.039,.922,.039,-Math.atan2(dz,dx),.89);
-  batch.box(kind,q.x,baseDo(s,.021),q.z,.10,.018,.105,-Math.atan2(dz,dx),.86);
- }
- batch.raw(kind,face,.98);
+ const south=fence(a,b,metalComponent,'Barandilla sur observada');
+ // Far side of the same gravel path along the east edge of the excavation.
+ // The photo shows a straight run, the ortho distinguishes the inner edge.
+ // Stop before both turns: no drawn corner, gate, or alignment across the path.
+ const eastStart=point(817,497),eastEnd=point(832,613);
+ const eastern=fence(eastStart,eastEnd,eastComponent,'Tramo oriental observado de barandilla');
+ const L=Math.hypot(b.x-a.x,b.z-a.z),dx=(b.x-a.x)/L,dz=(b.z-a.z)/L,nx=-dz,nz=dx;
  
  // Low lectern, pale face with a blue frame. The print and photographs are
  // not replicated; simple linework and shapes make the board readable in 3D.
@@ -67,6 +78,7 @@ export function appendForumFurniture({point,batch,keyFor,heightAt,qa,forumGrade}
    board('cut-groove',x,end,v,v+.008,.013,.78+(i%4)*.045);
   }
  }
- qa.features.push({id:metalComponent,panels:n,length,label:'Barandilla sur observada',source:'segipsa-sagunt-2025',metricSurvey:false});
+ qa.features.push(south);
  qa.features.push({id:lectern,position:c,label:'Atril de la Plaza de Armas',source:'segipsa-sagunt-2025',layoutOnly:true,metricSurvey:false});
+ qa.features.push({...eastern,start:eastStart,end:eastEnd,noGate:true,positionSource:'icv-valencia-rgb-2025'});
 }
