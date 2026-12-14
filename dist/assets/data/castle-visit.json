@@ -738,6 +738,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/foro-atril-canto-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-foro-atril-canto.md",
+            "alt": "Comparación del atril de Plaza de Armas. En la vista nueva se ve el canto del tablero y los bloques gráficos aparecen a la izquierda de las tres columnas de texto esquemático.",
+            "caption": "Desde el lado de lectura se distingue el canto del tablero y el orden visual del panel. Se conservan la inclinación, los apoyos y la posición. No se han copiado imágenes ni textos."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/foro-proteccion-oriental-visores.webp",
             "width": 1240,
             "height": 694,

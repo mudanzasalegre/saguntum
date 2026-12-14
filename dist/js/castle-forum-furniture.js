@@ -65,13 +65,29 @@ export function appendForumFurniture({point,batch,keyFor,heightAt,qa,forumGrade}
   batch.box(key(lectern,'shelter-grey'),a[0],h+postHeight/2,a[2],.109,postHeight,.074,-Math.atan2(dz,dx),.87);
  };
  box(-.49,-.025);box(.49,-.025);
+ // SEGIPSA photo 6 shows a thin silver edge with a warmer substrate below.
+ // Close the sheet without changing the existing graphics, supports or footprint.
+ const rimAt=[[-W/2,-D/2],[W/2,-D/2],[W/2,D/2],[-W/2,D/2]];
+ const rim=[],lower=[],under=[];
+ const on=(i,height)=>toWorld(...rimAt[i],height);
+ for(let i=0;i<4;i++){
+  const j=(i+1)%4;
+  quad(rim,on(i,-.01),on(j,-.01),on(j,-.024),on(i,-.024));
+  quad(lower,on(i,-.024),on(j,-.024),on(j,-.052),on(i,-.052));
+ }
+ quad(under,on(0,-.052),on(1,-.052),on(2,-.052),on(3,-.052));
+ batch.raw(key(lectern,'shelter-grey'),rim,.99);
+ batch.raw(key(lectern,'gate-brick'),lower,.65);
+ batch.raw(key(lectern,'shelter-grey'),under,.78);
  board('sign-blue',-W/2,W/2,-D/2,D/2,-.01,.92);
  board('sign-cream',-W/2+.033,W/2-.033,-D/2+.046,D/2-.046,.005,.96);
- for(const [u,v,k,t] of [[-.78,-.20,'sign-blue',.42],[-.44,-.20,'forum-stone',.70],[-.78,.05,'forum-stone',.82],[-.44,.05,'gate-brick',.82]]){
+ // Viewed from its low edge (the reading side), figures occupy the left
+ // and the three abstract columns the right. No text or picture is copied.
+ for(const [u,v,k,t] of [[.52,-.20,'sign-blue',.42],[.18,-.20,'forum-stone',.70],[.52,.05,'forum-stone',.82],[.18,.05,'gate-brick',.82]]){
   board(k,u,u+.26,v,v+.144,.014,t);
  }
  for(let j=0;j<3;j++){
-  const x=-.09+j*.306;
+  const x=-.81+j*.306;
   board('cut-groove',x,x+.248,.206,.219,.013,.78);
   for(let i=0;i<8;i++){
    const v=.173-.050*i,end=x+.205+(i%3)*.016;
