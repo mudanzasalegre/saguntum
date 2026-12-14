@@ -1,3 +1,4 @@
+import {ANTIQUARIUM_SOFFIT,appendAntiquariumSoffit} from './antiquarium-soffit.js';
 import * as THREE from '../assets/vendor/three.core.js';
 import {ANTIQUARIUM_REAR_FABRIC,appendAntiquariumRearFaces} from './antiquarium-rear-fabric.js';
 import {appendAntiquariumPendantLamps} from './antiquarium-pendant-lamps.js';
@@ -143,7 +144,8 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
 
   const left=-.20,right=length+.18,backL=depth(left)+.06,backR=depth(right)+.06,edge=-.42;
   sheet('tile',[left,roofY(edge)+.12,edge],[right,roofY(edge)+.12,edge],[right,roofY(backR)+.12,backR],[left,roofY(backL)+.12,backL]);
-  sheet('gallery-timber',[left,roofY(edge),edge],[right,roofY(edge),edge],[right,roofY(backR),backR],[left,roofY(backL),backL],.87);
+  appendAntiquariumSoffit({THREE,batch,insideKey:key(ANTIQUARIUM_SOFFIT.key),upperKey:key('gallery-timber'),point,
+    corners:[[left,roofY(edge),edge],[right,roofY(edge),edge],[right,roofY(backR),backR],[left,roofY(backL),backL]]});
   beam('gallery-timber',[left,roofY(edge)+.10,edge],[right,roofY(edge)+.10,edge],.13,.18);
   box('iron',length/2,roofY(edge)+.085,edge-.065,length+.47,.105,.12,.89);
   for(const u of [length*.16,length*.65,.985*length])cylinder('iron',u,1.50,-.18,.047,.047,3,.84,8);

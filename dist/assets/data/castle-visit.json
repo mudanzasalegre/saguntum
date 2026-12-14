@@ -4046,6 +4046,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/antiquarium-tablero-intrados-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Comparativa del modelo, diciembre de 2026",
+            "alt": "Las superficies planas sobre las vigas se distinguen ahora por la veta cálida y las uniones discretas del tablero.",
+            "caption": "La madera vista sobre las vigas ya no repite las rayas oscuras de la estructura. Los cambios de veta y las juntas son interpretativos; no se ha movido la cubierta.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-antiquarium-tablero-intrados.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/antiquarium-muro-sur-revoco-visores.webp",
             "width": 1240,
             "height": 694,
