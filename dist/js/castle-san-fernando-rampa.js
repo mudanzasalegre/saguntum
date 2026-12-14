@@ -15,3 +15,13 @@ export function splitSanFernandoRamp({batch,axis,start,end,placement,foundation,
   batch.raw(foot,outer.flatMap(i=>points[i]),.59);
   return true;
 }
+
+// Model-only anchors visible at the low ascent; no support function inferred.
+export function appendSanFernandoRampAnchor(batch,key,axis,placement,upper,u){
+ const p=placement(axis,u,.10,upper),bottom=p[1]-.018,top=p[1]+.045,reach=.10,minAcross=.015,maxAcross=.185;
+ const ring=y=>[[u-reach,minAcross],[u+reach,minAcross],[u+reach,maxAcross],[u-reach,maxAcross]].map(([along,across])=>placement(axis,along,across,y));
+ const corners=[...ring(bottom),...ring(top)],vertices=[];
+ for(const i of [4,5,6,4,6,7,0,3,2,0,2,1,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7])vertices.push(...corners[i]);
+ batch.raw(key,vertices,.88);
+ return {u,x:p[0],z:p[2],bottom,top};
+}

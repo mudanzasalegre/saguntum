@@ -3567,6 +3567,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/san-fernando-rampa-anclajes-visores.webp",
+            "width": 1240,
+            "height": 694,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Diciembre de 2026 · comparación de la maqueta",
+            "alt": "Dos vistas cercanas del tramo bajo de la subida comparan los postes solos con sus nuevos apoyos rectangulares.",
+            "caption": "En la parte baja de la rampa hacia la Ciudadela se distinguen los apoyos claros bajo los postes. La barandilla, el paso y su pendiente no cambian.",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-san-fernando-rampa-anclajes.md"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/san-fernando-senales-2018-2025.webp",
             "width": 1064,
             "height": 487,
@@ -3602,6 +3613,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Adarve occidental desde el interior · antes y después de la obra de 2016",
+            "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=7061829",
+            "note": "Moliner y Tormo, Papeles del Partal 10, p. 110 (p. 10 del PDF). Par interior, distinto del exterior de las pp. 108–109 y de los apoyos de la rampa. La obra no acredita la apertura actual del adarve."
+          },
           {
             "label": "Distinguir el acabado ejecutado del previsto · Ayuntamiento, noviembre de 2025",
             "url": "https://aytosagunto.es/es/actualidad/2025-11-10-el-ayuntamiento-de-sagunto-pide-que-se-finalicen-las-obras-en-el-castillo-conforme-a-lo-establecido-en-la-autorizacion-patrimonial-y-arqueologica/",
