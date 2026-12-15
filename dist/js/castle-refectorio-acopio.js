@@ -12,7 +12,7 @@ export const refectorioBanks=[
 // A few examples of the forms visible in SEGIPSA photo 4. This is not a
 // placement or identification of those individual fragments.
 const sampleForms=[
- ['0:1:2','moulding'],['0:2:4','horizontal'],['0:4:2','round'],
+ ['0:2:3','moulding-long'],['0:1:2','moulding'],['0:2:4','horizontal'],['0:4:2','round'],
  ['1:1:1','moulding'],['1:3:3','horizontal'],['1:4:4','horizontal'],
  ['2:1:2','round'],['2:2:1','moulding'],['2:4:2','horizontal'],
  ['3:0:2','moulding'],['3:2:5','round'],['3:4:3','horizontal'],
@@ -25,6 +25,22 @@ const angular=[[-.84,-1],[.84,-1],[1,-.84],[1,.84],[.84,1],[-.84,1],[-1,.84],[-1
 const circle=Array.from({length:12},(_,i)=>[Math.cos(i*Math.PI/6),Math.sin(i*Math.PI/6)]);
 function detailedFragment(type,at,y0,y1,emit,seed,recess=false){
  const y=t=>y0+(y1-y0)*t;
+ if(type==='moulding-long'){
+  // Flat elongated sample from the documented range of pieces. Keep it
+  // inside the existing model slot; do not identify or move a find.
+  const profile=[[0,.96],[.22,.96],[.27,.83],[.33,.79],[.40,.89],
+   [.50,.89],[.56,.74],[.63,.69],[.70,.79],[.82,.79],[.88,.59],[1,.59]];
+  const ring=([f,w])=>angular.map(([u,v])=>at(.95*u,w*v,y(f)));
+  // Build just the visible outer surface; don't stack internal caps.
+  const surface=[];
+  const base=ring(profile[0]),cap=ring(profile.at(-1)),n=base.length;
+  for(let i=1;i<n-1;i++)surface.push(...base[0],...base[i],...base[i+1],...cap[0],...cap[i+1],...cap[i]);
+  for(let k=1;k<profile.length;k++){
+   const a=ring(profile[k-1]),b=ring(profile[k]);
+   for(let i=0;i<n;i++){const j=(i+1)%n;surface.push(...a[i],...b[i],...b[j],...a[i],...b[j],...a[j]);}
+  }
+  emit('gate-stone',null,surface,.96);return;
+ }
  if(type==='horizontal'){
   const end=(u,broken)=>circle.map(([c,s],k)=>at(u+(broken?(random(seed+93+k)-.5)*.11:0),c*.90,y(.49+s*.49)));
   emit('forum-stone',end(-.87,true),end(.92,false),.90);return;
@@ -85,7 +101,7 @@ export function buildRefectorioAcopio({project,heightAt,qa,part,surface}){
  const point=(u,v)=>({x:a.x+x*u-z*v,z:a.z+z*u+x*v});
  addGravel(point,heightAt,surface,qa);
  const id='refectorio-acopio-2025';let count=0,maxHeight=0;
- const visibleForms={moulding:0,round:0,horizontal:0};let recessedRoundExamples=0;
+ const visibleForms={moulding:0,round:0,horizontal:0,'moulding-long':0};let recessedRoundExamples=0;
  for(const [g,{limits,rows,bias}] of refectorioBanks.entries()){
   const [u0,u1,v0,v1]=limits;
   const pitchV=(v1-v0)/rows.length;
@@ -115,10 +131,10 @@ export function buildRefectorioAcopio({project,heightAt,qa,part,surface}){
      return [p.x+(q.x-p.x)*scale,Math.max(floor+.06,heightAt(p.x,p.z)+h+(random(seed+32+k)-.5)*.04),p.z+(q.z-p.z)*scale];
     });
     const formKey=`${g}:${j}:${i}`,type=forms.get(formKey);
-    if(type){
+    if(type&&(type!=='moulding-long'||typeof surface==='function')){
      const at=(s,t,y)=>{const a=s*w/2,b=t*d/2,q=point(u+a*cs-b*sn,v+a*sn+b*cs);return [q.x,y,q.z];};
      const recess=type==='round'&&recessedRound.has(formKey);
-     detailedFragment(type,at,floor-.035,Math.min(...cap.map(q=>q[1])),(kind,a,b,t)=>part(id,kind,a,b,t),seed,recess);
+     detailedFragment(type,at,floor-.035,Math.min(...cap.map(q=>q[1])),(kind,a,b,t)=>a===null?surface(id,kind,b,t):part(id,kind,a,b,t),seed,recess);
      visibleForms[type]++;if(recess)recessedRoundExamples++;
     }else part(id,slab?'worn-ashlar':'forum-stone',shape,cap,.79+.21*random(seed+13));
     count++;maxHeight=Math.max(maxHeight,h);

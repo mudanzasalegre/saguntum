@@ -3830,6 +3830,18 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/refectorio-moldura-alargada-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-4-scaled.jpg",
+            "alt": "Comparativa de una pieza alargada del acopio: de perfil liso a moldura cálida con dos entrantes longitudinales.",
+            "caption": "Una moldura alargada con dos entrantes se distingue entre los bloques y tambores. Es un ejemplo de forma y conserva el espacio de la pieza anterior.",
+            "adaptation": "Perfil interpretativo. No es un inventario ni una reproducción de un fragmento individual."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/moneda-retorno-tonal-visores.webp",
             "width": 1180,
             "height": 624,
