@@ -516,6 +516,18 @@
           },
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-cierre-peldanos-visores.webp",
+            "width": 1200,
+            "height": 788,
+            "dateLabel": "Diciembre de 2026 · lectura de la lámina publicada en 1979",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=16",
+            "alt": "Vista elevada de la verja y un grupo de peldaños detrás del cierre, hacia el lado de la subida. El esquema no se enlaza con una ruta.",
+            "caption": "Las dos fotografías muestran un tramo corto de escalones detrás de la verja. Se representa únicamente el fragmento visible, no una ruta completa ni su cota exacta.",
+            "adaptation": "Estudio independiente con dimensiones y posición relativas. No se calcan las fotografías ni se traslada el fragmento al terreno navegable."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-cierre-mamposteria-visores.webp",
             "width": 1200,
             "height": 788,
