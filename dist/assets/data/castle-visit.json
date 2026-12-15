@@ -5224,6 +5224,18 @@
           },
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/tres-pouets-muralla-tonos-visores.webp",
+            "width": 1200,
+            "height": 785,
+            "dateLabel": "Diciembre de 2026 · comparación en la maqueta",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-tres-pouets-muralla-tonos.md",
+            "alt": "Mismos encuadres de la esquina de Els Tres Pouets antes y después de distinguir varias piedras ocres en la franja baja entre bloques grises.",
+            "caption": "Los ocres no forman una hilada uniforme: aparecen por tramos y giran en la esquina. La forma de los bloques, el terreno y la navegación no cambian.",
+            "adaptation": "Encuadres del estudio 3D a partir de dos series fotográficas; sin reproducir sus imágenes ni sus marcas."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/tres-pouets-muralla-visores.webp",
             "width": 1240,
             "height": 730,
@@ -5468,6 +5480,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Vista de la esquina de Els Tres Pouets desde la senda · Toniagustí",
+            "url": "https://s1.wklcdn.com/image_203/6119967/199636708/122626636.400x300.jpg",
+            "note": "La ficha atribuye la ruta a diciembre de 2020 y su publicación a enero de 2025. Se usa para contrastar la distribución general de tonos; no aporta una cota levantada."
+          },
           {
             "label": "Ver la muesca al lado del arco · noviembre de 2025",
             "url": "https://s2.wklcdn.com/image_331/9933817/238883441/142115954.400x300.jpg",
