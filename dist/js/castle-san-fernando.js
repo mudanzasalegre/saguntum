@@ -135,6 +135,15 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     const plain=part===13||part===15||part===17||part===19;
     const top=s=>{
       const raw=mix(d0,d1,(s-u)/span);
+      if(part===10||part===11){
+        // The lower enclosure has a broad crest below the west salient.
+        // Match the visible masonry band, not the inner floor or cover.
+        if(part===10)return 139.59-1.20;
+        const t=Math.max(0,Math.min(1,(s-at[11])/(at[12]-at[11])));
+        const crest=mix(139.59,140.58,Math.max(0,(t-.67)/.33));
+        const w=Math.min(1,(at[12]-s)/2.0);
+        return mix(raw,crest-1.20,w*w*(3-2*w));
+      }
       if(part>=5&&part<=9){
         // The small return below the green door is a continuous upper
         // masonry band in the 2025 orthophoto. The interior ground/cover
@@ -220,8 +229,11 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   // A narrow stair rises against the inside of the lower west wall, as seen
   // in the inner adarve photographs. Tread count is estimated from this rise.
   const stairStart=at[10]+1.5,stairEnd=at[11]-1.5;
-  const highStep=deck(stairStart)+.16, lowStep=datum(stairEnd,3.85)+.16;
-  const stepCount=Math.max(1,Math.ceil(Math.abs(highStep-lowStep)/.195));
+  const oldHighStep=deck(stairStart)+.16, lowStep=datum(stairEnd,3.85)+.16;
+  // Retain the existing stair footprint and subdivisions; bring its
+  // upper tread below the restored low parapet, never open a new route.
+  const highStep=Math.max(lowStep,Math.min(oldHighStep,139.59-1.20+.16));
+  const stepCount=Math.max(1,Math.ceil(Math.abs(oldHighStep-lowStep)/.195));
   for(let n=0;n<stepCount;n++){
     const u=mix(stairStart,stairEnd,n/stepCount),v=mix(stairStart,stairEnd,(n+1)/stepCount);
     const target=mix(highStep,lowStep,n/stepCount);
