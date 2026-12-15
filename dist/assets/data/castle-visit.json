@@ -2353,6 +2353,20 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "photo",
+            "src": "./assets/visitas/castle/fotos/almenara-alzado-e-lectura.webp",
+            "width": 1200,
+            "height": 800,
+            "dateLabel": "Proyecto de septiembre de 1978 · contraste con fotografía del 25 de febrero de 2020",
+            "author": "Pieter van Everdingen / Wikimedia Commons · anotación de Saguntum",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Castle_-_20200225_PvE_%28Q2892716%29.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "alt": "Foto anotada desde la plaza de Armas con la puerta de Almenara, el talud bajo la muralla alta y el remate de hueco cuadrado.",
+            "caption": "El arco y los dos óculos, el lienzo alto sobre la roca y el remate de hueco cuadrado permiten reconocer el alzado E desde Armas. El dibujo de 1978 es un proyecto, no una certificación de la obra.",
+            "adaptation": "Recorte marcado y convertido a WebP de la fotografía de 2020. Misma licencia. No reproduce el plano de Almagro."
+          },
+          {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/almenara-interior-2007-visores.webp",
             "width": 1072,
@@ -2393,6 +2407,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Alzado E del frente de Armas · proyecto de Almagro, 1978",
+            "url": "https://www.academiacolecciones.com/arquitectura/pdf/AA-013_12.pdf#page=1",
+            "note": "Tres elementos permiten identificar la vista: puerta, lienzo alto sobre la roca y remate con hueco cuadrado. Las indicaciones de reposición son proyecto, no prueba de ejecución."
+          },
           {
             "label": "Patio de Almenara · agosto de 2022",
             "url": "https://s2.wklcdn.com/image_258/7749328/109577474/70660139.400x300.jpg",
