@@ -1,0 +1,9 @@
+# Castillo, visita 16: dos lienzos en el retorno sur de la Ciudadela
+
+Al este del quiebro bajo la torre se distinguen dos fábricas, no una muralla gruesa: un lienzo exterior más bajo y, detrás, una cortina más alta y oblicua. En la maqueta, las alturas se leían al revés. Se corrigen unos 14 m de frente. Baja el remate exterior y sube el de la cortina, siguiendo cada una su planta ya existente. Entre las dos queda visible la franja estrecha, sin convertirla en un recorrido navegable.
+
+![Comparación y perfiles por separado de ambos lienzos](./visita16-ciudadela-doble-lienzo-sur-visores.webp)
+
+Las ortofotos ICV de [2021](https://terramapas.icv.gva.es/0202_2021CVAL0025?SERVICE=WMS&REQUEST=GetCapabilities), [2022](https://terramapas.icv.gva.es/0202_2022CVAL0025?SERVICE=WMS&REQUEST=GetCapabilities), [2023](https://terramapas.icv.gva.es/0202_2023CVAL0025?SERVICE=WMS&REQUEST=GetCapabilities), [2024](https://terramapas.icv.gva.es/0202_2024CVAL0025?SERVICE=WMS&REQUEST=GetCapabilities) y [2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&REQUEST=GetCapabilities) muestran la separación en planta con distinta luz. Los [modelos de terreno y superficie CNIG de 0,5 m](https://centrodedescargas.cnig.es/CentroDescargas/modelos-digitales-elevaciones) distinguen la banda exterior y la cresta interior, desplazada hacia dentro entre 1,5 y 4 m. Se conserva la diferencia entre suelo y remate. Las fuentes se usan como referencia, no como texturas.
+
+En diez cortes centrales, error cuadrático medio respecto a las dos franjas medidas: Atlas exterior 4,19 → 0,70 m, interior 3,45 → 0,65 m; Simulador exterior 4,25 → 0,70 m, interior 3,55 → 0,67 m. Son cotas interpretadas, no un levantamiento. La planta, los pies de muro, el terreno, el foso y los recorridos siguen iguales. Probado en escritorio, WebKit móvil emulado y la alternativa en plano. No se ha identificado esta franja con la estructura cubierta pendiente de verificar.

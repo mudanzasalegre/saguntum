@@ -232,7 +232,16 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   // northern terrace are distinctly unlike the high battered southern skirt.
   const rooms='ciudadela-dependencias',south='ciudadela-cortina';
   wall(traces['platform-south-curtain'],{id:south,width:1.45,batter:.32,worn:.35,top:p=>grade(p)+2.42});
-  wall(traces.southWestReturn,{id:south,width:1.17,batter:.22,worn:.24,top:p=>grade(p)+1.95});
+  // A separate, higher curtain visible in all five orthophotos. Sample the
+  // masonry, not the floor strip between it and the outer retaining wall.
+  const westReturn=traces.southWestReturn,wa=westReturn[0],wb=westReturn.at(-1),wx=wb.x-wa.x,wz=wb.z-wa.z;
+  const returnCrest=p=>{
+    const t=clamp(((p.x-wa.x)*wx+(p.z-wa.z)*wz)/(wx*wx+wz*wz),0,1);
+    const target=161.12-1.22*clamp((t-.14)/.64,0,1)-.62*clamp((t-.84)/.12,0,1);
+    const f=clamp(Math.min(t/.18,(1-t)/.13),0,1),raw=grade(p)+1.95;
+    return raw+f*f*(3-2*f)*(target-raw);
+  };
+  wall(westReturn,{id:south,width:1.17,batter:.22,worn:.24,top:returnCrest});
   const wallHeights=[
     ['north-west-cell-wall',1.40],['north-small-remnant',.64],['north-centre-cell-walls',1.34],
     ['north-east-cell-walls',1.46],['north-east-short-remains',.55],['northLow',.32],
