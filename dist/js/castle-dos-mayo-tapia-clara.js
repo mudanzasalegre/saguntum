@@ -119,9 +119,25 @@ const SOUTH_CREST=Object.freeze([
 ].map(Object.freeze));
 // u is ordered as in the closing ring. Existing geometry is used at the
 // external seams; do not extend the profile to the upper Ciudadela or Espolón.
+// Southern salient of Dos de Mayo, west of the existing high curtain.
+// Follow the 2023 CNIG MDS crest through the 2025 ICV masonry ribbon;
+// no merlons, construction date or change to the path is inferred.
+const WEST_SALIENT=Object.freeze([[-0.2832299,39.6766666,162.68],[-0.2829861,39.6765458,162.55],[-0.2829955,39.6765413,161.7],[-0.2829861,39.6765243,161.3],[-0.2829174,39.6765114,161.7],[-0.2828891,39.6765697,165.76],[-0.2828586,39.6765651,165.79]].map(Object.freeze));
+function westSalientCrest(a,b,from,to){
+ const i=WEST_SALIENT.findIndex((p,j)=>near(a,p)&&near(b,WEST_SALIENT[j+1]));
+ if(i<0)return null;
+ const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
+ if(n<.001)return null;
+ return (p,raw)=>{
+  const t=Math.max(0,Math.min(1,((p.x-from.x)*dx+(p.z-from.z)*dz)/n));
+  const ay=WEST_SALIENT[i][2],by=WEST_SALIENT[i+1][2],y=ay+(by-ay)*t;
+  const f=i===0?Math.min(1,t/.38):i===WEST_SALIENT.length-2?Math.min(1,(1-t)/.55):1, w=f*f*(3-2*f);
+  return raw+w*(y-raw);
+ };
+}
 export function dosMayoSouthCrest(a,b,from,to){
  const i=SOUTH_CREST.findIndex((p,j)=>near(a,p)&&near(b,SOUTH_CREST[j+1]));
- if(i<0)return null;
+ if(i<0)return westSalientCrest(a,b,from,to);
  const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
  if(n<.001)return null;
  const ay=SOUTH_CREST[i][2],by=SOUTH_CREST[i+1][2],last=SOUTH_CREST.length-2;
