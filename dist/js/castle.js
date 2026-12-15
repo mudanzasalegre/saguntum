@@ -293,6 +293,24 @@ function armasSouthCrest(a,b,from,to){
  };
 }
 
+// Low outer return of Conejera, beside the west slope. The reliable
+// 2023 MDS strip ends before the wooded continuation. Blend there rather
+// than treating canopy heights as a new masonry line.
+const CONEJERA_WEST_RIM=Object.freeze([[-0.2770314,39.6767102,114.65],[-0.2769795,39.6766335,115.3],[-0.2769717,39.6766337,115.16],[-0.2769639,39.6766205,115.18],[-0.2769571,39.6766192,115.24],[-0.2769472,39.6766006,115.53],[-0.2769503,39.6765978,115.58],[-0.2768851,39.6764753,117.73]].map(Object.freeze));
+function conejeraWestRim(a,b,from,to,crown){
+ const i=CONEJERA_WEST_RIM.findIndex((p,j)=>j<CONEJERA_WEST_RIM.length-1&&samePoint(a,p)&&samePoint(b,CONEJERA_WEST_RIM[j+1]));
+ if(i<0)return null;
+ const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
+ if(n<.001)return null;
+ const l=Math.sqrt(n),offset=crown?.height!=null?crown.height+.47:0;
+ return (p,raw)=>{
+  const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
+  const a=CONEJERA_WEST_RIM[i][2],b=CONEJERA_WEST_RIM[i+1][2],target=a+(b-a)*t-offset;
+  const f=i===0?clamp(t*l/3.6,0,1):i===6?clamp((1-t)*l/4.2,0,1):1;
+  return raw+f*f*(3-2*f)*(target-raw);
+ };
+}
+
 function estudiantesNorthCrest(a,b,from,to,crown){
  const oldRun=EST_NORTH_CREST.findIndex((p,j)=>j<EST_NORTH_CREST.length-1&&samePoint(a,p)&&samePoint(b,EST_NORTH_CREST[j+1]));
  const nearCentre=oldRun<0;
@@ -629,7 +647,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
   const dosMayoCrest=dosMayoSouthCrest(outline[i],outline[i+1],a,b),northRim=espolonNorthRim(outline[i],outline[i+1],a,b);
-  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
+  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||conejeraWestRim(outline[i],outline[i+1],a,b,crown)||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
