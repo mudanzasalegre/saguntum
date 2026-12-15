@@ -81,15 +81,15 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
  }
  const espolon=castle?.espolon;
  const supplemental=[];
- if(espolon){
-  const q=espolon.bounds,points=[frame.world(q.minX,q.minZ),frame.world(q.maxX,q.minZ),frame.world(q.minX,q.maxZ),frame.world(q.maxX,q.maxZ)];
+ for(const local of [espolon,castle?.espolonSouthBench].filter(Boolean)){
+  const q=local.bounds,points=[frame.world(q.minX,q.minZ),frame.world(q.maxX,q.minZ),frame.world(q.minX,q.maxZ),frame.world(q.maxX,q.maxZ)];
   const limits=[Math.floor(Math.min(...points.map(p=>p.x)))-2,Math.floor(Math.min(...points.map(p=>p.z)))-2,
    Math.ceil(Math.max(...points.map(p=>p.x)))+2,Math.ceil(Math.max(...points.map(p=>p.z)))+2];
   const [l,t,r,b]=limits,w=r-l+1,h=b-t+1,heights=new Float32Array(w*h);
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
    const x=l+i,z=t+j,lx=((x-frame.tx)*frame.d-(z-frame.tz)*frame.b)/det,lz=((z-frame.tz)*frame.a-(x-frame.tx)*frame.c)/det;
    const raw=heightAt(x,z);
-   heights[j*w+i]=espolon.grade(lx,lz,raw)-raw;
+   heights[j*w+i]=local.grade(lx,lz,raw)-raw;
   }
   supplemental.push({bounds:limits,width:w,height:h,delta:heights});
  }
