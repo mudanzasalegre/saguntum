@@ -243,16 +243,23 @@ const CIUDADELA_NORTH_CREST=[
 // north terraces. Use the masonry band in the 2025 orthophoto and
 // 2023 CNIG MDS, leaving bases, footprint and existing crown spacing.
 const EST_NORTH_CREST=Object.freeze([[-0.2795659,39.6763263,124.55],[-0.279875,39.6763767,125.06],[-0.2799561,39.6763935,125.7],[-0.2799111,39.6764481,125.92],[-0.2799962,39.6765015,126.05],[-0.2800457,39.6764517,125.96],[-0.2800989,39.6764847,125.93],[-0.2801497,39.6764306,125.98]].map(Object.freeze));
+// Short connection west of the Visitor Centre terrace. The exterior
+// projections in edges 7-9 have mixed-height returns and stay untouched.
+const EST_CENTRE_JOIN=Object.freeze([[-0.2791916,39.6764399,124.64],[-0.2791855,39.6764114,124.51],[-0.2793948,39.6763386,124.12],[-0.2794758,39.6763338,124.45],[-0.2795155,39.676328,124.92]].map(Object.freeze));
 function estudiantesNorthCrest(a,b,from,to,crown){
- const i=EST_NORTH_CREST.findIndex((p,j)=>j<EST_NORTH_CREST.length-1&&samePoint(a,p)&&samePoint(b,EST_NORTH_CREST[j+1]));
+ const oldRun=EST_NORTH_CREST.findIndex((p,j)=>j<EST_NORTH_CREST.length-1&&samePoint(a,p)&&samePoint(b,EST_NORTH_CREST[j+1]));
+ const nearCentre=oldRun<0;
+ const line=nearCentre?EST_CENTRE_JOIN:EST_NORTH_CREST;
+ const i=nearCentre?line.findIndex((p,j)=>j<line.length-1&&samePoint(a,p)&&samePoint(b,line[j+1])):oldRun;
  if(i<0)return null;
  const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
  if(n<.001)return null;
  const length=Math.sqrt(n),offset=crown?.height!=null?crown.height+.47:0;
  return (p,raw)=>{
   const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
-  const target=EST_NORTH_CREST[i][2]+t*(EST_NORTH_CREST[i+1][2]-EST_NORTH_CREST[i][2])-offset;
-  const f=i===0?clamp(t*length/2.6,0,1):i===6?clamp((1-t)*length/1.8,0,1):1;
+  const target=line[i][2]+t*(line[i+1][2]-line[i][2])-offset;
+  const fadeIn=nearCentre?1.70:2.60,fadeOut=nearCentre?1.45:1.80;
+  const f=i===0?clamp(t*length/fadeIn,0,1):i===line.length-2?clamp((1-t)*length/fadeOut,0,1):1;
   return raw+f*f*(3-2*f)*(target-raw);
  };
 }

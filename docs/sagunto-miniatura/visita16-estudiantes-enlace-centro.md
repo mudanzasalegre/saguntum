@@ -1,0 +1,9 @@
+# Estudiantes: enlace de la muralla con el Centro de Visitantes
+
+La [ortofoto ICV RGB de 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) separa el primer paño de Estudiantes, el recinto de acceso exterior y la cubierta del Centro. Las [vistas del flanco norte](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-65.jpg) y [del encuentro junto al acceso](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-70.jpg) ayudan a reconocer la continuidad del tapial y el frente construido. No se incorporan las fotografías ni se extraen cotas absolutas de ellas.
+
+Se ajustó sólo la coronación de los tramos 3–6 del anillo entre E733356,2/N4395385,2 y E733328,8/N4395371,9 (ETRS89/UTM 30N). El [MDS provisional PNOA de 0,5 m](https://centrodedescargas.cnig.es/CentroDescargas/novedades?codSerie=MDS50), vuelo de 2023, sitúa la banda de fábrica en torno a 124–125 m, por encima de la parte baja que rodea la escalera exterior. En la pequeña escotadura de poniente se mezclan cotas de los retornos y del fondo; no se ha cambiado esa planta ni se han rellenado huecos. Se conservan las bases, la geometría del Centro de Visitantes y su cubierta, el acceso exterior, el suelo y el itinerario. No se añade ni se modifica una escalera.
+
+En 24 estaciones sobre el muro, el RMS respecto a la banda MDS pasa de 2,59 a 0,96 m en ambos visores; el ajuste máximo es de unos 3,47 m. Tres rayos de encuentro también reaccionan al paño contiguo y quedan fuera de ese cálculo. Las cotas son aproximaciones para la maqueta, no un levantamiento. Parada Estudiantes verificada en Atlas y Simulador, en WebKit emulado a 375 px para 3D y en plano. No se probó en teléfono físico.
+
+[Antes y después con perfil de coronación](visita16-estudiantes-enlace-centro-visores.webp). ICV (ortofoto) e IGN/CNIG/SCNE (alturas de PNOA), CC BY 4.0.
