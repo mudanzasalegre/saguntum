@@ -7,7 +7,7 @@ p{margin:.48rem 0;color:#d9e3db}.eyebrow{letter-spacing:.13em;text-transform:upp
 .controls{display:none;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:#f9ecd4;background:#1f3639;border:1px solid #718481;border-radius:6px;padding:.52rem .8rem;min-height:44px}
 button[aria-pressed=true]{background:#e8c38b;color:#162721;border-color:#e8c38b}a{color:#f3d09d}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #scene{display:none;width:100%;height:clamp(290px,53vh,516px);background:#253738;border:1px solid #557270;border-radius:8px;overflow:hidden}
-.ready #scene{display:block}.ready .controls{display:flex}canvas{display:block;width:100%;height:100%}img{display:block;max-width:100%;height:auto}details{margin-top:13px;border-top:1px solid #3c5550;padding:.6rem 0}
+.controls [hidden]{display:none!important}.ready #scene{display:block}.ready .controls{display:flex}canvas{display:block;width:100%;height:100%}img{display:block;max-width:100%;height:auto}details{margin-top:13px;border-top:1px solid #3c5550;padding:.6rem 0}
 </style>
 <main><div class="eyebrow">Saguntum · Teatro Romano · Vomitorios y galerías</div>
 <h1>Luz y protección bajo la bóveda</h1>
@@ -16,13 +16,17 @@ button[aria-pressed=true]{background:#e8c38b;color:#162721;border-color:#e8c38b}
 <button type="button" data-view="along" aria-pressed="true" disabled>Desde la galería</button>
 <button type="button" data-view="vault" aria-pressed="false" disabled>Mirar la bóveda</button>
 <button type="button" data-view="opening" aria-pressed="false" disabled>Mirar el hueco lateral</button>
+<button type="button" data-view="september" aria-pressed="false" disabled>Tramo de septiembre</button>
 <button type="button" id="toggle-net" aria-pressed="true" disabled>Mostrar red</button>
 </div>
 <div id="scene" role="img" aria-label="Detalle de la galería bajo las gradas"></div>
 <p id="caption" aria-live="polite">La lámina explica la red y las luces. El estudio 3D permite mirar también hacia el hueco lateral.</p>
-<details id="fallback" open><summary>Ver la lámina sin 3D</summary>
+<details id="fallback" open><summary>Ver las láminas sin 3D</summary>
+<img src="../fotos/galeria-septiembre-junta-visores.webp" width="1200" height="760" loading="lazy" alt="Tramo de galería de septiembre: la junta cruza el suelo antes de la luz que entra lateralmente.">
 <img src="../fotos/galeria-malla-hueco-lateral-visores.webp" width="1120" height="440" alt="Dos vistas del estudio: la red curva debajo de la bóveda y el hueco por el que entra luz en la pared derecha.">
 </details>
-<p>La foto no permite medir el hueco, ver su base completa ni situarlo en un vomitorio concreto. Quitar la red con el botón no muestra otra época. No es un recorrido.</p>
+<p>La vista de septiembre es otro encuadre documentado. No se puede afirmar que sea el tramo de marzo ni usarla para deducir dónde termina la red.</p>
+<p><a href="https://s1.wklcdn.com/image_78/2344234/285934071/165344557.700x525.jpg" target="_blank" rel="noopener noreferrer">Ver la foto de septiembre de 2026</a></p>
+<p>La foto de marzo no permite medir el hueco, ver su base completa ni situarlo en un vomitorio concreto. Quitar la red con el botón no muestra otra época. No es un recorrido.</p>
 <p><a href="https://s0.wklcdn.com/image_21/641448/256122623/150297480.700x525.jpg" target="_blank" rel="noopener noreferrer">Ver la foto de lamorosangel · marzo de 2026</a> · <a href="https://ivc.gva.es/es/escena/cultura-impulsa-la-ampliacion-del-aforo-del-teatro-romano-y-nuevas-mejoras-en-el-conjunto-monumental-de-sagunto" target="_blank" rel="noopener noreferrer">Contexto de las obras de protección · IVC</a></p>
 </main><script type="module" src="./galeria-malla-2026.js"></script></html>
