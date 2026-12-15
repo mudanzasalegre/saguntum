@@ -4024,6 +4024,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-coronacion-oriental-patina-visores.webp",
+            "width": 1200,
+            "height": 785,
+            "dateLabel": "Teatro rehabilitado · contraste con fotografías publicadas en 2023",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Comparativas del paño ancho de ladrillo al norte del entrante oriental. En el modelo ajustado se oscurece de manera irregular una franja estrecha justo bajo la coronación.",
+            "caption": "La franja se desvanece hacia abajo, conservando el aparejo. No se dibuja la sombra diagonal del brazo ni se cambia la coronación.",
+            "url": "https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6346.jpg"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/acceso-castell-barandilla-visores.webp",
             "author": "Saguntum · Atlas vivo",
             "width": 1240,

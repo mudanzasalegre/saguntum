@@ -2,6 +2,8 @@
 // Portaceli & Grassi, east elevation and plans; Chen Hao's two views show the
 // lower and upper traverses. Parameters are read into the atlas datum,
 // not elevations, use, or a georeferenced survey of their clearances.
+import {refineEastBandFace} from './theatre-east-band-finish.js';
+
 export function theatreEastScenicSlot(x,z,w,d){
  const outer=x+w/2,fa=outer-.42,back=outer-1.64;
  return {
@@ -24,7 +26,9 @@ export function appendEastScenicSlot(THREE,batch,{slot:e,key,metal,deck,stone,y0
  // below: do not copy windows from the generic lateral bays.
  for(const [a,b] of [[z0,right],[left,z1]]){
   const z=(a+b)/2;
+  const begin=batch.parts?.get(key)?.p.length??0;
   wall({x:fa,z,y0,y1,width:b-a,depth:.85,yaw:Math.PI/2});
+  if(a===z0)e.northUpperFinish=refineEastBandFace(batch.parts?.get(key),begin);
   cap(fa,z,.85,b-a);
  }
  const depth=outer-back,mid=(left+right)/2,span=left-right,edge=outer-.36;
