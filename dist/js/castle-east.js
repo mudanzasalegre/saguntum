@@ -19,20 +19,39 @@ const quad=(out,a,b,c,d)=>out.push(...a,...b,...c,...a,...c,...d);
 export const EAST_REPLACED_BUILDING_IDS=new Set(['733215260','733215261','733215262','733215263']);
 // South transition from the Armas return into Almenara. Current
 // wall ribbon only: geometry of the adjoining gate and terraces is unchanged.
-const ARMAS_ALMENARA_JOIN=Object.freeze([[-0.2758918,39.6758643,146.03],[-0.275901,39.6758836,146.15],[-0.2757398,39.6759193,144.34],[-0.2755658,39.6759795,144.29],[-0.2753938,39.676072,144.47],[-0.2752863,39.6761368,141.62]].map(Object.freeze));
+const ARMAS_ALMENARA_JOIN=Object.freeze([[-0.2758918,39.6758643,146.03],[-0.275901,39.6758836,146.15],[-0.2757398,39.6759193,144.34],[-0.2755658,39.6759795,144.29],[-0.2753938,39.676072,144.47],[-0.2752863,39.6761368,141.42]].map(Object.freeze));
 function armasAlmenaraCrest(a,b,from,to,original){
  const near=(p,q)=>p&&q&&Math.hypot(p[0]-q[0],p[1]-q[1])<.0000006;
  const i=ARMAS_ALMENARA_JOIN.findIndex((p,j)=>near(a,p)&&near(b,ARMAS_ALMENARA_JOIN[j+1]));
  if(i<0)return original;
  const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
  if(n<.001)return original;
- const len=Math.sqrt(n);
  return p=>{
   const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
   const x=ARMAS_ALMENARA_JOIN[i][2],y=ARMAS_ALMENARA_JOIN[i+1][2];
-  const target=i===1?x+(y-x)*clamp((t-.75)/.25,0,1):x+(y-x)*t;
-  const f=i===4?clamp((1-t)*len/2.5,0,1):1;
-  return original(p)+f*f*(3-2*f)*(target-original(p));
+  return i===1?x+(y-x)*clamp((t-.75)/.25,0,1):x+(y-x)*t;
+ };
+}
+
+// Short wide coping between the southern curtain and the east battery.
+ // It sits inside the charted outer foot, with a separate lower return
+ // at its north end. The inner floor and the long battery rim are not it.
+const ALMENARA_SOUTH_LANDING=[[-.2752863,39.6761368],[-.2751738,39.6762273]];
+function almenaraSouthLanding(a,b,from,to,original){
+ const near=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])<.00000006;
+ if(!near(a,ALMENARA_SOUTH_LANDING[0])||!near(b,ALMENARA_SOUTH_LANDING[1]))return null;
+ const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz,l=Math.sqrt(n);
+ const ease=t=>t*t*(3-2*t);
+ const end=t=>ease(clamp((1-t)*l/1.35,0,1));
+ return {
+  crown(p){
+   const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1),base=original(p),f=end(t);
+   return base+f*(141.42-base);
+  },
+  shape(t){
+   const f=ease(clamp(t*l/1.25,0,1))*end(t);
+   return {offset:-2.0*f,half:.775+.46*f};
+  },
  };
 }
 
@@ -69,7 +88,7 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
   for(const t of triangles){const a=poly[t[0]],b=poly[t[1]],c=poly[t[2]],cross=(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);for(const p of cross>0?[a,c,b]:[a,b,c])out.push(p.x,y,p.z);}
   batch.raw(key(id,kind),out,tint);
  }
- function section(a,b,{id,top,bottom,thickness=.7,kind='east-masonry',broken=false,seed=1,tint=1,crownTint=1,salient=0,hallSide=0,hallFloor=0}={}){
+ function section(a,b,{id,top,bottom,thickness=.7,kind='east-masonry',broken=false,seed=1,tint=1,crownTint=1,salient=0,hallSide=0,hallFloor=0,ledge=null}={}){
   const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.02)return;
   const nx=-dz/l,nz=dx/l,n=Math.ceil(l/1.05);
   const base=p=>typeof bottom==='function'?bottom(p):Number.isFinite(bottom)?bottom:Math.min(heightAt(p.x+nx*thickness*.6,p.z+nz*thickness*.6),heightAt(p.x-nx*thickness*.6,p.z-nz*thickness*.6))-.35;
@@ -88,7 +107,13 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
     lo[0]-=drop;lo[1]-=drop;
    }
    const hi=[Math.max(lo[0]+.08,crown(p,i/n)),Math.max(lo[1]+.08,crown(q,(i+1)/n))];let v=[];
-   const c=(r,y,side,atTop)=>[r.x+nx*side*thickness*(atTop?.5:.55),y,r.z+nz*side*thickness*(atTop?.5:.55)];
+   const shape=[ledge?.(i/n),ledge?.((i+1)/n)];
+   const c=(r,y,side,atTop)=>{
+    const sh=shape[r===p?0:1];
+    const w=sh?(atTop?side*sh.half+sh.offset:side*thickness*.55+(side<0?sh.offset:0)):
+     side*thickness*(atTop?.5:.55);
+    return [r.x+nx*w,y,r.z+nz*w];
+   };
    quad(v,c(p,lo[0],1,false),c(q,lo[1],1,false),c(q,hi[1],1,true),c(p,hi[0],1,true));
    if(salient)appendAlmenaraSalientCourses(batch,key(id,'worn-ashlar'),[c(p,lo[0],1,false),c(p,hi[0],1,true)],[c(q,lo[1],1,false),c(q,hi[1],1,true)],salient,nx,nz,l*(salient===1?i/n:1-i/n),l*(salient===1?(i+1)/n:1-(i+1)/n));
    if(almenaraRenderOnCourtFace(id,kind,thickness)){batch.raw(key(id,ALMENARA_RENDER),v,tint*(.94+rand(i*13+seed)*.08));v=[];}
@@ -167,9 +192,11 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
    deck=defensive?f.deck:ground.east.plane(mid.x,mid.z)+(northern?2.10:.85),
    top=defensive&&(f.id==='battery-n'||f.id==='battery-e')?batteryCrown(f,mid,ground):deck+(bastion?.48:northern?.47:.30),id=bastion?'bastion-ne':northern?'battery-n':defensive?f.id:'east-south-curtain';
   const originalCrown=p=>defensive&&(f.id==='battery-n'||f.id==='battery-e')?batteryCrown(f,p,ground):top;
-  const crown=almenaraEastRim(outline[i],outline[i+1],a,b,id==='east-south-curtain'?armasAlmenaraCrest(outline[i],outline[i+1],a,b,originalCrown):originalCrown);
+  const normalCrown=almenaraEastRim(outline[i],outline[i+1],a,b,id==='east-south-curtain'?armasAlmenaraCrest(outline[i],outline[i+1],a,b,originalCrown):originalCrown);
+  const landing=id==='east-south-curtain'?almenaraSouthLanding(outline[i],outline[i+1],a,b,normalCrown):null;
+  const crown=landing?.crown??normalCrown;
   const salient=bastion?almenaraSalientFace(outline[i],outline[i+1]):0;
-  section(a,b,{id,top:crown,thickness:bastion?1.35:northern?1.25:1.55,broken:!bastion&&!northern,seed:900+i,salient,
+  section(a,b,{id,top:crown,ledge:landing?.shape,thickness:bastion?1.35:northern?1.25:1.55,broken:!bastion&&!northern,seed:900+i,salient,
    hallSide:id==='battery-e'?almenaraHallFace(outline[i],outline[i+1]):0,hallFloor:id==='battery-e'?ground.east.plane(f.center.x,f.center.z)-.80:0});
   if(bastion)bastionRim.push({a,b,top});
   record.perimeterSegments++;

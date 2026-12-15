@@ -1,0 +1,9 @@
+# Castillo, visita 16: remate ancho en el empalme sur de Almenara
+
+Entre el lienzo que viene de Armas y la batería oriental hay un tramo de unos 14 m que tiene un remate ancho y retranqueado respecto al pie exterior. La maqueta lo dibujaba bajo y estrecho, a ras de la ladera. Se recupera el remate ancho, con el nivel del extremo que viene de Armas, y se conserva la vuelta más baja hacia la batería. No se ha añadido una terraza, ni se afirma que la coronación sea transitable.
+
+![Antes y después con el perfil del muro](./visita16-almenara-empalme-sur-remate-visores.webp)
+
+Las ortofotos ICV RGB de [2021](https://terramapas.icv.gva.es/0202_2021CVAL0025?SERVICE=WMS&REQUEST=GetCapabilities), [2022](https://terramapas.icv.gva.es/0202_2022CVAL0025?SERVICE=WMS&REQUEST=GetCapabilities), [2023](https://terramapas.icv.gva.es/0202_2023CVAL0025?SERVICE=WMS&REQUEST=GetCapabilities), [2024](https://terramapas.icv.gva.es/0202_2024CVAL0025?SERVICE=WMS&REQUEST=GetCapabilities) y [2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&REQUEST=GetCapabilities) muestran la banda de fábrica entre los dos quiebros. En los [modelos de superficie y terreno CNIG a 0,5 m](https://centrodedescargas.cnig.es/CentroDescargas/modelos-digitales-elevaciones), el remate está en torno a 141,4 m y se distingue tanto del talud exterior como del patio interior.
+
+En once cortes centrales se ha corregido una diferencia vertical de unos 3,05 m RMS. El remate geométrico del modelo queda a unos 0,05 m RMS de la banda elegida (ajuste local, **no** precisión del levantamiento). La separación lateral media de ambas bandas pasa de 2,50 a 0,50 m. El pie exterior, la batería, los patios, las trazas y la navegación permanecen iguales. Revisados Atlas y Simulador en escritorio, WebKit móvil emulado y la alternativa en plano.
