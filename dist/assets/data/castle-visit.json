@@ -408,7 +408,19 @@
       "readingMinutes": 2,
       "gallery": {
         "variant": "phototheque-v1",
+        "constructiveStudy": "./assets/visitas/castle/modelos/puente-levadizo-archivo.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/puente-levadizo-archivo-visores.webp",
+            "width": 1200,
+            "height": 448,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Estudio de arquitectura histórica a partir de dos vistas de archivo",
+            "alt": "Dos vistas de una maqueta sin escala. A la izquierda, el camino entre muros, la entrada baja y Almenara arriba. A la derecha, el arco del puente y los brazos de madera.",
+            "caption": "La foto 86 y la postal enmarcan un mismo acceso antiguo. Almenara es otro paso, más alto. No se reconstruye el camino actual ni se mide el tablero.",
+            "url": "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=594&r=90"
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/museo-militar-muro-portico-visores.webp",
@@ -591,6 +603,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "La subida y el antiguo puente levadizo · fotografía 86 del CSIC",
+            "url": "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=594&r=90",
+            "note": "Catálogo de González Simancas, tomo II, parte segunda, hoja digital 595. Arriba al fondo se reconoce Almenara; el paso entre muros y el puente quedan delante. No consta la fecha exacta de la toma."
+          },
           {
             "label": "Ver el frontón oriental del Museo Militar · figura 29",
             "url": "https://riunet.upv.es/server/api/core/bitstreams/0605b555-9fb5-410d-9fe7-096d2c8677e4/content#page=52",
@@ -1947,8 +1964,20 @@
       "readingMinutes": 2,
       "gallery": {
         "variant": "phototheque-v1",
+        "constructiveStudyLater": "./assets/visitas/castle/modelos/puente-levadizo-archivo.html",
         "constructiveStudy": "./assets/visitas/castle/modelos/almenara-escalera-baja.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/puente-levadizo-archivo-visores.webp",
+            "width": 1200,
+            "height": 448,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Estudio de arquitectura histórica a partir de dos vistas de archivo",
+            "alt": "Dos vistas de una maqueta sin escala. A la izquierda, el camino entre muros, la entrada baja y Almenara arriba. A la derecha, el arco del puente y los brazos de madera.",
+            "caption": "La foto 86 y la postal enmarcan un mismo acceso antiguo. Almenara es otro paso, más alto. No se reconstruye el camino actual ni se mide el tablero.",
+            "url": "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=594&r=90"
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/almenara-ladrillo-fabrica-visores.webp",
@@ -2142,6 +2171,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "La subida y el antiguo puente levadizo · fotografía 86 del CSIC",
+            "url": "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=594&r=90",
+            "note": "Catálogo de González Simancas, tomo II, parte segunda, hoja digital 595. Arriba al fondo se reconoce Almenara; el paso entre muros y el puente quedan delante. No consta la fecha exacta de la toma."
+          },
           {
             "label": "La placa de obra y el revoco · salida hacia Almenara",
             "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-2.jpg",
@@ -6137,6 +6171,16 @@
     }
   ],
   "sources": [
+    {
+      "id": "castillo-puente-foto-86-csic",
+      "title": "Subida al castillo y puente levadizo · fotografía 86",
+      "author": "Catálogo de Manuel González Simancas · Biblioteca Tomás Navarro Tomás, CSIC",
+      "type": "fotografía de archivo, fecha exacta desconocida",
+      "url": "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=594&r=90",
+      "locator": "Tomo II, parte segunda; imagen 595 del visor",
+      "accessed": "2026-12-15",
+      "note": "Es una vista más abierta que la postal de Crumière n.º 5. No fecha la toma ni autoriza a medir posiciones o pasos. La copia digital CC BY-NC-SA 4.0 se enlaza, no se descarga al Atlas."
+    },
     {
       "id": "civera-dos-mayo-cisterna-25",
       "title": "La cisterna excavada al centro-sur de Dos de Mayo",
