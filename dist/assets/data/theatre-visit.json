@@ -5728,8 +5728,8 @@
         "archiveLinks": [
           {
             "label": "Leer la inscripción en los Anales de la Universitat de València",
-            "url": "https://roderic.uv.es/rest/api/core/bitstreams/d61d495a-af33-454a-aeaa-9a32dedfd55f/content#page=50",
-            "note": "Crónica del curso 1950–51, p. 53 impresa. Transcribe la inscripción y sitúa el homenaje a Francisco Sánchez-Castañer el 17 de junio de 1951."
+            "url": "https://roderic.uv.es/server/api/core/bitstreams/d61d495a-af33-454a-aeaa-9a32dedfd55f/content#page=50",
+            "note": "Crónica del curso 1950–51, p. 54 impresa (PDF p. 50). Transcribe la inscripción y sitúa el homenaje a Francisco Sánchez-Castañer el 17 de junio de 1951."
           },
           {
             "label": "Consultar el balance del festival de 2026 · IVC",
@@ -6109,7 +6109,7 @@
       "author": "Sección de Fomento; documento estudiado por Javier Delicado Martínez · Universitat de València",
       "type": "testimonio de obra citado en un estudio de archivo",
       "locator": "p. 161, fig. 15",
-      "url": "https://roderic.uv.es/rest/api/core/bitstreams/74a69eef-74e1-4ebd-9a9f-536fec0d132c/content#page=161",
+      "url": "https://roderic.uv.es/server/api/core/bitstreams/74a69eef-74e1-4ebd-9a9f-536fec0d132c/content#page=161",
       "accessed": "2026-12-15",
       "note": "El estudio transcribe el aviso de terminación del cierre ejecutado por el arquitecto provincial Antonino Sancho. La fecha del oficio no es la de la fotografía."
     },
@@ -6956,9 +6956,9 @@
       "id": "teatro-anales-numancia-1951",
       "title": "Anales de la Universidad de Valencia. Crónica del curso 1950–51",
       "author": "Universitat de València",
-      "url": "https://roderic.uv.es/rest/api/core/bitstreams/d61d495a-af33-454a-aeaa-9a32dedfd55f/content#page=50",
+      "url": "https://roderic.uv.es/server/api/core/bitstreams/d61d495a-af33-454a-aeaa-9a32dedfd55f/content#page=50",
       "type": "crónica universitaria",
-      "locator": "p. 53 impresa · «Honores y distinciones»",
+      "locator": "p. 54 impresa (PDF p. 50) · «Honores y distinciones»",
       "accessed": "2026-12-12",
       "note": "La crónica transcribe la inscripción fechada en 1951 y recoge el homenaje municipal. Su referencia al castillo no identifica el punto exacto del teatro que muestra la fotografía de 2020."
     },

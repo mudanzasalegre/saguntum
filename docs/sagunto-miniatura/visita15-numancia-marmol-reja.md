@@ -7,7 +7,7 @@ La fotografía de Pieter van Everdingen del 25 de febrero de 2020 documenta un m
 La representación, la conmemoración y la fotografía son de fechas distintas. Este mármol no se atribuye a un montaje de 1959. Tampoco se utiliza la crónica ni un primer plano sin ubicación para decidir en qué muro reproducirlo en 3D.
 
 - [Fotografía original del mármol](https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_Stone_Plaque_-_20200225_PvE_(Q3896297).jpg) · Pieter van Everdingen · 25 de febrero de 2020 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-- [Anales de la Universidad de Valencia, crónica del curso 1950–51](https://roderic.uv.es/rest/api/core/bitstreams/d61d495a-af33-454a-aeaa-9a32dedfd55f/content#page=50) · p. 53 impresa, «Honores y distinciones».
+- [Anales de la Universidad de Valencia, crónica del curso 1950–51](https://roderic.uv.es/server/api/core/bitstreams/d61d495a-af33-454a-aeaa-9a32dedfd55f/content#page=50) · p. 54 impresa (PDF p. 50), «Honores y distinciones».
 - [Programa de la representación de 1948](https://www.joaquin-rodrigo.com/index.php/es/programas?start=340) · Archivo Joaquín Rodrigo, P 05-09.
 
 El mármol se ve en la parada 16, «Un teatro que continúa en uso». La cronología distingue la representación de 1948 de su recuerdo en 1951.
