@@ -1,6 +1,7 @@
 // Gravel route observed in the ICV 2025 orthophoto and May 2025 ground photo.
 // The two edging strips belong to the present path, not to the defensive fabric.
-// End inside the patio: the eastern approach is not projected through the existing wall.
+// The western throat bends through the already-open gap. Trace the edging
+// visible in the 2024/25 orthos and at foot level; this is not an access survey.
 // Main leg, including the corrected eastward turn. The final point meets
 // the existing general path's node. Neither axis opens a new route.
 export const DOS_MAYO_GRAVEL_LINE=[[-0.28341181,39.67710114],[-0.2833423,39.67707937],[-0.28328092,39.67704974],[-0.28322759,39.67701426],[-0.28317725,39.67696879],[-0.28313717,39.67692757],[-0.2830866,39.67688813],[-0.28304833,39.67685682],[-0.28299594,39.67682541],[-0.28292792,39.6768058],[-0.28283568,39.67677977],[-0.28276816,39.67674756],[-0.2827399,39.6767197]];
@@ -9,12 +10,14 @@ export const DOS_MAYO_GRAVEL_LINE=[[-0.28341181,39.67710114],[-0.2833423,39.6770
 // old path junction; the last is trimmed to the main leg, not projected
 // over it. Widths and present-day construction details are not surveyed.
 export const DOS_MAYO_SOUTH_LINE=Object.freeze([[-0.2834587,39.6767816],[-0.28340601,39.67680303],[-0.28332259,39.67678982],[-0.28325265,39.67678953],[-0.28316586,39.67680282],[-0.28310367,39.67681307],[-0.28303451,39.67682271],[-0.28295073,39.67681886]].map(Object.freeze));
+const DITCH_APPROACH=[[-0.28251955,39.67666607],[-0.28242232,39.67663335],[-0.2823745,39.67661916],[-0.2823538,39.67661201],[-0.28233431,39.67660345],[-0.28232771,39.67659041],[-0.28235371,39.67654868],[-0.28237775,39.67651249],[-0.28239653,39.6764796],[-0.28238737,39.67646938],[-0.28233094,39.67645158],[-0.28224928,39.67642327],[-0.28222954,39.67640659],[-0.2822222,39.6764028]];
+const DITCH_WIDTH=[1.20,1.10,.88,.67,.67,.72,.83,.88,.79,.66,.55,.57,.79,1.02];
 const SOUTH_WIDTH=[1.025,1.31,1.45,1.48,1.51,1.39,1.30,1.20];
 const side=(a,b)=>{const x=b.x-a.x,z=b.z-a.z,l=Math.hypot(x,z);return{x:-z/l,z:x/l,l};};
 const mix=(a,b,t)=>a+(b-a)*t;
 // Preserve the width of the retained western stations. The replacement
 // points do not rescale any of those cross-sections.
-const w=i=>1.14+.15*Math.sin(.82*Math.PI*Math.min(i,11)/11);
+const w=i=>i<DOS_MAYO_GRAVEL_LINE.length?1.14+.15*Math.sin(.82*Math.PI*Math.min(i,11)/11):DITCH_WIDTH[i-DOS_MAYO_GRAVEL_LINE.length];
 
 export function replacesDosMayoGravel(roadId,coordinates,k){
   if(String(roadId)!=='180732348'||!coordinates||k<0||k+1>=coordinates.length)return false;
@@ -35,7 +38,10 @@ const CUTOVER=new Set([
   '-0.2832817,39.6770438>-0.2831878,39.6770025',
   '-0.2831878,39.6770025>-0.2831207,39.6769158',
   '-0.2831207,39.6769158>-0.2829223,39.6768136',
-  '-0.2829223,39.6768136>-0.2827399,39.6767197'
+  '-0.2829223,39.6768136>-0.2827399,39.6767197',
+  '-0.2827399,39.6767197>-0.2823255,39.6765958',
+  '-0.2823255,39.6765958>-0.2824033,39.6764730',
+  '-0.2824033,39.6764730>-0.2822222,39.6764028'
 ]);
 
 function projectedRibbon(src,width){
@@ -91,7 +97,7 @@ function clipSouthOfRim(poly,segments){
 
 export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='full'}){
   const key=kind=>keyFor('dos-mayo','dos-mayo-gravilla','modern',kind);
-  const surveyed=projectedRibbon(DOS_MAYO_GRAVEL_LINE.map(c=>project(...c)),w);
+  const surveyed=projectedRibbon([...DOS_MAYO_GRAVEL_LINE,...DITCH_APPROACH].map(c=>project(...c)),w);
   const south=projectedRibbon(DOS_MAYO_SOUTH_LINE.map(c=>project(...c)),i=>SOUTH_WIDTH[i]);
   if(!surveyed||!south)return;
   const {unit,state}=surveyed,facets={gravel:[],edge:[],contact:[]};
@@ -173,7 +179,7 @@ export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='
   batch.raw(key('forum-gravel'),facets.gravel,1.10);
   batch.raw(key('iron'),facets.edge,1.23);
   batch.raw(key('east-earth'),facets.contact,.81);
-  qa.dosMayoGravel={segments:unit.length,length:unit.reduce((s,n)=>s+n.l,0),bins:Object.fromEntries(Object.entries(facets).map(([k,v])=>[k,v.length/9])),terrainModified:false,southLegLength:south.unit.reduce((l,f)=>l+f.l,0),southLegStations:south.unit.length};
+  qa.dosMayoGravel={segments:unit.length,length:unit.reduce((s,n)=>s+n.l,0),bins:Object.fromEntries(Object.entries(facets).map(([k,v])=>[k,v.length/9])),terrainModified:false,ditchApproachLength:unit.slice(DOS_MAYO_GRAVEL_LINE.length-1).reduce((l,f)=>l+f.l,0),southLegLength:south.unit.reduce((l,f)=>l+f.l,0),southLegStations:south.unit.length};
   return qa.dosMayoGravel;
 }
 
