@@ -8,7 +8,7 @@ p{margin:.48rem 0;color:#d9e3db}.eyebrow{letter-spacing:.13em;text-transform:upp
 .controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:#f9ecd4;background:#1f3639;border:1px solid #718481;border-radius:6px;padding:.5rem .85rem}
 button[aria-pressed=true]{background:#e8c38b;color:#162721;border-color:#e8c38b}a{color:#f3d09d}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #scene{width:100%;height:clamp(235px,50vh,490px);background:#253738;border:1px solid #557270;border-radius:8px;overflow:hidden}
-canvas{display:block;width:100%;height:100%}.refs{padding-left:1.15rem}.fallback{max-width:100%;height:auto}.missing #scene,.missing .controls{display:none}
+canvas{display:block;width:100%;height:100%}.refs{padding-left:1.15rem}.fallback{max-width:100%;height:auto}.missing #scene,.missing .controls,[hidden]{display:none!important}.datum{display:inline-block;margin:.15rem .8rem .1rem 0}.datum::before{content:'';display:inline-block;width:1.55rem;border-top:3px solid #ffd07e;margin-right:.45rem;vertical-align:middle}.datum.gallery::before{border-top:3px dashed #8fe6d6}
 </style>
 <main><div class="eyebrow">Saguntum · Castillo · La Conejera</div>
 <h1>Cisterna dels Nou Pilars</h1>
@@ -17,10 +17,13 @@ canvas{display:block;width:100%;height:100%}.refs{padding-left:1.15rem}.fallback
 <button type="button" data-view="axon" aria-pressed="true" disabled>Conjunto</button>
 <button type="button" data-view="near" aria-pressed="false" disabled>Detalle del arco</button>
 <button type="button" data-view="base" aria-pressed="false" disabled>Pies y suelo</button>
+<button type="button" data-view="heights" aria-pressed="false" disabled>Comparar alturas</button>
 </div>
 <div id="scene" role="img" aria-label="Representación tridimensional de los nueve pilares vistos en conjunto"></div>
+<p id="dimension-legend" hidden><span class="datum">Arcadas · 3,27 m</span><span class="datum gallery">Galerías · 4,45 m</span></p>
 <p id="caption" aria-live="polite">Nueve pilares en tres filas. Se omite la cubierta para ver la planta y los apoyos.</p>
-<details id="fallback"><summary>Ver la planta y el esquema sin 3D</summary>
+<details id="fallback"><summary>Ver alturas, planta y esquema sin 3D</summary>
+<img class="fallback" src="../fotos/conejera-alturas-visores.webp" alt="Vista frontal: línea ámbar continua para la cota de las arcadas a 3,27 metros; línea verde discontinua para la altura de las galerías a 4,45 metros. No dibuja una cubierta." width="1200" height="760" loading="lazy">
 <img class="fallback" src="../../castillo/fotos/conejera-nueve-pilares-lectura.webp" alt="Planta acotada y esquema de los nueve apoyos de la cisterna" width="1440" height="1010" loading="lazy">
 <img class="fallback" src="../fotos/conejera-pie-pilares-visores.webp" alt="Lámina del suelo fisurado y el revestimiento irregular de los pilares en el estudio" width="1200" height="730" loading="lazy"></details>
 <p><strong>Cotas publicadas:</strong> 18,56 y 18,72 m en los lados largos; 14,52 m de ancho; 3,27 m en las arcadas y 4,45 m de altura en las galerías. El estudio no restituye todo ese volumen.</p>

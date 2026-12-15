@@ -3132,6 +3132,18 @@
             "caption": "El portillo de Tres Castellets está en el recinto vecino a la Conejera. El estudio muestra lo visible desde la ladera, no una entrada a la cisterna."
           },
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/conejera-alturas-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · comparación de alturas publicadas en 2007",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=26",
+            "alt": "Dos líneas sobre la vista frontal: 3,27 metros para las arcadas y 4,45 metros para las galerías. No se dibuja una cubierta.",
+            "caption": "Las arcadas alcanzan 3,27 m y las galerías 4,45 m según el inventario. Dos líneas de referencia permiten leer la diferencia de 1,18 m sin reponer la cubierta.",
+            "adaptation": "Encuadre del estudio sobre un suelo esquemático. Las cotas no son coordenadas del terreno del Atlas."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/conejera-pie-pilares-visores.webp",
             "width": 1200,
             "height": 730,

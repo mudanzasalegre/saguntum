@@ -96,29 +96,63 @@ export function buildNouPilars(){
  }
  return group;
 }
+// Published heights, deliberately drawn as datums, never as restored vaults.
+export function nouPilarsDatums(){
+ const g=new T.Group();g.name='Referencias de altura; no son superficies';
+ const x=STUDY.axesX[0]-.7;
+ const draw=(name,color,points,dashed)=>{
+  const geometry=new T.BufferGeometry().setFromPoints(points.map(p=>new T.Vector3(...p)));
+  const material=dashed?new T.LineDashedMaterial({color,dashSize:.14,gapSize:.10,depthTest:false}):new T.LineBasicMaterial({color,depthTest:false});
+  const l=new T.Line(geometry,material);l.name=name;l.renderOrder=3;l.computeLineDistances();g.add(l);
+ };
+ draw('Cota superior de las arcadas',0xffd07e,[[x,STUDY.archRise,-5.15],[x,STUDY.archRise,5.25]],false);
+ draw('Altura publicada de las galerías',0x8fe6d6,[[x,STUDY.galleryHeight,-5.15],[x,STUDY.galleryHeight,5.25]],true);
+ draw('Referencia inferior esquemática',0xadbfbc,[[x,0,-5.15],[x,0,5.25]],true);
+ return g;
+}
 function start(){
- const area=$('#scene'),renderer=new T.WebGLRenderer({antialias:true,alpha:false});
+ if(new URLSearchParams(location.search).get('vista')==='imagen')throw Error('Vista fija solicitada');
+ const area=$('#scene'),caption=$('#caption'),legend=$('#dimension-legend'),fallback=$('#fallback');
+ const buttons=[...document.querySelectorAll('[data-view]')];
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:false});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
  area.append(renderer.domElement);
- const scene=new T.Scene();scene.background=new T.Color('#253738');scene.add(buildNouPilars());
+ const scene=new T.Scene();scene.background=new T.Color('#253738');
+ const heights=nouPilarsDatums();scene.add(buildNouPilars(),heights);
  scene.add(new T.HemisphereLight('#fff1dc','#7c736b',2.45));
  const key=new T.DirectionalLight('#f7e4c9',2.85);key.position.set(-5,7,9);scene.add(key);
  const a={axon:{eye:[16,17,17],target:[0,1.22,0],label:'Nueve pilares en tres filas. Se omite la cubierta para ver la planta y los apoyos.'},
  near:{eye:[-2.95,1.54,5.95],target:[.32,2.48,.65],label:'Encuadre bajo de una arcada. La fábrica de ladrillo se distingue en la unión con el pilar; el despiece no está medido.'},
- base:{eye:[-2.95,1.08,6.35],target:[-.55,.56,3.55],label:'Pie de los pilares y suelo irregular. Se interpreta el revestimiento y las fisuras visibles; no sus cotas ni el dibujo de cada grieta.'}};
- let mode='axon';
+ base:{eye:[-2.95,1.08,6.35],target:[-.55,.56,3.55],label:'Pie de los pilares y suelo irregular. Se interpreta el revestimiento y las fisuras visibles; no sus cotas ni el dibujo de cada grieta.'},
+ heights:{eye:[-16,2.24,0],target:[-4.48,2.24,0],label:'Arcadas: 3,27 m. Galerías: 4,45 m. Las líneas comparan las cotas publicadas; la superior no representa una cubierta reconstruida.'}};
+ let mode='axon',valid=true,restoreOpen=false;
+ const show=active=>{
+  document.documentElement.classList.toggle('missing',!active);
+  for(const button of buttons)button.disabled=!active;
+  legend.hidden=!active||mode!=='heights';
+ };
  function draw(){
-  const {clientWidth:w,clientHeight:h}=area;if(!w||!h)return;
+  const {clientWidth:w,clientHeight:h}=area;if(!valid||!w||!h)return;
   renderer.setSize(w,h,false);const aspect=w/h,s=aspect<1?13/aspect:10;
-  const camera=mode==='axon'?new T.OrthographicCamera(-s*aspect,s*aspect,s,-s,.05,110):new T.PerspectiveCamera(aspect<1?63:51,aspect,.045,110);
+  const orth=(extent)=>new T.OrthographicCamera(-extent*aspect,extent*aspect,extent,-extent,.05,110);
+  const camera=mode==='heights'?orth(Math.max(2.8,5.8/aspect)):mode==='axon'?orth(s):new T.PerspectiveCamera(aspect<1?63:51,aspect,.045,110);
+  heights.visible=mode==='heights';
   camera.position.fromArray(a[mode].eye);camera.lookAt(...a[mode].target);renderer.render(scene,camera);
-  area.setAttribute('aria-label',a[mode].label);
+  area.setAttribute('aria-label',a[mode].label);area.dataset.view=mode;
  }
- for(const button of document.querySelectorAll('[data-view]')){
-  button.disabled=false;button.addEventListener('click',()=>{
-   mode=button.dataset.view;for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b===button));$('#caption').textContent=a[mode].label;draw();
-  });
+ function choose(next){
+  mode=next;
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===mode));
+  caption.textContent=a[mode].label;legend.hidden=mode!=='heights';draw();
  }
- new ResizeObserver(draw).observe(area);draw();
+ for(const button of buttons)button.addEventListener('click',()=>choose(button.dataset.view));
+ renderer.domElement.addEventListener('webglcontextlost',e=>{
+  e.preventDefault();valid=false;restoreOpen=fallback.open;show(false);fallback.open=true;
+  caption.textContent='El 3D no está disponible ahora. Debajo tienes la comparación y la planta sin 3D.';
+ });
+ renderer.domElement.addEventListener('webglcontextrestored',()=>{
+  valid=true;show(true);fallback.open=restoreOpen;choose(mode);
+ });
+ new ResizeObserver(draw).observe(area);show(true);choose(mode);
 }
-if(typeof document!=='undefined')try{start();}catch(e){document.documentElement.classList.add('missing');$('#fallback').open=true;$('#caption').textContent='El visor no está disponible en este dispositivo. Abre la planta y el esquema debajo.';}
+if(typeof document!=='undefined')try{start();}catch(e){document.documentElement.classList.add('missing');$('#fallback').open=true;$('#caption').textContent='El visor no está disponible en este dispositivo. Debajo tienes la comparación y la planta sin 3D.';}
