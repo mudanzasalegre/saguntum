@@ -4728,7 +4728,7 @@
           "confidence": "documented"
         },
         {
-          "text": "El Centro de Visitantes reabrió el 9 de octubre de 2026 tras renovar la cubierta. La foto publicada al anunciar la reapertura muestra paños rojos y un remate rojizo fino.",
+          "text": "El Centro de Visitantes reabrió el 9 de octubre de 2026 tras renovar la cubierta. La imagen que acompañó al anuncio era de archivo: muestra paños rojos y un remate fino, pero no documenta el estado de la cubierta renovada.",
           "sourceIds": [
             "estudiantes-cubierta-reapertura-2026",
             "icv-estudiantes-centro-2025"
@@ -4758,7 +4758,7 @@
         }
       ],
       "lookFor": "Sigue los cambios de altura de la muralla. Desde aquí se distingue la torre cuadrada de telegrafía sobre Ciudadela. Hacia el Teatro, diferencia los paños rojizos y el canto fino de la cubierta del Centro de Visitantes y el antiguo acceso en la muralla. Desde fuera, al pie norte de la Torre Central, busca la franja baja del antemural: no es el gran lienzo ni el basamento que soporta la torre.",
-      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. La fotografía publicada con la reapertura orienta el nuevo acabado rojizo y el canto fino, pero no documenta la fecha exacta de toma ni mide las juntas. El paño oscuro de poniente queda como referencia de 2025; no aparece diferenciado en el encuadre de reapertura. El modelo conserva la planta y la altura de la cubierta. Ni la maqueta ni el archivo indican qué paso está abierto hoy. La lámina reconstruye solo una lectura local de los paramentos norte y este del basamento republicano excavado, sin abrir la puerta medieval ni reproducir la altura perdida de la torre. El arco antiguo se localiza aproximadamente al oeste de la cubierta del Centro de Visitantes. Los dos alzados de archivo no describen el estado actual de la hoja de la puerta. La lámina Z10 sitúa los restos bajos al pie de la Torre Central. «Antemural» es el nombre del proyecto; su función original es discutida. Las medidas de la excavación son de planta, no alturas ni un levantamiento tras la obra. El contorno tras la consolidación y la coronación siguen sin confirmar; por eso los restos no se han añadido al terreno 3D. El costado occidental del Centro de Visitantes distingue dos huecos superpuestos y los sillares grises de la esquina. El fondo del vidrio y las medidas del despiece se interpretan. No se modifica la circulación. Dos fotografías de 2025 permiten leer por separado la sala larga de exposición, con el conducto metálico, el módulo ocre, las vitrinas y los carriles de focos. Este segundo estudio no es un levantamiento ni confirma cómo quedó el montaje tras la reapertura de 2026. La pasarela que fotografió Miguel Aparici en 2025 se muestra en un estudio distinto: rejilla metálica, giro de la baranda rojiza y el muro al lado. El modelo no implanta sus cotas ni abre el paso.",
+      "modelNote": "La ortofoto de primavera de 2025 es anterior a la renovación de la cubierta de 2026. La foto de archivo difundida en octubre no permite comprobar el acabado tras las obras. La maqueta conserva la planta y altura interpretadas y representa el tono rojizo de referencia, no un levantamiento de 2026. El paño oscuro de poniente se distingue en la ortofoto de 2025; no sabemos si persiste. Ni la maqueta ni el archivo indican qué paso está abierto hoy. La lámina reconstruye solo una lectura local de los paramentos norte y este del basamento republicano excavado, sin abrir la puerta medieval ni reproducir la altura perdida de la torre. El arco antiguo se localiza aproximadamente al oeste de la cubierta del Centro de Visitantes. Los dos alzados de archivo no describen el estado actual de la hoja de la puerta. La lámina Z10 sitúa los restos bajos al pie de la Torre Central. «Antemural» es el nombre del proyecto; su función original es discutida. Las medidas de la excavación son de planta, no alturas ni un levantamiento tras la obra. El contorno tras la consolidación y la coronación siguen sin confirmar; por eso los restos no se han añadido al terreno 3D. El costado occidental del Centro de Visitantes distingue dos huecos superpuestos y los sillares grises de la esquina. El fondo del vidrio y las medidas del despiece se interpretan. No se modifica la circulación. Dos fotografías de 2025 permiten leer por separado la sala larga de exposición, con el conducto metálico, el módulo ocre, las vitrinas y los carriles de focos. Este segundo estudio no es un levantamiento ni confirma cómo quedó el montaje tras la reapertura de 2026. La pasarela que fotografió Miguel Aparici en 2025 se muestra en un estudio distinto: rejilla metálica, giro de la baranda rojiza y el muro al lado. El modelo no implanta sus cotas ni abre el paso.",
       "sourceIds": [
         "plan-director-2000",
         "arse-obras-2019",
@@ -5089,9 +5089,9 @@
             "note": "Mònica Torres, El País, 29 de abril de 2021. El portón está a la derecha de las ventanas superpuestas y es distinto del vano al final de la escalera metálica."
           },
           {
-            "label": "Ver los dos huecos bajos desde la ladera del Castillo",
+            "label": "Ver los dos huecos bajos desde la ladera (foto de archivo)",
             "url": "https://actualidadvalencia.com/wp-content/uploads/2026/10/261008_EDUC_Foto-Centre-de-Visitants-Castell-de-Sagunt.webp",
-            "note": "Imagen difundida con la noticia de octubre de 2026; no consta cuándo se tomó. La vegetación oculta el resto de la pared. Solo enlace."
+            "note": "Recorte de la foto de archivo de la GVA difundida en octubre de 2026. La vegetación oculta el resto de la pared. Solo enlace."
           },
           {
             "label": "Ver el dintel gris del primer hueco · Mònica Torres, 2021",
@@ -5124,9 +5124,9 @@
             "note": "Mònica Torres, fotografía exterior publicada el 29 de abril de 2021. Se ve la banda oscura tras el alero y sus divisiones; la repisa, el portón y la escalera quedan aparte."
           },
           {
-            "label": "Situar las dos alas del alero · vista publicada en octubre de 2026",
+            "label": "Situar las dos alas del alero · foto de archivo de la GVA",
             "url": "https://fotos.europapress.es/fotonoticia/f7828665",
-            "note": "Europa Press, imagen difundida con la noticia de reapertura. Se distinguen las dos alas al sur y su franja bajo la cubierta; el encuadre no acredita fecha de toma ni dimensiones de carpintería."
+            "note": "Europa Press, ficha 7828665, publicada el 8 de octubre de 2026. Es la misma toma que aparece recortada en Actualidad Valencia. Se distinguen las dos alas al sur, pero la fecha de toma y el estado después de la obra no están acreditados."
           },
           {
             "label": "Ver el antemural antes de la intervención · Z10",
@@ -5182,11 +5182,6 @@
             "label": "Renovación de la cubierta y reapertura · octubre de 2026",
             "url": "https://www.elperiodic.com/sagunto/centro-visitantes-castillo-sagunto-reabre-puertas-coincidiendo-doctubre_1096993",
             "note": "La noticia describe un acabado similar al anterior. La fotografía difundida en octubre es de archivo, no documenta el estado tras la intervención."
-          },
-          {
-            "label": "Ver los paños de cubierta y el remate de borde",
-            "url": "https://actualidadvalencia.com/wp-content/uploads/2026/10/261008_EDUC_Foto-Centre-de-Visitants-Castell-de-Sagunt.webp",
-            "note": "Fotografía difundida con la noticia de reapertura del 8 de octubre de 2026. La imagen no incluye una fecha de toma ni una licencia de reutilización."
           },
           {
             "label": "El acceso tradicional y el Centro de Visitantes en 2025",
