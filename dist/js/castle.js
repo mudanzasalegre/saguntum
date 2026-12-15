@@ -501,6 +501,32 @@ function ciudadelaOuterLip(a,b,from,to){
  };
 }
 
+// Northern climb toward Ciudadela. The outer ring sits on the outer
+ // edge of a visible coping; register the centre of its width, and keep
+ // the wooded slope and the inner path separate from this wall.
+const CIUDADELA_STEEP_NORTH=[[-0.2811998,39.6768264],[-0.2812014,39.6768083],[-0.2812274,39.6768002],[-0.281274,39.6767421],[-0.2813067,39.6767094],[-0.2813095,39.6766826]];
+const CIUDADELA_STEEP_NORTH_AXIS=[[[-0.2812014,39.6768083],[-0.28118693,39.67680265]],[[-0.2812274,39.6768002],[-0.28121066,39.67679008]],[[-0.281274,39.6767421],[-0.28125846,39.67673417]],[[-0.2813067,39.6767094],[-0.28129207,39.67670491]]];
+const CIUDADELA_STEEP_NORTH_LEVELS=[
+ [[0,144.1],[.48,147.2],[1,151.75]],
+ [[0,151.75],[.56,154.25],[1,155.48]],
+ [[0,155.48],[.66,156.1],[1,157.95]],
+ [[0,157.95],[.42,158.55],[1,159.82]],
+ [[0,159.82],[.52,160.8],[1,163.05]],
+];
+function ciudadelaSteepNorth(a,b,from,to,crown){
+ const j=CIUDADELA_STEEP_NORTH_LEVELS.findIndex((_q,i)=>samePoint(a,CIUDADELA_STEEP_NORTH[i])&&samePoint(b,CIUDADELA_STEEP_NORTH[i+1]));
+ if(j<0)return null;
+ const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
+ const nodes=CIUDADELA_STEEP_NORTH_LEVELS[j],offset=crown?.height!=null?crown.height+.47:0;
+ return(p,raw)=>{
+  const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
+  const i=Math.max(1,nodes.findIndex(([u])=>u>=t));
+  const [a,y0]=nodes[i-1],[b,y1]=nodes[i],u=(t-a)/(b-a);
+  const f=j===0?clamp(t/.78,0,1):j===4?clamp((1-t)/.47,0,1):1;
+  return raw+f*f*(3-2*f)*(y0+(y1-y0)*u-offset-raw);
+ };
+}
+
 function ciudadelaNorthCrest(a,b,from,to){
  const index=CIUDADELA_NORTH_CREST.findIndex((_q,i)=>samePoint(a,CIUDADELA_NORTH_RETURN[i])&&samePoint(b,CIUDADELA_NORTH_RETURN[i+1]));
  if(index<0)return null;
@@ -808,7 +834,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  let perimeterArc=0;
  for(let i=0;i<world.length-1;i++){
   const u=world[i],v=world[i+1],cx=(u.x+v.x)/2,cz=(u.z+v.z)/2,r=regionAt(cx,cz);
-  const mapEnd=(p,q)=>{const entry=ESTUDIANTES_NW_KINK.find(([k])=>samePoint(p,k));return entry?project(...entry[1]):q;};
+  const mapEnd=(p,q)=>{const entry=ESTUDIANTES_NW_KINK.find(([k])=>samePoint(p,k))||CIUDADELA_STEEP_NORTH_AXIS.find(([k])=>samePoint(p,k));return entry?project(...entry[1]):q;};
   const a=mapEnd(outline[i],u),b=mapEnd(outline[i+1],v),length=Math.hypot(b.x-a.x,b.z-a.z);
   if(length<.07)continue;
   if([espolon,espolonReturn].some(range=>range&&i>=range[0]&&i<range[1])){perimeterArc+=length;continue;}
@@ -829,7 +855,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   const dosMayoCrest=dosMayoSouthCrest(outline[i],outline[i+1],a,b),northRim=espolonNorthRim(outline[i],outline[i+1],a,b);
   const joinAtEnd=samePoint(outline[i+1],ESTUDIANTES_NW_KINK[1][0]),joinAtStart=samePoint(outline[i],ESTUDIANTES_NW_KINK[1][0]);
   estudiantesCornerJoint.end=joinAtEnd;estudiantesCornerJoint.start=joinAtStart;
-  wall([a,b],{height,thickness,fabric,joinEndpoint:joinAtEnd||joinAtStart?estudiantesCornerJoint:null,crown:northRim?null:crown,topCap:museumCrown||conejeraDescent(outline[i],outline[i+1],a,b,crown)||conejeraNorthPoint(outline[i],outline[i+1],a,b,crown)||governorWestReturn(outline[i],outline[i+1],a,b,crown)||armasWestLowerLink(outline[i],outline[i+1],a,b,crown)||forumNorthLowerCurtain(outline[i],outline[i+1],a,b,crown)||estudiantesWestNext(outline[i],outline[i+1],a,b,crown)||estudiantesNorthKink(outline[i],outline[i+1],a,b,crown)||estudiantesLowDiagonal(outline[i],outline[i+1],a,b,crown)||conejeraWestRim(outline[i],outline[i+1],a,b,crown)||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaOuterLip(outline[i],outline[i+1],a,b)||ciudadelaLowSouthReturn(outline[i],outline[i+1],a,b)||ciudadelaLowNorthReturn(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
+  wall([a,b],{height,thickness,fabric,joinEndpoint:joinAtEnd||joinAtStart?estudiantesCornerJoint:null,crown:northRim?null:crown,topCap:museumCrown||conejeraDescent(outline[i],outline[i+1],a,b,crown)||conejeraNorthPoint(outline[i],outline[i+1],a,b,crown)||governorWestReturn(outline[i],outline[i+1],a,b,crown)||armasWestLowerLink(outline[i],outline[i+1],a,b,crown)||forumNorthLowerCurtain(outline[i],outline[i+1],a,b,crown)||estudiantesWestNext(outline[i],outline[i+1],a,b,crown)||estudiantesNorthKink(outline[i],outline[i+1],a,b,crown)||estudiantesLowDiagonal(outline[i],outline[i+1],a,b,crown)||conejeraWestRim(outline[i],outline[i+1],a,b,crown)||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaOuterLip(outline[i],outline[i+1],a,b)||ciudadelaLowSouthReturn(outline[i],outline[i+1],a,b)||ciudadelaLowNorthReturn(outline[i],outline[i+1],a,b)||ciudadelaSteepNorth(outline[i],outline[i+1],a,b,crown)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
