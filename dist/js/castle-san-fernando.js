@@ -133,7 +133,17 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     let d0=profile?deck(mid):deck(u), d1=profile?d0:deck(v);
     if(inPortal){d0=Math.max(d0,gateHead+.40);d1=Math.max(d1,gateHead+.40);}
     const plain=part===13||part===15||part===17||part===19;
-    const top=s=>registeredSouthDeck(part,s,mix(d0,d1,(s-u)/span),plain?.87:1.20);
+    const top=s=>{
+      const raw=mix(d0,d1,(s-u)/span);
+      if(part>=5&&part<=9){
+        // The small return below the green door is a continuous upper
+        // masonry band in the 2025 orthophoto. The interior ground/cover
+        // can contaminate the higher 2023 MDS samples; use the wall strip.
+        const k=Math.max(0,Math.min(1,(s-at[5])/(at[10]-at[5])));
+        return mix(145.58,145.60,k)-(slots?1.73:1.20);
+      }
+      return registeredSouthDeck(part,s,raw,plain?.87:1.20);
+    };
     const lower=inPortal?gateHead:(s,side,x,z)=>Math.min(heightAt(x,z),datum(s,wallWidth*.5),top(s)-.15)-.38;
     const repaired=part<11;
     const face=inPortal?'worn-ashlar':repaired&&((part>=4&&part<=9)||part===0||part===10)?'east-render':'east-masonry';
@@ -165,11 +175,13 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   // high open parapet further up and the low corner beyond the green door.
   // Relative heights and step positions are visual estimates, not site levels.
   const gateFace='san-fernando-frente-puerta-verde',gateEdge=at[4];
+  // Absolute crest estimates (including the cap): preserve the same
+  // photographed breaks, door floor, jambs and lintel.
   const gateSteps=[
-    [gateEdge-1.72,gateEdge-.52,6.20],
-    [gateEdge-.52,gateEdge+2.88,5.63],
-    [gateEdge+2.88,gateEdge+5.10,5.12],
-    [gateEdge+5.10,at[5],4.63]
+    [gateEdge-1.72,gateEdge-.52,148.48],
+    [gateEdge-.52,gateEdge+2.88,147.74],
+    [gateEdge+2.88,gateEdge+5.10,147.56],
+    [gateEdge+5.10,at[5],146.55]
   ];
   const gateStart=gateSteps[0][0],gateEnd=gateSteps.at(-1)[1];
   function solidGateStep(u,v,topLevel){
@@ -198,12 +210,12 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
       buildBay(cuts[n-1],cuts[n],n,i,comp,i>=3&&i<=10,width,slots);
     }
   }
-  for(const [a,b,h] of gateSteps)solidGateStep(a,b,gateFloor+h);
+  for(const [a,b,h] of gateSteps)solidGateStep(a,b,h-.09);
   // Only the visible outer jambs and lintel; the leaf and its opening stay put.
   const gateMoulding=key(gateFace,'worn-ashlar');
   for(const [a,b] of [[g0-.17,g0],[g1,g1+.17]])slab(curtain,gateMoulding,a,b,2.769,2.832,gateFloor-.035,gateHead+.112,.90);
   slab(curtain,gateMoulding,g0-.17,g1+.17,2.769,2.832,gateHead,gateHead+.145,.91);
-  report.greenFace={start:gateStart,end:gateEnd,steps:gateSteps.map(([a,b,h])=>[a,b,gateFloor+h+.09]),closedServiceDoor:true};
+  report.greenFace={start:gateStart,end:gateEnd,steps:gateSteps.map(([a,b,h])=>[a,b,h]),closedServiceDoor:true};
 
   // A narrow stair rises against the inside of the lower west wall, as seen
   // in the inner adarve photographs. Tread count is estimated from this rise.

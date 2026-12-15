@@ -1,0 +1,11 @@
+# San Fernando: frente occidental de la puerta verde
+
+La [foto del frente escalonado y la puerta verde](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-56.jpg) y la [vista del paño lateral durante las obras](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-59.jpg) permiten distinguir las dos formas: el remate escalonado sobre el cierre y el pequeño saliente lateral. El [reportaje](https://castillosricsol.es/castillo-de-sagunto/) documenta obras en el sector occidental en 2016, pero no todas las imágenes tienen fecha individual. No se incorpora ninguna de esas fotos al repositorio.
+
+Se registraron los paños en la [ortofoto ICV RGB de 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) y se comprobó el remate con el [MDS provisional PNOA de 0,5 m](https://centrodedescargas.cnig.es/CentroDescargas/novedades?codSerie=MDS50), vuelo de 2023. En el retorno de la puerta, el remate está en torno a 147,7 m; el paño que rodea el saliente queda en torno a 145,6 m. Se usa una franja estrecha de fábrica, no la envolvente del terreno y la cubierta vecina. En el encuentro agudo se excluyó una muestra que caía sobre el pie de la muralla. Las cotas son de modelado, no de levantamiento de los sillares.
+
+El ajuste abarca tramos 4–9 del registro occidental de San Fernando, más el remate inmediatamente anterior. Se conserva la planta, el número y la posición de los escalones de coronación existentes, la puerta de servicio cerrada y su umbral, jambas, dintel y hoja. No se altera el recorrido ni se atribuye a la puerta una conexión con la estructura cubierta cercana. Las escaleras que muestran las fotos de las obras no prueban una conexión por debajo de esa cubierta.
+
+En 30 muestras sobre fábrica, el RMS respecto a la banda MDS pasa de 2,44 a 0,18 m en Atlas y de 2,51 a 0,18 m en Simulador, con una corrección máxima del remate de 2,70 m. Se comprobó la parada Puerta de San Fernando en Atlas y Simulador, también en plano y con WebKit emulado a 375 px para 3D. No se probó en teléfono físico.
+
+[Antes y después con perfil de coronación](visita16-san-fernando-frente-oeste-visores.webp). Fuentes del contraste: ICV (ortofoto) e IGN/CNIG/SCNE (alturas de PNOA), CC BY 4.0.
