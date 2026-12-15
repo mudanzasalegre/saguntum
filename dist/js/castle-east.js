@@ -133,13 +133,19 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
  buildEastBarracks({THREE,batch,key,platforms,ground,heightAt,section,flatFloor,inset,masks,record,detail});
  function nearestPlatform(p){let found=null,d=Infinity;for(const f of platforms){const v=polygonDistance(p.x,p.z,f.polygon);if(v<d){d=v;found=f;}}return{feature:found,distance:d};}
 
+ // Registered crest alignment for the northeastern bastion only.
+ // Keep the source ring, classification, floors and route independent.
+ const bastionAlignment=[[[-0.274858,39.6766715],[-0.2748707764186813,39.676672700869744]],[[-0.2748601,39.6767044],[-0.27487349417527007,39.67670471453586]],[[-0.2748569,39.6767839],[-0.2748741953712672,39.67677394648284]],[[-0.2750262,39.6768046],[-0.27502831869720407,39.67679519092545]],[[-0.2750937,39.6768107],[-0.27509101826803145,39.67680478156678]]];
+ const onBastionRim=p=>project(...(bastionAlignment.find(([q])=>Math.hypot(p[0]-q[0],p[1]-q[1])<.00000006)?.[1]??p));
  const bastionRim=[];
  // Preserve the exact mapped perimeter. Its section changes with the current
  // batteries: a plain broken southern crown, perforated merlons on the north,
  // and broad gun embrasures at the northeastern bastion.
  for(let i=0;i<outline.length-1;i++){
   if(!isEastPerimeterSegment(outline[i],outline[i+1])||isEastExteriorPerimeterSegment(outline[i],outline[i+1]))continue;
-  const a=project(...outline[i]),b=project(...outline[i+1]),mid=point(a,b,.5),l=Math.hypot(b.x-a.x,b.z-a.z);
+  const u=project(...outline[i]),v=project(...outline[i+1]),mid=point(u,v,.5);
+  const a=onBastionRim(outline[i]),b=onBastionRim(outline[i+1]),l=Math.hypot(b.x-a.x,b.z-a.z);
+  const mappedLength=Math.hypot(v.x-u.x,v.z-u.z);
   const near=nearestPlatform(mid),f=near.feature,defensive=near.distance<3.4,
    bastion=defensive&&f.id==='bastion-ne',northern=outline[i][1]>39.67671&&!bastion,
    deck=defensive?f.deck:ground.east.plane(mid.x,mid.z)+(northern?2.10:.85),
@@ -155,7 +161,7 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
   if(detail==='full'&&i%3===0&&salient!==1){const base=heightAt(a.x,a.z),rows=Math.max(1,Math.min(8,Math.floor((top-base)/.5)));for(let r=0;r<rows;r++)batch.box(key(id,'worn-ashlar'),a.x,base+.24+r*.5,a.z,.72+(r%2)*.14,.43,.72,-Math.atan2(b.z-a.z,b.x-a.x),.89+rand(r+i)*.08);}
   if(northern||bastion){
    const spacing=bastion?4.0:1.85,width=bastion?2.5:1.06,height=bastion?.88:1.10,thickness=bastion?1.05:.68,yaw=-Math.atan2(b.z-a.z,b.x-a.x),dx=(b.x-a.x)/l,dz=(b.z-a.z)/l;
-   const count=Math.max(0,Math.floor(l/spacing));
+   const count=Math.max(0,Math.floor(mappedLength/spacing));
    for(let j=0;j<count;j++){
     const p=point(a,b,(j+.5)/count),base=crown(p)-.025;
     if(bastion)appendAlmenaraBastionCrown({batch,stone:key(id),cap:key(id,'worn-ashlar'),p,base,width,height,thickness,yaw});
