@@ -97,6 +97,20 @@ export function appendEastScenicSlot(THREE,batch,{slot:e,key,metal,deck,stone,y0
   e.fragmentReading={sources:['alzado este','Joanbanjo 2011','Chen Hao 6346'],completeArch:false,throughPassage:false,relativeProfile:true};
 
  }
+
+ // The low guard in Joanbanjo 2011 and Chen Hao 6346 is in front of
+ // the surviving fabric, not a third gallery or a gate to the recess.
+ // Keep it wholly within the bay; profiles and spacing are interpretive.
+ const guardX=outer-.41,guardSpan=span-.15,guardTop=y0+.81,n=20;
+ batch.box(metal,guardX,guardTop,mid,.031,.024,guardSpan,0,.81);
+ batch.box(metal,guardX,y0+.145,mid,.023,.021,guardSpan,0,.73);
+ for(let i=0;i<=n;i++){
+  const side=i===0||i===n;
+  const z=mid+(i/n-.5)*guardSpan;
+  const bottom=y0+(side?.013:.14),h=guardTop-bottom;
+  batch.box(metal,guardX,bottom+h/2,z,side?.043:.014,h,side?.042:.014,0,side?.80:.74);
+ }
+ e.lowerGuard={sources:['Joanbanjo 2011','Chen Hao 6346'],withinBay:true,measured:false,physicalAccess:false};
  const beam=(A,B,w)=>{
   const a=new THREE.Vector3(...A),v=new THREE.Vector3(...B).sub(a),L=v.length();
   const g=new THREE.BoxGeometry(w,L,w),m=new THREE.Matrix4().compose(a.addScaledVector(v,.5),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize()),new THREE.Vector3(1,1,1));
