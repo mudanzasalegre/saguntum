@@ -3602,6 +3602,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-eje-abierto-2026-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Octubre de 2019 y junio de 2026 · contraste de dos estados",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://aytosagunto.es/media/u32aq5yz/c4_img_2469_retoc.jpg",
+            "alt": "El vano aparece cerrado en 2019 y abierto hacia la ciudad en junio de 2026.",
+            "caption": "El hueco bajo se fotografió con hojas grises en 2019. En la presentación de junio de 2026 dejaba ver Sagunto.",
+            "adaptation": "Estudio interactivo sin reconstruir el mecanismo. Se enlazan las fotografías, sin reproducirlas."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-remate-piedra-columna-visores.webp",
             "width": 1240,
             "height": 694,
@@ -4034,7 +4046,8 @@
             "url": "https://hicarquitectura.com/wp-content/uploads/2023/03/B045-_DSC6368.jpg",
             "note": "Chen Hao, mismo reportaje. La ampliación muestra el patrón visual, pero no identifica el material, la procedencia ni si alguna pieza es original."
           }
-        ]
+        ],
+        "constructiveStudyLater": "./assets/visitas/theatre/modelos/escena-eje-abierto-2026.html"
       }
     },
     {

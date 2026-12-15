@@ -62,6 +62,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
     './assets/visitas/castle/modelos/curia-tres-contrafuertes.html':['Ver los tres contrafuertes bajo la Curia','Dos vistas para seguir los apoyos y su relación con las salas. Sin ruta o remate añadido.'],
     './assets/visitas/castle/modelos/almenara-escalera-baja.html':['Ver en 3D la escalera baja junto al arco','Lectura de los peldaños visibles en 2014. Sin medidas ni acceso comprobado.'],
     './assets/visitas/castle/modelos/armas-lienzo-sur.html':['Mirar el frente sur de la plaza de Armas','Coronación, faja clara y roca vistas desde la ladera. No es un levantamiento ni un paso.'],
+    './assets/visitas/theatre/modelos/escena-eje-abierto-2026.html':['Comparar el vano central en 2019 y 2026','Dos disposiciones fotografiadas del Teatro actual, sin simular el mecanismo.'],
     './assets/visitas/castle/modelos/almenara-lienzo-armas.html':['Mirar el lienzo de Almenara desde Armas','Roca, paño claro, fábrica alta y remate con vano cuadrado. Estudio sin medidas ni recorrido.'],
     './assets/visitas/castle/modelos/foro-refuerzo-noroeste.html':['Ver en 3D el refuerzo de la esquina del Foro','Cuatro resaltes bajos y el giro del muro alto. Es un estudio local, no una cota ni un paso.'],
     './assets/visitas/castle/modelos/foro-ladera-restos-racons.html':['Ver en 3D los muros bajos de la ladera','Dos alineaciones y el paño del fondo. Sin medidas, función ni acceso comprobados.'],
