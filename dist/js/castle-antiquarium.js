@@ -1,3 +1,4 @@
+import {appendAntiquariumFloorJoint} from './antiquarium-floor-joint.js';
 import {ANTIQUARIUM_SOFFIT,appendAntiquariumSoffit} from './antiquarium-soffit.js';
 import {appendAntiquariumWindowTimber} from './antiquarium-window-timber.js';
 import {ANTIQUARIUM_JAMB_FINISH,refineAntiquariumInsideWall} from './antiquarium-plaza-fabric.js';
@@ -95,6 +96,7 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     batch.raw(floorKey,ps);const colors=batch.parts.get(floorKey).c;
     order.forEach((k,n)=>colors.fill(quad[k].ambient,colors.length-18+n*3,colors.length-15+n*3));
   }
+  appendAntiquariumFloorJoint(batch,floorKey,point,length,depth);
   const corners=[[0,0],[length,0],[length,depth(length)],[0,depth(0)]];
   for(let i=0;i<4;i++){
     const [u,v]=corners[i],[u2,v2]=corners[(i+1)%4];
