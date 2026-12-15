@@ -11,9 +11,17 @@ export function appendSanFernandoArmasArchTrim(prism,shape,front,shade){
  }
 }
 export function appendSanFernandoArmasJambTrim(pier,left,right,front,lo,hi,shade){
- const mid=(lo+hi)*.5,gap=.0045;
- pier(left,right,front,front+.07,lo,mid-gap,'gate-brick',shade*.983);
- pier(left,right,front,front+.07,mid+gap,hi,'gate-brick',shade);
+ // Cue only the Armas face: Qoan 2009 shows thin rows and an interruption
+ // on the photo-right (north) jamb, where the surrounding stone comes
+ // close to the inner arris. The opposite face and the solid pier stay put.
+ for(let i=0;i<3;i++){
+  const y0=lo+(hi-lo)*i/3+(i===0?0:.0033),y1=lo+(hi-lo)*(i+1)/3-(i===2?0:.0033);
+  const mid=(y0+y1)/2;
+  const breakWeight=right<0?Math.min(1,Math.max(0,Math.min((mid-1.11)/.23,(2.50-mid)/.22))):0;
+  const wave=Math.sin(mid*39.4)*.5+.5;
+  const edge=left+(right-left)*breakWeight*(.52+.22*wave);
+  pier(edge,right,front,front+.07,y0,y1,'gate-brick',shade*(.965+.055*wave));
+ }
 }
 
 // A warmer, lighter strip is visible under the western mouth. Split its
