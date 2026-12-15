@@ -209,7 +209,7 @@ const MATERIALS={
  brick:{color:'#e0ceb0',roughness:.94,map:'brick'},
  roof:{color:'#b6b9b1',roughness:.72,metalness:.23},
  metal:{color:'#434c48',roughness:.65,metalness:.45},
- timber:{color:'#a17d52',roughness:.91},
+ timber:{color:'#ffffff',roughness:.91,map:'canopyTimber'},
  stageTimber:{color:'#fff8f1',roughness:.88,map:'stageTimber'},
  stageFacingBrick:{color:'#e4d4b8',roughness:.94,map:'brick'},
  stageFacingCoping:{color:'#bdbdb7',roughness:.94},
@@ -222,6 +222,26 @@ const MATERIALS={
  foliage:{color:'#627449',roughness:1},
  scrub:{color:'#82815d',roughness:1}
 };
+// Shared, low-contrast wood along the long slats. A generic procedural
+// material, not a reconstruction of individual boards or copied pixels.
+function canopyTimberTexture(T){
+ const w=256,h=64,bytes=new Uint8Array(w*h*4),phi=2*Math.PI;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const u=x/w,v=y/h;
+  const fibre=Math.sin(phi*(9*v+.055*Math.sin(phi*(u+v))));
+  const fine=Math.sin(phi*(23*v+.11*Math.cos(phi*(u-2*v))));
+  const flow=Math.sin(phi*(2*v+.13*Math.cos(phi*u)));
+  const l=5.1*fibre+2.6*fine+2.2*flow;
+  const i=(y*w+x)*4;
+  bytes.set([Math.round(143+l),Math.round(101+.86*l),Math.round(67+.70*l),255],i);
+ }
+ const t=new T.DataTexture(bytes,w,h,T.RGBAFormat);
+ t.name='Theatre canopy / timber grain';
+ t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;
+ t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;
+ t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;
+ return t;
+}
 class Batch{
  constructor(){this.parts=new Map();this.boxGeo=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
  key(component,period,kind){return component+'|'+period+'|'+kind;}
@@ -254,11 +274,11 @@ class Batch{
  }
  raw(key,p,tint=1,polarRadius=0,surfaceUV=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius,surfaceUV);g.dispose();}
  finish(group){
-  const textures={scenicPlinth:scenicPlinthCourses(THREE),masonry:stoneTexture('masonry'),westRearPodium:makeWestRearPodiumTexture(THREE),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),columnStoneGrain:makeColumnStoneGrain(THREE),stageRubbleGrain:makeStageRubbleFinish(THREE),stageRubbleCrown:makeStageRubbleCrown(THREE),aulaeumCourses:makeTheatreAulaeumCourses(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE),caveaTread:caveaTreadTexture(THREE),rearGrating04A:makeRearGrating04A(THREE),rearGrating04B:makeRearGrating04B(THREE)},materials=[];
+  const textures={canopyTimber:canopyTimberTexture(THREE),scenicPlinth:scenicPlinthCourses(THREE),masonry:stoneTexture('masonry'),westRearPodium:makeWestRearPodiumTexture(THREE),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),columnStoneGrain:makeColumnStoneGrain(THREE),stageRubbleGrain:makeStageRubbleFinish(THREE),stageRubbleCrown:makeStageRubbleCrown(THREE),aulaeumCourses:makeTheatreAulaeumCourses(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE),caveaTread:caveaTreadTexture(THREE),rearGrating04A:makeRearGrating04A(THREE),rearGrating04B:makeRearGrating04B(THREE)},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,alphaTest:def.alphaTest??0,bumpMap:def.alphaTest?null:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='caveaTread'?CAVEA_TREAD_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='westRearPodium'?.014:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='scenicPlinth'?.005:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='displayStoneGrain'?COLUMN_STONE_FINISH.bump:kind==='stageRubbleGrain'?STAGE_RUBBLE_FINISH.bump:kind==='stageRubbleCrown'?STAGE_RUBBLE_CROWN.bump:kind==='passageFloor'?.012:def.map==='orchestraSurface'?.006:kind==='aulaeumCourses'?.013:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,alphaTest:def.alphaTest??0,bumpMap:def.alphaTest?null:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='caveaTread'?CAVEA_TREAD_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='westRearPodium'?.014:kind==='stageTimber'?.005:kind==='timber'?.003:kind==='stageFacingBrick'?.007:kind==='scenicPlinth'?.005:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='displayStoneGrain'?COLUMN_STONE_FINISH.bump:kind==='stageRubbleGrain'?STAGE_RUBBLE_FINISH.bump:kind==='stageRubbleCrown'?STAGE_RUBBLE_CROWN.bump:kind==='passageFloor'?.012:def.map==='orchestraSurface'?.006:kind==='aulaeumCourses'?.013:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -821,7 +841,11 @@ function appendStageEastGrilles(b,key,sideX,z){
  const roofFront=-3.5,roofBack=-23,slope=.075,roofTop=z=>20.2+(z-roofFront)*slope,roofCenter=(roofFront+roofBack)/2,roofAngle=-Math.atan(slope);
  const roofGeo=new THREE.BoxGeometry(52.1,.24,(roofFront-roofBack)/Math.cos(roofAngle)),roofMatrix=new THREE.Matrix4().compose(new THREE.Vector3(0,roofTop(roofCenter)-.12,roofCenter),new THREE.Quaternion().setFromEuler(new THREE.Euler(roofAngle,0,0)),new THREE.Vector3(1,1,1));
  appendTheatreCanopyFront(THREE,b,K('cubierta','contemporary','roof'),roofGeo,roofMatrix);roofGeo.dispose();
- for(let z=roofBack+.15;z<roofFront;z+=.49)b.box(K('cubierta','contemporary','timber'),0,roofTop(z)-.31,z,51.6,.18,.17);
+ let slat=0;
+ for(let z=roofBack+.15;z<roofFront;z+=.49,slat++){
+  const tone=.93+.065*Math.sin(slat*1.76)+.029*Math.sin(slat*3.13);
+  b.box(K('cubierta','contemporary','timber'),0,roofTop(z)-.31,z,51.6,.18,.17,0,tone);
+ }
  for(let x=-25.5;x<=25.6;x+=4.25){
   beam3(b,K('cubierta','contemporary','roof'),[x,roofTop(roofBack)+.025,roofBack],[x,roofTop(roofFront)+.025,roofFront],.025,.04);
  }

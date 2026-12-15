@@ -3918,6 +3918,18 @@
             "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
           },
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/cubierta-madera-acabado-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_20200225_PvE_(Q3896297).jpg",
+            "alt": "Comparativa del interior de la cubierta, con listones de madera bajo el techo y perfiles metálicos oscuros cruzados.",
+            "caption": "La madera bajo la cubierta muestra una veta tenue y diferencias de tono entre listones. El entramado metálico y los huecos no se mueven.",
+            "adaptation": "Acabado interpretativo. No es un recuento ni una copia de la fotografía."
+          },
+          {
             "kind": "documentary",
             "src": "./assets/visitas/theatre/fotos/cubierta-intrados-2020-pve.webp",
             "width": 1400,
