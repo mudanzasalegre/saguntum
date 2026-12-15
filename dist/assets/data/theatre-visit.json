@@ -320,6 +320,16 @@
         ],
         "archiveLinks": [
           {
+            "label": "Ver la cerca histórica del Teatro · fotografía 89 del CSIC",
+            "url": "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=597&r=90",
+            "note": "Catálogo de González Simancas, tomo II, parte segunda, hoja digital 598. Se distingue el muro de la carretera y del graderío. La fecha exacta de la toma no consta. No muestra el Teatro de finales de los años ochenta."
+          },
+          {
+            "label": "Ver la misma panorámica en horizontal · edición del Ministerio de Cultura",
+            "url": "https://www.artheke.com/wp-content/uploads/2022/07/El-Catalogo-Monumental-de-Espana_07_03_12_BAJA.pdf#page=20",
+            "note": "Figura 3, p. 20. Si el visor del manuscrito abre otra hoja, aquí se puede ver la misma fotografía de conjunto."
+          },
+          {
             "label": "Ver el Teatro y el museo en una vista aérea de todo el cerro",
             "url": "https://www.auntirdepedra.com/2011/08/la-telegrafia-optica-al-pais-valencia.html",
             "note": "El artículo de A un tir de pedra (2011) rotula la vista «Castell de Sagunt». En la imagen se distinguen el graderío descubierto, el escenario bajo y el antiguo museo. No se conoce el año de la toma. Solo enlace; la ortofoto del ICV sigue siendo la referencia en planta."
@@ -824,6 +834,16 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver la cerca histórica del Teatro · fotografía 89 del CSIC",
+            "url": "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=597&r=90",
+            "note": "Catálogo de González Simancas, tomo II, parte segunda, hoja digital 598. Se distingue el muro de la carretera y del graderío. La fecha exacta de la toma no consta. No muestra el Teatro de finales de los años ochenta."
+          },
+          {
+            "label": "Ver la misma panorámica en horizontal · edición del Ministerio de Cultura",
+            "url": "https://www.artheke.com/wp-content/uploads/2022/07/El-Catalogo-Monumental-de-Espana_07_03_12_BAJA.pdf#page=20",
+            "note": "Figura 3, p. 20. Si el visor del manuscrito abre otra hoja, aquí se puede ver la misma fotografía de conjunto."
+          },
           {
             "label": "Ver el mismo extremo en enero de 1956 y julio de 1958",
             "url": "https://www.centroarqueologicosaguntino.es/uploads/descargas/61_06_Las_obras_de_restauracion_en_el_Teatro_romano%204.pdf#page=9",
@@ -5575,6 +5595,19 @@
       "confidence": "documented"
     },
     {
+      "id": "teatro-cerca-1863",
+      "stopId": "teatro-conjunto",
+      "date": "1863",
+      "title": "Un muro protege las ruinas",
+      "text": "Antonino Sancho dirigió el cierre de mampostería en torno al graderío. El oficio de diciembre confirma su terminación. Una panorámica posterior permite distinguir esa cerca del propio Teatro. No es un cierre romano.",
+      "sourceIds": [
+        "teatro-cerca-1863-oficio",
+        "teatro-cerca-foto-89"
+      ],
+      "period": "modern",
+      "confidence": "documented"
+    },
+    {
       "id": "proteccion",
       "date": "1896",
       "title": "Monumento Nacional",
@@ -5802,6 +5835,26 @@
     }
   ],
   "sources": [
+    {
+      "id": "teatro-cerca-1863-oficio",
+      "title": "Cierre del Teatro: oficio del 21 de diciembre de 1863",
+      "author": "Sección de Fomento; documento estudiado por Javier Delicado Martínez · Universitat de València",
+      "type": "testimonio de obra citado en un estudio de archivo",
+      "locator": "p. 161, fig. 15",
+      "url": "https://roderic.uv.es/rest/api/core/bitstreams/74a69eef-74e1-4ebd-9a9f-536fec0d132c/content#page=161",
+      "accessed": "2026-12-15",
+      "note": "El estudio transcribe el aviso de terminación del cierre ejecutado por el arquitecto provincial Antonino Sancho. La fecha del oficio no es la de la fotografía."
+    },
+    {
+      "id": "teatro-cerca-foto-89",
+      "title": "Teatro Romano de Sagunto · fotografía 89",
+      "author": "Catálogo de Manuel González Simancas · Biblioteca Tomás Navarro Tomás, CSIC",
+      "type": "fotografía de archivo, fecha exacta desconocida",
+      "locator": "Tomo II, parte segunda; imagen 598 del visor",
+      "url": "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=597&r=90",
+      "accessed": "2026-12-15",
+      "note": "La panorámica muestra la cerca por fuera de las gradas. Copia digital con licencia CC BY-NC-SA 4.0; se facilita el enlace sin incorporar la imagen al Atlas."
+    },
     {
       "id": "teatro-fletcher-arse-1959",
       "title": "Las obras de restauración en el Teatro Romano de Sagunto",
@@ -6931,6 +6984,11 @@
     }
   ],
   "historicalArchive": [
+    {
+      "label": "Ver la cerca histórica del Teatro · fotografía 89 del CSIC",
+      "url": "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=597&r=90",
+      "note": "Catálogo de González Simancas, tomo II, parte segunda, hoja digital 598. Se distingue el muro de la carretera y del graderío. La fecha exacta de la toma no consta. No muestra el Teatro de finales de los años ochenta."
+    },
     {
       "label": "Planos y vistas aéreas del Teatro · antes y durante la reforma",
       "url": "https://engramma.it/eOS/resources/images/103/103_Malcovati_09.jpg",
