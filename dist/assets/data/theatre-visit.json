@@ -3602,6 +3602,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-zocalos-hiladas-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://commons.wikimedia.org/wiki/File:Escenari%2C_teatre_rom%C3%A0_de_Sagunt.JPG",
+            "alt": "En el zócalo curvo, las hiladas finas quedan debajo del canto más oscuro del remate.",
+            "caption": "Las hiladas finas siguen la curva del zócalo; el plano de arriba conserva un acabado claro y liso.",
+            "adaptation": "Textura generada, sin reproducir las fotos ni medir el despiece. No cambian las formas."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-escalinatas-macizas-visores.webp",
             "width": 1200,
             "height": 760,

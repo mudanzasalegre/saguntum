@@ -9,7 +9,7 @@ import {appendScenicPatternPanel} from './theatre-frons-pattern.js';
 import {appendAditusOuterRing} from './theatre-aditus-outer-ring.js';
 import {appendStageStoneBesideColumn,STAGE_RUBBLE_FINISH,makeStageRubbleFinish,STAGE_RUBBLE_CROWN,makeStageRubbleCrown} from './theatre-stage-stone-by-column.js';
 import {appendMountedStageColumn,COLUMN_STONE_FINISH,makeColumnStoneGrain} from './theatre-mounted-column.js';
-import { SCENIC_PLINTH_FINISH, SCENIC_PLINTH_LIP_FINISH } from './theatre-scenic-plinth.js';
+import { SCENIC_PLINTH_FINISH, SCENIC_PLINTH_LIP_FINISH, scenicPlinthCourses, scenicPlinthUV } from './theatre-scenic-plinth.js';
 import {RIGHT_DISPLAY,appendRightScenicDisplay} from './theatre-scenic-display-right.js';
 import {appendWestScenicTubes} from './theatre-west-scenic-tubes.js';
 import {appendTheatreOrchestraGrates} from './theatre-orchestra-grates.js';
@@ -236,14 +236,14 @@ class Batch{
    const ax=Math.abs(norm.x),ay=Math.abs(norm.y),az=Math.abs(norm.z);
    if(surfaceUV)batch.u.push(surfaceUV[2*i],surfaceUV[2*i+1]);
    else if(typeof polarRadius==='object'){
-    const {radius,top,phase}=polarRadius;
+    const {radius,top,phase,plinth}=polarRadius;
     // Keep theta's metre scale fixed for the whole tread: the same
     // joint angle reaches its nose and its upright, rather than shearing
     // outwards as it would under planar X/Z mapping.
-    batch.u.push(...caveaSlabUV(v.x,v.y,v.z,norm.y,{radius,top,phase}));
+    batch.u.push(...(plinth?scenicPlinthUV(v.x,v.y,v.z,plinth):caveaSlabUV(v.x,v.y,v.z,norm.y,{radius,top,phase})));
    }else if(polarRadius)batch.u.push(Math.atan2(v.z,v.x)*polarRadius/3.2,v.y/2.10);
    else batch.u.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/uvScale,(ay>ax&&ay>az?v.z:v.y)/uvScale);
-   const shade=key.endsWith('|caveaTread')?caveaTreadRiserTint(no.getZ(i),p.getY(i),tint):tint;
+   const shade=key.endsWith('|caveaTread')?caveaTreadRiserTint(no.getZ(i),p.getY(i),tint):key.endsWith('|scenicPlinthLip')&&ay<.25?tint*.80:tint;
    batch.c.push(shade,shade,shade);
   }
   if(n!==g)n.dispose();
@@ -254,11 +254,11 @@ class Batch{
  }
  raw(key,p,tint=1,polarRadius=0,surfaceUV=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint,polarRadius,surfaceUV);g.dispose();}
  finish(group){
-  const textures={masonry:stoneTexture('masonry'),westRearPodium:makeWestRearPodiumTexture(THREE),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),columnStoneGrain:makeColumnStoneGrain(THREE),stageRubbleGrain:makeStageRubbleFinish(THREE),stageRubbleCrown:makeStageRubbleCrown(THREE),aulaeumCourses:makeTheatreAulaeumCourses(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE),caveaTread:caveaTreadTexture(THREE),rearGrating04A:makeRearGrating04A(THREE),rearGrating04B:makeRearGrating04B(THREE)},materials=[];
+  const textures={scenicPlinth:scenicPlinthCourses(THREE),masonry:stoneTexture('masonry'),westRearPodium:makeWestRearPodiumTexture(THREE),brick:stoneTexture('brick'),passage:passageTexture(),passageFloor:makeTheatrePassageFloorTexture(THREE),orchestraSurface:makeTheatreOrchestraSurface(THREE),vault:theatreVaultCourseTexture(THREE),columnStoneGrain:makeColumnStoneGrain(THREE),stageRubbleGrain:makeStageRubbleFinish(THREE),stageRubbleCrown:makeStageRubbleCrown(THREE),aulaeumCourses:makeTheatreAulaeumCourses(THREE),stageTimber:makeTheatreStageTimber(THREE),outerCaveaStone:outerCaveaStoneTexture(),caveaSlab:caveaSlabTexture(THREE),caveaTread:caveaTreadTexture(THREE),rearGrating04A:makeRearGrating04A(THREE),rearGrating04B:makeRearGrating04B(THREE)},materials=[];
   for(const[key,b]of this.parts){
    const[component,period,kind]=key.split('|'),def=MATERIALS[kind];
    const texture=def.map?textures[def.map]:null;
-   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,alphaTest:def.alphaTest??0,bumpMap:def.alphaTest?null:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='caveaTread'?CAVEA_TREAD_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='westRearPodium'?.014:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='displayStoneGrain'?COLUMN_STONE_FINISH.bump:kind==='stageRubbleGrain'?STAGE_RUBBLE_FINISH.bump:kind==='stageRubbleCrown'?STAGE_RUBBLE_CROWN.bump:kind==='passageFloor'?.012:def.map==='orchestraSurface'?.006:kind==='aulaeumCourses'?.013:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
+   const mat=new THREE.MeshStandardMaterial({color:kind==='stageTimber'&&!texture?'#a17d52':def.color,roughness:def.roughness,metalness:def.metalness||0,map:texture,alphaTest:def.alphaTest??0,bumpMap:def.alphaTest?null:texture,bumpScale:def.map==='caveaSlab'?CAVEA_SLAB_FINISH.bump:kind==='caveaTread'?CAVEA_TREAD_FINISH.bump:kind==='outerCaveaStone'?.017:kind==='westRearPodium'?.014:kind==='stageTimber'?.005:kind==='stageFacingBrick'?.007:kind==='scenicPlinth'?.005:kind==='brick'?.018:kind==='vaultCourses'?THEATRE_VAULT_FINISH.bump:kind==='displayStoneGrain'?COLUMN_STONE_FINISH.bump:kind==='stageRubbleGrain'?STAGE_RUBBLE_FINISH.bump:kind==='stageRubbleCrown'?STAGE_RUBBLE_CROWN.bump:kind==='passageFloor'?.012:def.map==='orchestraSurface'?.006:kind==='aulaeumCourses'?.013:.075,vertexColors:true});mat.name='Teatro · '+component+' · '+kind;
    materials.push(mat);const geo=new THREE.BufferGeometry();
    for(const[name,values,size]of[['position',b.p,3],['normal',b.n,3],['uv',b.u,2],['color',b.c,3]])geo.setAttribute(name,new THREE.Float32BufferAttribute(values,size));
    geo.computeBoundingBox();geo.computeBoundingSphere();const mesh=new THREE.Mesh(geo,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;
@@ -585,7 +585,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
    // photos 540–541. Keep the end faces in place and the curved brick walls.
    const cap=e.x>0?{key:K('frons-scaenae','contemporary','displayAshlar'),atStart:a>PI,atEnd:z<TAU}:null;
    arc(b,K('frons-scaenae','contemporary','brick'),e.r-.50,e.r+.15,1.2,5.75,a,z,32,1,origin,false,0,cap);
-   arc(b,K('frons-scaenae','contemporary','scenicPlinth'),e.r-.64,e.r+.36,1.2,2.1,a,z,32,.96,origin);
+   arc(b,K('frons-scaenae','contemporary','scenicPlinth'),e.r-.64,e.r+.36,1.2,2.1,a,z,32,.96,origin,false,{plinth:origin});
    arc(b,K('frons-scaenae','contemporary','scenicPlinthLip'),e.r-.67,e.r+.39,2.1,2.23,a,z,32,1,origin);
    arc(b,K('frons-scaenae','contemporary','concrete'),e.r-.52,e.r+.17,5.75,5.84,a,z,32,1,origin);
    const poly=[];for(let i=0;i<=24;i++){const t=a+(z-a)*i/24;poly.push([e.x+Math.cos(t)*(e.r+.15),-9.4+Math.sin(t)*(e.r+.15)]);}for(let i=24;i>=0;i--){const t=a+(z-a)*i/24;poly.push([e.x+Math.cos(t)*(e.r-.5),-9.4+Math.sin(t)*(e.r-.5)]);}plan('frons-scaenae',poly,'wall','contemporary');
