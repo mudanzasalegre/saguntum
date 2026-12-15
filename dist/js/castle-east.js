@@ -36,6 +36,22 @@ function armasAlmenaraCrest(a,b,from,to,original){
  };
 }
 
+// PNOA 2023 marks a narrow masonry crest, independent from the
+// inner battery court and its retaining wall. Stop at the NE bastion.
+const ALMENARA_EAST_RIM=[[-0.2751922,39.6762389],[-0.275176,39.676257],[-0.2749399,39.6765876]];
+function almenaraEastRim(a,b,from,to,original){
+ const near=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])<.00000006;
+ const i=ALMENARA_EAST_RIM.findIndex((p,j)=>j<2&&near(a,p)&&near(b,ALMENARA_EAST_RIM[j+1]));
+ if(i<0)return original;
+ const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
+ return p=>{
+  const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
+  const target=i===0?141.15:141.15-.04*t;
+  const f=i===0?clamp(t*Math.sqrt(n)/1.20,0,1):1;
+  return original(p)+f*f*(3-2*f)*(target-original(p));
+ };
+}
+
 export function isEastPerimeterSegment(a,b){const x=(a[0]+b[0])/2,z=(a[1]+b[1])/2;return x>-.27606&&z>39.67587&&z<39.67689;}
 
 export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outline,qa,stats,detail='full'}){
@@ -151,7 +167,7 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
    deck=defensive?f.deck:ground.east.plane(mid.x,mid.z)+(northern?2.10:.85),
    top=defensive&&(f.id==='battery-n'||f.id==='battery-e')?batteryCrown(f,mid,ground):deck+(bastion?.48:northern?.47:.30),id=bastion?'bastion-ne':northern?'battery-n':defensive?f.id:'east-south-curtain';
   const originalCrown=p=>defensive&&(f.id==='battery-n'||f.id==='battery-e')?batteryCrown(f,p,ground):top;
-  const crown=id==='east-south-curtain'?armasAlmenaraCrest(outline[i],outline[i+1],a,b,originalCrown):originalCrown;
+  const crown=almenaraEastRim(outline[i],outline[i+1],a,b,id==='east-south-curtain'?armasAlmenaraCrest(outline[i],outline[i+1],a,b,originalCrown):originalCrown);
   const salient=bastion?almenaraSalientFace(outline[i],outline[i+1]):0;
   section(a,b,{id,top:crown,thickness:bastion?1.35:northern?1.25:1.55,broken:!bastion&&!northern,seed:900+i,salient,
    hallSide:id==='battery-e'?almenaraHallFace(outline[i],outline[i+1]):0,hallFloor:id==='battery-e'?ground.east.plane(f.center.x,f.center.z)-.80:0});
