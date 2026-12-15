@@ -45,9 +45,9 @@ export function conservationGround({group,material,heightAt,bounds}){
  hook(material,true,true);hook(overlay,false,true);
  hook(depth,true,false);hook(gradedDepth,false,false);
  let source=null,active=[],meshes=[],cutsNow=[],trianglesNow=[];
- function grade(x,z){
+ function grade(x,z,includeRefinement=true){
   let delta=0;
-  for(const r of active){const d=reliefDelta(r,x,z);if(Math.abs(d)>Math.abs(delta))delta=d;}
+  for(const r of active){const d=reliefDelta(r,x,z,includeRefinement);if(Math.abs(d)>Math.abs(delta))delta=d;}
   return heightAt(x,z)+delta;
  }
  function tile([l,t,r,b]){
@@ -60,15 +60,57 @@ export function conservationGround({group,material,heightAt,bounds}){
    uv[2*i]=(x-left)/(right-left);uv[2*i+1]=1-(z-top)/(bottom-top);
    if(row<h-1&&col<w-1)index.push(i,i+w,i+1,i+1,i+w,i+w+1);
   }
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));
-  g.setIndex(index);g.computeVertexNormals();g.computeBoundingSphere();
+  const patches=active.map(q=>q.refinement?.bounds).filter(q=>q&&q[0]<r&&q[2]>l&&q[1]<b&&q[3]>t);
+  const g=new T.BufferGeometry();
+  if(patches.length){
+   // Split only cells intersecting the small refinement. Midpoints along
+   // exterior edges stay on the original straight edge to avoid cracks.
+   const dx=(r-l)/(w-1),dz=(b-t)/(h-1),sub=6;
+   const wanted=(col,row)=>col>=0&&row>=0&&col<w-1&&row<h-1&&patches.some(q=>
+    l+col*dx<q[2]&&l+(col+1)*dx>q[0]&&t+row*dz<q[3]&&t+(row+1)*dz>q[1]);
+   const pbuf=Array.from(pos),ubuf=Array.from(uv),indices=[],seen=new Map(),unrefined=new Map();
+   function original(index){
+    if(!unrefined.has(index))unrefined.set(index,grade(pos[3*index],pos[3*index+2],false));
+    return unrefined.get(index);
+   }
+   for(let row=0;row<h-1;row++)for(let col=0;col<w-1;col++){
+    const i=row*w+col;
+    if(!wanted(col,row)){indices.push(i,i+w,i+1,i+1,i+w,i+w+1);continue;}
+    const vertex=(u,v)=>{
+     if(u%sub===0&&v%sub===0)return i+u/sub+v/sub*w;
+     const key=(row*sub+v)*(w*sub)+(col*sub+u);
+     if(seen.has(key))return seen.get(key);
+     const x=l+(col+u/sub)*dx,z=t+(row+v/sub)*dz;
+     const fx=u/sub,fz=v/sub,a0=original(i),b0=original(i+1),c0=original(i+w),d0=original(i+w+1);
+     const floor=fx+fz<=1?a0+(b0-a0)*fx+(c0-a0)*fz:d0+(c0-d0)*(1-fx)+(b0-d0)*(1-fz);
+     // Keep the original triangle exactly wherever the correction is zero,
+     // including the known covered passages. Do not resample their floor.
+     let y=floor+grade(x,z)-grade(x,z,false),a,other,fraction;
+     if(!u&&!wanted(col-1,row)){a=i;other=i+w;fraction=v/sub;}
+     else if(u===sub&&!wanted(col+1,row)){a=i+1;other=i+w+1;fraction=v/sub;}
+     else if(!v&&!wanted(col,row-1)){a=i;other=i+1;fraction=u/sub;}
+     else if(v===sub&&!wanted(col,row+1)){a=i+w;other=i+w+1;fraction=u/sub;}
+     if(a!==undefined)y=pos[3*a+1]+(pos[3*other+1]-pos[3*a+1])*fraction;
+     const n=pbuf.length/3;seen.set(key,n);pbuf.push(x,y,z);
+     ubuf.push((x-left)/(right-left),1-(z-top)/(bottom-top));return n;
+    };
+    for(let v=0;v<sub;v++)for(let u=0;u<sub;u++){
+     const a=vertex(u,v),b=vertex(u,v+1),c=vertex(u+1,v),d=vertex(u+1,v+1);
+     indices.push(a,b,c,c,b,d);
+    }
+   }
+   g.setAttribute('position',new T.Float32BufferAttribute(pbuf,3));g.setAttribute('uv',new T.Float32BufferAttribute(ubuf,2));g.setIndex(indices);
+  }else{
+   g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(index);
+  }
+  g.computeVertexNormals();g.computeBoundingSphere();
   const mesh=new T.Mesh(g,overlay);mesh.castShadow=mesh.receiveShadow=true;
   mesh.customDepthMaterial=gradedDepth;group.add(mesh);return mesh;
  }
  function update(){
   const next=source?.relief||[];
   if(next.length===active.length&&next.every((p,i)=>p===active[i]))return;
-  const sameGrades=next.length===active.length&&next.every((p,i)=>p.delta===active[i].delta);
+  const sameGrades=next.length===active.length&&next.every((p,i)=>p.delta===active[i].delta&&p.refinement===active[i].refinement);
   active=next;
   const regions=joinRectangles(next.filter(p=>p.bounds).map(p=>p.bounds)),holes=next.flatMap(p=>p.cuts||[]),triangleHoles=next.flatMap(p=>p.triangleCuts||[]);
   if(holes.length>maxCuts||triangleHoles.length>maxTriangles)throw new Error('Demasiadas ventanas arqueológicas simultáneas');

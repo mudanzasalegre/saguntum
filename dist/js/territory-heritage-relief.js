@@ -1,3 +1,4 @@
+import {ciudadelaRefinement} from './territory-heritage-ciudadela.js';
 import {createUrbanSurface} from './urban-surface.js';
 import {excavationOutline,excavationTriangles,triangleCut} from './polygon-excavation.js';
 
@@ -15,9 +16,11 @@ export function territorialWindow(cut,frame){
   triangles:excavationTriangles(cut).map(t=>triangleCut(t,p=>frame.world(p.x,p.z))).filter(Boolean)};
 }
 
-export function reliefDelta(p,x,z){
- if(p.supplemental?.length)return reliefGridDelta(p,x,z)+p.supplemental.reduce((y,r)=>y+reliefGridDelta(r,x,z),0);
- return reliefGridDelta(p,x,z);
+export function reliefDelta(p,x,z,includeRefinement=true){
+ const base=reliefGridDelta(p,x,z);
+ const refined=includeRefinement&&p.refinement?reliefGridDelta(p.refinement,x,z):0;
+ if(p.supplemental?.length)return base+refined+p.supplemental.reduce((y,r)=>y+reliefGridDelta(r,x,z),0);
+ return base+refined;
 }
 function reliefGridDelta(p,x,z){
  if(!p.bounds)return 0;
@@ -90,5 +93,7 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
   }
   supplemental.push({bounds:limits,width:w,height:h,delta:heights});
  }
- return {cuts,triangleCuts,bounds,width,height,delta,...(supplemental.length?{supplemental}:{})};
+ const coarse={bounds,width,height,delta};
+ const refinement=castle?ciudadelaRefinement(castle,frame,heightAt,(x,z)=>reliefGridDelta(coarse,x,z)):null;
+ return {cuts,triangleCuts,...coarse,...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{})};
 }
