@@ -60,7 +60,7 @@ export function conservationGround({group,material,heightAt,bounds}){
    uv[2*i]=(x-left)/(right-left);uv[2*i+1]=1-(z-top)/(bottom-top);
    if(row<h-1&&col<w-1)index.push(i,i+w,i+1,i+1,i+w,i+w+1);
   }
-  const patches=active.map(q=>q.refinement?.bounds).filter(q=>q&&q[0]<r&&q[2]>l&&q[1]<b&&q[3]>t);
+  const patches=active.flatMap(q=>[q.refinement?.bounds,q.neckRefinement?.bounds]).filter(q=>q&&q[0]<r&&q[2]>l&&q[1]<b&&q[3]>t);
   const g=new T.BufferGeometry();
   if(patches.length){
    // Split only cells intersecting the small refinement. Midpoints along
@@ -110,7 +110,7 @@ export function conservationGround({group,material,heightAt,bounds}){
  function update(){
   const next=source?.relief||[];
   if(next.length===active.length&&next.every((p,i)=>p===active[i]))return;
-  const sameGrades=next.length===active.length&&next.every((p,i)=>p.delta===active[i].delta&&p.refinement===active[i].refinement);
+  const sameGrades=next.length===active.length&&next.every((p,i)=>p.delta===active[i].delta&&p.refinement===active[i].refinement&&p.neckRefinement===active[i].neckRefinement);
   active=next;
   const regions=joinRectangles(next.filter(p=>p.bounds).map(p=>p.bounds)),holes=next.flatMap(p=>p.cuts||[]),triangleHoles=next.flatMap(p=>p.triangleCuts||[]);
   if(holes.length>maxCuts||triangleHoles.length>maxTriangles)throw new Error('Demasiadas ventanas arqueológicas simultáneas');

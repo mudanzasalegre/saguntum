@@ -10,6 +10,7 @@ import {createEastGround} from './castle-east-ground.js';
 import {createCentralGround} from './castle-refectorio-ground.js';
 import {createEspolonGround} from './castle-espolon-ground.js';
 import {createWestGround} from './castle-west-ground.js';
+import {createCiudadelaNeck} from './castle-ciudadela-neck.js';
 import {createArmasThresholdGrade} from './castle-armas-umbral.js';
 
 export const castleForumCoordinates=FORUM_SURFACE_DEFS.find(p=>p.id==='foro').coordinates;
@@ -83,10 +84,10 @@ export function createCastleGround({project,heightAt}){
  const pregraded=probes.every(p=>Math.abs(heightAt(p.x,p.z)-grade(p.x,p.z,heightAt(p.x,p.z)))<.16);
  const armasGrade=createArmasThresholdGrade(project,heightAt);
  const surfaceHeight=(x,z,raw=heightAt(x,z))=>armasGrade.grade(x,z,central.grade(x,z,west.grade(x,z,pregraded?raw:grade(x,z,raw))));
- const baseSurface=surfaceHeight;
+ const baseSurface=surfaceHeight,neck=createCiudadelaNeck(project);
  const finalSurface=(x,z,raw=heightAt(x,z))=>espolon.grade(x,z,baseSurface(x,z,raw));
  const sample=(x,z)=>finalSurface(x,z,heightAt(x,z));
- return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight:finalSurface,baseSurface,sample,east,west,espolon,
+ return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight:finalSurface,baseSurface,sample,east,west,espolon,neck,
   almenara:{...gp,yaw,frontLevel,rearRise,depth,approach,departure,halfWidth:gateHalf,profile:gateProfile,world:gateWorld},
   method:'Western sector: orthometric 1 m bare-earth ICV LiDAR 2015, sheet 0668, spatially averaged for the render mesh; adjacent slopes retain source MDT. Forum and archaeological floors: local relative levels from photographed remains, anchored to the existing IGN south/east edge; curia platform built separately; Almenara passage and eastern paths graded continuously; eastern courtyards retain small relief and outer slopes retain source MDT; elevations are interpretive, not a new archaeological survey'};
 }

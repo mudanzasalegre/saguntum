@@ -13,6 +13,11 @@ export const DOS_MAYO_GRAVEL_LINE=[[-0.28341181,39.67710114],[-0.2833423,39.6770
 // over it. Widths and present-day construction details are not surveyed.
 export const DOS_MAYO_SOUTH_LINE=Object.freeze([[-0.2834587,39.6767816],[-0.28340601,39.67680303],[-0.28332259,39.67678982],[-0.28325265,39.67678953],[-0.28316586,39.67680282],[-0.28310367,39.67681307],[-0.28303451,39.67682271],[-0.28295073,39.67681886]].map(Object.freeze));
 const DITCH_APPROACH=[[-0.28251955,39.67666607],[-0.28242232,39.67663335],[-0.2823745,39.67661916],[-0.2823538,39.67661201],[-0.28233431,39.67660345],[-0.28232771,39.67659041],[-0.28235371,39.67654868],[-0.28237775,39.67651249],[-0.28239653,39.6764796],[-0.28238737,39.67646938],[-0.28233094,39.67645158],[-0.28224928,39.67642327],[-0.28222954,39.67640659],[-0.2822222,39.6764028],[-0.28222464,39.67641549],[-0.28222646,39.67642859],[-0.28222248,39.67646453],[-0.28221573,39.67649410],[-0.28219168,39.67651876],[-0.28215449,39.67654555],[-0.28211492,39.67656471],[-0.28208578,39.67657033],[-0.2820573,39.6765798]];
+// Only the approximately 5 m meeting the upper landing. The lower
+// fabric is left unclassified; tone the relatively level upper end. The two
+// orthophotos locate the continuous strip; 2018 ground photos qualify
+// its finish. This is not a step or retaining-wall survey.
+const UPPER_LANDING=[[-0.2820023,39.6765968]];
 const DITCH_WIDTH=[1.20,1.10,.88,.67,.67,.72,.83,.88,.79,.66,.55,.57,.72,.69,.76,.88,1.03,1.00,.87,.69,.58,.50,.39];
 const SOUTH_WIDTH=[1.025,1.31,1.45,1.48,1.51,1.39,1.30,1.20];
 const side=(a,b)=>{const x=b.x-a.x,z=b.z-a.z,l=Math.hypot(x,z);return{x:-z/l,z:x/l,l};};
@@ -46,7 +51,8 @@ const CUTOVER=new Set([
   '-0.2824033,39.6764730>-0.2822222,39.6764028',
   '-0.2822222,39.6764028>-0.2821981,39.6764781',
   '-0.2821981,39.6764781>-0.2821203,39.6765411',
-  '-0.2821203,39.6765411>-0.2820573,39.6765798'
+  '-0.2821203,39.6765411>-0.2820573,39.6765798',
+  '-0.2820573,39.6765798>-0.2820023,39.6765968'
 ]);
 
 function projectedRibbon(src,width){
@@ -102,13 +108,15 @@ function clipSouthOfRim(poly,segments){
 
 export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='full'}){
   const key=kind=>keyFor('dos-mayo','dos-mayo-gravilla','modern',kind);
-  const surveyed=projectedRibbon([...DOS_MAYO_GRAVEL_LINE,...DITCH_APPROACH].map(c=>project(...c)),w);
+  const cut=DOS_MAYO_GRAVEL_LINE.length+DITCH_APPROACH.length-1;
+  const surveyed=projectedRibbon([...DOS_MAYO_GRAVEL_LINE,...DITCH_APPROACH,...UPPER_LANDING].map(c=>project(...c)),i=>i>cut?1.025:w(i));
   const south=projectedRibbon(DOS_MAYO_SOUTH_LINE.map(c=>project(...c)),i=>SOUTH_WIDTH[i]);
   if(!surveyed||!south)return;
-  const {unit,state}=surveyed,facets={gravel:[],edge:[],contact:[]};
+  const {unit,state}=surveyed,facets={gravel:[],edge:[],contact:[],landing:[],landingJoint:[]};
   const xyz=(p,y)=>[p.x,y,p.z];
   const sample=rows=>rows.unit.flatMap((f,i)=>{
-    const count=Math.ceil(f.l/(detail==='full'?.235:.39));
+    const atNeck=rows===surveyed&&i>=cut-5;
+    const count=Math.ceil(f.l/(atNeck?.09:detail==='full'?.235:.39));
     return Array.from({length:count},(_,j)=>[i,j/count,(j+1)/count]);
   });
   const primaryStations=sample(surveyed),southStations=sample(south);
@@ -146,11 +154,30 @@ export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='
     const j=top(a,-.065),k=top(b,-.065),l=top(b,.122),m=top(a,.122);
     facets.contact.push(...j,...k,...l,...j,...l,...m,...l,...k,...j,...m,...l,...j);
   };
+  const neckLanes=Array.from({length:25},(_,j)=>j/12-1);
   for(const [i,a,b] of primaryStations){
-    for(let j=1;j<topLanes.length;j++){
-      const v=strip(surveyed,i,a,b,topLanes[j-1],topLanes[j]).map(p=>top(p,.115));
-      faces(...v,facets.gravel);
+    const lanes=i>=cut-5?neckLanes:topLanes;
+    for(let j=1;j<lanes.length;j++){
+      const vertices=(from,to)=>strip(surveyed,i,from,to,lanes[j-1],lanes[j]).map(p=>top(p,.115));
+      if(i<cut||b<=.72)faces(...vertices(a,b),facets.gravel);
+      else {
+        if(a<.72)faces(...vertices(a,.72),facets.gravel);
+        faces(...vertices(Math.max(a,.72),b),facets.landing);
+      }
     }
+    if(i>=cut){
+      // Read the transverse seams as shallow tonal lines rather than risers.
+      // Keep the entire walking surface on the same terrain triangulation.
+      const here=unit[i].l;
+      for(const mid of [.77,.86,.95]){
+        const left=Math.max(a,mid-.018/here),right=Math.min(b,mid+.018/here);
+        if(right<=left)continue;
+        for(let j=1;j<lanes.length;j++)
+          faces(...strip(surveyed,i,left,right,lanes[j-1]*.97,lanes[j]*.97).map(p=>top(p,.120)),facets.landingJoint);
+      }
+    }
+    // The upper transition has no documented metal edging.
+    if(i>=cut)continue;
     for(const s of [-1,1]){
       const intervals=s<0?[[0,1]]:southCut(...primaryEdge(i,a,b,s));
       for(const [lo,hi] of intervals){
@@ -184,7 +211,9 @@ export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='
   batch.raw(key('forum-gravel'),facets.gravel,1.10);
   batch.raw(key('iron'),facets.edge,1.23);
   batch.raw(key('east-earth'),facets.contact,.81);
-  qa.dosMayoGravel={segments:unit.length,length:unit.reduce((s,n)=>s+n.l,0),bins:Object.fromEntries(Object.entries(facets).map(([k,v])=>[k,v.length/9])),terrainModified:false,ditchApproachLength:unit.slice(DOS_MAYO_GRAVEL_LINE.length-1).reduce((l,f)=>l+f.l,0),southLegLength:south.unit.reduce((l,f)=>l+f.l,0),southLegStations:south.unit.length};
+  batch.raw(key('worn-ashlar'),facets.landing,1.04);
+  batch.raw(key('rubble'),facets.landingJoint,1.04);
+  qa.dosMayoGravel={segments:unit.length,length:unit.reduce((s,n)=>s+n.l,0),bins:Object.fromEntries(Object.entries(facets).map(([k,v])=>[k,v.length/9])),terrainModified:false,ditchApproachLength:unit.slice(DOS_MAYO_GRAVEL_LINE.length-1).reduce((l,f)=>l+f.l,0),southLegLength:south.unit.reduce((l,f)=>l+f.l,0),southLegStations:south.unit.length,landingLength:unit.slice(cut).reduce((l,f)=>l+f.l,0),landingStepCount:0};
   return qa.dosMayoGravel;
 }
 

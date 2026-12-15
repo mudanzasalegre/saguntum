@@ -152,7 +152,7 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
  const meshHeightAt=createMeshHeightSampler(Float32Array.from(xs),Float32Array.from(zs),gridVertices,geo.attributes.position.array,sample,refined.detail);
  return {geometry:geo,border,meshHeightAt};
 }
-export async function createTerrain({data,heightAt,surfaceHeight,renderer,patches=[],shape=terrainShape,photoUrl='./assets/data/orthophoto.jpg',meshOptions={},photoCanvas=null}){
+export async function createTerrain({data,heightAt,surfaceHeight,renderer,patches=[],shape=terrainShape,photoUrl='./assets/data/orthophoto.jpg',meshOptions={},photoCanvas=null,localSurface=null}){
  const group=new THREE.Group();group.name='relieve-IGN';const {bounds}=data,s=shape;
  const sample=(x,z)=>surfaceHeight?surfaceHeight(x,z,heightAt(x,z)):heightAt(x,z);
  // Keep the source grid and the original ground sampling around the active visit.
@@ -163,7 +163,11 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
   if(focus)meshOptions.core={minX:focus.x-190,maxX:focus.x+190,minZ:focus.z-190,maxZ:focus.z+190};
  }
  // A geographic crop as a sculpted landscape. Elliptical border is presentation only.
- const {geometry:geo,border,meshHeightAt}=buildTerrainGeometry(data,sample,patches,{...meshOptions,shape}),segments=border.length;
+ const architecture=buildTerrainGeometry(data,sample,patches,{...meshOptions,shape});
+ const refined=localSurface?buildTerrainGeometry(data,(x,z)=>localSurface.grade(x,z,sample(x,z)),patches,
+   {...meshOptions,shape,localDetail:[localSurface.detail,...(meshOptions.localDetail||[])]}):architecture;
+ const {geometry:geo,border,meshHeightAt}=refined,segments=border.length,architectureHeightAt=architecture.meshHeightAt;
+ if(refined!==architecture)architecture.geometry.dispose();
  let photo,natural,textureWarning=null;
  try{
   const limit=Math.min(renderer.capabilities.maxTextureSize,renderer.atlasProfile?.textureSize??4096);
@@ -220,5 +224,5 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
  for(let r=0;r<layers;r++)for(let i=0;i<segments;i++){const a=r*(segments+1)+i,b=a+segments+1;sideI.push(a,b,a+1,a+1,b,b+1);}
  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sideP,3));sg.setAttribute('color',new THREE.Float32BufferAttribute(sideC,3));sg.setIndex(sideI);sg.computeVertexNormals();const sides=new THREE.Mesh(sg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide}));sides.castShadow=true;sides.receiveShadow=true;group.add(sides);
  const base=new THREE.Mesh(new THREE.CylinderGeometry(1,1,6,160),new THREE.MeshStandardMaterial({color:'#344943',roughness:1}));base.scale.set(s.rx,1,s.rz);base.position.set(s.cx,-31,s.cz);base.receiveShadow=true;base.castShadow=true;group.add(base);
- return{group,mesh,photo,natural,meshHeightAt,setMode(mode){if(mat.userData.castlePhotoNatural)mat.userData.castlePhotoNatural.value=mode==='photo'?0:1;mat.map=mode==='photo'?photo:natural;mat.color.set(mode==='photo'?'#ffffff':terrainTint);mat.needsUpdate=true;}};
+ return{group,mesh,photo,natural,meshHeightAt,architectureHeightAt,setMode(mode){if(mat.userData.castlePhotoNatural)mat.userData.castlePhotoNatural.value=mode==='photo'?0:1;mat.map=mode==='photo'?photo:natural;mat.color.set(mode==='photo'?'#ffffff':terrainTint);mat.needsUpdate=true;}};
 }
