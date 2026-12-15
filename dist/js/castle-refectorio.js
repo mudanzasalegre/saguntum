@@ -20,31 +20,33 @@ function axis(a,b){
 }
 // Convex sections in world space, upward caps and outward faces on either
 // winding. Each face gets its real normal for close views and shadows.
-function masonry(batch,key,base,cap,tint=1){
- const points=[...base,...cap],n=base.length,center=[0,0,0],tri=[];
+function masonry(batch,key,base,cap,tint=1,skin){
+ const points=[...base,...cap],n=base.length,center=[0,0,0],tri=[],faceSkin=[];
  for(const p of points)for(let k=0;k<3;k++)center[k]+=p[k]/points.length;
  function face(a,b,c){
   const ab=b.map((v,k)=>v-a[k]),ac=c.map((v,k)=>v-a[k]);
   const normal=[ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]];
   if(normal.every(v=>Math.abs(v)<1e-7))return;
   const outward=normal.reduce((s,v,k)=>s+v*(a[k]-center[k]),0)>=0;
-  tri.push(...a,...(outward?b:c),...(outward?c:b));
+  const out=skin&&skin.onFace(a)&&skin.onFace(b)&&skin.onFace(c)?faceSkin:tri;
+  out.push(...a,...(outward?b:c),...(outward?c:b));
  }
  for(let i=1;i<n-1;i++){face(base[0],base[i],base[i+1]);face(cap[0],cap[i],cap[i+1]);}
  for(let i=0;i<n;i++){const j=(i+1)%n;face(base[i],base[j],cap[j]);face(base[i],cap[j],cap[i]);}
  batch.raw(key,tri,tint);
+ if(skin&&faceSkin.length)batch.raw(skin.key,faceSkin,tint);
 }
 export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,detail}){
  const full=detail==='full',key=(component,kind,period='unknown')=>keyFor('san-fernando',component,period,kind);
  const ground=p=>heightAt(p.x,p.z);
  const vertex=(p,y)=>[p.x,y,p.z];
- function block(line,u0,u1,v0,v1,bottom,top,k,tint=1,batter=0){
+ function block(line,u0,u1,v0,v1,bottom,top,k,tint=1,batter=0,skin){
   function ring(offset,height){
    return [[u0,v0-offset],[u1,v0-offset],[u1,v1+offset],[u0,v1+offset]].map(([u,v])=>{
     const p=line.point(u,v);return vertex(p,typeof height==='function'?height(p,u,v):height);
    });
   }
-  masonry(batch,k,ring(batter,bottom),ring(0,top),tint);
+  masonry(batch,k,ring(batter,bottom),ring(0,top),tint,skin);
  }
  const gateId=gate.id,base=gate.base,p=project(...gate.coordinate);
  const transverse=axis(p,{x:p.x+Math.cos(gate.yaw),z:p.z-Math.sin(gate.yaw)});
@@ -54,13 +56,16 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
  const radius=gate.width/2,spring=3.08,rise=.39,head=spring+rise,depth=gate.depth/2;
  const south=project(...refectorioWall[1]),north=project(-.2780251,39.676014);
  const northU=-Math.hypot(p.x-north.x,p.z-north.z),southU=Math.hypot(p.x-south.x,p.z-south.z);
- const pier=(u0,u1,v0,v1,y0,y1,k,tint=1)=>block(gateLine,u0,u1,v0,v1,base+y0,base+y1,key(gateId,k),tint);
- function gatePrism(shape,v0,v1,k,tint){
-  masonry(batch,key(gateId,k),shape.map(([u,y])=>tr(u,y,v0)),shape.map(([u,y])=>tr(u,y,v1)),tint);
+ const front=gateLine.point(0,depth),inward=gateLine.point(0,depth-1);
+ const nv={x:front.x-inward.x,z:front.z-inward.z};
+ const armasWear={key:key(gateId,'san-fernando-armas-wear'),onFace:q=>Math.abs((q[0]-front.x)*nv.x+(q[2]-front.z)*nv.z)<.0001};
+ const pier=(u0,u1,v0,v1,y0,y1,k,tint=1,weathered=false)=>block(gateLine,u0,u1,v0,v1,base+y0,base+y1,key(gateId,k),tint,0,weathered?armasWear:null);
+ function gatePrism(shape,v0,v1,k,tint,weathered=false){
+  masonry(batch,key(gateId,k),shape.map(([u,y])=>tr(u,y,v0)),shape.map(([u,y])=>tr(u,y,v1)),tint,weathered?armasWear:null);
  }
  const top=8.48,band=.245,lastSouth=southU+6.5;
- pier(northU,-radius,-depth,depth,-.8,top,'east-masonry');
- pier(radius,lastSouth,-depth,depth,-.8,top,'east-masonry');
+ pier(northU,-radius,-depth,depth,-.8,top,'east-masonry',1,true);
+ pier(radius,lastSouth,-depth,depth,-.8,top,'east-masonry',1,true);
  const crownRadius=(radius*radius+rise*rise)/(2*rise);
  const angle=Math.asin(radius/crownRadius);
  const curve=(r,t)=>[r*Math.sin(t),head-crownRadius+r*Math.cos(t)];
@@ -70,7 +75,7 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
   const arch=[A,B,C,D];
   appendSanFernandoWestSoffit(batch,key(gateId,'gate-brick'),key(gateId,'sign-cream'),
    arch.map(([u,y])=>tr(u,y,-depth)),arch.map(([u,y])=>tr(u,y,depth)),.34);
-  gatePrism([D,C,[C[0],top],[D[0],top]],-depth,depth,'east-masonry',.95);
+  gatePrism([D,C,[C[0],top],[D[0],top]],-depth,depth,'east-masonry',.95,true);
   for(const face of [-1,1]){
    const f=face*depth;
    const shape=[curve(crownRadius-.012,a+.0005),curve(crownRadius-.012,b-.0005),curve(crownRadius+band,b-.0005),curve(crownRadius+band,a+.0005)];

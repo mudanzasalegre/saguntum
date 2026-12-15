@@ -3461,6 +3461,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/san-fernando-restos-claros-armas-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Castell._Porta_de_Sant_Ferran.JPG",
+            "alt": "Cara de Armas con zonas claras irregulares en el paño de piedra, no en el arco.",
+            "caption": "Los restos claros son discontinuos en la cara de Armas; la rosca de ladrillo conserva otro acabado.",
+            "adaptation": "Textura generada. No se calcan las fotos ni se atribuye el acabado a una obra."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/refectorio-dintel-grieta-visores.webp",
             "width": 1240,
             "height": 694,
@@ -3664,6 +3676,16 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Consultar la ficha de restauración y desmontaje · 2007",
+            "url": "https://catalogos.cultura.gob.es/opac/permalink/1@oai_albadoc_com_albala7_28490",
+            "note": "IPCE, PI 1524-1. La ficha fecha el expediente; no incluye planos consultables ni confirma que el desmontaje se ejecutara."
+          },
+          {
+            "label": "Distinguir el proyecto de San Fernando y la actuación en Agarenos",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/art.carbonell-1.pdf#page=12",
+            "note": "Peruga Ayete y Carbonell Rubio, ARSE 53, p. impresa 122. La redacción inicial citada es de 2003; la ampliación descrita en 2006 corresponde a otra puerta."
+          },
           {
             "label": "Ver la foto del joven togado con bulla · fig. 6",
             "url": "https://evemuseografia.com/wp-content/uploads/2024/02/1239-1030-PB.pdf#page=38",

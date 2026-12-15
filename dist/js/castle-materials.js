@@ -19,7 +19,7 @@ const mod=(n,m)=>(n%m+m)%m;
 export const CASTLE_TEXTURE_METRES={stone:[4.8,3.2],[TELEGRAPH_MASONRY.key]:TELEGRAPH_MASONRY.repeat,rubble:[3.8,2.9],tapial:[5.5,3.1],ashlar:[4.8,3.2],brick:[2.6,2.0],paving:[9.2,9.2],path:[2.1,2.1],tile:[2.3,2.7],
  'refectorio-tapia':[4.6,4.1],'refectorio-ashlar':[2.8,2.8],'gate-stone':[4.2,3.0],[EST_TAPIA.key]:[1,1],[MONEDA_PLINTH.key]:MONEDA_PLINTH.repeat,[MUSEUM_EAST_COAT.key]:MUSEUM_EAST_COAT.repeat,[MUSEUM_SHAFT_FINISH.key]:MUSEUM_SHAFT_FINISH.repeat,[MUSEUM_PORCH_WALL.key]:MUSEUM_PORCH_WALL.repeat,[SAN_FERNANDO_TRACK.key]:[SAN_FERNANDO_TRACK.pitch,2.05],'gate-brick':[1.8,1.5],plaster:[3.6,3.6],wood:[1.8,3.2],'gate-timber':[.94,2.52],
  'forum-earth':[5.4,5.4],'forum-gravel':[3.6,3.6],'forum-stone':[3.2,2.4],'worn-ashlar':[2.8,2.8],
- 'east-masonry':[3.8,2.7],'east-render':[3.8,3.4],[ALMENARA_RENDER]:ALMENARA_RENDER_REPEAT,[ALMENARA_HALL]:HALL_REPEAT,'east-rock':[4.6,3.0],'east-earth':[4.8,4.8],'east-concrete':[2.8,2.4]};
+ 'east-masonry':[3.8,2.7],'san-fernando-armas-wear':[3.8,2.7],'east-render':[3.8,3.4],[ALMENARA_RENDER]:ALMENARA_RENDER_REPEAT,[ALMENARA_HALL]:HALL_REPEAT,'east-rock':[4.6,3.0],'east-earth':[4.8,4.8],'east-concrete':[2.8,2.4]};
 
 const galleryPatterns={[ANTIQUARIUM_JAMB_FINISH.key]:ANTIQUARIUM_JAMB_FINISH.repeat,[ANTIQUARIUM_PLAZA_FABRIC.key]:ANTIQUARIUM_PLAZA_FABRIC.repeat,[ANTIQUARIUM_WINDOW_TIMBER.key]:ANTIQUARIUM_WINDOW_TIMBER.repeat,[ANTIQUARIUM_SOFFIT.key]:ANTIQUARIUM_SOFFIT.repeat,[ANTIQUARIUM_REAR_FABRIC.key]:ANTIQUARIUM_REAR_FABRIC.repeat,'gallery-floor':[1.5,1.5], 'gallery-timber':[1.5,2.0], 'gallery-wall':[1.85,1.25], 'gallery-ground':[3.2,3.2], 'gallery-slab':[.90,.90],'gallery-lintel-face':[1.4,.74]};
 Object.assign(CASTLE_TEXTURE_METRES,galleryPatterns);
@@ -64,9 +64,9 @@ function galleryTexture(kind){
  return tex;
 }
 const TAU=2*Math.PI;
-const detailedKinds=new Set(['refectorio-tapia','refectorio-ashlar','gate-stone','gate-brick','plaster','wood','gate-timber','forum-earth','forum-gravel','forum-stone','worn-ashlar','east-masonry','east-render','east-rock','east-earth','east-concrete']);
+const detailedKinds=new Set(['refectorio-tapia','refectorio-ashlar','gate-stone','gate-brick','plaster','wood','gate-timber','forum-earth','forum-gravel','forum-stone','worn-ashlar','east-masonry','san-fernando-armas-wear','east-render','east-rock','east-earth','east-concrete']);
 function detailedTexture(kind){
- const size=512,pixels=new Uint8Array(size*size*4),masonry=kind==='gate-stone'||kind==='forum-stone'||kind==='east-masonry';
+ const size=512,pixels=new Uint8Array(size*size*4),masonry=kind==='gate-stone'||kind==='forum-stone'||kind==='east-masonry'||kind==='san-fernando-armas-wear';
  const cols=14,rows=12,cells=[];
  if(masonry)for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
   const seed=row*83+col*17;
@@ -94,6 +94,15 @@ function detailedTexture(kind){
    value=value*(1-joint*.70)+(.72+(grain-.5)*.10)*joint*.70;
    if(joint>.2&&joint<.5)value+=.045;
    green=.99;blue=.965;
+   if(kind==='san-fernando-armas-wear'){
+    // Surviving pale surface islands visible from Armas, not traced masonry
+    // or an identification of their chemistry or age.
+    const diffuse=smooth(u,v,4)*.54+smooth(u,v,14)*.29+fine*.17;
+    const islands=Math.max(0,Math.min(1,(diffuse-.554)*11));
+    const broken=Math.max(0,Math.min(1,(smooth(u,v,63)-.23)*2.1));
+    value+=islands*broken*(.188+(grain-.5)*.09);
+    red=1.006;green=.989+islands*.009;blue=.948+islands*.037;
+   }
   }else if(kind==='gate-brick'){
    const row=Math.floor(v*18),xx=mod(u*7+(row%2)*.5,1),yy=mod(v*18,1),joint=xx<.038||yy<.11;
    value=(joint?.83:.77+rand(Math.floor(u*7+(row%2)*.5)+row*37)*.10)+(fine-.5)*.07+(grain-.5)*.06;
