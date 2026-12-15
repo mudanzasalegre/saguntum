@@ -516,6 +516,18 @@
           },
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-cierre-poste-visores.webp",
+            "width": 1200,
+            "height": 788,
+            "dateLabel": "Diciembre de 2026 · comparación en la maqueta histórica",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=16",
+            "alt": "Dos vistas del estudio del vial antes de la reforma. Al lado de la subida aparece un poste estrecho entre el muro y los bloques bajos, separado de los pilares de la verja.",
+            "caption": "Las dos vistas publicadas en 1979 muestran un poste fino en el lado de la subida. El estudio le da una posición relativa: no se conoce su función y no se añaden cables.",
+            "adaptation": "Encuadres fijos del estudio, sin copiar imágenes de archivo ni trasladar el poste al terreno navegable."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-cierre-retorno-museo-visores.webp",
             "width": 1240,
             "height": 694,

@@ -12,15 +12,17 @@ a{color:#b4e2d5}#visor{height:clamp(260px,52vh,500px);background:#253a3a;border:
 <main>
 <p class="muted">TEATRO ROMANO · ANTES DE LA REFORMA</p>
 <h1>El cierre junto al vial</h1>
-<p>En las fotos publicadas en 1979 se distinguen una verja entre dos pilares, un muro que sube junto a la calle y varios bloques bajos en su borde. Hacia el museo, un murete descendente cierra el otro lado de la verja. El modelo permite ver qué piezas son distintas. Su reparto, cotas y colores son aproximados; no representa un itinerario.</p>
+<p>En las fotos publicadas en 1979 se distinguen una verja entre dos pilares, un muro que sube junto a la calle y varios bloques bajos en su borde. Hacia el museo, un murete descendente cierra el otro lado de la verja. El modelo permite ver qué piezas son distintas. El poste fino del lado de la subida, visible en las dos fotos de Almagro, no se confunde con los pilares de la verja. Su reparto, cotas y colores son aproximados; no representa un itinerario.</p>
 <div id="controls" hidden aria-label="Vistas del cierre">
  <button type="button" data-frame="road" aria-pressed="true">Desde el vial</button>
  <button type="button" data-frame="high" aria-pressed="false">Vista elevada</button>
  <button type="button" data-frame="museum" aria-pressed="false">Lado del museo</button>
+ <button type="button" data-frame="post" aria-pressed="false">El poste junto al muro</button>
 </div>
 <div id="visor" role="img" aria-label="Cierre junto al vial anterior a la reforma" hidden></div>
 <p id="reading" role="status" hidden></p>
 <div id="fallback">
+<img src="../fotos/preobra-cierre-poste-visores.webp" width="1200" height="788" alt="Mismas vistas con el poste oculto y visible en el lado de la subida, separado de los bloques bajos y de los pilares de la verja.">
 <img src="../fotos/preobra-cierre-vial-visores.webp" width="1240" height="680" alt="Dos vistas generales del estudio: verja con pilares, muro en pendiente y bloques bajos.">
 <img src="../fotos/preobra-cierre-retorno-museo-visores.webp" width="1240" height="694" alt="Antes y después del cierre histórico: murete descendente hacia el museo y zócalo opaco de la verja.">
 </div>
@@ -107,20 +109,31 @@ try{
   strip([[a,ay,.025],[a,ay,3.8],[b,by,3.8],[b,by,.025]],floor,'Superficie esquemática del vial');
   strip([[a,ay,-3.3],[a,ay,.025],[b,by,.025],[b,by,-3.3]],court,'Banda interior indicativa');
  }
- const cam=new T.PerspectiveCamera(43,1,.1,80),buttons=[...controls.querySelectorAll('[data-frame]')];let frame='road';
+ // Both photos of Almagro's plate I show a thin straight upright on
+ // the uphill side, between the low roadside blocks and the wall.
+ // No known use, conductor, fittings, period beyond the pictures or metric location.
+ const postMaterial=mat('#30312a'),postX=-4.14,postZ=.68,postHeight=2.95;
+ const postFoot=T.MathUtils.lerp(.84,.025,(postX+8.23)/6.73);
+ const post=new T.Mesh(new T.CylinderGeometry(.026,.036,postHeight,8),postMaterial);
+ post.position.set(postX,postFoot+postHeight/2,postZ);
+ post.name='Poste del lado de la subida — luz y posición relativas';
+ post.userData={physicalAccess:false,survey:false,source:'Almagro, lámina I, publicada en 1979'};
+ s.add(post);
+ const cam=new T.PerspectiveCamera(43,1,.1,80),buttons=[...controls.querySelectorAll('[data-frame]')];let frame='road',valid=true;
  function draw(){
-  if(!host.clientWidth)return;const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;
-  cam.updateProjectionMatrix();const q=Math.max(1,1.45/cam.aspect),high=frame==='high',museum=frame==='museum';
-  const center=museum?new T.Vector3(1.43,.68,.03):new T.Vector3(-3.16,high?.38:.73,.23);
-  cam.position.copy(center).addScaledVector(new T.Vector3(...(museum?[1.3,1.82,5.60]:high?[-2.2,9.3,9.3]:[1.1,2.55,11.0])),q);cam.lookAt(center);r.render(s,cam);
+  if(!valid||!host.clientWidth)return;const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;
+  cam.updateProjectionMatrix();const q=Math.max(1,1.45/cam.aspect),high=frame==='high',museum=frame==='museum',postFrame=frame==='post';
+  const center=postFrame?new T.Vector3(-3.06,1.30,.19):museum?new T.Vector3(1.43,.68,.03):new T.Vector3(-3.16,high?.38:.73,.23);
+  cam.position.copy(center).addScaledVector(new T.Vector3(...(postFrame?[.32,1.45,7.40]:museum?[1.3,1.82,5.60]:high?[-2.2,9.3,9.3]:[1.1,2.55,11.0])),q);cam.lookAt(center);r.render(s,cam);host.dataset.frame=frame;
  }
  function choose(id){
   frame=id;for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.frame===frame));
-  const msg=id==='road'?'La verja fina queda entre pilares de piedra.':id==='museum'?'El murete desciende hacia el museo. Al pie de la verja se distingue un zócalo opaco.':'El muro en cuesta y los bloques bajos quedan separados del cierre.';
+  const msg=id==='post'?'El poste del lado de la subida se ve entre la alineación de bloques bajos y el muro. No se conoce su función ni se añaden cables.':id==='road'?'La verja fina queda entre pilares de piedra.':id==='museum'?'El murete desciende hacia el museo. Al pie de la verja se distingue un zócalo opaco.':'El muro en cuesta y los bloques bajos quedan separados del cierre.';
   reading.textContent=msg;host.setAttribute('aria-label',msg);draw();
  }
  for(const b of buttons)b.addEventListener('click',()=>choose(b.dataset.frame));
- r.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();show(false);});
+ r.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();valid=false;show(false);});
+ r.domElement.addEventListener('webglcontextrestored',()=>{valid=true;show(true);choose(frame);});
  host.append(r.domElement);show(true);choose('road');new ResizeObserver(draw).observe(host);
 }catch{show(false);}
 </script>
