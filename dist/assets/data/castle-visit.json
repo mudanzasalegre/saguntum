@@ -4104,6 +4104,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/san-fernando-cubierta-sur-ortos.webp",
+            "width": 1400,
+            "height": 945,
+            "dateLabel": "Ortofotos: 2000, 2006, 2015 y 2025",
+            "author": "IGN / PNOA / SCNE e ICV, CC BY 4.0",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-san-fernando-cubierta-sur.md",
+            "alt": "Cuatro ortofotos de la estructura cubierta al este del baluarte de San Fernando, con el marco señalado en 2025.",
+            "caption": "La cubierta se distingue ya en 2006. Se representa su forma exterior, sin afirmar qué hay debajo ni por dónde se accede."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/san-fernando-rampa-adarve-plano.webp",
             "width": 1400,
             "height": 850,
@@ -4161,6 +4172,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "La restauración del lienzo y el nuevo acceso suroeste",
+            "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=3001381",
+            "note": "Manuel Portaceli, Restauración & Rehabilitación 110 (2009), pp. 30–41. La ficha identifica el proyecto, no demuestra el interior de la cubierta ni su relación con la entrada visible."
+          },
           {
             "label": "La escalera y la barandilla del baluarte occidental",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-57.jpg",

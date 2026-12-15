@@ -262,18 +262,27 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
       slab(axis,key(plaza,'forum-stone'),axis.length*i/n,axis.length*(i+1)/n,-.26,.32,base,(u,v,x,z)=>heightAt(x,z)+.20+.06*Math.sin(u*1.8),.91);
     }
   }
-  const corners=hatch.map(c=>project(...c)), centerH=corners.reduce((r,p)=>r+heightAt(p.x,p.z),0)/4;
-  const basePoints=corners.map(p=>[p.x,heightAt(p.x,p.z)-.26,p.z]);
-  const yHatch=centerH+.67;
-  const tops=corners.map(p=>[p.x,Math.max(yHatch,heightAt(p.x,p.z)+.23),p.z]);
-  // In this corner order the top normal points down, reverse both rings.
-  shell(batch,key(plaza,'worn-ashlar'),[...basePoints].reverse(),[...tops].reverse(),.93);
-  const row=(u,v)=>tops[0].map((_,i)=>mix(mix(tops[0][i],tops[1][i],u),mix(tops[3][i],tops[2][i],u),v));
+  // The four-panel cover is visible already in the 2006 annual orthophoto.
+  // The paired 2015 ICV grids bound the exposed roof level; they say nothing
+  // about the use, structure or access of the space underneath.
+  const cover='san-fernando-cubierta-sur',corners=hatch.map(c=>project(...c));
+  const center=corners.reduce((q,p)=>({x:q.x+p.x/4,z:q.z+p.z/4}),{x:0,z:0});
+  const centerH=heightAt(center.x,center.z),roofY=centerH+1.45;
+  const rings=lift=>corners.map(p=>[p.x,lift,p.z]).reverse();
+  const basePoints=corners.map(p=>[p.x,heightAt(p.x,p.z)-.26,p.z]).reverse();
+  const frameY=roofY-.046,bandY=frameY-.127;
+  shell(batch,key(cover,'worn-ashlar','modern'),basePoints,rings(bandY),.91);
+  shell(batch,key(cover,'worn-ashlar','modern'),rings(bandY),rings(frameY),1.04);
+  const along=(x,z,y)=>[mix(mix(corners[0].x,corners[1].x,x),mix(corners[3].x,corners[2].x,x),z),
+    y,mix(mix(corners[0].z,corners[1].z,x),mix(corners[3].z,corners[2].z,x),z)];
+  const paneWidth=(.916-3*.023)/4;
   for(let i=0;i<4;i++){
-    const a=(i+.17)/4,b=(i+.83)/4;
-    const bottom=[row(a,.2),row(b,.2),row(b,.8),row(a,.8)].reverse();
-    shell(batch,key(plaza,'glass','modern'),bottom,bottom.map(([x,y,z])=>[x,y+.045,z]),.8);
+    const a=.042+i*(paneWidth+.023),b=a+paneWidth;
+    const inset=y=>[along(a,.135,y),along(b,.135,y),along(b,.865,y),along(a,.865,y)].reverse();
+    // Read the framed panels as opaque, not as evidence of an interior.
+    shell(batch,key(cover,'glass','modern'),inset(frameY-.009),inset(roofY),.87+[.045,.012,.032,.006][i]);
   }
+  report.cover={component:cover,panels:4,roofY,baseH:centerH,planMapped:true,closed:true,interior:false};
   // The lone dark crown is conspicuous against the otherwise open western
   // yard in the current ortho; approximate its form without assigning a species.
   const treeLL=[-.28063823,39.6756088], tree=project(...treeLL);
