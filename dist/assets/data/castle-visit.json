@@ -3133,6 +3133,18 @@
           },
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/conejera-apoyos-pared-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · lectura del croquis de campo publicado en 2007",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=29",
+            "alt": "Nueve pilares exentos en tres filas y dos salientes adosados, uno a cada lado de la fila norte.",
+            "caption": "El croquis dibuja dos salientes adosados flanqueando la fila norte. Los 86 cm se leen hacia dentro del recinto. Son huellas en planta, no dos pilares exentos adicionales.",
+            "adaptation": "Dibujo comparativo propio. El ancho paralelo al muro se esquematiza y no se supone la altura ni la conexión con la bóveda."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/conejera-alturas-visores.webp",
             "width": 1200,
             "height": 760,
