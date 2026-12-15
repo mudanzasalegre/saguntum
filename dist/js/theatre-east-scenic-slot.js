@@ -74,6 +74,28 @@ export function appendEastScenicSlot(THREE,batch,{slot:e,key,metal,deck,stone,y0
   };
   courses(upper,false);
   courses([1.05,1.10,1.12,1.07,1.04,1.02,.92,.78,.62,.44,.28],true);
+
+  // East elevation and Joanbanjo 2011 resolve the fragment across the recess.
+  // Read only the visible cut edge: a low centre and the surviving right
+  // springer under the gallery, never drawn as a complete arch or opening.
+  const unit=(levels[0]-y0)/24;
+  const rightProfile=[.91,.91,.89,.92,.88,.90,.89,.88,.90,.89,.65,.55,.49,.48,.51,.55,.59,.63];
+  for(let j=0;j<rightProfile.length;j++){
+   const h=unit*.91,y=y0+(j+.50)*unit;
+   const start=right+.105,limit=right+span*rightProfile[j];
+   let u=start;
+   for(let i=0;limit-u>.045;i++){
+    const v=Math.min(limit,u+.132+.174*r(i+80,j));
+    const thickness=.105+.058*r(i+17,j);
+    const read=(1-(j/24))*.03+(j>=14?.055:0);
+    const size=Math.max(.034,v-u-.019),tone=.65+.23*r(i+101,j);
+    if((i+j*2)%4===0)chip(back+.55*thickness+read,y,(u+v)/2,thickness,h,size,i+62,j,tone);
+    else batch.box(stone,back+.55*thickness+read,y,(u+v)/2,thickness,h*(.95+.10*r(i+42,j)),size,0,tone);
+    u=v;
+   }
+  }
+  e.fragmentReading={sources:['alzado este','Joanbanjo 2011','Chen Hao 6346'],completeArch:false,throughPassage:false,relativeProfile:true};
+
  }
  const beam=(A,B,w)=>{
   const a=new THREE.Vector3(...A),v=new THREE.Vector3(...B).sub(a),L=v.length();
