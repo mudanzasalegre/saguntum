@@ -604,7 +604,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   }
   return outside;
  }
- function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false,espolonSeam=null}={}){
+ function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false,espolonSeam=null,joinEndpoint=null}={}){
   for(let k=0;k<line.length-1;k++){
    const a=line[k],b=line[k+1],dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);if(length<.07)continue;
    const nx=-dz/length,nz=dx/length,n=Math.max(1,Math.ceil(length/1.8)),yaw=-Math.atan2(dz,dx);
@@ -636,6 +636,11 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     if(topCap){ha.top=Math.max(ha.base+.45,topCap(pa,ha.top));hb.top=Math.max(hb.base+.45,topCap(pb,hb.top));}
     const p=(a,h,side,top)=>[a.x+nx*side*thickness*(top?.5:.57),top?h.top:h.base,a.z+nz*side*thickness*(top?.5:.57)];
     const faceTint=.91+noise(seed+j+k*17)*.16;
+    if(joinEndpoint){
+     const record=(slot,q,h)=>joinEndpoint[slot]={q,h,dx:dx/length,dz:dz/length,region,key,tint:faceTint,corners:[-1,1].map(side=>[p(q,h,side,false),p(q,h,side,true)])};
+     if(joinEndpoint.end&&k===line.length-2&&tb>1-1e-8)record('incoming',pb,hb);
+     if(joinEndpoint.start&&k===0&&ta<1e-8)record('outgoing',pa,ha);
+    }
     const addFace=(side,A,B,C,D)=>{
      if(side===dosMayoFinish)appendDosMayoPaleFace(batch,keyFor(region,component,period,PALER_DOS_MAYO_TAPIA),v,A,B,C,D,faceTint);
      else if(side===estTapiaSide)appendEstudiantesTapiaFace(THREE,batch,keyFor(region,component,period,EST_TAPIA.key),[A,B,C,D],side>0?ta:tb,side>0?tb:ta,faceTint);
@@ -729,6 +734,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const espolon=buildEspolonFront({outline,world,batch,keyFor,heightAt,qa,stats,inside,noise});
  const espolonReturn=buildEspolonReturn({outline,world,batch,keyFor,heightAt,qa,stats,inside,noise});
  const espolonEnds=espolon&&espolonReturn?[espolon[0],espolonReturn[1]]:null;
+ const estudiantesCornerJoint={incoming:null,outgoing:null};
  let perimeterArc=0;
  for(let i=0;i<world.length-1;i++){
   const u=world[i],v=world[i+1],cx=(u.x+v.x)/2,cz=(u.z+v.z)/2,r=regionAt(cx,cz);
@@ -751,11 +757,31 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
   const dosMayoCrest=dosMayoSouthCrest(outline[i],outline[i+1],a,b),northRim=espolonNorthRim(outline[i],outline[i+1],a,b);
-  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||conejeraDescent(outline[i],outline[i+1],a,b,crown)||conejeraNorthPoint(outline[i],outline[i+1],a,b,crown)||governorWestReturn(outline[i],outline[i+1],a,b,crown)||armasWestLowerLink(outline[i],outline[i+1],a,b,crown)||forumNorthLowerCurtain(outline[i],outline[i+1],a,b,crown)||estudiantesWestNext(outline[i],outline[i+1],a,b,crown)||estudiantesNorthKink(outline[i],outline[i+1],a,b,crown)||conejeraWestRim(outline[i],outline[i+1],a,b,crown)||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
+  const joinAtEnd=samePoint(outline[i+1],ESTUDIANTES_NW_KINK[1][0]),joinAtStart=samePoint(outline[i],ESTUDIANTES_NW_KINK[1][0]);
+  estudiantesCornerJoint.end=joinAtEnd;estudiantesCornerJoint.start=joinAtStart;
+  wall([a,b],{height,thickness,fabric,joinEndpoint:joinAtEnd||joinAtStart?estudiantesCornerJoint:null,crown:northRim?null:crown,topCap:museumCrown||conejeraDescent(outline[i],outline[i+1],a,b,crown)||conejeraNorthPoint(outline[i],outline[i+1],a,b,crown)||governorWestReturn(outline[i],outline[i+1],a,b,crown)||armasWestLowerLink(outline[i],outline[i+1],a,b,crown)||forumNorthLowerCurtain(outline[i],outline[i+1],a,b,crown)||estudiantesWestNext(outline[i],outline[i+1],a,b,crown)||estudiantesNorthKink(outline[i],outline[i+1],a,b,crown)||conejeraWestRim(outline[i],outline[i+1],a,b,crown)||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
   perimeterArc+=Math.hypot(v.x-u.x,v.z-u.z);
+ }
+ // This physically continuous turn is emitted as two straight spans
+ // above. Close only the open outside triangular seam between their
+ // existing end faces; leave their axes, crest and inner walks alone.
+ {
+  const {incoming:i,outgoing:o}=estudiantesCornerJoint;
+  if(i&&o&&Math.hypot(i.q.x-o.q.x,i.q.z-o.q.z)<.02){
+   const turn=i.dx*o.dz-i.dz*o.dx,side=turn>0?0:1;
+   if(Math.abs(turn)>.15){
+    const [ia,it]=i.corners[side],[oa,ot]=o.corners[side],
+     center=[i.q.x,(i.h.top+o.h.top)/2,i.q.z],base=[i.q.x,Math.min(i.h.base,o.h.base),i.q.z];
+    const v=[],cross=(it[0]-center[0])*(ot[2]-center[2])-(it[2]-center[2])*(ot[0]-center[0]);
+    if(cross>0){v.push(...center,...ot,...it,...base,...ia,...oa);quad(v,ia,it,ot,oa);}
+    else{v.push(...center,...it,...ot,...base,...oa,...ia);quad(v,oa,ot,it,ia);}
+    batch.raw(keyFor(i.region,'estudiantes-junta-noroeste','unknown','stone'),v,(i.tint+o.tint)/2);
+    qa.estudiantesCornerJoint={center,base,limits:[it,ot],triangleCount:v.length/9};
+   }
+  }
  }
  // Both photographed faces show the gateway rising above its immediate
  // curtain walls. The generic 7.2 m rampart previously overtopped the frontis.
