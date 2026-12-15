@@ -34,22 +34,56 @@ function fabric(kind){
  }
  const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t;
 }
+function plasteredShell(){
+ const W=1024,H=640,c=document.createElement('canvas');c.width=W;c.height=H;
+ const g=c.getContext('2d',{alpha:false});
+ g.fillStyle='#b7ad9f';g.fillRect(0,0,W,H);
+ const gradient=g.createLinearGradient(0,0,W,0);
+ gradient.addColorStop(0,'#a3988a');gradient.addColorStop(.24,'#c2b9ac');
+ gradient.addColorStop(.52,'#bdb4a7');gradient.addColorStop(.76,'#c6bdb0');
+ gradient.addColorStop(1,'#a29789');
+ g.fillStyle=gradient;g.fillRect(0,0,W,H);
+ for(let i=0;i<520;i++){
+  const k=13+i*11,u=rnd(k),v=rnd(k+2),w=rnd(k+4);
+  const loss=Math.pow(Math.abs(u-.5)*2,2);
+  g.fillStyle=w<.58?'rgba(105,86,67,'+(.03+loss*.10)+')':'rgba(224,217,203,.13)';
+  g.beginPath();g.ellipse(u*W,v*H,3+rnd(k+8)*24,5+rnd(k+9)*36,0,0,Math.PI*2);g.fill();
+ }
+ for(let i=0;i<24500;i++){
+  const k=i*7+317,u=rnd(k),v=rnd(k+1),w=rnd(k+3);
+  g.fillStyle=w<.55?'rgba(94,77,64,.18)':'rgba(242,232,212,.23)';
+  g.fillRect(u*W,v*H,.7+w*1.1,.7+w*2.35);
+ }
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
+}
 export function ciudadelaRoom(){
  const group=new T.Group(),r=1.86,spring=1.94,z0=1.15,z1=-5.85;
  const textured=kind=>{const map=fabric(kind);return mat('#fff',{map,bumpMap:map,bumpScale:kind==='floor'?.012:.037,side:T.DoubleSide});};
- const vault=textured('vault'),wall=textured('wall'),end=textured('end'),floor=textured('floor');
+ const wallAndVault=mat('#fff',{map:plasteredShell(),side:T.DoubleSide});
+ const end=textured('end'),floor=textured('floor');
  const add=(name,g,m,x=0,y=0,z=0)=>{const a=new T.Mesh(g,m);a.name=name;a.position.set(x,y,z);group.add(a);return a;};
  const q=(p,uv,a,b,c,d,ua,ub,uc,ud)=>{p.push(...a,...b,...c,...a,...c,...d);uv.push(...ua,...ub,...uc,...ua,...uc,...ud);};
- const mesh=(name,p,uv,m)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();return add(name,g,m);};
  const box=(label,w,h,d,x,y,z,m)=>add(label,new T.BoxGeometry(w,h,d),m,x,y,z);
  box('Suelo de lectura; no georreferenciado',r*2,.09,z0-z1,0,-.045,(z0+z1)/2,floor);
- for(const side of [-1,1])box('Paño lateral de la cámara',.14,spring,z0-z1,side*(r+.069),spring/2,(z0+z1)/2,wall);
- const point=(a,z)=>[r*Math.cos(a),spring+r*Math.sin(a),z],pos=[],uv=[];
- for(let i=0;i<40;i++){
-  const a=i/40,b=(i+1)/40;
-  q(pos,uv,point(a*Math.PI,z0),point(b*Math.PI,z0),point(b*Math.PI,z1),point(a*Math.PI,z1),[a,0],[b,0],[b,1],[a,1]);
+ // Keep the same inner profile, but share UV and normal across the spring.
+ // Patches in the lining cross the join without implying a construction seam.
+ const span=2*spring+Math.PI*r, profile=[{x:r,y:0,nx:-1,ny:0,u:0}];
+ for(let i=0;i<=40;i++){
+  const a=i/40*Math.PI,x=Math.cos(a),y=Math.sin(a);
+  profile.push({x:r*x,y:spring+r*y,nx:-x,ny:-y,u:(spring+r*a)/span});
  }
- mesh('Intradós continuo de la bóveda',pos,uv,vault);
+ profile.push({x:-r,y:0,nx:1,ny:0,u:1});
+ const verts=[],uv=[],norm=[];
+ for(let i=0;i<profile.length-1;i++){
+  for(const [j,z,v] of [[i,z0,0],[i+1,z0,0],[i+1,z1,1],[i,z0,0],[i+1,z1,1],[i,z1,1]]){
+   const {x,y,nx,ny,u}=profile[j];verts.push(x,y,z);uv.push(u,v);norm.push(nx,ny,0);
+  }
+ }
+ const shell=new T.BufferGeometry();
+ shell.setAttribute('position',new T.Float32BufferAttribute(verts,3));
+ shell.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+ shell.setAttribute('normal',new T.Float32BufferAttribute(norm,3));
+ add('Revoco continuo en paredes e intradós',shell,wallAndVault);
  const outline=new T.Shape();outline.moveTo(-r,0);outline.lineTo(r,0);outline.lineTo(r,spring);
  for(let i=1;i<=40;i++)outline.lineTo(r*Math.cos(i/40*Math.PI),spring+r*Math.sin(i/40*Math.PI));
  outline.closePath();const endGeo=new T.ShapeGeometry(outline);
@@ -71,7 +105,7 @@ export function ciudadelaRoom(){
  return group;
 }
 const el=s=>document.querySelector(s),views={
- entrada:{eye:[-.24,1.54,3.04],to:[.12,1.23,-4.26],label:'El revoco claro de la bóveda y el testero más irregular se ven desde la entrada del estudio. La pieza clara que aparece delante queda separada del suelo.'},
+ entrada:{eye:[-.24,1.54,3.04],to:[.12,1.23,-4.26],label:'El revoco pasa de la pared a la bóveda sin una línea continua; el testero queda más irregular. La pieza clara que aparece delante queda separada del suelo.'},
  interior:{eye:[.35,1.37,-1.43],to:[-.18,1.85,-5.7],label:'Al acercarse se distingue la parte baja del testero. El fondo es el límite del estudio, no el inicio de una circulación.'}
 };
 function start(){
