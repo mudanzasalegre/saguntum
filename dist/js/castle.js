@@ -225,6 +225,35 @@ const DOS_MAYO_NORTH_CREST_ADJUSTMENTS=[
  [[0,0],[.15,.84],[.65,.85],[.82,1.66],[1,1.09]],
  [[0,1.09],[.30,.43],[.56,.64],[.70,1.15],[.86,.75],[1,0]]
 ];
+// Stepped north return below Ciudadela. The inside crest is offset
+// from the paved foot seen in the orthophoto. Controls approximate the
+// standing masonry band in CNIG 2023 / ICV 2025, not a phase or opening.
+const CIUDADELA_NORTH_RETURN=[
+ [-.2817244,39.6765935],[-.2818725,39.6766176],[-.2818695,39.6766315],
+ [-.2820296,39.6766571],[-.2820461,39.6766078],[-.2820964,39.6765882]
+];
+const CIUDADELA_NORTH_CREST=[
+ [[0,165.34],[.24,164.80],[.74,164.70],[1,165.13]],
+ [[0,165.13],[1,165.24]],
+ [[0,165.24],[.55,165.38],[.81,166.06],[1,165.47]],
+ [[0,165.47],[.35,165.90],[.62,166.65],[1,167.29]],
+ [[0,167.29],[1,167.70]]
+];
+function ciudadelaNorthCrest(a,b,from,to){
+ const index=CIUDADELA_NORTH_CREST.findIndex((_q,i)=>samePoint(a,CIUDADELA_NORTH_RETURN[i])&&samePoint(b,CIUDADELA_NORTH_RETURN[i+1]));
+ if(index<0)return null;
+ const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
+ if(n<.001)return null;
+ const nodes=CIUDADELA_NORTH_CREST[index];
+ return (p,raw)=>{
+  const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
+  const i=Math.max(1,nodes.findIndex(([u])=>u>=t));
+  const [a,y0]=nodes[i-1],[b,y1]=nodes[i],u=(t-a)/(b-a);
+  const f=index===0?clamp(t/.20,0,1):index===4?clamp((1-t)/.55,0,1):1;
+  return raw+f*f*(3-2*f)*(y0+(y1-y0)*u-raw);
+ };
+}
+
 function dosMayoNorthCrest(a,b,from,to){
  const index=DOS_MAYO_NORTH_PROFILE.findIndex((p,i)=>i<2&&samePoint(a,p)&&samePoint(b,DOS_MAYO_NORTH_PROFILE[i+1]));
  if(index<0)return null;
@@ -514,7 +543,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
   const dosMayoCrest=dosMayoSouthCrest(outline[i],outline[i+1],a,b),northRim=espolonNorthRim(outline[i],outline[i+1],a,b);
-  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
+  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
