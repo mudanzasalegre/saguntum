@@ -1,0 +1,9 @@
+# Ciudadela · El retorno del muro sur
+
+![La cara exterior y el quiebro antes y después](visita16-ciudadela-retorno-sur-visores.webp)
+
+A continuación del [lienzo de Dos de Mayo](visita16-dos-mayo-coronacion-sur.md), el remate de un tramo bajo al oeste de la torre se elevaba en la maqueta unos cuatro metros de más y tapaba el fondo. Se ajusta la coronación sin mover su planta, su pie ni la torre. Se conserva el quiebro oriental: la geometría existente vuelve gradualmente en la unión donde el LiDAR empieza a mezclar roca y fábrica. No se recompone el escarpe ni se abre un paso.
+
+El [MDS del CNIG de 2023](visita16-oeste-lidar-2023.md) da una envolvente de **171,85–172,51 m** a lo largo de los tramos centrales. La [panorámica meridional de Ricardo](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-1.jpg) y la [vista identificada como de 2022 en el artículo de Juan Caspal](https://juancaspal.blogspot.com/2024/03/de-sagunto-valencia-imagenes-2011-y.html) distinguen el paño oeste de la parte alta junto a la torre del telégrafo. Las fotos aportan identificación y relación de volúmenes, no alturas. La ortofoto del [ICV de 2025](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion) permite comprobar el trazado quebrado. Las fotografías se enlazan, no se incorporan.
+
+En E 733108,27 / N 4395360,01 la envolvente del MDS es **172,12 m**. La maqueta pasa de 176,23 m en Atlas y 176,60 m en Simulador a 172,21 m en los dos visores. El error cuadrático medio frente al MDS en los 23 perfiles del núcleo pasa de 3,93/4,15 m a 0,40/0,41 m. Se mantienen los 986 pies de segmento probados; cambian 17 sólo por arriba. Idénticos los 368/369 lotes ajenos comprobados. Visita verificada en WebKit 3D a 375 px (emulación) y en modo plano Chromium. Datos derivados MDS50cm-cob3 2022–2025, hoja 0668-6-8, captura 2023, [SCNE](https://www.scne.es/) CC BY 4.0. El Site público se conserva.

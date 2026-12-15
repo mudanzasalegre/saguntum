@@ -107,7 +107,15 @@ const SOUTH_CREST=Object.freeze([
  [-.28243,39.6764494,166.88],
  [-.2822717,39.676388,167.53],
  [-.2822434,39.6763732,168.43],
- [-.2822021,39.6763688,169.29]
+ [-.2822021,39.6763688,169.29],
+ // Low return towards Ciudadela, distinguished from the higher, irregular
+ // mass at the tower in the orthophoto and the south panoramas.
+ [-.2821834,39.6763576,170.49],
+ [-.2821492,39.676341,172.27],
+ [-.2821052,39.6762997,172.22],
+ [-.282072,39.6762629,172.19],
+ [-.2820489,39.676246,172.36],
+ [-.282051,39.6762268,174.35]
 ].map(Object.freeze));
 // u is ordered as in the closing ring. Existing geometry is used at the
 // external seams; do not extend the profile to the upper Ciudadela or Espolón.
@@ -119,7 +127,7 @@ export function dosMayoSouthCrest(a,b,from,to){
  const ay=SOUTH_CREST[i][2],by=SOUTH_CREST[i+1][2],last=SOUTH_CREST.length-2;
  return (p,raw)=>{
   const t=Math.max(0,Math.min(1,((p.x-from.x)*dx+(p.z-from.z)*dz)/n));
-  const fade=i===0?t:i===last?1-t:1, w=fade*fade*(3-2*fade);
+  const fade=i===0?t:i===last?Math.min(1,(1-t)/.55):1, w=fade*fade*(3-2*fade);
   return raw+w*(ay+(by-ay)*t-raw);
  };
 }
