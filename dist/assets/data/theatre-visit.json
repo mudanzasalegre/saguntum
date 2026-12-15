@@ -4753,6 +4753,20 @@
         "constructiveStudy": "./assets/visitas/theatre/modelos/museo-huella-interior.html",
         "photos": [
           {
+            "kind": "archive",
+            "src": "./assets/visitas/theatre/fotos/teatro-postal-palomares-bivaldi.webp",
+            "width": 1400,
+            "height": 862,
+            "dateLabel": "Fecha no consignada · postal n.º 32",
+            "author": "Fotografía anónima; editor Rosende [sic] Palomares · Biblioteca Valenciana Nicolau Primitiu",
+            "url": "https://bivaldi.gva.es/es/consulta/registro.cmd?id=7738",
+            "license": "Dominio público (PDM)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "alt": "Postal del Teatro en ruinas con un arco, muros escalonados, graderío y murallas del Castillo en la ladera del fondo.",
+            "caption": "Los muros y el arco lateral se recortan delante de las gradas, con el Castillo al fondo. La postal no fecha la toma ni documenta el estado de finales de los años ochenta.",
+            "adaptation": "Fondo José Huguet, JH8/294, imagen 10696644. Reducción a WebP de la tarjeta completa, sin recorte ni retoque."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/aditus-oeste-arranque-preobra.webp",
             "width": 1072,
             "height": 724,
