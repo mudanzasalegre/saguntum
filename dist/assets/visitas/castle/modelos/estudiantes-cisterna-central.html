@@ -76,6 +76,11 @@ try{
  }
  for(const b of all)b.addEventListener('click',()=>choose(b.dataset.view));
  r.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();show(false);});
+ // Three restores its renderer first; then we can redraw the same study view.
+ r.domElement.addEventListener('webglcontextrestored',()=>{
+  try{show(true);draw();}catch{show(false);}
+ });
+
  host.prepend(r.domElement);show(true);choose('oblique');new ResizeObserver(draw).observe(host);
 }catch{show(false);}
 </script>
