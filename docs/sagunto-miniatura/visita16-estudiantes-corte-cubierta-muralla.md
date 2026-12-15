@@ -1,0 +1,7 @@
+# Estudiantes: el muro norte y la cubierta no son la misma cota
+
+El [edificio del Centro de Visitantes](visita16-estudiantes-cubierta-2026.md) se distingue de la muralla en la [ortofoto ICV de 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities). En los cortes del [MDS PNOA de 0,5 m de 2023](visita16-almenara-baluarte-registro.md) junto al tramo 270, la banda alta empieza unos dos metros hacia el interior del eje. Su mediana es 124,82 m en 18 perfiles. Compararla con la corona de la muralla del Atlas (mediana 120,88 m, con adarve y almenas) daba una diferencia aparente, pero la banda coincide con la cubierta, no con el borde exterior. La coronación real del muro en sombra no queda aislada con esta lectura.
+
+En el tramo 265, de unos 35 m, se ven variaciones hacia el pie exterior arbolado y hacia el tejado interior. El máximo de la franja mezcla superficies distintas y no justifica levantar todo el lienzo. Los dos visores mantienen una cubierta modelada aparte (126,67 m); no se ha trasladado a esta la cota del vuelo de 2023, anterior a la reapertura de 2026. Conviene contrastar la relación entre cubierta, peto exterior y torre en fotografías posteriores.
+
+[Dos perfiles propios](visita16-estudiantes-corte-cubierta-muralla.webp). No hay cambio en muralla, edificio, terreno, recorridos ni Site. El diagnóstico evita convertir el techo en un paño de fábrica, pero no cierra la revisión del borde.
