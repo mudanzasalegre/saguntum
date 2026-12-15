@@ -1,0 +1,9 @@
+# San Fernando: el lienzo sur hacia el Antiquarium
+
+La [ortofoto ICV RGB de 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) separa el quiebro del lienzo en cremallera de la cubierta del Antiquarium. El [MDS provisional PNOA de 0,5 m](https://centrodedescargas.cnig.es/CentroDescargas/novedades?codSerie=MDS50), vuelo de 2023, permite seguir la coronación de la propia fábrica: en el encuentro con el Antiquarium, sus máximos caen en el eje del muro o hasta medio metro hacia el exterior, no sobre el tejado. La [vista general de Fortificaciones de España](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-51.jpg) ofrece un contraste de la silueta desde la ladera, no permite fijar cotas ni la fecha de cada reparación.
+
+Se mantiene la planta. En el giro E733270/N4395281, la muralla gana altura sobre el tramo bajo precedente; los paños siguientes conservan la diferencia de niveles antes de enlazar junto al Antiquarium. La referencia de coronación es de unos 144,6 m en el retorno y algo más de 146 m a partir del lienzo largo, con una transición hacia la parte ya modelada. Estas son aproximaciones para la maqueta, no medidas de obra. No cambian el suelo, el itinerario, la cubierta del museo, la estructura cubierta al oeste ni la puerta de servicio. Tampoco se añaden huecos o se altera el patrón de los merlones.
+
+En 46 puntos afectados, el RMS respecto a la envolvente de la fábrica en MDS baja de 2,95 a 0,57 m en Atlas y de 2,87 a 0,57 m en Simulador. La corrección máxima ronda los 3,9 m. La parada San Fernando abre en Atlas y Simulador, en WebKit 3D emulado a 375 px y en la vista de plano. No se probó en un iPhone físico.
+
+[Antes y después con perfil de coronación](visita16-san-fernando-lienzo-sur-visores.webp). ICV (ortofoto de consulta) e IGN/CNIG/SCNE (alturas de PNOA), CC BY 4.0. No se reproduce la fotografía de terceros.

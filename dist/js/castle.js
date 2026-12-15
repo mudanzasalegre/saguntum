@@ -520,6 +520,20 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  // Present silhouettes follow different surviving defensive runs. Heights and
  // crenel dimensions are estimated from dated photographs, not a restitution of
  // the nineteenth-century military drawings. The OSM footprint stays unchanged.
+ const southJoinCrest=(a,b,from,to,crown)=>{
+  // Continue the San Fernando crest on the masonry band beside the museum.
+  // Leave the roof and the far end of this fabric untouched.
+  if(!samePoint(a,[-.2796268,39.6754067])||!samePoint(b,[-.2792479,39.6754702]))return null;
+  const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
+  if(n<.001)return null;
+  return (p,raw)=>{
+   const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
+   const shoulder=146.20+.51*Math.min(1,t/.16);
+   const target=shoulder-(crown?.height??0);
+   const f=clamp((.69-t)/.37,0,1);
+   return raw+f*f*(3-2*f)*(target-raw);
+  };
+ };
  const espolon=buildEspolonFront({outline,world,batch,keyFor,heightAt,qa,stats,inside,noise});
  const espolonReturn=buildEspolonReturn({outline,world,batch,keyFor,heightAt,qa,stats,inside,noise});
  const espolonEnds=espolon&&espolonReturn?[espolon[0],espolonReturn[1]]:null;
@@ -543,7 +557,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
   const dosMayoCrest=dosMayoSouthCrest(outline[i],outline[i+1],a,b),northRim=espolonNorthRim(outline[i],outline[i+1],a,b);
-  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
+  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});

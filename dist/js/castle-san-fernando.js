@@ -111,11 +111,29 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   }
   const g0=at[4]-1.18,g1=at[4]+1.18;
   const gateFloor=Math.max(datum(at[4],1.1),datum(at[4],2.4))+.08, gateHead=gateFloor+2.60;
+  // Lower south curtain near the Antiquarium. Set the crest of the
+  // masonry ribbon visible in ICV 2025 against the 2023 CNIG MDS.
+  // Keep the existing route above the wall and fade the unsurveyed roof join.
+  const southCrest=[
+    [[0,144.44],[.30,144.71],[1,144.57]],
+    [[0,144.57],[.70,144.60],[1,145.92]],
+    [[0,145.92],[.12,146.52],[.45,146.44],[.82,146.09],[1,146.12]],
+    [[0,146.12],[1,146.22]]
+  ];
+  function registeredSouthDeck(part,s,raw,crownAboveDeck){
+    if(part<16||part>19)return raw;
+    const t=Math.max(0,Math.min(1,(s-at[part])/(at[part+1]-at[part])));
+    const a=southCrest[part-16],i=Math.max(1,a.findIndex(([u])=>u>=t));
+    const [x0,y0]=a[i-1],[x1,y1]=a[i],y=mix(y0,y1,(t-x0)/(x1-x0));
+    const d=Math.min(1,Math.max(0,(s-at[16])/1.9));
+    return mix(raw,y-crownAboveDeck,d*d*(3-2*d));
+  }
   function buildBay(u,v,index,part,component,profile,wallWidth,slots){
     const mid=(u+v)/2, span=v-u, inPortal=mid>g0&&mid<g1;
     let d0=profile?deck(mid):deck(u), d1=profile?d0:deck(v);
     if(inPortal){d0=Math.max(d0,gateHead+.40);d1=Math.max(d1,gateHead+.40);}
-    const top=s=>mix(d0,d1,(s-u)/span);
+    const plain=part===13||part===15||part===17||part===19;
+    const top=s=>registeredSouthDeck(part,s,mix(d0,d1,(s-u)/span),plain?.87:1.20);
     const lower=inPortal?gateHead:(s,side,x,z)=>Math.min(heightAt(x,z),datum(s,wallWidth*.5),top(s)-.15)-.38;
     const repaired=part<11;
     const face=inPortal?'worn-ashlar':repaired&&((part>=4&&part<=9)||part===0||part===10)?'east-render':'east-masonry';
@@ -130,7 +148,6 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     const parapet=key(component,repaired?'east-render':'east-masonry');
     slab(curtain,parapet,u,v,-.18,parapetDepth,curb,sill,.96);
     // Plain runs survive between the batteries on the southern skyline.
-    const plain=part===13||part===15||part===17||part===19;
     if(span<1.62||plain){
       slab(curtain,parapet,u,v,-.18,parapetDepth,sill,plain?s=>sill(s)+.25:crest,.96);
       return;
