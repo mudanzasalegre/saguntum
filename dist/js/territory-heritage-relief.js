@@ -81,7 +81,7 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
  }
  const espolon=castle?.espolon;
  const supplemental=[];
- for(const local of [espolon,castle?.espolonSouthBench].filter(Boolean)){
+ for(const local of [espolon,castle?.espolonSouthBench,castle?.espolonNorthShoulder].filter(Boolean)){
   const q=local.bounds,points=[frame.world(q.minX,q.minZ),frame.world(q.maxX,q.minZ),frame.world(q.minX,q.maxZ),frame.world(q.maxX,q.maxZ)];
   const limits=[Math.floor(Math.min(...points.map(p=>p.x)))-2,Math.floor(Math.min(...points.map(p=>p.z)))-2,
    Math.ceil(Math.max(...points.map(p=>p.x)))+2,Math.ceil(Math.max(...points.map(p=>p.z)))+2];

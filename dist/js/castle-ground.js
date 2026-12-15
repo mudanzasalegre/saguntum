@@ -8,6 +8,7 @@ import {FORUM_SURFACE_DEFS} from './castle-forum.js';
 import {ALMENARA_SPEC} from './castle-almenara.js';
 import {createEastGround} from './castle-east-ground.js';
 import {createCentralGround} from './castle-refectorio-ground.js';
+import {createEspolonNorthShoulder} from './castle-espolon-north-shoulder.js';
 import {createEspolonSouthBench} from './castle-espolon-south-bench.js';
 import {createEspolonGround} from './castle-espolon-ground.js';
 import {createWestGround} from './castle-west-ground.js';
@@ -88,7 +89,7 @@ export function createCastleGround({project,heightAt}){
  const baseSurface=surfaceHeight,neck=createCiudadelaNeck(project);
  const finalSurface=(x,z,raw=heightAt(x,z))=>espolon.grade(x,z,baseSurface(x,z,raw));
  const sample=(x,z)=>finalSurface(x,z,heightAt(x,z));
- return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight:finalSurface,baseSurface,sample,east,west,espolon,neck,espolonSouthBench:createEspolonSouthBench(project),
+ return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight:finalSurface,baseSurface,sample,east,west,espolon,neck,espolonSouthBench:createEspolonSouthBench(project),espolonNorthShoulder:createEspolonNorthShoulder(project),
   almenara:{...gp,yaw,frontLevel,rearRise,depth,approach,departure,halfWidth:gateHalf,profile:gateProfile,world:gateWorld},
   method:'Western sector: orthometric 1 m bare-earth ICV LiDAR 2015, sheet 0668, spatially averaged for the render mesh; adjacent slopes retain source MDT. Forum and archaeological floors: local relative levels from photographed remains, anchored to the existing IGN south/east edge; curia platform built separately; Almenara passage and eastern paths graded continuously; eastern courtyards retain small relief and outer slopes retain source MDT; elevations are interpretive, not a new archaeological survey'};
 }
