@@ -385,6 +385,20 @@ function estudiantesWestNext(a,b,from,to,crown){
   return raw+f*f*(3-2*f)*(target-offset-raw);
  };
 }
+// Registered acute north shoulder on the Estudiantes-Ciudadela side.
+ // Keep the source ring separate from the current crest alignment.
+const ESTUDIANTES_NW_KINK=[[[-0.2809338,39.6768197],[-0.2809311530774567,39.67681288167098]],[[-0.2810755,39.6768769],[-0.2810599002220778,39.67685851767805]],[[-0.281134,39.6768237],[-0.281126588239898,39.67681947256393]]];
+function estudiantesNorthKink(a,b,from,to,crown){
+ const i=ESTUDIANTES_NW_KINK.findIndex(([p],j)=>j<2&&samePoint(a,p)&&samePoint(b,ESTUDIANTES_NW_KINK[j+1][0]));
+ if(i<0)return null;
+ const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz,l=Math.sqrt(n),offset=crown?.height!=null?crown.height+.47:0;
+ return(p,raw)=>{
+  const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
+  const target=i===0?138.9+1.6*clamp((t-.05)/.40,0,1)+4.95*clamp((t-.46)/.19,0,1):145.45+.25*t;
+  const f=i===0?clamp(t*l/1.6,0,1):clamp((1-t)*l/1.65,0,1);
+  return raw+f*f*(3-2*f)*(target-offset-raw);
+ };
+}
 function conejeraWestRim(a,b,from,to,crown){
  const i=CONEJERA_WEST_RIM.findIndex((p,j)=>j<CONEJERA_WEST_RIM.length-1&&samePoint(a,p)&&samePoint(b,CONEJERA_WEST_RIM[j+1]));
  if(i<0)return null;
@@ -717,7 +731,9 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const espolonEnds=espolon&&espolonReturn?[espolon[0],espolonReturn[1]]:null;
  let perimeterArc=0;
  for(let i=0;i<world.length-1;i++){
-  const a=world[i],b=world[i+1],cx=(a.x+b.x)/2,cz=(a.z+b.z)/2,r=regionAt(cx,cz),length=Math.hypot(b.x-a.x,b.z-a.z);
+  const u=world[i],v=world[i+1],cx=(u.x+v.x)/2,cz=(u.z+v.z)/2,r=regionAt(cx,cz);
+  const mapEnd=(p,q)=>{const entry=ESTUDIANTES_NW_KINK.find(([k])=>samePoint(p,k));return entry?project(...entry[1]):q;};
+  const a=mapEnd(outline[i],u),b=mapEnd(outline[i+1],v),length=Math.hypot(b.x-a.x,b.z-a.z);
   if(length<.07)continue;
   if([espolon,espolonReturn].some(range=>range&&i>=range[0]&&i<range[1])){perimeterArc+=length;continue;}
   if(isRefectorioPerimeter(outline[i],outline[i+1])||isEastPerimeterSegment(outline[i],outline[i+1])||isSanFernandoPerimeterSegment(outline[i],outline[i+1])){perimeterArc+=length;stats.perimeterLengthM+=length;continue;}
@@ -735,11 +751,11 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
   const dosMayoCrest=dosMayoSouthCrest(outline[i],outline[i+1],a,b),northRim=espolonNorthRim(outline[i],outline[i+1],a,b);
-  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||conejeraDescent(outline[i],outline[i+1],a,b,crown)||conejeraNorthPoint(outline[i],outline[i+1],a,b,crown)||governorWestReturn(outline[i],outline[i+1],a,b,crown)||armasWestLowerLink(outline[i],outline[i+1],a,b,crown)||forumNorthLowerCurtain(outline[i],outline[i+1],a,b,crown)||estudiantesWestNext(outline[i],outline[i+1],a,b,crown)||conejeraWestRim(outline[i],outline[i+1],a,b,crown)||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
+  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||conejeraDescent(outline[i],outline[i+1],a,b,crown)||conejeraNorthPoint(outline[i],outline[i+1],a,b,crown)||governorWestReturn(outline[i],outline[i+1],a,b,crown)||armasWestLowerLink(outline[i],outline[i+1],a,b,crown)||forumNorthLowerCurtain(outline[i],outline[i+1],a,b,crown)||estudiantesWestNext(outline[i],outline[i+1],a,b,crown)||estudiantesNorthKink(outline[i],outline[i+1],a,b,crown)||conejeraWestRim(outline[i],outline[i+1],a,b,crown)||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
-  perimeterArc+=length;
+  perimeterArc+=Math.hypot(v.x-u.x,v.z-u.z);
  }
  // Both photographed faces show the gateway rising above its immediate
  // curtain walls. The generic 7.2 m rampart previously overtopped the frontis.
