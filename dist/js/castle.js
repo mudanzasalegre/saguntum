@@ -1,4 +1,4 @@
-import {buildEstudiantesLowerTerrace} from './castle-estudiantes-terraces.js';
+import {buildEstudiantesLowerTerrace,buildEstudiantesUpperArm} from './castle-estudiantes-terraces.js';
 import {buildEspolonLining} from './castle-espolon-lining.js';
 import {buildEspolonFront,buildEspolonReturn,espolonCrestAtSeam} from './castle-espolon-front.js';
 import {MUSEUM_EAST_COAT,MUSEUM_SHAFT_FINISH,MUSEUM_PORCH_WALL} from './castle-museo-militar-render.js';
@@ -525,6 +525,16 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    if(distanceToOutline(mid,world)<.5&&distanceToOutline(a,world)<.7&&distanceToOutline(b,world)<.7){stats.duplicateSegmentsSkipped++;continue;}
    if(!inside(mid.x,mid.z,world)){stats.outsideSegmentsSkipped++;continue;}
    if(String(source.id)==='82898193'&&i>=1)continue; // Portal shoulders, northern wall, Moneda and south return.
+   if(String(source.id)==='733222867'&&i===2&&coords.length===4
+      &&Math.abs(coords[2][0]+.2800341)<.000002&&Math.abs(coords[3][0]+.2796358)<.000002
+      &&Math.abs(coords[2][1]-39.676304)<.000002&&Math.abs(coords[3][1]-39.6762276)<.000002){
+    // Retain the estimated high return and its shared section. Do not blanket
+    // the lower east arm with a 3 m generic wall or decorative coping blocks.
+    const d=Math.hypot(a.x-b.x,a.z-b.z),nx=(b.z-a.z)/d,nz=(a.x-b.x)/d;
+    const h0=[-.93,0,.93].map(k=>heightAt(a.x+nx*k,a.z+nz*k)),seed=(idNum%1737)+i*11;
+    const seam={base:Math.min(...h0)-.35,top:Math.max(...h0)+3+(noise(seed)-.5)*.96};
+    stats.wallLengthM+=buildEstudiantesUpperArm({batch,keyFor,heightAt,qa,a,b,seam});accepted=true;continue;
+   }
    wall([a,b],{height:h,thickness:roman?.68:h<.5?.8:source.id==='733215258'?2.7:1.55,period:roman?'ancient':'unknown',regionId:roman?'armas':null,component,seed:(idNum%1737)+i*11,broken:!roman&&h>1.5,coursed:false,fabric:roman?'forum-stone':null,topCap:['733215258','733215259'].includes(String(source.id))?almenaraWallTop:null});accepted=true;
   }
   if(accepted){stats.wallWayCount++;if(roman)stats.romanWallWays++;}

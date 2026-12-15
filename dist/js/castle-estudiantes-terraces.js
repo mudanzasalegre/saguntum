@@ -48,3 +48,46 @@ export function buildEstudiantesLowerTerrace({batch,keyFor,project,heightAt,qa})
  batch.raw(front,shell,.88);batch.raw(cop,top,.86);
  qa.estudiantesLowerTerrace={length,section,triangles:(shell.length+top.length)/9};
 }
+
+// Present crown of the long east arm of OSM way 733222867. The 2015 ICV
+// surface profile is low almost throughout this arm. The broad raised return
+// at its west end is left in the existing model; the control levels below
+// are rounded modelling estimates, not registered masonry vertices.
+const UPPER_CROWN=[[4.1,120.4],[10.5,120.2],[15.4,119.7],
+ [20.4,120.0],[25.4,120.3],[32.6,120.3],[35.2,119.7]];
+function crestAt(chain,length,start){
+ const control=[[0,start],...UPPER_CROWN];
+ const distance=chain/length*35.2;
+ let i=1;while(distance>control[i][0]&&i<control.length-1)i++;
+ const [a,y]=control[i-1],[b,z]=control[i];
+ return mix(y,z,Math.max(0,Math.min(1,(distance-a)/(b-a))));
+}
+export function buildEstudiantesUpperArm({batch,keyFor,heightAt,qa,a,b,seam}){
+ const dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz),nx=dz/length,nz=-dx/length;
+ const count=Math.ceil(length/.90),body=[],top=[],stations=[];
+ for(let i=0;i<=count;i++){
+  const t=i/count,x=mix(a.x,b.x,t),z=mix(a.z,b.z,t),u=length*t;
+  const p=(s,y)=>[x+nx*s,y,z+nz*s],ground=s=>heightAt(x+nx*s,z+nz*s);
+  const tie=Math.min(1,u/4.0);
+  const width=mix(.775,.56,tie);
+  const f=ground(width+.2),g=ground(-width-.2),base=Math.min(f,g,ground(0))-.26;
+  const y=Math.max(Math.max(f,g)+.14,crestAt(u,length,seam.top));
+  const foot=i===0?seam.base:base,h=i===0?seam.top:y;
+  stations.push({outer:p(width,foot),inner:p(-width,foot),crown:p(width-.07,h),lip:p(-width+.07,h-.055),height:h,foot,chain:u});
+ }
+ function quad(arr,a,b,c,d){arr.push(...a,...c,...b,...a,...d,...c);}
+ for(let i=1;i<stations.length;i++){
+  const s=stations[i-1],t=stations[i];
+  quad(body,s.outer,t.outer,t.crown,s.crown);
+  quad(top,s.crown,t.crown,t.lip,s.lip);
+  quad(body,s.lip,t.lip,t.inner,s.inner);
+ }
+ const fst=stations[0],end=stations.at(-1);
+ // Closed ends keep the documented gap and the retained bend intact.
+ quad(body,fst.outer,fst.crown,fst.lip,fst.inner);
+ quad(body,end.inner,end.lip,end.crown,end.outer);
+ batch.raw(keyFor('estudiantes','estudiantes-terraza-superior-alzado','unknown','east-masonry'),body,.88);
+ batch.raw(keyFor('estudiantes','estudiantes-terraza-superior-alzado','unknown','worn-ashlar'),top,.90);
+ qa.estudiantesUpperArm={length,stations,triangles:(body.length+top.length)/9};
+ return length;
+}
