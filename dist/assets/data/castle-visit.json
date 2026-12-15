@@ -4656,6 +4656,20 @@
             "adaptation": "Reducción y conversión a WebP, sin recorte. Misma licencia."
           },
           {
+            "src": "./assets/visitas/castle/fotos/estudiantes-sagunto-1911.webp",
+            "width": 1407,
+            "height": 697,
+            "kind": "archive",
+            "author": "Autoría desconocida · Ilustració Catalana / BNE",
+            "dateLabel": "Publicada el 3 de diciembre de 1911",
+            "license": "Dominio público",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Vista_de_Sagunt_vist_des_del_castell_-_1911.jpg",
+            "alt": "Fotografía histórica desde el castillo. El caserío ocupa la parte baja a la izquierda; a la derecha asciende la ladera hasta los muros y al fondo se extiende la llanura.",
+            "caption": "La vista publicada en 1911 permite comparar el casco, la ladera y la llanura con fotografías posteriores. Se tomó desde el castillo, pero la plaza o el punto exacto de la cámara no están documentados.",
+            "adaptation": "Copia de la fototeca convertida a WebP, sin recortar ni retocar."
+          },
+          {
             "src": "./assets/visitas/castillo/fotos/estudiantes-antemural-z10.webp",
             "width": 1152,
             "height": 642,

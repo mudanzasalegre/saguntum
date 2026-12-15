@@ -1,0 +1,5 @@
+# Castillo · El paisaje de Sagunto desde lo alto en 1911
+
+La galería de Estudiantes incorpora [la panorámica publicada en el número 443 de Ilustració Catalana (3 de diciembre de 1911)](https://commons.wikimedia.org/wiki/File:Vista_de_Sagunt_vist_des_del_castell_-_1911.jpg), junto a la vista en color que Enrique Íñiguez Rodríguez tomó en la plaza en 2009. La fotografía anónima procede de un número digitalizado por la [Hemeroteca Digital de la BNE](https://hemerotecadigital.bne.es/hd/es/viewer?id=3c1add79-5d2c-4a21-a18f-a1fa2645add4); Commons la documenta como de dominio público.
+
+Se distinguen el casco, la ladera bajo las murallas y la llanura de fondo. Las dos fotografías sirven para leer el paisaje, no para hacer una superposición punto por punto: no conocemos el emplazamiento exacto ni el día de la toma antigua. No se asigna a un portón o lienzo particular ni se cambian geometría, accesos o cámaras. La copia de galería conserva el encuadre y los 1407 × 697 píxeles de la reproducción.
