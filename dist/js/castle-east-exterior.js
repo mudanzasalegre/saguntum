@@ -69,7 +69,11 @@ export function buildEastExterior({THREE,batch,keyFor,project,heightAt,ground,qa
  // A closed masonry projection follows the mapped curve and returns to both
  // adjoining curtains; the top is surviving masonry, not an invented roof.
  {
-  const f=byId['north-round-tower'],control=clean(from(f)),poly=[];
+  const f=byId['north-round-tower'],mapped=clean(from(f));
+  // Orthophoto and 2023 surface returns place the rounded lip south of
+  // the original trace. Keep both curtain joins and the prior top level.
+  const registered=[null,[-0.2754882797715081,39.67685298452622],[-0.275491826912292,39.67685784225972],[-0.27550256167909376,39.676862057984835],[-0.2755192789019966,39.676861819875036],[-0.27552886016326616,39.67685663977472],[-0.27553430478961305,39.67685019146395],null,null];
+  const control=mapped.map((p,i)=>registered[i]?project(...registered[i]):p),poly=[];
   for(let i=0;i<control.length-1;i++){
    const p0=control[Math.max(0,i-1)],p1=control[i],p2=control[i+1],p3=control[Math.min(control.length-1,i+2)];
    const count=i===0?3:5;
@@ -80,7 +84,7 @@ export function buildEastExterior({THREE,batch,keyFor,project,heightAt,ground,qa
    }
   }
   poly.push(control.at(-1));
-  const p=center(control),top=ground.east.plane(p.x,p.z)+f.heightAboveEasternPlaneM;
+  const p=center(mapped),top=ground.east.plane(p.x,p.z)+f.heightAboveEasternPlaneM;
   for(let i=0;i<poly.length;i++){
    const a=poly[i],b=poly[(i+1)%poly.length],v=[],loA=heightAt(a.x,a.z)-.65,loB=heightAt(b.x,b.z)-.65;
    // The footprint is counterclockwise in x,z, so the right face is exterior.
