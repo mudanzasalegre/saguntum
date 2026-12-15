@@ -855,9 +855,14 @@
             "note": "Figs. 4–5, pp. 10–11 impresas. La fig. 5 vuelve a la zona que muestra la fig. 4. La foto de Montoro en la p. 7 impresa es de 1929, no de esas obras."
           },
           {
-            "label": "Consultar la planta de Facundo Roca de 1958",
-            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/72_36_Plano_de_planta_del_teatro_4.pdf",
-            "note": "La firma de la planta dice 1958 y el número de la revista es de 1959. Las dos páginas forman una hoja; no documentan la plataforma de 1970."
+            "label": "Consultar la cartela de la planta de Facundo Roca · 1935",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/72_36_Plano_de_planta_del_teatro_4.pdf#page=2",
+            "note": "La cartela de la segunda mitad dice 1935. Arse publicó el plano en 1959; no es una fotografía de las obras de esa década."
+          },
+          {
+            "label": "Ver la planta completa de Roca en una sola página",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/329_012_antecedentes_y_origenes.pdf#page=3",
+            "note": "Miguel Vera Aleixandre, Arse 36, p. 193 impresa. Se ven juntos el graderío y el dibujo de la escena. El plano no da alturas ni permite deducir qué muros seguían en pie en 1989."
           },
           {
             "label": "Ver el arco interior oriental en el levantamiento de 1979",
@@ -5332,9 +5337,14 @@
             "note": "Figs. 4–5, pp. 10–11 impresas. La fig. 5 vuelve a la zona que muestra la fig. 4. La foto de Montoro en la p. 7 impresa es de 1929, no de esas obras."
           },
           {
-            "label": "Consultar la planta de Facundo Roca de 1958",
-            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/72_36_Plano_de_planta_del_teatro_4.pdf",
-            "note": "La firma de la planta dice 1958 y el número de la revista es de 1959. Las dos páginas forman una hoja; no documentan la plataforma de 1970."
+            "label": "Consultar la cartela de la planta de Facundo Roca · 1935",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/72_36_Plano_de_planta_del_teatro_4.pdf#page=2",
+            "note": "La cartela de la segunda mitad dice 1935. Arse publicó el plano en 1959; no es una fotografía de las obras de esa década."
+          },
+          {
+            "label": "Ver la planta completa de Roca en una sola página",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/329_012_antecedentes_y_origenes.pdf#page=3",
+            "note": "Miguel Vera Aleixandre, Arse 36, p. 193 impresa. Se ven juntos el graderío y el dibujo de la escena. El plano no da alturas ni permite deducir qué muros seguían en pie en 1989."
           },
           {
             "label": "Panorámica histórica del Teatro y el Castillo · Josep Santesmases, 1984",
@@ -5676,6 +5686,19 @@
       "confidence": "documented"
     },
     {
+      "id": "teatro-croquis-roca-1935",
+      "stopId": "teatro-restauracion",
+      "date": "1935",
+      "title": "Facundo Roca dibuja la planta del Teatro",
+      "text": "La cartela fecha en 1935 la planta que Arse publicó en 1959. Miguel Vera recuerda el croquis acotado de Roca y cómo lo pasó a limpio bajo su dirección. Es una referencia para entender el trazado; no muestra las alturas ni la disposición del escenario justo antes de 1990.",
+      "sourceIds": [
+        "teatro-roca-planta-1935",
+        "teatro-vera-origenes-croquis"
+      ],
+      "period": "modern",
+      "confidence": "documented"
+    },
+    {
       "id": "restauraciones",
       "date": "Décadas de 1930–1970",
       "title": "Consolidaciones del siglo XX",
@@ -5733,8 +5756,7 @@
       "title": "Dos extremos de la cávea antes y después de consolidar",
       "text": "Fletcher documentó el extremo izquierdo antes de las obras en mayo de 1955, durante los trabajos en diciembre, y al terminar en julio de 1958. El par del otro extremo compara marzo de 1958 y mayo de 1959. La izquierda y la derecha son las de un espectador sentado. La vista «Antes de la reforma» no equivale a una ruina sin restauraciones ni al Teatro de 1955.",
       "sourceIds": [
-        "teatro-fletcher-arse-1959",
-        "teatro-roca-planta-1958"
+        "teatro-fletcher-arse-1959"
       ],
       "period": "contemporary",
       "confidence": "documented"
@@ -5899,14 +5921,24 @@
       "note": "La vista numerada de Montoro es de 1929. Las fotografías de obra de Fletcher se fechan en sus pies. Las vistas no muestran la plataforma de hormigón de 1970."
     },
     {
-      "id": "teatro-roca-planta-1958",
+      "id": "teatro-roca-planta-1935",
       "title": "Teatro Romano de Sagunto. Planta y gradas",
-      "author": "Facundo Roca · Centro Arqueológico Saguntino",
-      "type": "planta firmada en 1958, publicada en Arse 4 (1959)",
-      "locator": "Dos mitades en pp. 1–2 del PDF; firma y año en p. 2.",
-      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/72_36_Plano_de_planta_del_teatro_4.pdf",
-      "accessed": "2026-12-14",
-      "note": "Plano de conjunto anterior a la plataforma de 1970 y al levantamiento de Almagro. No se digitalizó su dibujo ni se cambian cotas del modelo."
+      "author": "Facundo Roca Ribelles · Centro Arqueológico Saguntino",
+      "type": "planta con cartela de 1935 · publicada en Arse 4 (1959)",
+      "locator": "Dos mitades en pp. 1–2 del PDF; la cartela «Año – 1935» está al pie de p. 2.",
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/72_36_Plano_de_planta_del_teatro_4.pdf#page=2",
+      "accessed": "2026-12-15",
+      "note": "La fecha de la cartela y la de publicación son distintas. No acredita los trabajos de 1955–1959 ni el aspecto del escenario de 1970."
+    },
+    {
+      "id": "teatro-vera-origenes-croquis",
+      "title": "Antecedentes y orígenes del Centro Arqueológico Saguntino",
+      "author": "Miguel Vera Aleixandre · Centro Arqueológico Saguntino",
+      "type": "testimonio del autor y reproducción de la hoja · Arse 36 (2002)",
+      "locator": "Pp. 192–193 impresas; plano en la p. 193, tercera página del PDF.",
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/329_012_antecedentes_y_origenes.pdf#page=3",
+      "accessed": "2026-12-15",
+      "note": "Vera recuerda el croquis acotado de Roca y su colaboración en el dibujo definitivo. La hoja se ofrece por enlace; no se copia al visor ni se usa como alzado."
     },
     {
       "id": "teatro-malla-azul-upv",
