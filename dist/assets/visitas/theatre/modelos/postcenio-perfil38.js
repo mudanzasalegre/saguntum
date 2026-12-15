@@ -67,9 +67,35 @@ try {
   rect(scale,i===0||i===4?bright:tag,.493,y,.019,i%4===0?.077:.047,.006,.007);
  });
 
+ // Temporary chalk marks used to align the instrument readings, not masonry.
+ const chalk=new T.Group();chalk.name='Marcas provisionales de tiza';scene.add(chalk);
+ const chalkMat=new T.MeshBasicMaterial({color:'#e4e0cf',side:T.DoubleSide});
+ PROFILE.marks.forEach((value,i)=>{
+  const y=.4-value,len=[.17,.23,.15,.19,.16][i],end=.325;
+  // At the two edges of the cut keep the graphic inside the modeled patch;
+  // its datum is still exact and separate from the stylized chalk.
+  const y0=T.MathUtils.clamp(y,-.397,.397);
+  const a=new T.Group();a.name='Marca a '+(value*100)+' cm';a.userData={distance:value,temporary:true};
+  const pos=[];
+  for(let k=0;k<8;k++){
+   const x0=end-len*k/8,x1=end-len*(k+1)/8;
+   const d0=.0014*Math.sin(k*2.8+i),d1=.0014*Math.sin((k+1)*2.8+i);
+   const p=[x0,y0+d0-.0014,.020],q=[x1,y0+d1-.0014,.020],r=[x1,y0+d1+.0014,.020],t=[x0,y0+d0+.0014,.020];
+   pos.push(...p,...q,...r,...p,...r,...t);
+  }
+  const geo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  a.add(new T.Mesh(geo,chalkMat));chalk.add(a);
+ });
+ const arrowMat=new T.LineBasicMaterial({color:'#e4e0cf'});
+ for(const y of [.394,-.394]){
+  const dir=y>0?-1:1;
+  const g=new T.BufferGeometry().setFromPoints([[.270,y+dir*.028,.020],[.324,y,.020],[.296,y+dir*.040,.020]].map(p=>new T.Vector3(...p)));
+  const a=new T.Line(g,arrowMat);a.name='Extremo de la medición';chalk.add(a);
+ }
  const camera=new T.OrthographicCamera(-1,1,1,-1,.1,80);
  const content={
   marcas:{at:[0,0,3.8],focus:[.045,0,0],width:1.24,height:1.03,line:'Perfil 38: 0 cm arriba, 80 cm abajo. Las cinco marcas están separadas por 20 cm; los contactos se leen de forma aproximada.'},
+  ensayo:{at:[0,0,3.8],focus:[.045,0,0],width:1.24,height:1.03,line:'Las marcas de tiza alineaban las lecturas cada 20 cm. Son señales temporales del ensayo: no forman parte del muro ni indicamos que se conserven.'},
   relieve:{at:[1.55,.6,3.5],focus:[0,0,0],width:1.11,height:.99,line:'Vista oblicua: hormigón arriba, piedra de restauración algo azulada en medio y fábrica romana abajo. Relieve y despiece ilustrativos.'}
  };
  let mode='marcas',valid=true;
@@ -77,7 +103,7 @@ try {
   if(!valid)return;
   const {clientWidth:w,clientHeight:h}=v;if(!(w&&h))return;
   const m=content[mode],ratio=w/h,range=Math.max(m.height,m.width/ratio);
-  scale.visible=mode==='marcas';renderer.setSize(w,h,false);
+  scale.visible=mode!=='relieve';chalk.visible=mode==='ensayo';renderer.setSize(w,h,false);
   Object.assign(camera,{left:-range*ratio/2,right:range*ratio/2,top:range/2,bottom:-range/2});
   camera.position.set(...m.at);camera.lookAt(...m.focus);camera.updateProjectionMatrix();renderer.render(scene,camera);
   v.dataset.mode=mode;v.setAttribute('aria-label',m.line);reading.textContent=m.line;

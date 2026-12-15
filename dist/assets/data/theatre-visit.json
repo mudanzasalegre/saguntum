@@ -3658,6 +3658,18 @@
           },
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/postcenio-perfil38-tiza-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · lectura de la fotografía publicada en 2001",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://upcommons.upc.edu/bitstream/handle/2117/93528/21capitulo12.pdf#page=13",
+            "alt": "El mismo fragmento de muro sin señales y con las cinco marcas de tiza del ensayo. La regla indica de 0 a 80 cm.",
+            "caption": "Las señales de tiza se añadieron para situar las lecturas del georradar cada 20 cm. La vista del ensayo las distingue del muro: no se afirma que sigan allí.",
+            "adaptation": "Encuadre del estudio con las marcas esquematizadas. No se repiten la escritura o los píxeles de la foto ni se modifica el modelo navegable."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-zocalos-exedras-visores.webp",
             "width": 1240,
             "height": 700,
