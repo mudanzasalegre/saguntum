@@ -14,25 +14,82 @@ export const terrainShape={cx:50,cz:170,rx:990,rz:800};
 export function inBounds(x,z,margin=0){const s=terrainShape;return ((x-s.cx)/(s.rx-margin))**2+((z-s.cz)/(s.rz-margin))**2<1;}
 // Keep only compact grid lookup tables and the geometry's own Float32 positions.
 // The diagonal matches the fan used below; clipped ellipse cells use the source query.
-function createMeshHeightSampler(xs,zs,vertices,positions,fallback){
+function createMeshHeightSampler(xs,zs,vertices,positions,fallback,detail){
  const width=xs.length;
  function cellAt(axis,v){let lo=0,hi=axis.length-1;while(lo+1<hi){const mid=(lo+hi)>>1;if(axis[mid]<=v)lo=mid;else hi=mid;}return lo;}
  return function(x,z){
   if(x<xs[0]||x>xs[xs.length-1]||z<zs[0]||z>zs[zs.length-1])return fallback(x,z);
   const col=cellAt(xs,x),row=cellAt(zs,z),i=row*width+col;
-  const a=vertices[i],b=vertices[i+width],c=vertices[i+width+1],d=vertices[i+1];
+  let a=vertices[i],b=vertices[i+width],c=vertices[i+width+1],d=vertices[i+1];
   if(a<0||b<0||c<0||d<0)return fallback(x,z);
-  const u=(x-xs[col])/(xs[col+1]-xs[col]),v=(z-zs[row])/(zs[row+1]-zs[row]);
+  let u=(x-xs[col])/(xs[col+1]-xs[col]),v=(z-zs[row])/(zs[row+1]-zs[row]);
+  const local=detail.get(i);
+  if(local){
+   const {nx,nz,grid}=local,w=nx+1,l=Math.min(nx-1,Math.floor(u*nx)),t=Math.min(nz-1,Math.floor(v*nz)),k=t*w+l;
+   a=grid[k];b=grid[k+w];c=grid[k+w+1];d=grid[k+1];u=u*nx-l;v=v*nz-t;
+  }
   const ya=positions[a*3+1],yb=positions[b*3+1],yc=positions[c*3+1],yd=positions[d*3+1];
   return v>=u?ya+(yc-yb)*u+(yb-ya)*v:ya+(yd-ya)*u+(yc-yd)*v;
  };
 }
+
+// Subdivide only selected coarse terrain cells. At an unrefined neighbour the
+// new edge vertices stay on the original straight edge, so there is no crack
+// or shift of the city grid. Geometry and height queries share the same split.
+function refineTerrainCells({area,xs,zs,vertices,positions,indices,eligible,add,sample}){
+ const detail=new Map(),width=xs.length;
+ if(!area)return {detail,indices};
+ const marked=new Map();
+ for(const [key,offset] of eligible){
+  const row=Math.floor(key/width),col=key%width;
+  if(xs[col]>=area.maxX||xs[col+1]<=area.minX||zs[row]>=area.maxZ||zs[row+1]<=area.minZ)continue;
+  const span=Math.max(xs[col+1]-xs[col],zs[row+1]-zs[row]);
+  if(span>area.step+1e-6)marked.set(key,{offset,nx:Math.ceil((xs[col+1]-xs[col])/area.step),nz:Math.ceil((zs[row+1]-zs[row])/area.step)});
+ }
+ // Desktop and phone have different coarse steps. Use one subdivision
+ // count across adjacent selected cells to share every point on their edges.
+ const nx=Math.max(1,...Array.from(marked.values(),c=>c.nx)),nz=Math.max(1,...Array.from(marked.values(),c=>c.nz)),w=nx+1;
+ const replacements=new Map(),mix=(a,b,t)=>a+(b-a)*t;
+ for(const [key,{offset}] of marked){
+  const row=Math.floor(key/width),col=key%width;
+  const a=vertices[key],b=vertices[key+width],c=vertices[key+width+1],d=vertices[key+1];
+  const y=id=>positions[id*3+1];
+  const boundary=[!marked.has(key-width),!marked.has(key+width),!marked.has(key-1),!marked.has(key+1)];
+  const grid=new Int32Array(w*(nz+1)),sub=[];
+  for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
+   const u=i/nx,v=j/nz,x=mix(xs[col],xs[col+1],u),z=mix(zs[row],zs[row+1],v);
+   let h; // Coarse vertices, including any foundation caps, are kept.
+   if(j===0&&i===0)h=y(a);else if(j===nz&&i===0)h=y(b);
+   else if(j===nz&&i===nx)h=y(c);else if(j===0&&i===nx)h=y(d);
+   else if(j===0&&boundary[0])h=mix(y(a),y(d),u);
+   else if(j===nz&&boundary[1])h=mix(y(b),y(c),u);
+   else if(i===0&&boundary[2])h=mix(y(a),y(b),v);
+   else if(i===nx&&boundary[3])h=mix(y(d),y(c),v);
+   else h=sample(x,z);
+   grid[j*w+i]=add({x,z},h);
+  }
+  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
+   const k=j*w+i;sub.push(grid[k],grid[k+w],grid[k+w+1],grid[k],grid[k+w+1],grid[k+1]);
+  }
+  replacements.set(offset,sub);detail.set(key,{nx,nz,grid});
+ }
+ if(!detail.size)return {detail,indices};
+ const refined=[];
+ for(let i=0;i<indices.length;){
+  const sub=replacements.get(i);
+  if(sub){refined.push(...sub);i+=6;}
+  else refined.push(indices[i++]);
+ }
+ return {detail,indices:refined};
+}
+
 // A denser, regular mesh through the historic centre avoids the very long
 // triangles of a radial fan. This is display tessellation, not survey accuracy.
 export function buildTerrainGeometry(data,sample,patches=[],options={}){
  const {bounds}=data,s=options.shape||terrainShape,core=options.core||{minX:-360,maxX:620,minZ:-180,maxZ:550},coreStep=options.coreStep||2.5,outerStep=options.outerStep||10;
  function axis(min,max,lo,hi){const a=[min];for(let v=min;v<max;){const step=v>=lo&&v<hi?coreStep:outerStep;v=Math.min(max,v+step);a.push(v);}return a;}
  const xs=axis(s.cx-s.rx,s.cx+s.rx,core.minX,core.maxX),zs=axis(s.cz-s.rz,s.cz+s.rz,core.minZ,core.maxZ),positions=[],originalHeights=[],uvs=[],indices=[],edge=[],cache=new Map();
+ const localArea=options.localDetail,eligible=new Map();
  const gridVertices=new Int32Array(xs.length*zs.length).fill(-1);
  // A triangle spanning a foundation edge can interpolate above its flat floor
  // even when all sample queries honor that floor. Lower only the shared vertices
@@ -68,24 +125,26 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
   }
  }
  const inside=p=>((p.x-s.cx)/s.rx)**2+((p.z-s.cz)/s.rz)**2<=1.000000001;
- function add(p){const key=`${p.x.toFixed(4)},${p.z.toFixed(4)}`;if(cache.has(key))return cache.get(key);const i=positions.length/3,y=sample(p.x,p.z);positions.push(p.x,y,p.z);originalHeights.push(y);uvs.push((p.x-bounds.minX)/(bounds.maxX-bounds.minX),1-(p.z-bounds.minZ)/(bounds.maxZ-bounds.minZ));cache.set(key,i);return i;}
+ function add(p,h){const key=`${p.x.toFixed(4)},${p.z.toFixed(4)}`;if(cache.has(key))return cache.get(key);const i=positions.length/3,y=h??sample(p.x,p.z);positions.push(p.x,y,p.z);originalHeights.push(y);uvs.push((p.x-bounds.minX)/(bounds.maxX-bounds.minX),1-(p.z-bounds.minZ)/(bounds.maxZ-bounds.minZ));cache.set(key,i);return i;}
  function crossing(a,b){const dx=(b.x-a.x)/s.rx,dz=(b.z-a.z)/s.rz,ax=(a.x-s.cx)/s.rx,az=(a.z-s.cz)/s.rz,A=dx*dx+dz*dz,B=2*(ax*dx+az*dz),C=ax*ax+az*az-1,D=B*B-4*A*C;if(D<0)return[];return[(-B-Math.sqrt(D))/(2*A),(-B+Math.sqrt(D))/(2*A)].filter(t=>t>1e-7&&t<1-1e-7).map(t=>({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}));}
  for(let row=0;row<zs.length-1;row++)for(let col=0;col<xs.length-1;col++){
    const q=[{x:xs[col],z:zs[row]},{x:xs[col],z:zs[row+1]},{x:xs[col+1],z:zs[row+1]},{x:xs[col+1],z:zs[row]}],p=[];
    for(let i=0;i<4;i++){if(inside(q[i])){p.push(q[i]);if(Math.abs(((q[i].x-s.cx)/s.rx)**2+((q[i].z-s.cz)/s.rz)**2-1)<1e-9)edge.push(q[i]);}for(const c of crossing(q[i],q[(i+1)%4])){p.push(c);edge.push(c);}}
    if(p.length<3)continue;
-   const id=[...new Set(p.map(add))],cap=foundationCaps.get(row*(xs.length-1)+col);
+   const id=[...new Set(p.map(point=>add(point)))],cap=foundationCaps.get(row*(xs.length-1)+col);
    if(id.length===4&&q.every(inside)){const i=row*xs.length+col;gridVertices[i]=id[0];gridVertices[i+xs.length]=id[1];gridVertices[i+xs.length+1]=id[2];gridVertices[i+1]=id[3];}
    const planes=gradedCaps.get(row*(xs.length-1)+col);
    if(planes)for(const i of id)for(const level of planes)positions[i*3+1]=Math.min(positions[i*3+1],level(positions[i*3],positions[i*3+2])-clearance);
    if(cap!==undefined)for(const i of id)positions[i*3+1]=Math.min(positions[i*3+1],cap);
+   if(localArea&&id.length===4&&cap===undefined&&!planes&&q.every(inside)&&xs[col]<localArea.maxX&&xs[col+1]>localArea.minX&&zs[row]<localArea.maxZ&&zs[row+1]>localArea.minZ)eligible.set(row*xs.length+col,indices.length);
    for(let i=1;i<id.length-1;i++)if(id[0]!==id[i]&&id[i]!==id[i+1]&&id[0]!==id[i+1])indices.push(id[0],id[i],id[i+1]);
  }
- const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geo.setIndex(indices);geo.computeVertexNormals();geo.computeBoundingSphere();
+ const refined=refineTerrainCells({area:options.localDetail,xs,zs,vertices:gridVertices,positions,indices,eligible,add,sample});
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geo.setIndex(refined.indices);geo.computeVertexNormals();geo.computeBoundingSphere();
  const border=[...new Map(edge.map(p=>[`${p.x.toFixed(4)},${p.z.toFixed(4)}`,p])).values()].map(p=>({...p,y:positions[cache.get(`${p.x.toFixed(4)},${p.z.toFixed(4)}`)*3+1]})).sort((a,b)=>Math.atan2(a.z-s.cz,a.x-s.cx)-Math.atan2(b.z-s.cz,b.x-s.cx));
  let adjustedVertices=0,maximumLowering=0;for(let i=0;i<originalHeights.length;i++){const lowering=originalHeights[i]-positions[i*3+1];if(lowering>1e-8){adjustedVertices++;maximumLowering=Math.max(maximumLowering,lowering);}}
- geo.userData={coreMeshSpacingM:coreStep,outerMeshSpacingM:outerStep,sourceSampleCount:data.width*data.height,foundationAdjustment:{method:'Downward caps on shared vertices of cells intersecting a model foundation polygon; visual accommodation, not altered survey measurements.',patchCount:validPatches.length,intersectingCells:foundationCaps.size,adjustedVertices,maximumLoweringM:maximumLowering,clearanceM:clearance,groundQueryNote:'Analytical ground queries retain foundation levels. Future pedestrian collision must account for this rendered mesh accommodation and floor meshes.'}};
- const meshHeightAt=createMeshHeightSampler(Float32Array.from(xs),Float32Array.from(zs),gridVertices,geo.attributes.position.array,sample);
+ geo.userData={locallyRefinedCells:refined.detail.size,coreMeshSpacingM:coreStep,outerMeshSpacingM:outerStep,sourceSampleCount:data.width*data.height,foundationAdjustment:{method:'Downward caps on shared vertices of cells intersecting a model foundation polygon; visual accommodation, not altered survey measurements.',patchCount:validPatches.length,intersectingCells:foundationCaps.size,adjustedVertices,maximumLoweringM:maximumLowering,clearanceM:clearance,groundQueryNote:'Analytical ground queries retain foundation levels. Future pedestrian collision must account for this rendered mesh accommodation and floor meshes.'}};
+ const meshHeightAt=createMeshHeightSampler(Float32Array.from(xs),Float32Array.from(zs),gridVertices,geo.attributes.position.array,sample,refined.detail);
  return {geometry:geo,border,meshHeightAt};
 }
 export async function createTerrain({data,heightAt,surfaceHeight,renderer,patches=[],shape=terrainShape,photoUrl='./assets/data/orthophoto.jpg',meshOptions={},photoCanvas=null}){
