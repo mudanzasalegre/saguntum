@@ -3110,6 +3110,18 @@
           },
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/tres-castellets-portillo-roca-visores.webp",
+            "width": 1200,
+            "height": 788,
+            "dateLabel": "Diciembre de 2026 · comparación en la maqueta",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-tres-castellets-portillo-roca.md",
+            "alt": "Dos vistas del estudio de Tres Castellets con la roca oculta y visible. Las aristas de roca natural se adelantan a la izquierda del muro, sin ocultar el arco.",
+            "caption": "La roca se distingue de las hiladas y puede ocultarse en el estudio. No se ha medido su vuelo ni se prolonga la senda o el terreno al otro lado del portillo.",
+            "adaptation": "Cámaras fijas del estudio local; las fotos se usan como referencia y no como textura."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/tres-castellets-portillo-lectura.webp",
             "author": "Saguntum · Atlas vivo",
             "width": 1240,
@@ -3211,6 +3223,11 @@
             "label": "Foto del portillo oriental de Tres Castellets",
             "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-12.jpg",
             "note": "Galería de Ricsol, publicada en 2022. La foto no tiene fecha de toma declarada."
+          },
+          {
+            "label": "La roca a la izquierda del portillo · Toniagustí",
+            "url": "https://s2.wklcdn.com/image_203/6119967/199636719/122626979.jpg",
+            "note": "Ruta de diciembre de 2020 publicada en enero de 2025. Enlace a la foto original, no a una medición ni a un acceso habilitado."
           },
           {
             "label": "Distinguir Tres Castellets de la Conejera en el plano histórico",

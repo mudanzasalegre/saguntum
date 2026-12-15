@@ -110,3 +110,80 @@ export function portilloStudy(){
  wall.userData={physicalAccess:false,survey:false,source:'Ricsol, vista exterior y croquis; Plan Director, figura de González Simancas'};
  return wall;
 }
+
+// Ricsol and Toniagusti show exposed rock at image-left, forward of the
+// masonry. This is a local contextual fragment, not a surveyed rock cut,
+// route, physical width estimate, or continuation of the fortification.
+export function portilloRockWing(){
+ const right=[-1.32,-1.47,-1.67,-1.61,-1.81,-2.07,-1.96,-2.13,-2.27,-2.17,-2.32];
+ const y=[.11,.34,.61,.90,1.21,1.55,1.91,2.26,2.67,3.01,3.46];
+ const front=[[.76,.81],[.80,.84],[.75,.99],[.88,.89],[.82,1.06],[.72,.92],[.86,1.02],[.69,.91],[.78,1.05],[.63,.90],[.66,.86]];
+ const pos=[],colors=[];
+ const shades=['#a08061','#967758','#a78566','#987758','#aa8a6d'].map(c=>new T.Color(c));
+ function point(i,j){
+  const u=i/9,k=noise(i,j,40)-.5;
+  return [-4.18+(right[j]+4.18)*u+k*.14*Math.sin(Math.PI*u),
+   y[j]+(.16*(1-u)+.06*Math.sin(u*11+j*.7))*(j?1:.21)+k*.13,
+   .29+(front[j][0]+front[j][1]*Math.sin(u*Math.PI))*(1-u*.74)+k*.24];
+ }
+ function tri(a,b,c,row,col,t){
+  pos.push(...a,...b,...c);
+  for(const [x,y,z] of [a,b,c]){
+   const stratum=Math.sin((y+.40*x)*12.6+.58*Math.sin(x*5.2));
+   const stress=.88+.16*noise(x,y,z)+.055*stratum;
+   const shade=shades[Math.floor(noise(x,y,70)*shades.length)];
+   colors.push(shade.r*stress,shade.g*stress,shade.b*stress);
+  }
+ }
+ for(let j=0;j<y.length-1;j++){
+  for(let i=0;i<9;i++){
+   const a=point(i,j),b=point(i+1,j),c=point(i+1,j+1),d=point(i,j+1);
+   tri(a,b,c,j,i,51);tri(a,c,d,j,i,52);
+  }
+  // Close the visible receding edge. No depth is asserted beyond the cut.
+  for(const [i,n] of [[0,12],[9,16]]){
+   const a=point(i,j),b=point(i,j+1),c=[b[0]-.065,b[1],.21],d=[a[0]-.065,a[1],.21];
+   tri(a,b,c,j,n,53);tri(a,c,d,j,n,54);
+  }
+ }
+ const top=y.length-1;
+ for(let i=0;i<9;i++){
+  const a=point(i,top),b=point(i+1,top),c=[b[0],b[1]-.08,.21],d=[a[0],a[1]-.08,.21];
+  tri(a,b,c,top,i,55);tri(a,c,d,top,i,56);
+ }
+ const g=new T.BufferGeometry(),uv=[];
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+ g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
+ // Keep the principal slope irregular without making its triangulation
+ // a mosaic. Soften normals on each surface, not across the cut edges.
+ const normals=g.attributes.normal,acc=new Map(),keys=[];
+ for(let i=0;i<pos.length;i+=3){
+  const n=i/3,t=Math.floor(n/3),band=t<220?(t%22<18?'front':t%22<20?'left-cut':'right-return'):'top';
+  const [x,y,z]=pos.slice(i,i+3),key=band+':'+x+':'+y+':'+z;
+  keys.push(key);uv.push((x+z*.44)/2.1,(y+x*.20)/1.8);
+  const a=acc.get(key)||new T.Vector3();a.add(new T.Vector3(normals.getX(n),normals.getY(n),normals.getZ(n)));acc.set(key,a);
+ }
+ for(const v of acc.values())v.normalize();
+ keys.forEach((key,i)=>{
+  const v=acc.get(key);
+  const n=new T.Vector3(normals.getX(i),normals.getY(i),normals.getZ(i)).lerp(v,.83).normalize();
+  normals.setXYZ(i,n.x,n.y,n.z);
+ });
+ g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+ const can=document.createElement('canvas'),N=192;can.width=N;can.height=N;
+ const ctx=can.getContext('2d',{alpha:false}),img=ctx.createImageData(N,N);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const group=Math.floor(((y+6*Math.sin(x*.115)+5*Math.sin(x*.038)+N)%N)/24);
+  const cut=(y+6*Math.sin(x*.115)+5*Math.sin(x*.038)+N)%24;
+  const edge=Math.min(cut,24-cut)<(1.05+noise(x,group,66)*1.5);
+  const n=207+31*(noise(x,y,62)-.5)+20*(noise(Math.floor(x/4),Math.floor(y/5),63)-.5)-(edge?22:0);
+  img.data[(y*N+x)*4]=n;img.data[(y*N+x)*4+1]=n-3;
+  img.data[(y*N+x)*4+2]=n-7;img.data[(y*N+x)*4+3]=255;
+ }
+ ctx.putImageData(img,0,0);
+ const tex=new T.CanvasTexture(can);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.colorSpace=T.SRGBColorSpace;
+ const m=new T.Mesh(g,new T.MeshStandardMaterial({roughness:1,map:tex,bumpMap:tex,bumpScale:.035,vertexColors:true,side:T.DoubleSide}));
+ m.name='Afloramiento local junto al portillo; corte interpretativo';
+ m.userData={survey:false,physicalAccess:false};
+ return m;
+}

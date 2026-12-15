@@ -25,10 +25,12 @@ dt{font-weight:bold;color:#edce95}dd{margin:0;color:#e5dfcb}
 <div id="controls" hidden aria-label="Controles del estudio">
  <button type="button" data-frame="front" aria-pressed="true">Frente exterior</button>
  <button type="button" data-frame="oblique" aria-pressed="false">Vista oblicua</button>
+ <button id="rock-setting" type="button" aria-pressed="true">Mostrar roca lateral</button>
 </div>
 <div id="visor" role="img" aria-label="Alzado del portillo de Tres Castellets" hidden></div>
 <p id="reading" role="status" hidden></p>
-<img id="fallback" src="../fotos/tres-castellets-portillo-lectura.webp" width="1240" height="694" alt="Alzado y vista oblicua del frente exterior del portillo. La abertura está al lado de la parte más alta y la cresta del muro baja por tramos.">
+<img id="fallback" src="../fotos/tres-castellets-portillo-roca-visores.webp" width="1200" height="788" alt="Frente y vista oblicua con la roca que aflora al lado izquierdo del portillo, separada de las hiladas del muro.">
+<p>La roca aflora por delante del muro a la izquierda en las fotos. Es un fragmento ilustrativo: puede ocultarse para leer la fábrica, sin confundir el corte del estudio con el terreno real. <a href="../fotos/tres-castellets-portillo-lectura.webp">Ver la primera lámina del frente</a>.</p>
 <p class="muted">El croquis publicado marca varios portillos en el recinto. La foto identifica este frente como oriental, pero no permite fijar su coordenada exacta ni reconstruir la cara interior. El grosor visible en la vista oblicua es un corte gráfico. No indica que el paso sea practicable.</p>
 <p><a href="https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-12.jpg" target="_blank" rel="noopener noreferrer">Foto exterior, Ricsol</a> · <a href="https://s2.wklcdn.com/image_203/6119967/199636719/122626979.jpg" target="_blank" rel="noopener noreferrer">Detalle del frente, Toniagustí</a> · <a href="https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-11.png" target="_blank" rel="noopener noreferrer">Croquis del albácar, Ricsol</a> · <a href="https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=63" target="_blank" rel="noopener noreferrer">Plan Director, plano de González Simancas</a></p>
 </main>
@@ -36,31 +38,36 @@ dt{font-weight:bold;color:#edce95}dd{margin:0;color:#e5dfcb}
 const visor=document.querySelector('#visor'),controls=document.querySelector('#controls'),reading=document.querySelector('#reading'),fallback=document.querySelector('#fallback');
 if(new URLSearchParams(location.search).get('vista')!=='plana'){
  try{
-  const [T,{portilloStudy}]=await Promise.all([import('../../../vendor/three.module.js'),import('./tres-castellets-portillo.js')]);
+  const [T,{portilloStudy,portilloRockWing}]=await Promise.all([import('../../../vendor/three.module.js'),import('./tres-castellets-portillo.js')]);
   const r=new T.WebGLRenderer({antialias:true});
   r.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
   const scene=new T.Scene();scene.background=new T.Color('#253a3a');
   const sun=new T.DirectionalLight('#fff0d6',2.2);sun.position.set(-5,9,10);
-  scene.add(new T.HemisphereLight('#f0ead8','#433e35',2.05),sun,portilloStudy());
+  const rock=portilloRockWing(),rockButton=document.querySelector('#rock-setting');
+  scene.add(new T.HemisphereLight('#f0ead8','#433e35',2.05),sun,portilloStudy(),rock);
   const c=new T.OrthographicCamera(-7,7,5,-5,.1,65);
   const frames={
    front:{eye:[1.08,1.91,13],at:[1.08,1.91,.12],width:9.0,height:4.7,alt:'Frente del portillo y del muro escalonado.',note:'La luz del hueco es alta y estrecha. La foto de cerca permite distinguir la banda de ladrillo del arco y el remate rugoso de la coronación.'},
    oblique:{eye:[-4.9,3.55,11.8],at:[1.08,1.88,.12],width:8.6,height:4.7,alt:'Vista oblicua del frente, con el grosor de dibujo del corte.',note:'El canto sólo muestra el corte de esta lámina 3D. Las hiladas bajo el hueco no demuestran una escalera.'}
   };
-  let frame='front';
+  let frame='front',valid=true;
   const draw=()=>{
+   if(!valid || !visor.clientWidth || !visor.clientHeight)return;
    const p=frames[frame],ratio=Math.max(.2,visor.clientWidth/Math.max(1,visor.clientHeight)),dy=Math.max(p.height,p.width/ratio),dx=dy*ratio;
    Object.assign(c,{left:-dx/2,right:dx/2,top:dy/2,bottom:-dy/2});c.position.set(...p.eye);
    c.lookAt(...p.at);c.updateProjectionMatrix();
    r.setSize(visor.clientWidth,visor.clientHeight,false);r.render(scene,c);
    visor.setAttribute('aria-label',p.alt);reading.textContent=p.note;
-   for(const b of controls.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.frame===frame));
+   for(const b of controls.querySelectorAll('button[data-frame]'))b.setAttribute('aria-pressed',String(b.dataset.frame===frame));
+   rockButton.setAttribute('aria-pressed',String(rock.visible));visor.dataset.rock=String(rock.visible);
    visor.dataset.frame=frame;
   };
   visor.append(r.domElement);visor.hidden=false;controls.hidden=false;reading.hidden=false;draw();fallback.hidden=true;
   const observer=new ResizeObserver(draw);observer.observe(visor);
   controls.addEventListener('click',e=>{const f=e.target.closest('button')?.dataset.frame;if(Object.hasOwn(frames,f)){frame=f;draw();}});
-  r.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();observer.disconnect();visor.hidden=true;controls.hidden=true;reading.hidden=true;fallback.hidden=false;});
+  rockButton.addEventListener('click',()=>{rock.visible=!rock.visible;draw();});
+  r.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();valid=false;visor.hidden=true;controls.hidden=true;reading.hidden=true;fallback.hidden=false;});
+  r.domElement.addEventListener('webglcontextrestored',()=>{valid=true;visor.hidden=false;controls.hidden=false;reading.hidden=false;fallback.hidden=true;draw();});
  }catch{visor.hidden=true;controls.hidden=true;reading.hidden=true;fallback.hidden=false;}
 }
 </script>
