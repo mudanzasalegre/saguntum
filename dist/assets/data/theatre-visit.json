@@ -2763,6 +2763,20 @@
               "caption": "Se distingue el bastidor bajo la rejilla según el plano de proyecto. El tablero conserva sus peldaños, descansos y pendiente. La posición de los anclajes y la entrega al muro no son mediciones de obra."
             },
           {
+            "src": "./assets/visitas/theatre/fotos/portico-castillo-jlfilpoc-2012.webp",
+            "width": 1500,
+            "height": 1125,
+            "kind": "documentary",
+            "author": "Jl FilpoC",
+            "dateLabel": "13 de diciembre de 2012",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_desde_el_teatro_romano.jpg",
+            "alt": "Muro curvo del remate del Teatro Romano visto desde el vial superior, con juntas de piedra y grada clara al otro lado; el Castillo aparece sobre la ladera del fondo.",
+            "caption": "Desde la subida se leen las hiladas de piedra del muro curvo y se distinguen de las gradas claras y del castillo al fondo. La calzada y sus bordes corresponden a la toma de 2012, no al acabado actual.",
+            "adaptation": "Encuadre completo reducido a WebP, sin recorte ni retoque. Misma licencia."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/muro-exterior-2011-joanbanjo.webp",
             "width": 720,
             "height": 960,

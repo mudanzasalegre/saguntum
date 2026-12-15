@@ -1,0 +1,5 @@
+# Teatro Romano · El muro curvo y el vial superior en 2012
+
+La [foto desde la subida de Jl FilpoC, 13 de diciembre de 2012](https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_desde_el_teatro_romano.jpg) permite distinguir el muro curvo que da al vial, las juntas de sus hiladas y la coronación continua. Por dentro quedan las gradas claras y, al fondo, el Castillo. Se conserva el encuadre completo, reducido a WebP de 1500 × 1125, bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Complementa el [detalle exterior de Joanbanjo, 2011](https://commons.wikimedia.org/wiki/File:Detall_del_mur_exterior_del_teatre_rom%C3%A0_de_Sagunt.JPG): son vistas distintas, no dos primeros planos del mismo paño. El firme oscuro y las piezas junto a la escalera pertenecen al encuadre de 2012; no se trasladan al pavimento actual ni al Teatro anterior a 1990. La foto figura en «El remate superior y sus preguntas» en ambos visores; no se cambia la geometría, el relieve ni el recorrido.
