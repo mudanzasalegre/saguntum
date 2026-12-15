@@ -8,7 +8,7 @@ import {FORUM_ROUTE_GRAVEL,FORUM_ROUTE_GRAVEL_TINT,forumRouteGravelApplies,makeF
 import {appendTelegraphNorthSight} from './castle-telegraph-north-sight.js';
 import {telegraphFootprintFrame} from './castle-telegraph-footprint.js';
 import {TELEGRAPH_MASONRY} from './castle-telegraph-masonry.js';
-import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,appendDosMayoUpperBlocks,makeDosMayoPaleFinish} from './castle-dos-mayo-tapia-clara.js';
+import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCrownChain,dosMayoSouthCrest,appendDosMayoUpperBlocks,makeDosMayoPaleFinish} from './castle-dos-mayo-tapia-clara.js';
 import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins,appendTelegraphCordon,appendTelegraphSouthPlinth,appendTelegraphEastSkirt} from './castle-telegraph-north-lintel.js';
 import {matchMuseumAnnexWall,buildMuseumAnnexWall} from "./castle-museo-militar-anexo.js";
 import {MILITARY_MUSEUM_ID,buildMilitaryMuseumPortico} from './castle-museo-militar-portico.js';
@@ -486,7 +486,8 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   const overMuseum=southFace&&outline[i][0]>=-.27928&&outline[i][0]<=-.27874&&Math.abs(cz-museum.world(museum.length/2,7).z)<10;
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
-  wall([a,b],{height,thickness,fabric,crown,topCap:museumCrown,arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
+  const dosMayoCrest=dosMayoSouthCrest(outline[i],outline[i+1],a,b);
+  wall([a,b],{height,thickness,fabric,crown,topCap:museumCrown||dosMayoCrest,arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});

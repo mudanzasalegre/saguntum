@@ -91,3 +91,35 @@ export function makeDosMayoPaleFinish(T){
   tex.userData={originalProcedural:true,materialFamily:PALER_DOS_MAYO_TAPIA,repeatMetres:[5.5,3.1],observational:true,dimensionsMeasured:false};
   return tex;
 }
+
+// The existing blanket wall height follows interpolated ground, producing a
+// sag and then a cliff in the crown across this single restored zigzag.
+// Calibrate the silhouette only, against the continuous rim in the ICV ortho
+// and 2023 CNIG 0.5 m surface cross-sections. Values are envelope estimates;
+// the orthophoto and field photos locate the merlons, not these individual heights.
+const SOUTH_CREST=Object.freeze([
+ [-.2828586,39.6765651,165.79],
+ [-.2828545,39.6765865,167.03],
+ [-.2827018,39.6765129,167.15],
+ [-.2826439,39.6765044,167.36],
+ [-.2825553,39.6764718,167.66],
+ [-.2824521,39.6764655,167.37],
+ [-.28243,39.6764494,166.88],
+ [-.2822717,39.676388,167.53],
+ [-.2822434,39.6763732,168.43],
+ [-.2822021,39.6763688,169.29]
+].map(Object.freeze));
+// u is ordered as in the closing ring. Existing geometry is used at the
+// external seams; do not extend the profile to the upper Ciudadela or Espolón.
+export function dosMayoSouthCrest(a,b,from,to){
+ const i=SOUTH_CREST.findIndex((p,j)=>near(a,p)&&near(b,SOUTH_CREST[j+1]));
+ if(i<0)return null;
+ const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
+ if(n<.001)return null;
+ const ay=SOUTH_CREST[i][2],by=SOUTH_CREST[i+1][2],last=SOUTH_CREST.length-2;
+ return (p,raw)=>{
+  const t=Math.max(0,Math.min(1,((p.x-from.x)*dx+(p.z-from.z)*dz)/n));
+  const fade=i===0?t:i===last?1-t:1, w=fade*fade*(3-2*fade);
+  return raw+w*(ay+(by-ay)*t-raw);
+ };
+}
