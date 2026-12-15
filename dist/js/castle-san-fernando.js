@@ -143,15 +143,51 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
       report.loopholes++;
     }else report.openEmbrasures++;
   }
+  // The Ricsol approach views (56 and 74) show broad, solid steps on
+  // this short face, not a row of regularly spaced gun ports. Preserve the
+  // high open parapet further up and the low corner beyond the green door.
+  // Relative heights and step positions are visual estimates, not site levels.
+  const gateFace='san-fernando-frente-puerta-verde',gateEdge=at[4];
+  const gateSteps=[
+    [gateEdge-1.72,gateEdge-.52,6.20],
+    [gateEdge-.52,gateEdge+2.88,5.63],
+    [gateEdge+2.88,gateEdge+5.10,5.12],
+    [gateEdge+5.10,at[5],4.63]
+  ];
+  const gateStart=gateSteps[0][0],gateEnd=gateSteps.at(-1)[1];
+  function solidGateStep(u,v,topLevel){
+    const cuts=[u,...[g0,g1].filter(s=>s>u+1e-8&&s<v-1e-8),v];
+    for(let i=1;i<cuts.length;i++){
+      const a=cuts[i-1],b=cuts[i],inGate=(a+b)*.5>g0&&(a+b)*.5<g1;
+      const bottom=inGate?gateHead:(s,side,x,z)=>Math.min(heightAt(x,z),datum(s,1.4),topLevel-.175)-.35;
+      // The lime-toned repaired plane is distinct from the rougher basal stones.
+      const band=inGate?gateHead:((s,side,x,z)=>Math.min(topLevel-.25,Math.max(gateFloor+.60,heightAt(x,z)+.82)));
+      if(!inGate)slab(curtain,key(gateFace,'east-masonry'),a,b,-.15,2.8,bottom,band,.93,{batter:.25});
+      slab(curtain,key(gateFace,'east-render'),a,b,-.15,2.8,band,topLevel,.95);
+      slab(curtain,key(gateFace,'worn-ashlar'),a,b,-.172,2.823,topLevel,topLevel+.09,.84);
+    }
+  }
   for(let i=0;i<at.length-1;i++){
     const a=at[i],b=at[i+1],comp=i<11?west:south;
     const slots=i<11 && i!==10, width=i>=5&&i<=9?1.5:i<11?2.8:2.25;
     const count=Math.max(1,Math.round((b-a)/(slots?2.04:3.0)));
     const cuts=Array.from({length:count+1},(_,n)=>mix(a,b,n/count));
-    for(const edge of [g0,g1])if(edge>a&&edge<b)cuts.push(edge);
+    for(const edge of [g0,g1,gateStart,gateEnd])if(edge>a+1e-8&&edge<b-1e-8)cuts.push(edge);
     cuts.sort((a,b)=>a-b);
-    for(let n=1;n<cuts.length;n++)buildBay(cuts[n-1],cuts[n],n,i,comp,i>=3&&i<=10,width,slots);
+    // Keep the original subdivision and seed indices outside the treated face.
+    for(let n=1;n<cuts.length;n++){
+      const mid=(cuts[n-1]+cuts[n])*.5;
+      if(mid>gateStart&&mid<gateEnd)continue;
+      buildBay(cuts[n-1],cuts[n],n,i,comp,i>=3&&i<=10,width,slots);
+    }
   }
+  for(const [a,b,h] of gateSteps)solidGateStep(a,b,gateFloor+h);
+  // Only the visible outer jambs and lintel; the leaf and its opening stay put.
+  const gateMoulding=key(gateFace,'worn-ashlar');
+  for(const [a,b] of [[g0-.17,g0],[g1,g1+.17]])slab(curtain,gateMoulding,a,b,2.769,2.832,gateFloor-.035,gateHead+.112,.90);
+  slab(curtain,gateMoulding,g0-.17,g1+.17,2.769,2.832,gateHead,gateHead+.145,.91);
+  report.greenFace={start:gateStart,end:gateEnd,steps:gateSteps.map(([a,b,h])=>[a,b,gateFloor+h+.09]),closedServiceDoor:true};
+
   // A narrow stair rises against the inside of the lower west wall, as seen
   // in the inner adarve photographs. Tread count is estimated from this rise.
   const stairStart=at[10]+1.5,stairEnd=at[11]-1.5;
