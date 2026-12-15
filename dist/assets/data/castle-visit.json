@@ -263,6 +263,18 @@
             "adaptation": "Estudio local sin cotas ni recorrido. No se incorporan las fotografías como texturas."
           },
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/gobernador-lienzo-sur-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · lectura de la fotografía aérea de 2019",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/be75bcef-e0c5-40b7-a0ee-07a2003e9627/content#page=4",
+            "alt": "Lienzo sobre la ladera, con un espacio abierto y una banda clara tras él.",
+            "caption": "El recinto abierto que hay detrás del lienzo del Palacio del Gobernador no es la plaza de Armas. La franja clara se distingue en la vista aérea de 2019.",
+            "adaptation": "Estudio local sin cotas ni recorrido. No se incorpora la fotografía al modelo."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/castillo-ladera-rafesmar-2014.webp",
             "width": 1500,
             "height": 1000,
@@ -340,7 +352,8 @@
             "note": "Fotografía histórica en Wikimedia Commons. Compara los volúmenes del siglo XIX con la panorámica de 2014; no son dos tomas desde el mismo punto."
           }
         ],
-        "constructiveStudy": "./assets/visitas/castle/modelos/armas-lienzo-sur.html"
+        "constructiveStudy": "./assets/visitas/castle/modelos/armas-lienzo-sur.html",
+        "constructiveStudyLater": "./assets/visitas/castle/modelos/gobernador-lienzo-sur.html"
       }
     },
     {
