@@ -2830,6 +2830,16 @@
         "variant": "phototheque-v1",
         "archiveLinks": [
           {
+            "label": "Medidas de los vasos 1–2: camino sur y planta trapezoidal",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=25",
+            "note": "Manuel Civera, ARSE 41, p. 173 impresa. La foto de esa página muestra los Nou Pilars, no los vasos 1 y 2."
+          },
+          {
+            "label": "Medidas de los vasos 3–4: caja excavada y vaso abovedado",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=26",
+            "note": "P. 174 impresa. El vaso 3 supera 2,10 m; para el 4 se da la profundidad hasta la parte más alta de la bóveda. No son las cisternas de Els Tres Pouets."
+          },
+          {
             "label": "Baluarte desde el aire en el vuelo de RTVE de 1988 · 0:09",
             "url": "https://www.youtube.com/watch?v=O_4Gn-ZSCnI&t=9s",
             "note": "RTVE, emisión del 6 de marzo de 1988; extracto del Centro Arqueológico Saguntino. La vuelta de la cornisa y el pretil sobre el cortado identifican el saliente noreste. No permite medir las juntas ni fechar el remate arqueológico."
@@ -2856,6 +2866,18 @@
           }
         ],
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/tres-castellets-cuatro-vasos.webp",
+            "width": 1240,
+            "height": 1016,
+            "dateLabel": "Inventario de 2007 · plantas comparadas",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=25",
+            "alt": "Cuatro plantas a escala común: caja del camino al Foro, trapecio de Tres Castellets, vaso excavado estrecho y vaso a ras del suelo. La profundidad del vaso estrecho supera 2,10 m.",
+            "caption": "Los vasos 2 a 4 son de Tres Castellets; el 1 está al borde del camino sur al Foro. La planta hace visible la diferencia de anchura. En el vaso 4, los 1,57 m llegan al punto más alto de la bóveda, no a una cubierta reconstruida.",
+            "adaptation": "Dibujo original a la misma escala, a partir de las medidas de Civera. Se centra el trapecio para comparar, sin situar los vasos en el terreno."
+          },
           {
             "src": "./assets/visitas/castle/fotos/almenara-baluarte-coronacion-visores.webp",
             "width": 1200,
