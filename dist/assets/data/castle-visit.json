@@ -443,6 +443,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/museo-militar-basas-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto,_Espa%C3%B1a,_2015-01-03,_DD_12-14_HDR.JPG",
+            "alt": "Comparación de las basas del pórtico: moldura curva bajo el fuste, sobre el plinto cuadrado.",
+            "caption": "La moldura redondeada destaca sobre el plinto cuadrado. Las seis basas conservan su posición, altura y diámetro máximo en el modelo.",
+            "adaptation": "Perfil interpretativo por contraste visual; no es una sección medida."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/museo-militar-capiteles-visores.webp",
             "width": 1200,
             "height": 760,

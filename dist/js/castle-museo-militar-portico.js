@@ -266,7 +266,14 @@ export function buildMilitaryMuseumPortico({THREE,batch,keyFor,project,heightAt,
   const u=.49+(span-.98)*i/(COLUMNS-1),side=.49,p=pt(u,side);
   const Kc=K('worn-ashlar');
   boxAt('ashlar',u,side,deck+.098,.67,.196,.67,.88);
-  batch.cylinder(Kc,p.x,foot-.060,p.z,.235,.273,.12,.87,detail==='full'?16:10);
+  // The visible base in the dated oblique photos reads as a rounded
+  // moulding with a shallow neck, not a straight cone. This is a visual
+  // profile inside the previous envelope, not a measured section.
+  const baseProfile=[[0,0],[.273,0],[.273,.039],[.272,.048],[.269,.056],
+   [.263,.065],[.254,.075],[.244,.086],[.237,.097],[.235,.108],[.235,.120],[0,.120]];
+  const baseMoulding=new THREE.LatheGeometry(baseProfile.map(([r,y])=>new THREE.Vector2(r,y)),detail==='full'?16:10);
+  batch.geometry(Kc,baseMoulding,new THREE.Matrix4().makeTranslation(p.x,foot-.120,p.z),.87);
+  baseMoulding.dispose();
   const head=cap-.16,h=head-foot;
   batchMuseumShaft(THREE,batch,K(MUSEUM_SHAFT_FINISH.key),p.x,foot+h/2,p.z,.194,.233,h,detail==='full'?18:10,i);
   // The head reads as a low collar, a recess and a fuller rim below the
