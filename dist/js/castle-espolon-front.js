@@ -128,3 +128,32 @@ export function buildEspolonReturn({outline,world,batch,keyFor,heightAt,qa,stats
  qa.espolonReturn={first,last,length,stations:stations.map(({p,...q})=>q),triangles:(wall.length+foot.length+corner.length)/9,dimensions:'approximate',walkable:false};
  return [first,last];
 }
+
+// Low northern approach to the rounded nose, restricted to the mapped
+// return between the terrace corner and the previously modelled arc.
+// CNIG MDS50cm 2023 shows a low, gently rising silhouette here; the 2014
+// view from the plaza distinguishes the close smooth rim from the higher
+// crenellated runs farther east. No gates, paving or terrain are inferred.
+const NORTH_RIM=Object.freeze([
+ [-.2832726,39.6772163,157.70],
+ [-.2833146,39.6771201,163.48],
+ [-.2834082,39.6771297,163.91],
+ [-.283565,39.6771665,164.40],
+ [-.2835944,39.6771369,164.20],
+ [-.2836208,39.6770984,164.13],
+ [-.2836376,39.6771055,FRONT_CREST[0]]
+].map(Object.freeze));
+export function espolonNorthRim(a,b,from,to){
+ const i=NORTH_RIM.findIndex((p,j)=>near(a,p)&&near(b,NORTH_RIM[j+1]));
+ if(i<0)return null;
+ const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
+ if(n<.001)return null;
+ const lo=NORTH_RIM[i][2],hi=NORTH_RIM[i+1][2];
+ return (p,raw)=>{
+  const t=Math.max(0,Math.min(1,((p.x-from.x)*dx+(p.z-from.z)*dz)/n));
+  if(i!==0)return lerp(lo,hi,t);
+  // Start blending only where the rock bank joins the level terrace.
+  const blend=Math.max(0,Math.min(1,(t-.32)/.40)),w=blend*blend*(3-2*blend);
+  return lerp(raw,lerp(lo,hi,Math.min(1,t/.65)),w);
+ };
+}
