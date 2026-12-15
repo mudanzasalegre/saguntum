@@ -192,7 +192,7 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     box('panel-clay',u,1.59,.504,.62,.026,.012);
     for(let j=0;j<6;j++)box('gallery-green',u,1.46-j*.065,.504,.79-(j%3)*.08,.012,.013);
   }
-  appendAntiquariumPendantLamps({cylinder,length,depth,roofY});
+  appendAntiquariumPendantLamps({cylinder,box,length,depth,roofY});
 
   component='antiquarium-coleccion';
   const exhibits=buildAntiquariumCollection({box,solid,cylinder,length,widthAt:depth,detail,setPeriod:p=>{artifactPeriod=p;}});
