@@ -3,6 +3,11 @@ import * as T from '../../../vendor/three.module.js';
 // Pañego Lozano (ARSE 55 p.120): only the 1.00 m cantilever is dimensioned here.
 // The model interprets the shape, all other dimensions, and the framing.
 export const LANDING=Object.freeze({cantilever:1,wallFace:.72,edge:1.72,stepsIllustrative:7});
+export const LANDING_READER=Object.freeze({
+ reference:'Ayuntamiento de Sagunto · 91c_m2, publicada en mayo de 2021',
+ center:Object.freeze([-1.01,1.08,1.30]),width:.80,depth:.51,incline:-.39,
+ measured:false,physicalAccess:false
+});
 const panel=document.querySelector('#visor'),nav=document.querySelector('#views'),note=document.querySelector('#reading'),fallback=document.querySelector('#fallback');
 const show=ok=>{panel.hidden=!ok;nav.hidden=!ok;note.hidden=!ok;fallback.hidden=ok;};
 try {
@@ -94,6 +99,27 @@ try {
   for(let i=0;i<4;i++)bar(body,cage,[x-.31,.10+i*.106,z+.197],[x+.31,.10+i*.106,z+.197],.005);
   box(body,pale,x,.474,z,.65,.055,.37);
  }
+ // 91c_m2 shows an inclined green panel beside the rail before the
+ // descent. The attachment is partly hidden: this dark support is only
+ // a reading aid. No text, graphics, fixing details, or route is inferred.
+ const reader=LANDING_READER,display=new T.Group();
+ display.name='Panel inclinado verde del mirador alto · estado documentado en 2021';
+ display.position.set(...reader.center);display.rotation.x=reader.incline;body.add(display);
+ const surround=material('#555348'),title=material('#61777a'),bodyGreen=material('#91a27a');
+ const guidelines=material('#a3b18d'),sampleA=material('#b09872'),sampleB=material('#6c876f');
+ box(display,surround,0,0,0,reader.width,.040,reader.depth);
+ box(display,bodyGreen,0,.022,-.052,.765,.006,.374);
+ box(display,title,0,.023,.174,.765,.007,.123);
+ for(let i=0;i<5;i++){
+  const w=[.279,.246,.269,.210,.251][i];
+  box(display,guidelines,-.313+w*.5,.027,.07-i*.030,w,.0018,.004);
+ }
+ for(const [x,z,c,a,b] of [[.06,-.112,sampleA,.135,.115],[.224,-.120,sampleB,.113,.132]]){
+  box(display,c,x,.027,z,a,.0018,b);
+ }
+ const [rx,ry,rz]=reader.center;
+ const readerFoot=.078,readerHead=ry+.135*Math.tan(-reader.incline)-.018;
+ box(body,dark,rx-.13,(readerFoot+readerHead)/2,rz+.135,.14,readerHead-readerFoot,.055);
  const ruleX=3.34,ruleY=-.235;
  bar(measure,markMat,[ruleX,ruleY,wallFace],[ruleX,ruleY,edge],.016);
  for(const z of [wallFace,edge])
@@ -102,7 +128,8 @@ try {
  const camera=new T.OrthographicCamera(-1,1,1,-1,.1,80);
  const content={
   alta:{at:[4.9,6.2,8.2],focus:[-.1,-.38,.19],width:8.7,height:5.25,line:'Desde arriba: hormigón lavado en la meseta y en el primer tramo. Los bloques bajos junto al vial son de la intervención contemporánea.'},
-  canto:{at:[8.4,1.9,5],focus:[.64,-.42,.84],width:7.55,height:4.20,line:'Desde el lado: el canto de acero corten sobresale sobre la pared de apoyo. La regla amarilla indica el metro descrito por el arquitecto.'}
+  canto:{at:[8.4,1.9,5],focus:[.64,-.42,.84],width:7.55,height:4.20,line:'Desde el lado: el canto de acero corten sobresale sobre la pared de apoyo. La regla amarilla indica el metro descrito por el arquitecto.'},
+  panel:{at:[-3.1,3.8,-1.7],focus:[-1.05,.72,1.20],width:3.2,height:2.16,line:'Panel inclinado junto a la barandilla, visible antes de bajar en la foto municipal de 2021. Se reproduce el contraste de color sin copiar su contenido.'}
  };
  let mode='alta',valid=true;
  function render(){

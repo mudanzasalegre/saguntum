@@ -774,6 +774,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/foro-mirador-panel-2021-visores.webp",
+            "width": 1200,
+            "height": 410,
+            "dateLabel": "Mirador alto · comparación con la obra fotografiada en 2021",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Dos vistas del estudio 3D del mirador alto: junto a la escalera y la barandilla aparece un panel de lectura inclinado, verde con cabecera más oscura.",
+            "caption": "La foto municipal permite situar el panel inclinado antes de bajar. Es distinto del atril de marco azul del Foro; su contenido y su soporte exacto no se reproducen.",
+            "url": "https://aytosagunto.es/media/2ovo2yr2/91c_m2.jpg"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/foro-lleoneres-paso-bajo-visores.webp",
             "width": 1240,
             "height": 694,
