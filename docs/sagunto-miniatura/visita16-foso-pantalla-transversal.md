@@ -1,0 +1,11 @@
+# Ciudadela–Dos de Mayo: remate de los dos paños transversales
+
+En las [dos vistas tomadas hacia poniente](https://es.wikiloc.com/rutas-senderismo/sagunto-visita-interior-y-exterior-del-castillo-de-sagunto-199636701) se distinguen los dos paños que flanquean el quiebro del paso: el largo tiene dos huecos bajos y el corto alcanza el muro norte. Son referencias visuales de Toniagustí: [vista del conjunto](https://s0.wklcdn.com/image_203/6119967/199636728/122629086.jpg) y [vista desde la Ciudadela](https://s1.wklcdn.com/image_203/6119967/199636727/122628916.jpg). La ruta figura como realizada en diciembre de 2020 y se publicó en enero de 2025; no se ha verificado por separado la fecha de captura de cada foto. Las fotos no se incorporan al repositorio.
+
+La [ortofoto ICV RGB de 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) separa las huellas y el firme. El paño largo se registra de E733076/N4395378 a E733084/N4395394 y el corto de E733085/N4395397 a E733087/N4395401 (ETRS89/UTM 30N). El [MDS del CNIG de 0,5 m](https://centrodedescargas.cnig.es/CentroDescargas/novedades?codSerie=MDS50), vuelo de 2023, sitúa casi todo el remate en torno a 166,6 m. La lectura próxima a la muralla alta mezcla superficies; en ese extremo y al llegar al paso se conserva una transición. El perfil en la maqueta no equivale a un levantamiento de los sillares.
+
+El modelo ahora distingue el paño como una pantalla más continua, no como un murete que baja con el terreno. Se mantienen los dos huecos como nichos visuales cerrados, la anchura del paso, el firme, las huellas y las bases. No se toca el muro de retorno del sur ni se incorporan las escaleras del adarve norte: las fotos las muestran, pero no fijan con precisión su posición actual ni su accesibilidad.
+
+En 27 estaciones sobre la fábrica, el RMS respecto al perfil MDS pasa de 1,02 a 0,37 m en Atlas y de 0,89 a 0,35 m en Simulador. La ruta, el terreno y las mallas ajenas a esos dos paños mantienen sus verificaciones. La parada Ciudadela abre en los dos visores y en plano a 375 px (WebKit emulado para 3D, no dispositivo físico).
+
+[Comparación de la maqueta y el perfil](visita16-foso-pantalla-transversal-visores.webp). Fuentes del contraste: ICV (ortofoto) e IGN/CNIG/SCNE (alturas de PNOA), CC BY 4.0.

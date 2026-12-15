@@ -212,7 +212,21 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   // Opposite lips of the western ditch. The mapped opening remains visibly
   // open, and the inside toe follows the measured bare-earth ditch floor.
   for(const tr of ['ditchWest','ditchEast','counter']){
-    wall(traces[tr],{id:ditch,width:.85,batter:.22,worn:.20,ditchMouths:tr==='ditchWest',top:p=>grade(p)+(tr==='counter'?.86:1.22)});
+    const pts=traces[tr];
+    const top=p=>{
+      const raw=grade(p)+(tr==='counter'?.86:1.22);
+      if(tr==='counter')return raw;
+      // CNIG MDS50 (2023), along the masonry crest visible in ICV 2025.
+      // Keep the first corner isolated from the higher perimeter crest.
+      // The short fall at the open western end is transitional, not a
+      // measured step. Neither wall changes its footprint or the floor.
+      const along=dist(pts[0],p),remain=dist(pts.at(-1),p);
+      if(tr==='ditchEast')return 166.31+.33*clamp(along/3.5,0,1);
+      const f=clamp(along/2.1,0,1),w=f*f*(3-2*f);
+      const end=clamp(remain/1.30,0,1);
+      return raw+w*end*(166.59-raw);
+    };
+    wall(pts,{id:ditch,width:.85,batter:.22,worn:.20,ditchMouths:tr==='ditchWest',top});
   }
   // A few remains are only foundations; the successive cross-walls on the
   // northern terrace are distinctly unlike the high battered southern skirt.
