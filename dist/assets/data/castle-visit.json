@@ -4558,6 +4558,7 @@
       "readingMinutes": 2,
       "gallery": {
         "constructiveStudy": "./assets/visitas/castle/modelos/estudiantes-cisterna-fonda.html",
+        "constructiveStudyIntermediate": "./assets/visitas/castle/modelos/estudiantes-cisterna-central.html",
         "variant": "phototheque-v1",
         "photos": [
           {
