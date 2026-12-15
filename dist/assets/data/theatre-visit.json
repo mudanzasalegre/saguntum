@@ -427,6 +427,20 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "engraving",
+            "src": "./assets/visitas/theatre/fotos/teatro-segunda-vista-laborde-bivaldi.webp",
+            "width": 1500,
+            "height": 1156,
+            "dateLabel": "Edición 1806–1820 según BIVALDI",
+            "author": "Ligier (dibujo), Jean Baptiste Reville (grabado) · Biblioteca Valenciana Nicolau Primitiu",
+            "url": "https://bivaldi.gva.es/es/catalogo_imagenes/grupo.do?path=1010901",
+            "license": "Dominio público (PDM)",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "alt": "Grabado del Teatro de Sagunto: muros y arcos en ruinas en primer plano, camino, población e iglesia al fondo.",
+            "caption": "La segunda vista del Teatro sitúa las ruinas por delante de la población. La edición es del siglo XIX, no la vista de los años anteriores a las obras de 1990. La perspectiva no fija alturas ni el tramo exacto del camino.",
+            "adaptation": "BIVALDI, Grab/307 (1), imagen 10617990. Recorte de la estampa superior de la hoja y reducción a WebP, sin retoque. La hoja completa conserva abajo la Vista de la Ciudadela."
+          },
+          {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-huellas-grano-visores.webp",
             "width": 1240,
