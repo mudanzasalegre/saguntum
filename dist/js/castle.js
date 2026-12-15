@@ -399,6 +399,19 @@ function estudiantesNorthKink(a,b,from,to,crown){
   return raw+f*f*(3-2*f)*(target-offset-raw);
  };
 }
+// Low diagonal west of Estudiantes. Follow the measured masonry
+ // rim, keeping the outer slope and its wooded upper returns apart.
+const ESTUDIANTES_LOW_DIAGONAL=[[-0.2804002,39.6764538],[-0.2807201,39.6766425]];
+function estudiantesLowDiagonal(a,b,from,to,crown){
+ if(!samePoint(a,ESTUDIANTES_LOW_DIAGONAL[0])||!samePoint(b,ESTUDIANTES_LOW_DIAGONAL[1]))return null;
+ const dx=to.x-from.x,dz=to.z-from.z,l=Math.hypot(dx,dz),offset=crown?.height!=null?crown.height+.47:0;
+ return(p,raw)=>{
+  const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/l,0,l);
+  const target=131.05-.43*clamp((t-8)/9,0,1)+.72*clamp((t-21)/9,0,1)+.95*clamp((t-30)/3.2,0,1);
+  const f=clamp(Math.min(t/3.2,(l-t)/3.0),0,1);
+  return raw+f*f*(3-2*f)*(target-offset-raw);
+ };
+}
 function conejeraWestRim(a,b,from,to,crown){
  const i=CONEJERA_WEST_RIM.findIndex((p,j)=>j<CONEJERA_WEST_RIM.length-1&&samePoint(a,p)&&samePoint(b,CONEJERA_WEST_RIM[j+1]));
  if(i<0)return null;
@@ -759,7 +772,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   const dosMayoCrest=dosMayoSouthCrest(outline[i],outline[i+1],a,b),northRim=espolonNorthRim(outline[i],outline[i+1],a,b);
   const joinAtEnd=samePoint(outline[i+1],ESTUDIANTES_NW_KINK[1][0]),joinAtStart=samePoint(outline[i],ESTUDIANTES_NW_KINK[1][0]);
   estudiantesCornerJoint.end=joinAtEnd;estudiantesCornerJoint.start=joinAtStart;
-  wall([a,b],{height,thickness,fabric,joinEndpoint:joinAtEnd||joinAtStart?estudiantesCornerJoint:null,crown:northRim?null:crown,topCap:museumCrown||conejeraDescent(outline[i],outline[i+1],a,b,crown)||conejeraNorthPoint(outline[i],outline[i+1],a,b,crown)||governorWestReturn(outline[i],outline[i+1],a,b,crown)||armasWestLowerLink(outline[i],outline[i+1],a,b,crown)||forumNorthLowerCurtain(outline[i],outline[i+1],a,b,crown)||estudiantesWestNext(outline[i],outline[i+1],a,b,crown)||estudiantesNorthKink(outline[i],outline[i+1],a,b,crown)||conejeraWestRim(outline[i],outline[i+1],a,b,crown)||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
+  wall([a,b],{height,thickness,fabric,joinEndpoint:joinAtEnd||joinAtStart?estudiantesCornerJoint:null,crown:northRim?null:crown,topCap:museumCrown||conejeraDescent(outline[i],outline[i+1],a,b,crown)||conejeraNorthPoint(outline[i],outline[i+1],a,b,crown)||governorWestReturn(outline[i],outline[i+1],a,b,crown)||armasWestLowerLink(outline[i],outline[i+1],a,b,crown)||forumNorthLowerCurtain(outline[i],outline[i+1],a,b,crown)||estudiantesWestNext(outline[i],outline[i+1],a,b,crown)||estudiantesNorthKink(outline[i],outline[i+1],a,b,crown)||estudiantesLowDiagonal(outline[i],outline[i+1],a,b,crown)||conejeraWestRim(outline[i],outline[i+1],a,b,crown)||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
