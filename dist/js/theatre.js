@@ -1,3 +1,4 @@
+import {appendScenicPortalSteps} from './theatre-scenic-portal-steps.js';
 import {appendPorticoAxisBacking} from './theatre-portico-axis.js';
 import {westStageOpenings,appendWestStageReturn} from './theatre-west-stage-return.js';
 import {finishEastGrilleHead} from './theatre-east-grille-head.js';
@@ -204,6 +205,7 @@ const MATERIALS={
  orchestraApron:{color:'#b2aea6',roughness:1,map:'orchestraSurface'},
  concrete:{color:'#b5aa94',roughness:.97},
  scenicPlinth:SCENIC_PLINTH_FINISH,scenicPlinthLip:SCENIC_PLINTH_LIP_FINISH,
+ scenicPortalRiser:{color:'#d9cebb',roughness:.94},scenicPortalTread:{color:'#d4cbb9',roughness:.97},scenicPortalCheek:{color:'#ded5c7',roughness:.94},
  brick:{color:'#e0ceb0',roughness:.94,map:'brick'},
  roof:{color:'#b6b9b1',roughness:.72,metalness:.23},
  metal:{color:'#434c48',roughness:.65,metalness:.45},
@@ -590,7 +592,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
   }
   const doorZ=-9.4-e.r;
   b.box(K('frons-scaenae','contemporary','paving'),e.x,2.04,doorZ-.62,e.width, .22,1.5);
-  for(let step=0;step<4;step++)b.box(K('frons-scaenae','contemporary','limestone'),e.x,1.2+(step+.5)*.23,doorZ+1.3-step*.32,e.width,.23,.34);
+  (qa.rehabilitation.portalSteps??=[]).push(appendScenicPortalSteps(b,K,e.x,doorZ,e.width));
   qa.openings.push({id:'scene-door-'+e.x,kind:'scenic-door',localOrigin:[e.x,3.1,-8.95],localDirection:[0,0,-1],distance:14.4,width:e.width,height:3.5});
  }
  // The rear circulation has a continuous pale floor behind the curved wall,

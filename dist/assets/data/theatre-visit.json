@@ -3602,6 +3602,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-escalinatas-macizas-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/f2f3b23f-e716-46a6-9ea1-45e814d1d47b.jpg",
+            "alt": "Antes: peldaños aislados. Después: escalones con frentes continuos y bordes macizos.",
+            "caption": "Los peldaños de los tres vanos se apoyan en macizos claros, sin huecos bajo las huellas.",
+            "adaptation": "Encuadres fijos; sólo se enlazan las fotos originales. Las cotas del modelo se conservan."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-eje-abierto-2026-visores.webp",
             "width": 1200,
             "height": 760,
