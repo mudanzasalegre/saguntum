@@ -250,6 +250,29 @@ const EST_CENTRE_JOIN=Object.freeze([[-0.2791916,39.6764399,124.64],[-0.2791855,
  // The crest of the outer ribbon lies below the inner surface sampled by
  // wider cross sections. Align only the exposed ribbon, not the plaza.
 const ARMAS_SOUTH_CREST=Object.freeze([[-0.2769365,39.6753846,124.53],[-0.2765592,39.6754308,126.42],[-0.2765588,39.675422,126.49],[-0.2765101,39.6754266,126.52],[-0.2765132,39.6754473,126.58],[-0.2763908,39.6754731,127.2]].map(Object.freeze));
+// The east climb has two registered wall levels separated by the
+// existing return. From the 2023 MDS and the 2025 orthophoto; no
+// new street, accessible ramp or inferred opening.
+const ARMAS_EAST_RISE=Object.freeze([[-0.276074,39.6757064,134.58],[-0.2760038,39.6757239,136.78],[-0.2759683,39.6757328,136.72],[-0.2760264,39.675842,146.15],[-0.2758918,39.6758643,146.03]].map(Object.freeze));
+function armasEastRise(a,b,from,to){
+ const i=ARMAS_EAST_RISE.findIndex((p,j)=>j<ARMAS_EAST_RISE.length-1&&samePoint(a,p)&&samePoint(b,ARMAS_EAST_RISE[j+1]));
+ if(i<0)return null;
+ const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
+ if(n<.001)return null;
+ const len=Math.sqrt(n);
+ return (p,raw)=>{
+  const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
+  const controls=i===0?[[0,134.58],[.62,134.55],[1,136.78]]:
+   i===2?[[0,136.72],[.48,136.85],[.72,140.55],[.97,145.70],[1,146.15]]:
+   [[0,ARMAS_EAST_RISE[i][2]],[1,ARMAS_EAST_RISE[i+1][2]]];
+  const j=Math.max(1,controls.findIndex(([s])=>s>=t));
+  const [s,a]=controls[j-1],[e,b]=controls[j];
+  const target=a+(b-a)*(t-s)/(e-s);
+  const f=i===0?clamp(t*len/1.1,0,1):1;
+  return raw+f*f*(3-2*f)*(target-raw);
+ };
+}
+
 function armasSouthCrest(a,b,from,to){
  const i=ARMAS_SOUTH_CREST.findIndex((p,j)=>j<ARMAS_SOUTH_CREST.length-1&&samePoint(a,p)&&samePoint(b,ARMAS_SOUTH_CREST[j+1]));
  if(i<0)return null;
@@ -606,7 +629,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
   const dosMayoCrest=dosMayoSouthCrest(outline[i],outline[i+1],a,b),northRim=espolonNorthRim(outline[i],outline[i+1],a,b);
-  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
+  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});

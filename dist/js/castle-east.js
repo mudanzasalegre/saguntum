@@ -17,6 +17,25 @@ const rand=n=>{const v=Math.sin(n*127.13+43.7)*43758.5453;return v-Math.floor(v)
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const quad=(out,a,b,c,d)=>out.push(...a,...b,...c,...a,...c,...d);
 export const EAST_REPLACED_BUILDING_IDS=new Set(['733215260','733215261','733215262','733215263']);
+// South transition from the Armas return into Almenara. Current
+// wall ribbon only: geometry of the adjoining gate and terraces is unchanged.
+const ARMAS_ALMENARA_JOIN=Object.freeze([[-0.2758918,39.6758643,146.03],[-0.275901,39.6758836,146.15],[-0.2757398,39.6759193,144.34],[-0.2755658,39.6759795,144.29],[-0.2753938,39.676072,144.47],[-0.2752863,39.6761368,141.62]].map(Object.freeze));
+function armasAlmenaraCrest(a,b,from,to,original){
+ const near=(p,q)=>p&&q&&Math.hypot(p[0]-q[0],p[1]-q[1])<.0000006;
+ const i=ARMAS_ALMENARA_JOIN.findIndex((p,j)=>near(a,p)&&near(b,ARMAS_ALMENARA_JOIN[j+1]));
+ if(i<0)return original;
+ const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
+ if(n<.001)return original;
+ const len=Math.sqrt(n);
+ return p=>{
+  const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
+  const x=ARMAS_ALMENARA_JOIN[i][2],y=ARMAS_ALMENARA_JOIN[i+1][2];
+  const target=i===1?x+(y-x)*clamp((t-.75)/.25,0,1):x+(y-x)*t;
+  const f=i===4?clamp((1-t)*len/2.5,0,1):1;
+  return original(p)+f*f*(3-2*f)*(target-original(p));
+ };
+}
+
 export function isEastPerimeterSegment(a,b){const x=(a[0]+b[0])/2,z=(a[1]+b[1])/2;return x>-.27606&&z>39.67587&&z<39.67689;}
 
 export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outline,qa,stats,detail='full'}){
@@ -125,7 +144,8 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
    bastion=defensive&&f.id==='bastion-ne',northern=outline[i][1]>39.67671&&!bastion,
    deck=defensive?f.deck:ground.east.plane(mid.x,mid.z)+(northern?2.10:.85),
    top=defensive&&(f.id==='battery-n'||f.id==='battery-e')?batteryCrown(f,mid,ground):deck+(bastion?.48:northern?.47:.30),id=bastion?'bastion-ne':northern?'battery-n':defensive?f.id:'east-south-curtain';
-  const crown=p=>defensive&&(f.id==='battery-n'||f.id==='battery-e')?batteryCrown(f,p,ground):top;
+  const originalCrown=p=>defensive&&(f.id==='battery-n'||f.id==='battery-e')?batteryCrown(f,p,ground):top;
+  const crown=id==='east-south-curtain'?armasAlmenaraCrest(outline[i],outline[i+1],a,b,originalCrown):originalCrown;
   const salient=bastion?almenaraSalientFace(outline[i],outline[i+1]):0;
   section(a,b,{id,top:crown,thickness:bastion?1.35:northern?1.25:1.55,broken:!bastion&&!northern,seed:900+i,salient,
    hallSide:id==='battery-e'?almenaraHallFace(outline[i],outline[i+1]):0,hallFloor:id==='battery-e'?ground.east.plane(f.center.x,f.center.z)-.80:0});

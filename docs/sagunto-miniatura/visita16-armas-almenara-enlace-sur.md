@@ -1,0 +1,9 @@
+# Armas–Almenara: enlace del frente sur
+
+La [ortofoto ICV RGB de 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) distingue el saliente de Armas, el retorno que gana altura y la unión con la cortina meridional de Almenara. El [MDS provisional PNOA de 0,5 m](https://centrodedescargas.cnig.es/CentroDescargas/novedades?codSerie=MDS50), vuelo de 2023, confirma dos niveles de coronación en esa secuencia. El [levantamiento fotogramétrico publicado en FortMED 2020, figs. 7–9](https://riunet.upv.es/server/api/core/bitstreams/be75bcef-e0c5-40b7-a0ee-07a2003e9627/content#page=6) corrobora los cambios de silueta y la relación de la fábrica con la roca; la geometría del modelo no copia sus imágenes.
+
+Se corrigieron las aristas 182–190. El muro a la salida del flanco de Armas parte de unos 134,5 m, sube hacia el retorno alto (alrededor de 146 m) y recupera el remate inferior cerca de los 144 m al girar hacia el este. Son cotas aproximadas de la coronación de la fábrica, distintas de la rasante del patio que queda detrás y de la ladera. No se modifican las huellas, la base, los caminos, el terreno, el Palacio, ni la Puerta de Almenara; tampoco se crean almenas u otros accesos.
+
+En 54 estaciones, el RMS respecto a la banda MDS pasa de 5,80 a 1,31 m en Atlas y de 5,81 a 1,31 m en Simulador. La corrección máxima ronda los nueve metros en la parte alta del retorno que aparecía demasiado baja. Los puntos en el cambio de nivel siguen siendo aproximados. Se comprobó la parada Almenara en Atlas y Simulador, en WebKit emulado a 375 px para 3D y en plano. No se probó en teléfono físico.
+
+[Antes y después con perfil de coronación](visita16-armas-almenara-enlace-sur-visores.webp). ICV (ortofoto) e IGN/CNIG/SCNE (alturas de PNOA), CC BY 4.0.
