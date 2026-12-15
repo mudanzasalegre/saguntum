@@ -56,10 +56,19 @@ export function preReformOrchestraTexture(){
   const warmth=smooth((l+2.4)/6.7+.14*field(x,z,7,90));
   const variation=13*field(x,z,7,75)+16*field(x,z,32,89)+14*field(x,z,96,98);
   const grain=20*(hash(x,z,91)-.5);
+  // In the 1989 oblique the light transition follows the foot of the
+  // cavea, not the rectangular front of the 1970 slab. Reuse the floor's
+  // existing arc, fading into the open matte ground and toward both ends.
+  // This is a relative tonal reading, not masonry, a step, or a survey.
+  const localX=p.minX+(p.maxX-p.minX)*x/(n-1);
+  const radius=Math.hypot(localX,l),arcRadius=LEGACY_ORCHESTRA_OUTLINE[0][0];
+  const arcFade=smooth((l-.25)/1.50);
+  const margin=smooth((radius-arcRadius+.94+.08*field(x,z,24,112))/.88);
+  const edge=arcFade*margin*(.83+.34*field(x,z,35,108));
   const light=variation+grain;
-  pixels[i]=Math.round(174+15*warmth+light);
-  pixels[i+1]=Math.round(166+7*warmth+light);
-  pixels[i+2]=Math.round(147-5*warmth+light);
+  pixels[i]=Math.round(174+15*warmth+light+21*edge);
+  pixels[i+1]=Math.round(166+7*warmth+light+20*edge);
+  pixels[i+2]=Math.round(147-5*warmth+light+16*edge);
   pixels[i+3]=255;
  }
  const m=new THREE.DataTexture(pixels,n,n,THREE.RGBAFormat);
