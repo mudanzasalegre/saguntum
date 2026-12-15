@@ -3444,6 +3444,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-resto-piedra-grano-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49",
+            "alt": "Antes y después de las piedras junto al escenario anterior a la reforma: misma forma, ahora con un moteado mineral.",
+            "caption": "El acabado rugoso distingue mejor el resto de piedra del tablero liso de hormigón. Se mantiene la forma en planta, la altura y los peldaños del escenario.",
+            "adaptation": "Grano interpretativo. No es una textura fotográfica ni identifica la piedra."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-tablero-resto-piedra-visores.webp",
             "width": 1240,
             "height": 734,

@@ -9,6 +9,30 @@ export const LEGACY_STAGE_STONE=Object.freeze({
  maxRise:.79,
  surveyedHeight:false
 });
+// Independent, seamless variation for the rough stone at the edge of the
+// slab. Close archival photos resolve varied grain, not joints or a quarry.
+function legacyStageStoneFinish(){
+ const n=128,bytes=new Uint8Array(n*n*4);
+ const salt=(x,y,n)=>{
+  let h=(Math.imul(x%n+23,1597334677)^Math.imul(y%n+49,3812015801)^n)>>>0;
+  h=Math.imul(h^(h>>>16),2146121005)>>>0;return ((h^(h>>>15))>>>0)/4294967295-.5;
+ };
+ const ease=x=>x*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t;
+ const noise=(u,v,k)=>{
+  const x=Math.floor(u*k),y=Math.floor(v*k),du=ease(u*k-x),dv=ease(v*k-y);
+  return mix(mix(salt(x,y,k),salt(x+1,y,k),du),mix(salt(x,y+1,k),salt(x+1,y+1,k),du),dv);
+ };
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+  const u=i/n,v=j/n,c=Math.max(201,Math.min(255,Math.round(239+15*noise(u,v,6)+16*noise(u,v,23)+19*noise(u,v,53))));
+  bytes.set([c,c,c,255],(j*n+i)*4);
+ }
+ const t=new T.DataTexture(bytes,n,n,T.RGBAFormat);
+ t.name='Moteado mineral del resto junto al tablero';
+ t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;
+ t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;t.needsUpdate=true;
+ return t;
+}
+
 export function createLegacyStageStone(deckY){
  const {footprint:ring,maxRise}=LEGACY_STAGE_STONE;
  const g=new T.Group();
@@ -79,6 +103,7 @@ export function createLegacyStageStone(deckY){
    if(h>.49&&rand()>.24)chip(u+.06,v-.055,.095+.14*rand(),.11+.08*rand(),deckY+.31,Math.min(h-.31,.16+.18*rand()),1+Math.floor(rand()*5));
   }
  }
+ const surface=legacyStageStoneFinish();
  const colors=['#8c826d','#aea28b','#a49784','#ada491','#969083','#b4a58c'];
  for(let i=0;i<store.length;i++){
   const a=store[i];if(!a.p.length)continue;
@@ -86,7 +111,7 @@ export function createLegacyStageStone(deckY){
   geo.setAttribute('position',new T.Float32BufferAttribute(a.p,3));
   geo.setAttribute('uv',new T.Float32BufferAttribute(a.uv,2));
   geo.setAttribute('color',new T.Float32BufferAttribute(a.col,3));geo.computeVertexNormals();
-  const mat=new T.MeshStandardMaterial({color:colors[i],roughness:1,vertexColors:true,side:T.DoubleSide});
+  const mat=new T.MeshStandardMaterial({color:colors[i],roughness:1,vertexColors:true,side:T.DoubleSide,map:surface,bumpMap:surface,bumpScale:.018});
   const m=new T.Mesh(geo,mat);m.name='Restos de piedra junto al tablero · lote '+i;m.castShadow=true;m.receiveShadow=true;g.add(m);
  }
  return g;
