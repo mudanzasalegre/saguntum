@@ -1,3 +1,4 @@
+import {buildLleoneresDoor} from './foro-lleoneres-door.js';
 import * as T from '../../../vendor/three.module.js';
 import {buildLleoneresGate} from './foro-lleoneres-gate.js';
 import {buildLleoneresInterior} from './foro-lleoneres-interior.js';
@@ -103,6 +104,7 @@ export function buildLleoneres(){
  return {group,section,nearWalls,roof,roofHalf,symbols};
 }
 const captions={
+ door:'Dos fotos de 2013 muestran un hueco redondo sobre una puerta estrecha. La hoja de madera y sus pletinas se distinguen del muro. No se asigna a una de las salas ni se conoce la función del hueco.',
  low:'Paso bajo visto en una foto de 2013: curva rota a la izquierda, borde recto a la derecha y baldosas discontinuas. No se asigna a una de las cuatro salas.',
  gate:'Exterior fotografiado en 2013. Marco curvo, cinco barras altas y una que termina sobre el travesaño. El dintel se ve detrás; no se reconstruye el fondo.',
  cut:'Corte longitudinal. De oeste a este: 4,50 · 3,65 · 4,50 · 3,65 m interiores. El corte abre la vista, no abre la bóveda real.',
@@ -113,14 +115,14 @@ export function start(){
  const area=document.querySelector('#scene'),caption=document.querySelector('#caption'),fallback=document.querySelector('#fallback');
  const buttons=Array.from(document.querySelectorAll('[data-view]'));
  const unavailable=()=>{
-  document.documentElement.classList.add('missing');fallback.open=true;document.querySelector('#gate-fallback').open=true;document.querySelector('#low-fallback').open=true;
+  document.documentElement.classList.add('missing');fallback.open=true;document.querySelector('#gate-fallback').open=true;document.querySelector('#low-fallback').open=true;document.querySelector('#door-fallback').open=true;
   caption.textContent='El 3D no está disponible. Debajo tienes la planta, el corte y las vistas de detalle.';
   for(const b of buttons)b.disabled=true;
  };
  if(new URLSearchParams(location.search).get('vista')==='plano'){unavailable();return;}
  let r;try{r=new T.WebGLRenderer({antialias:true});}catch{unavailable();return;}
  r.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));area.append(r.domElement);
- const scene=new T.Scene();scene.background=new T.Color('#24373a');const m=buildLleoneres(),gate=buildLleoneresGate();const low=buildLleoneresInterior();scene.add(m.group,gate.group,low.group);
+ const scene=new T.Scene();scene.background=new T.Color('#24373a');const m=buildLleoneres(),gate=buildLleoneresGate();const low=buildLleoneresInterior(),door=buildLleoneresDoor();scene.add(m.group,gate.group,low.group,door.group);
  scene.add(new T.HemisphereLight('#fff0d6','#64524e',1.80));
  const key=new T.DirectionalLight('#fce9cc',1.45);key.position.set(1,9,10);scene.add(key);
  const roomLight=new T.PointLight('#f0d7b6',3.3,9);roomLight.position.set(rooms[0].start+1.25,1.85,.18);scene.add(roomLight);
@@ -130,15 +132,20 @@ export function start(){
   if(lost)return;
   const w=area.clientWidth,h=area.clientHeight;if(!w||!h)return;r.setSize(w,h,false);
   const zFit=DIM.width/2,aspect=w/h,span=Math.max(2.35,10.15/aspect),top=view==='plan',inside=view==='inside';
-  const lowView=view==='low';
+  const lowView=view==='low',doorView=view==='door';
   const c=inside||lowView?new T.PerspectiveCamera(70,aspect,.04,110):new T.OrthographicCamera(-aspect*span,aspect*span,span,-span,.01,110);
   m.nearWalls.visible=inside;m.roof.visible=inside;m.roofHalf.visible=view==='cut';m.symbols.visible=!inside;roomLight.visible=inside;
   const front=view==='gate';
-  m.group.visible=!front&&!lowView;gate.group.visible=front;low.group.visible=lowView;lowLight.visible=lowView;
+  m.group.visible=!front&&!lowView&&!doorView;gate.group.visible=front;low.group.visible=lowView;door.group.visible=doorView;lowLight.visible=lowView||doorView;
   if(front){
    const f=Math.max(1.32,1.12/aspect);
    c.left=-aspect*f;c.right=aspect*f;c.top=f;c.bottom=-f;c.updateProjectionMatrix();
    c.position.set(-1.22,1.47,5.7);c.lookAt(0,1.16,0);
+  }
+  else if(doorView){
+   const f=Math.max(1.43,1.33/aspect);
+   c.left=-aspect*f;c.right=aspect*f;c.top=f;c.bottom=-f;c.updateProjectionMatrix();
+   c.position.set(-.42,1.34,4.6);c.lookAt(.06,1.23,.02);
   }
   else if(lowView){
    c.fov=aspect<1?72:62;c.updateProjectionMatrix();

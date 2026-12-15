@@ -785,6 +785,18 @@
           },
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/foro-lleoneres-puerta-madera-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · lectura de dos fotografías publicadas en 2013",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://castillodesagunto.blogspot.com/2013/11/las-leoneras-una-cisterna-romana.html",
+            "alt": "Muro abovedado, pequeña abertura redonda y puerta de tablones con pletinas. El fondo no está reconstruido.",
+            "caption": "Las fotos de 2013 muestran la hoja de madera y tres pletinas, con un hueco redondo por encima. No se conoce la función del hueco ni se asigna el encuadre a una sala del plano.",
+            "adaptation": "Estudio interpretativo de la cara visible, no levantamiento ni indicación de acceso."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/foro-lleoneres-paso-bajo-visores.webp",
             "width": 1240,
             "height": 694,
