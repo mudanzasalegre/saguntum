@@ -4489,6 +4489,7 @@
       },
       "historicalGallery": {
         "variant": "phototheque-v1",
+        "constructiveStudy": "./assets/visitas/theatre/modelos/museo-huella-interior.html",
         "photos": [
           {
             "src": "./assets/visitas/theatre/fotos/aditus-oeste-arranque-preobra.webp",

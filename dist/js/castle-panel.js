@@ -68,6 +68,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
     './assets/visitas/castle/modelos/estudiantes-llavaner.html':['Explorar el Llavaner bajo las losas en 3D','Corte y cubierta del Llavaner, con el brocal y la cubeta. No es la Fonda ni se abre un paso en el mapa.'],
     './assets/visitas/castle/modelos/estudiantes-cisterna-central.html':['Leer en 3D las medidas de la cisterna central','Caja de referencia de 4,12 por 2,02 m y 3,10 m de profundidad conservada. Sin cubierta ni acceso reconstruidos.'],
     './assets/visitas/castle/modelos/estudiantes-cisterna-fonda.html':['Explorar la cisterna fonda de Estudiantes en 3D','Corte y bóveda documentados. Es un depósito distinto del Llavaner; no se abre un acceso.'],
+    './assets/visitas/theatre/modelos/museo-huella-interior.html':['Ver cómo se organizaba el antiguo museo','La cubierta y el patio documentados se comparan con el vestíbulo y la galería descritos en el archivo. No es una planta de salas.'],
     './assets/visitas/theatre/modelos/cierre-vial-preobra.html':['Ver en 3D la verja y el muro junto al vial','Vistas del cierre anterior a la reforma. Sin cotas ni recorrido.'],
     './assets/visitas/castle/modelos/telegrafo-ciudadela-linea.html':['Abrir el mapa de la línea del telégrafo','Rumbos a Almenara y a la posición propuesta de Puig. No es un recorrido ni un mapa de visibilidad.'],
     './assets/visitas/castle/modelos/foro-pino-graderio-2021.html':['Ver el graderío bajo el pino en 3D','Mirador intermedio de 2021: piedra recuperada junto a las traviesas de madera.'],
