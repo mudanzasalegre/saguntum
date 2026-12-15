@@ -65,6 +65,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
     './assets/visitas/castle/modelos/tres-castellets-portillo.html':['Ver el portillo de Tres Castellets en 3D','El hueco oriental y el remate escalonado de la foto. Estudio local, sin acceso ni coordenada comprobada.'],
     './assets/visitas/theatre/modelos/teatro-fotograma-1988.html':['Orientarse en el fotograma de 1988','Tres referencias para comparar la maqueta con la toma de septiembre: museo, tarima y cávea.'],
     './assets/visitas/castle/modelos/tres-pouets-muralla.html':['Ver la esquina de Els Tres Pouets en 3D','Dos caras del tramo ibérico fotografiado en 2019. Estudio local, sin reconstruir lo que no se ve.'],
+    './assets/visitas/castle/modelos/estudiantes-llavaner.html':['Explorar el Llavaner bajo las losas en 3D','Corte y cubierta del Llavaner, con el brocal y la cubeta. No es la Fonda ni se abre un paso en el mapa.'],
     './assets/visitas/castle/modelos/estudiantes-cisterna-central.html':['Leer en 3D las medidas de la cisterna central','Caja de referencia de 4,12 por 2,02 m y 3,10 m de profundidad conservada. Sin cubierta ni acceso reconstruidos.'],
     './assets/visitas/castle/modelos/estudiantes-cisterna-fonda.html':['Explorar la cisterna fonda de Estudiantes en 3D','Corte y bóveda documentados. Es un depósito distinto del Llavaner; no se abre un acceso.'],
     './assets/visitas/theatre/modelos/cierre-vial-preobra.html':['Ver en 3D la verja y el muro junto al vial','Vistas del cierre anterior a la reforma. Sin cotas ni recorrido.'],

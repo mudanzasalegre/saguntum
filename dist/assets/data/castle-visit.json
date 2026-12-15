@@ -4573,6 +4573,7 @@
       "gallery": {
         "constructiveStudy": "./assets/visitas/castle/modelos/estudiantes-cisterna-fonda.html",
         "constructiveStudyIntermediate": "./assets/visitas/castle/modelos/estudiantes-cisterna-central.html",
+        "constructiveStudyLater": "./assets/visitas/castle/modelos/estudiantes-llavaner.html",
         "variant": "phototheque-v1",
         "photos": [
           {
