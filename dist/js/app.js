@@ -348,7 +348,7 @@ function castlePanel(){
  for(const id of guidedIds){
   const v=guidedVisit(id),active=selected===id;document.body.classList.toggle(id+'-mode',active);
 
-  v.guide?.setState({active,stopId:v.stopId,ready:ready&&regionsBuilt.has(regionOf(byId[id])),readingMode:v.readingMode,near:closeView,detailView:active&&id==='castle'&&refectorioDetail,sectionOpen:v.sectionOpen,presentationMode:visitPresentationMode(v)});
+  v.guide?.setState({active,stopId:v.stopId,ready:ready&&regionsBuilt.has(regionOf(byId[id])),readingMode:v.readingMode,near:closeView,detailView:active&&id==='castle'&&refectorioDetail,sectionOpen:v.sectionOpen,presentationMode:visitPresentationMode(v),archiveStopId:id==='theatre'?theatreEraReturnStop:null});
   const sharedActive=guidedVisit()?.model===v.model;
   if(active||!sharedActive){v.model?.setReadingMode(active?v.readingMode:'materials');v.model?.selectFocus(active?v.stopId:null);if(!archaeologicalVisitIds.has(id))v.model?.setSection?.(active&&v.sectionOpen);}
   if(active&&v.data){const stop=v.data.stops.find(s=>s.id===v.stopId);$('scene-caption-title').textContent=stop?stop.title.toUpperCase():v.label;$('scene-caption-subtitle').textContent=id==='theatre'&&theatreEra==='historical'?'Antes de la reforma de 1990':stop?castlePeriodLabel(stop.period):v.subtitle;$('map-region-title').textContent=v.mapTitle;$('map-place-count').textContent=v.data.stops.length+' paradas · '+v.data.regions.length+(id==='castle'?' recinto':' ámbito')+(v.data.regions.length===1?'':'s');$('map-scale-label').textContent=v.scale+' m';$('map-open').setAttribute('aria-label',v.mapAria);$('minimap').setAttribute('aria-label','Plano de las paradas: '+v.label);}

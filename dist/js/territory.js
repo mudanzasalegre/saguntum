@@ -134,7 +134,7 @@ export async function openSimulator({atlasMode=false}={}){
     const albumOptions=collection==='castle'&&id==='conjunto'?{summaryLabel:CASTLE_OVERVIEW_ALBUM}:undefined;
     theatrePhotos.innerHTML=key?renderStopPhotoCollection(galleries.get(id),albumOptions):'';
     if(collection==='theatre-historical'&&id==='teatro-conjunto'){
-      theatrePhotos.insertAdjacentHTML('beforeend',renderTheatreHistoricalAlbums(theatreGuideData.stops));
+      theatrePhotos.insertAdjacentHTML('beforeend',renderTheatreHistoricalAlbums(theatreGuideData.stops,{selectedId:theatreEraReturnStop}));
     }
     theatrePhotos.hidden=!theatrePhotos.firstElementChild;
   }

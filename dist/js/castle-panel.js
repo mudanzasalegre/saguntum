@@ -122,15 +122,18 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
 
 // The older model has no walking route. Expose its stop evidence without
 // selecting a current-day stop or loading all of the images at once.
-export function renderTheatreHistoricalAlbums(stops){
+export function renderTheatreHistoricalAlbums(stops,{selectedId=null,open=false}={}){
   const options=stops.filter(s=>s.id!=='teatro-conjunto' &&
     (s.historicalGallery?.photos?.length || s.historicalGallery?.archiveLinks?.length ||
       s.historicalGallery?.exteriorStudy || s.historicalGallery?.constructiveStudy));
   if(!options.length)return '';
+  const current=options.find(s=>s.id===selectedId);
+  let gallery=current?renderStopPhotoCollection(current.historicalGallery,{summaryLabel:'Imágenes y fuentes de esta zona'}):'';
+  if(open)gallery=gallery.replace(/^<details\b/,'<details open');
   return '<div class="castle-route-note" data-theatre-archive-area><label>Archivo por zona<br>' +
     '<select data-theatre-archive-select style="max-width:100%"><option value="">Elige una zona</option>' +
-    options.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.title)+'</option>').join('') +
-    '</select></label><div data-theatre-archive-result></div></div>';
+    options.map(s=>'<option value="'+esc(s.id)+'"'+(s===current?' selected':'')+'>'+esc(s.title)+'</option>').join('') +
+    '</select></label><div data-theatre-archive-result>'+gallery+'</div></div>';
 }
 export function changeTheatreHistoricalAlbum(event,stops){
   const select=event.target;
@@ -181,6 +184,7 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
   const tabId = id => scope + '-tab-' + id, contentId = scope + '-tab-content';
   const stops = data.stops || [], regions = data.regions || [], sources = new Map((data.sources || []).map(s => [s.id, s]));
   let tab = 'visit', active = false, selected = null, ready = false, readingMode = 'materials', near = false, sectionOpen = false, complete = false, presentationMode = 'current';
+  let archiveZone=null, archiveZoneOpen=false;
   const presentationModes = (data.presentationModes || []).filter(mode => ['current','historical'].includes(mode.id));
   const visited = new Set(), validIds = new Set(stops.map(s => s.id));
   try { for (const id of JSON.parse(localStorage.getItem(storageKey) || '[]')) if (validIds.has(id)) visited.add(id); } catch {}
@@ -212,7 +216,7 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
     const overviewAlbum = scope === 'theatre' && presentationMode === 'historical'
       ? renderStopPhotoCollection(stops.find(s => s.id === 'teatro-conjunto')?.historicalGallery, {
           summaryLabel: 'Imágenes del Teatro antes de la reforma'
-        }) + renderTheatreHistoricalAlbums(stops) : scope === 'castle'
+        }) + renderTheatreHistoricalAlbums(stops,{selectedId:archiveZone,open:archiveZoneOpen}) : scope === 'castle'
       ? renderStopPhotoCollection(stops.find(s => s.id === 'conjunto')?.gallery, {summaryLabel: CASTLE_OVERVIEW_ALBUM}) : '';
     return '<div class="castle-overview"><div class="castle-visit-actions"><button class="primary-button" data-castle-start>Iniciar visita</button><button class="secondary-button" data-castle-map>' + esc(mapLabel) + '</button>'+routeLink+'</div><p>' + esc(data.introduction) + '</p>' + overviewAlbum + '<div class="castle-stats"><div><strong>' + regions.length + '</strong><span>' + esc(regionsLabel) + '</span></div><div><strong>' + stops.length + '</strong><span>paradas</span></div><div><strong>' + visited.size + '/' + stops.length + '</strong><span>exploradas</span></div></div>' +
       (complete ? '<p class="castle-complete" role="status">Has llegado al final de la visita. Puedes volver a cualquier parada o consultar la cronología.</p>' : '') +
@@ -248,6 +252,8 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
   function render() {
     element.hidden = !active; if (!active) return;
     const oldScroll = element.parentElement?.parentElement?.scrollTop || 0;
+    const priorAlbum=element.querySelector('[data-theatre-archive-result] > details');
+    if(presentationMode==='historical'&&priorAlbum)archiveZoneOpen=priorAlbum.open;
     const mode = presentationModes.find(m => m.id === presentationMode);
     const periodOnly = scope === 'theatre' && presentationMode === 'historical';
     const fallback = !ready && mode && /^\.\/assets\/data\/[a-z0-9-]+\.svg$/.test(mode.fallbackFigure || '') ?
@@ -279,7 +285,12 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
     scroller.scrollTop = Math.max(0, scroller.scrollTop + anchor.getBoundingClientRect().top - scroller.getBoundingClientRect().top - (tabs?.getBoundingClientRect().height || 44) - 16);
   }
   function choose(id) { if (validIds.has(id)) { tab = 'visit'; complete = false; onSelect(id); } }
-  if(scope==='theatre')element.addEventListener('change',event=>changeTheatreHistoricalAlbum(event,stops));
+  if(scope==='theatre')element.addEventListener('change',event=>{
+    if(!event.target.matches?.('[data-theatre-archive-select]'))return;
+    archiveZone=validIds.has(event.target.value)?event.target.value:null;
+    archiveZoneOpen=!!archiveZone;
+    changeTheatreHistoricalAlbum(event,stops);
+  });
   element.addEventListener('click', event => {
     const eraFocus=event.target.closest('button[data-era-focus]');
     if(eraFocus){onEraFocus?.(eraFocus.dataset.eraFocus);return;}
@@ -312,6 +323,10 @@ export function createMonumentVisit({element, data, monumentId='castle', monumen
   return {
     setState(next) {
       const changed = selected !== next.stopId;
+      if(scope==='theatre'&&presentationMode!==next.presentationMode){
+        archiveZone=next.presentationMode==='historical'?next.archiveStopId:null;
+        archiveZoneOpen=false;
+      }
       active = !!next.active; selected = validIds.has(next.stopId) ? next.stopId : null; ready = !!next.ready; readingMode = next.readingMode || 'materials'; near = !!next.near; sectionOpen = !!next.sectionOpen; presentationMode = next.presentationMode === 'historical' ? 'historical' : 'current';
       if (selected) { visited.add(selected); persist(); }
       if (changed) tab = 'visit';
