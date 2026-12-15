@@ -3054,6 +3054,18 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/tribunalia-paso-lateral-muro-fondo-visores.webp",
+            "width": 1200,
+            "height": 788,
+            "dateLabel": "Diciembre de 2026 · comparación en la maqueta",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt,_arc_lateral_d%27acc%C3%A9s.JPG",
+            "alt": "Al fondo del paso abovedado, en la vista anterior hay un acabado uniforme. En la nueva se distingue el pie de piedra irregular del paño alto más continuo que se ve más allá del arco.",
+            "caption": "El muro de fondo no es el cierre interior de la bóveda. En la foto de 2011 se distinguen dos acabados; el estudio permite acercarse sin abrir un recorrido.",
+            "adaptation": "Encuadres del estudio 3D, con textura sintética. Se enlaza la foto de Joanbanjo sin copiarla."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/tribunalia-gradas-escena-2015-lameiro.webp",
             "width": 1500,
             "height": 999,

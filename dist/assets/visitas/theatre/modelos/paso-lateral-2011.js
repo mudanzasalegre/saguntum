@@ -63,6 +63,54 @@ function grit(){
  map.name='Árido del paso lateral y mancha clara a ras';relief.name='Grano continuo sin marca en relieve';
  return {map,relief};
 }
+// The 2011 image shows a coarse foot below a more even upper field on
+// the small wall seen beyond the opening. The material break is a local
+// interpretation, not a phase line, survey, or a wall inside the vault.
+function endWallFinish(){
+ const W=896,H=384,canvas=document.createElement('canvas');
+ canvas.width=W;canvas.height=H;
+ const ctx=canvas.getContext('2d',{alpha:false});
+ const upper=ctx.createLinearGradient(0,0,W,H);
+ upper.addColorStop(0,'#a28b72');upper.addColorStop(.57,'#ad9173');upper.addColorStop(1,'#b09a81');
+ ctx.fillStyle=upper;ctx.fillRect(0,0,W,H);
+ const edge=x=>H*(.679+.036*Math.sin(x*.019)+.025*Math.cos(x*.037))+(rand(Math.floor(x/21)+339)-.5)*12;
+ for(let i=0;i<19000;i++){
+  const x=rand(i*3+12)*W,y=rand(i*3+51)*H;
+  const n=rand(i*3+25),dots=.6+1.5*n;
+  if(y>edge(x))continue;
+  ctx.fillStyle=n<.49?'rgba(75,58,43,.23)':'rgba(224,195,160,.27)';
+  ctx.fillRect(x,y,dots,dots*.71);
+ }
+ for(let i=0;i<560;i++){
+  const x=rand(i*3+550)*W,y=rand(i*3+675)*H,n=rand(i*3+861);
+  if(y>edge(x)-1)continue;
+  ctx.fillStyle=n<.28?'rgba(92,70,53,.28)':'rgba(214,190,160,.35)';
+  ctx.beginPath();ctx.ellipse(x,y,.76+n*3.1,.61+n*1.7,-.2,0,Math.PI*2);ctx.fill();
+ }
+ ctx.save();ctx.beginPath();ctx.moveTo(0,edge(0));
+ for(let x=0;x<=W;x+=4)ctx.lineTo(x,edge(x));
+ ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.clip();
+ ctx.fillStyle='#726251';ctx.fillRect(0,225,W,H-225);
+ for(let row=0;row<8;row++){
+  let x=-43*rand(row*12+63),i=0;
+  while(x<W){
+   const k=i++ + row*91,w=16+42*rand(k+25),y=220+row*24+12*(rand(k+36)-.5),h=14+12*rand(k+42);
+   const v=rand(k+55);ctx.fillStyle='rgb('+Math.round(143+64*v)+','+Math.round(121+66*v)+','+Math.round(101+64*v)+')';
+   ctx.beginPath();ctx.moveTo(x+2,y+h*.54);ctx.lineTo(x+w*.16,y+h*.13);ctx.lineTo(x+w*.70,y+h*.07);
+   ctx.lineTo(x+w-2,y+h*.25);ctx.lineTo(x+w*.92,y+h*.76);ctx.lineTo(x+w*.63,y+h*.96);ctx.lineTo(x+w*.20,y+h*.90);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='rgba(233,214,178,.32)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x+w*.16,y+h*.13);ctx.lineTo(x+w*.70,y+h*.07);ctx.stroke();
+   x+=w;
+  }
+ }
+ for(let i=0;i<3100;i++){
+  const x=rand(i*3+22)*W,y=240+rand(i*3+9)*(H-240),v=rand(i*3+84);
+  ctx.fillStyle=v<.5?'rgba(63,47,37,.21)':'rgba(230,216,195,.25)';ctx.fillRect(x,y,1+v*1.8,1+v);
+ }
+ ctx.restore();
+ const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
+ map.name='Paño alto relativamente continuo y piedra irregular al pie';
+ return mat('#fff',{map,bumpMap:map,bumpScale:.011,side:T.DoubleSide});
+}
 export function buildLateralPassageStudy() {
  const group=new T.Group(),bound=1.48,spring=2.40,R=1.48;
  const tex=mode=>{const map=fabric(mode);return mat('#ffffff',{side:T.DoubleSide,map,bumpMap:map,bumpScale:mode==='fine'?.025:.043});};
@@ -134,7 +182,8 @@ export function buildLateralPassageStudy() {
   box('Jamba clara en el tramo del arco',.105,2.40,.23,side*(bound-.03),1.2,-4.85,m);
   box('Pequeño resalte que marca el arranque',.17,.085,.24,side*(bound-.05),2.39,-4.85,m);
  }
- box('Muro de fondo visible por la abertura, esquemático',4.04,1.62,.24,.1,.79,-7.21,rub);
+ const end=box('Muro visible más allá del arco: paño alto y piedra al pie',4.04,1.62,.24,.1,.79,-7.21,endWallFinish());
+ end.userData={year:2011,measured:false,georeferenced:false,navigable:false};
  box('Umbral de luz no navegable',3.5,.10,2.15,0,-.053,-6.43,bright);
  // A small procedural backdrop for the glimpse outside, not mapped
  // species, tree positions or a photograph-derived texture.
@@ -158,7 +207,8 @@ export function buildLateralPassageStudy() {
 }
 const el=s=>document.querySelector(s),views={
  along:{eye:[.02,1.45,3.23],to:[-.08,1.75,-4.79],label:'A la izquierda, hiladas más gruesas y frías se encuentran en escalones con el ladrillo fino. A la derecha, los bloques son más cálidos.'},
- vault:{eye:[-.25,1.57,1.66],to:[.12,3.28,-2.14],label:'La mirada sube al intradós y a su encuentro con las dos fábricas, sin reconstruir el espesor de la bóveda.'}
+ vault:{eye:[-.25,1.57,1.66],to:[.12,3.28,-2.14],label:'La mirada sube al intradós y a su encuentro con las dos fábricas, sin reconstruir el espesor de la bóveda.'},
+ end:{eye:[-.14,1.32,-3.45],to:[.03,1.27,-7.06],label:'Más allá de la abertura, la piedra irregular del pie se distingue del paño alto, más continuo. No es el cierre de la bóveda ni una parada transitable.'}
 };
 function fallback(){
  document.documentElement.classList.add('missing');el('#fallback').open=true;el('#caption').textContent='Debajo están los dos encuadres fijos del mismo modelo.';
@@ -166,21 +216,25 @@ function fallback(){
 function start(){
  if(new URLSearchParams(location.search).get('vista')==='imagen'){fallback();return;}
  const area=el('#scene'),renderer=new T.WebGLRenderer({antialias:true});
+ let valid=true;
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
- renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();});area.append(renderer.domElement);
+ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();valid=false;fallback();});area.append(renderer.domElement);
  const sc=new T.Scene();sc.background=new T.Color('#a7b3b0');sc.add(buildLateralPassageStudy());
  let mode='along';
  function draw(){
-  const {clientWidth:w,clientHeight:h}=area;if(!w||!h)return;
+  const {clientWidth:w,clientHeight:h}=area;if(!valid||!w||!h)return;
   const {eye,to,label}=views[mode],a=w/h;
   const c=new T.PerspectiveCamera(a<1.17?68:56,a,.04,66);
   renderer.setSize(w,h,false);c.position.fromArray(eye);c.lookAt(...to);renderer.render(sc,c);
-  area.setAttribute('aria-label',label);
+  area.setAttribute('aria-label',label);area.dataset.view=mode;
  }
  for(const b of document.querySelectorAll('[data-view]')){
   b.disabled=false;
   b.addEventListener('click',()=>{mode=b.dataset.view;for(const x of document.querySelectorAll('[data-view]'))x.setAttribute('aria-pressed',String(x===b));el('#caption').textContent=views[mode].label;draw();});
  }
+ renderer.domElement.addEventListener('webglcontextrestored',()=>{
+  valid=true;document.documentElement.classList.remove('missing');el('#fallback').open=false;el('#caption').textContent=views[mode].label;draw();
+ });
  draw();new ResizeObserver(draw).observe(area);el('#fallback').open=false;
 }
 if(typeof document!=='undefined')try{start();}catch(e){fallback();}
