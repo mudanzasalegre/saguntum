@@ -1,0 +1,9 @@
+# Plaza de Armas: lienzo y retornos del frente sur
+
+Las figuras 7–9 del [levantamiento fotogramétrico de 2019, publicado en FortMED 2020](https://riunet.upv.es/server/api/core/bitstreams/be75bcef-e0c5-40b7-a0ee-07a2003e9627/content#page=6) permiten distinguir la plataforma de roca, el lienzo y los retornos bajos del frente sur. Contrastan la silueta y la relación de la fábrica con la roca, no son un modelo de cotas actuales. Para las alturas se usaron la [ortofoto ICV RGB de 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) y el [MDS provisional PNOA de 0,5 m](https://centrodedescargas.cnig.es/CentroDescargas/novedades?codSerie=MDS50), vuelo de 2023.
+
+Se ajustó la coronación de los tramos 172–176 del anillo: E733553,2/N4395273,9 a E733599,7/N4395285,3 (ETRS89 / UTM 30N). El paño largo queda alrededor de 124 m y los retornos suben a unos 126–127 m. La lectura se hace en la franja de fábrica junto al borde, no en la plataforma interior más alta. No cambian el pie del muro, el terreno, la planta de la plaza, la cisterna del Foro ni el Palacio del Gobernador. Tampoco se añaden almenas, recorridos o accesos.
+
+En 36 puntos sobre los paños, el RMS respecto a la banda MDS pasa de 5,11 a 0,67 m en Atlas y de 5,14 a 0,67 m en Simulador; dos rayos de contorno mezclan los retornos y no se usan como cota de remate. El mayor ajuste local ronda los siete metros en el retorno que la maqueta dejaba más bajo. Son valores de modelado, no un levantamiento de los sillares. Se comprobó la parada de la cisterna del Foro en Atlas y Simulador, en WebKit emulado a 375 px para 3D y en plano. No se usó teléfono físico.
+
+[Antes y después con perfil de coronación](visita16-armas-lienzo-sur-cota-visores.webp). ICV (ortofoto) e IGN/CNIG/SCNE (alturas de PNOA), CC BY 4.0. No se incorporan al repositorio las imágenes de FortMED.

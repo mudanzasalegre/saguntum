@@ -246,6 +246,30 @@ const EST_NORTH_CREST=Object.freeze([[-0.2795659,39.6763263,124.55],[-0.279875,3
 // Short connection west of the Visitor Centre terrace. The exterior
 // projections in edges 7-9 have mixed-height returns and stay untouched.
 const EST_CENTRE_JOIN=Object.freeze([[-0.2791916,39.6764399,124.64],[-0.2791855,39.6764114,124.51],[-0.2793948,39.6763386,124.12],[-0.2794758,39.6763338,124.45],[-0.2795155,39.676328,124.92]].map(Object.freeze));
+// Low masonry and bedrock terrace at the south of Plaza de Armas.
+ // The crest of the outer ribbon lies below the inner surface sampled by
+ // wider cross sections. Align only the exposed ribbon, not the plaza.
+const ARMAS_SOUTH_CREST=Object.freeze([[-0.2769365,39.6753846,124.53],[-0.2765592,39.6754308,126.42],[-0.2765588,39.675422,126.49],[-0.2765101,39.6754266,126.52],[-0.2765132,39.6754473,126.58],[-0.2763908,39.6754731,127.2]].map(Object.freeze));
+function armasSouthCrest(a,b,from,to){
+ const i=ARMAS_SOUTH_CREST.findIndex((p,j)=>j<ARMAS_SOUTH_CREST.length-1&&samePoint(a,p)&&samePoint(b,ARMAS_SOUTH_CREST[j+1]));
+ if(i<0)return null;
+ const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
+ if(n<.001)return null;
+ const len=Math.sqrt(n);
+ return (p,raw)=>{
+  const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
+  // Slightly lower exposed stretch before the rise at the small returns.
+  let along=ARMAS_SOUTH_CREST[i][2]+t*(ARMAS_SOUTH_CREST[i+1][2]-ARMAS_SOUTH_CREST[i][2]);
+  if(i===0){
+   const profile=[[0,124.53],[.18,123.78],[.70,124.08],[.90,124.48],[1,126.42]];
+   const j=Math.max(1,profile.findIndex(([s])=>s>=t));
+   const [s,a]=profile[j-1],[e,b]=profile[j]; along=a+(b-a)*(t-s)/(e-s);
+  }
+  const f=i===0?clamp(t*len/2.70,0,1):i===4?clamp((1-t)*len/3.15,0,1):1;
+  return raw+f*f*(3-2*f)*(along-raw);
+ };
+}
+
 function estudiantesNorthCrest(a,b,from,to,crown){
  const oldRun=EST_NORTH_CREST.findIndex((p,j)=>j<EST_NORTH_CREST.length-1&&samePoint(a,p)&&samePoint(b,EST_NORTH_CREST[j+1]));
  const nearCentre=oldRun<0;
@@ -582,7 +606,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
   const dosMayoCrest=dosMayoSouthCrest(outline[i],outline[i+1],a,b),northRim=espolonNorthRim(outline[i],outline[i+1],a,b);
-  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
+  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
