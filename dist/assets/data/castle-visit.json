@@ -4104,6 +4104,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/san-fernando-rampa-adarve-plano.webp",
+            "width": 1400,
+            "height": 850,
+            "dateLabel": "Ortofoto 2025 · anotación del Atlas",
+            "author": "ICV / PNOA / SCNE, CC BY 4.0; anotación de Saguntum",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-san-fernando-rampa-adarve.md",
+            "alt": "Ortofoto anotada con la rampa hacia la Ciudadela, la senda inferior y el retorno del adarve de San Fernando.",
+            "caption": "La rampa, la senda inferior y el adarve son trazas distintas. El número de peldaños de la maqueta es interpretativo."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/san-fernando-rampa-anclajes-visores.webp",
             "width": 1240,
             "height": 694,
@@ -4150,6 +4161,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "La escalera y la barandilla del baluarte occidental",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-57.jpg",
+            "note": "Ricardo / Fortificaciones de España. En el encuadre se ven peldaños, perfiles de barandilla y elementos de obra. No fija la ubicación de cada peldaño ni el estado de apertura actual."
+          },
           {
             "label": "Adarve occidental desde el interior · antes y después de la obra de 2016",
             "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=7061829",
