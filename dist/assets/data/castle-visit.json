@@ -251,6 +251,18 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/armas-lienzo-sur-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · lectura de la fotografía de 2019",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/be75bcef-e0c5-40b7-a0ee-07a2003e9627/content#page=4",
+            "alt": "Coronación desigual sobre una faja clara y una base rocosa irregular.",
+            "caption": "El frente sur de Armas muestra un paño central más bajo. La roca se distingue de la fábrica.",
+            "adaptation": "Estudio local sin cotas ni recorrido. No se incorporan las fotografías como texturas."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/castillo-ladera-rafesmar-2014.webp",
             "width": 1500,
             "height": 1000,
@@ -327,7 +339,8 @@
             "url": "https://commons.wikimedia.org/wiki/File:1870._El_castillo_visto_desde_uno_de_sus_patios.jpg",
             "note": "Fotografía histórica en Wikimedia Commons. Compara los volúmenes del siglo XIX con la panorámica de 2014; no son dos tomas desde el mismo punto."
           }
-        ]
+        ],
+        "constructiveStudy": "./assets/visitas/castle/modelos/armas-lienzo-sur.html"
       }
     },
     {
