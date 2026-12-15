@@ -2590,6 +2590,20 @@
         "variant": "phototheque-v1",
         "photos": [
           {
+            "kind": "archive",
+            "src": "./assets/visitas/theatre/fotos/preobra-vomitorio-barras-hjpd.webp",
+            "width": 1260,
+            "height": 910,
+            "dateLabel": "Mayo de 1979 · fotografías anotadas",
+            "author": "HJPD · Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto-1.jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "alt": "En la panorámica, dos barras claras inclinadas aparecen sobre un arco. Más abajo, sobre el paso curvo, hay varillas verticales y separadas. En la segunda foto se ve otro tramo oblicuo junto a una boca en sombra.",
+            "caption": "Las barras junto al vano no son las varillas del paso curvo. No está demostrado que se trate de la misma boca en las dos fotos ni que hubiera una baranda continua.",
+            "adaptation": "Recortes de Sagunto-1 y Sagunto-3, fotografías de HJPD, con puntos y pies añadidos por Saguntum · Atlas vivo. Los dos originales están enlazados en esta parada."
+          },
+          {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-paso-varillas-visores.webp",
             "width": 1200,
@@ -2639,6 +2653,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Segunda fotografía anotada: HJPD, Sagunto-3, mayo de 1979",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto-3.jpg",
+            "note": "Original vertical con dos arcos y el paso curvo. Autor HJPD, CC BY 3.0. El encuadre no asegura el punto exacto de toma."
+          },
           {
             "label": "Localizar las dos bocas a partir de la Planta 1 de Almagro",
             "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_02",
