@@ -1,0 +1,9 @@
+# Castillo, visita 16: coronación sur junto al patio del Refectorio
+
+El lienzo que bordea el patio hacia levante no tiene una altura uniforme. El extremo occidental se mantiene alto junto al retorno, baja gradualmente hacia el centro y vuelve a quebrar más adelante. La maqueta conservaba la planta, pero la altura genérica del muro ocultaba esa lectura. Se corrige el remate de cuatro tramos consecutivos, unos 28 m, sin prolongar la altura del retorno perpendicular o modificar la roca.
+
+![Antes y después con el perfil del muro sur](./visita16-refectorio-coronacion-sur-visores.webp)
+
+Las [figuras 7 y 8 del levantamiento publicado en FORTMED](https://riunet.upv.es/server/api/core/bitstreams/be75bcef-e0c5-40b7-a0ee-07a2003e9627/content#page=6) (2019) permiten distinguir las líneas en planta, la fábrica y su apoyo en la ladera. Se contrastaron además las ortofotos ICV RGB de [2021](https://terramapas.icv.gva.es/0202_2021CVAL0025?SERVICE=WMS&REQUEST=GetCapabilities), [2022](https://terramapas.icv.gva.es/0202_2022CVAL0025?SERVICE=WMS&REQUEST=GetCapabilities), [2024](https://terramapas.icv.gva.es/0202_2024CVAL0025?SERVICE=WMS&REQUEST=GetCapabilities) y [2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&REQUEST=GetCapabilities). Las cotas del modelo se ajustan contra los [modelos de superficie y terreno CNIG a 0,5 m](https://centrodedescargas.cnig.es/CentroDescargas/modelos-digitales-elevaciones), no se extraen de la imagen publicada.
+
+En 26 cortes, el error vertical RMS pasa de 3,67 a 0,27 m en Atlas y de 3,51 a 0,27 m en Simulador, con hasta 6,67 m de corrección local. Se conserva el pie del muro exterior, el patio, el retorno, la ladera y la navegación. No se reproduce un remate histórico conjetural. Validados el 3D de escritorio, el 3D móvil emulado y la alternativa en plano.

@@ -323,9 +323,24 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
  // FORTMED 2020, fig. 8 (2019 survey): uneven masonry on a broken
  // natural escarpment. Changes of crest follow the measured plan bends.
  const perimeter=southCurtain.map(ll=>project(...ll));
+ // Existing curtain next to the stone yard. Heights trace each masonry
+ // shoulder, not the higher perpendicular return at the west corner.
+ const southCrest={
+  2:[[0,150.25],[.38,149.92],[.70,149.2],[1,148.5]],
+  3:[[0,148.5],[1,148.44]],
+  4:[[0,148.44],[.53,148.44],[.79,145.82],[1,145.65]],
+  5:[[0,145.65],[.42,146.52],[.68,147.2],[1,147.39]]
+ };
  for(let i=1;i<perimeter.length;i++){
   const ledge=axis(perimeter[i-1],perimeter[i]),n=Math.ceil(ledge.length/1.65);
-  const headAt=u=>Math.max(ground(ledge.point(u,-.92)),ground(ledge.point(u,0)))+1.38+(.5+.36*Math.sin(i*2.2))+.085*Math.sin(u*1.7+i);
+  const headAt=u=>{
+   const raw=Math.max(ground(ledge.point(u,-.92)),ground(ledge.point(u,0)))+1.38+(.5+.36*Math.sin(i*2.2))+.085*Math.sin(u*1.7+i),line=southCrest[i];
+   if(!line)return raw;
+   const t=Math.max(0,Math.min(1,u/ledge.length)),j=Math.max(1,line.findIndex(([q])=>q>=t));
+   const [q0,h0]=line[j-1],[q1,h1]=line[j],target=lerp(h0,h1,(t-q0)/(q1-q0));
+   const f=Math.min(1,i===2?u/1.45:i===5?(ledge.length-u)/1.50:1);
+   return raw+f*f*(3-2*f)*(target-raw);
+  };
   for(let j=0;j<n;j++){
    const a=j*ledge.length/n,b=(j+1)*ledge.length/n;
    block(ledge,a,b,-.89,.93,cutBottom,(_,u)=>headAt(u),key('refectorio-sur','gate-stone'),.84+jitter(i*8+j)*.13,.22);
