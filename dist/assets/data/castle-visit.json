@@ -2368,6 +2368,18 @@
           },
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-lienzo-armas-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · lectura de la vista de 2020 y de la fotografía 25 de Ricsol",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-25.jpg",
+            "alt": "La roca inclinada queda bajo la fábrica clara, el paño alto rojizo y el remate con un hueco cuadrado.",
+            "caption": "Desde Armas se distinguen la roca, la fábrica clara y el paño alto. El vano cuadrado queda diferenciado de las pequeñas marcas superficiales.",
+            "adaptation": "Estudio 3D sin cotas, no se usan las fotos como textura ni se modifica el Castillo navegable."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/almenara-interior-2007-visores.webp",
             "width": 1072,
             "height": 446,
@@ -2433,7 +2445,8 @@
             "note": "Miguel Aparici. A la derecha, el vano bajo y los muros revocados del interior en 2007; a la izquierda, el exterior en 2025. No confundirlos con las tres imágenes del espacio al sur del Foro, más abajo en la página."
           }
         ],
-        "interiorStudy": "./assets/visitas/castle/modelos/almenara-interior-2007.html"
+        "interiorStudy": "./assets/visitas/castle/modelos/almenara-interior-2007.html",
+        "constructiveStudyLater": "./assets/visitas/castle/modelos/almenara-lienzo-armas.html"
       }
     },
     {
