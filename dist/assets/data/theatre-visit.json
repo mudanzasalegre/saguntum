@@ -1943,6 +1943,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-paso-varillas-visores.webp",
+            "width": 1200,
+            "height": 447,
+            "dateLabel": "Teatro anterior a la reforma · contraste con fotos de mayo de 1979",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Dos vistas iguales del graderío anterior a 1990. En la segunda se distinguen cinco varillas finas aisladas en la banda clara por encima de las gradas bajas.",
+            "caption": "Las fotos de mayo de 1979 muestran varillas cortas y separadas en el paso. La ubicación puntual es interpretativa y no se reconstruye una barandilla ni se indica un nuevo acceso.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto-3.jpg"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-huellas-grano-visores.webp",
             "width": 1240,
             "height": 798,
@@ -2573,6 +2584,17 @@
       "historicalGallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-paso-varillas-visores.webp",
+            "width": 1200,
+            "height": 447,
+            "dateLabel": "Teatro anterior a la reforma · contraste con fotos de mayo de 1979",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Dos vistas iguales del graderío anterior a 1990. En la segunda se distinguen cinco varillas finas aisladas en la banda clara por encima de las gradas bajas.",
+            "caption": "Las fotos de mayo de 1979 muestran varillas cortas y separadas en el paso. La ubicación puntual es interpretativa y no se reconstruye una barandilla ni se indica un nuevo acceso.",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto-3.jpg"
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/vomitoria-bocas-historicas-en-graderio.webp",
