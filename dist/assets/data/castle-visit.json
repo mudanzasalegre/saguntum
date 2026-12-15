@@ -3365,6 +3365,20 @@
             "adaptation": "Recorte de la versión de 3840 píxeles para mostrar la garita, conversión a WebP sin retoque. Se mantiene la licencia."
           },
           {
+            "src": "./assets/visitas/castle/fotos/san-fernando-cara-armas-2009-qoan.webp",
+            "width": 1125,
+            "height": 1500,
+            "kind": "archive",
+            "author": "Enrique Íñiguez Rodríguez (Qoan)",
+            "dateLabel": "26 de septiembre de 2009",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Castell._Porta_de_Sant_Ferran.JPG",
+            "alt": "Porta de Sant Ferran vista de plaza de Armas. Las estrechas piezas de ladrillo rodean el vano y las juntas de piedra cambian de tamaño sobre el arco.",
+            "caption": "En esta vista de cerca desde Armas se distingue la rosca de ladrillo y se ve cómo sigue por las jambas. La toma más abierta de 2014 muestra ese mismo frente junto a la garita. La fotografía de 2009 no fija el estado actual del firme ni de los bolardos.",
+            "adaptation": "Encuadre completo reducido a WebP, sin recorte ni retoque. Misma licencia."
+          },
+          {
             "src": "./assets/visitas/castle/fotos/san-fernando-cara-armas-2014.webp",
             "width": 900,
             "height": 600,

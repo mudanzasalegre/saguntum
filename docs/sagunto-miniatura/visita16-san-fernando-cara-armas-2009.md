@@ -1,0 +1,5 @@
+# Castillo · La cara de Armas de la puerta de San Fernando en 2009
+
+La [foto de Enrique Íñiguez Rodríguez (Qoan), 26 de septiembre de 2009](https://commons.wikimedia.org/wiki/File:Sagunt._Castell._Porta_de_Sant_Ferran.JPG), deja leer de cerca la rosca de ladrillo, su continuidad por las jambas y el cambio a mampostería con piedras de tamaños diversos. En la [vista más abierta de 2014](https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Porta_de_Sant_Ferran_01.jpg) se reconoce el mismo frente por la curvatura del vano y la relación con el baluarte y la garita. No son dos caras distintas ni equivalen a una comparación métrica de las juntas.
+
+La nueva copia conserva el encuadre y los créditos. Su [licencia es CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); solo se reduce y convierte a WebP. Es un contraste para la rosca ya separada en el modelo, no una prueba del firme actual, de la altura de los bolardos o de intervenciones concretas entre ambas fechas. No cambia la geometría ni los accesos del Castillo.
