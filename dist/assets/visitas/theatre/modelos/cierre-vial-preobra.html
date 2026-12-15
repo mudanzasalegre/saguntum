@@ -12,7 +12,7 @@ a{color:#b4e2d5}#visor{height:clamp(260px,52vh,500px);background:#253a3a;border:
 <main>
 <p class="muted">TEATRO ROMANO · ANTES DE LA REFORMA</p>
 <h1>El cierre junto al vial</h1>
-<p>En las fotos publicadas en 1979 se distinguen una verja entre dos pilares, un muro que sube junto a la calle y varios bloques bajos en su borde. Hacia el museo, un murete descendente cierra el otro lado de la verja. El modelo permite ver qué piezas son distintas. El poste fino del lado de la subida, visible en las dos fotos de Almagro, no se confunde con los pilares de la verja. Su reparto, cotas y colores son aproximados; no representa un itinerario.</p>
+<p>En las fotos publicadas en 1979 se distinguen una verja entre dos pilares, un muro que sube junto a la calle y varios bloques bajos en su borde. Hacia el museo, un murete descendente cierra el otro lado de la verja. El modelo permite ver qué piezas son distintas. La fábrica del paño en cuesta se distingue de las hiladas más regulares de los pilares. El poste fino del lado de la subida, visible en las dos fotos de Almagro, no se confunde con los pilares de la verja. Su reparto, cotas y colores son aproximados; no representa un itinerario.</p>
 <div id="controls" hidden aria-label="Vistas del cierre">
  <button type="button" data-frame="road" aria-pressed="true">Desde el vial</button>
  <button type="button" data-frame="high" aria-pressed="false">Vista elevada</button>
@@ -22,6 +22,7 @@ a{color:#b4e2d5}#visor{height:clamp(260px,52vh,500px);background:#253a3a;border:
 <div id="visor" role="img" aria-label="Cierre junto al vial anterior a la reforma" hidden></div>
 <p id="reading" role="status" hidden></p>
 <div id="fallback">
+<img src="../fotos/preobra-cierre-mamposteria-visores.webp" width="1200" height="788" alt="La pared en cuesta pasa de bloques rectangulares uniformes a piezas irregulares bajo el mismo remate; los pilares de la verja no cambian.">
 <img src="../fotos/preobra-cierre-poste-visores.webp" width="1200" height="788" alt="Mismas vistas con el poste oculto y visible en el lado de la subida, separado de los bloques bajos y de los pilares de la verja.">
 <img src="../fotos/preobra-cierre-vial-visores.webp" width="1240" height="680" alt="Dos vistas generales del estudio: verja con pilares, muro en pendiente y bloques bajos.">
 <img src="../fotos/preobra-cierre-retorno-museo-visores.webp" width="1240" height="694" alt="Antes y después del cierre histórico: murete descendente hacia el museo y zócalo opaco de la verja.">
@@ -88,13 +89,45 @@ try{
  const head=box(museumWall,end,3.027,.272,-.255,.27,.62,.40);head.name='Remate bajo del tramo visible';
  const wall=new T.Group();wall.name='Muro de ladera con pendiente aproximada';s.add(wall);
  const X=t=>-1.54-t*6.66,Y=t=>t*.91,Z=t=>-.03-t*.22;
- bar(wall,[X(0),.83,Z(0)],[X(1),.83+Y(1),Z(1)],.30,mortar);
- for(let row=0;row<4;row++){
-  const begin=row%2?-.028:0;
-  for(let i=0;i<15;i++){
-   const a=Math.max(0,begin+i*.071),b=Math.min(1,begin+(i+.95)*.071);if(b<=a)continue;
-   const t=(a+b)/2;
-   box(wall,stone[(i*7+row*3)%6],X(t),Y(t)+.115+row*.226,Z(t),(b-a)*6.66-.007,.218,.36-(row%2)*.013);
+ // The two angles of Almagro's plate I show irregular masonry, not
+ // a row count. Keep the wall footprint, slope, cap and joins unchanged.
+ const seed=(i)=>{const a=Math.sin(i*12.971+5.23)*43758.5453;return a-Math.floor(a);};
+ const rubble=new T.Group();rubble.name='Mampuestos irregulares interpretativos';wall.add(rubble);
+ const substrate=new T.Group();substrate.name='Soporte del paño, detrás de la piedra';wall.add(substrate);
+ function ruinQuad(a,b,c,d,material,group){
+  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([...a,...b,...c,...a,...c,...d],3));
+  g.computeVertexNormals();material.side=T.DoubleSide;const piece=new T.Mesh(g,material);group.add(piece);
+ }
+ const depth=.116, rubbleStone=stone.map(m=>{const c=m.clone();c.side=T.DoubleSide;return c;});
+ for(const z of [-depth,depth]){
+  const a=[X(0),Y(0)+.015,Z(0)+z],b=[X(1),Y(1)+.015,Z(1)+z];
+  ruinQuad(a,b,[b[0],b[1]+.89,b[2]],[a[0],a[1]+.89,a[2]],mortar,substrate);
+ }
+ ruinQuad([X(0),Y(0),Z(0)+depth],[X(0),Y(0),Z(0)-depth],[X(0),Y(0)+.89,Z(0)-depth],[X(0),Y(0)+.89,Z(0)+depth],mortar,substrate);
+ ruinQuad([X(1),Y(1),Z(1)+depth],[X(1),Y(1),Z(1)-depth],[X(1),Y(1)+.89,Z(1)-depth],[X(1),Y(1)+.89,Z(1)+depth],mortar,substrate);
+ const trace=(row,t)=>row*.176+.042*Math.sin(t*35+row*2.14)+.020*Math.sin(t*73-row*2.34);
+ for(const side of [-1,1])for(let row=0;row<5;row++){
+  let a=0,i=0;
+  while(a<.99999){
+   const k=i++ +101*row+(side+1)*177,b=Math.min(1,a+.026+.052*seed(k+19)),t=(a+b)*.5;
+   const lo=Math.max(.018,trace(row,t)),hi=Math.min(.906,trace(row+1,t));
+   if(b-a>.010&&hi-lo>.066){
+    const u=a+.0015,v=b-.0015,h=hi-lo,w=v-u,cm=(u+v)*.5;
+    const ring=[[u,lo+h*.23],[u+w*.20,lo],[u+w*.77,lo+h*.055],[v,lo+h*.23],[v-w*.035,hi-h*.29],[u+w*.67,hi],[u+w*.20,hi-h*.08],[u+w*.035,hi-h*.30]];
+    const corner=(point,scale,z)=>{
+     const x=cm+(point[0]-cm)*scale,y=(lo+hi)*.5+(point[1]-(lo+hi)*.5)*scale;
+     return [X(x),Y(x)+y,Z(x)+side*z];
+    };
+    const face=.142+.034*seed(k+51),points=[];
+    for(let n=0;n<ring.length;n++){
+     const m=(n+1)%ring.length,back=corner(ring[n],1,.111),bnext=corner(ring[m],1,.111),f=corner(ring[n],.81,face),fn=corner(ring[m],.81,face);
+     points.push(...back,...bnext,...fn,...back,...fn,...f,...corner([cm,(lo+hi)*.5],1,face+.002),...f,...fn);
+    }
+    const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(points,3));g.computeVertexNormals();
+    const m=rubbleStone[(Math.floor(seed(k+7)*6)+1)%6];
+    rubble.add(new T.Mesh(g,m));
+   }
+   a=b;
   }
  }
  bar(wall,[X(0),.986,Z(0)],[X(1),.986+Y(1),Z(1)],.38,cap);

@@ -516,6 +516,18 @@
           },
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-cierre-mamposteria-visores.webp",
+            "width": 1200,
+            "height": 788,
+            "dateLabel": "Diciembre de 2026 · comparación en la maqueta histórica",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=16",
+            "alt": "La pared en cuesta pasa de bloques rectangulares uniformes a mampuestos irregulares bajo el mismo remate. Se conservan el poste y los pilares de la verja.",
+            "caption": "Las fotos distinguen la mampostería irregular del muro de subida de los pilares más regulares. El estudio conserva remate y pendiente; no identifica cada piedra.",
+            "adaptation": "Encuadres fijos del estudio, sin copiar imágenes de archivo ni trasladar el acabado al terreno navegable."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-cierre-poste-visores.webp",
             "width": 1200,
             "height": 788,
