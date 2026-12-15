@@ -481,8 +481,17 @@ function conejeraArmasTurn(a,b,from,to){
   if(i===1)return 131.55+.10*t+.23*Math.sin(Math.PI*t);
   if(i===2)return 131.65-1.24*t;
   const before=prior?prior(p,raw):raw;
-  const f=i===0?clamp((t-.856)/.144,0,1):clamp(1-t/.24,0,1);
-  return before+f*f*(3-2*f)*((i===0?131.55:130.41)-before);
+  if(i===3){
+   // Compare the narrow outer band, leaving the gate-side end and higher
+   // disconnected interior surfaces untouched.
+   const transition=clamp(1-t/.24,0,1);
+   const join=before+transition*transition*(3-2*transition)*(130.41-before);
+   const pick=clamp(Math.min((t-.135)/.135,(1-t)/.125),0,1);
+   const crest=129.30+.13*Math.sin(Math.PI*clamp((t-.24)/.66,0,1));
+   return join+pick*pick*(3-2*pick)*(crest-join);
+  }
+  const f=clamp((t-.856)/.144,0,1);
+  return before+f*f*(3-2*f)*(131.55-before);
  };
 }
 function conejeraWestRim(a,b,from,to,crown){
