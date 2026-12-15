@@ -80,6 +80,7 @@ export function renderStopPhotoCollection(gallery, {summaryLabel} = {}) {
     './assets/visitas/theatre/modelos/postcenio-perfil38.html':['Ver las tres fábricas del postcenio en 3D','Perfil de 80 cm con una vista frontal y otra oblicua; posición exacta no confirmada.'],
     './assets/visitas/theatre/modelos/ima-cavea-seccion-1996.html':['Comparar dos gradas medidas en 3D','Perfiles P200 y P100, con un detalle separado de la losa y su apoyo.'],
     './assets/visitas/theatre/modelos/malla-azul-graderio.html':['Ver la malla azul del graderío en 3D','Hebras que asoman entre las piedras y un corte de lectura, sin localizar la junta en el graderío.'],
+    './assets/visitas/theatre/modelos/reja-tipo-c-1978.html':['Comparar la reja de 1978 con la foto de 2020','Aspas abajo y radios arriba. Una comparación del motivo, no una fecha de instalación.'],
     './assets/visitas/theatre/modelos/galeria-malla-2026.html':['Mirar la galería, la red y la luz en 3D','Tres encuadres de la galería fotografiada en 2026. Puedes ocultar la red para leer la bóveda; no es un recorrido.'],
     './assets/visitas/castle/modelos/ciudadela-almacen-interior.html':['Ver un almacén de la Ciudadela por dentro','La bóveda revocada, el testero y una pieza aislada. No se identifica una de las dos puertas ni se abre un paso.'],
     './assets/visitas/castle/modelos/dos-mayo-cisterna-roca.html':['Ver la cisterna de Dos de Mayo excavada en la roca','Medidas del inventario, capa de cal y corte sin fondo. No se sitúa la boca en el mapa.']

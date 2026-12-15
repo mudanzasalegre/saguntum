@@ -2861,6 +2861,7 @@
       "fitBounds": false,
       "gallery": {
         "variant": "phototheque-v1",
+        "constructiveStudyLater": "./assets/visitas/theatre/modelos/reja-tipo-c-1978.html",
         "photos": [
             {
               "kind": "diagram",
@@ -2936,6 +2937,20 @@
             "adaptation": "Modelo interpretativo original. El arco da escala; ni el espesor de las barras ni el anclaje se han medido sobre el terreno."
           },
           {
+            "kind": "documental",
+            "src": "./assets/visitas/theatre/fotos/reja-tipo-c-1978-visores.webp",
+            "width": 1200,
+            "height": 800,
+            "dateLabel": "Proyecto de junio de 1978 · contraste con fotografía del 25 de febrero de 2020",
+            "author": "Pieter van Everdingen / Wikimedia Commons · comparación de Saguntum",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunto_-_Roman_Theatre_-_Iron_Fence_-_20200225_PvE_(Q3896297).jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "alt": "En el esquema de la reja C y en la foto de 2020 se ven seis columnas y seis filas de aspas bajo el remate de radios.",
+            "caption": "El tipo C de 1978 y la reja fotografiada en 2020 comparten seis calles de aspas y el abanico con aros. La coincidencia no fecha la instalación ni confirma su estado tras 2026.",
+            "adaptation": "Recorte de la foto de 2020 con un esquema propio, convertido a WebP. Misma licencia. No reproduce el plano de Almagro."
+          },
+          {
             "src": "./assets/visitas/theatre/fotos/reja-abanico-2020-pve.webp",
             "width": 653,
             "height": 960,
@@ -2951,6 +2966,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Tipos de rejas de cierre y barandilla · Almagro, junio de 1978",
+            "url": "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_16",
+            "note": "El tipo C comparte seis calles de aspas y el remate radial con la foto de 2020. El dibujo no acredita su instalación en ese año ni su estado actual."
+          },
             {
               "label": "Sección A–A del Teatro · Grassi y Portaceli",
               "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/0d2a4681-3313-4885-ad39-868d40f557e6.jpg",
