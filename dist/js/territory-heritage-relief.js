@@ -16,6 +16,10 @@ export function territorialWindow(cut,frame){
 }
 
 export function reliefDelta(p,x,z){
+ if(p.supplemental?.length)return reliefGridDelta(p,x,z)+p.supplemental.reduce((y,r)=>y+reliefGridDelta(r,x,z),0);
+ return reliefGridDelta(p,x,z);
+}
+function reliefGridDelta(p,x,z){
  if(!p.bounds)return 0;
  const [l,t,r,b]=p.bounds;
  if(x<l||x>r||z<t||z>b)return 0;
@@ -70,7 +74,21 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
   const x=bounds[0]+(bounds[2]-bounds[0])*i/(width-1),z=bounds[1]+(bounds[3]-bounds[1])*j/(height-1);
   const raw=heightAt(x,z),lx=((x-frame.tx)*frame.d-(z-frame.tz)*frame.b)/det,lz=((z-frame.tz)*frame.a-(x-frame.tx)*frame.c)/det;
   const ground=theatre?theatre(lx,lz,raw):adjust(lx,lz);
-  delta[j*width+i]=(castle?castle.surfaceHeight(lx,lz,ground):forumSurface?forumSurface(lx,lz,ground):ground)-raw;
+  delta[j*width+i]=(castle?(castle.baseSurface??castle.surfaceHeight)(lx,lz,ground):forumSurface?forumSurface(lx,lz,ground):ground)-raw;
  }
- return {cuts,triangleCuts,bounds,width,height,delta};
+ const espolon=castle?.espolon;
+ const supplemental=[];
+ if(espolon){
+  const q=espolon.bounds,points=[frame.world(q.minX,q.minZ),frame.world(q.maxX,q.minZ),frame.world(q.minX,q.maxZ),frame.world(q.maxX,q.maxZ)];
+  const limits=[Math.floor(Math.min(...points.map(p=>p.x)))-2,Math.floor(Math.min(...points.map(p=>p.z)))-2,
+   Math.ceil(Math.max(...points.map(p=>p.x)))+2,Math.ceil(Math.max(...points.map(p=>p.z)))+2];
+  const [l,t,r,b]=limits,w=r-l+1,h=b-t+1,heights=new Float32Array(w*h);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+   const x=l+i,z=t+j,lx=((x-frame.tx)*frame.d-(z-frame.tz)*frame.b)/det,lz=((z-frame.tz)*frame.a-(x-frame.tx)*frame.c)/det;
+   const raw=heightAt(x,z);
+   heights[j*w+i]=espolon.grade(lx,lz,raw)-raw;
+  }
+  supplemental.push({bounds:limits,width:w,height:h,delta:heights});
+ }
+ return {cuts,triangleCuts,bounds,width,height,delta,...(supplemental.length?{supplemental}:{})};
 }

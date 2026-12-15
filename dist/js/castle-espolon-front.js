@@ -1,5 +1,18 @@
 // Only the photographed round nose at the western end of Dos de Mayo.
 export const ESPOLON_REGISTER = Object.freeze([[-0.2836208,39.6770984],[-0.2836376,39.6771055],[-0.2836539,39.6771085],[-0.2836829,39.6771052],[-0.2836949,39.6770922],[-0.2836964,39.6770713],[-0.28369,39.6770533],[-0.2836793,39.6770394],[-0.2836687,39.6770333],[-0.283686,39.677023]].map(Object.freeze));
+
+// Profile readings supported by the 1 m ICV pair and the outside photograph.
+// Decimetre controls are modelling estimates, not masonry survey elevations.
+// Rounded front and angular return share their hinge. Trim to the neighbouring run.
+const FRONT_CREST=[164.0,164.0,164.2,164.4,164.45,164.4,164.28,164.22];
+const ANGLE_CREST=[164.22,164.15,164.25,164.55,165.0,163.6];
+export function espolonCrestAtSeam(range,index){
+ if(!range)return null;
+ if(index===range[0])return FRONT_CREST[0];
+ if(index===range[1])return ANGLE_CREST.at(-1);
+ return null;
+}
+
 const THICKNESS=2.9,H=(x,z)=>Math.hypot(x,z);
 const lerp=(a,b,t)=>a+(b-a)*t;
 const near=(a,b)=>a&&b&&Math.hypot(a[0]-b[0],a[1]-b[1])<.00000045;
@@ -22,12 +35,8 @@ export function buildEspolonFront({outline,world,batch,keyFor,heightAt,qa,stats,
  const pre=side(world[first-1],rail[0]),post=side(rail.at(-1),world[last+1]);
  const field=(p,n,k)=>heightAt(p.x+n.x*k,p.z+n.z*k);
  const triple=(p,n)=>[field(p,n,-THICKNESS*.6),field(p,n,0),field(p,n,THICKNESS*.6)];
- const seam=(p,n,i,step)=>{
-  const h=triple(p,n),north=n.z<-.34,height=north?4.25:4.85;
-  const weather=north?Math.min(.32,height*.08):Math.min(1.12,height*.32);
-  return {bottom:Math.min(...h)-.35,top:Math.max(...h)+height+(noise(400+i*13+step)-.5)*weather};
- };
- const l=seam(rail[0],pre,first-1,Math.ceil(pre.len/1.8)),r=seam(rail.at(-1),post,last,0);
+ const seam=(p,n)=>({bottom:Math.min(...triple(p,n))-.35});
+ const l=seam(rail[0],pre),r=seam(rail.at(-1),post);
  const chain=[0];for(const n of normals)chain.push(chain.at(-1)+n.len);
  const length=chain.at(-1);
  const section=rail.map((p,i)=>{
@@ -36,7 +45,7 @@ export function buildEspolonFront({outline,world,batch,keyFor,heightAt,qa,stats,
   const n=i===0?pre:i===rail.length-1?post:{x:(before.x+after.x)/denom,z:(before.z+after.z)/denom};
   const u=chain[i]/length,q=Math.sin(Math.PI*u);
   const bodyBottom=edge?(i===0?l:r).bottom:Math.min(...triple(p,n))-.35;
-  const top=edge?(i===0?l:r).top:lerp(l.top,r.top,u)+.13*Math.sin(u*3.1)*q;
+  const top=FRONT_CREST[i];
   const outside=(k,y)=>[p.x+n.x*k,y,p.z+n.z*k];
   const baseWidth=THICKNESS*.57,topWidth=THICKNESS*.5;
   const head=outside(topWidth,top),inHead=outside(-topWidth,top),inFoot=outside(-baseWidth,bodyBottom);
@@ -79,7 +88,6 @@ export function buildEspolonReturn({outline,world,batch,keyFor,heightAt,qa,stats
  const normals=nodes.slice(1).map((b,i)=>side(nodes[i],b)),out=side(nodes.at(-1),world[last+1]);
  const field=(p,n,k)=>heightAt(p.x+n.x*k,p.z+n.z*k);
  const triple=(p,n)=>[field(p,n,-THICKNESS*.6),field(p,n,0),field(p,n,THICKNESS*.6)];
- const topAt=(p,n,bump=0)=>Math.max(...triple(p,n))+(n.z<-.34?4.25:4.85)+bump;
  const sectionAt=(p,n,top,flare,seam=false)=>{
   const base=Math.min(...triple(p,n))-.35,w=THICKNESS*.57,tw=THICKNESS*.5;
   const to=(k,y)=>[p.x+n.x*k,y,p.z+n.z*k];
@@ -88,13 +96,13 @@ export function buildEspolonReturn({outline,world,batch,keyFor,heightAt,qa,stats
    shoulder:to(seam?lerp(w,tw,.32):w*.97,seam?lerp(base,top,.32):Math.min(top-1.10,base+1.66)),p};
  };
  const seam0={...qa.espolonFront.stations.at(-1),p:nodes[0]};
- const seam1=sectionAt(nodes.at(-1),out,topAt(nodes.at(-1),out,(noise(400+last*13)-.5)*(out.z<-.34?.32:1.12)),0,true);
+ const seam1=sectionAt(nodes.at(-1),out,ANGLE_CREST.at(-1),0,true);
  const cornerTop=[seam0.head[1],null,null,null,null,seam1.head[1]];
  const cornerSections=nodes.map((p,i)=>{
   if(i===0)return seam0;if(i===nodes.length-1)return seam1;
   const a=normals[i-1],b=normals[i],f=Math.max(1.05,1+a.x*b.x+a.z*b.z);
   const n={x:(a.x+b.x)/f,z:(a.z+b.z)/f};
-  const t=cornerTop[i]=topAt(p,n,i===3?.24:.04);
+  const t=cornerTop[i]=ANGLE_CREST[i];
   return sectionAt(p,n,t,[0,.36,.53,.45,.17,0][i]);
  });
  const wall=[],foot=[],corner=[],stations=[cornerSections[0]];let length=0;

@@ -160,7 +160,8 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   chooseLights();
   onChange();
  }
- function needsNative(id){return requestedStop?.model===id||nearNative.has(id)||!!inventory.records[id]?.scene;}
+ // Use the same terrace and foundation profile at every local level of Castle detail.
+ function needsNative(id){return id==='castle'||requestedStop?.model===id||nearNative.has(id)||!!inventory.records[id]?.scene;}
  function missing(id){return !loaded.has(id)||(needsNative(id)&&!loaded.get(id).setVisitStop);}
  function showStop(id,item){
   if(requestedStop?.model===id){
@@ -301,8 +302,8 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   theatreGroundContains(x,z){return theatreEarlierMode()&&theatreEarlier.ground.contains(x,z);},
   get relief(){
    if(!root.visible)return [];
-   if(!theatreEarlier)return [...loaded.values()].map(item=>item.relief);
-   return [...loaded].filter(([id])=>id!=='theatre').map(([,item])=>item.relief).concat(theatreEarlier.ground.relief);
+   if(!theatreEarlier)return [...loaded.values()].flatMap(({relief})=>[relief,...(relief.supplemental||[])]);
+   return [...loaded].filter(([id])=>id!=='theatre').flatMap(([,item])=>[item.relief,...(item.relief.supplemental||[])]).concat(theatreEarlier.ground.relief);
   },
   get walkBarriers(){return walkingBarriers();},
   prepareDestination(place){

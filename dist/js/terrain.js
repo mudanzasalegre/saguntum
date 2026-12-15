@@ -36,25 +36,30 @@ function createMeshHeightSampler(xs,zs,vertices,positions,fallback,detail){
 // Subdivide only selected coarse terrain cells. At an unrefined neighbour the
 // new edge vertices stay on the original straight edge, so there is no crack
 // or shift of the city grid. Geometry and height queries share the same split.
-function refineTerrainCells({area,xs,zs,vertices,positions,indices,eligible,add,sample}){
+function refineTerrainCells({areas,xs,zs,vertices,positions,indices,eligible,add,sample}){
  const detail=new Map(),width=xs.length;
- if(!area)return {detail,indices};
+ if(!areas.length)return {detail,indices};
  const marked=new Map();
- for(const [key,offset] of eligible){
+ for(const [key,{offset,area}] of eligible){
   const row=Math.floor(key/width),col=key%width;
   if(xs[col]>=area.maxX||xs[col+1]<=area.minX||zs[row]>=area.maxZ||zs[row+1]<=area.minZ)continue;
   const span=Math.max(xs[col+1]-xs[col],zs[row+1]-zs[row]);
-  if(span>area.step+1e-6)marked.set(key,{offset,nx:Math.ceil((xs[col+1]-xs[col])/area.step),nz:Math.ceil((zs[row+1]-zs[row])/area.step)});
+  if(span>area.step+1e-6)marked.set(key,{offset,area,nx:Math.ceil((xs[col+1]-xs[col])/area.step),nz:Math.ceil((zs[row+1]-zs[row])/area.step)});
  }
  // Desktop and phone have different coarse steps. Use one subdivision
  // count across adjacent selected cells to share every point on their edges.
- const nx=Math.max(1,...Array.from(marked.values(),c=>c.nx)),nz=Math.max(1,...Array.from(marked.values(),c=>c.nz)),w=nx+1;
+ const splits=new Map();
+ for(const c of marked.values()){
+  const max=splits.get(c.area)||[1,1];
+  splits.set(c.area,[Math.max(max[0],c.nx),Math.max(max[1],c.nz)]);
+ }
  const replacements=new Map(),mix=(a,b,t)=>a+(b-a)*t;
- for(const [key,{offset}] of marked){
+ for(const [key,{offset,area}] of marked){
+  const [nx,nz]=splits.get(area),w=nx+1;
   const row=Math.floor(key/width),col=key%width;
   const a=vertices[key],b=vertices[key+width],c=vertices[key+width+1],d=vertices[key+1];
   const y=id=>positions[id*3+1];
-  const boundary=[!marked.has(key-width),!marked.has(key+width),!marked.has(key-1),!marked.has(key+1)];
+  const boundary=[key-width,key+width,key-1,key+1].map(k=>marked.get(k)?.area!==area);
   const grid=new Int32Array(w*(nz+1)),sub=[];
   for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
    const u=i/nx,v=j/nz,x=mix(xs[col],xs[col+1],u),z=mix(zs[row],zs[row+1],v);
@@ -89,7 +94,7 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
  const {bounds}=data,s=options.shape||terrainShape,core=options.core||{minX:-360,maxX:620,minZ:-180,maxZ:550},coreStep=options.coreStep||2.5,outerStep=options.outerStep||10;
  function axis(min,max,lo,hi){const a=[min];for(let v=min;v<max;){const step=v>=lo&&v<hi?coreStep:outerStep;v=Math.min(max,v+step);a.push(v);}return a;}
  const xs=axis(s.cx-s.rx,s.cx+s.rx,core.minX,core.maxX),zs=axis(s.cz-s.rz,s.cz+s.rz,core.minZ,core.maxZ),positions=[],originalHeights=[],uvs=[],indices=[],edge=[],cache=new Map();
- const localArea=options.localDetail,eligible=new Map();
+ const areas=Array.isArray(options.localDetail)?options.localDetail:options.localDetail?[options.localDetail]:[],eligible=new Map();
  const gridVertices=new Int32Array(xs.length*zs.length).fill(-1);
  // A triangle spanning a foundation edge can interpolate above its flat floor
  // even when all sample queries honor that floor. Lower only the shared vertices
@@ -136,10 +141,10 @@ export function buildTerrainGeometry(data,sample,patches=[],options={}){
    const planes=gradedCaps.get(row*(xs.length-1)+col);
    if(planes)for(const i of id)for(const level of planes)positions[i*3+1]=Math.min(positions[i*3+1],level(positions[i*3],positions[i*3+2])-clearance);
    if(cap!==undefined)for(const i of id)positions[i*3+1]=Math.min(positions[i*3+1],cap);
-   if(localArea&&id.length===4&&cap===undefined&&!planes&&q.every(inside)&&xs[col]<localArea.maxX&&xs[col+1]>localArea.minX&&zs[row]<localArea.maxZ&&zs[row+1]>localArea.minZ)eligible.set(row*xs.length+col,indices.length);
+   if(areas.length&&id.length===4&&cap===undefined&&!planes&&q.every(inside)){const area=areas.find(a=>xs[col]<a.maxX&&xs[col+1]>a.minX&&zs[row]<a.maxZ&&zs[row+1]>a.minZ);if(area)eligible.set(row*xs.length+col,{offset:indices.length,area});}
    for(let i=1;i<id.length-1;i++)if(id[0]!==id[i]&&id[i]!==id[i+1]&&id[0]!==id[i+1])indices.push(id[0],id[i],id[i+1]);
  }
- const refined=refineTerrainCells({area:options.localDetail,xs,zs,vertices:gridVertices,positions,indices,eligible,add,sample});
+ const refined=refineTerrainCells({areas,xs,zs,vertices:gridVertices,positions,indices,eligible,add,sample});
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geo.setIndex(refined.indices);geo.computeVertexNormals();geo.computeBoundingSphere();
  const border=[...new Map(edge.map(p=>[`${p.x.toFixed(4)},${p.z.toFixed(4)}`,p])).values()].map(p=>({...p,y:positions[cache.get(`${p.x.toFixed(4)},${p.z.toFixed(4)}`)*3+1]})).sort((a,b)=>Math.atan2(a.z-s.cz,a.x-s.cx)-Math.atan2(b.z-s.cz,b.x-s.cx));
  let adjustedVertices=0,maximumLowering=0;for(let i=0;i<originalHeights.length;i++){const lowering=originalHeights[i]-positions[i*3+1];if(lowering>1e-8){adjustedVertices++;maximumLowering=Math.max(maximumLowering,lowering);}}

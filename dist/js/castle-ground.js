@@ -8,6 +8,7 @@ import {FORUM_SURFACE_DEFS} from './castle-forum.js';
 import {ALMENARA_SPEC} from './castle-almenara.js';
 import {createEastGround} from './castle-east-ground.js';
 import {createCentralGround} from './castle-refectorio-ground.js';
+import {createEspolonGround} from './castle-espolon-ground.js';
 import {createWestGround} from './castle-west-ground.js';
 import {createArmasThresholdGrade} from './castle-armas-umbral.js';
 
@@ -38,7 +39,7 @@ export function createCastleGround({project,heightAt}){
  for(const x of[east.bounds.minX,east.bounds.maxX])for(const z of[east.bounds.minZ,east.bounds.maxZ])allPoints.push({x,z});
  const eastBounds={minX:Math.min(...allPoints.map(p=>p.x))-margin,maxX:Math.max(...allPoints.map(p=>p.x))+margin,
   minZ:Math.min(...allPoints.map(p=>p.z))-margin,maxZ:Math.max(...allPoints.map(p=>p.z))+margin};
- const west=createWestGround({project,heightAt});
+ const west=createWestGround({project,heightAt}),espolon=createEspolonGround(project);
  const central=createCentralGround(project,heightAt);
  const bounds={minX:Math.min(central.bounds.minX,eastBounds.minX,west.bounds.minX),maxX:Math.max(central.bounds.maxX,eastBounds.maxX,west.bounds.maxX),
   minZ:Math.min(central.bounds.minZ,eastBounds.minZ,west.bounds.minZ),maxZ:Math.max(central.bounds.maxZ,eastBounds.maxZ,west.bounds.maxZ)};
@@ -82,8 +83,10 @@ export function createCastleGround({project,heightAt}){
  const pregraded=probes.every(p=>Math.abs(heightAt(p.x,p.z)-grade(p.x,p.z,heightAt(p.x,p.z)))<.16);
  const armasGrade=createArmasThresholdGrade(project,heightAt);
  const surfaceHeight=(x,z,raw=heightAt(x,z))=>armasGrade.grade(x,z,central.grade(x,z,west.grade(x,z,pregraded?raw:grade(x,z,raw))));
- const sample=(x,z)=>surfaceHeight(x,z,heightAt(x,z));
- return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight,sample,east,west,
+ const baseSurface=surfaceHeight;
+ const finalSurface=(x,z,raw=heightAt(x,z))=>espolon.grade(x,z,baseSurface(x,z,raw));
+ const sample=(x,z)=>finalSurface(x,z,heightAt(x,z));
+ return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight:finalSurface,baseSurface,sample,east,west,espolon,
   almenara:{...gp,yaw,frontLevel,rearRise,depth,approach,departure,halfWidth:gateHalf,profile:gateProfile,world:gateWorld},
   method:'Western sector: orthometric 1 m bare-earth ICV LiDAR 2015, sheet 0668, spatially averaged for the render mesh; adjacent slopes retain source MDT. Forum and archaeological floors: local relative levels from photographed remains, anchored to the existing IGN south/east edge; curia platform built separately; Almenara passage and eastern paths graded continuously; eastern courtyards retain small relief and outer slopes retain source MDT; elevations are interpretive, not a new archaeological survey'};
 }

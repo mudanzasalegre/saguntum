@@ -1,4 +1,5 @@
-import {buildEspolonFront,buildEspolonReturn} from './castle-espolon-front.js';
+import {buildEspolonLining} from './castle-espolon-lining.js';
+import {buildEspolonFront,buildEspolonReturn,espolonCrestAtSeam} from './castle-espolon-front.js';
 import {MUSEUM_EAST_COAT,MUSEUM_SHAFT_FINISH,MUSEUM_PORCH_WALL} from './castle-museo-militar-render.js';
 import {EST_TAPIA,isEstudiantesTapiaEdge,appendEstudiantesTapiaFace} from './castle-estudiantes-tapia.js';
 import {addForumLaderaRetaining} from './castle-forum-ladera.js';
@@ -354,7 +355,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   }
   return outside;
  }
- function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false}={}){
+ function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false,espolonSeam=null}={}){
   for(let k=0;k<line.length-1;k++){
    const a=line[k],b=line[k+1],dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);if(length<.07)continue;
    const nx=-dz/length,nz=dx/length,n=Math.max(1,Math.ceil(length/1.8)),yaw=-Math.atan2(dz,dx);
@@ -367,6 +368,11 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     const ha=at(pa),hb=at(pb),v=[];
     const weather=height<.3?.02:broken?Math.min(1.12,height*.32):Math.min(.32,height*.08);
     ha.top+=(noise(seed+k*71+j)-.5)*weather;hb.top+=(noise(seed+k*71+j+1)-.5)*weather;
+    if(espolonSeam){
+     const u=espolonSeam.side===0?ta:1-ta,w=espolonSeam.side===0?tb:1-tb;
+     const blend=t=>Math.max(0,1-t*length/4);
+     ha.top+=(espolonSeam.y-ha.top)*blend(u);hb.top+=(espolonSeam.y-hb.top)*blend(w);
+    }
     if(conejeraCourseSide){
      // The photographed coping is nearly continuous within the run. Suppress
      // short DEM ripples without moving either corner or setting a surveyed level.
@@ -459,6 +465,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  // the nineteenth-century military drawings. The OSM footprint stays unchanged.
  const espolon=buildEspolonFront({outline,world,batch,keyFor,heightAt,qa,stats,inside,noise});
  const espolonReturn=buildEspolonReturn({outline,world,batch,keyFor,heightAt,qa,stats,inside,noise});
+ const espolonEnds=espolon&&espolonReturn?[espolon[0],espolonReturn[1]]:null;
  let perimeterArc=0;
  for(let i=0;i<world.length-1;i++){
   const a=world[i],b=world[i+1],cx=(a.x+b.x)/2,cz=(a.z+b.z)/2,r=regionAt(cx,cz),length=Math.hypot(b.x-a.x,b.z-a.z);
@@ -479,6 +486,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
   wall([a,b],{height,thickness,fabric,crown,topCap:museumCrown,arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
+   espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
   perimeterArc+=length;
@@ -752,6 +760,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  buildSanFernando(westBuild);
  buildDosMayoStores(westBuild);
  buildDosMayoGravel(westBuild);
+ buildEspolonLining(westBuild);
  buildConejeraRims(westBuild);
  buildWestRock(westBuild);
  const resources=batch.finish(group);
