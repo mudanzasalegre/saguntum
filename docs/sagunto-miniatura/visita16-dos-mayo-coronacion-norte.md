@@ -1,0 +1,13 @@
+# Visita 16 · El descenso de la muralla norte de Dos de Mayo
+
+La coronación de la cortina **baja hacia poniente** en las dos aristas que siguen al tramo alto junto al paso de la Ciudadela. No es el borde bajo de la plataforma del Espolón: ese extremo tiene su propio ajuste. Esta intervención recupera el descenso de la silueta durante unos 48 m, conservando el pie, la huella y la forma existente del parapeto en el modelo.
+
+[Comparación de perfiles: Atlas y Simulador](visita16-dos-mayo-coronacion-norte-perfiles.webp) · [Comparativa del modelo](visita16-dos-mayo-coronacion-norte-visores.webp)
+
+## Fuentes y límites
+
+- La [Ortofoto PNOA de Máxima Actualidad, IGN](https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=733005%2C4395393%2C733116%2C4395465&width=1110&height=720&format=image%2Fjpeg) permite seguir la cortina continua y el quiebro intermedio. Se consultó con esa extensión en EPSG:25830; el tamaño de píxel solicitado al servicio no equivale a la resolución nativa del vuelo.
+- [CNIG, MDS de 50 cm, tercera cobertura](https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-superficies-mds50cm-tercera-cobertura) y [MDT de 50 cm](https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-terreno-mdt50cm), hoja 0668-6-8, valores del vuelo de 2023, SCNE CC BY 4.0. El MDS da cotas de superficie visible; el suelo/roca se contrasta en el MDT. Se cruzaron 28 perfiles sobre las dos aristas. Al comparar máximos del modelo con máximos del MDS en los primeros 1,25 m desde el eje hacia la plaza, el error cuadrático medio baja de 1,22 a 0,55 m (Atlas) y de 1,26 a 0,57 m (Simulador). Es el ajuste en los perfiles usados, no una validación independiente ni una precisión topográfica del modelo.
+- [Reportaje a pie de enero de 2014](https://castillodesagunto.blogspot.com/2014/01/piedras-que-no-estan-donde-deberian.html): documenta almenas reales y piezas reutilizadas cerca del extremo alto del conjunto, pero no asigna una cota ni un número a las almenas de las dos aristas intervenidas. No se han incorporado las fotos ni modelado los fustes. Los perfiles con picos interiores al oeste de estas dos aristas mezclan pared, roca y relieve de la plaza; no se trasladan al muro sin comprobar a qué superficie corresponden.
+
+El cambio sólo mueve en vertical la coronación de 28 muestras de coronación por visor. Permanecen las 986 muestras de cota de pie de la muralla exterior de cada visor, los cortes al este y oeste, el firme, el itinerario y los remates del Espolón. Se verificaron ambos visores a 375 px en WebKit emulado y la alternativa en plano con Chromium; no es una prueba en un teléfono físico.

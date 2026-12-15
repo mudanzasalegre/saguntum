@@ -214,6 +214,33 @@ const CONEJERA_COURSE_EDGE=[[-.2765699,39.6772773],[-.2768621,39.6770558]];
 const samePoint=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<.0000006;
 const conejeraCourseEdge=(a,b)=>CONEJERA_COURSE_EDGE.every(p=>samePoint(a,p)||samePoint(b,p));
 
+// Northern curtain of Dos de Mayo, west of the high run by the narrows.
+// The 2023 surface profiles and current PNOA orthophoto support the
+// falling crest here, but not a new count or exact heights of merlons.
+// Adjust the existing wall and crown together without changing the foot.
+const DOS_MAYO_NORTH_PROFILE=[
+ [-.2827058,39.6767871],[-.2829479,39.6769499],[-.2830794,39.6771037]
+];
+const DOS_MAYO_NORTH_CREST_ADJUSTMENTS=[
+ [[0,0],[.15,.84],[.65,.85],[.82,1.66],[1,1.09]],
+ [[0,1.09],[.30,.43],[.56,.64],[.70,1.15],[.86,.75],[1,0]]
+];
+function dosMayoNorthCrest(a,b,from,to){
+ const index=DOS_MAYO_NORTH_PROFILE.findIndex((p,i)=>i<2&&samePoint(a,p)&&samePoint(b,DOS_MAYO_NORTH_PROFILE[i+1]));
+ if(index<0)return null;
+ const dx=to.x-from.x,dz=to.z-from.z,length2=dx*dx+dz*dz;
+ if(length2<.001)return null;
+ const nodes=DOS_MAYO_NORTH_CREST_ADJUSTMENTS[index];
+ return (p,top)=>{
+  const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/length2,0,1);
+  const i=nodes.findIndex(([s])=>s>=t);
+  if(i<1)return top-nodes[0][1];
+  const [a,d0]=nodes[i-1],[b,d1]=nodes[i];
+  const z=(t-a)/(b-a);
+  return top-(d0+(d1-d0)*z*z*(3-2*z));
+ };
+}
+
 // Partition the existing two triangles instead of pasting a second face over
 // the stone. Depth here is a visual scale below the surviving crest, not a survey.
 // Only the photographed northeast face; no inferred continuation on the return.
@@ -487,7 +514,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
   const dosMayoCrest=dosMayoSouthCrest(outline[i],outline[i+1],a,b),northRim=espolonNorthRim(outline[i],outline[i+1],a,b);
-  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||dosMayoCrest||northRim,arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
+  wall([a,b],{height,thickness,fabric,crown:northRim?null:crown,topCap:museumCrown||dosMayoCrest||northRim||dosMayoNorthCrest(outline[i],outline[i+1],a,b),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
