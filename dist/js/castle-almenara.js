@@ -1,4 +1,5 @@
 // Almenara: photographed surviving fabric, not a reconstruction of one period.
+import {appendAlmenaraRearBrick} from './castle-almenara-rear-brick.js';
 // Dimensions are visual estimates anchored to the existing mapped intersection.
 export const ALMENARA_SPEC={
  id:'puerta-almenara',regionId:'almenara',coordinate:[-.2762665022,39.676214945],
@@ -299,6 +300,7 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
   for(const [u,y] of idsEast)coats.push(...tr(u,rearFloor+y,behind));
  }
  raw(key('east-render'),coats,.93);
+ if(detail!=='context')qa.features.push(appendAlmenaraRearBrick({raw,quad,key,brick,rearFloor,behind}));
  const plateU=-3.29,plateY=rearFloor+1.58,plateV=behind-.008;
  box(key('east-render'),plateU,plateY,plateV,rearRender.width,rearRender.height,.012,1.05);
  if(detail!=='context'){

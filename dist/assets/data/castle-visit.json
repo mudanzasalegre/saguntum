@@ -1969,6 +1969,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-ladrillo-bajo-visores.webp",
+            "width": 1200,
+            "height": 448,
+            "dateLabel": "Reverso de Almenara · contraste con imágenes publicadas en 2025",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Comparación del paño a la derecha del arco visto desde Almenara. Al pie del revoco aparecen fragmentos de ladrillo horizontal en la segunda vista.",
+            "caption": "La fábrica baja asoma bajo el revoco que rodea la placa. Se representa el encuentro de materiales, no se abre un agujero ni se cambia el portal.",
+            "url": "https://www.segipsa.es/wp-content/uploads/2025/05/CASTILLO-DE-SAGUNTO-2.jpg"
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/puente-levadizo-archivo-visores.webp",
             "width": 1200,
             "height": 448,
