@@ -443,6 +443,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/museo-militar-capiteles-visores.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · comparación del modelo",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto,_Espa%C3%B1a,_2015-01-03,_DD_12-14_HDR.JPG",
+            "alt": "Comparativa de los capiteles del pórtico del Museo Militar: una moldura baja bajo el bloque cuadrado.",
+            "caption": "Los seis capiteles muestran un collar bajo, un entrante y un borde más ancho bajo el bloque cuadrado. No se alteran las alturas, las columnas ni el paso.",
+            "adaptation": "Perfil interpretativo. No es una sección medida ni una copia de la fotografía."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/puente-levadizo-archivo-visores.webp",
             "width": 1200,
             "height": 448,

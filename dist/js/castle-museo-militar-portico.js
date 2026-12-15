@@ -269,7 +269,13 @@ export function buildMilitaryMuseumPortico({THREE,batch,keyFor,project,heightAt,
   batch.cylinder(Kc,p.x,foot-.060,p.z,.235,.273,.12,.87,detail==='full'?16:10);
   const head=cap-.16,h=head-foot;
   batchMuseumShaft(THREE,batch,K(MUSEUM_SHAFT_FINISH.key),p.x,foot+h/2,p.z,.194,.233,h,detail==='full'?18:10,i);
-  batch.cylinder(Kc,p.x,head+.05,p.z,.245,.201,.10,.95,detail==='full'?16:10);
+  // The head reads as a low collar, a recess and a fuller rim below the
+  // square top. This is a local visual profile, within the old envelope.
+  const profile=[[0,0],[.201,0],[.215,.010],[.215,.021],[.205,.030],
+   [.205,.040],[.215,.050],[.228,.062],[.245,.079],[.245,.10],[0,.10]];
+  const capital=new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),detail==='full'?16:10);
+  batch.geometry(Kc,capital,new THREE.Matrix4().makeTranslation(p.x,head,p.z),.95);
+  capital.dispose();
   boxAt('ashlar',u,side,cap-.032,.52,.064,.52,.92);
   columns.push([p.x,p.z]);
  }
