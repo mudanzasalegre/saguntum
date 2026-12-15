@@ -29,6 +29,7 @@ export function appendEastScenicSlot(THREE,batch,{slot:e,key,metal,deck,stone,y0
   const begin=batch.parts?.get(key)?.p.length??0;
   wall({x:fa,z,y0,y1,width:b-a,depth:.85,yaw:Math.PI/2});
   if(a===z0)e.northUpperFinish=refineEastBandFace(batch.parts?.get(key),begin);
+  else e.southUpperFinish=refineEastBandFace(batch.parts?.get(key),begin,'south');
   cap(fa,z,.85,b-a);
  }
  const depth=outer-back,mid=(left+right)/2,span=left-right,edge=outer-.36;

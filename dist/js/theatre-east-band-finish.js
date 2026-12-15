@@ -5,6 +5,10 @@ export const EAST_BAND_FINISH=Object.freeze({
  reference:'Chen Hao Â· DSC6346 / DSC6422, publicadas en 2023',
  sampledDepth:1.75,measured:false,materialOnly:true
 });
+// The opposite panel, above the old masonry, shows longer brown-grey streaks.
+export const EAST_SOUTH_FINISH=Object.freeze({
+ reference:EAST_BAND_FINISH.reference,sampledDepth:3.20,measured:false,materialOnly:true
+});
 const sat=x=>Math.max(0,Math.min(1,x));
 const smooth=x=>{const t=sat(x);return t*t*(3-2*t);};
 function finish(t,drop){
@@ -20,10 +24,25 @@ function finish(t,drop){
  const alfa=paint*edge*.43*smooth(t*23)*smooth((1-t)*23);
  return [1-alfa*.61,1-alfa*.86,1-alfa*1.10];
 }
+function finishSouth(t,drop){
+ const broad=(.13+.14*smooth((t-.35)/.50))*(1-smooth(drop/1.49));
+ const falls=[[.14,.043,.25,.68],[.28,.028,.44,1.08],[.39,.022,.49,1.35],
+  [.54,.048,.29,.88],[.67,.032,.49,1.18],[.79,.038,.62,1.67],[.91,.039,.71,2.24]];
+ let streak=.025;
+ for(const [center,width,gain,length] of falls){
+  const shift=center+.006*Math.sin(drop*1.9+center*19);
+  const x=(t-shift)/(width*(1+.07*drop));
+  streak=Math.max(streak,gain*Math.exp(-x*x)*Math.exp(-drop/length));
+ }
+ const grain=.92+.05*Math.sin(t*112)+.03*Math.sin(t*247+.7);
+ const alpha=(broad+streak)*grain*(1-smooth(drop/EAST_SOUTH_FINISH.sampledDepth))*.52*smooth(t*22)*smooth((1-t)*27);
+ return [1-alpha*.73,1-alpha*.92,1-alpha*1.10];
+}
 // Work on a single, just-appended box face. Every other triangle remains
 // byte-for-byte unchanged. Retessellation lies on the exact same plane,
 // with the identical affine brick mapping and one shared edge to the base.
-export function refineEastBandFace(part,begin){
+export function refineEastBandFace(part,begin,side = 'north'){
+ const south=side==='south',profile=south?EAST_SOUTH_FINISH:EAST_BAND_FINISH;
  if(!part||!['p','n','u','c'].every(n=>Array.isArray(part[n]))||part.p.length-begin!==108)return null;
  const matches=[];
  for(let i=begin;i<part.p.length;i+=9){
@@ -41,10 +60,10 @@ export function refineEastBandFace(part,begin){
  if([from,north,high].some(i=>i==null))return null;
  const uv=i=>i/3*2,u0=part.u[uv(from)],v0=part.u[uv(from)+1];
  const du=(part.u[uv(north)]-u0)/(maxZ-minZ),dv=(part.u[uv(high)+1]-v0)/(maxY-minY);
- const base=part.c.slice(from,from+3),nx=32,ny=8,edge=maxY-EAST_BAND_FINISH.sampledDepth;
+ const base=part.c.slice(from,from+3),nx=32,ny=south?10:8,edge=maxY-profile.sampledDepth;
  const p=[],n=[],u=[],c=[];
  const vertex=(y,z)=>{
-  const t=(z-minZ)/(maxZ-minZ),color=finish(t,maxY-y);
+  const t=(z-minZ)/(maxZ-minZ),color=(south?finishSouth:finish)(t,maxY-y);
   p.push(x,y,z);n.push(1,0,0);u.push(u0+du*(z-minZ),v0+dv*(y-minY));
   c.push(...base.map((v,i)=>v*color[i]));
  };
@@ -59,5 +78,5 @@ export function refineEastBandFace(part,begin){
   part.u.splice(uv(i),6);
  }
  for(const [name,arr] of Object.entries({p,n,u,c}))part[name].push(...arr);
- return {...EAST_BAND_FINISH,triangles:p.length/9,side:'north of recess'};
+ return {...profile,triangles:p.length/9,side:south?'south of recess':'north of recess'};
 }

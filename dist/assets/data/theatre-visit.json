@@ -4029,6 +4029,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/escena-pano-sur-regueros-visores.webp",
+            "width": 1200,
+            "height": 785,
+            "dateLabel": "Diciembre de 2026 · comparación en la maqueta",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-escena-pano-sur-regueros.md",
+            "alt": "Antes y después de la coronación del muro de ladrillo situado al otro lado de las dos pasarelas. Los regueros pardos y grises se alargan en el tramo frente a la fábrica antigua.",
+            "caption": "En el paño sur los regueros son más largos que en el norte. El ladrillo y su junta permanecen; no se dibuja la sombra diagonal de las piezas metálicas.",
+            "adaptation": "Encuadres del modelo a partir de dos vistas de Chen Hao; no se han calcado ni usado como textura."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-coronacion-oriental-patina-visores.webp",
             "width": 1200,
             "height": 785,
