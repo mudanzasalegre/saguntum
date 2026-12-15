@@ -5208,6 +5208,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/ciudadela-almacen-interior-estudio.webp",
+            "width": 1200,
+            "height": 760,
+            "dateLabel": "Diciembre de 2026 · estudio de dos fotos de 2022",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-78.jpg",
+            "alt": "Dos vistas de una bóveda clara en Ciudadela. Se aprecia el testero más rugoso y una pieza de piedra clara en primer plano, separada del resto del suelo.",
+            "caption": "El estudio separa la bóveda revocada, el testero y la piedra aislada. No se sabe a cuál de las dos puertas corresponde; no es una de las cámaras del Dos de Mayo.",
+            "adaptation": "Estudio 3D interpretativo sin medir la estancia ni usar las fotos como textura."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/ciudadela-almacenes-travesanos-tono-visores.webp",
             "width": 1240,
             "height": 694,
@@ -5498,6 +5510,11 @@
         ],
         "archiveLinks": [
           {
+            "label": "La cámara abovedada y la piedra en primer plano · Toñico5",
+            "url": "https://s2.wklcdn.com/image_258/7749328/109577463/70659866.400x300.jpg",
+            "note": "Ruta de agosto de 2022. La etiqueta de la ruta agrupa varias vistas; no se usa para fijar la puerta exacta ni el nombre de una torre."
+          },
+          {
             "label": "Vista de la esquina de Els Tres Pouets desde la senda · Toniagustí",
             "url": "https://s1.wklcdn.com/image_203/6119967/199636708/122626636.400x300.jpg",
             "note": "La ficha atribuye la ruta a diciembre de 2020 y su publicación a enero de 2025. Se usa para contrastar la distribución general de tonos; no aporta una cota levantada."
@@ -5663,7 +5680,8 @@
             "note": "Mismo reportaje, tomada desde arriba. Sitúa el frente en el foso seco, entre la Ciudadela y Dos de Mayo; la sombra de esta vista no se traslada al modelo."
           }
         ],
-        "interiorStudy": "./assets/visitas/castle/modelos/horno-ciudadela.html"
+        "interiorStudy": "./assets/visitas/castle/modelos/horno-ciudadela.html",
+        "constructiveStudyLater": "./assets/visitas/castle/modelos/ciudadela-almacen-interior.html"
       }
     },
     {
