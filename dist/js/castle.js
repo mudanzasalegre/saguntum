@@ -970,6 +970,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const estudiantesCornerJoint={incoming:null,outgoing:null};
  // Photo-backed continuous face half way up the northern kink.
  const ciudadelaCorner={vertex:CIUDADELA_STEEP_NORTH[2],incoming:null,outgoing:null};
+ const conejeraJoin={vertex:CONEJERA_TRANSVERSE[2],incoming:null,outgoing:null};
  let perimeterArc=0;
  for(let i=0;i<world.length-1;i++){
   const u=world[i],v=world[i+1],cx=(u.x+v.x)/2,cz=(u.z+v.z)/2,r=regionAt(cx,cz);
@@ -996,7 +997,9 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   estudiantesCornerJoint.end=joinAtEnd;estudiantesCornerJoint.start=joinAtStart;
   ciudadelaCorner.end=samePoint(outline[i+1],ciudadelaCorner.vertex);
   ciudadelaCorner.start=samePoint(outline[i],ciudadelaCorner.vertex);
-  wall([a,b],{height,thickness,fabric,battered:crown?null:governorSouthBatter(outline[i],outline[i+1],inward,project),joinEndpoint:joinAtEnd||joinAtStart?estudiantesCornerJoint:(ciudadelaCorner.end||ciudadelaCorner.start?ciudadelaCorner:null),crown:northRim?null:crown,topCap:museumCrown||conejeraDescent(outline[i],outline[i+1],a,b,crown)||conejeraNorthPoint(outline[i],outline[i+1],a,b,crown)||governorWestLowLink(outline[i],outline[i+1],a,b,crown)||governorWestReturn(outline[i],outline[i+1],a,b,crown)||armasWestLowerLink(outline[i],outline[i+1],a,b,crown)||forumNorthLowerCurtain(outline[i],outline[i+1],a,b,crown)||estudiantesWestNext(outline[i],outline[i+1],a,b,crown)||estudiantesNorthKink(outline[i],outline[i+1],a,b,crown)||estudiantesLowDiagonal(outline[i],outline[i+1],a,b,crown)||conejeraTransverse(outline[i],outline[i+1],a,b,project)||conejeraArmasTurn(outline[i],outline[i+1],a,b)||conejeraWestRim(outline[i],outline[i+1],a,b,crown)||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoSetbackArms(outline[i],outline[i+1],a,b,crown)||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaOuterLip(outline[i],outline[i+1],a,b)||ciudadelaLowSouthReturn(outline[i],outline[i+1],a,b)||ciudadelaLowNorthReturn(outline[i],outline[i+1],a,b)||ciudadelaSteepNorth(outline[i],outline[i+1],a,b,crown)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
+  conejeraJoin.end=samePoint(outline[i+1],conejeraJoin.vertex);
+  conejeraJoin.start=samePoint(outline[i],conejeraJoin.vertex);
+  wall([a,b],{height,thickness,fabric,battered:crown?null:governorSouthBatter(outline[i],outline[i+1],inward,project),joinEndpoint:joinAtEnd||joinAtStart?estudiantesCornerJoint:(ciudadelaCorner.end||ciudadelaCorner.start?ciudadelaCorner:(conejeraJoin.start||conejeraJoin.end?conejeraJoin:null)),crown:northRim?null:crown,topCap:museumCrown||conejeraDescent(outline[i],outline[i+1],a,b,crown)||conejeraNorthPoint(outline[i],outline[i+1],a,b,crown)||governorWestLowLink(outline[i],outline[i+1],a,b,crown)||governorWestReturn(outline[i],outline[i+1],a,b,crown)||armasWestLowerLink(outline[i],outline[i+1],a,b,crown)||forumNorthLowerCurtain(outline[i],outline[i+1],a,b,crown)||estudiantesWestNext(outline[i],outline[i+1],a,b,crown)||estudiantesNorthKink(outline[i],outline[i+1],a,b,crown)||estudiantesLowDiagonal(outline[i],outline[i+1],a,b,crown)||conejeraTransverse(outline[i],outline[i+1],a,b,project)||conejeraArmasTurn(outline[i],outline[i+1],a,b)||conejeraWestRim(outline[i],outline[i+1],a,b,crown)||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||dosMayoCrest||northRim||dosMayoSetbackArms(outline[i],outline[i+1],a,b,crown)||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaOuterLip(outline[i],outline[i+1],a,b)||ciudadelaLowSouthReturn(outline[i],outline[i+1],a,b)||ciudadelaLowNorthReturn(outline[i],outline[i+1],a,b)||ciudadelaSteepNorth(outline[i],outline[i+1],a,b,crown)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
@@ -1032,6 +1035,23 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     else{v.push(...center,...it,...ot,...base,...oa,...ia);quad(v,oa,ot,it,ia);}
     batch.raw(keyFor(i.region,'ciudadela-junta-ascenso','unknown','stone'),v,(i.tint+o.tint)/2);
     qa.ciudadelaNorthJoins=[{vertex:32,center,base,limits:[it,ot],triangleCount:v.length/9}];
+   }
+  }
+ }
+ // Only bridge the triangular opening at the mapped western joint.
+ // The eastern end and nearby transverse projections are left alone.
+ {
+  const {incoming:i,outgoing:o}=conejeraJoin;
+  if(i&&o&&Math.hypot(i.q.x-o.q.x,i.q.z-o.q.z)<.02){
+   const turn=i.dx*o.dz-i.dz*o.dx,side=turn>0?0:1;
+   if(Math.abs(turn)>.16&&Math.abs(i.h.top-o.h.top)<.10){
+    const [ia,it]=i.corners[side],[oa,ot]=o.corners[side];
+    const center=[i.q.x,(i.h.top+o.h.top)/2,i.q.z],base=[i.q.x,Math.min(i.h.base,o.h.base),i.q.z];
+    const v=[],cross=(it[0]-center[0])*(ot[2]-center[2])-(it[2]-center[2])*(ot[0]-center[0]);
+    if(cross>0){v.push(...center,...ot,...it,...base,...ia,...oa);quad(v,ia,it,ot,oa);}
+    else{v.push(...center,...it,...ot,...base,...oa,...ia);quad(v,oa,ot,it,ia);}
+    batch.raw(keyFor(i.region,'conejera-junta-transversal','unknown','stone'),v,(i.tint+o.tint)/2);
+    qa.conejeraTransverseJoins=[{vertex:243,center,base,limits:[it,ot],triangleCount:v.length/9}];
    }
   }
  }
