@@ -256,15 +256,18 @@ const ARMAS_SOUTH_CREST=Object.freeze([[-0.2769365,39.6753846,124.53],[-0.276559
 const ARMAS_EAST_RISE=Object.freeze([[-0.276074,39.6757064,134.58],[-0.2760038,39.6757239,136.78],[-0.2759683,39.6757328,136.72],[-0.2760264,39.675842,146.15],[-0.2758918,39.6758643,146.03]].map(Object.freeze));
 // Short two-turn return below the high ascent to Almenara; the
 // interior level does not tilt as sharply as the generic wall model.
-const ARMAS_LOW_EAST_RETURN=[[-0.2763239,39.6755691],[-0.2761483,39.6756079],[-0.2761705,39.6756816],[-0.276074,39.6757064]];
+const ARMAS_LOW_EAST_RETURN=[[-0.2763239,39.6755691],[-0.2761483,39.6756079],[-0.2761705,39.6756816],[-0.276074,39.6757064],[-0.2760038,39.6757239]];
 function armasLowEastReturn(a,b,from,to){
- const i=ARMAS_LOW_EAST_RETURN.findIndex((p,j)=>j<3&&samePoint(a,p)&&samePoint(b,ARMAS_LOW_EAST_RETURN[j+1]));
+ const i=ARMAS_LOW_EAST_RETURN.findIndex((p,j)=>j<4&&samePoint(a,p)&&samePoint(b,ARMAS_LOW_EAST_RETURN[j+1]));
  if(i<0)return null;
  const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz,l=Math.sqrt(n);
  return(p,raw)=>{
   const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
-  const target=i===0?130.95+1.17*t*t:i===1?132.12+1.36*t:133.48+.92*Math.min(1,t/.48);
-  const f=i===0?clamp((t*l-(l-4))/3.80,0,1):i===2?clamp((l-l*t)/1.8,0,1):1;
+  // Keep the low band across the join, then climb at the observed
+  // shoulder of the third span, not at the geometric corner.
+  const target=i===0?130.95+1.17*t*t:i===1?132.12+1.36*t:
+   i===2?133.48+1.00*Math.min(1,t/.48):134.48+2.25*clamp((t*l-3.68)/1.12,0,1);
+  const f=i===0?clamp((t*l-(l-4))/3.80,0,1):1;
   return raw+f*f*(3-2*f)*(target-raw);
  };
 }
