@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="t d"><title id="t">Perfil de la divisoria oriental</title><desc id="d">La coronación corregida del muro del portillo hacia levante mide menos que el modelo anterior. El perfil se ajusta a la banda de superficie observada.</desc><rect width="1000" height="420" rx="14" fill="#f3f1e7"/><style>text{font-family:DejaVu Sans,sans-serif;fill:#253638}</style>
+<text x="35" y="47" font-size="26">San Fernando–Estudiantes · Paño al este del portillo</text>
+<text x="35" y="73" font-size="15">Coronación sobre el mismo eje. La intervención no cambia el modelo del camino.</text>
+<path d="M90,313 953,313" stroke="#c9d1c7" stroke-width="1"/>
+<text x="47" y="317" font-size="14">137</text>
+<path d="M90,283 953,283" stroke="#c9d1c7" stroke-width="1"/>
+<text x="47" y="287" font-size="14">138</text>
+<path d="M90,253 953,253" stroke="#c9d1c7" stroke-width="1"/>
+<text x="47" y="257" font-size="14">139</text>
+<path d="M90,223 953,223" stroke="#c9d1c7" stroke-width="1"/>
+<text x="47" y="227" font-size="14">140</text>
+<path d="M90,193 953,193" stroke="#c9d1c7" stroke-width="1"/>
+<text x="47" y="197" font-size="14">141</text>
+<path d="M90,163 953,163" stroke="#c9d1c7" stroke-width="1"/>
+<text x="47" y="167" font-size="14">142</text>
+<path d="M90,133 953,133" stroke="#c9d1c7" stroke-width="1"/>
+<text x="47" y="137" font-size="14">143</text>
+<path d="M90,103 953,103" stroke="#c9d1c7" stroke-width="1"/>
+<text x="47" y="107" font-size="14">144</text>
+<text x="82.0" y="337" font-size="14">0</text>
+<text x="160.2" y="337" font-size="14">10</text>
+<text x="238.4" y="337" font-size="14">20</text>
+<text x="316.6" y="337" font-size="14">30</text>
+<text x="394.8" y="337" font-size="14">40</text>
+<text x="473.0" y="337" font-size="14">50</text>
+<text x="551.2" y="337" font-size="14">60</text>
+<text x="629.4" y="337" font-size="14">70</text>
+<text x="707.6" y="337" font-size="14">80</text>
+<text x="785.8000000000001" y="337" font-size="14">90</text>
+<text x="864.0" y="337" font-size="14">100</text>
+<text x="942.2" y="337" font-size="14">110</text>
+<polyline points="96.08,233.80 111.72,242.50 127.36,276.70 143.00,252.10 158.64,250.30 174.28,261.70 189.92,259.90 205.56,272.80 221.20,262.30 236.84,257.50 252.48,289.90 268.12,262.30 283.76,259.60 299.40,266.20 315.04,262.60 330.68,286.00 346.32,268.60 361.96,270.10 377.60,277.30 393.24,269.20 408.88,277.00 424.52,279.10 440.16,274.00 455.80,276.40 471.44,270.40 487.08,278.50 502.72,274.60 518.36,269.80 534.00,275.50 549.64,272.20 571.99,299.20 587.63,273.70 603.27,277.90 618.91,277.30 634.55,274.90 650.19,277.90 665.83,269.20 681.47,271.30 697.11,273.40 712.75,267.70 728.39,273.10 744.03,274.90 759.67,270.10 775.31,271.00 790.95,273.40 806.59,268.30 822.23,269.80 837.87,264.10 853.51,265.90 869.15,273.40 884.79,264.10 900.43,267.40 916.07,271.30 931.71,261.70" fill="none" stroke="#52693f" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M43,369 71,369" stroke="#52693f" stroke-width="3"/>
+<text x="80" y="374" font-size="14">ICV MDS 2015</text>
+<polyline points="96.08,136.80 111.72,154.33 127.36,159.75 143.00,167.11 158.64,160.36 174.28,181.10 189.92,197.65 205.56,198.18 221.20,199.14 236.84,199.63 252.48,203.83 268.12,199.68 283.76,192.25 299.40,187.23 315.04,190.09 330.68,198.69 346.32,194.77 361.96,184.51 377.60,185.81 393.24,203.72 408.88,190.51 424.52,206.06 440.16,201.91 455.80,199.02 471.44,180.06 487.08,189.30 502.72,200.29 518.36,197.66 534.00,197.84 549.64,177.72 571.99,183.27 587.63,184.12 603.27,175.71 618.91,174.52 634.55,171.93 650.19,187.40 665.83,186.28 681.47,169.35 697.11,179.85 712.75,191.28 728.39,184.96 744.03,183.02 759.67,197.21 775.31,198.07 790.95,179.84 806.59,189.24 822.23,205.59 837.87,201.56 853.51,199.28 869.15,184.10 884.79,188.97 900.43,215.73 916.07,212.08 931.71,213.89" fill="none" stroke="#b5673e" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M308,369 336,369" stroke="#b5673e" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="345" y="374" font-size="14">Simulador anterior</text>
+<polyline points="96.08,220.36 111.72,239.39 127.36,247.73 143.00,252.34 158.64,254.93 174.28,257.53 189.92,259.47 205.56,260.03 221.20,260.58 236.84,261.13 252.48,261.69 268.12,262.24 283.76,262.80 299.40,263.98 315.04,265.32 330.68,266.66 346.32,268.00 361.96,269.33 377.60,270.67 393.24,272.01 408.88,273.35 424.52,274.17 440.16,274.22 455.80,274.15 471.44,274.09 487.08,274.03 502.72,273.96 518.36,273.90 534.00,273.84 549.64,273.77 571.99,273.64 587.63,273.43 603.27,273.22 618.91,273.01 634.55,272.80 650.19,272.59 665.83,272.38 681.47,272.17 697.11,271.93 712.75,271.54 728.39,271.01 744.03,270.49 759.67,269.96 775.31,269.44 790.95,268.91 806.59,268.39 822.23,267.86 837.87,267.32 853.51,266.76 869.15,266.21 884.79,265.65 900.43,265.09 916.07,264.54 931.71,264.02" fill="none" stroke="#0c6870" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M573,369 601,369" stroke="#0c6870" stroke-width="3"/>
+<text x="610" y="374" font-size="14">Simulador ajustado</text>
+<text x="36" y="406" font-size="14">54 estaciones de control · Eje X: metros desde el portillo hacia levante.</text>
+</svg>

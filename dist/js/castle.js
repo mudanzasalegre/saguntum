@@ -1690,8 +1690,25 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   const explicit=source.height!==null&&source.height!==undefined&&Number.isFinite(Number(source.height));
   // Height 0 is an archaeological trace, never a fallback defensive rampart.
   const h=explicit?(Number(source.height)===0?.16:clamp(Number(source.height),.12,11)):roman?.85:source.id==='733215258'?7.2:['82898193','733219599','733219606'].includes(source.id)?4.8:3.3;
+  // The straight-to-curved divider east of the open Students passage is
+  // a low continuous crest, not the generic 4.8 m internal wall. The two
+  // mapped arms share the same profile. ICV 2015 narrow crest samples and
+  // the September 2026 oblique view distinguish the raised end at the gap.
+  const eastDivider=source.id==='733219599'&&points.length===3;
+  const crestStations=[[0,140.38],[1.8,139.57],[5.3,139.08],[12,138.79],[25,138.67],
+   [42,138.29],[60.86,138.31],[78,138.37],[94,138.51],[108,138.64]];
+  let eastDividerOffset=0;
   for(let i=0;i<points.length-1;i++){
    const a=points[i],b=points[i+1],mid={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
+   const length=Math.hypot(b.x-a.x,b.z-a.z),offset=eastDividerOffset;
+   eastDividerOffset+=length;
+   const eastDividerCap=eastDivider?p=>{
+    const station=clamp(offset+Math.hypot(p.x-a.x,p.z-a.z),0,crestStations.at(-1)[0]);
+    const j=crestStations.findIndex(([u])=>u>=station);
+    if(j<=0)return crestStations[j===0?0:crestStations.length-1][1];
+    const [u,y]=crestStations[j-1],[v,z]=crestStations[j];
+    return y+(z-y)*(station-u)/(v-u);
+   }:null;
    if(distanceToOutline(mid,world)<.5&&distanceToOutline(a,world)<.7&&distanceToOutline(b,world)<.7){stats.duplicateSegmentsSkipped++;continue;}
    if(!inside(mid.x,mid.z,world)){stats.outsideSegmentsSkipped++;continue;}
    if(String(source.id)==='82898193'&&i>=1)continue; // Portal shoulders, northern wall, Moneda and south return.
@@ -1705,7 +1722,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     const seam={base:Math.min(...h0)-.35,top:Math.max(...h0)+3+(noise(seed)-.5)*.96};
     stats.wallLengthM+=buildEstudiantesUpperArm({batch,keyFor,heightAt,qa,a,b,seam});accepted=true;continue;
    }
-   wall([a,b],{height:h,thickness:roman?.68:h<.5?.8:source.id==='733215258'?2.7:1.55,period:roman?'ancient':'unknown',regionId:roman?'armas':null,component,seed:(idNum%1737)+i*11,broken:!roman&&h>1.5,coursed:false,fabric:roman?'forum-stone':null,topCap:['733215258','733215259'].includes(String(source.id))?almenaraWallTop:null});accepted=true;
+   wall([a,b],{height:h,thickness:roman?.68:h<.5?.8:source.id==='733215258'?2.7:1.55,period:roman?'ancient':'unknown',regionId:roman?'armas':null,component,seed:(idNum%1737)+i*11,broken:!roman&&h>1.5,coursed:false,fabric:roman?'forum-stone':null,plainCoping:eastDivider,topCap:eastDividerCap||(['733215258','733215259'].includes(String(source.id))?almenaraWallTop:null)});accepted=true;
   }
   if(accepted){stats.wallWayCount++;if(roman)stats.romanWallWays++;}
  }
