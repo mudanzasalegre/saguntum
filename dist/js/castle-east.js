@@ -179,6 +179,17 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
  const bastionAlignment=[[[-0.274858,39.6766715],[-0.2748707764186813,39.676672700869744]],[[-0.2748601,39.6767044],[-0.27487349417527007,39.67670471453586]],[[-0.2748569,39.6767839],[-0.2748741953712672,39.67677394648284]],[[-0.2750262,39.6768046],[-0.27502831869720407,39.67679519092545]],[[-0.2750937,39.6768107],[-0.27509101826803145,39.67680478156678]]];
  const onBastionRim=p=>project(...(bastionAlignment.find(([q])=>Math.hypot(p[0]-q[0],p[1]-q[1])<.00000006)?.[1]??p));
  const bastionRim=[];
+ // This square projection is not a continuation of the high crenellated
+ // parapet. ICV 2021–25 and the separated CNIG cuts reveal a low edge
+ // around a near-level surface; its present access and interior are unknown.
+ const northAngle=[[-.2758349,39.6768491,135.20],[-.275866,39.676881,134.76],
+  [-.2759086,39.6768552,135.02],[-.2758807,39.6768295,134.81],
+  [-.2758758,39.6768356,134.90],[-.2758665,39.6768364,135.12],[-.2758644,39.6768312,135.22]];
+ const angleMatch=(a,b)=>northAngle.findIndex((q,i)=>i+1<northAngle.length&&
+  Math.hypot(a[0]-q[0],a[1]-q[1])<.00000006&&
+  Math.hypot(b[0]-northAngle[i+1][0],b[1]-northAngle[i+1][1])<.00000006);
+ const angleFloor=133.94,anglePlan=from(northAngle.slice(0,4).map(q=>q.slice(0,2)));
+ flatFloor(inset(anglePlan,.39),angleFloor,'battery-n-angle','worn-ashlar',.92);
  // Preserve the exact mapped perimeter. Its section changes with the current
  // batteries: a plain broken southern crown, perforated merlons on the north,
  // and broad gun embrasures at the northeastern bastion.
@@ -194,15 +205,19 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
   const originalCrown=p=>defensive&&(f.id==='battery-n'||f.id==='battery-e')?batteryCrown(f,p,ground):top;
   const normalCrown=almenaraEastRim(outline[i],outline[i+1],a,b,id==='east-south-curtain'?armasAlmenaraCrest(outline[i],outline[i+1],a,b,originalCrown):originalCrown);
   const landing=id==='east-south-curtain'?almenaraSouthLanding(outline[i],outline[i+1],a,b,normalCrown):null;
-  const crown=landing?.crown??normalCrown;
+  const k=angleMatch(outline[i],outline[i+1]);
+  const crown=k<0?(landing?.crown??normalCrown):p=>{
+   const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(l*l)));
+   return northAngle[k][2]+(northAngle[k+1][2]-northAngle[k][2])*t;
+  };
   const salient=bastion?almenaraSalientFace(outline[i],outline[i+1]):0;
-  section(a,b,{id,top:crown,ledge:landing?.shape,thickness:bastion?1.35:northern?1.25:1.55,broken:!bastion&&!northern,seed:900+i,salient,
+  section(a,b,{id:k<0?id:'battery-n-angle',top:crown,ledge:landing?.shape,thickness:bastion?1.35:northern?1.25:1.55,broken:!bastion&&!northern,seed:900+i,salient,
    hallSide:id==='battery-e'?almenaraHallFace(outline[i],outline[i+1]):0,hallFloor:id==='battery-e'?ground.east.plane(f.center.x,f.center.z)-.80:0});
   if(bastion)bastionRim.push({a,b,top});
   record.perimeterSegments++;
   // Splayed corners are reinforced by irregular pale ashlar blocks.
-  if(detail==='full'&&i%3===0&&salient!==1){const base=heightAt(a.x,a.z),rows=Math.max(1,Math.min(8,Math.floor((top-base)/.5)));for(let r=0;r<rows;r++)batch.box(key(id,'worn-ashlar'),a.x,base+.24+r*.5,a.z,.72+(r%2)*.14,.43,.72,-Math.atan2(b.z-a.z,b.x-a.x),.89+rand(r+i)*.08);}
-  if(northern||bastion){
+  if(k<0&&detail==='full'&&i%3===0&&salient!==1){const base=heightAt(a.x,a.z),rows=Math.max(1,Math.min(8,Math.floor((top-base)/.5)));for(let r=0;r<rows;r++)batch.box(key(id,'worn-ashlar'),a.x,base+.24+r*.5,a.z,.72+(r%2)*.14,.43,.72,-Math.atan2(b.z-a.z,b.x-a.x),.89+rand(r+i)*.08);}
+  if(k<0&&(northern||bastion)){
    const spacing=bastion?4.0:1.85,width=bastion?2.5:1.06,height=bastion?.88:1.10,thickness=bastion?1.05:.68,yaw=-Math.atan2(b.z-a.z,b.x-a.x),dx=(b.x-a.x)/l,dz=(b.z-a.z)/l;
    const count=Math.max(0,Math.floor(mappedLength/spacing));
    for(let j=0;j<count;j++){
