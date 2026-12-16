@@ -22,7 +22,7 @@ const lines = {
   "platform-west-north": [[-0.2821882,39.6763646],[-0.2821601,39.6764144],[-0.2821612,39.6764332],[-0.2821832,39.6764438],[-0.2821936,39.6764628],[-0.2821856,39.676477],[-0.2821629,39.6764866],[-0.2821348,39.6764873],[-0.2820957,39.6764864],[-0.2820497,39.6765646],[-0.2820069,39.6765636],[-0.2819403,39.6765491],[-0.2818498,39.6765253]],
   "platform-south-curtain": [[-0.2819481,39.6761125],[-0.2819046,39.6761764],[-0.2817933,39.6761608],[-0.2816868,39.6761641],[-0.2816708,39.6761925],[-0.2814463,39.6761613],[-0.2814326,39.6761783],[-0.2814046,39.6761791],[-0.2812676,39.6761528],[-0.2812546,39.6761496]],
   "north-west-cell-wall": [[-0.2817242,39.6765902],[-0.2817334,39.6765457],[-0.2817417,39.6764781]],
-  "north-small-remnant": [[-0.2816387,39.6765824],[-0.2816451,39.6765623],[-0.2816496,39.6765408]],
+  "north-small-remnant": [[-0.28163078, 39.6765822], [-0.28163716, 39.67656208], [-0.28164034, 39.67654062]],
   "north-centre-cell-walls": [[-0.2815567,39.6765819],[-0.2815661,39.6765302],[-0.2815759,39.6764714],[-0.2815860,39.6764721]],
   "north-east-cell-walls": [[-0.2813922,39.6765434],[-0.2814018,39.676535],[-0.2814144,39.6764503],[-0.2814277,39.6764463]],
   "north-east-short-remains": [[-0.2815039,39.6764524],[-0.2814702,39.6764545],[-0.2814407,39.676448]],
@@ -254,6 +254,16 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
       const t=clamp(dist(pts[0],p)/total,0,1),lost=h>.7?.72*Math.exp(-((t-.71)**2)/.022):.15;
       return grade(p)+h*(1-lost);
     };
+    if(tr==='north-small-remnant'){
+      // Three ICV orthophotos and the paired 2023 CNIG surfaces show a raised
+      // stub, then a real break before northSplitFoot. Calibrate only this stub.
+      const crest=p=>{
+        const t=clamp(dist(pts[0],p)/total,0,1);
+        return 165.57+.56*clamp(t/.23,0,1)-.91*clamp((t-.85)/.15,0,1);
+      };
+      wall(pts,{id:rooms,kind:'rubble',width:1.10,batter:.12,worn:.10,top:crest});
+      continue;
+    }
     wall(pts,{id:rooms,kind:h>.8?'east-masonry':'rubble',width:h>.8?.86:.49,batter:h>.8?.15:.08,worn:h>.8?.29:.14,top:height});
   }
   for(const [k,pos] of buffers){
