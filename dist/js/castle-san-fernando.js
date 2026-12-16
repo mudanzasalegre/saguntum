@@ -82,10 +82,13 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   const yAt=(axis,u,v)=>{const p=axis.point(u,v);return heightAt(p.x,p.z);};
   const position=(axis,u,v,h)=>{const {x,z}=axis.point(u,v);return [x,typeof h==='function'?h(u,v,x,z):h,z];};
   function slab(axis,material,u0,u1,v0,v1,lower,upper,tint=1,options={}){
+    // This short crest sits outside the mapped ring. Apply the observed
+    // horizontal bend to the masonry only, preserving both junctions.
+    const inset=options.profileOffset??(()=>0);
     if(u1-u0<.001)return;
     const {batter=0,innerStart=u0,innerEnd=u1}=options;
     function corners(y,outside,inside){
-      return [[u0,outside],[u1,outside],[innerEnd,inside],[innerStart,inside]].map(([u,v])=>position(axis,u,v,y));
+      return [[u0,outside],[u1,outside],[innerEnd,inside],[innerStart,inside]].map(([u,v])=>position(axis,u,v+inset(u),y));
     }
     shell(batch,material,corners(lower,v0-batter,v1+batter*.25),corners(upper,v0,v1),tint);
   }
@@ -113,7 +116,7 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   const gateFloor=Math.max(datum(at[4],1.1),datum(at[4],2.4))+.08, gateHead=gateFloor+2.60;
   // Lower south curtain near the Antiquarium. Set the crest of the
   // masonry ribbon visible in ICV 2025 against the 2023 CNIG MDS.
-  // Keep the existing route above the wall and fade the unsurveyed roof join.
+  // Keep the existing route above the wall and fade the unobserved roof join.
   const southCrest=[
     [[0,144.44],[.30,144.71],[1,144.57]],
     [[0,144.57],[.70,144.60],[1,145.92]],
@@ -209,28 +212,33 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
       return registeredSouthDeck(part,s,raw,plain?.87:1.20);
     };
     const lower=inPortal?gateHead:(s,side,x,z)=>Math.min(heightAt(x,z),datum(s,wallWidth*.5),top(s)-.15)-.38;
+    const profileOffset=part===14 ? s=>{
+      const m=s-at[14],length=at[15]-at[14];
+      const f=Math.max(0,Math.min(1,m/3.2,(length-m)/3.2));
+      return -1.0*f*f*(3-2*f);
+    }:undefined;
     const repaired=part<11;
     const face=inPortal?'worn-ashlar':repaired&&((part>=4&&part<=9)||part===0||part===10)?'east-render':'east-masonry';
-    slab(curtain,key(component,face),u,v,-.15,wallWidth,lower,top,.90+(index%5)*.018,{batter:inPortal?0:.42});
+    slab(curtain,key(component,face),u,v,-.15,wallWidth,lower,top,.90+(index%5)*.018,{batter:inPortal?0:.42,profileOffset});
     // The cordon and cap in photographs turn with the outer face; the adarve
     // between this coping and the steps is physically behind the parapet.
     const curb=s=>top(s)+.15;
-    slab(curtain,key(component,'worn-ashlar'),u,v,-.21,wallWidth+.025,top,curb,.88);
+    slab(curtain,key(component,'worn-ashlar'),u,v,-.21,wallWidth+.025,top,curb,.88,{profileOffset});
     const sillHeight=slots ? .67 : .47, parapetDepth=slots ? .82 : .72;
     const crownHeight=slots ? 1.58 : 1.05;
     const sill=s=>curb(s)+sillHeight,crest=s=>curb(s)+crownHeight;
     const parapet=key(component,repaired?'east-render':'east-masonry');
-    slab(curtain,parapet,u,v,-.18,parapetDepth,curb,sill,.96);
+    slab(curtain,parapet,u,v,-.18,parapetDepth,curb,sill,.96,{profileOffset});
     // Plain runs survive between the batteries on the southern skyline.
     if(span<1.62||plain){
-      slab(curtain,parapet,u,v,-.18,parapetDepth,sill,plain?s=>sill(s)+.25:crest,.96);
+      slab(curtain,parapet,u,v,-.18,parapetDepth,sill,plain?s=>sill(s)+.25:crest,.96,{profileOffset});
       return;
     }
     const gap=slots ? .20 : Math.min(1.2,.40*span), splay=slots ? .18 : .12;
-    slab(curtain,parapet,u,mid-gap/2,-.18,parapetDepth,sill,crest,.98,{innerEnd:mid-gap/2-splay});
-    slab(curtain,parapet,mid+gap/2,v,-.18,parapetDepth,sill,crest,.96,{innerStart:mid+gap/2+splay});
+    slab(curtain,parapet,u,mid-gap/2,-.18,parapetDepth,sill,crest,.98,{innerEnd:mid-gap/2-splay,profileOffset});
+    slab(curtain,parapet,mid+gap/2,v,-.18,parapetDepth,sill,crest,.96,{innerStart:mid+gap/2+splay,profileOffset});
     if(slots){
-      slab(curtain,key(component,'worn-ashlar'),mid-gap/2,mid+gap/2,-.18,parapetDepth,s=>crest(s)-.30,crest,.85,{innerStart:mid-gap/2-splay,innerEnd:mid+gap/2+splay});
+      slab(curtain,key(component,'worn-ashlar'),mid-gap/2,mid+gap/2,-.18,parapetDepth,s=>crest(s)-.30,crest,.85,{innerStart:mid-gap/2-splay,innerEnd:mid+gap/2+splay,profileOffset});
       report.loopholes++;
     }else report.openEmbrasures++;
   }
