@@ -915,7 +915,8 @@ async function buildRegion(region,ids,place){
  const shoulder=(await import('./castle-espolon-north-shoulder.js')).createEspolonNorthShoulder(project);
  const apron=(await import('./castle-dos-mayo-apron.js')).createDosMayoApron(project);
  const wallToe=(await import('./castle-san-fernando-wall-toe.js')).createSanFernandoWallToe(project);
- const westOverlay={detail:apron.detail,additionalDetails:[wallToe.detail],grade:(x,z,y)=>wallToe.grade(x,z,apron.grade(x,z,y))};
+ const ciudadelaEastApron=(await import('./castle-ciudadela-east-apron.js')).createCiudadelaEastApron(project);
+ const westOverlay={detail:apron.detail,additionalDetails:[wallToe.detail,ciudadelaEastApron.detail],grade:(x,z,y)=>ciudadelaEastApron.grade(x,z,wallToe.grade(x,z,apron.grade(x,z,y)))};
  const westLocalGrade=(x,z,y)=>shoulder.grade(x,z,bench.grade(x,z,monuments.castleNeck.grade(x,z,y)));
  const saguntoGround=(x,z)=>{const raw=monuments.surfaceHeight(x,z,extended.heightAt(x,z));return archaeology.sites['forum-plaza']?.surfaceHeight?.(x,z,raw)??raw;};
  urban=createUrbanSurface({data:urbanData,project,heightAt:saguntoGround,patches:[...sacred.patches,...civic.patches,...archaeology.patches],exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||[])],openPassageIds:new Set([...(landmarks.juderia.osmIds||[]).map(s=>s.split('/')[1]),...(landmarks.juderia.secondaryGates||[]).map(s=>String(s.id))]),collisionPolygons:landmarkData.sites.filter(s=>s.id!=='juderia'&&s.footprint.length>=3).map(s=>s.footprint.map(c=>project(...c)))});

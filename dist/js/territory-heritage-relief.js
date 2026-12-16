@@ -18,7 +18,7 @@ export function territorialWindow(cut,frame){
 
 export function reliefDelta(p,x,z,includeRefinement=true){
  const base=reliefGridDelta(p,x,z);
- const refined=includeRefinement?reliefGridDelta(p.refinement??{},x,z)+reliefGridDelta(p.neckRefinement??{},x,z)+reliefGridDelta(p.coneRefinement??{},x,z)+reliefGridDelta(p.apronRefinement??{},x,z)+reliefGridDelta(p.forumNorthRefinement??{},x,z)+reliefGridDelta(p.sanFernandoToeRefinement??{},x,z):0;
+ const refined=includeRefinement?reliefGridDelta(p.refinement??{},x,z)+reliefGridDelta(p.neckRefinement??{},x,z)+reliefGridDelta(p.coneRefinement??{},x,z)+reliefGridDelta(p.apronRefinement??{},x,z)+reliefGridDelta(p.forumNorthRefinement??{},x,z)+reliefGridDelta(p.sanFernandoToeRefinement??{},x,z)+reliefGridDelta(p.ciudadelaEastApronRefinement??{},x,z):0;
  if(p.supplemental?.length)return base+refined+p.supplemental.reduce((y,r)=>y+reliefGridDelta(r,x,z),0);
  return base+refined;
 }
@@ -180,5 +180,22 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
   }
   sanFernandoToeRefinement={bounds:[l,t,r,b],width,height,delta};
  }
- return {cuts,triangleCuts,...coarse,...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
+ let ciudadelaEastApronRefinement=null;
+ const eastApron=castle?.ciudadelaEastApron;
+ if(eastApron){
+  const q=eastApron.bounds,ps=[frame.world(q.minX,q.minZ),frame.world(q.maxX,q.minZ),frame.world(q.minX,q.maxZ),frame.world(q.maxX,q.maxZ)];
+  const l=Math.floor(Math.min(...ps.map(p=>p.x)))-1,t=Math.floor(Math.min(...ps.map(p=>p.z)))-1;
+  const r=Math.ceil(Math.max(...ps.map(p=>p.x)))+1,b=Math.ceil(Math.max(...ps.map(p=>p.z)))+1;
+  const step=.25,width=Math.round((r-l)/step)+1,height=Math.round((b-t)/step)+1,delta=new Float32Array(width*height);
+  for(let j=1;j<height-1;j++)for(let i=1;i<width-1;i++){
+   const x=l+i*step,z=t+j*step;
+   const lx=((x-frame.tx)*frame.d-(z-frame.tz)*frame.b)/det,lz=((z-frame.tz)*frame.a-(x-frame.tx)*frame.c)/det;
+   const previous=[coarse,refinement,neckRefinement,coneRefinement,apronRefinement,forumNorthRefinement,sanFernandoToeRefinement,...supplemental]
+    .reduce((h,q)=>h+(q?reliefGridDelta(q,x,z):0),0);
+   const baseline=heightAt(x,z)+previous;
+   delta[j*width+i]=eastApron.grade(lx,lz,baseline)-baseline;
+  }
+  ciudadelaEastApronRefinement={bounds:[l,t,r,b],width,height,delta};
+ }
+ return {cuts,triangleCuts,...coarse,...(ciudadelaEastApronRefinement?{ciudadelaEastApronRefinement}:{}),...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
 }
