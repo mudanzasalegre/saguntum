@@ -164,9 +164,15 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
  }
  // A geographic crop as a sculpted landscape. Elliptical border is presentation only.
  const architecture=buildTerrainGeometry(data,sample,patches,{...meshOptions,shape});
- const refined=localSurface?buildTerrainGeometry(data,(x,z)=>localSurface.grade(x,z,sample(x,z)),patches,
-   {...meshOptions,shape,localDetail:[localSurface.detail,...(meshOptions.localDetail||[])]}):architecture;
+ const localOptions=localSurface?{...meshOptions,shape,localDetail:[localSurface.detail,...(meshOptions.localDetail||[])]}:null;
+ const local=localSurface?buildTerrainGeometry(data,(x,z)=>localSurface.grade(x,z,sample(x,z)),patches,localOptions):architecture;
+ // Resume from the existing fine triangulation, not from raw altitudes.
+ // Adding a detail area can otherwise resample the unmodified track nearby.
+ const overlay=localSurface?.overlay;
+ const refined=overlay?buildTerrainGeometry(data,(x,z)=>overlay.grade(x,z,local.meshHeightAt(x,z)),patches,
+   {...localOptions,localDetail:[...localOptions.localDetail,overlay.detail]}):local;
  const {geometry:geo,border,meshHeightAt}=refined,segments=border.length,architectureHeightAt=architecture.meshHeightAt;
+ if(local!==architecture&&local!==refined)local.geometry.dispose();
  if(refined!==architecture)architecture.geometry.dispose();
  let photo,natural,textureWarning=null;
  try{
