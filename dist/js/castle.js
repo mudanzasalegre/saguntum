@@ -762,7 +762,9 @@ function ciudadelaLowNorthReturn(a,b,from,to){
   const i=Math.max(1,nodes.findIndex(([u])=>u>=t));
   const [a,y0]=nodes[i-1],[b,y1]=nodes[i],u=(t-a)/(b-a);
   const f=index===0?clamp(t*Math.sqrt(n)/2.0,0,1):1;
-  return raw+f*f*(3-2*f)*(y0+(y1-y0)*u-raw);
+  // Only the open part of the outer face, not the higher partitions behind it.
+  const taper=index===5?clamp(Math.min((t-.12)/.17,(.82-t)/.18),0,1):0;
+  return raw+f*f*(3-2*f)*(y0+(y1-y0)*u-raw)+.28*taper*taper*(3-2*taper);
  };
 }
 
