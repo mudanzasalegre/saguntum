@@ -1,0 +1,11 @@
+# San Fernando: distinguir la coronación y el respaldo del muro sur
+
+En las ortofotos ICV de 2021 y 2025, el tramo sur situado a la altura de E 733190–207 / N 4395272–5274 presenta una banda ancha de fábrica detrás del borde exterior. Esa plataforma baja pertenece al baluarte; **no** es la cubierta de cuatro paños del acceso situado más al norte. Los cortes de superficie CNIG de 2023 muestran cotas próximas a 139,7 m sobre esa segunda banda.
+
+La [revisión de silueta anterior](visita16-auditoria-silueta-20261216-0550.md) marcaba el tramo 134 (23,1 m) como candidato por desajuste lateral. El [respaldo ya modelado](visita16-san-fernando-sobreancho-sur-visores.webp) no entraba en la selección de mallas de esa prueba. Para separar un falso aviso de una falta real, repetimos **los mismos 929 cortes** en Atlas y Simulador, primero con el filtro original y luego incluyendo la pieza del respaldo. Sólo cambian las lecturas de siete de los ocho cortes del tramo 134. La diferencia lateral mediana pasa de **2,38 m a 1,10 m** en los dos visores. La diferencia de altura mediana permanece cerca de **0,10 m**. El tramo queda dentro del umbral de revisión en ambos; los restantes 270 no cambian de categoría por esta ampliación del filtro. Las 72 comprobaciones independientes por visor coinciden con el cálculo dentro de 5 mm.
+
+![Perfiles del muro exterior, del respaldo ya modelado y de la superficie CNIG](visita16-san-fernando-respaldo-sur-cortes.webp)
+
+La [tabla de los ocho cortes](visita16-san-fernando-respaldo-sur-cortes.csv) registra lecturas desde el exterior hacia el interior. En las ortofotos también aparecen varias marcas estrechas transversales. Su apariencia aérea no basta para decidir si son juntas, resaltes o cambios de material; no se han convertido en nuevos muros ni pasos. No se ha cambiado ninguna malla, el terreno, el itinerario ni la cubierta.
+
+Fuentes: [ICV, ortofoto 2025 de 15 cm](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&REQUEST=GetCapabilities) y vuelo 2021, [MDS](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13118296) y [MDT](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13151986) CNIG. Tesela Sagunto, ETRS89 / UTM 30N.
