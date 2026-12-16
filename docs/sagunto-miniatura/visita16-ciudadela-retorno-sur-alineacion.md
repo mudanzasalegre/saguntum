@@ -1,0 +1,7 @@
+# Ciudadela: la separación entre los dos lienzos del retorno sur
+
+Al sur de la Ciudadela discurren un muro bajo exterior y una cortina más alta detrás. Aunque [ya se habían separado sus alturas](visita16-ciudadela-doble-lienzo-sur.md), el remate de la cortina alta seguía demasiado cerca del muro exterior en la maqueta. Las ortofotos ICV muestran cómo ambos se separan hacia el extremo sur. En 14 cortes de la zona central, se corrigió la posición de la coronación de la cortina alta hacia el interior. El muro bajo, los pies de ambas fábricas y sus encuentros no se mueven.
+
+[Comparación y perfil lateral](visita16-ciudadela-retorno-sur-alineacion-visores.webp). La distancia cuadrática media respecto a la banda alta del MDS pasa de **2,24 a 0,54 m** en ambos visores; la diferencia de cota de los rayos comparables de coronación es inferior a 10 cm. Este ajuste registra el remate visible, no reconstruye con precisión la inclinación del paramento ni el terreno oculto. La franja entre ambos lienzos sigue sin ser transitable en el modelo, y no se vincula con la cubierta de San Fernando.
+
+Fuentes: ortofotos ICV 2021/2025 y [MDS](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13118296) / [MDT](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13151986) CNIG, hoja 0668-6-8, captura 2023. Comprobada la parada Ciudadela en Atlas y Simulador, con WebKit emulado de 375 px y en la vista de plano. No se toca la web pública.

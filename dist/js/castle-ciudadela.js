@@ -88,7 +88,7 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   }
   // A continuous, joined strip. Face depths follow terrain under the foot
   // independently of the parapet, allowing the ditch and the ramp to descend.
-  function wall(points,{id,kind='east-masonry',width=.85,top,base,worn=.10,batter=.16,band=0,shadeNose=false,ditchMouths=false,spacing=null}){
+  function wall(points,{id,kind='east-masonry',width=.85,top,base,worn=.10,batter=.16,band=0,shadeNose=false,ditchMouths=false,spacing=null,crestShift=null}){
     const ns=joins(points);
     for(let i=1;i<points.length;i++){
       const a=points[i-1],b=points[i],l=dist(a,b),steps=Math.ceil(l/(spacing??(detail==='full'?1.55:2.5)));
@@ -97,7 +97,7 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
         const t=j/steps,p=mix(a,b,t),n=mix(ns[i-1],ns[i],t),h=top(p)+(noise(p.x,p.z)-.5)*worn;
         const outer=translate(p,n,width/2+batter),inner=translate(p,n,-width/2-batter*.25);
         const foot=(base?base(p):Math.min(grade(outer),grade(inner),grade(p)))-.32;
-        const y=Math.max(h,foot+.28),at=(w,hh)=>v3(translate(p,n,w),hh);
+        const y=Math.max(h,foot+.28),q=crestShift?.(p)??p,at=(w,hh)=>v3(translate(q,n,w),hh);
         return {o:at(width/2,y),i:at(-width/2,y),bo:v3(outer,foot),bi:v3(inner,foot),
           co:at(width/2+.045,y-.04),ci:at(-width/2-.045,y-.04),
           lo:at(width/2+.065,y-band),li:at(-width/2-.065,y-band)};
@@ -241,7 +241,16 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
     const f=clamp(Math.min(t/.18,(1-t)/.13),0,1),raw=grade(p)+1.95;
     return raw+f*f*(3-2*f)*(target-raw);
   };
-  wall(westReturn,{id:south,width:1.17,batter:.22,worn:.24,top:returnCrest});
+  // Register only the upper ribbon, following the slanted masonry band
+  // visible in ICV 2021/25 and CNIG MDS. The lower toes and both junctions
+  // keep their previous positions; there is no new navigable strip.
+  const returnShift=p=>{
+    const t=clamp(((p.x-wa.x)*wx+(p.z-wa.z)*wz)/(wx*wx+wz*wz),0,1);
+    const smooth=u=>{const x=clamp(u,0,1);return x*x*(3-2*x);};
+    const m=(1.87-.22*t)*smooth(t/.11)*smooth((1-t)/.10);
+    return {x:p.x+m,z:p.z};
+  };
+  wall(westReturn,{id:south,width:1.17,batter:.22,worn:.24,top:returnCrest,crestShift:returnShift});
   const wallHeights=[
     ['north-west-cell-wall',1.40],['north-small-remnant',.64],['north-centre-cell-walls',1.34],
     ['north-east-cell-walls',1.46],['north-east-short-remains',.55],['northLow',.32],
