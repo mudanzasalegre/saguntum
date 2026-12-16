@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="490" viewBox="0 0 990 490" role="img" aria-labelledby="t d"><title id="t">Croquis del fondo del foso de Ciudadela</title><desc id="d">Desde el panorama de 2018 se mira al suroeste. El retorno bajo y la línea exterior son dos trazas distintas, con diez y trece metros hasta el observador.</desc><rect width="990" height="490" rx="14" fill="#f3f1e7"/><style>text{font-family:DejaVu Sans,sans-serif;fill:#253638}</style>
+<text x="34" y="45" font-size="27">El rincón al pie del bastión · Croquis de lectura</text>
+<text x="35" y="70" font-size="15">Trazas de la maqueta y posición pública del panorama. No es un levantamiento.</text>
+<rect x="28" y="104" width="626" height="320" rx="10" fill="#fffcf4"/>
+<polyline points="41.50,172.36 59.74,173.31 96.79,206.18 358.80,327.78 405.73,357.61 473.37,364.83 504.53,387.63" fill="none" stroke="#a95937" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="73.80,208.84 183.24,230.12 344.36,278.76 368.68,257.48" fill="none" stroke="#28797e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="496.36,373.00 538.92,266.60 535.88,227.08 499.40,205.80 481.16,166.28 493.32,135.88 529.80,114.60 575.40,111.56 621.00,111.56" fill="none" stroke="#796956" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="481.43,113.65 368.68,257.48" fill="none" stroke="#28797e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polyline points="481.43,113.65 382.25,342.75" fill="none" stroke="#a95937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<circle cx="481.4259999996284" cy="113.64999999292195" r="7" fill="#274d8f" stroke="#f3f1e7" stroke-width="2"/>
+<circle cx="368.67999999946915" cy="257.4799999985844" r="6" fill="#28797e" stroke="#f3f1e7" stroke-width="2"/>
+<circle cx="382.24600000015926" cy="342.75199999660254" r="6" fill="#a95937" stroke="#f3f1e7" stroke-width="2"/>
+<text x="467" y="109" font-size="14">Panorama 2018</text>
+<text x="302" y="258" font-size="13">≈218°</text>
+<text x="419" y="291" font-size="13">≈203°</text>
+<text x="575" y="330" font-size="14">Bastión</text>
+<text x="45" y="133" font-size="18">↑ N</text>
+<text x="680" y="137" font-size="20">Retorno bajo</text>
+<text x="680" y="162" font-size="15">Final a 9,6–11,3 m del panorama.</text>
+<text x="680" y="209" font-size="20">Muralla exterior</text>
+<text x="680" y="234" font-size="15">Corte 109 a 13,1 m del panorama.</text>
+<text x="680" y="284" font-size="20">Lo que no se puede ver</text>
+<text x="680" y="309" font-size="15">El reverso del arco de la foto de 2015</text>
+<text x="680" y="332" font-size="15">queda fuera de esta lectura.</text>
+<polyline points="51.00,392.00 146.00,392.00" fill="none" stroke="#263939" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="413" font-size="12">5 m</text>
+<text x="34" y="461" font-size="14">Orientaciones aproximadas respecto al norte de cuadrícula (EPSG:25830). Dibujo propio, sin píxeles de Street View.</text>
+</svg>
