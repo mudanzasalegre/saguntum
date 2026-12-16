@@ -637,8 +637,14 @@ function conejeraArmasTurn(a,b,from,to){
    const crest=129.30+.13*Math.sin(Math.PI*clamp((t-.24)/.66,0,1));
    return join+pick*pick*(3-2*pick)*(crest-join);
   }
-  const f=clamp((t-.856)/.144,0,1);
-  return before+f*f*(3-2*f)*(131.55-before);
+  // The exposed outer band crosses two low shoulders and climbs towards
+  // Armas. The deep sag before the corner follows terrain, not masonry.
+  const profile=[[.14,128.60],[.22,128.52],[.34,128.65],[.42,129.54],
+   [.50,129.78],[.57,129.20],[.63,128.55],[.75,128.65],[.79,128.83],
+   [.83,129.82],[.87,130.56],[.92,131.37],[1,131.55]];
+  const j=Math.max(1,profile.findIndex(([u])=>u>=t));
+  const [u,h]=profile[j-1],[v,k]=profile[j],f=clamp((t-.14)/.07,0,1);
+  return before+f*f*(3-2*f)*(h+(k-h)*clamp((t-u)/(v-u),0,1)-before);
  };
 }
 // The ICV aerial view and CNIG surface separate this transverse crown
