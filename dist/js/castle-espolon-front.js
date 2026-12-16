@@ -5,6 +5,9 @@ export const ESPOLON_REGISTER = Object.freeze([[-0.2836208,39.6770984],[-0.28363
 // Decimetre controls are modelling estimates, not masonry survey elevations.
 // Rounded front and angular return share their hinge. Trim to the neighbouring run.
 const FRONT_CREST=[164.0,164.0,164.2,164.4,164.45,164.4,164.28,164.22];
+// Localised splayed masonry below the round nose, not a ledge across the
+// return. Interpret the external photographs within the existing wall toe.
+const BASE_BUTTRESS=[0,0,.24,1,.48,.10,0,0];
 const ANGLE_CREST=[164.22,164.15,164.25,164.55,165.0,163.6];
 export function espolonCrestAtSeam(range,index){
  if(!range)return null;
@@ -51,7 +54,9 @@ export function buildEspolonFront({outline,world,batch,keyFor,heightAt,qa,stats,
   const head=outside(topWidth,top),inHead=outside(-topWidth,top),inFoot=outside(-baseWidth,bodyBottom);
   const toeDistance=baseWidth+1.07*q, footY=edge?bodyBottom:Math.min(bodyBottom,field(p,n,toeDistance)-.24);
   const foot=outside(toeDistance,footY);
-  const shoulder=edge?outside(lerp(baseWidth,topWidth,.32),lerp(bodyBottom,top,.32)):outside(THICKNESS*.53,Math.min(top-1.10,bodyBottom+1.95));
+  const brace=BASE_BUTTRESS[i]??0;
+  const shoulder=edge?outside(lerp(baseWidth,topWidth,.32),lerp(bodyBottom,top,.32))
+    :outside(lerp(THICKNESS*.53,toeDistance,.34*brace),Math.min(top-1.10,bodyBottom+1.95+1.45*brace));
   return {head,inHead,inFoot,foot,shoulder,p};
  });
  const torso=[],base=[];
