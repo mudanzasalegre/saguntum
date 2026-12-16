@@ -343,11 +343,22 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
    const f=Math.min(1,i===2?u/1.45:1);
    return raw+f*f*(3-2*f)*(target-raw);
   };
+  // The upper edge bends into the courtyard before dropping to the next
+  // wall. Keep the existing rock and footing; do not extend the crest
+  // into the higher return running across it.
+  const fold=i===7?[[0,0,148.03],[.15,.42,147.82],[.28,1.08,147.61],[.41,1.92,146.58],
+   [.55,1.73,146.35],[.70,.99,146.32],[.80,.58,146.04],[.90,.39,145.01],[1,0,headAt(ledge.length)]]:null;
   for(let j=0;j<n;j++){
    const a=j*ledge.length/n,b=(j+1)*ledge.length/n;
-   block(ledge,a,b,-.89,.93,cutBottom,(_,u)=>headAt(u),key('refectorio-sur','gate-stone'),.84+jitter(i*8+j)*.13,.22);
+   if(!fold)block(ledge,a,b,-.89,.93,cutBottom,(_,u)=>headAt(u),key('refectorio-sur','gate-stone'),.84+jitter(i*8+j)*.13,.22);
    const v=.83+jitter(i+j)*.43;
    block(ledge,a,b,v,v+.84,cutBottom,q=>ground(q)+.27+.21*jitter(i+j*2),key('refectorio-sur','east-rock'),.86+jitter(j)*.12,.34);
+  }
+  if(fold)for(let k=1;k<fold.length;k++){
+   const pts=[fold[k-1],fold[k],fold[k],fold[k-1]],sides=[-.89,-.89,.93,.93];
+   const toe=pts.map(([t],j)=>{const p=ledge.point(t*ledge.length,sides[j]+Math.sign(sides[j])*.22);return vertex(p,cutBottom(p,t*ledge.length,sides[j]));});
+   const crest=pts.map(([t,v,y],j)=>vertex(ledge.point(t*ledge.length,sides[j]-v),y));
+   masonry(batch,key('refectorio-sur','gate-stone'),toe,crest,.84+jitter(i*8+k-1)*.13);
   }
  }
  const scrub=key('refectorio-patio','east-scrub'),twigs=key('refectorio-patio','wood');
