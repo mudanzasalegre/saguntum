@@ -130,7 +130,16 @@ function westSalientCrest(a,b,from,to){
  if(n<.001)return null;
  return (p,raw)=>{
   const t=Math.max(0,Math.min(1,((p.x-from.x)*dx+(p.z-from.z)*dz)/n));
-  const ay=WEST_SALIENT[i][2],by=WEST_SALIENT[i+1][2],y=ay+(by-ay)*t;
+  const ay=WEST_SALIENT[i][2],by=WEST_SALIENT[i+1][2];
+  let y=ay+(by-ay)*t;
+  if(i===4){
+   // The adjoining low return is already at the documented height. This
+   // turn stays low for the first half, then rises to its existing join.
+   const l=Math.sqrt(n),m=t*l,p=[[0,ay],[.55,162.06],[1.7,162.24],[2.85,162.39],
+    [3.47,162.87],[4.05,164.24],[5.20,164.76],[6.36,165.70],[l,by]];
+   const k=Math.max(1,p.findIndex(([u])=>u>=m)),[u0,h0]=p[k-1],[u1,h1]=p[k];
+   y=h0+(h1-h0)*Math.max(0,Math.min(1,(m-u0)/(u1-u0)));
+  }
   const f=i===0?Math.min(1,t/.38):i===WEST_SALIENT.length-2?Math.min(1,(1-t)/.55):1, w=f*f*(3-2*f);
   return raw+w*(y-raw);
  };
