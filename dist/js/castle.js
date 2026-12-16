@@ -1167,7 +1167,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   }
   return outside;
  }
- function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false,espolonSeam=null,joinEndpoint=null,battered=null,plainCoping=false,crestShift=null,outerShoulder=null,dosMayoNorthSkin=0,wallSpan=null,edgeJoints=null,topWidth=null,wallPlainSpan=null}={}){
+ function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false,espolonSeam=null,joinEndpoint=null,battered=null,plainCoping=false,crestShift=null,outerShoulder=null,dosMayoNorthSkin=0,dosMayoNorthUpper=false,wallSpan=null,edgeJoints=null,topWidth=null,wallPlainSpan=null}={}){
   for(let k=0;k<line.length-1;k++){
    const a=line[k],b=line[k+1],dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);if(length<.07)continue;
    const nx=-dz/length,nz=dx/length,n=Math.max(1,Math.ceil(length/1.8)),yaw=-Math.atan2(dz,dx);
@@ -1344,9 +1344,59 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
      quad(pp,pr(pb,hb,-1,false),pr(pa,ha,-1,false),pr(pa,ha,-1,true),pr(pb,hb,-1,true));
      quad(pp,pr(pa,ha,-1,true),pr(pa,ha,1,true),pr(pb,hb,1,true),pr(pb,hb,-1,true));
      batch.raw(keyFor(region,'parapetos',period,kind),pp,.96);
+     // This photographed northern arm has a continuous high band with narrow
+     // recessed rectangles on its plaza face. Retain the lower coping and
+     // deck; do not infer through-openings or apply this treatment to the turn.
+     const retainedBand=[1.6,17.9],stations=[2.6,4.23,5.87,7.44,9.12,10.64,12.36,13.97,15.46,17.01];
+     if(dosMayoNorthUpper){
+      const holes=stations.map((u,j)=>({x:u,a:u-(j%3===1?.20:.26),b:u+(j%3===1?.19:.25),j}));
+      const u0=Math.max(ta*length,retainedBand[0]),u1=Math.min(tb*length,retainedBand[1]);
+      if(u1-u0>.001){
+       const faceKey=keyFor(region,'dos-mayo-north-upper',period,'east-masonry');
+       const backingKey=keyFor(region,'dos-mayo-north-upper','unknown','east-recess');
+       const points=[u0,...holes.flatMap(h=>[h.a,h.b]).filter(v=>v>u0+.000001&&v<u1-.000001),u1].sort((a,b)=>a-b);
+       const F=[],M=[],D=[];
+       const atU=(u,d,y)=>{
+        const t=clamp((u/length-ta)/(tb-ta),0,1),q=shiftAt(t),i=insetAt(t);
+        return[a.x+dx*u/length+nx*(shift+inward*d)+q[0]+i[0],
+         ha.top+(hb.top-ha.top)*t+y,a.z+dz*u/length+nz*(shift+inward*d)+q[1]+i[1]];
+       };
+       const base=.478,crest=u=>1.385+.04*Math.sin(u*1.12)-.028*Math.cos(u*2.7);
+       const outwardSide=-.36,inner=.365,back=-.06;
+       function panel(out,a,b,c,d,expected){
+        const p=b.map((x,j)=>x-a[j]),q=c.map((x,j)=>x-a[j]);
+        const dot=(p[1]*q[2]-p[2]*q[1])*expected[0]+(p[2]*q[0]-p[0]*q[2])*expected[1]+(p[0]*q[1]-p[1]*q[0])*expected[2];
+        if(dot>=0)quad(out,a,b,c,d);else quad(out,d,c,b,a);
+       }
+       const I=[nx*inward,0,nz*inward],O=I.map(v=>-v),U=[dx/length,0,dz/length],V=U.map(v=>-v);
+       const front=(out,d,l,r,lo0,lo1,hi0,hi1,expected)=>panel(out,atU(l,d,lo0),atU(r,d,lo1),atU(r,d,hi1),atU(l,d,hi0),expected);
+       for(let j=0;j<points.length-1;j++){
+        const l=points[j],r=points[j+1],tl=crest(l),tr=crest(r),h=holes.find(h=>(l+r)*.5>h.a&&(l+r)*.5<h.b);
+        front(F,outwardSide,l,r,base,base,tl,tr,O);
+        panel(F,atU(l,outwardSide,tl),atU(r,outwardSide,tr),atU(r,inner,tr),atU(l,inner,tl),[0,1,0]);
+        if(!h){front(F,inner,l,r,base,base,tl,tr,I);continue;}
+        const floor=.52+(h.j%3)*.035,ceiling=1.19-(h.j%4)*.027;
+        front(F,inner,l,r,base,base,floor,floor,I);
+        front(F,inner,l,r,ceiling,ceiling,tl,tr,I);
+        front(D,back,l,r,floor,floor,ceiling,ceiling,I);
+        panel(M,atU(l,back,floor),atU(r,back,floor),atU(r,inner,floor),atU(l,inner,floor),[0,1,0]);
+        panel(M,atU(l,back,ceiling),atU(r,back,ceiling),atU(r,inner,ceiling),atU(l,inner,ceiling),[0,-1,0]);
+        if(Math.abs(l-h.a)<.00001)panel(M,atU(l,back,floor),atU(l,inner,floor),atU(l,inner,ceiling),atU(l,back,ceiling),U);
+        if(Math.abs(r-h.b)<.00001)panel(M,atU(r,back,floor),atU(r,inner,floor),atU(r,inner,ceiling),atU(r,back,ceiling),V);
+       }
+       for(const [u,normal]of [[u0,V],[u1,U]])if(retainedBand.some(x=>Math.abs(x-u)<.00001)){
+        const c=crest(u);
+        panel(F,atU(u,outwardSide,base),atU(u,inner,base),atU(u,inner,c),atU(u,outwardSide,c),normal);
+       }
+       batch.raw(faceKey,F,.97);batch.raw(faceKey,M,.8);batch.raw(backingKey,D,.97);
+       qa.dosMayoNorthUpper??={lengthM:retainedBand[1]-retainedBand[0],openingCount:stations.length,reliefOnly:true,unsurveyed:true,slots:[]};
+       for(const h of holes)if(h.x>=u0&&h.x<u1)qa.dosMayoNorthUpper.slots.push(atU(h.x,inner,.84));
+      }
+     }
      const step=crown.spacing||1.85,start=arcStart+length*ta,end=arcStart+length*tb;
      for(let along=Math.ceil(start/step)*step;along<end;along+=step){
       const local=(along-arcStart)/length,t=clamp((along-start)/(end-start),0,1),q=shiftAt(t),i=insetAt(t),angle=parapetAngle??crestAngle,mx=a.x+dx*local+nx*shift+q[0]+i[0],mz=a.z+dz*local+nz*shift+q[1]+i[1],mb=ha.top+(hb.top-ha.top)*t+.47,mh=crown.height||.87,mw=crown.width||.82;
+      if(dosMayoNorthUpper&&length*local+(mw+.05)*.5>retainedBand[0]&&length*local-(mw+.05)*.5<retainedBand[1])continue;
       if(clippedByGate(mx,mz,1)||noise(Math.round(along)*19)<(crown.loss||.10))continue;
       const kk=keyFor(region,'merlones',period,kind),slit=crown.slits&&noise(Math.round(along)*11)>.16;
       if(slit){
@@ -1486,6 +1536,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   if(projectionJoin){projectionJoin.start=samePoint(outline[i],projectionJoin.vertex);projectionJoin.end=samePoint(outline[i+1],projectionJoin.vertex);}
   wall([a,b],{height,thickness,fabric,battered:visitorHigh||visitorLow||(crown?null:(armasEastRiseRibbon(outline[i],outline[i+1],a,b,inward)||ciudadelaStoresNorthRim(outline[i],outline[i+1],a,b,inward,project)||ciudadelaNorthLedge(outline[i],outline[i+1],a,b,inward)||approachSquareReturn(outline[i],outline[i+1],a,b,inward)||approachShortShoulder(outline[i],outline[i+1],a,b,inward)||approachPlateauRim(outline[i],outline[i+1],a,b,inward,project)||centralApproachBatter(outline[i],outline[i+1],inward,project)||governorSouthBatter(outline[i],outline[i+1],inward,project))),joinEndpoint:ciudadelaTelegraphWestJoint.start||ciudadelaTelegraphWestJoint.end?ciudadelaTelegraphWestJoint:joinAtEnd||joinAtStart?estudiantesCornerJoint:(ciudadelaCorner.end||ciudadelaCorner.start?ciudadelaCorner:(conejeraJoin.start||conejeraJoin.end?conejeraJoin:projectionJoin??(armasLowCorner.start||armasLowCorner.end?armasLowCorner:null))),crown:northRim?null:crown,topCap:museumCrown||conejeraDescent(outline[i],outline[i+1],a,b,crown)||conejeraNorthPoint(outline[i],outline[i+1],a,b,crown)||governorSouthLowReturn(outline[i],outline[i+1],a,b)||governorWestLowLink(outline[i],outline[i+1],a,b,crown)||governorWestReturn(outline[i],outline[i+1],a,b,crown)||armasWestLowerLink(outline[i],outline[i+1],a,b,crown)||forumNorthLowerCurtain(outline[i],outline[i+1],a,b,crown)||estudiantesWestNext(outline[i],outline[i+1],a,b,crown)||estudiantesNorthKink(outline[i],outline[i+1],a,b,crown)||estudiantesLowDiagonal(outline[i],outline[i+1],a,b,crown)||conejeraTransverse(outline[i],outline[i+1],a,b,project)||conejeraArmasTurn(outline[i],outline[i+1],a,b)||conejeraWestRim(outline[i],outline[i+1],a,b,crown)||armasLowEastReturn(outline[i],outline[i+1],a,b)||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||ciudadelaTelegraphCurtain(outline[i],outline[i+1],a,b)||dosMayoCrest||northRim||dosMayoSetbackArms(outline[i],outline[i+1],a,b,crown)||dosMayoNorthMid(outline[i],outline[i+1],a,b,crown)||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaOuterLip(outline[i],outline[i+1],a,b)||ciudadelaLowSouthReturn(outline[i],outline[i+1],a,b)||ciudadelaLowNorthReturn(outline[i],outline[i+1],a,b)||ciudadelaSteepNorth(outline[i],outline[i+1],a,b,crown)||ciudadelaNorthElbow(outline[i],outline[i+1],a,b)||ciudadelaUpperNorthRampCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||centralApproachShortCap(outline[i],outline[i+1],a,b)||visitorWestReturnCrest(outline[i],outline[i+1],a,b)||visitorCentreExposedFlank(outline[i],outline[i+1],a,b,crown)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,plainCoping:!!visitorHigh||isCiudadelaNorthElbow(outline[i],outline[i+1]),crestShift:dosMayoSetbackShift(outline[i],outline[i+1],project),outerShoulder:estudiantesWestOuterCap(outline[i],outline[i+1])||ciudadelaCrossingCapShift(outline[i],outline[i+1],project)||dosMayoOuterShoulder(outline[i],outline[i+1],project),
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
+   dosMayoNorthUpper:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1]),
    dosMayoNorthSkin:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1])?inward:0,
    ...(centreShape??{}),
    ...(visitorNotch??{}),
