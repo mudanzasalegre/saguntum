@@ -337,9 +337,9 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   // Both current photographs show the shut rectilinear service entrance.
   // It is recessed behind a real opening on both faces, never a traversable gate.
   for(const [a,b] of [[g0+.05,at[4]-.028],[at[4]+.028,g1-.05]]){
-    shadeSanFernandoDoor({batch,key:key(west,'gallery-green','modern'),axis:curtain,start:a,end:b,foot:gateFloor-.24,head:gateHead-.05});
+    shadeSanFernandoDoor({batch,key:key(west,'gallery-green','modern'),axis:curtain,start:a,end:b,leafStart:g0+.05,leafEnd:g1-.05,foot:gateFloor-.24,head:gateHead-.05});
     if(full){
-      for(const y of [.20,1.43,2.28]) slab(curtain,key(west,'gallery-green','modern'),a+.035,b-.035,1.74,1.90,gateFloor+y,gateFloor+y+.055,sanFernandoDoorBandTint(y));
+      for(const y of [.20,1.43,2.28]) slab(curtain,key(west,'gallery-green','modern'),a+.035,b-.035,1.87,1.90,gateFloor+y,gateFloor+y+.055,sanFernandoDoorBandTint(y));
     }
   }
   report.threshold.floor=gateFloor;report.threshold.soffit=gateHead;report.threshold.width=g1-g0;
