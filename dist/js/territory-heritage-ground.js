@@ -61,13 +61,16 @@ export function conservationGround({group,material,heightAt,bounds}){
    if(row<h-1&&col<w-1)index.push(i,i+w,i+1,i+1,i+w,i+w+1);
   }
   const patches=active.flatMap(q=>[q.refinement?.bounds,q.neckRefinement?.bounds,q.coneRefinement?.bounds,q.apronRefinement?.bounds,q.forumNorthRefinement?.bounds,q.sanFernandoToeRefinement?.bounds,q.ciudadelaEastApronRefinement?.bounds]).filter(q=>q&&q[0]<r&&q[2]>l&&q[1]<b&&q[3]>t);
+  const contacts=active.map(q=>q.gravelRenderContact).filter(Boolean);
   const g=new T.BufferGeometry();
-  if(patches.length){
+  if(patches.length||contacts.length){
    // Split only cells intersecting the small refinement. Midpoints along
    // exterior edges stay on the original straight edge to avoid cracks.
    const dx=(r-l)/(w-1),dz=(b-t)/(h-1),sub=6;
-   const wanted=(col,row)=>col>=0&&row>=0&&col<w-1&&row<h-1&&patches.some(q=>
-    l+col*dx<q[2]&&l+(col+1)*dx>q[0]&&t+row*dz<q[3]&&t+(row+1)*dz>q[1]);
+   const hit=(q,col,row)=>l+col*dx<q[2]&&l+(col+1)*dx>q[0]&&t+row*dz<q[3]&&t+(row+1)*dz>q[1];
+   const valid=(col,row)=>col>=0&&row>=0&&col<w-1&&row<h-1;
+   const refined=(col,row)=>valid(col,row)&&patches.some(q=>hit(q,col,row));
+   const wanted=(col,row)=>valid(col,row)&&(refined(col,row)||contacts.some(q=>hit(q.bounds,col,row)));
    const pbuf=Array.from(pos),ubuf=Array.from(uv),indices=[],seen=new Map(),unrefined=new Map();
    function original(index){
     if(!unrefined.has(index))unrefined.set(index,grade(pos[3*index],pos[3*index+2],false));
@@ -85,12 +88,26 @@ export function conservationGround({group,material,heightAt,bounds}){
      const floor=fx+fz<=1?a0+(b0-a0)*fx+(c0-a0)*fz:d0+(c0-d0)*(1-fx)+(b0-d0)*(1-fz);
      // Keep the original triangle exactly wherever the correction is zero,
      // including the known covered passages. Do not resample their floor.
-     let y=floor+grade(x,z)-grade(x,z,false),a,other,fraction;
-     if(!u&&!wanted(col-1,row)){a=i;other=i+w;fraction=v/sub;}
-     else if(u===sub&&!wanted(col+1,row)){a=i+1;other=i+w+1;fraction=v/sub;}
-     else if(!v&&!wanted(col,row-1)){a=i;other=i+1;fraction=u/sub;}
-     else if(v===sub&&!wanted(col,row+1)){a=i+w;other=i+w+1;fraction=u/sub;}
-     if(a!==undefined)y=pos[3*a+1]+(pos[3*other+1]-pos[3*a+1])*fraction;
+     const graded=grade(x,z),analyticBase=grade(x,z,false);
+     const existingDetailed=refined(col,row)&&
+      (u>0||refined(col-1,row))&&(u<sub||refined(col+1,row))&&
+      (v>0||refined(col,row-1))&&(v<sub||refined(col,row+1));
+     const A=pos[i*3+1],B=pos[(i+1)*3+1],C=pos[(i+w)*3+1],D=pos[(i+w+1)*3+1];
+     const coarseVisible=fx+fz<=1?A+(B-A)*fx+(C-A)*fz:D+(C-D)*(1-fx)+(B-D)*(1-fz);
+     let y=existingDetailed?floor+graded-analyticBase:coarseVisible;
+     if(contacts.length&&
+        (u>0||wanted(col-1,row))&&(u<sub||wanted(col+1,row))&&
+        (v>0||wanted(col,row-1))&&(v<sub||wanted(col,row+1))){
+      for(const c of contacts){
+       const [x0,z0,x1,z1]=c.bounds;
+       if(x>x0&&x<x1&&z>z0&&z<z1){
+        // The path already uses the analytic grade. Correct only excess of the
+        // rendered terrain facet; don't move the road, terrain datum or stairs.
+        y-=c.weight(x,z)*Math.min(.24,Math.max(0,y-graded));
+        break;
+       }
+      }
+     }
      const n=pbuf.length/3;seen.set(key,n);pbuf.push(x,y,z);
      ubuf.push((x-left)/(right-left),1-(z-top)/(bottom-top));return n;
     };
@@ -110,7 +127,7 @@ export function conservationGround({group,material,heightAt,bounds}){
  function update(){
   const next=source?.relief||[];
   if(next.length===active.length&&next.every((p,i)=>p===active[i]))return;
-  const sameGrades=next.length===active.length&&next.every((p,i)=>p.delta===active[i].delta&&p.refinement===active[i].refinement&&p.neckRefinement===active[i].neckRefinement&&p.coneRefinement===active[i].coneRefinement&&p.apronRefinement===active[i].apronRefinement&&p.forumNorthRefinement===active[i].forumNorthRefinement&&p.sanFernandoToeRefinement===active[i].sanFernandoToeRefinement&&p.ciudadelaEastApronRefinement===active[i].ciudadelaEastApronRefinement);
+  const sameGrades=next.length===active.length&&next.every((p,i)=>p.delta===active[i].delta&&p.refinement===active[i].refinement&&p.neckRefinement===active[i].neckRefinement&&p.coneRefinement===active[i].coneRefinement&&p.apronRefinement===active[i].apronRefinement&&p.forumNorthRefinement===active[i].forumNorthRefinement&&p.sanFernandoToeRefinement===active[i].sanFernandoToeRefinement&&p.ciudadelaEastApronRefinement===active[i].ciudadelaEastApronRefinement&&p.gravelRenderContact===active[i].gravelRenderContact);
   active=next;
   const regions=joinRectangles(next.filter(p=>p.bounds).map(p=>p.bounds)),holes=next.flatMap(p=>p.cuts||[]),triangleHoles=next.flatMap(p=>p.triangleCuts||[]);
   if(holes.length>maxCuts||triangleHoles.length>maxTriangles)throw new Error('Demasiadas ventanas arqueológicas simultáneas');

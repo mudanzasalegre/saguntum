@@ -197,5 +197,12 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
   }
   ciudadelaEastApronRefinement={bounds:[l,t,r,b],width,height,delta};
  }
- return {cuts,triangleCuts,...coarse,...(ciudadelaEastApronRefinement?{ciudadelaEastApronRefinement}:{}),...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
+ const contact=castle?.gravelContact;
+ let gravelRenderContact=null;
+ if(contact){
+  const q=contact.bounds,ps=[frame.world(q.minX,q.minZ),frame.world(q.maxX,q.minZ),frame.world(q.minX,q.maxZ),frame.world(q.maxX,q.maxZ)];
+  const bounds=[Math.min(...ps.map(p=>p.x)),Math.min(...ps.map(p=>p.z)),Math.max(...ps.map(p=>p.x)),Math.max(...ps.map(p=>p.z))];
+  gravelRenderContact={bounds,weight:(x,z)=>contact.weight(((x-frame.tx)*frame.d-(z-frame.tz)*frame.b)/det,((z-frame.tz)*frame.a-(x-frame.tx)*frame.c)/det)};
+ }
+ return {cuts,triangleCuts,...coarse,...(gravelRenderContact?{gravelRenderContact}:{}),...(ciudadelaEastApronRefinement?{ciudadelaEastApronRefinement}:{}),...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
 }

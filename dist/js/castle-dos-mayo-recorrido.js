@@ -68,6 +68,25 @@ function projectedRibbon(src,width){
   };
   return {state,unit};
 }
+// Render contact on the existing gravel, not a new path or a grade change.
+export function dosMayoGravelContact(project){
+ const points=[...DOS_MAYO_GRAVEL_LINE,...DITCH_APPROACH,...UPPER_LANDING].map(p=>project(...p));
+ const j=DOS_MAYO_GRAVEL_LINE.length+19,a=points[j],b=points[j+1];
+ const dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz),nx=-dz/L,nz=dx/L;
+ const bounds={minX:Math.min(a.x,b.x)-1.12,minZ:Math.min(a.z,b.z)-1.12,
+  maxX:Math.max(a.x,b.x)+1.12,maxZ:Math.max(a.z,b.z)+1.12};
+ const r=projectedRibbon(points,w);
+ const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+ function weight(x,z){
+  const u=((x-a.x)*dx+(z-a.z)*dz)/L,t=Math.max(0,Math.min(1,u/L));
+  const A=r.state(j,t,-1),B=r.state(j,t,1);
+  const midX=(A.x+B.x)*.5,midZ=(A.z+B.z)*.5,H=Math.abs((B.x-A.x)*nx+(B.z-A.z)*nz)*.5;
+  const v=Math.abs((x-midX)*nx+(z-midZ)*nz);
+  return smooth((u-.42)/.55)*smooth((L+.2-u)/.48)*smooth((H+.23-v)/.20);
+ }
+ return {bounds,weight};
+}
+
 function containsPoint(p,poly){
   let inside=false;
   for(let i=0,j=poly.length-1;i<poly.length;j=i++){

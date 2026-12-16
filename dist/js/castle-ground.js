@@ -14,6 +14,7 @@ import {createEspolonGround} from './castle-espolon-ground.js';
 import {createForumNorthSlope} from './castle-forum-ladera-norte.js';
 import {createSanFernandoWallToe} from './castle-san-fernando-wall-toe.js';
 import {createCiudadelaEastApron} from './castle-ciudadela-east-apron.js';
+import {dosMayoGravelContact} from './castle-dos-mayo-recorrido.js';
 import {createDosMayoApron} from './castle-dos-mayo-apron.js';
 import {createWestGround} from './castle-west-ground.js';
 import {createCiudadelaNeck} from './castle-ciudadela-neck.js';
@@ -95,7 +96,7 @@ export function createCastleGround({project,heightAt}){
  const forumNorthSlope=createForumNorthSlope(project);
  const finalSurface=(x,z,raw=heightAt(x,z))=>forumNorthSlope.grade(x,z,conejeraSlope.grade(x,z,espolon.grade(x,z,baseSurface(x,z,raw))));
  const sample=(x,z)=>finalSurface(x,z,heightAt(x,z));
- return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight:finalSurface,baseSurface,sample,east,west,espolon,neck,conejeraSlope,forumNorthSlope,sanFernandoWallToe:createSanFernandoWallToe(project),ciudadelaEastApron:createCiudadelaEastApron(project),dosMayoApron:createDosMayoApron(project),espolonSouthBench:createEspolonSouthBench(project),espolonNorthShoulder:createEspolonNorthShoulder(project),
+ return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight:finalSurface,baseSurface,sample,east,west,espolon,neck,conejeraSlope,forumNorthSlope,gravelContact:dosMayoGravelContact(project),sanFernandoWallToe:createSanFernandoWallToe(project),ciudadelaEastApron:createCiudadelaEastApron(project),dosMayoApron:createDosMayoApron(project),espolonSouthBench:createEspolonSouthBench(project),espolonNorthShoulder:createEspolonNorthShoulder(project),
   almenara:{...gp,yaw,frontLevel,rearRise,depth,approach,departure,halfWidth:gateHalf,profile:gateProfile,world:gateWorld},
   method:'Western sector: orthometric 1 m bare-earth ICV LiDAR 2015, sheet 0668, spatially averaged for the render mesh; adjacent slopes retain source MDT. Forum and archaeological floors: local relative levels from photographed remains, anchored to the existing IGN south/east edge; curia platform built separately; Almenara passage and eastern paths graded continuously; eastern courtyards retain small relief and outer slopes retain source MDT; elevations are interpretive, not a new archaeological survey'};
 }
