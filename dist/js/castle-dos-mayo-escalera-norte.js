@@ -1,7 +1,7 @@
 /** Visible stone stair beneath the northern wall-walk in Dos de Mayo.
  * Registered against the 2015 ground photograph, a later matching view and the
  * 2023 CNIG ground/surface. The individual treads and buried body are not surveyed.
- * This intentionally adds no route, opening, access marker or modern barrier.
+ * The stonework is independent of the later, documented stair screen.
  */
 const axes=[[-.2825359,39.6767403],[-.282427259,39.676707743],[-.28256118,39.67668993]];
 const id='dos-mayo-escalera-norte';
@@ -43,6 +43,32 @@ export function buildDosMayoNorthStair({batch,keyFor,project,qa}){
   faces.push(...sid);
  }
  batch.raw(key('east-masonry'),faces,.88);
+ // The pale screen sits partway up the stair, above the visible lower
+ // treads. Two by two cross-braced panels are visible in 2025 and 2026.
+ // The position and frame dimensions are interpretive; no sign is transcribed.
+ const screen='dos-mayo-escalera-pantalla',gateKey=keyFor('dos-mayo',screen,'modern','sign-cream');
+ const tGate=4.52,bottom=164.111,top=165.25,o0=1.69,o1=3.19,om=(o0+o1)*.5,ym=(bottom+top)*.5;
+ const frame=[];
+ function rail(oA,yA,oB,yB,w=.043,depth=.078,front=0){
+  const u=oB-oA,v=yB-yA,l=Math.hypot(u,v),p=-v*w/(2*l),q=u*w/(2*l);
+  const local=[[oA+p,yA+q],[oB+p,yB+q],[oB-p,yB-q],[oA-p,yA-q]];
+  const a=local.map(([o,y])=>pos(tGate-depth*.5+front,o,y));
+  const b=local.map(([o,y])=>pos(tGate+depth*.5+front,o,y));
+  const across=[d[0],0,d[1]];
+  face(frame,...a,across.map(x=>-x));face(frame,...b,across);
+  for(let i=0;i<4;i++){
+   const j=(i+1)%4,[ox,oy]=local[i],[px,py]=local[j];
+   face(frame,a[i],a[j],b[j],b[i],[(oy-py)*n[0],px-ox,(oy-py)*n[1]]);
+  }
+ }
+ for(const o of [o0,om,o1])rail(o,bottom,o,top);
+ for(const y of [bottom,ym,top])rail(o0,y,o1,y);
+ for(const [a,b] of [[o0,om],[om,o1]])for(const [low,high] of [[bottom,ym],[ym,top]]){
+  rail(a,low,b,high,.030,.037,.028);rail(a,high,b,low,.030,.037,-.028);
+ }
+ batch.raw(gateKey,frame,.93);
+ qa.dosMayoStairScreen={component:screen,interpretive:true,openAccess:false,
+  frameCells:4,foot:pos(tGate,om,bottom),crossings:[(o0+om)*.5,(om+o1)*.5].flatMap(o=>[(bottom+ym)*.5,(ym+top)*.5].map(y=>pos(tGate,o,y)))};
  qa.dosMayoNorthStair={component:id,treads:rows.length-2,landing:true,rise:rows.at(-1)[1]-toe,dimensions:'interpretive',openAccess:false,
   toe:pos(rows[0][0],rows[0][3],toe),top:pos(rows.at(-1)[0],rows.at(-1)[2],rows.at(-1)[1]),
   samples:rows.slice(0,-1).map(([ta,y,lo,hi],i)=>{
