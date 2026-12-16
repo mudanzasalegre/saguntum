@@ -427,15 +427,18 @@ function forumNorthLowerCurtain(a,b,from,to,crown){
 }
 // Short pair immediately west of the Estudiantes cubo. Use the
  // coherent masonry strip, not higher vegetation at the northern bend.
-const ESTUDIANTES_WEST_NEXT=[[-0.2801497,39.6764306],[-0.2802522,39.6765128],[-0.2802853,39.67654]];
+const ESTUDIANTES_WEST_NEXT=[[-0.2801497,39.6764306],[-0.2802522,39.6765128],[-0.2802853,39.67654],[-0.2803238,39.6765464],[-0.280353,39.6765291]];
 function estudiantesWestNext(a,b,from,to,crown){
- const i=ESTUDIANTES_WEST_NEXT.findIndex((p,j)=>j<2&&samePoint(a,p)&&samePoint(b,ESTUDIANTES_WEST_NEXT[j+1]));
+ const i=ESTUDIANTES_WEST_NEXT.findIndex((p,j)=>j<4&&samePoint(a,p)&&samePoint(b,ESTUDIANTES_WEST_NEXT[j+1]));
  if(i<0)return null;
  const dx=to.x-from.x,dz=to.z-from.z,l=Math.hypot(dx,dz),offset=crown?.height!=null?crown.height+.47:0;
  return(p,raw)=>{
   const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/l,0,l);
-  const target=i===0?127.92+.40*t/l:128.32-.04*t/l;
-  const f=i===0?clamp(t/2.0,0,1):clamp((l-t)/2.0,0,1);
+  // The return follows the pale masonry band inside the foliage line.
+  // High cells beyond the north face do not belong to the crown.
+  const node=[127.92,128.32,128.28,128.62,128.35];
+  const target=node[i]+(node[i+1]-node[i])*t/l;
+  const f=i===0?clamp(t/2.0,0,1):i===3?clamp((l-t)/.8,0,1):1;
   return raw+f*f*(3-2*f)*(target-offset-raw);
  };
 }
