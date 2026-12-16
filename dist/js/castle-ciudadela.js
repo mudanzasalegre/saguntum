@@ -239,7 +239,12 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
     const t=clamp(((p.x-wa.x)*wx+(p.z-wa.z)*wz)/(wx*wx+wz*wz),0,1);
     const target=161.12-1.22*clamp((t-.14)/.64,0,1)-.62*clamp((t-.84)/.12,0,1);
     const f=clamp(Math.min(t/.18,(1-t)/.13),0,1),raw=grade(p)+1.95;
-    return raw+f*f*(3-2*f)*(target-raw);
+    const previous=raw+f*f*(3-2*f)*(target-raw);
+    // The central exposed high strip is level in the dense 2023 surface.
+    // Fade back into the existing endpoints, not the higher northern arm.
+    const blend=clamp(Math.min((t-.18)/.16,(.93-t)/.13),0,1);
+    const level=160.60-.067*clamp((t-.34)/.46,0,1);
+    return previous+blend*blend*(3-2*blend)*(level-previous);
   };
   // Register only the upper ribbon, following the slanted masonry band
   // visible in ICV 2021/25 and CNIG MDS. The lower toes and both junctions

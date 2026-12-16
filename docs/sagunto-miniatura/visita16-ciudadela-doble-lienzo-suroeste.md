@@ -1,0 +1,9 @@
+# Ciudadela: el doble lienzo hacia San Fernando
+
+En el encuentro suroeste hay **dos bordes distintos**: el muro exterior bajo y, unos metros más adentro, una cortina más alta y oblicua. Los dos se distinguen en las [ortofotos del ICV de 2024](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2024-de-la-comunitat-valenciana-en-rgbi-y-de-25-cm-de-resolucion) y [2025](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion). El intervalo abierto entre ellos se conserva. Confundir los dos perfiles levantaría el muro exterior casi cinco metros.
+
+![Comparación de la cortina alta en Atlas y Simulador](visita16-ciudadela-doble-lienzo-suroeste-visores.webp)
+
+La cortina interior ya existía en la maqueta, pero su coronación bajaba antes de llegar al extremo sur. En la parte abierta y mejor definida, el [modelo de superficie PNOA/CNIG de 2023](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13118296) muestra un tramo casi nivelado en torno a 160,55 m. Se ajusta ese tramo de la cortina y la transición a los extremos, sin alargarla ni unirla a otras fábricas. Se mantienen los arranques, el lienzo bajo, los pasos y el terreno.
+
+La superficie ICV de 2015, a un metro, también distingue los dos perfiles, pero no resuelve igual la coronación estrecha. Se empleó para distinguir la estructura del terreno adyacente, no para mezclar cotas entre vuelos. En 16 secciones, el error cuadrático medio frente al vuelo de 2023 pasa de 0,31 a 0,10 m en ambos visores; el ajuste máximo en esas cotas es de 0,62 m. Frente a la superficie de 2015, pasa de 1,54 a 1,66 m: esa serie, más gruesa y desplazada en planta, no se empleó para fijar la cota actual. Comprobados Atlas y Simulador en WebKit emulado de 375 px y en la vista de plano.
