@@ -135,6 +135,14 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     const plain=part===13||part===15||part===17||part===19;
     const top=s=>{
       const raw=mix(d0,d1,(s-u)/span);
+      if((part===1||part===2)&&!inPortal){
+        // The small return and adjacent landing share the same lower edge.
+        // On the return blend down only after leaving the taller corner.
+        const level=154.70-(slots?1.73:1.20);
+        if(part===2)return level;
+        const t=(s-at[1])/(at[2]-at[1]),f=Math.max(0,Math.min(1,(t-.36)/.49));
+        return mix(raw,level,f*f*(3-2*f));
+      }
       if(part===3&&!inPortal){
         // Retain every existing break and opening on the descending wall.
         // CNIG sections along the outer masonry, checked in ICV orthophotos,

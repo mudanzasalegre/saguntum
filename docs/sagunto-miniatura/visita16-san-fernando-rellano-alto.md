@@ -1,0 +1,7 @@
+# San Fernando: el rellano antes del descenso
+
+Antes del [lienzo que baja hacia la puerta verde](visita16-san-fernando-descenso-remate.md), las ortofotos muestran un remate casi horizontal de unos **5,5 m**. La maqueta lo elevaba aproximadamente un metro y le daba una caída que no aparece en los cortes del LiDAR. Se restituyó esa línea casi horizontal alrededor de **154,7 m** y se suavizó su unión con el retorno inmediatamente anterior. El quiebro alto, el descenso ya corregido y las aberturas se conservan.
+
+[Comparativa del remate y nueve perfiles](visita16-san-fernando-rellano-alto-visores.webp). Los nueve cortes del rellano dan 154,67–154,73 m en la banda de superficie del CNIG. La diferencia cuadrática media baja de **0,79 a 0,02 m en Atlas** y de **1,18 a 0,02 m en Simulador** en esa muestra. Los dos centímetros son el ajuste a la propia banda empleada de referencia, no una precisión topográfica de la maqueta. No se toca el firme, el muro por debajo del remate, la puerta de servicio, la cubierta ni el itinerario.
+
+Fuentes: ortofotos ICV 2021/2025 y [MDS](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13118296) / [MDT](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13151986) CNIG, hoja 0668-6-8, captura 2023. Se probó Puerta de San Fernando en Atlas y Simulador en WebKit emulado de 375 px y en la vista de plano. Sin cambios en la web pública.
