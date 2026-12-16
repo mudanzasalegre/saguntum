@@ -171,7 +171,7 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
  const overlay=localSurface?.overlay;
  const refined=overlay?buildTerrainGeometry(data,(x,z)=>overlay.grade(x,z,local.meshHeightAt(x,z)),patches,
    {...localOptions,localDetail:[...localOptions.localDetail,overlay.detail,...(overlay.additionalDetails??[])]}):local;
- const {geometry:geo,border,meshHeightAt}=refined,segments=border.length,architectureHeightAt=architecture.meshHeightAt;
+ const {geometry:geo,border}=refined,meshHeightAt=overlay?.postMesh?.(geo,refined.meshHeightAt)??refined.meshHeightAt,segments=border.length,architectureHeightAt=architecture.meshHeightAt;
  if(local!==architecture&&local!==refined)local.geometry.dispose();
  if(refined!==architecture)architecture.geometry.dispose();
  let photo,natural,textureWarning=null;
