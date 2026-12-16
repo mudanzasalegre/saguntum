@@ -18,7 +18,7 @@ export function territorialWindow(cut,frame){
 
 export function reliefDelta(p,x,z,includeRefinement=true){
  const base=reliefGridDelta(p,x,z);
- const refined=includeRefinement?reliefGridDelta(p.refinement??{},x,z)+reliefGridDelta(p.neckRefinement??{},x,z)+reliefGridDelta(p.coneRefinement??{},x,z)+reliefGridDelta(p.apronRefinement??{},x,z)+reliefGridDelta(p.forumNorthRefinement??{},x,z)+reliefGridDelta(p.sanFernandoToeRefinement??{},x,z)+reliefGridDelta(p.ciudadelaEastApronRefinement??{},x,z)+reliefGridDelta(p.almenaraLowStripRefinement??{},x,z):0;
+ const refined=includeRefinement?reliefGridDelta(p.refinement??{},x,z)+reliefGridDelta(p.neckRefinement??{},x,z)+reliefGridDelta(p.coneRefinement??{},x,z)+reliefGridDelta(p.apronRefinement??{},x,z)+reliefGridDelta(p.forumNorthRefinement??{},x,z)+reliefGridDelta(p.sanFernandoToeRefinement??{},x,z)+reliefGridDelta(p.ciudadelaEastApronRefinement??{},x,z)+reliefGridDelta(p.almenaraLowStripRefinement??{},x,z)+reliefGridDelta(p.dosMayoSouthRockRefinement??{},x,z):0;
  if(p.supplemental?.length)return base+refined+p.supplemental.reduce((y,r)=>y+reliefGridDelta(r,x,z),0);
  return base+refined;
 }
@@ -213,6 +213,27 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
   }
   almenaraLowStripRefinement={bounds:[l,t,r,b],width,height,delta};
  }
+ let dosMayoSouthRockRefinement=null;
+ const southRock=castle?.dosMayoSouthRock;
+ if(southRock){
+  const q=southRock.bounds;
+  const ps=[frame.world(q.minX,q.minZ),frame.world(q.minX,q.maxZ),frame.world(q.maxX,q.minZ),frame.world(q.maxX,q.maxZ)];
+  const l=Math.floor(Math.min(...ps.map(p=>p.x)))-1,t=Math.floor(Math.min(...ps.map(p=>p.z)))-1;
+  const r=Math.ceil(Math.max(...ps.map(p=>p.x)))+1,b=Math.ceil(Math.max(...ps.map(p=>p.z)))+1;
+  const step=.25,width=Math.round((r-l)/step)+1,height=Math.round((b-t)/step)+1,delta=new Float32Array(width*height);
+  const existing=[coarse,refinement,neckRefinement,coneRefinement,apronRefinement,forumNorthRefinement,sanFernandoToeRefinement,ciudadelaEastApronRefinement,almenaraLowStripRefinement,...supplemental].filter(Boolean);
+  for(let j=1;j<height-1;j++)for(let i=1;i<width-1;i++){
+   const x=l+i*step,z=t+j*step;
+   const lx=((x-frame.tx)*frame.d-(z-frame.tz)*frame.b)/det,lz=((z-frame.tz)*frame.a-(x-frame.tx)*frame.c)/det;
+   const prior=heightAt(x,z)+existing.reduce((h,q)=>h+reliefGridDelta(q,x,z),0);
+   // The west edge of the rendered conservation tile does not extend
+   // across the entire sample crop. Blend back to its unmodified join.
+   const distance=Math.min(x-bounds[0],bounds[2]-x,z-bounds[1],bounds[3]-z);
+   const clear=Math.max(0,Math.min(1,(distance-1.10)/2.25));
+   delta[j*width+i]=(southRock.grade(lx,lz,prior)-prior)*clear*clear*(3-2*clear);
+  }
+  dosMayoSouthRockRefinement={bounds:[l,t,r,b],width,height,delta};
+ }
  const contact=castle?.gravelContact;
  let gravelRenderContact=null;
  if(contact){
@@ -220,5 +241,5 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
   const bounds=[Math.min(...ps.map(p=>p.x)),Math.min(...ps.map(p=>p.z)),Math.max(...ps.map(p=>p.x)),Math.max(...ps.map(p=>p.z))];
   gravelRenderContact={bounds,weight:(x,z)=>contact.weight(((x-frame.tx)*frame.d-(z-frame.tz)*frame.b)/det,((z-frame.tz)*frame.a-(x-frame.tx)*frame.c)/det)};
  }
- return {cuts,triangleCuts,...coarse,...(almenaraLowStripRefinement?{almenaraLowStripRefinement}:{}),...(gravelRenderContact?{gravelRenderContact}:{}),...(ciudadelaEastApronRefinement?{ciudadelaEastApronRefinement}:{}),...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
+ return {cuts,triangleCuts,...coarse,...(dosMayoSouthRockRefinement?{dosMayoSouthRockRefinement}:{}),...(almenaraLowStripRefinement?{almenaraLowStripRefinement}:{}),...(gravelRenderContact?{gravelRenderContact}:{}),...(ciudadelaEastApronRefinement?{ciudadelaEastApronRefinement}:{}),...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
 }
