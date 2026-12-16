@@ -135,6 +135,15 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     const plain=part===13||part===15||part===17||part===19;
     const top=s=>{
       const raw=mix(d0,d1,(s-u)/span);
+      if(part===0){
+        // The last third of the outer parapet is lower than the long first
+        // run. ICV separates the exterior ribbon from the path behind it.
+        // Adjust the masonry silhouette; keep both ends and every opening.
+        const m=s-at[0],l=at[1]-at[0],ease=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
+        const f=ease((m-23.35)/1.92)*ease((l-m)/3.35);
+        const crest=154.83+.24*ease((33.0-m)/10.5)-.12*ease(1-Math.abs(m-27.12)/2.17);
+        return mix(raw,crest-(slots?1.73:1.20),f);
+      }
       if((part===1||part===2)&&!inPortal){
         // The small return and adjacent landing share the same lower edge.
         // On the return blend down only after leaving the taller corner.
