@@ -1,0 +1,17 @@
+# Castillo, visita 16 · el saliente alto al norte del Centro de Visitantes
+
+El próximo ajuste de estructura en Estudiantes está en el **saliente rectangular al norte del Centro de Visitantes**, no en el tejado rojo. En el [barrido general anterior](visita16-auditoria-silueta-20261216-0550.md), varios cortes de esta zona presentaban diferencias grandes. Al separar las superficies, resulta que no todos los avisos corresponden al mismo elemento.
+
+![Planta y tres perfiles del saliente visiblemente separado del edificio](visita16-estudiantes-saliente-centro-perfiles.webp)
+
+| Tramo | Qué se ve y qué se conserva |
+| --- | --- |
+| 265 | El arranque del lienzo ya se corrigió en los [primeros 11 m](visita16-estudiantes-centro-flanco-visto.md). Más abajo, cubierta, fábrica y árboles se cruzan dentro de la banda de medición; no cabe aplicar la misma elevación a todo el muro. |
+| 266 | El quiebro exterior se aproxima en planta a un frente alto e independiente del faldón rojo. La cota máxima local ronda 125,9–126,4 m en 2023 y 124,1–125,4 m en 2015. En cinco secciones, el máximo de 2023 está entre 2,5 y 3 m hacia el interior del eje cartografiado. La maqueta solo marca un frente bajo, en torno a 117,4–117,9 m en su cuerpo principal. |
+| 267 | Retorno contiguo al saliente. Los cortes tampoco atraviesan el tejado rojo del modelo; falta fijar el encuentro y decidir cuánto corresponde a coronación o a resaltes interiores. |
+| 268–270 | Los perfiles sí cruzan la cubierta roja hacia dentro, como en la [separación previa de muro y cubierta](visita16-estudiantes-corte-cubierta-muralla.md). Su altura no debe trasladarse a la muralla. |
+| 0 | Otra franja alta, al oeste del centro, que no queda resuelta por este contraste. No se toca el [retorno bajo ya ajustado](visita16-estudiantes-centro-retorno-bajo.md). |
+
+Las [ortofotos ICV de 2021](https://terramapas.icv.gva.es/0202_2021CVAL0025?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:25830&BBOX=733355,4395349,733435,4395416&WIDTH=960&HEIGHT=804&LAYERS=2021CVAL0025_RGB&STYLES=&FORMAT=image/jpeg), [2024](https://terramapas.icv.gva.es/0202_2024CVAL0025?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:25830&BBOX=733355,4395349,733435,4395416&WIDTH=960&HEIGHT=804&LAYERS=2024CVAL0025_RGB&STYLES=&FORMAT=image/jpeg) y [2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:25830&BBOX=733355,4395349,733435,4395416&WIDTH=960&HEIGHT=804&LAYERS=2025PVAL0015_RGB&STYLES=&FORMAT=image/jpeg) muestran ese saliente y el encuentro con el faldón. Los cortes cruzan el [modelo de superficie](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13118296) y el [modelo del terreno](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13151986) CNIG, de 0,5 m, y el modelo de superficie ICV de 2015, de 1 m. La diferencia entre los años no se interpreta como una obra datada: influyen la resolución y la forma de muestrear una cara vertical.
+
+Esta comprobación no identifica el uso o la época del saliente, ni los objetos claros que se ven en su interior. Para trasladar la forma al modelo hay que separar el frente alto, sus dos retornos y la superficie que queda detrás. Se han verificado 35 perfiles locales en los modelos de Atlas y Simulador, además del control general de 929 cortes. El cambio de esta ronda es documental: no se levantan muros, no se completa un interior y no se modifica el Site.
