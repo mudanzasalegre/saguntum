@@ -88,10 +88,10 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   }
   // A continuous, joined strip. Face depths follow terrain under the foot
   // independently of the parapet, allowing the ditch and the ramp to descend.
-  function wall(points,{id,kind='east-masonry',width=.85,top,base,worn=.10,batter=.16,band=0,shadeNose=false,ditchMouths=false}){
+  function wall(points,{id,kind='east-masonry',width=.85,top,base,worn=.10,batter=.16,band=0,shadeNose=false,ditchMouths=false,spacing=null}){
     const ns=joins(points);
     for(let i=1;i<points.length;i++){
-      const a=points[i-1],b=points[i],l=dist(a,b),steps=Math.ceil(l/(detail==='full'?1.55:2.5));
+      const a=points[i-1],b=points[i],l=dist(a,b),steps=Math.ceil(l/(spacing??(detail==='full'?1.55:2.5)));
       const normal=[(b.z-a.z)/l,0,(a.x-b.x)/l];
       function profile(j){
         const t=j/steps,p=mix(a,b,t),n=mix(ns[i-1],ns[i],t),h=top(p)+(noise(p.x,p.z)-.5)*worn;
@@ -254,6 +254,21 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
       const t=clamp(dist(pts[0],p)/total,0,1),lost=h>.7?.72*Math.exp(-((t-.71)**2)/.022):.15;
       return grade(p)+h*(1-lost);
     };
+    if(tr==='north-west-cell-wall'){
+      // The visible north-west partition rises from a low southern return,
+      // stays nearly level across the middle, then drops at the north rim.
+      // Keep the plan and connections fixed; only calibrate the measured crest.
+      const knots=[[0,165.48],[.061,166.78],[.100,167.42],[.250,167.51],
+        [.420,167.48],[.620,167.30],[.790,167.19],[.872,166.64],[.934,166.33],[1,166.10]];
+      const crest=p=>{
+        const t=clamp(dist(pts[0],p)/total,0,1);
+        const j=knots.findIndex(([u])=>u>=t);
+        if(j<=0)return knots[j===0?0:knots.length-1][1];
+        const [u,h]=knots[j-1],[v,k]=knots[j];return h+(k-h)*(t-u)/(v-u);
+      };
+      wall(pts,{id:rooms,kind:'east-masonry',width:.86,batter:.15,worn:.11,top:crest,spacing:.56});
+      continue;
+    }
     if(tr==='north-small-remnant'){
       // Three ICV orthophotos and the paired 2023 CNIG surfaces show a raised
       // stub, then a real break before northSplitFoot. Calibrate only this stub.
