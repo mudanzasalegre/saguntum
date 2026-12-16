@@ -42,11 +42,11 @@ export function createSanFernandoWallToe(project){
  const ex=(e.x-p.x)/10,ez=(e.z-p.z)/10,nx=(n.x-p.x)/10,nz=(n.z-p.z)/10,det=ex*nz-ez*nx;
  const world=(u,v)=>({x:p.x+ex*u+nx*v,z:p.z+ez*u+nz*v});
  const box=[world(0,0),world(11,0),world(11,15),world(0,15)];
- const bounds={minX:Math.min(...box.map(q=>q.x)),maxX:Math.max(...box.map(q=>q.x)),
+ const toeBounds={minX:Math.min(...box.map(q=>q.x)),maxX:Math.max(...box.map(q=>q.x)),
   minZ:Math.min(...box.map(q=>q.z)),maxZ:Math.max(...box.map(q=>q.z))};
- const detail={...bounds,step:.36};
- function grade(x,z,raw){
-  if(x<=bounds.minX||x>=bounds.maxX||z<=bounds.minZ||z>=bounds.maxZ)return raw;
+ const detail={...toeBounds,step:.36};
+ function toeGrade(x,z,raw){
+  if(x<=toeBounds.minX||x>=toeBounds.maxX||z<=toeBounds.minZ||z>=toeBounds.maxZ)return raw;
   const dx=x-p.x,dz=z-p.z,u=(dx*nz-dz*nx)/det,v=(dz*ex-dx*ez)/det;
   if(u<=0||v<=0||u>=11||v>=15)return raw;
   // Follow the exterior foot obliquely without grading the wall foundation.
@@ -60,5 +60,28 @@ export function createSanFernandoWallToe(project){
   const dem=130+.01*mix(mix(A[i],A[i+1],fx),mix(B[i],B[i+1],fx),fy);
   return raw-Math.min(2.42,Math.max(0,raw-dem))*weight;
  }
- return {bounds,detail,grade};
+ // The outer paved landing is visible below the closed green leaf in
+ // Aparici 2025, CASVA 7 p. 17. ICV 2015 surface cells on the clear side
+ // bound this shallow support, but do not describe the leaf or stair.
+ const [sw,se,nw]=[[-.281333353188,39.675774830934],[-.281286320379,39.675776161355],
+  [-.281332420684,39.675816427965]].map(p=>project(...p));
+ const ax=se.x-sw.x,az=se.z-sw.z,bx=nw.x-sw.x,bz=nw.z-sw.z,cross=ax*bz-az*bx;
+ const ne={x:se.x+bx,z:se.z+bz};
+ const corners=[sw,se,nw,ne],arrivalDetail={
+  minX:Math.min(...corners.map(p=>p.x)),maxX:Math.max(...corners.map(p=>p.x)),
+  minZ:Math.min(...corners.map(p=>p.z)),maxZ:Math.max(...corners.map(p=>p.z)),step:.36};
+ const bounds={minX:Math.min(toeBounds.minX,arrivalDetail.minX),maxX:Math.max(toeBounds.maxX,arrivalDetail.maxX),
+  minZ:Math.min(toeBounds.minZ,arrivalDetail.minZ),maxZ:Math.max(toeBounds.maxZ,arrivalDetail.maxZ)};
+ function grade(x,z,raw){
+  const base=toeGrade(x,z,raw);
+  if(x<=arrivalDetail.minX||x>=arrivalDetail.maxX||z<=arrivalDetail.minZ||z>=arrivalDetail.maxZ)return base;
+  const dx=x-sw.x,dz=z-sw.z,u=(dx*bz-dz*bx)/cross,v=(dz*ax-dx*az)/cross;
+  if(u<=0||v<=0||u>=1||v>=1||!Number.isFinite(u+v))return base;
+  // Leave the western rocks, wall foot and upper path at their existing
+  // grade. The closed leaf and its surveyed approach are not opened.
+  const blend=smooth(u/.24)*smooth((1-u)/.14)*smooth(v/.22)*smooth((1-v)/.28);
+  const target=139.56+.07*u+.04*v;
+  return base+Math.min(1.70,Math.max(0,target-base))*blend;
+ }
+ return {bounds,detail,arrivalDetail,grade};
 }
