@@ -583,7 +583,12 @@ function estudiantesNorthKink(a,b,from,to,crown){
   const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
   const target=i===0?138.9+1.6*clamp((t-.05)/.40,0,1)+4.95*clamp((t-.46)/.19,0,1):145.45+.25*t;
   const f=i===0?clamp(t*l/1.6,0,1):clamp((1-t)*l/1.65,0,1);
-  return raw+f*f*(3-2*f)*(target-offset-raw);
+  const previous=raw+f*f*(3-2*f)*(target-offset-raw);
+  // One continuous crest inside the NW corner, visible in the older and
+  // recent ICV orthophotos. Follow the CNIG ribbon only through the middle.
+  // Leave the prior miter, the stepped return and the surviving crown alone.
+  const blend=k=>{const u=clamp(k,0,1);return u*u*(3-2*u);};
+  return previous+(i===1?.88*blend((t-.18)/.27)*blend((.97-t)/.24):0);
  };
 }
 // Low diagonal west of Estudiantes. Follow the measured masonry
