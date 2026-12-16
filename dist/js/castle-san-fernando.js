@@ -151,6 +151,17 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
         const k=Math.max(0,Math.min(1,(s-at[5])/(at[10]-at[5])));
         return mix(145.58,145.60,k)-(slots?1.73:1.20);
       }
+      if(part===13){
+        // Narrow lower parapet, separate from the wide west platform.
+        // Recover the low middle and the rise towards the eastern end.
+        const m=s-at[13],length=at[14]-at[13];
+        const pts=[[0,139.40],[2.5,138.79],[4.3,138.23],[7.2,138.42],[9.6,138.61],
+          [10.8,139.84],[12.6,141.05],[16.0,141.10],[length,140.90]];
+        const k=Math.max(1,pts.findIndex(([u])=>u>=m)),[u0,h0]=pts[k-1],[u1,h1]=pts[k];
+        const crest=mix(h0,h1,Math.min(1,Math.max(0,(m-u0)/(u1-u0))));
+        const f=Math.max(0,Math.min(1,m/1.7,(length-m)/1.7));
+        return mix(raw,crest-.87,f*f*(3-2*f));
+      }
       return registeredSouthDeck(part,s,raw,plain?.87:1.20);
     };
     const lower=inPortal?gateHead:(s,side,x,z)=>Math.min(heightAt(x,z),datum(s,wallWidth*.5),top(s)-.15)-.38;
