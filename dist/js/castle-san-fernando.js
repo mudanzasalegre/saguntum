@@ -170,6 +170,17 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
         const f=Math.max(0,Math.min(1,m/1.6,(l-m)/1.8));
         return mix(raw,crest-1.20,f*f*(3-2*f));
       }
+      if(part===15){
+        // The long plain panel is lower than the shoulder to either side.
+        // Match the near-axis stone ribbon, not the terrace behind it.
+        const m=s-at[15],l=at[16]-at[15];
+        const pts=[[0,139.95],[2.5,139.27],[3.6,138.94],[7.2,138.94],
+          [8.4,139.10],[14.5,139.15],[15.6,139.76],[18.2,140.13],[l,140.56]];
+        const k=Math.max(1,pts.findIndex(([u])=>u>=m)),[u0,h0]=pts[k-1],[u1,h1]=pts[k];
+        const crest=mix(h0,h1,Math.max(0,Math.min(1,(m-u0)/(u1-u0))));
+        const f=Math.max(0,Math.min(1,m/2.1,(l-m)/1.95));
+        return mix(raw,crest-.87,f*f*(3-2*f));
+      }
       return registeredSouthDeck(part,s,raw,plain?.87:1.20);
     };
     const lower=inPortal?gateHead:(s,side,x,z)=>Math.min(heightAt(x,z),datum(s,wallWidth*.5),top(s)-.15)-.38;
