@@ -291,7 +291,9 @@ function armasEastRise(a,b,from,to){
  return (p,raw)=>{
   const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
   const controls=i===0?[[0,134.58],[.62,134.55],[1,136.78]]:
-   i===2?[[0,136.72],[.48,136.85],[.72,140.55],[.97,145.70],[1,146.15]]:
+   i===2?[[0,136.72],[.09,136.65],[.19,136.25],[.38,136.22],[.44,136.80],
+    [.50,137.98],[.575,138.79],[.65,140.60],[.72,141.41],[.79,141.64],
+    [.85,142.88],[.94,145.18],[1,146.15]]:
    [[0,ARMAS_EAST_RISE[i][2]],[1,ARMAS_EAST_RISE[i+1][2]]];
   const j=Math.max(1,controls.findIndex(([s])=>s>=t));
   const [s,a]=controls[j-1],[e,b]=controls[j];
