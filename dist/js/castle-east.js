@@ -139,6 +139,22 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
  // Raised present military terraces; their interior retaining faces, unroofed
  // decks and stairs are separate from the natural slope below the curtains.
  for(const f of platforms.filter(f=>f.id!=='battery-n'&&f.id!=='battery-e')){
+  if(f.id==='battery-nw'){
+   // The green open strip in the 2025 orthophoto is near the surrounding
+   // grade, not a platform at the tall outer parapet. Separate the inner
+   // face and its two short returns without regrading the terrain or
+   // implying that the outer projection or its stairs are accessible.
+   const floorLevel=131.85,innerRim=[133.96,134.12];
+   for(let i=0;i<f.polygon.length;i++){
+    const a=f.polygon[i],b=f.polygon[(i+1)%f.polygon.length],dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz;
+    const heights=i===0?innerRim:i===1?[innerRim[1],f.deck]:i===2?[f.deck,f.deck]:[f.deck,innerRim[0]];
+    const crest=p=>heights[0]+(heights[1]-heights[0])*clamp(((p.x-a.x)*dx+(p.z-a.z)*dz)/l,0,1);
+    section(a,b,{id:i===2?f.id:'battery-nw-inner-edge',top:crest,bottom:p=>Math.min(131.62,heightAt(p.x,p.z)-.40),thickness:.65,seed:440+i,kind:'east-masonry'});
+   }
+   flatFloor(f.polygon,floorLevel,f.id+'-floor','east-earth',.97);
+   record.platforms.push({id:f.id,polygon:f.polygon,deck:floorLevel,innerRim,outerDeck:f.deck,roof:false,heightConfidence:'ICV/PNOA LiDAR near-grade surface; ends are interpreted'});
+   continue;
+  }
   for(let i=0;i<f.polygon.length;i++)section(f.polygon[i],f.polygon[(i+1)%f.polygon.length],{id:f.id,top:f.deck,thickness:.65,seed:440+i,kind:'east-masonry'});
   flatFloor(f.polygon,f.deck+.035,f.id+'-floor','east-earth',.97);
   record.platforms.push({id:f.id,polygon:f.polygon,deck:f.deck,roof:false,heightConfidence:'photographic-relative-estimate'});

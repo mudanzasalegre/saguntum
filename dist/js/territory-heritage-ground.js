@@ -60,7 +60,7 @@ export function conservationGround({group,material,heightAt,bounds}){
    uv[2*i]=(x-left)/(right-left);uv[2*i+1]=1-(z-top)/(bottom-top);
    if(row<h-1&&col<w-1)index.push(i,i+w,i+1,i+1,i+w,i+w+1);
   }
-  const patches=active.flatMap(q=>[q.refinement?.bounds,q.neckRefinement?.bounds,q.coneRefinement?.bounds,q.apronRefinement?.bounds,q.forumNorthRefinement?.bounds,q.sanFernandoToeRefinement?.bounds,q.ciudadelaEastApronRefinement?.bounds]).filter(q=>q&&q[0]<r&&q[2]>l&&q[1]<b&&q[3]>t);
+  const patches=active.flatMap(q=>[q.refinement?.bounds,q.neckRefinement?.bounds,q.coneRefinement?.bounds,q.apronRefinement?.bounds,q.forumNorthRefinement?.bounds,q.sanFernandoToeRefinement?.bounds,q.ciudadelaEastApronRefinement?.bounds,q.almenaraLowStripRefinement?.bounds]).filter(q=>q&&q[0]<r&&q[2]>l&&q[1]<b&&q[3]>t);
   const contacts=active.map(q=>q.gravelRenderContact).filter(Boolean);
   const g=new T.BufferGeometry();
   if(patches.length||contacts.length){
@@ -127,7 +127,7 @@ export function conservationGround({group,material,heightAt,bounds}){
  function update(){
   const next=source?.relief||[];
   if(next.length===active.length&&next.every((p,i)=>p===active[i]))return;
-  const sameGrades=next.length===active.length&&next.every((p,i)=>p.delta===active[i].delta&&p.refinement===active[i].refinement&&p.neckRefinement===active[i].neckRefinement&&p.coneRefinement===active[i].coneRefinement&&p.apronRefinement===active[i].apronRefinement&&p.forumNorthRefinement===active[i].forumNorthRefinement&&p.sanFernandoToeRefinement===active[i].sanFernandoToeRefinement&&p.ciudadelaEastApronRefinement===active[i].ciudadelaEastApronRefinement&&p.gravelRenderContact===active[i].gravelRenderContact);
+  const sameGrades=next.length===active.length&&next.every((p,i)=>p.delta===active[i].delta&&p.refinement===active[i].refinement&&p.neckRefinement===active[i].neckRefinement&&p.coneRefinement===active[i].coneRefinement&&p.apronRefinement===active[i].apronRefinement&&p.forumNorthRefinement===active[i].forumNorthRefinement&&p.sanFernandoToeRefinement===active[i].sanFernandoToeRefinement&&p.ciudadelaEastApronRefinement===active[i].ciudadelaEastApronRefinement&&p.almenaraLowStripRefinement===active[i].almenaraLowStripRefinement&&p.gravelRenderContact===active[i].gravelRenderContact);
   active=next;
   const regions=joinRectangles(next.filter(p=>p.bounds).map(p=>p.bounds)),holes=next.flatMap(p=>p.cuts||[]),triangleHoles=next.flatMap(p=>p.triangleCuts||[]);
   if(holes.length>maxCuts||triangleHoles.length>maxTriangles)throw new Error('Demasiadas ventanas arqueológicas simultáneas');
