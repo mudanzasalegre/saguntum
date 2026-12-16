@@ -20,7 +20,7 @@ import {towerFocus,centralBounds,isRefectorioPerimeter} from './castle-refectori
 import {buildCiudadela,CIUDADELA_REPLACED_WALL_IDS} from './castle-ciudadela.js';
 import {buildSanFernando,SAN_FERNANDO_REPLACED_WALL_IDS,isSanFernandoPerimeterSegment} from './castle-san-fernando.js';
 import {buildDosMayoStores} from './castle-dos-mayo-almacenes.js';
-import {buildDosMayoGravel,replacesDosMayoGravel,bindDosMayoGravel} from './castle-dos-mayo-recorrido.js';
+import {buildDosMayoGravel,replacesDosMayoGravel,bindDosMayoGravel,makeDosMayoLandingCut} from './castle-dos-mayo-recorrido.js';
 import {WEST_MAP_EXCLUSIONS} from './castle-west-plan.js';
 import {buildWestRock} from './castle-west-rock.js';
 import {westView} from './castle-west-views.js';
@@ -1411,6 +1411,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const eastDeparture=almenaraDeparture(almenaraGate,conformingPolygon);
  eastDeparture.draw();
  // Mapped pedestrian tracks are independent of the circuit's camera jumps.
+ const cutDosMayoLanding=makeDosMayoLandingCut(project);
  const roads=MAPPED_ROADS.map(r=>EAST_ROUTE_DEFS.find(s=>s.id===r.id)||(data.roads||[]).find(s=>s.id===r.id)||r);
  for(const road of roads){
   const line=road.coordinates.map(c=>project(...c)),width=road.id==='82898197'?2.9:road.id==='733408113'?1.35:road.id==='733215257'?2.4:road.kind==='steps'?1.25:road.surface==='paved'?2.5:2.05;
@@ -1421,7 +1422,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    for(let i=0;i<n;i++){
     const t=i/n,u=(i+1)/n,ax=a.x+dx*t,az=a.z+dz*t,bx=a.x+dx*u,bz=a.z+dz*u,cx=(ax+bx)/2,cz=(az+bz)/2;
     const polygon=[{x:ax+nx*width/2,z:az+nz*width/2},{x:bx+nx*width/2,z:bz+nz*width/2},{x:bx-nx*width/2,z:bz-nz*width/2},{x:ax-nx*width/2,z:az-nz*width/2}],p=[];
-    for(const piece of outsideGateFloor(polygon).flatMap(p=>eastDeparture.cut(road.id,p)))for(let j=1;j<piece.length-1;j++)drapedTriangle(piece[0],piece[j],piece[j+1],p,.095,1.4,'caminos');
+    for(const piece of outsideGateFloor(polygon).flatMap(p=>eastDeparture.cut(road.id,p)).flatMap(p=>cutDosMayoLanding(road,k,p)))for(let j=1;j<piece.length-1;j++)drapedTriangle(piece[0],piece[j],piece[j+1],p,.095,1.4,'caminos');
     const roadTint=.92+noise(i+k*13)*.09;
     if(isSanFernandoTrack(road,k))appendSanFernandoTrack({THREE,batch,key:keyFor('san-fernando','caminos','modern',SAN_FERNANDO_TRACK.key),p,a,b,width,tint:roadTint});
     else batch.raw(keyFor(regionAt(cx,cz),'caminos','modern','path'),p,roadTint);

@@ -1,0 +1,7 @@
+# Ciudadela: el rellano queda a la vista
+
+En la salida alta del estrechamiento Ciudadela–Dos de Mayo se superponían dos superficies: el firme detallado del rellano y la banda genérica del sendero. En cuatro puntos de la quinta sección, el sendero de tierra cortaba el mismo espacio; en el Simulador quedaba hasta 12 cm por encima del firme y lo ocultaba. El recorte elimina únicamente la intersección del dibujo genérico con la huella ya modelada, sin sumar piedra nueva, mover los muros ni cambiar la traza, el ancho o la rasante del recorrido.
+
+[Secciones, antes y después](visita16-ciudadela-rellano-sin-solape.webp). Se comprobaron 65 puntos con rayos verticales en cada visor. Antes había cuatro cruces de ambas superficies por visor; después no queda ninguno en esos puntos. Las cotas del firme detallado, el terreno y la fábrica no cambiaron en la muestra; los siete puntos del eje también dan los mismos valores. Se abrió Dos de Mayo en Atlas y Simulador en WebKit emulado de 375 px y en la alternativa de plano. No se probó en teléfono físico.
+
+[Dos fotos a pie de 2018](visita16-ciudadela-transicion-paso.md) distinguen el tramo de bandas transversales del terreno de tierra. Las ortofotos ICV 2021, 2024 y 2025 muestran la continuidad general, pero las sombras desplazan la frontera aparente. El ajuste corrige la superposición en el modelo; no fija la cronología de la piedra ni la posición exacta de cada junta. Tampoco resuelve el hombro más estrecho, donde se mezclan las lecturas de roca, relleno visible y muro. No se añaden peldaños, barandillas ni accesos.

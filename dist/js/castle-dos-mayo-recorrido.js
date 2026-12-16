@@ -106,6 +106,51 @@ function clipSouthOfRim(poly,segments){
   return result;
 }
 
+// Only where the existing mapped link meets the upper landing. Subtract
+// the same 9 cm ribbon patches used by the detailed surface instead of
+// letting the coarser path drape cover the ashlar. The route itself is unchanged.
+export function makeDosMayoLandingCut(project){
+  const cut=DOS_MAYO_GRAVEL_LINE.length+DITCH_APPROACH.length-1;
+  const r=projectedRibbon([...DOS_MAYO_GRAVEL_LINE,...DITCH_APPROACH,...UPPER_LANDING].map(c=>project(...c)),i=>i>cut?1.025:w(i));
+  if(!r)return (_,__,poly)=>[poly];
+  const count=Math.ceil(r.unit[cut].l/.09);
+  const patches=Array.from({length:count},(_,i)=>{
+    const a=i/count,b=(i+1)/count;
+    const poly=[r.state(cut,a,-1),r.state(cut,b,-1),r.state(cut,b,1),r.state(cut,a,1)];
+    const winding=Math.sign(poly.reduce((s,p,j)=>{const q=poly[(j+1)%poly.length];return s+p.x*q.z-q.x*p.z;},0));
+    const box=[Math.min(...poly.map(p=>p.x)),Math.max(...poly.map(p=>p.x)),Math.min(...poly.map(p=>p.z)),Math.max(...poly.map(p=>p.z))];
+    return {poly,winding,box};
+  });
+  const area=poly=>{
+    if(poly.length<3)return 0;
+    const a=poly[0];return Math.abs(poly.slice(1,-1).reduce((s,b,j)=>{
+      const c=poly[j+2];return s+(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
+    },0));
+  };
+  return (road,k,poly)=>{
+    const a=road.coordinates[k],b=road.coordinates[k+1];
+    if(String(road.id)!=='180732348'||a?.[0]!==UPPER_LANDING[0][0]||a?.[1]!==UPPER_LANDING[0][1]||
+      b?.[0]!==-.2819379||b?.[1]!==39.6765968)return [poly];
+    const x0=Math.min(...poly.map(p=>p.x)),x1=Math.max(...poly.map(p=>p.x)),z0=Math.min(...poly.map(p=>p.z)),z1=Math.max(...poly.map(p=>p.z));
+    let out=[poly];
+    for(const {poly:mask,winding,box:[a,b,c,d]} of patches){
+      if(!winding||b<=x0||a>=x1||d<=z0||c>=z1)continue;
+      out=out.flatMap(piece=>{
+        const kept=[];let rem=piece;
+        for(let i=0;i<mask.length&&rem.length>=3;i++){
+          const a=mask[i],b=mask[(i+1)%mask.length],inside=p=>winding*((b.x-a.x)*(p.z-a.z)-(b.z-a.z)*(p.x-a.x));
+          const outside=clip2D(rem,p=>-inside(p));
+          if(area(outside)>1e-8)kept.push(outside);
+          rem=clip2D(rem,inside);
+        }
+        // Avoid retessellating patches whose intersection has zero area.
+        return area(rem)>1e-8?kept:[piece];
+      });
+    }
+    return out;
+  };
+}
+
 export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='full'}){
   const key=kind=>keyFor('dos-mayo','dos-mayo-gravilla','modern',kind);
   const cut=DOS_MAYO_GRAVEL_LINE.length+DITCH_APPROACH.length-1;
