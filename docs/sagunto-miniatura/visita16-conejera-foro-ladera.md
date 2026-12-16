@@ -1,0 +1,11 @@
+# Castillo, visita 16 · La ladera entre la Conejera y el Foro
+
+La maqueta nivelaba el terreno junto al templo republicano como si fuera una prolongación de la plaza del Foro. Ese relleno también levantaba la base y el remate de la diagonal que se ve desde la ladera. Se ha retirado sólo el relleno en el bolsillo que se pudo contrastar con el terreno CNIG. Los restos del templo conservan su planta y se apoyan a la cota del nuevo terreno, sin reconstruir volúmenes perdidos.
+
+![La ladera y el lienzo antes y después](visita16-conejera-foro-ladera-visores.webp)
+
+En 153 puntos del lado interior del tramo 241, el error cuadrático medio frente al terreno de referencia pasa de 11,33 a 0,17 m en Atlas y de 11,18 a 0,20 m en la malla renderizada del Simulador. En la banda del muro se reduce de 8,01 a 0,50 m y de 7,82 a 0,50 m, respectivamente. Son valores de ajuste frente a un raster, no cotas de obra ni un levantamiento de precisión. El remate del travesaño siguiente no se ha rebajado y el centro de la plaza del Foro mantiene su cota. Se suavizó el encuentro con el borde de la curia para no arrastrar sus cimentaciones al cambio principal; el itinerario y las puertas son los mismos.
+
+Se han revisado el entorno de Conejera y la parada de la cisterna norte en los dos visores 3D con WebKit emulado, así como la alternativa de plano. La cisterna de la galería se conserva como estudio aparte; no se ha inferido un interior a partir de la nueva rasante.
+
+Fuentes: [diagnóstico de la plataforma alta](visita16-conejera-foro-sobreelevacion.md), [MDT50 cm PNOA-CNIG](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13151986), Carmen Aranegui, [levantamiento de los restos del templo, fig. 6](https://revistas.um.es/car/article/download/68051/125201/526121#page=5), y Carmen Aranegui, Enrique Hernández y Milagros López Piñol, [*La delimitación del sector del foro municipal de Sagunto*, pp. 57–58](https://publicacions.iec.cat/repository/pdf/00000451/00000022.pdf#page=8). Esta última distingue el aterrazamiento septentrional y su interrupción en la zona del templo. Los paramentos que quedan bajo árboles conservan su interpretación; no se han reconstruido huecos detrás de ellos. Datos PNOA, Instituto Geográfico Nacional y Centro Nacional de Información Geográfica, CC BY 4.0.

@@ -11,6 +11,7 @@ import {createCentralGround} from './castle-refectorio-ground.js';
 import {createEspolonNorthShoulder} from './castle-espolon-north-shoulder.js';
 import {createEspolonSouthBench} from './castle-espolon-south-bench.js';
 import {createEspolonGround} from './castle-espolon-ground.js';
+import {createForumNorthSlope} from './castle-forum-ladera-norte.js';
 import {createDosMayoApron} from './castle-dos-mayo-apron.js';
 import {createWestGround} from './castle-west-ground.js';
 import {createCiudadelaNeck} from './castle-ciudadela-neck.js';
@@ -89,9 +90,10 @@ export function createCastleGround({project,heightAt}){
  const armasGrade=createArmasThresholdGrade(project,heightAt);
  const surfaceHeight=(x,z,raw=heightAt(x,z))=>armasGrade.grade(x,z,central.grade(x,z,west.grade(x,z,pregraded?raw:grade(x,z,raw))));
  const baseSurface=surfaceHeight,neck=createCiudadelaNeck(project),conejeraSlope=createConejeraOuterSlope(project);
- const finalSurface=(x,z,raw=heightAt(x,z))=>conejeraSlope.grade(x,z,espolon.grade(x,z,baseSurface(x,z,raw)));
+ const forumNorthSlope=createForumNorthSlope(project);
+ const finalSurface=(x,z,raw=heightAt(x,z))=>forumNorthSlope.grade(x,z,conejeraSlope.grade(x,z,espolon.grade(x,z,baseSurface(x,z,raw))));
  const sample=(x,z)=>finalSurface(x,z,heightAt(x,z));
- return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight:finalSurface,baseSurface,sample,east,west,espolon,neck,conejeraSlope,dosMayoApron:createDosMayoApron(project),espolonSouthBench:createEspolonSouthBench(project),espolonNorthShoulder:createEspolonNorthShoulder(project),
+ return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight:finalSurface,baseSurface,sample,east,west,espolon,neck,conejeraSlope,forumNorthSlope,dosMayoApron:createDosMayoApron(project),espolonSouthBench:createEspolonSouthBench(project),espolonNorthShoulder:createEspolonNorthShoulder(project),
   almenara:{...gp,yaw,frontLevel,rearRise,depth,approach,departure,halfWidth:gateHalf,profile:gateProfile,world:gateWorld},
   method:'Western sector: orthometric 1 m bare-earth ICV LiDAR 2015, sheet 0668, spatially averaged for the render mesh; adjacent slopes retain source MDT. Forum and archaeological floors: local relative levels from photographed remains, anchored to the existing IGN south/east edge; curia platform built separately; Almenara passage and eastern paths graded continuously; eastern courtyards retain small relief and outer slopes retain source MDT; elevations are interpretive, not a new archaeological survey'};
 }
