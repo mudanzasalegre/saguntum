@@ -162,6 +162,14 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
         const f=Math.max(0,Math.min(1,m/1.7,(length-m)/1.7));
         return mix(raw,crest-.87,f*f*(3-2*f));
       }
+      if(part===14){
+        // The narrow outer stone ribbon continues east above the interior
+        // ground. Keep the existing axis, widths and terminal connections.
+        const m=s-at[14],l=at[15]-at[14],t=Math.max(0,Math.min(1,m/l));
+        const crest=141.06+.58*Math.pow(t,2.1);
+        const f=Math.max(0,Math.min(1,m/1.6,(l-m)/1.8));
+        return mix(raw,crest-1.20,f*f*(3-2*f));
+      }
       return registeredSouthDeck(part,s,raw,plain?.87:1.20);
     };
     const lower=inPortal?gateHead:(s,side,x,z)=>Math.min(heightAt(x,z),datum(s,wallWidth*.5),top(s)-.15)-.38;
