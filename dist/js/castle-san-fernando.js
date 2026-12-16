@@ -370,7 +370,22 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   // surviving jambs in the photographs. The east continuation remains mapped.
   const dividing=axisOf(dividingWall), dividerId='san-fernando-paso-estudiantes';
   const dividerBottom=(u,v,x,z)=>heightAt(x,z)-.34;
-  const dividerTop=u=>Math.max(yAt(dividing,u,1),yAt(dividing,u,-1))+1.88;
+  const dividerTop=u=>{
+    const raw=Math.max(yAt(dividing,u,1),yAt(dividing,u,-1))+1.88;
+    // The complete west rampart remains a single sloping line in the 2026
+    // view from Ciudadela. ICV 2015 MDS, narrow swath at its crown; the
+    // stations below describe the cap, not the plaza or the gate jambs.
+    const blend=t=>{const f=Math.max(0,Math.min(1,t));return f*f*(3-2*f);};
+    const limit=dividing.at[1],uRef=u/limit*58.009;
+    const strength=blend(uRef/4.0)*blend((56.5-uRef)/5.5);
+    if(!strength)return raw;
+    const controls=[[0,147.45],[10,145.98],[24,144.38],[36,142.97],[48,142.05],[54,141.41],[56.5,141.13]];
+    const i=controls.findIndex(([s])=>s>=uRef);
+    if(i<=0)return raw;
+    const [a,y]=controls[i-1],[b,z]=controls[i];
+    const target=mix(y,z,(uRef-a)/(b-a))-.10;
+    return raw+Math.max(0,target-raw)*strength;
+  };
   let dividerStones=0;
   for(let i=1;i<dividing.at.length;i++){
     const start=dividing.at[i-1],end=dividing.at[i],n=Math.ceil((end-start)/2.8);
