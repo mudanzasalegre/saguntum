@@ -1152,11 +1152,13 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   }
   return outside;
  }
- function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false,espolonSeam=null,joinEndpoint=null,battered=null,plainCoping=false,crestShift=null,outerShoulder=null,dosMayoNorthSkin=0}={}){
+ function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false,espolonSeam=null,joinEndpoint=null,battered=null,plainCoping=false,crestShift=null,outerShoulder=null,dosMayoNorthSkin=0,wallSpan=null,edgeJoints=null}={}){
   for(let k=0;k<line.length-1;k++){
    const a=line[k],b=line[k+1],dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);if(length<.07)continue;
    const nx=-dz/length,nz=dx/length,n=Math.max(1,Math.ceil(length/1.8)),yaw=-Math.atan2(dz,dx);
-   for(let j=0;j<n;j++)for(const [ta,tb]of(gateCuts?wallOutsideAlmenara(a,b,j/n,(j+1)/n):[[j/n,(j+1)/n]])){
+   for(let j=0;j<n;j++)for(const [start,end]of(gateCuts?wallOutsideAlmenara(a,b,j/n,(j+1)/n):[[j/n,(j+1)/n]])){
+    const ta=wallSpan?Math.max(start,wallSpan[0]):start,tb=wallSpan?Math.min(end,wallSpan[1]):end;
+    if(wallSpan&&tb-ta<1e-8)continue;
     const pa={x:a.x+dx*ta,z:a.z+dz*ta},pb={x:a.x+dx*tb,z:a.z+dz*tb},cx=(pa.x+pb.x)/2,cz=(pa.z+pb.z)/2,segmentLength=length*(tb-ta);
     if(gateCuts&&clippedByGate(cx,cz,.4,true))continue;
     const region=regionId||regionAt(cx,cz),baseKind=fabric||(height<1.5?'rubble':'stone'),nearAlmenara=Math.hypot(cx-almenaraGate.x,cz-almenaraGate.z)<22;
@@ -1209,10 +1211,12 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
      return[a.x+nx*w+(shift?h.normal[0]*shift:0)+q[0]+i[0],top?h.top:h.base,a.z+nz*w+(shift?h.normal[1]*shift:0)+q[1]+i[1]];
     };
     const faceTint=.91+noise(seed+j+k*17)*.16;
-    if(joinEndpoint){
-     const record=(slot,q,h)=>joinEndpoint[slot]={q,h,dx:dx/length,dz:dz/length,region,key,tint:faceTint,corners:[-1,1].map(side=>[p(q,h,side,false),p(q,h,side,true)])};
-     if(joinEndpoint.end&&k===line.length-2&&tb>1-1e-8)record('incoming',pb,hb);
-     if(joinEndpoint.start&&k===0&&ta<1e-8)record('outgoing',pa,ha);
+    if(joinEndpoint||edgeJoints){
+     const record=(joint,slot,q,h)=>joint[slot]={q,h,dx:dx/length,dz:dz/length,region,key,tint:faceTint,corners:[-1,1].map(side=>[p(q,h,side,false),p(q,h,side,true)])};
+     if(joinEndpoint?.end&&k===line.length-2&&tb>1-1e-8)record(joinEndpoint,'incoming',pb,hb);
+     if(joinEndpoint?.start&&k===0&&ta<1e-8)record(joinEndpoint,'outgoing',pa,ha);
+     if(edgeJoints?.[1]&&k===line.length-2&&Math.abs(tb-(wallSpan?.[1]??1))<1e-8)record(edgeJoints[1],'incoming',pb,hb);
+     if(edgeJoints?.[0]&&k===0&&Math.abs(ta-(wallSpan?.[0]??0))<1e-8)record(edgeJoints[0],'outgoing',pa,ha);
     }
     const addFace=(side,A,B,C,D)=>{
      if(side===dosMayoNorthSkin&&(1-(ta+tb)*.5)*length<10.5){
@@ -1366,6 +1370,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const conejeraJoin={vertex:CONEJERA_TRANSVERSE[2],incoming:null,outgoing:null};
  const estudiantesProjectionJoints=[19].map(index=>({index,vertex:ESTUDIANTES_WEST_NEXT[index-17],incoming:null,outgoing:null}));
  const armasLowCorner={vertex:ARMAS_LOW_EAST_RETURN[1],incoming:null,outgoing:null};
+ const centreEastJoin={index:266,incoming:null,outgoing:null},centreWestJoin={index:267,incoming:null,outgoing:null};
  let perimeterArc=0;
  for(let i=0;i<world.length-1;i++){
   const u=world[i],v=world[i+1],cx=(u.x+v.x)/2,cz=(u.z+v.z)/2,r=regionAt(cx,cz);
@@ -1386,6 +1391,39 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   // The southern curtain projects above the gallery roof in the plaza photographs.
   const overMuseum=southFace&&outline[i][0]>=-.27928&&outline[i][0]<=-.27874&&Math.abs(cz-museum.world(museum.length/2,7).z)<10;
   if(overMuseum){crown={height:.70,spacing:1.75,width:.76,loss:.025};fabric='east-masonry';}
+  // The mapped northern tip of this projection is outside both surface
+  // surveys. Only its present exterior masonry band is registered here;
+  // no roof, floor or inside structure is inferred for the enclosure.
+  const centreHighTip=coords=>samePoint(coords,[-.2785475,39.6765182]);
+  const centreLowTip=coords=>samePoint(coords,[-.2786526,39.6765307]);
+  const highFace=centreHighTip(outline[i])&&centreLowTip(outline[i+1]);
+  const highApproach=samePoint(outline[i],[-.27845,39.6762113])&&centreHighTip(outline[i+1]);
+  const highReturn=centreLowTip(outline[i])&&samePoint(outline[i+1],[-.2786515,39.6764707]);
+  const cutE=.928,cutW=.335;
+  const lerpPoint=(q,w,t)=>({x:q.x+(w.x-q.x)*t,z:q.z+(w.z-q.z)*t});
+  const track=(q,w,p)=>clamp(((p.x-q.x)*(w.x-q.x)+(p.z-q.z)*(w.z-q.z))/((w.x-q.x)**2+(w.z-q.z)**2),0,1);
+  if(highFace){
+   const east=lerpPoint(world[i-1],a,cutE),west=lerpPoint(b,world[i+2],cutW);
+   wall([east,west],{height,thickness:1.55,fabric,seed:400+i*13,perimeter:true,
+    component:'muralla-exterior',edgeJoints:[centreEastJoin,centreWestJoin],plainCoping:true,topCap:p=>{
+     const t=track(east,west,p);
+     return 126.13-.45*t-.13*Math.sin(Math.PI*t);
+    }});
+   perimeterArc+=length;
+   continue;
+  }
+  const centreShape=highApproach?{
+   wallSpan:[0,cutE],edgeJoints:[null,centreEastJoin],topCap:(p,raw)=>{
+    const t=track(a,b,p),init=visitorCentreExposedFlank(outline[i],outline[i+1],a,b,crown)?.(p,raw)??raw;
+    const f=clamp((t-.815)/(.918-.815),0,1);
+    return init+f*f*(3-2*f)*(126.13-init);
+   }
+  }:highReturn?{
+   wallSpan:[cutW,1],edgeJoints:[centreWestJoin,null],topCap:p=>{
+    const f=clamp((track(a,b,p)-cutW)/(1-cutW),0,1);
+    return 125.68+.46*Math.sin(f*Math.PI)-.45*f;
+   },plainCoping:true
+  }:null;
   const visitorLow=visitorWestLowRim(outline[i],outline[i+1],a,b,inward);
   if(visitorLow)crown=null; // The low square shoulder has a plain, continuous rim.
   const museumCrown=overMuseum?(p,top)=>Math.max(top,museum.floor+5.78):null;
@@ -1405,6 +1443,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   wall([a,b],{height,thickness,fabric,battered:visitorLow||(crown?null:(armasEastRiseRibbon(outline[i],outline[i+1],a,b,inward)||ciudadelaStoresNorthRim(outline[i],outline[i+1],a,b,inward,project)||ciudadelaNorthLedge(outline[i],outline[i+1],a,b,inward)||approachSquareReturn(outline[i],outline[i+1],a,b,inward)||approachShortShoulder(outline[i],outline[i+1],a,b,inward)||approachPlateauRim(outline[i],outline[i+1],a,b,inward,project)||centralApproachBatter(outline[i],outline[i+1],inward,project)||governorSouthBatter(outline[i],outline[i+1],inward,project))),joinEndpoint:ciudadelaTelegraphWestJoint.start||ciudadelaTelegraphWestJoint.end?ciudadelaTelegraphWestJoint:joinAtEnd||joinAtStart?estudiantesCornerJoint:(ciudadelaCorner.end||ciudadelaCorner.start?ciudadelaCorner:(conejeraJoin.start||conejeraJoin.end?conejeraJoin:projectionJoin??(armasLowCorner.start||armasLowCorner.end?armasLowCorner:null))),crown:northRim?null:crown,topCap:museumCrown||conejeraDescent(outline[i],outline[i+1],a,b,crown)||conejeraNorthPoint(outline[i],outline[i+1],a,b,crown)||governorSouthLowReturn(outline[i],outline[i+1],a,b)||governorWestLowLink(outline[i],outline[i+1],a,b,crown)||governorWestReturn(outline[i],outline[i+1],a,b,crown)||armasWestLowerLink(outline[i],outline[i+1],a,b,crown)||forumNorthLowerCurtain(outline[i],outline[i+1],a,b,crown)||estudiantesWestNext(outline[i],outline[i+1],a,b,crown)||estudiantesNorthKink(outline[i],outline[i+1],a,b,crown)||estudiantesLowDiagonal(outline[i],outline[i+1],a,b,crown)||conejeraTransverse(outline[i],outline[i+1],a,b,project)||conejeraArmasTurn(outline[i],outline[i+1],a,b)||conejeraWestRim(outline[i],outline[i+1],a,b,crown)||armasLowEastReturn(outline[i],outline[i+1],a,b)||armasEastRise(outline[i],outline[i+1],a,b)||armasSouthCrest(outline[i],outline[i+1],a,b)||southJoinCrest(outline[i],outline[i+1],a,b,crown)||ciudadelaTelegraphCurtain(outline[i],outline[i+1],a,b)||dosMayoCrest||northRim||dosMayoSetbackArms(outline[i],outline[i+1],a,b,crown)||dosMayoNorthMid(outline[i],outline[i+1],a,b,crown)||dosMayoNorthCrest(outline[i],outline[i+1],a,b)||ciudadelaOuterLip(outline[i],outline[i+1],a,b)||ciudadelaLowSouthReturn(outline[i],outline[i+1],a,b)||ciudadelaLowNorthReturn(outline[i],outline[i+1],a,b)||ciudadelaSteepNorth(outline[i],outline[i+1],a,b,crown)||ciudadelaNorthElbow(outline[i],outline[i+1],a,b)||ciudadelaUpperNorthRampCrest(outline[i],outline[i+1],a,b)||ciudadelaNorthCrest(outline[i],outline[i+1],a,b)||centralApproachShortCap(outline[i],outline[i+1],a,b)||visitorWestReturnCrest(outline[i],outline[i+1],a,b)||visitorCentreExposedFlank(outline[i],outline[i+1],a,b,crown)||estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown),arcStart:perimeterArc,broken:!crown,seed:400+i*13,perimeter:true,component:'muralla-exterior',coursed:false,plainCoping:isCiudadelaNorthElbow(outline[i],outline[i+1]),crestShift:dosMayoSetbackShift(outline[i],outline[i+1],project),outerShoulder:estudiantesWestOuterCap(outline[i],outline[i+1])||ciudadelaCrossingCapShift(outline[i],outline[i+1],project)||dosMayoOuterShoulder(outline[i],outline[i+1],project),
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoNorthSkin:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1])?inward:0,
+   ...(centreShape??{}),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
   perimeterArc+=Math.hypot(v.x-u.x,v.z-u.z);
@@ -1464,7 +1503,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  }
  // The exposed crown makes a continuous turn around the north projection.
  // Seal only the exterior mesh seams; not the parapet or the walking surface.
- for(const {incoming:i,outgoing:o,index} of estudiantesProjectionJoints){
+ for(const {incoming:i,outgoing:o,index} of [...estudiantesProjectionJoints,centreEastJoin,centreWestJoin]){
   if(!i||!o||Math.hypot(i.q.x-o.q.x,i.q.z-o.q.z)>.02)continue;
   const turn=i.dx*o.dz-i.dz*o.dx,side=turn>0?0:1;
   if(Math.abs(turn)<.16||Math.abs(i.h.top-o.h.top)>.10||Math.abs(i.h.base-o.h.base)>.85)continue;
