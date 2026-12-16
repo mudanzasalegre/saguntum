@@ -1,0 +1,9 @@
+# San Fernando · Menos relleno artificial al pie del lienzo sur
+
+El [contraste de 2023](visita16-san-fernando-cubierta-contraste-2023.md) mostró que la malla de terreno del Simulador suavizaba en exceso la ladera inmediatamente al oeste del lienzo. El efecto también aparecía, más pequeño, en Atlas. Se recupera el descenso del terreno exterior, sin rebajar la muralla. La corrección sólo ocupa una franja alejada de la puerta verde y de los cuatro paños de cubierta.
+
+![Relieve bajo la muralla de San Fernando, con dos encuadres antes y después](visita16-san-fernando-pie-suroeste-visores.webp)
+
+Se ajustó una malla local con transición hacia la ladera, limitando la corrección antes del propio pie de la fábrica. La referencia es el [MDT de 0,5 m de PNOA, vuelo 2023](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13151986), IGN y CNIG, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0). La [ortofoto ICV 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) permite distinguir el muro y su sombra de las trazas de la ladera. No se dibuja un camino nuevo. El material y la forma exacta del pie de la fábrica no se infieren del vuelo.
+
+En 30 celdas despejadas de la franja exterior, el error RMS respecto al terreno de referencia bajó de 0,41 a 0,32 m en Atlas y de 0,77 a 0,52 m en la malla renderizada del Simulador. En la ventana de 4.125 celdas no se alteraron los impactos sobre los elementos de fábrica comprobados. Las 396 mallas arquitectónicas comprobadas en Atlas y las 397 del Simulador conservaron sus vértices. Se conservó el terreno bajo la cubierta, la puerta y la rampa alta. La visita abre en los dos visores 3D y en plano con el tamaño móvil emulado. No se ha comprobado en un teléfono físico ni se ha abierto el interior de la cubierta.

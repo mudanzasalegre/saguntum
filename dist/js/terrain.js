@@ -170,7 +170,7 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
  // Adding a detail area can otherwise resample the unmodified track nearby.
  const overlay=localSurface?.overlay;
  const refined=overlay?buildTerrainGeometry(data,(x,z)=>overlay.grade(x,z,local.meshHeightAt(x,z)),patches,
-   {...localOptions,localDetail:[...localOptions.localDetail,overlay.detail]}):local;
+   {...localOptions,localDetail:[...localOptions.localDetail,overlay.detail,...(overlay.additionalDetails??[])]}):local;
  const {geometry:geo,border,meshHeightAt}=refined,segments=border.length,architectureHeightAt=architecture.meshHeightAt;
  if(local!==architecture&&local!==refined)local.geometry.dispose();
  if(refined!==architecture)architecture.geometry.dispose();
