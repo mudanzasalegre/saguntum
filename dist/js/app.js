@@ -908,7 +908,8 @@ async function buildRegion(region,ids,place){
  saguntoBridges=atlasBridgeDecks(extension.decks,project,saguntoInside);
  if(saguntoBridges.segments.length)addToRegion(saguntoBridges.group);
  // Coarse terrain cells bridge over the documented dip at Ciudadela's western approach.
- const castleWestMeshDetail=[{minX:-389,maxX:-345,minZ:260,maxZ:311,step:2.5},{minX:-503,maxX:-433,minZ:193,maxZ:247,step:1.0}];
+ const conejeraSlope=(await import('./castle-conejera-ladera.js')).createConejeraOuterSlope(project);
+ const castleWestMeshDetail=[conejeraSlope.detail,{minX:-389,maxX:-345,minZ:260,maxZ:311,step:2.5},{minX:-503,maxX:-433,minZ:193,maxZ:247,step:1.0}];
  const neckDetail=ciudadelaNeckDetail(project);
  const bench=(await import('./castle-espolon-south-bench.js')).createEspolonSouthBench(project);
  const shoulder=(await import('./castle-espolon-north-shoulder.js')).createEspolonNorthShoulder(project);
