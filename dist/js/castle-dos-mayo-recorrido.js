@@ -113,6 +113,14 @@ export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='
   const south=projectedRibbon(DOS_MAYO_SOUTH_LINE.map(c=>project(...c)),i=>SOUTH_WIDTH[i]);
   if(!surveyed||!south)return;
   const {unit,state}=surveyed,facets={gravel:[],edge:[],contact:[],landing:[],landingJoint:[]};
+  const neckTints=new Map();
+  const smooth=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
+  // Keep the 11.5 cm centre overlay; along the documented constriction only,
+  // ease the render clearance and contrast toward the existing shoulders.
+  // This is a material and contact treatment, not a change of width or grade.
+  const blend=(i,t)=>i<cut-2?0:i===cut-2?smooth(t):i<cut?1:1-smooth(t/.72);
+  const sideFade=v=>smooth((Math.abs(v)-.46)/.54);
+  const neckTop=(p,i,t,v,lift)=>top(p,lift-.077*blend(i,t)*sideFade(v));
   const xyz=(p,y)=>[p.x,y,p.z];
   const sample=rows=>rows.unit.flatMap((f,i)=>{
     const atNeck=rows===surveyed&&i>=cut-5;
@@ -150,18 +158,27 @@ export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='
   };
   const topLanes=[-1,-.75,-.5,-.25,0,.25,.5,.75,1];
   const strip=(def,i,a,b,l,r)=>[def.state(i,a,l),def.state(i,b,l),def.state(i,b,r),def.state(i,a,r)];
-  const sideFaces=(a,b)=>{
-    const j=top(a,-.065),k=top(b,-.065),l=top(b,.122),m=top(a,.122);
+  const sideFaces=(a,b,liftA=.122,liftB=.122)=>{
+    const j=top(a,-.065),k=top(b,-.065),l=top(b,liftB),m=top(a,liftA);
     facets.contact.push(...j,...k,...l,...j,...l,...m,...l,...k,...j,...m,...l,...j);
   };
   const neckLanes=Array.from({length:25},(_,j)=>j/12-1);
   for(const [i,a,b] of primaryStations){
     const lanes=i>=cut-5?neckLanes:topLanes;
     for(let j=1;j<lanes.length;j++){
-      const vertices=(from,to)=>strip(surveyed,i,from,to,lanes[j-1],lanes[j]).map(p=>top(p,.115));
-      if(i<cut||b<=.72)faces(...vertices(a,b),facets.gravel);
+      const l=lanes[j-1],r=lanes[j];
+      const vertices=(from,to)=>strip(surveyed,i,from,to,l,r)
+        .map((p,k)=>neckTop(p,i,k===0||k===3?from:to,k<2?l:r,.115));
+      const gravel=(from,to)=>{
+        const weight=blend(i,(from+to)/2);
+        if(weight===0){faces(...vertices(from,to),facets.gravel);return;}
+        const tint=Math.round(100*(1.10-weight*(.115+.125*sideFade((l+r)/2))));
+        if(!neckTints.has(tint))neckTints.set(tint,[]);
+        faces(...vertices(from,to),neckTints.get(tint));
+      };
+      if(i<cut||b<=.72)gravel(a,b);
       else {
-        if(a<.72)faces(...vertices(a,.72),facets.gravel);
+        if(a<.72)gravel(a,.72);
         faces(...vertices(Math.max(a,.72),b),facets.landing);
       }
     }
@@ -182,8 +199,9 @@ export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='
       const intervals=s<0?[[0,1]]:southCut(...primaryEdge(i,a,b,s));
       for(const [lo,hi] of intervals){
         const m=mix(a,b,lo),n=mix(a,b,hi);
-        faces(...strip(surveyed,i,m,n,s,s*1.055).map(p=>top(p,.122)),facets.edge);
-        sideFaces(state(i,m,s*1.055),state(i,n,s*1.055));
+        faces(...strip(surveyed,i,m,n,s,s*1.055)
+          .map((p,k)=>neckTop(p,i,k===0||k===3?m:n,s,.122)),facets.edge);
+        sideFaces(state(i,m,s*1.055),state(i,n,s*1.055),.122-.077*blend(i,m),.122-.077*blend(i,n));
       }
     }
   }
@@ -209,11 +227,13 @@ export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='
     }
   }
   batch.raw(key('forum-gravel'),facets.gravel,1.10);
+  for(const [tint,positions] of neckTints)batch.raw(key('forum-gravel'),positions,tint/100);
+  const neckTriangles=[...neckTints.values()].reduce((n,a)=>n+a.length/9,0);
   batch.raw(key('iron'),facets.edge,1.23);
   batch.raw(key('east-earth'),facets.contact,.81);
   batch.raw(key('worn-ashlar'),facets.landing,1.04);
   batch.raw(key('rubble'),facets.landingJoint,1.04);
-  qa.dosMayoGravel={segments:unit.length,length:unit.reduce((s,n)=>s+n.l,0),bins:Object.fromEntries(Object.entries(facets).map(([k,v])=>[k,v.length/9])),terrainModified:false,ditchApproachLength:unit.slice(DOS_MAYO_GRAVEL_LINE.length-1).reduce((l,f)=>l+f.l,0),southLegLength:south.unit.reduce((l,f)=>l+f.l,0),southLegStations:south.unit.length,landingLength:unit.slice(cut).reduce((l,f)=>l+f.l,0),landingStepCount:0};
+  qa.dosMayoGravel={segments:unit.length,length:unit.reduce((s,n)=>s+n.l,0),bins:Object.fromEntries(Object.entries(facets).map(([k,v])=>[k,v.length/9+(k==='gravel'?neckTriangles:0)])),terrainModified:false,ditchApproachLength:unit.slice(DOS_MAYO_GRAVEL_LINE.length-1).reduce((l,f)=>l+f.l,0),southLegLength:south.unit.reduce((l,f)=>l+f.l,0),southLegStations:south.unit.length,landingLength:unit.slice(cut).reduce((l,f)=>l+f.l,0),landingStepCount:0};
   return qa.dosMayoGravel;
 }
 

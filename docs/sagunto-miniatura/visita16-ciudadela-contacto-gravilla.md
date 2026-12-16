@@ -1,0 +1,9 @@
+# Ciudadela: contacto de la gravilla con los bordes del paso
+
+Se afina la transición superficial de la gravilla del estrechamiento Ciudadela–Dos de Mayo. Cerca de los bordes, la separación técnica del revestimiento respecto al terreno disminuye como máximo 7,7 cm y se reduce gradualmente el brillo. Se conservan el eje, el ancho de la cinta, su cota central y la posición de las dos tiras de remate. No se toca el terreno, la arquitectura ni el itinerario. Los 7,7 cm son un ajuste gráfico, no una cota levantada de la obra.
+
+[Cuatro comparativas a pie en ambos sentidos y visores](visita16-ciudadela-contacto-gravilla.webp). Se repitieron exactamente las siete lecturas del eje y 65 puntos de cinco secciones por visor: sus alturas de terreno no cambiaron. La parada Dos de Mayo abre en Atlas y Simulador en WebKit emulado de 375 px y en la alternativa de plano. No se probó en un iPhone físico.
+
+Las fotos de 2018 [hacia un extremo](https://es.wikiloc.com/fotos/13874194) y [en sentido contrario](https://es.wikiloc.com/fotos/13874196), y la ortofoto ICV 2025, sirven para interpretar la transición, no para medir peldaños ni el acabado actual en centímetros. El MDT y el MDS CNIG de 2023 muestran por qué no conviene fijar un hombro nuevo con un promedio: en la sección central y a unos 0,75 m del eje hacia el borde alto, el MDT da 161,86 m y el MDS 167,55 m, mientras el eje del MDS está a 166,30 m. Las celdas registran superficies distintas, entre caída, relleno visible y fábrica. La pendiente lateral sigue siendo pronunciada en el modelo; queda por separar la superficie transitable de ese borde con mejor evidencia.
+
+Datos: [MDS50cm del CNIG, hoja 0668-6-8](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13118296), [MDT50cm](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13151986) y ortofoto ICV 2025. Imágenes comparativas propias, no del sitio publicado.
