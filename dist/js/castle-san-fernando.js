@@ -135,7 +135,10 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     const mid=(u+v)/2, span=v-u, inPortal=mid>g0&&mid<g1;
     let d0=profile?deck(mid):deck(u), d1=profile?d0:deck(v);
     if(inPortal){d0=Math.max(d0,gateHead+.40);d1=Math.max(d1,gateHead+.40);}
-    const plain=part===13||part===15||part===17||part===19;
+    // The ~38 m curtain west of the Antiquarium has a continuous coping
+    // after the 2017 emergency consolidation (ICV 2018-2025 coverage).
+    // Do not repeat the battery embrasures on this repaired run.
+    const plain=part===13||part===15||part===17||part===18||part===19;
     const top=s=>{
       const raw=mix(d0,d1,(s-u)/span);
       if(part===0){
