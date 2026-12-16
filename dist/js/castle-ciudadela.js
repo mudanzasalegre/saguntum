@@ -215,7 +215,17 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
     const pts=traces[tr];
     const top=p=>{
       const raw=grade(p)+(tr==='counter'?.86:1.22);
-      if(tr==='counter')return raw;
+      if(tr==='counter'){
+        // Keep the junctions with the transverse wall and the southern
+        // return. Only the exposed middle of this existing masonry strip
+        // rises to the ICV surface, not the dry ditch or its walking grade.
+        const a=pts[1],b=pts[2],dx=b.x-a.x,dz=b.z-a.z;
+        const length=Math.hypot(dx,dz),u=((p.x-a.x)*dx+(p.z-a.z)*dz)/length;
+        if(u<=4.2||u>=length)return raw;
+        const t=clamp(Math.min((u-4.2)/1.05,(length-u)/1.20),0,1);
+        const crest=166.97+.28*clamp((u-3.1)/3.2,0,1);
+        return raw+Math.max(0,crest-raw)*t*t*(3-2*t);
+      }
       // CNIG MDS50 (2023), along the masonry crest visible in ICV 2025.
       // Keep the first corner isolated from the higher perimeter crest.
       // The short fall at the open western end is transitional, not a
