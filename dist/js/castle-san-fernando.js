@@ -35,7 +35,10 @@ const exposedTraces = [
   [[-.28125577,39.67578052],[-.28113383,39.67576546]],
   [[-.2794897,39.67556813],[-.2793953,39.67558771]]
 ];
-const hatch = [[-.28115547,39.67571575],[-.28103353,39.67573684],[-.28102567,39.67570972],[-.2811476,39.67568863]];
+// Exterior roof corners registered on the 2025 true orthophoto. The old
+// rectangle included the end shadows and a patch of adjacent ground.
+const hatch = [[-.2811387449,39.6757198422],[-.2810445633,39.6757343781],[-.2810396158,39.6757066299],[-.2811345894,39.6756902962]];
+const hatchHeightAnchor=[-.28109057,39.675712735];
 const mix=(a,b,t)=>a+(b-a)*t;
 
 // A continuous mitred ribbon in the local XZ plane; positive cross offsets
@@ -397,7 +400,7 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   // The paired 2015 ICV grids bound the exposed roof level; they say nothing
   // about the use, structure or access of the space underneath.
   const cover='san-fernando-cubierta-sur',corners=hatch.map(c=>project(...c));
-  const center=corners.reduce((q,p)=>({x:q.x+p.x/4,z:q.z+p.z/4}),{x:0,z:0});
+  const center=project(...hatchHeightAnchor);
   const centerH=heightAt(center.x,center.z),roofY=centerH+1.45;
   const rings=lift=>corners.map(p=>[p.x,lift,p.z]).reverse();
   const basePoints=corners.map(p=>[p.x,heightAt(p.x,p.z)-.26,p.z]).reverse();
@@ -406,10 +409,12 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   shell(batch,key(cover,'worn-ashlar','modern'),rings(bandY),rings(frameY),1.04);
   const along=(x,z,y)=>[mix(mix(corners[0].x,corners[1].x,x),mix(corners[3].x,corners[2].x,x),z),
     y,mix(mix(corners[0].z,corners[1].z,x),mix(corners[3].z,corners[2].z,x),z)];
-  const paneWidth=(.916-3*.023)/4;
-  for(let i=0;i<4;i++){
-    const a=.042+i*(paneWidth+.023),b=a+paneWidth;
-    const inset=y=>[along(a,.135,y),along(b,.135,y),along(b,.865,y),along(a,.865,y)].reverse();
+  // The left shoulder and downhill bright frame are wider than the
+  // opposite edges. Centres of the three breaks are visible in 2024/25.
+  const panes=[[.092,.271],[.297,.490],[.516,.715],[.741,.945]];
+  for(let i=0;i<panes.length;i++){
+    const [a,b]=panes[i];
+    const inset=y=>[along(a,.145,y),along(b,.145,y),along(b,.827,y),along(a,.827,y)].reverse();
     // Read the framed panels as opaque, not as evidence of an interior.
     shell(batch,key(cover,'glass','modern'),inset(frameY-.009),inset(roofY),.87+[.045,.012,.032,.006][i]);
   }
