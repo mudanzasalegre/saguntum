@@ -853,6 +853,33 @@ function ciudadelaSteepNorth(a,b,from,to,crown){
  };
 }
 
+// The lower notch on the northern Ciudadela rise has a pale upper rim
+// set into the slope. Register that rim without relocating the mapped toe.
+const CIUDADELA_LOWER_NOTCH=[
+ [-.281134,39.6768237],[-.2811652,39.6768236],[-.2811684,39.6768302],
+ [-.2811998,39.6768264],[-.2812014,39.6768083],
+];
+function ciudadelaLowerNotch(a,b,from,to,thickness,crown,joints){
+ const j=CIUDADELA_LOWER_NOTCH.findIndex((p,i)=>i<4&&samePoint(p,a)&&samePoint(CIUDADELA_LOWER_NOTCH[i+1],b));
+ if(j<0)return null;
+ const moves=[[0,0],[.27,1.90],[.20,2.34],[.92,1.96],[0,0]],ys=[null,147.40,147.72,149.04,null];
+ const dx=to.x-from.x,dz=to.z-from.z,n=dx*dx+dz*dz;
+ const prior=ciudadelaSteepNorth(a,b,from,to,crown);
+ const ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
+ const mix=(v,w,k)=>v+(w-v)*k;
+ const w=t=>j===0?ease(t):j===3?ease(1-t):1;
+ return {
+  edgeJoints:[joints[j-1],joints[j]],
+  crestShift:t=>moves[j].map((v,k)=>mix(v,moves[j+1][k],j===0?w(t):j===3?1-w(t):t)),
+  topWidth:t=>mix(thickness,1.54,w(t)),
+  topCap:(p,raw)=>{
+   const t=clamp(((p.x-from.x)*dx+(p.z-from.z)*dz)/n,0,1);
+   const existing=prior?.(p,raw)??raw;
+   return mix(existing,mix(ys[j]??ys[j+1],ys[j+1]??ys[j],t),w(t));
+  },
+ };
+}
+
 // Set the outer crest on the visible stone ribbon ahead of the crossing.
  // The adjacent high samples are also carried by the inner walking surface.
 const CIUDADELA_NORTH_LEDGE=[[-0.2818695,39.6766315],[-0.2820296,39.6766571]];
@@ -1448,6 +1475,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const centreNotchUpper=centreNotchLine.map((p,j)=>project(...(j===2?[-0.279519765,39.676330038]:j===3?[-0.279568383,39.676329916]:p)));
  const centreNotchEnds=Array.from({length:4},(_,j)=>({index:7+j,incoming:null,outgoing:null}));
 
+ const ciudadelaLowerJoints=Array.from({length:3},(_,j)=>({index:28+j,incoming:null,outgoing:null,lowerCiudadela:true}));
  let perimeterArc=0;
  for(let i=0;i<world.length-1;i++){
   const u=world[i],v=world[i+1],cx=(u.x+v.x)/2,cz=(u.z+v.z)/2,r=regionAt(cx,cz);
@@ -1540,6 +1568,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    dosMayoNorthSkin:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1])?inward:0,
    ...(centreShape??{}),
    ...(visitorNotch??{}),
+   ...(ciudadelaLowerNotch(outline[i],outline[i+1],a,b,thickness,northRim?null:crown,ciudadelaLowerJoints)??{}),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
   perimeterArc+=Math.hypot(v.x-u.x,v.z-u.z);
@@ -1613,7 +1642,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  }
  // Exterior mitres at the separately registered narrow crest. Top and toe
  // have different plan positions: keep their vertices separate at the joins.
- for(const {incoming:i,outgoing:o,index} of centreNotchEnds){
+ for(const {incoming:i,outgoing:o,index,lowerCiudadela} of [...centreNotchEnds,...ciudadelaLowerJoints]){
   if(!i||!o||Math.hypot(i.q.x-o.q.x,i.q.z-o.q.z)>.02)continue;
   const turn=i.dx*o.dz-i.dz*o.dx,side=turn>0?0:1;
   if(Math.abs(turn)<.12||Math.abs(i.h.top-o.h.top)>.10)continue;
@@ -1623,8 +1652,8 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   const cross=(it[0]-center[0])*(ot[2]-center[2])-(it[2]-center[2])*(ot[0]-center[0]);
   if(cross>0){v.push(...center,...ot,...it,...base,...ia,...oa);quad(v,ia,it,ot,oa);}
   else{v.push(...center,...it,...ot,...base,...oa,...ia);quad(v,oa,ot,it,ia);}
-  batch.raw(keyFor(i.region,'estudiantes-junta-saliente','unknown','stone'),v,(i.tint+o.tint)/2);
-  (qa.estudiantesProjectionJoints??=[]).push({index,center,base,limits:[it,ot],triangleCount:v.length/9});
+  batch.raw(keyFor(i.region,lowerCiudadela?'ciudadela-junta-arranque':'estudiantes-junta-saliente','unknown','stone'),v,(i.tint+o.tint)/2);
+  (qa[lowerCiudadela?'ciudadelaLowerJoints':'estudiantesProjectionJoints']??=[]).push({index,center,base,limits:[it,ot],triangleCount:v.length/9});
  }
  // Join only the outside mesh seam at the documented continuous turn.
  {
