@@ -229,7 +229,7 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
     solid('east-rock',vertices,footprint.map((_,i)=>[i,(i+1)%footprint.length,6]),.87);
   }
   const fu=door+3.2,fv=-1.48,fy=apron(fu,fv)+.095;
-  // Perales (ARSE 50, 2016), blocks from Padre Morató documented by the door.
+  // Perales (ARSE 50, 2016), blocks from Padre MoratÃ³ documented by the door.
   const longU=fu+1.2;
   box('blue-limestone',longU,fy+.21,fv,2.24,.42,.62,.90);
   for(let i=0;i<4;i++)box('cut-groove',longU,fy+.422,fv-.204+i*.13,2.14,.006,.032,.87);
@@ -260,9 +260,21 @@ export function buildAntiquarium({batch,keyFor,project,heightAt,poly,detail}){
   }
   annex(previous,0,-3,wallTop);
   sheet('east-masonry',[-36.4,-3,-4],[-37,-3,2.6],[-37,wallTop,2.6],[-36.4,wallTop,-4],.85);
-  for(let i=0;i<12;i++){
-    const a=-25.1+i*1.43,b=a+1.43;
-    sheet(i%3===0?'shelter-grey':'shelter-oxide',[a,2.6,annexV(a)+.38],[b,2.6,annexV(b)+.38],[b,3.1,3.18],[a,3.1,3.18],.86+(i%2)*.1);
+  // Separate lean-to in the open western annex, rather than a continuation
+  // of the historic tiled roof. ICV 2024/25 fixes the exposed plan and six
+  // pale strips; the newer CNIG MDS gives the two visible eave levels.
+  const roofCorners=[[-0.27952606,39.67547195],[-0.27931042,39.67550969],[-0.27930083,39.67548397],[-0.27951938,39.67544594]].map(p=>project(...p));
+  const roofPos=(u,v)=>{
+    const xy=k=>mix(mix(roofCorners[0][k],roofCorners[1][k],u),mix(roofCorners[3][k],roofCorners[2][k],u),v);
+    return [xy('x'),mix(142.44,142.89,v),xy('z')];
+  };
+  const roofBands=[.075,.127,.218,.268,.373,.432,.517,.579,.681,.744,.836,.895];
+  const roofCuts=[0,...roofBands,1];
+  for(let i=1;i<roofCuts.length;i++){
+    const a=roofCuts[i-1],b=roofCuts[i];
+    const p=[roofPos(a,0),roofPos(b,0),roofPos(b,1),roofPos(a,1)];
+    const order=[0,1,2,0,2,3,2,1,0,3,2,0];
+    batch.raw(key(i%2===0?'shelter-grey':'shelter-oxide'),order.flatMap(j=>p[j]),i%2===0?1.12:.96);
   }
   // East cell: only the two low orthophoto traces not already represented by
   // the mapped rampart. The round tower and rear curtain use the castle pass.
@@ -315,7 +327,7 @@ export function attachInscription(THREE,group,resources,id,face){
   g.setIndex([0,2,1,0,3,2]);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
   const texture=inscriptionTexture(THREE,id);
   const material=new THREE.MeshStandardMaterial({map:texture,color:0xffffff,alphaTest:.4,side:THREE.DoubleSide,roughness:.92,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
-  const mesh=new THREE.Mesh(g,material);mesh.name='Antiquarium · '+id;
+  const mesh=new THREE.Mesh(g,material);mesh.name='Antiquarium Â· '+id;
   mesh.userData={regionId:region,component:'antiquarium-coleccion',materialKind:'inscription-photo',period:'ancient',castleFabric:true,baseColor:material.color.clone(),baseMap:texture};
   mesh.receiveShadow=true;group.add(mesh);resources.textures.push(texture);resources.materials.push(material);
 }
