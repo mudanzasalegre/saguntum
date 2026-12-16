@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="715" viewBox="0 0 1000 715" role="img" aria-labelledby="title desc"><title id="title">San Fernando occidental: cuatro perfiles de rasante</title><desc id="desc">Perfil A, cerca de la reja, mantiene cotas próximas a 140 metros en los dos lados de la muralla. Más al sur crece la diferencia. La línea de superficie destaca el muro y la cubierta.</desc>
+<rect width="1000" height="715" fill="#f3f1ea"/><style>text{font-family:DejaVu Sans,sans-serif;fill:#253638}.small{font-size:13px}.label{font-size:16px;font-weight:bold}</style>
+<text x="44" y="50" class="" font-size="26">San Fernando occidental · Rasantes a los dos lados</text>
+<text x="44" y="78" class="small">ICV 2015, MDT y MDS de 1 m · Los cortes no identifican umbrales ni escaleras.</text>
+<path d="M45 105L73 105" stroke="#126568" stroke-width="3"/>
+<text x="82" y="110" class="small">Terreno (MDT)</text>
+<path d="M241 105L269 105" stroke="#bd6c30" stroke-width="3"/>
+<text x="278" y="110" class="small">Superficie (MDS)</text>
+<rect x="463" y="95" width="33" height="17" rx="3" fill="#cfdece"/>
+<text x="505" y="110" class="small">Ventanas del terreno comparado, fuera del muro</text>
+<rect x="42" y="137" width="433" height="252" rx="11" fill="#fffdf7"/>
+<text x="57" y="164" class="label">N</text>
+<text x="57" y="185" class="small">N 4395320.5 (ETRS89 / UTM 30N)</text>
+<path d="M82 327L450 327" stroke="#d9ddd9" stroke-width="1"/>
+<text x="50" y="331" class="small">130</text>
+<path d="M82 302L450 302" stroke="#d9ddd9" stroke-width="1"/>
+<text x="50" y="306" class="small">135</text>
+<path d="M82 277L450 277" stroke="#d9ddd9" stroke-width="1"/>
+<text x="50" y="281" class="small">140</text>
+<path d="M82 252L450 252" stroke="#d9ddd9" stroke-width="1"/>
+<text x="50" y="256" class="small">145</text>
+<path d="M82 227L450 227" stroke="#d9ddd9" stroke-width="1"/>
+<text x="50" y="231" class="small">150</text>
+<path d="M82 202L450 202" stroke="#d9ddd9" stroke-width="1"/>
+<text x="50" y="206" class="small">155</text>
+<rect x="134.50" y="202" width="41.25" height="125" fill="#cfdece" opacity=".60"/>
+<rect x="241.75" y="202" width="41.25" height="125" fill="#cfdece" opacity=".60"/>
+<polyline points="89.12,253.40 97.38,253.55 105.62,253.00 113.88,252.85 122.12,252.95 130.38,253.10 138.62,251.10 146.88,254.05 155.12,254.75 163.38,253.50 171.62,253.15 179.88,252.70 188.12,235.75 196.38,220.15 204.62,247.05 212.88,254.35 221.12,253.05 229.38,251.45 237.62,249.10 245.88,248.10 254.12,248.30 262.38,247.95 270.62,247.55 278.88,247.20 287.12,247.10 295.38,246.65 303.62,249.10 311.88,245.40 320.12,248.30 328.38,250.75 336.62,250.45 344.88,248.35 353.12,247.35 361.38,247.00 369.62,245.90 377.88,246.15 386.12,246.10 394.38,246.40 402.62,247.00 410.88,247.50 419.12,247.95 427.38,248.40 435.62,248.60 443.88,247.70" fill="none" stroke="#bd6c30" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="89.12,253.40 97.38,253.55 105.62,253.20 113.88,253.20 122.12,253.15 130.38,253.55 138.62,254.00 146.88,254.60 155.12,254.75 163.38,253.50 171.62,253.15 179.88,252.70 188.12,251.55 196.38,252.50 204.62,253.45 212.88,254.35 221.12,253.05 229.38,251.45 237.62,249.10 245.88,248.95 254.12,248.30 262.38,247.95 270.62,247.55 278.88,247.20 287.12,247.10 295.38,247.75 303.62,249.10 311.88,249.05 320.12,250.00 328.38,250.75 336.62,250.85 344.88,249.20 353.12,247.35 361.38,247.50 369.62,246.15 377.88,246.15 386.12,246.10 394.38,246.40 402.62,247.00 410.88,247.50 419.12,247.95 427.38,248.40 435.62,248.60 443.88,248.65" fill="none" stroke="#126568" stroke-width="2.1" stroke-linejoin="round"/>
+<text x="108.0" y="346" class="small">166</text>
+<text x="190.5" y="346" class="small">176</text>
+<text x="273.0" y="346" class="small">186</text>
+<text x="355.5" y="346" class="small">196</text>
+<text x="429.75" y="346" class="small">205</text>
+<text x="57" y="371" class="small">Oeste: 144.6 m · Este: 145.8 m · Δ +1.2 m</text>
+<rect x="529" y="137" width="433" height="252" rx="11" fill="#fffdf7"/>
+<text x="544" y="164" class="label">A · entorno de la reja</text>
+<text x="544" y="185" class="small">N 4395308.5 (ETRS89 / UTM 30N)</text>
+<path d="M569 327L937 327" stroke="#d9ddd9" stroke-width="1"/>
+<text x="537" y="331" class="small">130</text>
+<path d="M569 302L937 302" stroke="#d9ddd9" stroke-width="1"/>
+<text x="537" y="306" class="small">135</text>
+<path d="M569 277L937 277" stroke="#d9ddd9" stroke-width="1"/>
+<text x="537" y="281" class="small">140</text>
+<path d="M569 252L937 252" stroke="#d9ddd9" stroke-width="1"/>
+<text x="537" y="256" class="small">145</text>
+<path d="M569 227L937 227" stroke="#d9ddd9" stroke-width="1"/>
+<text x="537" y="231" class="small">150</text>
+<path d="M569 202L937 202" stroke="#d9ddd9" stroke-width="1"/>
+<text x="537" y="206" class="small">155</text>
+<rect x="605.00" y="202" width="41.25" height="125" fill="#cfdece" opacity=".60"/>
+<rect x="728.75" y="202" width="41.25" height="125" fill="#cfdece" opacity=".60"/>
+<polyline points="576.12,273.35 584.38,274.05 592.62,274.60 600.88,275.15 609.12,275.75 617.38,275.35 625.62,274.10 633.88,274.45 642.12,276.45 650.38,276.05 658.62,277.50 666.88,277.30 675.12,279.40 683.38,276.80 691.62,280.30 699.88,267.85 708.12,249.65 716.38,239.90 724.62,278.60 732.88,278.45 741.12,278.25 749.38,278.25 757.62,278.80 765.88,278.80 774.12,278.95 782.38,278.95 790.62,279.05 798.88,279.25 807.12,280.00 815.38,280.50 823.62,281.10 831.88,281.70 840.12,282.25 848.38,282.85 856.62,283.30 864.88,283.80 873.12,284.30 881.38,284.80 889.62,285.20 897.88,285.70 906.12,285.70 914.38,282.45 922.62,282.15 930.88,280.60" fill="none" stroke="#bd6c30" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="576.12,273.35 584.38,274.05 592.62,274.65 600.88,275.15 609.12,275.75 617.38,276.20 625.62,276.65 633.88,277.55 642.12,278.20 650.38,279.75 658.62,282.25 666.88,282.60 675.12,282.60 683.38,282.85 691.62,284.05 699.88,285.45 708.12,283.55 716.38,280.90 724.62,278.60 732.88,278.45 741.12,278.25 749.38,278.25 757.62,278.80 765.88,278.80 774.12,278.95 782.38,278.95 790.62,279.05 798.88,279.25 807.12,280.00 815.38,280.50 823.62,281.10 831.88,281.70 840.12,282.25 848.38,282.85 856.62,283.30 864.88,283.80 873.12,284.30 881.38,284.80 889.62,285.20 897.88,285.70 906.12,285.70 914.38,284.45 922.62,282.75 930.88,282.25" fill="none" stroke="#126568" stroke-width="2.1" stroke-linejoin="round"/>
+<text x="595.0" y="346" class="small">166</text>
+<text x="677.5" y="346" class="small">176</text>
+<text x="760.0" y="346" class="small">186</text>
+<text x="842.5" y="346" class="small">196</text>
+<text x="916.75" y="346" class="small">205</text>
+<text x="544" y="371" class="small">Oeste: 140.1 m · Este: 139.7 m · Δ -0.4 m</text>
+<rect x="42" y="407" width="433" height="252" rx="11" fill="#fffdf7"/>
+<text x="57" y="434" class="label">B · sección hacia la cubierta</text>
+<text x="57" y="455" class="small">N 4395299.5 (ETRS89 / UTM 30N)</text>
+<path d="M82 597L450 597" stroke="#d9ddd9" stroke-width="1"/>
+<text x="50" y="601" class="small">130</text>
+<path d="M82 572L450 572" stroke="#d9ddd9" stroke-width="1"/>
+<text x="50" y="576" class="small">135</text>
+<path d="M82 547L450 547" stroke="#d9ddd9" stroke-width="1"/>
+<text x="50" y="551" class="small">140</text>
+<path d="M82 522L450 522" stroke="#d9ddd9" stroke-width="1"/>
+<text x="50" y="526" class="small">145</text>
+<path d="M82 497L450 497" stroke="#d9ddd9" stroke-width="1"/>
+<text x="50" y="501" class="small">150</text>
+<path d="M82 472L450 472" stroke="#d9ddd9" stroke-width="1"/>
+<text x="50" y="476" class="small">155</text>
+<rect x="142.75" y="472" width="41.25" height="125" fill="#cfdece" opacity=".60"/>
+<rect x="274.75" y="472" width="41.25" height="125" fill="#cfdece" opacity=".60"/>
+<polyline points="89.12,561.30 97.38,561.90 105.62,562.80 113.88,561.95 122.12,558.25 130.38,557.35 138.62,561.80 146.88,562.10 155.12,563.15 163.38,564.05 171.62,564.10 179.88,565.30 188.12,566.65 196.38,560.85 204.62,542.40 212.88,522.35 221.12,522.80 229.38,522.70 237.62,521.70 245.88,521.35 254.12,536.10 262.38,531.25 270.62,545.35 278.88,554.50 287.12,555.35 295.38,555.55 303.62,555.65 311.88,555.70 320.12,555.80 328.38,552.50 336.62,550.20 344.88,549.00 353.12,548.70 361.38,548.40 369.62,548.95 377.88,548.85 386.12,548.90 394.38,553.80 402.62,558.65 410.88,558.65 419.12,558.70 427.38,558.90 435.62,559.20 443.88,559.45" fill="none" stroke="#bd6c30" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="89.12,562.45 97.38,562.25 105.62,562.80 113.88,562.85 122.12,561.95 130.38,561.75 138.62,561.95 146.88,562.15 155.12,563.25 163.38,564.05 171.62,564.55 179.88,565.35 188.12,566.65 196.38,568.10 204.62,569.00 212.88,569.15 221.12,570.25 229.38,571.35 237.62,570.40 245.88,568.15 254.12,565.80 262.38,562.65 270.62,555.35 278.88,555.55 287.12,555.35 295.38,555.55 303.62,555.65 311.88,555.70 320.12,555.80 328.38,555.35 336.62,555.95 344.88,556.25 353.12,556.40 361.38,555.70 369.62,555.70 377.88,556.65 386.12,557.60 394.38,558.90 402.62,558.65 410.88,558.65 419.12,558.70 427.38,558.90 435.62,559.20 443.88,559.45" fill="none" stroke="#126568" stroke-width="2.1" stroke-linejoin="round"/>
+<text x="108.0" y="616" class="small">166</text>
+<text x="190.5" y="616" class="small">176</text>
+<text x="273.0" y="616" class="small">186</text>
+<text x="355.5" y="616" class="small">196</text>
+<text x="429.75" y="616" class="small">205</text>
+<text x="57" y="641" class="small">Oeste: 136.6 m · Este: 138.3 m · Δ +1.7 m</text>
+<rect x="529" y="407" width="433" height="252" rx="11" fill="#fffdf7"/>
+<text x="544" y="434" class="label">S</text>
+<text x="544" y="455" class="small">N 4395288.5 (ETRS89 / UTM 30N)</text>
+<path d="M569 597L937 597" stroke="#d9ddd9" stroke-width="1"/>
+<text x="537" y="601" class="small">130</text>
+<path d="M569 572L937 572" stroke="#d9ddd9" stroke-width="1"/>
+<text x="537" y="576" class="small">135</text>
+<path d="M569 547L937 547" stroke="#d9ddd9" stroke-width="1"/>
+<text x="537" y="551" class="small">140</text>
+<path d="M569 522L937 522" stroke="#d9ddd9" stroke-width="1"/>
+<text x="537" y="526" class="small">145</text>
+<path d="M569 497L937 497" stroke="#d9ddd9" stroke-width="1"/>
+<text x="537" y="501" class="small">150</text>
+<path d="M569 472L937 472" stroke="#d9ddd9" stroke-width="1"/>
+<text x="537" y="476" class="small">155</text>
+<rect x="687.50" y="472" width="41.25" height="125" fill="#cfdece" opacity=".60"/>
+<rect x="794.75" y="472" width="41.25" height="125" fill="#cfdece" opacity=".60"/>
+<polyline points="576.12,580.45 584.38,578.20 592.62,580.40 600.88,582.45 609.12,583.10 617.38,584.10 625.62,584.70 633.88,586.20 642.12,588.80 650.38,590.95 658.62,590.70 666.88,588.65 675.12,587.65 683.38,585.85 691.62,583.95 699.88,584.05 708.12,585.15 716.38,581.50 724.62,582.25 732.88,586.65 741.12,579.00 749.38,556.90 757.62,549.70 765.88,548.70 774.12,547.90 782.38,553.75 790.62,555.90 798.88,556.25 807.12,556.40 815.38,556.55 823.62,556.65 831.88,556.70 840.12,556.80 848.38,556.90 856.62,557.15 864.88,557.25 873.12,557.40 881.38,557.55 889.62,557.70 897.88,558.00 906.12,557.95 914.38,558.20 922.62,558.40 930.88,558.85" fill="none" stroke="#bd6c30" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="576.12,581.95 584.38,581.85 592.62,582.10 600.88,582.45 609.12,583.10 617.38,584.10 625.62,584.70 633.88,586.20 642.12,588.80 650.38,590.95 658.62,592.00 666.88,592.70 675.12,593.30 683.38,592.70 691.62,592.25 699.88,590.50 708.12,588.80 716.38,587.75 724.62,587.00 732.88,586.65 741.12,585.05 749.38,571.80 757.62,551.25 765.88,551.40 774.12,552.50 782.38,555.40 790.62,555.90 798.88,556.25 807.12,556.40 815.38,556.55 823.62,556.65 831.88,556.70 840.12,556.80 848.38,556.90 856.62,557.15 864.88,557.25 873.12,557.40 881.38,557.55 889.62,557.70 897.88,558.00 906.12,557.95 914.38,558.20 922.62,558.40 930.88,558.85" fill="none" stroke="#126568" stroke-width="2.1" stroke-linejoin="round"/>
+<text x="595.0" y="616" class="small">166</text>
+<text x="677.5" y="616" class="small">176</text>
+<text x="760.0" y="616" class="small">186</text>
+<text x="842.5" y="616" class="small">196</text>
+<text x="916.75" y="616" class="small">205</text>
+<text x="544" y="641" class="small">Oeste: 131.8 m · Este: 138.1 m · Δ +6.3 m</text>
+<text x="45" y="705" class="small">Este en el eje horizontal: sumar 733 000 m. Datos: Institut Cartogràfic Valencià, vuelo de 2015. Gráfico propio.</text>
+</svg>
