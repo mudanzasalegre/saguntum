@@ -309,7 +309,15 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     const u=mix(stairStart,stairEnd,n/stepCount),v=mix(stairStart,stairEnd,(n+1)/stepCount);
     const target=mix(highStep,lowStep,n/stepCount);
     const tread=(s,d,x,z)=>Math.max(target,heightAt(x,z)+.09);
-    slab(curtain,key(west,'worn-ashlar'),u,v,2.78,3.90,(s,d,x,z)=>heightAt(x,z)-.20,tread,.91+(n%3)*.013);
+    // The treads already match the model of the documented interior stair.
+    // The rendered land drops below the footing in the Simulator. Extend
+    // only the existing stair mass underneath, not its treads or footprint.
+    const bottom=(s,d,x,z)=>{
+      const m=s-at[10],f=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
+      const support=1.18*f((m-1.6)/1.95)*f((22.2-m)/2.25);
+      return heightAt(x,z)-.20-support;
+    };
+    slab(curtain,key(west,'worn-ashlar'),u,v,2.78,3.90,bottom,tread,.91+(n%3)*.013);
   }
   report.stairTreads=stepCount;
   // Both current photographs show the shut rectilinear service entrance.
