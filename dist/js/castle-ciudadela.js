@@ -269,6 +269,21 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
       wall(pts,{id:rooms,kind:'east-masonry',width:.86,batter:.15,worn:.11,top:crest,spacing:.56});
       continue;
     }
+    if(tr==='north-centre-cell-walls'){
+      // In the orthophotos the adjacent long partition is lower than the
+      // west one. The paired CNIG surfaces show a level crest on the straight
+      // run, dropping to the north. Do not extrapolate onto its short return.
+      const lead=dist(pts[0],pts[2]);
+      const crest=p=>{
+        const run=dist(pts[0],p);
+        const flat=166.10-.055*Math.exp(-((run-6.15)**2)/3.2);
+        const north=flat-1.10*(1-clamp(run/.75,0,1));
+        const south=clamp((lead-run)/.95,0,1);
+        return height(p)+(north-height(p))*south*south*(3-2*south);
+      };
+      wall(pts,{id:rooms,kind:'east-masonry',width:.86,batter:.15,worn:.10,top:crest,spacing:.48});
+      continue;
+    }
     if(tr==='north-small-remnant'){
       // Three ICV orthophotos and the paired 2023 CNIG surfaces show a raised
       // stub, then a real break before northSplitFoot. Calibrate only this stub.
