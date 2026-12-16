@@ -206,18 +206,27 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
   const normalCrown=almenaraEastRim(outline[i],outline[i+1],a,b,id==='east-south-curtain'?armasAlmenaraCrest(outline[i],outline[i+1],a,b,originalCrown):originalCrown);
   const landing=id==='east-south-curtain'?almenaraSouthLanding(outline[i],outline[i+1],a,b,normalCrown):null;
   const k=angleMatch(outline[i],outline[i+1]);
-  const crown=k<0?(landing?.crown??normalCrown):p=>{
+  // The documented short return climbs out of the lower projection and
+  // meets the existing diagonal parapet. It is not a standalone merlon.
+  const angleRise=Math.hypot(outline[i][0]+.2758644,outline[i][1]-39.6768312)<.00000006&&
+   Math.hypot(outline[i+1][0]+.2758942,outline[i+1][1]-39.6768125)<.00000006;
+  const angleTop=p=>{
+   const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(l*l)));
+   const end=normalCrown(b),slope=1-Math.pow(1-t,1.30);
+   return 135.22+(end-135.22)*slope;
+  };
+  const crown=angleRise?angleTop:k<0?(landing?.crown??normalCrown):p=>{
    const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(l*l)));
    return northAngle[k][2]+(northAngle[k+1][2]-northAngle[k][2])*t;
   };
   const salient=bastion?almenaraSalientFace(outline[i],outline[i+1]):0;
-  section(a,b,{id:k<0?id:'battery-n-angle',top:crown,ledge:landing?.shape,thickness:bastion?1.35:northern?1.25:1.55,broken:!bastion&&!northern,seed:900+i,salient,
+  section(a,b,{id:angleRise?'battery-n-angle-rise':k<0?id:'battery-n-angle',top:crown,ledge:landing?.shape,thickness:bastion?1.35:northern?1.25:1.55,broken:!bastion&&!northern,seed:900+i,salient,
    hallSide:id==='battery-e'?almenaraHallFace(outline[i],outline[i+1]):0,hallFloor:id==='battery-e'?ground.east.plane(f.center.x,f.center.z)-.80:0});
   if(bastion)bastionRim.push({a,b,top});
   record.perimeterSegments++;
   // Splayed corners are reinforced by irregular pale ashlar blocks.
-  if(k<0&&detail==='full'&&i%3===0&&salient!==1){const base=heightAt(a.x,a.z),rows=Math.max(1,Math.min(8,Math.floor((top-base)/.5)));for(let r=0;r<rows;r++)batch.box(key(id,'worn-ashlar'),a.x,base+.24+r*.5,a.z,.72+(r%2)*.14,.43,.72,-Math.atan2(b.z-a.z,b.x-a.x),.89+rand(r+i)*.08);}
-  if(k<0&&(northern||bastion)){
+  if(k<0&&!angleRise&&detail==='full'&&i%3===0&&salient!==1){const base=heightAt(a.x,a.z),rows=Math.max(1,Math.min(8,Math.floor((top-base)/.5)));for(let r=0;r<rows;r++)batch.box(key(id,'worn-ashlar'),a.x,base+.24+r*.5,a.z,.72+(r%2)*.14,.43,.72,-Math.atan2(b.z-a.z,b.x-a.x),.89+rand(r+i)*.08);}
+  if(k<0&&!angleRise&&(northern||bastion)){
    const spacing=bastion?4.0:1.85,width=bastion?2.5:1.06,height=bastion?.88:1.10,thickness=bastion?1.05:.68,yaw=-Math.atan2(b.z-a.z,b.x-a.x),dx=(b.x-a.x)/l,dz=(b.z-a.z)/l;
    const count=Math.max(0,Math.floor(mappedLength/spacing));
    for(let j=0;j<count;j++){
