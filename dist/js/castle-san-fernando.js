@@ -420,7 +420,9 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   const rings=lift=>corners.map(p=>[p.x,lift,p.z]).reverse();
   const basePoints=corners.map(p=>[p.x,heightAt(p.x,p.z)-.26,p.z]).reverse();
   const frameY=roofY-.046,bandY=frameY-.127;
-  shell(batch,key(cover,'worn-ashlar','modern'),basePoints,rings(bandY),.91);
+  // In Aparici 2025 (CASVA 7, p. 17), the low support is irregular stone
+  // below a thin pale edge and blue-grey reflections. Retain the closed mass.
+  shell(batch,key(cover,'east-masonry','modern'),basePoints,rings(bandY),.94);
   shell(batch,key(cover,'worn-ashlar','modern'),rings(bandY),rings(frameY),1.04);
   const along=(x,z,y)=>[mix(mix(corners[0].x,corners[1].x,x),mix(corners[3].x,corners[2].x,x),z),
     y,mix(mix(corners[0].z,corners[1].z,x),mix(corners[3].z,corners[2].z,x),z)];
@@ -431,7 +433,7 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     const [a,b]=panes[i];
     const inset=y=>[along(a,.145,y),along(b,.145,y),along(b,.827,y),along(a,.827,y)].reverse();
     // Read the framed panels as opaque, not as evidence of an interior.
-    shell(batch,key(cover,'glass','modern'),inset(frameY-.009),inset(roofY),.87+[.045,.012,.032,.006][i]);
+    shell(batch,key(cover,'san-fernando-cover-pane','modern'),inset(frameY-.009),inset(roofY),.91+[.031,.016,.027,.009][i]);
   }
   report.cover={component:cover,panels:4,roofY,baseH:centerH,planMapped:true,closed:true,interior:false};
   // The lone dark crown is conspicuous against the otherwise open western

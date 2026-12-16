@@ -1,0 +1,11 @@
+# San Fernando · La cubierta baja y las escaleras vistas en 2025
+
+La [página 17 de *CASVA* n.º 7](https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=17) reúne fotografías de Miguel Aparici Navarro fechadas en 2025. En la panorámica central se ven **la cubierta baja exenta y un tramo de escalera con barandilla al aire libre**, en el mismo encuadre pero separados. La escalera del panorama coincide visualmente con la [toma interior de Ricsol](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-57.jpg): se reconocen el rellano, la barandilla clara y el vano a su pie. La toma inferior izquierda muestra la reja verde cerrada y unos peldaños junto al muro. No se presupone que los dos encuadres de la escalera muestren el mismo tramo. El artículo plantea un posible uso turístico del acceso sur; no documenta que esté abierto.
+
+La [planta comparada de 2006 y 2025](visita16-san-fernando-dos-lados.md) ya separaba unos 24 m las dos zonas de referencia a ambos lados del baluarte. La fotografía añade una vista oblicua del zócalo de mampostería, el borde claro y fino y los reflejos azul grisáceo sobre la cubierta. **No se ve lo que hay debajo**. No se identifica como una entrada ni se atribuye a un resto arqueológico concreto.
+
+## Cambios en la maqueta
+
+El zócalo antes casi liso se diferencia ahora del marco claro; los cuatro paños se leen en azul grisáceo y siguen opacos. El acabado se recrea con materiales del modelo: no se copian la foto ni su iluminación. Se conserva el [contorno ajustado](visita16-san-fernando-cubierta-contorno.md), sus cotas, la puerta, el terreno y el itinerario. No se dibuja ninguna escalera bajo la cubierta. La galería de San Fernando enlaza directamente la página de la publicación, sin copiar sus fotografías.
+
+Verificado en Atlas y Simulador con WebKit, incluido el Simulador móvil emulado a 375 px y la carga del plano alternativo. Los 54 rayos de prueba de cada visor distinguen los paños y el marco; el enlace aparece en ambas galerías. El constructor conserva exactamente las posiciones y normales de la cubierta y las geometrías ajenas. No se ha probado en teléfono físico ni se ha actualizado el Site público.
