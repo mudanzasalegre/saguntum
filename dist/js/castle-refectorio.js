@@ -329,7 +329,9 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
   2:[[0,150.25],[.38,149.92],[.70,149.2],[1,148.5]],
   3:[[0,148.5],[1,148.44]],
   4:[[0,148.44],[.53,148.44],[.79,145.82],[1,145.65]],
-  5:[[0,145.65],[.42,146.52],[.68,147.2],[1,147.39]]
+  5:[[0,145.65],[.42,146.52],[.68,147.2],[1,147.39]],
+  // Short LiDAR-constrained shoulder above the distinct lower eastern return.
+  6:[[0,147.39],[.25,147.93],[.55,148.12],[.82,148.15],[1,148.03]]
  };
  for(let i=1;i<perimeter.length;i++){
   const ledge=axis(perimeter[i-1],perimeter[i]),n=Math.ceil(ledge.length/1.65);
@@ -338,7 +340,7 @@ export function buildRefectorio({batch,keyFor,project,heightAt,gate,qa,stats,det
    if(!line)return raw;
    const t=Math.max(0,Math.min(1,u/ledge.length)),j=Math.max(1,line.findIndex(([q])=>q>=t));
    const [q0,h0]=line[j-1],[q1,h1]=line[j],target=lerp(h0,h1,(t-q0)/(q1-q0));
-   const f=Math.min(1,i===2?u/1.45:i===5?(ledge.length-u)/1.50:1);
+   const f=Math.min(1,i===2?u/1.45:1);
    return raw+f*f*(3-2*f)*(target-raw);
   };
   for(let j=0;j<n;j++){
