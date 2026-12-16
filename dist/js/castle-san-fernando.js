@@ -230,6 +230,22 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
       buildBay(cuts[n-1],cuts[n],n,i,comp,i>=3&&i<=10,width,slots);
     }
   }
+  // Visible broad backing of the low southern platform, not the nearby
+  // roof or stair. The exterior face and narrow eastern continuation stay put.
+  const backStrip=[
+    [2.05,2.52,139.15],[3.1,3.04,139.46],[7.2,3.16,139.53],
+    [11.4,3.19,139.35],[13.2,3.43,139.57],[15.9,3.60,139.54],
+    [17.28,3.54,139.39],[17.74,2.54,139.09]
+  ];
+  for(let i=1;i<backStrip.length;i++){
+    const [u0,w0,y0]=backStrip[i-1],[u1,w1,y1]=backStrip[i];
+    const a=at[11]+u0,b=at[11]+u1;
+    const floor=p=>heightAt(p[0],p[2])-.18;
+    const outline=[[a,.88],[b,.88],[b,w1],[a,w0]];
+    const upper=outline.map(([u,v],j)=>position(curtain,u,v,(j===0||j===3?y0:y1)-(j<2?.37:0)));
+    const toe=outline.map(([u,v])=>{const p=position(curtain,u,v,0);p[1]=Math.min(floor(p),138.30);return p;});
+    shell(batch,key('san-fernando-sobreancho-sur','worn-ashlar'),toe,upper,.88);
+  }
   for(const [a,b,h] of gateSteps)solidGateStep(a,b,h-.09);
   // Only the visible outer jambs and lintel; the leaf and its opening stay put.
   const gateMoulding=key(gateFace,'worn-ashlar');
