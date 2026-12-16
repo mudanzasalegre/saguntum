@@ -170,7 +170,7 @@ function contextFacadeTexture(){
  const texture=new THREE.CanvasTexture(c);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
 }
 
-export function createCity({data,project,heightAt,urban,saguntoFabric=null,terrainHeightAt=null,excludeBuildingIds=new Set(),exclusions=[],vegetationExclusions=[],inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580}) {
+export function createCity({data,project,heightAt,urban,saguntoFabric=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),exclusions=[],vegetationExclusions=[],inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580}) {
   const group=new THREE.Group();group.name=data.title||'Sagunto · cartografía urbana';
   const crop=data.bounds||{minX:-950,maxX:1100,minZ:-850,maxZ:1100};
   const detailAreas=Array.isArray(detailBounds)?detailBounds:[detailBounds];
@@ -536,6 +536,14 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     if(!inBounds(a.x,a.z)||!inBounds(b.x,b.z)||monument(mx,mz,2)||heritage(mx,mz,0))continue;
     const nx=-(b.z-a.z)/len,nz=(b.x-a.x)/len,oldTown=!data.title&&mx>-340&&mx<600&&mz>-180&&mz<380;
     const natural=['path','track'].includes(road.kind)||(!oldTown&&['footway'].includes(road.kind));
+    // Existing lower trail at San Fernando. With the phone's corrected
+    // terrain, keep this short loose-surface strip on the visible ground.
+    const castleSlopeWeight=(x,z)=>{
+      if(!castlePhoneSlope||!terrainHeightAt||!natural||
+        String(road.osmId??road.id).replace(/^way\//,'').split(':')[0]!=='523551304')return 0;
+      const t=Math.max(0,Math.min(1,(20-Math.hypot(x+292,z-385.5))/7));
+      return t*t*(3-2*t);
+    };
     if(replaceRing&&replacesSantsRing(road)){
       visibleWays.add(road.id);
       roadGrid.add({minX:Math.min(a.x,b.x),maxX:Math.max(a.x,b.x),minZ:Math.min(a.z,b.z),maxZ:Math.max(a.z,b.z)},{a,b,margin:w/2+3.2},w/2+4);
@@ -568,7 +576,12 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       const pavement=q.map(([x,z])=>[x,top(x,z),z]);
       const rampWeight=(x,z)=>terrainHeightAt&&!data.title?palanciaRampWeight(road,x,z,palanciaAnchor):0;
       const repair=terrainHeightAt&&natural&&q.some(([x,z])=>eastContextPathWeight(road,x,z,easternPathAnchor)>0);
-      if(q.some(([x,z])=>weight(x,z)>0)){
+      if(q.some(([x,z])=>castleSlopeWeight(x,z)>0)||castleSlopeWeight(mx,mz)>0){
+        const emit=(a,b,c)=>tri(paths,a,b,c,col);
+        drapeEastContextTriangle([pavement[0],pavement[1],pavement[2]],terrainHeightAt,castleSlopeWeight,emit);
+        drapeEastContextTriangle([pavement[0],pavement[2],pavement[3]],terrainHeightAt,castleSlopeWeight,emit);
+        for(let i=0;i<4;i++)supportEdge(pavement[i],pavement[(i+1)%4],castleSlopeWeight);
+      }else if(q.some(([x,z])=>weight(x,z)>0)){
         const emit=(a,b,c)=>{tri(giletContact,a,b,c,col);giletTriangles++;};
         drapeGiletContact([pavement[0],pavement[1],pavement[2]],terrainHeightAt,weight,emit);
         drapeGiletContact([pavement[0],pavement[2],pavement[3]],terrainHeightAt,weight,emit);

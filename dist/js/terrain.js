@@ -92,8 +92,22 @@ function refineTerrainCells({areas,xs,zs,vertices,positions,indices,eligible,add
 // triangles of a radial fan. This is display tessellation, not survey accuracy.
 export function buildTerrainGeometry(data,sample,patches=[],options={}){
  const {bounds}=data,s=options.shape||terrainShape,core=options.core||{minX:-360,maxX:620,minZ:-180,maxZ:550},coreStep=options.coreStep||2.5,outerStep=options.outerStep||10;
- function axis(min,max,lo,hi){const a=[min];for(let v=min;v<max;){const step=v>=lo&&v<hi?coreStep:outerStep;v=Math.min(max,v+step);a.push(v);}return a;}
- const xs=axis(s.cx-s.rx,s.cx+s.rx,core.minX,core.maxX),zs=axis(s.cz-s.rz,s.cz+s.rz,core.minZ,core.maxZ),positions=[],originalHeights=[],uvs=[],indices=[],edge=[],cache=new Map();
+ function axis(min,max,lo,hi,extendWest){
+  const a=[min];
+  for(let v=min;v<max;){
+   const start=v,step=v>=lo&&v<hi?coreStep:outerStep;
+   v=Math.min(max,v+step);
+   // Subdivide the western cells without moving their original edges.
+   // The fine grid and the eastern part of the view keep the same phase.
+   if(start<lo&&Number.isFinite(extendWest)&&v>extendWest){
+    const parts=Math.ceil((v-start)/coreStep);
+    for(let i=1;i<parts;i++)a.push(start+(v-start)*i/parts);
+   }
+   a.push(v);
+  }
+  return a;
+ }
+ const xs=axis(s.cx-s.rx,s.cx+s.rx,core.minX,core.maxX,options.extendFineGridWest),zs=axis(s.cz-s.rz,s.cz+s.rz,core.minZ,core.maxZ),positions=[],originalHeights=[],uvs=[],indices=[],edge=[],cache=new Map();
  const areas=Array.isArray(options.localDetail)?options.localDetail:options.localDetail?[options.localDetail]:[],eligible=new Map();
  const gridVertices=new Int32Array(xs.length*zs.length).fill(-1);
  // A triangle spanning a foundation edge can interpolate above its flat floor
@@ -160,7 +174,12 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
  if(renderer.atlasPhone){
   const focus=renderer.atlasFocus,spacing=meshOptions.coreStep||2.5;
   meshOptions={...meshOptions,coreStep:focus?spacing:Math.max(9,spacing),outerStep:Math.max(24,meshOptions.outerStep||0)};
-  if(focus)meshOptions.core={minX:focus.x-190,maxX:focus.x+190,minZ:focus.z-190,maxZ:focus.z+190};
+  if(focus){
+   meshOptions.core={minX:focus.x-190,maxX:focus.x+190,minZ:focus.z-190,maxZ:focus.z+190};
+   if(Number.isFinite(meshOptions.phoneCoreMinX)&&meshOptions.phoneCoreMinX<meshOptions.core.minX){
+    meshOptions.extendFineGridWest=meshOptions.phoneCoreMinX;
+   }
+  }
  }
  // A geographic crop as a sculpted landscape. Elliptical border is presentation only.
  const architecture=buildTerrainGeometry(data,sample,patches,{...meshOptions,shape});
