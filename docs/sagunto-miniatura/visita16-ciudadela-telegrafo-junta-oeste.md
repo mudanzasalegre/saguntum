@@ -1,0 +1,9 @@
+# Ciudadela: unión exterior al oeste de la torre del Telégrafo
+
+En el plano del borde bajo, al noroeste de la torre (E 733109,75 / N 4395358,01, ETRS89 / UTM 30N), dos tramos de tapial llegan al mismo punto y a la misma cota, pero giran unos 12°. El Atlas y el Simulador los construían por separado y dejaban una ranura vertical que parecía cortar el muro. Su anchura superior de **0,28 m** se mide en la maqueta; no es una junta medida en el castillo. El [vuelo ICV 2024](https://terramapas.icv.gva.es/0202_2024CVAL0025?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) y el [vuelo de 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) muestran la continuidad del remate en planta, y [la foto del flanco sur](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-84.jpg) permite distinguir el frente continuo de sus cambios de fábrica. No se calcan fotos ni se toma la sombra por un hueco.
+
+![Antes y después de la junta exterior del tapial](visita16-ciudadela-telegrafo-junta-oeste-visores.webp)
+
+Se cierra sólo la abertura del modelo en la cara externa, desde la altura en que ya coinciden ambas fábricas. El tapial conserva su eje, planta y altura. El [codo inmediatamente contiguo](visita16-ciudadela-telegrafo-codo.md), el zócalo de la torre, el borde interior y el terreno no se modifican. No se cambia ni se abre un recorrido.
+
+En cada visor, los 20 rayos verticales de prueba pasan de no encontrar coronación en esa ranura a encontrarla a 172,19 m; los otros 20, frontales, alcanzan la nueva cara sin atravesarla hasta el fondo. Los demás lotes de geometría, los pies del muro y los registros de rutas y portales coinciden con la revisión anterior. Paso Ciudadela comprobado en 3D con WebKit móvil emulado y en la vista de plano. No se ha actualizado la web pública.
