@@ -1167,12 +1167,13 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   }
   return outside;
  }
- function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false,espolonSeam=null,joinEndpoint=null,battered=null,plainCoping=false,crestShift=null,outerShoulder=null,dosMayoNorthSkin=0,wallSpan=null,edgeJoints=null}={}){
+ function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false,espolonSeam=null,joinEndpoint=null,battered=null,plainCoping=false,crestShift=null,outerShoulder=null,dosMayoNorthSkin=0,wallSpan=null,edgeJoints=null,topWidth=null,wallPlainSpan=null}={}){
   for(let k=0;k<line.length-1;k++){
    const a=line[k],b=line[k+1],dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);if(length<.07)continue;
    const nx=-dz/length,nz=dx/length,n=Math.max(1,Math.ceil(length/1.8)),yaw=-Math.atan2(dz,dx);
-   const detailSplit=spans=>battered?.detailStops ? spans.flatMap(([lo,hi])=>{
-    const cuts=[lo,...battered.detailStops.filter(t=>t>lo+1e-8&&t<hi-1e-8),hi];
+   const breaks=[...(battered?.detailStops??[]),...(wallPlainSpan??[])].sort((a,b)=>a-b);
+   const detailSplit=spans=>breaks.length?spans.flatMap(([lo,hi])=>{
+    const cuts=[lo,...breaks.filter(t=>t>lo+1e-8&&t<hi-1e-8),hi];
     return cuts.slice(1).map((t,i)=>[cuts[i],t]);
    }):spans;
    for(let j=0;j<n;j++)for(const [start,end]of(detailSplit(gateCuts?wallOutsideAlmenara(a,b,j/n,(j+1)/n):[[j/n,(j+1)/n]]))){
@@ -1223,7 +1224,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
       const w=side*h.topHalf+battered.inward*h.offset;
       return[a.x+h.normal[0]*w,h.top,a.z+h.normal[1]*w];
      }
-     const w=side*thickness*(top?.5:.57);
+     const w=side*(top&&topWidth?topWidth(h===ha?ta:tb)*.5:thickness*(top?.5:.57));
      const shift=battered&&!battered.keepBase&&side===battered.inward?battered.inward*h.offset:0;
      const q=top&&moved?(h===ha?offsetA:offsetB):[0,0];
      const i=top&&side===outside?(h===ha?insetA:insetB):[0,0];
@@ -1295,14 +1296,15 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
      const base=Math.max(heightAt(cx+nx*thickness*.51,cz+nz*thickness*.51),heightAt(cx-nx*thickness*.51,cz-nz*thickness*.51));
      for(let y=base+.8;y<Math.min(ha.top,hb.top)-.4;y+=.95)for(const side of[-1,1])batch.box(keyFor(region,component,period,'mortar'),cx+nx*side*thickness*.507,y,cz+nz*side*thickness*.507,segmentLength*.94,.025,.025,yaw,.83);
     }
-    if(!plainCoping&&height>1.5&&j%4===0&&noise(seed+j+k)>.52){
+    const noCapHere=wallPlainSpan&&(ta+tb)*.5>=wallPlainSpan[0]&&(ta+tb)*.5<=wallPlainSpan[1];
+    if(!noCapHere&&!plainCoping&&height>1.5&&j%4===0&&noise(seed+j+k)>.52){
      const u=battered?battered.inward*(ha.offset+hb.offset)/2:0,w=battered?(ha.topHalf+hb.topHalf)*.77:thickness*.77;
      const os=shiftAt(.5);
      batch.box(keyFor(region,component,period,'ashlar'),cx+nx*u+os[0],(ha.top+hb.top)/2+.08,cz+nz*u+os[1],Math.min(1.3,crestLength*.9),.16,w,crestAngle,.90+noise(seed+j)*.09);
     }
     // The documented crenellated runs have a narrow outer parapet and a
     // walk behind it. Other curtains deliberately retain a broken plain crown.
-    if(crown){
+    if(crown&&!noCapHere){
      const inward=inside(cx+nx*3,cz+nz*3,world)?1:-1,outward=-inward,shift=outward*(thickness/2-.35);
      const y=(ha.top+hb.top)/2;
      const walkKey=keyFor(region,'adarves',period,'ashlar'),width=Math.max(.5,thickness-.75);
@@ -1390,6 +1392,12 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const estudiantesProjectionJoints=[19].map(index=>({index,vertex:ESTUDIANTES_WEST_NEXT[index-17],incoming:null,outgoing:null}));
  const armasLowCorner={vertex:ARMAS_LOW_EAST_RETURN[1],incoming:null,outgoing:null};
  const centreEastJoin={index:266,incoming:null,outgoing:null},centreWestJoin={index:267,incoming:null,outgoing:null};
+ // Keep the low footprint: the upper rim near the notch follows a separate
+ // inward line, visible in the orthophoto and in both surface campaigns.
+ const centreNotchLine=[[-.2794758,39.6763338],[-.2795155,39.676328],[-.2795195,39.6763473],[-.2795683,39.6763466],[-.2795659,39.6763263],[-.279875,39.6763767]];
+ const centreNotchUpper=centreNotchLine.map((p,j)=>project(...(j===2?[-0.279519765,39.676330038]:j===3?[-0.279568383,39.676329916]:p)));
+ const centreNotchEnds=Array.from({length:4},(_,j)=>({index:7+j,incoming:null,outgoing:null}));
+
  let perimeterArc=0;
  for(let i=0;i<world.length-1;i++){
   const u=world[i],v=world[i+1],cx=(u.x+v.x)/2,cz=(u.z+v.z)/2,r=regionAt(cx,cz);
@@ -1443,6 +1451,21 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     return 125.68+.46*Math.sin(f*Math.PI)-.45*f;
    },plainCoping:true
   }:null;
+  const notchI=centreNotchLine.findIndex((v,j)=>j<5&&samePoint(outline[i],v)&&samePoint(outline[i+1],centreNotchLine[j+1]));
+  const visitorNotch=notchI>=0?(()=>{
+   const j=notchI,xa=centreNotchUpper[j],xb=centreNotchUpper[j+1];
+   const p=[124.72,124.91,125.01,125.02,124.90,124.70];
+   const ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
+   const blend=t=>j===0?ease((t-.53)/.47):j===4?ease(1-t/.087):1;
+   const mix=(v,w,t)=>v+(w-v)*t;
+   return {
+    edgeJoints:[centreNotchEnds[j-1],centreNotchEnds[j]],
+    ...(j===0?{wallPlainSpan:[.53,1]}:j===4?{wallPlainSpan:[0,.087]}:{crown:null,plainCoping:true}),
+    crestShift:t=>[mix(xa.x-a.x,xb.x-b.x,t),mix(xa.z-a.z,xb.z-b.z,t)],
+    topWidth:t=>mix(thickness,1.52,blend(t)),
+    topCap:(q,raw)=>{const t=track(a,b,q),w=blend(t);const prior=estudiantesNorthCrest(outline[i],outline[i+1],a,b,crown)?.(q,raw)??raw;return mix(prior,mix(p[j],p[j+1],t),w);}
+   };
+  })():null;
   const visitorLow=visitorWestLowRim(outline[i],outline[i+1],a,b,inward);
   const visitorHigh=visitorWestUpperRim(outline[i],outline[i+1],a,b,inward);
   if(visitorHigh)crown=null;
@@ -1465,6 +1488,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoNorthSkin:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1])?inward:0,
    ...(centreShape??{}),
+   ...(visitorNotch??{}),
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
   perimeterArc+=Math.hypot(v.x-u.x,v.z-u.z);
@@ -1531,6 +1555,21 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   const [ia,it]=i.corners[side],[oa,ot]=o.corners[side];
   const center=[i.q.x,(i.h.top+o.h.top)/2,i.q.z],base=[i.q.x,Math.min(i.h.base,o.h.base),i.q.z];
   const v=[],cross=(it[0]-center[0])*(ot[2]-center[2])-(it[2]-center[2])*(ot[0]-center[0]);
+  if(cross>0){v.push(...center,...ot,...it,...base,...ia,...oa);quad(v,ia,it,ot,oa);}
+  else{v.push(...center,...it,...ot,...base,...oa,...ia);quad(v,oa,ot,it,ia);}
+  batch.raw(keyFor(i.region,'estudiantes-junta-saliente','unknown','stone'),v,(i.tint+o.tint)/2);
+  (qa.estudiantesProjectionJoints??=[]).push({index,center,base,limits:[it,ot],triangleCount:v.length/9});
+ }
+ // Exterior mitres at the separately registered narrow crest. Top and toe
+ // have different plan positions: keep their vertices separate at the joins.
+ for(const {incoming:i,outgoing:o,index} of centreNotchEnds){
+  if(!i||!o||Math.hypot(i.q.x-o.q.x,i.q.z-o.q.z)>.02)continue;
+  const turn=i.dx*o.dz-i.dz*o.dx,side=turn>0?0:1;
+  if(Math.abs(turn)<.12||Math.abs(i.h.top-o.h.top)>.10)continue;
+  const [ia,it]=i.corners[side],[oa,ot]=o.corners[side];
+  const center=it.map((_,k)=>(i.corners[0][1][k]+i.corners[1][1][k]+o.corners[0][1][k]+o.corners[1][1][k])/4);
+  const base=[i.q.x,Math.min(i.h.base,o.h.base),i.q.z],v=[];
+  const cross=(it[0]-center[0])*(ot[2]-center[2])-(it[2]-center[2])*(ot[0]-center[0]);
   if(cross>0){v.push(...center,...ot,...it,...base,...ia,...oa);quad(v,ia,it,ot,oa);}
   else{v.push(...center,...it,...ot,...base,...oa,...ia);quad(v,oa,ot,it,ia);}
   batch.raw(keyFor(i.region,'estudiantes-junta-saliente','unknown','stone'),v,(i.tint+o.tint)/2);
