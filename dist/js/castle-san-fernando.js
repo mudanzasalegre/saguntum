@@ -135,6 +135,14 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     const plain=part===13||part===15||part===17||part===19;
     const top=s=>{
       const raw=mix(d0,d1,(s-u)/span);
+      if(part===3&&!inPortal){
+        // Retain every existing break and opening on the descending wall.
+        // CNIG sections along the outer masonry, checked in ICV orthophotos,
+        // support higher levels on the lower half, not a change to the path.
+        const offsets=[0,0,0,.42,.90,1.30,1.62,1.12];
+        const i=Math.min(7,Math.max(0,Math.floor(8*(mid-at[3])/(at[4]-at[3]))));
+        return raw+offsets[i];
+      }
       if(part===10||part===11){
         // The lower enclosure has a broad crest below the west salient.
         // Match the visible masonry band, not the inner floor or cover.
