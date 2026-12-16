@@ -230,6 +230,7 @@
       "lookFor": "Compara las terrazas del foro con los muros que suben hacia Ciudadela. La fotografía de Laurent de 1870 permite reconocer una etapa anterior del mismo conjunto.",
       "modelNote": "La maqueta combina trazas cartográficas y volúmenes interpretados. Una muralla conservada no recibe automáticamente una fecha romana.",
       "sourceIds": [
+        "cnig-mds-castillo-2023",
         "fortmed-2020",
         "mapa-castell",
         "cronologia-2013",
@@ -273,6 +274,18 @@
             "alt": "Lienzo sobre la ladera, con un espacio abierto y una banda clara tras él.",
             "caption": "El recinto abierto que hay detrás del lienzo del Palacio del Gobernador no es la plaza de Armas. La franja clara se distingue en la vista aérea de 2019.",
             "adaptation": "Los encuadres reproducen lo visible en 2019, antes de la intervención de 2023–2025. No muestran el acabado actual ni acreditan la apertura de un paso."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/frente-norte-banda-alta-mds.webp",
+            "width": 1260,
+            "height": 825,
+            "dateLabel": "Superficie LiDAR de 2023 · lámina de diciembre de 2026",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13118296",
+            "alt": "Plano con cuatro cortes del frente norte. Tras el lienzo bajo, una banda separada alcanza los 145 metros.",
+            "caption": "La franja alta está detrás del lienzo norte, no encima. Los cortes de superficie permiten separar los dos volúmenes.",
+            "adaptation": "Lámina propia a partir del MDS del CNIG. La cota no identifica un techo, un interior ni una puerta."
           },
           {
             "src": "./assets/visitas/castle/fotos/castillo-ladera-rafesmar-2014.webp",
@@ -6500,6 +6513,16 @@
     }
   ],
   "sources": [
+    {
+      "id": "cnig-mds-castillo-2023",
+      "title": "Modelo digital de superficies de 0,5 m · Sagunto",
+      "author": "Instituto Geográfico Nacional / CNIG",
+      "type": "cartography",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13118296",
+      "locator": "Hoja 0668-6-8, tercera cobertura. Franja norte entre los tramos 259 y 261.",
+      "accessed": "2026-12-16",
+      "note": "Referencia de superficie de 2023. No acredita la función del volumen ni el estado de un interior."
+    },
     {
       "id": "castillo-puente-foto-86-csic",
       "title": "Subida al castillo y puente levadizo · fotografía 86",
