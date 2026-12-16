@@ -206,6 +206,46 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
   Math.hypot(b[0]-northAngle[i+1][0],b[1]-northAngle[i+1][1])<.00000006);
  const angleFloor=133.94,anglePlan=from(northAngle.slice(0,4).map(q=>q.slice(0,2)));
  flatFloor(inset(anglePlan,.39),angleFloor,'battery-n-angle','worn-ashlar',.92);
+ // The small raised masonry shoulder at the west turn is distinct from
+ // the low northwest strip. The dark part of the overhead image is not
+ // an opening: both surface campaigns record a high, near-level fabric.
+ const westShoulder=from([[-0.27606860817,39.67669724981],[-0.27604290852,39.67671637497],[-0.27601466078,39.67669652401],[-0.27604327604,39.67667440443]]),westCoping=from([[-0.27606753517,39.67669785521],[-0.27604304622,39.67671583770],[-0.27603759358,39.67671219643],[-0.27606162372,39.67669402300]]);
+ const westTurn=[[-.2760167,39.6767172],[-.2760392,39.6767374],[-.2760484,39.6767319]];
+ const westSpan=(a,b)=>westTurn.findIndex((p,j)=>j<2&&Math.hypot(p[0]-a[0],p[1]-a[1])<.00000006&&
+  Math.hypot(westTurn[j+1][0]-b[0],westTurn[j+1][1]-b[1])<.00000006);
+ const wy=138.91;
+ function closeShoulder(poly,top,baseAt,kind,tint){
+  const area=poly.reduce((s,p,j)=>s+p.x*poly[(j+1)%poly.length].z-poly[(j+1)%poly.length].x*p.z,0);
+  flatFloor(poly,top,'battery-nw-high-shoulder',kind,tint);
+  const out=[];
+  for(let j=0;j<poly.length;j++){
+   const a=poly[j],b=poly[(j+1)%poly.length],A=[a.x,baseAt(a),a.z],B=[b.x,baseAt(b),b.z],C=[b.x,top,b.z],D=[a.x,top,a.z];
+   if(area<0)quad(out,A,B,C,D);else quad(out,B,A,D,C);
+  }
+  batch.raw(key('battery-nw-high-shoulder',kind),out,tint);
+ }
+ closeShoulder(westShoulder,wy,p=>heightAt(p.x,p.z)-.48,'east-masonry',.96);
+ // Follow the visible raised outer edge rather than stacking a separate
+ // bright slab. The surveyed band bounds these short interpreted runs.
+ const rimHeights=[139.64,139.97,140.17,140.08,139.83],rimFace=[],rimTop=[],rimInside=[];
+ const rimLeft=westCoping[3],rimRight=westCoping[2];
+ for(let i=0;i<rimHeights.length-1;i++){
+  const t0=i/(rimHeights.length-1),t1=(i+1)/(rimHeights.length-1);
+  const a=point(westShoulder[0],westShoulder[1],t0),b=point(westShoulder[0],westShoulder[1],t1);
+  const c=point(rimLeft,rimRight,t0),d=point(rimLeft,rimRight,t1);
+  const lo=p=>[p.x,wy-.04,p.z],hi=(p,h)=>[p.x,h,p.z],ha=rimHeights[i],hb=rimHeights[i+1];
+  quad(rimFace,lo(b),lo(a),hi(a,ha),hi(b,hb));
+  quad(rimInside,lo(c),lo(d),hi(d,hb),hi(c,ha));
+  quad(rimTop,hi(b,hb),hi(a,ha),hi(c,ha),hi(d,hb));
+  if(i===0)quad(rimInside,lo(a),lo(c),hi(c,ha),hi(a,ha));
+  if(i===rimHeights.length-2)quad(rimInside,lo(d),lo(b),hi(b,hb),hi(d,hb));
+ }
+ batch.raw(key('battery-nw-high-shoulder','east-masonry'),rimFace,.96);
+ batch.raw(key('battery-nw-high-shoulder','east-masonry'),rimInside,.94);
+ batch.raw(key('battery-nw-high-shoulder','worn-ashlar'),rimTop,.93);
+ section(project(...westTurn[1]),westShoulder[1],{id:'battery-nw-high-shoulder',top:133.25,thickness:.86,seed:105});
+ record.westShoulder={polygon:westShoulder,surfaceY:wy,copingY:140.17,roof:false,opening:false,
+  evidence:'ICV true orthophoto, PNOA 2015 and CNIG 2023 elevations; oblique view of the north curtain'};
  // Preserve the exact mapped perimeter. Its section changes with the current
  // batteries: a plain broken southern crown, perforated merlons on the north,
  // and broad gun embrasures at the northeastern bastion.
@@ -222,6 +262,7 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
   const normalCrown=almenaraEastRim(outline[i],outline[i+1],a,b,id==='east-south-curtain'?armasAlmenaraCrest(outline[i],outline[i+1],a,b,originalCrown):originalCrown);
   const landing=id==='east-south-curtain'?almenaraSouthLanding(outline[i],outline[i+1],a,b,normalCrown):null;
   const k=angleMatch(outline[i],outline[i+1]);
+  const western=westSpan(outline[i],outline[i+1]);
   // The documented short return climbs out of the lower projection and
   // meets the existing diagonal parapet. It is not a standalone merlon.
   const angleRise=Math.hypot(outline[i][0]+.2758644,outline[i][1]-39.6768312)<.00000006&&
@@ -231,7 +272,10 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
    const end=normalCrown(b),slope=1-Math.pow(1-t,1.30);
    return 135.22+(end-135.22)*slope;
   };
-  const crown=angleRise?angleTop:k<0?(landing?.crown??normalCrown):p=>{
+  const crown=western>=0?p=>{
+   const dx=b.x-a.x,dz=b.z-a.z,t=clamp(((p.x-a.x)*dx+(p.z-a.z)*dz)/(l*l),0,1);
+   return western===0?normalCrown(a)+(133.26-normalCrown(a))*t:133.26-.16*t;
+  }:angleRise?angleTop:k<0?(landing?.crown??normalCrown):p=>{
    const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(l*l)));
    return northAngle[k][2]+(northAngle[k+1][2]-northAngle[k][2])*t;
   };
@@ -242,7 +286,7 @@ export function buildCastleEast({THREE,batch,keyFor,project,heightAt,ground,outl
   record.perimeterSegments++;
   // Splayed corners are reinforced by irregular pale ashlar blocks.
   if(k<0&&!angleRise&&detail==='full'&&i%3===0&&salient!==1){const base=heightAt(a.x,a.z),rows=Math.max(1,Math.min(8,Math.floor((top-base)/.5)));for(let r=0;r<rows;r++)batch.box(key(id,'worn-ashlar'),a.x,base+.24+r*.5,a.z,.72+(r%2)*.14,.43,.72,-Math.atan2(b.z-a.z,b.x-a.x),.89+rand(r+i)*.08);}
-  if(k<0&&!angleRise&&(northern||bastion)){
+  if(k<0&&!angleRise&&western<0&&(northern||bastion)){
    const spacing=bastion?4.0:1.85,width=bastion?2.5:1.06,height=bastion?.88:1.10,thickness=bastion?1.05:.68,yaw=-Math.atan2(b.z-a.z,b.x-a.x),dx=(b.x-a.x)/l,dz=(b.z-a.z)/l;
    const count=Math.max(0,Math.floor(mappedLength/spacing));
    for(let j=0;j<count;j++){
