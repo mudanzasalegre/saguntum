@@ -1,0 +1,9 @@
+# Paso alto de la Ciudadela: junta interior del retorno
+
+En el paso hacia Dos de Mayo, el extremo del retorno norte y el inicio del lienzo diagonal dejaban una junta visible en la maqueta. La [ortofoto ICV 2025 de 15 cm](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion) muestra una traza continua en esa esquina (ETRS89 / UTM 30N: E 733110,81; N 4395396,36). La [imagen municipal de 2017](https://aytosagunto.es/media/521lla3r/46_e.jpg) y la [vista inversa publicada en 2018](https://s0.wklcdn.com/image_1/43512/21984222/13874196.700x525.jpg) sirven de contexto, no como medición de altura. Las devoluciones altas del LiDAR de 2015 incluyen vegetación: no fijan por sí solas la coronación ni los peldaños.
+
+El ajuste une los dos remates existentes mediante cuatro triángulos; la abertura de aproximadamente 1,13 m corresponde a la junta de la maqueta, no a una medición de la fábrica real. No cambia ninguna de las caras anteriores, la rasante, la gravilla, el itinerario ni otros quiebros. No incorpora arcos ni plantea pasos bajo el muro.
+
+[Comparativa Atlas y Simulador](visita16-ciudadela-junta-interior-paso.webp)
+
+Comprobación en WebKit: cuatro caras nuevas alcanzadas por rayos en ambos visores; cuatro controles sobre la gravilla mantienen su superficie y ninguno de los seis puntos de control resulta cubierto por la junta. Los dos puntos finales no cortan el lote de gravilla y no se cuentan como controles de su superficie. Los lotes anteriores, las trazas y las cotas existentes son idénticos en la prueba de detalle completo y reducido. Se abrió Atlas en móvil emulado y la alternativa en plano; no se probó en teléfono físico. Las cámaras de detalle de esta comparativa son de comprobación, no nuevas paradas ni vistas desde el recorrido.

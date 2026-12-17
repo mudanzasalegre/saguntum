@@ -1494,6 +1494,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  // Convex outside of the documented northern return. The neighbouring
  // corners open toward the passage or have a change of crest; leave them.
  const crossingOutsideReturn={vertex:CIUDADELA_CROSSING_CAP[1],incoming:null,outgoing:null};
+ const crossingInnerReturn={vertex:CIUDADELA_CROSSING_CAP[2],incoming:null,outgoing:null};
  const dosMayoSouthJoint={vertex:[-.2827018,39.6765129],incoming:null,outgoing:null};
  const ciudadelaTelegraphWestJoint={vertex:[-.282072,39.6762629],incoming:null,outgoing:null};
  // Two turns of one continuous tapial face to the south of the ditch.
@@ -1606,7 +1607,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    dosMayoNorthUpper:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1]),
    dosMayoNorthSkin:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1])?inward:0,
    edgeJoints:[outline[i],outline[i+1]].map(p=>samePoint(p,crossingOutsideReturn.vertex)?
-    crossingOutsideReturn:ciudadelaDitchOuterJoints.find(j=>samePoint(p,j.vertex))),
+    crossingOutsideReturn:samePoint(p,crossingInnerReturn.vertex)?crossingInnerReturn:ciudadelaDitchOuterJoints.find(j=>samePoint(p,j.vertex))),
    ...(centreShape??{}),
    ...(visitorNotch??{}),
    ...(ciudadelaLowerNotch(outline[i],outline[i+1],a,b,thickness,northRim?null:crown,ciudadelaLowerJoints)??{}),
@@ -1634,6 +1635,30 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     else{v.push(...centre,...it,...ot,...base,...oa,...ia);quad(v,oa,ot,it,ia);}
     batch.raw(keyFor(i.region,'ciudadela-junta-exterior-paso','unknown','stone'),v,(i.tint+o.tint)/2);
     qa.ciudadelaCrossingOutsideReturn={coordinate:crossingOutsideReturn.vertex,centre,base,
+     limits:[it,ot],outerFeet:[ia,oa],width,triangleCount:v.length/9};
+   }
+  }
+ }
+ // The inward turn below the documented northern return remains continuous
+ // in plan. Join the visible outer ends of the two existing sections only;
+ // keep the lower, differently crowned bend by the path untouched.
+ {
+  const {incoming:i,outgoing:o}=crossingInnerReturn;
+  if(i&&o&&i.region===o.region&&i.key===o.key&&i.key.endsWith('|stone')&&
+    Math.hypot(i.q.x-o.q.x,i.q.z-o.q.z)<.002){
+   const turn=i.dx*o.dz-i.dz*o.dx,foot=Math.max(i.h.base,o.h.base);
+   const [ib,it]=i.corners[0],[ob,ot]=o.corners[0];
+   const width=Math.hypot(it[0]-ot[0],it[2]-ot[2]);
+   if(turn>.65&&turn<.84&&width>.76&&width<1.18&&Math.abs(it[1]-ot[1])<.13&&
+     Math.abs(ib[1]-ob[1])<.50&&Math.min(it[1],ot[1])-foot>1.0){
+    const trim=(b,t)=>{const u=(foot-b[1])/(t[1]-b[1]);return [b[0]+(t[0]-b[0])*u,foot,b[2]+(t[2]-b[2])*u];};
+    const ia=trim(ib,it),oa=trim(ob,ot),base=[i.q.x,foot,i.q.z];
+    const centre=[i.q.x,(it[1]+ot[1])/2,i.q.z],v=[];
+    const turnXZ=(it[0]-centre[0])*(ot[2]-centre[2])-(it[2]-centre[2])*(ot[0]-centre[0]);
+    if(turnXZ>0){v.push(...centre,...ot,...it,...base,...ia,...oa);quad(v,ia,it,ot,oa);}
+    else{v.push(...centre,...it,...ot,...base,...oa,...ia);quad(v,oa,ot,it,ia);}
+    batch.raw(keyFor(i.region,'ciudadela-junta-interior-paso','unknown','stone'),v,(i.tint+o.tint)/2);
+    qa.ciudadelaCrossingInnerReturn={coordinate:crossingInnerReturn.vertex,centre,base,
      limits:[it,ot],outerFeet:[ia,oa],width,triangleCount:v.length/9};
    }
   }
