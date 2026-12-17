@@ -67,9 +67,9 @@ function wallAxis(points) {
   return {point,length,at};
 }
 
-function shell(batch,key,bottom,top,tint){
+function shell(batch,key,bottom,top,tint,topSkin=true){
   const corners=[...bottom,...top], vertices=[];
-  for(const i of [4,5,6,4,6,7, 0,3,2,0,2,1, 0,1,5,0,5,4, 1,2,6,1,6,5, 2,3,7,2,7,6, 3,0,4,3,4,7]) vertices.push(...corners[i]);
+  for(const i of [...(topSkin?[4,5,6,4,6,7]:[]), 0,3,2,0,2,1, 0,1,5,0,5,4, 1,2,6,1,6,5, 2,3,7,2,7,6, 3,0,4,3,4,7]) vertices.push(...corners[i]);
   batch.raw(key,vertices,tint);
 }
 function segmentBeam(THREE,batch,key,a,b,size,tint) {
@@ -93,7 +93,7 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     function corners(y,outside,inside){
       return [[u0,outside],[u1,outside],[innerEnd,inside],[innerStart,inside]].map(([u,v])=>position(axis,u,v+inset(u),y));
     }
-    shell(batch,material,corners(lower,v0-batter,v1+batter*.25),corners(upper,v0,v1),tint);
+    shell(batch,material,corners(lower,v0-batter,v1+batter*.25),corners(upper,v0,v1),tint,options.topSkin!==false);
   }
 
   const curtain=axisOf(westCurtain), {at}=curtain;
@@ -348,6 +348,30 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   const stepStone=key(gateStair,'worn-ashlar');
   const deckMetal=key(gateStair,'metal','modern');
   const railMetal=key(gateStair,'shelter-grey','modern');
+  // CASVA 7, p.17: the elevated view distinguishes two grating fields and
+  // a central seam on the exposed landing. Partition only the old top face;
+  // the grille is a surface finish, not a perforation or a walkable extension.
+  const metalTop=(u0,u1,v0,v1,y,panels)=>{
+    const paint=(k,a,b,c,d,shade)=>{
+      const p=[position(curtain,a,c,y),position(curtain,b,c,y),position(curtain,b,d,y),position(curtain,a,d,y)];
+      batch.raw(k,[...p[0],...p[1],...p[2],...p[0],...p[2],...p[3]],shade);
+    };
+    const f=.023,u=u0+f,w=u1-f,a=v0+f,b=v1-f;
+    paint(railMetal,u0,u,v0,v1,.97);paint(railMetal,w,u1,v0,v1,.94);
+    paint(deckMetal,u,w,v0,a,1.08);paint(railMetal,u,w,b,v1,.85);
+    const mid=(a+b)*.5, seam=.016;
+    const fields=panels===2?[[a,mid-seam],[mid+seam,b]]:[[a,b]];
+    if(panels===2)paint(deckMetal,u,w,mid-seam,mid+seam,.80);
+    for(const [left,right] of fields){
+      if(!full){paint(deckMetal,u,w,left,right,1.06);continue;}
+      const n=panels===2?14:22,d=(right-left)/n;
+      for(let i=0;i<n;i++){
+        const c=left+i*d, end=i===n-1?right:c+d, split=c+(end-c)*.46;
+        paint(deckMetal,u,w,c,split,1.15);
+        paint(deckMetal,u,w,split,end,.97);
+      }
+    }
+  };
   const toe=(u,v,x,z)=>Math.min(heightAt(x,z)-.13,baseGateStep-.13);
   for(let i=0;i<nGateSteps;i++){
     const u=mix(stairFoot,stairTop,i/nGateSteps),w=mix(stairFoot,stairTop,(i+1)/nGateSteps);
@@ -357,10 +381,12 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     // below the dark landing. Change only the finish of two existing skins;
     // the visible masonry backing and the shape of the flight stay untouched.
     const transition=i>=nGateSteps-2;
-    slab(curtain,transition?railMetal:stepStone,u,w,inside,outside,y-.05,y,transition?1.06:.88+(i%4)*.03);
+    slab(curtain,transition?railMetal:stepStone,u,w,inside,outside,y-.05,y,transition?1.06:.88+(i%4)*.03,{topSkin:!transition});
+    if(transition)metalTop(u,w,inside,outside,y,1);
   }
   slab(curtain,stairBody,stairTop,landingEnd,inside,outside-.13,toe,landingY-.11,.96);
-  slab(curtain,deckMetal,stairTop,landingEnd,inside,outside+.08,landingY-.11,landingY,.99);
+  slab(curtain,deckMetal,stairTop,landingEnd,inside,outside+.08,landingY-.11,landingY,.99,{topSkin:false});
+  metalTop(stairTop,landingEnd,inside,outside+.08,landingY,2);
   const railSide=outside-.055;
   const railStations=[[stairFoot+.21,stepY(1)],[mix(stairFoot,stairTop,.44),stepY(5)],[stairTop-.06,landingY],[landingEnd-.05,landingY]];
   for(let i=0;i<railStations.length;i++){
@@ -372,7 +398,7 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
       segmentBeam(THREE,batch,railMetal,position(curtain,last,railSide,baseY+h),position(curtain,u,railSide,y+h),h>.8?.039:.028,1);
     }
   }
-  report.gateStair={start:stairFoot,end:landingEnd,landing:landingY,treads:nGateSteps,accessible:false};
+  report.gateStair={start:stairFoot,end:landingEnd,landing:landingY,treads:nGateSteps,landingGratingFields:2,metalTransitionTreads:2,accessible:false};
 
   // Both current photographs show the shut rectilinear service entrance.
   // It is recessed behind a real opening on both faces, never a traversable gate.
