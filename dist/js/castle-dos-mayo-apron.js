@@ -1,3 +1,4 @@
+import {createFosoCurveToe} from './castle-ciudadela-foso-curva.js';
 /** Bare-earth apron below the documented north wall-walk stair at Dos de Mayo.
  * Ref: CNIG 2023 MDT50cm, sheet 0668-6-8, CC BY 4.0. This is foundation terrain,
  * not a restitution of the upper landing, individual treads or a public route.
@@ -33,19 +34,19 @@ export function createDitchFlank(project){
  return {corners,grade,detail};
 }
 
-export function createDosMayoApron(project,{includeFlank=true}={}){
+export function createDosMayoApron(project,{includeFlank=true,includeFosoToe=true}={}){
  const [p,e,q]=points.map(c=>project(...c));
  const ax=(e.x-p.x)/10,az=(e.z-p.z)/10,nx=(q.x-p.x)/6,nz=(q.z-p.z)/6,d=ax*nz-az*nx;
  const world=(t,o)=>({x:p.x+t*ax+o*nx,z:p.z+t*az+o*nz});
- const flank=createDitchFlank(project);
- const corners=[...(includeFlank?flank.corners:[]),world(1.0,2.1),world(11.5,2.1),world(1.0,6.6),world(11.5,6.6)];
+ const flank=createDitchFlank(project),curve=createFosoCurveToe(project);
+ const corners=[...(includeFlank?flank.corners:[]),...(includeFosoToe?curve.corners:[]),world(1.0,2.1),world(11.5,2.1),world(1.0,6.6),world(11.5,6.6)];
  const bounds={minX:Math.min(...corners.map(r=>r.x)),maxX:Math.max(...corners.map(r=>r.x)),
   minZ:Math.min(...corners.map(r=>r.z)),maxZ:Math.max(...corners.map(r=>r.z))};
  const detail={minX:bounds.minX-.8,maxX:bounds.maxX+.8,minZ:bounds.minZ-.8,maxZ:bounds.maxZ+.8,step:.36};
  function grade(x,z,raw){
   if(x<=bounds.minX||x>=bounds.maxX||z<=bounds.minZ||z>=bounds.maxZ)return raw;
   const dx=x-p.x,dz=z-p.z,t=(dx*nz-dz*nx)/d,o=(ax*dz-az*dx)/d;
-  if(t<=1||t>=11.5||o<=2.1||o>=6.6)return includeFlank?flank.grade(x,z,raw):raw;
+  if(t<=1||t>=11.5||o<=2.1||o>=6.6)return includeFosoToe?curve.grade(x,z,includeFlank?flank.grade(x,z,raw):raw):(includeFlank?flank.grade(x,z,raw):raw);
   // Leave the masonry foot and the path at o≈8.45 m alone. The ends blend
   // with the existing plaza surface before reaching the transverse curtain.
   const blend=smooth((t-1)/2.0)*smooth((11.5-t)/2.5)*smooth((o-2.1)/.9)*smooth((6.6-o)/1.9);
