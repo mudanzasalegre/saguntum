@@ -13,3 +13,5 @@ La corrección se limita a la banda de paso. Las fábricas del bastión y la mur
 - Fuente de cotas: obra derivada de MDS50cm-cob3 2022–2025, CC BY 4.0 [scne.es](https://www.scne.es/), hoja 0668-6-8, captura 2023. No se incluyen los TIFF originales.
 
 Prueba de geometría en los dos visores y carga WebKit 3D a 375 px (emulación, no iPhone físico) y plano alternativo en Chromium. No se publica el Site.
+
+La [lectura de los retornos originales de 2015](visita16-ciudadela-cuello-retornos-2015.md) comprueba por separado la cota alta del firme y el descenso exterior hacia el norte. No es una medición del espesor del muro ni del canto del paso.
