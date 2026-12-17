@@ -12,15 +12,37 @@ function raster(data,u,v){
  const i=Math.floor(u-.5),j=Math.floor(v-.5),p=u-.5-i,q=v-.5-j,k=i+j*width;
  return .01*mix(mix(data[k],data[k+1],p),mix(data[k+width],data[k+width+1],p),q);
 }
+// The nearby east lip contains both the scarp and the shelf within one
+// 1 m raster cell. Control only the lower shelf with classified returns,
+// preserving the break and the standing curtain above it.
+const eastAnchors=[
+ [-0.282586325897214,39.67644963067806],
+ [-0.282469854496378,39.67644690328172],
+ [-0.282589149461661,39.67637762946922]
+];
+function createLowerShelf(project){
+ const [p,e,s]=eastAnchors.map(a=>project(...a));
+ const a=(e.x-p.x)/10,b=(s.x-p.x)/8,c=(e.z-p.z)/10,d=(s.z-p.z)/8,det=a*d-b*c;
+ const corners=[[0,0],[10,0],[0,8],[10,8]].map(([u,v])=>({x:p.x+a*u+b*v,z:p.z+c*u+d*v}));
+ function grade(x,z,raw){
+  const u=(d*(x-p.x)-b*(z-p.z))/det,v=(a*(z-p.z)-c*(x-p.x))/det;
+  if(u<=.7||u>=8.6||v<=0||v>=3.65)return raw;
+  const blend=fade((u-.7)/2.40)*fade((8.6-u)/2.9)*fade(v/.78)*fade((3.65-v)/1.45);
+  const target=154.36+.44*(u-4.1)-.39*(v-.80);
+  return raw-blend*Math.min(1.15,Math.max(0,(raw-target-.15)*.64));
+ }
+ return {corners,grade};
+}
 export function createDosMayoSouthRock(project){
  const [p,e,s]=anchors.map(a=>project(...a));
  const a=(e.x-p.x)/10,b=(s.x-p.x)/10,c=(e.z-p.z)/10,d=(s.z-p.z)/10,det=a*d-b*c;
  const corners=[[0,0],[width,0],[0,height],[width,height]].map(([u,v])=>({x:p.x+a*u+b*v,z:p.z+c*u+d*v}));
- const bounds={minX:Math.min(...corners.map(z=>z.x)),maxX:Math.max(...corners.map(z=>z.x)),minZ:Math.min(...corners.map(z=>z.z)),maxZ:Math.max(...corners.map(z=>z.z))};
+ const east=createLowerShelf(project),both=[...corners,...east.corners];
+ const bounds={minX:Math.min(...both.map(z=>z.x)),maxX:Math.max(...both.map(z=>z.x)),minZ:Math.min(...both.map(z=>z.z)),maxZ:Math.max(...both.map(z=>z.z))};
  function grade(x,z,raw){
   if(x<=bounds.minX||x>=bounds.maxX||z<=bounds.minZ||z>=bounds.maxZ)return raw;
   const u=(d*(x-p.x)-b*(z-p.z))/det,v=(a*(z-p.z)-c*(x-p.x))/det;
-  if(u<=1||u>=width-1||v<=1||v>=height-1)return raw;
+  if(u<=1||u>=width-1||v<=1||v>=height-1)return east.grade(x,z,raw);
   const i=alignment.findIndex(q=>q[0]>u),[lo,hi]=[alignment[i-1],alignment[i]];
   const edge=mix(lo[1],hi[1],(u-lo[0])/(hi[0]-lo[0])),out=v-edge;
   // No changes within the wall/contact exclusion, and taper before
