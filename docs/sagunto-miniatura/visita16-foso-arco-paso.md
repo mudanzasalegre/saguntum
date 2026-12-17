@@ -8,4 +8,6 @@ Las coincidencias del bastión, la cornisa y el muro largo sitúan el encuadre *
 
 Las fotos confirman la presencia y el perfil visible de esa fábrica, pero no sus apoyos por ambos lados, las cotas del intradós, el trasdós ni la continuidad peatonal detrás. A vista baja, el modelo vigente no distingue bien el hueco; una prueba desde arriba no resuelve por sí sola el encaje en planta. Se incorpora el enlace, no una abertura inventada. Para modelarla hará falta localizar el encuentro de ambos arranques mediante una sección o una segunda toma desde otro punto con referencias identificables. La lectura no cambia el recorrido ni da por habilitado el paso bajo el arco.
 
+**Contraste posterior:** la [planta de 1977 y los ecos de 2015](visita16-foso-almagro-cotas.md) sitúan el entorno y su suelo bajo, pero no dan la posición de los dos arranques.
+
 **Fuentes:** Viajes y Rutas, imagen en la sección «Plaza de la Ciudadela» del artículo, 17/12/2026; Murbiter, «Batería de la ciudadela vista desde el foso», foto 20150113_131400, 13/01/2015; [ortofoto ICV 2025, 15 cm](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), CC BY 4.0. Las fotos externas sólo se enlazan. La lámina combina la ortofoto atribuida y capturas propias de la rama de trabajo.

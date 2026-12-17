@@ -1,0 +1,7 @@
+id,elemento,control_ajuste,este_2025_m,norte_2025_m,este_1977_transformado_m,norte_1977_transformado_m,diferencia_m
+1,telegraph-center,si,733118.00,4395356.20,733118.35,4395356.43,0.42
+2,bastion-terrace-north-west,si,733111.00,4395392.20,733110.57,4395392.81,0.74
+3,bastion-terrace-return-east,si,733128.40,4395388.60,733128.48,4395387.77,0.84
+4,screen-south-foot,no,733076.40,4395378.20,733078.99,4395377.80,2.62
+5,screen-north-break,no,733084.40,4395394.20,733085.86,4395394.71,1.55
+6,north-fabric-v-outer,no,733194.50,4395426.80,733195.38,4395427.16,0.95
