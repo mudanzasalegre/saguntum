@@ -44,16 +44,21 @@ export function createEspolonGround(project){
   // outer face. The final mesh then meets it from inside the wall thickness.
   if(polygonDistance(u,v,wallFootprint)>1e-6)return raw;
   const outer=limit(edgeDistance(u,v,wallFootprint)/1.20,0,1);
-  let retainingLimit=1;
+  let retainingLimit=1,chain=0;
+  const smooth=t=>{const x=limit(t,0,1);return x*x*(3-2*x);};
   for(let i=1;i<retaining.length;i++){
-   const a=retaining[i-1],b=retaining[i],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
+   const a=retaining[i-1],b=retaining[i],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz),start=chain;
+   chain+=len;
    const p=((u-a.x)*dx+(v-a.z)*dz)/(len*len);
    if(p<0||p>1)continue;
    const distance=(dx*(v-a.z)-dz*(u-a.x))/len;
-   // A narrow overlap fits inside the retaining wall. Beyond its ends the
-   // documented path tie-in is not clipped.
+   // The original taper left a low strip just behind the interior lining.
+   // Widen the platform support only opposite the three measured sections,
+   // under the back of the existing crest. The outer face and floor stay fixed.
+   const station=start+p*len,contact=smooth((station-3.1)/2.0)*smooth((19.5-station)/2.1);
+   const innerStart=-1.75+.70*contact,outerStop=-.45-.29*contact;
    const endWeight=limit((i===1?p*len:i===retaining.length-1?(1-p)*len:2)/1.25,0,1);
-   if(distance>-1.75)retainingLimit=Math.min(retainingLimit,1-endWeight*(1-limit((-0.45-distance)/1.30,0,1)));
+   if(distance>innerStart)retainingLimit=Math.min(retainingLimit,1-endWeight*(1-limit((outerStop-distance)/(outerStop-innerStart),0,1)));
   }
   const distance=Math.min(...rings.map(r=>polygonDistance(u,v,r))),collar=2.75;
   if(distance>=collar)return raw;
