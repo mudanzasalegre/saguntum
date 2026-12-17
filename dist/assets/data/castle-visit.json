@@ -5626,6 +5626,20 @@
             "adaptation": "Reducción a WebP de 1320 × 744, sin recorte. Misma licencia."
           },
           {
+            "src": "./assets/visitas/castle/fotos/ciudadela-escarpe-mike-2014.webp",
+            "width": 1200,
+            "height": 800,
+            "kind": "archive",
+            "dateLabel": "29 de julio de 2014",
+            "author": "Mike1979 Russia",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Castell_de_Sagunt_Ciutadella_01.jpg",
+            "alt": "Flanco de la Ciudadela con la torre del Telégrafo a la izquierda, paños de piedra encima y un entrante en sombra bajo el borde rocoso.",
+            "caption": "Desde la ladera se distingue el entrante ya en 2014. Un saliente estrecho lo separa de una segunda zona oscura. La foto no permite medir el fondo ni identificar un paso o una cisterna.",
+            "adaptation": "Reducción a WebP de 1200 × 800, sin nuevo recorte y con la misma licencia."
+          },
+          {
             "src": "./assets/visitas/castillo/fotos/ciudadela-flanco-roca-2014.webp",
             "width": 1278,
             "height": 852,
