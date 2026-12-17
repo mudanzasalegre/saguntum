@@ -88,22 +88,35 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   }
   // A continuous, joined strip. Face depths follow terrain under the foot
   // independently of the parapet, allowing the ditch and the ramp to descend.
-  function wall(points,{id,kind='east-masonry',width=.85,top,base,worn=.10,batter=.16,band=0,shadeNose=false,ditchMouths=false,spacing=null,crestShift=null}){
+  function wall(points,{id,kind='east-masonry',width=.85,top,base,worn=.10,batter=.16,band=0,shadeNose=false,ditchMouths=false,spacing=null,crestShift=null,extraStations=null}){
     const ns=joins(points);
     for(let i=1;i<points.length;i++){
       const a=points[i-1],b=points[i],l=dist(a,b),steps=Math.ceil(l/(spacing??(detail==='full'?1.55:2.5)));
+      const station=extraStations?.(i,l),subdivision=station==null?null:
+        [...new Set([...Array.from({length:steps+1},(_,j)=>j/steps),station/l])].sort((a,b)=>a-b);
       const normal=[(b.z-a.z)/l,0,(a.x-b.x)/l];
       function profile(j){
-        const t=j/steps,p=mix(a,b,t),n=mix(ns[i-1],ns[i],t),h=top(p)+(noise(p.x,p.z)-.5)*worn;
+        const t=subdivision?.[j]??j/steps,p=mix(a,b,t),n=mix(ns[i-1],ns[i],t),h=top(p)+(noise(p.x,p.z)-.5)*worn;
         const outer=translate(p,n,width/2+batter),inner=translate(p,n,-width/2-batter*.25);
-        const foot=(base?base(p):Math.min(grade(outer),grade(inner),grade(p)))-.32;
+        let foot=(base?base(p):Math.min(grade(outer),grade(inner),grade(p)))-.32;
+        // An added crest sample must not introduce a new footing elevation.
+        const station=t*steps,lower=Math.floor(station),fraction=station-lower;
+        if(subdivision&&fraction>1e-8&&fraction<1-1e-8){
+          const footAt=k=>{
+            const f=k/steps,q=mix(a,b,f),nn=mix(ns[i-1],ns[i],f);
+            return (base?base(q):Math.min(grade(translate(q,nn,width/2+batter)),grade(translate(q,nn,-width/2-batter*.25)),grade(q)))-.32;
+          };
+          const lo=footAt(lower),hi=footAt(lower+1);
+          foot=lo+fraction*(hi-lo);
+        }
         const y=Math.max(h,foot+.28),q=crestShift?.(p)??p,at=(w,hh)=>v3(translate(q,n,w),hh);
         return {o:at(width/2,y),i:at(-width/2,y),bo:v3(outer,foot),bi:v3(inner,foot),
           co:at(width/2+.045,y-.04),ci:at(-width/2-.045,y-.04),
           lo:at(width/2+.065,y-band),li:at(-width/2-.065,y-band)};
       }
       if(shadeNose&&i===2)appendCiudadelaToeRest(batch,key('ciudadela-pie-bastion','worn-ashlar'),t=>profile(t*steps),normal,heightAt);
-      for(let j=0;j<steps;j++){
+      const pieces=subdivision?subdivision.length-1:steps;
+      for(let j=0;j<pieces;j++){
         const u=profile(j),v=profile(j+1),reverse=normal.map(e=>-e);
         const exterior=directedQuad(u.bo,v.bo,v.o,u.o,normal);
         if(shadeNose){
@@ -120,7 +133,7 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
           face(id,'worn-ashlar',directedQuad(u.li,v.li,v.ci,u.ci,reverse));
         }
         if(i===1&&j===0)face(id,kind,directedQuad(u.bo,u.bi,u.i,u.o,[a.x-b.x,0,a.z-b.z]));
-        if(i===points.length-1&&j===steps-1)face(id,kind,directedQuad(v.bo,v.bi,v.i,v.o,[b.x-a.x,0,b.z-a.z]));
+        if(i===points.length-1&&j===pieces-1)face(id,kind,directedQuad(v.bo,v.bi,v.i,v.o,[b.x-a.x,0,b.z-a.z]));
       }
     }
     record.walls.push({id,plan:points.map(p=>[p.x,p.z]),width});
@@ -224,7 +237,13 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
         if(u<=4.2||u>=length)return raw;
         const t=clamp(Math.min((u-4.2)/1.05,(length-u)/1.20),0,1);
         const crest=166.97+.28*clamp((u-3.1)/3.2,0,1);
-        return raw+Math.max(0,crest-raw)*t*t*(3-2*t);
+        const prior=raw+Math.max(0,crest-raw)*t*t*(3-2*t);
+        // Original ICV 2015 class-6 returns retain the narrow crest up to
+        // the last sliver before the bend (167.40–167.50 m). The short
+        // arm after the bend remains low; this is not a continuous parapet.
+        const s=clamp(Math.min((u-6.55)/1.10,(length-u)/.48),0,1);
+        const cap=167.32+.14*clamp((u-6.55)/1.90,0,1);
+        return prior+Math.max(0,cap-prior)*s*s*(3-2*s);
       }
       // CNIG MDS50 (2023), along the masonry crest visible in ICV 2025.
       // Keep the first corner isolated from the higher perimeter crest.
@@ -236,7 +255,8 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
       const end=clamp(remain/1.30,0,1);
       return raw+w*end*(166.59-raw);
     };
-    wall(pts,{id:ditch,width:.85,batter:.22,worn:.20,ditchMouths:tr==='ditchWest',top});
+    wall(pts,{id:ditch,width:.85,batter:.22,worn:.20,ditchMouths:tr==='ditchWest',top,
+      extraStations:tr==='counter'?(i,l)=>i===2?l-.49:null:null});
   }
   // A few remains are only foundations; the successive cross-walls on the
   // northern terrace are distinctly unlike the high battered southern skirt.
