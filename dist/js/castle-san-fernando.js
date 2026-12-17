@@ -465,6 +465,21 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   const last=dividing.length;
   slab(dividing,key(dividerId,'east-masonry'),last-1.5,last+.0,-.77,.80,dividerBottom,u=>dividerTop(u)+.98,.91);
   slab(dividing,key(dividerId,'gate-brick'),last-.38,last,-.67,.69,u=>dividerTop(u)+.24,u=>dividerTop(u)+1.22,.82);
+  // The shallow masonry ledge on the path side reads separately from
+  // the dividing wall and the lower railing. Dates/position are supported
+  // by ground photos from 2018 and 2025; widths and heights are interpreted.
+  // Trial only: retain the ends, the path and the visible jambs.
+  const ledgeStart=6.5,ledgeEnd=dividing.at[1]-7.5;
+  const ledge=key('san-fernando-muro-norte-zocalo','worn-ashlar');
+  function ledgeTop(u,v,x,z){
+    const t=Math.max(0,Math.min(1,(u-ledgeStart)/1.4,(ledgeEnd-u)/1.4));
+    return heightAt(x,z)+.20*t*t*(3-2*t);
+  }
+  for(let u=ledgeStart;u<ledgeEnd-.001;u+=.82){
+    const b=Math.min(ledgeEnd,u+.82);
+    slab(dividing,ledge,u,b,-1.06,-.57,dividerBottom,ledgeTop,.91+.034*Math.sin(u*1.6));
+  }
+  report.dividerLedge={start:ledgeStart,end:ledgeEnd,maxReveal:.20,width:.49,records:'2018 and 2025 path-side photographs',interpretive:true};
   report.dividingWallM=dividing.length;report.dividerStones=dividerStones;
 
   // In the open yard the orthophoto shows a few short traces and a single
