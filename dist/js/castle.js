@@ -23,6 +23,7 @@ import {buildSantJordiRims} from './castle-sant-jordi-brocles.js';
 import {buildDosMayoStores} from './castle-dos-mayo-almacenes.js';
 import {buildDosMayoNorthStair} from './castle-dos-mayo-escalera-norte.js';
 import {buildDosMayoEntrySigns} from './castle-dos-mayo-entry-signs.js';
+import {buildCiudadelaFosoCurve} from './castle-ciudadela-foso-curva.js';
 import {buildDosMayoGravel,replacesDosMayoGravel,bindDosMayoGravel,makeDosMayoLandingCut} from './castle-dos-mayo-recorrido.js';
 import {WEST_MAP_EXCLUSIONS} from './castle-west-plan.js';
 import {buildWestRock} from './castle-west-rock.js';
@@ -2090,6 +2091,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  buildDosMayoStores(westBuild);
  buildDosMayoNorthStair(westBuild);
  buildDosMayoEntrySigns(westBuild);
+ buildCiudadelaFosoCurve({...westBuild,heightAt});
  buildDosMayoGravel(westBuild);
  buildEspolonLining(westBuild);
  buildEstudiantesLowerTerrace(westBuild);
