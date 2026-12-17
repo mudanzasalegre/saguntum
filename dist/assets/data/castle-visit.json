@@ -5400,7 +5400,8 @@
         "ciudadela-flanco-2014",
         "pnoa-oeste",
         "mdt-icv-oeste",
-        "civera-cisternas-2007"
+        "civera-cisternas-2007",
+        "foso-abertura-foto-viajes-rutas"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -5755,6 +5756,11 @@
             "note": "Fotografía publicada en enero de 2018. Se ven las juntas transversales del pavimento y el cambio a tierra, entre el bastión curvo y el frente de vanos. No fija las cotas ni el acabado actual."
           },
           {
+            "label": "La abertura al fondo del paso · fotografía en color",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVfAAHZIJxuf8lvZQo0aXzFTnqRPQHORYgvk-CvxcV6rvzmvPIKN5xetp6v56M4cC-conRpjmIR_0ttN5gWaFmczi8UrA7VnEeIEX-QxQ_kOxlSz8otc1HlDSwXVL8lIlockCwi-XxJvtWTerBwd1erHDAIqq1Yb21HLH8UfMVjF2YoUxwJ9NxCoE8opU/s1600/castillo-de-sagunto-plaza-de-la-ciudadela-b.jpg",
+            "note": "Viajes y Rutas, publicada el 17 de diciembre de 2026; fecha de toma sin confirmar. Se reconoce la misma abertura que en la foto de 2015. El firme de grava tiene bordes metálicos. La imagen no acredita que se pueda cruzar bajo el arco."
+          },
+          {
             "label": "La misma vista de la Ciudadela en la hoja junto al Teatro",
             "url": "https://bivaldi.gva.es/es/catalogo_imagenes/grupo.do?path=1010902",
             "note": "La estampa de la Ciudadela ocupa la mitad inferior. Arriba figura la Segunda vista del Teatro de Sagunto. No es un segundo encuadre del Castillo."
@@ -6003,7 +6009,8 @@
         "arse-guardia-2019",
         "archivo-obras-xix",
         "defensa-plano-1811",
-        "foto-ricsol-2022"
+        "foto-ricsol-2022",
+        "foso-abertura-foto-viajes-rutas"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -6218,7 +6225,12 @@
           {
             "label": "El foso bajo el bastión: postal de Roisin y vista de 2015",
             "url": "https://castillodesagunto.blogspot.com/2015/01/el-castillo-ayer-y-hoy-ii.html",
-            "note": "Murbiter compara dos encuadres del mismo fondo. La vista de 2015 muestra un arco muy erosionado; no acredita una salida ni su estado actual."
+            "note": "Murbiter compara dos encuadres del mismo fondo. La vista del 13 de enero de 2015 muestra la abertura erosionada antes de la grava actual. No acredita una salida."
+          },
+          {
+            "label": "La abertura al fondo del paso · fotografía en color",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVfAAHZIJxuf8lvZQo0aXzFTnqRPQHORYgvk-CvxcV6rvzmvPIKN5xetp6v56M4cC-conRpjmIR_0ttN5gWaFmczi8UrA7VnEeIEX-QxQ_kOxlSz8otc1HlDSwXVL8lIlockCwi-XxJvtWTerBwd1erHDAIqq1Yb21HLH8UfMVjF2YoUxwJ9NxCoE8opU/s1600/castillo-de-sagunto-plaza-de-la-ciudadela-b.jpg",
+            "note": "Viajes y Rutas, publicada el 17 de diciembre de 2026; fecha de toma sin confirmar. Se reconoce la misma abertura que en la foto de 2015. El firme de grava tiene bordes metálicos. La imagen no acredita que se pueda cruzar bajo el arco."
           },
           {
             "label": "Girar hacia el final del foso · panorama de agosto de 2018",
@@ -7967,6 +7979,17 @@
       "locator": "BIVALDI, objeto digital 1017288. Laborde, Voyage pittoresque et historique de l’Espagne, t. I, 2.ª parte. Edición 1806–1820 según catálogo.",
       "accessed": "2026-12-13",
       "note": "La biblioteca marca el facsímil como dominio público (PDM). Vista desde la orilla opuesta del Palancia; el rango de la edición no fecha con precisión el paisaje representado."
+    },
+    {
+      "id": "foso-abertura-foto-viajes-rutas",
+      "title": "Dos vistas del paso Ciudadela–Dos de Mayo tras la adecuación del firme",
+      "author": "Viajes y Rutas",
+      "year": 2026,
+      "type": "reportaje fotográfico · referencia externa",
+      "url": "https://www.viajesyrutas.es/2026/12/castillo-de-sagunto-que-ver.html#:~:text=Plaza%20de%20la%20Ciudadela",
+      "locator": "Publicación de 17/12/2026, sección «Plaza de la Ciudadela». Toma hacia el fondo del foso y vista de la aproximación junto a los dos almacenes.",
+      "accessed": "2026-12-17",
+      "note": "La cornisa clara del bastión, el muro largo lateral y la abertura erosionada se reconocen también en la fotografía de Murbiter de 2015. No fija las dimensiones del arco ni confirma un paso habilitado."
     }
   ],
   "methodology": [
