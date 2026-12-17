@@ -19,3 +19,5 @@ Sobre las mismas 42 muestras exteriores seleccionadas en el diagnóstico, el err
 Se repitieron 1.075 lecturas por visor. Las 54 muestras del eje de la senda inferior y las 350 en el entorno interior y próximo al eje de muralla conservan su cota. En los puntos de los bordes de la senda el cambio máximo es inferior a 5 mm. Se mantienen los 1.789 registros de pie de muro del Atlas y la geometría del retorno. Los cortes medidos hacia fuera al pie del giro siguen descendiendo, sin inversión local de la pendiente en esa banda.
 
 Atlas 3D, Simulador en modo órbita y alternativa en plano comprobados en WebKit emulado de 375 px. La comparación visual es del Atlas; no es una prueba en móvil físico. Site público sin cambios.
+
+La [lectura de los retornos originales de 2015](visita16-espolon-retorno-retornos-2015.md) separa ahora la banda baja del borde alto. Da un objetivo para el próximo ajuste gradual sin cambiar la senda ni la fábrica.
