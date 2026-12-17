@@ -2,6 +2,8 @@ import * as T from 'three';
 import {maxLocalHeritage} from './territory-heritage-roadmask.js';
 import {reliefDelta} from './territory-heritage-relief.js';
 import {refineFosoTerrain} from './castle-ciudadela-foso-refine.js';
+import {project} from './territory-coordinates.js';
+import {createFosoNorthShoulder} from './castle-foso-north-shoulder.js';
 import {describeGroundEffect,groundEffectsOf} from './territory-ground-effects.js';
 import {insideTriangleCut} from './polygon-excavation.js';
 
@@ -22,6 +24,7 @@ function joinRectangles(rows){
 
 export function conservationGround({group,material,heightAt,bounds}){
  const original=material.onBeforeCompile,overlay=material.clone();
+ const shoulder=createFosoNorthShoulder(project);
  const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});
  const gradedDepth=depth.clone();
  material.shadowSide=overlay.shadowSide=T.FrontSide;
@@ -154,6 +157,12 @@ export function conservationGround({group,material,heightAt,bounds}){
     return y+v*v*(3-2*v)*(q.grade(x,z,y)-y);
    };
    refineFosoTerrain(g,(x,z)=>grade(x,z),{detail,grade:localGrade,meshStep:.26});
+  }
+  const s=shoulder.detail;
+  // Only after the local Castle mesh is active. The 1 m buffer keeps
+  // this away from the gravel, contact sampler and walkable surfaces.
+  if(active.some(p=>p.fosoInnerRefinement)&&l<s.minX&&t<s.minZ&&r>s.maxX&&b>s.maxZ){
+   refineFosoTerrain(g,(x,z)=>grade(x,z),shoulder);
   }
   g.computeBoundingSphere();
   const mesh=new T.Mesh(g,overlay);mesh.castShadow=mesh.receiveShadow=true;
