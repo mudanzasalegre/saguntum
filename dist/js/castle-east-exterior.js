@@ -50,10 +50,12 @@ export function buildEastExterior({THREE,batch,keyFor,project,heightAt,ground,qa
    if(contact&&j===count-1)record.wallBases.push({id,x:q.x,z:q.z,baseY:lo[1],terrainY:heightAt(q.x,q.z),topY:hi[1]});
   }
  }
- function merlons(a,b,top,{id,width=.75,height=.95,spacing=1.8,thickness=.67,perforated=false}={}){
+ function merlons(a,b,top,{id,width=.75,height=.95,spacing=1.8,thickness=.67,perforated=false,maxCenterFraction=1}={}){
   const {l,u,yaw}=axes(a,b),count=Math.floor(l/spacing);if(count<1)return 0;
+  let placed=0;
   for(let j=0;j<count;j++){
-   const p=mix(a,b,(j+.5)/count),w=Math.min(width,l/count*.7),base=top-.025;
+   const fraction=(j+.5)/count;if(fraction>maxCenterFraction)break;
+   const p=mix(a,b,fraction),w=Math.min(width,l/count*.7),base=top-.025;placed++;
    if(perforated){
     const slit=.14,side=(w-slit)/2;
     for(const sign of[-1,1])batch.box(key(id,'east-render'),p.x+u.x*sign*(slit+side)/2,base+height/2,p.z+u.z*sign*(slit+side)/2,side,height,thickness,yaw,.96);
@@ -62,7 +64,7 @@ export function buildEastExterior({THREE,batch,keyFor,project,heightAt,ground,qa
    }else batch.box(key(id,'east-render'),p.x,base+height/2,p.z,w,height,thickness,yaw,.92+noise(j+top)*.07);
    batch.box(key(id,'worn-ashlar'),p.x,base+height+.02,p.z,w+.025,.04,thickness+.02,yaw,.88);
   }
-  return count;
+  return placed;
  }
 
  // Continuous mapped junction: no radial exclusion or isolated half-cylinder.
@@ -217,7 +219,15 @@ export function buildEastExterior({THREE,batch,keyFor,project,heightAt,ground,qa
      section(p,q,{id,top,bottom:bodyTop-.02,thickness:f.widthM*.93,kind:'east-render',broken:!stepped,seed:i*19+j,contact:false});
      const {l,yaw}=axes(p,q);
      batch.box(key(id,'worn-ashlar'),mid.x,bodyTop+.025,mid.z,l,.05,f.widthM*.98,yaw,.83);
-     if(stepped)merlonCount+=merlons(p,q,top,{id,width:.74,height:f.merlonHeightM,spacing:1.75,thickness:f.widthM*.88});
+     if(stepped){
+      // Ricsol 5 shows a plain crown before the lower turn. In the 2024 and
+      // 2025 orthophotos the last repeating blocks end about 82–84 m along
+      // this trace, just beyond the source vertex at 79.94 m. Conserve the
+      // underlying wall, levels and openings; don't continue synthetic teeth.
+      const lastSegmentFraction=i<10?1:i===10?.23:0;
+      const maxCenterFraction=clamp(lastSegmentFraction*count-j,0,1);
+      merlonCount+=merlons(p,q,top,{id,width:.74,height:f.merlonHeightM,spacing:1.75,thickness:f.widthM*.88,maxCenterFraction});
+     }
      if(detail==='full'&&l>2){
       // A sparse run of photographed putlog sockets; shallow dark marks only.
       for(let k=1;k<Math.floor(l/2);k++){
