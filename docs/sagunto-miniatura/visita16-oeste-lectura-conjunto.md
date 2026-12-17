@@ -1,0 +1,20 @@
+# Castillo · Lectura de conjunto del oeste
+
+[Lámina de contraste: ortofoto, Atlas y Simulador](visita16-oeste-lectura-conjunto.webp). La lámina revisa la rama de trabajo en `0cb70151151ba204ac423bd3488bc53cdce22f68`, no la versión del Site público. Las cámaras de cada pareja tienen el mismo objetivo en coordenadas reales, altura y rumbo equivalente. Las diferencias de iluminación y representación del terreno no indican, por sí solas, una diferencia de planta. Los números de la lámina localizan ámbitos de revisión, no son paradas ni señalan accesos.
+
+| Ámbito | Qué conviene leer en conjunto | Qué no se da por resuelto |
+| --- | --- | --- |
+| San Fernando y Estudiantes | La plataforma de Estudiantes, el frente de San Fernando y la ladera no forman un solo plano. El [quiebro del lienzo sur](visita16-san-fernando-quiebro-sur.md) y el [remate del saliente menor](visita16-estudiantes-saliente-menor.md) son ajustes locales. | La forma exacta de algunos encuentros detrás de la fábrica y junto al Centro de Visitantes. El máximo de superficie puede incluir vegetación, cubierta o un muro interior. |
+| Ciudadela y cuello | El camino estrecho continúa por el hueco existente y bordea el foso. El [fondo bajo](visita16-ciudadela-foso-suelo-bajo.md), el [retorno interior](visita16-foso-remate-pulsos-visores.webp) y el [lienzo exterior](visita16-ciudadela-foso-juntas-sur.md) se leen como piezas distintas. | El ancho y la rasante exactos en el contacto de grava y roca, y la forma de los huecos que quedan parcialmente ocultos. No se ha abierto un paso ni supuesto una escalera. |
+| Dos de Mayo y Espolón | Se recuperan la [plataforma alta y el frente curvo](visita16-espolon-plataforma.md). El [cambio de nivel de la repisa sur](visita16-dos-mayo-repisa-pulso.md) pertenece a la roca, no a una subida de todo el lienzo. | La altura exacta del remate y algunos contactos de fábrica y roca siguen siendo interpretativos. |
+| Acceso sur de San Fernando | **A:** junto a la puerta verde se distingue la [escalera exterior documentada](visita16-san-fernando-tramo-visible-reja.md). **B:** a unos 21 m en planta está la [cubierta baja de cuatro paños](visita16-san-fernando-cubierta-sur.md). | La foto de A no demuestra que haya una escalera debajo de B. El MDS confirma la superficie de la cubierta, no lo que hay debajo. No se conectan A y B como recorrido. |
+
+En el acercamiento al cuello, el talud exterior se ve más oscuro en el Simulador. Es un frente de contraste visual, no evidencia suficiente para mover el muro o rellenar roca. En ambos encuadres se distinguen el quiebro del paso y el borde de fábrica.
+
+## Criterio para la siguiente pasada
+
+Mantener abiertas esas incertidumbres, sin retocar la arquitectura para eliminar cada diferencia pequeña. Con la forma occidental revisada desde varios puntos de vista, se puede contrastar el resto del Castillo, dentro de la visita 16. Priorizar discrepancias largas y visibles: apoyar la huella y la silueta en dos fuentes, separar muro, roca y cubierta y verificar en ambos visores antes de mover una pieza. Los [929 cortes de la auditoría](visita16-auditoria-silueta-20261216-0550.md) sirven para escoger dónde mirar; no son un certificado ni un porcentaje de fidelidad.
+
+**Referencias.** Ortofoto verdadera ICV 2025 de 15 cm, recorte E 732925–733390 / N 4395215–4395515, EPSG:25830. Obra derivada anotada, ICV / PNOA / [SCNE](https://www.scne.es/), CC BY 4.0, [catálogo](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion). El [Plan Director municipal](https://aytosagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=143) da los nombres y el índice de las plantas acotadas; no se atribuyen a ese índice las cotas actuales. El [contraste de superficies de 2023](visita16-oeste-lidar-2023.md) detalla las limitaciones del vuelo en el paso y sobre B.
+
+**Verificación.** Escenas 3D nativas de la rama en WebKit en nube y comprobación de la alternativa de plano a 375 px. No es una prueba en un teléfono físico. No se modifica la geometría, los controles, el recorrido ni el Site.
