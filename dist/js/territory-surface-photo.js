@@ -123,6 +123,13 @@ export function addSurfaceGround(shader){
     if(coverage>.001){
       vec3 aerial=surfacePixel(uSurfacePhoto,groundUV,groundDx,groundDy).rgb;
       vec4 land=surfacePixel(uSurfaceLand,groundUV,groundDx,groundDy);
+      // At the southeast Espolón escarpment the two resident land sheets
+      // meet at E733072. Anisotropic class sampling briefly darkens the
+      // synthetic soil grain at their join. Keep the aerial colour and the
+      // existing grain, but use the base land class in this narrow band.
+      float spurJoin=(1.-smoothstep(.18,.48,abs(vTerritory.x-3072.)))*
+        smoothstep(-380.,-378.,vTerritory.y)*(1.-smoothstep(-370.,-368.,vTerritory.y));
+      if(spurJoin>.001)land.a=mix(land.a,textureLod(uSurfaceLand,groundUV,0.).a,spurJoin);
       float inside=(1.-smoothstep(.45,.59,land.a))*uSurfaceBuildingMask;
       vec3 groundColour=mix(aerial,land.rgb,inside);
       // PNOA records shadows cast at the flight time. Remove their strongest
