@@ -1,3 +1,4 @@
+import {isSantJordiRimPath,santJordiRimPathMasks,santJordiNearMasks,clipSantJordiRimPath} from './castle-sant-jordi-brocles.js';
 import {castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV} from './theatre-castell-paving.js';
 import {palePalanciaRamp} from './sagunto-palancia-ramp.js';
 import * as T from 'three';
@@ -182,7 +183,7 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
   const rigola=rigolaTriangles?createTheatreRigola(project):null;
   const pos=[],uv=[],profiles=[],idx=[],castellIndices=new Set();
   const castellAxes=castellPaving?castellPavingAxes(project):null;
-  const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR);
+  const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR),santJordiMasks=santJordiRimPathMasks(project);
   function ribbon(f){
     const points=f.points;if(!points||points.length<2)return;
     const line=[],width=f.width||4,[slot,style]=profile(f),sidewalk=Boolean(f.offset);
@@ -237,6 +238,22 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
       if(i)for(let k=0;k+1<columns;k++){
         const a=first+(i-1)*columns+k,b=a+columns;
         if(sidewalk&&f.offset<0)idx.push(a,b,a+1,b,b+1,a+1);else idx.push(a,a+1,b,b,a+1,b+1);
+      }
+    }
+    if(isSantJordiRimPath(f)){
+      const vertex=k=>[...pos.slice(k*3,k*3+3),...uv.slice(k*2,k*2+2)];
+      const masks=santJordiNearMasks(line.map(([x,z])=>[x,0,z]),santJordiMasks);
+      if(masks.length){
+        const original=idx.splice(firstTriangle);
+        for(let i=0;i<original.length;i+=3){
+          const ids=original.slice(i,i+3),p=ids.map(vertex),local=santJordiNearMasks(p,masks);
+          if(!local.length){idx.push(...ids);continue;}
+          clipSantJordiRimPath(p,local,(...points)=>{
+            for(const [x,y,z,u,v] of points){
+              idx.push(pos.length/3);pos.push(x,y,z);uv.push(u,v);profiles.push(slot,metres[slot],width/2,style);
+            }
+          });
+        }
       }
     }
     if(centers){

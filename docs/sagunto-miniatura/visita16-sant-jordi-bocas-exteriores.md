@@ -10,9 +10,13 @@ En la [ficha de Civera de Els Tres Pouets](visita16-tres-pouets-cisterna.md) se 
 
 ## Qué se puede añadir a la maqueta
 
-En los dos puntos, Atlas y Simulador ya dibujan la ortofoto sobre el terreno, pero no hay una pieza separada de piedra. En una prueba se añadieron sólo los bordes de las bocas, sin excavación ni fondo. **No se incorpora esa prueba**: la banda de camino del Simulador se superpone con uno de los bordes. Haría parecer que se pasa por encima de una boca que en las fotos está dentro del cercado.
+Se representan **sólo los brocales exteriores**: una boca de contorno más angular y otra más curva, con asiento en el terreno existente. Las proporciones son aproximadas a partir de las fotos y los dos vuelos. No se excava el modelo, no se dibujan fondo ni conducto, y se mantienen sin modelar el trazado exacto de la valla y el posible vaso bajo el suelo.
 
-El [tramo cartográfico de camino OSM 733053981](https://www.openstreetmap.org/way/733053981) pasa a unos **0,73 m** del centro sur estimado; la [traza de la Senda dels Lladres](https://www.openstreetmap.org/way/523551304) pasa a unos **0,90 m** del centro norte. Son distancias en planta a líneas cartográficas, no anchos del sendero ni distancias al vallado. Haría falta situar el vallado y el borde transitable en el mismo plano antes de corregir la franja. No se mueve el itinerario ni se infiere que el acceso esté abierto.
+El [tramo OSM 733053981](https://www.openstreetmap.org/way/733053981) pasa a unos **0,73 m** del centro sur estimado; la [Senda dels Lladres](https://www.openstreetmap.org/way/523551304) pasa a unos **0,90 m** del centro norte. Son distancias a los ejes cartográficos, no anchos del sendero ni distancias al vallado. La banda genérica de camino llegaba a superponerse con la piedra. Se recorta sólo su acabado dibujado junto a cada boca. No se modifica la cartografía, la rasante, la colisión, el itinerario ni la continuidad peatonal existente, y el recorte no indica que el recinto esté abierto al público.
+
+![Antes y después de los dos brocales en Atlas y Simulador](visita16-sant-jordi-bocas-visores.webp)
+
+Misma cámara en cada comparativa. Se conservaron los seis puntos de control del terreno, incluidos los dos centros, y se comprobaron cuatro contactos en la piedra nueva. Sobre la banda de los tres fragmentos del Simulador se probaron 25.600 puntos en planta: 984 contactos de banda que caían en el recorte desaparecen y 5.872 contactos fuera de él mantienen la misma cota. En la prueba de 10.000 puntos de la banda del Atlas, desaparecieron 387 contactos dentro del recorte y se mantuvo la cota de 2.330 fuera de él. El plano alternativo se comprobó en WebKit emulado a 375 px, no en un teléfono físico.
 
 ![Trazas cartográficas junto a las dos marcas, sobre las ortofotos de 2021 y 2024](visita16-sant-jordi-bocas-rasante.webp)
 

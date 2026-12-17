@@ -1,3 +1,4 @@
+import {isSantJordiRimPath,santJordiRimPathMasks,santJordiNearMasks,clipSantJordiRimPath,nearSantJordiRim} from './castle-sant-jordi-brocles.js';
 import {CASTELL_PAVING,castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
 import {ESCOLA28_UPPER_PART,escola28Roof} from './sagunto-sector21-escola28-roof.js';
 import {isRomaAtlasParentRoof,remainingRomaAtlasRoof} from './sagunto-sector21-roma-parent-roof.js';
@@ -530,7 +531,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       previous=next;ground0=ground1;
     }
   }
-  const segments=urban?.segments||[],palmeraTriangles=[];
+  const segments=urban?.segments||[],palmeraTriangles=[],santJordiMasks=!data.title?santJordiRimPathMasks(project):[];
   for(const seg of segments){
     const {a,b,road,width:w}=seg,len=Math.hypot(b.x-a.x,b.z-a.z),mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;
     if(!inBounds(a.x,a.z)||!inBounds(b.x,b.z)||monument(mx,mz,2)||heritage(mx,mz,0))continue;
@@ -576,7 +577,13 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       const pavement=q.map(([x,z])=>[x,top(x,z),z]);
       const rampWeight=(x,z)=>terrainHeightAt&&!data.title?palanciaRampWeight(road,x,z,palanciaAnchor):0;
       const repair=terrainHeightAt&&natural&&q.some(([x,z])=>eastContextPathWeight(road,x,z,easternPathAnchor)>0);
-      if(q.some(([x,z])=>castleSlopeWeight(x,z)>0)||castleSlopeWeight(mx,mz)>0){
+      const rimMasks=isSantJordiRimPath(road)?santJordiNearMasks(pavement,santJordiMasks):[];
+      if(rimMasks.length){
+        const emit=(a,b,c)=>tri(paths,a,b,c,col);
+        clipSantJordiRimPath([pavement[0],pavement[1],pavement[2]],rimMasks,emit);
+        clipSantJordiRimPath([pavement[0],pavement[2],pavement[3]],rimMasks,emit);
+        if(terrainHeightAt)for(let i=0;i<4;i++)supportEdge(pavement[i],pavement[(i+1)%4],(x,z)=>nearSantJordiRim([x,z],rimMasks));
+      }else if(q.some(([x,z])=>castleSlopeWeight(x,z)>0)||castleSlopeWeight(mx,mz)>0){
         const emit=(a,b,c)=>tri(paths,a,b,c,col);
         drapeEastContextTriangle([pavement[0],pavement[1],pavement[2]],terrainHeightAt,castleSlopeWeight,emit);
         drapeEastContextTriangle([pavement[0],pavement[2],pavement[3]],terrainHeightAt,castleSlopeWeight,emit);

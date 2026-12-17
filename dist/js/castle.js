@@ -19,6 +19,7 @@ import {buildRefectorio, buildRefectorioHouse} from './castle-refectorio.js';
 import {towerFocus,centralBounds,isRefectorioPerimeter} from './castle-refectorio-plan.js';
 import {buildCiudadela,CIUDADELA_REPLACED_WALL_IDS} from './castle-ciudadela.js';
 import {buildSanFernando,SAN_FERNANDO_REPLACED_WALL_IDS,isSanFernandoPerimeterSegment} from './castle-san-fernando.js';
+import {buildSantJordiRims} from './castle-sant-jordi-brocles.js';
 import {buildDosMayoStores} from './castle-dos-mayo-almacenes.js';
 import {buildDosMayoNorthStair} from './castle-dos-mayo-escalera-norte.js';
 import {buildDosMayoGravel,replacesDosMayoGravel,bindDosMayoGravel,makeDosMayoLandingCut} from './castle-dos-mayo-recorrido.js';
@@ -2057,6 +2058,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const westBuild={THREE,batch,keyFor,project,heightAt,ground:localGround,outline,qa,detail};
  buildCiudadela(westBuild);
  buildSanFernando(westBuild);
+ buildSantJordiRims(westBuild);
  buildDosMayoStores(westBuild);
  buildDosMayoNorthStair(westBuild);
  buildDosMayoGravel(westBuild);
