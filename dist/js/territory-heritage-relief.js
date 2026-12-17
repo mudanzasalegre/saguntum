@@ -18,7 +18,7 @@ export function territorialWindow(cut,frame){
 
 export function reliefDelta(p,x,z,includeRefinement=true){
  const base=reliefGridDelta(p,x,z);
- const refined=includeRefinement?reliefGridDelta(p.refinement??{},x,z)+reliefGridDelta(p.neckRefinement??{},x,z)+reliefGridDelta(p.coneRefinement??{},x,z)+reliefGridDelta(p.apronRefinement??{},x,z)+reliefGridDelta(p.forumNorthRefinement??{},x,z)+reliefGridDelta(p.sanFernandoToeRefinement??{},x,z)+reliefGridDelta(p.ciudadelaEastApronRefinement??{},x,z)+reliefGridDelta(p.almenaraLowStripRefinement??{},x,z)+reliefGridDelta(p.dosMayoSouthRockRefinement??{},x,z)+reliefGridDelta(p.tresCastelletsRefinement??{},x,z)+reliefGridDelta(p.tresCastelletsLowerRefinement??{},x,z):0;
+ const refined=includeRefinement?reliefGridDelta(p.refinement??{},x,z)+reliefGridDelta(p.neckRefinement??{},x,z)+reliefGridDelta(p.coneRefinement??{},x,z)+reliefGridDelta(p.apronRefinement??{},x,z)+reliefGridDelta(p.forumNorthRefinement??{},x,z)+reliefGridDelta(p.sanFernandoToeRefinement??{},x,z)+reliefGridDelta(p.ciudadelaEastApronRefinement??{},x,z)+reliefGridDelta(p.almenaraLowStripRefinement??{},x,z)+reliefGridDelta(p.dosMayoSouthRockRefinement??{},x,z)+reliefGridDelta(p.tresCastelletsRefinement??{},x,z)+reliefGridDelta(p.tresCastelletsLowerRefinement??{},x,z)+reliefGridDelta(p.fosoInnerRefinement??{},x,z):0;
  if(p.supplemental?.length)return base+refined+p.supplemental.reduce((y,r)=>y+reliefGridDelta(r,x,z),0);
  return base+refined;
 }
@@ -304,5 +304,23 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
   return null;
  }
  const tresCastelletsRefinement=tresCastelletsPatch(castle?.tresCastelletsGround),tresCastelletsLowerRefinement=tresCastelletsPatch(castle?.tresCastelletsLowerGround);
- return {cuts,triangleCuts,...coarse,...(dosMayoQuarryBench?{dosMayoQuarryBench}:{}),...(ciudadelaOuterScarp?{ciudadelaOuterScarp}:{}),...(ciudadelaInsideApron?{ciudadelaInsideApron}:{}),...(ciudadelaEastInsideStrip?{ciudadelaEastInsideStrip}:{}),...(tresCastelletsRefinement?{tresCastelletsRefinement}:{}),...(tresCastelletsLowerRefinement?{tresCastelletsLowerRefinement}:{}),...(dosMayoSouthRockRefinement?{dosMayoSouthRockRefinement}:{}),...(almenaraLowStripRefinement?{almenaraLowStripRefinement}:{}),...(gravelRenderContact?{gravelRenderContact}:{}),...(ciudadelaEastApronRefinement?{ciudadelaEastApronRefinement}:{}),...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
+ let fosoInnerRefinement=null;
+ if(castle){
+  // The inner arm crosses an exposed low band across the current orthos;
+  // ICV class 2 samples of the 2015 flight support a bounded correction.
+  // Leave the opposite arm, outer rock, and walls outside this adjustment.
+  const l=3094.5,t=-381,r=3097.5,b=-375,step=.25;
+  const w=Math.round((r-l)/step)+1,h=Math.round((b-t)/step)+1,delta=new Float32Array(w*h);
+  const prior={...coarse,refinement,neckRefinement,coneRefinement,apronRefinement,forumNorthRefinement,sanFernandoToeRefinement,ciudadelaEastApronRefinement,almenaraLowStripRefinement,dosMayoSouthRockRefinement,tresCastelletsRefinement,tresCastelletsLowerRefinement,supplemental};
+  for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){
+   const x=l+i*step,z=t+j*step;
+   const d=Math.hypot((x-3096.03)/1.28,(z+378.05)/2.70);
+   const v=Math.max(0,Math.min(1,(1-d)/.63));
+   const y=heightAt(x,z)+reliefDelta(prior,x,z);
+   delta[j*w+i]=-v*v*(3-2*v)*Math.min(.46,Math.max(0,y-164.51));
+  }
+  fosoInnerRefinement={bounds:[l,t,r,b],width:w,height:h,delta};
+ }
+
+ return {cuts,triangleCuts,...coarse,...(fosoInnerRefinement?{fosoInnerRefinement}:{}),...(dosMayoQuarryBench?{dosMayoQuarryBench}:{}),...(ciudadelaOuterScarp?{ciudadelaOuterScarp}:{}),...(ciudadelaInsideApron?{ciudadelaInsideApron}:{}),...(ciudadelaEastInsideStrip?{ciudadelaEastInsideStrip}:{}),...(tresCastelletsRefinement?{tresCastelletsRefinement}:{}),...(tresCastelletsLowerRefinement?{tresCastelletsLowerRefinement}:{}),...(dosMayoSouthRockRefinement?{dosMayoSouthRockRefinement}:{}),...(almenaraLowStripRefinement?{almenaraLowStripRefinement}:{}),...(gravelRenderContact?{gravelRenderContact}:{}),...(ciudadelaEastApronRefinement?{ciudadelaEastApronRefinement}:{}),...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
 }
