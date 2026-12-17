@@ -39,7 +39,12 @@ export function createEspolonOuterToe(project){
   if(trail<=0||!wall||!ends)return raw;
   const m=sample(ground,u,v),q=sample(surface,u,v);
   const clear=1-smooth((Math.abs(q-m)-.20)/.52);
-  const allowance=.50*trail*smooth(trail/1.35);
+  // Release a little more of the lower shoulder without changing the existing
+  // wall/path masks. The gain fades along the measured transition, not at a
+  // rectangle edge, and is zero in the steep upper contact.
+  const openness=smooth((u-7.5)/2.0)*smooth((13.2-u)/1.8)*smooth((v-7.0)/2.0)*smooth((14.7-v)/2.0);
+  const lowShelf=1-smooth((m-152.65)/.95);
+  const allowance=(.50+.18*openness*lowShelf)*trail*smooth(trail/1.35);
   const toData=Math.max(0,(raw-Math.max(m,q)-.40)*.82);
   return raw-Math.min(3.2,allowance,toData)*wall*ends*clear;
  }
