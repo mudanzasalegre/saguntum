@@ -2,7 +2,9 @@ import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {addHorizon} from './territory-horizon.js';
 import {closeOrthophoto} from './territory-ortho.js';
-import {terrainSampler} from './territory-coordinates.js';
+import {project,terrainSampler} from './territory-coordinates.js';
+import {createDosMayoLowerCut} from './castle-dos-mayo-lower-cut.js';
+import {refineFosoTerrain} from './castle-ciudadela-foso-refine.js';
 import {conservationGround} from './territory-heritage-ground.js';
 import {setSurfaceBuildings,terrainTextureLimits} from './territory-surface-photo.js';
 import {describeGroundEffect} from './territory-ground-effects.js';
@@ -65,6 +67,8 @@ export async function buildGround(scene,grids,heightAt,renderer) {
   const {update:updateOrtho,photography}=await closeOrthophoto(mat,renderer,maps[0],grids.base.bounds,manifest);
   describeGroundEffect(mat,{photo:{detail:maps[1],detailBounds:grids.detail?.bounds,regional:photography}});
   addHorizon(group,manifest,grids.base.bounds,heightAt,small).catch(error=>console.warn('Horizonte MDT25',error));
+  const lowerCut=createDosMayoLowerCut(project),lower=lowerCut.detail;
+  let lowerCutSample=null;
   function patch(x,z,w,h,div) {
     const pos=[],uv=[],idx=[];
     function vertex(px,pz,drop=0){
@@ -84,7 +88,13 @@ export async function buildGround(scene,grids,heightAt,renderer) {
     }
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
-    g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();return g;
+    g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();
+    // Only the close territorial surface owns this exterior patch. Keep the
+    // adjacent tile edges and local heritage/stairway surfaces intact.
+    if(div>=60&&x<lower.minX-1&&z<lower.minZ-1&&x+w>lower.maxX+1&&z+h>lower.maxZ+1){
+      lowerCutSample=refineFosoTerrain(g,heightAt,lowerCut);
+    }
+    return g;
   }
   // Batch the far landscape in 4.8 km blocks. A nearby patch is removed
   // from its block's index buffer while its finer mesh is visible.
@@ -118,6 +128,7 @@ export async function buildGround(scene,grids,heightAt,renderer) {
     }
     for(const {p,want} of changes.sort((a,b)=>a.d-b.d).slice(0,2)){
       if(p.mesh){p.mesh.removeFromParent();p.mesh.geometry.dispose();p.mesh=null;}
+      if(p.x<lower.minX-1&&p.z<lower.minZ-1&&p.x+p.w>lower.maxX+1&&p.z+p.h>lower.maxZ+1)lowerCutSample=null;
       if(want!==coarseDiv){
         p.mesh=new T.Mesh(patch(p.x,p.z,p.w,p.h,want),mat);p.mesh.receiveShadow=true;
         // Cast the measured hills close to the camera. The depth pass observes
@@ -134,5 +145,5 @@ export async function buildGround(scene,grids,heightAt,renderer) {
     }
   }
   return {group,update,photography,texture:maps[0],setHeritage:heritageGround.setSource,
-    showBuildings:setSurfaceBuildings,grade:heritageGround.grade,canStand:heritageGround.canStand,getPathContact:heritageGround.getPathContact};
+    showBuildings:setSurfaceBuildings,grade:(x,z)=>lowerCutSample&&x>lower.minX&&x<lower.maxX&&z>lower.minZ&&z<lower.maxZ?lowerCutSample(x,z):heritageGround.grade(x,z),canStand:heritageGround.canStand,getPathContact:heritageGround.getPathContact};
 }
