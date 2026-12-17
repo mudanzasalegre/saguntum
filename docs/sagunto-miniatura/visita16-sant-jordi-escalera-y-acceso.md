@@ -12,6 +12,22 @@ El acceso que se describió para la maqueta reúne tres rasgos: muralla restaura
 
 La lámina es propia: curvas derivadas del [MDT CNIG de 50 cm](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13151986) y posiciones aproximadas en ETRS89 / UTM 30N. El plano de Civera y las fotografías se enlazan, no se incorporan al repositorio.
 
+
+## La cisterna de Sant Jordi en el expediente de 2007
+
+En el [Pleno de Sagunt de 31 de octubre de 2007, expediente 55/07-M, pp. 91–92](https://aytosagunto.es/media/tzhhu2xg/pv071031.pdf#page=91), se aprobó por unanimidad una propuesta que incluía **excavar y acondicionar la cisterna de Sant Jordi**. El acuerdo pide al Ayuntamiento impulsar y coordinar las actuaciones conmemorativas; no recoge que se excavara entonces, no da coordenadas ni contiene una sección o un acta de recepción de obra. Es un expediente posterior al [marco de la cubierta que se distingue en julio de 2006](visita16-san-fernando-cubierta-ortofotos-2000-2006.md).
+
+Esto refuerza la distinción con la **escalera de la fuente ya rehabilitada** que describe Civera en 2007 y con el pequeño vaso excavado en roca que describe al lado de otra escalera. No demuestra qué se hizo finalmente con la cisterna ni que haya o no una escalera bajo los cuatro paños. Para comprobar esa relación hacen falta una sección de la obra, una memoria de excavación o una vista interior situada con certeza. La maqueta conserva la cubierta cerrada y los pasos conocidos.
+
+
+## El panel exterior no señala la cubierta
+
+El [panel n.º 9 que se ve en la ruta exterior](https://s1.wklcdn.com/image_203/6119967/198580256/122078818.700x525.jpg) explica las cisternas del Castillo en conjunto. El [punto cartográfico de OpenStreetMap](https://www.openstreetmap.org/node/14338192367) que identifica el panel, procedente de una [observación de campo registrada en noviembre de 2026](https://www.openstreetmap.org/changeset/191316435), queda a **unos 57 m en planta** del centro de la cubierta, al otro lado de la muralla. No es una medición de recorrido ni un punto de acceso. A unos metros del punto cartográfico se aprecian dos marcas oscuras en la ortofoto; **no** se han identificado una a una con los dos huecos de la [fotografía de la misma parada](https://s1.wklcdn.com/image_203/6119967/198580256/122078833.700x525.jpg). Los puntos bajos etiquetados como ruido en el LiDAR de 2015 tampoco sirven para medir un fondo.
+
+![Ortofoto del panel exterior, dos marcas sin identificar y la cubierta al otro lado de la muralla](visita16-sant-jordi-panel-cisternas.webp)
+
+[Ortofoto PNOA del IGN](https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:25830&BBOX=733072,4395230,733232,4395350&WIDTH=960&HEIGHT=720&FORMAT=image%2Fjpeg), CC BY 4.0, recorte anotado en ETRS89 huso 30. El servicio no fecha este resultado concreto. Referencia de posición del panel: [OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright). Las fotografías se enlazan, sin incorporarlas al repositorio.
+
 ## Fotografías de la ladera publicadas en febrero de 2018
 
 El [reportaje exterior de Murbiter del 3 de febrero de 2018](https://castillodesagunto.blogspot.com/2018/02/un-paseo-por-la-ladera-sureste-de-la.html) distingue encuentros de roca y fábrica, una cavidad con revestimiento y un antiguo vano exterior. Son referencias de campo de una misma jornada, no una sección de la obra de 2002–2006:

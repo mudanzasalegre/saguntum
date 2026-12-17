@@ -10,6 +10,13 @@ En el entorno suroeste del Castillo, el topónimo no equivale a tres pozos. Cive
 
 El tono del revestimiento, la curva de la media caña y los tamaños de las marcas son interpretativos. No se representa el espesor de la bóveda. No se abre un acceso, ni se cambian las plazas, las rutas o el relieve.
 
+
+## Dos paradas distintas en las fotos de la senda
+
+La [ruta exterior de Toniagustí](https://www.wikiloc.com/hiking-trails/senda-dels-lladres-barrio-de-la-juderia-iglesia-sta-maria-ermitas-sagunto-198580245) cataloga [la foto con el panel de Els Tres Pouets](https://s1.wklcdn.com/image_203/6119967/198580253/122078668.700x525.jpg) en una parada propia. Más adelante, en otra parada rotulada como entrada al Castillo y cisternas, aparecen [el panel general n.º 9](https://s1.wklcdn.com/image_203/6119967/198580256/122078818.700x525.jpg) y [dos huecos abiertos contiguos, uno angular y el otro curvo](https://s1.wklcdn.com/image_203/6119967/198580256/122078833.700x525.jpg). Son paradas de una misma ruta, no dos fuentes independientes. El **9 identifica el panel general**, no una ficha del inventario de Civera.
+
+La semejanza entre las bocas angular y circular no basta para identificarlas con la planta del croquis. La segunda parada tampoco las sitúa bajo la cubierta de cuatro paños ni demuestra que comuniquen. Por eso se enlazan las vistas, sin georreferenciar los dos huecos como parte de una misma cisterna ni cambiar la escena.
+
 ## Cómo verlo
 
 **Corte de la bóveda** muestra el interior esquemático. **Planta y dos bocas** separa las formas del croquis y la balsa mediante trazos discontinuos. Hay una lámina estática para consultar ambos sin WebGL. Se accede desde la galería de Ciudadela, junto a sus estudios del horno y el telégrafo.
