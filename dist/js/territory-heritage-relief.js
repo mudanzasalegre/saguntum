@@ -89,7 +89,12 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
    const x=l+i,z=t+j,lx=((x-frame.tx)*frame.d-(z-frame.tz)*frame.b)/det,lz=((z-frame.tz)*frame.a-(x-frame.tx)*frame.c)/det;
    const raw=heightAt(x,z);
-   heights[j*w+i]=local.grade(lx,lz,raw)-raw;
+   // The north shoulder meets the already raised Espolón platform. Grade
+   // against that surface here, as in Atlas, rather than adding the full
+   // shoulder lift to a platform correction computed from the same raw MDT.
+   const prior=local===castle?.espolonNorthShoulder
+    ?raw+reliefGridDelta({bounds,width,height,delta},x,z)+supplemental.reduce((y,r)=>y+reliefGridDelta(r,x,z),0):raw;
+   heights[j*w+i]=local.grade(lx,lz,prior)-prior;
   }
   supplemental.push({bounds:limits,width:w,height:h,delta:heights});
  }
