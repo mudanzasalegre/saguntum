@@ -30,14 +30,18 @@ export function createEspolonOuterToe(project){
   if(x<=bounds.minX||x>=bounds.maxX||z<=bounds.minZ||z>=bounds.maxZ)return raw;
   const u=(d*(x-p.x)-b*(z-p.z))/det,v=(a*(z-p.z)-c*(x-p.x))/det;
   if(u<1||v<1||u>cols-1||v>rows-1||u<=4||u>=14.8||v<=5||v>=17)return raw;
-  // Ease toward the two boundaries along the existing slope. Do not cut
-  // a pocket through it or treat trees/stone in the surface as bare ground.
-  const sides=smooth((distance(u,v,path)-1.6)/3.2)*smooth((distance(u,v,foot)-2.65)/2.15);
+  // Keep the outside grade tied to the trail and the masonry foot. Limit
+  // the correction by outward distance as well as by measured elevation:
+  // a deeper isolated correction forms a ditch across the lower slope.
+  const trail=distance(u,v,path)-1.6;
+  const wall=smooth((distance(u,v,foot)-2.65)/1.50);
   const ends=smooth((v-5)/4.3)*smooth((17-v)/4.3)*smooth((u-4)/2.3)*smooth((14.8-u)/1.5);
-  if(!sides||!ends)return raw;
+  if(trail<=0||!wall||!ends)return raw;
   const m=sample(ground,u,v),q=sample(surface,u,v);
   const clear=1-smooth((Math.abs(q-m)-.20)/.52);
-  return raw-Math.min(1.65,Math.max(0,(raw-Math.max(m,q)-.40)*.36))*sides*ends*clear;
+  const allowance=.50*trail*smooth(trail/1.35);
+  const toData=Math.max(0,(raw-Math.max(m,q)-.40)*.82);
+  return raw-Math.min(3.2,allowance,toData)*wall*ends*clear;
  }
  return {bounds,grade};
 }
