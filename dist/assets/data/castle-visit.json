@@ -4117,6 +4117,17 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/san-fernando-portillo-dos-bordes.webp",
+            "width": 1260,
+            "height": 920,
+            "dateLabel": "Ortofoto de 2024 y lecturas de la maqueta",
+            "author": "IGN / PNOA / SCNE, CC BY 4.0; anotaciones y renders de Saguntum",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/dabf4e8f3aee0eed068a63007ce80d2e27d8ae1e/docs/sagunto-miniatura/visita16-san-fernando-hilera-este.md",
+            "alt": "Ortofoto del portillo de Estudiantes y dos vistas del Atlas: al oeste el zócalo toca el muro; al este queda tierra entre el muro y las losas.",
+            "caption": "El portillo separa dos paños. Al oeste, el zócalo de piedra toca el muro. Al este, una hilera baja queda separada por tierra. Ninguna de las dos piezas es el borde de la grava."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/san-fernando-cubierta-sur-ortos.webp",
             "width": 1400,
             "height": 945,
@@ -4274,6 +4285,11 @@
             "label": "Distinguir la grava ejecutada de la arena prevista · acta municipal",
             "url": "https://aytosagunto.es/media/uvlfux1z/pleno-251106-proposici%C3%B3n-comprom%C3%ADs-per-sagunt-en-defensa-del-castillo.pdf",
             "note": "Acuerdo de 6 de noviembre de 2025, expediente de Patrimonio 1867602R. Describe grava de canto rodado y laterales de madera con revestimiento metálico, no la arena caliza prevista. El acta no fija el despiece de este tramo."
+          },
+          {
+            "label": "Comparar el zócalo occidental del portillo en Atlas y Simulador",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/a7a69d41365c083227f9ff172ad3e77e3036fc04/docs/sagunto-miniatura/visita16-san-fernando-zocalo-muro-norte.md",
+            "note": "Comparativas de la maqueta. La altura y la sección de la piedra son interpretativas."
           }
         ]
       }
