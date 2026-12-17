@@ -81,7 +81,7 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
  }
  const espolon=castle?.espolon;
  const supplemental=[];
- for(const local of [espolon,castle?.espolonSouthBench,castle?.espolonNorthShoulder,castle?.espolonOuterToe,castle?.sanFernandoWallToe?.exposedScarp].filter(Boolean)){
+ for(const local of [espolon,castle?.espolonSouthBench,castle?.espolonSouthBench?.pocket,castle?.espolonNorthShoulder,castle?.espolonOuterToe,castle?.sanFernandoWallToe?.exposedScarp].filter(Boolean)){
   const q=local.bounds,points=[frame.world(q.minX,q.minZ),frame.world(q.maxX,q.minZ),frame.world(q.minX,q.maxZ),frame.world(q.maxX,q.maxZ)];
   const limits=[Math.floor(Math.min(...points.map(p=>p.x)))-2,Math.floor(Math.min(...points.map(p=>p.z)))-2,
    Math.ceil(Math.max(...points.map(p=>p.x)))+2,Math.ceil(Math.max(...points.map(p=>p.z)))+2];
@@ -92,7 +92,7 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
    // The north shoulder meets the already raised Espolón platform. Grade
    // against that surface here, as in Atlas, rather than adding the full
    // shoulder lift to a platform correction computed from the same raw MDT.
-   const prior=local===castle?.espolonNorthShoulder
+   const prior=local===castle?.espolonNorthShoulder||local===castle?.espolonSouthBench?.pocket
     ?raw+reliefGridDelta({bounds,width,height,delta},x,z)+supplemental.reduce((y,r)=>y+reliefGridDelta(r,x,z),0):raw;
    heights[j*w+i]=local.grade(lx,lz,prior)-prior;
   }

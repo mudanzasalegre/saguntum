@@ -34,5 +34,24 @@ export function createEspolonSouthBench(project){
   const y=((1-fx)*((1-fy)*heights[k]+fy*heights[k+cols])+fx*((1-fy)*heights[k+1]+fy*heights[k+cols+1]))*.01;
   return raw+Math.max(0,Math.min(3.35,y-raw))*weight;
  }
- return {bounds,grade};
+ // Measured inner shoulder after the angular return. Both terrain
+ // flights place a shallow landing here, outside the existing south ramp
+ // correction. Recover only part of its height and leave the wall collar.
+ const ps=[[.75,3.55],[4.30,3.55],[.75,8.35],[4.30,8.35]]
+  .map(([u,v])=>({x:o.x+a*u+b*v,z:o.z+c*u+d*v}));
+ const pocketBounds={minX:Math.min(...ps.map(p=>p.x)),maxX:Math.max(...ps.map(p=>p.x)),
+  minZ:Math.min(...ps.map(p=>p.z)),maxZ:Math.max(...ps.map(p=>p.z))};
+ const pocket={bounds:pocketBounds,grade(x,z,raw){
+  if(x<=pocketBounds.minX||x>=pocketBounds.maxX||z<=pocketBounds.minZ||z>=pocketBounds.maxZ)return raw;
+  const u=(d*(x-o.x)-b*(z-o.z))/det,v=(a*(z-o.z)-c*(x-o.x))/det;
+  if(u<1||v<3.55||u>4.30||v>8.35)return raw;
+  const ellipse=Math.hypot((u-2.52)/1.77,(v-5.95)/2.40);
+  if(ellipse>=1)return raw;
+  const weight=cubic(cap((1-ellipse)/.61))*cubic(cap((u-1)/.70))*cubic(cap((wallDistance(u,v)-1.78)/.70));
+  if(!weight)return raw;
+  const i=Math.floor(u-.5),j=Math.floor(v-.5),fx=u-.5-i,fy=v-.5-j,k=j*cols+i;
+  const y=((1-fx)*((1-fy)*heights[k]+fy*heights[k+cols])+fx*((1-fy)*heights[k+1]+fy*heights[k+cols+1]))*.01;
+  return raw+Math.max(0,Math.min(1.48,y-raw))*weight;
+ }};
+ return {bounds,grade,pocket};
 }
