@@ -13,6 +13,7 @@ import {createEspolonNorthShoulder} from './castle-espolon-north-shoulder.js';
 import {createEspolonSouthBench} from './castle-espolon-south-bench.js';
 import {createEspolonOuterToe} from './castle-espolon-outer-toe.js';
 import {createDosMayoQuarryBench} from './castle-dos-mayo-quarry-bench.js';
+import {createCiudadelaEastInsideStrip} from './castle-ciudadela-east-inside-strip.js';
 import {createCiudadelaInsideApron} from './castle-ciudadela-inside-apron.js';
 import {createCiudadelaOuterScarp} from './castle-ciudadela-outer-scarp.js';
 import {createDosMayoSouthRock} from './castle-dos-mayo-south-rock.js';
@@ -107,7 +108,7 @@ export function createCastleGround({project,heightAt}){
  // prior geometry around the mapped gap. Sim still samples it analytically.
  const finalSurface=(x,z,raw=heightAt(x,z))=>tresCastelletsLowerGround.grade(x,z,atlasSurface(x,z,raw));
  const sample=(x,z)=>finalSurface(x,z,heightAt(x,z));
- return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight:finalSurface,atlasSurfaceHeight:atlasSurface,baseSurface,sample,east,west,espolon,neck,conejeraSlope,forumNorthSlope,tresCastelletsGround,tresCastelletsLowerGround,almenaraLowStrip:createAlmenaraLowStrip(project),gravelContact:dosMayoGravelContact(project),sanFernandoWallToe:createSanFernandoWallToe(project),ciudadelaEastApron:createCiudadelaEastApron(project),dosMayoApron:createDosMayoApron(project),dosMayoSouthRock:createDosMayoSouthRock(project),dosMayoQuarryBench:createDosMayoQuarryBench(project),ciudadelaOuterScarp:createCiudadelaOuterScarp(project),ciudadelaInsideApron:createCiudadelaInsideApron(project),espolonOuterToe:createEspolonOuterToe(project),espolonSouthBench:createEspolonSouthBench(project),espolonNorthShoulder:createEspolonNorthShoulder(project),
+ return {polygon,bounds,level,margin,sectors,pregraded,surfaceHeight:finalSurface,atlasSurfaceHeight:atlasSurface,baseSurface,sample,east,west,espolon,neck,conejeraSlope,forumNorthSlope,tresCastelletsGround,tresCastelletsLowerGround,almenaraLowStrip:createAlmenaraLowStrip(project),gravelContact:dosMayoGravelContact(project),sanFernandoWallToe:createSanFernandoWallToe(project),ciudadelaEastApron:createCiudadelaEastApron(project),dosMayoApron:createDosMayoApron(project),dosMayoSouthRock:createDosMayoSouthRock(project),dosMayoQuarryBench:createDosMayoQuarryBench(project),ciudadelaOuterScarp:createCiudadelaOuterScarp(project),ciudadelaInsideApron:createCiudadelaInsideApron(project),ciudadelaEastInsideStrip:createCiudadelaEastInsideStrip(project),espolonOuterToe:createEspolonOuterToe(project),espolonSouthBench:createEspolonSouthBench(project),espolonNorthShoulder:createEspolonNorthShoulder(project),
   almenara:{...gp,yaw,frontLevel,rearRise,depth,approach,departure,halfWidth:gateHalf,profile:gateProfile,world:gateWorld},
   method:'Western sector: orthometric 1 m bare-earth ICV LiDAR 2015, sheet 0668, spatially averaged for the render mesh; adjacent slopes retain source MDT. Forum and archaeological floors: local relative levels from photographed remains, anchored to the existing IGN south/east edge; curia platform built separately; Almenara passage and eastern paths graded continuously; eastern courtyards retain small relief and outer slopes retain source MDT; elevations are interpretive, not a new archaeological survey'};
 }

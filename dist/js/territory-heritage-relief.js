@@ -258,6 +258,13 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
   const detail={minX:Math.min(...ps.map(p=>p.x)),maxX:Math.max(...ps.map(p=>p.x)),minZ:Math.min(...ps.map(p=>p.z)),maxZ:Math.max(...ps.map(p=>p.z))};
   ciudadelaInsideApron={detail,grade:(x,z,y)=>insideApron.grade(((x-frame.tx)*frame.d-(z-frame.tz)*frame.b)/det,((z-frame.tz)*frame.a-(x-frame.tx)*frame.c)/det,y)};
  }
+ const eastStrip=castle?.ciudadelaEastInsideStrip;
+ let ciudadelaEastInsideStrip=null;
+ if(eastStrip){
+  const q=eastStrip.detail,ps=[frame.world(q.minX,q.minZ),frame.world(q.maxX,q.minZ),frame.world(q.minX,q.maxZ),frame.world(q.maxX,q.maxZ)];
+  const detail={minX:Math.min(...ps.map(p=>p.x)),maxX:Math.max(...ps.map(p=>p.x)),minZ:Math.min(...ps.map(p=>p.z)),maxZ:Math.max(...ps.map(p=>p.z))};
+  ciudadelaEastInsideStrip={detail,grade:(x,z,y)=>eastStrip.grade(((x-frame.tx)*frame.d-(z-frame.tz)*frame.b)/det,((z-frame.tz)*frame.a-(x-frame.tx)*frame.c)/det,y)};
+ }
  const contact=castle?.gravelContact;
  let gravelRenderContact=null;
  if(contact){
@@ -292,5 +299,5 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
   return null;
  }
  const tresCastelletsRefinement=tresCastelletsPatch(castle?.tresCastelletsGround),tresCastelletsLowerRefinement=tresCastelletsPatch(castle?.tresCastelletsLowerGround);
- return {cuts,triangleCuts,...coarse,...(dosMayoQuarryBench?{dosMayoQuarryBench}:{}),...(ciudadelaOuterScarp?{ciudadelaOuterScarp}:{}),...(ciudadelaInsideApron?{ciudadelaInsideApron}:{}),...(tresCastelletsRefinement?{tresCastelletsRefinement}:{}),...(tresCastelletsLowerRefinement?{tresCastelletsLowerRefinement}:{}),...(dosMayoSouthRockRefinement?{dosMayoSouthRockRefinement}:{}),...(almenaraLowStripRefinement?{almenaraLowStripRefinement}:{}),...(gravelRenderContact?{gravelRenderContact}:{}),...(ciudadelaEastApronRefinement?{ciudadelaEastApronRefinement}:{}),...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
+ return {cuts,triangleCuts,...coarse,...(dosMayoQuarryBench?{dosMayoQuarryBench}:{}),...(ciudadelaOuterScarp?{ciudadelaOuterScarp}:{}),...(ciudadelaInsideApron?{ciudadelaInsideApron}:{}),...(ciudadelaEastInsideStrip?{ciudadelaEastInsideStrip}:{}),...(tresCastelletsRefinement?{tresCastelletsRefinement}:{}),...(tresCastelletsLowerRefinement?{tresCastelletsLowerRefinement}:{}),...(dosMayoSouthRockRefinement?{dosMayoSouthRockRefinement}:{}),...(almenaraLowStripRefinement?{almenaraLowStripRefinement}:{}),...(gravelRenderContact?{gravelRenderContact}:{}),...(ciudadelaEastApronRefinement?{ciudadelaEastApronRefinement}:{}),...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
 }
