@@ -22,6 +22,7 @@ import {buildSanFernando,SAN_FERNANDO_REPLACED_WALL_IDS,isSanFernandoPerimeterSe
 import {buildSantJordiRims} from './castle-sant-jordi-brocles.js';
 import {buildDosMayoStores} from './castle-dos-mayo-almacenes.js';
 import {buildDosMayoNorthStair} from './castle-dos-mayo-escalera-norte.js';
+import {buildDosMayoEntrySigns} from './castle-dos-mayo-entry-signs.js';
 import {buildDosMayoGravel,replacesDosMayoGravel,bindDosMayoGravel,makeDosMayoLandingCut} from './castle-dos-mayo-recorrido.js';
 import {WEST_MAP_EXCLUSIONS} from './castle-west-plan.js';
 import {buildWestRock} from './castle-west-rock.js';
@@ -2088,6 +2089,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  buildSantJordiRims(westBuild);
  buildDosMayoStores(westBuild);
  buildDosMayoNorthStair(westBuild);
+ buildDosMayoEntrySigns(westBuild);
  buildDosMayoGravel(westBuild);
  buildEspolonLining(westBuild);
  buildEstudiantesLowerTerrace(westBuild);
