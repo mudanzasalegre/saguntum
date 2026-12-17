@@ -929,6 +929,16 @@ function ciudadelaStoresNorthRim(a,b,from,to,inward,project){
  }};
 }
 function ciudadelaNorthLedge(a,b,from,to,inward){
+ // The outer strip of the long bend is visibly narrow and inland of the
+ // mapped edge; the higher returns farther inside are the verge, not a cap.
+ // Keep the existing foot, top levels, and both short connecting returns.
+ if(samePoint(a,CIUDADELA_NORTH_RETURN[0])&&samePoint(b,CIUDADELA_NORTH_RETURN[1])){
+  const x=to.x-from.x,z=to.z-from.z,L=Math.hypot(x,z),normal=[-z/L,x/L];
+  return {inward,keepBase:true,section(t){
+   const u=t*L,w=clamp(Math.min((u-.35)/2.30,(L-.35-u)/2.30),0,1),f=w*w*(3-2*w);
+   return {f,offset:(.59+.10*t)*f,top:0,heightWeight:0,normal};
+  }};
+ }
  if(!samePoint(a,CIUDADELA_NORTH_LEDGE[0])||!samePoint(b,CIUDADELA_NORTH_LEDGE[1]))return null;
  const x=to.x-from.x,z=to.z-from.z,L=Math.hypot(x,z),normal=[-z/L,x/L];
  return{inward,keepBase:true,section(t){
