@@ -9,3 +9,9 @@ La [foto F-9 del Plan Director municipal](https://www.sagunto.es/media/b1qd4rn2/
 - En la [nube del ICV de 2015](https://datos.gob.es/es/catalogo/a10002983-lidar-2015-de-05-puntos-por-metro-cuadrado-de-la-provincia-de-valencia), el eje de los segmentos 10–21 del trazado exterior reúne, a 0,62 m de los puntos de corte, 38 retornos únicos clasificados como suelo, 4 como vegetación baja, 6 media y 9 alta; ninguno de clase edificio. En la sección 17, el suelo de las bandas de −2, 0 y +2 m da medianas de 137,49, 139,78 y 141,38 m. El desnivel aparece al cruzar el eje, pero el LiDAR no demuestra un muro de altura uniforme ni permite restar esos valores para calcular su alzado.
 
 [Plano y corte de control](visita16-dos-mayo-traza-exterior-norte-mapa.webp). La pieza exterior debe comprobarse por separado del Espolón, las sendas y la cortina alta. No se trazan nuevos caminos ni se añaden huecos o muros con una altura genérica. Para modelar los restos se necesita una oblicua registrable desde la ladera o perfiles actuales que distingan pie, fábrica y roca. Sin cambios en la geometría ni en la web pública.
+
+## En la fototeca de la parada
+
+La parada Dos de Mayo enlaza al montaje F-9 y a la vista de la cortina alta desde la senda de septiembre de 2026. Abren las fuentes originales; la galería no descarga las imágenes externas al desplegarla. Son dos puntos de vista distintos y la foto reciente no confirma los tres huecos antiguos. No se añade una parada ni se cambia el modelo.
+
+La comprobación de los dos constructores de patrimonio, con 900 rayos verticales por visor sobre esa banda cartográfica, no encontró una pieza del Castillo separada del recinto alto. Se comprobó el grupo patrimonial, no todas las capas urbanas. Esta ausencia no autoriza a completar el muro con un alzado estimado.
