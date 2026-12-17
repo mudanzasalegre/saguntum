@@ -1,0 +1,6 @@
+id,control,e_utm30n_m,n_utm30n_m,alzado_norte_oeste_desde_torre_m,planta_proyectada_oeste_desde_torre_m,alzado_norte_relativo_azotea_torre_m,eco_lidar_r4m_total,eco_suelo_clase2_r4m,mediana_cota_suelo_icv2015_m,distancia_osm_82898300_m
+1,Torre del Telégrafo,733118.0,4395356.2,0.0,0.0,0.0,59,28,170.41,117.67
+2,Enlace superior,733021.25,4395448.37,106.97,106.35,-23.06,64,46,154.19,17.00
+3,Quiebro inferior,733105.5,4395533.55,32.57,32.02,-60.62,64,36,95.45,1.15
+4,Pieza inferior aislada,733108.72,4395567.02,32.81,32.52,-89.86,56,21,85.93,15.16
+5,Extremo del recinto alto,732962.99,4395433.45,159.75,162.6,-13.55,58,52,152.22,72.76
