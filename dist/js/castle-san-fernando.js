@@ -311,8 +311,8 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   slab(curtain,gateMoulding,g0-.17,g1+.17,2.769,2.832,gateHead,gateHead+.145,.91);
   report.greenFace={start:gateStart,end:gateEnd,steps:gateSteps.map(([a,b,h])=>[a,b,h]),closedServiceDoor:true};
 
-  // A narrow stair rises against the inside of the lower west wall, as seen
-  // in the inner adarve photographs. Tread count is estimated from this rise.
+  // Retain the low backing run already modelled on the lower west wall.
+  // Its subdivisions are inherited, not the stair at the green gate in Ricsol 57.
   const stairStart=at[10]+1.5,stairEnd=at[11]-1.5;
   const oldHighStep=deck(stairStart)+.16, lowStep=datum(stairEnd,3.85)+.16;
   // Retain the existing stair footprint and subdivisions; bring its
@@ -323,9 +323,8 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     const u=mix(stairStart,stairEnd,n/stepCount),v=mix(stairStart,stairEnd,(n+1)/stepCount);
     const target=mix(highStep,lowStep,n/stepCount);
     const tread=(s,d,x,z)=>Math.max(target,heightAt(x,z)+.09);
-    // The treads already match the model of the documented interior stair.
-    // The rendered land drops below the footing in the Simulator. Extend
-    // only the existing stair mass underneath, not its treads or footprint.
+    // The rendered land drops below this backing in the Simulator. Extend
+    // only the inherited support underneath, not its crest or footprint.
     const bottom=(s,d,x,z)=>{
       const m=s-at[10],f=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
       const support=1.18*f((m-1.6)/1.95)*f((22.2-m)/2.25);
@@ -334,6 +333,43 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     slab(curtain,key(west,'worn-ashlar'),u,v,2.78,3.90,bottom,tread,.91+(n%3)*.013);
   }
   report.stairTreads=stepCount;
+
+  // CASVA p.17 and Ricsol 57: an exposed stone flight climbs beside the
+  // south jamb on the plaza face. Its short run is supported by original
+  // 2015 ICV returns; its subdivisions and the metal landing are estimates.
+  // Keep the low backing run above separate and do not mark either piece as
+  // public walking surface or connect this flight to the four-panel cover.
+  const gateStair='san-fernando-escalera-junto-reja',stairFoot=gateEdge+2.38;
+  const stairTop=gateEdge+5.25,landingEnd=gateEdge+5.93;
+  const inside=2.79,outside=3.88,nGateSteps=11;
+  const baseGateStep=gateFloor-.10,landingY=gateFloor+2.07;
+  const stepY=i=>mix(baseGateStep,landingY,i/nGateSteps);
+  const stairBody=key(gateStair,'east-masonry');
+  const stepStone=key(gateStair,'worn-ashlar');
+  const deckMetal=key(gateStair,'metal','modern');
+  const railMetal=key(gateStair,'shelter-grey','modern');
+  const toe=(u,v,x,z)=>Math.min(heightAt(x,z)-.13,baseGateStep-.13);
+  for(let i=0;i<nGateSteps;i++){
+    const u=mix(stairFoot,stairTop,i/nGateSteps),w=mix(stairFoot,stairTop,(i+1)/nGateSteps);
+    const y=stepY(i+1);
+    slab(curtain,stairBody,u,w,inside,outside,toe,y-.05,.94+(i%3)*.035);
+    slab(curtain,stepStone,u,w,inside,outside,y-.05,y,.88+(i%4)*.03);
+  }
+  slab(curtain,stairBody,stairTop,landingEnd,inside,outside-.13,toe,landingY-.11,.96);
+  slab(curtain,deckMetal,stairTop,landingEnd,inside,outside+.08,landingY-.11,landingY,.99);
+  const railSide=outside-.055;
+  const railStations=[[stairFoot+.21,stepY(1)],[mix(stairFoot,stairTop,.44),stepY(5)],[stairTop-.06,landingY],[landingEnd-.05,landingY]];
+  for(let i=0;i<railStations.length;i++){
+    const [u,y]=railStations[i],p=position(curtain,u,railSide,y);
+    segmentBeam(THREE,batch,railMetal,p,[p[0],y+.89,p[2]],.036,1);
+    if(i===0)continue;
+    const [last,baseY]=railStations[i-1];
+    for(const h of [.46,.88]){
+      segmentBeam(THREE,batch,railMetal,position(curtain,last,railSide,baseY+h),position(curtain,u,railSide,y+h),h>.8?.039:.028,1);
+    }
+  }
+  report.gateStair={start:stairFoot,end:landingEnd,landing:landingY,treads:nGateSteps,accessible:false};
+
   // Both current photographs show the shut rectilinear service entrance.
   // It is recessed behind a real opening on both faces, never a traversable gate.
   for(const [a,b] of [[g0+.05,at[4]-.028],[at[4]+.028,g1-.05]]){
