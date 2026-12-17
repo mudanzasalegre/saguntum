@@ -17,3 +17,15 @@ La [foto F-13 del Plan Director](https://www.sagunto.es/media/b1qd4rn2/plan-dire
 Antes de reproducir el corte conviene contrastar la sección con el MDT de 0,5 m de otro vuelo o con una vista cercana que enlace ambos labios con el sendero. No se han añadido una cisterna, una zanja transitable, una fecha ni piezas de muro. Tampoco se modifica la geometría ni el Site. Comprobados el visor 3D del Atlas, el Simulador y el plano móvil, en WebKit emulado; no se probó en teléfono físico.
 
 Fuentes de la lámina: [ortofotos históricas PNOA, IGN/SCNE](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) y [nube original ICV 2015, tesela 732-4396](https://dadesobertes.gva.es/es/dataset/lidar-2015-de-05-puntos-por-metro-cuadrado-de-la-provincia-de-valencia), CC BY 4.0. Recorte, ajuste de flancos y gráficos propios. La foto del Plan Director y las fotos de campo se enlazan, no se incorporan.
+
+## Comprobación adicional: lo que cambia en las fotos no es una nueva sección
+
+![Tres vuelos RGB y un panel infrarrojo con los retornos de suelo de 2015](visita16-dos-mayo-ladera-rebaje-segundo-contraste.webp)
+
+En los recortes de **ICV 2023, 2024 y 2025** de igual encuadre, la tira oscura está bien delimitada en el vuelo de 2024. En 2023 y 2025 la continuidad del color oscuro disminuye. El infrarrojo de 2025 distingue vegetación junto al rebaje y también una mancha oscura en el extremo sur. El perímetro visible en uno de los años no se toma como el contorno físico del fondo, ni el cambio de color como prueba de relleno.
+
+Los diez retornos centrales de 2015 se localizaron de nuevo en el LAZ sin interpolar. **Seis son pulsos de retorno único y cuatro son el último retorno de pulsos con dos o tres ecos**; todos están clasificados como terreno y tienen el mismo identificador de fuente (204). En el recorte de 64 × 64 m tampoco aparece un identificador de fuente diferente. Esto confirma las muestras ya documentadas, no aporta un segundo vuelo ni demuestra que el rebaje siga teniendo exactamente la misma sección.
+
+Se consultó también el servicio de elevaciones del IGN: su malla WCS más fina publicada para UTM 30 es de 5 m y no puede resolver el fondo de esta franja. No se pudo recuperar el MDT de 0,50 m del CNIG en esta comprobación. Se mantiene la maqueta y queda pendiente contrastar el perfil con esa hoja o con una vista cercana que enlace los dos bordes.
+
+Cartografía de los paneles: [ICV 2023](https://terramapas.icv.gva.es/0202_2023CVAL0025?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities), [ICV 2024](https://terramapas.icv.gva.es/0202_2024CVAL0025?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) e [ICV 2025](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), CC BY 4.0. Recorte E733025–733055/N4395340–4395363, EPSG:25830. La ampliación del recorte no añade resolución. Véanse también la [hoja MDT50cm del CNIG](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13151986) y las [capacidades del WCS del IGN](https://servicios.idee.es/wcs-inspire/mdt?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCapabilities).
