@@ -1464,6 +1464,10 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const estudiantesCornerJoint={incoming:null,outgoing:null};
  const dosMayoSouthJoint={vertex:[-.2827018,39.6765129],incoming:null,outgoing:null};
  const ciudadelaTelegraphWestJoint={vertex:[-.282072,39.6762629],incoming:null,outgoing:null};
+ // Two turns of one continuous tapial face to the south of the ditch.
+ // The location guards keep the adjoining stone wall and mixed joins out.
+ const ciudadelaDitchOuterJoints=[[-.2822434,39.6763732],[-.2822021,39.6763688]]
+  .map(vertex=>({vertex,incoming:null,outgoing:null}));
  // Photo-backed continuous face half way up the northern kink.
  const ciudadelaCorner={vertex:CIUDADELA_STEEP_NORTH[2],incoming:null,outgoing:null};
  const conejeraJoin={vertex:CONEJERA_TRANSVERSE[2],incoming:null,outgoing:null};
@@ -1569,6 +1573,8 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    espolonSeam:espolonEnds&&(i+1===espolonEnds[0]?{side:1,y:espolonCrestAtSeam(espolonEnds,i+1)}:i===espolonEnds[1]?{side:0,y:espolonCrestAtSeam(espolonEnds,i)}:null),
    dosMayoNorthUpper:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1]),
    dosMayoNorthSkin:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1])?inward:0,
+   edgeJoints:[ciudadelaDitchOuterJoints.find(j=>samePoint(outline[i],j.vertex)),
+    ciudadelaDitchOuterJoints.find(j=>samePoint(outline[i+1],j.vertex))],
    ...(centreShape??{}),
    ...(visitorNotch??{}),
    ...(ciudadelaLowerNotch(outline[i],outline[i+1],a,b,thickness,northRim?null:crown,ciudadelaLowerJoints)??{}),
@@ -1593,6 +1599,24 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     qa.dosMayoSouthJoint={centre,base,limits:[it,ot],outerFeet:[ia,oa],width,triangleCount:v.length/9};
    }
   }
+ }
+ // Fill only the missing convex-face wedges between the existing end
+ // profiles. Do not straighten the mapped turns or alter either wall.
+ for(const joint of ciudadelaDitchOuterJoints){
+  const {incoming:i,outgoing:o}=joint;
+  if(!i||!o||i.region!=='ciudadela'||i.key!==o.key||!i.key.endsWith('|tapial')||
+   Math.hypot(i.q.x-o.q.x,i.q.z-o.q.z)>.002)continue;
+  const turn=i.dx*o.dz-i.dz*o.dx,side=turn>0?0:1,foot=Math.max(i.h.base,o.h.base);
+  const [i0,it]=i.corners[side],[o0,ot]=o.corners[side],width=Math.hypot(it[0]-ot[0],it[2]-ot[2]);
+  if(Math.abs(turn)<.30||width<.48||width>.80||Math.abs(i.h.top-o.h.top)>.06||
+   Math.abs(i.h.base-o.h.base)>.40||Math.min(it[1],ot[1])-foot<1)continue;
+  const trim=(a,b)=>{const t=(foot-a[1])/(b[1]-a[1]);return[a[0]+(b[0]-a[0])*t,foot,a[2]+(b[2]-a[2])*t];};
+  const ia=trim(i0,it),oa=trim(o0,ot),base=[i.q.x,foot,i.q.z],centre=[i.q.x,(i.h.top+o.h.top)/2,i.q.z],v=[];
+  const cross=(it[0]-centre[0])*(ot[2]-centre[2])-(it[2]-centre[2])*(ot[0]-centre[0]);
+  if(cross>0){v.push(...centre,...ot,...it,...base,...ia,...oa);quad(v,ia,it,ot,oa);}
+  else{v.push(...centre,...it,...ot,...base,...oa,...ia);quad(v,oa,ot,it,ia);}
+  batch.raw(keyFor(i.region,'ciudadela-juntas-sur-foso','unknown','tapial'),v,(i.tint+o.tint)/2);
+  (qa.ciudadelaDitchOuterJoints??=[]).push({coordinate:joint.vertex,centre,base,limits:[it,ot],outerFeet:[ia,oa],width,triangleCount:v.length/9});
  }
  // This physically continuous turn is emitted as two straight spans
  // above. Close only the open outside triangular seam between their
