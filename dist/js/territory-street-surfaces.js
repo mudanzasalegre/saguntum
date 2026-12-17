@@ -15,6 +15,16 @@ import {createTheatreRigola} from './theatre-road-rigola.js';
 import {EAST_CONTEXT_PATH_ANCHOR,eastContextPathWeight,drapeEastContextTriangle} from './castle-east-paths.js';
 
 const dosMayoNetworkCut=makeDosMayoNetworkCut(project);
+// Same lower San Fernando footpath already built by the detailed Castle.
+// Match the exact current network fragment, not another part of its OSM way.
+const SAN_FERNANDO_LOWER_POINTS=[[3177.8,-309],[3193.6,-307.4],[3217.6,-299.8],[3248.5,-288.9],[3265.6,-293.6],[3270.9,-295.2],[3280.4,-299.4]];
+export function isSanFernandoLowerReserve(f){
+ return f?.osm===733408113&&f.id==='733408113:0'&&f.kind==='path'&&f.width===1.35&&
+   f.surface==='unpaved'&&f.foot===true&&!f.car&&!f.deck&&!f.offset&&!f.bridge&&!f.tunnel&&
+   f.points?.length===SAN_FERNANDO_LOWER_POINTS.length&&
+   f.points.every(([x,z],i)=>x===SAN_FERNANDO_LOWER_POINTS[i][0]&&z===SAN_FERNANDO_LOWER_POINTS[i][1]);
+}
+
 const folder=new URL('../assets/materials/streets/',import.meta.url);
 const metres=[4.04,2.24,2,1.8,2.5,2.25,2,2.48];
 // Metres from the road-facing edge, then height above the ground. The
@@ -188,7 +198,8 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
   const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR),santJordiMasks=santJordiRimPathMasks(project);
   function ribbon(f){
     const points=f.points;if(!points||points.length<2)return;
-    const line=[],westRows=westGravel&&f.osm===180732348?new Set():null,width=f.width||4,[slot,style]=profile(f),sidewalk=Boolean(f.offset);
+    const sanFernandoReserve=westGravel&&isSanFernandoLowerReserve(f);
+    const line=[],westRows=westGravel&&(f.osm===180732348||sanFernandoReserve)?new Set():null,width=f.width||4,[slot,style]=profile(f),sidewalk=Boolean(f.offset);
     for(let i=0;i+1<points.length;i++){
       const [x,z]=points[i],dx=points[i+1][0]-x,dz=points[i+1][1]-z;
       if(Math.abs(dx)+Math.abs(dz)<.01)continue;
@@ -206,7 +217,7 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
         x===3012.8&&z===-495.2&&points[i+1][0]===3000&&points[i+1][1]===-500.8;
       const step=fine&&(slope>.09||bend>.18)?2:fine||sendaContact?4:8;
       const n=Math.max(1,Math.ceil(length/step));
-      const westDuplicate=westRows&&dosMayoNetworkCut(f,points[i],points[i+1]);
+      const westDuplicate=westRows&&(sanFernandoReserve||dosMayoNetworkCut(f,points[i],points[i+1]));
       for(let j=0;j<n;j++){
         if(westDuplicate)westRows.add(line.length);
         line.push([x+dx*j/n,z+dz*j/n,f.deck?T.MathUtils.lerp(f.deck[i],f.deck[i+1],j/n):null]);

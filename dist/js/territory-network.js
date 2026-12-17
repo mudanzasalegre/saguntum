@@ -33,7 +33,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
   const sectors=new MetricGrid(index.tileSize||1000);
   for(const sector of index.tiles)indexBounds(sectors,sector,sector.bounds);
 
-  const hasDosMayoGravel=()=>heritage?.group.visible&&heritage.stats.levels?.castle==='patrimonial';
+  const hasDetailedCastleWalks=()=>heritage?.group.visible&&heritage.stats.levels?.castle==='patrimonial';
   let shadowRevision=0;
   const rigolaEra=createTheatreRigolaEra(),castellSurfaces=new Set();
   const stream=new SectorStream(index.tiles,async sector=>{
@@ -48,14 +48,14 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     const pavers=sector.id==='3_-1'?{indices:[],uv:[]}:null;
     const shelf=sector.id==='3_-1'?data.roads.filter(road=>shelfPathIds.has(road.id)&&!road.deck&&road.kind==='path'):[];
     const main=shelf.length?{...data,roads:data.roads.filter(road=>!shelf.includes(road))}:data;
-    // Keep the coarse loop at territorial distance; at visit detail it
-    // must not paint the old surveyed-away lines over the newer gravel.
+    // Keep the coarse routes at territorial distance; at visit detail the
+    // corresponding Castle mesh already provides these exact surfaces.
     const westGravel=/^[23]_-1$/.test(sector.id)?{indices:new Set()}:null;
     draw(streetGeometry(main,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers,null,westGravel),rg);
     const westDuplicates=westGravel?.geometry&&draw(westGravel.geometry,rg);
     if(westDuplicates){
-      westDuplicates.name='Dos de Mayo · senda territorial de reserva';
-      westDuplicates.visible=!hasDosMayoGravel();
+      westDuplicates.name='Castillo · senderos territoriales de reserva';
+      westDuplicates.visible=!hasDetailedCastleWalks();
     }
     draw(streetAreas(data.areas||[],heightAt),vg);
     let shelfMesh=null,pathContact=null;
@@ -249,7 +249,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       const visit=heritage?.stats.visit;
       const key=(heritage?.group.visible?'on/':'off/')+(heritage?.stats.loaded||[]).join(',')+'/'+(visit?.place||'')+'/'+(visit?.stop||'')+'/'+(visit?.mode||'');
       const contact=getPathContact?.()??null;
-      const coveredWest=hasDosMayoGravel();
+      const coveredWest=hasDetailedCastleWalks();
       for(const tile of stream.live.values()){
         tile.setShelf?.(contact);tile.refresh?.(x,z,budget,key);
         if(tile.westDuplicates)tile.westDuplicates.visible=!coveredWest;
