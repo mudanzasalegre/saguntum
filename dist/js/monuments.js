@@ -24,6 +24,6 @@ export function createMonuments({heightAt,project,data={},deferCastle=false,incl
   const visit=castle.userData.visit;if(roadHeightAt!==finalHeightAt)visit.bindRoadGround(roadHeightAt);points.castle.copy(visit.focuses.conjunto.target);points.forum.copy(visit.focuses.foro.target);return castle;
  }
  if(!deferCastle)buildCastle();
- const surfaceHeight=(x,z,raw)=>castleGround.surfaceHeight(x,z,theatre?.userData.surfaceHeight(x,z,raw)??raw);
+ const surfaceHeight=(x,z,raw)=>castleGround.atlasSurfaceHeight(x,z,theatre?.userData.surfaceHeight(x,z,raw)??raw);
  return {group,theatre,get castle(){return castle;},buildCastle,castleRoadIds,castleBuildingIds,theatreRoadIds,theatreBuildingIds,points,surfaceHeight,castleNeck:castleGround.neck,forumNorthSlope:castleGround.forumNorthSlope,theatreBase:layout?.base,theatreCenter:layout&&{x:layout.worldCenter.x,z:layout.worldCenter.z},setVisible(which,visible){if(which==='theatre'&&theatre)theatre.visible=visible;if(which==='castle'&&castle)castle.visible=visible;}};
 }

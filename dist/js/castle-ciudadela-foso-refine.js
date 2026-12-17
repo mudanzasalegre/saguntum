@@ -18,10 +18,10 @@ function intervals(axis,min,max){
 }
 // Refine only triangles touching this small open collar. Shared-edge splits
 // include the existing grid vertices so transitions have no hanging corners.
-export function refineFosoTerrain(geometry,previous,{grade,detail}){
+export function refineFosoTerrain(geometry,previous,{grade,detail,meshStep=.35}){
   const at=geometry.attributes,old=at.position.array,idx=geometry.index.array;
   const pos=Array.from(old),uv=Array.from(at.uv.array),norm=Array.from(at.normal.array),indices=[];
-  const X=[],Z=[],cells=new Map(),vertices=new Map(),step=.35,bin=1;
+  const X=[],Z=[],cells=new Map(),vertices=new Map(),step=meshStep,bin=1;
   const {minX,maxX,minZ,maxZ}=detail;
   for(let i=0;i<old.length;i+=3){
     const x=old[i],z=old[i+2];
