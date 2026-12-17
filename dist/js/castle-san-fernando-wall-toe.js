@@ -83,5 +83,26 @@ export function createSanFernandoWallToe(project){
   const target=139.56+.07*u+.04*v;
   return base+Math.min(1.70,Math.max(0,target-base))*blend;
  }
- return {bounds,detail,arrivalDetail,grade};
+ // Open toe across the path from the four-panel cover, not the space
+ // beneath it. The ICV 2015 ground returns and 2025 orthophoto support
+ // a diagonal break here. Keep the existing mesh and fade into its slope.
+ const [n0,nE,nN]=[[-0.28109573550191536, 39.67581430607352], [-0.2810840884822445, 39.675814033193255], [-0.2810953823701436, 39.6758233062144]].map(c=>project(...c));
+ const gx=nE.x-n0.x,gz=nE.z-n0.z,hx=nN.x-n0.x,hz=nN.z-n0.z,nt=gx*hz-gz*hx;
+ const rotatedBounds=(points)=>{
+  const world=points.map(([u,v])=>({x:n0.x+gx*u+hx*v,z:n0.z+gz*u+hz*v}));
+  return {minX:Math.min(...world.map(x=>x.x)),maxX:Math.max(...world.map(x=>x.x)),
+   minZ:Math.min(...world.map(x=>x.z)),maxZ:Math.max(...world.map(x=>x.z))};
+ };
+ const openBounds=rotatedBounds([[-4.5,-3.3],[-4.5,3.3],[6.2,-3.3],[6.2,3.3]]);
+ // For Atlas refinement, enclose only the support of the nonzero mask.
+ const meshDetail=rotatedBounds([[-2.65,-.48],[-2.65,1.39],[2.55,-.48],[2.55,1.39]]);
+ const exposedScarp={bounds:openBounds,meshDetail,grade(x,z,raw){
+  if(x<=openBounds.minX||x>=openBounds.maxX||z<=openBounds.minZ||z>=openBounds.maxZ)return raw;
+  const dx=x-n0.x,dz=z-n0.z,u=(dx*hz-dz*hx)/nt,v=(dz*gx-dx*gz)/nt;
+  // Follow the exposed foot, ending before the low plants to the east
+  // and leaving the uphill rock face, path and canopy unchanged.
+  const centre=.45-.085*u,weight=smooth((u+2.6)/1.15)*smooth((2.5-u)/1.15)*smooth((.68-Math.abs(v-centre))/.38);
+  return raw-.43*weight;
+ }};
+ return {bounds,detail,arrivalDetail,grade,exposedScarp};
 }
