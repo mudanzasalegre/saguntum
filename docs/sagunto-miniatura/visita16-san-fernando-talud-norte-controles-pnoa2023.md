@@ -1,0 +1,21 @@
+# San Fernando · Contraste del talud norte con el vuelo de 2023
+
+![Los mismos centros comprobados con 2023, vistos en planta y en los tres cálculos de malla](visita16-san-fernando-talud-norte-controles-pnoa2023.webp)
+
+El [control previo con el vuelo de 2015](visita16-san-fernando-talud-norte-controles-icv2015.md) distinguía celdas que la maqueta dejaba arriba y abajo del terreno de referencia. Se recuperaron los datos del vuelo de 2023 y se consultaron **los mismos 70 centros**, no una selección desplazada hacia donde mejor coincidiese el relieve.
+
+**La campaña de 2023 no respalda rebajar ni levantar una franja continua.** Pasan el filtro de superficie en ambas fechas 20 centros. En ese subconjunto, ninguno discrepa más de 0,25 m simultáneamente en los tres cálculos de malla comparados. El RMS respecto al terreno de 2023 es **0,32 m en Atlas, 0,14 m con densidad móvil y 0,23 m en Simulador**. Es una comprobación del terreno local, no de la vista en un teléfono ni de la posición de cada mata o piedra.
+
+- Los **13 centros bajos** que habían coincidido en las tres mallas respecto a 2015 **no superan el filtro de superficie de 2023**. En 11 de ellos las tres diferencias cambian a positivas respecto al MDT reciente, pero no se toma eso como prueba de pérdida de suelo ni como un motivo para rebajar un pie de fábrica. Sólo en uno de esos trece hay dos o más pulsos clasificados como suelo a 0,60 m del centro.
+- Sigue habiendo un **exceso local plausible** cerca de E733201,5 / N4395309,5. El terreno de 2023 interpola **138,88 m** (138,40 m en 2015); tres pulsos de suelo cercanos dan **138,81–138,96 m**, con mediana 138,83 m. Los cálculos de malla quedan **0,66 / 0,68 / 0,93 m** más altos que el MDT reciente. Esa celda se muestra como excepción: la superficie se separa hasta **0,86 m** del terreno en las cuatro celdas próximas, y los tres pulsos no delimitan el contorno. El centro contiguo al oeste sí pasa el filtro, pero allí los excesos son **0,25 / 0,31 / 0,47 m**, sin superar estrictamente el umbral en los tres.
+- En los **20 centros de contraste** hay entre tres y seis pulsos de suelo por centro en un radio de 0,60 m. La diferencia absoluta entre la mediana de esos retornos y el MDT interpolado es de **0,009 m de mediana** (máximo 0,072 m). Es un control de que el ráster representa esos retornos, **no una tercera campaña independiente**.
+
+## Método y límite
+
+Se usaron el [MDT50 cm V2](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13151986) y el [MDS50 cm V1](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=13118296), hoja 0668-6-8, y los retornos de la [tesela 733-4396 de la tercera cobertura PNOA](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=12598736). Los tiempos GPS de los retornos recortados corresponden al **11 de agosto de 2023**, no a la fecha de creación del archivo. Escala nativa del MDT y MDS: 0,5 m. Alturas ortométricas, ETRS89 / UTM 30N.
+
+En cada centro de 1 m se interpoló el MDT 2023 con sus cuatro vecinos equidistantes. Se exige que en **cada uno de los cuatro vecinos** la diferencia MDS–MDT sea de hasta 0,12 m, y que ese centro contase ya con una diferencia de hasta 0,12 m en 2015. El filtro separa zonas con discrepancias de superficie; no es una clasificación botánica ni una prueba de que cada píxel esté libre de obstáculos. La [tabla pareada](visita16-san-fernando-talud-norte-controles-pnoa2023.csv) incluye las 70 celdas, el número de retornos y pulsos de clase 2, el rango de cotas y las diferencias frente a las mismas mallas del control anterior.
+
+**No se cambia el modelo.** El siguiente candidato, si se delimita con más evidencia, es sólo el contacto local al sureste. No se toca la franja septentrional, la cubierta, la reja ni el itinerario. La ortofoto confirma la posición del entorno, no el contenido bajo los cuatro paños. El Site público sigue intacto.
+
+Obra derivada de LiDAR-PNOA-cob3 2022–2025 y de los modelos PNOA/CNIG 2023, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [SCNE](https://scne.es/). Ortofoto [ICV 2025](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), CC BY 4.0. Lámina y anotaciones propias.
