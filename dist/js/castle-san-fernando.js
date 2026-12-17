@@ -353,7 +353,11 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     const u=mix(stairFoot,stairTop,i/nGateSteps),w=mix(stairFoot,stairTop,(i+1)/nGateSteps);
     const y=stepY(i+1);
     slab(curtain,stairBody,u,w,inside,outside,toe,y-.05,.94+(i%3)*.035);
-    slab(curtain,stepStone,u,w,inside,outside,y-.05,y,.88+(i%4)*.03);
+    // Aparici 2025 (CASVA 7, p.17): two pale tread-edge profiles immediately
+    // below the dark landing. Change only the finish of two existing skins;
+    // the visible masonry backing and the shape of the flight stay untouched.
+    const transition=i>=nGateSteps-2;
+    slab(curtain,transition?railMetal:stepStone,u,w,inside,outside,y-.05,y,transition?1.06:.88+(i%4)*.03);
   }
   slab(curtain,stairBody,stairTop,landingEnd,inside,outside-.13,toe,landingY-.11,.96);
   slab(curtain,deckMetal,stairTop,landingEnd,inside,outside+.08,landingY-.11,landingY,.99);
