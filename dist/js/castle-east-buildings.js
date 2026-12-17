@@ -11,6 +11,11 @@ const distance=(a,b)=>Math.hypot(b.x-a.x,b.z-a.z);
 const clamp=v=>Math.max(0,Math.min(1,v));
 const rand=n=>{const x=Math.sin(n*127.13+17.3)*43758.5453;return x-Math.floor(x);};
 
+// Limit of the high west walk: 2015 surface band and the end of the
+// narrow strip in registered PNOA 2024 / ICV 2025 orthophotos.
+// Applies to the surviving two levels only, not the yard or their heights.
+const NORTH_WALK_BREAK=.285;
+
 export function batteryLongitudinalPosition(f,p){
  const a=f.id==='battery-n'?lerp(f.polygon[0],f.polygon[1],.5):lerp(f.polygon[0],f.polygon[1],.5),
   b=f.id==='battery-n'?lerp(f.polygon[3],f.polygon[2],.5):lerp(f.polygon[2],f.polygon[3],.5),
@@ -19,7 +24,7 @@ export function batteryLongitudinalPosition(f,p){
 }
 export function batteryCrown(f,p,ground){
  const floor=ground.east.plane(f.center.x,f.center.z);
- if(f.id==='battery-n')return floor+(batteryLongitudinalPosition(f,p)<.49?3.50:2.55);
+ if(f.id==='battery-n')return floor+(batteryLongitudinalPosition(f,p)<NORTH_WALK_BREAK?3.50:2.55);
  if(f.id==='battery-e')return floor+3.15+.16*Math.sin(batteryLongitudinalPosition(f,p)*Math.PI);
  return f.deck+.47;
 }
@@ -74,9 +79,9 @@ export function buildEastBarracks({THREE,batch,key,platforms,ground,heightAt,sec
     high=ground.east.plane(f.center.x,f.center.z)+3.0,low=high-.95;
    const room=inset([backW,backE,innerE,innerW],.32);
    masks.push({id:f.id+'-rooms',outline:room,polygon:room,center:f.center,width:length,depth:width,floorY:floor,permanent:true,clipContext:false});
-   const tread=p=>batteryLongitudinalPosition(f,p)<.49?high:low;
+   const tread=p=>batteryLongitudinalPosition(f,p)<NORTH_WALK_BREAK?high:low;
    // Narrow wall walk, stepped in two sections; the rest is an open interior.
-   for(const [u,v,y]of [[.18,.49,high],[.49,1,low]]){
+   for(const [u,v,y]of [[.18,NORTH_WALK_BREAK,high],[NORTH_WALK_BREAK,1,low]]){
     const p=[lerp(outerW,outerE,u),lerp(outerW,outerE,v),lerp(backW,backE,v),lerp(backW,backE,u)];
     flatFloor(p,y+.025,f.id+'-adarve','east-earth',.93);
    }
