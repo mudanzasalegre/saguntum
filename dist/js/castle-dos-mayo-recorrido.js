@@ -143,6 +143,11 @@ function clipSouthOfRim(poly,segments){
 // Only where the existing mapped link meets the upper landing. Subtract
 // the same 9 cm ribbon patches used by the detailed surface instead of
 // letting the coarser path drape cover the ashlar. The route itself is unchanged.
+export function isDosMayoLandingExit(road,k){
+ const a=road.coordinates[k],b=road.coordinates[k+1];
+ return String(road.id)==='180732348'&&a?.[0]===UPPER_LANDING[0][0]&&a?.[1]===UPPER_LANDING[0][1]&&
+  b?.[0]===-.2819379&&b?.[1]===39.6765968;
+}
 export function makeDosMayoLandingCut(project){
   const cut=DOS_MAYO_GRAVEL_LINE.length+DITCH_APPROACH.length-1;
   const r=projectedRibbon([...DOS_MAYO_GRAVEL_LINE,...DITCH_APPROACH,...UPPER_LANDING].map(c=>project(...c)),i=>i>cut?1.025:w(i));
@@ -162,9 +167,7 @@ export function makeDosMayoLandingCut(project){
     },0));
   };
   return (road,k,poly)=>{
-    const a=road.coordinates[k],b=road.coordinates[k+1];
-    if(String(road.id)!=='180732348'||a?.[0]!==UPPER_LANDING[0][0]||a?.[1]!==UPPER_LANDING[0][1]||
-      b?.[0]!==-.2819379||b?.[1]!==39.6765968)return [poly];
+    if(!isDosMayoLandingExit(road,k))return [poly];
     const x0=Math.min(...poly.map(p=>p.x)),x1=Math.max(...poly.map(p=>p.x)),z0=Math.min(...poly.map(p=>p.z)),z1=Math.max(...poly.map(p=>p.z));
     let out=[poly];
     for(const {poly:mask,winding,box:[a,b,c,d]} of patches){
@@ -322,7 +325,7 @@ export function buildDosMayoGravel({batch,keyFor,project,heightAt,qa={},detail='
 export function bindDosMayoGravel(group,initialHeightAt){
   const paths=[];
   group.traverse(mesh=>{
-    if(!mesh.isMesh||mesh.userData.component!=='dos-mayo-gravilla')return;
+    if(!mesh.isMesh||!['dos-mayo-gravilla','dos-mayo-salida-rellano'].includes(mesh.userData.component))return;
     const position=mesh.geometry?.attributes.position;
     if(!position)return;
     const offset=new Float32Array(position.count);

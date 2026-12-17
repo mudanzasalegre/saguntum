@@ -180,7 +180,7 @@ export function conservationGround({group,material,heightAt,bounds}){
      }
    }
   }
-  function weight(x,z){const u=Math.max(0,Math.min(1,reliefDelta(patch,x,z)/.28));return u*u*(3-2*u);}
+  function weight(x,z){if(patch.direct)return (x>=l&&x<=r&&z>=t&&z<=b)?1:0;const u=Math.max(0,Math.min(1,reliefDelta(patch,x,z)/.28));return u*u*(3-2*u);}
   function sample(x,z){
    if(weight(x,z)===0)return null;
    let y=null;
@@ -192,6 +192,35 @@ export function conservationGround({group,material,heightAt,bounds}){
    return y;
   }
   return {weight,sample};
+ }
+ function conformCiudadelaExit(){
+  // Project only this short, pre-existing route onto the actual drawn faces.
+  // Leave the theatre, routing layer, and other paths alone.
+  const path=[];
+  source?.group.traverse(m=>{if(m.isMesh&&m.userData.component==='dos-mayo-salida-rellano')path.push(m);});
+  if(!path.length)return;
+  const pt=new T.Vector3(),box=new T.Box3(),inverse=new T.Matrix4();
+  for(const m of path){
+   m.updateWorldMatrix(true,false);
+   const p=m.geometry.attributes.position;
+   for(let i=0;i<p.count;i++)box.expandByPoint(pt.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld));
+  }
+  if(box.isEmpty())return;
+  const sample=indexPathContact({direct:true,bounds:[box.min.x-.25,box.min.z-.25,box.max.x+.25,box.max.z+.25]}).sample;
+  for(const m of path){
+   const p=m.geometry.attributes.position;
+   inverse.copy(m.matrixWorld).invert();
+   for(let i=0;i<p.count;i++){
+    pt.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);
+    const y=sample(pt.x,pt.z);
+    if(y===null)continue;
+    pt.y=y+.095;pt.applyMatrix4(inverse);p.setY(i,pt.y);
+   }
+   p.needsUpdate=true;
+   m.geometry.computeVertexNormals();
+   m.geometry.computeBoundingSphere();
+   m.geometry.computeBoundingBox();
+  }
  }
  function update(){
   const next=source?.relief||[];
@@ -207,6 +236,7 @@ export function conservationGround({group,material,heightAt,bounds}){
    const patch=next.find(p=>p.tresCastelletsRefinement)?.tresCastelletsRefinement;
    pathContact=patch?indexPathContact(patch):null;
    rectangles.forEach((v,i)=>regions[i]?v.fromArray(regions[i]):v.set(1,1,-1,-1));
+   conformCiudadelaExit();
   }
   holes.forEach((q,i)=>{cuts[i].set(q[0],q[1],q[2],q[3]);cross[i].set(q[4],q[5]);});
   nCuts.value=holes.length;cutsNow=holes;

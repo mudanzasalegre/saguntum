@@ -24,7 +24,7 @@ import {buildDosMayoStores} from './castle-dos-mayo-almacenes.js';
 import {buildDosMayoNorthStair} from './castle-dos-mayo-escalera-norte.js';
 import {buildDosMayoEntrySigns} from './castle-dos-mayo-entry-signs.js';
 import {buildCiudadelaFosoCurve} from './castle-ciudadela-foso-curva.js';
-import {buildDosMayoGravel,replacesDosMayoGravel,bindDosMayoGravel,makeDosMayoLandingCut} from './castle-dos-mayo-recorrido.js';
+import {buildDosMayoGravel,replacesDosMayoGravel,bindDosMayoGravel,makeDosMayoLandingCut,isDosMayoLandingExit} from './castle-dos-mayo-recorrido.js';
 import {WEST_MAP_EXCLUSIONS} from './castle-west-plan.js';
 import {buildWestRock} from './castle-west-rock.js';
 import {westView} from './castle-west-views.js';
@@ -1916,10 +1916,14 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    for(let i=0;i<n;i++){
     const t=i/n,u=(i+1)/n,ax=a.x+dx*t,az=a.z+dz*t,bx=a.x+dx*u,bz=a.z+dz*u,cx=(ax+bx)/2,cz=(az+bz)/2;
     const polygon=[{x:ax+nx*width/2,z:az+nz*width/2},{x:bx+nx*width/2,z:bz+nz*width/2},{x:bx-nx*width/2,z:bz-nz*width/2},{x:ax-nx*width/2,z:az-nz*width/2}],p=[];
-    for(const piece of outsideGateFloor(polygon).flatMap(p=>eastDeparture.cut(road.id,p)).flatMap(p=>cutDosMayoLanding(road,k,p)))for(let j=1;j<piece.length-1;j++)drapedTriangle(piece[0],piece[j],piece[j+1],p,.095,1.4,'caminos');
+    // Seat just the short existing continuation after the paved landing on
+    // the same render mesh as the gravel. Its width and axis do not change.
+    const exitLanding=isDosMayoLandingExit(road,k);
+    const roadComponent=exitLanding?'dos-mayo-salida-rellano':'caminos';
+    for(const piece of outsideGateFloor(polygon).flatMap(p=>eastDeparture.cut(road.id,p)).flatMap(p=>cutDosMayoLanding(road,k,p)))for(let j=1;j<piece.length-1;j++)drapedTriangle(piece[0],piece[j],piece[j+1],p,.095,exitLanding?.18:1.4,roadComponent);
     const roadTint=.92+noise(i+k*13)*.09;
     if(isSanFernandoTrack(road,k))appendSanFernandoTrack({THREE,batch,key:keyFor('san-fernando','caminos','modern',SAN_FERNANDO_TRACK.key),p,a,b,width,tint:roadTint});
-    else batch.raw(keyFor(regionAt(cx,cz),'caminos','modern','path'),p,roadTint);
+    else batch.raw(keyFor(regionAt(cx,cz),roadComponent,'modern','path'),p,roadTint);
     if(['180732342','733215256'].includes(road.id)){
      // The 9.5 cm visual clearance keeps tracks above the terrain. Give their
      // edges a shallow gravel shoulder so the surface does not look suspended.
