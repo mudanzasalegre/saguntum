@@ -14,18 +14,38 @@ const rows=[
 const clamp=(a,b,x)=>Math.max(a,Math.min(b,x));
 const smooth=x=>{const t=clamp(0,1,x);return t*t*(3-2*t);};
 const mix=(a,b,t)=>a+(b-a)*t;
-export function createDosMayoApron(project){
+// Six independent 2015 ground returns on the exposed eastern side of the
+// short cross wall: 163.99–164.51 m. The 2024/25 orthos still show open
+// ground here. Keep this partial correction away from the crown and path.
+export function createDitchFlank(project){
+ const [p,f,g]=[[-.282340870539,39.676629456099],[-.282319796436,39.676671429153],[-.282286552866,39.676613171447]].map(c=>project(...c));
+ const ax=(f.x-p.x)/5,az=(f.z-p.z)/5,nx=(g.x-p.x)/5,nz=(g.z-p.z)/5,d=ax*nz-az*nx;
+ const corners=[[1.35,.90],[3.85,.90],[1.35,3.55],[3.85,3.55]]
+  .map(([u,n])=>({x:p.x+ax*u+nx*n,z:p.z+az*u+nz*n}));
+ function grade(x,z,raw){
+  const dx=x-p.x,dz=z-p.z,u=(dx*nz-dz*nx)/d,n=(ax*dz-az*dx)/d;
+  if(u<=1.35||u>=3.85||n<=.90||n>=3.55)return raw;
+  const w=smooth((u-1.35)/.97)*smooth((3.85-u)/.86)*smooth((n-.90)/.68)*smooth((3.55-n)/.94);
+  const target=164.10-.09*Math.max(0,n-1.8);
+  return raw+w*Math.min(.58,Math.max(0,(target-raw)*.86));
+ }
+ const detail={minX:Math.min(...corners.map(p=>p.x)),maxX:Math.max(...corners.map(p=>p.x)),minZ:Math.min(...corners.map(p=>p.z)),maxZ:Math.max(...corners.map(p=>p.z))};
+ return {corners,grade,detail};
+}
+
+export function createDosMayoApron(project,{includeFlank=true}={}){
  const [p,e,q]=points.map(c=>project(...c));
  const ax=(e.x-p.x)/10,az=(e.z-p.z)/10,nx=(q.x-p.x)/6,nz=(q.z-p.z)/6,d=ax*nz-az*nx;
  const world=(t,o)=>({x:p.x+t*ax+o*nx,z:p.z+t*az+o*nz});
- const corners=[world(1.0,2.1),world(11.5,2.1),world(1.0,6.6),world(11.5,6.6)];
+ const flank=createDitchFlank(project);
+ const corners=[...(includeFlank?flank.corners:[]),world(1.0,2.1),world(11.5,2.1),world(1.0,6.6),world(11.5,6.6)];
  const bounds={minX:Math.min(...corners.map(r=>r.x)),maxX:Math.max(...corners.map(r=>r.x)),
   minZ:Math.min(...corners.map(r=>r.z)),maxZ:Math.max(...corners.map(r=>r.z))};
  const detail={minX:bounds.minX-.8,maxX:bounds.maxX+.8,minZ:bounds.minZ-.8,maxZ:bounds.maxZ+.8,step:.36};
  function grade(x,z,raw){
   if(x<=bounds.minX||x>=bounds.maxX||z<=bounds.minZ||z>=bounds.maxZ)return raw;
   const dx=x-p.x,dz=z-p.z,t=(dx*nz-dz*nx)/d,o=(ax*dz-az*dx)/d;
-  if(t<=1||t>=11.5||o<=2.1||o>=6.6)return raw;
+  if(t<=1||t>=11.5||o<=2.1||o>=6.6)return includeFlank?flank.grade(x,z,raw):raw;
   // Leave the masonry foot and the path at o≈8.45 m alone. The ends blend
   // with the existing plaza surface before reaching the transverse curtain.
   const blend=smooth((t-1)/2.0)*smooth((11.5-t)/2.5)*smooth((o-2.1)/.9)*smooth((6.6-o)/1.9);

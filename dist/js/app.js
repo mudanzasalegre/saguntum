@@ -916,7 +916,8 @@ async function buildRegion(region,ids,place){
  const bench=(await import('./castle-espolon-south-bench.js')).createEspolonSouthBench(project);
  const shoulder=(await import('./castle-espolon-north-shoulder.js')).createEspolonNorthShoulder(project);
  const outerToe=(await import('./castle-espolon-outer-toe.js')).createEspolonOuterToe(project);
- const apron=(await import('./castle-dos-mayo-apron.js')).createDosMayoApron(project);
+ const {createDosMayoApron,createDitchFlank}=await import('./castle-dos-mayo-apron.js');
+ const apron=createDosMayoApron(project,{includeFlank:false}),ditchFlank=createDitchFlank(project);
  const wallToe=(await import('./castle-san-fernando-wall-toe.js')).createSanFernandoWallToe(project);
  const ciudadelaEastApron=(await import('./castle-ciudadela-east-apron.js')).createCiudadelaEastApron(project);
  const {refineFosoTerrain}=await import('./castle-ciudadela-foso-refine.js');
@@ -924,7 +925,7 @@ async function buildRegion(region,ids,place){
  const fosoFirme=(await import('./castle-ciudadela-foso-firme.js')).createCiudadelaFosoFirme(project);
  const southRock=(await import('./castle-dos-mayo-south-rock.js')).createDosMayoSouthRock(project);
  const quarryBench=(await import('./castle-dos-mayo-quarry-bench.js')).createDosMayoQuarryBench(project);
- const westOverlay={detail:apron.detail,additionalDetails:[wallToe.detail,wallToe.arrivalDetail,ciudadelaEastApron.detail],postMesh:(geometry,heightAt)=>refineFosoTerrain(geometry,refineFosoTerrain(geometry,refineFosoTerrain(geometry,refineFosoTerrain(geometry,refineFosoTerrain(geometry,heightAt,fosoFirme),almenaraStrip),southRock),{...tresCastelletsLowerGround,meshStep:.57}),{...quarryBench,meshStep:.45}),grade:(x,z,y)=>ciudadelaEastApron.grade(x,z,wallToe.grade(x,z,apron.grade(x,z,y)))};
+ const westOverlay={detail:apron.detail,additionalDetails:[wallToe.detail,wallToe.arrivalDetail,ciudadelaEastApron.detail],postMesh:(geometry,heightAt)=>refineFosoTerrain(geometry,refineFosoTerrain(geometry,refineFosoTerrain(geometry,refineFosoTerrain(geometry,refineFosoTerrain(geometry,refineFosoTerrain(geometry,heightAt,fosoFirme),almenaraStrip),southRock),{...tresCastelletsLowerGround,meshStep:.57}),{...quarryBench,meshStep:.45}),ditchFlank),grade:(x,z,y)=>ciudadelaEastApron.grade(x,z,wallToe.grade(x,z,apron.grade(x,z,y)))};
  const westLocalGrade=(x,z,y)=>outerToe.grade(x,z,shoulder.grade(x,z,bench.grade(x,z,monuments.castleNeck.grade(x,z,y))));
  const saguntoGround=(x,z)=>{const raw=monuments.surfaceHeight(x,z,extended.heightAt(x,z));return archaeology.sites['forum-plaza']?.surfaceHeight?.(x,z,raw)??raw;};
  urban=createUrbanSurface({data:urbanData,project,heightAt:saguntoGround,patches:[...sacred.patches,...civic.patches,...archaeology.patches],exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||[])],openPassageIds:new Set([...(landmarks.juderia.osmIds||[]).map(s=>s.split('/')[1]),...(landmarks.juderia.secondaryGates||[]).map(s=>String(s.id))]),collisionPolygons:landmarkData.sites.filter(s=>s.id!=='juderia'&&s.footprint.length>=3).map(s=>s.footprint.map(c=>project(...c)))});
