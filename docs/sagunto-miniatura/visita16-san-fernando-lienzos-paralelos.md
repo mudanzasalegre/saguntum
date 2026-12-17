@@ -1,0 +1,23 @@
+# San Fernando · Qué es el escalonamiento visible del paramento
+
+La fotografía de obra no basta para decidir qué hay debajo de la cubierta del recinto bajo. En San Fernando conviene distinguir **el encuentro de dos murallas**, **la escalera abierta junto a la reja** y **la cubierta rectangular**. Confundirlos haría aparecer un acceso que las fuentes no muestran.
+
+![Planta de la reja y la cubierta con los recintos de referencia](visita16-san-fernando-lienzos-paralelos-mapa.webp)
+
+## Lo que añaden las fotografías de los restauradores
+
+En *Restoration of two rammed earth walls at Sagunto’s castle* (Moliner, Almena, Camps y Tormo, 2012, pp. 393–399), la [figura 1](https://www.rexresearch1.com/HouseConstructionLibrary/RammedEarthConservation.pdf#page=411) sitúa el **sector 2 al oeste de San Fernando** y el **sector 3 al sureste de Dos de Mayo**. Son sectores de una intervención, no la numeración de tramos de la maqueta. La planta impresa, sin un registro de precisión sobre las ortofotos actuales, sitúa los sectores pero no las puertas o rampas de cada fotografía.
+
+- **Antes y durante la obra, figs. 2 y 5.** La [vista anterior](https://www.rexresearch1.com/HouseConstructionLibrary/RammedEarthConservation.pdf#page=411) y la [excavación](https://www.rexresearch1.com/HouseConstructionLibrary/RammedEarthConservation.pdf#page=413) muestran dos fábricas en el sector 2. El artículo identifica un lienzo de tapia que continúa más allá del cierre posterior de mampostería. Esa prolongación es un resto de muralla, no una rampa; la distancia publicada se refiere al trazado del lienzo, no al ancho del paso.
+- **Después, figs. 6 y 7.** En la [vista baja y la vista alta](https://www.rexresearch1.com/HouseConstructionLibrary/RammedEarthConservation.pdf#page=414) se distinguen el paramento escalonado, la franja entre dos paredes al aire libre y un cambio de material en el enlace. Las propias figuras y el texto tratan ese encuentro como parte de la consolidación de la muralla. No lo identifican con la escalinata moderna ni con el interior bajo la cubierta. El [catálogo técnico de Restapia-UPV](https://restapia.blogs.upv.es/catalogo-de-obras/#:~:text=Comenzando%20la%20descripci%C3%B3n%20del%20SECTOR%202) recoge también la prolongación de la tapia más allá del giro del cierre.
+- **Fotografía en color de 2025.** En la [panorámica y el encuadre inferior izquierdo de CASVA 7, p. 17](https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=17), la escalera de piedra tiene barandilla y un rellano metálico a la vista. Se reconoce junto a la reja y separada de la cubierta. La foto no permite seguir el trayecto bajo los paneles. No se usa un pie de foto que plantea un posible uso turístico como prueba de acceso abierto.
+
+## Qué se mantiene en la maqueta
+
+**A.** La reja sigue cerrada y la escalera al aire libre conserva su ubicación aproximada. **B.** La cubierta permanece opaca a efectos de visita; no se recrea ningún interior. En planta, las referencias A y B están a unos **20 m en línea recta** entre el punto de eje usado para la reja (E733177,78 / N4395308,97) y el centro de la cubierta (E733195,79 / N4395299,49). Las fichas anteriores dan unos 24 m para otras referencias del conjunto. Aquí se especifican los dos puntos usados; no es una longitud de recorrido. **C.** El muro y los resaltes de las figuras de 2012 se contrastan como fábrica exterior. No se traslada su forma a A o B mientras falte un encuadre actual registrado que identifique la misma esquina.
+
+![Dos vistas actuales del Simulador: recinto bajo y escalera exterior](visita16-san-fernando-lienzos-paralelos-visores.webp)
+
+Las capturas del Simulador sobre `7ab95327` permiten distinguir los dos elementos sin hacer visible el subsuelo. Como comprobación de la **maqueta**, 61 sondas alcanzan la pieza de la cubierta (incluido su zócalo), con la cota renderizada más alta cerca de **139,62 m**. La escalera se comprobó visualmente en esta ronda, no se midieron sus peldaños. No se repitió una prueba de navegación ni se certifica el estado físico del acceso.
+
+Véanse [la escalera exterior](visita16-san-fernando-tramo-visible-reja.md), [los alzados de archivo y campañas](visita16-san-fernando-muralla-archivo.md) y [los expedientes que faltan](visita16-san-fernando-expedientes-oeste.md). La lámina usa la [ortofoto verdadera ICV 2025](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), CC BY 4.0, y referencias de la maqueta. No se reproducen las figuras de los artículos. No cambia la geometría, el recorrido ni el Site.
