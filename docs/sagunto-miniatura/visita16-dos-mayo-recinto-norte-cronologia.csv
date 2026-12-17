@@ -1,0 +1,6 @@
+punto,ajuste,x_jpeg_3449_px,y_jpeg_2140_px,este_control_m,norte_control_m,este_ajustado_m,norte_ajustado_m,residuo_m
+telégrafo-centro,sí,2263,665,733118.0,4395356.2,733117.86,4395356.18,0.14
+terraza-esquina-noroeste,sí,2314,780,733111.0,4395392.2,733111.05,4395392.84,0.64
+terraza-retorno-este,sí,2253,778,733128.4,4395388.6,733128.5,4395388.08,0.53
+espolón-extremo-curvo,sí,2824,834,732967.7,4395443.5,732967.69,4395443.4,0.1
+giro-norte-vértice-69,no,2711,912,733003.55,4395460.72,733005.63,4395458.14,3.31

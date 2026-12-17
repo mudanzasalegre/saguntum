@@ -1,0 +1,15 @@
+# Dos de Mayo · La traza interior del giro norte antes y después de 2000
+
+![Misma ventana de seis vuelos del ICV. En ámbar, los dos brazos cartografiados hoy](visita16-dos-mayo-recinto-norte-cronologia.webp)
+
+La plataforma baja del [diagnóstico de cotas](visita16-dos-mayo-recinto-norte-apoyo.md) está junto al giro 61–62, no al cubo del sureste ni a la escalera del foso. La comparación entre vuelos aporta una referencia anterior a las obras de 2010–2012: en **2000 y 2004**, el borde largo y el retorno corto ya se distinguen en la zona del eje actual. No es una forma que aparezca por primera vez en las fotos de 2021 o 2025. En la imagen de **1977** se ve un cambio lineal en el rellano; en **1985**, el contraste es demasiado bajo para separar ambos brazos. La menor definición de una toma no cuenta como desaparición ni como prueba de que el recinto se construyera entre dos vuelos.
+
+## Comprobación con la planta histórica
+
+En la [planta general de Antonio Almagro, diciembre de 1977, 1:1000, AA-013_01](https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_01), se reconocen la muralla alta y líneas del relieve interior. A la escala del documento no hay un contorno inequívoco para los dos brazos tal como están cartografiados ahora. Se ajustó una transformación local de similitud con [cuatro puntos independientes de la traza](visita16-dos-mayo-recinto-norte-cronologia.csv): centro del Telégrafo, dos esquinas de su terraza y extremo del frente curvo del Espolón. El error RMS en esos cuatro puntos es **0,43 m**; al excluir el extremo occidental, su error de comprobación sube a **2,84 m**. La comprobación de un giro de muralla vecino, sin usarlo para ajustar, da **3,31 m**. El brazo corto de la traza actual mide sólo **3,71 m**.
+
+Por eso la cifra **164,00** escrita cerca del borde del plano no se usa como cota del piso de la plataforma, y el plano no permite decidir si el pequeño retorno se omitió, se perdió o se añadió después. Ni esa cifra ni la continuidad de la planta acreditan el interior, su uso o el estado actual de su suelo. Se conserva el modelo, la navegación y el Site. La fuente de 1977 se enlaza, no se reproduce.
+
+## Fuentes de las imágenes
+
+ICV: [1977 Interministerial](https://terramapas.icv.gva.es/0202_1977INTM0025?SERVICE=WMS&REQUEST=GetCapabilities), [1985 Nacional](https://terramapas.icv.gva.es/0202_1985NACI0050?SERVICE=WMS&REQUEST=GetCapabilities), [2000 Valencia Este](https://terramapas.icv.gva.es/0202_2000VAES0050?SERVICE=WMS&REQUEST=GetCapabilities), [2004 Valencia](https://terramapas.icv.gva.es/0202_2004PVAL0050?SERVICE=WMS&REQUEST=GetCapabilities), [2021 Valencia](https://terramapas.icv.gva.es/0202_2021CVAL0025?SERVICE=WMS&REQUEST=GetCapabilities) y [2025 Valencia](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&REQUEST=GetCapabilities). Misma ventana de consulta: E732992–733042 / N4395432–4395470, ETRS89 / UTM 30N. Recortes y anotaciones propios sobre ICV / PNOA / SCNE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Eje de comparación © colaboradores de OpenStreetMap.
