@@ -234,6 +234,16 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
   }
   dosMayoSouthRockRefinement={bounds:[l,t,r,b],width,height,delta};
  }
+ // Convert the small rock correction to the same horizontal frame as the
+ // existing conservation tile. It does not create an extra tile or modify
+ // the analytic grade of any other heritage layer.
+ const quarry=castle?.dosMayoQuarryBench;
+ let dosMayoQuarryBench=null;
+ if(quarry){
+  const q=quarry.detail,ps=[frame.world(q.minX,q.minZ),frame.world(q.minX,q.maxZ),frame.world(q.maxX,q.minZ),frame.world(q.maxX,q.maxZ)];
+  const detail={minX:Math.min(...ps.map(p=>p.x)),maxX:Math.max(...ps.map(p=>p.x)),minZ:Math.min(...ps.map(p=>p.z)),maxZ:Math.max(...ps.map(p=>p.z))};
+  dosMayoQuarryBench={detail,grade:(x,z,y)=>quarry.grade(((x-frame.tx)*frame.d-(z-frame.tz)*frame.b)/det,((z-frame.tz)*frame.a-(x-frame.tx)*frame.c)/det,y)};
+ }
  const contact=castle?.gravelContact;
  let gravelRenderContact=null;
  if(contact){
@@ -268,5 +278,5 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
   return null;
  }
  const tresCastelletsRefinement=tresCastelletsPatch(castle?.tresCastelletsGround),tresCastelletsLowerRefinement=tresCastelletsPatch(castle?.tresCastelletsLowerGround);
- return {cuts,triangleCuts,...coarse,...(tresCastelletsRefinement?{tresCastelletsRefinement}:{}),...(tresCastelletsLowerRefinement?{tresCastelletsLowerRefinement}:{}),...(dosMayoSouthRockRefinement?{dosMayoSouthRockRefinement}:{}),...(almenaraLowStripRefinement?{almenaraLowStripRefinement}:{}),...(gravelRenderContact?{gravelRenderContact}:{}),...(ciudadelaEastApronRefinement?{ciudadelaEastApronRefinement}:{}),...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
+ return {cuts,triangleCuts,...coarse,...(dosMayoQuarryBench?{dosMayoQuarryBench}:{}),...(tresCastelletsRefinement?{tresCastelletsRefinement}:{}),...(tresCastelletsLowerRefinement?{tresCastelletsLowerRefinement}:{}),...(dosMayoSouthRockRefinement?{dosMayoSouthRockRefinement}:{}),...(almenaraLowStripRefinement?{almenaraLowStripRefinement}:{}),...(gravelRenderContact?{gravelRenderContact}:{}),...(ciudadelaEastApronRefinement?{ciudadelaEastApronRefinement}:{}),...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
 }
