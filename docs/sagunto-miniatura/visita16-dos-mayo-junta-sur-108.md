@@ -15,4 +15,8 @@ Créditos cartográficos: ortofotos ICV / PNOA / SCNE, [CC BY 4.0](https://creat
 
 Las tomas son locales y usan la misma cámara en cada par. Las vistas en plano de Dos de Mayo cargaron en Atlas y Simulador con Chromium emulado a 375 × 812 px. No son pruebas en Safari ni en un iPhone físico.
 
-En las capturas del **Atlas 3D progresivo** (Dos de Mayo, 110,5 s) y del **Simulador 3D** (Dos de Mayo, 142,1 s), la única diferencia de la pareja queda en la franja del cierre. El Atlas clásico en modo seguro no completó la captura en 145 s; el Atlas progresivo sí capturó la parada y registró además un aviso de tiempo agotado de la precarga del Calvario, ajeno a esta malla.
+## Comprobación en las dos vistas del Atlas y en el Simulador
+
+El **Atlas 3D clásico**, en modo seguro, completó la captura en 156,6 s al ampliar el margen de la prueba, sin errores de página, consola o peticiones. El **Atlas 3D progresivo** (110,5 s) y el **Simulador 3D** (142,1 s) también muestran el cierre. La precarga del Calvario agotó su tiempo en esa sesión del Atlas progresivo, sin impedir la prueba del Castillo.
+
+En cada visor las dos imágenes salen de la misma cámara, sin cambiar luces, suelo ni muro: sólo se desactiva y activa la malla de cuatro triángulos. La diferencia se ciñe a una anchura máxima de 17 píxeles en los fotogramas de 768 × 512 px, con un umbral de 20 en cualquier canal de color. No se modificó ningún archivo del modelo en esta segunda revisión. El coste de carga observado es del navegador de pruebas en nube, no una medición de rendimiento del Site ni de un teléfono real.
