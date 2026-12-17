@@ -1907,6 +1907,34 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     stats.wallLengthM+=buildEstudiantesUpperArm({batch,keyFor,heightAt,qa,a,b,seam});accepted=true;continue;
    }
    wall([a,b],{height:h,thickness:roman?.68:h<.5?.8:source.id==='733215258'?2.7:1.55,period:roman?'ancient':'unknown',regionId:roman?'armas':null,component,seed:(idNum%1737)+i*11,broken:!roman&&h>1.5,coursed:false,fabric:roman?'forum-stone':null,plainCoping:eastDivider,topCap:eastDividerCap||(['733215258','733215259'].includes(String(source.id))?almenaraWallTop:null)});accepted=true;
+   if(eastDivider&&i===0&&length>50){
+    // Separate stone edging beside the eastern divider, not a plinth bonded
+    // to the wall. Keep the intervening strip and the gap toward Estudiantes.
+    // PNOA plan, photographic reading; individual stone positions are interpretive.
+    const nx=-(b.z-a.z)/length,nz=(b.x-a.x)/length;
+    const start=12.8,end=32.4,v0=1.38,v1=1.92;
+    const edgeKey=keyFor('san-fernando','san-fernando-divisoria-este-borde-bajo','unknown','worn-ashlar');
+    const toeKey=keyFor('san-fernando','san-fernando-divisoria-este-borde-bajo','unknown','east-masonry');
+    const p=(u,v,r)=>{const x=a.x+(b.x-a.x)*u/length+nx*v,z=a.z+(b.z-a.z)*u/length+nz*v;return[x,heightAt(x,z)+r,z];};
+    let blocks=0;
+    for(let u=start;u<end-.22;){
+     const t=Math.min(end,u+.78+noise(blocks*47+812)*.25),inset=.03+noise(blocks*23+81)*.035;
+     const s0=u+.012,s1=t-.012;
+     const h=.125+noise(blocks*52+12)*.040,j=(noise(blocks*41+31)-.5)*.045;
+     const slots=[[s0,v0+j],[s1,v0],[s1,v1-inset],[s0,v1]];
+     const [a0,b0,c0,d0]=slots.map(([u,v])=>p(u,v,-.09));
+     const [a1,b1,c1,d1]=slots.map(([u,v])=>p(u,v,h));
+     const cap=[],sides=[];
+     quad(cap,a1,d1,c1,b1);
+     quad(sides,a0,a1,b1,b0);quad(sides,b0,b1,c1,c0);
+     quad(sides,c0,c1,d1,d0);quad(sides,d0,d1,a1,a0);
+     batch.raw(edgeKey,cap,.72+noise(blocks*73+44)*.17);
+     batch.raw(toeKey,sides,.76+noise(blocks*53+64)*.10);
+     blocks++;u=t;
+    }
+    qa.sanFernandoEasternEdging={way:String(source.id),start,end,blocks,minOffset:v0,maxOffset:v1,walkable:false,estimate:true};
+   }
+
   }
   if(accepted){stats.wallWayCount++;if(roman)stats.romanWallWays++;}
  }
