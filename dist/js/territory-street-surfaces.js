@@ -178,7 +178,7 @@ export function isTheatreInteriorReference(road){
    road.points?.length>=2&&road.points.every(([x,z])=>Math.hypot(x-caveaStreetOrigin.x,z-caveaStreetOrigin.z)<36);
 }
 
-export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigolaTriangles=null,castellPaving=null){
+export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigolaTriangles=null,castellPaving=null,pathContact=null){
   const rigola=rigolaTriangles?createTheatreRigola(project):null;
   const pos=[],uv=[],profiles=[],idx=[],castellIndices=new Set();
   const castellAxes=castellPaving?castellPavingAxes(project):null;
@@ -267,7 +267,7 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
     if(road.id==='180732340:2'&&road.osm===180732340&&road.kind==='steps'&&road.foot===false&&
       road.points?.length===2&&road.points[0][0]===3422.8&&road.points[0][1]===-455.9&&
       road.points[1][0]===3418.3&&road.points[1][1]===-445.3)continue;
-    const shouldDrape=!road.deck&&!road.offset&&road.points?.some(([x,z])=>eastContextPathWeight(road,x,z,easternPathAnchor)>0);
+    const shouldDrape=!road.deck&&!road.offset&&(pathContact||road.points?.some(([x,z])=>eastContextPathWeight(road,x,z,easternPathAnchor)>0));
     const start=idx.length;
     ribbon(road);
     if(!shouldDrape&&castellAxes&&road.width>0&&road.width<5&&isCastellPavingRoad(road,true)){
@@ -286,12 +286,15 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
       palmeraTriangles.push(idx.slice(i,i+3).map(k=>pos.slice(k*3,k*3+3)));
     }
     if(shouldDrape){
-      const source=idx.splice(start),weight=(x,z)=>eastContextPathWeight(road,x,z,easternPathAnchor);
+      const source=idx.splice(start),weight=(x,z)=>Math.max(pathContact?.weight(x,z)??0,eastContextPathWeight(road,x,z,easternPathAnchor));
+      const sampledHeight=(x,z)=>{const rendered=pathContact?.sample(x,z);return rendered===null||rendered===undefined?heightAt(x,z):rendered+.085;};
       for(let k=0;k<source.length;k+=3){
         const ids=source.slice(k,k+3),points=ids.map(i=>pos.slice(i*3,i*3+3));
-        if(!points.some(p=>weight(p[0],p[2])>0)){idx.push(...ids);continue;}
+        if(!points.some(p=>weight(p[0],p[2])>0)&&(!pathContact||!points.some((p,i)=>{
+          const q=points[(i+1)%3];return weight((p[0]+q[0])*.5,(p[2]+q[2])*.5)>0;
+        }))){idx.push(...ids);continue;}
         const [a,b,c]=points,den=(b[2]-c[2])*(a[0]-c[0])+(c[0]-b[0])*(a[2]-c[2]);
-        drapeEastContextTriangle(points,heightAt,weight,(...triangle)=>{
+        drapeEastContextTriangle(points,sampledHeight,weight,(...triangle)=>{
           for(const p of triangle){
             const u=((b[2]-c[2])*(p[0]-c[0])+(c[0]-b[0])*(p[2]-c[2]))/(den||1),
               v=((c[2]-a[2])*(p[0]-c[0])+(a[0]-c[0])*(p[2]-c[2]))/(den||1),w=1-u-v;

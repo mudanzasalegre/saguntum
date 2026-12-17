@@ -134,5 +134,5 @@ export async function buildGround(scene,grids,heightAt,renderer) {
     }
   }
   return {group,update,photography,texture:maps[0],setHeritage:heritageGround.setSource,
-    showBuildings:setSurfaceBuildings,grade:heritageGround.grade,canStand:heritageGround.canStand};
+    showBuildings:setSurfaceBuildings,grade:heritageGround.grade,canStand:heritageGround.canStand,getPathContact:heritageGround.getPathContact};
 }

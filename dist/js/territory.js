@@ -546,7 +546,7 @@ export async function openSimulator({atlasMode=false}={}){
   const [ground,heritageResult]=await Promise.all([buildGround(scene,grids,underSea,renderer),createHeritage({scene,renderer,project,heightAt,grids,mobile,onError:error=>{
     if(native&&error.cause?.name==='BackendCompatibilityError')failRender(error.message);else console.warn(error);
   },onChange:()=>{buildings?.changed();canopy?.changed();if(renderer)renderer.shadowMap.needsUpdate=true;}})]);
-  heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});network=createNetwork({scene,index,heightAt,heritage,mobile});
+  heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact});
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
   network.streets.add(createCristReiLinks({T,project,heightAt:ground.grade,overlayOpacity:.46}));
   network.streets.add(createHospitalPaving({T,projectUtm:(x,z)=>({x,z}),heightAt:ground.grade}));

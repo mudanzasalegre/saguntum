@@ -18,7 +18,7 @@ export function territorialWindow(cut,frame){
 
 export function reliefDelta(p,x,z,includeRefinement=true){
  const base=reliefGridDelta(p,x,z);
- const refined=includeRefinement?reliefGridDelta(p.refinement??{},x,z)+reliefGridDelta(p.neckRefinement??{},x,z)+reliefGridDelta(p.coneRefinement??{},x,z)+reliefGridDelta(p.apronRefinement??{},x,z)+reliefGridDelta(p.forumNorthRefinement??{},x,z)+reliefGridDelta(p.sanFernandoToeRefinement??{},x,z)+reliefGridDelta(p.ciudadelaEastApronRefinement??{},x,z)+reliefGridDelta(p.almenaraLowStripRefinement??{},x,z)+reliefGridDelta(p.dosMayoSouthRockRefinement??{},x,z):0;
+ const refined=includeRefinement?reliefGridDelta(p.refinement??{},x,z)+reliefGridDelta(p.neckRefinement??{},x,z)+reliefGridDelta(p.coneRefinement??{},x,z)+reliefGridDelta(p.apronRefinement??{},x,z)+reliefGridDelta(p.forumNorthRefinement??{},x,z)+reliefGridDelta(p.sanFernandoToeRefinement??{},x,z)+reliefGridDelta(p.ciudadelaEastApronRefinement??{},x,z)+reliefGridDelta(p.almenaraLowStripRefinement??{},x,z)+reliefGridDelta(p.dosMayoSouthRockRefinement??{},x,z)+reliefGridDelta(p.tresCastelletsRefinement??{},x,z):0;
  if(p.supplemental?.length)return base+refined+p.supplemental.reduce((y,r)=>y+reliefGridDelta(r,x,z),0);
  return base+refined;
 }
@@ -241,5 +241,31 @@ export function heritageRelief(id,sites,frame,place,heightAt,sample){
   const bounds=[Math.min(...ps.map(p=>p.x)),Math.min(...ps.map(p=>p.z)),Math.max(...ps.map(p=>p.x)),Math.max(...ps.map(p=>p.z))];
   gravelRenderContact={bounds,weight:(x,z)=>contact.weight(((x-frame.tx)*frame.d-(z-frame.tz)*frame.b)/det,((z-frame.tz)*frame.a-(x-frame.tx)*frame.c)/det)};
  }
- return {cuts,triangleCuts,...coarse,...(dosMayoSouthRockRefinement?{dosMayoSouthRockRefinement}:{}),...(almenaraLowStripRefinement?{almenaraLowStripRefinement}:{}),...(gravelRenderContact?{gravelRenderContact}:{}),...(ciudadelaEastApronRefinement?{ciudadelaEastApronRefinement}:{}),...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
+ let tresCastelletsRefinement=null;
+ const tres=castle?.tresCastelletsGround;
+ if(tres){
+  const q=tres.bounds,ps=[frame.world(q.minX,q.minZ),frame.world(q.minX,q.maxZ),frame.world(q.maxX,q.minZ),frame.world(q.maxX,q.maxZ)];
+  const l=Math.floor(Math.min(...ps.map(p=>p.x)))-2,t=Math.floor(Math.min(...ps.map(p=>p.z)))-2,
+   r=Math.ceil(Math.max(...ps.map(p=>p.x)))+2,b=Math.ceil(Math.max(...ps.map(p=>p.z)))+2;
+  const step=.50,width=Math.round((r-l)/step)+1,height=Math.round((b-t)/step)+1,delta=new Float32Array(width*height);
+  const existing=[coarse,refinement,neckRefinement,coneRefinement,apronRefinement,forumNorthRefinement,sanFernandoToeRefinement,ciudadelaEastApronRefinement,almenaraLowStripRefinement,dosMayoSouthRockRefinement,...supplemental].filter(Boolean);
+  for(let j=1;j<height-1;j++)for(let i=1;i<width-1;i++){
+   const x=l+i*step,z=t+j*step,lx=((x-frame.tx)*frame.d-(z-frame.tz)*frame.b)/det,lz=((z-frame.tz)*frame.a-(x-frame.tx)*frame.c)/det;
+   const baseline=heightAt(x,z)+existing.reduce((h,q)=>h+reliefGridDelta(q,x,z),0);
+   delta[j*width+i]=tres.grade(lx,lz,baseline)-baseline;
+  }
+  // Crop the zero border before queuing the render. Otherwise the source
+  // rectangle touches the main castle tile and resamples its western cells.
+  let ix=width,iz=height,ax=-1,az=-1;
+  for(let j=1;j<height-1;j++)for(let i=1;i<width-1;i++)if(delta[j*width+i]>.001){
+   ix=Math.min(ix,i);iz=Math.min(iz,j);ax=Math.max(ax,i);az=Math.max(az,j);
+  }
+  if(ax>=0){
+   ix=Math.max(0,ix-1);iz=Math.max(0,iz-1);ax=Math.min(width-1,ax+1);az=Math.min(height-1,az+1);
+   const tw=ax-ix+1,th=az-iz+1,trim=new Float32Array(tw*th);
+   for(let j=0;j<th;j++)trim.set(delta.subarray((iz+j)*width+ix,(iz+j)*width+ix+tw),j*tw);
+   tresCastelletsRefinement={bounds:[l+ix*step,t+iz*step,l+ax*step,t+az*step],width:tw,height:th,delta:trim};
+  }
+ }
+ return {cuts,triangleCuts,...coarse,...(tresCastelletsRefinement?{tresCastelletsRefinement}:{}),...(dosMayoSouthRockRefinement?{dosMayoSouthRockRefinement}:{}),...(almenaraLowStripRefinement?{almenaraLowStripRefinement}:{}),...(gravelRenderContact?{gravelRenderContact}:{}),...(ciudadelaEastApronRefinement?{ciudadelaEastApronRefinement}:{}),...(sanFernandoToeRefinement?{sanFernandoToeRefinement}:{}),...(supplemental.length?{supplemental}:{}),...(refinement?{refinement}:{}),...(neckRefinement?{neckRefinement}:{}),...(coneRefinement?{coneRefinement}:{}),...(apronRefinement?{apronRefinement}:{}),...(forumNorthRefinement?{forumNorthRefinement}:{})};
 }

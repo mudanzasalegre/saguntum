@@ -19,7 +19,9 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
   street_lamp:[.085,.085,5],lamp:[.085,.085,5],tree:[.17,.17,3],
   stop:[.05,.05,2.4],give_way:[.05,.05,2.4],traffic_signals:[.07,.07,2.55]};
 
-export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
+// Only existing mapped paths that cross the small Tres Castellets shelf.
+ const shelfPathIds=new Set(['523551304:15','1419384294:1','1419384294:2','1419384295:0','1419384295:1','1419384296:0']);
+ export function createNetwork({scene,index,heightAt,heritage,mobile=false,getPathContact}){
   const root=new T.Group(),streets=new T.Group(),green=new T.Group(),life=new T.Group();
   root.add(streets,green,life);scene.add(root);
   const surface=streetMaterial(),propsReady=streetFurniture(),dummy=new T.Object3D();
@@ -43,7 +45,18 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
     const palmeraTriangles=sector.id==='3_-1'?[]:null;
     const rigolaTriangles=sector.id==='3_-1'?[]:null;
     const pavers=sector.id==='3_-1'?{indices:[],uv:[]}:null;
-    draw(streetGeometry(data,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers),rg);draw(streetAreas(data.areas||[],heightAt),vg);
+    const shelf=sector.id==='3_-1'?data.roads.filter(road=>shelfPathIds.has(road.id)&&!road.deck&&road.kind==='path'):[];
+    const main=shelf.length?{...data,roads:data.roads.filter(road=>!shelf.includes(road))}:data;
+    draw(streetGeometry(main,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers),rg);draw(streetAreas(data.areas||[],heightAt),vg);
+    let shelfMesh=null,pathContact=null;
+    const setShelf=contact=>{
+      if(!shelf.length||(shelfMesh&&contact===pathContact))return;
+      if(shelfMesh){rg.remove(shelfMesh);shelfMesh.geometry.dispose();}
+      pathContact=contact;
+      shelfMesh=new T.Mesh(streetGeometry({roads:shelf},heightAt,null,null,null,null,contact),surface);
+      shelfMesh.name='Tres Castellets · senderos existentes';shelfMesh.userData.draped=!!contact;shelfMesh.receiveShadow=true;rg.add(shelfMesh);shadowRevision++;
+    };
+    setShelf(getPathContact?.()??null);
     let castell=null;
     if(pavers?.modern){
       const modern=new T.Mesh(pavers.modern,castellPavingMaterial(T)),legacy=new T.Mesh(pavers.legacy,surface);
@@ -88,7 +101,7 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
     });
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell};
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell};
   },tile=>{
     if(tile.castell){castellSurfaces.delete(tile.castell);tile.castell.modern.material.dispose();}
     rigolaEra.detach(tile.rearRigola);tile.rearRigola?.material.dispose();
@@ -225,7 +238,8 @@ export function createNetwork({scene,index,heightAt,heritage,mobile=false}){
       streets.visible=flags.streets;green.visible=flags.land;
       const visit=heritage?.stats.visit;
       const key=(heritage?.group.visible?'on/':'off/')+(heritage?.stats.loaded||[]).join(',')+'/'+(visit?.place||'')+'/'+(visit?.stop||'')+'/'+(visit?.mode||'');
-      for(const tile of stream.live.values())tile.refresh?.(x,z,budget,key);
+      const contact=getPathContact?.()??null;
+      for(const tile of stream.live.values()){tile.setShelf?.(contact);tile.refresh?.(x,z,budget,key);}
       const sources=night>.025&&flags.land&&alt<=125?Array.from(stream.live.values()).flatMap(tile=>tile.lamps||[]):[];
       localLights.update(sources,{x,z,range:alt,budget,night,enabled:flags.land,
         blocked:(px,pz)=>heritage?.isReplaced('',px,pz)||heritage?.ownsFurniture(px,pz)});

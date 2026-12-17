@@ -44,7 +44,7 @@ export function conservationGround({group,material,heightAt,bounds}){
  }
  hook(material,true,true);hook(overlay,false,true);
  hook(depth,true,false);hook(gradedDepth,false,false);
- let source=null,active=[],meshes=[],cutsNow=[],trianglesNow=[];
+ let source=null,active=[],meshes=[],cutsNow=[],trianglesNow=[],pathContact=null;
  function grade(x,z,includeRefinement=true){
   let delta=0;
   for(const r of active){const d=reliefDelta(r,x,z,includeRefinement);if(Math.abs(d)>Math.abs(delta))delta=d;}
@@ -60,7 +60,7 @@ export function conservationGround({group,material,heightAt,bounds}){
    uv[2*i]=(x-left)/(right-left);uv[2*i+1]=1-(z-top)/(bottom-top);
    if(row<h-1&&col<w-1)index.push(i,i+w,i+1,i+1,i+w,i+w+1);
   }
-  const patches=active.flatMap(q=>[q.refinement?.bounds,q.neckRefinement?.bounds,q.coneRefinement?.bounds,q.apronRefinement?.bounds,q.forumNorthRefinement?.bounds,q.sanFernandoToeRefinement?.bounds,q.ciudadelaEastApronRefinement?.bounds,q.almenaraLowStripRefinement?.bounds,q.dosMayoSouthRockRefinement?.bounds]).filter(q=>q&&q[0]<r&&q[2]>l&&q[1]<b&&q[3]>t);
+  const patches=active.flatMap(q=>[q.refinement?.bounds,q.neckRefinement?.bounds,q.coneRefinement?.bounds,q.apronRefinement?.bounds,q.forumNorthRefinement?.bounds,q.sanFernandoToeRefinement?.bounds,q.ciudadelaEastApronRefinement?.bounds,q.almenaraLowStripRefinement?.bounds,q.dosMayoSouthRockRefinement?.bounds,q.tresCastelletsRefinement?.bounds]).filter(q=>q&&q[0]<r&&q[2]>l&&q[1]<b&&q[3]>t);
   const contacts=active.map(q=>q.gravelRenderContact).filter(Boolean);
   const g=new T.BufferGeometry();
   if(patches.length||contacts.length){
@@ -124,16 +124,51 @@ export function conservationGround({group,material,heightAt,bounds}){
   const mesh=new T.Mesh(g,overlay);mesh.castShadow=mesh.receiveShadow=true;
   mesh.customDepthMaterial=gradedDepth;group.add(mesh);return mesh;
  }
+ // Small index over the actual drawn faces, built only for the corrected
+ // shelf. It lets the existing path ribbons follow the render, not the DEM.
+ function indexPathContact(patch){
+  const [l,t,r,b]=patch.bounds,size=1.5,columns=Math.ceil((r-l)/size)+1,buckets=new Map();
+  const cell=(x,z)=>Math.floor((z-t)/size)*columns+Math.floor((x-l)/size);
+  for(const mesh of meshes){
+   const {position:p}=mesh.geometry.attributes,ids=mesh.geometry.index.array,v=p.array;
+   for(let i=0;i<ids.length;i+=3){
+    const a=ids[i]*3,c=ids[i+1]*3,d=ids[i+2]*3,loX=Math.min(v[a],v[c],v[d]),hiX=Math.max(v[a],v[c],v[d]),
+     loZ=Math.min(v[a+2],v[c+2],v[d+2]),hiZ=Math.max(v[a+2],v[c+2],v[d+2]);
+    if(loX>r||hiX<l||loZ>b||hiZ<t)continue;
+    const den=(v[c+2]-v[d+2])*(v[a]-v[d])+(v[d]-v[c])*(v[a+2]-v[d+2]);
+    if(Math.abs(den)<1e-8)continue;
+    const f={v,a,c,d,den};
+    for(let row=Math.max(0,Math.floor((loZ-t)/size));row<=Math.floor((Math.min(b,hiZ)-t)/size);row++)
+     for(let col=Math.max(0,Math.floor((loX-l)/size));col<=Math.floor((Math.min(r,hiX)-l)/size);col++){
+      const n=row*columns+col;let faces=buckets.get(n);if(!faces)buckets.set(n,faces=[]);faces.push(f);
+     }
+   }
+  }
+  function weight(x,z){const u=Math.max(0,Math.min(1,reliefDelta(patch,x,z)/.28));return u*u*(3-2*u);}
+  function sample(x,z){
+   if(weight(x,z)===0)return null;
+   let y=null;
+   for(const {v,a,c,d,den} of buckets.get(cell(x,z))||[]){
+    const u=((v[c+2]-v[d+2])*(x-v[d])+(v[d]-v[c])*(z-v[d+2]))/den,
+     w=((v[d+2]-v[a+2])*(x-v[d])+(v[a]-v[d])*(z-v[d+2]))/den,k=1-u-w;
+    if(Math.min(u,w,k)>=-1e-7){const h=u*v[a+1]+w*v[c+1]+k*v[d+1];if(y===null||h>y)y=h;}
+   }
+   return y;
+  }
+  return {weight,sample};
+ }
  function update(){
   const next=source?.relief||[];
   if(next.length===active.length&&next.every((p,i)=>p===active[i]))return;
-  const sameGrades=next.length===active.length&&next.every((p,i)=>p.delta===active[i].delta&&p.refinement===active[i].refinement&&p.neckRefinement===active[i].neckRefinement&&p.coneRefinement===active[i].coneRefinement&&p.apronRefinement===active[i].apronRefinement&&p.forumNorthRefinement===active[i].forumNorthRefinement&&p.sanFernandoToeRefinement===active[i].sanFernandoToeRefinement&&p.ciudadelaEastApronRefinement===active[i].ciudadelaEastApronRefinement&&p.almenaraLowStripRefinement===active[i].almenaraLowStripRefinement&&p.dosMayoSouthRockRefinement===active[i].dosMayoSouthRockRefinement&&p.gravelRenderContact===active[i].gravelRenderContact);
+  const sameGrades=next.length===active.length&&next.every((p,i)=>p.delta===active[i].delta&&p.refinement===active[i].refinement&&p.neckRefinement===active[i].neckRefinement&&p.coneRefinement===active[i].coneRefinement&&p.apronRefinement===active[i].apronRefinement&&p.forumNorthRefinement===active[i].forumNorthRefinement&&p.sanFernandoToeRefinement===active[i].sanFernandoToeRefinement&&p.ciudadelaEastApronRefinement===active[i].ciudadelaEastApronRefinement&&p.almenaraLowStripRefinement===active[i].almenaraLowStripRefinement&&p.dosMayoSouthRockRefinement===active[i].dosMayoSouthRockRefinement&&p.tresCastelletsRefinement===active[i].tresCastelletsRefinement&&p.gravelRenderContact===active[i].gravelRenderContact);
   active=next;
-  const regions=joinRectangles(next.filter(p=>p.bounds).map(p=>p.bounds)),holes=next.flatMap(p=>p.cuts||[]),triangleHoles=next.flatMap(p=>p.triangleCuts||[]);
+  const regions=joinRectangles(next.flatMap(p=>[p.bounds,p.tresCastelletsRefinement?.bounds]).filter(Boolean)),holes=next.flatMap(p=>p.cuts||[]),triangleHoles=next.flatMap(p=>p.triangleCuts||[]);
   if(holes.length>maxCuts||triangleHoles.length>maxTriangles)throw new Error('Demasiadas ventanas arqueológicas simultáneas');
   if(!sameGrades){
    for(const mesh of meshes){mesh.removeFromParent();mesh.geometry.dispose();}
    meshes=regions.map(tile);
+   const patch=next.find(p=>p.tresCastelletsRefinement)?.tresCastelletsRefinement;
+   pathContact=patch?indexPathContact(patch):null;
    rectangles.forEach((v,i)=>regions[i]?v.fromArray(regions[i]):v.set(1,1,-1,-1));
   }
   holes.forEach((q,i)=>{cuts[i].set(q[0],q[1],q[2],q[3]);cross[i].set(q[4],q[5]);});
@@ -144,7 +179,7 @@ export function conservationGround({group,material,heightAt,bounds}){
  return {depth,setSource(value){
    if(source!==value)for(const mat of [material,overlay,depth,gradedDepth])value?.maskRoadMaterial?.(mat,true);
    source=value;update();
-  },update,grade,
+  },update,grade,getPathContact(){return pathContact;},
   canStand(x,z,onPublicDeck=false){return !cutsNow.some(([cx,cz,a,b,c,d])=>Math.abs((x-cx)*a+(z-cz)*b)<=1&&Math.abs((x-cx)*c+(z-cz)*d)<=1)&&(onPublicDeck||!trianglesNow.some(t=>insideTriangleCut(t,x,z)));}
  };
 }
