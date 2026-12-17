@@ -933,6 +933,9 @@ async function buildRegion(region,ids,place){
  const scar=(await import('./castle-ciudadela-outer-scarp.js')).createCiudadelaOuterScarp(project);
  const precedingWestMesh=westOverlay.postMesh;
  westOverlay.postMesh=(geometry,heightAt)=>refineFosoTerrain(geometry,precedingWestMesh(geometry,heightAt),{...scar,meshStep:.26});
+ const insideApron=(await import('./castle-ciudadela-inside-apron.js')).createCiudadelaInsideApron(project);
+ const preInsideApron=westOverlay.postMesh;
+ westOverlay.postMesh=(geometry,heightAt)=>refineFosoTerrain(geometry,preInsideApron(geometry,heightAt),{...insideApron,meshStep:.26});
  const westLocalGrade=(x,z,y)=>outerToe.grade(x,z,shoulder.grade(x,z,bench.grade(x,z,monuments.castleNeck.grade(x,z,y))));
  const saguntoGround=(x,z)=>{const raw=monuments.surfaceHeight(x,z,extended.heightAt(x,z));return archaeology.sites['forum-plaza']?.surfaceHeight?.(x,z,raw)??raw;};
  urban=createUrbanSurface({data:urbanData,project,heightAt:saguntoGround,patches:[...sacred.patches,...civic.patches,...archaeology.patches],exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||[])],openPassageIds:new Set([...(landmarks.juderia.osmIds||[]).map(s=>s.split('/')[1]),...(landmarks.juderia.secondaryGates||[]).map(s=>String(s.id))]),collisionPolygons:landmarkData.sites.filter(s=>s.id!=='juderia'&&s.footprint.length>=3).map(s=>s.footprint.map(c=>project(...c)))});

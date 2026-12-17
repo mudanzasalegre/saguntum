@@ -144,8 +144,7 @@ export function conservationGround({group,material,heightAt,bounds}){
     return Math.max(raw,sample(x,z));
    });
   }
-  for(const p of active){
-   const q=p.ciudadelaOuterScarp;
+  for(const p of active)for(const q of [p.ciudadelaOuterScarp,p.ciudadelaInsideApron]){
    if(!q)continue;
    const a=q.detail;
    const detail={minX:Math.max(l,a.minX),maxX:Math.min(r,a.maxX),minZ:Math.max(t,a.minZ),maxZ:Math.min(b,a.maxZ)};
@@ -225,7 +224,7 @@ export function conservationGround({group,material,heightAt,bounds}){
  function update(){
   const next=source?.relief||[];
   if(next.length===active.length&&next.every((p,i)=>p===active[i]))return;
-  const sameGrades=next.length===active.length&&next.every((p,i)=>p.delta===active[i].delta&&p.refinement===active[i].refinement&&p.neckRefinement===active[i].neckRefinement&&p.coneRefinement===active[i].coneRefinement&&p.apronRefinement===active[i].apronRefinement&&p.forumNorthRefinement===active[i].forumNorthRefinement&&p.sanFernandoToeRefinement===active[i].sanFernandoToeRefinement&&p.ciudadelaEastApronRefinement===active[i].ciudadelaEastApronRefinement&&p.almenaraLowStripRefinement===active[i].almenaraLowStripRefinement&&p.dosMayoSouthRockRefinement===active[i].dosMayoSouthRockRefinement&&p.tresCastelletsRefinement===active[i].tresCastelletsRefinement&&p.tresCastelletsLowerRefinement===active[i].tresCastelletsLowerRefinement&&p.gravelRenderContact===active[i].gravelRenderContact&&p.dosMayoQuarryBench===active[i].dosMayoQuarryBench&&p.ciudadelaOuterScarp===active[i].ciudadelaOuterScarp);
+  const sameGrades=next.length===active.length&&next.every((p,i)=>p.delta===active[i].delta&&p.refinement===active[i].refinement&&p.neckRefinement===active[i].neckRefinement&&p.coneRefinement===active[i].coneRefinement&&p.apronRefinement===active[i].apronRefinement&&p.forumNorthRefinement===active[i].forumNorthRefinement&&p.sanFernandoToeRefinement===active[i].sanFernandoToeRefinement&&p.ciudadelaEastApronRefinement===active[i].ciudadelaEastApronRefinement&&p.almenaraLowStripRefinement===active[i].almenaraLowStripRefinement&&p.dosMayoSouthRockRefinement===active[i].dosMayoSouthRockRefinement&&p.tresCastelletsRefinement===active[i].tresCastelletsRefinement&&p.tresCastelletsLowerRefinement===active[i].tresCastelletsLowerRefinement&&p.gravelRenderContact===active[i].gravelRenderContact&&p.dosMayoQuarryBench===active[i].dosMayoQuarryBench&&p.ciudadelaOuterScarp===active[i].ciudadelaOuterScarp&&p.ciudadelaInsideApron===active[i].ciudadelaInsideApron);
   active=next;
   const regions=joinRectangles(next.flatMap(p=>[p.bounds,p.tresCastelletsRefinement?.bounds,p.tresCastelletsLowerRefinement?.bounds]).filter(Boolean)),holes=next.flatMap(p=>p.cuts||[]),triangleHoles=next.flatMap(p=>p.triangleCuts||[]);
   if(holes.length>maxCuts||triangleHoles.length>maxTriangles)throw new Error('Demasiadas ventanas arqueológicas simultáneas');
