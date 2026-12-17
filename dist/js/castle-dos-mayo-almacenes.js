@@ -91,9 +91,37 @@ export function buildDosMayoStores({batch,keyFor,project,heightAt,qa={},detail='
     put('east-masonry',.79,normal,at(u,datum(u),wallNear),at(u,g(u,-6.8)-.12,-6.8),at(u,g(u,-6.8)+.06,-6.8),at(u,top,wallNear));
   }
   const cover=(u,v)=>v===0?top+.055:g(u,v)+.035;
+  // ICV 2025, five cross-sections over the exposed top: a paler strip is
+  // continuous at 1.5–3 m behind the façade. It is not a new walkable path.
+  // Partition the original triangles in-plane, so the existing profile
+  // and all contacts with the masonry and ground stay exactly as they are.
+  const breaks=[0,1.00,1.12,1.24,1.36,1.48,1.60,3.00,3.12,3.24,3.36,3.48,3.60,3.72,3.84,6.8];
+  const smooth=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
+  function clip(poly,z,keepAbove){
+    const out=[];
+    const inBand=k=>keepAbove?k.d>=z:k.d<=z;
+    for(let i=0;i<poly.length;i++){
+      const a=poly[i],b=poly[(i+1)%poly.length],one=inBand(a),two=inBand(b);
+      if(one)out.push(a);
+      if(one!==two){const w=(z-a.d)/(b.d-a.d);out.push({d:z,p:a.p.map((p,i)=>mix(p,b.p[i],w))});}
+    }
+    return out;
+  }
+  function finish(triangle){
+    for(let j=1;j<breaks.length;j++){
+      const lo=breaks[j-1],hi=breaks[j],poly=clip(clip(triangle,lo,true),hi,false);
+      if(poly.length<3)continue;
+      const d=(lo+hi)*.5,tint=.96+.27*smooth((d-1.0)/.60)*smooth((3.84-d)/.84);
+      const positions=[];
+      for(let k=1;k+1<poly.length;k++)positions.push(...poly[0].p,...poly[k].p,...poly[k+1].p);
+      batch.raw(key('east-earth'),positions,tint);
+    }
+  }
+  const coverPoint=(u,d)=>({d,p:at(u,cover(u,-d),-d)});
   for(let i=0;i<Math.ceil(length/1.6);i++){
     const c=Math.ceil(length/1.6),u=length*i/c,v=length*(i+1)/c;
-    put('east-earth',.96,up,at(u,cover(u,0),0),at(v,cover(v,0),0),at(v,cover(v,-6.8),-6.8),at(u,cover(u,-6.8),-6.8));
+    const a=coverPoint(u,0),b=coverPoint(v,0),c0=coverPoint(v,6.8),d=coverPoint(u,6.8);
+    finish([a,b,c0]);finish([a,c0,d]);
   }
   qa.dosMayoStores={length,top,openingCount:cells.length,lintels:{count:cells.length,projectionM:.12,bearingM:.14,interpretive:true},relativeFloor:cells.map(c=>c.base),baseline,soffit,upper,high,interpretiveReveals:true,lining:DOS_MAYO_LININGS,walkingSurface:false};
   return qa.dosMayoStores;
