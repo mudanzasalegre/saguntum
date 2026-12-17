@@ -28,6 +28,8 @@ El [panel n.º 9 que se ve en la ruta exterior](https://s1.wklcdn.com/image_203/
 
 [Ortofoto PNOA del IGN](https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:25830&BBOX=733072,4395230,733232,4395350&WIDTH=960&HEIGHT=720&FORMAT=image%2Fjpeg), CC BY 4.0, recorte anotado en ETRS89 huso 30. El servicio no fecha este resultado concreto. Referencia de posición del panel: [OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright). Las fotografías se enlazan, sin incorporarlas al repositorio.
 
+Para comparar las dos marcas y las trazas de camino sin confundirlas con la cubierta, véase [la comprobación de las dos bocas exteriores](visita16-sant-jordi-bocas-exteriores.md).
+
 ## Fotografías de la ladera publicadas en febrero de 2018
 
 El [reportaje exterior de Murbiter del 3 de febrero de 2018](https://castillodesagunto.blogspot.com/2018/02/un-paseo-por-la-ladera-sureste-de-la.html) distingue encuentros de roca y fábrica, una cavidad con revestimiento y un antiguo vano exterior. Son referencias de campo de una misma jornada, no una sección de la obra de 2002–2006:
