@@ -55,6 +55,21 @@ const CUTOVER=new Set([
   '-0.2820573,39.6765798>-0.2820023,39.6765968'
 ]);
 
+// Locate the same replaced segments in the streamed OSM tile geometry.
+// Endpoints can be rounded to decimetres or clipped at a tile border;
+// both must still lie on one of the source spans already replaced above.
+export function makeDosMayoNetworkCut(project){
+  const spans=[...CUTOVER].map(key=>key.split('>').map(p=>project(...p.split(',').map(Number))));
+  const near=(p,a,b)=>{
+    const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz;
+    const t=l?Math.max(0,Math.min(1,((p[0]-a.x)*dx+(p[1]-a.z)*dz)/l)):0;
+    return (p[0]-a.x-dx*t)**2+(p[1]-a.z-dz*t)**2<=.11**2;
+  };
+  return (road,a,b)=>road.osm===180732348&&/^180732348:[012]$/.test(road.id)&&
+    road.kind==='path'&&road.foot===true&&!road.offset&&!road.deck&&!road.bridge&&!road.tunnel&&
+    spans.some(([p,q])=>near(a,p,q)&&near(b,p,q));
+}
+
 function projectedRibbon(src,width){
   const unit=src.slice(1).map((b,i)=>side(src[i],b));
   if(unit.some(f=>!Number.isFinite(f.l)||f.l<.1))return null;

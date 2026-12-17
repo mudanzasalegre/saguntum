@@ -33,6 +33,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
   const sectors=new MetricGrid(index.tileSize||1000);
   for(const sector of index.tiles)indexBounds(sectors,sector,sector.bounds);
 
+  const hasDosMayoGravel=()=>heritage?.group.visible&&heritage.stats.levels?.castle==='patrimonial';
   let shadowRevision=0;
   const rigolaEra=createTheatreRigolaEra(),castellSurfaces=new Set();
   const stream=new SectorStream(index.tiles,async sector=>{
@@ -40,14 +41,23 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     const rg=new T.Group(),vg=new T.Group(),solids=new MetricGrid(12),decks=new MetricGrid(16),publicWays=new MetricGrid(48),lamps=[];
     const draw=(geometry,parent)=>{
       if(!geometry.index.count){geometry.dispose();return;}
-      const mesh=new T.Mesh(geometry,surface);mesh.receiveShadow=true;parent.add(mesh);
+      const mesh=new T.Mesh(geometry,surface);mesh.receiveShadow=true;parent.add(mesh);return mesh;
     };
     const palmeraTriangles=sector.id==='3_-1'?[]:null;
     const rigolaTriangles=sector.id==='3_-1'?[]:null;
     const pavers=sector.id==='3_-1'?{indices:[],uv:[]}:null;
     const shelf=sector.id==='3_-1'?data.roads.filter(road=>shelfPathIds.has(road.id)&&!road.deck&&road.kind==='path'):[];
     const main=shelf.length?{...data,roads:data.roads.filter(road=>!shelf.includes(road))}:data;
-    draw(streetGeometry(main,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers),rg);draw(streetAreas(data.areas||[],heightAt),vg);
+    // Keep the coarse loop at territorial distance; at visit detail it
+    // must not paint the old surveyed-away lines over the newer gravel.
+    const westGravel=/^[23]_-1$/.test(sector.id)?{indices:new Set()}:null;
+    draw(streetGeometry(main,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers,null,westGravel),rg);
+    const westDuplicates=westGravel?.geometry&&draw(westGravel.geometry,rg);
+    if(westDuplicates){
+      westDuplicates.name='Dos de Mayo · senda territorial de reserva';
+      westDuplicates.visible=!hasDosMayoGravel();
+    }
+    draw(streetAreas(data.areas||[],heightAt),vg);
     let shelfMesh=null,pathContact=null;
     const setShelf=contact=>{
       if(!shelf.length||(shelfMesh&&contact===pathContact))return;
@@ -101,7 +111,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
     });
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell};
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell};
   },tile=>{
     if(tile.castell){castellSurfaces.delete(tile.castell);tile.castell.modern.material.dispose();}
     rigolaEra.detach(tile.rearRigola);tile.rearRigola?.material.dispose();
@@ -239,7 +249,11 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       const visit=heritage?.stats.visit;
       const key=(heritage?.group.visible?'on/':'off/')+(heritage?.stats.loaded||[]).join(',')+'/'+(visit?.place||'')+'/'+(visit?.stop||'')+'/'+(visit?.mode||'');
       const contact=getPathContact?.()??null;
-      for(const tile of stream.live.values()){tile.setShelf?.(contact);tile.refresh?.(x,z,budget,key);}
+      const coveredWest=hasDosMayoGravel();
+      for(const tile of stream.live.values()){
+        tile.setShelf?.(contact);tile.refresh?.(x,z,budget,key);
+        if(tile.westDuplicates)tile.westDuplicates.visible=!coveredWest;
+      }
       const sources=night>.025&&flags.land&&alt<=125?Array.from(stream.live.values()).flatMap(tile=>tile.lamps||[]):[];
       localLights.update(sources,{x,z,range:alt,budget,night,enabled:flags.land,
         blocked:(px,pz)=>heritage?.isReplaced('',px,pz)||heritage?.ownsFurniture(px,pz)});

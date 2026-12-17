@@ -16,4 +16,4 @@ La capa de red del Simulador lleva una banda genérica para el [camino OSM 18073
 
 ![Vista a pie desde poniente, con la capa de calles activa y oculta](visita16-dos-mayo-recorrido-diagnostico.webp)
 
-**La banda oscura sigue apareciendo con la capa de calles oculta** en la prueba del Simulador. Por tanto, no se retiran esos cuatro tramos: no resolvería de forma demostrada el problema que se ve. El siguiente paso es identificar qué malla o acabado produce los píxeles oscuros y contrastar sus bordes con el firme visible. Por ahora no cambian el modelo, la muralla, el recorrido ni el Site.
+En esta primera prueba la banda oscura pareció persistir al ocultar las calles. [La comprobación posterior por puntos de pantalla](visita16-dos-mayo-gravilla-banda-duplicada.md) encontró el motivo: el visor volvía a mostrar el grupo en cada fotograma. Al aislar el objeto que realmente interceptaba los rayos, desapareció la cinta. La vista de arriba se conserva como registro del primer ensayo, no como prueba de que el origen fuera otro material.

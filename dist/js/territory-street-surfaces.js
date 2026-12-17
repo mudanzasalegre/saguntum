@@ -1,3 +1,4 @@
+import {makeDosMayoNetworkCut} from './castle-dos-mayo-recorrido.js';
 import {isSantJordiRimPath,santJordiRimPathMasks,santJordiNearMasks,clipSantJordiRimPath} from './castle-sant-jordi-brocles.js';
 import {castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV} from './theatre-castell-paving.js';
 import {palePalanciaRamp} from './sagunto-palancia-ramp.js';
@@ -13,6 +14,7 @@ import {project} from './territory-coordinates.js';
 import {createTheatreRigola} from './theatre-road-rigola.js';
 import {EAST_CONTEXT_PATH_ANCHOR,eastContextPathWeight,drapeEastContextTriangle} from './castle-east-paths.js';
 
+const dosMayoNetworkCut=makeDosMayoNetworkCut(project);
 const folder=new URL('../assets/materials/streets/',import.meta.url);
 const metres=[4.04,2.24,2,1.8,2.5,2.25,2,2.48];
 // Metres from the road-facing edge, then height above the ground. The
@@ -179,14 +181,14 @@ export function isTheatreInteriorReference(road){
    road.points?.length>=2&&road.points.every(([x,z])=>Math.hypot(x-caveaStreetOrigin.x,z-caveaStreetOrigin.z)<36);
 }
 
-export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigolaTriangles=null,castellPaving=null,pathContact=null){
+export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigolaTriangles=null,castellPaving=null,pathContact=null,westGravel=null){
   const rigola=rigolaTriangles?createTheatreRigola(project):null;
   const pos=[],uv=[],profiles=[],idx=[],castellIndices=new Set();
   const castellAxes=castellPaving?castellPavingAxes(project):null;
   const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR),santJordiMasks=santJordiRimPathMasks(project);
   function ribbon(f){
     const points=f.points;if(!points||points.length<2)return;
-    const line=[],width=f.width||4,[slot,style]=profile(f),sidewalk=Boolean(f.offset);
+    const line=[],westRows=westGravel&&f.osm===180732348?new Set():null,width=f.width||4,[slot,style]=profile(f),sidewalk=Boolean(f.offset);
     for(let i=0;i+1<points.length;i++){
       const [x,z]=points[i],dx=points[i+1][0]-x,dz=points[i+1][1]-z;
       if(Math.abs(dx)+Math.abs(dz)<.01)continue;
@@ -204,7 +206,11 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
         x===3012.8&&z===-495.2&&points[i+1][0]===3000&&points[i+1][1]===-500.8;
       const step=fine&&(slope>.09||bend>.18)?2:fine||sendaContact?4:8;
       const n=Math.max(1,Math.ceil(length/step));
-      for(let j=0;j<n;j++)line.push([x+dx*j/n,z+dz*j/n,f.deck?T.MathUtils.lerp(f.deck[i],f.deck[i+1],j/n):null]);
+      const westDuplicate=westRows&&dosMayoNetworkCut(f,points[i],points[i+1]);
+      for(let j=0;j<n;j++){
+        if(westDuplicate)westRows.add(line.length);
+        line.push([x+dx*j/n,z+dz*j/n,f.deck?T.MathUtils.lerp(f.deck[i],f.deck[i+1],j/n):null]);
+      }
     }
     line.push([...points.at(-1),f.deck?.at(-1)]);if(line.length<2)return;
     let length=0;
@@ -237,6 +243,7 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
       }
       if(i)for(let k=0;k+1<columns;k++){
         const a=first+(i-1)*columns+k,b=a+columns;
+        if(westRows?.has(i-1))for(let j=0;j<6;j++)westGravel.indices.add(idx.length+j);
         if(sidewalk&&f.offset<0)idx.push(a,b,a+1,b,b+1,a+1);else idx.push(a,a+1,b,b,a+1,b+1);
       }
     }
@@ -338,8 +345,15 @@ export function streetGeometry(data,heightAt,fronts,palmeraTriangles=null,rigola
     castellPaving.modern=new T.BufferGeometry();
     for(const name of ['position','normal'])castellPaving.modern.setAttribute(name,castellPaving.legacy.getAttribute(name).clone());
     castellPaving.modern.setAttribute('uv',new T.Float32BufferAttribute(castellPaving.uv,2));
-    result.setIndex(idx.filter((_,i)=>!castellIndices.has(i)));
   }
+  if(westGravel?.indices.size){
+    const duplicate=new T.BufferGeometry();
+    for(const [name,attribute] of Object.entries(result.attributes))duplicate.setAttribute(name,attribute);
+    duplicate.setIndex(idx.filter((_,i)=>westGravel.indices.has(i)));
+    westGravel.geometry=duplicate;
+  }
+  if(castellIndices.size||westGravel?.indices.size)
+    result.setIndex(idx.filter((_,i)=>!castellIndices.has(i)&&!westGravel?.indices.has(i)));
   return result;
 }
 
