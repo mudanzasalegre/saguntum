@@ -14,3 +14,5 @@ Esta ficha separa el levantamiento histórico, las campañas de obra y el expedi
 | [Ficha permanente IPCE PI 1502-2 / PI 1503-1](https://catalogos.cultura.gob.es/opac/permalink/1@oai_albadoc_com_albala7_22371), **2008–2011** | Registra los tres sectores de muralla. Es la pista separada para las ortofotos de paramentos y el lienzo sureste de Dos de Mayo. | La fecha de archivo no equivale a la de recepción de obra; el catálogo no trae la planimetría de cada paño. |
 
 La prueba que permitiría abrir o mostrar el interior sería una sección o fotografía que registre la cubierta de E733196/N4395299 y las escaleras del mismo recinto, o un plano con referencias que las sitúe en uno u otro lado del baluarte. Mientras falte, se mantiene el modelo exterior: puerta de servicio, cubierta y rampas como piezas distintas. No se han publicado ni incorporado reproducciones de las láminas ni se ha modificado la geometría.
+
+La [comparación con las postales de Roisin](visita16-ciudadela-foso-postal-bateria.md) aporta una distinción adicional: el saliente curvo que la postal asocia a la batería de San Jorge se reconoce junto al foso de Ciudadela, no debajo de la cubierta sur.
