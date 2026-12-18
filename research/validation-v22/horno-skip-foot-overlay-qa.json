@@ -1,0 +1,307 @@
+{
+  "bboxEPSG25830": [
+    738492,
+    4393055,
+    738520,
+    4393082
+  ],
+  "mapSize": [
+    560,
+    540
+  ],
+  "note": "Manual outline tracing of the fixed enclosure; sample spacing of WMS request is not imagery accuracy. The four lower CAD rail projections are not the surveyed rails. No geometry has changed.",
+  "projectedEnclosureTraces": {
+    "icv-2025": {
+      "imageCornersPx": [
+        [
+          156,
+          216
+        ],
+        [
+          274,
+          272
+        ],
+        [
+          231,
+          354
+        ],
+        [
+          113,
+          288
+        ]
+      ],
+      "cornersUtm": [
+        [
+          738499.8,
+          4393071.2
+        ],
+        [
+          738505.7,
+          4393068.4
+        ],
+        [
+          738503.55,
+          4393064.3
+        ],
+        [
+          738497.65,
+          4393067.6
+        ]
+      ],
+      "centerUtm": [
+        738501.675,
+        4393067.875
+      ],
+      "sizeRead": [
+        {
+          "m": 6.531,
+          "gridBearing": 115.39
+        },
+        {
+          "m": 4.63,
+          "gridBearing": 207.67
+        },
+        {
+          "m": 6.76,
+          "gridBearing": 299.22
+        },
+        {
+          "m": 4.193,
+          "gridBearing": 30.85
+        }
+      ],
+      "centerToModeledStartM": 4.072,
+      "centerPerpendicularDistanceToModeledAxisM": 3.399
+    },
+    "pnoa-2024": {
+      "imageCornersPx": [
+        [
+          157,
+          211
+        ],
+        [
+          275,
+          271
+        ],
+        [
+          231,
+          350
+        ],
+        [
+          113,
+          291
+        ]
+      ],
+      "cornersUtm": [
+        [
+          738499.85,
+          4393071.45
+        ],
+        [
+          738505.75,
+          4393068.45
+        ],
+        [
+          738503.55,
+          4393064.5
+        ],
+        [
+          738497.65,
+          4393067.45
+        ]
+      ],
+      "centerUtm": [
+        738501.7,
+        4393067.9625
+      ],
+      "sizeRead": [
+        {
+          "m": 6.619,
+          "gridBearing": 116.95
+        },
+        {
+          "m": 4.521,
+          "gridBearing": 209.12
+        },
+        {
+          "m": 6.596,
+          "gridBearing": 296.57
+        },
+        {
+          "m": 4.565,
+          "gridBearing": 28.81
+        }
+      ],
+      "centerToModeledStartM": 4.009,
+      "centerPerpendicularDistanceToModeledAxisM": 3.31
+    },
+    "pnoa-2021": {
+      "imageCornersPx": [
+        [
+          151,
+          212
+        ],
+        [
+          266,
+          270
+        ],
+        [
+          220,
+          348
+        ],
+        [
+          106,
+          291
+        ]
+      ],
+      "cornersUtm": [
+        [
+          738499.55,
+          4393071.4
+        ],
+        [
+          738505.3,
+          4393068.5
+        ],
+        [
+          738503.0,
+          4393064.6
+        ],
+        [
+          738497.3,
+          4393067.45
+        ]
+      ],
+      "centerUtm": [
+        738501.2875000001,
+        4393067.9875
+      ],
+      "sizeRead": [
+        {
+          "m": 6.44,
+          "gridBearing": 116.76
+        },
+        {
+          "m": 4.528,
+          "gridBearing": 210.53
+        },
+        {
+          "m": 6.373,
+          "gridBearing": 296.57
+        },
+        {
+          "m": 4.546,
+          "gridBearing": 29.67
+        }
+      ],
+      "centerToModeledStartM": 4.368,
+      "centerPerpendicularDistanceToModeledAxisM": 3.483
+    }
+  },
+  "firstSevenMetresOfExistingRails": [
+    {
+      "modelRailZ": 0,
+      "axis": true,
+      "first7MetresUtm": [
+        [
+          738505.25430902,
+          4393069.81647323
+        ],
+        [
+          738499.074639597,
+          4393073.11852928
+        ]
+      ],
+      "withinTraceIntervalsM": {
+        "icv-2025": null,
+        "pnoa-2024": null,
+        "pnoa-2021": null
+      }
+    },
+    {
+      "modelRailZ": -1.46,
+      "axis": false,
+      "first7MetresUtm": [
+        [
+          738504.562253958,
+          4393068.53296369
+        ],
+        [
+          738498.382583991,
+          4393071.83502032
+        ]
+      ],
+      "withinTraceIntervalsM": {
+        "icv-2025": [
+          0.0,
+          5.462
+        ],
+        "pnoa-2024": [
+          0.0,
+          5.535
+        ],
+        "pnoa-2021": [
+          0.0,
+          5.776
+        ]
+      }
+    },
+    {
+      "modelRailZ": -0.64,
+      "axis": false,
+      "first7MetresUtm": [
+        [
+          738504.950942492,
+          4393069.25383892
+        ],
+        [
+          738498.771272793,
+          4393072.55589523
+        ]
+      ],
+      "withinTraceIntervalsM": {
+        "icv-2025": null,
+        "pnoa-2024": null,
+        "pnoa-2021": null
+      }
+    },
+    {
+      "modelRailZ": 0.64,
+      "axis": false,
+      "first7MetresUtm": [
+        [
+          738505.5576755,
+          4393070.37910755
+        ],
+        [
+          738499.37800644,
+          4393073.68116334
+        ]
+      ],
+      "withinTraceIntervalsM": {
+        "icv-2025": null,
+        "pnoa-2024": null,
+        "pnoa-2021": null
+      }
+    },
+    {
+      "modelRailZ": 1.46,
+      "axis": false,
+      "first7MetresUtm": [
+        [
+          738505.946363837,
+          4393071.09998273
+        ],
+        [
+          738499.766695045,
+          4393074.4020382
+        ]
+      ],
+      "withinTraceIntervalsM": {
+        "icv-2025": null,
+        "pnoa-2024": null,
+        "pnoa-2021": null
+      }
+    }
+  ]
+}

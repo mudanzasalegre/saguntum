@@ -1738,7 +1738,7 @@
         }
       ],
       "lookFor": "Las dos vías y la estructura triangular llevan al tragante. La cabina azul con malla es un añadido y no un carro histórico para el mineral.",
-      "modelNote": "La cabina queda inmóvil en una posición de lectura; el paso de la malla, las cotas y el recorrido son aproximados. La instalación de 2015 no acredita que el ascensor funcione hoy ni que se pueda subir.",
+      "modelNote": "La cabina queda inmóvil en una posición de lectura y su malla es aproximada. El cierre fijo se ve en las fotos, pero todavía no se ha ajustado su encuentro con las guías en la maqueta. La instalación de 2015 no acredita que el ascensor funcione hoy ni que se pueda subir.",
       "sourceIds": [
         "ha-folleto",
         "ha-fundacio",
@@ -1801,8 +1801,8 @@
             "kind": "documentary",
             "dateLabel": "2 de junio de 2023",
             "author": "19Tarrestnom65",
-            "alt": "El pabellón angular de acceso delante de la estructura metálica inclinada.",
-            "caption": "El pabellón de visitantes pertenece a la rehabilitación. Su cuerpo inclinado no debe confundirse con un elemento de carga del horno.",
+            "alt": "Cerramiento fijo de metal al pie del plano inclinado: su frente tiene malla cuadriculada junto a un paño triangular de chapa.",
+            "caption": "Es el cierre fijo del pie de la rampa de carga. No es el pabellón audiovisual, ni la cabina azul que subía por las guías.",
             "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_16.jpg",
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -1818,7 +1818,7 @@
           {
             "label": "La cabina azul con malla durante el montaje de 2015",
             "url": "https://aytosagunto.es/media/yn3lxat4/56-ascensor.jpg",
-            "note": "Ayuntamiento de Sagunto · vista exterior del 12 de junio; se distinguen el cuerpo azul, la malla y la cubierta."
+            "note": "Ayuntamiento de Sagunto · vista exterior del 12 de junio desde otro ángulo distinto de la foto de 2023: el cierre al pie y la cabina azul elevada se ven como piezas distintas."
           },
           {
             "label": "Vista de la malla y la cubierta desde dentro",
@@ -1926,8 +1926,8 @@
             "kind": "documentary",
             "dateLabel": "2 de junio de 2023",
             "author": "19Tarrestnom65",
-            "alt": "El pabellón angular de acceso delante de la estructura metálica inclinada.",
-            "caption": "El pabellón de visitantes pertenece a la rehabilitación. Su cuerpo inclinado no debe confundirse con un elemento de carga del horno.",
+            "alt": "Cerramiento fijo de metal al pie del plano inclinado: su frente tiene malla cuadriculada junto a un paño triangular de chapa.",
+            "caption": "Es el cierre fijo del pie de la rampa de carga. No es el pabellón audiovisual, ni la cabina azul que subía por las guías.",
             "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_16.jpg",
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
