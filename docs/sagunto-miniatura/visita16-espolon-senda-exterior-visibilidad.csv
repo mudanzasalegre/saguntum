@@ -1,0 +1,109 @@
+visor,indice_gpx_0,estacion_m,este_utm30,norte_utm30,objetivo,terreno_modelo_m,ojo_agl_m,distancia_3d_m,primer_impacto_restante_m,malla,holgura_minima_relieve_m,diagnostico
+Atlas progresivo,40,447.79,733131.73,4395454.242,merlon,123.332,1.25,128.464,0.362,Castillo · merlones · stone,-1.788,relieve
+Atlas progresivo,40,447.79,733131.73,4395454.242,merlon,123.332,1.65,128.335,0.362,Castillo · merlones · stone,-1.501,relieve
+Atlas progresivo,40,447.79,733131.73,4395454.242,merlon,123.332,2.05,128.208,0.361,Castillo · merlones · stone,-1.214,relieve
+Atlas progresivo,40,447.79,733131.73,4395454.242,entrantes,123.332,1.25,75.994,10.544,Castillo · ciudadela-junta-exterior-paso · stone,-0.915,relieve
+Atlas progresivo,40,447.79,733131.73,4395454.242,entrantes,123.332,1.65,75.774,10.512,Castillo · ciudadela-junta-exterior-paso · stone,-0.856,relieve
+Atlas progresivo,40,447.79,733131.73,4395454.242,entrantes,123.332,2.05,75.556,10.48,Castillo · ciudadela-junta-exterior-paso · stone,-0.799,relieve
+Atlas progresivo,48,532.48,733064.142,4395474.638,merlon,127.556,1.25,68.581,0.537,Castillo · merlones · stone,1.208,alcanza el remate
+Atlas progresivo,48,532.48,733064.142,4395474.638,merlon,127.556,1.65,68.365,0.535,Castillo · merlones · stone,1.579,alcanza el remate
+Atlas progresivo,48,532.48,733064.142,4395474.638,merlon,127.556,2.05,68.151,0.533,Castillo · merlones · stone,1.949,alcanza el remate
+Atlas progresivo,48,532.48,733064.142,4395474.638,entrantes,127.556,1.25,98.832,0.836,Castillo · muralla-exterior · stone,-2.248,relieve
+Atlas progresivo,48,532.48,733064.142,4395474.638,entrantes,127.556,1.65,98.681,0.835,Castillo · muralla-exterior · stone,-1.904,relieve
+Atlas progresivo,48,532.48,733064.142,4395474.638,entrantes,127.556,2.05,98.53,0.833,Castillo · muralla-exterior · stone,-1.561,relieve
+Atlas progresivo,49,555.24,733041.43,4395476.055,merlon,129.336,1.25,51.914,0.872,Castillo · merlones · stone,1.41,alcanza el remate
+Atlas progresivo,49,555.24,733041.43,4395476.055,merlon,129.336,1.65,51.642,0.868,Castillo · merlones · stone,1.803,alcanza el remate
+Atlas progresivo,49,555.24,733041.43,4395476.055,merlon,129.336,2.05,51.372,0.863,Castillo · merlones · stone,2.196,alcanza el remate
+Atlas progresivo,49,555.24,733041.43,4395476.055,entrantes,129.336,1.25,111.437,0.825,Castillo · muralla-exterior · stone,-2.932,relieve
+Atlas progresivo,49,555.24,733041.43,4395476.055,entrantes,129.336,1.65,111.309,0.823,Castillo · muralla-exterior · stone,-2.596,relieve
+Atlas progresivo,49,555.24,733041.43,4395476.055,entrantes,129.336,2.05,111.183,0.822,Castillo · muralla-exterior · stone,-2.261,relieve
+Atlas progresivo,50,565.43,733033.182,4395482.035,merlon,128.61,1.25,50.906,0.986,Castillo · merlones · stone,1.508,alcanza el remate
+Atlas progresivo,50,565.43,733033.182,4395482.035,merlon,128.61,1.65,50.623,0.98,Castillo · merlones · stone,1.902,alcanza el remate
+Atlas progresivo,50,565.43,733033.182,4395482.035,merlon,128.61,2.05,50.341,0.975,Castillo · merlones · stone,2.295,alcanza el remate
+Atlas progresivo,50,565.43,733033.182,4395482.035,entrantes,128.61,1.25,121.073,0.82,Castillo · muralla-exterior · stone,-1.828,relieve
+Atlas progresivo,50,565.43,733033.182,4395482.035,entrantes,128.61,1.65,120.953,0.818,Castillo · muralla-exterior · stone,-1.513,relieve
+Atlas progresivo,50,565.43,733033.182,4395482.035,entrantes,128.61,2.05,120.834,0.817,Castillo · muralla-exterior · stone,-1.197,relieve
+Atlas progresivo,51,578.24,733022.167,4395488.584,merlon,130.362,1.25,49.839,0.584,Castillo · merlones · stone,1.524,alcanza el remate
+Atlas progresivo,51,578.24,733022.167,4395488.584,merlon,130.362,1.65,49.564,0.58,Castillo · merlones · stone,1.917,alcanza el remate
+Atlas progresivo,51,578.24,733022.167,4395488.584,merlon,130.362,2.05,49.29,0.577,Castillo · merlones · stone,2.31,alcanza el remate
+Atlas progresivo,51,578.24,733022.167,4395488.584,entrantes,130.362,1.25,132.318,0.81,Castillo · muralla-exterior · stone,0.916,inconcluso
+Atlas progresivo,51,578.24,733022.167,4395488.584,entrantes,130.362,1.65,132.213,0.809,Castillo · muralla-exterior · stone,1.212,inconcluso
+Atlas progresivo,51,578.24,733022.167,4395488.584,entrantes,130.362,2.05,132.11,0.808,Castillo · muralla-exterior · stone,1.509,inconcluso
+Atlas progresivo,52,614.25,732986.276,4395491.501,merlon,139.85,1.25,50.519,0.711,Castillo · merlones · stone,1.377,alcanza el remate
+Atlas progresivo,52,614.25,732986.276,4395491.501,merlon,139.85,1.65,50.323,0.709,Castillo · merlones · stone,1.769,alcanza el remate
+Atlas progresivo,52,614.25,732986.276,4395491.501,merlon,139.85,2.05,50.13,0.706,Castillo · merlones · stone,2.162,alcanza el remate
+Atlas progresivo,52,614.25,732986.276,4395491.501,entrantes,139.85,1.25,158.157,0.822,Castillo · muralla-exterior · stone,0.177,inconcluso
+Atlas progresivo,52,614.25,732986.276,4395491.501,entrantes,139.85,1.65,158.094,0.821,Castillo · muralla-exterior · stone,0.549,inconcluso
+Atlas progresivo,52,614.25,732986.276,4395491.501,entrantes,139.85,2.05,158.031,0.821,Castillo · muralla-exterior · stone,0.921,inconcluso
+Atlas progresivo,53,621.38,732979.158,4395491.062,merlon,140.027,1.25,53.863,0.653,Castillo · merlones · stone,1.341,alcanza el remate
+Atlas progresivo,53,621.38,732979.158,4395491.062,merlon,140.027,1.65,53.681,0.65,Castillo · merlones · stone,1.734,alcanza el remate
+Atlas progresivo,53,621.38,732979.158,4395491.062,merlon,140.027,2.05,53.501,0.648,Castillo · merlones · stone,2.127,alcanza el remate
+Atlas progresivo,53,621.38,732979.158,4395491.062,entrantes,140.027,1.25,163.456,0.831,Castillo · muralla-exterior · stone,-0.673,relieve
+Atlas progresivo,53,621.38,732979.158,4395491.062,entrantes,140.027,1.65,163.395,0.831,Castillo · muralla-exterior · stone,-0.312,relieve
+Atlas progresivo,53,621.38,732979.158,4395491.062,entrantes,140.027,2.05,163.335,0.83,Castillo · muralla-exterior · stone,0.049,inconcluso
+Atlas progresivo,54,635.89,732965.006,4395487.858,merlon,141.172,1.25,60.819,0.588,Castillo · merlones · stone,1.289,alcanza el remate
+Atlas progresivo,54,635.89,732965.006,4395487.858,merlon,141.172,1.65,60.666,0.586,Castillo · merlones · stone,1.683,alcanza el remate
+Atlas progresivo,54,635.89,732965.006,4395487.858,merlon,141.172,2.05,60.514,0.585,Castillo · merlones · stone,2.076,alcanza el remate
+Atlas progresivo,54,635.89,732965.006,4395487.858,entrantes,141.172,1.25,173.008,0.856,Castillo · muralla-exterior · stone,-2.815,relieve
+Atlas progresivo,54,635.89,732965.006,4395487.858,entrantes,141.172,1.65,172.953,0.855,Castillo · muralla-exterior · stone,-2.524,relieve
+Atlas progresivo,54,635.89,732965.006,4395487.858,entrantes,141.172,2.05,172.899,0.854,Castillo · muralla-exterior · stone,-2.233,relieve
+Atlas progresivo,55,656.06,732945.98,4395481.163,merlon,141.992,1.25,73.066,0.129,Castillo · merlones · ashlar,1.35,alcanza el remate
+Atlas progresivo,55,656.06,732945.98,4395481.163,merlon,141.992,1.65,72.943,0.131,Castillo · merlones · ashlar,1.745,alcanza el remate
+Atlas progresivo,55,656.06,732945.98,4395481.163,merlon,141.992,2.05,72.821,0.133,Castillo · merlones · ashlar,2.139,alcanza el remate
+Atlas progresivo,55,656.06,732945.98,4395481.163,entrantes,141.992,1.25,185.838,14.288,Castillo · muralla-exterior · stone,-7.357,relieve
+Atlas progresivo,55,656.06,732945.98,4395481.163,entrantes,141.992,1.65,185.789,95.641,Castillo · muralla-exterior · stone,-7.103,relieve
+Atlas progresivo,55,656.06,732945.98,4395481.163,entrantes,141.992,2.05,185.74,95.602,Castillo · muralla-exterior · stone,-6.849,relieve
+Simulador,40,447.79,733131.73,4395454.242,merlon,123.332,1.25,128.464,0.362,Castillo · merlones · stone,-1.788,relieve
+Simulador,40,447.79,733131.73,4395454.242,merlon,123.332,1.65,128.335,0.362,Castillo · merlones · stone,-1.501,relieve
+Simulador,40,447.79,733131.73,4395454.242,merlon,123.332,2.05,128.208,0.361,Castillo · merlones · stone,-1.214,relieve
+Simulador,40,447.79,733131.73,4395454.242,entrantes,123.332,1.25,75.994,10.544,Castillo · ciudadela-junta-exterior-paso · stone,-0.915,relieve
+Simulador,40,447.79,733131.73,4395454.242,entrantes,123.332,1.65,75.774,10.512,Castillo · ciudadela-junta-exterior-paso · stone,-0.856,relieve
+Simulador,40,447.79,733131.73,4395454.242,entrantes,123.332,2.05,75.556,10.48,Castillo · ciudadela-junta-exterior-paso · stone,-0.799,relieve
+Simulador,48,532.48,733064.142,4395474.638,merlon,127.556,1.25,68.581,0.537,Castillo · merlones · stone,1.208,alcanza el remate
+Simulador,48,532.48,733064.142,4395474.638,merlon,127.556,1.65,68.365,0.535,Castillo · merlones · stone,1.579,alcanza el remate
+Simulador,48,532.48,733064.142,4395474.638,merlon,127.556,2.05,68.151,0.533,Castillo · merlones · stone,1.949,alcanza el remate
+Simulador,48,532.48,733064.142,4395474.638,entrantes,127.556,1.25,98.832,0.836,Castillo · muralla-exterior · stone,-2.248,relieve
+Simulador,48,532.48,733064.142,4395474.638,entrantes,127.556,1.65,98.681,0.835,Castillo · muralla-exterior · stone,-1.904,relieve
+Simulador,48,532.48,733064.142,4395474.638,entrantes,127.556,2.05,98.53,0.833,Castillo · muralla-exterior · stone,-1.561,relieve
+Simulador,49,555.24,733041.43,4395476.055,merlon,129.336,1.25,51.914,0.872,Castillo · merlones · stone,1.41,alcanza el remate
+Simulador,49,555.24,733041.43,4395476.055,merlon,129.336,1.65,51.642,0.868,Castillo · merlones · stone,1.803,alcanza el remate
+Simulador,49,555.24,733041.43,4395476.055,merlon,129.336,2.05,51.372,0.863,Castillo · merlones · stone,2.196,alcanza el remate
+Simulador,49,555.24,733041.43,4395476.055,entrantes,129.336,1.25,111.437,0.825,Castillo · muralla-exterior · stone,-2.932,relieve
+Simulador,49,555.24,733041.43,4395476.055,entrantes,129.336,1.65,111.309,0.823,Castillo · muralla-exterior · stone,-2.596,relieve
+Simulador,49,555.24,733041.43,4395476.055,entrantes,129.336,2.05,111.183,0.822,Castillo · muralla-exterior · stone,-2.261,relieve
+Simulador,50,565.43,733033.182,4395482.035,merlon,128.61,1.25,50.906,0.986,Castillo · merlones · stone,1.508,alcanza el remate
+Simulador,50,565.43,733033.182,4395482.035,merlon,128.61,1.65,50.623,0.98,Castillo · merlones · stone,1.902,alcanza el remate
+Simulador,50,565.43,733033.182,4395482.035,merlon,128.61,2.05,50.341,0.975,Castillo · merlones · stone,2.295,alcanza el remate
+Simulador,50,565.43,733033.182,4395482.035,entrantes,128.61,1.25,121.073,0.82,Castillo · muralla-exterior · stone,-1.828,relieve
+Simulador,50,565.43,733033.182,4395482.035,entrantes,128.61,1.65,120.953,0.818,Castillo · muralla-exterior · stone,-1.513,relieve
+Simulador,50,565.43,733033.182,4395482.035,entrantes,128.61,2.05,120.834,0.817,Castillo · muralla-exterior · stone,-1.197,relieve
+Simulador,51,578.24,733022.167,4395488.584,merlon,130.362,1.25,49.839,0.584,Castillo · merlones · stone,1.524,alcanza el remate
+Simulador,51,578.24,733022.167,4395488.584,merlon,130.362,1.65,49.564,0.58,Castillo · merlones · stone,1.917,alcanza el remate
+Simulador,51,578.24,733022.167,4395488.584,merlon,130.362,2.05,49.29,0.577,Castillo · merlones · stone,2.31,alcanza el remate
+Simulador,51,578.24,733022.167,4395488.584,entrantes,130.362,1.25,132.318,0.81,Castillo · muralla-exterior · stone,0.916,inconcluso
+Simulador,51,578.24,733022.167,4395488.584,entrantes,130.362,1.65,132.213,0.809,Castillo · muralla-exterior · stone,1.212,inconcluso
+Simulador,51,578.24,733022.167,4395488.584,entrantes,130.362,2.05,132.11,0.808,Castillo · muralla-exterior · stone,1.509,inconcluso
+Simulador,52,614.25,732986.276,4395491.501,merlon,139.85,1.25,50.519,0.711,Castillo · merlones · stone,1.377,alcanza el remate
+Simulador,52,614.25,732986.276,4395491.501,merlon,139.85,1.65,50.323,0.709,Castillo · merlones · stone,1.769,alcanza el remate
+Simulador,52,614.25,732986.276,4395491.501,merlon,139.85,2.05,50.13,0.706,Castillo · merlones · stone,2.162,alcanza el remate
+Simulador,52,614.25,732986.276,4395491.501,entrantes,139.85,1.25,158.157,0.822,Castillo · muralla-exterior · stone,0.177,inconcluso
+Simulador,52,614.25,732986.276,4395491.501,entrantes,139.85,1.65,158.094,0.821,Castillo · muralla-exterior · stone,0.549,inconcluso
+Simulador,52,614.25,732986.276,4395491.501,entrantes,139.85,2.05,158.031,0.821,Castillo · muralla-exterior · stone,0.921,inconcluso
+Simulador,53,621.38,732979.158,4395491.062,merlon,140.027,1.25,53.863,0.653,Castillo · merlones · stone,1.341,alcanza el remate
+Simulador,53,621.38,732979.158,4395491.062,merlon,140.027,1.65,53.681,0.65,Castillo · merlones · stone,1.734,alcanza el remate
+Simulador,53,621.38,732979.158,4395491.062,merlon,140.027,2.05,53.501,0.648,Castillo · merlones · stone,2.127,alcanza el remate
+Simulador,53,621.38,732979.158,4395491.062,entrantes,140.027,1.25,163.456,0.831,Castillo · muralla-exterior · stone,-0.673,relieve
+Simulador,53,621.38,732979.158,4395491.062,entrantes,140.027,1.65,163.395,0.831,Castillo · muralla-exterior · stone,-0.312,relieve
+Simulador,53,621.38,732979.158,4395491.062,entrantes,140.027,2.05,163.335,0.83,Castillo · muralla-exterior · stone,0.049,inconcluso
+Simulador,54,635.89,732965.006,4395487.858,merlon,141.172,1.25,60.819,0.588,Castillo · merlones · stone,1.289,alcanza el remate
+Simulador,54,635.89,732965.006,4395487.858,merlon,141.172,1.65,60.666,0.586,Castillo · merlones · stone,1.683,alcanza el remate
+Simulador,54,635.89,732965.006,4395487.858,merlon,141.172,2.05,60.514,0.585,Castillo · merlones · stone,2.076,alcanza el remate
+Simulador,54,635.89,732965.006,4395487.858,entrantes,141.172,1.25,173.008,0.856,Castillo · muralla-exterior · stone,-2.815,relieve
+Simulador,54,635.89,732965.006,4395487.858,entrantes,141.172,1.65,172.953,0.855,Castillo · muralla-exterior · stone,-2.524,relieve
+Simulador,54,635.89,732965.006,4395487.858,entrantes,141.172,2.05,172.899,0.854,Castillo · muralla-exterior · stone,-2.233,relieve
+Simulador,55,656.06,732945.98,4395481.163,merlon,141.992,1.25,73.066,0.129,Castillo · merlones · ashlar,1.35,alcanza el remate
+Simulador,55,656.06,732945.98,4395481.163,merlon,141.992,1.65,72.943,0.131,Castillo · merlones · ashlar,1.745,alcanza el remate
+Simulador,55,656.06,732945.98,4395481.163,merlon,141.992,2.05,72.821,0.133,Castillo · merlones · ashlar,2.139,alcanza el remate
+Simulador,55,656.06,732945.98,4395481.163,entrantes,141.992,1.25,185.838,14.288,Castillo · muralla-exterior · stone,-7.357,relieve
+Simulador,55,656.06,732945.98,4395481.163,entrantes,141.992,1.65,185.789,95.641,Castillo · muralla-exterior · stone,-7.103,relieve
+Simulador,55,656.06,732945.98,4395481.163,entrantes,141.992,2.05,185.74,95.602,Castillo · muralla-exterior · stone,-6.849,relieve
