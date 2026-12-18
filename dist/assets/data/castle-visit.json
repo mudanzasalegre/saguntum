@@ -3305,6 +3305,14 @@
             "icv-conejera-2022-2025"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En el muro noreste se ve un saliente de unos cuatro metros por lado entre los ejes visibles en las ortofotos de 2015 y 2025. No es la esquina norte ni uno de los dos anillos de la terraza.",
+          "sourceIds": [
+            "icv-conejera-saliente-2015",
+            "icv-conejera-2022-2025"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Entre la terraza norte y la explanada, una franja clara de piedra sigue el borde de la loma. Aparte, en la terraza, se ven dos anillos de borde claro y centro oscuro. La vista hacia el Teatro y la Ciudadela sitúa el recinto. Abre el esquema de esta parada para distinguir el orden de los nueve pilares de los dos anillos de la superficie.",
@@ -3319,7 +3327,8 @@
         "icv-conejera-2022-2025",
         "foto-conejera-mirador-2014-mike",
         "foto-conejera-pie-muros-2014-mike",
-        "pnoa-conejera-alineacion"
+        "pnoa-conejera-alineacion",
+        "icv-conejera-saliente-2015"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -3333,6 +3342,20 @@
         "constructiveStudy": "./assets/visitas/castle/modelos/tres-castellets-portillo.html",
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/castle/fotos/conejera-saliente-noreste-ortofotos.webp",
+            "width": 1400,
+            "height": 850,
+            "kind": "documentary",
+            "author": "Institut Cartogràfic Valencià · PNOA (2015) / Institut Cartogràfic Valencià (2025)",
+            "dateLabel": "Vuelos de 2015 y 2025",
+            "license": "CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-conejera-saliente-noreste.md",
+            "alt": "El mismo ángulo de Conejera en dos ortofotos. Las llamadas separan el saliente casi cuadrado de la esquina norte y de un quiebro del muro hacia el Teatro.",
+            "caption": "La planta del saliente noreste se distingue con distinta sombra en los dos vuelos. Entre los ejes del perímetro visible hay unos cuatro metros por lado. No se conocen su altura ni el fondo.",
+            "adaptation": "Recortes oficiales WMS a igual extensión y escala, con rótulos, flecha del norte y escala gráfica. Sin retoque de color."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/conejera-esquina-norte-visores.webp",
@@ -3519,6 +3542,16 @@
             "label": "Dos anillos de la terraza norte · ortofoto ICV 2025",
             "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:25830&BBOX=733548,4395449,733603,4395490&WIDTH=550&HEIGHT=410&FORMAT=image/jpeg",
             "note": "La vista vertical acredita la posición y el contorno. No documenta una bajada ni permite medir la altura del borde."
+          },
+          {
+            "label": "Ver el recorte original de 2015 a la misma escala",
+            "url": "https://terramapas.icv.gva.es/0202_2015CAVA0025?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2015CAVA0025_RGB&STYLES=&SRS=EPSG:25830&BBOX=733539,4395448,733602,4395489&WIDTH=504&HEIGHT=328&FORMAT=image%2Fpng",
+            "note": "Ortofoto ICV/PNOA de 25 cm de origen. La medida del saliente se ha contrastado con el vuelo de 2025."
+          },
+          {
+            "label": "Ver el saliente desde la ladera alta",
+            "url": "https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-14.jpg",
+            "note": "Ricardo / Fortificaciones de España. Encuadre hacia el Teatro publicado en 2022, sin fecha de toma declarada."
           }
         ],
         "interiorStudy": "./assets/visitas/castle/modelos/nou-pilars.html"
@@ -6840,6 +6873,18 @@
     }
   ],
   "sources": [
+    {
+      "id": "icv-conejera-saliente-2015",
+      "title": "Saliente noreste de Conejera · ortofoto ICV/PNOA de 2015",
+      "author": "Institut Cartogràfic Valencià · PNOA",
+      "url": "https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2015-pnoa-de-la-provincia-de-castellon-y-valencia-en-rgb-y-25-cm-de-resolucion",
+      "type": "ortofoto oficial",
+      "year": 2015,
+      "locator": "WMS 2015CAVA0025_RGB, RGB de 25 cm de origen. ETRS89 / UTM 30N: E733539–733602 y N4395448–4395489. Misma extensión en 2025.",
+      "note": "Se distingue la planta del saliente. No es un levantamiento de su alzado ni se interpreta el centro en sombra como un acceso.",
+      "license": "CC BY",
+      "licenseUrl": "https://opendefinition.org/licenses/cc-by/"
+    },
     {
       "id": "ipce-emergencia-oeste-2018",
       "title": "IPCE · El paso de Ciudadela y Dos de Mayo en las obras de 2017–2018",
