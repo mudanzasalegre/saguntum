@@ -32,6 +32,10 @@ with sync_playwright() as p:
    page.locator('#sim-stop').select_option('era')
   expect(collection.locator('img')).to_have_attribute('src','./assets/visitas/marjal/fotos/era-icv-2025.webp',timeout=10000)
   expect(collection.get_by_role('link',name='La Alqueria dels Frares en blanco y negro · El terme de Sagunt',exact=True)).to_have_count(0)
+  if mobile:select.select_option('panoramica')
+  elif mode.startswith('Atlas clásico'):page.locator('[data-landscape-focus="panoramica"]').click()
+  else:page.locator('#sim-stop').select_option('panoramica')
+  expect(collection.locator('img')).to_have_attribute('src','./assets/visitas/marjal/fotos/mirador-panoramico-icv-2025.webp',timeout=10000)
   if mobile:select.select_option('ceacv')
   elif mode.startswith('Atlas clásico'):page.locator('[data-landscape-focus="ceacv"]').click()
   else:page.locator('#sim-stop').select_option('ceacv')
@@ -39,6 +43,6 @@ with sync_playwright() as p:
   assert len([u for u in fetches if u.endswith('/assets/data/marjal-visit.json')])==1,fetches
   assert not errors,errors
   assert not broken,broken
-  print(mode,': galería, licencia, archivo y cambio CEACV→l’Era→CEACV OK, 0 JS/HTTP',flush=True)
+  print(mode,': galería, licencia, archivo y cambio CEACV→l’Era→Mirador panorámico→CEACV OK, 0 JS/HTTP',flush=True)
   ctx.close()
  browser.close()
