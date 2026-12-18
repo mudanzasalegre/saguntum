@@ -1,0 +1,22 @@
+# Castillo, visita 16 · Cinco divisiones del brazo oeste de la batería baja
+
+La coronación baja de San Fernando forma una L. En su brazo oeste, entre el resalto de la reja y el giro de la escarpa hacia el sur, el modelo repetía nueve aberturas regulares. El contraste distingue cinco cortes oblicuos antes del giro. Son de la fábrica a cielo abierto, no forman un acceso a la cubierta ni indican un recorrido visitable.
+
+## Registro y fuentes
+
+- [Ortofoto verdadera ICV 2025, 15 cm, RGB](https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), capa `2025PVAL0015_RGB`; [PNOA 2015, 2018 y 2024](https://www.ign.es/wms/pnoa-historico?service=WMS&request=GetCapabilities). Eje local de E733181,46/N4395298,42 a E733187,33/N4395271,32, ETRS89 / UTM 30N. El ajuste en la banda interior (a 2,50 m del eje) da centros a 2,3/7,0/11,4/16,0/20,6 m desde el extremo norte en el ICV. En PNOA 2015 coinciden aproximadamente; los máximos de sombra de PNOA 2024 están desplazados 0,7–1,1 m, no cinco cortes distintos. No se usó la sombra como borde topográfico. El mosaico de 2018 sólo refuerza el orden espacial: su menor contraste no permite estimar los cinco centros del mismo modo.
+- [RicSol, foto 60](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-60.jpg), sector en restauración, muestra la interrupción del pretil bajo en una toma exterior. [CASVA 7, p. 17, M. Aparici, 2025](https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=17) distingue la cubierta exenta, la escalera exterior y la batería baja, pero no da una vista completa de las cinco divisiones. Se enlazan las fotos sin incorporarlas.
+- La [revisión de silueta PNOA 2023](visita16-auditoria-silueta-20261216-0550.csv), tramo 133, recoge 139,69 m en la superficie interior y 139,59 m en la coronación de la malla. Los [doce retornos de fábrica de 2015](visita16-san-fernando-respaldo-oeste.csv) quedan entre 139,43 y 139,67 m. Ambas referencias respaldan el rango de la fábrica visible, no la profundidad de cada corte ni su estado de conservación puntual.
+
+## Modelo
+
+Se sustituye la repetición regular del remate por una lectura de los cinco cortes oblicuos, continuados en el respaldo de fábrica. El patrón normaliza las posiciones registradas a la longitud real de la escena. El ancho, el fondo de los cortes y los pequeños cambios de cota siguen siendo **interpretativos**. No se sube el remate exterior ni se baja el umbral anterior de los cortes. La fábrica por debajo, el pie, la ladera, el brazo meridional, la escalera a la vista, el acceso cerrado, la cubierta y el recorrido se conservan.
+
+[Comparación en Atlas y Simulador](visita16-san-fernando-cinco-divisiones-visores.webp) · [El contraste de ortofotos y el ensayo liso descartado](visita16-san-fernando-respaldo-oeste.webp).
+
+## Comprobaciones
+
+- Capturas comparables en Atlas 3D progresivo y Simulador WebGL2; misma cámara y relieve. La contravista de inspección desde la ladera conserva la cara inferior. De los 432 lotes del modelo base, 431 son idénticos; se sustituye sólo el remate de este brazo y se añaden tres lotes de fábrica.
+- En la inspección sobre ambas densidades de malla, el corte a 0,35 m hacia la plaza pasa de nueve entradas regulares a cinco. A 0,80, 1,30 y 1,80 m se sigue la oblicuidad. A 2,40 m se conserva la geometría anterior en los rayos comprobados: no se ha rellenado toda la explanada. Los centros de los cinco cortes coinciden con el trazado de diseño dentro del paso de muestreo de 5 cm. Ese dato comprueba la ejecución de la malla, no mide el monumento.
+- Los 1.704 puntos de comprobación del recorrido mantienen su geometría; la comprobación de colisiones no detectó contactos con la adición. Se comprobó el antes y después en el Atlas 3D progresivo con un iPhone 13 mini emulado (375 px CSS), y San Fernando → Antiquarium → San Fernando en el Simulador y en la alternativa ligera, incluida su vista de plano. No se probó en un iPhone físico.
+- La miniatura ligera sin GPU conserva su archivo precalculado anterior. La regeneración ensayada con el generador actual sustituía casi toda la lámina de compatibilidad, no sólo este brazo, y la simplificación no conservaba los cinco cortes como en el modelo detallado. Las dos regeneraciones comparables de San Fernando dan 759 triángulos; sólo 13 cambian con el ajuste. La lámina que ya está en la rama tiene 850 triángulos. No se incorpora esa regeneración.

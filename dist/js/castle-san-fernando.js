@@ -235,6 +235,10 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     const sill=s=>curb(s)+sillHeight,crest=s=>curb(s)+crownHeight;
     const parapet=key(component,repaired?'east-render':'east-masonry');
     slab(curtain,parapet,u,v,-.18,parapetDepth,curb,sill,.96,{profileOffset});
+    // Use the registered oblique pattern on the low west battery only;
+    // its original lower wall, ashlar line and sill stay unchanged.
+    if(part===10)return;
+
     // Plain runs survive between the batteries on the southern skyline.
     if(span<1.62||plain){
       slab(curtain,parapet,u,v,-.18,parapetDepth,sill,plain?s=>sill(s)+.25:crest,.96,{profileOffset});
@@ -288,6 +292,57 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
       buildBay(cuts[n-1],cuts[n],n,i,comp,i>=3&&i<=10,width,slots);
     }
   }
+  // The five diagonal traces in the western arm agree in the ICV 2025
+  // true orthophoto and PNOA 2015/2024. The interior line is registered in
+  // metres then normalized to the local scene axis; widths and recess floor
+  // are interpretive. The pre-existing parapet sill/crest limit levels.
+  const westLowLength=at[11]-at[10], westLowScale=westLowLength/27.728;
+  const westLowDivisions=[2.35,6.93,11.38,16.0,20.60];
+  report.openEmbrasures+=westLowDivisions.length;
+  const westLowComponent='san-fernando-bateria-oeste-remate';
+  const lowPoint=(u,v,h)=>position(curtain,at[10]+u*westLowScale,v,h);
+  const lowInnerWidth=2.50,lowOuterWidth=-.18,lowSill=139.01,lowBase=138.52;
+  // The axis helper returns a mitred offset at each endpoint. Correct the
+  // station of every inner and outer edge in that frame; applying an oblique
+  // offset directly to the centreline station would shift the inner cuts
+  // several metres toward the gate. Preserve the unchanged terminal mitres.
+  const westStart=curtain.point(at[10]),westEnd=curtain.point(at[11]);
+  const westT={x:(westEnd.x-westStart.x)/westLowLength,z:(westEnd.z-westStart.z)/westLowLength};
+  const westN={x:westT.z,z:-westT.x};
+  const components=(s,p)=>{
+    const q=curtain.point(s,1),x=q.x-p.x,z=q.z-p.z;
+    return {u:x*westT.x+z*westT.z,v:x*westN.x+z*westN.z};
+  };
+  const m0=components(at[10],westStart),m1=components(at[11],westEnd);
+  const inverseStation=(u,v,side)=>{
+    const k=.55, L=westLowLength, target=(u+2.50*k)*westLowScale;
+    const edge=.35+.09*(2.50-v)/2.68;
+    const s=(target+side*edge*westLowScale-v*(m0.u+k*m0.v))/(1+v*(m1.u-m0.u+k*(m1.v-m0.v))/L);
+    return Math.max(.001,Math.min(L-.001,s))/westLowScale;
+  };
+  const edges=westLowDivisions.map(u=>({a:v=>inverseStation(u,v,-1),b:v=>inverseStation(u,v,1)}));
+  // Continuous lower fabric, set back from the sill of the five recesses.
+  slab(curtain,key(westLowComponent,'east-masonry'),at[10],at[11],.72,lowInnerWidth,lowBase,lowSill,.88);
+  const top=(v,u)=>{
+    const t=(v-lowOuterWidth)/(lowInnerWidth-lowOuterWidth);
+    return 139.59-t*(.045+.032*Math.sin(u*.39+.4));
+  };
+  for(let i=0;i<=edges.length;i++){
+    const L=i===0?()=>0:edges[i-1].b,R=i===edges.length?()=>27.728:edges[i].a;
+    const part=(n,f,w0,w1)=>{
+      const A=lowPoint(L(w0),w0,lowSill),B=lowPoint(R(w0),w0,lowSill),
+        C=lowPoint(R(w1),w1,lowSill),D=lowPoint(L(w1),w1,lowSill);
+      const E=lowPoint(L(w0),w0,top(w0,L(w0))),F=lowPoint(R(w0),w0,top(w0,R(w0))),
+        G=lowPoint(R(w1),w1,top(w1,R(w1))),H=lowPoint(L(w1),w1,top(w1,L(w1)));
+      const faces=[E,F,G,E,G,H,A,E,H,A,H,D,B,C,G,B,G,F];
+      if(n===0)faces.push(A,B,F,A,F,E);
+      else faces.push(D,H,G,D,G,C);
+      batch.raw(key(westLowComponent,n===0?'east-render':'worn-ashlar'),faces.flat(),f);
+    };
+    part(0,.965+(i%3)*.008,lowOuterWidth,.72);
+    part(1,.875+(i%3)*.012,.72,lowInnerWidth);
+  }
+
   // Visible broad backing of the low southern platform, not the nearby
   // roof or stair. The exterior face and narrow eastern continuation stay put.
   const backStrip=[
