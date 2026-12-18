@@ -5,6 +5,7 @@ import {refineFosoTerrain} from './castle-ciudadela-foso-refine.js';
 import {project} from './territory-coordinates.js';
 import {createFosoNorthShoulder} from './castle-foso-north-shoulder.js';
 import {createCiudadelaFosoEastToe} from './castle-ciudadela-foso-east-toe.js';
+import {createDosMayoInnerHollow} from './castle-dos-mayo-inner-hollow.js';
 import {describeGroundEffect,groundEffectsOf} from './territory-ground-effects.js';
 import {insideTriangleCut} from './polygon-excavation.js';
 
@@ -25,7 +26,7 @@ function joinRectangles(rows){
 
 export function conservationGround({group,material,heightAt,bounds}){
  const original=material.onBeforeCompile,overlay=material.clone();
- const shoulder=createFosoNorthShoulder(project),eastToe=createCiudadelaFosoEastToe(project);
+ const shoulder=createFosoNorthShoulder(project),eastToe=createCiudadelaFosoEastToe(project),innerHollow=createDosMayoInnerHollow(project);
  const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});
  const gradedDepth=depth.clone();
  material.shadowSide=overlay.shadowSide=T.FrontSide;
@@ -49,7 +50,7 @@ export function conservationGround({group,material,heightAt,bounds}){
  }
  hook(material,true,true);hook(overlay,false,true);
  hook(depth,true,false);hook(gradedDepth,false,false);
- let source=null,active=[],meshes=[],cutsNow=[],trianglesNow=[],pathContact=null,quarrySamples=[];
+ let source=null,active=[],meshes=[],cutsNow=[],trianglesNow=[],pathContact=null,quarrySamples=[],innerHollowSamples=[];
  function grade(x,z,includeRefinement=true){
   let delta=0;
   for(const r of active){const d=reliefDelta(r,x,z,includeRefinement);if(Math.abs(d)>Math.abs(delta))delta=d;}
@@ -57,6 +58,7 @@ export function conservationGround({group,material,heightAt,bounds}){
  }
  function gradeForWalking(x,z){
   const h=grade(x,z);
+  for(const sample of innerHollowSamples){const y=sample(x,z,h);if(y!==null)return y;}
   for(const sample of quarrySamples){const y=sample(x,z,h);if(y!==null)return y;}
   return h;
  }
@@ -169,6 +171,13 @@ export function conservationGround({group,material,heightAt,bounds}){
   if(active.some(p=>p.fosoInnerRefinement)&&l<eastern.minX&&t<eastern.minZ&&r>eastern.maxX&&b>eastern.maxZ){
    refineFosoTerrain(g,(x,z)=>grade(x,z),eastToe);
   }
+  const hollow=innerHollow.detail;
+  if(active.some(p=>p.fosoInnerRefinement)&&l<hollow.minX&&t<hollow.minZ&&r>hollow.maxX&&b>hollow.maxZ){
+   const sample=refineFosoTerrain(g,(x,z)=>grade(x,z),innerHollow);
+   // Free walking over this one patch follows the rendered ground. The
+   // camera itinerary and paths skirt it; no hidden floor is opened.
+   innerHollowSamples.push((x,z,raw)=>innerHollow.grade(x,z,raw)<raw-.002?sample(x,z):null);
+  }
   g.computeBoundingSphere();
   const mesh=new T.Mesh(g,overlay);mesh.castShadow=mesh.receiveShadow=true;
   mesh.customDepthMaterial=gradedDepth;group.add(mesh);return mesh;
@@ -244,7 +253,7 @@ export function conservationGround({group,material,heightAt,bounds}){
   if(holes.length>maxCuts||triangleHoles.length>maxTriangles)throw new Error('Demasiadas ventanas arqueológicas simultáneas');
   if(!sameGrades){
    for(const mesh of meshes){mesh.removeFromParent();mesh.geometry.dispose();}
-   quarrySamples=[];
+   quarrySamples=[];innerHollowSamples=[];
    meshes=regions.map(tile);
    const patch=next.find(p=>p.tresCastelletsRefinement)?.tresCastelletsRefinement;
    pathContact=patch?indexPathContact(patch):null;

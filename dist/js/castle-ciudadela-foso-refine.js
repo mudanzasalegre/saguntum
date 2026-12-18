@@ -18,18 +18,22 @@ function intervals(axis,min,max){
 }
 // Refine only triangles touching this small open collar. Shared-edge splits
 // include the existing grid vertices so transitions have no hanging corners.
-export function refineFosoTerrain(geometry,previous,{grade,detail,meshStep=.35,normalStep=.045}){
+export function refineFosoTerrain(geometry,previous,{grade,detail,meshStep=.35,normalStep=.045,reuseGridVertices=true}){
   const at=geometry.attributes,old=at.position.array,idx=geometry.index.array;
   const pos=Array.from(old),uv=Array.from(at.uv.array),norm=Array.from(at.normal.array),indices=[];
   const X=[],Z=[],cells=new Map(),vertices=new Map(),step=meshStep,bin=1;
   const {minX,maxX,minZ,maxZ}=detail;
-  for(let i=0;i<old.length;i+=3){
+  // Dense, previously split triangles can carry thousands of redundant
+ // vertex coordinates. A bounded fixed grid instead cuts both faces on
+ // a shared edge with the same planes; only the selected grade can move it.
+ if(reuseGridVertices)for(let i=0;i<old.length;i+=3){
     const x=old[i],z=old[i+2];
     if(x>=minX-1&&x<=maxX+1&&z>=minZ-1&&z<=maxZ+1){X.push(x);Z.push(z);}
   }
   for(let x=minX;x<maxX+EPS;x+=step)X.push(x);
   for(let z=minZ;z<maxZ+EPS;z+=step)Z.push(z);
-  const xgrid=unique(X),zgrid=unique(Z);
+  if(!reuseGridVertices){X.push(maxX);Z.push(maxZ);}
+ const xgrid=unique(X),zgrid=unique(Z);
   const point=i=>[old[3*i],old[3*i+1],old[3*i+2],at.uv.array[2*i],at.uv.array[2*i+1],at.normal.array[3*i],at.normal.array[3*i+1],at.normal.array[3*i+2]];
   const add=([x,y,z,u,v,nx,ny,nz])=>{
     const yy=grade(x,z,y),k=[x,z,yy].map(v=>Math.round(v*100000)).join(',');
