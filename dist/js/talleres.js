@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {talleresWindowPier} from './talleres-window-pier.js';
 
 // V23 · Nave de Talleres Generales. The four halls, openings and longitudinal
 // structural system follow the heritage inventory and published photographs.
@@ -109,7 +110,7 @@ export function createTalleres({record,site,project=projectDefault,heightAt=()=>
  // Paired round-headed windows run along both long walls. The pane sits within
  // a real 55 cm opening and its steel subdivisions remain visible from inside.
  for(const side of[-1,1]){const x=side<0?x0:x1,transform=new THREE.Matrix4().makeRotationY(PI/2);transform.setPosition(x-.285,0,0);const holes=[],descs=[];
-  for(let bay=0;bay<16;bay++){const cz=z0+(bay+.5)*frameSpacing;for(const shift of[-1.18,1.18]){const zz=cz+shift,width=1.88,bottom=2.72,height=6.45;holes.push(arch(-zz,bottom,width,height));descs.push({zz,width,bottom,height});}}
+  for(let bay=0;bay<16;bay++){const cz=z0+(bay+.5)*frameSpacing;b.box(key('arcos-laterales','envolvente','brick'),...talleresWindowPier(x,side,cz));for(const shift of[-1.18,1.18]){const zz=cz+shift,width=1.88,bottom=2.72,height=6.45;holes.push(arch(-zz,bottom,width,height));descs.push({zz,width,bottom,height});}}
   wall(b,key('muros-laterales','envolvente','masonry'),rectangle(-z1,-.04,-z0,10.25),holes,.57,transform);
   b.box(key('zocalo-lateral','envolvente','plinth'),x+side*.32,1.24,(z0+z1)/2,.12,2.52,depth);
   b.box(key('imposta-lateral','envolvente','trim'),x+side*.38,2.59,(z0+z1)/2,.21,.16,depth+.1);

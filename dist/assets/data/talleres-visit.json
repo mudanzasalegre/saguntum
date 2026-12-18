@@ -159,7 +159,47 @@
         0
       ],
       "requiresSection": false,
-      "interiorView": false
+      "interiorView": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/cuatro-testero-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Los cuatro testeros juntos, con dos naves centrales más altas que las laterales, desde una isleta con vegetación.",
+            "caption": "Una mirada al conjunto distingue la sección escalonada de la nave y su separación respecto a la calle.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_03.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/talleres/fotos/nave-2015.webp",
+            "width": 330,
+            "height": 91,
+            "kind": "archive",
+            "dateLabel": "4 de enero de 2015",
+            "author": "Diego Delso · delso.photo",
+            "alt": "Vista panorámica de la larga fachada de los Talleres Generales en la explanada industrial.",
+            "caption": "Así se veía la nave desde la explanada en 2015. La galería bajo la cubierta, la sucesión de arcos y el acceso cubierto ayudan a comparar este frente con el edificio actual.",
+            "url": "https://commons.wikimedia.org/wiki/File:Nave_de_la_antigua_siderurgia,_Puerto_de_Sagunto,_Espa%C3%B1a,_2015-01-04,_DD_93.JPG",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Descripción patrimonial de la nave",
+            "url": "https://dogv.gva.es/datos/2024/02/29/pdf/2024_1771.pdf#page=8",
+            "note": "Generalitat Valenciana · Decreto 26/2024, apartado 4.2 a): cubiertas y dos niveles de huecos"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-fachada",
@@ -222,7 +262,47 @@
         -60.05
       ],
       "requiresSection": false,
-      "interiorView": false
+      "interiorView": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/testero-arcos-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Detalle de un testero de mampostería con pilastras de ladrillo, tres ventanales altos y tres portones arqueados.",
+            "caption": "Tres grandes arcos en la parte baja y tres ventanas en la alta. El cierre visible en los portones y el enmarcado permiten leer ambos niveles sin confundirlos con pasos públicos.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_05.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/talleres/fotos/testeros-luz-2023.webp",
+            "width": 250,
+            "height": 187,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Perspectiva de varios frentes escalonados con fachadas de ladrillo y piedra y arcos abajo y arriba.",
+            "caption": "La luz rasante separa las pilastras de ladrillo, los recercados, los remates de piedra y los distintos cierres de los vanos.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_09.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Testeros de 1925",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image021.jpg",
+            "note": "Fotografía de León, 1925 · CONTRAST / APIPS · se aprecia una nave lateral más corta"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-acceso",
@@ -286,7 +366,47 @@
         -60.05
       ],
       "requiresSection": false,
-      "interiorView": false
+      "interiorView": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/verja-testero-2023.webp",
+            "width": 250,
+            "height": 187,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Vista oblicua de los testeros y sus portones detrás de una verja metálica burdeos.",
+            "caption": "La verja es un límite del recinto. Que aparezcan portones en la visita virtual no acredita un acceso físico por ellos.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_11.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/talleres/fotos/lateral-marquesina-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Vista de una marquesina saliente, con varios arcos acristalados encima y sucesión de huecos bajos a los lados.",
+            "caption": "La marquesina y los huecos cercanos identifican el acceso lateral. Los cierres y recercados no son iguales en todo el frente.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_15.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Descripción patrimonial de la nave",
+            "url": "https://dogv.gva.es/datos/2024/02/29/pdf/2024_1771.pdf#page=8",
+            "note": "Generalitat Valenciana · Decreto 26/2024, apartado 4.2 a): cubiertas y dos niveles de huecos"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-interior",
@@ -350,7 +470,28 @@
         -5
       ],
       "requiresSection": false,
-      "interiorView": true
+      "interiorView": true,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Vista longitudinal del interior",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image027.jpg",
+            "note": "Itinerario didáctico CONTRAST / APIPS · fotografía de referencia, enlazada sin copia en el Atlas"
+          },
+          {
+            "label": "Interior de 1928",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image022.jpg",
+            "note": "Archivo histórico publicado en CONTRAST / APIPS · situación anterior a la ampliación de 1930"
+          },
+          {
+            "label": "Nave en uso a finales de los años cincuenta",
+            "url": "https://memoriaindustrial.es/wp-content/uploads/2023/12/De-chatarra-a-patrimoniol.pdf#page=34",
+            "note": "Fondo Biblioteca Valenciana Nicolau Primitiu · fotografía publicada en De chatarra a patrimonio, p. impresa 33"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-naves",
@@ -414,7 +555,47 @@
         3
       ],
       "requiresSection": true,
-      "interiorView": false
+      "interiorView": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/cuatro-testero-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Los cuatro testeros juntos, con dos naves centrales más altas que las laterales, desde una isleta con vegetación.",
+            "caption": "Una mirada al conjunto distingue la sección escalonada de la nave y su separación respecto a la calle.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_03.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/talleres/fotos/cubiertas-escalonadas-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Vista oblicua del encuentro entre naves altas y bajas con los cuerpos elevados en la cubierta.",
+            "caption": "La escalera de alturas deja distinguir el hueco sobre la nave baja de los lucernarios que siguen las cumbreras.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_20.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Vista longitudinal del interior",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image027.jpg",
+            "note": "Itinerario didáctico CONTRAST / APIPS · fotografía de referencia, enlazada sin copia en el Atlas"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-cerchas",
@@ -478,7 +659,23 @@
         -14
       ],
       "requiresSection": false,
-      "interiorView": true
+      "interiorView": true,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Vista longitudinal del interior",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image027.jpg",
+            "note": "Itinerario didáctico CONTRAST / APIPS · fotografía de referencia, enlazada sin copia en el Atlas"
+          },
+          {
+            "label": "Interior de 1928",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image022.jpg",
+            "note": "Archivo histórico publicado en CONTRAST / APIPS · situación anterior a la ampliación de 1930"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-pilares-hormigon",
@@ -542,7 +739,23 @@
         -29.887499999999996
       ],
       "requiresSection": false,
-      "interiorView": true
+      "interiorView": true,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Vista longitudinal del interior",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image027.jpg",
+            "note": "Itinerario didáctico CONTRAST / APIPS · fotografía de referencia, enlazada sin copia en el Atlas"
+          },
+          {
+            "label": "Descripción patrimonial de la nave",
+            "url": "https://dogv.gva.es/datos/2024/02/29/pdf/2024_1771.pdf#page=8",
+            "note": "Generalitat Valenciana · Decreto 26/2024, apartado 4.2 a): cubiertas y dos niveles de huecos"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-pilares-acero",
@@ -608,7 +821,23 @@
         37.978125000000006
       ],
       "requiresSection": false,
-      "interiorView": true
+      "interiorView": true,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Vista longitudinal del interior",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image027.jpg",
+            "note": "Itinerario didáctico CONTRAST / APIPS · fotografía de referencia, enlazada sin copia en el Atlas"
+          },
+          {
+            "label": "Interior de 1928",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image022.jpg",
+            "note": "Archivo histórico publicado en CONTRAST / APIPS · situación anterior a la ampliación de 1930"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-cubiertas",
@@ -672,7 +901,47 @@
         1
       ],
       "requiresSection": false,
-      "interiorView": false
+      "interiorView": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/cubiertas-escalonadas-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Vista oblicua del encuentro entre naves altas y bajas con los cuerpos elevados en la cubierta.",
+            "caption": "La escalera de alturas deja distinguir el hueco sobre la nave baja de los lucernarios que siguen las cumbreras.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_20.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/talleres/fotos/lateral-dos-niveles-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Frente largo con ventanas altas arqueadas y arcos bajos diferenciados en la base.",
+            "caption": "En este frente los arcos bajos no se pierden en un zócalo continuo: alternan cierres y macizos. No se presupone que los huecos sean practicables.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_14.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Descripción patrimonial de la nave",
+            "url": "https://dogv.gva.es/datos/2024/02/29/pdf/2024_1771.pdf#page=8",
+            "note": "Generalitat Valenciana · Decreto 26/2024, apartado 4.2 a): cubiertas y dos niveles de huecos"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-lucernarios",
@@ -736,7 +1005,38 @@
         10
       ],
       "requiresSection": false,
-      "interiorView": true
+      "interiorView": true,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/cubiertas-escalonadas-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Vista oblicua del encuentro entre naves altas y bajas con los cuerpos elevados en la cubierta.",
+            "caption": "La escalera de alturas deja distinguir el hueco sobre la nave baja de los lucernarios que siguen las cumbreras.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_20.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Vista longitudinal del interior",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image027.jpg",
+            "note": "Itinerario didáctico CONTRAST / APIPS · fotografía de referencia, enlazada sin copia en el Atlas"
+          },
+          {
+            "label": "Descripción patrimonial de la nave",
+            "url": "https://dogv.gva.es/datos/2024/02/29/pdf/2024_1771.pdf#page=8",
+            "note": "Generalitat Valenciana · Decreto 26/2024, apartado 4.2 a): cubiertas y dos niveles de huecos"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-ventanas",
@@ -800,7 +1100,61 @@
         -39
       ],
       "requiresSection": false,
-      "interiorView": false
+      "interiorView": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/lateral-ventanales-2023.webp",
+            "width": 250,
+            "height": 187,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Perspectiva próxima de un muro largo con ventanales altos de muchos paños, zócalo de piedra y ladrillo entre huecos.",
+            "caption": "En este tramo lateral los ventanales dominan sobre un zócalo bajo. No todos los paños se comportan igual que los de la fachada de la explanada.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_07.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/talleres/fotos/lateral-dos-niveles-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Frente largo con ventanas altas arqueadas y arcos bajos diferenciados en la base.",
+            "caption": "En este frente los arcos bajos no se pierden en un zócalo continuo: alternan cierres y macizos. No se presupone que los huecos sean practicables.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_14.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/talleres/fotos/lateral-marquesina-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Vista de una marquesina saliente, con varios arcos acristalados encima y sucesión de huecos bajos a los lados.",
+            "caption": "La marquesina y los huecos cercanos identifican el acceso lateral. Los cierres y recercados no son iguales en todo el frente.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_15.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Descripción patrimonial de la nave",
+            "url": "https://dogv.gva.es/datos/2024/02/29/pdf/2024_1771.pdf#page=8",
+            "note": "Generalitat Valenciana · Decreto 26/2024, apartado 4.2 a): cubiertas y dos niveles de huecos"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-ladrillo",
@@ -864,7 +1218,61 @@
         -60.05
       ],
       "requiresSection": false,
-      "interiorView": false
+      "interiorView": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/testero-arcos-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Detalle de un testero de mampostería con pilastras de ladrillo, tres ventanales altos y tres portones arqueados.",
+            "caption": "Tres grandes arcos en la parte baja y tres ventanas en la alta. El cierre visible en los portones y el enmarcado permiten leer ambos niveles sin confundirlos con pasos públicos.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_05.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/talleres/fotos/testeros-luz-2023.webp",
+            "width": 250,
+            "height": 187,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Perspectiva de varios frentes escalonados con fachadas de ladrillo y piedra y arcos abajo y arriba.",
+            "caption": "La luz rasante separa las pilastras de ladrillo, los recercados, los remates de piedra y los distintos cierres de los vanos.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_09.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/talleres/fotos/lateral-ventanales-2023.webp",
+            "width": 250,
+            "height": 187,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Perspectiva próxima de un muro largo con ventanales altos de muchos paños, zócalo de piedra y ladrillo entre huecos.",
+            "caption": "En este tramo lateral los ventanales dominan sobre un zócalo bajo. No todos los paños se comportan igual que los de la fachada de la explanada.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_07.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Descripción patrimonial de la nave",
+            "url": "https://dogv.gva.es/datos/2024/02/29/pdf/2024_1771.pdf#page=8",
+            "note": "Generalitat Valenciana · Decreto 26/2024, apartado 4.2 a): cubiertas y dos niveles de huecos"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-ferrocarril",
@@ -928,7 +1336,33 @@
         -60.05
       ],
       "requiresSection": false,
-      "interiorView": true
+      "interiorView": true,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/testero-arcos-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Detalle de un testero de mampostería con pilastras de ladrillo, tres ventanales altos y tres portones arqueados.",
+            "caption": "Tres grandes arcos en la parte baja y tres ventanas en la alta. El cierre visible en los portones y el enmarcado permiten leer ambos niveles sin confundirlos con pasos públicos.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_05.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Reparación de locomotoras en 1949",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image025.jpg",
+            "note": "Archivo histórico publicado en CONTRAST / APIPS · no se conserva la posición de cada máquina en el estado actual"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-gruas",
@@ -992,7 +1426,23 @@
         -9
       ],
       "requiresSection": false,
-      "interiorView": true
+      "interiorView": true,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Vista longitudinal del interior",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image027.jpg",
+            "note": "Itinerario didáctico CONTRAST / APIPS · fotografía de referencia, enlazada sin copia en el Atlas"
+          },
+          {
+            "label": "Nave en uso a finales de los años cincuenta",
+            "url": "https://memoriaindustrial.es/wp-content/uploads/2023/12/De-chatarra-a-patrimoniol.pdf#page=34",
+            "note": "Fondo Biblioteca Valenciana Nicolau Primitiu · fotografía publicada en De chatarra a patrimonio, p. impresa 33"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-oficios",
@@ -1056,7 +1506,28 @@
         12
       ],
       "requiresSection": false,
-      "interiorView": true
+      "interiorView": true,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Interior de 1928",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image022.jpg",
+            "note": "Archivo histórico publicado en CONTRAST / APIPS · situación anterior a la ampliación de 1930"
+          },
+          {
+            "label": "Reparación de locomotoras en 1949",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image025.jpg",
+            "note": "Archivo histórico publicado en CONTRAST / APIPS · no se conserva la posición de cada máquina en el estado actual"
+          },
+          {
+            "label": "Nave en uso a finales de los años cincuenta",
+            "url": "https://memoriaindustrial.es/wp-content/uploads/2023/12/De-chatarra-a-patrimoniol.pdf#page=34",
+            "note": "Fondo Biblioteca Valenciana Nicolau Primitiu · fotografía publicada en De chatarra a patrimonio, p. impresa 33"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-ampliacion",
@@ -1120,7 +1591,38 @@
         60.6
       ],
       "requiresSection": false,
-      "interiorView": false
+      "interiorView": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/cuatro-testero-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Los cuatro testeros juntos, con dos naves centrales más altas que las laterales, desde una isleta con vegetación.",
+            "caption": "Una mirada al conjunto distingue la sección escalonada de la nave y su separación respecto a la calle.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_03.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Testeros de 1925",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image021.jpg",
+            "note": "Fotografía de León, 1925 · CONTRAST / APIPS · se aprecia una nave lateral más corta"
+          },
+          {
+            "label": "Interior de 1928",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image022.jpg",
+            "note": "Archivo histórico publicado en CONTRAST / APIPS · situación anterior a la ampliación de 1930"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-restauracion",
@@ -1184,7 +1686,47 @@
         -11
       ],
       "requiresSection": false,
-      "interiorView": false
+      "interiorView": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/nave-2015.webp",
+            "width": 330,
+            "height": 91,
+            "kind": "archive",
+            "dateLabel": "4 de enero de 2015",
+            "author": "Diego Delso · delso.photo",
+            "alt": "Vista panorámica de la larga fachada de los Talleres Generales en la explanada industrial.",
+            "caption": "Así se veía la nave desde la explanada en 2015. La galería bajo la cubierta, la sucesión de arcos y el acceso cubierto ayudan a comparar este frente con el edificio actual.",
+            "url": "https://commons.wikimedia.org/wiki/File:Nave_de_la_antigua_siderurgia,_Puerto_de_Sagunto,_Espa%C3%B1a,_2015-01-04,_DD_93.JPG",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/talleres/fotos/verja-testero-2023.webp",
+            "width": 250,
+            "height": 187,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Vista oblicua de los testeros y sus portones detrás de una verja metálica burdeos.",
+            "caption": "La verja es un límite del recinto. Que aparezcan portones en la visita virtual no acredita un acceso físico por ellos.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_11.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Actuaciones de conservación en 2026",
+            "url": "https://ivc.gva.es/es/escena/cultura-impulsa-la-ampliacion-del-aforo-del-teatro-romano-y-nuevas-mejoras-en-el-conjunto-monumental-de-sagunto",
+            "note": "Institut Valencià de Cultura · incluye labores de conservación en la Nave de Talleres; no acredita reapertura general"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-seccion",
@@ -1250,7 +1792,38 @@
         0
       ],
       "requiresSection": true,
-      "interiorView": false
+      "interiorView": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/cubiertas-escalonadas-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Vista oblicua del encuentro entre naves altas y bajas con los cuerpos elevados en la cubierta.",
+            "caption": "La escalera de alturas deja distinguir el hueco sobre la nave baja de los lucernarios que siguen las cumbreras.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_20.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Vista longitudinal del interior",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image027.jpg",
+            "note": "Itinerario didáctico CONTRAST / APIPS · fotografía de referencia, enlazada sin copia en el Atlas"
+          },
+          {
+            "label": "Descripción patrimonial de la nave",
+            "url": "https://dogv.gva.es/datos/2024/02/29/pdf/2024_1771.pdf#page=8",
+            "note": "Generalitat Valenciana · Decreto 26/2024, apartado 4.2 a): cubiertas y dos niveles de huecos"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-memoria",
@@ -1314,7 +1887,38 @@
         31
       ],
       "requiresSection": false,
-      "interiorView": true
+      "interiorView": true,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/nave-2015.webp",
+            "width": 330,
+            "height": 91,
+            "kind": "archive",
+            "dateLabel": "4 de enero de 2015",
+            "author": "Diego Delso · delso.photo",
+            "alt": "Vista panorámica de la larga fachada de los Talleres Generales en la explanada industrial.",
+            "caption": "Así se veía la nave desde la explanada en 2015. La galería bajo la cubierta, la sucesión de arcos y el acceso cubierto ayudan a comparar este frente con el edificio actual.",
+            "url": "https://commons.wikimedia.org/wiki/File:Nave_de_la_antigua_siderurgia,_Puerto_de_Sagunto,_Espa%C3%B1a,_2015-01-04,_DD_93.JPG",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Reparación de locomotoras en 1949",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_naus_archivos/image025.jpg",
+            "note": "Archivo histórico publicado en CONTRAST / APIPS · no se conserva la posición de cada máquina en el estado actual"
+          },
+          {
+            "label": "Nave en uso a finales de los años cincuenta",
+            "url": "https://memoriaindustrial.es/wp-content/uploads/2023/12/De-chatarra-a-patrimoniol.pdf#page=34",
+            "note": "Fondo Biblioteca Valenciana Nicolau Primitiu · fotografía publicada en De chatarra a patrimonio, p. impresa 33"
+          }
+        ]
+      }
     },
     {
       "id": "talleres-entorno",
@@ -1338,13 +1942,21 @@
             "tg-ayto2026"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En noviembre de 2026 el Ayuntamiento licitó la instalación de dos antiguas tolvas en la rotonda. La propuesta no se representa como ejecutada.",
+          "sourceIds": [
+            "tg-ayto-rotonda2026"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "La posición de la nave, su explanada y la continuidad espacial con el patrimonio industrial próximo.",
       "modelNote": "El contexto corresponde a cartografía contemporánea interpretada. No se reconstruye toda la siderúrgica desaparecida ni se presenta la explanada como espacio de acceso libre confirmado.",
       "sourceIds": [
         "tg-boe2024",
-        "tg-ayto2026"
+        "tg-ayto2026",
+        "tg-ayto-rotonda2026"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1378,7 +1990,47 @@
         -0.7679637436998845
       ],
       "requiresSection": false,
-      "interiorView": false
+      "interiorView": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/talleres/fotos/entorno-talleres-2023.webp",
+            "width": 250,
+            "height": 187,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Cruce y vegetación delante de la nave; al fondo se ve la torre del Alto Horno.",
+            "caption": "La explanada mantiene la escala fabril. Al fondo se reconoce el Alto Horno; la vista no representa la rotonda proyectada de las tolvas.",
+            "url": "https://commons.wikimedia.org/wiki/File:Talleres_Generales_AHV_en_Puerto_de_Sagunto_21.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/talleres/fotos/nave-2015.webp",
+            "width": 330,
+            "height": 91,
+            "kind": "archive",
+            "dateLabel": "4 de enero de 2015",
+            "author": "Diego Delso · delso.photo",
+            "alt": "Vista panorámica de la larga fachada de los Talleres Generales en la explanada industrial.",
+            "caption": "Así se veía la nave desde la explanada en 2015. La galería bajo la cubierta, la sucesión de arcos y el acceso cubierto ayudan a comparar este frente con el edificio actual.",
+            "url": "https://commons.wikimedia.org/wiki/File:Nave_de_la_antigua_siderurgia,_Puerto_de_Sagunto,_Espa%C3%B1a,_2015-01-04,_DD_93.JPG",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Dos tolvas proyectadas para la rotonda",
+            "url": "https://aytosagunto.es/es/actualidad/2026-11-24-sale-a-licitacion-el-proyecto-de-adecuacion-paisajistica-de-la-rotonda-de-la-nave-de-talleres-en-puerto-de-sagunto/",
+            "note": "Ayuntamiento de Sagunto · anuncio de licitación del 24 de noviembre de 2026; el render no es una foto de lo construido"
+          }
+        ]
+      }
     }
   ],
   "regions": [
@@ -1689,6 +2341,13 @@
       "locator": "Contraste del entorno y las cubiertas mediante el servicio PNOA empleado por el atlas.",
       "note": "El terreno y el espacio urbano se interpretan a partir de cartografía contemporánea. Las alturas no medidas y los detalles menores del contexto son aproximados.",
       "accessed": "2026-11-20"
+    },
+    {
+      "id": "tg-ayto-rotonda2026",
+      "title": "Licitación de la adecuación paisajística de la rotonda de Talleres",
+      "url": "https://aytosagunto.es/es/actualidad/2026-11-24-sale-a-licitacion-el-proyecto-de-adecuacion-paisajistica-de-la-rotonda-de-la-nave-de-talleres-en-puerto-de-sagunto/",
+      "type": "institutional",
+      "consulted": "2026-12-18"
     }
   ],
   "timeline": [
