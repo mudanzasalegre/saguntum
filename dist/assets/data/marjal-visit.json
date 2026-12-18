@@ -265,6 +265,20 @@
             "license": "CC BY",
             "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
             "adaptation": "Recorte y compresión WebP del servicio ICV; orientación norte arriba."
+          },
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/marjal/fotos/fotges-cubeta-ortofotos.webp",
+            "width": 1100,
+            "height": 1250,
+            "alt": "Cuatro ortofotos de la misma cubeta junto a les Fotges, captadas en 2018, 2021, 2024 y 2025. Dentro del mismo contorno cambian los claros, la vegetación y las manchas húmedas.",
+            "author": "PNOA · IGN/SCNE; Institut Cartogràfic Valencià · Generalitat Valenciana; colaboradores de OpenStreetMap (contorno, ODbL)",
+            "dateLabel": "PNOA 2018, 2021 y 2024 · ICV 2025",
+            "caption": "El perímetro amarillo es la zona cartografiada, no la orilla de cada fecha. Las láminas de agua varían; los tonos oscuros pueden ser agua, suelo húmedo o vegetación.",
+            "url": "https://pnoa.ign.es/pnoa-imagen/ortofotos-pnoa-anuales",
+            "license": "CC BY 4.0 (PNOA); CC BY (ICV)",
+            "licenseUrl": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+            "adaptation": "Cuatro recortes con el mismo encuadre. El contorno de OpenStreetMap (ODbL) se superpone como referencia."
           }
         ],
         "archiveLinks": [
@@ -277,6 +291,11 @@
             "label": "El mismo refugio desde el otro extremo · agosto de 2025",
             "url": "https://s0.wklcdn.com/image_47/1435658/229074823/137253258.700x525.jpg",
             "note": "Foto de Ramón Tamarit en Wikiloc; el cañizo se reconoce junto a la caseta."
+          },
+          {
+            "label": "Área de encharcamiento intermitente · OpenStreetMap",
+            "url": "https://www.openstreetmap.org/relation/14371582",
+            "note": "Contorno de referencia para comparar los cuatro vuelos. No indica nivel ni pretende dar la posición del agua hoy."
           }
         ]
       }

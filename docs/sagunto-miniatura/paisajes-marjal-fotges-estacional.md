@@ -1,0 +1,17 @@
+# Marjal dels Moros · la cubeta de les Fotges no es una laguna de orilla fija
+
+La fototeca de **Observatori de les Fotges** compara exactamente el mismo encuadre. El terreno dentro del contorno intermitente [OSM 14371582](https://www.openstreetmap.org/relation/14371582) aparece con claros de suelo y vegetación en 2018 y 2024; en 2021 hay manchas ocres más continuas y en 2025 cambia otra vez el mosaico. Son observaciones de cuatro vuelos, no de todo el año. Se contrastó además el infrarrojo ICV 2025: la respuesta de las plantas permite distinguir parte de la cubierta vegetal, pero no convertir los tonos oscuros restantes en un mapa seguro de inundación. No se asignan estación, profundidad, cota ni hectáreas inundadas.
+
+**No se ha cambiado la geometría, los niveles, el terreno ni el recorrido** en esta entrega. Dejar toda esa cubeta como agua permanente habría sustituido suelo y vegetación por una superficie que no figura en las ortofotos. Las actuaciones hídricas del [proyecto de Fundación Global Nature de 2026](https://fundacionglobalnature.org/mares-circulares-arranca-un-proyecto-para-restaurar-el-litoral-valenciano-desde-las-dunas/) son contexto de gestión, no prueba de formas ejecutadas o cotas actuales.
+
+## Repetición y fuentes
+
+- [PNOA Anual](https://pnoa.ign.es/pnoa-imagen/ortofotos-pnoa-anuales), IGN/SCNE. WMS `https://www.ign.es/wms/pnoa-historico`, capas `PNOA2018`, `PNOA2021` y `PNOA2024`. Los recortes de las capas anuales 2022 y 2023 salieron en blanco y no se incluyeron. Obra derivada de PNOA 2018, 2021 y 2024, [CC BY 4.0](https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf) scne.es.
+- [Ortofoto de Valencia ICV 2025](https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), Generalitat Valenciana, CC BY. WMS `https://terramapas.icv.gva.es/0202_2025PVAL0015`, capas `2025PVAL0015_RGB` e `2025PVAL0015_IRG`. El mosaico RGB es el mostrado; el IRG sólo se usó como contraste. El catálogo da el intervalo provincial del vuelo (30 de marzo a 24 de mayo de 2025), no un día exacto para este punto.
+- Recortes GetMap 1.1.1, EPSG:4326, BBOX `-0.262,39.6292,-0.2528,39.6359`, 1280 × 1210, norte arriba. El perímetro sobrepuesto se atribuye a los [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL.
+
+## Una diferencia entre visores encontrada al revisar el agua
+
+Atlas clásico carga `marjal-water.json` y construye el mar y dieciséis láminas interiores con cotas de presentación. La cubeta intermitente queda fuera; la prueba comprueba un punto interior de su contorno y otro en la lámina cartografiada de l'Estany. En cambio, Atlas progresivo y Simulador se sirven de `territory/world.json`, cuyo `water` sólo contiene el polígono marino. La fábrica de la visita añade madera y vegetación, no láminas. Por eso ver el agua en la ortofoto del Simulador no demuestra que exista una superficie 3D comparable.
+
+La primera prueba utilizable para recuperar esa paridad sería una lámina estable documentada, limitada a la visita, con los mismos datos editoriales del Atlas clásico, sin deprimir el terreno ni atribuir realidad física a una altura no medida. Antes de extenderla a otras láminas conviene revisar desde ambas orillas y desde arriba la continuidad de agua, terreno y senderos en los dos visores. La lectura de la fototeca sí es común a ambos, incluido el modo plano.

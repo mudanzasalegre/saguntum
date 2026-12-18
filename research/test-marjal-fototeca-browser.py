@@ -62,6 +62,15 @@ with sync_playwright() as p:
   if not collection.evaluate('(el)=>el.open'):collection.locator('summary').click()
   expect(collection.get_by_role('link',name='Interior del Observatori de la Mar · noviembre de 2026',exact=True)).to_be_visible(timeout=10000)
   expect(collection.get_by_role('link',name='Atalaya de la séquia de Montcada · abril de 2024',exact=True)).to_have_count(0)
+  if mobile:select.select_option('fotges')
+  elif mode.startswith('Atlas clásico'):page.locator('[data-landscape-focus="fotges"]').click()
+  else:page.locator('#sim-stop').select_option('fotges')
+  if not collection.evaluate('(el)=>el.open'):collection.locator('summary').click()
+  basin=collection.locator('img[src$="fotges-cubeta-ortofotos.webp"]')
+  expect(basin).to_have_attribute('alt','Cuatro ortofotos de la misma cubeta junto a les Fotges, captadas en 2018, 2021, 2024 y 2025. Dentro del mismo contorno cambian los claros, la vegetación y las manchas húmedas.')
+  basin.scroll_into_view_if_needed(timeout=10000)
+  page.wait_for_function("img=>img.complete&&img.naturalWidth===1100&&img.naturalHeight===1250",arg=basin.element_handle(),timeout=10000)
+  expect(collection.get_by_role('link',name='Área de encharcamiento intermitente · OpenStreetMap',exact=True)).to_have_attribute('href','https://www.openstreetmap.org/relation/14371582')
   assert all(url.startswith(base) for url in fetches),fetches
   if mobile:select.select_option('ceacv')
   elif mode.startswith('Atlas clásico'):page.locator('[data-landscape-focus="ceacv"]').click()
@@ -71,6 +80,6 @@ with sync_playwright() as p:
   assert len([u for u in fetches if u.endswith('/assets/data/marjal-visit.json')])==1,fetches
   assert not errors,errors
   assert not broken,broken
-  print(mode,': galería, licencia, archivo y cambio CEACV→l’Era→Mirador panorámico→l’Estany→saladar→CEACV OK, 0 JS/HTTP',flush=True)
+  print(mode,': galería, licencia, archivo y cambio CEACV→l’Era→Mirador panorámico→l’Estany→saladar→les Fotges→CEACV OK, 0 JS/HTTP',flush=True)
   ctx.close()
  browser.close()
