@@ -1,0 +1,9 @@
+# Paisajes · Alqueria dels Frares: las crujías no tienen la misma altura
+
+La fase inicial dejaba visible el patio en un volumen uniforme a 7 m. El contorno ahora se divide en una crujía baja al SO, una central al NE, el cuerpo alto al SE y su hombro bajo. La banda del SO entre el patio y la explanada se deja sin cubierta y se diferencia con un cierre bajo indicativo. Son alturas proxy de las superficies observadas. No se miden con ellas las cumbreras, los aleros ni las alturas libres de las habitaciones.
+
+## Contraste
+
+- La [guía del CEACV, páginas 5–6](https://mediambient.gva.es/documents/20550103/91057945/Gu%C3%ADa%2Bde%2Brecursos%2Bdel%2BCEACV/dd051f58-1d7e-47e4-8973-de972ed532ca?version=1.1#page=5) muestra que sólo parte del edificio alcanza la segunda planta. La [ortofoto ICV de 2025](https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion) fija las discontinuidades de los volúmenes.
+- Alturas de superficie sobre suelo: [WCS público IGN, MDSnE2.5, recorte ETRS89 UTM 30N](https://wcs-mds.idee.es/mds?service=WCS&version=2.0.1&request=GetCoverage&coverageId=mdsn_e025&subset=x%28734545,734653%29&subset=y%284390480,4390610%29&format=image%2Ftiff). Es la malla de 2,5 m de primera cobertura; el año de vuelo local no se ha verificado. Se comprobaron seis muestras de 10 m en el núcleo SE, cuatro de cinco muestras de 5 m en el ala SO, 4–6 m al NE y cuatro muestras consecutivas de 4 m en el hombro SE. El contacto con el patio tiende a mezclar cubierta y suelo: se excluyó como referencia de altura. La banda SO, fuera de las crujías, dio seis muestras seguidas de 0 m.
+- Prueba reproducible: `node research/test-marjal-saladar-boardwalk.mjs --worker`. Comprueba tres cotas proxy, cinco rayos de patio despejados, conservación del contorno reclamado y geometría idéntica en Simulador nativo y trabajador. No presupone pendientes, fachadas ni el interior detallado, que siguen pendientes.

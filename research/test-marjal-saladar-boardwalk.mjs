@@ -188,13 +188,21 @@ for(let i=0;i<7;i++){
 }
 assert.ok(eraStairs.every((y,i)=>i===0||y<eraStairs[i-1]-.10));
 const frares=candidate.group.getObjectByName(fraresName);
-assert.ok(frares?.isMesh);
+assert.ok(frares?.isGroup);
 const patio=record.survey.ceacv.courtyard.slice(0,-1).map(ll=>atlasProject(...ll));
 const center=patio.reduce((s,p)=>({x:s.x+p.x/patio.length,z:s.z+p.z/patio.length}),{x:0,z:0});
 const roofSample=atlasProject(-.26630395,39.632585126);
 const castsDown=(x,z)=>new THREE.Raycaster(new THREE.Vector3(x,25,z),new THREE.Vector3(0,-1,0)).intersectObject(frares).length;
 for(const p of [center,...patio.map(p=>({x:(p.x+center.x)/2,z:(p.z+center.z)/2}))])assert.equal(castsDown(p.x,p.z),0,'Patio al cielo, sin caras en el suelo ni a media altura');
 assert.ok(castsDown(roofSample.x,roofSample.z)>0,'La crujía contigua debe seguir cubierta');
+const roofTop=(px,py)=>{
+ const p=atlasProject(-.26696+.00106*px/719,39.633-.00094*py/827);
+ return new THREE.Raycaster(new THREE.Vector3(p.x,25,p.z),new THREE.Vector3(0,-1,0)).intersectObject(frares).at(0)?.point.y;
+};
+const roofGround=heightAt(...Object.values(atlasProject(...record.survey.ceacv.coordinate)));
+close(roofTop(443,505)-roofGround,10);
+close(roofTop(276,388)-roofGround,5);
+close(roofTop(398,343)-roofGround,5.5);
 const simInventory=await loadHeritageCatalog(project);
 assert.equal(simInventory.issues.length,0);
 assert.equal(simInventory.places.find(place=>place.id===id).href,'#marjal-moros');
@@ -208,8 +216,10 @@ close(geometryAudit(native.group,1.96),.12);
 const nativeDigest=meshDigest(native.group);
 assert.ok(native.claims[0].ids.has('164651541'));
 const nativeFrares=native.group.getObjectByName(fraresName);
-assert.ok(nativeFrares?.isMesh);
-const nativeFraresDigest=timberDigest([[fraresName,nativeFrares.geometry.attributes.position.array]]);
+assert.ok(nativeFrares?.isGroup);
+const nativeFraresMeshes=nativeFrares.children.map(o=>[o.name,o.geometry.attributes.position.array]);
+const nativeFraresDigest=timberDigest(nativeFraresMeshes);
+assert.deepEqual(nativeFrares.children.map(o=>o.name.split(' · ').at(-1)).sort(),['cierre bajo del patio','hombro-se','ne','se','so']);
 const workerOption=process.argv.indexOf('--worker');
 if(workerOption!==-1){
  // A mocked DedicatedWorkerGlobalScope exercises the distributed worker
@@ -226,9 +236,9 @@ if(workerOption!==-1){
  const workerDigest=timberDigest(result.objects.filter(o=>o.name.startsWith(woodPrefix))
   .map(o=>[o.name,result.geometries[o.geometry].attributes.position.array]));
  assert.equal(workerDigest,nativeDigest,'Regenera el bundle: las posiciones nativas de la Marjal y las del worker divergen');
- const fraresPart=result.objects.find(o=>o.name===fraresName);
- assert.ok(fraresPart);
- assert.equal(timberDigest([[fraresName,result.geometries[fraresPart.geometry].attributes.position.array]]),nativeFraresDigest);
+ const parts=result.objects.filter(o=>nativeFraresMeshes.some(([name])=>name===o.name));
+ assert.equal(parts.length,5);
+ assert.equal(timberDigest(parts.map(o=>[o.name,result.geometries[o.geometry].attributes.position.array])),nativeFraresDigest);
  assert.ok(result.claims[0].ids.has('164651541'));
  console.log('Patio y exclusión verificados en Atlas y Simulador; SHA-256 de la Alqueria:',nativeFraresDigest);
  console.log('Paridad worker/nativo SHA-256:',workerDigest);
