@@ -231,7 +231,9 @@
       "modelNote": "La escena histórica conserva el litoral contemporáneo como referencia. La frontera entre las dos visitas es una división del atlas.",
       "sourceIds": [
         "p-apertura",
-        "p-historia"
+        "p-historia",
+        "p-icv-2025-pergolas",
+        "p-icv-cinta-1985"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -287,6 +289,36 @@
             "url": "https://www.valenciaport.com/puertos/sagunto/el-pantalan-de-minerales/",
             "note": "Archivo institucional de la Autoridad Portuaria de Valencia. No confundir la línea industrial con el paseo actual."
           }
+        ],
+        "photos": [
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/pantalan-paseo/fotos/pantalan-paseo-icv-2025.webp",
+            "width": 1440,
+            "height": 384,
+            "alt": "Fotografía aérea del paseo moderno desde el acceso terrestre y de los primeros apoyos aislados en el mar.",
+            "dateLabel": "Primavera de 2025",
+            "author": "Institut Cartogràfic Valencià",
+            "caption": "El mismo encuadre que los vuelos históricos. Se distingue el paseo, sus áreas de sombra, el mirador y el hueco de agua entre apoyos.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "license": "Creative Commons Attribution",
+            "licenseUrl": "http://www.opendefinition.org/licenses/cc-by",
+            "adaptation": "Recorte alineado con el eje del Pantalán, con cambio de escala y conversión a WebP."
+          },
+          {
+            "kind": "archive",
+            "src": "./assets/visitas/pantalan-paseo/fotos/pantalan-paseo-icv-1985.webp",
+            "width": 1440,
+            "height": 384,
+            "alt": "El eje industrial del Pantalán cruza la playa y sigue sobre el agua; su sombra cae al norte.",
+            "dateLabel": "Vuelo nacional 1982–1986",
+            "author": "Institut Cartogràfic Valencià",
+            "caption": "Referencia dentro de la serie catalogada como 1985. Se distinguen la continuidad del tablero y la antigua línea de costa, no el estado de cada máquina.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1985-nacional-de-la-comunitat-valenciana-pancromatica-y-de-50-cm-de-resolucion",
+            "license": "Creative Commons Attribution",
+            "licenseUrl": "http://www.opendefinition.org/licenses/cc-by",
+            "adaptation": "Recorte alineado con el eje del Pantalán, con cambio de escala y conversión a WebP."
+          }
         ]
       }
     },
@@ -305,13 +337,23 @@
             "p-apertura"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "La rampa del nuevo paseo y la unión con el paseo marítimo antiguo son actuaciones distintas. Costas publicó en 2025 la solicitud y el plano de una pasarela desmontable para la transición entre las dos aceras; no está confirmada aquí su instalación.",
+          "sourceIds": [
+            "p-accesible",
+            "p-costas-enlace-2025"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Los muros laterales, el despiece del pavimento y los paneles de memoria industrial.",
-      "modelNote": "El trazado se interpreta sobre cartografía contemporánea. Los textos históricos de los paneles no se transcriben ni se inventan.",
+      "modelNote": "El trazado se interpreta sobre cartografía contemporánea. Los textos históricos de los paneles no se transcriben ni se inventan. No se ha dibujado como ejecutada la pasarela de enlace entre las dos aceras: el expediente sólo acredita el proyecto de conexión, no un acceso comprobado.",
       "sourceIds": [
         "p-apertura",
-        "p-foto-rampa"
+        "p-foto-rampa",
+        "p-accesible",
+        "p-costas-enlace-2025"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -363,6 +405,11 @@
             "label": "Escalinata y rellano junto al acceso",
             "url": "https://aytosagunto.es/media/vehh1cfl/img_4519-c.jpg",
             "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Vista terrestre de la escalinata."
+          },
+          {
+            "label": "Plano de la pasarela propuesta para unir los dos paseos",
+            "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/46-valencia/2025/20250211-aut-pasarela-pm-pantalan-sagunto/PLANO%20PASARELA%20ACCESIBLE.pdf",
+            "note": "Demarcación de Costas, 2025. En amarillo, enlace propuesto al norte de la glorieta. No es el plano de la rampa interior ni prueba la instalación."
           }
         ]
       }
@@ -1020,7 +1067,7 @@
       "regionId": "memoria",
       "period": "industrial",
       "intro": "Cambia a la recreación de hacia 1984–1987 y reconoce el antiguo tablero.",
-      "narrative": "Relaciona la cinta con el espacio de servicio y sigue su dirección hasta la plataforma de carga, en la visita marítima.",
+      "narrative": "Relaciona la cinta con el espacio de servicio y sigue su dirección hasta la plataforma de carga, en la visita marítima. Los vuelos históricos enseñan que la orilla y el recinto portuario eran diferentes; el visor conserva el territorio actual como contexto de la restitución.",
       "facts": [
         {
           "text": "Las instalaciones terrestres incluían un tolvín receptor y una cinta anclada al tablero.",
@@ -1041,7 +1088,10 @@
       "modelNote": "Restitución histórica aproximada. Se mantienen como contexto la costa y la trama actual; no se recrea una paleocosta de los años setenta.",
       "sourceIds": [
         "p-historia",
-        "p-archivo"
+        "p-archivo",
+        "p-icv-cinta-1977",
+        "p-icv-cinta-1985",
+        "p-icv-cinta-1989"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1093,6 +1143,50 @@
             "label": "Galería histórica del pantalán de minerales",
             "url": "https://www.valenciaport.com/puertos/sagunto/el-pantalan-de-minerales/",
             "note": "Autoridad Portuaria de Valencia. El entramado industrial precede al paseo público."
+          }
+        ],
+        "photos": [
+          {
+            "kind": "archive",
+            "src": "./assets/visitas/pantalan-paseo/fotos/pantalan-paseo-icv-1977.webp",
+            "width": 1440,
+            "height": 384,
+            "alt": "Pantalán continuo por el lado de la playa y comienzo del tramo marítimo, antes del paseo actual.",
+            "dateLabel": "Vuelo interministerial 1976–1978",
+            "author": "Institut Cartogràfic Valencià",
+            "caption": "El vuelo de la serie catalogada como 1977 muestra el tablero en continuo antes de la transformación de la franja portuaria. No permite datar un día de funcionamiento.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1977-interministerial-de-la-comunitat-valenciana-pancromatica-y-de-25-cm-de-resoluc",
+            "license": "Creative Commons Attribution",
+            "licenseUrl": "http://www.opendefinition.org/licenses/cc-by",
+            "adaptation": "Recorte alineado con el eje del Pantalán, con cambio de escala y conversión a WebP."
+          },
+          {
+            "kind": "archive",
+            "src": "./assets/visitas/pantalan-paseo/fotos/pantalan-paseo-icv-1985.webp",
+            "width": 1440,
+            "height": 384,
+            "alt": "El eje industrial del Pantalán cruza la playa y sigue sobre el agua; su sombra cae al norte.",
+            "dateLabel": "Vuelo nacional 1982–1986",
+            "author": "Institut Cartogràfic Valencià",
+            "caption": "Referencia dentro de la serie catalogada como 1985. Se distinguen la continuidad del tablero y la antigua línea de costa, no el estado de cada máquina.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1985-nacional-de-la-comunitat-valenciana-pancromatica-y-de-50-cm-de-resolucion",
+            "license": "Creative Commons Attribution",
+            "licenseUrl": "http://www.opendefinition.org/licenses/cc-by",
+            "adaptation": "Recorte alineado con el eje del Pantalán, con cambio de escala y conversión a WebP."
+          },
+          {
+            "kind": "archive",
+            "src": "./assets/visitas/pantalan-paseo/fotos/pantalan-paseo-icv-1989.webp",
+            "width": 1440,
+            "height": 384,
+            "alt": "Fotografía aérea en color de la continuidad del Pantalán y la orilla anterior al paseo.",
+            "dateLabel": "Vuelo de costas 1989–1990",
+            "author": "Institut Cartogràfic Valencià",
+            "caption": "Una imagen posterior al periodo representado, pero anterior al desmontaje de los vanos. Que se vea el tablero no prueba que siguiera transportando mineral.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1989-de-la-costa-de-la-comunitat-valenciana-en-rgb-y-de-10-cm-de-resolucion",
+            "license": "Creative Commons Attribution",
+            "licenseUrl": "http://www.opendefinition.org/licenses/cc-by",
+            "adaptation": "Recorte alineado con el eje del Pantalán, con cambio de escala y conversión a WebP."
           }
         ]
       }
@@ -1293,6 +1387,46 @@
       "locator": "2025PVAL0015_RGB, entorno del paseo terrestre del Pantalán.",
       "year": 2025,
       "note": "Confirma posición relativa y sentido de los quiebros. Ni esta ortofoto ni la imagen de 2024 acredita la cota individual ni el número de pilares."
+    },
+    {
+      "id": "p-icv-cinta-1977",
+      "title": "Ortofoto ICV del litoral, serie 1977",
+      "author": "Institut Cartogràfic Valencià",
+      "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1977-interministerial-de-la-comunitat-valenciana-pancromatica-y-de-25-cm-de-resoluc",
+      "type": "ortofotografía histórica oficial",
+      "locator": "Costa de El Port de Sagunt, Pantalán de Sierra Menera. Vuelo interministerial 1976–1978.",
+      "year": 1977,
+      "note": "Interpretación de huella, contexto litoral y continuidad del tablero; no prueba de inventario o funcionamiento de maquinaria."
+    },
+    {
+      "id": "p-icv-cinta-1985",
+      "title": "Ortofoto ICV del litoral, serie 1985",
+      "author": "Institut Cartogràfic Valencià",
+      "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1985-nacional-de-la-comunitat-valenciana-pancromatica-y-de-50-cm-de-resolucion",
+      "type": "ortofotografía histórica oficial",
+      "locator": "Costa de El Port de Sagunt, Pantalán de Sierra Menera. Vuelo nacional 1982–1986.",
+      "year": 1985,
+      "note": "Interpretación de huella, contexto litoral y continuidad del tablero; no prueba de inventario o funcionamiento de maquinaria."
+    },
+    {
+      "id": "p-icv-cinta-1989",
+      "title": "Ortofoto ICV del litoral, serie 1989",
+      "author": "Institut Cartogràfic Valencià",
+      "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-1989-de-la-costa-de-la-comunitat-valenciana-en-rgb-y-de-10-cm-de-resolucion",
+      "type": "ortofotografía histórica oficial",
+      "locator": "Costa de El Port de Sagunt, Pantalán de Sierra Menera. Vuelo de costas 1989–1990.",
+      "year": 1989,
+      "note": "Interpretación de huella, contexto litoral y continuidad del tablero; no prueba de inventario o funcionamiento de maquinaria."
+    },
+    {
+      "id": "p-costas-enlace-2025",
+      "title": "Consulta de Costas para la pasarela desmontable entre los dos paseos",
+      "author": "Demarcación de Costas en València / Ayuntamiento de Sagunto",
+      "url": "https://www.miteco.gob.es/es/costas/participacion-publica/46-aut-pasarela-pm-pantalan-sagunto.html",
+      "type": "expediente de información pública y plano de propuesta",
+      "locator": "Solicitud municipal 2118745C; Expte. 2/2025; candidato a unión de aceras al norte de la glorieta.",
+      "year": 2025,
+      "note": "Es una propuesta separada del itinerario en rampa dentro del Paseo del Pantalán. Información pública y adjudicación del suministro 2195743T no acreditan recepción, instalación ni disponibilidad actual."
     }
   ],
   "timeline": [

@@ -1470,12 +1470,21 @@
             "sm-reloj-2026"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Ignasi Corresa sitúa la maquinaria recuperada a los pies de la nave central a finales de 2025. La fotografía municipal de 2026 permite verla de frente; no fija su ubicación exacta junto al muro.",
+          "sourceIds": [
+            "sm-reloj-2026",
+            "sm-reloj-corresa-2025"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Busca la esfera que mira a la Plaça Major: tiene números romanos con IIII. La esfera exterior y la maquinaria restaurada son piezas distintas.",
-      "modelNote": "La cámara enfoca la única esfera documentada en el frente de la plaza. Los aros y la numeración se modelan con proporciones aproximadas; la posición de las agujas no muestra la hora real. No se sitúa ni se reconstruye el mecanismo que se expone en el templo.",
+      "modelNote": "La cámara enfoca la única esfera documentada en el frente de la plaza. Los aros y la numeración se modelan con proporciones aproximadas; la posición de las agujas no muestra la hora real. El mecanismo expuesto a los pies de la nave está explicado en un esquema aparte: no se coloca una vitrina virtual ni se deduce su planta, reverso o funcionamiento.",
       "sourceIds": [
-        "sm-reloj-2026"
+        "sm-reloj-2026",
+        "sm-reloj-corresa-2025"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1496,6 +1505,17 @@
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
+          {
+            "src": "./assets/visitas/santa-maria/fotos/reloj-mecanismo-expuesto-2026.webp",
+            "width": 880,
+            "height": 760,
+            "kind": "diagram",
+            "dateLabel": "2026 · esquema frontal",
+            "author": "Saguntum",
+            "alt": "Esquema de dos ruedas laterales, el eje y el engranaje central del reloj municipal sobre un soporte de madera cruzada con tres pesas suspendidas.",
+            "caption": "Lectura del mecanismo recuperado, no de la esfera de la torre. Las ruedas y el soporte se distinguen en la foto municipal; las formas secundarias son aproximadas y no se reconstruye la parte trasera.",
+            "url": "https://aytosagunto.es/es/actualidad/2026-03-05-el-ayuntamiento-de-sagunto-recupera-y-exhibe-el-reloj-mecanico-municipal/"
+          },
           {
             "src": "./assets/visitas/santa-maria/fotos/reloj-esfera.webp",
             "width": 880,
@@ -2025,6 +2045,16 @@
       "locator": "Tabla de campanas actuales: seis campanas principales de 1948; localización y fundidor",
       "note": "El conjunto incluye también otras piezas. Se evita equiparar la fecha de la torre con la de todas sus campanas.",
       "accessed": "2026-11-19"
+    },
+    {
+      "id": "sm-reloj-corresa-2025",
+      "title": "Una campanada contra l’oblit",
+      "author": "Ignasi Corresa i Marín",
+      "publisher": "Levante-EMV · reproducido por Campaners de la Catedral de València",
+      "date": "2025-12-30",
+      "type": "testimonio especializado",
+      "url": "https://www.campaners.com/php/textos.php?text=14803",
+      "note": "Describe la exhibición a los pies de la nave central de Santa María. No fija el punto exacto de la sala ni una posición topográfica en planta."
     },
     {
       "id": "sm-reloj-2026",
