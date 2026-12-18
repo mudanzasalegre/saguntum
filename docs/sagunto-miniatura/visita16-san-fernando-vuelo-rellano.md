@@ -1,0 +1,9 @@
+# San Fernando · El vuelo del rellano junto a la reja
+
+En la fotografía inferior izquierda de [Miguel Aparici Navarro, *CASVA* 7, p. 17 (2025)](https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=17) se ve el canto claro del rellano y de las dos huellas metálicas sobre una franja de sombra. El canto sobresale del respaldo de mampostería. La toma alta de la misma página permite distinguir estos elementos de la cubierta exenta, y la [vista superior de Ricsol](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-57.jpg) contrasta su orden. Ninguna permite medir cuánto vuela el metal ni reconstruir sus anclajes.
+
+En la maqueta, sólo retrocede el hombro superior del respaldo de piedra bajo esas tres piezas. El retranqueo se concentra en los 28 cm superiores de la malla, con un canto modelado de unos 10–16 cm de diferencia respecto al borde anterior, hacia dentro del apoyo. Son estimaciones visuales, no dimensiones de obra. Se conservan el pie del apoyo, las nueve huellas inferiores, las dos huellas metálicas y la plataforma de arriba, sus alturas, la barandilla, la reja cerrada y el recorrido. **La escalera es exterior; no se recrea nada bajo la cubierta.**
+
+[Antes y después en Atlas y Simulador](visita16-san-fernando-vuelo-rellano-visores.webp). No se vuelven a publicar las fotos.
+
+**Comprobación:** dos vistas WebGL 2 por visor y una sola malla modificada de las 436 del Castillo. En los constructores completo y compacto se comprobaron iguales los nueve apoyos inferiores, las esquinas del pie y la cota superior de cada apoyo. A 375 px, Atlas ligero y el plano del Simulador mantienen San Fernando → Puerta de San Fernando → San Fernando. No se ha comprobado un teléfono físico ni se ha actualizado el Site.

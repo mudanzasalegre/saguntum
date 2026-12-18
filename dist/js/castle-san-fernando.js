@@ -435,10 +435,22 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     }
   };
   const toe=(u,v,x,z)=>Math.min(heightAt(x,z)-.13,baseGateStep-.13);
+  // Exposed metal steps and landing have a short projection past the stone
+  // backing (CASVA 7, p.17). Set back only the upper shoulder; the lower
+  // footprint, tread skins, handrail and heights remain unchanged.
+  function stairBacking(u,w,y,edge,recess,tint){
+    const thickness=.28;
+    const ring=(edge,h)=>[[u,inside],[w,inside],[w,edge],[u,edge]].map(([a,b])=>position(curtain,a,b,h));
+    const a=ring(edge,toe),b=ring(edge,y-thickness),c=ring(edge-recess,y);
+    shell(batch,stairBody,a,b,tint,false);
+    shell(batch,stairBody,b,c,tint);
+  }
   for(let i=0;i<nGateSteps;i++){
     const u=mix(stairFoot,stairTop,i/nGateSteps),w=mix(stairFoot,stairTop,(i+1)/nGateSteps);
     const y=stepY(i+1);
-    slab(curtain,stairBody,u,w,inside,outside,toe,y-.05,.94+(i%3)*.035);
+    const tint=.94+(i%3)*.035;
+    if(i>=nGateSteps-2)stairBacking(u,w,y-.05,outside,i===nGateSteps-2?.10:.16,tint);
+    else slab(curtain,stairBody,u,w,inside,outside,toe,y-.05,tint);
     // Aparici 2025 (CASVA 7, p.17): two pale tread-edge profiles immediately
     // below the dark landing. Change only the finish of two existing skins;
     // the visible masonry backing and the shape of the flight stay untouched.
@@ -446,7 +458,7 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     slab(curtain,transition?railMetal:stepStone,u,w,inside,outside,y-.05,y,transition?1.06:.88+(i%4)*.03,{topSkin:!transition});
     if(transition)metalTop(u,w,inside,outside,y,1);
   }
-  slab(curtain,stairBody,stairTop,landingEnd,inside,outside-.13,toe,landingY-.11,.96);
+  stairBacking(stairTop,landingEnd,landingY-.11,outside-.13,.10,.96);
   slab(curtain,deckMetal,stairTop,landingEnd,inside,outside+.08,landingY-.11,landingY,.99,{topSkin:false});
   metalTop(stairTop,landingEnd,inside,outside+.08,landingY,2);
   const railSide=outside-.055;
