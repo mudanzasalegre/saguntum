@@ -17,7 +17,7 @@
   "sectionNote": "Sección didáctica de la máquina conservada y rehabilitada. Retira parte de la envolvente para mostrar el vaso; formas secundarias, desgaste y alturas relativas del terreno conservan un margen de aproximación.",
   "mapInstructions": "Selecciona una parada en el alzado; en pantalla ancha se muestra también la planta del recinto.",
   "mapNote": "Alzado y planta de la maqueta, contrastados con planos y ortofoto. Las alturas del modelo se refieren a un origen exterior aproximado; las cotas del proyecto se conservan en la documentación con su referencia propia.",
-  "visitNote": "La exploración de niveles elevados es virtual. La información presencial de la Fundación indica que las plataformas superiores no son visitables.",
+  "visitNote": "El recorrido presencial pasa por el pabellón, la plataforma de trabajo, el interior y el primer nivel del sistema de refrigeración. Las vistas de niveles superiores del Atlas son virtuales y no indican acceso público.",
   "methodology": [
     "La descripción del BOE, el folleto de la Fundación y la documentación de los arquitectos definen las dimensiones principales y la lógica de la máquina. El modelo sigue sus datos, manteniendo explícitas las aproximaciones de detalle.",
     "Los niveles rotulados en la sección de proyecto y las alturas redondeadas del BOE se registran con sus respectivas referencias. No se deriva una cota topográfica de calle a partir de un origen vertical no identificado.",
@@ -404,13 +404,21 @@
             "ha-casa"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En el proyecto modificado de 2008, las puertas abatibles previstas se sustituyeron por peldaños y un refuerzo del contorno del hueco. Una fotografía de 2023 confirma un peldaño metálico en al menos una boca; no permite atribuir el mismo umbral a las tres.",
+          "sourceIds": [
+            "ha-memoria2008"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Los bordes irregulares del refractario junto a los accesos y la pieza metálica nueva.",
       "modelNote": "La posición y el perfil de los huecos se aproximan a partir del reportaje. Se diferencian de las bocas industriales de pequeño diámetro. Antes del puente, la rampa inclinada reproduce las cuatro juntas longitudinales que se distinguen a contraluz en la fotografía de Mariela Apollonio; su anchura en la maqueta es interpretativa.",
       "sourceIds": [
         "ha-boe2024",
-        "ha-casa"
+        "ha-casa",
+        "ha-memoria2008"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -487,6 +495,11 @@
             "label": "Planta y sección de la rehabilitación",
             "url": "https://lacasadelaarquitectura.es/recurso/restauracion-del-alto-horno-numero-2/309b8639-4a25-47c3-8bb1-0a6c1b5f182e",
             "note": "Gradolí & Sanz · La Casa de la Arquitectura, láminas 06 y 07 · la sección es una referencia de diseño, no un levantamiento actual"
+          },
+          {
+            "label": "Peldaños y refuerzo de las bocas en el proyecto modificado",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Memoria%20rehab%20AHn2.pdf#page=13",
+            "note": "Texto del proyecto de 2008, no detalle acotado de cada umbral."
           }
         ]
       }
@@ -1763,6 +1776,14 @@
             "ha-upv-tapapiqueras"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "El pabellón organiza el acceso y alberga la proyección inicial. En la obra de 2008 ya se ve el graderío en bruto; el proyecto modificado preveía un falso techo de paneles acústicos. Las fotos de obra no muestran los acabados actuales.",
+          "sourceIds": [
+            "ha-memoria2008",
+            "ha-fundacio"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "El perfil inclinado del pabellón, el corredor de acceso y el límite del recinto. Junto al pabellón se distingue el gran disco horizontal del tapapiqueras y el cuerpo suspendido al otro lado de su pedestal.",
@@ -1771,7 +1792,8 @@
         "ha-boe2024",
         "ha-europa2012",
         "ha-casa",
-        "ha-upv-tapapiqueras"
+        "ha-upv-tapapiqueras",
+        "ha-memoria2008"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1872,6 +1894,11 @@
             "label": "Medidas y procedencia del ejemplar expuesto",
             "url": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=25",
             "note": "Estudio de Patricia Cerezo González, UPV. Contrastar las páginas 25–28; imágenes no republicadas."
+          },
+          {
+            "label": "Interior del pabellón en obra, en 2008",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Memoria%20rehab%20AHn2.pdf#page=192",
+            "note": "Anexo fotográfico del proyecto de Carmel Gradolí, Luis Francisco Herrero y Arturo Sanz; el graderío estaba aún sin acabados. No muestra la sala actual."
           }
         ]
       }

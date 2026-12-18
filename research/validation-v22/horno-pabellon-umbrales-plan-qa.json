@@ -1,0 +1,58 @@
+[
+  {
+    "view": "/index.html?vista=plano#horno/",
+    "id": "horno-acceso",
+    "pass": true,
+    "archivePage": "#page=13",
+    "photos": 2
+  },
+  {
+    "view": "/index.html?vista=plano#horno/",
+    "id": "horno-entorno",
+    "pass": true,
+    "archivePage": "#page=192",
+    "photos": 3
+  },
+  {
+    "view": "/index.html?vista=plano&atlas3d=progresivo#horno/",
+    "id": "horno-acceso",
+    "pass": true,
+    "archivePage": "#page=13",
+    "photos": 2
+  },
+  {
+    "view": "/index.html?vista=plano&atlas3d=progresivo#horno/",
+    "id": "horno-entorno",
+    "pass": true,
+    "archivePage": "#page=192",
+    "photos": 3
+  },
+  {
+    "view": "/index.html?vista=plano#simulador/horno/",
+    "id": "horno-acceso",
+    "pass": true,
+    "archivePage": "#page=13",
+    "photos": 2
+  },
+  {
+    "view": "/index.html?vista=plano#simulador/horno/",
+    "id": "horno-entorno",
+    "pass": true,
+    "archivePage": "#page=192",
+    "photos": 3
+  },
+  {
+    "view": "/index.html?vista=ligera#horno/",
+    "id": "horno-acceso",
+    "pass": true,
+    "archivePage": "#page=13",
+    "photos": 2
+  },
+  {
+    "view": "/index.html?vista=ligera#horno/",
+    "id": "horno-entorno",
+    "pass": true,
+    "archivePage": "#page=192",
+    "photos": 3
+  }
+]
