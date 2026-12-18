@@ -35,6 +35,7 @@ import {appendTheatreCanopyLattice,appendTheatreCanopyCrossing,appendTheatreCano
 import * as THREE from '../assets/vendor/three.core.js';
 import {rearEndRecesses,appendRearEndRecessBacks} from './theatre-rear-end-recesses.js';
 import {appendTheatreEnvirons,theatreEnvironsRoadIds,theatreWestPassageDesign} from './theatre-environs.js';
+import {appendWestRearPlatform} from './theatre-west-rear-platform.js';
 
 // Architectural reading of the conserved / rehabilitated theatre. Metric
 // proportions: Hernández et al., CAR 2 (1993); current shell: Grassi / Portaceli
@@ -891,6 +892,13 @@ function appendStageEastGrilles(b,key,sideX,z){
  plan('hyposcaenium',[[-22,-3],[22,-3],[22,-9.4],[-22,-9.4]],'stage','interpretation');
  plan('cloaca',[[-.65,2.9],[.65,2.9],[.65,-22.9],[-.65,-22.9]],'path','interpretation');
 
+ // Represent only the surveyed-in-plan projection of the retained west
+ // platform. It is context: no new route, trigger, ground edit or click focus.
+ const westRearPlatform=appendWestRearPlatform(b,K,(x,z)=>{
+  const p=localWorld(x,0,z);return heightAt(p.x,p.z)-base;
+ });
+ qa.rehabilitation.westRearPlatform=westRearPlatform;
+ plan('zocalo-poniente-plataforma',westRearPlatform.footprint,'wall','mixed');
  const environs=appendTheatreEnvirons({batch:b,key:K,plan,localWorld,toLocal,heightAt,base});qa.environs=environs.qa;
  const resources=b.finish(group);group.updateMatrixWorld(true);
  const meshes=group.children.filter(o=>o.isMesh),bounds=new THREE.Box3();

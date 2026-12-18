@@ -4227,6 +4227,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/zocalo-poniente-plataforma-visores.webp",
+            "width": 1712,
+            "height": 632,
+            "author": "Saguntum · modelo del Atlas y del Simulador",
+            "dateLabel": "Teatro actual · plataforma exterior de poniente",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-zocalo-poniente-plataforma.md",
+            "alt": "Comparativa del Teatro actual con el mismo suelo y cámara. El zócalo bajo se prolonga bajo la torre occidental sin cambiar la fachada alta.",
+            "caption": "En el extremo occidental, el zócalo avanza cerca de cinco metros hacia el casco por debajo de la torre. La cara alta, los vanos y la rasante no cambian. La plataforma no es un paso añadido al recorrido.",
+            "license": "Lámina propia de Saguntum. Alzado de Grassi y Portaceli e ICV e IGN/PNOA sólo como referencias enlazadas."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/escena-pano-sur-regueros-visores.webp",
             "width": 1200,
             "height": 785,
