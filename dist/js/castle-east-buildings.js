@@ -51,11 +51,12 @@ export function buildEastBarracks({THREE,batch,key,platforms,ground,heightAt,sec
   }
   if(cursor<length)section(at(cursor),b,{id,bottom:foundation,top,thickness,kind,broken,tint,seed:342});
  }
- function sockets(a,b,y,id,count){
+ function sockets(a,b,y,id,count,minT=0){
   if(detail!=='full')return;
   const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz),nx=-dz/l,nz=dx/l,yaw=-Math.atan2(dz,dx);
   for(let i=0;i<count;i++){
-   const p=lerp(a,b,(i+.5)/count),yy=(typeof y==='function'?y(p):y)+.025*Math.sin(i*2.7);
+   const t=(i+.5)/count;if(t<minT)continue;
+   const p=lerp(a,b,t),yy=(typeof y==='function'?y(p):y)+.025*Math.sin(i*2.7);
    // Shallow putlog recesses with a worn masonry rim, not blind painted doors.
    batch.box(key(id,'mortar'),p.x+nx*.32,yy,p.z+nz*.32,.14+rand(i)*.05,.16,.055,yaw,.48);
    batch.box(key(id,'brick'),p.x+nx*.34,yy+.10,p.z+nz*.34,.23,.045,.07,yaw,.83);
@@ -80,12 +81,20 @@ export function buildEastBarracks({THREE,batch,key,platforms,ground,heightAt,sec
    const room=inset([backW,backE,innerE,innerW],.32);
    masks.push({id:f.id+'-rooms',outline:room,polygon:room,center:f.center,width:length,depth:width,floorY:floor,permanent:true,clipContext:false});
    const tread=p=>batteryLongitudinalPosition(f,p)<NORTH_WALK_BREAK?high:low;
+   const flightEnd=.18,landing=lerp(backW,backE,flightEnd);
    // Narrow wall walk, stepped in two sections; the rest is an open interior.
-   for(const [u,v,y]of [[.18,NORTH_WALK_BREAK,high],[NORTH_WALK_BREAK,1,low]]){
+   for(const [u,v,y]of [[flightEnd,NORTH_WALK_BREAK,high],[NORTH_WALK_BREAK,1,low]]){
     const p=[lerp(outerW,outerE,u),lerp(outerW,outerE,v),lerp(backW,backE,v),lerp(backW,backE,u)];
     flatFloor(p,y+.025,f.id+'-adarve','east-earth',.93);
    }
-   panel(backW,backE,{id:f.id,floor,top:tread,openings:[{at:length*.33,width:.85,sill:0,head:1.83},{at:length*.78,width:.92,sill:0,head:1.72}],thickness:.64});
+   // The court-side face follows the western flight below the landing
+   // (Mike 2014, Ricsol 24/28). A full-height continuation in front of this
+   // line made a vertical screen beside the stair. Do not copy the slope
+   // of the separate outer parapet or infer anything behind the masonry.
+   const run=distance(backW,landing),rise=high-(plaza+.23);
+   const innerCrest=p=>plaza+.23+rise*clamp(distance(backW,p)/run);
+   panel(backW,landing,{id:f.id,floor,top:innerCrest,thickness:.64});
+   panel(landing,backE,{id:f.id,floor,top:tread,openings:[{at:length*.33-run,width:.85,sill:0,head:1.83},{at:length*.78-run,width:.92,sill:0,head:1.72}],thickness:.64});
    // Surviving outer face of roofless rooms: lower and interrupted, not a roof.
    const front=almenaraNorthLowFront({batch,key,id:f.id,a:innerW,b:innerE,center:f.center,floor});
    panel(innerW,innerE,{id:f.id,floor,top:front.top,openings:front.openings,thickness:.48,kind:'east-masonry',broken:true,genericLintel:false});
@@ -95,11 +104,11 @@ export function buildEastBarracks({THREE,batch,key,platforms,ground,heightAt,sec
     panel(a,b,{id:f.id,floor,top:p=>floor+1.34+(1-distance(a,p)/len)*.55,thickness:.45,kind:'east-masonry',broken:true,
      openings:t>0&&t<1?[{at:len*.63,width:.72,sill:0,head:2.2}]:[]});
    }
-   const stairW=lerp(outerW,innerW,tAdarve*.52),stairE=lerp(lerp(outerW,outerE,.18),lerp(innerW,innerE,.18),tAdarve*.52);
+   const stairW=lerp(outerW,innerW,tAdarve*.52),stairE=lerp(lerp(outerW,outerE,flightEnd),lerp(innerW,innerE,flightEnd),tAdarve*.52);
    stair(stairW,stairE,plaza+.08,high,1.08,f.id,16);
-   // Solid side cheek follows the stair slope rather than cutting across it.
-   section(backW,lerp(backW,backE,.18),{id:f.id,bottom:plaza-.10,top:p=>plaza+(high-plaza)*clamp(distance(backW,p)/(length*.18))+.23,thickness:.24,kind:'east-render'});
-   sockets(backW,backE,p=>tread(p)-.63,f.id,20);
+   sockets(backW,backE,p=>tread(p)-.63,f.id,20,flightEnd);
+   record.northFlightCheek={from:[backW.x,innerCrest(backW),backW.z],to:[landing.x,innerCrest(landing),landing.z],
+    exactHistoricProfile:false,outerParapetUnchanged:true,publicAccess:false};
    record.barracks.push({id:f.id,polygon:poly,floorY:floor,roof:false,wallWalkWidthsM:[1.25],wallWalkLevels:[high,low],openCourtyard:true,source:'Ricsol 24/28; Commons Plaça Almenara 01, 2014; mapped footprint',heightConfidence:'relative photographic estimate'});
   }else{
    // Eastern pavilion: high eastern back wall, open western facade with
