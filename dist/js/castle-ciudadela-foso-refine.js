@@ -18,7 +18,7 @@ function intervals(axis,min,max){
 }
 // Refine only triangles touching this small open collar. Shared-edge splits
 // include the existing grid vertices so transitions have no hanging corners.
-export function refineFosoTerrain(geometry,previous,{grade,detail,meshStep=.35}){
+export function refineFosoTerrain(geometry,previous,{grade,detail,meshStep=.35,normalStep=.045}){
   const at=geometry.attributes,old=at.position.array,idx=geometry.index.array;
   const pos=Array.from(old),uv=Array.from(at.uv.array),norm=Array.from(at.normal.array),indices=[];
   const X=[],Z=[],cells=new Map(),vertices=new Map(),step=meshStep,bin=1;
@@ -34,7 +34,7 @@ export function refineFosoTerrain(geometry,previous,{grade,detail,meshStep=.35})
   const add=([x,y,z,u,v,nx,ny,nz])=>{
     const yy=grade(x,z,y),k=[x,z,yy].map(v=>Math.round(v*100000)).join(',');
     if(vertices.has(k))return vertices.get(k);
-    const i=pos.length/3,dx=.045,sx=-nx/Math.max(.15,ny),sz=-nz/Math.max(.15,ny);
+    const i=pos.length/3,dx=normalStep,sx=-nx/Math.max(.15,ny),sz=-nz/Math.max(.15,ny);
     const gx=(grade(x+dx,z,y+dx*sx)-grade(x-dx,z,y-dx*sx))/(2*dx);
     const gz=(grade(x,z+dx,y+dx*sz)-grade(x,z-dx,y-dx*sz))/(2*dx);
     const length=Math.hypot(gx,1,gz);

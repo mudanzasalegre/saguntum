@@ -4,6 +4,7 @@ import {reliefDelta} from './territory-heritage-relief.js';
 import {refineFosoTerrain} from './castle-ciudadela-foso-refine.js';
 import {project} from './territory-coordinates.js';
 import {createFosoNorthShoulder} from './castle-foso-north-shoulder.js';
+import {createCiudadelaFosoEastToe} from './castle-ciudadela-foso-east-toe.js';
 import {describeGroundEffect,groundEffectsOf} from './territory-ground-effects.js';
 import {insideTriangleCut} from './polygon-excavation.js';
 
@@ -24,7 +25,7 @@ function joinRectangles(rows){
 
 export function conservationGround({group,material,heightAt,bounds}){
  const original=material.onBeforeCompile,overlay=material.clone();
- const shoulder=createFosoNorthShoulder(project);
+ const shoulder=createFosoNorthShoulder(project),eastToe=createCiudadelaFosoEastToe(project);
  const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});
  const gradedDepth=depth.clone();
  material.shadowSide=overlay.shadowSide=T.FrontSide;
@@ -163,6 +164,10 @@ export function conservationGround({group,material,heightAt,bounds}){
   // this away from the gravel, contact sampler and walkable surfaces.
   if(active.some(p=>p.fosoInnerRefinement)&&l<s.minX&&t<s.minZ&&r>s.maxX&&b>s.maxZ){
    refineFosoTerrain(g,(x,z)=>grade(x,z),shoulder);
+  }
+  const eastern=eastToe.detail;
+  if(active.some(p=>p.fosoInnerRefinement)&&l<eastern.minX&&t<eastern.minZ&&r>eastern.maxX&&b>eastern.maxZ){
+   refineFosoTerrain(g,(x,z)=>grade(x,z),eastToe);
   }
   g.computeBoundingSphere();
   const mesh=new T.Mesh(g,overlay);mesh.castShadow=mesh.receiveShadow=true;
