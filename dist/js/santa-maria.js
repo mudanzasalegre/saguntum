@@ -428,6 +428,67 @@ function doorLeaves(b,K,{id,x,z,y=.12,yaw,w,h,finish='wood'}){
  }
  const[xx,zz]=onFace(x,z,yaw,0,.086);b.box(detail,xx,y+h/2,zz,.038,h,.025,yaw,.65);
 }
+// The Evangelio tympanum is empty of its lost figures, not of its supports.
+// Joanbanjo: north tympanum (08-01-2011) and frontal portal (31-08-2011).
+// These are relative, deliberately simplified stone silhouettes, not a tracing.
+function northPortalRemnants(b,K,{x,y,z,yaw,w,h,archH}){
+ const stone=K('portada-norte','mixed','trim'),rise=archH-h;
+ const shelfY=h+rise*.225,topY=h+rise*.844;
+ const emit=(u,v,points,front,tint)=>{
+  const back=.22; // tympanum face is .24: embed a small part, never float.
+  const [px,pz]=onFace(x,z,yaw,u,(back+front)/2);
+  shapeMesh(b,stone,path(points),px,y+v,pz,front-back,yaw,tint);
+ };
+ for(const off of[-.239,0,.224]){
+  const u=w*off,r=w*.044;
+  emit(u,shelfY,[[-r,0],[-r,.038],[-.65*r,.076],[.65*r,.076],[r,.038],[r,0]],.43,.84);
+  emit(u,shelfY+.076,[[-r*.92,0],[-r*.92,.038],[r*.92,.038],[r*.92,0]],.457,.94);
+ }
+ // Central canopy fragment: stepped lower lip and plain taper only. Neither
+ // a statue nor any of the indistinct carved faces is restored here.
+ emit(0,topY-.24,[[-.105,0],[-.21,.082],[-.23,.154],[.23,.154],[.21,.082],[.105,0]],.48,.78);
+ emit(0,topY-.10,[[-.23,0],[-.23,.09],[-.18,.138],[.18,.138],[.23,.09],[.23,0]],.49,.91);
+ emit(0,topY+.033,[[-.18,0],[-.16,.145],[0,.255],[.16,.145],[.18,0]],.424,.92);
+ // Narrow sill tying the three still-empty bases together; keep the lintel,
+ // arch rings, doors, threshold and masonry entry aperture exactly as before.
+ const [sx,sz]=onFace(x,z,yaw,0,.285);
+ b.box(stone,sx,y+shelfY-.039,sz,w*.88,.06,.12,yaw,.90);
+}
+
+// The three Mediodía archivolts end differently: the outer one springs
+// from two carved corbels with distinguishable headdresses, not two cubes.
+// Serrano 2018; Rosario Torrejón 2022 and dated photos. Relative profiles
+// only; no guessed face anatomy, heraldry, chronology, or surveyed offsets.
+function southPortalCorbels(b,K,{x,y,z,yaw,outerW,archH,rings}){
+ const stone=K('portada-sur','mixed','trim'),outer=rings-1,span=outerW+outer*.43;
+ const spring=archH+outer*.29-span*.78,depth=.16+outer*.13;
+ // Front-view left: rolled cloth with a lateral fold. Right: wider hood
+ // falling around the lower, narrow volume. Each profile is y, centre
+ // shift, half-width and front projection, relative to the ring's spring.
+ const profiles=[
+  [[-.43,.015,.05,.083],[-.34,.009,.101,.142],[-.22,-.018,.133,.178],[-.115,-.027,.158,.157],[-.043,-.043,.174,.132],[.035,-.021,.151,.093]],
+  [[-.43,0,.048,.077],[-.33,.012,.098,.128],[-.225,.009,.149,.158],[-.126,-.007,.171,.172],[-.053,.009,.167,.134],[.035,.004,.137,.092]]
+ ];
+ const N=14,back=depth-.09;
+ for(let side=0;side<2;side++){
+  const u=(side?1:-1)*(span/2+.065), profile=profiles[side], positions=[];
+  const point=([v,offset,r,push],a)=>{
+   const d=(back+depth+push)/2+(depth+push-back)/2*Math.cos(a);
+   const [px,pz]=onFace(x,z,yaw,u+offset+r*Math.sin(a),d);
+   return[px,y+spring+v,pz];
+  };
+  for(let j=1;j<profile.length;j++)for(let i=0;i<N;i++){
+   const a=i*TAU/N,c=(i+1)*TAU/N;
+   quad(positions,point(profile[j-1],a),point(profile[j-1],c),point(profile[j],c),point(profile[j],a));
+  }
+  for(const [j,sign]of[[0,-1],[profile.length-1,1]]){
+   const line=profile[j],[v,offset,,push]=line, [px,pz]=onFace(x,z,yaw,u+offset,(back+depth+push)/2);
+   for(let i=0;i<N;i++)positions.push(px,y+spring+v,pz,...point(line,(i+(sign>0?0:1))*TAU/N),...point(line,(i+(sign>0?1:0))*TAU/N));
+  }
+  b.raw(stone,positions,.90+side*.025);
+ }
+}
+
 function portal(b,K,{id,x,z,y=.12,yaw,w=3.5,h=4.8,archH=7.4,rings=4,period='medieval',finish='wood'}){
  const k=K(id,period,'trim'),outerW=w+1.0;
  // The opening reaches the ground: use one open-bottom contour. A rectangular
@@ -438,8 +499,10 @@ function portal(b,K,{id,x,z,y=.12,yaw,w=3.5,h=4.8,archH=7.4,rings=4,period='medi
  for(const side of[-1,1])for(let n=0;n<rings;n++){
   const[xx,zz]=onFace(x,z,yaw,side*(outerW/2+.19+n*.21),.13+n*.12);b.cylinder(k,xx,y+1.9,zz,.12,.12,3.8,8);b.box(k,xx,y+.15,zz,.30,.30,.30);b.box(k,xx,y+3.8,zz,.33,.23,.33);
  }
- for(const side of[-1,1]){const[xx,zz]=onFace(x,z,yaw,side*(outerW/2+.94),.32);b.box(k,xx,y+3.75,zz,.42,.48,.5);}
+ if(id==='portada-sur')southPortalCorbels(b,K,{x,y,z,yaw,outerW,archH,rings});
+ else for(const side of[-1,1]){const[xx,zz]=onFace(x,z,yaw,side*(outerW/2+.94),.32);b.box(k,xx,y+3.75,zz,.42,.48,.5);}
  const[dX,dZ]=onFace(x,z,yaw,0,-.30);doorLeaves(b,K,{id,x:dX,z:dZ,y,yaw,w:w-.08,h,finish});
+ if(id==='portada-norte')northPortalRemnants(b,K,{x,y,z,yaw,w,h,archH});
 }
 function roof(b,k,{x0,x1,z0,z1,y0,y1}){
  const p=[];quad(p,[x0,y0,z0],[x1,y1,z0],[x1,y1,z1],[x0,y0,z1]);b.raw(k,p);

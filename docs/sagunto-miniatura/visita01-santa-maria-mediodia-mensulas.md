@@ -1,0 +1,10 @@
+# Visita 01 · Santa María · ménsulas conservadas del Mediodía
+
+La parada **Portada del Mediodía**, separada del Evangelio y su tímpano, mostraba dos prismas genéricos al lado de la puerta. Se distinguen ahora dos apoyos de piedra al arranque de la arquivolta exterior: a la izquierda, una toca enrollada con un pliegue lateral; a la derecha, el volumen envolvente de la toca y el velo. Las dos piezas ocupan la posición relativa que se lee en las fotos y se enlazan a la moldura. La sección didáctica deja esta fachada sur visible.
+
+- [Alberto Serrano Monferrer, Braçal 55, 2018, pp. 125–138](https://www.academia.edu/38386111/Un_enfoque_a_la_Iglesia_de_santa_Mar%C3%ADa_de_Sagunto_tesoro_arquitect%C3%B3nico_del_Murviedro): la arquivolta exterior de las tres arranca sobre las cabezas.
+- [Carme Rosario Torrejón, 3 de marzo de 2022](<https://carmerosariotorrejon.wordpress.com/2022/03/03/a-la-moda/>): compara los dos tocados en las piezas conservadas. La maqueta interpreta las siluetas; no infiere identidades ni reconstruye rostros.
+- [Joanbanjo, foto de la jamba derecha, 8 de enero de 2011](<https://commons.wikimedia.org/wiki/File:Brancal_i_m%C3%A8nsula_de_la_portada_sud,_esgl%C3%A9sia_de_santa_Maria,_Sagunt.JPG>): copia WebP reducida sin recorte en la galería. [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), también para la adaptación. La foto doble de Rosario se ofrece sólo por enlace.
+- [Rondaller, vista de otra ménsula publicada en 2022](https://www.rondaller.cat/2022/04/12/itinerari-per-sagunt/): contraste óptico adicional; no se copia al repositorio.
+
+[Comparación de la malla aislada antes y después](./visita01-santa-maria-mediodia-mensulas-visores.png). No es una foto ni una captura WebGL del recorrido. Los perfiles son interpretativos: no se miden cotas exactas de la talla con una foto oblicua, ni se añaden las imágenes perdidas. Se conservan las hojas metálicas, arquivoltas, columnillas, tímpano, cruz, umbral, recorrido y terreno. En Node, las dos piezas quedan bajo el anillo exterior y los 24 rayos probados de la entrada no las intersectan. El corte didáctico conserva la fachada sur; no abre una nueva dependencia.

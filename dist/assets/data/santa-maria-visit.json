@@ -450,8 +450,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Sigue la sucesión de arquivoltas y compara la profundidad del marco con el plano del muro.",
-      "modelNote": "La maqueta simplifica la talla de la piedra y conserva vacíos los lugares de las esculturas desaparecidas.",
+      "lookFor": "Sigue las arquivoltas y mira el tímpano: sobre la línea de los apoyos vacíos aún sobresale el doselete central.",
+      "modelNote": "El modelo distingue el doselete y los apoyos conservados mediante perfiles simplificados. No reconstruye las figuras desaparecidas ni mide su talla.",
       "sourceIds": [
         "sm-ruta-iglesia",
         "sm-serrano-2018"
@@ -495,6 +495,16 @@
             "label": "Ver la portada del Evangelio desde el pretil, 2025",
             "url": "https://s1.wklcdn.com/image_200/6001308/208618801/127082977.700x525.jpg",
             "note": "politronko · salida publicada el 12 de abril de 2025 en Wikiloc; la fecha individual no consta. Se reconocen las arquivoltas, el remate curvo del pretil y la torre al fondo."
+          },
+          {
+            "label": "Ver la portada en 1923, con las figuras todavía en su sitio",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2025/08/Arse_58-74-89.pdf#page=2",
+            "note": "Otto Wunderlich · Archivo Wunderlich, IPCE (WUN-05193); figura 1 del estudio de ARSE 58, p. 74. Se enlaza sin reproducir."
+          },
+          {
+            "label": "Ver el detalle del tímpano y sus apoyos vacíos",
+            "url": "https://commons.wikimedia.org/wiki/File:Timp%C3%A0_de_la_portalada_nord,_esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
+            "note": "Joanbanjo, 8 de enero de 2011 · CC BY-SA 3.0. Fotografía del elemento conservado, no una restitución."
           },
           {
             "label": "Ver «Portada lado del Evangelio»",
@@ -576,7 +586,7 @@
             "dateLabel": "8 de enero de 2011",
             "author": "Joanbanjo",
             "alt": "Sillares de la escalinata de Santa María con inscripciones romanas reutilizadas.",
-            "caption": "Las letras conservadas son visibles en las piezas romanas integradas después en los peldaños.",
+            "caption": "Las letras conservadas se ven en dos bloques romanos encastrados, uno sobre otro, en la cara exterior central del pretil.",
             "url": "https://commons.wikimedia.org/wiki/File:Inscripcions_romanes_a_les_escales_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -622,9 +632,10 @@
           "confidence": "documented"
         },
         {
-          "text": "Su composición tiene tres arquivoltas y ménsulas con rostros, según el estudio de Serrano.",
+          "text": "La arquivolta exterior descansa sobre dos ménsulas con cabezas y tocados distintos. Se conservan en las jambas y no son las imágenes perdidas del tímpano.",
           "sourceIds": [
-            "sm-serrano-2018"
+            "sm-serrano-2018",
+            "sm-rosario-mediodia-2022"
           ],
           "confidence": "documented"
         },
@@ -636,12 +647,13 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Distingue las tres molduras del arco, el tímpano sin imágenes y las dos hojas metálicas. Compara el portal con el acceso norte y con el pequeño ámbito exterior del Mediodía.",
-      "modelNote": "Se contrasta el marco conservado con la fotografía de detalle y se resume el aspecto metálico de las hojas. La talla figurativa perdida no se restituye; la cruz y el murete exterior se modelan como piezas del contexto urbano.",
+      "lookFor": "Busca las dos ménsulas al comienzo de la moldura exterior: a la izquierda, una toca enrollada; a la derecha, una toca con velo. Levanta la vista al tímpano y vuelve después a las hojas metálicas.",
+      "modelNote": "Las ménsulas conservadas se distinguen por el perfil de la piedra, sin reproducir los rostros. No se restituyen las figuras desaparecidas; las hojas metálicas, la cruz y el murete se mantienen.",
       "sourceIds": [
         "sm-ruta-iglesia",
         "sm-serrano-2018",
-        "sm-south-cross-photo"
+        "sm-south-cross-photo",
+        "sm-rosario-mediodia-2022"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -675,6 +687,20 @@
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/santa-maria/fotos/portada-mediodia-mensula.webp",
+            "width": 660,
+            "height": 880,
+            "kind": "documentary",
+            "dateLabel": "8 de enero de 2011",
+            "author": "Joanbanjo",
+            "alt": "Ménsula derecha tallada como una cabeza con toca, en el arranque de la arquivolta exterior del Mediodía.",
+            "caption": "La arquivolta exterior llega al brancal sobre una cabeza con toca y velo. No es una de las imágenes figurativas perdidas del tímpano.",
+            "url": "https://commons.wikimedia.org/wiki/File:Brancal_i_m%C3%A8nsula_de_la_portada_sud,_esgl%C3%A9sia_de_santa_Maria,_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
           }
         ],
         "archiveLinks": [
@@ -682,6 +708,11 @@
             "label": "Ver la portada del Mediodía y su cruz, 2025",
             "url": "https://s1.wklcdn.com/image_200/6001308/208618799/127082929.700x525.jpg",
             "note": "politronko · salida publicada el 12 de abril de 2025 en Wikiloc; la fecha individual no consta. Se ven juntos la puerta, la cruz y los huecos altos."
+          },
+          {
+            "label": "Ver juntas las dos ménsulas y sus tocados",
+            "url": "https://carmerosariotorrejon.wordpress.com/2022/03/03/a-la-moda/",
+            "note": "Carme Rosario Torrejón, publicación de 3 de marzo de 2022. Las fotos y la explicación se enlazan, sin reproducir el montaje."
           },
           {
             "label": "Ver «Portada lado de la Epístola»",
@@ -2184,6 +2215,17 @@
       "accessed": "2026-11-26"
     },
     {
+      "id": "sm-rosario-mediodia-2022",
+      "title": "A la moda!",
+      "author": "Carme Rosario Torrejón",
+      "url": "https://carmerosariotorrejon.wordpress.com/2022/03/03/a-la-moda/",
+      "type": "estudio iconográfico con fotografías de las piezas",
+      "year": 2022,
+      "locator": "3 de marzo de 2022. Ménsulas de la portada sud de Santa Maria de Sagunt.",
+      "note": "Identifica dos tocados distintos en las piezas conservadas, sin identificar a las personas representadas. Se utiliza para una lectura aproximada de los volúmenes; la imagen de conjunto no se redistribuye.",
+      "accessed": "2026-12-18"
+    },
+    {
       "id": "sm-south-cross-photo",
       "title": "Santa María · cruz y portada del Mediodía",
       "author": "Joanbanjo",
@@ -2191,7 +2233,7 @@
       "type": "fotografía original del autor",
       "year": 2011,
       "locator": "8 de enero de 2011; pedestal, cruz, recinto cercano y portada meridional",
-      "note": "Fotografía original del pedestal, cruz y portada; contraste con las fotos del recinto de piedra aportadas por el usuario. Referencia visual, no imagen redistribuida. Licencia CC BY-SA 3.0.",
+      "note": "Fotografía original del pedestal, cruz y portada; contraste con las fotos del recinto de piedra aportadas por el usuario. La galería incluye una copia reducida en WebP sin recorte, CC BY-SA 3.0.",
       "accessed": "2026-11-26"
     },
     {
@@ -2215,7 +2257,7 @@
     "La sección retira superficies para explicar el espacio interior, conservando apoyos y nervaduras. No reproduce la cripta cegada, el antiguo órgano ni retablos o esculturas desaparecidos.",
     "Los arcos altos del exterior se interpretan con el estudio arquitectónico de Zaragozá, que destaca su función de evacuación de aguas. No se atribuye a la maqueta capacidad de cálculo estructural.",
     "Se distingue obra ejecutada, estudio, propuesta y anuncio. El comunicado del reloj de 2026 y el balance del anexo de 2025 se presentan con sus fechas y alcance.",
-    "Las fotografías y dibujos de las publicaciones sirven para contrastar formas. No se incorporan fotografías históricas a la experiencia; pueden consultarse en los enlaces de las fuentes.",
+    "Las galerías distinguen fotografías recientes y de archivo. Se alojan únicamente copias con derechos de reutilización comprobados; las referencias con permisos no acreditados se ofrecen por enlace.",
     "Las tres paradas interiores usan posiciones de observación dentro del modelo y conservan la cubierta. La silueta occidental, la hornacina cóncava y los acabados de bóveda se contrastan con fotografías identificadas; los bancos y los detalles menores siguen siendo esquemáticos."
   ],
   "readingLegend": [
