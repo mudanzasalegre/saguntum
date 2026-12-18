@@ -33,13 +33,34 @@ function createLowerShelf(project){
  }
  return {corners,grade};
 }
+// Local continuation of the exposed rock shoulder immediately outside
+// vertices 105–106. The same upper/lower break occurs in both ICV flights.
+// This is a conservative terrain cap, not the measured top of the rock.
+// Keep the first 2 m, the lower hillside and the stone curtain untouched.
+const shoulderAxis=[[-.282643866333,39.676504397958],[-.282538666623,39.676465675705],[-.282693976915,39.676423106486]];
+function createUpperShoulder(project){
+ const [o,e,s]=shoulderAxis.map(p=>project(...p));
+ const a=(e.x-o.x)/10,b=(s.x-o.x)/10,c=(e.z-o.z)/10,d=(s.z-o.z)/10,det=a*d-b*c;
+ const corners=[[-.65,2.08],[4.96,2.08],[-.65,4.94],[4.96,4.94]].map(([u,v])=>({x:o.x+a*u+b*v,z:o.z+c*u+d*v}));
+ function grade(x,z,raw){
+  const u=(d*(x-o.x)-b*(z-o.z))/det,v=(a*(z-o.z)-c*(x-o.x))/det;
+  if(u<=-.65||u>=4.96||v<=2.08)return raw;
+  const limit=4.94-.85*fade((u-3.45)/1.13);
+  if(v>=limit)return raw;
+  const across=(v-2.08)/(limit-2.08);
+  const taper=1.95*(1-fade((u+.65)/1.18)+fade((u-3.63)/1.33));
+  const target=155.21-.066*u-.065*(v-2.08)-taper-2.2*fade((across-.62)/.38);
+  return Math.max(raw,target);
+ }
+ return {corners,grade};
+}
 export function createDosMayoSouthRock(project){
  const [p,e,s]=anchors.map(a=>project(...a));
  const a=(e.x-p.x)/10,b=(s.x-p.x)/10,c=(e.z-p.z)/10,d=(s.z-p.z)/10,det=a*d-b*c;
  const corners=[[0,0],[width,0],[0,height],[width,height]].map(([u,v])=>({x:p.x+a*u+b*v,z:p.z+c*u+d*v}));
- const east=createLowerShelf(project),both=[...corners,...east.corners];
+ const east=createLowerShelf(project),high=createUpperShoulder(project),both=[...corners,...east.corners,...high.corners];
  const bounds={minX:Math.min(...both.map(z=>z.x)),maxX:Math.max(...both.map(z=>z.x)),minZ:Math.min(...both.map(z=>z.z)),maxZ:Math.max(...both.map(z=>z.z))};
- function grade(x,z,raw){
+ function gradeOldRock(x,z,raw){
   if(x<=bounds.minX||x>=bounds.maxX||z<=bounds.minZ||z>=bounds.maxZ)return raw;
   const u=(d*(x-p.x)-b*(z-p.z))/det,v=(a*(z-p.z)-c*(x-p.x))/det;
   if(u<=1||u>=width-1||v<=1||v>=height-1)return east.grade(x,z,raw);
@@ -53,5 +74,5 @@ export function createDosMayoSouthRock(project){
   const confidence=1-fade((q-f-.38)/.65);
   return raw+blend*confidence*Math.min(1.05,Math.max(0,(f-raw-.18)*.70));
  }
- return {bounds,detail:{minX:bounds.minX-.8,maxX:bounds.maxX+.8,minZ:bounds.minZ-.8,maxZ:bounds.maxZ+.8},grade};
+ return {bounds,detail:{minX:bounds.minX-.8,maxX:bounds.maxX+.8,minZ:bounds.minZ-.8,maxZ:bounds.maxZ+.8},grade:(x,z,raw)=>high.grade(x,z,gradeOldRock(x,z,raw))};
 }
