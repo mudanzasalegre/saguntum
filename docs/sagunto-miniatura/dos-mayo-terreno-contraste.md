@@ -1,0 +1,13 @@
+# Dos de Mayo · Dos diferencias del terreno, no de la muralla
+
+![Sondas al norte del retorno y en el flanco suroeste](dos-mayo-terreno-contraste.webp)
+
+Al **norte del retorno 57** de Dos de Mayo, 14 sondas entre E733064,5–733074,5 / N4395409,5–4395413,5 muestran que la malla local del Simulador queda una mediana de **1,04 m por encima** de la referencia combinada de suelo de ICV 2009 y 2015. Por ejemplo, en E733066,5 / N4395411,5, las medianas de esas nubes dan 158,93 y 158,79 m; la malla de terreno da 160,05 m. Son puntos al pie exterior, no la altura de la muralla ni la de su coronación. La [corrección anterior de la coronación](visita16-dos-mayo-retorno-coronacion.md) y el [ensayo de junta descartado](visita16-dos-mayo-junta-norte-franja-baja.md) trataban la fábrica, no esta ladera.
+
+En el **flanco suroeste** aparecen 12 sondas con signo contrario: el muestreador base queda **0,95 m por debajo** de esa referencia. Están fuera de la malla local rayada, así que no se ha confirmado ahí la cota renderizada ni se extrapola la corrección del [ramal sur del Espolón](visita16-espolon-rasante-sur.md). La ortofoto de 2024 sitúa ambos grupos en planta; no da una cota reciente.
+
+Se compararon medianas locales de al menos dos retornos de **clase 2** de cada vuelo, a menos de 1,02 m de cada sonda. Se excluyeron ventanas con más de 0,80 m de rango de cotas en cualquiera de los vuelos y pares de medianas separados más de 0,42 m. Las sondas cercanas pueden reutilizar retornos; la muestra parte de los puntos que mostraban diferencia y no mide el error de todo el terreno. La lectura del norte usa rayos sobre los triángulos del constructor de conservación del Simulador, reproducido con las rejillas de la rama. No se repitió la medición de altura en el Atlas clásico ni se usaron esos rayos para declarar paso accesible. [Tabla de las 26 sondas](dos-mayo-terreno-contraste-sondas.csv). Las cotas son ortométricas, en ETRS89 / UTM 30N.
+
+Los dos vuelos de puntos son **anteriores a las obras de 2017–2018**. Falta contrastar primero el suelo de 2023 para distinguir el desnivel persistente de posibles cambios de obra. No se ha movido la fábrica, el terreno, el itinerario ni el Site.
+
+Fuentes: [LiDAR ICV 2009](https://dadesobertes.gva.es/es/dataset/lidar-2009-de-05-puntos-por-metro-cuadrado-de-la-comunitat-valenciana), [LiDAR ICV 2015](https://dadesobertes.gva.es/es/dataset/lidar-2015-de-05-puntos-por-metro-cuadrado-de-la-provincia-de-valencia), tesela 732–4396; [PNOA 2024, WMS histórico IGN](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) sobre E732997–733081 / N4395387–4395426. ICV / IGN / PNOA / SCNE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Recorte y anotaciones propios.
