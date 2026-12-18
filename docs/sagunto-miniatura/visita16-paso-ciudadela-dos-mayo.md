@@ -15,3 +15,16 @@ La línea sigue el suelo de cada visor. Se estrecha donde lo hacen los paños y 
 ## Pruebas y límite de esta ronda
 
 Se reemplazan sólo tres segmentos de la línea genérica, manteniendo sus extremos y enlazando con el firme detallado. Los 4.792 centros de caras nuevos muestreados en cada visor quedan sobre el suelo, y los impactos verticales de contraste no atraviesan la fábrica. Se comprobó el punto de paso de Dos de Mayo en Atlas y Simulador, en WebKit móvil emulado a 375 px y en la vista plana de Chromium. La lámina muestra el mismo encuadre antes y después; no es una captura del Site público. Queda por afinar el tramo que sale del giro hacia la cota alta de Ciudadela y la transición más al oeste hacia el Espolón.
+
+
+## Una vista de 2015 desde Dos de Mayo
+
+La [foto n.º 9 del inventario de la Asociación Española de Amigos de los Castillos](https://www.xn--castillosdeespaa-lub.es/es/node/24212), de Rafael Moreno García, ofrece una vista en dirección a Ciudadela anterior al firme claro actual. El [JPEG original](https://www.xn--castillosdeespaa-lub.es/sites/castillosdeespana.es/files/images/sagunto68_1.jpg) conserva en EXIF la fecha de toma **19 de julio de 2015**; no contiene una posición de cámara. No es otra copia de la [vista n.º 85 de Ricsol](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-85.jpg): coinciden la disposición del frente curvo y la torre del Telégrafo al fondo, pero cambian el encuadre, la vegetación y el primer plano.
+
+![Situación del corredor, el frente curvo y la torre, con la cubierta sur aparte](visita16-paso-ciudadela-foto-aeac-2015-mapa.webp)
+
+- **En el lado norte del corredor:** la foto de 2015 distingue la cara de fábrica que sostiene una franja inclinada, un tramo corto de peldaños en primer plano y otro grupo junto a su extremo alto. La senda desnuda discurre a la derecha y no sube por esos peldaños. La foto no permite registrar su posición exacta ni vincular cada grupo con la [escalera norte y su cierre actuales](visita16-dos-mayo-escalera-localizacion.md).
+- **En el eje del paso:** en la [vista de la ruta de septiembre de 2026](https://s0.wklcdn.com/image_78/2344234/285934068/165344544.700x525.jpg) se reconoce el mismo relieve al fondo y se ve ya una cinta clara que gira por delante de la fábrica. La diferencia de encuadre oculta parte de los peldaños y no demuestra qué se conservó ni cómo se ejecutó el nuevo borde. No se toma el camino de 2015 por el firme actual.
+- **En la ladera sur:** la [cubierta de cuatro paños de San Fernando](visita16-san-fernando-cubierta-sur.md) queda fuera de este encuadre. La foto sirve para distinguir la senda y la fábrica escalonada de Dos de Mayo, no para reconstruir una escalera bajo aquella cubierta.
+
+El plano usa la [ortofoto PNOA de 2024](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) como contexto, con recorte E732990–733215 / N4395270–4395430, ETRS89 / UTM 30N. IGN / CNIG / PNOA / SCNE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). La flecha indica el sentido de la comparación, no el punto de toma ni un recorrido que deba seguirse. Las fotos externas sólo se enlazan: no se copian al repositorio, ni se cambian la geometría, los accesos o el Site.
