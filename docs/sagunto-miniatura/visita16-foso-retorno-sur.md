@@ -14,3 +14,13 @@ Este frente contiene dos mallas en el modelo. En su mitad oeste, el primer impac
 - Verificación de la parada Dos de Mayo en Atlas 3D de escritorio, Simulador 3D en emulación móvil y alternativa en plano. No se probó en teléfono físico.
 
 Queda por afinar, con una vista cercana fiable, la transición entre ambas fábricas y el último extremo. No se modelan fábricas nuevas, arcos ni escalones observados sólo en planos históricos.
+
+## Dónde separar el encuentro del último giro
+
+![Ortofotos comparables con los dos ejes de la maqueta](./visita16-foso-retorno-sur-encuentro.webp)
+
+El tramo A–B del retorno mide **8,86 m en planta**. El eje interior y el de la muralla exterior **se cruzan unos 3,22 m antes de A**, cerca de E733079,80 / N4395377,14. Ya dentro de A–B, la separación perpendicular entre ejes crece de **0,77 m a 2,03 m**. En la estación de 5,13 m es de unos **1,50 m**. Son distancias entre las líneas fuente de la maqueta, no anchuras de fábrica. Tampoco describen el cruce de sus superficies 3D.
+
+Con el mismo recorte de [PNOA 2015 y 2024](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) se distingue mejor el brazo corto en B que el arranque en el cruce: en 2024 la sombra recorre el paño interior por el sur y se ensancha en el extremo. No se debe tomar ese borde oscuro como pie del muro exterior. Esta separación explica por qué las muestras altas de la muralla exterior y las del [último remate interior](visita16-foso-remate-pulsos.md) no se pueden unir en un único perfil de coronación.
+
+La prueba pendiente es comprobar, con cortes y rayos laterales desde el firme en los dos visores, qué superficies son visibles en el tramo anterior a A. La planta no justifica rellenar el encuentro, alzar el exterior ni prolongar el extremo alto por el brazo corto. No se cambia malla, acceso ni recorrido. Ventana E733072–733099 / N4395363–4395392, EPSG:25830. Recortes IGN / PNOA / SCNE, CC BY 4.0, anotación propia.
