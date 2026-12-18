@@ -1,0 +1,105 @@
+{
+  "baselineRef": "2cef8df1c0ab89208c2ffb1a76022ceaaeeb6248",
+  "browser": "Playwright WebKit WPE, WebGL2; no Safari físico",
+  "viewport": [
+    1030,
+    690
+  ],
+  "light": "default resolved in same browser run, no manual change",
+  "stop": "santa-maria-naves",
+  "poseToleranceM": 0.03,
+  "tested": [
+    {
+      "mode": "atlas",
+      "entry": "/?atlas3d=progresivo&recuperar=webgl2#santa-maria/santa-maria-conjunto",
+      "navigation": "SELECT stop 8; orbit cut open/close at same camera",
+      "basePose": {
+        "eye": [
+          3331.052817141891,
+          61.26055494738294,
+          -681.1510706110674
+        ],
+        "target": [
+          3350.9624094094697,
+          66.51055494738291,
+          -673.5194972142904
+        ],
+        "fov": 70
+      },
+      "candidatePose": {
+        "eye": [
+          3331.052817141891,
+          61.26055494738294,
+          -681.1510706110674
+        ],
+        "target": [
+          3350.9624094094697,
+          66.51055494738291,
+          -673.5194972142904
+        ],
+        "fov": 70
+      },
+      "candidateCutPose": {
+        "eye": [
+          3331.052817141891,
+          61.2605549473828,
+          -681.1510706110673
+        ],
+        "target": [
+          3350.9624094094697,
+          66.51055494738291,
+          -673.5194972142903
+        ],
+        "fov": 70
+      },
+      "pageErrors": [],
+      "failedResponses": []
+    },
+    {
+      "mode": "sim",
+      "entry": "/?atlas3d=progresivo&recuperar=webgl2#simulador/santa-maria/santa-maria-conjunto",
+      "navigation": "SELECT stop 8; orbit cut open/close at same camera",
+      "basePose": {
+        "eye": [
+          3331.052817141891,
+          61.26055494738294,
+          -681.1510706110674
+        ],
+        "target": [
+          3350.9624094094697,
+          66.51055494738291,
+          -673.5194972142904
+        ],
+        "fov": 70
+      },
+      "candidatePose": {
+        "eye": [
+          3331.052817141891,
+          61.26055494738294,
+          -681.1510706110674
+        ],
+        "target": [
+          3350.9624094094697,
+          66.51055494738291,
+          -673.5194972142904
+        ],
+        "fov": 70
+      },
+      "candidateCutPose": {
+        "eye": [
+          3331.052817141891,
+          61.260554947382815,
+          -681.1510706110673
+        ],
+        "target": [
+          3350.9624094094697,
+          66.51055494738291,
+          -673.5194972142903
+        ],
+        "fov": 70
+      },
+      "pageErrors": [],
+      "failedResponses": []
+    }
+  ]
+}

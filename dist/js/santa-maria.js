@@ -52,6 +52,10 @@ const STOPS=[
  ['santa-maria-sagrario','Sagrario y los restos antiguos','entorno',1.62,23.6,1.5,12,[-12,24,27]],
  ['santa-maria-berenguer','Casa dels Berenguer','entorno',-29.320773,19.929806,6,12,[-27,26,25]]
 ];
+// Pattern envelope in the same authored metric frame as the naves. The
+// stone pattern is procedural, never sampled from the 2023 panorama.
+// No inferred tiling in closed rooms, steps, sacristies or below the altar.
+const naveFloor={texture:[-24,-30,22,25],court:[-16.02,-25.72,13.97,13.79],tile:.61,border:.32,angle:PI/4};
 const MATERIALS={
  negroRetablo:{color:'#ffffff',roughness:.36,map:'negroRetablo'},
  huecoDorado:{color:'#ac8a56',roughness:.69,metalness:.12},
@@ -72,7 +76,7 @@ const MATERIALS={
  vidrioInterior:{color:'#ece0c7',roughness:.48,map:'vidrioInterior'},
  stone:{color:'#bdb4a0',roughness:.96,map:'stone'},trim:{color:'#d5cdb8',roughness:.9},
  brick:{color:'#b47461',roughness:.97,map:'brick'},tiles:{color:'#b78d63',roughness:.95,map:'tiles'},
- cartouche:{color:'#ad9783',roughness:.97},plaster:{color:'#dfdcd0',roughness:.97},paving:{color:'#bcb8ab',roughness:.98,map:'floor'},
+ cartouche:{color:'#ad9783',roughness:.97},plaster:{color:'#dfdcd0',roughness:.97},dameroNaves:{color:'#fffdf8',roughness:.76,map:'dameroNaves'},paving:{color:'#bcb8ab',roughness:.98,map:'floor'},
  trujaRoja:{color:'#844336',roughness:.84},trujaHierro:{color:'#4e4b45',roughness:.7,metalness:.27},broncePlaça:{color:'#77745e',roughness:.77,metalness:.45},bronceCrist:{color:'#8c7b62',roughness:.74,metalness:.48},wood:{color:'#73523e',roughness:.9},metal:{color:'#4c4a42',roughness:.63,metalness:.5},
  portaWestField:{color:'#a0935e',roughness:.80,metalness:.40},portaWestScroll:{color:'#b8a469',roughness:.73,metalness:.43},portaWestStud:{color:'#665d46',roughness:.77,metalness:.43},
  bronze:{color:'#928268',roughness:.72,metalness:.55},esferaReloj:{color:'#dde1dc',roughness:.82},marcasReloj:{color:'#786843',roughness:.83},brass:{color:'#b1a16b',roughness:.70,metalness:.46},gold:{color:'#b59b62',roughness:.76,metalness:.20},blue:{color:'#527785',roughness:.5},
@@ -192,6 +196,39 @@ function texture(type){
   const t=new THREE.CanvasTexture(c);t.name='Santa María · carreus grisos de les naus';
   t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
  }
+ if(type==='dameroNaves'){
+  const [x0,z0,x1,z1]=naveFloor.texture,[lx,lz,rx,rz]=naveFloor.court;
+  // About 20 texels/metre; mipmaps keep the dark/cream repeat legible
+  // without aliasing in the high cutaway view.
+  const W=1024,H=1024;c.width=W;c.height=H;
+  const X=x=>(x-x0)/(x1-x0)*W,Z=z=>(z-z0)/(z1-z0)*H;
+  const b=naveFloor.border,t=naveFloor.tile;
+  ctx.fillStyle='#b8b4a8';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#4b4a46';ctx.fillRect(X(lx),Z(lz),X(rx)-X(lx),Z(rz)-Z(lz));
+  ctx.save();ctx.beginPath();ctx.rect(X(lx+b),Z(lz+b),X(rx-b)-X(lx+b),Z(rz-b)-Z(lz+b));ctx.clip();
+  const beige=[[197,194,182],[187,184,174],[203,199,186],[192,189,175]];
+  const gray=[[71,70,70],[80,79,77],[76,77,76],[67,66,67]];
+  const sin=Math.sin(naveFloor.angle),cos=Math.cos(naveFloor.angle);
+  const rotate=(u,v)=>[cos*u-sin*v,sin*u+cos*v];
+  // Grid defined in metres, then projected into the existing floor UVs.
+  for(let i=-54;i<=54;i++)for(let j=-54;j<=54;j++){
+   const k=i*914+j*2113+9197,[a,z]=rotate(i*t,j*t);
+   if(a<lx-1||a>rx+1||z<lz-1||z>rz+1)continue;
+   const tint=((i+j)&1?gray:beige)[Math.floor(noise(k)*4)];
+   const pad=.004,l=t*.5-pad,points=[[-l,-l],[l,-l],[l,l],[-l,l]];
+   ctx.beginPath();for(const [m,[u,v]] of points.entries()){
+    const [x0,z0]=rotate(u,v);m?ctx.lineTo(X(a+x0),Z(z+z0)):ctx.moveTo(X(a+x0),Z(z+z0));
+   }
+   ctx.closePath();ctx.fillStyle='rgb('+tint.join(',')+')';ctx.fill();
+   for(let f=0;f<10;f++){
+    const [x0,z0]=rotate((noise(k+12*f+5)-.5)*t*.96,(noise(k+31*f+9)-.5)*t*.96);
+    ctx.fillStyle=f%2?'rgba(26,24,24,.10)':'rgba(242,236,223,.12)';
+    ctx.fillRect(X(a+x0),Z(z+z0),.7+noise(k+f)*2.1,.55+noise(k+f+209)*1.3);
+   }
+  }
+  ctx.restore();
+  const tmap=new THREE.CanvasTexture(c);tmap.name='Santa María · suelo: damero en diagonal';tmap.colorSpace=THREE.SRGBColorSpace;tmap.anisotropy=4;return tmap;
+ }
  if(type==='floor'){
   ctx.fillStyle='#c4c2b9';ctx.fillRect(0,0,256,256);
   for(let row=0;row<4;row++)for(let col=0;col<4;col++){const value=192+Math.floor(noise(row*7+col)*9);ctx.fillStyle=`rgb(${value},${value},${value-5})`;ctx.fillRect(col*64+1,row*64+1,62,62);}
@@ -219,7 +256,11 @@ class Batch{
    v.fromBufferAttribute(p,i).applyMatrix4(m);nv.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();out.p.push(v.x,v.y,v.z);out.n.push(nv.x,nv.y,nv.z);
    const ax=Math.abs(nv.x),ay=Math.abs(nv.y),az=Math.abs(nv.z),scale=key.endsWith('|brick')?2.8:3.4;
    const sideUV=wrappedColumn&&ay<.2?wrappedColumn.getX(i)*2:undefined;
-   out.u.push(sideUV??(ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);out.c.push(tint,tint,tint);
+   if(key.endsWith('|dameroNaves')){
+    const [lx,lz,rx,rz]=naveFloor.texture;
+    out.u.push((v.x-lx)/(rx-lx),1-(v.z-lz)/(rz-lz));
+   }else out.u.push(sideUV??(ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale,(ay>ax&&ay>az?v.z:v.y)/scale);
+   out.c.push(tint,tint,tint);
   }
   if(g!==geo)g.dispose();
  }
@@ -228,7 +269,7 @@ class Batch{
  cylinder(k,x,y,z,rTop,rBottom,h,n=12,tint=1){const g=new THREE.CylinderGeometry(rTop,rBottom,h,n);this.geom(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  beam(k,a,b,r=.07,tint=1,n=7){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b),v=vb.clone().sub(va),h=v.length();if(h<1e-5)return;const g=new THREE.CylinderGeometry(r,r,h,n),m=new THREE.Matrix4().compose(va.add(vb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1));this.geom(k,g,m,tint);g.dispose();}
  finish(group){
-  const textures={stone:texture('stone'),brick:texture('brick'),tiles:texture('tiles'),floor:texture('floor'),vidrioInterior:texture('vidrioInterior'),negroRetablo:texture('negroRetablo'),orlaAltar:texture('orlaAltar'),sillarNaves:texture('sillarNaves')},materials=[],geometries=[];
+  const textures={stone:texture('stone'),brick:texture('brick'),tiles:texture('tiles'),floor:texture('floor'),dameroNaves:texture('dameroNaves'),vidrioInterior:texture('vidrioInterior'),negroRetablo:texture('negroRetablo'),orlaAltar:texture('orlaAltar'),sillarNaves:texture('sillarNaves')},materials=[],geometries=[];
   for(const[key,arr]of this.parts){
    const[component,period,kind]=key.split('|'),paleGlass=kind==='glass'&&['traceria-abside','cabecera-lateral'].includes(component),innerGlass=kind==='vidrioInterior';
    // The exterior remains diffuse and pale. The room-facing cap uses its
@@ -703,7 +744,8 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
 
  // A thin occupied floor and subgrade foundation replace the old solid block.
  flatSolid(b,K('cimiento','interpretation','stone'),footprintLocal.map(p=>[p.x,p.z]),-5.6,5.52,.87);
- flatSolid(b,K('pavimento','mixed','paving'),footprintLocal.map(p=>[p.x,p.z]),-.08,.20);
+ flatSolid(b,K('pavimento','mixed','dameroNaves'),footprintLocal.map(p=>[p.x,p.z]),-.08,.20);
+ qa.naveFloor={...naveFloor,textureOrigin:'synthesized; pattern and border observed, pitch and outline approximate',heightsPreserved:true};
  // Paving joints are in the material; raised strips 8 mm above this surface
  // caused unnecessary depth competition in regional and interior views.
  for(const[x,z]of[[-1,-22],[-1,-9],[-1,4],[-1,13],[10,-9],[-12,-9],[16,-6]])qa.floorSamples.push(localWorld(x,.12,z).toArray());

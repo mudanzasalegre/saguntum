@@ -907,15 +907,23 @@
             "sm-zaragoza-2000"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En las naves se distingue un damero de baldosas claras y oscuras en diagonal. Una banda oscura marca el borde visible junto a la nave lateral.",
+          "sourceIds": [
+            "sm-interior-gomez-2023"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Busca el pasillo central, las dos filas de pilares octogonales y los arcos que dejan pasar la vista a las naves laterales. Puedes abrir Corte para estudiar después la planta.",
-      "modelNote": "La vista conserva las cubiertas. El mobiliario sólo proporciona escala y deja libres los pasillos; su cantidad y disposición son esquemáticas. Las alturas secundarias y las posiciones de observación no son un levantamiento métrico.",
+      "lookFor": "Busca el pasillo central, las dos filas de pilares octogonales y los arcos que dejan pasar la vista a las naves laterales. Puedes abrir Corte para estudiar después la planta. Mira cómo cambia el ritmo del suelo entre el damero y el borde oscuro.",
+      "modelNote": "La vista conserva las cubiertas. El mobiliario sólo proporciona escala y deja libres los pasillos; su cantidad y disposición son esquemáticas. Las alturas secundarias y las posiciones de observación no son un levantamiento métrico. El damero recrea el contraste fotografiado en 2023. Su escala y el límite de la banda son aproximados; no se modifican el suelo, las cotas ni los pasos.",
       "sourceIds": [
         "sm-zaragoza-2000",
         "sm-cabrera-1987",
         "sm-interior-photo-east",
-        "sm-interior-photo-west"
+        "sm-interior-photo-west",
+        "sm-interior-gomez-2023"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -974,6 +982,11 @@
             "label": "Ver las naves y el retablo actual",
             "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
             "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          },
+          {
+            "label": "Girar el panorama interior de Santa María, noviembre de 2023",
+            "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgICllruQNA&viewpoint=39.6791374,-0.2790167&heading=278&pitch=6",
+            "note": "Martín Gómez · Google Maps. No se reutilizan sus imágenes."
           }
         ]
       }
@@ -2452,6 +2465,17 @@
       "url": "https://s1.wklcdn.com/image_200/6001308/208618800/127082953.700x525.jpg",
       "locator": "Segunda localización de Santa María del recorrido 208618789",
       "note": "Confirma las hileras verticales y la separación horizontal bajo los campos superiores. Fecha exacta de toma no acreditada. Se enlaza sin copiar la imagen."
+    },
+    {
+      "id": "sm-interior-gomez-2023",
+      "title": "Iglesia de Santa María de Sagunto: panorama interior",
+      "author": "Martín Gómez",
+      "publisher": "Google Maps",
+      "date": "Noviembre de 2023",
+      "type": "panorama de autor",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgICllruQNA&viewpoint=39.6791374,-0.2790167&heading=278&pitch=6",
+      "locator": "Giro hacia la nave central, pilares y corredor lateral",
+      "note": "Referencia visual de las baldosas claras y oscuras de las naves y la estrecha banda oscura. No permite fijar su medida ni el dibujo de las zonas cerradas. No se reutiliza ninguna imagen ni textura."
     }
   ],
   "methodology": [
