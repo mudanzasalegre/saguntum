@@ -655,6 +655,37 @@ function fraresSouthwestEntry(a,c,split,floor,roof,entry,heightAt,wallMaterial){
  const wallMesh=new THREE.Mesh(g,wallMaterial);
  wallMesh.castShadow=true;wallMesh.receiveShadow=true;wallMesh.name='Alqueria dels Frares · testero suroeste';
  const group=b.finish('Alqueria dels Frares · acceso SW');group.add(wallMesh);
+ if(entry.baseTrim){
+  const cfg=entry.baseTrim,plinth=new Batch();
+  const base=(u,n)=>{const p=vertex(u,0,n);return heightAt(p[0],p[2]);};
+  const height=Math.min(cfg.maxHeight,(portal.y1-portal.y0)*cfg.heightToPortal);
+  // Both independent views show the break at the door. Only the corner-
+  // side run has a documented physical end; fade the other at the crop.
+  const ranges=[[0,portal.x0-.150,0],[portal.x1+.150,portal.x1+.150+cfg.widthFromLeftJamb,cfg.fadeM]];
+  const depth=cfg.relief,plaster='#b09c81',coping='#a37d64';
+  for(const [u,v,fade] of ranges){
+   if(!(u>=0&&v<=length&&v>u+fade+.20&&height>.18))continue;
+   const breaks=fade?[u,(u+v-fade)/2,v-fade,v]:[u,(u+v)/2,v];
+   const level=Math.min(grade+height,...breaks.map(x=>base(x,depth)+.448));
+   for(let i=1;i<breaks.length;i++){
+    const a=breaks[i-1],z=breaks[i],isTail=fade&&i===breaks.length-1;
+    const endDepth=isTail ? .003 : depth,footA=Math.max(floor,base(a,depth)-.028),footZ=Math.max(floor,base(z,endDepth)-.028);
+    const topZ=isTail?Math.max(footZ+.028,level-.054):level;
+    if(level<footA+.05||topZ<footZ+.026)continue;
+    const n0=depth,n1=endDepth,cap=.026;
+    quad(plinth,plaster,vertex(a,footA,n0),vertex(z,footZ,n1),vertex(z,topZ-cap,n1),vertex(a,level-cap,n0),isTail?1.13:1);
+    quad(plinth,coping,vertex(a,level-cap,n0),vertex(z,topZ-cap,n1),vertex(z,topZ,n1),vertex(a,level,n0),isTail?1.09:1);
+    quad(plinth,coping,vertex(a,level,n0),vertex(z,topZ,n1),vertex(z,topZ,0),vertex(a,level,0),1.01);
+   }
+   for(const [x,n,flip] of [[u,depth,false],[v,fade ? .003 : depth,true]]){
+    const lower=Math.max(floor,base(x,n)-.028),top=fade&&flip?Math.max(lower+.028,level-.054):level;
+    if(top<=lower)continue;
+    const rect=[vertex(x,lower,0),vertex(x,lower,n),vertex(x,top,n),vertex(x,top,0)];
+    if(flip)rect.reverse();quad(plinth,plaster,...rect,.89);
+   }
+  }
+  group.add(plinth.finish('Alqueria dels Frares · zócalo de entrada SW'));
+ }
  return group;
 }
 
