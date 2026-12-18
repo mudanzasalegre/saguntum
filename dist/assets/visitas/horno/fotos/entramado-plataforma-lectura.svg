@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="488" viewBox="0 0 880 488" role="img" aria-labelledby="title desc">
+ <title id="title">Lo que se ve bajo la plataforma de trabajo</title>
+ <desc id="desc">Esquema de dos profundidades. El frente claro de hormigón tiene tres vanos visibles; detrás aparecen apoyos de ladrillo y vigas bajo la plataforma. El esquema no es una planta a escala: no reproduce los cimientos enterrados, el canal ni una ruta.</desc>
+ <defs>
+  <pattern id="brick" width="23" height="12" patternUnits="userSpaceOnUse"><rect width="23" height="12" fill="#9a694c"/><path d="M0 0h23M0 6h23M5 0v6M17 6v6" fill="none" stroke="#d7b08e" stroke-width=".8"/></pattern>
+  <style>text{font-family:DejaVu Sans,sans-serif;fill:#f4efe4}.hint{fill:#baccbe}.num{font-weight:750;fill:#173033}.control{stroke:#dbe4d9;stroke-width:1.6;fill:none}.steel{stroke:#82928e;stroke-width:3}.title{font-weight:760}</style>
+ </defs>
+ <rect width="880" height="488" rx="8" fill="#13292b"/>
+ <text x="28" y="43" font-size="28" class="title">Bajo la plataforma de trabajo</text>
+ <text x="29" y="72" font-size="16" class="hint">Lectura de lo visible en las fotos de 2012 y 2023 · sin escala ni posición exacta</text>
+ <path d="M104 330H771L829 278H176z" fill="#364445"/>
+ <path d="M173 278V160H819V278" fill="none" stroke="#514f46" stroke-width="2" stroke-dasharray="6 6"/>
+ <g fill="url(#brick)" stroke="#876749" stroke-width="1.7">
+  <path d="M218 162h24v99l-5 17h-38l9-15z"/>
+  <path d="M426 162h25v103l-7 13h-38l11-16z"/>
+  <path d="M636 162h25v102l-8 14h-37l11-16z"/>
+ </g>
+ <path d="M104 200H770L824 153H171z" fill="#586061"/>
+ <g class="steel"><path d="M147 200l66-47m29 47 66-47m29 47 66-47m29 47 66-47m29 47 66-47m29 47 66-47m29 47 66-47"/></g>
+ <path d="M104 183H770l54-46H170z" fill="#e2d6be"/>
+ <g fill="none" stroke-linecap="square" stroke="#9ca3a0" stroke-width="5" opacity=".8">
+  <path d="M156 215l-21 17m60-17-21 17m60-17-21 17m60-17-21 17m60-17-21 17m72-17-21 17m61-17-21 17m61-17-21 17m61-17-21 17m61-17-21 17m80-17-21 17m61-17-21 17m61-17-21 17m61-17-21 17m61-17-21 17"/>
+ </g>
+ <path d="M104 183H770v29H104z" fill="#e4dbc6" stroke="#c9bea9" stroke-width="1.2"/>
+ <path d="M770 183l54-46v29l-54 46z" fill="#a99f8d"/>
+ <g fill="#d5cbb7" stroke="#e9deca" stroke-width="1">
+  <path d="M104 212h19v118h-19zM320 212h20v118h-20zM536 212h22v118h-22zM748 212h22v118h-22z"/>
+ </g>
+ <path class="control" d="M301 197 280 121h-34M599 222l11 58h30M437 228l29 72h24"/>
+ <g fill="#e9c88d"><circle cx="230" cy="121" r="13"/><circle cx="655" cy="280" r="13"/><circle cx="505" cy="300" r="13"/></g>
+ <g class="num" font-size="17" text-anchor="middle"><text x="230" y="127" class="num">1</text><text x="655" y="286" class="num">2</text><text x="505" y="306" class="num">3</text></g>
+ <g font-size="16"><text x="29" y="369">1 · Pórtico frontal: canto claro continuo sobre tres vanos visibles.</text>
+ <text x="29" y="393">2 · Detrás del frente se ven otros apoyos y vigas bajo la plataforma.</text>
+ <text x="29" y="417">3 · Los apoyos con fábrica de ladrillo no son los pilares claros del borde.</text></g>
+ <text x="29" y="454" font-size="15" class="hint">El borde del dibujo corta el tramo: no prolonga los vanos ni representa un acceso físico.</text>
+</svg>

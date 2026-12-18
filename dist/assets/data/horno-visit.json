@@ -220,13 +220,21 @@
             "ha-folleto"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "La memoria de 2008 distingue los pilares existentes reparados y la ampliación de la plataforma, recortada durante el desmantelamiento.",
+          "sourceIds": [
+            "ha-memoria2008"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Los escalones de hormigón y el desnivel entre el recinto y el vial.",
-      "modelNote": "Los 5,6 m describen el conjunto de la cimentación, no un pedestal enteramente expuesto. El grado de enterramiento se aproxima con sección y ortofoto.",
+      "lookFor": "Distingue la cimentación enterrada, los pórticos claros que se ven detrás del cierre de traviesas y, a mayor profundidad, los apoyos de ladrillo.",
+      "modelNote": "Los 5,6 m corresponden a toda la cimentación, no a un pedestal visible. El esquema de los pórticos es una lectura de las fotos; no fija su huella, la posición de cada apoyo ni la del canal inferior.",
       "sourceIds": [
         "ha-boe2024",
-        "ha-folleto"
+        "ha-folleto",
+        "ha-memoria2008"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -263,7 +271,33 @@
       "requiresSection": false,
       "gallery": {
         "variant": "phototheque-v1",
-        "photos": [],
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/entramado-plataforma-lectura.webp",
+            "width": 880,
+            "height": 488,
+            "kind": "diagram",
+            "dateLabel": "Comparación 2012–2023",
+            "author": "Saguntum",
+            "alt": "Esquema del frente claro de hormigón con tres vanos visibles y apoyos de ladrillo más al fondo, bajo la plataforma.",
+            "caption": "Los tres vanos son los que se ven en el frente fotografiado, no la longitud ni el número total. No se inventan los cimientos ocultos ni la posición del canal.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_20.jpg"
+          },
+          {
+            "src": "./assets/visitas/horno/fotos/bajo-plataforma-2023.webp",
+            "width": 720,
+            "height": 960,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Vista ascendente de la torre; al pie, el pórtico de hormigón claro y los huecos en sombra se ven detrás del cerramiento de traviesas.",
+            "caption": "El canto claro se apoya en una línea de pilares. Detrás del frente conviven otros apoyos, sombras y fábrica de ladrillo. No es una vista de la losa de cimentación enterrada.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_22.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, orientación corregida, sin recorte"
+          }
+        ],
         "archiveLinks": [
           {
             "label": "Fotografía de la losa en el archivo de la Fundació",
@@ -274,6 +308,26 @@
             "label": "Planta y sección de la rehabilitación",
             "url": "https://lacasadelaarquitectura.es/recurso/restauracion-del-alto-horno-numero-2/309b8639-4a25-47c3-8bb1-0a6c1b5f182e",
             "note": "Gradolí & Sanz · La Casa de la Arquitectura, láminas 06 y 07 · la sección es una referencia de diseño, no un levantamiento actual"
+          },
+          {
+            "label": "Tres vanos detrás del cierre, de frente, en 2023",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_20.jpg",
+            "note": "19Tarrestnom65, CC BY-SA 4.0; los dos encuadres son de la misma visita. No determinan el trazado completo."
+          },
+          {
+            "label": "Los apoyos de ladrillo en el reportaje de 2012",
+            "url": "https://patrindustrialquitectonico.blogspot.com/2012/11/visita-al-horno-alto-de-puerto-de.html",
+            "note": "Diana Sánchez Mustieles · octubre de 2012 · fotos 9 y 10, enlace a su publicación."
+          },
+          {
+            "label": "Reparación y ampliación de la plataforma de trabajo",
+            "url": "https://www.contrastapips.com/IHACM/IBP/Port/Memoria%20rehab%20AHn2.pdf#page=7",
+            "note": "Memoria de los arquitectos, 2008, PDF pp. 7 y 10. Distingue la reparación de los soportes del añadido de plataforma."
+          },
+          {
+            "label": "Cimentación y canal de refrigeración en 2014",
+            "url": "https://sif-mes.org/patrif/2015/01/05/10-imagenes-sobre-horno-alto-numero-2-puerto-de-sagunto/",
+            "note": "Lorenzo Sevilla Hurtado · foto 10, 26 de diciembre de 2014. La foto documenta el canal que se ve, no su trazado completo."
           }
         ]
       }
