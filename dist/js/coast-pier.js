@@ -242,11 +242,42 @@ function cycleSample(route,s){
  const a=route[i-1],z=route[i],u=(s-a[0])/(z[0]-a[0]);
  return [s,a[1]+u*(z[1]-a[1]),a[2]+u*(z[2]-a[2])];
 }
+// The open joints were artifacts of ending every segment with a separate
+// perpendicular cap. Join only the three visible turns, with one common
+// section on each turn and the original grade on both sides of the axis.
+// The red/grey seam is itself an unchanged section, not one of the turns.
+const cycleTurnGuards=new Map([[424,[.35,.40]],[428,[.11,.14]],[443,[.32,.32]]]);
+function joinedCycleDeck(b,route,redEnd){
+ const width=3.15,half=width/2,depth=.18;
+ const points=[...route.filter(p=>p[0]<redEnd),cycleSample(route,redEnd),...route.filter(p=>p[0]>redEnd)];
+ const normals=points.slice(1).map((p,i)=>{const a=points[i],ds=p[0]-a[0],dc=p[2]-a[2],d=Math.hypot(ds,dc);return [-dc/d,ds/d];});
+ const miter=i=>{
+  const [u,v]=normals[i-1],[x,z]=normals[i],dot=u*x+v*z;
+  return [(u+x)/(1+dot),(v+z)/(1+dot)];
+ };
+ const at=(p,[u,v])=>[[p[0]+u*half,p[1],p[2]+v*half],p,[p[0]-u*half,p[1],p[2]-v*half]];
+ const skirt=(k,p,q)=>b.raw(k,quad(p,[p[0],p[1]-depth,p[2]],[q[0],q[1]-depth,q[2]],q),.96);
+ for(let i=0;i<points.length-1;i++){
+  const a=points[i],z=points[i+1],k=z[0]<=redEnd?'cycle':'grey',n=normals[i];
+  const from=cycleTurnGuards.get(a[0]),to=cycleTurnGuards.get(z[0]);
+  if(!from&&!to){strip(b,k,[a,z],width,depth);continue;}
+  const sections=[at(a,from?miter(i):n)];
+  if(from)sections.push(at(cycleSample(points,a[0]+from[1]),n));
+  if(to)sections.push(at(cycleSample(points,z[0]-to[0]),n));
+  sections.push(at(z,to?miter(i+1):n));
+  for(let j=1;j<sections.length;j++){
+   const [l,p,r]=sections[j-1],[m,q,right]=sections[j];
+   // The centerline is an explicit shared edge of the two grade surfaces.
+   b.raw(k,[...quad(l,m,q,p),...quad(p,q,right,r)]);
+   skirt(k,l,m);skirt(k,right,r);
+  }
+  if(!from)skirt(k,sections[0][2],sections[0][0]);
+  if(!to)skirt(k,sections.at(-1)[0],sections.at(-1)[2]);
+ }
+}
 function paintedCycle(b,route){
- const {redEnd,stopBar,word,dashesFrom}=cycleFinish,boundary=cycleSample(route,redEnd);
- const before=route.filter(p=>p[0]<redEnd),after=route.filter(p=>p[0]>redEnd);
- strip(b,'cycle',[...before,boundary],3.15,.18);
- strip(b,'grey',[boundary,...after],3.15,.18);
+ const {redEnd,stopBar,word,dashesFrom}=cycleFinish;
+ joinedCycleDeck(b,route,redEnd);
  const at=(s,localC)=>{const [,y,c]=cycleSample(route,s);return [s,y+.013,c+localC];};
  const stroke=(a,z,width=.075,projectMark=at)=>{
   const ds=z[0]-a[0],dc=z[1]-a[1],length=Math.hypot(ds,dc);if(length<.001)return;
