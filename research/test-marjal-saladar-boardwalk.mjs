@@ -21,6 +21,7 @@ const [{createLandscapeHeritage,registerLandscapes},{createHeightSampler},{loadH
  import('../dist/js/territory-heritage-models.js'),import('../dist/js/territory-coordinates.js'),import('../dist/js/atlas-render-policy.js'),import('three'),
 ]);
 const id='marjal-moros',woodPrefix='Carpintería y detalles del humedal',walkId='164647482';
+const fraresName='Alqueria dels Frares · volumen con patio abierto';
 const [entry,dunes,palancia,data,dem]=await Promise.all(['landscape-marjal','landscape-dunes','landscape-palancia','marjal-cartography','marjal-elevation'].map(read));
 const rows=[],byId={},order=[];
 const records=registerLandscapes([entry,dunes,palancia],rows,byId,order);
@@ -53,8 +54,9 @@ assert.deepEqual(walk.edgeProfile,{kind:'low-timber-curb',throughVertex:8});
 assert.deepEqual(record.survey.boardwalks.filter(w=>w.edgeProfile).map(w=>w.id),[walkId]);
 delete baselineRecords[id].survey.boardwalks.find(w=>w.id===walkId).edgeProfile;
 const heightAt=createHeightSampler(dem);
-const makeAtlas=records=>createLandscapeHeritage('marjal',{heightAt,project:atlasProject,records,data}).sites[id];
-const baseline=makeAtlas(baselineRecords),candidate=makeAtlas(records);
+const makeAtlas=records=>createLandscapeHeritage('marjal',{heightAt,project:atlasProject,records,data});
+const atlasCandidate=makeAtlas(records),baseline=makeAtlas(baselineRecords).sites[id],candidate=atlasCandidate.sites[id];
+assert.deepEqual([...atlasCandidate.excludedIds],['164651541']);
 const findWood=group=>group.getObjectByName(woodPrefix);
 const meshTriangles=(group,filter=()=>true)=>[...findWood(group).children].sort((a,b)=>a.name.localeCompare(b.name)).flatMap(mesh=>{
  const p=mesh.geometry.attributes.position.array,tri=[];
@@ -101,7 +103,7 @@ assert.ok(candidate.stats.triangles<baseline.stats.triangles);
 const senillar=record.survey.observatories.find(o=>o.id==='senillar'),towerP=atlasProject(...senillar.coordinate);
 const towerTerrain=heightAt(towerP.x,towerP.z),towerBaselineRecords=structuredClone(records);
 Object.assign(towerBaselineRecords[id].survey.observatories.find(o=>o.id==='senillar'),{type:'platform',bearing:-30});
-const towerBaseline=makeAtlas(towerBaselineRecords),towerYaw=senillar.bearing*Math.PI/180;
+const towerBaseline=makeAtlas(towerBaselineRecords).sites[id],towerYaw=senillar.bearing*Math.PI/180;
 assert.equal(senillar.type,'senillar-tower');
 assert.deepEqual(candidate.focuses.senillar.point.toArray(),towerBaseline.focuses.senillar.point.toArray());
 assert.deepEqual(candidate.focuses.senillar.offset,towerBaseline.focuses.senillar.offset);
@@ -132,7 +134,7 @@ assert.ok(stairHeights.every((y,i)=>i===0||y<stairHeights[i-1]-.12));
 const fotges=record.survey.observatories.find(o=>o.id==='fotges'),hideP=atlasProject(...fotges.coordinate),hideYaw=fotges.bearing*Math.PI/180;
 const hideTerrain=heightAt(hideP.x,hideP.z),hideBaselineRecords=structuredClone(records);
 Object.assign(hideBaselineRecords[id].survey.observatories.find(o=>o.id==='fotges'),{type:'platform',bearing:35});
-const hideBaseline=makeAtlas(hideBaselineRecords);
+const hideBaseline=makeAtlas(hideBaselineRecords).sites[id];
 assert.equal(fotges.type,'fotges-hide');
 assert.deepEqual(candidate.focuses.fotges.point.toArray(),hideBaseline.focuses.fotges.point.toArray());
 assert.deepEqual(candidate.focuses.fotges.offset,hideBaseline.focuses.fotges.offset);
@@ -159,7 +161,7 @@ assert.ok(entranceProbe(-1.85)<2.25,'Los dos paños contiguos deben conservar el
 const era=record.survey.observatories.find(o=>o.id==='era'),eraAnchor=atlasProject(...era.coordinate),eraP={x:eraAnchor.x+1.45,z:eraAnchor.z+.67},eraYaw=era.bearing*Math.PI/180;
 const eraTerrain=heightAt(eraP.x,eraP.z),eraBaselineRecords=structuredClone(records);
 Object.assign(eraBaselineRecords[id].survey.observatories.find(o=>o.id==='era'),{type:'hide',bearing:95});
-const eraBaseline=makeAtlas(eraBaselineRecords);
+const eraBaseline=makeAtlas(eraBaselineRecords).sites[id];
 assert.equal(era.type,'era-shelter');
 assert.deepEqual(candidate.focuses.era.point.toArray(),eraBaseline.focuses.era.point.toArray());
 assert.deepEqual(candidate.focuses.era.offset,eraBaseline.focuses.era.offset);
@@ -185,6 +187,14 @@ for(let i=0;i<7;i++){
  eraStairs.push(hit.point.y);
 }
 assert.ok(eraStairs.every((y,i)=>i===0||y<eraStairs[i-1]-.10));
+const frares=candidate.group.getObjectByName(fraresName);
+assert.ok(frares?.isMesh);
+const patio=record.survey.ceacv.courtyard.slice(0,-1).map(ll=>atlasProject(...ll));
+const center=patio.reduce((s,p)=>({x:s.x+p.x/patio.length,z:s.z+p.z/patio.length}),{x:0,z:0});
+const roofSample=atlasProject(-.26630395,39.632585126);
+const castsDown=(x,z)=>new THREE.Raycaster(new THREE.Vector3(x,25,z),new THREE.Vector3(0,-1,0)).intersectObject(frares).length;
+for(const p of [center,...patio.map(p=>({x:(p.x+center.x)/2,z:(p.z+center.z)/2}))])assert.equal(castsDown(p.x,p.z),0,'Patio al cielo, sin caras en el suelo ni a media altura');
+assert.ok(castsDown(roofSample.x,roofSample.z)>0,'La crujía contigua debe seguir cubierta');
 const simInventory=await loadHeritageCatalog(project);
 assert.equal(simInventory.issues.length,0);
 assert.equal(simInventory.places.find(place=>place.id===id).href,'#marjal-moros');
@@ -196,6 +206,10 @@ const native=await buildHeritageModel(id,simArgs);
 assert.ok(native?.group);
 close(geometryAudit(native.group,1.96),.12);
 const nativeDigest=meshDigest(native.group);
+assert.ok(native.claims[0].ids.has('164651541'));
+const nativeFrares=native.group.getObjectByName(fraresName);
+assert.ok(nativeFrares?.isMesh);
+const nativeFraresDigest=timberDigest([[fraresName,nativeFrares.geometry.attributes.position.array]]);
 const workerOption=process.argv.indexOf('--worker');
 if(workerOption!==-1){
  // A mocked DedicatedWorkerGlobalScope exercises the distributed worker
@@ -212,6 +226,11 @@ if(workerOption!==-1){
  const workerDigest=timberDigest(result.objects.filter(o=>o.name.startsWith(woodPrefix))
   .map(o=>[o.name,result.geometries[o.geometry].attributes.position.array]));
  assert.equal(workerDigest,nativeDigest,'Regenera el bundle: las posiciones nativas de la Marjal y las del worker divergen');
+ const fraresPart=result.objects.find(o=>o.name===fraresName);
+ assert.ok(fraresPart);
+ assert.equal(timberDigest([[fraresName,result.geometries[fraresPart.geometry].attributes.position.array]]),nativeFraresDigest);
+ assert.ok(result.claims[0].ids.has('164651541'));
+ console.log('Patio y exclusión verificados en Atlas y Simulador; SHA-256 de la Alqueria:',nativeFraresDigest);
  console.log('Paridad worker/nativo SHA-256:',workerDigest);
 }
 console.log(`Atlas y Simulador nativo: curva ${oldMargin.toFixed(2)} → ${newMargin.toFixed(2)} m sobre el tablero; ${baseline.stats.triangles-candidate.stats.triangles} triángulos menos.`);
