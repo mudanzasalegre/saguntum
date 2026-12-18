@@ -366,6 +366,35 @@ for(const dir of[-1,1]){
  assert.ok(!mr(3*dir,1.42,-.50,turn).some(h=>h.distance<1.04),'Las dos ranuras laterales no tienen un tabique fantasma');
  assert.ok(mr(3*dir,.90,-.50,turn)[0].distance<.96,'Se mantiene el peto de las ranuras laterales');
 }
+const gardenName='Huerto Histórico del CEACV · parcelas superficiales';
+const garden=candidate.group.getObjectByName(gardenName),gardenGuide=record.survey.ceacv.historicGarden;
+assert.equal(garden.children.length,4);
+assert.ok(gardenGuide.bands.every(p=>/^[evs]{3}$/.test(p)));
+const gardenRoad=data.roads.find(o=>o.id==='223352296');
+assert.deepEqual(gardenGuide.corners,[8,4,0,12].map(i=>gardenRoad.coordinates[i]));
+const gardenCorners=gardenGuide.corners.map(c=>atlasProject(...c));
+const gardenAt=(u,v)=>{const a=(1-u)*(1-v),b=u*(1-v),c=u*v,d=(1-u)*v,p=gardenCorners;return{x:a*p[0].x+b*p[1].x+c*p[2].x+d*p[3].x,z:a*p[0].z+b*p[1].z+c*p[2].z+d*p[3].z};};
+const gardenProbe=(u,v)=>{const p=gardenAt(u,v);return new THREE.Raycaster(new THREE.Vector3(p.x,heightAt(p.x,p.z)+1,p.z),new THREE.Vector3(0,-1,0)).intersectObjects(garden.children);};
+for(let v=0;v<4;v++)for(let u=0;u<4;u++){
+ const sample=gardenProbe((u+.5)/4,(v+.5)/4);
+ assert.ok(sample.length>=1,'Cada uno de los dieciséis cuadros dispone de superficie');
+ const {point:p}=sample[0];assert.ok(p.y-heightAt(p.x,p.z)<.15);
+}
+for(const v of [.25,.5,.75])for(const u of [.16,.32,.5,.63,.81]){
+ assert.equal(gardenProbe(u,v).length,0,'Los caminos transversales y la rotonda se mantienen libres');
+ assert.equal(gardenProbe(v,u).length,0,'Los caminos longitudinales se mantienen libres');
+}
+const centralRing=data.roads.find(o=>o.id===gardenGuide.centralRoundabout).coordinates.map(c=>atlasProject(...c));
+const ringCenter=centralRing.reduce((acc,p)=>({x:acc.x+p.x/centralRing.length,z:acc.z+p.z/centralRing.length}),{x:0,z:0});
+for(let degree=0;degree<360;degree+=22.5){
+ const a=degree*Math.PI/180,x=ringCenter.x+3.9*Math.cos(a),z=ringCenter.z+3.9*Math.sin(a),ray=new THREE.Raycaster(new THREE.Vector3(x,heightAt(x,z)+1,z),new THREE.Vector3(0,-1,0));
+ assert.equal(ray.intersectObjects(garden.children).length,0,'No se invaden los bordes de la rotonda redonda');
+}
+const gardenBaselineRecords=structuredClone(records);delete gardenBaselineRecords[id].survey.ceacv.historicGarden;
+const gardenBaseline=makeAtlas(gardenBaselineRecords).sites[id];
+assert.equal(gardenBaseline.group.getObjectByName(gardenName),undefined);
+assert.deepEqual(candidate.focuses.ceacv.point.toArray(),gardenBaseline.focuses.ceacv.point.toArray());
+assert.deepEqual(candidate.stats.plantClumps,gardenBaseline.stats.plantClumps);
 const simInventory=await loadHeritageCatalog(project);
 assert.equal(simInventory.issues.length,0);
 assert.equal(simInventory.places.find(place=>place.id===id).href,'#marjal-moros');
@@ -383,6 +412,8 @@ const nativeFrares=native.group.getObjectByName(fraresName);
 assert.ok(nativeFrares?.isGroup);
 const nativeFraresMeshes=shellMeshes(nativeFrares);
 const nativeFraresDigest=timberDigest(nativeFraresMeshes);
+const nativeGarden=native.group.getObjectByName(gardenName),gardenMeshes=nativeGarden.children.map(o=>[o.name,o.geometry.attributes.position.array]);
+const nativeGardenDigest=timberDigest(gardenMeshes);
 assert.deepEqual(nativeFrares.children.map(o=>o.name.split(' · ').at(-1)).sort(),['cierre bajo del patio','hombro-se','ne','porche del patio','pozo y pilas del patio','se','so','vanos NE']);
 const workerOption=process.argv.indexOf('--worker');
 if(workerOption!==-1){
@@ -403,6 +434,10 @@ if(workerOption!==-1){
  const parts=result.objects.filter(o=>nativeFraresMeshes.some(([name])=>name===o.name));
  assert.equal(parts.length,nativeFraresMeshes.length);
  assert.equal(timberDigest(parts.map(o=>[o.name,result.geometries[o.geometry].attributes.position.array])),nativeFraresDigest);
+ const gardenParts=result.objects.filter(o=>gardenMeshes.some(([name])=>name===o.name));
+ assert.equal(gardenParts.length,gardenMeshes.length);
+ assert.equal(timberDigest(gardenParts.map(o=>[o.name,result.geometries[o.geometry].attributes.position.array])),nativeGardenDigest);
+ console.log('Dieciséis parcelas y caminos comprobados; paridad nativo/worker:',nativeGardenDigest);
  assert.ok(result.claims[0].ids.has('164651541'));
  assert.ok(result.claims[0].ids.has('1134646147'));
  console.log('Patio y exclusión verificados en Atlas y Simulador; SHA-256 de la Alqueria:',nativeFraresDigest);

@@ -347,6 +347,20 @@
             "caption": "El pozo del patio y el aljibe de la sala temporal son elementos distintos. La cocina y el horno están juntos en la planta baja. La maqueta no representa todavía estas estancias ni el subsuelo.",
             "url": "https://mediambient.gva.es/documents/20550103/91057945/Gu%C3%ADa%2Bde%2Brecursos%2Bdel%2BCEACV/dd051f58-1d7e-47e4-8973-de972ed532ca?version=1.1#page=6",
             "adaptation": "Diagrama original, sin cotas ni accesos. Fuente: Guía de recursos del CEACV, pp. 5–6."
+          },
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/marjal/fotos/alqueria-huerto-icv-2025.webp",
+            "width": 800,
+            "height": 686,
+            "alt": "Ortofoto del Huerto Histórico del CEACV, con dieciséis cuadros, caminos en retícula y un círculo en el cruce central.",
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+            "dateLabel": "Huerto Histórico, ortofoto de 2025",
+            "caption": "Junto a la Alqueria se distinguen los caminos y los cuadros del huerto. No identifica qué plantas hay hoy ni dónde se explica cada etapa histórica.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "license": "CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "adaptation": "Recorte ICV; norte arriba."
           }
         ],
         "archiveLinks": [

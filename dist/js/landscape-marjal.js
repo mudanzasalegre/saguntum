@@ -10,7 +10,7 @@ function clean(cs,project){const p=cs.map(c=>project(...c));if(p.length>2&&Math.
 function ringBox(p){return{minX:Math.min(...p.map(v=>v.x)),maxX:Math.max(...p.map(v=>v.x)),minZ:Math.min(...p.map(v=>v.z)),maxZ:Math.max(...p.map(v=>v.z))};}
 const inBox=(b,x,z,m=0)=>x>=b.minX-m&&x<=b.maxX+m&&z>=b.minZ-m&&z<=b.maxZ+m;
 function distanceSegment(x,z,a,b){const dx=b.x-a.x,dz=b.z-a.z,t=clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz||1),0,1);return Math.hypot(x-a.x-t*dx,z-a.z-t*dz);}
-const COLORS={wood:'#84715a',woodDark:'#675641',woodRoof:'#a46b4f',marTile:'#b9815b',marWood:'#796955',porchBeam:'#733f38',porchTile:'#ae8163',fastener:'#3c4441',panel:'#e3d2a6',panelGold:'#daae50',panelMap:'#dedcc6',golaConcrete:'#a49d8a',golaPatch:'#655f56',golaSteel:'#85867b',stone:'#c3baa3',reed:'#8c9163',reedHead:'#a19b79',cattail:'#756249',rush:'#5e7950',salt:'#809171',flower:'#a78f9c',leaf:'#6e845c',bark:'#81735e'};
+const COLORS={wood:'#84715a',woodDark:'#675641',woodRoof:'#a46b4f',marTile:'#b9815b',marWood:'#796955',porchBeam:'#733f38',porchTile:'#ae8163',fastener:'#3c4441',panel:'#e3d2a6',panelGold:'#daae50',panelMap:'#dedcc6',golaConcrete:'#a49d8a',golaPatch:'#655f56',golaSteel:'#85867b',historicSoil:'#89765c',historicRows:'#836850',historicCover:'#6d744e',historicDry:'#9a8463',stone:'#c3baa3',reed:'#8c9163',reedHead:'#a19b79',cattail:'#756249',rush:'#5e7950',salt:'#809171',flower:'#a78f9c',leaf:'#6e845c',bark:'#81735e'};
 function mat(key,vertexColors=true){return new THREE.MeshStandardMaterial({color:COLORS[key]||key,roughness:key==='fastener'?.65:1,metalness:key==='fastener'?.18:0,vertexColors,side:THREE.DoubleSide});}
 class Batch{
  constructor(){this.parts=new Map();this.boxGeometry=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
@@ -663,6 +663,50 @@ function fraresShell(survey,project,heightAt){
  return group;
 }
 
+// Four times four visible beds in the Historical Garden, not four invented
+// planting plans. Only surface colours are read from the 2025 orthophoto.
+// Keep the mapped pathways and central circle clear; do not model plants by species.
+function historicGarden(survey,project,heightAt,roads){
+ const corners=survey.corners.map(c=>project(...c)),b=new Batch(),n=4,gap=.019;
+ const at=(u,v)=>{const a=(1-u)*(1-v),e=u*(1-v),c=u*v,d=(1-u)*v;return{x:a*corners[0].x+e*corners[1].x+c*corners[2].x+d*corners[3].x,z:a*corners[0].z+e*corners[1].z+c*corners[2].z+d*corners[3].z};};
+ const p=(u,v,h)=>{const q=at(u,v);return[q.x,heightAt(q.x,q.z)+h,q.z];};
+ const keepRoundabout=clean(roads.find(road=>road.id===survey.centralRoundabout)?.coordinates||[],project);
+ const v0=at(.5,.5),center=keepRoundabout.length?{
+  x:keepRoundabout.reduce((a,b)=>a+b.x,0)/keepRoundabout.length,z:keepRoundabout.reduce((a,b)=>a+b.z,0)/keepRoundabout.length,
+ }:v0;
+ const radius=Math.max(4,...keepRoundabout.map(v=>Math.hypot(v.x-center.x,v.z-center.z)))+1.10;
+ // Bevel the four adjacent inner corners, leaving the full mapped circle
+ // plus a narrow margin. No extra path or central furnishing is inserted.
+ const clip=(poly,h)=>{
+  if(!h)return poly;
+  const side=([u,v])=>{const p=at(u,v);return(p.x-center.x)*h[0]+(p.z-center.z)*h[1]-radius;},out=[];
+  for(let i=0;i<poly.length;i++){
+   const a=poly[i],c=poly[(i+1)%poly.length],s=side(a),t=side(c);
+   if(s>=0)out.push(a);
+   if((s>=0)!==(t>=0))out.push([a[0]+(c[0]-a[0])*s/(s-t),a[1]+(c[1]-a[1])*s/(s-t)]);
+  }
+  return out;
+ };
+ const patch=(key,x0,x1,z0,z1,h,nu,nv,seed,hole)=>{
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+   const u0=x0+(x1-x0)*i/nu,u1=x0+(x1-x0)*(i+1)/nu,v0=z0+(z1-z0)*j/nv,v1=z0+(z1-z0)*(j+1)/nv;
+   const poly=clip([[u0,v0],[u0,v1],[u1,v1],[u1,v0]],hole).map(([u,v])=>p(u,v,h));
+   for(let k=1;k+1<poly.length;k++)b.raw(key,[...poly[0],...poly[k],...poly[k+1]],.88+.09*Math.sin(seed+i*.77+j*1.72));
+  }
+ };
+ const colors={e:'historicRows',v:'historicCover',s:'historicDry'};
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+  const u0=i/n+gap,u1=(i+1)/n-gap,v0=j/n+gap,v1=(j+1)/n-gap,seed=i*3.71+j*5.31;
+  const point=at((u0+u1)/2,(v0+v1)/2),dx=point.x-center.x,dz=point.z-center.z,dist=Math.hypot(dx,dz);
+  const hole=i>0&&i<3&&j>0&&j<3?[dx/dist,dz/dist]:null;
+  patch('historicSoil',u0,u1,v0,v1,.06,7,7,seed,hole);
+  survey.bands[j*n+i].split('').forEach((band,k)=>{
+   const a=v0+(v1-v0)*(.12+k*.30),c=a+(v1-v0)*.20;
+   patch(colors[band],u0+.012,u1-.012,a,c,.09,7,2,seed+k*.73,hole);
+  });
+ }
+ return b.finish('Huerto Histórico del CEACV · parcelas superficiales');
+}
 export function createMarshLandscape({heightAt,project,records,data}){
  const record=records['marjal-moros'],s=record.survey,group=new THREE.Group(),currentGroup=new THREE.Group(),vegetation=new THREE.Group(),b=new Batch();group.name='Marjal dels Moros';currentGroup.name='Observatorios y pasarelas';vegetation.name='Comunidades vegetales de la marjal';group.add(currentGroup,vegetation);
  const wet=clean(s.wetland.outer,project),wetHoles=s.wetland.holes.map(h=>clean(h,project)),wb=ringBox(wet),water=s.water.map(w=>{const p=clean(w.outer,project);return{p,holes:(w.holes||[]).map(h=>clean(h,project)),box:ringBox(p)};}),saladar=clean(s.saladar.outer,project);
@@ -675,6 +719,7 @@ export function createMarshLandscape({heightAt,project,records,data}){
  const pan=project(...s.panorama.coordinate),panBase=heightAt(pan.x,pan.z)+.10;panoramaDetails(b,s.panorama,project,heightAt);
  currentGroup.add(b.finish('Carpintería y detalles del humedal'));
  if(s.ceacv.courtyard?.length>=4)currentGroup.add(fraresShell(s.ceacv,project,heightAt));
+ if(s.ceacv.historicGarden?.corners?.length===4&&s.ceacv.historicGarden.bands?.length===16)currentGroup.add(historicGarden(s.ceacv.historicGarden,project,heightAt,data.roads||[]));
  const rnd=random(),points={reed:[],cattail:[],rush:[],salt:[]};let blockedWater=0,blockedRoad=0,blockedBuilding=0;const allObs=s.observatories.map(o=>project(...o.coordinate));
  const shape=data.terrainShape;const clear=(x,z)=>{
   if(shape&&((x-shape.cx)/(shape.rx-12))**2+((z-shape.cz)/(shape.rz-12))**2>=1)return false;
