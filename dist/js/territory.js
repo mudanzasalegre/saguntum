@@ -56,10 +56,16 @@ export async function openSimulator({atlasMode=false}={}){
   const companionGuides=Promise.all(['juderia','berenguer','sangre','salvador','museo','portic','domus','circo','forum-plaza','necropolis','calvario'].map(id=>documentData(id+'-visit').catch(()=>null)));
   const [world,index,mapImage,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),imageAt(territoryBase+'map.jpg'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
-  const theatreGuideData=await documentData('theatre-visit');
-  const theatreGalleries=new Map(theatreGuideData.stops.map(s=>[s.id,s.gallery]));
-  const theatreHistoricalGalleries=new Map(theatreGuideData.stops.filter(s=>s.historicalGallery).map(s=>[s.id,s.historicalGallery]));
-  const castleGalleries=new Map((await documentData('castle-visit')).stops.filter(s=>(s.gallery?.variant==='phototheque-v1'||s.gallery?.archiveLinks?.length)).map(s=>[s.id,s.gallery]));
+  const editorialGuides=new Map(),readyEditorialGuides=new Map();
+  function requestEditorialGuide(place){
+    if(!editorialGuides.has(place)){
+      const promise=documentData(place+'-visit').then(data=>{readyEditorialGuides.set(place,data);return data;})
+        .catch(error=>{editorialGuides.delete(place);throw error;});
+      editorialGuides.set(place,promise);
+    }
+    return editorialGuides.get(place);
+  }
+  let theatreGuideData=null,cachedArchive=false;
   const relatedByStop=new Map((await companionGuides).flatMap(g=>(g?.stops||[]).filter(s=>Array.isArray(s.relatedPlaces)).map(s=>[s.id,s])));
   for(const p of places){
     p.guide??=guides[p.id];
@@ -112,32 +118,65 @@ export async function openSimulator({atlasMode=false}={}){
   const theatreArchive=document.createElement('details');theatreArchive.hidden=true;
   const theatreArchiveHeading=document.createElement('summary');theatreArchiveHeading.textContent='Fuentes del Teatro anterior';
   const theatreArchiveList=document.createElement('ul');
-  for(const entry of theatreGuideData.historicalArchive||[]){
-    const u=new URL(entry.url,location.href);
-    if(u.protocol!=='https:')continue;
-    const li=document.createElement('li'),a=document.createElement('a');
-    a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=entry.label;li.append(a);theatreArchiveList.append(li);
+  function populateTheatreArchive(){
+    if(cachedArchive||!theatreGuideData)return;
+    cachedArchive=true;
+    for(const entry of theatreGuideData.historicalArchive||[]){
+      const u=new URL(entry.url,location.href);
+      if(u.protocol!=='https:')continue;
+      const li=document.createElement('li'),a=document.createElement('a');
+      a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=entry.label;li.append(a);theatreArchiveList.append(li);
+    }
   }
-  const fallbackDrain=document.createElement('img');fallbackDrain.src='./assets/data/theatre-pre-reform-drainage.svg';
+  const fallbackDrain=document.createElement('img');
   fallbackDrain.alt='Plano de las cloacas y del postcenio con un detalle de los entrantes junto a la salida central';fallbackDrain.loading='lazy';
   fallbackDrain.style.cssText='max-width:100%;height:auto;margin:.45rem 0';fallbackDrain.hidden=true;
   theatreArchive.append(theatreArchiveHeading,theatreArchiveList,fallbackDrain);
   $('circo-presentation').after(theatreToggle,theatrePlan,theatreArchive);
   const theatrePhotos=document.createElement('div');theatrePhotos.id='sim-theatre-photos';theatrePhotos.hidden=true;
   $('stop-reading').after(theatrePhotos);
-  theatrePhotos.addEventListener('change',event=>changeTheatreHistoricalAlbum(event,theatreGuideData.stops));
-  let photoStop=null;
+  theatrePhotos.addEventListener('change',event=>{if(theatreGuideData)changeTheatreHistoricalAlbum(event,theatreGuideData.stops);});
+  let photoStop=null,photoToken=0;
   function showStopPhotos(collection,id){
     const key=collection&&id?collection+':'+id:null;
     if(key===photoStop)return;
     photoStop=key;
-    const galleries=collection==='castle'?castleGalleries:collection==='theatre-historical'?theatreHistoricalGalleries:theatreGalleries;
-    const albumOptions=collection==='castle'&&id==='conjunto'?{summaryLabel:CASTLE_OVERVIEW_ALBUM}:undefined;
-    theatrePhotos.innerHTML=key?renderStopPhotoCollection(galleries.get(id),albumOptions):'';
-    if(collection==='theatre-historical'&&id==='teatro-conjunto'){
-      theatrePhotos.insertAdjacentHTML('beforeend',renderTheatreHistoricalAlbums(theatreGuideData.stops,{selectedId:theatreEraReturnStop}));
-    }
-    theatrePhotos.hidden=!theatrePhotos.firstElementChild;
+    const token=++photoToken;
+    theatrePhotos.replaceChildren();
+    theatrePhotos.hidden=!key;
+    if(!key)return;
+    const place=collection==='castle'?'castle':'theatre';
+    const loading=document.createElement('p');
+    loading.setAttribute('role','status');
+    loading.textContent='Cargando fotografías y fuentes…';
+    const applyGuide=guide=>{
+      if(token!==photoToken||photoStop!==key||selected?.id!==place)return;
+      if(place==='theatre'){
+        theatreGuideData=guide;
+        if(theatreEra==='historical'){
+          populateTheatreArchive();
+          theatreArchive.hidden=!theatreArchiveList.firstChild;
+        }
+      }
+      const stop=guide.stops.find(s=>s.id===id);
+      let gallery=collection==='theatre-historical'?stop?.historicalGallery:stop?.gallery;
+      if(place==='castle'&&gallery?.variant!=='phototheque-v1'&&!gallery?.archiveLinks?.length)gallery=null;
+      const albumOptions=place==='castle'&&id==='conjunto'?{summaryLabel:CASTLE_OVERVIEW_ALBUM}:undefined;
+      theatrePhotos.innerHTML=renderStopPhotoCollection(gallery,albumOptions);
+      if(collection==='theatre-historical'&&id==='teatro-conjunto'){
+        theatrePhotos.insertAdjacentHTML('beforeend',renderTheatreHistoricalAlbums(guide.stops,{selectedId:theatreEraReturnStop}));
+      }
+      theatrePhotos.hidden=!theatrePhotos.firstElementChild;
+    };
+    if(readyEditorialGuides.has(place)){applyGuide(readyEditorialGuides.get(place));return;}
+    theatrePhotos.append(loading);
+    requestEditorialGuide(place).then(applyGuide).catch(()=>{
+      if(token!==photoToken||photoStop!==key||selected?.id!==place)return;
+      loading.textContent='No se han podido cargar las fotografías y fuentes. La visita sigue disponible.';
+      const retry=document.createElement('button');retry.type='button';retry.textContent='Reintentar fotos y fuentes';
+      retry.onclick=()=>{photoStop=null;showStopPhotos(collection,id);$('stop').focus({preventScroll:true});};
+      theatrePhotos.append(retry);
+    });
   }
   // The compact territorial stop registry intentionally does not carry photo
   // albums. Load only the editorial guide of the selected destination.
@@ -151,9 +190,10 @@ export async function openSimulator({atlasMode=false}={}){
     const doc=extraPhotoGuides.get(placeId),key='extra-guide:'+placeId+':'+stopId;
     if(photoStop===key)return;
     photoStop=key;
+    const token=++photoToken;
     theatrePhotos.replaceChildren();theatrePhotos.hidden=true;
     documentData(doc+'-visit').then(guide=>{
-      if(photoStop!==key)return;
+      if(token!==photoToken||photoStop!==key)return;
       const gallery=guide.stops.find(s=>s.id===stopId)?.gallery;
       if(gallery?.variant!=='phototheque-v1')return;
       theatrePhotos.innerHTML=renderStopPhotoCollection(gallery);
@@ -162,6 +202,8 @@ export async function openSimulator({atlasMode=false}={}){
   }
   function showTheatreControls(note){
     const theatre=selected?.id==='theatre',old=theatreEra==='historical';
+    if(theatre&&!theatreGuideData)void requestEditorialGuide('theatre').catch(()=>{});
+    if(theatre&&old)populateTheatreArchive();
     // Before the reform uses an overview without a present-day stop or pose.
     // Keep its photographs available without selecting a stop or moving the camera.
     const photoId=activeStop?.id??(theatre&&old?'teatro-conjunto':selected?.id==='castle'?'conjunto':null);
@@ -173,6 +215,7 @@ export async function openSimulator({atlasMode=false}={}){
     if(theatreArchive.hidden)theatreArchive.open=false;
     const inDetail=theatre&&old&&!!theatreDetailReturn,inDrain=theatre&&old&&!!heritage?.stats.theatreDrainagePlan;
     fallbackDrain.hidden=!theatre||!old||!!heritage;
+    if(!fallbackDrain.hidden&&!fallbackDrain.hasAttribute('src'))fallbackDrain.src='./assets/data/theatre-pre-reform-drainage.svg';
     theatreDrain.hidden=!theatre||!old||!heritage;
     theatreDrain.setAttribute('aria-pressed',String(inDrain));
     theatreDrain.textContent=inDrain?'Volver al conjunto anterior':'Planta de las cloacas';
