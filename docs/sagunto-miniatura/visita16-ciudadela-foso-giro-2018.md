@@ -1,0 +1,17 @@
+# Ciudadela · El giro bajo el baluarte y la subida norte
+
+![Posición publicada de la cámara y direcciones de observación sobre ICV 2025](visita16-ciudadela-foso-giro-2018-mapa.webp)
+
+La [ruta de TRIKINEITOR del 9 de enero de 2018](https://es.wikiloc.com/rutas-a-pie/sagunto-y-visita-al-castillo-de-sagunto-09-01-2018-21984191), en la parada «Paso de la Plaza de la Ciudadela a Dos de Mayo», enseña el mismo tramo en [subida](https://s0.wklcdn.com/image_1/43512/21984222/13874196.700x525.jpg) y [en sentido contrario](https://s1.wklcdn.com/image_1/43512/21984222/13874194.700x525.jpg). Se distinguen el firme con bandas transversales, varias bocas bajas arqueadas junto a un borde (cuatro en la vista ascendente) y un muro en talud de fábrica distinta enfrente. En la vista descendente se ve el ensanche de tierra y, a un costado, el pie del bastión curvo bajo su cornisa. Las bandas del firme no prueban una escalera. La fecha es la de la ruta; el JPEG servido no conserva EXIF.
+
+La [panorámica de fotos360castellon](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.67645,-0.28239&heading=76&pitch=-6&fov=80) sitúa ese ensanche poco antes de la subida. Google indica **agosto de 2018** como fecha de imagen y **septiembre de 2019** en la ficha. La subida aparece entre la fábrica más baja, con una aspillera alta cerca del remate, y el lienzo ataludado que enlaza con la pieza curva. Girando hacia esta última se ve también un resalte escalonado bajo de piedra que no se identifica como acceso. El giro no es el [arco erosionado al fondo del brazo occidental](visita16-foso-arco-paso.md) ni la [pantalla transversal de dos huecos](visita16-foso-pantalla-transversal.md). Las dos fuentes antiguas no permiten afirmar que la protección vista en la parte alta siga allí ni identificar la función o profundidad de las bocas.
+
+## Contraste con la maqueta
+
+![Vista de diagnóstico a la posición publicada para la panorámica](visita16-ciudadela-foso-giro-2018-modelo.webp)
+
+La prueba en el Atlas compatible colocó la cámara, sin mover el camino, en la posición publicada de la panorámica (39,6764877° N; 0,2821925° O, aprox. E733098,65 / N4395382,65). A esa altura simulada el lienzo oriental ocupa mucho más campo que en la foto y el camino se lee a la izquierda; los rayos hacia esa fábrica encuentran un paño del baluarte a menos de un metro en varios ángulos. La cámara publicada cae, sin embargo, unos **2,02 m al lado del eje de grava modelado**. El resultado señala dónde comprobar el borde de la fábrica y su apoyo en la ladera. No mide un retranqueo real ni justifica desplazar el muro para cuadrar un punto de cámara.
+
+La ortofoto permite situar el giro y distinguir la subida del brazo occidental, pero no muestra bien los alzados. Para intervenir hacen falta el contraste desde el eje del camino y una imagen más reciente o una sección que permita fijar pie, alturas y bocas. No se cambia la geometría, el firme, el recorrido ni el Site. Las fotografías históricas y Street View sólo se enlazan: no se copian ni se trazan sobre ellas.
+
+**Base de la lámina:** [Ortofoto ICV 2025 de 15 cm](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), EPSG:25830, ventana E733072–733140 / N4395348–4395418. Recorte y anotaciones propios sobre ICV / PNOA / SCNE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). La segunda figura es una captura propia de la maqueta de trabajo.
