@@ -242,6 +242,105 @@ function salvador(env,place,record){
  g.cap(tower,base+17.28,C.trim);
  return g.mesh();
 }
+
+// Use the same metre grid and reference faces as the two existing full
+// models. No import of their scene/texture modules and no change in their data.
+function shellFrame({atlasProject,registerFrame,project},place,record,findAxis){
+ const ring=open(record.footprint).map(ll=>atlasProject(...ll)),f=registerFrame(place,project);
+ const {x,z,yaw}=findAxis(ring),c=Math.cos(yaw),s=Math.sin(yaw);
+ const at=(u,v)=>f.world(x+u*c+v*s,z-u*s+v*c);
+ const poly=ring.map(p=>[c*(p.x-x)-s*(p.z-z),s*(p.x-x)+c*(p.z-z)]);
+ return {at,poly};
+}
+function pairAxis(a,b){
+ return {x:(a.x+b.x)/2,z:(a.z+b.z)/2,yaw:-Math.atan2(b.z-a.z,b.x-a.x)};
+}
+function simpleExtrude(T,g,outline,holes,z0,z1,tint){
+ const point=z=>(x,y)=>[x,y,z];
+ for(const z of [z0,z1])panel(T,g,outline,holes,point(z),tint);
+ for(const ring of [outline,...holes])for(let i=0;i<ring.length;i++){
+  const a=ring[i],b=ring[(i+1)%ring.length];
+  g.quad(point(z0)(...a),point(z0)(...b),point(z1)(...b),point(z1)(...a),tint);
+ }
+}
+function soledad(env,place,record){
+ // The source is Calvario's chapel only. Do not copy its terraces,
+ // steps, fourteen stations, cypresses, paths or replacement ground.
+ const {THREE:T,heightAt}=env,{at,poly}=shellFrame(env,place,record,p=>pairAxis(p[0],p[1])),g=batch(T,at);
+ const w=(poly[1][0]-poly[0][0])/2,y=(x,z)=>{const p=at(x,z);return heightAt(p.x,p.z);};
+ const base=(y(-w,0)+y(w,0))/2+.80;
+ const contact=Math.min(...poly.map(([x,z])=>y(x,z)),y(-w,-.27),y(w,-.27),y(0,-.27))-.48;
+ const lime=0xe7e4d6,tile=0xb17a58,ochre=0xc48b4e,trim=0xf1e7d3,door=0x76756b;
+ // The south polygon follows the irregular photographed apsidal perimeter.
+ // The 20 m² southern catastral smoothing of the generic 8 m block is not
+ // roof in the high model or in the ICV contrast; do not extend a box there.
+ g.prism(poly,contact,base+4.50,lime,tile);
+ const apse=poly.slice(2,11),apex=[0,base+6.95,7.21];
+ g.prism(apse,base+4.49,base+5.90,lime,tile);
+ for(let i=0;i<apse.length;i++){const a=apse[i],b=apse[(i+1)%apse.length];g.tri([a[0],base+5.91,a[1]],[b[0],base+5.91,b[1]],apex,tile);}
+ // The same nave and lower lateral roof levels as calvario.js, simplified in sections.
+ const n=3.64,z0=.30,z1=7.12,eave=base+6.15,ridge=base+7.70;
+ g.box(0,(z1+z0)/2,2*n,z1-z0,base+4.49,eave,lime);
+ for(const side of [-1,1]){
+  const x=side*n,s=side*(w+.15);
+  g.quad([x,eave,z0],[x,eave,z1],[0,ridge,z1],[0,ridge,z0],tile);
+  const a=[s,base+4.55,z0],b=[s,base+4.55,6.96],c=[side*3.57,base+5.12,6.96],d=[side*3.57,base+5.12,z0];
+  g.quad(a,b,c,d,tile);
+ }
+ g.tri([-n,eave,z1],[n,eave,z1],[0,ridge,z1],lime);
+ const scale=w/5.53;
+ const fl=[[-w,contact],[-w,base+5.75]];
+ const right=[[w-.25,5.75],[w-.30,6],[4.57*scale,6.14],[4.17*scale,6.46],[3.53*scale,7.37],
+  [3.47*scale,7.47],[2.98*scale,7.47],[2.71*scale,7.69],[2.52*scale,8.32],[1.15,8.32],[.93,8.50]];
+ const outline=[...fl,...right.map(([x,h])=>[-x,base+h]),...right.slice().reverse().map(([x,h])=>[x,base+h]),[w,base+5.75],[w,contact]];
+ simpleExtrude(T,g,outline,[],-.26,.26,ochre);
+ // Door is a closed two-leaf panel, below a pale arched tympanum; no access added.
+ const doorOutline=archedHole(2.16,base+.02,3.12,1.08);
+ panel(T,g,doorOutline,[],(x,Y)=>[x,Y,-.278],trim);
+ g.quad([-1.045,base+.03,-.284],[1.045,base+.03,-.284],[1.045,base+2.065,-.284],[-1.045,base+2.065,-.284],door);
+ // One true pointed belfry hole, grounded in the authored profile and 2018 rear photo.
+ const bb=base+8.36,ps=.98*.57,r=.57/2,holeY=bb+.23;
+ const shape=[[-.65,bb],[.65,bb],[.65,bb+1.04],[0,bb+1.53],[-.65,bb+1.04]];
+ const side=s=>Array.from({length:5},(_,i)=>{const t=i/4;return [s*r*(1-t*t),holeY+ps+(.98-ps)*t];});
+ const left=side(-1),rightSide=side(1),hole=[[-r,holeY],[r,holeY],...rightSide,...left.slice(0,-1).reverse()];
+ simpleExtrude(T,g,shape,[hole],-.20,.28,ochre);
+ for(const side of [-1,1])g.box(side*.885,.055,.258,.267,bb,bb+.36,trim);
+ g.quad([-.019,bb+1.53,.04],[.019,bb+1.53,.04],[.019,bb+2.14,.04],[-.019,bb+2.14,.04],C.iron);
+ g.quad([0,bb+1.53,.021],[0,bb+1.53,.059],[0,bb+2.14,.059],[0,bb+2.14,.021],C.iron);
+ g.quad([-.175,bb+1.92,.04],[.175,bb+1.92,.04],[.175,bb+1.96,.04],[-.175,bb+1.96,.04],C.iron);
+ return g.mesh();
+}
+function portalet(env,place,record){
+ // Retain the registered thin connecting wall, not a paired house or a free arch.
+ const {THREE:T,heightAt}=env,{at,poly}=shellFrame(env,place,record,ring=>{
+  const [a,b]=ring.map((p,i)=>{
+   const q=ring[(i+1)%ring.length];return [p,q,Math.hypot(q.x-p.x,q.z-p.z)];
+  }).sort((a,b)=>b[2]-a[2])[0];
+  const center=ring.reduce((c,p)=>({x:c.x+p.x/ring.length,z:c.z+p.z/ring.length}),{x:0,z:0});
+  let nx=b.z-a.z,nz=a.x-b.x;
+  if(nx<0){nx=-nx;nz=-nz;}
+  return {...center,yaw:Math.atan2(nx,nz)};
+ });
+ const g=batch(T,at),xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]),lo=Math.min(...xs),hi=Math.max(...xs),width=hi-lo,d=Math.max(.52,Math.min(.85,Math.max(...zs)-Math.min(...zs)));
+ const a=at(0,0),base=heightAt(a.x,a.z)+.07,mid=(lo+hi)/2,x=mid+.26,rad=Math.min(2.48,width-1.20)/2,spring=base+3.55-rad,top=base+4.03,
+  floor=foot(env,at,poly,base)-.20,plaster=0xeae9e2,stone=0xb5a18a,sill=0xd9ceba;
+ const steps=8,profile=(i,r)=>{const t=i*Math.PI/steps;return [x+r*Math.cos(t),spring+r*Math.sin(t)];};
+ const curve=Array.from({length:steps+1},(_,i)=>profile(i,rad));
+ // Concave boundary spans BOTH wall faces and the reveal. No plane or
+ // invisible bottom sill can cross the opening of this visual representation.
+ const outline=[[lo,floor],[lo,top],[hi,top],[hi,floor],[x+rad,floor],...curve,[x-rad,floor]];
+ simpleExtrude(T,g,outline,[],-d/2,d/2,plaster);
+ for(const side of [-1,1]){
+  const z=side*(d/2+.033),p=([u,y])=>[u,y,z],r=rad+.30;
+  for(let i=0;i<steps;i++)g.quad(p(curve[i]),p(curve[i+1]),p(profile(i+1,r)),p(profile(i,r)),stone);
+  for(const sign of [-1,1]){
+   const left=x+Math.min(sign*rad,sign*r),right=x+Math.max(sign*rad,sign*r);
+   g.quad([left,floor,z],[right,floor,z],[right,spring,z],[left,spring,z],stone);
+  }
+ }
+ g.box(mid,0,width+.10,d+.09,top-.015,top+.085,sill);
+ return g.mesh();
+}
 // Central registry: keys are resident-model IDs, not separate visit IDs.
 const catalogue=[
  {key:'plaza-mayor',source:'santa-maria',make:church,
@@ -249,7 +348,11 @@ const catalogue=[
  {key:'theatre',make:theatre,footprints:(record,area)=>record?.coordinate&&area.theatrePolygon?.length?[area.theatrePolygon]:null},
  {key:'berenguer',make:house,footprints:()=>berenguerParts},
  {key:'sangre',make:sangre,footprints:()=>Object.values(sacredParts.sangre),visualIds:sacredIds.sangre},
- {key:'salvador',make:salvador,footprints:()=>Object.values(sacredParts.salvador),visualIds:sacredIds.salvador}
+ {key:'salvador',make:salvador,footprints:()=>Object.values(sacredParts.salvador),visualIds:sacredIds.salvador},
+ {key:'calvario',make:soledad,footprints:record=>record?.osmIds?.includes('way/733104780')&&record.footprint?.length>=11?[record.footprint]:null,
+  visualIds:['cat-46222A08300042_part1-0']},
+ {key:'juderia',make:portalet,footprints:record=>record?.osmIds?.includes('way/733421700')&&record.footprint?.length>=5?[record.footprint]:null,
+  visualIds:['osm-733421700']}
 ];
 export function addCoreSilhouettes(groups,env){
  const {places,records,area,project,maskRing}=env,byId=new Map(places.map(p=>[p.id,p]));

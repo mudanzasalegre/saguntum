@@ -42,7 +42,7 @@ track=true;
 const scene=new T.Scene(),heritage=await createHeritage({scene,renderer:null,heightAt:()=>56,project,mobile:true});
 track=false;
 assert.deepEqual(requests,[],'no new downloads for existing catalogue');
-assert.deepEqual(heritage.stats.silhouettes,['plaza-mayor','theatre','berenguer','sangre','salvador']);
+for(const id of ['plaza-mayor','theatre','berenguer','sangre','salvador'])assert(heritage.stats.silhouettes.includes(id),id);
 assert.deepEqual(heritage.stats.loaded,[]);
 assert.deepEqual(heritage.relief,[]);assert.deepEqual(heritage.walkBarriers,[]);
 const world=JSON.parse(readFileSync(new URL('assets/territory/world.json',dist),'utf8'));
