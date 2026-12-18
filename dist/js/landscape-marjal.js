@@ -588,6 +588,56 @@ function fraresInnerFront(court,windows,floor,siteGround,top){
  const group=b.finish('Alqueria dels Frares · vanos NE');group.add(facade);return group;
 }
 
+// Exterior finish only: between the documented threshold and the existing
+// footway edge. The photographed joints are not individually located.
+function fraresPavedContact(vertex,heightAt,span,cfg){
+ const [length,n0,n1]=[cfg.lengthM,cfg.edgeAtCornerM,cfg.edgeAtEndM];
+ if(![length,n0,n1].every(Number.isFinite)||length<3||length>6||length>span||Math.min(n0,n1)<1.5||Math.max(n0,n1)>3)return null;
+ const geometry=new THREE.BufferGeometry(),positions=[],uv=[],index=[],rows=5,cols=10;
+ for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+  const u=i/cols,v=j/rows,n=.006+((n0+(n1-n0)*u)-.006)*v,p=vertex(length*u,0,n);
+  p[1]=heightAt(p[0],p[2])+.018;
+  positions.push(...p);uv.push(u,v);
+  if(i<cols&&j<rows){
+   const a=j*(cols+1)+i,b=a+cols+1;
+   index.push(a,a+1,b,b,a+1,b+1);
+  }
+ }
+ geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ geometry.setIndex(index);geometry.computeVertexNormals();
+ const w=256,h=128,rgba=new Uint8Array(w*h*4);
+ const rand=(x,y,n)=>{
+  let k=Math.imul(x+95,374761393)^Math.imul(y+64,668265263)^Math.imul(n+33,1274126177);
+  k=Math.imul(k^(k>>>13),1274126177);
+  return ((k^(k>>>16))>>>0)/4294967296;
+ };
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+  const u=(i+.5)/w,x=u*length/.148,y=((j+.5)/h)*2.44/.126,ix=Math.floor(x),iy=Math.floor(y);
+  let nearest=Infinity,second=Infinity,seed=0,tone=0;
+  for(let cy=iy-1;cy<=iy+1;cy++)for(let cx=ix-1;cx<=ix+1;cx++){
+   const dx=x-(cx+.5+(rand(cx,cy,0)-.5)*.62),dy=y-(cy+.5+(rand(cx,cy,1)-.5)*.62),d=dx*dx+dy*dy;
+   if(d<nearest){second=nearest;nearest=d;seed=rand(cx,cy,2);tone=rand(cx,cy,3);}
+   else if(d<second)second=d;
+  }
+  const edge=THREE.MathUtils.smoothstep(second-nearest,.09,.38);
+  const relief=1-Math.min(1,nearest*.69),light=(rand(i,j,7)-.5)*13;
+  const shade=121+(seed-.5)*53+relief*16+light,warm=Math.max(0,tone-.58)*20;
+  const constant=[127,119,108],stone=[shade+warm+7,shade+warm*.3,shade-warm*.5-5];
+  const k=(j*w+i)*4;
+  for(let c=0;c<3;c++)rgba[k+c]=Math.round(THREE.MathUtils.lerp(constant[c],stone[c],edge));
+  // Do not turn the undocumented lateral extent into a physical joint.
+  rgba[k+3]=255*(1-THREE.MathUtils.smoothstep(u*length,length-.34,length));
+ }
+ const map=new THREE.DataTexture(rgba,w,h,THREE.RGBAFormat);
+ map.name='Alqueria dels Frares · variación de canto y junta';map.colorSpace=THREE.SRGBColorSpace;
+ map.generateMipmaps=true;map.minFilter=THREE.LinearMipmapLinearFilter;map.magFilter=THREE.LinearFilter;map.needsUpdate=true;
+ const material=new THREE.MeshStandardMaterial({map,roughness:.96,transparent:true,opacity:1,depthWrite:false,alphaTest:.02});
+ const mesh=new THREE.Mesh(geometry,material);
+ mesh.name='Alqueria dels Frares · acabado a pie de puerta SW';
+ mesh.receiveShadow=true;return mesh;
+}
+
 // Entrance on the high SW gable, identifiable both in the CEACV overview
 // and close photograph. Relative openings are interpreted, not surveyed.
 function fraresSouthwestEntry(a,c,split,floor,roof,entry,heightAt,wallMaterial){
@@ -685,6 +735,10 @@ function fraresSouthwestEntry(a,c,split,floor,roof,entry,heightAt,wallMaterial){
    }
   }
   group.add(plinth.finish('Alqueria dels Frares · zócalo de entrada SW'));
+ }
+ if(entry.pavedContact){
+  const paving=fraresPavedContact(vertex,heightAt,length,entry.pavedContact);
+  if(paving)group.add(paving);
  }
  return group;
 }

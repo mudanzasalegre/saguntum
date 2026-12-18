@@ -1,0 +1,31 @@
+{
+  "part": "Alqueria dels Frares · acabado a pie de puerta SW",
+  "triangles": 100,
+  "texturePx": [
+    256,
+    128
+  ],
+  "nativeGroundM": [
+    4
+  ],
+  "paintedContactM2": 11.0594,
+  "finishOverGroundM": [
+    0.018,
+    0.018
+  ],
+  "walkwayGapM": [
+    0.00313,
+    0.00328
+  ],
+  "existingNetworkRiseM": 0.2,
+  "networkRiseFromFinishM": 0.182,
+  "sampleRays": 90,
+  "otherNearbyWayIds": [
+    "164651542:0",
+    "223352291:22",
+    "223352306:1"
+  ],
+  "exteriorOnly": true,
+  "physicalSurfacesIdentical": true,
+  "nativoYworker": "904890cf17f67efdc595a2fc552696e514905eeddcf1a2093d99027a119be6bb"
+}
