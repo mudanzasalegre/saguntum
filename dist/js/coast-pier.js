@@ -259,6 +259,33 @@ function sculpturalSeat(b,kind,s,y,c,lean){
  const g=new THREE.LatheGeometry(profile,22),matrix=new THREE.Matrix4().compose(new THREE.Vector3(s,y,c),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),lean),new THREE.Vector3(1,1,1));
  b.add(kind,g,matrix);g.dispose();
 }
+// Five low pieces trace the white stripes in the 2024/25 orthophotos.
+// The finished-work photo shows the sandy strip and a low shoulder at
+// the rock side; reported dimensions below are interpretive, not surveyed.
+const shoreRest={start:243.2,end:271.6,cRock:-10.99,cPavement:-6.61,axes:[247.05,251.98,257.02,262.02,267.03]};
+function shoreRestFurniture(b){
+ const {start,end,cRock,cPavement,axes}=shoreRest;
+ const level=paseoFloor(start);
+ b.tag('estancia-arena','espacios');
+ slab(b,'soil',start,end,cRock,cPavement,level+.009,level+.009,level-.035,1.10);
+ b.tag('piezas-estancia','espacios');
+ for(const s of axes){
+  const half=.56;
+  const band=[
+    [cRock-.12,level+.31,.93],
+    [cRock+1.23,level+.29,1.0],
+    [cPavement+.24,level+.011,.97]
+  ];
+  for(let i=1;i<band.length;i++){
+   const [c,y,w]=band[i-1],[d,h,q]=band[i];
+   const a=[s-half*w,y,c],e=[s+half*w,y,c],u=[s-half*q,h,d],v=[s+half*q,h,d];
+   b.raw('edge',quad(a,u,v,e),1.03);
+   b.raw('edge',quad(a,[a[0],level,c],[u[0],level,d],u),.94);
+   b.raw('edge',quad(e,v,[v[0],level,d],[e[0],level,c]),.94);
+   if(i===1)b.raw('edge',quad(a,e,[e[0],level,c],[a[0],level,c]),.92);
+  }
+ }
+}
 function promenade({heightAt,project,site,data,f,resources}){
  const current=new Batch(resources),historic=new Batch(resources),floor=paseoFloor,cc=paseoCentre;
  // Clear right-hand circulation lane, raised public promenade, initial ramp
@@ -321,6 +348,7 @@ function promenade({heightAt,project,site,data,f,resources}){
  current.tag('asientos-mirador','espacios');for(const [i,[s,c,kind]] of lookoutSeats.entries())sculpturalSeat(current,kind,s,floor(s)+.007,c,i%3===0?-.11:.14);
  current.tag('banco-juegos','espacios');playBench(current);
  current.tag('asientos-juegos','espacios');for(const [i,[s,c,kind]] of playBenchSeats.entries())sculpturalSeat(current,kind,s,floor(s),c,i===1?-.10:.12);
+ shoreRestFurniture(current);
  current.tag('bancos-mirador','espacios');for(const [s,c,yaw] of lookoutBenches)lookoutBench(current,s,floor(s)+.007,c,yaw);
  // Bicycle arrows and physical drainage on the lower public lane.
  current.tag('carril','entorno');for(const x of[-100,80,260,410]){const y=x<340?2.65:2.65+(x-340)/103*(floor(443)-2.65),z=10.2-(x+136)/570*1.5;for(const sign of[-1,1]){const c=z+sign*.75;current.box('white',x,y+.022,c,1.2,.018,.08);current.raw('white',[x+sign*.9,y+.032,c,x+sign*.3,y+.032,c-.30,x+sign*.3,y+.032,c+.30]);}}
@@ -406,7 +434,9 @@ function attachVisit(made,f,resources,guide={}){
     coordinates:ring.map(([s,c])=>f.geo(s,c)),
     registration:'icv-2024-2025-and-opening-photo',geometryDetail:'interpreted-height-and-bevel'
    });
-  }feature('tablero','Tablero histórico','historicDeck',0,480,-3.6,3.6,'historical',5.78);feature('cinta','Cinta cubierta','conveyor',0,480,-2.85,-.45,'historical',6.8);
+  }
+  feature('piezas-estancia','Cinco piezas bajas junto al área de estancia','activity',shoreRest.start,shoreRest.end,shoreRest.cRock-.12,shoreRest.cPavement+.24,'current',5.6,{count:shoreRest.axes.length,registration:'icv-2024-2025-and-fhecor-finished-works',geometryDetail:'interpreted-height-and-profile'});
+  feature('tablero','Tablero histórico','historicDeck',0,480,-3.6,3.6,'historical',5.78);feature('cinta','Cinta cubierta','conveyor',0,480,-2.85,-.45,'historical',6.8);
  }else{
   feature('tablero-1','Tablero retirado · cuatro vigas','historicDeck',480,1170,-3.6,3.6,'historical',5.78);feature('tablero-2','Tablero retirado · ocho vigas','historicDeck',1170,1320,-7.105,7.105,'historical',5.78);feature('plataforma','Plataforma conservada','platform',1320,1592,-8.6,11.4,'both',5.78);feature('cinta','Cinta cubierta','conveyor',480,1260,-2.85,-.45,'historical',6.8);feature('transferencias','Transferencias','machinery',1260,1295,-4,6.1,'historical',8.35);feature('cargador','Cargador móvil','machinery',1429,1440,-6,29,'historical',18);feature('pasarela','Pasarela a duques de alba','footbridge',1592,1652,6.5,8.3,'historical',5.8);for(const x of[1466,1491,1516,1541,1566])feature('tolva-'+x,'Tolva histórica','machinery',x-3.4,x+3.4,-2,4.8,'historical',5.8);
  }

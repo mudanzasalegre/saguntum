@@ -652,6 +652,15 @@
             "p-icv-2025-pergolas"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En la siguiente área de estancia se ven cinco piezas de hormigón claro que se elevan cerca de la escollera y se rebajan al alcanzar el pavimento gris.",
+          "sourceIds": [
+            "p-fhecor-estancia",
+            "p-icv-2024-pergolas",
+            "p-icv-2025-pergolas"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Junto a la torre de redes, fíjate en el banco quebrado y los tres asientos de color, antes de la escollera.",
@@ -661,7 +670,8 @@
         "p-foto-juegos",
         "p-foto-banco-juegos",
         "p-icv-2024-pergolas",
-        "p-icv-2025-pergolas"
+        "p-icv-2025-pergolas",
+        "p-fhecor-estancia"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -718,6 +728,11 @@
             "label": "Banco quebrado y asientos junto al área de juegos",
             "url": "https://aytosagunto.es/media/iwoconwv/img_4508-c.jpg",
             "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Hormigón claro y tres piezas de asiento, junto al borde de la escollera."
+          },
+          {
+            "label": "Cinco piezas bajas en el borde del paseo",
+            "url": "https://www.fhecor.com/multimedia/proyectos/images/000000011000/VALENCIA_Puerto-de-Sagunto_Paseo-maritimo-21-scaled%20copia_11309.jpg",
+            "note": "FHECOR / Montalbán y Rodríguez · obra terminada. Los cinco perfiles bajos entre el pavimento gris y la escollera, antes de la tolva."
           }
         ]
       }
@@ -1346,6 +1361,15 @@
       "locator": "Vista hacia tierra, con el banco en primer término y los tres asientos delante de la torre de juegos.",
       "year": 2024,
       "note": "La foto permite reconocer materiales, colores, quiebros y huecos bajo el asiento. La planta se contrasta con ICV 2024/25; no se han levantado alturas ni apoyos."
+    },
+    {
+      "id": "p-fhecor-estancia",
+      "title": "Piezas bajas entre el pavimento gris y la escollera",
+      "author": "FHECOR · fotografía de Montalbán y Rodríguez",
+      "url": "https://www.fhecor.com/multimedia/proyectos/images/000000011000/VALENCIA_Puerto-de-Sagunto_Paseo-maritimo-21-scaled%20copia_11309.jpg",
+      "type": "fotografía de obra terminada",
+      "locator": "Vista hacia el extremo desde el paseo, con la tolva recuperada al fondo.",
+      "note": "Las dos ortofotos sitúan las cinco piezas. Inclinación y altura son aproximadas; no se atribuye una función estructural a estas franjas."
     },
     {
       "id": "p-foto-juegos",

@@ -3504,6 +3504,40 @@
       "geometryDetail": "interpreted-height-and-bevel"
     },
     {
+      "id": "piezas-estancia",
+      "label": "Cinco piezas bajas junto al área de estancia",
+      "kind": "activity",
+      "mode": "current",
+      "elevation": 5.6,
+      "coordinates": [
+        [
+          -0.20840165363227925,
+          39.65340991498002
+        ],
+        [
+          -0.20811790280086373,
+          39.6532780258042
+        ],
+        [
+          -0.20814650405802979,
+          39.65324157717686
+        ],
+        [
+          -0.2084302548894453,
+          39.653373466352676
+        ]
+      ],
+      "localBounds": [
+        243.2,
+        271.6,
+        -11.11,
+        -6.37
+      ],
+      "count": 5,
+      "registration": "icv-2024-2025-and-fhecor-finished-works",
+      "geometryDetail": "interpreted-height-and-profile"
+    },
+    {
       "id": "tablero",
       "label": "Tablero histórico",
       "kind": "historicDeck",
