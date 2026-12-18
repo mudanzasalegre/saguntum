@@ -522,6 +522,10 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
       for(const y of [.20,1.43,2.28]) slab(curtain,key(west,'gallery-green','modern'),a+.035,b-.035,1.87,1.90,gateFloor+y,gateFloor+y+.055,sanFernandoDoorBandTint(y));
     }
   }
+  // The closed leaves read as a dark central join in the plaza photo.
+  // Keep the existing edges and thin front reveal; a recessed backing
+  // removes the daylight seam without changing doorway dimensions or access.
+  slab(curtain,key(west,'gallery-green','modern'),at[4]-.0285,at[4]+.0285,1.811,1.842,gateFloor-.24,gateHead-.05,.37);
   report.threshold.floor=gateFloor;report.threshold.soffit=gateHead;report.threshold.width=g1-g0;
 
   const ramp=axisOf(rampEdge),rampId='san-fernando-rampa';
