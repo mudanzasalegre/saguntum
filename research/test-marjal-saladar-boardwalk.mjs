@@ -195,6 +195,24 @@ const roofSample=atlasProject(-.26630395,39.632585126);
 const castsDown=(x,z)=>new THREE.Raycaster(new THREE.Vector3(x,25,z),new THREE.Vector3(0,-1,0)).intersectObject(frares).length;
 for(const p of [center,...patio.map(p=>({x:(p.x+center.x)/2,z:(p.z+center.z)/2}))])assert.equal(castsDown(p.x,p.z),0,'Patio al cielo, sin caras en el suelo ni a media altura');
 assert.ok(castsDown(roofSample.x,roofSample.z)>0,'La crujía contigua debe seguir cubierta');
+const porch=frares.getObjectByName('Alqueria dels Frares · porche del patio');
+assert.ok(porch?.isGroup);
+const patioGround=heightAt(...Object.values(atlasProject(...record.survey.ceacv.coordinate)));
+// Midpoints just in front of both photographed walls must hit the low tile
+// plane, not a blocking wall or the high roof. The rest of the patio stays open.
+for(let i=0;i<2;i++){
+ const edge={x:(patio[i].x+patio[i+1].x)/2,z:(patio[i].z+patio[i+1].z)/2};
+ const d=Math.hypot(center.x-edge.x,center.z-edge.z);
+ const x=edge.x+.82*(center.x-edge.x)/d,z=edge.z+.82*(center.z-edge.z)/d;
+ const hit=new THREE.Raycaster(new THREE.Vector3(x,25,z),new THREE.Vector3(0,-1,0)).intersectObject(frares).at(0);
+ const eave=hit?.point.y-patioGround;
+ assert.ok(eave>2.55&&eave<3.26&&hit.object.name.endsWith('porchTile'),'Los dos faldones bajos deben ser visibles desde el patio');
+}
+const porchBaselineRecords=structuredClone(records);delete porchBaselineRecords[id].survey.ceacv.innerPorch;
+const porchBaseline=makeAtlas(porchBaselineRecords).sites[id];
+const shellMeshes=group=>{const output=[];group.traverse(o=>{if(o.isMesh)output.push([o.name,o.geometry.attributes.position.array]);});return output;};
+assert.equal(timberDigest(shellMeshes(porchBaseline.group.getObjectByName(fraresName))),timberDigest(frares.children.filter(o=>o.isMesh).map(o=>[o.name,o.geometry.attributes.position.array])));
+
 const roofTop=(px,py)=>{
  const p=atlasProject(-.26696+.00106*px/719,39.633-.00094*py/827);
  return new THREE.Raycaster(new THREE.Vector3(p.x,25,p.z),new THREE.Vector3(0,-1,0)).intersectObject(frares).at(0)?.point.y;
@@ -217,9 +235,9 @@ const nativeDigest=meshDigest(native.group);
 assert.ok(native.claims[0].ids.has('164651541'));
 const nativeFrares=native.group.getObjectByName(fraresName);
 assert.ok(nativeFrares?.isGroup);
-const nativeFraresMeshes=nativeFrares.children.map(o=>[o.name,o.geometry.attributes.position.array]);
+const nativeFraresMeshes=shellMeshes(nativeFrares);
 const nativeFraresDigest=timberDigest(nativeFraresMeshes);
-assert.deepEqual(nativeFrares.children.map(o=>o.name.split(' · ').at(-1)).sort(),['cierre bajo del patio','hombro-se','ne','se','so']);
+assert.deepEqual(nativeFrares.children.map(o=>o.name.split(' · ').at(-1)).sort(),['cierre bajo del patio','hombro-se','ne','porche del patio','se','so']);
 const workerOption=process.argv.indexOf('--worker');
 if(workerOption!==-1){
  // A mocked DedicatedWorkerGlobalScope exercises the distributed worker
@@ -237,7 +255,7 @@ if(workerOption!==-1){
   .map(o=>[o.name,result.geometries[o.geometry].attributes.position.array]));
  assert.equal(workerDigest,nativeDigest,'Regenera el bundle: las posiciones nativas de la Marjal y las del worker divergen');
  const parts=result.objects.filter(o=>nativeFraresMeshes.some(([name])=>name===o.name));
- assert.equal(parts.length,5);
+ assert.equal(parts.length,nativeFraresMeshes.length);
  assert.equal(timberDigest(parts.map(o=>[o.name,result.geometries[o.geometry].attributes.position.array])),nativeFraresDigest);
  assert.ok(result.claims[0].ids.has('164651541'));
  console.log('Patio y exclusión verificados en Atlas y Simulador; SHA-256 de la Alqueria:',nativeFraresDigest);
