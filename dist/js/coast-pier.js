@@ -248,10 +248,10 @@ function paintedCycle(b,route){
  strip(b,'cycle',[...before,boundary],3.15,.18);
  strip(b,'grey',[boundary,...after],3.15,.18);
  const at=(s,localC)=>{const [,y,c]=cycleSample(route,s);return [s,y+.013,c+localC];};
- const stroke=(a,z,width=.075)=>{
+ const stroke=(a,z,width=.075,projectMark=at)=>{
   const ds=z[0]-a[0],dc=z[1]-a[1],length=Math.hypot(ds,dc);if(length<.001)return;
   const u=-dc*width/(2*length),v=ds*width/(2*length);
-  b.raw('white',quad(at(a[0]+u,a[1]+v),at(z[0]+u,z[1]+v),at(z[0]-u,z[1]-v),at(a[0]-u,a[1]-v)));
+  b.raw('white',quad(projectMark(a[0]+u,a[1]+v),projectMark(z[0]+u,z[1]+v),projectMark(z[0]-u,z[1]-v),projectMark(a[0]-u,a[1]-v)));
  };
  for(let j=0;j<route.length-1&&route[j][0]<dashesFrom;j+=3){
   const endStation=Math.min(route[Math.min(j+1,route.length-1)][0],dashesFrom);
@@ -277,6 +277,33 @@ function paintedCycle(b,route){
    last=transformed;
   }
  }
+ // The opening photograph 4494 shows the bicycle and the inward arrow
+ // opposite STOP, not a closure or an extension of the lane. The traced
+ // paint follows the rendered road tangent and keeps a narrow layer above it.
+ const onto=(s,c)=>{
+  const i=route.findIndex(p=>p[0]>=s),a=route[i-1],z=route[i],ds=z[0]-a[0],dc=z[2]-a[2],d=Math.hypot(ds,dc);
+  const [x,y,v]=cycleSample(route,s);
+  return [x-dc/d*c,y+.014,v+ds/d*c];
+ };
+ const path=(points,width=.045)=>{
+  for(let i=1;i<points.length;i++)stroke(points[i-1],points[i],width,onto);
+ };
+ const bikeS=427.05,far=-1.145,near=-.447,mid=(far+near)/2;
+ b.tag('carril-marca-bici','entorno');
+ for(const c of [far,near]){
+  const wheel=Array.from({length:25},(_,i)=>[bikeS+.185*Math.sin(i*TAU/24),c+.146*Math.cos(i*TAU/24)]);
+  path(wheel,.039);
+ }
+ const chain=[bikeS-.01,mid+.06],saddle=[bikeS-.315,mid+.115],head=[bikeS-.235,far+.075],reach=[bikeS-.415,far+.038];
+ path([[bikeS,near],chain,head,[bikeS,far]],.042);
+ path([[bikeS,near],saddle,chain],.039);
+ path([saddle,[bikeS-.278,far+.18],head,reach,[bikeS-.420,far+.208]],.035);
+ path([[bikeS-.349,mid-.005],[bikeS-.348,mid+.182]],.037);
+ b.tag('carril-marca-flecha','entorno');
+ const arrowC=-.80,stem=.060,edge=.239,tip=425.24,shoulder=425.67,heel=426.03;
+ const A=(s,c)=>onto(s,arrowC+c);
+ b.raw('white',[...quad(A(shoulder,-stem),A(heel,-stem),A(heel,stem),A(shoulder,stem)),
+   ...A(tip,0),...A(shoulder,edge),...A(shoulder,-edge)]);
 }
 // The photographed bench beside the play zone is a zigzag of light
 // faceted concrete, not one of the repeated wooden promenade benches.

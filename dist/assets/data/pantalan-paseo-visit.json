@@ -810,9 +810,16 @@
             "p-foto-carril"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En el sentido de vuelta hacia tierra se ve una bicicleta pintada seguida de una flecha, en el lado contrario al STOP. Las señales quedan en el pavimento rojo, no abren un nuevo camino desde la plaza.",
+          "sourceIds": [
+            "p-foto-carril"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "El talud que separa los niveles, el fin de la banda roja y el STOP pintado antes del encuentro con la plaza.",
+      "lookFor": "El talud que separa los niveles y las dos marcas al terminar el rojo: STOP hacia la plaza, bicicleta y flecha hacia tierra.",
       "modelNote": "El color y la señal se contrastaron en vistas aéreas y a pie. El fin de la pintura no indica un cierre: se conserva la geometría y rasante previas del itinerario simulado, que no equivalen a un levantamiento del último enlace.",
       "sourceIds": [
         "p-accesible",
