@@ -551,6 +551,14 @@
             "p-foto-tolva-bastidor"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Junto a la escollera se ve un poste delgado y oscuro, con base ensanchada y un difusor cilíndrico. No es el poste alto con brazo que aparece hacia el lado portuario.",
+          "sourceIds": [
+            "p-farolas-atp",
+            "p-foto-tolva-perfil"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "La banda naranja y los huecos que dejan ver los rodillos de la cinta, diferenciados de la tolva más alta.",
@@ -560,7 +568,8 @@
         "p-foto-tolva-perfil",
         "p-foto-tolva-bastidor",
         "p-icv-2024-pergolas",
-        "p-icv-2025-pergolas"
+        "p-icv-2025-pergolas",
+        "p-farolas-atp"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -617,6 +626,11 @@
             "label": "Ficha patrimonial de la tolva de Sierra Menera",
             "url": "https://www.valenciaport.com/el-origen-del-puerto-de-sagunto/tolva-del-pantalan-de-la-compania-minera-de-sierra-menera/",
             "note": "Autoridad Portuaria de Valencia. Origen y capacidad de la pieza."
+          },
+          {
+            "label": "Detalle de los postes bajos instalados",
+            "url": "https://www.atpiluminacion.com/puerto-de-sagunto-ale.html",
+            "note": "ATP Iluminación, noviembre de 2025. En la galería hay vistas del pie, el collar y el difusor de la farola."
           }
         ]
       }
@@ -669,6 +683,14 @@
             "p-pavimento-proveedor",
             "p-fhecor-estancia"
           ]
+        },
+        {
+          "text": "Junto a la escollera se ve un poste delgado y oscuro, con base ensanchada y un difusor cilíndrico. No es el poste alto con brazo que aparece hacia el lado portuario.",
+          "sourceIds": [
+            "p-farolas-atp",
+            "p-foto-banco-juegos"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Junto a la torre de redes, fíjate en el banco quebrado y los tres asientos de color, antes de la escollera.",
@@ -680,7 +702,8 @@
         "p-icv-2024-pergolas",
         "p-icv-2025-pergolas",
         "p-fhecor-estancia",
-        "p-pavimento-proveedor"
+        "p-pavimento-proveedor",
+        "p-farolas-atp"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -747,6 +770,11 @@
             "label": "Encuentro de las losas grises y cálidas",
             "url": "https://montalbanyrodriguez.com/wp-content/uploads/VALENCIA_Puerto-de-Sagunto_Paseo-maritimo-1-scaled.webp",
             "note": "Montalbán y Rodríguez · detalle del pavimento. El proveedor documenta varias familias de color; no se atribuye ese despiece a todo el paseo."
+          },
+          {
+            "label": "Detalle de los postes bajos instalados",
+            "url": "https://www.atpiluminacion.com/puerto-de-sagunto-ale.html",
+            "note": "ATP Iluminación, noviembre de 2025. En la galería hay vistas del pie, el collar y el difusor de la farola."
           }
         ]
       }
@@ -1586,6 +1614,16 @@
       "locator": "19 de julio de 2024; no es un plano ni una comprobación de funcionamiento.",
       "year": 2024,
       "note": "Contraste de forma y acabado exterior de la máquina instalada como memoria industrial."
+    },
+    {
+      "id": "p-farolas-atp",
+      "title": "Alumbrado instalado en el Paseo del Pantalán",
+      "author": "ATP Iluminación",
+      "url": "https://www.atpiluminacion.com/puerto-de-sagunto-ale.html",
+      "type": "ficha del proveedor con fotografías de instalación",
+      "locator": "Publicación de noviembre de 2025, fotos 1, 4 y 9. Cilindro, zócalo ancho y collar del fuste.",
+      "year": 2025,
+      "note": "No documenta la altura exacta ni el replanteo de cada farola."
     }
   ],
   "timeline": [

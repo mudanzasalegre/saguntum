@@ -4,7 +4,7 @@ import * as THREE from '../assets/vendor/three.core.js';
 // a disclosed interpretation of ca. 1984–1987, not a proposal for future works.
 const UP=new THREE.Vector3(0,1,0),IDENTITY=new THREE.Matrix4(),TAU=Math.PI*2;
 const rand=n=>{const v=Math.sin(n*71.31+83.17)*43813.51;return v-Math.floor(v);};
-const colors={concrete:'#d2ccba',edge:'#e2ddce',aged:'#aaa795',pile:'#544c3e',rust:'#915d3e',steel:'#748783',rail:'#c6ceca',dark:'#34433e',wood:'#8e6743',shoreGrey:'#b7bcc7',paving:'#b99d8f',grey:'#b2b8b0',cycle:'#a8493c',soil:'#8d8b63',leaf:'#697a43',rock:'#a8a597',orange:'#d96b28',machine:'#a99672',rubber:'#333d37',white:'#ede8d9',yellow:'#d8b533',bio:'#53614b',tactile:'#c8b997'};
+const colors={concrete:'#d2ccba',edge:'#e2ddce',aged:'#aaa795',pile:'#544c3e',rust:'#915d3e',steel:'#748783',rail:'#c6ceca',dark:'#34433e',wood:'#8e6743',shoreGrey:'#b7bcc7',paving:'#b99d8f',grey:'#b2b8b0',cycle:'#a8493c',soil:'#8d8b63',leaf:'#697a43',rock:'#a8a597',orange:'#d96b28',machine:'#a99672',rubber:'#333d37',white:'#ede8d9',yellow:'#d8b533',bio:'#53614b',tactile:'#c8b997',lampBlack:'#262629',lampLens:'#b9c8c8'};
 const SURFACES={concrete:'concrete',edge:'concrete',aged:'weathered',pile:'metal',rust:'metal',steel:'metal',rail:'metal',wood:'wood',shoreGrey:'shore-grey-tiles',paving:'paving',grey:'grey',cycle:'asphalt',rock:'stone',soil:'soil',orange:'paint',machine:'paint',rubber:'asphalt',tactile:'tactile'};
 export const pantalanPeriods=[{id:'edificio',label:'Conjunto y plataforma',color:'#cbb889'},{id:'espacios',label:'Recorridos y espacios',color:'#98bfc1'},{id:'construccion',label:'Estructura y materiales',color:'#c59377'},{id:'memoria',label:'Memoria industrial',color:'#b49dc0'},{id:'entorno',label:'Costa y entorno',color:'#9aac78'}];
 function surfaceTexture(kind){
@@ -34,7 +34,7 @@ function surfaceTexture(kind){
  }
  const texture=new THREE.DataTexture(pixels,size,size,THREE.RGBAFormat);texture.name='Pantalán · '+kind;texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=true;texture.anisotropy=4;texture.needsUpdate=true;return texture;
 }
-function createResources(){const resources={geometries:[],materials:[],textures:[],textureByKind:new Map()};resources.material=k=>{const textureKind=SURFACES[k];let map=null;if(textureKind){if(!resources.textureByKind.has(textureKind)){const t=surfaceTexture(textureKind);resources.textureByKind.set(textureKind,t);resources.textures.push(t);}map=resources.textureByKind.get(textureKind);}const metallic=['steel','rail','orange','machine'].includes(k),material=new THREE.MeshStandardMaterial({color:colors[k],vertexColors:true,map,roughness:metallic?.57:k==='wood'?.83:.93,metalness:metallic?.32:k==='pile'?.18:0,side:THREE.DoubleSide,bumpMap:map,bumpScale:k==='wood'?.012:k==='weathered'?.025:k==='paving'||k==='grey'||k==='shoreGrey'?.009:.006});resources.materials.push(material);return material;};let disposed=false;resources.dispose=()=>{if(disposed)return;disposed=true;for(const name of['geometries','materials','textures'])for(const value of resources[name])value.dispose();};return resources;}
+function createResources(){const resources={geometries:[],materials:[],textures:[],textureByKind:new Map()};resources.material=k=>{const textureKind=SURFACES[k];let map=null;if(textureKind){if(!resources.textureByKind.has(textureKind)){const t=surfaceTexture(textureKind);resources.textureByKind.set(textureKind,t);resources.textures.push(t);}map=resources.textureByKind.get(textureKind);}const metallic=['steel','rail','orange','machine'].includes(k),material=new THREE.MeshStandardMaterial({color:colors[k],vertexColors:true,map,roughness:metallic?.57:k==='wood'?.83:.93,metalness:metallic?.32:k==='pile'?.18:0,side:THREE.DoubleSide,transparent:k==='lampLens',opacity:k==='lampLens'?.56:1,depthWrite:k!=='lampLens',bumpMap:map,bumpScale:k==='wood'?.012:k==='weathered'?.025:k==='paving'||k==='grey'||k==='shoreGrey'?.009:.006});resources.materials.push(material);return material;};let disposed=false;resources.dispose=()=>{if(disposed)return;disposed=true;for(const name of['geometries','materials','textures'])for(const value of resources[name])value.dispose();};return resources;}
 class Batch{
  constructor(resources){this.parts=new Map();this.cube=new THREE.BoxGeometry();this.resources=resources;this.component='fabric';this.period='construccion';}
  tag(component,period='construccion'){this.component=component;this.period=period;return this;}
@@ -45,7 +45,7 @@ class Batch{
  tube(k,a,b,r=.1,tint=1,segments=12){const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),v=bv.clone().sub(av),len=v.length();if(len<.001)return;const g=new THREE.CylinderGeometry(r,r,len,segments,1);this.add(k,g,new THREE.Matrix4().compose(av.add(bv).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1)),tint);g.dispose();}
  cylinder(k,x,y,z,rt,rb,h,tint=1,n=16){const g=new THREE.CylinderGeometry(rt,rb,h,n,1);this.add(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  ball(k,x,y,z,r,tint=1,scale=[1,1,1]){const g=new THREE.IcosahedronGeometry(r,1);this.add(k,g,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion(),new THREE.Vector3(...scale)),tint);g.dispose();}
- finish(name){const group=new THREE.Group();group.name=name;for(const[key,p]of this.parts){const[component,period,k]=key.split('|'),g=new THREE.BufferGeometry();for(const[n,a,s]of [['position',p.p,3],['normal',p.n,3],['color',p.c,3],['uv',p.uv,2]])g.setAttribute(n,new THREE.Float32BufferAttribute(a,s));g.setIndex(p.i);g.computeBoundingBox();g.computeBoundingSphere();const material=this.resources.material(k),mesh=new THREE.Mesh(g,material);mesh.name=`${name} · ${component} · ${k}`;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={pantalanFabric:true,component,period,materialKind:k,baseColor:material.color.clone(),baseMap:material.map,baseBumpMap:material.bumpMap};group.add(mesh);this.resources.geometries.push(g);}this.cube.dispose();return group;}
+ finish(name){const group=new THREE.Group();group.name=name;for(const[key,p]of this.parts){const[component,period,k]=key.split('|'),g=new THREE.BufferGeometry();for(const[n,a,s]of [['position',p.p,3],['normal',p.n,3],['color',p.c,3],['uv',p.uv,2]])g.setAttribute(n,new THREE.Float32BufferAttribute(a,s));g.setIndex(p.i);g.computeBoundingBox();g.computeBoundingSphere();const material=this.resources.material(k),mesh=new THREE.Mesh(g,material);mesh.name=`${name} · ${component} · ${k}`;mesh.castShadow=k!=='lampLens';mesh.receiveShadow=true;mesh.userData={pantalanFabric:true,component,period,materialKind:k,baseColor:material.color.clone(),baseMap:material.map,baseBumpMap:material.bumpMap};group.add(mesh);this.resources.geometries.push(g);}this.cube.dispose();return group;}
 }
 const quad=(a,b,c,d)=>[...a,...b,...c,...a,...c,...d];
 // Grey slabs appear obliquely bonded next to the five shoreline forms
@@ -64,6 +64,23 @@ function slab(b,k,a,d,c1,c2,y1,y2,bottom,tint=1){
 }
 function strip(b,k,points,width,thickness=.12,tint=1){for(let i=1;i<points.length;i++){const a=points[i-1],d=points[i],dx=d[0]-a[0],dz=d[2]-a[2],len=Math.hypot(dx,dz),nx=-dz/len*width/2,nz=dx/len*width/2;const A=[a[0]+nx,a[1],a[2]+nz],B=[d[0]+nx,d[1],d[2]+nz],C=[d[0]-nx,d[1],d[2]-nz],D=[a[0]-nx,a[1],a[2]-nz];b.raw(k,quad(A,B,C,D),tint);for(const [p,q]of [[A,B],[B,C],[C,D],[D,A]])b.raw(k,quad(p,[p[0],p[1]-thickness,p[2]],[q[0],q[1]-thickness,q[2]],q),tint*.96);}}
 function rail(b,a,d,{kind='rail',height=1.1,pickets=false,spacing=1.6}={}){const av=new THREE.Vector3(...a),dv=new THREE.Vector3(...d),length=av.distanceTo(dv),count=Math.max(1,Math.ceil(length/spacing));for(let i=0;i<=count;i++){const p=av.clone().lerp(dv,i/count);b.box(kind,p.x,p.y+height/2,p.z,.055,height,.055);}for(const h of [height*.48,height])b.beam(kind,[a[0],a[1]+h,a[2]],[d[0],d[1]+h,d[2]],.045,.045);if(pickets){const n=Math.ceil(length/.24);for(let i=0;i<n;i++){const p=av.clone().lerp(dv,(i+.5)/n);b.box(kind,p.x,p.y+height*.49,p.z,.022,height*.95,.035);}}}
+// ATP's installed cylindrical luminaire, documented up close, and the
+// municipal opening views of the play area and hopper. The mesh is a local
+// visual detail; retain the existing plan stations and modeled total height.
+const illustratedPaseoLamps=new Set([222,288]);
+function documentedLowLamp(b,s,y,c){
+ const foot=[[.119,0],[.119,.022],[.097,.047],[.078,.103],[.06,.185],[.06,1.18],
+  [.068,1.19],[.068,1.25],[.053,1.27],[.038,1.29],[.038,2.875],
+  [.06,2.91],[.097,2.942],[.1025,2.976],[.1025,3.015],[.073,3.036],[0,3.036]];
+ const g=new THREE.LatheGeometry(foot.map(p=>new THREE.Vector2(...p)),16);
+ b.add('lampBlack',g,new THREE.Matrix4().makeTranslation(s,y,c));g.dispose();
+ for(let j=0;j<4;j++)b.cylinder('lampBlack',s,y+1.195+j*.015,c,.068,.068,.005,1.06,12);
+ const d=[[0,3.026],[.080,3.026],[.086,3.23],[.086,3.26],[.079,3.294],[.059,3.315],[0,3.324]];
+ const lens=new THREE.LatheGeometry(d.map(p=>new THREE.Vector2(...p)),20);
+ b.add('lampLens',lens,new THREE.Matrix4().makeTranslation(s,y,c));lens.dispose();
+ b.cylinder('lampBlack',s,y+3.33,c,.055,.079,.02,1.03,18);
+ b.cylinder('lampBlack',s,y+3.279,c,.068,.077,.035,1,16);
+}
 function ladder(b,x,y,z,height,side='steel'){for(const sign of [-1,1])b.box(side,x+sign*.3,y+height/2,z,.055,height,.055);for(let h=.2;h<height;h+=.28)b.box(side,x,y+h,z,.65,.035,.035);}
 function wheel(b,x,y,z,r=.46,width=.26){b.tube('rubber',[x,y,z-width/2],[x,y,z+width/2],r,1,16);b.tube('steel',[x,y,z-width/2-.02],[x,y,z+width/2+.02],r*.38,1,12);}
 // The photographed arm of the preserved orange hopper is not the former
@@ -411,7 +428,7 @@ function promenade({heightAt,project,site,data,f,resources}){
  // Neutral interpretation panels: historical photographs are not embedded.
  current.tag('interpretacion','memoria');for(const s of [48,170,316]){const c=cc(s)-10.4;current.box('steel',s,floor(s)+1.15,c,.16,2.3,2.4);current.box('aged',s+.1,floor(s)+1.2,c,.035,1.5,2.0);}
  current.tag('estancia','espacios');for(let s=-15;s<360;s+=24){const c=cc(s)-10.5;current.box('edge',s,floor(s)+.18,c,3.8,.36,1.2);current.box('soil',s,floor(s)+.38,c,3.45,.06,1);current.tag('vegetacion','entorno');palm(current,s,floor(s)+.4,c,Math.floor(s));current.tag('estancia','espacios');if(s!==225&&s+7!==112)bench(current,s+7,floor(s),c-.25);}
- current.tag('iluminacion','espacios');for(let s=-30;s<458;s+=22){const c=cc(s)+2.9,y=floor(s);current.box('rust',s,y+3.5,c,.14,7,.14);current.box('rust',s-.65,y+6.68,c,1.45,.09,.13);current.box('white',s-1.15,y+6.60,c,.6,.04,.16);if(s+10!==112){current.cylinder('dark',s+10,y+1.6,cc(s)-11.5,.055,.055,3.2,1,8);current.cylinder('white',s+10,y+3.2,cc(s)-11.5,.13,.13,.28,1,10);}}
+ current.tag('iluminacion','espacios');for(let s=-30;s<458;s+=22){const c=cc(s)+2.9,y=floor(s);current.box('rust',s,y+3.5,c,.14,7,.14);current.box('rust',s-.65,y+6.68,c,1.45,.09,.13);current.box('white',s-1.15,y+6.60,c,.6,.04,.16);const low=s+10,lowC=cc(s)-11.5;if(illustratedPaseoLamps.has(low))documentedLowLamp(current,low,y,lowC);else if(low!==112){current.cylinder('dark',low,y+1.6,lowC,.055,.055,3.2,1,8);current.cylinder('white',low,y+3.2,lowC,.13,.13,.28,1,10);}}
  // Hopper position is an OSM feature, not a convenient free placement.
  current.tag('tolva','memoria');const hp=f.local(project(...(site.hopperCoordinate??[-.2079099,39.6531477])));current.box('rock',hp.s,floor(hp.s)+.03,hp.c,8.0,.06,6.1);hopper(current,hp.s,floor(hp.s)+.05,hp.c);
  // Seven modest play elements. Their exact commercial shapes are interpreted.
