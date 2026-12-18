@@ -91,3 +91,56 @@ export function buildEstudiantesUpperArm({batch,keyFor,heightAt,qa,a,b,seam}){
  qa.estudiantesUpperArm={length,stations,triangles:(body.length+top.length)/9};
  return length;
 }
+
+// Short exposed flank below the high Ciudadela platform, in the western
+// interior of Estudiantes. ICV 2024/25 register a longer band; only its
+// visible middle is modelled. 2009/15 narrow return bands guide an envelope,
+// not surveyed masonry tops or a period attribution.
+const WEST_INTERIOR_AXIS = [[-.2809444242,39.6760756070],[-.2807735416,39.6760334975]];
+const WEST_INTERIOR_LENGTH = 15.39262486;
+const WEST_INTERIOR_CREST = [[4.0,155.40],[5.0,154.90],[6.0,154.35],
+  [7.1,153.55],[8.2,152.80],[9.2,152.22],[10.4,151.63],
+  [11.65,150.95],[12.75,150.43],[13.7,149.95]];
+const smooth=t=>{const s=Math.max(0,Math.min(1,t));return s*s*(3-2*s);};
+export function buildEstudiantesWestFlank({batch,keyFor,project,heightAt,qa}){
+ const [a,b]=WEST_INTERIOR_AXIS.map(p=>project(...p));
+ const dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz),nx=dz/length,nz=-dx/length;
+ const controls=WEST_INTERIOR_CREST,start=controls[0][0],finish=controls.at(-1)[0];
+ const sections=Math.ceil((finish-start)/.43),stations=[],face=[],crown=[];
+ for(let i=0;i<=sections;i++){
+  const u=mix(start,finish,i/sections),t=u/WEST_INTERIOR_LENGTH;
+  const x=mix(a.x,b.x,t),z=mix(a.z,b.z,t);
+  const j=Math.max(1,controls.findIndex(([s])=>s>=u-1e-8));
+  const [[s,y],[e,h]]=[controls[j-1],controls[j]];
+  const shape=mix(y,h,Math.max(0,Math.min(1,(u-s)/(e-s))));
+  const taper=smooth((u-start)/1.44)*smooth((finish-u)/1.29);
+  const width=.59+.05*Math.sin(u*.87);
+  const g=v=>heightAt(x+nx*v,z+nz*v);
+  const outside=g(-width),inside=g(width);
+  const level=Math.max(g(0),outside,inside)+.055;
+  const cap=level+Math.max(0,shape-level)*taper;
+  const foot=Math.min(outside,inside,g(0))-.33;
+  const p=(v,y)=>[x+nx*v,y,z+nz*v];
+  // Retain a slightly broken outer face, without projecting stones into the
+  // nearby paths or pretending the two ends are exposed corners.
+  const rock=p(-width,foot),r=p(width,foot);
+  const lip=p(-width+.145,cap),back=p(width-.10,cap-.045*taper);
+  stations.push({u,x,z,outside,inside,cap,foot,rock,r,lip,back});
+ }
+ const quad=(arr,a,b,c,d)=>arr.push(...a,...c,...b,...a,...d,...c);
+ for(let i=1;i<stations.length;i++){
+  const s=stations[i-1],t=stations[i];
+  quad(face,s.rock,s.lip,t.lip,t.rock);
+  quad(crown,s.lip,s.back,t.back,t.lip);
+  quad(face,s.back,s.r,t.r,t.back);
+  quad(face,s.r,s.rock,t.rock,t.r);
+ }
+ const fst=stations[0],end=stations.at(-1);
+ quad(face,fst.rock,fst.r,fst.back,fst.lip);
+ quad(face,end.rock,end.lip,end.back,end.r);
+ const component='estudiantes-flanco-interior-oeste';
+ batch.raw(keyFor('estudiantes',component,'unknown','east-masonry'),face,.86);
+ batch.raw(keyFor('estudiantes',component,'unknown','rubble'),crown,.88);
+ qa.estudiantesWestFlank={component,mode:'present-exterior-envelope',start,finish,stations,
+  recordedLength:WEST_INTERIOR_LENGTH,triangles:(face.length+crown.length)/9,walkable:false};
+}

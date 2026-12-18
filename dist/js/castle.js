@@ -1,4 +1,4 @@
-import {buildEstudiantesLowerTerrace,buildEstudiantesUpperArm} from './castle-estudiantes-terraces.js';
+import {buildEstudiantesLowerTerrace,buildEstudiantesUpperArm,buildEstudiantesWestFlank} from './castle-estudiantes-terraces.js';
 import {buildEspolonLining} from './castle-espolon-lining.js';
 import {buildEspolonFront,buildEspolonReturn,espolonCrestAtSeam,espolonNorthRim} from './castle-espolon-front.js';
 import {MUSEUM_EAST_COAT,MUSEUM_SHAFT_FINISH,MUSEUM_PORCH_WALL} from './castle-museo-militar-render.js';
@@ -2244,6 +2244,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  buildDosMayoGravel(westBuild);
  buildEspolonLining(westBuild);
  buildEstudiantesLowerTerrace(westBuild);
+ buildEstudiantesWestFlank(westBuild);
  buildConejeraRims(westBuild);
  buildWestRock(westBuild);
  const resources=batch.finish(group);
