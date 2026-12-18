@@ -339,6 +339,14 @@
           "confidence": "documented"
         },
         {
+          "text": "Al final de la escalinata principal se expone un mural de unos 28 metros sobre la Compañía Minera de Sierra Menera. Es distinto de los paneles de fotografías del mirador, en el extremo opuesto del paseo.",
+          "sourceIds": [
+            "p-apertura",
+            "p-accesible"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "La rampa del nuevo paseo y la unión con el paseo marítimo antiguo son actuaciones distintas. Costas publicó en 2025 la solicitud y el plano de una pasarela desmontable para la transición entre las dos aceras; no está confirmada aquí su instalación.",
           "sourceIds": [
             "p-accesible",
@@ -353,7 +361,8 @@
         "p-apertura",
         "p-foto-rampa",
         "p-accesible",
-        "p-costas-enlace-2025"
+        "p-costas-enlace-2025",
+        "p-foto-placa-acceso-2026"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -397,14 +406,19 @@
         "variant": "phototheque-v1",
         "archiveLinks": [
           {
-            "label": "Rampa y cambios de pavimento",
+            "label": "Muros y pavimentos de la entrada terrestre",
             "url": "https://aytosagunto.es/media/cdcds3yu/img_4522-c.jpg",
-            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Rampa, juntas del solado, muretes y barandilla."
+            "note": "Ayuntamiento de Sagunto · apertura · 19.07.2024. Transición entre losas claras y adoquines de varios colores; el encuadre no mide la rasante ni fija cada tramo de la rampa."
           },
           {
-            "label": "Escalinata y rellano junto al acceso",
+            "label": "Escalones junto a la zona de calistenia de la playa",
             "url": "https://aytosagunto.es/media/vehh1cfl/img_4519-c.jpg",
-            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Vista terrestre de la escalinata."
+            "note": "Ayuntamiento de Sagunto · apertura · 19.07.2024. Al fondo se ven las barras en la arena. No es una vista del acceso principal desde la Travesía ni de la escalera encajada en la escollera."
+          },
+          {
+            "label": "La placa del origen del Puerto, en el acceso",
+            "url": "https://s2.wklcdn.com/image_79/2378511/248147701/146797622.jpg",
+            "note": "Samuel Aded · Wikiloc · enero de 2026. Foto a pie de la placa; no mide los descansillos."
           },
           {
             "label": "Plano de la pasarela propuesta para unir los dos paseos",
@@ -910,6 +924,14 @@
           "confidence": "documented"
         },
         {
+          "text": "En el encuentro con la plaza, el muro bajo la barandilla lleva paneles con imágenes históricas del puerto y del Pantalán. La foto de apertura muestra la tarima por encima del pavimento de la plaza en este tramo.",
+          "sourceIds": [
+            "p-accesible",
+            "p-foto-mirador-friso-2024"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "La tarima ocupa una franja litoral de casi 48 m. La vista aérea de la obra terminada distingue cuatro grupos de tres asientos redondeados y dos parejas de bancos en medio.",
           "sourceIds": [
             "p-icv-2024-pergolas",
@@ -919,7 +941,7 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Los cuatro pequeños grupos de asientos blancos, oscuros y amarillos y las dos parejas de bancos sobre la tarima.",
+      "lookFor": "Los cuatro grupos de asientos sobre la madera y el friso de fotografías, bajo la tarima en el lado de la plaza.",
       "modelNote": "Planta, grupos de asiento y huecos de la zona de tarima contrastados en imágenes. Las cotas aplicadas son las de la maqueta existente; el recrecido exacto, el encuentro de las barandillas y las dimensiones del mobiliario no están levantados.",
       "sourceIds": [
         "p-accesible",
@@ -927,7 +949,8 @@
         "p-foto-restos",
         "p-comsa-2024",
         "p-icv-2024-pergolas",
-        "p-icv-2025-pergolas"
+        "p-icv-2025-pergolas",
+        "p-foto-mirador-friso-2024"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -974,6 +997,11 @@
             "label": "El mirador de madera y sus asientos",
             "url": "https://aytosagunto.es/media/u1ub2olz/img_4486-c.jpg",
             "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Tarima, barandilla y piezas de asiento de tres colores."
+          },
+          {
+            "label": "El muro con fotografías entre la plaza y la tarima",
+            "url": "https://aytosagunto.es/media/ttslnnxy/img_4498-c.jpg",
+            "note": "Ayuntamiento de Sagunto · apertura · 19.07.2024. Se ve el muro que salva el desnivel bajo la barandilla; la foto no mide todo el frente."
           },
           {
             "label": "Desde el borde: los apoyos conservados",
@@ -1490,14 +1518,36 @@
     },
     {
       "id": "p-foto-rampa",
-      "title": "Rampa de acceso al paseo",
+      "title": "Entrada terrestre entre muros",
       "author": "Ayuntamiento de Sagunto · galería de apertura",
       "url": "https://aytosagunto.es/media/cdcds3yu/img_4522-c.jpg",
       "type": "fotografía del acceso",
       "locator": "Muros de hormigón y pavimento de piezas pequeñas y losas.",
       "year": 2024,
-      "note": "La imagen guía el tratamiento material del acceso; no aporta una sección topográfica.",
+      "note": "La imagen documenta los acabados del pavimento y los muros, no la identificación topográfica de cada tramo.",
       "accessed": "2026-11-21"
+    },
+    {
+      "id": "p-foto-placa-acceso-2026",
+      "title": "Placa sobre el origen del Puerto de Sagunto",
+      "author": "Samuel Aded · Wikiloc",
+      "url": "https://s2.wklcdn.com/image_79/2378511/248147701/146797622.jpg",
+      "type": "fotografía a pie",
+      "locator": "Grupo de fotos del comienzo del Paseo del Pantalán, ruta del 24.01.2026.",
+      "year": 2026,
+      "note": "Contraste del aspecto de una placa; no se usan la altitud del GPS ni el texto como malla.",
+      "accessed": "2026-12-19"
+    },
+    {
+      "id": "p-foto-mirador-friso-2024",
+      "title": "El friso bajo la barandilla del mirador",
+      "author": "Ayuntamiento de Sagunto · galería de apertura",
+      "url": "https://aytosagunto.es/media/ttslnnxy/img_4498-c.jpg",
+      "type": "fotografía de obra terminada",
+      "locator": "IMG 4498, 19.07.2024. Borde de la tarima visto desde el pavimento de la plaza.",
+      "year": 2024,
+      "note": "Sólo documenta ese tramo visible; no permite medir todo el muro o cada nivel.",
+      "accessed": "2026-12-19"
     },
     {
       "id": "p-foto-restos",

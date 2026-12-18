@@ -1,0 +1,30 @@
+# Paseo del Pantalán · distintos accesos y dos niveles en el mirador
+
+Al entrar desde la Travesía, se distinguen la escalinata principal y la rampa interior. La [foto municipal IMG 4519 de julio de 2024](https://aytosagunto.es/media/vehh1cfl/img_4519-c.jpg) mira a la franja de arena con barras de calistenia: no documenta las tres tandas de la escalinata principal ni la escalera encajada en la escollera. La [foto IMG 4522](https://aytosagunto.es/media/cdcds3yu/img_4522-c.jpg) documenta el cambio de pavimento y los muros en la llegada, no la sección de toda la rampa. La [placa del origen del Puerto, fotografiada en enero de 2026](https://www.wikiloc.com/walking-trails/puerto-de-sagunto-paseo-maritimo-del-pantalan-del-puerto-de-sagunto-248147692), es una referencia del acceso distinta del [friso bajo la barandilla del mirador, IMG 4498](https://aytosagunto.es/media/ttslnnxy/img_4498-c.jpg). Los muros con fotografías del mirador no son el mural de unos 28 metros que la [Autoridad Portuaria de València](https://www.valenciaport.com/maqueta-tiflologica-del-nuevo-paseo-maritimo-del-puerto-de-sagunto/) describe a la salida de la escalinata.
+
+## Contraste altimétrico después de la obra
+
+El [Institut Cartogràfic Valencià, JIIDE25 pp. 6 y 25–27](https://www.idee.es/resources/presentaciones/JIIDE25/Presentaciones/85.pdf) documenta un vuelo entre 30.03.2025 y 24.05.2025, posterior a la apertura del paseo. La [capa pública Malla3D Norte del gemelo digital](https://gvagis.icv.gva.es/server/rest/services/Malla3D_Norte/SceneServer/layers/0) declara actualización 30.09.2025 (no fecha de un fotograma), EPSG:3857 en planta y EGM2008/EPSG:3855 en altura. Es una malla fotogramétrica para visualización. **No** es el MDS crudo, el levantamiento previo de proyecto ni una medición de peldaños.
+
+Se leen nueve teselas hoja de la malla visible, de las series 33704–33707, 33978–33980, 35455 y 35457, mediante la posición relativa de vértices que describe [I3S, perfil OGC](https://docs.ogc.org/cs/17-014r7/17-014r7.html). Dos recortes de s = [−133, −9] y [400, 471] en el eje del paseo. El paso de muestreo 0,10 m sólo indica la rejilla de sondeos; la arista horizontal mediana local es de **4,70 m** en el acceso y **4,52 m** en el mirador. Los datos no resuelven un peldaño ni el encuentro exacto de una barandilla.
+
+| Control aproximado | Mediana de la malla EGM2008 | Cota publicada por APV | Diferencia sólo orientativa |
+| --- | ---: | ---: | ---: |
+| Rellano alto, s −83 a −75, c −1 a +1 | 5,01 m | 5,60 m | 0,59 m |
+| Firme en el extremo, s 463 a 466,5, c −2,2 a −0,4 | 8,14 m | 8,80 m | 0,66 m |
+
+No se miden exactamente los mismos puntos que empleó APV ni se ha transformado el datum vertical. Por ello se leen **diferencias relativas** cercanas, sin aplicar una traslación de cota al modelo. Sobre todo el tramo contrastado, el nivel de la tarima se mantiene más uniforme que el de la plaza:
+
+| Estación en la maqueta | Interior de tarima, c −8,8 a −5,7 | Plaza baja, c +0,2 a +2,4 | Desnivel aproximado en la malla |
+| ---: | ---: | ---: | ---: |
+| 415 m | 8,18 m | 6,29 m | 1,9 m |
+| 425 m | 8,32 m | 7,01 m | 1,3 m |
+| 435 m | 8,33 m | 7,34 m | 1,0 m |
+| 445 m | 8,20 m | 7,66 m | 0,5 m |
+| 455 m | 8,10 m | 7,78 m | 0,3 m |
+
+Las medianas se tomaron en ventanas de ±0,75 m longitudinales, separadas de los bordes. La foto IMG 4498 apoya la lectura de un muro entre niveles, no la precisión de sus extremos. La franja elevada del mirador y el firme bajo no son un solo plano, como se representan en esta versión de la maqueta. En el acceso, la malla ya distingue un rellano alto más próximo a tierra que el de la maqueta, pero suaviza los tramos: no permite contar huellas ni fijar los arranques de los tres vuelos.
+
+No se han movido cotas, caminos, cámaras, ciclos ni entradas. Sólo se corrigen las fichas y se enlazan fotos en sus fuentes originales; no se republica la malla ni imágenes de terceros. Queda usar este contraste con la ortofoto y una vista lateral desde ambos extremos antes de cambiar geometría transitable.
+
+[QA de los enlaces en plano](visita31-paseo-accesos-vistas-qa.json).
