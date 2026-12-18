@@ -1095,15 +1095,27 @@
             "sm-serrano-2018"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "La capilla de los Santos de la Piedra está a los pies de la nave del Evangelio, junto a la sacristía de Minerva. Una bóveda de cañón cubre el retablo: sus dos cuerpos se distinguen en las fotos de la cofradía.",
+          "sourceIds": [
+            "sm-parroquia-retablo",
+            "sm-confraria-retablo-2018",
+            "sm-corresa-sants-pedra"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Observa el espesor del arco, los muros entre capillas y la altura de la bóveda. Vuelve después hacia los pies para localizar las soluciones de época moderna.",
-      "modelNote": "La cámara observa un ámbito de la secuencia de capillas. No asigna todas las advocaciones a lugares sin comprobación; los altares e imágenes se omiten cuando falta documentación espacial suficiente.",
+      "modelNote": "La cámara observa un ámbito de la secuencia de capillas. No asigna todas las advocaciones a lugares sin comprobación; los altares e imágenes se omiten cuando falta documentación espacial suficiente. El estudio 3D del retablo se abre por separado: las fotos no sitúan su muro con precisión ni permiten levantar la planta de la capilla.",
       "sourceIds": [
         "sm-turismo",
         "sm-zaragoza-2000",
         "sm-serrano-2018",
-        "sm-interior-photo-east"
+        "sm-interior-photo-east",
+        "sm-parroquia-retablo",
+        "sm-confraria-retablo-2018",
+        "sm-corresa-sants-pedra"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1141,9 +1153,32 @@
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/santa-maria/fotos/sants-de-la-pedra-frontal.webp",
+            "width": 1000,
+            "height": 1170,
+            "kind": "diagram",
+            "dateLabel": "Diciembre de 2026 · lectura de las fotos de 2018",
+            "author": "Saguntum · Atlas vivo",
+            "alt": "Recreación interpretativa de la capilla con retablo de dos cuerpos, bóveda de cañón y damero visible junto al altar.",
+            "caption": "Cuatro columnas por cuerpo rodean el nicho y el lugar del lienzo. La bóveda, el retablo y el suelo aparecen como fragmentos no medidos; no se reconstruyen las tallas ni la pintura.",
+            "url": "https://santsdelapedra1644.blogspot.com/2018/07/actes-de-la-confraria.html"
           }
         ],
-        "archiveLinks": []
+        "archiveLinks": [
+          {
+            "label": "Ver las fotografías frontal y de detalle del retablo",
+            "url": "https://santsdelapedra1644.blogspot.com/2018/07/actes-de-la-confraria.html",
+            "note": "Cofradía dels Sants de la Pedra, publicación de julio de 2018."
+          },
+          {
+            "label": "Leer la descripción de la capilla y el retablo",
+            "url": "https://santamariasagunto.wordpress.com/historia/",
+            "note": "Parroquia de Santa María. Distingue la bóveda de cañón de la capilla y la bóveda vaída de Minerva."
+          }
+        ],
+        "constructiveStudy": "./assets/visitas/santa-maria/modelos/sants-de-la-pedra.html"
       }
     },
     {
@@ -2335,6 +2370,37 @@
       "locator": "Índice de calles: plaza dels Tarongers / antigua plaza Cervantes",
       "note": "Equivalencia de nombre: plaza dels Tarongers, antigua plaza Cervantes. No se usa este documento para inferir alturas o dimensiones.",
       "accessed": "2026-11-26"
+    },
+    {
+      "id": "sm-parroquia-retablo",
+      "title": "Historia y arquitectura de Santa María: antigua capilla de la Comunión",
+      "author": "Parroquia de la Natividad de Nuestra Señora",
+      "url": "https://santamariasagunto.wordpress.com/historia/",
+      "note": "Describe ubicación en la nave del Evangelio, bóveda de cañón y el retablo de dos cuerpos de la antigua capilla de la Comunión.",
+      "publisher": "Parroquia de Santa María de Sagunto",
+      "type": "descripción de la parroquia",
+      "locator": "Nave del Evangelio; capilla de Abdó y Senén"
+    },
+    {
+      "id": "sm-confraria-retablo-2018",
+      "title": "Actes de la Confraria dels Sants de la Pedra: capella d’Abdó i Senent",
+      "author": "Baltasar Moros Claramunt",
+      "url": "https://santsdelapedra1644.blogspot.com/2018/07/actes-de-la-confraria.html",
+      "note": "Entrada publicada en julio de 2018. Incluye una vista frontal y un detalle del retablo; no se han redistribuido las imágenes.",
+      "publisher": "Confraria dels Sants de la Pedra",
+      "type": "fotografía de la cofradía",
+      "date": "2018-07-27",
+      "locator": "Fotografía de la capilla y detalle del altar durante el triduo"
+    },
+    {
+      "id": "sm-corresa-sants-pedra",
+      "title": "La clau de la Sang",
+      "author": "Ignasi Corresa i Marín",
+      "publisher": "ARSE · Centre Arqueològic Saguntí",
+      "type": "estudio histórico y arquitectónico",
+      "url": "https://www.academia.edu/129476628/La_clau_de_la_Sang",
+      "locator": "Pág. 127: antigua capilla de la Comunión y situación junto a Minerva",
+      "note": "Corrobora la advocación actual y la localización general a los pies de la arciprestal. No proporciona planta interior medida de la capilla."
     }
   ],
   "methodology": [

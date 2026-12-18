@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retablo de los Santos de la Piedra · Saguntum</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#142b31;color:#f5e8ce;font:1rem/1.53 system-ui,sans-serif}
+main{max-width:61rem;margin:auto;padding:clamp(1rem,4vw,2.4rem)}
+h1{line-height:1.13;font-size:clamp(1.7rem,6vw,2.65rem);margin:.35rem 0 1rem}
+p{max-width:73ch;margin:.7rem 0}img{display:block;width:100%;height:auto}button{font:inherit;background:#203d40;border:1px solid #75908d;color:#f5e8ce;border-radius:.35rem;padding:.5rem .85rem;margin:.25rem .25rem .25rem 0;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:#e5c383;color:#183037;border-color:#e5c383}button:focus-visible,a:focus-visible{outline:2px solid #edc483;outline-offset:3px}
+a{color:#b4e2d5}figure{margin:.65rem 0}figcaption{padding:.35rem 0}
+#visor{position:relative;height:clamp(340px,63vh,660px);background:#253a3a;border:1px solid #587570;border-radius:.4rem;overflow:hidden}
+#visor canvas{display:block;width:100%;height:100%}.muted{color:#b8c6ba}strong{color:#edce9c}
+</style>
+<main>
+<p class="muted">VISITA 01 · SANTA MARÍA · CAPILLAS LATERALES</p>
+<h1>El retablo de los Santos de la Piedra</h1>
+<p>La antigua capilla de la Comunión está a los pies de la nave del Evangelio, junto a la sacristía de Minerva. Este estudio 3D separa los dos cuerpos del retablo y muestra el fragmento de capilla que se ve en las fotos de la cofradía.</p>
+<div id="controls" role="group" aria-label="Encuadres del retablo">
+ <button data-view="capilla" type="button" aria-pressed="true" disabled>Capilla y retablo</button>
+ <button data-view="bajo" type="button" aria-pressed="false" disabled>Nicho y urna</button>
+ <button data-view="alto" type="button" aria-pressed="false" disabled>Lienzo y frontón</button>
+</div>
+<div id="visor" role="img" aria-label="Capilla y retablo" hidden></div>
+<div id="fallback">
+ <figure data-static="capilla"><img src="../fotos/sants-de-la-pedra-frontal.webp" width="1000" height="1170" alt="Estudio de la capilla: retablo de dos pisos, arco, fábrica de sillería y pavimento en damero."></figure>
+ <figure data-static="bajo" hidden><img src="../fotos/sants-de-la-pedra-nicho.webp" width="1000" height="820" alt="Detalle esquemático del nicho, la urna y el cuerpo de cuatro columnas salomónicas." loading="lazy"></figure>
+ <figure data-static="alto" hidden><img src="../fotos/sants-de-la-pedra-fronton.webp" width="1000" height="820" alt="Detalle esquemático del cuadro, el frontón partido y el lugar del escudo." loading="lazy"></figure>
+</div>
+<p id="reading" role="status">La bóveda de cañón cubre el retablo. Una cornisa separa sus dos cuerpos, cada uno flanqueado por cuatro columnas salomónicas.</p>
+<p>Las proporciones se han interpretado a partir de las fotos; no son medidas. En el modelo no se reproduce la pintura, las tallas ni el contenido de la urna. Tampoco se dibuja la planta completa de la capilla ni se indica un acceso presencial.</p>
+<p><a href="https://santsdelapedra1644.blogspot.com/2018/07/actes-de-la-confraria.html" target="_blank" rel="noopener noreferrer">Fotografías de la Cofradía, publicadas en 2018</a> ·
+<a href="https://santamariasagunto.wordpress.com/historia/" target="_blank" rel="noopener noreferrer">Descripción de la parroquia</a> ·
+<a href="https://www.centroarqueologicosaguntino.es/uploads/descargas/295_23_La_Iglesia_parroquial_de_Santa_Maria_de_Sagunto_22.pdf#page=10" target="_blank" rel="noopener noreferrer">Planta publicada por Cabrera</a></p>
+</main>
+<script type="module">
+import * as T from '../../../vendor/three.module.js';
+import {buildSantsDeLaPedra} from './sants-de-la-pedra.js';
+const host=document.querySelector('#visor'),fallback=document.querySelector('#fallback'),reading=document.querySelector('#reading');
+const buttons=[...document.querySelectorAll('#controls button')],images=[...fallback.querySelectorAll('figure')];
+const frames={
+ capilla:{eye:[.105,3.23,6.9],target:[0,2.86,.36],vertical:3.34,width:2.55,text:'La bóveda de cañón cubre el retablo. Una cornisa separa sus dos cuerpos, cada uno flanqueado por cuatro columnas salomónicas.'},
+ bajo:{eye:[1.35,1.79,4.2],target:[0,1.69,.13],vertical:1.66,width:1.94,text:'El nicho abre bajo el arco, entre las columnas de fuste retorcido. Debajo se distingue la urna. No se recrean su contenido ni la ornamentación litúrgica temporal.'},
+ alto:{eye:[-.95,4.29,4.44],target:[0,4.62,.12],vertical:1.43,width:1.46,text:'En el segundo cuerpo, el lienzo ocupa el centro y el escudo del Patriarca remata el frontón partido. La maqueta indica sus lugares, no reconstruye sus imágenes.'}
+};
+let view='capilla',draw=null;
+function show3D(active){host.hidden=!active;fallback.hidden=active;}
+function select(id){
+ view=id;
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===view));
+ for(const image of images)image.hidden=image.dataset.static!==view;
+ const text=frames[view].text;reading.textContent=text;host.setAttribute('aria-label',text);draw?.();
+}
+for(const button of buttons){button.addEventListener('click',()=>select(button.dataset.view));button.disabled=false;}
+if(new URLSearchParams(location.search).get('vista')!=='imagen')try{
+ const renderer=new T.WebGLRenderer({antialias:true});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
+ const scene=new T.Scene();scene.background=new T.Color('#262e2e');
+ scene.add(new T.HemisphereLight('#fff4dd','#94836f',1.8));
+ const key=new T.DirectionalLight('#fff0d4',2.30);key.position.set(-2.2,6,6.2);scene.add(key);
+ const fill=new T.DirectionalLight('#cbd1d6',.65);fill.position.set(3.1,4,5);scene.add(fill);
+ const {root}=buildSantsDeLaPedra();scene.add(root);
+ const camera=new T.OrthographicCamera(-1,1,1,-1,.1,80);
+ draw=()=>{
+  if(host.hidden||!host.clientWidth)return;const w=host.clientWidth,h=host.clientHeight,aspect=w/h;
+  const f=frames[view],scale=Math.max(f.vertical,f.width/aspect);
+  Object.assign(camera,{left:-scale*aspect,right:scale*aspect,top:scale,bottom:-scale});
+  camera.position.fromArray(f.eye);camera.lookAt(...f.target);camera.updateProjectionMatrix();
+  renderer.setSize(w,h,false);renderer.render(scene,camera);
+ };
+ renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();show3D(false);});
+ renderer.domElement.addEventListener('webglcontextrestored',()=>{try{show3D(true);draw();}catch{show3D(false);}});
+ host.prepend(renderer.domElement);show3D(true);new ResizeObserver(draw).observe(host);select('capilla');
+}catch{draw=null;show3D(false);}
+</script>
+</html>
