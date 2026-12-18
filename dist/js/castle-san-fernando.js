@@ -235,7 +235,8 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     // The coping spans each end bay as a straight facet. Use that same
     // profile for its smaller parapet pieces so the end blocks sit on it.
     const facetEnd=(part===14&&(u===at[14]||v===at[15]))||
-      (part===16&&index===1);
+      (part===16&&index===1)||
+      (part===0&&(index===12||index===13||index===18||index===19));
     const copingAt=facetEnd?s=>mix(curb(u),curb(v),Math.max(0,Math.min(1,(s-u)/span))):curb;
     const sill=s=>copingAt(s)+sillHeight,crest=s=>copingAt(s)+crownHeight;
     const parapet=key(component,repaired?'east-render':'east-masonry');
