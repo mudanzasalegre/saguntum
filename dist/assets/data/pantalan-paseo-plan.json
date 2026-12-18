@@ -2522,6 +2522,12 @@
         ],
         "railingOpening": true,
         "surfaceLiftM": 0.035
+      },
+      "finishPaint": {
+        "redEnd": 428.25,
+        "stopBar": 427.8,
+        "tracedFrom": "icv-2025-comsa-2024",
+        "endsRoute": false
       }
     },
     {
@@ -2557,34 +2563,38 @@
     },
     {
       "id": "mirador",
-      "label": "Tarima y mirador",
+      "label": "Tarima del mirador",
       "kind": "timber",
       "mode": "current",
-      "elevation": 8.8,
+      "elevation": 7.640319999999997,
       "coordinates": [
         [
-          -0.2063138058671123,
-          39.652477144474716
+          -0.20676584850023674,
+          39.65265000220838
         ],
         [
-          -0.20614105756164838,
-          39.65239684997295
+          -0.2062832722623012,
+          39.65242569772979
         ],
         [
-          -0.20619536374614086,
-          39.65232764371851
+          -0.20633124272526954,
+          39.65236456553836
         ],
         [
-          -0.20636811205160474,
-          39.652407938220264
+          -0.20681381896320508,
+          39.652588870016956
         ]
       ],
       "localBounds": [
-        450,
-        467.29,
-        -14.7,
-        -5.7
-      ]
+        406.9,
+        455.2,
+        -11.15,
+        -3.2
+      ],
+      "heightProfile": true,
+      "registration": "icv-2024-2025-and-comsa-2024",
+      "seatGroups": 4,
+      "benches": 4
     },
     {
       "id": "escollera",
@@ -4035,6 +4045,7 @@
       ],
       "components": [
         "carril",
+        "carril-stop",
         "talud",
         "cerramiento"
       ],
@@ -4069,32 +4080,33 @@
       "id": "pantalan-paseo-mirador",
       "label": "El mirador a +8,80 m",
       "offset": [
-        59.215766589081504,
-        26,
-        -16.807527696464433
+        66.25856339698053,
+        27,
+        -20.73168532870185
       ],
       "closeOffset": [
-        41.45103661235705,
-        18.2,
-        -11.765269387525102
+        46.380994377886374,
+        18.9,
+        -14.512179730091294
       ],
       "kind": "feature",
       "coordinates": [
-        -0.20633029414558096,
-        39.65240400272405
+        -0.20647017131599707,
+        39.65246901851495
       ],
       "localTarget": [
-        453,
-        8.35,
+        439,
+        8,
         -7
       ],
-      "elevation": 8.35,
+      "elevation": 8,
       "modes": [
         "current"
       ],
       "components": [
         "mirador",
-        "asientos-mirador"
+        "asientos-mirador",
+        "bancos-mirador"
       ],
       "readingLayer": "entorno",
       "regionId": "entorno",
@@ -4106,15 +4118,15 @@
       "pedestrianView": false,
       "sourceConfidence": "primary-sources-with-interpreted-photographic-details",
       "point": [
-        6140.346127607817,
-        8.35,
-        2960.6664167589224
+        6128.362065004715,
+        8,
+        2953.4288589163257
       ],
       "bounds": {
         "min": [
-          6097.656521701552,
+          6087.3844680417515,
           2.3,
-          2931.9446037666153
+          2925.740982758675
         ],
         "max": [
           6160.067887799153,

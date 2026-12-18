@@ -663,13 +663,24 @@
             "p-foto-carril"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Al acercarse al mirador, la banda roja acaba junto a una señal de STOP. Después se ve el pavimento gris de la plaza, no una continuación roja hasta el borde.",
+          "sourceIds": [
+            "p-icv-2025-pergolas",
+            "p-comsa-2024",
+            "p-foto-carril"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "El talud vegetal, las barandillas y la incorporación hacia la plaza final.",
-      "modelNote": "Se representan el carácter y la posición de la banda; marcas, señales y pequeños encuentros se simplifican.",
+      "lookFor": "El talud que separa los niveles, el fin de la banda roja y el STOP pintado antes del encuentro con la plaza.",
+      "modelNote": "El color y la señal se contrastaron en vistas aéreas y a pie. El fin de la pintura no indica un cierre: se conserva la geometría y rasante previas del itinerario simulado, que no equivalen a un levantamiento del último enlace.",
       "sourceIds": [
         "p-accesible",
-        "p-foto-carril"
+        "p-foto-carril",
+        "p-icv-2025-pergolas",
+        "p-comsa-2024"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -721,6 +732,11 @@
             "label": "El carril desde el mirador",
             "url": "https://www.comsa.com/wp-content/uploads/elementor/thumbs/DJI_0464-scaled-rcv05w07tx5dzs85gtxeptt2fceejwbrtangxp6q2o.jpg",
             "note": "COMSA · fotografía de obra terminada. Se lee el enlace y su separación del paseo."
+          },
+          {
+            "label": "El final de la banda roja y el STOP desde arriba",
+            "url": "https://www.comsa.com/wp-content/uploads/elementor/thumbs/DJI_0464-scaled-rcv05w07tx5dzs85gtxeptt2fceejwbrtangxp6q2o.jpg",
+            "note": "COMSA · obra terminada. La señal se distingue en la unión de la pintura roja y el pavimento claro."
           }
         ]
       }
@@ -747,25 +763,37 @@
             "p-accesible"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "La tarima ocupa una franja litoral de casi 48 m. La vista aérea de la obra terminada distingue cuatro grupos de tres asientos redondeados y dos parejas de bancos en medio.",
+          "sourceIds": [
+            "p-icv-2024-pergolas",
+            "p-icv-2025-pergolas",
+            "p-comsa-2024"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "La inclinación, los bancos, la barandilla y el eje del pantalán prolongándose hacia el mar.",
-      "modelNote": "La cota publicada orienta el modelo; las pendientes de detalle, las piezas de mobiliario y su emplazamiento son aproximados.",
+      "lookFor": "Los cuatro pequeños grupos de asientos blancos, oscuros y amarillos y las dos parejas de bancos sobre la tarima.",
+      "modelNote": "Planta, grupos de asiento y huecos de la zona de tarima contrastados en imágenes. Las cotas aplicadas son las de la maqueta existente; el recrecido exacto, el encuentro de las barandillas y las dimensiones del mobiliario no están levantados.",
       "sourceIds": [
         "p-accesible",
         "p-foto-carril",
-        "p-foto-restos"
+        "p-foto-restos",
+        "p-comsa-2024",
+        "p-icv-2024-pergolas",
+        "p-icv-2025-pergolas"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
       "coordinateMethod": "Foco de observación registrado sobre el eje del modelo. Posición de cámara y cotas no levantadas interpretativas.",
       "coordinate": [
-        -0.20633029414558096,
-        39.65240400272405
+        -0.20647017131599707,
+        39.65246901851495
       ],
       "coordinates": [
-        -0.20633029414558096,
-        39.65240400272405
+        -0.20647017131599707,
+        39.65246901851495
       ],
       "coordinateSourceIds": [
         "p-osm",
@@ -780,19 +808,19 @@
       "requiresSection": false,
       "interiorView": false,
       "buildingId": null,
-      "elevation": 8.35,
+      "elevation": 8,
       "localTarget": [
-        453,
-        8.35,
+        439,
+        8,
         -7
       ],
       "mode": "current",
       "recommendedMode": "current",
       "order": 7,
       "cameraOffset": [
-        59.215766589081504,
-        26,
-        -16.807527696464433
+        66.25856339698053,
+        27,
+        -20.73168532870185
       ],
       "gallery": {
         "variant": "phototheque-v1",
@@ -806,6 +834,11 @@
             "label": "Desde el borde: los apoyos conservados",
             "url": "https://aytosagunto.es/media/lgkppy0v/img_4483-c.jpg",
             "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. No hay un tablero continuo sobre esta parte."
+          },
+          {
+            "label": "Vista aérea de toda la tarima y el mobiliario",
+            "url": "https://www.comsa.com/wp-content/uploads/elementor/thumbs/DJI_0464-scaled-rcv05w07tx5dzs85gtxeptt2fceejwbrtangxp6q2o.jpg",
+            "note": "COMSA · obra terminada. Se distingue cada conjunto de asientos y el borde largo frente al mar."
           }
         ]
       }

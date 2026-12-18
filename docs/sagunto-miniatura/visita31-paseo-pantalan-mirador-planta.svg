@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="510" viewBox="0 0 1040 510" role="img" aria-labelledby="title summary">
+<title id="title">Tarima y asientos del mirador del Pantalán</title>
+<desc id="summary">La tarima anterior tenía diecisiete metros y nueve asientos, agrupados al final. La nueva tiene algo más de cuarenta y ocho metros, cuatro grupos de tres asientos y cuatro bancos claros.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:#162d30}.h{font-size:30px;font-weight:650}.sub{font-size:15px}.lab{font-size:18px;font-weight:650}.tick{font-size:12px}</style>
+<rect width="1040" height="510" fill="#faf7ef"/>
+<text x="34" y="46" class="h">El mirador del Pantalán: la tarima y sus asientos</text>
+<text x="35" y="74" class="sub">Comparativa de plantas de la maqueta. Metros del eje local; dimensión transversal comprimida.</text>
+<rect x="28" y="98" width="984" height="158" rx="8" fill="#edf0e7" stroke="#cbcdbc"/>
+<text x="46" y="125" class="lab">Antes · cuadrícula de 9 asientos al final</text>
+<rect x="754.00" y="144.25" width="221.00" height="46.75" fill="#9a684e" stroke="#80533f" stroke-width="1.4"/>
+<ellipse cx="780.00" cy="157.45" rx="7.5" ry="3.3" fill="#faf5e6" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="842.40" cy="157.45" rx="7.5" ry="3.3" fill="#edc44c" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="904.80" cy="157.45" rx="7.5" ry="3.3" fill="#232828" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="780.00" cy="172.03" rx="7.5" ry="3.3" fill="#faf5e6" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="842.40" cy="172.03" rx="7.5" ry="3.3" fill="#edc44c" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="904.80" cy="172.03" rx="7.5" ry="3.3" fill="#232828" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="780.00" cy="186.60" rx="7.5" ry="3.3" fill="#faf5e6" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="842.40" cy="186.60" rx="7.5" ry="3.3" fill="#edc44c" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="904.80" cy="186.60" rx="7.5" ry="3.3" fill="#232828" stroke="#654d43" stroke-width=".8"/>
+<path d="M 104 222 v7" stroke="#54615e"/><text x="104" y="245" text-anchor="middle" class="tick">400</text>
+<path d="M 234 222 v7" stroke="#54615e"/><text x="234" y="245" text-anchor="middle" class="tick">410</text>
+<path d="M 364 222 v7" stroke="#54615e"/><text x="364" y="245" text-anchor="middle" class="tick">420</text>
+<path d="M 494 222 v7" stroke="#54615e"/><text x="494" y="245" text-anchor="middle" class="tick">430</text>
+<path d="M 624 222 v7" stroke="#54615e"/><text x="624" y="245" text-anchor="middle" class="tick">440</text>
+<path d="M 754 222 v7" stroke="#54615e"/><text x="754" y="245" text-anchor="middle" class="tick">450</text>
+<path d="M 884 222 v7" stroke="#54615e"/><text x="884" y="245" text-anchor="middle" class="tick">460</text>
+<path d="M 1014 222 v7" stroke="#54615e"/><text x="1014" y="245" text-anchor="middle" class="tick">470</text>
+<rect x="28" y="274" width="984" height="158" rx="8" fill="#edf0e7" stroke="#cbcdbc"/>
+<text x="46" y="301" class="lab">Ahora · una tarima de 48 m, doce asientos y cuatro bancos</text>
+<rect x="193.70" y="338.68" width="627.90" height="43.72" fill="#9a684e" stroke="#80533f" stroke-width="1.4"/>
+<ellipse cx="223.60" cy="360.12" rx="7.5" ry="3.3" fill="#232828" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="245.70" cy="351.60" rx="7.5" ry="3.3" fill="#faf5e6" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="250.90" cy="366.18" rx="7.5" ry="3.3" fill="#edc44c" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="323.70" cy="347.75" rx="7.5" ry="3.3" fill="#edc44c" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="331.50" cy="357.65" rx="7.5" ry="3.3" fill="#faf5e6" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="354.90" cy="346.38" rx="7.5" ry="3.3" fill="#232828" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="620.10" cy="360.12" rx="7.5" ry="3.3" fill="#232828" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="647.40" cy="352.70" rx="7.5" ry="3.3" fill="#edc44c" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="651.30" cy="364.80" rx="7.5" ry="3.3" fill="#faf5e6" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="738.40" cy="346.93" rx="7.5" ry="3.3" fill="#edc44c" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="747.50" cy="356.00" rx="7.5" ry="3.3" fill="#232828" stroke="#654d43" stroke-width=".8"/>
+<ellipse cx="767.00" cy="347.48" rx="7.5" ry="3.3" fill="#faf5e6" stroke="#654d43" stroke-width=".8"/>
+<rect x="443.40" y="350.15" width="18" height="4" rx="1" fill="#f3eddf" transform="rotate(58,452.40,352.15)"/>
+<rect x="468.10" y="350.70" width="18" height="4" rx="1" fill="#f3eddf" transform="rotate(58,477.10,352.70)"/>
+<rect x="508.40" y="350.70" width="18" height="4" rx="1" fill="#f3eddf" transform="rotate(58,517.40,352.70)"/>
+<rect x="534.40" y="350.70" width="18" height="4" rx="1" fill="#f3eddf" transform="rotate(58,543.40,352.70)"/>
+<path d="M 104 398 v7" stroke="#54615e"/><text x="104" y="421" text-anchor="middle" class="tick">400</text>
+<path d="M 234 398 v7" stroke="#54615e"/><text x="234" y="421" text-anchor="middle" class="tick">410</text>
+<path d="M 364 398 v7" stroke="#54615e"/><text x="364" y="421" text-anchor="middle" class="tick">420</text>
+<path d="M 494 398 v7" stroke="#54615e"/><text x="494" y="421" text-anchor="middle" class="tick">430</text>
+<path d="M 624 398 v7" stroke="#54615e"/><text x="624" y="421" text-anchor="middle" class="tick">440</text>
+<path d="M 754 398 v7" stroke="#54615e"/><text x="754" y="421" text-anchor="middle" class="tick">450</text>
+<path d="M 884 398 v7" stroke="#54615e"/><text x="884" y="421" text-anchor="middle" class="tick">460</text>
+<path d="M 1014 398 v7" stroke="#54615e"/><text x="1014" y="421" text-anchor="middle" class="tick">470</text>
+<text x="34" y="467" class="sub">Huella y distribución contrastadas con ICV 2024/25 y con la fotografía aérea de la obra terminada de COMSA.</text>
+<text x="34" y="490" class="sub">La cota no se replantea. No cambia la escollera, el carril ni el acceso.</text>
+</svg>

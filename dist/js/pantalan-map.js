@@ -23,6 +23,18 @@ export function drawPantalanMap(canvas,geo,data,{selected=null,large=false,inset
  const map=coordinate=>{const q=local(coordinate);return mapLocal(q.s,q.c);};
  const line=(points,color,width=1,dash=[])=>{if(points.length<2)return;ctx.beginPath();points.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);};
  const polygon=(coordinates,fill,stroke=null,width=1,holes=[])=>{if(coordinates.length<3)return;ctx.beginPath();for(const ring of[coordinates,...holes]){ring.forEach((c,i)=>{const q=map(c);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);});ctx.closePath();}if(fill){ctx.fillStyle=fill;ctx.fill('evenodd');}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}};
+ // Clip the fill for the mapped paint in materials mode, without breaking
+ // the topology/coordinates of the single continuous cycle itinerary.
+ const splitAt=(ring,station,keep)=>{
+  const result=[];
+  for(const [i,p] of ring.entries()){
+   const q=ring[(i+1)%ring.length],ps=local(p).s,qs=local(q).s;
+   const a=keep(ps-station),b=keep(qs-station);
+   if(a)result.push(p);
+   if(a!==b){const u=(station-ps)/(qs-ps);result.push([p[0]+u*(q[0]-p[0]),p[1]+u*(q[1]-p[1])]);}
+  }
+  return result;
+ };
  const visible=coordinates=>coordinates.some(c=>{const q=local(c);return q.s>range[0]-150&&q.s<range[1]+150&&Math.abs(q.c)<cross;});
  ctx.clearRect(0,0,w,h);ctx.fillStyle=p.background;ctx.fillRect(0,0,w,h);ctx.save();ctx.beginPath();ctx.rect(plant.x,plant.y,plant.w,plant.h);ctx.clip();
  // Exact shoreline polygons are shared with the 3D sea, including harbour land.
@@ -33,6 +45,12 @@ export function drawPantalanMap(canvas,geo,data,{selected=null,large=false,inset
  for(const road of geo?.roads||[]){if(!road.coordinates?.length||!visible(road.coordinates))continue;line(road.coordinates.map(map),p.road||'#bcbcaf',Math.max(.8,Math.min(6,scale*(road.kind==='footway'||road.kind==='path'?2.1:5))));}
  const layers=Object.fromEntries((data.readingLegend||[]).map(item=>[item.id,item.color]));
  for(const item of components){const ring=ringOf(item);if(!ring.length)continue;const color=readingMode==='periods'?(layers[item.readingLayer||item.regionId]||colors[item.kind]||p.accent):(colors[item.kind]||item.color||'#b7b6a7');
+  if(item.kind==='cycleway'&&readingMode!=='periods'&&Number.isFinite(item.finishPaint?.redEnd)){
+   const finish=item.finishPaint.redEnd;
+   polygon(splitAt(ring,finish,d=>d<=0),color,p.text,large?.65:.45);
+   polygon(splitAt(ring,finish,d=>d>=0),'#b7b6a7',p.text,large?.65:.45);
+   continue;
+  }
   if(item.line||item.type==='LineString'||ring.length===2)line(ring.map(map),color,Math.max(1.5,Math.min(7,(item.width||2)*scale)));
   else polygon(ring,color,p.text,large?.65:.45,item.holes||[]);
  }
