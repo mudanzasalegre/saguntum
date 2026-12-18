@@ -1,0 +1,10 @@
+# Sang y Salvador · dos siluetas del lote 2
+
+Subentrega encima del piloto de la rama `554d6bd`. El objeto lejano no añade interiores, fotografías, luces, barreras ni terreno. La visita detallada y sus secciones se siguen escogiendo por el mismo motor territorial, en Atlas progresivo y Simulador.
+
+- **Ermita de la Sang:** cubierta de la nave, perfil curvo de la fachada, una sola abertura en la espadaña y cúpula azul de ocho paños. Tras comprobar la cobertura de cada polígono, sólo se enmascaran las partes 1, 3, 4, 5, 6 y 9 de la parcela propia `3657314YJ3935H`. El museo y los otros anexos mantienen su representación. Arranque +12,88 m, radio 4,72 m y subida 5,61 m de cúpula tomados del constructor actual; el alzado no es un levantamiento nuevo.
+- **Iglesia del Salvador:** nave a dos aguas, cabecera poligonal, cúpula menor y torre de terraza. En su cuerpo de campanas hay tres vanos y un paño ciego, reproduciendo el orden que usa la visita. El alero +10,12 m, la cumbrera +13,55 m y el remate de la torre +17,28 m siguen ese modelo. Se reemplazan 1, 2, 4 y 5 de `4056919YJ3945E`, no la sacristía ni el anexo que no se han modelado en esta pieza.
+
+Las dos nuevas mallas suman **480 triángulos y dos llamadas de dibujo**. No añaden ninguna petición al catálogo ya cargado; el módulo que ya se descargaba pasa de 10.090 a 17.000 bytes (4.240 a 6.598 comprimido). No se altera el límite de una visita detallada en móvil ni las colisiones.
+
+`node research/mobile-atlas/territorial-silhouettes-sacred.mjs`: prueba sin GPU con el catálogo y los paquetes territoriales reales. Rayos comprueban los casquetes y los vanos; las diez partes de edificios conservan una cobertura mínima de 98,1% en el muestreo y se prueban anexos que no se reemplazan. Los puntos originales de las huellas siguen bloqueados para caminar. En WebKit emulado pasaron diez casos: antes/después del Atlas a 510 m, ambas siluetas en Simulador, detalle a 105 m; además, plano y transición Sang → Salvador (11 estados observados, sin doble representación). [Comparativa del Atlas a 510 m](siluetas-sang-salvador.jpg). Safari físico y WebGPU no se probaron en esta ronda.

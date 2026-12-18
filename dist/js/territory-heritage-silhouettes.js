@@ -1,6 +1,7 @@
 // Startup-only geometry. No textures, network, visit constructors or collision.
 // Measurements follow the current authored models, not new measured reconstructions.
 const C={
+ paleLime:0xd9d4c7,blueAshlar:0x9da2a0,sangreGlaze:0x395b83,salvadorGlaze:0x35476a,
  // Approximate solid colour from the authored Santa María / Berenguer tiled roofs.
  ashlar:0xc2b39e,tile:0x9b816c,brick:0xa46e59,trim:0xc7b394,iron:0x55514c,
  lime:0xcbc0ac,court:0xa49883,stage:0xb1a389,bowl:0x928474,tread:0xc7c0ad,metal:0xc2c3b9
@@ -21,6 +22,29 @@ const berenguerParts=[
  [[-.2790808,39.678719],[-.2790739,39.6787638],[-.2788981,39.6787643],[-.278902,39.6787191]],
  [[-.2789338,39.6785841],[-.2789715,39.6785883],[-.2789601,39.6786215],[-.2789196,39.6786146]]
 ];
+// Coordinates of the exclusively modelled cadastral parts, from the two
+// versioned visit context files. Auxiliary annexes retain their existing city
+// meshes; these low figures never claim them via a bounding box.
+const sacredParts={
+ sangre:{
+  1:[[-0.2773394,39.6781481],[-0.2774193,39.6781722],[-0.2774104,39.6781928],[-0.2773291,39.6781687]],
+  3:[[-0.2771414,39.6781984],[-0.2772019,39.6782158],[-0.2771908,39.6782401],[-0.2771309,39.6782232]],
+  4:[[-0.2773291,39.6781687],[-0.2774104,39.6781928],[-0.2773801,39.6782608],[-0.2773023,39.6782395],[-0.2772888,39.6782674],[-0.2771908,39.6782401],[-0.2772019,39.6782158],[-0.2771414,39.6781984],[-0.2771735,39.6781225],[-0.277234,39.6781391],[-0.2772459,39.6781169],[-0.2773381,39.6781427],[-0.2773357,39.6781469],[-0.2773394,39.6781481]],
+  5:[[-0.2771895,39.6780857],[-0.2772754,39.6781085],[-0.2772674,39.678123],[-0.2772459,39.6781169],[-0.277234,39.6781391],[-0.2771735,39.6781225]],
+  6:[[-0.2772329,39.6782238],[-0.2772122,39.6781926],[-0.2772267,39.6781606],[-0.2772665,39.6781481],[-0.277309,39.6781598],[-0.2773268,39.6781908],[-0.2773139,39.6782212],[-0.2772726,39.6782338]],
+  9:[[-0.2773023,39.6782395],[-0.2773801,39.6782608],[-0.2773705,39.6782828],[-0.2772911,39.6782627]],
+ },
+ salvador:{
+  1:[[-0.2727177,39.676747],[-0.27278,39.6767577],[-0.2727744,39.6767864],[-0.2727113,39.6767795]],
+  2:[[-0.2723839,39.6767515],[-0.2724644,39.6767602],[-0.2724453,39.6768543],[-0.2723772,39.6768479],[-0.2723425,39.6768181],[-0.2723464,39.6767757]],
+  4:[[-0.2725645,39.6766961],[-0.2725783,39.6766984],[-0.2725659,39.676753],[-0.2724679,39.6767431],[-0.2724705,39.676733],[-0.2724647,39.6767323],[-0.2724733,39.676683],[-0.2724805,39.676684],[-0.272486,39.6766554],[-0.272569,39.6766754]],
+  5:[[-0.2727113,39.6767795],[-0.272751,39.6767836],[-0.2727272,39.6768944],[-0.2727336,39.6768996],[-0.2727125,39.676915],[-0.2726287,39.6769081],[-0.2726265,39.676931],[-0.2725329,39.6769242],[-0.2725353,39.6769017],[-0.2725483,39.6769029],[-0.2725515,39.6768796],[-0.2724426,39.6768695],[-0.2724679,39.6767431],[-0.2727132,39.6767689]],
+ },
+};
+const sacredIds={
+ sangre:[...Object.keys(sacredParts.sangre).map(n=>'cat-3657314YJ3935H_part'+n+'-0')],
+ salvador:[...Object.keys(sacredParts.salvador).map(n=>'cat-4056919YJ3945E_part'+n+'-0')]
+};
 function localFrame(place,centre,yaw,atlasProject,registerFrame,project){
  const f=registerFrame(place,project),a=atlasProject(...centre),c=Math.cos(yaw),s=Math.sin(yaw);
  const at=(x,z)=>f.world(a.x+c*x+s*z,a.z-s*x+c*z);
@@ -143,20 +167,97 @@ function house(env,place){
  g.prism(poly[3],61.85,67.30,C.lime,C.court);
  return g.mesh();
 }
+// Small profile helpers share the existing one-mesh, vertex-colour batch.
+function archedHole(width,base,height,rise){
+ const w=width/2,spring=base+height-rise;
+ return [[-w,base],[w,base],...Array.from({length:9},(_,i)=>[w*Math.cos(i*Math.PI/8),spring+rise*Math.sin(i*Math.PI/8)])];
+}
+function panel(T,g,outline,holes,at,color){
+ const xy=ring=>ring.map(([x,y])=>new T.Vector2(x,y)),points=[outline,...holes].flat();
+ for(const tri of T.ShapeUtils.triangulateShape(xy(outline),holes.map(xy)))g.tri(...tri.map(i=>at(...points[i])),color);
+}
+function dome(g,x,z,base,radius,rise,material,angle=0){
+ const corners=8,levels=4;
+ const at=(i,j)=>{
+  const t=(Math.PI*.5)*j/levels,a=angle+i*2*Math.PI/corners,r=radius*Math.cos(t);
+  return [x+r*Math.cos(a),base+rise*Math.sin(t),z+r*Math.sin(a)];
+ };
+ for(let i=0;i<corners;i++)for(let j=0;j<levels;j++){
+  const a=at(i,j),b=at(i+1,j),c=at(i+1,j+1),d=at(i,j+1);
+  if(j===levels-1)g.tri(a,b,c,material);else g.quad(a,b,c,d,material);
+ }
+}
+function sacredFrame(env,place,record,yaw){
+ const {THREE:T,atlasProject,registerFrame,project}=env;
+ const {at,local}=localFrame(place,record.coordinate,yaw,atlasProject,registerFrame,project);
+ return {T,g:batch(T,at),poly:n=>sacredParts[record.id][n].map(local),at};
+}
+function foot(env,at,ring,base){
+ return Math.min(base-.25,...ring.map(([x,z])=>{const p=at(x,z);return env.heightAt(p.x,p.z)-.1;}));
+}
+function sangre(env,place,record){
+ // Absolute datum, frame and sections match the current authored visit.
+ const base=65.28,cx=1.72,cz=2.85,front=-8.57,{T,g,poly,at}=sacredFrame(env,place,record,1.23);
+ for(const [id,y] of [[1,8.17],[9,8.17],[4,8.17],[3,10.63],[5,10.63]]){
+  const ring=poly(id);g.prism(ring,foot(env,at,ring,base),base+y,C.paleLime,C.tile);
+ }
+ // Main wall rises with the photographed profile, not a generic pediment.
+ const half=[[-6.48,0],[-6.48,8.15],[-5.65,8.34],[-5.13,9.35],[-4.62,9.92],[-3.92,10.93],[-3.03,11.62],
+  [-2.30,12.02],[-1.20,12.32],[-.48,13.03],[0,13.05]];
+ const facade=[...half,...half.slice(0,-1).reverse().map(([x,y])=>[-x,y])];
+ panel(T,g,facade,[],(x,y)=>[cx+x,base+y,front-.22],C.paleLime);
+ g.gable(cx,-4.6125,7.375,13.08,base+8.17,3.74,Math.PI/2);
+ g.gable(.95,10.35,5.85,16.50,base+10.63,1.10,Math.PI/2);
+ for(const sign of [-1,1])g.gable(cx+sign*5.68,cz,9.15,3.55,base+10.63,1.26);
+ const drum=poly(6);
+ g.prism(drum,base+8.16,base+12.89,C.paleLime,C.sangreGlaze);
+ dome(g,cx,cz,base+12.88,4.72,5.61,C.sangreGlaze,Math.PI/8);
+ // A single, unfilled opening, matching the documented espadaña; no extra lantern.
+ const bell=12.52;
+ const bellProfile=[[-.86,0],[.86,0],[.86,1.85],[.63,2.14],[.42,2.42],[.25,2.08],[-.25,2.08],[-.42,2.42],[-.63,2.14],[-.86,1.85]];
+ for(const face of [-1,1])panel(T,g,bellProfile,[archedHole(.76,.23,1.45,.38)],(x,y)=>[cx+x,base+bell+y,front+face*.26],C.brick);
+ g.box(cx,front,.43,.50,base+bell+2.06,base+bell+2.59,C.brick);
+ g.box(cx,front,.055,.055,base+bell+2.58,base+bell+3.4,C.iron);
+ return g.mesh();
+}
+function salvador(env,place,record){
+ const base=45.95,cx=1.90,front=-16.05,back=8.52,{T,g,poly,at}=sacredFrame(env,place,record,1.44);
+ for(const [id,y] of [[5,10.12],[2,10.38],[4,7.81]]){
+  const ring=poly(id);g.prism(ring,foot(env,at,ring,base),base+y,id===4?C.paleLime:C.ashlar,C.tile);
+ }
+ g.gable(cx,(front+back)/2,back-front+.35,14.05,base+10.12,3.43,Math.PI/2);
+ const apse=poly(2);
+ for(let i=0;i<apse.length;i++){const a=apse[i],b=apse[(i+1)%apse.length];g.tri([a[0],base+10.39,a[1]],[b[0],base+10.39,b[1]],[1.99,base+12.12,12.08],C.tile);}
+ // The lower glazed Communion dome is separated from the flat tower crown.
+ dome(g,-9.5,4.3,base+8.13,2.58,2.58,C.salvadorGlaze);
+ const tower=poly(1);
+ g.prism(tower,foot(env,at,tower,base),base+11.59,C.blueAshlar);
+ for(let i=0;i<tower.length;i++){
+  const [x,z]=tower[i],[xx,zz]=tower[(i+1)%tower.length],length=Math.hypot(xx-x,zz-z);
+  const outline=[[-length/2,11.58],[length/2,11.58],[length/2,17.20],[-length/2,17.20]];
+  // Same ordered cadastral edges as the detailed church: east remains sealed.
+  const holes=i===3?[]:[archedHole(i===1?1.20:1.42,12.62,3.62,.64)];
+  panel(T,g,outline,holes,(u,y)=>[x+(xx-x)*(u/length+.5),base+y,z+(zz-z)*(u/length+.5)],C.blueAshlar);
+ }
+ g.cap(tower,base+17.28,C.trim);
+ return g.mesh();
+}
 // Central registry: keys are resident-model IDs, not separate visit IDs.
 const catalogue=[
  {key:'plaza-mayor',source:'santa-maria',make:church,
   footprints:record=>record?.footprint?.length&&record?.towerFootprint?.length&&record?.towerCoordinate?[record.footprint,record.towerFootprint]:null},
  {key:'theatre',make:theatre,footprints:(record,area)=>record?.coordinate&&area.theatrePolygon?.length?[area.theatrePolygon]:null},
- {key:'berenguer',make:house,footprints:()=>berenguerParts}
+ {key:'berenguer',make:house,footprints:()=>berenguerParts},
+ {key:'sangre',make:sangre,footprints:()=>Object.values(sacredParts.sangre),visualIds:sacredIds.sangre},
+ {key:'salvador',make:salvador,footprints:()=>Object.values(sacredParts.salvador),visualIds:sacredIds.salvador}
 ];
 export function addCoreSilhouettes(groups,env){
  const {places,records,area,project,maskRing}=env,byId=new Map(places.map(p=>[p.id,p]));
- for(const {key,source=key,make,footprints} of catalogue){
+ for(const {key,source=key,make,footprints,visualIds=ids[key]} of catalogue){
   const place=byId.get(key),record=records[source],rings=footprints(record,area);
-  if(!place||!byId.has(source)||!rings?.length)continue;
+  if(!place||!byId.has(source)||!record?.coordinate||!rings?.length)continue;
   const mesh=make(env,place,record);
-  mesh.userData.visualClaimIds=ids[key];
+  mesh.userData.visualClaimIds=visualIds;
   // These geometrical extents are only for distance-to-site, never erasure.
   mesh.userData.claims=rings.map(ring=>maskRing(open(ring).map(ll=>project(...ll)))).filter(Boolean);
   groups.set(key,mesh);
