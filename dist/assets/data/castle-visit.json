@@ -4131,6 +4131,17 @@
           },
           {
             "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/san-fernando-cubierta-orientacion.webp",
+            "width": 1260,
+            "height": 814,
+            "dateLabel": "Ortofoto de 2024 · contraste con fotografías de 2017 y 2025",
+            "author": "IGN / CNIG / PNOA / SCNE, CC BY 4.0 · anotación de Saguntum",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-san-fernando-cubierta-orientacion.md",
+            "alt": "Plano de la cubierta de San Fernando que separa el pretil claro del sur, el costado norte de piedra y la hipótesis de que las fotos de la bajada miran hacia el oeste.",
+            "caption": "El pretil claro y el lado de piedra son compatibles con una vista hacia poniente de los peldaños en 2017. La flecha no localiza el umbral ni indica acceso."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/san-fernando-cubierta-sur-ortos.webp",
             "width": 1400,
             "height": 945,
