@@ -149,6 +149,7 @@
       ],
       "osmId": "node/11125234506",
       "sourceIds": [
+        "ipce-emergencia-oeste-2018",
         "plan-director-2000",
         "ipce-telegrafia",
         "almagro-planta",
@@ -173,6 +174,7 @@
       ],
       "osmId": "node/11125234507",
       "sourceIds": [
+        "ipce-emergencia-oeste-2018",
         "arse-guardia-2019"
       ],
       "stopIds": [
@@ -5359,6 +5361,13 @@
       "narrative": "La Ciudadela ocupa la cresta entre San Fernando y Dos de Mayo. El muro sur sigue los quiebros de la roca. Al otro lado, un foso seco separa la posición alta del recinto occidental.",
       "facts": [
         {
+          "text": "En las obras de 2017–2018 se reparó un muro de contención de unos 13 m al norte del paso. El estudio describe una base de mampostería con cuatro posibles fragmentos de columna reutilizados, tapia por encima y reparaciones posteriores. También documenta que se recuperó la función de un desagüe del muro; no lo identifica como un paso peatonal.",
+          "sourceIds": [
+            "ipce-emergencia-oeste-2018"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "En el inventario de la línea Madrid–Barcelona, la torre L2_32 de Sagunto se lee entre la estación desaparecida de Puig y la torre conservada en el municipio de Almenara.",
           "sourceIds": [
             "ipce-telegrafia"
@@ -5767,6 +5776,11 @@
         ],
         "archiveLinks": [
           {
+            "label": "El muro que sostiene el paso · Informe del IPCE",
+            "url": "https://cpage.mpr.gob.es/VisorPublicaciones/visordocumentosicopo.aspx?IDPUBLICACION=013582220&NIPO=822190417&SUBNIPO=0001#page=204",
+            "note": "En las obras de 2017–2018 se reparó un muro de contención de unos 13 m al norte del paso. El estudio describe una base de mampostería con cuatro posibles fragmentos de columna reutilizados, tapia por encima y reparaciones posteriores. También documenta que se recuperó la función de un desagüe del muro; no lo identifica como un paso peatonal."
+          },
+          {
             "label": "El pavimento del paso, mirando hacia el bastión · TRIKINEITOR",
             "url": "https://s1.wklcdn.com/image_1/43512/21984222/13874194.jpg",
             "note": "Fotografía publicada en enero de 2018. Se ven las juntas transversales del pavimento y el cambio a tierra, entre el bastión curvo y el frente de vanos. No fija las cotas ni el acabado actual."
@@ -5973,6 +5987,13 @@
       "intro": "El frente occidental reúne una plaza, un foso y unos almacenes con cinco vanos. El modelo muestra sus embocaduras, no un interior recorrible. Los planos militares ayudan a entender cómo cambió el conjunto durante la guerra de 1811.",
       "narrative": "El frente occidental reúne una plaza, un foso y unos almacenes con cinco vanos. El modelo muestra sus embocaduras, no un interior recorrible. Los planos militares ayudan a entender cómo cambió el conjunto durante la guerra de 1811.",
       "facts": [
+        {
+          "text": "La intervención de 2017–2018 también reparó unos 4 m al comienzo del lienzo norte de Dos de Mayo, incluida una esquina deteriorada y dos almenas. Era un tramo distinto del muro de contención de Ciudadela. El informe no sitúa cada almena en la planta.",
+          "sourceIds": [
+            "ipce-emergencia-oeste-2018"
+          ],
+          "confidence": "documented"
+        },
         {
           "text": "En el centro-sur de la plaza se documentó una cisterna excavada en la roca: mide 2,85 × 1,40 m en planta y supera 1,50 m de profundidad. Un revestimiento fino de cal recubre la roca.",
           "sourceIds": [
@@ -6238,6 +6259,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "La reparación al inicio del lienzo norte · Informe del IPCE",
+            "url": "https://cpage.mpr.gob.es/VisorPublicaciones/visordocumentosicopo.aspx?IDPUBLICACION=013582220&NIPO=822190417&SUBNIPO=0001#page=205",
+            "note": "La intervención de 2017–2018 también reparó unos 4 m al comienzo del lienzo norte de Dos de Mayo, incluida una esquina deteriorada y dos almenas. Era un tramo distinto del muro de contención de Ciudadela. El informe no sitúa cada almena en la planta."
+          },
           {
             "label": "El foso bajo el bastión: postal de Roisin y vista de 2015",
             "url": "https://castillodesagunto.blogspot.com/2015/01/el-castillo-ayer-y-hoy-ii.html",
@@ -6590,6 +6616,16 @@
     }
   ],
   "sources": [
+    {
+      "id": "ipce-emergencia-oeste-2018",
+      "title": "IPCE · El paso de Ciudadela y Dos de Mayo en las obras de 2017–2018",
+      "author": "Luis Manuel Almena Gil, María Elisa Moliner Cantos y Santiago Tormo Esteve",
+      "url": "https://cpage.mpr.gob.es/VisorPublicaciones/visordocumentosicopo.aspx?IDPUBLICACION=013582220&NIPO=822190417&SUBNIPO=0001#page=204",
+      "type": "memoria publicada de restauración",
+      "year": 2019,
+      "locator": "Informes y Trabajos 18, pp. 191 y 204–206; figuras 1 y 15.",
+      "note": "Documenta el muro de contención y el inicio del lienzo norte como dos subsectores. La planta es de situación: no fija el conducto de desagüe ni el borde de cada tramo en la maqueta."
+    },
     {
       "id": "cnig-mds-castillo-2023",
       "title": "Modelo digital de superficies de 0,5 m · Sagunto",
