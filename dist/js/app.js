@@ -179,6 +179,7 @@ function visitPresentationMode(v){
 function releaseTheatreEarlierLayer(){
  theatreEraToken++;theatreEra='current';theatreEraReturnStop=null;
  const live=theatreEarlierLayer;theatreEarlierLayer=null;
+ if(live){$('close-view').setAttribute('aria-pressed','false');$('close-view').textContent='Vista cercana';}
  if(!live)return;
  if(live.rigola)live.rigola.visible=live.rigolaWasVisible;
  if(live.castell)setCastellPavingEra(live.castell,false);
@@ -259,6 +260,11 @@ function focusEarlierTheatreView(id){
  const frame=d??(id==='east-aditus'?eastAditusView():id==='west-aditus'?westAditusView():id==='museum'?museumFacadeView({width:innerWidth,height:innerHeight,frame:castleFrame()}):id==='museum-courtyard'?museumCourtyardView({width:innerWidth,height:innerHeight,frame:castleFrame()}):(id==='stage-cavea'||id==='oblique-cavea')?caveaFromStageView({width:innerWidth,height:innerHeight,frame:castleFrame(),oblique:id==='oblique-cavea'}):id==='early-passage'?caveaPassageView({width:innerWidth,height:innerHeight,frame:castleFrame()}):id==='overview'?{eye:[-65,42,-60],target:[0,5,-3],fov:38}:null);
  if(!frame)return;
  theatreEarlierLayer.viewId=id;
+ // Close-up is a camera choice in the old model, never a new walking stop.
+ const near=id==='early-passage';
+ $('close-view').setAttribute('aria-pressed',String(near));$('close-view').textContent=near?'Volver al conjunto anterior':'Vista cercana';
+ const panelNear=$('theatre-panel').querySelector('[data-castle-near]');
+ if(panelNear){panelNear.setAttribute('aria-pressed',String(near));panelNear.textContent=near?'Volver al conjunto anterior':'Acercar al detalle';}
  // A detail is for the earlier model only. Keep the outside comparison view
  // so returning to today's theatre does not leave the camera inside a wall.
  if(id==='overview')theatreEarlierLayer.comparisonFrame=null;
@@ -349,7 +355,7 @@ function castlePanel(){
  for(const id of guidedIds){
   const v=guidedVisit(id),active=selected===id;document.body.classList.toggle(id+'-mode',active);
 
-  v.guide?.setState({active,stopId:v.stopId,ready:ready&&regionsBuilt.has(regionOf(byId[id])),readingMode:v.readingMode,near:closeView,detailView:active&&id==='castle'&&refectorioDetail,sectionOpen:v.sectionOpen,presentationMode:visitPresentationMode(v),archiveStopId:id==='theatre'?theatreEraReturnStop:null});
+  v.guide?.setState({active,stopId:v.stopId,ready:ready&&regionsBuilt.has(regionOf(byId[id])),readingMode:v.readingMode,near:id==='theatre'&&theatreEra==='historical'?theatreEarlierLayer?.viewId==='early-passage':closeView,detailView:active&&id==='castle'&&refectorioDetail,sectionOpen:v.sectionOpen,presentationMode:visitPresentationMode(v),archiveStopId:id==='theatre'?theatreEraReturnStop:null});
   const sharedActive=guidedVisit()?.model===v.model;
   if(active||!sharedActive){v.model?.setReadingMode(active?v.readingMode:'materials');v.model?.selectFocus(active?v.stopId:null);if(!archaeologicalVisitIds.has(id))v.model?.setSection?.(active&&v.sectionOpen);}
   if(active&&v.data){const stop=v.data.stops.find(s=>s.id===v.stopId);$('scene-caption-title').textContent=stop?stop.title.toUpperCase():v.label;$('scene-caption-subtitle').textContent=id==='theatre'&&theatreEra==='historical'?'Antes de la reforma de 1990':stop?castlePeriodLabel(stop.period):v.subtitle;$('map-region-title').textContent=v.mapTitle;$('map-place-count').textContent=v.data.stops.length+' paradas · '+v.data.regions.length+(id==='castle'?' recinto':' ámbito')+(v.data.regions.length===1?'':'s');$('map-scale-label').textContent=v.scale+' m';$('map-open').setAttribute('aria-label',v.mapAria);$('minimap').setAttribute('aria-label','Plano de las paradas: '+v.label);}
@@ -739,7 +745,12 @@ function dismissMapNotice(){
   $('editorial').prepend(retry);const streamed=$('atlas-streamed-3d');if(streamed)$('editorial').prepend(streamed);
  }
 }
-function toggleNearView(name=selected){if(!ready)return;refectorioDetail=false;if(name==='theatre'&&theatreEra==='historical'){releaseTheatreEarlierLayer();toast('La vista cercana se abre en el Teatro actual.');}closeView=!closeView;$('close-view').textContent=closeView?'Vista del conjunto':'Vista cercana';$('close-view').setAttribute('aria-pressed',String(closeView));castlePanel();fly(name);updateStatus();}
+function toggleNearView(name=selected){if(!ready)return;refectorioDetail=false;if(name==='theatre'&&theatreEra==='historical'){
+ // The modern observation pose may be inside the modern stage front. Keep the
+ // selected period and use a measured, period-specific framing instead.
+ if(theatreEarlierLayer)focusEarlierTheatreView(theatreEarlierLayer.viewId==='early-passage'?'overview':'early-passage');
+ return;
+ }closeView=!closeView;$('close-view').textContent=closeView?'Vista del conjunto':'Vista cercana';$('close-view').setAttribute('aria-pressed',String(closeView));castlePanel();fly(name);updateStatus();}
 function zoom(factor){if(!controls)return;animation=null;const d=camera.position.clone().sub(controls.target),len=Math.max(controls.minDistance,Math.min(controls.maxDistance,d.length()*factor));camera.position.copy(controls.target).add(d.setLength(len));controls.update();}
 function resize(){trimRegionCache();if(renderer){const w=innerWidth,h=innerHeight;resolution?.resize();renderer.setSize(w,h);camera.aspect=w/h;const frame=(guidedVisit()||editorialVisibility?.collapsed)?castleFrame(w,h):null,offset=frame?frame.offsetX:mobile()?0:tourStep>=0?0:-Math.min(180,w*.12),vertical=frame?frame.offsetY:mobile()?-h*(selected==='overview'?.06:(byId[selected]?.archaeological||byId[selected]?.industrial||byId[selected]?.coastal||byId[selected]?.landscape)?.21:.12):0;camera.setViewOffset(w,h,offset,vertical,w,h);camera.updateProjectionMatrix();}if(fallbackCanvas)refreshMap();redrawDialogMap?.();}
 function setupUI(){

@@ -1,4 +1,4 @@
-import {renderStopCompanion} from './castle-panel.js';
+import {renderStopCompanion,renderStopPhotoCollection} from './castle-panel.js';
 import {atlasArea} from './atlas-order.js';
 import {project} from './territory-coordinates.js';
 import {progressiveRoute,atlasLink,compatibilityUrl} from './atlas-render-policy.js';
@@ -89,6 +89,7 @@ export async function openMobileAtlas(){
   const high=new URL(atlasLink(location.href,'auto',compactHash));high.searchParams.set('atlas3d','completo');
   modelLink.href=high.href;simLink.href=compatibilityUrl(high.href);
   stopSelect.value=s?.id||'';
+  const previousArchive=copy.querySelector('[data-mobile-theatre-archive]'),keepArchiveOpen=previousArchive?.open&&previousArchive.dataset.mobileTheatreArchive===(s?.id||'');
   copy.replaceChildren(node('h2',s?.title||'La visita'),node('p',s?.intro||p.description));
   if(typeof s?.narrative==='string'&&s.narrative!==s.intro)copy.append(node('p',s.narrative));
   if(!sheet?.interior&&['interior','section'].includes(s?.detailView))copy.append(node('p',s.detailView==='section'?'El corte de la cámara se abre en el Atlas 3D detallado o en el Simulador. La maqueta ligera solo orienta.':'La sala se puede recorrer en el Atlas 3D detallado o en el Simulador. La maqueta ligera solo orienta.'));
@@ -96,6 +97,24 @@ export async function openMobileAtlas(){
    copy.insertAdjacentHTML('beforeend',renderStopCompanion(s,p.id));
    for(const fact of s.facts||[]){const section=node('section');if(fact.title)section.append(node('h3',fact.title));section.append(node('p',fact.text));copy.append(section);}
    if(s.modelNote)copy.append(node('p',s.modelNote));
+  }
+  if(p.id==='theatre'){
+   // The small mesh and ortho are contemporary. Keep the archival comparison
+   // separate; do not draw today's stop pin on the historical plan.
+   const panel=node('details');panel.dataset.mobileTheatreArchive=s?.id||'';
+   const headline=node('summary','Comparar con el Teatro anterior a la reforma de 1990');
+   panel.append(headline);copy.prepend(panel);
+   panel.addEventListener('toggle',()=>{
+    if(!panel.open||panel.childElementCount>1)return;
+    const figure=node('figure'),plan=node('img');figure.className='visit-artifact-photo';
+    plan.src='./assets/data/theatre-pre-reform-plan.svg';plan.alt='Planta interpretativa del graderío, el escenario de hormigón de 1970 y el antiguo museo';
+    figure.append(plan,node('figcaption','Conjunto anterior a las obras de 1990. La maqueta móvil y su ortofoto muestran el Teatro actual; este plano no representa un itinerario a pie.'));
+    panel.append(figure);
+    const zone=s??data.stops.find(x=>x.id==='teatro-conjunto');
+    if(zone?.historicalGallery)panel.insertAdjacentHTML('beforeend',renderStopPhotoCollection(zone.historicalGallery,{summaryLabel:'Imágenes y fuentes · '+zone.title}));
+    else panel.append(node('p','Sin álbum anterior a la reforma específico para esta parada. El plano corresponde al conjunto.'));
+   });
+   if(keepArchiveOpen)panel.open=true;
   }
   const historical=p.id==='circo'&&(s?.recommendedMode==='historical'||s?.id==='circo-historica'||s?.mode==='historical');
   const key=sheet?p.id+'-'+sheetId:p.id+(historical?'-historica':'');

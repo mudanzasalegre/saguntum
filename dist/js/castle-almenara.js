@@ -427,19 +427,36 @@ export function buildAlmenara({THREE,batch,keyFor,g,heightAt,qa,stats,detail='fu
    const x=f=>v0+f*leafLength,h=f=>bottom+f*high;
    const part=(k,x0,x1,y0,y1,depth=.098,offset=0,tint=1)=>
     box(k,u+offset,(h(y0)+h(y1))/2,(x(x0)+x(x1))/2,depth,(y1-y0)*high,(x1-x0)*leafLength,tint);
-   // Stiles and a short upper crosspiece frame two unequal, full-height boards.
+   // FORTMED fig. 10 (2019): the two long boards stop at a horizontal
+   // lower rail between the stiles. The colour view also shows the low
+   // frame; proportions are visual, with no measured joint or hinge.
+   const lowerRailTop=.052,upperRailBottom=.929;
+   const rail=(lo,hi,depth,tint)=>{
+    const gRail=new THREE.BoxGeometry(depth,(hi-lo)*high,(.895-.108)*leafLength);
+    const pos=gRail.attributes.position,norm=gRail.attributes.normal,uv=[];
+    for(let i=0;i<pos.count;i++){
+     // Along this timber the grain runs between the stiles, not uphill.
+     const y=pos.getY(i),z=pos.getZ(i),xx=pos.getX(i);
+     uv.push((Math.abs(norm.getY(i))>.5?xx:y)/.94,
+      (Math.abs(norm.getZ(i))>.5?xx:z)/2.52);
+    }
+    gRail.setAttribute('castleSurfaceUv',new THREE.Float32BufferAttribute(uv,2));
+    gRail.translate(u,(h(lo)+h(hi))*.5,(x(.108)+x(.895))*.5);
+    batch.geometry(timber,gRail,matrix,tint);gRail.dispose();
+   };
    part(timber,0,.108,0,1,.102,0,.82);
    part(timber,.895,1,0,1,.104,0,.86);
-   part(timber,.108,.895,.929,1,.105,0,.92);
-   part(timber,.110,.472,.004,.934,.094,-.004,.86);
-   part(timber,.479,.894,.013,.934,.092,-.005,.96);
+   rail(upperRailBottom,1,.105,.92);
+   rail(.004,lowerRailTop,.103,.78);
+   part(timber,.110,.472,lowerRailTop,upperRailBottom,.094,-.004,.86);
+   part(timber,.479,.894,lowerRailTop,upperRailBottom,.092,-.005,.96);
    if(detail!=='context'){
     // Non-photographic surface detail: irregular nailing, worn clefts and the
     // low rectangular lock with short bar. No repeated ornamental rail band.
     for(const [a,b,size] of [[.22,.84,.018],[.37,.78,.014],[.58,.89,.013],[.74,.90,.014],[.84,.85,.013],[.31,.61,.019],[.62,.65,.015],[.81,.61,.018],[.17,.54,.017],[.28,.45,.014],[.43,.40,.024],[.54,.48,.02],[.73,.42,.019],[.86,.52,.014],[.22,.30,.015],[.32,.27,.021],[.63,.32,.022],[.81,.24,.017],[.22,.14,.012],[.52,.11,.015],[.75,.15,.014]])
      box(metal,face,h(b),x(a),.013,size,size*.84,.74);
     for(const [a,b,hi] of [[.14,.043,.19],[.20,.12,.43],[.38,.025,.14],[.44,.004,.23],[.48,.06,.47],[.62,.042,.20],[.81,.021,.34],[.85,.17,.48]])
-     part(timber,a,a+.010,b,hi,.008,.047,.53);
+     part(timber,a,a+.010,Math.max(b,lowerRailTop),hi,.008,.047,.53);
     const lock=.294,latch=.795;
     part(metal,latch-.10,latch+.046,lock-.038,lock+.032,.035,.057,.83);
     part(metal,latch-.157,latch-.035,lock-.006,lock+.010,.023,.070,.92);
