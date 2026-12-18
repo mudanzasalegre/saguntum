@@ -138,12 +138,33 @@ export async function openSimulator({atlasMode=false}={}){
     }
     theatrePhotos.hidden=!theatrePhotos.firstElementChild;
   }
+  // The compact territorial stop registry intentionally does not carry photo
+  // albums. Load only the editorial guide of the selected Puerto destination.
+  const puertoPhotoGuides=new Map([
+    ['horno','horno'],['talleres','talleres'],['museo-industrial','museo-industrial'],
+    ['gerencia','gerencia'],['casino','casino'],['begona','begona'],['economato','economato'],
+    ['barrio-obrero','barrio'],['sanatorio','sanatorio']
+  ]);
+  function showPuertoStopPhotos(placeId,stopId){
+    const doc=puertoPhotoGuides.get(placeId),key='puerto:'+placeId+':'+stopId;
+    if(photoStop===key)return;
+    photoStop=key;
+    theatrePhotos.replaceChildren();theatrePhotos.hidden=true;
+    documentData(doc+'-visit').then(guide=>{
+      if(photoStop!==key)return;
+      const gallery=guide.stops.find(s=>s.id===stopId)?.gallery;
+      if(gallery?.variant!=='phototheque-v1')return;
+      theatrePhotos.innerHTML=renderStopPhotoCollection(gallery);
+      theatrePhotos.hidden=!theatrePhotos.firstElementChild;
+    }).catch(()=>{ /* The route and plan remain usable without the album. */ });
+  }
   function showTheatreControls(note){
     const theatre=selected?.id==='theatre',old=theatreEra==='historical';
     // Before the reform uses an overview without a present-day stop or pose.
     // Keep its photographs available without selecting a stop or moving the camera.
     const photoId=activeStop?.id??(theatre&&old?'teatro-conjunto':selected?.id==='castle'?'conjunto':null);
-    showStopPhotos(selected?.id==='castle'?'castle':theatre?(old?'theatre-historical':'theatre'):null,photoId);
+    if(photoId&&puertoPhotoGuides.has(selected?.id))showPuertoStopPhotos(selected.id,photoId);
+    else showStopPhotos(selected?.id==='castle'?'castle':theatre?(old?'theatre-historical':'theatre'):null,photoId);
     theatreToggle.hidden=!theatre;theatrePlan.hidden=!theatre||!old||!!heritage;
     const inCrossSection=theatre&&old&&!!heritage?.stats.theatreSectionD;
     theatreArchive.hidden=!theatre||!old||!theatreArchiveList.firstChild;

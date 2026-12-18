@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {pointInPolygon} from './urban-surface.js';
+import {hornoDeckJoin} from './horno-deck-join.js';
 
 const projectDefault=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const noise=n=>{const v=Math.sin(n*127.17+48.1)*43758.5453;return v-Math.floor(v);};
@@ -105,9 +106,14 @@ export function createHornoContext({contextData={},visitData={},project=projectD
    // Open end and real bridge connection to the raised visitor platform.
    const portal={x:anchor.x+pavilion.portalWorldOffset[0],z:anchor.z+pavilion.portalWorldOffset[1]},vx=portal.x-end.x,vz=portal.z-end.z,vl=Math.hypot(vx,vz),nx=-vz/vl,nz=vx/vl,py=baseY+pavilion.portalFloorM;
    face('pavilion-floor','horno-acceso',[[end.x+nx,py+metalDeckLift,end.z+nz],[portal.x+nx,py+metalDeckLift,portal.z+nz],[portal.x-nx,py+metalDeckLift,portal.z-nz],[end.x-nx,py+metalDeckLift,end.z-nz]],'#94a296');for(const s of [-1,1]){beam('pavilion-frame','horno-acceso',[end.x+nx*s,py+1.02,end.z+nz*s],[portal.x+nx*s,py+1.02,portal.z+nz*s],.055,.055,'#6b8276');for(let j=0;j<=4;j++){const t=j/4,x=lerp(end.x,portal.x,t)+nx*s,z=lerp(end.z,portal.z,t)+nz*s;beam('pavilion-frame','horno-acceso',[x,py,z],[x,py+1.02,z],.045,.045,'#6b8276');}}
+   // The project plan and section show continuous access to the crisol. The
+   // two deck meshes end on different diagonals at the same pivot; without
+   // the outer splice a triangular hole opens over the ground at the bend.
+   const deckJoin=hornoDeckJoin(end,dir.x,dir.z,vx/vl,vz/vl,rampY(1)+metalDeckLift,py+metalDeckLift);
+   if(deckJoin)face('pavilion-floor','horno-acceso',deckJoin.vertices,'#96a297');
    const original=pavilion.coordinates.map(p=>project(...p)),link=[original[4],original[5],original[10],original[11]],linkY=baseY+3.0;flat('pavilion-floor','horno-entorno',link,linkY,'#9ba79b');flat('pavilion-panel','horno-entorno',link,linkY+2.4,'#c2c8bc');
    qa.ramps.push({id:'horno-reception-covered-ramp',start:[start.x,rampY(0)+metalDeckLift,start.z],end:[end.x,rampY(1)+metalDeckLift,end.z],surfaceLiftM:metalDeckLift,openEnds:true,roofHeadroomM:head,sourceFootprint:'cat-8532501YJ3983S_part2-0'});
-   qa.ramps.push({id:'horno-crisol-connection',start:[end.x,py+metalDeckLift,end.z],end:[portal.x,py+metalDeckLift,portal.z],widthM:2,floorOffsetM:pavilion.portalFloorM,surfaceLiftM:metalDeckLift,openPortal:true});
+   qa.ramps.push({id:'horno-crisol-connection',start:[end.x,py+metalDeckLift,end.z],end:[portal.x,py+metalDeckLift,portal.z],widthM:2,floorOffsetM:pavilion.portalFloorM,surfaceLiftM:metalDeckLift,openPortal:true,deckJoin});
    qa.pavilion={mappedMainOutline:pavilion.mainCoordinates,mappedCorridorOutline:pavilion.corridorCoordinates,maximumRoofAboveFurnaceDatumM:Math.max(pavilion.mainRoofNorthM,pavilion.mainRoofSouthM,pavilion.corridorFloorSouthM+head),inclinedVolumes:2,cantileverPreserved:true,dimensionsInterpretive:true};
   }
 

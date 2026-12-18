@@ -156,7 +156,47 @@
         29,
         0
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/horno-y-vias-2023.webp",
+            "width": 330,
+            "height": 440,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Vista completa del Alto Horno al fondo de las vías, con la torre metálica y el skip en diagonal.",
+            "caption": "El perfil del horno, el skip diagonal y el resto de vía se leen en una misma vista. Los raíles del primer plano no eran la vía inclinada del skip.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_07.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/horno/fotos/horno-julio-2011.webp",
+            "width": 830,
+            "height": 623,
+            "kind": "archive",
+            "dateLabel": "7 de julio de 2011",
+            "author": "Pablorvg2013",
+            "alt": "Vista general en color del Alto Horno n.º 2, con zonas fabriles en primer plano y la estructura metálica sobre la torre.",
+            "caption": "Fotografía fechada en julio de 2011: se ven el pabellón angular y la rotonda. Sirve para comparar el entorno, no como una vista del horno en servicio.",
+            "url": "https://commons.wikimedia.org/wiki/File:Horno_Alto_n%C2%BA2_Puerto_de_Sagunto.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Vista exterior al anochecer",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/a8491c71-4f73-4ecc-9c3e-56230741fc4e.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 14 del reportaje de la restauración · enlace al original, sin copia local"
+          }
+        ]
+      }
     },
     {
       "id": "horno-cimentacion",
@@ -220,7 +260,23 @@
         0.9,
         0
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Fotografía de la losa en el archivo de la Fundació",
+            "url": "https://www.fundacioportdesagunt.com/wp-content/uploads/2025/12/hornoalto_no2-1.pdf#page=12",
+            "note": "Fundació de la Comunitat Valenciana de Patrimoni Industrial i Memòria Obrera de Port de Sagunt · folleto técnico, p. 12 · documento enlazado, sin copia local"
+          },
+          {
+            "label": "Planta y sección de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-del-alto-horno-numero-2/309b8639-4a25-47c3-8bb1-0a6c1b5f182e",
+            "note": "Gradolí & Sanz · La Casa de la Arquitectura, láminas 06 y 07 · la sección es una referencia de diseño, no un levantamiento actual"
+          }
+        ]
+      }
     },
     {
       "id": "horno-crisol",
@@ -284,7 +340,47 @@
         5.3,
         0
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/bigotera-2023.webp",
+            "width": 622,
+            "height": 830,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Orificio circular señalizado como bigotera, con tornillos alrededor y un canal al pie.",
+            "caption": "La bigotera era una salida de escoria. El canal y el orificio se distinguen de los pasos grandes para visitantes.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_40.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/horno/fotos/portal-al-crisol-2023.webp",
+            "width": 622,
+            "height": 830,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Portal arqueado abierto en la chapa, con cortinas de malla y un paso corto entre petos metálicos.",
+            "caption": "Una de las aperturas modernas conserva la lectura del espesor del vaso: el acceso se reconoce entre las tomas circulares. No era una boca de trabajo.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_36.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Descripción técnica del bien protegido",
+            "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-9526",
+            "note": "BOE · Decreto 26/2024 del Consell · apoyo para diferenciar componentes industriales y añadidos de visita"
+          }
+        ]
+      }
     },
     {
       "id": "horno-acceso",
@@ -348,7 +444,52 @@
         7,
         3.1646289745248013
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/portal-al-crisol-2023.webp",
+            "width": 622,
+            "height": 830,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Portal arqueado abierto en la chapa, con cortinas de malla y un paso corto entre petos metálicos.",
+            "caption": "Una de las aperturas modernas conserva la lectura del espesor del vaso: el acceso se reconoce entre las tomas circulares. No era una boca de trabajo.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_36.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/horno/fotos/escalera-ladrillo-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Peldaños exteriores de ladrillo colocados junto a una barandilla tubular; al fondo, grúas portuarias.",
+            "caption": "El acceso exterior alterna paños de ladrillo, acero y pequeños desniveles. Esta escalera exterior no es una escalera de servicio de la torre.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_32.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Interior de la rampa cubierta",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/6ff6c2e0-b5fb-4e73-b5e6-22d9316d4c03.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 11 del reportaje de la restauración · enlace al original, sin copia local"
+          },
+          {
+            "label": "Planta y sección de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-del-alto-horno-numero-2/309b8639-4a25-47c3-8bb1-0a6c1b5f182e",
+            "note": "Gradolí & Sanz · La Casa de la Arquitectura, láminas 06 y 07 · la sección es una referencia de diseño, no un levantamiento actual"
+          }
+        ]
+      }
     },
     {
       "id": "horno-interior",
@@ -412,7 +553,33 @@
         6.18,
         -0.15
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/refractario-interior-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Pared rugosa del vaso fotografiada desde dentro, con huecos circulares y el peto claro de la pasarela.",
+            "caption": "El peto pertenece a la recuperación para las visitas. La superficie rugosa detrás es la cara interior del vaso.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_48.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "La pasarela en Y desde dentro del crisol",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/6b73532b-6f1f-4ed8-b776-def979b22b50.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 13 del reportaje de la restauración · enlace al original, sin copia local"
+          }
+        ]
+      }
     },
     {
       "id": "horno-revestimiento",
@@ -476,7 +643,33 @@
         15.8,
         0
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/refractario-interior-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Pared rugosa del vaso fotografiada desde dentro, con huecos circulares y el peto claro de la pasarela.",
+            "caption": "El peto pertenece a la recuperación para las visitas. La superficie rugosa detrás es la cara interior del vaso.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_48.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "La pasarela en Y desde dentro del crisol",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/6b73532b-6f1f-4ed8-b776-def979b22b50.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 13 del reportaje de la restauración · enlace al original, sin copia local"
+          }
+        ]
+      }
     },
     {
       "id": "horno-toberas",
@@ -540,7 +733,33 @@
         7.25,
         0.8
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/plataformas-cuba-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Detalle del cuerpo cilíndrico entre plataformas circulares y tramos de tuberías.",
+            "caption": "Las pasarelas abrazan el vaso. El ritmo de soportes y conductos rompe la silueta lisa del volumen general.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_09.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Descripción técnica del bien protegido",
+            "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-9526",
+            "note": "BOE · Decreto 26/2024 del Consell · apoyo para diferenciar componentes industriales y añadidos de visita"
+          }
+        ]
+      }
     },
     {
       "id": "horno-anillo",
@@ -604,7 +823,33 @@
         9.2,
         0
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/plataformas-cuba-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Detalle del cuerpo cilíndrico entre plataformas circulares y tramos de tuberías.",
+            "caption": "Las pasarelas abrazan el vaso. El ritmo de soportes y conductos rompe la silueta lisa del volumen general.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_09.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Descripción técnica del bien protegido",
+            "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-9526",
+            "note": "BOE · Decreto 26/2024 del Consell · apoyo para diferenciar componentes industriales y añadidos de visita"
+          }
+        ]
+      }
     },
     {
       "id": "horno-etalajes",
@@ -668,7 +913,23 @@
         9.8,
         0
       ],
-      "requiresSection": true
+      "requiresSection": true,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Planta y sección de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-del-alto-horno-numero-2/309b8639-4a25-47c3-8bb1-0a6c1b5f182e",
+            "note": "Gradolí & Sanz · La Casa de la Arquitectura, láminas 06 y 07 · la sección es una referencia de diseño, no un levantamiento actual"
+          },
+          {
+            "label": "La pasarela en Y desde dentro del crisol",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/6b73532b-6f1f-4ed8-b776-def979b22b50.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 13 del reportaje de la restauración · enlace al original, sin copia local"
+          }
+        ]
+      }
     },
     {
       "id": "horno-cuba",
@@ -732,7 +993,47 @@
         18,
         0
       ],
-      "requiresSection": true
+      "requiresSection": true,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/plataformas-cuba-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Detalle del cuerpo cilíndrico entre plataformas circulares y tramos de tuberías.",
+            "caption": "Las pasarelas abrazan el vaso. El ritmo de soportes y conductos rompe la silueta lisa del volumen general.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_09.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/horno/fotos/detalle-cuerpo-2023.webp",
+            "width": 830,
+            "height": 623,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Detalle de una pieza metálica junto a una abertura de la chapa, con tornillería, óxido y pintura desprendida.",
+            "caption": "El detalle muestra el relieve y la pátina de las piezas, sin atribuirles una función que la foto por sí sola no identifica.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_52.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Descripción técnica del bien protegido",
+            "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-9526",
+            "note": "BOE · Decreto 26/2024 del Consell · apoyo para diferenciar componentes industriales y añadidos de visita"
+          }
+        ]
+      }
     },
     {
       "id": "horno-refrigeracion",
@@ -795,7 +1096,33 @@
         18.1,
         2
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/plataformas-cuba-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Detalle del cuerpo cilíndrico entre plataformas circulares y tramos de tuberías.",
+            "caption": "Las pasarelas abrazan el vaso. El ritmo de soportes y conductos rompe la silueta lisa del volumen general.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_09.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Descripción técnica del bien protegido",
+            "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-9526",
+            "note": "BOE · Decreto 26/2024 del Consell · apoyo para diferenciar componentes industriales y añadidos de visita"
+          }
+        ]
+      }
     },
     {
       "id": "horno-plataformas",
@@ -859,7 +1186,33 @@
         23.7,
         0
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/plataformas-cuba-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Detalle del cuerpo cilíndrico entre plataformas circulares y tramos de tuberías.",
+            "caption": "Las pasarelas abrazan el vaso. El ritmo de soportes y conductos rompe la silueta lisa del volumen general.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_09.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Tuberías y plataformas exteriores",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/c6596612-9da5-497b-bf05-ad5b077a5575.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 09 del reportaje de la restauración · enlace al original, sin copia local"
+          }
+        ]
+      }
     },
     {
       "id": "horno-escaleras",
@@ -923,7 +1276,33 @@
         18.8,
         0
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/plataformas-cuba-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Detalle del cuerpo cilíndrico entre plataformas circulares y tramos de tuberías.",
+            "caption": "Las pasarelas abrazan el vaso. El ritmo de soportes y conductos rompe la silueta lisa del volumen general.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_09.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Tuberías y plataformas exteriores",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/c6596612-9da5-497b-bf05-ad5b077a5575.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 09 del reportaje de la restauración · enlace al original, sin copia local"
+          }
+        ]
+      }
     },
     {
       "id": "horno-tragante",
@@ -987,7 +1366,23 @@
         29.4,
         0
       ],
-      "requiresSection": true
+      "requiresSection": true,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Planta y sección de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-del-alto-horno-numero-2/309b8639-4a25-47c3-8bb1-0a6c1b5f182e",
+            "note": "Gradolí & Sanz · La Casa de la Arquitectura, láminas 06 y 07 · la sección es una referencia de diseño, no un levantamiento actual"
+          },
+          {
+            "label": "Vista exterior al anochecer",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/a8491c71-4f73-4ecc-9c3e-56230741fc4e.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 14 del reportaje de la restauración · enlace al original, sin copia local"
+          }
+        ]
+      }
     },
     {
       "id": "horno-gases",
@@ -1053,7 +1448,23 @@
         54.5,
         0
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Tuberías y plataformas exteriores",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/c6596612-9da5-497b-bf05-ad5b077a5575.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 09 del reportaje de la restauración · enlace al original, sin copia local"
+          },
+          {
+            "label": "Planta y sección de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-del-alto-horno-numero-2/309b8639-4a25-47c3-8bb1-0a6c1b5f182e",
+            "note": "Gradolí & Sanz · La Casa de la Arquitectura, láminas 06 y 07 · la sección es una referencia de diseño, no un levantamiento actual"
+          }
+        ]
+      }
     },
     {
       "id": "horno-puente42",
@@ -1119,7 +1530,23 @@
         42,
         0
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Planta y sección de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-del-alto-horno-numero-2/309b8639-4a25-47c3-8bb1-0a6c1b5f182e",
+            "note": "Gradolí & Sanz · La Casa de la Arquitectura, láminas 06 y 07 · la sección es una referencia de diseño, no un levantamiento actual"
+          },
+          {
+            "label": "Vista exterior al anochecer",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/a8491c71-4f73-4ecc-9c3e-56230741fc4e.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 14 del reportaje de la restauración · enlace al original, sin copia local"
+          }
+        ]
+      }
     },
     {
       "id": "horno-puente51",
@@ -1184,7 +1611,23 @@
         51,
         0
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [],
+        "archiveLinks": [
+          {
+            "label": "Planta y sección de la rehabilitación",
+            "url": "https://lacasadelaarquitectura.es/recurso/restauracion-del-alto-horno-numero-2/309b8639-4a25-47c3-8bb1-0a6c1b5f182e",
+            "note": "Gradolí & Sanz · La Casa de la Arquitectura, láminas 06 y 07 · la sección es una referencia de diseño, no un levantamiento actual"
+          },
+          {
+            "label": "Vista exterior al anochecer",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/a8491c71-4f73-4ecc-9c3e-56230741fc4e.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 14 del reportaje de la restauración · enlace al original, sin copia local"
+          }
+        ]
+      }
     },
     {
       "id": "horno-skip",
@@ -1248,7 +1691,47 @@
         14.897499999999999,
         0
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/horno-y-vias-2023.webp",
+            "width": 330,
+            "height": 440,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Vista completa del Alto Horno al fondo de las vías, con la torre metálica y el skip en diagonal.",
+            "caption": "El perfil del horno, el skip diagonal y el resto de vía se leen en una misma vista. Los raíles del primer plano no eran la vía inclinada del skip.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_07.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/horno/fotos/pabellon-y-skip-2023.webp",
+            "width": 330,
+            "height": 440,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "El pabellón angular de acceso delante de la estructura metálica inclinada.",
+            "caption": "El pabellón de visitantes pertenece a la rehabilitación. Su cuerpo inclinado no debe confundirse con un elemento de carga del horno.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_16.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Vista exterior al anochecer",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/a8491c71-4f73-4ecc-9c3e-56230741fc4e.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 14 del reportaje de la restauración · enlace al original, sin copia local"
+          }
+        ]
+      }
     },
     {
       "id": "horno-entorno",
@@ -1314,7 +1797,61 @@
         1.267957523348066,
         13,
         6.1961899664765365
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/pabellon-y-skip-2023.webp",
+            "width": 330,
+            "height": 440,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "El pabellón angular de acceso delante de la estructura metálica inclinada.",
+            "caption": "El pabellón de visitantes pertenece a la rehabilitación. Su cuerpo inclinado no debe confundirse con un elemento de carga del horno.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_16.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/horno/fotos/cerramiento-traviesas-2023.webp",
+            "width": 330,
+            "height": 247,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Tablas gruesas verticales en el borde del recinto, sobre un suelo de grava.",
+            "caption": "El cerramiento discontinuo y la grava son parte del recinto de visita, no paredes del horno.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_20.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/horno/fotos/horno-y-vias-2023.webp",
+            "width": 330,
+            "height": 440,
+            "kind": "documentary",
+            "dateLabel": "2 de junio de 2023",
+            "author": "19Tarrestnom65",
+            "alt": "Vista completa del Alto Horno al fondo de las vías, con la torre metálica y el skip en diagonal.",
+            "caption": "El perfil del horno, el skip diagonal y el resto de vía se leen en una misma vista. Los raíles del primer plano no eran la vía inclinada del skip.",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_07.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Vista exterior al anochecer",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/a8491c71-4f73-4ecc-9c3e-56230741fc4e.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 14 del reportaje de la restauración · enlace al original, sin copia local"
+          }
+        ]
+      }
     },
     {
       "id": "horno-memoria",
@@ -1380,7 +1917,47 @@
         30,
         0
       ],
-      "requiresSection": false
+      "requiresSection": false,
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "src": "./assets/visitas/horno/fotos/archivo-siderurgia-1951.webp",
+            "width": 330,
+            "height": 491,
+            "kind": "archive",
+            "dateLabel": "8 de octubre de 1951",
+            "author": "Ismael Latorre Mendoza · Arxiu Ismael Latorre Mendoza",
+            "alt": "Recinto siderúrgico del Puerto de Sagunto fotografiado en blanco y negro, con maquinaria, estructuras y pasarelas de trabajo.",
+            "caption": "La foto documenta el paisaje siderúrgico del Puerto en 1951. No se usa para fijar la silueta del horno reconstruido en 1963.",
+            "url": "https://commons.wikimedia.org/wiki/File:1._Alt_forn_del_Port_de_Sagunt_(Pa%C3%ADs_Valenci%C3%A0,_1951).jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/horno/fotos/horno-julio-2011.webp",
+            "width": 830,
+            "height": 623,
+            "kind": "archive",
+            "dateLabel": "7 de julio de 2011",
+            "author": "Pablorvg2013",
+            "alt": "Vista general en color del Alto Horno n.º 2, con zonas fabriles en primer plano y la estructura metálica sobre la torre.",
+            "caption": "Fotografía fechada en julio de 2011: se ven el pabellón angular y la rotonda. Sirve para comparar el entorno, no como una vista del horno en servicio.",
+            "url": "https://commons.wikimedia.org/wiki/File:Horno_Alto_n%C2%BA2_Puerto_de_Sagunto.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Fotografía de la losa en el archivo de la Fundació",
+            "url": "https://www.fundacioportdesagunt.com/wp-content/uploads/2025/12/hornoalto_no2-1.pdf#page=12",
+            "note": "Fundació de la Comunitat Valenciana de Patrimoni Industrial i Memòria Obrera de Port de Sagunt · folleto técnico, p. 12 · documento enlazado, sin copia local"
+          }
+        ]
+      }
     }
   ],
   "regions": [
