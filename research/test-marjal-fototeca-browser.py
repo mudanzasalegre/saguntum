@@ -48,6 +48,7 @@ with sync_playwright() as p:
   expect(collection.locator('img')).to_have_attribute('src','./assets/visitas/marjal/fotos/estany-icv-2025.webp',timeout=10000)
   if not collection.evaluate('(el)=>el.open'):collection.locator('summary').click()
   expect(collection.get_by_role('link',name='Mesa de identificación de aves · octubre de 2025',exact=True)).to_be_visible(timeout=10000)
+  expect(collection.get_by_role('link',name='Llegada a la Marjal por la Gola · Street View, junio de 2023',exact=True)).to_have_count(1)
   if mobile:select.select_option('ceacv')
   elif mode.startswith('Atlas clásico'):page.locator('[data-landscape-focus="ceacv"]').click()
   else:page.locator('#sim-stop').select_option('ceacv')

@@ -51,7 +51,7 @@ for(const {id:stopId} of canonicalStops){
 assert.deepEqual(mobileGuide.sources,byId[id].sourceDetails);
 const record=records[id],walk=record.survey.boardwalks.find(w=>w.id===walkId),baselineRecords=structuredClone(records);
 assert.deepEqual(walk.edgeProfile,{kind:'low-timber-curb',throughVertex:8});
-assert.deepEqual(record.survey.boardwalks.filter(w=>w.edgeProfile).map(w=>w.id),[walkId]);
+assert.deepEqual(record.survey.boardwalks.filter(w=>w.edgeProfile?.kind==='low-timber-curb').map(w=>w.id),[walkId]);
 delete baselineRecords[id].survey.boardwalks.find(w=>w.id===walkId).edgeProfile;
 const heightAt=createHeightSampler(dem);
 const makeAtlas=records=>createLandscapeHeritage('marjal',{heightAt,project:atlasProject,records,data});
@@ -317,6 +317,26 @@ for(const z of [-17.2,-11,-6.5])close(estRay(0,z)[0].point.y,estBase);
 close(estRay(2.07,-.50)[0].point.y,estBase+1.78);
 for(let i=0;i<9;i++)close(estRay(2.07,-3.07+(i+.5)*(1.77/9))[0].point.y,estBase+(i+1)*(1.78/9));
 assert.ok(estRay(-1.3,-.6).some(h=>h.object.name.endsWith('panelGold')));
+const golaWalk=record.survey.boardwalks.find(w=>w.id==='156435561'),golaPath=golaWalk.coordinates.map(ll=>atlasProject(...ll));
+assert.deepEqual(golaWalk.edgeProfile,{kind:'gola-mineral-crossing'});
+const golaBaselineRecords=structuredClone(records);const golaOld=golaBaselineRecords[id].survey.boardwalks.find(w=>w.id===golaWalk.id);delete golaOld.edgeProfile;golaOld.width=1.8;
+const golaBaseline=makeAtlas(golaBaselineRecords).sites[id],golaPoint=golaPath[0],golaEnd=golaPath[1];
+const gx=golaEnd.x-golaPoint.x,gz=golaEnd.z-golaPoint.z,golaLength=Math.hypot(gx,gz),golaY=heightAt(golaPoint.x,golaPoint.z);
+const min=[0,3,6];
+const awayGola=t=>min.every(i=>distLine(t[i],t[i+2],golaPath)>3.2);
+assert.equal(hash(meshTriangles(candidate.group,awayGola)),hash(meshTriangles(golaBaseline.group,awayGola)));
+const onGola=(u,t)=>new THREE.Vector3(golaPoint.x+t*gx+u*gz/golaLength,5,golaPoint.z+t*gz-u*gx/golaLength);
+const probeGola=(group,u,t)=>new THREE.Raycaster(onGola(u,t),new THREE.Vector3(0,-1,0)).intersectObjects(findWood(group).children);
+const diffGola=(x,t)=>{const ray=onGola(x,t);return probeGola(candidate.group,x,t)[0].point.y-heightAt(ray.x,ray.z);};
+for(const t of [.006,.994])assert.ok(diffGola(-.6,t)<.05,'El firme debe llegar casi a ras a las dos cabezas');
+for(const t of [.1,.38,.55,.72,.90]){
+ assert.ok(probeGola(candidate.group,-1.7,t)[0].object.name.endsWith('golaConcrete'));
+ assert.ok(diffGola(-1.7,t)<.60,'No hay barandilla simétrica de madera');
+ assert.ok(probeGola(candidate.group,1.7425,t).some(h=>h.object.name.endsWith('golaSteel')),'El cierre queda en el lado de la instalación');
+}
+assert.ok(probeGola(candidate.group,.85,.40)[0].object.name.endsWith('golaPatch'));
+assert.equal(candidate.stats.boardwalkLengthM,golaBaseline.stats.boardwalkLengthM);
+assert.deepEqual(candidate.stats.plantClumps,golaBaseline.stats.plantClumps);
 const simInventory=await loadHeritageCatalog(project);
 assert.equal(simInventory.issues.length,0);
 assert.equal(simInventory.places.find(place=>place.id===id).href,'#marjal-moros');
@@ -365,20 +385,22 @@ const fotgesOption=process.argv.indexOf('--comparison-fotges'),hideFigure=fotges
 const eraOption=process.argv.indexOf('--comparison-era'),eraFigure=eraOption!==-1,buildingFigure=towerFigure||hideFigure||eraFigure;
 const panOption=process.argv.indexOf('--comparison-panoramica'),panFigure=panOption!==-1;
 const estOption=process.argv.indexOf('--comparison-estany'),estFigure=estOption!==-1;
-const option=estFigure?estOption:panFigure?panOption:eraFigure?eraOption:hideFigure?fotgesOption:towerFigure?senillarOption:process.argv.indexOf('--comparison');
+const golaOption=process.argv.indexOf('--comparison-gola'),golaFigure=golaOption!==-1;
+const option=golaFigure?golaOption:estFigure?estOption:panFigure?panOption:eraFigure?eraOption:hideFigure?fotgesOption:towerFigure?senillarOption:process.argv.indexOf('--comparison');
 if(option!==-1){
  const dest=process.argv[option+1];assert.ok(dest);
  // Render the actual source geometry as a CPU-only axonometric comparison.
  // No real photos, water materials or background are copied into this figure.
- const aim=estFigure?estP:panFigure?panP:eraFigure?eraP:hideFigure?hideP:towerFigure?towerP:p[5],camera=new THREE.OrthographicCamera(...(estFigure?[-9,9,3.65,-3.65]:panFigure?[-16,16,6.49,-6.49]:buildingFigure?[-7,7,2.85,-2.85]:[-12,12,4.7,-4.7]),.1,120);
- if(estFigure){camera.position.set(aim.x+11,estBase+4.40,aim.z-2.5);camera.lookAt(aim.x+.95,estBase+1.18,aim.z-.40);}
+ const aim=golaFigure?{x:(golaPoint.x+golaEnd.x)/2,z:(golaPoint.z+golaEnd.z)/2}:estFigure?estP:panFigure?panP:eraFigure?eraP:hideFigure?hideP:towerFigure?towerP:p[5],camera=new THREE.OrthographicCamera(...(golaFigure?[-12,12,4.87,-4.87]:estFigure?[-9,9,3.65,-3.65]:panFigure?[-16,16,6.49,-6.49]:buildingFigure?[-7,7,2.85,-2.85]:[-12,12,4.7,-4.7]),.1,120);
+ if(golaFigure){camera.position.set(aim.x-9,golaY+6,aim.z+10);camera.lookAt(aim.x,golaY+.60,aim.z);}
+ else if(estFigure){camera.position.set(aim.x+11,estBase+4.40,aim.z-2.5);camera.lookAt(aim.x+.95,estBase+1.18,aim.z-.40);}
  else if(panFigure){camera.position.set(aim.x-11,panY+8,aim.z-16);camera.lookAt(aim.x,panY+.5,aim.z);}
  else if(eraFigure){camera.position.set(aim.x-8,eraTerrain+3.40,aim.z-8);camera.lookAt(aim.x-.25,eraTerrain+1.65,aim.z-.35);}
  else if(hideFigure){camera.position.set(aim.x+8,hideTerrain+3.1,aim.z+10);camera.lookAt(aim.x,hideTerrain+1.35,aim.z);}
  else if(towerFigure){camera.position.set(aim.x-4.6,towerTerrain+5.9,aim.z+8.8);camera.lookAt(aim.x+.4,towerTerrain+2.28,aim.z+.4);}
  else{camera.position.set(aim.x-11,b+7.5,aim.z+16);camera.lookAt(aim.x,b,aim.z);}
  camera.updateMatrixWorld();
- const colors={wood:[184,151,108],woodDark:[124,100,73],woodRoof:[182,120,88],panel:[237,211,145],panelGold:[218,174,80],panelMap:[222,220,198],fastener:[72,70,65],reed:[193,168,112],stone:[161,151,134]};
+ const colors={wood:[184,151,108],woodDark:[124,100,73],woodRoof:[182,120,88],panel:[237,211,145],panelGold:[218,174,80],panelMap:[222,220,198],golaConcrete:[168,161,142],golaPatch:[101,95,86],golaSteel:[174,176,168],fastener:[72,70,65],reed:[193,168,112],stone:[161,151,134]};
  const width=594,height=241;
  const pngChunk=(type,bytes)=>{
   const name=Buffer.from(type),head=Buffer.alloc(4),tail=Buffer.alloc(4);
@@ -395,7 +417,7 @@ if(option!==-1){
  };
  const axo=(group,left)=>{
   const pixels=Buffer.alloc(height*(4*width+1)),depth=new Float64Array(width*height).fill(Infinity);
-  const selected=meshTriangles(group,t=>[0,3,6].some(i=>Math.hypot(t[i]-aim.x,t[i+2]-aim.z)<(estFigure?9:panFigure?27:buildingFigure?7:23)));
+  const selected=meshTriangles(group,t=>[0,3,6].some(i=>Math.hypot(t[i]-aim.x,t[i+2]-aim.z)<(golaFigure?12:estFigure?9:panFigure?27:buildingFigure?7:23)));
   for(const {key,points} of selected){
    if(!(key in colors))continue;
    const source=[0,3,6].map(i=>new THREE.Vector3(...points.slice(i,i+3)));
@@ -405,7 +427,7 @@ if(option!==-1){
    const y0=Math.max(0,Math.floor(Math.min(a.y,c.y,d.y))),y1=Math.min(height-1,Math.ceil(Math.max(a.y,c.y,d.y)));
    const x0=Math.max(0,Math.floor(Math.min(a.x,c.x,d.x))),x1=Math.min(width-1,Math.ceil(Math.max(a.x,c.x,d.x)));
    const yMax=Math.max(...ys(points)),yMin=Math.min(...ys(points));
-   const color=buildingFigure||panFigure||estFigure?colors[key]:yMax>b+.4?[222,166,110]:yMax>b+.10&&yMin>=b-1e-5?[231,191,131]:colors[key];
+   const color=buildingFigure||panFigure||estFigure||golaFigure?colors[key]:yMax>b+.4?[222,166,110]:yMax>b+.10&&yMin>=b-1e-5?[231,191,131]:colors[key];
    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
     const w1=cross(c,d,x+.5,y+.5)/area,w2=cross(d,a,x+.5,y+.5)/area,w3=1-w1-w2;
     if(Math.min(w1,w2,w3)<0)continue;
@@ -422,10 +444,10 @@ if(option!==-1){
   return `<image x="${left}" y="111" width="${width}" height="${height}" xlink:href="data:image/png;base64,${png.toString('base64')}"/>`;
  };
  const label='font-family="system-ui,sans-serif"';
- const name=estFigure?'Observatori de l’Estany':panFigure?'Mirador panorámico':eraFigure?'Observatori de l’Era':hideFigure?'Observatori de les Fotges':towerFigure?'Observatori del Senillar':'Pasarela del saladar',oldTitle=estFigure?'ANTES · TORRE GENÉRICA Y RELLANO GIRADO':panFigure?'ANTES · CORDÓN DE PIEDRA GENÉRICO':buildingFigure?'ANTES · PLATAFORMA GENÉRICA':'ANTES · BARANDILLA GENÉRICA',newTitle=estFigure?'AJUSTE · TORRE ABIERTA Y ACCESO DIRECTO':panFigure?'AJUSTE · DOS TRAVESAÑOS Y MESA INCLINADA':eraFigure?'AJUSTE · CASETA ELEVADA Y ESCALERA FRONTAL':hideFigure?'AJUSTE · CASETA Y CAÑIZOS':towerFigure?'AJUSTE · TORRE Y ESCALERA LATERAL':'AJUSTE · LISTONES BAJOS';
- const caption=estFigure?'El rellano queda a ras de la pasarela y la torre al sureste. Las alturas son aproximadas.':panFigure?'El tramo y la mesa están situados en la ortofoto ICV. Las alturas son aproximadas; el terreno no cambia.':buildingFigure?'Planta de la cubierta contrastada con ortofoto. Las alturas sobre el terreno son interpretativas.':'Mismo tablero y trazado. Los 12 cm del listón son interpretativos, no una cota levantada.';
- const description=estFigure?'La antigua torre no queda alineada con la pasarela. El ajuste muestra la escalera lateral y la forma del rellano documentada en 2024 y 2025.':panFigure?'El mirador antes, cercado con un cordón pétreo, y después, con la barandilla de madera del borde sureste y la mesa inclinada.':eraFigure?'El mismo lugar antes, con pantalla baja, y después, con un refugio elevado, ranuras para observar aves y escalera frontal.':hideFigure?'El mismo lugar antes, con plataforma abierta, y después, con caseta cubierta, acceso y pantallas de cañizo.':towerFigure?'El mismo lugar antes, con plataforma baja, y después, con torre, cubierta a dos aguas y escalera lateral.':'La misma curva del modelo antes, con barandillas genéricas de un metro, y después, con listones de doce centímetros aproximados.';
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1248" height="422" viewBox="0 0 1248 422" role="img" aria-labelledby="title desc"><title id="title">Marjal dels Moros: ${name}</title><desc id="desc">${description}</desc><rect width="1248" height="422" fill="#172e30"/><text x="24" y="38" fill="#f4e3ba" font-size="25" font-weight="700" ${label}>Marjal dels Moros · ${name}</text><text x="24" y="64" fill="#c8d3c3" font-size="15" ${label}>Comparativa generada con la geometría del Atlas; entorno omitido.</text><defs><clipPath id="before"><rect x="24" y="111" width="594" height="241" rx="8"/></clipPath><clipPath id="after"><rect x="630" y="111" width="594" height="241" rx="8"/></clipPath></defs><rect x="24" y="111" width="594" height="241" rx="8" fill="#29474a"/><rect x="630" y="111" width="594" height="241" rx="8" fill="#29474a"/><g clip-path="url(#before)">${axo((estFigure?estBaseline:panFigure?panBaseline:eraFigure?eraBaseline:hideFigure?hideBaseline:towerFigure?towerBaseline:baseline).group,24)}</g><g clip-path="url(#after)">${axo(candidate.group,630)}</g><text x="24" y="99" fill="#f4e3ba" font-size="16" font-weight="700" ${label}>${oldTitle}</text><text x="630" y="99" fill="#f4e3ba" font-size="16" font-weight="700" ${label}>${newTitle}</text><text x="24" y="388" fill="#c8d3c3" font-size="15" ${label}>${caption}</text></svg>\n`;
+ const name=golaFigure?'Paso de la Gola de l’Estany':estFigure?'Observatori de l’Estany':panFigure?'Mirador panorámico':eraFigure?'Observatori de l’Era':hideFigure?'Observatori de les Fotges':towerFigure?'Observatori del Senillar':'Pasarela del saladar',oldTitle=golaFigure?'ANTES · PASARELA GENÉRICA DE TABLAS':estFigure?'ANTES · TORRE GENÉRICA Y RELLANO GIRADO':panFigure?'ANTES · CORDÓN DE PIEDRA GENÉRICO':buildingFigure?'ANTES · PLATAFORMA GENÉRICA':'ANTES · BARANDILLA GENÉRICA',newTitle=golaFigure?'AJUSTE · FIRME MINERAL Y VALLA LATERAL':estFigure?'AJUSTE · TORRE ABIERTA Y ACCESO DIRECTO':panFigure?'AJUSTE · DOS TRAVESAÑOS Y MESA INCLINADA':eraFigure?'AJUSTE · CASETA ELEVADA Y ESCALERA FRONTAL':hideFigure?'AJUSTE · CASETA Y CAÑIZOS':towerFigure?'AJUSTE · TORRE Y ESCALERA LATERAL':'AJUSTE · LISTONES BAJOS';
+ const caption=golaFigure?'Mismo eje cartográfico. No se recrean las compuertas ni el recinto de la instalación.':estFigure?'El rellano queda a ras de la pasarela y la torre al sureste. Las alturas son aproximadas.':panFigure?'El tramo y la mesa están situados en la ortofoto ICV. Las alturas son aproximadas; el terreno no cambia.':buildingFigure?'Planta de la cubierta contrastada con ortofoto. Las alturas sobre el terreno son interpretativas.':'Mismo tablero y trazado. Los 12 cm del listón son interpretativos, no una cota levantada.';
+ const description=golaFigure?'El antiguo paso modelado como pasarela elevada cambia a firme continuo y un solo cerramiento de malla.':estFigure?'La antigua torre no queda alineada con la pasarela. El ajuste muestra la escalera lateral y la forma del rellano documentada en 2024 y 2025.':panFigure?'El mirador antes, cercado con un cordón pétreo, y después, con la barandilla de madera del borde sureste y la mesa inclinada.':eraFigure?'El mismo lugar antes, con pantalla baja, y después, con un refugio elevado, ranuras para observar aves y escalera frontal.':hideFigure?'El mismo lugar antes, con plataforma abierta, y después, con caseta cubierta, acceso y pantallas de cañizo.':towerFigure?'El mismo lugar antes, con plataforma baja, y después, con torre, cubierta a dos aguas y escalera lateral.':'La misma curva del modelo antes, con barandillas genéricas de un metro, y después, con listones de doce centímetros aproximados.';
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1248" height="422" viewBox="0 0 1248 422" role="img" aria-labelledby="title desc"><title id="title">Marjal dels Moros: ${name}</title><desc id="desc">${description}</desc><rect width="1248" height="422" fill="#172e30"/><text x="24" y="38" fill="#f4e3ba" font-size="25" font-weight="700" ${label}>Marjal dels Moros · ${name}</text><text x="24" y="64" fill="#c8d3c3" font-size="15" ${label}>Comparativa generada con la geometría del Atlas; entorno omitido.</text><defs><clipPath id="before"><rect x="24" y="111" width="594" height="241" rx="8"/></clipPath><clipPath id="after"><rect x="630" y="111" width="594" height="241" rx="8"/></clipPath></defs><rect x="24" y="111" width="594" height="241" rx="8" fill="#29474a"/><rect x="630" y="111" width="594" height="241" rx="8" fill="#29474a"/><g clip-path="url(#before)">${axo((golaFigure?golaBaseline:estFigure?estBaseline:panFigure?panBaseline:eraFigure?eraBaseline:hideFigure?hideBaseline:towerFigure?towerBaseline:baseline).group,24)}</g><g clip-path="url(#after)">${axo(candidate.group,630)}</g><text x="24" y="99" fill="#f4e3ba" font-size="16" font-weight="700" ${label}>${oldTitle}</text><text x="630" y="99" fill="#f4e3ba" font-size="16" font-weight="700" ${label}>${newTitle}</text><text x="24" y="388" fill="#c8d3c3" font-size="15" ${label}>${caption}</text></svg>\n`;
  await writeFile(dest,svg);
 }
 releaseModel(native.group);

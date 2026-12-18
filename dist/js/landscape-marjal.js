@@ -10,7 +10,7 @@ function clean(cs,project){const p=cs.map(c=>project(...c));if(p.length>2&&Math.
 function ringBox(p){return{minX:Math.min(...p.map(v=>v.x)),maxX:Math.max(...p.map(v=>v.x)),minZ:Math.min(...p.map(v=>v.z)),maxZ:Math.max(...p.map(v=>v.z))};}
 const inBox=(b,x,z,m=0)=>x>=b.minX-m&&x<=b.maxX+m&&z>=b.minZ-m&&z<=b.maxZ+m;
 function distanceSegment(x,z,a,b){const dx=b.x-a.x,dz=b.z-a.z,t=clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz||1),0,1);return Math.hypot(x-a.x-t*dx,z-a.z-t*dz);}
-const COLORS={wood:'#84715a',woodDark:'#675641',woodRoof:'#a46b4f',porchBeam:'#733f38',porchTile:'#ae8163',fastener:'#3c4441',panel:'#e3d2a6',panelGold:'#daae50',panelMap:'#dedcc6',stone:'#c3baa3',reed:'#8c9163',reedHead:'#a19b79',cattail:'#756249',rush:'#5e7950',salt:'#809171',flower:'#a78f9c',leaf:'#6e845c',bark:'#81735e'};
+const COLORS={wood:'#84715a',woodDark:'#675641',woodRoof:'#a46b4f',porchBeam:'#733f38',porchTile:'#ae8163',fastener:'#3c4441',panel:'#e3d2a6',panelGold:'#daae50',panelMap:'#dedcc6',golaConcrete:'#a49d8a',golaPatch:'#655f56',golaSteel:'#85867b',stone:'#c3baa3',reed:'#8c9163',reedHead:'#a19b79',cattail:'#756249',rush:'#5e7950',salt:'#809171',flower:'#a78f9c',leaf:'#6e845c',bark:'#81735e'};
 function mat(key,vertexColors=true){return new THREE.MeshStandardMaterial({color:COLORS[key]||key,roughness:key==='fastener'?.65:1,metalness:key==='fastener'?.18:0,vertexColors,side:THREE.DoubleSide});}
 class Batch{
  constructor(){this.parts=new Map();this.boxGeometry=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
@@ -291,8 +291,52 @@ function panoramaDetails(b,item,project,heightAt){
   quad(b,'woodDark',point(x0,z0),point(x1,z1),point(x1,z1,-.052),point(x0,z0,-.052),.86);
  }
 }
+// Only the mapped Gola crossing; the neighbouring gates, deck of the
+// hydraulic works and any ability to walk through their enclosure are not modelled.
+function golaCrossing(b,cs,width,heightAt){
+ const [a,c]=cs,dx=c.x-a.x,dz=c.z-a.z,len=Math.hypot(dx,dz),f=frame(a.x,a.z,Math.atan2(dx,dz));
+ const north=heightAt(a.x,a.z),south=heightAt(c.x,c.z),half=width/2;
+ const surface=(x,t)=>{
+  const p=f.point(x,t*len),chord=north+(south-north)*t;
+  return Math.max(chord,heightAt(p.x,p.z))+.025;
+ };
+ const p=(x,t,offset=0)=>f.p(x,surface(x,t)+offset,t*len);
+ const strip=(key,x0,x1,t0,t1,dt=0)=>{
+  const segments=Math.max(1,Math.ceil((t1-t0)*len/1.1));
+  for(let i=0;i<segments;i++){
+   const u=t0+(t1-t0)*i/segments,v=t0+(t1-t0)*(i+1)/segments;
+   quad(b,key,p(x0,u,dt),p(x0,v,dt),p(x1,v,dt),p(x1,u,dt),.92+.045*Math.sin(i*2.9));
+  }
+ };
+ strip('golaConcrete',-half,0,0,1);strip('golaConcrete',0,half,0,1);
+ strip('golaPatch',.02,half-.13,.31,.52,.008);
+ const curb0=half-.12,curb1=half+.105,fenceX=(curb0+curb1)/2;
+ strip('golaConcrete',curb0,curb1,.04,1,.16);
+ for(const x of[curb0,curb1])for(let i=0;i<12;i++){
+  const u=.04+.96*i/12,v=.04+.96*(i+1)/12;
+  quad(b,'golaConcrete',p(x,u,-.11),p(x,v,-.11),p(x,v,.16),p(x,u,.16),.88);
+ }
+ for(let i=0;i<=7;i++){
+  const t=.04+.96*i/7;
+  b.beam('golaSteel',p(fenceX,t,.135),p(fenceX,t,1.30),.032,.87,6);
+ }
+ for(let i=0;i<7;i++){
+  const a=.04+.96*i/7,c=.04+.96*(i+1)/7;
+  for(const h of[.22,1.23])b.beam('golaSteel',p(fenceX,a,h),p(fenceX,c,h),.012,.85,5);
+  // Sparse oblique wires suggest the photographed mesh without imitating
+  // the exact grid or extending the enclosure beyond the walkway.
+  for(const orientation of[-1,1])for(let j=0;j<7;j++){
+   const t=a+j*(c-a)/7,e=Math.min(c,t+.43/len);
+   const h0=orientation>0?.23:1.21,h1=h0+orientation*.98*(e-t)/(.43/len);
+   b.beam('golaSteel',p(fenceX,t,h0),p(fenceX,e,h1),.006,.77,4);
+  }
+ }
+ return{coordinates:cs,base:north+.025,length:len};
+}
 function boardwalk(b,item,project,heightAt){
- const cs=item.coordinates.map(c=>project(...c)),w=item.width,base=Math.max(...cs.map(p=>heightAt(p.x,p.z)))+.46,edges=[],lowCurbsThrough=item.edgeProfile?.kind==='low-timber-curb'?item.edgeProfile.throughVertex:0;let length=0;
+ const cs=item.coordinates.map(c=>project(...c)),w=item.width;
+ if(item.edgeProfile?.kind==='gola-mineral-crossing'&&cs.length===2)return golaCrossing(b,cs,w,heightAt);
+ const base=Math.max(...cs.map(p=>heightAt(p.x,p.z)))+.46,edges=[],lowCurbsThrough=item.edgeProfile?.kind==='low-timber-curb'?item.edgeProfile.throughVertex:0;let length=0;
  // A shared miter at every mapped vertex keeps both deck and rails continuous.
  for(let i=0;i<cs.length;i++){const p=cs[i],prev=cs[Math.max(0,i-1)],next=cs[Math.min(cs.length-1,i+1)];let ax=p.x-prev.x,az=p.z-prev.z,bx=next.x-p.x,bz=next.z-p.z;const al=Math.hypot(ax,az),bl=Math.hypot(bx,bz);if(al){ax/=al;az/=al;}else{ax=bx/bl;az=bz/bl;}if(bl){bx/=bl;bz/=bl;}else{bx=ax;bz=az;}let nx=-az-bz,nz=ax+bx;const nl=Math.hypot(nx,nz)||1;nx/=nl;nz/=nl;const half=w/2/Math.max(.3,nx*(-bz)+nz*bx);edges.push({left:{x:p.x+nx*half,z:p.z+nz*half},right:{x:p.x-nx*half,z:p.z-nz*half}});}
  const mix=(a,c,t)=>({x:a.x+(c.x-a.x)*t,z:a.z+(c.z-a.z)*t});

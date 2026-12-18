@@ -1,0 +1,30 @@
+[
+  {
+    "view": "/index.html?vista=plano#horno/",
+    "id": "horno-acceso",
+    "pass": true,
+    "archiveDomain": "www.traveler.es",
+    "photos": 2
+  },
+  {
+    "view": "/index.html?vista=plano&atlas3d=progresivo#horno/",
+    "id": "horno-acceso",
+    "pass": true,
+    "archiveDomain": "www.traveler.es",
+    "photos": 2
+  },
+  {
+    "view": "/index.html?vista=plano#simulador/horno/",
+    "id": "horno-acceso",
+    "pass": true,
+    "archiveDomain": "www.traveler.es",
+    "photos": 2
+  },
+  {
+    "view": "/index.html?vista=ligera#horno/",
+    "id": "horno-acceso",
+    "pass": true,
+    "archiveDomain": "www.traveler.es",
+    "photos": 2
+  }
+]

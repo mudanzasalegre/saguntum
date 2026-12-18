@@ -1,0 +1,9 @@
+# Paisajes · Marjal dels Moros: paso de la Gola de l’Estany
+
+![El paso de tablas anterior y el ajuste con firme mineral y valla en un solo lado, junto a la ortofoto](paisajes-marjal-gola-visores.webp)
+
+Al llegar por la calle Marjal del Moro, el cruce breve que da paso a la Marjal no es la pasarela de tablas del observatorio de l’Estany. [El panorama de junio de 2023](https://www.google.com/maps/@?api=1&map_action=pano&pano=fSvTunkMfur9K8QFWCPQlQ&heading=352) muestra una superficie de aspecto mineral con un parche oscuro y un cerramiento metálico a un lado, junto a las obras hidráulicas. Se elimina el antiguo modelo genérico de tablero elevado con barandillas simétricas. No se muestran las compuertas ni se representa una entrada a su recinto.
+
+La [ortofoto ICV 2025 de 15 cm](https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), WMS `2025PVAL0015_RGB`, recorte EPSG:4326 de 512 × 512 `-0.26012,39.61600,-0.25922,39.61673`, permite contrastar el ancho visual y el eje del tramo. La [vía pública de referencia 156435561](https://api.openstreetmap.org/api/0.6/way/156435561.json) especifica `bridge=yes`, `highway=footway`, sin material ni anchura. Se mantiene el eje de 14,5 m aproximadamente, y la anchura aproximada de 3,5 m se limita al tramo identificado. Los extremos del firme siguen el terreno existente; sus alzados, textura y patrón de malla son interpretativos, no mediciones. La comparativa sólo reutiliza ortofoto ICV en CC BY; la vista Google se enlaza, no se copia.
+
+`node research/test-marjal-saladar-boardwalk.mjs --worker` compara el nuevo firme con la pasarela anterior: continuidad de la rasante en ambas cabezas con la malla de terreno existente, cierre en un solo lado, presencia del parche y paridad del Simulador nativo y el worker. No cambia la red de itinerarios ni el nivel del agua. El acceso a las instalaciones hidráulicas no está validado; no se indica como practicable.
