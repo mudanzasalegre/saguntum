@@ -68,3 +68,9 @@ Se ajustaron escala, giro y traslación con seis puntos visibles (encuentro alto
 
 La lámina usa un recorte de la ortofoto ICV 2025 (resolución nativa 15 cm; solicitud remuestreada a 10 cm), ETRS89 / UTM 30N. Crédito: Institut Cartogràfic Valencià, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Sólo se enlazan los planos originales. Modelo y Site sin cambios.
 
+### Confirmación a pie en enero de 2024
+
+Una [panorámica de jmfperez59, enero de 2024](https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgICNtJv7-wE&heading=154&pitch=-20&fov=75), tomada junto a la posición del plano (cámara 39,6760458° N, 0,2815898° O), confirma que la escalera se conservaba después de la intervención. Se ven las huellas de piedra de color gris y ocre, el murete bajo a su lado y el rellano que continúa pegado al parapeto. La barandilla clara dobla para seguir la pendiente de la escalera; en el escalón de muro más alto se distingue otro tramo de protección. El paso inferior sigue por separado. Estas observaciones permiten distinguir este conjunto de la escalera junto a la reja verde, que queda en otro punto, y del interior no documentado bajo B.
+
+La panorámica sirve para contrastar la presencia y la forma general. La vista baja oculta parte del arranque; el número total de peldaños, la cota exacta y la posibilidad de subir hoy no quedan comprobados. No se copiaron imágenes de Google ni se trazó geometría sobre sus píxeles. La maqueta todavía no se ha cambiado.
+
