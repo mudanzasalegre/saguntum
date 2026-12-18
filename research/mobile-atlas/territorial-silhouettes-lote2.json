@@ -1,0 +1,97 @@
+{
+  "base": "Site v73 7948c4835152e232475d3b1203ff646951cc9ade + piloto de tres siluetas",
+  "scope": "Ficha de ejecución, no cambia el runtime. Atlas progresivo y Simulador.",
+  "budgetProposal": {
+    "additionalMeshes": 5,
+    "additionalTriangles": 2200,
+    "additionalEncodedKiB": 20,
+    "additionalPhotoRequests": 0,
+    "maxInteractiveMobile": 1,
+    "minimumVisibleDiameterPx": 5,
+    "enterMediumDiameterPx": 60,
+    "leaveMediumDiameterPx": 45
+  },
+  "records": [
+    {
+      "id": "sangre",
+      "kind": "volume",
+      "priority": 1,
+      "sector": "7_-2",
+      "stop": "sangre-conjunto",
+      "pairedStop": "sangre-espadana",
+      "sources": ["sangre-plan.json", "sangre-context.json"],
+      "constructor": "sangre.js",
+      "cadastralStem": "3657314YJ3935H",
+      "claimCandidates": ["cat-3657314YJ3935H_part4-0", "cat-3657314YJ3935H_part6-0"],
+      "protected": ["pasos de la plaza", "fachadas laterales de parcelas distintas"],
+      "cues": "Nave a dos aguas y espadaña hueca. Tambor octogonal según parte 6, cúpula azul radio 4,72 m, arranque de modelo +12,88 m, alzado de cúpula 5,61 m. No presentar esa cota como levantamiento."
+    },
+    {
+      "id": "salvador",
+      "kind": "volume",
+      "priority": 2,
+      "sector": "7_-1",
+      "stop": "salvador-conjunto",
+      "pairedStop": "salvador-torre",
+      "sources": ["salvador-plan.json", "salvador-context.json"],
+      "constructor": "salvador.js",
+      "cadastralStem": "4056919YJ3945E",
+      "claimCandidates": ["cat-4056919YJ3945E_part1-0", "cat-4056919YJ3945E_part5-0"],
+      "protected": ["arrabal", "accesos", "partes auxiliares que la primera malla no represente"],
+      "cues": "Nave y cabecera poligonal, no cubo. Giros del modelo 1,44 rad, alero +10,12 m, cumbrera +13,55 m, torre de parte 1 +17,20 m con terraza; tres vanos documentados y este cerrado. No deducir altura del Catastro."
+    },
+    {
+      "id": "calvario",
+      "kind": "volume",
+      "priority": 3,
+      "sector": "6_-2",
+      "stop": "calvario-conjunto",
+      "pairedStop": "calvario-fachada",
+      "sources": ["calvario-plan.json"],
+      "constructor": "calvario.js",
+      "cadastralStem": "46222A08300042",
+      "claimCandidates": ["cat-46222A08300042_part1-0"],
+      "protected": ["camino", "casalicios", "muros de terraza", "cipreses"],
+      "cues": "Sólo Ermita de la Soledad para este nivel. Huella OSM way/733104780, tejado a dos aguas con alero +6,15 m y cumbrera +7,70 m del modelo, hombros cóncavos y espadaña. La huella genérica citada solapa aprox. 81,6 % de su superficie en muestreo; revisar su cola antes de reclamarla."
+    },
+    {
+      "id": "ayuntamiento",
+      "kind": "volume-shared-owner",
+      "priority": 4,
+      "sector": "6_-2",
+      "stop": "conjunto",
+      "pairedStop": "fachada",
+      "sources": ["ayuntamiento-catalog.json", "glorieta-buildings.json"],
+      "constructor": "ayuntamiento-exterior.js",
+      "cadastralStem": "3559301YJ3935H",
+      "claimCandidates": ["cat-3559301YJ3935H_part5-0"],
+      "protected": ["Glorieta", "entorno constituido por parcelas distintas", "salón/plenos no visible en LOD"],
+      "conflictingOwner": "glorieta",
+      "cues": "Marco de Catastro y umbral del constructor. Cornisa, remate central y terraza terracota con lucernario rectangular, no tejado a dos aguas. Hay nueve partes en el registro; no reclamarlas hasta cotejar cobertura. Durante Glorieta detallada la fachada auxiliar no puede coexistir con la silueta de Ayuntamiento."
+    },
+    {
+      "id": "juderia",
+      "kind": "passage",
+      "priority": 5,
+      "sector": "6_-2",
+      "stop": "juderia-portalet",
+      "pairedStop": "juderia-dovelas",
+      "sources": ["juderia-plan.json", "juderia-context.json"],
+      "constructor": "juderia.js",
+      "claimCandidates": ["osm-733421700"],
+      "protected": ["las dos casas laterales", "calles y niveles", "Castell 38 (otra pieza)"],
+      "cues": "Portalet auténtico: pared fina y único medio punto abierto, altura visible 4,03 m; hueco 3,55 m de alto y hasta 2,48 m de luz. Mapa/colisión no cambia. Sin reclamar toda Judería."
+    },
+    {
+      "id": "castell38",
+      "kind": "facade-overlay",
+      "priority": 6,
+      "sector": "6_-2",
+      "sources": ["juderia-context.json"],
+      "constructor": "sagunto-castell38-facade.js",
+      "claimCandidates": [],
+      "protected": ["cat-3557912YJ3935H_part1-0", "cat-3557912YJ3935H_part2-0"],
+      "cues": "Reutilizar exclusivamente la fachada autenticada; no sustituir la casa, no confundir con Portalet. Mostrar el surco de mezuzá sólo cuando haya píxeles suficientes; sin recrear una mezuzá presente ni alterar la colisión."
+    }
+  ]
+}
