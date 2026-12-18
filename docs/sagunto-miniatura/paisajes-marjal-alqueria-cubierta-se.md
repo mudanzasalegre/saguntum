@@ -1,0 +1,5 @@
+# Paisajes · Alqueria dels Frares: cubierta alta SE
+
+La [vista aérea oblicua publicada en 2022](https://static.eldiario.es/clip/e62e7168-f48e-4666-8bd0-78cf53f56fed_16-9-aspect-ratio_default_0.jpg) deja distinguir la cumbrera longitudinal y dos faldones cerámicos, frente al volumen plano de la primera maqueta. La ortofoto ICV permite situar el contorno, no deducir la pendiente. Se cambia sólo la cubierta alta SE, sin extender el tejado al patio ni atribuir la misma forma al ala baja SO, cuyo perfil completo no queda claro en esa foto.
+
+Se conserva la cota proxy máxima de 10 m basada en las celdas limpias de MDSnE2.5 que se documentaron [en la fase de crujías](paisajes-marjal-alqueria-crujias.md). El alero de 8,4 m y la posición transversal exacta de la cumbrera son interpretativos, no mediciones. [Comparativa en sección](paisajes-marjal-alqueria-cubierta-se.webp), sin copiar la fotografía externa. `node research/test-marjal-saladar-boardwalk.mjs --worker` comprueba dos planos reales, cota proxy máxima y mínima, patio abierto, galería, vanos y paridad de la malla de la alquería en el Simulador.

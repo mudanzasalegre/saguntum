@@ -211,16 +211,49 @@ for(let i=0;i<2;i++){
 const porchBaselineRecords=structuredClone(records);delete porchBaselineRecords[id].survey.ceacv.innerPorch;
 const porchBaseline=makeAtlas(porchBaselineRecords).sites[id];
 const shellMeshes=group=>{const output=[];group.traverse(o=>{if(o.isMesh)output.push([o.name,o.geometry.attributes.position.array]);});return output;};
-assert.equal(timberDigest(shellMeshes(porchBaseline.group.getObjectByName(fraresName))),timberDigest(frares.children.filter(o=>o.isMesh).map(o=>[o.name,o.geometry.attributes.position.array])));
+assert.equal(timberDigest(shellMeshes(porchBaseline.group.getObjectByName(fraresName))),timberDigest(shellMeshes(frares).filter(([name])=>!name.startsWith("Alqueria dels Frares · porche del patio · "))));
 
 const roofTop=(px,py)=>{
  const p=atlasProject(-.26696+.00106*px/719,39.633-.00094*py/827);
  return new THREE.Raycaster(new THREE.Vector3(p.x,25,p.z),new THREE.Vector3(0,-1,0)).intersectObject(frares).at(0)?.point.y;
 };
 const roofGround=heightAt(...Object.values(atlasProject(...record.survey.ceacv.coordinate)));
-close(roofTop(443,505)-roofGround,10);
+const pitched=frares.getObjectByName('Alqueria dels Frares · se');
+const roofVertices=pitched.geometry.groups[0].count,roofPositions=pitched.geometry.attributes.position,roofNormals=pitched.geometry.attributes.normal;
+const heights=[],normalDirections=new Set();
+for(let i=0;i<roofVertices;i++){
+ heights.push(roofPositions.getY(i));
+ assert.ok(roofNormals.getY(i)>.85);
+ normalDirections.add([roofNormals.getX(i).toFixed(3),roofNormals.getZ(i).toFixed(3)].join('/'));
+}
+close(Math.max(...heights)-roofGround,10);
+close(Math.min(...heights)-roofGround,8.4);
+assert.equal(normalDirections.size,2,'La cubierta alta debe tener dos faldones, no una losa plana');
+const sampleSE=roofTop(443,505)-roofGround;
+assert.ok(sampleSE>8.38&&sampleSE<10.01);
+
 close(roofTop(276,388)-roofGround,5);
 close(roofTop(398,343)-roofGround,5.5);
+// Approach the four photographed NE openings from the open patio. Within
+// an aperture the physical hit is the recessed glazing; beside it the hit
+// must still be the face of the solid wall, not a dark plane pasted on top.
+const neStart=patio[0],neEnd=patio[1],neDx=neEnd.x-neStart.x,neDz=neEnd.z-neStart.z,neLen=Math.hypot(neDx,neDz);
+const neDirection=Math.sign(-neDz*(patio[2].x-neStart.x)+neDx*(patio[2].z-neStart.z));
+const neNx=-neDz/neLen*neDirection,neNz=neDx/neLen*neDirection;
+assert.equal(record.survey.ceacv.neFront.length,4);
+const hitFront=(t,y)=>{
+ const o=new THREE.Vector3(neStart.x+neDx*t+neNx,roofGround+y,neStart.z+neDz*t+neNz);
+ return new THREE.Raycaster(o,new THREE.Vector3(-neNx,0,-neNz)).intersectObject(frares).at(0);
+};
+for(const w of record.survey.ceacv.neFront){
+ const hit=hitFront(w.along+w.fraction*.12,(w.low+w.high)/2);
+ assert.ok(hit?.object.name.endsWith('fastener'),'El rayo de cada vano debe alcanzar el fondo rehundido');
+ close(hit.distance,1.105);
+}
+const solidFront=hitFront(.43,4.0);
+assert.equal(solidFront.object.name,'Alqueria dels Frares · frente interior NE');
+close(solidFront.distance,1);
+
 const simInventory=await loadHeritageCatalog(project);
 assert.equal(simInventory.issues.length,0);
 assert.equal(simInventory.places.find(place=>place.id===id).href,'#marjal-moros');
@@ -237,7 +270,7 @@ const nativeFrares=native.group.getObjectByName(fraresName);
 assert.ok(nativeFrares?.isGroup);
 const nativeFraresMeshes=shellMeshes(nativeFrares);
 const nativeFraresDigest=timberDigest(nativeFraresMeshes);
-assert.deepEqual(nativeFrares.children.map(o=>o.name.split(' · ').at(-1)).sort(),['cierre bajo del patio','hombro-se','ne','porche del patio','se','so']);
+assert.deepEqual(nativeFrares.children.map(o=>o.name.split(' · ').at(-1)).sort(),['cierre bajo del patio','hombro-se','ne','porche del patio','se','so','vanos NE']);
 const workerOption=process.argv.indexOf('--worker');
 if(workerOption!==-1){
  // A mocked DedicatedWorkerGlobalScope exercises the distributed worker
