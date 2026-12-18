@@ -23,4 +23,17 @@ El tramo A–B del retorno mide **8,86 m en planta**. El eje interior y el de la
 
 Con el mismo recorte de [PNOA 2015 y 2024](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) se distingue mejor el brazo corto en B que el arranque en el cruce: en 2024 la sombra recorre el paño interior por el sur y se ensancha en el extremo. No se debe tomar ese borde oscuro como pie del muro exterior. Esta separación explica por qué las muestras altas de la muralla exterior y las del [último remate interior](visita16-foso-remate-pulsos.md) no se pueden unir en un único perfil de coronación.
 
-La prueba pendiente es comprobar, con cortes y rayos laterales desde el firme en los dos visores, qué superficies son visibles en el tramo anterior a A. La planta no justifica rellenar el encuentro, alzar el exterior ni prolongar el extremo alto por el brazo corto. No se cambia malla, acceso ni recorrido. Ventana E733072–733099 / N4395363–4395392, EPSG:25830. Recortes IGN / PNOA / SCNE, CC BY 4.0, anotación propia.
+La primera comprobación aislada de las mallas se recoge abajo. Falta aún el contraste desde el firme renderizado de cada visor. La planta no justifica rellenar el encuentro, alzar el exterior ni prolongar el extremo alto por el brazo corto. No se cambia malla, acceso ni recorrido. Ventana E733072–733099 / N4395363–4395392, EPSG:25830. Recortes IGN / PNOA / SCNE, CC BY 4.0, anotación propia.
+
+## Qué tapa la muralla en la malla aislada
+
+Se ejecutó el constructor compartido del Castillo con el terreno oeste del repositorio, en detalle completo y reducido. Se probaron **371 rayos verticales** por nivel de detalle: 53 estaciones cada 25 cm y siete desplazamientos laterales entre −1,5 y +1,5 m. Sólo participan los lotes de la muralla exterior y del foso; no es una prueba de navegación ni un render de Atlas o Simulador.
+
+| Lectura | Detalle completo | Detalle reducido |
+| --- | ---: | ---: |
+| Rayos verticales con registro de ambas fábricas | 68 | 68 |
+| Primer impacto en la muralla exterior, sobre el eje del retorno y antes de A | 16 de 16 | 16 de 16 |
+| Rayos laterales hacia el retorno antes de A que encuentran primero la muralla exterior | 163 de 192 | 163 de 192 |
+| Rayos laterales hacia el mismo tramo que encuentran primero el retorno | 0 de 192 | 0 de 192 |
+
+Los rayos laterales parten de alturas de ojo de 1,55 m sobre el terreno de prueba, a 2,4, 3,8 o 5,4 m del eje, y apuntan a cuatro alturas de la fábrica. En esa ventana, el retorno queda oculto por el exterior o fuera del impacto, no aparece como un escalón aislado que haya que tapar. No se modifica la malla. Si se revisa el remate visible más adelante, el contraste debe concentrarse a partir del punto en que los dos paños ya se separan, no rellenar el cruce previo a A.
