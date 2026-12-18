@@ -2418,6 +2418,14 @@
           "confidence": "documented"
         },
         {
+          "text": "Una nota de las excavaciones promovidas por Antonio Despuig tras su visita de 1795 registra un pedestal de Druso, hijo de Tiberio, junto al cimiento de una torre de Salòquia. El estudio propone el entorno de la Puerta de Almenara, sin identificar un muro actual concreto.",
+          "sourceIds": [
+            "almenara-despuig-ripolles-2007",
+            "foto-almenara-druso-dorieo-2008"
+          ],
+          "confidence": "mixed"
+        },
+        {
           "text": "Las fotografías de 2010, 2014 y 2022 muestran crujías sin cubierta, muros de alturas diferentes y depósitos con bordes fragmentarios. La plaza conserva transformaciones de distintas épocas.",
           "sourceIds": [
             "commons-almenara-2010",
@@ -2435,7 +2443,7 @@
         }
       ],
       "lookFor": "Compara las crujías abiertas del norte y del este, sus distintas alturas y los bordes incompletos de los depósitos. Desde el baluarte, sigue la muralla que desciende por la ladera y localiza la pequeña posición defensiva del siglo XX.",
-      "modelNote": "El terreno y los volúmenes se contrastan con cartografía, ortofoto, inventarios y fotografías. Las terrazas y los paramentos se representan con alturas aproximadas; la plaza mantiene su cronología mixta y no incorpora un alcázar hipotético.",
+      "modelNote": "El terreno y los volúmenes se contrastan con cartografía, ortofoto, inventarios y fotografías. Las terrazas y los paramentos se representan con alturas aproximadas; la plaza mantiene su cronología mixta y no incorpora un alcázar hipotético. El pedestal de Druso se muestra en su fotografía del museo, no emplazado en la plaza. No se repone la torre ni se fija en el mapa el punto de hallazgo.",
       "sourceIds": [
         "plan-director-2000",
         "civera-cisternas-2007",
@@ -2446,7 +2454,9 @@
         "commons-almenara-2014",
         "foto-almenara-2022",
         "foto-plaza-almenara-qoan-2009",
-        "almenara-interior-aparici-2007"
+        "almenara-interior-aparici-2007",
+        "almenara-despuig-ripolles-2007",
+        "foto-almenara-druso-dorieo-2008"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -2523,6 +2533,20 @@
             "alt": "Sendero de la plaza de Almenara entre muros bajos, con un paso escalonado y hierba seca en primer plano.",
             "caption": "Almenara en 2009: el firme abierto, los bordes bajos y el paso escalonado ayudan a leer los desniveles de la plaza.",
             "adaptation": "Conversión a WebP de 864 × 648, sin recorte ni retoque. La copia mantiene la licencia del original."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/almenara-pedestal-druso.webp",
+            "width": 1280,
+            "height": 960,
+            "kind": "photo",
+            "dateLabel": "30 de marzo de 2008",
+            "author": "Jerónimo Roure Pérez (Dorieo) · Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Inscripci%C3%B3n_dedicada_a_Druso_el_Joven.JPG",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "alt": "Parte frontal de un pedestal romano con inscripción latina de cinco líneas dedicada a Druso, en el Museo Arqueológico de Sagunto.",
+            "caption": "Bloque dedicado a Druso el Joven, fotografiado en el museo (CIL II²/14, 309). La vista no indica el emplazamiento romano ni el punto exacto del hallazgo junto a Almenara.",
+            "adaptation": "Archivo original de Dorieo convertido a WebP, encuadre y dimensiones conservados. La copia mantiene CC BY-SA 4.0."
           }
         ],
         "archiveLinks": [
@@ -2550,6 +2574,16 @@
             "label": "Dos momentos del almacén de Almenara · 2007 y 2025",
             "url": "https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=24",
             "note": "Miguel Aparici. A la derecha, el vano bajo y los muros revocados del interior en 2007; a la izquierda, el exterior en 2025. No confundirlos con las tres imágenes del espacio al sur del Foro, más abajo en la página."
+          },
+          {
+            "label": "La torre de Salòquia y el hallazgo de Druso · localización aproximada",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/341_012_las_excavaciones_del_obispo.pdf#page=7",
+            "note": "Ripollès, Arse 41 (2007), pp. 223–224 y fig. 1. Distingue este hallazgo de las intervenciones en la plaza del Eco y la torre de Hércules."
+          },
+          {
+            "label": "Dibujo del pedestal en el manuscrito original",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/341_012_las_excavaciones_del_obispo.pdf#page=3",
+            "note": "Nota 5 del manuscrito Valencia, publicado por Ripollès. El relato vincula el hallazgo a la visita de Despuig de 1795; no certifica una posición en las ruinas de hoy."
           }
         ],
         "interiorStudy": "./assets/visitas/castle/modelos/almenara-interior-2007.html",
@@ -7017,6 +7051,28 @@
       "accessed": "2026-11-27",
       "locator": "ARSE 41, pp. 149–186; plano p. 153; depósitos de Almenara pp. 162–164 y 174–175; Nueve Pilares pp. 173–174 y croquis p. 177; foro pp. 175 y 179; Estudiantes p. 178.",
       "note": "Se utilizan las mediciones y observaciones directas. Las dataciones tipológicas generales del autor no se convierten en certezas arqueológicas."
+    },
+    {
+      "id": "almenara-despuig-ripolles-2007",
+      "title": "Las excavaciones del arzobispo Antonio Despuig en Sagunto según un manuscrito del British Museum",
+      "author": "Pere P. Ripollès",
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/341_012_las_excavaciones_del_obispo.pdf",
+      "type": "publicación de fuente primaria",
+      "year": 2007,
+      "accessed": "2026-12-18",
+      "locator": "Arse 41, pp. 219, 223–224 y 228–229; figs. 1 y 4 y transcripción de la nota 5.",
+      "note": "Relaciona a Druso, hijo de Tiberio (Corell 23; CIL II²/14, 309), con una torre de Salòquia. La identificación de la torre más cercana a la puerta es una lectura de Ripollès, no una cota que sirva para modelar. No confundir con el hijo de Germánico, otro Druso."
+    },
+    {
+      "id": "foto-almenara-druso-dorieo-2008",
+      "title": "El pedestal de Druso el Joven en el Museo Arqueológico de Sagunto",
+      "author": "Jerónimo Roure Pérez (Dorieo)",
+      "url": "https://commons.wikimedia.org/wiki/File:Inscripci%C3%B3n_dedicada_a_Druso_el_Joven.JPG",
+      "type": "fotografía de autor",
+      "year": 2008,
+      "accessed": "2026-12-18",
+      "locator": "CIL II²/14, 309; Museo Arqueológico de Sagunto, n.º 1.5; foto de 30 de marzo de 2008.",
+      "note": "Original CC BY-SA 4.0 en Wikimedia Commons. El objeto está fotografiado en el museo; no es una foto del hallazgo ni del estado actual en Almenara."
     },
     {
       "id": "uc3m-isis-2018",

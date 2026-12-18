@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="435" viewBox="0 0 880 435" role="img" aria-labelledby="title desc">
+<title id="title">El interior audiovisual: graderío y testero</title><desc id="desc">Esquemas sin escala del perfil escalonado de los bancos de madera y del frente con celosía y dos huecos laterales.</desc>
+<rect width="880" height="435" rx="8" fill="#263a3a"/>
+<g font-family="system-ui,sans-serif" fill="#f2eada"><text x="33" y="46" font-size="25" font-weight="700">Pabellón de recepción · lectura del interior</text><text x="33" y="76" font-size="17" fill="#d3dfd8">Rasgos visibles en 2023 y 2025. Diagramas sin medidas ni acceso.</text>
+<text x="35" y="124" font-size="18" font-weight="700">Perfil de los bancos</text><text x="450" y="124" font-size="18" font-weight="700">Testero y huecos laterales</text></g>
+<path d="M39 312h135v-15h36v-14h35v-15h35v-14h37v-14h36v-15h43v92H39z" fill="#aeb4ac"/>
+<path d="M175 295h30m6-14h29m6-15h29m6-14h30m7-14h28m7-15h32" stroke="#d8a266" stroke-width="6"/>
+<path d="M50 220h-10v91m12-91l333-39" stroke="#9caeaa" fill="none" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="464" y="145" width="376" height="170" rx="3" fill="#cfcfc3"/>
+<path d="M466 283l66-42v74h-66zM838 283l-67-42v74h67z" fill="#6c7d79"/>
+<rect x="554" y="177" width="194" height="84" fill="#3e4645"/>
+<path d="M601 177v84m49-84v84m49-84v84M554 196h194m-194 20h194m-194 20h194m-194 17h194m-188-75l45 16 47-13 48 16 41-15m-184 42l44 16 47-13 50 16 47-16" stroke="#908f80" stroke-width="2" fill="none"/>
+<rect x="526" y="162" width="20" height="40" rx="3" fill="#202728"/><rect x="757" y="162" width="19" height="40" rx="3" fill="#202728"/>
+<path d="M651 144v16" stroke="#28292a" stroke-width="3"/><rect x="637" y="156" width="30" height="15" rx="2" fill="#202728"/>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#e2e8dd"><text x="35" y="358">Hormigón escalonado y listones de madera.</text><text x="450" y="358">Celosía metálica, proyector y dos altavoces.</text><text x="35" y="398">No se indica la posición real de los huecos en planta ni se deduce el número de filas.</text></g>
+</svg>

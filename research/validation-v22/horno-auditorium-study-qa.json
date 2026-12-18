@@ -1,0 +1,76 @@
+[
+  {
+    "name": "Atlas clásico",
+    "link": true,
+    "photos": 3,
+    "archiveLinks": 7,
+    "openedPopup": false
+  },
+  {
+    "name": "Atlas progresivo",
+    "link": true,
+    "photos": 3,
+    "archiveLinks": 7,
+    "openedPopup": false
+  },
+  {
+    "name": "Simulador",
+    "link": true,
+    "photos": 3,
+    "archiveLinks": 7,
+    "openedPopup": true
+  },
+  {
+    "name": "Atlas ligero móvil",
+    "link": true,
+    "photos": 3,
+    "archiveLinks": 7,
+    "openedPopup": false
+  },
+  {
+    "name": "WebKit escritorio",
+    "views": 3,
+    "geometry": {
+      "shape": {
+        "rowsIllustrative": 8,
+        "frontBays": 4,
+        "sideOpenings": 2,
+        "georeferenced": false,
+        "measured": false,
+        "navigable": false
+      },
+      "slats": 8,
+      "openings": 2,
+      "leafBays": 4,
+      "projectors": 1,
+      "meshes": 167
+    },
+    "errors": 0
+  },
+  {
+    "name": "WebKit móvil emulado",
+    "views": 3,
+    "geometry": {
+      "shape": {
+        "rowsIllustrative": 8,
+        "frontBays": 4,
+        "sideOpenings": 2,
+        "georeferenced": false,
+        "measured": false,
+        "navigable": false
+      },
+      "slats": 8,
+      "openings": 2,
+      "leafBays": 4,
+      "projectors": 1,
+      "meshes": 167
+    },
+    "errors": 0
+  },
+  {
+    "name": "Alternativa sin WebGL",
+    "width": 880,
+    "canvas": false,
+    "errors": 0
+  }
+]

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pabellón audiovisual del Alto Horno n.º 2 · Saguntum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102527;color:#f5ead7;font:16px/1.53 system-ui}
+main{width:min(100%,74rem);margin:auto;padding:clamp(14px,4vw,36px)}h1{font-size:clamp(1.55rem,4vw,2.4rem);line-height:1.13;margin:6px 0}
+p{margin:.5rem 0;color:#d9e3db}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:#ebc895;font-size:.81rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:#f9ecd4;background:#1f3639;border:1px solid #718481;border-radius:6px;padding:.52rem .8rem}
+button[aria-pressed=true]{background:#e8c38b;color:#162721;border-color:#e8c38b}a{color:#f3d09d}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#scene{width:100%;height:clamp(260px,52vh,520px);background:#253738;border:1px solid #557270;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}.diagram{display:block;width:100%;max-width:760px;height:auto;margin-top:8px}.missing #scene,.missing .controls{display:none}
+</style>
+<main><div class="eyebrow">Saguntum · Puerto · Visita 22</div>
+<h1>El pabellón audiovisual por dentro</h1>
+<p>Tres encuadres de la sala que documentan la Fundació en 2023 y el Ayuntamiento en 2025. La reconstrucción conserva la disposición visible; no es una planta medida ni abre un acceso desde la maqueta.</p>
+<div class="controls" role="group" aria-label="Encuadres del estudio">
+<button type="button" data-view="front" aria-pressed="true" disabled>Desde las gradas</button>
+<button type="button" data-view="benches" aria-pressed="false" disabled>Gradas y bancos</button>
+<button type="button" data-view="cut" aria-pressed="false" disabled>Corte de la sala</button>
+</div>
+<div id="scene" role="img" aria-label="Vista virtual del testero, con celosía, dos puertas laterales, altavoces y proyector"></div>
+<p id="caption" aria-live="polite">El testero tiene una celosía de cuatro paños. Las dos puertas bajas flanquean el espacio frente a las gradas.</p>
+<details id="fallback" open><summary>Ver la lectura sin 3D</summary>
+<img class="diagram" src="./pabellon-audiovisual.svg" width="880" height="435" alt="Esquema sin escala: los bancos con listones suben por el graderío hasta el lado alto de la sala. Frente a los bancos hay un espacio bajo, dos puertas laterales, celosía y proyector.">
+</details>
+<p>La Fundació publica un aforo de 93 personas sentadas. El modelo sólo representa un tramo de bancos corridos: no inventaría las filas, los asientos individuales ni su separación real. Tampoco reconstruye lo que hay detrás de las puertas.</p>
+<p><a href="https://www.fundacioportdesagunt.com/wp-content/uploads/2023/08/Eventos-privados-Fundacio-Patrimoni-Industrial.pdf#page=5" target="_blank" rel="noopener noreferrer">Sala en la ficha de la Fundació (2023), p. 5</a> · <a href="https://aytosagunto.es/es/actualidad/2025-11-06-inaugurado-el-i-congreso-de-archivos-historicos-industriales-en-el-horno-alto-2-de-puerto-de-sagunto/" target="_blank" rel="noopener noreferrer">Gradas durante el congreso (Ayuntamiento, 2025)</a></p>
+</main><script type="module" src="./pabellon-audiovisual.js"></script>
+</html>
