@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "deltaM": 0.0035,
+  "identicalNativeWorker": true,
+  "native": {
+    "points": 155,
+    "excluded": 45,
+    "area": 5.428189193443018,
+    "originalBatches": 8,
+    "baseBatches": 116,
+    "newBatches": 117
+  },
+  "worker": {
+    "points": 155,
+    "excluded": 45,
+    "area": 5.428189193443018,
+    "originalBatches": 8,
+    "baseBatches": 140,
+    "newBatches": 141
+  }
+}

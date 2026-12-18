@@ -414,7 +414,7 @@
         }
       ],
       "lookFor": "Los bordes irregulares del refractario junto a los accesos y la pieza metálica nueva.",
-      "modelNote": "La posición y el perfil de los huecos se aproximan a partir del reportaje. Se diferencian de las bocas industriales de pequeño diámetro. Antes del puente, la rampa inclinada reproduce las cuatro juntas longitudinales que se distinguen a contraluz en la fotografía de Mariela Apollonio; su anchura en la maqueta es interpretativa.",
+      "modelNote": "La posición y el perfil de los huecos se aproximan a partir del reportaje. Se diferencian de las bocas industriales de pequeño diámetro. Antes del puente, la rampa inclinada reproduce las cuatro juntas longitudinales que se distinguen a contraluz en la fotografía de Mariela Apollonio; su anchura en la maqueta es interpretativa. Delante del vano que mira al pabellón se distingue un paño corto de adoquín, no una plataforma completamente adoquinada ni un peldaño nuevo en el recorrido.",
       "sourceIds": [
         "ha-boe2024",
         "ha-casa",
@@ -505,6 +505,11 @@
             "label": "Umbral, petos y cortina vistos de lado en 2025",
             "url": "https://www.traveler.es/articulos/en-el-interior-del-unico-alto-horno-de-espana-que-puede-visitarse-por-dentro",
             "note": "María Sanz · reportaje de octubre de 2025, fotografía de las toberas tomada en julio. Muestra un umbral de chapa y el solado exterior, en contraste con la perspectiva de frente de 2023. Enlace externo; no permite asignar esa solución a las tres bocas."
+          },
+          {
+            "label": "Adoquines junto a las toberas tras la restauración",
+            "url": "https://patrindustrialquitectonico.blogspot.com/2012/11/visita-al-horno-alto-de-puerto-de.html",
+            "note": "Diana Sánchez Mustieles documentó la visita de octubre de 2012 con Carmel Gradolí. La foto de la tobera y su pilar muestra las piezas rectangulares junto al vaso, pero no todo el anillo de la plataforma."
           }
         ]
       }

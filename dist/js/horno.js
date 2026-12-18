@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {emitHornoWorkDeckPavers,HORNO_WORK_DECK_PAVERS} from './horno-work-deck-pavers.js';
 
 // V22 · Alto Horno n.º 2.  Metric anchors: BOE-A-2024-9526.  Geometry is
 // registered to the architects' section and photographs, not a laser survey.
@@ -34,6 +35,7 @@ const MAT={
  rust:{color:'#916d4d',roughness:.84,metalness:.32,map:'rust'},
  copper:{color:'#80634a',roughness:.76,metalness:.52,map:'rust'},
  concrete:{color:'#b2b0a0',roughness:.97,metalness:0,map:'concrete'},
+ deckPaver:{color:HORNO_WORK_DECK_PAVERS.color,roughness:.98,metalness:0,map:'concrete'},
  refractory:{color:'#bb9b70',roughness:1,metalness:0,map:'brick'},
  carbon:{color:'#59554a',roughness:1,metalness:0,map:'slag'},
  liningbox:{color:'#a28d70',roughness:.95,metalness:.17,map:'rust'},
@@ -120,6 +122,7 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
  const stairAperture=[{x:5.68,z:-2.55},{x:7.08,z:-2.55},{x:7.08,z:2.55},{x:5.68,z:2.55}];
  for(const poly of[roundPoly(3.84,72),stairAperture]){const path=new THREE.Path();for(const [i,p]of [...poly].reverse().entries())i?path.lineTo(p.x,-p.z):path.moveTo(p.x,-p.z);path.closePath();workShape.holes.push(path);}
  const deckGeometry=new THREE.ExtrudeGeometry(workShape,{depth:.42,bevelEnabled:false});deckGeometry.rotateX(-PI/2);deckGeometry.translate(0,walkY-.42,0);b.geom(key('plataforma-trabajo','conjunto','concrete'),deckGeometry);deckGeometry.dispose();
+ emitHornoWorkDeckPavers(doorAngle,walkY,(vertices,tint)=>b.raw(key('plataforma-trabajo','conjunto','deckPaver'),vertices,tint));
  for(let i=0;i<12;i++){const a=i*TAU/12,x=Math.sin(a)*6.4,z=Math.cos(a)*6.4;b.box(key('soportes-base','conjunto','concrete'),x,walkY/2,z,.55,walkY,.55);b.box(key('placas-anclaje','conjunto','concrete'),x,.15,z,.85,.30,.85);}
  // Guardrails leave every visitor approach unobstructed.
  for(let i=0;i<72;i++){const a=i*TAU/72,c=(i+1)*TAU/72,mid=(a+c)/2;if(doorAngles.some((d,j)=>Math.abs(angleDelta(mid,d))<(j===0?.30:.2)))continue;const batch=Math.cos(mid)>0?fb:b;rail(batch,'barandilla-trabajo','conjunto',[Math.sin(a)*7.45,Math.cos(a)*7.45],[Math.sin(c)*7.45,Math.cos(c)*7.45],walkY,1.02,1.5);}

@@ -1348,14 +1348,24 @@
             "templo-aranegui-1991"
           ],
           "confidence": "disputed"
+        },
+        {
+          "text": "Delante del templo se excavó parte de una cisterna transversal distinta de las del norte y el sur del Foro. Civera registra 2,75 m de anchura y 4,21 m de profundidad, sin medir la longitud completa.",
+          "sourceIds": [
+            "civera-foro-2010-cisterna-templo",
+            "templo-aranegui-1991"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Observa los muros gruesos, los dos compartimentos conservados y la interrupción del lado oriental. El espacio transversal de la pronaos evita confundir la planta con tres habitaciones largas e iguales.",
-      "modelNote": "La maqueta sigue los restos dibujados en la figura 6 de Aranegui. La figura 7 es una restitución: su tercera cella y la fachada completa no se levantan. Las juntas de la hilada a la vista y los cantos desgastados ayudan a leer la fábrica en seco. No son un registro individual de las piedras. Se conservan la planta y las alturas aproximadas del modelo.",
+      "modelNote": "La maqueta sigue los restos dibujados en la figura 6 de Aranegui. La figura 7 es una restitución: su tercera cella y la fachada completa no se levantan. Las juntas de la hilada a la vista y los cantos desgastados ayudan a leer la fábrica en seco. No son un registro individual de las piedras. Se conservan la planta y las alturas aproximadas del modelo. La cisterna anterior al templo se explica con una sección de proporciones en la galería. No es un hueco abierto en el modelo; su fondo y su acceso actuales no están verificados.",
       "sourceIds": [
         "templo-aranegui-1991",
         "plan-director-2000",
-        "foto-ricsol-2022"
+        "foto-ricsol-2022",
+        "civera-foro-2010-cisterna-templo",
+        "civera-cisternas-2007"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1377,6 +1387,18 @@
             "alt": "Cimientos del templo republicano antes y después, con detalle de juntas y cantos de la hilada superior.",
             "caption": "Se ve el cambio de bloques repetidos a juntas irregulares en los muros conservados. La imagen no restituye el edificio, ni sitúa la cisterna que aparece delante en la planta del estudio.",
             "adaptation": "Lámina propia de las mallas del modelo, sin reproducir la planta ni las fotografías de archivo."
+          },
+          {
+            "src": "./assets/visitas/castle/fotos/templo-cisterna-davantera.webp",
+            "width": 1400,
+            "height": 850,
+            "kind": "diagram",
+            "author": "Saguntum · lectura de Aranegui y Civera",
+            "dateLabel": "Esquema a partir de las medidas publicadas en 2010",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita16-templo-cisterna-delantera.md",
+            "alt": "El templo y su depósito transversal en un esquema de relación. Al lado, dos cotas de 2,75 metros de ancho y 4,21 de profundidad.",
+            "caption": "La cisterna de delante del templo se distingue de las dos del Foro. Las dos medidas se muestran a la misma escala. No representan la longitud, el fondo conservado ni un acceso.",
+            "adaptation": "Lámina propia. La foto y la planta arqueológica se enlazan, no se reproducen."
           }
         ],
         "archiveLinks": [
@@ -1389,6 +1411,16 @@
             "label": "Planta de los restos conservados y cisterna delantera",
             "url": "https://revistas.um.es/car/article/download/68051/125201/526121#page=5",
             "note": "Aranegui, fig. 6, p. impresa 71. La fig. 7 de la página siguiente es una restitución, no otro levantamiento."
+          },
+          {
+            "label": "Ver la fotografía arqueológica de la cisterna delantera",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=13",
+            "note": "Civera, ARSE 41, p. 161. El vaso y su relleno en el momento documentado, no una foto de su estado actual."
+          },
+          {
+            "label": "Leer el ancho y la profundidad publicados",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/569_129-El-Forum-senatorial-44.pdf#page=5",
+            "note": "Civera, ARSE 44, p. 133. Longitud completa indeterminada."
           }
         ]
       }
@@ -6873,6 +6905,16 @@
     }
   ],
   "sources": [
+    {
+      "id": "civera-foro-2010-cisterna-templo",
+      "title": "La cisterna delante del templo · dos dimensiones documentadas",
+      "author": "Manuel Civera i Gómez",
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/569_129-El-Forum-senatorial-44.pdf#page=5",
+      "type": "investigación arqueológica",
+      "year": 2010,
+      "locator": "El Forum Senatorial, ARSE 44, p. impresa 133",
+      "note": "Describe un vaso de 2,75 m de anchura y 4,21 m de profundidad. No mide la longitud completa ni documenta la rasante y la entrada actuales."
+    },
     {
       "id": "icv-conejera-saliente-2015",
       "title": "Saliente noreste de Conejera · ortofoto ICV/PNOA de 2015",

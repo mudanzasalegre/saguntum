@@ -1,0 +1,12 @@
+# Alto Horno n.º 2 · paño de adoquín junto al crisol
+
+**Visita 22, parada Acceso.** La parte fotografiada de la plataforma cambia del gris continuo a piezas rectangulares, ocres y de tonos desiguales. Es un paño interpretativo de unos **5,43 m² de piezas**, circunscrito al frente que mira al pabellón. No representa una medición de lo construido ni se copia al resto de la plataforma. El forjado original, los dos huecos, las circulaciones y el empalme con el puente no se recortan ni se mueven. No se coloca un escalón nuevo.
+
+- [Visita de octubre de 2012, fotos de Diana Sánchez Mustieles](https://patrindustrialquitectonico.blogspot.com/2012/11/visita-al-horno-alto-de-puerto-de.html): la foto de la tobera y su pilar muestra las piezas rectangulares, de color y desgaste variables, en el entorno inmediato del vaso. No muestra la extensión total del solado.
+- [Puerta, 2 de junio de 2023](https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_36.jpg) · [Encuadre de María Sanz, julio de 2025](https://www.traveler.es/articulos/en-el-interior-del-unico-alto-horno-de-espana-que-puede-visitarse-por-dentro): se ve el mismo tipo de superficie en el lado de los petos de chapa. La galería distingue al menos un umbral con dos petos y malla; no se asigna a las tres bocas por semejanza.
+- [Encuadre exterior municipal del 6 de noviembre de 2025](https://aytosagunto.es/media/2zfhu25f/img_2876_c.jpg?height=566.6666666666666&width=850): el tapapiqueras, una boca con malla, la escalera diagonal y el cuerpo de recepción coinciden en la foto. Sugiere el sector del pabellón, no una coordenada o una cota verificada del peldaño. Ninguna de estas fotos se usa como textura.
+- La [memoria modificada de 2008, p. 13](https://www.contrastapips.com/IHACM/IBP/Port/Memoria%20rehab%20AHn2.pdf#page=13) diferencia la impermeabilización y formación de pendientes en plataforma de los canales de colada y escoria, reconstruidos con chapa. No es un plano acotado del reparto de pavimentos: sigue pendiente localizar la hoja 3.3 de plataforma de trabajo o verificar directamente sus límites y pendientes.
+
+Prueba en los dos motores: 155 piezas apoyadas sobre el forjado existente, 45 rayos desocupados fuera del paño y ocho lotes originales de geometría sin cambios. La capa de acabado añade un solo lote a 3,5 mm de la superficie digital para evitar el solapamiento, sin cambiar la cota del forjado ni las puertas ni la navegación. No se interpreta ese espesor como el de la obra.
+
+[Comparación con cámara fija](visita22-alto-horno-plataforma-adoquin-visores.webp).
