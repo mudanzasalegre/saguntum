@@ -26,3 +26,13 @@ En primer término se ve el vallado que rodea los restos y el panel n.º 9. El [
 El [Plan Director de enero de 2001, documento 3, hojas 10–12 (PDF 228–230)](https://www.sagunto.es/media/b1qd4rn2/plan-director-del-castillo_-web.pdf#page=228) presenta una imagen de la ladera para estudiar un futuro acceso mixto a San Fernando, a unos 140 m de cota. Deja por decidir cómo cruzar el muro y plantea por separado un ascensor en la torre del siglo XIX de Ciudadela. No es el plano de ejecución de la obra de 2002–2006, no sitúa escaleras bajo B y no justifica dibujar un ascensor o abrir la reja en los visores.
 
 Se conserva el [contorno exterior afinado de B](visita16-san-fernando-cubierta-contorno.md). Las fotos se enlazan, sin incorporarlas al repositorio. No se cambia el modelo, la navegación ni el Site.
+
+## La rasante junto a A en los retornos de 2015
+
+![Ventana junto al vano occidental y retornos de 2015 comparados con las dos muestras de terreno](visita16-san-fernando-lado-a-rasante.webp)
+
+Se contrastó una ventana de **4,8 × 5,6 m** al oeste del lienzo (E 733171,70–733176,50 / N 4395304,50–4395310,10, EPSG:25830), no un contorno de obra. En la [nube original ICV 2015, tesela 732-4396](https://descargas.icv.gva.es/dcd/03_mde/01_lidar/2015_PVAL_0005/01_Nube/01_25830_05_CP_03_IRG_13_LAZ/030101_2015PVAL0005_25830_CP_IRG_732-4396.laz) hay **38 retornos**: 14 de terreno (137,95–139,06 m, mediana 138,76 m) y 24 clasificados como vegetación baja o media. Los ecos altos no forman una superficie horizontal inequívoca. Tampoco una clase del fichero identifica por sí sola el material fotografiado.
+
+Frente a los 14 retornos de terreno, el RMS es de **0,21 m** en la malla local ensayada del Atlas y **0,15 m** en la rasante analítica compartida, no en la malla final del Simulador. Es un contraste de coherencia con el terreno modelado, no un levantamiento independiente ni la cota del umbral. La [tabla de puntos y cotas](visita16-san-fernando-lado-a-rasante.csv) permite repetirlo. La [ortofoto ICV 2025 de 15 cm](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion) se usa como mapa, no como textura. ICV / PNOA / SCNE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+La mancha junto al vano se lee con bordes más claros en el [PNOA 2006 y 2015](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) que en ICV 2025; el arbusto y la sombra impiden reconocer el mismo perímetro. Entre las dos fotos del elemento azul y el LiDAR no se puede fijar una superficie elevada que deba añadirse hoy. Se mantiene la rasante, sin cerrar la duda sobre el material o el interior.
