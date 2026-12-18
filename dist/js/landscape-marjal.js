@@ -81,7 +81,111 @@ function senillarTower(b,f,base,heightAt){
   for(const [u,v]of[[a,e],[e,d],[d,c]])face(u,v,under(v),under(u),.81);
  }
 }
+function fotgesHide(b,f,h){
+ // The footprint and the long roofline are visible in ICV 2025. The
+ // boarding and approximate aperture sizes are from exterior field photos.
+ const halfW=2.76,halfD=1.30,floor=h-.30,high=floor+2.35,low=floor+1.93;
+ const doorX=1.13,doorPost=halfW-.14;
+ const beam=(a,c,section=.12,tint=.89)=>squareTimber(b,f,'woodDark',a,c,section,tint);
+ f.box(b,'stone',0,floor-.085,.18,2*halfW+.21,.17,2*halfD+.72,.90);
+ const wall=(w,z0,z1,x0,x1,y0,y1)=>{
+  const n=Math.ceil((y1-y0)/.17);
+  for(let k=0;k<n;k++){
+   const yy=y0+(y1-y0)*(k+.5)/n;
+   const tint=.88+.16*Math.sin(k*2.7+w)*.5+.05*Math.sin(k*.71-w);
+   f.box(b,'wood', (x0+x1)/2,yy,(z0+z1)/2,Math.max(.075,Math.abs(x1-x0)),(y1-y0)/n-.006,Math.max(.075,Math.abs(z1-z0)),tint);
+  }
+ };
+ // Two solid front bays and the recessed, open entry on the northeast end.
+ wall(0,halfD,halfD,-halfW,doorX,floor,high);
+ for(const x of[-halfW,(-halfW+doorX)/2,doorX,doorPost,halfW])beam([x,floor,halfD],[x,high,halfD],.128);
+ beam([-halfW,high,halfD],[halfW,high,halfD],.14);
+ beam([doorX,floor+1.88,halfD],[doorX+.30,high-.04,halfD],.085);
+ beam([doorPost,floor+1.88,halfD],[doorPost-.30,high-.04,halfD],.085);
+ // The rear viewing slit is kept as a single opening; the exact internal
+ // subdivisions have not been surveyed. The side panels remain timber.
+ wall(1,-halfD,-halfD,-halfW,halfW,floor,floor+1.03);
+ wall(2,-halfD,-halfD,-halfW,halfW,floor+1.44,low);
+ for(const x of[-halfW,0,halfW])beam([x,floor,-halfD],[x,low,-halfD],.11);
+ for(const x of[-halfW,halfW]){
+  wall(3,-halfD,halfD,x,x,floor,low);
+  const a=f.p(x,low,-halfD),c=f.p(x,low,halfD),d=f.p(x,high,halfD);
+  b.raw('wood',[...a,...c,...d],.87);
+ }
+ const ext=1.5,rx=3.15,slope=(high-low)/(2*halfD),roofRear=low+.095-(ext-halfD)*slope,roofFront=high+.095+(ext-halfD)*slope;
+ const a=f.p(-rx,roofRear,-ext),c=f.p(-rx,roofFront,ext),d=f.p(rx,roofFront,ext),e=f.p(rx,roofRear,-ext),under=v=>[v[0],v[1]-.08,v[2]];
+ quad(b,'woodRoof',a,c,d,e,.93);quad(b,'woodRoof',under(e),under(d),under(c),under(a),.73);
+ for(const [u,v]of[[a,c],[c,d],[d,e],[e,a]])quad(b,'woodRoof',u,v,under(v),under(u),.81);
+ for(let x=-2.64;x<2.8;x+=.57)beam([x,low-.04,-ext],[x,high-.04,ext],.075);
+ const fence=(a,c)=>{
+  for(const yy of[floor+.16,floor+1.43])beam([a,yy,halfD+.02],[c,yy,halfD+.02],.085);
+  f.box(b,'reed', (a+c)/2,floor+.79,halfD+.02,c-a,1.49,.05,1.01);
+  for(let x=a+.06,i=0;x<c;x+=.11,i++)f.box(b,'reed',x,floor+.79,halfD+.055,.014,1.46,.021,1.04+.15*Math.sin(i*2.1));
+ };
+ fence(-halfW-2.44,-halfW);fence(halfW,halfW+1.83);
+ f.box(b,'panel',-halfW-1.42,floor+.99,halfD+.085,.72,.56,.035,1);
+ f.box(b,'wood',1.80,floor+.46,-halfD+.32,1.50,.095,.34,.80);
+}
+function eraShelter(b,f,heightAt){
+ // The rebuilding appears in the 2025 orthophoto and in a dated exterior
+ // photo. The roof footprint is measurable, not the vertical dimensions.
+ const halfW=1.88,halfD=.98,roofW=2.15,roofD=1.10,stairX=.86,stairHalf=.46;
+ const beam=(a,c,section=.115,tint=.88)=>squareTimber(b,f,'woodDark',a,c,section,tint);
+ const foot=(x,z)=>{const p=f.point(x,z);return heightAt(p.x,p.z)-.04;};
+ const floor=foot(0,0)+1.19,front=floor+2.06,back=floor+1.74;
+ deck(b,f,floor,2*halfW,2*halfD);
+ for(const x of[-halfW,halfW])for(const z of[-halfD,halfD])beam([x,foot(x,z),z],[x,z<0?front:back,z],.16);
+ beam([-halfW,foot(-halfW,-halfD)+.09,-halfD],[halfW,floor-.13,-halfD],.095);
+ beam([halfW,foot(halfW,-halfD)+.09,-halfD],[-halfW,floor-.13,-halfD],.095);
+ beam([0,floor-.12,-halfD],[0,front,-halfD],.13);
+ beam([0,floor,halfD],[0,back,halfD],.10);
+ const boarding=(x0,x1,z0,z1,a,c,key='wood')=>{
+  const n=Math.ceil((c-a)/.145);
+  for(let i=0;i<n;i++)f.box(b,key,(x0+x1)/2,a+(c-a)*(i+.5)/n,(z0+z1)/2,Math.max(.07,x1-x0),(c-a)/n-.006,Math.max(.07,z1-z0),.82+.19*Math.sin(i*1.6)*.41);
+ };
+ // A long rear slit and two shorter side slots. Keep the entrance front open.
+ boarding(-halfW,halfW,halfD,halfD,floor,floor+.82);
+ boarding(-halfW,halfW,halfD,halfD,floor+1.23,back);
+ for(const x of[-halfW,halfW]){
+  boarding(x,x,-halfD,halfD,floor,floor+.82);
+  boarding(x,x,-halfD,halfD,floor+1.22,back);
+  boarding(x,x,-halfD,-.08,floor+.82,floor+1.22);
+  boarding(x,x,.42,halfD,floor+.82,floor+1.22);
+  b.raw('wood',[...f.p(x,back,-halfD),...f.p(x,back,halfD),...f.p(x,front,-halfD)],.83);
+ }
+ for(const [a,c]of[[-halfW,stairX-stairHalf],[stairX+stairHalf,halfW]]){
+  for(const yy of[floor+.16,floor+.38,floor+.62,floor+.84])beam([a,yy,-halfD],[c,yy,-halfD],.09,.92);
+ }
+ const stairTip=-2.78,landing=foot(stairX,stairTip)+.04,n=7;
+ for(let i=0;i<n;i++){
+  const z=-halfD+(stairTip+halfD)*(i+.5)/n;
+  f.box(b,'wood',stairX,floor+(landing-floor)*(i+1)/n-.04,z,stairHalf*2,.08,(-stairTip-halfD)/n-.013,.90);
+ }
+ for(const x of[stairX-stairHalf,stairX+stairHalf]){
+  beam([x,floor-.1,-halfD],[x,landing-.1,stairTip]);
+  beam([x,floor+.92,-halfD],[x,landing+.92,stairTip],.084);
+  beam([x,landing-.03,stairTip],[x,landing+.94,stairTip],.09);
+ }
+ for(let x=-halfW;x<=halfW+.001;x+=halfW/2)beam([x,front,-roofD],[x,back,roofD],.082);
+ const a=f.p(-roofW,front+.075,-roofD),c=f.p(-roofW,back+.075,roofD),d=f.p(roofW,back+.075,roofD),e=f.p(roofW,front+.075,-roofD),under=v=>[v[0],v[1]-.075,v[2]];
+ quad(b,'woodRoof',a,c,d,e,.94);quad(b,'woodRoof',under(e),under(d),under(c),under(a),.73);
+ for(const [u,v]of[[a,c],[c,d],[d,e],[e,a]])quad(b,'woodRoof',u,v,under(v),under(u),.81);
+ // The low interpretation panel on the gravel apron is exterior, not a gate.
+ const infoX=-2.92,infoZ=-1.24,infoBase=foot(infoX,infoZ);
+ for(const x of[infoX-.43,infoX+.43])beam([x,infoBase,infoZ],[x,infoBase+1.65,infoZ],.09);
+ f.box(b,'panel',infoX,infoBase+1.18,infoZ-.04,.99,.73,.041,.98);
+}
 function timberPlatform(b,item,project,heightAt,walkLevels){const p=project(...item.coordinate),yaw=item.bearing*Math.PI/180,f=frame(p.x,p.z,yaw),base=walkLevels.get(item.id)??heightAt(p.x,p.z)+.46,ground=heightAt;
+ if(item.type==='era-shelter'){
+  // Retain the published stop; the roof centre is independently registered
+  // just east/south of its OSM point, on the edge of the gravel apron.
+  eraShelter(b,frame(p.x+1.45,p.z+.67,yaw),heightAt);
+  return{point:new THREE.Vector3(p.x,base+.9,p.z),ground:base};
+ }
+ if(item.type==='fotges-hide'){
+  fotgesHide(b,f,base);
+  return{point:new THREE.Vector3(p.x,base+.9,p.z),ground:base};
+ }
  if(item.type==='senillar-tower'){
   senillarTower(b,f,base,heightAt);
   return{point:new THREE.Vector3(p.x,base+.9,p.z),ground:base};
@@ -174,7 +278,7 @@ export function createMarshLandscape({heightAt,project,records,data}){
  for(const walk of Object.values(walks))for(let i=1;i<walk.coordinates.length;i++){const a=walk.coordinates[i-1],c=walk.coordinates[i],len=Math.hypot(c.x-a.x,c.z-a.z),nx=-(c.z-a.z)/len,nz=(c.x-a.x)/len;for(let d=1;d<len;d+=2.9)for(const side of[-1,1])for(const distance of[3.1,5.8,9.4]){const x=a.x+(c.x-a.x)*d/len+nx*side*(distance+rnd()),z=a.z+(c.z-a.z)*d/len+nz*side*(distance+rnd());if(clear(x,z))add(inside(saladar,x,z)?'salt':'reed',x,z,.65);}}
  for(const type of['reed','cattail','rush','salt'])vegetation.add(meshInstances(template(type),points[type],type==='reed'?'Carrizal':type==='cattail'?'Eneas de las orillas':type==='rush'?'Juncos y pradera húmeda':'Matorral de saladar'));
  const center=project(...record.coordinate),ceacv=project(...s.ceacv.coordinate),walk=walks['164647482'],near=walk.coordinates[Math.min(5,walk.coordinates.length-2)],toward=walk.coordinates[Math.min(6,walk.coordinates.length-1)],lookAhead=walk.coordinates[Math.min(7,walk.coordinates.length-1)],sal=project(-.25375,39.62395);
- const focuses={estany:{label:'L’Estany y su observatorio',point:obs.estany.point,offset:[24,14,27],note:'Plataforma de madera sobre el borde de la laguna. La carpintería y las alturas menores son aproximadas.'},pasarela:{label:'Pasarela · a baja altura',point:new THREE.Vector3(lookAhead.x,walk.base+1.0,lookAhead.z),position:new THREE.Vector3(near.x+(toward.x-near.x)*.381,walk.base+1.65,near.z+(toward.z-near.z)*.381),target:new THREE.Vector3(lookAhead.x,walk.base+1.0,lookAhead.z),note:'En la curva del saladar se ven tablones y listones bajos, no barandillas altas. La visita virtual no confirma el estado ni la apertura de la pasarela.'},saladar:{label:'El saladar',point:new THREE.Vector3(sal.x,heightAt(sal.x,sal.z)+.45,sal.z),offset:[90,60,65],note:'Vegetación baja y tolerante a la sal. La distribución de las plantas es ilustrativa, apoyada en las comunidades documentadas.'},senillar:{label:'Observatori del Senillar',point:obs.senillar.point,offset:[25,16,28],note:'Atalaya de madera con escalera lateral y cubierta a dos aguas. Las alturas y las medidas menores son aproximadas.'},panoramica:{label:'Mirador panorámico',point:new THREE.Vector3(pan.x,panBase+1.5,pan.z),offset:[320,250,300],note:'Una vista amplia para leer la relación entre lagunas, carrizal, costa y paisaje agrícola.'},fotges:{label:'Observatori de les Fotges',point:obs.fotges.point,offset:[24,14,25]},era:{label:'Observatori de l’Era',point:obs.era.point,offset:[24,15,24]},ceacv:{label:'Alqueria dels Frares',point:new THREE.Vector3(ceacv.x,heightAt(ceacv.x,ceacv.z)+3,ceacv.z),offset:[82,55,85],note:'Sede del CEACV. La edificación de contexto conserva su huella; alzados y detalles son aproximados.'}};
+ const focuses={estany:{label:'L’Estany y su observatorio',point:obs.estany.point,offset:[24,14,27],note:'Plataforma de madera sobre el borde de la laguna. La carpintería y las alturas menores son aproximadas.'},pasarela:{label:'Pasarela · a baja altura',point:new THREE.Vector3(lookAhead.x,walk.base+1.0,lookAhead.z),position:new THREE.Vector3(near.x+(toward.x-near.x)*.381,walk.base+1.65,near.z+(toward.z-near.z)*.381),target:new THREE.Vector3(lookAhead.x,walk.base+1.0,lookAhead.z),note:'En la curva del saladar se ven tablones y listones bajos, no barandillas altas. La visita virtual no confirma el estado ni la apertura de la pasarela.'},saladar:{label:'El saladar',point:new THREE.Vector3(sal.x,heightAt(sal.x,sal.z)+.45,sal.z),offset:[90,60,65],note:'Vegetación baja y tolerante a la sal. La distribución de las plantas es ilustrativa, apoyada en las comunidades documentadas.'},senillar:{label:'Observatori del Senillar',point:obs.senillar.point,offset:[25,16,28],note:'Atalaya de madera con escalera lateral y cubierta a dos aguas. Las alturas y las medidas menores son aproximadas.'},panoramica:{label:'Mirador panorámico',point:new THREE.Vector3(pan.x,panBase+1.5,pan.z),offset:[320,250,300],note:'Una vista amplia para leer la relación entre lagunas, carrizal, costa y paisaje agrícola.'},fotges:{label:'Observatori de les Fotges',point:obs.fotges.point,offset:[24,14,25],note:'Caseta de observación de madera con cubierta de un faldón, entrada lateral en el frente y pantallas de cañizo. Las alturas y el reparto interior son aproximados.'},era:{label:'Observatori de l’Era',point:obs.era.point,offset:[24,15,24],note:'Caseta elevada de madera junto a la explanada, con cubierta de un faldón, ranuras para observar aves y escalera frontal. Alturas aproximadas.'},ceacv:{label:'Alqueria dels Frares',point:new THREE.Vector3(ceacv.x,heightAt(ceacv.x,ceacv.z)+3,ceacv.z),offset:[82,55,85],note:'Sede del CEACV. La edificación de contexto conserva su huella; alzados y detalles son aproximados.'}};
  let triangles=0,meshes=0;group.traverse(o=>{if(!o.isMesh)return;meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);});
  const site={id:record.id,group,currentGroup,vegetation,point:new THREE.Vector3(center.x,heightAt(center.x,center.z)+1,center.z),views:{offset:[1500,1700,1450],closeOffset:[450,350,500]},focuses,patches:[],exclusions:[],excludedRoadIds:s.boardwalks.map(x=>x.id),stats:{meshes,triangles,plantClumps:Object.fromEntries(Object.entries(points).map(([k,v])=>[k,v.length])),boardwalkLengthM:Object.values(walks).reduce((a,v)=>a+v.length,0),mappedObservatories:s.observatories.length,waterPolygonsForVegetationMask:water.length,rejectedWaterPoints:blockedWater,rejectedRoadPoints:blockedRoad,rejectedBuildingPoints:blockedBuilding,interpretation:'Plant distributions and minor architecture are interpretative; no live wildlife observations.'}};
  return{group,sites:{[record.id]:site}};

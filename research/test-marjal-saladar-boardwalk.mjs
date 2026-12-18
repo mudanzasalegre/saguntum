@@ -56,7 +56,7 @@ const heightAt=createHeightSampler(dem);
 const makeAtlas=records=>createLandscapeHeritage('marjal',{heightAt,project:atlasProject,records,data}).sites[id];
 const baseline=makeAtlas(baselineRecords),candidate=makeAtlas(records);
 const findWood=group=>group.getObjectByName(woodPrefix);
-const meshTriangles=(group,filter=()=>true)=>findWood(group).children.flatMap(mesh=>{
+const meshTriangles=(group,filter=()=>true)=>[...findWood(group).children].sort((a,b)=>a.name.localeCompare(b.name)).flatMap(mesh=>{
  const p=mesh.geometry.attributes.position.array,tri=[];
  for(let j=0;j<p.length;j+=9){
   const points=[...p.subarray(j,j+9)];
@@ -107,9 +107,10 @@ assert.deepEqual(candidate.focuses.senillar.point.toArray(),towerBaseline.focuse
 assert.deepEqual(candidate.focuses.senillar.offset,towerBaseline.focuses.senillar.offset);
 const awayFromTower=t=>[0,3,6].every(i=>Math.hypot(t[i]-towerP.x,t[i+2]-towerP.z)>6);
 assert.equal(hash(meshTriangles(candidate.group,awayFromTower)),hash(meshTriangles(towerBaseline.group,awayFromTower)));
-const roof=meshTriangles(candidate.group,(_t,name)=>name.endsWith(' · woodRoof'));
+const nearTowerRoof=(t,name)=>name.endsWith(' · woodRoof')&&!awayFromTower(t);
+const roof=meshTriangles(candidate.group,nearTowerRoof);
 assert.equal(roof.length,20);
-assert.equal(meshTriangles(towerBaseline.group,(_t,name)=>name.endsWith(' · woodRoof')).length,0);
+assert.equal(meshTriangles(towerBaseline.group,nearTowerRoof).length,0);
 const range=values=>Math.max(...values)-Math.min(...values);
 const roofAxis=[[],[]];
 for(const {points} of roof)for(let i=0;i<9;i+=3){
@@ -128,6 +129,62 @@ for(let i=0;i<10;i++){
  stairHeights.push(hit.point.y);
 }
 assert.ok(stairHeights.every((y,i)=>i===0||y<stairHeights[i-1]-.12));
+const fotges=record.survey.observatories.find(o=>o.id==='fotges'),hideP=atlasProject(...fotges.coordinate),hideYaw=fotges.bearing*Math.PI/180;
+const hideTerrain=heightAt(hideP.x,hideP.z),hideBaselineRecords=structuredClone(records);
+Object.assign(hideBaselineRecords[id].survey.observatories.find(o=>o.id==='fotges'),{type:'platform',bearing:35});
+const hideBaseline=makeAtlas(hideBaselineRecords);
+assert.equal(fotges.type,'fotges-hide');
+assert.deepEqual(candidate.focuses.fotges.point.toArray(),hideBaseline.focuses.fotges.point.toArray());
+assert.deepEqual(candidate.focuses.fotges.offset,hideBaseline.focuses.fotges.offset);
+const awayFromHide=t=>[0,3,6].every(i=>Math.hypot(t[i]-hideP.x,t[i+2]-hideP.z)>6);
+assert.equal(hash(meshTriangles(candidate.group,awayFromHide)),hash(meshTriangles(hideBaseline.group,awayFromHide)));
+const nearHideRoof=(t,name)=>name.endsWith(' · woodRoof')&&!awayFromHide(t);
+const hideRoof=meshTriangles(candidate.group,nearHideRoof);
+assert.equal(hideRoof.length,12);
+assert.equal(meshTriangles(hideBaseline.group,nearHideRoof).length,0);
+const hideAxes=[[],[]];
+for(const {points} of hideRoof)for(let i=0;i<9;i+=3){
+ const dx=points[i]-hideP.x,dz=points[i+2]-hideP.z;
+ hideAxes[0].push(dx*Math.cos(hideYaw)-dz*Math.sin(hideYaw));
+ hideAxes[1].push(dx*Math.sin(hideYaw)+dz*Math.cos(hideYaw));
+}
+close(range(hideAxes[0]),6.30);close(range(hideAxes[1]),3);
+const entranceProbe=x=>{
+ const front=3.45,start=new THREE.Vector3(hideP.x+x*Math.cos(hideYaw)+front*Math.sin(hideYaw),hideTerrain+.76,hideP.z-x*Math.sin(hideYaw)+front*Math.cos(hideYaw));
+ const ray=new THREE.Raycaster(start,new THREE.Vector3(-Math.sin(hideYaw),0,-Math.cos(hideYaw)));
+ return ray.intersectObjects(findWood(candidate.group).children).at(0)?.distance;
+};
+assert.ok(entranceProbe(1.95)>4.6,'La entrada debe quedar hueca en el extremo NE');
+assert.ok(entranceProbe(-1.85)<2.25,'Los dos paños contiguos deben conservar el cerramiento');
+const era=record.survey.observatories.find(o=>o.id==='era'),eraAnchor=atlasProject(...era.coordinate),eraP={x:eraAnchor.x+1.45,z:eraAnchor.z+.67},eraYaw=era.bearing*Math.PI/180;
+const eraTerrain=heightAt(eraP.x,eraP.z),eraBaselineRecords=structuredClone(records);
+Object.assign(eraBaselineRecords[id].survey.observatories.find(o=>o.id==='era'),{type:'hide',bearing:95});
+const eraBaseline=makeAtlas(eraBaselineRecords);
+assert.equal(era.type,'era-shelter');
+assert.deepEqual(candidate.focuses.era.point.toArray(),eraBaseline.focuses.era.point.toArray());
+assert.deepEqual(candidate.focuses.era.offset,eraBaseline.focuses.era.offset);
+const awayFromEra=t=>[0,3,6].every(i=>Math.hypot(t[i]-eraP.x,t[i+2]-eraP.z)>6);
+assert.equal(hash(meshTriangles(candidate.group,awayFromEra)),hash(meshTriangles(eraBaseline.group,awayFromEra)));
+const nearEraRoof=(t,name)=>name.endsWith(' · woodRoof')&&!awayFromEra(t);
+const eraRoof=meshTriangles(candidate.group,nearEraRoof);
+assert.equal(eraRoof.length,12);
+assert.equal(meshTriangles(eraBaseline.group,nearEraRoof).length,0);
+const eraAxes=[[],[]];
+for(const {points} of eraRoof)for(let i=0;i<9;i+=3){
+ const dx=points[i]-eraP.x,dz=points[i+2]-eraP.z;
+ eraAxes[0].push(dx*Math.cos(eraYaw)-dz*Math.sin(eraYaw));
+ eraAxes[1].push(dx*Math.sin(eraYaw)+dz*Math.cos(eraYaw));
+}
+close(range(eraAxes[0]),4.3);close(range(eraAxes[1]),2.2);
+const eraStairs=[];
+for(let i=0;i<7;i++){
+ const dx=.86,dz=-.98-1.80*(i+.5)/7;
+ const start=new THREE.Vector3(eraP.x+dx*Math.cos(eraYaw)+dz*Math.sin(eraYaw),eraTerrain+1.35,eraP.z-dx*Math.sin(eraYaw)+dz*Math.cos(eraYaw));
+ const hit=new THREE.Raycaster(start,new THREE.Vector3(0,-1,0)).intersectObjects(findWood(candidate.group).children).at(0);
+ assert.ok(hit,`Peldaño frontal ${i+1} sin encuentro`);
+ eraStairs.push(hit.point.y);
+}
+assert.ok(eraStairs.every((y,i)=>i===0||y<eraStairs[i-1]-.10));
 const simInventory=await loadHeritageCatalog(project);
 assert.equal(simInventory.issues.length,0);
 assert.equal(simInventory.places.find(place=>place.id===id).href,'#marjal-moros');
@@ -161,16 +218,20 @@ console.log(`Atlas y Simulador nativo: curva ${oldMargin.toFixed(2)} → ${newMa
 console.log('Tablero, carpintería fuera de la curva, vegetación, cámara y 8 paradas conservados. Digest Simulador nativo:',nativeDigest);
 
 const senillarOption=process.argv.indexOf('--comparison-senillar'),towerFigure=senillarOption!==-1;
-const option=towerFigure?senillarOption:process.argv.indexOf('--comparison');
+const fotgesOption=process.argv.indexOf('--comparison-fotges'),hideFigure=fotgesOption!==-1;
+const eraOption=process.argv.indexOf('--comparison-era'),eraFigure=eraOption!==-1,buildingFigure=towerFigure||hideFigure||eraFigure;
+const option=eraFigure?eraOption:hideFigure?fotgesOption:towerFigure?senillarOption:process.argv.indexOf('--comparison');
 if(option!==-1){
  const dest=process.argv[option+1];assert.ok(dest);
  // Render the actual source geometry as a CPU-only axonometric comparison.
  // No real photos, water materials or background are copied into this figure.
- const aim=towerFigure?towerP:p[5],camera=new THREE.OrthographicCamera(...(towerFigure?[-7,7,2.85,-2.85]:[-12,12,4.7,-4.7]),.1,120);
- if(towerFigure){camera.position.set(aim.x-4.6,towerTerrain+5.9,aim.z+8.8);camera.lookAt(aim.x+.4,towerTerrain+2.28,aim.z+.4);}
+ const aim=eraFigure?eraP:hideFigure?hideP:towerFigure?towerP:p[5],camera=new THREE.OrthographicCamera(...(buildingFigure?[-7,7,2.85,-2.85]:[-12,12,4.7,-4.7]),.1,120);
+ if(eraFigure){camera.position.set(aim.x-8,eraTerrain+3.40,aim.z-8);camera.lookAt(aim.x-.25,eraTerrain+1.65,aim.z-.35);}
+ else if(hideFigure){camera.position.set(aim.x+8,hideTerrain+3.1,aim.z+10);camera.lookAt(aim.x,hideTerrain+1.35,aim.z);}
+ else if(towerFigure){camera.position.set(aim.x-4.6,towerTerrain+5.9,aim.z+8.8);camera.lookAt(aim.x+.4,towerTerrain+2.28,aim.z+.4);}
  else{camera.position.set(aim.x-11,b+7.5,aim.z+16);camera.lookAt(aim.x,b,aim.z);}
  camera.updateMatrixWorld();
- const colors={wood:[184,151,108],woodDark:[124,100,73],woodRoof:[182,120,88],panel:[237,211,145],fastener:[72,70,65]};
+ const colors={wood:[184,151,108],woodDark:[124,100,73],woodRoof:[182,120,88],panel:[237,211,145],fastener:[72,70,65],reed:[193,168,112],stone:[161,151,134]};
  const width=594,height=241;
  const pngChunk=(type,bytes)=>{
   const name=Buffer.from(type),head=Buffer.alloc(4),tail=Buffer.alloc(4);
@@ -187,7 +248,7 @@ if(option!==-1){
  };
  const axo=(group,left)=>{
   const pixels=Buffer.alloc(height*(4*width+1)),depth=new Float64Array(width*height).fill(Infinity);
-  const selected=meshTriangles(group,t=>[0,3,6].some(i=>Math.hypot(t[i]-aim.x,t[i+2]-aim.z)<(towerFigure?7:23)));
+  const selected=meshTriangles(group,t=>[0,3,6].some(i=>Math.hypot(t[i]-aim.x,t[i+2]-aim.z)<(buildingFigure?7:23)));
   for(const {key,points} of selected){
    if(!(key in colors))continue;
    const source=[0,3,6].map(i=>new THREE.Vector3(...points.slice(i,i+3)));
@@ -197,7 +258,7 @@ if(option!==-1){
    const y0=Math.max(0,Math.floor(Math.min(a.y,c.y,d.y))),y1=Math.min(height-1,Math.ceil(Math.max(a.y,c.y,d.y)));
    const x0=Math.max(0,Math.floor(Math.min(a.x,c.x,d.x))),x1=Math.min(width-1,Math.ceil(Math.max(a.x,c.x,d.x)));
    const yMax=Math.max(...ys(points)),yMin=Math.min(...ys(points));
-   const color=towerFigure?colors[key]:yMax>b+.4?[222,166,110]:yMax>b+.10&&yMin>=b-1e-5?[231,191,131]:colors[key];
+   const color=buildingFigure?colors[key]:yMax>b+.4?[222,166,110]:yMax>b+.10&&yMin>=b-1e-5?[231,191,131]:colors[key];
    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
     const w1=cross(c,d,x+.5,y+.5)/area,w2=cross(d,a,x+.5,y+.5)/area,w3=1-w1-w2;
     if(Math.min(w1,w2,w3)<0)continue;
@@ -214,10 +275,10 @@ if(option!==-1){
   return `<image x="${left}" y="111" width="${width}" height="${height}" xlink:href="data:image/png;base64,${png.toString('base64')}"/>`;
  };
  const label='font-family="system-ui,sans-serif"';
- const name=towerFigure?'Observatori del Senillar':'Pasarela del saladar',oldTitle=towerFigure?'ANTES · PLATAFORMA GENÉRICA':'ANTES · BARANDILLA GENÉRICA',newTitle=towerFigure?'AJUSTE · TORRE Y ESCALERA LATERAL':'AJUSTE · LISTONES BAJOS';
- const caption=towerFigure?'Planta de la cubierta contrastada con ortofoto. Las alturas sobre el terreno son interpretativas.':'Mismo tablero y trazado. Los 12 cm del listón son interpretativos, no una cota levantada.';
- const description=towerFigure?'El mismo lugar antes, con plataforma baja, y después, con torre, cubierta a dos aguas y escalera lateral.':'La misma curva del modelo antes, con barandillas genéricas de un metro, y después, con listones de doce centímetros aproximados.';
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1248" height="422" viewBox="0 0 1248 422" role="img" aria-labelledby="title desc"><title id="title">Marjal dels Moros: ${name}</title><desc id="desc">${description}</desc><rect width="1248" height="422" fill="#172e30"/><text x="24" y="38" fill="#f4e3ba" font-size="25" font-weight="700" ${label}>Marjal dels Moros · ${name}</text><text x="24" y="64" fill="#c8d3c3" font-size="15" ${label}>Comparativa generada con la geometría del Atlas; entorno omitido.</text><defs><clipPath id="before"><rect x="24" y="111" width="594" height="241" rx="8"/></clipPath><clipPath id="after"><rect x="630" y="111" width="594" height="241" rx="8"/></clipPath></defs><rect x="24" y="111" width="594" height="241" rx="8" fill="#29474a"/><rect x="630" y="111" width="594" height="241" rx="8" fill="#29474a"/><g clip-path="url(#before)">${axo((towerFigure?towerBaseline:baseline).group,24)}</g><g clip-path="url(#after)">${axo(candidate.group,630)}</g><text x="24" y="99" fill="#f4e3ba" font-size="16" font-weight="700" ${label}>${oldTitle}</text><text x="630" y="99" fill="#f4e3ba" font-size="16" font-weight="700" ${label}>${newTitle}</text><text x="24" y="388" fill="#c8d3c3" font-size="15" ${label}>${caption}</text></svg>\n`;
+ const name=eraFigure?'Observatori de l’Era':hideFigure?'Observatori de les Fotges':towerFigure?'Observatori del Senillar':'Pasarela del saladar',oldTitle=buildingFigure?'ANTES · PLATAFORMA GENÉRICA':'ANTES · BARANDILLA GENÉRICA',newTitle=eraFigure?'AJUSTE · CASETA ELEVADA Y ESCALERA FRONTAL':hideFigure?'AJUSTE · CASETA Y CAÑIZOS':towerFigure?'AJUSTE · TORRE Y ESCALERA LATERAL':'AJUSTE · LISTONES BAJOS';
+ const caption=buildingFigure?'Planta de la cubierta contrastada con ortofoto. Las alturas sobre el terreno son interpretativas.':'Mismo tablero y trazado. Los 12 cm del listón son interpretativos, no una cota levantada.';
+ const description=eraFigure?'El mismo lugar antes, con pantalla baja, y después, con un refugio elevado, ranuras para observar aves y escalera frontal.':hideFigure?'El mismo lugar antes, con plataforma abierta, y después, con caseta cubierta, acceso y pantallas de cañizo.':towerFigure?'El mismo lugar antes, con plataforma baja, y después, con torre, cubierta a dos aguas y escalera lateral.':'La misma curva del modelo antes, con barandillas genéricas de un metro, y después, con listones de doce centímetros aproximados.';
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1248" height="422" viewBox="0 0 1248 422" role="img" aria-labelledby="title desc"><title id="title">Marjal dels Moros: ${name}</title><desc id="desc">${description}</desc><rect width="1248" height="422" fill="#172e30"/><text x="24" y="38" fill="#f4e3ba" font-size="25" font-weight="700" ${label}>Marjal dels Moros · ${name}</text><text x="24" y="64" fill="#c8d3c3" font-size="15" ${label}>Comparativa generada con la geometría del Atlas; entorno omitido.</text><defs><clipPath id="before"><rect x="24" y="111" width="594" height="241" rx="8"/></clipPath><clipPath id="after"><rect x="630" y="111" width="594" height="241" rx="8"/></clipPath></defs><rect x="24" y="111" width="594" height="241" rx="8" fill="#29474a"/><rect x="630" y="111" width="594" height="241" rx="8" fill="#29474a"/><g clip-path="url(#before)">${axo((eraFigure?eraBaseline:hideFigure?hideBaseline:towerFigure?towerBaseline:baseline).group,24)}</g><g clip-path="url(#after)">${axo(candidate.group,630)}</g><text x="24" y="99" fill="#f4e3ba" font-size="16" font-weight="700" ${label}>${oldTitle}</text><text x="630" y="99" fill="#f4e3ba" font-size="16" font-weight="700" ${label}>${newTitle}</text><text x="24" y="388" fill="#c8d3c3" font-size="15" ${label}>${caption}</text></svg>\n`;
  await writeFile(dest,svg);
 }
 releaseModel(native.group);
