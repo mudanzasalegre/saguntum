@@ -6115,6 +6115,20 @@
         "constructiveStudyIntermediate": "./assets/visitas/castle/modelos/dos-mayo-senales.html",
         "photos": [
           {
+            "src": "./assets/visitas/castle/fotos/dos-mayo-escalera-norte-qoan-2009.webp",
+            "width": 960,
+            "height": 720,
+            "kind": "archive",
+            "dateLabel": "26 de septiembre de 2009",
+            "author": "Enrique Íñiguez Rodríguez (Qoan)",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "url": "https://commons.wikimedia.org/wiki/File:Sagunt._Castell._Pla%C3%A7a_del_dos_de_maig.JPG",
+            "alt": "Vista histórica de Dos de Mayo: escalera adosada al muro del adarve norte, con peldaños de piedra gris y costado de fábrica rojiza. Los cinco almacenes se ven al fondo.",
+            "caption": "La escalera del adarve en 2009, antes de la barrera que se ve en fotografías posteriores. El costado cálido y las huellas de piedra gris también se distinguen en mayo de 2025.",
+            "adaptation": "Versión de 960 × 720 píxeles de Wikimedia Commons, convertida a WebP, sin recorte ni retoque."
+          },
+          {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/dos-mayo-senales-visores.webp",
             "width": 1240,

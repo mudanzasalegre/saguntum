@@ -19,7 +19,7 @@ export function buildDosMayoNorthStair({batch,keyFor,project,qa}){
  const pos=(t,o,y)=>[p.x+t*d[0]+o*n[0],y,p.z+t*d[1]+o*n[1]];
  const key=kind=>keyFor('dos-mayo',id,'unknown',kind);
  // A solid visible plinth and the lower landing backed by the wall. Neither is represented as a public deck or a vault.
- const plinth=160.65,faces=[],toe=162.98;
+ const plinth=160.65,faces=[],outerFace=[],toe=162.98;
  function face(out,a,b,c,d,expected){
   const u=b.map((v,i)=>v-a[i]),v=c.map((z,i)=>z-a[i]);
   const dot=(u[1]*v[2]-u[2]*v[1])*expected[0]+(u[2]*v[0]-u[0]*v[2])*expected[1]+(u[0]*v[1]-u[1]*v[0])*expected[2];
@@ -33,7 +33,8 @@ export function buildDosMayoNorthStair({batch,keyFor,project,qa}){
   const tread=[],rise=[],sid=[];
   face(tread,x,v,u,w,[0,1,0]);
   face(rise,pos(a,lo,low),pos(a,hi,low),v,x,[d[0],0,d[1]]);
-  face(sid,c1,d1,u,v,[n[0],0,n[1]]);
+  // Broken warm courses are seen on the exposed flank in 2009 and 2025.
+  face(outerFace,c1,d1,u,v,[n[0],0,n[1]]);
   face(sid,d0,c0,x,w,[-n[0],0,-n[1]]);
   face(sid,c0,d0,d1,c1,[0,-1,0]);
   if(!i)face(sid,c0,c1,pos(a,hi,toe),pos(a,lo,toe),[d[0],0,d[1]]);
@@ -43,6 +44,7 @@ export function buildDosMayoNorthStair({batch,keyFor,project,qa}){
   faces.push(...sid);
  }
  batch.raw(key('east-masonry'),faces,.88);
+ batch.raw(key('dos-mayo-stair-flank'),outerFace,.96);
  // The pale screen sits partway up the stair, above the visible lower
  // treads. Two by two cross-braced panels are visible in 2025 and 2026.
  // The position and frame dimensions are interpretive; no sign is transcribed.

@@ -19,7 +19,7 @@ const mod=(n,m)=>(n%m+m)%m;
 export const CASTLE_TEXTURE_METRES={stone:[4.8,3.2],[TELEGRAPH_MASONRY.key]:TELEGRAPH_MASONRY.repeat,rubble:[3.8,2.9],tapial:[5.5,3.1],ashlar:[4.8,3.2],brick:[2.6,2.0],paving:[9.2,9.2],path:[2.1,2.1],tile:[2.3,2.7],
  'refectorio-tapia':[4.6,4.1],'refectorio-ashlar':[2.8,2.8],'gate-stone':[4.2,3.0],[EST_TAPIA.key]:[1,1],[MONEDA_PLINTH.key]:MONEDA_PLINTH.repeat,[MUSEUM_EAST_COAT.key]:MUSEUM_EAST_COAT.repeat,[MUSEUM_SHAFT_FINISH.key]:MUSEUM_SHAFT_FINISH.repeat,[MUSEUM_PORCH_WALL.key]:MUSEUM_PORCH_WALL.repeat,[SAN_FERNANDO_TRACK.key]:[SAN_FERNANDO_TRACK.pitch,2.05],'gate-brick':[1.8,1.5],plaster:[3.6,3.6],wood:[1.8,3.2],'gate-timber':[.94,2.52],
  'forum-earth':[5.4,5.4],'forum-gravel':[3.6,3.6],'forum-stone':[3.2,2.4],'worn-ashlar':[2.8,2.8],
- 'east-masonry':[3.8,2.7],'san-fernando-armas-wear':[3.8,2.7],'east-render':[3.8,3.4],'san-fernando-cover-render':[2.7,1.2],[ALMENARA_RENDER]:ALMENARA_RENDER_REPEAT,[ALMENARA_HALL]:HALL_REPEAT,'east-rock':[4.6,3.0],'east-earth':[4.8,4.8],'east-concrete':[2.8,2.4]};
+ 'east-masonry':[3.8,2.7],'dos-mayo-stair-flank':[1.56,1.12],'san-fernando-armas-wear':[3.8,2.7],'east-render':[3.8,3.4],'san-fernando-cover-render':[2.7,1.2],[ALMENARA_RENDER]:ALMENARA_RENDER_REPEAT,[ALMENARA_HALL]:HALL_REPEAT,'east-rock':[4.6,3.0],'east-earth':[4.8,4.8],'east-concrete':[2.8,2.4]};
 
 const galleryPatterns={[ANTIQUARIUM_JAMB_FINISH.key]:ANTIQUARIUM_JAMB_FINISH.repeat,[ANTIQUARIUM_PLAZA_FABRIC.key]:ANTIQUARIUM_PLAZA_FABRIC.repeat,[ANTIQUARIUM_WINDOW_TIMBER.key]:ANTIQUARIUM_WINDOW_TIMBER.repeat,[ANTIQUARIUM_SOFFIT.key]:ANTIQUARIUM_SOFFIT.repeat,[ANTIQUARIUM_REAR_FABRIC.key]:ANTIQUARIUM_REAR_FABRIC.repeat,'gallery-floor':[1.5,1.5], 'gallery-timber':[1.5,2.0], 'gallery-wall':[1.85,1.25], 'gallery-ground':[3.2,3.2], 'gallery-slab':[.90,.90],'gallery-lintel-face':[1.4,.74]};
 Object.assign(CASTLE_TEXTURE_METRES,galleryPatterns);
@@ -180,6 +180,31 @@ export function createCastleTexture(kind){
   texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
   texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;
   texture.needsUpdate=true;return texture;
+ }
+
+ if(kind==='dos-mayo-stair-flank'){
+  // Fine broken courses on the outer flank only, not a reconstruction of
+  // individual stones. Original procedural grain; no photographic pixels.
+  const size=256,pixels=new Uint8Array(size*size*4);
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+   const u=x/size,v=y/size,i=(y*size+x)*4,g=rand(x+y*size);
+   const course=v*11+.085*Math.sin(TAU*(u*2+v))+.037*Math.sin(TAU*(u*5-v*2));
+   const row=Math.floor(course),r=mod(row,11),fy=mod(course,1);
+   const block=u*8+rand(r*37)*.88+.14*Math.sin(TAU*(v*5+r*.17));
+   const col=mod(Math.floor(block),8),fx=mod(block,1),t=rand(col+r*23+19);
+   const joint=Math.min(fy,1-fy,fx*.76,(1-fx)*.76);
+   const seam=Math.max(0,Math.min(1,(.075-joint)/.047));
+   const mottling=.026*Math.sin(TAU*(u*3+v*2))+.021*Math.sin(TAU*(u*7-v*4));
+   const val=.78+.20*t+(.075*(g-.5))+mottling;
+   const mix=(p,q)=>Math.max(0,Math.min(255,Math.round(255*(p*(1-seam)+q*seam))));
+   pixels[i]=mix(val,.70);pixels[i+1]=mix(val*(.95+.10*t),.77);
+   pixels[i+2]=mix(val*(.90+.17*t),.84);pixels[i+3]=255;
+  }
+  const texture=new THREE.DataTexture(pixels,size,size,THREE.RGBAFormat);
+  texture.name='Dos de Mayo · cara de peldaños · aparejo propio';
+  texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+  texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;
+  texture.generateMipmaps=true;texture.needsUpdate=true;return texture;
  }
 
  if(kind===ANTIQUARIUM_JAMB_FINISH.key)return muteAntiquariumJamb(detailedTexture('gate-brick'));
