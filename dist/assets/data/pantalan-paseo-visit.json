@@ -661,6 +661,14 @@
             "p-icv-2025-pergolas"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En la franja junto a las cinco piezas se distinguen, bajo los pies, las losas grises dispuestas en diagonal frente al pavimento cálido de la banda principal.",
+          "confidence": "documented",
+          "sourceIds": [
+            "p-pavimento-proveedor",
+            "p-fhecor-estancia"
+          ]
         }
       ],
       "lookFor": "Junto a la torre de redes, fíjate en el banco quebrado y los tres asientos de color, antes de la escollera.",
@@ -671,7 +679,8 @@
         "p-foto-banco-juegos",
         "p-icv-2024-pergolas",
         "p-icv-2025-pergolas",
-        "p-fhecor-estancia"
+        "p-fhecor-estancia",
+        "p-pavimento-proveedor"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -733,6 +742,11 @@
             "label": "Cinco piezas bajas en el borde del paseo",
             "url": "https://www.fhecor.com/multimedia/proyectos/images/000000011000/VALENCIA_Puerto-de-Sagunto_Paseo-maritimo-21-scaled%20copia_11309.jpg",
             "note": "FHECOR / Montalbán y Rodríguez · obra terminada. Los cinco perfiles bajos entre el pavimento gris y la escollera, antes de la tolva."
+          },
+          {
+            "label": "Encuentro de las losas grises y cálidas",
+            "url": "https://montalbanyrodriguez.com/wp-content/uploads/VALENCIA_Puerto-de-Sagunto_Paseo-maritimo-1-scaled.webp",
+            "note": "Montalbán y Rodríguez · detalle del pavimento. El proveedor documenta varias familias de color; no se atribuye ese despiece a todo el paseo."
           }
         ]
       }
@@ -1145,9 +1159,16 @@
             "p-archivo"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Bajo los primeros doce vanos, cada encepado descansaba sobre dos pilotes de hormigón de extremos redondeados. Los planos sitúan sus ejes a 2,30 m entre sí; no son los trípodes metálicos que aparecen más al este.",
+          "sourceIds": [
+            "p-archivo"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Los apoyos de la cinta, el tramo de circulación lateral y la repetición de los vanos.",
+      "lookFor": "Los dos pilotes de hormigón bajo cada vano terrestre, el tramo de servicio lateral y la cinta. Consulta el esquema para ver la sección sin el terreno actual delante.",
       "modelNote": "Restitución histórica aproximada. Se mantienen como contexto la costa y la trama actual; no se recrea una paleocosta de los años setenta.",
       "sourceIds": [
         "p-historia",
@@ -1206,9 +1227,26 @@
             "label": "Galería histórica del pantalán de minerales",
             "url": "https://www.valenciaport.com/puertos/sagunto/el-pantalan-de-minerales/",
             "note": "Autoridad Portuaria de Valencia. El entramado industrial precede al paseo público."
+          },
+          {
+            "label": "Alzado y planta de los apoyos terrestres originales (pp. 9–10)",
+            "url": "https://fundacioportdesagunt.com/wp-content/uploads/2011/05/resumen-informacic3b3n-previa-del-pantalc3a1n.pdf#page=9",
+            "note": "Estudio de la Fundació que reproduce los planos de los dos pilotes del tramo 0 y su encepado. No fija las cotas expuestas en la maqueta."
           }
         ],
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/pantalan-paseo/fotos/cinta-apoyo-tierra.webp",
+            "width": 1040,
+            "height": 640,
+            "alt": "Alzado transversal del encepado con dos alas inclinadas y dos pilotes; planta con los extremos redondeados y la separación de 2,30 metros entre ejes.",
+            "dateLabel": "Tramo terrestre histórico",
+            "author": "Saguntum",
+            "caption": "Esquema de los planos de la Fundació para distinguir el encepado de sus dos pilotes. Las medidas son del diseño, no de restos visibles ni cotas del terreno actual.",
+            "url": "https://fundacioportdesagunt.com/wp-content/uploads/2011/05/resumen-informacic3b3n-previa-del-pantalc3a1n.pdf#page=9",
+            "adaptation": "Esquema propio a partir de las págs. 9–10; no es una fotografía de archivo."
+          },
           {
             "kind": "archive",
             "src": "./assets/visitas/pantalan-paseo/fotos/pantalan-paseo-icv-1977.webp",
@@ -1354,6 +1392,15 @@
       "year": 2024,
       "note": "La perspectiva permite reconocer bandas de uso y materiales. Distancias y alturas se aproximan.",
       "accessed": "2026-11-21"
+    },
+    {
+      "id": "p-pavimento-proveedor",
+      "title": "Baldosas del paseo del Puerto de Sagunto",
+      "author": "Montalbán y Rodríguez · proveedor del pavimento",
+      "url": "https://montalbanyrodriguez.com/proyectos/paseo-maritimo-puerto-de-sagunto-valencia/",
+      "type": "ficha de suministro y fotografías de obra terminada",
+      "locator": "Galería, detalle de losas 1 y 3; vista 21 de las cinco piezas y la tolva al fondo.",
+      "note": "Identifica los acabados ofertados en el suministro. No contiene un plano de despiece ni certifica el acabado concreto de cada paño."
     },
     {
       "id": "p-foto-pergola",
