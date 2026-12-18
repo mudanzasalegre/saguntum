@@ -341,6 +341,125 @@ function portalet(env,place,record){
  g.box(mid,0,width+.10,d+.09,top-.015,top+.085,sill);
  return g.mesh();
 }
+
+function roofPanel(T,g,ring,holes,height,color){
+ const v=ring=>ring.map(p=>new T.Vector2(...p)),points=[ring,...holes].flat();
+ for(const tri of T.ShapeUtils.triangulateShape(v(ring),holes.map(v))){
+  g.tri(...tri.map(i=>{const p=points[i];return [p[0],height(p),p[1]];}),color);
+ }
+}
+function shellWalls(g,ring,bottom,height,color){
+ for(let i=0;i<ring.length;i++){
+  const p=ring[i],q=ring[(i+1)%ring.length];
+  g.quad([p[0],bottom,p[1]],[q[0],bottom,q[1]],[q[0],height(q),q[1]],[p[0],height(p),p[1]],color);
+ }
+}
+function roofOverhang(ring,offset){
+ const signed=ring.reduce((a,p,i)=>{const q=ring[(i+1)%ring.length];return a+p[0]*q[1]-p[1]*q[0];},0),sign=Math.sign(signed);
+ const normal=ring.map(([x,z],i)=>{
+  const [u,v]=ring[(i+1)%ring.length],span=Math.hypot(u-x,v-z);
+  return [sign*(v-z)/span,-sign*(u-x)/span];
+ });
+ return ring.map(([x,z],i)=>{
+  const [a,b]=normal[(i+normal.length-1)%normal.length],[u,v]=normal[i],d=offset/(1+a*u+b*v);
+  return [x+(a+u)*d,z+(b+v)*d];
+ });
+}
+function mestrePenya(env,place,record){
+ // Registered 3558701 volumes from museo.js. Neighbour 3558702 isn't replaced.
+ const {THREE:T,atlasProject,registerFrame,project}=env;
+ const {at,local}=localFrame(place,[-.277985,39.6785225],1.5313044297461058,atlasProject,registerFrame,project),g=batch(T,at);
+ const base=58.62,main=[[-9.982,0],[9.982,0],[5.31,11.18],[-11.651,11.05]],annex=[main[3],main[2],[2.287,18.413],[-12.454,16.38]];
+ const bottom=foot(env,at,open(record.footprint).map(local),base),wall=0xeeeae0,steel=0x858e91,
+  clerestory=0x214755,roofRim=0xa09f95,glass=0x88a1aa,lift=base+9.27,
+  top=([x,z])=>base+10.68+.058*x-.014*z;
+ shellWalls(g,main,bottom,()=>lift,wall);
+ for(let i=0;i<main.length;i++){
+  const a=main[i],b=main[(i+1)%main.length],y=p=>top(p)-.19;
+  g.quad([a[0],lift,a[1]],[b[0],lift,b[1]],[b[0],y(b),b[1]],[a[0],y(a),a[1]],i?clerestory:0x276778);
+ }
+ const eaves=roofOverhang(main,1.02);
+ roofPanel(T,g,eaves,[],top,steel);
+ for(let i=0;i<eaves.length;i++){
+  const a=eaves[i],b=eaves[(i+1)%eaves.length];
+  g.quad([a[0],top(a)-.10,a[1]],[b[0],top(b)-.10,b[1]],[b[0],top(b),b[1]],[a[0],top(a),a[1]],roofRim);
+ }
+ // Dolors: lower levels and a patio topped by the registered glass lantern.
+ shellWalls(g,annex,bottom,()=>base+8.45,wall);
+ const patio=rect(-5.78,14.30,4.0,4.3);
+ roofPanel(T,g,annex,[patio],()=>base+7.86,0x989286);
+ g.cap(patio,base+8.14,glass);
+ const domestic=[[-.10,11.4],[5.20,11.4],[2.22,18.30],[-3.0,17.58]];
+ roofPanel(T,g,domestic,[],([x,z])=>base+8.82-(z-11.4)*.13,0x8f8b7b);
+ const terrace=rect(-10.0,13.85,3.6,3.85);
+ g.cap(terrace,base+8.35,0x989286);shellWalls(g,terrace,base+8.35,()=>base+9.05,wall);
+ // The blind arch over the main lintel is not a passage.
+ const facade=(u,y,v,w,h,tint)=>g.quad([u-w/2,y,v],[u+w/2,y,v],[u+w/2,y+h,v],[u-w/2,y+h,v],tint);
+ facade(1.63,base+.02,-.31,2.54,3.08,0x65594c);
+ panel(T,g,archedHole(1.35,base+.03,2.2,.675),[],(x,y)=>[x+5.15,y,-.315],0x725947);
+ for(const [u,w] of [[-8.08,1.03],[-3.67,1.19],[1.65,1.20]]){
+  facade(u,base+5.16,-.31,w,2.13,0x667474);
+  g.box(u,-.50,w+.48,.91,base+4.99,base+5.15,0xb6ab99);
+  facade(u,base+5.12,-.96,w+.44,.66,0x4a4640);
+ }
+ return g.mesh();
+}
+function splitRoof(ring,side,keep){
+ const out=[];
+ for(let i=0;i<ring.length;i++){
+  const a=ring[i],b=ring[(i+1)%ring.length],u=side(a),v=side(b);
+  if(u*keep>=0)out.push(a);
+  if(u*v<0){const t=u/(u-v);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}
+ }
+ return out;
+}
+function santCristofol(env,place,record){
+ // Same surveyed ring and roof as the one chapel part, not the detached parcel.
+ const part=record.model.parts[0],{THREE:T,atlasProject,registerFrame,project,heightAt}=env;
+ const f=registerFrame(place,project),at=(x,z)=>f.world(x,z),g=batch(T,at);
+ const plane=ll=>{const p=atlasProject(...ll);return [p.x,p.z];},p=open(part.ring).map(plane);
+ const pts=p.map(x=>at(...x)),base=Math.min(...pts.map(q=>heightAt(q.x,q.z)))-.23;
+ const anchor=at(...plane(part.coordinate)),eave=heightAt(anchor.x,anchor.z)+part.height;
+ const [a,b,L]=p.map((a,i)=>{const b=p[(i+1)%p.length];return [a,b,Math.hypot(b[0]-a[0],b[1]-a[1])];}).sort((a,b)=>b[2]-a[2])[0];
+ const across=([x,z])=>((a[1]-b[1])*(x-a[0])+(b[0]-a[0])*(z-a[1]))/L;
+ const lo=Math.min(...p.map(across)),hi=Math.max(...p.map(across)),half=(hi-lo)/2,side=x=>across(x)-(lo+hi)/2,
+  y=q=>eave+part.rise*Math.max(0,1-Math.abs(side(q))/half);
+ const plaster=parseInt(part.wall.slice(1),16),tile=parseInt(part.cover.slice(1),16),plinth=parseInt(part.plinthColor.slice(1),16);
+ for(let i=0;i<p.length;i++){
+  const a=p[i],b=p[(i+1)%p.length],u=side(a),v=side(b),t=u/(u-v);
+  const q=u*v<0?[a,[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],b]:[a,b];
+  for(let n=0;n<q.length-1;n++){
+   const h=q[n],j=q[n+1],A=at(...h),B=at(...j);
+   const ha=Math.min(eave-.02,Math.max(base+.03,heightAt(A.x,A.z)+part.plinth)),hb=Math.min(eave-.02,Math.max(base+.03,heightAt(B.x,B.z)+part.plinth));
+   g.quad([h[0],base,h[1]],[j[0],base,j[1]],[j[0],hb,j[1]],[h[0],ha,h[1]],plinth);
+   g.quad([h[0],ha,h[1]],[j[0],hb,j[1]],[j[0],y(j),j[1]],[h[0],y(h),h[1]],plaster);
+  }
+  if(i===part.raisedPanel.edge){
+   const f=part.raisedPanel,dx=b[0]-a[0],dz=b[1]-a[1],n=Math.hypot(dx,dz),cx=a[0]+dx*f.u,cz=a[1]+dz*f.u;
+   const box=(from,to,bottom,top)=>{
+    const d=f.depth/2,p=[[from,-d],[to,-d],[to,d],[from,d]]
+      .map(([u,v])=>[cx+(u*dx-v*dz)/n,cz+(u*dz+v*dx)/n]);
+    g.prism(p,bottom,top,plaster);
+   };
+   const tip=eave+f.height,w=f.width/2,offset=f.slotOffset??0,gap=(f.slot??.28)/2,shoulder=eave+f.height*.35;
+   box(-w,w,eave-.15,shoulder);
+   box(-w,offset-gap,shoulder,tip-.39);box(offset+gap,w,shoulder,tip-.39);
+   box(-w,w,tip-.39,tip-.18);box(-w*.86,w*.86,tip-.18,tip);
+  }
+ }
+ for(const ids of T.ShapeUtils.triangulateShape(p.map(x=>new T.Vector2(...x)),[])){
+  const tri=ids.map(i=>p[i]);
+  for(const k of [-1,1]){
+   const poly=splitRoof(tri,side,k);
+   for(let i=0;i+2<poly.length;i++){
+    const [a,b,c]=[poly[0],poly[i+1],poly[i+2]];
+    if(Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))>1e-6)
+     g.tri(...[a,b,c].map(q=>[q[0],y(q),q[1]]),tile);
+   }
+  }
+ }
+ return g.mesh();
+}
 // Central registry: keys are resident-model IDs, not separate visit IDs.
 const catalogue=[
  {key:'plaza-mayor',source:'santa-maria',make:church,
@@ -352,7 +471,14 @@ const catalogue=[
  {key:'calvario',make:soledad,footprints:record=>record?.osmIds?.includes('way/733104780')&&record.footprint?.length>=11?[record.footprint]:null,
   visualIds:['cat-46222A08300042_part1-0']},
  {key:'juderia',make:portalet,footprints:record=>record?.osmIds?.includes('way/733421700')&&record.footprint?.length>=5?[record.footprint]:null,
-  visualIds:['osm-733421700']}
+  visualIds:['osm-733421700']},
+ {key:'museo',make:mestrePenya,footprints:record=>record?.osmIds?.includes('way/203064640')&&record.footprint?.length>=4?[record.footprint]:null,
+  visualIds:['cat-3558701YJ3935H_part1-0','cat-3558701YJ3935H_part2-0']},
+ {key:'ermita-sant-cristofol',make:santCristofol,footprints:record=>{
+   const part=record?.model?.parts?.[0];
+   return record?.buildingIds?.length===1&&record.buildingIds[0]==='cat-46222A04900125_part1-0'&&part?.ring?.length>=5&&
+     part.roof==='gable'&&part.raisedPanel&&Number.isFinite(part.plinth)?[part.ring]:null;
+  },visualIds:['cat-46222A04900125_part1-0']}
 ];
 export function addCoreSilhouettes(groups,env){
  const {places,records,area,project,maskRing}=env,byId=new Map(places.map(p=>[p.id,p]));

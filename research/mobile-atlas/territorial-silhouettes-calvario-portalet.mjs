@@ -50,7 +50,8 @@ const scene=new T.Scene(),heritage=await createHeritage({scene,renderer:null,hei
 track=false;
 assert.deepEqual(requests,[],'no new network requests');
 const initial=['plaza-mayor','theatre','berenguer','sangre','salvador'];
-assert.deepEqual(heritage.stats.silhouettes,before?initial:[...initial,'calvario','juderia']);
+for(const id of initial)assert(heritage.stats.silhouettes.includes(id),id);
+for(const id of ['calvario','juderia'])assert.equal(heritage.stats.silhouettes.includes(id),!before,id);
 assert.deepEqual(heritage.stats.loaded,[]);
 assert.deepEqual(heritage.relief,[]);assert.deepEqual(heritage.walkBarriers,[]);
 const sector=world.sectors.find(e=>e.id==='6_-2');
