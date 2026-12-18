@@ -156,13 +156,15 @@ function appendVisitorWestQuoins(batch,key,a,b,top,clockwise,part){
 }
 
 function appendVisitorSouthWindows(batch,key,a,b,roofY,wallY,clockwise,bottomA,bottomB,tint){
- // Foto difundida en octubre de 2026: dos huecos legibles bajo el alero
- // del ala occidental. Posiciones aproximadas y sin encuesta de huecos.
+ // La vista de enero de 2024 desde la entrada muestra tres huecos debajo
+ // del alero occidental (IPCE S3-06); la foto de 2026 publicada sólo deja ver dos.
+ // El hueco más alejado se sitúa aproximadamente; no se abre un paso.
  const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz),yaw=-Math.atan2(dz,dx),orient=clockwise?1:-1;
  const nx=-dz/l*orient,nz=dx/l*orient;
  const spans=[
   {u:l*.28,half:.40,lo:roofY-2.37,hi:roofY-1.42},
-  {u:l*.54,half:.36,lo:roofY-2.33,hi:roofY-1.43}
+  {u:l*.54,half:.36,lo:roofY-2.33,hi:roofY-1.43},
+  {u:l*.76,half:.36,lo:roofY-2.33,hi:roofY-1.43}
  ];
  const on=(u,y,v=0)=>[a.x+dx*u/l+nx*v,y,a.z+dz*u/l+nz*v];
  const base=u=>bottomA+(bottomB-bottomA)*u/l;
