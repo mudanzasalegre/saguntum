@@ -7,3 +7,5 @@ Se ajustó la coronación del tramo 157, unos 13 m de longitud, dejando una tran
 En nueve cortes centrales, el RMS respecto a la banda MDS baja de 2,40 a 0,51 m en Atlas y de 2,37 a 0,51 m en Simulador. Es una comparación con la fuente raster, no la precisión de un levantamiento. Ambos visores comprobados en 3D con WebKit emulado a 375 px y en la vista de plano.
 
 [Antes y después con perfil de altura](visita16-gobernador-retorno-oeste-cota-visores.webp).
+
+La [lectura posterior de la banda del patio](visita16-gobernador-banda-patio.md) corrige su ancho hacia el interior sin volver a variar estas cotas.

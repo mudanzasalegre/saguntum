@@ -419,6 +419,20 @@ function governorWestLowLink(a,b,from,to,crown){
   return raw+f*f*(3-2*f)*(target-offset-raw);
  };
 }
+// The visible upper band here is wider than the generic 2.45 m mesh.
+// ICV true ortho 2025 and ICV 2024 show its inward edge on the straight
+// leg; FORTMED 2019 fig. 7 separates the band from the court and rock.
+// Extend only the visual envelope. The section, masonry thickness and
+// function of the inner strip are not established. No path is inferred.
+function governorCourtInnerFace(a,b,inward){
+ if(!samePoint(a,GOVERNOR_WEST_RETURN[0])||!samePoint(b,GOVERNOR_WEST_RETURN[1]))return null;
+ const controls=[[0,0],[.09,0],[.31,2.38],[.43,2.42],[.57,2.42],[.73,2.46],[.82,1.98],[.95,0],[1,0]];
+ return {side:inward,offset:t=>{
+  const j=Math.max(1,controls.findIndex(([u])=>u>=t)),[a,x]=controls[j-1],[b,y]=controls[j];
+  const w=clamp((t-a)/(b-a),0,1);
+  return x+(y-x)*w;
+ }};
+}
 function governorWestReturn(a,b,from,to,crown){
  if(!samePoint(a,GOVERNOR_WEST_RETURN[0])||!samePoint(b,GOVERNOR_WEST_RETURN[1]))return null;
  const dx=to.x-from.x,dz=to.z-from.z,l=Math.hypot(dx,dz),offset=crown?.height!=null?crown.height+.47:0;
@@ -1235,7 +1249,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   }
   return outside;
  }
- function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,dosMayoOuterTone=0,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false,espolonSeam=null,joinEndpoint=null,battered=null,plainCoping=false,crestShift=null,outerShoulder=null,dosMayoNorthSkin=0,dosMayoNorthUpper=false,wallSpan=null,edgeJoints=null,topWidth=null,wallPlainSpan=null}={}){
+ function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,dosMayoOuterTone=0,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false,espolonSeam=null,joinEndpoint=null,battered=null,plainCoping=false,crestShift=null,outerShoulder=null,dosMayoNorthSkin=0,dosMayoNorthUpper=false,wallSpan=null,edgeJoints=null,topWidth=null,wallPlainSpan=null,insideFaceOffset=null}={}){
   for(let k=0;k<line.length-1;k++){
    const a=line[k],b=line[k+1],dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);if(length<.07)continue;
    const nx=-dz/length,nz=dx/length,n=Math.max(1,Math.ceil(length/1.8)),yaw=-Math.atan2(dz,dx);
@@ -1296,7 +1310,8 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
      const shift=battered&&!battered.keepBase&&side===battered.inward?battered.inward*h.offset:0;
      const q=top&&moved?(h===ha?offsetA:offsetB):[0,0];
      const i=top&&side===outside?(h===ha?insetA:insetB):[0,0];
-     return[a.x+nx*w+(shift?h.normal[0]*shift:0)+q[0]+i[0],top?h.top:h.base,a.z+nz*w+(shift?h.normal[1]*shift:0)+q[1]+i[1]];
+     const inner=insideFaceOffset?.side===side?side*insideFaceOffset.offset(h===ha?ta:tb):0;
+     return[a.x+nx*(w+inner)+(shift?h.normal[0]*shift:0)+q[0]+i[0],top?h.top:h.base,a.z+nz*(w+inner)+(shift?h.normal[1]*shift:0)+q[1]+i[1]];
     };
     const faceTint=.91+noise(seed+j+k*17)*.16;
     if(joinEndpoint||edgeJoints){
@@ -1664,6 +1679,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    dosMayoNorthSkin:northFace&&samePoint(outline[i],DOS_MAYO_NORTH_SETBACK[0])&&samePoint(outline[i+1],DOS_MAYO_NORTH_SETBACK[1])?inward:0,
    edgeJoints:[outline[i],outline[i+1]].map(p=>samePoint(p,crossingOutsideReturn.vertex)?
     crossingOutsideReturn:samePoint(p,crossingInnerReturn.vertex)?crossingInnerReturn:[...ciudadelaDitchOuterJoints,...dosMayoOuterJoints].find(j=>samePoint(p,j.vertex))),
+   insideFaceOffset:governorCourtInnerFace(outline[i],outline[i+1],inward),
    ...(centreShape??{}),
    ...(visitorNotch??{}),
    ...(ciudadelaLowerNotch(outline[i],outline[i+1],a,b,thickness,northRim?null:crown,ciudadelaLowerJoints)??{}),
