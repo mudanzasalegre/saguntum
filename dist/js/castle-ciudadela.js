@@ -155,8 +155,23 @@ export function buildCiudadela({THREE,batch,keyFor,project,heightAt,qa,detail}){
   const outer=traces['platform-west-north'];
   wall(outer,{id:bastion,width:1.04,batter:.68,worn:.065,top:p=>roofY(p)+.25,band:.30,shadeNose:true});
   wall(traces.coverReturn,{id:bastion,width:.72,batter:.25,worn:.23,top:p=>roofY(p)+.02});
-  // Low fragmentary brick parapet on the curved projection above the ditch.
-  wall(outer.slice(3,8),{id:bastion,kind:'gate-brick',width:.49,batter:.02,worn:.28,top:p=>roofY(p)+.63,base:p=>roofY(p)+.30});
+  // The 2015 frontal view and Ricsol 86 show brick remnants above
+  // a continuous stone coping, rather than a continuous brick parapet.
+  // The ends are visual estimates along the existing crest, not surveyed.
+  const brickLine=outer.slice(3,8),brickS=[0];
+  for(let i=1;i<brickLine.length;i++)brickS.push(brickS[i-1]+dist(brickLine[i-1],brickLine[i]));
+  function brickAt(t){
+    const s=t*brickS.at(-1),i=Math.max(1,brickS.findIndex(k=>k>=s));
+    return mix(brickLine[i-1],brickLine[i],(s-brickS[i-1])/(brickS[i]-brickS[i-1]));
+  }
+  for(const [from,to,heights] of [[0,.16,[.40,.53,.39]],[.48,1,[.41,.74,.58]]]){
+    const ts=[from,...brickS.slice(1,-1).map(s=>s/brickS.at(-1)).filter(t=>t>from&&t<to),to];
+    const part=ts.map(brickAt),hi=p=>{
+      const first=dist(part[0],p),last=dist(p,part.at(-1)),t=first/Math.max(.001,first+last);
+      return roofY(p)+heights[0]*(1-t)+heights[2]*t+(heights[1]-(heights[0]+heights[2])/2)*4*t*(1-t);
+    };
+    wall(part,{id:bastion,kind:'gate-brick',width:.49,batter:.02,worn:.045,spacing:1.04,top:hi,base:p=>roofY(p)+.30});
+  }
 
   const roofLoop=[...outer,...front,...traces.coverReturn.slice(1,-1)];
   const triangles=THREE.ShapeUtils.triangulateShape(roofLoop.map(p=>new THREE.Vector2(p.x,p.z)),[]);
