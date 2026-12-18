@@ -286,14 +286,80 @@ function shoreRestFurniture(b){
   }
  }
 }
+// Two dated orthophotos show the same diagonal clear strip through the
+// north riprap; the opening photograph identifies a stepped descent to sand.
+const shoreStair={start:[113.72,-10.07],end:[108.06,-22.82],width:2.44,lightRail:true};
+const shoreDelta=[shoreStair.end[0]-shoreStair.start[0],shoreStair.end[1]-shoreStair.start[1]];
+const shoreLength=Math.hypot(...shoreDelta),shoreV=[-shoreDelta[1]/shoreLength,shoreDelta[0]/shoreLength];
+const shorePoint=(t,v=0)=>[shoreStair.start[0]+shoreDelta[0]*t+shoreV[0]*v,shoreStair.start[1]+shoreDelta[1]*t+shoreV[1]*v];
+const shoreRing=(margin=0)=>[shorePoint(0,-shoreStair.width/2-margin),shorePoint(1,-shoreStair.width/2-margin),shorePoint(1,shoreStair.width/2+margin),shorePoint(0,shoreStair.width/2+margin)];
+function shoreDeckSide(s,ordinary){
+ const ring=shoreRing(.12),hits=[];
+ for(let i=0;i<ring.length;i++){
+  const [a,c]=ring[i],[b,d]=ring[(i+1)%ring.length];
+  if(s<Math.min(a,b)||s>Math.max(a,b))continue;
+  if(Math.abs(b-a)>1e-8)hits.push(c+(d-c)*(s-a)/(b-a));
+ }
+ return Math.max(ordinary,...hits);
+}
+function stairCuts(a,b){
+ if(b<109.8||a>115.1)return [[a,b]];
+ const knots=[a,b,...shoreRing(.12).map(p=>p[0]),109.8,115.1];
+ for(let s=110;s<=115;s+=.20)knots.push(s);
+ const path=[...new Set(knots.filter(s=>s>=a&&s<=b))].sort((a,b)=>a-b);
+ return path.slice(1).map((s,i)=>[path[i],s]);
+}
+function cutDeck(b,k,a,d,c1,c1b,c2,y,bottom,tint){
+ if(Math.abs(c1-c1b)<1e-7){slab(b,k,a,d,c1,c2,y,y,bottom,tint);return;}
+ const A=[a,y,c1],B=[d,y,c1b],C=[d,y,c2],D=[a,y,c2],E=[a,bottom,c1],F=[d,bottom,c1b],G=[d,bottom,c2],H=[a,bottom,c2];
+ b.raw(k,[...quad(A,D,C,B),...quad(E,F,G,H),...quad(E,A,B,F),...quad(F,B,C,G),...quad(G,C,D,H),...quad(H,D,A,E)],tint);
+}
+function stairFragment(b,from,to,y,base){
+ const w=shoreStair.width/2,pt=(t,v,z)=>{const [s,c]=shorePoint(t,v);return [s,z,c];};
+ const a=pt(from,-w,y),d=pt(to,-w,y),e=pt(to,w,y),f=pt(from,w,y);
+ const c=pt(from,-w,base),g=pt(to,-w,base),h=pt(to,w,base),i=pt(from,w,base);
+ b.raw('edge',[...quad(a,f,e,d),...quad(d,e,h,g),...quad(a,d,g,c),...quad(f,i,h,e),...quad(a,c,i,f)],1.00);
+}
+function addShoreStair(b,f,heightAt){
+ const ground=(t,v=0)=>{const [s,c]=shorePoint(t,v),p=f.point(s,0,c);return heightAt(p.x,p.z);};
+ const sand=ground(1),yTop=paseoFloor(shoreStair.start[0]),yFoot=(sand>1.3&&sand<2.8)?sand+.135:2.14;
+
+ const bands=[
+  [0,.112,0,0,1],[.112,.319,0,.26,7],[.319,.428,.26,.26,1],
+  [.428,.619,.26,.53,7],[.619,.714,.53,.53,1],[.714,1,.53,1,11]
+ ];
+ const lift=r=>yTop-(yTop-yFoot)*r;
+ for(const [a,d,ya,yd,n] of bands){
+  for(let i=0;i<n;i++){
+   const x=a+(d-a)*i/n,to=a+(d-a)*(i+1)/n,y=lift(ya+(yd-ya)*(i+1)/n);
+   const middle=(x+to)/2,offset=shoreStair.width*.42;
+   const bed=Math.min(ground(middle),ground(middle,-offset),ground(middle,offset));
+   stairFragment(b,x,to,y,Math.min(y-.19,Math.max(.05,Number.isFinite(bed)?bed-.05:y-.26)));
+  }
+  for(const sgn of [-1,1]){
+   const [s,c]=shorePoint(a,sgn*(shoreStair.width/2-.055)),[t,z]=shorePoint(d,sgn*(shoreStair.width/2-.055));
+   rail(b,[s,lift(ya),c],[t,lift(yd),z],{kind:'rail',height:1.04,spacing:1.15});
+  }
+ }
+}
+function nearShoreSteps(s,c,boulderRadius){
+ const dx=s-shoreStair.start[0],dz=c-shoreStair.start[1],t=(dx*shoreDelta[0]+dz*shoreDelta[1])/(shoreLength*shoreLength),v=dx*shoreV[0]+dz*shoreV[1];
+ return t>-.08&&t<1.10&&Math.abs(v)<shoreStair.width/2+boulderRadius*1.52+.09;
+}
 function promenade({heightAt,project,site,data,f,resources}){
  const current=new Batch(resources),historic=new Batch(resources),floor=paseoFloor,cc=paseoCentre;
  // Clear right-hand circulation lane, raised public promenade, initial ramp
  // and final sloping plaza. The metre-based levels are APV published values.
- for(let s=-125;s<467.29;s+=4){current.tag(s< -25?'acceso':s>=367.29?'mirador':'pavimento','espacios');const d=Math.min(s+4,467.29),c=cc((s+d)/2),y1=floor(s),y2=floor(d),north=s< -25?c-2.35:c-12;slab(current,'concrete',s,d,north,c+3.35,y1-.08,y2-.08,1.25,.96);slab(current,'paving',s,d,c-2.35,c+2.35,y1,y2,y1-.12,.94+rand(s)*.08);if(s>=-25)slab(current,'grey',s,d,c-12,c-2.35,y1,y2,y1-.12,1.0);if(s<365)slab(current,'soil',s,d,c+2.35,c+3.35,y1-.04,y2-.04,y1-.3,.8);for(let xx=s;xx<d;xx+=1){current.box('edge',xx,floor(xx)+.006,c+2.32,.015,.015,.07);}}
+ for(let s=-125;s<467.29;s+=4){current.tag(s< -25?'acceso':s>=367.29?'mirador':'pavimento','espacios');const d=Math.min(s+4,467.29),c=cc((s+d)/2),y1=floor(s),y2=floor(d),north=s< -25?c-2.35:c-12;const cut=d<109.8||s>115.1?null:stairCuts(s,d).map(([a,b])=>[a,b,shoreDeckSide(a,north),shoreDeckSide(b,north)]);
+ if(!cut)slab(current,'concrete',s,d,north,c+3.35,y1-.08,y2-.08,1.25,.96);
+ else for(const [a,b,ca,cb] of cut)cutDeck(current,'concrete',a,b,ca,cb,c+3.35,y1-.08,1.25,.96);
+ slab(current,'paving',s,d,c-2.35,c+2.35,y1,y2,y1-.12,.94+rand(s)*.08);
+ if(cut)for(const [a,b,ca,cb] of cut)cutDeck(current,'grey',a,b,ca,cb,c-2.35,y1,y1-.12,1.0);
+ else if(s>=-25)slab(current,'grey',s,d,c-12,c-2.35,y1,y2,y1-.12,1.0);
+ if(s<365)slab(current,'soil',s,d,c+2.35,c+3.35,y1-.04,y2-.04,y1-.3,.8);for(let xx=s;xx<d;xx+=1){current.box('edge',xx,floor(xx)+.006,c+2.32,.015,.015,.07);}}
  // Lower cycleway follows its mapped axis and rises to the viewpoint.
  current.tag('carril','entorno');const cycle=[],cycleLevel=s=>{const raw=s<340?2.65:2.65+(s-340)/103*(floor(443)-2.65),blend=Math.max(0,Math.min(1,(s-430)/8));return raw+(floor(s)+.035-raw)*blend;};for(let s=-136;s<=440;s+=4){const y=cycleLevel(s),c=s<425?10.2-(s+136)/570*1.5:8.7-(s-425)*.48;cycle.push([s,y,c]);}cycle.push([443,floor(443)+.035,8.7-(443-425)*.48],[448.49,floor(448.49)+.035,cc(448.49)]);paintedCycle(current,cycle);
- current.tag('barandillas','construccion');for(let s=-120;s<460;s+=10){const d=Math.min(s+10,467.29),edge=s< -25?2.35:12;if(s< -40||s>=-20)rail(current,[s,floor(s),cc(s)-edge],[d,floor(d),cc(d)-edge],{pickets:true});if(s>365)for(const[a,b]of[[s,Math.min(d,438)],[Math.max(s,449),d]])if(b-a>.05)rail(current,[a,floor(a),cc(a)+3.35],[b,floor(b),cc(b)+3.35],{pickets:true});}
+ current.tag('barandillas','construccion');for(let s=-120;s<460;s+=10){const d=Math.min(s+10,467.29),edge=s< -25?2.35:12;if(s< -40||s>=-20)for(const [a,b] of [[s,Math.min(d,110.50)],[Math.max(s,113.68),d]])if(b>a+.01)rail(current,[a,floor(a),cc(a)-edge],[b,floor(b),cc(b)-edge],{pickets:true});if(s>365)for(const[a,b]of[[s,Math.min(d,438)],[Math.max(s,449),d]])if(b-a>.05)rail(current,[a,floor(a),cc(a)+3.35],[b,floor(b),cc(b)+3.35],{pickets:true});}
  rail(current,[467.29,8.8,cc(467.29)-12],[467.29,8.8,cc(467.29)+3.35],{pickets:true});
  // White wall along the accessible ramp and three separate stair flights.
  current.tag('acceso','entorno');for(let s=-125;s< -30;s+=5){const d=Math.min(s+5,-30);slab(current,'edge',s,d,cc(s)+3.1,cc(s)+3.5,5.72,5.72,1.2);}
@@ -303,8 +369,8 @@ function promenade({heightAt,project,site,data,f,resources}){
  roofTrace.forEach((section,i)=>{current.tag('pergola-'+(i+1),'construccion');pergola(current,section,i);});
  // Neutral interpretation panels: historical photographs are not embedded.
  current.tag('interpretacion','memoria');for(const s of [48,170,316]){const c=cc(s)-10.4;current.box('steel',s,floor(s)+1.15,c,.16,2.3,2.4);current.box('aged',s+.1,floor(s)+1.2,c,.035,1.5,2.0);}
- current.tag('estancia','espacios');for(let s=-15;s<360;s+=24){const c=cc(s)-10.5;current.box('edge',s,floor(s)+.18,c,3.8,.36,1.2);current.box('soil',s,floor(s)+.38,c,3.45,.06,1);current.tag('vegetacion','entorno');palm(current,s,floor(s)+.4,c,Math.floor(s));current.tag('estancia','espacios');if(s!==225)bench(current,s+7,floor(s),c-.25);}
- current.tag('iluminacion','espacios');for(let s=-30;s<458;s+=22){const c=cc(s)+2.9,y=floor(s);current.box('rust',s,y+3.5,c,.14,7,.14);current.box('rust',s-.65,y+6.68,c,1.45,.09,.13);current.box('white',s-1.15,y+6.60,c,.6,.04,.16);current.cylinder('dark',s+10,y+1.6,cc(s)-11.5,.055,.055,3.2,1,8);current.cylinder('white',s+10,y+3.2,cc(s)-11.5,.13,.13,.28,1,10);}
+ current.tag('estancia','espacios');for(let s=-15;s<360;s+=24){const c=cc(s)-10.5;current.box('edge',s,floor(s)+.18,c,3.8,.36,1.2);current.box('soil',s,floor(s)+.38,c,3.45,.06,1);current.tag('vegetacion','entorno');palm(current,s,floor(s)+.4,c,Math.floor(s));current.tag('estancia','espacios');if(s!==225&&s+7!==112)bench(current,s+7,floor(s),c-.25);}
+ current.tag('iluminacion','espacios');for(let s=-30;s<458;s+=22){const c=cc(s)+2.9,y=floor(s);current.box('rust',s,y+3.5,c,.14,7,.14);current.box('rust',s-.65,y+6.68,c,1.45,.09,.13);current.box('white',s-1.15,y+6.60,c,.6,.04,.16);if(s+10!==112){current.cylinder('dark',s+10,y+1.6,cc(s)-11.5,.055,.055,3.2,1,8);current.cylinder('white',s+10,y+3.2,cc(s)-11.5,.13,.13,.28,1,10);}}
  // Hopper position is an OSM feature, not a convenient free placement.
  current.tag('tolva','memoria');const hp=f.local(project(...(site.hopperCoordinate??[-.2079099,39.6531477])));current.box('rock',hp.s,floor(hp.s)+.03,hp.c,8.0,.06,6.1);hopper(current,hp.s,floor(hp.s)+.05,hp.c);
  // Seven modest play elements. Their exact commercial shapes are interpreted.
@@ -324,7 +390,7 @@ function promenade({heightAt,project,site,data,f,resources}){
   }
  }for(let j=0;j<6;j++){const s=438+j*.85,y=floor(s),c=cc(s)+1.3;current.beam('steel',[s,y,c],[s,y+.85,c],.045);current.beam('steel',[s,y+.85,c],[s,y+.85,c+1.1],.045);current.beam('steel',[s,y+.85,c+1.1],[s,y,c+1.1],.045);}
  // Riprap is schematic surface detail on the documented breakwater footprint.
- current.tag('escollera','entorno');for(let i=0;i<770;i++){const s=-5+rand(i+22)*483;if(Math.abs(s-156)<2.9)continue;const c=cc(s)-14-rand(i+840)*8,p=f.point(s,0,c),base=Math.max(-.25,Math.min(3.8,heightAt(p.x,p.z))),r=.55+rand(i+23)*1.0;current.ball('rock',s,base+.2,c,r,.78+rand(i)*.3,[1.5,.7,1.15]);}
+ current.tag('escollera','entorno');for(let i=0;i<770;i++){const s=-5+rand(i+22)*483;const c=cc(s)-14-rand(i+840)*8,r=.55+rand(i+23)*1.0;if(nearShoreSteps(s,c,r))continue;const p=f.point(s,0,c),base=Math.max(-.25,Math.min(3.8,heightAt(p.x,p.z)));current.ball('rock',s,base+.2,c,r,.78+rand(i)*.3,[1.5,.7,1.15]);}
  // Port enclosure south of the cycleway; no invented port access.
  current.tag('cerramiento','entorno');for(let s=-120;s<400;s+=3){const y=2.7,z=13.8;current.box('edge',s,y-.15,z,3,.3,.28);current.box('rail',s,y+.85,z,.055,1.7,.055);for(const h of [.12,.95,1.7])current.box('rail',s+1.5,y+h,z,3,.025,.025);for(let j=0;j<5;j++)current.beam('rail',[s+j*.6,y,z],[s+j*.6+.6,y+1.7,z],.012,.012);}
  historic.tag('tablero','construccion');for(let a=0;a<480;a+=30)concreteSpan(historic,a,a+30);historic.tag('apoyos','construccion');for(let s=0;s<480;s+=30)s<360?landSupport(historic,s):tripod(historic,s);historic.tag('cinta','memoria');coveredConveyor(historic,0,480);
@@ -340,8 +406,9 @@ function promenade({heightAt,project,site,data,f,resources}){
  for(let s=-123;s< -30;s+=2)current.box('tactile',s,floor(s)+.015,cc(s)+1.52,1.98,.025,.34);
  // Interpretation walls are geometric placeholders, not fabricated archive photos.
  current.tag('interpretacion','memoria');for(let i=0;i<14;i++){const x=-17+i*2;current.box('edge',x,6.17,cc(x)+3.6,1.96,1.14,.12);current.box(i%3?'aged':'steel',x,6.18,cc(x)+3.52,1.8,.91,.016,.0,.9+rand(i)*.16);}for(let flight=0;flight<3;flight++){const x=-49+flight*10.4,y=1.8+(flight+1)*1.2667;current.box('rust',x,y+1.1,-10,.12,2.2,3.4);}
- // Public stair integrated into the riprap, location interpreted from official photos.
- current.tag('escalera-mar','entorno');const stairS=156,stairTop=floor(stairS),stairC=cc(stairS)-12,n=26,rise=(stairTop-.95)/n,run=.33;for(let i=0;i<n;i++){const y=stairTop-i*rise,z=stairC-i*run;current.box('edge',stairS,(.65+y)/2,z,4.0,y-.65,run+.025);}for(const side of[-1,1])rail(current,[stairS+side*1.95,stairTop,stairC],[stairS+side*1.95,.95,stairC-n*run],{kind:'rail',height:1.05,pickets:true});
+ // The photographic landing and double handrails are interpretive in
+ // section. The fixture is not guidance on real-world beach access.
+ current.tag('escalera-mar','entorno');addShoreStair(current,f,heightAt);
  // Low sea-facing bleachers beside the promenade, as documented in its programme.
  current.tag('graderio','espacios');for(let i=0;i<4;i++){const y=5.6-i*.42,z=cc(8)-11.8-i*.75;current.box('edge',8,(1.1+y)/2,z,15,y-1.1,.77);current.box('wood',8,y+.035,z+.12,14.4,.07,.48);}
  // Rounded seats observed in the inauguration photographs of the timber lookout.
@@ -392,7 +459,7 @@ function attachVisit(made,f,resources,guide={}){
   ['juegos','Estancia y juegos junto al mar',[jp.s,8.2,jp.c],[-26,14,-29],[jp.s-15,Math.max(jp.s+15,237.4),-14,3,5.5,11.2],'espacios',['juegos','estancia','banco-juegos','asientos-juegos'],['current']],
   ['carril','Dos recorridos a distinta altura',[336,5,7],[35,23,37],[297,389,-4,15,1.5,13],'entorno',['carril','carril-stop','talud','cerramiento'],['current']],
   ['mirador','El mirador a +8,80 m',[439,8,-7],[46,27,-52],[402,470,-17,11,2.3,11],'entorno',['mirador','asientos-mirador','bancos-mirador'],['current']],
-  ['escollera','El paseo y la orilla',[156,4.4,-17],[-27,18,-36],[132,183,-27,3,0,11],'entorno',['escollera','escalera-mar'],['current']],
+  ['escollera','El paseo y la orilla',[111.1,4.4,-16.3],[-27,18,-36],[99,128,-27,3,0,11],'entorno',['escollera','escalera-mar'],['current']],
   ['recorrido','A la altura del paseo',[106,6.7,centre(106)],[-29,.55,-.10],[102,110,centre(106)-2,centre(106)+2,5.6,7.6],'espacios',['pavimento'],['current']],
   ['cinta','El antiguo corredor del mineral',[272,7.1,0],[-34,20,-40],[237,307,-4,4,0,9],'memoria',['tablero','cinta','apoyos'],['historical']]
  ]:[
@@ -415,7 +482,10 @@ function attachVisit(made,f,resources,guide={}){
   feature('paseo','Paseo peatonal','paving',-125,467.29,-4.4,.6,'current',5.6,{heightProfile:true});feature('actividad','Áreas de estancia','activity',-25,449,-14.1,-4.4,'current',5.6);feature('acceso','Rampa de acceso','ramp',-125,-30,-4.2,1.2,'current',3.7);feature('escalinata','Escalinata de tres tramos','stairs',-54,-22.6,-9.9,-5.1,'current',3.7);
   feature('carril','Carril bici','cycleway',-136,440,7.1,11.8,'current',2.65,{heightProfile:true});feature('talud','Talud plantado','planting',-25,425,.3,7.4,'current',4.1);feature('mirador','Tarima del mirador','timber',lookoutTimber.start,lookoutTimber.end,lookoutTimber.c1,lookoutTimber.c2,'current',level((lookoutTimber.start+lookoutTimber.end)/2),{
    heightProfile:true,registration:'icv-2024-2025-and-comsa-2024',seatGroups:4,benches:4
-  });feature('escollera','Escollera norte','rocks',-5,478,-24,-14,'current',1.7);feature('escalera-mar','Escalera hacia la orilla','stairs',154,158,-23.8,-14.3,'current',3.3,{registration:'photographic-interpretation'});
+  });feature('escollera','Escollera norte','rocks',-5,478,-24,-14,'current',1.7);{
+   const ring=shoreRing(),ss=ring.map(p=>p[0]),cc=ring.map(p=>p[1]);
+   feature('escalera-mar','Escalera oblicua hacia la arena','stairs',Math.min(...ss),Math.max(...ss),Math.min(...cc),Math.max(...cc),'current',3.3,{coordinates:ring.map(([s,c])=>f.geo(s,c)),axis:[shoreStair.start,shoreStair.end].map(([s,c])=>f.geo(s,c)),registration:'icv-2024-2025-and-opening-photo',geometryDetail:'interpreted-heights-and-landings',currentAccessVerified:false});
+  }
   roofTrace.forEach(({start,end,knots,g,h,slats},i)=>{
    const edge=sign=>knots.map(([s,c])=>f.geo(s,c+sign*canopyHalfWidth));
    const cross=knots.map(([,c])=>c);

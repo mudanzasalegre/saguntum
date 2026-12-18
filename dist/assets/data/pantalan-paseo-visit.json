@@ -961,29 +961,43 @@
             "p-foto-juegos"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Junto al quiosco, la escalera cruza oblicuamente los bloques y baja hacia la arena. Las dos ortofotos muestran la misma franja despejada y la foto de apertura distingue las barandillas y un descansillo.",
+          "sourceIds": [
+            "p-icv-2024-pergolas",
+            "p-icv-2025-pergolas",
+            "p-foto-escalera-mar"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Los tamaños de roca, las sombras entre bloques y la continuidad de la orilla.",
-      "modelNote": "El agua y la banda de contacto son recursos de representación. No expresan oleaje medido, batimetría ni un nivel instantáneo de marea.",
+      "lookFor": "El giro oblicuo de la escalera, el descanso y la diferencia entre el borde de roca y la orilla de arena.",
+      "modelNote": "La posición y el giro de la escalera se apoyan en dos vuelos y una foto a pie. Alturas y detalle de los peldaños se interpretan. Esto no indica acceso abierto ni accesibilidad a la playa. El nivel de agua no expresa oleaje medido, batimetría ni una marea instantánea.",
       "sourceIds": [
         "p-accesible",
         "p-foto-juegos",
-        "p-pnoa"
+        "p-pnoa",
+        "p-icv-2024-pergolas",
+        "p-icv-2025-pergolas",
+        "p-foto-escalera-mar"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
-      "coordinateMethod": "Foco de observación registrado sobre el eje del modelo. Posición de cámara y cotas no levantadas interpretativas.",
+      "coordinateMethod": "Encuadre aproximado del conjunto de escalones confirmado en los vuelos ICV de 2024 y 2025; cotas no levantadas.",
       "coordinate": [
-        -0.20923734819870232,
-        39.65386016212634
+        -0.2096901780810291,
+        39.65406329434704
       ],
       "coordinates": [
-        -0.20923734819870232,
-        39.65386016212634
+        -0.2096901780810291,
+        39.65406329434704
       ],
       "coordinateSourceIds": [
         "p-osm",
-        "p-pnoa"
+        "p-pnoa",
+        "p-icv-2024-pergolas",
+        "p-icv-2025-pergolas"
       ],
       "osmIds": [],
       "readingMinutes": 1,
@@ -996,9 +1010,9 @@
       "buildingId": null,
       "elevation": 4.4,
       "localTarget": [
-        156,
+        111.1,
         4.4,
-        -17
+        -16.3
       ],
       "mode": "current",
       "recommendedMode": "current",
@@ -1370,6 +1384,16 @@
       "type": "fotografía de obra terminada",
       "locator": "Vista hacia el extremo desde el paseo, con la tolva recuperada al fondo.",
       "note": "Las dos ortofotos sitúan las cinco piezas. Inclinación y altura son aproximadas; no se atribuye una función estructural a estas franjas."
+    },
+    {
+      "id": "p-foto-escalera-mar",
+      "title": "Barandillas y escalones hacia la arena",
+      "author": "Ayuntamiento de Sagunto · galería de apertura",
+      "url": "https://aytosagunto.es/media/bnghuayx/img_4516-c.jpg",
+      "type": "fotografía de obra terminada",
+      "locator": "Desde el paseo hacia la playa, con un descansillo y las barandillas a ambos lados.",
+      "year": 2024,
+      "note": "En la toma inicial se ve una cinta en el tramo inferior. No se infiere que siga ahí ni que el paso actual esté abierto."
     },
     {
       "id": "p-foto-juegos",
