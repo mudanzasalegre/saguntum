@@ -173,9 +173,11 @@ function outerCaveaStoneTexture(){
 }
 export const OUTER_CAVEA_FACE=Object.freeze({
  radius:38.65,visibleFrom:17.15,copingFrom:20.06,crown:20.20,
- angles:Object.freeze([[PI*.36,PI*.486],[PI*.514,PI*.64]].map(Object.freeze)),
- source:'D01 p.35–36, project photographic record of Z05',
- geometry:'current model elevations unchanged; stone module and colour interpreted'
+ // The existing axial break stays fixed. The two outer ends are different
+ // lengths in PNOA 2024 and ICV 2025, not a reflected copy of one sector.
+ angles:Object.freeze([[42*PI/180,PI*.486],[PI*.514,124*PI/180]].map(Object.freeze)),
+ source:'ICV RGB 2025 and IGN PNOA 2024 (ends in plan); Duccio Malagamba (treads and supporting wall); D01 p.35–36 (finish)',
+ geometry:'two unequal ends read in plan; model elevations, radii, axial break and four seat rows unchanged'
 });
 // The shell is modern. Sizes in this synthetic slab finish suggest the
 // visible stone module; they do not inventory individual as-built joints.
@@ -499,7 +501,7 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  // The upper portico is an interrupted construction, not a continuous crown.
  // Its front has real lintelled openings and a central break. Only the central
  // reinstated seating climbs to the +20.20 project datum.
- const porticoSpans=[[PI*.15,PI*.486],[PI*.514,PI*.85]],upperModern=[[PI*.36,PI*.486],[PI*.514,PI*.64]],porticoDoors=[PI*.28,PI*.42,PI*.58,PI*.72];
+ const porticoSpans=[[PI*.15,PI*.486],[PI*.514,PI*.85]],upperModern=OUTER_CAVEA_FACE.angles,porticoDoors=[PI*.28,PI*.42,PI*.58,PI*.72];
  for(const[a0,a1]of porticoSpans){
   arc(b,K('portico','mixed','paving'),34.55,38.65,13.9,14.28,a0,a1,55,.9);
   const holes=porticoDoors.map(a=>[a-.62/34.7,a+.62/34.7]);
@@ -517,20 +519,21 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  }
  appendPorticoAxisBacking(b,K);
  for(const[a0,a1]of upperModern){
+  const stepCount=Math.ceil((a1-a0)/(PI*.126)*28),faceCount=Math.ceil((a1-a0)/(PI*.126)*26);
   for(let row=0;row<4;row++){
    const ri=34.7+row*.975,ro=row===3?38.08:ri+.975,top=17.8+row*.8;
    const uv=seatingUV(ri,top,280+row);
-   arc(b,K('portico','contemporary','caveaSlab'),ri,ro,17.10,top,a0,a1,28,.97,[0,0],false,uv);
-   arc(b,K('portico','contemporary','caveaSlabEdge'),ri,ri+.065,top-.08,top+.012,a0,a1,28,1,[0,0],false,uv);
+   arc(b,K('portico','contemporary','caveaSlab'),ri,ro,17.10,top,a0,a1,stepCount,.97,[0,0],false,uv);
+   arc(b,K('portico','contemporary','caveaSlabEdge'),ri,ri+.065,top-.08,top+.012,a0,a1,stepCount,1,[0,0],false,uv);
   }
   // Just the street-facing skin: the inside of the pale seating and the
   // supporting lower ring remain as before. The upper and lower faces meet
   // at 17.15 without a coincident strip. Keep the existing maximum radius.
   const R=OUTER_CAVEA_FACE;
-  arc(b,K('portico','contemporary','limestone'),38.08,R.radius,17.,R.crown,a0,a1,26,.94,[0,0],true);
+  arc(b,K('portico','contemporary','limestone'),38.08,R.radius,17.,R.crown,a0,a1,faceCount,.94,[0,0],true);
   const face=[],cap=[];
-  for(let i=0;i<26;i++){
-   const a=a0+(a1-a0)*i/26,z=a0+(a1-a0)*(i+1)/26;
+  for(let i=0;i<faceCount;i++){
+   const a=a0+(a1-a0)*i/faceCount,z=a0+(a1-a0)*(i+1)/faceCount;
    const o=(t,y)=>[Math.cos(t)*R.radius,y,Math.sin(t)*R.radius];
    quad(face,o(z,R.visibleFrom),o(a,R.visibleFrom),o(a,R.copingFrom),o(z,R.copingFrom));
    quad(cap,o(z,R.copingFrom),o(a,R.copingFrom),o(a,R.crown),o(z,R.crown));
