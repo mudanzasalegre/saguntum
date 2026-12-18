@@ -1,0 +1,116 @@
+{
+  "entry": "Recinto → Acceso",
+  "browser": "Playwright WebKit (cloud, not physical Safari)",
+  "physicalSafari": false,
+  "visual": {
+    "method": "paired camera, neutral terrain, identical lighting",
+    "changedPixelsMaxRGBDiffGt24": {
+      "plaza": 11892,
+      "oblique": 12567
+    }
+  },
+  "viewers": [
+    {
+      "label": "atlas-progresivo",
+      "initial": {
+        "ready": true,
+        "mode": "orbit",
+        "selected": "horno",
+        "frameMs": 337,
+        "drawCalls": 272,
+        "triangles": 681501,
+        "stop": "horno-entorno",
+        "visit": {
+          "place": "horno",
+          "stop": "horno-entorno",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "levels": {
+          "horno": "patrimonial"
+        }
+      },
+      "links": 5,
+      "decodedPhotos": 3,
+      "guideNote": true,
+      "webglLosses": 0,
+      "ok": true,
+      "reached": [
+        {
+          "id": "horno-acceso"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "network": []
+    },
+    {
+      "label": "atlas-clasico",
+      "initial": {
+        "ready": true,
+        "mode": "3d",
+        "selected": "horno",
+        "renderer": "Three.js r180",
+        "stop": "horno-entorno",
+        "sectional": false
+      },
+      "links": 5,
+      "decodedPhotos": 3,
+      "guideNote": true,
+      "webglLosses": 0,
+      "ok": true,
+      "reached": [
+        {
+          "id": "horno-acceso"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "network": []
+    },
+    {
+      "label": "simulador",
+      "initial": {
+        "ready": true,
+        "mode": "orbit",
+        "selected": "horno",
+        "frameMs": 412,
+        "drawCalls": 274,
+        "triangles": 685917,
+        "stop": "horno-entorno",
+        "visit": {
+          "place": "horno",
+          "stop": "horno-entorno",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "levels": {
+          "horno": "patrimonial"
+        }
+      },
+      "links": 5,
+      "decodedPhotos": 3,
+      "guideNote": true,
+      "webglLosses": 0,
+      "ok": true,
+      "reached": [
+        {
+          "id": "horno-acceso"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "network": []
+    }
+  ]
+}

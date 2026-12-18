@@ -1,0 +1,36 @@
+{
+  "pass": true,
+  "native": {
+    "points": 18,
+    "maxErrorM": 0.0019748867169315787,
+    "deltaRangeM": [
+      1.160132939100773,
+      2.0394458016349386
+    ],
+    "westFacadeAtOpening": {
+      "clear": 22,
+      "panel": 12
+    }
+  },
+  "worker": {
+    "points": 18,
+    "maxErrorM": 0.0019320351828344684,
+    "deltaRangeM": [
+      1.1600773762755416,
+      2.0394886531690357
+    ],
+    "westFacadeAtOpening": {
+      "clear": 22,
+      "panel": 12
+    }
+  },
+  "nativeObjects": 26,
+  "workerObjects": 140,
+  "maxRoofAboveFurnaceDatum": [
+    8.6,
+    10.7
+  ],
+  "protectedRamp": "floor, frame, roof, registered centreline",
+  "protectedPavilion": "floor, below the previous roof cladding preserved",
+  "protectedArtifact": true
+}

@@ -4,6 +4,7 @@ import {pointInPolygon} from './urban-surface.js';
 import {hornoDeckJoin} from './horno-deck-join.js';
 import {hornoRampRoofPanels} from './horno-ramp-roof-panels.js';
 import {emitHornoTapapiqueras, HORNO_TAPAPIQUERAS} from './horno-tapapiqueras.js';
+import {hornoReceptionRoofRise} from './horno-reception-roof.js';
 
 const projectDefault=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const noise=n=>{const v=Math.sin(n*127.17+48.1)*43758.5453;return v-Math.floor(v);};
@@ -89,11 +90,11 @@ export function createHornoContext({contextData={},visitData={},project=projectD
   if(pavilion){
    const main=planRing(pavilion.mainCoordinates,project),northMid={x:(main[0].x+main[1].x)/2,z:(main[0].z+main[1].z)/2},southMid={x:(main[2].x+main[3].x)/2,z:(main[2].z+main[3].z)/2},length=Math.hypot(southMid.x-northMid.x,southMid.z-northMid.z),axis={x:(southMid.x-northMid.x)/length,z:(southMid.z-northMid.z)/length};
    const mainT=p=>Math.max(0,Math.min(1,((p.x-northMid.x)*axis.x+(p.z-northMid.z)*axis.z)/length));
-   const floorAt=p=>baseY+lerp(pavilion.mainFloorNorthM,pavilion.mainFloorSouthM,mainT(p)),roofAt=p=>baseY+lerp(pavilion.mainRoofNorthM,pavilion.mainRoofSouthM,mainT(p));
+   const floorAt=p=>baseY+lerp(pavilion.mainFloorNorthM,pavilion.mainFloorSouthM,mainT(p)),originalRoofAt=p=>baseY+lerp(pavilion.mainRoofNorthM,pavilion.mainRoofSouthM,mainT(p)),roofAt=p=>originalRoofAt(p)+hornoReceptionRoofRise(pavilion.id,mainT(p));
    // Modular ventilated grey skin. Real gaps and dark diagonal seams make the
    // inclined envelope legible without photographs masquerading as geometry.
    function panelWall(a,b,lowA,lowB,highA,highB,component,opening=null){const l=Math.hypot(b.x-a.x,b.z-a.z),cols=Math.max(1,Math.ceil(l/1.6)),rows=Math.max(1,Math.ceil(Math.max(highA-lowA,highB-lowB)/.85));for(let x=0;x<cols;x++)for(let y=0;y<rows;y++){const t0=(x+.012)/cols,t1=(x+.988)/cols,v0=(y+.018)/rows,v1=(y+.982)/rows,P=(t,v)=>[lerp(a.x,b.x,t),lerp(lerp(lowA,lowB,t),lerp(highA,highB,t),v),lerp(a.z,b.z,t)],m=P((t0+t1)/2,(v0+v1)/2);if(opening&&opening((t0+t1)/2,m[1]))continue;const q=[P(t0,v0),P(t1,v0),P(t1,v1),P(t0,v1)];face('pavilion-panel',component,q,['#b8bcb6','#c3c5bd','#b4b9b1','#c8c9bf'][(x+y)%4]);beam('panel-seam',component,q[0],q[2],.011,.011,'#6e756b');for(const point of [q[0],q[2]]){const g=new THREE.IcosahedronGeometry(.028,0);g.translate(point[0],point[1],point[2]);add('panel-bolts',component,g,'#747c72');}}}
-   for(let i=0;i<4;i++){const a=main[i],b=main[(i+1)%4];panelWall(a,b,floorAt(a),floorAt(b),roofAt(a),roofAt(b),'horno-entorno',i===3?(t,y)=>t>.24&&t<.47&&y>baseY+2.8&&y<baseY+5.6:null);beam('pavilion-frame','horno-entorno',[a.x,floorAt(a),a.z],[b.x,floorAt(b),b.z],.18,.18,'#7e8b80');}
+   for(let i=0;i<4;i++){const a=main[i],b=main[(i+1)%4];panelWall(a,b,floorAt(a),floorAt(b),originalRoofAt(a),originalRoofAt(b),'horno-entorno',i===3?(t,y)=>t>.24&&t<.47&&y>baseY+2.8&&y<baseY+5.6:null);if(roofAt(a)>originalRoofAt(a))panelWall(a,b,originalRoofAt(a),originalRoofAt(b),roofAt(a),roofAt(b),'horno-entorno');beam('pavilion-frame','horno-entorno',[a.x,floorAt(a),a.z],[b.x,floorAt(b),b.z],.18,.18,'#7e8b80');}
    face('pavilion-panel','horno-entorno',main.map(p=>[p.x,roofAt(p),p.z]),'#c4c7bd');face('pavilion-floor','horno-entorno',main.map(p=>[p.x,floorAt(p),p.z]),'#9fa99d');
    for(let i=1;i<15;i++){const t=i/15,A={x:lerp(main[0].x,main[3].x,t),z:lerp(main[0].z,main[3].z,t)},B={x:lerp(main[1].x,main[2].x,t),z:lerp(main[1].z,main[2].z,t)};beam('panel-seam','horno-entorno',[A.x,roofAt(A)+.015,A.z],[B.x,roofAt(B)+.015,B.z],.014,.014,'#7e857a');}
    // Visible supports preserve the cantilever, rather than filling it with an
@@ -118,7 +119,7 @@ export function createHornoContext({contextData={},visitData={},project=projectD
    const original=pavilion.coordinates.map(p=>project(...p)),link=[original[4],original[5],original[10],original[11]],linkY=baseY+3.0;flat('pavilion-floor','horno-entorno',link,linkY,'#9ba79b');flat('pavilion-panel','horno-entorno',link,linkY+2.4,'#c2c8bc');
    qa.ramps.push({id:'horno-reception-covered-ramp',start:[start.x,rampY(0)+metalDeckLift,start.z],end:[end.x,rampY(1)+metalDeckLift,end.z],surfaceLiftM:metalDeckLift,openEnds:true,roofHeadroomM:head,sourceFootprint:'cat-8532501YJ3983S_part2-0'});
    qa.ramps.push({id:'horno-crisol-connection',start:[end.x,py+metalDeckLift,end.z],end:[portal.x,py+metalDeckLift,portal.z],widthM:2,floorOffsetM:pavilion.portalFloorM,surfaceLiftM:metalDeckLift,openPortal:true,deckJoin});
-   qa.pavilion={mappedMainOutline:pavilion.mainCoordinates,mappedCorridorOutline:pavilion.corridorCoordinates,maximumRoofAboveFurnaceDatumM:Math.max(pavilion.mainRoofNorthM,pavilion.mainRoofSouthM,pavilion.corridorFloorSouthM+head),inclinedVolumes:2,cantileverPreserved:true,dimensionsInterpretive:true};
+   qa.pavilion={mappedMainOutline:pavilion.mainCoordinates,mappedCorridorOutline:pavilion.corridorCoordinates,maximumRoofAboveFurnaceDatumM:Math.max(pavilion.mainRoofNorthM+hornoReceptionRoofRise(pavilion.id,0),pavilion.mainRoofSouthM+hornoReceptionRoofRise(pavilion.id,1),pavilion.corridorFloorSouthM+head),inclinedVolumes:2,cantileverPreserved:true,dimensionsInterpretive:true};
   }
 
   for(const[i,row]of(contextData.trees||[]).entries()){
