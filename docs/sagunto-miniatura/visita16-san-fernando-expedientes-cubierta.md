@@ -33,3 +33,7 @@ Estas hojas sirven para contrastar la arquitectura del acceso occidental, pero *
 - **[Vista próxima de la cara interior](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-59.jpg):** el pretil con saeteras cambia de nivel cerca del encuentro rocoso. Ayuda a identificar dónde contrastar el alzado. Como la toma es de obra, no fija el remate acabado ni acredita tránsito o escalones bajo la cubierta.
 
 Se enlaza al catálogo público; no se reproducen sus archivos ni se ha solicitado documentación al archivo. No cambian la geometría, los accesos ni el Site.
+
+## El expediente anterior de tres sectores
+
+La [ficha IPCE del proyecto de tres sectores](https://catalogos.cultura.gob.es/opac/permalink/1@oai_albadoc_com_albala7_22371) reúne **PI-1502-2 y PI-1503-1 en el mismo registro**, fechado entre 2008 y 2011. Al abrir la pestaña «Documentos adjuntos» siguió mostrando **0**; no son dos fichas digitalizadas independientes ni es el expediente de 2013 que sí tiene planos en línea. El [artículo de los proyectistas, PDF p. 6](https://academiadelpartal.es/pdf/revistas/6/n6_191.pdf#page=6) indica que el sector 3 discurre de Ciudadela a un cubo en Dos de Mayo. La ficha no permite asociar a una de las dos signaturas los alzados de obra de 2012 ni afirmar que no se conserven. Son una pista para el paramento de Dos de Mayo, no para el interior bajo el vidrio. No se ha contactado al archivo.

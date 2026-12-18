@@ -12,6 +12,16 @@ Las fotografías de Simon Burchell del **24 de marzo de 2017** documentan una es
 
 La secuencia y la disposición de los perfiles hacen de B el **emplazamiento más probable** para la escalera de las fotos 098–099. La vista superior no muestra a la vez la reja blanca y el arco; falta unir ambos encuadres por un borde visible en los dos. La [imagen exterior de 2025](https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=17) mantiene la separación entre la cubierta y la escalera al aire libre. La reja blanca que cierra la bajada en 2017 **no es** la hoja verde al pie de aquella escalera. Estas fotos no aportan profundidad, número total de peldaños, función, continuidad subterránea ni estado actual de apertura. No se convierte la bajada en parte del recorrido.
 
+## Los fotogramas intermedios descartan un enlace directo
+
+| Foto, hora de cámara | Qué muestra |
+| --- | --- |
+| [100, 13:39:42](https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_100.jpg) | El remate escalonado de la [batería baja](visita16-san-fernando-cinco-divisiones.md#una-foto-longitudinal-de-2017) mirando hacia los cultivos. No es el dintel de la bajada ni una vista bajo el vidrio. |
+| [101, 13:40:00](https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_101.jpg) y [104, 13:41:06](https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_104.jpg) | Desde la ladera hacia el oeste. Entre el paño alto y el camino bajo se repiten el quiebro del pretil con barandilla blanca, el bloque claro del extremo y el parche ocre de la fábrica junto a la junta vertical. Son dos perspectivas de la misma cara exterior. |
+| [103, 13:40:54](https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_103.jpg) | Peldaños **ascendentes al aire libre**, descansillo y pasamanos claro, con el hueco oscuro de la roca y los quiebros del muro alto al fondo. Esos dos últimos detalles reaparecen detrás de la subida exterior en 097. No son el arco ni los peldaños descendentes de 099. |
+
+Las tomas 100 y 101 intercalan dos vistas exteriores entre 099 y 102. No muestran a la vez el umbral, un perfil común del vidrio y el arco. Las horas confirman cercanía temporal, no continuidad espacial. Sigue siendo probable que 098–099 correspondan a B, pero no se ha verificado esa identificación ni el interior; ninguna foto nueva justifica abrir una entrada. Se enlazan los originales de Burchell, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Ciudadela–Dos de Mayo · La otra escalera, al aire libre
 
 La [foto 135](https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_135.jpg) mira en el sentido de bajada y muestra cuatro huecos arqueados en la cara opuesta al bastión. La [136, 14:05:49](https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_136.jpg) continúa hacia la curva: se reconocen el extremo de ese paño, la faja del cuerpo redondo y el camino entre ambos. En la [vista inversa de enero de 2018](https://s0.wklcdn.com/image_1/43512/21984222/13874196.400x300.jpg) coinciden el orden de los arcos, el firme de bandas y la pérdida de revestimiento donde sube la mampostería entre los primeros huecos. En la [otra toma de 2018](https://s1.wklcdn.com/image_1/43512/21984222/13874194.400x300.jpg) coinciden la faja del bastión, el borde del muro y la salida hacia la grava.
