@@ -372,8 +372,13 @@ export function createPreReformTheatreCavea(){
  aisle.geometry.setAttribute('uv',new T.Float32BufferAttribute(bed.aisleUv,2));
  aisle.material.map=aggregate;aisle.material.roughness=1;
  aisle.userData.photoFinish={photo:'HJPD · mayo de 1979',materialInterpretation:true,physicalAccess:false};
- g.add(seating,
-  mesh(edge,'#aea591','plataforma baja del anillo alto'),aisle,
+ const annularLanding=mesh(edge,'#aea591','plataforma baja del anillo alto');
+ // Only authored surfaces with observed traces own ground clearance.
+ // The crown, wall tops, stairways and jambs are not clearance masks.
+ seating.userData.historicalGroundContact='seating';
+ aisle.userData.historicalGroundContact='radial-infill';
+ annularLanding.userData.historicalGroundContact='annular-landing';
+ g.add(seating,annularLanding,aisle,
   mesh(outer,'#a69b85','muro alto · cinco huecos documentados',refineLegacyOuterWallMap(legacyCaveaStone())));
  g.children[3].userData.apertures=LEGACY_OUTER_WALL;
  g.add(createLegacyMidMouths(bedY));
