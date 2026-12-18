@@ -77,7 +77,7 @@
   },
   {
     "region": "grau",
-    "source": "assets/data/coast-elevation.json",
+    "source": "assets/data/coast-elevation.json.gz",
     "file": "atlas-relief/grau.gz",
     "edges": [
       [
@@ -115,7 +115,7 @@
   },
   {
     "region": "marjal",
-    "source": "assets/data/marjal-elevation.json",
+    "source": "assets/data/marjal-elevation.json.gz",
     "file": "atlas-relief/marjal.gz",
     "edges": [
       [
@@ -153,7 +153,7 @@
   },
   {
     "region": "almarda",
-    "source": "assets/data/almarda-elevation.json",
+    "source": "assets/data/almarda-elevation.json.gz",
     "file": "atlas-relief/almarda.gz",
     "edges": [
       [
@@ -191,7 +191,7 @@
   },
   {
     "region": "palancia",
-    "source": "assets/data/palancia-elevation.json",
+    "source": "assets/data/palancia-elevation.json.gz",
     "file": "atlas-relief/palancia.gz",
     "edges": [
       [

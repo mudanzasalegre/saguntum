@@ -1,13 +1,10 @@
+import {readAtlasDocument} from './atlas-runtime-json.js';
 import * as THREE from 'three';
 import {atlasProfile,contextAttempts,nextAtlasRatio,boundedMap} from './atlas-render-policy.js';
 import {atlasSafeMode,startingBackend} from './render-session.js';
 const options=()=>({width:innerWidth,height:innerHeight,dpr:devicePixelRatio,coarse:matchMedia('(pointer:coarse), (any-pointer:coarse)').matches,memory:navigator.deviceMemory,threads:navigator.hardwareConcurrency,safe:atlasSafeMode()});
 export const deviceProfile=()=>atlasProfile(options());
-export const loadAtlasFiles=names=>boundedMap(names,deviceProfile().concurrency,async name=>{
- const r=await fetch('./assets/data/'+name+'.json');
- if(!r.ok)throw Error('No se pudo cargar '+name+' (HTTP '+r.status+')');
- return r.json();
-});
+export const loadAtlasFiles=names=>boundedMap(names,deviceProfile().concurrency,readAtlasDocument);
 export function openAtlasRenderer(){
  const initial=deviceProfile(),failures=[];
  for(const attempt of contextAttempts(initial.mobile,initial.safe)){

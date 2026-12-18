@@ -921,3 +921,6 @@ El agua utiliza un máximo de dos reflejos planares por paisaje; los estanques r
 La navegación mantiene cámara orbital y añade encuadres bajos a aproximadamente 1,6–1,75 m sobre pasarelas o suelo. No representa una ruta peatonal calculada. El recorrido general reúne 31 lugares, mientras los recorridos de paisaje enlazan 8, 6 y 7 puntos respectivamente.
 
 La memoria `research/validation-v6.md` y los resultados en `research/validation-v6/` recogen geometría, cámaras, agua, cartografía, regresión de arqueología, industria y costa, contexto urbano y liberación de escenas. El navegador disponible tiene WebGL desactivado: se ha comprobado la interfaz y los mapas 2D, y la geometría 3D se ha inspeccionado con renders CPU. Estos últimos emplean materiales de comprobación y no son capturas del renderizador WebGL ni una medición de fluidez.
+
+### Datos comprimidos del Atlas
+Quince documentos internos de cartografía, relieve o contexto viajan comprimidos sin pérdida desde el propio Site. Antes de ejecutar generadores antiguos que lean sus JSON crudos, consulta [cómo restaurar los originales, verificar sus huellas y empaquetar la publicación](research/site-pack/README.md).

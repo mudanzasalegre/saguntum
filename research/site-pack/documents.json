@@ -1,0 +1,95 @@
+{
+  "documents": {
+    "almarda-cartography": {
+      "bytes": 4384624,
+      "gzipBytes": 524169,
+      "gzipSha256": "e488cfacf1fac8e0d3778a1b6b729321a5cad2a519f156d0fd03f486720463b7",
+      "sha256": "e9dff068a335fbdde1776fd1925329744faaa899e0e98054d44d9a74bf253dd8"
+    },
+    "almarda-elevation": {
+      "bytes": 6303486,
+      "gzipBytes": 483933,
+      "gzipSha256": "eebcc58a44b539c32b3bf3a646d7d91df6d07222b645e38e83c8a912d4cc7b07",
+      "sha256": "a826963b33259c6738a31ac829daf9d072314f87ccad0af9b3323ef4c80515c8"
+    },
+    "barrio-context": {
+      "bytes": 2352487,
+      "gzipBytes": 341398,
+      "gzipSha256": "6a73d552ee93d1d41578ca3175bebd5f6552e535f7992295a59fc2aeb587b2cc",
+      "sha256": "98690982e777d7a400bee367a4d5862141c731b9d4ce482392d565239bfa4715"
+    },
+    "coast-cartography": {
+      "bytes": 679023,
+      "gzipBytes": 102152,
+      "gzipSha256": "42f0bfa599a200c0609a1afdd7d72df9e72972ca837e80bc0766db715fd3fb37",
+      "sha256": "2ef2232d368dd5ac9b8d2fd48b0ebcc760ab57aaa479b346fce1d7d59ca4dd01"
+    },
+    "coast-elevation": {
+      "bytes": 3119953,
+      "gzipBytes": 158309,
+      "gzipSha256": "8175b574b6cd6a92ba0244bf6f6888b699c7a9e6b751429b0fcb24f86b8c40ea",
+      "sha256": "376eed79ade2cc1efb1dec90dda15d3b1ecb8b040a490ef8c945eb8585aaa0a2"
+    },
+    "gerencia-context": {
+      "bytes": 1835715,
+      "gzipBytes": 353908,
+      "gzipSha256": "eaaf3d62706e0c319dbd100e7ef929bd07cefd0f2b0d0f9d54523806c9466e66",
+      "sha256": "7209989b6735a9460087ca40298da10900bc04f382212e730d06b1515cbe2e73"
+    },
+    "glorieta-sector-cartography": {
+      "bytes": 1592107,
+      "gzipBytes": 179941,
+      "gzipSha256": "9316a17718cad02fd3dd2fadd8de177c32f1999f8f6b9ada8dd24fab3ab96cde",
+      "sha256": "58f29fea652348a93476c518e375c43f70b72a8ce7849726b46cf67f52e397ad"
+    },
+    "glorieta-sector-elevation": {
+      "bytes": 516410,
+      "gzipBytes": 46099,
+      "gzipSha256": "61025870766f48288f20a58653f346ff79bea77dbfcdfff3d39ccc6c58c3d679",
+      "sha256": "f67b008f7a6f6e085ed25253cace9f9321f9ba69bd7a423fb7f36092d9779199"
+    },
+    "marjal-cartography": {
+      "bytes": 721249,
+      "gzipBytes": 111846,
+      "gzipSha256": "8d643bacf9de880ca60b35039600d7a4c07cb4d39fca5f4f95f60eeef59a68d4",
+      "sha256": "0446297d32a768a0622d7edb51e203fc80c0de1860906a4a680b41e3142a4c42"
+    },
+    "marjal-elevation": {
+      "bytes": 2659689,
+      "gzipBytes": 205415,
+      "gzipSha256": "9f05f5b9eed1d80444917fc20143d5b5aaf1ab6a0643e18f214f0d612879de23",
+      "sha256": "8be9839f501589672562bcb4727fae236076dc8692e9314ce37c2cac37578911"
+    },
+    "museo-industrial-context": {
+      "bytes": 721236,
+      "gzipBytes": 141833,
+      "gzipSha256": "37d51b3d51fba996cda7a8ae4290e0e4e7f25ceaf90898df6a35d182697f2e11",
+      "sha256": "012d877440568744748948a7d3fd632059eeb110593d32eb8532291133562fe0"
+    },
+    "palancia-cartography": {
+      "bytes": 21971205,
+      "gzipBytes": 2562085,
+      "gzipSha256": "3b7937cf33cac8ed4db3687ca609cfd8036115a632eb9872996c7adcfeb0afbc",
+      "sha256": "a9d815589d198b0262b6952f6f6125823a2b2e70d5294e61c791ed85924cb290"
+    },
+    "palancia-elevation": {
+      "bytes": 8097917,
+      "gzipBytes": 1033171,
+      "gzipSha256": "c519a6d5bb2e03fea88d39f20af8c0db737062ef9c1320bb313eecb7278e4ce5",
+      "sha256": "efa543ceaf9c37624e6ca25cafc89393b8d7682e27ab72f9099d769903f7aa6b"
+    },
+    "sanatorio-context": {
+      "bytes": 1848037,
+      "gzipBytes": 333205,
+      "gzipSha256": "6cb7b668b47559d52be20b6e61064eee66fc02a47f437596be0715eebe23b9cc",
+      "sha256": "b7bf5008454c101c06bb964d8a41e592f9c0c40ec14b701a57beb3d2e0e177d5"
+    },
+    "talleres-context": {
+      "bytes": 782184,
+      "gzipBytes": 208938,
+      "gzipSha256": "f130935393d1013afde978f23252412c8fba161d847dd10d6538d13bf229cb65",
+      "sha256": "6100214fcb3b21d8fd182b8f728ec71252a8247d0f9842d2687764eeff3fad58"
+    }
+  },
+  "format": "gzip-v1"
+}

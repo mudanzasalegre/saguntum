@@ -1,3 +1,4 @@
+import {readAtlasDocument} from './atlas-runtime-json.js';
 import {orderAtlasPlaces} from './atlas-order.js';
 
 // One entry per original Atlas destination. Keep anchors, evidence and visit links
@@ -5,10 +6,7 @@ import {orderAtlasPlaces} from './atlas-order.js';
 const cache=new Map(),warm=new Map(),pending=new Map();
 function requestDocument(name){
  if(pending.has(name))return pending.get(name);
- const result=fetch(new URL('../assets/data/'+name+'.json',import.meta.url)).then(response=>{
-  if(!response.ok)throw Error('No se pudo abrir '+name+' ('+response.status+')');
-  return response.json();
- }).catch(error=>{if(cache.get(name)===result)cache.delete(name);if(warm.get(name)===result)warm.delete(name);throw error;})
+ const result=readAtlasDocument(name).catch(error=>{if(cache.get(name)===result)cache.delete(name);if(warm.get(name)===result)warm.delete(name);throw error;})
  .finally(()=>pending.delete(name));
  pending.set(name,result);
  return result;

@@ -1,3 +1,4 @@
+import {readAtlasDocument} from './atlas-runtime-json.js';
 import {ciudadelaNeckDetail} from './castle-ciudadela-neck.js';
 import {CASTELL_PAVING,setCastellPavingEra} from './theatre-castell-paving.js';
 import {fitTheatreGraniteTerrain} from './theatre-road-rigola.js';
@@ -844,14 +845,14 @@ async function ensureRegionData(region){
  if(region==='sagunto'&&geo||region==='puerto'&&portGeo||region==='coast'&&coastGeo)return;
  if(baseDataLoads.has(region))return baseDataLoads.get(region);
  const prefix=region==='sagunto'?'':region==='puerto'?'port-':'coast-',names=['cartography','elevation',...(region==='coast'?['water']:[])];
- const task=(async()=>{const data=await Promise.all(names.map(async name=>{const r=await fetch(`./assets/data/${prefix}${name}.json`);if(!r.ok)throw new Error(`No se pudo cargar ${prefix}${name}`);return r.json();}));
+ const task=(async()=>{const data=await Promise.all(names.map(name=>readAtlasDocument(prefix+name)));
  if(region==='sagunto'){[geo,elevation]=data;rawHeight=createHeightSampler(elevation);}else if(region==='puerto'){[portGeo,portElevation]=data;portHeight=createHeightSampler(portElevation);}else{[coastGeo,coastElevation,coastWater]=data;coastHeight=createHeightSampler(coastElevation);waterMask=createWaterMask(coastWater,project);}})();
  baseDataLoads.set(region,task);try{await task;}finally{baseDataLoads.delete(region);}
 }
 
 async function ensureLandscapeData(region){
  if(landscapes[region]?.geo)return landscapes[region];if(landscapeDataLoads.has(region))return landscapeDataLoads.get(region);
- const task=(async()=>{const [geo,elevation,water]=await Promise.all(['cartography','elevation','water'].map(async name=>{const r=await fetch(`./assets/data/${region}-${name}.json`);if(!r.ok)throw new Error(`No se pudo cargar ${region}-${name}`);return r.json();}));const land={geo,elevation,water,height:createHeightSampler(elevation)};landscapes[region]=land;return land;})();landscapeDataLoads.set(region,task);try{return await task;}finally{landscapeDataLoads.delete(region);}
+ const task=(async()=>{const [geo,elevation,water]=await Promise.all(['cartography','elevation','water'].map(name=>readAtlasDocument(region+'-'+name)));const land={geo,elevation,water,height:createHeightSampler(elevation)};landscapes[region]=land;return land;})();landscapeDataLoads.set(region,task);try{return await task;}finally{landscapeDataLoads.delete(region);}
 }
 function disposeRegion(region){
  registeredScenes.dispose(region);
