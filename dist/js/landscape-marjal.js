@@ -1,4 +1,5 @@
-import * as THREE from 'three';
+// Use the shared core directly: the terrain worker has no HTML import map.
+import * as THREE from '../assets/vendor/three.core.js';
 
 // Marjal dels Moros. Geographic alignments from OSM; plant communities and
 // minor timber architecture are explanatory approximations, never a live census.
@@ -40,14 +41,38 @@ function timberPlatform(b,item,project,heightAt,walkLevels){const p=project(...i
  return{point:new THREE.Vector3(p.x,base+.9,p.z),ground:base};
 }
 function boardwalk(b,item,project,heightAt){
- const cs=item.coordinates.map(c=>project(...c)),w=item.width,base=Math.max(...cs.map(p=>heightAt(p.x,p.z)))+.46,edges=[];let length=0;
+ const cs=item.coordinates.map(c=>project(...c)),w=item.width,base=Math.max(...cs.map(p=>heightAt(p.x,p.z)))+.46,edges=[],lowCurbsThrough=item.edgeProfile?.kind==='low-timber-curb'?item.edgeProfile.throughVertex:0;let length=0;
  // A shared miter at every mapped vertex keeps both deck and rails continuous.
  for(let i=0;i<cs.length;i++){const p=cs[i],prev=cs[Math.max(0,i-1)],next=cs[Math.min(cs.length-1,i+1)];let ax=p.x-prev.x,az=p.z-prev.z,bx=next.x-p.x,bz=next.z-p.z;const al=Math.hypot(ax,az),bl=Math.hypot(bx,bz);if(al){ax/=al;az/=al;}else{ax=bx/bl;az=bz/bl;}if(bl){bx/=bl;bz/=bl;}else{bx=ax;bz=az;}let nx=-az-bz,nz=ax+bx;const nl=Math.hypot(nx,nz)||1;nx/=nl;nz/=nl;const half=w/2/Math.max(.3,nx*(-bz)+nz*bx);edges.push({left:{x:p.x+nx*half,z:p.z+nz*half},right:{x:p.x-nx*half,z:p.z-nz*half}});}
  const mix=(a,c,t)=>({x:a.x+(c.x-a.x)*t,z:a.z+(c.z-a.z)*t});
  const solid=(p,tint)=>{const hi=p.map(v=>[v.x,base,v.z]),lo=p.map(v=>[v.x,base-.11,v.z]);quad(b,'wood',hi[0],hi[1],hi[2],hi[3],tint);quad(b,'wood',lo[3],lo[2],lo[1],lo[0],tint*.85);for(let j=0;j<4;j++)quad(b,'wood',lo[j],lo[(j+1)%4],hi[(j+1)%4],hi[j],tint*.92);};
- for(let i=1;i<cs.length;i++){const a=cs[i-1],c=cs[i],len=Math.hypot(c.x-a.x,c.z-a.z);if(len<.05)continue;length+=len;const before=edges[i-1],after=edges[i],steps=Math.ceil(len/.19);
+ for(let i=1;i<cs.length;i++){const a=cs[i-1],c=cs[i],len=Math.hypot(c.x-a.x,c.z-a.z);if(len<.05)continue;length+=len;const before=edges[i-1],after=edges[i],steps=Math.ceil(len/.19),lowCurbs=i<=lowCurbsThrough;
   for(let j=0;j<steps;j++){const t0=(j+.027)/steps,t1=(j+.973)/steps;solid([mix(before.left,after.left,t0),mix(before.left,after.left,t1),mix(before.right,after.right,t1),mix(before.right,after.right,t0)],.89+.10*Math.sin(j*1.7+i));}
-  for(const side of['left','right']){const aa=before[side],cc=after[side],railLength=Math.hypot(cc.x-aa.x,cc.z-aa.z),count=Math.ceil(railLength/1.55);for(let j=i===1?0:1;j<=count;j++){const p=mix(aa,cc,j/count);b.beam('woodDark',[p.x,Math.min(base-.26,heightAt(p.x,p.z)-.3),p.z],[p.x,base+1.06,p.z],.065,.88,8);for(const yy of[base+.35,base+.95])b.box('fastener',p.x,yy,p.z,.016,.034,.14,0,.8);}for(const [offset,r,key]of[[1,.052,'wood'],[.48,.037,'woodDark']])b.beam(key,[aa.x,base+offset,aa.z],[cc.x,base+offset,cc.z],r);const ba=mix(a,aa,.66),bc=mix(c,cc,.66);b.beam('woodDark',[ba.x,base-.2,ba.z],[bc.x,base-.2,bc.z],.10,.9,6);}
+  for(const side of['left','right']){
+   const aa=before[side],cc=after[side],railLength=Math.hypot(cc.x-aa.x,cc.z-aa.z),count=Math.ceil(railLength/1.55);
+   for(let j=i===1||i===lowCurbsThrough+1?0:1;j<=count;j++){
+    if(lowCurbs&&i===lowCurbsThrough&&i<cs.length-1&&j===count)continue;
+    const p=mix(aa,cc,j/count);
+    b.beam('woodDark',[p.x,Math.min(base-.26,heightAt(p.x,p.z)-.3),p.z],[p.x,base+(lowCurbs?-.11:1.06),p.z],.065,.88,8);
+    if(!lowCurbs)for(const yy of[base+.35,base+.95])b.box('fastener',p.x,yy,p.z,.016,.034,.14,0,.8);
+   }
+   if(lowCurbs){
+    // The photographed saladar crossing has low timber stops. Share the same
+    // miters as its existing deck; the 6 × 12 cm section is an approximation.
+    const at=mix(aa,a,.12/w),ct=mix(cc,c,.12/w),upper=base+.12;
+    const pt=(p,y)=>[p.x,y,p.z];
+    const face=(p,q,r,s,tint)=>side==='left'?quad(b,'wood',p,q,r,s,tint):quad(b,'wood',s,r,q,p,tint);
+    face(pt(aa,upper),pt(cc,upper),pt(ct,upper),pt(at,upper),.97);
+    face(pt(aa,base),pt(cc,base),pt(cc,upper),pt(aa,upper),.84);
+    face(pt(ct,base),pt(at,base),pt(at,upper),pt(ct,upper),.90);
+    if(i===1)face(pt(at,base),pt(aa,base),pt(aa,upper),pt(at,upper),.88);
+    if(i===Math.min(cs.length-1,lowCurbsThrough))face(pt(cc,base),pt(ct,base),pt(ct,upper),pt(cc,upper),.88);
+   }else{
+    for(const [offset,r,key]of[[1,.052,'wood'],[.48,.037,'woodDark']])b.beam(key,[aa.x,base+offset,aa.z],[cc.x,base+offset,cc.z],r);
+   }
+   const ba=mix(a,aa,.66),bc=mix(c,cc,.66);
+   b.beam('woodDark',[ba.x,base-.2,ba.z],[bc.x,base-.2,bc.z],.10,.9,6);
+  }
  }
  return{coordinates:cs,base,length};
 }
@@ -90,7 +115,7 @@ export function createMarshLandscape({heightAt,project,records,data}){
  for(const walk of Object.values(walks))for(let i=1;i<walk.coordinates.length;i++){const a=walk.coordinates[i-1],c=walk.coordinates[i],len=Math.hypot(c.x-a.x,c.z-a.z),nx=-(c.z-a.z)/len,nz=(c.x-a.x)/len;for(let d=1;d<len;d+=2.9)for(const side of[-1,1])for(const distance of[3.1,5.8,9.4]){const x=a.x+(c.x-a.x)*d/len+nx*side*(distance+rnd()),z=a.z+(c.z-a.z)*d/len+nz*side*(distance+rnd());if(clear(x,z))add(inside(saladar,x,z)?'salt':'reed',x,z,.65);}}
  for(const type of['reed','cattail','rush','salt'])vegetation.add(meshInstances(template(type),points[type],type==='reed'?'Carrizal':type==='cattail'?'Eneas de las orillas':type==='rush'?'Juncos y pradera húmeda':'Matorral de saladar'));
  const center=project(...record.coordinate),ceacv=project(...s.ceacv.coordinate),walk=walks['164647482'],near=walk.coordinates[Math.min(5,walk.coordinates.length-2)],toward=walk.coordinates[Math.min(6,walk.coordinates.length-1)],lookAhead=walk.coordinates[Math.min(7,walk.coordinates.length-1)],sal=project(-.25375,39.62395);
- const focuses={estany:{label:'L’Estany y su observatorio',point:obs.estany.point,offset:[24,14,27],note:'Plataforma de madera sobre el borde de la laguna. La carpintería y las alturas menores son aproximadas.'},pasarela:{label:'Pasarela · a baja altura',point:new THREE.Vector3(lookAhead.x,walk.base+1.0,lookAhead.z),position:new THREE.Vector3(near.x+(toward.x-near.x)*.381,walk.base+1.65,near.z+(toward.z-near.z)*.381),target:new THREE.Vector3(lookAhead.x,walk.base+1.0,lookAhead.z),note:'Encuadre virtual sobre la pasarela cartografiada. No representa una ruta libre ni garantiza su estado o apertura física.'},saladar:{label:'El saladar',point:new THREE.Vector3(sal.x,heightAt(sal.x,sal.z)+.45,sal.z),offset:[90,60,65],note:'Vegetación baja y tolerante a la sal. La distribución de las plantas es ilustrativa, apoyada en las comunidades documentadas.'},senillar:{label:'Observatori del Senillar',point:obs.senillar.point,offset:[25,16,28]},panoramica:{label:'Mirador panorámico',point:new THREE.Vector3(pan.x,panBase+1.5,pan.z),offset:[320,250,300],note:'Una vista amplia para leer la relación entre lagunas, carrizal, costa y paisaje agrícola.'},fotges:{label:'Observatori de les Fotges',point:obs.fotges.point,offset:[24,14,25]},era:{label:'Observatori de l’Era',point:obs.era.point,offset:[24,15,24]},ceacv:{label:'Alqueria dels Frares',point:new THREE.Vector3(ceacv.x,heightAt(ceacv.x,ceacv.z)+3,ceacv.z),offset:[82,55,85],note:'Sede del CEACV. La edificación de contexto conserva su huella; alzados y detalles son aproximados.'}};
+ const focuses={estany:{label:'L’Estany y su observatorio',point:obs.estany.point,offset:[24,14,27],note:'Plataforma de madera sobre el borde de la laguna. La carpintería y las alturas menores son aproximadas.'},pasarela:{label:'Pasarela · a baja altura',point:new THREE.Vector3(lookAhead.x,walk.base+1.0,lookAhead.z),position:new THREE.Vector3(near.x+(toward.x-near.x)*.381,walk.base+1.65,near.z+(toward.z-near.z)*.381),target:new THREE.Vector3(lookAhead.x,walk.base+1.0,lookAhead.z),note:'En la curva del saladar se ven tablones y listones bajos, no barandillas altas. La visita virtual no confirma el estado ni la apertura de la pasarela.'},saladar:{label:'El saladar',point:new THREE.Vector3(sal.x,heightAt(sal.x,sal.z)+.45,sal.z),offset:[90,60,65],note:'Vegetación baja y tolerante a la sal. La distribución de las plantas es ilustrativa, apoyada en las comunidades documentadas.'},senillar:{label:'Observatori del Senillar',point:obs.senillar.point,offset:[25,16,28]},panoramica:{label:'Mirador panorámico',point:new THREE.Vector3(pan.x,panBase+1.5,pan.z),offset:[320,250,300],note:'Una vista amplia para leer la relación entre lagunas, carrizal, costa y paisaje agrícola.'},fotges:{label:'Observatori de les Fotges',point:obs.fotges.point,offset:[24,14,25]},era:{label:'Observatori de l’Era',point:obs.era.point,offset:[24,15,24]},ceacv:{label:'Alqueria dels Frares',point:new THREE.Vector3(ceacv.x,heightAt(ceacv.x,ceacv.z)+3,ceacv.z),offset:[82,55,85],note:'Sede del CEACV. La edificación de contexto conserva su huella; alzados y detalles son aproximados.'}};
  let triangles=0,meshes=0;group.traverse(o=>{if(!o.isMesh)return;meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);});
  const site={id:record.id,group,currentGroup,vegetation,point:new THREE.Vector3(center.x,heightAt(center.x,center.z)+1,center.z),views:{offset:[1500,1700,1450],closeOffset:[450,350,500]},focuses,patches:[],exclusions:[],excludedRoadIds:s.boardwalks.map(x=>x.id),stats:{meshes,triangles,plantClumps:Object.fromEntries(Object.entries(points).map(([k,v])=>[k,v.length])),boardwalkLengthM:Object.values(walks).reduce((a,v)=>a+v.length,0),mappedObservatories:s.observatories.length,waterPolygonsForVegetationMask:water.length,rejectedWaterPoints:blockedWater,rejectedRoadPoints:blockedRoad,rejectedBuildingPoints:blockedBuilding,interpretation:'Plant distributions and minor architecture are interpretative; no live wildlife observations.'}};
  return{group,sites:{[record.id]:site}};

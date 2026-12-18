@@ -1,0 +1,170 @@
+import {strict as assert} from 'node:assert';
+import {createHash} from 'node:crypto';
+import {readFile, writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {deflateSync} from 'node:zlib';
+import {registerThreeTestLoader} from './three-test-loader.mjs';
+
+// Exercise the actual Atlas factory and native Simulator model. With --worker,
+// repeat the serialized terrain-worker entry point and compare the mesh buffers.
+registerThreeTestLoader();
+const nativeFetch=globalThis.fetch;
+globalThis.fetch=async (input,init)=>{
+ if(input?.protocol!=='file:')return nativeFetch(input,init);
+ try{return new Response(await readFile(input));}catch(error){if(error.code!=='ENOENT')throw error;return new Response('',{status:404});}
+};
+const read=async name=>JSON.parse(await readFile(new URL(`../dist/assets/data/${name}.json`,import.meta.url)));
+const [{createLandscapeHeritage,registerLandscapes},{createHeightSampler},{loadHeritageCatalog,atlasProject},
+ {buildHeritageModel,releaseModel},{project,terrainSampler},{progressiveRoute,compatibilityUrl},THREE]=await Promise.all([
+ import('../dist/js/landscapes.js'),import('../dist/js/terrain.js'),import('../dist/js/territory-heritage-catalog.js'),
+ import('../dist/js/territory-heritage-models.js'),import('../dist/js/territory-coordinates.js'),import('../dist/js/atlas-render-policy.js'),import('three'),
+]);
+const id='marjal-moros',woodPrefix='Carpintería y detalles del humedal',walkId='164647482';
+const [entry,dunes,palancia,data,dem]=await Promise.all(['landscape-marjal','landscape-dunes','landscape-palancia','marjal-cartography','marjal-elevation'].map(read));
+const rows=[],byId={},order=[];
+const records=registerLandscapes([entry,dunes,palancia],rows,byId,order);
+assert.deepEqual(order,[id,'dunas-almarda','rio-palancia']);
+assert.deepEqual(progressiveRoute('#marjal-moros/pasarela'),{id,stop:'pasarela',region:null});
+assert.equal(new URL(compatibilityUrl('https://atlas.test/?atlas3d=progresivo#marjal-moros/pasarela')).hash,'#simulador/marjal-moros/pasarela');
+assert.equal(byId[id].category,'Paisajes');
+assert.deepEqual(byId[id].explorationOrder,['estany','pasarela','saladar','senillar','panoramica','fotges','era','ceacv']);
+assert.deepEqual(byId[id].observationPoints.find(stop=>stop.id==='pasarela').coordinate,[-.2536308,39.6243337]);
+assert.match(byId[id].observationPoints.find(stop=>stop.id==='pasarela').note,/listones bajos/);
+const record=records[id],walk=record.survey.boardwalks.find(w=>w.id===walkId),baselineRecords=structuredClone(records);
+assert.deepEqual(walk.edgeProfile,{kind:'low-timber-curb',throughVertex:8});
+assert.deepEqual(record.survey.boardwalks.filter(w=>w.edgeProfile).map(w=>w.id),[walkId]);
+delete baselineRecords[id].survey.boardwalks.find(w=>w.id===walkId).edgeProfile;
+const heightAt=createHeightSampler(dem);
+const makeAtlas=records=>createLandscapeHeritage('marjal',{heightAt,project:atlasProject,records,data}).sites[id];
+const baseline=makeAtlas(baselineRecords),candidate=makeAtlas(records);
+const findWood=group=>group.getObjectByName(woodPrefix);
+const meshTriangles=(group,filter=()=>true)=>findWood(group).children.flatMap(mesh=>{
+ const p=mesh.geometry.attributes.position.array,tri=[];
+ for(let j=0;j<p.length;j+=9){
+  const points=[...p.subarray(j,j+9)];
+  if(filter(points,mesh.name))tri.push({key:mesh.name.split(' · ').at(-1),points});
+ }
+ return tri;
+});
+const hash=rows=>createHash('sha256').update(JSON.stringify(rows)).digest('hex');
+const timberDigest=entries=>{
+ const hashObject=createHash('sha256');
+ for(const [name,array] of entries.sort(([a],[b])=>a.localeCompare(b)))hashObject.update(name).update(Buffer.from(array.buffer,array.byteOffset,array.byteLength));
+ return hashObject.digest('hex');
+};
+const meshDigest=model=>timberDigest(findWood(model).children.map(m=>[m.name,m.geometry.attributes.position.array]));
+const p=walk.coordinates.map(ll=>atlasProject(...ll));
+const distLine=(x,z,path)=>Math.min(...path.slice(1).map((b,j)=>{
+ const a=path[j],dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz)));
+ return Math.hypot(x-a.x-t*dx,z-a.z-t*dz);
+}));
+const base=path=>Math.max(...path.map(q=>heightAt(q.x,q.z)))+.46;
+const b=base(p),span=p.slice(0,9),ys=t=>[t[1],t[4],t[7]],zRange=(t,path,distance)=>[0,3,6].every(i=>distLine(t[i],t[i+2],path)<distance);
+const deck=(t,name)=>name.endsWith(' · wood')&&zRange(t,p,1.3)&&Math.max(...ys(t))<=b+1e-5;
+const elsewhere=t=>[0,3,6].every(i=>distLine(t[i],t[i+2],span)>1.65);
+for(const filter of [deck,elsewhere]){
+ const a=meshTriangles(baseline.group,filter),z=meshTriangles(candidate.group,filter);
+ assert.ok(a.length>100);
+ assert.equal(hash(z),hash(a),'El tablero y la carpintería fuera de la curva no pueden cambiar');
+}
+assert.deepEqual(candidate.focuses.pasarela.position.toArray(),baseline.focuses.pasarela.position.toArray());
+assert.deepEqual(candidate.focuses.pasarela.target.toArray(),baseline.focuses.pasarela.target.toArray());
+assert.deepEqual(candidate.stats.plantClumps,baseline.stats.plantClumps);
+assert.equal(candidate.stats.boardwalkLengthM,baseline.stats.boardwalkLengthM);
+const geometryAudit=(group,baseHeight,path=p)=>{
+ const inner=meshTriangles(group,t=>zRange(t,path.slice(1,8),1.25));
+ assert.ok(inner.length>100);
+ return Math.max(...inner.flatMap(({points:t})=>ys(t).map(y=>y-baseHeight)));
+};
+const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<.001,`${actual} != ${expected}`);
+const oldMargin=geometryAudit(baseline.group,b),newMargin=geometryAudit(candidate.group,b);
+close(oldMargin,1.06);close(newMargin,.12);
+assert.ok(candidate.stats.triangles<baseline.stats.triangles);
+const simInventory=await loadHeritageCatalog(project);
+assert.equal(simInventory.issues.length,0);
+assert.equal(simInventory.places.find(place=>place.id===id).href,'#marjal-moros');
+// A tiny constant-height grid isolates the timber geometry from the terrain
+// stitching options. The worker and the native simulator sample the same grid.
+const grids={base:{width:2,height:2,bounds:[-20000,-20000,25000,25000],unit:.01,data:new Int16Array([150,150,150,150])}};
+const simArgs={...simInventory,project,heightAt:terrainSampler(grids),needed:()=>true};
+const native=await buildHeritageModel(id,simArgs);
+assert.ok(native?.group);
+close(geometryAudit(native.group,1.96),.12);
+const nativeDigest=meshDigest(native.group);
+const workerOption=process.argv.indexOf('--worker');
+if(workerOption!==-1){
+ // A mocked DedicatedWorkerGlobalScope exercises the distributed worker
+ // handler and its transfer payload, without WebKit, GPU or screen access.
+ let result;
+ globalThis.self={postMessage(value){result=value;}};
+ const candidatePath=process.argv[workerOption+1];
+ const workerPath=candidatePath&&!candidatePath.startsWith('--')?pathToFileURL(resolve(candidatePath)):new URL('../dist/js/territory-heritage-worker.js',import.meta.url);
+ await import(workerPath.href);
+ await self.onmessage({data:{grids}});
+ await self.onmessage({data:{id}});
+ assert.equal(result?.error,undefined);
+ assert.equal(result?.id,id);
+ const workerDigest=timberDigest(result.objects.filter(o=>o.name.startsWith(woodPrefix))
+  .map(o=>[o.name,result.geometries[o.geometry].attributes.position.array]));
+ assert.equal(workerDigest,nativeDigest,'Regenera el bundle: las posiciones nativas de la Marjal y las del worker divergen');
+ console.log('Paridad worker/nativo SHA-256:',workerDigest);
+}
+console.log(`Atlas y Simulador nativo: curva ${oldMargin.toFixed(2)} → ${newMargin.toFixed(2)} m sobre el tablero; ${baseline.stats.triangles-candidate.stats.triangles} triángulos menos.`);
+console.log('Tablero, carpintería fuera de la curva, vegetación, cámara y 8 paradas conservados. Digest Simulador nativo:',nativeDigest);
+
+const option=process.argv.indexOf('--comparison');
+if(option!==-1){
+ const dest=process.argv[option+1];assert.ok(dest);
+ // Render the actual source geometry as a CPU-only axonometric comparison.
+ // No real photos, water materials or background are copied into this figure.
+ const aim=p[5],camera=new THREE.OrthographicCamera(-12,12,4.7,-4.7,.1,120);
+ camera.position.set(aim.x-11,b+7.5,aim.z+16);camera.lookAt(aim.x,b,aim.z);camera.updateMatrixWorld();
+ const colors={wood:[184,151,108],woodDark:[124,100,73],fastener:[72,70,65]};
+ const width=594,height=241;
+ const pngChunk=(type,bytes)=>{
+  const name=Buffer.from(type),head=Buffer.alloc(4),tail=Buffer.alloc(4);
+  head.writeUInt32BE(bytes.length);
+  let crc=-1;
+  for(const payload of [name,bytes])for(const x of payload){crc^=x;for(let i=0;i<8;i++)crc=(crc>>>1)^(crc&1?0xedb88320:0);}
+  tail.writeUInt32BE((crc^-1)>>>0);
+  return Buffer.concat([head,name,bytes,tail]);
+ };
+ const cross=(a,b,x,y)=>(b.x-a.x)*(y-a.y)-(b.y-a.y)*(x-a.x);
+ const illuminate=(a,b,c)=>{
+  const u=new THREE.Vector3().subVectors(b,a),v=new THREE.Vector3().subVectors(c,a);
+  return .73+Math.abs(u.cross(v).normalize().dot(new THREE.Vector3(-.25,.84,.48).normalize()))*.27;
+ };
+ const axo=(group,left)=>{
+  const pixels=Buffer.alloc(height*(4*width+1)),depth=new Float64Array(width*height).fill(Infinity);
+  const selected=meshTriangles(group,t=>[0,3,6].some(i=>Math.hypot(t[i]-aim.x,t[i+2]-aim.z)<23));
+  for(const {key,points} of selected){
+   if(!(key in colors))continue;
+   const source=[0,3,6].map(i=>new THREE.Vector3(...points.slice(i,i+3)));
+   const [a,c,d]=source.map(p=>{const v=p.clone().project(camera);return{x:width*(1+v.x)/2,y:height*(1-v.y)/2,z:v.z};});
+   const area=cross(a,c,d.x,d.y),light=illuminate(...source);
+   if(Math.abs(area)<1e-6)continue;
+   const y0=Math.max(0,Math.floor(Math.min(a.y,c.y,d.y))),y1=Math.min(height-1,Math.ceil(Math.max(a.y,c.y,d.y)));
+   const x0=Math.max(0,Math.floor(Math.min(a.x,c.x,d.x))),x1=Math.min(width-1,Math.ceil(Math.max(a.x,c.x,d.x)));
+   const yMax=Math.max(...ys(points)),yMin=Math.min(...ys(points));
+   const color=yMax>b+.4?[222,166,110]:yMax>b+.10&&yMin>=b-1e-5?[231,191,131]:colors[key];
+   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+    const w1=cross(c,d,x+.5,y+.5)/area,w2=cross(d,a,x+.5,y+.5)/area,w3=1-w1-w2;
+    if(Math.min(w1,w2,w3)<0)continue;
+    const z=w1*a.z+w2*c.z+w3*d.z,index=y*width+x;
+    if(z>=depth[index])continue;
+    depth[index]=z;
+    const off=y*(4*width+1)+4*x+1;
+    for(let i=0;i<3;i++)pixels[off+i]=Math.round(color[i]*light);
+    pixels[off+3]=255;
+   }
+  }
+  const hdr=Buffer.alloc(13);hdr.writeUInt32BE(width,0);hdr.writeUInt32BE(height,4);hdr[8]=8;hdr[9]=6;
+  const png=Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),pngChunk('IHDR',hdr),pngChunk('IDAT',deflateSync(pixels)),pngChunk('IEND',Buffer.alloc(0))]);
+  return `<image x="${left}" y="111" width="${width}" height="${height}" xlink:href="data:image/png;base64,${png.toString('base64')}"/>`;
+ };
+ const label='font-family="system-ui,sans-serif"';
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1248" height="422" viewBox="0 0 1248 422" role="img" aria-labelledby="title desc"><title id="title">Marjal dels Moros: el paso del saladar</title><desc id="desc">La misma curva del modelo antes, con representación genérica de barandillas de un metro, y después, con listones de doce centímetros aproximados.</desc><rect width="1248" height="422" fill="#172e30"/><text x="24" y="38" fill="#f4e3ba" font-size="25" font-weight="700" ${label}>Marjal dels Moros · Pasarela del saladar</text><text x="24" y="64" fill="#c8d3c3" font-size="15" ${label}>Comparativa de la misma curva, generada con la geometría del Atlas; entorno omitido.</text><defs><clipPath id="before"><rect x="24" y="111" width="594" height="241" rx="8"/></clipPath><clipPath id="after"><rect x="630" y="111" width="594" height="241" rx="8"/></clipPath></defs><rect x="24" y="111" width="594" height="241" rx="8" fill="#29474a"/><rect x="630" y="111" width="594" height="241" rx="8" fill="#29474a"/><g clip-path="url(#before)">${axo(baseline.group,24)}</g><g clip-path="url(#after)">${axo(candidate.group,630)}</g><text x="24" y="99" fill="#f4e3ba" font-size="16" font-weight="700" ${label}>ANTES · BARANDILLA GENÉRICA</text><text x="630" y="99" fill="#f4e3ba" font-size="16" font-weight="700" ${label}>AJUSTE · LISTONES BAJOS</text><text x="24" y="388" fill="#c8d3c3" font-size="15" ${label}>Mismo tablero y trazado. Los 12 cm del listón son interpretativos, no una cota levantada.</text></svg>\n`;
+ await writeFile(dest,svg);
+}
+releaseModel(native.group);
