@@ -595,15 +595,29 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   const centerH=heightAt(center.x,center.z),roofY=centerH+1.45;
   const rings=lift=>corners.map(p=>[p.x,lift,p.z]).reverse();
   const basePoints=corners.map(p=>[p.x,heightAt(p.x,p.z)-.26,p.z]).reverse();
-  const frameY=roofY-.046,bandY=frameY-.127;
-  // In Aparici 2025 (CASVA 7, p. 17), the low support is irregular stone
-  // below a thin pale edge and blue-grey reflections. Retain the closed mass.
-  shell(batch,key(cover,'east-masonry','modern'),basePoints,rings(bandY),.94);
-  shell(batch,key(cover,'worn-ashlar','modern'),rings(bandY),rings(frameY),1.04);
+  const frameY=roofY-.046,lipY=frameY-.045,bearingY=frameY-.165;
   const along=(x,z,y)=>[mix(mix(corners[0].x,corners[1].x,x),mix(corners[3].x,corners[2].x,x),z),
     y,mix(mix(corners[0].z,corners[1].z,x),mix(corners[3].z,corners[2].z,x),z)];
-  // The left shoulder and downhill bright frame are wider than the
-  // opposite edges. Centres of the three breaks are visible in 2024/25.
+  const surround=key(cover,'east-masonry','modern');
+  const [a,b,c,d,e,f,g,h]=[...basePoints,...rings(bearingY)];
+  // Burchell 097/102: pale board-finished south face, rubble on the
+  // path side. Keep the overall ring and close its top, without an interior.
+  batch.raw(key(cover,'east-render','modern'),[a,b,f,a,f,e].flat(),1.095);
+  batch.raw(surround,[e,f,g,e,g,h,a,d,c,a,c,b,b,c,g,b,g,f,c,d,h,c,h,g,d,a,e,d,e,h].flat(),.94);
+  // In the 2017 and 2025 photos a shadow line separates the bearing walls
+  // from the thin edge. Recess an opaque backing, not a visible interior.
+  const fascia=key(cover,'worn-ashlar','modern');
+  shell(batch,fascia,rings(lipY),rings(frameY),1.04);
+  const footprint=(x0,x1,z0,z1,y)=>[along(x0,z0,y),along(x1,z0,y),along(x1,z1,y),along(x0,z1,y)].reverse();
+  shell(batch,key(cover,'east-recess','modern'),footprint(.044,.956,.10,.90,bearingY-.008),footprint(.044,.956,.10,.90,lipY+.008),.79);
+  // Approximate the three intermediate supports under the pane breaks.
+  // Leave their ends inset and keep all four panes at their previous level.
+  for(const x of [.284,.503,.728]){
+    for(const [z0,z1] of [[.013,.115],[.885,.987]]){
+      const shape=y=>footprint(x-.0045,x+.0045,z0,z1,y);
+      shell(batch,fascia,shape(bearingY-.008),shape(lipY+.008),1.01);
+    }
+  }
   const panes=[[.092,.271],[.297,.490],[.516,.715],[.741,.945]];
   for(let i=0;i<panes.length;i++){
     const [a,b]=panes[i];

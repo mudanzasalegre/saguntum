@@ -1,0 +1,9 @@
+# San Fernando · El vidrio ya no parece pegado al zócalo
+
+En la [vista desde la ladera de Simon Burchell, 24 de marzo de 2017](https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_097.jpg), el perfil de vidrio queda ligeramente por encima del pretil claro del sur. Desde el camino, [la vista 102 de la misma serie](https://commons.wikimedia.org/wiki/File:Castillo_de_Sagunto_102.jpg) muestra un zócalo distinto, de mampostería. También se distingue la franja oscura bajo el borde en la [vista de Miguel Aparici de 2025, *CASVA* 7, p. 17](https://casvacastillosvalencianos.wordpress.com/wp-content/uploads/2025/07/casva-7-julio-agosto-septiembre-2025.pdf#page=17). El [plano anotado](visita16-san-fernando-cubierta-orientacion.md) explica cómo se han separado los dos lados de la cubierta y el vano próximo.
+
+![Cubierta desde los lados sur y norte, antes y después](visita16-san-fernando-cubierta-junta-visores.webp)
+
+Se diferencia el frente sur más claro y se separa el borde fino del vidrio mediante una junta en sombra. Los tres apoyos intermedios del modelo siguen las divisiones de los paños. Su número, el perfil de fijación y los 12 cm de junta están interpretados a partir de las fotos; no son medidas de campo. Se mantienen los cuatro paños, el perímetro, la cota superior y la opacidad. Tras la junta hay un fondo cerrado: no se recrean todavía los peldaños, el arco ni el espacio que pudiera haber más allá.
+
+Las vistas superior y de ambos lados se comprobaron en WebGL 2 en el Atlas progresivo y en el Simulador. Los rayos laterales alcanzan el zócalo en la zona baja y el fondo de la junta debajo del vidrio; no atraviesan la cubierta. Las mallas ajenas a esta pieza y los cuatro paños conservan sus posiciones y el itinerario no se cambia. Validación móvil emulada, no Safari físico. Sin publicación en el Site.
