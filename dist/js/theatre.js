@@ -142,6 +142,14 @@ function stoneTexture(kind='masonry'){
 // End grain and seams are generated, not sampled from the archive photo.
 // Own procedural finish for the ashlar seen from Carrer Vell (D01 p.35).
 // Colour and individual stones are interpretive; no pixels copied.
+// Visible sheet-metal outline from the true ICV 2025 orthophoto. The
+// pitched canopy stops against the inner scenic wall; the narrow gallery
+// behind it and the town-side parapet are not part of that sheet.
+export const THEATRE_CANOPY_ENVELOPE=Object.freeze({
+ width:46.10,frontZ:-4.55,backZ:-18.70,slope:.075,crown:20.20,
+ source:'ICV true orthophoto, 2025; Grassi and Portaceli, transverse section A–A',
+ elevations:'existing model datum and interpretive slope, orthophoto used only in plan'
+});
 function outerCaveaStoneTexture(){
  if(typeof document==='undefined')return null;
  const n=512,canvas=document.createElement('canvas');canvas.width=canvas.height=n;
@@ -844,22 +852,24 @@ function appendStageEastGrilles(b,key,sideX,z){
  // A broad, pale, shallowly inclined canopy shelters the timber stage. The
  // underside is modelled independently so interior views read the wood and
  // sparse truss structure instead of the roof's exterior metal colour.
- const roofFront=-3.5,roofBack=-23,slope=.075,roofTop=z=>20.2+(z-roofFront)*slope,roofCenter=(roofFront+roofBack)/2,roofAngle=-Math.atan(slope);
- const roofGeo=new THREE.BoxGeometry(52.1,.24,(roofFront-roofBack)/Math.cos(roofAngle)),roofMatrix=new THREE.Matrix4().compose(new THREE.Vector3(0,roofTop(roofCenter)-.12,roofCenter),new THREE.Quaternion().setFromEuler(new THREE.Euler(roofAngle,0,0)),new THREE.Vector3(1,1,1));
+ const {width:roofWidth,frontZ:roofFront,backZ:roofBack,slope,crown}=THEATRE_CANOPY_ENVELOPE,roofTop=z=>crown+(z-roofFront)*slope,roofCenter=(roofFront+roofBack)/2,roofAngle=-Math.atan(slope);
+ const roofGeo=new THREE.BoxGeometry(roofWidth,.24,(roofFront-roofBack)/Math.cos(roofAngle)),roofMatrix=new THREE.Matrix4().compose(new THREE.Vector3(0,roofTop(roofCenter)-.12,roofCenter),new THREE.Quaternion().setFromEuler(new THREE.Euler(roofAngle,0,0)),new THREE.Vector3(1,1,1));
  appendTheatreCanopyFront(THREE,b,K('cubierta','contemporary','roof'),roofGeo,roofMatrix);roofGeo.dispose();
  let slat=0;
  for(let z=roofBack+.15;z<roofFront;z+=.49,slat++){
   const tone=.93+.065*Math.sin(slat*1.76)+.029*Math.sin(slat*3.13);
-  b.box(K('cubierta','contemporary','timber'),0,roofTop(z)-.31,z,51.6,.18,.17,0,tone);
+  b.box(K('cubierta','contemporary','timber'),0,roofTop(z)-.31,z,roofWidth-.5,.18,.17,0,tone);
  }
- for(let x=-25.5;x<=25.6;x+=4.25){
+ const outerRib=Math.floor((roofWidth/2-.2)/4.25);
+ for(let bay=-outerRib;bay<=outerRib;bay++){
+  const x=bay*4.25;
   beam3(b,K('cubierta','contemporary','roof'),[x,roofTop(roofBack)+.025,roofBack],[x,roofTop(roofFront)+.025,roofFront],.025,.04);
  }
- const roofCrossing=appendTheatreCanopyCrossing((a,z,w,d)=>beam3(b,K('cubierta','contemporary','metal'),a,z,w,d),roofBack,roofFront,roofTop);
- const roofLattice=appendTheatreCanopyLattice((a,z,w)=>beam3(b,K('cubierta','contemporary','metal'),a,z,w),roofBack,roofFront,roofTop);
- qa.rehabilitation.roof={front:roofFront,back:roofBack,width:52.1,frontTop:20.2,rearTop:roofTop(roofBack),slopeInterpretive:true,lattice:roofLattice,crossing:roofCrossing};
+ const roofCrossing=appendTheatreCanopyCrossing((a,z,w,d)=>beam3(b,K('cubierta','contemporary','metal'),a,z,w,d),roofBack,roofFront,roofTop,roofWidth);
+ const roofLattice=appendTheatreCanopyLattice((a,z,w)=>beam3(b,K('cubierta','contemporary','metal'),a,z,w),roofBack,roofFront,roofTop,roofWidth);
+ qa.rehabilitation.roof={front:roofFront,back:roofBack,width:roofWidth,frontTop:crown,rearTop:roofTop(roofBack),slopeInterpretive:true,lattice:roofLattice,crossing:roofCrossing,source:THEATRE_CANOPY_ENVELOPE.source,rearGalleryUncovered:true};
  plan('proscaenium',[[-22,-3],[22,-3],[22,-9.4],[-22,-9.4]],'stage','contemporary');
- plan('cubierta',[[-26.05,roofFront],[26.05,roofFront],[26.05,roofBack],[-26.05,roofBack]],'stage','contemporary');
+ plan('cubierta',[[-roofWidth/2,roofFront],[roofWidth/2,roofFront],[roofWidth/2,roofBack],[-roofWidth/2,roofBack]],'stage','contemporary');
 
  // Archaeological cutaway, schematically constrained by the documented 1.42 m
  // trench and 17 transverse walls / 16 wells. Variable individual well widths

@@ -7,8 +7,8 @@ export const THEATRE_CANOPY_LATTICE=Object.freeze({
  startInset:.395, endInset:.34,
  alignment:'longitudinal, parallel to the stage frontage',asBuilt:false
 });
-export function appendTheatreCanopyLattice(beam,roofBack,roofFront,roofTop) {
- const s=THEATRE_CANOPY_LATTICE,min=-s.width/2,max=s.width/2;
+export function appendTheatreCanopyLattice(beam,roofBack,roofFront,roofTop,roofWidth=52.1) {
+ const s=THEATRE_CANOPY_LATTICE,width=Math.min(s.width,roofWidth-1.3),min=-width/2,max=width/2;
  let rows=0,members=0;
  for(let z=roofBack+s.startInset;z<=roofFront-s.endInset;z+=s.nominalDepthSpacing){
   const upper=roofTop(z)-s.upperFromSlope,lower=roofTop(z)-s.lowerFromSlope;
@@ -32,10 +32,11 @@ export const THEATRE_CANOPY_CROSSING=Object.freeze({
  backInset:.16,frontInset:.09,offsetFromSlope:.465,width:.058,depth:.088,
  alignment:'downslope double metal profiles on the underside',asBuilt:false
 });
-export function appendTheatreCanopyCrossing(beam,roofBack,roofFront,roofTop) {
+export function appendTheatreCanopyCrossing(beam,roofBack,roofFront,roofTop,roofWidth=52.1) {
  const s=THEATRE_CANOPY_CROSSING,z0=roofBack+s.backInset,z1=roofFront-s.frontInset;
  let pairs=0,members=0;
  for(let x=s.startX;x<=s.lastX;x+=s.bay){
+  if(Math.abs(x)+s.halfPair+s.width/2>=roofWidth/2)continue;
   for(const sign of [-1,1]){
    const at=x+sign*s.halfPair;
    beam([at,roofTop(z0)-s.offsetFromSlope,z0],[at,roofTop(z1)-s.offsetFromSlope,z1],s.width,s.depth);members++;
