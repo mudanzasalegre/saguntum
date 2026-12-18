@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {loadHeritageCatalog} from './territory-heritage-catalog.js';
+import {documentData,loadHeritageCatalog} from './territory-heritage-catalog.js';
 import {buildHeritageModel,inRing,maskRing,modelId,normalizeBuildingId,overlapsRegisteredFootprint,releaseModel,warmHeritageModel} from './territory-heritage-models.js';
 import {overviewModels} from './territory-heritage-overview.js';
 import {heritageWorker} from './territory-heritage-loader.js';
@@ -207,6 +207,17 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
      if(!item)continue;
      if(!needed()){item.disposeVisit?.();releaseModel(item.group);continue;}
      dressHeritageSurfaces(item.group,atlasLighting);
+     if(id==='marjal-moros'){
+      // Marjal only. Retain the editorial water data, independent of the
+      // heritage constructor chosen by the streamer or the common sea mask.
+      try{
+       const [{createMarjalInlandPreview,attachMarjalInlandPreview},data,style]=await Promise.all([
+        import('./territory-marjal-water.js'),documentData('marjal-water'),documentData('marjal-water-pilot-style'),
+       ]);
+       if(!needed()){item.disposeVisit?.();releaseModel(item.group);continue;}
+       attachMarjalInlandPreview(item.group,createMarjalInlandPreview({data,style,project,heightAt}));
+      }catch(error){onError(new Error('Marjal · lámina de paisaje no disponible',{cause:error}));}
+     }
      item.sectionOccluder=excavation.model(item);
      item.group.updateWorldMatrix(true,true);item.lamps=[];
      if(id==='glorieta')item.townHallContext=item.group.getObjectByProperty('name','Ayuntamiento · fachada de contexto');
