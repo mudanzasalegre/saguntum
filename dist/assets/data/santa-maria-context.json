@@ -3601,12 +3601,12 @@
             39.6792596412
           ],
           [
-            -0.2788880654,
-            39.6791941834
+            -0.278890013,
+            39.6791948133
           ],
           [
-            -0.2789071012,
-            39.6791593175
+            -0.2789090488,
+            39.6791599474
           ],
           [
             -0.2791095071,
@@ -3621,7 +3621,7 @@
       ],
       "derived": true,
       "derivation": "Continuous paving around OSM street axes, clipped to cadastral/church/stair boundaries and the existing Plaza Mayor, Pescadería and Cervantes paving. The search envelope is not a surveyed road width.",
-      "areaM2": 414.192
+      "areaM2": 414.954
     },
     {
       "id": "santa-maria-pavimento-sagrario-0",

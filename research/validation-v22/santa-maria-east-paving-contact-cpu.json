@@ -1,0 +1,106 @@
+{
+  "profile": "CPU, native territorial model and pavement mask, not a rendered screenshot",
+  "before": {
+    "view": {
+      "plaza": {
+        "Escalinata norte · doble tramo y pretil macizo · stone": 1728,
+        "road": 102,
+        "Pavimento y bordes · cavallers · paving": 410
+      },
+      "lateral": {
+        "Santa María · campanario-base · stone": 152,
+        "Escalinata norte · doble tramo y pretil macizo · stone": 1151,
+        "Escalinata norte · pilastra baja oriental · stone": 195,
+        "Santa María · cimiento · stone": 15,
+        "Pavimento y bordes · cavallers · paving": 535,
+        "terrain": 56,
+        "road": 136
+      }
+    },
+    "vertical": {
+      "Escalinata norte · doble tramo y pretil macizo · stone": 1674,
+      "Santa María · campanario-base · stone": 8,
+      "terrain": 61,
+      "void": 3,
+      "road": 46,
+      "Pavimento y bordes · cavallers · paving": 130
+    }
+  },
+  "after": {
+    "view": {
+      "plaza": {
+        "Escalinata norte · doble tramo y pretil macizo · stone": 1696,
+        "Pavimento y bordes · cavallers · paving": 544
+      },
+      "lateral": {
+        "Santa María · campanario-base · stone": 152,
+        "Escalinata norte · doble tramo y pretil macizo · stone": 1083,
+        "Escalinata norte · pilastra baja oriental · stone": 195,
+        "Santa María · cimiento · stone": 3,
+        "Pavimento y bordes · cavallers · paving": 807
+      }
+    },
+    "vertical": {
+      "Escalinata norte · doble tramo y pretil macizo · stone": 1674,
+      "Santa María · campanario-base · stone": 8,
+      "Pavimento y bordes · cavallers · paving": 240
+    }
+  },
+  "fixedStairHits": 1674,
+  "rawTerrainAndStairUnchanged": true,
+  "entryPointFixtures": [
+    "/?atlas3d=progresivo&recuperar=webgl2#santa-maria/santa-maria-escalinata",
+    "/?atlas3d=progresivo&recuperar=webgl2#simulador/santa-maria/santa-maria-escalinata"
+  ],
+  "browser3d": "pending",
+  "generation": {
+    "surfaceCount": 3,
+    "areaM2": 861.943,
+    "overlapWithPlazaM2": 0.0,
+    "overlapWithBuildingsM2": 0.0,
+    "darkStripProbes": [
+      {
+        "local": [
+          22.51,
+          18.07
+        ],
+        "covered": true
+      },
+      {
+        "local": [
+          25.92,
+          17.03
+        ],
+        "covered": true
+      },
+      {
+        "local": [
+          28.19,
+          18.04
+        ],
+        "covered": true
+      },
+      {
+        "local": [
+          15.34,
+          19.13
+        ],
+        "covered": true
+      },
+      {
+        "local": [
+          8.1,
+          17.66
+        ],
+        "covered": true
+      },
+      {
+        "local": [
+          7.26,
+          16.47
+        ],
+        "covered": true
+      }
+    ]
+  }
+}
