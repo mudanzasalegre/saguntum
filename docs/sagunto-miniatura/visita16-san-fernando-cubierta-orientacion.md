@@ -15,3 +15,5 @@ Manuel Civera documentó en 2007 la rehabilitación reciente de una escalera a l
 La mención da **un nombre que buscar en los expedientes**. No basta para identificar el arco de las fotos con la fuente: no aparece el grifo, ni el fondo, ni un plano que ate el conjunto al mismo punto. La [boca vertical del aljibe fotografiada en otra ruta de 2017](https://s0.wklcdn.com/image_0/15093/17587990/11094249.700x525.jpg) tampoco es prueba de esa relación.
 
 Se incorpora el plano anotado al álbum de San Fernando. No se revela el subsuelo, ni se abre la reja, ni se cambian la cubierta, la navegación o el Site. [Ortofoto PNOA 2024](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities), IGN / CNIG / PNOA / SCNE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); recorte E733140–733250 / N4395265–4395340, EPSG:25830, anotación propia. Las fotos externas sólo se enlazan.
+
+**Seguimiento documental:** [fichas del IPCE para separar el desmontaje de la puerta, el reformado de 2006 y la intervención de 2016](visita16-san-fernando-expedientes-cubierta.md). No incluyen planos adjuntos en línea; la atribución de la escalera sigue abierta.

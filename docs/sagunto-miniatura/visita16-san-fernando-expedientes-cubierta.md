@@ -1,0 +1,15 @@
+# San Fernando · Qué expedientes pueden aclarar la cubierta sur
+
+La [planta y las fotografías de la cubierta](visita16-san-fernando-cubierta-orientacion.md) permiten reconocer el volumen exterior, pero no enlazar todavía la escalera de la reja blanca con esa planta. La cronología de Peruga y Carbonell y el catálogo del IPCE permiten separar los expedientes que conviene contrastar.
+
+| Pieza documental | Qué se ha comprobado | Qué no demuestra |
+| --- | --- | --- |
+| [PI-1524-1 · Desmontaje de la Puerta de San Fernando](https://catalogos.cultura.gob.es/opac/permalink/1@oai_albadoc_com_albala7_28490) | Ficha del expediente fechada en **2007**; figuran Sanchís, Portaceli, Peris y Domingo. En la consulta, el catálogo mostraba **0 adjuntos**. | No acredita que se ejecutara el desmontaje ni que sus planos muestren la cubierta de cuatro paños. |
+| **PI-1524.3** · Antecedente citado en [*ARSE* 53, p. 122](https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/art.carbonell-1.pdf#page=12) | Los autores sitúan en **2003** el proyecto inicial para dar paso a maquinaria. | No debe confundirse esa signatura de la bibliografía con PI-1524-1 ni tomar la fecha como la de la cubierta. |
+| [PI-1143 · Restauración del Castillo](https://catalogos.cultura.gob.es/opac/permalink/1@oai_albadoc_com_albala7_4588) | Ficha general de **2002–2006**, también con **0 adjuntos**. Peruga y Carbonell citan **PI-1143, 10 de 10** para el reformado de 2006 del acceso desde Clot del Moro y el suroeste de la batería de San Jorge. | Puede contener planos del sector, pero no se ha visto una hoja que sitúe cubierta, peldaños y arco a la vez. |
+
+El [inventario de Cultura](https://www.cultura.gob.es/planes-nacionales/ca/dam/jcr%3Acd5529bf-4b15-4a08-a75b-b87a461a4f32/valencia-actuaciones-historicas-defensiva.pdf#page=4) fecha en 2002–2006 una campaña de restauración del Castillo, no la obra de cada detalle. La [lectura de la ortofoto](visita16-san-fernando-cubierta-sur.md) ya sitúa un marco en esa posición en 2006. La actuación de **2016** descrita en la [página siguiente de *ARSE* 53](https://centroarqueologicosaguntino.es/wp-content/uploads/2021/03/art.carbonell-1.pdf#page=13) se refiere al zigzag hacia Ciudadela y a la protección de baños en su tramo intermedio: no se puede atribuir sin más a la cubierta que se distingue diez años antes.
+
+**Pieza que resolvería la duda:** una planta de estado reformado y una sección longitudinal que muestren en la misma traza el marco acristalado, la reja, la bajada y el arco; idealmente, acompañadas de una foto de obra que comparta alguna esquina visible. Primer expediente a contrastar: el reformado de 2006 dentro de PI-1143. Los proyectos de desmontaje son un contraste para no mezclar la puerta con lo que hay bajo el vidrio. La referencia de Civera a la fuente de Sant Jordi sigue siendo una pista, no una identificación.
+
+Sólo se consultaron fichas públicas y fuentes enlazadas; no se solicitó reproducción al archivo. Sin cambios en la geometría, los accesos o el Site.
