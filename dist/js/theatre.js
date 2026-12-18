@@ -7,6 +7,7 @@ import {appendCanopyWallPlates} from './theatre-canopy-wall-plates.js';
 import {appendScenicCentralLeaves} from "./theatre-scenic-central-leaves.js";
 import {appendScenicPatternPanel} from './theatre-frons-pattern.js';
 import {appendAditusOuterRing} from './theatre-aditus-outer-ring.js';
+import {ADITUS_PAVEMENT,appendAditusApronJoin} from './theatre-aditus-apron.js';
 import {appendStageStoneBesideColumn,STAGE_RUBBLE_FINISH,makeStageRubbleFinish,STAGE_RUBBLE_CROWN,makeStageRubbleCrown} from './theatre-stage-stone-by-column.js';
 import {appendMountedStageColumn,COLUMN_STONE_FINISH,makeColumnStoneGrain} from './theatre-mounted-column.js';
 import { SCENIC_PLINTH_FINISH, SCENIC_PLINTH_LIP_FINISH, scenicPlinthCourses, scenicPlinthUV } from './theatre-scenic-plinth.js';
@@ -574,7 +575,9 @@ export function createTheatre({heightAt=()=>0,project=(lon,lat)=>({x:(lon+.278)*
  for(const sign of[-1,1]){
   const component=sign>0?'aditus-oriental':'aditus-occidental';
   barrel(b,K(component,'mixed','masonry'),{x:sign*24.4,y:.12,z:-.8,length:25.8,width:3.8,height:4.65,thickness:.8,yaw:PI/2,outerRing:{sign,stone:K(component,'mixed','limestone')}});
-  b.box(K(component,'contemporary','paving'),sign*24.4,-.02,-.8,25.8,.23,3.8);
+  const F=ADITUS_PAVEMENT;
+  b.box(K(component,'contemporary','paving'),sign*F.centerX,F.centerY,F.z,F.length,F.thickness,F.width);
+  (qa.rehabilitation.aditusApronJoins??=[]).push(appendAditusApronJoin(b,K(component,'contemporary','orchestraApron'),sign));
   b.box(K('tribunalia','contemporary','limestone'),sign*23.3,5.48,-.8,17.8,.7,5.6);
   for(let i=0;i<3;i++)b.box(K('tribunalia','contemporary','limestone'),sign*(17.2+i*1.15),5.8+i*.38,-.8,1.12,.4,5.2,0,.95);
   for(const zz of[-3.48,1.9])b.box(K('tribunalia','mixed','masonry'),sign*24,6.05,zz,20.2,.85,.45);
