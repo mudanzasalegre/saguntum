@@ -8,6 +8,7 @@ import {heightOnPavement} from './territory-heritage-paving.js';
 import {atlasRoadMasks,maxLocalHeritage} from './territory-heritage-roadmask.js';
 import {bindHeritageVisit} from './territory-heritage-visit.js';
 import {sectionWindow} from './territory-heritage-section.js';
+import {updateSantaMariaSectionPresentation} from './santa-maria-section-control.js';
 import {heritageWindow} from './territory-stream-policy.js';
 import {sampleHeritageBarriers} from './territory-collision-heritage.js';
 import {reliefDelta} from './territory-heritage-relief.js';
@@ -347,6 +348,15 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
    }
    notify();
    if(id&&desired.includes(id)&&missing(id))void schedule();
+  },
+  setSantaMariaSection(on){
+   const item=requestedStop&&loaded.get(requestedStop.model);
+   if(!root.visible||!item?.setVisitStop)return false;
+   const presentation=updateSantaMariaSectionPresentation(requestedStop,status.visit,on);
+   if(!presentation)return false;
+   requestedStop.presentation=presentation;
+   showStop(requestedStop.model,item);notify();
+   return status.visit?.section===(on===true);
   },
   historicalDeckAt,contextHiddenAt:(x,z)=>root.visible&&excavation.contains(x,z),
   publicDeckAt(x,z){

@@ -32,6 +32,7 @@ import {guidedTourPanel} from './territory-tour-panel.js';
 import {modelId} from './territory-heritage-models.js';
 import {cameraNearPlane} from './camera-depth.js';
 import {requestedVisitMode} from './visit-presentation.js';
+import {santaMariaSectionControls} from './santa-maria-section-control.js';
 import {atlasLink,progressiveRoute,compatibilityUrl,detailedPlanLink} from './atlas-render-policy.js';
 import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
 
@@ -371,12 +372,25 @@ export async function openSimulator({atlasMode=false}={}){
     url.hash=selected?(atlasMode?'':'simulador/')+$('visit').hash.slice(1):(atlasMode?'atlas':'simulador');
     if(url.hash!==location.hash)history[replace?'replaceState':'pushState'](null,'',url);updateAtlasLinks();
   }
+  function updateSantaSectionControls(){
+    const state=santaMariaSectionControls({place:selected?.id,stop:activeStop?.id,cameraMode:nav?.mode,
+      graphics:status.graphics?.active,heritageVisible:flags.heritage,visit:heritage?.stats.visit});
+    $('santa-section-controls').hidden=!state.available;
+    $('santa-section-note').hidden=!state.open;
+    $('santa-section').setAttribute('aria-pressed',String(state.open));
+    return state;
+  }
+  $('santa-section').onclick=()=>{
+    const state=updateSantaSectionControls();
+    if(state.available)heritage.setSantaMariaSection(!state.open);
+    updateSantaSectionControls();
+  };
   function clear(refresh=true){
     clearTheatreEra(false);
     if(historical)heritage?.setHistorical(selected.id,false);selected=null;activeStop=null;historical=false;
     status.stop=null;status.stopIndex=0;status.stopCount=0;status.presentationMode=null;
     if(refresh){heritage?.setVisitStop(null,null);map.setVisit(null);nav?.leaveVisit();}
-    $('location').hidden=true;status.selected=null;showTheatreControls();if(refresh&&presentationReady)applyPresentation();
+    $('location').hidden=true;status.selected=null;updateSantaSectionControls();showTheatreControls();if(refresh&&presentationReady)applyPresentation();
   }
   function placePose(p,sample){
     if(!sample){
@@ -449,7 +463,7 @@ export async function openSimulator({atlasMode=false}={}){
       $('history').hidden=circus?wholeCircus:!p.historical||!!activeStop;$('history').textContent=circus?'Ver el circo completo':'Reconstrucción histórica';
       $('era').hidden=!['historical','cut'].includes(phase);
       $('era').textContent=phase==='historical'?'Reconstrucción histórica · '+(p.historical?.period||'Interpretación del Atlas'):'Sección de la visita';
-      $('location').hidden=false;showTheatreControls();
+      $('location').hidden=false;updateSantaSectionControls();showTheatreControls();
     }
     if(presentationReady)applyPresentation();update2D();
   }
@@ -567,7 +581,7 @@ export async function openSimulator({atlasMode=false}={}){
   const underSea=sea.mask.groundHeight(heightAt);
   const [ground,heritageResult]=await Promise.all([buildGround(scene,grids,underSea,renderer),createHeritage({scene,renderer,project,heightAt,grids,mobile,onError:error=>{
     if(native&&error.cause?.name==='BackendCompatibilityError')failRender(error.message);else console.warn(error);
-  },onChange:()=>{buildings?.changed();canopy?.changed();if(renderer)renderer.shadowMap.needsUpdate=true;}})]);
+  },onChange:()=>{buildings?.changed();canopy?.changed();updateSantaSectionControls();if(renderer)renderer.shadowMap.needsUpdate=true;}})]);
   heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact});
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
   network.streets.add(createCristReiLinks({T,project,heightAt:ground.grade,overlayOpacity:.46}));
@@ -643,6 +657,10 @@ export async function openSimulator({atlasMode=false}={}){
     }
   }
   function onMode(mode){
+    if(mode!=='orbit'&&heritage?.stats.visit?.place==='santa-maria'&&heritage.stats.visit.section){
+      heritage.setSantaMariaSection(false);
+    }
+    updateSantaSectionControls();
     if(mode==='walk'&&selected?.id==='theatre'&&(theatreEra==='historical'||theatreEarlier.hasAttribute('aria-busy'))){
       clearTheatreEra(true,'El recorrido a pie usa el Teatro actual.');
     }
@@ -710,6 +728,7 @@ export async function openSimulator({atlasMode=false}={}){
     if(!flags.heritage){clearTheatreEra();heritage.clear();if(historical)clear();}
     else if(selected&&activeStop)heritage.setVisitStop(selected.id,activeStop.id,activeStop,cameras[selected.id]?.[activeStop.id]?.presentation);
     document.querySelectorAll('[data-flag]').forEach(b=>b.checked=flags[b.dataset.flag]);
+    updateSantaSectionControls();
   }
   function resize(){
     if(!renderer)return;

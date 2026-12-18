@@ -74,6 +74,7 @@ const MATERIALS={
  brick:{color:'#b47461',roughness:.97,map:'brick'},tiles:{color:'#b78d63',roughness:.95,map:'tiles'},
  cartouche:{color:'#ad9783',roughness:.97},plaster:{color:'#dfdcd0',roughness:.97},paving:{color:'#bcb8ab',roughness:.98,map:'floor'},
  trujaRoja:{color:'#844336',roughness:.84},trujaHierro:{color:'#4e4b45',roughness:.7,metalness:.27},broncePlaça:{color:'#77745e',roughness:.77,metalness:.45},bronceCrist:{color:'#8c7b62',roughness:.74,metalness:.48},wood:{color:'#73523e',roughness:.9},metal:{color:'#4c4a42',roughness:.63,metalness:.5},
+ portaWestField:{color:'#a0935e',roughness:.80,metalness:.40},portaWestScroll:{color:'#b8a469',roughness:.73,metalness:.43},portaWestStud:{color:'#665d46',roughness:.77,metalness:.43},
  bronze:{color:'#928268',roughness:.72,metalness:.55},esferaReloj:{color:'#dde1dc',roughness:.82},marcasReloj:{color:'#786843',roughness:.83},brass:{color:'#b1a16b',roughness:.70,metalness:.46},gold:{color:'#b59b62',roughness:.76,metalness:.20},blue:{color:'#527785',roughness:.5},
  glass:{color:'#c4ae79',roughness:.4,transparent:true,opacity:.47},dark:{color:'#5a5851',roughness:.97}
 };
@@ -383,9 +384,86 @@ function traceriedWindow(b,k,{x,y,z,w,h,yaw=0,starPoints=0,mullions=1,glazed=tru
  }
 }
 function flatSolid(b,k,poly,y,h,tint=1){const shape=path(poly.map(([x,z])=>[x,-z])),g=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false,steps:1});g.rotateX(-PI/2);g.translate(0,y,0);b.geom(k,g,ID,tint);g.dispose();}
+// Compare Joanbanjo (2011) and the Wikiloc detail (2025 publication).
+// Raised bands and studs only; neither medallion figure is redrawn.
+function westernDoorLeaves(b,K,{id,x,z,y,yaw,w,h}){
+ const field=K(id,'mixed','portaWestField'),scroll=K(id,'mixed','portaWestScroll'),stud=K(id,'mixed','portaWestStud');
+ const point=(u,yy,d)=>{const [px,pz]=onFace(x,z,yaw,u,d);return[px,yy,pz];};
+ const block=(k,u,v,d,width,height,depth,tint=1)=>{
+  const [px,py,pz]=point(u,y+v,d);b.box(k,px,py,pz,width,height,depth,yaw,tint);
+ };
+ const ribbons=[];
+ // Flat-backed relief strips tapered within the bands, not a tracing of
+ // the individual ornaments. Mesh never backs into the metal leaf.
+ function line(seq,width,d=.097){
+  for(let i=1;i<seq.length;i++){
+   const [u0,v0]=seq[i-1],[u1,v1]=seq[i],len=Math.hypot(u1-u0,v1-v0);if(len<1e-5)continue;
+   const du=(v1-v0)/len*width*.5,dv=-(u1-u0)/len*width*.5;
+   quad(ribbons,point(u0-du,y+v0-dv,d),point(u1-du,y+v1-dv,d),point(u1+du,y+v1+dv,d+.006),point(u0+du,y+v0+dv,d+.006));
+  }
+ }
+ const bead=new THREE.SphereGeometry(1,8,5),q=new THREE.Quaternion().setFromAxisAngle(UP,yaw);
+ let indexedRows=0;
+ for(const side of[-1,1]){
+  const mid=side*w/4,half=w*.200;
+  for(const height of [.25,.75]){
+   const cy=h*height,ph=h*.427;
+   block(field,mid,cy,.079,2*half,ph,.018,height>.5?1:.93);
+   for(const axis of[-1,1]){
+    block(scroll,mid+axis*half,cy,.094,.023,ph,.015,.76);
+    block(scroll,mid,cy+axis*ph/2,.095,2*half,.022,.014,.77);
+   }
+  }
+  for(const u of[side*w*.042,side*w*.475]){
+   indexedRows++;
+   for(let j=0;j<37;j++){
+    const v=h*(.064+j*.0241);
+    const shaft=j%7===1?.027:.025;
+    const where=new THREE.Vector3(...point(u,y+v,.082));
+    b.geom(stud,bead,new THREE.Matrix4().compose(where,q,new THREE.Vector3(shaft,shaft*1.03,.024)),.83+.14*noise(j*17+indexedRows*41));
+   }
+  }
+  const heel=h*.542,top=h*.956,cy=(heel+top)*.5;
+  for(const edge of[-1,1]){
+   const u=mid+edge*(half-.111);
+   for(let j=0;j<8;j++){
+    const v=heel+.129+j*(top-heel-.243)/7;
+    const points=Array.from({length:23},(_,k)=>{
+     const t=k/22,angle=.32+TAU*1.14*t,r=.087-.075*t;
+     return[u+(j%2?-1:1)*edge*Math.cos(angle)*r,v+Math.sin(angle)*r*1.29];
+    });
+    line(points,.014);
+   }
+   for(let j=0;j<4;j++){
+    const u=mid+(j-1.5)*.24,v=edge<0?heel+.065:top-.065;
+    const points=Array.from({length:20},(_,k)=>{
+     const t=k/19,angle=TAU*1.14*t,r=.061-.047*t;return[u+Math.cos(angle)*r*1.60,v+(j%2?-1:1)*Math.sin(angle)*r*.77];
+    });
+    line(points,.014,.101);
+   }
+  }
+  // The left cartouche has a broader, flatter lower silhouette; the
+  // right-hand relief is taller. The documented figures stay unmodelled.
+  const contour=Array.from({length:65},(_,i)=>{
+   const a=i/64*TAU,c=Math.cos(a),q=Math.sin(a);
+   const v=side<0?.286:.366,r=side<0?.282:.228;
+   const wave=1+(side<0?.09:.055)*Math.cos(6*a);
+   return[mid+r*c*wave,cy+q*v*wave-.034];
+  });
+  line(contour,.025,.113);
+  line(contour.map(([u,v])=>[mid+(u-mid)*.91,cy+(v-cy)*.91]),.011,.108);
+ }
+ b.raw(scroll,ribbons,.95);bead.dispose();
+ return {studRows:indexedRows,featuredLeaves:2,upperFields:2,figuresCopied:false,dimensions:'estimated from two photographs; not a survey'};
+}
 function doorLeaves(b,K,{id,x,z,y=.12,yaw,w,h,finish='wood'}){
  const leaf=K(id,'mixed',finish),detail=K(id,'mixed',finish==='wood'?'metal':'brass');
  b.box(leaf,x,y+h/2,z,w,h,.14,yaw);
+ if(id==='portada-principal'){
+  const west=westernDoorLeaves(b,K,{id,x,z,y,yaw,w,h});
+  const [xx,zz]=onFace(x,z,yaw,0,.086);b.box(detail,xx,y+h/2,zz,.038,h,.025,yaw,.65);
+  return west;
+ }
  // The photographs show two metal-clad leaves, divided into four panels.
  // Relief, studs and borders convey their scale; no figurative image is invented.
  for(const side of[-1,1]){
@@ -1303,9 +1381,9 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  b.raw(K('cierres-cubierta','interpretation','stone'),gableEnds,.93);
  for(const x of[-8.55,-4.88,-1.2,2.48,6.15]){b.box(upper,x,28.83,-27.67,.47,.30,.50);b.cylinder(upper,x,29.22,-27.67,.15,.28,.48,8);}
  for(const[x,y]of[[-21.55,13.85],[-16.5,20.4],[14.4,17.35],[19.42,13.85]])b.cylinder(upper,x,y+.99,-27.67,0,.26,.72,4);
- doorLeaves(b,K,{id:'portada-principal',x:-1.1,z:-27.66,y:.12,yaw:PI,w:3.71,h:5.16,finish:'brass'});
+ const westDoorLeaves=doorLeaves(b,K,{id:'portada-principal',x:-1.1,z:-27.66,y:.12,yaw:PI,w:3.71,h:5.16,finish:'brass'});
  recordOpening('portada-principal',-1.1,2.4,-29.0,PI,3.6,4.8,2.5,'door');plan('portada-principal',[[-6,-28.3],[4,-28.3],[4,-27.4],[-6,-27.4]],'portal','modern');
- qa.westFacade={silhouette:westSilhouette,centralParapetY:28.1,doorAnchor:frame.westThreshold,niche:{centerX:-1.1,baseY:nicheY,width:nicheW,height:nicheH,depth,empty:true},stairsOwnedBy:'santa-maria-context',sourceKeys:['sm-cabrera-1987','sm-west-photo'],metricStatus:'Silhouette and composition from photographs; secondary dimensions approximate.'};
+ qa.westFacade={doorLeaves:westDoorLeaves,silhouette:westSilhouette,centralParapetY:28.1,doorAnchor:frame.westThreshold,niche:{centerX:-1.1,baseY:nicheY,width:nicheW,height:nicheH,depth,empty:true},stairsOwnedBy:'santa-maria-context',sourceKeys:['sm-cabrera-1987','sm-west-photo'],metricStatus:'Silhouette and composition from photographs; secondary dimensions approximate.'};
 
  // The tower rises from the lower plaza, independently of the church floor.
  const tw=project(...record.towerCoordinate),tp=toLocal(tw.x,tw.z),tx=tp.x,tz=tp.z,towerStreet=heightAt(tw.x,tw.z),towerBottom=towerStreet-base,towerTop=towerBottom+58;

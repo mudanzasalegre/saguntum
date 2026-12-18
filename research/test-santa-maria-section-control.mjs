@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {registerThreeTestLoader} from './three-test-loader.mjs';
+import {santaMariaSectionControls,updateSantaMariaSectionPresentation} from '../dist/js/santa-maria-section-control.js';
+registerThreeTestLoader();
+const {createSantaMaria}=await import('../dist/js/santa-maria.js');
+const ctx=new Proxy({},{get:(o,k)=>o[k]??(k==='createRadialGradient'?()=>({addColorStop(){}}):()=>{}),set:(o,k,v)=>(o[k]=v,true)});
+globalThis.document={createElement:()=>({getContext:()=>ctx}),querySelector:()=>({checked:true})};
+const read=name=>JSON.parse(readFileSync(new URL('../dist/assets/data/'+name,import.meta.url),'utf8'));
+const record=read('landmarks.json').sites.find(s=>s.id==='santa-maria');
+const project=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
+const church=createSantaMaria({record,project,heightAt:()=>45,visitData:read('santa-maria-visit.json')});
+const guide=church.group.userData.visit,stop='santa-maria-naves';
+const focus=guide.selectFocus(stop);
+const nativeVisit={place:'santa-maria',stop,mode:'current',section:false,interior:true,contextCut:null};
+const quality={place:'santa-maria',stop,graphics:'webgl2',cameraMode:'orbit',heritageVisible:true,visit:nativeVisit};
+assert.deepEqual(santaMariaSectionControls(quality),{available:true,open:false});
+assert.deepEqual(santaMariaSectionControls({...quality,graphics:'webgpu'}),{available:true,open:false});
+for(const k of [{place:'plaza-mayor'},{graphics:'2d'},{cameraMode:'walk'},{cameraMode:'fly'},{heritageVisible:false},
+                {stop:null},{visit:null},{visit:{...nativeVisit,mode:'historical'}},{stop:'santa-maria-otra'}]){
+ assert.deepEqual(santaMariaSectionControls({...quality,...k}),{available:false,open:false});
+}
+const initial={place:'santa-maria',stop,presentation:Object.freeze({interiorView:true,fixture:'unchanged'})};
+const toggle=updateSantaMariaSectionPresentation(initial,nativeVisit,true);
+assert.deepEqual(toggle,{interiorView:true,fixture:'unchanged',requiresSection:true});assert(!('requiresSection'in initial.presentation));
+const present={...nativeVisit,section:true};
+assert.deepEqual(santaMariaSectionControls({...quality,visit:present}),{available:true,open:true});
+assert.equal(updateSantaMariaSectionPresentation(initial,nativeVisit,false),null);
+assert.equal(updateSantaMariaSectionPresentation({...initial,place:'plaza-mayor'},nativeVisit,true),null);
+assert.equal(updateSantaMariaSectionPresentation(initial,{...nativeVisit,stop:'santa-maria-bovedas'},true),null);
+assert.equal(updateSantaMariaSectionPresentation(initial,{...nativeVisit,mode:'cut'},true),null);
+assert.deepEqual(updateSantaMariaSectionPresentation({...initial,presentation:toggle},present,false),{...toggle,requiresSection:false});
+const meshes=church.group.children.filter(x=>x.isMesh),original=meshes.map(x=>x.visible);
+const poses=JSON.stringify(guide.focuses),plan=JSON.stringify(guide.plan),ground=JSON.stringify(church.patches);
+guide.setSection(toggle.requiresSection);
+const hidden=meshes.filter((m,i)=>original[i]&&!m.visible),names=new Set(hidden.map(x=>x.userData.component));
+for(const c of ['cubiertas','muro-norte','portada-principal','bovedas-capillas'])assert(names.has(c),c);
+for(const c of ['pilares','arcadas','campanario','campanas','reloj','portada-sur'])assert(!names.has(c),c);
+assert.equal(guide.getState().selected,focus.id);assert.equal(guide.getState().sectionOpen,true);
+guide.setSection(false);assert.deepEqual(meshes.map(x=>x.visible),original);
+assert.equal(JSON.stringify(guide.focuses),poses);assert.equal(JSON.stringify(guide.plan),plan);assert.equal(JSON.stringify(church.patches),ground);
+console.log(JSON.stringify({scoped:true,stops:guide.stats.stops,cameraUnchanged:true,terrainUnchanged:true,meshCount:meshes.length,reversibleChanges:hidden.length,sectionComponents:[...names].sort()}));

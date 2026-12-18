@@ -773,15 +773,25 @@
             "sm-west-photo"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Las dos hojas metálicas conservan filas de tachones y un marco vegetal en relieve. En la parte alta, los motivos en el centro de cada hoja son distintos.",
+          "sourceIds": [
+            "sm-west-leaves-2011",
+            "sm-west-leaves-2025"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Recorre el marco acodado de la puerta, el medallón, los pares de pilastras y la concha del nicho. Levanta después la mirada hacia la ventana cegada y los remates del parapeto.",
-      "modelNote": "La silueta escalonada y la concavidad del nicho se contrastan con las fotografías. Las molduras y los paneles de las hojas se simplifican; sus dimensiones secundarias son aproximadas. La escalerilla y las terrazas pertenecen al espacio público modelado.",
+      "lookFor": "Recorre el marco acodado de la puerta, el medallón, los pares de pilastras y la concha del nicho. Levanta después la mirada hacia la ventana cegada y los remates del parapeto. Al acercarte, mira las hileras verticales de tachones y el cerco figurado de cada hoja.",
+      "modelNote": "La silueta escalonada y la concavidad del nicho se contrastan con las fotografías. Las molduras y los paneles de las hojas se simplifican; sus dimensiones secundarias son aproximadas. La escalerilla y las terrazas pertenecen al espacio público modelado. Las hojas metálicas distinguen los cercos superiores y las hileras de tachones; las figuras, el recuento exacto, la aleación y la pátina no se presentan como una restitución.",
       "sourceIds": [
         "sm-cabrera-1987",
         "sm-zaragoza-2000",
         "sm-west-photo",
-        "sm-tarongers-name"
+        "sm-tarongers-name",
+        "sm-west-leaves-2011",
+        "sm-west-leaves-2025"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -815,6 +825,20 @@
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/santa-maria/fotos/portada-occidental-hojas.webp",
+            "width": 900,
+            "height": 684,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Acercamiento a las dos hojas metálicas de la portada barroca: tachones verticales y marcos vegetales diferentes bajo la cartela de piedra.",
+            "caption": "La fotografía distingue el borde ornamental y las dos filas próximas a la unión de las hojas. El centro de cada panel tiene un relieve diferente; el modelo no copia su figura.",
+            "url": "https://commons.wikimedia.org/wiki/File:Portada_barroca_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt,_detall.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Recorte de las hojas y la cartela y conversión a WebP"
           }
         ],
         "archiveLinks": [
@@ -837,6 +861,11 @@
             "label": "Ver las fachadas históricas frente a la iglesia",
             "url": "https://aytosagunto.es/media/vdtfmsam/04-95pl_tomoiii_opt.pdf#page=173",
             "note": "Archivo Municipal de Sagunt · PEPCHAS, tomo III, páginas PDF 173–175, fichas diligenciadas en 2000. Las fotos muestran las fincas 5, 4 y 3; no se conoce la fecha de cada toma."
+          },
+          {
+            "label": "Comparar el frente de las dos hojas en el recorrido publicado en 2025",
+            "url": "https://s1.wklcdn.com/image_200/6001308/208618800/127082953.700x525.jpg",
+            "note": "politronko, Wikiloc · permite ver la franja horizontal de las hojas, no da cotas."
           }
         ]
       }
@@ -2401,6 +2430,28 @@
       "url": "https://www.academia.edu/129476628/La_clau_de_la_Sang",
       "locator": "Pág. 127: antigua capilla de la Comunión y situación junto a Minerva",
       "note": "Corrobora la advocación actual y la localización general a los pies de la arciprestal. No proporciona planta interior medida de la capilla."
+    },
+    {
+      "id": "sm-west-leaves-2011",
+      "title": "Portada barroca de Santa María: detalle frontal",
+      "author": "Joanbanjo",
+      "publisher": "Wikimedia Commons",
+      "type": "fotografía original",
+      "date": "2011-08-31",
+      "url": "https://commons.wikimedia.org/wiki/File:Portada_barroca_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt,_detall.JPG",
+      "locator": "Hojas de metal, fila de tachones y ornamentación del cuerpo inferior",
+      "note": "CC BY-SA 3.0. Permite distinguir el cerco vegetal y los motivos distintos de cada hoja. No fija la aleación ni el desgaste actual."
+    },
+    {
+      "id": "sm-west-leaves-2025",
+      "title": "Portada barroca de Santa María desde la Plaça dels Tarongers",
+      "author": "politronko",
+      "publisher": "Wikiloc",
+      "type": "fotografía del recorrido",
+      "date": "2025-04-12 (publicación)",
+      "url": "https://s1.wklcdn.com/image_200/6001308/208618800/127082953.700x525.jpg",
+      "locator": "Segunda localización de Santa María del recorrido 208618789",
+      "note": "Confirma las hileras verticales y la separación horizontal bajo los campos superiores. Fecha exacta de toma no acreditada. Se enlaza sin copiar la imagen."
     }
   ],
   "methodology": [
