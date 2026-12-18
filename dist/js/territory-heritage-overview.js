@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {HORNO_FRAME,HORNO_SECTION_PROFILE} from './horno.js';
 import {atlasProject,registerFrame} from './territory-heritage-catalog.js';
 import {maskRing} from './territory-heritage-models.js';
+import {addCoreSilhouettes} from './territory-heritage-silhouettes.js';
 
 // Small distant silhouettes use the same mapped walls, furnace section and
 // jetty stationing as the visit. Ordinary urban buildings use their cadastral LOD.
@@ -82,5 +83,6 @@ export function overviewModels({places,records,area,project,heightAt}){
   groups.set('pantalan',boxes(decks,0xa59789));
   groups.get('pantalan').userData.claims=footprints(decks);
  }
+ addCoreSilhouettes(groups,{THREE,atlasProject,registerFrame,maskRing,places,records,area,project,heightAt});
  return groups;
 }

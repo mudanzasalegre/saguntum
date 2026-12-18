@@ -56,12 +56,13 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
  const prefetched=new Map(),warmed=new Map();let warming=0;
  let lastAltitude=0,lastQuality=0,focusX=0,focusZ=0;
  let status={requested:[],loaded:[],loading:false,failures:{},lastPreparation:null,theatreEra:'current',theatreTerrain:null};
+ Object.defineProperty(status,'silhouettes',{enumerable:true,get:()=>[...low].filter(([,mesh])=>root.visible&&mesh.visible&&mesh.userData.visualClaimIds).map(([id])=>id)});
  function warm(id,now){
   prefetched.set(id,now+45000);warming++;
   void warmHeritageModel(id,inventory.records).then(ready=>{if(ready)warmed.set(id,performance.now()+45000);})
    .catch(()=>prefetched.delete(id)).finally(()=>warming--);
  }
- const claimIds=new Set(),claimGrid=new Map(),registeredGrid=new Map(),propGrid=new Map(),greenGrid=new Map(),cell=64;
+ const claimIds=new Set(),visualClaimIds=new Set(),claimGrid=new Map(),registeredGrid=new Map(),propGrid=new Map(),greenGrid=new Map(),cell=64;
  const roadMasks=atlasRoadMasks();
  const excavation=sectionWindow();
  function historicalDeckAt(x,z){
@@ -126,9 +127,13 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   status.lights=enabled.length;
  }
  function indexClaims(){
-  claimGrid.clear();registeredGrid.clear();claimIds.clear();propGrid.clear();greenGrid.clear();
+  claimGrid.clear();registeredGrid.clear();claimIds.clear();visualClaimIds.clear();propGrid.clear();greenGrid.clear();
   const claims=[...loaded.values()].flatMap(m=>m.claims);
-  for(const [id,mesh] of low)if(!loaded.has(id))claims.push({ids:[],rings:mesh.userData.claims});
+  for(const [id,mesh] of low)if(!loaded.has(id)){
+   const visual=mesh.userData.visualClaimIds;
+   if(visual)for(const source of visual)visualClaimIds.add(normalizeBuildingId(source));
+   else claims.push({ids:[],rings:mesh.userData.claims});
+  }
   for(const claim of claims){
    for(const id of claim.ids)claimIds.add(id);
    for(const ring of claim.rings||[]){
@@ -449,8 +454,9 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
    if(desired.some(missing))void schedule();
    return status.approach;
   },
-  isReplaced(sourceId,x,z,rings){
+  isReplaced(sourceId,x,z,rings,{visual=true}={}){
    if(!root.visible)return false;
+   if(visual&&visualClaimIds.has(normalizeBuildingId(sourceId)))return true;
    if(excavation.contains(x,z))return true;
    if(excavation.ring&&rings?.length&&overlapsRegisteredFootprint(rings,excavation.ring))return true;
    if(claimIds.has(normalizeBuildingId(sourceId)))return true;
