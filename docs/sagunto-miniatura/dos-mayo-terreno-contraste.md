@@ -11,3 +11,9 @@ Se compararon medianas locales de al menos dos retornos de **clase 2** de cada v
 Los dos vuelos de puntos son **anteriores a las obras de 2017–2018**. Falta contrastar primero el suelo de 2023 para distinguir el desnivel persistente de posibles cambios de obra. No se ha movido la fábrica, el terreno, el itinerario ni el Site.
 
 Fuentes: [LiDAR ICV 2009](https://dadesobertes.gva.es/es/dataset/lidar-2009-de-05-puntos-por-metro-cuadrado-de-la-comunitat-valenciana), [LiDAR ICV 2015](https://dadesobertes.gva.es/es/dataset/lidar-2015-de-05-puntos-por-metro-cuadrado-de-la-provincia-de-valencia), tesela 732–4396; [PNOA 2024, WMS histórico IGN](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) sobre E732997–733081 / N4395387–4395426. ICV / IGN / PNOA / SCNE, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Recorte y anotaciones propios.
+
+## Comprobación con la rejilla de superficie de 2015
+
+En las mismas sondas se leyó también el [MDS de 1 m del ICV, hoja 0668](https://descargas.icv.gva.es/dcd/03_mde/04_mds/2015_PVAL_0100/01_Malla/01_25830_01_Hoja_CV50_03_TIF/030401_MDS_2015PVAL0100_25830_01_Hoja_CV50_0668.tif), en su celda nativa y sin interpolar (columna `mds15Celda`). El contraste conserva el signo: **+1,06 m** de mediana para la malla local del Simulador al norte y **−0,88 m** para el muestreador base al suroeste. El MDS y los puntos de suelo de 2015 proceden del mismo vuelo; no son observaciones independientes.
+
+Hay una excepción importante en E733067,5 / N4395410,5, cerca del muro: **160,19 m** de superficie, **158,88 m** como mediana de los retornos terrestres cercanos de 2015 y **160,35 m** en la malla. La misma rebaja en toda la banda perjudicaría este punto si se tratara como superficie visible. No se asigna la diferencia a piedra o vegetación sin comprobar la sección. El modelo queda sin cambios hasta contrastar el suelo reciente y separar ese encuentro del exterior libre.
