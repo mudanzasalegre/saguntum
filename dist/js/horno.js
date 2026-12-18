@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {emitHornoWorkDeckPavers,HORNO_WORK_DECK_PAVERS} from './horno-work-deck-pavers.js';
+import {emitHornoSkipMesh,HORNO_SKIP_MESH} from './horno-skip-mesh.js';
 
 // V22 · Alto Horno n.º 2.  Metric anchors: BOE-A-2024-9526.  Geometry is
 // registered to the architects' section and photographs, not a laser survey.
@@ -40,7 +41,7 @@ const MAT={
  carbon:{color:'#59554a',roughness:1,metalness:0,map:'slag'},
  liningbox:{color:'#a28d70',roughness:.95,metalness:.17,map:'rust'},
  cabinBlue:{color:'#536f8e',roughness:.52,metalness:.48,map:'paint'},
- cabinGlass:{color:'#9bb6bc',roughness:.25,metalness:.35,map:'steel'},
+ cabinMesh:{color:HORNO_SKIP_MESH.color,roughness:.70,metalness:.32,map:'steel'},
  slag:{color:'#575246',roughness:1,metalness:0,map:'slag'},
  red:{color:'#a94741',roughness:.68,metalness:.35,map:'paint'},
  white:{color:'#dbdcd3',roughness:.68,metalness:.35,map:'paint'},
@@ -174,15 +175,14 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
  for(const z of[-1.46,-.64,.64,1.46])iBeam(b,key('skip-carriles','estructura','silver'),[skipStart[0],skipStart[1]+.17,z],[skipEnd[0],skipEnd[1]+.17,z],.105,.15,.024);
  for(let j=0;j<=50;j++){const t=j/50;b.beam(key('skip-travesaños','estructura','dark'),[skipStart[0]+run*t,skipStart[1]+rise*t,-1.95],[skipStart[0]+run*t,skipStart[1]+rise*t,1.95],.06,6);}
  for(const t of[.08,.35,.66]){const x=skipStart[0]+run*t,y=skipStart[1]+rise*t;for(const z of[-1.9,1.9]){iBeam(b,key('skip-pilares','estructura','frame'),[x,.17,z],[x,y,z],.2,.29,.036);b.box(key('skip-zapatas','conjunto','concrete'),x,.08,z,.8,.32,.8);}}
- // Static blue rehabilitation carriage, proportionally read from the 2014 photographs.
+ // Static blue rehabilitation carriage, with the mesh documented at installation in 2015.
  // Its presence does not imply that the public can currently use this mechanism.
  const t=.54,px=skipStart[0]+run*t,py=skipStart[1]+rise*t+1.0;
  b.box(key('cabina-rehabilitacion','memoria','dark'),px,py-.48,0,1.85,.15,2.9);
  b.box(key('cabina-rehabilitacion','memoria','cabinBlue'),px,py+.09,0,1.82,1.02,2.86);
  b.box(key('cabina-rehabilitacion','memoria','cabinBlue'),px,py+2.06,0,1.90,.13,2.94);
  for(const x of[px-.89,px+.89])for(const z of[-1.39,1.39])b.box(key('cabina-rehabilitacion','memoria','silver'),x,py+1.26,z,.07,1.58,.07);
- for(const z of[-1.4,1.4])b.box(key('cabina-rehabilitacion','memoria','cabinGlass'),px,py+1.3,z,1.72,1.34,.03);
- for(const x of[px-.9,px+.9])b.box(key('cabina-rehabilitacion','memoria','cabinGlass'),x,py+1.3,0,.03,1.34,2.71);
+ emitHornoSkipMesh(px,py,vertices=>b.raw(key('cabina-rehabilitacion','memoria','cabinMesh'),vertices));
  for(const z of[-1.45,1.45])for(const x of[px-.6,px+.6]){const g=new THREE.CylinderGeometry(.22,.22,.15,14);g.rotateX(PI/2);g.translate(x,py-.43,z);b.geom(key('ruedas-skip','estructura','silver'),g);g.dispose();}
  for(const z of[-1.05,1.05])b.beam(key('cables-skip','estructura','cable'),[skipStart[0],skipStart[1]+.45,z],[skipEnd[0],skipEnd[1]+.45,z],.017);
  // Protective overhead mesh, visible in the interior photographs, with genuine apertures.

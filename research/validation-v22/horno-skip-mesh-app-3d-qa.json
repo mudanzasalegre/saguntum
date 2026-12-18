@@ -1,0 +1,72 @@
+[
+  {
+    "name": "simulador",
+    "after": false,
+    "pass": true,
+    "reach": [
+      "horno-skip",
+      "horno-entorno"
+    ],
+    "photos": 2,
+    "documentLinks": 1,
+    "webglLosses": 0,
+    "errors": [],
+    "network": []
+  },
+  {
+    "name": "atlas-clasico",
+    "after": false,
+    "pass": true,
+    "reach": [
+      "horno-skip",
+      "horno-entorno"
+    ],
+    "photos": 2,
+    "documentLinks": 1,
+    "webglLosses": 0,
+    "errors": [],
+    "network": []
+  },
+  {
+    "name": "atlas-progresivo",
+    "after": true,
+    "pass": true,
+    "reach": [
+      "horno-skip",
+      "horno-entorno"
+    ],
+    "photos": 2,
+    "documentLinks": 4,
+    "webglLosses": 0,
+    "errors": [],
+    "network": []
+  },
+  {
+    "name": "simulador",
+    "after": true,
+    "pass": true,
+    "reach": [
+      "horno-skip",
+      "horno-entorno"
+    ],
+    "photos": 2,
+    "documentLinks": 4,
+    "webglLosses": 0,
+    "errors": [],
+    "network": []
+  },
+  {
+    "name": "atlas-clasico",
+    "after": true,
+    "pass": true,
+    "reach": [
+      "horno-skip",
+      "horno-entorno"
+    ],
+    "photos": 2,
+    "documentLinks": 4,
+    "webglLosses": 0,
+    "errors": [],
+    "network": []
+  }
+]

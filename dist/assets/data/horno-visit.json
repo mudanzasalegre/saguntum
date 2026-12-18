@@ -1728,13 +1728,21 @@
             "ha-fundacio"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En junio de 2015, el Ayuntamiento documentó el montaje de la cabina de visitantes: va sobre el plano inclinado reconstruido y su mitad superior se cierra con malla galvanizada.",
+          "sourceIds": [
+            "ha-ascensor2015"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Las dos vías, la triangulación y el encuentro con el tragante.",
-      "modelNote": "El recorrido se aproxima combinando el alzado y la ortofoto. No se presenta como ascensor operativo ni se asigna una fecha de restitución unánime a partir de fuentes discrepantes.",
+      "lookFor": "Las dos vías y la estructura triangular llevan al tragante. La cabina azul con malla es un añadido y no un carro histórico para el mineral.",
+      "modelNote": "La cabina queda inmóvil en una posición de lectura; el paso de la malla, las cotas y el recorrido son aproximados. La instalación de 2015 no acredita que el ascensor funcione hoy ni que se pueda subir.",
       "sourceIds": [
         "ha-folleto",
-        "ha-fundacio"
+        "ha-fundacio",
+        "ha-ascensor2015"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1806,6 +1814,21 @@
             "label": "Vista exterior al anochecer",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/a8491c71-4f73-4ecc-9c3e-56230741fc4e.jpg",
             "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 14 del reportaje de la restauración · enlace al original, sin copia local"
+          },
+          {
+            "label": "La cabina azul con malla durante el montaje de 2015",
+            "url": "https://aytosagunto.es/media/yn3lxat4/56-ascensor.jpg",
+            "note": "Ayuntamiento de Sagunto · vista exterior del 12 de junio; se distinguen el cuerpo azul, la malla y la cubierta."
+          },
+          {
+            "label": "Vista de la malla y la cubierta desde dentro",
+            "url": "https://aytosagunto.es/media/ifzkt3cm/56-todos.jpg",
+            "note": "Ayuntamiento de Sagunto · vista interior durante la presentación de 2015, no acredita acceso actual."
+          },
+          {
+            "label": "Fotografía de la cabina en mayo de 2015",
+            "url": "https://patrindustrialquitectonico.blogspot.com/2015/06/finaliza-la-instalacion-del-ascensor.html",
+            "note": "Diana Sánchez Mustieles · foto exterior enlazada a su publicación, sin copia local."
           }
         ]
       }
@@ -2311,6 +2334,17 @@
       "locator": "Fotografías tomadas el 26 de diciembre de 2014; fotos 4 y 10, montacargas y cimentación; ficha publicada el 5 de enero de 2015.",
       "note": "Registro fotográfico fechado. Se usa para estudiar el estado visible y contrastar cronologías; no se emplean sus coordenadas generales para registrar el modelo.",
       "accessed": "2026-11-20"
+    },
+    {
+      "id": "ha-ascensor2015",
+      "title": "Finaliza la instalación del ascensor del monumento industrial Horno Alto nº 2",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://aytosagunto.es/es/actualidad/finaliza-la-instalaci%C3%B3n-del-ascensor-del-monumento-industrial-horno-alto-n%C2%BA2/",
+      "type": "comunicación municipal de instalación y reportaje fotográfico",
+      "year": 2015,
+      "locator": "12 de junio de 2015; texto y fotos exterior e interior de la cabina.",
+      "note": "Fecha el montaje y documenta malla superior galvanizada. No es un certificado de operación actual ni un plano acotado.",
+      "accessed": "2026-12-18"
     },
     {
       "id": "ha-osm",

@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "identicalNativeWorker": true,
+  "pitchM": 0.078,
+  "approximation": true,
+  "native": {
+    "results": [
+      {
+        "panel": "z-1",
+        "oldBlocked": 640,
+        "newBlocked": 182,
+        "newThrough": 458
+      },
+      {
+        "panel": "z1",
+        "oldBlocked": 640,
+        "newBlocked": 182,
+        "newThrough": 458
+      },
+      {
+        "panel": "x-1",
+        "oldBlocked": 640,
+        "newBlocked": 179,
+        "newThrough": 461
+      },
+      {
+        "panel": "x1",
+        "oldBlocked": 640,
+        "newBlocked": 179,
+        "newThrough": 461
+      }
+    ],
+    "meshes": 117,
+    "unchangedBatches": 90,
+    "ribbonTriangles": 732
+  },
+  "worker": {
+    "results": [
+      {
+        "panel": "z-1",
+        "oldBlocked": 640,
+        "newBlocked": 182,
+        "newThrough": 458
+      },
+      {
+        "panel": "z1",
+        "oldBlocked": 640,
+        "newBlocked": 182,
+        "newThrough": 458
+      },
+      {
+        "panel": "x-1",
+        "oldBlocked": 640,
+        "newBlocked": 179,
+        "newThrough": 461
+      },
+      {
+        "panel": "x1",
+        "oldBlocked": 640,
+        "newBlocked": 179,
+        "newThrough": 461
+      }
+    ],
+    "meshes": 141,
+    "unchangedBatches": 114,
+    "ribbonTriangles": 732
+  }
+}
