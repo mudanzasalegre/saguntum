@@ -5,3 +5,15 @@ La [foto en color de Viajes y Rutas](https://blogger.googleusercontent.com/img/b
 El modelo cambia los dos primeros tramos de su eje existente (35,5 m del modelo, no una medición de lo instalado), con paños claros, montantes y barras verticales. La separación, la sección y el color son estimaciones visuales, no un despiece de obra. No se extrapola a la llegada alta ni al adarve. Los apoyos, el murete, el firme, el nivel del pasamanos, el trazado y las paradas se conservan. No se representa el interior bajo cubierta ni se afirma que la ruta esté abierta al público. Las fotos externas se enlazan, no se incorporan a la distribución.
 
 [Antes y después en Atlas y Simulador](visita16-san-fernando-barandilla-rampa-visores.webp). Ambos visores, en WebGL 2 y con la misma cámara en cada par, conservan las 433 mallas ajenas a esta barandilla. La comprobación de los constructores completo y compacto conserva 1.704 tramos de recorrido. En móvil emulado, los enlaces y el regreso entre San Fernando, Ciudadela y Dos de Mayo siguen funcionando en Atlas ligero y Simulador en plano. No se ha comprobado un iPhone físico.
+
+## Los paños continúan tras el primer quiebro
+
+La [vista de F. Posteguillo hacia levante, 4 de julio de 2026 a las 15:30 según la cámara](https://s2.wklcdn.com/image_72/2161540/272585528/158107505.700x525.jpg), muestra desde arriba la barandilla gris de barrotes bajando por la misma rampa que se ve desde el lado contrario en la foto de julio de 2025. El pasamanos de primer plano es otro elemento. La [imagen a las 16:04](https://s2.wklcdn.com/image_72/2161540/272585528/158107502.700x525.jpg) está agrupada en la misma parada de la ruta, pero fue tomada 34 minutos después; no se usa como toma opuesta desde el mismo punto ni para añadir travesaños al suelo.
+
+El acabado con barrotes se prolonga **un tramo del eje existente**: de 35,6 a 51,3 m a lo largo del eje UTM de la maqueta, unos **15,7 m más**. Esa longitud no mide la instalación real. Se mantienen los apoyos, la altura del pasamanos, el murete, el firme, las cotas y la navegación. No se prolonga hasta la llegada a Ciudadela ni se cambia el acceso cubierto.
+
+![Misma cámara, con la barandilla anterior y la ajustada, mirando en los dos sentidos](visita16-san-fernando-rampa-tercer-tramo.webp)
+
+La lámina usa las mallas locales con cámara y luz fijas, no capturas del Site. Los constructores completo y reducido conservan las mallas ajenas a la barandilla, la fábrica del murete y todos los registros del recorrido. Como control adicional, de los 205 retornos de terreno ICV 2015 situados a ambos lados de ese tercer tramo, la desviación mediana malla local del Atlas–LiDAR es de +0,02 m (RMS de 0,42 m). El muestreo compara coherencia del terreno, no mide la barandilla ni aporta una segunda fecha de rasante. No justifica modificar el apoyo.
+
+La parada de San Fernando se abrió sin errores de aplicación en Atlas 3D compatible y Simulador, y en el plano alternativo a 375 px emulados. La comparación constructiva es la lámina anterior, no una comprobación en un teléfono físico ni una actualización del Site.

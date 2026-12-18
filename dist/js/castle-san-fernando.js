@@ -532,7 +532,7 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   const upper=(u)=>Math.max(yAt(ramp,u,-1.45),yAt(ramp,u,0))+.11;
   const foundation=(u,v,x,z)=>Math.min(heightAt(x,z),yAt(ramp,u,1.65))-.27;
   const pads=[];
-  const verifiedLegs=2;
+  const verifiedLegs=3;
   for(let i=1;i<ramp.at.length;i++){
     const start=ramp.at[i-1],end=ramp.at[i],n=Math.ceil((end-start)/2.4);
     for(let j=0;j<n;j++){
@@ -540,7 +540,8 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
       if(!splitSanFernandoRamp({batch,axis:ramp,start:a,end:b,placement:position,foundation,upper,stone:key(rampId,'east-masonry'),foot:key(rampId,'rubble'),crest:key(rampId,'worn-ashlar','modern')}))slab(ramp,key(rampId,'east-masonry'),a,b,-.15,.36,foundation,upper,.82,{batter:.16});
       const p=position(ramp,a,.1,upper), q=position(ramp,b,.1,upper);
       if((i===1&&j>0)||i===2&&j===0)pads.push(appendSanFernandoRampAnchor(batch,key('san-fernando-rampa-anclajes','worn-ashlar','modern'),ramp,position,upper,a));
-      // July 2025 and March 2026 photos agree on this lower ascent only.
+      // July 2025 and March/July 2026 photos show vertical infill past the first
+      // bend. Limit the extension to the next existing ramp segment.
       // Keep the existing axis and top envelope; rail sizes and spacing are estimates.
       if(i<=verifiedLegs){
         batch.box(panelRail,p[0],p[1]+.51,p[2],.061,1.05,.061,0,.92);
@@ -561,7 +562,7 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
       }
     }
   }
-  report.rampPhotoPanels={extentM:ramp.at[verifiedLegs],source:'photos-2025-07-12-and-2026-03',dimensions:'visual estimate; lower ascent only'};
+  report.rampPhotoPanels={extentM:ramp.at[verifiedLegs],source:'photos-2025-07-12-2026-03-and-2026-07-04',dimensions:'visual estimate; lower ascent only'};
   report.railLengthM=ramp.length;
   report.rampAnchorBases={points:pads,source:'sf-ascenso-foto',dimensions:'visual estimate; lower straight stretch only'};
 
