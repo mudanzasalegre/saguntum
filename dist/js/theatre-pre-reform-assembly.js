@@ -57,8 +57,13 @@ export function localPreReformTerrain(x,z,raw){
 }
 export function createPreReformTheatre({project,baseY=PRE_REFORM_CONTROL.historicalOrchestraM,heightAt}={}){
  const sheet=new T.Group(),cavea=createPreReformTheatreCavea();
- sheet.add(createPreReformTheatreStage(),createPreReformTheatreForecourt(),createPreReformTheatrePortals(),cavea,createPreReformTheatreCrown({grade:preReformCaveaProfile}),createPreReformTheatreMuseum());
  const root=registerPreReformTheatre(sheet,project,baseY);root.updateMatrixWorld(true);
+ const stage=createPreReformTheatreStage(heightAt?(x,z)=>{
+  const p=sheet.localToWorld(new T.Vector3(x,0,z)),raw=heightAt(p.x,p.z);
+  return Number.isFinite(raw)?localPreReformTerrain(x,z,raw-baseY):raw;
+ }:null);
+ sheet.add(stage,createPreReformTheatreForecourt(),createPreReformTheatrePortals(),cavea,createPreReformTheatreCrown({grade:preReformCaveaProfile}),createPreReformTheatreMuseum());
+ root.updateMatrixWorld(true);
  const surfaceHeight=(x,z,raw=heightAt?.(x,z))=>{
   if(!Number.isFinite(raw))return raw;
   const p=sheet.worldToLocal(new T.Vector3(x,baseY,z));

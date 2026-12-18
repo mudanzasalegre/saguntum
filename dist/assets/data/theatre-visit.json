@@ -3444,6 +3444,18 @@
         "photos": [
           {
             "kind": "diagram",
+            "src": "./assets/visitas/theatre/fotos/preobra-trasera-apoyo-visores.webp",
+            "width": 1692,
+            "height": 632,
+            "author": "Saguntum · modelo anterior a 1990",
+            "dateLabel": "Teatro anterior a la reforma · apoyo del tablero de 1970",
+            "url": "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-trasera-apoyo.md",
+            "alt": "Antes y después del modelo histórico en el lado de la ciudad. Las marcas indican el lugar donde la parte baja del muro quedaba en el aire sobre el terreno.",
+            "caption": "La cara de mampostería del tablero de 1970 llega ahora al suelo que dibujan los visores. El ajuste no recrea la cimentación ni el espacio oculto. El escenario, su baranda y los cinco peldaños siguen en su sitio.",
+            "license": "Lámina propia de Saguntum. Levantamiento de Antonio Almagro y memoria de Fundación Arquia enlazados como fuentes."
+          },
+          {
+            "kind": "diagram",
             "src": "./assets/visitas/theatre/fotos/preobra-resto-piedra-grano-visores.webp",
             "width": 1200,
             "height": 760,

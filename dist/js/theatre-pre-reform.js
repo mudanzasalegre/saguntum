@@ -1,4 +1,5 @@
 import {preReformPodiumFabric,preReformPodiumGrain} from './theatre-pre-reform-podium-fabric.js';
+import {attachLegacyStageContact} from './theatre-pre-reform-stage-contact.js';
 import {createLegacyStageStone} from './theatre-pre-reform-stage-stone.js';
 import * as THREE from '../assets/vendor/three.core.js';
 
@@ -212,7 +213,7 @@ function addStageRearRail(g,design){
  const rail=name(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:'#63584a',roughness:.89,metalness:.18})),'baranda trasera ligera de la plataforma');
  rail.userData.reference=m;g.add(rail);
 }
-export function createPreReformTheatreStage(){
+export function createPreReformTheatreStage(groundAt=null){
  const design=PRE_REFORM_STAGE,g=new THREE.Group(),deckY=design.deckY;
  g.name='Teatro anterior a 1990 · escena documentada';
  const deckFinish=preReformConcreteTexture(),lipFinish=preReformConcreteTexture(true);
@@ -247,6 +248,7 @@ export function createPreReformTheatreStage(){
  const joints=new THREE.MeshStandardMaterial({color:'#5d584d',roughness:1,side:THREE.DoubleSide});
  g.add(faceBand([rearRight,rearLeft],top,-5.70,joints,'trasera del podio · trasdós interpretado',false),
   name(new THREE.Mesh(geo,rearSupport),'trasera de mampostería · lectura de las secciones'));
+ if(groundAt)attachLegacyStageContact(g,{outline,groundAt,material:rearSupport});
  addStageRearRail(g,design);
  const step=design.stairs;
  // In the 1989 photograph the treads catch the light; the risers read
