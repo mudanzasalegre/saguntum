@@ -5,10 +5,10 @@ export const WEST_SCENIC_WALKWAY=Object.freeze({
   railHeight:.91,bracketDrop:1.28,brackets:5
 });
 
-export function appendTheatreWestScenicWalkway(THREE,batch,metal,soffit,sideX,centerZ,facadeLength){
+export function appendTheatreWestScenicWalkway(THREE,batch,metal,soffit,sideX,centerZ,facadeLength,slot=null){
   const W=WEST_SCENIC_WALKWAY;
-  const z0=centerZ-facadeLength/2+W.zFractionFrom*facadeLength;
-  const z1=centerZ-facadeLength/2+W.zFractionTo*facadeLength;
+  const z0=slot?.right??centerZ-facadeLength/2+W.zFractionFrom*facadeLength;
+  const z1=slot?.left??centerZ-facadeLength/2+W.zFractionTo*facadeLength;
   const face=sideX-.425,outer=face-W.depth,y=W.deckY,L=z1-z0,zc=(z0+z1)/2;
   const box=(key,x,yy,z,dx,dy,dz,tint)=>batch.box(key,x,yy,z,dx,dy,dz,0,tint);
   const beam=(a,b,w,d,tint)=>{
@@ -47,9 +47,9 @@ export function appendTheatreWestScenicWalkway(THREE,batch,metal,soffit,sideX,ce
 // The walkway is recessed between the two tall masonry returns visible in
 // the east-looking 2026 photo. Its five brackets remain the earlier fit;
 // return depths and door outlines are interpretive and not navigable.
-export function theatreWestScenicSlot(x,z,w,d){
- const outer=x-w/2,fa=outer+.42,back=outer+1.72;
- const low=z-d/2+d*WEST_SCENIC_WALKWAY.zFractionFrom, high=z-d/2+d*WEST_SCENIC_WALKWAY.zFractionTo;
+export function theatreWestScenicSlot(x,z,w,d,wing){
+ const outer=x-w/2,fa=outer+.42,back=outer+(wing?.slotDepth??1.72);
+ const low=wing?.slotBack??z-d/2+d*WEST_SCENIC_WALKWAY.zFractionFrom, high=wing?.slotFront??z-d/2+d*WEST_SCENIC_WALKWAY.zFractionTo;
  return {side:'west',outer,fa,back,left:high,right:low,ends:[z-d/2,z+d/2],depthMeasured:false,physicalAccess:false};
 }
 export function splitWestScenicHorizontal(e,x,z,width,depth,visit){
@@ -139,7 +139,7 @@ export function appendWestScenicSlot(THREE,batch,{slot:e,key,metal,soffit,y0,y1,
  wall({x:returnX,z:right-.12,y0,y1,width:depth,depth:.24,openings:doors});
  for(const o of doors)batch.box(key,returnX+o.x,o.bottom+o.height/2,right-.224,o.width,o.height,.027,0,.57);
  cap(back+.15,mid,.30,span);cap(returnX,right-.12,depth,.24);cap(returnX,left+.12,depth,.24);
- const walk=appendTheatreWestScenicWalkway(THREE,batch,metal,soffit,back+.425,(z0+z1)/2,length);
+ const walk=appendTheatreWestScenicWalkway(THREE,batch,metal,soffit,back+.425,(z0+z1)/2,length,e);
  const surfaceMarks=shadeWestWalkwayBacking(batch.parts?.get(key),backingStart,backingEnd,back,walk);
  return {...walk,slot:e,returnReveals:doors.length,surfaceMarks};
 }
