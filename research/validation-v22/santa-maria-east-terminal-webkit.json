@@ -1,0 +1,173 @@
+{
+  "browser": "Playwright WebKit WPE, WebGL2 only (no physical Safari)",
+  "viewport": [
+    1030,
+    690
+  ],
+  "lightPreference": "day",
+  "commonDistSnapshot": "0119164ea6cabba44a1b9fb0cb9a1a1c34d80023",
+  "santaMariaBase": "fa0e17017dbcc81c636d9188c9bcb8e623dcffce",
+  "candidateSha256": {
+    "js/santa-maria-context.js": "a472fdef6e97889890ead5fe2f12fea71ce6af19031905888218953086cb1f38",
+    "assets/data/santa-maria-visit.json": "982606cb81e47a5679bc1f020065df4287f3c708c4f2e4d34807716b98ea5223"
+  },
+  "cameraSeed": "Reused the normal saved-view restoration in isolated browser contexts; no production scene or route modifications.",
+  "candidate": [
+    {
+      "mode": "atlas",
+      "variant": "candidate",
+      "view": "desde-plaza",
+      "stop": "santa-maria-escalinata",
+      "eye": [
+        3379.9843460820416,
+        55.66025185937482,
+        -691.8106167304614
+      ],
+      "target": [
+        3372.3500524777046,
+        54.90308528158292,
+        -690.1373979274408
+      ],
+      "fov": 43,
+      "errors": [],
+      "failed": [],
+      "backend": "webgl2"
+    },
+    {
+      "mode": "atlas",
+      "variant": "candidate",
+      "view": "perfil-y-borde",
+      "stop": "santa-maria-escalinata",
+      "eye": [
+        3376.745150001978,
+        55.32550663547406,
+        -695.6665224288544
+      ],
+      "target": [
+        3373.000531508759,
+        54.84308528158292,
+        -690.8077538255718
+      ],
+      "fov": 38,
+      "errors": [],
+      "failed": [],
+      "backend": "webgl2"
+    },
+    {
+      "mode": "sim",
+      "variant": "candidate",
+      "view": "desde-plaza",
+      "stop": "santa-maria-escalinata",
+      "eye": [
+        3379.9843460820416,
+        55.66025185937482,
+        -691.8106167304614
+      ],
+      "target": [
+        3372.3500524777046,
+        54.90308528158292,
+        -690.1373979274408
+      ],
+      "fov": 43,
+      "errors": [],
+      "failed": [],
+      "backend": "webgl2"
+    },
+    {
+      "mode": "sim",
+      "variant": "candidate",
+      "view": "perfil-y-borde",
+      "stop": "santa-maria-escalinata",
+      "eye": [
+        3376.745150001978,
+        55.32550663547406,
+        -695.6665224288544
+      ],
+      "target": [
+        3373.000531508759,
+        54.84308528158292,
+        -690.8077538255718
+      ],
+      "fov": 38,
+      "errors": [],
+      "failed": [],
+      "backend": "webgl2"
+    }
+  ],
+  "beforeComparisons": [
+    {
+      "mode": "atlas",
+      "variant": "base",
+      "view": "desde-plaza",
+      "stop": "santa-maria-escalinata",
+      "eye": [
+        3379.9843460820416,
+        55.66025185937482,
+        -691.8106167304614
+      ],
+      "target": [
+        3372.3500524777046,
+        54.90308528158292,
+        -690.1373979274408
+      ],
+      "fov": 43,
+      "errors": [],
+      "failed": [],
+      "backend": "webgl2"
+    },
+    {
+      "mode": "sim",
+      "variant": "base",
+      "view": "perfil-y-borde",
+      "stop": "santa-maria-escalinata",
+      "eye": [
+        3376.745150001978,
+        55.32550663547406,
+        -695.6665224288544
+      ],
+      "target": [
+        3373.000531508759,
+        54.84308528158292,
+        -690.8077538255718
+      ],
+      "fov": 38,
+      "errors": [],
+      "failed": [],
+      "backend": "webgl2"
+    }
+  ],
+  "nativeGeometry": {
+    "profile": "UTM territorial actual",
+    "siteCenter": {
+      "x": 3354.5363718689186,
+      "z": -673.3254711143672
+    },
+    "footOverNativeGrade": 0.03999999999999915,
+    "preservedTreads": 49,
+    "nativePatchSetUnchanged": true
+  },
+  "atlasCloseControl": {
+    "oldTreadsNearTerminal": {
+      "rect": [
+        430,
+        347,
+        615,
+        425
+      ],
+      "pixels": 14430,
+      "over9": 0,
+      "largestRGBDelta": 6
+    },
+    "addedTerminal": {
+      "rect": [
+        633,
+        272,
+        694,
+        435
+      ],
+      "pixels": 9943,
+      "over9": 1957,
+      "largestRGBDelta": 98
+    }
+  }
+}

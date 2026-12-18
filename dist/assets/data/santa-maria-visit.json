@@ -551,16 +551,26 @@
             "sm-lapidas-2024"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "El brazo que baja hacia la plaza acaba en una pilastra baja con el pie acanalado. No es el remate alto que se conserva al lado del crestón.",
+          "sourceIds": [
+            "sm-east-stair-streetview-2022",
+            "sm-east-stair-recorriendo-2024"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Sigue los dos tramos hasta el rellano. Desde Cavallers, fíjate en el remate de piedra acanalado sobre la pilastra derecha; la izquierda no conserva el suyo. Debajo del crestón están las dos lápidas.",
-      "modelNote": "El alzado del pretil se contrasta con fotografías actuales; los bloques conservan las dimensiones aproximadas publicadas, sin inventar letras legibles. Peldaños, rasantes y molduras son una interpretación gráfica.",
+      "modelNote": "El alzado del pretil se contrasta con fotografías actuales; los bloques conservan las dimensiones aproximadas publicadas, sin inventar letras legibles. Peldaños, rasantes y molduras son una interpretación gráfica. La pilastra de pie se reconoce por su forma en dos momentos, pero no se han medido su alzado ni sus molduras.",
       "sourceIds": [
         "sm-lapidas-2024",
         "sm-osm",
         "sm-context-mds",
         "sm-turismo",
-        "sm-pretil-wikiloc-2025"
+        "sm-pretil-wikiloc-2025",
+        "sm-east-stair-streetview-2022",
+        "sm-east-stair-recorriendo-2024"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -609,6 +619,11 @@
             "label": "Ver la postal histórica del pretil y la escalera",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2024/12/recuerdos-graficos-ocr_compressed_compressed-1.pdf#page=24",
             "note": "Centro Arqueológico Saguntino, Recuerdos gráficos de Sagunto, p. 23 impresa. Se ven esculturas desaparecidas; no consta fecha de la toma."
+          },
+          {
+            "label": "Ver el extremo bajo de la escalinata desde la plaza",
+            "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=_q_VlIQ0oKwZLPNsyWLrlg&viewpoint=39.6792045,-0.2787831&heading=256&pitch=-4",
+            "note": "Street View, agosto de 2022. Se distinguen el pie acanalado y el pasamanos mural; no se reutiliza ninguna imagen."
           }
         ]
       }
@@ -2490,6 +2505,28 @@
       "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgICllruQNA&viewpoint=39.6791374,-0.2790167&heading=278&pitch=6",
       "locator": "Giro hacia la nave central, pilares y corredor lateral",
       "note": "Referencia visual de las baldosas claras y oscuras de las naves y la estrecha banda oscura. No permite fijar su medida ni el dibujo de las zonas cerradas. No se reutiliza ninguna imagen ni textura."
+    },
+    {
+      "id": "sm-east-stair-streetview-2022",
+      "title": "Carrer dels Cavallers: escalinata desde la Plaça Major",
+      "author": "Google Street View",
+      "publisher": "Google Maps",
+      "date": "Agosto de 2022",
+      "type": "Panorama de calle",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=_q_VlIQ0oKwZLPNsyWLrlg&viewpoint=39.6792045,-0.2787831&heading=256&pitch=-4",
+      "locator": "Rumbo 256° desde el este hacia la portada",
+      "note": "Referencia visual de la pilastra de pie y del pasamanos sobre la fábrica. Enlace sin recorte ni reutilización de píxeles."
+    },
+    {
+      "id": "sm-east-stair-recorriendo-2024",
+      "title": "Iglesia de Santa María: Portada lado del Evangelio",
+      "author": "Recorriendo Europa",
+      "publisher": "Recorriendo Europa",
+      "date": "18 de abril de 2024 (EXIF; publicada en septiembre de 2026)",
+      "type": "Fotografía exterior de contraste",
+      "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+      "locator": "Fotografía 233, «Portada lado del Evangelio»; reverso en la 234, «Escalinata»",
+      "note": "Confirma pie acanalado, frente plano y unión con el canto inclinado del pretil; no hay escala, cotas ni permiso de reproducción verificados."
     }
   ],
   "methodology": [
