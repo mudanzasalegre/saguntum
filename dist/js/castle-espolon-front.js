@@ -110,7 +110,34 @@ export function buildEspolonReturn({outline,world,batch,keyFor,heightAt,qa,stats
   const t=cornerTop[i]=ANGLE_CREST[i];
   return sectionAt(p,n,t,[0,.36,.53,.45,.17,0][i]);
  });
- const wall=[],foot=[],corner=[],stations=[cornerSections[0]];let length=0;
+ const wall=[],foot=[],corner=[],band=[],stations=[cornerSections[0]];let length=0;
+ // The two low western views show a pale stone course just below the rough
+ // crest on the short outward return, not across the circular nose.
+ // Keep the supporting faces intact so their common edges do not crack.
+ const split=(a,b,c,d,normal)=>{
+  const u=b.map((v,k)=>v-a[k]),v=c.map((e,k)=>e-a[k]);
+  const dot=(u[1]*v[2]-u[2]*v[1])*normal[0]+(u[2]*v[0]-u[0]*v[2])*normal[2];
+  const sample=(p,crest)=>({p,h:crest-p[1]});
+  const q=[sample(a,d[1]),sample(b,c[1]),sample(c,c[1]),sample(d,d[1])];
+  const faces=dot>=0?[[q[0],q[1],q[2]],[q[0],q[2],q[3]]]:[[q[3],q[2],q[1]],[q[3],q[1],q[0]]];
+  function clip(poly,depth,down){
+   const out=[];
+   for(let j=0;j<poly.length;j++){
+    const a=poly[j],b=poly[(j+1)%poly.length],k=down?a.h>=depth:a.h<=depth,n=down?b.h>=depth:b.h<=depth;
+    if(k)out.push(a);
+    if(k!==n){
+     const t=(depth-a.h)/(b.h-a.h);
+     out.push({p:a.p.map((p,i)=>lerp(p,b.p[i],t)),h:depth});
+    }
+   }
+   return out;
+  }
+  function emit(p,out){for(let j=1;j+1<p.length;j++)out.push(...p[0].p,...p[j].p,...p[j+1].p);}
+  for(const tri of faces){
+   const strip=clip(clip(tri,.22,true),.48,false);
+   emit(strip.map(({p})=>({p:[p[0]+normal[0]*.018,p[1],p[2]+normal[2]*.018]})),band);
+  }
+ };
  for(let i=0;i<normals.length;i++){
   const n=normals[i],ext=[n.x,0,n.z],a=nodes[i],b=nodes[i+1];
   const slices=Math.max(2,Math.ceil(n.len/2.1));let prev=cornerSections[i];
@@ -119,6 +146,7 @@ export function buildEspolonReturn({outline,world,batch,keyFor,heightAt,qa,stats
    const u=j/slices,pt={x:lerp(a.x,b.x,u),z:lerp(a.z,b.z,u)};
    const next=j===slices?cornerSections[i+1]:sectionAt(pt,n,lerp(cornerTop[i],cornerTop[i+1],u),lerp(k0[i],k0[i+1],u));
    quad(wall,prev.shoulder,next.shoulder,next.head,prev.head,ext);
+   if(i<3)split(prev.shoulder,next.shoulder,next.head,prev.head,ext);
    quad((i===2&&j===slices)||(i===3&&j===1)?corner:foot,prev.foot,next.foot,next.shoulder,prev.shoulder,ext);
    quad(wall,prev.inFoot,next.inFoot,next.inHead,prev.inHead,[-n.x,0,-n.z]);
    quad(wall,prev.head,next.head,next.inHead,prev.inHead,[0,1,0]);
@@ -129,8 +157,9 @@ export function buildEspolonReturn({outline,world,batch,keyFor,heightAt,qa,stats
  }
  const key=keyFor('dos-mayo','espolon-retorno-angular','unknown','east-masonry');
  batch.raw(key,wall,.92);batch.raw(key,foot,.80);batch.raw(key,corner,.87);
+ batch.raw(keyFor('dos-mayo','espolon-retorno-angular-faja','unknown','worn-ashlar'),band,.88);
  stats.wallLengthM+=length;stats.perimeterLengthM+=length;
- qa.espolonReturn={first,last,length,stations:stations.map(({p,...q})=>q),triangles:(wall.length+foot.length+corner.length)/9,dimensions:'approximate',walkable:false};
+ qa.espolonReturn={first,last,length,stations:stations.map(({p,...q})=>q),triangles:(wall.length+foot.length+corner.length+band.length)/9,dimensions:'approximate',walkable:false};
  return [first,last];
 }
 
