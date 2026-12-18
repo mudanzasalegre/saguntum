@@ -46,7 +46,18 @@ export function createEspolonOuterToe(project){
   const lowShelf=1-smooth((m-152.65)/.95);
   const allowance=(.50+.43*openness*lowShelf)*trail*smooth(trail/1.35);
   const toData=Math.max(0,(raw-Math.max(m,q)-.40)*.82);
-  return raw-Math.min(3.2,allowance,toData)*wall*ends*clear;
+  const previous=Math.min(3.2,allowance,toData)*wall*ends*clear;
+  // Recover part of the continuous low shoulder shown by the 2009 and
+  // 2015 ground returns. Ease across the slope, not toward a single low
+  // cell. All original trail, end and masonry masks remain authoritative.
+  const stations=[[6.2,0],[7,.19],[8,.39],[9,.32],[10,.70],[11,1.05],[12,.72],[13,0]];
+  const i=stations.findIndex(([s])=>s>u);
+  const lo=i>0?stations[i-1]:null,hi=i>0?stations[i]:null;
+  const w=lo&&hi?lo[1]+(hi[1]-lo[1])*(u-lo[0])/(hi[0]-lo[0]):0;
+  const band=smooth((v-7)/2.4)*smooth((14.6-v)/2.2);
+  const taper=wall*ends*clear*smooth(trail/1.35)*band;
+  const spare=Math.max(0,raw-previous-Math.max(m,q)-.23);
+  return raw-previous-Math.min(spare,w*taper);
  }
  return {bounds,grade};
 }
