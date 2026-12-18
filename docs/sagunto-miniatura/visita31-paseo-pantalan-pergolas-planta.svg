@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="585" viewBox="0 0 1080 585" role="img" aria-labelledby="title description">
+<title id="title">Siete pérgolas y dos claros en el Paseo del Pantalán</title>
+<desc id="description">La planta anterior repartía siete rectángulos regularmente. La nueva concentra las cubiertas en tres grupos con nervios quebrados y deja dos grandes claros de 46 y 79 metros a lo largo del paseo.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:#162c30}.head{font-size:30px;font-weight:650}.sub{font-size:15px}.label{font-size:19px;font-weight:650}.ax{font-size:13px;font-weight:620}.small{font-size:12px}.num{font-size:13px;font-weight:bold;fill:#fff};</style>
+<rect width="1080" height="585" fill="#faf7ef"/>
+<text x="34" y="46" class="head">Paseo del Pantalán: la cubierta no es continua</text>
+<text x="35" y="75" class="sub">Comparativa de plantas de la maqueta. Longitud en metros del eje local; escala transversal ampliada.</text>
+<rect x="28" y="104" width="1024" height="181" rx="8" fill="#f3efe3" stroke="#d4ccbb"/>
+<text x="47" y="134" class="label">Antes · siete módulos regulares</text>
+<text x="47" y="153" class="small">Hacia la playa ↑</text>
+<line x1="88.2" x2="1037.4" y1="201" y2="201" stroke="#c7bba4" stroke-dasharray="3 4"/>
+<path d="M 161.7 238 v 8" stroke="#5b6766"/><text x="161.7" y="261" class="ax" text-anchor="middle">0</text>
+<path d="M 266.70000000000005 238 v 8" stroke="#5b6766"/><text x="266.70000000000005" y="261" class="ax" text-anchor="middle">50</text>
+<path d="M 371.7 238 v 8" stroke="#5b6766"/><text x="371.7" y="261" class="ax" text-anchor="middle">100</text>
+<path d="M 476.7 238 v 8" stroke="#5b6766"/><text x="476.7" y="261" class="ax" text-anchor="middle">150</text>
+<path d="M 581.7 238 v 8" stroke="#5b6766"/><text x="581.7" y="261" class="ax" text-anchor="middle">200</text>
+<path d="M 686.7 238 v 8" stroke="#5b6766"/><text x="686.7" y="261" class="ax" text-anchor="middle">250</text>
+<path d="M 791.7 238 v 8" stroke="#5b6766"/><text x="791.7" y="261" class="ax" text-anchor="middle">300</text>
+<path d="M 896.7 238 v 8" stroke="#5b6766"/><text x="896.7" y="261" class="ax" text-anchor="middle">350</text>
+<path d="M 1001.7 238 v 8" stroke="#5b6766"/><text x="1001.7" y="261" class="ax" text-anchor="middle">400</text>
+<polygon points="119.70,146.30 209.01,146.30 209.01,184.92 119.70,184.92" fill="#777c80" fill-opacity="0.63" stroke="#777c80" stroke-width="1.2"/>
+<circle cx="164.3565" cy="219" r="9" fill="#777c80"/><text x="164.3565" y="223.5" class="num" text-anchor="middle">1</text>
+<polygon points="220.50,145.42 309.81,145.42 309.81,184.04 220.50,184.04" fill="#777c80" fill-opacity="0.63" stroke="#777c80" stroke-width="1.2"/>
+<circle cx="265.15650000000005" cy="219" r="9" fill="#777c80"/><text x="265.15650000000005" y="223.5" class="num" text-anchor="middle">2</text>
+<polygon points="361.20,144.20 450.51,144.20 450.51,182.82 361.20,182.82" fill="#777c80" fill-opacity="0.63" stroke="#777c80" stroke-width="1.2"/>
+<circle cx="405.8565" cy="219" r="9" fill="#777c80"/><text x="405.8565" y="223.5" class="num" text-anchor="middle">3</text>
+<polygon points="472.50,143.23 561.81,143.23 561.81,181.85 472.50,181.85" fill="#777c80" fill-opacity="0.63" stroke="#777c80" stroke-width="1.2"/>
+<circle cx="517.1565" cy="219" r="9" fill="#777c80"/><text x="517.1565" y="223.5" class="num" text-anchor="middle">4</text>
+<polygon points="615.30,141.99 704.61,141.99 704.61,180.61 615.30,180.61" fill="#777c80" fill-opacity="0.63" stroke="#777c80" stroke-width="1.2"/>
+<circle cx="659.9565" cy="219" r="9" fill="#777c80"/><text x="659.9565" y="223.5" class="num" text-anchor="middle">5</text>
+<polygon points="762.30,140.71 851.61,140.71 851.61,179.33 762.30,179.33" fill="#777c80" fill-opacity="0.63" stroke="#777c80" stroke-width="1.2"/>
+<circle cx="806.9565" cy="219" r="9" fill="#777c80"/><text x="806.9565" y="223.5" class="num" text-anchor="middle">6</text>
+<polygon points="865.20,139.81 954.51,139.81 954.51,178.44 865.20,178.44" fill="#777c80" fill-opacity="0.63" stroke="#777c80" stroke-width="1.2"/>
+<circle cx="909.8565" cy="219" r="9" fill="#777c80"/><text x="909.8565" y="223.5" class="num" text-anchor="middle">7</text>
+<rect x="28" y="303" width="1024" height="181" rx="8" fill="#f3efe3" stroke="#d4ccbb"/>
+<text x="47" y="333" class="label">Ahora · tres grupos con nervios sinuosos</text>
+<text x="47" y="352" class="small">Hacia la playa ↑</text>
+<line x1="88.2" x2="1037.4" y1="400" y2="400" stroke="#c7bba4" stroke-dasharray="3 4"/>
+<path d="M 161.7 437 v 8" stroke="#5b6766"/><text x="161.7" y="460" class="ax" text-anchor="middle">0</text>
+<path d="M 266.70000000000005 437 v 8" stroke="#5b6766"/><text x="266.70000000000005" y="460" class="ax" text-anchor="middle">50</text>
+<path d="M 371.7 437 v 8" stroke="#5b6766"/><text x="371.7" y="460" class="ax" text-anchor="middle">100</text>
+<path d="M 476.7 437 v 8" stroke="#5b6766"/><text x="476.7" y="460" class="ax" text-anchor="middle">150</text>
+<path d="M 581.7 437 v 8" stroke="#5b6766"/><text x="581.7" y="460" class="ax" text-anchor="middle">200</text>
+<path d="M 686.7 437 v 8" stroke="#5b6766"/><text x="686.7" y="460" class="ax" text-anchor="middle">250</text>
+<path d="M 791.7 437 v 8" stroke="#5b6766"/><text x="791.7" y="460" class="ax" text-anchor="middle">300</text>
+<path d="M 896.7 437 v 8" stroke="#5b6766"/><text x="896.7" y="460" class="ax" text-anchor="middle">350</text>
+<path d="M 1001.7 437 v 8" stroke="#5b6766"/><text x="1001.7" y="460" class="ax" text-anchor="middle">400</text>
+<polygon points="123.90,352.62 134.40,354.41 153.30,336.03 159.60,335.17 193.20,351.49 203.70,351.39 203.70,390.02 193.20,390.11 159.60,373.80 153.30,374.66 134.40,393.03 123.90,391.25" fill="#a45a39" fill-opacity="0.74" stroke="#a45a39" stroke-width="1.2"/>
+<polyline points="123.90,371.94 134.40,373.72 153.30,355.34 159.60,354.49 193.20,370.80 203.70,370.71" stroke="#fff4dd" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+<circle cx="163.8" cy="418" r="9" fill="#a45a39"/><text x="163.8" y="422.5" class="num" text-anchor="middle">1</text>
+<polygon points="195.30,339.42 205.80,336.65 245.70,356.65 252.00,355.26 270.90,335.81 277.20,336.03 304.50,349.71 312.90,350.98 321.30,348.23 321.30,386.85 312.90,389.60 304.50,388.34 277.20,374.65 270.90,374.44 252.00,393.88 245.70,395.28 205.80,375.27 195.30,378.04" fill="#a45a39" fill-opacity="0.74" stroke="#a45a39" stroke-width="1.2"/>
+<polyline points="195.30,358.73 205.80,355.96 245.70,375.96 252.00,374.57 270.90,355.13 277.20,355.34 304.50,369.03 312.90,370.29 321.30,367.54" stroke="#fff4dd" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+<circle cx="258.3" cy="418" r="9" fill="#a45a39"/><text x="258.3" y="422.5" class="num" text-anchor="middle">2</text>
+<polygon points="417.90,336.94 428.40,334.71 464.10,352.61 470.40,352.82 489.30,334.45 497.70,335.18 497.70,373.80 489.30,373.07 470.40,391.45 464.10,391.24 428.40,373.34 417.90,375.57" fill="#9b6b27" fill-opacity="0.74" stroke="#9b6b27" stroke-width="1.2"/>
+<polyline points="417.90,356.26 428.40,354.02 464.10,371.92 470.40,372.14 489.30,353.76 497.70,354.49" stroke="#fff4dd" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+<circle cx="457.8" cy="418" r="9" fill="#9b6b27"/><text x="457.8" y="422.5" class="num" text-anchor="middle">3</text>
+<polygon points="438.90,331.94 449.40,333.46 470.40,314.80 476.70,313.40 512.40,331.57 522.90,330.41 529.20,328.75 529.20,367.37 522.90,369.03 512.40,370.20 476.70,352.03 470.40,353.42 449.40,372.08 438.90,370.57" fill="#9b6b27" fill-opacity="0.74" stroke="#9b6b27" stroke-width="1.2"/>
+<polyline points="438.90,351.25 449.40,352.77 470.40,334.11 476.70,332.72 512.40,350.88 522.90,349.72 529.20,348.06" stroke="#fff4dd" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+<circle cx="484.05" cy="418" r="9" fill="#9b6b27"/><text x="484.05" y="422.5" class="num" text-anchor="middle">4</text>
+<polygon points="529.20,331.69 537.60,331.62 571.20,351.41 577.50,350.55 596.40,331.64 604.80,331.30 604.80,369.93 596.40,370.27 577.50,389.18 571.20,390.04 537.60,370.24 529.20,370.32" fill="#9b6b27" fill-opacity="0.74" stroke="#9b6b27" stroke-width="1.2"/>
+<polyline points="529.20,351.00 537.60,350.93 571.20,370.72 577.50,369.87 596.40,350.96 604.80,350.62" stroke="#fff4dd" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+<circle cx="567.0" cy="418" r="9" fill="#9b6b27"/><text x="567.0" y="422.5" class="num" text-anchor="middle">5</text>
+<polygon points="770.70,327.72 781.20,326.82 819.00,346.31 823.20,346.81 846.30,327.06 852.60,327.27 852.60,365.90 846.30,365.69 823.20,385.44 819.00,384.94 781.20,365.45 770.70,366.34" fill="#406368" fill-opacity="0.74" stroke="#406368" stroke-width="1.2"/>
+<polyline points="770.70,347.03 781.20,346.14 819.00,365.62 823.20,366.12 846.30,346.37 852.60,346.59" stroke="#fff4dd" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+<circle cx="811.65" cy="418" r="9" fill="#406368"/><text x="811.65" y="422.5" class="num" text-anchor="middle">6</text>
+<polygon points="848.40,342.04 858.90,342.75 894.60,323.43 900.90,321.77 919.80,340.08 921.90,340.60 957.60,325.02 966.00,325.75 966.00,364.38 957.60,363.65 921.90,379.22 919.80,378.70 900.90,360.39 894.60,362.05 858.90,381.38 848.40,380.66" fill="#406368" fill-opacity="0.74" stroke="#406368" stroke-width="1.2"/>
+<polyline points="848.40,361.35 858.90,362.06 894.60,342.74 900.90,341.08 919.80,359.39 921.90,359.91 957.60,344.33 966.00,345.06" stroke="#fff4dd" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+<circle cx="907.2" cy="418" r="9" fill="#406368"/><text x="907.2" y="422.5" class="num" text-anchor="middle">7</text>
+<path d="M 321.3 366 v -5 H 417.90000000000003 v 5" stroke="#414f52" stroke-width="1.2" fill="none"/><text x="369.6" y="355" class="ax" text-anchor="middle">46 m sin cubierta</text>
+<path d="M 604.8000000000001 366 v -5 H 770.7 v 5" stroke="#414f52" stroke-width="1.2" fill="none"/><text x="687.75" y="355" class="ax" text-anchor="middle">79 m sin cubierta</text>
+<text x="35" y="526" class="sub">Traza longitudinal contrastada con ICV 2024/25 y foto aérea de obra terminada de COMSA.</text>
+<text x="35" y="552" class="sub">Plano de la maqueta, no un levantamiento. Apoyos, alturas y ajuste transversal siguen siendo interpretativos.</text>
+</svg>

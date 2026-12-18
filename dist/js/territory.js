@@ -139,14 +139,14 @@ export async function openSimulator({atlasMode=false}={}){
     theatrePhotos.hidden=!theatrePhotos.firstElementChild;
   }
   // The compact territorial stop registry intentionally does not carry photo
-  // albums. Load only the editorial guide of the selected Puerto destination.
-  const puertoPhotoGuides=new Map([
+  // albums. Load only the editorial guide of the selected destination.
+  const extraPhotoGuides=new Map([
     ['horno','horno'],['talleres','talleres'],['museo-industrial','museo-industrial'],
     ['gerencia','gerencia'],['casino','casino'],['begona','begona'],['economato','economato'],
-    ['barrio-obrero','barrio'],['sanatorio','sanatorio']
+    ['barrio-obrero','barrio'],['sanatorio','sanatorio'],['pantalan-paseo','pantalan-paseo']
   ]);
-  function showPuertoStopPhotos(placeId,stopId){
-    const doc=puertoPhotoGuides.get(placeId),key='puerto:'+placeId+':'+stopId;
+  function showExtraStopPhotos(placeId,stopId){
+    const doc=extraPhotoGuides.get(placeId),key='extra-guide:'+placeId+':'+stopId;
     if(photoStop===key)return;
     photoStop=key;
     theatrePhotos.replaceChildren();theatrePhotos.hidden=true;
@@ -163,7 +163,7 @@ export async function openSimulator({atlasMode=false}={}){
     // Before the reform uses an overview without a present-day stop or pose.
     // Keep its photographs available without selecting a stop or moving the camera.
     const photoId=activeStop?.id??(theatre&&old?'teatro-conjunto':selected?.id==='castle'?'conjunto':null);
-    if(photoId&&puertoPhotoGuides.has(selected?.id))showPuertoStopPhotos(selected.id,photoId);
+    if(photoId&&extraPhotoGuides.has(selected?.id))showExtraStopPhotos(selected.id,photoId);
     else showStopPhotos(selected?.id==='castle'?'castle':theatre?(old?'theatre-historical':'theatre'):null,photoId);
     theatreToggle.hidden=!theatre;theatrePlan.hidden=!theatre||!old||!!heritage;
     const inCrossSection=theatre&&old&&!!heritage?.stats.theatreSectionD;

@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../assets/vendor/three.core.js';
 
 // Source-backed sections share one metre-based frame. The historic machinery is
 // a disclosed interpretation of ca. 1984–1987, not a proposal for future works.
@@ -69,11 +69,42 @@ function palm(b,s,y,c,seed){const h=5.5+rand(seed)*1.8;b.cylinder('wood',s,y+h/2
  for(const sign of [-1,1])b.beam('wood',[s+sign*.85,y,c],[s,y+2.1,c],.07);}
 function bench(b,s,y,c,yaw=0){b.box('edge',s,y+.3,c,3.2,.6,.76,yaw);for(let j=0;j<16;j++)b.box('wood',s-1.5+j*.2,y+.65,c, .17,.08,.76,yaw,1.0);}
 function column(b,s,ground,c,top){const shape=new THREE.Shape();const r=.46;for(let i=0;i<3;i++){const a=i*TAU/3;for(const off of [-.14,.14]){const p=[Math.cos(a+off)*r,Math.sin(a+off)*r];i||off>0?shape.lineTo(...p):shape.moveTo(...p);}}shape.closePath();const g=new THREE.ExtrudeGeometry(shape,{depth:top-ground,bevelEnabled:false});const m=new THREE.Matrix4().makeRotationX(-Math.PI/2);m.setPosition(s,ground,c);b.add('edge',g,m);g.dispose();}
-function pergola(b,start,length,centre,yAt,count,index){
- const heights=[7.2,8.3,9.4,7.8,10.2,8.6,7.0],roof=s=>yAt(s)+heights[index]+.55*Math.sin((s-start)/length*Math.PI),spine=s=>centre(s)+Math.sin((s-start)/length*Math.PI*2)*.70;
- for(let j=0;j<4;j++){const s=start+2+j*(length-4)/3;column(b,s,yAt(s),spine(s),roof(s));}
- for(let j=0;j<Math.ceil(length/.8);j++){const s=start+j*length/Math.ceil(length/.8),d=start+(j+1)*length/Math.ceil(length/.8);b.beam('concrete',[s,roof(s)-.28,spine(s)],[d,roof(d)-.28,spine(d)],.55,.5);}
- for(let j=0;j<count;j++){const s=start+(j+.5)*length/count,depth=.24+.34*(.5+.5*Math.sin((s-start)*.14+index)),c=spine(s);b.box('wood',s,roof(s)+.08,c,.14,depth,7.5,0,.86+rand(j+index*101)*.22);}
+// Sagunto ICV 2024/25: the seven light roof spines are in three groups.
+// Coordinates below are readings in the longitudinal/cartographic frame, not
+// a survey of pillar feet. Cross registration remains in the activity band
+// so the clear pedestrian strip, retaining edge and cycle route are unchanged.
+const paseoCentre=s=>-1-(s+125)*2.1/592.29;
+const paseoFloor=s=>s< -30?1.8+(s+125)*3.8/95:s<367.29?5.6:5.6+(s-367.29)*3.2/100;
+const roofTrace=[
+ {g:1,h:7.2,slats:75,knots:[[-18,4],[-13,4.7],[-4,-2.1],[-1,-2.4],[15,3.8],[20,3.8]],posts:[-14,-6,4,13]},
+ {g:1,h:8.3,slats:119,knots:[[16,-.7],[21,-1.7],[40,5.9],[43,5.4],[52,-1.8],[55,-1.7],[68,3.5],[72,4],[76,3]],posts:[24,36,51,67]},
+ {g:2,h:9.4,slats:75,knots:[[122,-.9],[127,-1.7],[144,5.1],[147,5.2],[156,-1.6],[160,-1.3]],posts:[125,132,147,157]},
+ {g:2,h:7.8,slats:85,knots:[[132,-2.7],[137,-2.1],[147,-9],[150,-9.5],[167,-2.6],[172,-3],[175,-3.6]],posts:[135,145,155,168]},
+ {g:2,h:10.2,slats:71,knots:[[175,-2.5],[179,-2.5],[195,5],[198,4.7],[207,-2.3],[211,-2.4]],posts:[178,188,198,207]},
+ {g:3,h:8.6,slats:76,knots:[[290,-3.2],[295,-3.5],[313,3.9],[315,4.1],[326,-3.2],[329,-3.1]],posts:[296,307,317,325]},
+ {g:3,h:7,slats:99,knots:[[327,2.4],[332,2.7],[349,-4.4],[352,-5],[361,1.9],[362,2.1],[379,-3.6],[383,-3.3]],posts:[333,344,358,377]},
+].map(({knots,...r})=>({...r,knots:knots.map(([s,c])=>[s,paseoCentre(s)+.52*c-6.15]),start:knots[0][0],end:knots.at(-1)[0]}));
+const canopyHalfWidth=3.75,atSpine=(spine,s)=>{
+ const i=spine.findIndex(k=>k[0]>=s);
+ if(i<=0)return spine[i<0?spine.length-1:0][1];
+ const [a,c]=spine[i-1],[b,d]=spine[i];
+ return c+(d-c)*(s-a)/(b-a);
+};
+function pergola(b,r,index){
+ const {knots,start,end,h,slats,posts}=r,length=end-start;
+ const roof=s=>paseoFloor(s)+h+.43*Math.sin((s-start)/length*Math.PI),spine=s=>atSpine(knots,s);
+ for(const s of posts){
+  // When two modules overlap in plan, don't pierce the lower canopy with an
+  // unverified upper pillar. The visible roof geometry is independent.
+  if(roofTrace.some(q=>q.h<h && s>=q.start&&s<=q.end&&Math.abs(atSpine(q.knots,s)-spine(s))<canopyHalfWidth+.28))continue;
+  column(b,s,paseoFloor(s),spine(s),roof(s));
+ }
+ // The pale continuous concrete rib is visible above the lamas, as well as
+ // below them. Sharing the endpoints closes its corners without extra caps.
+ const bands=knots.map(([s,c])=>{const y=roof(s);return[[s,y+.38,c-.24],[s,y+.38,c+.24],[s,y-.48,c+.24],[s,y-.48,c-.24]];});
+ for(let j=1;j<bands.length;j++){const a=bands[j-1],d=bands[j];for(let k=0;k<4;k++){const next=(k+1)%4;b.raw('edge',quad(a[k],a[next],d[next],d[k]),k===0?1.06:.99);}}
+ b.raw('edge',quad(...bands[0]));b.raw('edge',quad(...bands.at(-1).slice().reverse()));
+ for(let j=0;j<slats;j++){const s=start+(j+.5)*length/slats,depth=.24+.34*(.5+.5*Math.sin((s-start)*.14+index)),c=spine(s);b.box('wood',s,roof(s)+.035,c,.14,depth,2*canopyHalfWidth,0,.86+rand(j+index*101)*.22);}
 }
 function tripod(b,s,c=0,{current=false,cap='concrete'}={}){const top=3.15,bottom=-10,spread=(top-bottom)/4,heads=[[-.63,-1.1],[-.63,1.1],[1.27,0]];for(let j=0;j<3;j++){const [dx,dz]=heads[j],len=Math.hypot(dx,dz),x=s+dx,z=c+dz,xx=x+dx/len*spread,zz=z+dz/len*spread;b.tube(current?'pile':'steel',[xx,bottom,zz],[x,top,z],.381,.84+rand(s+j)*.2,16);if(current)for(let k=0;k<3;k++){const lo=-.35+k*.45,hi=lo+.45+rand(s+j+k)*.3,a=rand(s*3+j*7+k)*TAU,da=.8+rand(s+k+9),surface=[];for(let v=0;v<4;v++){const aa=a+da*v/4,bb=a+da*(v+1)/4,at=(y,angle)=>{const t=(top-y)/(top-bottom);return[x+(xx-x)*t+Math.cos(angle)*.387,y,z+(zz-z)*t+Math.sin(angle)*.387];};surface.push(...quad(at(lo,aa),at(lo,bb),at(hi,bb),at(hi,aa)));}b.raw(k===0?'bio':'rust',surface,.75+rand(s+j)*.3);}}
  // Large trapezoidal precast pile cap, not a generic full-width platform.
@@ -105,7 +136,7 @@ function statsFor(group){let meshes=0,triangles=0,vertices=0;group.traverse(o=>{
 function makeFrame(data,project){const axis=data?.axis??{},origin=project(...(axis.origin??[-.2108985578746818,39.65445390087127])),u=axis.unit??[.8560044716501247,.5169684173283615],yaw=-Math.atan2(u[1],u[0]);return{origin,u,yaw,axis,vector:(s,y,c=0)=>[u[0]*s-u[1]*c,y,u[1]*s+u[0]*c],geo:(s,c=0)=>{const dx=u[0]*s-u[1]*c,dz=u[1]*s+u[0]*c,o=axis.origin??[-.2108985578746818,39.65445390087127];return[o[0]+dx/(111320*Math.cos(39.679*Math.PI/180)),o[1]-dz/111320];},point:(s,y,c=0)=>new THREE.Vector3(origin.x+u[0]*s-u[1]*c,y,origin.z+u[1]*s+u[0]*c),local:p=>{const dx=p.x-origin.x,dz=p.z-origin.z;return {s:dx*u[0]+dz*u[1],c:-dx*u[1]+dz*u[0]};},polygon:(a,d,c1,c2)=>[[a,c1],[d,c1],[d,c2],[a,c2]].map(([s,c])=>({x:origin.x+u[0]*s-u[1]*c,z:origin.z+u[1]*s+u[0]*c}))};}
 function place(group,f){group.position.set(f.origin.x,0,f.origin.z);group.rotation.y=f.yaw;}
 function promenade({heightAt,project,site,data,f,resources}){
- const current=new Batch(resources),historic=new Batch(resources),floor=s=>s< -30?1.8+(s+125)*3.8/95:s<367.29?5.6:5.6+(s-367.29)*3.2/100,cc=s=>-1.0-(s+125)*2.1/592.29;
+ const current=new Batch(resources),historic=new Batch(resources),floor=paseoFloor,cc=paseoCentre;
  // Clear right-hand circulation lane, raised public promenade, initial ramp
  // and final sloping plaza. The metre-based levels are APV published values.
  for(let s=-125;s<467.29;s+=4){current.tag(s< -25?'acceso':s>=367.29?'mirador':'pavimento','espacios');const d=Math.min(s+4,467.29),c=cc((s+d)/2),y1=floor(s),y2=floor(d),north=s< -25?c-2.35:c-12;slab(current,'concrete',s,d,north,c+3.35,y1-.08,y2-.08,1.25,.96);slab(current,'paving',s,d,c-2.35,c+2.35,y1,y2,y1-.12,.94+rand(s)*.08);if(s>=-25)slab(current,'grey',s,d,c-12,c-2.35,y1,y2,y1-.12,1.0);if(s<365)slab(current,'soil',s,d,c+2.35,c+3.35,y1-.04,y2-.04,y1-.3,.8);for(let xx=s;xx<d;xx+=1){current.box('edge',xx,floor(xx)+.006,c+2.32,.015,.015,.07);}}
@@ -118,7 +149,7 @@ function promenade({heightAt,project,site,data,f,resources}){
  for(let flight=0;flight<3;flight++){const x=-54+flight*10.4,y=1.8+flight*1.2667;for(let j=0;j<7;j++){const top=y+(j+1)*1.2667/7;current.box('edge',x+j*.32,(1.7+top)/2,-7.5,.34,top-1.7,4.8);}const top=y+1.2667;current.box('edge',x+6.32,(1.7+top)/2,-7.5,8.16,top-1.7,4.8);for(const z of [-9.9,-5.1])rail(current,[x,y,z],[x+2.25,y+1.2667,z],{kind:'steel',height:1.05});}current.box('edge',-23.2,3.65,-7.5,1.1,3.9,4.8);
  // A connecting beach approach is georeferenced from the mapped access path.
  strip(current,'paving',[[-130.29,1.75,-49.55],[-124.86,1.78,-31.54],[-119.54,1.8,-13.87],[-127.64,1.8,-1.67]],3.4,.15);
- const starts=[-20,28,95,148,216,286,335];for(let i=0;i<7;i++){current.tag('pergola-'+(i+1),'construccion');pergola(current,starts[i],42.53,s=>cc(s)-5.5,floor,i<5?86:85,i);}
+ roofTrace.forEach((section,i)=>{current.tag('pergola-'+(i+1),'construccion');pergola(current,section,i);});
  // Neutral interpretation panels: historical photographs are not embedded.
  current.tag('interpretacion','memoria');for(const s of [48,170,316]){const c=cc(s)-10.4;current.box('steel',s,floor(s)+1.15,c,.16,2.3,2.4);current.box('aged',s+.1,floor(s)+1.2,c,.035,1.5,2.0);}
  current.tag('estancia','espacios');for(let s=-15;s<360;s+=24){const c=cc(s)-10.5;current.box('edge',s,floor(s)+.18,c,3.8,.36,1.2);current.box('soil',s,floor(s)+.38,c,3.45,.06,1);current.tag('vegetacion','entorno');palm(current,s,floor(s)+.4,c,Math.floor(s));current.tag('estancia','espacios');bench(current,s+7,floor(s),c-.25);}
@@ -170,8 +201,8 @@ function promenade({heightAt,project,site,data,f,resources}){
    (materialKind==='wood'&&component==='mirador');
  });
  const point=f.point(185,8,-3),mir=f.point(452,8.31,-3.05),walk=f.point(77,7.25,cc(77));const pedestrianViews={paseo:{label:'Paseo · a baja altura',position:walk,target:f.point(107,6.2,cc(107)),modes:['current']},mirador:{label:'Mirador · a baja altura',position:f.point(459,10.185,cc(459)-1),target:f.point(500,6,cc(459)-1),modes:['current']}};
- const focuses={conjunto:{label:'El paseo y el paisaje',point,offset:[180,235,360]},pergolas:{label:'Siete pérgolas',point:f.point(150,10,cc(150)-5.5),offset:[42,30,63],modes:['current']},tolva:{label:'Tolva recuperada',point:f.point(hp.s,9.2,hp.c),offset:[7,2.5,19],modes:['current']},mirador:{label:'Mirador a +8,80 m',point:mir,offset:[40,32,45],modes:['current']},cinta:{label:'Cinta y tablero originales',point:f.point(280,6,0),offset:[37,20,53],modes:['historical']},'paseo-bajo':{...pedestrianViews.paseo,point:pedestrianViews.paseo.target},'mirador-bajo':{...pedestrianViews.mirador,point:pedestrianViews.mirador.target}};
- return {id:site.id,group,currentGroup,historicalGroup,point,views:{offset:[180,235,360],closeOffset:[48,28,69]},focuses,pedestrianViews,cyclePath:cycle,patches:[],exclusions:[f.polygon(-130,480,-24,15)],stats:{...statsFor(group),current:statsFor(currentGroup),historical:statsFor(historicalGroup),pergolas:7,timberSlats:600,preservedHoppers:1,nominalPromenadeLength:600,chainage:[-125,480],historicSpansInSite:16,originalLandSpans:12}};
+ const focuses={conjunto:{label:'El paseo y el paisaje',point,offset:[180,235,360]},pergolas:{label:'Siete pérgolas en tres grupos',point:f.point(156,10,paseoCentre(156)-3),offset:[42,30,63],modes:['current']},tolva:{label:'Tolva recuperada',point:f.point(hp.s,9.2,hp.c),offset:[7,2.5,19],modes:['current']},mirador:{label:'Mirador a +8,80 m',point:mir,offset:[40,32,45],modes:['current']},cinta:{label:'Cinta y tablero originales',point:f.point(280,6,0),offset:[37,20,53],modes:['historical']},'paseo-bajo':{...pedestrianViews.paseo,point:pedestrianViews.paseo.target},'mirador-bajo':{...pedestrianViews.mirador,point:pedestrianViews.mirador.target}};
+ return {id:site.id,group,currentGroup,historicalGroup,point,views:{offset:[180,235,360],closeOffset:[48,28,69]},focuses,pedestrianViews,cyclePath:cycle,patches:[],exclusions:[f.polygon(-130,480,-24,15)],stats:{...statsFor(group),current:statsFor(currentGroup),historical:statsFor(historicalGroup),pergolas:roofTrace.length,pergolaGroups:3,timberSlats:roofTrace.reduce((total,row)=>total+row.slats,0),preservedHoppers:1,nominalPromenadeLength:600,chainage:[-125,480],historicSpansInSite:16,originalLandSpans:12}};
 }
 function maritime({project,site,data,f,resources}){
  const current=new Batch(resources),historic=new Batch(resources);
@@ -191,17 +222,17 @@ function maritime({project,site,data,f,resources}){
 }
 function focusBounds(f,[a,d,c1,c2,y0,y1]){const bounds=new THREE.Box3();for(const s of[a,d])for(const c of[c1,c2])for(const y of[y0,y1])bounds.expandByPoint(f.point(s,y,c));return bounds;}
 function attachVisit(made,f,resources,guide={}){
- const isPaseo=made.id==='pantalan-paseo',prefix=made.id+'-',level=s=>s< -30?1.8+(s+125)*3.8/95:s<367.29?5.6:5.6+(s-367.29)*3.2/100,centre=s=>-1-(s+125)*2.1/592.29,hp=f.local(made.focuses.tolva?.point||f.point(298,0,-6.5)),jp=f.local({x:(-.2087403+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-39.6535287)*111320});
+ const isPaseo=made.id==='pantalan-paseo',prefix=made.id+'-',level=paseoFloor,centre=paseoCentre,hp=f.local(made.focuses.tolva?.point||f.point(298,0,-6.5)),jp=f.local({x:(-.2087403+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-39.6535287)*111320});
  const specs=isPaseo?[
   ['conjunto','Del paseo al horizonte',[180,7,-3],[-225,260,-370],[-134,480,-25,16,0,18],'edificio',[],['current','historical']],
   ['acceso','Rampa, escalinata y memoria',[-74,3.7,-4],[-46,30,-52],[-134,-17,-16,14,1.1,7.1],'entorno',['acceso','accesibilidad','interpretacion'],['current']],
-  ['pergolas','Lamas de madera y hormigón',[167,11.1,centre(167)-5.5],[-28,19,-42],[142,194,-13,2,5.3,15.2],'construccion',['pergola-4'],['current']],
+  ['pergolas','Lamas de madera y hormigón',[160,11.1,centre(160)-3],[-32,22,-46],[121,212,-15,6,5.3,17],'construccion',['pergola-3','pergola-4','pergola-5'],['current']],
   ['tolva','La tolva recuperada',[hp.s,9.1,hp.c],[-20,5.2,-21],[hp.s-5,hp.s+5,hp.c-13.3,hp.c+3.4,5.5,13],'memoria',['tolva'],['current']],
   ['juegos','Estancia y juegos junto al mar',[jp.s,8.2,jp.c],[-26,14,-29],[jp.s-15,jp.s+15,-14,3,5.5,11.2],'espacios',['juegos','estancia'],['current']],
   ['carril','Dos recorridos a distinta altura',[336,5,7],[35,23,37],[297,389,-4,15,1.5,13],'entorno',['carril','talud','cerramiento'],['current']],
   ['mirador','El mirador a +8,80 m',[453,8.35,-7],[42,26,-45],[414,470,-17,11,2.3,11],'entorno',['mirador','asientos-mirador'],['current']],
   ['escollera','El paseo y la orilla',[156,4.4,-17],[-27,18,-36],[132,183,-27,3,0,11],'entorno',['escollera','escalera-mar'],['current']],
-  ['recorrido','A la altura del paseo',[106,6.7,centre(106)],[-29,.55,-.10],[102,110,centre(106)-2,centre(106)+2,5.6,7.6],'espacios',['pavimento','pergola-3'],['current']],
+  ['recorrido','A la altura del paseo',[106,6.7,centre(106)],[-29,.55,-.10],[102,110,centre(106)-2,centre(106)+2,5.6,7.6],'espacios',['pavimento'],['current']],
   ['cinta','El antiguo corredor del mineral',[272,7.1,0],[-34,20,-40],[237,307,-4,4,0,9],'memoria',['tablero','cinta','apoyos'],['historical']]
  ]:[
   ['conjunto','Un eje discontinuo sobre el mar',[1085,5,1],[-470,490,-635],[500,1656,-11,36,.08,36],'edificio',[],['current','historical']],
@@ -222,7 +253,14 @@ function attachVisit(made,f,resources,guide={}){
  if(isPaseo){
   feature('paseo','Paseo peatonal','paving',-125,467.29,-4.4,.6,'current',5.6,{heightProfile:true});feature('actividad','Áreas de estancia','activity',-25,449,-14.1,-4.4,'current',5.6);feature('acceso','Rampa de acceso','ramp',-125,-30,-4.2,1.2,'current',3.7);feature('escalinata','Escalinata de tres tramos','stairs',-54,-22.6,-9.9,-5.1,'current',3.7);
   feature('carril','Carril bici','cycleway',-136,440,7.1,11.8,'current',2.65,{heightProfile:true});feature('talud','Talud plantado','planting',-25,425,.3,7.4,'current',4.1);feature('mirador','Tarima y mirador','timber',450,467.29,-14.7,-5.7,'current',8.8);feature('escollera','Escollera norte','rocks',-5,478,-24,-14,'current',1.7);feature('escalera-mar','Escalera hacia la orilla','stairs',154,158,-23.8,-14.3,'current',3.3,{registration:'photographic-interpretation'});
-  for(const[i,start]of[-20,28,95,148,216,286,335].entries())feature('pergola-'+(i+1),'Pérgola '+(i+1),'pergola',start,start+42.53,centre(start)-9.25,centre(start)-1.75,'current',5.6+[7.2,8.3,9.4,7.8,10.2,8.6,7][i],{registration:'interpreted-position-and-curvature',slats:i<5?86:85});
+  roofTrace.forEach(({start,end,knots,g,h,slats},i)=>{
+   const edge=sign=>knots.map(([s,c])=>f.geo(s,c+sign*canopyHalfWidth));
+   const cross=knots.map(([,c])=>c);
+   feature('pergola-'+(i+1),'Pérgola '+(i+1),'pergola',start,end,Math.min(...cross)-canopyHalfWidth,Math.max(...cross)+canopyHalfWidth,'current',level((start+end)/2)+h,{
+    coordinates:[...edge(-1),...edge(1).reverse()],spine:knots.map(([s,c])=>f.geo(s,c)),
+    group:g,registration:'icv-2024-2025-axis-photo-cross-section-interpreted',slats
+   });
+  });
   feature('tolva','Tolva recuperada','machinery',hp.s-3.6,hp.s+3.6,hp.c-3.3,hp.c+3.3,'current',5.6);feature('juegos','Área de juegos','play',jp.s-10,jp.s+11,jp.c-3.5,jp.c+3.5,'current',5.6);feature('tablero','Tablero histórico','historicDeck',0,480,-3.6,3.6,'historical',5.78);feature('cinta','Cinta cubierta','conveyor',0,480,-2.85,-.45,'historical',6.8);
  }else{
   feature('tablero-1','Tablero retirado · cuatro vigas','historicDeck',480,1170,-3.6,3.6,'historical',5.78);feature('tablero-2','Tablero retirado · ocho vigas','historicDeck',1170,1320,-7.105,7.105,'historical',5.78);feature('plataforma','Plataforma conservada','platform',1320,1592,-8.6,11.4,'both',5.78);feature('cinta','Cinta cubierta','conveyor',480,1260,-2.85,-.45,'historical',6.8);feature('transferencias','Transferencias','machinery',1260,1295,-4,6.1,'historical',8.35);feature('cargador','Cargador móvil','machinery',1429,1440,-6,29,'historical',18);feature('pasarela','Pasarela a duques de alba','footbridge',1592,1652,6.5,8.3,'historical',5.8);for(const x of[1466,1491,1516,1541,1566])feature('tolva-'+x,'Tolva histórica','machinery',x-3.4,x+3.4,-2,4.8,'historical',5.8);
@@ -232,7 +270,7 @@ function attachVisit(made,f,resources,guide={}){
  const mainSurvey=made.record?.survey??{},supports=isPaseo?[]:(mainSurvey.preservedSupports||[]).map(q=>({id:q.osmNodeId,coordinates:q.coordinate,station:q.station,offsetSouth:q.offsetSouth,mode:'both',elevation:4.15,kind:q.station>=1170?'transition':'tripod',current:true}));
  for(let station=isPaseo?0:480;station<(isPaseo?480:1320);station+=30)if(!supports.some(q=>q.station===station))supports.push({id:'historic-'+station,coordinates:f.geo(station),station,mode:'historical',elevation:4.15,kind:station<360?'land-support':station<1170?'tripod':'transition',current:false});
  if(!isPaseo)for(const q of mainSurvey.sideSupports||[])supports.push({id:q.osmNodeId,coordinates:q.coordinate,station:q.station,offsetSouth:q.offsetSouth,mode:'both',elevation:3.4,kind:'auxiliary',current:true});supports.sort((a,b)=>a.station-b.station);
- const plan={schemaVersion:1,id:made.id,label:isPaseo?'Paseo del pantalán · recorrido y mirador':'Pantalán marítimo · apoyos y plataforma',axis:{origin:f.axis.origin,unit:f.u,originWorld:[f.origin.x,f.origin.z]},chainage:isPaseo?[-136,480]:[480,1656],components:features,supports,stops:Object.values(focuses).map(({target,bounds,point,position,...q})=>({...q,point:target.toArray(),bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()}})),levels:isPaseo?[{id:'playa',label:'Acceso a nivel de playa',elevation:1.8},{id:'paseo',label:'Paseo principal',elevation:5.6},{id:'mirador',label:'Mirador',elevation:8.8}]:[{id:'mar',label:'Nivel del mar de visualización',elevation:.08},{id:'apoyo',label:'Encepados',elevation:4.15},{id:'plataforma',label:'Tablero histórico / plataforma',elevation:5.78}],profile:isPaseo?[-125,-30,367.29,467.29].map(s=>({s,elevation:level(s)})):[{s:480,elevation:5.78},{s:1320,elevation:5.78},{s:1592,elevation:5.78},{s:1652,elevation:5.8}],historicalDate:'1984–1987',currentAsOf:'2026-11-21',note:isPaseo?'Cotas y programa publicados por APV. Geometría del mobiliario, posición individual de las pérgolas, escalera de escollera y materiales interpretados a partir de fotografías. Altura de pérgolas 7–11 m publicada sin convertirla en un datum topográfico.':'El estado actual muestra sólo apoyos registrados y plataforma conservada. Los tableros continuos, cintas, máquinas y pasarela final pertenecen exclusivamente a la reconstrucción interpretativa de 1984–1987. No se modela una rehabilitación marítima futura como terminada.'};
+ const plan={schemaVersion:1,id:made.id,label:isPaseo?'Paseo del pantalán · recorrido y mirador':'Pantalán marítimo · apoyos y plataforma',axis:{origin:f.axis.origin,unit:f.u,originWorld:[f.origin.x,f.origin.z]},chainage:isPaseo?[-136,480]:[480,1656],components:features,supports,stops:Object.values(focuses).map(({target,bounds,point,position,...q})=>({...q,point:target.toArray(),bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()}})),levels:isPaseo?[{id:'playa',label:'Acceso a nivel de playa',elevation:1.8},{id:'paseo',label:'Paseo principal',elevation:5.6},{id:'mirador',label:'Mirador',elevation:8.8}]:[{id:'mar',label:'Nivel del mar de visualización',elevation:.08},{id:'apoyo',label:'Encepados',elevation:4.15},{id:'plataforma',label:'Tablero histórico / plataforma',elevation:5.78}],profile:isPaseo?[-125,-30,367.29,467.29].map(s=>({s,elevation:level(s)})):[{s:480,elevation:5.78},{s:1320,elevation:5.78},{s:1592,elevation:5.78},{s:1652,elevation:5.8}],historicalDate:'1984–1987',currentAsOf:'2026-11-21',note:isPaseo?'Cotas y programa publicados por APV. Los tres grupos de pérgolas y sus quiebros se contrastan con los vuelos ICV 2024/2025 y la foto de obra acabada de COMSA. El ajuste transversal al paseo, apoyos y alturas individuales siguen siendo interpretativos. La altura publicada de 7–11 m no es una cota topográfica.':'El estado actual muestra sólo apoyos registrados y plataforma conservada. Los tableros continuos, cintas, máquinas y pasarela final pertenecen exclusivamente a la reconstrucción interpretativa de 1984–1987. No se modela una rehabilitación marítima futura como terminada.'};
  const bounds=focuses[prefix+'conjunto'].bounds.clone(),visit={focuses,overviewId:prefix+'conjunto',bounds,plan,periods:pantalanPeriods,regions:pantalanPeriods,sectionAvailable:false,selectFocus:id=>{state.selected=focuses[id]?id:null;repaint();return focuses[state.selected]||null;},setReadingMode:mode=>{state.readingMode=mode==='periods'?'periods':'realistic';repaint();return state.readingMode;},getState:()=>({...state}),getFocus:id=>focuses[id]||null,dispose:resources.dispose,stats:{...made.stats,modelVersion:'v31',guidedFocuses:Object.keys(focuses).length,texturesOwned:resources.textures.length,resourcesOwned:true},metadata:{primarySources:true,interpretiveGeometry:true,bathymetricSurvey:false,publicMarineAccess:false,historicalPhase:'1984–1987'},renderStops:isPaseo?['conjunto','pergolas','tolva','mirador','recorrido'].map(id=>prefix+id):['tripodes','plataforma','pilotes','cargador','tolvas'].map(id=>prefix+id)};
  made.visit=visit;made.plan=plan;made.focuses={...made.focuses,...focuses};made.point=focuses[visit.overviewId].target.clone();made.views={offset:focuses[visit.overviewId].offset,closeOffset:focuses[visit.overviewId].closeOffset};made.group.userData.visit=visit;made.group.userData.ownedResources=resources;made.dispose=resources.dispose;made.stats=visit.stats;repaint();return made;
 }

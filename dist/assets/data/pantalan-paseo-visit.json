@@ -20,7 +20,8 @@
     "La reconstrucción de maquinaria, detalles menores, alturas sin medición y materiales es interpretativa. No equivale a un levantamiento industrial completo.",
     "La geolocalización reutiliza el eje, los apoyos y las huellas cartográficas ya registrados en el atlas. El inventario de puntos visibles no es un censo submarino.",
     "La costa contemporánea permanece como contexto en ambas épocas; la vista histórica no restaura la línea de costa original.",
-    "Los anuncios de proyecto de 2026 no se convierten en una pasarela futura terminada. El estado actual sigue la documentación conservada disponible."
+    "Los anuncios de proyecto de 2026 no se convierten en una pasarela futura terminada. El estado actual sigue la documentación conservada disponible.",
+    "Las cubiertas del paseo se reconocen por el nervio claro de las pérgolas y no por su sombra: vuelos ICV de 2024 y 2025 y fotografía aérea de la obra terminada. La posición transversal, número de pilares por pieza y cotas no se han levantado."
   ],
   "readingLegend": [
     {
@@ -267,7 +268,27 @@
         -1.3226917097842943,
         260,
         -433.0395484094275
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "archiveLinks": [
+          {
+            "label": "El paseo terminado, visto hacia el mar",
+            "url": "https://aytosagunto.es/media/smdh2dus/img_4449-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. El paseo entre el frente portuario y la playa."
+          },
+          {
+            "label": "Vista aérea desde el mirador",
+            "url": "https://www.comsa.com/wp-content/uploads/elementor/thumbs/DJI_0464-scaled-rcv05w07tx5dzs85gtxeptt2fceejwbrtangxp6q2o.jpg",
+            "note": "COMSA · obra terminada. Se distingue cada grupo de pérgolas."
+          },
+          {
+            "label": "El pantalán de minerales en fotografías históricas",
+            "url": "https://www.valenciaport.com/puertos/sagunto/el-pantalan-de-minerales/",
+            "note": "Archivo institucional de la Autoridad Portuaria de Valencia. No confundir la línea industrial con el paseo actual."
+          }
+        ]
+      }
     },
     {
       "id": "pantalan-paseo-acceso",
@@ -329,7 +350,22 @@
         -12.49384799483094,
         30,
         -68.29277972291112
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "archiveLinks": [
+          {
+            "label": "Rampa y cambios de pavimento",
+            "url": "https://aytosagunto.es/media/cdcds3yu/img_4522-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Rampa, juntas del solado, muretes y barandilla."
+          },
+          {
+            "label": "Escalinata y rellano junto al acceso",
+            "url": "https://aytosagunto.es/media/vehh1cfl/img_4519-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Vista terrestre de la escalinata."
+          }
+        ]
+      }
     },
     {
       "id": "pantalan-paseo-pergolas",
@@ -353,28 +389,41 @@
             "p-accesible"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Las siete estructuras se agrupan en tres bandas de unos cien metros; se distinguen dos tramos de paseo al descubierto.",
+          "sourceIds": [
+            "p-apertura",
+            "p-comsa-2024",
+            "p-icv-2025-pergolas"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Las aristas achaflanadas de los pilares, el canto variable y las franjas de sombra.",
-      "modelNote": "Se respeta la cifra construida de siete. Distribución exacta, curva y altura individual de los módulos son aproximadas; el rango publicado no aporta un datum vertical completo.",
+      "lookFor": "El nervio claro y sus quiebros en planta, las lamas transversales y los intervalos de paseo sin cubierta.",
+      "modelNote": "Los dos vuelos del ICV permiten ajustar los intervalos a lo largo del paseo. La posición transversal, los apoyos y las alturas de cada pieza siguen siendo interpretativos.",
       "sourceIds": [
         "p-accesible",
-        "p-foto-pergola"
+        "p-foto-pergola",
+        "p-apertura",
+        "p-comsa-2024",
+        "p-icv-2024-pergolas",
+        "p-icv-2025-pergolas"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
       "coordinateMethod": "Foco de observación registrado sobre el eje del modelo. Posición de cámara y cotas no levantadas interpretativas.",
       "coordinate": [
-        -0.20918455487944373,
-        39.65373629871467
+        -0.20926972827379084,
+        39.65374939180336
       ],
       "coordinates": [
-        -0.20918455487944373,
-        39.65373629871467
+        -0.20926972827379084,
+        39.65374939180336
       ],
       "coordinateSourceIds": [
-        "p-osm",
-        "p-pnoa"
+        "p-icv-2024-pergolas",
+        "p-icv-2025-pergolas"
       ],
       "osmIds": [],
       "readingMinutes": 1,
@@ -387,18 +436,38 @@
       "buildingId": null,
       "elevation": 11.1,
       "localTarget": [
-        167,
+        160,
         11.1,
-        -7.535303651927266
+        -5.0104847287646255
       ],
       "mode": "current",
       "recommendedMode": "current",
       "order": 3,
       "cameraOffset": [
-        -2.25545167841231,
-        19,
-        -50.427303494499355
-      ]
+        -3.6115958956993595,
+        22,
+        -55.91919505041331
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "archiveLinks": [
+          {
+            "label": "Vista bajo la pérgola",
+            "url": "https://aytosagunto.es/media/ncth5cdr/img_4461-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Pilares triangulares y lamas transversales."
+          },
+          {
+            "label": "Nervio y voladizo vistos desde el paseo",
+            "url": "https://aytosagunto.es/media/x0qpgoj0/img_4459-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Geometría sinuosa y escala del voladizo."
+          },
+          {
+            "label": "Nervios claros en la cubierta, desde arriba",
+            "url": "https://www.comsa.com/wp-content/uploads/elementor/thumbs/DJI_0464-scaled-rcv05w07tx5dzs85gtxeptt2fceejwbrtangxp6q2o.jpg",
+            "note": "COMSA · fotografía de obra terminada. Mirar desde el mar hacia la playa."
+          }
+        ]
+      }
     },
     {
       "id": "pantalan-paseo-tolva",
@@ -466,7 +535,27 @@
         -6.263752669106903,
         5.2,
         -28.31546225121985
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "archiveLinks": [
+          {
+            "label": "La tolva naranja en su emplazamiento actual",
+            "url": "https://aytosagunto.es/media/dzub0bxf/img_4474-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Perfil del conjunto y cinta saliente."
+          },
+          {
+            "label": "Debajo de la tolva",
+            "url": "https://aytosagunto.es/media/te1bkezc/img_4478-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Bastidor, arriostramientos y placas del cuerpo de la tolva."
+          },
+          {
+            "label": "Ficha patrimonial de la tolva de Sierra Menera",
+            "url": "https://www.valenciaport.com/el-origen-del-puerto-de-sagunto/tolva-del-pantalan-de-la-compania-minera-de-sierra-menera/",
+            "note": "Autoridad Portuaria de Valencia. Origen y capacidad de la pieza."
+          }
+        ]
+      }
     },
     {
       "id": "pantalan-paseo-juegos",
@@ -535,7 +624,22 @@
         -7.264032160380758,
         14,
         -38.26530852839102
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "archiveLinks": [
+          {
+            "label": "La torre del área de juegos",
+            "url": "https://aytosagunto.es/media/tdejlqvr/img_4509-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Torre, red y tobogán cerrado."
+          },
+          {
+            "label": "Juegos, arena y paseo al pie de las pérgolas",
+            "url": "https://aytosagunto.es/media/54mnaokv/img_4510-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Contexto del área de estancia."
+          }
+        ]
+      }
     },
     {
       "id": "pantalan-paseo-carril",
@@ -604,7 +708,22 @@
         10.83232506660499,
         23,
         49.766060057547264
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "archiveLinks": [
+          {
+            "label": "El carril rojo al encuentro del paseo",
+            "url": "https://aytosagunto.es/media/yb3hbcnh/img_4494-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Cambio de dirección, pavimento y señalización horizontal."
+          },
+          {
+            "label": "El carril desde el mirador",
+            "url": "https://www.comsa.com/wp-content/uploads/elementor/thumbs/DJI_0464-scaled-rcv05w07tx5dzs85gtxeptt2fceejwbrtangxp6q2o.jpg",
+            "note": "COMSA · fotografía de obra terminada. Se lee el enlace y su separación del paseo."
+          }
+        ]
+      }
     },
     {
       "id": "pantalan-paseo-mirador",
@@ -674,7 +793,22 @@
         59.215766589081504,
         26,
         -16.807527696464433
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "archiveLinks": [
+          {
+            "label": "El mirador de madera y sus asientos",
+            "url": "https://aytosagunto.es/media/u1ub2olz/img_4486-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Tarima, barandilla y piezas de asiento de tres colores."
+          },
+          {
+            "label": "Desde el borde: los apoyos conservados",
+            "url": "https://aytosagunto.es/media/lgkppy0v/img_4483-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. No hay un tablero continuo sobre esta parte."
+          }
+        ]
+      }
     },
     {
       "id": "pantalan-paseo-escollera",
@@ -744,7 +878,22 @@
         -4.501257710732354,
         18,
         -44.774308247270255
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "archiveLinks": [
+          {
+            "label": "Escalera y bloques de escollera",
+            "url": "https://aytosagunto.es/media/bnghuayx/img_4516-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Encuadre hacia la playa; la imagen no acredita un itinerario accesible."
+          },
+          {
+            "label": "Paseo y escollera desde la zona de juegos",
+            "url": "https://aytosagunto.es/media/iwoconwv/img_4508-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Banco, pavimento y bloques de protección."
+          }
+        ]
+      }
     },
     {
       "id": "pantalan-paseo-recorrido",
@@ -814,7 +963,22 @@
         -24.772432836120778,
         0.55,
         -15.077684549687495
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "archiveLinks": [
+          {
+            "label": "El paseo a pie hacia el mar",
+            "url": "https://aytosagunto.es/media/smdh2dus/img_4449-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Pavimento, jardineras, mobiliario y naves."
+          },
+          {
+            "label": "Bancos, jardineras y barandilla",
+            "url": "https://aytosagunto.es/media/d05ow3ue/img_4457-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Vista longitudinal a altura de peatón."
+          }
+        ]
+      }
     },
     {
       "id": "pantalan-paseo-cinta",
@@ -883,7 +1047,22 @@
         -8.425415342969778,
         20,
         -51.81710505516928
-      ]
+      ],
+      "gallery": {
+        "variant": "phototheque-v1",
+        "archiveLinks": [
+          {
+            "label": "Planos y fotografías de construcción (págs. 5–20)",
+            "url": "https://fundacioportdesagunt.com/wp-content/uploads/2011/05/resumen-informacic3b3n-previa-del-pantalc3a1n.pdf",
+            "note": "Fundació de Patrimoni Industrial de Port de Sagunt. Se distingue la propuesta de 1974 de la solución construida."
+          },
+          {
+            "label": "Galería histórica del pantalán de minerales",
+            "url": "https://www.valenciaport.com/puertos/sagunto/el-pantalan-de-minerales/",
+            "note": "Autoridad Portuaria de Valencia. El entramado industrial precede al paseo público."
+          }
+        ]
+      }
     }
   ],
   "sources": [
@@ -1051,6 +1230,36 @@
       "year": null,
       "note": "Se reutiliza el registro cartográfico existente del atlas, consultado el 19 de noviembre de 2026. La fecha de consulta no equivale a la fecha del vuelo.",
       "accessed": "2026-11-21"
+    },
+    {
+      "id": "p-comsa-2024",
+      "title": "Paseo marítimo de la zona norte: fotografía aérea de obra terminada",
+      "author": "COMSA",
+      "url": "https://www.comsa.com/construccion/construccion-del-nuevo-paseo-maritimo-de-la-zona-norte-del-puerto-de-sagunto-en-valencia/",
+      "type": "fotografía aérea de obra ejecutada",
+      "locator": "Galería del contratista; toma desde el extremo del mirador orientada hacia tierra (DJI_0464).",
+      "year": 2024,
+      "note": "Documenta los nervios casi blancos, las lamas transversales y la separación de cuerpos. La perspectiva no da cotas métricas."
+    },
+    {
+      "id": "p-icv-2024-pergolas",
+      "title": "Ortofoto de 25 cm de la Comunitat Valenciana",
+      "author": "Institut Cartogràfic Valencià",
+      "url": "https://terramapas.icv.gva.es/0202_2024CVAL0025?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities",
+      "type": "ortofotografía oficial WMS",
+      "locator": "2024CVAL0025_RGB, entorno del paseo terrestre del Pantalán.",
+      "year": 2024,
+      "note": "Sirve para contrastar orden y extensión longitudinal de los grupos de pérgolas; no se usa el borde de su sombra como límite."
+    },
+    {
+      "id": "p-icv-2025-pergolas",
+      "title": "Ortofoto verdadera de 15 cm de la Comunitat Valenciana",
+      "author": "Institut Cartogràfic Valencià",
+      "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities",
+      "type": "ortofotografía oficial WMS",
+      "locator": "2025PVAL0015_RGB, entorno del paseo terrestre del Pantalán.",
+      "year": 2025,
+      "note": "Confirma posición relativa y sentido de los quiebros. Ni esta ortofoto ni la imagen de 2024 acredita la cota individual ni el número de pilares."
     }
   ],
   "timeline": [
