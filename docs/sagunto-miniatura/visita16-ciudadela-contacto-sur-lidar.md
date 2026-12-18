@@ -1,5 +1,7 @@
 # Ciudadela · La ladera bajo el lienzo sur del Telégrafo
 
+> **Resultado posterior:** la diferencia de 1,44 m de esta nota se midió antes de incorporar el relieve patrimonial local. Con la tesela activa, [la lectura directa de la malla](visita16-ciudadela-contacto-sur-malla.md) da una mediana de −0,04 m en el núcleo en ambos visores. El ajuste analítico de abajo queda descartado. El plano conserva los valores del muestreador inicial, no los de la superficie dibujada.
+
 ![Puntos de suelo de los dos vuelos sobre la ortofoto del ICV](visita16-ciudadela-contacto-sur-lidar.webp)
 
 Las [fotos desde la ladera](visita16-ciudadela-dos-mayo-ladera-toniagusti.md) permiten distinguir la roca natural del muro y de la torre. En una banda estrecha al sur y suroeste de la torre, el muestreador del terreno del Atlas progresivo y del Simulador queda **1,44 m por debajo en mediana** de los puntos de suelo de 2015 que tienen otro retorno cercano y concordante en 2009. Los 26 puntos del núcleo quedan por debajo, entre 0,65 y 2,61 m. No es una medida de cuánto debe crecer el muro ni una validación de la altura de una repisa concreta.
