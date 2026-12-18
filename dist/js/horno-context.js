@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {pointInPolygon} from './urban-surface.js';
 import {hornoDeckJoin} from './horno-deck-join.js';
+import {hornoRampRoofPanels} from './horno-ramp-roof-panels.js';
 
 const projectDefault=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const noise=n=>{const v=Math.sin(n*127.17+48.1)*43758.5453;return v-Math.floor(v);};
@@ -101,7 +102,9 @@ export function createHornoContext({contextData={},visitData={},project=projectD
    const point=(t,u)=>({x:lerp(start.x,end.x,t)+side.x*u,z:lerp(start.z,end.z,t)+side.z*u}),rampY=t=>baseY+lerp(pavilion.corridorFloorNorthM,pavilion.corridorFloorSouthM,t),head=pavilion.corridorHeadroomM||2.4;
    const a=point(0,-1.3),b=point(0,1.3),c=point(1,1.3),d=point(1,-1.3),metalDeckLift=.03;face('pavilion-floor','horno-acceso',[[a.x,rampY(0)+metalDeckLift,a.z],[b.x,rampY(0)+metalDeckLift,b.z],[c.x,rampY(1)+metalDeckLift,c.z],[d.x,rampY(1)+metalDeckLift,d.z]],'#98a398');
    for(const u of [-1.3,1.3]){const A=point(0,u),B=point(1,u);face('pavilion-floor','horno-acceso',[[A.x,rampY(0),A.z],[B.x,rampY(1),B.z],[B.x,rampY(1)+.72,B.z],[A.x,rampY(0)+.72,A.z]],'#87968a');beam('pavilion-frame','horno-acceso',[A.x,rampY(0)+1.02,A.z],[B.x,rampY(1)+1.02,B.z],.055,.055,'#637c70');}
-   const ribs=Math.ceil(L/1.65);for(let i=0;i<=ribs;i++){const t=i/ribs,A=point(t,-width/2),B=point(t,width/2),y=rampY(t),top=y+head;beam('pavilion-frame','horno-acceso',[A.x,y-.14,A.z],[A.x,top,A.z],.095,.095,'#9aa69b');beam('pavilion-frame','horno-acceso',[B.x,y-.14,B.z],[B.x,top,B.z],.095,.095,'#9aa69b');beam('pavilion-frame','horno-acceso',[A.x,top,A.z],[B.x,top,B.z],.095,.095,'#9aa69b');if(i<ribs){const t1=(i+.96)/ribs,C=point(t1,width/2),D=point(t1,-width/2);face('pavilion-panel','horno-acceso',[[A.x,top+.015,A.z],[B.x,top+.015,B.z],[C.x,rampY(t1)+head+.015,C.z],[D.x,rampY(t1)+head+.015,D.z]],'#bec5b9');}}
+   const ribs=Math.ceil(L/1.65);for(let i=0;i<=ribs;i++){const t=i/ribs,A=point(t,-width/2),B=point(t,width/2),y=rampY(t),top=y+head;beam('pavilion-frame','horno-acceso',[A.x,y-.14,A.z],[A.x,top,A.z],.095,.095,'#9aa69b');beam('pavilion-frame','horno-acceso',[B.x,y-.14,B.z],[B.x,top,B.z],.095,.095,'#9aa69b');beam('pavilion-frame','horno-acceso',[A.x,top,A.z],[B.x,top,B.z],.095,.095,'#9aa69b');}
+   // Apollonio shows four longitudinal daylight joints in the access canopy.
+   for(const panel of hornoRampRoofPanels(point,rampY,head,width,ribs))face('pavilion-panel','horno-acceso',panel,'#bec5b9');
    for(const u of [-width/2,width/2]){const A=point(0,u),B=point(1,u);panelWall(A,B,rampY(0)+.22,rampY(1)+.22,rampY(0)+head,rampY(1)+head,'horno-acceso');}
    // Open end and real bridge connection to the raised visitor platform.
    const portal={x:anchor.x+pavilion.portalWorldOffset[0],z:anchor.z+pavilion.portalWorldOffset[1]},vx=portal.x-end.x,vz=portal.z-end.z,vl=Math.hypot(vx,vz),nx=-vz/vl,nz=vx/vl,py=baseY+pavilion.portalFloorM;

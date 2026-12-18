@@ -1,0 +1,78 @@
+{
+  "pass": true,
+  "native": {
+    "bays": 15,
+    "samples": {
+      "joints": 180,
+      "solid": 225,
+      "outside": 90,
+      "transverse": 15
+    },
+    "counts": {
+      "joints": [
+        180,
+        0
+      ],
+      "solid": [
+        225,
+        225
+      ],
+      "outside": [
+        0,
+        0
+      ],
+      "transverse": [
+        0,
+        0
+      ]
+    },
+    "roofTriangles": [
+      30,
+      150
+    ],
+    "fullPanelBatchTriangles": [
+      222,
+      342
+    ]
+  },
+  "worker": {
+    "bays": 15,
+    "samples": {
+      "joints": 180,
+      "solid": 225,
+      "outside": 90,
+      "transverse": 15
+    },
+    "counts": {
+      "joints": [
+        180,
+        0
+      ],
+      "solid": [
+        225,
+        225
+      ],
+      "outside": [
+        0,
+        0
+      ],
+      "transverse": [
+        0,
+        0
+      ]
+    },
+    "roofTriangles": [
+      30,
+      150
+    ],
+    "fullPanelBatchTriangles": [
+      222,
+      342
+    ]
+  },
+  "nativeObjects": 26,
+  "workerObjects": 140,
+  "floorPreserved": true,
+  "framePreserved": true,
+  "centrelineAndDeckJoinPreserved": true
+}

@@ -1,0 +1,150 @@
+[
+  {
+    "label": "atlas-progresivo",
+    "initial": {
+      "ready": true,
+      "mode": "orbit",
+      "selected": "horno",
+      "frameMs": 346,
+      "drawCalls": 271,
+      "triangles": 681459,
+      "stop": "horno-acceso",
+      "visit": {
+        "place": "horno",
+        "stop": "horno-acceso",
+        "mode": "current",
+        "section": false,
+        "interior": false,
+        "archFocus": null,
+        "inspection": false,
+        "waterCut": null,
+        "contextCut": null
+      },
+      "levels": {
+        "horno": "patrimonial"
+      }
+    },
+    "webglLosses": 0,
+    "ok": true,
+    "reached": [
+      {
+        "id": "horno-etalajes",
+        "visit": {
+          "place": "horno",
+          "stop": "horno-etalajes",
+          "mode": "current",
+          "section": true,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        }
+      },
+      {
+        "id": "horno-interior",
+        "visit": {
+          "place": "horno",
+          "stop": "horno-interior",
+          "mode": "current",
+          "section": false,
+          "interior": true,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        }
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "network": []
+  },
+  {
+    "label": "simulador",
+    "initial": {
+      "ready": true,
+      "mode": "orbit",
+      "selected": "horno",
+      "frameMs": 362,
+      "drawCalls": 273,
+      "triangles": 685875,
+      "stop": "horno-acceso",
+      "visit": {
+        "place": "horno",
+        "stop": "horno-acceso",
+        "mode": "current",
+        "section": false,
+        "interior": false,
+        "archFocus": null,
+        "inspection": false,
+        "waterCut": null,
+        "contextCut": null
+      },
+      "levels": {
+        "horno": "patrimonial"
+      }
+    },
+    "webglLosses": 0,
+    "ok": true,
+    "reached": [
+      {
+        "id": "horno-etalajes",
+        "visit": {
+          "place": "horno",
+          "stop": "horno-etalajes",
+          "mode": "current",
+          "section": true,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        }
+      },
+      {
+        "id": "horno-interior",
+        "visit": {
+          "place": "horno",
+          "stop": "horno-interior",
+          "mode": "current",
+          "section": false,
+          "interior": true,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        }
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "network": []
+  },
+  {
+    "label": "atlas-clasico",
+    "initial": {
+      "ready": true,
+      "mode": "3d",
+      "selected": "horno",
+      "renderer": "Three.js r180",
+      "stop": "horno-acceso",
+      "sectional": false
+    },
+    "webglLosses": 0,
+    "ok": true,
+    "reached": [
+      {
+        "id": "horno-etalajes",
+        "sectional": true
+      },
+      {
+        "id": "horno-interior",
+        "sectional": false
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "network": []
+  }
+]
