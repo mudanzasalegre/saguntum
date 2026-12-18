@@ -12,7 +12,7 @@ import {isDosMayoPaleFinish,appendDosMayoPaleFace,PALER_DOS_MAYO_TAPIA,dosMayoCr
 import {appendTelegraphNorthLintel,appendTelegraphMixedQuoins,appendTelegraphCordon,appendTelegraphSouthPlinth,appendTelegraphEastSkirt} from './castle-telegraph-north-lintel.js';
 import {matchMuseumAnnexWall,buildMuseumAnnexWall} from "./castle-museo-militar-anexo.js";
 import {MILITARY_MUSEUM_ID,buildMilitaryMuseumPortico} from './castle-museo-militar-portico.js';
-import {SAN_FERNANDO_TRACK,isSanFernandoTrack,appendSanFernandoTrack} from './castle-san-fernando-track.js';
+import {SAN_FERNANDO_TRACK,isSanFernandoTrack,appendSanFernandoTrack,appendSanFernandoRampRim} from './castle-san-fernando-track.js';
 import {MONEDA_PLINTH} from './castle-moneda-plinth.js';
 import {installForum2025Path} from './castle-forum-2025-path.js';
 import {buildRefectorio, buildRefectorioHouse} from './castle-refectorio.js';
@@ -2025,6 +2025,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     const roadTint=.92+noise(i+k*13)*.09;
     if(isSanFernandoTrack(road,k))appendSanFernandoTrack({THREE,batch,key:keyFor('san-fernando','caminos','modern',SAN_FERNANDO_TRACK.key),p,a,b,width,tint:roadTint});
     else batch.raw(keyFor(regionAt(cx,cz),roadComponent,'modern','path'),p,roadTint);
+    appendSanFernandoRampRim({batch,key:keyFor('san-fernando','san-fernando-rampa-ribete','modern','ramp-panel-grey'),road,k,p,a,b,width});
     if(['180732342','733215256'].includes(road.id)){
      // The 9.5 cm visual clearance keeps tracks above the terrain. Give their
      // edges a shallow gravel shoulder so the surface does not look suspended.
