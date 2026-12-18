@@ -2873,6 +2873,13 @@
           "confidence": "documented"
         },
         {
+          "text": "Al sur de la plaza, Civera distingue dos vasos junto a els Malalts: 3,50 × 3,20 m y 3,50 × 1,00 m, separados por un muro de 1,30 m. Describe su relación con un tramo de acequia hacia Tres Castellets, sin fijar una conducción completa.",
+          "sourceIds": [
+            "civera-cisternas-2007"
+          ],
+          "confidence": "documented"
+        },
+        {
           "text": "Las atribuciones generales «ibérica» y «romana» del inventario se apoyan en la tipología. Se conservan como propuestas del autor, no como dataciones excavadas de cada vaso.",
           "sourceIds": [
             "civera-cisternas-2007"
@@ -2896,7 +2903,7 @@
         }
       ],
       "lookFor": "Acércate al vaso abierto para ver el revestimiento y los bordes fragmentarios. Al sureste aparecen otros cuerpos arruinados con aberturas: su silueta y sus transformaciones son distintas de las del pequeño depósito del camino.",
-      "modelNote": "El foco corresponde a una caja cartografiada al norte del camino, abierta y con dimensiones aproximadas. En los cuerpos próximos, los retornos y la arcada interior son una interpretación del inventario de Civera; su asociación con las huellas actuales no está cerrada. No se restituyen cubiertas desaparecidas.",
+      "modelNote": "El foco corresponde a una caja cartografiada al norte del camino, abierta y con dimensiones aproximadas. En los cuerpos próximos, los retornos y la arcada interior son una interpretación del inventario de Civera; su asociación con las huellas actuales no está cerrada. No se restituyen cubiertas desaparecidas. La lámina dels Malalts compara dos vasos inventariados en el sur; no los asigna a una huella concreta de la escena, ni incorpora una conducción o entrada subterránea.",
       "sourceIds": [
         "civera-cisternas-2007",
         "foto-ricsol-2022",
@@ -2947,6 +2954,18 @@
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=16",
             "alt": "Sección abierta del depósito n.º 5: más de 1,20 m conservados. Planta parcial de Daoiz: 2,00 por 1,75 m visibles en 2007, sin cierre al norte ni fondo inferido.",
             "caption": "El revestimiento del vaso excavado y el extremo sur visible en Daoiz. El relleno se distingue del borde de obra; no se reconstruyen ni el fondo ni la parte tapada."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/almenara-malalts-dos-vasos.webp",
+            "width": 1400,
+            "height": 850,
+            "dateLabel": "Esquema a partir del inventario de 2007",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=26",
+            "alt": "Dos rectángulos a la misma escala: vaso 6 de 3,50 por 3,20 metros y vaso 7 de 3,50 por 1 metro. El muro separador mide 1,30 metros.",
+            "caption": "Los vasos dels Malalts están en el sur de Almenara. Son distintos del vaso del camino central y del depósito parcialmente visible de Daoiz. El esquema no sitúa bocas ni canales.",
+            "adaptation": "Lámina propia a partir de las cotas publicadas. El tamaño de los rectángulos es proporcional; no reproduce el plano ni orienta los vasos en el terreno."
           }
         ],
         "archiveLinks": [
@@ -2969,6 +2988,16 @@
             "label": "Bordes y revestimientos en la Plaza de Almenara · 2013",
             "url": "https://castillodesagunto.blogspot.com/2013/12/las-cisternas-del-castillo-i.html",
             "note": "Murbiter. Serie de campo de diciembre de 2013; pies sin coordenadas que descarten confundir depósitos."
+          },
+          {
+            "label": "Los dos vasos dels Malalts y su muro · inventario 6 y 7",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=26",
+            "note": "Manuel Civera, Arse 41, p. 174. Distingue las dimensiones de los dos vasos, el separador y, en el primero, el revestimiento hidráulico con media caña."
+          },
+          {
+            "label": "El tramo de acequia junto a Tres Castellets · inventario 1",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/339_010_les_cisternes_del_castell.pdf#page=25",
+            "note": "Ibid., p. 173. Civera lo relaciona con el agua procedente dels Malalts. No da el trazado entero ni la posición de cada boca."
           }
         ],
         "interiorStudy": "./assets/visitas/castle/modelos/almenara-vasos-camino.html"
