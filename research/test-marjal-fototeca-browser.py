@@ -49,6 +49,12 @@ with sync_playwright() as p:
   if not collection.evaluate('(el)=>el.open'):collection.locator('summary').click()
   expect(collection.get_by_role('link',name='Mesa de identificación de aves · octubre de 2025',exact=True)).to_be_visible(timeout=10000)
   expect(collection.get_by_role('link',name='Llegada a la Marjal por la Gola · Street View, junio de 2023',exact=True)).to_have_count(1)
+  if mobile:select.select_option('saladar')
+  elif mode.startswith('Atlas clásico'):page.locator('[data-landscape-focus="saladar"]').click()
+  else:page.locator('#sim-stop').select_option('saladar')
+  expect(collection.locator('img')).to_have_attribute('src','./assets/visitas/marjal/fotos/vegetacion-saladar-icv-2025.webp',timeout=10000)
+  if not collection.evaluate('(el)=>el.open'):collection.locator('summary').click()
+  expect(collection.get_by_role('link',name='Interior del Observatori de la Mar · noviembre de 2026',exact=True)).to_be_visible(timeout=10000)
   if mobile:select.select_option('ceacv')
   elif mode.startswith('Atlas clásico'):page.locator('[data-landscape-focus="ceacv"]').click()
   else:page.locator('#sim-stop').select_option('ceacv')
@@ -57,6 +63,6 @@ with sync_playwright() as p:
   assert len([u for u in fetches if u.endswith('/assets/data/marjal-visit.json')])==1,fetches
   assert not errors,errors
   assert not broken,broken
-  print(mode,': galería, licencia, archivo y cambio CEACV→l’Era→Mirador panorámico→l’Estany→CEACV OK, 0 JS/HTTP',flush=True)
+  print(mode,': galería, licencia, archivo y cambio CEACV→l’Era→Mirador panorámico→l’Estany→saladar→CEACV OK, 0 JS/HTTP',flush=True)
   ctx.close()
  browser.close()

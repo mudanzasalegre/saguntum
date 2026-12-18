@@ -1378,16 +1378,25 @@
       "narrative": "Tres escalones conducen al frente elevado de la curia. Sus estancias, basas y fragmentos de fuste acercan la escala del edificio municipal, mientras las pérdidas de fábrica muestran cuánto ha cambiado.",
       "facts": [
         {
-          "text": "La curia ocupa el noreste del foro, al este del templo; se distinguen una sala de reunión y un espacio auxiliar interpretado como secretarium.",
+          "text": "En el noreste del foro, al este del templo, se distinguen dos salas: al oeste la mayor (6,85 × 9,85 m) y al este la menor (4,50 × 8,50 m), posiblemente una dependencia auxiliar o secretarium.",
           "sourceIds": [
+            "curia-aranegui-jimenez-2013",
             "aranegui-2004"
           ],
           "confidence": "documented"
         },
         {
-          "text": "El acceso se elevaba mediante tres peldaños. El pórtico antiguo se estudia con cinco columnas, cuya fachada completa no se conserva.",
+          "text": "El pórtico antiguo se describe tres gradas por encima del porticado oriental del foro y conserva huellas de cinco columnas. No es una medición de la escalera visible hoy.",
           "sourceIds": [
+            "curia-aranegui-jimenez-2013",
             "aranegui-2004"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "En la sala mayor, la luz de la puerta es de 2,40 m. La pieza del umbral mide 2,50 × 1,00 m y conserva huellas de goznes.",
+          "sourceIds": [
+            "curia-aranegui-jimenez-2013"
           ],
           "confidence": "documented"
         },
@@ -1416,6 +1425,7 @@
       "lookFor": "Acércate a los peldaños: la pieza del oeste conserva un arranque estriado muy corto; la del este se queda en un perfil bajo de molduras. No son dos columnas simétricas. Después distingue los fragmentos del antepatio y compara el rellano con el nivel de la plaza.",
       "modelNote": "Los tres peldaños y las formas de las basas se contrastan con documentación y fotografías. Su altura conjunta aproximada de 0,60 metros y la colocación de piezas son decisiones de modelado; no se recompone el pórtico antiguo. La fototeca compara el podio con el acceso hacia la plaza oriental, que no se incorpora al recorrido ni se sitúa en 3D sobre el terreno. Dos pretiles bajos de sillería flanquean ahora el acceso del podio. Sólo su anchura se apoya en una medida publicada; la longitud, altura y disposición de las piezas son orientativas. No se repone un cuarto peldaño ni se toca el acceso de la otra plaza. Las dos piezas del acceso se distinguen con perfiles diferentes: un fragmento estriado corto al oeste y una moldura baja rota al este. El estudio de Arse da diámetros de referencia de 60 cm para la basa y 50 cm para el fuste, no la altura de rotura de cada resto. Se conservan las posiciones aproximadas existentes y los tres escalones del podio.",
       "sourceIds": [
+        "curia-aranegui-jimenez-2013",
         "aranegui-2004",
         "templo-aranegui-1991",
         "foto-ricsol-2022",
@@ -1437,6 +1447,18 @@
         "variant": "phototheque-v1",
         "curiaSupportsStudy": "./assets/visitas/castle/modelos/curia-tres-contrafuertes.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/curia-estancias-y-umbral.webp",
+            "width": 1440,
+            "height": 920,
+            "author": "Saguntum · Atlas vivo",
+            "dateLabel": "Esquema con medidas del estudio de 2013",
+            "url": "https://www.academia.edu/6554358/La_Curia_de_Saguntum",
+            "alt": "Dos rectángulos comparan la sala mayor de 6,85 por 9,85 m y la menor de 4,50 por 8,50 m. Aparte, el umbral de 2,50 por 1 m y la puerta de 2,40 m.",
+            "caption": "La sala menor pudo servir como secretarium. Los tamaños se muestran a la misma escala; no se dibuja una planta exacta ni se recrean puertas o alzados.",
+            "adaptation": "Lámina de proporciones propia. La planta y la fotografía de las excavaciones se enlazan al estudio, no se copian."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/curia-tres-contrafuertes-lectura.webp",
@@ -1484,6 +1506,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Planta de la Curia y foto de los restos · figuras 4 y 7",
+            "url": "https://www.academia.edu/6554358/La_Curia_de_Saguntum",
+            "note": "Aranegui y Jiménez, 2013, pp. 47 y 49. Las cotas del edificio y la identificación propuesta de la sala menor se explican en las pp. 45–47."
+          },
           {
             "label": "Distinguir los apoyos bajo la Curia · lámina 1",
             "url": "https://publicacions.iec.cat/repository/pdf/00000451/00000022.pdf#page=9",
@@ -6855,6 +6882,17 @@
       "accessed": "2026-11-26",
       "locator": "Capítulo III: El foro; apartados La curia y La basílica jurídica",
       "note": "Síntesis firmada por la investigadora. Se contrastan los tres escalones de la curia y sus basas áticas sin plinto; el pórtico antiguo y las partes perdidas se distinguen de lo conservado."
+    },
+    {
+      "id": "curia-aranegui-jimenez-2013",
+      "title": "La curia de Saguntum",
+      "author": "Carmen Aranegui Gascó y José Luis Jiménez Salvador",
+      "url": "https://www.academia.edu/6554358/La_Curia_de_Saguntum",
+      "type": "estudio arqueológico primario",
+      "year": 2013,
+      "accessed": "2026-12-18",
+      "locator": "Anejos de Archivo Español de Arqueología LXVII, pp. 43–52; pp. 45–47 (salas, umbral, fig. 4) y p. 49 (fig. 7).",
+      "note": "Distingue la dimensión de la sala, la abertura de puerta, la pieza del umbral y la relación de altura con el porticado oriental. La función de la sala menor es una propuesta."
     },
     {
       "id": "cebrian-epigrafia-2003",

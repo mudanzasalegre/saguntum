@@ -10,7 +10,7 @@ function clean(cs,project){const p=cs.map(c=>project(...c));if(p.length>2&&Math.
 function ringBox(p){return{minX:Math.min(...p.map(v=>v.x)),maxX:Math.max(...p.map(v=>v.x)),minZ:Math.min(...p.map(v=>v.z)),maxZ:Math.max(...p.map(v=>v.z))};}
 const inBox=(b,x,z,m=0)=>x>=b.minX-m&&x<=b.maxX+m&&z>=b.minZ-m&&z<=b.maxZ+m;
 function distanceSegment(x,z,a,b){const dx=b.x-a.x,dz=b.z-a.z,t=clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz||1),0,1);return Math.hypot(x-a.x-t*dx,z-a.z-t*dz);}
-const COLORS={wood:'#84715a',woodDark:'#675641',woodRoof:'#a46b4f',porchBeam:'#733f38',porchTile:'#ae8163',fastener:'#3c4441',panel:'#e3d2a6',panelGold:'#daae50',panelMap:'#dedcc6',golaConcrete:'#a49d8a',golaPatch:'#655f56',golaSteel:'#85867b',stone:'#c3baa3',reed:'#8c9163',reedHead:'#a19b79',cattail:'#756249',rush:'#5e7950',salt:'#809171',flower:'#a78f9c',leaf:'#6e845c',bark:'#81735e'};
+const COLORS={wood:'#84715a',woodDark:'#675641',woodRoof:'#a46b4f',marTile:'#b9815b',marWood:'#796955',porchBeam:'#733f38',porchTile:'#ae8163',fastener:'#3c4441',panel:'#e3d2a6',panelGold:'#daae50',panelMap:'#dedcc6',golaConcrete:'#a49d8a',golaPatch:'#655f56',golaSteel:'#85867b',stone:'#c3baa3',reed:'#8c9163',reedHead:'#a19b79',cattail:'#756249',rush:'#5e7950',salt:'#809171',flower:'#a78f9c',leaf:'#6e845c',bark:'#81735e'};
 function mat(key,vertexColors=true){return new THREE.MeshStandardMaterial({color:COLORS[key]||key,roughness:key==='fastener'?.65:1,metalness:key==='fastener'?.18:0,vertexColors,side:THREE.DoubleSide});}
 class Batch{
  constructor(){this.parts=new Map();this.boxGeometry=new THREE.BoxGeometry(1,1,1).toNonIndexed();}
@@ -221,7 +221,69 @@ function estanyTower(b,f,base,heightAt,landingLength){
  for(const z of[-.94,0])beam([-.99,base-.15,z],[-.99,base+1.25,z],.05,.85);
  return top;
 }
+// Observatori de la Mar: mineral sill, timber walls and an open entry
+// facing the coastal track. The footprint is from ICV; heights are illustrative.
+function marHide(b,f,heightAt){
+ const floor=(x,z)=>{const p=f.point(x,z);return heightAt(p.x,p.z);};
+ const w=2.22,d=1.43,y=floor(0,0)+.07,front=y+2.18,back=y+2.39;
+ const door=.17,slotBottom=y+1.22,slotTop=y+1.62;
+ const frameTop=z=>back+(front-back)*(z+d)/(2*d);
+ const beam=(a,c,r=.102,tint=.86)=>squareTimber(b,f,'woodDark',a,c,r,tint);
+ const boards=(x0,x1,z0,z1,a,c,seed)=>{
+  const n=Math.ceil((c-a)/.148);
+  f.box(b,'marWood',(x0+x1)/2,(a+c)/2,(z0+z1)/2,Math.max(.075,x1-x0),(c-a),Math.max(.075,z1-z0),.63);
+  for(let i=0;i<n;i++)f.box(b,'marWood',(x0+x1)/2,a+(c-a)*(i+.5)/n,(z0+z1)/2,Math.max(.085,x1-x0),(c-a)/n-.005,Math.max(.085,z1-z0),.78+.12*Math.sin(i*1.83+seed)+.08*Math.sin(i*.62-seed));
+ };
+ // Thin sill and the photographed mineral forestep, not a raised walkway.
+ f.box(b,'stone',0,y-.09,0,2*w+.035,.18,2*d+.04,.86);
+ const step=(x,z)=>f.p(x,z>d+.30?Math.min(y-.03,floor(x,z)+.035):y-.028,z);
+ quad(b,'stone',step(door,d),step(door,d+.62),step(w-.10,d+.62),step(w-.10,d),.93);
+ boards(-w,door,d,d,y,front,1);
+ for(const x of[-w,door,w])beam([x,y-.025,d],[x,front,d],.13,.91);
+ beam([-w,front,d],[w,front,d],.16,.83);
+ f.box(b,'panelMap',-.23,y+1.48,d+.049,.24,.21,.014,.96);
+ f.box(b,'panelGold',-.23,y+1.538,d+.058,.13,.042,.008,.94);
+ beam([door,y+1.79,d],[door+.32,front-.05,d],.10,.91);
+ beam([w,y+1.76,d],[w-.32,front-.05,d],.10,.91);
+ // The long slot faces the wetland and wraps onto the ends. On the
+ // wetland side a timber mullion and a bird panel remain visible inside.
+ boards(-w,w,-d,-d,y,slotBottom,2);
+ boards(-w,w,-d,-d,slotTop,back,3);
+ for(const x of[-w,0,w])beam([x,y,-d],[x,back,-d],.15,.85);
+ for(const x of[-w,w]){
+  boards(x,x,-d,.36,y,slotBottom,4);
+  boards(x,x,-d,.36,slotTop,front,5);
+  boards(x,x,.36,d,y,front,6);
+  for(const z of[-d,.36,d])beam([x,y,z],[x,frameTop(z),z],.126,.85);
+  quad(b,'marWood',f.p(x-.043,front,-d),f.p(x+.043,front,-d),f.p(x+.043,back,-d),f.p(x-.043,back,-d),.81);
+  b.raw('marWood',[...f.p(x,front,-d),...f.p(x,back,-d),...f.p(x,front,d)],.81);
+ }
+ for(const [x0,x1]of[[-w,0],[0,w]])beam([x0,slotBottom+.012,-d+.045],[x1,slotBottom+.012,-d+.045],.10,.95);
+ // Bare header and pale board only: their copyrighted print is not copied.
+ f.box(b,'panelMap',1.05,y+.90,-d+.058,1.94,.29,.020,.96);
+ f.box(b,'panelGold',1.05,y+1.065,-d+.058,1.94,.042,.020,.99);
+ // Tiled eave sampled at a low polycount; the images do not fix the slope.
+ const rx=2.49,rz=1.67,tileCount=29;
+ const roof=(x,z,h=0)=>f.p(x,frameTop(z)+.095+h,z);
+ for(let i=0;i<18;i++)for(let j=0;j<7;j++){
+  const a=-rx+2*rx*i/18,c=-rx+2*rx*(i+1)/18,u=-rz+2*rz*j/7,v=-rz+2*rz*(j+1)/7;
+  quad(b,'woodDark',roof(a,u,-.044),roof(a,v,-.044),roof(c,v,-.044),roof(c,u,-.044),.86+.065*Math.sin(i*3.1));
+ }
+ for(let x=-w+.045;x<=w+.1;x+=.57)beam([x,back-.045,-rz],[x,front-.045,rz],.085,.82);
+ for(let i=0;i<tileCount;i++){
+  const a=-rx+2*rx*i/tileCount,c=a+2*rx/tileCount,m=(a+c)/2,tint=.88+.16*Math.sin(i*1.7)*.5+.05*Math.sin(i*.51);
+  for(const [x0,x1,h0,h1]of[[a,m,.02,.061],[m,c,.061,.02]]){
+   quad(b,'marTile',roof(x0,-rz,h0),roof(x0,rz,h0),roof(x1,rz,h1),roof(x1,-rz,h1),tint);
+   quad(b,'marTile',roof(x1,rz,-.04),roof(x1,rz,h1),roof(x0,rz,h0),roof(x0,rz,-.04),tint*.84);
+  }
+ }
+}
 function timberPlatform(b,item,project,heightAt,walkLevels,walks){const p=project(...item.coordinate),yaw=item.bearing*Math.PI/180,f=frame(p.x,p.z,yaw),base=walkLevels.get(item.id)??heightAt(p.x,p.z)+.46,ground=heightAt;
+ if(item.type==='mar-hide'){
+  const roof=project(...item.roofCoordinate);
+  marHide(b,frame(roof.x,roof.z,yaw),heightAt);
+  return{point:new THREE.Vector3(p.x,base+.9,p.z),ground:base};
+ }
  if(item.type==='era-shelter'){
   // Retain the published stop; the roof centre is independently registered
   // just east/south of its OSM point, on the edge of the gravel apron.
