@@ -25,6 +25,30 @@ export function coversCastellPavingCell(points,axes){
 export function castellPavingUV(point,lateral,width,axes){
  return [Math.max(0,Math.min(1,lateral/width+.5)),axes.station(point[0],point[2])/4.56];
 }
+// Read only the triangles actually emitted for the low service road. An
+// edge probe may use the nearest point of that same surface, never the upper
+// lane or a guessed continuation where the pavement was culled.
+export function castellMountSampler(triangles){
+ const margin=.44;
+ return (x,z)=>{
+  let best=margin*margin,h;
+  for(const [a,b,c] of triangles){
+   if(x<Math.min(a[0],b[0],c[0])-margin||x>Math.max(a[0],b[0],c[0])+margin||
+      z<Math.min(a[2],b[2],c[2])-margin||z>Math.max(a[2],b[2],c[2])+margin)continue;
+   const bx=b[0]-a[0],bz=b[2]-a[2],cx=c[0]-a[0],cz=c[2]-a[2],dx=x-a[0],dz=z-a[2],det=bx*cz-bz*cx;
+   if(Math.abs(det)<1e-8)continue;
+   const u=(dx*cz-dz*cx)/det,v=(dz*bx-dx*bz)/det;
+   if(u>=-1e-7&&v>=-1e-7&&u+v<=1.0000001)return {height:a[1]+u*(b[1]-a[1])+v*(c[1]-a[1]),distance:0};
+   for(const [p,q] of [[a,b],[b,c],[c,a]]){
+    const ex=q[0]-p[0],ez=q[2]-p[2],f=Math.max(0,Math.min(1,((x-p[0])*ex+(z-p[2])*ez)/(ex*ex+ez*ez || 1)));
+    const d=(x-p[0]-f*ex)**2+(z-p[2]-f*ez)**2;
+    if(d>=best)continue;
+    best=d;h=p[1]+f*(q[1]-p[1]);
+   }
+  }
+  return Number.isFinite(h)?{height:h,distance:Math.sqrt(best)}:null;
+ };
+}
 function castellStoneMap(T){
  const N=512,pixels=new Uint8Array(N*N*4);
  const rnd=(x,z)=>{const a=Math.sin(x*31.817+z*79.109)*43758.5453;return a-Math.floor(a);};

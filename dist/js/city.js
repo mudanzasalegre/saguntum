@@ -1,5 +1,5 @@
 import {isSantJordiRimPath,santJordiRimPathMasks,santJordiNearMasks,clipSantJordiRimPath,nearSantJordiRim} from './castle-sant-jordi-brocles.js';
-import {CASTELL_PAVING,castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
+import {CASTELL_PAVING,castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV,castellMountSampler,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
 import {ESCOLA28_UPPER_PART,escola28Roof} from './sagunto-sector21-escola28-roof.js';
 import {isRomaAtlasParentRoof,remainingRomaAtlasRoof} from './sagunto-sector21-roma-parent-roof.js';
 import {hasRomaRoofPart,romaRoof} from './sagunto-sector21-roma-roof.js';
@@ -531,7 +531,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       previous=next;ground0=ground1;
     }
   }
-  const segments=urban?.segments||[],palmeraTriangles=[],santJordiMasks=!data.title?santJordiRimPathMasks(project):[];
+  const segments=urban?.segments||[],castellMountTriangles=[],palmeraTriangles=[],santJordiMasks=!data.title?santJordiRimPathMasks(project):[];
   for(const seg of segments){
     const {a,b,road,width:w}=seg,len=Math.hypot(b.x-a.x,b.z-a.z),mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;
     if(!inBounds(a.x,a.z)||!inBounds(b.x,b.z)||monument(mx,mz,2)||heritage(mx,mz,0))continue;
@@ -612,7 +612,9 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         drapeEastContextTriangle([pavement[0],pavement[2],pavement[3]],terrainHeightAt,weight,emit);
         easternPathIds.add(String(road.osmId||road.id));
       }else{
-        if(!theatreRoad&&!sants&&!creu&&!natural&&castell&&isCastellPavingRoad(road)&&coversCastellPavingCell(pavement,castell)){
+        const castellRoad=!theatreRoad&&!sants&&!creu&&!natural&&castell&&isCastellPavingRoad(road);
+        if(castellRoad){const [a,b,c,d]=pavement;castellMountTriangles.push([a,b,c],[a,c,d]);}
+        if(castellRoad&&coversCastellPavingCell(pavement,castell)){
           const uv=pavement.flatMap((p,i)=>castellPavingUV(p,(i===0||i===3)?w/2:-w/2,w,castell));
           quad(castellModern,...pavement,col,uv);
           quad(castellLegacy,...pavement,col);
@@ -711,5 +713,5 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   });
   vegetation.userData={treeCount:trees.length,mappedPositions:mappedTreeCount,interpretive:true};
   group.userData={source:data.buildingFootprintProvenance?'Edificación derivada de Dirección General del Catastro · calles © OpenStreetMap contributors':'© OpenStreetMap contributors · ODbL',description:'Plantas y trazados cartográficos; cubiertas, alturas no registradas y vegetación interpretativas.'};
-  return {group,buildings,roads,vegetation};
+  return {group,buildings,roads,vegetation,castellMountHeight:castellMountTriangles.length?castellMountSampler(castellMountTriangles):null};
 }

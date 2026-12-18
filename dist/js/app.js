@@ -969,6 +969,9 @@ async function buildRegion(region,ids,place){
  if(stationContext.group.children.length){applySaguntoRoofPhotography(stationContext.group,terrain.photo,extended.data.bounds);addToRegion(stationContext.group);}
  $('loading-status').textContent='Preparando las calles de Sagunto…';await pause();city=regionCity({data:urbanData,saguntoFabric:await loadSaguntoFacades(),project,heightAt:urban.groundHeight,urban,terrainHeightAt:terrain.meshHeightAt,castlePhoneSlope:phoneDetail&&place==='castle',inBounds:saguntoInside,excludeBuildingIds,exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||[])],vegetationExclusions:[...(archaeology.vegetationExclusions||[]),...(glorietaSite?.exclusions||[]),...(monuments.theatre?.userData.vegetationExclusions||[]),...(monuments.castle?.userData.vegetationExclusions||[])]});
  applySaguntoRoofPhotography(city.buildings,terrain.photo,extended.data.bounds);addToRegion(city.group);
+ // Anchor only the existing low Castell railing to the street actually
+ // drawn in this Atlas. The territorial street already follows its DEM.
+ if(monuments.theatre&&city.castellMountHeight)monuments.theatre.userData.environs.bindGround(monuments.theatre,terrain.meshHeightAt,city.castellMountHeight);
  const {createDoctorPalosEnvelopes}=await import('./sagunto-doctor-palos.js');
  const {utmToAtlas:palosToAtlas}=await import('./sagunto-urban-extension.js');
  fitTheatreGraniteTerrain(terrain.mesh.geometry,city.roads);

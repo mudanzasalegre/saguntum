@@ -258,13 +258,13 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
  const worldPolygon=p=>p.map(worldPoint);
  const vegetationCoverage=[worldPolygon(VEGETATION_COVERAGE)];
  vegetationExclusions.push(...vegetationCoverage);
- function record(k,count,anchor){
+ function record(k,count,anchor,mount){
   const start=counts.get(k)||0;counts.set(k,start+count);
   if(!ranges.has(k))ranges.set(k,[]);
-  ranges.get(k).push({start,count,anchor:anchor==='fixed'?'fixed':anchor?{x:anchor[0],z:anchor[1],ground:ground(...anchor)}:null});
+  ranges.get(k).push({start,count,mount,anchor:anchor==='fixed'?'fixed':anchor?{x:anchor[0],z:anchor[1],ground:ground(...anchor)}:null});
  }
- function raw(component,period,material,p,tint=1,anchor=null,uv=null){
-  if(!p.length)return;const k=key(component,period,material);record(k,p.length/3,anchor);batch.raw(k,p,tint,0,uv);
+ function raw(component,period,material,p,tint=1,anchor=null,uv=null,mount=null){
+  if(!p.length)return;const k=key(component,period,material);record(k,p.length/3,anchor,mount);batch.raw(k,p,tint,0,uv);
   for(let i=0;i<p.length;i+=3)environsBounds.expandByPoint(localWorld(p[i],p[i+1],p[i+2]));
  }
  function geometry(component,material,g,m,tint,anchor){
@@ -688,9 +688,10 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
    const D=get(t+.034,.18,.029),E=get(t+.034,.024,.153),F=get(t+.034,.024,.026);
    foot.push(...A,...C,...B,...D,...E,...F);quad(foot,A,B,E,D);
   }
-  raw(castRail.id,'contemporary','metal',rail,.92);
-  raw(castRail.id,'contemporary','rail',foot,.68);
-  raw(castRail.id,'contemporary','limestone',cap,.90);
+  const mount={p,q,kind:'mounted'};
+  raw(castRail.id,'contemporary','metal',rail,.92,null,null,mount);
+  raw(castRail.id,'contemporary','rail',foot,.68,null,null,mount);
+  raw(castRail.id,'contemporary','limestone',cap,.90,null,null,mount);
   railPos.push({p,q,length:l,relativeHeight:castRail.height});
  }
 
@@ -705,7 +706,7 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
     const v=[],top=outline.map(([x,z])=>[x,ground(x,z)+(railing?castRail.curb:wall.height),z]);quad(v,...top);
     if(railing)castellRail(p,q,i===castRail.segmentIndices[0]&&j===0);
     for(let e=0;e<4;e++){const A=top[e],B=top[(e+1)%4];quad(v,A,[A[0],ground(A[0],A[2])-.28,A[2]],[B[0],ground(B[0],B[2])-.28,B[2]],B);}
-    raw('entorno-contencion','mixed','masonry',v,.83+noise(i*23+j)*.11);solidPolygons.push(worldPolygon(outline));item.segments++;
+    raw('entorno-contencion','mixed','masonry',v,.83+noise(i*23+j)*.11,null,null,railing?{p,q,kind:'stone'}:null);solidPolygons.push(worldPolygon(outline));item.segments++;
    }
   }
   qa.walls.push(item);plan('entorno-muro-'+wall.id,wall.points,'wall','mixed',false);
@@ -746,9 +747,18 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
 
  // Each geometry retains its own original positions. A second ground bind
  // replaces the prior displacement instead of adding to it (Atlas/worker).
- function bindGround(group,finalHeightAt=heightAt){
+ function bindGround(group,finalHeightAt=heightAt,castellMountHeight=null){
   if(typeof finalHeightAt!=='function')return api;
-  let maximumShift=0;group.updateMatrixWorld(true);
+  let maximumShift=0,castellMounted=0;
+  const mountGrade=([x,z])=>{
+   const w=worldPoint([x,z]),original=finalHeightAt(w.x,w.z)-base+castRail.curb;
+   const road=castellMountHeight?.(w.x,w.z);
+   if(!road)return {height:original,weight:0};
+   const target=road.height-base+.018;
+   if(!Number.isFinite(target)||Math.abs(target-original)>.8)return {height:original,weight:0};
+   return {height:target,weight:1-z08Smooth(road.distance,.17,.44)};
+  };
+  group.updateMatrixWorld(true);
   group.traverse(mesh=>{
    if(!mesh.isMesh||!componentKinds[mesh.userData.component])return;
    const k=key(mesh.userData.component,mesh.userData.period,mesh.userData.materialKind),items=ranges.get(k),attr=mesh.geometry.attributes.position;
@@ -762,11 +772,25 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
    attr.array.set(snapshot.originals);
    for(const range of items){
     let fixedShift;
+    const mount=castellMountHeight&&range.mount;
+    const ends=mount?[mountGrade(mount.p),mountGrade(mount.q)]:null;
+    const segment=ends&&ends.some(x=>x.weight>0);
+    const authored=segment?[ground(...mount.p)+castRail.curb,ground(...mount.q)+castRail.curb]:null;
+    const dx=segment?mount.q[0]-mount.p[0]:0,dz=segment?mount.q[1]-mount.p[1]:0;
     if(range.anchor==='fixed')fixedShift=0;
     else if(range.anchor){const p=localWorld(range.anchor.x,0,range.anchor.z);fixedShift=finalHeightAt(p.x,p.z)-base-range.anchor.ground;}
     for(let i=range.start;i<range.start+range.count;i++){
      const p=localWorld(snapshot.originals[i*3],0,snapshot.originals[i*3+2]),delta=range.anchor?fixedShift:finalHeightAt(p.x,p.z)-base-snapshot.oldGround[i];
-     if(!Number.isFinite(delta))continue;attr.array[i*3+1]=snapshot.originals[i*3+1]+delta;maximumShift=Math.max(maximumShift,Math.abs(delta));
+     if(!Number.isFinite(delta))continue;
+     const original=snapshot.originals[i*3+1],fitted=original+delta;
+     let level=fitted;
+     if(segment&&(mount.kind!=='stone'||original-snapshot.oldGround[i]>.02)){
+      const u=clamp(((snapshot.originals[i*3]-mount.p[0])*dx+(snapshot.originals[i*3+2]-mount.p[1])*dz)/(dx*dx+dz*dz),0,1);
+      const mix=THREE.MathUtils.lerp,weight=mix(ends[0].weight,ends[1].weight,u);
+      const along=mix(ends[0].height,ends[1].height,u),rel=mount.kind==='stone'?0:original-mix(authored[0],authored[1],u);
+      level=mix(fitted,along+rel,weight);if(Math.abs(level-fitted)>.001)castellMounted++;
+     }
+     attr.array[i*3+1]=level;maximumShift=Math.max(maximumShift,Math.abs(level-original));
     }
    }
    attr.needsUpdate=true;
@@ -776,7 +800,7 @@ export function appendTheatreEnvirons({batch,key,plan=()=>{},localWorld,toLocal,
   });
   environsBounds.makeEmpty();group.traverse(mesh=>{if(mesh.isMesh&&componentKinds[mesh.userData.component])environsBounds.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld));});
   for(const t of qa.trees)t.baseM=finalHeightAt(t.world.x,t.world.z);
-  qa.rebinding.calls++;qa.rebinding.maximumShiftM=maximumShift;return api;
+  qa.rebinding.calls++;qa.rebinding.maximumShiftM=maximumShift;qa.rebinding.castellMountedVertices=castellMounted;return api;
  }
  const api={
   qa,environsBounds,componentKinds,componentIds:Object.keys(componentKinds),vegetationComponents:['entorno-arbolado','entorno-matorral'],
