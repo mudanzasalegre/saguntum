@@ -239,7 +239,12 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
       (part===0&&(index===12||index===13||index===18||index===19))||
       (part===1&&(index===2||index===3));
     const copingAt=facetEnd?s=>mix(curb(u),curb(v),Math.max(0,Math.min(1,(s-u)/span))):curb;
-    const sill=s=>copingAt(s)+sillHeight,crest=s=>copingAt(s)+crownHeight;
+    // On the eighth south bay the sill shell follows its straight facet.
+    // Fit the block bottoms to that shell without recutting the silhouette.
+    const seat=part===11&&index===8
+      ?s=>mix(curb(u),curb(v),Math.max(0,Math.min(1,(s-u)/span)))+sillHeight
+      :s=>copingAt(s)+sillHeight;
+    const sill=seat,crest=s=>copingAt(s)+crownHeight;
     const parapet=key(component,repaired?'east-render':'east-masonry');
     slab(curtain,parapet,u,v,-.18,parapetDepth,curb,sill,.96,{profileOffset});
     // Use the registered oblique pattern on the low west battery only;
