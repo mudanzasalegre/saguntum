@@ -1359,8 +1359,14 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
     face(1,p(pa,ha,1,false),p(pb,hb,1,false),p(pb,hb,1,true),p(pa,ha,1,true));
     face(-1,p(pb,hb,-1,false),p(pa,ha,-1,false),p(pa,ha,-1,true),p(pb,hb,-1,true));
     quad(v,p(pa,ha,-1,true),p(pa,ha,1,true),p(pb,hb,1,true),p(pb,hb,-1,true));
-    quad(v,p(pa,ha,-1,false),p(pa,ha,1,false),p(pa,ha,1,true),p(pa,ha,-1,true));
-    quad(v,p(pb,hb,1,false),p(pb,hb,-1,false),p(pb,hb,-1,true),p(pb,hb,1,true));
+    // This straight run is continuous. The subdivisions share their end
+    // sections; two coincident interior caps at each join can bleed through
+    // the outer face. Keep the end caps at real angles and at every cut.
+    const continuousWest=dosMayoFinish&&dosMayoCrown?.[0]===0;
+    if(!continuousWest||j===0||Math.abs(ta-j/n)>1e-8)
+     quad(v,p(pa,ha,-1,false),p(pa,ha,1,false),p(pa,ha,1,true),p(pa,ha,-1,true));
+    if(!continuousWest||j===n-1||Math.abs(tb-(j+1)/n)>1e-8)
+     quad(v,p(pb,hb,1,false),p(pb,hb,-1,false),p(pb,hb,-1,true),p(pb,hb,1,true));
     if(outerToneSpans.length&&dosMayoCrown){
      // Carry the existing stone across the light band. A soft transition in
      // tone, not a second plate or an attribution of construction phase.
