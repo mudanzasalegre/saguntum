@@ -232,7 +232,11 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     slab(curtain,key(component,'worn-ashlar'),u,v,-.21,wallWidth+.025,top,curb,.88,{profileOffset});
     const sillHeight=slots ? .67 : .47, parapetDepth=slots ? .82 : .72;
     const crownHeight=slots ? 1.58 : 1.05;
-    const sill=s=>curb(s)+sillHeight,crest=s=>curb(s)+crownHeight;
+    // The coping spans each end bay as a straight facet. Use that same
+    // profile for its smaller parapet pieces so the end blocks sit on it.
+    const facetEnd=part===14&&(u===at[14]||v===at[15]);
+    const copingAt=facetEnd?s=>mix(curb(u),curb(v),Math.max(0,Math.min(1,(s-u)/span))):curb;
+    const sill=s=>copingAt(s)+sillHeight,crest=s=>copingAt(s)+crownHeight;
     const parapet=key(component,repaired?'east-render':'east-masonry');
     slab(curtain,parapet,u,v,-.18,parapetDepth,curb,sill,.96,{profileOffset});
     // Use the registered oblique pattern on the low west battery only;
