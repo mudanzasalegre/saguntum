@@ -1,6 +1,7 @@
 import * as T from '../../../vendor/three.module.js';
 
-// Fundació, 2023, p. 5 (frontal), and Ajuntament, 6-Nov-2025 (along benches).
+// Frontal image: restoration presentation (2012), reproduced by Fundació in its 2023 leaflet.
+// Side view: Ajuntament, 6-Nov-2025 (along benches).
 // Coordinates are image-informed local proportions, not dimensions or map points.
 const material=(color,rest={})=>new T.MeshStandardMaterial({color,roughness:.8,...rest});
 export const VISUAL_READING=Object.freeze({rowsIllustrative:8,frontBays:4,sideOpenings:2,georeferenced:false,measured:false,navigable:false});

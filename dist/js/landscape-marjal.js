@@ -278,7 +278,61 @@ function marHide(b,f,heightAt){
   }
  }
 }
+function montcadaTower(b,f,heightAt){
+ // ICV fixes the upper deck and the descending axis. 2023–24 ground
+ // photos show an open four-post tower and a lower landing, not a screen.
+ const halfW=.99,back=-.81,front=.81,landingIn=3.63,landingOut=4.47;
+ const foot=(x,z)=>{const p=f.point(x,z);return heightAt(p.x,p.z);};
+ const upper=foot(0,0)+2.46,lower=foot(0,4.0)+.52;
+ const beam=(a,c,section=.12,tint=.84)=>squareTimber(b,f,'woodDark',a,c,section,tint);
+ const frameAt=(x,z)=>{const p=f.point(x,z),axis=f.point(x,z+1);return frame(p.x,p.z,Math.atan2(axis.x-p.x,axis.z-p.z));};
+ deck(b,f,upper,2*halfW,front-back);
+ for(const x of[-halfW,halfW])for(const z of[back,front])beam([x,foot(x,z)-.06,z],[x,upper+1.12,z],.145,.84);
+ const slats=(x0,z0,x1,z1,y,levels)=>{
+  const a=f.point(x0,z0),c=f.point(x1,z1),dx=c.x-a.x,dz=c.z-a.z;
+  for(let i=0;i<levels.length;i++)b.box('wood',(a.x+c.x)/2,y+levels[i],(a.z+c.z)/2,Math.hypot(dx,dz),.095,.055,Math.atan2(-dz,dx),.82+i*.034);
+ };
+ for(const x of[-halfW,halfW]){
+  slats(x,back,x,front,upper,[.14,.36,.59,.82,1.02]);
+  beam([x,upper-.25,back],[x,upper-.25,front],.16,.85);
+  beam([x,upper-1.42,back],[x,upper-1.42,front],.12,.76);
+ }
+ slats(-halfW,back,halfW,back,upper,[.14,.36,.59,.82,1.02]);
+ beam([-halfW,upper-1.42,back],[halfW,upper-1.42,back],.12,.76);
+ // The stair/landing sill sits inside the open platform edge. The lower
+ // step to the bank is hidden by reeds; leave it out, not a new walkable path.
+ const stair=.55,n=10;
+ for(const x of[-halfW,halfW]){
+  const side=Math.sign(x)*stair;
+  slats(Math.min(x,side),front,Math.max(x,side),front,upper,[.14,.36,.59,.82,1.02]);
+ }
+ const dz=(landingIn-front)/n;
+ for(let i=0;i<n;i++){
+  const t=(i+1)/(n+1),y=upper+t*(lower-upper);
+  f.box(b,'wood',0,y-.045,front+(i+.5)*dz,2*stair,.09,dz-.023,.91+.08*Math.sin(i*1.7));
+ }
+ for(const x of[-stair,stair]){
+  beam([x,upper-.18,front],[x,lower-.14,landingIn],.145,.86);
+  beam([x,upper+.98,front],[x,lower+.91,landingIn],.086,.99);
+  beam([x,upper+.55,front],[x,lower+.49,landingIn],.062,.99);
+  beam([x,upper-.24,front],[x,upper+1.08,front],.11,.86);
+ }
+ deck(b,frameAt(0,(landingIn+landingOut)/2),lower,2*stair,landingOut-landingIn);
+ for(const x of[-stair,stair]){
+  for(const z of[landingIn,landingOut])beam([x,foot(x,z)-.06,z],[x,lower+1.02,z],.133,.83);
+  slats(x,landingIn,x,landingOut,lower,[.30,.58,.87]);
+ }
+ // Small sign seen on the side post; do not make the old posted
+ // capacity a current statement, or model the temporary 2024 cordon.
+ f.box(b,'panelMap',halfW+.095,upper-1.13,front,.024,.37,.28,.97);
+ f.box(b,'panelGold',halfW+.109,upper-.968,front,.014,.042,.28,.95);
+}
 function timberPlatform(b,item,project,heightAt,walkLevels,walks){const p=project(...item.coordinate),yaw=item.bearing*Math.PI/180,f=frame(p.x,p.z,yaw),base=walkLevels.get(item.id)??heightAt(p.x,p.z)+.46,ground=heightAt;
+ if(item.type==='montcada-tower'){
+  const deckCenter=project(...item.deckCoordinate);
+  montcadaTower(b,frame(deckCenter.x,deckCenter.z,yaw),heightAt);
+  return{point:new THREE.Vector3(p.x,base+.6,p.z),ground:base-.4};
+ }
  if(item.type==='mar-hide'){
   const roof=project(...item.roofCoordinate);
   marHide(b,frame(roof.x,roof.z,yaw),heightAt);

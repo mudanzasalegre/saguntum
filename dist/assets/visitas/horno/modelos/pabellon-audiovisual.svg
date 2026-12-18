@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="435" viewBox="0 0 880 435" role="img" aria-labelledby="title desc">
 <title id="title">El interior audiovisual: graderío y testero</title><desc id="desc">Esquemas sin escala del perfil escalonado de los bancos de madera y del frente con celosía y dos huecos laterales.</desc>
 <rect width="880" height="435" rx="8" fill="#263a3a"/>
-<g font-family="system-ui,sans-serif" fill="#f2eada"><text x="33" y="46" font-size="25" font-weight="700">Pabellón de recepción · lectura del interior</text><text x="33" y="76" font-size="17" fill="#d3dfd8">Rasgos visibles en 2023 y 2025. Diagramas sin medidas ni acceso.</text>
+<g font-family="system-ui,sans-serif" fill="#f2eada"><text x="33" y="46" font-size="25" font-weight="700">Pabellón de recepción · lectura del interior</text><text x="33" y="76" font-size="17" fill="#d3dfd8">Fuentes publicadas en 2012 y 2025. Diagramas sin medidas ni acceso.</text>
 <text x="35" y="124" font-size="18" font-weight="700">Perfil de los bancos</text><text x="450" y="124" font-size="18" font-weight="700">Testero y huecos laterales</text></g>
 <path d="M39 312h135v-15h36v-14h35v-15h35v-14h37v-14h36v-15h43v92H39z" fill="#aeb4ac"/>
 <path d="M175 295h30m6-14h29m6-15h29m6-14h30m7-14h28m7-15h32" stroke="#d8a266" stroke-width="6"/>
