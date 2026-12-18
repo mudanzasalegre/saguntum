@@ -473,24 +473,40 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   report.threshold.floor=gateFloor;report.threshold.soffit=gateHead;report.threshold.width=g1-g0;
 
   const ramp=axisOf(rampEdge),rampId='san-fernando-rampa';
-  const railKey=key(rampId,'iron','modern');
+  const oldRail=key(rampId,'iron','modern'), panelRail=key(rampId,'ramp-panel-grey','modern');
   const upper=(u)=>Math.max(yAt(ramp,u,-1.45),yAt(ramp,u,0))+.11;
   const foundation=(u,v,x,z)=>Math.min(heightAt(x,z),yAt(ramp,u,1.65))-.27;
   const pads=[];
+  const verifiedLegs=2;
   for(let i=1;i<ramp.at.length;i++){
     const start=ramp.at[i-1],end=ramp.at[i],n=Math.ceil((end-start)/2.4);
     for(let j=0;j<n;j++){
       const a=mix(start,end,j/n),b=mix(start,end,(j+1)/n);
       if(!splitSanFernandoRamp({batch,axis:ramp,start:a,end:b,placement:position,foundation,upper,stone:key(rampId,'east-masonry'),foot:key(rampId,'rubble'),crest:key(rampId,'worn-ashlar','modern')}))slab(ramp,key(rampId,'east-masonry'),a,b,-.15,.36,foundation,upper,.82,{batter:.16});
       const p=position(ramp,a,.1,upper), q=position(ramp,b,.1,upper);
-      batch.box(railKey,p[0],p[1]+.51,p[2],.061,1.05,.061,0,.9);
       if((i===1&&j>0)||i===2&&j===0)pads.push(appendSanFernandoRampAnchor(batch,key('san-fernando-rampa-anclajes','worn-ashlar','modern'),ramp,position,upper,a));
-      if(i===ramp.at.length-1&&j===n-1)batch.box(railKey,q[0],q[1]+.51,q[2],.061,1.05,.061,0,.9);
+      // July 2025 and March 2026 photos agree on this lower ascent only.
+      // Keep the existing axis and top envelope; rail sizes and spacing are estimates.
+      if(i<=verifiedLegs){
+        batch.box(panelRail,p[0],p[1]+.51,p[2],.061,1.05,.061,0,.92);
+        for(const [h,size,tint] of [[.11,.051,.90],[1.03,.057,.96]]){
+          segmentBeam(THREE,batch,panelRail,[p[0],p[1]+h,p[2]],[q[0],q[1]+h,q[2]],size,tint);
+        }
+        const intervals=Math.ceil((b-a)/.119);
+        for(let l=1;l<intervals;l++){
+          const t=l/intervals;
+          batch.box(panelRail,mix(p[0],q[0],t),mix(p[1],q[1],t)+.57,mix(p[2],q[2],t),.024,.92,.026,0,.91);
+        }
+        continue;
+      }
+      batch.box(oldRail,p[0],p[1]+.51,p[2],.061,1.05,.061,0,.9);
+      if(i===ramp.at.length-1&&j===n-1)batch.box(oldRail,q[0],q[1]+.51,q[2],.061,1.05,.061,0,.9);
       for(const h of [.48,1.03]){
-        segmentBeam(THREE,batch,railKey,[p[0],p[1]+h,p[2]],[q[0],q[1]+h,q[2]],h>.8?.057:.038,.94);
+        segmentBeam(THREE,batch,oldRail,[p[0],p[1]+h,p[2]],[q[0],q[1]+h,q[2]],h>.8?.057:.038,.94);
       }
     }
   }
+  report.rampPhotoPanels={extentM:ramp.at[verifiedLegs],source:'photos-2025-07-12-and-2026-03',dimensions:'visual estimate; lower ascent only'};
   report.railLengthM=ramp.length;
   report.rampAnchorBases={points:pads,source:'sf-ascenso-foto',dimensions:'visual estimate; lower straight stretch only'};
 
