@@ -4102,7 +4102,8 @@
         "sf-porton-foto",
         "almagro-planta",
         "pnoa-oeste",
-        "mdt-icv-oeste"
+        "mdt-icv-oeste",
+        "foso-abertura-foto-viajes-rutas"
       ],
       "confidence": "documented",
       "coordinateConfidence": "cartographic",
@@ -4198,6 +4199,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "La barandilla de la subida a Ciudadela · 12 de julio de 2025",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgsbFze3dwcEffZBZhcgVV05oUCxIaGP472RbQ8yp7dfKvSGaYKk2VnU8iW6nqBOHrdR9MLWL-hVPBGv9m2tlwi696m7kKJUD-KBiNTxZ2kr8JTCDltNbq-z4YPrngLnNGJcyEI1hjF-zG_h-1ib1lAPjwHKaKJ7p7qvwSykqXQm_ipQIRZdZj-ZphvrBo/s1600/castillo-de-sagunto-plaza-de-la-ciudadela-a.jpg",
+            "note": "Viajes y Rutas. En la rampa de grava se ven paños de barras verticales sobre el murete, con la reja verde aparte. No es el adarve ni la escalinata bajo una cubierta."
+          },
           {
             "label": "La restauración del lienzo y el nuevo acceso suroeste",
             "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=3001381",
@@ -5776,6 +5782,11 @@
         ],
         "archiveLinks": [
           {
+            "label": "La subida entre la roca y la barandilla · 12 de julio de 2025",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjG5c3hdCV2VajlQ4frzAhd5-xLQtU7J2S-JV613Miahd_n-rmp955FO5AKQmqAZjcSK1BwXS2rhsgCE7ewdksAdS7fwzZYnUW2kMGImMBGjaShZWvBNzdLSU1vUPe0DYiR6yOCx-No2Z-lbolcV43oQEXAL9-n0dg2jLyoEJip4TRjDY8V-NbptxcwzuQ/s1600/castillo-de-sagunto-plaza-de-la-ciudadela-c.jpg",
+            "note": "Viajes y Rutas. La cinta clara llega al rellano frente a los dos vanos, con roca a un lado y barandilla al otro. No acredita otro acceso."
+          },
+          {
             "label": "El muro que sostiene el paso · Informe del IPCE",
             "url": "https://cpage.mpr.gob.es/VisorPublicaciones/visordocumentosicopo.aspx?IDPUBLICACION=013582220&NIPO=822190417&SUBNIPO=0001#page=204",
             "note": "En las obras de 2017–2018 se reparó un muro de contención de unos 13 m al norte del paso. El estudio describe una base de mampostería con cuatro posibles fragmentos de columna reutilizados, tapia por encima y reparaciones posteriores. También documenta que se recuperó la función de un desagüe del muro; no lo identifica como un paso peatonal."
@@ -5788,7 +5799,7 @@
           {
             "label": "La abertura al fondo del paso · fotografía en color",
             "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVfAAHZIJxuf8lvZQo0aXzFTnqRPQHORYgvk-CvxcV6rvzmvPIKN5xetp6v56M4cC-conRpjmIR_0ttN5gWaFmczi8UrA7VnEeIEX-QxQ_kOxlSz8otc1HlDSwXVL8lIlockCwi-XxJvtWTerBwd1erHDAIqq1Yb21HLH8UfMVjF2YoUxwJ9NxCoE8opU/s1600/castillo-de-sagunto-plaza-de-la-ciudadela-b.jpg",
-            "note": "Viajes y Rutas, publicada el 17 de diciembre de 2026; fecha de toma sin confirmar. Se reconoce la misma abertura que en la foto de 2015. El firme de grava tiene bordes metálicos. La imagen no acredita que se pueda cruzar bajo el arco."
+            "note": "Viajes y Rutas, foto tomada el 12 de julio de 2025 según sus metadatos y publicada el 17 de diciembre de 2026. Se reconoce la misma abertura que en la foto de 2015. El firme de grava tiene bordes metálicos. La imagen no acredita que se pueda cruzar bajo el arco."
           },
           {
             "label": "La misma vista de la Ciudadela en la hoja junto al Teatro",
@@ -6260,6 +6271,11 @@
         ],
         "archiveLinks": [
           {
+            "label": "Dos de Mayo desde Ciudadela · 12 de julio de 2025",
+            "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgkDOlk4Gy3VAxNqOGbFbkM0daM-A0OgwuVeX28ewadMGR4hSG1BW_0lVlNi8YMH53SJtl7Vsnqx2_GSG8lMC02ft205YrBjfBFnT3DdDtMcEUdBJp_qyOoinkUd0taSSQsUUZXj9XwcY1THBi_mUrPJCijwkr3NDygyND0RH66rJ4784eK6gpSNMVTus4/s1600/castillo-de-sagunto-plaza-dos-de-mayo.jpg",
+            "note": "Viajes y Rutas. Se distinguen el muro transversal, el paso a su derecha y, más al fondo, la escalera lateral y los almacenes. La foto no mide el muro ni confirma la apertura de la escalera."
+          },
+          {
             "label": "La reparación al inicio del lienzo norte · Informe del IPCE",
             "url": "https://cpage.mpr.gob.es/VisorPublicaciones/visordocumentosicopo.aspx?IDPUBLICACION=013582220&NIPO=822190417&SUBNIPO=0001#page=205",
             "note": "La intervención de 2017–2018 también reparó unos 4 m al comienzo del lienzo norte de Dos de Mayo, incluida una esquina deteriorada y dos almenas. Era un tramo distinto del muro de contención de Ciudadela. El informe no sitúa cada almena en la planta."
@@ -6272,7 +6288,7 @@
           {
             "label": "La abertura al fondo del paso · fotografía en color",
             "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVfAAHZIJxuf8lvZQo0aXzFTnqRPQHORYgvk-CvxcV6rvzmvPIKN5xetp6v56M4cC-conRpjmIR_0ttN5gWaFmczi8UrA7VnEeIEX-QxQ_kOxlSz8otc1HlDSwXVL8lIlockCwi-XxJvtWTerBwd1erHDAIqq1Yb21HLH8UfMVjF2YoUxwJ9NxCoE8opU/s1600/castillo-de-sagunto-plaza-de-la-ciudadela-b.jpg",
-            "note": "Viajes y Rutas, publicada el 17 de diciembre de 2026; fecha de toma sin confirmar. Se reconoce la misma abertura que en la foto de 2015. El firme de grava tiene bordes metálicos. La imagen no acredita que se pueda cruzar bajo el arco."
+            "note": "Viajes y Rutas, foto tomada el 12 de julio de 2025 según sus metadatos y publicada el 17 de diciembre de 2026. Se reconoce la misma abertura que en la foto de 2015. El firme de grava tiene bordes metálicos. La imagen no acredita que se pueda cruzar bajo el arco."
           },
           {
             "label": "Girar hacia el final del foso · panorama de agosto de 2018",
@@ -8034,12 +8050,12 @@
     },
     {
       "id": "foso-abertura-foto-viajes-rutas",
-      "title": "Dos vistas del paso Ciudadela–Dos de Mayo tras la adecuación del firme",
+      "title": "La subida y el paso de Ciudadela–Dos de Mayo en julio de 2025",
       "author": "Viajes y Rutas",
       "year": 2026,
       "type": "reportaje fotográfico · referencia externa",
       "url": "https://www.viajesyrutas.es/2026/12/castillo-de-sagunto-que-ver.html#:~:text=Plaza%20de%20la%20Ciudadela",
-      "locator": "Publicación de 17/12/2026, sección «Plaza de la Ciudadela». Toma hacia el fondo del foso y vista de la aproximación junto a los dos almacenes.",
+      "locator": "Publicación de 17/12/2026. Metadatos de los JPEG originales: 12/07/2025. Serie de la rampa, la llegada a los dos vanos, Dos de Mayo y el fondo del foso.",
       "accessed": "2026-12-17",
       "note": "La cornisa clara del bastión, el muro largo lateral y la abertura erosionada se reconocen también en la fotografía de Murbiter de 2015. No fija las dimensiones del arco ni confirma un paso habilitado."
     }
