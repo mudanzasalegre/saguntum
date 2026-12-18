@@ -25,6 +25,7 @@ with sync_playwright() as p:
   expect(collection.get_by_role('link',name='CC BY',exact=True)).to_have_count(2)
   expect(collection.get_by_role('link',name='La Alqueria dels Frares en blanco y negro · El terme de Sagunt',exact=True)).to_be_visible()
   expect(collection.get_by_role('link',name='El frente largo de la Alqueria · marzo de 2026',exact=True)).to_have_attribute('href','https://s2.wklcdn.com/image_203/6119967/253200803/148932107.400x300.jpg')
+  expect(collection.get_by_role('link',name='El acceso de la Alqueria: puerta, tejaroz y reloj de sol',exact=True)).to_be_visible(timeout=10000)
   expect(collection.get_by_role('link',name='La espadaña y su campana · inventario 2005–2012',exact=True)).to_have_attribute('href','https://campaners.com/php/campanarv.php?numer=3033')
   expect(collection.get_by_role('link',name='La pasarela del jardín del CEACV · marzo de 2026',exact=True)).to_be_visible()
   orchard=collection.locator('img[src$="alqueria-huerto-icv-2025.webp"]')

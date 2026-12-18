@@ -588,7 +588,77 @@ function fraresInnerFront(court,windows,floor,siteGround,top){
  const group=b.finish('Alqueria dels Frares · vanos NE');group.add(facade);return group;
 }
 
-function fraresPitchedWing(outline,anchor,floor,ground,wing,materials){
+// Entrance on the high SW gable, identifiable both in the CEACV overview
+// and close photograph. Relative openings are interpreted, not surveyed.
+function fraresSouthwestEntry(a,c,split,floor,roof,entry,heightAt,wallMaterial){
+ const dx=c.x-a.x,dz=c.z-a.z,length=Math.hypot(dx,dz),ux=dx/length,uz=dz/length;
+ // The documented SW end faces the approach, away from the courtyard.
+ const nx=uz,nz=-ux;
+ const vertex=(x,y,n=0)=>[a.x+x*ux+nx*n,y,a.z+x*uz+nz*n];
+ const yaw=Math.atan2(-uz,ux),b=new Batch();
+ const face=(material,x,y,u,v,n,tint=1)=>quad(b,material,vertex(x,y,n),vertex(u,y,n),vertex(u,v,n),vertex(x,v,n),tint);
+ const box=(key,x,y,n,w,h,d,tint=1)=>b.box(key,...vertex(x,y,n),w,h,d,yaw,tint);
+ const lower=vertex(entry.along,0);
+ const grade=heightAt(lower[0],lower[2]),openingBase=grade+.025;
+ const eave=roof({x:lower[0],z:lower[2]})-.10;
+ const span=eave-grade;
+ const wall=new THREE.Shape();
+ wall.moveTo(0,floor);wall.lineTo(length,floor);wall.lineTo(length,roof(c));
+ if(split)wall.lineTo(Math.hypot(split.x-a.x,split.z-a.z),roof(split));
+ wall.lineTo(0,roof(a));wall.closePath();
+ const hole=(x0,y0,x1,y1)=>{const p=new THREE.Path();p.moveTo(x0,y0);p.lineTo(x1,y0);p.lineTo(x1,y1);p.lineTo(x0,y1);p.closePath();wall.holes.push(p);};
+ const openings=entry.openings.map(({width,low,high})=>({
+  x0:entry.along-width/2,x1:entry.along+width/2,y0:low===0?openingBase:grade+span*low,y1:grade+span*high}));
+ const recess=(opening,depth)=>{const {x0,x1,y0,y1}=opening;hole(x0,y0,x1,y1);
+  quad(b,'stone',vertex(x0,y0),vertex(x0,y1),vertex(x0,y1,-depth),vertex(x0,y0,-depth),.86);
+  quad(b,'stone',vertex(x1,y0),vertex(x1,y0,-depth),vertex(x1,y1,-depth),vertex(x1,y1),.82);
+  quad(b,'stone',vertex(x0,y0),vertex(x0,y0,-depth),vertex(x1,y0,-depth),vertex(x1,y0),.88);
+  quad(b,'stone',vertex(x0,y1),vertex(x1,y1),vertex(x1,y1,-depth),vertex(x0,y1,-depth),.72);
+  face('fastener',x0,y0,x1,y1,-depth,.56);
+ };
+ const brick='#a66e51',wood='woodDark',tile='marTile';
+ const [portal,barred,upper]=openings;
+ // Distinct brick reveal around the lower, closed entrance. The dark plane
+ // inside is a proxy for the photographed doors, not an interactive portal.
+ recess(portal,.23);recess(barred,.29);recess(upper,.19);
+ const brickSide=(x)=>{const n=Math.ceil((portal.y1-portal.y0)/.17),h=(portal.y1-portal.y0)/n;
+  for(let i=0;i<n;i++)box(brick,x,portal.y0+(i+.5)*h,.033,.146,h-.013,.066,.88+.14*Math.sin(i*1.7)**2);};
+ for(const x of[portal.x0-.073,portal.x1+.073])brickSide(x);
+ for(let i=0,n=12;i<n;i++){const w=(portal.x1-portal.x0+.292)/n;box(brick,portal.x0-.146+(i+.5)*w,portal.y1+.071,.032,w-.013,.14,.065,.88+.11*Math.sin(i)**2);}
+ box(wood,entry.along,(portal.y0+portal.y1)/2,-.196,.044,portal.y1-portal.y0,.035,.97);
+ // Recessed upper frame and distinct iron bars on the larger window.
+ for(const x of[upper.x0+.045,upper.x1-.045])box(wood,x,(upper.y0+upper.y1)/2,-.127,.091,upper.y1-upper.y0,.047,.97);
+ for(const y of[upper.y0+.047,upper.y1-.047])box(wood,entry.along,y,-.128,upper.x1-upper.x0,.09,.05,.96);
+ box(wood,entry.along,(upper.y0+upper.y1)/2,-.122,.048,upper.y1-upper.y0,.044,.96);
+ for(const x of[barred.x0+.047,barred.x1-.047])box(wood,x,(barred.y0+barred.y1)/2,-.19,.084,barred.y1-barred.y0,.052,.96);
+ const grilleSpan=barred.x1-barred.x0;
+ for(let i=0;i<5;i++)box('fastener',barred.x0+grilleSpan*(i+1)/6,(barred.y0+barred.y1)/2,.125,.027,barred.y1-barred.y0+.04,.035,.88);
+ for(const y of[barred.y0+.08,(barred.y0+barred.y1)/2,barred.y1-.05])box('fastener',entry.along,y,.121,grilleSpan+.18,.027,.037,.89);
+ box(brick,entry.along,barred.y0-.044,.10,grilleSpan+.25,.10,.26,1);
+ // Shallow tejaroz only over the barred opening, as shown on the guide.
+ const width=grilleSpan+.34,lip=.39,top=barred.y1+.15,tiles=9;
+ box(wood,entry.along,top-.134,.135,width,.08,.26,.97);
+ for(let i=0;i<tiles;i++){
+  const u=entry.along-width/2+width*i/tiles,v=u+width/tiles,m=(u+v)/2;
+  for(const [a,c,y0,y1]of[[u,m,.008,.049],[m,v,.049,.008]])
+   quad(b,tile,vertex(a,top+y0,.02),vertex(a,top+y0-.128,lip),vertex(c,top+y1-.128,lip),vertex(c,top+y1,.02),.86+.11*Math.sin(i*3)**2);
+ }
+ // The historic ceramic sundial is represented by its frame, field and
+ // projecting needle. Printed numerals, crests and signs are not copied.
+ const dial=entry.dial,dialY=grade+span*dial.level,dialFace='#dccdb8';
+ box(brick,dial.along,dialY,.029,dial.width+.08,dial.height+.08,.052,.84);
+ box(dialFace,dial.along,dialY,.061,dial.width,dial.height,.025,1.04);
+ b.beam('fastener',vertex(dial.along,dialY+.11,.071),vertex(dial.along-.055,dialY+.007,.195),.016,1,6);
+ const g=new THREE.ShapeGeometry(wall),p=g.attributes.position;
+ for(let i=0;i<p.count;i++)p.setXYZ(i,...vertex(p.getX(i),p.getY(i)));
+ g.computeVertexNormals();
+ const wallMesh=new THREE.Mesh(g,wallMaterial);
+ wallMesh.castShadow=true;wallMesh.receiveShadow=true;wallMesh.name='Alqueria dels Frares · testero suroeste';
+ const group=b.finish('Alqueria dels Frares · acceso SW');group.add(wallMesh);
+ return group;
+}
+
+function fraresPitchedWing(outline,anchor,floor,ground,wing,materials,entry){
  // The ridge follows the long SE outer wall visible in the oblique image.
  // MDSnE gives the coarse highest band, not the pitch or the eaves.
  const a=outline[1],c=outline[2],dx=c.x-a.x,dz=c.z-a.z,length=Math.hypot(dx,dz);
@@ -627,6 +697,7 @@ function fraresPitchedWing(outline,anchor,floor,ground,wing,materials){
  };
  for(let i=0;i<outline.length;i++){
   const p=outline[i],q=outline[(i+1)%outline.length];
+  if(entry&&i===2)continue;
   if((span(p)-mid)*(span(q)-mid)<0){const split=intersect(p,q);walls(p,split);walls(split,q);}
   else walls(p,q);
  }
@@ -634,6 +705,10 @@ function fraresPitchedWing(outline,anchor,floor,ground,wing,materials){
  g.computeVertexNormals();g.addGroup(0,roofPoints,0);g.addGroup(roofPoints,positions.length/3-roofPoints,1);
  const building=new THREE.Mesh(g,materials);building.position.set(anchor.x,0,anchor.z);
  building.name='Alqueria dels Frares · se';building.castShadow=true;building.receiveShadow=true;
+ if(entry){
+  const [a,c]=outline.slice(2,4),cut=(span(a)-mid)*(span(c)-mid)<0?intersect(a,c):null;
+  entry.group.add(fraresSouthwestEntry(a,c,cut,floor,roof,entry.data,entry.heightAt,materials[1]));
+ }
  return building;
 }
 
@@ -696,7 +771,10 @@ function fraresShell(survey,project,heightAt){
  if(survey.wings?.length){
   for(const wing of survey.wings){
    const outline=clean(wing.outline,project);
-   if(wing.id==='se'&&Number.isFinite(wing.eavesProxy))group.add(fraresPitchedWing(outline,anchor,floor,siteGround,wing,materials));
+   if(wing.id==='se'&&Number.isFinite(wing.eavesProxy)){
+    const entry=survey.swEntry?{data:survey.swEntry,group,heightAt}:null;
+    group.add(fraresPitchedWing(outline,anchor,floor,siteGround,wing,materials,entry));
+   }
    else body(trace(outline,new THREE.Shape()),siteGround+wing.proxyMaxHeight,wing.id);
   }
   // Six ground-level samples corroborate the unroofed approach from the SW.

@@ -215,6 +215,47 @@ const porchBaseline=makeAtlas(porchBaselineRecords).sites[id];
 const shellMeshes=group=>{const output=[];group.traverse(o=>{if(o.isMesh)output.push([o.name,o.geometry.attributes.position.array]);});return output;};
 assert.equal(timberDigest(shellMeshes(porchBaseline.group.getObjectByName(fraresName))),timberDigest(shellMeshes(frares).filter(([name])=>!name.startsWith("Alqueria dels Frares · porche del patio · "))));
 
+// The SW entrance is the gable right of the patio, not the long SE
+// elevation with the unregistered bell. Its roof and other subgroups stay put.
+const sw=record.survey.ceacv.swEntry, swWing=record.survey.ceacv.wings.find(w=>w.id==='se');
+const swOldRecords=structuredClone(records);delete swOldRecords[id].survey.ceacv.swEntry;
+const swOld=makeAtlas(swOldRecords).sites[id].group.getObjectByName(fraresName);
+const swNames=['Alqueria dels Frares · se','Alqueria dels Frares · acceso SW'];
+const swOwn=name=>[...swNames,'Alqueria dels Frares · testero suroeste'].some(prefix=>name===prefix||name.startsWith(prefix+' · '));
+assert.equal(timberDigest(shellMeshes(frares).filter(([name])=>!swOwn(name))),timberDigest(shellMeshes(swOld).filter(([name])=>!swOwn(name))));
+const onlyRoof=group=>{
+ const g=group.getObjectByName(swNames[0]).geometry;
+ return g.attributes.position.array.slice(0,3*g.groups.find(row=>row.materialIndex===0).count);
+};
+assert.deepEqual(onlyRoof(frares),onlyRoof(swOld),'Se conservan los faldones, altura y cumbrera');
+const [ga,gc]=swWing.outline.slice(2,4).map(ll=>atlasProject(...ll));
+const swLength=Math.hypot(gc.x-ga.x,gc.z-ga.z),swUX=(gc.x-ga.x)/swLength,swUZ=(gc.z-ga.z)/swLength;
+const swNX=swUZ,swNZ=-swUX;
+const swPos=(u,y,n=0)=>new THREE.Vector3(ga.x+u*swUX+n*swNX,y,ga.z+u*swUZ+n*swNZ);
+const swAnchor=swPos(sw.along,0);
+const swGrade=heightAt(swAnchor.x,swAnchor.z);
+const swTopPoint=swPos(sw.along,26,-.006);
+const swRoofY=new THREE.Raycaster(swTopPoint,new THREE.Vector3(0,-1,0)).intersectObject(swOld).at(0)?.point.y;
+const swSpan=swRoofY-swGrade-.10;
+assert.ok(swSpan>7&&swSpan<10,'Se toma la altura de alzado relativo, sin guardar una nueva cota');
+const entryFace=frares.getObjectByName(swNames[1]);
+const towardWall=new THREE.Vector3(-swNX,0,-swNZ);
+const swShot=(u,y,group,n=3)=>new THREE.Raycaster(swPos(u,y,n),towardWall).intersectObject(group).at(0);
+for(const [i,o] of sw.openings.entries()){
+ const centerY=swGrade+swSpan*(o.high+o.low)*.5,y=centerY+(i===1?.13:0);
+ const [left,right]=[sw.along-o.width*.31,sw.along+o.width*.31];
+ for(const x of [left,right]){
+  close(swShot(x,y,swOld).distance,3);
+  assert.ok(swShot(x,y,frares).distance>3.055,JSON.stringify({tipo:o.kind,x,hit:swShot(x,y,frares)?.object.name,dist:swShot(x,y,frares)?.distance}));
+ }
+ if(i===1)assert.ok(swShot(sw.along,centerY,frares).object.name.endsWith('fastener'),'La reja sobresale de la ventana inferior, no es una puerta');
+}
+const eaveRay=off=>new THREE.Raycaster(swPos(sw.along+off,20,.25),new THREE.Vector3(0,-1,0)).intersectObject(entryFace).at(0);
+for(const x of[-.41,0,.41])assert.ok(eaveRay(x)?.object.name.endsWith('marTile'),'Se distingue el tejaroz de teja frente al muro');
+assert.equal(eaveRay(1.34),undefined,'No se extiende el tejaroz por todo el frente');
+assert.ok(swShot(sw.dial.along+.24,swGrade+swSpan*sw.dial.level,entryFace).object.name.endsWith('#dccdb8'));
+close(swShot(swLength-1.10,swGrade+swSpan*.5,frares).distance,3);
+console.log('Acceso SW: tres vanos con relieve, reja, tejaroz y reloj. Cubierta y patio idénticos.');
 const roofTop=(px,py)=>{
  const p=atlasProject(-.26696+.00106*px/719,39.633-.00094*py/827);
  return new THREE.Raycaster(new THREE.Vector3(p.x,25,p.z),new THREE.Vector3(0,-1,0)).intersectObject(frares).at(0)?.point.y;
@@ -444,7 +485,7 @@ const nativeFraresMeshes=shellMeshes(nativeFrares);
 const nativeFraresDigest=timberDigest(nativeFraresMeshes);
 const nativeGarden=native.group.getObjectByName(gardenName),gardenMeshes=nativeGarden.children.map(o=>[o.name,o.geometry.attributes.position.array]);
 const nativeGardenDigest=timberDigest(gardenMeshes);
-assert.deepEqual(nativeFrares.children.map(o=>o.name.split(' · ').at(-1)).sort(),['cierre bajo del patio','hombro-se','ne','porche del patio','pozo y pilas del patio','se','so','vanos NE']);
+assert.deepEqual(nativeFrares.children.map(o=>o.name.split(' · ').at(-1)).sort(),['acceso SW','cierre bajo del patio','hombro-se','ne','porche del patio','pozo y pilas del patio','se','so','vanos NE']);
 const workerOption=process.argv.indexOf('--worker');
 if(workerOption!==-1){
  // A mocked DedicatedWorkerGlobalScope exercises the distributed worker
@@ -556,5 +597,35 @@ if(option!==-1){
   await writeFile(dest.replace(/\.svg$/,'-interior.svg'),`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="594" height="241" viewBox="0 111 594 241">${axo(candidate.group,0,insideView,true)}</svg>\n`);
  }
 
+}
+const entryComparison=process.argv.indexOf('--comparison-entrada-ceacv');
+if(entryComparison!==-1){
+ const dest=process.argv[entryComparison+1];assert.ok(dest);
+ const width=236,height=276,pad=.82;
+ for(const [suffix,group] of [['antes',swOld],['despues',frares]]){
+  group.updateMatrixWorld(true);
+  const pixels=Buffer.alloc(width*height*3);
+  const ray=new THREE.Raycaster(new THREE.Vector3(),towardWall,0,6.1);
+  const light=new THREE.Vector3(swNX,.7,swNZ).normalize(),sample=new THREE.Color();
+  for(let j=0;j<height;j++)for(let i=0;i<width;i++){
+   const u=(1-(i+.5)/width)*8.15-pad,y=swGrade+9.35-(j+.5)/height*9.75;
+   const source=swPos(u,y,5.2);
+   ray.ray.origin.copy(source);
+   const hit=ray.intersectObject(group).find(h=>h.distance<5.55);
+   let rgb=[38,66,65];
+   if(hit){
+    const material=Array.isArray(hit.object.material)?hit.object.material[hit.face.materialIndex]:hit.object.material;
+    const k=material?.color;
+    if(k){
+     let shade=.64+.36*Math.abs(hit.face.normal.dot(light));
+     if(hit.distance>5.28)shade*=.83;
+     sample.copy(k).multiplyScalar(shade);
+     const hex=sample.getHex();rgb=[hex>>16,(hex>>8)&255,hex&255];
+    }
+   }
+   for(let k=0;k<3;k++)pixels[(j*width+i)*3+k]=rgb[k];
+  }
+  await writeFile(dest+'-'+suffix+'.ppm',Buffer.concat([Buffer.from(`P6\n${width} ${height}\n255\n`),pixels]));
+ }
 }
 releaseModel(native.group);
