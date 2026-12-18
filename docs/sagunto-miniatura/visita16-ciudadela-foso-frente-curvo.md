@@ -11,3 +11,13 @@ Se dibuja sólo el tramo que tiene apoyo en ambas fuentes, de **unos 10,7 m**: c
 **Pruebas.** En Atlas y Simulador se comprobó la cara por tres rayos laterales y se revisó el mismo encuadre antes y después. Los cinco puntos de la grava siguen encontrando sólo el firme; un control geométrico simplificado da un mínimo de **2,10 m al eje** desde la nueva malla. En detalle completo y reducido no cambian los atributos de los lotes previos ni los datos de recorridos, muros y portales. También se abrió Dos de Mayo en el plano alternativo móvil. La comprobación de Atlas fue en WebKit móvil emulado, no en un teléfono físico.
 
 La lámina usa la [ortofoto verdadera ICV de 2025](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), datos LiDAR ICV de 2015 y capturas propias. Crédito cartográfico: ICV / Generalitat Valenciana, CC BY 4.0. Las fotos externas sólo se enlazan, no se reutilizan como texturas ni se incorporan a la rama. El Site público no cambia.
+
+## Comprobación en planta con tres vuelos
+
+![Frente curvo y banda de grava sobre tres ortofotos](./visita16-ciudadela-foso-frente-y-grava.webp)
+
+El tramo curvo dibujado queda al oeste de la grava, separado del cuerpo redondo de la Ciudadela que se alza al este del paso. El vuelo de 2024 deja seguir el borde de la curva con menos sombra en el lado oeste; el ICV 2025 ilumina mejor el firme hacia el giro y deja parte del pie en sombra. PNOA 2015 conserva el orden de los elementos, pero el pie no se puede seguir entero en esa imagen. No se usa un borde oscuro como si fuera el pie, ni se prolonga la fábrica hasta la grava.
+
+En las ocho estaciones del frente, la distancia en planta a la polilínea que protege la grava va de **2,31 a 3,53 m**. Es una separación entre referencias del **modelo**, no una medición de anchura útil del paso ni del espacio entre paredes: ninguna de las dos líneas sigue ambos bordes del camino. Las imágenes no justifican desviar la traza, alzar el extremo de la curva ni cambiar la rasante. No se modifica la malla, los accesos o el Site.
+
+Ventana recortada E733088–733113 / N4395375–4395402, ETRS89 / UTM 30N. Ortofotos [IGN/PNOA/SCNE 2015 y 2024](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities) e [ICV RGB verdadera de 2025](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Se emplean recortes anotados, no texturas del modelo.
