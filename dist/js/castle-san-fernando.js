@@ -67,10 +67,45 @@ function wallAxis(points) {
   return {point,length,at};
 }
 
-function shell(batch,key,bottom,top,tint,topSkin=true){
+function shell(batch,key,bottom,top,tint,topSkin=true,innerFinish=null){
   const corners=[...bottom,...top], vertices=[];
-  for(const i of [...(topSkin?[4,5,6,4,6,7]:[]), 0,3,2,0,2,1, 0,1,5,0,5,4, 1,2,6,1,6,5, 2,3,7,2,7,6, 3,0,4,3,4,7]) vertices.push(...corners[i]);
+  const inner=[2,3,7,2,7,6];
+  for(const i of [...(topSkin?[4,5,6,4,6,7]:[]), 0,3,2,0,2,1, 0,1,5,0,5,4, 1,2,6,1,6,5, ...(innerFinish?[]:inner), 3,0,4,3,4,7]) vertices.push(...corners[i]);
   batch.raw(key,vertices,tint);
+  if(innerFinish)innerFinish(batch,key,inner.map(i=>corners[i]),tint);
+}
+function gateFinish(datum){
+ // Photographs show fine horizontal lines in the pale repaired face
+ // on the plaza side. Subdivide the existing two triangles without
+ // introducing relief, and leave the lintel and masonry below intact.
+ return (batch,key,face,tint)=>{
+  const step=.43,thin=.026;
+  function cut(poly,y,above){
+   const out=[];
+   for(let j=0;j<poly.length;j++){
+    const a=poly[j],b=poly[(j+1)%poly.length],ina=above?a[1]>=y:a[1]<=y,inb=above?b[1]>=y:b[1]<=y;
+    if(ina)out.push(a);
+    if(ina!==inb){const t=(y-a[1])/(b[1]-a[1]);out.push(a.map((x,k)=>mix(x,b[k],t)));}
+   }
+   return out;
+  }
+  for(const tri of [face.slice(0,3),face.slice(3)]){
+   const lo=Math.min(...tri.map(p=>p[1])),hi=Math.max(...tri.map(p=>p[1]));
+   function strip(a,b,shade){
+    if(b-a<1e-6)return;
+    const poly=cut(cut(tri,a,true),b,false),positions=[];
+    for(let i=1;i+1<poly.length;i++)positions.push(...poly[0],...poly[i],...poly[i+1]);
+    if(positions.length)batch.raw(key,positions,shade);
+   }
+   let start=lo;
+   for(let k=Math.floor((lo-datum)/step);datum+k*step<hi;k++){
+    const a=Math.max(lo,datum+k*step),b=Math.min(hi,datum+k*step+thin);
+    if(b<=a)continue;
+    strip(start,a,tint);strip(a,b,tint*.88);start=b;
+   }
+   strip(start,hi,tint);
+  }
+ };
 }
 function segmentBeam(THREE,batch,key,a,b,size,tint) {
   const start=new THREE.Vector3(...a), finish=new THREE.Vector3(...b), delta=finish.clone().sub(start), length=delta.length();
@@ -93,7 +128,7 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     function corners(y,outside,inside){
       return [[u0,outside],[u1,outside],[innerEnd,inside],[innerStart,inside]].map(([u,v])=>position(axis,u,v+inset(u),y));
     }
-    shell(batch,material,corners(lower,v0-batter,v1+batter*.25),corners(upper,v0,v1),tint,options.topSkin!==false);
+    shell(batch,material,corners(lower,v0-batter,v1+batter*.25),corners(upper,v0,v1),tint,options.topSkin!==false,options.innerFinish);
   }
 
   const curtain=axisOf(westCurtain), {at}=curtain;
@@ -286,7 +321,7 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
       // The lime-toned repaired plane is distinct from the rougher basal stones.
       const band=inGate?gateHead:((s,side,x,z)=>Math.min(topLevel-.25,Math.max(gateFloor+.60,heightAt(x,z)+.82)));
       if(!inGate)slab(curtain,key(gateFace,'east-masonry'),a,b,-.15,2.8,bottom,band,.93,{batter:.25});
-      slab(curtain,key(gateFace,'east-render'),a,b,-.15,2.8,band,topLevel,.95);
+      slab(curtain,key(gateFace,'east-render'),a,b,-.15,2.8,band,topLevel,.95,{innerFinish:gateFinish(gateHead+.10)});
       slab(curtain,key(gateFace,'worn-ashlar'),a,b,-.172,2.823,topLevel,topLevel+.09,.84);
     }
   }
