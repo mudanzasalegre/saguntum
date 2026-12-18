@@ -73,7 +73,7 @@ const MATERIALS={
  stone:{color:'#bdb4a0',roughness:.96,map:'stone'},trim:{color:'#d5cdb8',roughness:.9},
  brick:{color:'#b47461',roughness:.97,map:'brick'},tiles:{color:'#b78d63',roughness:.95,map:'tiles'},
  cartouche:{color:'#ad9783',roughness:.97},plaster:{color:'#dfdcd0',roughness:.97},paving:{color:'#bcb8ab',roughness:.98,map:'floor'},
- wood:{color:'#73523e',roughness:.9},metal:{color:'#4c4a42',roughness:.63,metalness:.5},
+ trujaRoja:{color:'#844336',roughness:.84},trujaHierro:{color:'#4e4b45',roughness:.7,metalness:.27},broncePlaça:{color:'#77745e',roughness:.77,metalness:.45},bronceCrist:{color:'#8c7b62',roughness:.74,metalness:.48},wood:{color:'#73523e',roughness:.9},metal:{color:'#4c4a42',roughness:.63,metalness:.5},
  bronze:{color:'#928268',roughness:.72,metalness:.55},esferaReloj:{color:'#dde1dc',roughness:.82},marcasReloj:{color:'#786843',roughness:.83},brass:{color:'#b1a16b',roughness:.70,metalness:.46},gold:{color:'#b59b62',roughness:.76,metalness:.20},blue:{color:'#527785',roughness:.5},
  glass:{color:'#c4ae79',roughness:.4,transparent:true,opacity:.47},dark:{color:'#5a5851',roughness:.97}
 };
@@ -546,6 +546,34 @@ function vault(b,K,{id='bovedas',x0,x1,z0,z1,spring,top,crossTop=null,period='mi
 }
 function cornice(b,k,x,z,w,d,y){b.box(k,x,y,z,w+.23,.23,d+.23);b.box(k,x,y+.22,z,w+.48,.16,d+.48);}
 function bell(b,k,x,y,z,s=1){const p=[[.08,.65],[.16,.56],[.22,.32],[.30,.03],[.46,-.18],[.48,-.27],[.36,-.29]].reverse().map(([r,h])=>new THREE.Vector2(r*s,h*s)),g=new THREE.LatheGeometry(p,18);g.translate(x,y,z);b.geom(k,g);g.dispose();b.cylinder(k,x,y-.28*s,z,.06*s,.07*s,.6*s,8);}
+// Only two documented readings, not an assignment of all bells to openings.
+function documentedBelfryBell(b,K,{x,y,z,yaw,r,bronzeHeight,kind}){
+ const k=K('campanas','contemporary',kind),s=r/.48,old=.94;
+ const scaleY=bronzeHeight/old,origin=y+.29*scaleY;
+ const p=[[.08,.65],[.16,.56],[.22,.32],[.30,.03],[.46,-.18],[.48,-.27],[.36,-.29]].reverse()
+  .map(([u,h])=>new THREE.Vector2(u*s,h*scaleY));
+ const g=new THREE.LatheGeometry(p,28);g.translate(x,origin,z);b.geom(k,g);g.dispose();
+ b.cylinder(k,x,y+.125,z,.044,.052,.23,10);
+ return {center:[x,y+bronzeHeight*.5,z],lipY:y,diameter:2*r,height:bronzeHeight,yaw};
+}
+function plazaBellYoke(b,K,{x,y,z,yaw}){
+ const k=K('campanas','contemporary','trujaRoja'),iron=K('campanas','contemporary','trujaHierro');
+ const w=[[0,.64],[.18,.66],[.24,.52],[.35,.37],[.61,.297],[.91,.37],[1.13,.47],[1.24,.55],[1.31,.57]];
+ const point=(u,h,d)=>{const [nx,nz]=onFace(x,z,yaw,u,d);return[nx,y+h,nz];};
+ for(let j=1;j<w.length;j++){
+  const [a,u]=w[j-1],[c,v]=w[j];
+  for(const d of[-.205,.205])quadTo(b,k,point(-u,a,d),point(u,a,d),point(v,c,d),point(-v,c,d));
+  for(const f of[-1,1])quadTo(b,k,point(u*f,a,-.205),point(u*f,a,.205),point(v*f,c,.205),point(v*f,c,-.205));
+ }
+ const box=(key,u,v,d,width,h,depth)=>{const[x1,y1,z1]=point(u,v,d);b.box(key,x1,y1,z1,width,h,depth,yaw);};
+ box(k,0,.135,0,1.31,.27,.44);box(k,0,1.325,0,1.19,.07,.45);
+ for(const a of[-.21,0,.21])box(iron,a,.70,.236,.043,1.17,.028);
+ for(const d of[.385,1.115])box(iron,0,d,.240,.54,.055,.038);
+ // The painted silhouette and its face straps are visible. Do not invent the
+ // rear motor or sculpt an inscription not readable from the exterior.
+ return {shape:'notched painted wooden yoke',faceStraps:3,faceCrossBraces:2};
+}
+function quadTo(b,k,a,c,d,e){const v=[];quad(v,a,c,d,e);b.raw(k,v);}
 // The single street-facing dial has a pale face, two moulded stone
 // rings and radial Roman numerals (including IIII). Model the reading,
 // not the photographic texture, maker's inscription or working clock.
@@ -1305,7 +1333,23 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  for(let side=0;side<4;side++){
   const a=side*PI/2,x=tx+Math.sin(a)*twid/2,z=tz+Math.cos(a)*tdepth/2,w=side%2?tdepth:twid,openW=2.6;
   wall(b,K('campanario','contemporary','brick'),{x,z,w,h:roofY-belfryBase-.1,y:belfryBase,d:.58,yaw:a,holes:[{w:openW,h:7.15,y:.65}]});ring(b,K('campanario','contemporary','trim'),{x:x+Math.sin(a)*.32,y:belfryBase+.65,z:z+Math.cos(a)*.32,w:openW,h:7.15,t:.23,d:.20,yaw:a});
-  const bx=tx+Math.sin(a)*1.65,bz=tz+Math.cos(a)*2.15;bell(b,K('campanas','contemporary','bronze'),bx,belfryBase+3.35,bz,1.25);b.box(K('campanas','contemporary','wood'),bx,belfryBase+4.35,bz,1.30,.28,.40,a);
+  const bx=tx+Math.sin(a)*1.65,bz=tz+Math.cos(a)*2.15;
+  if(side===1){
+   // The opening over the clock contains the red two-tier yoke, confirmed
+   // in photos from 2008 and 2011. The bell is not assigned a name here.
+   const anchoredX=tx+twid/2-.49,lip=belfryBase+1.06;
+   const visible=documentedBelfryBell(b,K,{x:anchoredX,y:lip,z:bz,yaw:a,r:.60,bronzeHeight:1.04,kind:'broncePlaça'});
+   const yoke=plazaBellYoke(b,K,{x:anchoredX,y:lip+1.02,z:bz,yaw:a});
+   (qa.knownTowerBells??=[]).push({face:'plaça',id:null,source:'photos of the dial face; diameter and vertical mounting are visual estimates',...visible,...yoke});
+  }else if(side===3){
+   // Inventory no. 1788 gives measured body width/height. Campaners points
+   // to the Calvari face (local -x). Leave the mounting height approximate.
+   const visible=documentedBelfryBell(b,K,{x:bx,y:belfryBase+1.40,z:bz,yaw:a,r:.43,bronzeHeight:.65,kind:'bronceCrist'});
+   b.box(K('campanas','contemporary','wood'),bx,belfryBase+2.17,bz,.94,.28,.36,a);
+   (qa.knownTowerBells??=[]).push({face:'calvari',id:'crist-rei',source:'Campaners no. 1788; bronze diameter and height only',...visible});
+  }else{
+   bell(b,K('campanas','contemporary','bronze'),bx,belfryBase+3.35,bz,1.25);b.box(K('campanas','contemporary','wood'),bx,belfryBase+4.35,bz,1.30,.28,.40,a);
+  }
   recordOpening('vano-campanario-'+side,x+Math.sin(a)*1.2,belfryBase+6.0,z+Math.cos(a)*1.2,a,2.2,2.4,2.0,'belfry');
  }
  b.box(K('campanario','contemporary','stone'),tx,roofY+.42,tz,twid+.48,.25,tdepth+.48);

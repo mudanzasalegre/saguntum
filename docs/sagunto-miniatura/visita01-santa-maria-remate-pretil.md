@@ -1,0 +1,9 @@
+# Santa María · el remate de piedra que sigue en la escalera
+
+La foto de [Turisme Comunitat Valenciana](https://multimedia.comunitatvalenciana.com/268572098F4D48A2BE06C01B069F8DE4/img/856ACAAF2CD2414DAC5A4C0906F42FC0/Sagunto_SANTA_MARIA_2.jpg?responsive=) enseña el crestón de frente: hay un remate acanalado sobre la pilastra de la derecha, mirando desde Cavallers, mientras la opuesta no lo tiene. [La toma de politronko en un recorrido publicado en abril de 2025](https://s1.wklcdn.com/image_200/6001308/208618801/127082977.700x525.jpg) muestra el mismo elemento desde un ángulo distinto, delante de la portada. Las fotos sólo se enlazan, sin incorporarlas como texturas. Según [ARSE 58, pp. 74–75](https://centroarqueologicosaguntino.es/wp-content/uploads/2025/08/Arse_58-74-89.pdf#page=2), en la foto de Otto Wunderlich de 1923 aún se veía decoración hoy perdida: no se restaura por simetría.
+
+La modificación añade únicamente el remate existente, con peana, cuello, cuerpo estriado y tapa sencilla sobre el extremo de la pilastra. El perfil se ajusta visualmente a ambas fotos; no son medidas de campo, ni se afirma el número exacto de acanaladuras. No se toca el otro extremo, la tablilla del crestón, las lápidas romanas, los peldaños, la rasante, el umbral ni los focos de la visita.
+
+Node compara los buffers de las 31 mallas de contexto no afectadas y prueba la misma colocación en dos perfiles de terreno de control. En la prueba de terreno real, el Atlas y el Simulador conservan las 144 muestras por visor en la escalera, así como la continuidad del pavimento y del encuentro con el umbral. El total de peldaños del modelo sigue siendo una interpolación, no un recuento en calle. No cambia el worker de fondo ni se certifica el arranque en Safari físico.
+
+[Lámina del antes y el después](./visita01-santa-maria-remate-pretil-visores.webp): alzado esquemático del pretil con el añadido proyectado directamente de la malla. No equivale a una captura del visor.

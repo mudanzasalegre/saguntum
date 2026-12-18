@@ -1,0 +1,9 @@
+# Santa María · dos lecturas del cuerpo de campanas
+
+**Vano de la Plaça.** El reloj exterior fija la identidad de la cara. Las fotos de [reidrac, 13 de diciembre de 2008](https://commons.wikimedia.org/wiki/File:Iglesia_arciprestal_de_Santa_Mar%C3%ADa_(Sagunto)_-_torre.jpg) y [Joanbanjo, 31 de agosto de 2011](https://commons.wikimedia.org/wiki/File:Part_superior_del_campanar_de_l%27esgl%C3%A9sia_de_santa_Maria,_Sagunt.JPG) muestran un bronce situado bajo un yugo rojo alto, de cuello estrecho y extremos anchos, con herrajes oscuros en la cara hacia la plaza. Sustituye la pieza rectangular anterior. Se mantiene una proporción visual para este vano, sin ponerle nombre a la campana ni afirmar sus medidas, ni se reconstruye el motor trasero.
+
+**Vano hacia Calvari.** La [ficha de torre de Campaners](https://www.campaners.com/php/campanar.php?numer=376) coloca Crist Rei hacia Calvari; la dirección coincide con la cara local −x. Su [ficha 1788](https://campaners.com/php/campana1.php?numer=1788) mide 86 cm de diámetro y 65 cm de alto en el bronce. Son dimensiones del vaso, no del yugo, arco o posición vertical. Se incorpora ese tamaño al perfil; el anclaje y los detalles no visibles siguen estilizados.
+
+No se asignan las otras campanas por orden de tamaño ni se cambia el Cimboriet. Se conservan los vanos, remates de la torre, altura de 58 m, esfera única, rutas y terreno. En Node, las 125 mallas ajenas a las campanas conservan sus buffers, y los 16 encuadres, cuatro vanos, plano y parches del terreno son idénticos. No implica una visita física al campanario ni actualiza la malla de fondo del worker. La fototeca cita la ficha de Crist Rei y conserva la fotografía externa que muestra el yugo rojo.
+
+[Lámina del antes y el después](./visita01-santa-maria-truja-campanar-visores.webp): proyección de la malla del vano de la plaza, no captura del visor ni foto.

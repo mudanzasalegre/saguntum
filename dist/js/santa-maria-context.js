@@ -281,6 +281,24 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
    lbox('stone',x1+.49,y,crestZ,.085,height,width,'#aeaa97');lbox('plaster',x1+.54,y,crestZ,.018,height-.11,width-.13,'#bcb7a4');
    for(const s of[-1,1]){lbox('stone',x1+.55,y+s*(height-.06)/2,crestZ,.045,.055,width,'#d0c8b4');lbox('stone',x1+.55,y,crestZ+s*(width-.06)/2,.045,height,.055,'#ccc2ac');}
   }
+  // Only the finial still visible to the right of the central crest when
+  // viewed from Cavallers. That is the lower-z pier in the church's frame.
+  // The missing opposite ornament in the 1923 view is deliberately absent.
+  const finialX=x1+.48,finialZ=crestZ-crestHalf-.36,finialY=profile(finialZ)+1.03+.01+.075;
+  const finial=new Batch(),flutes=12,sides=48;
+  const profileFinial=[[0,.128,0],[.020,.142,0],[.045,.136,0],[.067,.114,0],[.102,.089,0],[.142,.077,0],[.175,.090,0],
+   [.201,.126,.05],[.241,.168,.075],[.300,.209,.087],[.351,.222,.087],[.392,.214,.078],[.427,.184,.056],
+   [.449,.143,.030],[.466,.110,0],[.482,.099,0],[.494,.084,0],[.503,0,0]];
+  const point=([dh,r,f],a)=>{const radius=r*(1-f+f*Math.cos(a*flutes));return lp(finialX+Math.cos(a)*radius,finialY+dh,finialZ+Math.sin(a)*radius);};
+  for(let n=1;n<profileFinial.length;n++)for(let j=0;j<sides;j++){
+   const a=j*(Math.PI*2)/sides,c=(j+1)*(Math.PI*2)/sides,low=profileFinial[n-1],high=profileFinial[n];
+   const shade=scaleColor('#baa78d',.94+.10*noise(j*17+n*23));
+   const A=point(low,a),B=point(high,a),C=point(high,c),E=point(low,c);
+   if(high[1]===0)finial.triangle('stone',A,B,E,shade);else finial.quad('stone',A,B,C,E,shade);
+  }
+  fixed.add(finial.finish('Escalinata norte · remate conservado','santa-maria-escalinata','mixed',resources,textures));
+  qa.northStairFinial={count:1,viewFromCavallers:'right',local:[finialX,finialY,finialZ],height:.503,diameter:.444,
+   sourceKeys:['sm-turismo','sm-lapidas-2024','sm-pretil-wikiloc-2025'],metricStatus:'Visual proportions and fluting only; no surveyed measurements.'};
   // Only the weathered date tablet is retained at the centre; missing portal
   // statuary and lost ornaments in the 1923 photograph remain absent.
   lbox('stone',x1+.26,crestBase+.80,crestZ,.31,.18,.27,'#c8baa3');
