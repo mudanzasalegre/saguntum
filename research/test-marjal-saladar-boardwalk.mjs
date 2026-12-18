@@ -192,12 +192,14 @@ assert.ok(frares?.isGroup);
 const patio=record.survey.ceacv.courtyard.slice(0,-1).map(ll=>atlasProject(...ll));
 const center=patio.reduce((s,p)=>({x:s.x+p.x/patio.length,z:s.z+p.z/patio.length}),{x:0,z:0});
 const roofSample=atlasProject(-.26630395,39.632585126);
-const castsDown=(x,z)=>new THREE.Raycaster(new THREE.Vector3(x,25,z),new THREE.Vector3(0,-1,0)).intersectObject(frares).length;
-for(const p of [center,...patio.map(p=>({x:(p.x+center.x)/2,z:(p.z+center.z)/2}))])assert.equal(castsDown(p.x,p.z),0,'Patio al cielo, sin caras en el suelo ni a media altura');
+const patioGround=heightAt(...Object.values(atlasProject(...record.survey.ceacv.coordinate)));
+// Ignore documented low objects in the patio: the test verifies the sky
+// above the visitor, not that every surface of the courtyard is empty.
+const castsDown=(x,z)=>new THREE.Raycaster(new THREE.Vector3(x,25,z),new THREE.Vector3(0,-1,0),0,25-patioGround-2).intersectObject(frares).length;
+for(const p of [center,...patio.map(p=>({x:(p.x+center.x)/2,z:(p.z+center.z)/2}))])assert.equal(castsDown(p.x,p.z),0,'Patio al cielo por encima del equipamiento bajo');
 assert.ok(castsDown(roofSample.x,roofSample.z)>0,'La crujía contigua debe seguir cubierta');
 const porch=frares.getObjectByName('Alqueria dels Frares · porche del patio');
 assert.ok(porch?.isGroup);
-const patioGround=heightAt(...Object.values(atlasProject(...record.survey.ceacv.coordinate)));
 // Midpoints just in front of both photographed walls must hit the low tile
 // plane, not a blocking wall or the high roof. The rest of the patio stays open.
 for(let i=0;i<2;i++){
@@ -253,7 +255,15 @@ for(const w of record.survey.ceacv.neFront){
 const solidFront=hitFront(.43,4.0);
 assert.equal(solidFront.object.name,'Alqueria dels Frares · frente interior NE');
 close(solidFront.distance,1);
-
+const patioWater=frares.getObjectByName('Alqueria dels Frares · pozo y pilas del patio');
+assert.ok(patioWater?.isGroup);
+patioWater.updateMatrixWorld(true);
+const waterParts=patioWater.children.map(o=>o.name.split(' · ').at(-1)).sort();
+assert.deepEqual(waterParts,['#6f8890','fastener','stone','woodDark']);
+const pieceBounds=new THREE.Box3().setFromObject(patioWater);
+assert.ok(pieceBounds.max.y-patioGround<1.9);
+assert.ok(pieceBounds.min.y-patioGround>-.25,'No se modela la profundidad del pozo ni un acceso subterráneo');
+assert.ok(pieceBounds.max.x-pieceBounds.min.x<3.6&&pieceBounds.max.z-pieceBounds.min.z<3.6);
 const simInventory=await loadHeritageCatalog(project);
 assert.equal(simInventory.issues.length,0);
 assert.equal(simInventory.places.find(place=>place.id===id).href,'#marjal-moros');
@@ -270,7 +280,7 @@ const nativeFrares=native.group.getObjectByName(fraresName);
 assert.ok(nativeFrares?.isGroup);
 const nativeFraresMeshes=shellMeshes(nativeFrares);
 const nativeFraresDigest=timberDigest(nativeFraresMeshes);
-assert.deepEqual(nativeFrares.children.map(o=>o.name.split(' · ').at(-1)).sort(),['cierre bajo del patio','hombro-se','ne','porche del patio','se','so','vanos NE']);
+assert.deepEqual(nativeFrares.children.map(o=>o.name.split(' · ').at(-1)).sort(),['cierre bajo del patio','hombro-se','ne','porche del patio','pozo y pilas del patio','se','so','vanos NE']);
 const workerOption=process.argv.indexOf('--worker');
 if(workerOption!==-1){
  // A mocked DedicatedWorkerGlobalScope exercises the distributed worker

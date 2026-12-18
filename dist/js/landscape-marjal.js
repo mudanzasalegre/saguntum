@@ -386,6 +386,41 @@ function fraresPitchedWing(outline,anchor,floor,ground,wing,materials){
  return building;
 }
 
+function fraresPatioWater(court,heightAt){
+ // The CEACV guide locates the well near the SW end of the patio and
+ // photographs the grate, pulley and two masonry basins. Positions and
+ // dimensions are inferences from the plan and the photograph, not a survey.
+ const b=new Batch(),[c0,,c2,c3]=court,dx=c2.x-c3.x,dz=c2.z-c3.z,length=Math.hypot(dx,dz);
+ const sign=Math.sign(-dz*(c0.x-c3.x)+dx*(c0.z-c3.z));
+ const x=c3.x+(2.05*dx-1.42*dz*sign)/length,z=c3.z+(2.05*dz+1.42*dx*sign)/length;
+ const f=frame(x,z,Math.atan2(-dz,dx)),base=heightAt(x,z);
+ const box=(key,x,y,z,w,h,d,tint=1)=>f.box(b,key,x,base+y,z,w,h,d,tint);
+ const wall='stone',grate='fastener';
+ const trough=(cx,cz,w,d,h)=>{
+  const t=.112;
+  box(wall,cx,.06,cz,w,.12,d,1.08);
+  for(const z of[cz-d/2+t/2,cz+d/2-t/2])box(wall,cx,h/2,z,w,h,t,1.11);
+  for(const x of[cx-w/2+t/2,cx+w/2-t/2])box(wall,x,h/2,cz,t,h,d-2*t,1.06);
+ };
+ // A low rectangular stone mouth is closed by the visible grille. There
+ // is no representation of the unknown shaft, nor an underground access.
+ trough(-.64,.07,1.01,.92,.52);
+ box(grate,-.64,.511,.07,.80,.037,.68,.89);
+ for(let u=-.98;u<-.26;u+=.116)box(grate,u,.548,.07,.024,.021,.63,1.09);
+ for(let v=-.20;v<.35;v+=.126)box(grate,-.64,.552,v,.77,.018,.024,1.02);
+ trough(.53,.08,1.24,.95,.45);
+ trough(.48,-.82,1.14,.55,.42);
+ // The raised pulley and visible rope are symbolic at visitor scale.
+ const beam=(a,c,r,tint=1)=>b.beam(grate,f.p(a[0],base+a[1],a[2]),f.p(c[0],base+c[1],c[2]),r,tint,6);
+ beam([-.97,.51,-.39],[-.97,1.54,-.39],.025,.94);
+ beam([-.98,1.54,-.39],[-.57,1.64,.05],.022,.88);
+ beam([-.57,1.64,.05],[-.57,1.48,.05],.049,1.02);
+ b.beam('woodDark',f.p(-.57,base+1.49,.05),f.p(-.57,base+.61,.05),.009,1.14,5);
+ const bucket=new THREE.CylinderGeometry(.076,.060,.12,9);
+ b.add('#6f8890',bucket,new THREE.Matrix4().makeTranslation(...f.p(-.57,base+.61,.05)));bucket.dispose();
+ return b.finish('Alqueria dels Frares · pozo y pilas del patio');
+}
+
 function fraresShell(survey,project,heightAt){
  // The CEACV guide and ICV 2025 independently confirm the open patio.
  // Separate proxy roof bands use the median heights read from the IGN 2.5 m
@@ -419,6 +454,7 @@ function fraresShell(survey,project,heightAt){
   const q=(p,side)=>({x:p.x-side*dz*scale,z:p.z+side*dx*scale});
   body(trace([q(a,1),q(b,1),q(b,-1),q(a,-1)],new THREE.Shape()),siteGround+1.65,'cierre bajo del patio');
   if(survey.innerPorch===true)group.add(fraresPorch(court,heightAt,siteGround));
+  if(survey.patioEquipment===true)group.add(fraresPatioWater(court,heightAt));
   if(survey.neFront?.length){
    const top=siteGround+survey.wings.find(w=>w.id==='ne').proxyMaxHeight;
    group.add(fraresInnerFront(court,survey.neFront,floor,siteGround,top));
@@ -460,7 +496,7 @@ export function createMarshLandscape({heightAt,project,records,data}){
  for(const walk of Object.values(walks))for(let i=1;i<walk.coordinates.length;i++){const a=walk.coordinates[i-1],c=walk.coordinates[i],len=Math.hypot(c.x-a.x,c.z-a.z),nx=-(c.z-a.z)/len,nz=(c.x-a.x)/len;for(let d=1;d<len;d+=2.9)for(const side of[-1,1])for(const distance of[3.1,5.8,9.4]){const x=a.x+(c.x-a.x)*d/len+nx*side*(distance+rnd()),z=a.z+(c.z-a.z)*d/len+nz*side*(distance+rnd());if(clear(x,z))add(inside(saladar,x,z)?'salt':'reed',x,z,.65);}}
  for(const type of['reed','cattail','rush','salt'])vegetation.add(meshInstances(template(type),points[type],type==='reed'?'Carrizal':type==='cattail'?'Eneas de las orillas':type==='rush'?'Juncos y pradera húmeda':'Matorral de saladar'));
  const center=project(...record.coordinate),ceacv=project(...s.ceacv.coordinate),walk=walks['164647482'],near=walk.coordinates[Math.min(5,walk.coordinates.length-2)],toward=walk.coordinates[Math.min(6,walk.coordinates.length-1)],lookAhead=walk.coordinates[Math.min(7,walk.coordinates.length-1)],sal=project(-.25375,39.62395);
- const focuses={estany:{label:'L’Estany y su observatorio',point:obs.estany.point,offset:[24,14,27],note:'Plataforma de madera sobre el borde de la laguna. La carpintería y las alturas menores son aproximadas.'},pasarela:{label:'Pasarela · a baja altura',point:new THREE.Vector3(lookAhead.x,walk.base+1.0,lookAhead.z),position:new THREE.Vector3(near.x+(toward.x-near.x)*.381,walk.base+1.65,near.z+(toward.z-near.z)*.381),target:new THREE.Vector3(lookAhead.x,walk.base+1.0,lookAhead.z),note:'En la curva del saladar se ven tablones y listones bajos, no barandillas altas. La visita virtual no confirma el estado ni la apertura de la pasarela.'},saladar:{label:'El saladar',point:new THREE.Vector3(sal.x,heightAt(sal.x,sal.z)+.45,sal.z),offset:[90,60,65],note:'Vegetación baja y tolerante a la sal. La distribución de las plantas es ilustrativa, apoyada en las comunidades documentadas.'},senillar:{label:'Observatori del Senillar',point:obs.senillar.point,offset:[25,16,28],note:'Atalaya de madera con escalera lateral y cubierta a dos aguas. Las alturas y las medidas menores son aproximadas.'},panoramica:{label:'Mirador panorámico',point:new THREE.Vector3(pan.x,panBase+1.5,pan.z),offset:[320,250,300],note:'Una vista amplia para leer la relación entre lagunas, carrizal, costa y paisaje agrícola.'},fotges:{label:'Observatori de les Fotges',point:obs.fotges.point,offset:[24,14,25],note:'Caseta de observación de madera con cubierta de un faldón, entrada lateral en el frente y pantallas de cañizo. Las alturas y el reparto interior son aproximados.'},era:{label:'Observatori de l’Era',point:obs.era.point,offset:[24,15,24],note:'Caseta elevada de madera junto a la explanada, con cubierta de un faldón, ranuras para observar aves y escalera frontal. Alturas aproximadas.'},ceacv:{label:'Alqueria dels Frares',point:new THREE.Vector3(ceacv.x,heightAt(ceacv.x,ceacv.z)+3,ceacv.z),offset:[82,55,85],note:'Sede del CEACV. Patio abierto con dos galerías y cuatro huecos en el frente interior NE. La crujía SE tiene cubierta de dos aguas, con cotas interpretadas.'}};
+ const focuses={estany:{label:'L’Estany y su observatorio',point:obs.estany.point,offset:[24,14,27],note:'Plataforma de madera sobre el borde de la laguna. La carpintería y las alturas menores son aproximadas.'},pasarela:{label:'Pasarela · a baja altura',point:new THREE.Vector3(lookAhead.x,walk.base+1.0,lookAhead.z),position:new THREE.Vector3(near.x+(toward.x-near.x)*.381,walk.base+1.65,near.z+(toward.z-near.z)*.381),target:new THREE.Vector3(lookAhead.x,walk.base+1.0,lookAhead.z),note:'En la curva del saladar se ven tablones y listones bajos, no barandillas altas. La visita virtual no confirma el estado ni la apertura de la pasarela.'},saladar:{label:'El saladar',point:new THREE.Vector3(sal.x,heightAt(sal.x,sal.z)+.45,sal.z),offset:[90,60,65],note:'Vegetación baja y tolerante a la sal. La distribución de las plantas es ilustrativa, apoyada en las comunidades documentadas.'},senillar:{label:'Observatori del Senillar',point:obs.senillar.point,offset:[25,16,28],note:'Atalaya de madera con escalera lateral y cubierta a dos aguas. Las alturas y las medidas menores son aproximadas.'},panoramica:{label:'Mirador panorámico',point:new THREE.Vector3(pan.x,panBase+1.5,pan.z),offset:[320,250,300],note:'Una vista amplia para leer la relación entre lagunas, carrizal, costa y paisaje agrícola.'},fotges:{label:'Observatori de les Fotges',point:obs.fotges.point,offset:[24,14,25],note:'Caseta de observación de madera con cubierta de un faldón, entrada lateral en el frente y pantallas de cañizo. Las alturas y el reparto interior son aproximados.'},era:{label:'Observatori de l’Era',point:obs.era.point,offset:[24,15,24],note:'Caseta elevada de madera junto a la explanada, con cubierta de un faldón, ranuras para observar aves y escalera frontal. Alturas aproximadas.'},ceacv:{label:'Alqueria dels Frares',point:new THREE.Vector3(ceacv.x,heightAt(ceacv.x,ceacv.z)+3,ceacv.z),offset:[82,55,85],note:'Sede del CEACV. Patio abierto con galerías, pozo protegido por rejilla y pilas. El conjunto hidráulico sólo se representa en superficie, con dimensiones aproximadas.'}};
  let triangles=0,meshes=0;group.traverse(o=>{if(!o.isMesh)return;meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);});
  const site={id:record.id,group,currentGroup,vegetation,point:new THREE.Vector3(center.x,heightAt(center.x,center.z)+1,center.z),views:{offset:[1500,1700,1450],closeOffset:[450,350,500]},focuses,patches:[],exclusions:[],excludedRoadIds:s.boardwalks.map(x=>x.id),stats:{meshes,triangles,plantClumps:Object.fromEntries(Object.entries(points).map(([k,v])=>[k,v.length])),boardwalkLengthM:Object.values(walks).reduce((a,v)=>a+v.length,0),mappedObservatories:s.observatories.length,waterPolygonsForVegetationMask:water.length,rejectedWaterPoints:blockedWater,rejectedRoadPoints:blockedRoad,rejectedBuildingPoints:blockedBuilding,interpretation:'Plant distributions and minor architecture are interpretative; no live wildlife observations.'}};
  return{group,sites:{[record.id]:site}};

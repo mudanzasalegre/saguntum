@@ -8,7 +8,43 @@
         -0.2568743,
         39.6189302
       ],
-      "intro": "Emplazamiento cartográfico; carpintería y alturas menores aproximadas."
+      "intro": "Emplazamiento cartográfico; carpintería y alturas menores aproximadas.",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/marjal/fotos/estany-icv-2025.webp",
+            "width": 800,
+            "height": 900,
+            "alt": "L’Estany entre la laguna y la franja litoral de Puçol.",
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+            "dateLabel": "Ortofoto de 2025",
+            "caption": "Se ven la laguna, la franja litoral y los senderos que convergen junto al observatorio.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "license": "CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "adaptation": "Recorte y compresión WebP del servicio ICV; orientación norte arriba."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Observatori de l’Estany visto de cerca · agosto de 2025",
+            "url": "https://s2.wklcdn.com/image_47/1435658/229074807/137253203.700x525.jpg",
+            "note": "Foto de Ramón Tamarit en Wikiloc, identificada con el nombre de la parada."
+          },
+          {
+            "label": "El observatorio y la barandilla a pie · enero de 2023",
+            "url": "https://i0.wp.com/milyunarutas.com/wp-content/uploads/IMG_9786.jpeg?quality=89&resize=840,585&ssl=1",
+            "note": "Foto de Mil y una rutas; permite distinguir este acceso de la pasarela baja del saladar."
+          },
+          {
+            "label": "Reportaje anterior sobre la visita · publicado en 2013",
+            "url": "https://vamosdexcursion.blogspot.com/2013/11/la-marjal-dels-moros.html",
+            "note": "Las fotos son una referencia histórica, no prueban el estado actual."
+          }
+        ]
+      }
     },
     {
       "id": "pasarela",
@@ -17,7 +53,38 @@
         -0.2536308,
         39.6243337
       ],
-      "intro": "La curva del saladar tiene listones bajos de madera en las fotos de campo. La visita virtual no confirma el estado ni la apertura de la pasarela."
+      "intro": "La curva del saladar tiene listones bajos de madera en las fotos de campo. La visita virtual no confirma el estado ni la apertura de la pasarela.",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/marjal/fotos/pasarela-saladar-icv-2025.webp",
+            "width": 840,
+            "height": 1000,
+            "alt": "Trazado curvo de la pasarela del saladar captado en ortofoto.",
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+            "dateLabel": "Ortofoto de 2025",
+            "caption": "A la derecha del camino recto se distingue el paso estrecho y sinuoso en torno a las matas bajas.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "license": "CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "adaptation": "Recorte y compresión WebP del servicio ICV; orientación norte arriba."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "La curva y el listón de madera · 4 de enero de 2023",
+            "url": "https://i0.wp.com/milyunarutas.com/wp-content/uploads/IMG_9803-2.jpeg?quality=89&resize=840,488&ssl=1",
+            "note": "Foto de Mil y una rutas del tramo comprobado, con limnímetro en el borde interior."
+          },
+          {
+            "label": "El mismo tramo desde otro punto · Puçol Turismo",
+            "url": "https://pucolturismo.es/images/figma/home/explora-cta/1.jpg",
+            "note": "Foto municipal de la misma curva; no consta fecha de toma."
+          }
+        ]
+      }
     },
     {
       "id": "saladar",
@@ -26,7 +93,38 @@
         -0.25375,
         39.62395
       ],
-      "intro": "Comunidades tolerantes a la sal; distribución vegetal ilustrativa."
+      "intro": "Comunidades tolerantes a la sal; distribución vegetal ilustrativa.",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/marjal/fotos/vegetacion-saladar-icv-2025.webp",
+            "width": 780,
+            "height": 890,
+            "alt": "Mosaico de zonas desnudas, agua y matorral bajo alrededor del saladar.",
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+            "dateLabel": "Ortofoto de 2025",
+            "caption": "El recorte deja ver la alternancia de matas, sustrato y depresiones. El color no identifica especies ni indica niveles actuales.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "license": "CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "adaptation": "Recorte y compresión WebP del servicio ICV; orientación norte arriba."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "El saladar a ambos lados de la pasarela · visita de enero de 2023",
+            "url": "https://milyunarutas.com/marjal-dels-moros-valencia",
+            "note": "Galería de Mil y una rutas: contraste a pie de agua y matorral, no un censo botánico."
+          },
+          {
+            "label": "Comunidades del saladar · microrreserva de flora",
+            "url": "https://mediambient.gva.es/documents/91061501/174991043/Marjal%2Bdels%2BMoros-A.pdf/fab8cf08-7096-bcad-8ca2-0a0e1fc89870?t=1657783758282",
+            "note": "Ficha de la Generalitat para distinguir hábitats y especies documentados."
+          }
+        ]
+      }
     },
     {
       "id": "senillar",
@@ -35,7 +133,38 @@
         -0.2562384,
         39.6265731
       ],
-      "intro": "Atalaya de madera con escalera lateral y cubierta a dos aguas. Las alturas y las medidas menores son aproximadas."
+      "intro": "Atalaya de madera con escalera lateral y cubierta a dos aguas. Las alturas y las medidas menores son aproximadas.",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/marjal/fotos/senillar-icv-2025.webp",
+            "width": 504,
+            "height": 504,
+            "alt": "Cubierta y sombra de la torre de Senillar junto a la pista.",
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+            "dateLabel": "Ortofoto de 2025",
+            "caption": "Se distinguen la cubierta de dos faldones, el borde del camino y el pequeño acceso lateral.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "license": "CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "adaptation": "Recorte y compresión WebP del servicio ICV; orientación norte arriba."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "La torre desde el camino · noviembre de 2022",
+            "url": "https://s2.wklcdn.com/image_67/2010491/120233286/77170310.400x300.jpg",
+            "note": "Foto de Rozaca en Wikiloc: cubierta, parte inferior abierta y escalera lateral."
+          },
+          {
+            "label": "Panel y estructura bajo el tablero · abril de 2024",
+            "url": "https://s2.wklcdn.com/image_291/8731440/165803856/103709924.400x300.jpg",
+            "note": "Foto de Btt MonoPlato en Wikiloc que ayuda a distinguir los soportes del panel."
+          }
+        ]
+      }
     },
     {
       "id": "panoramica",
@@ -44,7 +173,38 @@
         -0.2612527727272727,
         39.629402872727276
       ],
-      "intro": "Espacio cartografiado para leer la relación entre lagunas, carrizal y costa."
+      "intro": "Espacio cartografiado para leer la relación entre lagunas, carrizal y costa.",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/marjal/fotos/mirador-panoramico-icv-2025.webp",
+            "width": 760,
+            "height": 900,
+            "alt": "Explanada y caminos del mirador panorámico vistos desde arriba.",
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+            "dateLabel": "Ortofoto de 2025",
+            "caption": "La explanada de llegada se distingue entre la vegetación y los caminos del entorno.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "license": "CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "adaptation": "Recorte y compresión WebP del servicio ICV; orientación norte arriba."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Panorámica tomada desde el mirador · agosto de 2025",
+            "url": "https://s0.wklcdn.com/image_47/1435658/229074830/137253276.700x525.jpg",
+            "note": "Foto de Ramón Tamarit en Wikiloc, asociada al punto del mirador."
+          },
+          {
+            "label": "Otra vista del mirador · abril de 2026",
+            "url": "https://s0.wklcdn.com/image_385/11554857/259824679/152055627.400x300.jpg",
+            "note": "Foto de Ezequiel Soriano Ruiz, en una visita distinta. Las imágenes no equivalen a niveles constantes de agua."
+          }
+        ]
+      }
     },
     {
       "id": "fotges",
@@ -53,7 +213,38 @@
         -0.2574107,
         39.6312177
       ],
-      "intro": "Caseta de observación de madera con cubierta de un faldón, entrada lateral en el frente y pantallas de cañizo. Las alturas y el reparto interior son aproximados."
+      "intro": "Caseta de observación de madera con cubierta de un faldón, entrada lateral en el frente y pantallas de cañizo. Las alturas y el reparto interior son aproximados.",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/marjal/fotos/fotges-icv-2025.webp",
+            "width": 504,
+            "height": 504,
+            "alt": "Cubierta del observatorio de les Fotges junto a la laguna y el acceso.",
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+            "dateLabel": "Ortofoto de 2025",
+            "caption": "Se reconoce la pequeña cubierta rectangular, separada del sendero por la zona de entrada.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "license": "CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "adaptation": "Recorte y compresión WebP del servicio ICV; orientación norte arriba."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Caseta, puerta y cañizos · febrero de 2025",
+            "url": "https://s2.wklcdn.com/image_185/5570345/200812265/123195830.700x525.jpg",
+            "note": "Fotografía de campo en Wikiloc, de la serie Nules–Puçol de febrero de 2025."
+          },
+          {
+            "label": "El mismo refugio desde el otro extremo · agosto de 2025",
+            "url": "https://s0.wklcdn.com/image_47/1435658/229074823/137253258.700x525.jpg",
+            "note": "Foto de Ramón Tamarit en Wikiloc; el cañizo se reconoce junto a la caseta."
+          }
+        ]
+      }
     },
     {
       "id": "era",
@@ -62,7 +253,38 @@
         -0.2662962,
         39.624475
       ],
-      "intro": "Caseta elevada de madera junto a la explanada, con cubierta de un faldón, ranuras para observar aves y escalera frontal. Alturas aproximadas."
+      "intro": "Caseta elevada de madera junto a la explanada, con cubierta de un faldón, ranuras para observar aves y escalera frontal. Alturas aproximadas.",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/marjal/fotos/era-icv-2025.webp",
+            "width": 504,
+            "height": 504,
+            "alt": "Caseta de l’Era en el borde de la explanada junto al agua.",
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+            "dateLabel": "Ortofoto de 2025",
+            "caption": "La cubierta rojiza se identifica entre la explanada de grava y la orilla de la laguna.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "license": "CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "adaptation": "Recorte y compresión WebP del servicio ICV; orientación norte arriba."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Fachada y escalera de l’Era · agosto de 2025",
+            "url": "https://s1.wklcdn.com/image_47/1435658/229074834/137253301.700x525.jpg",
+            "note": "Foto de Ramón Tamarit en Wikiloc: soportes elevados, huecos y escalera frontal."
+          },
+          {
+            "label": "L’Era en otro recorrido · galería de abril de 2026",
+            "url": "https://www.wikiloc.com/hiking-trails/mirador-marjal-dels-moros-observatori-de-lera-y-observatori-de-lestany-desde-grau-vell-259824669",
+            "note": "Itinerario de Ezequiel Soriano Ruiz; buscar el punto rotulado Observatori de l’Era."
+          }
+        ]
+      }
     },
     {
       "id": "ceacv",
@@ -71,7 +293,7 @@
         -0.2664267,
         39.6325262
       ],
-      "intro": "Sede del CEACV. Patio abierto con galería en dos alas y cuatro vanos en el frente interior NE; cubierta de dos aguas en la crujía SE, con aleros aproximados.",
+      "intro": "Sede del CEACV. Patio abierto con galería en dos alas, pozo con rejilla y pilas interpretadas. Cubierta de dos aguas en la crujía SE. Sin reproducción del subsuelo.",
       "gallery": {
         "variant": "phototheque-v1",
         "photos": [
