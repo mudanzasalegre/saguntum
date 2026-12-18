@@ -58,3 +58,13 @@ Se consultaron la memoria `000179A3.PDF` y los cinco PDF de planos del [expedien
 
 Es una **escalera real**, distinta de la que aparece en las láminas de andamiaje. Ninguna de las hojas revisadas ofrece un corte que vincule estos peldaños con el rectángulo de la cubierta B. Tampoco se utiliza la escalera amortizada del sector 1, que está en la plaza de Armas, para completar San Fernando. El siguiente contraste es registrar la planta del sector 2 con la ortofoto actual y buscar una foto posterior al desmontaje de obra desde la cara interior. Hasta entonces se conserva el modelo, cerrado bajo B, sin añadir accesos ni tocar el Site.
 
+## Situación de los peldaños respecto a la cubierta
+
+![Localización aproximada de la escalera de 2013 y de la cubierta B sobre la ortofoto ICV 2025](san-fernando-escalera-2013-localizacion.webp)
+
+Al encajar la hoja **1.2.1** del [proyecto de 2013](https://catalogos.cultura.gob.es/opac/permalink/1@oai_albadoc_com_albala7_4749) con la [ortofoto ICV de 2025](https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025PVAL0015_RGB&STYLES=&SRS=EPSG:25830&BBOX=733110,4395278,733220,4395375&WIDTH=1100&HEIGHT=970&FORMAT=image/jpeg), el tramo señalado para la escalera cae junto al quiebro del lienzo este-oeste, aproximadamente en **E 733154 / N 4395330**, a **unos 53 m en planta** de la cubierta B. Esto sitúa la escalera de las fotos de 2013 en otro punto. No permite afirmar qué hay bajo la cubierta.
+
+Se ajustaron escala, giro y traslación con seis puntos visibles (encuentro alto, caras interior y exterior del giro oeste, esquina este, retorno y entrante interior). Los residuos de esos puntos tienen un RMS de **0,50 m**; son errores del ajuste, no una cota de precisión del monumento. En la ortofoto, la sombra del lienzo tapa el arranque y no permite contar los peldaños que quedan hoy. El marcador representa una posición aproximada del tramo de la memoria, no un acceso. No se mueve el muro ni se abre la cubierta.
+
+La lámina usa un recorte de la ortofoto ICV 2025 (resolución nativa 15 cm; solicitud remuestreada a 10 cm), ETRS89 / UTM 30N. Crédito: Institut Cartogràfic Valencià, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Sólo se enlazan los planos originales. Modelo y Site sin cambios.
+
