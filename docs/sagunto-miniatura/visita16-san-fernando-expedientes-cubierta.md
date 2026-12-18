@@ -26,4 +26,10 @@ El [expediente IPCE PI-1612-2 / PI-1613](https://catalogos.cultura.gob.es/opac/p
 
 Estas hojas sirven para contrastar la arquitectura del acceso occidental, pero **no identifican una bajada bajo la cubierta acristalada junto a la reja**. No se debe trasladar la escalera de las fotos a ese recinto ni abrir un paso en el modelo. Para la cubierta sigue haciendo falta el reformado de 2006 u otro documento que enlace la sección con el exterior reconocible.
 
+## Contraste fotográfico: antes y durante la obra
+
+- **Archivo IPCE, X01311F0001A.JPG:** el JPEG conserva fecha de toma **8 de noviembre de 2013**. Se ve una puerta con hojas metálicas en aspa al lado de un macizo con tapial sobre mampostería. Es compatible con la antigua entrada de visitantes en Armas, uno de los dos sectores de la actuación, no una prueba sobre la cubierta sur. El [Ministerio distingue ambos sectores](https://www.cultura.gob.es/actualidad/2016/02/20160224-sagunto.html) al anunciar el inicio de la obra.
+- **[Foto exterior desde la ladera](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-60.jpg)** y **[vista oblicua bajo la Ciudadela](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-84.jpg)**: el [reportaje las identifica como obra de 2016](https://castillosricsol.es/castillo-de-sagunto/). En las dos se distingue el paño en andamios entre los tramos laterales ya rematados. La vista oblicua separa además el muro escalonado delantero del paño de obra y del recinto alto de Ciudadela. No deben fusionarse como una sola coronación.
+- **[Vista próxima de la cara interior](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-59.jpg):** el pretil con saeteras cambia de nivel cerca del encuentro rocoso. Ayuda a identificar dónde contrastar el alzado. Como la toma es de obra, no fija el remate acabado ni acredita tránsito o escalones bajo la cubierta.
+
 Se enlaza al catálogo público; no se reproducen sus archivos ni se ha solicitado documentación al archivo. No cambian la geometría, los accesos ni el Site.
