@@ -20,6 +20,13 @@ assert.match(html,/Institut Cartogràfic Valencià/);
 assert.match(html,/El terme de Sagunt/);
 assert.match(html,/CC BY/);
 assert.match(html,/terme06gausa.pdf#page=12/);
+assert.match(html,/Esquemas/);
+assert.match(html,/Consultar la fuente del esquema/);
+assert.match(html,/alqueria-lectura-planta.webp/);
+assert.match(html,/watch\?v=1BOuKNzAPjw&amp;t=345s/);
+const diagram=selected.gallery.photos.find(p=>p.kind==='diagram');
+assert.equal((await readFile(new URL('../dist/'+diagram.src.slice(2),import.meta.url))).subarray(8,12).toString(),'WEBP');
+assert.ok(guide.stops.filter(s=>s.id!=='ceacv').every(s=>!renderStopPhotoCollection(s.gallery).includes('alqueria-lectura-planta.webp')));
 const seen=new Set();
 for(const stop of guide.stops){
  assert.ok(stop.gallery.archiveLinks.length>=2);

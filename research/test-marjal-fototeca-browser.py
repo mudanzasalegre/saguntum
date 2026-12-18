@@ -18,11 +18,17 @@ with sync_playwright() as p:
    button.click(timeout=20000)
   collection=page.locator(host+' details.visit-photo-collection')
   expect(collection).to_be_visible(timeout=20000)
-  collection.locator('summary').click(); picture=collection.locator('img')
+  collection.locator('summary').click(); picture=collection.locator('img[src$="alqueria-patio-icv-2025.webp"]')
   expect(picture).to_have_attribute('alt','Vista cenital de la Alqueria dels Frares, con el patio entre las cubiertas y el jardín a su alrededor.')
+  picture.scroll_into_view_if_needed(timeout=10000)
   page.wait_for_function("img=>img.complete&&img.naturalWidth===720&&img.naturalHeight===828",arg=picture.element_handle(),timeout=10000)
   expect(collection.get_by_role('link',name='CC BY',exact=True)).to_be_visible()
   expect(collection.get_by_role('link',name='La Alqueria dels Frares en blanco y negro · El terme de Sagunt',exact=True)).to_be_visible()
+  diagram=collection.locator('img[src$="alqueria-lectura-planta.webp"]')
+  expect(diagram).to_be_visible(timeout=10000)
+  diagram.scroll_into_view_if_needed(timeout=10000)
+  page.wait_for_function("img=>img.complete&&img.naturalWidth===1120&&img.naturalHeight===728",arg=diagram.element_handle(),timeout=10000)
+  expect(collection.get_by_role('link',name='Cocina tradicional y horno · documental de la Generalitat, 05:45',exact=True)).to_have_attribute('href','https://www.youtube.com/watch?v=1BOuKNzAPjw&t=345s')
   assert all(url.startswith(base) for url in fetches),fetches
   if mobile:
    select=page.locator('main select').first;select.select_option('era')
@@ -45,7 +51,8 @@ with sync_playwright() as p:
   if mobile:select.select_option('ceacv')
   elif mode.startswith('Atlas clásico'):page.locator('[data-landscape-focus="ceacv"]').click()
   else:page.locator('#sim-stop').select_option('ceacv')
-  expect(collection.locator('img')).to_have_attribute('src','./assets/visitas/marjal/fotos/alqueria-patio-icv-2025.webp',timeout=10000)
+  expect(picture).to_have_attribute('src','./assets/visitas/marjal/fotos/alqueria-patio-icv-2025.webp',timeout=10000)
+  expect(diagram).to_have_count(1)
   assert len([u for u in fetches if u.endswith('/assets/data/marjal-visit.json')])==1,fetches
   assert not errors,errors
   assert not broken,broken

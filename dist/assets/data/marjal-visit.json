@@ -320,9 +320,36 @@
             "license": "CC BY",
             "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
             "adaptation": "Recorte y compresión WebP del servicio ICV; orientación norte arriba."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/marjal/fotos/alqueria-lectura-planta.webp",
+            "width": 1120,
+            "height": 728,
+            "alt": "Esquema funcional del patio con pozo y pilas, la sala del aljibe, la recepción y el conjunto de cocina y horno.",
+            "author": "Saguntum Atlas vivo",
+            "dateLabel": "Lectura esquemática de la planta baja",
+            "caption": "El pozo del patio y el aljibe de la sala temporal son elementos distintos. La cocina y el horno están juntos en la planta baja. La maqueta no representa todavía estas estancias ni el subsuelo.",
+            "url": "https://mediambient.gva.es/documents/20550103/91057945/Gu%C3%ADa%2Bde%2Brecursos%2Bdel%2BCEACV/dd051f58-1d7e-47e4-8973-de972ed532ca?version=1.1#page=6",
+            "adaptation": "Diagrama original, sin cotas ni accesos. Fuente: Guía de recursos del CEACV, pp. 5–6."
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Cocina tradicional y horno · documental de la Generalitat, 05:45",
+            "url": "https://www.youtube.com/watch?v=1BOuKNzAPjw&t=345s",
+            "note": "Documento de 2016, no comprobación del interior actual. El audiovisual muestra la cocina restaurada y explica el horno."
+          },
+          {
+            "label": "Patio de las energías · documental de la Generalitat, 07:02",
+            "url": "https://www.youtube.com/watch?v=1BOuKNzAPjw&t=422s",
+            "note": "Contexto histórico de las demostraciones educativas, no localización de cada instalación ni de los accesos actuales."
+          },
+          {
+            "label": "Cuatro áreas didácticas del Huerto Histórico · CEACV",
+            "url": "https://mediambient.gva.es/documents/20550103/162192295/HUERTO.pdf#page=1",
+            "note": "Explica los ámbitos romano, árabe, posterior al descubrimiento de América y actual; no es un plano georreferenciado."
+          },
           {
             "label": "Patio, porche y cubiertas vistos en oblicuo · publicada en 2022",
             "url": "https://static.eldiario.es/clip/e62e7168-f48e-4666-8bd0-78cf53f56fed_16-9-aspect-ratio_default_0.jpg",
