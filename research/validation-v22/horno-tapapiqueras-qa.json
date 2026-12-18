@@ -1,0 +1,46 @@
+{
+  "pass": true,
+  "native": {
+    "headTopHits": [
+      0,
+      20
+    ],
+    "pedestalHits": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "underCantileverClear": true
+  },
+  "worker": {
+    "headTopHits": [
+      0,
+      20
+    ],
+    "pedestalHits": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "underCantileverClear": true
+  },
+  "nativeObjects": 26,
+  "workerObjects": 140,
+  "localMeshEnvelopeM": [
+    4.5,
+    2.55,
+    1.534
+  ],
+  "controlsOnCarriageway": 0,
+  "protectedRamp": "floor, frame, roof, registered centreline"
+}

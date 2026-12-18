@@ -3,6 +3,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {pointInPolygon} from './urban-surface.js';
 import {hornoDeckJoin} from './horno-deck-join.js';
 import {hornoRampRoofPanels} from './horno-ramp-roof-panels.js';
+import {emitHornoTapapiqueras, HORNO_TAPAPIQUERAS} from './horno-tapapiqueras.js';
 
 const projectDefault=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const noise=n=>{const v=Math.sin(n*127.17+48.1)*43758.5453;return v-Math.floor(v);};
@@ -127,7 +128,12 @@ export function createHornoContext({contextData={},visitData={},project=projectD
    qa.trees.push({id:row.id,coordinate:row.coordinate,baseM:base,heightM:h,photoPosition:true,dimensionsInterpretive:true});
   }
   for(const row of contextData.lamps||[]){const p=project(...row.coordinate),y=ground(p.x,p.z),h=row.heightM||5.1;cylinder('street-steel','horno-entorno',p.x,y+h/2,p.z,.035,.07,h,'#7a8377',8);beam('street-steel','horno-entorno',[p.x,y+h,p.z],[p.x+.55,y+h+.08,p.z],.05,.05,'#7a8377');box('lamp','horno-entorno',p.x+.58,y+h+.08,p.z,.42,.075,.18,0,'#d6d8bf');}
-  for(const row of contextData.displayArtifacts||[]){const p=project(...row.coordinate),y=ground(p.x,p.z);box('concrete','horno-entorno',p.x,y+.12,p.z,4,.18,2.2,.12,'#bfb5a1');const g=new THREE.CylinderGeometry(.74,.9,1.85,16);g.rotateZ(Math.PI/2);g.rotateY(-.3);g.translate(p.x,y+.98,p.z);add('rust-steel','horno-entorno',g,'#94724e');beam('rust-steel','horno-entorno',[p.x+.1,y+1.2,p.z],[p.x+.6,y+2.2,p.z+.25],.22,.25,'#94724e');const wheel=new THREE.TorusGeometry(.62,.11,8,24);wheel.rotateY(.6);wheel.translate(p.x+1.4,y+.82,p.z-.3);add('rust-steel','horno-entorno',wheel,'#92714e');}
+  for(const row of contextData.displayArtifacts||[]){
+   if(row.id===HORNO_TAPAPIQUERAS.id){
+    const p=project(...HORNO_TAPAPIQUERAS.coordinate);
+    emitHornoTapapiqueras(p,ground(p.x,p.z),HORNO_TAPAPIQUERAS.yaw,{box,face});continue;
+   }
+   const p=project(...row.coordinate),y=ground(p.x,p.z);box('concrete','horno-entorno',p.x,y+.12,p.z,4,.18,2.2,.12,'#bfb5a1');const g=new THREE.CylinderGeometry(.74,.9,1.85,16);g.rotateZ(Math.PI/2);g.rotateY(-.3);g.translate(p.x,y+.98,p.z);add('rust-steel','horno-entorno',g,'#94724e');beam('rust-steel','horno-entorno',[p.x+.1,y+1.2,p.z],[p.x+.6,y+2.2,p.z+.25],.22,.25,'#94724e');const wheel=new THREE.TorusGeometry(.62,.11,8,24);wheel.rotateY(.6);wheel.translate(p.x+1.4,y+.82,p.z-.3);add('rust-steel','horno-entorno',wheel,'#92714e');}
 
   for(const[key,parts]of batches){const[kind,component]=key.split('|'),geometry=mergeGeometries(parts,false);parts.forEach(g=>g.dispose());geometry.computeBoundingBox();geometry.computeBoundingSphere();
    const map=maps[kind]||(['industrial-concrete','pavilion-panel'].includes(kind)?maps.concrete:null),metal=['pavilion-frame','track','panel-seam','panel-bolts','street-steel','industrial-trim','industrial-door','rust-steel'].includes(kind),material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,bumpMap:map,bumpScale:['gravel','concrete'].includes(kind)?.018:.005,roughness:metal?.73:1,metalness:metal?.25:0,side:THREE.DoubleSide});

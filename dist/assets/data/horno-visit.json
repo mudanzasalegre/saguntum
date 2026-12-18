@@ -1756,14 +1756,22 @@
             "ha-casa"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "La máquina expuesta junto al pabellón servía para cerrar la boca de colada. Procede de los Altos Hornos de Vizcaya, en Sestao; es un ejemplo del tipo empleado en Sagunto, no el ejemplar original de este horno.",
+          "sourceIds": [
+            "ha-upv-tapapiqueras"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "El perfil inclinado del pabellón, el corredor de acceso y el límite del recinto.",
-      "modelNote": "Las huellas urbanas se contrastan con OSM y PNOA. Fachadas de contexto, alturas y mobiliario se aproximan y no reconstruyen la factoría desaparecida.",
+      "lookFor": "El perfil inclinado del pabellón, el corredor de acceso y el límite del recinto. Junto al pabellón se distingue el gran disco horizontal del tapapiqueras y el cuerpo suspendido al otro lado de su pedestal.",
+      "modelNote": "Las huellas urbanas se contrastan con OSM y PNOA. Fachadas de contexto, alturas y mobiliario se aproximan y no reconstruyen la factoría desaparecida. El tapapiqueras se reproduce por su contorno documentado de 4,50 m de largo y 2,55 m de alto; su orientación y los pequeños detalles de la malla son aproximados.",
       "sourceIds": [
         "ha-boe2024",
         "ha-europa2012",
-        "ha-casa"
+        "ha-casa",
+        "ha-upv-tapapiqueras"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1849,6 +1857,21 @@
             "label": "Vista exterior al anochecer",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/a8491c71-4f73-4ecc-9c3e-56230741fc4e.jpg",
             "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 14 del reportaje de la restauración · enlace al original, sin copia local"
+          },
+          {
+            "label": "Tapapiqueras junto al pabellón, fotografía de 2023",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_06.jpg",
+            "note": "Vista de contexto: la máquina junto al pabellón no debe confundirse con la otra pieza en primer plano."
+          },
+          {
+            "label": "Pedestal, disco y cuerpo suspendido vistos de cerca",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_28.jpg",
+            "note": "Fotografía del 2 de junio de 2023, enlazada al original."
+          },
+          {
+            "label": "Medidas y procedencia del ejemplar expuesto",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=25",
+            "note": "Estudio de Patricia Cerezo González, UPV. Contrastar las páginas 25–28; imágenes no republicadas."
           }
         ]
       }
@@ -2208,6 +2231,17 @@
       "locator": "Ortofoto de máxima actualidad del entorno del Alto Horno nº 2 consultada en esta iteración.",
       "note": "Contraste de recinto, calles, huellas próximas y orientación. La fecha de consulta no equivale a la fecha de vuelo.",
       "accessed": "2026-11-20"
+    },
+    {
+      "id": "ha-upv-tapapiqueras",
+      "title": "Estudio del tapapiqueras expuesto junto al Alto Horno",
+      "author": "Patricia Cerezo González · Universitat Politècnica de València",
+      "url": "https://riunet.upv.es/server/api/core/bitstreams/c246f44b-3313-4f19-a5c4-8df7cd000496/content#page=25",
+      "type": "documentación directa de la pieza",
+      "year": 2016,
+      "locator": "pp. 25–28; figs. 19, 21, 24 y 26.",
+      "note": "Identifica su procedencia y registra su silueta y medidas exteriores. No proporciona coordenadas ni orientación medidas.",
+      "accessed": "2026-12-18"
     }
   ],
   "timeline": [

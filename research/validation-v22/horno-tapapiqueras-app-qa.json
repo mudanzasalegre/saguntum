@@ -1,0 +1,104 @@
+[
+  {
+    "label": "atlas-progresivo",
+    "initial": {
+      "ready": true,
+      "mode": "orbit",
+      "selected": "horno",
+      "frameMs": 370,
+      "drawCalls": 272,
+      "triangles": 681501,
+      "stop": "horno-entorno",
+      "visit": {
+        "place": "horno",
+        "stop": "horno-entorno",
+        "mode": "current",
+        "section": false,
+        "interior": false,
+        "archFocus": null,
+        "inspection": false,
+        "waterCut": null,
+        "contextCut": null
+      },
+      "levels": {
+        "horno": "patrimonial"
+      }
+    },
+    "links": 4,
+    "decodedPhotos": 3,
+    "guideNote": true,
+    "webglLosses": 0,
+    "ok": true,
+    "reached": [
+      {
+        "id": "horno-acceso"
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "network": []
+  },
+  {
+    "label": "simulador",
+    "initial": {
+      "ready": true,
+      "mode": "orbit",
+      "selected": "horno",
+      "frameMs": 298,
+      "drawCalls": 257,
+      "triangles": 671195,
+      "stop": "horno-entorno",
+      "visit": {
+        "place": "horno",
+        "stop": "horno-entorno",
+        "mode": "current",
+        "section": false,
+        "interior": false,
+        "archFocus": null,
+        "inspection": false,
+        "waterCut": null,
+        "contextCut": null
+      },
+      "levels": {
+        "horno": "patrimonial"
+      }
+    },
+    "links": 4,
+    "decodedPhotos": 3,
+    "guideNote": true,
+    "webglLosses": 0,
+    "ok": true,
+    "reached": [
+      {
+        "id": "horno-acceso"
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "network": []
+  },
+  {
+    "label": "atlas-clasico",
+    "initial": {
+      "ready": true,
+      "mode": "3d",
+      "selected": "horno",
+      "renderer": "Three.js r180",
+      "stop": "horno-entorno",
+      "sectional": false
+    },
+    "links": 4,
+    "decodedPhotos": 3,
+    "guideNote": true,
+    "webglLosses": 0,
+    "ok": true,
+    "reached": [
+      {
+        "id": "horno-acceso"
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "network": []
+  }
+]
