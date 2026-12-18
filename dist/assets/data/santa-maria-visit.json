@@ -1720,6 +1720,20 @@
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/santa-maria/fotos/sagrari-cabecera-reidrac-2008.webp",
+            "width": 625,
+            "height": 940,
+            "kind": "documentary",
+            "dateLabel": "13 de diciembre de 2008",
+            "author": "reidrac",
+            "alt": "La cabecera de Santa María vista desde abajo, con contrafuertes y dos ventanales altos sobre el zócalo de sillares.",
+            "caption": "La toma de 2008 deja ver el cambio de aparejo en la base de la cabecera y el encuentro con los contrafuertes. No enseña el pavimento ni permite medir las cotas del muro.",
+            "url": "https://commons.wikimedia.org/wiki/File:Iglesia_arciprestal_de_Santa_Mar%C3%ADa_(Sagunto)_-_fachada.jpg",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Misma licencia que el original."
           }
         ],
         "archiveLinks": [
