@@ -538,12 +538,24 @@
             "p-tolva"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Al mirar de lado se distingue una banda naranja continua bajo la cinta, unas aberturas con travesaños por encima y el rodillo en el extremo que apunta al mar.",
+          "sourceIds": [
+            "p-foto-tolva-perfil",
+            "p-foto-tolva-bastidor"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "El recipiente, las costillas exteriores, las ruedas y el espacio libre bajo el bastidor.",
-      "modelNote": "Los pequeños mecanismos y espesores se interpretan; la maqueta no simula el funcionamiento de una máquina restaurada.",
+      "lookFor": "La banda naranja y los huecos que dejan ver los rodillos de la cinta, diferenciados de la tolva más alta.",
+      "modelNote": "La punta de la cinta recuperada se ajusta al contorno emergido que se ve en 2024 y 2025. El interior de la máquina y las medidas menores no están levantadas. No se simula su funcionamiento ni se afirma que siga operativo.",
       "sourceIds": [
-        "p-tolva"
+        "p-tolva",
+        "p-foto-tolva-perfil",
+        "p-foto-tolva-bastidor",
+        "p-icv-2024-pergolas",
+        "p-icv-2025-pergolas"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -626,13 +638,25 @@
             "p-foto-juegos"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En la estancia contigua aparecen un banco angular de hormigón claro y tres asientos redondeados, blanco, oscuro y amarillo. Desde el paseo se suceden las pérgolas, el juego, los asientos y el banco, junto al borde rocoso.",
+          "sourceIds": [
+            "p-foto-banco-juegos",
+            "p-icv-2024-pergolas",
+            "p-icv-2025-pergolas"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "La relación entre los juegos, el pavimento, el borde rocoso y la playa.",
-      "modelNote": "El equipo infantil es una aproximación visual. Las posiciones menores y el mobiliario no proceden de planos de fabricación.",
+      "lookFor": "Junto a la torre de redes, fíjate en el banco quebrado y los tres asientos de color, antes de la escollera.",
+      "modelNote": "El banco y los tres asientos se colocan al cotejar la foto municipal con dos vuelos del ICV. Sus perfiles, apoyos y alturas son aproximados. El equipo infantil sigue siendo una interpretación visual.",
       "sourceIds": [
         "p-apertura",
-        "p-foto-juegos"
+        "p-foto-juegos",
+        "p-foto-banco-juegos",
+        "p-icv-2024-pergolas",
+        "p-icv-2025-pergolas"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -684,6 +708,11 @@
             "label": "Juegos, arena y paseo al pie de las pérgolas",
             "url": "https://aytosagunto.es/media/54mnaokv/img_4510-c.jpg",
             "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Contexto del área de estancia."
+          },
+          {
+            "label": "Banco quebrado y asientos junto al área de juegos",
+            "url": "https://aytosagunto.es/media/iwoconwv/img_4508-c.jpg",
+            "note": "Ayuntamiento de Sagunto · galería de apertura · 19.07.2024. Hormigón claro y tres piezas de asiento, junto al borde de la escollera."
           }
         ]
       }
@@ -1304,6 +1333,16 @@
       "accessed": "2026-11-21"
     },
     {
+      "id": "p-foto-banco-juegos",
+      "title": "Banco quebrado de hormigón y tres asientos redondeados",
+      "author": "Ayuntamiento de Sagunto · galería de apertura",
+      "url": "https://aytosagunto.es/media/iwoconwv/img_4508-c.jpg",
+      "type": "fotografía de mobiliario exterior",
+      "locator": "Vista hacia tierra, con el banco en primer término y los tres asientos delante de la torre de juegos.",
+      "year": 2024,
+      "note": "La foto permite reconocer materiales, colores, quiebros y huecos bajo el asiento. La planta se contrasta con ICV 2024/25; no se han levantado alturas ni apoyos."
+    },
+    {
       "id": "p-foto-juegos",
       "title": "Torre de juego junto a la escollera",
       "author": "Ayuntamiento de Sagunto · galería de apertura",
@@ -1427,6 +1466,26 @@
       "locator": "Solicitud municipal 2118745C; Expte. 2/2025; candidato a unión de aceras al norte de la glorieta.",
       "year": 2025,
       "note": "Es una propuesta separada del itinerario en rampa dentro del Paseo del Pantalán. Información pública y adjudicación del suministro 2195743T no acreditan recepción, instalación ni disponibilidad actual."
+    },
+    {
+      "id": "p-foto-tolva-perfil",
+      "title": "La tolva y su cinta en vista lateral",
+      "author": "Ayuntamiento de Sagunto · galería de apertura",
+      "url": "https://aytosagunto.es/media/dzub0bxf/img_4474-c.jpg",
+      "type": "fotografía de la pieza instalada",
+      "locator": "19 de julio de 2024; no es un plano ni una comprobación de funcionamiento.",
+      "year": 2024,
+      "note": "Contraste de forma y acabado exterior de la máquina instalada como memoria industrial."
+    },
+    {
+      "id": "p-foto-tolva-bastidor",
+      "title": "Bastidor, rodillos y banda inferior de la cinta",
+      "author": "Ayuntamiento de Sagunto · galería de apertura",
+      "url": "https://aytosagunto.es/media/te1bkezc/img_4478-c.jpg",
+      "type": "fotografía de la pieza instalada",
+      "locator": "19 de julio de 2024; no es un plano ni una comprobación de funcionamiento.",
+      "year": 2024,
+      "note": "Contraste de forma y acabado exterior de la máquina instalada como memoria industrial."
     }
   ],
   "timeline": [

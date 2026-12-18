@@ -50,6 +50,10 @@ function strip(b,k,points,width,thickness=.12,tint=1){for(let i=1;i<points.lengt
 function rail(b,a,d,{kind='rail',height=1.1,pickets=false,spacing=1.6}={}){const av=new THREE.Vector3(...a),dv=new THREE.Vector3(...d),length=av.distanceTo(dv),count=Math.max(1,Math.ceil(length/spacing));for(let i=0;i<=count;i++){const p=av.clone().lerp(dv,i/count);b.box(kind,p.x,p.y+height/2,p.z,.055,height,.055);}for(const h of [height*.48,height])b.beam(kind,[a[0],a[1]+h,a[2]],[d[0],d[1]+h,d[2]],.045,.045);if(pickets){const n=Math.ceil(length/.24);for(let i=0;i<n;i++){const p=av.clone().lerp(dv,(i+.5)/n);b.box(kind,p.x,p.y+height*.49,p.z,.022,height*.95,.035);}}}
 function ladder(b,x,y,z,height,side='steel'){for(const sign of [-1,1])b.box(side,x+sign*.3,y+height/2,z,.055,height,.055);for(let h=.2;h<height;h+=.28)b.box(side,x,y+h,z,.65,.035,.035);}
 function wheel(b,x,y,z,r=.46,width=.26){b.tube('rubber',[x,y,z-width/2],[x,y,z+width/2],r,1,16);b.tube('steel',[x,y,z-width/2-.02],[x,y,z+width/2+.02],r*.38,1,12);}
+// The photographed arm of the preserved orange hopper is not the former
+// covered conveyor of the whole works. These dimensions read its visible
+// extent and profile, not a reconstruction of its hidden mechanism.
+const hopperArm={start:.4,end:-10.30,tipOffsetS:-.43};
 function hopper(b,s,y,c,{historic=false,conveyor=true}={}){
  const k=historic?'machine':'orange',P=(x,h,z)=>[s+x,y+h,c+z];
  // Fifty m³ is documented. These exterior dimensions are a photographic
@@ -63,7 +67,26 @@ function hopper(b,s,y,c,{historic=false,conveyor=true}={}){
  for(const z of [-2.5,2.5]){b.box(k,...P(0,1.25,z),6.7,.08,.7);rail(b,P(-3.3,1.29,z),P(3.3,1.29,z),{kind:k,height:1.0});}
  ladder(b,s+2.9,y+1.25,c+2.6,5.85,k);for(let h=3;h<7;h+=1.2){for(let j=0;j<10;j++){const a=j*Math.PI/9;const q=(j+1)*Math.PI/9;b.beam(k,P(2.9+Math.cos(a)*.47,h,2.6+Math.sin(a)*.47),P(2.9+Math.cos(q)*.47,h,2.6+Math.sin(q)*.47),.027);}}
  for(const z of[-2.2,2.2])for(const x of[-2.7,2.7]){for(const h of[1.1,4.8])for(const dx of[-.055,.055])b.tube('steel',P(x+dx,h,z-.13),P(x+dx,h,z+.13),.035,1,6);b.tube('steel',P(x,.48,z-.22),P(x,.48,z+.22),.10,1,12);}b.box(k,...P(.98,3.60,0),.13,.37,1.96);
- if(conveyor){const from=P(0,2.1,.4),to=P(0,4.2,-12.5);b.beam('rubber',from,to,1.05,.15);for(const x of [-.68,.68]){b.beam(k,P(x,1.85,.4),P(x,3.95,-12.5),.12);b.beam(k,P(x,2.45,.4),P(x,4.55,-12.5),.1);for(let j=0;j<13;j++){const z=.4-j,zz=z-1,yy=2.1+(.4-z)*2.1/12.9,yy2=yy+2.1/12.9;b.beam(k,P(x,yy-.25,z),P(x,yy2+.35,zz),.065);}}for(let j=0;j<18;j++){const z=.4-j*.72,yy=2.1+j*.72*2.1/12.9;b.tube('steel',P(-.55,yy+.02,z),P(.55,yy+.02,z),.08,.85,8);}}
+ if(conveyor){
+  const {start,end,tipOffsetS}=hopperArm;
+  const Q=(u,x,e)=>P(x+u*tipOffsetS,2.1+2.1*u+e,start+(end-start)*u);
+  b.beam('rubber',Q(0,0,.01),Q(.98,0,.01),1.05,.15);
+  for(const x of [-.68,.68]){
+   // Continuous deep orange lower web and open return bays above it:
+   // photographs 4474 and 4478, with interpreted rib spacing.
+   b.raw(k,quad(Q(0,x,-.53),Q(1,x,-.53),Q(1,x,-.14),Q(0,x,-.14)),1.02);
+   b.beam(k,Q(0,x,-.49),Q(1,x,-.49),.12,.13);
+   b.beam(k,Q(0,x,.32),Q(1,x,.32),.14,.11);
+   for(let j=0;j<11;j++){
+    const u=j/11;
+    b.beam(k,Q(u,x,-.20),Q(Math.min(1,u+.023),x,.32),.08,.105);
+    if(j%2===0)b.beam(k,Q(u+.035,x,-.18),Q((j+1)/11,x,.29),.058,.08);
+   }
+  }
+  for(let j=0;j<18;j++){const u=(j+.55)/19;b.tube('steel',Q(u,-.58,.025),Q(u,.58,.025),.067,.85,8);}
+  b.tube(k,Q(.979,-.73,.02),Q(.979,.73,.02),.155,1,16);
+  b.box(k,...Q(.93,.45,.43),.36,.40,.48);b.box(k,...Q(.95,.58,.48),.17,.23,.26);
+ }
 }
 function palm(b,s,y,c,seed){const h=5.5+rand(seed)*1.8;b.cylinder('wood',s,y+h/2,c,.15,.25,h,.83,10);for(let j=0;j<Math.ceil(h/.27);j++)b.cylinder('wood',s,y+j*.27,c,.2,.22,.045,1.1,8);for(let i=0;i<11;i++){const a=i*TAU/11+.4*rand(seed),len=2.2+rand(seed+i)*1.0,dx=Math.cos(a),dz=Math.sin(a);const points=[[s,y+h,c],[s+dx*len*.48,y+h+.75,c+dz*len*.48],[s+dx*len,y+h-.3,c+dz*len]];for(let j=1;j<points.length;j++){b.beam('leaf',points[j-1],points[j],.1,.10,.9+rand(i)*.2);const p=points[j-1],q=points[j],nx=-dz*.42,nz=dx*.42;b.raw('leaf',[...p,q[0]+nx,q[1],q[2]+nz,...q,...p,...q,q[0]-nx,q[1],q[2]-nz],.9+rand(i)*.2);}}
  for(const sign of [-1,1])b.beam('wood',[s+sign*.85,y,c],[s,y+2.1,c],.07);}
@@ -197,6 +220,45 @@ function paintedCycle(b,route){
   }
  }
 }
+// The photographed bench beside the play zone is a zigzag of light
+// faceted concrete, not one of the repeated wooden promenade benches.
+const playBenchAxis=[[227.3,-8.05],[228.65,-7.55],[231.05,-8.83],[234.40,-7.65],[235.65,-8.11]];
+const playBenchSeats=[[221.45,-7.70,'white'],[222.55,-6.18,'dark'],[224.00,-7.91,'yellow']];
+function benchOutline(points,width){
+ return points.map(([s,c],i)=>{
+  const a=points[Math.max(0,i-1)],d=points[Math.min(points.length-1,i+1)],ds=d[0]-a[0],dc=d[1]-a[1],len=Math.hypot(ds,dc);
+  const x=-dc/len*width/2,z=ds/len*width/2;
+  return [[s+x,c+z],[s-x,c-z]];
+ });
+}
+function playBench(b){
+ const top=benchOutline(playBenchAxis,.78),foot=benchOutline(playBenchAxis,.34),y=paseoFloor(playBenchAxis[0][0]);
+ // One continuous upper surface over three tapered bodies. The photograph
+ // shows daylight under the joins, but does not measure their cross-section.
+ const prism=(top,bottom,yt,yb)=>{const a=top.map(([x,c])=>[x,yt,c]),d=bottom.map(([x,c])=>[x,yb,c]);
+  for(let i=1;i<a.length/2;i++){
+   const j=2*i,k=j-2,u=j+1,v=k+1;
+   b.raw('edge',quad(a[k],a[j],a[u],a[v]),1.06);
+   b.raw('edge',quad(d[k],d[v],d[u],d[j]),.89);
+   b.raw('edge',quad(a[k],d[k],d[j],a[j]),.96);
+   b.raw('edge',quad(a[v],a[u],d[u],d[v]),.96);
+  }
+  b.raw('edge',quad(a[0],a[1],d[1],d[0]),.94);
+  b.raw('edge',quad(a.at(-2),d.at(-2),d.at(-1),a.at(-1)),.94);
+ };
+ prism(top.flat(),benchOutline(playBenchAxis,.69).flat(),y+.47,y+.36);
+ for(const i of [1,2,3]){
+  const [[s,c],[xs,xc]]=top[i],[[ds,dc],[us,uc]]=foot[i],x=(s+xs)/2,z=(c+xc)/2;
+  const [a,d]=[playBenchAxis[i-1],playBenchAxis[i+1]],l=Math.hypot(d[0]-a[0],d[1]-a[1]),ss=(d[0]-a[0])/l,cc=(d[1]-a[1])/l;
+  const band=(s,c,t,u,r)=>[[s-ss*r,c-cc*r],[t-ss*r,u-cc*r],[s+ss*r,c+cc*r],[t+ss*r,u+cc*r]];
+  prism(band(s,c,xs,xc,.76),band(x+(ds-x)*.81,z+(dc-z)*.81,x+(us-x)*.81,z+(uc-z)*.81,.38),y+.363,y+.015);
+ }
+}
+function sculpturalSeat(b,kind,s,y,c,lean){
+ const profile=[[0,0],[.32,0],[.49,.12],[.59,.45],[.52,.82],[.39,1.02],[.34,.98],[.46,.79],[.51,.46],[.40,.22],[.18,.16],[0,.16]].map(q=>new THREE.Vector2(...q));
+ const g=new THREE.LatheGeometry(profile,22),matrix=new THREE.Matrix4().compose(new THREE.Vector3(s,y,c),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),lean),new THREE.Vector3(1,1,1));
+ b.add(kind,g,matrix);g.dispose();
+}
 function promenade({heightAt,project,site,data,f,resources}){
  const current=new Batch(resources),historic=new Batch(resources),floor=paseoFloor,cc=paseoCentre;
  // Clear right-hand circulation lane, raised public promenade, initial ramp
@@ -214,7 +276,7 @@ function promenade({heightAt,project,site,data,f,resources}){
  roofTrace.forEach((section,i)=>{current.tag('pergola-'+(i+1),'construccion');pergola(current,section,i);});
  // Neutral interpretation panels: historical photographs are not embedded.
  current.tag('interpretacion','memoria');for(const s of [48,170,316]){const c=cc(s)-10.4;current.box('steel',s,floor(s)+1.15,c,.16,2.3,2.4);current.box('aged',s+.1,floor(s)+1.2,c,.035,1.5,2.0);}
- current.tag('estancia','espacios');for(let s=-15;s<360;s+=24){const c=cc(s)-10.5;current.box('edge',s,floor(s)+.18,c,3.8,.36,1.2);current.box('soil',s,floor(s)+.38,c,3.45,.06,1);current.tag('vegetacion','entorno');palm(current,s,floor(s)+.4,c,Math.floor(s));current.tag('estancia','espacios');bench(current,s+7,floor(s),c-.25);}
+ current.tag('estancia','espacios');for(let s=-15;s<360;s+=24){const c=cc(s)-10.5;current.box('edge',s,floor(s)+.18,c,3.8,.36,1.2);current.box('soil',s,floor(s)+.38,c,3.45,.06,1);current.tag('vegetacion','entorno');palm(current,s,floor(s)+.4,c,Math.floor(s));current.tag('estancia','espacios');if(s!==225)bench(current,s+7,floor(s),c-.25);}
  current.tag('iluminacion','espacios');for(let s=-30;s<458;s+=22){const c=cc(s)+2.9,y=floor(s);current.box('rust',s,y+3.5,c,.14,7,.14);current.box('rust',s-.65,y+6.68,c,1.45,.09,.13);current.box('white',s-1.15,y+6.60,c,.6,.04,.16);current.cylinder('dark',s+10,y+1.6,cc(s)-11.5,.055,.055,3.2,1,8);current.cylinder('white',s+10,y+3.2,cc(s)-11.5,.13,.13,.28,1,10);}
  // Hopper position is an OSM feature, not a convenient free placement.
  current.tag('tolva','memoria');const hp=f.local(project(...(site.hopperCoordinate??[-.2079099,39.6531477])));current.box('rock',hp.s,floor(hp.s)+.03,hp.c,8.0,.06,6.1);hopper(current,hp.s,floor(hp.s)+.05,hp.c);
@@ -256,11 +318,9 @@ function promenade({heightAt,project,site,data,f,resources}){
  // Low sea-facing bleachers beside the promenade, as documented in its programme.
  current.tag('graderio','espacios');for(let i=0;i<4;i++){const y=5.6-i*.42,z=cc(8)-11.8-i*.75;current.box('edge',8,(1.1+y)/2,z,15,y-1.1,.77);current.box('wood',8,y+.035,z+.12,14.4,.07,.48);}
  // Rounded seats observed in the inauguration photographs of the timber lookout.
- current.tag('asientos-mirador','espacios');for(const [i,[s,c,kind]] of lookoutSeats.entries()){
-  const y=floor(s)+.007,profile=[[0,0],[.32,0],[.49,.12],[.59,.45],[.52,.82],[.39,1.02],[.34,.98],[.46,.79],[.51,.46],[.40,.22],[.18,.16],[0,.16]].map(q=>new THREE.Vector2(...q));
-  const g=new THREE.LatheGeometry(profile,22),matrix=new THREE.Matrix4().compose(new THREE.Vector3(s,y,c),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),i%3===0?-.11:.14),new THREE.Vector3(1,1,1));
-  current.add(kind,g,matrix);g.dispose();
- }
+ current.tag('asientos-mirador','espacios');for(const [i,[s,c,kind]] of lookoutSeats.entries())sculpturalSeat(current,kind,s,floor(s)+.007,c,i%3===0?-.11:.14);
+ current.tag('banco-juegos','espacios');playBench(current);
+ current.tag('asientos-juegos','espacios');for(const [i,[s,c,kind]] of playBenchSeats.entries())sculpturalSeat(current,kind,s,floor(s),c,i===1?-.10:.12);
  current.tag('bancos-mirador','espacios');for(const [s,c,yaw] of lookoutBenches)lookoutBench(current,s,floor(s)+.007,c,yaw);
  // Bicycle arrows and physical drainage on the lower public lane.
  current.tag('carril','entorno');for(const x of[-100,80,260,410]){const y=x<340?2.65:2.65+(x-340)/103*(floor(443)-2.65),z=10.2-(x+136)/570*1.5;for(const sign of[-1,1]){const c=z+sign*.75;current.box('white',x,y+.022,c,1.2,.018,.08);current.raw('white',[x+sign*.9,y+.032,c,x+sign*.3,y+.032,c-.30,x+sign*.3,y+.032,c+.30]);}}
@@ -301,7 +361,7 @@ function attachVisit(made,f,resources,guide={}){
   ['acceso','Rampa, escalinata y memoria',[-74,3.7,-4],[-46,30,-52],[-134,-17,-16,14,1.1,7.1],'entorno',['acceso','accesibilidad','interpretacion'],['current']],
   ['pergolas','Lamas de madera y hormigón',[160,11.1,centre(160)-3],[-32,22,-46],[121,212,-15,6,5.3,17],'construccion',['pergola-3','pergola-4','pergola-5'],['current']],
   ['tolva','La tolva recuperada',[hp.s,9.1,hp.c],[-20,5.2,-21],[hp.s-5,hp.s+5,hp.c-13.3,hp.c+3.4,5.5,13],'memoria',['tolva'],['current']],
-  ['juegos','Estancia y juegos junto al mar',[jp.s,8.2,jp.c],[-26,14,-29],[jp.s-15,jp.s+15,-14,3,5.5,11.2],'espacios',['juegos','estancia'],['current']],
+  ['juegos','Estancia y juegos junto al mar',[jp.s,8.2,jp.c],[-26,14,-29],[jp.s-15,Math.max(jp.s+15,237.4),-14,3,5.5,11.2],'espacios',['juegos','estancia','banco-juegos','asientos-juegos'],['current']],
   ['carril','Dos recorridos a distinta altura',[336,5,7],[35,23,37],[297,389,-4,15,1.5,13],'entorno',['carril','carril-stop','talud','cerramiento'],['current']],
   ['mirador','El mirador a +8,80 m',[439,8,-7],[46,27,-52],[402,470,-17,11,2.3,11],'entorno',['mirador','asientos-mirador','bancos-mirador'],['current']],
   ['escollera','El paseo y la orilla',[156,4.4,-17],[-27,18,-36],[132,183,-27,3,0,11],'entorno',['escollera','escalera-mar'],['current']],
@@ -336,7 +396,17 @@ function attachVisit(made,f,resources,guide={}){
     group:g,registration:'icv-2024-2025-axis-photo-cross-section-interpreted',slats
    });
   });
-  feature('tolva','Tolva recuperada','machinery',hp.s-3.6,hp.s+3.6,hp.c-3.3,hp.c+3.3,'current',5.6);feature('juegos','Área de juegos','play',jp.s-10,jp.s+11,jp.c-3.5,jp.c+3.5,'current',5.6);feature('tablero','Tablero histórico','historicDeck',0,480,-3.6,3.6,'historical',5.78);feature('cinta','Cinta cubierta','conveyor',0,480,-2.85,-.45,'historical',6.8);
+  feature('tolva','Tolva recuperada','machinery',hp.s-3.6,hp.s+3.6,hp.c-3.3,hp.c+3.3,'current',5.6,{
+   visibleConveyor:{tip:f.geo(hp.s+hopperArm.tipOffsetS,hp.c+hopperArm.end),outreachM:-hopperArm.end,
+    registration:'icv-2024-2025-and-inauguration-photographs',operating:false}
+  });feature('juegos','Área de juegos','play',jp.s-10,jp.s+11,jp.c-3.5,jp.c+3.5,'current',5.6);{
+   const outline=benchOutline(playBenchAxis,.78),ring=[...outline.map(q=>q[0]),...outline.map(q=>q[1]).reverse()];
+   const cross=ring.map(q=>q[1]),along=ring.map(q=>q[0]);
+   feature('banco-juegos','Banco quebrado de hormigón','activity',Math.min(...along),Math.max(...along),Math.min(...cross),Math.max(...cross),'current',5.6,{
+    coordinates:ring.map(([s,c])=>f.geo(s,c)),
+    registration:'icv-2024-2025-and-opening-photo',geometryDetail:'interpreted-height-and-bevel'
+   });
+  }feature('tablero','Tablero histórico','historicDeck',0,480,-3.6,3.6,'historical',5.78);feature('cinta','Cinta cubierta','conveyor',0,480,-2.85,-.45,'historical',6.8);
  }else{
   feature('tablero-1','Tablero retirado · cuatro vigas','historicDeck',480,1170,-3.6,3.6,'historical',5.78);feature('tablero-2','Tablero retirado · ocho vigas','historicDeck',1170,1320,-7.105,7.105,'historical',5.78);feature('plataforma','Plataforma conservada','platform',1320,1592,-8.6,11.4,'both',5.78);feature('cinta','Cinta cubierta','conveyor',480,1260,-2.85,-.45,'historical',6.8);feature('transferencias','Transferencias','machinery',1260,1295,-4,6.1,'historical',8.35);feature('cargador','Cargador móvil','machinery',1429,1440,-6,29,'historical',18);feature('pasarela','Pasarela a duques de alba','footbridge',1592,1652,6.5,8.3,'historical',5.8);for(const x of[1466,1491,1516,1541,1566])feature('tolva-'+x,'Tolva histórica','machinery',x-3.4,x+3.4,-2,4.8,'historical',5.8);
  }
