@@ -1533,7 +1533,12 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  const ciudadelaTelegraphWestJoint={vertex:[-.282072,39.6762629],incoming:null,outgoing:null};
  // Two turns of one continuous tapial face to the south of the ditch.
  // The location guards keep the adjoining stone wall and mixed joins out.
- const dosMayoOuterJoints=[[-.28243,39.6764494]].map(vertex=>({vertex,incoming:null,outgoing:null}));
+ const dosMayoOuterJoints=[
+  {vertex:[-.28243,39.6764494],maxFootStep:.48},
+  // The straight facing continues through the intermediate turn. Its two
+  // modeled toes differ in height: join only above the higher existing foot.
+  {vertex:[-.2825553,39.6764718],maxFootStep:1.18,component:'dos-mayo-empalme-106'}
+ ].map(joint=>({...joint,incoming:null,outgoing:null}));
  const ciudadelaDitchOuterJoints=[[-.2822434,39.6763732],[-.2822021,39.6763688]]
   .map(vertex=>({vertex,incoming:null,outgoing:null}));
  // Photo-backed continuous face half way up the northern kink.
@@ -1758,13 +1763,13 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   const turn=i.dx*o.dz-i.dz*o.dx,side=turn>0?0:1,foot=Math.max(i.h.base,o.h.base);
   const [i0,it]=i.corners[side],[o0,ot]=o.corners[side],width=Math.hypot(it[0]-ot[0],it[2]-ot[2]);
   if(Math.abs(turn)<.22||width<.32||width>.65||Math.abs(i.h.top-o.h.top)>.035||
-   Math.abs(i.h.base-o.h.base)>.48||Math.min(it[1],ot[1])-foot<1)continue;
+   Math.abs(i.h.base-o.h.base)>joint.maxFootStep||Math.min(it[1],ot[1])-foot<1)continue;
   const trim=(a,b)=>{const t=(foot-a[1])/(b[1]-a[1]);return[a[0]+(b[0]-a[0])*t,foot,a[2]+(b[2]-a[2])*t];};
   const ia=trim(i0,it),oa=trim(o0,ot),base=[i.q.x,foot,i.q.z],centre=[i.q.x,(i.h.top+o.h.top)/2,i.q.z],v=[];
   const cross=(it[0]-centre[0])*(ot[2]-centre[2])-(it[2]-centre[2])*(ot[0]-centre[0]);
   if(cross>0){v.push(...centre,...ot,...it,...base,...ia,...oa);quad(v,ia,it,ot,oa);}
   else{v.push(...centre,...it,...ot,...base,...oa,...ia);quad(v,oa,ot,it,ia);}
-  batch.raw(keyFor(i.region,'dos-mayo-juntas-menores-sur','unknown','stone'),v,(i.tint+o.tint)/2);
+  batch.raw(keyFor(i.region,joint.component||'dos-mayo-juntas-menores-sur','unknown','stone'),v,(i.tint+o.tint)/2);
   (qa.dosMayoOuterJoints??=[]).push({coordinate:joint.vertex,centre,base,limits:[it,ot],outerFeet:[ia,oa],width,triangleCount:v.length/9});
  }
  // This physically continuous turn is emitted as two straight spans
