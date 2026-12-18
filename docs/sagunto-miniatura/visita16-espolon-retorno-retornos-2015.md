@@ -25,3 +25,17 @@ En Atlas se consultó la malla de terreno. En Simulador se lanzaron rayos sólo 
 La [foto exterior de ernesto56](https://s2.wklcdn.com/image_23/719504/61482230/40924055.700x525.jpg), publicada con su [ruta de noviembre de 2020](https://es.wikiloc.com/rutas-senderismo/sagunto-alrededores-del-castillo-61482222), es otro encuadre del extremo occidental. Se distinguen el cuerpo redondeado, el quiebro del paño y el terreno escalonado en primer término. La [foto 98 de Ricardo](https://castillosricsol.es/wp-content/uploads/2022/03/sagunto-98.jpg) muestra mejor la unión de las caras y el apoyo claro: no es otra imagen de la misma toma. No consta una fecha individual de captura ni se ha restituido la posición de ninguna cámara. La vista del [lienzo meridional de la misma ruta](https://s1.wklcdn.com/image_23/719504/61482232/40924057.700x525.jpg) muestra una cresta rocosa más al este, bajo el paño claro en dirección a la Ciudadela. No se trasladan sus estratos al pie del Espolón.
 
 No se abre un camino ni se atribuye el contacto con el muro a roca, fábrica o relleno donde la sombra lo oculta. La [tabla de puntos](visita16-espolon-retorno-retornos-2015.csv) conserva las coordenadas y distingue los retornos del control C del MDT. Cotas ortométricas, ETRS89 / UTM 30N. Fuentes: [nube del ICV de 2015, tesela 732-4396](https://descargas.icv.gva.es/dcd/03_mde/01_lidar/2015_PVAL_0005/01_Nube/01_25830_05_CP_03_IRG_13_LAZ/030101_2015PVAL0005_25830_CP_IRG_732-4396.laz), MDT ICV de 1 m hoja 0668 y [ortofoto PNOA 2024](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities), PNOA / ICV / IGN / SCNE, CC BY 4.0. Recorte y anotación propios; las fotos se enlazan, no se incorporan al modelo.
+
+## Comprobación con otro vuelo: 2009
+
+Se repitió la búsqueda en la [nube original ICV 2009 de la misma tesela](https://descargas.icv.gva.es/dcd/03_mde/01_lidar/2009_CVAL_0005/01_Nube/01_25830_04_RA_00_SAC_13_LAZ/030101_2009CVAL0005_25830_RA_SAC_732-4396.laz). Para cada posición de la tabla de 2015 se buscó el retorno más próximo clasificado como suelo (clase 2), con radio horizontal de 1,50 m, y se contó como compatible si la diferencia de altitud era de hasta 0,75 m. Las tolerancias son de comparación, no de levantamiento. Ambas nubes se leyeron en ETRS89 / UTM 30N y cotas ortométricas.
+
+| Grupo de 2015 | Posiciones con suelo compatible en 2009 | Diferencia mediana 2009 − 2015 entre las compatibles |
+| --- | ---: | ---: |
+| Ladera exterior | 12 de 12 | −0,14 m |
+| Banda baja próxima al control C | 9 de 9 (8 de 9 con radio de 1 m) | −0,22 m |
+| Borde alto | 0 de 7 | — |
+
+Las nueve posiciones de la banda baja comparten **cinco retornos más próximos distintos** en 2009: no son nueve mediciones independientes. En C, el vecino de suelo da **152,06 m a 0,73 m** y otro, **152,44 m a 0,84 m**, frente a la celda de **152,50 m** del MDT de 2015. Los dos vuelos respaldan una franja baja localizada, no un hoyo aislado ni una rebaja de toda la ladera. En seis de las siete posiciones altas sí aparecen retornos compatibles en 2009 con etiqueta **6** (edificación en la clasificación LAZ), que no se cuentan como suelo ni demuestran por sí solos si son roca o fábrica. No se asigna esa cota al terreno.
+
+Para un nuevo ensayo conviene mantener fijos el borde alto, el apoyo del muro y la senda, y medir si un recorte continuo mejora la banda baja al activar el relieve patrimonial en ambos visores. El contraste de los vuelos no verifica una modificación del modelo. La geometría, los pasos y el Site siguen como estaban.
