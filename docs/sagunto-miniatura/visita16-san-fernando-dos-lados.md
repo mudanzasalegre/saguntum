@@ -45,3 +45,16 @@ El [expediente de restauración de la zona de acceso y oeste de San Fernando](ht
 
 También está catalogado el [proyecto de intervención arqueológica de 2019](https://catalogos.cultura.gob.es/opac/permalink/1@oai_albadoc_com_albala7_32390), **PI 1649-2**: la ficha describe dos volúmenes y planos, pero no ofrece adjuntos en línea. Para resolver el interior de B, interesa localizar en PI 1143 o PI 1649-2 una sección que coincida con el rectángulo de la ortofoto (E 733196 / N 4395299, EPSG:25830), y contrastarla con una imagen o un documento posterior a la obra. No se modifica la cubierta, la rasante, los accesos ni el Site.
 
+## La escalera de piedra que sí documenta la memoria de 2013
+
+Se consultaron la memoria `000179A3.PDF` y los cinco PDF de planos del [expediente de Almena y Moliner](https://catalogos.cultura.gob.es/opac/permalink/1@oai_albadoc_com_albala7_4749). La cartela y la memoria están fechadas en **noviembre de 2013**, aunque el catálogo agrupa el expediente entre 2015 y 2017.
+
+| Documento | Qué permite distinguir |
+| --- | --- |
+| Memoria pp. 36–38 (PDF pp. 37–39), figs. 2.A.12–16 | La pared exterior quiebra donde el zócalo de mampostería apoya en un saliente de roca. Por la cara interior, al aire libre, las fotos enseñan peldaños de piedra junto al quiebro, en el lienzo que flanquea la subida a Ciudadela. La escalera sirve al adarve y no es la propia rampa. |
+| `X01311P0002X.pdf`, hojas 0.02 y 1.2.1 (PDF pp. 2 y 6) | La intervención sitúa ese lienzo en su **sector 2**, al oeste de San Fernando, separado del sector 1 junto al acceso de la plaza de Armas. La planta de estado previo dibuja el quiebro, los apoyos y las llamadas a cuatro secciones. |
+| `X01311P0002X.pdf`, hoja 2.2.2 (PDF p. 7), y `X01311P0003X.pdf`, hoja 1.2.3 (PDF p. 1) | El alzado interior localiza el tramo de peldaños en el quiebro; las cuatro secciones distinguen el suelo interior del apoyo exterior sobre roca. El rayado de colores del alzado marca patologías: no son los colores del muro. Las cotas del plano no se trasladan al terreno digital sin un punto de referencia común. |
+| Memoria pp. 52 y 54–55 (PDF pp. 53 y 55–56), y `X01311P0005X.pdf`, hoja 6.2.1 (PDF p. 4) | La obra proyectaba investigar el arranque de la escalera, desmontar y recolocar sus peldaños, y tratar por separado la rampa y el drenaje. No es un plano de lo que quedó tras la obra. |
+
+Es una **escalera real**, distinta de la que aparece en las láminas de andamiaje. Ninguna de las hojas revisadas ofrece un corte que vincule estos peldaños con el rectángulo de la cubierta B. Tampoco se utiliza la escalera amortizada del sector 1, que está en la plaza de Armas, para completar San Fernando. El siguiente contraste es registrar la planta del sector 2 con la ortofoto actual y buscar una foto posterior al desmontaje de obra desde la cara interior. Hasta entonces se conserva el modelo, cerrado bajo B, sin añadir accesos ni tocar el Site.
+
