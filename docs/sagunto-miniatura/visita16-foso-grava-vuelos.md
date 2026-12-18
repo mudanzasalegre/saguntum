@@ -9,3 +9,5 @@ La [sección del modelo y los retornos de suelo de ICV 2015](./visita16-foso-gra
 La dirección de trabajo es conservar el nivel alto y recuperar el contacto de la senda con la franja baja, contrastando los encuentros de ambos extremos. La abertura que aparece en las fotografías sigue sin cotas suficientes. En esta revisión documental no se modifica la geometría, ni se abre o habilita un acceso.
 
 **Fuentes:** [PNOA histórico del IGN](https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities), PNOA2015, PNOA2018 y PNOA2024; [ICV 2025, ortofoto de 15 cm](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion). Créditos IGN/PNOA/SCNE e ICV, CC BY 4.0. Ventana de origen E 733072–733140 / N 4395348–4395418, ETRS89 huso 30. El recorte rotado utiliza muestras a la misma escala de presentación; no aumenta la resolución nativa.
+
+**Contraste con dos vuelos LiDAR:** [ecos de terreno en el recodo y su prolongación al este](visita16-foso-grava-giro-ecos.md).
