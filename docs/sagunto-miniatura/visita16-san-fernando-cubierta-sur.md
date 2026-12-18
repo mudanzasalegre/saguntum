@@ -1,5 +1,7 @@
 # San Fernando · La cubierta al pie del baluarte occidental
 
+> **Dimensión actual en la maqueta:** la primera versión descrita abajo tenía 10,7 m. El [ajuste posterior del contorno](visita16-san-fernando-cubierta-contorno.md) la deja en unos 8,3 m, sin cambiar la cota. Véase también el [acabado de la cara sur](visita16-san-fernando-cubierta-pretil-sur.md).
+
 ![Antes y después de la cubierta desde arriba y a pie](visita16-san-fernando-cubierta-sur-visores.webp)
 
 Al este del cuerpo de la puerta verde se distingue desde arriba una cubierta rectangular de **unos 10,7 × 3,1 m en la planta de la maqueta**, con cuatro paños oscuros y un marco claro. En el modelo anterior los paños parecían cuatro placas pequeñas y su resalte era bajo. Se conserva la huella y se reproduce la lectura de un marco continuo con cuatro paños de aspecto acristalado. Se modela el **exterior cerrado**: no se añade una escalera, no se afirma qué protege y no se convierte esta pieza ni la puerta verde en una entrada.

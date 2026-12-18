@@ -74,12 +74,11 @@ function shell(batch,key,bottom,top,tint,topSkin=true,innerFinish=null){
   batch.raw(key,vertices,tint);
   if(innerFinish)innerFinish(batch,key,inner.map(i=>corners[i]),tint);
 }
-function gateFinish(datum){
+function gateFinish(datum,{step=.43,thin=.026,contrast=.88,first=-Infinity,last=Infinity}={}){
  // Photographs show fine horizontal lines in the pale repaired face
  // on the plaza side. Subdivide the existing two triangles without
  // introducing relief, and leave the lintel and masonry below intact.
  return (batch,key,face,tint)=>{
-  const step=.43,thin=.026;
   function cut(poly,y,above){
    const out=[];
    for(let j=0;j<poly.length;j++){
@@ -98,10 +97,10 @@ function gateFinish(datum){
     if(positions.length)batch.raw(key,positions,shade);
    }
    let start=lo;
-   for(let k=Math.floor((lo-datum)/step);datum+k*step<hi;k++){
+   for(let k=Math.max(first,Math.floor((lo-datum)/step));k<=last&&datum+k*step<hi;k++){
     const a=Math.max(lo,datum+k*step),b=Math.min(hi,datum+k*step+thin);
     if(b<=a)continue;
-    strip(start,a,tint);strip(a,b,tint*.88);start=b;
+    strip(start,a,tint);strip(a,b,tint*contrast);start=b;
    }
    strip(start,hi,tint);
   }
@@ -641,7 +640,10 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   const [a,b,c,d,e,f,g,h]=[...basePoints,...rings(bearingY)];
   // Burchell 097/102: pale board-finished south face, rubble on the
   // path side. Keep the overall ring and close its top, without an interior.
-  batch.raw(key(cover,'east-render','modern'),[a,b,f,a,f,e].flat(),1.095);
+  // Two faint horizontal traces read on the exposed pale south face.
+  // Use tint only; never cut the fascia or change the support geometry.
+  gateFinish(bearingY-.22,{step:.22,thin:.017,contrast:.90,first:-1,last:0})(
+    batch,key(cover,'san-fernando-cover-render','modern'),[a,b,f,a,f,e],1.095);
   batch.raw(surround,[e,f,g,e,g,h,a,d,c,a,c,b,b,c,g,b,g,f,c,d,h,c,h,g,d,a,e,d,e,h].flat(),.94);
   // In the 2017 and 2025 photos a shadow line separates the bearing walls
   // from the thin edge. Recess an opaque backing, not a visible interior.
