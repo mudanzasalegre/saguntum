@@ -410,9 +410,18 @@
           "confidence": "documented"
         },
         {
-          "text": "El Museo Militar del acceso es de los años veinte del siglo XX, pese a su apariencia clásica.",
+          "text": "El Museo Histórico-Militar se levantó en 1925 para mostrar los materiales de las excavaciones del Foro. Su pórtico de aspecto clásico pertenece a ese edificio, que cubre parte de la basílica romana.",
           "sourceIds": [
-            "arse-obras-2019"
+            "arse-obras-2019",
+            "museo-militar-hernandez-2017"
+          ],
+          "confidence": "documented"
+        },
+        {
+          "text": "Detrás del pórtico está la nave. Llueca distingue de ella la casa del conserje y las dependencias, que se apoyaron en restos de la capilla y del pabellón del gobernador. Su descripción no data cada tramo hoy visible.",
+          "sourceIds": [
+            "museo-militar-llueca-1984",
+            "museo-militar-hernandez-2017"
           ],
           "confidence": "documented"
         },
@@ -444,7 +453,9 @@
         "bivaldi-jh4-387",
         "castillo-museo-militar-mike-2014",
         "castillo-museo-militar-anexo-mike-2014",
-        "castillo-museo-militar-friso-archivo-1925"
+        "castillo-museo-militar-friso-archivo-1925",
+        "museo-militar-llueca-1984",
+        "museo-militar-hernandez-2017"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -456,6 +467,18 @@
         "variant": "phototheque-v1",
         "constructiveStudy": "./assets/visitas/castle/modelos/puente-levadizo-archivo.html",
         "photos": [
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/castle/fotos/museo-militar-capas-edificio.webp",
+            "width": 1400,
+            "height": 850,
+            "dateLabel": "Lectura histórica del edificio",
+            "author": "Saguntum · Atlas vivo",
+            "url": "https://www.man.es/man/dam/jcr%3A2af29bca-7dbf-405c-8896-b59669f1a389/man-bol-2017-35-257.pdf#page=8",
+            "alt": "Tres notas diferencian pórtico y nave del museo de 1925, sus anexos con muros reaprovechados y la basílica romana cubierta en parte por el edificio.",
+            "caption": "El pórtico de 1925 no es romano. Los muros reaprovechados de los anexos y las subestructuras romanas son capas distintas. Es una lectura documental, no una planta ni un corte.",
+            "adaptation": "Lámina propia. La postal y los estudios originales se enlazan, sin reutilizar las imágenes."
+          },
           {
             "kind": "diagram",
             "src": "./assets/visitas/castle/fotos/museo-militar-basas-visores.webp",
@@ -692,6 +715,16 @@
             "label": "Por dentro del pórtico · postal de la primera mitad del siglo XX",
             "url": "https://www.man.es/man/en/dam/jcr%3A2af29bca-7dbf-405c-8896-b59669f1a389/man-bol-2017-35-257.pdf#page=2",
             "note": "Emilia Hernández Hervás, Boletín del Museo Arqueológico Nacional 35 (2017), p. 2429, fig. 1. Se ven las rejas en el muro y las piezas arqueológicas que se exhibían en el pórtico. No es el montaje actual ni la sala interior."
+          },
+          {
+            "label": "La nave y los anexos junto a la capilla y al pabellón del gobernador",
+            "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=5",
+            "note": "Llueca, Arse 19 (1984), p. 432: diferencia el edificio de 1925 de sus dependencias y describe el reaprovechamiento de muros."
+          },
+          {
+            "label": "La parte de la basílica que cubre el edificio de 1925",
+            "url": "https://www.man.es/man/dam/jcr%3A2af29bca-7dbf-405c-8896-b59669f1a389/man-bol-2017-35-257.pdf#page=8",
+            "note": "Emilia Hernández, Boletín del Museo Arqueológico Nacional 35, p. 2435. La publicación sitúa la superposición pero no levanta una sección del contacto."
           },
           {
             "label": "Ver la reja del costado oeste desde el suelo",
@@ -8161,6 +8194,28 @@
       "locator": "El Museo Histórico-Militar de Sagunto, 12 de marzo de 2014; imagen en blanco y negro del pórtico",
       "note": "El pie sitúa la vista en 1925. La línea de letras y el motivo central se distinguen en el friso. No se calcan ni se trasladan al estado contemporáneo. La publicación no identifica al autor ni una licencia de reutilización.",
       "accessed": "2026-12-13"
+    },
+    {
+      "id": "museo-militar-llueca-1984",
+      "title": "El museo arqueológico de Sagunto",
+      "author": "Emilio Llueca Úbeda",
+      "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2018/09/254_36_El_museo_arqueologico_de_Sagunto_19.pdf#page=5",
+      "type": "historia del edificio",
+      "year": 1984,
+      "accessed": "2026-12-18",
+      "locator": "Arse 19, pp. 431–432 (pp. 4–5 del PDF).",
+      "note": "Describe el pórtico y la nave rectangular del edificio de 1925, y distingue sus dependencias adosadas con restos de fábrica anterior."
+    },
+    {
+      "id": "museo-militar-hernandez-2017",
+      "title": "El Museo Arqueológico de Sagunto (Valencia)",
+      "author": "Emilia Hernández Hervás",
+      "url": "https://www.man.es/man/dam/jcr%3A2af29bca-7dbf-405c-8896-b59669f1a389/man-bol-2017-35-257.pdf#page=8",
+      "type": "documentación del museo",
+      "year": 2017,
+      "accessed": "2026-12-18",
+      "locator": "Boletín del Museo Arqueológico Nacional 35, pp. 2428–2436; pp. 2429 y 2435 (pp. 2 y 8 del PDF).",
+      "note": "La postal de la fig. 1 documenta el pórtico del museo. El texto explica que el edificio cubre parte de la basílica; distingue la sede del Teatro levantada en 1952."
     },
     {
       "id": "san-fernando-partal-idolo",
