@@ -1141,7 +1141,7 @@ class CastleBatch{
   const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.castleSurfaceUv,v=new THREE.Vector3(),normal=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(matrix);
   for(let i=0;i<p.count;i++){
    v.fromBufferAttribute(p,i).applyMatrix4(matrix);normal.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();
-   out.p.push(v.x,v.y,v.z);out.n.push(normal.x,normal.y,normal.z);out.c.push(tint,tint,tint);
+   out.p.push(v.x,v.y,v.z);out.n.push(normal.x,normal.y,normal.z);const t=Array.isArray(tint)?tint[i]:tint;out.c.push(t,t,t);
    const ax=Math.abs(normal.x),ay=Math.abs(normal.y),az=Math.abs(normal.z),scale=CASTLE_TEXTURE_METRES[castleTextureFamily(key.split('|')[3])]||[5,4];
    if(uv)out.uv.push(uv.getX(i),uv.getY(i));
    else out.uv.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale[0],(ay>ax&&ay>az?v.z:v.y)/scale[1]);
@@ -1233,7 +1233,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
   }
   return outside;
  }
- function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false,espolonSeam=null,joinEndpoint=null,battered=null,plainCoping=false,crestShift=null,outerShoulder=null,dosMayoNorthSkin=0,dosMayoNorthUpper=false,wallSpan=null,edgeJoints=null,topWidth=null,wallPlainSpan=null}={}){
+ function wall(line,{height=4.2,thickness=1.8,period='unknown',component='lienzos',seed=1,perimeter=false,regionId=null,gateCuts=true,coursed=false,fabric=null,crown=null,arcStart=0,broken=false,topCap=null,dosMayoFinish=0,dosMayoCrown=null,dosMayoOuterTone=0,estTapiaSide=0,conejeraCourseSide=0,conejeraQuoinSide=0,conejeraQuoinAtEnd=false,espolonSeam=null,joinEndpoint=null,battered=null,plainCoping=false,crestShift=null,outerShoulder=null,dosMayoNorthSkin=0,dosMayoNorthUpper=false,wallSpan=null,edgeJoints=null,topWidth=null,wallPlainSpan=null}={}){
   for(let k=0;k<line.length-1;k++){
    const a=line[k],b=line[k+1],dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);if(length<.07)continue;
    const nx=-dz/length,nz=dx/length,n=Math.max(1,Math.ceil(length/1.8)),yaw=-Math.atan2(dz,dx);
@@ -1351,12 +1351,30 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
       qa.conejeraCornice.segments++;qa.conejeraCornice.lengthM+=segmentLength;
      }else quad(v,A,B,C,D);
     };
-    addFace(1,p(pa,ha,1,false),p(pb,hb,1,false),p(pb,hb,1,true),p(pa,ha,1,true));
-    addFace(-1,p(pb,hb,-1,false),p(pa,ha,-1,false),p(pa,ha,-1,true),p(pb,hb,-1,true));
+    const outerToneSpans=[];
+    const face=(side,A,B,C,D)=>{
+     const from=v.length;addFace(side,A,B,C,D);
+     if(side===dosMayoOuterTone&&v.length-from===18)outerToneSpans.push([from,v.length]);
+    };
+    face(1,p(pa,ha,1,false),p(pb,hb,1,false),p(pb,hb,1,true),p(pa,ha,1,true));
+    face(-1,p(pb,hb,-1,false),p(pa,ha,-1,false),p(pa,ha,-1,true),p(pb,hb,-1,true));
     quad(v,p(pa,ha,-1,true),p(pa,ha,1,true),p(pb,hb,1,true),p(pb,hb,-1,true));
     quad(v,p(pa,ha,-1,false),p(pa,ha,1,false),p(pa,ha,1,true),p(pa,ha,-1,true));
     quad(v,p(pb,hb,1,false),p(pb,hb,-1,false),p(pb,hb,-1,true),p(pb,hb,1,true));
-    batch.raw(key,v,.91+noise(seed+j+k*17)*.16);
+    if(outerToneSpans.length&&dosMayoCrown){
+     // Carry the existing stone across the light band. A soft transition in
+     // tone, not a second plate or an attribution of construction phase.
+     const clamp01=x=>Math.max(0,Math.min(1,x)),ease=x=>{const y=clamp01(x);return y*y*(3-2*y);};
+     const tint=new Array(v.length/3).fill(faceTint),[lo,hi]=dosMayoCrown;
+     for(const [from,to] of outerToneSpans)for(let q=from;q<to;q+=3){
+      const t=clamp01(((v[q]-a.x)*dx+(v[q+2]-a.z)*dz)/(length*length));
+      const u=clamp01((t-ta)/(tb-ta)),base=ha.base+(hb.base-ha.base)*u,top=ha.top+(hb.top-ha.top)*u;
+      const station=lo+(hi-lo)*t,band=ease((station-15.44)/1.8)*ease((28.92-station)/1.8);
+      const vertical=ease(((v[q+1]-base)/Math.max(.1,top-base)-.27)/.57);
+      tint[q/3]=faceTint*(1+.29*band*vertical);
+     }
+     batch.raw(key,v,tint);
+    }else batch.raw(key,v,faceTint);
     if(dosMayoCrown&&dosMayoFinish)appendDosMayoUpperBlocks(batch,keyFor(region,'dos-mayo-merlones-sur',period,PALER_DOS_MAYO_TAPIA),dosMayoCrown,ta,tb,pa,pb,ha,hb,nx,nz,dosMayoFinish,thickness);
     if(coursed&&j%2===0&&height>2.5){
      const base=Math.max(heightAt(cx+nx*thickness*.51,cz+nz*thickness*.51),heightAt(cx-nx*thickness*.51,cz-nz*thickness*.51));
@@ -1622,6 +1640,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
    ...(centreShape??{}),
    ...(visitorNotch??{}),
    ...(ciudadelaLowerNotch(outline[i],outline[i+1],a,b,thickness,northRim?null:crown,ciudadelaLowerJoints)??{}),
+   dosMayoOuterTone:southFace&&dosMayoCrownChain(outline[i],outline[i+1])?.[0]>=15.4?-inward:0,
    dosMayoFinish:isDosMayoPaleFinish(outline[i],outline[i+1])?inward:0,dosMayoCrown:dosMayoCrownChain(outline[i],outline[i+1]),estTapiaSide:isEstudiantesTapiaEdge(outline[i],outline[i+1])?-inward:0,conejeraCourseSide:conejeraCourseEdge(outline[i],outline[i+1])?-inward:0,
    conejeraQuoinSide:conejeraQuoinEdge(outline[i],outline[i+1])?-inward:0,conejeraQuoinAtEnd:samePoint(outline[i+1],CONEJERA_QUOIN_EDGE[1])});
   perimeterArc+=Math.hypot(v.x-u.x,v.z-u.z);
