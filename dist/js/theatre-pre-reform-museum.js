@@ -41,6 +41,40 @@ function roofShape(roof,court){
  const hole=new T.Path();hole.moveTo(court[0][0],-court[0][1]);court.slice(1).forEach(([x,z])=>hole.lineTo(x,-z));hole.closePath();p.holes.push(hole);
  return p;
 }
+// The 1982–86 ICV orthophoto and two Sept. 1988 flight lines show
+// a dark transverse band west of the patio. A surface reading only:
+// it assigns no rise, recess, waterproofing, or boundary of materials.
+export const LEGACY_MUSEUM_ROOF_BAND=Object.freeze({from:.38,to:.37,width:.30,shade:.69});
+function finishRoofBand(flat,roof){
+ const {from,to,width,shade}=LEGACY_MUSEUM_ROOF_BAND;
+ const along=(a,b,t)=>a.map((v,k)=>T.MathUtils.lerp(v,b[k],t));
+ const a=along(roof[0],roof[1],from),b=along(roof[3],roof[2],to);
+ const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),half=width/2;
+ const dist=(p)=>((p[0]-a[0])*dz-(p[2]-a[1])*dx)/len;
+ const clip=(poly,level,side)=>{
+  const result=[];
+  for(let i=0;i<poly.length;i++){
+   const p=poly[i],q=poly[(i+1)%poly.length],d=dist(p)-level,e=dist(q)-level;
+   if(d*side>=0)result.push(p);
+   if(d*e<0)result.push(along(p,q,d/(d-e)));
+  }
+  return result;
+ };
+ // Split the flat mesh already triangulated around the hole. This keeps
+ // the original surface, winding, connected patio perimeter and UV frame.
+ const pos=[],rgb=[],src=flat.attributes.position,indices=flat.index;
+ const read=i=>[src.getX(i),src.getY(i),src.getZ(i)];
+ const add=(p,v)=>{for(let i=1;i<p.length-1;i++){pos.push(...p[0],...p[i],...p[i+1]);rgb.push(v,v,v,v,v,v,v,v,v);}};
+ for(let k=0;k<indices.count;k+=3){
+  const p=[read(indices.getX(k)),read(indices.getX(k+1)),read(indices.getX(k+2))];
+  add(clip(p,-half,-1),1);add(clip(clip(p,-half,1),half,-1),shade);add(clip(p,half,1),1);
+ }
+ const surface=new T.BufferGeometry();
+ surface.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+ surface.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
+ surface.setAttribute('uv',new T.BufferAttribute(new Float32Array(pos.length/3*2),2));surface.computeVertexNormals();
+ flat.dispose();return surface;
+}
 function newFace(){return {p:[],uv:[]};}
 function add(face,a,b,c,d,uv=[[0,0],[1,0],[1,1],[0,1]]){
  face.p.push(...a,...b,...c,...a,...c,...d);
@@ -379,7 +413,7 @@ export function createPreReformTheatreMuseum(){
  const roofMap=museumRoofMap();
  // The 1988 RTVE flyover distinguishes this muted pink roof from the stone walls.
  // It does not establish a measured colour or a roofing material.
- const tile=new T.MeshStandardMaterial({color:roofMap?'#f4cfc5':'#c29b90',map:roofMap,bumpMap:roofMap,bumpScale:.011,roughness:1,side:T.DoubleSide});
+ const tile=new T.MeshStandardMaterial({color:roofMap?'#f4cfc5':'#c29b90',map:roofMap,bumpMap:roofMap,bumpScale:.011,roughness:1,side:T.DoubleSide,vertexColors:true});
  if(roofMap)tile.addEventListener('dispose',()=>roofMap.dispose());
  const map=stoneMap(),foundationMap=stoneMap(true);
  const wall=new T.MeshStandardMaterial({color:map?'#e7dccc':'#b8ad96',map,bumpMap:map,bumpScale:.020,roughness:1,side:T.DoubleSide});
@@ -426,7 +460,8 @@ export function createPreReformTheatreMuseum(){
   gateTone:new T.MeshStandardMaterial({color:'#948d7e',roughness:.98,side:T.DoubleSide}),
   courtGlass:new T.MeshStandardMaterial({color:'#4e5651',roughness:.62,metalness:.12,side:T.DoubleSide}),
   courtFrame:new T.MeshStandardMaterial({color:'#6e7167',roughness:.82,side:T.DoubleSide})};
- const cap=new T.ShapeGeometry(roofShape(roof,court));cap.rotateX(-Math.PI/2);cap.translate(0,hi,0);
+ const flat=new T.ShapeGeometry(roofShape(roof,court));flat.rotateX(-Math.PI/2);flat.translate(0,hi,0);
+ const cap=finishRoofBand(flat,roof);
  // Set the UV axes along the long roof edge. The paving is an interpretation
  // of the photographed grid, not a reconstruction of individually measured tiles.
  const rp=cap.attributes.position,ruv=cap.attributes.uv;
