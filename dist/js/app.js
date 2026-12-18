@@ -30,7 +30,7 @@ import {drawRegionalMap} from './map.js';
 import {drawHistoricMap} from './historic-map.js';
 import {catalog,byId,tourOrder,normalize} from './catalog.js';
 import {atlasArea,orderAtlasPlaces} from './atlas-order.js';
-import {loadAtlasVisitRegistry} from './territory-heritage-catalog.js';
+import {documentData,loadAtlasVisitRegistry} from './territory-heritage-catalog.js';
 import {atlasRegisteredScenes} from './territory-heritage-registry.js';
 const registeredScenes=atlasRegisteredScenes();
 import {registerCoastHeritage,createCoastHeritage,coastEvidence,coastShape,coastMeshOptions,inCoastBounds,coastalPeriods,applyCoastContextRoads} from './coast.js';
@@ -39,7 +39,7 @@ import {registerLandscapes,createLandscapeHeritage,landscapeEvidence,landscapeRe
 import {createLandscapeWaterMask,createLandscapeEnvironment} from './landscape-environment.js';
 import {registerPortHeritage,createPortHeritage,industrialEvidence,portShape,portMeshOptions,inPortBounds} from './port.js';
 import {REFECTORIO_STOP,refectorioMark,refectorioMarkView} from './castle-refectorio-view.js';
-import {createCastleVisit,createMonumentVisit,castlePeriodLabel} from './castle-panel.js';
+import {createCastleVisit,createMonumentVisit,castlePeriodLabel,renderStopPhotoCollection} from './castle-panel.js';
 import {drawCastleMap} from './castle-map.js';
 import {drawTheatreMap} from './theatre-map.js';
 import {drawSantaMariaMap} from './santa-maria-map.js';
@@ -642,8 +642,27 @@ function selectLandscapeFocus(id){
  registeredScenes.select(selected,id);observationLink(id);
  landscapeFocus=id||null;mapFocus=landscapeFocus;closeView=false;$('close-view').textContent='Vista cercana';$('close-view').setAttribute('aria-pressed','false');landscapePanel();castlePanel();resize();fly(selected);refreshMap();updateStatus();
 }
+let marjalPhotoStop='';
+function refreshMarjalPhoto(stop){
+ let host=$('marjal-stop-photos');
+ if(!host&&!stop)return;
+ if(!host){
+  host=document.createElement('div');host.id='marjal-stop-photos';host.hidden=true;
+  $('landscape-note').after(host);
+ }
+ if(marjalPhotoStop===stop)return;
+ marjalPhotoStop=stop;host.replaceChildren();host.hidden=true;
+ if(!stop)return;
+ documentData('marjal-visit').then(guide=>{
+  if(marjalPhotoStop!==stop)return;
+  const gallery=guide.stops.find(s=>s.id===stop)?.gallery;
+  if(gallery?.variant!=='phototheque-v1')return;
+  host.innerHTML=renderStopPhotoCollection(gallery);
+  host.hidden=!host.firstElementChild;
+ }).catch(()=>{if(marjalPhotoStop===stop)marjalPhotoStop='';});
+}
 function landscapePanel(){
- const c=byId[selected],site=landscapeSite(),observations=!!(c?.landscape||c?.scene&&!guidedIds.includes(c.id)&&c.observationPoints.length);$('landscape-panel').hidden=!observations;document.body.classList.toggle('landscape-mode',observations);if(!observations)return;
+ const c=byId[selected],site=landscapeSite(),observations=!!(c?.landscape||c?.scene&&!guidedIds.includes(c.id)&&c.observationPoints.length);$('landscape-panel').hidden=!observations;document.body.classList.toggle('landscape-mode',observations);refreshMarjalPhoto(c?.id==='marjal-moros'?landscapeFocus||'':'');if(!observations)return;
  const list=c.observationPoints||[];$('landscape-focuses').innerHTML=`<button data-landscape-focus="" aria-pressed="${!landscapeFocus}">Conjunto</button>${list.map((p,i)=>`<button data-landscape-focus="${p.id}" aria-pressed="${p.id===landscapeFocus}"><span>${i+1}</span> ${escapeHtml(p.label)}</button>`).join('')}`;
  $('landscape-focuses').querySelectorAll('button').forEach(b=>b.onclick=()=>selectLandscapeFocus(b.dataset.landscapeFocus));
  const note=site?.focuses[landscapeFocus]?.note||list.find(p=>p.id===landscapeFocus)?.note;

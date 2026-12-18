@@ -1,0 +1,179 @@
+{
+  "regions": [],
+  "stops": [
+    {
+      "id": "estany",
+      "title": "L’Estany y su observatorio",
+      "coordinate": [
+        -0.2568743,
+        39.6189302
+      ],
+      "intro": "Emplazamiento cartográfico; carpintería y alturas menores aproximadas."
+    },
+    {
+      "id": "pasarela",
+      "title": "Pasarela · a baja altura",
+      "coordinate": [
+        -0.2536308,
+        39.6243337
+      ],
+      "intro": "La curva del saladar tiene listones bajos de madera en las fotos de campo. La visita virtual no confirma el estado ni la apertura de la pasarela."
+    },
+    {
+      "id": "saladar",
+      "title": "El saladar",
+      "coordinate": [
+        -0.25375,
+        39.62395
+      ],
+      "intro": "Comunidades tolerantes a la sal; distribución vegetal ilustrativa."
+    },
+    {
+      "id": "senillar",
+      "title": "Observatori del Senillar",
+      "coordinate": [
+        -0.2562384,
+        39.6265731
+      ],
+      "intro": "Atalaya de madera con escalera lateral y cubierta a dos aguas. Las alturas y las medidas menores son aproximadas."
+    },
+    {
+      "id": "panoramica",
+      "title": "Mirador panorámico",
+      "coordinate": [
+        -0.2612527727272727,
+        39.629402872727276
+      ],
+      "intro": "Espacio cartografiado para leer la relación entre lagunas, carrizal y costa."
+    },
+    {
+      "id": "fotges",
+      "title": "Observatori de les Fotges",
+      "coordinate": [
+        -0.2574107,
+        39.6312177
+      ],
+      "intro": "Caseta de observación de madera con cubierta de un faldón, entrada lateral en el frente y pantallas de cañizo. Las alturas y el reparto interior son aproximados."
+    },
+    {
+      "id": "era",
+      "title": "Observatori de l’Era",
+      "coordinate": [
+        -0.2662962,
+        39.624475
+      ],
+      "intro": "Caseta elevada de madera junto a la explanada, con cubierta de un faldón, ranuras para observar aves y escalera frontal. Alturas aproximadas."
+    },
+    {
+      "id": "ceacv",
+      "title": "Alqueria dels Frares",
+      "coordinate": [
+        -0.2664267,
+        39.6325262
+      ],
+      "intro": "Sede del CEACV. Patio abierto con galería en dos alas y cuatro vanos en el frente interior NE; cubierta de dos aguas en la crujía SE, con aleros aproximados.",
+      "gallery": {
+        "variant": "phototheque-v1",
+        "photos": [
+          {
+            "kind": "documentary",
+            "src": "./assets/visitas/marjal/fotos/alqueria-patio-icv-2025.webp",
+            "width": 720,
+            "height": 828,
+            "alt": "Vista cenital de la Alqueria dels Frares, con el patio entre las cubiertas y el jardín a su alrededor.",
+            "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
+            "dateLabel": "Ortofoto de 2025",
+            "caption": "Desde arriba se distingue el patio abierto entre las crujías, la teja de las cubiertas y el jardín de la entrada.",
+            "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
+            "license": "CC BY",
+            "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
+            "adaptation": "Recorte y compresión WebP del servicio ICV; orientación norte arriba."
+          }
+        ],
+        "archiveLinks": [
+          {
+            "label": "Patio, porche y cubiertas vistos en oblicuo · publicada en 2022",
+            "url": "https://static.eldiario.es/clip/e62e7168-f48e-4666-8bd0-78cf53f56fed_16-9-aspect-ratio_default_0.jpg",
+            "note": "Imagen publicada por elDiario.es. Desde esta vista se reconocen la galería en L y el ala alta."
+          },
+          {
+            "label": "La Alqueria dels Frares en blanco y negro · El terme de Sagunt",
+            "url": "https://aytosagunto.es/media/m4ydmhw2/terme06gausa.pdf#page=12",
+            "note": "Foto superior de Eva Vela y Marc Ferri, página impresa 91. Publicación de 2005; fecha de toma no confirmada. La foto inferior corresponde a la Alqueria de l’Advocat."
+          },
+          {
+            "label": "La entrada, el pozo y las plantas del centro · guía del CEACV",
+            "url": "https://mediambient.gva.es/documents/20550103/91057945/Gu%C3%ADa%2Bde%2Brecursos%2Bdel%2BCEACV/dd051f58-1d7e-47e4-8973-de972ed532ca?version=1.1#page=5",
+            "note": "Fotos y esquema de distribución, páginas 5–6. El plano orienta sobre las estancias; no es un levantamiento."
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Generalitat Valenciana · paneles interpretativos y plano de la Marjal dels Moros",
+      "url": "https://mediambient.gva.es/documents/20550103/169924854/POSTERS%2BMARJAL%2BDELS%2BMOROS.pdf/80a6c3a4-8363-4c1d-a37d-5395c4c927ec?t=1599818503737"
+    },
+    {
+      "label": "Turisme Comunitat Valenciana · Marjal dels Moros",
+      "url": "https://www.comunitatvalenciana.com/es/valencia/sagunt-sagunto/espacios-naturales/marjal-dels-moros"
+    },
+    {
+      "label": "MITECO · ZEC Marjal dels Moros y hábitats",
+      "url": "https://iepnb.gob.es/areas-tematicas/espacios-protegidos/ES0000148_LIC_ZEC/marjal-dels-moros"
+    },
+    {
+      "label": "Generalitat Valenciana · microrreserva Marjal dels Moros-A",
+      "url": "https://mediambient.gva.es/documents/91061501/174991043/Marjal%2Bdels%2BMoros-A.pdf/fab8cf08-7096-bcad-8ca2-0a0e1fc89870?t=1657783758282"
+    },
+    {
+      "label": "Puçol Turismo · humedal y fotografía de la pasarela del saladar",
+      "url": "https://pucolturismo.es/es/lugares-de-interes/marjal-dels-moros"
+    },
+    {
+      "label": "ICV · ortofotografía de 2025 y trazado visible de la pasarela",
+      "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion"
+    },
+    {
+      "label": "Mil y una rutas · galería de campo del tramo del saladar (04/01/2023)",
+      "url": "https://milyunarutas.com/marjal-dels-moros-valencia"
+    },
+    {
+      "label": "Wikiloc · fotografía de campo del Senillar, torre y acceso (2022)",
+      "url": "https://es.wikiloc.com/rutas-senderismo/marjal-dels-moros-120233278"
+    },
+    {
+      "label": "Wikiloc · contraste del soporte y del panel del Senillar (2024)",
+      "url": "https://es.wikiloc.com/rutas-mountain-bike/a-la-marjal-dels-moros-desde-la-via-churra-por-la-orilla-de-las-playas-y-vuelta-por-la-via-augusta-165803845"
+    },
+    {
+      "label": "Wikiloc · cabina de les Fotges y cañizos (febrero de 2025)",
+      "url": "https://es.wikiloc.com/rutas-mountain-bike/08-02-25-nules-playa-xilxes-pto-sagunto-a-la-marjal-paramis-en-observatorios-pucol-ruta-verano-azul-200812229"
+    },
+    {
+      "label": "Wikiloc · otro frente de les Fotges (agosto de 2025)",
+      "url": "https://es.wikiloc.com/rutas-senderismo/observatori-de-lestany-mirador-marjal-dels-moros-y-observatori-de-lera-desde-playa-de-puzol-229074799"
+    },
+    {
+      "label": "Generalitat Valenciana · guía del CEACV: Alqueria dels Frares, patio y distribución (pp. 5–6)",
+      "url": "https://mediambient.gva.es/documents/20550103/91057945/Gu%C3%ADa%2Bde%2Brecursos%2Bdel%2BCEACV/dd051f58-1d7e-47e4-8973-de972ed532ca?version=1.1#page=5"
+    },
+    {
+      "label": "elDiario.es · vista aérea oblicua del patio y la galería de la Alqueria (enero de 2022)",
+      "url": "https://www.eldiario.es/comunitat-valenciana/medio_ambiente/educacion-ambiental-transicion-mundo-sostenible-justo_1_8672692.html"
+    },
+    {
+      "label": "VAERSA · itinerarios del CEACV y variación de recorridos",
+      "url": "https://www.vaersa.com/cas/eventos/rutas-guiadas-a-la-marjal-dels-moros/"
+    },
+    {
+      "label": "Fotografía de campo, 2013 · tipología de observatorio y pasarela de madera",
+      "url": "https://vamosdexcursion.blogspot.com/2013/11/la-marjal-dels-moros.html"
+    },
+    {
+      "label": "OpenStreetMap · cartografía de caminos, lagunas y observatorios",
+      "url": "https://www.openstreetmap.org/relation/1188416"
+    }
+  ]
+}

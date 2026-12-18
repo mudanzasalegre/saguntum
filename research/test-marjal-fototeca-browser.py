@@ -1,0 +1,43 @@
+import sys
+from playwright.sync_api import sync_playwright,expect
+base=sys.argv[1].rstrip('/')+'/'
+with sync_playwright() as p:
+ browser=p.webkit.launch()
+ for mode,path,mobile,host in [
+   ('Atlas clásico plano','?vista=plano#marjal-moros/ceacv',False,'#marjal-stop-photos'),
+   ('Atlas progresivo plano','?vista=plano&atlas3d=progresivo#marjal-moros/ceacv',False,'#sim-theatre-photos'),
+   ('Simulador plano','?vista=plano#simulador/marjal-moros/ceacv',False,'#sim-theatre-photos'),
+   ('Atlas móvil ligero','?vista=ligera#marjal-moros/ceacv',True,'main')]:
+  ctx=browser.new_context(**(p.devices['iPhone 13 Mini'] if mobile else {'viewport':{'width':1360,'height':920}})); page=ctx.new_page()
+  errors=[]; broken=[]; fetches=[]
+  page.on('pageerror',lambda e:errors.append(str(e)));page.on('response',lambda r:broken.append((r.status,r.url)) if r.status>=400 else None);page.on('request',lambda r:fetches.append(r.url))
+  page.goto(base+path,wait_until='domcontentloaded',timeout=20000)
+  if mobile:
+   # Explicitly stay in the lightweight renderer and switch to its image plan.
+   button=page.get_by_role('button',name='Ver el plano',exact=True)
+   button.click(timeout=20000)
+  collection=page.locator(host+' details.visit-photo-collection')
+  expect(collection).to_be_visible(timeout=20000)
+  collection.locator('summary').click(); picture=collection.locator('img')
+  expect(picture).to_have_attribute('alt','Vista cenital de la Alqueria dels Frares, con el patio entre las cubiertas y el jardín a su alrededor.')
+  page.wait_for_function("img=>img.complete&&img.naturalWidth===720&&img.naturalHeight===828",arg=picture.element_handle(),timeout=10000)
+  expect(collection.get_by_role('link',name='CC BY',exact=True)).to_be_visible()
+  expect(collection.get_by_role('link',name='La Alqueria dels Frares en blanco y negro · El terme de Sagunt',exact=True)).to_be_visible()
+  assert all(url.startswith(base) for url in fetches),fetches
+  if mobile:
+   select=page.locator('main select').first;select.select_option('era')
+  elif mode.startswith('Atlas clásico'):
+   page.locator('[data-landscape-focus="era"]').click()
+  else:
+   page.locator('#sim-stop').select_option('era')
+  expect(collection).to_have_count(0,timeout=10000)
+  if mobile:select.select_option('ceacv')
+  elif mode.startswith('Atlas clásico'):page.locator('[data-landscape-focus="ceacv"]').click()
+  else:page.locator('#sim-stop').select_option('ceacv')
+  expect(collection).to_have_count(1,timeout=10000)
+  assert len([u for u in fetches if u.endswith('/assets/data/marjal-visit.json')])==1,fetches
+  assert not errors,errors
+  assert not broken,broken
+  print(mode,': galería, licencia, archivo y cambio CEACV→l’Era→CEACV OK, 0 JS/HTTP',flush=True)
+  ctx.close()
+ browser.close()
