@@ -168,6 +168,9 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     const d=Math.min(1,Math.max(0,(s-at[16])/1.9));
     return mix(raw,y-crownAboveDeck,d*d*(3-2*d));
   }
+  const adarveFoot=24.36,adarveHead=26.58,adarveInner=2.775,adarveEdge=3.80;
+  const adarveFinish=28.98;
+  let adarveDeck=null;
   function buildBay(u,v,index,part,component,profile,wallWidth,slots){
     const mid=(u+v)/2, span=v-u, inPortal=mid>g0&&mid<g1;
     let d0=profile?deck(mid):deck(u), d1=profile?d0:deck(v);
@@ -263,6 +266,10 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     // The cordon and cap in photographs turn with the outer face; the adarve
     // between this coping and the steps is physically behind the parapet.
     const curb=s=>top(s)+.15;
+    if(part===0&&u<=adarveHead&&adarveHead<=v){
+      // Use the same straight facet as the wall coping, not a second height.
+      adarveDeck=mix(curb(u),curb(v),(adarveHead-u)/span);
+    }
     slab(curtain,key(component,'worn-ashlar'),u,v,-.21,wallWidth+.025,top,curb,.88,{profileOffset});
     const sillHeight=slots ? .67 : .47, parapetDepth=slots ? .82 : .72;
     const crownHeight=slots ? 1.58 : 1.05;
@@ -338,6 +345,51 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
       buildBay(cuts[n-1],cuts[n],n,i,comp,i>=3&&i<=10,width,slots);
     }
   }
+  // Existing stone flight at the quiebro of the first curtain segment.
+  // IPCE sheet 1.2.1, aligned against ICV 2025, fixes this part of the wall.
+  // The documented height change and existing terrain bound an illustrative
+  // profile. Do not mix it with the lower green-door flight or cover.
+  const adarve='san-fernando-escalera-adarve';
+  const foot=adarveFoot, crestU=adarveHead, upperEnd=adarveFinish;
+  const inner=adarveInner, edge=adarveEdge;
+  const rampFoot=datum(foot,edge+.28);
+  // Let the first tread clear the adjoining graded surface without changing
+  // the existing route. Keep the top tied to the measured model coping.
+  const toeGrade=Math.max(datum(foot+.16,inner+.37),datum(foot+.16,edge-.15));
+  const crest=adarveDeck??(rampFoot+1.32);
+  const stairBase=Math.min(crest-.94,Math.max(151.47,rampFoot+.02,toeGrade-.065));
+  const rise=Math.max(.94,Math.min(1.67,crest-stairBase));
+  const tops=[.167,.333,.523,.674,.848,1].map(f=>rise*f);
+  const ends=[foot,24.72,25.09,25.47,25.81,26.24,crestU];
+  const stepTints=[.91,.96,.93,1.01,.92,.99];
+  const face=key(adarve,'east-masonry');
+  const railKey=key(adarve,'shelter-grey','modern');
+  for(let n=0;n<tops.length;n++){
+    const u=ends[n],v=ends[n+1], top=stairBase+tops[n];
+    const front=edge+([0,.025,-.025,.018,-.015,0][n]);
+    const bury=(s,o,x,z)=>Math.min(top-.09,heightAt(x,z)-.16);
+    slab(curtain,face,u,v,inner,front,bury,top-.10,.94+(n%3)*.035,{topSkin:false});
+    slab(curtain,key(adarve,n<3?'blue-limestone':'worn-ashlar'),u,v,inner,front,top-.10,top,stepTints[n]);
+  }
+  const adarveLanding=stairBase+rise;
+  slab(curtain,face,crestU,upperEnd,inner,edge,
+    (s,o,x,z)=>Math.min(adarveLanding-.12,heightAt(x,z)-.16),adarveLanding-.09,.94,{topSkin:false});
+  slab(curtain,key(adarve,'worn-ashlar'),crestU,upperEnd,inner,edge,adarveLanding-.09,adarveLanding,.97);
+  const railV=edge-.075;
+  const posts=[[foot+.16,stairBase+tops[0]],[ends[3]+.16,stairBase+tops[3]],
+    [crestU+.10,adarveLanding],[upperEnd-.075,adarveLanding]];
+  for(let i=0;i<posts.length;i++){
+    const [u,h]=posts[i],p=position(curtain,u,railV,h-.016);
+    segmentBeam(THREE,batch,railKey,p,[p[0],h+.89,p[2]],.039,1.02);
+    if(i===0)continue;
+    const [a,y]=posts[i-1];
+    for(const level of [.46,.89])
+      segmentBeam(THREE,batch,railKey,position(curtain,a,railV,y+level),position(curtain,u,railV,h+level),level>.8?.039:.026,1.02);
+  }
+  report.adarveStair={start:foot,end:upperEnd,base:stairBase,landing:adarveLanding,
+    treads:tops.length,guardPosts:posts.length,coping:adarveDeck,
+    copingGap:adarveDeck===null?null:adarveLanding-adarveDeck,accessible:false,approximate:true};
+
   // The five diagonal traces in the western arm agree in the ICV 2025
   // true orthophoto and PNOA 2015/2024. The interior line is registered in
   // metres then normalized to the local scene axis; widths and recess floor
@@ -690,3 +742,4 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
   qa.sanFernandoWest=report;
   return report;
 }
+

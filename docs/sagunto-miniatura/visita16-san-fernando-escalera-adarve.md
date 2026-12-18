@@ -1,0 +1,9 @@
+# San Fernando · Escalera exterior al adarve
+
+![Comparación desde el mismo encuadre del Atlas 3D compatible](visita16-san-fernando-escalera-adarve-visores.webp)
+
+La [memoria de Almena y Moliner, noviembre de 2013](https://catalogos.cultura.gob.es/opac/permalink/1@oai_albadoc_com_albala7_4749) muestra peldaños de piedra en la cara interior del lienzo occidental, en las figuras 2.A.12–16. El [encaje con la ortofoto ICV 2025 y los planos](visita16-san-fernando-dos-lados.md#situación-de-los-peldaños-respecto-a-la-cubierta) separa ese conjunto de la cubierta B por unos 53 metros en planta. La [panorámica de jmfperez59, enero de 2024](https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgICNtJv7-wE&heading=154&pitch=-20&fov=75) confirma el tramo corto hacia un rellano, el murete bajo y la barandilla clara. No se han incorporado las imágenes de la panorámica al modelo.
+
+Se representan seis huellas de piedra de tonos grises y ocres, la barandilla y el rellano. El número total, los límites y las alturas exactas son interpretativos: la perspectiva no muestra todo el arranque y el plano no tiene una referencia de cota moderna. La escalera no es la de la reja ni está bajo la cubierta. Su inclusión no acredita que se pueda subir hoy ni añade un acceso al recorrido.
+
+La primera versión enterraba el borde del peldaño inicial entre tres y nueve centímetros en el firme **modelado**. La variante final deja unos 15–21 cm visibles en los dos puntos de comprobación y conserva la unión superior con la coronación existente, ambas caras a unos 153,31 m en la maqueta. No son mediciones de obra. No cambian los 44 lotes anteriores de San Fernando en el ensayo geométrico, ni el eje del camino, la rasante, la reja o la cubierta. El comparativo oculta sólo las cuatro mallas nuevas para mostrar el mismo encuadre sin la escalera.
