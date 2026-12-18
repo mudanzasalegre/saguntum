@@ -74,7 +74,7 @@ const MATERIALS={
  brick:{color:'#b47461',roughness:.97,map:'brick'},tiles:{color:'#b78d63',roughness:.95,map:'tiles'},
  cartouche:{color:'#ad9783',roughness:.97},plaster:{color:'#dfdcd0',roughness:.97},paving:{color:'#bcb8ab',roughness:.98,map:'floor'},
  wood:{color:'#73523e',roughness:.9},metal:{color:'#4c4a42',roughness:.63,metalness:.5},
- bronze:{color:'#928268',roughness:.72,metalness:.55},brass:{color:'#b1a16b',roughness:.70,metalness:.46},gold:{color:'#b59b62',roughness:.76,metalness:.20},blue:{color:'#527785',roughness:.5},
+ bronze:{color:'#928268',roughness:.72,metalness:.55},esferaReloj:{color:'#dde1dc',roughness:.82},marcasReloj:{color:'#786843',roughness:.83},brass:{color:'#b1a16b',roughness:.70,metalness:.46},gold:{color:'#b59b62',roughness:.76,metalness:.20},blue:{color:'#527785',roughness:.5},
  glass:{color:'#c4ae79',roughness:.4,transparent:true,opacity:.47},dark:{color:'#5a5851',roughness:.97}
 };
 function texture(type){
@@ -546,11 +546,36 @@ function vault(b,K,{id='bovedas',x0,x1,z0,z1,spring,top,crossTop=null,period='mi
 }
 function cornice(b,k,x,z,w,d,y){b.box(k,x,y,z,w+.23,.23,d+.23);b.box(k,x,y+.22,z,w+.48,.16,d+.48);}
 function bell(b,k,x,y,z,s=1){const p=[[.08,.65],[.16,.56],[.22,.32],[.30,.03],[.46,-.18],[.48,-.27],[.36,-.29]].reverse().map(([r,h])=>new THREE.Vector2(r*s,h*s)),g=new THREE.LatheGeometry(p,18);g.translate(x,y,z);b.geom(k,g);g.dispose();b.cylinder(k,x,y-.28*s,z,.06*s,.07*s,.6*s,8);}
-function clock(b,K,x,y,z,yaw=0,r=1.0){
- const k=K('reloj','contemporary','trim'),metal=K('reloj','contemporary','metal'),g=new THREE.CircleGeometry(r,48),m=new THREE.Matrix4().makeRotationY(yaw);m.setPosition(x,y,z);b.geom(k,g,m);g.dispose();
- const tor=new THREE.TorusGeometry(r,.075,7,48);b.geom(k,tor,m);tor.dispose();
- for(let i=0;i<12;i++){const a=TAU*i/12,u=Math.sin(a)*r*.76,yy=Math.cos(a)*r*.76,[xx,zz]=onFace(x,z,yaw,u,.04);b.beam(metal,[xx,yy+y-.065,zz],[xx,yy+y+.065,zz],.025);}
- const point=(u,v)=>{const[xx,zz]=onFace(x,z,yaw,u,.055);return[xx,y+v,zz];};b.beam(metal,point(0,0),point(-r*.24,r*.43),.035);b.beam(metal,point(0,0),point(r*.60,r*.13),.025);
+// The single street-facing dial has a pale face, two moulded stone
+// rings and radial Roman numerals (including IIII). Model the reading,
+// not the photographic texture, maker's inscription or working clock.
+function clock(b,K,x,y,z,yaw,r=1.02){
+ const face=K('reloj','contemporary','esferaReloj'),trim=K('reloj','contemporary','trim'),marks=K('reloj','contemporary','marcasReloj'),metal=K('reloj','contemporary','metal');
+ const center=(v)=>{const[p,q]=onFace(x,z,yaw,0,v);const m=new THREE.Matrix4().makeRotationY(yaw);m.setPosition(p,y,q);return m;};
+ const disk=new THREE.CircleGeometry(.82*r,64);b.geom(face,disk,center(.008));disk.dispose();
+ const ringAt=(k,radius,tube,depth)=>{const g=new THREE.TorusGeometry(radius*r,tube*r,8,64);b.geom(k,g,center(depth));g.dispose();};
+ ringAt(trim,.948,.075,.025);ringAt(trim,.866,.040,.035);
+ ringAt(marks,.808,.007,.020);ringAt(marks,.544,.005,.021);
+ const pt=(u,v,d)=>{const[p,q]=onFace(x,z,yaw,u,d);return[p,y+v,q];};
+ const glyphs={I:[[-.13,.48,.13,.48],[0,.49,0,-.49],[-.13,-.48,.13,-.48]],V:[[-.22,.49,0,-.49],[0,-.49,.22,.49]],X:[[-.22,.49,.22,-.49],[-.22,-.49,.22,.49]]};
+ const hours=['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'];
+ for(const [i,numeral]of hours.entries()){
+  const a=TAU*i/12,cos=Math.cos(a),sin=Math.sin(a),s=.235*r,step=.56;
+  const glyph=(u,v)=>{const radial=.678*r+v*s;return pt(s*u*cos+radial*sin,-s*u*sin+radial*cos,.025);};
+  for(const [j,l]of Array.from(numeral).entries())for(const [x0,y0,x1,y1]of glyphs[l]){
+   const offset=(j-(numeral.length-1)/2)*step;
+   b.beam(marks,glyph(x0+offset,y0),glyph(x1+offset,y1),.012*r,1,6);
+  }
+ }
+ // Static sculpted hand silhouettes, not an indication of the actual time.
+ const hand=(angle,length,width,depth)=>{
+  const sin=Math.sin(angle),cos=Math.cos(angle),point=(u,v)=>pt(r*(u*cos+v*sin),r*(-u*sin+v*cos),depth);
+  const poly=[point(-width,-.13),point(width,-.13),point(width*.42,length*.63),point(0,length),point(-width*.42,length*.63)];
+  b.raw(metal,[...poly[0],...poly[1],...poly[2],...poly[0],...poly[2],...poly[4],...poly[2],...poly[3],...poly[4]]);
+ };
+ hand(-.51,.49,.043,.049);hand(1.33,.68,.032,.054);
+ const hub=new THREE.CircleGeometry(.049*r,16);b.geom(metal,hub,center(.061));hub.dispose();
+ return {faceYaw:yaw,dialCount:1,hours,ringCount:2,center:[x,y,z],outerDiameter:2.046*r,syntheticHands:true};
 }
 
 export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
@@ -1274,7 +1299,9 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  }
  for(const x of[tx-twid/2,tx+twid/2])for(const z of[tz-tdepth/2,tz+tdepth/2]){b.box(K('campanario','contemporary','trim'),x,(brickStart+roofY)/2,z,.58,roofY-brickStart,.58);for(let y=brickStart+.3;y<belfryBase-5;y+=.55){b.box(K('campanario','contemporary','trim'),x,y,z,.92,.24,.82,0,.92);}}
  for(const y of[brickStart,ty(25.8),belfryBase,roofY])cornice(b,K('campanario','contemporary','trim'),tx,tz,twid+.12,tdepth+.12,y);
- clock(b,K,tx,clockY,tz+tdepth/2+.36,0,1.02);clock(b,K,tx+twid/2+.36,clockY,tz,PI/2,1.02);
+ // Joanbanjo and reidrac show the dial on the north-east face only;
+ // no second dial on the adjacent head-side brick facade.
+ qa.clockFace=clock(b,K,tx+twid/2+.36,clockY,tz,PI/2,1.02);
  for(let side=0;side<4;side++){
   const a=side*PI/2,x=tx+Math.sin(a)*twid/2,z=tz+Math.cos(a)*tdepth/2,w=side%2?tdepth:twid,openW=2.6;
   wall(b,K('campanario','contemporary','brick'),{x,z,w,h:roofY-belfryBase-.1,y:belfryBase,d:.58,yaw:a,holes:[{w:openW,h:7.15,y:.65}]});ring(b,K('campanario','contemporary','trim'),{x:x+Math.sin(a)*.32,y:belfryBase+.65,z:z+Math.cos(a)*.32,w:openW,h:7.15,t:.23,d:.20,yaw:a});

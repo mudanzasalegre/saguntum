@@ -141,6 +141,7 @@ export async function openSimulator({atlasMode=false}={}){
   // The compact territorial stop registry intentionally does not carry photo
   // albums. Load only the editorial guide of the selected destination.
   const extraPhotoGuides=new Map([
+    ['santa-maria','santa-maria'],
     ['horno','horno'],['talleres','talleres'],['museo-industrial','museo-industrial'],
     ['gerencia','gerencia'],['casino','casino'],['begona','begona'],['economato','economato'],
     ['barrio-obrero','barrio'],['sanatorio','sanatorio'],['pantalan-paseo','pantalan-paseo']

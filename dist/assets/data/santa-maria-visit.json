@@ -1396,6 +1396,20 @@
             "adaptation": "Versión reducida en WebP, sin recorte"
           },
           {
+            "src": "./assets/visitas/santa-maria/fotos/campanar-cos-i-esfera-2011.webp",
+            "width": 526,
+            "height": 880,
+            "kind": "documentary",
+            "dateLabel": "31 de agosto de 2011",
+            "author": "Joanbanjo",
+            "alt": "Cuerpo alto del Campanar con una espadaña metálica, el vano apuntado con su campana y la esfera de números romanos al pie.",
+            "caption": "La esfera de números romanos mira hacia la Plaça. El frente contiguo de ladrillo no lleva otra esfera. Se distingue el yugo de madera de la campana dentro del vano.",
+            "url": "https://commons.wikimedia.org/wiki/File:Part_superior_del_campanar_de_l%27esgl%C3%A9sia_de_santa_Maria,_Sagunt.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
             "src": "./assets/visitas/santa-maria/fotos/laurent-1870.webp",
             "width": 880,
             "height": 657,
@@ -1458,8 +1472,8 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Busca las esferas de la torre y consulta la fuente para conocer la recuperación de su mecanismo.",
-      "modelNote": "La cámara enfoca el cuerpo del reloj. No identifica la posición exacta de la pieza expuesta ni convierte su mecanismo interior en una reconstrucción geométrica.",
+      "lookFor": "Busca la esfera que mira a la Plaça Major: tiene números romanos con IIII. La esfera exterior y la maquinaria restaurada son piezas distintas.",
+      "modelNote": "La cámara enfoca la única esfera documentada en el frente de la plaza. Los aros y la numeración se modelan con proporciones aproximadas; la posición de las agujas no muestra la hora real. No se sitúa ni se reconstruye el mecanismo que se expone en el templo.",
       "sourceIds": [
         "sm-reloj-2026"
       ],
@@ -1502,6 +1516,11 @@
             "label": "Fotografía del mecanismo restaurado",
             "url": "https://aytosagunto.es/es/actualidad/2026-03-05-el-ayuntamiento-de-sagunto-recupera-y-exhibe-el-reloj-mecanico-municipal/",
             "note": "Ayuntamiento de Sagunto · documentación publicada en marzo de 2026"
+          },
+          {
+            "label": "Comparar las caras de la torre desde la subida al Castillo",
+            "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_Santa_Maria_de_Sagunt,_Pa%C3%ADs_Valenci%C3%A0.JPG",
+            "note": "Joanbanjo, 8 de enero de 2011; deja a la vista los paños de ladrillo que no tienen esfera."
           }
         ]
       }
