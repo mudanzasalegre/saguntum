@@ -1161,10 +1161,17 @@
             "sm-corresa-sants-pedra"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En el primer recinto hacia la cabecera desde la portada norte, dos escalones separan el damero de la nave del pavimento de la capilla. El primer rellano tiene una cenefa oscura sobre piedra clara.",
+          "sourceIds": [
+            "sm-evangelio-umbrales-2024"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Observa el espesor del arco, los muros entre capillas y la altura de la bóveda. Vuelve después hacia los pies para localizar las soluciones de época moderna.",
-      "modelNote": "La cámara observa un ámbito de la secuencia de capillas. No asigna todas las advocaciones a lugares sin comprobación; los altares e imágenes se omiten cuando falta documentación espacial suficiente. El estudio 3D del retablo se abre por separado: las fotos no sitúan su muro con precisión ni permiten levantar la planta de la capilla.",
+      "lookFor": "Observa el espesor del arco, los muros entre capillas y la altura de la bóveda. Gira hacia la cabecera para encontrar la cenefa y los dos peldaños de la capilla junto al portón norte. Vuelve después hacia los pies para localizar las soluciones de época moderna.",
+      "modelNote": "La cámara observa un ámbito de la secuencia de capillas. No asigna todas las advocaciones a lugares sin comprobación; los altares e imágenes se omiten cuando falta documentación espacial suficiente. El estudio 3D del retablo se abre por separado: las fotos no sitúan su muro con precisión ni permiten levantar la planta de la capilla. Los escalones y la cenefa del recinto junto al portón norte se ajustan visualmente a las fotos: no se conocen su altura ni despiece exactos.",
       "sourceIds": [
         "sm-turismo",
         "sm-zaragoza-2000",
@@ -1172,7 +1179,9 @@
         "sm-interior-photo-east",
         "sm-parroquia-retablo",
         "sm-confraria-retablo-2018",
-        "sm-corresa-sants-pedra"
+        "sm-corresa-sants-pedra",
+        "sm-evangelio-umbrales-2024",
+        "sm-evangelio-capilla-joanbanjo-2011"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1224,6 +1233,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver las capillas del Evangelio y su umbral",
+            "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+            "note": "Fotos 272 (umbral, dos escalones y losetas pequeñas) y 269 (relación con el portón norte), tomadas el 18 de abril de 2024 según EXIF. Se enlaza la publicación sin copiar las imágenes."
+          },
           {
             "label": "Ver las fotografías frontal y de detalle del retablo",
             "url": "https://santsdelapedra1644.blogspot.com/2018/07/actes-de-la-confraria.html",
@@ -2527,6 +2541,28 @@
       "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
       "locator": "Fotografía 233, «Portada lado del Evangelio»; reverso en la 234, «Escalinata»",
       "note": "Confirma pie acanalado, frente plano y unión con el canto inclinado del pretil; no hay escala, cotas ni permiso de reproducción verificados."
+    },
+    {
+      "id": "sm-evangelio-umbrales-2024",
+      "title": "Capillas del Evangelio y nave lateral de Santa María",
+      "author": "Recorriendo Europa",
+      "publisher": "Recorriendo Europa",
+      "date": "2024-04-18 (tomas; publicado en septiembre de 2026)",
+      "type": "fotografía original",
+      "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+      "locator": "Fotos 272: «Capillas lado del Evangelio»; 269 y 264: relación con el portón y la nave",
+      "note": "Contraste visual de dos peldaños, banda con figuras oscuras y damero de menor escala. La posición se ancla mediante el portón de madera y el ventanal estrecho del siguiente recinto. No permite fijar su altura, el despiece ni una advocación."
+    },
+    {
+      "id": "sm-evangelio-capilla-joanbanjo-2011",
+      "title": "Capilla lateral de Santa María de Sagunt",
+      "author": "Joanbanjo",
+      "publisher": "Wikimedia Commons",
+      "date": "2011-08-31",
+      "type": "fotografía original",
+      "url": "https://commons.wikimedia.org/wiki/File:Capella_lateral_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
+      "locator": "Ventanal estrecho, sillería, crucería y portón de madera en el borde de la toma",
+      "note": "CC BY-SA 3.0. Contraste independiente de la posición relativa; no muestra el pavimento en detalle ni identifica la advocación."
     }
   ],
   "methodology": [

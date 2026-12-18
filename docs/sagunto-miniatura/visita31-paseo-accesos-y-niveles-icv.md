@@ -28,3 +28,5 @@ Las medianas se tomaron en ventanas de ±0,75 m longitudinales, separadas de los
 No se han movido cotas, caminos, cámaras, ciclos ni entradas. Sólo se corrigen las fichas y se enlazan fotos en sus fuentes originales; no se republica la malla ni imágenes de terceros. Queda usar este contraste con la ortofoto y una vista lateral desde ambos extremos antes de cambiar geometría transitable.
 
 [QA de los enlaces en plano](visita31-paseo-accesos-vistas-qa.json).
+
+[Perfil comparativo de la tarima y la plaza](visita31-paseo-perfil-plaza-tarima.webp).

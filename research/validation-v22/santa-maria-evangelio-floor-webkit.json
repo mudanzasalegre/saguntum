@@ -1,0 +1,378 @@
+{
+  "baseCommit": "bbb081ac434b77e2303bc05374f2fd78fa4c2a48",
+  "browser": "WebKit WPE, WebGL2; view 1030×690; diary daylight",
+  "servedRuntimeDifferences": {
+    "js/santa-maria.js": {
+      "base": "a1b91c3f05a977f9337fd96cec1640cc72654b6a746d3e481a747384b41b8b70",
+      "candidate": "d84eab4c8229b0b4f0ca2d000a60ba88251f9365a9a686101b049b431ae53ce7"
+    },
+    "js/santa-maria-evangelio-floor.js": {
+      "base": null,
+      "candidate": "82c4fa6a9163dd73a531067130ce343addcc30abe1968f18024aca8c6f6bb156"
+    },
+    "assets/data/santa-maria-visit.json": {
+      "base": "982606cb81e47a5679bc1f020065df4287f3c708c4f2e4d34807716b98ea5223",
+      "candidate": "d7f88c21168f1c7603c9ffcf4ce3048cd602de1b9f45e1f84f4803fd0a11a526"
+    }
+  },
+  "views": [
+    {
+      "mode": "atlas",
+      "variant": "base",
+      "view": "frontal",
+      "stop": "santa-maria-capillas",
+      "backend": "webgl2",
+      "eye": [
+        3363.219740890426,
+        61.22790720382984,
+        -681.4894859886273
+      ],
+      "target": [
+        3364.785473889917,
+        60.00790720382958,
+        -685.5397663550668
+      ],
+      "fov": 67,
+      "linked": false,
+      "canvas": [
+        1030,
+        690
+      ],
+      "stops": 16,
+      "sectionOpenedAndRestored": true,
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "atlas",
+      "variant": "base",
+      "view": "oblicua",
+      "stop": "santa-maria-capillas",
+      "backend": "webgl2",
+      "eye": [
+        3361.5375323939793,
+        61.16790720382958,
+        -682.8291899941657
+      ],
+      "target": [
+        3364.8329071061985,
+        60.047907203829574,
+        -685.4681312722998
+      ],
+      "fov": 65,
+      "linked": false,
+      "canvas": [
+        1030,
+        690
+      ],
+      "stops": 16,
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "sim",
+      "variant": "base",
+      "view": "frontal",
+      "stop": "santa-maria-capillas",
+      "backend": "webgl2",
+      "eye": [
+        3363.219740890426,
+        61.227907203829815,
+        -681.4894859886273
+      ],
+      "target": [
+        3364.785473889917,
+        60.00790720382958,
+        -685.5397663550668
+      ],
+      "fov": 67,
+      "linked": false,
+      "canvas": [
+        1030,
+        690
+      ],
+      "stops": 16,
+      "sectionOpenedAndRestored": true,
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "sim",
+      "variant": "base",
+      "view": "oblicua",
+      "stop": "santa-maria-capillas",
+      "backend": "webgl2",
+      "eye": [
+        3361.5375323939793,
+        61.16790720382958,
+        -682.8291899941657
+      ],
+      "target": [
+        3364.8329071061985,
+        60.047907203829574,
+        -685.4681312722998
+      ],
+      "fov": 65,
+      "linked": false,
+      "canvas": [
+        1030,
+        690
+      ],
+      "stops": 16,
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "atlas",
+      "variant": "candidate",
+      "view": "frontal",
+      "stop": "santa-maria-capillas",
+      "backend": "webgl2",
+      "eye": [
+        3363.219740890426,
+        61.22790720382984,
+        -681.4894859886273
+      ],
+      "target": [
+        3364.785473889917,
+        60.00790720382958,
+        -685.5397663550668
+      ],
+      "fov": 67,
+      "linked": true,
+      "canvas": [
+        1030,
+        690
+      ],
+      "stops": 16,
+      "sectionOpenedAndRestored": true,
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "atlas",
+      "variant": "candidate",
+      "view": "oblicua",
+      "stop": "santa-maria-capillas",
+      "backend": "webgl2",
+      "eye": [
+        3361.5375323939793,
+        61.16790720382958,
+        -682.8291899941657
+      ],
+      "target": [
+        3364.8329071061985,
+        60.047907203829574,
+        -685.4681312722998
+      ],
+      "fov": 65,
+      "linked": true,
+      "canvas": [
+        1030,
+        690
+      ],
+      "stops": 16,
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "sim",
+      "variant": "candidate",
+      "view": "frontal",
+      "stop": "santa-maria-capillas",
+      "backend": "webgl2",
+      "eye": [
+        3363.219740890426,
+        61.22790720382983,
+        -681.4894859886273
+      ],
+      "target": [
+        3364.785473889917,
+        60.00790720382958,
+        -685.5397663550668
+      ],
+      "fov": 67,
+      "linked": true,
+      "canvas": [
+        1030,
+        690
+      ],
+      "stops": 16,
+      "sectionOpenedAndRestored": true,
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "sim",
+      "variant": "candidate",
+      "view": "oblicua",
+      "stop": "santa-maria-capillas",
+      "backend": "webgl2",
+      "eye": [
+        3361.5375323939793,
+        61.16790720382958,
+        -682.8291899941657
+      ],
+      "target": [
+        3364.8329071061985,
+        60.047907203829574,
+        -685.4681312722998
+      ],
+      "fov": 65,
+      "linked": true,
+      "canvas": [
+        1030,
+        690
+      ],
+      "stops": 16,
+      "errors": [],
+      "failed": []
+    }
+  ],
+  "windowControlRetest": "The original Simulador baseline frontal arrived at the correct view, but WPE timed out while performing the pointer action. A fresh exact baseline session invoked the same button's normal click handler, without setting visit state directly; both changes and the camera/stop invariance then passed.",
+  "imageRegions": [
+    {
+      "visor": "atlas",
+      "pose": "frontal",
+      "crops": [
+        404,
+        244,
+        942,
+        559
+      ],
+      "pixelsDiffOver9": 59056
+    },
+    {
+      "visor": "atlas",
+      "pose": "oblicua",
+      "crops": [
+        404,
+        246,
+        942,
+        560
+      ],
+      "pixelsDiffOver9": 56658
+    },
+    {
+      "visor": "sim",
+      "pose": "frontal",
+      "crops": [
+        404,
+        244,
+        942,
+        559
+      ],
+      "pixelsDiffOver9": 59056
+    },
+    {
+      "visor": "sim",
+      "pose": "oblicua",
+      "crops": [
+        404,
+        246,
+        942,
+        560
+      ],
+      "pixelsDiffOver9": 56658
+    }
+  ],
+  "collisionIdentical": {
+    "pavement": "7c9e2ef3b0f8c5f0d6157a8a49159fada5ec76782dfb96f4e22a9960a9206679",
+    "renderRelief": "1bd88ac4f1ae53116b4d5347b7dcba6997255b62b864015b1c93f1d528e3536d",
+    "originalBarriers": "10583fad290f9ce7dba515b7f151999a917ac9065ae7469ad57da923a407df89",
+    "cases": [
+      {
+        "stop": "santa-maria-capillas",
+        "section": false,
+        "barrierSegments": 16992,
+        "barriers": "10583fad290f9ce7dba515b7f151999a917ac9065ae7469ad57da923a407df89",
+        "areas": [
+          {
+            "name": "umbral-capilla",
+            "samples": 468,
+            "free": 452,
+            "withPublicDeck": 0,
+            "digest": "90224c53259e0173cb882547d3b122902a1c30cef7062b97fe221b94e81cd5a9"
+          },
+          {
+            "name": "paso-del-porton",
+            "samples": 468,
+            "free": 432,
+            "withPublicDeck": 0,
+            "digest": "4287a71746c9754236ef245da8e09bc5f94e8325f52850492861d25843ee071b"
+          },
+          {
+            "name": "nave-hacia-cabecera",
+            "samples": 468,
+            "free": 468,
+            "withPublicDeck": 0,
+            "digest": "ff72063b6814549371f2d3436e64e2f039fcd219aaacb134149bc0742b25bdc6"
+          }
+        ]
+      },
+      {
+        "stop": "santa-maria-capillas",
+        "section": true,
+        "barrierSegments": 16618,
+        "barriers": "0efcd4e67c873d24782eb12f10be00511a58e80205ac42f08a1711525ea80082",
+        "areas": [
+          {
+            "name": "umbral-capilla",
+            "samples": 468,
+            "free": 452,
+            "withPublicDeck": 0,
+            "digest": "90224c53259e0173cb882547d3b122902a1c30cef7062b97fe221b94e81cd5a9"
+          },
+          {
+            "name": "paso-del-porton",
+            "samples": 468,
+            "free": 461,
+            "withPublicDeck": 0,
+            "digest": "1c6c6bc8f1474b6d36ce85e74eacda4443fce8d0da6f4f0e7afe0b064614082b"
+          },
+          {
+            "name": "nave-hacia-cabecera",
+            "samples": 468,
+            "free": 468,
+            "withPublicDeck": 0,
+            "digest": "ff72063b6814549371f2d3436e64e2f039fcd219aaacb134149bc0742b25bdc6"
+          }
+        ]
+      },
+      {
+        "stop": "santa-maria-portada-norte",
+        "section": false,
+        "barrierSegments": 16992,
+        "barriers": "10583fad290f9ce7dba515b7f151999a917ac9065ae7469ad57da923a407df89",
+        "areas": [
+          {
+            "name": "umbral-capilla",
+            "samples": 468,
+            "free": 452,
+            "withPublicDeck": 0,
+            "digest": "90224c53259e0173cb882547d3b122902a1c30cef7062b97fe221b94e81cd5a9"
+          },
+          {
+            "name": "paso-del-porton",
+            "samples": 468,
+            "free": 432,
+            "withPublicDeck": 0,
+            "digest": "4287a71746c9754236ef245da8e09bc5f94e8325f52850492861d25843ee071b"
+          },
+          {
+            "name": "nave-hacia-cabecera",
+            "samples": 468,
+            "free": 468,
+            "withPublicDeck": 0,
+            "digest": "ff72063b6814549371f2d3436e64e2f039fcd219aaacb134149bc0742b25bdc6"
+          }
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "No ground survey, no physical access certification; Atlas clásico and real iPhone Safari not tested.",
+    "No additional route or public deck is declared. New floor and steps are documentation geometry.",
+    "Two duplicated old threshold triangles have been removed from the chapel entrance, not from either portal or another compartment."
+  ]
+}
