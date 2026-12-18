@@ -31,6 +31,23 @@ assert.equal(byId[id].category,'Paisajes');
 assert.deepEqual(byId[id].explorationOrder,['estany','pasarela','saladar','senillar','panoramica','fotges','era','ceacv']);
 assert.deepEqual(byId[id].observationPoints.find(stop=>stop.id==='pasarela').coordinate,[-.2536308,39.6243337]);
 assert.match(byId[id].observationPoints.find(stop=>stop.id==='pasarela').note,/listones bajos/);
+const readAsset=async path=>JSON.parse(await readFile(new URL('../dist/assets/'+path,import.meta.url)));
+const [territorialGuides,territorialCameras,mobileGuide]=await Promise.all([
+ readAsset('territory/visit-stops.json'),readAsset('territory/visit-cameras.json'),readAsset('mobile/marjal-moros.json'),
+]);
+// The live Simulator uses this packaged guide after loading its catalogue.
+// Phone map/mesh fallback uses the separate mobile package.
+const canonicalStops=byId[id].explorationOrder.map(stopId=>{
+ const s=byId[id].observationPoints.find(stop=>stop.id===stopId);
+ return {id:s.id,title:s.label,coordinate:s.coordinate,intro:s.note};
+});
+assert.deepEqual(territorialGuides[id].stops,canonicalStops);
+assert.deepEqual(mobileGuide.stops,canonicalStops);
+for(const {id:stopId} of canonicalStops){
+ const frame=territorialCameras[id][stopId];
+ assert.ok(frame?.target.every(Number.isFinite)&&frame.wide.eye.every(Number.isFinite)&&frame.portrait.eye.every(Number.isFinite));
+}
+assert.deepEqual(mobileGuide.sources,byId[id].sourceDetails);
 const record=records[id],walk=record.survey.boardwalks.find(w=>w.id===walkId),baselineRecords=structuredClone(records);
 assert.deepEqual(walk.edgeProfile,{kind:'low-timber-curb',throughVertex:8});
 assert.deepEqual(record.survey.boardwalks.filter(w=>w.edgeProfile).map(w=>w.id),[walkId]);

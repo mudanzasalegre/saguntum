@@ -39,6 +39,10 @@ const exposedTraces = [
 // rectangle included the end shadows and a patch of adjacent ground.
 const hatch = [[-.2811387449,39.6757198422],[-.2810445633,39.6757343781],[-.2810396158,39.6757066299],[-.2811345894,39.6756902962]];
 const hatchHeightAnchor=[-.28109057,39.675712735];
+// Only the pale low rib visible outside the east end in Burchell 102 (2017)
+// and Aparici (2025). ICV 2024/25 register this arm, not an opening or steps.
+const hatchEastReturn = [[-.2810426735,39.6757108161],[-.2810230218,39.6757125177],
+  [-.2810232512,39.6757155860],[-.2810430158,39.6757139771]];
 const mix=(a,b,t)=>a+(b-a)*t;
 
 // A continuous mitred ribbon in the local XZ plane; positive cross offsets
@@ -719,7 +723,17 @@ export function buildSanFernando({THREE,batch,keyFor,project,heightAt,qa,detail=
     // Read the framed panels as opaque, not as evidence of an interior.
     shell(batch,key(cover,'san-fernando-cover-pane','modern'),inset(frameY-.009),inset(roofY),.91+[.031,.016,.027,.009][i]);
   }
-  report.cover={component:cover,panels:4,roofY,baseH:centerH,planMapped:true,closed:true,interior:false};
+  // The mapped external rib meets the existing head wall below the roof. No
+  // second arm or cavity is inferred in its shadow; keep the end wall sealed.
+  const returnId='san-fernando-cubierta-zocalo-este';
+  const lowReturn=hatchEastReturn.map(c=>project(...c));
+  const returnGround=lowReturn.map(p=>heightAt(p.x,p.z));
+  const returnTop=returnGround.reduce((a,b)=>a+b,0)/4+.145;
+  shell(batch,key(returnId,'worn-ashlar','modern'),
+    lowReturn.map((p,i)=>[p.x,returnGround[i]-.24,p.z]),
+    lowReturn.map(p=>[p.x,returnTop,p.z]),1.03);
+  report.cover={component:cover,panels:4,roofY,baseH:centerH,planMapped:true,closed:true,interior:false,
+    eastReturn:{component:returnId,coordinates:hatchEastReturn,top:returnTop,visualHeight:true,accessible:false}};
   // The lone dark crown is conspicuous against the otherwise open western
   // yard in the current ortho; approximate its form without assigning a species.
   const treeLL=[-.28063823,39.6756088], tree=project(...treeLL);
