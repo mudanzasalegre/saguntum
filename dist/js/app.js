@@ -36,7 +36,7 @@ import {drawHistoricMap} from './historic-map.js';
 import {catalog,byId,tourOrder,normalize} from './catalog.js';
 import {atlasArea,orderAtlasPlaces} from './atlas-order.js';
 import {documentData,loadAtlasVisitRegistry} from './territory-heritage-catalog.js';
-import {atlasRegisteredScenes} from './territory-heritage-registry.js';
+import {atlasRegisteredScenes,preloadAtlasVisit} from './territory-heritage-registry.js';
 const registeredScenes=atlasRegisteredScenes();
 import {registerCoastHeritage,createCoastHeritage,coastEvidence,coastShape,coastMeshOptions,inCoastBounds,coastalPeriods,applyCoastContextRoads} from './coast.js';
 import {createCoastEnvironment,createWaterMask} from './coast-environment.js';
@@ -986,6 +986,9 @@ function prepareSaguntoMap(place){
 
 async function buildRegion(region,ids,place){
  const include=id=>!ids||ids.has(id);
+ for(const id of registeredScenes.ids()){
+  if(include(id)&&regionOf(id)===region)preloadAtlasVisit(byId[id]).catch(()=>{});
+ }
  const distantCastle=region==='sagunto'&&!include('castle')?castleOverview():null;
  const locationOnMap=mapSites.find(site=>site.id===place)?.coordinate;
  renderer.atlasFocus=ids&&locationOnMap?project(...locationOnMap):null;
@@ -1209,7 +1212,7 @@ function updateStatus(){
 async function init(){
  if(!wantsPlan()&&['','#atlas','#sagunto'].includes(location.hash)){
   ensureRegionData('sagunto').catch(()=>{});
-  primeNorthTerrain();
+  primeNorthTerrain(!phoneDetail);
  }
  setupUI();initTheme({onChange:()=>{refreshMap();redrawDialogMap?.();updateStatus();}});const {inventories,entries}=await loadAtlasVisitRegistry();
  const regionFiles=['regional',inventories.landmarks,...inventories.archaeology,...inventories.port,...inventories.coast,'landscape-regions',...inventories.landscapes,'landscape-territory','atlas-data-summary','historic-context'];

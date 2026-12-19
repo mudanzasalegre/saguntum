@@ -1,5 +1,5 @@
 import {gridSampler} from './territory-coordinates.js';
-import {atlasToUtm as locate,utmBoundsFor,overlaps,boundedMap} from './sagunto-urban-extension.js';
+import {atlasToUtm as locate,utmBoundsFor,overlaps,boundedMap,saguntoNetworkIndex} from './sagunto-urban-extension.js';
 
 const root=new URL('../assets/territory/',import.meta.url);
 const shape={cx:50,cz:-165,rx:1520,rz:1260};
@@ -18,9 +18,17 @@ function worldSource(){
  })().catch(error=>{pending=null;throw error;});
  return pending;
 }
-export function primeNorthTerrain(){
+let photoIndex;
+function sheetsIndex(){
+ return photoIndex??=fetch(new URL('surface-photo/index.json',root))
+  .then(r=>{if(!r.ok)throw Error('Índice de ortofotos no disponible');return r.json();})
+  .catch(()=>{photoIndex=null;return null;});
+}
+export function primeNorthTerrain(extended=true){
  // An unsuccessful prefetch leaves the normal retry and local fallback intact.
  worldSource().catch(()=>{});
+ if(extended)saguntoNetworkIndex().catch(()=>{});
+ sheetsIndex();
 }
 const boundDistance=(x,z,b)=>Math.min(x-b.minX,b.maxX-x,z-b.minZ,b.maxZ-z);
 export async function northAtlasTerrain(elevation,original){
@@ -67,8 +75,14 @@ export const ASSUT_PHOTO=Object.freeze({
  bounds:Object.freeze([2500,-850,2650,-740])
 });
 export async function composeSaguntoPhoto(limit,old,scene,detail,focus=null){
- const available=fetch(new URL('surface-photo/index.json',root))
-  .then(r=>r.ok?r.json():null).catch(()=>null);
+ // Start the independent photographs together. Only decode/draw the sheets
+ // in bounded batches once the base map is in place. Keep the Assut last.
+ const available=sheetsIndex().then(index=>{
+  const sheets=saguntoPhotoSheets(index?.sheets||{},old,scene,limit,focus);
+  return sheets.map(sheet=>({...sheet,image:picture(new URL('surface-photo/'+sheet.file,root).href).catch(()=>null)}));
+ }).catch(()=>[]);
+ const assut=overlaps(ASSUT_PHOTO.bounds,utmBoundsFor(scene))?
+  picture(new URL(ASSUT_PHOTO.file,root).href).catch(()=>null):null;
  const [tile,urban]=await Promise.all([
   picture(new URL(detail.texture,root).href),
   picture(new URL('../assets/data/orthophoto.jpg',import.meta.url).href)
@@ -85,11 +99,10 @@ export async function composeSaguntoPhoto(limit,old,scene,detail,focus=null){
  }
  draw(tile,detail.bounds);
  try{
-  const {sheets}=(await available)??{sheets:{}};
-  await boundedMap(saguntoPhotoSheets(sheets,old,scene,limit,focus),4,async sheet=>{
+  await boundedMap(await available,4,async sheet=>{
    try{
-    const img=await picture(new URL('surface-photo/'+sheet.file,root).href);
-    draw(img,sheet.bounds);
+    const img=await sheet.image;
+    if(img)draw(img,sheet.bounds);
    }catch{/* One absent sheet leaves the broad IGN ortho in place. */}
   });
  }catch{/* The imagery already drawn is always a valid geographic fallback. */}
@@ -97,8 +110,8 @@ export async function composeSaguntoPhoto(limit,old,scene,detail,focus=null){
   (old.maxX-old.minX)*canvas.width/sw,(old.maxZ-old.minZ)*canvas.height/sh);
  // This local orthophoto replaces the blurred crest at the edge of the old
  // mosaic. Its 10 m feather leaves the dry channel and streets outside intact.
- if(overlaps(ASSUT_PHOTO.bounds,utmBoundsFor(scene))){
-  try{draw(await picture(new URL(ASSUT_PHOTO.file,root).href),ASSUT_PHOTO.bounds);}
+ if(assut){
+  try{const img=await assut;if(img)draw(img,ASSUT_PHOTO.bounds);}
   catch{/* Keep all existing imagery if the local cutout is unavailable. */}
  }
  return canvas;

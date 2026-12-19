@@ -43,17 +43,21 @@ async function load(path){
  if(!r.ok)throw Error(path+' · '+r.status);
  return r.json();
 }
+let network;
+export function saguntoNetworkIndex(){
+ return network??=load('network/index.json').catch(error=>{network=null;throw error;});
+}
 export async function extendSaguntoUrban(geo,next,sectors,focus=null){
  if(!sectors)return {geo,decks:[]};
  const selection=focus?{minX:Math.max(next.minX,focus.x-450),minZ:Math.max(next.minZ,focus.z-450),
   maxX:Math.min(next.maxX,focus.x+450),maxZ:Math.min(next.maxZ,focus.z+450)}:next;
  const query=utmBoundsFor(selection);
  const tiles=sectors.filter(t=>overlaps(t.geometryBounds||t.bounds,query));
- const net=await load('network/index.json');
+ const net=await saguntoNetworkIndex();
  const ways=net.tiles.filter(t=>overlaps(t.bounds,query));
  // No extra deployment assets and no speculative requests for the Puerto.
  const files=[...tiles.map(t=>['buildings','territory/'+t.url]),...ways.map(t=>['network','network/'+t.url])];
- const result=await boundedMap(files,4,async([kind,url])=>{
+ const result=await boundedMap(files,focus?4:9,async([kind,url])=>{
   try{return [kind,await load(url)];}
   catch(error){console.warn('Contexto urbano',error);return [kind,null];}
  });
