@@ -30,3 +30,5 @@ No se han movido cotas, caminos, cámaras, ciclos ni entradas. Sólo se corrigen
 [QA de los enlaces en plano](visita31-paseo-accesos-vistas-qa.json).
 
 [Perfil comparativo de la tarima y la plaza](visita31-paseo-perfil-plaza-tarima.webp).
+
+**Contraste con fotografía de obra terminada.** La [toma aérea DJI_0464 de COMSA](https://www.comsa.com/wp-content/uploads/DJI_0464.jpg), publicada en julio de 2024, se rectificó de forma aproximada sobre las cuatro esquinas de la tarima que se distinguen en la ICV 2025. Cinco apoyos visibles de la barandilla interior quedan entre las estaciones 407 y 455 y c ≈ −3,4…−3,0 m, junto al borde largo hacia la plaza. Los centros de cuatro bancos, reservados para comprobar el ajuste, discrepan entre 0,6 y 2,4 m respecto a su lectura en planta; la coincidencia es orientativa. La toma desde el lado mar oculta el pie del muro hacia la plaza y no permite obtener alturas. La foto municipal IMG 4498 confirma esa cara, pero la recorta. Ambas fijan qué borde estudiar, no la altura, el arranque exacto del muro ni el acceso a la tarima. No se republica la foto.

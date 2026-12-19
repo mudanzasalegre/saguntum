@@ -682,6 +682,78 @@ function grauFort(env,place,record){
  return g.mesh();
 }
 
+// Sagunto north: the original authored gross buildings, not the sports plaza
+// or the whole historic alqueria enclosure. All physical paths remain unchanged.
+function onlyNorthPart(record,id,roof){
+ const part=record?.model?.parts?.[0];
+ return record?.buildingIds?.length===1&&record.buildingIds[0]===id&&part?.roof===roof&&
+  part.ring?.length>=4&&part.coordinate?.length===2&&Number.isFinite(part.height)&&
+  (roof==='flat'?part.parapetEdges?.length===part.ring.length:Number.isFinite(part.skylight))?[part.ring]:null;
+}
+function northMassing(env,place,record){
+ const {THREE:T,atlasProject,registerFrame,project,heightAt}=env;
+ const part=record.model.parts[0],at=registerFrame(place,project).world,g=batch(T,at);
+ const plane=ll=>{const p=atlasProject(...ll);return [p.x,p.z];},p=open(part.ring).map(plane);
+ const ground=q=>{const r=at(...q);return heightAt(r.x,r.z);},base=Math.min(...p.map(ground))-.23;
+ const eave=ground(plane(part.coordinate))+part.height;
+ const color=hex=>parseInt(hex.slice(1),16),wall=color(part.wall),roof=color(part.cover),stone=color(part.plinthColor),
+  trim=color(part.corniceColor||part.trimColor),gable=part.roof==='gable';
+ const span=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+ const edges=p.map((a,i)=>[a,p[(i+1)%p.length],span(a,p[(i+1)%p.length])]);
+ const [a,b,L]=[...edges].sort((a,b)=>b[2]-a[2])[0],across=([x,z])=>((a[1]-b[1])*(x-a[0])+(b[0]-a[0])*(z-a[1]))/L;
+ const lo=Math.min(...p.map(across)),hi=Math.max(...p.map(across)),half=(hi-lo)/2,side=x=>across(x)-(lo+hi)/2;
+ const top=q=>eave+(gable?part.rise*Math.max(0,1-Math.abs(side(q))/half):0),pt=([x,z],y)=>[x,y,z];
+ const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ const signed=p.reduce((n,a,i)=>{const b=p[(i+1)%p.length];return n+a[0]*b[1]-a[1]*b[0];},0),sign=Math.sign(signed);
+ for(const [i,[a,b,L]] of edges.entries()){
+  const nx=sign*(b[1]-a[1])/L,nz=sign*(a[0]-b[0])/L,u=side(a),v=side(b),
+   points=gable&&u*v<-1e-8?[a,mix(a,b,u/(u-v)),b]:[a,b];
+  const shifted=([x,z],d)=>[x+nx*d,z+nz*d];
+  for(let n=1;n<points.length;n++){
+   const A=points[n-1],B=points[n];if(span(A,B)<.004)continue;
+   const ya=Math.min(eave-.02,Math.max(base+.03,ground(A)+part.plinth)),yb=Math.min(eave-.02,Math.max(base+.03,ground(B)+part.plinth));
+   g.quad(pt(A,base),pt(B,base),pt(B,yb),pt(A,ya),stone);
+   g.quad(pt(A,ya),pt(B,yb),pt(B,top(B)),pt(A,top(A)),wall);
+   if(part.cornice){
+    const [rise,lip]=part.cornice,h=shifted(A,lip),k=shifted(B,lip);
+    g.quad(pt(h,top(A)-rise),pt(k,top(B)-rise),pt(k,top(B)),pt(h,top(A)),trim);
+   }
+  }
+  const y=ground(mix(a,b,.5));
+  for(const op of part.facades?.find(q=>q.edge===i)?.openings||[]){
+   const w=op.width/(2*L),c=shifted(mix(a,b,Math.max(.003,op.u-w)),.066),d=shifted(mix(a,b,Math.min(.997,op.u+w)),.066),
+    bottom=y+op.sill,top=bottom+op.height;
+   // These are color markers, never new portals or walkable surfaces.
+   g.quad(pt(c,bottom),pt(d,bottom),pt(d,top),pt(c,top),op.kind==='door'?0x50493d:gable?0x62685f:0x5f5647);
+  }
+  if(!gable){
+   const parapet=(from,to,low,high)=>{
+    const P=mix(a,b,from),Q=mix(a,b,to),l=shifted(P,.185),r=shifted(Q,.185),m=shifted(P,-.185),n=shifted(Q,-.185);
+    g.prism([l,r,n,m],eave+low,eave+high,wall,trim);
+   };
+   const [low,high]=part.parapet;
+   parapet(0,1,-.005,low);
+   for(const [from,to,h=high] of part.parapetEdges[i])if(h>low+.015)parapet(from,to,low,h);
+  }
+ }
+ if(!gable)g.cap(p,eave,roof);
+ else for(const indices of T.ShapeUtils.triangulateShape(p.map(q=>new T.Vector2(...q)),[])){
+  const t=indices.map(i=>p[i]),light=part.skylight/2,glazed=color(part.skylightColor);
+  for(const sig of [-1,1]){
+   const plane=splitRoof(t,side,sig),d=q=>sig*side(q)-light;
+   for(const [k,tint] of [[-1,glazed],[1,roof]]){
+    const f=splitRoof(plane,d,k);
+    for(let i=1;i+1<f.length;i++){
+     const [a,b,c]=[f[0],f[i],f[i+1]];
+     if(Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))>1e-6)
+      g.tri(pt(a,top(a)),pt(b,top(b)),pt(c,top(c)),tint);
+    }
+   }
+  }
+ }
+ return g.mesh();
+}
+
 // Central registry: keys are resident-model IDs, not separate visit IDs.
 const catalogue=[
  {key:'plaza-mayor',source:'santa-maria',make:church,
@@ -706,7 +778,11 @@ const catalogue=[
  {key:'museo-industrial',make:industrialMuseum,footprints:record=>record?.catastroBuildingIds?.length===1&&record.catastroBuildingIds[0]==='8335601YJ3983S'&&
    record.footprint?.length>=4&&[record.dimensions?.rotationY,record.dimensions?.mappedWidth,record.dimensions?.mappedLength].every(Number.isFinite)
    ?[record.footprint]:null,visualIds:puertoIds['museo-industrial']},
- {key:'grau-vell',make:grauFort,footprints:grauFootprints,visualIds:grauParts.map(([id])=>'cat-'+id+'-0')}
+ {key:'grau-vell',make:grauFort,footprints:grauFootprints,visualIds:grauParts.map(([id])=>'cat-'+id+'-0')},
+ {key:'trinquet-municipal',make:northMassing,footprints:r=>onlyNorthPart(r,'cat-3565901YJ3936N_part3-0','gable'),
+  visualIds:['cat-3565901YJ3936N_part3-0']},
+ {key:'alqueria-aigua-fresca',make:northMassing,footprints:r=>onlyNorthPart(r,'osm-733424509','flat'),
+  visualIds:['osm-733424509']}
 ];
 export function addCoreSilhouettes(groups,env){
  const {places,records,area,project,maskRing}=env,byId=new Map(places.map(p=>[p.id,p]));

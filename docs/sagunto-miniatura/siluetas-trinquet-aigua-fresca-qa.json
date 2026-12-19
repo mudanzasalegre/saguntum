@@ -1,0 +1,3092 @@
+{
+  "baseline": "e00b7223e9deb3a1f858f456ec4a49568a696634",
+  "baselineDistTree": "09e544d17fcd3178c381895046c707b43729972b",
+  "baselineFilesVerified": 2770,
+  "overlay": {
+    "path": "dist/js/territory-heritage-silhouettes.js",
+    "baseSha256": "112f3568bffb5da8b92b6dd9ea76d22ea96c28072d53836e8ff67cebae3a436a",
+    "candidateSha256": "4c14db79cf5e88d27e8cce2ab3bbc35b74318cfdac3575fdfcf97090f1343366"
+  },
+  "unmodifiedNeighbors": {
+    "js/sagunto-north-visits.js": "339900e1d0bc1a3122474c636baa490b25d0a1b84287c18bbbe888b43080e937",
+    "js/sagunto-north-terrain.js": "18f2258469ad559cf54b56434a6d4175efc404a139bbac0bf13a17d7ffd3a3ac",
+    "assets/data/trinquet-municipal-catalog.json": "2e9ab498311bec7638642b8c82197a069c17fd5603f2d935d6a38e5954560963",
+    "assets/data/alqueria-aigua-fresca-catalog.json": "2e969a368f4375547439cfb3d34b065dac6af3b0804705bcd0ff3868e93e1479",
+    "assets/data/ermita-sant-cristofol-catalog.json": "5937f101e6c6e2587427fc5f96810ec8643061799c42853c8569cabacd3add9b"
+  },
+  "geometryCPU": {
+    "requests": [],
+    "triangles": {
+      "trinquet-municipal": 182,
+      "alqueria-aigua-fresca": 221
+    },
+    "checks": {
+      "trinquet-municipal": {
+        "coverage": {
+          "covered": 1805,
+          "total": 1805
+        },
+        "eave": 59.00000000000001,
+        "ridge": {
+          "y": 61.89997887137737,
+          "tint": "a4aaa0"
+        },
+        "band": [
+          {
+            "y": 61.606461318645714,
+            "tint": "a4aaa0"
+          },
+          {
+            "y": 61.60646545510939,
+            "tint": "a4aaa0"
+          }
+        ],
+        "off": [
+          {
+            "y": 61.47804982311425,
+            "tint": "606d68"
+          },
+          {
+            "y": 61.4780442259287,
+            "tint": "606d68"
+          }
+        ],
+        "flanks": [
+          {
+            "y": 60.24888218440847,
+            "tint": "606d68"
+          },
+          {
+            "y": 60.24888425715261,
+            "tint": "606d68"
+          }
+        ],
+        "lightWidth": 1.9
+      },
+      "alqueria-aigua-fresca": {
+        "coverage": {
+          "covered": 2269,
+          "total": 2269
+        },
+        "eave": 55.44000622126486,
+        "parapetTop": 56.420005798339844,
+        "openGap": true,
+        "masiaUncovered": true
+      }
+    },
+    "legacy": {
+      "grau-vell": {
+        "n": 1,
+        "sha256": "fa5a1fa65b63806025c26de1ec334c685e1d7658f99c2ab20241124963f56d3a",
+        "rings": 4
+      },
+      "pantalan": {
+        "n": 1,
+        "sha256": "2a6dd677bca064bd50fa676550059339d6c825deee085f5c398bdd65cbf16a86",
+        "rings": 72
+      },
+      "horno": {
+        "n": 2,
+        "sha256": "6bac260da1c979b97cbec49b2941e2ab3b232e5e9e2a24a8864fa7e955cae293",
+        "rings": 1
+      },
+      "ermita-sant-cristofol": {
+        "n": 1,
+        "sha256": "c49c08d2eee8399e8e1f6516360096c0d62e92a29472bfc49b59d9641eec4389",
+        "rings": 1
+      },
+      "castle": {
+        "n": 1,
+        "sha256": "9dab7c86c189c66689ba794dd0040f714dae2c0edb17d9b0d9803ab7664213fe",
+        "rings": 1111
+      }
+    },
+    "visualBytes": 4301,
+    "visualGzipBytes": 1200,
+    "control": {
+      "sameWalkSamples": 2500,
+      "visualIDsOnly": [
+        "cat-3565901YJ3936N_part3-0",
+        "osm-733424509"
+      ],
+      "formerSilhouettesIdentical": true
+    }
+  },
+  "coverage": {
+    "visits": 37,
+    "models": 34,
+    "lowModels": 17,
+    "visitStatus": {
+      "dedicated": 14,
+      "alias": 2,
+      "reserve": 4,
+      "noMass": 11,
+      "pending": 6
+    },
+    "modelStatus": {
+      "dedicated": 14,
+      "noMass": 11,
+      "reserve": 3,
+      "pending": 6
+    }
+  },
+  "webKit": {
+    "renderer": "WebGL2",
+    "viewportCSS": [
+      375,
+      664
+    ],
+    "pixelRatio": 3,
+    "checksWebGL": 20,
+    "checksPlan": 4,
+    "jsErrors": 0,
+    "httpErrors": 0,
+    "switchSamples": 40,
+    "fixturePhysicalSafari": false,
+    "rows": [
+      {
+        "id": "atlas-home-base",
+        "pose": {
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-home-base-inicio.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 5855,
+            "sdCrop": 70.59,
+            "luminanceSpanCrop": 152,
+            "captureObservedAtMs": 4683,
+            "sha256": "7bbce6e4a1f449cf16838af27fad3e8a83a010abdc4586c32aad9699f1c6a0dd"
+          }
+        }
+      },
+      {
+        "id": "atlas-home-prototype",
+        "pose": {
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-home-prototype-inicio.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 6033,
+            "sdCrop": 70.62,
+            "luminanceSpanCrop": 152,
+            "captureObservedAtMs": 3509,
+            "sha256": "39296d8ed31db895d27692dd7cc0dd67aac061a1828b4778622449e6c536a17c"
+          }
+        }
+      },
+      {
+        "id": "atlas-trinquetFar-base",
+        "pose": {
+          "range": 421,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3780,
+              200,
+              -1039.9999999999998
+            ],
+            "target": [
+              3460,
+              59.900000000000006,
+              -1274.9999999999998
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 37,
+            "targetLift": 12,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-trinquetFar-base-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 11920,
+            "sdCrop": 38.06,
+            "luminanceSpanCrop": 212,
+            "captureObservedAtMs": 6259,
+            "sha256": "e753c990b93c1ba5fbb9a1c43f9baf91cb65c7f7dfe703f6535569b489927ca4"
+          }
+        }
+      },
+      {
+        "id": "atlas-trinquetFar-prototype",
+        "pose": {
+          "range": 421,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3780,
+              200,
+              -1039.9999999999998
+            ],
+            "target": [
+              3460,
+              59.900000000000006,
+              -1274.9999999999998
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 37,
+            "targetLift": 12,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-trinquetFar-prototype-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 11780,
+            "sdCrop": 38.2,
+            "luminanceSpanCrop": 212,
+            "captureObservedAtMs": 5964,
+            "sha256": "3096e4e3454bca85519ce6deeb27e3414e7b0cdf4878c2072e532aa87834020d"
+          }
+        }
+      },
+      {
+        "id": "atlas-aiguaFar-base",
+        "pose": {
+          "range": 396,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              4640,
+              139,
+              -1375
+            ],
+            "target": [
+              4371,
+              51.91000000000002,
+              -1652
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 36,
+            "targetLift": 7.649999999999999,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-aiguaFar-base-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 3503,
+            "sdCrop": 14.6,
+            "luminanceSpanCrop": 169,
+            "captureObservedAtMs": 4720,
+            "sha256": "319147f1959d091226c20b52c185778a687f22bc67c60bae594b76b665b996c2"
+          }
+        }
+      },
+      {
+        "id": "atlas-aiguaFar-prototype",
+        "pose": {
+          "range": 396,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              4640,
+              139,
+              -1375
+            ],
+            "target": [
+              4371,
+              51.91000000000002,
+              -1652
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 36,
+            "targetLift": 7.649999999999999,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-aiguaFar-prototype-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 3516,
+            "sdCrop": 16.09,
+            "luminanceSpanCrop": 187,
+            "captureObservedAtMs": 4601,
+            "sha256": "fe9161c00766cf22c22885240590e114405412d7f93bd81a4785288bcde6ccfa"
+          }
+        }
+      },
+      {
+        "id": "atlas-trinquetNear-base",
+        "pose": {
+          "range": 103,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3537.0000000000005,
+              92,
+              -1215
+            ],
+            "target": [
+              3460.0000000000005,
+              59,
+              -1275
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 45,
+            "targetLift": 11.099999999999994,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "torre",
+          "place": "alqueria-aigua-fresca",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [
+            "alqueria-aigua-fresca"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "atlas-trinquetNear-base-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 8595,
+            "sdCrop": 44.32,
+            "luminanceSpanCrop": 220,
+            "captureObservedAtMs": 5515,
+            "sha256": "ca4ff30e9d578a9be2a1ca27fdab9d8cef8f6bf9aa5063c6367671600fe8acb1"
+          }
+        }
+      },
+      {
+        "id": "atlas-trinquetNear-prototype",
+        "pose": {
+          "range": 103,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3537.0000000000005,
+              92,
+              -1215
+            ],
+            "target": [
+              3460.0000000000005,
+              59,
+              -1275
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 45,
+            "targetLift": 11.099999999999994,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "torre",
+          "place": "alqueria-aigua-fresca",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal"
+          ],
+          "loaded": [
+            "alqueria-aigua-fresca"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          }
+        ],
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 11,
+        "detail": {
+          "range": 37,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3515.784690343089,
+              63.04352542222405,
+              -1246.3934884859993
+            ],
+            "target": [
+              3485.2579431053096,
+              52.595269115024045,
+              -1265.0768710976472
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 81.37225757001704,
+            "targetLift": 4.84142556014168,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "fachada",
+          "place": "trinquet-municipal",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "trinquet-municipal"
+          ]
+        },
+        "return": {
+          "range": 30,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3513.4815196267014,
+              59.899960450707006,
+              -1249.8016199031454
+            ],
+            "target": [
+              3487.999989102144,
+              51.899960450707006,
+              -1263.999599058142
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 85.3208927716191,
+            "targetLift": 4.200000000000003,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "torre",
+          "place": "alqueria-aigua-fresca",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal"
+          ],
+          "loaded": [
+            "alqueria-aigua-fresca"
+          ]
+        },
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "atlas-trinquetNear-prototype-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 6670,
+            "sdCrop": 38.76,
+            "luminanceSpanCrop": 215,
+            "captureObservedAtMs": 5008,
+            "sha256": "8178618e5c84295d60e46f4a130938444ddc769d2a2739f60bb7206278e7a0dc"
+          },
+          "full": {
+            "image": "atlas-trinquetNear-prototype-detalle.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 6656,
+            "sdCrop": 46.65,
+            "luminanceSpanCrop": 205,
+            "captureObservedAtMs": 7521,
+            "sha256": "ce17290827a612a4a5dd795f823074594d4460517b24783445b53412c870971b"
+          }
+        }
+      },
+      {
+        "id": "atlas-aiguaNear-base",
+        "pose": {
+          "range": 74,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              4434,
+              75,
+              -1618
+            ],
+            "target": [
+              4372,
+              54,
+              -1652
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 9.66000000000001,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "fachada",
+          "place": "trinquet-municipal",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [
+            "trinquet-municipal"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "atlas-aiguaNear-base-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 3380,
+            "sdCrop": 30.3,
+            "luminanceSpanCrop": 228,
+            "captureObservedAtMs": 4116,
+            "sha256": "a3e2a466fba44dded3d23b379584ae4f17e69e9b3a54630a3b350cdc5f93fed4"
+          }
+        }
+      },
+      {
+        "id": "atlas-aiguaNear-prototype",
+        "pose": {
+          "range": 74,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              4434,
+              75,
+              -1618
+            ],
+            "target": [
+              4372,
+              54,
+              -1652
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 9.66000000000001,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "fachada",
+          "place": "trinquet-municipal",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "trinquet-municipal"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          }
+        ],
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 9,
+        "detail": {
+          "range": 42,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              4400.197462074464,
+              64.7564465530151,
+              -1623.659999009229
+            ],
+            "target": [
+              4372.000124186904,
+              50.4956293006631,
+              -1651.999595537485
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 77.86301802122455,
+            "targetLift": 6.155624971223006,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "torre",
+          "place": "alqueria-aigua-fresca",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal"
+          ],
+          "loaded": [
+            "alqueria-aigua-fresca"
+          ]
+        },
+        "return": {
+          "range": 37,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              4332.047807074101,
+              62.63455116406981,
+              -1598.388303888038
+            ],
+            "target": [
+              4309.917749793788,
+              49.98502334533371,
+              -1624.7506951974133
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 85.3169146299421,
+            "targetLift": 5.686719433136972,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "fachada",
+          "place": "trinquet-municipal",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "trinquet-municipal"
+          ]
+        },
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "atlas-aiguaNear-prototype-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 2531,
+            "sdCrop": 42.68,
+            "luminanceSpanCrop": 228,
+            "captureObservedAtMs": 4769,
+            "sha256": "76c2208689d34a96ee7b13fa0015a5bdf4e90e5b03a37529f538e2767ea365e8"
+          },
+          "full": {
+            "image": "atlas-aiguaNear-prototype-detalle.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 4106,
+            "sdCrop": 38.29,
+            "luminanceSpanCrop": 221,
+            "captureObservedAtMs": 6413,
+            "sha256": "5bb60cdf024076e5fe299334f903d388acc51a3086c5066b6168cafb10560fad"
+          }
+        }
+      },
+      {
+        "id": "sim-home-base",
+        "pose": {
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-home-base-inicio.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 2982,
+            "sdCrop": 32.16,
+            "luminanceSpanCrop": 137,
+            "captureObservedAtMs": 2917,
+            "sha256": "3bd3c92d713a23fae2a253cd87d8f3fde2b484d04bf9f7f1692908cdfc3dafca"
+          }
+        }
+      },
+      {
+        "id": "sim-home-prototype",
+        "pose": {
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-home-prototype-inicio.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 3047,
+            "sdCrop": 32.24,
+            "luminanceSpanCrop": 137,
+            "captureObservedAtMs": 3201,
+            "sha256": "eecfabc90194b0f1eb675aefaa6470e7503625816209dd140bec99d5c4582b62"
+          }
+        }
+      },
+      {
+        "id": "sim-trinquetFar-base",
+        "pose": {
+          "range": 421,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3780,
+              200,
+              -1039.9999999999998
+            ],
+            "target": [
+              3460,
+              59.900000000000006,
+              -1274.9999999999998
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 37,
+            "targetLift": 12,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-trinquetFar-base-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 11908,
+            "sdCrop": 37.35,
+            "luminanceSpanCrop": 191,
+            "captureObservedAtMs": 6087,
+            "sha256": "e11d9240887df05dad78a584d0394551416c5fc167d3b6c1abea0d75647ead6b"
+          }
+        }
+      },
+      {
+        "id": "sim-trinquetFar-prototype",
+        "pose": {
+          "range": 421,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3780,
+              200,
+              -1039.9999999999998
+            ],
+            "target": [
+              3460,
+              59.900000000000006,
+              -1274.9999999999998
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 37,
+            "targetLift": 12,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-trinquetFar-prototype-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 11953,
+            "sdCrop": 37.06,
+            "luminanceSpanCrop": 191,
+            "captureObservedAtMs": 6322,
+            "sha256": "e6036b955e02f05407ebdea38603787fb12dd943dd770332267e8d236368be2e"
+          }
+        }
+      },
+      {
+        "id": "sim-aiguaFar-base",
+        "pose": {
+          "range": 396,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              4640,
+              139,
+              -1375
+            ],
+            "target": [
+              4371,
+              51.91000000000002,
+              -1652
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 36,
+            "targetLift": 7.649999999999999,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-aiguaFar-base-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 8801,
+            "sdCrop": 26.59,
+            "luminanceSpanCrop": 178,
+            "captureObservedAtMs": 4869,
+            "sha256": "272ddbc011d2963ab17ec059b96b3c9b9e2b9de60c228033368d3267f3568fa4"
+          }
+        }
+      },
+      {
+        "id": "sim-aiguaFar-prototype",
+        "pose": {
+          "range": 396,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              4640,
+              139,
+              -1375
+            ],
+            "target": [
+              4371,
+              51.91000000000002,
+              -1652
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 36,
+            "targetLift": 7.649999999999999,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-aiguaFar-prototype-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 8805,
+            "sdCrop": 26.49,
+            "luminanceSpanCrop": 169,
+            "captureObservedAtMs": 4978,
+            "sha256": "f0f14b7b2a66d673fcb8f9d8e43a94af284401d8e66d00c17a1ad660e87ad0bd"
+          }
+        }
+      },
+      {
+        "id": "sim-trinquetNear-base",
+        "pose": {
+          "range": 103,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3537.0000000000005,
+              92,
+              -1215
+            ],
+            "target": [
+              3460.0000000000005,
+              59,
+              -1275
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 45,
+            "targetLift": 11.099999999999994,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "torre",
+          "place": "alqueria-aigua-fresca",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [
+            "alqueria-aigua-fresca"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "sim-trinquetNear-base-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 9099,
+            "sdCrop": 51.83,
+            "luminanceSpanCrop": 196,
+            "captureObservedAtMs": 6270,
+            "sha256": "cb95a38294413148b914f76031fa4d1ceafb66d2e74384c289a898dbef090d56"
+          }
+        }
+      },
+      {
+        "id": "sim-trinquetNear-prototype",
+        "pose": {
+          "range": 103,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3537.0000000000005,
+              92,
+              -1215
+            ],
+            "target": [
+              3460.0000000000005,
+              59,
+              -1275
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 45,
+            "targetLift": 11.099999999999994,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "torre",
+          "place": "alqueria-aigua-fresca",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal"
+          ],
+          "loaded": [
+            "alqueria-aigua-fresca"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          }
+        ],
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 9,
+        "detail": {
+          "range": 30,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3513.4815196267014,
+              59.899960450707006,
+              -1249.8016199031454
+            ],
+            "target": [
+              3487.999989102144,
+              51.899960450707006,
+              -1263.999599058142
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 85.3208927716191,
+            "targetLift": 4.200000000000003,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "fachada",
+          "place": "trinquet-municipal",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "trinquet-municipal"
+          ]
+        },
+        "return": {
+          "range": 30,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3513.4815196267014,
+              59.899960450707006,
+              -1249.8016199031454
+            ],
+            "target": [
+              3487.999989102144,
+              51.899960450707006,
+              -1263.999599058142
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 85.3208927716191,
+            "targetLift": 4.200000000000003,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "torre",
+          "place": "alqueria-aigua-fresca",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal"
+          ],
+          "loaded": [
+            "alqueria-aigua-fresca"
+          ]
+        },
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "sim-trinquetNear-prototype-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 6880,
+            "sdCrop": 50.62,
+            "luminanceSpanCrop": 195,
+            "captureObservedAtMs": 5815,
+            "sha256": "8528b63942f8eed8c0d29c1e527f99e6082628e2170d7c1fd58fb2900998e4fa"
+          },
+          "full": {
+            "image": "sim-trinquetNear-prototype-detalle.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 6761,
+            "sdCrop": 40.0,
+            "luminanceSpanCrop": 170,
+            "captureObservedAtMs": 8642,
+            "sha256": "42239ecab4849bbb716f0ddeb3d0b7efb2fbf0114ecd7bc6f3b8336f70645daf"
+          }
+        }
+      },
+      {
+        "id": "sim-aiguaNear-base",
+        "pose": {
+          "range": 74,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              4434,
+              75,
+              -1618
+            ],
+            "target": [
+              4372,
+              54,
+              -1652
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 9.66000000000001,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "fachada",
+          "place": "trinquet-municipal",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [
+            "trinquet-municipal"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "sim-aiguaNear-base-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 9895,
+            "sdCrop": 34.39,
+            "luminanceSpanCrop": 190,
+            "captureObservedAtMs": 4561,
+            "sha256": "7b9866dfe0228cba9eb5c1c397fce5195ebfd798431d5f6444e1977e43e00487"
+          }
+        }
+      },
+      {
+        "id": "sim-aiguaNear-prototype",
+        "pose": {
+          "range": 74,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              4434,
+              75,
+              -1618
+            ],
+            "target": [
+              4372,
+              54,
+              -1652
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 9.66000000000001,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "fachada",
+          "place": "trinquet-municipal",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "trinquet-municipal"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/trinquet-municipal-visit.json",
+            "assets/data/alqueria-aigua-fresca-visit.json"
+          ]
+        },
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "alqueria-aigua-fresca"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal"
+            ],
+            "high": [
+              "alqueria-aigua-fresca"
+            ],
+            "selected": "trinquet-municipal"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "alqueria-aigua-fresca"
+            ],
+            "high": [
+              "trinquet-municipal"
+            ],
+            "selected": "trinquet-municipal"
+          }
+        ],
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 1
+        },
+        "transitionSamples": 11,
+        "detail": {
+          "range": 38,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              4394.270657541066,
+              62.96038203438519,
+              -1624.6524010549224
+            ],
+            "target": [
+              4372.000145961349,
+              49.881186675281185,
+              -1651.9995246206126
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 84.85244338459782,
+            "targetLift": 5.541181586734027,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "torre",
+          "place": "alqueria-aigua-fresca",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal"
+          ],
+          "loaded": [
+            "alqueria-aigua-fresca"
+          ]
+        },
+        "return": {
+          "range": 38,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              4394.270657541066,
+              62.96038203438519,
+              -1624.6524010549224
+            ],
+            "target": [
+              4372.000145961349,
+              49.881186675281185,
+              -1651.9995246206126
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 84.85244338459782,
+            "targetLift": 5.541181586734027,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "fachada",
+          "place": "trinquet-municipal",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "trinquet-municipal"
+          ]
+        },
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "sim-aiguaNear-prototype-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 7854,
+            "sdCrop": 30.61,
+            "luminanceSpanCrop": 190,
+            "captureObservedAtMs": 5295,
+            "sha256": "222c9396ed9f9453e553a8990618764498ed5ae6ba00b44b25e36c2f423ffce2"
+          },
+          "full": {
+            "image": "sim-aiguaNear-prototype-detalle.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 10346,
+            "sdCrop": 32.51,
+            "luminanceSpanCrop": 178,
+            "captureObservedAtMs": 8276,
+            "sha256": "1d60e20c2d9922064f99ba90b3688b4827859a72671eeebe728bd1ae69403af2"
+          }
+        }
+      },
+      {
+        "id": "atlas-trinquetPlan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {
+          "range": null,
+          "view": null,
+          "stop": "fachada",
+          "place": "trinquet-municipal",
+          "backend": "2d",
+          "lod": [],
+          "loaded": []
+        },
+        "captures": {}
+      },
+      {
+        "id": "atlas-aiguaPlan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {
+          "range": null,
+          "view": null,
+          "stop": "torre",
+          "place": "alqueria-aigua-fresca",
+          "backend": "2d",
+          "lod": [],
+          "loaded": []
+        },
+        "captures": {}
+      },
+      {
+        "id": "sim-trinquetPlan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {
+          "range": null,
+          "view": null,
+          "stop": "fachada",
+          "place": "trinquet-municipal",
+          "backend": "2d",
+          "lod": [],
+          "loaded": []
+        },
+        "captures": {}
+      },
+      {
+        "id": "sim-aiguaPlan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/sagunto-north-terrain.js": 0,
+          "js/sagunto-north-visits.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {
+          "range": null,
+          "view": null,
+          "stop": "torre",
+          "place": "alqueria-aigua-fresca",
+          "backend": "2d",
+          "lod": [],
+          "loaded": []
+        },
+        "captures": {}
+      }
+    ]
+  }
+}
