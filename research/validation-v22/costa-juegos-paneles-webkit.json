@@ -1,0 +1,474 @@
+{
+  "atlas": {
+    "base": {
+      "tag": "atlas-base",
+      "lado-a": {
+        "proof": {
+          "native": true,
+          "post": true,
+          "steelTriangles": 2472,
+          "slots": 1,
+          "panel": null
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9472.881375506533,
+            8.099999999999998,
+            1988.809798878072
+          ],
+          "target": [
+            9479.190791367668,
+            8.35,
+            1971.5923289277202
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 4.36224567504874,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 18,
+        "above": 5,
+        "triangles": 1193382
+      },
+      "lado-b": {
+        "proof": {
+          "native": true,
+          "post": true,
+          "steelTriangles": 2472,
+          "slots": 1,
+          "panel": null
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9482.415225396524,
+            8.1,
+            1953.6799581970338
+          ],
+          "target": [
+            9479.190791367668,
+            8.35,
+            1971.5923289277202
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 4.36224567504874,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 18,
+        "above": 7,
+        "triangles": 506864
+      },
+      "tobogan": {
+        "proof": {
+          "native": true,
+          "post": true,
+          "steelTriangles": 2472,
+          "slots": 1,
+          "panel": null
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9472.537516629165,
+            8.1,
+            1959.396676618229
+          ],
+          "target": [
+            9479.190791367668,
+            8.35,
+            1971.5923289277202
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 4.36224567504874,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 14,
+        "above": 4,
+        "triangles": 505018
+      },
+      "ok": true
+    },
+    "candidate": {
+      "tag": "atlas-test",
+      "lado-a": {
+        "proof": {
+          "native": true,
+          "post": true,
+          "steelTriangles": 2472,
+          "slots": 1,
+          "panel": {
+            "visible": true,
+            "side": 0,
+            "transparent": true,
+            "opacity": 0.82,
+            "cast": false,
+            "tri": 64,
+            "texels": 16384
+          }
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9472.881375506533,
+            8.099999999999998,
+            1988.809798878072
+          ],
+          "target": [
+            9479.190791367668,
+            8.35,
+            1971.5923289277202
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 4.36224567504874,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 18,
+        "above": 5,
+        "triangles": 1194696
+      },
+      "lado-b": {
+        "proof": {
+          "native": true,
+          "post": true,
+          "steelTriangles": 2472,
+          "slots": 1,
+          "panel": {
+            "visible": true,
+            "side": 0,
+            "transparent": true,
+            "opacity": 0.82,
+            "cast": false,
+            "tri": 64,
+            "texels": 16384
+          }
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9482.415225396524,
+            8.1,
+            1953.6799581970338
+          ],
+          "target": [
+            9479.190791367668,
+            8.35,
+            1971.5923289277202
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 4.36224567504874,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 18,
+        "above": 7,
+        "triangles": 1504532
+      },
+      "tobogan": {
+        "proof": {
+          "native": true,
+          "post": true,
+          "steelTriangles": 2472,
+          "slots": 1,
+          "panel": {
+            "visible": true,
+            "side": 0,
+            "transparent": true,
+            "opacity": 0.82,
+            "cast": false,
+            "tri": 64,
+            "texels": 16384
+          }
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9472.537516629165,
+            8.1,
+            1959.396676618229
+          ],
+          "target": [
+            9479.190791367668,
+            8.35,
+            1971.5923289277202
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 4.36224567504874,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 14,
+        "above": 4,
+        "triangles": 1063329
+      },
+      "ok": true
+    },
+    "plan": {
+      "tag": "atlas-test-plano",
+      "ok": true
+    }
+  },
+  "sim": {
+    "base": {
+      "tag": "sim-base",
+      "lado-a": {
+        "proof": {
+          "native": true,
+          "post": true,
+          "steelTriangles": 2472,
+          "slots": 1,
+          "panel": null
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9472.881375506533,
+            8.099999999999998,
+            1988.809798878072
+          ],
+          "target": [
+            9479.190791367668,
+            8.35,
+            1971.5923289277202
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 4.36224567504874,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 18,
+        "above": 5,
+        "triangles": 1198566
+      },
+      "lado-b": {
+        "proof": {
+          "native": true,
+          "post": true,
+          "steelTriangles": 2472,
+          "slots": 1,
+          "panel": null
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9482.415225396524,
+            8.1,
+            1953.6799581970338
+          ],
+          "target": [
+            9479.190791367668,
+            8.35,
+            1971.5923289277202
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 4.36224567504874,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 18,
+        "above": 7,
+        "triangles": 509072
+      },
+      "tobogan": {
+        "proof": {
+          "native": true,
+          "post": true,
+          "steelTriangles": 2472,
+          "slots": 1,
+          "panel": null
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9472.537516629165,
+            8.1,
+            1959.396676618229
+          ],
+          "target": [
+            9479.190791367668,
+            8.35,
+            1971.5923289277202
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 4.36224567504874,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 14,
+        "above": 4,
+        "triangles": 1484448
+      },
+      "ok": true
+    },
+    "candidate": {
+      "tag": "sim-test",
+      "lado-a": {
+        "proof": {
+          "native": true,
+          "post": true,
+          "steelTriangles": 2472,
+          "slots": 1,
+          "panel": {
+            "visible": true,
+            "side": 0,
+            "transparent": true,
+            "opacity": 0.82,
+            "cast": false,
+            "tri": 64,
+            "texels": 16384
+          }
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9472.881375506533,
+            8.099999999999998,
+            1988.809798878072
+          ],
+          "target": [
+            9479.190791367668,
+            8.35,
+            1971.5923289277202
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 4.36224567504874,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 18,
+        "above": 5,
+        "triangles": 1198152
+      },
+      "lado-b": {
+        "proof": {
+          "native": true,
+          "post": true,
+          "steelTriangles": 2472,
+          "slots": 1,
+          "panel": {
+            "visible": true,
+            "side": 0,
+            "transparent": true,
+            "opacity": 0.82,
+            "cast": false,
+            "tri": 64,
+            "texels": 16384
+          }
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9482.415225396524,
+            8.1,
+            1953.6799581970338
+          ],
+          "target": [
+            9479.190791367668,
+            8.35,
+            1971.5923289277202
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 4.36224567504874,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 18,
+        "above": 7,
+        "triangles": 1491625
+      },
+      "tobogan": {
+        "proof": {
+          "native": true,
+          "post": true,
+          "steelTriangles": 2472,
+          "slots": 1,
+          "panel": {
+            "visible": true,
+            "side": 0,
+            "transparent": true,
+            "opacity": 0.82,
+            "cast": false,
+            "tri": 64,
+            "texels": 16384
+          }
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9472.537516629165,
+            8.1,
+            1959.396676618229
+          ],
+          "target": [
+            9479.190791367668,
+            8.35,
+            1971.5923289277202
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 4.36224567504874,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 14,
+        "above": 4,
+        "triangles": 1483556
+      },
+      "ok": true
+    },
+    "plan": {
+      "tag": "sim-test-plano",
+      "ok": true
+    }
+  }
+}
