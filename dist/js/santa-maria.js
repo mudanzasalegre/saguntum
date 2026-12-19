@@ -27,7 +27,7 @@ const COMPONENTS={
  'santa-maria-bovedas':['nervios','bovedas','boveda-abside','revestimiento-bovedas','revestimiento-abside'],
  'santa-maria-capillas':['capillas','pilares-capillas','cupula','linterna-epistola'],
  'santa-maria-abside':['abside','traceria-abside','contrafuertes-abside'],
- 'santa-maria-contrafuertes':['puentes-agua','contrafuertes','gargolas'],
+ 'santa-maria-contrafuertes':['puentes-agua','contrafuertes','gargolas','gargola-cavallers-baja'],
  'santa-maria-campanario':['campanario-base','campanario','campanas','corona-hierro'],
  'santa-maria-reloj':['reloj','campanario'],
  'santa-maria-plaza-mayor':['santa-maria-plaza-mayor'],
@@ -1152,6 +1152,17 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
   b.box(K('contrafuertes','mixed','stone'),outer,9.3,z,1.35,18.6,1.1);b.box(K('contrafuertes','modern','trim'),outer,18.78,z,1.6,.35,1.35);b.cylinder(K('contrafuertes','modern','trim'),outer,19.3,z,.14,.3,.7,6);
   b.beam(K('puentes-agua','mixed','trim'),[inner,24.3,z],[outer,18.4,z],.12);b.box(K('gargolas','mixed','stone'),outer+side*.65,17.95,z,1.1,.25,.32,0,.8);
  }
+ // Carrer dels Cavallers: the first complete paired outlet toward the
+ // feet after the north portal. The upper piece is unchanged. Register only
+ // the lower projection to the modelled cornice, not to an inferred survey.
+ {
+  const z=-3.45,face=20,top=13.63,k=K('gargola-cavallers-baja','mixed','stone');
+  const end=(x,low,high,w)=>[[x,low,z-w],[x,high,z-w],[x,high,z+w],[x,low,z+w]];
+  const root=end(face-.18,top-.23,top-.055,.21),tip=end(face+.65,top-.265,top-.09,.15),p=[];
+  quad(p,root[3],root[2],root[1],root[0]);quad(p,tip[0],tip[1],tip[2],tip[3]);
+  for(let i=0;i<4;i++){const j=(i+1)%4;quad(p,root[i],root[j],tip[j],tip[i]);}
+  b.raw(k,p,.88);
+ }
  // Both tiled lanterns are distinguishable in registered PNOA flights;
  // the 2025 true ortho supports the south footprint, grading north shadow
  // as weaker evidence. Only the north side retains its existing anchor.
@@ -1579,7 +1590,7 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  qa.interiorCameras=Object.entries(interiorViews).map(([id,view])=>({id,...view,sectionRequired:false,metricStatus:'Authored within modelled free space; not a surveyed visitor route.'}));
  let selected=null,readingMode='materials',sectionOpen=false,ground=heightAt;
  const markerGeo=new THREE.BufferGeometry(),markerMat=new THREE.LineBasicMaterial({color:'#85d5c8',transparent:true,opacity:.9}),marker=new THREE.Line(markerGeo,markerMat);marker.name='Parada seleccionada de Santa María';marker.visible=false;marker.userData.selectionHelper=true;group.add(marker);resources.materials.push(markerMat);resources.geometries.push(markerGeo);
- const sectionRemoved=new Set(['cubiertas','remates-cubierta','cierres-cubierta','bovedas','bovedas-laterales','bovedas-capillas','ovales-pies-evangelio','ovales-pies-epistola','boveda-abside','revestimiento-bovedas','revestimiento-abside','muro-norte','muro-occidental','portada-norte','portada-principal','cupula','linterna-epistola']);
+ const sectionRemoved=new Set(['cubiertas','remates-cubierta','cierres-cubierta','bovedas','bovedas-laterales','bovedas-capillas','ovales-pies-evangelio','ovales-pies-epistola','boveda-abside','revestimiento-bovedas','revestimiento-abside','muro-norte','muro-occidental','portada-norte','portada-principal','cupula','linterna-epistola','gargola-cavallers-baja']);
  function applyMaterials(){
   const focus=selected?focuses[selected]:null;
   for(const mesh of meshes){
