@@ -47,9 +47,11 @@ try{
    const pins=[...document.querySelectorAll('.sim-stop-marker:not([hidden])')].map(e=>e.getBoundingClientRect());
    const covered=pins.some(p=>panels.some(r=>p.right>r.left&&p.left<r.right&&p.top<r.bottom&&p.bottom>r.top));
    return {id:s.selected,hash:location.hash,level:s.heritage?.levels?.[model],stop:s.stop,places:s.places,pins:pins.length,covered,
-    triangles:s.triangles,overflow:document.documentElement.scrollWidth-innerWidth,failures:s.heritage?.failures};
+    triangles:s.triangles,overflow:document.documentElement.scrollWidth-innerWidth,failures:s.heritage?.failures,
+    exteriors:s.heritage?.exteriors,loaded:s.heritage?.loaded};
   },model);
   if(sample.overflow>1||sample.places!==37||sample.covered||sample.pins>(stop?0:touch?2:4)||Object.keys(sample.failures||{}).length)errors.push(sample);
+  assert.ok(Array.isArray(sample.exteriors)&&!sample.exteriors.some(k=>sample.loaded.includes(k)),id+' duplicate exterior');
   if(dir)await page.screenshot({path:join(dir,id+'.jpg'),type:'jpeg',quality:90,timeout:60000});
   if(!samples.length&&stop){
    const toggle=page.locator('#sim-title');

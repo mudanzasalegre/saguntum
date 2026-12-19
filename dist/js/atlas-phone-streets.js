@@ -40,14 +40,12 @@ export async function phoneStreets({sites,records,area,project,heightAt,glorieta
   else models.add(id);
  }
  if(models.has('berenguer'))models.add('diana');
+ let square;
  if(places.some(p=>p.id==='glorieta')){
-  const {createGlorietaSquare}=await import('./glorieta-square.js');
-  const {buildRomeu}=await import('./glorieta-romeu.js');
-  const square=createGlorietaSquare({layout:glorieta,project,heightAt});
-  const p=project(...glorieta.anchors.romeu),romeu=buildRomeu();
-  romeu.position.set(p.x,heightAt(p.x,p.z)+.14,p.z);
-  group.add(square.group,romeu);models.add('glorieta');
+  const {createGlorietaSpace}=await import('./glorieta.js');
+  square=createGlorietaSpace({layout:glorieta,project,heightAt});
+  group.add(square.group);models.add('glorieta');
   gardens.push(glorieta.perimeter.map(ll=>project(...ll)));
  }
- return {group,models,parts,gardens,baked,paving:await paving};
+ return {group,models,parts,gardens,baked,square,paving:await paving};
 }

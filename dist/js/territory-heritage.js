@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {documentData,loadHeritageCatalog} from './territory-heritage-catalog.js';
 import {buildHeritageModel,inRing,maskRing,modelId,normalizeBuildingId,overlapsRegisteredFootprint,releaseModel,warmHeritageModel} from './territory-heritage-models.js';
 import {overviewModels} from './territory-heritage-overview.js';
+import {townExteriors} from './territory-town-overviews.js';
 import {heritageWorker} from './territory-heritage-loader.js';
 import {dressHeritageSurfaces} from './territory-heritage-surface.js';
 import {heightOnPavement} from './territory-heritage-paving.js';
@@ -56,6 +57,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
  }
  let background=null,workerRequest=null;
  for(const [id,group] of low){group.name='Silueta territorial · '+id;root.add(group);}
+ const exteriors=townExteriors({places,project,root,low,mobile});
  scene.add(root);
  let desired=[],pending=false,disposed=false,historical=null,lastKey='',lastCheck=-Infinity;
  let requestedStop=null,nearNative=new Set(),lastApproach=null;
@@ -64,6 +66,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
  const prefetched=new Map(),warmed=new Map();let warming=0;
  let lastAltitude=0,lastQuality=0,focusX=0,focusZ=0;
  let status={requested:[],loaded:[],loading:false,failures:{},lastPreparation:null,theatreEra:'current',theatreTerrain:null};
+ Object.defineProperty(status,'exteriors',{enumerable:true,get:()=>[...exteriors.ready].filter(id=>root.visible&&low.get(id).visible)});
  Object.defineProperty(status,'silhouettes',{enumerable:true,get:()=>[...low].filter(([,mesh])=>root.visible&&mesh.visible&&mesh.userData.visualClaimIds).map(([id])=>id)});
  function warm(id,now){
   prefetched.set(id,now+45000);warming++;
@@ -311,6 +314,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   return pose;
  }
  function clear(){
+  exteriors.pause();
   clearTheatreEarlier(false);
   desired=[];nearNative.clear();historical=null;requestedStop=null;status.visit=null;lastApproach=status.approach=null;lastKey='';
   for(const id of [...loaded.keys()])remove(id);
@@ -478,6 +482,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
    for(const id of expired)remove(id);
    if(expired.length)notify();
    if(desired.some(missing))void schedule();
+   exteriors.update(x,z,altitude);
    return status.approach;
   },
   isReplaced(sourceId,x,z,rings,{visual=true}={}){
@@ -505,6 +510,6 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
    chooseLights();
    return true;
   },
-  clear,dispose(){if(disposed)return;disposed=true;background?.dispose();clear();lamps.dispose();roadMasks.dispose();for(const group of low.values())releaseModel(group);root.removeFromParent();}
+  clear,dispose(){if(disposed)return;disposed=true;exteriors.dispose();background?.dispose();clear();lamps.dispose();roadMasks.dispose();for(const group of low.values())releaseModel(group);root.removeFromParent();}
  };
 }

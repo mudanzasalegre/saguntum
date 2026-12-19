@@ -436,6 +436,7 @@ function applyRegionVisibility(){
  for(const item of [monuments,sacred,civic,archaeology,glorietaSite])if(item)item.group.visible=activeRegion==='sagunto'&&visible('monuments');
  if(excavation)excavation.group.visible=activeRegion==='sagunto'&&visible('monuments');
  glorietaSite?.setVegetation(visible('vegetation'));
+ monuments?.square?.setVegetation(visible('vegetation'));
  if(sacred?.sites?.calvario?.userData.vegetation)sacred.sites.calvario.userData.vegetation.visible=visible('vegetation');
  for(const id of ['berenguer','museo'])if(civic?.sites?.[id]?.userData.vegetation)civic.sites[id].userData.vegetation.visible=visible('vegetation');
  for(const id of [...archaeologicalVisitIds,'forum-plaza'])if(archaeology?.sites?.[id]?.group.userData.vegetation)archaeology.sites[id].group.userData.vegetation.visible=visible('vegetation');
@@ -1164,6 +1165,7 @@ async function buildRegion(region,ids,place){
   }
   if(streets){
     group.add(streets.group);
+    if(streets.square)monuments.square=streets.square;
     group.userData.streetModels=[...streets.models,...(skyline?['castle']:[])];
     for(const id of streets.models){
      const site=mapSites.find(s=>s.id===id),p=project(...site.coordinate);
@@ -1337,6 +1339,7 @@ async function init(){
  function frame(now){if(document.hidden){resolution?.reset();requestAnimationFrame(frame);return;}if(phoneDetail&&!first&&now-previous<1000/30-1){requestAnimationFrame(frame);return;}try{const delta=Math.min(.05,(now-previous)/1000);previous=now;
   if(animation){const a=animation,t=Math.min(1,(now-a.start)/a.duration),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;camera.position.lerpVectors(a.fromPos,a.toPos,e);controls.target.lerpVectors(a.fromTarget,a.toTarget,e);camera.fov=THREE.MathUtils.lerp(a.fromFov,a.toFov,e);camera.updateProjectionMatrix();if(t>=1){animation=null;viewLook.reset();setShadowFraming();}}
   if(activeRegion==='sagunto'&&glorietaSite?.group.visible)glorietaSite.animate(now/1000,glorietaWater,glorietaNight,camera);
+  if(activeRegion==='sagunto'&&monuments?.group.visible)monuments.square?.animate(now/1000,glorietaWater,glorietaNight,camera);
   controls.update(delta);
   const floor=cameraFloor(camera.position.x,camera.position.z);
   camera.position.y=Math.max(camera.position.y,floor+1.55);
