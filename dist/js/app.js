@@ -768,6 +768,33 @@ function dismissMapNotice(){
   $('editorial').prepend(retry);const streamed=$('atlas-streamed-3d');if(streamed)$('editorial').prepend(streamed);
  }
 }
+function continueAtlasPlan(){
+ dismissMapNotice();
+ if(guidedVisit()){
+  $(selected+'-panel')?.querySelector('[data-castle-start],.castle-stop-title')?.focus({preventScroll:true});
+  return;
+ }
+ if(!Object.hasOwn(byId,selected)){openCatalog();return;}
+ // A landscape or other unguided ficha is already open. Do not cover it
+ // with the catalogue, and respect the reader's folded notebook preference.
+ const panel=$('editorial');
+ if(panel.inert){
+  const show=$('editorial-show');if(show&&!show.hidden)show.focus({preventScroll:true});
+  return;
+ }
+ const clip=panel.getBoundingClientRect();
+ const natural=[
+  $('marjal-stop-photos')?.querySelector('details > summary'),
+  $('landscape-focuses')?.querySelector('button[aria-pressed="true"]'),
+  $('detail-back')
+ ].find(control=>{
+  if(!control||control.disabled||control.closest('[hidden],[inert]'))return false;
+  const r=control.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  return r.width>0&&r.height>0&&x>=Math.max(0,clip.left)&&x<=Math.min(innerWidth,clip.right)&&
+   y>=Math.max(0,clip.top)&&y<=Math.min(innerHeight,clip.bottom);
+ });
+ (natural||$('detail-back'))?.focus({preventScroll:true});
+}
 function toggleNearView(name=selected){if(!ready)return;refectorioDetail=false;if(name==='theatre'&&theatreEra==='historical'){
  // The modern observation pose may be inside the modern stage front. Keep the
  // selected period and use a measured, period-specific framing instead.
@@ -791,7 +818,7 @@ function setupUI(){
  $('cut-opening').oninput=e=>{excavation?.setOpening(Number(e.target.value)/100);$('cut-opening-value').textContent=e.target.value+' %';};
  $('show-cut-cover').onchange=e=>excavation?.setCoverShown(e.target.checked);
  $('show-hypotheses').onchange=e=>{excavation?.setHypotheses(e.target.checked);fly(selected);};$('historic-roof').onchange=e=>excavation?.setRoofOpen(e.target.checked);
- $('map-open').onclick=historicDialog;$('minimap').onclick=historicDialog;$('fallback-map').onclick=historicDialog;$('fallback-dismiss').onclick=()=>{dismissMapNotice();if(guidedVisit())$(selected+'-panel').querySelector('[data-castle-start],.castle-stop-title')?.focus({preventScroll:true});else openCatalog();};
+ $('map-open').onclick=historicDialog;$('minimap').onclick=historicDialog;$('fallback-map').onclick=historicDialog;$('fallback-dismiss').onclick=continueAtlasPlan;
  $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{toast('La pantalla completa no está disponible en este navegador.');}};
  $('zoom-in').onclick=()=>zoom(.8);$('zoom-out').onclick=()=>zoom(1.25);$('north-button').onclick=()=>{if(!controls)return;animation=null;const d=camera.position.distanceTo(controls.target),p=controls.getPolarAngle();camera.position.copy(controls.target).add(new THREE.Vector3(0,Math.cos(p)*d,-Math.sin(p)*d));controls.update();toast('Vista orientada al norte');};
  document.querySelectorAll('[data-light]').forEach(b=>b.onclick=()=>setLight(b.dataset.light));$('rotate-button').onclick=()=>{if(!controls)return;animation=null;controls.autoRotate=!controls.autoRotate;$('rotate-button').setAttribute('aria-pressed',String(controls.autoRotate));};

@@ -1,0 +1,75 @@
+{
+  "base": "38fabe73075783a4422c0253bbfa781f1aeaea12",
+  "appSha256": "6c492f33a792fc1f0f8f5ed2a8dd010eda3cf55729a73268208d3ad02a3933fd",
+  "viewport": [
+    375,
+    664
+  ],
+  "deviceScaleFactor": 3,
+  "baselineAfterContinue": "catalog intercepted the gallery click",
+  "sessions": {
+    "ceacv-touch": {
+      "ok": true,
+      "hash": "#marjal-moros/ceacv",
+      "gesture": "touch",
+      "catalogAfter": false,
+      "focused": "SUMMARY",
+      "assetLoaded": true,
+      "selected3D": null
+    },
+    "ceacv-keyboard": {
+      "ok": true,
+      "hash": "#marjal-moros/ceacv",
+      "gesture": "keyboard",
+      "catalogAfter": false,
+      "focused": "SUMMARY",
+      "assetLoaded": true,
+      "selected3D": null
+    },
+    "santa-keyboard": {
+      "ok": true,
+      "hash": "#santa-maria/santa-maria-portada-sur",
+      "gesture": "keyboard",
+      "catalogAfter": false,
+      "focused": "H2",
+      "assetLoaded": false,
+      "selected3D": null
+    },
+    "overview-keyboard": {
+      "ok": true,
+      "hash": "#atlas",
+      "gesture": "keyboard",
+      "catalogAfter": true,
+      "focused": "catalog-search",
+      "assetLoaded": false,
+      "selected3D": null
+    },
+    "ceacv-folded": {
+      "ok": true,
+      "hash": "#marjal-moros/ceacv",
+      "gesture": "keyboard",
+      "catalogAfter": false,
+      "focused": "editorial-show",
+      "assetLoaded": false,
+      "selected3D": null
+    },
+    "ceacv-retry": {
+      "ok": true,
+      "hash": "#marjal-moros/ceacv",
+      "gesture": "keyboard",
+      "catalogAfter": false,
+      "focused": "BODY",
+      "assetLoaded": false,
+      "selected3D": "seguro"
+    },
+    "ceacv-compatible": {
+      "ok": true,
+      "hash": "#marjal-moros/ceacv",
+      "gesture": "keyboard",
+      "catalogAfter": false,
+      "focused": "BODY",
+      "assetLoaded": false,
+      "selected3D": "progresivo"
+    }
+  }
+}
