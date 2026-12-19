@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {pavingTexture} from './street-materials.js';
+import {leafPrint} from './context-trees.js';
 import {windowSheet} from './context-joinery.js';
 
 // Half-lap courses, 250 x 62.5 mm including mortar. The texture covers
@@ -33,7 +34,7 @@ export function portMaterials(gardens=true){
   asphalt:pavingTexture('asphalt'),paving:pavingTexture('paving'),
   gravel:pavingTexture('path'),concrete:pavingTexture('render'),roof:pavingTexture('paving'),
   'residential-brick':brick(),'residential-plinth':pavingTexture('limestone'),
-  'residential-window':windowSheet()
+  'residential-window':windowSheet(),'leaf-crown':leafPrint()
  };
  // The contours already have UVs constructed with a 2 m period.
  maps.paving.repeat.set(.625,.625);

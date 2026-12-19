@@ -168,7 +168,7 @@
       "label": "El acceso",
       "regionId": "conjunto",
       "period": "mixed",
-      "intro": "El paso entre calle y jardín permite leer los cambios de uso del conjunto.",
+      "intro": "Sigue el eje del paseo desde la avenida. La cancela se abre entre los machones de ladrillo, en la línea de la verja.",
       "narrative": "Acércate a la verja y sigue la transición entre la acera, el acceso y el paseo. Observa cómo cambia la escala al entrar en el recinto.",
       "facts": [
         {
@@ -196,12 +196,12 @@
       "coordinateConfidence": "approximate",
       "coordinateMethod": "Foco registrado con el modelo tridimensional del edificio y la cartografía de contexto. Posición de observación y cotas no levantadas interpretativas.",
       "coordinate": [
-        -0.222636,
-        39.65959156
+        -0.222692169,
+        39.659531156
       ],
       "coordinates": [
-        -0.222636,
-        39.65959156
+        -0.222692169,
+        39.659531156
       ],
       "coordinateSourceIds": [
         "g-catastro",
@@ -215,11 +215,11 @@
       "fabricStatus": "mixed",
       "recommendedMode": "current",
       "mapScope": "recinto",
-      "elevation": 1.3331049971322848,
+      "elevation": 1.6994185505237978,
       "localTarget": [
-        50.03455917353767,
-        1.3331049971322848,
-        -72.53210448019718
+        45.222245553301036,
+        1.6994185505237978,
+        -65.80748591985594
       ],
       "requiresSection": false,
       "interiorView": false,

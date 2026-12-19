@@ -88,6 +88,27 @@ for(const key of ['gerencia','sanatorio','talleres','museo-industrial','economat
   const factory=Object.values(await import('../dist/js/'+key+'-context.js')).find(f=>f.name?.startsWith('create'));
   const context=factory({contextData,project,heightAt:ground});
   verifyGeometry(context);
+  if(key==='gerencia'){
+   const entry=context.qa.entrance,gate=contextData.gates[0];
+   const path=contextData.paths.find(p=>p.id==='gerencia-path-0-0');
+   assert.deepEqual(gate.coordinate,path.coordinates[0]);
+   assert.deepEqual(context.focuses['gerencia-acceso'].coordinate,gate.coordinate);
+   assert(entry.crossings.every(n=>n>4));
+   const rails=contextData.fences.flatMap(r=>r.coordinates.map(([lon,lat])=>project(lon,lat)));
+   for(const [x,z]of entry.piers){
+    assert(rails.some(p=>Math.hypot(p.x-x,p.z-z)<.002));
+    for(const area of contextData.surfaces.filter(r=>r.component==='gerencia-road')){
+     assert(!pointInPolygon(x,z,ring(area.coordinates)));
+    }
+   }
+   assert.equal(entry.lamps.length,2);
+  }
+  if(key==='begona'){
+   const {kiosk,trees,circles}=context.qa.alameda;
+   for(const [x,,z]of [kiosk,...trees,...circles]){
+    assert(contextData.surfaces.some(s=>s.component==='begona-paving'&&pointInPolygon(x,z,ring(s.coordinates))));
+   }
+  }
   const initial=[...context.ownedResources.geometries];
   let release=0;
   for(const g of initial)g.addEventListener('dispose',()=>release++);

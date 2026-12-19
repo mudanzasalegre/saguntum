@@ -61,16 +61,16 @@
       "sha256": "f6901e8769c6f1976d6383be4b795dfba481cda1bbb861bf9b6b33ca830b4e46"
     },
     "gerencia-context": {
-      "bytes": 1835715,
-      "gzipBytes": 353908,
-      "gzipSha256": "eaaf3d62706e0c319dbd100e7ef929bd07cefd0f2b0d0f9d54523806c9466e66",
-      "sha256": "7209989b6735a9460087ca40298da10900bc04f382212e730d06b1515cbe2e73"
+      "bytes": 1835844,
+      "gzipBytes": 353900,
+      "gzipSha256": "c7afd0cfd3e302457fc8a6dad7a73683a1f90c5279a4496467249a5f9b7c3e6c",
+      "sha256": "83205595d05a1335c41b2fc2e8a541f10e6f43c6683746b7616ae10f7e5ec2cd"
     },
     "gerencia-plan": {
-      "bytes": 451676,
-      "gzipBytes": 77259,
-      "gzipSha256": "3539b26591040f7dec24f7db5c63436fa29b0bcc32c49d1bf7062f6f1184f844",
-      "sha256": "650cc3b1054d302547e6ca791c178a61d81666d4bcc3f4d30df2b92cece838cf"
+      "bytes": 451680,
+      "gzipBytes": 77262,
+      "gzipSha256": "aee8e9a44c54a04faebf1ed64d36ed7eff80a1c1acb4d6a522068772cbc47e87",
+      "sha256": "8e4287078b7a73b487344107da4b2c3cc1ebee80a82dd4a3a820d0758cca6ac2"
     },
     "glorieta-sector-cartography": {
       "bytes": 1592107,
