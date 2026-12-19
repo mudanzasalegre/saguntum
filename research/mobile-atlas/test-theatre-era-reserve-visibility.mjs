@@ -33,7 +33,11 @@ const oldName='Teatro anterior a la reforma de 1990 · alineado con ICV 1977';
 function state(label){
  const visible=new Set();env.group.traverseVisible(o=>visible.add(o));
  const ancient=env.group.getObjectByName(oldName),modern=env.group.getObjectByName(currentName);
- const low=env.group.getObjectByName('Silueta territorial · theatre');
+ // On a slow system the independently streamed exterior can already have
+ // replaced the initial silhouette while the full theatre is still pending.
+ const low=env.group.getObjectByName('Teatro Romano · vista de conjunto')??
+  env.group.getObjectByName('Silueta territorial · theatre');
+ assert(low,'theatre must retain its territorial representation');
  return {label,era:env.stats.theatreEra,ground:env.stats.theatreTerrain,low:visible.has(low),modern:visible.has(modern),ancient:visible.has(ancient),modernResident:!!modern,listedLow:env.stats.silhouettes.includes('theatre'),loaded:[...env.stats.loaded],claims:claimIds.map(id=>env.isReplaced(id,p.x,p.z,null))};
 }
 const claimIds=['203140142','cat-3556901YJ3935N_part1-0','cat-3556901YJ3935N_part2-0'],p=project(-.277976444994,39.676875026571);
