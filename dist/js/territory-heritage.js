@@ -10,7 +10,7 @@ import {atlasRoadMasks,maxLocalHeritage} from './territory-heritage-roadmask.js'
 import {bindHeritageVisit} from './territory-heritage-visit.js';
 import {sectionWindow} from './territory-heritage-section.js';
 import {ceacvVisualClaim} from './territory-marjal-ceacv-claim.js';
-import {eraVisualClaim} from './territory-marjal-era-claim.js';
+import {eraVisualClaim,senillarVisualClaim} from './territory-marjal-era-claim.js';
 import {updateSantaMariaSectionPresentation} from './santa-maria-section-control.js';
 import {heritageWindow} from './territory-stream-policy.js';
 import {sampleHeritageBarriers} from './territory-collision-heritage.js';
@@ -141,9 +141,10 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   claimGrid.clear();registeredGrid.clear();claimIds.clear();visualClaimIds.clear();propGrid.clear();greenGrid.clear();
   const claims=[...loaded.values()].flatMap(m=>m.claims);
   const marjal=loaded.get('marjal-moros')?.group;
-  const ceacv=ceacvVisualClaim(marjal),era=eraVisualClaim(marjal);
+  const ceacv=ceacvVisualClaim(marjal),era=eraVisualClaim(marjal),senillar=senillarVisualClaim(marjal);
   if(ceacv)visualClaimIds.add(normalizeBuildingId(ceacv));
   if(era)visualClaimIds.add(normalizeBuildingId(era));
+  if(senillar)visualClaimIds.add(normalizeBuildingId(senillar));
   for(const [id,mesh] of low)if(!loaded.has(id)){
    const visual=mesh.userData.visualClaimIds;
    if(visual)for(const source of visual)visualClaimIds.add(normalizeBuildingId(source));
