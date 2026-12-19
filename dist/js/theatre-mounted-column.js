@@ -1,6 +1,7 @@
 // Shared rendering of the one reconstructed column seen in the
 // images of the rehabilitated stage. This is not a Roman-era restitution.
 import * as THREE from '../assets/vendor/three.core.js';
+import {stoneField} from './theatre-stone-field.js';
 const noise=n=>{const f=Math.sin(n*127.13+43.7)*43758.5453;return f-Math.floor(f);};
 const quad=(out,a,b,c,d)=>out.push(...a,...b,...c,...a,...c,...d);
 export function appendMountedStageColumn(b,K){
@@ -106,15 +107,11 @@ export function makeColumnStoneGrain(T){
  const n=512,canvas=document.createElement('canvas');
  canvas.width=canvas.height=n;
  const ctx=canvas.getContext('2d'),img=ctx.createImageData(n,n),d=img.data;
- const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
- function field(x,y,step,salt){
-  const u=x/step,v=y/step,i=u|0,j=v|0,p=n/step;
-  const at=(a,b)=>noise((a%p)*1777+(b%p)*4729+salt);
-  return lerp(lerp(at(i,j),at(i+1,j),ease(u-i)),lerp(at(i,j+1),at(i+1,j+1),ease(u-i)),ease(v-j));
- }
+ const field=stoneField(noise,n,1777,4729);
+ const mottling=field(32,331),chips=field(8,1213),sand=field(2,8711),pigment=field(16,3311);
  for(let y=0;y<n;y++) for(let x=0;x<n;x++){
-  const mottles=field(x,y,32,331),facets=field(x,y,8,1213),fine=field(x,y,2,8711);
-  const scatter=noise(1673+x*29+y*557),hue=field(x,y,16,3311)-.5;
+  const mottles=mottling(x,y),facets=chips(x,y),fine=sand(x,y);
+  const scatter=noise(1673+x*29+y*557),hue=pigment(x,y)-.5;
   const pore=Math.max(0,.27-facets)*(-68-26*fine)*(mottles*.62+.69);
   const lift=(mottles-.5)*22+(facets-.5)*30+(fine-.5)*36+(scatter-.5)*16+pore;
   const i=4*(y*n+x);

@@ -58,7 +58,11 @@ function cutMesh(mesh,cuts,stats){
     extra[name]=[];storage[name]=new attr.array.constructor(attr.itemSize);
   }
   let next=p.count;
+  // Terrain, road surfaces and city batches already carry world coordinates.
+  // Retain full attribute decoding and transforms for all other meshes.
+  const direct=!p.normalized&&!p.isInterleavedBufferAttribute&&!p.isFloat16BufferAttribute&&p.itemSize===3&&mesh.matrixWorld.equals(new THREE.Matrix4());
   function point(i){
+    if(direct)return i<p.count?world.fromArray(p.array,i*3):world.fromArray(extra.position,(i-p.count)*3);
     if(i<p.count)world.fromBufferAttribute(p,i);
     else world.fromArray(extra.position,(i-p.count)*p.itemSize);
     return world.applyMatrix4(mesh.matrixWorld);
@@ -111,22 +115,26 @@ function cutMesh(mesh,cuts,stats){
       poly=negative;
     }
   }
-  const spans=[],stride=96*3;
+  const spans=[],stride=32*3;
   for(let first=0;first<count;first+=stride){
     const end=Math.min(first+stride,count);
     let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
     for(let i=first;i<end;i++){
-      const v=point(index?index[i]:i);
-      x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);z0=Math.min(z0,v.z);z1=Math.max(z1,v.z);
+      const id=index?index[i]:i;
+      const x=direct?p.array[id*3]:point(id).x,z=direct?p.array[id*3+2]:world.z;
+      x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z);
     }
     spans.push({first,end,x0,x1,z0,z1,output:null});
   }
   let changed=false;
   for(const {planes} of cuts){
     let removed=0;
-    const mask=i=>{
-      const v=point(i);let bits=0;
-      for(let j=0;j<planes.length;j++)if(planes[j].distanceToPoint(v)>=-1e-7)bits|=1<<j;
+    const mask=(i,candidates)=>{
+      const {x,z}=point(i);let bits=0;
+      for(let j=0;j<planes.length;j++)if(candidates&(1<<j)){
+        const {normal,constant}=planes[j];
+        if(normal.x*x+normal.z*z+constant>=-1e-7)bits|=1<<j;
+      }
       return bits;
     };
     for(const span of spans){
@@ -139,7 +147,7 @@ function cutMesh(mesh,cuts,stats){
       let out=null;
       for(let i=start;i<stop;i+=3){
         const a=ids?ids[i]:i,b=ids?ids[i+1]:i+1,c=ids?ids[i+2]:i+2;
-        if(mask(a)&mask(b)&mask(c)){
+        if(mask(c,mask(b,mask(a,-1)))){
           if(out)out.push(a,b,c);
           continue;
         }

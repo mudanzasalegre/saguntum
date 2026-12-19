@@ -1,3 +1,4 @@
+import {stoneField} from './theatre-stone-field.js';
 // Stage-facing fragment next to the documented column mounting.
 // Shape and colour are visual interpretations within the prior footprint.
 export function appendStageStoneBesideColumn(batch,key,crownKey){
@@ -61,14 +62,10 @@ export function makeStageRubbleFinish(T){
  canvas.width=canvas.height=n;
  const ctx=canvas.getContext('2d'),img=ctx.createImageData(n,n),d=img.data;
  const rnd=n=>{const f=Math.sin(773.71+n*57.17)*42297.23;return f-Math.floor(f);};
- const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
- function field(x,y,step,salt){
-  const u=x/step,v=y/step,i=u|0,j=v|0,p=n/step;
-  const at=(a,b)=>rnd((a%p)*1571+(b%p)*2837+salt);
-  return lerp(lerp(at(i,j),at(i+1,j),ease(u-i)),lerp(at(i,j+1),at(i+1,j+1),ease(u-i)),ease(v-j));
- }
+ const field=stoneField(rnd,n,1571,2837);
+ const cloud=field(32,701),flakes=field(8,1573),sand=field(2,6739),tone=field(16,2541);
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-  const broad=field(x,y,32,701),chips=field(x,y,8,1573),grain=field(x,y,2,6739),pigment=field(x,y,16,2541);
+  const broad=cloud(x,y),chips=flakes(x,y),grain=sand(x,y),pigment=tone(x,y);
   const scatter=rnd(1070+x*41+y*667);
   const pits=Math.max(0,.35-chips)*(46+grain*35)*(broad*.78+.61);
   const light=(broad-.5)*27+(chips-.5)*42+(grain-.5)*36+(scatter-.5)*19-pits;
@@ -89,15 +86,21 @@ export function makeStageRubbleCrown(T){
  canvas.width=w;canvas.height=h;
  const ctx=canvas.getContext('2d'),img=ctx.createImageData(w,h),pixels=img.data;
  const rnd=n=>{const f=Math.sin(171.21+n*73.33)*42157.35;return f-Math.floor(f);};
+ // Two extra cells cover both the distorted edge and its 3×3 search.
+ const cols=Math.ceil(w/39)+4,rows=Math.ceil(h/57)+4;
+ const sites=Array.from({length:cols*rows},(_,i)=>{
+  const k=(i%cols-2)*1289+(Math.floor(i/cols)-2)*739;
+  return {x:.68*rnd(k),y:.68*rnd(k+9),p:rnd(k+4)};
+ });
  const clamp=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=clamp(x);return x*x*(3-2*x);};
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const a=x/39+.16*Math.sin(y*.116+x*.021)+.083*Math.sin(y*.266-x*.123);
   const b=y/57+.12*Math.sin(x*.126+y*.062)+.071*Math.sin(x*.217+y*.157);
   const i=Math.floor(a),j=Math.floor(b);let d0=Infinity,d1=Infinity,p=0;
   for(let v=j-1;v<=j+1;v++)for(let u=i-1;u<=i+1;u++){
-   const k=u*1289+v*739;
-   const dx=a-u-.15-.68*rnd(k),dy=b-v-.15-.68*rnd(k+9),r=dx*dx+dy*dy;
-   if(r<d0){d1=d0;d0=r;p=rnd(k+4);}else if(r<d1){d1=r;}
+   const site=sites[(v+2)*cols+u+2];
+   const dx=a-u-.15-site.x,dy=b-v-.15-site.y,r=dx*dx+dy*dy;
+   if(r<d0){d1=d0;d0=r;p=site.p;}else if(r<d1){d1=r;}
   }
   const seam=1-sm((Math.sqrt(d1)-Math.sqrt(d0))/.11);
   const broad=Math.sin(x*.043+.58*Math.sin(y*.071))*.5+Math.sin(y*.082-x*.036)*.5;

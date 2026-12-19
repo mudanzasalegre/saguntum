@@ -1,3 +1,4 @@
+import {stoneField} from './theatre-stone-field.js';
 // Shared by the Atlas model and the Simulador heritage worker.
 // Procedural stone joints run along the barrel as in the 2011/2020 photos;
 // the map is not derived from their pixels and is not an as-built survey.
@@ -31,18 +32,13 @@ export function theatreVaultCourseTexture(THREE){
  // Restrict irregular grain to the stone faces. Existing mortar and
  // highlight lines stay unaltered. This does not assign damp or dates.
  const data=ctx.getImageData(0,0,n,n),bytes=data.data;
- const smooth=t=>t*t*(3-2*t);
- function field(x,y,seed,span){
-  const u=x/span,v=y/span,ix=Math.floor(u),iy=Math.floor(v),px=smooth(u-ix),py=smooth(v-iy),period=n/span;
-  const mix=(a,b,t)=>a+(b-a)*t;
-  const at=(i,j)=>noise((i%period)*1031+(j%period)*347+seed);
-  return mix(mix(at(ix,iy),at(ix+1,iy),px),mix(at(ix,iy+1),at(ix+1,iy+1),px),py);
- }
+ const field=stoneField(noise,n,1031,347);
+ const areas=field(16,371),specks=field(4,419),cloud=field(32,681);
  for(const {x,y,w,h,k} of facets){
   for(let j=Math.max(0,Math.ceil(y+4.4));j<Math.min(n,y+h-4.4);j++)
    for(let i=Math.max(0,Math.ceil(x+4.4));i<Math.min(n,x+w-4.4);i++){
     const d=Math.min(i-x-4,x+w-i-4,j-y-4,y+h-j-4);
-    const area=field(i,j,371,16),speck=field(i,j,419,4),broad=field(i,j,681,32);
+    const area=areas(i,j),speck=specks(i,j),broad=cloud(i,j);
     const pore=noise(5501+i*7+j*997);
     const delta=Math.round(Math.min(1,d/4)*(1+1.12*(k-.5))*((broad-.5)*8+Math.max(0,area-.54)*(-33-23*speck)+Math.max(0,.35-area)*22+(pore>.965&&area>.50?-8:pore<.038?3:0)));
     const o=4*(j*n+i);

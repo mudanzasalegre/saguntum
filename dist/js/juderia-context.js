@@ -68,12 +68,18 @@ function walkingStone(kind){
  const t=new THREE.CanvasTexture(c);t.name=kind+'-procedural';t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
 }
 class Batch{
- constructor(){this.parts=new Map();}
+ constructor(){this.parts=new Map();this.tints=new Map();}
  triangle(kind,a,b,c,tint='#ffffff'){
-  const col=color(tint);let d=this.parts.get(kind);if(!d){d={p:[],u:[],c:[]};this.parts.set(kind,d);}
-  const n=new THREE.Vector3().subVectors(new THREE.Vector3(...b),new THREE.Vector3(...a)).cross(new THREE.Vector3().subVectors(new THREE.Vector3(...c),new THREE.Vector3(...a)));
-  const horizontal=Math.abs(n.y)>=Math.max(Math.abs(n.x),Math.abs(n.z)),alongX=Math.abs(n.z)>=Math.abs(n.x),repeat=authoredSetts(kind)?2.84:kind==='paving'?2.4:kind==='tile'?3:4;
-  for(const v of[a,b,c]){d.p.push(...v);d.c.push(col.r,col.g,col.b);d.u.push((horizontal?v[0]:alongX?v[0]:v[2])/repeat,(horizontal?v[2]:v[1])/repeat);}
+  let col=tint?.isColor?tint:this.tints.get(tint);
+  if(!col){col=color(tint);this.tints.set(tint,col);}
+  let d=this.parts.get(kind);if(!d){d={p:[],u:[],c:[]};this.parts.set(kind,d);}
+  const u=b[0]-a[0],v=b[1]-a[1],w=b[2]-a[2],x=c[0]-a[0],y=c[1]-a[1],z=c[2]-a[2];
+  const nx=Math.abs(v*z-w*y),ny=Math.abs(w*x-u*z),nz=Math.abs(u*y-v*x);
+  const horizontal=ny>=Math.max(nx,nz),s=horizontal||nz>=nx?0:2,t=horizontal?2:1;
+  const repeat=authoredSetts(kind)?2.84:kind==='paving'?2.4:kind==='tile'?3:4;
+  d.p.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]);
+  d.c.push(col.r,col.g,col.b,col.r,col.g,col.b,col.r,col.g,col.b);
+  d.u.push(a[s]/repeat,a[t]/repeat,b[s]/repeat,b[t]/repeat,c[s]/repeat,c[t]/repeat);
  }
  quad(kind,a,b,c,d,tint){this.triangle(kind,a,b,c,tint);this.triangle(kind,a,c,d,tint);}
  box(kind,x,y,z,w,h,d,yaw=0,tint='#ffffff'){
