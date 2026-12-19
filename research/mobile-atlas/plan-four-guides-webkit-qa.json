@@ -1,0 +1,255 @@
+{
+  "base": "49b8a4911b073b88e47121d58b9aceeb2ef1d9f0",
+  "sessions": {
+    "atlas-blocked": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [],
+      "checkedStops": [
+        "ayuntamiento/conjunto",
+        "ayuntamiento/fachada",
+        "ayuntamiento/reloj",
+        "ayuntamiento/autonomia",
+        "ayuntamiento/glorieta",
+        "ayuntamiento/zaguan",
+        "ayuntamiento/plenos",
+        "ayuntamiento/presidencia",
+        "ayuntamiento/publico",
+        "trinquet-municipal/conjunto",
+        "trinquet-municipal/fachada",
+        "trinquet-municipal/cancha",
+        "ermita-sant-cristofol/conjunto",
+        "ermita-sant-cristofol/exterior",
+        "ermita-sant-cristofol/paisaje",
+        "alqueria-aigua-fresca/conjunto",
+        "alqueria-aigua-fresca/torre",
+        "alqueria-aigua-fresca/masia",
+        "alqueria-aigua-fresca/aljibe"
+      ],
+      "fullGuidesAfter": []
+    },
+    "sim-blocked": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [],
+      "checkedStops": [
+        "ayuntamiento/conjunto",
+        "ayuntamiento/fachada",
+        "ayuntamiento/reloj",
+        "ayuntamiento/autonomia",
+        "ayuntamiento/glorieta",
+        "ayuntamiento/zaguan",
+        "ayuntamiento/plenos",
+        "ayuntamiento/presidencia",
+        "ayuntamiento/publico",
+        "trinquet-municipal/conjunto",
+        "trinquet-municipal/fachada",
+        "trinquet-municipal/cancha",
+        "ermita-sant-cristofol/conjunto",
+        "ermita-sant-cristofol/exterior",
+        "ermita-sant-cristofol/paisaje",
+        "alqueria-aigua-fresca/conjunto",
+        "alqueria-aigua-fresca/torre",
+        "alqueria-aigua-fresca/masia",
+        "alqueria-aigua-fresca/aljibe"
+      ],
+      "fullGuidesAfter": []
+    },
+    "atlas-stale": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [
+        "assets/data/alqueria-aigua-fresca-visit.json",
+        "assets/data/ayuntamiento-visit.json",
+        "assets/data/ermita-sant-cristofol-visit.json",
+        "assets/data/trinquet-municipal-visit.json"
+      ],
+      "checkedStops": [],
+      "fullGuidesAfter": [
+        "assets/data/alqueria-aigua-fresca-visit.json",
+        "assets/data/ayuntamiento-visit.json",
+        "assets/data/ermita-sant-cristofol-visit.json",
+        "assets/data/trinquet-municipal-visit.json"
+      ]
+    },
+    "sim-stale": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [
+        "assets/data/alqueria-aigua-fresca-visit.json",
+        "assets/data/ayuntamiento-visit.json",
+        "assets/data/ermita-sant-cristofol-visit.json",
+        "assets/data/trinquet-municipal-visit.json"
+      ],
+      "checkedStops": [],
+      "fullGuidesAfter": [
+        "assets/data/alqueria-aigua-fresca-visit.json",
+        "assets/data/ayuntamiento-visit.json",
+        "assets/data/ermita-sant-cristofol-visit.json",
+        "assets/data/trinquet-municipal-visit.json"
+      ]
+    },
+    "atlas-healthy": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [],
+      "checkedStops": [
+        "ayuntamiento/conjunto",
+        "ayuntamiento/fachada",
+        "ayuntamiento/reloj",
+        "ayuntamiento/autonomia",
+        "ayuntamiento/glorieta",
+        "ayuntamiento/zaguan",
+        "ayuntamiento/plenos",
+        "ayuntamiento/presidencia",
+        "ayuntamiento/publico",
+        "trinquet-municipal/conjunto",
+        "trinquet-municipal/fachada",
+        "trinquet-municipal/cancha",
+        "ermita-sant-cristofol/conjunto",
+        "ermita-sant-cristofol/exterior",
+        "ermita-sant-cristofol/paisaje",
+        "alqueria-aigua-fresca/conjunto",
+        "alqueria-aigua-fresca/torre",
+        "alqueria-aigua-fresca/masia",
+        "alqueria-aigua-fresca/aljibe"
+      ],
+      "fullGuidesAfter": []
+    },
+    "sim-healthy": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [],
+      "checkedStops": [
+        "ayuntamiento/conjunto",
+        "ayuntamiento/fachada",
+        "ayuntamiento/reloj",
+        "ayuntamiento/autonomia",
+        "ayuntamiento/glorieta",
+        "ayuntamiento/zaguan",
+        "ayuntamiento/plenos",
+        "ayuntamiento/presidencia",
+        "ayuntamiento/publico",
+        "trinquet-municipal/conjunto",
+        "trinquet-municipal/fachada",
+        "trinquet-municipal/cancha",
+        "ermita-sant-cristofol/conjunto",
+        "ermita-sant-cristofol/exterior",
+        "ermita-sant-cristofol/paisaje",
+        "alqueria-aigua-fresca/conjunto",
+        "alqueria-aigua-fresca/torre",
+        "alqueria-aigua-fresca/masia",
+        "alqueria-aigua-fresca/aljibe"
+      ],
+      "fullGuidesAfter": []
+    },
+    "atlas-baseline-blocked": {
+      "ok": true,
+      "places": 33,
+      "initialFullGuides": [
+        "assets/data/alqueria-aigua-fresca-visit.json",
+        "assets/data/ayuntamiento-visit.json",
+        "assets/data/ermita-sant-cristofol-visit.json",
+        "assets/data/trinquet-municipal-visit.json"
+      ],
+      "checkedStops": [],
+      "fullGuidesAfter": [
+        "assets/data/alqueria-aigua-fresca-visit.json",
+        "assets/data/ayuntamiento-visit.json",
+        "assets/data/ermita-sant-cristofol-visit.json",
+        "assets/data/trinquet-municipal-visit.json"
+      ]
+    },
+    "sim-baseline-blocked": {
+      "ok": true,
+      "places": 33,
+      "initialFullGuides": [
+        "assets/data/alqueria-aigua-fresca-visit.json",
+        "assets/data/ayuntamiento-visit.json",
+        "assets/data/ermita-sant-cristofol-visit.json",
+        "assets/data/trinquet-municipal-visit.json"
+      ],
+      "checkedStops": [],
+      "fullGuidesAfter": [
+        "assets/data/alqueria-aigua-fresca-visit.json",
+        "assets/data/ayuntamiento-visit.json",
+        "assets/data/ermita-sant-cristofol-visit.json",
+        "assets/data/trinquet-municipal-visit.json"
+      ]
+    },
+    "atlas-retry": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [],
+      "checkedStops": [
+        "?atlas3d=progresivo#ayuntamiento/zaguan"
+      ],
+      "fullGuidesAfter": []
+    },
+    "sim-retry": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [],
+      "checkedStops": [
+        "#simulador/ayuntamiento/zaguan"
+      ],
+      "fullGuidesAfter": []
+    },
+    "atlas-detailed": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [],
+      "checkedStops": [
+        "?vista=plano#ayuntamiento/zaguan"
+      ],
+      "fullGuidesAfter": []
+    },
+    "sim-detailed": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [],
+      "checkedStops": [
+        "#ayuntamiento/zaguan"
+      ],
+      "fullGuidesAfter": []
+    },
+    "atlas-native3d": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [
+        "assets/data/alqueria-aigua-fresca-visit.json",
+        "assets/data/ayuntamiento-visit.json",
+        "assets/data/ermita-sant-cristofol-visit.json",
+        "assets/data/trinquet-municipal-visit.json"
+      ],
+      "checkedStops": [
+        "ayuntamiento/zaguan"
+      ],
+      "fullGuidesAfter": [
+        "assets/data/alqueria-aigua-fresca-visit.json",
+        "assets/data/ayuntamiento-visit.json",
+        "assets/data/ermita-sant-cristofol-visit.json",
+        "assets/data/trinquet-municipal-visit.json"
+      ]
+    },
+    "sim-native3d": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [
+        "assets/data/alqueria-aigua-fresca-visit.json",
+        "assets/data/ayuntamiento-visit.json",
+        "assets/data/ermita-sant-cristofol-visit.json",
+        "assets/data/trinquet-municipal-visit.json"
+      ],
+      "checkedStops": [
+        "ayuntamiento/zaguan"
+      ],
+      "fullGuidesAfter": [
+        "assets/data/alqueria-aigua-fresca-visit.json",
+        "assets/data/ayuntamiento-visit.json",
+        "assets/data/ermita-sant-cristofol-visit.json",
+        "assets/data/trinquet-municipal-visit.json"
+      ]
+    }
+  }
+}

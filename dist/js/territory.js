@@ -110,7 +110,14 @@ export async function openSimulator({atlasMode=false}={}){
   const relatedIndex=requestTerritoryRelated(TERRITORY_RELATED_SHA256);
   // The regional photo is a map background, not a prerequisite for either viewer.
   const mapImage=imageAt(territoryBase+'map.jpg').catch(()=>null);
-  const [world,index,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
+  const explicitPlan=wantsPlan();
+  const worldRequest=resource(territoryBase+'world.json'),networkRequest=resource(networkBase+'index.json');
+  const planStopsRequest=explicitPlan?resource(territoryBase+'visit-stops.json'):null;
+  const [world,index,openingInventory,frames,guides]=await Promise.all([worldRequest,networkRequest,
+    loadHeritageCatalog(project,planStopsRequest?{planStopsRequest}:undefined),
+    resource(territoryBase+'atlas-frames.json').catch(()=>({})),planStopsRequest||resource(territoryBase+'visit-stops.json')]);
+  // If history changed the URL during opening, never pass plan rows to 3D.
+  const inventory=explicitPlan&&!wantsPlan()?await loadHeritageCatalog(project):openingInventory;
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
   const editorialGuides=new Map(),readyEditorialGuides=new Map();
   function requestEditorialGuide(place){

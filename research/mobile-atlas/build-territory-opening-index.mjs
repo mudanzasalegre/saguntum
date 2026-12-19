@@ -6,7 +6,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {gzipSync} from 'node:zlib';
 import {parseArgs} from 'node:util';
-const {values:args}=parseArgs({options:{dist:{type:'string',default:'dist'},out:{type:'string'},'check-related':{type:'boolean'}}});
+const {values:args}=parseArgs({options:{dist:{type:'string',default:'dist'},out:{type:'string'},'check-related':{type:'boolean'},'check-plan-registry':{type:'boolean'}}});
 const root=resolve(args.dist);
 const raw=new Map();
 const source=(family,name)=>{
@@ -111,6 +111,34 @@ if(args['check-related']){
   const contract=[...source.matchAll(/const TERRITORY_RELATED_SHA256='([0-9a-f]{64})';/g)];
   assert.equal(contract.length,1,'Missing or ambiguous related-index revision');
   assert.equal(contract[0][1],version,'Update territory.js to the exact generated revision');
+}
+if(args['check-plan-registry']){
+  const source=readFileSync(join(root,'js/territory-heritage-catalog.js'),'utf8');
+  const keys=[...source.matchAll(/^const TERRITORIAL_PLAN_GUIDES_V1=(\[[^\n]+\]);$/gm)];
+  const revision=[...source.matchAll(/^const TERRITORIAL_PLAN_REVISION='(v1:[0-9a-f]{64})';$/gm)];
+  assert.equal(keys.length,1,'Missing territorial plan descriptors');
+  assert.equal(revision.length,1,'Missing territorial plan revision');
+  const descriptors=JSON.parse(keys[0][1]),ids=descriptors.map(([id])=>id);
+  assert.equal(ids.length,4,'The prototype is limited to four registered guides');
+  assert.equal(new Set(ids).size,ids.length);
+  const fields=['id','title','coordinate','regionId','intro','period','mode','recommendedMode','requiresSection','interiorView','relatedPlaces','mapScope'];
+  const rows=descriptors.map(([id,name])=>{
+    assert.equal(currentPlaces.get(id)?.guide,name,id+' descriptor moved');
+    const full=guideSources.get(name),compact=current[id];
+    assert.ok(full&&compact&&cameras[id],id+' missing guide/plan/camera');
+    assert.deepEqual(compact.regions,full.regions.map(r=>({id:r.id,name:r.name})),id+' region labels/order');
+    assert.equal(new Set(full.stops.map(s=>s.id)).size,full.stops.length,id+' duplicate stop');
+    assert.deepEqual(compact.stops,full.stops.map(s=>pick(s,fields)),id+' compact guide drift');
+    for(const stop of compact.stops){
+      assertCoordinates(stop.coordinate,id+'/'+stop.id);
+      assert.ok(cameras[id][stop.id],id+'/'+stop.id+' missing camera');
+    }
+    return [id,name,compact];
+  });
+  const payload=JSON.stringify(rows);
+  assert.ok(payload.length<=32768);
+  const digest=createHash('sha256').update('v1:'+payload).digest('hex');
+  assert.equal(revision[0][1],'v1:'+digest,'Update the plan revision after reconciling all source guides');
 }
 const listing=[...raw].map(([path,buffer])=>{
   const hash=createHash('sha256').update(buffer).digest('hex');
