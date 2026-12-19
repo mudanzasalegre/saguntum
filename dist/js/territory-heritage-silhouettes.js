@@ -754,6 +754,124 @@ function northMassing(env,place,record){
  return g.mesh();
 }
 
+// Ciudad factoría. The low figures follow only the major roofs of each
+// authored scene. The annexes, garden and neighbours retain their own models.
+const workerCore=Object.freeze({
+ economato:['cat-8338804YJ3983N_part3-0'],
+ sanatorio:[13,14,15,16].map(n=>'cat-7843601YJ3974D_part'+n+'-0')
+});
+function workerParts(record,key){
+ const expected=key==='economato'?5:14;
+ if(record?.parts?.length!==expected||record.catastroBuildingIds?.length!==1)return null;
+ const exact=workerCore[key].map(id=>record.parts.find(p=>p.id===id&&p.parent===record.catastroBuildingIds[0]&&p.levels===2));
+ return exact.every(p=>p?.footprint?.length>=5&&!p.holes?.length)?exact:null;
+}
+function economatoMassing(env,place,record){
+ const {THREE:T,atlasProject,registerFrame,project,heightAt}=env;
+ const frame=registerFrame(place,project),gpart=workerParts(record,'economato')[0],
+  a=atlasProject(-.2219421,39.6591272),b=atlasProject(-.2214437,39.6588575),w=Math.hypot(b.x-a.x,b.z-a.z),
+  u=(b.x-a.x)/w,v=(b.z-a.z)/w,x=(a.x+b.x)/2,z=(a.z+b.z)/2;
+ const at=(s,t)=>frame.world(x+s*u-t*v,z+s*v+t*u),g=batch(T,at);
+ const heights=open(gpart.footprint).map(ll=>{const p=atlasProject(...ll),q=frame.world(p.x,p.z);return heightAt(q.x,q.z);});
+ const low=heights.reduce((n,h)=>n+h,0)/heights.length,foot=low+.95,upper=foot+3.55,eave=upper+3.30;
+ const stone=0x9a8b76,wall=0xdacfbb,trim=0xeee2ca,roof=0xa27055,linkRoof=0x92755f;
+ const front=[[-w/2,0],[-16,0],[-16,5.2],[-8.4,5.2],[-8.4,0],[5.6,0],[5.6,5.2],[14.94,5.2],[14.94,0],[w/2,0],[26.38,17.82],[26.08,17.91],[14.94,18.22],[15.04,19.40],[-16.01,19.41],[-16.02,14.51],[-26.08,14.56]];
+ const wings=[[-w/2,-16,1.92],[-8.4,5.6,2.32],[14.94,w/2,2.02]],points=[-Infinity,...wings.flatMap(([l,r])=>[l,(l+r)/2,r]),Infinity];
+ const roofHeight=s=>eave+wings.reduce((n,[a,b,h])=>Math.max(n,h*Math.max(0,1-Math.abs(2*s-a-b)/(b-a))),0);
+ const pt=(q,y)=>[q[0],y,q[1]], mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ function clip(ring,bound,sign){
+  if(!Number.isFinite(bound))return ring;
+  const out=[];
+  ring.forEach((q,i)=>{
+   const p=ring[(i+1)%ring.length],d=(q[0]-bound)*sign,e=(p[0]-bound)*sign;
+   if(d>=-1e-8)out.push(q);
+   if(d*e<-1e-13)out.push(mix(q,p,d/(d-e)));
+  });
+  return out.filter((p,i)=>Math.hypot(p[0]-out[(i+out.length-1)%out.length][0],p[1]-out[(i+out.length-1)%out.length][1])>.001);
+ }
+ // Seam-free bands clipped to the documented asymmetric envelope, with
+ // asymmetric rear joins and open recesses rather than three oversized boxes.
+ for(let i=1;i<points.length;i++){
+  const l=points[i-1],r=points[i],ring=clip(clip(front,l,1),r,-1);
+  if(ring.length<3)continue;
+  const shade=roofHeight((l+r)/2)>eave?roof:linkRoof;
+  for(const [a,b,c] of T.ShapeUtils.triangulateShape(ring.map(q=>new T.Vector2(...q)),[])){
+   const face=[c,b,a].map(k=>pt(ring[k],roofHeight(ring[k][0])));
+   const A=new T.Vector3(...face[0]),B=new T.Vector3(...face[1]),C=new T.Vector3(...face[2]);
+   if(B.sub(A).cross(C.sub(A)).lengthSq()>.00001)g.tri(...face,shade);
+  }
+ }
+ for(const [i,a] of front.entries()){
+  const b=front[(i+1)%front.length],cuts=[a,...points.filter(x=>(x-a[0])*(x-b[0])<-1e-7).map(x=>(x-a[0])/(b[0]-a[0])).sort((a,b)=>a-b).map(t=>mix(a,b,t)),b];
+  const y=Math.min(low-.14,...cuts.map(q=>{const p=at(...q);return heightAt(p.x,p.z)-.13;}));
+  g.quad(pt(a,y),pt(b,y),pt(b,foot+.12),pt(a,foot+.12),stone);
+  for(let n=1;n<cuts.length;n++){
+   const A=cuts[n-1],B=cuts[n];
+   if(Math.hypot(A[0]-B[0],A[1]-B[1])<.009)continue;
+   g.quad(pt(A,foot+.12),pt(B,foot+.12),pt(B,roofHeight(B[0])),pt(A,roofHeight(A[0])),wall);
+  }
+ }
+ // The porches sit in the recesses. Keep the four observed supports and
+ // opening beneath their slab; neither an interior nor a route is added.
+ for(const [left,right] of [[-16,-8.4],[5.6,14.94]]){
+  g.box((left+right)/2,2.6,right-left,5.2,upper-.25,upper+.46,trim);
+  for(const px of [left+(right-left)*.22,right-(right-left)*.22]){
+   const ring=Array.from({length:8},(_,i)=>[px+.31*Math.cos(i*Math.PI/4),.37+.31*Math.sin(i*Math.PI/4)]);
+   // The porch slab already closes the column tops.
+   for(const [i,a] of ring.entries()){const b=ring[(i+1)%ring.length];g.quad(pt(a,foot-.02),pt(b,foot-.02),pt(b,upper-.25),pt(a,upper-.25),wall);}
+  }
+ }
+ return g.mesh();
+}
+function sanatorioMassing(env,place,record){
+ const {THREE:T,atlasProject,registerFrame,project,heightAt}=env;
+ const {at,local}=localFrame(place,record.coordinate,49*Math.PI/180,atlasProject,registerFrame,project),g=batch(T,at);
+ const ref=at(12,-13),base=heightAt(ref.x,ref.z),floor=base+.88,upper=floor+3.75,top=upper+3.65,
+  wall=0xd6c6ab,trim=0xe6d6b7,stone=0xaf9e87,roof=0xa76d51,terrace=0xc4b8ab,brick=0xad765e;
+ const pt=(q,y)=>[q[0],y,q[1]],d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),mid=(a,b,t=.5)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ for(const p of workerParts(record,'sanatorio')){
+  const n=Number(p.id.split('_part')[1].split('-')[0]),ring=open(p.footprint).map(local),low=Math.min(base-.17,...ring.map(q=>{const r=at(...q);return heightAt(r.x,r.z)-.17;}));
+  for(const [i,a] of ring.entries()){
+   const b=ring[(i+1)%ring.length],portico=n===13&&a[1]<-11&&b[1]<-11&&Math.abs(a[1]-b[1])<1.2;
+   if(!portico){
+    g.quad(pt(a,low),pt(b,low),pt(b,floor-.04),pt(a,floor-.04),stone);
+   }
+   const y=portico?upper-.20:floor-.04;
+   g.quad(pt(a,y),pt(b,y),pt(b,top-.24),pt(a,top-.24),wall);
+   g.quad(pt(a,top-.24),pt(b,top-.24),pt(b,top),pt(a,top),brick);
+  }
+  if(n===14){ // Flat central terrace, not the roof style of the wings.
+   g.cap(ring,top+.02,terrace);
+   for(const [i,a] of ring.entries()){
+    const b=ring[(i+1)%4],q=mid(a,mean(ring),.015),r=mid(b,mean(ring),.015);
+    g.quad(pt(a,top),pt(b,top),pt(b,top+.85),pt(a,top+.85),trim);
+    g.quad(pt(q,top+.02),pt(r,top+.02),pt(r,top+.85),pt(q,top+.85),trim);
+    g.quad(pt(a,top+.85),pt(b,top+.85),pt(r,top+.85),pt(q,top+.85),trim);
+   }
+   continue;
+  }
+  const i=ring.reduce((k,p,i)=>d(p,ring[(i+1)%4])>d(ring[k],ring[(k+1)%4])?i:k,0),
+   [a,b,c,s]=Array.from({length:4},(_,j)=>ring[(i+j)%4]),l=mid(a,s),r=mid(b,c),
+   w=d(l,r),dep=(d(a,s)+d(b,c))/2,hip=n===15?0:Math.min(.46,dep*.42/w),ridge=top+(n===15?1.72:1.82);
+  const L=pt(mid(l,r,hip),ridge),R=pt(mid(r,l,hip),ridge);
+  g.quad(pt(a,top),pt(b,top),R,L,roof);
+  g.quad(pt(s,top),L,R,pt(c,top),roof);
+  g.tri(pt(a,top),L,pt(s,top),hip?roof:wall);
+  g.tri(pt(b,top),pt(c,top),R,hip?roof:wall);
+ }
+ // First-floor mass and pillars separate the genuine right-hand portico
+ // from the recessed facade; the garden surface and its gates stay untouched.
+ const a=[-27.15,-12.55],b=[-3.05,-12.55];
+ g.quad(pt(a,floor),pt(b,floor),pt(b,upper-.20),pt(a,upper-.20),wall);
+ g.box(-15.06,-16.05,24.7,.58,upper-.38,upper-.08,brick);
+ for(let i=0;i<7;i++){
+  const ring=rect(-26.65+i*3.86,-16.05,.46,.46);
+  // Column tops are contained in the lintel.
+  for(const [j,a] of ring.entries()){const b=ring[(j+1)%4];g.quad(pt(a,floor),pt(b,floor),pt(b,upper-.32),pt(a,upper-.32),brick);}
+ }
+ return g.mesh();
+}
+
 // Central registry: keys are resident-model IDs, not separate visit IDs.
 const catalogue=[
  {key:'plaza-mayor',source:'santa-maria',make:church,
@@ -782,7 +900,9 @@ const catalogue=[
  {key:'trinquet-municipal',make:northMassing,footprints:r=>onlyNorthPart(r,'cat-3565901YJ3936N_part3-0','gable'),
   visualIds:['cat-3565901YJ3936N_part3-0']},
  {key:'alqueria-aigua-fresca',make:northMassing,footprints:r=>onlyNorthPart(r,'osm-733424509','flat'),
-  visualIds:['osm-733424509']}
+  visualIds:['osm-733424509']},
+ {key:'economato',make:economatoMassing,footprints:r=>workerParts(r,'economato')?.map(p=>p.footprint),visualIds:workerCore.economato},
+ {key:'sanatorio',make:sanatorioMassing,footprints:r=>workerParts(r,'sanatorio')?.map(p=>p.footprint),visualIds:workerCore.sanatorio}
 ];
 export function addCoreSilhouettes(groups,env){
  const {places,records,area,project,maskRing}=env,byId=new Map(places.map(p=>[p.id,p]));

@@ -1,0 +1,27 @@
+# Puerto · forma distante del Economato y del Sanatorio
+
+Corte local de pruebas `4468d0e44940652ab16ff92bc41abebcbdeedb54`. Son envolventes ligeras del modelo territorial, no un levantamiento nuevo ni una reconstrucción de interiores. Referencia de huellas: partes de [Catastro INSPIRE](https://www.catastro.hacienda.gob.es/webinspire/index.html) que ya estaban registradas en `port-workers.json`. Alturas y color se aproximan a los modelos detallados existentes.
+
+- **Antiguo Economato (visita 28, sector `16_2`).** Sólo la pieza `cat-8338804YJ3983N_part3-0`, la fachada comercial documentada: tres frontones a distinta altura y dos pórticos con pilares, sin cerrar los vanos bajo la losa. Las dos uniones altas son planas y se recortan al cuerpo de cada cubierta. Los casos de cubierta baja, cuatro partes de servicio, el patio, Begoña y la Gerencia conservan su propia geometría. La [ficha de CONTRAST/APIPS](https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_Eco.htm) y el [estudio de APIPS, p. 34](https://www.apips.es/assets/files/CUADERNO_TP01.pdf#page=34) permiten ver el ritmo de cuerpos y pórticos. El [Ayuntamiento documenta las obras del CEAM en curso](https://aytosagunto.es/es/actualidad/2026-01-20-progresan-los-trabajos-de-rehabilitacion-del-antiguo-economato-de-ahm-para-convertirlo-en-ceam-y-centro-de-dia/): la silueta representa el inmueble histórico documentado antes de esa rehabilitación, no la obra terminada ni su estado temporal.
+- **Antiguo Sanatorio (visita 30, sector `15_1`).** Cuatro partes de `cat-7843601YJ3974D` (13 a 16). El nivel alto central muestra la terraza plana con pretil; los tres cuerpos adosados conservan su altura y orientación de cubierta, con el brazo corto a dos aguas. El pórtico lateral queda abierto entre apoyos. La [planta y fotografías de CONTRAST/APIPS](https://www.contrastapips.com/IHACM/IBP/Port/Port_patri_sana.htm) y la [vista del Centro Cívico de la Diputación](https://turisme.dival.es/wp-content/uploads/2024/07/folleto_MICE_2022-compressed.pdf#page=28) explican esa composición. No se cubren la fuente y el jardín, ni se cambian los diez cuerpos auxiliares, incluidos los pabellones y chalés. La figura no representa ni altera los usos actuales del inmueble.
+
+## Alcance técnico comprobado en CPU
+
+- **200 + 206 triángulos**, dos mallas sin texturas, dos draw calls y cero peticiones adicionales desde el catálogo ya cargado. Incremento de **7.249 B** en el único módulo (**2.338 B** al comprimirlo con gzip). No se conservan caras duplicadas, ejes degenerados ni tapas invisibles de las columnas.
+- **4.275 lecturas de `safeToWalk` idénticas** entre las 19 partes catastrales del Economato y del Sanatorio. Sólo cinco IDs quedaron sustituidos visualmente; no se cambia el canal de colisión. Begoña, Museu Industrial, Alto Horno, Castillo, Pantalán, Grau Vell, Trinquet y Aigua Fresca pasan comprobación de mallas anterior/nueva.
+- **14.598 de 14.624** rayos verticales dentro de las huellas principales alcanzan una cubierta; 26 muestras junto al borde quedan fuera (exactitud de la malla ligera y proyección del sector, no un perímetro topográfico nuevo). También se comprueban tres cumbreras, diferencia entre terraza y alas, vanos de dos porches y pórtico lateral, punto del jardín y que no aparezca una cubierta sobre el centro de ninguno de los 14 cuerpos excluidos.
+
+```sh
+node research/mobile-atlas/territorial-silhouettes-ciudad-factoria.mjs /tmp/atlas-dist-base --before > /tmp/ciudad-factoria-base.json
+node research/mobile-atlas/territorial-silhouettes-ciudad-factoria.mjs /tmp/atlas-dist-base --compare /tmp/ciudad-factoria-base.json
+```
+
+## A/B en los dos visores · sin publicar
+
+Verificados los 2.770 blobs de `dist` del corte. El candidato sólo sustituye `territory-heritage-silhouettes.js`; los constructores detallados, los contextos y los catálogos conservan sus bytes.
+
+- **20/20 vistas WebGL2 y 4/4 enlaces profundos 2D** en Atlas progresivo y Simulador (WebKit móvil emulado, 375 × 664, DPR 3). La primera cámara del Economato dejaba su cubierta parcialmente oculta por una manzana situada delante; **4/4 pruebas A/B adicionales** desde más altura verifican su lectura a 394 y 95 m sin quitar ese edificio. El Sanatorio se comprueba a 413 y 104 m con el jardín, la terraza y el pórtico visibles. No se aplica decoración especulativa a las fachadas; se pasa al detalle al abrir la visita. [Comparativa en los dos visores](siluetas-economato-sanatorio-comparativa.webp).
+- **121 muestras de los cambios y regresos** entre `economato/economato-fachada` y `sanatorio/sanatorio-cubiertas`: no desaparece ninguno de los dos edificios ni se dibuja a dos niveles al mismo tiempo, incluso si por un instante el detalle pasa a estar vacío. Los enlaces 2D conservaron su parada sin iniciar el 3D. No se intervino la geometría de pabellones, jardines o edificios vecinos.
+- No se solicita el detalle de estos dos monumentos antes del primer fotograma de portada. La precarga por proximidad ya existente conserva el mismo comportamiento. No se infiere una duración de arranque a partir de estas pruebas. **Cero errores JS o HTTP.** Safari físico y Site público no forman parte de esta matriz.
+
+[Casos, poses, transiciones y huellas SHA-256](siluetas-economato-sanatorio-qa.json). El [corte fechado anterior](siluetas-cobertura-2026-12-19-norte.md) conserva su recuento: con esta pieza validada hay 16 modelos específicos (de 34 modelos para 37 visitas) y 4 candidatos de masa por revisar. No equivale a completitud de paradas ni fachadas.

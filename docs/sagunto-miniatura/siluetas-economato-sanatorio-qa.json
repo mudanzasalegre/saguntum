@@ -1,0 +1,5471 @@
+{
+  "baseline": "4468d0e44940652ab16ff92bc41abebcbdeedb54",
+  "baselineDistTree": "aa05a3bb59884bfbf0066401b55e72f5f38a9f2a",
+  "baselineFilesVerified": 2770,
+  "overlay": {
+    "path": "dist/js/territory-heritage-silhouettes.js",
+    "baseSha256": "4c14db79cf5e88d27e8cce2ab3bbc35b74318cfdac3575fdfcf97090f1343366",
+    "candidateSha256": "8228c744dd00ad6fece3f9b59b71ee09a0e30587d86e734814123c005675fe5e"
+  },
+  "unmodifiedNeighbors": {
+    "assets/data/port-workers.json": "103aa61b8a74eb4a76e8b5dfe5b83142a319ba585a79759b9036a81c6f7b26f3",
+    "assets/data/economato-context.json": "4e0aa2086b3b97caa73ee5fb23af98d3f93e67cea4c423637525e44359b5bc78",
+    "assets/data/sanatorio-context.json": "b7bf5008454c101c06bb964d8a41e592f9c0c40ec14b701a57beb3d2e0e177d5",
+    "js/economato.js": "efcdbed64fe26a10959ce51a2deb80b720d57ec584231f4711354af444833f04",
+    "js/sanatorio.js": "b4e5f02dc5e0ef0e7311dab754991f62e20da6de688b5c3408ab0f57ef3ee259",
+    "js/begona.js": "390931ffd11b5c9190b8f7a92629f7e608b312556ce3af9e4afa107c80ccdb37",
+    "js/gerencia.js": "a7a6339d1aa9f427ff9537dc26fb143f51cbbf69296f9ec10bda16de5f2fbd91",
+    "js/casino.js": "ff5af9ef7d5bd7ad2a39feae0fd23ea00cea65fb1fd856d84566a5c601380eea"
+  },
+  "geometryCPU": {
+    "requests": [],
+    "triangles": {
+      "economato": 200,
+      "sanatorio": 206
+    },
+    "checks": {
+      "economato": {
+        "coverage": {
+          "cat-8338804YJ3983N_part3-0": {
+            "roofSamples": 2691,
+            "footprintSamples": 2693,
+            "proportion": 0.9992573338284441
+          }
+        },
+        "ridges": [
+          15.008172951089563,
+          15.408579288010529,
+          15.108319947591554
+        ],
+        "eave": 13.088655135999232,
+        "twoOpenRecesses": true,
+        "neighborPartsUnmodified": true
+      },
+      "sanatorio": {
+        "coverage": {
+          "cat-7843601YJ3974D_part13-0": {
+            "roofSamples": 3127,
+            "footprintSamples": 3129,
+            "proportion": 0.9993608181527645
+          },
+          "cat-7843601YJ3974D_part14-0": {
+            "roofSamples": 2553,
+            "footprintSamples": 2560,
+            "proportion": 0.997265625
+          },
+          "cat-7843601YJ3974D_part15-0": {
+            "roofSamples": 3136,
+            "footprintSamples": 3141,
+            "proportion": 0.9984081502706145
+          },
+          "cat-7843601YJ3974D_part16-0": {
+            "roofSamples": 3091,
+            "footprintSamples": 3101,
+            "proportion": 0.9967752337955498
+          }
+        },
+        "centralTerrace": 20.135499954223633,
+        "pitchedArms": [
+          21.93543461125533,
+          21.834134253229024,
+          21.82450046798887
+        ],
+        "gardenUncovered": true,
+        "lateralPorticoOpen": true,
+        "neighborPartsUnmodified": true
+      }
+    },
+    "legacy": {
+      "horno": {
+        "n": 2,
+        "sha256": "5789ed57d5a46b583605fa4950701167b24d2ee46c75d8868d29b89c4fedaf0a",
+        "rings": 1
+      },
+      "pantalan": {
+        "n": 1,
+        "sha256": "c2dc8364c4ff4b8b0dce2606d80d457798ed2ad2318cab989ff4d8a45fb06ae0",
+        "rings": 72
+      },
+      "castle": {
+        "n": 1,
+        "sha256": "61f3894698ef3fa494193b3b76aaa94feb57983f4a3c71bea86d79772fd52260",
+        "rings": 1111
+      },
+      "begona": {
+        "n": 1,
+        "sha256": "545ab562a87554a4c9c707a020930e93afa6be7ac9155330f8daf42097a6a948",
+        "rings": 1
+      },
+      "museo-industrial": {
+        "n": 1,
+        "sha256": "3edce611129bd66c566bf8c87d489a30ccf4f177fd9ba078fb557323fdf0f8e4",
+        "rings": 1
+      },
+      "grau-vell": {
+        "n": 1,
+        "sha256": "7bb03a98644558b3a1fe650bdcc02538f51c58ea152ed9fab87e1d6924072ad7",
+        "rings": 4
+      },
+      "trinquet-municipal": {
+        "n": 1,
+        "sha256": "b00adff8657c3168e2d4fb1dcbb81d2620bd46e1b05687ef486bb4ebc3eea514",
+        "rings": 1
+      },
+      "alqueria-aigua-fresca": {
+        "n": 1,
+        "sha256": "0213d5e68cec659864aed66f28606f80902a191a21ab0c5e99b2ab7b6480ebae",
+        "rings": 1
+      }
+    },
+    "visualBytes": 7249,
+    "visualGzipBytes": 2338,
+    "control": {
+      "sameWalkSamples": 4275,
+      "visualIDsOnly": [
+        "cat-7843601YJ3974D_part13-0",
+        "cat-7843601YJ3974D_part14-0",
+        "cat-7843601YJ3974D_part15-0",
+        "cat-7843601YJ3974D_part16-0",
+        "cat-8338804YJ3983N_part3-0"
+      ],
+      "formerSilhouettesIdentical": true
+    }
+  },
+  "webKit": {
+    "renderer": "WebGL2",
+    "viewportCSS": [
+      375,
+      664
+    ],
+    "pixelRatio": 3,
+    "checksWebGL": 20,
+    "checksPlan": 4,
+    "jsErrors": 0,
+    "httpErrors": 0,
+    "switchSamples": 121,
+    "fixturePhysicalSafari": false,
+    "rows": [
+      {
+        "id": "atlas-home-base",
+        "pose": {
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 0,
+          "js/economato.js": 0,
+          "js/sanatorio-context.js": 0,
+          "js/sanatorio.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-home-base-inicio.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 5855,
+            "sdCrop": 70.59,
+            "luminanceSpanCrop": 152,
+            "captureObservedAtMs": 4385,
+            "sha256": "da043c6be9823818d8c18c274ad105a4b9da2345497fb52f8c3e6cb6f24504d3"
+          }
+        }
+      },
+      {
+        "id": "atlas-home-prototype",
+        "pose": {
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 0,
+          "js/economato.js": 0,
+          "js/sanatorio-context.js": 0,
+          "js/sanatorio.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-home-prototype-inicio.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 5859,
+            "sdCrop": 70.59,
+            "luminanceSpanCrop": 152,
+            "captureObservedAtMs": 3173,
+            "sha256": "e28e3002618288bc7b9480b7f2429347f8772a9ba19b7fb4cb9418a6360c5bc5"
+          }
+        }
+      },
+      {
+        "id": "atlas-economatoFar-base",
+        "pose": {
+          "range": 414,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8455,
+              151.99999999999994,
+              1034
+            ],
+            "target": [
+              8344,
+              12.049999999999988,
+              1407
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 31,
+            "targetLift": 6.6499999999999995,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "pantalan"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 1,
+          "assets/data/theatre-visit.json": 1,
+          "js/economato-context.js": 1,
+          "js/economato.js": 1,
+          "js/sanatorio-context.js": 0,
+          "js/sanatorio.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-economatoFar-base-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 14133,
+            "sdCrop": 39.51,
+            "luminanceSpanCrop": 222,
+            "captureObservedAtMs": 6249,
+            "sha256": "13d6a68435850d5fa20702eede99840125f9b7470f63a80c2d6c33da384c9ae4"
+          }
+        }
+      },
+      {
+        "id": "atlas-economatoFar-prototype",
+        "pose": {
+          "range": 414,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8455,
+              151.99999999999994,
+              1034
+            ],
+            "target": [
+              8344,
+              12.049999999999988,
+              1407
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 31,
+            "targetLift": 6.6499999999999995,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": [
+            "pantalan"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 1,
+          "assets/data/theatre-visit.json": 1,
+          "js/economato-context.js": 1,
+          "js/economato.js": 1,
+          "js/sanatorio-context.js": 0,
+          "js/sanatorio.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-economatoFar-prototype-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 14125,
+            "sdCrop": 39.57,
+            "luminanceSpanCrop": 222,
+            "captureObservedAtMs": 6069,
+            "sha256": "b58b4cef68c99006857fd97b5b6d9daf78e3c010e5dd64db2aacd354299a0e25"
+          }
+        }
+      },
+      {
+        "id": "atlas-sanatorioFar-base",
+        "pose": {
+          "range": 413,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7371.999999999998,
+              164,
+              671.0000000000008
+            ],
+            "target": [
+              7726.999999999998,
+              16.08000000000002,
+              822.0000000000008
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 31,
+            "targetLift": 4.140000000000001,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 0,
+          "js/economato.js": 0,
+          "js/sanatorio-context.js": 1,
+          "js/sanatorio.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-sanatorioFar-base-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 11787,
+            "sdCrop": 29.46,
+            "luminanceSpanCrop": 218,
+            "captureObservedAtMs": 6407,
+            "sha256": "e96a77f983dbf39bad8ff95ad54bd159b50e7d637e9797a67e0055012fd729dd"
+          }
+        }
+      },
+      {
+        "id": "atlas-sanatorioFar-prototype",
+        "pose": {
+          "range": 413,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7371.999999999998,
+              164,
+              671.0000000000008
+            ],
+            "target": [
+              7726.999999999998,
+              16.08000000000002,
+              822.0000000000008
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 31,
+            "targetLift": 4.140000000000001,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 0,
+          "js/economato.js": 0,
+          "js/sanatorio-context.js": 1,
+          "js/sanatorio.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-sanatorioFar-prototype-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 11095,
+            "sdCrop": 32.69,
+            "luminanceSpanCrop": 218,
+            "captureObservedAtMs": 6175,
+            "sha256": "4e1dfa50e8282905a72ce34be435e9074fc670d544e4d71049ff5b61c1e43ac4"
+          }
+        }
+      },
+      {
+        "id": "atlas-economatoNear-base",
+        "pose": {
+          "range": 110,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8374,
+              42,
+              1306
+            ],
+            "target": [
+              8344,
+              11,
+              1407
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 43,
+            "targetLift": 5.600000000000011,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "sanatorio-cubiertas",
+          "place": "sanatorio",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "sanatorio"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 1,
+          "js/economato.js": 1,
+          "js/sanatorio-context.js": 1,
+          "js/sanatorio.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "atlas-economatoNear-base-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 8199,
+            "sdCrop": 40.27,
+            "luminanceSpanCrop": 208,
+            "captureObservedAtMs": 7199,
+            "sha256": "7edbdf1cbf7526105cd408d2eaed58bfb9c60692a4dcfc175015eef54326046f"
+          }
+        }
+      },
+      {
+        "id": "atlas-economatoNear-prototype",
+        "pose": {
+          "range": 110,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8374,
+              42,
+              1306
+            ],
+            "target": [
+              8344,
+              11,
+              1407
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 43,
+            "targetLift": 5.600000000000011,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "sanatorio-cubiertas",
+          "place": "sanatorio",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato"
+          ],
+          "loaded": [
+            "sanatorio"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          }
+        ],
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 1,
+          "js/economato.js": 1,
+          "js/sanatorio-context.js": 1,
+          "js/sanatorio.js": 1
+        },
+        "transitionSamples": 26,
+        "detail": {
+          "range": 27,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8353.311097976612,
+              33.218900000000005,
+              1386.9051085408541
+            ],
+            "target": [
+              8347.274674350792,
+              10.218900000000001,
+              1399.6717050590605
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 78,
+            "targetLift": 5.045508871592253,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "economato-fachada",
+          "place": "economato",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "sanatorio"
+          ],
+          "loaded": [
+            "economato"
+          ]
+        },
+        "return": {
+          "range": 51,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7738.404343907764,
+              59.782098726437724,
+              795.0070728422478
+            ],
+            "target": [
+              7731.032767846406,
+              20.78686672643773,
+              827.6510169787149
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 56.006555999999996,
+            "targetLift": 8.93421811944258,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "sanatorio-cubiertas",
+          "place": "sanatorio",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato"
+          ],
+          "loaded": [
+            "sanatorio"
+          ]
+        },
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "atlas-economatoNear-prototype-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 8199,
+            "sdCrop": 40.27,
+            "luminanceSpanCrop": 208,
+            "captureObservedAtMs": 6393,
+            "sha256": "027165fd7cc765d57a26fbcf9643749dcba95876f9f7195cf3969f931c41cabf"
+          },
+          "full": {
+            "image": "atlas-economatoNear-prototype-detalle.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 5776,
+            "sdCrop": 46.47,
+            "luminanceSpanCrop": 215,
+            "captureObservedAtMs": 9977,
+            "sha256": "80815f99bd3327fd041ab6e0ac51db299a5c85f63d8f821a556d7442335bdbb4"
+          }
+        }
+      },
+      {
+        "id": "atlas-sanatorioNear-base",
+        "pose": {
+          "range": 104,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7632.999999999999,
+              51.00000000000001,
+              794.9999999999999
+            ],
+            "target": [
+              7726.999999999999,
+              15,
+              821.9999999999999
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 51,
+            "targetLift": 3.0599999999999987,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "economato-fachada",
+          "place": "economato",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "economato"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/economato-context.js",
+            "js/economato.js",
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/economato-visit.json",
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 1,
+          "js/economato.js": 1,
+          "js/sanatorio-context.js": 1,
+          "js/sanatorio.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "atlas-sanatorioNear-base-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 9978,
+            "sdCrop": 35.06,
+            "luminanceSpanCrop": 255,
+            "captureObservedAtMs": 6026,
+            "sha256": "53cac3e32261865f0647f885cd6f0f2c3a434cc9d75316e9efd81f2593b8fd92"
+          }
+        }
+      },
+      {
+        "id": "atlas-sanatorioNear-prototype",
+        "pose": {
+          "range": 104,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7632.999999999999,
+              51.00000000000001,
+              794.9999999999999
+            ],
+            "target": [
+              7726.999999999999,
+              15,
+              821.9999999999999
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 51,
+            "targetLift": 3.0599999999999987,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "economato-fachada",
+          "place": "economato",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "sanatorio"
+          ],
+          "loaded": [
+            "economato"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/economato-context.js",
+            "js/economato.js",
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/economato-visit.json",
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          }
+        ],
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 1,
+          "js/economato.js": 1,
+          "js/sanatorio-context.js": 1,
+          "js/sanatorio.js": 1
+        },
+        "transitionSamples": 20,
+        "detail": {
+          "range": 51,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7738.221047072596,
+              59.79001691927967,
+              794.8306346490282
+            ],
+            "target": [
+              7730.84907301721,
+              20.790016919279672,
+              827.4805040007997
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 56,
+            "targetLift": 8.994517550265344,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "sanatorio-cubiertas",
+          "place": "sanatorio",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato"
+          ],
+          "loaded": [
+            "sanatorio"
+          ]
+        },
+        "return": {
+          "range": 47,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7848.527606261416,
+              55.02491223767757,
+              901.0097183499449
+            ],
+            "target": [
+              7841.395141806765,
+              18.89425623767757,
+              930.0938408513819
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 59.945348,
+            "targetLift": 8.866353401542261,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "economato-fachada",
+          "place": "economato",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "sanatorio"
+          ],
+          "loaded": [
+            "economato"
+          ]
+        },
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "atlas-sanatorioNear-prototype-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 7313,
+            "sdCrop": 39.02,
+            "luminanceSpanCrop": 255,
+            "captureObservedAtMs": 5863,
+            "sha256": "05eb47356f76c982c043f8779e52d0d28fcbf7cfd9c83dc05082711b59732429"
+          },
+          "full": {
+            "image": "atlas-sanatorioNear-prototype-detalle.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 2269,
+            "sdCrop": 39.9,
+            "luminanceSpanCrop": 197,
+            "captureObservedAtMs": 11711,
+            "sha256": "a9bffe46bc4abf01df4c244830aa38f0aa80c9e98719a3cf1de0692f1f305aa0"
+          }
+        }
+      },
+      {
+        "id": "sim-home-base",
+        "pose": {
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 0,
+          "js/economato.js": 0,
+          "js/sanatorio-context.js": 0,
+          "js/sanatorio.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-home-base-inicio.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 3047,
+            "sdCrop": 32.24,
+            "luminanceSpanCrop": 137,
+            "captureObservedAtMs": 3077,
+            "sha256": "eecfabc90194b0f1eb675aefaa6470e7503625816209dd140bec99d5c4582b62"
+          }
+        }
+      },
+      {
+        "id": "sim-home-prototype",
+        "pose": {
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 0,
+          "js/economato.js": 0,
+          "js/sanatorio-context.js": 0,
+          "js/sanatorio.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-home-prototype-inicio.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 2982,
+            "sdCrop": 32.16,
+            "luminanceSpanCrop": 137,
+            "captureObservedAtMs": 3246,
+            "sha256": "525427bdc1af89bb054e5c56ae2045ea2adcc7ba1b37136a66b07dbb64ec01c5"
+          }
+        }
+      },
+      {
+        "id": "sim-economatoFar-base",
+        "pose": {
+          "range": 414,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8455,
+              151.99999999999994,
+              1034
+            ],
+            "target": [
+              8344,
+              12.049999999999988,
+              1407
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 31,
+            "targetLift": 6.6499999999999995,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "pantalan"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 1,
+          "assets/data/theatre-visit.json": 1,
+          "js/economato-context.js": 1,
+          "js/economato.js": 1,
+          "js/sanatorio-context.js": 0,
+          "js/sanatorio.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-economatoFar-base-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 12984,
+            "sdCrop": 30.34,
+            "luminanceSpanCrop": 177,
+            "captureObservedAtMs": 6202,
+            "sha256": "81309c82902ea8cf8c4e3c0d55869d88375638858b10ae41f7f7c3ac31a28243"
+          }
+        }
+      },
+      {
+        "id": "sim-economatoFar-prototype",
+        "pose": {
+          "range": 414,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8455,
+              151.99999999999994,
+              1034
+            ],
+            "target": [
+              8344,
+              12.049999999999988,
+              1407
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 31,
+            "targetLift": 6.6499999999999995,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": [
+            "pantalan"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 1,
+          "assets/data/theatre-visit.json": 1,
+          "js/economato-context.js": 1,
+          "js/economato.js": 1,
+          "js/sanatorio-context.js": 0,
+          "js/sanatorio.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-economatoFar-prototype-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 12997,
+            "sdCrop": 30.37,
+            "luminanceSpanCrop": 177,
+            "captureObservedAtMs": 6169,
+            "sha256": "b099a88a21638891b7a3dfc8eafa97215ca0e6faed1e4714cf09833f5a9f3f77"
+          }
+        }
+      },
+      {
+        "id": "sim-sanatorioFar-base",
+        "pose": {
+          "range": 413,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7371.999999999998,
+              164,
+              671.0000000000008
+            ],
+            "target": [
+              7726.999999999998,
+              16.08000000000002,
+              822.0000000000008
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 31,
+            "targetLift": 4.140000000000001,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 0,
+          "js/economato.js": 0,
+          "js/sanatorio-context.js": 1,
+          "js/sanatorio.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-sanatorioFar-base-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 12754,
+            "sdCrop": 32.12,
+            "luminanceSpanCrop": 191,
+            "captureObservedAtMs": 6011,
+            "sha256": "bc8623029412b23146793492a3146602bc18929053b6317cdd6144cf44506ae7"
+          }
+        }
+      },
+      {
+        "id": "sim-sanatorioFar-prototype",
+        "pose": {
+          "range": 413,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7371.999999999998,
+              164,
+              671.0000000000008
+            ],
+            "target": [
+              7726.999999999998,
+              16.08000000000002,
+              822.0000000000008
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 31,
+            "targetLift": 4.140000000000001,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 0,
+          "js/economato.js": 0,
+          "js/sanatorio-context.js": 1,
+          "js/sanatorio.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-sanatorioFar-prototype-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 12586,
+            "sdCrop": 34.1,
+            "luminanceSpanCrop": 191,
+            "captureObservedAtMs": 6246,
+            "sha256": "7689e5972b7c50b9982154006391d94b0a740f0e3ef73b06288a5b8b4f384273"
+          }
+        }
+      },
+      {
+        "id": "sim-economatoNear-base",
+        "pose": {
+          "range": 110,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8374,
+              42,
+              1306
+            ],
+            "target": [
+              8344,
+              11,
+              1407
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 43,
+            "targetLift": 5.600000000000011,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "sanatorio-cubiertas",
+          "place": "sanatorio",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "sanatorio"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 1,
+          "js/economato.js": 1,
+          "js/sanatorio-context.js": 1,
+          "js/sanatorio.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "sim-economatoNear-base-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 7813,
+            "sdCrop": 33.38,
+            "luminanceSpanCrop": 176,
+            "captureObservedAtMs": 6777,
+            "sha256": "bda64d4ef89fff19cf67ca7cea833534d25ab0e1ab7384df563a1eeac7ed5a53"
+          }
+        }
+      },
+      {
+        "id": "sim-economatoNear-prototype",
+        "pose": {
+          "range": 110,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8374,
+              42,
+              1306
+            ],
+            "target": [
+              8344,
+              11,
+              1407
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 43,
+            "targetLift": 5.600000000000011,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "sanatorio-cubiertas",
+          "place": "sanatorio",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato"
+          ],
+          "loaded": [
+            "sanatorio"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          }
+        ],
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 1,
+          "js/economato.js": 1,
+          "js/sanatorio-context.js": 1,
+          "js/sanatorio.js": 1
+        },
+        "transitionSamples": 26,
+        "detail": {
+          "range": 27,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8353.311097976612,
+              33.218900000000005,
+              1386.9051085408541
+            ],
+            "target": [
+              8347.274674350792,
+              10.218900000000001,
+              1399.6717050590605
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 78,
+            "targetLift": 5.045508871592253,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "economato-fachada",
+          "place": "economato",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "sanatorio"
+          ],
+          "loaded": [
+            "economato"
+          ]
+        },
+        "return": {
+          "range": 44,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7928.526218281993,
+              51.56907277115606,
+              978.0149244243158
+            ],
+            "target": [
+              7921.567455516212,
+              17.51937677115606,
+              1004.5130284610192
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 62.806668,
+            "targetLift": 7.713424102128789,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "sanatorio-cubiertas",
+          "place": "sanatorio",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato"
+          ],
+          "loaded": [
+            "sanatorio"
+          ]
+        },
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "sim-economatoNear-prototype-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 7811,
+            "sdCrop": 33.38,
+            "luminanceSpanCrop": 176,
+            "captureObservedAtMs": 6592,
+            "sha256": "5b6cfa5907075d30d2baa309297d23989070198878806f6d338eacefe20e60ee"
+          },
+          "full": {
+            "image": "sim-economatoNear-prototype-detalle.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 4799,
+            "sdCrop": 36.75,
+            "luminanceSpanCrop": 183,
+            "captureObservedAtMs": 10911,
+            "sha256": "11bc0bb019b9bf24ca0ee3f911df81456976a54bdeb537366332983656ac836e"
+          }
+        }
+      },
+      {
+        "id": "sim-sanatorioNear-base",
+        "pose": {
+          "range": 104,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7632.999999999999,
+              51.00000000000001,
+              794.9999999999999
+            ],
+            "target": [
+              7726.999999999999,
+              15,
+              821.9999999999999
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 51,
+            "targetLift": 3.0599999999999987,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "economato-fachada",
+          "place": "economato",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "economato"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/economato-context.js",
+            "js/economato.js",
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/economato-visit.json",
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 1,
+          "js/economato.js": 1,
+          "js/sanatorio-context.js": 1,
+          "js/sanatorio.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "sim-sanatorioNear-base-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 11061,
+            "sdCrop": 33.61,
+            "luminanceSpanCrop": 234,
+            "captureObservedAtMs": 6298,
+            "sha256": "e90437bb3884d60fa6c356720a95e7d06a0597296f6ef4e37f3bf25bc7864742"
+          }
+        }
+      },
+      {
+        "id": "sim-sanatorioNear-prototype",
+        "pose": {
+          "range": 104,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7632.999999999999,
+              51.00000000000001,
+              794.9999999999999
+            ],
+            "target": [
+              7726.999999999999,
+              15,
+              821.9999999999999
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 51,
+            "targetLift": 3.0599999999999987,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "economato-fachada",
+          "place": "economato",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "sanatorio"
+          ],
+          "loaded": [
+            "economato"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/economato-context.js",
+            "js/economato.js",
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/economato-visit.json",
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          }
+        ],
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 1,
+          "js/economato.js": 1,
+          "js/sanatorio-context.js": 1,
+          "js/sanatorio.js": 1
+        },
+        "transitionSamples": 22,
+        "detail": {
+          "range": 51,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7738.221047072596,
+              59.79001691927967,
+              794.8306346490282
+            ],
+            "target": [
+              7730.84907301721,
+              20.790016919279672,
+              827.4805040007997
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 56,
+            "targetLift": 8.994517550265344,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "sanatorio-cubiertas",
+          "place": "sanatorio",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato"
+          ],
+          "loaded": [
+            "sanatorio"
+          ]
+        },
+        "return": {
+          "range": 47,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7848.527606261416,
+              55.02491223767757,
+              901.0097183499449
+            ],
+            "target": [
+              7841.395141806765,
+              18.89425623767757,
+              930.0938408513819
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 59.945348,
+            "targetLift": 8.866353401542261,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "economato-fachada",
+          "place": "economato",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "sanatorio"
+          ],
+          "loaded": [
+            "economato"
+          ]
+        },
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "sim-sanatorioNear-prototype-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 9545,
+            "sdCrop": 36.61,
+            "luminanceSpanCrop": 234,
+            "captureObservedAtMs": 6591,
+            "sha256": "72a98fa5ed145d876d271eae338e3e8703c966fe9a6a0c9914267235a498b70f"
+          },
+          "full": {
+            "image": "sim-sanatorioNear-prototype-detalle.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 1818,
+            "sdCrop": 27.76,
+            "luminanceSpanCrop": 165,
+            "captureObservedAtMs": 12586,
+            "sha256": "c38408d5ea69daab09bfd17b638e80a0efada10480b804d26910303055f2d1d2"
+          }
+        }
+      },
+      {
+        "id": "atlas-economatoPlan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 0,
+          "js/economato.js": 0,
+          "js/sanatorio-context.js": 0,
+          "js/sanatorio.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {
+          "range": null,
+          "view": null,
+          "stop": "economato-fachada",
+          "place": "economato",
+          "backend": "2d",
+          "lod": [],
+          "loaded": []
+        },
+        "captures": {}
+      },
+      {
+        "id": "atlas-sanatorioPlan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 0,
+          "js/economato.js": 0,
+          "js/sanatorio-context.js": 0,
+          "js/sanatorio.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {
+          "range": null,
+          "view": null,
+          "stop": "sanatorio-cubiertas",
+          "place": "sanatorio",
+          "backend": "2d",
+          "lod": [],
+          "loaded": []
+        },
+        "captures": {}
+      },
+      {
+        "id": "sim-economatoPlan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 0,
+          "js/economato.js": 0,
+          "js/sanatorio-context.js": 0,
+          "js/sanatorio.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {
+          "range": null,
+          "view": null,
+          "stop": "economato-fachada",
+          "place": "economato",
+          "backend": "2d",
+          "lod": [],
+          "loaded": []
+        },
+        "captures": {}
+      },
+      {
+        "id": "sim-sanatorioPlan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/economato-context.js": 0,
+          "js/economato.js": 0,
+          "js/sanatorio-context.js": 0,
+          "js/sanatorio.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {
+          "range": null,
+          "view": null,
+          "stop": "sanatorio-cubiertas",
+          "place": "sanatorio",
+          "backend": "2d",
+          "lod": [],
+          "loaded": []
+        },
+        "captures": {}
+      }
+    ],
+    "extraMatchedViews": [
+      {
+        "id": "atlas-economatoFar-base-alto",
+        "pose": {
+          "range": 394,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8371,
+              275,
+              1115
+            ],
+            "target": [
+              8344,
+              12.049999999999988,
+              1407
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 31,
+            "targetLift": 6.6499999999999995,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "pantalan"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "captures": {
+          "world": {
+            "image": "atlas-economatoFar-base-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 14173,
+            "sdCrop": 43.14,
+            "luminanceSpanCrop": 210,
+            "captureObservedAtMs": 7841,
+            "sha256": "9daa39a5ab582aef4b54b9639fedd4797b22318986393ce5903ce3e04e365230"
+          }
+        }
+      },
+      {
+        "id": "atlas-economatoFar-prototype-alto",
+        "pose": {
+          "range": 394,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8371,
+              275,
+              1115
+            ],
+            "target": [
+              8344,
+              12.049999999999988,
+              1407
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 31,
+            "targetLift": 6.6499999999999995,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": [
+            "pantalan"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "captures": {
+          "world": {
+            "image": "atlas-economatoFar-prototype-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 13590,
+            "sdCrop": 43.98,
+            "luminanceSpanCrop": 210,
+            "captureObservedAtMs": 5565,
+            "sha256": "013e02aa603d745fb95419bfa5ab953243eb832cabf282a75edb5e105b10b5be"
+          }
+        }
+      },
+      {
+        "id": "sim-economatoNear-base-alto",
+        "pose": {
+          "range": 95,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8354,
+              77,
+              1340
+            ],
+            "target": [
+              8344,
+              11,
+              1407
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 43,
+            "targetLift": 5.600000000000011,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "sanatorio-cubiertas",
+          "place": "sanatorio",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca"
+          ],
+          "loaded": [
+            "sanatorio"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": null,
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "captures": {
+          "nearLOD": {
+            "image": "sim-economatoNear-base-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 6419,
+            "sdCrop": 30.23,
+            "luminanceSpanCrop": 180,
+            "captureObservedAtMs": 6978,
+            "sha256": "bb87feb451f7552dec867c8130f687fd422244a9cdaae6319c952d48a9bca0ab"
+          }
+        }
+      },
+      {
+        "id": "sim-economatoNear-prototype-alto",
+        "pose": {
+          "range": 95,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8354,
+              77,
+              1340
+            ],
+            "target": [
+              8344,
+              11,
+              1407
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 43,
+            "targetLift": 5.600000000000011,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "sanatorio-cubiertas",
+          "place": "sanatorio",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato"
+          ],
+          "loaded": [
+            "sanatorio"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sanatorio-context.js",
+            "js/sanatorio.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/sanatorio-visit.json"
+          ]
+        },
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "economato"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "sanatorio"
+            ],
+            "high": [
+              "economato"
+            ],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio"
+            ],
+            "high": [],
+            "selected": "sanatorio"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato"
+            ],
+            "high": [
+              "sanatorio"
+            ],
+            "selected": "sanatorio"
+          }
+        ],
+        "transitionSamples": 27,
+        "detail": {
+          "range": 27,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8353.311097976612,
+              33.218900000000005,
+              1386.9051085408541
+            ],
+            "target": [
+              8347.274674350792,
+              10.218900000000001,
+              1399.6717050590605
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 78,
+            "targetLift": 5.045508871592253,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "economato-fachada",
+          "place": "economato",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "sanatorio"
+          ],
+          "loaded": [
+            "economato"
+          ]
+        },
+        "return": {
+          "range": 51,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7738.221047072596,
+              59.79001691927967,
+              794.8306346490282
+            ],
+            "target": [
+              7730.84907301721,
+              20.790016919279672,
+              827.4805040007997
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 56,
+            "targetLift": 8.92320000000004,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "sanatorio-cubiertas",
+          "place": "sanatorio",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato"
+          ],
+          "loaded": [
+            "sanatorio"
+          ]
+        },
+        "captures": {
+          "nearLOD": {
+            "image": "sim-economatoNear-prototype-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 4734,
+            "sdCrop": 36.91,
+            "luminanceSpanCrop": 178,
+            "captureObservedAtMs": 6242,
+            "sha256": "eceb86ba4b70b4e175e501c1b904c7cc120c10d062c72eb750f0ac5eaf81ca85"
+          },
+          "full": {
+            "image": "sim-economatoNear-prototype-detalle.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 4798,
+            "sdCrop": 36.75,
+            "luminanceSpanCrop": 183,
+            "captureObservedAtMs": 10086,
+            "sha256": "6aade07b0e0f5a1733f01b4b21278f048f7f783f959efd3e0b7c48bb0a03254f"
+          }
+        }
+      }
+    ]
+  }
+}
