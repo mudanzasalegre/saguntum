@@ -141,7 +141,7 @@ function theatre(env,place,record){
  const {at}=localFrame(place,record.coordinate,-.5027,atlasProject,registerFrame,project),p=at(0,0),base=heightAt(p.x,p.z)-.65,g=batch(T,at);
  // Eight radial courses summarize the documented 6/8/9 bands, without
  // replacing the visit or cutting the terrain when the landmark is far away.
- const bands=[[0,2.75,.08],[2.75,5.5,.08],[5.5,8,.08],[8,11.15,.85],[11.15,14,2.55],[14,17,3.96],[17,20.75,5.87],[20.75,24.5,8.68],[24.5,29.3,11.5],[29.3,33.5,14.15],[33.5,38.65,19.95]];
+ const bands=[[0,2.75,.08],[2.75,5.5,.08],[5.5,8,.08],[8,11.15,.85],[11.15,14,2.55],[14,17,3.96],[17,20.75,5.87],[20.75,24.5,8.68],[24.5,29.3,11.5],[29.3,33.5,14.15]];
  function point(r,a,y){
   const x=r*Math.cos(a),z=r*Math.sin(a),q=at(x,z);
   // Finer tessellation and a short clearance only inside the 16 m orchestra.
@@ -154,8 +154,42 @@ function theatre(env,place,record){
    const p=point(r0,a,y),q=point(r0,b,y),r=point(r1,b,y),s=point(r1,a,y),shade=modern?C.tread:C.bowl;
    if(r0===0)g.tri(p,r,s,shade);else g.quad(p,q,r,s,shade);
    if(i&&bands[i-1][2]!==y){const before=bands[i-1][2],u=point(r0,a,before),v=point(r0,b,before);g.quad(u,v,q,p,shade);}
-   if(i===bands.length-1)g.quad([s[0],base+9,s[2]],[r[0],base+9,r[2]],r,s,C.stage);
   }
+ }
+ // Preserve the main asymmetry of the ICV 2025 / PNOA 2024 crown at
+ // distance. Two high banks (42–87.48° and 92.52–124°) are separated
+ // by the opening; the rest summarizes supported stonework, not seats.
+ const crown=[[0,27,15.7,13.9,C.bowl],[27,42,17.15,17.15,C.bowl],
+  [42,87.48,17.80,20.2,C.tread],[92.52,124,17.80,20.2,C.tread],
+  [124,153,17.15,17.15,C.bowl],[153,180,15.7,13.9,C.bowl]];
+ const da=Math.PI/24,rad=Math.PI/180;
+ const cuts=[...new Set([...Array.from({length:25},(_,i)=>i*7.5),...crown.flatMap(s=>s.slice(0,2))])].sort((a,b)=>a-b);
+ function innerRim(degrees,y){
+  const n=degrees/7.5,j=Math.floor(n),t=n-j;
+  const a=point(33.5,j*da,y);
+  if(!t)return a;
+  const b=point(33.5,(j+1)*da,y);
+  return a.map((v,i)=>v+(b[i]-v)*t);
+ }
+ const outsideFoot=p=>[p[0],base+9,p[2]];
+ let last=null;
+ for(let j=1;j<cuts.length;j++){
+  const a=cuts[j-1],z=cuts[j],m=(a+z)*.5;
+  const sector=crown.find(([l,r])=>m>l&&m<r);
+  const aBase=innerRim(a,14.15),zBase=innerRim(z,14.15);
+  if(!sector){
+   if(last)g.quad(last.inEnd,last.outEnd,outsideFoot(last.outEnd),aBase,C.stage);
+   last=null;continue;
+  }
+  const [,,inside,outside,shade]=sector;
+  const aIn=innerRim(a,inside),zIn=innerRim(z,inside);
+  const aOut=point(38.65,a*rad,outside),zOut=point(38.65,z*rad,outside);
+  if(last&&last.sector!==sector)g.quad(aIn,aOut,last.outEnd,last.inEnd,C.stage);
+  if(!last&&a>0)g.quad(aBase,outsideFoot(aOut),aOut,aIn,C.stage);
+  g.quad(aIn,zIn,zOut,aOut,shade);
+  g.quad(aBase,zBase,zIn,aIn,shade);
+  g.quad([aOut[0],base+9,aOut[2]],[zOut[0],base+9,zOut[2]],zOut,aOut,C.stage);
+  last={sector,inEnd:zIn,outEnd:zOut};
  }
  g.box(0,-3.3,44,6.4,base-1,base+1.2,C.stage);
  g.box(0,-21.25,53.6,3.9,base-5,base+20.20,C.stage);

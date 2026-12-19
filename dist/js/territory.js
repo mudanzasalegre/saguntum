@@ -116,7 +116,14 @@ export async function openSimulator({atlasMode=false}={}){
   const relatedIndex=requestTerritoryRelated(TERRITORY_RELATED_SHA256);
   // The regional photo is a map background, not a prerequisite for either viewer.
   const mapImage=imageAt(territoryBase+'map.jpg').catch(()=>null);
-  const [world,index,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
+  const explicitPlan=wantsPlan();
+  const worldRequest=resource(territoryBase+'world.json'),networkRequest=resource(networkBase+'index.json');
+  const planStopsRequest=explicitPlan?resource(territoryBase+'visit-stops.json'):null;
+  const [world,index,openingInventory,frames,guides]=await Promise.all([worldRequest,networkRequest,
+    loadHeritageCatalog(project,planStopsRequest?{planStopsRequest}:undefined),
+    resource(territoryBase+'atlas-frames.json').catch(()=>({})),planStopsRequest||resource(territoryBase+'visit-stops.json')]);
+  // If history changed the URL during opening, never pass plan rows to 3D.
+  const inventory=explicitPlan&&!wantsPlan()?await loadHeritageCatalog(project):openingInventory;
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
   const editorialGuides=new Map(),readyEditorialGuides=new Map();
   function requestEditorialGuide(place){
@@ -564,6 +571,7 @@ export async function openSimulator({atlasMode=false}={}){
     if(activeStop)refreshRelatedLinks(); // Use the stop currently on screen, not the initial URL.
   });
   function select(p,move=true,stopId=null){
+    network?.prepareStreetMaterial();
     if(move)tourPanel?.close('selection',false);
     const previous=selected;clear(false);panel(null,false);map.close();
     activeStop=p.guide?.stops.find(s=>s.id===stopId)||null;
@@ -740,7 +748,12 @@ export async function openSimulator({atlasMode=false}={}){
   const [ground,heritageResult]=await Promise.all([buildGround(scene,grids,underSea,renderer),createHeritage({scene,renderer,project,heightAt,grids,mobile,lightSlots,onError:error=>{
     if(native&&error.cause?.name==='BackendCompatibilityError')failRender(error.message);else console.warn(error);
   },onChange:()=>{buildings?.changed();canopy?.changed();updateSantaSectionControls();if(renderer)renderer.shadowMap.needsUpdate=true;}})]);
-  heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact});
+  // A fresh wide panorama cannot display a network tile in its first draw.
+  // Keep the eager path for a visit, a session restore or the native backend.
+  let warmStreetAfterFirstDraw=!native&&readVisit()===null&&
+    (atlasMode?['','#atlas','#overview'].includes(location.hash):location.hash==='#simulador');
+  heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});
+  network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact,deferStreetMaterial:warmStreetAfterFirstDraw});
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
   network.streets.add(createPiSquare({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile}));
   network.streets.add(createSectorStreets({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile}));
@@ -894,7 +907,9 @@ export async function openSimulator({atlasMode=false}={}){
     document.querySelectorAll('[data-flag]').forEach(b=>b.checked=flags[b.dataset.flag]);
     updateSantaSectionControls();
   }
+  let autoResizePending=false;
   function resize(){
+    autoResizePending=false;
     if(!renderer)return;
     renderer.setPixelRatio(pixelRatioFor(tier,pixelScale,mobile));renderer.setSize(innerWidth,innerHeight);
     camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
@@ -1048,6 +1063,7 @@ export async function openSimulator({atlasMode=false}={}){
   function frame(now){
     if(lost)return;requestAnimationFrame(frame);
     if(document.hidden){last=now;return;}
+    if(autoResizePending)resize();
     const ms=now-last,dt=Math.max(0,Math.min(.1,ms/1000));last=now;nav.tick(dt);
     const p=nav.focusPoint(),range=nav.range,detail=detailView(p,range),near=detail.point;
     camera.getWorldDirection(direction);
@@ -1090,6 +1106,10 @@ export async function openSimulator({atlasMode=false}={}){
     }catch(error){console.error('Render territorial',error);failRender(error.message);return;}
     finally{gpuTimer.end();}
     markRendered();if(ms>0)samples.push(ms);
+    if(warmStreetAfterFirstDraw){
+      warmStreetAfterFirstDraw=false;
+      try{network.prepareStreetMaterial();}catch(error){failRender(error.message);return;}
+    }
     if(now-prevStats>900){
       const sorted=samples.sort((a,b)=>a-b),median=sorted[Math.floor(sorted.length/2)]||16;
       const pending=buildings.stream.pending.size+network.stream.pending.size+Number(heritage.stats.loading)+Number(buildings.fabricStats.loading);
@@ -1118,7 +1138,10 @@ export async function openSimulator({atlasMode=false}={}){
         const result=qualityStep({tier,scale:pixelScale,penalty:peripheralPenalty,slow},{median,p95:status.frameP95Ms,target:mobile?33.4:16.7,pending,maxTier:graphics.autoLimit});
         const resized=result.tier!==tier||result.scale!==pixelScale;
         tier=result.tier;budget=Math.min(2,tier);pixelScale=result.scale;peripheralPenalty=result.penalty;slow=result.slow;
-        if(resized)resize();
+        if(resized){
+          if(native)resize();
+          else autoResizePending=true; // Keep this frame intact for the compositor.
+        }
       }
       samples=[];prevStats=now;
     }

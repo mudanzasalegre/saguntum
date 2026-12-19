@@ -1,0 +1,25 @@
+{
+  "base": "5d4c48b80eb9791869a2809c91ee928f64e83fb8",
+  "triangleAddition": 384,
+  "nativeUnchangedMeshes": 90,
+  "workerUnchangedMeshes": 114,
+  "exactAttrsAcross": true,
+  "routePlanCollisionAndDeckUnchanged": true,
+  "noGasAxesMoved": true,
+  "addedVisible": 24,
+  "noInterference": 48,
+  "joined": 24,
+  "oppositeForkUnchanged": 24,
+  "centres": [
+    [
+      -1.7236064585725352,
+      49.25661503269223,
+      2
+    ],
+    [
+      1.7236064585725352,
+      49.25661503269223,
+      2
+    ]
+  ]
+}

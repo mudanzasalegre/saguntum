@@ -1,0 +1,795 @@
+{
+  "checkout": "20ecfc3780540405af0f4c5ed4c9892b3ecd00cd",
+  "browser": "Playwright WebKit emulated touch portrait, 375×664, dpr3",
+  "steadyTransition": {
+    "base": {
+      "sim-resize": {
+        "ok": true,
+        "pixels": [
+          {
+            "kind": "transition",
+            "frame": 10,
+            "before": {
+              "shape": [
+                637,
+                1128
+              ],
+              "target": false,
+              "glLost": false,
+              "rgba": [
+                [
+                  158,
+                  135,
+                  103,
+                  255
+                ],
+                [
+                  139,
+                  117,
+                  90,
+                  255
+                ],
+                [
+                  74,
+                  62,
+                  54,
+                  255
+                ]
+              ]
+            },
+            "after": {
+              "shape": [
+                573,
+                1015
+              ],
+              "target": false,
+              "glLost": false,
+              "rgba": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "applied": {
+              "ratio": 1.53,
+              "buffer": [
+                573,
+                1015
+              ],
+              "target": false,
+              "tier": 1,
+              "pixelScale": 0.9
+            }
+          },
+          {
+            "kind": "next",
+            "frame": 11,
+            "draw": {
+              "shape": [
+                573,
+                1015
+              ],
+              "target": false,
+              "glLost": false,
+              "rgba": [
+                [
+                  134,
+                  125,
+                  109,
+                  255
+                ],
+                [
+                  116,
+                  118,
+                  119,
+                  255
+                ],
+                [
+                  114,
+                  73,
+                  49,
+                  255
+                ]
+              ]
+            }
+          }
+        ],
+        "manual": null,
+        "landscape": null,
+        "portrait": null,
+        "status": {
+          "at": 34949,
+          "stop": "basilica",
+          "eye": [
+            3463.3833858963826,
+            304.8939871303792,
+            -215.8686680744795
+          ],
+          "target": [
+            3551.1872348660695,
+            132.777745731838,
+            -334.65776686876166
+          ],
+          "fov": 38,
+          "range": 227,
+          "triangles": 2398846,
+          "drawCalls": 680,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.53,
+          "pending": 4,
+          "sectors": 0,
+          "networkSectors": 0,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        }
+      },
+      "atlas-resize": {
+        "ok": true,
+        "pixels": [
+          {
+            "kind": "transition",
+            "frame": 9,
+            "before": {
+              "shape": [
+                637,
+                1128
+              ],
+              "target": false,
+              "glLost": false,
+              "rgba": [
+                [
+                  178,
+                  162,
+                  103,
+                  255
+                ],
+                [
+                  199,
+                  185,
+                  132,
+                  255
+                ],
+                [
+                  168,
+                  155,
+                  100,
+                  255
+                ]
+              ]
+            },
+            "after": {
+              "shape": [
+                573,
+                1015
+              ],
+              "target": false,
+              "glLost": false,
+              "rgba": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "applied": {
+              "ratio": 1.53,
+              "buffer": [
+                573,
+                1015
+              ],
+              "target": false,
+              "tier": 1,
+              "pixelScale": 0.9
+            }
+          },
+          {
+            "kind": "next",
+            "frame": 10,
+            "draw": {
+              "shape": [
+                573,
+                1015
+              ],
+              "target": false,
+              "glLost": false,
+              "rgba": [
+                [
+                  195,
+                  177,
+                  118,
+                  255
+                ],
+                [
+                  161,
+                  143,
+                  106,
+                  255
+                ],
+                [
+                  176,
+                  160,
+                  130,
+                  255
+                ]
+              ]
+            }
+          }
+        ],
+        "manual": null,
+        "landscape": null,
+        "portrait": null,
+        "status": {
+          "at": 38474,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3025265,
+          "drawCalls": 795,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.36,
+          "pending": 4,
+          "sectors": 0,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 14388,
+            "chunks": 22,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto"
+            ],
+            "complete": false,
+            "fallback": false,
+            "settled": false,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        }
+      }
+    },
+    "test": {
+      "sim-resize": {
+        "ok": true,
+        "pixels": [
+          {
+            "kind": "transition",
+            "frame": 9,
+            "before": {
+              "shape": [
+                637,
+                1128
+              ],
+              "target": false,
+              "glLost": false,
+              "rgba": [
+                [
+                  42,
+                  45,
+                  42,
+                  255
+                ],
+                [
+                  56,
+                  45,
+                  40,
+                  255
+                ],
+                [
+                  129,
+                  124,
+                  121,
+                  255
+                ]
+              ]
+            },
+            "after": {
+              "shape": [
+                637,
+                1128
+              ],
+              "target": false,
+              "glLost": false,
+              "rgba": [
+                [
+                  42,
+                  45,
+                  42,
+                  255
+                ],
+                [
+                  56,
+                  45,
+                  40,
+                  255
+                ],
+                [
+                  129,
+                  124,
+                  121,
+                  255
+                ]
+              ]
+            },
+            "applied": {
+              "ratio": 1.7,
+              "buffer": [
+                637,
+                1128
+              ],
+              "target": false,
+              "tier": 1,
+              "pixelScale": 0.9
+            }
+          },
+          {
+            "kind": "next",
+            "frame": 10,
+            "draw": {
+              "shape": [
+                573,
+                1015
+              ],
+              "target": false,
+              "glLost": false,
+              "rgba": [
+                [
+                  150,
+                  129,
+                  98,
+                  255
+                ],
+                [
+                  59,
+                  51,
+                  46,
+                  255
+                ],
+                [
+                  67,
+                  43,
+                  26,
+                  255
+                ]
+              ]
+            }
+          }
+        ],
+        "manual": {
+          "ratio": 1.7,
+          "buffer": [
+            637,
+            1128
+          ],
+          "target": false,
+          "tier": 1,
+          "pixelScale": 1
+        },
+        "landscape": {
+          "ratio": 1.7,
+          "buffer": [
+            1128,
+            637
+          ],
+          "target": false,
+          "tier": 1,
+          "pixelScale": 1
+        },
+        "portrait": {
+          "ratio": 1.7,
+          "buffer": [
+            637,
+            1128
+          ],
+          "target": false,
+          "tier": 1,
+          "pixelScale": 1
+        },
+        "status": {
+          "at": 42630,
+          "stop": "basilica",
+          "eye": [
+            3461.585378829709,
+            297.6698100757327,
+            -224.3610173856049
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 218,
+          "triangles": 3390902,
+          "drawCalls": 744,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.7,
+          "pending": 4,
+          "sectors": 4,
+          "networkSectors": 4,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        }
+      },
+      "atlas-resize": {
+        "ok": true,
+        "pixels": [
+          {
+            "kind": "transition",
+            "frame": 8,
+            "before": {
+              "shape": [
+                637,
+                1128
+              ],
+              "target": false,
+              "glLost": false,
+              "rgba": [
+                [
+                  171,
+                  152,
+                  119,
+                  255
+                ],
+                [
+                  139,
+                  126,
+                  69,
+                  255
+                ],
+                [
+                  162,
+                  144,
+                  81,
+                  255
+                ]
+              ]
+            },
+            "after": {
+              "shape": [
+                637,
+                1128
+              ],
+              "target": false,
+              "glLost": false,
+              "rgba": [
+                [
+                  171,
+                  152,
+                  119,
+                  255
+                ],
+                [
+                  139,
+                  126,
+                  69,
+                  255
+                ],
+                [
+                  162,
+                  144,
+                  81,
+                  255
+                ]
+              ]
+            },
+            "applied": {
+              "ratio": 1.7,
+              "buffer": [
+                637,
+                1128
+              ],
+              "target": false,
+              "tier": 1,
+              "pixelScale": 0.9
+            }
+          },
+          {
+            "kind": "next",
+            "frame": 9,
+            "draw": {
+              "shape": [
+                573,
+                1015
+              ],
+              "target": false,
+              "glLost": false,
+              "rgba": [
+                [
+                  155,
+                  139,
+                  80,
+                  255
+                ],
+                [
+                  163,
+                  149,
+                  115,
+                  255
+                ],
+                [
+                  182,
+                  162,
+                  102,
+                  255
+                ]
+              ]
+            }
+          }
+        ],
+        "manual": {
+          "ratio": 1.7,
+          "buffer": [
+            637,
+            1128
+          ],
+          "target": false,
+          "tier": 1,
+          "pixelScale": 1
+        },
+        "landscape": {
+          "ratio": 1.7,
+          "buffer": [
+            1128,
+            637
+          ],
+          "target": false,
+          "tier": 1,
+          "pixelScale": 1
+        },
+        "portrait": {
+          "ratio": 1.7,
+          "buffer": [
+            637,
+            1128
+          ],
+          "target": false,
+          "tier": 1,
+          "pixelScale": 1
+        },
+        "status": {
+          "at": 40224,
+          "stop": "basilica",
+          "eye": [
+            3461.5251594226384,
+            297.7818359684334,
+            -224.28549422291644
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 218,
+          "triangles": 3326744,
+          "drawCalls": 816,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.7,
+          "pending": 4,
+          "sectors": 4,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        }
+      }
+    }
+  },
+  "plan": {
+    "atlas-healthy": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [],
+      "checkedStops": [
+        "ayuntamiento/conjunto",
+        "ayuntamiento/fachada",
+        "ayuntamiento/reloj",
+        "ayuntamiento/autonomia",
+        "ayuntamiento/glorieta",
+        "ayuntamiento/zaguan",
+        "ayuntamiento/plenos",
+        "ayuntamiento/presidencia",
+        "ayuntamiento/publico",
+        "trinquet-municipal/conjunto",
+        "trinquet-municipal/fachada",
+        "trinquet-municipal/cancha",
+        "ermita-sant-cristofol/conjunto",
+        "ermita-sant-cristofol/exterior",
+        "ermita-sant-cristofol/paisaje",
+        "alqueria-aigua-fresca/conjunto",
+        "alqueria-aigua-fresca/torre",
+        "alqueria-aigua-fresca/masia",
+        "alqueria-aigua-fresca/aljibe"
+      ],
+      "fullGuidesAfter": []
+    },
+    "sim-healthy": {
+      "ok": true,
+      "places": 37,
+      "initialFullGuides": [],
+      "checkedStops": [
+        "ayuntamiento/conjunto",
+        "ayuntamiento/fachada",
+        "ayuntamiento/reloj",
+        "ayuntamiento/autonomia",
+        "ayuntamiento/glorieta",
+        "ayuntamiento/zaguan",
+        "ayuntamiento/plenos",
+        "ayuntamiento/presidencia",
+        "ayuntamiento/publico",
+        "trinquet-municipal/conjunto",
+        "trinquet-municipal/fachada",
+        "trinquet-municipal/cancha",
+        "ermita-sant-cristofol/conjunto",
+        "ermita-sant-cristofol/exterior",
+        "ermita-sant-cristofol/paisaje",
+        "alqueria-aigua-fresca/conjunto",
+        "alqueria-aigua-fresca/torre",
+        "alqueria-aigua-fresca/masia",
+        "alqueria-aigua-fresca/aljibe"
+      ],
+      "fullGuidesAfter": []
+    }
+  }
+}

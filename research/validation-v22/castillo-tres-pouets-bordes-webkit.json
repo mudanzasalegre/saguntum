@@ -1,0 +1,22 @@
+{
+  "atlas-healthy": {
+    "ok": true,
+    "places": 37,
+    "initialFullGuides": [],
+    "checkedStops": [
+      "ciudadela",
+      "documento HTML con tres referencias"
+    ],
+    "fullGuidesAfter": []
+  },
+  "sim-healthy": {
+    "ok": true,
+    "places": 37,
+    "initialFullGuides": [],
+    "checkedStops": [
+      "ciudadela",
+      "documento HTML con tres referencias"
+    ],
+    "fullGuidesAfter": []
+  }
+}

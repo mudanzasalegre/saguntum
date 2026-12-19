@@ -1,3 +1,4 @@
+import {hornoNwPaintedAsphalt} from './horno-nw-road-paint.js';
 import {emitHornoReceptionNorthSkin} from './horno-reception-north-skin.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -54,7 +55,7 @@ export function createHornoContext({contextData={},visitData={},project=projectD
    const geometry=g.index?g.toNonIndexed():g.clone();g.dispose();if(!geometry.attributes.normal)geometry.computeVertexNormals();
    const p=geometry.attributes.position,c=new THREE.Color(color),colors=[],uv=[];
    for(let i=0;i<p.count;i++){const v=.985+noise(i+p.count)*.03;colors.push(c.r*v,c.g*v,c.b*v);uv.push(p.getX(i)/2,p.getZ(i)/2);}
-   geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+   if(!geometry.attributes.color)geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
    const key=kind+'|'+component;if(!batches.has(key))batches.set(key,[]);batches.get(key).push(geometry);
   };
   const box=(kind,component,x,y,z,w,h,d,yaw,color)=>{const g=new THREE.BoxGeometry(w,h,d);g.rotateY(yaw);g.translate(x,y,z);add(kind,component,g,color);};
@@ -66,7 +67,7 @@ export function createHornoContext({contextData={},visitData={},project=projectD
   function walk(points,spacing,fn){let next=0,travel=0;for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.001)continue;for(;next<travel+l;next+=spacing){const t=(next-travel)/l;if(t<0)continue;fn({x:a.x+dx*t,z:a.z+dz*t},{x:dx/l,z:dz/l},next);}travel+=l;}return travel;}
 
   const pavement=contextData.pavementMesh;
-  if(pavement){const lift=pavement.surfaceLiftM??.035,vertices=pavement.vertices.map(([x,z])=>[x,ground(x,z)+lift,z]);for(const part of pavement.groups){const array=[];for(const ix of part.indices)array.push(...vertices[ix]);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(array,3));g.computeVertexNormals();const road=part.component==='horno-road',yard=part.component==='horno-yard';add(road?'asphalt':yard?'gravel':'paving','horno-entorno',g,road?'#828680':yard?'#b8ac93':'#c9c2af');for(let i=0;i<part.indices.length;i+=3){const p=part.indices.slice(i,i+3).map(ix=>vertices[ix]);qa.groundSamples.push({kind:part.component,x:p.reduce((s,v)=>s+v[0]/3,0),z:p.reduce((s,v)=>s+v[2]/3,0)});}}}
+  if(pavement){const lift=pavement.surfaceLiftM??.035,vertices=pavement.vertices.map(([x,z])=>[x,ground(x,z)+lift,z]);for(const part of pavement.groups){const road=part.component==='horno-road',yard=part.component==='horno-yard';let g;if(road)g=hornoNwPaintedAsphalt(THREE,part.indices,vertices,project,noise);else{const array=[];for(const ix of part.indices)array.push(...vertices[ix]);g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(array,3));}if(!g.attributes.normal)g.computeVertexNormals();add(road?'asphalt':yard?'gravel':'paving','horno-entorno',g,road?'#828680':yard?'#b8ac93':'#c9c2af');for(let i=0;i<part.indices.length;i+=3){const p=part.indices.slice(i,i+3).map(ix=>vertices[ix]);qa.groundSamples.push({kind:part.component,x:p.reduce((s,v)=>s+v[0]/3,0),z:p.reduce((s,v)=>s+v[2]/3,0)});}}}
   const roadPolygons=(contextData.surfaces||[]).filter(r=>r.component==='horno-road').map(r=>({outer:linePoints(r),holes:(r.holes||[]).map(p=>p.map(q=>project(...q)))}));
   const isRoad=(x,z)=>roadPolygons.some(r=>pointInPolygon(x,z,r.outer)&&!r.holes.some(h=>pointInPolygon(x,z,h)));
   // Inferred lane paint stays inside the source-aligned carriageways.

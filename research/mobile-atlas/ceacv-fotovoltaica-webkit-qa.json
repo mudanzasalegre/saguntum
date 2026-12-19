@@ -1,0 +1,77 @@
+{
+  "base": "47b92bc60689b6f2a9724d67c34ff5f689aac0b3",
+  "assetSHA256": "8959369d8d67d0518fc17a0769a269c7e7458c66095b90bb0bbcc40e37a912f0",
+  "sessions": {
+    "atlas-plano": {
+      "ok": true,
+      "width": 1400,
+      "height": 800,
+      "loadedGuideCount": 1,
+      "returned": "ceacv",
+      "backend": "2d"
+    },
+    "sim-plano": {
+      "ok": true,
+      "width": 1400,
+      "height": 800,
+      "loadedGuideCount": 1,
+      "returned": "ceacv",
+      "backend": "2d"
+    },
+    "atlas-clasico-plano": {
+      "viewport": [
+        1360,
+        920
+      ],
+      "ok": true,
+      "width": 1400,
+      "height": 800,
+      "loadedGuideCount": 1,
+      "returned": "ceacv",
+      "backend": "2d"
+    },
+    "atlas-ligero": {
+      "ok": true,
+      "width": 1400,
+      "height": 800,
+      "loadedGuideCount": 1,
+      "returned": "ceacv",
+      "backend": "2d"
+    },
+    "atlas-webgl2": {
+      "ok": true,
+      "width": 1400,
+      "height": 800,
+      "loadedGuideCount": 1,
+      "returned": "ceacv",
+      "backend": "webgl2"
+    },
+    "sim-webgl2": {
+      "ok": true,
+      "width": 1400,
+      "height": 800,
+      "loadedGuideCount": 1,
+      "returned": "ceacv",
+      "backend": "webgl2"
+    }
+  },
+  "forcedClassicPlanMobileProbe": {
+    "viewport": [
+      375,
+      664
+    ],
+    "base": {
+      "coveredByFallback": true,
+      "clickTarget": "retry-atlas-3d",
+      "ready": true,
+      "ok": true
+    },
+    "candidate": {
+      "coveredByFallback": true,
+      "clickTarget": "retry-atlas-3d",
+      "ready": true,
+      "ok": true
+    },
+    "result": "Existing overlay intercepts the gallery click in both versions."
+  }
+}

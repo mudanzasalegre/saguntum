@@ -1,0 +1,289 @@
+{
+  "base": "b58a08606f486671b1ed14d111db13c93299b4ec",
+  "runtimeOverlaySha256": {
+    "territory.js": "74966b7692feb67ffb96c844367429354915fd5c8c579055e688932d7da6aaf5",
+    "territory-network.js": "d1cb7adcb9400e27285e766e4f7a607570c791d04d8540890a5a35eefcba68f3"
+  },
+  "viewportCss": [
+    375,
+    664
+  ],
+  "devicePixelRatio": 3,
+  "engine": "WebKit WPE emulation, WebGL2",
+  "texturePhotoLocalBytes": 671578,
+  "textureDetailLocalBytes": 678950,
+  "imageComparison": [
+    {
+      "front": "atlas",
+      "drawingDimensions": [
+        637,
+        1128
+      ],
+      "identicalRaster": false,
+      "meanAbsDifferenceRgb0to255": 0.0641,
+      "pngSha256": [
+        "d2412cb02dbbb95735cad8d21b802d64137c404e4c32f285c7e28f726565523e",
+        "d4066adfce64e9974ead9292ae186bb97db19ae7530d6df76a517c94ecf79cd9"
+      ]
+    },
+    {
+      "front": "sim",
+      "drawingDimensions": [
+        637,
+        1128
+      ],
+      "identicalRaster": true,
+      "meanAbsDifferenceRgb0to255": 0.0,
+      "pngSha256": [
+        "9cc92cf33489425da56f0643cb3a732fe5d1b9b2dd67fd1d2bb445c210ae1197",
+        "9cc92cf33489425da56f0643cb3a732fe5d1b9b2dd67fd1d2bb445c210ae1197"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "side": "base",
+      "front": "atlas",
+      "mode": "overview",
+      "ok": true,
+      "tiles": [
+        "assets/network/3_-1.json",
+        "assets/network/3_-2.json"
+      ],
+      "back": true,
+      "textureRequests": [
+        "assets/materials/streets/pavements.webp",
+        "assets/materials/streets/pavements-detail.webp"
+      ],
+      "errors": [],
+      "missing": [],
+      "preFrameUniqueFileCount": 232,
+      "preFrameLocalAssetBytes": 13998253,
+      "preFrameStreetNetwork": [
+        "assets/network/index.json"
+      ],
+      "textureOrder": [
+        "before-first-draw",
+        "before-first-draw"
+      ]
+    },
+    {
+      "side": "candidate",
+      "front": "atlas",
+      "mode": "overview",
+      "ok": true,
+      "tiles": [
+        "assets/network/3_-1.json",
+        "assets/network/3_-2.json"
+      ],
+      "back": true,
+      "textureRequests": [
+        "assets/materials/streets/pavements.webp",
+        "assets/materials/streets/pavements-detail.webp"
+      ],
+      "errors": [],
+      "missing": [],
+      "preFrameUniqueFileCount": 230,
+      "preFrameLocalAssetBytes": 12648566,
+      "preFrameStreetNetwork": [
+        "assets/network/index.json"
+      ],
+      "textureOrder": [
+        "after-first-draw",
+        "after-first-draw"
+      ]
+    },
+    {
+      "side": "base",
+      "front": "sim",
+      "mode": "overview",
+      "ok": true,
+      "tiles": [
+        "assets/network/2_-1.json",
+        "assets/network/2_-2.json",
+        "assets/network/3_-1.json",
+        "assets/network/3_-2.json",
+        "assets/network/3_0.json",
+        "assets/network/4_-1.json"
+      ],
+      "back": true,
+      "textureRequests": [
+        "assets/materials/streets/pavements.webp",
+        "assets/materials/streets/pavements-detail.webp"
+      ],
+      "errors": [],
+      "missing": [],
+      "preFrameUniqueFileCount": 232,
+      "preFrameLocalAssetBytes": 13998253,
+      "preFrameStreetNetwork": [
+        "assets/network/index.json"
+      ],
+      "textureOrder": [
+        "before-first-draw",
+        "before-first-draw"
+      ]
+    },
+    {
+      "side": "candidate",
+      "front": "sim",
+      "mode": "overview",
+      "ok": true,
+      "tiles": [
+        "assets/network/3_-1.json",
+        "assets/network/3_-2.json"
+      ],
+      "back": true,
+      "textureRequests": [
+        "assets/materials/streets/pavements.webp",
+        "assets/materials/streets/pavements-detail.webp"
+      ],
+      "errors": [],
+      "missing": [],
+      "preFrameUniqueFileCount": 230,
+      "preFrameLocalAssetBytes": 12648566,
+      "preFrameStreetNetwork": [
+        "assets/network/index.json"
+      ],
+      "textureOrder": [
+        "after-first-draw",
+        "after-first-draw"
+      ]
+    },
+    {
+      "side": "base",
+      "front": "atlas",
+      "mode": "deep",
+      "ok": true,
+      "tiles": [
+        "assets/network/3_-1.json",
+        "assets/network/3_-2.json"
+      ],
+      "textureRequests": [
+        "assets/materials/streets/pavements.webp",
+        "assets/materials/streets/pavements-detail.webp"
+      ],
+      "errors": [],
+      "missing": [],
+      "preFrameUniqueFileCount": 255,
+      "preFrameLocalAssetBytes": 15286303,
+      "preFrameStreetNetwork": [
+        "assets/network/index.json"
+      ],
+      "textureOrder": [
+        "before-first-draw",
+        "before-first-draw"
+      ]
+    },
+    {
+      "side": "candidate",
+      "front": "atlas",
+      "mode": "deep",
+      "ok": true,
+      "tiles": [
+        "assets/network/2_-1.json",
+        "assets/network/2_-2.json",
+        "assets/network/3_-1.json",
+        "assets/network/3_-2.json"
+      ],
+      "textureRequests": [
+        "assets/materials/streets/pavements.webp",
+        "assets/materials/streets/pavements-detail.webp"
+      ],
+      "errors": [],
+      "missing": [],
+      "preFrameUniqueFileCount": 255,
+      "preFrameLocalAssetBytes": 15287144,
+      "preFrameStreetNetwork": [
+        "assets/network/index.json"
+      ],
+      "textureOrder": [
+        "before-first-draw",
+        "before-first-draw"
+      ]
+    },
+    {
+      "side": "base",
+      "front": "sim",
+      "mode": "deep",
+      "ok": true,
+      "tiles": [
+        "assets/network/3_-1.json",
+        "assets/network/3_-2.json"
+      ],
+      "textureRequests": [
+        "assets/materials/streets/pavements.webp",
+        "assets/materials/streets/pavements-detail.webp"
+      ],
+      "errors": [],
+      "missing": [],
+      "preFrameUniqueFileCount": 255,
+      "preFrameLocalAssetBytes": 15286303,
+      "preFrameStreetNetwork": [
+        "assets/network/index.json"
+      ],
+      "textureOrder": [
+        "before-first-draw",
+        "before-first-draw"
+      ]
+    },
+    {
+      "side": "candidate",
+      "front": "sim",
+      "mode": "deep",
+      "ok": true,
+      "tiles": [
+        "assets/network/2_-1.json",
+        "assets/network/2_-2.json",
+        "assets/network/3_-1.json",
+        "assets/network/3_-2.json"
+      ],
+      "textureRequests": [
+        "assets/materials/streets/pavements.webp",
+        "assets/materials/streets/pavements-detail.webp"
+      ],
+      "errors": [],
+      "missing": [],
+      "preFrameUniqueFileCount": 255,
+      "preFrameLocalAssetBytes": 15287144,
+      "preFrameStreetNetwork": [
+        "assets/network/index.json"
+      ],
+      "textureOrder": [
+        "before-first-draw",
+        "before-first-draw"
+      ]
+    },
+    {
+      "side": "base",
+      "front": "atlas",
+      "mode": "plan",
+      "ok": true,
+      "errors": [],
+      "missing": []
+    },
+    {
+      "side": "candidate",
+      "front": "atlas",
+      "mode": "plan",
+      "ok": true,
+      "errors": [],
+      "missing": []
+    },
+    {
+      "side": "base",
+      "front": "sim",
+      "mode": "plan",
+      "ok": true,
+      "errors": [],
+      "missing": []
+    },
+    {
+      "side": "candidate",
+      "front": "sim",
+      "mode": "plan",
+      "ok": true,
+      "errors": [],
+      "missing": []
+    }
+  ]
+}

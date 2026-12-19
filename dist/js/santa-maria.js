@@ -26,7 +26,7 @@ const COMPONENTS={
  'santa-maria-naves':['pilares','arcadas','pavimento','bancos'],
  'santa-maria-bovedas':['nervios','bovedas','boveda-abside','revestimiento-bovedas','revestimiento-abside'],
  'santa-maria-capillas':['capillas','pilares-capillas','cupula','linterna-epistola'],
- 'santa-maria-abside':['abside','traceria-abside','contrafuertes-abside'],
+ 'santa-maria-abside':['abside','traceria-abside','contrafuertes-abside','faja-sagrari-abside'],
  'santa-maria-contrafuertes':['puentes-agua','contrafuertes','gargolas','gargola-cavallers-baja'],
  'santa-maria-campanario':['campanario-base','campanario','campanas','corona-hierro'],
  'santa-maria-reloj':['reloj','campanario'],
@@ -957,6 +957,17 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
   const a=apse[i],d=apse[i+1],dx=d[0]-a[0],dz=d[1]-a[1],w=Math.hypot(dx,dz),yaw=Math.atan2(-dz,dx),x=(a[0]+d[0])/2,z=(a[1]+d[1])/2,has=facetWindows.includes(i),ww=i===2?2.8:2.35;
   wall(b,K('abside','medieval','stone'),{x,z,w,h:25,d:.95,yaw,holes:has?[{w:ww,h:17.3,y:3.35}]:[{w:w-1.55,h:16.8,y:.12}]});
   if(has){const nx=Math.sin(yaw),nz=Math.cos(yaw);traceriedWindow(b,K('traceria-abside','medieval','trim'),{x:x+nx*.49,y:3.35,z:z+nz*.49,w:ww,h:17.3,yaw,starPoints:i===2?5:8,mullions:1,apseTracery:true});recordOpening('ventanal-abside-'+i,x+nx*1.2,10,z+nz*1.2,yaw,ww-.3,10,2.6);}
+  if(i===1){
+   // The photographed Sagrari-facing facet has a weather course at its
+   // sill (Joanbanjo 2011; reidrac 2008). Keep this to the wall face:
+   // profile and projection approximate, no new molding on the buttresses.
+   const run=w/2-.30,profile=[[.425,3.176],[.628,3.176],[.628,3.225],[.580,3.263],[.425,3.322]];
+   const at=(u,[depth,y])=>{const [px,pz]=onFace(x,z,yaw,u,depth);return[px,y,pz];};
+   const a=profile.map(p=>at(-run,p)),c=profile.map(p=>at(run,p)),strip=[];
+   for(let j=0;j<a.length;j++){const k=(j+1)%a.length;quad(strip,a[j],c[j],c[k],a[k]);}
+   for(let j=1;j<a.length-1;j++)strip.push(...a[0],...a[j],...a[j+1],...c[0],...c[j+1],...c[j]);
+   b.raw(K('faja-sagrari-abside','mixed','stone'),strip,.92);
+  }
   b.box(K('abside','mixed','trim'),x,25.02,z,w+.12,.28,1.12,yaw);
  }
  for(const[x,z]of[[-8.2,14.85],[-4.9,18.15],[2.5,18.9],[5.8,14.85]]){
@@ -1503,7 +1514,15 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  qa.clockFace=clock(b,K,tx+twid/2+.36,clockY,tz,PI/2,1.02);
  for(let side=0;side<4;side++){
   const a=side*PI/2,x=tx+Math.sin(a)*twid/2,z=tz+Math.cos(a)*tdepth/2,w=side%2?tdepth:twid,openW=2.6;
-  wall(b,K('campanario','contemporary','brick'),{x,z,w,h:roofY-belfryBase-.1,y:belfryBase,d:.58,yaw:a,holes:[{w:openW,h:7.15,y:.65}]});ring(b,K('campanario','contemporary','trim'),{x:x+Math.sin(a)*.32,y:belfryBase+.65,z:z+Math.cos(a)*.32,w:openW,h:7.15,t:.23,d:.20,yaw:a});
+  const sillY=side===1?.94:.65,archH=7.15-(sillY-.65);
+  wall(b,K('campanario','contemporary','brick'),{x,z,w,h:roofY-belfryBase-.1,y:belfryBase,d:.58,yaw:a,holes:[{w:openW,h:archH,y:sillY}]});ring(b,K('campanario','contemporary','trim'),{x:x+Math.sin(a)*.32,y:belfryBase+sillY,z:z+Math.cos(a)*.32,w:openW,h:archH,t:.23,d:.20,yaw:a});
+  if(side===1){
+   // Two dated views show a blind ashlar panel from the lower cornice to
+   // the opening above the dial. Keep its local head and bronze unchanged;
+   // the sill band remains a conservative visual approximation.
+   const xf=x+.306,ym=belfryBase+.29,yt=belfryBase+sillY-.035,u=openW*.5;
+   quadTo(b,K('campanario','contemporary','stone'),[xf,ym,z+u],[xf,ym,z-u],[xf,yt,z-u],[xf,yt,z+u]);
+  }
   const bx=tx+Math.sin(a)*1.65,bz=tz+Math.cos(a)*2.15;
   if(side===1){
    // The opening over the clock contains the red two-tier yoke, confirmed

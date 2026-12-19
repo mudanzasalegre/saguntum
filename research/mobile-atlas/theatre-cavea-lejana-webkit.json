@@ -1,0 +1,822 @@
+{
+  "atlas": {
+    "base": {
+      "tag": "atlas-base",
+      "90-510": {
+        "proof": {
+          "lod": true,
+          "verts": 2934,
+          "detail": false,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3676.1984603179894,
+            264.30520756026965,
+            -856.0923214455427
+          ],
+          "target": [
+            3460.7085622686423,
+            95.20520756026963,
+            -436.09364326298214
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 8.349999999999952,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 501,
+        "above": 222,
+        "triangles": 2309570
+      },
+      "130-510": {
+        "proof": {
+          "lod": true,
+          "verts": 2934,
+          "detail": false,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3895.6004999234947,
+            264.30520756026965,
+            -619.4295909697744
+          ],
+          "target": [
+            3460.7085622686423,
+            95.20520756026963,
+            -436.09364326298214
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 8.349999999999952,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 501,
+        "above": 218,
+        "triangles": 3701667
+      },
+      "90-300": {
+        "proof": {
+          "lod": true,
+          "verts": 2934,
+          "detail": false,
+          "slots": 0,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3580.334643476099,
+            199.20520756026968,
+            -669.2497978581525
+          ],
+          "target": [
+            3460.7085622686423,
+            95.20520756026963,
+            -436.09364326298214
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 8.349999999999952,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 282,
+        "above": 144,
+        "triangles": 667114
+      },
+      "actual": {
+        "proof": {
+          "lod": false,
+          "verts": 2934,
+          "detail": true,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3545.799932495143,
+            329.44698918210685,
+            -50.40371205353847
+          ],
+          "target": [
+            3458.429355010259,
+            94.19413690222349,
+            -431.65130231509045
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 10.154981422088838,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 456,
+        "above": 286,
+        "triangles": 1963137
+      },
+      "transition": {
+        "samples": 15,
+        "empty": 0,
+        "double": 0
+      },
+      "historical": {
+        "proof": {
+          "lod": false,
+          "verts": 2934,
+          "detail": false,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "historical"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3545.799932495143,
+            329.4469891821069,
+            -50.40371205353847
+          ],
+          "target": [
+            3458.429355010259,
+            94.1941369022235,
+            -431.65130231509045
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 6.963300000000032,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 456,
+        "above": 286,
+        "triangles": 829512
+      },
+      "ok": true
+    },
+    "candidate": {
+      "tag": "atlas-test",
+      "90-510": {
+        "proof": {
+          "lod": true,
+          "verts": 3042,
+          "detail": false,
+          "slots": 0,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3676.1984603179894,
+            264.30520756026965,
+            -856.0923214455427
+          ],
+          "target": [
+            3460.7085622686423,
+            95.20520756026963,
+            -436.09364326298214
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 8.349999999999952,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 501,
+        "above": 222,
+        "triangles": 1451877
+      },
+      "130-510": {
+        "proof": {
+          "lod": true,
+          "verts": 3042,
+          "detail": false,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3895.6004999234947,
+            264.30520756026965,
+            -619.4295909697744
+          ],
+          "target": [
+            3460.7085622686423,
+            95.20520756026963,
+            -436.09364326298214
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 8.349999999999952,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 501,
+        "above": 218,
+        "triangles": 3701739
+      },
+      "90-300": {
+        "proof": {
+          "lod": true,
+          "verts": 3042,
+          "detail": false,
+          "slots": 0,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3580.334643476099,
+            199.20520756026968,
+            -669.2497978581525
+          ],
+          "target": [
+            3460.7085622686423,
+            95.20520756026963,
+            -436.09364326298214
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 8.349999999999952,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 282,
+        "above": 144,
+        "triangles": 1796797
+      },
+      "actual": {
+        "proof": {
+          "lod": false,
+          "verts": 3042,
+          "detail": true,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3545.810223839015,
+            329.40817713118355,
+            -50.58812818710828
+          ],
+          "target": [
+            3458.430034214022,
+            94.1944382012796,
+            -431.65262613269294
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38.002086,
+          "targetLift": 10.155335674051031,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 456,
+        "above": 286,
+        "triangles": 2594414
+      },
+      "transition": {
+        "samples": 12,
+        "empty": 0,
+        "double": 0
+      },
+      "historical": {
+        "proof": {
+          "lod": false,
+          "verts": 3042,
+          "detail": false,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "historical"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3545.799932495143,
+            329.4469891821069,
+            -50.40371205353847
+          ],
+          "target": [
+            3458.429355010259,
+            94.1941369022235,
+            -431.65130231509045
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 6.963300000000032,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 456,
+        "above": 286,
+        "triangles": 2117978
+      },
+      "ok": true
+    },
+    "referenceViewsComparison": {
+      "actual": {
+        "pixels": 2241000,
+        "differenceMagnitudeAbove10": 781715
+      },
+      "historical": {
+        "pixels": 2241000,
+        "differenceMagnitudeAbove10": 0
+      }
+    }
+  },
+  "sim": {
+    "base": {
+      "tag": "sim-base",
+      "90-510": {
+        "proof": {
+          "lod": true,
+          "verts": 2934,
+          "detail": false,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3676.1984603179894,
+            264.30520756026965,
+            -856.0923214455427
+          ],
+          "target": [
+            3460.7085622686423,
+            95.20520756026963,
+            -436.09364326298214
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 8.349999999999952,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 501,
+        "above": 222,
+        "triangles": 2283422
+      },
+      "130-510": {
+        "proof": {
+          "lod": true,
+          "verts": 2934,
+          "detail": false,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3895.6004999234947,
+            264.30520756026965,
+            -619.4295909697744
+          ],
+          "target": [
+            3460.7085622686423,
+            95.20520756026963,
+            -436.09364326298214
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 8.349999999999952,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 501,
+        "above": 218,
+        "triangles": 2523332
+      },
+      "90-300": {
+        "proof": {
+          "lod": true,
+          "verts": 2934,
+          "detail": false,
+          "slots": 0,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3580.334643476099,
+            199.20520756026968,
+            -669.2497978581525
+          ],
+          "target": [
+            3460.7085622686423,
+            95.20520756026963,
+            -436.09364326298214
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 8.349999999999952,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 282,
+        "above": 144,
+        "triangles": 1776422
+      },
+      "actual": {
+        "proof": {
+          "lod": false,
+          "verts": 2934,
+          "detail": true,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3545.799932495143,
+            329.44698918210685,
+            -50.40371205353847
+          ],
+          "target": [
+            3458.429355010259,
+            94.19413690222349,
+            -431.65130231509045
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 10.154981422088838,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 456,
+        "above": 286,
+        "triangles": 2573834
+      },
+      "transition": {
+        "samples": 15,
+        "empty": 0,
+        "double": 0
+      },
+      "historical": {
+        "proof": {
+          "lod": false,
+          "verts": 2934,
+          "detail": false,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "historical"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3545.799932495143,
+            329.4469891821069,
+            -50.40371205353847
+          ],
+          "target": [
+            3458.429355010259,
+            94.1941369022235,
+            -431.65130231509045
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 6.963300000000032,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 456,
+        "above": 286,
+        "triangles": 831720
+      },
+      "ok": true
+    },
+    "candidate": {
+      "tag": "sim-test",
+      "90-510": {
+        "proof": {
+          "lod": true,
+          "verts": 3042,
+          "detail": false,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3676.1984603179894,
+            264.30520756026965,
+            -856.0923214455427
+          ],
+          "target": [
+            3460.7085622686423,
+            95.20520756026963,
+            -436.09364326298214
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 8.349999999999952,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 501,
+        "above": 222,
+        "triangles": 1843685
+      },
+      "130-510": {
+        "proof": {
+          "lod": true,
+          "verts": 3042,
+          "detail": false,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3895.6004999234947,
+            264.30520756026965,
+            -619.4295909697744
+          ],
+          "target": [
+            3460.7085622686423,
+            95.20520756026963,
+            -436.09364326298214
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 8.349999999999952,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 501,
+        "above": 218,
+        "triangles": 3683844
+      },
+      "90-300": {
+        "proof": {
+          "lod": true,
+          "verts": 3042,
+          "detail": false,
+          "slots": 0,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3580.334643476099,
+            199.20520756026968,
+            -669.2497978581525
+          ],
+          "target": [
+            3460.7085622686423,
+            95.20520756026963,
+            -436.09364326298214
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 8.349999999999952,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 282,
+        "above": 144,
+        "triangles": 1776494
+      },
+      "actual": {
+        "proof": {
+          "lod": false,
+          "verts": 3042,
+          "detail": true,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "current"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3545.799932495143,
+            329.44698918210685,
+            -50.40371205353847
+          ],
+          "target": [
+            3458.429355010259,
+            94.19413690222349,
+            -431.65130231509045
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 10.154981422088838,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 456,
+        "above": 286,
+        "triangles": 1967553
+      },
+      "transition": {
+        "samples": 13,
+        "empty": 0,
+        "double": 0
+      },
+      "historical": {
+        "proof": {
+          "lod": false,
+          "verts": 3042,
+          "detail": false,
+          "slots": 1,
+          "claims": [
+            "203140142",
+            "cat-3556901YJ3935N_part1-0",
+            "cat-3556901YJ3935N_part2-0"
+          ],
+          "era": "historical"
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3545.799932495143,
+            329.4469891821069,
+            -50.40371205353847
+          ],
+          "target": [
+            3458.429355010259,
+            94.1941369022235,
+            -431.65130231509045
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 6.963300000000032,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 456,
+        "above": 286,
+        "triangles": 2097398
+      },
+      "ok": true
+    },
+    "referenceViewsComparison": {
+      "actual": {
+        "pixels": 2241000,
+        "differenceMagnitudeAbove10": 720422
+      },
+      "historical": {
+        "pixels": 2241000,
+        "differenceMagnitudeAbove10": 0
+      }
+    }
+  }
+}

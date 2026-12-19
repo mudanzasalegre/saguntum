@@ -1,0 +1,554 @@
+{
+  "atlas": {
+    "base": {
+      "tag": "atlas-base",
+      "exterior0": {
+        "proof": {
+          "native": true,
+          "asphalt": true,
+          "slots": 1,
+          "triangles": 2795,
+          "colored": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8444.86,
+            8,
+            1878.23
+          ],
+          "target": [
+            8456.86,
+            5.2,
+            1871.23
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 0.20000000000000018,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 14,
+        "above": 3,
+        "triangles": 488861,
+        "colors": 520,
+        "deviation": 24.191
+      },
+      "exterior1": {
+        "proof": {
+          "native": true,
+          "asphalt": true,
+          "slots": 1,
+          "triangles": 2795,
+          "colored": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8446.86,
+            8.799999999999999,
+            1882.23
+          ],
+          "target": [
+            8456.86,
+            5.2,
+            1871.23
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 0.20000000000000018,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 15,
+        "above": 4,
+        "triangles": 1831280,
+        "colors": 603,
+        "deviation": 23.399
+      },
+      "exterior2": {
+        "proof": {
+          "native": true,
+          "asphalt": true,
+          "slots": 1,
+          "triangles": 2795,
+          "colored": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8436.86,
+            30,
+            1882.23
+          ],
+          "target": [
+            8456.86,
+            5.2,
+            1871.23
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 0.20000000000000018,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 34,
+        "above": 26,
+        "triangles": 959831,
+        "colors": 248,
+        "deviation": 15.454
+      },
+      "ok": true
+    },
+    "candidate": {
+      "tag": "atlas-test",
+      "exterior0": {
+        "proof": {
+          "native": true,
+          "asphalt": true,
+          "slots": 1,
+          "triangles": 2958,
+          "colored": 57
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8444.86,
+            8,
+            1878.23
+          ],
+          "target": [
+            8456.86,
+            5.2,
+            1871.23
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 0.20000000000000018,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 14,
+        "above": 3,
+        "triangles": 1583699,
+        "colors": 783,
+        "deviation": 23.541
+      },
+      "exterior1": {
+        "proof": {
+          "native": true,
+          "asphalt": true,
+          "slots": 1,
+          "triangles": 2958,
+          "colored": 57
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8446.86,
+            8.799999999999999,
+            1882.23
+          ],
+          "target": [
+            8456.86,
+            5.2,
+            1871.23
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 0.20000000000000018,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 15,
+        "above": 4,
+        "triangles": 1828738,
+        "colors": 889,
+        "deviation": 22.378
+      },
+      "exterior2": {
+        "proof": {
+          "native": true,
+          "asphalt": true,
+          "slots": 1,
+          "triangles": 2958,
+          "colored": 57
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8436.86,
+            30,
+            1882.23
+          ],
+          "target": [
+            8456.86,
+            5.2,
+            1871.23
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 0.20000000000000018,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 34,
+        "above": 26,
+        "triangles": 1413399,
+        "colors": 500,
+        "deviation": 17.635
+      },
+      "ok": true
+    },
+    "plan": {
+      "tag": "atlas-test-plano",
+      "ok": true
+    }
+  },
+  "sim": {
+    "base": {
+      "tag": "sim-base",
+      "exterior0": {
+        "proof": {
+          "native": true,
+          "asphalt": true,
+          "slots": 1,
+          "triangles": 2795,
+          "colored": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8444.86,
+            8,
+            1878.23
+          ],
+          "target": [
+            8456.86,
+            5.2,
+            1871.23
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 0.20000000000000018,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 14,
+        "above": 3,
+        "triangles": 576010,
+        "colors": 811,
+        "deviation": 21.529
+      },
+      "exterior1": {
+        "proof": {
+          "native": true,
+          "asphalt": true,
+          "slots": 1,
+          "triangles": 2795,
+          "colored": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8446.86,
+            8.799999999999999,
+            1882.23
+          ],
+          "target": [
+            8456.86,
+            5.2,
+            1871.23
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 0.20000000000000018,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 15,
+        "above": 4,
+        "triangles": 1915332,
+        "colors": 838,
+        "deviation": 21.408
+      },
+      "exterior2": {
+        "proof": {
+          "native": true,
+          "asphalt": true,
+          "slots": 1,
+          "triangles": 2795,
+          "colored": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8436.86,
+            30,
+            1882.23
+          ],
+          "target": [
+            8456.86,
+            5.2,
+            1871.23
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 0.20000000000000018,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 34,
+        "above": 26,
+        "triangles": 927967,
+        "colors": 258,
+        "deviation": 15.06
+      },
+      "ok": true
+    },
+    "candidate": {
+      "tag": "sim-test",
+      "exterior0": {
+        "proof": {
+          "native": true,
+          "asphalt": true,
+          "slots": 1,
+          "triangles": 2958,
+          "colored": 57
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8444.86,
+            8,
+            1878.23
+          ],
+          "target": [
+            8456.86,
+            5.2,
+            1871.23
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 0.20000000000000018,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 14,
+        "above": 3,
+        "triangles": 1139409,
+        "colors": 1186,
+        "deviation": 21.059
+      },
+      "exterior1": {
+        "proof": {
+          "native": true,
+          "asphalt": true,
+          "slots": 1,
+          "triangles": 2958,
+          "colored": 57
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8446.86,
+            8.799999999999999,
+            1882.23
+          ],
+          "target": [
+            8456.86,
+            5.2,
+            1871.23
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 0.20000000000000018,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 15,
+        "above": 4,
+        "triangles": 1945490,
+        "colors": 1248,
+        "deviation": 20.759
+      },
+      "exterior2": {
+        "proof": {
+          "native": true,
+          "asphalt": true,
+          "slots": 1,
+          "triangles": 2958,
+          "colored": 57
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            8436.86,
+            30,
+            1882.23
+          ],
+          "target": [
+            8456.86,
+            5.2,
+            1871.23
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 0.20000000000000018,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 34,
+        "above": 26,
+        "triangles": 928293,
+        "colors": 510,
+        "deviation": 16.275
+      },
+      "ok": true
+    },
+    "plan": {
+      "tag": "sim-test-plano",
+      "ok": true
+    }
+  },
+  "classic": {
+    "base": {
+      "0": {
+        "found": true,
+        "triangles": 2795,
+        "colored": 0,
+        "eye": [
+          4905.744909734015,
+          7.992039904020796,
+          2709.277103504593
+        ],
+        "target": [
+          4917.744909734015,
+          5.192039904020795,
+          2702.277103504593
+        ],
+        "fov": 40
+      },
+      "1": {
+        "found": true,
+        "triangles": 2795,
+        "colored": 0,
+        "eye": [
+          4907.744909734015,
+          8.792039904020795,
+          2713.277103504593
+        ],
+        "target": [
+          4917.744909734015,
+          5.192039904020795,
+          2702.277103504593
+        ],
+        "fov": 40
+      },
+      "2": {
+        "found": true,
+        "triangles": 2795,
+        "colored": 0,
+        "eye": [
+          4897.744909734015,
+          29.992039904020796,
+          2713.277103504593
+        ],
+        "target": [
+          4917.744909734015,
+          5.192039904020795,
+          2702.277103504593
+        ],
+        "fov": 40
+      },
+      "ok": true
+    },
+    "candidate": {
+      "0": {
+        "found": true,
+        "triangles": 2958,
+        "colored": 57,
+        "eye": [
+          4905.744909734015,
+          7.992039904020796,
+          2709.277103504593
+        ],
+        "target": [
+          4917.744909734015,
+          5.192039904020795,
+          2702.277103504593
+        ],
+        "fov": 40
+      },
+      "1": {
+        "found": true,
+        "triangles": 2958,
+        "colored": 57,
+        "eye": [
+          4907.744909734015,
+          8.792039904020795,
+          2713.277103504593
+        ],
+        "target": [
+          4917.744909734015,
+          5.192039904020795,
+          2702.277103504593
+        ],
+        "fov": 40
+      },
+      "2": {
+        "found": true,
+        "triangles": 2958,
+        "colored": 57,
+        "eye": [
+          4897.744909734015,
+          29.992039904020796,
+          2713.277103504593
+        ],
+        "target": [
+          4917.744909734015,
+          5.192039904020795,
+          2702.277103504593
+        ],
+        "fov": 40
+      },
+      "ok": true
+    }
+  }
+}

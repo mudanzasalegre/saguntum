@@ -1,0 +1,2409 @@
+{
+  "exact_code_reference": "cf3827d0ffdf2720167cde9a02f2f8916695db2f",
+  "model_path": "territory-native-castle (Atlas progressive and Simulador), CPU only",
+  "candidate_integrated": false,
+  "native_base": 149.3042777778614,
+  "native_top_before": 154.3042777778614,
+  "native_top_trial": 150.45,
+  "footprint_utm_EN": [
+    [
+      733220.0601,
+      4395327.0734
+    ],
+    [
+      733221.0186,
+      4395332.8357
+    ],
+    [
+      733224.5997,
+      4395332.2444
+    ],
+    [
+      733223.6326,
+      4395326.4818
+    ]
+  ],
+  "grid": {
+    "center_utm_EN": [
+      733222.33,
+      4395329.66
+    ],
+    "step_m": 0.125,
+    "radius_m": 0.32,
+    "n": 9409,
+    "index_min_max": [
+      -48,
+      48
+    ],
+    "index_positive_second_direction": "south"
+  },
+  "barrier_segments_before_total_near_away": [
+    61661,
+    230,
+    61431
+  ],
+  "barrier_segments_trial_total_near_away": [
+    61672,
+    241,
+    61431
+  ],
+  "far_away_segment_hash": "022c681d1cdde473a4ce78987c69c7e7d4b82ce7ab3c7aaacac3a7387a38a5c6",
+  "deck_before": {
+    "nearest": [
+      [
+        7.256,
+        733218.73,
+        4395323.36,
+        146.7,
+        true
+      ],
+      [
+        7.434,
+        733216.53,
+        4395325.01,
+        147.36,
+        true
+      ],
+      [
+        7.544,
+        733218.18,
+        4395323.36,
+        146.82,
+        true
+      ],
+      [
+        7.738,
+        733218.73,
+        4395322.81,
+        146.7,
+        true
+      ],
+      [
+        7.786,
+        733217.08,
+        4395323.91,
+        147.07,
+        true
+      ],
+      [
+        7.79,
+        733216.53,
+        4395324.46,
+        147.36,
+        true
+      ],
+      [
+        7.811,
+        733219.83,
+        4395322.26,
+        146.48,
+        true
+      ],
+      [
+        7.86,
+        733217.63,
+        4395323.36,
+        146.82,
+        true
+      ]
+    ],
+    "n": 1188,
+    "hash": "d69aa929dab3a9778ac68441b9e3ea7879f5de638cda940ec6260db08eb4e712"
+  },
+  "deck_trial": {
+    "nearest": [
+      [
+        7.256,
+        733218.73,
+        4395323.36,
+        146.7,
+        true
+      ],
+      [
+        7.434,
+        733216.53,
+        4395325.01,
+        147.36,
+        true
+      ],
+      [
+        7.544,
+        733218.18,
+        4395323.36,
+        146.82,
+        true
+      ],
+      [
+        7.738,
+        733218.73,
+        4395322.81,
+        146.7,
+        true
+      ],
+      [
+        7.786,
+        733217.08,
+        4395323.91,
+        147.07,
+        true
+      ],
+      [
+        7.79,
+        733216.53,
+        4395324.46,
+        147.36,
+        true
+      ],
+      [
+        7.811,
+        733219.83,
+        4395322.26,
+        146.48,
+        true
+      ],
+      [
+        7.86,
+        733217.63,
+        4395323.36,
+        146.82,
+        true
+      ]
+    ],
+    "n": 1188,
+    "hash": "d69aa929dab3a9778ac68441b9e3ea7879f5de638cda940ec6260db08eb4e712"
+  },
+  "same_claim_unchanged_mesh_paving_fingerprints": {
+    "geometry": "0cab6bdd9b73d2184e141d78790ecd4e244f6be3781aa06c6851257ceb545ed9",
+    "claims": "b2458a39a791e25b5e085467f344c44042475737d027808463616c2c193e007d",
+    "pavement": "59474386caf5e9d68bd173d44d93305e1ce3da3ccdb8456414ba2f6658eecdfd",
+    "unaffectedMeshes": 446,
+    "unaffectedTris": 416712,
+    "targetTris": 106
+  },
+  "walk_barrier_hash_before": "79987cf0738552f9ac8f66d0344979f7ed14501bf99ee432213b4a1e1f0fac56",
+  "walk_barrier_hash_trial": "a2f63f104ccce681ec972798f7c74b68c87532ce9ac581faea6b8e6e083f8cb2",
+  "grid_differences": {
+    "floor_minus_035": {
+      "changed": 37,
+      "new_blocked": 37,
+      "new_clear": 0,
+      "sample_index_pairs": [
+        [
+          -16,
+          -17,
+          true,
+          false
+        ],
+        [
+          -15,
+          -22,
+          true,
+          false
+        ],
+        [
+          -15,
+          -21,
+          true,
+          false
+        ],
+        [
+          -15,
+          -20,
+          true,
+          false
+        ],
+        [
+          -15,
+          -19,
+          true,
+          false
+        ],
+        [
+          -15,
+          -18,
+          true,
+          false
+        ],
+        [
+          -15,
+          -17,
+          true,
+          false
+        ],
+        [
+          -15,
+          -16,
+          true,
+          false
+        ],
+        [
+          -15,
+          -15,
+          true,
+          false
+        ],
+        [
+          -14,
+          -23,
+          true,
+          false
+        ],
+        [
+          -14,
+          -22,
+          true,
+          false
+        ],
+        [
+          -14,
+          -21,
+          true,
+          false
+        ],
+        [
+          -14,
+          -20,
+          true,
+          false
+        ],
+        [
+          -9,
+          -28,
+          true,
+          false
+        ],
+        [
+          -9,
+          -18,
+          true,
+          false
+        ],
+        [
+          -9,
+          -17,
+          true,
+          false
+        ],
+        [
+          -9,
+          -16,
+          true,
+          false
+        ],
+        [
+          -9,
+          -15,
+          true,
+          false
+        ],
+        [
+          -8,
+          -28,
+          true,
+          false
+        ],
+        [
+          -8,
+          -22,
+          true,
+          false
+        ],
+        [
+          -8,
+          -21,
+          true,
+          false
+        ],
+        [
+          -8,
+          -20,
+          true,
+          false
+        ],
+        [
+          -8,
+          -19,
+          true,
+          false
+        ],
+        [
+          -8,
+          -18,
+          true,
+          false
+        ],
+        [
+          -8,
+          -17,
+          true,
+          false
+        ],
+        [
+          -8,
+          -16,
+          true,
+          false
+        ],
+        [
+          -7,
+          -28,
+          true,
+          false
+        ],
+        [
+          -7,
+          -22,
+          true,
+          false
+        ],
+        [
+          -7,
+          -21,
+          true,
+          false
+        ],
+        [
+          -6,
+          -28,
+          true,
+          false
+        ],
+        [
+          -6,
+          -22,
+          true,
+          false
+        ],
+        [
+          -6,
+          -21,
+          true,
+          false
+        ],
+        [
+          -5,
+          -28,
+          true,
+          false
+        ],
+        [
+          -5,
+          -21,
+          true,
+          false
+        ],
+        [
+          -4,
+          -28,
+          true,
+          false
+        ],
+        [
+          -4,
+          -27,
+          true,
+          false
+        ],
+        [
+          -3,
+          -27,
+          true,
+          false
+        ]
+      ]
+    },
+    "floor": {
+      "changed": 37,
+      "new_blocked": 37,
+      "new_clear": 0,
+      "sample_index_pairs": [
+        [
+          -16,
+          -17,
+          true,
+          false
+        ],
+        [
+          -15,
+          -22,
+          true,
+          false
+        ],
+        [
+          -15,
+          -21,
+          true,
+          false
+        ],
+        [
+          -15,
+          -20,
+          true,
+          false
+        ],
+        [
+          -15,
+          -19,
+          true,
+          false
+        ],
+        [
+          -15,
+          -18,
+          true,
+          false
+        ],
+        [
+          -15,
+          -17,
+          true,
+          false
+        ],
+        [
+          -15,
+          -16,
+          true,
+          false
+        ],
+        [
+          -15,
+          -15,
+          true,
+          false
+        ],
+        [
+          -14,
+          -23,
+          true,
+          false
+        ],
+        [
+          -14,
+          -22,
+          true,
+          false
+        ],
+        [
+          -14,
+          -21,
+          true,
+          false
+        ],
+        [
+          -14,
+          -20,
+          true,
+          false
+        ],
+        [
+          -9,
+          -28,
+          true,
+          false
+        ],
+        [
+          -9,
+          -18,
+          true,
+          false
+        ],
+        [
+          -9,
+          -17,
+          true,
+          false
+        ],
+        [
+          -9,
+          -16,
+          true,
+          false
+        ],
+        [
+          -9,
+          -15,
+          true,
+          false
+        ],
+        [
+          -8,
+          -28,
+          true,
+          false
+        ],
+        [
+          -8,
+          -22,
+          true,
+          false
+        ],
+        [
+          -8,
+          -21,
+          true,
+          false
+        ],
+        [
+          -8,
+          -20,
+          true,
+          false
+        ],
+        [
+          -8,
+          -19,
+          true,
+          false
+        ],
+        [
+          -8,
+          -18,
+          true,
+          false
+        ],
+        [
+          -8,
+          -17,
+          true,
+          false
+        ],
+        [
+          -8,
+          -16,
+          true,
+          false
+        ],
+        [
+          -7,
+          -28,
+          true,
+          false
+        ],
+        [
+          -7,
+          -22,
+          true,
+          false
+        ],
+        [
+          -7,
+          -21,
+          true,
+          false
+        ],
+        [
+          -6,
+          -28,
+          true,
+          false
+        ],
+        [
+          -6,
+          -22,
+          true,
+          false
+        ],
+        [
+          -6,
+          -21,
+          true,
+          false
+        ],
+        [
+          -5,
+          -28,
+          true,
+          false
+        ],
+        [
+          -5,
+          -21,
+          true,
+          false
+        ],
+        [
+          -4,
+          -28,
+          true,
+          false
+        ],
+        [
+          -4,
+          -27,
+          true,
+          false
+        ],
+        [
+          -3,
+          -27,
+          true,
+          false
+        ]
+      ]
+    },
+    "floor_plus_035": {
+      "changed": 63,
+      "new_blocked": 63,
+      "new_clear": 0,
+      "sample_index_pairs": [
+        [
+          -19,
+          1,
+          true,
+          false
+        ],
+        [
+          -19,
+          2,
+          true,
+          false
+        ],
+        [
+          -19,
+          3,
+          true,
+          false
+        ],
+        [
+          -19,
+          4,
+          true,
+          false
+        ],
+        [
+          -18,
+          -3,
+          true,
+          false
+        ],
+        [
+          -18,
+          -2,
+          true,
+          false
+        ],
+        [
+          -18,
+          -1,
+          true,
+          false
+        ],
+        [
+          -18,
+          0,
+          true,
+          false
+        ],
+        [
+          -18,
+          1,
+          true,
+          false
+        ],
+        [
+          -18,
+          2,
+          true,
+          false
+        ],
+        [
+          -18,
+          3,
+          true,
+          false
+        ],
+        [
+          -18,
+          4,
+          true,
+          false
+        ],
+        [
+          -17,
+          -3,
+          true,
+          false
+        ],
+        [
+          -17,
+          -2,
+          true,
+          false
+        ],
+        [
+          -16,
+          -17,
+          true,
+          false
+        ],
+        [
+          -15,
+          -22,
+          true,
+          false
+        ],
+        [
+          -15,
+          -21,
+          true,
+          false
+        ],
+        [
+          -15,
+          -20,
+          true,
+          false
+        ],
+        [
+          -15,
+          -19,
+          true,
+          false
+        ],
+        [
+          -15,
+          -18,
+          true,
+          false
+        ],
+        [
+          -15,
+          -17,
+          true,
+          false
+        ],
+        [
+          -15,
+          -16,
+          true,
+          false
+        ],
+        [
+          -15,
+          -15,
+          true,
+          false
+        ],
+        [
+          -14,
+          -23,
+          true,
+          false
+        ],
+        [
+          -14,
+          -22,
+          true,
+          false
+        ],
+        [
+          -14,
+          -21,
+          true,
+          false
+        ],
+        [
+          -14,
+          -20,
+          true,
+          false
+        ],
+        [
+          -12,
+          0,
+          true,
+          false
+        ],
+        [
+          -11,
+          -2,
+          true,
+          false
+        ],
+        [
+          -9,
+          -28,
+          true,
+          false
+        ],
+        [
+          -9,
+          -18,
+          true,
+          false
+        ],
+        [
+          -9,
+          -17,
+          true,
+          false
+        ],
+        [
+          -9,
+          -16,
+          true,
+          false
+        ],
+        [
+          -9,
+          -15,
+          true,
+          false
+        ],
+        [
+          -8,
+          -28,
+          true,
+          false
+        ],
+        [
+          -8,
+          -22,
+          true,
+          false
+        ],
+        [
+          -8,
+          -21,
+          true,
+          false
+        ],
+        [
+          -8,
+          -20,
+          true,
+          false
+        ],
+        [
+          -8,
+          -19,
+          true,
+          false
+        ],
+        [
+          -8,
+          -18,
+          true,
+          false
+        ],
+        [
+          -8,
+          -17,
+          true,
+          false
+        ],
+        [
+          -8,
+          -16,
+          true,
+          false
+        ],
+        [
+          -7,
+          -28,
+          true,
+          false
+        ],
+        [
+          -7,
+          -22,
+          true,
+          false
+        ],
+        [
+          -7,
+          -21,
+          true,
+          false
+        ],
+        [
+          -6,
+          -28,
+          true,
+          false
+        ],
+        [
+          -6,
+          -22,
+          true,
+          false
+        ],
+        [
+          -6,
+          -21,
+          true,
+          false
+        ],
+        [
+          -5,
+          -28,
+          true,
+          false
+        ],
+        [
+          -5,
+          -21,
+          true,
+          false
+        ],
+        [
+          -4,
+          -28,
+          true,
+          false
+        ],
+        [
+          -4,
+          -27,
+          true,
+          false
+        ],
+        [
+          -3,
+          -27,
+          true,
+          false
+        ],
+        [
+          3,
+          -20,
+          true,
+          false
+        ],
+        [
+          4,
+          -26,
+          true,
+          false
+        ],
+        [
+          4,
+          -20,
+          true,
+          false
+        ],
+        [
+          4,
+          -19,
+          true,
+          false
+        ],
+        [
+          5,
+          -20,
+          true,
+          false
+        ],
+        [
+          5,
+          -19,
+          true,
+          false
+        ],
+        [
+          6,
+          -26,
+          true,
+          false
+        ],
+        [
+          6,
+          -20,
+          true,
+          false
+        ],
+        [
+          6,
+          -19,
+          true,
+          false
+        ],
+        [
+          7,
+          -19,
+          true,
+          false
+        ]
+      ]
+    },
+    "all_heights": {
+      "changed": 82,
+      "new_blocked": 82,
+      "new_clear": 0,
+      "sample_index_pairs": [
+        [
+          -19,
+          1,
+          true,
+          false
+        ],
+        [
+          -19,
+          2,
+          true,
+          false
+        ],
+        [
+          -19,
+          3,
+          true,
+          false
+        ],
+        [
+          -19,
+          4,
+          true,
+          false
+        ],
+        [
+          -18,
+          -3,
+          true,
+          false
+        ],
+        [
+          -18,
+          -2,
+          true,
+          false
+        ],
+        [
+          -18,
+          -1,
+          true,
+          false
+        ],
+        [
+          -18,
+          0,
+          true,
+          false
+        ],
+        [
+          -18,
+          1,
+          true,
+          false
+        ],
+        [
+          -18,
+          2,
+          true,
+          false
+        ],
+        [
+          -18,
+          3,
+          true,
+          false
+        ],
+        [
+          -18,
+          4,
+          true,
+          false
+        ],
+        [
+          -17,
+          -3,
+          true,
+          false
+        ],
+        [
+          -17,
+          -2,
+          true,
+          false
+        ],
+        [
+          -16,
+          -17,
+          true,
+          false
+        ],
+        [
+          -15,
+          -22,
+          true,
+          false
+        ],
+        [
+          -15,
+          -21,
+          true,
+          false
+        ],
+        [
+          -15,
+          -20,
+          true,
+          false
+        ],
+        [
+          -15,
+          -19,
+          true,
+          false
+        ],
+        [
+          -15,
+          -18,
+          true,
+          false
+        ],
+        [
+          -15,
+          -17,
+          true,
+          false
+        ],
+        [
+          -15,
+          -16,
+          true,
+          false
+        ],
+        [
+          -15,
+          -15,
+          true,
+          false
+        ],
+        [
+          -14,
+          -23,
+          true,
+          false
+        ],
+        [
+          -14,
+          -22,
+          true,
+          false
+        ],
+        [
+          -14,
+          -21,
+          true,
+          false
+        ],
+        [
+          -14,
+          -20,
+          true,
+          false
+        ],
+        [
+          -13,
+          6,
+          true,
+          false
+        ],
+        [
+          -12,
+          0,
+          true,
+          false
+        ],
+        [
+          -12,
+          1,
+          true,
+          false
+        ],
+        [
+          -12,
+          2,
+          true,
+          false
+        ],
+        [
+          -12,
+          3,
+          true,
+          false
+        ],
+        [
+          -12,
+          4,
+          true,
+          false
+        ],
+        [
+          -12,
+          5,
+          true,
+          false
+        ],
+        [
+          -11,
+          -2,
+          true,
+          false
+        ],
+        [
+          -11,
+          -1,
+          true,
+          false
+        ],
+        [
+          -11,
+          0,
+          true,
+          false
+        ],
+        [
+          -11,
+          1,
+          true,
+          false
+        ],
+        [
+          -11,
+          2,
+          true,
+          false
+        ],
+        [
+          -9,
+          -28,
+          true,
+          false
+        ],
+        [
+          -9,
+          -18,
+          true,
+          false
+        ],
+        [
+          -9,
+          -17,
+          true,
+          false
+        ],
+        [
+          -9,
+          -16,
+          true,
+          false
+        ],
+        [
+          -9,
+          -15,
+          true,
+          false
+        ],
+        [
+          -8,
+          -28,
+          true,
+          false
+        ],
+        [
+          -8,
+          -22,
+          true,
+          false
+        ],
+        [
+          -8,
+          -21,
+          true,
+          false
+        ],
+        [
+          -8,
+          -20,
+          true,
+          false
+        ],
+        [
+          -8,
+          -19,
+          true,
+          false
+        ],
+        [
+          -8,
+          -18,
+          true,
+          false
+        ],
+        [
+          -8,
+          -17,
+          true,
+          false
+        ],
+        [
+          -8,
+          -16,
+          true,
+          false
+        ],
+        [
+          -7,
+          -28,
+          true,
+          false
+        ],
+        [
+          -7,
+          -22,
+          true,
+          false
+        ],
+        [
+          -7,
+          -21,
+          true,
+          false
+        ],
+        [
+          -6,
+          -28,
+          true,
+          false
+        ],
+        [
+          -6,
+          -22,
+          true,
+          false
+        ],
+        [
+          -6,
+          -21,
+          true,
+          false
+        ],
+        [
+          -5,
+          -28,
+          true,
+          false
+        ],
+        [
+          -5,
+          -21,
+          true,
+          false
+        ],
+        [
+          -4,
+          -28,
+          true,
+          false
+        ],
+        [
+          -4,
+          -27,
+          true,
+          false
+        ],
+        [
+          -3,
+          -27,
+          true,
+          false
+        ],
+        [
+          3,
+          -20,
+          true,
+          false
+        ],
+        [
+          4,
+          -26,
+          true,
+          false
+        ],
+        [
+          4,
+          -20,
+          true,
+          false
+        ],
+        [
+          4,
+          -19,
+          true,
+          false
+        ],
+        [
+          5,
+          -26,
+          true,
+          false
+        ],
+        [
+          5,
+          -20,
+          true,
+          false
+        ],
+        [
+          5,
+          -19,
+          true,
+          false
+        ],
+        [
+          6,
+          -26,
+          true,
+          false
+        ],
+        [
+          6,
+          -20,
+          true,
+          false
+        ],
+        [
+          6,
+          -19,
+          true,
+          false
+        ],
+        [
+          7,
+          -26,
+          true,
+          false
+        ],
+        [
+          7,
+          -19,
+          true,
+          false
+        ],
+        [
+          8,
+          -26,
+          true,
+          false
+        ],
+        [
+          8,
+          -25,
+          true,
+          false
+        ],
+        [
+          8,
+          -19,
+          true,
+          false
+        ],
+        [
+          9,
+          -26,
+          true,
+          false
+        ],
+        [
+          9,
+          -25,
+          true,
+          false
+        ],
+        [
+          9,
+          -19,
+          true,
+          false
+        ],
+        [
+          10,
+          -25,
+          true,
+          false
+        ]
+      ]
+    }
+  },
+  "sides_before": [
+    {
+      "side": "O",
+      "rows": [
+        {
+          "offset": -0.5,
+          "e": 733221.033,
+          "n": 4395329.873,
+          "terrain": 148.2341,
+          "surface": 154.3043,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 0,
+          "e": 733220.539,
+          "n": 4395329.955,
+          "terrain": 148.2704,
+          "surface": 154.5043,
+          "deck": null,
+          "safe": false
+        },
+        {
+          "offset": 0.5,
+          "e": 733220.046,
+          "n": 4395330.036,
+          "terrain": 148.309,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 2,
+          "e": 733218.566,
+          "n": 4395330.279,
+          "terrain": 148.4452,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 4,
+          "e": 733216.592,
+          "n": 4395330.604,
+          "terrain": 148.5577,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 8,
+          "e": 733212.645,
+          "n": 4395331.253,
+          "terrain": 148.9674,
+          "deck": null,
+          "safe": true
+        }
+      ]
+    },
+    {
+      "side": "N",
+      "rows": [
+        {
+          "offset": -0.5,
+          "e": 733222.727,
+          "n": 4395332.047,
+          "terrain": 148.2754,
+          "surface": 154.3043,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 0,
+          "e": 733222.809,
+          "n": 4395332.54,
+          "terrain": 148.3306,
+          "surface": 154.5043,
+          "deck": null,
+          "safe": false
+        },
+        {
+          "offset": 0.5,
+          "e": 733222.891,
+          "n": 4395333.033,
+          "terrain": 148.2027,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 2,
+          "e": 733223.137,
+          "n": 4395334.513,
+          "terrain": 147.9756,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 4,
+          "e": 733223.466,
+          "n": 4395336.486,
+          "terrain": 147.4,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 8,
+          "e": 733224.122,
+          "n": 4395340.432,
+          "terrain": 147.6456,
+          "deck": null,
+          "safe": true
+        }
+      ]
+    },
+    {
+      "side": "E",
+      "rows": [
+        {
+          "offset": -0.5,
+          "e": 733223.623,
+          "n": 4395329.445,
+          "terrain": 147.464,
+          "surface": 154.3043,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 0,
+          "e": 733224.116,
+          "n": 4395329.363,
+          "terrain": 147.3936,
+          "surface": 154.5043,
+          "deck": null,
+          "safe": false
+        },
+        {
+          "offset": 0.5,
+          "e": 733224.609,
+          "n": 4395329.281,
+          "terrain": 147.3233,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 2,
+          "e": 733226.089,
+          "n": 4395329.035,
+          "terrain": 146.4334,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 4,
+          "e": 733228.062,
+          "n": 4395328.707,
+          "terrain": 145.0544,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 8,
+          "e": 733232.008,
+          "n": 4395328.051,
+          "terrain": 143.5528,
+          "deck": null,
+          "safe": true
+        }
+      ]
+    },
+    {
+      "side": "S",
+      "rows": [
+        {
+          "offset": -0.5,
+          "e": 733221.929,
+          "n": 4395327.271,
+          "terrain": 146.9067,
+          "surface": 154.3043,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 0,
+          "e": 733221.846,
+          "n": 4395326.778,
+          "terrain": 146.776,
+          "surface": 154.5043,
+          "deck": null,
+          "safe": false
+        },
+        {
+          "offset": 0.5,
+          "e": 733221.764,
+          "n": 4395326.284,
+          "terrain": 146.6422,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 2,
+          "e": 733221.515,
+          "n": 4395324.805,
+          "terrain": 146.4002,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 4,
+          "e": 733221.184,
+          "n": 4395322.833,
+          "terrain": 146.2741,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 8,
+          "e": 733220.523,
+          "n": 4395318.888,
+          "terrain": 145.7214,
+          "deck": null,
+          "safe": true
+        }
+      ]
+    }
+  ],
+  "sides_trial": [
+    {
+      "side": "O",
+      "rows": [
+        {
+          "offset": -0.5,
+          "e": 733221.033,
+          "n": 4395329.873,
+          "terrain": 148.2341,
+          "surface": 150.45,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 0,
+          "e": 733220.539,
+          "n": 4395329.955,
+          "terrain": 148.2704,
+          "surface": 150.65,
+          "deck": null,
+          "safe": false
+        },
+        {
+          "offset": 0.5,
+          "e": 733220.046,
+          "n": 4395330.036,
+          "terrain": 148.309,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 2,
+          "e": 733218.566,
+          "n": 4395330.279,
+          "terrain": 148.4452,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 4,
+          "e": 733216.592,
+          "n": 4395330.604,
+          "terrain": 148.5577,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 8,
+          "e": 733212.645,
+          "n": 4395331.253,
+          "terrain": 148.9674,
+          "deck": null,
+          "safe": true
+        }
+      ]
+    },
+    {
+      "side": "N",
+      "rows": [
+        {
+          "offset": -0.5,
+          "e": 733222.727,
+          "n": 4395332.047,
+          "terrain": 148.2754,
+          "surface": 150.45,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 0,
+          "e": 733222.809,
+          "n": 4395332.54,
+          "terrain": 148.3306,
+          "surface": 150.65,
+          "deck": null,
+          "safe": false
+        },
+        {
+          "offset": 0.5,
+          "e": 733222.891,
+          "n": 4395333.033,
+          "terrain": 148.2027,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 2,
+          "e": 733223.137,
+          "n": 4395334.513,
+          "terrain": 147.9756,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 4,
+          "e": 733223.466,
+          "n": 4395336.486,
+          "terrain": 147.4,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 8,
+          "e": 733224.122,
+          "n": 4395340.432,
+          "terrain": 147.6456,
+          "deck": null,
+          "safe": true
+        }
+      ]
+    },
+    {
+      "side": "E",
+      "rows": [
+        {
+          "offset": -0.5,
+          "e": 733223.623,
+          "n": 4395329.445,
+          "terrain": 147.464,
+          "surface": 150.45,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 0,
+          "e": 733224.116,
+          "n": 4395329.363,
+          "terrain": 147.3936,
+          "surface": 150.65,
+          "deck": null,
+          "safe": false
+        },
+        {
+          "offset": 0.5,
+          "e": 733224.609,
+          "n": 4395329.281,
+          "terrain": 147.3233,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 2,
+          "e": 733226.089,
+          "n": 4395329.035,
+          "terrain": 146.4334,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 4,
+          "e": 733228.062,
+          "n": 4395328.707,
+          "terrain": 145.0544,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 8,
+          "e": 733232.008,
+          "n": 4395328.051,
+          "terrain": 143.5528,
+          "deck": null,
+          "safe": true
+        }
+      ]
+    },
+    {
+      "side": "S",
+      "rows": [
+        {
+          "offset": -0.5,
+          "e": 733221.929,
+          "n": 4395327.271,
+          "terrain": 146.9067,
+          "surface": 150.45,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 0,
+          "e": 733221.846,
+          "n": 4395326.778,
+          "terrain": 146.776,
+          "surface": 150.65,
+          "deck": null,
+          "safe": false
+        },
+        {
+          "offset": 0.5,
+          "e": 733221.764,
+          "n": 4395326.284,
+          "terrain": 146.6422,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 2,
+          "e": 733221.515,
+          "n": 4395324.805,
+          "terrain": 146.4002,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 4,
+          "e": 733221.184,
+          "n": 4395322.833,
+          "terrain": 146.2741,
+          "deck": null,
+          "safe": true
+        },
+        {
+          "offset": 8,
+          "e": 733220.523,
+          "n": 4395318.888,
+          "terrain": 145.7214,
+          "deck": null,
+          "safe": true
+        }
+      ]
+    }
+  ],
+  "cameras_before": [
+    {
+      "id": "conjunto-SE-cielo",
+      "eye": [
+        733285,
+        177,
+        4395280
+      ],
+      "aim": [
+        733212,
+        149.5,
+        4395326
+      ],
+      "aimHits": [
+        {
+          "distance": 93.202,
+          "component": "caminos",
+          "e": 733209.871,
+          "n": 4395327.342,
+          "y": 148.698
+        },
+        {
+          "distance": 93.503,
+          "component": "terrain",
+          "e": 733209.628,
+          "n": 4395327.494,
+          "y": 148.607
+        }
+      ],
+      "topHits": [
+        {
+          "distance": 83.119,
+          "component": "edificio-733219600",
+          "e": 733222.33,
+          "n": 4395329.66,
+          "y": 154.304
+        },
+        {
+          "distance": 94.959,
+          "component": "terrain",
+          "e": 733213.402,
+          "n": 4395336.734,
+          "y": 151.071
+        }
+      ],
+      "target15045": [
+        {
+          "distance": 82.074,
+          "component": "edificio-733219600",
+          "e": 733223.951,
+          "n": 4395328.376,
+          "y": 151.137
+        },
+        {
+          "distance": 88.61,
+          "component": "terrain",
+          "e": 733219.089,
+          "n": 4395332.228,
+          "y": 149.077
+        }
+      ],
+      "target1543": [
+        {
+          "distance": 83.104,
+          "component": "edificio-733219600",
+          "e": 733222.342,
+          "n": 4395329.651,
+          "y": 154.304
+        },
+        {
+          "distance": 94.954,
+          "component": "terrain",
+          "e": 733213.407,
+          "n": 4395336.73,
+          "y": 151.068
+        }
+      ]
+    },
+    {
+      "id": "diagonal-SO",
+      "eye": [
+        733207,
+        159.5,
+        4395313
+      ],
+      "aim": [
+        733223,
+        149.9,
+        4395330
+      ],
+      "aimHits": [
+        {
+          "distance": 20.857,
+          "component": "edificio-733219600",
+          "e": 733220.221,
+          "n": 4395327.047,
+          "y": 151.568
+        },
+        {
+          "distance": 37.682,
+          "component": "terrain",
+          "e": 733230.885,
+          "n": 4395338.378,
+          "y": 145.169
+        }
+      ],
+      "topHits": [
+        {
+          "distance": 23.228,
+          "component": "edificio-733219600",
+          "e": 733222.33,
+          "n": 4395329.66,
+          "y": 154.304
+        }
+      ],
+      "target15045": [
+        {
+          "distance": 20.81,
+          "component": "edificio-733219600",
+          "e": 733220.084,
+          "n": 4395327.22,
+          "y": 151.776
+        },
+        {
+          "distance": 38.484,
+          "component": "terrain",
+          "e": 733231.197,
+          "n": 4395339.296,
+          "y": 145.216
+        }
+      ],
+      "target1543": [
+        {
+          "distance": 23.21,
+          "component": "edificio-733219600",
+          "e": 733222.317,
+          "n": 4395329.646,
+          "y": 154.304
+        }
+      ]
+    },
+    {
+      "id": "diagonal-NO",
+      "eye": [
+        733202,
+        158.5,
+        4395349
+      ],
+      "aim": [
+        733224,
+        149,
+        4395328
+      ],
+      "aimHits": [
+        {
+          "distance": 14.964,
+          "component": "estudiantes-flanco-interior-oeste",
+          "e": 733212.332,
+          "n": 4395339.138,
+          "y": 154.039
+        },
+        {
+          "distance": 27.131,
+          "component": "edificio-733219600",
+          "e": 733220.733,
+          "n": 4395331.119,
+          "y": 150.411
+        },
+        {
+          "distance": 46.264,
+          "component": "san-fernando-paso-estudiantes",
+          "e": 733233.943,
+          "n": 4395318.509,
+          "y": 144.706
+        }
+      ],
+      "topHits": [
+        {
+          "distance": 28.372,
+          "component": "edificio-733219600",
+          "e": 733222.33,
+          "n": 4395329.66,
+          "y": 154.304
+        },
+        {
+          "distance": 30.349,
+          "component": "edificio-733219600",
+          "e": 733223.747,
+          "n": 4395328.312,
+          "y": 154.012
+        }
+      ],
+      "target15045": [
+        {
+          "distance": 14.948,
+          "component": "estudiantes-flanco-interior-oeste",
+          "e": 733212.41,
+          "n": 4395339.097,
+          "y": 154.378
+        },
+        {
+          "distance": 26.911,
+          "component": "edificio-733219600",
+          "e": 733220.742,
+          "n": 4395331.171,
+          "y": 151.079
+        }
+      ],
+      "target1543": [
+        {
+          "distance": 28.343,
+          "component": "edificio-733219600",
+          "e": 733222.309,
+          "n": 4395329.68,
+          "y": 154.304
+        },
+        {
+          "distance": 30.35,
+          "component": "edificio-733219600",
+          "e": 733223.747,
+          "n": 4395328.312,
+          "y": 154.007
+        }
+      ]
+    }
+  ],
+  "cameras_trial": [
+    {
+      "id": "conjunto-SE-cielo",
+      "eye": [
+        733285,
+        177,
+        4395280
+      ],
+      "aim": [
+        733212,
+        149.5,
+        4395326
+      ],
+      "aimHits": [
+        {
+          "distance": 93.202,
+          "component": "caminos",
+          "e": 733209.871,
+          "n": 4395327.342,
+          "y": 148.698
+        },
+        {
+          "distance": 93.503,
+          "component": "terrain",
+          "e": 733209.628,
+          "n": 4395327.494,
+          "y": 148.607
+        }
+      ],
+      "topHits": [
+        {
+          "distance": 84.253,
+          "component": "edificio-733219600",
+          "e": 733222.33,
+          "n": 4395329.66,
+          "y": 150.45
+        },
+        {
+          "distance": 88.61,
+          "component": "terrain",
+          "e": 733219.089,
+          "n": 4395332.228,
+          "y": 149.077
+        }
+      ],
+      "target15045": [
+        {
+          "distance": 84.253,
+          "component": "edificio-733219600",
+          "e": 733222.33,
+          "n": 4395329.66,
+          "y": 150.45
+        },
+        {
+          "distance": 88.61,
+          "component": "terrain",
+          "e": 733219.089,
+          "n": 4395332.228,
+          "y": 149.077
+        }
+      ],
+      "target1543": [
+        {
+          "distance": 94.954,
+          "component": "terrain",
+          "e": 733213.407,
+          "n": 4395336.73,
+          "y": 151.068
+        }
+      ]
+    },
+    {
+      "id": "diagonal-SO",
+      "eye": [
+        733207,
+        159.5,
+        4395313
+      ],
+      "aim": [
+        733223,
+        149.9,
+        4395330
+      ],
+      "aimHits": [
+        {
+          "distance": 23.796,
+          "component": "edificio-733219600",
+          "e": 733222.083,
+          "n": 4395329.026,
+          "y": 150.45
+        },
+        {
+          "distance": 37.682,
+          "component": "terrain",
+          "e": 733230.885,
+          "n": 4395338.378,
+          "y": 145.169
+        }
+      ],
+      "topHits": [
+        {
+          "distance": 24.382,
+          "component": "edificio-733219600",
+          "e": 733222.33,
+          "n": 4395329.66,
+          "y": 150.45
+        },
+        {
+          "distance": 38.484,
+          "component": "terrain",
+          "e": 733231.197,
+          "n": 4395339.296,
+          "y": 145.216
+        }
+      ],
+      "target15045": [
+        {
+          "distance": 24.382,
+          "component": "edificio-733219600",
+          "e": 733222.33,
+          "n": 4395329.66,
+          "y": 150.45
+        },
+        {
+          "distance": 38.484,
+          "component": "terrain",
+          "e": 733231.197,
+          "n": 4395339.296,
+          "y": 145.216
+        }
+      ],
+      "target1543": []
+    },
+    {
+      "id": "diagonal-NO",
+      "eye": [
+        733202,
+        158.5,
+        4395349
+      ],
+      "aim": [
+        733224,
+        149,
+        4395328
+      ],
+      "aimHits": [
+        {
+          "distance": 14.964,
+          "component": "estudiantes-flanco-interior-oeste",
+          "e": 733212.332,
+          "n": 4395339.138,
+          "y": 154.039
+        },
+        {
+          "distance": 26.998,
+          "component": "edificio-733219600",
+          "e": 733220.641,
+          "n": 4395331.206,
+          "y": 150.45
+        },
+        {
+          "distance": 27.131,
+          "component": "edificio-733219600",
+          "e": 733220.733,
+          "n": 4395331.119,
+          "y": 150.411
+        },
+        {
+          "distance": 27.335,
+          "component": "edificio-733219600",
+          "e": 733220.874,
+          "n": 4395330.984,
+          "y": 150.35
+        }
+      ],
+      "topHits": [
+        {
+          "distance": 14.948,
+          "component": "estudiantes-flanco-interior-oeste",
+          "e": 733212.41,
+          "n": 4395339.097,
+          "y": 154.378
+        },
+        {
+          "distance": 29.192,
+          "component": "edificio-733219600",
+          "e": 733222.33,
+          "n": 4395329.66,
+          "y": 150.45
+        }
+      ],
+      "target15045": [
+        {
+          "distance": 14.948,
+          "component": "estudiantes-flanco-interior-oeste",
+          "e": 733212.41,
+          "n": 4395339.097,
+          "y": 154.378
+        },
+        {
+          "distance": 29.192,
+          "component": "edificio-733219600",
+          "e": 733222.33,
+          "n": 4395329.66,
+          "y": 150.45
+        }
+      ],
+      "target1543": []
+    }
+  ]
+}

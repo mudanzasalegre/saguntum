@@ -1,0 +1,2561 @@
+{
+  "productSHA": "24a72706966cabb1de2fb2225764bf7b344fb1bb",
+  "cases": {
+    "atlas-sequential": {
+      "ok": true,
+      "initial": {
+        "at": 33841,
+        "stop": "basilica",
+        "eye": [
+          3750.9730892388907,
+          1284.5669086960402,
+          454.33474191358414
+        ],
+        "target": [
+          3491.660526235474,
+          127.9953958822178,
+          -377.71293867001987
+        ],
+        "fov": 38,
+        "range": 1448,
+        "triangles": 2450723,
+        "drawCalls": 886,
+        "quality": 1,
+        "localQuality": 1,
+        "peripheralQuality": 1,
+        "pixelRatio": 1.1900000000000002,
+        "pending": 4,
+        "sectors": 3,
+        "networkSectors": 4,
+        "aerial": {
+          "parts": 18600,
+          "chunks": 42,
+          "packages": [
+            "skyline",
+            "sagunto",
+            "puerto",
+            "municipio"
+          ],
+          "complete": true,
+          "fallback": false,
+          "settled": true,
+          "failures": []
+        },
+        "fabric": {
+          "buildings": 0,
+          "openings": 0,
+          "loading": false,
+          "stagedBytes": 0,
+          "chunks": 0,
+          "cached": 0,
+          "bytes": 0,
+          "byteLimit": 9437184,
+          "peakBytes": 0,
+          "hits": 0,
+          "builds": 0,
+          "evictions": 0,
+          "refused": 0
+        },
+        "active": "webgl2",
+        "loaded": [
+          "castle"
+        ],
+        "visit": "basilica"
+      },
+      "samples": [
+        {
+          "at": 37337,
+          "stop": "basilica",
+          "eye": [
+            3750.9730892388907,
+            1284.5669086960402,
+            454.33474191358414
+          ],
+          "target": [
+            3491.660526235474,
+            127.9953958822178,
+            -377.71293867001987
+          ],
+          "fov": 38,
+          "range": 1448,
+          "triangles": 2450723,
+          "drawCalls": 886,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 4,
+          "sectors": 3,
+          "networkSectors": 4,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 45437,
+          "stop": "basilica",
+          "eye": [
+            3669.96643102498,
+            1009.6906940004035,
+            265.29392330569294
+          ],
+          "target": [
+            3507.993411194439,
+            129.34305174261846,
+            -365.9325609305338
+          ],
+          "fov": 38,
+          "range": 1095,
+          "triangles": 2538768,
+          "drawCalls": 784,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 4,
+          "sectors": 4,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 46893,
+          "stop": "basilica",
+          "eye": [
+            3488.7483275339646,
+            394.7715327828919,
+            -157.60487767987505
+          ],
+          "target": [
+            3544.5313267443494,
+            132.357861198595,
+            -339.57895297499886
+          ],
+          "fov": 38,
+          "range": 324,
+          "triangles": 3471647,
+          "drawCalls": 888,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 4,
+          "sectors": 6,
+          "networkSectors": 8,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": true,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 48687,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2403154,
+          "drawCalls": 395,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 2,
+          "sectors": 8,
+          "networkSectors": 9,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 50366,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 1095589,
+          "drawCalls": 192,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 51539,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 1095589,
+          "drawCalls": 192,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 52682,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2199144,
+          "drawCalls": 387,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 53797,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 1095589,
+          "drawCalls": 192,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 60272,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2200760,
+          "drawCalls": 387,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 61685,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3447650,
+          "drawCalls": 835,
+          "quality": 0,
+          "localQuality": 0,
+          "peripheralQuality": 0,
+          "pixelRatio": 0.952,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 5242880,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 62794,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3447650,
+          "drawCalls": 835,
+          "quality": 0,
+          "localQuality": 0,
+          "peripheralQuality": 0,
+          "pixelRatio": 0.952,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 5242880,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 63918,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2342479,
+          "drawCalls": 640,
+          "quality": 0,
+          "localQuality": 0,
+          "peripheralQuality": 0,
+          "pixelRatio": 0.952,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 5242880,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        }
+      ],
+      "passFrames": [
+        {
+          "since": 0,
+          "total": 2617037,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1345525,
+          "other": 1271512
+        },
+        {
+          "since": 0,
+          "total": 2538768,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1282990,
+          "other": 1255778
+        },
+        {
+          "since": 1,
+          "total": 3723453,
+          "shadowOutside": 1218604,
+          "shadowInside": 0,
+          "water": 1275298,
+          "other": 1229551
+        },
+        {
+          "since": 1,
+          "total": 3705983,
+          "shadowOutside": 1241316,
+          "shadowInside": 0,
+          "water": 1261738,
+          "other": 1202929
+        },
+        {
+          "since": 2,
+          "total": 3668570,
+          "shadowOutside": 1259183,
+          "shadowInside": 0,
+          "water": 1235455,
+          "other": 1173932
+        },
+        {
+          "since": 2,
+          "total": 3495735,
+          "shadowOutside": 1204373,
+          "shadowInside": 0,
+          "water": 1158153,
+          "other": 1133209
+        },
+        {
+          "since": 2,
+          "total": 3471647,
+          "shadowOutside": 1211467,
+          "shadowInside": 0,
+          "water": 1157102,
+          "other": 1103078
+        },
+        {
+          "since": 2,
+          "total": 3626243,
+          "shadowOutside": 1264179,
+          "shadowInside": 0,
+          "water": 1217210,
+          "other": 1144854
+        },
+        {
+          "since": 3,
+          "total": 3666849,
+          "shadowOutside": 1271569,
+          "shadowInside": 0,
+          "water": 1202429,
+          "other": 1192851
+        },
+        {
+          "since": 3,
+          "total": 3685222,
+          "shadowOutside": 1281348,
+          "shadowInside": 0,
+          "water": 1206728,
+          "other": 1197146
+        },
+        {
+          "since": 3,
+          "total": 3684982,
+          "shadowOutside": 1281348,
+          "shadowInside": 0,
+          "water": 1206608,
+          "other": 1197026
+        },
+        {
+          "since": 3,
+          "total": 2403154,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1206368,
+          "other": 1196786
+        },
+        {
+          "since": 3,
+          "total": 3471653,
+          "shadowOutside": 1254891,
+          "shadowInside": 0,
+          "water": 1113172,
+          "other": 1103590
+        },
+        {
+          "since": 4,
+          "total": 3447650,
+          "shadowOutside": 1246890,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 4,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 4,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 4,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 4,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 4,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 4,
+          "total": 3447650,
+          "shadowOutside": 1246890,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 5,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 5,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 5,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 5,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 5,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 5,
+          "total": 3447650,
+          "shadowOutside": 1246890,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 5,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 5,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 6,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 6,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 6,
+          "total": 3447650,
+          "shadowOutside": 1246890,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 6,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 6,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 6,
+          "total": 2199144,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1104363,
+          "other": 1094781
+        },
+        {
+          "since": 6,
+          "total": 1094781,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1094781
+        },
+        {
+          "since": 7,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 7,
+          "total": 2342479,
+          "shadowOutside": 1246890,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 7,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 7,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 7,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 7,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 8,
+          "total": 3447650,
+          "shadowOutside": 1246890,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 8,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 8,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 8,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 8,
+          "total": 3447650,
+          "shadowOutside": 1246890,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 8,
+          "total": 3447650,
+          "shadowOutside": 1246890,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 9,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 9,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 9,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 9,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 9,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 9,
+          "total": 3447650,
+          "shadowOutside": 1246890,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 9,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 10,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 10,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 10,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 10,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 10,
+          "total": 3447650,
+          "shadowOutside": 1246890,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 10,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 11,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 11,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 11,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 11,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 11,
+          "total": 2342479,
+          "shadowOutside": 1246890,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 11,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        },
+        {
+          "since": 11,
+          "total": 1095589,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1095589
+        },
+        {
+          "since": 11,
+          "total": 2200760,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1105171,
+          "other": 1095589
+        }
+      ]
+    },
+    "sim-sequential": {
+      "ok": true,
+      "initial": {
+        "at": 39574,
+        "stop": "basilica",
+        "eye": [
+          3757.7597433138535,
+          1307.5957537774927,
+          470.1723862532829
+        ],
+        "target": [
+          3490.292174019661,
+          127.88249066753183,
+          -378.6998865376774
+        ],
+        "fov": 38,
+        "range": 1478,
+        "triangles": 2369260,
+        "drawCalls": 902,
+        "quality": 1,
+        "localQuality": 1,
+        "peripheralQuality": 1,
+        "pixelRatio": 1.1900000000000002,
+        "pending": 4,
+        "sectors": 2,
+        "networkSectors": 4,
+        "aerial": {
+          "parts": 18600,
+          "chunks": 42,
+          "packages": [
+            "skyline",
+            "sagunto",
+            "puerto",
+            "municipio"
+          ],
+          "complete": true,
+          "fallback": false,
+          "settled": true,
+          "failures": []
+        },
+        "fabric": {
+          "buildings": 0,
+          "openings": 0,
+          "loading": false,
+          "stagedBytes": 0,
+          "chunks": 0,
+          "cached": 0,
+          "bytes": 0,
+          "byteLimit": 9437184,
+          "peakBytes": 0,
+          "hits": 0,
+          "builds": 0,
+          "evictions": 0,
+          "refused": 0
+        },
+        "active": "webgl2",
+        "loaded": [
+          "castle"
+        ],
+        "visit": "basilica"
+      },
+      "samples": [
+        {
+          "at": 44752,
+          "stop": "basilica",
+          "eye": [
+            3669.96643102498,
+            1009.6906940004035,
+            265.29392330569294
+          ],
+          "target": [
+            3507.993411194439,
+            129.34305174261846,
+            -365.9325609305338
+          ],
+          "fov": 38,
+          "range": 1095,
+          "triangles": 2542704,
+          "drawCalls": 786,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 4,
+          "sectors": 4,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 55164,
+          "stop": "basilica",
+          "eye": [
+            3631.412460003385,
+            878.8672549206618,
+            175.32262460995855
+          ],
+          "target": [
+            3515.766816335336,
+            129.9844494515792,
+            -360.32585708660724
+          ],
+          "fov": 38,
+          "range": 928,
+          "triangles": 3693996,
+          "drawCalls": 1239,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 3,
+          "sectors": 6,
+          "networkSectors": 8,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 56776,
+          "stop": "basilica",
+          "eye": [
+            3488.7483275339646,
+            394.7715327828919,
+            -157.60487767987505
+          ],
+          "target": [
+            3544.5313267443494,
+            132.357861198595,
+            -339.57895297499886
+          ],
+          "fov": 38,
+          "range": 324,
+          "triangles": 3394123,
+          "drawCalls": 869,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 4,
+          "sectors": 6,
+          "networkSectors": 8,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": true,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 58105,
+          "stop": "basilica",
+          "eye": [
+            3460.735329862844,
+            299.7162998934916,
+            -222.9772819756522
+          ],
+          "target": [
+            3550.1794188691965,
+            132.82389548900093,
+            -335.50516815956166
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3564538,
+          "drawCalls": 759,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 2,
+          "sectors": 8,
+          "networkSectors": 9,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 1,
+            "bytes": 150532,
+            "byteLimit": 9437184,
+            "peakBytes": 150532,
+            "hits": 0,
+            "builds": 1,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 59602,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3327049,
+          "drawCalls": 751,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 1,
+            "bytes": 150532,
+            "byteLimit": 9437184,
+            "peakBytes": 150532,
+            "hits": 0,
+            "builds": 1,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 60776,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3327049,
+          "drawCalls": 751,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 1,
+            "bytes": 150532,
+            "byteLimit": 9437184,
+            "peakBytes": 150532,
+            "hits": 0,
+            "builds": 1,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 62097,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3327049,
+          "drawCalls": 751,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 1,
+            "bytes": 150532,
+            "byteLimit": 9437184,
+            "peakBytes": 150532,
+            "hits": 0,
+            "builds": 1,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 63278,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2205176,
+          "drawCalls": 389,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 1,
+            "bytes": 150532,
+            "byteLimit": 9437184,
+            "peakBytes": 150532,
+            "hits": 0,
+            "builds": 1,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 74321,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 1097797,
+          "drawCalls": 193,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 1,
+            "bytes": 150532,
+            "byteLimit": 9437184,
+            "peakBytes": 150532,
+            "hits": 0,
+            "builds": 1,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 75426,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2205176,
+          "drawCalls": 389,
+          "quality": 0,
+          "localQuality": 0,
+          "peripheralQuality": 0,
+          "pixelRatio": 0.952,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 1,
+            "bytes": 150532,
+            "byteLimit": 5242880,
+            "peakBytes": 150532,
+            "hits": 0,
+            "builds": 1,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 76581,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 1097797,
+          "drawCalls": 193,
+          "quality": 0,
+          "localQuality": 0,
+          "peripheralQuality": 0,
+          "pixelRatio": 0.952,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 1,
+            "bytes": 150532,
+            "byteLimit": 5242880,
+            "peakBytes": 150532,
+            "hits": 0,
+            "builds": 1,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 77667,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858271,
+            -223.18390214959624
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2205176,
+          "drawCalls": 389,
+          "quality": 0,
+          "localQuality": 0,
+          "peripheralQuality": 0,
+          "pixelRatio": 0.952,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 1,
+            "bytes": 150532,
+            "byteLimit": 5242880,
+            "peakBytes": 150532,
+            "hits": 0,
+            "builds": 1,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        }
+      ],
+      "passFrames": [
+        {
+          "since": 0,
+          "total": 2542704,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1284958,
+          "other": 1257746
+        },
+        {
+          "since": 1,
+          "total": 3693996,
+          "shadowOutside": 1147229,
+          "shadowInside": 0,
+          "water": 1296257,
+          "other": 1250510
+        },
+        {
+          "since": 1,
+          "total": 3669174,
+          "shadowOutside": 1162589,
+          "shadowInside": 0,
+          "water": 1282697,
+          "other": 1223888
+        },
+        {
+          "since": 2,
+          "total": 3631761,
+          "shadowOutside": 1180456,
+          "shadowInside": 0,
+          "water": 1256414,
+          "other": 1194891
+        },
+        {
+          "since": 2,
+          "total": 3422769,
+          "shadowOutside": 1163405,
+          "shadowInside": 0,
+          "water": 1142154,
+          "other": 1117210
+        },
+        {
+          "since": 2,
+          "total": 3394123,
+          "shadowOutside": 1165701,
+          "shadowInside": 0,
+          "water": 1141223,
+          "other": 1087199
+        },
+        {
+          "since": 3,
+          "total": 3482348,
+          "shadowOutside": 1143204,
+          "shadowInside": 0,
+          "water": 1205750,
+          "other": 1133394
+        },
+        {
+          "since": 3,
+          "total": 3564538,
+          "shadowOutside": 1156244,
+          "shadowInside": 0,
+          "water": 1208936,
+          "other": 1199358
+        },
+        {
+          "since": 3,
+          "total": 3351445,
+          "shadowOutside": 1129787,
+          "shadowInside": 0,
+          "water": 1115620,
+          "other": 1106038
+        },
+        {
+          "since": 3,
+          "total": 2221178,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1115380,
+          "other": 1105798
+        },
+        {
+          "since": 4,
+          "total": 3327049,
+          "shadowOutside": 1121873,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 4,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 4,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 4,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 4,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 4,
+          "total": 3327049,
+          "shadowOutside": 1121873,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 5,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 5,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 5,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 5,
+          "total": 3327049,
+          "shadowOutside": 1121873,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 5,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 5,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 6,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 6,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 6,
+          "total": 3327049,
+          "shadowOutside": 1121873,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 6,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 6,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 7,
+          "total": 3327049,
+          "shadowOutside": 1121873,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 7,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 7,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 7,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 7,
+          "total": 3327049,
+          "shadowOutside": 1121873,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 8,
+          "total": 2203560,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1106571,
+          "other": 1096989
+        },
+        {
+          "since": 8,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 8,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 9,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 9,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 9,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 9,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 9,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 9,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 9,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 10,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 10,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 10,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 10,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 10,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 10,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 10,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 10,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 11,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 11,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 11,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 11,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 11,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 11,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        },
+        {
+          "since": 11,
+          "total": 1097797,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 0,
+          "other": 1097797
+        },
+        {
+          "since": 11,
+          "total": 2205176,
+          "shadowOutside": 0,
+          "shadowInside": 0,
+          "water": 1107379,
+          "other": 1097797
+        }
+      ]
+    }
+  }
+}

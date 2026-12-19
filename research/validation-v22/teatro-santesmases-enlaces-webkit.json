@@ -1,0 +1,26 @@
+{
+  "atlas-healthy": {
+    "ok": true,
+    "places": 37,
+    "initialFullGuides": [],
+    "checkedStops": [
+      "conjunto actualizado",
+      "conjunto preobra",
+      "restauración preobra",
+      "restauración actual"
+    ],
+    "fullGuidesAfter": []
+  },
+  "sim-healthy": {
+    "ok": true,
+    "places": 37,
+    "initialFullGuides": [],
+    "checkedStops": [
+      "conjunto actualizado",
+      "conjunto preobra",
+      "restauración preobra",
+      "restauración actual"
+    ],
+    "fullGuidesAfter": []
+  }
+}

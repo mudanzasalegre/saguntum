@@ -401,8 +401,8 @@
             "kind": "documentary",
             "dateLabel": "8 de enero de 2011",
             "author": "Joanbanjo",
-            "alt": "Detalle de una columna conservada en el carrer dels Cavallers.",
-            "caption": "El itinerario por Cavallers también conserva detalles de piedra a pie de calle; esta toma no muestra el cruce completo.",
+            "alt": "Columna de piedra junto a un portal de Cavallers, con el fuste y el capitel visibles en el hueco de la fachada.",
+            "caption": "La columna se ve entera, desde el apoyo inferior hasta el capitel, dentro de un hueco rectangular junto a un portal. La foto no identifica el número del edificio.",
             "url": "https://commons.wikimedia.org/wiki/File:Columna_al_carrer_dels_Cavallers_de_Sagunt.JPG",
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -414,6 +414,11 @@
             "label": "Ver el inicio de Cavallers junto a Santa María",
             "url": "https://www.endrets.cat/index.php/ca/indrets/camp-de-morvedre/sagunt/carrer-dels-cavallers/4301",
             "note": "Endrets · ficha del carrer dels Cavallers"
+          },
+          {
+            "label": "Ver de cerca el capitel de una columna de Cavallers",
+            "url": "https://commons.wikimedia.org/wiki/File:Capitell_d%27una_columna_al_carrer_dels_Cavallers_de_Sagunt.JPG",
+            "note": "Joanbanjo, 8 de enero de 2011 · CC BY-SA 3.0. Su ficha describe un capitel romano; no identifica el portal ni el edificio de origen."
           },
           {
             "label": "Cavallers 6: balcón y encuentro de esquina",
@@ -1190,7 +1195,7 @@
           "confidence": "documented"
         }
       ],
-      "lookFor": "Observa el espesor del arco, la separación entre capillas y la altura de la bóveda. En «Ver las capillas del Evangelio y su umbral», la foto 272 muestra también las losetas pequeñas en damero.",
+      "lookFor": "Observa el espesor del arco, la separación entre capillas y la altura de la bóveda. En «Ver las capillas del Evangelio y de la Epístola», la foto 272 muestra las losetas pequeñas en damero del Evangelio.",
       "modelNote": "La cámara observa un ámbito de la secuencia de capillas. No asigna todas las advocaciones a lugares sin comprobación; los altares e imágenes se omiten cuando falta documentación espacial suficiente. El estudio 3D del retablo se abre por separado: las fotos no sitúan su muro con precisión ni permiten levantar la planta de la capilla. Los escalones y la cenefa del recinto junto al portón norte se ajustan visualmente a las fotos: no se conocen su altura ni despiece exactos.",
       "sourceIds": [
         "sm-turismo",
@@ -1254,9 +1259,9 @@
         ],
         "archiveLinks": [
           {
-            "label": "Ver las capillas del Evangelio y su umbral",
+            "label": "Ver las capillas del Evangelio y de la Epístola",
             "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
-            "note": "Fotos 272 (umbral, dos escalones y losetas pequeñas) y 269 (relación con el portón norte), tomadas el 18 de abril de 2024 según EXIF. Se enlaza la publicación sin copiar las imágenes."
+            "note": "En la galería: 269 y 272 muestran el portón norte y el umbral del Evangelio. Busca «Restos retablo»: la foto 322 muestra la bóveda y los relieves del antiguo retablo mayor en una capilla a los pies de la Epístola, distinta de la de los Santos de la Piedra. Las tomas son del 18 de abril de 2024 (EXIF)."
           },
           {
             "label": "Ver las fotografías frontal y de detalle del retablo",

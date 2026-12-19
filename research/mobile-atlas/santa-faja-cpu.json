@@ -1,0 +1,36 @@
+{
+  "footprint": {
+    "triangles": 16,
+    "castShadow": true,
+    "receiveShadow": true
+  },
+  "oldMeshes": {
+    "count": 532,
+    "digest": "5c8b78f0b7a704141860ed6c0299a206c87724b17df5ff125f9a4b9d5c6ae4c1"
+  },
+  "paving": "fa950deb04e4583dce785900ac1b26587527f6110246028774ce5ae72e2f45a6",
+  "collisionsPrepared": "b1287ae746b41e259bbd9c442da0d6d8d251086146e670ac0a4054fa8baf36a8",
+  "unchangedStops": [
+    {
+      "id": "santa-maria-abside",
+      "section": false,
+      "barriers": 16996
+    },
+    {
+      "id": "santa-maria-abside",
+      "section": true,
+      "barriers": 16622
+    },
+    {
+      "id": "santa-maria-sagrario",
+      "section": false,
+      "barriers": 16996
+    },
+    {
+      "id": "santa-maria-capillas",
+      "section": false,
+      "barriers": 16996
+    }
+  ],
+  "newBandRayHits": 11
+}

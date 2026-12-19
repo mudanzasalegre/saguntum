@@ -1,0 +1,3088 @@
+{
+  "productSHA": "5d4c48b80eb9791869a2809c91ee928f64e83fb8",
+  "cases": {
+    "atlas-direct": {
+      "ok": true,
+      "initial": {
+        "at": 24662,
+        "stop": "basilica",
+        "eye": [
+          4158.191706466035,
+          1695.7632090846782,
+          1641.4336416007297
+        ],
+        "target": [
+          3802.534344380674,
+          120.68656528149725,
+          -122.77582454631555
+        ],
+        "fov": 38,
+        "range": 2392,
+        "triangles": 620311,
+        "drawCalls": 94,
+        "quality": 1,
+        "localQuality": 1,
+        "peripheralQuality": 1,
+        "pixelRatio": 1.7,
+        "pending": 1,
+        "sectors": 0,
+        "networkSectors": 0,
+        "aerial": {
+          "parts": 14388,
+          "chunks": 22,
+          "packages": [
+            "skyline",
+            "sagunto",
+            "puerto"
+          ],
+          "complete": false,
+          "fallback": false,
+          "settled": false,
+          "failures": []
+        },
+        "fabric": {
+          "buildings": 0,
+          "openings": 0,
+          "loading": false,
+          "stagedBytes": 0,
+          "chunks": 0,
+          "cached": 0,
+          "bytes": 0,
+          "byteLimit": 9437184,
+          "peakBytes": 0,
+          "hits": 0,
+          "builds": 0,
+          "evictions": 0,
+          "refused": 0
+        },
+        "active": "webgl2",
+        "loaded": [
+          "castle"
+        ],
+        "visit": "basilica"
+      },
+      "samples": [
+        {
+          "at": 27316,
+          "stop": "basilica",
+          "eye": [
+            3469.8400041864484,
+            317.8188635195929,
+            -198.60938705003716
+          ],
+          "target": [
+            3553.5229183868373,
+            132.66538648896054,
+            -332.68881977409796
+          ],
+          "fov": 38,
+          "range": 243,
+          "triangles": 2525928,
+          "drawCalls": 774,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.53,
+          "pending": 4,
+          "sectors": 0,
+          "networkSectors": 0,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 32640,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3144122,
+          "drawCalls": 812,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.53,
+          "pending": 4,
+          "sectors": 2,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 34567,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3143642,
+          "drawCalls": 812,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.36,
+          "pending": 4,
+          "sectors": 2,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 35647,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3512550,
+          "drawCalls": 829,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.36,
+          "pending": 4,
+          "sectors": 3,
+          "networkSectors": 4,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 36916,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3687382,
+          "drawCalls": 843,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 3,
+          "sectors": 8,
+          "networkSectors": 8,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 38177,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3662179,
+          "drawCalls": 843,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 2,
+          "sectors": 10,
+          "networkSectors": 9,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 39314,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2368446,
+          "drawCalls": 397,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 2,
+          "sectors": 12,
+          "networkSectors": 9,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 40537,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2365724,
+          "drawCalls": 397,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 2,
+          "sectors": 16,
+          "networkSectors": 9,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 41642,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3610688,
+          "drawCalls": 846,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 20,
+          "networkSectors": 9,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 42798,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2356196,
+          "drawCalls": 397,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 20,
+          "networkSectors": 9,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 43864,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 1085876,
+          "drawCalls": 193,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 12,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 44966,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 1085876,
+          "drawCalls": 193,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 12,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        }
+      ]
+    },
+    "atlas-sequential": {
+      "ok": true,
+      "initial": {
+        "at": 29391,
+        "stop": "basilica",
+        "eye": [
+          4070.6980410308875,
+          1775.8910099346303,
+          1225.6918452108207
+        ],
+        "target": [
+          3604.3010751069746,
+          123.22281499645312,
+          -297.02121870837277
+        ],
+        "fov": 38,
+        "range": 2295,
+        "triangles": 2071033,
+        "drawCalls": 989,
+        "quality": 1,
+        "localQuality": 1,
+        "peripheralQuality": 1,
+        "pixelRatio": 1.36,
+        "pending": 0,
+        "sectors": 0,
+        "networkSectors": 0,
+        "aerial": {
+          "parts": 18600,
+          "chunks": 42,
+          "packages": [
+            "skyline",
+            "sagunto",
+            "puerto",
+            "municipio"
+          ],
+          "complete": true,
+          "fallback": false,
+          "settled": true,
+          "failures": []
+        },
+        "fabric": {
+          "buildings": 0,
+          "openings": 0,
+          "loading": false,
+          "stagedBytes": 0,
+          "chunks": 0,
+          "cached": 0,
+          "bytes": 0,
+          "byteLimit": 9437184,
+          "peakBytes": 0,
+          "hits": 0,
+          "builds": 0,
+          "evictions": 0,
+          "refused": 0
+        },
+        "active": "webgl2",
+        "loaded": [
+          "castle"
+        ],
+        "visit": "basilica"
+      },
+      "samples": [
+        {
+          "at": 37228,
+          "stop": "basilica",
+          "eye": [
+            3729.147427127274,
+            949.2539160701996,
+            414.5068827846493
+          ],
+          "target": [
+            3574.009869863313,
+            128.5990158128828,
+            -318.56009562029226
+          ],
+          "fov": 38,
+          "range": 1111,
+          "triangles": 2224080,
+          "drawCalls": 763,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 4,
+          "sectors": 2,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 44864,
+          "stop": "basilica",
+          "eye": [
+            3649.392986901517,
+            756.228414117481,
+            225.08956082923288
+          ],
+          "target": [
+            3566.936663083325,
+            129.85439603824705,
+            -323.5895729547596
+          ],
+          "fov": 38,
+          "range": 837,
+          "triangles": 3173952,
+          "drawCalls": 1153,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 4,
+          "sectors": 2,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 47959,
+          "stop": "basilica",
+          "eye": [
+            3577.3471542812226,
+            581.8596521304526,
+            53.98023281746231
+          ],
+          "target": [
+            3560.5471119772396,
+            130.98843839796268,
+            -328.1329298033675
+          ],
+          "fov": 38,
+          "range": 591,
+          "triangles": 3051689,
+          "drawCalls": 1021,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 4,
+          "sectors": 2,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 49056,
+          "stop": "basilica",
+          "eye": [
+            3460.828585475563,
+            299.85585187982656,
+            -222.7521371768828
+          ],
+          "target": [
+            3550.2133935217203,
+            132.82250690565095,
+            -335.4808279165485
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3538424,
+          "drawCalls": 832,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 5,
+          "sectors": 4,
+          "networkSectors": 4,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": true,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 50277,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2263478,
+          "drawCalls": 385,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 4,
+          "sectors": 6,
+          "networkSectors": 4,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 51402,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3472613,
+          "drawCalls": 835,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 2,
+          "sectors": 8,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 52574,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 1103794,
+          "drawCalls": 192,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 53653,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3447650,
+          "drawCalls": 835,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 54823,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3447650,
+          "drawCalls": 835,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 56020,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2342479,
+          "drawCalls": 640,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 61937,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3447650,
+          "drawCalls": 835,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 63085,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3447650,
+          "drawCalls": 835,
+          "quality": 0,
+          "localQuality": 0,
+          "peripheralQuality": 0,
+          "pixelRatio": 0.952,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 5242880,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        }
+      ]
+    },
+    "sim-direct": {
+      "ok": true,
+      "initial": {
+        "at": 23958,
+        "stop": "basilica",
+        "eye": [
+          8112.689824790277,
+          9611.888503243403,
+          12212.260546419846
+        ],
+        "target": [
+          5233.075174413956,
+          51.86967158052725,
+          1083.1492017027063
+        ],
+        "fov": 38,
+        "range": 14951,
+        "triangles": 769843,
+        "drawCalls": 272,
+        "quality": 1,
+        "localQuality": 1,
+        "peripheralQuality": 1,
+        "pixelRatio": 1.7,
+        "pending": 1,
+        "sectors": 0,
+        "networkSectors": 0,
+        "aerial": {
+          "parts": 8291,
+          "chunks": 16,
+          "packages": [
+            "skyline",
+            "sagunto"
+          ],
+          "complete": false,
+          "fallback": false,
+          "settled": false,
+          "failures": []
+        },
+        "fabric": {
+          "buildings": 0,
+          "openings": 0,
+          "loading": false,
+          "stagedBytes": 0,
+          "chunks": 0,
+          "cached": 0,
+          "bytes": 0,
+          "byteLimit": 9437184,
+          "peakBytes": 0,
+          "hits": 0,
+          "builds": 0,
+          "evictions": 0,
+          "refused": 0
+        },
+        "active": "webgl2",
+        "loaded": [
+          "castle"
+        ],
+        "visit": "basilica"
+      },
+      "samples": [
+        {
+          "at": 25853,
+          "stop": "basilica",
+          "eye": [
+            5503.641377439304,
+            4389.088089694909,
+            5237.974885380911
+          ],
+          "target": [
+            4289.251149267593,
+            97.27280600864968,
+            287.5193333314512
+          ],
+          "fov": 38,
+          "range": 6663,
+          "triangles": 2189075,
+          "drawCalls": 1089,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.7,
+          "pending": 0,
+          "sectors": 0,
+          "networkSectors": 0,
+          "aerial": {
+            "parts": 14388,
+            "chunks": 22,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto"
+            ],
+            "complete": false,
+            "fallback": false,
+            "settled": false,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 31241,
+          "stop": "basilica",
+          "eye": [
+            4085.191914057841,
+            1549.632022304464,
+            1446.2968261198928
+          ],
+          "target": [
+            3776.126648511514,
+            121.95692091299175,
+            -145.03712647186308
+          ],
+          "fov": 38,
+          "range": 2160,
+          "triangles": 1809929,
+          "drawCalls": 733,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.53,
+          "pending": 2,
+          "sectors": 0,
+          "networkSectors": 0,
+          "aerial": {
+            "parts": 14388,
+            "chunks": 22,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto"
+            ],
+            "complete": false,
+            "fallback": false,
+            "settled": false,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 33508,
+          "stop": "basilica",
+          "eye": [
+            3462.614547777289,
+            303.3549248525469,
+            -217.92386052408258
+          ],
+          "target": [
+            3550.9091074556777,
+            132.7911251922731,
+            -334.8922242135893
+          ],
+          "fov": 38,
+          "range": 225,
+          "triangles": 2377101,
+          "drawCalls": 670,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.53,
+          "pending": 4,
+          "sectors": 0,
+          "networkSectors": 0,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 35167,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2474364,
+          "drawCalls": 681,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.53,
+          "pending": 4,
+          "sectors": 0,
+          "networkSectors": 0,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 39990,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3025083,
+          "drawCalls": 727,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.36,
+          "pending": 4,
+          "sectors": 2,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 41737,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3024603,
+          "drawCalls": 727,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.36,
+          "pending": 4,
+          "sectors": 2,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 43118,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3206984,
+          "drawCalls": 741,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 4,
+          "sectors": 3,
+          "networkSectors": 4,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 44354,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2268330,
+          "drawCalls": 387,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 4,
+          "sectors": 5,
+          "networkSectors": 4,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 45718,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3564534,
+          "drawCalls": 758,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 3,
+          "sectors": 8,
+          "networkSectors": 8,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 46916,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3505746,
+          "drawCalls": 759,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 2,
+          "sectors": 11,
+          "networkSectors": 9,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 48172,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3508978,
+          "drawCalls": 763,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 2,
+          "sectors": 14,
+          "networkSectors": 9,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 49291,
+          "stop": "basilica",
+          "eye": [
+            3460.646790202816,
+            299.41586228582673,
+            -223.183902149598
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.4922922964777
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 1088084,
+          "drawCalls": 194,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 12,
+          "networkSectors": 6,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        }
+      ]
+    },
+    "sim-sequential": {
+      "ok": true,
+      "initial": {
+        "at": 32019,
+        "stop": "basilica",
+        "eye": [
+          3899.145808930394,
+          1683.839156051152,
+          923.6851305073569
+        ],
+        "target": [
+          3501.421678274679,
+          124.45769583400642,
+          -342.98923463484334
+        ],
+        "fov": 38,
+        "range": 2048,
+        "triangles": 2047778,
+        "drawCalls": 1003,
+        "quality": 1,
+        "localQuality": 1,
+        "peripheralQuality": 1,
+        "pixelRatio": 1.36,
+        "pending": 2,
+        "sectors": 0,
+        "networkSectors": 0,
+        "aerial": {
+          "parts": 18600,
+          "chunks": 42,
+          "packages": [
+            "skyline",
+            "sagunto",
+            "puerto",
+            "municipio"
+          ],
+          "complete": true,
+          "fallback": false,
+          "settled": true,
+          "failures": []
+        },
+        "fabric": {
+          "buildings": 0,
+          "openings": 0,
+          "loading": false,
+          "stagedBytes": 0,
+          "chunks": 0,
+          "cached": 0,
+          "bytes": 0,
+          "byteLimit": 9437184,
+          "peakBytes": 0,
+          "hits": 0,
+          "builds": 0,
+          "evictions": 0,
+          "refused": 0
+        },
+        "active": "webgl2",
+        "loaded": [
+          "castle"
+        ],
+        "visit": "basilica"
+      },
+      "samples": [
+        {
+          "at": 33234,
+          "stop": "basilica",
+          "eye": [
+            3776.79609326517,
+            1297.5582543423793,
+            603.6864667520713
+          ],
+          "target": [
+            3515.0310128365927,
+            126.79243849853151,
+            -340.8974425799392
+          ],
+          "fov": 38,
+          "range": 1527,
+          "triangles": 1958953,
+          "drawCalls": 837,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.36,
+          "pending": 4,
+          "sectors": 2,
+          "networkSectors": 0,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 38640,
+          "stop": "basilica",
+          "eye": [
+            3718.5654799271756,
+            1113.7133332082576,
+            451.3876374781648
+          ],
+          "target": [
+            3521.5081827617814,
+            127.9036261837868,
+            -339.90188379445004
+          ],
+          "fov": 38,
+          "range": 1279,
+          "triangles": 2220711,
+          "drawCalls": 810,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 4,
+          "sectors": 2,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 41519,
+          "stop": "basilica",
+          "eye": [
+            3658.153944741316,
+            922.9828345035697,
+            293.3847322014907
+          ],
+          "target": [
+            3528.227943320873,
+            129.05643138534376,
+            -338.86903816306244
+          ],
+          "fov": 38,
+          "range": 1023,
+          "triangles": 2278730,
+          "drawCalls": 758,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 4,
+          "sectors": 3,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 51329,
+          "stop": "basilica",
+          "eye": [
+            3599.487147033749,
+            737.7607978553347,
+            139.94508772703114
+          ],
+          "target": [
+            3534.753631372842,
+            130.17594257385934,
+            -337.8660220083936
+          ],
+          "fov": 38,
+          "range": 776,
+          "triangles": 3266862,
+          "drawCalls": 1146,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1900000000000002,
+          "pending": 4,
+          "sectors": 3,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 53841,
+          "stop": "basilica",
+          "eye": [
+            3546.49074613063,
+            570.4412628905725,
+            1.3360408597683886
+          ],
+          "target": [
+            3540.6485837766654,
+            131.18724821999055,
+            -336.9599516530607
+          ],
+          "fov": 38,
+          "range": 554,
+          "triangles": 3116141,
+          "drawCalls": 995,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 4,
+          "sectors": 3,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 55064,
+          "stop": "basilica",
+          "eye": [
+            3460.7805175095377,
+            299.8380643673147,
+            -222.83414604901486
+          ],
+          "target": [
+            3550.182395689022,
+            132.8228166106472,
+            -335.49457860925094
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 3237296,
+          "drawCalls": 737,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 5,
+          "sectors": 5,
+          "networkSectors": 2,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": true,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 56172,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2267894,
+          "drawCalls": 387,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 1,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 4,
+          "sectors": 6,
+          "networkSectors": 4,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 57332,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 2221658,
+          "drawCalls": 389,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 5,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 58597,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 1097797,
+          "drawCalls": 193,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 5,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 59833,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 1097797,
+          "drawCalls": 193,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 5,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 61021,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 1097797,
+          "drawCalls": 193,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 5,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        },
+        {
+          "at": 71005,
+          "stop": "basilica",
+          "eye": [
+            3460.6467902028166,
+            299.4158622858272,
+            -223.18390214959618
+          ],
+          "target": [
+            3550.1972705879734,
+            132.82536846658505,
+            -335.49229229647773
+          ],
+          "fov": 38,
+          "range": 220,
+          "triangles": 1097797,
+          "drawCalls": 193,
+          "quality": 1,
+          "localQuality": 1,
+          "peripheralQuality": 0,
+          "pixelRatio": 1.1560000000000001,
+          "pending": 0,
+          "sectors": 10,
+          "networkSectors": 5,
+          "aerial": {
+            "parts": 18600,
+            "chunks": 42,
+            "packages": [
+              "skyline",
+              "sagunto",
+              "puerto",
+              "municipio"
+            ],
+            "complete": true,
+            "fallback": false,
+            "settled": true,
+            "failures": []
+          },
+          "fabric": {
+            "buildings": 0,
+            "openings": 0,
+            "loading": false,
+            "stagedBytes": 0,
+            "chunks": 0,
+            "cached": 0,
+            "bytes": 0,
+            "byteLimit": 9437184,
+            "peakBytes": 0,
+            "hits": 0,
+            "builds": 0,
+            "evictions": 0,
+            "refused": 0
+          },
+          "active": "webgl2",
+          "loaded": [
+            "castle"
+          ],
+          "visit": "basilica"
+        }
+      ]
+    }
+  }
+}

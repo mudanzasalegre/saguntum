@@ -159,6 +159,11 @@
             "note": "Galería de Mil y una rutas: contraste a pie de agua y matorral, no un censo botánico."
           },
           {
+            "label": "Escorredor del Rey y red de acequias · estudio de 2018",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/11a8f62c-fc76-4b60-8369-fd9c470d6888/content#page=27",
+            "note": "Yolanda Montalbán Martínez (UPV). La acequia litoral, de lecho de tierra, servía para drenar el marjal. No es la Séquia de Montcada ni una gola. Las compuertas propuestas en el estudio no acreditan obras ejecutadas."
+          },
+          {
             "label": "Comunidades del saladar · microrreserva de flora",
             "url": "https://mediambient.gva.es/documents/91061501/174991043/Marjal%2Bdels%2BMoros-A.pdf/fab8cf08-7096-bcad-8ca2-0a0e1fc89870?t=1657783758282",
             "note": "Ficha de la Generalitat para distinguir hábitats y especies documentados."
@@ -329,7 +334,7 @@
             "alt": "Caseta de l’Era en el borde de la explanada junto al agua.",
             "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
             "dateLabel": "Ortofoto de 2025",
-            "caption": "La cubierta rojiza se identifica entre la explanada de grava y la orilla de la laguna.",
+            "caption": "La cubierta rojiza del observatorio se distingue junto a la orilla. En el firme claro de la explanada se aprecian trazas radiales; el Motor dels Cucs está documentado al norte, junto al camino.",
             "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
             "license": "CC BY",
             "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
@@ -337,6 +342,16 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Las marcas radiales de l’Era y el Motor dels Cucs · fotos publicadas en 2022",
+            "url": "https://bambantambvambes.blogspot.com/2022/02/la-marjal-dels-moros.html",
+            "note": "Dos vistas de la misma explanada: una muestra las bandas radiales del firme y la otra el Motor dels Cucs al lado. Las fotos no fijan la fecha de las marcas ni el estado de la construcción hoy."
+          },
+          {
+            "label": "El Motor dels Cucs en la red histórica de bombeo · estudio de 2018",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/11a8f62c-fc76-4b60-8369-fd9c470d6888/content#page=32",
+            "note": "Yolanda Montalbán Martínez (UPV), figura 14, punto 1. La instalación de bombeo no es el observatorio de madera. No se representa como operativa ni visitable."
+          },
           {
             "label": "Fachada y escalera de l’Era · agosto de 2025",
             "url": "https://s1.wklcdn.com/image_47/1435658/229074834/137253301.700x525.jpg",
@@ -400,6 +415,18 @@
             "license": "CC BY",
             "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
             "adaptation": "Recorte ICV; norte arriba."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/marjal/fotos/ceacv-fotovoltaica-2021-25.webp",
+            "width": 1400,
+            "height": 800,
+            "alt": "Mapa de las tres filas de paneles fotovoltaicos al noroeste de la Alqueria dels Frares, separado del Huerto Histórico.",
+            "author": "Saguntum Atlas vivo · contraste IGN/SCNE e Institut Cartogràfic Valencià",
+            "dateLabel": "Comparación de 2021, 2024 y 2025",
+            "caption": "En las tres ortofotos se distinguen las filas de la planta fotovoltaica del CEACV. El croquis separa la planta del huerto y de la alquería; no mide la altura ni dibuja accesos.",
+            "url": "https://mediambient.gva.es/documents/20550103/91057945/Gu%C3%ADa%2Bde%2Brecursos%2Bdel%2BCEACV/dd051f58-1d7e-47e4-8973-de972ed532ca?version=1.1#page=2",
+            "adaptation": "Dibujo propio. Huellas aproximadas de PNOA 2021 y 2024 (IGN/SCNE, CC BY 4.0) e ICV 2025 (Generalitat Valenciana, CC BY); no se incluyen píxeles de las ortofotos ni se copia el plano de la guía."
           }
         ],
         "archiveLinks": [
@@ -412,6 +439,11 @@
             "label": "Patio de las energías · documental de la Generalitat, 07:02",
             "url": "https://www.youtube.com/watch?v=1BOuKNzAPjw&t=422s",
             "note": "Contexto histórico de las demostraciones educativas, no localización de cada instalación ni de los accesos actuales."
+          },
+          {
+            "label": "Visita municipal a la Alqueria y a sus placas solares · abril de 2014",
+            "url": "https://archivo.xn--puol-1oa.es/index.php/es/medio-ambiente/32012-los-alumnos-de-jardineria-visitan-el-centro-de-educacion-ambiental-de-la-comunidad-valenciana",
+            "note": "El Ayuntamiento de Puçol describe la instalación en el entorno del CEACV, sin detallar sus dimensiones ni acreditar su funcionamiento actual."
           },
           {
             "label": "Cuatro áreas didácticas del Huerto Histórico · CEACV",

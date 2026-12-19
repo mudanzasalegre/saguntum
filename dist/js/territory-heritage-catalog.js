@@ -27,16 +27,39 @@ export function documentData(name,retain=true){
  return result;
 }
 
+// A revision of just the four plan rows in the already-open visit-stops.json.
+const TERRITORIAL_PLAN_GUIDES_V1=[["ayuntamiento","ayuntamiento-visit"],["trinquet-municipal","trinquet-municipal-visit"],["ermita-sant-cristofol","ermita-sant-cristofol-visit"],["alqueria-aigua-fresca","alqueria-aigua-fresca-visit"]];
+const TERRITORIAL_PLAN_REVISION='v1:124230d23cbe59eb429d0510fada29059b44a6d99e6435bd34c0fe51431825e5';
+async function verifiedPlanGuides(request){
+ const subtle=globalThis.crypto?.subtle;
+ if(!subtle)return null;
+ try{
+  const compact=await request;
+  const rows=TERRITORIAL_PLAN_GUIDES_V1.map(([id,name])=>[id,name,compact?.[id]]);
+  if(rows.some(([, ,guide])=>!Array.isArray(guide?.regions)||!Array.isArray(guide?.stops)))return null;
+  const payload=JSON.stringify(rows);
+  if(payload.length>32768)return null;
+  const digest=await subtle.digest('SHA-256',new TextEncoder().encode('v1:'+payload));
+  const hex=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+  if('v1:'+hex!==TERRITORIAL_PLAN_REVISION)return null;
+  // Do not share mutable stop objects with the fallback territorial registry.
+  return new Map(JSON.parse(payload).map(([id,name,guide])=>[id,{name,guide}]));
+ }catch{return null;}
+}
+
 // The same static manifest is read by both entry points. Each new document
 // contains the editorial record, visit stops and a reference to its scene.
-export async function loadAtlasVisitRegistry(){
+export async function loadAtlasVisitRegistry({planStopsRequest}={}){
+ const plan=planStopsRequest?verifiedPlanGuides(planStopsRequest):null;
  const {version,inventories,visits}=await documentData('atlas-visits');
  if(version!==1)throw Error('Versión del registro de visitas desconocida');
  const results=await Promise.allSettled(visits.map(async name=>{
   const record=await documentData(name);
   if(!/^[a-z0-9][a-z0-9-]*$/.test(record.id)||!record.name||record.coordinate?.length!==2||
      !record.coordinate.every(Number.isFinite)||!record.scene?.module)throw Error('Ficha de visita incompleta · '+name);
-  const guide=typeof record.guide==='string'?await documentData(record.guide):record.guide;
+  const compact=plan?(await plan)?.get(record.id):null;
+  const guide=compact&&compact.name===record.guide?compact.guide:
+   typeof record.guide==='string'?await documentData(record.guide):record.guide;
   if(record.scene.backends&&(!Array.isArray(record.scene.backends)||!record.scene.backends.length||
     record.scene.backends.some(id=>!['webgpu','webgl2'].includes(id))))throw Error('Motores incompatibles · '+name);
   for(const stop of guide?.stops||[])if(stop.coordinate?.length!==2||!stop.coordinate.every(Number.isFinite))
@@ -100,8 +123,8 @@ async function loadOpeningAnchors(){
  })().catch(error=>{openingRequest=null;throw error;});
  return openingRequest;
 }
-export async function loadHeritageCatalog(project){
- const [registry,anchors]=await Promise.all([loadAtlasVisitRegistry(),loadOpeningAnchors()]);
+export async function loadHeritageCatalog(project,options){
+ const [registry,anchors]=await Promise.all([loadAtlasVisitRegistry(options),loadOpeningAnchors()]);
  const {inventories,entries,issues}=registry;
  const [lists,area]=await Promise.all([
   Promise.all(Object.values(inventories).flat().map(name=>documentData(name))),documentData('historic-context')

@@ -1,0 +1,7 @@
+# Marjal dels Moros · El Escorredor del Rey
+
+El [panel de la Generalitat, p. 14](https://mediambient.gva.es/documents/20550103/169924854/POSTERS%2BMARJAL%2BDELS%2BMOROS.pdf/80a6c3a4-8363-4c1d-a37d-5395c4c927ec?t=1599818503737#page=14) distingue el Escorredor del Rey de la Séquia de Montcada y de las golas. El [estudio de Yolanda Montalbán Martínez, UPV, 2018, p. 21 impresa](https://riunet.upv.es/server/api/core/bitstreams/11a8f62c-fc76-4b60-8369-fd9c470d6888/content#page=27) lo describe como acequia litoral histórica de drenaje, excavada en tierra. El mapa de propuestas de ese estudio no acredita que se ejecutaran compuertas.
+
+La [ruta fotografiada en enero de 2023](https://es.wikiloc.com/rutas-senderismo/marjal-dels-mors-de-sagunto-4-ene-23-129265414) muestra agua entre carrizos en su punto identificado como Acequia del Rey. La toma no identifica con precisión el tramo dentro de la red, no permite fijar su anchura ni acredita agua permanente o acceso actual. Por eso se incorpora la referencia documental en Saladar, sin dibujar un cauce, renombrar una vía cartográfica anónima, reproducir imágenes ni cambiar caminos.
+
+[Prueba del modo plano](../../research/validation-v22/marjal-escorredor-enlace-webkit.json): enlace y su nota visibles en ambas interfaces al abrir Saladar, volver de la parada siguiente y recargar. Las ocho paradas y las otras siete galerías conservan sus datos. Sin cambios de geometría ni prueba física.
