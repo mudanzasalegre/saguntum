@@ -9,3 +9,21 @@
 3. **Malla actual.** En `7fd73850738d5f4f5fc3db2d704231324535cd5b`, los 20 paneles (40 triángulos) del frente alto tienen los mismos atributos nativos y serializados por el worker. Desvío máximo de **0,11 mm** del plano vertical entre las dos coordenadas cartográficas del borde norte: precisión numérica, no espesor. La cara visible en el modelo abarca 6,275 m verticales. Aplicar sin más la pendiente de la hoja de proyecto a esa altura movería **aprox. 1,63 m** uno de los bordes; ese valor es una consecuencia hipotética en la maqueta, no un desplazamiento medido o propuesto.
 
 Reproducir: `python research/validation-v22/check-horno-auditorium-end-sheet.py /ruta/33.jpg` (Pillow y NumPy, copia enlazada SHA-256 `ba52ac2717e875f5237582c1f70ad0816c8704cc57cd82211217f376d406e0ca`) y `node research/validation-v22/check-horno-auditorium-end-plane.mjs .` (Node 24 y `@napi-rs/canvas`, worker con relieve constante). Para corregirlo hay que fijar por separado el borde superior y el inferior frente a la huella cartográfica y un segundo control en foto u orto; el registro del antepecho y del borde blanco aún no permite decidir qué vértices mover. Preservar juntas, enlace, suelo y recorrido en los dos visores. Sin cambios de malla ni imágenes incorporadas.
+
+## Qué borde permite fijar la ortofoto
+
+El contorno de `pavilion.mainCoordinates` coincide con los primeros cuatro vértices de OSM 733110249; **no** son los cuatro vértices de la pieza catastral. En ETRS89 / UTM 30N, el frente norte del modelo va de E738490,089/N4393111,128 a E738497,915/N4393112,448. En ocho secciones equiespaciadas aproximadamente, del 12 al 88 % del frente, se localiza el salto hacia el plano claro de **cubierta**, no la sombra exterior ni el pie de la cara. Desplazamiento respecto al borde virtual, positivo hacia el interior:
+
+| Ortofoto oficial | Ocho controles | Mediana |
+| --- | ---: | ---: |
+| [ICV 2025, ortofoto verdadera de 15 cm de origen](https://datos.gob.es/es/catalogo/a10002983-ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion) | +0,10 a +0,30 m | +0,25 m |
+| [IGN / PNOA anual 2024](https://www.ign.es/wms/pnoa-historico?request=GetCapabilities&service=WMS) | +0,40 a +0,60 m | +0,50 m |
+| [IGN / PNOA anual 2021](https://www.ign.es/wms/pnoa-historico?request=GetCapabilities&service=WMS) | −1,30 a −1,00 m | −1,10 m |
+
+Las dos ortofotos recientes acotan la arista alta cerca del contorno virtual y **no** avalan correrla 1,63 m hacia dentro con el pie fijo. La de 2021 discrepa; no se promedian las tres como si midieran la misma línea sin desplazamiento de restitución. En las zonas oscuras bajo el borde influyen el ángulo de captura, la sombra y la ocultación; no son una medida del encuentro inferior. El perfil se leyó en un raster WMS pedido a paso de 0,10 m, que es remuestreo y no precisión geométrica. El detector toma el mayor salto positivo de luminancia en ±2,5 m sobre una mediana de cinco muestras laterales; se cotejó visualmente la entrada al plano claro en cada vuelo.
+
+La pieza catastral `cat-8532501YJ3983S_part3-0` queda ~0,98–0,99 m más al norte en ese frente. No es un control del pie: **los cuatro vértices**, incluidos los dos del lado opuesto, se desplazan casi igual (E +0,037 m / N +1,035 m; dispersión residual 0,044–0,139 m). El [estándar catastral de recintos 2D](https://www.catastro.hacienda.gob.es/webinspire/documentos/Conjuntos%20de%20datos.pdf#page=19) tampoco es un levantamiento de los bordes de una cara inclinada. La coincidencia con el contraste claro de 2021 no basta para decidir qué borde de fachada representa cada dato.
+
+Conservar la cubierta como ancla provisional; localizar el borde inferior en un alzado de obra terminada, nube con retornos de fachada o fotos de pie registradas a dos puntos fijos antes de mover ningún vértice. No se toca la cubierta, la planta, el encuentro bajo el pabellón ni el recorrido.
+
+Reproducir: `python research/validation-v22/check-horno-auditorium-north-roof-ortho.py . /ruta/recortes` (Pillow, NumPy, SciPy y `gdaltransform`). Son los [tres mismos recortes oficiales ya usados para la vía](visita22-alto-horno-via-perimetral.md), archivos `viario-icv-2025.jpg`, `viario-pnoa-2024.jpg` y `viario-pnoa-2021.jpg`, EPSG:25830, bbox `738441,4393041,738529,4393153`, WMS 880 × 1120. El script comprueba los hashes; no se republican imágenes.
