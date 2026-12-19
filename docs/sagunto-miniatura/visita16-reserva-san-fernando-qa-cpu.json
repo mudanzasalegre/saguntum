@@ -1,0 +1,925 @@
+{
+  "source": "8baee198a5a4d527693f4ac6c0ee60d0078288db",
+  "decision": "HOLD_RETORNO_REFECTORIO",
+  "retainedPatch": false,
+  "usesGpu": false,
+  "changedSiteOrRepo": false,
+  "sameNativeGateAndTerrain": true,
+  "sameWalk": {
+    "hash": "13c8478eed1f8bf9217bddad43414dc5fbce3ee22a828718fb75d000475f5c65",
+    "count": 4031
+  },
+  "sameAlmenara": "0ad2b9f5fa6388a0e172115a165dc1bdda06645f78872932d75caccf1ea3346b",
+  "same1111Rings": "a4257652e3a78a749948067815b3bb61de9e2ad2e0ae8da3ddff1bdb20b2c46f",
+  "inheritedVisualClaimIds": [
+    "osm-733215255"
+  ],
+  "remainingOrderedMatricesSha256": "4ef153245e7eaa907133f19b2c07a07e1f70c2b2536041410b0467cf104f5192",
+  "removedInstancesDiagnosticOnly": [
+    401,
+    402
+  ],
+  "openingFetchesUnchangedTotal": 35,
+  "counter": {
+    "beforeTriangles": 13492,
+    "afterTriangles": 13748,
+    "beforeDraws": 2,
+    "afterDraws": 3,
+    "newFacetCount": 280,
+    "newStaticBytes": 5635,
+    "newGzipStaticBytes": 2531
+  },
+  "retentionWitness": {
+    "u": 4,
+    "v": -4,
+    "retainedWall": {
+      "id": 401,
+      "spacing": 14.01623,
+      "face": null,
+      "part": null,
+      "material": null,
+      "local": [
+        4,
+        -4
+      ],
+      "point": [
+        3453.93514,
+        140.5211,
+        -329.04917
+      ]
+    },
+    "nativeWall": {
+      "id": null,
+      "spacing": 9.6,
+      "face": "Castillo · refectorio-lienzo · worn-ashlar",
+      "part": "refectorio-lienzo",
+      "material": "worn-ashlar",
+      "local": [
+        4,
+        -4
+      ],
+      "point": [
+        3453.93514,
+        144.93733,
+        -329.04917
+      ]
+    },
+    "gapM": 4.41623
+  },
+  "apertureWitnesses": [
+    {
+      "u": -1.35,
+      "h": 0.35,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -1.35,
+      "h": 0.8,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -1.35,
+      "h": 1.2,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -1.35,
+      "h": 1.8,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -1.35,
+      "h": 2.45,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -1.35,
+      "h": 3,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -1,
+      "h": 0.35,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -1,
+      "h": 0.8,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -1,
+      "h": 1.2,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -1,
+      "h": 1.8,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -1,
+      "h": 2.45,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -1,
+      "h": 3,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -1,
+      "h": 3.25,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -0.5,
+      "h": 0.35,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -0.5,
+      "h": 0.8,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -0.5,
+      "h": 1.2,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -0.5,
+      "h": 1.8,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -0.5,
+      "h": 2.45,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -0.5,
+      "h": 3,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -0.5,
+      "h": 3.25,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": -0.5,
+      "h": 3.42,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0,
+      "h": 0.35,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0,
+      "h": 0.8,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0,
+      "h": 1.2,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0,
+      "h": 1.8,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0,
+      "h": 2.45,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0,
+      "h": 3,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0,
+      "h": 3.25,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0,
+      "h": 3.42,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0.5,
+      "h": 0.35,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 50,
+        "first": [
+          0.59167,
+          0.00018,
+          0.5,
+          -2.46667
+        ],
+        "max": 0.15566
+      },
+      "candidateTerrain": {
+        "aboveCount": 50,
+        "first": [
+          0.59167,
+          0.00018,
+          0.5,
+          -2.46667
+        ],
+        "max": 0.15566
+      }
+    },
+    {
+      "u": 0.5,
+      "h": 0.8,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0.5,
+      "h": 1.2,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0.5,
+      "h": 1.8,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0.5,
+      "h": 2.45,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0.5,
+      "h": 3,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0.5,
+      "h": 3.25,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 0.5,
+      "h": 3.42,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 1,
+      "h": 0.35,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 61,
+        "first": [
+          0.5,
+          0.00482,
+          1,
+          -1
+        ],
+        "max": 0.33524
+      },
+      "candidateTerrain": {
+        "aboveCount": 61,
+        "first": [
+          0.5,
+          0.00482,
+          1,
+          -1
+        ],
+        "max": 0.33524
+      }
+    },
+    {
+      "u": 1,
+      "h": 0.8,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 1,
+      "h": 1.2,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 1,
+      "h": 1.8,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 1,
+      "h": 2.45,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 1,
+      "h": 3,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 1,
+      "h": 3.25,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 1.35,
+      "h": 0.35,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 69,
+        "first": [
+          0.43333,
+          0.0002,
+          1.35,
+          0.06667
+        ],
+        "max": 0.4999
+      },
+      "candidateTerrain": {
+        "aboveCount": 69,
+        "first": [
+          0.43333,
+          0.0002,
+          1.35,
+          0.06667
+        ],
+        "max": 0.4999
+      }
+    },
+    {
+      "u": 1.35,
+      "h": 0.8,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 15,
+        "first": [
+          0.88333,
+          0.00773,
+          1.35,
+          -7.13333
+        ],
+        "max": 0.0499
+      },
+      "candidateTerrain": {
+        "aboveCount": 15,
+        "first": [
+          0.88333,
+          0.00773,
+          1.35,
+          -7.13333
+        ],
+        "max": 0.0499
+      }
+    },
+    {
+      "u": 1.35,
+      "h": 1.2,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 1.35,
+      "h": 1.8,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 1.35,
+      "h": 2.45,
+      "occludedBefore": true,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    },
+    {
+      "u": 1.35,
+      "h": 3,
+      "occludedBefore": false,
+      "occludedAfter": false,
+      "baseTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      },
+      "candidateTerrain": {
+        "aboveCount": 0,
+        "first": null,
+        "max": 0
+      }
+    }
+  ],
+  "fileDelta": [
+    {
+      "path": "territory-heritage-overview.js",
+      "candidateSha256": "03eb38a42b2cb48f1f24b8be457a0e106157e7f5e36787e5fe09af1be1f48da1",
+      "bytes": 345,
+      "gzipBytes": 69
+    },
+    {
+      "path": "territory-san-fernando-overview.js",
+      "candidateSha256": "dc386aad75d68185fd581e7f832c43576c0f6b69798bd6fcc17145a4d839dd17",
+      "bytes": 5290,
+      "gzipBytes": 2462
+    }
+  ]
+}
