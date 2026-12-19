@@ -47,6 +47,60 @@ const mobile=matchMedia('(max-width:760px), (pointer:coarse)').matches;
 const regions={sagunto:'Sagunto histórico',puerto:'Puerto de Sagunto',coast:'Grau Vell y litoral',palancia:'Río Palancia',marjal:'Marjal dels Moros',almarda:'Dunas de Almardà'};
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const simulatorSessionKey='saguntum-territorial-visit';
+// Must match the generated visit-related-v1.json; the generator's check pins both.
+const TERRITORY_RELATED_SHA256='f0a8fbffa98905a7d0b5d182bccdea296eca58985fc5d3850b84e0757b7001d5';
+
+// Runtime-only projection for "Continuar en otro lugar". Full visit guides
+// and their public files remain independent inputs to the authored models.
+const companions=['juderia','berenguer','sangre','salvador','museo','portic','domus','circo','forum-plaza','necropolis','calvario'];
+const sha256=/^[0-9a-f]{64}$/;
+async function requestTerritoryRelated(revision,{fetcher=globalThis.fetch,subtle=globalThis.crypto?.subtle}={}){
+ if(!sha256.test(revision)||!subtle)return null;
+ try{
+  const url=new URL('../assets/territory/visit-related-v1.json',import.meta.url);
+  url.searchParams.set('rev',revision);
+  const response=await fetcher(url);
+  if(!response.ok)return null;
+  const bytes=await response.arrayBuffer();
+  if(!bytes.byteLength||bytes.byteLength>32768)return null;
+  const hash=await subtle.digest('SHA-256',bytes);
+  const hex=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+  if(hex!==revision)return null;
+  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+ }catch{return null;}
+}
+function projectLinks(index,places,guides){
+ if(index?.version!==1||!index.related||Object.keys(index.related).length!==companions.length)return null;
+ const stops=new Map(places.map(p=>[p.id,new Set((p.guide??guides[p.id])?.stops?.map(s=>s.id)||[])]));
+ const map=new Map();
+ for(const id of companions){
+  if(!Object.hasOwn(index.related,id))return null;
+  const rows=index.related[id];
+  if(!rows||Array.isArray(rows)||typeof rows!=='object'||!Object.keys(rows).length)return null;
+  for(const [stop,links] of Object.entries(rows)){
+   if(!stops.get(id)?.has(stop)||map.has(stop)||!Array.isArray(links)||!links.length)return null;
+   const targets=new Set();
+   for(const link of links){
+    if(!stops.get(link?.place)?.has(link.stop)||typeof link.label!=='string'||!link.label.trim()||
+       (link.note!==undefined&&typeof link.note!=='string'))return null;
+    const target=link.place+'/'+link.stop;
+    if(targets.has(target))return null;
+    targets.add(target);
+   }
+   // This is intentionally keyed by stop ID. Diana reads two Berenguer links.
+   map.set(stop,{relatedPlaces:links});
+  }
+ }
+ return map;
+}
+async function territoryRelatedByStop(index,places,guides,loadDocument){
+ const projected=projectLinks(index,places,guides);
+ if(projected)return projected;
+ // Preserve the deployment fallback and its isolated failures.
+ const documents=await Promise.all(companions.map(id=>loadDocument(id+'-visit').catch(()=>null)));
+ return new Map(documents.flatMap(g=>(g?.stops||[]).filter(s=>Array.isArray(s.relatedPlaces)).map(s=>[s.id,s])));
+}
+
 function imageAt(url){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=url;});}
 export async function openSimulator({atlasMode=false}={}){
   const sessionKey=atlasMode?'saguntum-atlas-compatible-visit':simulatorSessionKey;
@@ -59,8 +113,10 @@ export async function openSimulator({atlasMode=false}={}){
   if(!atlasMode)document.querySelector('.sim-atlas').href=atlasLink(location.href,'auto','#atlas');
   if(atlasMode)attachAtlasDiagnostic($('settings'));
   function updateAtlasLinks(){if(atlasMode){detailedLink.href=wantsPlan()?detailedPlanLink(location.href):atlasLink(location.href,'auto');detailedLink.textContent=wantsPlan()?'Atlas en plano':'Atlas completo';simulatorLink.href=compatibilityUrl(location.href);}}
-  const companionGuides=Promise.all(['juderia','berenguer','sangre','salvador','museo','portic','domus','circo','forum-plaza','necropolis','calvario'].map(id=>documentData(id+'-visit').catch(()=>null)));
-  const [world,index,mapImage,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),imageAt(territoryBase+'map.jpg'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
+  const relatedIndex=requestTerritoryRelated(TERRITORY_RELATED_SHA256);
+  // The regional photo is a map background, not a prerequisite for either viewer.
+  const mapImage=imageAt(territoryBase+'map.jpg').catch(()=>null);
+  const [world,index,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
   const editorialGuides=new Map(),readyEditorialGuides=new Map();
   function requestEditorialGuide(place){
@@ -72,7 +128,10 @@ export async function openSimulator({atlasMode=false}={}){
     return editorialGuides.get(place);
   }
   let theatreGuideData=null,cachedArchive=false;
-  const relatedByStop=new Map((await companionGuides).flatMap(g=>(g?.stops||[]).filter(s=>Array.isArray(s.relatedPlaces)).map(s=>[s.id,s])));
+  // The guide links do not gate the plan, renderer or route restoration.
+  let relatedByStop=new Map();
+  const relatedReady=relatedIndex.then(index=>territoryRelatedByStop(index,places,guides,documentData))
+    .catch(()=>new Map());
   for(const p of places){
     p.guide??=guides[p.id];
     for(const [i,s] of (p.guide?.stops||[]).entries())Object.assign(s,project(...s.coordinate),{number:i+1});
@@ -383,12 +442,13 @@ export async function openSimulator({atlasMode=false}={}){
   const flags={buildings:true,heritage:true,streets:true,land:true,labels:true,cars:true,people:true};
   const status={ready:false,mode:'cargando',presentation:atlasMode?'atlas-compatible':'simulator',places:places.length,registryIssues:inventory.issues,buildings:world.counts.buildingGeometries,routeMetres:index.routeLengthM};
   window.territoryStatus=status;
-  const map=terrainMap({world,network:index,zones,places,image:mapImage,onPoint(x,z,p,stopId){
+  const map=terrainMap({world,network:index,zones,places,onPoint(x,z,p,stopId){
     tourPanel?.close('map-selection',false);
     if(p)select(p,true,stopId);else{clear();nav?.relocate(x,z);focus2D={x,z};}
     writeLink();
     map.close();update2D();
   }});
+  void mapImage.then(image=>{if(image)map.setImage(image);});
   // Every way of opening or inspecting the map pauses the same camera clock,
   // including the keyboard command and taps on the local minimap.
   for(const id of ['expand','extent'])$(id).addEventListener('click',()=>nav?.pauseTour('map'));
@@ -486,6 +546,23 @@ export async function openSimulator({atlasMode=false}={}){
     $('location').scrollTop=0;
   }
   $('title').onclick=()=>foldPlaceCard($('title').getAttribute('aria-expanded')==='true');
+  let renderedRelatedHtml=null;
+  function refreshRelatedLinks(){
+    const relatedId='sim-stop-related';
+    let related=document.getElementById(relatedId);
+    const links=renderStopRelatedPlaces(relatedByStop.get(activeStop?.id)||activeStop,{mode:atlasMode?'atlas':'simulator',
+      isKnown:(site,id)=>byId.get(site)?.guide?.stops.some(stop=>stop.id===id)});
+    if(links&&!related){related=document.createElement('div');related.id=relatedId;$('stop-reading').after(related);}
+    if(related){
+      // A late response must not recreate links which are already on screen.
+      if(renderedRelatedHtml!==links){related.innerHTML=links;renderedRelatedHtml=links;}
+      related.hidden=!links;
+    }
+  }
+  void relatedReady.then(links=>{
+    relatedByStop=links;
+    if(activeStop)refreshRelatedLinks(); // Use the stop currently on screen, not the initial URL.
+  });
   function select(p,move=true,stopId=null){
     if(move)tourPanel?.close('selection',false);
     const previous=selected;clear(false);panel(null,false);map.close();
@@ -513,12 +590,7 @@ export async function openSimulator({atlasMode=false}={}){
       $('stop').value=activeStop?.id||'';$('stop-label').textContent=activeStop?'Parada '+activeStop.number+' de '+stops.length:'Recorrido · '+stops.length+' paradas';
       $('prev').disabled=!activeStop;$('next').disabled=activeStop?.number===stops.length;
       $('stop-reading').hidden=!activeStop?.intro;$('stop-reading').open=false;$('stop-note').textContent=activeStop?.intro||'';
-      const relatedId='sim-stop-related';
-      let related=document.getElementById(relatedId);
-      const links=renderStopRelatedPlaces(relatedByStop.get(activeStop?.id)||activeStop,{mode:atlasMode?'atlas':'simulator',
-        isKnown:(site,id)=>places.some(dest=>dest.id===site&&dest.guide?.stops.some(stop=>stop.id===id))});
-      if(links&&!related){related=document.createElement('div');related.id=relatedId;$('stop-reading').after(related);}
-      if(related){related.innerHTML=links;related.hidden=!links;}
+      refreshRelatedLinks();
 
       framePlace(p,move);
       const phase=requestedVisitMode(p,activeStop,presentation);status.presentationMode=phase;

@@ -12,6 +12,8 @@
 
 Estas fotos se enlazan, no se redistribuyen. La caseta no es la [torre sin cubierta de l’Estany](paisajes-marjal-estany.md), la [atalaya de Montcada](paisajes-marjal-montcada.md), ni el [observatorio de l’Era](paisajes-marjal-era.md). Tampoco es la caseta de bombeo cartografiada como [Motor de Fanega, OSM 164649384](https://www.openstreetmap.org/way/164649384). La [ruta de 2025](https://es.wikiloc.com/rutas-mountain-bike/vlc-marjal-dels-moros-lhemisferic-240391414) etiqueta tres puntos distintos con el mismo nombre: una etiqueta sola no basta para adjudicar la huella.
 
+El [recorrido de Ningbo, junio de 2024](https://es.wikiloc.com/rutas-mountain-bike/puzol-playa-puzol-marjal-del-moro-playa-puerto-sagunto-playa-canet-de-berenguer-puzol-173439961) muestra el mismo frente de Fanegas tras el cruce mineral, con el bordillo, la acequia y el poste. Distingue otro punto en el itinerario para un puente de madera. La foto del puente y la miniatura ampliada son el mismo encuadre, no dos referencias independientes; ninguna muestra la caseta junto al puente. En el quiebro de la Séquia de la Ratlla se leen dos pasos en las ortofotos de 2021 y 2025, pero no se pueden vincular sin ambigüedad a las fotos ni a dos esquinas de cubierta. No se asigna posición ni orientación a la caseta.
+
 ## Contraste territorial y decisión
 
 ![PNOA 2021 e ICV 2025 del sector occidental. Sólo se rotulan tres referencias ya identificadas, no una posición hipotética de Fanegas.](paisajes-marjal-fanegas-contraste.webp)

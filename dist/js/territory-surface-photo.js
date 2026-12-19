@@ -292,12 +292,16 @@ function sheetStream(anisotropy){
     uniforms.uSectorGain.value=sectorName?1-T.MathUtils.smoothstep(range,210,420):0;
   };
 }
-export async function openSurfacePhotography(renderer){
+export async function openSurfacePhotography(renderer,signal){
+  if(signal?.aborted)return ()=>false;
   let catalog,mobileSuffix;
   try{
-    const response=await fetch(origin+'index.json');
+    const response=await fetch(origin+'index.json',{signal});
     if(!response.ok)return ()=>false;
-    const index=await response.json();catalog=index.sheets;mobileSuffix=index.mobileNativeSuffix;
+    const index=await response.json();catalog=index?.sheets;mobileSuffix=index?.mobileNativeSuffix;
+    if(signal?.aborted||!catalog||Array.isArray(catalog)||typeof catalog!=='object'||
+       Object.entries(catalog).some(([key,spacing])=>!/^-?\d+_-?\d+$/.test(key)||!Number.isFinite(spacing)||spacing<=0)||
+       (mobileSuffix!=null&&mobileSuffix!=='.half.webp'))return ()=>false;
   }catch{return ()=>false;}
   const mobile=matchMedia('(max-width:760px), (pointer:coarse)').matches;
   const limits=terrainTextureLimits(renderer);
