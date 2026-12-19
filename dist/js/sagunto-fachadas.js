@@ -5,15 +5,14 @@ import * as T from 'three';
 import {buildingStyle,baysOn,balconyBay,edgeSeed,joineryTone} from './territory-building-style.js';
 import {project as projectTerritory} from './territory-coordinates.js';
 import {roofFabric} from './territory-building-roof.js';
+import {decodeAtlasPayload} from './atlas-runtime-json.js';
 
 let loader;
 export function loadSaguntoFacades(){
  if(!loader)loader=(async()=>{
   const response=await fetch(new URL('../assets/data/sagunto-fachadas.bin',import.meta.url));
   if(!response.ok)throw Error('HTTP '+response.status);
-  const bytes=new Uint8Array(await response.arrayBuffer());
-  const text=bytes[0]===31&&bytes[1]===139 ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(bytes);
-  const data=JSON.parse(text);
+  const data=await decodeAtlasPayload(response);
   if(data.schema!==1||!data.parts||!Array.isArray(data.usage))throw Error('Índice de fachadas desconocido');
   return data;
  })().catch(error=>{loader=null;console.warn('Caserío de Sagunto · se conserva la cartografía local',error);return null;});

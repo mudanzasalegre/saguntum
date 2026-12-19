@@ -5,6 +5,7 @@ import {baysOn,balconyBay,edgeSeed,joineryTone,openingBounds} from './territory-
 import {architectureScans} from './territory-building-material.js';
 import {registerUrbanMaterial} from './territory-urban-material-record.js';
 import {realismUniforms} from './territory-realism.js';
+import {detailPalette,regionalFittings} from './territory-regional-detail.js';
 
 function detailMaterial(){
   const mat=new T.MeshStandardMaterial({roughness:.78});
@@ -79,7 +80,10 @@ export function nearFacades(group){
   // shared with the tile updater on both backends.
   const finishes=new T.InstancedBufferAttribute(new Float32Array(max),1);
   finishes.setUsage(T.DynamicDrawUsage);parts.geometry.setAttribute('facadeFinish',finishes);
-  parts.count=0;parts.frustumCulled=false;parts.receiveShadow=true;parts.castShadow=true;
+  parts.setColorAt(0,new T.Color(0xffffff));
+  parts.instanceColor.setUsage(T.DynamicDrawUsage);
+  parts.count=0;parts.visible=false;parts.frustumCulled=false;parts.receiveShadow=true;parts.castShadow=true;
+  parts.name='Fachadas · relieve de proximidad';
   parts.instanceMatrix.setUsage(T.DynamicDrawUsage);group.add(parts);
   const lime=new T.Color('#cfc3ac'),concrete=new T.Color('#b9b8ac'),iron=new T.Color('#4a5550'),
     zinc=new T.Color('#707b79'),awning=new T.Color('#b9b394'),edge=new T.Color('#d8d1bd'),
@@ -89,6 +93,7 @@ export function nearFacades(group){
   let lastKey='',count=0,limit=max;
   const finishCode=new Map([[lime,0],[edge,0],[concrete,1],[apron,1],[iron,2],[shutter,2],[louvre,2],
     [zinc,3],[blindHem,3],[awning,4],[bamboo,4],[blindIvory,4],[blindSlate,4]]);
+  const palette=detailPalette(finishCode);
   function piece(x,y,z,yaw,w,h,d,color,tilt=0){
     if(count>=limit)return;
     frame.position.set(x,y,z);frame.rotation.set(0,yaw,0,'YXZ');frame.rotation.x=tilt;
@@ -96,14 +101,17 @@ export function nearFacades(group){
     finishes.setX(count,finishCode.get(color));parts.setMatrixAt(count,frame.matrix);parts.setColorAt(count++,color);
   }
   return function update(x,z,range,budget,live,visible,version,view=null){
+    const changed=parts.visible!==(range<200);
     parts.visible=range<200;
-    if(!parts.visible)return;
+    if(!parts.visible)return changed&&parts.count>0;
     const key=[Math.floor(x/9),Math.floor(z/9),budget,range<70,viewBucket(view),[...live.keys()].join('/'),version].join('|');
-    if(key===lastKey)return;lastKey=key;count=0;limit=Math.min(max,[2500,6500,11520][budget]);
+    if(key===lastKey)return changed&&parts.count>0;
+    lastKey=key;count=0;limit=Math.min(max,[2500,6500,11520][budget]);
     const reach=[38,72,116][budget],rows=[];
-    for(const v of live.values())for(const r of v.rows){
-      const [l,t,k,b]=r.bounds;
-      if(k>=x-reach-8&&l<=x+reach+8&&b>=z-reach-8&&t<=z+reach+8)rows.push(r);
+    const intersects=([l,t,k,b])=>k>=x-reach-8&&l<=x+reach+8&&b>=z-reach-8&&t<=z+reach+8;
+    for(const v of live.values()){
+      if(v.facadeBounds&&!intersects(v.facadeBounds))continue;
+      for(const r of v.rows)if(intersects(r.bounds))rows.push(r);
     }
     const cells=new Map(),cell=16;
     for(const r of rows){const [l,t,k,b]=r.bounds;
@@ -144,6 +152,11 @@ export function nearFacades(group){
           const topAtBay=r.outerHeights?Math.min(r.outerHeights[i],r.outerHeights[(i+1)%loop.length]):r.eaves;
           const localGround=r.outerGround?T.MathUtils.lerp(r.outerGround[i],r.outerGround[(i+1)%loop.length],(j+.5)/bays):r.floor;
           const flatEave=!r.outerHeights||Math.abs(r.outerHeights[i]-r.outerHeights[(i+1)%loop.length])<.18;
+          const free=(span,depth)=>![-.5,0,.5].some(t=>occupied(px+tx*t*span+nx*depth,pz+tz*t*span+nz*depth));
+          if(r.type&&r.type!=='urban')regionalFittings({
+            row:r,kind,j,seed,width:bayWidth,base:localGround,top:topAtBay,flat:flatEave,distance,sign,palette,free,
+            box:(u,y,v,w,h,d,c,tilt)=>at(px,y,pz,u,v,w,h,d,c,tilt)
+          });
           if(kind==='p'&&distance<30&&r.style!==3){
             const [l,u,s,b]=openingBounds(r.style,2),span=r.floor+r.storey-localGround,groundSill=localGround+s*span;
             const width=(u-l)*bayWidth,top=localGround+b*span;
@@ -154,7 +167,7 @@ export function nearFacades(group){
               at(px,groundSill-.035,pz,0,.06,width+.10,.07,.15,concrete);
             }
           }
-          if(flatEave&&historic&&r.storey>1.9){
+          if(flatEave&&historic&&r.storey>1.9&&(!r.type||r.type==='urban')){
             at(px,topAtBay-.24,pz,0,.065,bayWidth,.12,.14,stone);
             at(px,topAtBay-.13,pz,0,.12,bayWidth,.10,.25,lime);
           }
@@ -167,7 +180,7 @@ export function nearFacades(group){
             at(px,r.floor+(topAtBay-r.floor)*.46,pz,shift,.07,.065,(topAtBay-r.floor)*.90,.08,zinc);
           }
           if(r.style===3){
-            if((j+seed)%5===0&&distance<45){
+            if((j+seed)%5===0&&distance<45&&r.type!=='shed'&&r.type!=='store'){
               at(px,r.floor+r.storey*.83,pz,0,.44,bayWidth*.77,.11,.94,zinc);
             }
             continue;
@@ -207,10 +220,11 @@ export function nearFacades(group){
               }
               continue;
             }
-            const w=Math.min(bayWidth*.83,width+.30),depth=historic?.58:.83,h=historic?.83:.96;
+            const promenade=r.type==='promenade';
+            const w=promenade?bayWidth*.955:Math.min(bayWidth*.83,width+.30),depth=promenade?1.12:historic?.58:.83,h=historic?.83:.96;
             if(y-.065-localGround<2.35)continue;
             // Verify both outer corners as well as the bay centre on angled blocks.
-            if([-.5,0,.5].some(t=>occupied(px+tx*t*w+nx*depth,pz+tz*t*w+nz*depth)))continue;
+            if(!free(w,depth))continue;
             at(px,y,pz,0,depth*.50,w,.13,depth,stone);
             const rim=depth-.045;
             if(!historic&&r.seed%3===1){
@@ -229,7 +243,7 @@ export function nearFacades(group){
               const baseRail=!historic&&r.seed%3===1?.6:.0;
               at(px,y+(h+baseRail)*.51,pz,offset,rim,.027,h-baseRail-.05,.036,rail);
             }
-            if(!historic&&distance<36&&(seed+j*7+level)%11===0){
+            if(!historic&&!promenade&&distance<36&&(seed+j*7+level)%11===0){
               const top=r.floor+(level+.83)*r.storey,projection=.86;
               // The canopy pitches away from the wall, with a shallow hanging valance.
               at(px,top-.14,pz,0,projection*.5,w+.12,.055,projection,awning,-sign*.28);
@@ -239,6 +253,7 @@ export function nearFacades(group){
         }
       }
     }
+    const previous=parts.count;
     parts.count=count;
     for(const attribute of [parts.instanceMatrix,parts.instanceColor,finishes]){
       if(!attribute||!count)continue;
@@ -246,5 +261,6 @@ export function nearFacades(group){
       attribute.addUpdateRange(0,count*attribute.itemSize);
       attribute.needsUpdate=true;
     }
+    return previous>0||count>0;
   };
 }

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {naturalMix,terrainTint} from './atlas-appearance.js';
 import {urbanLighting,urbanBuildingsVisible} from './territory-urban-sky.js';
+import {sectorSheets} from './sector-sheets.js';
 
 // A four-slot photographic atlas in local ETRS89 metres. A second, smaller
 // atlas carries ground colour under buildings (RGB) and mapped land use (A).
@@ -15,12 +16,13 @@ export function terrainTextureLimits(renderer){
 const cell=256;
 const absent=-100000;
 const uniforms={
+  uSectorPhoto:{value:null},uSectorUV:{value:new T.Vector4()},uSectorGain:{value:0},
   uSurfacePhoto:{value:null},uSurfaceLand:{value:null},uSurfaceGain:{value:0},
   uSurfaceWindow:{value:new T.Vector2()},uSurfaceTexels:{value:2048},
   uSurfaceCells:{value:Array.from({length:4},()=>new T.Vector2(absent,absent))}
 };
 const grains={uSurfaceGrains:{value:null},uGrainTone:{value:null},uSurfaceGrainsReady:{value:0},uSurfaceBuildingMask:{value:1}};
-let residentSheets=0,atlasUploads=0,visibleCount=0,sourceSpacings=[];
+let residentSheets=0,atlasUploads=0,visibleCount=0,sourceSpacings=[],sectorName=null;
 export function setSurfaceBuildings(visible){
   grains.uSurfaceBuildingMask.value=visible?1:0;urbanBuildingsVisible(visible);
 }
@@ -42,11 +44,24 @@ export const isAtlasTerrain=()=>atlasGround.value===1;
 export function surfacePhotoMetrics(){
   const w=uniforms.uSurfaceWindow.value,weight=uniforms.uSurfaceGain.value;
   const cells=weight>0?uniforms.uSurfaceCells.value.filter(c=>c.x*cell>=w.x&&c.x*cell<w.x+512&&c.y*cell>=w.y&&c.y*cell<w.y+512):[];
-  return {cells:cells.map(c=>c.toArray()),requestedCells:visibleCount,sheetCount:residentSheets,
+  return {sectorSheet:sectorName,cells:cells.map(c=>c.toArray()),requestedCells:visibleCount,sheetCount:residentSheets,
     sampleMetres:uniforms.uSurfacePhoto.value?512/uniforms.uSurfaceTexels.value:null,
     sourceMetres:weight>0?sourceSpacings:[],photographedCoverage:weight,grains:!!grains.uSurfaceGrainsReady.value,atlasUploads};
 }
 const sampling=`
+uniform sampler2D uSectorPhoto;
+uniform vec4 uSectorUV;
+uniform float uSectorGain;
+vec4 sectorPixel(vec2 p,vec2 dx,vec2 dy){
+  if(uSectorGain<=.001)return vec4(0.);
+  vec2 uv=(p-uSectorUV.xy)*uSectorUV.zw;
+  vec2 margin=min(uv,1.-uv);
+  float strength=uSectorGain*smoothstep(0.,.09,min(margin.x,margin.y));
+  if(strength<=.001)return vec4(0.);
+  vec2 scale=uSectorUV.zw*vec2(1.,-1.);
+  vec3 c=textureGrad(uSectorPhoto,vec2(uv.x,1.-uv.y),dx*scale,dy*scale).rgb;
+  return vec4(c,strength);
+}
 uniform sampler2D uSurfacePhoto,uSurfaceLand;
 uniform float uSurfaceGain,uSurfaceTexels;
 uniform vec2 uSurfaceWindow,uSurfaceCells[4];
@@ -100,18 +115,26 @@ export function addRoofPhotography(shader,xzExpression,strengthExpression){
     vec2 roofDx=dFdx(roofXY),roofDy=dFdy(roofXY);
     float roofClass=(${strengthExpression});
     vec2 roofUV;float photoMix=surfaceAddress(roofXY,roofUV)*roofClass;
+    float sectorRoof=1.;
     if(photoMix>.001){
       vec3 photographed=surfacePixel(uSurfacePhoto,roofUV,roofDx,roofDy).rgb;
       float land=surfacePixel(uSurfaceLand,roofUV,roofDx,roofDy).a;
       // The eroded feather avoids projecting a neighbouring street across
       // a parapet where roof edges and cadastral parts do not coincide.
       float inside=1.-smoothstep(.46,.61,land);
+      sectorRoof=mix(1.,inside,photoMix);
       diffuseColor.rgb=mix(diffuseColor.rgb,photographed,inside*photoMix);
+    }
+    if(roofClass>.001&&uSectorGain>.001){
+      vec4 roofDetail=sectorPixel(roofXY,roofDx,roofDy);
+      float green=roofDetail.g-max(roofDetail.r,roofDetail.b);
+      float trusted=smoothstep(.014,.08,dot(roofDetail.rgb,vec3(.2126,.7152,.0722)))*(1.-smoothstep(.01,.055,green));
+      diffuseColor.rgb=mix(diffuseColor.rgb,roofDetail.rgb,sectorRoof*roofClass*roofDetail.a*trusted*.91);
     }
     #include <alphatest_fragment>`);
 }
 
-export function addSurfaceGround(shader){
+export function addSurfaceGround(shader,atlasFrame=null){
   attach(shader);
   Object.assign(shader.uniforms,grains,{uAtlasGround:atlasGround,uNaturalTint:{value:groundTint}});
   shader.fragmentShader='uniform float uAtlasGround;uniform vec3 uNaturalTint;\n'+shader.fragmentShader;
@@ -119,7 +142,7 @@ export function addSurfaceGround(shader){
   shader.fragmentShader=shader.fragmentShader.replace('#include <alphatest_fragment>',`
     vec2 groundDx=dFdx(vTerritory),groundDy=dFdy(vTerritory),groundUV;
     float coverage=surfaceAddress(vTerritory,groundUV);
-    float surfaceDeltaHeight=0.;
+    float surfaceDeltaHeight=0.,sectorGround=1.;
     if(coverage>.001){
       vec3 aerial=surfacePixel(uSurfacePhoto,groundUV,groundDx,groundDy).rgb;
       vec4 land=surfacePixel(uSurfaceLand,groundUV,groundDx,groundDy);
@@ -131,6 +154,7 @@ export function addSurfaceGround(shader){
         smoothstep(-380.,-378.,vTerritory.y)*(1.-smoothstep(-370.,-368.,vTerritory.y));
       if(spurJoin>.001)land.a=mix(land.a,textureLod(uSurfaceLand,groundUV,0.).a,spurJoin);
       float inside=(1.-smoothstep(.45,.59,land.a))*uSurfaceBuildingMask;
+      sectorGround=1.-inside*coverage;
       vec3 groundColour=mix(aerial,land.rgb,inside);
       // PNOA records shadows cast at the flight time. Remove their strongest
       // blue cast on ground beside actual cadastral facades before WebGL lights it.
@@ -175,9 +199,16 @@ export function addSurfaceGround(shader){
         groundColour=mix(groundColour,localTone,dot(selection,vec3(.12,.73,.53))*blend);
         groundColour*=1.+((dot(scannedTone,selection)-.5)*.66+relief*.17)*blend;
       }
-      diffuseColor.rgb=mix(diffuseColor.rgb,groundColour,coverage*(1.-uAtlasGround*atlasPlate));
+      ${atlasFrame?terrainGrade.replaceAll('diffuseColor.rgb','groundColour'):''}
+      diffuseColor.rgb=mix(diffuseColor.rgb,groundColour,${atlasFrame?'coverage':'coverage*(1.-uAtlasGround*atlasPlate)'});
     }
-    ${terrainGrade}
+    if(uSectorGain>.001){
+      vec4 sectorDetail=sectorPixel(vTerritory,groundDx,groundDy);
+      vec3 localColour=sectorDetail.rgb;
+      ${atlasFrame?terrainGrade.replaceAll('diffuseColor.rgb','localColour'):''}
+      diffuseColor.rgb=mix(diffuseColor.rgb,localColour,sectorDetail.a*sectorGround*.87);
+    }
+    ${atlasFrame?'':terrainGrade}
     #include <alphatest_fragment>`).replace('#include <normal_fragment_maps>',`
     #include <normal_fragment_maps>
     vec3 pDx=dFdx(-vViewPosition),pDy=dFdy(-vViewPosition);
@@ -185,7 +216,8 @@ export function addSurfaceGround(shader){
     float area=dot(pDx,axisX);
     vec3 gradient=dFdx(surfaceDeltaHeight)*axisX+dFdy(surfaceDeltaHeight)*axisY;
     if(abs(area)>.00000001)normal=normalize(abs(area)*normal-sign(area)*gradient);`);
-  urbanLighting(shader);
+  if(atlasFrame)shader.fragmentShader=shader.fragmentShader.replaceAll('vTerritory','vUrbanPoint.xz');
+  urbanLighting(shader,false,atlasFrame);
 }
 
 function canvasTexture(side,alpha,anisotropy){
@@ -211,6 +243,40 @@ async function bitmap(url,maxSize,signal){
   }finally{URL.revokeObjectURL(objectURL);}
 }
 
+// One detailed ICV sheet at a time, even while crossing from one area to the
+// next. Check ownership on completion so an earlier decode cannot win a race.
+const locations=Object.entries(sectorSheets);
+export function nearestSheet(x,z,range){
+  if(range>=420)return null;
+  let best=null,score=Infinity;
+  for(const [name,[left,top,w,h]] of locations){
+    const dx=Math.abs(x-left-w*.5),dz=Math.abs(z-top-h*.5);
+    if(dx>w*.5+22||dz>h*.5+22)continue;
+    const d=dx*dx+dz*dz;
+    if(d<score){score=d;best=name;}
+  }
+  return best;
+}
+function sheetStream(anisotropy){
+  let requested=null,serial=0;
+  return (x,z,range)=>{
+    const key=nearestSheet(x,z,range);
+    if(key!==requested){
+      requested=key;sectorName=null;
+      const ticket=++serial;
+      uniforms.uSectorPhoto.value?.dispose();
+      uniforms.uSectorPhoto.value=null;
+      if(key)new T.TextureLoader().load('./assets/territory/edificios/'+key+'.jpg',image=>{
+        if(ticket!==serial){image.dispose();return;}
+        const [left,top,w,h]=sectorSheets[key];
+        image.colorSpace=T.SRGBColorSpace;image.anisotropy=anisotropy;
+        uniforms.uSectorUV.value.set(left,top,1/w,1/h);
+        uniforms.uSectorPhoto.value=image;sectorName=key;
+      },undefined,()=>{ /* Keep the coarser imagery until a new visit. */ });
+    }
+    uniforms.uSectorGain.value=sectorName?1-T.MathUtils.smoothstep(range,210,420):0;
+  };
+}
 export async function openSurfacePhotography(renderer){
   let catalog,mobileSuffix;
   try{
@@ -222,6 +288,7 @@ export async function openSurfacePhotography(renderer){
   const limits=terrainTextureLimits(renderer);
   const slotPx=mobile||limits.size<2048?512:1024;
   const anisotropy=Math.min(8,limits.anisotropy);
+  const detail=sheetStream(anisotropy);
   const sheets=new Map();
   let photo,land,wanted=new Map(),visible=[],idleSince=0,generation=0;
   function close(entry){
@@ -318,9 +385,10 @@ export async function openSurfacePhotography(renderer){
   }
   window.addEventListener('pagehide',e=>{
     if(e.persisted)return;
-    clear();releaseAtlas();
+    detail(0,0,Infinity);clear();releaseAtlas();
   });
   return function update(x,z,range){
+    detail(x,z,range);
     if(range>1250){if(wanted.size)clear();idle();return false;}
     const gx=Math.round(x/cell)-1,gz=Math.round(z/cell)-1;
     visible=[];wanted=new Map();

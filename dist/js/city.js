@@ -1,3 +1,4 @@
+import {atlasOutlines} from './atlas-overlaps.js';
 import {isSantJordiRimPath,santJordiRimPathMasks,santJordiNearMasks,clipSantJordiRimPath,nearSantJordiRim} from './castle-sant-jordi-brocles.js';
 import {CASTELL_PAVING,castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV,castellMountSampler,castellPavingMaterial,setCastellPavingEra} from './theatre-castell-paving.js';
 import {ESCOLA28_UPPER_PART,escola28Roof} from './sagunto-sector21-escola28-roof.js';
@@ -171,7 +172,7 @@ function contextFacadeTexture(){
  const texture=new THREE.CanvasTexture(c);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
 }
 
-export function createCity({data,project,heightAt,urban,saguntoFabric=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),exclusions=[],vegetationExclusions=[],inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580,marjalEraReserve=false}) {
+export function createCity({data,project,heightAt,urban,saguntoFabric=null,regionalBuildings=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),exclusions=[],vegetationExclusions=[],inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580,marjalEraReserve=false}) {
   const group=new THREE.Group();group.name=data.title||'Sagunto · cartografía urbana';
   const crop=data.bounds||{minX:-950,maxX:1100,minZ:-850,maxZ:1100};
   const detailAreas=Array.isArray(detailBounds)?detailBounds:[detailBounds];
@@ -244,7 +245,8 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const roofColors=['#a65c43','#ad654a','#b77455','#bc7050','#95604b','#c37c58','#af5b40'];
   let buildingCount=0,petresHistoricalHeightCount=0,measuredHeights=0,levelHeights=0,cadastralLevelHeights=0,surfaceHeights=0,sampledRoofs=0,contextFacades=0,terrainRoofCorrections=0,maximumRoofCorrectionM=0;
   let emitRomaParent=null;const drawnRomaRoofs=new Set();
-  for(const source of data.buildings||[]) {
+  const outlines=atlasOutlines(data.buildings||[]);
+  for(const source of outlines.ordered()) {
     const trimmed=sector20VisualBuilding(source);if(!trimmed)continue;
     const b=data.title?trimmed:piVisualFootprint(trimmed);
     const p=cleanPolygon(b.coordinates,project);if(p.length<3)continue;
@@ -274,7 +276,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
           }
           const q=pp.map(v=>[v.x,eave(v.x,v.z)+.004,v.z]);
           if(sign>0)outwardQuad(roofBuffer,...q,tile);else quad(roofBuffer,...q,tile);
-          buildingCount++;
+          buildingCount++;outlines.add(b.id);
           continue;
         }
       }
@@ -292,6 +294,18 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     else measuredHeights++;
     h=Math.min(data.title?75:42,Math.max(2.5,h));
     if(b.kind==='ruins')h=2.5;
+    // Preserve the independently toggled l’Era placeholder. Every other
+    // regional building passes the same exclusions, ground and water checks.
+    if(regionalBuildings&&!(era&&String(b.id)==='1134646161')){
+      const high=terrainHeightAt?Math.max(...p.map(v=>terrainHeightAt(v.x,v.z))):ground.at(-1);
+      if(regionalBuildings.add(b,rings,base,high,h,box)){
+        buildingGrid.add(box,{p},7);buildingCount++;outlines.add(b.id);
+        if(b.roofColor)sampledRoofs++;
+        const correction=high+.6-base-h;
+        if(correction>.001){terrainRoofCorrections++;maximumRoofCorrectionM=Math.max(maximumRoofCorrectionM,correction);}
+        continue;
+      }
+    }
     const part=saguntoPart(saguntoFabric,b,h);
     const facade=color(part?.style.finish||facadeColors[Math.floor(rand()*facadeColors.length)]),roof=color(b.roofColor||roofColors[Math.floor(rand()*roofColors.length)]);if(b.roofColor)sampledRoofs++;
     const roofRed=b.roofColor&&parseInt(b.roofColor.slice(1,3),16)>parseInt(b.roofColor.slice(3,5),16)*1.16;
@@ -318,7 +332,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       if(!plane&&!measuredSection)shapedRoof=localRoof===null&&documentedRoof===undefined&&drawSaguntoRoof({part:palmera?{...part,profile:palmera.profile}:part,p,holes,area:surface,roofY,groundHigh,h,tile:roofRed,roof,tri,buffer:roofRed?roofBuffer:flatRoofBuffer});
       if(shapedRoof){if(plane||part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
     }
-    buildingGrid.add(box,{p},7);buildingCount++;
+    buildingGrid.add(box,{p},7);buildingCount++;outlines.add(b.id);
     // Isolate only the current simple roof proxy; keep the outline in both physical indexes.
     const eraLot=era&&String(b.id)==='1134646161'&&b.kind==='roof'&&rings.length===1&&p.length===4&&surface<22&&
       textureFacade&&!part&&!gabled&&!shapedRoof&&localRoof===null&&documentedRoof===undefined&&b.roofColor&&!roofRed;
@@ -518,8 +532,16 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     mesh.geometry.setAttribute('uv',new THREE.Uint16BufferAttribute(Uint16Array.from(uv.array,x=>Math.round(x*65535)),2,true));
     mesh.castShadow=false;buildings.add(mesh);
   }
-  buildings.userData={...(saguntoFabric?{saguntoFabric:fabricStats}:{}),footprintCount:buildingCount,petresHistoricalHeightCount,empiricalHeightCount:measuredHeights,ignSurfaceHeightCount:surfaceHeights,osmLevelCount:levelHeights,cadastralLevelCount:cadastralLevelHeights,estimatedHeightCount:buildingCount-petresHistoricalHeightCount-measuredHeights-surfaceHeights-levelHeights-cadastralLevelHeights,sampledRoofColorCount:sampledRoofs,contextFacadeCount:contextFacades,terrainRoofCorrections,maximumRoofCorrectionM,terrainRoofNote:"Display roof raised only where source terrain would intersect it; original height estimates are retained in data.",otherHeights:'OSM height > IGN normalized surface estimate > attributed OSM / DGC storeys × 3 m > deterministic visual estimate.',facades:saguntoFabric?'Street-facing bays derived from Catastro/OSM frontage samples and cadastral use/year. Opening positions and finishes are interpretive.':'Generic repeated facade bays outside detailed areas; not surveyed window positions. Roof colours sampled from PNOA where available.'};
+  buildings.userData={overlap:outlines.stats,...(saguntoFabric?{saguntoFabric:fabricStats}:{}),footprintCount:buildingCount,petresHistoricalHeightCount,empiricalHeightCount:measuredHeights,ignSurfaceHeightCount:surfaceHeights,osmLevelCount:levelHeights,cadastralLevelCount:cadastralLevelHeights,estimatedHeightCount:buildingCount-petresHistoricalHeightCount-measuredHeights-surfaceHeights-levelHeights-cadastralLevelHeights,sampledRoofColorCount:sampledRoofs,contextFacadeCount:contextFacades,terrainRoofCorrections,maximumRoofCorrectionM,terrainRoofNote:"Display roof raised only where source terrain would intersect it; original height estimates are retained in data.",otherHeights:'OSM height > IGN normalized surface estimate > attributed OSM / DGC storeys × 3 m > deterministic visual estimate.',facades:regionalBuildings?'Frentes registrados por parcela, uso y época. Puertas, ventanas y acabados interpretativos.':saguntoFabric?'Street-facing bays derived from Catastro/OSM frontage samples and cadastral use/year. Opening positions and finishes are interpretive.':'Generic repeated facade bays outside detailed areas; not surveyed window positions. Roof colours sampled from PNOA where available.'};
 
+  const updateFacades=regionalBuildings?.finish(buildings,crop,heightAt);
+  if(buildings.userData.regionalFabric?.ciudadDormida?.doors){
+    const surface=regionalBuildings.createDormidaGround({
+      projectUtm:(x,z)=>project(...utmToAtlas(x,z)),inside:inBounds,compact:balconyLimit===420,
+      heightAt:(x,z)=>Math.max(heightAt(x,z),terrainHeightAt?.(x,z)??-Infinity)
+    });
+    if(surface.children.length)roads.add(surface);
+  }
   const paved=buffers(),palanciaRamp=buffers(),santsAsphalt=buffers(),creuAsphalt=buffers(),theatreAsphalt=buffers(),castellModern=buffers(),castellLegacy=buffers(),giletContact=buffers(),cristReiContact=buffers(),paths=buffers(),easternPaths=buffers(),curbs=buffers(),stepsBuffer=buffers(),supports=buffers();
   const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR),easternPathIds=new Set();let easternPathTriangles=0;
   const giletAnchor=project(...GILET_CONTACT_ANCHOR);let giletTriangles=0,cristReiTriangles=0;
@@ -727,6 +749,12 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
     canopy.castShadow=true;canopy.receiveShadow=true;canopy.instanceMatrix.needsUpdate=true;vegetation.add(canopy);
   });
   vegetation.userData={treeCount:trees.length,mappedPositions:mappedTreeCount,interpretive:true};
+  const updateCanopy=regionalBuildings?.canopy(vegetation,(x,z,r)=>
+    inBounds(x,z)&&!heritage(x,z,3)&&!monument(x,z,6)&&!plantedLandscape(x,z)&&
+    !planted.get(x,z).some(p=>Math.hypot(x-p.x,z-p.z)<r+2.35)&&
+    !buildingGrid.get(x,z).some(b=>nearPoly(x,z,b.p,Math.max(1.05,r*.81)))&&
+    !roadGrid.get(x,z).some(s=>distanceSegment(x,z,s.a,s.b)<Math.max(.7,s.margin-1.6)),
+    terrainHeightAt||heightAt);
   group.userData={source:data.buildingFootprintProvenance?'Edificación derivada de Dirección General del Catastro · calles © OpenStreetMap contributors':'© OpenStreetMap contributors · ODbL',description:'Plantas y trazados cartográficos; cubiertas, alturas no registradas y vegetación interpretativas.'};
-  return {group,buildings,roads,vegetation,eraFallback,castellMountHeight:castellMountTriangles.length?castellMountSampler(castellMountTriangles):null};
+  return {group,buildings,roads,vegetation,eraFallback,updateFacades,updateCanopy,castellMountHeight:castellMountTriangles.length?castellMountSampler(castellMountTriangles):null};
 }

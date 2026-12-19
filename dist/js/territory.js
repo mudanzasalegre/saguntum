@@ -1,9 +1,12 @@
+import {createDormidaGround} from './puerto-dormida-ground.js';
 import {createHospitalPaving} from './sagunto-hospital-paving.js';
 import {createDoctorPalosEnvelopes} from './sagunto-doctor-palos.js';
 import {createGiletFrontage} from './sagunto-sector20-continuidad.js';
 import {createCristReiLinks,createPedresBlavesLower} from './sagunto-pedres-blaves.js';
 import {wantsPlan,markRendered,goToPlan,retry3D} from './render-session.js';
 import * as T from 'three';
+import {sectorBrowser} from './sector-browser.js';
+import {readSector,sectorPose,sectorHash} from './atlas-sectors.js';
 import {renderStopRelatedPlaces} from './visit-related-places.js';
 import {renderStopPhotoCollection,renderTheatreHistoricalAlbums,changeTheatreHistoricalAlbum,CASTLE_OVERVIEW_ALBUM} from './castle-panel.js';
 import {project} from './territory-coordinates.js';
@@ -398,6 +401,11 @@ export async function openSimulator({atlasMode=false}={}){
     }
     if(id==='places'&&open)$('query').focus();
   }
+  const sectorUI=sectorBrowser({
+    simulator:!atlasMode,region:()=>selected?.region,
+    beforeOpen(){panel(null,false);map.close();nav?.input.release();nav?.pauseTour('panel');$('instructions').hidden=true;},
+    repeat:()=>openLinkedPlace()
+  });
   $('search-open').onclick=()=>panel('places',$('places').hidden);
   $('settings-open').onclick=()=>panel('settings',$('settings').hidden);
   document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>panel(null,false));
@@ -429,6 +437,10 @@ export async function openSimulator({atlasMode=false}={}){
     updateSantaSectionControls();
   };
   function clear(refresh=true){
+    if(sectorUI.active){
+      sectorUI.sync(null);status.sector=null;status.sectorAerial=false;
+      if(!atlasMode)document.querySelector('.sim-atlas').href=atlasLink(location.href,'auto','#atlas');
+    }
     clearTheatreEra(false);
     if(historical)heritage?.setHistorical(selected.id,false);selected=null;activeStop=null;historical=false;
     status.stop=null;status.stopIndex=0;status.stopCount=0;status.presentationMode=null;
@@ -518,6 +530,21 @@ export async function openSimulator({atlasMode=false}={}){
   $('prev').onclick=()=>chooseStop(selected.guide.stops[activeStop.number-2]?.id);
   $('next').onclick=()=>chooseStop(selected.guide.stops[activeStop?.number||0]?.id);
   function openLinkedPlace(restored){
+    const view=readSector(location.hash);
+    if(view){
+      tourPanel?.close('selection',false);panel(null,false);map.close();clear();
+      sectorUI.sync(view);status.sector=view.id;status.sectorAerial=view.aerial;
+      if(!atlasMode&&!view.grid)document.querySelector('.sim-atlas').href=atlasLink(location.href,'auto',sectorHash(view));
+      $('instructions').hidden=true;
+      const [x,z]=view.aerial?view.high:view.near;focus2D={x,z};
+      if(nav){
+        if(!flags.buildings){flags.buildings=true;applyFlags();}
+        if(view.visit&&flags.heritage)heritage?.setVisitStop(...view.visit,focus2D);
+        const {target,position,fov}=sectorPose(view,T,(x,z)=>({x,z}),heightAt,innerWidth/innerHeight);
+        nav.frame(target,position,fov,true,true);
+      }else update2D();
+      updateAtlasLinks();return true;
+    }
     const linked=atlasMode?progressiveRoute(location.hash):null;
     const [,simId,simStop]=location.hash.split('/');const id=atlasMode?linked.id:simId,stop=atlasMode?linked.stop:simStop;
     if(linked?.region){const zone=zones.find(p=>p.region===linked.region);if(zone){select(zone,true);updateAtlasLinks();return true;}}
@@ -564,7 +591,7 @@ export async function openSimulator({atlasMode=false}={}){
     $('results').replaceChildren(...nodes);if(!nodes.length)$('results').textContent='Ningún lugar coincide con la búsqueda.';
   }
   $('query').oninput=results;$('region').onchange=results;results();
-  const atlasKeysAvailable=()=>!lost&&$('settings').hidden&&$('places').hidden&&$('tour-panel').hidden&&$('instructions').hidden;
+  const atlasKeysAvailable=()=>!lost&&!sectorUI.open&&$('settings').hidden&&$('places').hidden&&$('tour-panel').hidden&&$('instructions').hidden;
   function update2D(){if(!renderer)map.draw(focus2D,focus2D,{x:0,z:-1});}
   function fallback(message){
     document.body.classList.add('map-only');$('status').textContent=message;status.ready=true;status.mode='mapa 2D';
@@ -627,6 +654,7 @@ export async function openSimulator({atlasMode=false}={}){
   },onChange:()=>{buildings?.changed();canopy?.changed();updateSantaSectionControls();if(renderer)renderer.shadowMap.needsUpdate=true;}})]);
   heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact});
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
+  network.streets.add(createDormidaGround({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile}));
   network.streets.add(createCristReiLinks({T,project,heightAt:ground.grade,overlayOpacity:.46}));
   network.streets.add(createHospitalPaving({T,projectUtm:(x,z)=>({x,z}),heightAt:ground.grade}));
   network.streets.add(createGiletFrontage({T,project,heightAt:ground.grade,overlayOpacity:.40}));
@@ -769,6 +797,7 @@ export async function openSimulator({atlasMode=false}={}){
     if(heritage.group.visible!==flags.heritage)buildings.changed();
     buildings.group.visible=flags.buildings;heritage.group.visible=flags.heritage;$('markers').hidden=!flags.labels;
     if(!flags.heritage){clearTheatreEra();heritage.clear();if(historical)clear();}
+    else if(sectorUI.active?.visit)heritage.setVisitStop(...sectorUI.active.visit,focus2D);
     else if(selected&&activeStop)heritage.setVisitStop(selected.id,activeStop.id,activeStop,cameras[selected.id]?.[activeStop.id]?.presentation);
     document.querySelectorAll('[data-flag]').forEach(b=>b.checked=flags[b.dataset.flag]);
     updateSantaSectionControls();
@@ -901,7 +930,7 @@ export async function openSimulator({atlasMode=false}={}){
       // At territorial flight speed a neighbourhood can pass before a new
       // exhibit is built. Keep streaming the road corridor and actual view.
       const overflying=native&&nav.mode==='fly'&&nav.speed>180&&detail.range>120;
-      const approach=flags.heritage&&heritage.update(near.x,near.z,detail.range,selected?.id,budget,overflying?null:lead,nav.atVisitFrame);
+      const approach=flags.heritage&&heritage.update(near.x,near.z,detail.range,selected?.id||sectorUI.active?.visit?.[0],budget,overflying?null:lead,nav.atVisitFrame);
       const corridor=approach?{...(lead||{x:near.x,z:near.z,length:0,range:detail.range}),site:approach.site}:lead;
       buildings.update(near.x,near.z,detail.range,budget,corridor,view,peripheral);network.update(near.x,near.z,detail.range,peripheral,flags,corridor);
       status.approach=approach?{...approach,buildings:buildings.stream.live.has(buildings.stream.approachSector),

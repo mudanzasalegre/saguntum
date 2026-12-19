@@ -2,7 +2,7 @@ import {openingBounds,balconyBay} from './territory-building-style.js';
 
 // Construct the masonry between openings, all four reveals and the joinery at
 // the back of the recess. The plane of the cadastral frontage stays in place.
-export function recessedBay({bay,family,portal,seed,left,right,groundLeft,groundRight,floor,storey,topLeft,topRight,quad}){
+export function recessedBay({bay,family,portal,domestic=false,seed,left,right,groundLeft,groundRight,floor,storey,topLeft,topRight,quad}){
   const grade=(groundLeft+groundRight)*.5;
   const sillBase=floor+storey, usable=sillBase-grade;
   const minTop=Math.min(topLeft,topRight);
@@ -13,7 +13,7 @@ export function recessedBay({bay,family,portal,seed,left,right,groundLeft,ground
   if(levels>32)return false;
   for(let level=0;level<levels;level++){
     const balcony=balconyBay(bay,level,seed);
-    const variant=level===0?(portal?2:3):(balcony?0:1);
+    const variant=level===0?(portal?2:domestic?1:3):(balcony?0:1);
     const [u,v,sill,head]=openingBounds(family,variant);
     const base=level===0?grade:floor+level*storey,span=level===0?usable:storey;
     const x0=left+(right-left)*u,x1=left+(right-left)*v,y0=base+span*sill,y1=base+span*head;

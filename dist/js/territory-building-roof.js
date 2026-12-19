@@ -1,5 +1,6 @@
 import {emitPalmeraTerrace} from './sagunto-sector21-palmera-roof.js';
 import {ShapeUtils,Vector2} from '../assets/vendor/three.core.js';
+import {decodeAtlasPayload} from './atlas-runtime-json.js';
 
 // Split each constrained roof triangle at the crest. This works for concave
 // outlines and courtyards without filling a patio or extending a footprint.
@@ -79,13 +80,12 @@ export function roofFabric({rings,profile,roof,height,groundHigh,rect,style,lid,
 
 const regions=new Map();
 export async function buildingFabric(key,tileUrl){
-  if(typeof DecompressionStream==='undefined')return null;
   const [x,z]=key.split('_').map(Number),area=Math.floor(x/8)+'_'+Math.floor(z/8);
   if(!regions.has(area)){
     regions.set(area,(async()=>{
       const res=await fetch(new URL('../building-fabric/'+area+'.bin',tileUrl));
       if(!res.ok)throw Error(String(res.status));
-      return new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json();
+      return decodeAtlasPayload(res);
     })().catch(()=>{regions.delete(area);return {}; }));
   }
   return (await regions.get(area))[key];

@@ -53,7 +53,7 @@ const facade=wgslFn(`fn cadastralFacade(metric:vec4f,data:vec4f,bayIn:vec2f,base
      color*=1.-archDetail*(.20*(1.-smoothstep(.35,.47,localHeight))+.12*(1.-smoothstep(0.,.13,abs(eave-.24))));
      color=mix(color,color*.86+.125,(1.-smoothstep(.09,.17,eave))*archDetail*.88);
      let fabric=i32(floor(data.y+.5)); let fam=u32(max(0,fabric)%6);
-     if(fabric>=0&&fabric<12&&fam<3u&&localHeight<.8){
+     if(fabric>=0&&(fabric<12||fabric>=18)&&fam<3u&&localHeight<.8){
        let gravel=(vec2f(3.,0.)+4./512.)*vec2f(.25,.5)+fract(metric.xy*(1.45/3.))*span;
        let stone=textureSampleGrad(surfaces,surfSampler,gravel,dxy*(1.45/3.)*span,dyy*(1.45/3.)*span).rgb;
        color=mix(color,stone*vec3f(.79,.73,.63),(1.-smoothstep(.55,.59,localHeight))*archDetail*.78);
@@ -66,10 +66,10 @@ const facade=wgslFn(`fn cadastralFacade(metric:vec4f,data:vec4f,bayIn:vec2f,base
      }
      if(fabric>=0&&bay.y>=0.){
        let seed=i32(floor(data.z+.5))%1024; let axis=vec2i(floor(bay)); var f=fract(bay);
-       let yard=fabric>=12; let col=(axis.x+seed)%4;
+       let yard=fabric>=12&&fabric<18; let col=(axis.x+seed)%4;
        let balcony=!yard&&(col==0||(seed%3==0&&col==1)||(axis.y==1&&seed%5==0&&(axis.x+seed)%2==0));
        var variant=select(1u,0u,balcony);
-       if(axis.y==0){variant=select(3u,2u,fabric<6);}
+       if(axis.y==0){variant=select(select(3u,1u,fabric>=18),2u,fabric<6);}
        if(yard){f.x=(f.x-.5)*1.48+.5;if(axis.y==0){f.y=(f.y-.61)*1.52+.61;variant=1u;}}
        let tone=f32(((axis.x+seed*3)*17+axis.y*37+(seed%7)*axis.x*5)%97)/97.;
        let bounds=openings[fam*4u+variant]; let pane=(f-bounds.xz)/(bounds.yw-bounds.xz);

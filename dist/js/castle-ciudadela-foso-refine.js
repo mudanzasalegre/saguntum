@@ -20,7 +20,9 @@ function intervals(axis,min,max){
 // include the existing grid vertices so transitions have no hanging corners.
 export function refineFosoTerrain(geometry,previous,{grade,detail,meshStep=.35,normalStep=.045,reuseGridVertices=true}){
   const at=geometry.attributes,old=at.position.array,idx=geometry.index.array;
-  const pos=Array.from(old),uv=Array.from(at.uv.array),norm=Array.from(at.normal.array),indices=[];
+  // Only keep the newly cut vertices as JS numbers. Each local correction
+  // touches a few square metres, not the whole municipal mesh.
+  const pos=[],uv=[],norm=[],indices=[];
   const X=[],Z=[],cells=new Map(),vertices=new Map(),step=meshStep,bin=1;
   const {minX,maxX,minZ,maxZ}=detail;
   // Dense, previously split triangles can carry thousands of redundant
@@ -38,17 +40,19 @@ export function refineFosoTerrain(geometry,previous,{grade,detail,meshStep=.35,n
   const add=([x,y,z,u,v,nx,ny,nz])=>{
     const yy=grade(x,z,y),k=[x,z,yy].map(v=>Math.round(v*100000)).join(',');
     if(vertices.has(k))return vertices.get(k);
-    const i=pos.length/3,dx=normalStep,sx=-nx/Math.max(.15,ny),sz=-nz/Math.max(.15,ny);
+    const i=(old.length+pos.length)/3,dx=normalStep,sx=-nx/Math.max(.15,ny),sz=-nz/Math.max(.15,ny);
     const gx=(grade(x+dx,z,y+dx*sx)-grade(x-dx,z,y-dx*sx))/(2*dx);
     const gz=(grade(x,z+dx,y+dx*sz)-grade(x,z-dx,y-dx*sz))/(2*dx);
     const length=Math.hypot(gx,1,gz);
     pos.push(x,yy,z);uv.push(u,v);norm.push(-gx/length,1/length,-gz/length);vertices.set(k,i);return i;
   };
   function addFace(a,b,c,changed){
+    const offset=old.length/3;
+    a-=offset;b-=offset;c-=offset;
     const x0=pos[a*3],z0=pos[a*3+2],x1=pos[b*3],z1=pos[b*3+2],x2=pos[c*3],z2=pos[c*3+2];
     const area=(x1-x0)*(z2-z0)-(x2-x0)*(z1-z0);
     if(Math.abs(area)<1e-8)return;
-    indices.push(a,b,c);
+    indices.push(offset+a,offset+b,offset+c);
     if(!changed)return;
     const t=[x0,z0,pos[a*3+1],x1-x0,z1-z0,pos[b*3+1]-pos[a*3+1],x2-x0,z2-z0,pos[c*3+1]-pos[a*3+1],area];
     for(let i=Math.floor(Math.min(x0,x1,x2)/bin);i<=Math.floor(Math.max(x0,x1,x2)/bin);i++)
@@ -57,9 +61,11 @@ export function refineFosoTerrain(geometry,previous,{grade,detail,meshStep=.35,n
       }
   }
   for(let i=0;i<idx.length;i+=3){
-    const ids=[idx[i],idx[i+1],idx[i+2]],pts=ids.map(point),xs=pts.map(p=>p[0]),zs=pts.map(p=>p[2]);
-    const loX=Math.min(...xs),hiX=Math.max(...xs),loZ=Math.min(...zs),hiZ=Math.max(...zs);
-    if(hiX<minX||loX>maxX||hiZ<minZ||loZ>maxZ){indices.push(...ids);continue;}
+    const a=idx[i],b=idx[i+1],c=idx[i+2];
+    const xa=old[3*a],xb=old[3*b],xc=old[3*c],za=old[3*a+2],zb=old[3*b+2],zc=old[3*c+2];
+    const loX=Math.min(xa,xb,xc),hiX=Math.max(xa,xb,xc),loZ=Math.min(za,zb,zc),hiZ=Math.max(za,zb,zc);
+    if(hiX<minX||loX>maxX||hiZ<minZ||loZ>maxZ){indices.push(a,b,c);continue;}
+    const pts=[point(a),point(b),point(c)];
     const X=intervals(xgrid,loX,hiX),Z=intervals(zgrid,loZ,hiZ);
     for(let xi=0;xi<X.length-1;xi++){
       const left=clip(clip(pts,0,X[xi],1),0,X[xi+1],-1);if(left.length<3)continue;
@@ -71,9 +77,11 @@ export function refineFosoTerrain(geometry,previous,{grade,detail,meshStep=.35,n
       }
     }
   }
-  geometry.setAttribute('position',new Float32BufferAttribute(pos,3));
-  geometry.setAttribute('uv',new Float32BufferAttribute(uv,2));
-  geometry.setAttribute('normal',new Float32BufferAttribute(norm,3));
+  for(const [name,added] of [['position',pos],['uv',uv],['normal',norm]]){
+    const prev=at[name],out=new Float32BufferAttribute(prev.array.length+added.length,prev.itemSize);
+    out.array.set(prev.array);out.array.set(added,prev.array.length);
+    geometry.setAttribute(name,out);
+  }
   geometry.setIndex(indices);geometry.computeBoundingSphere();
   return (x,z)=>{
     if(x<minX||x>maxX||z<minZ||z>maxZ)return previous(x,z);

@@ -1,0 +1,16 @@
+{
+  "parts": 8596,
+  "sectors": 81,
+  "added": 71,
+  "bytes": 368189,
+  "counts": {
+    "46084": 4380,
+    "aerial": 4243,
+    "lidar": 235,
+    "12011": 3536,
+    "46207": 680
+  },
+  "omitted": {
+    "smallOrInvalid": 19
+  }
+}

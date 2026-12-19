@@ -5,6 +5,7 @@ import {territoryBase} from './territory-ground.js';
 import {nearFacades} from './territory-facades.js';
 import {architecturalMaterial,skylineMaterial} from './territory-building-material.js';
 import {beginAerialLayers} from './territory-aerial-queue.js';
+import {sectorsWithContext} from './territory-adjoining.js';
 import {selectSectors} from './territory-stream-policy.js';
 import {facadeChunks,planChunks,detailLimits,detailBytes} from './territory-local-detail.js';
 
@@ -74,8 +75,9 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
   const overview=[];
   const aerialStats={parts:0,chunks:0,packages:[],complete:false,fallback:false,settled:false,failures:[]};
   const sectorGrid=new MetricGrid(500);
-  for(const sector of world.sectors)indexBounds(sectorGrid,sector,sector.geometryBounds||sector.bounds);
-  const stream=new SectorStream(world.sectors,async s=>{
+  const sectors=sectorsWithContext(world);
+  for(const sector of sectors)indexBounds(sectorGrid,sector,sector.geometryBounds||sector.bounds);
+  const stream=new SectorStream(sectors,async s=>{
     const tile=mesh(await read(s.id,s.url),s.id,false);
     tile.footprints=footprintGrid(tile.rows);tile.detailChunks=facadeChunks(s.id,tile.rows);
     return tile;
@@ -213,7 +215,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
     shadowRevision++;
   }
   const ready=beginAerialLayers({
-    enabled:typeof DecompressionStream!=='undefined',
+    enabled:true, // decodeAtlasPayload can also read plain data and load the bundled offline decoder.
     async load(name){publishAerial(name,await read('aerial-'+name,'aerial-buildings/'+name+'.bin'));},
     legacy:world.overview?async()=>publishAerial('overview',[await read('overview',world.overview)]):null,
     wait:ms=>new Promise(resolve=>setTimeout(resolve,ms)),
@@ -245,7 +247,8 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
       updateDetail(x,z,alt,budget,view,hint);
       for(const v of overview)mask(v,true);
       for(const v of stream.live.values()){mask(v);if(!v.mesh.visible){v.mesh.visible=true;shadowRevision++;}}
-      facades(x,z,alt,budget,stream.live,r=>!heritage.isReplaced(r.id,r.x,r.z,r.rings),maskStamp,view);
+      if(facades(x,z,alt,budget,stream.live,r=>!heritage.isReplaced(r.id,r.x,r.z,r.rings),maskStamp,view))
+        shadowRevision++;
     },
     safeToWalk(x,z,radius=.32){
       return !nearCell(sectorGrid,x,z,radius,sector=>{

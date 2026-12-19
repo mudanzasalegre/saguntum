@@ -463,5 +463,20 @@
     "method": "Frente de fachada, tres azimuts, seis distancias de 4 a 34 m; fracci\u00f3n de cielo obstruida al pie y al alero.",
     "parts": 32754,
     "obstructedEdges": 238905
+  },
+  "additionalProfiles": {
+    "source": "ICV MDSnE 2015, 030521_2015PVAL0100",
+    "sheets": [
+      "0668",
+      "0669",
+      "0696"
+    ],
+    "license": "ICV, CC BY 4.0",
+    "resolutionM": 1,
+    "accepted": {
+      "ridge": 454,
+      "single": 84
+    },
+    "method": "research/regional-buildings/fit_roofs.py"
   }
 }

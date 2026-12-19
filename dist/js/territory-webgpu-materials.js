@@ -42,7 +42,7 @@ export async function labMaterials(compact){
   const seed=mod(floor(arch.z.add(.5)),1024),column=floor(bay.x),level=floor(bay.y);
   const balcony=step(mod(column.add(seed),4),.49);
   const upper=mix(float(1),float(0),balcony);
-  const lower=mix(float(2),float(3),step(6,arch.y));
+  const lower=mix(mix(float(2),float(3),step(6,arch.y)),float(1),step(18,arch.y));
   const variant=mix(lower,upper,step(1,level));
   const tone=mod(column.add(seed.mul(3)).mul(17).add(level.mul(37)),97).div(97);
   const opening=variant.add(step(.64,tone).mul(4));

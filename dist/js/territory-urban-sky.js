@@ -23,13 +23,20 @@ function load(){
   },undefined,error=>console.warn('Cielo urbano IGN',error));
 }
 
-export function urbanLighting(shader,isRoof=false){
+export function urbanLighting(shader,isRoof=false,atlasFrame=null){
   load();
   Object.assign(shader.uniforms,{uUrbanField:heightField,uUrbanReady:ready,uUrbanEnabled:enabled,
     uUrbanSun:sun,uUrbanShadow:shadow});
   const varying='varying vec3 vUrbanPoint;\n';
   shader.vertexShader=varying+shader.vertexShader.replace('#include <begin_vertex>',
     '#include <begin_vertex>\nvUrbanPoint=position;');
+  if(atlasFrame){
+    // Register the Atlas walls in the UTM height field before looking
+    // across a street. Only the lighting lookup changes coordinate system.
+    shader.uniforms.uAtlasToUrban={value:atlasFrame};
+    shader.vertexShader='uniform mat3 uAtlasToUrban;\n'+shader.vertexShader.replace(
+      'vUrbanPoint=position;', 'vUrbanPoint=position;vUrbanPoint.xz=(uAtlasToUrban*vec3(position.xz,1.)).xy;');
+  }
   shader.fragmentShader=varying+`
     uniform sampler2D uUrbanField;
     uniform float uUrbanReady,uUrbanEnabled;

@@ -70,6 +70,13 @@ function surfacePixel(ref,uvNode,metric){
   const d=vec2(1/512,-1/512);
   return boundTexture(ref,true).sample(uvNode).grad(dFdx(metric).mul(d),dFdy(metric).mul(d));
 }
+function sectorDetail(metric){
+  const region=bound(f.uSectorUV),uv=metric.sub(region.xy).mul(region.zw);
+  const edge=min(uv,vec2(1).sub(uv)),strength=bound(f.uSectorGain).mul(smoothstep(0,.09,min(edge.x,edge.y)));
+  const sample=vec2(uv.x,float(1).sub(uv.y));
+  const color=boundTexture(f.uSectorPhoto,true).sample(sample).grad(dFdx(sample),dFdy(sample)).rgb;
+  return {strength,color};
+}
 export function photoRoofColor(color,metric,roofClass,photography,fine=true){
   let base=color;
   if(photography){
@@ -84,7 +91,10 @@ export function photoRoofColor(color,metric,roofClass,photography,fine=true){
   if(!fine)return base;
   const a=surfaceAddress(metric),land=surfacePixel(f.uSurfaceLand,a.uv,metric);
   const inside=float(1).sub(smoothstep(.46,.61,land.a));
-  return mix(base,surfacePixel(f.uSurfacePhoto,a.uv,metric).rgb,a.weight.mul(roofClass).mul(inside));
+  const broad=mix(base,surfacePixel(f.uSurfacePhoto,a.uv,metric).rgb,a.weight.mul(roofClass).mul(inside));
+  const {color:local,strength}=sectorDetail(metric),green=local.g.sub(max(local.r,local.b));
+  const trusted=smoothstep(.014,.08,dot(local,luminance)).mul(float(1).sub(smoothstep(.01,.055,green)));
+  return mix(broad,local,strength.mul(mix(float(1),inside,a.weight.mul(roofClass))).mul(roofClass).mul(trusted).mul(.91));
 }
 export function photoStreetColor(color,metric,paintMask){
   const a=surfaceAddress(metric),mip=log2(bound(f.uSurfaceTexels).mul(3.2/512));
@@ -107,12 +117,13 @@ export function terrainColorAndHeight(metric,photo){
     const atlasPlate=tile.a.mul(bound(photo.regional.uRegionalAtlas));
     base.assign(mix(base,tile.rgb,tile.a));
     const a=surfaceAddress(metric),coverage=a.weight.toVar(),dx=dFdx(metric).toVar(),dy=dFdy(metric).toVar();
-    const delta=float(0).toVar(),area=max(length(dx),length(dy)).toVar();
+    const delta=float(0).toVar(),area=max(length(dx),length(dy)).toVar(),available=float(1).toVar();
     If(coverage.greaterThan(.001),()=>{
       const d=vec2(1/512,-1/512),gradX=dx.mul(d),gradY=dy.mul(d);
       const image=boundTexture(f.uSurfacePhoto,true),mask=boundTexture(f.uSurfaceLand,true);
       const aerial=image.sample(a.uv).grad(gradX,gradY).rgb.toVar(),land=mask.sample(a.uv).grad(gradX,gradY).toVar();
       const inside=float(1).sub(smoothstep(.45,.59,land.a)).mul(bound(grains.uSurfaceBuildingMask));
+      available.assign(float(1).sub(inside.mul(coverage)));
       const ground=mix(aerial,land.rgb,inside).toVar();
       const city=smoothstep(.975,.997,land.a).mul(float(1).sub(bound(atlasGround))).mul(bound(grains.uSurfaceBuildingMask));
       const oldShadow=float(1).sub(smoothstep(.055,.21,dot(aerial,luminance)));
@@ -141,6 +152,7 @@ export function terrainColorAndHeight(metric,photo){
       });
       base.assign(mix(base,ground,coverage.mul(float(1).sub(bound(atlasGround).mul(atlasPlate)))));
     });
-    return vec4(atlasGrade(base),delta);
+    const detail=sectorDetail(metric);
+    return vec4(atlasGrade(mix(base,detail.color,detail.strength.mul(available).mul(.87))),delta);
   })();
 }

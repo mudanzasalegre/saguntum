@@ -30,6 +30,7 @@ export function insideExcavation(cut,x,z,margin=0) {
 // keeps the circus excavation open even when another catalogue place is active.
 export function openPermanentExcavations(roots,windows){
   const statistics={windows:windows.length,meshes:0,removedTriangles:0,addedTriangles:0},seen=new Set();
+  if(!windows.length)return statistics;
   for(const root of roots)root?.updateWorldMatrix(true,true);
   const pieces=windows.flatMap(window=>window.outline?excavationTriangles(window).map(outline=>({...window,outline})):[window]);
   for(const window of pieces){const points=window.outline?excavationOutline(window).map(p=>new THREE.Vector3(p.x,0,p.z)):corners(window);
@@ -44,21 +45,39 @@ export function openPermanentExcavations(roots,windows){
       const getVertex=i=>{world.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);return {index:i,world:world.clone(),values:Object.fromEntries(attributes.map(([name,a])=>[name,Array.from(a.array.subarray(i*a.itemSize,(i+1)*a.itemSize))]))};};
       const blend=(a,b,t)=>({index:null,world:a.world.clone().lerp(b.world,t),values:Object.fromEntries(attributes.map(([name])=>[name,a.values[name].map((value,i)=>THREE.MathUtils.lerp(value,b.values[name][i],t))]))});
       const split=(poly,plane)=>{const positive=[],negative=[];for(let j=0;j<poly.length;j++){const a=poly[j],b=poly[(j+1)%poly.length],da=plane.distanceToPoint(a.world),db=plane.distanceToPoint(b.world);(da>=0?positive:negative).push(a);if((da>=0)!==(db>=0)){const q=blend(a,b,da/(da-db));positive.push(q);negative.push(q);}}return {positive,negative};};
-      const append=vertex=>{if(vertex.index!==null)return vertex.index;if(!arrays)arrays=Object.fromEntries(attributes.map(([name,a])=>[name,Array.from(a.array)]));vertex.index=nextIndex++;for(const[name]of attributes)arrays[name].push(...vertex.values[name]);return vertex.index;};
+      const append=vertex=>{if(vertex.index!==null)return vertex.index;if(!arrays)arrays=Object.fromEntries(attributes.map(([name])=>[name,[]]));vertex.index=nextIndex++;for(const[name]of attributes)arrays[name].push(...vertex.values[name]);return vertex.index;};
+      // Same separating-plane test as below, but transform each shared vertex
+      // once. Each window is a rectangle or a triangle from a concave outline.
+      // Avoid materialising any untouched indices if no triangle is cut.
+      const outside=new Uint8Array(p.count);
+      for(let i=0;i<p.count;i++){
+        world.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);
+        let bits=0;
+        for(let j=0;j<planes.length;j++)if(planes[j].distanceToPoint(world)>=-1e-7)bits|=1<<j;
+        outside[i]=bits;
+      }
+      let first=0;
+      const copyUntil=end=>{
+        if(index)for(let k=first;k<end;k++)indices.push(index.array[k]);
+        else for(let k=first;k<end;k++)indices.push(k);
+      };
       for(let t=0;t<triangleCount;t++){
-        const ids=[0,1,2].map(j=>index?index.getX(t*3+j):t*3+j),vs=ids.map(i=>new THREE.Vector3().fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld));
-        if(planes.some(plane=>vs.every(v=>plane.distanceToPoint(v)>=-1e-7))){indices.push(...ids);continue;}
+        const k=t*3,a=index?index.array[k]:k,b=index?index.array[k+1]:k+1,c=index?index.array[k+2]:k+2;
+        if(outside[a]&outside[b]&outside[c])continue;
+        copyUntil(k);first=k+3;
+        const ids=[a,b,c];
         changed++;let poly=ids.map(getVertex);for(const plane of planes){if(poly.length<3)break;const {positive,negative}=split(poly,plane);for(let j=1;j<positive.length-1;j++){const a=positive[0],b=positive[j],c=positive[j+1];if(b.world.clone().sub(a.world).cross(c.world.clone().sub(a.world)).lengthSq()>1e-12){indices.push(append(a),append(b),append(c));statistics.addedTriangles++;}}poly=negative;}
       }
       if(changed){
+        copyUntil(triangleCount*3);
         const geometry=source.clone();
         if(arrays)for(const [name,attribute] of attributes){
           // Intersections are interpolated in storage units. Packed UVs must
           // retain their integer type to decode into the unit interval.
           const Storage=attribute.array.constructor;
-          const values=Storage===Float32Array||Storage===Float64Array
-            ? new Storage(arrays[name])
-            : Storage.from(arrays[name],Math.round);
+          const values=new Storage(attribute.array.length+arrays[name].length);
+          values.set(attribute.array);
+          values.set(Storage===Float32Array||Storage===Float64Array?arrays[name]:arrays[name].map(Math.round),attribute.array.length);
           geometry.setAttribute(name,new THREE.BufferAttribute(values,attribute.itemSize,attribute.normalized));
         }
         geometry.setIndex(indices);geometry.computeBoundingSphere();

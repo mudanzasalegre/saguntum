@@ -4,6 +4,7 @@ import {petresRoofHeight} from './sagunto-petres-roof-recess.js';
 import {Color,ShapeUtils,Vector2} from '../assets/vendor/three.core.js';
 import {roofFabric} from './territory-building-roof.js';
 import {buildingStyle} from './territory-building-style.js';
+import {decodeAtlasPayload} from './atlas-runtime-json.js';
 
 const uses=['residential','industrial','agriculture','detached','retail','office','publicServices'];
 // Representatives of the intervals tested by buildingStyle. They select a
@@ -14,8 +15,10 @@ const epochs=[null,1930,1945,1970,1995,2005];
 // keep byte normals and colours. Geometry and illumination-facing normals
 // are generated in the same worker as the local, detailed buildings.
 export async function aerialGeometry(response,heightAt){
-  const inflated=response.body.pipeThrough(new DecompressionStream('gzip'));
-  const parcels=await new Response(inflated).json(),groups=new Map();
+  return aerialBatches(await decodeAtlasPayload(response),heightAt);
+}
+export function aerialBatches(parcels,heightAt,unit=.5){
+  const groups=new Map();
   const wall=new Color(),roof=new Color();
   for(const [sector,records] of Object.entries(parcels)){
     const [sx,sz]=sector.split('_').map(Number);
@@ -31,7 +34,7 @@ export async function aerialGeometry(response,heightAt){
       const documentedRoof=petresRoofHeight(id),height=documentedRoof??h*.1;
       const rings=loops.map(flat=>{
         const loop=[];
-        for(let i=0;i<flat.length;i+=2)loop.push(new Vector2(flat[i]*.5+sx*500,flat[i+1]*.5+sz*500));
+        for(let i=0;i<flat.length;i+=2)loop.push(new Vector2(flat[i]*unit+sx*500,flat[i+1]*unit+sz*500));
         return loop;
       });
       const outer=rings[0],ground=outer.map(p=>heightAt(p.x,p.y)).sort((a,b)=>a-b);

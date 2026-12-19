@@ -49,6 +49,52 @@ class Batch {
  finish() { for (const [key, data] of this.parts) { const [dest, kind] = key.split('|'), g = new THREE.BufferGeometry(); for (const [name, a, n] of [['position', data.p, 3], ['normal', data.n, 3], ['uv', data.u, 2], ['color', data.c, 3]]) g.setAttribute(name, new THREE.Float32BufferAttribute(a, n)); g.computeBoundingBox(); g.computeBoundingSphere(); const mesh = new THREE.Mesh(g, this.materials[kind]); mesh.name = 'Grau Vell · contexto · ' + dest + ' · ' + kind; mesh.castShadow = dest !== 'surfaces'; mesh.receiveShadow = true; mesh.userData = { grauContext: true, component: dest, materialKind: kind, terrainConforming: dest === 'surfaces' }; this.groups[dest].add(mesh); this.resources.geometries.push(g); } this.cube.dispose(); }
 }
 
+// Traditional street fronts, based on the typology described in
+// BOE-A-2010-14557. Colour, shutter state and timber panel divisions
+// are interpretations. The chapel, school and ancillary bodies are separate.
+function houseFinish(record){
+ let number=7;
+ for(const ch of record.id)number=(Math.imul(number,31)+ch.charCodeAt(0))>>>0;
+ return {
+  wash:['#e8e4d7','#edeadd','#e3dfd3','#e6e1d4','#f2ecdc'][number%5],
+  wood:['#39585a','#516359','#466577','#6d5440','#546961','#73513a'][(number>>>3)%6],
+  deep:['#283f3e','#34453b','#264658','#47372e','#314945','#4b392d'][(number>>>3)%6],
+  pair:number%5!==0,seed:number
+ };
+}
+function traditionalOpening(box,finish,face,o,index){
+ const door=o.type==='door',x=o.s,h=o.h,w=o.w,base=o.bottom,mid=base+h*.5;
+ const {wood,deep}=finish;
+ if(door){
+  // Keep the passage in the plinth open. A low stone sill follows the
+  // threshold. The door leaf stays behind the edge of the lime reveal.
+  box(face,x,base+.029,.085,w+.16,.065,.37,'lime','#b9ac92');
+  for(const a of [-1,1]){
+   for(const t of [.235,.625]){
+    box(face,x+a*w*.228,base+h*t,-.041,w*.365,h*.304,.044,'wood',deep);
+    box(face,x+a*w*.228,base+h*t,-.013,w*.32,h*.27,.033,'wood',wood);
+   }
+   box(face,x+a*w*.225,base+h*.90,-.022,w*.36,h*.105,.036,'glass','#556866');
+  }
+  box(face,x+w*.07,base+1.02,.028,.043,.19,.09,'iron','#a28558');
+  return;
+ }
+ box(face,x,mid+.08,-.044,w,.042,.06,'wood',wood);
+ if(!finish.pair||x<w+.18||face.length-x<w+.18)return;
+ // Two shallow leaves fold back flat against the wall. Where the reveal is
+ // narrow keep only the crossbar rather than crossing a corner or a neighbour.
+ for(const sign of [-1,1]){
+  const sw=w*.47,s=x+sign*(w*.5+.15+sw*.5);
+  box(face,s,mid,.052,sw,h+.03,.072,'wood',wood);
+  box(face,s,mid,.09,sw-.065,h-.112,.03,'wood',deep);
+  if((finish.seed+index)%3){
+   for(let j=1;j<=7;j++)box(face,s,base+h*j/8,.111,sw-.072,.048,.03,'wood',wood);
+  }else{
+   box(face,s,mid,.111,sw-.095,h-.16,.028,'wood',wood);
+   for(const t of [.19,.81])box(face,s,base+h*t,.138,sw,.06,.037,'wood',deep);
+  }
+ }
+}
 export function createGrauContext({ contextData = {}, project = projectDefault, heightAt = () => 0 } = {}) {
  const group = new THREE.Group(), buildings = new THREE.Group(), surfaces = new THREE.Group(), details = new THREE.Group(), vegetation = new THREE.Group();
  group.name = 'Grau Vell · poblado y entorno'; buildings.name = 'Grau Vell · casas, ermita y colegio'; surfaces.name = 'Grau Vell · Llevant, plaza y acceso litoral'; details.name = 'Grau Vell · fachadas y cubiertas'; vegetation.name = 'Grau Vell · copas observadas'; group.add(buildings, surfaces, details, vegetation);
@@ -77,8 +123,9 @@ export function createGrauContext({ contextData = {}, project = projectDefault, 
    const top = Math.max(floor + height, heights.at(-1) + (type === 'open-remains' ? .8 : 2.1));
    const faces = p.map((_, i) => { const f = faceFor(p, i), mid = { x: (f.a.x + f.c.x) / 2, z: (f.a.z + f.c.z) / 2 }, near = roadLines.map(v => nearest(mid, v.points)).sort((a, c) => a.distance - c.distance)[0] || { distance: Infinity }, facing = near.point ? (near.point.x - mid.x) * f.nx + (near.point.z - mid.z) * f.nz : 0; return { ...f, i, shared: shared(p, f), score: facing >= -.4 && f.length > 2.5 ? near.distance : Infinity }; });
    const front = Number.isInteger(r.frontEdgeIndex) ? faces[r.frontEdgeIndex] : faces.filter(f => !f.shared).sort((a, c) => a.score - c.score)[0] || faces.slice().sort((a, c) => c.length - a.length)[0];
+   const traditional=r.facadeMode==='traditional'&&type!=='open-remains'?houseFinish(r):null;
    for (const f of faces) {
-    const openings = [], isFront = f.i === front.i && !f.shared, facade = r.facadeColor || '#e3dfd0';
+    const openings = [], isFront = f.i === front.i && !f.shared, facade = traditional?.wash || r.facadeColor || '#e3dfd0';
     if (isFront && type !== 'open-remains' && r.facadeMode !== 'ancillary') {
      if (r.facadeMode === 'chapel') openings.push({ s: f.length / 2, bottom: floor, w: 1.8, h: 2.95, type: 'door' });
      else if (r.facadeMode === 'old-school') {
@@ -97,16 +144,30 @@ export function createGrauContext({ contextData = {}, project = projectDefault, 
     for (let i = 1; i < cuts.length; i++) { const lo = cuts[i - 1], hi = cuts[i], mid = (lo + hi) / 2, gaps = openings.filter(o => mid > o.s - o.w / 2 && mid < o.s + o.w / 2).sort((a, c) => a.bottom - c.bottom), groundA = gh(...[f.at(lo, 0)[0], f.at(lo, 0)[2]]) - .15, groundC = gh(...[f.at(hi, 0)[0], f.at(hi, 0)[2]]) - .15, base = Math.max(groundA, groundC); let at = base; for (const o of gaps) { wallSection(lo, hi, at, o.bottom); at = Math.max(at, o.bottom + o.h); } wallSection(lo, hi, at, top); b.raw('buildings', wallKind, quad(f.at(lo, groundA), f.at(lo, base + .005), f.at(hi, base + .005), f.at(hi, groundC)), wallColor); }
     if (!f.shared) {
      b.beam('details', 'lime', f.at(0, top - .06, .025), f.at(f.length, top - .06, .025), .12, .13, '#ece7d8');
-     if (type !== 'open-remains') b.beam('details', 'lime', f.at(0, floor + .20, .04), f.at(f.length, floor + .20, .04), .36, .09, '#c9c5b6');
+     if (type !== 'open-remains'){
+      let start=0;
+      const base=end=>{if(end>start+.01)b.beam('details','lime',f.at(start,floor+.20,.04),f.at(end,floor+.20,.04),.36,.09,'#c9c5b6');};
+      for(const o of openings.filter(o=>o.type.includes('door')).sort((a,b)=>a.s-b.s)){
+       base(o.s-o.w/2-.057);start=o.s+o.w/2+.057;
+      }
+      base(f.length);
+     }
+     if(traditional&&isFront&&type==='gable'&&f.length>2.9){
+      boxOnFace(f,f.length/2,top-.11,.117,f.length,.088,.233,'lime','#e2dccb');
+      boxOnFace(f,f.length/2,top+.011,.172,f.length,.073,.345,'roof',r.roofColor||'#b77956');
+      const n=Math.max(2,Math.round(f.length/.54));
+      for(let j=0;j<n;j++)boxOnFace(f,(j+.5)*f.length/n,top-.186,.11,.08,.096,.245,'wood','#948269');
+     }
     }
     for (const o of openings) {
-     const color = o.type.includes('door') ? '#554b38' : o.type === 'school-window' ? '#526d62' : '#50615b';
+     const color = o.type.includes('door') ? traditional?.wood||'#554b38' : o.type === 'school-window' ? '#526d62' : '#50615b';
      boxOnFace(f, o.s, o.bottom + o.h / 2, -.10, o.w, o.h, .055, o.type.includes('door') ? 'wood' : 'glass', color);
      // Lime reveals make the openings actual recesses instead of printed rectangles.
      for (const sign of [-1, 1]) boxOnFace(f, o.s + sign * (o.w / 2 + .065), o.bottom + o.h / 2, -.015, .13, o.h + .12, .24, 'lime', '#efeadd');
      boxOnFace(f, o.s, o.bottom + o.h + .065, .025, o.w + .26, .13, .24, 'lime', '#efeadd');
      if (!o.type.includes('door')) { boxOnFace(f, o.s, o.bottom - .04, .07, o.w + .27, .11, .30, 'lime', '#d7d2c4'); boxOnFace(f, o.s, o.bottom + o.h / 2, -.054, .035, o.h, .04, 'wood', '#aaa28b'); }
      else { boxOnFace(f, o.s, o.bottom + o.h / 2, -.06, .034, o.h, .04, 'wood', '#8b775a'); for (let y = .35; y < o.h; y += .58) boxOnFace(f, o.s, o.bottom + y, -.05, o.w - .10, .035, .025, 'wood', '#76634b'); }
+     if(traditional)traditionalOpening(boxOnFace,traditional,f,o,openings.indexOf(o));
      qa.facadeOpenings.push({ buildingId: r.id, edgeIndex: f.i, width: o.w, height: o.h, type: o.type, source: r.facadeSource || 'typological-interpretation' });
     }
     if (r.facadeMode === 'old-school' && isFront) {

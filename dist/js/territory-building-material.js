@@ -72,10 +72,10 @@ export function architectureScans(){
   return loadedScans={...slots,uArchReady:ready};
 }
 
-export function architecturalMaterial(night,photography){
+export function architecturalMaterial(night,photography,atlasFrame=null){
   const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,side:T.DoubleSide});
   mat.defines={USE_UV:''};
-  mat.customProgramCacheKey=()=>'territorial-architecture-realism-45';
+  mat.customProgramCacheKey=()=>atlasFrame?'atlas-regional-architecture-1':'territorial-architecture-realism-45';
   mat.onBeforeCompile=s=>{
     Object.assign(s.uniforms,architectureScans(),{uNight:night,uFacadeWetness:realismUniforms.wetness});
     const varyings=`
@@ -205,7 +205,7 @@ export function architecturalMaterial(night,photography){
           diffuseColor.rgb*=1.-archDetail*(.20*base+.12*(1.-smoothstep(.0,.13,abs(eave-.24))));
           diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.86+vec3(.125),coping*archDetail*.88);
           float fabricClass=floor(vArchData.y+.5),family=mod(fabricClass,6.);
-          if(fabricClass>=0.&&fabricClass<12.&&family<2.5&&localHeight<.8){
+          if(fabricClass>=0.&&(fabricClass<12.||fabricClass>=18.)&&family<2.5&&localHeight<.8){
             vec2 sx,sy;
             vec2 plinthUV=surfaceUV(vArchMetric*1.45,3.,sx,sy);
             vec3 stone=textureGrad(uArchSurface,plinthUV,sx,sy).rgb*vec3(.79,.73,.63);
@@ -222,11 +222,11 @@ export function architecturalMaterial(night,photography){
           }
           if(fabricClass>=0.&&bay.y>=0.){
             vec2 floorBay=floor(bay),f=fract(bay),style=vec2(family,mod(floor(vArchData.z+.5),1024.));
-            bool yard=fabricClass>=12.;
+            bool yard=fabricClass>=12.&&fabricClass<18.;
             float col=mod(floorBay.x+style.y,4.);
             bool balcony=!yard&&(col<.5 || (mod(style.y,3.)<.5&&col<1.5) ||
                          (floorBay.y==1.&&mod(style.y,5.)<.5&&mod(floorBay.x+style.y,2.)<.5));
-            float variant=floorBay.y<1.?(fabricClass<6.?2.:3.):(balcony?0.:1.);
+            float variant=floorBay.y<1.?(fabricClass<6.?2.:fabricClass>=18.?1.:3.):(balcony?0.:1.);
             // Court openings are narrower and fitted above the working plinth.
             if(yard){
               f.x=(f.x-.5)*1.48+.5;
@@ -326,9 +326,9 @@ export function architecturalMaterial(night,photography){
       totalEmissiveRadiance+=glassAmt*(1.-uNight)*vec3(.016,.032,.045)*(1.+1.8*sky);
       totalEmissiveRadiance+=litWindow*uNight*vec3(.86,.48,.22);`);
     const isRoof='abs(vArchData.y+2.)<.1 && vArchData.x>=3.9 && vArchData.x<=6.1';
-    broadRoofPhoto(s,photography,'vArchXZ',isRoof);
-    addRoofPhotography(s,'vArchXZ',isRoof+' ? 0.84 : 0.0');
-    urbanLighting(s,true);
+    if(!atlasFrame)broadRoofPhoto(s,photography,'vArchXZ',isRoof);
+    addRoofPhotography(s,atlasFrame?'vUrbanPoint.xz':'vArchXZ',isRoof+' ? 0.84 : 0.0');
+    urbanLighting(s,true,atlasFrame);
   };
   return registerUrbanMaterial(mat,'architecture',{night,photography});
 }

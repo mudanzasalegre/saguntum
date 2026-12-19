@@ -11,22 +11,29 @@ export async function readAtlasDocument(name) {
   return decodeAtlasPayload(response);
 }
 export async function decodeAtlasPayload(response) {
+  const decoded=await unpackAtlasResource(response);
+  return decoded.json();
+}
+export async function unpackAtlasResource(response) {
   const bytes=new Uint8Array(await response.arrayBuffer());
   if(bytes[0]!==0x1f || bytes[1]!==0x8b){
     // Some hosts transparently remove Content-Encoding before handing bytes to fetch.
-    return new Response(bytes).json();
+    return new Response(bytes);
   }
   if(typeof DecompressionStream==='function' && typeof ReadableStream==='function'){
     try{
       // Do not call Blob.stream() in workers: some WebKit versions expose it but reject the read.
       const source=new ReadableStream({start(controller){controller.enqueue(bytes);controller.close();}});
-      return await new Response(source.pipeThrough(new DecompressionStream('gzip'))).json();
+      // Consume in this try block. A broken streaming decoder can reject
+      // after construction, including on mobile WebKit.
+      const buffer=await new Response(source.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      return new Response(buffer);
     }catch{
       // A stream decoder may exist and still fail at read time. Retry once using our local
       // CRC-validating decoder and these same bytes; malformed payloads must still reject.
     }
   }
   const {ungzip}=await import('../assets/vendor/pako-inflate-1.0.11.js');
-  return JSON.parse(new TextDecoder().decode(ungzip(bytes)));
+  return new Response(ungzip(bytes));
 }
 

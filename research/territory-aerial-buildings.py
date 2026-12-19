@@ -27,7 +27,7 @@ if sectors:
         if not (out/(name+'.bin')).exists(): parser.error('Incremental output needs the four existing aerial packages.')
 previous={b['id'] for b in json.loads((root/'overview.json').read_bytes())['buildings']}
 # The facade family in the aerial LOD uses the same cadastral usage and era
-# as its streamed street-level counterpart. Only Sagunto receives these fields.
+# as its streamed street-level counterpart across all four packages.
 fabric={}
 def profiles_for(sector):
     x,z=map(int,sector.split('_'))
@@ -64,10 +64,12 @@ for members in groups.values():
         else: package='municipio'
         if args.only_package and package!=args.only_package:
             continue
-        min_area,secondary_area=(8,35) if package=='sagunto' else (14,75)
-        # A small upper storey or tower can still define a skyline. Retain
-        # slender parts with measured height, within the historical core package.
-        tall_part = package=='sagunto' and b.get('heightSource')=='lidar' and (area>=12 and b['height']>=9 or area>=16 and b['height']>=5.4)
+        min_area,secondary_area=(8,35) if package in ('sagunto','puerto') else (12,55)
+        # A small upper storey can define a skyline. Do not lose measured
+        # towers, pitched roofs or rooftop structures outside the old town.
+        profile=profiles_for(sector).get(b['id'])
+        tall_part = bool(profile and profile[3]) or (b.get('heightSource')=='lidar' and
+                     (area>=12 and b['height']>=9 or area>=16 and b['height']>=5.4))
         if b['id'] not in previous and not tall_part and (area<min_area or area<secondary_area and b['id']!=largest):
             continue
         simple=geom.simplify(.45 if package=='sagunto' else .65,preserve_topology=True)
@@ -98,8 +100,7 @@ for members in groups.values():
         record=[b['id'].removeprefix('cat-') if b['id'].startswith('cat-') else ':'+b['id'],
              round(b['height']*10),int(color[1:],16) if color else -1,
              1 if use=='industrial' else 2 if use=='agriculture' else 0,loops]
-        if is_sagunto:
-            profile=profiles_for(sector).get(b['id'])
+        if profile:
             # Save the broad epoch boundaries used by buildingStyle, never an
             # invented date. Four common integers compress across the package.
             year=profile[4] if profile and len(profile)>4 else None
@@ -128,8 +129,10 @@ for name in (('municipio','puerto','sagunto','skyline') if sectors else sorted(p
         updated.update(collection)
         if updated==baseline: continue
         collection=updated
-    data=gzip.compress(json.dumps(collection,separators=(',',':')).encode(),compresslevel=9,mtime=0)
     path=out/(name+'.bin')
+    if path.exists() and json.loads(gzip.decompress(path.read_bytes()))==collection:
+        continue
+    data=gzip.compress(json.dumps(collection,separators=(',',':')).encode(),compresslevel=9,mtime=0)
     pending=path.with_suffix('.tmp')
     pending.write_bytes(data)
     pending.replace(path)
