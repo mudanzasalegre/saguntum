@@ -1,0 +1,70 @@
+{
+  "baseRev": "a22a7c8576a320b436c7573ad4d0ac6916f2079d",
+  "real": true,
+  "nativeUnchanged": 25,
+  "workerUnchanged": 114,
+  "nativeFindings": {
+    "count": 585,
+    "individual": [
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65
+    ],
+    "gaps": 40,
+    "pre": 0,
+    "min": 0,
+    "max": 0,
+    "baseRange": [
+      5.013166226687808,
+      5.034999847412109
+    ],
+    "triangles": 57,
+    "windingConsistent": true,
+    "paintedArea": 13.422375202178955,
+    "areaErrorM2": 0.0008463859558105469,
+    "preserved": 2781,
+    "old": 2795,
+    "new": 2958
+  },
+  "workerFindings": {
+    "count": 585,
+    "individual": [
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65
+    ],
+    "gaps": 40,
+    "pre": 0,
+    "min": 0,
+    "max": 0,
+    "baseRange": [
+      4.990210406673394,
+      5.029765549811826
+    ],
+    "triangles": 57,
+    "windingConsistent": true,
+    "paintedArea": 13.422375202178955,
+    "areaErrorM2": 0.0008463859558105469,
+    "preserved": 2781,
+    "old": 2795,
+    "new": 2958
+  },
+  "workerCountA": 141,
+  "workerCountB": 141,
+  "workerWalkBarrierFloatsA": 21852,
+  "workerWalkBarrierFloatsB": 21852,
+  "exactFlatGeometryChecked": false,
+  "routeAndCollisionUnchanged": true
+}
