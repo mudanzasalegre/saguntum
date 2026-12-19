@@ -3,6 +3,7 @@ import * as T from 'three';
 import {SectorStream} from './territory-stream.js';
 import {resource,networkBase} from './territory-ground.js';
 import {streetMaterial,streetGeometry,streetAreas} from './territory-street-surfaces.js';
+import {clipSectorPaving} from './sector-streets-cut.js';
 import {createTheatreRigolaEra,theatreRigolaMesh} from './theatre-road-rigola.js';
 import {createPalmeraPavement} from './sagunto-sector21-palmera-pavement.js';
 import {loadStreetFronts} from './territory-street-fronts.js';
@@ -60,13 +61,14 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     // Keep the coarse routes at territorial distance; at visit detail the
     // corresponding Castle mesh already provides these exact surfaces.
     const westGravel=/^[23]_-1$/.test(sector.id)?{indices:new Set()}:null;
-    draw(streetGeometry(main,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers,null,westGravel),rg);
+    const base=streetGeometry(main,heightAt,fronts,palmeraTriangles,rigolaTriangles,pavers,null,westGravel);
+    draw(clipSectorPaving(base,sector.bounds,heightAt),rg);
     const westDuplicates=westGravel?.geometry&&draw(westGravel.geometry,rg);
     if(westDuplicates){
       westDuplicates.name='Castillo · senderos territoriales de reserva';
       westDuplicates.visible=!hasDetailedCastleWalks();
     }
-    draw(streetAreas(data.areas||[],heightAt),vg);
+    draw(clipSectorPaving(streetAreas(data.areas||[],heightAt),sector.bounds,heightAt),vg);
     let shelfMesh=null,pathContact=null;
     const setShelf=contact=>{
       if(!shelf.length||(shelfMesh&&contact===pathContact))return;

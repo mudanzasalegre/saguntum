@@ -102,6 +102,9 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
     const hip=b.id===riberaFarm&&!observedProfile&&rings.length===1;
     const eaves=hip?roof-Math.min(1.37,(roof-ground.at(-1))*.21):palmera||terrace?stockRoof:!observedProfile&&pitched?roof-pitched.rise:roof,outerEdges=[],edgeKinds=[];
     const wallHeight=eaves-floor,storeys=Math.max(1,Math.round(wallHeight/style.storey));
+    // On a gable the roof rises above the last complete storey. Repeating
+    // the facade shader up to the ridge paints a partial extra window.
+    const lintel=palmera||terrace?stockRoof:pitched&&!observedProfile&&!hip&&!measuredSection?eaves:Infinity;
     style.storey=wallHeight/storeys;
     let axis=[1,0],longest=0;
     for(let i=0;i<outer.length;i++){
@@ -269,7 +272,7 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
           const corner=(v,y,t,upper=false)=>vertex(v[0],y,v[1],t*bays,(y-floor)/style.storey,t*len,y-floor,
             wall,surface,upper?-1:family,facadeCode,y0+1.2-floor,(y1-y0)/bays);
           const capAt=cover.wallAt?.(point((lo+hi)*.5))??cover.at;
-          const wallTop=v=>palmera||terrace?Math.min(stockRoof,capAt(v)):capAt(v);
+          const wallTop=v=>Math.min(lintel,capAt(v));
           const quad=(corners,reveal)=>{
             const off=positions.length/3;
             const jamb=reveal&&corners.every(([t])=>t===corners[0][0]);
@@ -293,13 +296,14 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
             if((area>0)===(ri===0))indices.push(start,start+2,start+1,start,start+3,start+2);
             else indices.push(start,start+1,start+2,start,start+2,start+3);
           }
-          if((palmera||terrace)&&Math.max(capAt(p)-wallTop(p),capAt(q)-wallTop(q))>.001){
+          if(lintel!==Infinity&&Math.max(capAt(p),capAt(q))>lintel+.001){
             // Neutral upper wall above the existing procedural bays: do not infer new floors or openings.
             const cap=positions.length/3;
             corner(p,wallTop(p),lo,true);corner(q,wallTop(q),hi,true);
             corner(q,capAt(q),hi,true);corner(p,capAt(p),lo,true);
-            if((area>0)===(ri===0))indices.push(cap,cap+2,cap+1,cap,cap+3,cap+2);
-            else indices.push(cap,cap+1,cap+2,cap,cap+2,cap+3);
+            const reverse=(area>0)===(ri===0);
+            if(capAt(q)>lintel)indices.push(cap,cap+(reverse?2:1),cap+(reverse?1:2));
+            if(capAt(p)>lintel)indices.push(cap,cap+(reverse?3:2),cap+(reverse?2:3));
           }
           if((cover.rim||cover.keepRimAt?.(point((lo+hi)*.5)))&&(kind!=='s'||dormida)){
             const thickness=.16,innerP=[p[0]-nx*thickness,p[1]-nz*thickness],innerQ=[q[0]-nx*thickness,q[1]-nz*thickness];

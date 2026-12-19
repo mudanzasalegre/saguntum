@@ -81,6 +81,11 @@ def study(roads, bounds, way_ids, width, car):
     def buffered(i,pad=0):
         return union_all([way[0].buffer(way[i]+pad, cap_style=2, join_style=2) for way in ways])
     limits = buffered(1).intersection(footprint)
+    if 77448228 in way_ids:
+        # The corner of the cross street leaves a triangular gap between
+        # the two OSM buffers and the recessed south frontage of Carrer Major.
+        # Extend only to the adjoining plot. The same wall cut applies below.
+        limits = limits.union(box(3643.84, -674.13, 3648.84, -671.57))
     polygons = []
     for i in range(bounds[0]//500-1, bounds[2]//500+2):
         for j in range(bounds[1]//500-1, bounds[3]//500+2):

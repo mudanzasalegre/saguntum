@@ -46,6 +46,7 @@ python research/regional-buildings/sectors.py
 python research/regional-buildings/overlap.py
 python research/regional-buildings/dormida.py
 python research/regional-buildings/streets.py
+python research/regional-buildings/street-union.py
 python research/regional-buildings/sheets.py
 python research/territory-aerial-buildings.py
 ```
@@ -55,6 +56,8 @@ La primera orden se puede omitir si se conserva el inventario de ajustes incluid
 La malla del castillo para la vista general se genera por separado con Playwright, Chromium y meshoptimizer 0.25.0. Con el servidor local de abajo activo, ejecuta `node research/regional-buildings/bake-castle.mjs http://127.0.0.1:8000/` cuando cambie la geometría del castillo. El script toma como entrada el propio modelo del Atlas.
 
 ## Verificación
+
+El recorte de las calzadas combina los nueve planos de calles y el de Ciudad Dormida. Tras modificar cualquiera de ellos, `street-union.py` requiere Shapely 2.1 o posterior y Node.js para leer ambas series. Conserva los patios y las parcelas excluidas. `node research/test-street-coverage.mjs` comprueba la continuidad de Carrer Major, el recorte de siete teselas de la red, la integridad de las rutas y la ausencia de huecos cortados sobre el alero de los tejados a dos aguas.
 
 Las pruebas de datos y de mallas usan Node 22.15 o posterior y Three.js incluido en el repositorio. Comprueban la relación de las máscaras con todos los contornos, la coherencia de los perfiles, los accesos, la ausencia de duplicados en la extensión municipal, las rutas y los encuadres. También ejercitan la lectura gzip sin descompresión nativa, 22 portales de Ciudad Dormida y nueve patios del carrer de la Gola.
 
