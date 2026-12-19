@@ -21,12 +21,17 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
 
 // Only existing mapped paths that cross the small Tres Castellets shelf.
  const shelfPathIds=new Set(['523551304:15','1419384294:1','1419384294:2','1419384295:0','1419384295:1','1419384296:0']);
- export function createNetwork({scene,index,heightAt,heritage,mobile=false,getPathContact}){
+ export function createNetwork({scene,index,heightAt,heritage,mobile=false,getPathContact,deferStreetMaterial=false}){
   const root=new T.Group(),streets=new T.Group(),green=new T.Group(),life=new T.Group();
   root.add(streets,green,life);scene.add(root);
-  const surface=streetMaterial(),propsReady=streetFurniture(),dummy=new T.Object3D();
+  let surface=deferStreetMaterial?null:streetMaterial();
+  const propsReady=streetFurniture(),dummy=new T.Object3D();
   const localLights=territoryStreetLights(scene,{compact:mobile});
-  heritage?.maskRoadMaterial(surface);
+  if(surface)heritage?.maskRoadMaterial(surface);
+  function prepareStreetMaterial(){
+    if(!surface){surface=streetMaterial();heritage?.maskRoadMaterial(surface);}
+    return surface;
+  }
   dummy.rotation.order='YXZ';
   let props=null,night=0;
   propsReady.then(result=>{props=result;props.setNight(night);}).catch(error=>console.warn('Mobiliario',error));
@@ -37,6 +42,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
   let shadowRevision=0;
   const rigolaEra=createTheatreRigolaEra(),castellSurfaces=new Set();
   const stream=new SectorStream(index.tiles,async sector=>{
+    const surface=prepareStreetMaterial();
     const [data,prepared,fronts]=await Promise.all([resource(networkBase+sector.url),propsReady.catch(()=>null),loadStreetFronts(sector)]);
     const rg=new T.Group(),vg=new T.Group(),solids=new MetricGrid(12),decks=new MetricGrid(16),publicWays=new MetricGrid(48),lamps=[];
     const draw=(geometry,parent)=>{
@@ -241,7 +247,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     object.count=count;object.instanceMatrix.needsUpdate=true;if(!car)stride.needsUpdate=true;
   }
 
-  return {streets,green,stream,lightStats:localLights.stats,setTheatreRoadEra(historical){rigolaEra.setHistorical(historical);for(const mesh of castellSurfaces)setCastellPavingEra(mesh,historical);},get shadowRevision(){return shadowRevision;},get traffic(){return {cars:cars.count,people:walkers.count};},
+  return {streets,green,stream,prepareStreetMaterial,lightStats:localLights.stats,setTheatreRoadEra(historical){rigolaEra.setHistorical(historical);for(const mesh of castellSurfaces)setCastellPavingEra(mesh,historical);},get shadowRevision(){return shadowRevision;},get traffic(){return {cars:cars.count,people:walkers.count};},
     update(x,z,alt,budget,flags,hint=null){
       observer=[x,z];
       stream.update(x,z,alt>1800?0:[620,1050,1500][budget],alt>1800?0:[6,12,20][budget],hint);graph(x,z);

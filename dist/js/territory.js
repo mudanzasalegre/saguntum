@@ -549,6 +549,7 @@ export async function openSimulator({atlasMode=false}={}){
     if(activeStop)refreshRelatedLinks(); // Use the stop currently on screen, not the initial URL.
   });
   function select(p,move=true,stopId=null){
+    network?.prepareStreetMaterial();
     if(move)tourPanel?.close('selection',false);
     const previous=selected;clear(false);panel(null,false);map.close();
     activeStop=p.guide?.stops.find(s=>s.id===stopId)||null;
@@ -704,7 +705,12 @@ export async function openSimulator({atlasMode=false}={}){
   const [ground,heritageResult]=await Promise.all([buildGround(scene,grids,underSea,renderer),createHeritage({scene,renderer,project,heightAt,grids,mobile,onError:error=>{
     if(native&&error.cause?.name==='BackendCompatibilityError')failRender(error.message);else console.warn(error);
   },onChange:()=>{buildings?.changed();canopy?.changed();updateSantaSectionControls();if(renderer)renderer.shadowMap.needsUpdate=true;}})]);
-  heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact});
+  // A fresh wide panorama cannot display a network tile in its first draw.
+  // Keep the eager path for a visit, a session restore or the native backend.
+  let warmStreetAfterFirstDraw=!native&&readVisit()===null&&
+    (atlasMode?['','#atlas','#overview'].includes(location.hash):location.hash==='#simulador');
+  heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});
+  network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact,deferStreetMaterial:warmStreetAfterFirstDraw});
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
   network.streets.add(createCristReiLinks({T,project,heightAt:ground.grade,overlayOpacity:.46}));
   network.streets.add(createHospitalPaving({T,projectUtm:(x,z)=>({x,z}),heightAt:ground.grade}));
@@ -1006,6 +1012,10 @@ export async function openSimulator({atlasMode=false}={}){
     }catch(error){console.error('Render territorial',error);failRender(error.message);return;}
     finally{gpuTimer.end();}
     markRendered();if(ms>0)samples.push(ms);
+    if(warmStreetAfterFirstDraw){
+      warmStreetAfterFirstDraw=false;
+      try{network.prepareStreetMaterial();}catch(error){failRender(error.message);return;}
+    }
     if(now-prevStats>900){
       const sorted=samples.sort((a,b)=>a-b),median=sorted[Math.floor(sorted.length/2)]||16;
       const pending=buildings.stream.pending.size+network.stream.pending.size+Number(heritage.stats.loading)+Number(buildings.fabricStats.loading);
