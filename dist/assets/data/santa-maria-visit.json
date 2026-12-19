@@ -949,10 +949,18 @@
             "sm-interior-gomez-2023"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "Según Cabrera (p. 643), el púlpito de madera se hizo tras la Guerra Civil sobre un pie de mármol anterior. Se distingue al fondo, del lado del Evangelio, en la fotografía de 2011.",
+          "sourceIds": [
+            "sm-cabrera-1987",
+            "sm-interior-photo-east"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Busca el pasillo central, las dos filas de pilares octogonales y los arcos que dejan pasar la vista a las naves laterales. Puedes abrir Corte para estudiar después la planta. Mira cómo cambia el ritmo del suelo entre el damero y el borde oscuro.",
-      "modelNote": "La vista conserva las cubiertas. El mobiliario sólo proporciona escala y deja libres los pasillos; su cantidad y disposición son esquemáticas. Las alturas secundarias y las posiciones de observación no son un levantamiento métrico. El damero recrea el contraste fotografiado en 2023. Su escala y el límite de la banda son aproximados; no se modifican el suelo, las cotas ni los pasos.",
+      "modelNote": "La vista conserva las cubiertas. El mobiliario sólo proporciona escala y deja libres los pasillos; su cantidad y disposición son esquemáticas. Las alturas secundarias y las posiciones de observación no son un levantamiento métrico. El damero recrea el contraste fotografiado en 2023. Su escala y el límite de la banda son aproximados; no se modifican el suelo, las cotas ni los pasos. El púlpito está documentado en las fotografías, pero aún no se representa en la maqueta.",
       "sourceIds": [
         "sm-zaragoza-2000",
         "sm-cabrera-1987",
@@ -991,7 +999,7 @@
             "dateLabel": "31 de agosto de 2011",
             "author": "Joanbanjo",
             "alt": "Nave central de Santa María mirando hacia el altar, con arcos, columnas y una hilera de bancos a cada lado.",
-            "caption": "Desde el eje de la nave se distinguen los pilares octogonales y el altar adelantado ante los ventanales.",
+            "caption": "Desde el eje de la nave se distinguen los pilares octogonales y el altar adelantado. A la izquierda, junto al arranque de la cabecera, se ve el púlpito de madera y la baranda de su escalerilla.",
             "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_santa_Maria_de_Sagunt%2C_vista_cap_a_l%27altar.JPG",
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -1014,9 +1022,9 @@
         ],
         "archiveLinks": [
           {
-            "label": "Ver las naves y el retablo actual",
+            "label": "Ver las naves, el retablo actual y el púlpito",
             "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
-            "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+            "note": "En «Nave central hacia nave del Evangelio», la foto 264 (18 de abril de 2024, EXIF) muestra el púlpito a la derecha del encuadre, junto al apoyo del lado del Evangelio y a un lado del altar. No fija la huella ni las medidas de la pieza."
           },
           {
             "label": "Girar el panorama interior de Santa María, noviembre de 2023",
@@ -2429,7 +2437,7 @@
       "type": "fotografía original del autor",
       "year": 2011,
       "locator": "31 de agosto de 2011; pilares, arcos laterales, revestimiento del ábside y tres ventanales",
-      "note": "Evidencia visual fechada. Se usa para la organización arquitectónica, sin afirmar que documente el inventario o estado exacto de 2026. Referencia bajo CC BY-SA 3.0; no se incorpora la fotografía a la app.",
+      "note": "Evidencia visual fechada. La parada Naves incluye una versión reducida en WebP, sin recorte y acreditada con CC BY-SA 3.0. No representa por sí sola el inventario o el estado exacto de 2026.",
       "accessed": "2026-11-26"
     },
     {
