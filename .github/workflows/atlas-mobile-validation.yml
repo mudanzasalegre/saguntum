@@ -6,6 +6,13 @@ on:
       - 'dist/**'
       - 'research/mobile-atlas/**'
       - 'research/test-regional-buildings.mjs'
+      - 'research/test-sant-miquel.mjs'
+      - 'research/test-town-overviews.mjs'
+      - 'research/test-territory-town-overviews.mjs'
+      - 'research/test-excavation-batch.mjs'
+      - 'research/test-phone-excavations.mjs'
+      - 'research/test-visible-programs.mjs'
+      - 'research/test-castle-material-batch.mjs'
       - 'research/regional-buildings/**'
       - '.github/workflows/atlas-mobile-validation.yml'
   workflow_dispatch:
@@ -27,6 +34,13 @@ jobs:
           node research/mobile-atlas/validate-v56.mjs
           node research/mobile-atlas/validate-session.mjs
           node research/test-regional-buildings.mjs
+          node research/test-sant-miquel.mjs
+          node research/test-town-overviews.mjs
+          node research/test-territory-town-overviews.mjs
+          node research/test-excavation-batch.mjs
+          node research/test-phone-excavations.mjs
+          node research/test-visible-programs.mjs
+          node research/test-castle-material-batch.mjs
       - name: Verify deployable TAR size
         run: |
           tar -cf /tmp/saguntum-v56.tar -C dist .
