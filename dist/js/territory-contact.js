@@ -9,19 +9,19 @@ export function contactRenderer(renderer) {
   const stats={active:false,samples:0,estimatedTargetBytes:0,failed:false};
   const size=new T.Vector2();
   const uniforms={image:{value:null},depthMap:{value:null},clip:{value:new T.Vector2()},
-    projectionScale:{value:new T.Vector2()},strength:{value:.78}};
+    projectionScale:{value:new T.Vector2()},projectionOffset:{value:new T.Vector2()},strength:{value:.78}};
   const material=new T.ShaderMaterial({
     uniforms,depthTest:false,depthWrite:false,
     vertexShader:'varying vec2 vUv; void main(){vUv=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',
     fragmentShader:`
       uniform sampler2D image,depthMap;
-      uniform vec2 clip,projectionScale;
+      uniform vec2 clip,projectionScale,projectionOffset;
       uniform float strength;
       varying vec2 vUv;
       vec3 positionAt(vec2 uv){
         float depth=texture2D(depthMap,uv).r;
         float z=clip.x*clip.y/((clip.y-clip.x)*depth-clip.y);
-        return vec3((uv*2.-1.)*(-z)/projectionScale,z);
+        return vec3((uv*2.-1.+projectionOffset)*(-z)/projectionScale,z);
       }
       void main(){
         vec3 rgb=texture2D(image,vUv).rgb;
@@ -78,6 +78,7 @@ export function contactRenderer(renderer) {
     uniforms.image.value=target.texture;uniforms.depthMap.value=target.depthTexture;
     uniforms.clip.value.set(camera.near,camera.far);
     uniforms.projectionScale.value.set(camera.projectionMatrix.elements[0],camera.projectionMatrix.elements[5]);
+    uniforms.projectionOffset.value.set(camera.projectionMatrix.elements[8],camera.projectionMatrix.elements[9]);
     const previous=renderer.getRenderTarget();
     try{
       renderer.setRenderTarget(target);renderer.render(scene,camera);

@@ -66,7 +66,7 @@
   <div class="sim-map-foot"><span id="sim-grid"></span><button id="sim-extent">Ver municipio</button></div>
 </aside>
 <div id="sim-location" hidden>
-  <div><div class="sim-kicker" id="sim-zone"></div><h2 id="sim-title"></h2><p id="sim-era" hidden></p></div>
+  <div><div class="sim-kicker" id="sim-zone"></div><h2><button type="button" id="sim-title" aria-expanded="true" aria-controls="sim-guide sim-circo-presentation sim-visit-actions"></button></h2><p id="sim-era" hidden></p></div>
   <div id="sim-circo-presentation" class="sim-circo-modes" role="group" aria-label="Vista del circo" hidden><button id="sim-circo-current" aria-pressed="true">Puerta actual</button><button id="sim-circo-historical" aria-pressed="false">Circo completo</button></div>
   <div id="sim-guide" hidden>
     <label for="sim-stop" id="sim-stop-label">Paradas del Atlas</label>
@@ -77,7 +77,7 @@
     <p id="sim-santa-section-note" hidden>Corte didáctico: oculta la cubierta y parte del cerramiento; no abre una ruta a pie.</p>
     <details id="sim-stop-reading" hidden><summary>Sobre esta parada</summary><p id="sim-stop-note"></p></details>
   </div>
-  <div class="sim-visit-actions"><button id="sim-frame" hidden></button><button id="sim-refectorio-detail" type="button" aria-pressed="false" hidden>Ver el grabado de la jamba</button><a id="sim-visit">Visita patrimonial</a><button id="sim-history" hidden>Reconstrucción histórica</button></div><button id="sim-clear" aria-label="Cerrar lugar">×</button>
+  <div class="sim-visit-actions" id="sim-visit-actions"><button id="sim-frame" hidden></button><button id="sim-refectorio-detail" type="button" aria-pressed="false" hidden>Ver el grabado de la jamba</button><a id="sim-visit">Visita patrimonial</a><button id="sim-history" hidden>Reconstrucción histórica</button></div><button id="sim-clear" aria-label="Cerrar lugar">×</button>
 </div>
 <div class="sim-bottom">
   <div class="sim-nav" role="group" aria-label="Modo de cámara">

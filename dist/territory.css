@@ -72,6 +72,11 @@
 .sim-foot a {text-decoration:underline}.sim-foot #sim-status {margin-left:auto}
 #sim-location {left:clamp(14px,3.5vw,58px);bottom:116px;max-width:min(398px,83vw);padding:14px 40px 14px 17px}
 #sim-location.sim-theatre-panel-cleared{display:none}
+#sim-title{display:flex;align-items:center;gap:10px;padding:0;min-height:32px;text-align:left;line-height:1.07}
+#sim-title:after{content:"";flex:none;width:7px;height:7px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+#sim-title[aria-expanded=false]:after{transform:rotate(225deg) translateY(-2px)}
+#sim-location.folded>:not(:first-child):not(#sim-clear),#sim-location.folded #sim-era,#sim-location.folded #sim-zone{display:none!important}
+#sim-location.folded h2{margin:0}
 #sim-theatre-restore-panel:not([hidden]){position:absolute;z-index:3;left:14px;bottom:100px;min-height:44px;padding:8px 13px;background:var(--panel);color:var(--paper);border:1px solid #ced6bd80;border-radius:5px}
 #sim-theatre-restore-panel:focus-visible,#sim-theatre-clear-panel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-height:520px){#sim-theatre-restore-panel:not([hidden]){bottom:74px}}
@@ -121,6 +126,19 @@
 /* A long Theatre archive must scroll inside the mobile location panel. */
 @media(max-width:800px){
  #sim-location:has(#sim-theatre-presentation:not([hidden])){max-height:52vh;max-height:52dvh;overflow:auto;overscroll-behavior:contain}
+}
+/* Leave the focus of the visit visible above the reading pane. */
+@media(max-width:800px) and (orientation:portrait){
+ #sim-location,#sim-location:has(#sim-theatre-presentation:not([hidden])){
+   max-height:37vh;max-height:37dvh;overflow:auto;overscroll-behavior:contain
+ }
+ #sim-location h2{margin:0}
+ #sim-location .sim-visit-actions{gap:4px 10px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #sim-location:has(#sim-guide:not([hidden])){max-width:42vw;padding:8px 26px 8px 10px}
+ #sim-location .sim-stop-controls select{width:0}
+ #sim-location h2{font-size:19px}
 }
 @media(max-width:800px){.map-only .sim-map #sim-map{height:min(54dvh,450px)}}
 @media(max-width:420px){.sim-top{gap:8px}.sim-atlas{padding:6px}.sim-top h1{font-size:19px}#sim-brand .brand{font-size:14px;gap:5px}}

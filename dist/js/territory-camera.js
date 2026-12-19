@@ -217,5 +217,6 @@ export function createNavigation({camera,element,atlasKeysEnabled,heightAt,walki
     if(mode==='orbit'){if(atlasKeysEnabled)viewLook.restore(s.look,bounds);controls.update();viewLook.applyBank();}else {yaw=targetYaw=s.yaw||0;pitch=targetPitch=s.pitch||0;orientation();if(mode==='walk')motion.restore(s.walk);}return true;
   }
   return {controls,input,north,relocate,get speed(){return motion.speed;},get landing(){return mode==='walk'&&motion.landing;},setMode,flyTo,frame,panorama,tick,startTour,pauseTour:reason=>tour.pause(reason),resumeTour:()=>tour.resume(),stepTour:delta=>tour.step(delta),stopTour:stop,get tourState(){return tour.state;},snapshot,restore,get mode(){return mode;},get atVisitFrame(){return untouched;},leaveVisit(){if(visitPose){setVisitPose(false);targetLift=0;}},get touring(){return tour.active;},
+    get framing(){return !!tween;},
     focusPoint(){return mode==='orbit'?controls.target:camera.position;},get range(){return mode==='orbit'?camera.position.distanceTo(controls.target):Math.max(0,camera.position.y-heightAt(camera.position.x,camera.position.z));}};
 }

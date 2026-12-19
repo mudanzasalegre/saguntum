@@ -69,7 +69,7 @@ export function createSkyMaterial(uniforms){
 export function contactRenderer(renderer){
   const stats={active:false,samples:0,estimatedTargetBytes:0,failed:false};
   const size=new G.Vector2(),dimensions=uniform(new G.Vector2()),clip=uniform(new G.Vector2());
-  const projectionScale=uniform(new G.Vector2()),strength=uniform(.78);
+  const projectionScale=uniform(new G.Vector2()),projectionOffset=uniform(new G.Vector2()),strength=uniform(.78);
   let target=null,quad=null,lastUsed=-Infinity;
   function release(){
     quad?.material.dispose();target?.dispose();quad=null;target=null;stats.estimatedTargetBytes=0;
@@ -84,7 +84,7 @@ export function contactRenderer(renderer){
     const depthAt=uv=>textureLoad(target.depthTexture,clamp(floor(uv.mul(dimensions)),vec2(0),dimensions.sub(1))).r;
     function viewPosition(uv,depth){
       const z=clip.x.mul(clip.y).div(clip.y.sub(clip.x).mul(depth).sub(clip.y));
-      return vec3(vec2(uv.x.mul(2).sub(1),uv.y.mul(-2).add(1)).mul(z.negate()).div(projectionScale),z);
+      return vec3(vec2(uv.x.mul(2).sub(1),uv.y.mul(-2).add(1)).add(projectionOffset).mul(z.negate()).div(projectionScale),z);
     }
     const composed=Fn(()=>{
       const depth=depthAt(screenUV).toVar(),p=viewPosition(screenUV,depth).toVar();
@@ -122,6 +122,7 @@ export function contactRenderer(renderer){
       if(!target)allocate();else if(target.width!==size.x||target.height!==size.y)target.setSize(size.x,size.y);
       dimensions.value.copy(size);clip.value.set(camera.near,camera.far);
       projectionScale.value.set(camera.projectionMatrix.elements[0],camera.projectionMatrix.elements[5]);
+      projectionOffset.value.set(camera.projectionMatrix.elements[8],camera.projectionMatrix.elements[9]);
       strength.value=contactPlan({enabled:true,pixels:size.x*size.y,maxSamples:0,tier}).strength;
       renderer.setRenderTarget(target);renderer.render(scene,camera);
       renderer.setRenderTarget(previous);quad.render(renderer);

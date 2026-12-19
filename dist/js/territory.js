@@ -478,6 +478,13 @@ export async function openSimulator({atlasMode=false}={}){
     if(!sample){nav.flyTo(p.x,p.z,100);return;}
     const pose=placePose(p,sample);nav.frame(pose.target,pose.eye,pose.fov);
   }
+  function foldPlaceCard(folded){
+    $('location').classList.toggle('folded',folded);
+    $('title').setAttribute('aria-expanded',String(!folded));
+    $('title').title=folded?'Mostrar la ficha':'Plegar la ficha';
+    $('location').scrollTop=0;
+  }
+  $('title').onclick=()=>foldPlaceCard($('title').getAttribute('aria-expanded')==='true');
   function select(p,move=true,stopId=null){
     if(move)tourPanel?.close('selection',false);
     const previous=selected;clear(false);panel(null,false);map.close();
@@ -520,7 +527,7 @@ export async function openSimulator({atlasMode=false}={}){
       $('history').hidden=circus?wholeCircus:!p.historical||!!activeStop;$('history').textContent=circus?'Ver el circo completo':'Reconstrucción histórica';
       $('era').hidden=!['historical','cut'].includes(phase);
       $('era').textContent=phase==='historical'?'Reconstrucción histórica · '+(p.historical?.period||'Interpretación del Atlas'):'Sección de la visita';
-      $('location').hidden=false;updateSantaSectionControls();showTheatreControls();
+      $('location').hidden=false;foldPlaceCard(false);updateSantaSectionControls();showTheatreControls();
     }
     if(presentationReady)applyPresentation();update2D();
   }
@@ -784,6 +791,7 @@ export async function openSimulator({atlasMode=false}={}){
       if(veil>0)$('tour-transfer-label').textContent='Traslado a '+state.name;
       tourPanel?.update(active,state);
     }});
+  Object.defineProperty(status,'framing',{get:()=>nav.framing});
   tourPanel=guidedTourPanel({places,nav,
     makeStops:list=>list.map(p=>{
       const sample=frames[p.id]?.[innerWidth/innerHeight<.85?'portrait':'wide'];
@@ -851,9 +859,40 @@ export async function openSimulator({atlasMode=false}={}){
     $('markers').append(b);markerButtons.push({p,b});
   }
   let pinPlace=null,stopPins=[];
+  const placeCard=$('location'),miniMap=$('map-box'),toolBar=document.querySelector('.sim-tools'),modeBar=document.querySelector('.sim-bottom');
+  // Keep the surveyed eye, target and lens. A crop shift puts the target in
+  // the opening between controls, including when a long note is expanded.
+  function frameInOpening(card,tools,mapRect){
+    const w=innerWidth,h=innerHeight;
+    let dx=0,dy=0;
+    if(selected&&nav.mode==='orbit'&&!nav.touring&&card.width&&
+       !document.documentElement.classList.contains('sim-clean')){
+      if(card.right>w*.57&&card.top<h*.8){
+        dy=Math.round(Math.min(h*.19,Math.max(0,(h-tools.bottom-card.top)/2-8)));
+        if(mapRect.width&&mapRect.left>w*.5&&mapRect.bottom>h/2-dy-40){
+          dx=Math.round(Math.max(0,Math.min(w*.08,w*.73-mapRect.left)));
+        }
+      }else if(card.right>w*.29&&card.top<h*.66){
+        const right=mapRect.width&&mapRect.left>w/2&&mapRect.bottom>h*.38?mapRect.left:w;
+        dx=-Math.round(Math.min(w*.16,Math.max(0,(card.right+right-w)/2)));
+      }
+    }
+    const view=camera.view;
+    if(dx||dy){
+      if(!view?.enabled||view.fullWidth!==w||view.fullHeight!==h||view.offsetX!==dx||view.offsetY!==dy)
+        camera.setViewOffset(w,h,dx,dy,w,h);
+    }else if(view?.enabled)camera.clearViewOffset();
+  }
   function markers(range){
     const used=[];
-    const enclosed=activeStop&&nav.atVisitFrame&&(heritage.stats.visit?.interior||heritage.stats.visit?.section||heritage.stats.visit?.inspection);
+    const card=placeCard.getBoundingClientRect(),tools=toolBar.getBoundingClientRect(),mapRect=miniMap.getBoundingClientRect();
+    frameInOpening(card,tools,mapRect);
+    const panels=[card,tools,mapRect,modeBar.getBoundingClientRect()].filter(r=>r.width&&r.height);
+    const covered=(x,y,r)=>panels.some(box=>x+r>box.left-5&&x-r<box.right+5&&y+10>box.top&&y-32<box.bottom);
+    const framed=activeStop&&nav.atVisitFrame;
+    const focus=nav.focusPoint();
+    const focused=selected&&nav.mode==='orbit'&&(nav.atVisitFrame||
+      (range<450&&Math.hypot(focus.x-selected.x,focus.z-selected.z)<Math.min(125,range*.8)));
     if(pinPlace!==selected){
       for(const {b} of stopPins)b.remove();
       pinPlace=selected;
@@ -863,21 +902,25 @@ export async function openSimulator({atlasMode=false}={}){
         b.onclick=()=>chooseStop(s.id);$('markers').append(b);return {s,b};
       });
     }
-    for(const {s,b} of stopPins){
+    // Test the chosen stop first even if another stop shares its doorway.
+    const order=activeStop?[...stopPins].sort((a,b)=>Math.abs(a.s.number-activeStop.number)-Math.abs(b.s.number-activeStop.number)):stopPins;
+    for(const {s,b} of order){
       b.hidden=true;b.setAttribute('aria-current',String(s===activeStop));
+      if(framed||used.length>=(mobile?2:4))continue;
       if(!flags.labels||!flags.heritage||theatreEra==='historical'||range<45||range>1800||nav.mode!=='orbit')continue;
       const v=new T.Vector3(s.x,heightAt(s.x,s.z)+1.8,s.z).project(camera);
       const x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2;
-      if(v.z<0||v.z>1||x<22||x>innerWidth-22||y<90||y>innerHeight-85||used.some(pt=>Math.hypot(pt[0]-x,pt[1]-y)<38))continue;
+      if(v.z<0||v.z>1||x<22||x>innerWidth-22||y<90||y>innerHeight-85||covered(x,y,15)||used.some(pt=>Math.hypot(pt[0]-x,pt[1]-y)<(mobile?62:54)))continue;
       b.hidden=false;b.style.left=x+'px';b.style.top=y+'px';used.push([x,y]);
     }
     for(const {p,b} of markerButtons){
-      if(enclosed||p===selected||(range>1550)!==!!p.zone||!flags.labels){b.hidden=true;continue;}
+      if(focused||p===selected||(range>1550)!==!!p.zone||!flags.labels){b.hidden=true;continue;}
       const v=new T.Vector3(p.x,heightAt(p.x,p.z)+(p.zone?80:14),p.z);
       if(!p.zone&&camera.position.distanceTo(v)>Math.max(520,range*1.8)){b.hidden=true;continue;}
       v.project(camera);const x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2;
       const blocked=used.some(pt=>Math.abs(pt[0]-x)<(mobile?90:155)&&Math.abs(pt[1]-y)<29);
-      b.hidden=v.z<0||v.z>1||x<38||x>innerWidth-38||y<84||y>innerHeight-96||blocked;
+      const half=p.zone?38:Math.max(38,p.name.length*3.3+12);
+      b.hidden=v.z<0||v.z>1||x<half||x>innerWidth-half||y<84||y>innerHeight-96||blocked||(!p.zone&&covered(x,y,half));
       if(!b.hidden){b.style.left=x+'px';b.style.top=y+'px';used.push([x,y]);}
     }
   }
