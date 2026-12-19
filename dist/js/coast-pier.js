@@ -165,6 +165,12 @@ function hopper(b,s,y,c,{historic=false,conveyor=true}={}){
   for(let j=0;j<18;j++){const u=(j+.55)/19;b.tube('steel',Q(u,-.58,.025),Q(u,.58,.025),.067,.85,8);}
   b.tube(k,Q(.979,-.73,.02),Q(.979,.73,.02),.155,1,16);
   b.box(k,...Q(.93,.45,.43),.36,.40,.48);b.box(k,...Q(.95,.58,.48),.17,.23,.26);
+  // Orange upright ties are visible between the rings in the two
+  // inauguration views. Add only the exterior profile to the current hopper.
+  if(!historic)for(const j of [2,4,6,8]){
+   const a=j*Math.PI/9,x=2.9+Math.cos(a)*.47,z=2.6+Math.sin(a)*.47;
+   b.beam(k,P(x,3,z),P(x,6.6,z),.023,.023);
+  }
  }
 }
 function palm(b,s,y,c,seed){const h=5.5+rand(seed)*1.8;b.cylinder('wood',s,y+h/2,c,.15,.25,h,.83,10);for(let j=0;j<Math.ceil(h/.27);j++)b.cylinder('wood',s,y+j*.27,c,.2,.22,.045,1.1,8);for(let i=0;i<11;i++){const a=i*TAU/11+.4*rand(seed),len=2.2+rand(seed+i)*1.0,dx=Math.cos(a),dz=Math.sin(a);const points=[[s,y+h,c],[s+dx*len*.48,y+h+.75,c+dz*len*.48],[s+dx*len,y+h-.3,c+dz*len]];for(let j=1;j<points.length;j++){b.beam('leaf',points[j-1],points[j],.1,.10,.9+rand(i)*.2);const p=points[j-1],q=points[j],nx=-dz*.42,nz=dx*.42;b.raw('leaf',[...p,q[0]+nx,q[1],q[2]+nz,...q,...p,...q,q[0]-nx,q[1],q[2]-nz],.9+rand(i)*.2);}}
