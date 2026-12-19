@@ -1,0 +1,7 @@
+# Santa María · una linterna vista desde el interior
+
+En la [galería de Rutas con Historia](https://www.rutasconhistoria.es/loc/iglesia-de-santa-maria-sagunto), la foto 10 muestra desde abajo el hueco circular, su moldura y tres vanos iluminados dentro del encuadre. No sirve para contar todos los vanos ni para saber cuál de los dos óvalos se fotografió. La foto 8 muestra un borde oval desde el suelo, pero no enlaza ambas vistas. La fecha de toma no está confirmada; se enlaza la galería original sin reproducir sus imágenes.
+
+La [transcripción de Cabrera](https://santamariasagunto.wordpress.com/historia/) describe la linterna del lado del Evangelio; [Serrano, Braçal 55 (2018), pp. 134–135](https://www.academia.edu/38386111/Un_enfoque_a_la_Iglesia_de_santa_Mar%C3%ADa_de_Sagunto_tesoro_arquitect%C3%B3nico_del_Murviedro) trata las cúpulas con linterna en los laterales próximos a los pies. En la maqueta, no en el edificio medido, los ejes de óvalo y tambor tienen separaciones de 2,39 m (Evangelio) y 2,07 m (Epístola). Una vista continua o una sección serviría para identificar el lado y comprobar la conexión. Abrir el paño ahora falsearía esa relación.
+
+Se añadió el enlace a la parada «Bóvedas y cabecera» sin cambiar la geometría, recorrido, época ni cámara. Pruebas en WebKit en plano: entrada directa a la parada en Atlas progresivo y Simulador, enlace visible, foto acreditada intacta (880 × 636), sin errores de aplicación ni de petición. No es una prueba en teléfono físico.
