@@ -156,6 +156,10 @@ function fotgesHide(b,f,h){
  fence(-halfW-2.44,-halfW);fence(halfW,halfW+1.83);
  f.box(b,'panel',-halfW-1.42,floor+.99,halfD+.085,.72,.56,.035,1);
  f.box(b,'wood',1.80,floor+.46,-halfD+.32,1.50,.095,.34,.80);
+ // Visible support below the existing seat (April 2026 doorway view).
+ // Its section and spacing are interpretative; do not extend to the hidden side.
+ for(const z of[-1.108,-.852])f.box(b,'woodDark',2.39,floor+.2075,z,.075,.415,.072,.85);
+ f.box(b,'woodDark',2.39,floor+.175,-.98,.062,.073,.260,.85);
 }
 function eraShelter(b,f,heightAt){
  // The rebuilding appears in the 2025 orthophoto and in a dated exterior

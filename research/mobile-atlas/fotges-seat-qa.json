@@ -1,0 +1,386 @@
+{
+  "atlas": {
+    "baseline": {
+      "tag": "atlas-base",
+      "preCapture": {
+        "native": true,
+        "carpentry": true,
+        "slots": 1,
+        "tri": 18880,
+        "hits": [
+          [
+            "Carpintería y detalles del humedal · wood",
+            2.5,
+            [
+              5378.94620375433,
+              3.1649352986181016,
+              4575.343993923566
+            ]
+          ],
+          [
+            "Carpintería y detalles del humedal · wood",
+            2.58,
+            [
+              5378.909050345382,
+              3.134208893433801,
+              4575.2754381669265
+            ]
+          ]
+        ]
+      },
+      "interior": {
+        "proof": {
+          "native": true,
+          "carpentry": true,
+          "slots": 1,
+          "tri": 18880,
+          "hits": [
+            [
+              "Carpintería y detalles del humedal · wood",
+              2.5,
+              [
+                5378.94620375433,
+                3.1649352986181016,
+                4575.343993923566
+              ]
+            ],
+            [
+              "Carpintería y detalles del humedal · wood",
+              2.58,
+              [
+                5378.909050345382,
+                3.134208893433801,
+                4575.2754381669265
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            5380.052883000003,
+            4.080175,
+            4577.386047
+          ],
+          "target": [
+            5379.085548000003,
+            3.280175,
+            4575.601113
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 44,
+          "targetLift": 0.39270855999990006,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 2,
+        "above": 1,
+        "triangles": 2099523,
+        "colors": 588,
+        "deviation": 48.378
+      },
+      "ok": true
+    },
+    "candidate": {
+      "tag": "atlas-test",
+      "preCapture": {
+        "native": true,
+        "carpentry": true,
+        "slots": 1,
+        "tri": 18916,
+        "hits": [
+          [
+            "Carpintería y detalles del humedal · woodDark",
+            2.26,
+            [
+              5379.05108713482,
+              3.2516753673553467,
+              4575.537525545879
+            ]
+          ],
+          [
+            "Carpintería y detalles del humedal · woodDark",
+            2.28,
+            [
+              5379.040135633445,
+              3.2426183177292054,
+              4575.517317751109
+            ]
+          ],
+          [
+            "Carpintería y detalles del humedal · woodDark",
+            2.33,
+            [
+              5379.021343418846,
+              3.22707688515547,
+              4575.482642211846
+            ]
+          ]
+        ]
+      },
+      "interior": {
+        "proof": {
+          "native": true,
+          "carpentry": true,
+          "slots": 1,
+          "tri": 18916,
+          "hits": [
+            [
+              "Carpintería y detalles del humedal · woodDark",
+              2.26,
+              [
+                5379.05108713482,
+                3.2516753673553467,
+                4575.537525545879
+              ]
+            ],
+            [
+              "Carpintería y detalles del humedal · woodDark",
+              2.28,
+              [
+                5379.040135633445,
+                3.2426183177292054,
+                4575.517317751109
+              ]
+            ],
+            [
+              "Carpintería y detalles del humedal · woodDark",
+              2.33,
+              [
+                5379.021343418846,
+                3.22707688515547,
+                4575.482642211846
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            5380.052883000002,
+            4.080175,
+            4577.386047
+          ],
+          "target": [
+            5379.085548000002,
+            3.280175,
+            4575.601113
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 44,
+          "targetLift": 0.3927085599999458,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 2,
+        "above": 1,
+        "triangles": 2098047,
+        "colors": 661,
+        "deviation": 47.843
+      },
+      "ok": true
+    },
+    "plan": {
+      "tag": "atlas-test-plano",
+      "ok": true
+    }
+  },
+  "sim": {
+    "baseline": {
+      "tag": "sim-base",
+      "preCapture": {
+        "native": true,
+        "carpentry": true,
+        "slots": 1,
+        "tri": 18880,
+        "hits": [
+          [
+            "Carpintería y detalles del humedal · wood",
+            2.5,
+            [
+              5378.94620375433,
+              3.1649352986181016,
+              4575.343993923566
+            ]
+          ],
+          [
+            "Carpintería y detalles del humedal · wood",
+            2.58,
+            [
+              5378.909050345382,
+              3.134208893433801,
+              4575.2754381669265
+            ]
+          ]
+        ]
+      },
+      "interior": {
+        "proof": {
+          "native": true,
+          "carpentry": true,
+          "slots": 1,
+          "tri": 18880,
+          "hits": [
+            [
+              "Carpintería y detalles del humedal · wood",
+              2.5,
+              [
+                5378.94620375433,
+                3.1649352986181016,
+                4575.343993923566
+              ]
+            ],
+            [
+              "Carpintería y detalles del humedal · wood",
+              2.58,
+              [
+                5378.909050345382,
+                3.134208893433801,
+                4575.2754381669265
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            5380.052883000002,
+            4.080175,
+            4577.386047
+          ],
+          "target": [
+            5379.085548000002,
+            3.280175,
+            4575.601113
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 44,
+          "targetLift": 0.3927085599999458,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 2,
+        "above": 1,
+        "triangles": 1590616,
+        "colors": 218,
+        "deviation": 40.903
+      },
+      "ok": true
+    },
+    "candidate": {
+      "tag": "sim-test",
+      "preCapture": {
+        "native": true,
+        "carpentry": true,
+        "slots": 1,
+        "tri": 18916,
+        "hits": [
+          [
+            "Carpintería y detalles del humedal · woodDark",
+            2.26,
+            [
+              5379.05108713482,
+              3.2516753673553467,
+              4575.537525545879
+            ]
+          ],
+          [
+            "Carpintería y detalles del humedal · woodDark",
+            2.28,
+            [
+              5379.040135633445,
+              3.2426183177292054,
+              4575.517317751109
+            ]
+          ],
+          [
+            "Carpintería y detalles del humedal · woodDark",
+            2.33,
+            [
+              5379.021343418846,
+              3.22707688515547,
+              4575.482642211846
+            ]
+          ]
+        ]
+      },
+      "interior": {
+        "proof": {
+          "native": true,
+          "carpentry": true,
+          "slots": 1,
+          "tri": 18916,
+          "hits": [
+            [
+              "Carpintería y detalles del humedal · woodDark",
+              2.26,
+              [
+                5379.05108713482,
+                3.2516753673553467,
+                4575.537525545879
+              ]
+            ],
+            [
+              "Carpintería y detalles del humedal · woodDark",
+              2.28,
+              [
+                5379.040135633445,
+                3.2426183177292054,
+                4575.517317751109
+              ]
+            ],
+            [
+              "Carpintería y detalles del humedal · woodDark",
+              2.33,
+              [
+                5379.021343418846,
+                3.22707688515547,
+                4575.482642211846
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            5380.052883000003,
+            4.080175,
+            4577.386047
+          ],
+          "target": [
+            5379.085548000003,
+            3.280175,
+            4575.601113
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 44,
+          "targetLift": 0.39270855999990006,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 2,
+        "above": 1,
+        "triangles": 1589968,
+        "colors": 321,
+        "deviation": 40.837
+      },
+      "ok": true
+    },
+    "plan": {
+      "tag": "sim-test-plano",
+      "ok": true
+    }
+  }
+}
