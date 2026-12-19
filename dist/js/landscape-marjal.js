@@ -66,6 +66,13 @@ function senillarTower(b,f,base,heightAt){
    beam([x,yy-.12,z],[x,yy+.98,z],.10);
   }
  }
+ // The upper side screen beside the stair is visible in the 2024 and 2026 photos.
+ // Leave the lower panel and the stair opening as documented; dimensions are interpretive.
+ const z0=-halfD+.03,z1=stairZ-halfStair-.060;
+ const band=(y0,y1,tint)=>f.box(b,'woodDark',halfW-.01,floor+(y0+y1)/2,(z0+z1)/2,.06,y1-y0,z1-z0,0,tint);
+ band(.965,1.31,.91);
+ band(1.63,1.94,.97);
+ f.box(b,'woodDark',halfW,(floor+.96+eaves-.04)/2,z1,.09,eaves-floor-1,.09,0,.86);
  f.box(b,'panel',-1.10,floor-.69,halfD+.10,.94,.68,.041,.88);
  f.box(b,'woodDark',-1.10,floor-.70,halfD+.07,1.01,.72,.035,.94);
  for(const z of[-halfD,halfD]){
