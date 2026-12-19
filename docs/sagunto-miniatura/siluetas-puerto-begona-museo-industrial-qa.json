@@ -1,0 +1,3160 @@
+{
+  "baseline": "4be5b4fc2cabd8576319db19bcc54707439c95cb",
+  "baselineDistTree": "3c8875beb1d9144f5a60f211771949612408e0bd",
+  "baselineFilesVerified": 2768,
+  "overlay": {
+    "path": "dist/js/territory-heritage-silhouettes.js",
+    "baseSha256": "12f19278bbf1414a0e65bf3bd827eafa8b99490f50e46bd5fa13f802aadcba05",
+    "candidateSha256": "f9bf542382aa7b05b2d86d8946204948c64a5a4d4252e2e867d43bec055dd0ee"
+  },
+  "geometryCPU": {
+    "requests": [],
+    "triangles": {
+      "begona": 584,
+      "museo-industrial": 170
+    },
+    "checks": {
+      "begona": {
+        "base": 5.178107591015055,
+        "eave": 17.573304623106516,
+        "ridge": 20.42805970593617,
+        "cross": 38.35310745239258,
+        "house": 18.947943472989706,
+        "parish": 9.328107833862305,
+        "belfryFree": 12,
+        "belfrySolid": 4
+      },
+      "museum": {
+        "base": 4.914691151604064,
+        "ridge": 18.114666987839506,
+        "slope1": 16.904636581139165,
+        "slope2": 16.90464323759158,
+        "annex": 8.364690780639648,
+        "northTowers": [
+          16.574691772460938,
+          16.574691772460938
+        ]
+      },
+      "cover": {
+        "cat-8338803YJ3983N_part1-0": {
+          "covered": 2838,
+          "total": 2994
+        },
+        "cat-8335601YJ3983S_part1-0": {
+          "covered": 1338,
+          "total": 1343
+        },
+        "cat-8335601YJ3983S_part2-0": {
+          "covered": 2667,
+          "total": 2667
+        }
+      }
+    },
+    "legacy": {
+      "horno": {
+        "n": 2,
+        "sha256": "6bac260da1c979b97cbec49b2941e2ab3b232e5e9e2a24a8864fa7e955cae293",
+        "rings": 1
+      },
+      "pantalan": {
+        "n": 1,
+        "sha256": "2a6dd677bca064bd50fa676550059339d6c825deee085f5c398bdd65cbf16a86",
+        "rings": 72
+      },
+      "castle": {
+        "n": 1,
+        "sha256": "9dab7c86c189c66689ba794dd0040f714dae2c0edb17d9b0d9803ab7664213fe",
+        "rings": 1111
+      }
+    },
+    "visualBytes": 7310,
+    "visualGzipBytes": 2409,
+    "control": {
+      "sameWalkSamples": 4375,
+      "visualIDsOnly": [
+        "cat-8335601YJ3983S_part1-0",
+        "cat-8335601YJ3983S_part2-0",
+        "cat-8338803YJ3983N_part1-0"
+      ],
+      "formerReservesIdentical": true
+    }
+  },
+  "webKit": {
+    "renderer": "WebGL2",
+    "viewportCSS": [
+      375,
+      664
+    ],
+    "pixelRatio": 3,
+    "checksWebGL": 20,
+    "checksPlan": 2,
+    "jsErrors": 0,
+    "httpErrors": 0,
+    "switchSamples": 87,
+    "fixturePhysicalSafari": false,
+    "rows": [
+      {
+        "id": "atlas-home-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [],
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "atlas-home-base-inicio.png",
+            "sha256": "e1a712d94aa1dbda44fb3955e9c2e248222b8be4701e7e1eca42a9c4755e043e"
+          }
+        }
+      },
+      {
+        "id": "atlas-begonaFar-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "pantalan"
+          ],
+          "range": 470,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8765,
+              162.00000000000006,
+              1710.0000000000005
+            ],
+            "target": [
+              8401,
+              15.48,
+              1451.0000000000005
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 10.5,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/begona-context.json",
+            "assets/data/begona-plan.json",
+            "js/begona-context.js",
+            "js/begona.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/begona-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "atlas-begonaFar-base-lejos.png",
+            "sha256": "2a4abc3486f0fea1e50bdf7e59327f6f38cf4a8466c7c3a1841f3acb45e404bf"
+          }
+        }
+      },
+      {
+        "id": "atlas-industrialFar-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "pantalan"
+          ],
+          "range": 405,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8718,
+              170.00000000000003,
+              1657
+            ],
+            "target": [
+              8359,
+              10.100000000000001,
+              1560
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 35,
+            "targetLift": 5.200000000000001,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/museo-industrial-context.json",
+            "assets/data/museo-industrial-plan.json",
+            "js/museo-industrial-context.js",
+            "js/museo-industrial.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-industrial-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "atlas-industrialFar-base-lejos.png",
+            "sha256": "fff05e798131f54d311e9509001588db0f6b6f3b471bdbc08bade2ec47c38b29"
+          }
+        }
+      },
+      {
+        "id": "atlas-begonaNear-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": "museo-industrial",
+          "stop": "museo-industrial-fachada",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "museo-industrial"
+          ],
+          "range": 98,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8478,
+              37,
+              1507
+            ],
+            "target": [
+              8400,
+              20,
+              1450
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 42,
+            "targetLift": 15,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/begona-context.json",
+            "assets/data/begona-plan.json",
+            "assets/data/museo-industrial-context.json",
+            "assets/data/museo-industrial-plan.json",
+            "js/begona-context.js",
+            "js/begona.js",
+            "js/museo-industrial-context.js",
+            "js/museo-industrial.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/begona-visit.json",
+            "assets/data/museo-industrial-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "nearLOD": {
+            "file": "atlas-begonaNear-base-retenida.png",
+            "sha256": "3731c80d9ec7cb08e12ee7428b77b47d108841b8b1b0d28d69c12ce4bc5f7ed0"
+          }
+        }
+      },
+      {
+        "id": "atlas-industrialNear-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": "begona",
+          "stop": "begona-fachada",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "begona"
+          ],
+          "range": 117,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8451,
+              65,
+              1611
+            ],
+            "target": [
+              8360,
+              12,
+              1560
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 7.1,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/begona-context.json",
+            "assets/data/begona-plan.json",
+            "assets/data/museo-industrial-context.json",
+            "assets/data/museo-industrial-plan.json",
+            "js/begona-context.js",
+            "js/begona.js",
+            "js/museo-industrial-context.js",
+            "js/museo-industrial.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/begona-visit.json",
+            "assets/data/museo-industrial-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "nearLOD": {
+            "file": "atlas-industrialNear-base-retenida.png",
+            "sha256": "1e31d7dd3e93775c91998131d13ce23a7e2da976607fe097ea884d5615b1179b"
+          }
+        }
+      },
+      {
+        "id": "sim-home-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [],
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-home-base-inicio.png",
+            "sha256": "8d93a1241d1cce82a4d89d29c4353002c0dafd8407b3591f51d238de63f4dd58"
+          }
+        }
+      },
+      {
+        "id": "sim-begonaFar-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "pantalan"
+          ],
+          "range": 470,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8765,
+              162.00000000000006,
+              1710.0000000000005
+            ],
+            "target": [
+              8401,
+              15.48,
+              1451.0000000000005
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 10.5,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/begona-context.json",
+            "assets/data/begona-plan.json",
+            "js/begona-context.js",
+            "js/begona.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/begona-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-begonaFar-base-lejos.png",
+            "sha256": "b1d42c7bf0358f8f0700e0004d776c72fb992267e23e167879fdd14b3aabc5c5"
+          }
+        }
+      },
+      {
+        "id": "sim-industrialFar-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "pantalan"
+          ],
+          "range": 405,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8718,
+              170.00000000000003,
+              1657
+            ],
+            "target": [
+              8359,
+              10.100000000000001,
+              1560
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 35,
+            "targetLift": 5.200000000000001,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/museo-industrial-context.json",
+            "assets/data/museo-industrial-plan.json",
+            "js/museo-industrial-context.js",
+            "js/museo-industrial.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-industrial-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-industrialFar-base-lejos.png",
+            "sha256": "72b219fdedd3bd17e33ae5a7b77c30d9eb28c68ee3108fece21decbd5a32e0ba"
+          }
+        }
+      },
+      {
+        "id": "sim-begonaNear-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": "museo-industrial",
+          "stop": "museo-industrial-fachada",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "museo-industrial"
+          ],
+          "range": 98,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8478,
+              37,
+              1507
+            ],
+            "target": [
+              8400,
+              20,
+              1450
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 42,
+            "targetLift": 15,
+            "visitPose": true,
+            "untouched": true
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/begona-context.json",
+            "assets/data/begona-plan.json",
+            "assets/data/museo-industrial-context.json",
+            "assets/data/museo-industrial-plan.json",
+            "js/begona-context.js",
+            "js/begona.js",
+            "js/museo-industrial-context.js",
+            "js/museo-industrial.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/begona-visit.json",
+            "assets/data/museo-industrial-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "nearLOD": {
+            "file": "sim-begonaNear-base-retenida.png",
+            "sha256": "745fdc215475391ed253eed1fed4cac4789678811619cb3851c3f641c86f281c"
+          }
+        }
+      },
+      {
+        "id": "sim-industrialNear-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": "begona",
+          "stop": "begona-fachada",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "begona"
+          ],
+          "range": 117,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8451,
+              65,
+              1611
+            ],
+            "target": [
+              8360,
+              12,
+              1560
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 7.1,
+            "visitPose": true,
+            "untouched": true
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/begona-context.json",
+            "assets/data/begona-plan.json",
+            "assets/data/museo-industrial-context.json",
+            "assets/data/museo-industrial-plan.json",
+            "js/begona-context.js",
+            "js/begona.js",
+            "js/museo-industrial-context.js",
+            "js/museo-industrial.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/begona-visit.json",
+            "assets/data/museo-industrial-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "nearLOD": {
+            "file": "sim-industrialNear-base-retenida.png",
+            "sha256": "d56256ee45c25f91bff0f52d72acc75c8375bb62c8acbbba4a236b45d1579400"
+          }
+        }
+      },
+      {
+        "id": "atlas-home-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [],
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "atlas-home-prototype-inicio.png",
+            "sha256": "0cf82bc91e2f9fa4c1c1c689e7b90058d089746abb44c3a8577b6cd9f50e87f0"
+          }
+        }
+      },
+      {
+        "id": "atlas-begonaFar-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [
+            "pantalan"
+          ],
+          "range": 470,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8765,
+              162.00000000000006,
+              1710.0000000000005
+            ],
+            "target": [
+              8401,
+              15.48,
+              1451.0000000000005
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 10.5,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/begona-context.json",
+            "assets/data/begona-plan.json",
+            "js/begona-context.js",
+            "js/begona.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/begona-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "atlas-begonaFar-prototype-lejos.png",
+            "sha256": "e7b3a575241ab188afe49b590eeb38964a2a976c03435956751afde57a03f84b"
+          }
+        }
+      },
+      {
+        "id": "atlas-industrialFar-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [
+            "pantalan"
+          ],
+          "range": 405,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8718,
+              170.00000000000003,
+              1657
+            ],
+            "target": [
+              8359,
+              10.100000000000001,
+              1560
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 35,
+            "targetLift": 5.200000000000001,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/museo-industrial-context.json",
+            "assets/data/museo-industrial-plan.json",
+            "js/museo-industrial-context.js",
+            "js/museo-industrial.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-industrial-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "atlas-industrialFar-prototype-lejos.png",
+            "sha256": "271bcab85b98d650bb6e2d771e7d463d3d91a42f8d1536c1882d6342a6cb1a16"
+          }
+        }
+      },
+      {
+        "id": "atlas-begonaNear-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": "museo-industrial",
+          "stop": "museo-industrial-fachada",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona"
+          ],
+          "loaded": [
+            "museo-industrial"
+          ],
+          "range": 98,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8478,
+              37,
+              1507
+            ],
+            "target": [
+              8400,
+              20,
+              1450
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 42,
+            "targetLift": 15,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/begona-context.json",
+            "assets/data/begona-plan.json",
+            "assets/data/museo-industrial-context.json",
+            "assets/data/museo-industrial-plan.json",
+            "js/begona-context.js",
+            "js/begona.js",
+            "js/museo-industrial-context.js",
+            "js/museo-industrial.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/begona-visit.json",
+            "assets/data/museo-industrial-visit.json"
+          ]
+        },
+        "transitionSamples": 21,
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          }
+        ],
+        "placeAfterDetail": "begona",
+        "stopAfterDetail": "begona-fachada",
+        "return": {
+          "place": "museo-industrial",
+          "stop": "museo-industrial-fachada",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona"
+          ],
+          "loaded": [
+            "museo-industrial"
+          ]
+        },
+        "plan": null,
+        "captures": {
+          "nearLOD": {
+            "file": "atlas-begonaNear-prototype-retenida.png",
+            "sha256": "a9d16a061ea7c59e46699c0b82e1039ab676210354e0c528e70c9957b9ec7139"
+          },
+          "full": {
+            "file": "atlas-begonaNear-prototype-detalle.png",
+            "sha256": "e3a46258ed9914a17ab2a1c2a7be18721951b11a51cb90355b09d2b1f67ccdf4"
+          }
+        }
+      },
+      {
+        "id": "atlas-industrialNear-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": "begona",
+          "stop": "begona-fachada",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "museo-industrial"
+          ],
+          "loaded": [
+            "begona"
+          ],
+          "range": 117,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8451,
+              65,
+              1611
+            ],
+            "target": [
+              8360,
+              12,
+              1560
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 7.1,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/begona-context.json",
+            "assets/data/begona-plan.json",
+            "assets/data/museo-industrial-context.json",
+            "assets/data/museo-industrial-plan.json",
+            "js/begona-context.js",
+            "js/begona.js",
+            "js/museo-industrial-context.js",
+            "js/museo-industrial.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/begona-visit.json",
+            "assets/data/museo-industrial-visit.json"
+          ]
+        },
+        "transitionSamples": 23,
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          }
+        ],
+        "placeAfterDetail": "museo-industrial",
+        "stopAfterDetail": "museo-industrial-fachada",
+        "return": {
+          "place": "begona",
+          "stop": "begona-fachada",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "museo-industrial"
+          ],
+          "loaded": [
+            "begona"
+          ]
+        },
+        "plan": null,
+        "captures": {
+          "nearLOD": {
+            "file": "atlas-industrialNear-prototype-retenida.png",
+            "sha256": "459971afe8ca02860cf4b17810d1d4d9a052566a5ff5e19ce493ae13c91e7803"
+          },
+          "full": {
+            "file": "atlas-industrialNear-prototype-detalle.png",
+            "sha256": "cecfd7857c498a823ee3887c389a2c5c9c874ff207ba221fbcb857423a03b8dc"
+          }
+        }
+      },
+      {
+        "id": "sim-home-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [],
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-home-prototype-inicio.png",
+            "sha256": "25cca12ca1bea83405680ce34e8e6dc0e9c7220adce2df7155b118f1a9bbc6ae"
+          }
+        }
+      },
+      {
+        "id": "sim-begonaFar-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [
+            "pantalan"
+          ],
+          "range": 470,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8765,
+              162.00000000000006,
+              1710.0000000000005
+            ],
+            "target": [
+              8401,
+              15.48,
+              1451.0000000000005
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 10.5,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/begona-context.json",
+            "assets/data/begona-plan.json",
+            "js/begona-context.js",
+            "js/begona.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/begona-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-begonaFar-prototype-lejos.png",
+            "sha256": "1cdd7f4117e5b7932dfc81aa038c7f3320f225ebc8b16c616cd0f3365e657f21"
+          }
+        }
+      },
+      {
+        "id": "sim-industrialFar-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [
+            "pantalan"
+          ],
+          "range": 405,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8718,
+              170.00000000000003,
+              1657
+            ],
+            "target": [
+              8359,
+              10.100000000000001,
+              1560
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 35,
+            "targetLift": 5.200000000000001,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/museo-industrial-context.json",
+            "assets/data/museo-industrial-plan.json",
+            "js/museo-industrial-context.js",
+            "js/museo-industrial.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-industrial-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-industrialFar-prototype-lejos.png",
+            "sha256": "65f7a2a6c38e7bd3ab339c3fb996ea721bd5bcceb8d56304fc243fe856035fc7"
+          }
+        }
+      },
+      {
+        "id": "sim-begonaNear-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": "museo-industrial",
+          "stop": "museo-industrial-fachada",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona"
+          ],
+          "loaded": [
+            "museo-industrial"
+          ],
+          "range": 98,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8478,
+              37,
+              1507
+            ],
+            "target": [
+              8400,
+              20,
+              1450
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 42,
+            "targetLift": 15,
+            "visitPose": true,
+            "untouched": true
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/begona-context.json",
+            "assets/data/begona-plan.json",
+            "assets/data/museo-industrial-context.json",
+            "assets/data/museo-industrial-plan.json",
+            "js/begona-context.js",
+            "js/begona.js",
+            "js/museo-industrial-context.js",
+            "js/museo-industrial.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/begona-visit.json",
+            "assets/data/museo-industrial-visit.json"
+          ]
+        },
+        "transitionSamples": 21,
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          }
+        ],
+        "placeAfterDetail": "begona",
+        "stopAfterDetail": "begona-fachada",
+        "return": {
+          "place": "museo-industrial",
+          "stop": "museo-industrial-fachada",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona"
+          ],
+          "loaded": [
+            "museo-industrial"
+          ]
+        },
+        "plan": null,
+        "captures": {
+          "nearLOD": {
+            "file": "sim-begonaNear-prototype-retenida.png",
+            "sha256": "c49d45c99f5c9bc25ac77be09b76dc11173a45a7e4f1a92d980abd362903a1f2"
+          },
+          "full": {
+            "file": "sim-begonaNear-prototype-detalle.png",
+            "sha256": "a088c008a264c6e2d5b510313de7202ed92091669ef62c785b1b5bbe62732b47"
+          }
+        }
+      },
+      {
+        "id": "sim-industrialNear-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": "begona",
+          "stop": "begona-fachada",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "museo-industrial"
+          ],
+          "loaded": [
+            "begona"
+          ],
+          "range": 117,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8451,
+              65,
+              1611
+            ],
+            "target": [
+              8360,
+              12,
+              1560
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 7.1,
+            "visitPose": true,
+            "untouched": true
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/begona-context.json",
+            "assets/data/begona-plan.json",
+            "assets/data/museo-industrial-context.json",
+            "assets/data/museo-industrial-plan.json",
+            "js/begona-context.js",
+            "js/begona.js",
+            "js/museo-industrial-context.js",
+            "js/museo-industrial.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/begona-visit.json",
+            "assets/data/museo-industrial-visit.json"
+          ]
+        },
+        "transitionSamples": 22,
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona"
+            ],
+            "high": [
+              "museo-industrial"
+            ],
+            "selected": "museo-industrial"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "museo-industrial"
+            ],
+            "high": [
+              "begona"
+            ],
+            "selected": "begona"
+          }
+        ],
+        "placeAfterDetail": "museo-industrial",
+        "stopAfterDetail": "museo-industrial-fachada",
+        "return": {
+          "place": "begona",
+          "stop": "begona-fachada",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "museo-industrial"
+          ],
+          "loaded": [
+            "begona"
+          ]
+        },
+        "plan": null,
+        "captures": {
+          "nearLOD": {
+            "file": "sim-industrialNear-prototype-retenida.png",
+            "sha256": "d1cd280cc58f3ed0e68f800107c75d43bca0f0c3e4c2662e0c1ebbb7399a42fa"
+          },
+          "full": {
+            "file": "sim-industrialNear-prototype-detalle.png",
+            "sha256": "06f739a23f4f75e50e2fad9bf424dbc173972dbbeabf70b7b9a722f0374257cc"
+          }
+        }
+      },
+      {
+        "id": "atlas-plan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": {
+          "ready": true,
+          "backend": "2d",
+          "place": "begona",
+          "stop": "begona-fachada",
+          "lod": [],
+          "loaded": [],
+          "range": null,
+          "height": null,
+          "quality": null,
+          "triangles": null,
+          "view": null,
+          "visit": null,
+          "modelFailures": null
+        },
+        "captures": {}
+      },
+      {
+        "id": "sim-plan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": {
+          "ready": true,
+          "backend": "2d",
+          "place": "begona",
+          "stop": "begona-fachada",
+          "lod": [],
+          "loaded": [],
+          "range": null,
+          "height": null,
+          "quality": null,
+          "triangles": null,
+          "view": null,
+          "visit": null,
+          "modelFailures": null
+        },
+        "captures": {}
+      }
+    ]
+  },
+  "eaveFit": {
+    "camera": "atlas-begonaNear, 98 m",
+    "roiXYXY": [
+      430,
+      991,
+      697,
+      1088
+    ],
+    "warmPixelsBefore": 71,
+    "warmPixelsAfter": 0,
+    "beforeCaptureSha256": "b737d6cdcd4c0f0f9e99ca710eff286c34d6696f2e6edd7110ae90b2abfb45ea",
+    "afterCaptureSha256": "a9d16a061ea7c59e46699c0b82e1039ab676210354e0c528e70c9957b9ec7139"
+  }
+}

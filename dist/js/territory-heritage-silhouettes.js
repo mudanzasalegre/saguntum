@@ -460,6 +460,134 @@ function santCristofol(env,place,record){
  }
  return g.mesh();
 }
+// Puerto: only the owned buildings, not the gardens, platforms or road context.
+const puertoIds={
+ begona:['cat-8338803YJ3983N_part1-0'],
+ 'museo-industrial':['cat-8335601YJ3983S_part1-0','cat-8335601YJ3983S_part2-0']
+};
+function industrialMuseum(env,place,record){
+ const {THREE:T,atlasProject,registerFrame,project,heightAt}=env;
+ const {at}=localFrame(place,record.coordinate,record.dimensions.rotationY,atlasProject,registerFrame,project),g=batch(T,at);
+ const p=at(0,0),base=heightAt(p.x,p.z),wall=0xeee9db,brick=0xa46d54,metal=0x959f9b,trim=0xd9d4c2,dark=0x586365;
+ const x=record.dimensions.mappedWidth/2,z=record.dimensions.mappedLength/2,y=base+10.7,h=y+2.5;
+ g.box(0,0,x*2,z*2,base-.82,y,wall);
+ // The gable, low north wing and two service towers stay identifiable.
+ for(const sign of [-1,1]){
+  const u=sign*(x+.22),v=sign*z;
+  g.quad([u,y,-z-.32],[0,h,-z-.32],[0,h,z+.32],[u,y,z+.32],metal);
+  g.tri([-x,y,v],[x,y,v],[0,h,v],wall);
+  for(const a of [-x+.24,x-.24]){
+   g.box(a,v+sign*.29,.62,.14,base,y,brick);
+   g.quad([a-.155,y-.14,v+sign*.38],[a+.155,y-.14,v+sign*.38],
+    [a+.155,y+.07,v+sign*.38],[a-.155,y+.07,v+sign*.38],trim);
+  }
+  // Far-view colours from the real gable; this is not a new walkable portal.
+  const face=v+sign*.22;
+  for(const [a,low,w,rise] of [[-6.1,2.25,2.55,6.25],[0,.18,3.6,4.2],[6.1,2.25,2.55,6.25],[0,9.20,2.5,1.35]]){
+   const rr=w/2,k=base+low+rise-rr,b=base+low;
+   g.quad([a-rr,b,face],[a+rr,b,face],[a+rr,k,face],[a-rr,k,face],dark);
+   for(let i=0;i<5;i++){
+    const A=i*Math.PI/5,B=(i+1)*Math.PI/5;
+    g.tri([a,k,face],[a+rr*Math.cos(A),k+rr*Math.sin(A),face],[a+rr*Math.cos(B),k+rr*Math.sin(B),face],dark);
+   }
+  }
+ }
+ g.box((10.05+14.36)/2,.15,4.31,38.50,base-.28,base+3.45,wall,metal);
+ for(const z of [-24,24]){
+  g.box(x+2.5,z,4.7,4.7,base-.28,base+11.5,0xe4e0d2);
+  g.box(x+2.5,z,4.88,4.88,base+11.5,base+11.66,trim,metal);
+ }
+ return g.mesh();
+}
+function begona(env,place,record){
+ const {THREE:T,atlasProject,registerFrame,project,heightAt}=env;
+ const a=atlasProject(-.2211553,39.6584108),c=atlasProject(-.2209798,39.6586052),f=registerFrame(place,project);
+ const dx=c.x-a.x,dz=c.z-a.z,w=Math.hypot(dx,dz),u=dx/w,v=dz/w;
+ const at=(x,z)=>f.world((a.x+c.x)/2+x*u-z*v,(a.z+c.z)/2+x*v+z*u),g=batch(T,at);
+ const proto=open(record.footprint).map(ll=>atlasProject(...ll)).map(q=>f.world(q.x,q.z));
+ const ground=proto.reduce((sum,q)=>sum+heightAt(q.x,q.z),0)/proto.length,base=ground+.32;
+ const d=26.367,A=w/2,CW=5.9,wall=0xe6dcc8,trim=0xeee7d8,roof=0xa27963,stone=0xb3a99a;
+ g.box(0,-d/2-.14,w,d-.28,ground-.12,base+7.3,wall);
+ g.box(0,-d/2-.14,2*CW,d-.28,base+7.3,base+12.25,wall);
+ for(const s of [-1,1]){
+  const outer=s*A,inner=s*CW;
+  g.quad([outer,base+7.42,-d],[inner,base+8.22,-d],[inner,base+8.22,-.28],[outer,base+7.42,-.28],roof);
+  g.quad([outer,base+7.3,-d],[inner,base+7.3,-d],[inner,base+8.22,-d],[outer,base+7.42,-d],wall);
+  g.quad([0,base+15.25,-d-.1],[s*(CW+.3),base+12.25,-d-.1],[s*(CW+.3),base+12.25,-.06],[0,base+15.25,-.06],roof);
+  for(let i=0;i<5;i++){
+   const prev=i/5,next=(i+1)/5,fun=t=>[s*(4.55+(A-4.55)*t),base+12.55-4.2*t+.8*Math.sin(Math.PI*t)];
+   const [x0,h0]=fun(prev),[x1,h1]=fun(next);
+   g.quad([x0,ground-.12,.04],[x1,ground-.12,.04],[x1,h1,.04],[x0,h0,.04],wall);
+   g.quad([x0,h0-.22,.07],[x1,h1-.22,.07],[x1,h1,.07],[x0,h0,.07],trim);
+  }
+ }
+ g.tri([-CW,base+12.25,-d],[CW,base+12.25,-d],[0,base+15.25,-d],wall);
+ g.box(0,-.25,9.1,.56,ground-.15,base+17.3,wall);
+ g.box(0,.23,6.4,.33,base+5.25,base+5.68,trim);
+ g.box(0,.25,5.30,.26,ground-.12,base+1.12,stone);
+ // A deep colour marks the documented door and oval without a change to access.
+ for(const [cy,rx,ry,door] of [[base+9.45,1.33,1.93,false],[base+2.92,1.625,1.625,true]]){
+  const z=.06;
+  if(door)g.quad([-rx,base-.015,z],[rx,base-.015,z],[rx,cy,z],[-rx,cy,z],0x725947);
+  const n=10;
+  for(let i=0;i<n;i++){
+   const q=i*Math.PI*(door?1:2)/n,r=(i+1)*Math.PI*(door?1:2)/n;
+   g.tri([0,cy,z],[rx*Math.cos(q),cy+ry*Math.sin(q),z],[rx*Math.cos(r),cy+ry*Math.sin(r),z],door?0x725947:0x858f8b);
+  }
+ }
+ const tz=-2.45,gableY=base+10.9+.12;
+ g.box((A-1.537)/2,-(37.08+d)/2,A+1.537,37.08-d,ground-.15,gableY,wall);
+ g.gable((A-1.537)/2,-(37.08+d)/2,A+1.537,37.08-d,gableY,2.75);
+ const hall=[[-13.48,-26.37],[-13.48,-37.80],[-4.89,-37.80],[-4.81,-35.90],[-5.87,-34.47],[-11.71,-34.25],[-11.83,-30.82],[-3.47,-30.67],[-3.32,-37.78],[-1.537,-37.78],[-1.537,-26.37]];
+ g.prism(hall,ground-.15,base+4.15,wall,stone);
+ // Axial belfry, not a closed tower: all four faces retain three arched voids.
+ g.box(0,tz-.45,7.4,4.9,base+12,base+17.16,wall);
+ g.box(0,tz,7.95,6.35,base+17.04,base+17.28,trim);
+ g.box(0,tz,7.95,6.35,base+23.65,base+24.27,trim);
+ for(let side=0;side<4;side++){
+  const span=side%2?5.8:7.4,rr=side%2?.59:.81,top=base+23.72,low=base+18.1,spring=low+4.95-rr;
+  const p=(a,y)=>side===0?[a,y,tz+2.9]:side===1?[3.7,y,tz-a]:side===2?[-a,y,tz-2.9]:[-3.7,y,tz+a];
+  const panel=(a,b,y0,y1)=>g.quad(p(a,y0),p(b,y0),p(b,y1),p(a,y1),wall);
+  panel(-span/2,span/2,base+17.24,low);
+  let edge=-span/2;
+  for(const x of [-span*.29,0,span*.29]){
+   panel(edge,x-rr,low,top);edge=x+rr;
+   for(let i=0;i<5;i++){
+    const A=i*Math.PI/5,B=(i+1)*Math.PI/5,
+      a=x+rr*Math.cos(A),b=x+rr*Math.cos(B),y0=spring+rr*Math.sin(A),y1=spring+rr*Math.sin(B);
+    g.quad(p(a,y0),p(b,y1),p(b,top),p(a,top),wall);
+   }
+  }
+  panel(edge,span/2,low,top);
+ }
+ function roundedPart(x,z,rows,n,shade){
+  const p=(r,y,i)=>[x+r*Math.cos(i*2*Math.PI/n),base+y,z+r*Math.sin(i*2*Math.PI/n)];
+  for(let j=1;j<rows.length;j++)for(let i=0;i<n;i++){
+   const [r,a]=rows[j-1],[s,b]=rows[j];
+   if(s===0)g.tri(p(r,a,i),p(r,a,i+1),p(s,b,i),shade);
+   else g.quad(p(r,a,i),p(r,a,i+1),p(s,b,i+1),p(s,b,i),shade);
+  }
+ }
+ roundedPart(0,tz,[[2.65,24.32],[2.58,24.8],[1.82,26.4],[.60,27.85],[.37,28.15]],8,trim);
+ g.box(0,tz,.9,.9,base+28.12,base+30.11,trim);
+ roundedPart(0,tz,[[.5,29.75],[.12,30.50],[0,30.83]],8,trim);
+ g.box(0,tz,.085,.085,base+30.825,base+33.175,C.iron);
+ g.box(0,tz,1.16,.085,base+32.397,base+32.462,C.iron);
+ // Two crossing faces preserve the outlines of the slender pinnacles from any view.
+ function pin(x,z,r,y,h){
+  g.quad([x-r,y,z],[x+r,y,z],[x+r,h,z],[x-r,h,z],trim);
+  g.quad([x,y,z-r],[x,y,z+r],[x,h,z+r],[x,h,z-r],trim);
+ }
+ for(const s of [-1,1]){
+  const x=s*5.05,z=-.50;
+  g.box(x,z,1.45,1.45,base+12.325,base+17.575,wall);
+  for(const a of [-.49,.49])for(const b of [-.49,.49])pin(x+a,z+b,.09,base+17.3,base+18.91);
+  roundedPart(x,z,[[.84,18.86],[.58,19.55],[0,20.23]],6,trim);
+ }
+ for(const x of [-3.7,3.7])for(const z of [tz-2.9,tz+2.9])pin(x,z,.24,base+24.27,base+25.25);
+ return g.mesh();
+}
+
 // Central registry: keys are resident-model IDs, not separate visit IDs.
 const catalogue=[
  {key:'plaza-mayor',source:'santa-maria',make:church,
@@ -478,7 +606,12 @@ const catalogue=[
    const part=record?.model?.parts?.[0];
    return record?.buildingIds?.length===1&&record.buildingIds[0]==='cat-46222A04900125_part1-0'&&part?.ring?.length>=5&&
      part.roof==='gable'&&part.raisedPanel&&Number.isFinite(part.plinth)?[part.ring]:null;
-  },visualIds:['cat-46222A04900125_part1-0']}
+  },visualIds:['cat-46222A04900125_part1-0']},
+ {key:'begona',make:begona,footprints:record=>record?.catastroBuildingIds?.length===1&&record.catastroBuildingIds[0]==='8338803YJ3983N'&&
+   record.osmBuildingIds?.includes('443618470')&&record.footprint?.length>=6?[record.footprint]:null,visualIds:puertoIds.begona},
+ {key:'museo-industrial',make:industrialMuseum,footprints:record=>record?.catastroBuildingIds?.length===1&&record.catastroBuildingIds[0]==='8335601YJ3983S'&&
+   record.footprint?.length>=4&&[record.dimensions?.rotationY,record.dimensions?.mappedWidth,record.dimensions?.mappedLength].every(Number.isFinite)
+   ?[record.footprint]:null,visualIds:puertoIds['museo-industrial']}
 ];
 export function addCoreSilhouettes(groups,env){
  const {places,records,area,project,maskRing}=env,byId=new Map(places.map(p=>[p.id,p]));
