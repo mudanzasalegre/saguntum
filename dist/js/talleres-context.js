@@ -1,3 +1,6 @@
+import {portFronts,footprintTest} from './port-context-fronts.js';
+import {portMaterials} from './port-context-materials.js';
+import {lightWindowSheet} from './context-joinery.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {pointInPolygon} from './urban-surface.js';
@@ -7,15 +10,7 @@ const noise=n=>{const v=Math.sin(n*127.17+48.1)*43758.5453;return v-Math.floor(v
 const lerp=(a,b,t)=>a+(b-a)*t;
 const planRing=(ring,project)=>{const p=ring.map(c=>project(...c));if(p.length>1&&Math.hypot(p[0].x-p.at(-1).x,p[0].z-p.at(-1).z)<.0001)p.pop();return p;};
 const signedArea=p=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a.x*b.z-b.x*a.z;},0)/2;
-function texture(kind){
- const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d');
- ctx.fillStyle=kind==='asphalt'?'#d0d2cc':kind==='gravel'?'#d4cbb6':kind==='roof'?'#d4c7b8':'#dfdcd0';ctx.fillRect(0,0,128,128);
- for(let i=0;i<3000;i++){const v=95+Math.floor(noise(i)*145);ctx.fillStyle=`rgba(${v},${Math.round(v*.99)},${Math.round(v*.94)},${kind==='gravel'?.33:.20})`;ctx.fillRect(noise(i+12)*128,noise(i+109)*128,kind==='gravel'?1.5:.9,kind==='gravel'?1.4:.9);}
- if(kind==='paving'){ctx.strokeStyle='rgba(91,91,83,.22)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(128,0);ctx.moveTo(0,0);ctx.lineTo(0,128);ctx.stroke();}
- if(kind==='concrete'){for(let i=0;i<12;i++){ctx.fillStyle=`rgba(100,98,90,${.035+noise(i)*.035})`;ctx.beginPath();ctx.ellipse(noise(i+50)*128,noise(i+90)*128,5+noise(i)*17,2+noise(i+30)*7,noise(i+5)*3,0,Math.PI*2);ctx.fill();}}
- if(kind==='roof'){ctx.strokeStyle='rgba(80,67,54,.15)';ctx.lineWidth=.8;for(let x=0;x<128;x+=8){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,128);ctx.stroke();}}
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.name='Talleres · textura procedural '+kind;return t;
-}
+
 
 /** Photo-traced open industrial setting in global atlas coordinates.
  * The four naves and their annexes belong to talleres.js. This module owns only
@@ -26,7 +21,7 @@ export function createTalleresContext({contextData={},visitData={},project=proje
  const coordinate=contextData.coordinate||[-.2182925,39.65632195],anchor=project(...coordinate),baseY=heightAt(anchor.x,anchor.z),yaw=contextData.yaw??Math.PI/3;
  const group=new THREE.Group(),surfaces=new THREE.Group(),architecture=new THREE.Group(),details=new THREE.Group(),vegetation=new THREE.Group();
  group.name='Talleres Generales · explanadas y ciudad próxima';surfaces.name='Talleres · viales, rotondas y espacios abiertos';architecture.name='Talleres · viviendas cartografiadas del frente norte';details.name='Talleres · bordillos y mobiliario';vegetation.name='Talleres · arbolado observado en PNOA';group.add(surfaces,architecture,details,vegetation);
- const resources={geometries:[],materials:[],textures:[]},maps={asphalt:texture('asphalt'),paving:texture('paving'),gravel:texture('gravel'),concrete:texture('concrete'),roof:texture('roof')};resources.textures.push(...Object.values(maps));
+ const resources={geometries:[],materials:[],textures:[]},maps=portMaterials(false);resources.textures.push(...Object.values(maps));
  const exclusions=(contextData.genericStreetExclusions||[]).map(r=>r.coordinates.map(p=>project(...p))),vegetationExclusions=(contextData.vegetationExclusions||[]).map(r=>r.coordinates.map(p=>project(...p)));
  const excludedBuildingIds=new Set(contextData.excludedBuildingIds||[]),excludedRoadIds=new Set(contextData.excludedRoadIds||[]),collisionPolygons=(contextData.collisionPolygons||[]).map(r=>r.coordinates.map(p=>project(...p)));
  const patches=(contextData.foundationPatches||[]).map(r=>({id:r.id,polygon:r.coordinates.map(p=>project(...p)),height:baseY+(r.heightOffsetM||0),margin:r.marginM??.8}));
@@ -71,21 +66,8 @@ export function createTalleresContext({contextData={},visitData={},project=proje
   // Exact parcel outlines and courtyard holes; facade rhythms, sills and small
   // roof detailing are visual context, never asserted as a measured survey.
   const footprintRows=[...(contextData.buildings||[]),...(contextData.sharedContext?.buildings||[])].map(r=>({outer:planRing(r.coordinates,project),holes:(r.holes||[]).map(h=>planRing(h,project))}));
-  const insideBuilding=(x,z)=>footprintRows.some(r=>pointInPolygon(x,z,r.outer)&&!r.holes.some(h=>pointInPolygon(x,z,h)));
-  for(const row of contextData.buildings||[]){
-   const outer=planRing(row.coordinates,project),holes=(row.holes||[]).map(h=>planRing(h,project)),n=outer.length,centroid=outer.reduce((p,v)=>({x:p.x+v.x/n,z:p.z+v.z/n}),{x:0,z:0}),floor=ground(centroid.x,centroid.z),h=row.displayHeightM||9,roofY=Math.max(floor+h,...outer.map(p=>ground(p.x,p.z)+.8)),facade=row.facadeColor||'#d0ba9c';
-   flat('residential-roof',outer,holes,roofY,row.roofColor||'#ac9c88');
-   let windows=0,exposed=0;
-   for(const ring of [outer,...holes]){const sign=(signedArea(ring)>0?1:-1)*(ring===outer?1:-1);for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.01)continue;const normal={x:dz/l*sign,z:-dx/l*sign},bottom=Math.min(ground(a.x,a.z),ground(b.x,b.z),floor)-.2;face('residential-wall',[[a.x,bottom,a.z],[b.x,bottom,b.z],[b.x,roofY,b.z],[a.x,roofY,a.z]],facade);
-    const mid={x:(a.x+b.x)/2+normal.x*.55,z:(a.z+b.z)/2+normal.z*.55},isExposed=!insideBuilding(mid.x,mid.z);
-    if(!isExposed)continue;exposed++;beam('residential-trim',[a.x,roofY+.08,a.z],[b.x,roofY+.08,b.z],.18,.18,'#dfd2bc');
-    if(ring!==outer||l<4.2||h<5)continue;
-    const angle=-Math.atan2(dz,dx),bays=Math.min(18,Math.max(1,Math.floor(l/3.7))),floors=Math.min(5,Math.max(1,Math.min(Number(row.levels)||Math.floor(h/3),Math.floor(h/2.7)))),spacing=(h-.7)/floors;
-    for(let f=0;f<floors;f++)for(let j=0;j<bays;j++){const t=(j+.5)/bays,p={x:lerp(a.x,b.x,t)+normal.x*.035,z:lerp(a.z,b.z,t)+normal.z*.035},y=floor+.9+f*spacing,ww=Math.min(1.35,l/bays*.47),wh=Math.min(1.65,spacing*.58);if(y+wh>roofY-.35)continue;box('residential-window',p.x,y+wh/2,p.z,ww,wh,.055,angle,'#66746d');box('residential-trim',p.x+normal.x*.025,y-.045,p.z+normal.z*.025,ww+.18,.1,.16,angle,'#d8cdb8');beam('residential-frame',[p.x,y,p.z],[p.x,y+wh,p.z],.045,.08,'#c6c2ac');windows++;}
-    beam('residential-plinth',[a.x,floor+.18,a.z],[b.x,floor+.18,b.z],.22,.14,'#b4a48b');
-   }}
-   qa.buildingParts.push({id:row.id,parentId:row.parentId,heightM:h,sourceFootprintPreserved:true,courtyardHoles:holes.length,interpretedFacade:true,exposedEdges:exposed,windows});
-  }
+  const insideBuilding=footprintTest(footprintRows,pointInPolygon);
+  portFronts({contextData,footprintRows,insideBuilding,project,ground,signedArea,face,flat,batches,qa});
 
   for(const[i,row]of(contextData.trees||[]).entries()){
    const p=project(...row.coordinate),base=ground(p.x,p.z),h=row.heightM,r=row.crownRadiusM;
@@ -94,8 +76,8 @@ export function createTalleresContext({contextData={},visitData={},project=proje
    qa.trees.push({id:row.id,coordinate:row.coordinate,baseM:base,heightM:h,photoPosition:true,dimensionsInterpretive:true});
   }
   for(const row of contextData.lamps||[]){const p=project(...row.coordinate),y=ground(p.x,p.z),h=row.heightM||5.3;cylinder('street-steel',p.x,y+h/2,p.z,.035,.075,h,'#788273',8);beam('street-steel',[p.x,y+h,p.z],[p.x+.55,y+h+.08,p.z],.045,.045,'#788273');box('lamp',p.x+.6,y+h+.08,p.z,.44,.075,.2,0,'#dcdec8');}
-  for(const[kind,parts]of batches){const geometry=mergeGeometries(parts,false);parts.forEach(g=>g.dispose());geometry.computeBoundingBox();geometry.computeBoundingSphere();const map=maps[kind]||(kind==='residential-roof'?maps.roof:kind==='residential-wall'||kind==='kerb'?maps.concrete:null),metal=['street-steel','residential-frame'].includes(kind),material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,bumpMap:map,bumpScale:kind==='gravel'?.022:kind==='concrete'?.015:.005,roughness:kind==='residential-window'?.65:metal?.75:1,metalness:metal?.22:0,side:THREE.DoubleSide});const mesh=new THREE.Mesh(geometry,material);mesh.name='Talleres · entorno · '+kind;mesh.castShadow=!['asphalt','paving','gravel','concrete','road-paint','court-joint'].includes(kind);mesh.receiveShadow=true;mesh.userData={talleresContext:true,component:'talleres-entorno',period:'conjunto',readingLayer:'conjunto',materialKind:kind,baseColor:material.color.clone(),baseMap:map,interpretive:true};(['asphalt','paving','gravel','concrete','road-paint','court-joint'].includes(kind)?surfaces:['wood','foliage'].includes(kind)?vegetation:kind.startsWith('residential')?architecture:details).add(mesh);resources.geometries.push(geometry);resources.materials.push(material);}
-  updateFocuses();style();group.updateMatrixWorld(true);bounds.setFromObject(group);stats.meshes=resources.geometries.length;stats.triangles=resources.geometries.reduce((s,g)=>s+g.attributes.position.count/3,0);stats.fixedNaveDatumM=baseY;stats.skippedTinyTriangles=qa.skippedTinyTriangles;
+  for(const[kind,parts]of batches){const geometry=mergeGeometries(parts,false);parts.forEach(g=>g.dispose());geometry.computeBoundingBox();geometry.computeBoundingSphere();const map=maps[kind]||(kind==='residential-roof'?maps.roof:kind==='residential-wall'||kind==='kerb'?maps.concrete:null),metal=['street-steel','residential-frame'].includes(kind),material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,bumpMap:map,bumpScale:kind==='gravel'?.022:kind==='concrete'?.015:.005,roughness:kind==='residential-window'?.65:metal?.75:1,metalness:metal?.22:0,side:THREE.DoubleSide});if(kind==='residential-window')lightWindowSheet(material);const mesh=new THREE.Mesh(geometry,material);mesh.name='Talleres · entorno · '+kind;mesh.castShadow=!['asphalt','paving','gravel','concrete','road-paint','court-joint'].includes(kind);mesh.receiveShadow=true;mesh.userData={talleresContext:true,component:'talleres-entorno',period:'conjunto',readingLayer:'conjunto',materialKind:kind,baseColor:material.color.clone(),baseMap:map,interpretive:true};(['asphalt','paving','gravel','concrete','road-paint','court-joint'].includes(kind)?surfaces:['wood','foliage'].includes(kind)?vegetation:kind.startsWith('residential')?architecture:details).add(mesh);resources.geometries.push(geometry);resources.materials.push(material);}
+  updateFocuses();style();group.updateMatrixWorld(true);bounds.setFromObject(group);stats.meshes=resources.geometries.length;stats.triangles=resources.geometries.reduce((s,g)=>s+(g.index?.count??g.attributes.position.count)/3,0);stats.fixedNaveDatumM=baseY;stats.skippedTinyTriangles=qa.skippedTinyTriangles;
  }
  function updateFocuses(){for(const[id,row]of Object.entries(contextData.focusSpecs||{})){const p=project(...row.targetCoordinates),target=new THREE.Vector3(p.x,baseY+(row.targetHeight||1),p.z),offsets=[row.far,row.near].map(v=>[v[0],Math.max(v[1],ground(p.x+v[0],p.z+v[2])+2.5-target.y),v[2]]),radius=row.radius||190;focuses[id]={id,label:row.label,coordinate:row.targetCoordinates,coordinates:row.targetCoordinates,target,offset:offsets[0],closeOffset:offsets[1],bounds:new THREE.Box3(new THREE.Vector3(p.x-radius,baseY-1,p.z-radius),new THREE.Vector3(p.x+radius,baseY+35,p.z+radius)),components:[id],elevation:row.targetHeight||1,localTarget:[(p.x-anchor.x)*Math.cos(yaw)-(p.z-anchor.z)*Math.sin(yaw),row.targetHeight||1,(p.x-anchor.x)*Math.sin(yaw)+(p.z-anchor.z)*Math.cos(yaw)],floor:0,readingLayer:'conjunto',kind:'context',fitBounds:false,fov:row.fov||56,minDistance:5,sourceConfidence:'Mapped current setting; PNOA ground tracing, with interpreted heights and minor details.'};}}
  function style(){group.traverse(mesh=>{if(!mesh.isMesh)return;const d=mesh.userData,m=mesh.material,periods=readingMode==='periods',map=periods?null:d.baseMap;if(m.map!==map||m.bumpMap!==map){m.map=m.bumpMap=map;m.needsUpdate=true;}if(m.vertexColors===periods){m.vertexColors=!periods;m.needsUpdate=true;}m.color.copy(d.baseColor);if(periods)m.color.set(palette.conjunto||'#8ebbc2');const active=selected===d.component;m.emissive.set(active?'#344936':'#000000');m.emissiveIntensity=active?.08:0;});}

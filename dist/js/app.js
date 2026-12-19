@@ -582,7 +582,11 @@ function setShadowFraming(){if(!sun||!controls)return;let span=isLandscape(activ
   const distance=camera.position.distanceTo(controls.target);
   span=Math.min(span,Math.max(46,distance*1.35));
  }
- sun.shadow.normalBias=span<160?.056:.22;
+ // Keep a street-sized shadow map when walking out of a wide visit.
+ // Coarse texels at the size of an entire district produced diagonal bands
+ // across doors and walls, even when the camera was a few metres away.
+ span=Math.min(span,Math.max(34,camera.position.distanceTo(controls.target)*1.45));
+ sun.shadow.normalBias=span<75?.021:span<160?.056:.22;
  sun.shadow.bias=span<160?-.000014:-.00008;
  sun.target.position.copy(controls.target);sun.position.copy(controls.target).add(new THREE.Vector3(...atlasLights[lightMode].direction));Object.assign(sun.shadow.camera,{left:-span,right:span,top:span,bottom:-span,far:Math.max(4000,span*3)});sun.shadow.camera.updateProjectionMatrix();renderer.shadowMap.needsUpdate=true;}
 function activeTravelBounds(){

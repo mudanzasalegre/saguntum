@@ -87,6 +87,18 @@ export function urbanNodeMaterial(source,object,renderer){
   const record=urbanMaterialRecord(source);
   if(!record)return null;
   switch(record.kind){
+    case 'room-bays':{
+      if(!source.map||!source.vertexColors){
+        const node=new MeshStandardNodeMaterial({side:source.side,roughness:source.roughness,metalness:source.metalness});
+        node.color=source.color;node.emissive=source.emissive;node.emissiveIntensity=source.emissiveIntensity;
+        return node;
+      }
+      const node=new MeshStandardNodeMaterial({side:source.side,roughness:source.roughness,metalness:source.metalness});
+      const pane=texture(source.map,uv());
+      node.colorNode=pane.rgb.mul(attribute('color','vec3'));
+      node.emissiveNode=vec3(.98,.55,.23).mul(pane.a).mul(liveUniform(record.night));
+      return node;
+    }
     case 'architecture':return buildingNodes(source,record);
     case 'plaza-roof':return plazaRoofNodes(source);
     case 'skyline':return skylineNodes(source,record);
