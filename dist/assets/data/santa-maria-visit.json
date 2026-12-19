@@ -414,6 +414,16 @@
             "label": "Ver el inicio de Cavallers junto a Santa María",
             "url": "https://www.endrets.cat/index.php/ca/indrets/camp-de-morvedre/sagunt/carrer-dels-cavallers/4301",
             "note": "Endrets · ficha del carrer dels Cavallers"
+          },
+          {
+            "label": "Cavallers 6: balcón y encuentro de esquina",
+            "url": "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=3459232YJ3935G",
+            "note": "Dirección General del Catastro. El balcón cae sobre el portal en el frente, los sillares marcan el encuentro de esquina y el retorno tiene huecos pequeños. La fotografía no fija las alturas ni la fecha de cada elemento."
+          },
+          {
+            "label": "Ficha municipal de Cavallers 6",
+            "url": "https://aytosagunto.es/media/y1zhyqmy/04-95pl_tomoi_opt.pdf#page=117",
+            "note": "Plan especial de protección, tomo I, p. 117. Identifica la parcela y permite contrastar el frente con la foto del Catastro. Sus cotas de planeamiento no se han usado como alturas actuales."
           }
         ]
       }
