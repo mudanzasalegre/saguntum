@@ -1030,6 +1030,11 @@
             "label": "Girar el panorama interior de Santa María, noviembre de 2023",
             "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgICllruQNA&viewpoint=39.6791374,-0.2790167&heading=278&pitch=6",
             "note": "Martín Gómez · Google Maps. No se reutilizan sus imágenes."
+          },
+          {
+            "label": "Leer la placa conmemorativa de las Cortes",
+            "url": "https://commons.wikimedia.org/wiki/File:Placa_a_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
+            "note": "Joanbanjo, 31 de agosto de 2011. La placa moderna lleva fecha de 2 de octubre de 2007 y recuerda las Cortes de 1428. La foto de detalle no permite localizarla en la maqueta ni confirmar dónde está hoy."
           }
         ]
       }
@@ -1946,10 +1951,12 @@
     },
     {
       "id": "cortes",
-      "date": "1428 y 1448",
-      "title": "Un espacio de representación",
-      "text": "La ruta histórica institucional recoge reuniones de las Cortes del Reino en el templo.",
+      "date": "9 de diciembre de 1428",
+      "title": "Las Cortes del Reino en Santa María",
+      "text": "Los fueros de las Cortes de Alfonso el Magnánimo se publicaron en la iglesia de Santa María de Morvedre el 9 de diciembre de 1428. La ruta turística cita también 1448, fecha que no figura en el cuadro publicado por Les Corts Valencianes.",
       "sourceIds": [
+        "sm-corts-1428-biteca",
+        "sm-corts-cuadro",
         "sm-ruta-iglesia"
       ],
       "period": "medieval",
@@ -2193,6 +2200,25 @@
       "locator": "Campañas medievales y reuniones de las Cortes",
       "note": "La cronología del acceso norte se contrasta con el estudio epigráfico de 2024: la fecha de 1799 se asigna al pretil.",
       "accessed": "2026-11-19"
+    },
+    {
+      "id": "sm-corts-1428-biteca",
+      "title": "Fueros y actos de las Cortes de Morvedre de 1428",
+      "author": "Alfonso el Magnánimo; ficha BITECA",
+      "url": "https://philobiblon.upf.edu/xtf/servlet/org.cdlib.xtf.dynaXML.DynaXML?gobk=&source=%2Funified%2FDisplay%2F2824BITECA.MsEd.xml&style=MsEd.xsl",
+      "type": "transcripción de la datación del manuscrito",
+      "year": 1428,
+      "locator": "Arxiu Històric Municipal de València, Caja 8, núm. 6, f. xiii v (BITECA manid 2824)",
+      "note": "La datación nombra la iglesia de Santa María de Morvedre como lugar de celebración y de publicación el 9 de diciembre de 1428."
+    },
+    {
+      "id": "sm-corts-cuadro",
+      "title": "Las Cortes forales valencianas",
+      "author": "María José Carbonell Boria",
+      "url": "https://www.cortsvalencianes.es/sites/default/files/media/file_author/61_las_cortes.pdf#page=6",
+      "type": "cronología de las Cortes",
+      "locator": "Corts. Anuario de Derecho Parlamentario, p. 66 (p. 6 del PDF)",
+      "note": "El cuadro registra Valencia–Sagunto para 1428, pero no una reunión de 1448. Esto no demuestra por sí solo que ninguna reunión tuviera lugar."
     },
     {
       "id": "sm-pretil-wikiloc-2025",
