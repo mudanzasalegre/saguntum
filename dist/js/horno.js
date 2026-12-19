@@ -158,6 +158,13 @@ export function createHorno({record,site,project=projectDefault,heightAt=()=>3.8
  b.box(key('mecanismo-campanas','proceso','dark'),0,44.25,0,2.7,1.0,2.3);for(const z of[-1.4,1.4])b.cylinder(key('mecanismo-campanas','proceso','silver'),0,45.0,z,.23,.23,1.45,16);
  // Four 1.22 m uptakes merge into two high bleeder pipes. Lost external plant is omitted.
  const gasPaths=[];for(const z of[-2.0,2.0])for(const sign of[-1,1]){const points=[[sign*2.72,27.2,z],[sign*4.25,30.5,z],[sign*4.25,44.2,z],[sign*3.55,47.2,z],[0,50.85,z]];pipe(b,key('tubos-pantalon','proceso','silver'),points,.61,{segments:42,radial:12});gasPaths.push({id:"uptake-"+gasPaths.length,role:"uptake",points,radius:.61});}
+ // The two visible joints on the northeast fork; no alteration to the gas paths.
+ for(const {points} of gasPaths.filter(p=>p.points[0][2]===2)){
+  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)),false,'centripetal');
+  const g=new THREE.TorusGeometry(.626,.037,6,16),t=.89;
+  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),curve.getTangent(t)));
+  g.translate(...curve.getPoint(t).toArray());b.geom(key('tubos-pantalon','proceso','silver'),g,ID,.86);g.dispose();
+ }
  for(const z of HORNO_BLEEDERS.z){const {bottom,joint,cap:capY,radius}=HORNO_BLEEDERS,axis=[[0,bottom,z],[0,joint,z],[0,capY,z]];gasPaths.push({id:'purga-'+z,role:'bleeder',points:axis,radius},{id:'salida-'+z,role:'outlet',points:[[0,56.0,z],[1.0,55.4,z],[6.7,52.7,z]],radius:.65});pipe(b,key('purgas-gas','proceso','silver'),axis,radius,{segments:22,radial:16});const cap=new THREE.SphereGeometry(radius,18,10,0,TAU,0,PI/2);cap.translate(0,capY,z);b.geom(key('valvulas-gas','proceso','silver'),cap);cap.dispose();b.cylinder(key('valvulas-gas','proceso','frame'),0,63.25,z,.07,.07,1.55,10);b.box(key('balancines-valvula','proceso','frame'),0,64.10,z,3.72,.20,.15);b.beam(key('tirantes-valvula','proceso','dark'),[-1.72,64.05,z],[1.63,63.80,z],.035);for(const y of[51.2,55.6,60.5])torus(b,key('bridas-gas','proceso','dark'),0,y,z,.835,.055,0,TAU,32);pipe(b,key('salida-gas','proceso','silver'),[[0,56.0,z],[1.0,55.4,z],[6.7,52.7,z]],.65,{segments:22,radial:12});
   const poly=[{x:-1.6,z:z-1.5},{x:1.6,z:z-1.5},{x:1.6,z:z+1.5},{x:-1.6,z:z+1.5}];grating(b,key('plataformas-valvulas','estructura','dark'),poly,60.5,.19,.035);for(let i=0;i<4;i++){const a=poly[i],c=poly[(i+1)%4];rail(b,'barandillas-valvulas','estructura',[a.x,a.z],[c.x,c.z],60.5,1.05,1.6);}}
  // Reconstructed crane decks with visible cantilever triangles, rails and lifting trolley.
