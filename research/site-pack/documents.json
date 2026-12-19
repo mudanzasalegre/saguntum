@@ -18,6 +18,12 @@
       "gzipSha256": "6a73d552ee93d1d41578ca3175bebd5f6552e535f7992295a59fc2aeb587b2cc",
       "sha256": "98690982e777d7a400bee367a4d5862141c731b9d4ce482392d565239bfa4715"
     },
+    "barrio-plan": {
+      "bytes": 1335886,
+      "gzipBytes": 164889,
+      "gzipSha256": "7ab9d9ce4a79b0f7ca28a34e1a74d732a846ee10f8d13ce5ff98312b6e3d452a",
+      "sha256": "817733af4f55d0f1118c97c03922149a8f8b8336584aab21969085c971b4de52"
+    },
     "coast-cartography": {
       "bytes": 679023,
       "gzipBytes": 102152,
