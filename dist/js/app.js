@@ -1,5 +1,5 @@
 import {readAtlasDocument} from './atlas-runtime-json.js';
-import {ciudadelaNeckDetail} from './castle-ciudadela-neck.js';
+import {northAtlasTerrain,composeSaguntoPhoto,primeNorthTerrain} from './sagunto-north-terrain.js';
 import {CASTELL_PAVING,setCastellPavingEra} from './theatre-castell-paving.js';
 import {fitTheatreGraniteTerrain} from './theatre-road-rigola.js';
 import {phoneScreen} from './mobile-entry-policy.js';
@@ -345,7 +345,7 @@ function refreshMap(){
 import {sectorBrowser} from './sector-browser.js';
 import {drawSectorPlan,releaseSectorPlan} from './sector-photo.js';
 import {readSector,sectorHash,sectorPose} from './atlas-sectors.js';
-import {utmToAtlas as sectorToAtlas} from './sagunto-urban-extension.js';
+import {utmToAtlas as sectorToAtlas,extendSaguntoUrban,atlasBridgeDecks} from './sagunto-urban-extension.js';
 let sectorView=null,sectorUI,framedSector=null;
 function selectionFromHash(){
  const sector=readSector(location.hash);
@@ -955,6 +955,35 @@ async function ensureRegion(region,place){
  try{await task;}finally{regionLoads.delete(key);}
 }
 
+// Start the independent local maps while the monument models are being
+// built. Their data still meet in the same order at the ground/streets step.
+function prepareSaguntoMap(place){
+ const focus=renderer.atlasFocus,extend=!phoneDetail||northVisits.has(place);
+ const limit=Math.min(renderer.capabilities.maxTextureSize,renderer.atlasProfile?.textureSize??4096);
+ const north=northAtlasTerrain(elevation,rawHeight);
+ const extension=north.then(async extended=>{
+  if(extend){
+   try{return await extendSaguntoUrban(geo,extended.data.bounds,extended.sectors,focus);}
+   catch(error){console.warn('Contexto de Sagunto',error);}
+  }
+  return {geo,decks:[]};
+ });
+ const mosaic=north.then(extended=>extended.photo?
+  composeSaguntoPhoto(limit,elevation.bounds,extended.data.bounds,extended.photo,focus):null)
+  .catch(error=>({error}));
+ const photoCanvas=async()=>{
+  const value=await mosaic;
+  if(value?.error)throw value.error;
+  return value;
+ };
+ const facades=Promise.all([loadSaguntoFacades(),atlasSafeMode()?null:import('./atlas-regional-buildings.js').catch(()=>null)]);
+ // Warm the same modules whose exports are consumed below. In particular
+ // the fifteen small ditch refinements no longer wait on fifteen round trips.
+ Promise.all([import('./sagunto-west-ground.js'),import('./sagunto-station-context.js'),
+  import('./sagunto-sant-miquel.js'),import('./sagunto-doctor-palos.js')]).catch(()=>{});
+ return {north,extension,photoCanvas,facades};
+}
+
 async function buildRegion(region,ids,place){
  const include=id=>!ids||ids.has(id);
  const distantCastle=region==='sagunto'&&!include('castle')?castleOverview():null;
@@ -994,6 +1023,8 @@ async function buildRegion(region,ids,place){
  }
  if(region==='sagunto'){
  const castleFinishes=include('castle')&&!atlasSafeMode()?prepareCastleFinishes():null;
+ const mapReady=prepareSaguntoMap(place);
+ if(include('glorieta'))import('./glorieta.js').catch(()=>{});
  $('loading-status').textContent='Modelando el patrimonio del casco histórico…';await pause();
  monuments=createMonuments({include,heightAt:rawHeight,project,data:geo,castleVisit:castleData,theatreVisit:theatreData,deferCastle:true});addToRegion(monuments.group);
  sacred=createSacredHeritage({include,heightAt:rawHeight,project,landmarks,data:geo,santaMariaVisit:churchData,santaMariaContext:churchContextData,plazaContext:plazaContextData,calvarioVisit:calvarioData,calvarioContext:calvarioContextData,berenguerContext:berenguerContextData,sangreVisit:sangreData,sangreContext:sangreContextData,salvadorVisit:salvadorData,salvadorContext:salvadorContextData});addToRegion(sacred.group);await pause();civic=createCivicHeritage({include,heightAt:rawHeight,project,landmarks,data:geo,plazaVisit:plazaData,plazaContext:plazaContextData,santaMariaContext:churchContextData,juderiaVisit:juderiaData,juderiaContext:juderiaContextData,berenguerVisit:berenguerData,berenguerContext:berenguerContextData,museoVisit:museoData,museoContext:museoContextData});addToRegion(civic.group);await pause();
@@ -1010,68 +1041,14 @@ async function buildRegion(region,ids,place){
  for(const id of streets?.parts||[])excludeBuildingIds.add(id);
  for(const id of [...theatreBuildingIds,...monuments.castleBuildingIds,...(sacred.excludedBuildingIds||[]),...(civic.excludedBuildingIds||[]),...(archaeology.excludedBuildingIds||[])])excludeBuildingIds.add(String(id));
  const excludedRoads=new Set([...(glorietaBuildings.excludedRoadIds||[]).map(String),'733321149','733321150','1419281599',...theatreRoadIds,...monuments.castleRoadIds,...(sacred.excludedRoadIds||[]),...(civic.excludedRoadIds||[]),...(archaeology.excludedRoadIds||[])].map(String));
- const {northAtlasTerrain,composeSaguntoPhoto}=await import('./sagunto-north-terrain.js');
- const {extendSaguntoUrban,atlasBridgeDecks}=await import('./sagunto-urban-extension.js');
- const extended=await northAtlasTerrain(elevation,rawHeight);
+ const [extended,extension]=await Promise.all([mapReady.north,mapReady.extension]);
  const {cx,cz,rx,rz}=extended.shape;
  saguntoInside=(x,z,m=0)=>((x-cx)/(rx-m))**2+((z-cz)/(rz-m))**2<1;
- let extension={geo,decks:[]};
- if(!phoneDetail||northVisits.has(place)){
-  try{extension=await extendSaguntoUrban(geo,extended.data.bounds,extended.sectors,renderer.atlasFocus);}
-  catch(error){console.warn('Contexto de Sagunto',error);}
- }
  const urbanData={...extension.geo,roads:extension.geo.roads.filter(r=>!excludedRoads.has(String(r.osmId||r.id)))};
  saguntoBridges=atlasBridgeDecks(extension.decks,project,saguntoInside);
  if(saguntoBridges.segments.length)addToRegion(saguntoBridges.group);
- // Coarse terrain cells bridge over the documented dip at Ciudadela's western approach.
- const conejeraSlope=(await import('./castle-conejera-ladera.js')).createConejeraOuterSlope(project);
- const tresCastelletsGround=(await import('./castle-tres-castellets-ground.js')).createTresCastelletsGround(project);
- const tresCastelletsLowerGround=(await import('./castle-tres-castellets-lower-ground.js')).createTresCastelletsLowerGround(project);
- const castleWestMeshDetail=[tresCastelletsGround.detail,conejeraSlope.detail,monuments.forumNorthSlope.detail,{minX:-389,maxX:-345,minZ:260,maxZ:311,step:2.5},{minX:-503,maxX:-433,minZ:193,maxZ:247,step:1.0}];
- const neckDetail=ciudadelaNeckDetail(project);
- const bench=(await import('./castle-espolon-south-bench.js')).createEspolonSouthBench(project);
- const shoulder=(await import('./castle-espolon-north-shoulder.js')).createEspolonNorthShoulder(project);
- const outerToe=(await import('./castle-espolon-outer-toe.js')).createEspolonOuterToe(project);
- const {createDosMayoApron,createDitchFlank}=await import('./castle-dos-mayo-apron.js');
- const apron=createDosMayoApron(project,{includeFlank:false,includeFosoToe:false}),ditchFlank=createDitchFlank(project);
- const wallToe=(await import('./castle-san-fernando-wall-toe.js')).createSanFernandoWallToe(project);
- const ciudadelaEastApron=(await import('./castle-ciudadela-east-apron.js')).createCiudadelaEastApron(project);
- const {createFosoCurveToe}=await import('./castle-ciudadela-foso-curva.js');
- const fosoCurveToe=createFosoCurveToe(project);
- const {refineFosoTerrain}=await import('./castle-ciudadela-foso-refine.js');
- const almenaraStrip=(await import('./castle-almenara-low-strip.js')).createAlmenaraLowStrip(project);
- const fosoFirme=(await import('./castle-ciudadela-foso-firme.js')).createCiudadelaFosoFirme(project);
- const southRock=(await import('./castle-dos-mayo-south-rock.js')).createDosMayoSouthRock(project);
- const quarryBench=(await import('./castle-dos-mayo-quarry-bench.js')).createDosMayoQuarryBench(project);
- const westOverlay={detail:apron.detail,additionalDetails:[wallToe.detail,wallToe.arrivalDetail,ciudadelaEastApron.detail],postMesh:(geometry,heightAt)=>refineFosoTerrain(geometry,refineFosoTerrain(geometry,refineFosoTerrain(geometry,refineFosoTerrain(geometry,refineFosoTerrain(geometry,refineFosoTerrain(geometry,refineFosoTerrain(geometry,heightAt,fosoFirme),almenaraStrip),southRock),{...tresCastelletsLowerGround,meshStep:.57}),{...quarryBench,meshStep:.45}),ditchFlank),fosoCurveToe),grade:(x,z,y)=>ciudadelaEastApron.grade(x,z,wallToe.grade(x,z,apron.grade(x,z,y)))};
- const refineWestBase=westOverlay.postMesh;
- westOverlay.postMesh=(geometry,heightAt)=>refineFosoTerrain(geometry,refineWestBase(geometry,heightAt),{...wallToe.exposedScarp,detail:wallToe.exposedScarp.meshDetail,meshStep:.32,grade:(x,z,y)=>y+.52*(wallToe.exposedScarp.grade(x,z,y)-y)});
- const scar=(await import('./castle-ciudadela-outer-scarp.js')).createCiudadelaOuterScarp(project);
- const precedingWestMesh=westOverlay.postMesh;
- westOverlay.postMesh=(geometry,heightAt)=>refineFosoTerrain(geometry,precedingWestMesh(geometry,heightAt),{...scar,meshStep:.26});
- const insideApron=(await import('./castle-ciudadela-inside-apron.js')).createCiudadelaInsideApron(project);
- const preInsideApron=westOverlay.postMesh;
- westOverlay.postMesh=(geometry,heightAt)=>refineFosoTerrain(geometry,preInsideApron(geometry,heightAt),{...insideApron,meshStep:.26});
- const eastInsideStrip=(await import('./castle-ciudadela-east-inside-strip.js')).createCiudadelaEastInsideStrip(project);
- const preEastInsideStrip=westOverlay.postMesh;
- westOverlay.postMesh=(geometry,heightAt)=>refineFosoTerrain(geometry,preEastInsideStrip(geometry,heightAt),{...eastInsideStrip,meshStep:.26});
- const lowerCut=(await import('./castle-dos-mayo-lower-cut.js')).createDosMayoLowerCut(project);
- const precedingLowerCut=westOverlay.postMesh;
- westOverlay.postMesh=(geometry,heightAt)=>refineFosoTerrain(geometry,precedingLowerCut(geometry,heightAt),lowerCut);
- const fosoNorthShoulder=(await import('./castle-foso-north-shoulder.js')).createFosoNorthShoulder(project);
- const precedingNorthShoulder=westOverlay.postMesh;
- westOverlay.postMesh=(geometry,heightAt)=>refineFosoTerrain(geometry,precedingNorthShoulder(geometry,heightAt),fosoNorthShoulder);
- const eastFosoToe=(await import('./castle-ciudadela-foso-east-toe.js')).createCiudadelaFosoEastToe(project);
- const precedingEastFosoToe=westOverlay.postMesh;
- westOverlay.postMesh=(geometry,heightAt)=>refineFosoTerrain(geometry,precedingEastFosoToe(geometry,heightAt),eastFosoToe);
- const dosMayoInnerHollow=(await import('./castle-dos-mayo-inner-hollow.js')).createDosMayoInnerHollow(project);
- const precedingDosMayoInnerHollow=westOverlay.postMesh;
- westOverlay.postMesh=(geometry,heightAt)=>refineFosoTerrain(geometry,precedingDosMayoInnerHollow(geometry,heightAt),dosMayoInnerHollow);
- const westLocalGrade=(x,z,y)=>outerToe.grade(x,z,shoulder.grade(x,z,bench.pocket.grade(x,z,bench.grade(x,z,monuments.castleNeck.grade(x,z,y)))));
- // Centimetric refinements of the outer ditch belong to the full visit.
- // The wide frame still uses the IGN surface, its foundations, road heights,
- // neck and escarpment. Avoid cutting hundreds of thousands of hidden facets.
- if(!include('castle'))delete westOverlay.postMesh;
+ const {westGround}=await import('./sagunto-west-ground.js');
+ const {castleWestMeshDetail,neckDetail,westLocalGrade,westOverlay,tresCastelletsLowerGround}=westGround(project,monuments,include('castle'));
  archaeology.forumGround=archaeology.sites['forum-plaza']?.group.userData.ground??streets?.forum;
  if(streets){
   archaeology.exclusions.push(...streets.excavations.exclusions);
@@ -1086,7 +1063,7 @@ async function buildRegion(region,ids,place){
  }
  const saguntoGround=(x,z)=>{const raw=monuments.surfaceHeight(x,z,extended.heightAt(x,z));return archaeology.forumGround?.terrainHeight(x,z,raw)??raw;};
  urban=createUrbanSurface({data:urbanData,project,heightAt:saguntoGround,patches:[...sacred.patches,...civic.patches,...archaeology.patches],exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||streets?.gardens||[])],openPassageIds:new Set([...(landmarks.juderia.osmIds||[]).map(s=>s.split('/')[1]),...(landmarks.juderia.secondaryGates||[]).map(s=>String(s.id))]),collisionPolygons:landmarkData.sites.filter(s=>s.id!=='juderia'&&s.footprint.length>=3).map(s=>s.footprint.map(c=>project(...c)))});
- $('loading-status').textContent='Dibujando el relieve y la ortofoto…';await pause();terrain=await createTerrain({data:extended.data,shape:extended.shape,photoCanvas:extended.photo?limit=>composeSaguntoPhoto(limit,elevation.bounds,extended.data.bounds,extended.photo,renderer.atlasFocus):null,meshOptions:{outerStep:14,localDetail:castleWestMeshDetail,phoneCoreMinX:place==='castle'?-413:undefined},localSurface:{detail:neckDetail,grade:westLocalGrade,overlay:westOverlay},heightAt:urban.groundHeight,patches:[...sacred.patches,...civic.patches,...archaeology.patches],renderer});addToRegion(terrain.group);monuments.buildCastle((x,z)=>tresCastelletsLowerGround.sourceAt(x,z)?terrain.meshHeightAt(x,z):terrain.architectureHeightAt(x,z),terrain.meshHeightAt,castleFinishes?.());
+ $('loading-status').textContent='Dibujando el relieve y la ortofoto…';await pause();terrain=await createTerrain({data:extended.data,shape:extended.shape,photoCanvas:extended.photo?mapReady.photoCanvas:null,meshOptions:{outerStep:14,localDetail:castleWestMeshDetail,phoneCoreMinX:place==='castle'?-413:undefined},localSurface:{detail:neckDetail,grade:westLocalGrade,overlay:westOverlay},heightAt:urban.groundHeight,patches:[...sacred.patches,...civic.patches,...archaeology.patches],renderer});addToRegion(terrain.group);monuments.buildCastle((x,z)=>tresCastelletsLowerGround.sourceAt(x,z)?terrain.meshHeightAt(x,z):terrain.architectureHeightAt(x,z),terrain.meshHeightAt,castleFinishes?.());
  theatreVisit()?.bindGround?.(terrain.meshHeightAt);churchVisit()?.bindGround?.(terrain.meshHeightAt);plazaVisit()?.bindGround?.(terrain.meshHeightAt);juderiaVisit()?.bindGround?.(terrain.meshHeightAt);calvarioVisit()?.bindGround?.(terrain.meshHeightAt);berenguerVisit()?.bindGround?.(terrain.meshHeightAt);sangreVisit()?.bindGround?.(terrain.meshHeightAt);salvadorVisit()?.bindGround?.(terrain.meshHeightAt);museoVisit()?.bindGround?.(terrain.meshHeightAt);porticVisit()?.bindGround?.(terrain.meshHeightAt);domusVisit()?.bindGround?.(terrain.meshHeightAt);circoVisit()?.bindGround?.(terrain.meshHeightAt);forumPlazaVisit()?.bindGround?.(terrain.meshHeightAt);necropolisVisit()?.bindGround?.(terrain.meshHeightAt);
  const {createStationContext}=await import('./sagunto-station-context.js');
  const {santMiquelPart,createSantMiquel}=await import('./sagunto-sant-miquel.js');
@@ -1095,7 +1072,7 @@ async function buildRegion(region,ids,place){
  const stationContext=saguntoStation=createStationContext({buildings:urbanData.buildings,rail:extension.rail||[],project,heightAt:terrain.meshHeightAt,inside:saguntoInside});
  for(const id of stationContext.usedIds)excludeBuildingIds.add(id);
  if(stationContext.group.children.length){applySaguntoRoofPhotography(stationContext.group,terrain.photo,extended.data.bounds);addToRegion(stationContext.group);}
- $('loading-status').textContent='Preparando las calles de Sagunto…';await pause();const [facades,features]=await Promise.all([loadSaguntoFacades(),atlasSafeMode()?null:import('./atlas-regional-buildings.js').catch(()=>null)]);
+ $('loading-status').textContent='Preparando las calles de Sagunto…';await pause();const [facades,features]=await mapReady.facades;
  const relief=facades&&features?.saguntoRelief(deviceProfile().mobile);
  city=regionCity({data:urbanData,streetMasks:streets?.streetMasks,saguntoFabric:facades,saguntoRelief:relief,project,heightAt:urban.groundHeight,urban,terrainHeightAt:terrain.meshHeightAt,castlePhoneSlope:phoneDetail&&place==='castle',inBounds:saguntoInside,excludeBuildingIds,exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||streets?.gardens||[])],vegetationExclusions:[...(archaeology.vegetationExclusions||[]),...(glorietaSite?.exclusions||streets?.gardens||[]),...(monuments.theatre?.userData.vegetationExclusions||[]),...(monuments.castle?.userData.vegetationExclusions||[])]});
  if(relief){
@@ -1108,11 +1085,10 @@ async function buildRegion(region,ids,place){
  // drawn in this Atlas. The territorial street already follows its DEM.
  if(monuments.theatre&&city.castellMountHeight)monuments.theatre.userData.environs.bindGround(monuments.theatre,terrain.meshHeightAt,city.castellMountHeight);
  const {createDoctorPalosEnvelopes}=await import('./sagunto-doctor-palos.js');
- const {utmToAtlas:palosToAtlas}=await import('./sagunto-urban-extension.js');
  fitTheatreGraniteTerrain(terrain.mesh.geometry,city.roads);
- const palos=createDoctorPalosEnvelopes({T:THREE,projectUtm:(x,z)=>project(...palosToAtlas(x,z)),heightAt:terrain.meshHeightAt,inside:saguntoInside});
+ const palos=createDoctorPalosEnvelopes({T:THREE,projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,inside:saguntoInside});
  if(palos.children.length)city.buildings.add(palos);
- city.buildings.add(createSantMiquel({projectUtm:(x,z)=>project(...palosToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:phoneDetail}));
+ city.buildings.add(createSantMiquel({projectUtm:(x,z)=>project(...sectorToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:phoneDetail}));
  const cuts=Object.values(archaeology.sites).flatMap(s=>s.currentMasks||[s.currentMask]).filter(mask=>mask&&mask.permanent!==false);
  if(streets){
   cuts.push(...streets.excavations.cuts);
@@ -1228,6 +1204,10 @@ function updateStatus(){
 }
 
 async function init(){
+ if(!wantsPlan()&&['','#atlas','#sagunto'].includes(location.hash)){
+  ensureRegionData('sagunto').catch(()=>{});
+  primeNorthTerrain();
+ }
  setupUI();initTheme({onChange:()=>{refreshMap();redrawDialogMap?.();updateStatus();}});const {inventories,entries}=await loadAtlasVisitRegistry();
  const regionFiles=['regional',inventories.landmarks,...inventories.archaeology,...inventories.port,...inventories.coast,'landscape-regions',...inventories.landscapes,'landscape-territory','atlas-data-summary','historic-context'];
  const visitFiles=['castle-visit','theatre-visit','theatre-plan','santa-maria-visit','santa-maria-plan','santa-maria-context','plaza-mayor-visit','plaza-mayor-plan','plaza-mayor-context','juderia-visit','juderia-plan','juderia-context','calvario-visit','calvario-plan','calvario-context','berenguer-visit','berenguer-plan','berenguer-context','sangre-visit','sangre-plan','sangre-context','salvador-visit','salvador-plan','salvador-context','museo-visit','museo-plan','museo-context','portic-visit','portic-plan','portic-context','domus-visit','domus-plan','domus-context','circo-visit','circo-plan','circo-context','necropolis-visit','necropolis-plan','necropolis-context','horno-visit','horno-plan','horno-context','talleres-visit','talleres-plan','talleres-context','museo-industrial-visit','museo-industrial-plan','museo-industrial-context','gerencia-visit','gerencia-plan','gerencia-context','casino-visit','casino-plan','casino-context','begona-visit','begona-plan','begona-context','economato-visit','economato-plan','economato-context','barrio-visit','barrio-plan','barrio-context','sanatorio-visit','sanatorio-plan','sanatorio-context','pantalan-paseo-visit','pantalan-paseo-plan','pantalan-maritimo-visit','pantalan-maritimo-plan','pantalan-context','grau-visit','grau-plan','grau-context',inventories.forumPlaza,'forum-plaza-visit','forum-plaza-plan','forum-plaza-context'];

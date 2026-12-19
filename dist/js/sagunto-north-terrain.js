@@ -18,6 +18,10 @@ function worldSource(){
  })().catch(error=>{pending=null;throw error;});
  return pending;
 }
+export function primeNorthTerrain(){
+ // An unsuccessful prefetch leaves the normal retry and local fallback intact.
+ worldSource().catch(()=>{});
+}
 const boundDistance=(x,z,b)=>Math.min(x-b.minX,b.maxX-x,z-b.minZ,b.maxZ-z);
 export async function northAtlasTerrain(elevation,original){
  try{
@@ -63,6 +67,8 @@ export const ASSUT_PHOTO=Object.freeze({
  bounds:Object.freeze([2500,-850,2650,-740])
 });
 export async function composeSaguntoPhoto(limit,old,scene,detail,focus=null){
+ const available=fetch(new URL('surface-photo/index.json',root))
+  .then(r=>r.ok?r.json():null).catch(()=>null);
  const [tile,urban]=await Promise.all([
   picture(new URL(detail.texture,root).href),
   picture(new URL('../assets/data/orthophoto.jpg',import.meta.url).href)
@@ -79,9 +85,7 @@ export async function composeSaguntoPhoto(limit,old,scene,detail,focus=null){
  }
  draw(tile,detail.bounds);
  try{
-  const catalog=await fetch(new URL('surface-photo/index.json',root));
-  if(!catalog.ok)throw Error('Índice PNOA no disponible');
-  const {sheets}=await catalog.json();
+  const {sheets}=(await available)??{sheets:{}};
   await boundedMap(saguntoPhotoSheets(sheets,old,scene,limit,focus),4,async sheet=>{
    try{
     const img=await picture(new URL('surface-photo/'+sheet.file,root).href);
