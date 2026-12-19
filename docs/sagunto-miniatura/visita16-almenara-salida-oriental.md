@@ -9,3 +9,5 @@ Los 159 sondeos virtuales del eje y su franja central encuentran suelo dibujado.
 ![Huella clara sobre la ortofoto y representación en Atlas y Simulador](visita16-almenara-salida-visores.webp)
 
 Base de la figura: Institut Cartogràfic Valencià / Generalitat Valenciana, ortofoto verdadera RGB de 2025, servicio WMS capa 2025PVAL0015_RGB, [CC BY](https://www.opendefinition.org/licenses/cc-by). Recorte y anotación propios. El aspecto del terreno circundante sigue pendiente de afinar.
+
+[Comprobación posterior del empalme y de los centros de celda sin lectura](visita16-almenara-empalme-oriental.md): distingue el suelo dibujado de lo que devuelve el registro de apoyo; no abre ni cambia el paso.
