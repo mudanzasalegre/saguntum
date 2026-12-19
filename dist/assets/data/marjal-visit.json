@@ -67,6 +67,11 @@
             "label": "Reportaje anterior sobre la visita · publicado en 2013",
             "url": "https://vamosdexcursion.blogspot.com/2013/11/la-marjal-dels-moros.html",
             "note": "Las fotos son una referencia histórica, no prueban el estado actual."
+          },
+          {
+            "label": "Generalitat Valenciana · Catálogo Valenciano de Zonas Húmedas: Marjal dels Moros (zona 5)",
+            "url": "https://mediambient.gva.es/documents/20550900/175086211/Ficha-05.pdf/c69e530d-3561-eff4-05e9-d679a1f0bf75?t=1670930539078#page=1",
+            "note": "La ficha cifra en 620,46 ha el ámbito catalogado entre Sagunt y Puçol, no la lámina de l’Estany ni la superficie de la maqueta."
           }
         ]
       }
@@ -511,6 +516,10 @@
     {
       "label": "OpenStreetMap · cartografía de caminos, lagunas y observatorios",
       "url": "https://www.openstreetmap.org/relation/1188416"
+    },
+    {
+      "label": "Generalitat Valenciana · Catálogo Valenciano de Zonas Húmedas: Marjal dels Moros (zona 5)",
+      "url": "https://mediambient.gva.es/documents/20550900/175086211/Ficha-05.pdf/c69e530d-3561-eff4-05e9-d679a1f0bf75?t=1670930539078#page=1"
     }
   ]
 }

@@ -24,7 +24,7 @@ Los emplazamientos proceden de cartografía existente. Los detalles de madera y 
 | [OpenStreetMap, relación 1188416](https://www.openstreetmap.org/relation/1188416) | Emplazamientos y geometrías de humedal, agua, caminos, observatorios y edificaciones. | Cartografía comunitaria de cobertura variable; el límite no sustituye al oficial. |
 | [IGN/CNIG, PNOA Máxima Actualidad](https://www.ign.es/wms-inspire/pnoa-ma) | Contraste visual de la morfología, parcelas y contexto. | El nombre del servicio no identifica por sí mismo el año de vuelo de este recorte. |
 
-El dato de unas 350 ha se etiqueta en el catálogo como «humedal descrito por CEACV». No se utiliza como superficie del polígono OSM ni como extensión jurídica de la ZEC/ZEPA. Las figuras y extensiones territoriales no son intercambiables.
+La descripción divulgativa del CEACV cita unas 350 ha sin fijar aquí un perímetro. La ficha de visita indica **620,46 ha de zona húmeda catalogada**, según la [ficha oficial de la Generalitat, zona 5](https://mediambient.gva.es/documents/20550900/175086211/Ficha-05.pdf/c69e530d-3561-eff4-05e9-d679a1f0bf75?t=1670930539078#page=1). Es el ámbito catalogado entre Sagunt y Puçol, no la superficie inundada, la extensión de la maqueta ni el deslinde de la ZEC/ZEPA.
 
 ## Georreferenciación y cartografía
 
