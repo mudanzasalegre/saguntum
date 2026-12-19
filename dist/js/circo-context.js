@@ -1,3 +1,4 @@
+import {pavingTexture} from './street-materials.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {createJuderiaContext} from './juderia-context.js';
@@ -6,17 +7,6 @@ import {pointInPolygon} from './urban-surface.js';
 const projectDefault=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const noise=n=>{const s=Math.sin(n*127.1+37.4)*43758.5453;return s-Math.floor(s);};
 
-function granularTexture(soil=false){
- const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
- const ctx=canvas.getContext('2d');ctx.fillStyle=soil?'#8b7f66':'#969b9c';ctx.fillRect(0,0,128,128);
- for(let i=0;i<3600;i++){
-  const n=Math.round(105+noise(i+400)*75);
-  ctx.fillStyle=soil?`rgba(${n},${Math.round(n*.88)},${Math.round(n*.67)},.36)`:`rgba(${n},${n},${n},.30)`;
-  ctx.fillRect(noise(i+1)*128,noise(i+75)*128,soil?1.3:1.1,soil?.8:1.1);
- }
- const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
- texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;return texture;
-}
 
 // The single street edge faces the preserved gate. Do not copy this design
 // around the corner or onto any other buildings in the shared street batch.
@@ -127,8 +117,8 @@ export function createCircoContext(options={}){
  const details=new THREE.Group(),vegetation=new THREE.Group();
  details.name='Circo · bordillos, bolardos y espejo vial';vegetation.name='Circo · plaza arbolada al norte';
  context.group.add(details,vegetation);context.vegetation=vegetation;
- const maps={asphalt:granularTexture(false),planting:granularTexture(true)};
- context.ownedResources.textures.push(...Object.values(maps));
+ const planting=pavingTexture('path');
+ context.ownedResources.textures.push(planting);
  const own={geometries:[],materials:[]};let ground=options.heightAt||(()=>0),mode='materials',disposed=false;
  const readingColor=options.visitData?.readingLegend?.find(r=>r.id==='contemporanea')?.color||original.readingColor||'#8d9b8b';
  const district=(original.districtOutline||[]).map(p=>project(...p));
@@ -219,12 +209,11 @@ export function createCircoContext(options={}){
   context.group.traverse(mesh=>{
    if(!mesh.isMesh)return;const d=mesh.userData;
    if(!d.circoContext){delete d.juderiaContext;d.circoContext=true;d.period='contemporary';}
-   if(d.materialKind==='paving'&&!d.normalizedSurface){
-    const kind=d.component==='circo-asfalto'?'asphalt':d.component==='circo-parterres'?'planting':'paving';
-    d.surfaceKind=kind;d.normalizedSurface=true;
-    const tint=new THREE.Color(kind==='asphalt'?'#626b6d':kind==='planting'?'#8f8065':d.component==='circo-aceras'?'#c6c3b7':'#d1cbbd');
-    const attr=mesh.geometry.attributes.color;for(let i=0;i<attr.count;i++)attr.setXYZ(i,tint.r,tint.g,tint.b);attr.needsUpdate=true;
-    if(kind!=='paving')d.baseMap=maps[kind];
+   if(d.materialKind==='paving'&&d.component==='circo-parterres'&&!d.normalizedSurface){
+    d.surfaceKind='planting';d.normalizedSurface=true;
+    const tint=new THREE.Color('#a39270'),attr=mesh.geometry.attributes.color;
+    for(let i=0;i<attr.count;i++)attr.setXYZ(i,tint.r,tint.g,tint.b);
+    attr.needsUpdate=true;d.baseMap=planting;
    }
    if(d.component==='circo-medianera'&&d.materialKind==='plaster'&&!d.blankWallTintApplied){
     const attr=mesh.geometry.attributes.color,pos=mesh.geometry.attributes.position;

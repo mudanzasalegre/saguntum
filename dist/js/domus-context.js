@@ -3,19 +3,6 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {createJuderiaContext} from './juderia-context.js';
 
 const projectDefault=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
-const noise=n=>{const s=Math.sin(n*127.1+37.4)*43758.5453;return s-Math.floor(s);};
-
-function asphaltTexture(){
- const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
- const ctx=canvas.getContext('2d');ctx.fillStyle='#969b9c';ctx.fillRect(0,0,128,128);
- for(let i=0;i<4200;i++){
-  const n=Math.round(110+noise(i+400)*75);ctx.fillStyle=`rgba(${n},${n},${n},.3)`;
-  ctx.fillRect(noise(i+1)*128,noise(i+75)*128,1.1,1.1);
- }
- const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
- texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;return texture;
-}
-
 /** Registered surroundings in world metres. The archaeological model owns the
  * modern host. Existing Salvador and other contexts retain their geometry.
  * Street widths and domestic facade details are explicitly interpretive.
@@ -27,7 +14,6 @@ export function createDomusContext(options={}){
  })};
  const context=createJuderiaContext({...options,contextData:renderData}),project=options.project||projectDefault;
  const details=new THREE.Group();details.name='Domus · bordillos de València y Josefa Daroqui';context.group.add(details);
- const asphalt=asphaltTexture();context.ownedResources.textures.push(asphalt);
  const own={geometries:[],materials:[]};let ground=options.heightAt||(()=>0),mode='materials',disposed=false;
  const readingColor=options.visitData?.readingLegend?.find(r=>r.id==='contemporanea')?.color||original.readingColor||'#8d9b8b';
  for(const mask of original.genericStreetExclusions||[])context.exclusions.push(mask.coordinates.map(p=>project(...p)));
@@ -78,12 +64,6 @@ export function createDomusContext(options={}){
   context.group.traverse(mesh=>{
    if(!mesh.isMesh)return;const d=mesh.userData;
    if(!d.domusContext){delete d.juderiaContext;d.domusContext=true;d.period='contemporary';}
-   if(d.materialKind==='paving'&&!d.normalizedSurface){
-    const road=d.component==='domus-asfalto';d.surfaceKind=road?'asphalt':'paving';d.normalizedSurface=true;
-    const tint=new THREE.Color(road?'#626b6d':'#cac7bb'),colors=mesh.geometry.attributes.color;
-    for(let i=0;i<colors.count;i++)colors.setXYZ(i,tint.r,tint.g,tint.b);colors.needsUpdate=true;
-    if(road)d.baseMap=asphalt;
-   }
    if(d.component==='juderia-pavimento')d.component='domus-entorno';
   });
  }

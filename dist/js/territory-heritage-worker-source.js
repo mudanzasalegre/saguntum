@@ -31,7 +31,9 @@ async function pack(model){
   const entry={name:t.name,channel:t.channel,center:t.center.toArray(),colorSpace:t.colorSpace,wrapS:t.wrapS,wrapT:t.wrapT,magFilter:t.magFilter,minFilter:t.minFilter,repeat:t.repeat.toArray(),offset:t.offset.toArray(),rotation:t.rotation,anisotropy:t.anisotropy,generateMipmaps:t.generateMipmaps};
   if(t.isDataTexture){
    Object.assign(entry,t.image,{type:t.type,format:t.format,flipY:t.flipY});
-   transfer.add(entry.data.buffer);
+   // Data textures may borrow the cached bytes for windows or paving. Let
+   // structured clone copy each backing buffer once for this message. A
+   // transfer would detach the cache and break the next visit in this worker.
   }else{
    entry.bitmap=await createImageBitmap(t.image,{imageOrientation:t.flipY?'flipY':'from-image',premultiplyAlpha:'none',colorSpaceConversion:'none'});
    transfer.add(entry.bitmap);
@@ -44,6 +46,7 @@ async function pack(model){
   const i=materials.length;materialIds.set(m,i);
   const data={type:m.type,options:Object.fromEntries(props.filter(k=>m[k]!==undefined).map(k=>[k,m[k]])),color:m.color?.toArray(),emissive:m.emissive?.toArray()};
   data.normalScale=m.normalScale?.toArray();
+  if(m.userData.roomBays)data.roomBays=true;
   for(const key of ['map','bumpMap','normalMap','roughnessMap','alphaMap','metalnessMap','emissiveMap','aoMap'])if(m[key])data[key]=await texture(m[key]);
   materials.push(data);return i;
  }

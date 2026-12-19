@@ -1,3 +1,4 @@
+import {pavingTexture} from './street-materials.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {createJuderiaContext} from './juderia-context.js';
@@ -5,16 +6,6 @@ import {createJuderiaContext} from './juderia-context.js';
 const projectDefault=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const noise=n=>{const s=Math.sin(n*127.1+37.4)*43758.5453;return s-Math.floor(s);};
 
-function granularTexture(grass=false){
- const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
- const ctx=canvas.getContext('2d');ctx.fillStyle=grass?'#939981':'#999b9c';ctx.fillRect(0,0,128,128);
- for(let i=0;i<3600;i++){
-  const v=noise(i+400),n=Math.round(115+v*60);ctx.fillStyle=grass?`rgba(${Math.round(n*.89)},${n},${Math.round(n*.62)},.38)`:`rgba(${n},${n},${n},.3)`;
-  ctx.fillRect(noise(i+1)*128,noise(i+75)*128,grass?.7:1.1,grass?2:1);
- }
- const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
- texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;return texture;
-}
 
 /** Current urban context in world metres. Host buildings belong to portic.js.
  * Source polygons are never moved and the context never flattens the terrain.
@@ -27,8 +18,8 @@ export function createPorticContext(options={}){
  const context=createJuderiaContext({...options,contextData:renderData}),project=options.project||projectDefault;
  const details=new THREE.Group(),vegetation=new THREE.Group();details.name='Antiga Moreria · bordillos y bancos';
  vegetation.name='Antiga Moreria · arbolado interpretado de PNOA';context.group.add(details,vegetation);context.vegetation=vegetation;
- const maps={asphalt:granularTexture(false),planting:granularTexture(true)};
- context.ownedResources.textures.push(...Object.values(maps));
+ const planting=pavingTexture('grass');
+ context.ownedResources.textures.push(planting);
  const own={geometries:[],materials:[]};let ground=options.heightAt||(()=>0),mode='materials',disposed=false;
  const readingColor=options.visitData?.readingLegend?.find(r=>r.id==='contemporanea')?.color||original.readingColor||'#8d9b8b';
  for(const mask of original.genericStreetExclusions||[])context.exclusions.push(mask.coordinates.map(p=>project(...p)));
@@ -137,12 +128,11 @@ export function createPorticContext(options={}){
   context.group.traverse(mesh=>{
    if(!mesh.isMesh)return;const d=mesh.userData;
    if(!d.porticContext){delete d.juderiaContext;d.porticContext=true;d.period='contemporary';}
-   if(d.materialKind==='paving'&&!d.normalizedSurface){
-    const kind=d.component==='portic-asfalto'?'asphalt':d.component==='portic-parterres'?'planting':'paving';
-    d.surfaceKind=kind;d.normalizedSurface=true;
-    const tint=new THREE.Color(kind==='asphalt'?'#626b6d':kind==='planting'?'#6d7951':d.component==='portic-aceras'?'#cac7bb':'#d2cbb8');
-    const attr=mesh.geometry.attributes.color;for(let i=0;i<attr.count;i++)attr.setXYZ(i,tint.r,tint.g,tint.b);attr.needsUpdate=true;
-    if(kind!=='paving')d.baseMap=maps[kind];
+   if(d.materialKind==='paving'&&d.component==='portic-parterres'&&!d.normalizedSurface){
+    d.surfaceKind='planting';d.normalizedSurface=true;
+    const tint=new THREE.Color('#677546'),attr=mesh.geometry.attributes.color;
+    for(let i=0;i<attr.count;i++)attr.setXYZ(i,tint.r,tint.g,tint.b);
+    attr.needsUpdate=true;d.baseMap=planting;
    }
    if(d.component==='juderia-pavimento')d.component='portic-entorno';
   });

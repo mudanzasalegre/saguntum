@@ -1,4 +1,5 @@
 import {applyContextFinish} from './heritage-context-finish.js';
+import {lightWindowSheet} from './context-joinery.js';
 import * as THREE from 'three';
 import {landscapeDetail} from './territory-heritage-models.js';
 
@@ -15,6 +16,7 @@ function unpack(data){
   if(r.color)m.color.fromArray(r.color);if(r.emissive)m.emissive.fromArray(r.emissive);
   if(r.normalScale)m.normalScale.fromArray(r.normalScale);
   for(const key of ['map','bumpMap','normalMap','roughnessMap','alphaMap','metalnessMap','emissiveMap','aoMap'])if(r[key]!==undefined)m[key]=textures[r[key]];
+  if(r.roomBays)lightWindowSheet(m);
   return m;
  });
  const attribute=a=>new THREE.BufferAttribute(a.array,a.size,a.normalized);

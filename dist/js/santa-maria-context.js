@@ -1,3 +1,6 @@
+import {layCourse,identifyCourse,readCourse} from './quarter-paving.js';
+import {registerDrawnWays} from './context-road-fragments.js';
+import {addFootways,withCavallersReturn} from './footway-edges.js';
 import {quarterElevations,oldTownMaterials,lightWindowSheet} from './quarter-elevations.js';
 import {andreu16Front,emitAndreu16Front} from './sagunto-sector21-andreu16-front.js';
 import {applyContextFinish,setContextFinishReading} from './heritage-context-finish.js';
@@ -183,7 +186,7 @@ class Batch{
   const group=new THREE.Group();group.name=name;group.userData={component,period};
   for(const[k,d]of this.parts){
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(d.p,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(d.u,2));geo.setAttribute('color',new THREE.Float32BufferAttribute(d.c,3));geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
-   if(k==='paving'){
+   if(k==='paving'||d.course){
     // This is one continuous street surface. Share normals at coincident
     // vertices instead of exposing each tessellation triangle as a stone slab.
     const normals=geo.attributes.normal,positions=geo.attributes.position,sums=new Map(),keys=[];
@@ -195,7 +198,7 @@ class Batch{
    if(k==='casement')lightWindowSheet(material);
    const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!['paving','joints','paint'].includes(k);mesh.receiveShadow=true;
    mesh.userData={santaMariaContext:true,component,period,materialKind:k,baseColor:material.color.clone(),baseMap:map,schematicFacade:component!=='santa-maria-escalinata'};
-   applyContextFinish(mesh,resources.contextFinish??=new Map(),resources.textures);
+    if(d.course)identifyCourse(mesh,d,textures);else applyContextFinish(mesh,resources.contextFinish??=new Map(),resources.textures);
     resources.geometries.push(geo);resources.materials.push(material);group.add(mesh);
   }
   return group;
@@ -491,7 +494,13 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
     }
    }
   }
-  for(const[id,b]of streetBatches)grounded.add(b.finish(id==='santa-maria-cervantes'?'Plaça de Cervantes · planta OSM':'Pavimento y bordes · '+id.replace('santa-maria-',''),id,'mixed',resources,textures));
+  const streetData=withCavallersReturn(contextData);
+  addFootways(streetData,ground,(id,a,b,c)=>batchFor(id).triangle('paving',a,b,c,'#c3baa7'));
+  registerDrawnWays(group,streetData,project);
+  for(const[id,b]of streetBatches){
+   layCourse(b,id,streetData,project,resources,textures);
+   grounded.add(b.finish(id==='santa-maria-cervantes'?'Plaça de Cervantes · planta OSM':'Pavimento y bordes · '+id.replace('santa-maria-',''),id,'mixed',resources,textures));
+  }
  }
  const focuses={},focusLocals=contextData.focusLocals||{'santa-maria-escalinata':[23.2,.35],'santa-maria-plaza-mayor':[56.556444,20.794145],'santa-maria-cavallers':[25.4,-16],'santa-maria-sagrario':[1.62,23.6],'santa-maria-berenguer':[-29.320773,19.929806]};
  const focusSpecs={
@@ -503,7 +512,7 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
  };
  const offset=a=>[a[0]*co+a[2]*si,a[1],-a[0]*si+a[2]*co];
  function updateFocuses(){for(const[id,coords]of Object.entries(focusLocals)){const spec=focusSpecs[id];if(!spec)continue;const p=world(...coords),target=new THREE.Vector3(p.x,spec.height(p.x,p.z),p.z),far=offset(spec.far),near=offset(spec.near);for(const v of[far,near])v[1]=Math.max(v[1],currentGround(target.x+v[0],target.z+v[2])+2.5-target.y);const bounds=new THREE.Box3(new THREE.Vector3(p.x-7,target.y-3,p.z-7),new THREE.Vector3(p.x+7,target.y+9,p.z+7));focuses[id]={id,label:spec.label,regionId:'sagunto',coordinate:geographical(p.x,p.z),coordinates:geographical(p.x,p.z),modelLocal:coords,target,offset:far,closeOffset:near,bounds,components:[id],kind:'context',sourceConfidence:'Source position; architectural detail and camera framing are interpretive.'};}}
- function applyMaterials(){group.traverse(mesh=>{if(!mesh.isMesh)return;const d=mesh.userData,m=mesh.material,periods=readingMode==='periods',vertexColors=!periods;if(m.vertexColors!==vertexColors){m.vertexColors=vertexColors;m.needsUpdate=true;}const map=periods?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}setContextFinishReading(mesh,periods);m.color.copy(d.baseColor);if(periods)m.color.set(PERIOD_COLORS[d.period]||PERIOD_COLORS.mixed);m.emissive.set(selected===d.component?'#4a3517':'#000000');m.emissiveIntensity=selected===d.component?.16:0;});}
+ function applyMaterials(){group.traverse(mesh=>{if(!mesh.isMesh)return;const d=mesh.userData,m=mesh.material,periods=readingMode==='periods',vertexColors=!periods;if(m.vertexColors!==vertexColors){m.vertexColors=vertexColors;m.needsUpdate=true;}const map=periods?null:d.baseMap;if(m.map!==map){m.map=map;m.needsUpdate=true;}setContextFinishReading(mesh,periods);readCourse(mesh,periods);m.color.copy(d.baseColor);if(periods)m.color.set(PERIOD_COLORS[d.period]||PERIOD_COLORS.mixed);m.emissive.set(selected===d.component?'#4a3517':'#000000');m.emissiveIntensity=selected===d.component?.16:0;});}
  function bindGround(ground){if(disposed||typeof ground!=='function')return;currentGround=ground;disposeLayer(grounded);buildBuildings(ground);buildSurfaces(ground);publicRealm.build({Batch,resources,textures,ground,add:part=>grounded.add(part)});updateFocuses();applyMaterials();group.updateMatrixWorld(true);return api;}
  function setReadingMode(mode){readingMode=mode==='periods'?'periods':'materials';applyMaterials();return readingMode;}
  function selectFocus(id){selected=publicRealm.selectionAliases[id]||(id&&focuses[id]?id:null);applyMaterials();return focuses[selected]||null;}

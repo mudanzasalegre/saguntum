@@ -296,7 +296,10 @@ export async function createTerrain({data,heightAt,surfaceHeight,renderer,patche
  // Below-floor skirts connect foundations to the tiny mesh accommodations.
  // They stop below thresholds and never close an arcade or a courtyard above ground.
  const foundationPositions=[];
- for(const patch of patches){if(patch.walkable||!patch.polygon?.length||!Number.isFinite(patch.height))continue;const top=patch.height-.04;
+ // A ceiling on the terrain cannot support a wall. Around Santa María these
+ // are the subgrade of the stairs, terraces and roadway. The masonry and
+ // stair solids own their own sides, including the downhill return.
+ for(const patch of patches){if(patch.mode==='lower-only'||patch.walkable||!patch.polygon?.length||!Number.isFinite(patch.height))continue;const top=patch.height-.04;
    for(let i=0;i<patch.polygon.length;i++){const a=patch.polygon[i],b=patch.polygon[(i+1)%patch.polygon.length],bottom=Math.min(top-6,sample(a.x,a.z)-3,sample(b.x,b.z)-3);foundationPositions.push(a.x,top,a.z,b.x,top,b.z,b.x,bottom,b.z,a.x,top,a.z,b.x,bottom,b.z,a.x,bottom,a.z);}
  }
  if(foundationPositions.length){const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(foundationPositions,3));fg.computeVertexNormals();const foundations=new THREE.Mesh(fg,new THREE.MeshStandardMaterial({color:'#b4a58a',roughness:1,side:THREE.DoubleSide}));foundations.name='Zócalos bajo las cimentaciones';foundations.receiveShadow=true;group.add(foundations);}

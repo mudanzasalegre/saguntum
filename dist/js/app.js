@@ -14,6 +14,7 @@ import {atlasLights,atlasRim,applyAtlasLighting} from './atlas-appearance.js';
 import {cameraNearPlane} from './camera-depth.js';
 import {primeRegionTextures,queueVisiblePrograms} from './visible-programs.js';
 import * as THREE from 'three';
+import {localDrawing} from './context-road-fragments.js';
 import {atlasGlorietaBuildings} from './atlas-glorieta-overlaps.js';
 import {enableCastlePhoto} from './castle-west-photo.js';
 import {bindAtlasMouseLook} from './atlas-mouse-look.js';
@@ -1092,7 +1093,7 @@ async function buildRegion(region,ids,place){
  if(stationContext.group.children.length){applySaguntoRoofPhotography(stationContext.group,terrain.photo,extended.data.bounds);addToRegion(stationContext.group);}
  $('loading-status').textContent='Preparando las calles de Sagunto…';await pause();const [facades,features]=await mapReady.facades;
  const relief=facades&&features?.saguntoRelief(deviceProfile().mobile);
- city=regionCity({data:urbanData,streetMasks:streets?.streetMasks,saguntoFabric:facades,saguntoRelief:relief,project,heightAt:urban.groundHeight,urban,terrainHeightAt:terrain.meshHeightAt,castlePhoneSlope:phoneDetail&&place==='castle',inBounds:saguntoInside,excludeBuildingIds,exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||streets?.gardens||[])],vegetationExclusions:[...(archaeology.vegetationExclusions||[]),...(glorietaSite?.exclusions||streets?.gardens||[]),...(monuments.theatre?.userData.vegetationExclusions||[]),...(monuments.castle?.userData.vegetationExclusions||[])]});
+ city=regionCity({data:urbanData,streetMasks:streets?.streetMasks,saguntoFabric:facades,saguntoRelief:relief,project,heightAt:urban.groundHeight,urban:localDrawing(urban,sacred.group,civic.group,archaeology.group),terrainHeightAt:terrain.meshHeightAt,castlePhoneSlope:phoneDetail&&place==='castle',inBounds:saguntoInside,excludeBuildingIds,exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||streets?.gardens||[])],vegetationExclusions:[...(archaeology.vegetationExclusions||[]),...(glorietaSite?.exclusions||streets?.gardens||[]),...(monuments.theatre?.userData.vegetationExclusions||[]),...(monuments.castle?.userData.vegetationExclusions||[])]});
  if(relief){
   city.updatePhotography=features.registerRegionalGround(relief,terrain,renderer);
   idleRegionalGround=features.idleRegionalGround;

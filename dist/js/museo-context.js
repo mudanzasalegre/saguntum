@@ -116,7 +116,8 @@ export function createMuseoContext(options={}){
    if(!mesh.isMesh)return;const d=mesh.userData,m=mesh.material;
    delete d.juderiaContext;d.museoContext=true;d.period='barrio';
    const periods=mode==='periods',map=periods?null:d.baseMap||null;
-   if(m.bumpMap!==map){m.bumpMap=map;m.needsUpdate=true;}
+   const bump=periods?null:d.courseBump||map;
+   if(m.bumpMap!==bump){m.bumpMap=bump;m.needsUpdate=true;}
    m.bumpScale=['tile','stone','paving'].includes(d.materialKind)?.018:.008;
    m.map=map;m.vertexColors=!periods;m.color.copy(d.baseColor);if(periods)m.color.set(readingColor);
   });

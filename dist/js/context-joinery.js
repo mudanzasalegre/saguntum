@@ -85,6 +85,8 @@ export function windowSheet(){
 }
 
 export function lightWindowSheet(material){
+ if(material.userData.roomBays)return;
+ material.userData.roomBays=true;
  const prior=material.onBeforeCompile,key=material.customProgramCacheKey();
  const night=realismUniforms.night;
  material.customProgramCacheKey=()=>key+'-roombay-2';

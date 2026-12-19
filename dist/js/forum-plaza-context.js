@@ -6,14 +6,6 @@ import {pointInPolygon} from './urban-surface.js';
 const projectDefault=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
 const noise=n=>{const s=Math.sin(n*127.1+37.4)*43758.5453;return s-Math.floor(s);};
 
-function asphaltTexture(){
- const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
- const ctx=canvas.getContext('2d');ctx.fillStyle='#979c9d';ctx.fillRect(0,0,128,128);
- for(let i=0;i<3300;i++){const n=Math.round(105+noise(i+400)*75);ctx.fillStyle=`rgba(${n},${n},${n},.28)`;ctx.fillRect(noise(i+1)*128,noise(i+75)*128,1.1,1.1);}
- const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
- texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;return texture;
-}
-
 /** Exterior streets and neighbouring cadastral fabric of Plaza del Fórum.
  * World x/z metres, independent of the park's local transform. The complete
  * mapped park, its lowered archaeology, historic facades, ramps and gardens
@@ -27,7 +19,6 @@ export function createForumPlazaContext(options={}){
  const occupancyData={...(options.data||{}),buildings:[...(options.data?.buildings||original.buildings||[]),...occlusion]};
  const context=createJuderiaContext({...options,data:occupancyData,contextData:renderData});
  const details=new THREE.Group(),vegetation=new THREE.Group();details.name='Fórum · bordillos exteriores';vegetation.name='Fórum · vegetación a cargo del modelo del parque';context.group.add(details,vegetation);context.vegetation=vegetation;
- const asphalt=asphaltTexture();context.ownedResources.textures.push(asphalt);
  const own={geometries:[],materials:[]};let ground=options.heightAt||(()=>0),mode='materials',disposed=false;
  const district=(original.districtOutline||[]).map(p=>project(...p)),blankWalls=(original.facadeOcclusion||[]).map(r=>r.coordinates.map(p=>project(...p)));
  const readingColor=options.visitData?.readingLegend?.find(r=>r.id==='ciudad')?.color||original.readingColor||'#8d9b8b';
@@ -65,12 +56,6 @@ export function createForumPlazaContext(options={}){
   context.group.traverse(mesh=>{
    if(!mesh.isMesh)return;const d=mesh.userData;
    delete d.juderiaContext;d.forumPlazaContext=true;d.period='contemporary';
-   if(d.materialKind==='paving'&&!d.normalizedSurface){
-    const isAsphalt=d.component==='forum-plaza-asfalto';d.surfaceKind=isAsphalt?'asphalt':'paving';d.normalizedSurface=true;
-    const tint=new THREE.Color(isAsphalt?'#626b6d':'#c8c6bc'),attr=mesh.geometry.attributes.color;
-    if(attr){for(let i=0;i<attr.count;i++)attr.setXYZ(i,tint.r,tint.g,tint.b);attr.needsUpdate=true;}
-    if(isAsphalt)d.baseMap=asphalt;
-   }
    if(d.component==='forum-plaza-medianera'&&d.materialKind==='plaster'&&!d.blankWallTintApplied){
     const attr=mesh.geometry.attributes.color,pos=mesh.geometry.attributes.position;
     if(attr){for(let i=0;i<attr.count;i++)if(blankWalls.some(p=>pointInPolygon(pos.getX(i),pos.getZ(i),p))){const c=new THREE.Color('#d0c5b3').multiplyScalar(.97+noise(i)*.045);attr.setXYZ(i,c.r,c.g,c.b);}attr.needsUpdate=true;}

@@ -1,3 +1,4 @@
+import {portFootways} from './footway-edges.js';
 import {avenueLine} from './factory-promenade.js';
 import {orchard} from './context-trees.js';
 import {portFronts,footprintTest} from './port-context-fronts.js';
@@ -55,6 +56,11 @@ export function createMuseoIndustrialContext({contextData={},visitData={},projec
   const flat=(kind,outer,holes,y,color)=>{const rings=[outer,...holes],verts=rings.flat(),ix=THREE.ShapeUtils.triangulateShape(outer.map(v=>new THREE.Vector2(v.x,v.z)),holes.map(r=>r.map(v=>new THREE.Vector2(v.x,v.z)))),a=[];for(const t of ix)for(const i of t)a.push(verts[i].x,y,verts[i].z);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));add(kind,g,color);};
   const linePoints=r=>r.coordinates.map(p=>project(...p));
   const walk=(points,spacing,fn)=>{let next=0,travel=0;for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);if(l<.001)continue;for(;next<travel+l;next+=spacing){const t=(next-travel)/l;if(t>=0)fn({x:a.x+dx*t,z:a.z+dz*t},{x:dx/l,z:dz/l},next);}travel+=l;}return travel;};
+  portFootways(contextData,ground,positions=>{
+   const strip=new THREE.BufferGeometry();
+   strip.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+   add('paving',strip,'#bdb7aa');
+  });
   const pavement=contextData.pavementMesh;
   if(pavement){const lift=pavement.surfaceLiftM??.035,vertices=pavement.vertices.map(([x,z])=>[x,ground(x,z)+lift,z]);for(const part of pavement.groups){const a=[];for(const ix of part.indices)a.push(...vertices[ix]);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));const kind=part.component==='museo-industrial-road'?'asphalt':part.component==='museo-industrial-gravel'?'gravel':part.component==='museo-industrial-yard'?'concrete':'paving',color=kind==='asphalt'?'#858a84':kind==='gravel'?'#b9ad91':kind==='concrete'?'#b7b4a7':part.component==='museo-industrial-island'?'#aeb6a4':'#c9c3b3';add(kind,g,color);for(let i=0;i<part.indices.length;i+=3){const p=part.indices.slice(i,i+3).map(ix=>vertices[ix]);qa.groundSamples.push({kind:part.component,x:p.reduce((s,v)=>s+v[0]/3,0),z:p.reduce((s,v)=>s+v[2]/3,0)});}}}
   const sourcePolygons=(contextData.surfaces||[]).map(r=>({component:r.component,outer:linePoints(r),holes:(r.holes||[]).map(p=>p.map(q=>project(...q)))}));
