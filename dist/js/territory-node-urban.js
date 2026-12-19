@@ -3,7 +3,7 @@ import {Fn,attribute,uv,texture,mat3,mat4,float,vec2,vec3,vec4,mix,clamp,floor,f
   sin,cos,asin,atan,sign,normalize,smoothstep,sqrt,positionGeometry,cameraPosition,modelWorldMatrix,
   cameraViewMatrix,normalViewGeometry,vertexColor,varying,varyingProperty,diffuseColor,instancedBufferAttribute} from 'three/tsl';
 import {urbanMaterialRecord} from './territory-urban-material-record.js';
-import {buildingNodes,skylineNodes,detailNodes} from './territory-node-urban-architecture.js';
+import {buildingNodes,skylineNodes,detailNodes,plazaRoofNodes} from './territory-node-urban-architecture.js';
 import {streetNodes} from './territory-node-urban-street.js';
 import {liveUniform} from './territory-node-urban-light.js';
 
@@ -88,6 +88,7 @@ export function urbanNodeMaterial(source,object,renderer){
   if(!record)return null;
   switch(record.kind){
     case 'architecture':return buildingNodes(source,record);
+    case 'plaza-roof':return plazaRoofNodes(source);
     case 'skyline':return skylineNodes(source,record);
     case 'facade-details':return detailNodes(source);
     case 'street':return streetNodes(source,record);

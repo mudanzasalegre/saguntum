@@ -1,3 +1,4 @@
+import {plazaDuplicates} from './glorieta-terraces.js';
 import {createCity} from './city.js';
 import {createUrbanSurface} from './urban-surface.js';
 
@@ -29,8 +30,11 @@ export function createGlorietaSurroundings(data,{project,heightAt}){
 }
 
 export function resolveFrontageShells(buildings,corrections){
+ // Keep both records until buildGlorietaBuildings can use the cadastral
+ // entrance and drop the duplicate OSM shell, as in the main Atlas.
+ const keep=new Set([...plazaDuplicates(buildings).values()].flat());
  const parts=buildings.buildings.flatMap(row=>{
-  if(!Object.hasOwn(corrections,row.id))return [row];
+  if(!Object.hasOwn(corrections,row.id)||keep.has(row.id))return [row];
   return corrections[row.id].map((polygon,i)=>({...row,...polygon,id:row.id+'-exterior-'+i,parentId:row.id}));
  });
  return {...buildings,buildings:parts};

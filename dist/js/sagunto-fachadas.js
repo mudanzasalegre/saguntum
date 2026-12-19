@@ -5,6 +5,7 @@ import * as T from 'three';
 import {buildingStyle,baysOn,balconyBay,edgeSeed,joineryTone} from './territory-building-style.js';
 import {project as projectTerritory} from './territory-coordinates.js';
 import {roofFabric} from './territory-building-roof.js';
+import {roofCourse} from './roof-finish.js';
 import {decodeAtlasPayload} from './atlas-runtime-json.js';
 
 let loader;
@@ -52,13 +53,14 @@ export function drawSaguntoRoof({part,p,holes,area,roofY,groundHigh,h,tile,roof,
   profile=[nx,nz,(lo+hi)*.5,Math.min(.36,4.2/width)];
  }
  const rings=[p,...holes].map(ring=>ring.map(v=>[v.x,v.z]));
+ const course=roofCourse(p,buffer.repeat||2,profile);
  const result=roofFabric({rings,profile,style:part?.style,lid:roof,rect:null,x,z,roof:roofY,height:h,groundHigh,absolutePlane,section,
   face(points,elevations,surface,color=roof){
    for(let i=1;i<points.length-1;i++){
     const verts=[0,i,i+1].map(k=>[points[k][0],elevations[k],points[k][1]]);
     const [a,b,c]=verts;
     if((b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2])<0)verts.reverse();
-    tri(buffer,...verts,color);
+    tri(buffer,...verts,color,verts.flatMap(course));
    }
   }});
  return result;

@@ -163,6 +163,46 @@ const facade=wgslFn(`fn cadastralFacade(metric:vec4f,data:vec4f,bayIn:vec2f,base
  return mat4x4f(vec4f(color,mix(rough,.24,gl)),vec4f(pn,mix(metal,0.,gl)),vec4f(emission,blocked),vec4f(skyWeight,0.));
 }`);
 
+// Same eave-aligned courses and distance ramp as roof-finish.js.
+const course=wgslFn(`fn roofCourse(base:vec3f,metric:vec2f,kind:f32,range:f32)->vec3f{
+ let footprint=fwidth(metric);
+ let vis=(1.-smoothstep(42.,148.,range))*(1.-smoothstep(.067,.20,max(footprint.x,footprint.y)));
+ if(vis<.001||kind<3.9||kind>6.1){return base;}
+ let pan=kind>4.5&&kind<5.5;
+ let sheet=kind>=5.5;
+ let size=select(select(vec2f(.3),vec2f(.194,.358),pan),vec2f(.195,2.4),sheet);
+ let tile=metric/size;
+ let delta=max(vec2f(.003),.64*footprint/size);
+ let cell=fract(tile);
+ let edge=min(cell,vec2f(1.)-cell);
+ let joint=vec2f(1.)-smoothstep(vec2f(.016)-delta,vec2f(.016)+delta,edge);
+ let patches=fract(dot(floor(tile),vec2f(.217,.491))+.319*fract(dot(floor(tile),vec2f(.41,.69))));
+ let fine=fract(52.982*fract(dot(floor(metric*126.),vec2f(.06711,.005837))));
+ var shade=1.+(fine-.5)*.11*(1.-smoothstep(.006,.026,max(footprint.x,footprint.y)));
+ if(pan){
+  let ridge=cos(6.283185*cell.x);
+  let tread=1.-smoothstep(.026,.142,cell.y);
+  shade*=.98+.215*ridge+.093*sin(6.283185*cell.x)-.27*tread+.18*(patches-.5);
+ }else if(sheet){
+  let rib=1.-smoothstep(.085-delta.x,.16+delta.x,edge.x);
+  shade*=1.+rib*mix(.24,-.26,step(.5,cell.x))-.19*joint.y;
+ }else{
+  let panel=fract(tile*.1);
+  let gap=min(panel,vec2f(1.)-panel);
+  let expansion=1.-smoothstep(.003,.008+max(delta.x,delta.y)*.1,min(gap.x,gap.y));
+  shade*=1.+.135*(patches-.5)-.28*max(joint.x,joint.y)-.23*expansion;
+ }
+ return base*mix(1.,shade,vis);
+}`);
+
+export function plazaRoofNodes(source){
+  const node=new MeshStandardNodeMaterial({side:source.side,roughness:source.roughness});
+  const range=positionView.length(),raster=texture(source.map,uv()).rgb;
+  const tiles=course(attribute('color','vec3'),attribute('roofMetric','vec2'),float(4),range);
+  node.colorNode=mix(tiles,raster,mix(.08,1,smoothstep(16,110,range)));
+  return node;
+}
+
 export function buildingNodes(source,record){
   const data=attribute('archData','vec4'),a=architectureScans(),surface=liveTexture(a.uArchSurface,true),relief=liveTexture(a.uArchRelief),
     joinery=liveTexture(a.uArchBay,true),glass=liveTexture(a.uArchGlass),field=urbanField();
@@ -189,8 +229,10 @@ export function buildingNodes(source,record){
     }
     return color;
   })();
-  const regional=photoRoofColor(finish,positionWorld.xz,roof,record.photography,false);
-  node.colorNode=photoRoofColor(regional,positionWorld.xz,roof.mul(.84),null);
+  const range=positionView.z.negate();
+  const tiles=course(finish,attribute('archMetric','vec4').xy,data.x.mul(roof),range);
+  const regional=photoRoofColor(tiles,positionWorld.xz,roof.mul(mix(.12,1.,smoothstep(22,135,range))),record.photography,false);
+  node.colorNode=photoRoofColor(regional,positionWorld.xz,roof.mul(mix(.13,.84,smoothstep(18,112,range))),null);
   node.roughnessNode=result.element(0).a;node.normalNode=result.element(1).xyz;node.metalnessNode=result.element(1).a;
   node.emissiveNode=result.element(2).rgb;
   applyUrbanLightNodes(node,true,result.element(2).a);return node;

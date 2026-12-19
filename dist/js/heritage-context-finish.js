@@ -87,9 +87,11 @@ export function applyContextFinish(mesh,cache,owned,clone=false,cloneGeometry=fa
   if(cloneGeometry)mesh.geometry=mesh.geometry.clone();
   const g=mesh.geometry,p=g.attributes.position;
   if(!g.attributes.normal)g.computeVertexNormals();
-  const n=g.attributes.normal,uv=new Float32Array(p.count*2),repeat=FAMILIES[role].metres;
-  for(let i=0;i<p.count;i++)uv.set(metricUV(p.getX(i),p.getY(i),p.getZ(i),n.getX(i),n.getY(i),n.getZ(i),repeat),2*i);
-  g.setAttribute('uv',new T.BufferAttribute(uv,2));
+  if(!(mesh.userData.roofCourse&&g.attributes.uv)){
+    const n=g.attributes.normal,uv=new Float32Array(p.count*2),repeat=FAMILIES[role].metres;
+    for(let i=0;i<p.count;i++)uv.set(metricUV(p.getX(i),p.getY(i),p.getZ(i),n.getX(i),n.getY(i),n.getZ(i),repeat),2*i);
+    g.setAttribute('uv',new T.BufferAttribute(uv,2));
+  }
   if(g.attributes.tangent)g.deleteAttribute('tangent');
   const material=clone?m.clone():m,pack=getPack(cache,role,owned);
   Object.assign(material,pack);material.needsUpdate=true;mesh.material=material;

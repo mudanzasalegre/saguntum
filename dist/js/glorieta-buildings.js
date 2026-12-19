@@ -1,3 +1,6 @@
+import {arrangeDecks,deckFrame,dressTerrace,frontageSpans} from './glorieta-terraces.js';
+import {finishPlazaRoofs} from './roof-finish.js';
+import {pavingTexture} from './street-materials.js';
 import {applyContextFinish} from './heritage-context-finish.js';
 import * as T from 'three';
 import {createAyuntamientoExterior} from './ayuntamiento-exterior.js';
@@ -5,7 +8,6 @@ import {selectGlorietaElevation,matchGlorietaPortals,drawGlorietaDoor} from './g
 
 const sx=111320*Math.cos(39.679*Math.PI/180);
 const project=([lon,lat])=>[(lon+.278)*sx,(39.679-lat)*111320];
-const median=a=>a.sort((u,v)=>u-v)[Math.floor(a.length/2)];
 const colours={ayuntamiento:'#e2dac5',auditorio:'#cbbfb2',mercado:'#d7c7a5',biblioteca:'#d6c3a7',cazadores:'#a96058',bancaja:'#c28b6e'};
 const homes=['#c58c70','#d9b297','#ded4b9','#d3af88','#ab7866','#c9c6bb','#d8c2a4'];
 const hash=id=>Array.from(id).reduce((h,k)=>(31*h+k.charCodeAt(0))>>>0,7);
@@ -154,12 +156,11 @@ export function buildGlorietaBuildings(data,heightAt,includeTownHall=true){
  function surface(role,kind){
   const key=role+'/'+kind;if(!layers.has(key))layers.set(key,new Batch());return layers.get(key);
  }
- const register=new Map();
- for(const building of data.buildings){
-  const {id,role}=building,seed=hash(building.parentId||id),ring=building.coordinates.map(project),holes=(building.holes||[]).map(r=>r.map(project));
-  const gy=median(ring.map(([x,z])=>heightAt(x,z)));
-  const h=Math.max(2.5,building.height||building.surfaceHeightEstimate||(building.levels?building.levels*3.03:8.5));
-  register.set(id,{gy,h,role,levels:building.levels,seed});
+ const {records:register,omitted}=arrangeDecks(data,project,heightAt);
+ let edges=0,access=0;
+ for(const part of register.values()){
+  const {b:building,role,ring,holes,gy,h}=part;
+  const seed=part.seed=hash(building.parentId||building.id);
   if(role==='ayuntamiento')continue;
   const wall=surface(role,'plaster'),roof=surface(role,'roof'),tint=new T.Color(colours[role]||homes[seed%homes.length]);
   const roofColor=new T.Color(building.roofColor||'#b9b0a0');
@@ -169,10 +170,15 @@ export function buildGlorietaBuildings(data,heightAt,includeTownHall=true){
     wall.quad([x,heightAt(x,z)-.57,z],[xx,heightAt(xx,zz)-.57,zz],[xx,gy+h,zz],[x,gy+h,z],tint);
    }
   }
+  const frame=deckFrame(ring);roof.metric??=[];
   for(const tri of triangulate(ring,holes)){
    const [a,b,c]=tri.map(([x,z])=>[x,gy+h,z]);roof.triangle(a,c,b,roofColor);
+   roof.metric.push(...frame(a),...frame(c),...frame(b));
   }
+  edges+=dressTerrace(part,register,surface,wallTools);
+  if(part.door)access++;
  }
+ group.userData.terraces={edges,access,omitted:[...omitted.keys()]};
  if(includeTownHall){
   const toWorld=(lon,lat)=>{const [x,z]=project([lon,lat]);return {x,z};};
   const {group:palace}=createAyuntamientoExterior({project:toWorld,heightAt});
@@ -184,16 +190,22 @@ export function buildGlorietaBuildings(data,heightAt,includeTownHall=true){
   const elevation=selectGlorietaElevation(ref,faces);
   for(const face of faces){
    const rec=register.get(face.part);if(!rec)continue;
-   const {gy,h,role,levels,seed}=rec;
+    const {gy,h,role,levels}=rec;
    if(role==='ayuntamiento')continue;
-   const w=wallTools(kind=>surface(role,kind),face,gy);
    const portal=portalPositions.get(face);
    if(elevation?.front===face){
+    const w=wallTools(kind=>surface(role,kind),face,gy);
     elevation.draw(w,h,levels,portal);
     continue;
    }
    const east=role==='biblioteca'||role==='cazadores'||role==='bancaja';
-   streetFront(w,role,h,levels,seed,east?face.n[0]>.65:face.n[0]<-.65,role==='caserio'?portal:null);
+   const parts=frontageSpans(face,rec,register,portal);
+   for(const {part,face:f,portal:door} of parts){
+    const w=wallTools(kind=>surface(role,kind),f,part.gy);
+    const rise=part.door?.lower.top;
+    const top=rise?rise-part.gy:part.h,storeys=rise?part.levels-1:part.levels;
+    streetFront(w,role,top,storeys,part.seed,east?f.n[0]>.65:f.n[0]<-.65,role==='caserio'?door:null);
+   }
   }
  }
  for(const [key,kind,dy,tint] of [['roads','asphalt',.077,'#88867f'],['pavements','paving',.154,'#c4bba9']]){
@@ -226,7 +238,17 @@ export function buildGlorietaBuildings(data,heightAt,includeTownHall=true){
   if(kind==='roof'&&roofMap){
    const [left,top,right,bottom]=data.roofPhoto.bounds,p=m.geometry.attributes.position,uv=[];
    for(let i=0;i<p.count;i++)uv.push((p.getX(i)-left)/(right-left),(p.getZ(i)-top)/(bottom-top));
-   m.geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));m.material.map=roofMap;m.material.vertexColors=false;
+   m.geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));m.material.map=roofMap;
+   m.geometry.setAttribute('roofMetric',new T.Float32BufferAttribute(b.metric,2));
+   finishPlazaRoofs(m.material);
+  }else if(kind==='paving'||kind==='asphalt'){
+   const p=m.geometry.attributes.position,uv=new Float32Array(p.count*2);
+   for(let i=0;i<p.count;i++){
+    const x=p.getX(i),z=p.getZ(i);
+    uv[i*2]=(.946*x+.324*z)/3.2;
+    uv[i*2+1]=(.946*z-.324*x)/3.2;
+   }
+   m.geometry.setAttribute('uv',new T.BufferAttribute(uv,2));m.material.map=pavingTexture(kind);
   }
   m.userData.component='glorieta-'+role;applyContextFinish(m,contextFinish);group.add(m);
  }

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {roofFinishGLSL} from './roof-finish.js';
 import {addRoofPhotography} from './territory-surface-photo.js';
 import {addRegionalRoofPhotography} from './territory-ortho.js';
 import {openingBounds} from './territory-building-style.js';
@@ -10,7 +11,7 @@ import {loadArchitectureLayers} from './territory-architecture-layer-loader.js';
 const dir=new URL('../assets/materials/architecture/',import.meta.url);
 const apertures=Array.from({length:24},(_,i)=>
   'vec4('+openingBounds(Math.floor(i/4),i%4).map(v=>v.toFixed(6)).join(',')+')').join(',');
-function broadRoofPhoto(shader,photography,coord,eligible){
+function broadRoofPhoto(shader,photography,coord,eligible,strength='1.'){
   if(!photography)return;
   addRegionalRoofPhotography(shader,photography);
   shader.fragmentShader=shader.fragmentShader.replace('#include <alphamap_fragment>',`
@@ -21,7 +22,7 @@ function broadRoofPhoto(shader,photography,coord,eligible){
       // street shadows. Retain the footprint's sampled roof colour there.
       float green=raster.g-max(raster.r,raster.b);
       float trusted=(1.-smoothstep(.008,.061,green))*smoothstep(.014,.082,dot(raster,vec3(.2126,.7152,.0722)));
-      diffuseColor.rgb=mix(diffuseColor.rgb,raster,.80*trusted);
+      diffuseColor.rgb=mix(diffuseColor.rgb,raster,.80*trusted*${strength});
     }`);
 }
 
@@ -75,7 +76,7 @@ export function architectureScans(){
 export function architecturalMaterial(night,photography,atlasFrame=null){
   const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,side:T.DoubleSide});
   mat.defines={USE_UV:''};
-  mat.customProgramCacheKey=()=>atlasFrame?'atlas-regional-architecture-2':'territorial-architecture-realism-46';
+  mat.customProgramCacheKey=()=>atlasFrame?'atlas-regional-architecture-3':'territorial-architecture-realism-47';
   mat.onBeforeCompile=s=>{
     Object.assign(s.uniforms,architectureScans(),{uNight:night,uFacadeWetness:realismUniforms.wetness});
     const varyings=`
@@ -162,10 +163,11 @@ export function architecturalMaterial(night,photography,atlasFrame=null){
         return normalize(n+(t*perturb.x+bTan*perturb.y)*inv*weight);
       }
     `;
-    s.fragmentShader=varyings+s.fragmentShader.replace('void main() {',fragment+'\nvoid main() {');
+    s.fragmentShader=varyings+s.fragmentShader.replace('void main() {',roofFinishGLSL+fragment+'\nvoid main() {');
     s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       float archDetail=(1.-smoothstep(220.,780.,vArchRange))*uArchReady;
       float archSides=step(-1.5,vArchData.y);
+      vec2 coverPixel=fwidth(vArchMetric);
       float glassAmt=0.,litWindow=0.,archRough=.88,archMetal=0.,reliefWeight=0.,joineryCover=0.;
       vec2 microNormal=vec2(0.);
       float reveal=0.;
@@ -188,6 +190,9 @@ export function architecturalMaterial(night,photography,atlasFrame=null){
         if(index==2.||index==6.)archMetal=archDetail*clamp(.72*(1.-nr.b)+.10,.1,.58);
         microNormal=nr.rg*2.-1.;
         reliefWeight=(1.-smoothstep(34.,170.,vArchRange))*(index==0.?.43:.81);
+        if(abs(vArchData.y+2.)<.1&&index>=4.&&index<=6.&&vArchRange<148.){
+          diffuseColor.rgb=roofFinish(diffuseColor.rgb,vArchMetric,index,vArchRange,coverPixel);
+        }
         if(abs(vArchData.y+5.)<.1){
           // Individually modelled panes already have frames, shutters and
           // bars. Only the glass receives reflections and light after dark.
@@ -338,8 +343,8 @@ export function architecturalMaterial(night,photography,atlasFrame=null){
       totalEmissiveRadiance+=glassAmt*(1.-uNight)*vec3(.016,.032,.045)*(1.+1.8*sky);
       totalEmissiveRadiance+=litWindow*uNight*vec3(.86,.48,.22);`);
     const isRoof='abs(vArchData.y+2.)<.1 && vArchData.x>=3.9 && vArchData.x<=6.1';
-    if(!atlasFrame)broadRoofPhoto(s,photography,'vArchXZ',isRoof);
-    addRoofPhotography(s,atlasFrame?'vUrbanPoint.xz':'vArchXZ',isRoof+' ? 0.84 : 0.0');
+    if(!atlasFrame)broadRoofPhoto(s,photography,'vArchXZ',isRoof,'mix(.12,1.,smoothstep(22.,135.,vArchRange))');
+    addRoofPhotography(s,atlasFrame?'vUrbanPoint.xz':'vArchXZ',isRoof+' ? mix(.13,.84,smoothstep(18.,112.,vArchRange)) : 0.0');
     urbanLighting(s,true,atlasFrame);
   };
   return registerUrbanMaterial(mat,'architecture',{night,photography});

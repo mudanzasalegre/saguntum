@@ -41,6 +41,7 @@ import {GILET_CONTACT_ANCHOR,giletContactWeight,drapeGiletContact,giletJunctionW
 import {applyContextFinish} from './heritage-context-finish.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import {roofCourse} from './roof-finish.js';
 import {saguntoPart,drawSaguntoRoof,detailsOnEdge,saguntoJoineryMaterial} from './sagunto-fachadas.js';
 import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
 import { roadWidth,metricCell } from './urban-surface.js';
@@ -160,16 +161,6 @@ function meshFrom(b,material,name) {
   g.computeVertexNormals();g.computeBoundingSphere();
   const m=new THREE.Mesh(g,material);m.name=name;m.castShadow=true;m.receiveShadow=true;return m;
 }
-function tileTexture() {
-  const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d');
-  ctx.fillStyle='#e6d1bb';ctx.fillRect(0,0,256,256);const rand=random(8409);
-  for(let y=0;y<256;y+=32)for(let x=0;x<256;x+=16){
-    const s=182+Math.floor(rand()*40);ctx.fillStyle=`rgb(${s+18},${s+9},${s})`;ctx.fillRect(x,y,16,32);
-    ctx.fillStyle='rgba(255,255,255,.27)';ctx.fillRect(x+3,y+1,4,30);
-    ctx.fillStyle='rgba(67,36,16,.19)';ctx.fillRect(x+13,y+1,3,31);ctx.fillRect(x,y+30,16,2);
-  }
-  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
-}
 function color(hex) { return new THREE.Color(hex); }
 // Small repeated facade bays give the wider city a readable human scale without
 // allocating one mesh per window. Their layout is interpretive, never a survey.
@@ -250,6 +241,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   const plantedLandscape=(x,z)=>plantedIndex.get(x,z).some(p=>inPoly(x,z,p));
   const buildingGrid=new SpatialGrid(),roadGrid=new SpatialGrid();
   const wallBuffer=buffers(),contextWallBuffer=buffers(),roofBuffer=buffers(),flatRoofBuffer=buffers(),windowBuffer=buffers(),trimBuffer=buffers();
+  roofBuffer.repeat=2.6;flatRoofBuffer.repeat=2;
   const reserve=()=>({walls:buffers(128),roof:buffers(128),trim:buffers(128)});
   const era=marjalEraReserve&&data.title==='Marjal dels Moros'?reserve():null,senillar=era?reserve():null;
   const brickWalls=buffers(),joinery=buffers(),surveyedFronts=buffers(),santaAnnaFronts=buffers(),cristReiFronts=buffers(),giletFronts=buffers(),sector21Fronts=buffers(),escolaSolar=buffers();
@@ -466,8 +458,10 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
       const a=q[0],b=q[1],c=q[2],d=q[3];
       const rise=roofRise;
       const ra=[(a.x+d.x)/2,roofY+rise,(a.z+d.z)/2],rb=[(b.x+c.x)/2,roofY+rise,(b.z+c.z)/2];
-      quad(roofBuffer,[a.x,roofY,a.z],[b.x,roofY,b.z],rb,ra,roof);
-      quad(roofBuffer,ra,rb,[c.x,roofY,c.z],[d.x,roofY,d.z],roof.clone().multiplyScalar(.92));
+      const frame=roofCourse(q,roofBuffer.repeat);
+      const sideA=[[a.x,roofY,a.z],[b.x,roofY,b.z],rb,ra],sideB=[ra,rb,[c.x,roofY,c.z],[d.x,roofY,d.z]];
+      quad(roofBuffer,...sideA,roof,sideA.flatMap(frame));
+      quad(roofBuffer,...sideB,roof.clone().multiplyScalar(.92),sideB.flatMap(frame));
       tri(wallBuffer,[a.x,roofY,a.z],ra,[d.x,roofY,d.z],facade);
       tri(wallBuffer,[b.x,roofY,b.z],[c.x,roofY,c.z],rb,facade);
     } else {
@@ -476,7 +470,11 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
       const rc=b.roofColor?roof:isTile?roof:facade.clone().multiplyScalar(.84+rand()*.10);
       const emitCover=([outline,...voids])=>{
         const triangles=THREE.ShapeUtils.triangulateShape(outline.map(v=>new THREE.Vector2(v.x,-v.z)),voids.map(r=>r.map(v=>new THREE.Vector2(v.x,-v.z)))),allPoints=[outline,...voids].flat();
-        for(const t of triangles)tri(buffer,...t.map(i=>[allPoints[i].x,roofY+.08,allPoints[i].z]),rc);
+        const frame=roofCourse(outline,buffer.repeat||2);
+        for(const t of triangles){
+          const verts=t.map(i=>[allPoints[i].x,roofY+.08,allPoints[i].z]);
+          tri(buffer,...verts,rc,verts.flatMap(frame));
+        }
       };
       if(!data.title&&isRomaAtlasParentRoof(b))emitRomaParent=()=>{
         const clipped=remainingRomaAtlasRoof(b,drawnRomaRoofs);
@@ -493,11 +491,11 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   emitRomaParent?.();
   const wallMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.94,side:THREE.DoubleSide});
   const contextWallMat=new THREE.MeshStandardMaterial({vertexColors:true,map:contextFacadeTexture(),roughness:.92,side:THREE.DoubleSide});
-  const tileMat=new THREE.MeshStandardMaterial({vertexColors:true,map:tileTexture(),roughness:.98,side:THREE.DoubleSide});
+  const tileMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.98,side:THREE.DoubleSide});
   const windowMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.66,side:THREE.DoubleSide});
   const contextFinish=new Map(),reserveMaterials=era?.walls.p.length||senillar?.walls.p.length?new Map():null;
   for(const [b,m,n] of [[wallBuffer,wallMat,'Fachadas'],[contextWallBuffer,contextWallMat,'Fachadas de contexto · vanos interpretativos'],[roofBuffer,tileMat,'Tejados de terracota'],[flatRoofBuffer,wallMat,'Azoteas'],[windowBuffer,windowMat,'Ventanas'],[trimBuffer,wallMat,'Cornisas']])if(b.p.length){
-    const mesh=meshFrom(b,m,n);if(b===roofBuffer||b===flatRoofBuffer)mesh.userData.saguntoRoof=true;
+    const mesh=meshFrom(b,m,n);if(b===roofBuffer||b===flatRoofBuffer){mesh.userData.saguntoRoof=true;mesh.userData.roofCourse=b.repeat;}
     applyContextFinish(mesh,contextFinish,undefined,true);reserveMaterials?.set(n,mesh.material);buildings.add(mesh);
   }
   function fallbackReserve(lot,name){
