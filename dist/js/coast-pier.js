@@ -484,7 +484,20 @@ function promenade({heightAt,project,site,data,f,resources}){
  // Seven modest play elements. Their exact commercial shapes are interpreted.
  current.tag('juegos','espacios');const play=f.local(project(-.2087403,39.6535287)),py=floor(play.s);current.box('soil',play.s,py+.025,play.c,20,.05,7);for(const [i,ds,dc]of [[0,-6,-1],[1,-3,2],[2,0,-1],[3,4,2],[4,7,-1],[5,9,2],[6,-8,2]]){const x=play.s+ds,z=play.c+dc;if(i===2){
  // Cylindrical metal play tower and closed curved slide seen in the 2024 municipal photo.
- for(let j=0;j<4;j++){const a=Math.PI*.25+j*Math.PI*.5;current.tube('steel',[x+Math.cos(a)*1.75,py,z+Math.sin(a)*1.75],[x+Math.cos(a)*1.15,py+5.35,z+Math.sin(a)*1.15],.085,.92,12);}current.cylinder('steel',x,py+3.06,z,1.12,1.12,.12,.95,32);current.cylinder('orange',x,py+5.05,z,1.10,1.10,.07,.9,32);
+ // The construction description and opening image show five slightly twisted
+ // posts converging on the two capsule rings. Keep the four existing feet;
+ // their placement, the fifth foot and the approx. 85 mm radius are not surveyed.
+ for(const [turn,foot] of [[1,1.75],[3,1.75],[5,1.75],[7,1.75],[0,1.23]]){
+  const angle=turn*Math.PI/4;
+  const section=[
+   [0,foot,0],[1.10,foot*.86+.143,.04],[2.10,(foot+1.12)/2-.07,.109],
+   [3.06,1.12,.177],[4.20,1.085,.22],[5.05,1.11,.21],[5.347,1.15,.205]
+  ];
+  const path=new THREE.CatmullRomCurve3(section.map(([h,r,twist])=>
+   new THREE.Vector3(x+Math.cos(angle+twist)*r,py+h,z+Math.sin(angle+twist)*r)));
+  const post=new THREE.TubeGeometry(path,10,0.0845,12,false);
+  current.add('steel',post,IDENTITY,.92);post.dispose();
+ }current.cylinder('steel',x,py+3.06,z,1.12,1.12,.12,.95,32);current.cylinder('orange',x,py+5.05,z,1.10,1.10,.07,.9,32);
  for(let row=0;row<9;row++)for(let col=0;col<32;col++){const a=col*Math.PI*2/32,q=(col+1)*Math.PI*2/32,lo=py+3.15+row*.20,hi=lo+.19;if((col===15||col===16)&&row<4)continue;if(rand(col+row*111)<.17)continue;current.raw(rand(col+row*21)>.75?'orange':'white',quad([x+Math.cos(a)*1.06,lo,z+Math.sin(a)*1.06],[x+Math.cos(q)*1.06,lo,z+Math.sin(q)*1.06],[x+Math.cos(q)*1.06,hi,z+Math.sin(q)*1.06],[x+Math.cos(a)*1.06,hi,z+Math.sin(a)*1.06]),.93);}
  const path=new THREE.CatmullRomCurve3([[x-1,py+3.55,z],[x-2.0,py+3.28,z],[x-3.4,py+1.8,z],[x-4.6,py+.52,z],[x-5.65,py+.44,z]].map(v=>new THREE.Vector3(...v))),slide=new THREE.TubeGeometry(path,30,.43,16,false);current.add('dark',slide);slide.dispose();for(const t of[.13,.5,.82]){const p=path.getPoint(t),n=path.getTangent(t),g=new THREE.TorusGeometry(.438,.025,8,20);current.add('steel',g,new THREE.Matrix4().compose(p,new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),n),new THREE.Vector3(1,1,1)));g.dispose();}
  for(let j=0;j<8;j++){const a=j*Math.PI/4;current.beam('wood',[x+Math.cos(a)*1.4,py+.4,z+Math.sin(a)*1.4],[x+Math.cos(a)*.35,py+3,z+Math.sin(a)*.35],.023,.023);}for(let row=0;row<6;row++){const y=py+.5+row*.42,r=1.4-row*.17;for(let j=0;j<12;j++)current.beam('wood',[x+Math.cos(j*Math.PI/6)*r,y,z+Math.sin(j*Math.PI/6)*r],[x+Math.cos((j+1)*Math.PI/6)*r,y,z+Math.sin((j+1)*Math.PI/6)*r],.022,.022);}
