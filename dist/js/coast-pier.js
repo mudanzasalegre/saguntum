@@ -584,6 +584,18 @@ function promenade({heightAt,project,site,data,f,resources}){
  shoreRestFurniture(current);
  current.tag('bancos-mirador','espacios');for(const [s,c,yaw] of lookoutBenches)lookoutBench(current,s,floor(s)+.007,c,yaw);
  terminalLookoutBench(current);
+ // One cylindrical bin appears beside the grey-paving corner of the deck
+ // in the APV opening photograph and the COMSA oblique. Its dimensions and
+ // inset are visual approximations, not catalogue or setting-out dimensions.
+ {
+  const s=454.30,c=-2.43,y=floor(s)-.009;
+  const section=[[0,0],[.190,0],[.215,.041],[.215,.695],[.225,.711],
+   [.222,.742],[.185,.742],[.175,.725],[.175,.54],[0,.54]];
+  const shell=new THREE.LatheGeometry(section.map(([r,h])=>new THREE.Vector2(r,h)),16);
+  current.tag('papelera-mirador','espacios');
+  current.add('pile',shell,new THREE.Matrix4().makeTranslation(s,y,c),.86);
+  shell.dispose();
+ }
  // Bicycle arrows and physical drainage on the lower public lane.
  current.tag('carril','entorno');for(const x of[-100,80,260,410]){const y=x<340?2.65:2.65+(x-340)/103*(floor(443)-2.65),z=10.2-(x+136)/570*1.5;for(const sign of[-1,1]){const c=z+sign*.75;current.box('white',x,y+.022,c,1.2,.018,.08);current.raw('white',[x+sign*.9,y+.032,c,x+sign*.3,y+.032,c-.30,x+sign*.3,y+.032,c+.30]);}}
  current.tag('drenaje','construccion');for(let x=0;x<360;x+=18){const z=cc(x)+2.1;current.box('dark',x,5.608,z,1.1,.018,.22);for(let j=0;j<10;j++)current.box('steel',x-.5+j*.11,5.626,z,.035,.022,.22);}
