@@ -1,5 +1,23 @@
 # Sincronización de Sites a GitHub
 
+## Fuentes de Cavallers en Santa María · 19 de diciembre de 2026
+
+[Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Carrer dels Cavallers](https://saguntum-atlas-3d.monmode.chatgpt.site/#santa-maria/santa-maria-cavallers) · [Ermita de San Miguel](edificios/sant-miquel.md)
+
+Esta edición incluye la rama de recopilación hasta `8bfd159f`. Respecto a la versión 79 solo cambia la lista de fuentes de la tercera parada de Santa María. Se han añadido la fotografía catastral y la ficha municipal de Cavallers, 6. Los otros 2.863 ficheros coinciden byte por byte, incluidos los modelos, el terreno y los visores.
+
+Se comprobaron los dos enlaces en la galería del Atlas y del Simulador en PC y en la vista ligera en WebKit móvil emulado. Tras actualizarse la caché del dominio público se verificaron 145 respuestas, incluidos los archivos de las visitas. La portada conserva el contenido de la aplicación con el script que añade la plataforma.
+
+| Registro | Valor |
+| --- | --- |
+| Versión de Sites | 80 · `appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_90f2bf826eac8191921ce9e777e7f1ce` |
+| Despliegue | `appgdep_6b26c8e2ccb48191a8301f3a105b6847` · `succeeded` |
+| Fuente de Sites | `748535b7e9ba9ac4414d3c9dcc5630bced1e17d5` |
+| Aplicación probada | [e38d45a](https://github.com/mudanzasalegre/saguntum/commit/e38d45a6ce2f1f5f3c73bd4f97fba6148efdec9d) |
+| Árbol de `dist/` | `a43a954b1b4099942d9cb9c1b5bfffb466ed0444` |
+| Inventario de la aplicación | 2.864 archivos · 265.978.841 bytes · SHA-256 `805298ca652b5c9a0aba724f3c453de4d2602a52e85c315f1511b8ef6c6fe535` |
+| Paquete de Sites, incluida la configuración | 2.865 archivos · 268.195.840 bytes · `sha256:0805f3e4c1ce6c1249a4e41d8e24ebd773effbb126a4613cb98c270a6c91b511` |
+
 ## Puerta del Circo, Fórum, Necrópolis y muro de Diana · 19 de diciembre de 2026
 
 [Explorar la ciudad](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [El suelo y los restos arqueológicos](edificios/patrimonio/movil/README.md#el-suelo-y-los-restos-arqueológicos) · [Ermita de San Miguel](edificios/sant-miquel.md)
