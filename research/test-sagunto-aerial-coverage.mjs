@@ -58,10 +58,11 @@ test('the real Sagunto package decodes into finite drawable geometry',async()=>{
 test('the aerial model retains regional facade evidence and measured roof profiles',()=>{
  const fabricBySector=new Map();
  let elevations=0,withEra=0,gables=0,planes=0;
+ const areas={};
  for(const name of ['skyline','sagunto','puerto','municipio']){
+  const counts=areas[name]=[0,0,0,0];
   for(const [sector,rows] of Object.entries(load(name))){
    const [sx,sz]=sector.split('_').map(Number),local=sx*500>1800&&sx*500<5600&&sz*500>-2500&&sz*500<1000;
-   if(!local){assert.ok(rows.every(r=>r.length===5));continue;}
    if(!fabricBySector.has(sector)){
     const block=Math.floor(sx/8)+'_'+Math.floor(sz/8);
     const original=JSON.parse(gunzipSync(readFileSync(new URL('building-fabric/'+block+'.bin',root))));
@@ -72,17 +73,21 @@ test('the aerial model retains regional facade evidence and measured roof profil
     assert.ok(original);
     assert.equal(Number.isInteger(facade),true);
     assert.equal(Boolean(facade>>3),Boolean(original[4]));
-    if(facade>>3)withEra++;
-    elevations++;
+    counts[0]++;
+    if(facade>>3)counts[1]++;
+    if(local){elevations++;if(facade>>3)withEra++;}
     assert.equal(Boolean(profile),Boolean(original[3]));
     if(profile){
      assert.deepEqual([profile[0],profile[1],profile[3]],[original[3][0],original[3][1],original[3][3]]);
-     if(profile[2]===null)planes++;else gables++;
+     counts[profile[2]===null?3:2]++;
+     if(local){if(profile[2]===null)planes++;else gables++;}
     }
    }
   }
  }
  assert.deepEqual([elevations,withEra,gables,planes],[6898,6818,51,16]);
+ assert.deepEqual(areas,{skyline:[1990,1953,83,16],sagunto:[6301,6233,24,11],
+   puerto:[10978,10915,309,73],municipio:[5348,5318,154,20]});
 });
 
 test('a measured aerial ridge meets both gable walls and preserves an open courtyard',async()=>{

@@ -5,6 +5,8 @@ on:
     paths:
       - 'dist/**'
       - 'research/mobile-atlas/**'
+      - 'research/test-regional-buildings.mjs'
+      - 'research/regional-buildings/**'
       - '.github/workflows/atlas-mobile-validation.yml'
   workflow_dispatch:
 permissions:
@@ -24,6 +26,7 @@ jobs:
           node research/mobile-atlas/validate-policy.mjs
           node research/mobile-atlas/validate-v56.mjs
           node research/mobile-atlas/validate-session.mjs
+          node research/test-regional-buildings.mjs
       - name: Verify deployable TAR size
         run: |
           tar -cf /tmp/saguntum-v56.tar -C dist .
@@ -45,3 +48,4 @@ jobs:
           for n in $(seq 1 20); do if curl -fsS http://127.0.0.1:8000/ >/dev/null; then break; fi; sleep 1; done
           node research/mobile-atlas/phone-visits.mjs
           node research/mobile-atlas/browser-smoke.mjs
+          node research/mobile-atlas/sector-visits.mjs http://127.0.0.1:8000/ chromium mobile 2d

@@ -6,17 +6,28 @@ security changes and stops on context initialization failure.
 """
 import ctypes as C
 import json
+import os
+from pathlib import Path
 import sys
 
 P, I, U = C.c_void_p, C.c_int, C.c_uint
-egl = C.CDLL('libEGL.so.1')
+# On Windows point SAGUNTUM_ANGLE_DIR at the local WebKit distribution
+# used for browser validation. Use its ES3 driver, never a library on PATH.
+if sys.platform == 'win32':
+    driver = Path(os.environ['SAGUNTUM_ANGLE_DIR']).resolve(strict=True)
+    egl = C.WinDLL(str(driver / 'libEGL.dll'))
+else:
+    egl = C.CDLL('libEGL.so.1')
 
 def efn(name, result, args):
     fn = getattr(egl, name)
     fn.restype, fn.argtypes = result, args
     return fn
 
-efn('eglGetPlatformDisplay', P, [U, P, P])
+if sys.platform == 'win32':
+    efn('eglGetDisplay', P, [P])
+else:
+    efn('eglGetPlatformDisplay', P, [U, P, P])
 efn('eglInitialize', U, [P, C.POINTER(I), C.POINTER(I)])
 efn('eglBindAPI', U, [U])
 efn('eglChooseConfig', U, [P, C.POINTER(I), C.POINTER(P), I, C.POINTER(I)])
@@ -28,7 +39,7 @@ efn('eglGetProcAddress', P, [C.c_char_p])
 efn('eglDestroyContext', U, [P, P])
 efn('eglDestroySurface', U, [P, P])
 efn('eglTerminate', U, [P])
-display = egl.eglGetPlatformDisplay(0x31DD, None, None)
+display = egl.eglGetDisplay(None) if sys.platform == 'win32' else egl.eglGetPlatformDisplay(0x31DD, None, None)
 major, minor = I(), I()
 if not egl.eglInitialize(display, C.byref(major), C.byref(minor)):
     raise RuntimeError('System EGL unavailable: '+hex(egl.eglGetError()))

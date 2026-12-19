@@ -2,6 +2,7 @@
 // for the worker and Three.js geometry API. No browser/GPU required.
 import {readFileSync} from 'node:fs';
 import {beginAerialLayers} from '../dist/js/territory-aerial-queue.js';
+import {sectorsWithContext} from '../dist/js/territory-adjoining.js';
 const read=name=>readFileSync(new URL('../dist/js/'+name,import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const p=read('territory-stream-policy.js'),l=read('territory-local-detail.js'),s=read('territory-stream.js');
 const checks=await (async()=>{
@@ -24,6 +25,9 @@ function data(ids,extra=false){
 }
 let heritageBlocked=false;
 const imports={beginAerialLayers,T:{Group,BufferGeometry,BufferAttribute,Mesh},MetricGrid:class{},footprintGrid:()=>({}),indexBounds:()=>{},nearCell:()=>false,touchesFootprint:()=>false,territoryBase:"",nearFacades:()=>()=>{},architecturalMaterial:()=>"local",skylineMaterial:()=>"far",selectSectors:p1.selectSectors,...lp,matchMedia:()=>({matches:false}),navigator:{deviceMemory:8},Worker,URL,document:{baseURI:"https://example.invalid"},performance:{now:()=>clock},DecompressionStream:undefined};
+// This scenario exercises the JSON overview. Missing browser gzip streams
+// now use the offline inflater, so request the legacy scenario explicitly.
+Object.assign(imports,{sectorsWithContext,beginAerialLayers:args=>beginAerialLayers({...args,enabled:false})});
 const source=s.replace(/^import\s[^;]*;\s*$/gm,"").replace(/^export\s+(?=(?:const|class|function)\b)/gm,"").replace(/import\.meta\.url/g,'"file:///module.js"');
 const make=new Function(...Object.keys(imports),source+"\nreturn createBuildings;")(...Object.values(imports));
 const b=make({scene:new Group(),world:{overview:"overview.json",sectors:[{id:"0_0",bounds:[0,-100,200,100],url:"0_0.json"}]},grids:{},heritage:{isReplaced:id=>heritageBlocked&&id==="a"}});

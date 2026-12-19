@@ -1,3 +1,4 @@
+import {canvasTestContext} from './canvas-test-context.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -28,7 +29,7 @@ test('a permanent pit preserves the encoding of window UVs outside and across th
 
 test('walls face the street and the courtyard for either ring winding',async()=>{
  const original=globalThis.document;
- globalThis.document={createElement:()=>({getContext:()=>({fillRect(){}})})};
+ globalThis.document={createElement:()=>({getContext:()=>canvasTestContext()})};
  try{
   for(const reversed of [true,false]){
    const rect=r=>[[-r,-r],[r,-r],[r,r],[-r,r]];

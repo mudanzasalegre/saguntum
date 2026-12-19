@@ -14,7 +14,7 @@ globalThis.fetch=async (input,init)=>{
  if(input?.protocol!=='file:')return nativeFetch(input,init);
  try{return new Response(await readFile(input));}catch(error){if(error.code!=='ENOENT')throw error;return new Response('',{status:404});}
 };
-const read=async name=>JSON.parse(await readFile(new URL(`../dist/assets/data/${name}.json`,import.meta.url)));
+const {readAtlasDocument:read}=await import('../dist/js/atlas-runtime-json.js');
 const [{createLandscapeHeritage,registerLandscapes},{createHeightSampler},{loadHeritageCatalog,atlasProject},
  {buildHeritageModel,releaseModel},{project,terrainSampler},{progressiveRoute,compatibilityUrl},THREE]=await Promise.all([
  import('../dist/js/landscapes.js'),import('../dist/js/terrain.js'),import('../dist/js/territory-heritage-catalog.js'),
@@ -266,9 +266,12 @@ for(const [i,o] of sw.openings.entries()){
  }
  if(i===1)assert.ok(swShot(sw.along,centerY,frares).object.name.endsWith('fastener'),'La reja sobresale de la ventana inferior, no es una puerta');
 }
-const eaveRay=off=>new THREE.Raycaster(swPos(sw.along+off,20,.25),new THREE.Vector3(0,-1,0)).intersectObject(entryFace).at(0);
+// La solera añadida a pie de puerta sí ocupa el suelo fuera del hueco.
+// Acotar el rayo al alzado sobre la puerta conserva la prueba del tejaroz.
+const eaveRay=off=>new THREE.Raycaster(swPos(sw.along+off,20,.25),new THREE.Vector3(0,-1,0),0,
+ 20-swGrade-swSpan*sw.openings[0].high).intersectObject(entryFace).at(0);
 for(const x of[-.41,0,.41])assert.ok(eaveRay(x)?.object.name.endsWith('marTile'),'Se distingue el tejaroz de teja frente al muro');
-assert.equal(eaveRay(1.34),undefined,'No se extiende el tejaroz por todo el frente');
+assert.equal(eaveRay(1.34)?.object.name,undefined,'No se extiende el tejaroz por todo el frente');
 assert.ok(swShot(sw.dial.along+.24,swGrade+swSpan*sw.dial.level,entryFace).object.name.endsWith('#dccdb8'));
 close(swShot(swLength-1.10,swGrade+swSpan*.5,frares).distance,3);
 console.log('Acceso SW: tres vanos con relieve, reja, tejaroz y reloj. Cubierta y patio idénticos.');

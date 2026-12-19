@@ -4,6 +4,7 @@
 // Start the static server first: python -m http.server 8000 --directory dist
 import assert from 'node:assert/strict';
 import {chromium,devices} from 'playwright';
+import {atlasPlaceIds} from '../../dist/js/atlas-order.js';
 const base=process.argv[2]||'http://127.0.0.1:8000/';
 const browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 async function assertDiagnosticStop(page,place,stop){
@@ -13,6 +14,9 @@ async function assertDiagnosticStop(page,place,stop){
 }
 async function check(label,options,blockGPU,hash,query,expect){
  const context=await browser.newContext(options);
+ // The Atlas and its deferred visits request more than the default 250
+ // resource entries. Keep enough history to check late context downloads.
+ await context.addInitScript(()=>performance.setResourceTimingBufferSize(4096));
  try{
   if(blockGPU)await context.addInitScript(()=>{
    const old=HTMLCanvasElement.prototype.getContext;
@@ -71,7 +75,7 @@ try{
    assert.equal(await page.evaluate(()=>!!window.atlasStatus.castle.geometry),false);
    assert((await page.evaluate(nativeResources)).some(n=>n.endsWith('/circo-context.json')));
    await page.evaluate(()=>location.hash='atlas');await rendered('overview');
-   assert.equal(await page.evaluate(()=>window.atlasStatus.places),33);
+   assert.equal(await page.evaluate(()=>window.atlasStatus.places),atlasPlaceIds.length);
   });
   for(const [name,profile,query] of [['iPhone',phone,'?atlas3d=completo'],['iPad landscape',ipad,'?atlas3d=seguro']]){
    await check(name+' viewport · detailed Atlas renders the selected stop',profile,false,'#castle/almenara',query,async page=>{
@@ -79,7 +83,7 @@ try{
     assert.equal(new URL(page.url()).hash,'#castle/almenara');
     assert.equal(new URL(page.url()).searchParams.get('atlas3d'),new URLSearchParams(query).get('atlas3d'));
     await assertDiagnosticStop(page,'castle','almenara');
-    assert.equal(await page.evaluate(()=>window.atlasStatus.places),33);
+    assert.equal(await page.evaluate(()=>window.atlasStatus.places),atlasPlaceIds.length);
     assert.equal(await page.evaluate(()=>window.atlasStatus.graphics.mobile),true);
     assert.equal(await page.evaluate(()=>window.atlasStatus.memoryPolicy.maximumBuiltRegions),1);
    });

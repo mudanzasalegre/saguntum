@@ -60,7 +60,7 @@ for(const reverse of [false,true]){
 {
  const group=new THREE.Group(),material=new THREE.MeshStandardMaterial();
  const ground=conservationGround({group,material,heightAt:()=>8,bounds:[-20,-20,20,20]});
- const source={relief:[{cuts:[[12,12,.5,0,0,.5]],triangleCuts:excavationTriangles({outline}).map(t=>triangleCut(t))}]};
+ const source={group:new THREE.Group(),relief:[{cuts:[[12,12,.5,0,0,.5]],triangleCuts:excavationTriangles({outline}).map(t=>triangleCut(t))}]};
  ground.setSource(source);
  assert.equal(ground.canStand(-2,1),false);
  assert.equal(ground.canStand(-2,1,true),true);
@@ -81,7 +81,7 @@ for(const reverse of [false,true]){
  const renderer=new T.WebGPURenderer({canvas:{width:100,height:100,addEventListener(){},removeEventListener(){},setAttribute(){}}});
  const source=new T.MeshStandardMaterial(),group=new T.Group();
  const ground=conservationGround({group,material:source,heightAt:()=>0,bounds:[-10,-10,10,10]});
- ground.setSource({relief:[{cuts:[],triangleCuts:[[0,0,1,0,0,1]]}]});
+ ground.setSource({group:new T.Group(),relief:[{cuts:[],triangleCuts:[[0,0,1,0,0,1]]}]});
  const mesh=new T.Mesh(new T.PlaneGeometry(10,10),source);
  mesh.material=groundNodeMaterial(source,mesh,new T.MeshBasicNodeMaterial(),renderer);
  const builder=renderer.backend.createNodeBuilder(mesh,renderer);

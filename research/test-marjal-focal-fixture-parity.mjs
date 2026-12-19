@@ -14,7 +14,7 @@ globalThis.fetch=async (input,init)=>{
  if(input?.protocol!=='file:')return nativeFetch(input,init);
  try{return new Response(await readFile(input));}catch(error){if(error.code!=='ENOENT')throw error;return new Response('',{status:404});}
 };
-const read=async name=>JSON.parse(await readFile(new URL(`../dist/assets/data/${name}.json`,import.meta.url)));
+const {readAtlasDocument:read}=await import('../dist/js/atlas-runtime-json.js');
 const [{createLandscapeHeritage,registerLandscapes},{createHeightSampler},{loadHeritageCatalog,atlasProject},
  {buildHeritageModel,releaseModel},{project,terrainSampler},{progressiveRoute,compatibilityUrl},THREE]=await Promise.all([
  import('../dist/js/landscapes.js'),import('../dist/js/terrain.js'),import('../dist/js/territory-heritage-catalog.js'),

@@ -1,3 +1,4 @@
+import {canvasTestContext} from './canvas-test-context.mjs';
 // Regression for the artificial earth bank between Santa María and Cavallers.
 // Uses the shipped Three.js models and both real elevation pipelines; no browser.
 // node research/test-santa-maria-ground.mjs [--json /absolute/report.json]
@@ -20,7 +21,7 @@ const [THREE, terrain, churchModule, contextModule, urbanModule, reliefModule, c
   ]);
 
 // Canvas textures do not affect metric geometry. Match the repository's CPU QA.
-const canvasContext = new Proxy({}, {get: (o, k) => o[k] ?? (() => {}), set: (o, k, v) => (o[k] = v, true)});
+const canvasContext = canvasTestContext();
 globalThis.document = {
   createElement: () => ({width: 256, height: 256, getContext: () => canvasContext}),
   querySelector: () => ({checked: true})

@@ -1,3 +1,4 @@
+import {canvasTestContext} from './canvas-test-context.mjs';
 // Integration regression: both monuments survive one territorial heritage slot.
 // Exercises the real native/worker builder, source claims, paving and visit state.
 // node research/test-plaza-santa-maria-ensemble.mjs [--json /absolute/report.json]
@@ -19,7 +20,7 @@ globalThis.fetch = async input => {
   if (!filename.startsWith(path.join(root, 'dist/assets') + path.sep)) throw Error('Asset outside checkout: ' + filename);
   return new Response(fs.readFileSync(filename), {headers: {'Content-Type': 'application/json'}});
 };
-const ctx = new Proxy({}, {get: (o, k) => o[k] ?? (() => {}), set: (o, k, v) => (o[k] = v, true)});
+const ctx = canvasTestContext();
 globalThis.document = {createElement: () => ({width: 256, height: 256, getContext: () => ctx}), querySelector: () => ({checked: true})};
 
 const [THREE, models, catalogue, coordinates, visitModule, pavementModule] = await Promise.all([

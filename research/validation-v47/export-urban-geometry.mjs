@@ -1,3 +1,4 @@
+import {canvasTestContext} from '../canvas-test-context.mjs';
 // Reproducible geometry inspection of the shipped models; no production data writes.
 const output=process.argv[process.argv.indexOf('--out')+1];
 if(!process.argv.includes('--out'))throw new Error('--out <path> required');
@@ -8,7 +9,7 @@ import {createCivicHeritage} from '../../dist/js/heritage-civic.js';
 import {createSacredHeritage} from '../../dist/js/heritage-sacred.js';
 import {createHeightSampler,buildTerrainGeometry} from '../../dist/js/terrain.js';
 import {createUrbanSurface} from '../../dist/js/urban-surface.js';
-const ctx=new Proxy({},{get:(o,k)=>o[k]??(()=>{}),set:(o,k,v)=>(o[k]=v,true)});globalThis.document={createElement:()=>({width:256,height:256,getContext:()=>ctx}),querySelector:()=>({checked:true})};
+const ctx = canvasTestContext();globalThis.document={createElement:()=>({width:256,height:256,getContext:()=>ctx}),querySelector:()=>({checked:true})};
 const read=n=>JSON.parse(fs.readFileSync('dist/assets/data/'+n+'.json')),data=read('cartography'),elevation=read('elevation'),visitData=read('plaza-mayor-visit'),contextData=read('plaza-mayor-context'),churchData=read('santa-maria-visit'),churchContext=read('santa-maria-context'),landmarkData=read('landmarks'),landmarks=Object.fromEntries(landmarkData.sites.map(s=>[s.id,s]));
 const project=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320}),rawHeight=createHeightSampler(elevation),started=performance.now();
 const civic=createCivicHeritage({data,landmarks,project,heightAt:rawHeight,plazaVisit:visitData,plazaContext:contextData}),site=civic.sites['plaza-mayor'],visit=site.userData.visit;
