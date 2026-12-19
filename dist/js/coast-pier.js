@@ -523,7 +523,13 @@ function promenade({heightAt,project,site,data,f,resources}){
  // Neutral interpretation panels: historical photographs are not embedded.
  current.tag('interpretacion','memoria');for(const s of [48,170,316]){const c=cc(s)-10.4;current.box('steel',s,floor(s)+1.15,c,.16,2.3,2.4);current.box('aged',s+.1,floor(s)+1.2,c,.035,1.5,2.0);}
  current.tag('estancia','espacios');for(let s=-15;s<360;s+=24){const c=cc(s)-10.5;current.box('edge',s,floor(s)+.18,c,3.8,.36,1.2);current.box('soil',s,floor(s)+.38,c,3.45,.06,1);current.tag('vegetacion','entorno');palm(current,s,floor(s)+.4,c,Math.floor(s));current.tag('estancia','espacios');if(s!==225&&s+7!==112)bench(current,s+7,floor(s),c-.25);}
- current.tag('iluminacion','espacios');for(let s=-30;s<458;s+=22){const c=cc(s)+2.9,y=floor(s);current.box('rust',s,y+3.5,c,.14,7,.14);current.box('rust',s-.65,y+6.68,c,1.45,.09,.13);current.box('white',s-1.15,y+6.60,c,.6,.04,.16);const low=s+10,lowC=cc(s)-11.5;if(illustratedPaseoLamps.has(low))documentedLowLamp(current,low,y,lowC);else if(low!==112){current.cylinder('dark',low,y+1.6,lowC,.055,.055,3.2,1,8);current.cylinder('white',low,y+3.2,lowC,.13,.13,.28,1,10);}}
+ current.tag('iluminacion','espacios');for(let s=-30;s<458;s+=22){const c=cc(s)+2.9,y=floor(s);current.box('rust',s,y+3.5,c,.14,7,.14);
+ // At Tolva, two opening photographs from opposite angles show the
+ // bracket over the promenade, not along it. Retain the mast and bracket span.
+ const across=s===278,yaw=across?-Math.PI/2:0;
+ current.box('rust',across?s:s-.65,y+6.68,across?c-.65:c,1.45,.09,.13,yaw);
+ current.box('white',across?s:s-1.15,y+6.60,across?c-1.15:c,.6,.04,.16,yaw);
+ const low=s+10,lowC=cc(s)-11.5;if(illustratedPaseoLamps.has(low))documentedLowLamp(current,low,y,lowC);else if(low!==112){current.cylinder('dark',low,y+1.6,lowC,.055,.055,3.2,1,8);current.cylinder('white',low,y+3.2,lowC,.13,.13,.28,1,10);}}
  // Hopper position is an OSM feature, not a convenient free placement.
  current.tag('tolva','memoria');const hp=f.local(project(...(site.hopperCoordinate??[-.2079099,39.6531477])));current.box('rock',hp.s,floor(hp.s)+.03,hp.c,8.0,.06,6.1);hopper(current,hp.s,floor(hp.s)+.05,hp.c);
  // Seven modest play elements. Their exact commercial shapes are interpreted.
