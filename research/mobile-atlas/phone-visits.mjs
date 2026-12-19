@@ -54,5 +54,23 @@ try{
   roomImages.push(await pixels());
  }
  assert.equal(new Set(roomImages).size,roomImages.length);assert.deepEqual(errors,[]);
+ // A slow mesh must not close a gallery or move the reader to a new node.
+ // Defer this request until both the archive and the stop gallery are open.
+ let releaseMesh;
+ const gate=new Promise(resolve=>{releaseMesh=resolve;});
+ await page.route('**/theatre.mesh',async route=>{await gate;await route.continue();});
+ await page.goto(base+'?vista=ligera#theatre/teatro-conjunto',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>window.atlasStatus?.mode==='cargando'&&window.atlasStatus.stop==='teatro-conjunto');
+ const gallery=page.locator('details.visit-photo-collection').first();
+ await gallery.locator('summary').tap();
+ const snapshot=await gallery.elementHandle();
+ const archive=page.locator('details[data-mobile-theatre-archive]');
+ await archive.locator('summary').tap();
+ await archive.locator('img[src*="pre-reform-plan"]').waitFor();
+ releaseMesh();
+ await page.waitForFunction(()=>window.atlasStatus?.mode==='3d'&&window.atlasStatus.stop==='teatro-conjunto');
+ assert.equal(await snapshot.evaluate(el=>el.isConnected&&el.open),true,'gallery stays open after mesh download');
+ assert.equal(await archive.evaluate(el=>el.open),true);
+ assert.deepEqual(errors,[]);
  console.log(JSON.stringify({places:ids.length,stops,maxTriangles,gpuRequests:0,errors,rotationChangesPixels:true}));
 }finally{await browser.close();}

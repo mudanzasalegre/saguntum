@@ -102,19 +102,11 @@ export async function openMobileAtlas(){
   const more=node('nav');more.className='more';more.append(modelLink,simLink);
   main.replaceChildren(up,area,h,stage,controls,toggle,notice,label,stopSelect,copy,sources,more);
  }
- function updateStop(){
-  if(!visit||!data)return;
-  const p=visit,route=progressiveRoute(location.hash),s=data.stops.find(s=>s.id===route.stop);
-  const view=p.sheetViews?.[s?.id],coordinate=view?.coordinate||s?.coordinate;
-  const point=coordinate?project(...coordinate):null;
-  const sheetId=p.sheetByStop?.[s?.id]||s?.id;
-  const sheet=p.sheets?.[sheetId];
-  const anchor=project(...(sheet?.coordinate||p.coordinate)),radius=sheet?.radius||p.radius;
-  const compactHash='#'+p.id+(s?'/'+s.id:'');
-  const high=new URL(atlasLink(location.href,'auto',compactHash));high.searchParams.set('atlas3d','completo');
-  modelLink.href=high.href;simLink.href=compatibilityUrl(high.href);
-  stopSelect.value=s?.id||'';
-  const previousArchive=copy.querySelector('[data-mobile-theatre-archive]'),keepArchiveOpen=previousArchive?.open&&previousArchive.dataset.mobileTheatreArchive===(s?.id||'');
+ function renderStopText(p,s,sheet,compactHash){
+  // Finishing the mesh download or switching to the plan should preserve
+  // open photos, focus and scroll state while the reader stays on this stop.
+  if(copy.dataset.route===compactHash)return;
+  copy.dataset.route=compactHash;
   copy.replaceChildren(node('h2',s?.title||'La visita'),node('p',s?.intro||p.description));
   if(typeof s?.narrative==='string'&&s.narrative!==s.intro)copy.append(node('p',s.narrative));
   if(!sheet?.interior&&['interior','section'].includes(s?.detailView))copy.append(node('p',s.detailView==='section'?'El corte de la cámara se abre en el Atlas 3D detallado o en el Simulador. La maqueta ligera solo orienta.':'La sala se puede recorrer en el Atlas 3D detallado o en el Simulador. La maqueta ligera solo orienta.'));
@@ -139,8 +131,21 @@ export async function openMobileAtlas(){
     if(zone?.historicalGallery)panel.insertAdjacentHTML('beforeend',renderStopPhotoCollection(zone.historicalGallery,{summaryLabel:'Imágenes y fuentes · '+zone.title}));
     else panel.append(node('p','Sin álbum anterior a la reforma específico para esta parada. El plano corresponde al conjunto.'));
    });
-   if(keepArchiveOpen)panel.open=true;
   }
+ }
+ function updateStop(){
+  if(!visit||!data)return;
+  const p=visit,route=progressiveRoute(location.hash),s=data.stops.find(s=>s.id===route.stop);
+  const view=p.sheetViews?.[s?.id],coordinate=view?.coordinate||s?.coordinate;
+  const point=coordinate?project(...coordinate):null;
+  const sheetId=p.sheetByStop?.[s?.id]||s?.id;
+  const sheet=p.sheets?.[sheetId];
+  const anchor=project(...(sheet?.coordinate||p.coordinate)),radius=sheet?.radius||p.radius;
+  const compactHash='#'+p.id+(s?'/'+s.id:'');
+  const high=new URL(atlasLink(location.href,'auto',compactHash));high.searchParams.set('atlas3d','completo');
+  modelLink.href=high.href;simLink.href=compatibilityUrl(high.href);
+  stopSelect.value=s?.id||'';
+  renderStopText(p,s,sheet,compactHash);
   const historical=p.id==='circo'&&(s?.recommendedMode==='historical'||s?.id==='circo-historica'||s?.mode==='historical');
   const key=sheet?p.id+'-'+sheetId:p.id+(historical?'-historica':'');
   const asset=folders+key+'.mesh',sheetPhoto=folders+(sheet?key:p.id)+'.webp';
