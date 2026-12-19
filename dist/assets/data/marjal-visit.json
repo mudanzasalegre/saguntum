@@ -334,7 +334,7 @@
             "alt": "Caseta de l’Era en el borde de la explanada junto al agua.",
             "author": "Institut Cartogràfic Valencià · Generalitat Valenciana",
             "dateLabel": "Ortofoto de 2025",
-            "caption": "La cubierta rojiza se identifica entre la explanada de grava y la orilla de la laguna.",
+            "caption": "La cubierta rojiza del observatorio se distingue junto a la orilla. En el firme claro de la explanada se aprecian trazas radiales; el Motor dels Cucs está documentado al norte, junto al camino.",
             "url": "https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion",
             "license": "CC BY",
             "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
@@ -342,6 +342,16 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Las marcas radiales de l’Era y el Motor dels Cucs · fotos publicadas en 2022",
+            "url": "https://bambantambvambes.blogspot.com/2022/02/la-marjal-dels-moros.html",
+            "note": "Dos vistas de la misma explanada: una muestra las bandas radiales del firme y la otra el Motor dels Cucs al lado. Las fotos no fijan la fecha de las marcas ni el estado de la construcción hoy."
+          },
+          {
+            "label": "El Motor dels Cucs en la red histórica de bombeo · estudio de 2018",
+            "url": "https://riunet.upv.es/server/api/core/bitstreams/11a8f62c-fc76-4b60-8369-fd9c470d6888/content#page=32",
+            "note": "Yolanda Montalbán Martínez (UPV), figura 14, punto 1. La instalación de bombeo no es el observatorio de madera. No se representa como operativa ni visitable."
+          },
           {
             "label": "Fachada y escalera de l’Era · agosto de 2025",
             "url": "https://s1.wklcdn.com/image_47/1435658/229074834/137253301.700x525.jpg",
