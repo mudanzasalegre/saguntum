@@ -18,7 +18,7 @@ const nativeOrShared=new Set(['castle','glorieta','grau-vell','pantalan-paseo','
  'trinquet-municipal','ermita-sant-cristofol','alqueria-aigua-fresca','marjal-moros','dunas-almarda','rio-palancia']);
 const exteriors=atlasPlaceIds.filter(id=>!nativeOrShared.has(id));
 assert.deepEqual(Object.keys(townParcels).sort(),[...exteriors].sort());
-const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3();
+const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),seen=new T.Vector3();
 let sum=0;
 for(const id of [...exteriors,'castle']){
  const bytes=load(id+'-overview');
@@ -31,7 +31,13 @@ for(const id of [...exteriors,'castle']){
  for(const attr of [position,normal,color])assert.ok(attr.array.every(Number.isFinite));
  if(id!=='castle')for(let i=0;i<position.count;i+=3){
   a.fromBufferAttribute(position,i);b.fromBufferAttribute(position,i+1);c.fromBufferAttribute(position,i+2);
-  assert.ok(b.sub(a).cross(c.sub(a)).lengthSq()>1e-14,id+' degenerate '+i/3);
+  const face=b.sub(a).cross(c.sub(a));
+  assert.ok(face.lengthSq()>1e-14,id+' degenerate '+i/3);
+  face.normalize();
+  for(let n=i;n<i+3;n++){
+   seen.fromBufferAttribute(normal,n);
+   assert.ok(seen.distanceToSquared(face)<.000048,id+' flat normal '+n);
+  }
  }
  const site=places.find(p=>p.id===id),center=atlasProject(...site.coordinate);
  const box=new T.Box3().setFromObject(mesh);

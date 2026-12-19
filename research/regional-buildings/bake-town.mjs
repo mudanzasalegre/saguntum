@@ -2,7 +2,8 @@
 // Serve dist/ on localhost. Uses Playwright and meshoptimizer 0.25.0.
 import {chromium} from 'playwright';
 import {MeshoptSimplifier as simplify} from 'meshoptimizer';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 
 // Allocate extra detail to the ironwork and to ensembles of many houses.
@@ -34,6 +35,11 @@ const targets={
  "puerto-antiguo": 6500,
  "plaza-mayor": 9700
 };
+const out=resolve(process.argv.find(arg=>arg.startsWith('--out='))?.slice(6)||'dist/assets/territory/atlas-relief');
+const staging=out!==resolve('dist/assets/territory/atlas-relief');
+mkdirSync(out,{recursive:true});
+const subset=process.argv.find(arg=>arg.startsWith('--ids='))?.slice(6).split(',');
+if(subset&&!staging)throw Error('Use an external --out to inspect an individual model.');
 const base=new URL(process.argv[2]||'http://127.0.0.1:8000/');
 if(!['localhost','127.0.0.1'].includes(base.hostname))throw Error('Use a local dist/ server.');
 const map=readFileSync('dist/index.html','utf8').match(/<script type="importmap">.*?<\/script>/s)[0];
@@ -47,6 +53,7 @@ try{
  const index={},cuts={},archOnly=process.argv.includes('--archaeology');
  let court;
  for(const [id,desired] of Object.entries(targets)){
+  if(subset&&!subset.includes(id))continue;
   if(archOnly&&!['circo','forum-plaza','necropolis','diana'].includes(id))continue;
   await page.reload();
   const stats=await page.evaluate(async id=>{
@@ -117,15 +124,19 @@ try{
     return mat.color.clone().multiply(maps.get(map));
    }
    group.traverseVisible(m=>{
-    if(!m.isMesh||!m.material.visible||m.material.opacity<.45||!m.material.color||m.isInstancedMesh)return;
+    if(!m.isMesh||!m.material.visible||!m.material.color||m.isInstancedMesh)return;
     const {component,materialKind}=m.userData;
+    // The compressed exterior is opaque. Keep exterior panes in their own
+    // batch, with a darker tint standing in for the unlit room behind them.
+    const glazing=materialKind==='glass'&&m.material.opacity<.45;
+    if(m.material.opacity<.45&&!glazing)return;
     if(id==='santa-maria'&&/interior|altar|cripta|boveda|frontal|nervios|bancos|^pilares|presbiterio|revestimiento|^arcadas$|pavimento/i.test(component))return;
     if(/interior|boveda|retablo|rejilla-plataformas|racores-refrigeracion|cartelas-2024|clave-2024|estalactitas|nervios|traceria-interior|pinturas|^andas$|biblioteca-libros|^coro-|^bancos$|barandillas-plataformas|balaustres|^refractario/.test(component))return;
     if(id==='domus'&&!['acceso','edificio'].includes(component))return;
     if(id==='portic'&&!/actual|frente-[ns]|moderno/.test(component))return;
     if(id==='talleres'&&/cerchas|carrilera|lamparas|correas|carriles-grua|pilares-acero/.test(component))return;
     if(['vidrioInterior','orlaAltar'].includes(materialKind))return;
-    const key=component||'main';
+    const key=glazing?'window-glass':component||'main';
     if(!parts.has(key))parts.set(key,{vertices:[],seen:new Map(),corners:[],palette:[]});
     const {vertices,seen,corners,palette}=parts.get(key);
     const {position,color}=m.geometry.attributes,idx=m.geometry.index?.array,tone=mapped(m.material);
@@ -137,6 +148,7 @@ try{
      if(!seen.has(node)){
       seen.set(node,vertices.length/3);vertices.push(x,y,z);
       rgb.copy(tone);
+      if(glazing)rgb.multiplyScalar(.23);
       if(m.material.vertexColors&&color)rgb.multiply(new T.Color().fromBufferAttribute(color,i));
       palette.push(rgb.getHex());
      }
@@ -155,18 +167,37 @@ try{
   let weight=0;
   const loads=manifest.keys.map(k=>Math.pow(stats[k]||1,.71)*(/^(tejado|cubierta)-|carpinteria|juntas|rejas|volutas/.test(k)?.36:1));
   for(const w of loads)weight+=w;
-  const points=[],links=new Map(),triangles=[];
+  const points=[],links=new Map(),triangles=[],raw=[];
   for(const [i,key] of manifest.keys.entries()){
    const {vertices,corners,palette}=await page.evaluate(key=>{
     const {vertices,corners,palette}=window.parts[key];return {vertices,corners,palette};
    },key);
    if(!corners.length)continue;
+   if(staging&&process.argv.includes('--inspect'))raw.push({key,vertices,corners,palette});
    const target=Math.max(8,Math.round(desired*loads[i]/weight))*3;
    const positions=Float32Array.from(vertices,v=>v/scale),indices=Uint32Array.from(corners);
    // Do not collapse a concave floor across the foundations or fill a grave.
-   const keep=id==='diana'||cuts[id]&&['recinto','caminos','fosas','roca','techo','entradas','umbral','puerta-moderna'].includes(key);
+   const keep=key==='window-glass'||id==='circo'||id==='diana'||cuts[id]&&['recinto','caminos','fosas','roca','techo','entradas','umbral','puerta-moderna'].includes(key);
    const flags=cuts[id]&&['suelo','hipo-apron','cem-apron','hipo-junta','contencion'].includes(key)?['Permissive','LockBorder']:['Permissive'];
-   const [faces]=!keep&&target<indices.length?simplify.simplify(indices,positions,3,target,1,flags):[indices];
+   // The simplifier threshold sets a maximum geometric error, not a fraction
+   // of the geometry to keep. A relative error of 1 allowed a full-sized
+   // wall to collapse through its own window openings.
+   const greens=/arbolado|cipreses|sotobosque|jardin|vegetacion|flores/.test(key);
+   const detail=/teja|juntas|reja|volutas|carpinteria|macetas|balaustre|barandilla|marcos|ceramicas|cerca-hierro|molduras|capiteles|vidrieras-menores|cercha|columnas-bases/.test(key);
+   const ground=/camino|jardin|pavimento|explanada|barrio-jardines-suelo|suelo|entorno|muro-14|cubierta-cat|recinto|planta-inferior/.test(key);
+   const terrace=/^(cubierta-[0-9]|tejado-|tejas-)/.test(key);
+   const limit=id==='calvario'?(greens?.065:ground?.075:.03):
+      id==='forum-plaza'?(greens?.123:.047):
+      id==='horno'?(detail?.035:.018):
+      id==='sangre'?(detail?.072:terrace?.071:.026):
+      id==='theatre'?(greens?.165:ground?.086:.052):
+      id==='barrio-obrero'?(ground?.20:detail?.19:.084):
+      id==='puerto-antiguo'?.146:
+      /marcos|carpinteria/.test(key)&&id==='casino'?.032:
+      /marcos|carpinteria/.test(key)&&id!=='talleres'?.056:
+      greens||ground||terrace?.2:detail?.152:.045;
+   const options=[...flags,'ErrorAbsolute'];
+   const [faces]=!keep&&target<indices.length?simplify.simplify(indices,positions,3,target,limit,options):[indices];
    for(let j=0;j<faces.length;j+=3){
     // Rounding to the grid can make narrow faces collinear after reduction.
     // Test in exact integer grid coordinates before assigning output indices.
@@ -179,27 +210,29 @@ try{
      const v=faces[j+n],a=vertices[3*v],b=vertices[3*v+1],c=vertices[3*v+2];
      const k=a*4294967296+b*65536+c;
      if(!links.has(k)){links.set(k,points.length/3);points.push(a,b,c);}
+     if(links.get(k)>65535)throw Error(id+' exceeds the vertex budget');
      tri.writeUInt16LE(links.get(k),2*n);
     }
     tri.writeUIntBE(palette[faces[j]],6,3);triangles.push(tri);
    }
   }
+  if(raw.length)writeFileSync(join(out,id+'-source.gz'),gzipSync(JSON.stringify({scale,origin:manifest.anchor,raw}),{level:1}));
   const header=Buffer.alloc(24),xyz=Buffer.alloc(points.length*2);
   header.write(scale===1000?'SAG3':'SAG2');header.writeUInt32LE(links.size,4);header.writeUInt32LE(triangles.length,8);
   manifest.anchor.forEach((v,i)=>header.writeFloatLE(v,12+i*4));
   points.forEach((v,i)=>xyz.writeInt16LE(v,2*i));
   const packed=gzipSync(Buffer.concat([header,xyz,...triangles]),{level:9});
   console.log(id,links.size,'vertices',triangles.length,'triangles',packed.length,'bytes');
-  if(triangles.length<600||packed.length>320000)throw Error('Review the simplification settings');
-  writeFileSync('dist/assets/territory/atlas-relief/'+id+'-overview.bin',packed);
+  if(triangles.length<600||packed.length>720000)throw Error('Review the simplification settings');
+  writeFileSync(join(out,id+'-overview.bin'),packed);
  }
- if(!process.argv.includes('--stats')){
+ if(!staging&&!process.argv.includes('--stats')){
   if(Object.values(cuts).flat().length!==4)throw Error('Check the permanent openings');
   if(!court?.polygon?.length)throw Error('Missing Diana forecourt');
   writeFileSync('dist/js/atlas-phone-cuts.js',
    '// Generated by research/regional-buildings/bake-town.mjs --archaeology\nexport const townCuts='+JSON.stringify(cuts,null,1)+';\n'+
    'export const dianaCourt='+JSON.stringify(court,null,1)+';\n');
  }
- if(!archOnly&&!process.argv.includes('--stats'))writeFileSync('dist/js/atlas-phone-parcels.js',
+ if(!archOnly&&!staging&&!process.argv.includes('--stats'))writeFileSync('dist/js/atlas-phone-parcels.js',
   '// Generated by research/regional-buildings/bake-town.mjs\nexport const townParcels='+JSON.stringify(index,null,1)+';\n');
 }finally{await browser.close();}
