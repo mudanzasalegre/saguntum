@@ -8,7 +8,7 @@ Los dos modelos se renderizan con sus respectivas alineaciones de Saguntum. La b
 
 - [Fotografía de 1985 de García Poveda, publicada por la UPV, p. 55](https://gdocu.upv.es/alfresco/service/api/node/content/workspace/SpacesStore/f9276b9c-9656-447d-a066-8906d64d2cab/6080.pdf?guest=true#page=55): referencia anterior a la rehabilitación, ya citada en la visita.
 - [Domus 756, enero de 1994, reeditado por Domus](https://www.domusweb.it/it/dall-archivio/2024/01/11/giorgio-grassi-e-il-teatro-di-sagunto-dallarchivio-domus.html): las páginas de archivo sitúan el cuerpo construido en la ladera y distinguen su alzado de las vistas durante la obra.
-- [*Patrimoni oblidat, memòria literària*, catálogo de la CCEPC y el Institut Ramon Muntaner](https://www.ccepc.cat/publicacions/20/patrimoni-oblidat-memoria-literaria), p. 43 impresa, p. 45 del PDF: el pie de la panorámica acredita una toma de Josep Santesmases i Ollé en 1984. El texto literario que la acompaña es de 1978, no la fecha de la foto. Referencia de archivo, no usada para trazar o medir el modelo.
+- [*Patrimoni oblidat, memòria literària*, plafón 4 de «El pes de la història»](https://www.ccepc.cat/documents/ambit-2-plafo-4-final.pdf#page=1), CCEPC e Institut Ramon Muntaner: arriba a la izquierda, la panorámica de Josep Santesmases i Ollé muestra en 1984 la franja baja detrás de la cávea y el muro curvo que sostiene el camino alto. El texto de Vicent Ventura es de 1978. La foto no se usó para medir alturas ni para trazar el modelo.
 
 Encuadre reproducible en el sistema local de Saguntum: ojo (22,71; 99,00; 105,13), punto de mira (3,71; 90,00; 243,13), campo vertical de 33° y lienzo de 592 × 348 px por vista. Ejes y encajes son los del modelo, no una cota levantada del punto de observación.
 
