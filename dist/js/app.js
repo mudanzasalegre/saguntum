@@ -12,7 +12,7 @@ import {castleOverview} from './atlas-castle-overview.js';
 import {prepareCastleFinishes} from './atlas-castle-finishes.js';
 import {atlasLights,atlasRim,applyAtlasLighting} from './atlas-appearance.js';
 import {cameraNearPlane} from './camera-depth.js';
-import {queueVisiblePrograms} from './visible-programs.js';
+import {primeRegionTextures,queueVisiblePrograms} from './visible-programs.js';
 import * as THREE from 'three';
 import {atlasGlorietaBuildings} from './atlas-glorieta-overlaps.js';
 import {enableCastlePhoto} from './castle-west-photo.js';
@@ -1036,6 +1036,7 @@ async function buildRegion(region,ids,place){
  glorietaSite=createGlorieta({heightAt:rawHeight,project,layout:glorietaLayout,buildings:atlasGlorietaBuildings(glorietaBuildings),visitData:glorietaData,includeTownHall:!include('ayuntamiento')});
  addToRegion(glorietaSite.group);points.glorieta=glorietaSite.visit.focuses['glorieta-conjunto'].target;
  }
+ if(!regionsBuilt.size)primeRegionTextures(renderer,added);
  const excludeBuildingIds=new Set(landmarkData.sites.flatMap(s=>s.osmIds||[]).filter(id=>id.startsWith('way/')).map(id=>id.split('/')[1]));civic.group.children.forEach(g=>(g.userData.osmContextFootprints||[]).forEach(id=>excludeBuildingIds.add(String(id))));
  for(const id of glorietaSite?.excludedBuildingIds||[])excludeBuildingIds.add(String(id));
  for(const id of streets?.parts||[])excludeBuildingIds.add(id);
@@ -1066,6 +1067,7 @@ async function buildRegion(region,ids,place){
  $('loading-status').textContent='Dibujando el relieve y la ortofoto…';await pause();terrain=await createTerrain({data:extended.data,shape:extended.shape,photoCanvas:extended.photo?mapReady.photoCanvas:null,meshOptions:{outerStep:14,localDetail:castleWestMeshDetail,phoneCoreMinX:place==='castle'?-413:undefined},localSurface:{detail:neckDetail,grade:westLocalGrade,overlay:westOverlay},heightAt:urban.groundHeight,patches:[...sacred.patches,...civic.patches,...archaeology.patches],renderer});addToRegion(terrain.group);monuments.buildCastle((x,z)=>tresCastelletsLowerGround.sourceAt(x,z)?terrain.meshHeightAt(x,z):terrain.architectureHeightAt(x,z),terrain.meshHeightAt,castleFinishes?.());
  theatreVisit()?.bindGround?.(terrain.meshHeightAt);churchVisit()?.bindGround?.(terrain.meshHeightAt);plazaVisit()?.bindGround?.(terrain.meshHeightAt);juderiaVisit()?.bindGround?.(terrain.meshHeightAt);calvarioVisit()?.bindGround?.(terrain.meshHeightAt);berenguerVisit()?.bindGround?.(terrain.meshHeightAt);sangreVisit()?.bindGround?.(terrain.meshHeightAt);salvadorVisit()?.bindGround?.(terrain.meshHeightAt);museoVisit()?.bindGround?.(terrain.meshHeightAt);porticVisit()?.bindGround?.(terrain.meshHeightAt);domusVisit()?.bindGround?.(terrain.meshHeightAt);circoVisit()?.bindGround?.(terrain.meshHeightAt);forumPlazaVisit()?.bindGround?.(terrain.meshHeightAt);necropolisVisit()?.bindGround?.(terrain.meshHeightAt);
  for(const id of ['plaza-mayor','juderia'])if(civic.sites[id])modelBounds[id].setFromObject(civic.sites[id]);
+ if(!regionsBuilt.size)primeRegionTextures(renderer,[terrain.group,monuments.group]);
  const {createStationContext}=await import('./sagunto-station-context.js');
  const {santMiquelPart,createSantMiquel}=await import('./sagunto-sant-miquel.js');
  excludeBuildingIds.add(santMiquelPart);

@@ -21,3 +21,22 @@ export function queueVisiblePrograms(renderer,scene,camera){
  if(batch.children.length)renderer.compile(batch,camera,scene);
  return batch.children.length;
 }
+
+// Upload finished maps in the gaps between CPU-heavy stages. Otherwise the
+// first draw waits for every texture conversion, mipmap and shader in turn.
+// Reuse the renderer's own texture cache and the ordinary disposal lifecycle.
+export function primeRegionTextures(renderer,roots){
+ if(!renderer.isWebGLRenderer||renderer.atlasProfile?.safe||renderer.atlasPhone)return 0;
+ const textures=new Set();
+ const collect=object=>{
+  const m=object.material;
+  if(!object.isMesh||!m?.visible)return;
+  for(const map of [m.map,m.bumpMap,m.normalMap,m.roughnessMap]){
+   if(map?.image?.width&&map.version&&!map.isRenderTargetTexture&&!map.isVideoTexture)textures.add(map);
+  }
+ };
+ for(const root of roots)for(const child of root.children)child.traverseVisible(collect);
+ for(const map of textures)renderer.initTexture(map);
+ if(textures.size)renderer.getContext().flush();
+ return textures.size;
+}

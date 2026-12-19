@@ -3,7 +3,7 @@ import {registerThreeTestLoader} from './three-test-loader.mjs';
 
 registerThreeTestLoader();
 const T=await import('three');
-const {queueVisiblePrograms}=await import('../dist/js/visible-programs.js');
+const {queueVisiblePrograms,primeRegionTextures}=await import('../dist/js/visible-programs.js');
 const {heritageLights}=await import('../dist/js/territory-heritage-lights.js');
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,1,.1,80);
 const house=new T.Group();scene.add(house);house.position.set(1,0,-12);
@@ -34,6 +34,19 @@ assert.equal(front.parent,house);assert.equal(light.parent,front);assert.equal(g
 assert.equal(trees.parent,house);assert.equal(calls,1);
 house.visible=false;assert.equal(queueVisiblePrograms(renderer,scene,camera),0);
 assert.equal(calls,1);
+const readyMap=new T.DataTexture(new Uint8Array(4),1,1);
+readyMap.needsUpdate=true;
+front.material.map=readyMap;glass.material.normalMap=readyMap;
+back.material.map=new T.Texture();
+hidden.material.map=readyMap.clone();
+const uploads=[];
+const device={...renderer,initTexture:map=>uploads.push(map),getContext:()=>({flush:()=>uploads.push('flush')})};
+assert.equal(primeRegionTextures({...device,atlasPhone:true},[house]),0);
+assert.equal(primeRegionTextures({...device,atlasProfile:{safe:true}},[house]),0);
+assert.equal(primeRegionTextures(device,[house]),1);
+assert.deepEqual(uploads,[readyMap,'flush']);
+assert.equal(house.visible,false);
+assert.equal(front.material.map,readyMap);
 const sources=Array.from({length:8},(_,i)=>({light:new T.PointLight(0xffdca2,17+i,13)}));
 for(const slots of [4,8]){
  const rig=heritageLights(scene,slots),group=scene.getObjectByName('Iluminación patrimonial');
