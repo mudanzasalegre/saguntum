@@ -1,0 +1,450 @@
+{
+  "baseline": "776f48213d93a975daa26d6cea21a466fbb6b6b3",
+  "baseDist": "21e03e08926aa61d7d2866479d18379b2c5af99f",
+  "wpeViewportCss": [
+    375,
+    664
+  ],
+  "dpr": 3,
+  "testMode": "explicit 2D; four loaded faces, text metrics and a canvas raster, not a transfer time",
+  "assets": {
+    "cormorant-italic.woff2": "ab56c72ce4498aff9727ceaa67f66f0ded88dd67e0d4cdb6cc4fcdb2f35ebbc5",
+    "cormorant.woff2": "1a28de052332e0b534fbaeb1654806bc9ee8e36cf7b1f5b9553576652ed76dee",
+    "manrope.woff2": "3548e808ab1b2cbdfe5eda132718ccec7e495c4f10573e6c56bf514a292bd45d",
+    "manrope-semibold.woff2": "a399d9514e76533176a6e90cf0af7b4818b32b4276df855696653da7fc480a4f"
+  },
+  "results": [
+    {
+      "frontend": "atlas",
+      "variant": "base",
+      "ok": true,
+      "rows": [
+        {
+          "font": "400 25px Manrope",
+          "width": 902.49072265625,
+          "actualLeft": 0,
+          "actualRight": 902.49072265625,
+          "ascent": 24,
+          "descent": 7,
+          "count": 1
+        },
+        {
+          "font": "700 25px Manrope",
+          "width": 935.015625,
+          "actualLeft": 0,
+          "actualRight": 935.09375,
+          "ascent": 25,
+          "descent": 7,
+          "count": 1
+        },
+        {
+          "font": "400 38px Cormorant",
+          "width": 1232.0015869140625,
+          "actualLeft": 0,
+          "actualRight": 1232.0015869140625,
+          "ascent": 30,
+          "descent": 11,
+          "count": 1
+        },
+        {
+          "font": "italic 400 38px Cormorant",
+          "width": 1121.877685546875,
+          "actualLeft": 0,
+          "actualRight": 1121.877685546875,
+          "ascent": 30,
+          "descent": 11,
+          "count": 1
+        }
+      ],
+      "fontRasterSha": "c1caea7791092577fb13b20b2c5763bec04cc9ea25547d58444305944110cc19",
+      "requests": [
+        [
+          "manrope.ttf",
+          96200
+        ],
+        [
+          "manrope-semibold.ttf",
+          96348
+        ],
+        [
+          "cormorant-italic.ttf",
+          293036
+        ],
+        [
+          "cormorant.ttf",
+          290236
+        ]
+      ],
+      "blocked": [],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "frontend": "atlas",
+      "variant": "candidate",
+      "ok": true,
+      "rows": [
+        {
+          "font": "400 25px Manrope",
+          "width": 902.49072265625,
+          "actualLeft": 0,
+          "actualRight": 902.49072265625,
+          "ascent": 24,
+          "descent": 7,
+          "count": 1
+        },
+        {
+          "font": "700 25px Manrope",
+          "width": 935.015625,
+          "actualLeft": 0,
+          "actualRight": 935.09375,
+          "ascent": 25,
+          "descent": 7,
+          "count": 1
+        },
+        {
+          "font": "400 38px Cormorant",
+          "width": 1232.0015869140625,
+          "actualLeft": 0,
+          "actualRight": 1232.0015869140625,
+          "ascent": 30,
+          "descent": 11,
+          "count": 1
+        },
+        {
+          "font": "italic 400 38px Cormorant",
+          "width": 1121.877685546875,
+          "actualLeft": 0,
+          "actualRight": 1121.877685546875,
+          "ascent": 30,
+          "descent": 11,
+          "count": 1
+        }
+      ],
+      "fontRasterSha": "c1caea7791092577fb13b20b2c5763bec04cc9ea25547d58444305944110cc19",
+      "requests": [
+        [
+          "manrope.woff2",
+          36492
+        ],
+        [
+          "manrope-semibold.woff2",
+          36392
+        ],
+        [
+          "cormorant-italic.woff2",
+          79828
+        ],
+        [
+          "cormorant.woff2",
+          77236
+        ]
+      ],
+      "blocked": [],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "frontend": "atlas",
+      "variant": "fallback",
+      "ok": true,
+      "rows": [
+        {
+          "font": "400 25px Manrope",
+          "width": 902.49072265625,
+          "actualLeft": 0,
+          "actualRight": 902.49072265625,
+          "ascent": 24,
+          "descent": 7,
+          "count": 1
+        },
+        {
+          "font": "700 25px Manrope",
+          "width": 935.015625,
+          "actualLeft": 0,
+          "actualRight": 935.09375,
+          "ascent": 25,
+          "descent": 7,
+          "count": 1
+        },
+        {
+          "font": "400 38px Cormorant",
+          "width": 1232.0015869140625,
+          "actualLeft": 0,
+          "actualRight": 1232.0015869140625,
+          "ascent": 30,
+          "descent": 11,
+          "count": 1
+        },
+        {
+          "font": "italic 400 38px Cormorant",
+          "width": 1121.877685546875,
+          "actualLeft": 0,
+          "actualRight": 1121.877685546875,
+          "ascent": 30,
+          "descent": 11,
+          "count": 1
+        }
+      ],
+      "fontRasterSha": "c1caea7791092577fb13b20b2c5763bec04cc9ea25547d58444305944110cc19",
+      "requests": [
+        [
+          "manrope.woff2",
+          36492
+        ],
+        [
+          "manrope-semibold.woff2",
+          36392
+        ],
+        [
+          "cormorant-italic.woff2",
+          79828
+        ],
+        [
+          "cormorant.woff2",
+          77236
+        ],
+        [
+          "manrope.ttf",
+          96200
+        ],
+        [
+          "manrope-semibold.ttf",
+          96348
+        ],
+        [
+          "cormorant-italic.ttf",
+          293036
+        ],
+        [
+          "cormorant.ttf",
+          290236
+        ]
+      ],
+      "blocked": [
+        "manrope.woff2",
+        "manrope-semibold.woff2",
+        "cormorant-italic.woff2",
+        "cormorant.woff2"
+      ],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "frontend": "sim",
+      "variant": "base",
+      "ok": true,
+      "rows": [
+        {
+          "font": "400 25px Manrope",
+          "width": 902.49072265625,
+          "actualLeft": 0,
+          "actualRight": 902.49072265625,
+          "ascent": 24,
+          "descent": 7,
+          "count": 1
+        },
+        {
+          "font": "700 25px Manrope",
+          "width": 935.015625,
+          "actualLeft": 0,
+          "actualRight": 935.09375,
+          "ascent": 25,
+          "descent": 7,
+          "count": 1
+        },
+        {
+          "font": "400 38px Cormorant",
+          "width": 1232.0015869140625,
+          "actualLeft": 0,
+          "actualRight": 1232.0015869140625,
+          "ascent": 30,
+          "descent": 11,
+          "count": 1
+        },
+        {
+          "font": "italic 400 38px Cormorant",
+          "width": 1121.877685546875,
+          "actualLeft": 0,
+          "actualRight": 1121.877685546875,
+          "ascent": 30,
+          "descent": 11,
+          "count": 1
+        }
+      ],
+      "fontRasterSha": "c1caea7791092577fb13b20b2c5763bec04cc9ea25547d58444305944110cc19",
+      "requests": [
+        [
+          "manrope.ttf",
+          96200
+        ],
+        [
+          "manrope-semibold.ttf",
+          96348
+        ],
+        [
+          "cormorant-italic.ttf",
+          293036
+        ],
+        [
+          "cormorant.ttf",
+          290236
+        ]
+      ],
+      "blocked": [],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "frontend": "sim",
+      "variant": "candidate",
+      "ok": true,
+      "rows": [
+        {
+          "font": "400 25px Manrope",
+          "width": 902.49072265625,
+          "actualLeft": 0,
+          "actualRight": 902.49072265625,
+          "ascent": 24,
+          "descent": 7,
+          "count": 1
+        },
+        {
+          "font": "700 25px Manrope",
+          "width": 935.015625,
+          "actualLeft": 0,
+          "actualRight": 935.09375,
+          "ascent": 25,
+          "descent": 7,
+          "count": 1
+        },
+        {
+          "font": "400 38px Cormorant",
+          "width": 1232.0015869140625,
+          "actualLeft": 0,
+          "actualRight": 1232.0015869140625,
+          "ascent": 30,
+          "descent": 11,
+          "count": 1
+        },
+        {
+          "font": "italic 400 38px Cormorant",
+          "width": 1121.877685546875,
+          "actualLeft": 0,
+          "actualRight": 1121.877685546875,
+          "ascent": 30,
+          "descent": 11,
+          "count": 1
+        }
+      ],
+      "fontRasterSha": "c1caea7791092577fb13b20b2c5763bec04cc9ea25547d58444305944110cc19",
+      "requests": [
+        [
+          "manrope.woff2",
+          36492
+        ],
+        [
+          "manrope-semibold.woff2",
+          36392
+        ],
+        [
+          "cormorant-italic.woff2",
+          79828
+        ],
+        [
+          "cormorant.woff2",
+          77236
+        ]
+      ],
+      "blocked": [],
+      "errors": [],
+      "missing": []
+    },
+    {
+      "frontend": "sim",
+      "variant": "fallback",
+      "ok": true,
+      "rows": [
+        {
+          "font": "400 25px Manrope",
+          "width": 902.49072265625,
+          "actualLeft": 0,
+          "actualRight": 902.49072265625,
+          "ascent": 24,
+          "descent": 7,
+          "count": 1
+        },
+        {
+          "font": "700 25px Manrope",
+          "width": 935.015625,
+          "actualLeft": 0,
+          "actualRight": 935.09375,
+          "ascent": 25,
+          "descent": 7,
+          "count": 1
+        },
+        {
+          "font": "400 38px Cormorant",
+          "width": 1232.0015869140625,
+          "actualLeft": 0,
+          "actualRight": 1232.0015869140625,
+          "ascent": 30,
+          "descent": 11,
+          "count": 1
+        },
+        {
+          "font": "italic 400 38px Cormorant",
+          "width": 1121.877685546875,
+          "actualLeft": 0,
+          "actualRight": 1121.877685546875,
+          "ascent": 30,
+          "descent": 11,
+          "count": 1
+        }
+      ],
+      "fontRasterSha": "c1caea7791092577fb13b20b2c5763bec04cc9ea25547d58444305944110cc19",
+      "requests": [
+        [
+          "manrope.woff2",
+          36492
+        ],
+        [
+          "manrope-semibold.woff2",
+          36392
+        ],
+        [
+          "cormorant-italic.woff2",
+          79828
+        ],
+        [
+          "cormorant.woff2",
+          77236
+        ],
+        [
+          "manrope.ttf",
+          96200
+        ],
+        [
+          "manrope-semibold.ttf",
+          96348
+        ],
+        [
+          "cormorant-italic.ttf",
+          293036
+        ],
+        [
+          "cormorant.ttf",
+          290236
+        ]
+      ],
+      "blocked": [
+        "manrope.woff2",
+        "manrope-semibold.woff2",
+        "cormorant-italic.woff2",
+        "cormorant.woff2"
+      ],
+      "errors": [],
+      "missing": []
+    }
+  ]
+}
