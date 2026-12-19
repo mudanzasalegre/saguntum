@@ -588,6 +588,100 @@ function begona(env,place,record){
  return g.mesh();
 }
 
+// The current Grau Vell fort only. The historic port, village, ditch, well
+// and interiors do not get replaced, extruded or excavated at this level.
+const grauParts=Object.freeze([
+ ['6910216YJ3961S_part5','tower'],['6910216YJ3961S_part2','warehouse'],
+ ['6910216YJ3961S_part1','courtyard-wing'],['6910203YJ3961S_part1','reception']
+]);
+function grauFootprints(record){
+ if(!record?.catastroBuildingIds?.includes('6910216YJ3961S')||
+  !record.catastroBuildingIds.includes('6910203YJ3961S')||record.footprints?.battery?.length<4||!record.footprints?.battery)return null;
+ const rows=grauParts.map(([id,role])=>record.structures?.find(r=>r.id===id&&r.role===role)?.polygon);
+ return rows.every(r=>r?.length>=4)?rows:null;
+}
+function grauFort(env,place,record){
+ const {THREE:T,atlasProject,registerFrame,project,heightAt}=env;
+ const f=registerFrame(place,project),g=batch(T,f.world),stone=0xc8bcaa,trim=0xd6c9b3,deckTone=0xb3a38b,tile=0xb68066,shade=0x5c5142;
+ const local=ring=>open(ring).map(ll=>{const p=atlasProject(...ll);return [p.x,p.z];});
+ const high=(points)=>points.map(p=>{const q=f.world(...p);return heightAt(q.x,q.z);}).sort((a,b)=>a-b)[Math.floor(points.length/2)]+.08;
+ const [tower,hall,wing,reception]=grauFootprints(record).map(local),base=high(tower),roof=base+9.25,top=base+10.70;
+ const p=([x,z],y)=>[x,y,z],edges=(poly,add)=>poly.forEach((a,i)=>add(a,poly[(i+1)%poly.length]));
+ const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ const area=poly=>poly.reduce((n,a,i)=>{const b=poly[(i+1)%poly.length];return n+a[0]*b[1]-a[1]*b[0];},0);
+ const middle=(a,b,t=.5)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ const has=(q,ring)=>{
+  let inside=false;
+  edges(ring,(a,b)=>{if((a[1]>q[1])!==(b[1]>q[1])&&q[0]<((b[0]-a[0])*(q[1]-a[1])/(b[1]-a[1])+a[0]))inside=!inside;});
+  return inside;
+ };
+ // A continuous terrace rim with an open seaward notch, never merlons.
+ g.prism(tower,base-.25,roof,stone,deckTone);
+ const sign=area(tower)>0?1:-1;
+ edges(tower,(a,b)=>{
+  const len=d(a,b);if(len<.08)return;
+  const nx=sign*(b[1]-a[1])/len,nz=sign*(a[0]-b[0])/len,sea=nx*.812+nz*.584;
+  const panel=(start,end,y0,y1,color,offset=0)=>{
+   if(end-start<.002)return;
+   const q=t=>{const [x,z]=middle(a,b,t);return [x+nx*offset,z+nz*offset];};
+   g.quad(p(q(start),y0),p(q(end),y0),p(q(end),y1),p(q(start),y1),color);
+  };
+  if(len>.9&&sea>.75){const w=.375/len;panel(0,1,roof,roof+.55,trim);panel(0,.5-w,roof+.55,top,trim);panel(.5+w,1,roof+.55,top,trim);}
+  else panel(0,1,roof,top,trim);
+  // Recesses differentiated by source orientation; no low-resolution door collision.
+  const apertures=sea>.75?[[.65,.88,4.05,2.25],[.28,.66,4.73,1.15]]:sea<-.75?[[.5,.95,4.05,2.3]]:len>2.5?[[.5,.25,5.1,.78]]:[];
+  for(const [t,w,y,h] of apertures){if(t*len-w/2>.05&&t*len+w/2<len-.05)panel(t-w/(2*len),t+w/(2*len),base+y,base+y+h,shade,.08);}
+ });
+ // The NW guardhouse and its own tiny pitched roof, not a roof over the tower.
+ const c=mean(tower),cs=Math.cos(.947),sn=Math.sin(.947),
+  view=([x,z])=>[(x-c[0])*cs-(z-c[1])*sn,(x-c[0])*sn+(z-c[1])*cs],
+  wrap=([x,z])=>[c[0]+x*cs+z*sn,c[1]-x*sn+z*cs],q=tower.map(view);
+ const span=j=>Math.max(...q.map(a=>a[j]))-Math.min(...q.map(a=>a[j]));
+ const gx=span(0)/2-1.25,gz=-span(1)/2+1.7,gh=top+.86;
+ g.prism(rect(gx,gz,2.3,3.3).map(wrap),roof,gh,stone,trim);
+ for(const a of [-1,1]){
+  const x=gx+a*1.325,z0=gz-1.825,z1=gz+1.825;
+  g.quad(p(wrap([x,z0]),gh),p(wrap([gx,z0]),gh+.18),p(wrap([gx,z1]),gh+.18),p(wrap([x,z1]),gh),tile);
+ }
+ for(const a of [-1,1]){
+  const z=gz+a*1.65;g.tri(p(wrap([gx-1.15,z]),gh),p(wrap([gx+1.15,z]),gh),p(wrap([gx,z]),gh+.18),trim);
+ }
+ // Existing battery battered profile and open deck only. No land replacement.
+ const battery=local(record.footprints.battery),bc=mean(battery),inner=battery.map(q=>middle(bc,q,.963)),bd=base+4.05;
+ g.cap(inner,bd+.015,deckTone);
+ edges(battery,(a,b)=>{
+  const i=battery.indexOf(a),A=inner[i],B=inner[(i+1)%inner.length];
+  g.quad(p(a,base-1.30),p(b,base-1.30),p(B,bd),p(A,bd),stone);
+  if(!has(middle(a,b),tower))g.quad(p(A,bd),p(B,bd),p(B,base+4.7),p(A,base+4.7),trim);
+ });
+ function roofed(outline,eaves,rise){
+  const y=high(outline),c=mean(outline);let long=null,L=0;
+  edges(outline,(a,b)=>{const len=d(a,b);if(len>L){L=len;long=[a,b];}});
+  const ux=(long[1][0]-long[0][0])/L,uz=(long[1][1]-long[0][1])/L;
+  const plane=outline.map(([x,z])=>[(x-c[0])*ux+(z-c[1])*uz,-(x-c[0])*uz+(z-c[1])*ux]);
+  const zz=plane.map(q=>q[1]),a=Math.min(...zz),b=Math.max(...zz),centre=(a+b)/2,half=(b-a)/2;
+  const world=([x,z])=>[c[0]+x*ux-z*uz,c[1]+x*uz+z*ux],h=q=>y+eaves+.08+(rise??Math.min(1.55,half*.36))*Math.max(0,1-Math.abs(q[1]-centre)/half);
+  const breakAt=(q,s)=>middle(q,s,(centre-q[1])/(s[1]-q[1]));
+  // Exact roof perimeters, split at the same ridge used by the detailed model.
+  for(const sign of [-1,1]){
+   const cut=[];
+   edges(plane,(p,q)=>{const P=(p[1]-centre)*sign,Q=(q[1]-centre)*sign;if(P>=-1e-8)cut.push(p);if(P*Q< -1e-12)cut.push(breakAt(p,q));});
+   const clean=cut.filter((x,i)=>d(x,cut[(i+cut.length-1)%cut.length])>.001);
+   if(clean.length<3)continue;
+   for(const [a,b,c] of T.ShapeUtils.triangulateShape(clean.map(p=>new T.Vector2(...p)),[]))g.tri(...[c,b,a].map(k=>p(world(clean[k]),h(clean[k]))),tile);
+  }
+  edges(plane,(a,b)=>{
+   const seg=[a];if((a[1]-centre)*(b[1]-centre)<-1e-12)seg.push(breakAt(a,b));seg.push(b);
+   for(let i=1;i<seg.length;i++){
+    const A=seg[i-1],B=seg[i],x=world(A),z=world(B);if(d(x,z)<.005)continue;
+    g.quad(p(x,y-.27),p(z,y-.27),p(z,h(B)),p(x,h(A)),stone);
+   }
+  });
+ }
+ roofed(hall,4.55,2.15);roofed(wing,3.45,null);roofed(reception,6.25,1.25);
+ return g.mesh();
+}
+
 // Central registry: keys are resident-model IDs, not separate visit IDs.
 const catalogue=[
  {key:'plaza-mayor',source:'santa-maria',make:church,
@@ -611,7 +705,8 @@ const catalogue=[
    record.osmBuildingIds?.includes('443618470')&&record.footprint?.length>=6?[record.footprint]:null,visualIds:puertoIds.begona},
  {key:'museo-industrial',make:industrialMuseum,footprints:record=>record?.catastroBuildingIds?.length===1&&record.catastroBuildingIds[0]==='8335601YJ3983S'&&
    record.footprint?.length>=4&&[record.dimensions?.rotationY,record.dimensions?.mappedWidth,record.dimensions?.mappedLength].every(Number.isFinite)
-   ?[record.footprint]:null,visualIds:puertoIds['museo-industrial']}
+   ?[record.footprint]:null,visualIds:puertoIds['museo-industrial']},
+ {key:'grau-vell',make:grauFort,footprints:grauFootprints,visualIds:grauParts.map(([id])=>'cat-'+id+'-0')}
 ];
 export function addCoreSilhouettes(groups,env){
  const {places,records,area,project,maskRing}=env,byId=new Map(places.map(p=>[p.id,p]));
