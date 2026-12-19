@@ -6,6 +6,14 @@
 
 En un teléfono, la guía ligera ofrece los mismos 18 recortes y acceso a los dos visores. El [modo plano](https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=plano#sector/la-gola) alterna detalle y fotografía completa. La portada sigue en [`#atlas`](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas). Los enlaces a monumentos, paradas y regiones conservan su formato.
 
+### Recorrer los sectores en el móvil
+
+| Elige una vista | Acércate a la calle | Abre la cuadrícula |
+| --- | --- | --- |
+| ![Selector de vistas con la ortofoto del ICV](movil/selector.png) | ![Vista de Ciudad Dormida a escala de calle](movil/ciudad-dormida.png) | ![Cuadrícula de 501 sectores del Simulador](movil/cuadricula.png) |
+
+Capturas de la web pública en WebKit con una ventana táctil de 390 × 844. Puedes pulsar el nombre de la zona para volver al selector. El control de cierre regresa a la región en el Atlas y a la vista municipal en el Simulador.
+
 ## Comparación visual
 
 Cada pareja se capturó en Chromium a 960 × 540 con la misma posición, objetivo y ángulo de visión sobre los datos de cada versión, con los controles ocultos. A la izquierda está la versión 73 de Sites, a la derecha la revisión territorial. La portada de Santa Anna incluye una segunda toma de detalle. Pulsa una imagen para verla a tamaño completo.

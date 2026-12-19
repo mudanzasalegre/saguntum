@@ -1,5 +1,34 @@
 # Sincronización de Sites a GitHub
 
+## Edificios y sectores del Atlas · 19 de diciembre de 2026
+
+[Atlas publicado](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Comparativa de las 18 vistas](edificios/README.md) · [Inventario y pruebas](../research/regional-buildings/README.md)
+
+La integración reúne la versión 73, las 67 revisiones pendientes de la rama de recopilación hasta [e48ac48](https://github.com/mudanzasalegre/saguntum/commit/e48ac488ddbe6add1e4911c45ceaea79b03038f1) y el trabajo de detalle de edificios en los seis ámbitos. Se conservan el proyecto, la dirección pública, el título global, la portada, las rutas de visita y los enlaces a las paradas.
+
+| Registro | Valor |
+| --- | --- |
+| Versión pública | 75 |
+| Identificador de la versión | `appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_34f6bf622e0c81918fb56f216a8be16d` |
+| Despliegue | `appgdep_6b26a2a25ee88191a941f39c4ca61b9f` · `succeeded` |
+| Fuente de Sites | `50823e751648218a176ece3b7c3f1761379b78c3` |
+| Aplicación probada | [7fdd9d1](https://github.com/mudanzasalegre/saguntum/commit/7fdd9d18e2a9c0cb67169e9b52e873abf4872d39) |
+| Árbol Git de `dist/` en ambas fuentes | `715c8a3182c9da1a3af40213b36fece109e1c71f` |
+| Archivos de la aplicación | 2.829, con 265.860.850 bytes de contenido |
+| SHA-256 del inventario de archivos | `7594c32b1b309b37598d9ebf0ac7675c50b98fc4e0a9dec009d95e01e24ad784` |
+| TAR local de comprobación | 268.079.616 bytes sin compresión |
+| Archivo guardado por Sites | 268.052.480 bytes · 2.830 archivos contando el manifiesto |
+| SHA-256 de la versión guardada por Sites | `0b9bffd4b861cb4141f038e02616cce24ca9568508bef279e1d85a47a293ff2f` |
+
+La versión 74 (`appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_a16c2c3d5ae08191ac37f5c118ff1fcb`, despliegue `appgdep_6b26a06ea2588191a15007a81fb7729a`) introdujo la cuadrícula, las vistas y el trabajo de arquitectura. La versión 75 cambia únicamente `dist/js/mobile-atlas.js` para conservar las galerías abiertas mientras termina de cargar la maqueta. La versión previa a esta intervención fue la 73, con fuente de Sites `7948c4835152e232475d3b1203ff646951cc9ade`, despliegue `appgdep_6b25af0e9a2881918fde6d41b7fa5ffd` y árbol `e14451112f4f54e14ff364c5ff60bd342f944b99`.
+
+### Verificación de la entrega
+
+- Se compararon el árbol Git, el manifiesto de rutas, los tamaños y los SHA-256 de todos los archivos del candidato, la fuente nativa y la salida estática empaquetada. El manifiesto de alojamiento del proyecto se conserva por separado.
+- Las pruebas locales incluyeron las seis regiones, las geometrías de cubierta y los frentes de Gilet y Crist Rei. Pasaron los controles del paquete, la lectura de JSON y gzip, las rutas, la recuperación del modo plano y el cambio de vista. La guía ligera comprobó los 37 lugares y el número de paradas de sus guías, 579 en conjunto.
+- En la publicación se recorrieron los sectores desde el Atlas hasta el Simulador y de vuelta, con selector de cuadrícula, giro de pantalla, ortofotos, vistas de proximidad y aéreas. Las galerías de Teatro, Castillo, Santa María y Talleres se comprobaron en WebKit. La prueba de carga lenta retiene la malla del Teatro hasta abrir la galería y el plano histórico.
+- Se usaron ventanas de navegador y emulación táctil. Estas pruebas no certifican la memoria disponible ni el rendimiento de todos los modelos físicos.
+
 ## Versión 58 · Portada y visitas del Atlas editorial en teléfonos
 
 Publicada el 29 de noviembre de 2026 a las **15:18 CET** en el Site público existente. La entrada habitual y el enlace compartido con `?vista=movil` abren la ciudad con Three.js y los controles del Atlas editorial. El Castillo y el Teatro conservan su arquitectura original en la portada de Sagunto. Los demás monumentos cargan su detalle original al abrir la visita. [Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas)
