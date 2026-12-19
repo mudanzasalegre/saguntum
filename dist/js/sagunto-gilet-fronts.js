@@ -42,12 +42,28 @@ export function emitGiletFront({front,a,b,sign,roofAt,groundAt,emit}){
  q([pt(0,y0-1.0,.026),pt(1,y0-1.0,.026),pt(1,top(1)-.012,.026),pt(0,top(0)-.012,.026)],front.wall);
  if(no===79||no===83)pan(0,1,y0-.7,yy(no===79?.50:.23),front.base,.029);
  else if(no!==77&&no!==63)pan(0,1,y0-.7,yy(no===73?.22:.16),front.base,.029);
- if(no===77||no===79||no===73)pan(.01,.99,eave-.15,eave-.09,'#99846d',.055);
+ if(no===77||no===79||no===73){
+  pan(.01,.99,eave-.15,eave-.09,'#99846d',.055);
+  projection(.006,.994,eave-.095,eave-.023,.19,'#ebd1ac','#c3aa89');
+ }
  function opening(l,r,v,w,{bars=0,tint=glass,frame=pale,bay=false}={}){
   const down=yy(v),up=yy(w);
   pan(l-.014,r+.014,down-.04,up+.065,frame,.048);
   pan(l,r,down,up,tint,.061);
-  if(bay)pan(l+.01,r-.01,down+.025,down+(up-down)*.5,'#7c715d',.066);
+  if(v>0&&no!==63){
+   // Fit the glazing to the photographic opening. Profiles and blind
+   // positions are interpretive and stay behind the existing ironwork.
+   const mid=(l+r)/2,blind=up-(up-down)*(bars?.14:bay?.46:no===77?.32:.56);
+   const joinery=no===77?'#997456':'#bcb39e';
+   pan(l+.004,r-.004,down+.049,blind,'#49575b',.064);
+   pan(mid-.0028,mid+.0028,down+.038,blind,joinery,.067);
+   pan(l,r,down+.075,down+.128,joinery,.068);
+   pan(l,r,blind,up,tint,.066);
+   for(let y=blind+.064;y<up-.015;y+=.094)pan(l,r,y,y+.013,joinery,.071);
+   pan(l,r,blind-.031,blind+.007,iron,.072);
+   if(bars||up-down<1.6)projection(l-.013,r+.013,down-.069,down-.002,.155,frame,pale);
+  }
+  if(bay)pan(l+.01,r-.01,down+.025,down+(up-down)*.5,'#7c715d',.069);
   for(let i=1;i<=bars;i++){
    const k=l+(r-l)*i/(bars+1);
    pan(k-.0018,k+.0018,down,up,iron,.076);
@@ -78,7 +94,19 @@ export function emitGiletFront({front,a,b,sign,roofAt,groundAt,emit}){
   q([pt(l,y+h,.045),pt(l,y+h,v+.010),pt(l,y+h+.032,v+.010),pt(l,y+h+.032,.045)],iron);
   q([pt(r,y+h,v+.010),pt(r,y+h,.045),pt(r,y+h+.032,.045),pt(r,y+h+.032,v+.010)],iron);
  }
- const door=(l,r,h,tint=dark)=>opening(l,r,0,h,{tint,frame:'#a9967b'});
+ function door(l,r,h,tint=dark){
+  opening(l,r,0,h,{tint,frame:'#a9967b'});
+  const y=yy(h),m=(l+r)/2;
+  projection(l-.017,r+.017,y+.018,y+.11,.119,pale);
+  pan(m-.002,m+.002,base,y,iron,.068);
+  const slats=Math.max(4,Math.round((r-l)*length/.165));
+  for(let i=1;i<slats;i++){
+   const u=l+(r-l)*i/slats;
+   pan(u-.0011,u+.0011,base+.14,y-.07,'#816c53',.067);
+  }
+  pan(l,r,base+.08,base+.145,'#75614d',.07);
+  projection(m+.009,m+.021,base+.94,base+1.01,.108,'#c7aa72');
+ }
  if(no===63){
   const brick='#a98b71', shutters='#504337';
   // The archival east view shows a pale recessed entry, two upper shutters,

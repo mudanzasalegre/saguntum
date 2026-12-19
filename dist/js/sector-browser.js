@@ -1,6 +1,7 @@
 import {sectors,sectorRegions,sectorHash,readSector} from './atlas-sectors.js';
 import {sectorIndex} from './sector-index.js';
 import {atlasLink} from './atlas-render-policy.js';
+import {sectorPhoto,photoCredit,sheetFocus,sheetUrl} from './sector-photo.js';
 
 const keys=Object.keys(sectorIndex);
 const cells=keys.map(key=>{
@@ -114,9 +115,31 @@ export function sectorBrowser({simulator=false,region=()=>null,beforeOpen=()=>{}
   hud.innerHTML=`
     <div><button class="sb-change" aria-label="Cambiar de sector">${gridIcon}<span><small></small><strong></strong></span></button>
     <button aria-label="Salir del sector" class="sb-exit">${closeIcon}</button></div>
-    <div class="sb-cameras"><button data-pose="near">Cerca</button><button data-pose="high">Aérea</button><a></a></div>`;
-  document.body.append(dialog,hud);
+    <div class="sb-cameras"><button data-pose="near">Cerca</button><button data-pose="high">Aérea</button><button class="sb-compare" aria-label="Comparar con la ortofoto del sector">Foto</button><a></a></div>`;
+  const viewer=document.createElement('dialog');
+  viewer.className='sector-browser sector-photo';
+  viewer.setAttribute('aria-labelledby','sector-photo-name');
+  viewer.innerHTML=`<header class="sb-head"><div><small>Ortofoto · Norte arriba</small><h2 id="sector-photo-name"></h2></div>
+     <button class="sb-dismiss" type="button" aria-label="Cerrar ortofoto">${closeIcon}</button></header>
+     <div class="sheet-viewport"></div><div class="sheet-caption"><span></span><span>${photoCredit}</span></div>`;
+  document.body.append(dialog,hud,viewer);
   let current=null,pick=null,grid;
+  const compare=hud.querySelector('.sb-compare');
+  compare.onclick=()=>{
+    if(!current||current.grid)return;
+    beforeOpen();
+    viewer.querySelector('h2').textContent=current.name;
+    const sheet=sheetFocus(current);
+    viewer.querySelector('.sheet-caption span').textContent=sheet.width+' × '+sheet.height+' m · El círculo marca el punto de vista';
+    const photo=sectorPhoto(current);
+    photo.style.setProperty('--sheet-ratio',sheet.width/sheet.height);
+    viewer.querySelector('.sheet-viewport').replaceChildren(photo);
+    viewer.showModal();
+  };
+  viewer.querySelector('button').onclick=()=>viewer.close();
+  viewer.onkeydown=e=>e.stopPropagation();
+  viewer.onclick=e=>{if(e.target===viewer)viewer.close();};
+  viewer.onclose=()=>viewer.querySelector('.sheet-viewport').replaceChildren();
   const $=selector=>dialog.querySelector(selector);
   const items=$('.sb-choices'),select=$('.sb-mobile');
   for(const [id,title] of Object.entries(sectorRegions)){
@@ -132,7 +155,7 @@ export function sectorBrowser({simulator=false,region=()=>null,beforeOpen=()=>{}
     pick=view;select.value=view.id;
     for(const b of items.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.key===view.id));
     const photo=$('.sb-card img');
-    photo.alt='Ortofoto de '+view.name;photo.src='./assets/territory/edificios/'+view.id+'.jpg';
+    photo.alt='Ortofoto de '+view.name;photo.src=sheetUrl(view);
     $('.sb-copy small').textContent=sectorRegions[view.region]+' · '+view.key;
     $('.sb-copy h3').textContent=view.name;$('.sb-copy p').textContent=view.note;
     $('.sb-stats').textContent=sectorIndex[view.key]?tileText(view.key)+' en el sector':'';
@@ -181,8 +204,10 @@ export function sectorBrowser({simulator=false,region=()=>null,beforeOpen=()=>{}
   hud.querySelector('.sb-exit').onclick=()=>{location.hash=simulator?'#simulador':'#'+current.region;};
   function sync(view){
     current=view;hud.hidden=!view;document.body.classList.toggle('sector-mode',!!view);
+    if(viewer.open)viewer.close();
     if(dialog.open)dialog.close();
     if(!view)return;
+    compare.hidden=!!view.grid;
     hud.querySelector('small').textContent=view.grid?label(view.parts)+' · 500 m':sectorRegions[view.region]+' · '+view.key;
     hud.querySelector('strong').textContent=view.name;
     for(const b of hud.querySelectorAll('[data-pose]'))b.setAttribute('aria-pressed',String((b.dataset.pose==='high')===view.aerial));
@@ -190,5 +215,5 @@ export function sectorBrowser({simulator=false,region=()=>null,beforeOpen=()=>{}
     other.textContent=simulator?'Atlas':'Simulador';
     other.href=atlasLink(location.href,'auto',view.grid?'#atlas':sectorHash(view,!simulator));
   }
-  return {sync,get active(){return current;},get open(){return dialog.open;}};
+  return {sync,get active(){return current;},get open(){return dialog.open||viewer.open;}};
 }

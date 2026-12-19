@@ -15,6 +15,9 @@ WMS = "https://terramapas.icv.gva.es/0202_2025PVAL0015?"
 # West, north, width, height, requested metres per pixel (before WMS rounding)
 SHEETS = {
     "santa-anna": [2914, -785, 116, 87, .17],
+    "gilet": [2655, -833, 138, 90, .19],
+    "crist-rei": [2620, -764, 116, 80, .19],
+    "doctor-palos": [3010, -1039, 144, 99, .19],
     "carrer-major": [3597, -721, 120, 90, .17],
     "ciudad-dormida": [7990, 870, 235, 146, .19],
     "cendoya": [8764, 1515, 120, 90, .17],

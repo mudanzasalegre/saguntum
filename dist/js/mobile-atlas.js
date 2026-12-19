@@ -3,6 +3,8 @@ import {atlasArea} from './atlas-order.js';
 import {project} from './territory-coordinates.js';
 import {progressiveRoute,atlasLink,compatibilityUrl} from './atlas-render-policy.js';
 import {attachAtlasDiagnostic,noteAtlasFailure} from './atlas-diagnostic.js';
+import {sectors,sectorRegions,sectorHash,readSector} from './atlas-sectors.js';
+import {sectorPhoto,photoCredit,sheetFocus} from './sector-photo.js';
 
 const folders='./assets/mobile/';
 const regions={sagunto:'Sagunto',puerto:'Puerto de Sagunto',coast:'Costa',marjal:'Marjal dels Moros',almarda:'Dunas de Almardà',palancia:'Río Palancia'};
@@ -27,6 +29,29 @@ export async function openMobileAtlas(){
    graphics:{backend:mode==='3d'?'Canvas 2D · proyección de malla':'Plano',triangleCount:triangles,profile:'móvil'}};
  }
  function stopScene(){scene?.abort();model=null;pendingModel='';}
+ function sheetSelector(selected,region){
+  const choices=node('select');
+  choices.setAttribute('aria-label','Sectores y ortofotos');
+  choices.add(new Option('Sectores y ortofotos…',''));
+  for(const [id,title] of Object.entries(sectorRegions)){
+   if(region&&id!==region)continue;
+   const group=node('optgroup');group.label=title;
+   for(const view of sectors.filter(s=>s.region===id))group.append(new Option(view.name,view.id));
+   choices.append(group);
+  }
+  choices.value=selected?.id||'';
+  choices.onchange=()=>{location.hash=choices.value?'sector/'+choices.value:'atlas';};
+  return choices;
+ }
+ function showSheet(view){
+  const {width,height}=sheetFocus(view),credit=node('small',width+' × '+height+' m · Norte arriba · '+photoCredit);
+  const open=node('nav');open.className='more';open.setAttribute('aria-label','Abrir sector en tres dimensiones');
+  open.append(link('Ver en el Atlas 3D',atlasLink(location.href,'auto',sectorHash(view))),
+    link('Abrir el Simulador',atlasLink(location.href,'auto',sectorHash(view,true))));
+  main.replaceChildren(link('‹ Todos los lugares','#atlas'),node('small',sectorRegions[view.region]+' · '+view.key),
+    node('h1',view.name),sectorPhoto(view),credit,node('p',view.note),sheetSelector(view),open);
+  status('ortofoto');window.atlasStatus.sector=view.id;
+ }
  const home=(region)=>{
   const list=places.filter(p=>!region||p.region===region);
   const heading=node('h1',regions[region]||'Sagunto y su puerto.');
@@ -56,7 +81,7 @@ export async function openMobileAtlas(){
   svg.append(svgEl('image',{href:'./assets/territory/map.jpg',x:-5500,y:-14500,width:19500,height:22000,preserveAspectRatio:'none'}));
   list.forEach((p,i)=>{const a=svgEl('a',{href:'#'+p.id,'aria-label':p.name});const label=svgEl('title',{});label.textContent=p.name;a.append(label,svgEl('circle',{cx:points[i].x,cy:points[i].z,r:w*.009,fill:'#ffdc94',stroke:'#263e39','stroke-width':w*.0025}));svg.append(a);});
   map.append(svg);
-  main.replaceChildren(heading,subtitle,map,nav,search,items,link('Abrir el Simulador',compatibilityUrl(location.href)));status('catalogo');
+  main.replaceChildren(heading,subtitle,map,nav,sheetSelector(null,region),search,items,link('Abrir el Simulador',compatibilityUrl(location.href)));status('catalogo');
  };
  let stopSelect,copy,photo,canvas,controls,notice,toggle,modelLink,simLink,pin,sources;
  let mapMode=false;
@@ -142,6 +167,8 @@ export async function openMobileAtlas(){
   const p=places.find(p=>p.id===parsed.id);
   if(visit&&visit===p){updateStop();return;}
   life?.abort();stopScene();visit=p;data=null;window.scrollTo(0,0);
+  const sheet=readSector(location.hash);
+  if(sheet){showSheet(sheet);return;}
   // Regional links for the three landscape overviews keep their established place aliases.
   if(!p){home(parsed.region);return;}
   life=new AbortController();const {signal}=life;

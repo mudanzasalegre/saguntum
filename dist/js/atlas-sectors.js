@@ -21,7 +21,7 @@ const views=[
     [6859,4111,2.2,7,-8,3.6,53]],
   ['coast','muelles','Frente industrial','La escala cambia junto a los muelles. Observa la longitud de las naves y los huecos altos bajo los aleros.',
     [7079,2496,14,61,111,55,47],[7079,2496,8,64,198,236,48]],
-  ['almarda','la-gola','Carrer de la Gola','Los accesos y las contraventanas se repiten en una hilera de viviendas de poca altura.',
+  ['almarda','la-gola','Carrer de la Gola','Nueve patios separan la hilera de viviendas de la acera. Desde arriba se aprecia el ritmo de las medianeras y los retranqueos de las terrazas.',
     [10303,-4536,2.5,21,3,9,40]],
   ['almarda','toscana','Avenida de la Toscana','Las casas exentas dejan espacio a jardines y terrazas. Cambia de altura para ver la pendiente de las cubiertas.',
     [10375,-4258,3.5,9,-14,8,46]],
@@ -35,10 +35,16 @@ const views=[
     [5717,-752,3.2,7,-14,7,50]],
   ['palancia','puig','Puig de Santamaría','La actividad industrial junto al Palancia deja naves adosadas, portones anchos y hileras de ventanas altas.',
     [4242,-423,3.8,-25,19,11,43]],
-  ['sagunto','santa-anna','Santa Anna','Un frente estrecho señala la iglesia entre medianeras. Desde el aire se entiende la profundidad de la nave.',
-    [2974,-740,7,20,4,8,49]],
-  ['sagunto','carrer-major','Carrer Major','La calle sigue la pendiente del casco antiguo. Fíjate en las diferencias de altura entre las casas y en el tamaño de los patios.',
-    [3656,-676,5.6,8.5,2.9,6.6,63]]
+  ['sagunto','santa-anna','Santa Anna','La portada del convento conserva la fecha de 1768. Sobre el dintel se alinean el ventanal enrejado y el óculo. La espadaña queda a la derecha.',
+    [2974.3,-740,9.3,19.5,-8.7,7.5,62]],
+  ['sagunto','carrer-major','Carrer Major','Los números 45, 47, 51 y 53 alternan balcones de hierro, persianas y cuerpos en voladizo. Sus alzados se basan en las fichas del Plan Especial.',
+    [3646,-675.8,3,-11,-.2,2.8,60]],
+  ['sagunto','gilet','Carrer de Gilet','La calle gira al pie de la ladera. Entre los números 73 y 83 cambian la anchura de las parcelas, el color del zócalo y la altura del alero.',
+    [2717,-786,4.1,9,-19.5,5.6,52]],
+  ['sagunto','crist-rei','Carrer del Crist Rei','En el tramo del 39 al 47 se suceden casas bajas. Fíjate en la galería de arcos, las puertas y los desniveles de la calle.',
+    [2680.3,-723.5,2.2,-3.3,-6.8,3.1,52]],
+  ['sagunto','doctor-palos','Avenida del Doctor Palos','En el número 24, un cuerpo curvo sobresale del frente de piedra. La vista aérea permite seguir los tres planos de su cubierta.',
+    [3081,-988.5,7.4,12,10,8,66]]
 ];
 export const sectors=views.map(([region,id,name,note,near,high])=>{
   const [x,z,h,dx,dz]=near,scale=68/Math.hypot(dx,dz);

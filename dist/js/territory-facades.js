@@ -107,8 +107,8 @@ export function nearFacades(group){
     const key=[Math.floor(x/9),Math.floor(z/9),budget,range<70,viewBucket(view),[...live.keys()].join('/'),version].join('|');
     if(key===lastKey)return changed&&parts.count>0;
     lastKey=key;count=0;limit=Math.min(max,[2500,6500,11520][budget]);
-    const reach=[38,72,116][budget],rows=[];
-    const intersects=([l,t,k,b])=>k>=x-reach-8&&l<=x+reach+8&&b>=z-reach-8&&t<=z+reach+8;
+    const reach=[38,72,116][budget],yardReach=[55,128,165][budget],rows=[];
+    const intersects=([l,t,k,b])=>k>=x-yardReach-8&&l<=x+yardReach+8&&b>=z-yardReach-8&&t<=z+yardReach+8;
     for(const v of live.values()){
       if(v.facadeBounds&&!intersects(v.facadeBounds))continue;
       for(const r of v.rows)if(intersects(r.bounds))rows.push(r);
@@ -130,6 +130,8 @@ export function nearFacades(group){
     for(const r of rows){
       if(!visible(r)||count>=limit)continue;
       const loop=r.rings[0],sign=Math.sign(loop.reduce((s,a,i)=>{const b=loop[(i+1)%loop.length];return s+a[0]*b[1]-b[0]*a[1];},0));
+      const radius=r.type==='shed'||r.type==='store'?yardReach:reach;
+      if(dist(r)>radius)continue;
       const floors=Math.round((r.eaves-r.floor)/r.storey),historic=r.style===0||r.style===4;
       const stone=historic?lime:concrete,rail=historic?iron:zinc;
       for(let i=0;i<loop.length&&count<limit;i++){
@@ -137,14 +139,14 @@ export function nearFacades(group){
         const a=loop[i],b=loop[(i+1)%loop.length],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
         const tx=dx/length,tz=dz/length,nx=tz*sign,nz=-tx*sign,yaw=-Math.atan2(dz,dx),seed=edgeSeed(r.seed,i);
         const along=Math.min(length,Math.max(0,(x-a[0])*tx+(z-a[1])*tz));
-        if(Math.hypot(a[0]+tx*along-x,a[1]+tz*along-z)>reach)continue;
-        const bays=baysOn(length,r.spacing),bayWidth=length/bays;
+        if(Math.hypot(a[0]+tx*along-x,a[1]+tz*along-z)>radius)continue;
+        const bays=r.classic?r.edgeKinds[i].length:baysOn(length,r.spacing),bayWidth=length/bays;
         const at=(cx,cy,cz,u,v,w,h,d,color,tilt)=>piece(cx+tx*u+nx*v,cy,cz+tz*u+nz*v,yaw,w,h,d,color,tilt);
         for(let j=0;j<bays&&count<limit;j++){
           const px=a[0]+dx*(j+.5)/bays,pz=a[1]+dz*(j+.5)/bays;
           const distance=Math.hypot(px-x,pz-z);
           const kind=r.edgeKinds?.[i]?.[j];
-          if((kind&&kind!=='f'&&kind!=='p')||distance>reach||occupied(px+nx*.75,pz+nz*.75))continue;
+          if((kind&&kind!=='f'&&kind!=='p'&&kind!=='c')||distance>radius||occupied(px+nx*.75,pz+nz*.75))continue;
           const width=bayWidth*(historic?.48:.62);
           // Modular eaves can stop exactly at shared cadastral parts and courtyard walls.
           // The roof skin supplies the physical rim; a band at a nominal eave
@@ -157,6 +159,7 @@ export function nearFacades(group){
             row:r,kind,j,seed,width:bayWidth,base:localGround,top:topAtBay,flat:flatEave,distance,sign,palette,free,
             box:(u,y,v,w,h,d,c,tilt)=>at(px,y,pz,u,v,w,h,d,c,tilt)
           });
+          if(kind==='c')continue;
           if(kind==='p'&&distance<30&&r.style!==3){
             const [l,u,s,b]=openingBounds(r.style,2),span=r.floor+r.storey-localGround,groundSill=localGround+s*span;
             const width=(u-l)*bayWidth,top=localGround+b*span;

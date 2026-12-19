@@ -32,7 +32,10 @@ import {sector21Front,emitSector21Front} from './sagunto-sector21-fronts.js';
 import {churchFront,emitChurchFront} from './sagunto-bon-succes-church.js';
 import {escolaFront,emitEscolaFront} from './sagunto-darrere-escola-fronts.js';
 import {cristReiFront,emitCristReiFront} from './sagunto-crist-rei-fronts.js';
-import {santaAnnaFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
+import {createPiSquare} from './sagunto-pi-square.js';
+import {createSectorStreets} from './puerto-dormida-ground.js';
+import {streetParking} from './atlas-street-parking.js';
+import {santaAnnaFront,santaAnnaAisle,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {CRIST_REI_CONTACTS,cristReiContactWeight,drapeCristReiContact} from './sagunto-crist-rei-contact.js';
 import {GILET_CONTACT_ANCHOR,giletContactWeight,drapeGiletContact,giletJunctionWeight,drapeGiletJunction} from './sagunto-gilet-contact.js';
 import {applyContextFinish} from './heritage-context-finish.js';
@@ -172,7 +175,7 @@ function contextFacadeTexture(){
  const texture=new THREE.CanvasTexture(c);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
 }
 
-export function createCity({data,project,heightAt,urban,saguntoFabric=null,regionalBuildings=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),exclusions=[],vegetationExclusions=[],inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580,marjalEraReserve=false}) {
+export function createCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelief=null,regionalBuildings=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),exclusions=[],vegetationExclusions=[],inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580,marjalEraReserve=false}) {
   const group=new THREE.Group();group.name=data.title||'Sagunto · cartografía urbana';
   const crop=data.bounds||{minX:-950,maxX:1100,minZ:-850,maxZ:1100};
   const detailAreas=Array.isArray(detailBounds)?detailBounds:[detailBounds];
@@ -334,6 +337,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,regio
     }
     buildingGrid.add(box,{p},7);buildingCount++;outlines.add(b.id);
     // Isolate only the current simple roof proxy; keep the outline in both physical indexes.
+    const relief=part&&saguntoRelief?.record(part,rings,box,base,roofY,shapedRoof?.at,heightAt);
     const eraLot=era&&String(b.id)==='1134646161'&&b.kind==='roof'&&rings.length===1&&p.length===4&&surface<22&&
       textureFacade&&!part&&!gabled&&!shapedRoof&&localRoof===null&&documentedRoof===undefined&&b.roofColor&&!roofRed;
     for(const ring of rings){
@@ -343,7 +347,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,regio
       const a=ring[i],c=ring[(i+1)%ring.length],l=Math.hypot(c.x-a.x,c.z-a.z);if(l<.05)continue;
       const bottomA=heightAt(a.x,a.z)-1.3,bottomC=heightAt(c.x,c.z)-1.3;
       const wallColor=facade.clone().multiplyScalar(.94+rand()*.10);
-      const documented=ring===p&&!data.title?santaAnnaFront(b.id,i):null;
+      const documented=ring===p&&!data.title?(santaAnnaFront(b.id,i)||santaAnnaAisle(b.id,i)):null;
       if(documented){
         const emitted=emitSantaAnnaFront({kind:documented,a,b:c,sign,roofY,groundAt:terrainHeightAt||heightAt,emit:(points,tint)=>{
           const col=color(tint);
@@ -402,7 +406,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,regio
             (vertices,tint)=>quad(surveyedFronts,...vertices,color(tint)));
           continue;
         }
-        detailsOnEdge({part,edge:i,a,b:c,sign:ringSign,heightAt,base,roofAt:palmera?()=>stockRoofY:roofAt,detailed:detailed(cx,cz),court:ring!==p,h,balconyLimit,quad:faceQuad,joinery,trim:trimBuffer,stats:fabricStats});
+        detailsOnEdge({part,edge:i,a,b:c,sign:ringSign,heightAt,base,roofAt:palmera?()=>stockRoofY:roofAt,detailed:detailed(cx,cz),court:ring!==p,h,relief,balconyLimit:relief?0:balconyLimit,quad:faceQuad,joinery,trim:trimBuffer,stats:fabricStats});
         continue;
       }
       const [topA,topC]=plane?[plane.at([a.x,a.z]),plane.at([c.x,c.z])]:[roofY,roofY];
@@ -500,15 +504,18 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,regio
   }
   if(santaAnnaFronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88,side:THREE.DoubleSide});
-    buildings.add(meshFrom(santaAnnaFronts,material,'Santa Anna · iglesia y ala de Plaça del Pi'));
+    const front=meshFrom(santaAnnaFronts,material,'Santa Anna · iglesia y ala de Plaça del Pi');
+    applyContextFinish(front,contextFinish,undefined,false,false,'context_plaster');buildings.add(front);
   }
   if(cristReiFronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.89,side:THREE.DoubleSide});
-    buildings.add(meshFrom(cristReiFronts,material,'Crist Rei · 39–47'));
+    const front=meshFrom(cristReiFronts,material,'Crist Rei · 39–47');
+    applyContextFinish(front,contextFinish,undefined,false,false,'context_plaster');buildings.add(front);
   }
   if(giletFronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.89,side:THREE.DoubleSide});
-    buildings.add(meshFrom(giletFronts,material,'Gilet · fachadas documentadas'));
+    const front=meshFrom(giletFronts,material,'Gilet · fachadas documentadas');
+    applyContextFinish(front,contextFinish,undefined,false,false,'context_plaster');buildings.add(front);
   }
   if(escolaSolar.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.65,side:THREE.DoubleSide});
@@ -516,11 +523,13 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,regio
   }
   if(sector21Fronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.89,side:THREE.DoubleSide});
-    buildings.add(meshFrom(sector21Fronts,material,'Sector 21 · fachadas documentadas'));
+    const front=meshFrom(sector21Fronts,material,'Sector 21 · fachadas documentadas');
+    applyContextFinish(front,contextFinish,undefined,false,false,'context_plaster');buildings.add(front);
   }
   if(surveyedFronts.p.length){
     const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.84,side:THREE.DoubleSide});
-    buildings.add(meshFrom(surveyedFronts,material,'Carrer Major · fachadas documentadas'));
+    const front=meshFrom(surveyedFronts,material,'Carrer Major · fachadas documentadas');
+    applyContextFinish(front,contextFinish,undefined,false,false,'context_plaster');buildings.add(front);
   }
   if(joinery.p.length){
     const material=saguntoJoineryMaterial();
@@ -534,13 +543,19 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,regio
   }
   buildings.userData={overlap:outlines.stats,...(saguntoFabric?{saguntoFabric:fabricStats}:{}),footprintCount:buildingCount,petresHistoricalHeightCount,empiricalHeightCount:measuredHeights,ignSurfaceHeightCount:surfaceHeights,osmLevelCount:levelHeights,cadastralLevelCount:cadastralLevelHeights,estimatedHeightCount:buildingCount-petresHistoricalHeightCount-measuredHeights-surfaceHeights-levelHeights-cadastralLevelHeights,sampledRoofColorCount:sampledRoofs,contextFacadeCount:contextFacades,terrainRoofCorrections,maximumRoofCorrectionM,terrainRoofNote:"Display roof raised only where source terrain would intersect it; original height estimates are retained in data.",otherHeights:'OSM height > IGN normalized surface estimate > attributed OSM / DGC storeys × 3 m > deterministic visual estimate.',facades:regionalBuildings?'Frentes registrados por parcela, uso y época. Puertas, ventanas y acabados interpretativos.':saguntoFabric?'Street-facing bays derived from Catastro/OSM frontage samples and cadastral use/year. Opening positions and finishes are interpretive.':'Generic repeated facade bays outside detailed areas; not surveyed window positions. Roof colours sampled from PNOA where available.'};
 
-  const updateFacades=regionalBuildings?.finish(buildings,crop,heightAt);
-  if(buildings.userData.regionalFabric?.ciudadDormida?.doors){
-    const surface=regionalBuildings.createDormidaGround({
-      projectUtm:(x,z)=>project(...utmToAtlas(x,z)),inside:inBounds,compact:balconyLimit===420,
-      heightAt:(x,z)=>Math.max(heightAt(x,z),terrainHeightAt?.(x,z)??-Infinity)
-    });
-    if(surface.children.length)roads.add(surface);
+  const updateFacades=(regionalBuildings||saguntoRelief)?.finish(buildings,crop,heightAt);
+  const region=!data.title&&saguntoFabric?'sagunto':buildings.userData.regionalFabric?.region;
+  if(region){
+    const streetOptions={region,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),inside:inBounds,
+      compact:balconyLimit===420,heightAt:(x,z)=>Math.max(heightAt(x,z),terrainHeightAt?.(x,z)??-Infinity)};
+    roads.add(createSectorStreets(streetOptions));
+    const parking=streetParking(streetOptions);
+    if(parking)roads.add(parking);
+    if(region==='sagunto')roads.add(createPiSquare(streetOptions));
+    if(buildings.userData.regionalFabric?.ciudadDormida?.doors){
+      const surface=regionalBuildings.createDormidaGround(streetOptions);
+      if(surface.children.length)roads.add(surface);
+    }
   }
   const paved=buffers(),palanciaRamp=buffers(),santsAsphalt=buffers(),creuAsphalt=buffers(),theatreAsphalt=buffers(),castellModern=buffers(),castellLegacy=buffers(),giletContact=buffers(),cristReiContact=buffers(),paths=buffers(),easternPaths=buffers(),curbs=buffers(),stepsBuffer=buffers(),supports=buffers();
   const easternPathAnchor=project(...EAST_CONTEXT_PATH_ANCHOR),easternPathIds=new Set();let easternPathTriangles=0;
@@ -749,7 +764,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,regio
     canopy.castShadow=true;canopy.receiveShadow=true;canopy.instanceMatrix.needsUpdate=true;vegetation.add(canopy);
   });
   vegetation.userData={treeCount:trees.length,mappedPositions:mappedTreeCount,interpretive:true};
-  const updateCanopy=regionalBuildings?.canopy(vegetation,(x,z,r)=>
+  const updateCanopy=(regionalBuildings||saguntoRelief)?.canopy(vegetation,(x,z,r)=>
     inBounds(x,z)&&!heritage(x,z,3)&&!monument(x,z,6)&&!plantedLandscape(x,z)&&
     !planted.get(x,z).some(p=>Math.hypot(x-p.x,z-p.z)<r+2.35)&&
     !buildingGrid.get(x,z).some(b=>nearPoly(x,z,b.p,Math.max(1.05,r*.81)))&&

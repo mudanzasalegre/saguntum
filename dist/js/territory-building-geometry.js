@@ -12,7 +12,7 @@ import {sector21Front,emitSector21Front} from './sagunto-sector21-fronts.js';
 import {churchFront,emitChurchFront} from './sagunto-bon-succes-church.js';
 import {escolaFront,emitEscolaFront} from './sagunto-darrere-escola-fronts.js';
 import {cristReiFront,emitCristReiFront} from './sagunto-crist-rei-fronts.js';
-import {santaAnnaTerritoryFront,emitSantaAnnaFront} from './sagunto-santa-anna.js';
+import {santaAnnaTerritoryFront,santaAnnaAisle,emitSantaAnnaFront} from './sagunto-santa-anna.js';
 import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
 import {Color} from '../assets/vendor/three.core.js';
 import {insideRing} from './territory-coordinates.js';
@@ -20,6 +20,7 @@ import {buildingStyle,baysOn,edgeSeed,facadeBays} from './territory-building-sty
 import {roofFabric} from './territory-building-roof.js';
 import {recessedBay} from './territory-building-openings.js';
 import {dormidaPart,dormidaElevation,emitDormida} from './puerto-ciudad-dormida.js';
+import {golaTerrace,emitGola} from './almarda-gola.js';
 import {riberaFarm,hippedFarm,roofLights} from './sector-roof-studies.js';
 
 function ridge(outer,building,roofColor) {
@@ -150,18 +151,23 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
           classes=shared?'s':'f';
         }
         const dormida=block&&ri===0&&dormidaElevation(block,classes,dx,dz);
-        if(dormida){
-          const result=emitDormida({
-            block,kind:dormida,a,b:c,sign,origin:[x,z],floor,roof,ground:(y0+y1)*.5+1.2,
-            emit:(points,tint)=>{
-              const start=positions.length/3,colour=new Color(tint);
-              for(const [px,py,pz] of points){
-                vertex(px,py,pz,0,0,(px-a[0])*dx/len+(pz-a[1])*dz/len,py-floor,colour,0,-4,style.seed);
-              }
-              indices.push(start,start+1,start+2,start,start+2,start+3);
+        const gola=!overview&&ri===0&&b.id===golaTerrace&&nx>.9&&len>52&&len<54;
+        if(dormida||gola){
+          const emit=(points,tint)=>{
+            const start=positions.length/3,colour=new Color(tint);
+            for(const [px,py,pz] of points){
+              vertex(px,py,pz,0,0,(px-a[0])*dx/len+(pz-a[1])*dz/len,py-floor,colour,0,-4,style.seed);
             }
-          });
-          classes='s';study.fronts++;study.doors+=result.doors;study.windows+=result.windows;
+            indices.push(start,start+1,start+2,start,start+2,start+3);
+          };
+          if(gola)study=emitGola({a,b:c,sign,heightAt,floor,roof,emit});
+          else{
+            const result=emitDormida({
+              block,kind:dormida,a,b:c,sign,origin:[x,z],floor,roof,ground:(y0+y1)*.5+1.2,emit
+            });
+            study.fronts++;study.doors+=result.doors;study.windows+=result.windows;
+          }
+          classes='s';
         }
         const front=!atlas&&ri===0&&majorFront(b.id,i,'territory');
         if(front){
@@ -176,7 +182,9 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
             indices.push(start,start+1,start+2,start,start+2,start+3);
           });
         }
-        const santa=!atlas&&ri===0&&!overview&&santaAnnaTerritoryFront(b.id,i);
+        const aisle=!atlas&&ri===0&&!overview&&santaAnnaAisle(b.id,i,'territory');
+        const santa=!atlas&&ri===0&&!overview&&(santaAnnaTerritoryFront(b.id,i)||
+          (aisle?{kind:aisle,start:i,end:(i+1)%outer.length,owner:i}:null));
         if(santa){
           // The wing's complete surveyed alignment is split across edges 6–7 in this stream.
           // Keep the solid boundary, but draw neither generic bays nor balconies here.
@@ -240,7 +248,10 @@ export function buildBuildingBatch(buildings,profiles,heightAt,{overview=false,f
         }))classes='s';
         const entrance=fabric?(ri===0&&fabric[2]?.[0]===i?Math.min(bays-1,Math.floor(fabric[2][1]*bays)):-1):seed%bays;
         const modes=facadeBays(style,classes,len,height,entrance);
-        if(ri===0){outerEdges.push(modes.includes('f')||modes.includes('p'));edgeKinds.push(modes);}
+        if(ri===0){
+          const yard=modes.includes('c')&&['store','shed','beachHouse','farmhouse','portHouse'].includes(style.type);
+          outerEdges.push(modes.includes('f')||modes.includes('p')||yard);edgeKinds.push(modes);
+        }
         const point=t=>[a[0]+dx*t,a[1]+dz*t];
         const cuts=[0];
         for(let j=1;j<bays;j++)if(modes[j]!==modes[j-1]||fine&&modes[j]!=='s')cuts.push(j/bays);

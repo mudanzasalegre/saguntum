@@ -40,7 +40,7 @@ const panes=['#476169','#3a505a','#53676b','#46565a','#617779'];
 
 // Relief uses the same batch, normals and shadows as the wall beneath it.
 // Every projection is measured out from the local plane, in metres.
-export function emitDormida({block,kind,a,b,origin,sign,floor,roof,ground,emit}){
+export function wallRelief(a,b,sign,emit){
   const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz),tx=dx/l,tz=dz/l;
   const at=(u,y,v)=>[a[0]+tx*u+sign*tz*v,y,a[1]+tz*u-sign*tx*v];
   function quad(A,B,C,D,color){
@@ -55,6 +55,11 @@ export function emitDormida({block,kind,a,b,origin,sign,floor,roof,ground,emit})
     quad(E,A,D,H,color);quad(B,F,G,C,color);
     quad(D,C,G,H,color);quad(E,F,B,A,color);
   }
+  return {at,quad,panel,l,tx,tz};
+}
+
+export function emitDormida({block,kind,a,b,origin,sign,floor,roof,ground,emit}){
+  const {at,quad,panel,l,tx,tz}=wallRelief(a,b,sign,emit);
   const center=l*.5,stair=kind==='stairs';
   const bodyTop=stair?Math.min(roof-.37,floor+(block.w?13:14)):roof;
   const storey=(bodyTop-floor-.85)/4;

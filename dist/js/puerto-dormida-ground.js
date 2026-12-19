@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {createPavingTessellator} from './conforming-paving.js';
 import {dormidaPlan} from './puerto-dormida-plan.js';
+import {streetPlans} from './sector-streets-plan.js';
 
 // Ground treatment: the ICV image fixes the general aisles and garden beds,
 // not individual slabs, pavement colour, traffic paint or curb height.
@@ -14,7 +15,7 @@ export function dormidaPoint(u,v){
   return [8020+(.964*u-.267*v)*k,890+(.267*u+.964*v)*k];
 }
 
-function pavingTexture(kind){
+export function pavingTexture(kind){
   const n=128,rgb=new Uint8Array(n*n*4);
   let seed=9421;
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
@@ -43,10 +44,27 @@ export function createDormidaGround({projectUtm,heightAt,inside=()=>true,compact
   const world=([u,v])=>projectUtm(...dormidaPoint(u,v));
   const corners=[[1,0],[1,56],[199,0],[199,56]].map(world);
   if(!corners.every(({x,z})=>inside(x,z)))return group;
-  const source=world([0,0]),end=world([1,0]),vx=end.x-source.x,vz=end.z-source.z;
-  const sample=createPavingTessellator(heightAt,{offset:0,step:compact?3:2});
+  return surface(group,dormidaPlan,world,heightAt,compact?3:2,[0,0]);
+}
+
+export function createSectorStreets({projectUtm,heightAt,region,compact=false}){
+  const group=new T.Group();
+  group.name='Calles · continuidad del pavimento hasta las fachadas';
+  const world=([x,z])=>projectUtm(x,z);
+  for(const [id,plan] of Object.entries(streetPlans)){
+    if(region&&region!==id)continue;
+    const sub=new T.Group();
+    sub.name=id;group.add(sub);
+    surface(sub,plan,world,heightAt,compact?2.5:1.25,plan.paving[0][0][0]);
+  }
+  return group;
+}
+
+function surface(group,plan,world,heightAt,step,[u,v]){
+  const source=world([u,v]),end=world([u+1,v]),vx=end.x-source.x,vz=end.z-source.z;
+  const sample=createPavingTessellator(heightAt,{offset:0,step});
   const stats={triangles:0,polygons:0};
-  for(const [kind,polygons] of Object.entries(dormidaPlan)){
+  for(const [kind,polygons] of Object.entries(plan)){
     const [tint,rise,period]=layers[kind],pos=[],uv=[];
     for(const [outer,...holes] of polygons){
       sample.triangulate(outer.map(world),holes.map(r=>r.map(world)),(...points)=>{

@@ -118,11 +118,12 @@ export function joineryBounds(family,row){
 }
 
 const white=new T.Color('#ffffff'),stone=new T.Color('#c6bcaa'),iron=new T.Color('#4b5150'),railGlint=new T.Color('#767a73');
-export function detailsOnEdge({part,edge,a,b,sign,heightAt,base,roofAt,detailed,court,h,balconyLimit,quad,joinery,trim,stats}){
+export function detailsOnEdge({part,edge,a,b,sign,heightAt,base,roofAt,detailed,court,h,relief,balconyLimit,quad,joinery,trim,stats}){
  const {style,portal}=part,dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);
  const mask=court?'c':part.edges[edge];
  if(!mask||mask==='s'||mask==='?'||length<1.6||h<2.6)return;
  const count=Math.min(36,baysOn(length,style.spacing)),bay=length/count,seed=edgeSeed(style.seed,edge);
+ const active=relief&&!court&&mask.includes('f')?Array(count).fill('s'):null;
  const nx=dz/length*sign,nz=-dx/length*sign,ux=dx/length,uz=dz/length;
  const vertex=(t,y,depth)=>[a.x+ux*t+nx*depth,y,a.z+uz*t+nz*depth];
  const plate=(buffer,left,right,bottom,top,depth,tint,uv)=>quad(buffer,vertex(left,bottom,depth),vertex(right,bottom,depth),vertex(right,top,depth),vertex(left,top,depth),tint,uv);
@@ -138,6 +139,7 @@ export function detailsOnEdge({part,edge,a,b,sign,heightAt,base,roofAt,detailed,
   const floors=Math.min(14,Math.max(1,Math.round((top-base)/style.storey)));
   const highFloor=style.family===3?Math.min(top-base,6):Math.max(2.4,Math.min(4.5,(top-base)/floors));
   const isDoor=street&&portal&&portal[0]===edge&&Math.min(count-1,Math.floor(portal[1]*count))===i;
+  if(active&&street)active[i]=isDoor?'p':'f';
   for(let f=0;f<floors;f++){
    const y=f?base+f*highFloor:ground+.06,upper=Math.min(y+highFloor-.04,top-.12);
    if(upper<ground+1.5||upper-y<1.5||!street&&f===0)continue;
@@ -167,5 +169,9 @@ export function detailsOnEdge({part,edge,a,b,sign,heightAt,base,roofAt,detailed,
    for(const pos of [left,right])quad(trim,vertex(pos,end-.05,0),vertex(pos,end-.05,depth),vertex(pos,end,depth),vertex(pos,end,0),iron);
    stats.balconies++;
   }
+ }
+ if(active){
+  relief.edgeKinds[edge]=active.join('');
+  relief.outerEdges[edge]=true;
  }
 }

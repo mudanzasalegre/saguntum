@@ -9,7 +9,20 @@ import {nearFacades} from './territory-facades.js';
 import {addSurfaceGround,openSurfacePhotography,setTerrainAppearance,setSurfaceBuildings} from './territory-surface-photo.js';
 import {urbanSun} from './territory-urban-sky.js';
 import {loadAtlasCrowns,prepareAtlasCanopy} from './atlas-regional-canopy.js';
-import {createDormidaGround} from './puerto-dormida-ground.js';
+import {createDormidaGround as patios,dormidaPoint} from './puerto-dormida-ground.js';
+import {parkedVehicles} from './territory-props.js';
+
+function createDormidaGround(options){
+  const group=patios(options);
+  if(!group.children.length)return group;
+  const slots=[
+    [83.22,8.5,1,'#c7c9c4'],[83.22,18.5,1,'#375469'],[83.22,23.5,1,'#898f92'],
+    [83.22,38.5,1,'#984534'],[83.22,43.5,1,'#c9cecd'],[91.73,13.5,-1,'#deddd6'],
+    [91.73,28.5,-1,'#465355'],[91.73,33.5,-1,'#8e928d'],[91.73,43.5,-1,'#e5e3db']
+  ];
+  group.add(parkedVehicles(slots,(u,v)=>options.projectUtm(...dormidaPoint(u,v)),options.heightAt));
+  return group;
+}
 
 export async function loadRegionalBuildings(region,options={}){
   try{
@@ -68,6 +81,54 @@ export function registerRegionalGround(adapter,terrain,renderer){
   };
 }
 export function idleRegionalGround(){photographs?.(0,0,Infinity);}
+
+// Keep Sagunto's authored walls and the existing joinery UVs. Only relief
+// follows the camera. The distant Atlas therefore never allocates the
+// instance pool, the street tree prototypes or their surveyed positions.
+export function saguntoRelief(compact){
+  const live=new Map(),frame=new T.Matrix3();
+  function record(part,rings,box,base,roof,roofAt,ground){
+    const ring=rings[0],style=part.style,n=ring.length;
+    const bounds=[box.minX,box.minZ,box.maxX,box.maxZ];
+    const key=Math.floor(box.minX/160)+'/'+Math.floor(box.minZ/160);
+    if(!live.has(key))live.set(key,{rows:[],facadeBounds:bounds.slice()});
+    const tile=live.get(key);
+    for(let i=0;i<4;i++)tile.facadeBounds[i]=(i<2?Math.min:Math.max)(tile.facadeBounds[i],bounds[i]);
+    const levels=Math.max(1,Math.min(14,Math.round((roof-base)/style.storey)));
+    const row={classic:true,style:style.family,type:style.type,spacing:style.spacing,seed:style.seed,
+      rings:rings.map(r=>r.map(p=>[p.x,p.z])),year:part.year,domestic:style.domestic,
+      outerEdges:Array(n).fill(false),edgeKinds:Array(n).fill('s'),
+      floor:base,eaves:roof,storey:style.family===3?roof-base:Math.max(2.4,Math.min(4.5,(roof-base)/levels)),
+      outerHeights:roofAt?ring.map(p=>roofAt([p.x,p.z])):null,
+      outerGround:ring.map(p=>ground(p.x,p.z)),bounds};
+    tile.rows.push(row);
+    return row;
+  }
+  function canopy(group,canPlant,ground){
+    let update,request;
+    return (target,range)=>{
+      if(!request&&range<360&&group.visible){
+        request=loadAtlasCrowns().then(tiles=>{
+          update=prepareAtlasCanopy(tiles,compact,group,canPlant,ground);
+        });
+      }
+      return update?.(target,range);
+    };
+  }
+  return {record,frame,canopy,finish:group=>followCamera(group,live,compact)};
+}
+
+function followCamera(group,live,compact){
+  if(!live.size)return null;
+  const always=()=>true;
+  let update;
+  return (eye,target,clearance)=>{
+    if(!group.visible||!update&&clearance>=200)return;
+    update??=nearFacades(group);
+    const view={x:eye.x,z:eye.z,dx:target.x-eye.x,dz:target.z-eye.z};
+    return update(eye.x,eye.z,clearance,compact?1:2,live,always,0,view);
+  };
+}
 
 // Keep absolute coordinates in float32. Metric coordinates are local to
 // each wall, so half floats suffice even for the larger warehouses.
@@ -133,6 +194,7 @@ export function createRegionalBuildings(data,{compact=false,safe=false,crowns=[]
           stats.parts++;
           if(row.type==='ciudadDormida')for(const key in row.study)stats.ciudadDormida[key]+=row.study[key];
           if(row.study?.panels)stats.roofLights=(stats.roofLights||0)+row.study.panels;
+          if(row.study?.courts)stats.patios=(stats.patios||0)+row.study.courts;
           if(row.year)stats.years++;
           if(row.cover==='measured')stats.measuredRoofs++;
           if(row.cover==='pitched')stats.pitchedRoofs++;
@@ -159,14 +221,7 @@ export function createRegionalBuildings(data,{compact=false,safe=false,crowns=[]
     // on phones where the Atlas can reopen a region around a different visit.
     data=null;
     group.userData.regionalFabric=stats;
-    if(safe||!live.size)return null;
-    const update=nearFacades(group);
-    const always=()=>true;
-    return (eye,target,clearance)=>{
-      if(!group.visible)return;
-      const view={x:eye.x,z:eye.z,dx:target.x-eye.x,dz:target.z-eye.z};
-      return update(eye.x,eye.z,clearance,compact?1:2,live,always,0,view);
-    };
+    return safe?null:followCamera(group,live,compact);
   }
   const canopy=(group,canPlant,ground)=>prepareAtlasCanopy(crowns,compact,group,canPlant,ground);
   return {add,finish,frame,registerRegionalGround,idleRegionalGround,canopy,createDormidaGround};

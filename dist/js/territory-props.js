@@ -124,6 +124,43 @@ function modelMaterial(dynamic=false){
   return registerUrbanMaterial(m,'street-prop',{dynamic,night});
 }
 
+// Static scale reference for Atlas parking bays. The Simulator populates
+// its own street actors and never receives these display instances.
+export function parkedVehicles(slots,project,heightAt){
+  const group=new T.Group();
+  const mesh=new T.InstancedMesh(carGeometry(),modelMaterial(),slots.length);
+  const pose=new T.Object3D();
+  mesh.name='Vehículos estacionados · distribución interpretativa';
+  mesh.castShadow=mesh.receiveShadow=true;
+  for(const [i,[u,v,sign,tint,angle=0]] of slots.entries()){
+    const at=k=>project(u+k*sign*Math.sin(angle),v+k*sign*Math.cos(angle)),a=at(-1.3),b=at(1.3),p=at(0);
+    const slope=heightAt(b.x,b.z)-heightAt(a.x,a.z);
+    pose.position.set(p.x,heightAt(p.x,p.z)+.161,p.z);
+    pose.rotation.set(-Math.atan2(slope,2.6),Math.atan2(b.x-a.x,b.z-a.z),0,'YXZ');
+    pose.scale.set(1,1+(i%3)*.035,.97+(i%4)*.035);
+    pose.updateMatrix();
+    mesh.setMatrixAt(i,pose.matrix);mesh.setColorAt(i,new T.Color(tint));
+  }
+  mesh.computeBoundingSphere();group.add(mesh);
+  // Soft contact under the chassis also reads on mobile without a shadow
+  // map. All vehicles share one small falloff and a single instanced draw.
+  const pixels=new Uint8Array(32*32*4);
+  for(let i=0;i<32*32;i++){
+    const x=(i%32-15.5)/15.5,y=((i>>5)-15.5)/15.5;
+    pixels[i*4+3]=Math.round(148*Math.max(0,1-x**4-y**4)**2);
+  }
+  const map=new T.DataTexture(pixels,32,32);
+  map.magFilter=map.minFilter=T.LinearFilter;map.needsUpdate=true;
+  const foot=new T.InstancedMesh(new T.PlaneGeometry(2.42,4.76).rotateX(-Math.PI/2),
+    new T.MeshBasicMaterial({map,transparent:true,depthWrite:false}),slots.length);
+  foot.name='Contacto de los vehículos';
+  for(let i=0;i<slots.length;i++){
+    mesh.getMatrixAt(i,pose.matrix);pose.matrix.elements[13]+=.014;foot.setMatrixAt(i,pose.matrix);
+  }
+  foot.computeBoundingSphere();group.add(foot);
+  return group;
+}
+
 export function streetActors(parent,maxCars,maxPeople){
   const make=(g,m,n)=>{const inst=new T.InstancedMesh(g,m,n);inst.count=0;inst.frustumCulled=false;inst.castShadow=true;parent.add(inst);return inst;};
   const carMat=modelMaterial(),walkMat=modelMaterial(true);

@@ -1,4 +1,5 @@
-import {createDormidaGround} from './puerto-dormida-ground.js';
+import {createPiSquare} from './sagunto-pi-square.js';
+import {createDormidaGround,createSectorStreets} from './puerto-dormida-ground.js';
 import {createHospitalPaving} from './sagunto-hospital-paving.js';
 import {createDoctorPalosEnvelopes} from './sagunto-doctor-palos.js';
 import {createGiletFrontage} from './sagunto-sector20-continuidad.js';
@@ -392,7 +393,7 @@ export async function openSimulator({atlasMode=false}={}){
   const credits=document.createElement('span');credits.className='sim-attribution';
   credits.innerHTML='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://www.ign.es/" target="_blank" rel="noopener">PNOA / IGN</a> · <a href="https://www.catastro.hacienda.gob.es/webinspire/" target="_blank" rel="noopener">Catastro</a> · <a href="https://icv.gva.es/" target="_blank" rel="noopener">ICV</a> · <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Materiales CC0</a>';
   document.querySelector('.sim-foot').prepend(credits);
-  $('credits').textContent='Huellas y límites de parcela de Catastro INSPIRE, modelos de elevación y ortofoto PNOA del IGN, límite municipal del ICV y red viaria de OpenStreetMap (ODbL). Las alturas derivan de LiDAR, plantas o estimación. Las fachadas, el reparto del espacio entre calzada y acera y la actividad urbana son interpretativos.';
+  $('credits').textContent='Huellas y límites de parcela de Catastro INSPIRE, modelos de elevación y ortofoto PNOA del IGN, límite municipal, ortofoto 2025 y MDSnE 2015 del ICV (CC BY 4.0) y red viaria de OpenStreetMap (ODbL). Las alturas derivan de LiDAR, plantas o estimación. Las fachadas, el reparto del espacio entre calzada y acera y la actividad urbana son interpretativos.';
   function panel(id,open){
     if(open){nav?.input.release();nav?.pauseTour('panel');$('instructions').hidden=true;}
     for(const name of ['places','settings']){
@@ -529,6 +530,10 @@ export async function openSimulator({atlasMode=false}={}){
   $('stop').onchange=e=>chooseStop(e.target.value);
   $('prev').onclick=()=>chooseStop(selected.guide.stops[activeStop.number-2]?.id);
   $('next').onclick=()=>chooseStop(selected.guide.stops[activeStop?.number||0]?.id);
+  function frameSector(view){
+    const {target,position,fov}=sectorPose(view,T,(x,z)=>({x,z}),heightAt,innerWidth/innerHeight);
+    nav.frame(target,position,fov,true,true);
+  }
   function openLinkedPlace(restored){
     const view=readSector(location.hash);
     if(view){
@@ -540,8 +545,7 @@ export async function openSimulator({atlasMode=false}={}){
       if(nav){
         if(!flags.buildings){flags.buildings=true;applyFlags();}
         if(view.visit&&flags.heritage)heritage?.setVisitStop(...view.visit,focus2D);
-        const {target,position,fov}=sectorPose(view,T,(x,z)=>({x,z}),heightAt,innerWidth/innerHeight);
-        nav.frame(target,position,fov,true,true);
+        frameSector(view);
       }else update2D();
       updateAtlasLinks();return true;
     }
@@ -654,6 +658,8 @@ export async function openSimulator({atlasMode=false}={}){
   },onChange:()=>{buildings?.changed();canopy?.changed();updateSantaSectionControls();if(renderer)renderer.shadowMap.needsUpdate=true;}})]);
   heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact});
   network.streets.add(createPedresBlavesLower({T,project,heightAt:ground.grade}));
+  network.streets.add(createPiSquare({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile}));
+  network.streets.add(createSectorStreets({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile}));
   network.streets.add(createDormidaGround({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile}));
   network.streets.add(createCristReiLinks({T,project,heightAt:ground.grade,overlayOpacity:.46}));
   network.streets.add(createHospitalPaving({T,projectUtm:(x,z)=>({x,z}),heightAt:ground.grade}));
@@ -830,7 +836,12 @@ export async function openSimulator({atlasMode=false}={}){
   $('terrain').onchange=e=>{terrainPreference=e.target.value;applyPresentation();};
   $('quality').onchange=e=>{tier=e.target.value==='auto'?graphics.initial:Number(e.target.value);budget=Math.min(2,tier);pixelScale=1;peripheralPenalty=0;slow=0;resize();};
   $('home').onclick=()=>{tourPanel.close('panorama',false);clear();nav.panorama();writeLink();};
-  window.addEventListener('resize',()=>{resize();if(selected&&activeStop&&nav.atVisitFrame)framePlace(selected,true);});
+  window.addEventListener('resize',()=>{
+    resize();
+    if(!nav.atVisitFrame)return;
+    if(sectorUI.active)frameSector(sectorUI.active);
+    else if(selected&&activeStop)framePlace(selected,true);
+  });
   for(const p of [...zones,...places]){
     const b=document.createElement('button');b.className='sim-marker'+(p.zone?' zone':'');b.textContent=p.name;b.hidden=true;b.onclick=()=>{select(p);writeLink();};
     $('markers').append(b);markerButtons.push({p,b});

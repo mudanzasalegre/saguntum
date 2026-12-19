@@ -66,11 +66,26 @@ export function emitCristReiFront({front,a,b,sign,roofAt,groundAt,emit}){
  const window=(l,r,t,d,{frame=trim,glazing='#434a4b',bars=0}={})=>{
   box(l-.02,r+.02,t-.045,d+.055,frame,.043);
   box(l,r,t,d,glazing,.052);
+  if(bars){
+   const mid=(l+r)*.5;
+   box(mid-.004,mid+.004,t,d,frame,.057);
+   box(l,r,t+.18,t+.21,frame,.057);
+   box(l-.02,r+.02,d-.01,d+.055,frame,.089);
+  }
   for(let j=1;j<=bars;j++){const u=l+(r-l)*j/(bars+1);box(u-.002,u+.002,t,d,bar,.064);}
   if(bars)box(l,r,d-.13,d-.10,bar,.063);
  };
  const door=(l,r,t,d,c)=>{
   box(l-.017,r+.017,t-.07,d,trim,.042);box(l,r,t,d,c,.054);
+  if(no!==39){
+   const mid=(l+r)*.5;
+   box(mid-.002,mid+.002,t,d,bar,.056);
+   for(let j=1;j<10;j++){
+    const u=l+(r-l)*j/10;box(u-.0012,u+.0012,t+.065,d-.05,'#858076',.058);
+   }
+   box(l,r,t+.09,t+.13,trim,.059);
+   box(l,r,d-.18,d-.14,'#5d574e',.059);
+  }
   box(r-.026,r-.013,(t+d)*.5-.037,(t+d)*.5+.043,'#b1aa9d',.062);
  };
  if(no===39){

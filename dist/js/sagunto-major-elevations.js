@@ -63,6 +63,25 @@ export function majorElevation(id, a, b, {groundA,groundB,topA,topB,emit}) {
     quad([l,lo,lip],[l,lo,depth],[l,hi,depth],[l,hi,lip],recess);
     quad([r,lo,depth],[r,lo,lip],[r,hi,lip],[r,hi,depth],recess);
     if(lo>.02) body(l-fw,r+fw,lo-fh,lo,depth,lip+.04,stone,sill);
+    // Fine joinery is interpretive. The bounds, balcony and vertical
+    // rhythm stay those of the four elevations in the municipal dossier.
+    if(fill===glass||fill===blind){
+      body(l-fw,r+fw,hi,hi+fh,depth,lip,frame,sill,recess);
+      if(fill===glass){
+        const n=Math.max(2,Math.round((r-l)*width/.78));
+        for(let i=0;i<n;i++){
+          const a=l+(r-l)*i/n,b=l+(r-l)*(i+1)/n;
+          face(a,b,lo,hi,depth+.003,i%2?'#47575b':'#536469');
+          face(a,b,hi-(hi-lo)*.31,hi,depth+.006,i%2?'#606965':'#748082');
+          if(i)body(a-du(.018),a+du(.018),lo,hi,depth+.006,depth+.042,'#d7cdbc');
+        }
+        face(l,r,lo,lo+dv(.048),depth+.036,iron);
+      }else if(lo>.04){
+        for(let v=lo+dv(.109);v<hi;v+=dv(.109))face(l,r,v-dv(.013),v,depth+.011,'#998b78');
+        body(l,r,lo,lo+dv(.053),depth+.011,depth+.055,'#a1937c');
+      }
+      face(l,r,hi-dv(.095),hi,depth+.052,fill===glass?'#394142':'#998976');
+    }
   }
   function bars(l,r,lo,hi,depth,step=.19) {
     const n=Math.max(2,Math.round((r-l)*width/step));
@@ -94,6 +113,15 @@ export function majorElevation(id, a, b, {groundA,groundB,topA,topB,emit}) {
     opening(l,r,.008,hi,wood);
     face(l+du(.08),r-du(.08),.035,hi-dv(.15),.04,'#897a68');
     face((l+r)/2-du(.013),(l+r)/2+du(.013),.02,hi-dv(.07),.047,'#5e574c');
+    body(l-du(.06),r+du(.06),hi,hi+dv(.124),.028,.138,stone,sill,recess);
+    for(let i=0;i<2;i++){
+      const a=l+(r-l)*i*.5+du(.067),b=l+(r-l)*(i+1)*.5-du(.067);
+      face(a,b,.012,hi-dv(.09),.052,'#695141');
+      for(const [base,top] of [[.016,hi*.36],[hi*.38,hi*.92]])
+        body(a+du(.035),b-du(.035),base,top,.053,.069,i?'#81654e':'#8c7159');
+      const x=i?a+du(.06):b-du(.06);
+      body(x-du(.022),x+du(.022),dv(.93),dv(1.11),.069,.104,'#b39861');
+    }
   }
   function plinth(hi,colour) {face(.001,.999,.002,hi,.022,colour);}
   function cornice(lo,depth=.17) {body(0,1,lo,Math.min(.997,lo+dv(.12)),.018,depth,stone,sill);}
