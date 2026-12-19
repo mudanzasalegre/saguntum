@@ -9,7 +9,7 @@ import {createDosMayoApron,createDitchFlank} from './castle-dos-mayo-apron.js';
 import {createSanFernandoWallToe} from './castle-san-fernando-wall-toe.js';
 import {createCiudadelaEastApron} from './castle-ciudadela-east-apron.js';
 import {createFosoCurveToe} from './castle-ciudadela-foso-curva.js';
-import {refineFosoTerrain} from './castle-ciudadela-foso-refine.js';
+import {refineFosoSections} from './castle-ciudadela-foso-refine.js';
 import {createAlmenaraLowStrip} from './castle-almenara-low-strip.js';
 import {createCiudadelaFosoFirme} from './castle-ciudadela-foso-firme.js';
 import {createDosMayoSouthRock} from './castle-dos-mayo-south-rock.js';
@@ -63,8 +63,7 @@ export function westGround(project,monuments,fullCastle){
    {...scar,meshStep:.26},{...insideApron,meshStep:.26},{...eastInsideStrip,meshStep:.26},
    lowerCut,fosoNorthShoulder,eastFosoToe,dosMayoInnerHollow
   ];
-  westOverlay.postMesh=(geometry,heightAt)=>sections.reduce((previous,section)=>
-    refineFosoTerrain(geometry,previous,section),heightAt);
+  westOverlay.postMesh=(geometry,heightAt)=>refineFosoSections(geometry,heightAt,sections);
  }
  return {castleWestMeshDetail,neckDetail,westLocalGrade,westOverlay,tresCastelletsLowerGround};
 }

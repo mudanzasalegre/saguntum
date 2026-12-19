@@ -9,20 +9,30 @@ const route=[[-.28222464,39.67641549],[-.28222646,39.67642859],
  [-.28208578,39.67657033],[-.2820573,39.6765798]];
 const clamp=v=>Math.max(0,Math.min(1,v));
 const smooth=v=>{const t=clamp(v);return t*t*(3-2*t);};
-function nearest(line,x,z){
- let d=Infinity,sd=0,toe=0,along=0,walk=0;
+function measure(line){
+ let walk=0;
+ const segments=[];
  for(let i=1;i<line.length;i++){
-  const p=line[i-1],q=line[i],a=q[0]-p[0],b=q[1]-p[1],dx=x-p[0],dz=z-p[1];
-  const len=Math.hypot(a,b),u=clamp((a*dx+b*dz)/(len*len));
-  const dist=Math.hypot(dx-a*u,dz-b*u);
-  if(dist<d){d=dist;sd=(b*dx-a*dz)/len;toe=p[2]+(q[2]-p[2])*u;along=walk+len*u;}
+  const p=line[i-1],q=line[i],a=q[0]-p[0],b=q[1]-p[1],len=Math.hypot(a,b);
+  segments.push({x:p[0],z:p[1],y:p[2],rise:q[2]-p[2],a,b,len,offset:walk});
   walk+=len;
+ }
+ return {segments,walk};
+}
+function nearest({segments,walk},x,z){
+ let d=Infinity,sd=0,toe=0,along=0;
+ for(const s of segments){
+  const {a,b,len}=s,dx=x-s.x,dz=z-s.z;
+  const u=clamp((a*dx+b*dz)/(len*len)),rx=dx-a*u,rz=dz-b*u;
+  if(rx*rx+rz*rz>d*d+1e-10)continue;
+  const dist=Math.hypot(rx,rz);
+  if(dist<d){d=dist;sd=(b*dx-a*dz)/len;toe=s.y+s.rise*u;along=s.offset+len*u;}
  }
  return {d,sd,toe,along,walk};
 }
 export function createCiudadelaFosoEastToe(project){
- const path=route.map(p=>{const q=project(...p);return [q.x,q.z,0];});
- const toeLine=foot.map(([lon,lat,y])=>{const p=project(lon,lat);return [p.x,p.z,y];});
+ const path=measure(route.map(p=>{const q=project(...p);return [q.x,q.z,0];}));
+ const toeLine=measure(foot.map(([lon,lat,y])=>{const p=project(lon,lat);return [p.x,p.z,y];}));
  const corners=[[-0.28217317,39.676580485],[-0.282045051,39.676577485],[-0.282049287,39.676469483],[-0.282177406,39.676472484]].map(p=>project(...p));
  const center=project(...[-0.282105405,39.676524848]);
  const east=project(...[-0.282093758,39.676524575]),south=project(...[-0.282105758,39.676515848]);
