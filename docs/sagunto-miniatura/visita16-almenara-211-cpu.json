@@ -1,0 +1,1297 @@
+{
+  "sha": "b5353e89085fe7576c914c55f95b77d94113c81e",
+  "A": [
+    733668.591336,
+    4395439.688385
+  ],
+  "B": [
+    733642.78517,
+    4395439.315485
+  ],
+  "validate": [
+    {
+      "name": "pie exterior",
+      "controls": [
+        {
+          "E": 733661.9,
+          "N": 4395442.19,
+          "s": 6.654,
+          "n": -2.598,
+          "yRef": 128.435,
+          "terrain": 129.681,
+          "visible": 129.681,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733665.955,
+          "N": 4395443.79,
+          "s": 2.577,
+          "n": -4.139,
+          "yRef": 126.27,
+          "terrain": 127.88,
+          "visible": 127.88,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733658.77,
+          "N": 4395441.885,
+          "s": 9.789,
+          "n": -2.338,
+          "yRef": 128.585,
+          "terrain": 129.786,
+          "visible": 129.786,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733649.96,
+          "N": 4395443.73,
+          "s": 18.571,
+          "n": -4.31,
+          "yRef": 127.71,
+          "terrain": 127.95,
+          "visible": 127.95,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733655.275,
+          "N": 4395443.82,
+          "s": 13.255,
+          "n": -4.324,
+          "yRef": 128.01,
+          "terrain": 128.484,
+          "visible": 128.484,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733661.495,
+          "N": 4395441.085,
+          "s": 7.075,
+          "n": -1.499,
+          "yRef": 129.1,
+          "terrain": 130.436,
+          "visible": 130.436,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733651.885,
+          "N": 4395441.145,
+          "s": 16.684,
+          "n": -1.698,
+          "yRef": 128.91,
+          "terrain": 129.141,
+          "visible": 129.141,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733647.95,
+          "N": 4395442.405,
+          "s": 20.6,
+          "n": -3.015,
+          "yRef": 128.08,
+          "terrain": 128.336,
+          "visible": 128.336,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733652.325,
+          "N": 4395442.225,
+          "s": 16.228,
+          "n": -2.771,
+          "yRef": 128.46,
+          "terrain": 128.771,
+          "visible": 128.771,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733650.925,
+          "N": 4395441.825,
+          "s": 17.634,
+          "n": -2.392,
+          "yRef": 128.49,
+          "terrain": 128.78,
+          "visible": 128.78,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733648.345,
+          "N": 4395443.55,
+          "s": 20.188,
+          "n": -4.154,
+          "yRef": 127.355,
+          "terrain": 127.906,
+          "visible": 127.906,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733663.37,
+          "N": 4395442.2,
+          "s": 5.185,
+          "n": -2.587,
+          "yRef": 128.64,
+          "terrain": 129.575,
+          "visible": 129.575,
+          "piece": "ground",
+          "mat": null
+        }
+      ]
+    },
+    {
+      "name": "eje/pie",
+      "controls": [
+        {
+          "E": 733654.525,
+          "N": 4395440.315,
+          "s": 14.056,
+          "n": -0.83,
+          "yRef": 128.96,
+          "terrain": 129.825,
+          "visible": 129.825,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733646.77,
+          "N": 4395439.345,
+          "s": 21.824,
+          "n": 0.028,
+          "yRef": 128.77,
+          "terrain": 129.374,
+          "visible": 135.765,
+          "piece": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "E": 733660.795,
+          "N": 4395439.825,
+          "s": 7.794,
+          "n": -0.249,
+          "yRef": 129.505,
+          "terrain": 131.105,
+          "visible": 135.765,
+          "piece": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "E": 733653.83,
+          "N": 4395440.065,
+          "s": 14.754,
+          "n": -0.59,
+          "yRef": 128.96,
+          "terrain": 129.832,
+          "visible": 135.765,
+          "piece": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "E": 733656.645,
+          "N": 4395440.23,
+          "s": 11.937,
+          "n": -0.714,
+          "yRef": 128.97,
+          "terrain": 130.21,
+          "visible": 130.21,
+          "piece": "ground",
+          "mat": null
+        }
+      ]
+    },
+    {
+      "name": "coronacion",
+      "controls": [
+        {
+          "E": 733662.115,
+          "N": 4395438.065,
+          "s": 6.499,
+          "n": 1.53,
+          "yRef": 134.83,
+          "terrain": 131.8,
+          "visible": 131.8,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733654.13,
+          "N": 4395438.385,
+          "s": 14.479,
+          "n": 1.094,
+          "yRef": 135.825,
+          "terrain": 130.44,
+          "visible": 130.44,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733648.125,
+          "N": 4395438.51,
+          "s": 20.481,
+          "n": 0.883,
+          "yRef": 135.74,
+          "terrain": 129.76,
+          "visible": 129.76,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733657.75,
+          "N": 4395438.735,
+          "s": 10.854,
+          "n": 0.797,
+          "yRef": 135.64,
+          "terrain": 130.942,
+          "visible": 130.942,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733656.355,
+          "N": 4395438.405,
+          "s": 12.254,
+          "n": 1.106,
+          "yRef": 135.86,
+          "terrain": 130.784,
+          "visible": 130.784,
+          "piece": "ground",
+          "mat": null
+        }
+      ]
+    },
+    {
+      "name": "coronacion este",
+      "controls": [
+        {
+          "E": 733662.115,
+          "N": 4395438.065,
+          "s": 6.499,
+          "n": 1.53,
+          "yRef": 134.83,
+          "terrain": 131.8,
+          "visible": 131.8,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733654.13,
+          "N": 4395438.385,
+          "s": 14.479,
+          "n": 1.094,
+          "yRef": 135.825,
+          "terrain": 130.44,
+          "visible": 130.44,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733657.75,
+          "N": 4395438.735,
+          "s": 10.854,
+          "n": 0.797,
+          "yRef": 135.64,
+          "terrain": 130.942,
+          "visible": 130.942,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733656.355,
+          "N": 4395438.405,
+          "s": 12.254,
+          "n": 1.106,
+          "yRef": 135.86,
+          "terrain": 130.784,
+          "visible": 130.784,
+          "piece": "ground",
+          "mat": null
+        }
+      ]
+    },
+    {
+      "name": "coronacion oeste",
+      "controls": [
+        {
+          "E": 733648.125,
+          "N": 4395438.51,
+          "s": 20.481,
+          "n": 0.883,
+          "yRef": 135.74,
+          "terrain": 129.76,
+          "visible": 129.76,
+          "piece": "ground",
+          "mat": null
+        }
+      ]
+    },
+    {
+      "name": "cara interior",
+      "controls": [
+        {
+          "E": 733648.43,
+          "N": 4395436.23,
+          "s": 20.209,
+          "n": 3.167,
+          "yRef": 132.12,
+          "terrain": 130.472,
+          "visible": 130.472,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733665.785,
+          "N": 4395435.81,
+          "s": 2.862,
+          "n": 3.837,
+          "yRef": 132.355,
+          "terrain": 132.354,
+          "visible": 132.354,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733646.725,
+          "N": 4395436.345,
+          "s": 21.912,
+          "n": 3.027,
+          "yRef": 132.3,
+          "terrain": 130.273,
+          "visible": 130.273,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733661.34,
+          "N": 4395436.765,
+          "s": 7.293,
+          "n": 2.818,
+          "yRef": 133.855,
+          "terrain": 131.974,
+          "visible": 131.974,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733650.555,
+          "N": 4395436.755,
+          "s": 18.077,
+          "n": 2.672,
+          "yRef": 133.485,
+          "terrain": 130.529,
+          "visible": 130.529,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733656.575,
+          "N": 4395436.415,
+          "s": 12.062,
+          "n": 3.099,
+          "yRef": 133.095,
+          "terrain": 131.431,
+          "visible": 131.431,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733658.015,
+          "N": 4395435.835,
+          "s": 10.631,
+          "n": 3.7,
+          "yRef": 132.935,
+          "terrain": 131.726,
+          "visible": 131.726,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733652.605,
+          "N": 4395436.165,
+          "s": 16.036,
+          "n": 3.292,
+          "yRef": 132.43,
+          "terrain": 130.952,
+          "visible": 130.952,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733649.74,
+          "N": 4395435.785,
+          "s": 18.906,
+          "n": 3.631,
+          "yRef": 132.135,
+          "terrain": 130.701,
+          "visible": 130.701,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733651.655,
+          "N": 4395435.865,
+          "s": 16.99,
+          "n": 3.578,
+          "yRef": 132.375,
+          "terrain": 130.903,
+          "visible": 130.903,
+          "piece": "ground",
+          "mat": null
+        }
+      ]
+    },
+    {
+      "name": "lado interior",
+      "controls": [
+        {
+          "E": 733659.855,
+          "N": 4395433.415,
+          "s": 8.826,
+          "n": 6.147,
+          "yRef": 132.38,
+          "terrain": 132.222,
+          "visible": 132.222,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733652.135,
+          "N": 4395434.885,
+          "s": 16.524,
+          "n": 4.565,
+          "yRef": 132.405,
+          "terrain": 131.234,
+          "visible": 131.234,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733654.89,
+          "N": 4395433.01,
+          "s": 13.796,
+          "n": 6.48,
+          "yRef": 132.5,
+          "terrain": 131.797,
+          "visible": 131.797,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733654.525,
+          "N": 4395435.16,
+          "s": 14.13,
+          "n": 4.325,
+          "yRef": 132.825,
+          "terrain": 131.454,
+          "visible": 131.454,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733655.275,
+          "N": 4395434.265,
+          "s": 13.393,
+          "n": 5.23,
+          "yRef": 132.66,
+          "terrain": 131.68,
+          "visible": 131.68,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733647.925,
+          "N": 4395434.905,
+          "s": 20.733,
+          "n": 4.484,
+          "yRef": 132,
+          "terrain": 130.712,
+          "visible": 130.712,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733657.83,
+          "N": 4395433.5,
+          "s": 10.85,
+          "n": 6.032,
+          "yRef": 132.525,
+          "terrain": 132.024,
+          "visible": 132.024,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733654.15,
+          "N": 4395433.885,
+          "s": 14.524,
+          "n": 5.594,
+          "yRef": 132.695,
+          "terrain": 131.647,
+          "visible": 131.647,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733663.35,
+          "N": 4395434.055,
+          "s": 5.322,
+          "n": 5.557,
+          "yRef": 132.295,
+          "terrain": 132.497,
+          "visible": 132.497,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733660.495,
+          "N": 4395434.645,
+          "s": 8.168,
+          "n": 4.926,
+          "yRef": 132.39,
+          "terrain": 132.168,
+          "visible": 132.168,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733664.14,
+          "N": 4395435.22,
+          "s": 4.515,
+          "n": 4.404,
+          "yRef": 132.355,
+          "terrain": 132.389,
+          "visible": 132.389,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733657.275,
+          "N": 4395434.46,
+          "s": 11.391,
+          "n": 5.064,
+          "yRef": 132.665,
+          "terrain": 131.853,
+          "visible": 131.853,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733662.475,
+          "N": 4395435.365,
+          "s": 6.178,
+          "n": 4.235,
+          "yRef": 132.37,
+          "terrain": 132.303,
+          "visible": 132.303,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733649.455,
+          "N": 4395434.465,
+          "s": 19.21,
+          "n": 4.946,
+          "yRef": 131.8,
+          "terrain": 130.985,
+          "visible": 130.985,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733650.555,
+          "N": 4395433.71,
+          "s": 18.121,
+          "n": 5.717,
+          "yRef": 131.86,
+          "terrain": 131.333,
+          "visible": 131.333,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733656.12,
+          "N": 4395435.285,
+          "s": 12.534,
+          "n": 4.223,
+          "yRef": 132.86,
+          "terrain": 131.619,
+          "visible": 131.619,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733661.56,
+          "N": 4395433.99,
+          "s": 7.113,
+          "n": 5.596,
+          "yRef": 132.4,
+          "terrain": 132.361,
+          "visible": 132.361,
+          "piece": "ground",
+          "mat": null
+        },
+        {
+          "E": 733665.075,
+          "N": 4395434.52,
+          "s": 3.591,
+          "n": 5.117,
+          "yRef": 132.365,
+          "terrain": 132.538,
+          "visible": 132.538,
+          "piece": "ground",
+          "mat": null
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "s": 3,
+      "rays": [
+        {
+          "y": 129,
+          "nWall": null,
+          "nTerrain": -2.82,
+          "visible": false
+        },
+        {
+          "y": 130,
+          "nWall": null,
+          "nTerrain": -1.493,
+          "visible": false
+        },
+        {
+          "y": 131,
+          "nWall": -0.673,
+          "nTerrain": 0.08,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 132,
+          "nWall": -0.662,
+          "nTerrain": 2.619,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 133,
+          "nWall": -0.65,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 134,
+          "nWall": -0.639,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135,
+          "nWall": -0.628,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135.75,
+          "nWall": -0.619,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 136.2,
+          "nWall": null,
+          "nTerrain": null,
+          "visible": false
+        },
+        {
+          "y": 136.8,
+          "nWall": -0.335,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-render"
+        }
+      ]
+    },
+    {
+      "s": 6,
+      "rays": [
+        {
+          "y": 129,
+          "nWall": null,
+          "nTerrain": -3.555,
+          "visible": false
+        },
+        {
+          "y": 130,
+          "nWall": null,
+          "nTerrain": -2.218,
+          "visible": false
+        },
+        {
+          "y": 131,
+          "nWall": -0.678,
+          "nTerrain": -0.814,
+          "visible": false,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 132,
+          "nWall": -0.666,
+          "nTerrain": 2.134,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 133,
+          "nWall": -0.653,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 134,
+          "nWall": -0.641,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135,
+          "nWall": -0.629,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135.75,
+          "nWall": -0.619,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 136.2,
+          "nWall": null,
+          "nTerrain": null,
+          "visible": false
+        },
+        {
+          "y": 136.8,
+          "nWall": null,
+          "nTerrain": null,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 9,
+      "rays": [
+        {
+          "y": 129,
+          "nWall": null,
+          "nTerrain": -3.73,
+          "visible": false
+        },
+        {
+          "y": 130,
+          "nWall": null,
+          "nTerrain": -1.938,
+          "visible": false
+        },
+        {
+          "y": 131,
+          "nWall": -0.675,
+          "nTerrain": -0.035,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 132,
+          "nWall": -0.663,
+          "nTerrain": 4.338,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 133,
+          "nWall": -0.652,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 134,
+          "nWall": -0.64,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135,
+          "nWall": -0.628,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135.75,
+          "nWall": -0.62,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 136.2,
+          "nWall": null,
+          "nTerrain": null,
+          "visible": false
+        },
+        {
+          "y": 136.8,
+          "nWall": -0.335,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-render"
+        }
+      ]
+    },
+    {
+      "s": 12,
+      "rays": [
+        {
+          "y": 129,
+          "nWall": null,
+          "nTerrain": -3.364,
+          "visible": false
+        },
+        {
+          "y": 130,
+          "nWall": -0.68,
+          "nTerrain": -1.135,
+          "visible": false,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 131,
+          "nWall": -0.67,
+          "nTerrain": 1.646,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 132,
+          "nWall": -0.659,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 133,
+          "nWall": -0.649,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 134,
+          "nWall": -0.638,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135,
+          "nWall": -0.628,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135.75,
+          "nWall": -0.62,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 136.2,
+          "nWall": null,
+          "nTerrain": null,
+          "visible": false
+        },
+        {
+          "y": 136.8,
+          "nWall": null,
+          "nTerrain": null,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 15,
+      "rays": [
+        {
+          "y": 129,
+          "nWall": null,
+          "nTerrain": -2.602,
+          "visible": false
+        },
+        {
+          "y": 130,
+          "nWall": -0.675,
+          "nTerrain": -0.033,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 131,
+          "nWall": -0.666,
+          "nTerrain": 3.014,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 132,
+          "nWall": -0.656,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 133,
+          "nWall": -0.647,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 134,
+          "nWall": -0.637,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135,
+          "nWall": -0.627,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135.75,
+          "nWall": -0.62,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 136.2,
+          "nWall": -0.335,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-render"
+        },
+        {
+          "y": 136.8,
+          "nWall": -0.335,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-render"
+        }
+      ]
+    },
+    {
+      "s": 18,
+      "rays": [
+        {
+          "y": 129,
+          "nWall": null,
+          "nTerrain": -1.782,
+          "visible": false
+        },
+        {
+          "y": 130,
+          "nWall": -0.673,
+          "nTerrain": 0.985,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 131,
+          "nWall": -0.664,
+          "nTerrain": 4.343,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 132,
+          "nWall": -0.655,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 133,
+          "nWall": -0.645,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 134,
+          "nWall": -0.636,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135,
+          "nWall": -0.627,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135.75,
+          "nWall": -0.62,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 136.2,
+          "nWall": null,
+          "nTerrain": null,
+          "visible": false
+        },
+        {
+          "y": 136.8,
+          "nWall": null,
+          "nTerrain": null,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "s": 21,
+      "rays": [
+        {
+          "y": 129,
+          "nWall": -0.681,
+          "nTerrain": -1.259,
+          "visible": false,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 130,
+          "nWall": -0.672,
+          "nTerrain": 1.841,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 131,
+          "nWall": -0.663,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 132,
+          "nWall": -0.654,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 133,
+          "nWall": -0.645,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 134,
+          "nWall": -0.636,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135,
+          "nWall": -0.627,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135.75,
+          "nWall": -0.62,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 136.2,
+          "nWall": -0.335,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-render"
+        },
+        {
+          "y": 136.8,
+          "nWall": -0.335,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-render"
+        }
+      ]
+    },
+    {
+      "s": 24,
+      "rays": [
+        {
+          "y": 129,
+          "nWall": -0.679,
+          "nTerrain": -0.521,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 130,
+          "nWall": -0.67,
+          "nTerrain": 2.759,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 131,
+          "nWall": -0.661,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 132,
+          "nWall": -0.653,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 133,
+          "nWall": -0.644,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 134,
+          "nWall": -0.635,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135,
+          "nWall": -0.627,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 135.75,
+          "nWall": -0.62,
+          "nTerrain": null,
+          "visible": true,
+          "component": "battery-n",
+          "mat": "east-masonry"
+        },
+        {
+          "y": 136.2,
+          "nWall": null,
+          "nTerrain": null,
+          "visible": false
+        },
+        {
+          "y": 136.8,
+          "nWall": null,
+          "nTerrain": null,
+          "visible": false
+        }
+      ]
+    }
+  ]
+}
