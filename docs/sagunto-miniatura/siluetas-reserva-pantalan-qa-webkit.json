@@ -1,0 +1,2902 @@
+{
+  "environment": "WebKit iPhone-size emulation 375×664, DPR3, cloud WebGL2; no physical Safari",
+  "manifest": {
+    "base": "f327fc664c1bc086714805a27c8af7906caae234",
+    "baseDistFiles": 2772,
+    "distTree": "28338a6dbe2ee2eff5ff622add479b2d490f3848",
+    "overlay": {
+      "dist/js/coast-pier.js": "36d71407325f252d5dbcf7682209121d184d63000e672250b4aa543c269275eb",
+      "dist/js/pantalan-profile.js": "34eabb792e467e3fc28a3aa600da96ce5cbbd15e4ce44c2dd09b1120824ea2f6",
+      "dist/js/pantalan-overview.js": "e0c72c4ddcea377ad74c39881ad5d7a3ccd35fbd015b058513226bbcea8ebd7e",
+      "dist/js/territory-heritage-overview.js": "14276d300c32c91fc98fecf823ae1175c6027e2f52deec540f3b06d50cb832bf"
+    },
+    "fixture": "48f62f7b995ab6a8376c0d85aea16972a67b2cae17e2e43cb535982f339a41d8"
+  },
+  "summary": {
+    "cases": 18,
+    "webgl2": 14,
+    "plan": 4,
+    "handoffSamples": {
+      "atlas": 35,
+      "sim": 31
+    }
+  },
+  "cases": [
+    {
+      "label": "atlas-home-base",
+      "preFrameNative": [],
+      "preFrameProfiles": [],
+      "world": {
+        "image": "atlas-home-base-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 5858,
+        "sdCrop": 70.59,
+        "luminanceSpanCrop": 152,
+        "captureObservedAtMs": 4212
+      },
+      "home": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 21150,
+        "height": 13518,
+        "triangles": 830371,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10063.860127360254,
+            13517.746623092706,
+            17427.962492190658
+          ],
+          "target": [
+            5938.911591743587,
+            17.915051983604258,
+            1678.1589925633746
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 0,
+          "ribs": 0,
+          "detailLevel": null
+        }
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/pantalan-context.json": 0,
+        "assets/data/pantalan-maritimo-visit.json": 0,
+        "assets/data/pantalan-paseo-visit.json": 0,
+        "js/coast-pier.js": 0,
+        "js/pantalan-overview.js": 0,
+        "js/pantalan-profile.js": 0,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-home-candidate",
+      "preFrameNative": [],
+      "preFrameProfiles": [
+        "js/pantalan-overview.js",
+        "js/pantalan-profile.js"
+      ],
+      "world": {
+        "image": "atlas-home-candidate-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 5858,
+        "sdCrop": 70.59,
+        "luminanceSpanCrop": 152,
+        "captureObservedAtMs": 3372
+      },
+      "home": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 21150,
+        "height": 13518,
+        "triangles": 1062821,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10063.860127360254,
+            13517.746623092706,
+            17427.962492190658
+          ],
+          "target": [
+            5938.911591743587,
+            17.915051983604258,
+            1678.1589925633746
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null
+        }
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/pantalan-context.json": 0,
+        "assets/data/pantalan-maritimo-visit.json": 0,
+        "assets/data/pantalan-paseo-visit.json": 0,
+        "js/coast-pier.js": 0,
+        "js/pantalan-overview.js": 1,
+        "js/pantalan-profile.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-land-base",
+      "preFrameNative": [
+        "assets/data/pantalan-context.json",
+        "assets/data/pantalan-maritimo-visit.json",
+        "assets/data/pantalan-paseo-visit.json"
+      ],
+      "preFrameProfiles": [],
+      "reserve": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 893,
+        "height": 502,
+        "triangles": 171280,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            9698,
+            501.9999999999999,
+            1268.0000000000005
+          ],
+          "target": [
+            9473.7,
+            10.071999999999969,
+            1978.2000000000005
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 39,
+          "targetLift": 6.6,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 0,
+          "ribs": 0,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-land-base-reserva.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 53.18,
+        "luminanceSpanCrop": 185
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/coast-pier.js",
+        "js/coast-pier.js"
+      ],
+      "loads": {
+        "assets/data/pantalan-context.json": 2,
+        "assets/data/pantalan-maritimo-visit.json": 2,
+        "assets/data/pantalan-paseo-visit.json": 2,
+        "js/coast-pier.js": 2,
+        "js/pantalan-overview.js": 0,
+        "js/pantalan-profile.js": 0,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-land-candidate",
+      "preFrameNative": [
+        "assets/data/pantalan-context.json",
+        "assets/data/pantalan-maritimo-visit.json",
+        "assets/data/pantalan-paseo-visit.json"
+      ],
+      "preFrameProfiles": [
+        "js/pantalan-overview.js",
+        "js/pantalan-profile.js"
+      ],
+      "reserve": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 893,
+        "height": 502,
+        "triangles": 349563,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            9698,
+            501.9999999999999,
+            1268.0000000000005
+          ],
+          "target": [
+            9473.7,
+            10.071999999999969,
+            1978.2000000000005
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 39,
+          "targetLift": 6.6,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-land-candidate-reserva.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 53.15,
+        "luminanceSpanCrop": 185
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/coast-pier.js",
+        "js/coast-pier.js"
+      ],
+      "loads": {
+        "assets/data/pantalan-context.json": 2,
+        "assets/data/pantalan-maritimo-visit.json": 2,
+        "assets/data/pantalan-paseo-visit.json": 2,
+        "js/coast-pier.js": 2,
+        "js/pantalan-overview.js": 1,
+        "js/pantalan-profile.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-sea-base",
+      "preFrameNative": [
+        "assets/data/pantalan-context.json",
+        "assets/data/pantalan-maritimo-visit.json",
+        "assets/data/pantalan-paseo-visit.json"
+      ],
+      "preFrameProfiles": [],
+      "reserve": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 298,
+        "height": 82,
+        "triangles": 496629,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10047,
+            82.00000000000003,
+            1992
+          ],
+          "target": [
+            9831.8,
+            -6.1,
+            2178.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 27,
+          "targetLift": 2.4000000000000004,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 0,
+          "ribs": 0,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-sea-base-reserva.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 19.38,
+        "luminanceSpanCrop": 104
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/coast-pier.js",
+        "js/coast-pier.js"
+      ],
+      "loads": {
+        "assets/data/pantalan-context.json": 2,
+        "assets/data/pantalan-maritimo-visit.json": 2,
+        "assets/data/pantalan-paseo-visit.json": 2,
+        "js/coast-pier.js": 2,
+        "js/pantalan-overview.js": 0,
+        "js/pantalan-profile.js": 0,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-sea-candidate",
+      "preFrameNative": [
+        "assets/data/pantalan-context.json",
+        "assets/data/pantalan-maritimo-visit.json",
+        "assets/data/pantalan-paseo-visit.json"
+      ],
+      "preFrameProfiles": [
+        "js/pantalan-overview.js",
+        "js/pantalan-profile.js"
+      ],
+      "reserve": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 298,
+        "height": 82,
+        "triangles": 279933,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10047,
+            82.00000000000003,
+            1992
+          ],
+          "target": [
+            9831.8,
+            -6.1,
+            2178.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 27,
+          "targetLift": 2.4000000000000004,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-sea-candidate-reserva.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 19.18,
+        "luminanceSpanCrop": 165
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/coast-pier.js",
+        "js/coast-pier.js"
+      ],
+      "loads": {
+        "assets/data/pantalan-context.json": 2,
+        "assets/data/pantalan-maritimo-visit.json": 2,
+        "assets/data/pantalan-paseo-visit.json": 2,
+        "js/coast-pier.js": 2,
+        "js/pantalan-overview.js": 1,
+        "js/pantalan-profile.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-home-base",
+      "preFrameNative": [],
+      "preFrameProfiles": [],
+      "world": {
+        "image": "sim-home-base-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 3049,
+        "sdCrop": 32.24,
+        "luminanceSpanCrop": 137,
+        "captureObservedAtMs": 3186
+      },
+      "home": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 21150,
+        "height": 13518,
+        "triangles": 1061773,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10063.860127360254,
+            13517.746623092706,
+            17427.962492190658
+          ],
+          "target": [
+            5938.911591743587,
+            17.915051983604258,
+            1678.1589925633746
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 0,
+          "ribs": 0,
+          "detailLevel": null
+        }
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/pantalan-context.json": 0,
+        "assets/data/pantalan-maritimo-visit.json": 0,
+        "assets/data/pantalan-paseo-visit.json": 0,
+        "js/coast-pier.js": 0,
+        "js/pantalan-overview.js": 0,
+        "js/pantalan-profile.js": 0,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-home-candidate",
+      "preFrameNative": [],
+      "preFrameProfiles": [
+        "js/pantalan-overview.js",
+        "js/pantalan-profile.js"
+      ],
+      "world": {
+        "image": "sim-home-candidate-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 3049,
+        "sdCrop": 32.24,
+        "luminanceSpanCrop": 137,
+        "captureObservedAtMs": 3745
+      },
+      "home": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 21150,
+        "height": 13518,
+        "triangles": 1067237,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10063.860127360254,
+            13517.746623092706,
+            17427.962492190658
+          ],
+          "target": [
+            5938.911591743587,
+            17.915051983604258,
+            1678.1589925633746
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null
+        }
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/pantalan-context.json": 0,
+        "assets/data/pantalan-maritimo-visit.json": 0,
+        "assets/data/pantalan-paseo-visit.json": 0,
+        "js/coast-pier.js": 0,
+        "js/pantalan-overview.js": 1,
+        "js/pantalan-profile.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-land-base",
+      "preFrameNative": [
+        "assets/data/pantalan-context.json",
+        "assets/data/pantalan-maritimo-visit.json",
+        "assets/data/pantalan-paseo-visit.json"
+      ],
+      "preFrameProfiles": [],
+      "reserve": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 893,
+        "height": 502,
+        "triangles": 292205,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            9698,
+            501.9999999999999,
+            1268.0000000000005
+          ],
+          "target": [
+            9473.7,
+            10.071999999999969,
+            1978.2000000000005
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 39,
+          "targetLift": 6.6,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 0,
+          "ribs": 0,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-land-base-reserva.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 35.23,
+        "luminanceSpanCrop": 173
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/coast-pier.js",
+        "js/coast-pier.js"
+      ],
+      "loads": {
+        "assets/data/pantalan-context.json": 2,
+        "assets/data/pantalan-maritimo-visit.json": 2,
+        "assets/data/pantalan-paseo-visit.json": 2,
+        "js/coast-pier.js": 2,
+        "js/pantalan-overview.js": 0,
+        "js/pantalan-profile.js": 0,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-land-candidate",
+      "preFrameNative": [
+        "assets/data/pantalan-context.json",
+        "assets/data/pantalan-maritimo-visit.json",
+        "assets/data/pantalan-paseo-visit.json"
+      ],
+      "preFrameProfiles": [
+        "js/pantalan-overview.js",
+        "js/pantalan-profile.js"
+      ],
+      "reserve": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 893,
+        "height": 502,
+        "triangles": 268152,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            9698,
+            501.9999999999999,
+            1268.0000000000005
+          ],
+          "target": [
+            9473.7,
+            10.071999999999969,
+            1978.2000000000005
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 39,
+          "targetLift": 6.6,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-land-candidate-reserva.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 35.29,
+        "luminanceSpanCrop": 173
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/coast-pier.js",
+        "js/coast-pier.js"
+      ],
+      "loads": {
+        "assets/data/pantalan-context.json": 2,
+        "assets/data/pantalan-maritimo-visit.json": 2,
+        "assets/data/pantalan-paseo-visit.json": 2,
+        "js/coast-pier.js": 2,
+        "js/pantalan-overview.js": 1,
+        "js/pantalan-profile.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-sea-base",
+      "preFrameNative": [
+        "assets/data/pantalan-context.json",
+        "assets/data/pantalan-maritimo-visit.json",
+        "assets/data/pantalan-paseo-visit.json"
+      ],
+      "preFrameProfiles": [],
+      "reserve": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 298,
+        "height": 82,
+        "triangles": 289691,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10047,
+            82.00000000000003,
+            1992
+          ],
+          "target": [
+            9831.8,
+            -6.1,
+            2178.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 27,
+          "targetLift": 2.4000000000000004,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 0,
+          "ribs": 0,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-sea-base-reserva.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 34.66,
+        "luminanceSpanCrop": 158
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/coast-pier.js",
+        "js/coast-pier.js"
+      ],
+      "loads": {
+        "assets/data/pantalan-context.json": 2,
+        "assets/data/pantalan-maritimo-visit.json": 2,
+        "assets/data/pantalan-paseo-visit.json": 2,
+        "js/coast-pier.js": 2,
+        "js/pantalan-overview.js": 0,
+        "js/pantalan-profile.js": 0,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-sea-candidate",
+      "preFrameNative": [
+        "assets/data/pantalan-context.json",
+        "assets/data/pantalan-maritimo-visit.json",
+        "assets/data/pantalan-paseo-visit.json"
+      ],
+      "preFrameProfiles": [
+        "js/pantalan-overview.js",
+        "js/pantalan-profile.js"
+      ],
+      "reserve": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 298,
+        "height": 82,
+        "triangles": 786217,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10047,
+            82.00000000000003,
+            1992
+          ],
+          "target": [
+            9831.8,
+            -6.1,
+            2178.6
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 27,
+          "targetLift": 2.4000000000000004,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-sea-candidate-reserva.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 34.35,
+        "luminanceSpanCrop": 188
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/coast-pier.js",
+        "js/coast-pier.js"
+      ],
+      "loads": {
+        "assets/data/pantalan-context.json": 2,
+        "assets/data/pantalan-maritimo-visit.json": 2,
+        "assets/data/pantalan-paseo-visit.json": 2,
+        "js/coast-pier.js": 2,
+        "js/pantalan-overview.js": 1,
+        "js/pantalan-profile.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-landPlan-candidate",
+      "plan": {
+        "ready": true,
+        "backend": "2d",
+        "place": "pantalan-paseo",
+        "stop": "pantalan-paseo-pergolas",
+        "range": null,
+        "height": null,
+        "triangles": null,
+        "view": null,
+        "visit": null,
+        "modelFailures": null,
+        "reserve": null
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/pantalan-context.json": 0,
+        "assets/data/pantalan-maritimo-visit.json": 0,
+        "assets/data/pantalan-paseo-visit.json": 1,
+        "js/coast-pier.js": 0,
+        "js/pantalan-overview.js": 1,
+        "js/pantalan-profile.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-seaPlan-candidate",
+      "plan": {
+        "ready": true,
+        "backend": "2d",
+        "place": "pantalan-maritimo",
+        "stop": "pantalan-maritimo-tripodes",
+        "range": null,
+        "height": null,
+        "triangles": null,
+        "view": null,
+        "visit": null,
+        "modelFailures": null,
+        "reserve": null
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/pantalan-context.json": 0,
+        "assets/data/pantalan-maritimo-visit.json": 0,
+        "assets/data/pantalan-paseo-visit.json": 0,
+        "js/coast-pier.js": 0,
+        "js/pantalan-overview.js": 1,
+        "js/pantalan-profile.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "atlas-handoff-candidate",
+      "preFrameNative": [
+        "assets/data/pantalan-context.json",
+        "assets/data/pantalan-maritimo-visit.json",
+        "assets/data/pantalan-paseo-visit.json"
+      ],
+      "preFrameProfiles": [
+        "js/pantalan-overview.js",
+        "js/pantalan-profile.js"
+      ],
+      "reserve": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 893,
+        "height": 502,
+        "triangles": 289748,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            9698,
+            501.9999999999999,
+            1268.0000000000005
+          ],
+          "target": [
+            9473.7,
+            10.071999999999969,
+            1978.2000000000005
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 39,
+          "targetLift": 6.6,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-handoff-candidate-reserva.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 53.15,
+        "luminanceSpanCrop": 185
+      },
+      "awaiting": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "pantalan-paseo",
+        "stop": "pantalan-paseo-pergolas",
+        "range": 823,
+        "height": 461,
+        "triangles": 805999,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            9671.339312429152,
+            460.93960130662504,
+            1316.3577423727359
+          ],
+          "target": [
+            9470.38686361864,
+            10.168959817576262,
+            1975.4986441609722
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38.90216340075,
+          "targetLift": 6.5889055840151505,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null
+        }
+      },
+      "stops": [
+        {
+          "ready": true,
+          "backend": "webgl2",
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-pergolas",
+          "range": 202,
+          "height": 82,
+          "triangles": 271197,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              9425.497809866416,
+              82.31657878403972,
+              1762.270474888113
+            ],
+            "target": [
+              9439.836022646352,
+              11.063038305905652,
+              1950.5891073510677
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 6.978099999999962,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "visit": {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-pergolas",
+            "mode": "current",
+            "section": false,
+            "interior": false,
+            "archFocus": null,
+            "inspection": false,
+            "waterCut": null,
+            "contextCut": null
+          },
+          "modelFailures": {},
+          "reserve": {
+            "low": false,
+            "high": true,
+            "slots": 1,
+            "modelIds": [
+              "pantalan"
+            ],
+            "mode": "current",
+            "ring": 72,
+            "marches": 1,
+            "ribs": 1,
+            "detailLevel": "patrimonial"
+          }
+        },
+        {
+          "ready": true,
+          "backend": "webgl2",
+          "place": "pantalan-maritimo",
+          "stop": "pantalan-maritimo-tripodes",
+          "range": 202,
+          "height": 82,
+          "triangles": 271197,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              9425.497809866416,
+              82.31657878403972,
+              1762.270474888113
+            ],
+            "target": [
+              9439.836022646352,
+              11.063038305905652,
+              1950.5891073510677
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 6.978099999999962,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "visit": {
+            "place": "pantalan-maritimo",
+            "stop": "pantalan-maritimo-tripodes",
+            "mode": "current",
+            "section": false,
+            "interior": false,
+            "archFocus": null,
+            "inspection": false,
+            "waterCut": null,
+            "contextCut": null
+          },
+          "modelFailures": {},
+          "reserve": {
+            "low": false,
+            "high": true,
+            "slots": 1,
+            "modelIds": [
+              "pantalan"
+            ],
+            "mode": "current",
+            "ring": 72,
+            "marches": 1,
+            "ribs": 1,
+            "detailLevel": "patrimonial"
+          }
+        },
+        {
+          "ready": true,
+          "backend": "webgl2",
+          "place": "pantalan-maritimo",
+          "stop": "pantalan-maritimo-cargador",
+          "range": 202,
+          "height": 82,
+          "triangles": 1463326,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              9433.996265313011,
+              81.76571322960753,
+              1767.7351189046144
+            ],
+            "target": [
+              9448.784052722807,
+              10.855574687739992,
+              1955.8051401656105
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 6.795996436596048,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "visit": {
+            "place": "pantalan-maritimo",
+            "stop": "pantalan-maritimo-cargador",
+            "mode": "historical",
+            "section": false,
+            "interior": false,
+            "archFocus": null,
+            "inspection": false,
+            "waterCut": null,
+            "contextCut": null
+          },
+          "modelFailures": {},
+          "reserve": {
+            "low": false,
+            "high": true,
+            "slots": 1,
+            "modelIds": [
+              "pantalan"
+            ],
+            "mode": "historical",
+            "ring": 72,
+            "marches": 1,
+            "ribs": 1,
+            "detailLevel": "patrimonial"
+          }
+        },
+        {
+          "ready": true,
+          "backend": "webgl2",
+          "place": "pantalan-maritimo",
+          "stop": "pantalan-maritimo-plataforma",
+          "range": 202,
+          "height": 82,
+          "triangles": 1463326,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              9433.996265313011,
+              81.76571322960753,
+              1767.7351189046144
+            ],
+            "target": [
+              9448.784052722807,
+              10.855574687739992,
+              1955.8051401656105
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 6.795996436596048,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "visit": {
+            "place": "pantalan-maritimo",
+            "stop": "pantalan-maritimo-plataforma",
+            "mode": "current",
+            "section": false,
+            "interior": false,
+            "archFocus": null,
+            "inspection": false,
+            "waterCut": null,
+            "contextCut": null
+          },
+          "modelFailures": {},
+          "reserve": {
+            "low": false,
+            "high": true,
+            "slots": 1,
+            "modelIds": [
+              "pantalan"
+            ],
+            "mode": "current",
+            "ring": 72,
+            "marches": 1,
+            "ribs": 1,
+            "detailLevel": "patrimonial"
+          }
+        },
+        {
+          "ready": true,
+          "backend": "webgl2",
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-mirador",
+          "range": 202,
+          "height": 82,
+          "triangles": 1463326,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              9433.996265313011,
+              81.76571322960753,
+              1767.7351189046144
+            ],
+            "target": [
+              9448.784052722807,
+              10.855574687739992,
+              1955.8051401656105
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 6.795996436596048,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "visit": {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-mirador",
+            "mode": "current",
+            "section": false,
+            "interior": false,
+            "archFocus": null,
+            "inspection": false,
+            "waterCut": null,
+            "contextCut": null
+          },
+          "modelFailures": {},
+          "reserve": {
+            "low": false,
+            "high": true,
+            "slots": 1,
+            "modelIds": [
+              "pantalan"
+            ],
+            "mode": "current",
+            "ring": 72,
+            "marches": 1,
+            "ribs": 1,
+            "detailLevel": "patrimonial"
+          }
+        }
+      ],
+      "neighbor": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "grau-vell",
+        "stop": "grau-conjunto",
+        "range": 138,
+        "height": 118,
+        "triangles": 801362,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            8106.57596532605,
+            121.01171210021441,
+            3149.245732129715
+          ],
+          "target": [
+            8027.962594298703,
+            8.511030387211033,
+            3139.0685814506073
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 43.59872000000001,
+          "targetLift": 5.2292849610797205,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": {
+          "place": "grau-vell",
+          "stop": "grau-conjunto",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "grau-vell"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null
+        }
+      },
+      "transitionSamples": 35,
+      "trace": [
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 893
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 893
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 893
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 893
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 823
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 823
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 823
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 823
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 823
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 823
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 823
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 367
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 367
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 367
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 367
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 202
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 202
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 202
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 202
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 202
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "pantalan"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": "patrimonial",
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 202
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "pantalan"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": "patrimonial",
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 202
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "pantalan"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": "patrimonial",
+          "selected": "pantalan-maritimo",
+          "focus": "pantalan-maritimo-tripodes",
+          "range": 202
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "pantalan"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": "patrimonial",
+          "selected": "pantalan-maritimo",
+          "focus": "pantalan-maritimo-plataforma",
+          "range": 202
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "pantalan"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": "patrimonial",
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-mirador",
+          "range": 202
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 202
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 202
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 162
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 162
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 162
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 138
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 138
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 138
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "grau-vell"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 138
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "grau-vell"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 138
+        }
+      ],
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/coast-pier.js",
+        "js/coast-pier.js",
+        "js/coast-pier.js"
+      ],
+      "loads": {
+        "assets/data/pantalan-context.json": 2,
+        "assets/data/pantalan-maritimo-visit.json": 2,
+        "assets/data/pantalan-paseo-visit.json": 2,
+        "js/coast-pier.js": 3,
+        "js/pantalan-overview.js": 1,
+        "js/pantalan-profile.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-landPlan-candidate",
+      "plan": {
+        "ready": true,
+        "backend": "2d",
+        "place": "pantalan-paseo",
+        "stop": "pantalan-paseo-pergolas",
+        "range": null,
+        "height": null,
+        "triangles": null,
+        "view": null,
+        "visit": null,
+        "modelFailures": null,
+        "reserve": null
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/pantalan-context.json": 0,
+        "assets/data/pantalan-maritimo-visit.json": 0,
+        "assets/data/pantalan-paseo-visit.json": 1,
+        "js/coast-pier.js": 0,
+        "js/pantalan-overview.js": 1,
+        "js/pantalan-profile.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-seaPlan-candidate",
+      "plan": {
+        "ready": true,
+        "backend": "2d",
+        "place": "pantalan-maritimo",
+        "stop": "pantalan-maritimo-tripodes",
+        "range": null,
+        "height": null,
+        "triangles": null,
+        "view": null,
+        "visit": null,
+        "modelFailures": null,
+        "reserve": null
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/pantalan-context.json": 0,
+        "assets/data/pantalan-maritimo-visit.json": 0,
+        "assets/data/pantalan-paseo-visit.json": 0,
+        "js/coast-pier.js": 0,
+        "js/pantalan-overview.js": 1,
+        "js/pantalan-profile.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    },
+    {
+      "label": "sim-handoff-candidate",
+      "preFrameNative": [
+        "assets/data/pantalan-context.json",
+        "assets/data/pantalan-maritimo-visit.json",
+        "assets/data/pantalan-paseo-visit.json"
+      ],
+      "preFrameProfiles": [
+        "js/pantalan-overview.js",
+        "js/pantalan-profile.js"
+      ],
+      "reserve": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 893,
+        "height": 502,
+        "triangles": 267832,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            9698,
+            501.9999999999999,
+            1268.0000000000005
+          ],
+          "target": [
+            9473.7,
+            10.071999999999969,
+            1978.2000000000005
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 39,
+          "targetLift": 6.6,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-handoff-candidate-reserva.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 35.29,
+        "luminanceSpanCrop": 173
+      },
+      "awaiting": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "pantalan-paseo",
+        "stop": "pantalan-paseo-pergolas",
+        "range": 820,
+        "height": 459,
+        "triangles": 551655,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            9670.18101005536,
+            459.1556879267072,
+            1318.4586967323257
+          ],
+          "target": [
+            9470.24292082928,
+            10.173172341599237,
+            1975.381280838196
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38.897912784,
+          "targetLift": 6.588423575127088,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null
+        }
+      },
+      "stops": [
+        {
+          "ready": true,
+          "backend": "webgl2",
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-pergolas",
+          "range": 202,
+          "height": 82,
+          "triangles": 1444743,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              9425.497809866416,
+              82.31657878403972,
+              1762.270474888113
+            ],
+            "target": [
+              9439.836022646352,
+              11.063038305905648,
+              1950.5891073510677
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 6.978099999999959,
+            "visitPose": true,
+            "untouched": true
+          },
+          "visit": {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-pergolas",
+            "mode": "current",
+            "section": false,
+            "interior": false,
+            "archFocus": null,
+            "inspection": false,
+            "waterCut": null,
+            "contextCut": null
+          },
+          "modelFailures": {},
+          "reserve": {
+            "low": false,
+            "high": true,
+            "slots": 1,
+            "modelIds": [
+              "pantalan"
+            ],
+            "mode": "current",
+            "ring": 72,
+            "marches": 1,
+            "ribs": 1,
+            "detailLevel": "patrimonial"
+          }
+        },
+        {
+          "ready": true,
+          "backend": "webgl2",
+          "place": "pantalan-maritimo",
+          "stop": "pantalan-maritimo-tripodes",
+          "range": 202,
+          "height": 82,
+          "triangles": 1444743,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              9425.497809866416,
+              82.31657878403972,
+              1762.270474888113
+            ],
+            "target": [
+              9439.836022646352,
+              11.063038305905648,
+              1950.5891073510677
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 6.978099999999959,
+            "visitPose": true,
+            "untouched": true
+          },
+          "visit": {
+            "place": "pantalan-maritimo",
+            "stop": "pantalan-maritimo-tripodes",
+            "mode": "current",
+            "section": false,
+            "interior": false,
+            "archFocus": null,
+            "inspection": false,
+            "waterCut": null,
+            "contextCut": null
+          },
+          "modelFailures": {},
+          "reserve": {
+            "low": false,
+            "high": true,
+            "slots": 1,
+            "modelIds": [
+              "pantalan"
+            ],
+            "mode": "current",
+            "ring": 72,
+            "marches": 1,
+            "ribs": 1,
+            "detailLevel": "patrimonial"
+          }
+        },
+        {
+          "ready": true,
+          "backend": "webgl2",
+          "place": "pantalan-maritimo",
+          "stop": "pantalan-maritimo-cargador",
+          "range": 202,
+          "height": 82,
+          "triangles": 1444743,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              9425.497809866416,
+              82.31657878403972,
+              1762.270474888113
+            ],
+            "target": [
+              9439.836022646352,
+              11.063038305905648,
+              1950.5891073510677
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 6.978099999999959,
+            "visitPose": true,
+            "untouched": true
+          },
+          "visit": {
+            "place": "pantalan-maritimo",
+            "stop": "pantalan-maritimo-cargador",
+            "mode": "historical",
+            "section": false,
+            "interior": false,
+            "archFocus": null,
+            "inspection": false,
+            "waterCut": null,
+            "contextCut": null
+          },
+          "modelFailures": {},
+          "reserve": {
+            "low": false,
+            "high": true,
+            "slots": 1,
+            "modelIds": [
+              "pantalan"
+            ],
+            "mode": "historical",
+            "ring": 72,
+            "marches": 1,
+            "ribs": 1,
+            "detailLevel": "patrimonial"
+          }
+        },
+        {
+          "ready": true,
+          "backend": "webgl2",
+          "place": "pantalan-maritimo",
+          "stop": "pantalan-maritimo-plataforma",
+          "range": 202,
+          "height": 82,
+          "triangles": 1444743,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              9425.497809866416,
+              82.31657878403972,
+              1762.270474888113
+            ],
+            "target": [
+              9439.836022646352,
+              11.063038305905648,
+              1950.5891073510677
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 6.978099999999959,
+            "visitPose": true,
+            "untouched": true
+          },
+          "visit": {
+            "place": "pantalan-maritimo",
+            "stop": "pantalan-maritimo-plataforma",
+            "mode": "current",
+            "section": false,
+            "interior": false,
+            "archFocus": null,
+            "inspection": false,
+            "waterCut": null,
+            "contextCut": null
+          },
+          "modelFailures": {},
+          "reserve": {
+            "low": false,
+            "high": true,
+            "slots": 1,
+            "modelIds": [
+              "pantalan"
+            ],
+            "mode": "current",
+            "ring": 72,
+            "marches": 1,
+            "ribs": 1,
+            "detailLevel": "patrimonial"
+          }
+        },
+        {
+          "ready": true,
+          "backend": "webgl2",
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-mirador",
+          "range": 202,
+          "height": 82,
+          "triangles": 1444743,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              9425.497809866416,
+              82.31657878403972,
+              1762.270474888113
+            ],
+            "target": [
+              9439.836022646352,
+              11.063038305905648,
+              1950.5891073510677
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 6.978099999999959,
+            "visitPose": true,
+            "untouched": true
+          },
+          "visit": {
+            "place": "pantalan-paseo",
+            "stop": "pantalan-paseo-mirador",
+            "mode": "current",
+            "section": false,
+            "interior": false,
+            "archFocus": null,
+            "inspection": false,
+            "waterCut": null,
+            "contextCut": null
+          },
+          "modelFailures": {},
+          "reserve": {
+            "low": false,
+            "high": true,
+            "slots": 1,
+            "modelIds": [
+              "pantalan"
+            ],
+            "mode": "current",
+            "ring": 72,
+            "marches": 1,
+            "ribs": 1,
+            "detailLevel": "patrimonial"
+          }
+        }
+      ],
+      "neighbor": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "grau-vell",
+        "stop": "grau-conjunto",
+        "range": 164,
+        "height": 101,
+        "triangles": 1137422,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            9015.137878366028,
+            100.60418348784016,
+            2204.199519245922
+          ],
+          "target": [
+            9003.081093561514,
+            10.181733751452082,
+            2340.069536042166
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 39.79334,
+          "targetLift": 18.681733751452082,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "grau-vell",
+          "stop": "grau-conjunto",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "grau-vell"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null
+        }
+      },
+      "transitionSamples": 31,
+      "trace": [
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 893
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 893
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 893
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 893
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 820
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 820
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 820
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 820
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 820
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 820
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 820
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 820
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 820
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 336
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 336
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 336
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 336
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 336
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 336
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 336
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "pantalan"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": "patrimonial",
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 202
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "pantalan"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": "patrimonial",
+          "selected": "pantalan-paseo",
+          "focus": "pantalan-paseo-pergolas",
+          "range": 202
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "pantalan"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": "patrimonial",
+          "selected": "pantalan-maritimo",
+          "focus": "pantalan-maritimo-plataforma",
+          "range": 202
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 202
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 202
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 164
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 164
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 164
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "mode": null,
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 164
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "grau-vell"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 164
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 1,
+          "modelIds": [
+            "grau-vell"
+          ],
+          "mode": "current",
+          "ring": 72,
+          "marches": 1,
+          "ribs": 1,
+          "detailLevel": null,
+          "selected": "grau-vell",
+          "focus": "grau-conjunto",
+          "range": 188
+        }
+      ],
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/coast-pier.js",
+        "js/coast-pier.js",
+        "js/coast-pier.js"
+      ],
+      "loads": {
+        "assets/data/pantalan-context.json": 2,
+        "assets/data/pantalan-maritimo-visit.json": 2,
+        "assets/data/pantalan-paseo-visit.json": 2,
+        "js/coast-pier.js": 3,
+        "js/pantalan-overview.js": 1,
+        "js/pantalan-profile.js": 1,
+        "js/territory-heritage-overview.js": 1
+      }
+    }
+  ]
+}

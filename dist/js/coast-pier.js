@@ -1,4 +1,5 @@
 import * as THREE from '../assets/vendor/three.core.js';
+import {paseoCentre,paseoFloor,roofTrace,canopyHalfWidth,atSpine,tripodProfile,transitionProfile} from './pantalan-profile.js';
 
 // Source-backed sections share one metre-based frame. The historic machinery is
 // a disclosed interpretation of ca. 1984–1987, not a proposal for future works.
@@ -125,27 +126,6 @@ function palm(b,s,y,c,seed){const h=5.5+rand(seed)*1.8;b.cylinder('wood',s,y+h/2
  for(const sign of [-1,1])b.beam('wood',[s+sign*.85,y,c],[s,y+2.1,c],.07);}
 function bench(b,s,y,c,yaw=0){b.box('edge',s,y+.3,c,3.2,.6,.76,yaw);for(let j=0;j<16;j++)b.box('wood',s-1.5+j*.2,y+.65,c, .17,.08,.76,yaw,1.0);}
 function column(b,s,ground,c,top){const shape=new THREE.Shape();const r=.46;for(let i=0;i<3;i++){const a=i*TAU/3;for(const off of [-.14,.14]){const p=[Math.cos(a+off)*r,Math.sin(a+off)*r];i||off>0?shape.lineTo(...p):shape.moveTo(...p);}}shape.closePath();const g=new THREE.ExtrudeGeometry(shape,{depth:top-ground,bevelEnabled:false});const m=new THREE.Matrix4().makeRotationX(-Math.PI/2);m.setPosition(s,ground,c);b.add('edge',g,m);g.dispose();}
-// Sagunto ICV 2024/25: the seven light roof spines are in three groups.
-// Coordinates below are readings in the longitudinal/cartographic frame, not
-// a survey of pillar feet. Cross registration remains in the activity band
-// so the clear pedestrian strip, retaining edge and cycle route are unchanged.
-const paseoCentre=s=>-1-(s+125)*2.1/592.29;
-const paseoFloor=s=>s< -30?1.8+(s+125)*3.8/95:s<367.29?5.6:5.6+(s-367.29)*3.2/100;
-const roofTrace=[
- {g:1,h:7.2,slats:75,knots:[[-18,4],[-13,4.7],[-4,-2.1],[-1,-2.4],[15,3.8],[20,3.8]],posts:[-14,-6,4,13]},
- {g:1,h:8.3,slats:119,knots:[[16,-.7],[21,-1.7],[40,5.9],[43,5.4],[52,-1.8],[55,-1.7],[68,3.5],[72,4],[76,3]],posts:[24,36,51,67]},
- {g:2,h:9.4,slats:75,knots:[[122,-.9],[127,-1.7],[144,5.1],[147,5.2],[156,-1.6],[160,-1.3]],posts:[125,132,147,157]},
- {g:2,h:7.8,slats:85,knots:[[132,-2.7],[137,-2.1],[147,-9],[150,-9.5],[167,-2.6],[172,-3],[175,-3.6]],posts:[135,145,155,168]},
- {g:2,h:10.2,slats:71,knots:[[175,-2.5],[179,-2.5],[195,5],[198,4.7],[207,-2.3],[211,-2.4]],posts:[178,188,198,207]},
- {g:3,h:8.6,slats:76,knots:[[290,-3.2],[295,-3.5],[313,3.9],[315,4.1],[326,-3.2],[329,-3.1]],posts:[296,307,317,325]},
- {g:3,h:7,slats:99,knots:[[327,2.4],[332,2.7],[349,-4.4],[352,-5],[361,1.9],[362,2.1],[379,-3.6],[383,-3.3]],posts:[333,344,358,377]},
-].map(({knots,...r})=>({...r,knots:knots.map(([s,c])=>[s,paseoCentre(s)+.52*c-6.15]),start:knots[0][0],end:knots.at(-1)[0]}));
-const canopyHalfWidth=3.75,atSpine=(spine,s)=>{
- const i=spine.findIndex(k=>k[0]>=s);
- if(i<=0)return spine[i<0?spine.length-1:0][1];
- const [a,c]=spine[i-1],[b,d]=spine[i];
- return c+(d-c)*(s-a)/(b-a);
-};
 function pergola(b,r,index){
  const {knots,start,end,h,slats,posts}=r,length=end-start;
  const roof=s=>paseoFloor(s)+h+.43*Math.sin((s-start)/length*Math.PI),spine=s=>atSpine(knots,s);
@@ -162,9 +142,9 @@ function pergola(b,r,index){
  b.raw('edge',quad(...bands[0]));b.raw('edge',quad(...bands.at(-1).slice().reverse()));
  for(let j=0;j<slats;j++){const s=start+(j+.5)*length/slats,depth=.24+.34*(.5+.5*Math.sin((s-start)*.14+index)),c=spine(s);b.box('wood',s,roof(s)+.035,c,.14,depth,2*canopyHalfWidth,0,.86+rand(j+index*101)*.22);}
 }
-function tripod(b,s,c=0,{current=false,cap='concrete'}={}){const top=3.15,bottom=-10,spread=(top-bottom)/4,heads=[[-.63,-1.1],[-.63,1.1],[1.27,0]];for(let j=0;j<3;j++){const [dx,dz]=heads[j],len=Math.hypot(dx,dz),x=s+dx,z=c+dz,xx=x+dx/len*spread,zz=z+dz/len*spread;b.tube(current?'pile':'steel',[xx,bottom,zz],[x,top,z],.381,.84+rand(s+j)*.2,16);if(current)for(let k=0;k<3;k++){const lo=-.35+k*.45,hi=lo+.45+rand(s+j+k)*.3,a=rand(s*3+j*7+k)*TAU,da=.8+rand(s+k+9),surface=[];for(let v=0;v<4;v++){const aa=a+da*v/4,bb=a+da*(v+1)/4,at=(y,angle)=>{const t=(top-y)/(top-bottom);return[x+(xx-x)*t+Math.cos(angle)*.387,y,z+(zz-z)*t+Math.sin(angle)*.387];};surface.push(...quad(at(lo,aa),at(lo,bb),at(hi,bb),at(hi,aa)));}b.raw(k===0?'bio':'rust',surface,.75+rand(s+j)*.3);}}
+function tripod(b,s,c=0,{current=false,cap='concrete'}={}){const {top,bottom,heads,radius,halfDepth}=tripodProfile,spread=(top-bottom)/4;for(let j=0;j<3;j++){const [dx,dz]=heads[j],len=Math.hypot(dx,dz),x=s+dx,z=c+dz,xx=x+dx/len*spread,zz=z+dz/len*spread;b.tube(current?'pile':'steel',[xx,bottom,zz],[x,top,z],radius,.84+rand(s+j)*.2,16);if(current)for(let k=0;k<3;k++){const lo=-.35+k*.45,hi=lo+.45+rand(s+j+k)*.3,a=rand(s*3+j*7+k)*TAU,da=.8+rand(s+k+9),surface=[];for(let v=0;v<4;v++){const aa=a+da*v/4,bb=a+da*(v+1)/4,at=(y,angle)=>{const t=(top-y)/(top-bottom);return[x+(xx-x)*t+Math.cos(angle)*.387,y,z+(zz-z)*t+Math.sin(angle)*.387];};surface.push(...quad(at(lo,aa),at(lo,bb),at(hi,bb),at(hi,aa)));}b.raw(k===0?'bio':'rust',surface,.75+rand(s+j)*.3);}}
  // Large trapezoidal precast pile cap, not a generic full-width platform.
- const shape=new THREE.Shape(),profile=[[-3.55,4.15],[3.55,4.15],[3.55,3.45],[1.8,3.15],[1.8,2.75],[-1.8,2.75],[-1.8,3.15],[-3.55,3.45]];profile.forEach(([z,y],i)=>i?shape.lineTo(z,y):shape.moveTo(z,y));shape.closePath();const g=new THREE.ExtrudeGeometry(shape,{depth:1.7,bevelEnabled:false}),m=new THREE.Matrix4().makeRotationY(Math.PI/2);m.setPosition(s-.85,0,c);b.add(cap,g,m,current?.94:1);g.dispose();
+ const shape=new THREE.Shape(),profile=tripodProfile.cap;profile.forEach(([z,y],i)=>i?shape.lineTo(z,y):shape.moveTo(z,y));shape.closePath();const g=new THREE.ExtrudeGeometry(shape,{depth:1.7,bevelEnabled:false}),m=new THREE.Matrix4().makeRotationY(Math.PI/2);m.setPosition(s-halfDepth,0,c);b.add(cap,g,m,current?.94:1);g.dispose();
  for(const z of [-2.9,-1.0,1.0,2.9]){b.box(current?'rust':'dark',s,4.17,c+z,.6,.04,.3);for(const dx of[-.2,.2])b.cylinder(current?'rust':'steel',s+dx,4.21,c+z,.035,.035,.045,.85,6);}
 }
 // Tramo 0 only: the Fundació archive has the original outline and section
@@ -193,7 +173,7 @@ function landSupport(b,s){
  }
  b.raw('concrete',quad(...slices[0]));b.raw('concrete',quad(...slices.at(-1).slice().reverse()));
 }
-function transitionSupport(b,s,{current=false,c=0}={}){tripod(b,s,c-2.4,{current,cap:s>=1260?'steel':'concrete'});const k=s>=1260?'steel':'concrete';for(const sign of [-1,1])b.tube(current?'pile':'steel',[s+sign*3.5,-10,c+4.1],[s+sign*.35,3.15,c+4.1],.381,.88,16);b.box(k,s,3.8,c+4.1,1.8,.7,4.4);b.box(k,s,3.25,c+4.1,1.7,.4,1.8);}
+function transitionSupport(b,s,{current=false,c=0}={}){const {mainOffset,pairOffset,pairHead,pairFoot}=transitionProfile,{top,bottom,radius}=tripodProfile;tripod(b,s,c+mainOffset,{current,cap:s>=1260?'steel':'concrete'});const k=s>=1260?'steel':'concrete';for(const sign of [-1,1])b.tube(current?'pile':'steel',[s+sign*pairFoot,bottom,c+pairOffset],[s+sign*pairHead,top,c+pairOffset],radius,.88,16);b.box(k,s,3.8,c+pairOffset,1.8,.7,4.4);b.box(k,s,3.25,c+pairOffset,1.7,.4,1.8);}
 function concreteSpan(b,a,d,width=7.2,wide=false){const cs=wide?[-6.25,-4.94,-3.09,-.79,1.06,3.36,5.21,7.06].map(v=>v-.4):[-3,-1.15,1.15,3];for(const c of cs){b.box('aged',(a+d)/2,4.25,c,d-a-.08,.2,.6);b.box('concrete',(a+d)/2,4.9,c,d-a-.08,1.1,.2);b.box('concrete',(a+d)/2,5.55,c,d-a-.08,.2,1.2);}b.box('aged',(a+d)/2,5.71,0,d-a-.08,.12,width);for(const c of [-width/2+.13,width/2-.13]){b.box('concrete',(a+d)/2,5.84,c,d-a,.26,.24);rail(b,[a,5.97,c],[d,5.97,c],{kind:'steel',height:1.04});}b.box('dark',(a+d)/2,5.785,width/2-1.78,d-a-.05,.025,3.15);}
 function coveredConveyor(b,start,end,{cross=-1.65,y=6.8}={}){for(let s=start;s<end-.01;s+=5){const d=Math.min(s+5,end),mid=(s+d)/2;b.box('rubber',mid,y,cross,d-s,.09,1.15);for(const c of [cross-.88,cross+.88]){b.box('steel',s,6.35,c,.075,1.14,.075);b.box('steel',mid,y-.20,c,d-s,.12,.12);}b.box('steel',s,y-.17,cross,.10,.11,1.85);const profile=[[-1.20,0],[-1.20,.75],[-.88,1.20],[0,1.45],[.88,1.20],[1.20,.75],[1.20,0]];for(let j=1;j<profile.length;j++){const A=profile[j-1],D=profile[j];b.raw('steel',quad([s,y+A[1],cross+A[0]],[d,y+A[1],cross+A[0]],[d,y+D[1],cross+D[0]],[s,y+D[1],cross+D[0]]),.87+rand(Math.floor(s)+j)*.14);b.beam('dark',[s,y+A[1],cross+A[0]],[s,y+D[1],cross+D[0]],.03,.03);}}
 }

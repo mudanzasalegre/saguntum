@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {hornoOverview} from './horno-overview.js';
+import {pantalanComponents} from './pantalan-overview.js';
 import {atlasProject,registerFrame} from './territory-heritage-catalog.js';
 import {maskRing} from './territory-heritage-models.js';
 import {addCoreSilhouettes} from './territory-heritage-silhouettes.js';
@@ -66,12 +67,16 @@ export function overviewModels({places,records,area,project,heightAt}){
    deck(start,end,mid< -25?-1.5:-6,mid< -25?5.7:15.35,level,1.25);
   }
   deck(1320,1592,1.4,20,5.78,1.5);
-  for(const support of pier.preservedSupports){
+  const group=new THREE.Group(),deckMesh=boxes(decks,0xa59789);
+  deckMesh.name='Tableros existentes · reserva';group.add(deckMesh,...pantalanComponents({pier,a,frame,atlasProject}));
+  // Keep the legacy navigation/extents over exactly the former rings;
+  // the new pillars and roofs are a visual layer, not a broader exclusion.
+  const legacy=pier.preservedSupports.map(support=>{
    const q=project(...support.coordinate);
-   decks.push({x:q.x,z:q.z,y:2.1,w:3,h:4.5,d:5.7});
-  }
-  groups.set('pantalan',boxes(decks,0xa59789));
-  groups.get('pantalan').userData.claims=footprints(decks);
+   return {x:q.x,z:q.z,y:2.1,w:3,h:4.5,d:5.7};
+  });
+  group.userData.claims=footprints([...decks,...legacy]);
+  groups.set('pantalan',group);
  }
  addCoreSilhouettes(groups,{THREE,atlasProject,registerFrame,maskRing,places,records,area,project,heightAt});
  return groups;

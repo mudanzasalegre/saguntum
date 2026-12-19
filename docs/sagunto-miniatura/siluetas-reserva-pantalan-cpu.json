@@ -1,0 +1,903 @@
+{
+  "summary": {
+    "before": {
+      "draws": 1,
+      "triangles": 864,
+      "vertexBytes": 5448
+    },
+    "after": {
+      "draws": 3,
+      "triangles": 3596,
+      "vertexBytes": 102648
+    },
+    "bytes": {
+      "raw": 8003,
+      "gzip": 3869
+    },
+    "witnesses": {
+      "probeCount": 748,
+      "containerIds": [
+        "18_3",
+        "18_4",
+        "19_4"
+      ],
+      "rowsInContext": 7,
+      "ringOwners": [
+        [
+          "osm-1430889843",
+          true,
+          true
+        ]
+      ],
+      "hash": "e6e2bbe34e07ac61086720e21d40072a59355919b77772967f6108c6733b4428"
+    },
+    "rings": "cda950145f043515433e187c38855bace33b880e96f14f12638e6d423702a877",
+    "native": {
+      "sha256": "5a55da939be39fcbd29a3e06b923bbf6d9d2b1c582a85e5e013aed038e196042",
+      "meshes": {
+        "pantalan-paseo": {
+          "n": 102,
+          "triangles": 233713,
+          "current": {
+            "meshes": 92,
+            "triangles": 199953,
+            "vertices": 455181
+          },
+          "historical": {
+            "meshes": 10,
+            "triangles": 33760,
+            "vertices": 73616
+          }
+        },
+        "pantalan-maritimo": {
+          "n": 45,
+          "triangles": 120452,
+          "current": {
+            "meshes": 15,
+            "triangles": 22992,
+            "vertices": 40360
+          },
+          "historical": {
+            "meshes": 30,
+            "triangles": 97460,
+            "vertices": 186460
+          }
+        }
+      }
+    },
+    "roofs": [
+      {
+        "group": 1,
+        "index": 1,
+        "base": 5.6,
+        "rib": 13.509399110541162,
+        "representativeSlat": true,
+        "gapSamples": 20,
+        "posts": 4
+      },
+      {
+        "group": 1,
+        "index": 2,
+        "base": 5.6,
+        "rib": 14.524267841094398,
+        "representativeSlat": true,
+        "gapSamples": 20,
+        "posts": 4
+      },
+      {
+        "group": 2,
+        "index": 3,
+        "base": 5.6,
+        "rib": 15.709399110541161,
+        "representativeSlat": true,
+        "gapSamples": 20,
+        "posts": 2
+      },
+      {
+        "group": 2,
+        "index": 4,
+        "base": 5.6,
+        "rib": 14.084055915910215,
+        "representativeSlat": true,
+        "gapSamples": 22,
+        "posts": 4
+      },
+      {
+        "group": 2,
+        "index": 5,
+        "base": 5.6,
+        "rib": 16.537531933290094,
+        "representativeSlat": true,
+        "gapSamples": 20,
+        "posts": 4
+      },
+      {
+        "group": 3,
+        "index": 6,
+        "base": 5.6,
+        "rib": 14.90939911054116,
+        "representativeSlat": true,
+        "gapSamples": 20,
+        "posts": 4
+      },
+      {
+        "group": 3,
+        "index": 7,
+        "base": 5.6,
+        "rib": 13.24176741447375,
+        "representativeSlat": true,
+        "gapSamples": 22,
+        "posts": 4
+      }
+    ]
+  },
+  "baseline": {
+    "source": "f327fc6",
+    "candidate": false,
+    "visits": 37,
+    "oneUniqueModel": true,
+    "footprints": 72,
+    "ringHash": "cda950145f043515433e187c38855bace33b880e96f14f12638e6d423702a877",
+    "legacyDeckHash": "6d5e740d456b38eee0adaa8d2ae99c41fb08a8c97489d72f0ecaead49c082460",
+    "stats": {
+      "draws": 1,
+      "triangles": 864,
+      "vertexBytes": 5448
+    },
+    "byteBudget": {
+      "js/territory-heritage-overview.js": {
+        "raw": 3635,
+        "gzip": 1687
+      }
+    },
+    "cachedCreateFetch": [],
+    "deckData": {
+      "shoreline": [
+        {
+          "s": -119,
+          "levels": [
+            2.0399999618530273
+          ]
+        },
+        {
+          "s": -83,
+          "levels": [
+            3.4800000190734863
+          ]
+        },
+        {
+          "s": -30,
+          "levels": [
+            5.400000095367432
+          ]
+        },
+        {
+          "s": 3,
+          "levels": [
+            5.599999904632568
+          ]
+        },
+        {
+          "s": 111,
+          "levels": [
+            5.599999904632568
+          ]
+        },
+        {
+          "s": 210,
+          "levels": [
+            5.599999904632568
+          ]
+        },
+        {
+          "s": 355,
+          "levels": []
+        },
+        {
+          "s": 373,
+          "levels": [
+            5.78272008895874
+          ]
+        },
+        {
+          "s": 403,
+          "levels": []
+        },
+        {
+          "s": 437,
+          "levels": [
+            7.7027201652526855
+          ]
+        },
+        {
+          "s": 462,
+          "levels": [
+            8.470719814300537
+          ]
+        }
+      ],
+      "preservedDeck": [
+        {
+          "s": 1325,
+          "y": 5.78000020980835
+        },
+        {
+          "s": 1456,
+          "y": 5.78000020980835
+        },
+        {
+          "s": 1585,
+          "y": 5.78000020980835
+        }
+      ],
+      "lostDeck": [
+        {
+          "s": 490,
+          "deck": 0
+        },
+        {
+          "s": 750,
+          "deck": 0
+        },
+        {
+          "s": 930,
+          "deck": 0
+        },
+        {
+          "s": 1050,
+          "deck": 0
+        },
+        {
+          "s": 1140,
+          "deck": 0
+        },
+        {
+          "s": 1190,
+          "deck": 0
+        },
+        {
+          "s": 1302,
+          "deck": 0
+        },
+        {
+          "s": 1605,
+          "deck": 0
+        },
+        {
+          "s": 1640,
+          "deck": 0
+        }
+      ]
+    },
+    "legs": [],
+    "pergolas": [],
+    "offshoreRays": [],
+    "neighbors": {
+      "horno": "b293c964f159466755ebf65bab9cbeabea263b7a218904e291fdc8a66a8a4508",
+      "castle": "09a99bbf3c3e6e579d4e95044a20e75ae41e34ba7970e3eeac33b82c8479790c",
+      "grau-vell": "fa80598444f41ec693f374cd5651781f9a2aedf34a779724922e4fae6cac5d8f",
+      "begona": "adf4b30b60b07f0a14b4f89c7acda0395ab1ae6f3cb8d915f12908c5f6a6161c",
+      "talleres": "65a8437cf95b0c720ea9b0cd82a818971788c610131367cb2a7e96a1eba2210e",
+      "berenguer": "31aead81f5737baf0b4128cf4e9e3488f1d3bdfc665a081400460db13561315a",
+      "theatre": "e0f98167d68fda3816c7626a668e3e20b27f2ec2567abf97e21b2a6a48f91915"
+    },
+    "native": {
+      "sha256": "5a55da939be39fcbd29a3e06b923bbf6d9d2b1c582a85e5e013aed038e196042",
+      "meshes": {
+        "pantalan-paseo": {
+          "n": 102,
+          "triangles": 233713,
+          "current": {
+            "meshes": 92,
+            "triangles": 199953,
+            "vertices": 455181
+          },
+          "historical": {
+            "meshes": 10,
+            "triangles": 33760,
+            "vertices": 73616
+          }
+        },
+        "pantalan-maritimo": {
+          "n": 45,
+          "triangles": 120452,
+          "current": {
+            "meshes": 15,
+            "triangles": 22992,
+            "vertices": 40360
+          },
+          "historical": {
+            "meshes": 30,
+            "triangles": 97460,
+            "vertices": 186460
+          }
+        }
+      }
+    },
+    "walking": {
+      "probeCount": 748,
+      "containerIds": [
+        "18_3",
+        "18_4",
+        "19_4"
+      ],
+      "rowsInContext": 7,
+      "ringOwners": [
+        [
+          "osm-1430889843",
+          true,
+          true
+        ]
+      ],
+      "hash": "e6e2bbe34e07ac61086720e21d40072a59355919b77772967f6108c6733b4428"
+    }
+  },
+  "candidate": {
+    "source": "f327fc6",
+    "candidate": true,
+    "visits": 37,
+    "oneUniqueModel": true,
+    "footprints": 72,
+    "ringHash": "cda950145f043515433e187c38855bace33b880e96f14f12638e6d423702a877",
+    "legacyDeckHash": "6d5e740d456b38eee0adaa8d2ae99c41fb08a8c97489d72f0ecaead49c082460",
+    "stats": {
+      "draws": 3,
+      "triangles": 3596,
+      "vertexBytes": 102648
+    },
+    "byteBudget": {
+      "js/territory-heritage-overview.js": {
+        "raw": 4010,
+        "gzip": 1876
+      },
+      "js/pantalan-profile.js": {
+        "raw": 2132,
+        "gzip": 1160
+      },
+      "js/pantalan-overview.js": {
+        "raw": 5496,
+        "gzip": 2520
+      }
+    },
+    "cachedCreateFetch": [],
+    "deckData": {
+      "shoreline": [
+        {
+          "s": -119,
+          "levels": [
+            2.0399999618530273
+          ]
+        },
+        {
+          "s": -83,
+          "levels": [
+            3.4800000190734863
+          ]
+        },
+        {
+          "s": -30,
+          "levels": [
+            5.400000095367432
+          ]
+        },
+        {
+          "s": 3,
+          "levels": [
+            5.599999904632568
+          ]
+        },
+        {
+          "s": 111,
+          "levels": [
+            5.599999904632568
+          ]
+        },
+        {
+          "s": 210,
+          "levels": [
+            5.599999904632568
+          ]
+        },
+        {
+          "s": 355,
+          "levels": []
+        },
+        {
+          "s": 373,
+          "levels": [
+            5.78272008895874
+          ]
+        },
+        {
+          "s": 403,
+          "levels": []
+        },
+        {
+          "s": 437,
+          "levels": [
+            7.7027201652526855
+          ]
+        },
+        {
+          "s": 462,
+          "levels": [
+            8.470719814300537
+          ]
+        }
+      ],
+      "preservedDeck": [
+        {
+          "s": 1325,
+          "y": 5.78000020980835
+        },
+        {
+          "s": 1456,
+          "y": 5.78000020980835
+        },
+        {
+          "s": 1585,
+          "y": 5.78000020980835
+        }
+      ],
+      "lostDeck": [
+        {
+          "s": 490,
+          "deck": 0
+        },
+        {
+          "s": 750,
+          "deck": 0
+        },
+        {
+          "s": 930,
+          "deck": 0
+        },
+        {
+          "s": 1050,
+          "deck": 0
+        },
+        {
+          "s": 1140,
+          "deck": 0
+        },
+        {
+          "s": 1190,
+          "deck": 0
+        },
+        {
+          "s": 1302,
+          "deck": 0
+        },
+        {
+          "s": 1605,
+          "deck": 0
+        },
+        {
+          "s": 1640,
+          "deck": 0
+        }
+      ]
+    },
+    "legs": [
+      {
+        "station": 510,
+        "actualStation": 509.8676783718196,
+        "c": 0.6870317553090217,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 540,
+        "actualStation": 539.627696011188,
+        "c": 0.6603622465943602,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 570,
+        "actualStation": 570.3555764434842,
+        "c": 0.41329844928512216,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 600,
+        "actualStation": 600.0276917182765,
+        "c": 0.25765151485546767,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 630,
+        "actualStation": 630.0808560225188,
+        "c": 0.4180703188854409,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 660,
+        "actualStation": 660.13402032717,
+        "c": 0.5784891235927603,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 690,
+        "actualStation": 689.2009986158707,
+        "c": 0.034036637928124946,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 720,
+        "actualStation": 719.4724959838569,
+        "c": 0.2576662121667255,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 840,
+        "actualStation": 839.2713213802585,
+        "c": -0.6973862321949014,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 870,
+        "actualStation": 869.5885050389568,
+        "c": -0.6964171417324678,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 900,
+        "actualStation": 899.832454074994,
+        "c": -0.8332837944060429,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 930,
+        "actualStation": 929.9152661229755,
+        "c": -1.236963617284232,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 960,
+        "actualStation": 959.6165087081863,
+        "c": -1.04607252540211,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 990,
+        "actualStation": 989.0411636084073,
+        "c": -1.6114682570291166,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 1020,
+        "actualStation": 1019.3656811384711,
+        "c": -1.6149283245998163,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 1170,
+        "actualStation": 1169.1709207726092,
+        "c": -0.8929512239064024,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 1200,
+        "actualStation": 1199.2537328205906,
+        "c": -1.2966310467845914,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 1230,
+        "actualStation": 1229.277769814415,
+        "c": -1.4827502690667642,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 1260,
+        "actualStation": 1259.3256996594898,
+        "c": -2.2424971601466495,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 1290,
+        "actualStation": 1289.378863964141,
+        "c": -2.082078355439671,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      },
+      {
+        "station": 1320,
+        "actualStation": 1318.2899397243607,
+        "c": -1.9731783155209768,
+        "threeLegRays": [
+          2,
+          2,
+          2
+        ],
+        "gapAtWaterLine": true,
+        "cap": 4.150000095367432,
+        "radius": 0.381
+      }
+    ],
+    "pergolas": [
+      {
+        "group": 1,
+        "index": 1,
+        "base": 5.6,
+        "rib": 13.509399110541162,
+        "representativeSlat": true,
+        "gapSamples": 20,
+        "posts": 4
+      },
+      {
+        "group": 1,
+        "index": 2,
+        "base": 5.6,
+        "rib": 14.524267841094398,
+        "representativeSlat": true,
+        "gapSamples": 20,
+        "posts": 4
+      },
+      {
+        "group": 2,
+        "index": 3,
+        "base": 5.6,
+        "rib": 15.709399110541161,
+        "representativeSlat": true,
+        "gapSamples": 20,
+        "posts": 2
+      },
+      {
+        "group": 2,
+        "index": 4,
+        "base": 5.6,
+        "rib": 14.084055915910215,
+        "representativeSlat": true,
+        "gapSamples": 22,
+        "posts": 4
+      },
+      {
+        "group": 2,
+        "index": 5,
+        "base": 5.6,
+        "rib": 16.537531933290094,
+        "representativeSlat": true,
+        "gapSamples": 20,
+        "posts": 4
+      },
+      {
+        "group": 3,
+        "index": 6,
+        "base": 5.6,
+        "rib": 14.90939911054116,
+        "representativeSlat": true,
+        "gapSamples": 20,
+        "posts": 4
+      },
+      {
+        "group": 3,
+        "index": 7,
+        "base": 5.6,
+        "rib": 13.24176741447375,
+        "representativeSlat": true,
+        "gapSamples": 22,
+        "posts": 4
+      }
+    ],
+    "offshoreRays": [
+      {
+        "station": 1461.8,
+        "notAdded": true
+      },
+      {
+        "station": 1517.83,
+        "notAdded": true
+      },
+      {
+        "station": 1555.57,
+        "notAdded": true
+      },
+      {
+        "station": 1571.79,
+        "notAdded": true
+      },
+      {
+        "station": 1580.85,
+        "notAdded": true
+      }
+    ],
+    "neighbors": {
+      "horno": "b293c964f159466755ebf65bab9cbeabea263b7a218904e291fdc8a66a8a4508",
+      "castle": "09a99bbf3c3e6e579d4e95044a20e75ae41e34ba7970e3eeac33b82c8479790c",
+      "grau-vell": "fa80598444f41ec693f374cd5651781f9a2aedf34a779724922e4fae6cac5d8f",
+      "begona": "adf4b30b60b07f0a14b4f89c7acda0395ab1ae6f3cb8d915f12908c5f6a6161c",
+      "talleres": "65a8437cf95b0c720ea9b0cd82a818971788c610131367cb2a7e96a1eba2210e",
+      "berenguer": "31aead81f5737baf0b4128cf4e9e3488f1d3bdfc665a081400460db13561315a",
+      "theatre": "e0f98167d68fda3816c7626a668e3e20b27f2ec2567abf97e21b2a6a48f91915"
+    },
+    "native": {
+      "sha256": "5a55da939be39fcbd29a3e06b923bbf6d9d2b1c582a85e5e013aed038e196042",
+      "meshes": {
+        "pantalan-paseo": {
+          "n": 102,
+          "triangles": 233713,
+          "current": {
+            "meshes": 92,
+            "triangles": 199953,
+            "vertices": 455181
+          },
+          "historical": {
+            "meshes": 10,
+            "triangles": 33760,
+            "vertices": 73616
+          }
+        },
+        "pantalan-maritimo": {
+          "n": 45,
+          "triangles": 120452,
+          "current": {
+            "meshes": 15,
+            "triangles": 22992,
+            "vertices": 40360
+          },
+          "historical": {
+            "meshes": 30,
+            "triangles": 97460,
+            "vertices": 186460
+          }
+        }
+      }
+    },
+    "walking": {
+      "probeCount": 748,
+      "containerIds": [
+        "18_3",
+        "18_4",
+        "19_4"
+      ],
+      "rowsInContext": 7,
+      "ringOwners": [
+        [
+          "osm-1430889843",
+          true,
+          true
+        ]
+      ],
+      "hash": "e6e2bbe34e07ac61086720e21d40072a59355919b77772967f6108c6733b4428"
+    }
+  }
+}
