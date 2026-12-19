@@ -8,7 +8,9 @@ import {ALMENARA_HALL,HALL_REPEAT,makeAlmenaraHallTexture} from './castle-almena
 import {ALMENARA_RENDER,ALMENARA_RENDER_REPEAT,finishAlmenaraNorthRender} from './castle-almenara-north-render.js';
 import {SAN_FERNANDO_TRACK,makeSanFernandoTrackTexture} from './castle-san-fernando-track.js';
 import {MONEDA_PLINTH,makeMonedaPlinthTexture} from './castle-moneda-plinth.js';
-import * as THREE from 'three';
+// Module workers have no document import map. This is the same core module
+// re-exported by the Atlas renderer.
+import * as THREE from '../assets/vendor/three.core.js';
 import {TELEGRAPH_MASONRY,makeTelegraphMasonry} from './castle-telegraph-masonry.js';
 
 // Original textures. They describe families of surviving construction, without
@@ -186,6 +188,18 @@ function detailedTexture(kind,batch){
 }
 
 export function createCastleTexture(kind,batch={}){
+ const ready=batch.finishes?.get(kind);
+ if(ready){
+  const {data,width,height,settings}=ready;
+  // Several architectural finishes start from the same grain. Keep their
+  // pixel arrays independently editable just as in the direct generator.
+  const texture=new THREE.DataTexture(ready.used?data.slice():data,width,height);
+  ready.used=true;
+  Object.assign(texture,settings);
+  texture.userData={...settings.userData};
+  texture.needsUpdate=true;
+  return texture;
+ }
  if(kind==='san-fernando-cover-render'){
   // Fine, low-contrast surface for the pale wall only. The two traces are
   // on the mesh, so they do not recur each time this material repeats.

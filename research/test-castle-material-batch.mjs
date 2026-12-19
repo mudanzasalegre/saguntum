@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {registerThreeTestLoader} from './three-test-loader.mjs';
 registerThreeTestLoader();
-const {createCastleTexture}=await import('../dist/js/castle-materials.js');
+const {createCastleTexture,CASTLE_TEXTURE_METRES}=await import('../dist/js/castle-materials.js');
 const mod=(n,m)=>(n%m+m)%m;
 const rand=n=>{const s=Math.sin(n*127.13+43.7)*43758.5453;return s-Math.floor(s);};
 function original(u,v,f){
@@ -31,3 +31,26 @@ assert.notEqual(first.image.data,repeat.image.data);
 assert.deepEqual(first.image.data,repeat.image.data);
 for(const tex of [first,second,repeat])tex.dispose();
 console.log('PASS castle finishes, 512 columns, 14 frequencies, distinct texture buffers');
+
+// Exercise the real message, including transfer ownership. The receiving
+// renderer must get the same pixels and filtering as the synchronous path.
+let finishes=null,closed=false;
+globalThis.self={
+ postMessage(value,transfer){finishes=structuredClone(value,{transfer});},
+ close(){closed=true;}
+};
+try{await import('../dist/js/castle-finish-worker.js');}
+finally{delete globalThis.self;}
+assert(closed);
+assert.equal(finishes.size,Object.keys(CASTLE_TEXTURE_METRES).length);
+const receiving={finishes};
+for(const name of finishes.keys()){
+ const direct=createCastleTexture(name,batch),fromWorker=createCastleTexture(name,receiving);
+ for(const key of ['name','wrapS','wrapT','magFilter','minFilter','colorSpace','anisotropy','flipY',
+  'generateMipmaps','userData','format','type','premultiplyAlpha','repeat','offset','center','rotation','image']){
+  assert.deepEqual(fromWorker[key],direct[key],name+' · '+key);
+ }
+ assert.notEqual(fromWorker.image.data,createCastleTexture(name,receiving).image.data);
+ direct.dispose();fromWorker.dispose();
+}
+console.log('PASS',finishes.size,'transferred finishes match their direct counterparts');

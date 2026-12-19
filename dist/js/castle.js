@@ -1155,10 +1155,11 @@ class CastleBatch{
   const g=geometry.index?geometry.toNonIndexed():geometry;if(!g.attributes.normal)g.computeVertexNormals();
   let out=this.parts.get(key);if(!out){out={p:[],n:[],c:[],uv:[]};this.parts.set(key,out);}
   const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.castleSurfaceUv,v=new THREE.Vector3(),normal=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(matrix);
+  const scale=CASTLE_TEXTURE_METRES[castleTextureFamily(key.split('|')[3])]||[5,4];
   for(let i=0;i<p.count;i++){
    v.fromBufferAttribute(p,i).applyMatrix4(matrix);normal.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();
    out.p.push(v.x,v.y,v.z);out.n.push(normal.x,normal.y,normal.z);const t=Array.isArray(tint)?tint[i]:tint;out.c.push(t,t,t);
-   const ax=Math.abs(normal.x),ay=Math.abs(normal.y),az=Math.abs(normal.z),scale=CASTLE_TEXTURE_METRES[castleTextureFamily(key.split('|')[3])]||[5,4];
+   const ax=Math.abs(normal.x),ay=Math.abs(normal.y),az=Math.abs(normal.z);
    if(uv)out.uv.push(uv.getX(i),uv.getY(i));
    else out.uv.push((ay>ax&&ay>az?v.x:ax>az?v.z:v.x)/scale[0],(ay>ax&&ay>az?v.z:v.y)/scale[1]);
   }
@@ -1167,9 +1168,9 @@ class CastleBatch{
  raw(key,positions,tint=1){if(!positions.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.computeVertexNormals();this.geometry(key,g,new THREE.Matrix4(),tint);g.dispose();}
  box(key,x,y,z,w,h,d,yaw=0,tint=1){if(w<=0||h<=0||d<=0)return;const m=new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),yaw),new THREE.Vector3(w,h,d));this.geometry(key,this.boxGeo,m,tint);}
  cylinder(key,x,y,z,rt,rb,h,tint=1,segments=14){const g=new THREE.CylinderGeometry(rt,rb,h,segments);this.geometry(key,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
- finish(group){
+ finish(group,finishes){
   const textures=new Map(),materials=[];
-  const textureBatch={};
+  const textureBatch={finishes};
   for(const key of this.parts.keys()){const kind=key.split('|')[3],tex='vault-plaster'===kind?'east-render':'vault-floor'===kind?'gallery-ground':kind==='gallery-arch-render'?'east-render':castleTextureFamily(kind);if(kind===PALER_DOS_MAYO_TAPIA){if(!textures.has(kind))textures.set(kind,makeDosMayoPaleFinish(THREE));continue;}if(kind==='visitor-roof'&&!textures.has(kind))textures.set(kind,makeVisitorRoofTexture(THREE));else if(CASTLE_TEXTURE_METRES[tex]&&!textures.has(castleTextureFamily(kind)))textures.set(castleTextureFamily(kind),createCastleTexture(tex,textureBatch));}
   for(const[key,part]of this.parts){
    const[regionId,component,period,kind]=key.split('|'),g=new THREE.BufferGeometry();
@@ -1195,7 +1196,7 @@ class CastleBatch{
 const keyFor=(region,component,period='unknown',kind='stone')=>[region,component,period,kind].join('|');
 
 /** Present fabric; visit views and reading controls are owned by this instance. */
-export function createCastle({project,heightAt,data={},visitData=data.castleVisit,detail='full'}={}){
+export function createCastle({project,heightAt,data={},visitData=data.castleVisit,detail='full',finishes}={}){
  if(typeof project!=='function'||typeof heightAt!=='function')throw new TypeError('El castillo necesita proyección y consulta de la malla del terreno.');
  const outline=data.castlePolygon;
  if(!Array.isArray(outline)||outline.length<3)throw new Error('Falta la planta cartográfica del Castillo de Sagunto.');
@@ -2248,7 +2249,7 @@ export function createCastle({project,heightAt,data={},visitData=data.castleVisi
  buildEstudiantesWestFlank(westBuild);
  buildConejeraRims(westBuild);
  buildWestRock(westBuild);
- const resources=batch.finish(group);
+ const resources=batch.finish(group,finishes);
  const bindRoadGround=bindDosMayoGravel(group,heightAt),bindNorthGround=bindConejeraRims(group,heightAt);
  const bindGround=heightAt=>{bindRoadGround(heightAt);bindNorthGround(heightAt);};
  for(const exhibit of museum.exhibits.filter(h=>h.face))attachInscription(THREE,group,resources,exhibit.id,exhibit.face.map(museum.point));
