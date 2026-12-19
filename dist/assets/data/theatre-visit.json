@@ -5947,6 +5947,17 @@
       "confidence": "documented"
     },
     {
+      "id": "teatro-cajal-1887",
+      "date": "1887",
+      "title": "Cajal fotografía el Teatro en ruinas",
+      "text": "Una fotografía de Santiago Ramón y Cajal muestra el graderío y un arco lateral abierto antes de las grandes consolidaciones del siglo XX. La imagen no permite situar con seguridad el arco ni reconstruir el estado de finales de los años ochenta.",
+      "sourceIds": [
+        "teatro-cajal-foto-1887"
+      ],
+      "period": "modern",
+      "confidence": "documented"
+    },
+    {
       "id": "proteccion",
       "date": "1896",
       "title": "Monumento Nacional",
@@ -6205,6 +6216,17 @@
       "url": "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=597&r=90",
       "accessed": "2026-12-15",
       "note": "La panorámica muestra la cerca por fuera de las gradas. Copia digital con licencia CC BY-NC-SA 4.0; se facilita el enlace sin incorporar la imagen al Atlas."
+    },
+    {
+      "id": "teatro-cajal-foto-1887",
+      "title": "Un arco del Teatro Romano de Sagunto",
+      "author": "Santiago Ramón y Cajal · Legado Cajal, Espacio Cajal (CSIC)",
+      "type": "fotografía de archivo · copia a la albúmina",
+      "year": 1887,
+      "locator": "Signatura A2.3.J4.01. Cartulina fechada en 1887; apartado «De paella en paella».",
+      "url": "https://www.santiagoramonycajal.org/articulos/gaster-club-cajal-valencia/",
+      "accessed": "2026-12-19",
+      "note": "La página reproduce la copia y el rótulo manuscrito del Legado Cajal. Se ofrece el enlace, sin incorporar la imagen al Atlas. No identifica el lado del arco ni documenta el estado inmediatamente anterior a la reforma de 1990."
     },
     {
       "id": "teatro-fletcher-arse-1959",
