@@ -33,5 +33,31 @@ export function createPavingTessellator(ground,{step=.5,offset=.105}={}){
    }
   }
  }
- return {triangulate,stats};
+ function at(x,z){
+  const i=Math.floor(x/step),j=Math.floor(z/step),u=x/step-i,v=z/step-j;
+  const a=height(i,j),c=height(i+1,j+1);
+  if(v>=u){const b=height(i,j+1);return a+(c-b)*u+(b-a)*v;}
+  const d=height(i+1,j);
+  return a+(d-a)*u+(c-d)*v;
+ }
+ // Split the kerb where its top crosses a grid edge or the a–c diagonal.
+ // Sampling only the two endpoints would leave wedges open on steep streets.
+ function edge(a,b,emit){
+  const cuts=[0,1],dx=b.x-a.x,dz=b.z-a.z;
+  for(const [origin,delta] of [[a.x,dx],[a.z,dz],[a.x-a.z,dx-dz]]){
+   if(Math.abs(delta)<1e-8)continue;
+   const end=origin+delta;
+   for(let k=Math.floor(Math.min(origin,end)/step)+1;k*step<Math.max(origin,end);k++)
+    cuts.push((k*step-origin)/delta);
+  }
+  cuts.sort((p,q)=>p-q);
+  let prev=null,last=-1;
+  for(const t of cuts){
+   if(t-last<1e-8)continue;
+   const x=a.x+t*dx,z=a.z+t*dz,point=[x,at(x,z),z];
+   if(prev)emit(prev,point);
+   prev=point;last=t;
+  }
+ }
+ return {triangulate,stats,at,edge};
 }

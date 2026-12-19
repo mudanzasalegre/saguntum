@@ -23,7 +23,7 @@ STUDIES = [
     ("puerto", "Menorca", (9265,728,9371,802), [85594144,157422444,157422398,78388827], 8.95, 4.12),
     ("almarda", "La Gola", (10292,-4583,10338,-4501), [683692329], 6.05, 3.32),
     ("almarda", "Toscana", (10315,-4298,10404,-4256), [78554567], 5.37, 3.47),
-    ("coast", "Llevant", (6831,4099,6879,4135), [399621371], 5.45, 3.08),
+    ("coast", "Llevant", (6814,4096,6881,4172), [399621371], 5.45, 2.92),
 ]
 
 # Conquistador and Roma are narrower than the avenue. Keep the two
@@ -81,6 +81,14 @@ def study(roads, bounds, way_ids, width, car):
     def buffered(i,pad=0):
         return union_all([way[0].buffer(way[i]+pad, cap_style=2, join_style=2) for way in ways])
     limits = buffered(1).intersection(footprint)
+    if 399621371 in way_ids:
+        # Llevant, Grau Vell. The OSM way is closer to the seaward houses.
+        # Follow the public frontage on the inland side. Do not pave the
+        # openings to the beach or move the route followed by the vehicles.
+        land = [(6811.5,4165.5), (6821.7,4152.4), (6833.9,4136.8), (6842.4,4125.9),
+                (6848.2,4118.5), (6854.6,4110.6), (6859,4105.2), (6866.6,4095.1),
+                (6872.4,4101.2), (6817.4,4169.1)]
+        limits = limits.union(Polygon(land)).intersection(footprint)
     if 77448228 in way_ids:
         # The corner of the cross street leaves a triangular gap between
         # the two OSM buffers and the recessed south frontage of Carrer Major.
@@ -99,9 +107,15 @@ def study(roads, bounds, way_ids, width, car):
     walls = union_all(polygons)
     surface = limits.difference(walls)
     if not car:
-        return {"paving": surface}
+        return {"limestone": surface}
     asphalt = buffered(2).intersection(surface)
     lips = buffered(2,.17).intersection(surface).difference(asphalt)
+    if 399621371 in way_ids:
+        from shapely.affinity import translate
+        def carriageway(extra):
+            return translate(buffered(2,extra),xoff=-.69,yoff=-.58).intersection(surface)
+        asphalt=carriageway(0)
+        lips=carriageway(.17).difference(asphalt)
     walks = surface.difference(asphalt).difference(lips)
     layers = dict(paving=walks, asphalt=asphalt, curbs=lips)
     if 22922669 in way_ids:

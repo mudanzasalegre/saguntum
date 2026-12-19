@@ -1,0 +1,90 @@
+// Metric, repeatable finishes for walked and driven surfaces. No photos or
+// network requests. Cache only the small raw arrays. A scene owns its textures.
+import * as T from 'three';
+const samples=new Map();
+const clamp=x=>Math.min(1,Math.max(0,x));
+const byte=x=>Math.max(0,Math.min(255,Math.round(x)));
+
+// A periodic value field with no seam across a repeated tile.
+function field(n,span,random){
+  const grid=new Float32Array(span*span),col=new Uint16Array(n),next=new Uint16Array(n),t=new Float32Array(n);
+  for(let i=0;i<grid.length;i++)grid[i]=random()-.5;
+  for(let i=0;i<n;i++){
+    const u=i*span/n,j=Math.floor(u),a=u-j;
+    col[i]=j;next[i]=(j+1)%span;t[i]=a*a*(3-2*a);
+  }
+  return (x,y)=>{
+    const a=col[y]*span,b=next[y]*span,c=col[x],d=next[x];
+    const left=grid[a+c]+t[x]*(grid[a+d]-grid[a+c]),right=grid[b+c]+t[x]*(grid[b+d]-grid[b+c]);
+    return left+t[y]*(right-left);
+  };
+}
+function develop(kind){
+  let seed=9421;
+  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+  const flags=kind==='limestone',slabs=flags||kind==='paving',road=kind==='asphalt';
+  const n=flags?384:slabs||road?256:128,rgba=new Uint8Array(n*n*4);
+  const broad=field(n,5,random),wear=field(n,17,random),fleck=field(n,57,random);
+  const courses=[];
+  if(slabs){
+    // Broken bonds for dressed stone, square 40 cm tiles on the sidewalks.
+    for(let i=0;i<8;i++){
+      const count=flags?5+Math.floor(random()*3):8,w=n/count;
+      const offset=flags?random()*w:0;
+      const joints=Array.from({length:count},(_,j)=>j*w+(flags?(random()-.5)*w*.37:0)+offset);
+      courses.push(joints.map((start,j)=>({
+        start,length:(j===count-1?n+joints[0]:joints[j+1])-start,
+        tone:(random()-.5)*(flags?38:14),tint:(random()-.5)*(flags?15:6)
+      })));
+    }
+  }
+  // Linear intensities modulate the local stone/asphalt colour. A slight
+  // bevel next to each darker joint also supplies a low-amplitude bump.
+  for(let y=0;y<n;y++){
+    const course=courses[Math.floor(y*8/n)],v=y%(n/8)+.5;
+    for(let x=0;x<n;x++){
+      const index=(y*n+x)*4,grain=random()-.5,cloud=broad(x,y),patch=wear(x,y),speck=fleck(x,y);
+      let value,shift=0;
+      if(slabs){
+        let u,tile;
+        for(let i=0;i<course.length;i++){
+          tile=course[i];u=(x+.5-tile.start+n)%n;
+          if(u<tile.length)break;
+        }
+        const edge=Math.min(u,tile.length-u,v,n/8-v);
+        const chip=flags?Math.max(0,speck+.48*grain-.14)*3.2:Math.max(0,grain-.31);
+        const joint=1-clamp((edge-chip)*(flags?.84:1.55)-.22);
+        const bevel=clamp(1.3-Math.abs(edge-chip-1.6));
+        value=219+tile.tone+cloud*22+patch*17+speck*10+grain*21-(flags?102:73)*joint+bevel*17;
+        if(flags)value+=6*speck+7*patch-40*Math.max(0,grain+speck*.5-.42);
+        else if((x%8===0||y%8===0)&&edge>2)value-=10;
+        shift=tile.tint+patch*4;
+      }else if(road){
+        // Aggregate, binder and small patches of discolouration. Tyre tracks
+        // are placed along lanes separately, never repeated across the road.
+        value=205+grain*62+cloud*34+patch*18+speck*22;
+        if(grain<-.425)value-=50;
+        if(grain>.35)value+=18;
+        shift=cloud*8+grain*11;
+      }else if(kind==='grass'){
+        value=205+grain*61+cloud*57+patch*42+speck*27;shift=-cloud*19;
+      }else if(kind==='paint'){
+        value=225+grain*32+cloud*19+speck*34-(grain+patch*.65<-.42?93:0);
+      }else{
+        value=220+grain*39+cloud*19+patch*13+speck*21;shift=patch*10;
+      }
+      rgba[index]=byte(value+shift);rgba[index+1]=byte(value);rgba[index+2]=byte(value-shift);rgba[index+3]=255;
+    }
+  }
+  return {rgba,n};
+}
+export function pavingTexture(kind){
+  if(!samples.has(kind))samples.set(kind,develop(kind));
+  const {rgba,n}=samples.get(kind);
+  const map=new T.DataTexture(rgba,n,n);
+  map.name='Pavimento · '+kind;
+  map.wrapS=map.wrapT=T.RepeatWrapping;
+  map.generateMipmaps=true;map.anisotropy=4;map.magFilter=T.LinearFilter;
+  map.minFilter=T.LinearMipmapLinearFilter;map.needsUpdate=true;
+  return map;
+}

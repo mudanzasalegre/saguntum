@@ -10,10 +10,60 @@ import {insideRing} from '../dist/js/territory-coordinates.js';
 registerThreeTestLoader();
 const {buildBuildingBatch}=await import('../dist/js/territory-building-geometry.js');
 const {streetGeometry}=await import('../dist/js/territory-street-surfaces.js');
+const {createPavingTessellator}=await import('../dist/js/conforming-paving.js');
+const {createSectorStreets,createDormidaGround}=await import('../dist/js/puerto-dormida-ground.js');
 const load=path=>readFileSync(new URL('../dist/assets/'+path,import.meta.url));
 const tiles=JSON.parse(load('network/index.json')).tiles;
 const grade=(x,z)=>12+x*.02+z*.035;
 const inside=(p,r)=>insideRing(p[0],p[1],r);
+
+test('sloping kerbs follow every diagonal of the paving, including corners on the grid',()=>{
+ const paving=createPavingTessellator((x,z)=>10+Math.sin(x*.71)*Math.cos(.54*z),{step:1.25,offset:0});
+ const points=[{x:-3.75,z:2.5},{x:2.91,z:-5.56},{x:0,z:0},{x:2.5,z:2.5},{x:2.5,z:0}];
+ let edges=0;
+ for(const [i,p] of points.entries()){
+  let length=0;
+  const q=points[(i+1)%points.length];
+  paving.edge(p,q,(a,b)=>{
+   for(const [x,y,z] of [a,b])assert.ok(Math.abs(y-paving.at(x,z))<1e-8);
+   const y=paving.at((a[0]+b[0])/2,(a[2]+b[2])/2);
+   assert.ok(Math.abs(y-(a[1]+b[1])/2)<1e-7);
+   const d=Math.hypot(b[0]-a[0],b[2]-a[2]);
+   assert.ok(d>1e-8);length+=d;edges++;
+  });
+  assert.ok(Math.abs(length-Math.hypot(p.x-q.x,p.z-q.z))<1e-7);
+ }
+ assert.ok(edges>15);
+});
+
+test('stone, sidewalks, asphalt and closed kerbs in both scales and coordinate systems',()=>{
+ for(const compact of [false,true])for(const local of [false,true]){
+  const projectUtm=(x,z)=>local?{x:x*.9998-z*.02-3000,z:z*.9998+x*.02+700}:{x,z};
+  const params={heightAt:grade,compact,projectUtm},areas=new Set();
+  for(const group of [createSectorStreets(params),createDormidaGround(params)]){
+   group.traverse(o=>{
+    if(!o.isMesh)return;
+    const {position,uv,color,normal}=o.geometry.attributes;
+    for(const a of [position,uv,color,normal]){
+     assert.equal(a.count,position.count);
+     assert(a.array.every(Number.isFinite));
+    }
+    const {map,bumpMap}=o.material;
+    assert.ok(map&&map.image.width>=128&&map===bumpMap);
+    if(o.name==='curbs'){
+     assert.ok(o.parent.userData.kerbFaces>0);
+     let vertical=0;
+     for(let i=0;i<normal.count;i++)if(Math.abs(normal.getY(i))<.001)vertical++;
+     assert(vertical>=o.parent.userData.kerbFaces*6);
+    }
+    if(o.name==='limestone')assert.equal(o.parent.name,'sagunto');
+    areas.add(o.name);
+    map.dispose();o.material.dispose();o.geometry.dispose();
+   });
+  }
+  assert.deepEqual([...areas].sort(),['asphalt','curbs','grass','limestone','paint','path','paving']);
+ }
+});
 
 test('the ten detailed streets meet the ground and take precedence over generic kerbs',()=>{
  let touched=0,total=0;
@@ -54,6 +104,8 @@ test('the ten detailed streets meet the ground and take precedence over generic 
  }
  assert(touched>400);
  assert(streetCells.some(r=>inside([3645.55,-672.73],r)),'south frontage of Carrer Major');
+ for(const p of [[6840.54,4129.31],[6845.8,4123.09],[6856.46,4109.83],[6856.81,4108.39],[6858.75,4106.51]])
+  assert(streetCells.some(r=>inside(p,r)),'inland sidewalk of Llevant at '+p);
  console.log({sampled,total,touched});
 });
 
