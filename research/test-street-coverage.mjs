@@ -11,11 +11,45 @@ registerThreeTestLoader();
 const {buildBuildingBatch}=await import('../dist/js/territory-building-geometry.js');
 const {streetGeometry}=await import('../dist/js/territory-street-surfaces.js');
 const {createPavingTessellator}=await import('../dist/js/conforming-paving.js');
-const {createSectorStreets,createDormidaGround}=await import('../dist/js/puerto-dormida-ground.js');
+const {createSectorStreets,createDormidaGround,dormidaPoint}=await import('../dist/js/puerto-dormida-ground.js');
+const {dormidaStreet}=await import('../dist/js/puerto-dormida-street.js');
+const {selectStreetLights}=await import('../dist/js/territory-light-pool.js');
+const {touchesFootprint}=await import('../dist/js/territory-collision.js');
 const load=path=>readFileSync(new URL('../dist/assets/'+path,import.meta.url));
 const tiles=JSON.parse(load('network/index.json')).tiles;
 const grade=(x,z)=>12+x*.02+z*.035;
 const inside=(p,r)=>insideRing(p[0],p[1],r);
+
+test('Dolores Ibárruri has room for pedestrians under three mapped wall lamps',()=>{
+ const params={heightAt:()=>3,projectUtm:(x,z)=>({x,z})};
+ const street=dormidaStreet(params),{group,trees,lamps}=street;
+ const blocks=JSON.parse(load('territory/b/16_1.json')).buildings;
+ assert.equal(trees.length,17);
+ assert.equal(lamps.length,3);
+ assert.equal(trees.filter(p=>p.isPalm).length,1);
+ for(const {baseX,baseZ,x,z} of lamps){
+  assert.ok(blocks.some(b=>touchesFootprint(baseX,baseZ,.15,b.rings)));
+  assert.ok(blocks.every(b=>!touchesFootprint(x,z,.6,b.rings)));
+ }
+ for(const o of trees)assert.ok(blocks.every(b=>!touchesFootprint(o.x,o.z,1.08,b.rings)));
+ for(const u of [80.08,96])for(let v=1;v<55;v+=.25){
+  const [x,z]=dormidaPoint(u,v);
+  assert.ok(trees.every(t=>Math.hypot(t.x-x,t.z-z)>1.1));
+  assert.ok(blocks.every(b=>!touchesFootprint(x,z,.52,b.rings)));
+ }
+ const [x,z]=dormidaPoint(87,26);
+ assert.equal(selectStreetLights(lamps,{x,z,night:0}).length,0);
+ assert.equal(selectStreetLights(lamps,{x,z,night:1}).length,3);
+ assert.equal(selectStreetLights(lamps,{x,z,night:1,compact:true}).length,2);
+ street.setNight(1);
+ assert.equal(group.children[0].material.userData.night.value,1);
+ for(const m of group.children){
+  assert(m.geometry.attributes.position.array.every(Number.isFinite));
+  assert(m.instanceMatrix.array.every(Number.isFinite));
+  m.dispose();
+ }
+ street.dispose();
+});
 
 test('sloping kerbs follow every diagonal of the paving, including corners on the grid',()=>{
  const paving=createPavingTessellator((x,z)=>10+Math.sin(x*.71)*Math.cos(.54*z),{step:1.25,offset:0});

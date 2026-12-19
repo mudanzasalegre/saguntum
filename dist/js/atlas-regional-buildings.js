@@ -11,10 +11,12 @@ import {urbanSun} from './territory-urban-sky.js';
 import {loadAtlasCrowns,prepareAtlasCanopy} from './atlas-regional-canopy.js';
 import {createDormidaGround as patios,dormidaPoint} from './puerto-dormida-ground.js';
 import {parkedVehicles} from './territory-props.js';
+import {dormidaStreet} from './puerto-dormida-street.js';
 
 function createDormidaGround(options){
   const group=patios(options);
   if(!group.children.length)return group;
+  group.add(dormidaStreet(options).group);
   const slots=[
     [83.22,8.5,1,'#c7c9c4'],[83.22,18.5,1,'#375469'],[83.22,23.5,1,'#898f92'],
     [83.22,38.5,1,'#984534'],[83.22,43.5,1,'#c9cecd'],[91.73,13.5,-1,'#deddd6'],

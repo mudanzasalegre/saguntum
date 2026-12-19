@@ -11,6 +11,7 @@ import {createDoctorPalosCrossing,hasDoctorPalosApproaches,isReplacedPalosCrossi
 import {createBenifairoCrossing,hasBenifairoApproach,isReplacedBenifairoCrossing} from './sagunto-benifairo-crossing.js';
 import {createRomaCrossings,romaTerritoryCrossings,romaCrossingObject} from './sagunto-sector21-roma-crossings.js';
 import {streetActors,streetFurniture} from './territory-props.js';
+import {dormidaStreet} from './puerto-dormida-street.js';
 import {MetricGrid} from './urban-surface.js';
 import {indexBounds,nearCell,segmentFraction} from './territory-collision.js';
 import {carsOverlap,drivingSpeed,nearestOnPaths,routePose,touchesCar,turnChoices} from './territory-traffic.js';
@@ -112,7 +113,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
         if(road.deck)indexBounds(decks,segment,bounds,road.width*.5);
       }
     }
-    const refresh=prepared?.build(vg,objects,data.roads,data.areas||[],heightAt,heritage,(o,y,yaw,scale)=>{
+    const onSolid=(o,y,yaw,scale)=>{
       if(o.kind==='lamp'||o.kind==='street_lamp'){
         // Use the same orientation and bulb offset as the actual furniture.
         const x=o.x+.66*scale*Math.cos(yaw),z=o.z-.66*scale*Math.sin(yaw);
@@ -121,8 +122,14 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       const size=propSize[o.kind];if(!size)return;
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
-    });
-    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,summitRoad,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell};
+    };
+    const refresh=prepared?.build(vg,objects,data.roads,data.areas||[],heightAt,heritage,onSolid);
+    const dormida=sector.id==='8_0'?dormidaStreet({projectUtm:(x,z)=>({x,z}),heightAt}):null;
+    if(dormida){
+      vg.add(dormida.group);dormida.setNight(night);lamps.push(...dormida.lamps);
+      for(const row of dormida.trees)onSolid({x:row.x,z:row.z,kind:'tree'},row.y,0,row.isPalm?1:.61);
+    }
+    streets.add(rg);green.add(vg);shadowRevision++;return {rg,vg,roads:data.roads,refresh,setShelf,westDuplicates,summitRoad,decks,publicWays,solids,lamps,palosCrossing,benifairoCrossing,romaCrossings,palmeraFinish,rearRigola,castell,dormida};
   },tile=>{
     if(tile.castell){castellSurfaces.delete(tile.castell);tile.castell.modern.material.dispose();}
     rigolaEra.detach(tile.rearRigola);tile.rearRigola?.material.dispose();
@@ -131,6 +138,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     tile.benifairoCrossing?.traverse(m=>m.material?.dispose());
     tile.romaCrossings?.traverse(m=>m.material?.dispose());
     tile.palmeraFinish?.material.forEach(m=>m.dispose());
+    tile.dormida?.dispose();
     for(const g of [tile.rg,tile.vg]){g.removeFromParent();g.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.geometry)m.geometry.dispose();});}
   },2);
 
@@ -278,7 +286,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       if(flags.cars)step(vehicles,true,delta);else{cars.count=0;vehicles.length=0;reservations.clear();}
       if(flags.people)step(people,false,delta);else{walkers.count=0;people.length=0;}
     },
-    setNight(n){night=n;props?.setNight(n);actors.setNight(n);},
+    setNight(n){night=n;props?.setNight(n);actors.setNight(n);stream.live.get('8_0')?.dormida?.setNight(n);},
     dispose(){stream.dispose();localLights.dispose();},
     bridgeHeight,
     walkingHeight(x,z){return Math.max(heightAt(x,z),bridgeHeight(x,z)??-Infinity)+.2;},

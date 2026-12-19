@@ -124,6 +124,22 @@ function modelMaterial(dynamic=false){
   return registerUrbanMaterial(m,'street-prop',{dynamic,night});
 }
 
+// Small authored furniture groups use the same material as streamed props.
+// The caller supplies placements and owns the geometry and material.
+export function fixtureBatch(name,draw,placements){
+  const shape=model();
+  draw(shape);
+  const mesh=new T.InstancedMesh(shape.finish(),modelMaterial(),placements.length);
+  const pose=new T.Object3D();
+  mesh.name=name;mesh.castShadow=mesh.receiveShadow=true;
+  for(const [i,{x,y,z,yaw=0,scale=1,tint='#ffffff'}] of placements.entries()){
+    pose.position.set(x,y,z);pose.rotation.y=yaw;pose.scale.setScalar(scale);pose.updateMatrix();
+    mesh.setMatrixAt(i,pose.matrix);mesh.setColorAt(i,new T.Color(tint));
+  }
+  mesh.computeBoundingSphere();
+  return mesh;
+}
+
 // Static scale reference for Atlas parking bays. The Simulator populates
 // its own street actors and never receives these display instances.
 export function parkedVehicles(slots,project,heightAt){
