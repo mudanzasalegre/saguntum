@@ -40,6 +40,80 @@ function model(){
   }};
 }
 
+// CEACV IPA 5117: catalogue position and 14.8 m height (DOGV 9568,
+// 2023/3268, p.42); crown and bark are a restrained interpretation.
+// Folded, tapered pinnae (as in Glorieta), no atlas tiles or facing planes.
+function ceacvDatePalm(){
+  const m=model(),faces=new Map(),tau=2*Math.PI;
+  const tri=(color,...p)=>{if(!faces.has(color))faces.set(color,[]);faces.get(color).push(...p);};
+  const quad=(color,a,b,c,d)=>{tri(color,a,b,c);tri(color,a,c,d);};
+  const stem=[
+    [-.07,.27,0,0],[.26,.235,0,0],[3.3,.195,.017,-.01],[7.3,.175,.038,-.019],
+    [10.7,.169,.054,-.034],[11.68,.207,.061,-.040],[12.15,.222,.064,-.050],[12.42,.155,.066,-.056]
+  ];
+  const rough=['#766650','#8a7860','#806d53','#756650'];
+  const loops=stem.map(([y,r,x,z],j)=>Array.from({length:9},(_,i)=>{
+    const a=tau*i/9,rr=r*(1+.045*Math.sin(i*3.1+j*.82));
+    return [x+rr*Math.cos(a),y,z+rr*Math.sin(a)];
+  }));
+  for(let j=1;j<loops.length;j++)for(let i=0;i<9;i++){
+    const k=(i+1)%9,a=loops[j-1],b=loops[j];
+    quad(rough[(i+j*3)%rough.length],a[i],b[i],b[k],a[k]);
+  }
+  for(const [j,order] of [[0,1],[loops.length-1,-1]])for(let i=1;i<8;i++){
+    const a=loops[j];tri(rough[0],a[0],a[i+(order<0?1:0)],a[i+(order<0?0:1)]);
+  }
+  for(let i=0;i<13;i++){
+    const a=.43+i*2.39996,u=Math.cos(a),v=Math.sin(a),dy=(i%5)*.10;
+    const at=(d,s,y)=>[.06+u*d-v*s,y,-.049+v*d+u*s];
+    const tip=at(.30,0,11.50+dy),root=at(.148,0,12.12+dy*.40);
+    quad(i%2?'#8a7651':'#766542',root,at(.231,-.053,11.82+dy),tip,at(.232,.055,11.84+dy));
+  }
+  const greens=['#627448','#728259','#566942','#7b895a'];
+  // Relative tier variation is not an individual frond survey.
+  for(const [count,inner,rise,drop,length,angle] of [
+    [8,12.07,.85,1.40,3.55,.18],[6,12.23,1.41,.63,2.77,.57],[3,12.36,2.40,0,1.10,1.25]
+  ])for(let i=0;i<count;i++){
+    const a=tau*i/count+angle+.115*Math.sin(i*2.9+angle),u=Math.cos(a),v=Math.sin(a);
+    const len=length*(.92+.08*Math.cos(i*2.4+angle));
+    // Tapered triangular rachis. Leaflets start inside its cross-section,
+    // interpolated along exactly the same segments as the solid centreline.
+    const knots=[0,.25,.5,.75,1];
+    const heights=knots.map(t=>inner+rise*Math.sin(t*Math.PI*.65)-drop*t*t);
+    if(count===3&&i===0)heights[4]=14.8;
+    const point=(t,y,s=0,dy=0)=>[.066+u*(len*t)-v*s,y+dy,-.056+v*(len*t)+u*s];
+    const at=(t,s=0,dy=0)=>{
+      const seg=Math.min(3,Math.floor(t*4));
+      return point(t,T.MathUtils.lerp(heights[seg],heights[seg+1],t*4-seg),s,dy);
+    };
+    const tube=knots.map((t,j)=>{
+      const w=(1-t)**.70*(count===3?.67:1);
+      return [point(t,heights[j],-.047*w,-.016*w),point(t,heights[j],.047*w,-.016*w),point(t,heights[j],0,.029*w)];
+    });
+    for(let s=1;s<tube.length;s++)for(let k=0;k<3;k++){
+      const a=tube[s-1],b=tube[s],q=(k+1)%3;
+      if(s===4)tri('#84915c',a[k],a[q],b[k]);
+      else quad('#84915c',a[k],a[q],b[q],b[k]);
+    }
+    for(let j=0;j<7;j++){
+      for(const side of [-1,1]){
+        const s=(j+.85+(side===1?.26:0))/8.5;
+        const span=(.08+.43*Math.sin(Math.PI*s)**.83)*(count===3?.46:1);
+        const width=(.033+.033*Math.sin(Math.PI*s))*(count===3?.60:1);
+        const base=at(s),tipLeaf=at(s+.085,side*span,-.10*span);
+        const edgeA=at(s+.032-width/len,side*span*.42,-.01);
+        const edgeB=at(s+.032+width/len,side*span*.42,-.02);
+        const crest=at(s+.032,side*span*.44,count===3?.020:.027);
+        const c=greens[(i*3+j+((side+1)>>1))%greens.length];
+        tri(c,base,edgeA,crest);tri(c,base,crest,edgeB);
+        tri(c,crest,edgeA,tipLeaf);tri(c,crest,tipLeaf,edgeB);
+      }
+    }
+  }
+  for(const [color,vertices] of faces)m.faces(vertices,color);
+  return m.finish();
+}
+
 function carGeometry(){
   const m=model(),rim='#aeb2b0', rubber='#232627',glass='#486069';
   const stations=[[-1.93,.69,.43,.76],[-1.70,.845,.32,.91],[-.73,.89,.29,.93],[.66,.89,.29,.90],[1.56,.835,.32,.78],[1.92,.69,.39,.70]];
@@ -230,7 +304,10 @@ export async function streetFurniture(){
       if(o.kind==='tree'){
         const noise=Math.abs(Math.sin(o.x*.13+o.z*1.71)),scale=1.14+noise*.48;
         onSolid?.(o,y,0,scale);
-        for(const k of ['trunk','crown','treeView'])add(k,o.x,y,o.z,noise*14.19,scale,scale*(.91+noise*.14),scale);
+        if(o.id===13092901625&&o.x===4573&&o.z===4523.98){
+          prototypes.ceacvDatePalm??=ceacvDatePalm();
+          add('ceacvDatePalm',o.x,y,o.z,0);
+        }else for(const k of ['trunk','crown','treeView'])add(k,o.x,y,o.z,noise*14.19,scale,scale*(.91+noise*.14),scale);
         const square=areas.some(a=>a.kind==='square'&&a.rings.length&&insideRing(o.x,o.z,a.rings[0])&&!a.rings.slice(1).some(r=>insideRing(o.x,o.z,r)));
         add('treeContact',o.x,y+(square?.140:.055),o.z,noise*6,scale*2.2,1,scale*1.80);
         if(square)add('treePit',o.x,y+.146,o.z,0,.99,1,.99);
@@ -250,17 +327,19 @@ export async function streetFurniture(){
     for(const [kind,items] of pooled){
       const material=tree.material[kind]||(kind==='treeContact'?contact:kind==='treePit'?pit:solid);
       const mesh=new T.InstancedMesh(prototypes[kind],material,items.length);
+      const isCeacvPalm=kind==='ceacvDatePalm';
+      if(isCeacvPalm)mesh.name='CEACV · palmera datilera IPA 5117';
         if(kind==='crown')mesh.customDepthMaterial=tree.crownDepth;
       mesh.castShadow=!projected.has(kind)&&kind!=='treeView';mesh.receiveShadow=true;group.add(mesh);
       let previous='';
       const apply=(x,z,budget,heritageKey)=>{
-        const isTree=Boolean(tree.material[kind])||kind==='treeContact'||kind==='treePit';
-        const key=heritageKey+(isTree?'/'+Math.round(x/12)+'/'+Math.round(z/12)+'/'+budget:'');
+        const isTree=isCeacvPalm||Boolean(tree.material[kind])||kind==='treeContact'||kind==='treePit';
+        const key=heritageKey+(isTree&&!isCeacvPalm?'/'+Math.round(x/12)+'/'+Math.round(z/12)+'/'+budget:'');
         if(key===previous)return;previous=key;
         const radius=[38,58,85][budget];
         let i=0;
         for(const row of items){
-          if(isTree){
+          if(isTree&&!isCeacvPalm){
             const near=Math.hypot(row.x-x,row.z-z)<radius;
             if((kind==='treeView')===near)continue;
           }
