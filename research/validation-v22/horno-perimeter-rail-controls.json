@@ -1,0 +1,347 @@
+{
+  "baseCommit": "e8139211bae2c8fd808f9f847cb40e9d195297f1",
+  "contextSha256": "034c74144297d2df56140f6380c5958a233b8de32fe7e8f35da5c1c09bbe98fb",
+  "epsg": 25830,
+  "bbox": [
+    738441,
+    4393041,
+    738529,
+    4393153
+  ],
+  "requestedRasterSize": [
+    880,
+    1120
+  ],
+  "requestedPixelM": 0.1,
+  "isMeasuredGaugeOrGroundResolution": false,
+  "meanManualReadsNotSurvey": true,
+  "wms": {
+    "icv-2025": {
+      "getMap": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738441,4393041,738529,4393153&WIDTH=880&HEIGHT=1120&STYLES=&FORMAT=image/jpeg&LAYERS=2025PVAL0015_RGB",
+      "sha256": "63a8d7d9ff1b168c14549292bb068e6ff7c6662d054ffc074aca76ff702abe85"
+    },
+    "pnoa-2024": {
+      "getMap": "https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738441,4393041,738529,4393153&WIDTH=880&HEIGHT=1120&STYLES=&FORMAT=image/jpeg&LAYERS=PNOA2024",
+      "sha256": "8a73655098c48cace2813362fe2653bd046fb2a5212727cfa24bc27b5feb0e00"
+    },
+    "pnoa-2021": {
+      "getMap": "https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&CRS=EPSG:25830&BBOX=738441,4393041,738529,4393153&WIDTH=880&HEIGHT=1120&STYLES=&FORMAT=image/jpeg&LAYERS=PNOA2021",
+      "sha256": "c2685af256d2e4ae79d5dba22643d995b07198c022125e683db1196e5b6b34a4"
+    }
+  },
+  "modelledRailVertexCount": 25,
+  "modeledNorthmostUtmN": 4393114.993,
+  "northExtentObservedBeyondModelM": 30.01,
+  "stations": [
+    {
+      "id": "N80",
+      "sector": "norte",
+      "manualImagePx": {
+        "pnoa-2021": [
+          588,
+          80
+        ],
+        "pnoa-2024": [
+          591,
+          80
+        ],
+        "icv-2025": [
+          593,
+          80
+        ]
+      },
+      "meanUtm": [
+        738500.07,
+        4393145.0
+      ],
+      "betweenFlightsSpreadM": 0.5,
+      "minToDigitalSegmentM": 31.87
+    },
+    {
+      "id": "N150",
+      "sector": "norte",
+      "manualImagePx": {
+        "pnoa-2021": [
+          582,
+          150
+        ],
+        "pnoa-2024": [
+          580,
+          150
+        ],
+        "icv-2025": [
+          581,
+          150
+        ]
+      },
+      "meanUtm": [
+        738499.1,
+        4393138.0
+      ],
+      "betweenFlightsSpreadM": 0.2,
+      "minToDigitalSegmentM": 25.0
+    },
+    {
+      "id": "N220",
+      "sector": "norte",
+      "manualImagePx": {
+        "pnoa-2021": [
+          556,
+          220
+        ],
+        "pnoa-2024": [
+          557,
+          220
+        ],
+        "icv-2025": [
+          558,
+          220
+        ]
+      },
+      "meanUtm": [
+        738496.7,
+        4393131.0
+      ],
+      "betweenFlightsSpreadM": 0.2,
+      "minToDigitalSegmentM": 17.63
+    },
+    {
+      "id": "N290",
+      "sector": "norte",
+      "manualImagePx": {
+        "pnoa-2021": [
+          512,
+          290
+        ],
+        "pnoa-2024": [
+          513,
+          290
+        ],
+        "icv-2025": [
+          513,
+          290
+        ]
+      },
+      "meanUtm": [
+        738492.27,
+        4393124.0
+      ],
+      "betweenFlightsSpreadM": 0.1,
+      "minToDigitalSegmentM": 9.48
+    },
+    {
+      "id": "N350",
+      "sector": "norte",
+      "manualImagePx": {
+        "pnoa-2021": [
+          454,
+          350
+        ],
+        "pnoa-2024": [
+          455,
+          350
+        ],
+        "icv-2025": [
+          454,
+          350
+        ]
+      },
+      "meanUtm": [
+        738486.43,
+        4393118.0
+      ],
+      "betweenFlightsSpreadM": 0.1,
+      "minToDigitalSegmentM": 3.71
+    },
+    {
+      "id": "N405",
+      "sector": "norte",
+      "manualImagePx": {
+        "pnoa-2021": [
+          359,
+          405
+        ],
+        "pnoa-2024": [
+          359,
+          405
+        ],
+        "icv-2025": [
+          360,
+          405
+        ]
+      },
+      "meanUtm": [
+        738476.93,
+        4393112.5
+      ],
+      "betweenFlightsSpreadM": 0.1,
+      "minToDigitalSegmentM": 1.92
+    },
+    {
+      "id": "O550",
+      "sector": "oeste",
+      "manualImagePx": {
+        "pnoa-2021": [
+          212,
+          550
+        ],
+        "pnoa-2024": [
+          210,
+          550
+        ],
+        "icv-2025": [
+          209,
+          550
+        ]
+      },
+      "meanUtm": [
+        738462.03,
+        4393098.0
+      ],
+      "betweenFlightsSpreadM": 0.3,
+      "minToDigitalSegmentM": 2.7
+    },
+    {
+      "id": "O600",
+      "sector": "oeste",
+      "manualImagePx": {
+        "pnoa-2021": [
+          198,
+          600
+        ],
+        "pnoa-2024": [
+          199,
+          600
+        ],
+        "icv-2025": [
+          196,
+          600
+        ]
+      },
+      "meanUtm": [
+        738460.77,
+        4393093.0
+      ],
+      "betweenFlightsSpreadM": 0.3,
+      "minToDigitalSegmentM": 2.41
+    },
+    {
+      "id": "O700",
+      "sector": "oeste",
+      "manualImagePx": {
+        "pnoa-2024": [
+          194,
+          700
+        ],
+        "icv-2025": [
+          193,
+          700
+        ]
+      },
+      "meanUtm": [
+        738460.35,
+        4393083.0
+      ],
+      "betweenFlightsSpreadM": 0.1,
+      "minToDigitalSegmentM": 2.51
+    },
+    {
+      "id": "S430",
+      "sector": "sur",
+      "manualImagePx": {
+        "pnoa-2021": [
+          430,
+          946
+        ],
+        "pnoa-2024": [
+          430,
+          944
+        ],
+        "icv-2025": [
+          430,
+          944
+        ]
+      },
+      "meanUtm": [
+        738484.0,
+        4393058.53
+      ],
+      "betweenFlightsSpreadM": 0.2,
+      "minToDigitalSegmentM": 3.24
+    },
+    {
+      "id": "S475",
+      "sector": "sur",
+      "manualImagePx": {
+        "pnoa-2021": [
+          475,
+          954
+        ],
+        "pnoa-2024": [
+          475,
+          951
+        ],
+        "icv-2025": [
+          475,
+          950
+        ]
+      },
+      "meanUtm": [
+        738488.5,
+        4393057.83
+      ],
+      "betweenFlightsSpreadM": 0.4,
+      "minToDigitalSegmentM": 3.45
+    },
+    {
+      "id": "S520",
+      "sector": "sur",
+      "manualImagePx": {
+        "pnoa-2021": [
+          520,
+          951
+        ],
+        "pnoa-2024": [
+          520,
+          951
+        ],
+        "icv-2025": [
+          520,
+          949
+        ]
+      },
+      "meanUtm": [
+        738493.0,
+        4393057.97
+      ],
+      "betweenFlightsSpreadM": 0.2,
+      "minToDigitalSegmentM": 4.42
+    },
+    {
+      "id": "S560",
+      "sector": "sur",
+      "manualImagePx": {
+        "pnoa-2021": [
+          560,
+          946
+        ],
+        "pnoa-2024": [
+          560,
+          945
+        ],
+        "icv-2025": [
+          560,
+          943
+        ]
+      },
+      "meanUtm": [
+        738497.0,
+        4393058.53
+      ],
+      "betweenFlightsSpreadM": 0.3,
+      "minToDigitalSegmentM": 4.98
+    }
+  ],
+  "geometryChanged": false,
+  "routeChanged": false
+}

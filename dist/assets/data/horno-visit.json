@@ -1874,7 +1874,7 @@
         }
       ],
       "lookFor": "El perfil inclinado del pabellón, el corredor de acceso y el límite del recinto. Junto al pabellón se distingue el gran disco horizontal del tapapiqueras y el cuerpo suspendido al otro lado de su pedestal.",
-      "modelNote": "Las huellas urbanas se contrastan con OSM y PNOA. Fachadas de contexto, alturas y mobiliario se aproximan y no reconstruyen la factoría desaparecida. El tapapiqueras se reproduce por su contorno documentado de 4,50 m de largo y 2,55 m de alto; su orientación y los pequeños detalles de la malla son aproximados. La altura exterior del pabellón se ajusta con la sección del proyecto y un recorte de elevaciones IGN; no se ha medido el techo interior en el estado actual.",
+      "modelNote": "Las huellas urbanas se contrastan con OSM y PNOA. Fachadas de contexto, alturas y mobiliario se aproximan y no reconstruyen la factoría desaparecida. Los raíles de la maqueta todavía siguen un eje aproximado; los vuelos muestran la curva más exterior y una prolongación hacia el norte que no está representada. El tapapiqueras se reproduce por su contorno documentado de 4,50 m de largo y 2,55 m de alto; su orientación y los pequeños detalles de la malla son aproximados. La altura exterior del pabellón se ajusta con la sección del proyecto y un recorte de elevaciones IGN; no se ha medido el techo interior en el estado actual.",
       "sourceIds": [
         "ha-boe2024",
         "ha-europa2012",
@@ -1955,7 +1955,7 @@
             "dateLabel": "2 de junio de 2023",
             "author": "19Tarrestnom65",
             "alt": "Vista completa del Alto Horno al fondo de las vías, con la torre metálica y el skip en diagonal.",
-            "caption": "El perfil del horno, el skip diagonal y el resto de vía se leen en una misma vista. Los raíles del primer plano no eran la vía inclinada del skip.",
+            "caption": "El tramo de vía que se aproxima por la mediana sigue hacia la curva del recinto. Es una incorporación posterior al cierre de la fábrica, no la rampa inclinada del skip.",
             "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_07.jpg",
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -1963,6 +1963,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Vía curva entre la plaza y la calzada, 2023",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_18.jpg",
+            "note": "19Tarrestnom65 · 2 de junio de 2023. Se ven la solera, los dos raíles, las traviesas y su lecho de grava junto a la calzada. CC BY-SA 4.0, enlace al original; no es una indicación de cruce peatonal."
+          },
           {
             "label": "Vista exterior al anochecer",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/a8491c71-4f73-4ecc-9c3e-56230741fc4e.jpg",
