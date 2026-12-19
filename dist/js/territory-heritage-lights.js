@@ -3,12 +3,14 @@ import {Group,PointLight} from 'three';
 // Three's program key contains the number of lights. WebGPU's light graph
 // also retains their identities. Use the same two point lights for the common
 // case (the Horno has two) and expand in bands for larger authored interiors.
-export function heritageLights(scene){
+export function heritageLights(scene,reserve=2){
   const group=new Group(),slots=[];
   group.name='Iluminación patrimonial';
   scene.add(group);
   function select(near){
-    const size=near.length>4?8:near.length>2?4:2;
+    // Keep the WebGL program key stable across camera movements. An empty
+    // slot is dark, irrespective of how many lamps the current quality uses.
+    const size=Math.max(reserve,near.length>4?8:near.length>2?4:2);
     while(slots.length<size){
       const slot=new PointLight(0xffffff,0,1,2);
       slots.push(slot);group.add(slot);

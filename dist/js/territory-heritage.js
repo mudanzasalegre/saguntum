@@ -23,7 +23,7 @@ export function syncTownHallRepresentations(silhouette,context,native){
  if(context)context.visible=!native;
  if(silhouette)silhouette.visible=!native&&!context;
 }
-export async function createHeritage({scene,renderer,heightAt,project,grids,mobile=false,onChange=()=>{},onError=console.warn}){
+export async function createHeritage({scene,renderer,heightAt,project,grids,mobile=false,lightSlots=2,onChange=()=>{},onError=console.warn}){
  const inventory=await loadHeritageCatalog(project);
  const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
  const root=new THREE.Group();root.name='Patrimonio del atlas';
@@ -117,7 +117,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
  function nearby(grid,x,z){return grid.get(Math.floor(x/cell)+','+Math.floor(z/cell))||[];}
  // Local exhibit lamps have finite authored ranges. Bound their simultaneous
  // GPU cost while retaining the original lights at the occupied building.
- const lamps=heritageLights(scene);
+ const lamps=heritageLights(scene,lightSlots);
  let lastLampNight;
  function chooseLights(){
   const near=[];

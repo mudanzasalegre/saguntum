@@ -36,6 +36,7 @@ import {setTerritoryWeather,weatherState} from './territory-realism.js';
 import {guidedTourPanel} from './territory-tour-panel.js';
 import {modelId} from './territory-heritage-models.js';
 import {cameraNearPlane} from './camera-depth.js';
+import {queueVisiblePrograms} from './visible-programs.js';
 import {requestedVisitMode} from './visit-presentation.js';
 import {santaMariaSectionControls} from './santa-maria-section-control.js';
 import {atlasLink,progressiveRoute,compatibilityUrl,detailedPlanLink} from './atlas-render-policy.js';
@@ -663,7 +664,8 @@ export async function openSimulator({atlasMode=false}={}){
   const sea=createTerritorySea({polygons:world.water,bounds:world.bounds,shorelines:world.shorelines,project,heightAt,mobile,nativeEnvironment:native?.environment,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches});
   scene.add(sea.group);
   const underSea=sea.mask.groundHeight(heightAt);
-  const [ground,heritageResult]=await Promise.all([buildGround(scene,grids,underSea,renderer),createHeritage({scene,renderer,project,heightAt,grids,mobile,onError:error=>{
+  const lightSlots=native?2:graphics.initial>=2?8:4;
+  const [ground,heritageResult]=await Promise.all([buildGround(scene,grids,underSea,renderer),createHeritage({scene,renderer,project,heightAt,grids,mobile,lightSlots,onError:error=>{
     if(native&&error.cause?.name==='BackendCompatibilityError')failRender(error.message);else console.warn(error);
   },onChange:()=>{buildings?.changed();canopy?.changed();updateSantaSectionControls();if(renderer)renderer.shadowMap.needsUpdate=true;}})]);
   heritage=heritageResult;ground.setHeritage(heritage);buildings=createBuildings({scene,world,grids,heritage,photography:ground.photography});network=createNetwork({scene,index,heightAt,heritage,mobile,getPathContact:ground.getPathContact});
@@ -964,6 +966,7 @@ export async function openSimulator({atlasMode=false}={}){
   }
   let last=performance.now(),lastUpdate=-Infinity,prevStats=last,samples=[],slow=0,speed=0,lastFov=camera.fov;
   const previousEye=camera.position.clone();
+  let preparedPlaces=null;
   let previousFocus=null;
   await buildings.ready;status.ready=true;status.loadMs=Math.round(performance.now()-start);
   document.addEventListener('visibilitychange',()=>{
@@ -1006,6 +1009,10 @@ export async function openSimulator({atlasMode=false}={}){
     const contact=lighting==='solar'&&tier>=2&&peripheralPenalty<2&&(!mobile||tier===3)&&detail.range<520&&speed<65;
     renderer.info.reset();gpuTimer.begin();
     try{
+      if(!native&&preparedPlaces!==heritage.stats.loaded){
+        preparedPlaces=heritage.stats.loaded;
+        queueVisiblePrograms(renderer,scene,camera);
+      }
       if(native)native.materials.draw(scene,()=>render(scene,camera,contact,tier));
       else render(scene,camera,contact,tier);
     }catch(error){console.error('Render territorial',error);failRender(error.message);return;}

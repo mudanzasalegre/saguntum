@@ -11,6 +11,7 @@ import {atlasHorizon} from './atlas-horizon.js';
 import {castleOverview} from './atlas-castle-overview.js';
 import {atlasLights,atlasRim,applyAtlasLighting} from './atlas-appearance.js';
 import {cameraNearPlane} from './camera-depth.js';
+import {queueVisiblePrograms} from './visible-programs.js';
 import * as THREE from 'three';
 import {atlasGlorietaBuildings} from './atlas-glorieta-overlaps.js';
 import {enableCastlePhoto} from './castle-west-photo.js';
@@ -1362,7 +1363,9 @@ async function init(){
    controls.target.z=THREE.MathUtils.clamp(controls.target.z,north,south);
   }
   viewLook.applyBank();
-  if(activeRegion==='coast')coastEnvironment?.update(delta);if(isLandscape(activeRegion))landscapes[activeRegion]?.environment?.update(delta);updateMarkers();if(renderer.getContext().isContextLost()){recoverAtlas3D('Contexto WebGL perdido');return;}resolution.tick(now,camera);renderer.render(scene,camera);if(!phoneDetail||hasVisit(activeRegion,selected))markRendered();if(window.atlasStatus)window.atlasStatus.graphics={...graphicsDetails,...resolution.status(),textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,triangleCount:renderer.info.render.triangles,orthoWarning:regionTerrain(activeRegion)?.group.userData.textureWarning||null};
+  if(activeRegion==='coast')coastEnvironment?.update(delta);if(isLandscape(activeRegion))landscapes[activeRegion]?.environment?.update(delta);updateMarkers();if(renderer.getContext().isContextLost()){recoverAtlas3D('Contexto WebGL perdido');return;}resolution.tick(now,camera);
+  if(first)queueVisiblePrograms(renderer,scene,camera);
+  renderer.render(scene,camera);if(!phoneDetail||hasVisit(activeRegion,selected))markRendered();if(window.atlasStatus)window.atlasStatus.graphics={...graphicsDetails,...resolution.status(),textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,triangleCount:renderer.info.render.triangles,orthoWarning:regionTerrain(activeRegion)?.group.userData.textureWarning||null};
   if(first){first=false;renderer.shadowMap.autoUpdate=false;$('loading').classList.add('loaded');}
  requestAnimationFrame(frame);
  }catch(error){console.error('Atlas render failed',error);recoverAtlas3D(String(error.message||error));}
