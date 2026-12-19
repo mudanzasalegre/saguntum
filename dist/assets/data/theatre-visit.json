@@ -5982,6 +5982,17 @@
       "confidence": "documented"
     },
     {
+      "id": "teatro-muguruza-1916",
+      "date": "Hacia 1916",
+      "title": "Muguruza dibuja las ruinas",
+      "text": "Una perspectiva del estudio de Pedro Muguruza muestra las gradas y un arco que también aparecen en una fotografía del Archivo de la Academia. El dibujo recorta el encuadre y acentúa las sombras. La planta del estudio está fechada en 1916; no fecha la fotografía ni acredita que se ejecutara la propuesta.",
+      "sourceIds": [
+        "teatro-muguruza-academia"
+      ],
+      "period": "modern",
+      "confidence": "documented"
+    },
+    {
       "id": "postal-roisin",
       "date": "Hacia 1920",
       "title": "Una vista anterior a las grandes obras",
@@ -6227,6 +6238,16 @@
       "url": "https://www.santiagoramonycajal.org/articulos/gaster-club-cajal-valencia/",
       "accessed": "2026-12-19",
       "note": "La página reproduce la copia y el rótulo manuscrito del Legado Cajal. Se ofrece el enlace, sin incorporar la imagen al Atlas. No identifica el lado del arco ni documenta el estado inmediatamente anterior a la reforma de 1990."
+    },
+    {
+      "id": "teatro-muguruza-academia",
+      "title": "Muguruza y el concurso de la restauración de Sagunto",
+      "author": "Real Academia de Bellas Artes de San Fernando · Archivo-Biblioteca; dibujo de Pedro Muguruza",
+      "type": "boletín académico · perspectiva y fotografía de archivo",
+      "locator": "P. 117 impresa (118 del PDF), figs. 11–12. Fondo Fot-Mug-691/722; fotografía Fot-Mug-712.",
+      "url": "https://www.realacademiabellasartessanfernando.com/assets/docs/boletines/BOLETIN_ANEXO_II_2015.pdf#page=118",
+      "accessed": "2026-12-19",
+      "note": "El boletín reproduce el dibujo y la fotografía. No fija la fecha de la toma ni el lado del arco. No se usa para medir el Teatro ni para reconstruir su estado inmediatamente anterior a 1990."
     },
     {
       "id": "teatro-fletcher-arse-1959",
