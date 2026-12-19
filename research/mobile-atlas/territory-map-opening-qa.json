@@ -1,0 +1,104 @@
+[
+  {
+    "view": "atlas",
+    "test": "original",
+    "engine": "2d",
+    "painted": null,
+    "before": "1ca7d7af78c0b82585ffcaafb62fa929434eeb4115f12b00f075cb0bca7381d4",
+    "after": "1ca7d7af78c0b82585ffcaafb62fa929434eeb4115f12b00f075cb0bca7381d4",
+    "navigation": "Judería → Berenguer"
+  },
+  {
+    "view": "atlas",
+    "test": "hold",
+    "engine": "2d",
+    "painted": null,
+    "before": "9a79dd33bbf0d98fcf5d708b8f4b010360654baf24bb4fbc597c409dd23387be",
+    "after": "1ca7d7af78c0b82585ffcaafb62fa929434eeb4115f12b00f075cb0bca7381d4",
+    "navigation": "Judería → Berenguer"
+  },
+  {
+    "view": "atlas",
+    "test": "failure",
+    "engine": "2d",
+    "painted": null,
+    "before": "9a79dd33bbf0d98fcf5d708b8f4b010360654baf24bb4fbc597c409dd23387be",
+    "after": "9a79dd33bbf0d98fcf5d708b8f4b010360654baf24bb4fbc597c409dd23387be",
+    "navigation": "Judería → Berenguer"
+  },
+  {
+    "view": "sim",
+    "test": "original",
+    "engine": "2d",
+    "painted": null,
+    "before": "1ca7d7af78c0b82585ffcaafb62fa929434eeb4115f12b00f075cb0bca7381d4",
+    "after": "1ca7d7af78c0b82585ffcaafb62fa929434eeb4115f12b00f075cb0bca7381d4",
+    "navigation": "Judería → Berenguer"
+  },
+  {
+    "view": "sim",
+    "test": "hold",
+    "engine": "2d",
+    "painted": null,
+    "before": "9a79dd33bbf0d98fcf5d708b8f4b010360654baf24bb4fbc597c409dd23387be",
+    "after": "1ca7d7af78c0b82585ffcaafb62fa929434eeb4115f12b00f075cb0bca7381d4",
+    "navigation": "Judería → Berenguer"
+  },
+  {
+    "view": "sim",
+    "test": "failure",
+    "engine": "2d",
+    "painted": null,
+    "before": "9a79dd33bbf0d98fcf5d708b8f4b010360654baf24bb4fbc597c409dd23387be",
+    "after": "9a79dd33bbf0d98fcf5d708b8f4b010360654baf24bb4fbc597c409dd23387be",
+    "navigation": "Judería → Berenguer"
+  },
+  {
+    "view": "atlas",
+    "test": "hold",
+    "engine": "webgl2",
+    "painted": {
+      "colors": 5919,
+      "deviation": 70.45344231217123
+    },
+    "before": "3a88ac050b87313462dcfd0e8db75b24d162f9164fc7b7161380300713d5797f",
+    "after": "fb8407d763c9a80ed0844da7f5203c32f0926df869fd926bfc4ce17cc42b86af",
+    "navigation": "Judería → Berenguer"
+  },
+  {
+    "view": "atlas",
+    "test": "failure",
+    "engine": "webgl2",
+    "painted": {
+      "colors": 6063,
+      "deviation": 70.43516728040997
+    },
+    "before": "3a88ac050b87313462dcfd0e8db75b24d162f9164fc7b7161380300713d5797f",
+    "after": "3a88ac050b87313462dcfd0e8db75b24d162f9164fc7b7161380300713d5797f",
+    "navigation": "Judería → Berenguer"
+  },
+  {
+    "view": "sim",
+    "test": "hold",
+    "engine": "webgl2",
+    "painted": {
+      "colors": 3303,
+      "deviation": 38.837131179268084
+    },
+    "before": "3a88ac050b87313462dcfd0e8db75b24d162f9164fc7b7161380300713d5797f",
+    "after": "fb8407d763c9a80ed0844da7f5203c32f0926df869fd926bfc4ce17cc42b86af",
+    "navigation": "Judería → Berenguer"
+  },
+  {
+    "view": "sim",
+    "test": "failure",
+    "engine": "webgl2",
+    "painted": {
+      "colors": 3353,
+      "deviation": 38.8498862691595
+    },
+    "before": "3a88ac050b87313462dcfd0e8db75b24d162f9164fc7b7161380300713d5797f",
+    "after": "3a88ac050b87313462dcfd0e8db75b24d162f9164fc7b7161380300713d5797f",
+    "navigation": "Judería → Berenguer"
+  }
+]

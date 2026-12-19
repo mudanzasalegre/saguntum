@@ -108,7 +108,9 @@ export async function openSimulator({atlasMode=false}={}){
   if(atlasMode)attachAtlasDiagnostic($('settings'));
   function updateAtlasLinks(){if(atlasMode){detailedLink.href=wantsPlan()?detailedPlanLink(location.href):atlasLink(location.href,'auto');detailedLink.textContent=wantsPlan()?'Atlas en plano':'Atlas completo';simulatorLink.href=compatibilityUrl(location.href);}}
   const relatedIndex=requestTerritoryRelated(TERRITORY_RELATED_SHA256);
-  const [world,index,mapImage,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),imageAt(territoryBase+'map.jpg'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
+  // The regional photo is a map background, not a prerequisite for either viewer.
+  const mapImage=imageAt(territoryBase+'map.jpg').catch(()=>null);
+  const [world,index,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
   const editorialGuides=new Map(),readyEditorialGuides=new Map();
   function requestEditorialGuide(place){
@@ -431,12 +433,13 @@ export async function openSimulator({atlasMode=false}={}){
   const flags={buildings:true,heritage:true,streets:true,land:true,labels:true,cars:true,people:true};
   const status={ready:false,mode:'cargando',presentation:atlasMode?'atlas-compatible':'simulator',places:places.length,registryIssues:inventory.issues,buildings:world.counts.buildingGeometries,routeMetres:index.routeLengthM};
   window.territoryStatus=status;
-  const map=terrainMap({world,network:index,zones,places,image:mapImage,onPoint(x,z,p,stopId){
+  const map=terrainMap({world,network:index,zones,places,onPoint(x,z,p,stopId){
     tourPanel?.close('map-selection',false);
     if(p)select(p,true,stopId);else{clear();nav?.relocate(x,z);focus2D={x,z};}
     writeLink();
     map.close();update2D();
   }});
+  void mapImage.then(image=>{if(image)map.setImage(image);});
   // Every way of opening or inspecting the map pauses the same camera clock,
   // including the keyboard command and taps on the local minimap.
   for(const id of ['expand','extent'])$(id).addEventListener('click',()=>nav?.pauseTour('map'));

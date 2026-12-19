@@ -1,7 +1,7 @@
 import {visitMap} from './territory-visit-map.js';
-export function terrainMap({world,network,zones,places,image,onPoint}){
+export function terrainMap({world,network,zones,places,onPoint}){
   const canvas=document.getElementById('sim-map'),box=document.getElementById('sim-map-box');
-  const ctx=canvas.getContext('2d'),base=document.createElement('canvas');let transform,municipal=false,dirty=true,last;
+  const ctx=canvas.getContext('2d'),base=document.createElement('canvas');let transform,municipal=false,dirty=true,last,image=null;
   const local=visitMap(redraw);
   let visitPlace=null,useLocal=false,streetView=null,streetKey='',tiles=null,wide=false;
   let shiftX=0,shiftZ=0,contemporaryBase=false;
@@ -21,7 +21,8 @@ export function terrainMap({world,network,zones,places,image,onPoint}){
     transform={s,x:v=>(v-cx)*s+w/2,z:v=>(v-cz)*s+h/2,cx,cz};
     const {x,z}=transform;c.fillStyle='#344e4b';c.fillRect(0,0,w,h);
     const [ll,tt,rr,bb]=world.bounds;
-    c.drawImage(image,x(ll),z(tt),(rr-ll)*s,(bb-tt)*s);c.fillStyle='rgba(23,42,39,.25)';c.fillRect(0,0,w,h);
+    if(image)c.drawImage(image,x(ll),z(tt),(rr-ll)*s,(bb-tt)*s);
+    c.fillStyle='rgba(23,42,39,.25)';c.fillRect(0,0,w,h);
     if(useLocal&&local.bounds){
       local.background(c,transform,box.classList.contains('expanded')||document.body.classList.contains('map-only'),w/r.width);
       dirty=false;return;
@@ -101,7 +102,7 @@ export function terrainMap({world,network,zones,places,image,onPoint}){
     shiftZ=Math.max(north-(t+b)/2,Math.min(south-(t+b)/2,shiftZ-forward*span*dt*.55));
     dirty=true;if(last)draw(...last);
   }
-  return {draw,follow,pan,setContemporaryBase(value){
+  return {draw,follow,pan,setImage(value){image=value;redraw();},setContemporaryBase(value){
     const next=!!value;if(next===contemporaryBase)return;
     contemporaryBase=next;labels();
   },setVisit(p,stop){visitPlace=p;local.set(p,stop);useLocal=!!p;municipal=false;wide=false;labels();redraw();},

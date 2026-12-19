@@ -15,3 +15,15 @@ Al cambiar una relación en una guía, ejecutar el generador con `--out <carpeta
 node research/mobile-atlas/build-territory-opening-index.mjs --dist dist --check-related
 node research/mobile-atlas/test-territory-related-opening.mjs dist
 ```
+
+## La ortofoto del minimapa deja de retrasar el visor
+
+El JPEG de fondo del mapa general (148.575 bytes locales) no es el relieve ni la textura de la escena 3D. Antes se esperaba a que cargase para abrir cualquiera de los dos modos territoriales. Ahora la petición se inicia igualmente pronto, pero el mapa puede dibujar el municipio, el agua, la red de calles y los puntos sin el JPEG. Cuando llega, se repinta el fondo conservando el encuadre y los controles; si no llega, sigue disponible el mapa esquemático. No se toca Atlas clásico, relieve, texturas del terreno ni cámara. No se ahorran bytes al completar la descarga ni se ha medido una mejora en segundos en un móvil real.
+
+La [prueba de arranque](../../research/mobile-atlas/test-territory-map-opening.py) intercepta exclusivamente ese fondo para retrasarlo hasta que el visor está listo o devolver HTTP 503. Usa dos carpetas de compilación, o la compilación original y una sobrecapa con los archivos del candidato:
+
+```bash
+python research/mobile-atlas/test-territory-map-opening.py <dist-original> <dist-candidato> <resultados>
+```
+
+[Resultados de WebKit emulado a 375 × 664](../../research/mobile-atlas/territory-map-opening-qa.json): seis sesiones en plano, incluidas las dos referencias sin demora, y cuatro WebGL2 con imagen retenida o HTTP 503. Ambos visores dibujaron el 3D con textura sin esperar el fondo. En plano la imagen tardía reprodujo el mismo mapa píxel a píxel que la referencia, mientras que el 503 conservó el dibujo esquemático. Se comprobó el enlace Judería → Berenguer en las diez sesiones y el cambio al mapa territorial desde la visita en los cuatro casos en plano del candidato. Sin excepciones de JavaScript. No hay prueba en Safari físico ni WebGPU.
