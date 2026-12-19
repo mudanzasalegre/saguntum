@@ -1,0 +1,580 @@
+{
+  "atlas": {
+    "baseline": {
+      "tag": "atlas-base",
+      "510-oriente": {
+        "proof": {
+          "lod": true,
+          "verts": 765,
+          "detail": false,
+          "native": false,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3710.6914,
+            285.07999999999987,
+            -966.3912539999997
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 510,
+        "above": 241,
+        "triangles": 3164245
+      },
+      "510-poniente": {
+        "proof": {
+          "lod": true,
+          "verts": 765,
+          "detail": false,
+          "native": false,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            2984.3086,
+            285.0799999999999,
+            -383.6087459999998
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 510,
+        "above": 144,
+        "triangles": 3245996
+      },
+      "365": {
+        "proof": {
+          "lod": true,
+          "verts": 765,
+          "detail": false,
+          "native": false,
+          "slots": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3087.5689,
+            225.92000000000002,
+            -466.4552789999998
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 365,
+        "above": 93,
+        "triangles": 2045773
+      },
+      "105": {
+        "proof": {
+          "lod": false,
+          "verts": 765,
+          "detail": true,
+          "native": true,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3272.7253,
+            119.8399999999999,
+            -615.0076829999998
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 105,
+        "above": 55,
+        "triangles": 3267462
+      },
+      "transition": {
+        "samples": 21,
+        "empty": 0,
+        "double": 0
+      },
+      "ok": true
+    },
+    "candidate": {
+      "tag": "atlas-test",
+      "510-oriente": {
+        "proof": {
+          "lod": true,
+          "verts": 1041,
+          "detail": false,
+          "native": false,
+          "slots": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3710.6914,
+            285.07999999999987,
+            -966.3912539999997
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 510,
+        "above": 241,
+        "triangles": 1807967
+      },
+      "510-poniente": {
+        "proof": {
+          "lod": true,
+          "verts": 1041,
+          "detail": false,
+          "native": false,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            2984.3086,
+            285.0799999999999,
+            -383.6087459999998
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 510,
+        "above": 144,
+        "triangles": 3246180
+      },
+      "365": {
+        "proof": {
+          "lod": true,
+          "verts": 1041,
+          "detail": false,
+          "native": false,
+          "slots": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3087.5689,
+            225.92000000000002,
+            -466.4552789999998
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 365,
+        "above": 93,
+        "triangles": 2045957
+      },
+      "105": {
+        "proof": {
+          "lod": false,
+          "verts": 1041,
+          "detail": true,
+          "native": true,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3272.7253,
+            119.8399999999999,
+            -615.0076829999998
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 105,
+        "above": 55,
+        "triangles": 3267462
+      },
+      "transition": {
+        "samples": 23,
+        "empty": 0,
+        "double": 0
+      },
+      "ok": true
+    },
+    "plan": {
+      "tag": "atlas-test-plano",
+      "ok": true
+    },
+    "nearImageExact": true
+  },
+  "sim": {
+    "baseline": {
+      "tag": "sim-base",
+      "510-oriente": {
+        "proof": {
+          "lod": true,
+          "verts": 765,
+          "detail": false,
+          "native": false,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3710.6914,
+            285.07999999999987,
+            -966.3912539999997
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 510,
+        "above": 241,
+        "triangles": 3035065
+      },
+      "510-poniente": {
+        "proof": {
+          "lod": true,
+          "verts": 765,
+          "detail": false,
+          "native": false,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            2984.3086,
+            285.0799999999999,
+            -383.6087459999998
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 510,
+        "above": 144,
+        "triangles": 3105715
+      },
+      "365": {
+        "proof": {
+          "lod": true,
+          "verts": 765,
+          "detail": false,
+          "native": false,
+          "slots": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3087.5689,
+            225.92000000000002,
+            -466.4552789999998
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 365,
+        "above": 93,
+        "triangles": 1993173
+      },
+      "105": {
+        "proof": {
+          "lod": false,
+          "verts": 765,
+          "detail": true,
+          "native": true,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3272.7253,
+            119.8399999999999,
+            -615.0076829999998
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 105,
+        "above": 55,
+        "triangles": 3223703
+      },
+      "transition": {
+        "samples": 19,
+        "empty": 0,
+        "double": 0
+      },
+      "ok": true
+    },
+    "candidate": {
+      "tag": "sim-test",
+      "510-oriente": {
+        "proof": {
+          "lod": true,
+          "verts": 1041,
+          "detail": false,
+          "native": false,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3710.6914,
+            285.07999999999987,
+            -966.3912539999997
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 510,
+        "above": 241,
+        "triangles": 1963321
+      },
+      "510-poniente": {
+        "proof": {
+          "lod": true,
+          "verts": 1041,
+          "detail": false,
+          "native": false,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            2984.3086,
+            285.0799999999999,
+            -383.6087459999998
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 510,
+        "above": 144,
+        "triangles": 3104852
+      },
+      "365": {
+        "proof": {
+          "lod": true,
+          "verts": 1041,
+          "detail": false,
+          "native": false,
+          "slots": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3087.5689,
+            225.92000000000002,
+            -466.4552789999998
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 365,
+        "above": 93,
+        "triangles": 1993357
+      },
+      "105": {
+        "proof": {
+          "lod": false,
+          "verts": 1041,
+          "detail": true,
+          "native": true,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3272.7253,
+            119.8399999999999,
+            -615.0076829999998
+          ],
+          "target": [
+            3347.5,
+            76.99999999999999,
+            -674.9999999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 19.54999999999996,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 105,
+        "above": 55,
+        "triangles": 2213637
+      },
+      "transition": {
+        "samples": 20,
+        "empty": 0,
+        "double": 0
+      },
+      "ok": true
+    },
+    "plan": {
+      "tag": "sim-test-plano",
+      "ok": true
+    },
+    "nearImageExact": true
+  }
+}

@@ -107,6 +107,21 @@ function church(env,place,record){
  const peak=[-1.2,base+27.7,14.85];
  for(let i=0;i<apse.length-1;i++){const a=apse[i],b=apse[i+1];g.tri([a[0],base+25.2,a[1]],[b[0],base+25.2,b[1]],peak,C.tile);}
  g.tri([-8.2,base+25.2,8.8],[5.8,base+25.2,8.8],peak,C.tile);
+ // Preserve the two registered lantern masses at the feet when approaching.
+ // Positions and roof-relative heights follow the native model, not new survey.
+ for(const [x,z,r,h,level] of [
+  [10.20,-21.20,1.26,3.53,22.5+(16.9-22.5)*(10.20-6.15)/(14.4-6.15)],
+  [-10.28,-18.05,1.22,3.51,16.9+(22.5-16.9)*(-10.28+16.5)/(-8.55+16.5)]
+ ]){
+  const ring=radius=>Array.from({length:8},(_,i)=>{const a=Math.PI/8+i*Math.PI/4;return [x+radius*Math.sin(a),z+radius*Math.cos(a)];});
+  const roof=base+level,shoulder=ring(1.10*r),upper=ring(.82*r);
+  g.prism(shoulder,roof-1.10,roof+2.03,C.trim);
+  for(let i=0;i<8;i++){
+   const j=(i+1)%8,p=([u,v],y)=>[u,roof+y,v];
+   g.quad(p(shoulder[i],2.03),p(shoulder[j],2.03),p(upper[j],2.74),p(upper[i],2.74),0x40515f);
+   g.tri(p(upper[i],2.74),p(upper[j],2.74),[x,roof+h-.16,z],0x40515f);
+  }
+ }
  const [x,z]=local(record.towerCoordinate),tower=open(record.towerFootprint).map(local),t=at(x,z),foot=heightAt(t.x,t.z);
  const xs=tower.map(p=>p[0]),zs=tower.map(p=>p[1]),w=Math.max(...xs)-Math.min(...xs),d=Math.max(...zs)-Math.min(...zs);
  g.prism(tower,foot-.3,foot+20.2,C.ashlar);
