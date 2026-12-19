@@ -1,5 +1,23 @@
 # Sincronización de Sites a GitHub
 
+## Zoom, Castillo e iluminación del Simulador · 19 de diciembre de 2026
+
+[Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Comparativa del patrimonio](edificios/patrimonio/README.md) · [San Miguel](edificios/sant-miquel.md)
+
+El Castillo reutiliza muestras de textura durante la construcción. En el ordenador de prueba, las 53 texturas, la geometría y la captura inicial del Atlas coincidieron con la versión anterior. La apertura local en frío pasó de 32,0 a 24,4 segundos en Chromium con una RTX 3090 a 1440 × 900. Las cifras dependen del equipo y de la red. Al pasar por el Museo, el Simulador mantiene estable el número de luces de WebGL para evitar que el controlador tenga que volver a preparar los materiales.
+
+Se incorporan el despeje y el panel superior del observatorio del Senillar y la revisión del recorrido del Alto Horno. En el dominio público se abrieron las seis vistas regionales y los 37 lugares en el Atlas, así como las 37 primeras paradas en el Simulador. Los 21 pasos de navegación por sectores pasaron en Chromium y WebKit con pantalla táctil emulada. De las 142 respuestas cotejadas, 141 coincidieron byte por byte y la portada incluyó únicamente el script adicional de la plataforma.
+
+| Registro | Valor |
+| --- | --- |
+| Versión de Sites | 78 · `appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_40cb42ca67c881918c7f953bb144ebc1` |
+| Despliegue | `appgdep_6b26bf64f9d4819192aee45cd89c032b` · `succeeded` |
+| Fuente de Sites | `398b45a96917f9c6a5b91da0152c6d6f9356c2b9` |
+| Aplicación probada | [c64e5b7](https://github.com/mudanzasalegre/saguntum/commit/c64e5b76ca1ef909f02b7c26f685ca565de09fc5) |
+| Árbol de `dist/` | `10e39c4759f28a3cee67afa3d2cac460afddaeca` |
+| Inventario de la aplicación | 2.862 archivos · 266.000.212 bytes · SHA-256 `d7d3f2b50bd5184a98c5b9745e556c52e3b9dd012cd37f9cd4993666b41f30de` |
+| Paquete de Sites, incluida la configuración | 2.863 archivos · 268.216.320 bytes · `sha256:0a76dbfb29e1f88d02fc05a6cd280499503a7b4f54bcd27148ac78a3c32fb2a3` |
+
 ## La cuesta de Sant Miquel y el zoom de la ciudad · 19 de diciembre de 2026
 
 [San Miguel en el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/carrer-major/oeste) · [La esquina en el Simulador](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/carrer-major/oeste) · [Siete comparativas en el teléfono](edificios/patrimonio/movil/README.md)
