@@ -1,0 +1,776 @@
+{
+  "base": "3b37df057c1051038e4f3b676ab96d4f8ebaa314",
+  "distBase": "dcd900bf41af84114fd736b3cac151943c8efca7",
+  "candidatePatchSha256": "0666c27c020b22f6e1a867521698462ce728f4a999392ef4e5fbae4785ad7062",
+  "browser": "WebKit WPE emulado 375×664, dpr 1, táctil; no Mobile Safari físico",
+  "tested": {
+    "sim-test-plano": {
+      "tag": "sim-test-plano",
+      "ok": true
+    },
+    "sim-test": {
+      "tag": "sim-test",
+      "visita": {
+        "proof": {
+          "slots": 1,
+          "groups": {
+            "Caserío · cavallers · stone": 1216,
+            "Caserío · cavallers · iron": 744,
+            "Caserío · cavallers · glass": 118
+          },
+          "triangles": 2078,
+          "poses": [
+            [
+              [
+                3326.1434,
+                56.52,
+                -706.59951
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ],
+            [
+              [
+                3323.84446,
+                56.52,
+                -706.66933
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3425.894174756806,
+            131.50302708712923,
+            -686.4296864863944
+          ],
+          "target": [
+            3348.7234947148895,
+            56.845101804330355,
+            -702.7079639133932
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.9805000000000064,
+          "visitPose": true,
+          "untouched": true
+        },
+        "stop": "santa-maria-cavallers"
+      },
+      "exterior0": {
+        "proof": {
+          "slots": 1,
+          "groups": {
+            "Caserío · cavallers · stone": 1216,
+            "Caserío · cavallers · iron": 744,
+            "Caserío · cavallers · glass": 118
+          },
+          "triangles": 2078,
+          "poses": [
+            [
+              [
+                3326.1434,
+                56.52,
+                -706.59951
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ],
+            [
+              [
+                3323.84446,
+                56.52,
+                -706.66933
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3326.1434,
+            56.52,
+            -706.59951
+          ],
+          "target": [
+            3324.79054,
+            57.52,
+            -708.83161
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 57,
+          "targetLift": 2.6199999999999974,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 3,
+        "above": 2,
+        "triangles": 747356,
+        "colors": 582,
+        "deviation": 35.479,
+        "visualDeltaPixels": 33825
+      },
+      "exterior1": {
+        "proof": {
+          "slots": 1,
+          "groups": {
+            "Caserío · cavallers · stone": 1216,
+            "Caserío · cavallers · iron": 744,
+            "Caserío · cavallers · glass": 118
+          },
+          "triangles": 2078,
+          "poses": [
+            [
+              [
+                3326.1434,
+                56.52,
+                -706.59951
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ],
+            [
+              [
+                3323.84446,
+                56.52,
+                -706.66933
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3323.84446,
+            56.52,
+            -706.66933
+          ],
+          "target": [
+            3324.79054,
+            57.52,
+            -708.83161
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 57,
+          "targetLift": 2.6199999999999974,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 3,
+        "above": 2,
+        "triangles": 799104,
+        "colors": 522,
+        "deviation": 33.075,
+        "visualDeltaPixels": 37961
+      },
+      "ok": true
+    },
+    "sim-base": {
+      "tag": "sim-base",
+      "visita": {
+        "proof": {
+          "slots": 1,
+          "groups": {
+            "Caserío · cavallers · stone": 1204,
+            "Caserío · cavallers · iron": 588,
+            "Caserío · cavallers · glass": 116
+          },
+          "triangles": 1908,
+          "poses": [
+            [
+              [
+                3326.1434,
+                56.52,
+                -706.59951
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ],
+            [
+              [
+                3323.84446,
+                56.52,
+                -706.66933
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3425.894174756806,
+            131.50302708712923,
+            -686.4296864863944
+          ],
+          "target": [
+            3348.7234947148895,
+            56.845101804330355,
+            -702.7079639133932
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.9805000000000064,
+          "visitPose": true,
+          "untouched": true
+        },
+        "stop": "santa-maria-cavallers"
+      },
+      "exterior0": {
+        "proof": {
+          "slots": 1,
+          "groups": {
+            "Caserío · cavallers · stone": 1204,
+            "Caserío · cavallers · iron": 588,
+            "Caserío · cavallers · glass": 116
+          },
+          "triangles": 1908,
+          "poses": [
+            [
+              [
+                3326.1434,
+                56.52,
+                -706.59951
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ],
+            [
+              [
+                3323.84446,
+                56.52,
+                -706.66933
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3326.1434,
+            56.52,
+            -706.59951
+          ],
+          "target": [
+            3324.79054,
+            57.52,
+            -708.83161
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 57,
+          "targetLift": 2.6199999999999974,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 3,
+        "above": 2,
+        "triangles": 1562085,
+        "colors": 509,
+        "deviation": 34.011
+      },
+      "exterior1": {
+        "proof": {
+          "slots": 1,
+          "groups": {
+            "Caserío · cavallers · stone": 1204,
+            "Caserío · cavallers · iron": 588,
+            "Caserío · cavallers · glass": 116
+          },
+          "triangles": 1908,
+          "poses": [
+            [
+              [
+                3326.1434,
+                56.52,
+                -706.59951
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ],
+            [
+              [
+                3323.84446,
+                56.52,
+                -706.66933
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3323.84446,
+            56.52,
+            -706.66933
+          ],
+          "target": [
+            3324.79054,
+            57.52,
+            -708.83161
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 57,
+          "targetLift": 2.6199999999999974,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 3,
+        "above": 2,
+        "triangles": 798934,
+        "colors": 480,
+        "deviation": 32.428
+      },
+      "ok": true
+    },
+    "atlas-test-plano": {
+      "tag": "atlas-test-plano",
+      "ok": true
+    },
+    "atlas-test": {
+      "tag": "atlas-test",
+      "visita": {
+        "proof": {
+          "slots": 1,
+          "groups": {
+            "Caserío · cavallers · stone": 1216,
+            "Caserío · cavallers · iron": 744,
+            "Caserío · cavallers · glass": 118
+          },
+          "triangles": 2078,
+          "poses": [
+            [
+              [
+                3326.1434,
+                56.52,
+                -706.59951
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ],
+            [
+              [
+                3323.84446,
+                56.52,
+                -706.66933
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3425.894174756806,
+            131.50302708712843,
+            -686.4296864863936
+          ],
+          "target": [
+            3348.7234947148895,
+            56.845101804330355,
+            -702.7079639133931
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.9805000000000064,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "stop": "santa-maria-cavallers"
+      },
+      "exterior0": {
+        "proof": {
+          "slots": 1,
+          "groups": {
+            "Caserío · cavallers · stone": 1216,
+            "Caserío · cavallers · iron": 744,
+            "Caserío · cavallers · glass": 118
+          },
+          "triangles": 2078,
+          "poses": [
+            [
+              [
+                3326.1434,
+                56.52,
+                -706.59951
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ],
+            [
+              [
+                3323.84446,
+                56.52,
+                -706.66933
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3326.1434,
+            56.52,
+            -706.59951
+          ],
+          "target": [
+            3324.79054,
+            57.52,
+            -708.83161
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 57,
+          "targetLift": 2.6199999999999974,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 3,
+        "above": 2,
+        "triangles": 1430199,
+        "colors": 1103,
+        "deviation": 35.529,
+        "visualDeltaPixels": 60682
+      },
+      "exterior1": {
+        "proof": {
+          "slots": 1,
+          "groups": {
+            "Caserío · cavallers · stone": 1216,
+            "Caserío · cavallers · iron": 744,
+            "Caserío · cavallers · glass": 118
+          },
+          "triangles": 2078,
+          "poses": [
+            [
+              [
+                3326.1434,
+                56.52,
+                -706.59951
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ],
+            [
+              [
+                3323.84446,
+                56.52,
+                -706.66933
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3323.84446,
+            56.52,
+            -706.66933
+          ],
+          "target": [
+            3324.79054,
+            57.52,
+            -708.83161
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 57,
+          "targetLift": 2.6199999999999974,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 3,
+        "above": 2,
+        "triangles": 797245,
+        "colors": 1020,
+        "deviation": 30.569,
+        "visualDeltaPixels": 69716
+      },
+      "ok": true
+    },
+    "atlas-base": {
+      "tag": "atlas-base",
+      "visita": {
+        "proof": {
+          "slots": 1,
+          "groups": {
+            "Caserío · cavallers · stone": 1204,
+            "Caserío · cavallers · iron": 588,
+            "Caserío · cavallers · glass": 116
+          },
+          "triangles": 1908,
+          "poses": [
+            [
+              [
+                3326.1434,
+                56.52,
+                -706.59951
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ],
+            [
+              [
+                3323.84446,
+                56.52,
+                -706.66933
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3425.894174756806,
+            131.50302708712843,
+            -686.4296864863936
+          ],
+          "target": [
+            3348.7234947148895,
+            56.845101804330355,
+            -702.7079639133931
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.9805000000000064,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "stop": "santa-maria-cavallers"
+      },
+      "exterior0": {
+        "proof": {
+          "slots": 1,
+          "groups": {
+            "Caserío · cavallers · stone": 1204,
+            "Caserío · cavallers · iron": 588,
+            "Caserío · cavallers · glass": 116
+          },
+          "triangles": 1908,
+          "poses": [
+            [
+              [
+                3326.1434,
+                56.52,
+                -706.59951
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ],
+            [
+              [
+                3323.84446,
+                56.52,
+                -706.66933
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3326.1434,
+            56.52,
+            -706.59951
+          ],
+          "target": [
+            3324.79054,
+            57.52,
+            -708.83161
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 57,
+          "targetLift": 2.6199999999999974,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 3,
+        "above": 2,
+        "triangles": 1684296,
+        "colors": 798,
+        "deviation": 36.594
+      },
+      "exterior1": {
+        "proof": {
+          "slots": 1,
+          "groups": {
+            "Caserío · cavallers · stone": 1204,
+            "Caserío · cavallers · iron": 588,
+            "Caserío · cavallers · glass": 116
+          },
+          "triangles": 1908,
+          "poses": [
+            [
+              [
+                3326.1434,
+                56.52,
+                -706.59951
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ],
+            [
+              [
+                3323.84446,
+                56.52,
+                -706.66933
+              ],
+              [
+                3324.79054,
+                57.52,
+                -708.83161
+              ]
+            ]
+          ]
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3323.84446,
+            56.52,
+            -706.66933
+          ],
+          "target": [
+            3324.79054,
+            57.52,
+            -708.83161
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 57,
+          "targetLift": 2.6199999999999974,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 3,
+        "above": 2,
+        "triangles": 2449092,
+        "colors": 757,
+        "deviation": 34.034
+      },
+      "ok": true
+    }
+  }
+}
