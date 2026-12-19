@@ -22,6 +22,14 @@ assert.equal((await inspectAdapter({requestAdapter:async()=>{throw Error('device
 assert.equal(shadowPlan({range:71,quality:2,previousExtent:85}).extent,85);
 assert.equal(shadowPlan({range:85,quality:2,previousExtent:85}).extent,145);
 assert.equal(shadowPlan({range:10,quality:3,maxTextureSize:2048}).size,2048);
+for(const quality of [0,1,2,3]){
+ for(const range of [4,74,1140,7000]){
+  const native=shadowPlan({range,quality,fixedSize:4096,maxTextureSize:2048});
+  assert.equal(native.size,2048);
+  assert.equal(native.texel,native.extent/1024);
+  assert.equal(native.enabled,shadowPlan({range,quality}).enabled);
+ }
+}
 assert.equal(shadowPlan({range:10,quality:3,aboveHorizon:false}).enabled,false);
 assert.equal(shadowPlan({range:6000,quality:3,atlasMode:true}).enabled,false);
 assert.ok(shadowPlan({range:10,quality:3}).texel<shadowPlan({range:800,quality:3}).texel);

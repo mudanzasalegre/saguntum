@@ -6,7 +6,7 @@ import {solarDirection} from './territory-solar.js';
 import {shadowPlan,weatherLightPlan} from './territory-render-policy.js';
 import {realismUniforms} from './territory-realism.js';
 
-export function createAtmosphere(scene,renderer,sea,buildings,network,registration,nativeEnvironment=null) {
+export function createAtmosphere(scene,renderer,sea,buildings,network,registration,nativeEnvironment=null,ultra=false) {
   const ambient=new T.HemisphereLight('#bfd8f1','#827366',1);
   const sun=new T.DirectionalLight('#fff2de',2.2);
   sun.castShadow=true;
@@ -17,7 +17,12 @@ export function createAtmosphere(scene,renderer,sea,buildings,network,registrati
   sun.shadow.autoUpdate=false;
   sun.shadow.intensity=0;
   Object.assign(sun.shadow.camera,{near:2,far:1250});
-  sun.shadow.mapSize.setScalar(nativeEnvironment?128:1024);
+  const maxTextureSize=renderer.backend?.device?.limits.maxTextureDimension2D??renderer.capabilities.maxTextureSize;
+  // r180 retains the first shadow view in native bind groups. Resizing that
+  // texture when a visit comes into range destroys the view still in use.
+  // Keep the maximum supported tier allocated, varying coverage and cadence.
+  const fixedSize=nativeEnvironment?Math.min(maxTextureSize,ultra?4096:2048):0;
+  sun.shadow.mapSize.setScalar(fixedSize||1024);
   // The Atlas lights use its east/south plotting grid. Rotate both vectors into UTM.
   function atlasDirection([x,y,z],out){
     return out.set(registration.a*x+registration.b*z,y,registration.c*x+registration.d*z).normalize();
@@ -27,7 +32,6 @@ export function createAtmosphere(scene,renderer,sea,buildings,network,registrati
   scene.add(ambient,sun,sun.target,rim);
   const horizon=new T.Color(),zenith=new T.Color(),direction=new T.Vector3(),tint=new T.Color();
   const sky=territorySky(renderer,scene,direction,horizon,zenith,nativeEnvironment);
-  const maxTextureSize=renderer.backend?.device?.limits.maxTextureDimension2D??renderer.capabilities.maxTextureSize;
   scene.fog=new T.FogExp2('#ced9df',.000035);
   if(nativeEnvironment)scene.fogNode=nativeEnvironment.atlasDistanceFog(scene,renderer);
   const right=new T.Vector3(),upPlane=new T.Vector3(),worldUp=new T.Vector3(0,1,0);
@@ -73,11 +77,15 @@ export function createAtmosphere(scene,renderer,sea,buildings,network,registrati
   function update(camera,p,range,quality){
     sky.update(camera,quality);
     if(atlasMode)scene.fog.density=T.MathUtils.lerp(.000115,.000022,T.MathUtils.smoothstep(range,350,4900));
-    const plan=shadowPlan({range,quality,atlasMode,aboveHorizon:direction.y>.035,previousExtent:span,maxTextureSize});
+    const plan=shadowPlan({range,quality,atlasMode,aboveHorizon:direction.y>.035,previousExtent:span,maxTextureSize,fixedSize});
     const {enabled,extent,size:desiredSize}=plan;
+    // Prime the native render target before a receiver can sample it, even
+    // from the unshadowed overview. A sampled but never rendered depth map
+    // would otherwise be recreated by its first render-target initialization.
+    const prime=!!nativeEnvironment&&!sun.shadow.map;
     if(shadowEnabled!==enabled){
       shadowEnabled=enabled;invalid=true;
-      sun.shadow.needsUpdate=enabled;
+      sun.shadow.needsUpdate=enabled||prime;
     }
     sun.shadow.intensity=enabled?shadowOpacity:0;
     if(enabled&&sun.shadow.mapSize.x!==desiredSize){
@@ -105,7 +113,7 @@ export function createAtmosphere(scene,renderer,sea,buildings,network,registrati
     if(invalid||snapped.distanceToSquared(sun.target.position)>Math.max(texel,1)**2||
        (enabled&&(population!==lastPopulation||(range<500&&now-lastRefresh>850)))){
       sun.target.position.copy(snapped);sun.position.copy(snapped).addScaledVector(direction,distance);
-      renderer.shadowMap.needsUpdate=enabled;sun.shadow.needsUpdate=enabled;lastPopulation=population;lastRefresh=now;invalid=false;
+      renderer.shadowMap.needsUpdate=enabled||prime;sun.shadow.needsUpdate=enabled||prime;lastPopulation=population;lastRefresh=now;invalid=false;
     }
   }
   return {atlas,setHour,update,refreshWeather(){if(atlasMode)atlas(atlasPreset);else if(lastDate)setHour(lastHour,lastDate);},

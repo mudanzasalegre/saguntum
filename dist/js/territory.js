@@ -750,7 +750,7 @@ export async function openSimulator({atlasMode=false}={}){
   network.streets.add(createGiletFrontage({T,project,heightAt:ground.grade,overlayOpacity:.40}));
   scene.add(createDoctorPalosEnvelopes({T,projectUtm:(x,z)=>({x,z}),heightAt:ground.grade}));
   buildings.group.add(createSantMiquel({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile,pavedStreet:true}));
-  atmosphere=createAtmosphere(scene,renderer,sea,buildings,network,registerFrame(sag,project),native?.environment);
+  atmosphere=createAtmosphere(scene,renderer,sea,buildings,network,registerFrame(sag,project),native?.environment,graphics.ultra);
   canopy=createCanopy(scene,heightAt,heritage);
   const render=native?native.environment.contactRenderer(renderer):contactRenderer(renderer),gpuTimer=createGpuTimer(renderer);
   window.addEventListener('pagehide',e=>{
