@@ -23,7 +23,7 @@ const unique=new Set(),tiles=new Set();
 for(const name of ['puerto','coast','almarda','marjal','palancia']){
   const data=await decodeAtlasPayload(new Response(file(assets+'data/'+name+'-fachadas.bin')));
   const path=assets+'data/'+(name==='puerto'?'port':name)+'-cartography.json';
-  const {buildings}=name==='puerto'?json(path):packed(path+'.gz');
+  const {buildings}=packed(path+'.gz');
   assert.equal(data.schema,2);assert.equal(data.region,name);
   assert.equal(buildings.length,report[name].parts);
   assert.equal(Object.keys(data.parts).length,buildings.length);

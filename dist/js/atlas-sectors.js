@@ -44,7 +44,30 @@ const views=[
   ['sagunto','crist-rei','Carrer del Crist Rei','En el tramo del 39 al 47 se suceden casas bajas. Fíjate en la galería de arcos, las puertas y los desniveles de la calle.',
     [2680.3,-723.5,2.2,-3.3,-6.8,3.1,52]],
   ['sagunto','doctor-palos','Avenida del Doctor Palos','En el número 24, un cuerpo curvo sobresale del frente de piedra. La vista aérea permite seguir los tres planos de su cubierta.',
-    [3081,-988.5,7.4,12,10,8,66]]
+    [3081,-988.5,7.4,12,10,8,66]],
+  ['sagunto','cami-reial','Camí Reial','La calle sigue la curva de la ladera. Mira cómo cambia la anchura de las fachadas entre una bocacalle y la siguiente.',[3574,-747,3.8,-18,-5.24,2.4,64]],
+  ['sagunto','horts','Carrer dels Horts','En la trama que baja hacia el Palancia, los bajos comerciales conviven con portones de garaje y balcones.',[3778,-874.5,4.6,17,3.35,2.6,64]],
+  ['sagunto','valencia','Carrer de València','La vía de entrada desde el sur se estrecha al aproximarse al Raval. Desde arriba se distingue la playa de vías.',[3832,-261.3,4,-10.7,20.2,3.5,60]],
+  ['sagunto','pais-valencia','Avinguda del País Valencià','El eje de la estación tiene dos calzadas. Fíjate en las diferencias entre el frente de viviendas y el lado del ferrocarril.',[4088.3,-631,5.3,7,-20,3.35,57]],
+  ['sagunto','sants-pedra','Sants de la Pedra','Las casas solo ocupan una orilla de la avenida. Al otro lado, el paseo sigue el cauce y conecta con el puente.',[3567,-1019.1,3.9,27,8.8,3.7,61]],
+  ['sagunto','cavallers','Carrer dels Cavallers','Los muros de piedra y los balcones enmarcan la subida por el casco antiguo. Sigue el quiebro del trazado junto a la plaza.',[3286.1,-705.36,2.35,13,0.4,2.28,64]],
+  ['sagunto','palmosa','Avinguda de Palmosa','En la orilla norte del Palancia hay patios más amplios y calles que se abren a parcelas sin edificar.',[3845.7,-1370.4,4.1,27,13.1,5,60]],
+  ['puerto','nou-octubre','Avinguda del Nou d’Octubre','El eje del Puerto atraviesa barrios de distinta altura. Mira los chaflanes y la continuidad de los locales a ras de calle.',[8007.4,1167.2,5,-20.3,-13.1,3,61]],
+  ['puerto','camp-morvedre','Camp de Morvedre','Los cruces del eje comercial se abren a los campos deportivos. Desde arriba se distingue el giro de las manzanas.',[8691.4,1126.3,4.5,19,12,2.95,62]],
+  ['puerto','teodoro-llorente','Teodoro Llorente','La calle enlaza manzanas estrechas y fachadas de ladrillo. Compara los vuelos de las casas bajas con los de los bloques de pisos.',[8474.4,1291.8,4.3,-16.3,-10.2,2.45,64]],
+  ['puerto','alts-forns','Avinguda Alts Forns','Entre las dos calzadas se abre una mediana. Hacia el sur, la silueta del horno se levanta sobre el recinto industrial.',[8509.6,1753,6.65,5,-35,7.9,55],[8518,1785,16,115,-179,196,47]],
+  ['puerto','ojos-negros','Ojos Negros','Entre los grandes portones de las naves y los jardines del otro lado hay espacio para maniobras, aparcamiento y arbolado.',[7895.1,1562.5,4.3,20,11.4,3.5,62]],
+  ['puerto','llibertat','Carrer de la Llibertat','Los portones y las ventanas enrejadas de las casas más bajas se alternan con cuerpos de varias plantas.',[8354.8,1351.9,3.4,14.4,9.3,2.38,64]],
+  ['puerto','mediterrani','Avinguda del Mediterrani','En primera línea, los balcones y las terrazas miran a la playa. Aleja la cámara para seguir la curva del paseo.',[9141,1268.7,6,-21,18.7,4.2,61]],
+  ['puerto','sagasta','Carrer Sagasta','Las casas y los bloques del Fornàs llegan hasta el borde del campo. Desde arriba se ven los patios traseros.',[8741,1021.7,4,-18,-12,3,62]],
+  ['puerto','fornas','Alcalà Galiano y el Fornàs','La rotonda y los parterres de la avenida señalan el paso a las manzanas del Fornàs.',[8391.5,732.5,4.2,23.1,8.7,6.8,58]],
+  ['puerto','america','Carrer d’Amèrica','En el oeste del Puerto, las terrazas de los edificios altos asoman sobre las azoteas de las casas entre medianeras.',[7450,1157.5,4.5,-15.5,-12.1,2.5,63]],
+  ['palancia','assagador','Assagador de la Mar','Un camino estrecho acompaña la duna. A un lado están los jardines privados y al otro, el matorral entre arena y cantos.',[9884.8,-1656.5,2.4,6.8,-22.3,2.4,60],[9884.8,-1656.5,3,-58,54,93,47]],
+  ['almarda','italia','Avinguda d’Itàlia','El eje de Almardà discurre entre terrazas, jardines y tejados de poca altura. Mira por dónde se abren los caminos al mar.',[10006.1,-2761.1,3.2,5.2,-22.1,2.9,61]],
+  ['almarda','corint','Avinguda de Corint','Los chalés dan paso al último cruce antes de la duna. La rotonda permite regresar al interior sin invadir la arena.',[10210.7,-3651,2.75,-31.2,-9.6,3.1,55]],
+  ['almarda','europa','Avinguda d’Europa','La avenida recorre el borde de la marjal. Fíjate en la distinta anchura de las aceras hacia el campo y hacia las casas.',[9860.5,-3775.1,4.3,6.8,-22,3.2,60]],
+  ['almarda','salines','La barca de Corint','La barca de la rotonda marca el desvío desde Europa hacia Les Salines y la playa. En la vista aérea se aprecia el canal junto a la marjal.',[10041.8,-4495.2,2.15,15.2,9.1,2.8,56]],
+  ['almarda','cigne','Carrer del Cigne','Una mediana estrecha divide el paseo de Malvarrosa. Al final de las casas, la calle se reúne en un camino junto al cañar.',[10491.8,-5338.5,3.15,4.8,-22.3,2.6,60]]
 ];
 export const sectors=views.map(([region,id,name,note,near,high])=>{
   const [x,z,h,dx,dz]=near,scale=68/Math.hypot(dx,dz);
