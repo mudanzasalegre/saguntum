@@ -37,4 +37,4 @@ for(const [id,years] of Object.entries(focused)){
  assert.equal(sim.includes('Vistas documentales'),id==='conjunto');
 }
 assert.equal(guide.stops.find(q=>q.id==='pantalan-paseo-cinta').mode,'historical');
-console.log('Cinco recortes ICV atribuidos y un esquema propio; seis instancias de imagen en dos paradas.');
+console.log('Cuatro recortes ICV distintos, cinco apariciones y un esquema propio; seis instancias en dos paradas.');
