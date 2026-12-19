@@ -1,0 +1,23 @@
+{
+  "base": "77e8b7594b589976b3b5facc621721eb8c26ff10",
+  "triangleAddition": 12,
+  "nativeUnchangedMeshes": 90,
+  "workerUnchangedMeshes": 114,
+  "exactAttrsAcross": true,
+  "routePlanCollisionAndDeckUnchanged": true,
+  "addedSolid": 27,
+  "noInterference": 8,
+  "contacts": 2,
+  "bounds": {
+    "min": [
+      16.149999618530273,
+      41.529998779296875,
+      -4.050000190734863
+    ],
+    "max": [
+      16.389999389648438,
+      41.95000076293945,
+      4.050000190734863
+    ]
+  }
+}
