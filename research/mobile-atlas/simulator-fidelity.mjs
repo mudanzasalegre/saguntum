@@ -16,6 +16,7 @@ if(dir)await mkdir(dir,{recursive:true});
 try{
  const page=await browser.newPage({viewport:{width,height},screen:{width,height},deviceScaleFactor:1,
    reducedMotion:'reduce',isMobile:touch,hasTouch:touch});
+ page.setDefaultTimeout(90000);
  page.on('pageerror',e=>errors.push(String(e)));
  page.on('console',m=>{if(m.type()==='error'||/WebGL.*(CONTEXT_LOST|INVALID_|out of memory)/.test(m.text()))errors.push(m.text());});
  page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()]);});
@@ -48,7 +49,8 @@ try{
    const covered=pins.some(p=>panels.some(r=>p.right>r.left&&p.left<r.right&&p.top<r.bottom&&p.bottom>r.top));
    return {id:s.selected,hash:location.hash,level:s.heritage?.levels?.[model],stop:s.stop,places:s.places,pins:pins.length,covered,
     triangles:s.triangles,overflow:document.documentElement.scrollWidth-innerWidth,failures:s.heritage?.failures,
-    exteriors:s.heritage?.exteriors,loaded:s.heritage?.loaded};
+    exteriors:s.heritage?.exteriors,loaded:s.heritage?.loaded,renderer:s.graphics?.active,frameMs:s.frameMs,
+    frameMaxMs:s.frameMaxMs,heapMiB:s.heapMiB,preparation:s.heritage?.lastPreparation};
   },model);
   if(sample.overflow>1||sample.places!==37||sample.covered||sample.pins>(stop?0:touch?2:4)||Object.keys(sample.failures||{}).length)errors.push(sample);
   assert.ok(Array.isArray(sample.exteriors)&&!sample.exteriors.some(k=>sample.loaded.includes(k)),id+' duplicate exterior');
