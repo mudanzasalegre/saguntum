@@ -1,0 +1,46 @@
+[
+  {
+    "view": "/index.html?vista=plano#horno/",
+    "id": "horno-entorno",
+    "pass": true,
+    "photosUnchanged": 3,
+    "archiveLinks": 10,
+    "keepsAuditoriumLink": true,
+    "reachesMemoria": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "view": "/index.html?vista=plano&atlas3d=progresivo#horno/",
+    "id": "horno-entorno",
+    "pass": true,
+    "photosUnchanged": 3,
+    "archiveLinks": 10,
+    "keepsAuditoriumLink": true,
+    "reachesMemoria": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "view": "/index.html?vista=plano#simulador/horno/",
+    "id": "horno-entorno",
+    "pass": true,
+    "photosUnchanged": 3,
+    "archiveLinks": 10,
+    "keepsAuditoriumLink": true,
+    "reachesMemoria": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "view": "/index.html?vista=ligera#horno/",
+    "id": "horno-entorno",
+    "pass": true,
+    "photosUnchanged": 3,
+    "archiveLinks": 10,
+    "keepsAuditoriumLink": true,
+    "reachesMemoria": true,
+    "errors": [],
+    "failed": []
+  }
+]
