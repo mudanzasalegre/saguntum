@@ -1,0 +1,24 @@
+{
+  "atlas-healthy": {
+    "ok": true,
+    "places": 37,
+    "initialFullGuides": [],
+    "checkedStops": [
+      "saladar",
+      "prev",
+      "reload"
+    ],
+    "fullGuidesAfter": []
+  },
+  "sim-healthy": {
+    "ok": true,
+    "places": 37,
+    "initialFullGuides": [],
+    "checkedStops": [
+      "saladar",
+      "prev",
+      "reload"
+    ],
+    "fullGuidesAfter": []
+  }
+}
