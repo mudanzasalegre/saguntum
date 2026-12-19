@@ -1,0 +1,4757 @@
+{
+  "baseline": "8b7723e19406747ec4371e184f8bd0bd7d05d575",
+  "baselineDistTree": "8ad4935d900e179391c014c1601278d762cfc69b",
+  "baselineFilesVerified": 2770,
+  "overlay": {
+    "path": "dist/js/territory-heritage-silhouettes.js",
+    "baseSha256": "8228c744dd00ad6fece3f9b59b71ee09a0e30587d86e734814123c005675fe5e",
+    "candidateSha256": "3173ccfc39da3e00e080157fdbb5603bb8cae5b03b73a6de7e520400aef19497"
+  },
+  "unmodifiedNeighbors": {
+    "assets/data/port-garden.json": "75bcbfeb3fbdea8a8e2d54116ef96bc1b3daa6b3edeba0c9784da7b39c2df91f",
+    "assets/data/port-industrial.json": "8f84d9fc48cde87d14935e05f2f25b85268775f595059ade1c1da12b2e3a01ea",
+    "assets/data/talleres-context.json": "6100214fcb3b21d8fd182b8f728ec71252a8247d0f9842d2687764eeff3fad58",
+    "assets/data/casino-context.json": "da45fe86e7b86124555160342ce0239ba272a022a659a1fd9ac315682983e171",
+    "js/talleres.js": "64e0eab4b142579bee3fcc878f91f79856d8a3ca6ef5e8e0bbde3164ef565a39",
+    "js/casino.js": "ff5af9ef7d5bd7ad2a39feae0fd23ea00cea65fb1fd856d84566a5c601380eea",
+    "js/gerencia.js": "a7a6339d1aa9f427ff9537dc26fb143f51cbbf69296f9ec10bda16de5f2fbd91",
+    "js/horno.js": "370c6ac68eb537f51ab52baa8d175e75d5bb436c05b1f346f0e21aa691e60da2"
+  },
+  "geometryCPU": {
+    "requests": [],
+    "triangles": {
+      "talleres": 272,
+      "casino": 80
+    },
+    "checks": {
+      "talleres": {
+        "coverage": {
+          "cat-8437307YJ3983S_part6-0": {
+            "roofSamples": 754,
+            "footprintSamples": 754,
+            "proportion": 1
+          },
+          "cat-8437307YJ3983S_part7-0": {
+            "roofSamples": 840,
+            "footprintSamples": 840,
+            "proportion": 1
+          },
+          "cat-8437307YJ3983S_part8-0": {
+            "roofSamples": 1317,
+            "footprintSamples": 1317,
+            "proportion": 1
+          },
+          "cat-8437307YJ3983S_part9-0": {
+            "roofSamples": 977,
+            "footprintSamples": 977,
+            "proportion": 1
+          },
+          "cat-8437307YJ3983S_part10-0": {
+            "roofSamples": 1295,
+            "footprintSamples": 1295,
+            "proportion": 1
+          },
+          "cat-8437307YJ3983S_part11-0": {
+            "roofSamples": 1014,
+            "footprintSamples": 1014,
+            "proportion": 1
+          },
+          "cat-8437307YJ3983S_part12-0": {
+            "roofSamples": 738,
+            "footprintSamples": 738,
+            "proportion": 1
+          },
+          "cat-8437307YJ3983S_part13-0": {
+            "roofSamples": 819,
+            "footprintSamples": 819,
+            "proportion": 1
+          }
+        },
+        "skylights": [
+          18.02524834178756,
+          23.010932776484808,
+          23.009993285417664,
+          18.008201111309134
+        ],
+        "documentedBays": 4,
+        "bothCentralHigher": true,
+        "annexCentersUnchanged": true
+      },
+      "casino": {
+        "coverage": {
+          "cat-8338801YJ3983N_part16-0": {
+            "roofSamples": 1836,
+            "footprintSamples": 1855,
+            "proportion": 0.9897574123989218
+          },
+          "cat-8338801YJ3983N_part35-0": {
+            "roofSamples": 2885,
+            "footprintSamples": 2894,
+            "proportion": 0.9968901174844506
+          }
+        },
+        "quadriRoofSlopes": [
+          {
+            "near": 16.34695878511036,
+            "top": 16.981619192656268,
+            "away": 16.205098714471106
+          },
+          {
+            "near": 16.31874341404165,
+            "top": 17.039352434673475,
+            "away": 16.301553883584447
+          },
+          {
+            "near": 16.321813061229008,
+            "top": 17.033745264844654,
+            "away": 16.299642847521014
+          },
+          {
+            "near": 16.328045729673747,
+            "top": 17.01655844137727,
+            "away": 16.26527064089659
+          }
+        ],
+        "courtClearRays": 830,
+        "roofGlassPresent": false
+      }
+    },
+    "legacy": {
+      "horno": {
+        "n": 2,
+        "sha256": "5789ed57d5a46b583605fa4950701167b24d2ee46c75d8868d29b89c4fedaf0a",
+        "rings": 1
+      },
+      "pantalan": {
+        "n": 1,
+        "sha256": "c2dc8364c4ff4b8b0dce2606d80d457798ed2ad2318cab989ff4d8a45fb06ae0",
+        "rings": 72
+      },
+      "castle": {
+        "n": 1,
+        "sha256": "61f3894698ef3fa494193b3b76aaa94feb57983f4a3c71bea86d79772fd52260",
+        "rings": 1111
+      },
+      "begona": {
+        "n": 1,
+        "sha256": "545ab562a87554a4c9c707a020930e93afa6be7ac9155330f8daf42097a6a948",
+        "rings": 1
+      },
+      "museo-industrial": {
+        "n": 1,
+        "sha256": "3edce611129bd66c566bf8c87d489a30ccf4f177fd9ba078fb557323fdf0f8e4",
+        "rings": 1
+      },
+      "grau-vell": {
+        "n": 1,
+        "sha256": "7bb03a98644558b3a1fe650bdcc02538f51c58ea152ed9fab87e1d6924072ad7",
+        "rings": 4
+      },
+      "economato": {
+        "n": 1,
+        "sha256": "465266f180198d7da973e6dadebc6d38377ab5a8db4e3619a2ee518755792e92",
+        "rings": 1
+      },
+      "sanatorio": {
+        "n": 1,
+        "sha256": "896dd1b6468c6367e27c9a8b7016b5ee998aa6b45f1b5c089f045508e11620e1",
+        "rings": 4
+      }
+    },
+    "visualBytes": 6103,
+    "visualGzipBytes": 1894,
+    "control": {
+      "sameWalkSamples": 5632,
+      "visualIDsOnly": [
+        "cat-8338801YJ3983N_part16-0",
+        "cat-8338801YJ3983N_part35-0",
+        "cat-8437307YJ3983S_part10-0",
+        "cat-8437307YJ3983S_part11-0",
+        "cat-8437307YJ3983S_part12-0",
+        "cat-8437307YJ3983S_part13-0",
+        "cat-8437307YJ3983S_part6-0",
+        "cat-8437307YJ3983S_part7-0",
+        "cat-8437307YJ3983S_part8-0",
+        "cat-8437307YJ3983S_part9-0"
+      ],
+      "formerSilhouettesIdentical": true
+    }
+  },
+  "webKit": {
+    "renderer": "WebGL2",
+    "viewportCSS": [
+      375,
+      664
+    ],
+    "pixelRatio": 3,
+    "checksWebGL": 20,
+    "checksPlan": 4,
+    "jsErrors": 0,
+    "httpErrors": 0,
+    "switchSamples": 94,
+    "fixturePhysicalSafari": false,
+    "rows": [
+      {
+        "id": "atlas-home-base",
+        "pose": {
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 0,
+          "js/casino.js": 0,
+          "js/talleres-context.js": 0,
+          "js/talleres.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-home-base-inicio.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 5859,
+            "sdCrop": 70.59,
+            "luminanceSpanCrop": 152,
+            "captureObservedAtMs": 4501,
+            "sha256": "e28e3002618288bc7b9480b7f2429347f8772a9ba19b7fb4cb9418a6360c5bc5"
+          }
+        }
+      },
+      {
+        "id": "atlas-home-prototype",
+        "pose": {
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "talleres",
+            "casino"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 0,
+          "js/casino.js": 0,
+          "js/talleres-context.js": 0,
+          "js/talleres.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-home-prototype-inicio.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 5858,
+            "sdCrop": 70.59,
+            "luminanceSpanCrop": 152,
+            "captureObservedAtMs": 3526,
+            "sha256": "a958c5e0a2762c79d7539e40dbae99b784b28d4796bc892cf2638843b06d9fca"
+          }
+        }
+      },
+      {
+        "id": "atlas-talleresFar-base",
+        "pose": {
+          "range": 490,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8445,
+              283,
+              1333.9999999999995
+            ],
+            "target": [
+              8649,
+              12,
+              1687.9999999999995
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 33,
+            "targetLift": 8,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": [
+            "pantalan"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/talleres-context.js",
+            "js/talleres.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/talleres-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 1,
+          "assets/data/theatre-visit.json": 1,
+          "js/casino-context.js": 0,
+          "js/casino.js": 0,
+          "js/talleres-context.js": 1,
+          "js/talleres.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-talleresFar-base-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 6744,
+            "sdCrop": 33.07,
+            "luminanceSpanCrop": 191,
+            "captureObservedAtMs": 5847,
+            "sha256": "335a21af39b48ba21741ebc3d389da9318aed90dcac51d320cc971e8fa16eaaf"
+          }
+        }
+      },
+      {
+        "id": "atlas-talleresFar-prototype",
+        "pose": {
+          "range": 490,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8445,
+              283,
+              1333.9999999999995
+            ],
+            "target": [
+              8649,
+              12,
+              1687.9999999999995
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 33,
+            "targetLift": 8,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "talleres",
+            "casino"
+          ],
+          "loaded": [
+            "pantalan"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/talleres-context.js",
+            "js/talleres.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/talleres-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 1,
+          "assets/data/theatre-visit.json": 1,
+          "js/casino-context.js": 0,
+          "js/casino.js": 0,
+          "js/talleres-context.js": 1,
+          "js/talleres.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-talleresFar-prototype-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 5082,
+            "sdCrop": 26.66,
+            "luminanceSpanCrop": 165,
+            "captureObservedAtMs": 5240,
+            "sha256": "d9d077d02cdd0e4e1df360d8765025a32480e70612d293ab38a5fc3a5eb12e42"
+          }
+        }
+      },
+      {
+        "id": "atlas-casinoFar-base",
+        "pose": {
+          "range": 384,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8246,
+              270,
+              1088
+            ],
+            "target": [
+              8269,
+              14.159999999999997,
+              1374
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 23,
+            "targetLift": 8,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 1,
+          "js/casino.js": 1,
+          "js/talleres-context.js": 0,
+          "js/talleres.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-casinoFar-base-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 13490,
+            "sdCrop": 46.98,
+            "luminanceSpanCrop": 228,
+            "captureObservedAtMs": 4729,
+            "sha256": "20ecf3034184f5bbc851dd0f33352dd7824514ea26927fcb3a9f08300f4ecaed"
+          }
+        }
+      },
+      {
+        "id": "atlas-casinoFar-prototype",
+        "pose": {
+          "range": 384,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8246,
+              270,
+              1088
+            ],
+            "target": [
+              8269,
+              14.159999999999997,
+              1374
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 23,
+            "targetLift": 8,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "talleres",
+            "casino"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 1,
+          "js/casino.js": 1,
+          "js/talleres-context.js": 0,
+          "js/talleres.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "atlas-casinoFar-prototype-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 12291,
+            "sdCrop": 45.1,
+            "luminanceSpanCrop": 228,
+            "captureObservedAtMs": 4678,
+            "sha256": "d40740fc615814a8f4338009345b1571ab2410f908e82ba84dc65ad572c951f6"
+          }
+        }
+      },
+      {
+        "id": "atlas-talleresNear-base",
+        "pose": {
+          "range": 129,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8557,
+              98,
+              1657.9999999999995
+            ],
+            "target": [
+              8649,
+              12,
+              1687.9999999999995
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 62,
+            "targetLift": 8,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "casino-patio",
+          "place": "casino",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": [
+            "casino"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/casino-context.js",
+            "js/casino.js",
+            "js/talleres-context.js",
+            "js/talleres.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/talleres-visit.json",
+            "assets/data/casino-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 1,
+          "js/casino.js": 1,
+          "js/talleres-context.js": 1,
+          "js/talleres.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "atlas-talleresNear-base-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 2739,
+            "sdCrop": 18.06,
+            "luminanceSpanCrop": 166,
+            "captureObservedAtMs": 4814,
+            "sha256": "5ce9663fdf40aaaa0a27bd5c3445c64d18fe8c6ef0d4e0d8e356e95272d9ecaa"
+          }
+        }
+      },
+      {
+        "id": "atlas-talleresNear-prototype",
+        "pose": {
+          "range": 129,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8557,
+              98,
+              1657.9999999999995
+            ],
+            "target": [
+              8649,
+              12,
+              1687.9999999999995
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 62,
+            "targetLift": 8,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "casino-patio",
+          "place": "casino",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "talleres"
+          ],
+          "loaded": [
+            "casino"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/casino-context.js",
+            "js/casino.js",
+            "js/talleres-context.js",
+            "js/talleres.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/talleres-visit.json",
+            "assets/data/casino-visit.json"
+          ]
+        },
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          }
+        ],
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 1,
+          "js/casino.js": 1,
+          "js/talleres-context.js": 1,
+          "js/talleres.js": 1
+        },
+        "transitionSamples": 21,
+        "detail": {
+          "range": 105,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8557.884806440336,
+              65.2,
+              1709.9352482696818
+            ],
+            "target": [
+              8649.949744680805,
+              19.2,
+              1688.9204004741873
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 48.99999999999999,
+            "targetLift": 15.259999998658895,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "talleres-cubiertas",
+          "place": "talleres",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "casino"
+          ],
+          "loaded": [
+            "talleres"
+          ]
+        },
+        "return": {
+          "range": 33,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8359.226011810302,
+              27.540248315535067,
+              1481.4263906699148
+            ],
+            "target": [
+              8386.888945044953,
+              13.140030815135068,
+              1471.4629044574172
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 60.740302,
+            "targetLift": 8.177809716034133,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "casino-patio",
+          "place": "casino",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "talleres"
+          ],
+          "loaded": [
+            "casino"
+          ]
+        },
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "atlas-talleresNear-prototype-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 638,
+            "sdCrop": 16.07,
+            "luminanceSpanCrop": 140,
+            "captureObservedAtMs": 4221,
+            "sha256": "3ed39dd563cdbfddcaa1c8cf9599945adbb5c64474c6baa0d52abf1722af09e5"
+          },
+          "full": {
+            "image": "atlas-talleresNear-prototype-detalle.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 2233,
+            "sdCrop": 19.48,
+            "luminanceSpanCrop": 198,
+            "captureObservedAtMs": 9394,
+            "sha256": "072748f052d27269c3c523f42b51cfaf62fc17a47743ce5a45c4fa5edc106e91"
+          }
+        }
+      },
+      {
+        "id": "atlas-casinoNear-base",
+        "pose": {
+          "range": 111,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8220,
+              93,
+              1314
+            ],
+            "target": [
+              8269,
+              14.000000000000002,
+              1374
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 39,
+            "targetLift": 7.840000000000005,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "talleres-cubiertas",
+          "place": "talleres",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": [
+            "talleres"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/talleres-context.js",
+            "js/talleres.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/talleres-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 1,
+          "js/casino.js": 1,
+          "js/talleres-context.js": 1,
+          "js/talleres.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "atlas-casinoNear-base-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 9917,
+            "sdCrop": 47.42,
+            "luminanceSpanCrop": 214,
+            "captureObservedAtMs": 5873,
+            "sha256": "0c1665bdd354db8f1789a21a18b6436a5d5eb6d23c97a61a423ce2ede6e4550a"
+          }
+        }
+      },
+      {
+        "id": "atlas-casinoNear-prototype",
+        "pose": {
+          "range": 111,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8220,
+              93,
+              1314
+            ],
+            "target": [
+              8269,
+              14.000000000000002,
+              1374
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 39,
+            "targetLift": 7.840000000000005,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "talleres-cubiertas",
+          "place": "talleres",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "casino"
+          ],
+          "loaded": [
+            "talleres"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/talleres-context.js",
+            "js/talleres.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/talleres-visit.json"
+          ]
+        },
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          }
+        ],
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 1,
+          "js/casino.js": 1,
+          "js/talleres-context.js": 1,
+          "js/talleres.js": 1
+        },
+        "transitionSamples": 22,
+        "detail": {
+          "range": 5,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8270.2261492175,
+              10.668542577873737,
+              1379.0535912904975
+            ],
+            "target": [
+              8269.036749954648,
+              10.425142577873736,
+              1374.0411552652406
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 66,
+            "targetLift": 4.694408572078762,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "casino-patio",
+          "place": "casino",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "talleres"
+          ],
+          "loaded": [
+            "casino"
+          ]
+        },
+        "return": {
+          "range": 105,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8557.884806440336,
+              65.2,
+              1709.9352482696818
+            ],
+            "target": [
+              8649.949744680805,
+              19.2,
+              1688.9204004741873
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 48.99999999999999,
+            "targetLift": 15.2,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "stop": "talleres-cubiertas",
+          "place": "talleres",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "casino"
+          ],
+          "loaded": [
+            "talleres"
+          ]
+        },
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "atlas-casinoNear-prototype-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 5678,
+            "sdCrop": 43.39,
+            "luminanceSpanCrop": 214,
+            "captureObservedAtMs": 5389,
+            "sha256": "4adf48c75bd4c3bb51f81418ae71d108a298d2994cff89d08015fa26ab16c82f"
+          },
+          "full": {
+            "image": "atlas-casinoNear-prototype-detalle.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 1487,
+            "sdCrop": 18.62,
+            "luminanceSpanCrop": 143,
+            "captureObservedAtMs": 8601,
+            "sha256": "b633ddcfa287b561e2b14e324e7c92e40d3cab6e542bb7475365146044568bea"
+          }
+        }
+      },
+      {
+        "id": "sim-home-base",
+        "pose": {
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 0,
+          "js/casino.js": 0,
+          "js/talleres-context.js": 0,
+          "js/talleres.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-home-base-inicio.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 3048,
+            "sdCrop": 32.24,
+            "luminanceSpanCrop": 137,
+            "captureObservedAtMs": 3502,
+            "sha256": "3471d10d2332f0162cf06aa7aea8fabc3dc6ecbd8de4d14d5f38bf60441304bf"
+          }
+        }
+      },
+      {
+        "id": "sim-home-prototype",
+        "pose": {
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "talleres",
+            "casino"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 0,
+          "js/casino.js": 0,
+          "js/talleres-context.js": 0,
+          "js/talleres.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-home-prototype-inicio.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 2982,
+            "sdCrop": 32.16,
+            "luminanceSpanCrop": 137,
+            "captureObservedAtMs": 3176,
+            "sha256": "e92d52b5799a2664ffddaf683ebd6ded88bb5c49e3c7b7919f3497354b41b0e1"
+          }
+        }
+      },
+      {
+        "id": "sim-talleresFar-base",
+        "pose": {
+          "range": 490,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8445,
+              283,
+              1333.9999999999995
+            ],
+            "target": [
+              8649,
+              12,
+              1687.9999999999995
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 33,
+            "targetLift": 8,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": [
+            "pantalan"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/talleres-context.js",
+            "js/talleres.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/talleres-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 1,
+          "assets/data/theatre-visit.json": 1,
+          "js/casino-context.js": 0,
+          "js/casino.js": 0,
+          "js/talleres-context.js": 1,
+          "js/talleres.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-talleresFar-base-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 7858,
+            "sdCrop": 26.86,
+            "luminanceSpanCrop": 174,
+            "captureObservedAtMs": 5644,
+            "sha256": "1581673f9d89e30be76bec155e829a709a6b04bad70a6bf04e7f87e8e157a3e6"
+          }
+        }
+      },
+      {
+        "id": "sim-talleresFar-prototype",
+        "pose": {
+          "range": 490,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8445,
+              283,
+              1333.9999999999995
+            ],
+            "target": [
+              8649,
+              12,
+              1687.9999999999995
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 33,
+            "targetLift": 8,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "talleres",
+            "casino"
+          ],
+          "loaded": [
+            "pantalan"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/talleres-context.js",
+            "js/talleres.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/talleres-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 1,
+          "assets/data/theatre-visit.json": 1,
+          "js/casino-context.js": 0,
+          "js/casino.js": 0,
+          "js/talleres-context.js": 1,
+          "js/talleres.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-talleresFar-prototype-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 6369,
+            "sdCrop": 24.22,
+            "luminanceSpanCrop": 168,
+            "captureObservedAtMs": 5550,
+            "sha256": "5203737c34996df5253281563392434ebac924b9e5de19b34da792c4784a69d7"
+          }
+        }
+      },
+      {
+        "id": "sim-casinoFar-base",
+        "pose": {
+          "range": 384,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8246,
+              270,
+              1088
+            ],
+            "target": [
+              8269,
+              14.159999999999997,
+              1374
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 23,
+            "targetLift": 8,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 1,
+          "js/casino.js": 1,
+          "js/talleres-context.js": 0,
+          "js/talleres.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-casinoFar-base-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 12995,
+            "sdCrop": 38.22,
+            "luminanceSpanCrop": 187,
+            "captureObservedAtMs": 5584,
+            "sha256": "125b02a17197104615cb07c1c6b9b849f8a81477090928494ee82d1567c1911c"
+          }
+        }
+      },
+      {
+        "id": "sim-casinoFar-prototype",
+        "pose": {
+          "range": 384,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8246,
+              270,
+              1088
+            ],
+            "target": [
+              8269,
+              14.159999999999997,
+              1374
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 23,
+            "targetLift": 8,
+            "visitPose": false,
+            "untouched": false
+          },
+          "stop": null,
+          "place": null,
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "talleres",
+            "casino"
+          ],
+          "loaded": []
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 1,
+          "js/casino.js": 1,
+          "js/talleres-context.js": 0,
+          "js/talleres.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "world": {
+            "image": "sim-casinoFar-prototype-lejos.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 11778,
+            "sdCrop": 38.36,
+            "luminanceSpanCrop": 187,
+            "captureObservedAtMs": 4887,
+            "sha256": "acf0f7f46f6f2c839743b9e573bf6a20405c6ddebbb28e9907f57f1a969116d9"
+          }
+        }
+      },
+      {
+        "id": "sim-talleresNear-base",
+        "pose": {
+          "range": 129,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8557,
+              98,
+              1657.9999999999995
+            ],
+            "target": [
+              8649,
+              12,
+              1687.9999999999995
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 62,
+            "targetLift": 8,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "casino-patio",
+          "place": "casino",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": [
+            "casino"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/casino-context.js",
+            "js/casino.js",
+            "js/talleres-context.js",
+            "js/talleres.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/talleres-visit.json",
+            "assets/data/casino-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 1,
+          "js/casino.js": 1,
+          "js/talleres-context.js": 1,
+          "js/talleres.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "sim-talleresNear-base-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 3051,
+            "sdCrop": 17.79,
+            "luminanceSpanCrop": 140,
+            "captureObservedAtMs": 5337,
+            "sha256": "022d14546345a3ba09b27a74a6d4b1bfad7b198fb215604423c31e1b4da1b244"
+          }
+        }
+      },
+      {
+        "id": "sim-talleresNear-prototype",
+        "pose": {
+          "range": 129,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8557,
+              98,
+              1657.9999999999995
+            ],
+            "target": [
+              8649,
+              12,
+              1687.9999999999995
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 62,
+            "targetLift": 8,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "casino-patio",
+          "place": "casino",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "talleres"
+          ],
+          "loaded": [
+            "casino"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/casino-context.js",
+            "js/casino.js",
+            "js/talleres-context.js",
+            "js/talleres.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/talleres-visit.json",
+            "assets/data/casino-visit.json"
+          ]
+        },
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          }
+        ],
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 1,
+          "js/casino.js": 1,
+          "js/talleres-context.js": 1,
+          "js/talleres.js": 1
+        },
+        "transitionSamples": 26,
+        "detail": {
+          "range": 105,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8557.884806440336,
+              65.2,
+              1709.9352482696818
+            ],
+            "target": [
+              8649.949744680805,
+              19.2,
+              1688.9204004741873
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 48.99999999999999,
+            "targetLift": 15.259999998658895,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "talleres-cubiertas",
+          "place": "talleres",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "casino"
+          ],
+          "loaded": [
+            "talleres"
+          ]
+        },
+        "return": {
+          "range": 60,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8435.557962456325,
+              42.010497731240804,
+              1569.2278236392835
+            ],
+            "target": [
+              8487.966493673506,
+              15.468491881240805,
+              1555.0180014490827
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 56.22924999999999,
+            "targetLift": 11.225661580821019,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "casino-patio",
+          "place": "casino",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "talleres"
+          ],
+          "loaded": [
+            "casino"
+          ]
+        },
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "sim-talleresNear-prototype-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 659,
+            "sdCrop": 22.88,
+            "luminanceSpanCrop": 117,
+            "captureObservedAtMs": 4753,
+            "sha256": "a5627ef397e805e88361d7d24d30e0c9286da6961c0f661aa4171c032ce8f206"
+          },
+          "full": {
+            "image": "sim-talleresNear-prototype-detalle.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 2190,
+            "sdCrop": 16.32,
+            "luminanceSpanCrop": 161,
+            "captureObservedAtMs": 9948,
+            "sha256": "97fb941cafbcaf40b2cea2ef758e0ed14c78ab94e2828e237f0c36cf7719cce5"
+          }
+        }
+      },
+      {
+        "id": "sim-casinoNear-base",
+        "pose": {
+          "range": 111,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8220,
+              93,
+              1314
+            ],
+            "target": [
+              8269,
+              14.000000000000002,
+              1374
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 39,
+            "targetLift": 7.840000000000005,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "talleres-cubiertas",
+          "place": "talleres",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio"
+          ],
+          "loaded": [
+            "talleres"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/talleres-context.js",
+            "js/talleres.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/talleres-visit.json"
+          ]
+        },
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 1,
+          "js/casino.js": 1,
+          "js/talleres-context.js": 1,
+          "js/talleres.js": 1
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "sim-casinoNear-base-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 11258,
+            "sdCrop": 37.86,
+            "luminanceSpanCrop": 181,
+            "captureObservedAtMs": 6177,
+            "sha256": "016f88b68874fef2d24d99c9094db0e8ec2c3700377706a1a403e1e66f627261"
+          }
+        }
+      },
+      {
+        "id": "sim-casinoNear-prototype",
+        "pose": {
+          "range": 111,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8220,
+              93,
+              1314
+            ],
+            "target": [
+              8269,
+              14.000000000000002,
+              1374
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 39,
+            "targetLift": 7.840000000000005,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "talleres-cubiertas",
+          "place": "talleres",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "casino"
+          ],
+          "loaded": [
+            "talleres"
+          ]
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/talleres-context.js",
+            "js/talleres.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/talleres-visit.json"
+          ]
+        },
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "casino"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres"
+            ],
+            "high": [
+              "casino"
+            ],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "talleres",
+              "casino"
+            ],
+            "high": [],
+            "selected": "talleres"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell",
+              "trinquet-municipal",
+              "alqueria-aigua-fresca",
+              "economato",
+              "sanatorio",
+              "casino"
+            ],
+            "high": [
+              "talleres"
+            ],
+            "selected": "talleres"
+          }
+        ],
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 1,
+          "js/casino.js": 1,
+          "js/talleres-context.js": 1,
+          "js/talleres.js": 1
+        },
+        "transitionSamples": 25,
+        "detail": {
+          "range": 5,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8270.2261492175,
+              10.668542577873737,
+              1379.0535912904975
+            ],
+            "target": [
+              8269.036749954648,
+              10.425142577873736,
+              1374.0411552652406
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 66,
+            "targetLift": 4.694408572078762,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "casino-patio",
+          "place": "casino",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "talleres"
+          ],
+          "loaded": [
+            "casino"
+          ]
+        },
+        "return": {
+          "range": 95,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              8530.677475322886,
+              60.04230569410045,
+              1678.6397993892765
+            ],
+            "target": [
+              8613.922231813616,
+              18.370056435300455,
+              1659.1384917038347
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 50.607893999999995,
+            "targetLift": 14.370056435300455,
+            "visitPose": true,
+            "untouched": true
+          },
+          "stop": "talleres-cubiertas",
+          "place": "talleres",
+          "backend": "webgl2",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell",
+            "trinquet-municipal",
+            "alqueria-aigua-fresca",
+            "economato",
+            "sanatorio",
+            "casino"
+          ],
+          "loaded": [
+            "talleres"
+          ]
+        },
+        "plan": {},
+        "captures": {
+          "nearLOD": {
+            "image": "sim-casinoNear-prototype-retenida.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 6781,
+            "sdCrop": 40.27,
+            "luminanceSpanCrop": 181,
+            "captureObservedAtMs": 6080,
+            "sha256": "5fe57bb46658424a32cbd7904defdf8d075971f4e03a459cdba005886fa2228b"
+          },
+          "full": {
+            "image": "sim-casinoNear-prototype-detalle.png",
+            "width": 1125,
+            "height": 1992,
+            "colorsCrop": 1729,
+            "sdCrop": 24.28,
+            "luminanceSpanCrop": 124,
+            "captureObservedAtMs": 10035,
+            "sha256": "d979e88337498866bb663f52f355fbf6ec6021344014e688f429cb65a4198757"
+          }
+        }
+      },
+      {
+        "id": "atlas-talleresPlan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 0,
+          "js/casino.js": 0,
+          "js/talleres-context.js": 0,
+          "js/talleres.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {
+          "range": null,
+          "view": null,
+          "stop": "talleres-cubiertas",
+          "place": "talleres",
+          "backend": "2d",
+          "lod": [],
+          "loaded": []
+        },
+        "captures": {}
+      },
+      {
+        "id": "atlas-casinoPlan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 0,
+          "js/casino.js": 0,
+          "js/talleres-context.js": 0,
+          "js/talleres.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {
+          "range": null,
+          "view": null,
+          "stop": "casino-patio",
+          "place": "casino",
+          "backend": "2d",
+          "lod": [],
+          "loaded": []
+        },
+        "captures": {}
+      },
+      {
+        "id": "sim-talleresPlan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 0,
+          "js/casino.js": 0,
+          "js/talleres-context.js": 0,
+          "js/talleres.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {
+          "range": null,
+          "view": null,
+          "stop": "talleres-cubiertas",
+          "place": "talleres",
+          "backend": "2d",
+          "lod": [],
+          "loaded": []
+        },
+        "captures": {}
+      },
+      {
+        "id": "sim-casinoPlan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "trace": null,
+        "requests": {
+          "assets/data/castle-visit.json": 0,
+          "assets/data/theatre-plan.json": 0,
+          "assets/data/theatre-visit.json": 0,
+          "js/casino-context.js": 0,
+          "js/casino.js": 0,
+          "js/talleres-context.js": 0,
+          "js/talleres.js": 0
+        },
+        "transitionSamples": 0,
+        "detail": {},
+        "return": {},
+        "plan": {
+          "range": null,
+          "view": null,
+          "stop": "casino-patio",
+          "place": "casino",
+          "backend": "2d",
+          "lod": [],
+          "loaded": []
+        },
+        "captures": {}
+      }
+    ]
+  }
+}

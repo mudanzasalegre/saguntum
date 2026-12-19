@@ -872,6 +872,104 @@ function sanatorioMassing(env,place,record){
  return g.mesh();
 }
 
+// The remaining large factory hall (not its parcel) and the Casino's tiled
+// enclosure (not the Ciudad Jardín). All masks are visual IDs, never access.
+const talleresIds=Array.from({length:8},(_,n)=>'cat-8437307YJ3983S_part'+(n+6)+'-0');
+const casinoIds=[16,35].map(n=>'cat-8338801YJ3983N_part'+n+'-0');
+const factoryEnds=[
+ [[-39.1,-61.92],[-24.54,-61.70],[-.47,-61.37],[23.28,-60.98],[37.49,-60.79]],
+ [[-40.62,58.63],[-26.10,58.76],[-2.26,59.10],[21.67,59.39],[36.10,59.57]]
+];
+function talleresFootprints(record){
+ return record?.catastroBuildingIds?.length===1&&record.catastroBuildingIds[0]==='8437307YJ3983S'&&
+  record.osmBuildingIds?.includes('154001633')&&record.footprint?.length>=10?[record.footprint]:null;
+}
+function factoryMassing(env,place,record){
+ const {THREE:T,atlasProject,registerFrame,project,heightAt}=env;
+ const {at}=localFrame(place,record.coordinate,Math.PI/3,atlasProject,registerFrame,project),g=batch(T,at);
+ const center=at(0,0),base=heightAt(center.x,center.z),halls=[10.25,14.1,14.1,10.25];
+ const floor=Math.min(base,...factoryEnds.flat().map(q=>{const p=at(...q);return heightAt(p.x,p.z);}))-.18,
+  stone=0xb3ab96,brick=0xa57058,roof=0x9ca29a,shade=0x576461;
+ const mixes=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],p=([x,z],y)=>[x,y,z];
+ for(const [i,wallY] of halls.entries()){
+  const high=i===1||i===2,rise=high?3.8:2.7;
+  const [a,b]=factoryEnds[0].slice(i,i+2),[c,d]=factoryEnds[1].slice(i,i+2);
+  const xw=(Math.hypot(a[0]-b[0],a[1]-b[1])+Math.hypot(c[0]-d[0],c[1]-d[1]))/2;
+  const step=(high?4.0:2.8)/2/xw,cl=.5-step,cr=.5+step,near=.026,far=.974;
+  const at=(u,v)=>mixes(mixes(a,b,u),mixes(c,d,u),v),profile=u=>base+wallY+rise*(1-2*Math.abs(u-.5));
+  const M=u=>base+wallY+rise+1.22-(.52/step)*Math.abs(u-.5);
+  const plane=(u,v,h)=>p(at(u,v),h),surface=(l,r,s,t,y,tone)=>
+   g.quad(plane(l,s,y(l)),plane(r,s,y(r)),plane(r,t,y(r)),plane(l,t,y(l)),tone);
+  // One connected shell. The monitors occupy only the central strip of
+  // each bay; no extra polygon over the roof and no interior mesh.
+  for(const [l,r] of [[0,cl],[cr,1]])surface(l,r,0,1,profile,roof);
+  for(const [s,t] of [[0,near],[far,1]])for(const [l,r] of [[cl,.5],[.5,cr]])surface(l,r,s,t,profile,roof);
+  for(const [l,r] of [[cl,.5],[.5,cr]])surface(l,r,near,far,M,roof);
+  for(const side of [cl,cr])g.quad(plane(side,near,profile(side)),plane(side,far,profile(side)),plane(side,far,M(side)),plane(side,near,M(side)),shade);
+  for(const v of [near,far])for(const [l,r] of [[cl,.5],[.5,cr]])
+   g.quad(plane(l,v,profile(l)),plane(r,v,profile(r)),plane(r,v,M(r)),plane(l,v,M(l)),shade);
+  for(const v of [0,1]){
+   const yA=at(0,v),yB=at(1,v);
+   // Masonry and two pitched edges; there is no painted width of the adjacent silo.
+   g.quad(p(yA,floor),p(yB,floor),p(yB,base+wallY),p(yA,base+wallY),stone);
+   g.tri(p(yA,base+wallY),p(yB,base+wallY),plane(.5,v,profile(.5)),brick);
+   // Broad recess markers read at overview distance; no opening is added.
+   const count=high?3:1;
+   for(let j=0;j<count;j++){
+    const u=(j+1)/(count+1),du=1.5/xw,W=(v===0?-.00065:1.00065);
+    const bot=base+wallY-4.1,spring=bot+2.2;
+    g.quad(plane(u-du,W,bot),plane(u+du,W,bot),plane(u+du,W,spring),plane(u-du,W,spring),shade);
+    for(let k=0;k<6;k++){
+     const a=k*Math.PI/6,b=(k+1)*Math.PI/6;
+     g.tri(plane(u,W,spring),plane(u+du*Math.cos(a),W,spring+1.50*Math.sin(a)),plane(u+du*Math.cos(b),W,spring+1.50*Math.sin(b)),shade);
+    }
+   }
+  }
+  if(i===0||i===3){
+   const u=i===0?0:1;
+   g.quad(plane(u,0,floor),plane(u,1,floor),plane(u,1,profile(u)),plane(u,0,profile(u)),stone);
+  }
+  if(i<3&&wallY!==halls[i+1]){
+   const y0=base+Math.min(wallY,halls[i+1]),y1=base+Math.max(wallY,halls[i+1]);
+   g.quad(plane(1,0,y0),plane(1,1,y0),plane(1,1,y1),plane(1,0,y1),stone);
+  }
+ }
+ return g.mesh();
+}
+function casinoFootprints(record){
+ const ring=record?.footprint,court=record?.courtyard,roof=record?.structures?.[0]?.roofComponents?.[0];
+ return record?.catastroBuildingIds?.length===1&&record.catastroBuildingIds[0]==='8338801YJ3983N'&&
+  ring?.length===10&&court?.length===5&&roof?.length===4?[ring]:null;
+}
+function casinoMassing(env,place,record){
+ const {THREE:T,atlasProject,registerFrame,project,heightAt}=env;
+ const f=registerFrame(place,project),at=f.world,g=batch(T,at),world=ll=>{const p=atlasProject(...ll);return [p.x,p.z];};
+ const body=open(record.footprint).map(world),outline=record.structures[0].roofComponents[0].map(world),
+  courtRaw=open(record.courtyard).map(world),court=outline.map(q=>[...courtRaw].sort((a,b)=>Math.hypot(a[0]-q[0],a[1]-q[1])-Math.hypot(b[0]-q[0],b[1]-q[1]))[0]);
+ const h=([x,z])=>{const p=at(x,z);return heightAt(p.x,p.z);},base=body.reduce((n,p)=>n+h(p)/body.length,0);
+ const roof=base+1.15+8.70+.11,ridge=roof+1.31,stone=0xb4a38c,wall=0xd4c0a3,tile=0xa77961,trim=0xdec9a8;
+ const p=([x,z],y)=>[x,y,z],ridges=outline.map((p,i)=>[(p[0]+court[i][0])/2,(p[1]+court[i][1])/2]);
+ // Four roof wings have independent slopes to the exterior and patio.
+ // The replacement glass shown in the construction project is not modelled.
+ for(let i=0;i<4;i++){
+  const n=(i+1)%4,O=outline[i],Q=outline[n],R=ridges[i],S=ridges[n],I=court[i],J=court[n];
+  g.quad(p(O,roof),p(Q,roof),p(S,ridge),p(R,ridge),tile);
+  g.quad(p(R,ridge),p(S,ridge),p(J,roof),p(I,roof),tile);
+  g.quad(p(I,base-.17),p(J,base-.17),p(J,roof),p(I,roof),stone);
+ }
+ body.forEach((a,i)=>{
+  const b=body[(i+1)%body.length],annex=i<3;
+  const bottom=Math.min(base-.17,h(a)-.12,h(b)-.12),high=roof-(annex?.4:0);
+  g.quad(p(a,bottom),p(b,bottom),p(b,base+1.05),p(a,base+1.05),stone);
+  g.quad(p(a,base+1.05),p(b,base+1.05),p(b,high-.21),p(a,high-.21),wall);
+  g.quad(p(a,high-.21),p(b,high-.21),p(b,high),p(a,high),trim);
+ });
+ // Only the strip identified by part16, not the terrace or outdoor stair.
+ const [a,b,c,d]=body;
+ g.quad(p(a,roof-.18),p(b,roof-.40),p(c,roof-.40),p(d,roof-.18),tile);
+ return g.mesh();
+}
+
 // Central registry: keys are resident-model IDs, not separate visit IDs.
 const catalogue=[
  {key:'plaza-mayor',source:'santa-maria',make:church,
@@ -902,7 +1000,9 @@ const catalogue=[
  {key:'alqueria-aigua-fresca',make:northMassing,footprints:r=>onlyNorthPart(r,'osm-733424509','flat'),
   visualIds:['osm-733424509']},
  {key:'economato',make:economatoMassing,footprints:r=>workerParts(r,'economato')?.map(p=>p.footprint),visualIds:workerCore.economato},
- {key:'sanatorio',make:sanatorioMassing,footprints:r=>workerParts(r,'sanatorio')?.map(p=>p.footprint),visualIds:workerCore.sanatorio}
+ {key:'sanatorio',make:sanatorioMassing,footprints:r=>workerParts(r,'sanatorio')?.map(p=>p.footprint),visualIds:workerCore.sanatorio},
+ {key:'talleres',make:factoryMassing,footprints:talleresFootprints,visualIds:talleresIds},
+ {key:'casino',make:casinoMassing,footprints:casinoFootprints,visualIds:casinoIds}
 ];
 export function addCoreSilhouettes(groups,env){
  const {places,records,area,project,maskRing}=env,byId=new Map(places.map(p=>[p.id,p]));
