@@ -120,6 +120,18 @@
       "gzipSha256": "c519a6d5bb2e03fea88d39f20af8c0db737062ef9c1320bb313eecb7278e4ce5",
       "sha256": "efa543ceaf9c37624e6ca25cafc89393b8d7682e27ab72f9099d769903f7aa6b"
     },
+    "port-cartography": {
+      "bytes": 10332983,
+      "gzipBytes": 1150710,
+      "gzipSha256": "5fe5338fb3409245fd9779028cae1dfa73a6d9357acd6515418dd37ab304ed76",
+      "sha256": "da82e6776616f733bfc0617abaae8333e74d5df1f57050150c75b8f1b1c75efd"
+    },
+    "port-elevation": {
+      "bytes": 2222008,
+      "gzipBytes": 167198,
+      "gzipSha256": "3599757ac53240b947b3c5e9b401179e934676e5691b9633af594dcb526fa8a3",
+      "sha256": "0444001c6f0ca1d2d723768b90cb997fbcab59eb975f14f45a1742e80893e347"
+    },
     "sanatorio-context": {
       "bytes": 1848037,
       "gzipBytes": 333205,

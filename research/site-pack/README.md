@@ -4,7 +4,7 @@ El árbol de GitHub, el commit del repositorio de servicio de Sites, la versión
 
 ## Datos íntegros, mismo origen
 
-Se sirven como `.json.gz` los 24 documentos internos de [documents.json](documents.json). Los demás mantienen su ruta habitual. Los archivos principales de cartografía y relieve de Sagunto y el Puerto continúan en JSON. La lista conserva las mismas claves lógicas y registra tamaño y SHA256 de cada original y de su versión comprimida.
+Se sirven como `.json.gz` los 26 documentos internos de [documents.json](documents.json). Los demás mantienen su ruta habitual. Sagunto conserva los dos archivos principales en JSON. En el Puerto, `port-cartography` y `port-elevation` se leen a través de `readAtlasDocument` y ocupan 1.317.908 bytes entre ambos, con un ahorro de 11.237.083 bytes. Esta comparación mide archivos empaquetados. La transferencia en la red depende también de la compresión HTTP. La lista conserva las mismas claves lógicas y registra tamaño y SHA256 de cada original y de su versión comprimida.
 
 Los planos de Barrio Obrero y Sanatorio conservan sus 1.335.886 y 549.988 bytes originales al descomprimirlos. En la revisión del norte se añadieron los planos de Begoña, Economato, Museo Industrial y Talleres y los entornos de Begoña y Economato. Estas seis capas liberan otros 1.181.824 bytes. Para leerlas desde la aplicación usa `readAtlasDocument` con su nombre lógico. Una integración externa que pida una ruta física antigua tendrá que consultar el manifiesto.
 
