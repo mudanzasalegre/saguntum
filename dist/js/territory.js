@@ -41,6 +41,60 @@ const mobile=matchMedia('(max-width:760px), (pointer:coarse)').matches;
 const regions={sagunto:'Sagunto histórico',puerto:'Puerto de Sagunto',coast:'Grau Vell y litoral',palancia:'Río Palancia',marjal:'Marjal dels Moros',almarda:'Dunas de Almardà'};
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const simulatorSessionKey='saguntum-territorial-visit';
+// Must match the generated visit-related-v1.json; the generator's check pins both.
+const TERRITORY_RELATED_SHA256='f0a8fbffa98905a7d0b5d182bccdea296eca58985fc5d3850b84e0757b7001d5';
+
+// Runtime-only projection for "Continuar en otro lugar". Full visit guides
+// and their public files remain independent inputs to the authored models.
+const companions=['juderia','berenguer','sangre','salvador','museo','portic','domus','circo','forum-plaza','necropolis','calvario'];
+const sha256=/^[0-9a-f]{64}$/;
+async function requestTerritoryRelated(revision,{fetcher=globalThis.fetch,subtle=globalThis.crypto?.subtle}={}){
+ if(!sha256.test(revision)||!subtle)return null;
+ try{
+  const url=new URL('../assets/territory/visit-related-v1.json',import.meta.url);
+  url.searchParams.set('rev',revision);
+  const response=await fetcher(url);
+  if(!response.ok)return null;
+  const bytes=await response.arrayBuffer();
+  if(!bytes.byteLength||bytes.byteLength>32768)return null;
+  const hash=await subtle.digest('SHA-256',bytes);
+  const hex=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+  if(hex!==revision)return null;
+  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+ }catch{return null;}
+}
+function projectLinks(index,places,guides){
+ if(index?.version!==1||!index.related||Object.keys(index.related).length!==companions.length)return null;
+ const stops=new Map(places.map(p=>[p.id,new Set((p.guide??guides[p.id])?.stops?.map(s=>s.id)||[])]));
+ const map=new Map();
+ for(const id of companions){
+  if(!Object.hasOwn(index.related,id))return null;
+  const rows=index.related[id];
+  if(!rows||Array.isArray(rows)||typeof rows!=='object'||!Object.keys(rows).length)return null;
+  for(const [stop,links] of Object.entries(rows)){
+   if(!stops.get(id)?.has(stop)||map.has(stop)||!Array.isArray(links)||!links.length)return null;
+   const targets=new Set();
+   for(const link of links){
+    if(!stops.get(link?.place)?.has(link.stop)||typeof link.label!=='string'||!link.label.trim()||
+       (link.note!==undefined&&typeof link.note!=='string'))return null;
+    const target=link.place+'/'+link.stop;
+    if(targets.has(target))return null;
+    targets.add(target);
+   }
+   // This is intentionally keyed by stop ID. Diana reads two Berenguer links.
+   map.set(stop,{relatedPlaces:links});
+  }
+ }
+ return map;
+}
+async function territoryRelatedByStop(index,places,guides,loadDocument){
+ const projected=projectLinks(index,places,guides);
+ if(projected)return projected;
+ // Preserve the deployment fallback and its isolated failures.
+ const documents=await Promise.all(companions.map(id=>loadDocument(id+'-visit').catch(()=>null)));
+ return new Map(documents.flatMap(g=>(g?.stops||[]).filter(s=>Array.isArray(s.relatedPlaces)).map(s=>[s.id,s])));
+}
+
 function imageAt(url){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=url;});}
 export async function openSimulator({atlasMode=false}={}){
   const sessionKey=atlasMode?'saguntum-atlas-compatible-visit':simulatorSessionKey;
@@ -53,7 +107,7 @@ export async function openSimulator({atlasMode=false}={}){
   if(!atlasMode)document.querySelector('.sim-atlas').href=atlasLink(location.href,'auto','#atlas');
   if(atlasMode)attachAtlasDiagnostic($('settings'));
   function updateAtlasLinks(){if(atlasMode){detailedLink.href=wantsPlan()?detailedPlanLink(location.href):atlasLink(location.href,'auto');detailedLink.textContent=wantsPlan()?'Atlas en plano':'Atlas completo';simulatorLink.href=compatibilityUrl(location.href);}}
-  const companionGuides=Promise.all(['juderia','berenguer','sangre','salvador','museo','portic','domus','circo','forum-plaza','necropolis','calvario'].map(id=>documentData(id+'-visit').catch(()=>null)));
+  const relatedIndex=requestTerritoryRelated(TERRITORY_RELATED_SHA256);
   const [world,index,mapImage,inventory,frames,guides]=await Promise.all([resource(territoryBase+'world.json'),resource(networkBase+'index.json'),imageAt(territoryBase+'map.jpg'),loadHeritageCatalog(project),resource(territoryBase+'atlas-frames.json').catch(()=>({})),resource(territoryBase+'visit-stops.json')]);
   const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
   const editorialGuides=new Map(),readyEditorialGuides=new Map();
@@ -66,7 +120,7 @@ export async function openSimulator({atlasMode=false}={}){
     return editorialGuides.get(place);
   }
   let theatreGuideData=null,cachedArchive=false;
-  const relatedByStop=new Map((await companionGuides).flatMap(g=>(g?.stops||[]).filter(s=>Array.isArray(s.relatedPlaces)).map(s=>[s.id,s])));
+  const relatedByStop=await territoryRelatedByStop(await relatedIndex,places,guides,documentData);
   for(const p of places){
     p.guide??=guides[p.id];
     for(const [i,s] of (p.guide?.stops||[]).entries())Object.assign(s,project(...s.coordinate),{number:i+1});

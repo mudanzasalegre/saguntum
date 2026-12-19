@@ -6,7 +6,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {gzipSync} from 'node:zlib';
 import {parseArgs} from 'node:util';
-const {values:args}=parseArgs({options:{dist:{type:'string',default:'dist'},out:{type:'string'}}});
+const {values:args}=parseArgs({options:{dist:{type:'string',default:'dist'},out:{type:'string'},'check-related':{type:'boolean'}}});
 const root=resolve(args.dist);
 const raw=new Map();
 const source=(family,name)=>{
@@ -103,6 +103,15 @@ for(const id of companions){
 }
 const index={version:1,anchors,stops:strictStops};
 const links={version:1,related};
+if(args['check-related']){
+  const expected=Buffer.from(JSON.stringify(links)+'\n');
+  const version=createHash('sha256').update(expected).digest('hex');
+  assert.deepEqual(readFileSync(join(root,'assets/territory/visit-related-v1.json')),expected,'Regenerate the related index');
+  const source=readFileSync(join(root,'js/territory.js'),'utf8');
+  const contract=[...source.matchAll(/const TERRITORY_RELATED_SHA256='([0-9a-f]{64})';/g)];
+  assert.equal(contract.length,1,'Missing or ambiguous related-index revision');
+  assert.equal(contract[0][1],version,'Update territory.js to the exact generated revision');
+}
 const listing=[...raw].map(([path,buffer])=>{
   const hash=createHash('sha256').update(buffer).digest('hex');
   return {path,bytes:buffer.length,gzipBytes:gzipSync(buffer,{level:9}).length,sha256:hash};
