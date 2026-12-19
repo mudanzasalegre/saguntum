@@ -5,10 +5,33 @@ import {gunzipSync} from 'node:zlib';
 import {registerThreeTestLoader} from './three-test-loader.mjs';
 
 registerThreeTestLoader();
-const {saguntoPart,detailsOnEdge,drawSaguntoRoof}=await import('../dist/js/sagunto-fachadas.js');
+const {saguntoPart,detailsOnEdge,drawSaguntoRoof,saguntoJoineryTexture}=await import('../dist/js/sagunto-fachadas.js');
 const dir=new URL('../dist/assets/data/',import.meta.url),read=n=>fs.readFileSync(new URL(n,dir));
 const fabric=JSON.parse(gunzipSync(read('sagunto-fachadas.bin')));
 const inventory=JSON.parse(read('cartography.json')),buildings=new Map(inventory.buildings.map(b=>[b.id,b]));
+
+test('a late joinery sheet replaces immutable GPU storage and respects an unloaded city',()=>{
+ let image;
+ globalThis.document={createElement:()=>({getContext:()=>({fillRect(){}})})};
+ globalThis.Image=class {constructor(){image=this;}};
+ try{
+  for(const compact of [false,true]){
+   globalThis.matchMedia=()=>({matches:compact});
+   const tex=saguntoJoineryTexture(),freed=[];
+   tex.addEventListener('dispose',()=>freed.push([tex.image.width,tex.image.height]));
+   assert(image.src.endsWith(compact?'joinery-compact.webp':'joinery.webp'));
+   image.width=compact?768:1536;image.height=compact?1024:2048;
+   image.onload();
+   assert.deepEqual(freed,[[192,256]]);
+   assert.equal(tex.image,image);
+   const stale=saguntoJoineryTexture(),initial=stale.image;
+   stale.dispose();image.onload?.();
+   assert.equal(stale.image,initial);
+  }
+ }finally{
+  delete globalThis.document;delete globalThis.Image;delete globalThis.matchMedia;
+ }
+});
 
 test('frontage spans and candidate portals register on the exterior ring of their cadastral part',()=>{
  let entries=0,roofs=0;

@@ -79,8 +79,18 @@ export function saguntoJoineryTexture(){
  const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
  const compact=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;
  if(typeof Image!=='undefined'){
-  const img=new Image();let disposed=false;tex.addEventListener('dispose',()=>{disposed=true;});
-  img.onload=()=>{if(!disposed){tex.image=img;tex.needsUpdate=true;}};
+  // Loading can finish after the fallback canvas has already been drawn.
+  // WebGL2 storage is immutable. Release the 192 × 256 allocation first
+  // so Three.js will allocate the real sheet at its native dimensions.
+  const img=new Image();
+  const cancel=()=>{img.onload=null;};
+  tex.addEventListener('dispose',cancel);
+  img.onload=()=>{
+   tex.removeEventListener('dispose',cancel);
+   tex.dispose();
+   tex.image=img;
+   tex.needsUpdate=true;
+  };
   img.src=new URL('../assets/materials/architecture/joinery'+(compact?'-compact':'')+'.webp',import.meta.url).href;
  }
  return tex;
