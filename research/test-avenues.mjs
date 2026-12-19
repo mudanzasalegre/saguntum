@@ -1,0 +1,113 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {setTimeout as tick} from 'node:timers/promises';
+import {registerThreeTestLoader} from './three-test-loader.mjs';
+import {avenueGrade,drawAvenueTile} from '../dist/js/avenue-surface.js';
+registerThreeTestLoader();
+const T=await import('three');
+const {avenues}=await import('../dist/js/avenue-stream.js');
+const {profiles}=await import('../dist/js/avenue-models.js');
+const report=JSON.parse(readFileSync(new URL('./regional-buildings/avenues.json',import.meta.url)));
+const plan=id=>readFileSync(new URL('../dist/assets/territory/streets/'+id+'.bin',import.meta.url));
+const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+
+for(const [id,spec] of Object.entries(report))for(const steps of [50,64]){
+  test(id+' '+steps+' · teselar la cobertura completa sin perder huecos ni alcorques',()=>{
+    const bytes=plan(id);
+    assert.equal(bytes.length,spec.bytes);
+    const d=JSON.parse(gunzipSync(bytes));
+    const {layers,items,tiles,step:size}=d;
+    assert.equal(Object.keys(tiles).length,spec.tiles);
+    let area=0,fixtures=0,columns=0,heads=0;
+    for(const [key,[cells,symbols]] of Object.entries(tiles)){
+      const origin=key.split('_').map(n=>Number(n)*size);
+      const frame=[0,0,1,0,0,1];
+      const grid=Float32Array.from({length:(steps+5)**2},(_,i)=>4+.57*Math.sin(i/23));
+      const data={size,grid,steps,frame,cells,layers,resolution:320,base:steps===50?.206:.166,origin,atlas:steps===64};
+      const {mask,visibility,buffers}=drawAvenueTile(data);
+      for(let i=0;i<mask.length;i++){
+        if((mask[i]===0)!==(visibility[i]===0))assert.fail(id+' '+key+' máscara');
+        if(visibility[i]===255&&(!mask[i-1]||!mask[i+1]||!mask[i-320]||!mask[i+320]))assert.fail('Recorte de terreno sin respaldo');
+      }
+      for(const {positions:p,rgb,uv} of Object.values(buffers)){
+        assert.equal(p.length,rgb.length);
+        assert.equal(p.length*2,uv.length*3);
+        assert.equal(p.length%9,0);
+        assert.ok(p.every(Number.isFinite)&&uv.every(Number.isFinite),key);
+        for(let i=0;i<p.length;i+=9){
+          area+=Math.abs((p[i+3]-p[i])*(p[i+8]-p[i+2])-(p[i+5]-p[i+2])*(p[i+6]-p[i]))*.5;
+        }
+      }
+      for(const [index,u,v,a] of symbols){
+        const kind=items[index];
+        assert.ok(profiles[kind],kind);
+        assert.ok(u>=0&&u<=16000&&v>=0&&v<=16000&&Number.isFinite(a));
+        const x=origin[0]+u/100,z=origin[1]+v/100;
+        if(kind.startsWith('light-')&&x>9840&&x<9940&&z>-2290&&z<-1608){
+          columns++;heads+=kind==='light-beachpair'?2:1;
+        }
+        fixtures++;
+      }
+    }
+    const expected=sum(spec.surfaces);
+    assert.ok(Math.abs(area-expected)<expected*.0002,area+' m² / '+expected+' m²');
+    assert.equal(fixtures,sum(spec.fixtures));
+    if(id==='almarda'){
+      assert.equal(columns,33);
+      assert.equal(heads,39);
+    }
+  });
+}
+test('Dos baldosas contiguas comparten rasante en los dos visores y las dos densidades',()=>{
+  for(const steps of [50,64])for(const atlas of [false,true]){
+    const str=steps+5;
+    const h=(x,z)=>12+Math.sin(.21*x+.43*z)+Math.cos(.64*z-.23*x)*.18;
+    const fitted=i=>avenueGrade(Float32Array.from({length:str**2},(_,k)=>h(k%str+i*steps,Math.floor(k/str))),steps,atlas);
+    const prev=fitted(0),next=fitted(1);
+    for(let j=0;j<=steps;j++)assert.equal(prev[j*(steps+1)+steps],next[j*(steps+1)]);
+  }
+});
+test('Conserva el fondo de un patio, incluso con un bordillo en el límite del recorte',()=>{
+  const size=160,steps=50,frame=[0,0,1,0,0,1],origin=[-320,640],grid=new Float32Array((steps+5)**2).fill(-2);
+  const cells=[[0,0,[0,0,16000,0,16000,16000,0,16000],[400,400,400,4000,4000,4000,4000,400]]];
+  const {mask,buffers}=drawAvenueTile({size,grid,steps,frame,cells,layers:['slab'],resolution:320,base:.206,origin});
+  assert.equal(mask[7],196);assert.equal(mask[12*320+12],0);
+  assert.ok(buffers.paving.positions.every(Number.isFinite));
+});
+test('Recorrer las tres áreas, cambiar de barrio en plena carga, apagar y reabrir el viario',async()=>{
+  const original=globalThis.fetch;
+  globalThis.fetch=async url=>new Response(plan(new URL(url).pathname.split('/').at(-1).slice(0,-4)));
+  const parent=new T.Group(),blank=new T.Texture();
+  const projection={mask:{value:blank},axisX:{value:new T.Vector3()},axisZ:{value:new T.Vector3()}};
+  const roads=avenues({parent,projection,heightAt:(x,z)=>7+Math.sin(x*.021-z*.03),compact:true});
+  try{
+    roads.update(3310,-710,17,0);await tick();
+    for(const [x,z] of [[10043,-4498],[10006,-2761],[9885,-1656],[3778,-874],[3567,-1019],[8474,1292],[10492,-5338]]){
+      const start=performance.now();
+      while(performance.now()-start<5000){
+        roads.update(x,z,3,.9);
+        if(roads.stats.ready)break;
+        await tick();
+      }
+      const s=roads.stats;
+      assert.ok(s.ready&&s.tiles<=9&&s.tiles>0&&s.errors===0&&s.placements>5&&s.triangles>1600,JSON.stringify(s));
+      assert.ok(projection.mask.value!==blank);
+      assert.ok(roads.lamps.length>0&&roads.lamps.every(p=>Number.isFinite(p.y+p.x+p.z)));
+      assert.ok(Number.isFinite(roads.lift(x,z)));
+      parent.traverse(o=>{
+        if(!o.isInstancedMesh||!o.visible)return;
+        assert.ok(o.count<=o.instanceMatrix.count&&o.instanceMatrix.array.every(Number.isFinite),o.name);
+        assert.ok(Number.isFinite(o.boundingSphere.radius));
+      });
+    }
+    roads.setNight(0);roads.update(0,0,500,0);
+    assert.equal(roads.stats.tiles,0);assert.equal(roads.stats.triangles,0);assert.equal(roads.lamps.length,0);
+    assert.equal(roads.covers(10492,-5338),0);
+    assert.ok(projection.mask.value===blank);
+    roads.update(10043,-4498,5,0);
+    await tick();roads.update(10043,-4498,5,0);
+  }finally{roads.dispose();blank.dispose();globalThis.fetch=original;}
+  assert.equal(parent.children.length,0);
+});

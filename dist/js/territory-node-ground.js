@@ -40,6 +40,12 @@ function visibleSurface(effects){
         });
       }
     }
+    if(effects.avenues){
+      const {mask,axisX,axisZ}=effects.avenues;
+      const a=bound(axisX),b=bound(axisZ),t=vec2(dot(a.xy,p).add(a.z),dot(b.xy,p).add(b.z));
+      const inside=t.greaterThanEqual(vec2(0)).all().and(t.lessThan(vec2(1)).all());
+      If(inside,()=>{keep.assign(keep.and(boundTexture(mask).sample(t).level(0).r.lessThan(.2)));});
+    }
     if(effects.paving){
       const {ground,uniforms,names,packedMask}=effects.paving,pack=packedMask();
       const image=boundTexture(pack.map),rects=uniformArray(pack.rects,'vec4');
@@ -114,7 +120,7 @@ export function groundNodeMaterial(source,object,base,renderer){
     const delta=normalWorldGeometry.mul(.22).sub(normalWorld.mul(sunNormalBias));
     material.receivedShadowPositionNode=positionWorld.add(delta.mul(adjust));
   }
-  if(effects.excavation||effects.paving||effects.section){
+  if(effects.excavation||effects.paving||effects.section||effects.avenues){
     const visible=visibleSurface(effects);
     material.maskNode=material.maskNode?material.maskNode.and(visible):visible;
     // r180's shadow override propagates castShadowNode but not maskNode.

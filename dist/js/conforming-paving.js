@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../assets/vendor/three.core.js';
 
 // A shared piecewise-linear height field makes clipped paving faces meet even
 // when a source contour introduces a T-junction. The 0.5 m grid divides Atlas'
@@ -21,7 +21,25 @@ export function createPavingTessellator(ground,{step=.5,offset=.105}={}){
   const points=[outline,...holes].flat(),indices=THREE.ShapeUtils.triangulateShape(outline.map(p=>new THREE.Vector2(p.x,-p.z)),holes.map(r=>r.map(p=>new THREE.Vector2(p.x,-p.z))));
   for(const ix of indices){
    const source=ix.map(i=>points[i]),minX=Math.min(...source.map(p=>p.x)),maxX=Math.max(...source.map(p=>p.x)),minZ=Math.min(...source.map(p=>p.z)),maxZ=Math.max(...source.map(p=>p.z));
-   for(let j=Math.floor(minZ/step);j<=Math.floor((maxZ-epsilon)/step);j++)for(let i=Math.floor(minX/step);i<=Math.floor((maxX-epsilon)/step);i++){
+   for(let j=Math.floor(minZ/step);j<=Math.floor((maxZ-epsilon)/step);j++){
+    // Long oblique street kerbs can cross hundreds of unrelated grid cells.
+    // Cull only empty columns. The clipping planes and their order stay the
+    // same, including when we consume this helper in the street worker.
+    let left=minX,right=maxX;
+    if(maxX-minX>step*5&&maxZ-minZ>step*2){
+     left=Infinity;right=-Infinity;
+     for(let k=0;k<3;k++){
+      const a=source[k],b=source[(k+1)%3],low=j*step-epsilon,high=(j+1)*step+epsilon;
+      if(Math.min(a.z,b.z)>high||Math.max(a.z,b.z)<low)continue;
+      if(a.z>=low&&a.z<=high){left=Math.min(left,a.x);right=Math.max(right,a.x);}
+      if(a.z!==b.z)for(const z of [low,high]){
+       const t=(z-a.z)/(b.z-a.z);
+       if(t>=0&&t<=1){const x=a.x+t*(b.x-a.x);left=Math.min(left,x);right=Math.max(right,x);}
+      }
+     }
+     left=Math.max(minX,left-epsilon);right=Math.min(maxX,right+epsilon);
+    }
+    for(let i=Math.floor(left/step);i<=Math.floor((right-epsilon)/step);i++){
     const x=i*step,z=j*step,a={x,z},b={x,z:z+step},c={x:x+step,z:z+step},d={x:x+step,z};
     for(const [half,cell]of [[0,[a,b,c]],[1,[a,c,d]]]){
      let polygon=source;for(let edge=0;edge<3&&polygon.length>=3;edge++)polygon=clip(polygon,cell[edge],cell[(edge+1)%3]);
@@ -29,6 +47,7 @@ export function createPavingTessellator(ground,{step=.5,offset=.105}={}){
      const ya=height(i,j),yb=height(i,j+1),yc=height(i+1,j+1),yd=height(i+1,j);
      const vertex=p=>{const u=(p.x-x)/step,v=(p.z-z)/step,y=half===0?ya+(yc-yb)*u+(yb-ya)*v:ya+(yd-ya)*u+(yc-yd)*v;return[p.x,y,p.z];};
      for(let n=1;n<polygon.length-1;n++)if(Math.abs(area(polygon[0],polygon[n],polygon[n+1]))>1e-9){emit(vertex(polygon[0]),vertex(polygon[n]),vertex(polygon[n+1]));stats.triangles++;}
+    }
     }
    }
   }

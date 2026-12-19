@@ -108,11 +108,29 @@ export function orchard(batches){
    }
   }
  }
+ // Clipped bushes and spillers in planters have an oblong crown without
+ // the woody skeleton of street trees. Keep all leaves in local metres.
+ function shrub({x=0,y=0,z=0,rx,ry,rz,count=19,seed=1,colours=['#6f8c46','#7a964c','#506b3d'],spill=0}){
+  const random=randomSeed(1973+seed*179);
+  for(let i=0;i<count;i++){
+   const a=2.399963*i+seed,c=Math.cos(a),s=Math.sin(a),l=i%5===0?.34:.59+.21*random();
+   const v=(.23+random()*.66)*Math.sqrt(1-l*l);
+   const p=[x+rx*c*l,y+ry*(v-.34)-spill*l*l,z+rz*s*l];
+   const shade=(.73+.34*v)*(.89+.212*random()),col=colours[i%colours.length];
+   for(let j=0;j<3;j++){
+    const ang=a+j*1.73,dx=rx*Math.cos(ang)*.39,dz=rz*Math.sin(ang)*.39;
+    const ex=-rx*Math.sin(ang),ez=rz*Math.cos(ang);
+    const A=j===2?[ex*.54,ry*.12,ez*.54]:[ex*.048,ry*(.68+random()*.157),ez*.048];
+    const left=combine(p,[dx,0,dz],-1),right=combine(p,[dx,0,dz],1);
+    leaf(combine(left,A,-1),combine(right,A,-1),combine(right,A,1),combine(left,A,1),i%2,col,shade,c,s,.74+v);
+   }
+  }
+ }
  function emit(){
   if(!pos.length)return;
   const geo=new T.BufferGeometry();
   for(const [k,a,size] of [['position',pos,3],['normal',norm,3],['uv',uv,2],['color',tint,3]])geo.setAttribute(k,new T.Float32BufferAttribute(a,size));
   geo.setIndex(ix);batches.set('leaf-crown',[geo]);
  }
- return {tree,emit};
+ return {tree,emit,shrub};
 }

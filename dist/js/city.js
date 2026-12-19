@@ -33,6 +33,7 @@ import {churchFront,emitChurchFront} from './sagunto-bon-succes-church.js';
 import {escolaFront,emitEscolaFront} from './sagunto-darrere-escola-fronts.js';
 import {cristReiFront,emitCristReiFront} from './sagunto-crist-rei-fronts.js';
 import {createPiSquare} from './sagunto-pi-square.js';
+import {avenueLayer} from './avenue-binding.js';
 import {createSectorStreets} from './puerto-dormida-ground.js';
 import {streetParking} from './atlas-street-parking.js';
 import {santaAnnaFront,santaAnnaAisle,emitSantaAnnaFront} from './sagunto-santa-anna.js';
@@ -558,10 +559,12 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
 
   const updateFacades=(regionalBuildings||saguntoRelief)?.finish(buildings,crop,heightAt);
   const region=!data.title&&saguntoFabric?'sagunto':buildings.userData.regionalFabric?.region;
+  let avenues;
   if(region){
     const streetOptions={region,projectUtm:(x,z)=>project(...utmToAtlas(x,z)),inside:inBounds,
       compact:balconyLimit===420,heightAt:(x,z)=>Math.max(heightAt(x,z),terrainHeightAt?.(x,z)??-Infinity)};
     roads.add(createSectorStreets(streetOptions));
+    if(region!=='marjal'&&region!=='coast')avenues=avenueLayer({...streetOptions,atlas:true,parent:roads,toUtm:atlasToUtm});
     const parking=streetParking(streetOptions);
     if(parking)roads.add(parking);
     if(region==='sagunto')roads.add(createPiSquare(streetOptions));
@@ -707,6 +710,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   const stoneTexture=new THREE.CanvasTexture(stoneCanvas);stoneTexture.colorSpace=THREE.SRGBColorSpace;stoneTexture.wrapS=stoneTexture.wrapT=THREE.RepeatWrapping;stoneTexture.anisotropy=4;
   const roadMat=new THREE.MeshStandardMaterial({vertexColors:true,map:data.title?null:stoneTexture,roughness:1,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
   const simpleMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide});
+  avenues?.maskRoad(roadMat);avenues?.maskRoad(simpleMat);
   for(const [buffer,mat,name] of [[paved,roadMat,'Pavimentos sobre trazado OSM'],[creuAsphalt,simpleMat,'Creu de Santa Anna · calzada'],[santsAsphalt,simpleMat,'Sants de la Pedra · accesos existentes'],[palanciaRamp,simpleMat,'Palancia · rampa este sobre el relieve'],[giletContact,roadMat,'Gilet · contacto con el relieve'],[cristReiContact,roadMat,'Crist Rei y Mestre · contacto con el relieve'],[paths,simpleMat,'Sendas sobre el relieve'],[easternPaths,simpleMat,'Sendas orientales ajustadas al terreno'],[stepsBuffer,roadMat,'Escalinatas con huellas y contrahuellas'],[curbs,simpleMat,'Bordes de piedra'],[supports,simpleMat,'Faldones bajo los pavimentos']])if(buffer.p.length){const mesh=meshFrom(buffer,mat,name);mesh.castShadow=false;if(buffer===easternPaths)mesh.userData={component:'east-context-paths',sourceIds:[...easternPathIds]};roads.add(mesh);}
   if(theatreAsphalt.p.length){
     const map=asphaltTexture(THREE);
@@ -792,5 +796,5 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
     !roadGrid.get(x,z).some(s=>distanceSegment(x,z,s.a,s.b)<Math.max(.7,s.margin-1.6)),
     terrainHeightAt||heightAt);
   group.userData={source:data.buildingFootprintProvenance?'Edificación derivada de Dirección General del Catastro · calles © OpenStreetMap contributors':'© OpenStreetMap contributors · ODbL',description:'Plantas y trazados cartográficos; cubiertas, alturas no registradas y vegetación interpretativas.'};
-  return {group,buildings,roads,vegetation,eraFallback,senillarFallback,updateFacades,updateCanopy,castellMountHeight:castellMountTriangles.length?castellMountSampler(castellMountTriangles):null};
+  return {group,buildings,roads,vegetation,avenues,eraFallback,senillarFallback,updateFacades,updateCanopy,castellMountHeight:castellMountTriangles.length?castellMountSampler(castellMountTriangles):null};
 }

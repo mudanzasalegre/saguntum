@@ -15,6 +15,7 @@ import {dormidaStreet} from './puerto-dormida-street.js';
 import {MetricGrid} from './urban-surface.js';
 import {indexBounds,nearCell,segmentFraction} from './territory-collision.js';
 import {carsOverlap,drivingSpeed,nearestOnPaths,routePose,touchesCar,turnChoices} from './territory-traffic.js';
+import {avenueLayer} from './avenue-binding.js';
 import {territoryStreetLights} from './territory-light-pool.js';
 
 const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.09,.87],
@@ -29,9 +30,11 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
   let surface=deferStreetMaterial?null:streetMaterial();
   const propsReady=streetFurniture(),dummy=new T.Object3D();
   const localLights=territoryStreetLights(scene,{compact:mobile});
-  if(surface)heritage?.maskRoadMaterial(surface);
+  const avenues=avenueLayer({parent:streets,heightAt,compact:mobile});
+  let roadRange=Infinity;
+  if(surface){heritage?.maskRoadMaterial(surface);avenues.maskRoad(surface);}
   function prepareStreetMaterial(){
-    if(!surface){surface=streetMaterial();heritage?.maskRoadMaterial(surface);}
+    if(!surface){surface=streetMaterial();heritage?.maskRoadMaterial(surface);avenues.maskRoad(surface);}
     return surface;
   }
   dummy.rotation.order='YXZ';
@@ -129,7 +132,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       const halfX=size[0]*scale,halfZ=size[1]*scale,reach=Math.hypot(halfX,halfZ);
       indexBounds(solids,{...o,y,halfX,halfZ,height:size[2]*scale,c:Math.cos(yaw),s:Math.sin(yaw)},[o.x-reach,o.z-reach,o.x+reach,o.z+reach]);
     };
-    const refresh=prepared?.build(vg,objects,data.roads,data.areas||[],heightAt,heritage,onSolid);
+    const refresh=prepared?.build(vg,objects,data.roads,data.areas||[],heightAt,heritage,onSolid,avenues);
     const dormida=sector.id==='8_0'?dormidaStreet({projectUtm:(x,z)=>({x,z}),heightAt}):null;
     if(dormida){
       vg.add(dormida.group);dormida.setNight(night);lamps.push(...dormida.lamps);
@@ -245,6 +248,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
       next=Math.min(actor.turn.len,next-edge.len);edge=actor.turn;
     }
     const pose=routePose(edge,next,car,heightAt);
+    if(!edge.deck)pose.y+=avenues.lift(pose.x,pose.z);
     if(car&&(vehicles.some(other=>other!==actor&&carsOverlap(pose,other.pose))||
         viewer&&touchesCar(pose,viewer.x,viewer.z,.6,viewer.y-1.68))){
       actor.speed=0;return true;
@@ -266,9 +270,9 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     object.count=count;object.instanceMatrix.needsUpdate=true;if(!car)stride.needsUpdate=true;
   }
 
-  return {streets,green,stream,prepareStreetMaterial,lightStats:localLights.stats,setTheatreRoadEra(historical){rigolaEra.setHistorical(historical);for(const mesh of castellSurfaces)setCastellPavingEra(mesh,historical);},get shadowRevision(){return shadowRevision;},get traffic(){return {cars:cars.count,people:walkers.count};},
+  return {streets,green,stream,avenues,prepareStreetMaterial,lightStats:localLights.stats,setTheatreRoadEra(historical){rigolaEra.setHistorical(historical);for(const mesh of castellSurfaces)setCastellPavingEra(mesh,historical);},get shadowRevision(){return shadowRevision;},get traffic(){return {cars:cars.count,people:walkers.count};},
     update(x,z,alt,budget,flags,hint=null){
-      observer=[x,z];
+      observer=[x,z];roadRange=alt;
       stream.update(x,z,alt>1800?0:[620,1050,1500][budget],alt>1800?0:[6,12,20][budget],hint);graph(x,z);
       streets.visible=flags.streets;green.visible=flags.land;
       const visit=heritage?.stats.visit;
@@ -280,7 +284,7 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
         if(tile.westDuplicates)tile.westDuplicates.visible=!coveredWest;
         if(tile.summitRoad)tile.summitRoad.visible=!hasSummitWalk();
       }
-      const sources=night>.025&&flags.land&&alt<=125?Array.from(stream.live.values()).flatMap(tile=>tile.lamps||[]):[];
+      const sources=night>.025&&flags.land&&alt<=125?Array.from(stream.live.values()).flatMap(tile=>tile.lamps||[]).concat(avenues.lamps):[];
       localLights.update(sources,{x,z,range:alt,budget,night,enabled:flags.land,
         blocked:(px,pz)=>heritage?.isReplaced('',px,pz)||heritage?.ownsFurniture(px,pz)});
       populate(vehicles,true,flags.cars?[9,18,maxCars][budget]:0);
@@ -288,15 +292,17 @@ const propSize={bench:[.84,.25,.90],bicycle_parking:[.38,.05,.79],bollard:[.09,.
     },
     animate(delta,flags,eye=null){
       viewer=eye;
+      if(observer&&avenues.update(observer[0],observer[1],roadRange,night))shadowRevision++;
       localLights.animate(delta);
       if(flags.cars)step(vehicles,true,delta);else{cars.count=0;vehicles.length=0;reservations.clear();}
       if(flags.people)step(people,false,delta);else{walkers.count=0;people.length=0;}
     },
-    setNight(n){night=n;props?.setNight(n);actors.setNight(n);stream.live.get('8_0')?.dormida?.setNight(n);},
-    dispose(){stream.dispose();localLights.dispose();},
+    setNight(n){night=n;avenues.setNight(n);props?.setNight(n);actors.setNight(n);stream.live.get('8_0')?.dormida?.setNight(n);},
+    dispose(){avenues.dispose();stream.dispose();localLights.dispose();},
     bridgeHeight,
-    walkingHeight(x,z){return Math.max(heightAt(x,z),bridgeHeight(x,z)??-Infinity)+.2;},
+    walkingHeight(x,z){return Math.max(heightAt(x,z),bridgeHeight(x,z)??-Infinity)+.2+avenues.lift(x,z);},
     safeToWalk(x,z,radius=.32,feetY){
+      if(avenues.collides(x,z,radius,feetY))return false;
       if(vehicles.some(a=>!heritage?.contextHiddenAt?.(a.pose.x,a.pose.z)&&touchesCar(a.pose,x,z,radius,feetY)))return false;
       return !green.visible||!nearbyTiles(x,z,radius,tile=>nearCell(tile.solids,x,z,radius,o=>{
         if(feetY>=o.y+o.height||feetY+1.7<o.y)return false;

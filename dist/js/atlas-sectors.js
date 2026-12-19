@@ -48,7 +48,7 @@ const views=[
   ['sagunto','cami-reial','Camí Reial','La calle sigue la curva de la ladera. Mira cómo cambia la anchura de las fachadas entre una bocacalle y la siguiente.',[3574,-747,3.8,-18,-5.24,2.4,64]],
   ['sagunto','horts','Carrer dels Horts','En la trama que baja hacia el Palancia, los bajos comerciales conviven con portones de garaje y balcones.',[3778,-874.5,4.6,17,3.35,2.6,64]],
   ['sagunto','valencia','Carrer de València','La vía de entrada desde el sur se estrecha al aproximarse al Raval. Desde arriba se distingue la playa de vías.',[3832,-261.3,4,-10.7,20.2,3.5,60]],
-  ['sagunto','pais-valencia','Avinguda del País Valencià','El eje de la estación tiene dos calzadas. Fíjate en las diferencias entre el frente de viviendas y el lado del ferrocarril.',[4088.3,-631,5.3,7,-20,3.35,57]],
+  ['sagunto','pais-valencia','Avinguda del País Valencià','El eje de la estación tiene dos calzadas. Fíjate en las diferencias entre el frente de viviendas y el lado del ferrocarril.',[4088.3,-631,5.1,5.93,-20.4,3.04,59]],
   ['sagunto','sants-pedra','Sants de la Pedra','Las casas solo ocupan una orilla de la avenida. Al otro lado, el paseo sigue el cauce y conecta con el puente.',[3567,-1019.1,3.9,27,8.8,3.7,61]],
   ['sagunto','cavallers','Carrer dels Cavallers','Los muros de piedra y los balcones enmarcan la subida por el casco antiguo. Sigue el quiebro del trazado junto a la plaza.',[3286.1,-705.36,2.35,13,0.4,2.28,64]],
   ['sagunto','palmosa','Avinguda de Palmosa','En la orilla norte del Palancia hay patios más amplios y calles que se abren a parcelas sin edificar.',[3845.7,-1370.4,4.1,27,13.1,5,60]],
@@ -63,10 +63,10 @@ const views=[
   ['puerto','fornas','Alcalà Galiano y el Fornàs','La rotonda y los parterres de la avenida señalan el paso a las manzanas del Fornàs.',[8391.5,732.5,4.2,23.1,8.7,6.8,58]],
   ['puerto','america','Carrer d’Amèrica','En el oeste del Puerto, las terrazas de los edificios altos asoman sobre las azoteas de las casas entre medianeras.',[7450,1157.5,4.5,-15.5,-12.1,2.5,63]],
   ['palancia','assagador','Assagador de la Mar','Un camino estrecho acompaña la duna. A un lado están los jardines privados y al otro, el matorral entre arena y cantos.',[9884.8,-1656.5,2.4,6.8,-22.3,2.4,60],[9884.8,-1656.5,3,-58,54,93,47]],
-  ['almarda','italia','Avinguda d’Itàlia','El eje de Almardà discurre entre terrazas, jardines y tejados de poca altura. Mira por dónde se abren los caminos al mar.',[10006.1,-2761.1,3.2,5.2,-22.1,2.9,61]],
+  ['almarda','italia','Avinguda d’Itàlia','El eje de Almardà discurre entre terrazas, jardines y tejados de poca altura. Mira por dónde se abren los caminos al mar.',[10004.7,-2761.4,3.36,5.13,-22.12,2.58,64]],
   ['almarda','corint','Avinguda de Corint','Los chalés dan paso al último cruce antes de la duna. La rotonda permite regresar al interior sin invadir la arena.',[10210.7,-3651,2.75,-31.2,-9.6,3.1,55]],
   ['almarda','europa','Avinguda d’Europa','La avenida recorre el borde de la marjal. Fíjate en la distinta anchura de las aceras hacia el campo y hacia las casas.',[9860.5,-3775.1,4.3,6.8,-22,3.2,60]],
-  ['almarda','salines','La barca de Corint','La barca de la rotonda marca el desvío desde Europa hacia Les Salines y la playa. En la vista aérea se aprecia el canal junto a la marjal.',[10041.8,-4495.2,2.15,15.2,9.1,2.8,56]],
+  ['almarda','salines','La barca de Corint','La barca de la rotonda marca el desvío desde Europa hacia Les Salines y la playa. En la vista aérea se aprecia el canal junto a la marjal.',[10042.5,-4498.5,2.1,6.45,9.1,2.48,51]],
   ['almarda','cigne','Carrer del Cigne','Una mediana estrecha divide el paseo de Malvarrosa. Al final de las casas, la calle se reúne en un camino junto al cañar.',[10491.8,-5338.5,3.15,4.8,-22.3,2.6,60]]
 ];
 export const sectors=views.map(([region,id,name,note,near,high])=>{

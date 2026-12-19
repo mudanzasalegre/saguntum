@@ -126,12 +126,19 @@ function modelMaterial(dynamic=false){
 
 // Small authored furniture groups use the same material as streamed props.
 // The caller supplies placements and owns the geometry and material.
-export function fixtureBatch(name,draw,placements){
-  const shape=model();
-  draw(shape);
-  const mesh=new T.InstancedMesh(shape.finish(),modelMaterial(),placements.length);
-  const pose=new T.Object3D();
+export function fixturePool(name,draw,limit){
+  const shape=draw?model():null;
+  if(shape)draw(shape);
+  const mesh=new T.InstancedMesh(shape?shape.finish():carGeometry(),modelMaterial(),limit);
   mesh.name=name;mesh.castShadow=mesh.receiveShadow=true;
+  mesh.count=0;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  return mesh;
+}
+
+export function fixtureBatch(name,draw,placements){
+  const mesh=fixturePool(name,draw,placements.length);
+  mesh.count=placements.length;
+  const pose=new T.Object3D();
   for(const [i,{x,y,z,yaw=0,scale=1,tint='#ffffff'}] of placements.entries()){
     pose.position.set(x,y,z);pose.rotation.y=yaw;pose.scale.setScalar(scale);pose.updateMatrix();
     mesh.setMatrixAt(i,pose.matrix);mesh.setColorAt(i,new T.Color(tint));
@@ -258,7 +265,7 @@ export async function streetFurniture(){
   registerUrbanMaterial(contact,'tree-contact');
   registerUrbanMaterial(pit,'tree-pit');
   const projected=new Set(['crossing','treeContact','treePit']);
-  function build(group,objects,roads,areas,heightAt,heritage,onSolid){
+  function build(group,objects,roads,areas,heightAt,heritage,onSolid,avenues){
     const pooled=new Map();
     const add=(kind,x,y,z,yaw,sx=1,sy=sx,sz=sx)=>{
       if(!pooled.has(kind))pooled.set(kind,[]);
@@ -292,6 +299,7 @@ export async function streetFurniture(){
         for(let i=0;i<n;i++){
           const s=(i-(n-1)/2)*.90,x=o.x+s*Math.cos(o.heading),z=o.z-s*Math.sin(o.heading);
           add('crossing',x,heightAt(x,z)+.234,z,o.heading,.45,1,2.45);
+          pooled.get('crossing').at(-1).centre=o;
         }
       }else if(prototypes[o.kind]){
         const yaw=direction(o)+(o.kind==='bench'?Math.PI/2:0);
@@ -308,11 +316,13 @@ export async function streetFurniture(){
       let previous='';
       const apply=(x,z,budget,heritageKey)=>{
         const isTree=Boolean(tree.material[kind])||kind==='treeContact'||kind==='treePit';
-        const key=heritageKey+(isTree?'/'+Math.round(x/12)+'/'+Math.round(z/12)+'/'+budget:'');
+        const key=heritageKey+(isTree?'/'+Math.round(x/12)+'/'+Math.round(z/12)+'/'+budget:
+          kind==='crossing'?'/'+(avenues?.stats?.revision||0):'');
         if(key===previous)return;previous=key;
         const radius=[38,58,85][budget];
         let i=0;
         for(const row of items){
+          if(row.centre&&avenues?.covers(row.centre.x,row.centre.z))continue;
           if(isTree){
             const near=Math.hypot(row.x-x,row.z-z)<radius;
             if((kind==='treeView')===near)continue;
