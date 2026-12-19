@@ -1873,7 +1873,13 @@
             "adaptation": "Versión reducida en WebP, sin recorte"
           }
         ],
-        "archiveLinks": []
+        "archiveLinks": [
+          {
+            "label": "La entrada de Sagrari y el muro en el dossier municipal",
+            "url": "https://aytosagunto.es/media/hd5jihcx/sagunto-capitalculturalvalenciana.pdf#page=146",
+            "note": "Ajuntament de Sagunt, Sagunt, Civitas Amabilis, dossier para la Capital Cultural Valenciana 2018, p. 146. Dos fotos muestran el portal de arco de Sagrari 17 y el muro de grandes sillares. Complementan la vista del acceso al centro de interpretación; no documentan el estado actual."
+          }
+        ]
       }
     }
   ],
