@@ -1,3 +1,4 @@
+import {quarterElevations,oldTownMaterials,lightWindowSheet} from './quarter-elevations.js';
 import {andreuOddFront,emitAndreuOddFront} from './sagunto-sector21-andreu-odd.js';
 import {andreu12Front,emitAndreu12Front} from './sagunto-sector21-andreu12-front.js';
 import {andreu10Front,emitAndreu10Front} from './sagunto-sector21-andreu10-front.js';
@@ -115,8 +116,9 @@ class Batch{
   const group=new THREE.Group();group.name=name;group.userData={component,period};
   for(const[k,d]of this.parts){
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(d.p,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(d.u,2));geo.setAttribute('color',new THREE.Float32BufferAttribute(d.c,3));geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
-   const map=textures[k]||null;
+   const map=k==='casement'?oldTownMaterials(textures,resources):textures[k]||null;
    const material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,roughness:k==='iron'?.62:k==='glass'?.73:.95,metalness:k==='iron'?.38:0,side:THREE.DoubleSide});
+   if(k==='casement')lightWindowSheet(material);
    const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!['paving','setts','joints','paint'].includes(k);mesh.receiveShadow=true;
    mesh.userData={plazaMayorContext:true,component,period,materialKind:k==='setts'?'paving':k,baseColor:material.color.clone(),baseMap:map,schematicFacade:true};
    if(k!=='paint')applyContextFinish(mesh,resources.contextFinish??=new Map(),resources.textures);
@@ -417,6 +419,7 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
  const disposeLayer=layer=>{layer.traverse(o=>{if(!o.isMesh)return;const g=resources.geometries.indexOf(o.geometry);if(g>=0)resources.geometries.splice(g,1);o.geometry.dispose();const m=resources.materials.indexOf(o.material);if(m>=0)resources.materials.splice(m,1);o.material.dispose();});layer.clear();};
  const streetBatches=new Map(),batchFor=id=>{if(!streetBatches.has(id))streetBatches.set(id,new Batch());return streetBatches.get(id);};
  function buildBuildings(ground){
+  const quarters=quarterElevations({contextData,ground,project,occupied,qa});
   const batches=new Map();qa.buildings.length=0;qa.authoredFronts.length=0;qa.southFronts.length=0;qa.galleries.length=0;stats.sourceHeight=stats.ignHeight=stats.storeyHeight=stats.fallbackHeight=stats.roofCorrections=stats.maximumRoofCorrectionM=0;
   const a8Anchor=project(-.2785749,39.6796873),a8Datum=ground(a8Anchor.x,a8Anchor.z);
   const a8Soil=createPavingTessellator(ground);
@@ -518,18 +521,7 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
     b.quad('stone',[a.x+nx*.025,ya,a.z+nz*.025],[c.x+nx*.025,yc,c.z+nz*.025],[c.x+nx*.025,Math.min(eave,ground(c.x,c.z)+.65),c.z+nz*.025],[a.x+nx*.025,Math.min(eave,ground(a.x,a.z)+.65),a.z+nz*.025],'#b2a58d');
     const angle=-Math.atan2(dz,dx);b.box('stone',mx+nx*.09,eave-.15,mz+nz*.09,length,.18,.24,angle,scaleColor(facade,1.03));
     const columns=Math.max(1,Math.min(8,Math.floor(length/3.25))),floors=Math.min(5,Math.max(1,Math.floor((eave-Math.min(...groundSamples))/3.05)));
-    for(let f=0;f<floors;f++)for(let n=0;n<columns;n++){
-     const t=(n+1)/(columns+1),x=a.x+(c.x-a.x)*t,z=a.z+(c.z-a.z)*t,y=eave-1.05-f*3.05,low=y-1.45,gy=ground(x,z);if(low<gy+1.9)continue;
-     const half=.48,at=(u,v,offset)=>[x+dx*u+nx*offset,v,z+dz*u+nz*offset];
-     b.quad('glass',at(-half,low,.042),at(half,low,.042),at(half,y,.042),at(-half,y,.042),'#3c4947');
-     for(const side of[-1,1]){const u=side*(half+.05);b.quad('plaster',at(u-.055,low-.07,.08),at(u+.055,low-.07,.08),at(u+.055,y+.09,.08),at(u-.055,y+.09,.08),scaleColor(facade,1.08));}
-     b.box('stone',x+nx*.12,low-.07,z+nz*.12,1.18,.12,.3,angle,'#c9bfa9');b.box('wood',x+nx*.06,(low+y)/2,z+nz*.06,.055,1.45,.05,angle,'#82765f');
-     if(f===floors-1&&columns<=4&&length>5){
-      b.box('stone',x+nx*.4,low-.18,z+nz*.4,1.35,.12,.7,angle,'#c2b8a4');b.box('iron',x+nx*.73,low+.64,z+nz*.73,1.34,.045,.045,angle,'#4d5650');
-      for(let k=0;k<8;k++){const u=(k/7-.5)*1.22;b.box('iron',x+dx*u+nx*.73,low+.22,z+dz*u+nz*.73,.035,.83,.035,angle,'#4c554f');}
-     }
-    }
-    if(length>3.5&&length<25){const gy=ground(mx,mz),at=(u,v)=>[mx+dx*u+nx*.07,v,mz+dz*u+nz*.07];b.quad('wood',at(-.58,gy+.04),at(.58,gy+.04),at(.58,Math.min(eave-.2,gy+2.28)),at(-.58,Math.min(eave-.2,gy+2.28)),'#71624f');b.box('stone',mx+nx*.08,gy+2.35,mz+nz*.08,1.37,.13,.19,angle,'#c6bba5');}
+    quarters.plan({b,row:r,mx,mz,nx,nz,length,seed:seed+31*i,eave,floors,columns});
    }
    const distance=(x,z)=>Math.min(...rings.flatMap(ring=>ring.map((a,i)=>segmentDistance(x,z,a,ring[(i+1)%ring.length]).distance)));
    if(roofPlane){
@@ -555,6 +547,7 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
    if(!terrace&&!roofRise&&area>25)for(let i=0;i<p.length;i++){const a=p[i],c=p[(i+1)%p.length];b.quad('plaster',[a.x,eave,a.z],[c.x,eave,c.z],[c.x,eave+.22,c.z],[a.x,eave+.22,a.z],scaleColor(facade,.95));}
    qa.buildings.push({id:r.id,parentId:r.parentId,method,heightM:h,referenceBaseM:reference,roofSourceM:sourceRoof,roofDisplayM:terrace?.peak??roofTop,roofCorrectionM:roofTop-sourceRoof,...(terrace?{roofProfileSource:'sector21_palmera_ICV_2015'}:{}),courtyardCount:holes.length,areaM2:area});
   }
+  quarters.emit();
   for(const[id,b]of batches)grounded.add(b.finish('Caserío · '+id.replace('plaza-',''),id,'mixed',resources,textures));
  }
  function buildSurfaces(ground){

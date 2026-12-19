@@ -1,3 +1,4 @@
+import {quarterElevations,oldTownMaterials,lightWindowSheet} from './quarter-elevations.js';
 import {andreu16Front,emitAndreu16Front} from './sagunto-sector21-andreu16-front.js';
 import {applyContextFinish,setContextFinishReading} from './heritage-context-finish.js';
 import * as THREE from 'three';
@@ -189,8 +190,9 @@ class Batch{
     for(let i=0;i<positions.count;i++){const key=[positions.getX(i),positions.getY(i),positions.getZ(i)].map(v=>v.toFixed(4)).join(',');keys.push(key);if(!sums.has(key))sums.set(key,new THREE.Vector3());sums.get(key).add(new THREE.Vector3(normals.getX(i),normals.getY(i),normals.getZ(i)));}
     for(const v of sums.values())v.normalize();for(let i=0;i<positions.count;i++){const v=sums.get(keys[i]);normals.setXYZ(i,v.x,v.y,v.z);}
    }
-   const map=textures[k]??null;
+   const map=k==='casement'?oldTownMaterials(textures,resources):textures[k]??null;
    const material=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,map,roughness:k==='iron'?.62:k==='glass'?.73:.95,metalness:k==='iron'?.38:0,side:THREE.DoubleSide});
+   if(k==='casement')lightWindowSheet(material);
    const mesh=new THREE.Mesh(geo,material);mesh.name=name+' · '+k;mesh.castShadow=!['paving','joints','paint'].includes(k);mesh.receiveShadow=true;
    mesh.userData={santaMariaContext:true,component,period,materialKind:k,baseColor:material.color.clone(),baseMap:map,schematicFacade:component!=='santa-maria-escalinata'};
    applyContextFinish(mesh,resources.contextFinish??=new Map(),resources.textures);
@@ -356,6 +358,7 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
  const disposeLayer=layer=>{layer.traverse(o=>{if(!o.isMesh)return;const g=resources.geometries.indexOf(o.geometry);if(g>=0)resources.geometries.splice(g,1);o.geometry.dispose();const m=resources.materials.indexOf(o.material);if(m>=0)resources.materials.splice(m,1);o.material.dispose();});layer.clear();};
  const streetBatches=new Map(),batchFor=id=>{if(!streetBatches.has(id))streetBatches.set(id,new Batch());return streetBatches.get(id);};
  function buildBuildings(ground){
+  const quarters=quarterElevations({contextData,ground,project,occupied,qa});
   const batches=new Map();qa.buildings.length=0;qa.tarongersFronts.length=0;stats.sourceHeight=stats.ignHeight=stats.storeyHeight=stats.fallbackHeight=stats.roofCorrections=stats.maximumRoofCorrectionM=0;
   for(const item of sourcePolygons){
    const {record:r,p,holes}=item,id=r.contextComponent||'santa-maria-sagrario';if(!batches.has(id))batches.set(id,new Batch());const b=batches.get(id),seed=hash(r.parentId||r.id),area=Math.abs(signedArea(p))-holes.reduce((s,h)=>s+Math.abs(signedArea(h)),0),groundSamples=p.map(q=>ground(q.x,q.z)),reference=median(p.map(q=>heightAt(q.x,q.z)));
@@ -392,6 +395,10 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
     const columns=Math.max(1,Math.min(8,Math.floor(length/3.25))),floors=Math.min(5,Math.max(1,Math.floor((eave-Math.min(...groundSamples))/3.05)));
     const cavallers6=r.id==='cat-3459232YJ3935G_part1-0';
     let cavallersLowest=null;
+    if(!cavallers6){
+     quarters.plan({b,row:r,mx,mz,nx,nz,length,seed:seed+31*i,eave,floors,columns});
+     continue;
+    }
     for(let f=0;f<floors;f++)for(let n=0;n<columns;n++){
      const t=(n+1)/(columns+1),x=a.x+(c.x-a.x)*t,z=a.z+(c.z-a.z)*t,y=eave-1.05-f*3.05,low=y-1.45,gy=ground(x,z);if(low<gy+1.9)continue;
      const half=.48,at=(u,v,offset)=>[x+dx*u+nx*offset,v,z+dz*u+nz*offset];
@@ -449,6 +456,7 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
    if(!roofRise&&area>25)for(let i=0;i<p.length;i++){const a=p[i],c=p[(i+1)%p.length];b.quad('plaster',[a.x,eave,a.z],[c.x,eave,c.z],[c.x,eave+.22,c.z],[a.x,eave+.22,a.z],scaleColor(facade,.95));}
    qa.buildings.push({id:r.id,parentId:r.parentId,method,heightM:h,referenceBaseM:reference,roofSourceM:sourceRoof,roofDisplayM:roofTop,roofCorrectionM:roofTop-sourceRoof,courtyardCount:holes.length,areaM2:area,...(cue&&{observedRoof:cue.type,roofRiseM:roofRise,registeredRidge:cue.axis,roofSourceNote:cue.source})});
   }
+  quarters.emit();
   for(const[id,b]of batches)grounded.add(b.finish('Caserío · '+id.replace('santa-maria-',''),id,'mixed',resources,textures));
  }
  function buildSurfaces(ground){
