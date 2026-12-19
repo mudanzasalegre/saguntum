@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {registerThreeTestLoader} from './three-test-loader.mjs';
+import {assertArchiveLinks} from './costa-paseo-archive-link-check.mjs';
 registerThreeTestLoader();
 
 const {createCoastPier}=await import('../dist/js/coast-pier.js');
@@ -48,9 +49,8 @@ assert.equal(guide.stops.length,10);
 for(const s of guide.stops){
  assert.ok(s.gallery.archiveLinks.length>=2);
  const atlas=renderStopCompanion(s,'pantalan-paseo'),sim=renderStopPhotoCollection(s.gallery);
- assert.ok(sim.includes('Fotografías de esta parada'));assert.equal(atlas,sim);
- assert.equal((sim.match(/target="_blank" rel="noopener noreferrer"/g)||[]).length,s.gallery.archiveLinks.length);
- for(const a of s.gallery.archiveLinks)assert.equal(new URL(a.url).protocol,'https:');
+ assert.match(sim,/<strong>(?:Fotografías|Imágenes) de esta parada<\/strong>/);assert.equal(atlas,sim);
+ assertArchiveLinks(sim,s);
 }
 const per=guide.stops.find(s=>s.id==='pantalan-paseo-pergolas');
 const focus=paseo.visit.getFocus(per.id);

@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import * as THREE from '../dist/assets/vendor/three.core.js';
 import {createCoastPier} from '../dist/js/coast-pier.js';
 import {renderStopPhotoCollection} from '../dist/js/castle-panel.js';
+import {assertArchiveLinks} from './costa-paseo-archive-link-check.mjs';
 
 const json=name=>JSON.parse(readFileSync(new URL('../dist/assets/data/'+name+'.json',import.meta.url)));
 const options={
@@ -47,7 +48,12 @@ const focus=paseo.visit.getFocus('pantalan-paseo-mirador');
 assert.ok(focus.components.includes('bancos-mirador'));
 const editorial=json('pantalan-paseo-visit').stops.find(q=>q.id===focus.id);
 assert.deepEqual(editorial.coordinate,focus.coordinates);
-assert.equal((renderStopPhotoCollection(editorial.gallery).match(/target="_blank" rel="noopener noreferrer"/g)||[]).length,3);
+assertArchiveLinks(renderStopPhotoCollection(editorial.gallery),editorial,[
+ 'https://aytosagunto.es/media/u1ub2olz/img_4486-c.jpg',
+ 'https://aytosagunto.es/media/ttslnnxy/img_4498-c.jpg',
+ 'https://aytosagunto.es/media/lgkppy0v/img_4483-c.jpg',
+ 'https://www.comsa.com/wp-content/uploads/elementor/thumbs/DJI_0464-scaled-rcv05w07tx5dzs85gtxeptt2fceejwbrtangxp6q2o.jpg'
+]);
 const digest=(group,filter=()=>true)=>{
  const h=createHash('sha256');
  for(const m of group.children.filter(filter)){
