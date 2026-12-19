@@ -177,6 +177,7 @@ function corners(cut) {
   const {u,v,center}=rectangleFrame(cut);
   return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>center.clone().addScaledVector(u,a*cut.width/2).addScaledVector(v,b*cut.depth/2));
 }
+export {corners as excavationCorners,soilMesh as excavationSoil};
 function soilMesh(cut,heightAt,{slab=false}={}) {
   const pts=corners(cut),positions=[],colors=[];
   const shades=['#625344','#85705a','#ab8e68','#c3aa80'].map(c=>new THREE.Color(c));

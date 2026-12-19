@@ -13,14 +13,15 @@ const targets={
  "calvario": 13100,
  "juderia": 8000,
  "berenguer": 4500,
+ "diana": 12000,
  "sangre": 5800,
  "salvador": 5500,
  "museo": 3500,
  "portic": 5300,
  "domus": 3200,
- "circo": 3200,
- "forum-plaza": 5300,
- "necropolis": 4900,
+ "circo": 6200,
+ "forum-plaza": 8800,
+ "necropolis": 9700,
  "horno": 15400,
  "talleres": 9200,
  "museo-industrial": 5400,
@@ -43,18 +44,20 @@ try{
  page.on('pageerror',e=>console.error(e.message));
  await page.route('**/bake.html',route=>route.fulfill({contentType:'text/html',body:'<!doctype html>'+map}));
  await page.goto(new URL('bake.html',base).href);
- const index={};
+ const index={},cuts={},archOnly=process.argv.includes('--archaeology');
+ let court;
  for(const [id,desired] of Object.entries(targets)){
+  if(archOnly&&!['circo','forum-plaza','necropolis','diana'].includes(id))continue;
   await page.reload();
   const stats=await page.evaluate(async id=>{
    const {atlasProject:project,documentData:get,loadHeritageCatalog}=await import('./js/territory-heritage-catalog.js');
    const {createHeightSampler}=await import('./js/terrain.js');
    const {records,places,area}=await loadHeritageCatalog(project);
-   const record=records[id],place=places.find(p=>p.id===id);
+   const record=records[id==='diana'?'berenguer':id],place=places.find(p=>p.id===id);
    const region=place.region;
    const elevation=await get((({puerto:'port-',coast:'coast-'})[region]||'')+'elevation');
    const heightAt=createHeightSampler(elevation);
-   const file=({'barrio-obrero':'barrio','puerto-antiguo':'coast-archaeology',ayuntamiento:'ayuntamiento-exterior'})[id]||id;
+   const file=({'barrio-obrero':'barrio','puerto-antiguo':'coast-archaeology',ayuntamiento:'ayuntamiento-exterior',diana:'berenguer'})[id]||id;
    const name='create'+file.split('-').map(t=>t[0].toUpperCase()+t.slice(1)).join('');
    const create=(await import('./js/'+file+'.js'))[name];
    const options={heightAt,project,record,site:record,records,data:area};
@@ -64,7 +67,16 @@ try{
      options.visitData={...visit,plan};options.contextData=context;
    }
    const source=create(options);
-   const site=source.isObject3D?{group:source}:source.sites?.[id]||source;
+   const site=id==='diana'?source.dianaSite:source.isObject3D?{group:source}:source.sites?.[id]||source;
+   if(id==='diana')window.court=source.patches.find(row=>row.id==='diana-plaza');
+   // The compact Circus has the enclosure, but not the surrounding pavement
+   // from its context constructor. Cut just the enclosed polygon in that case.
+   const permanent=(site.currentMasks||[site.currentMask]).filter(m=>m?.permanent);
+   window.pits=permanent.map(({center,width,depth,yaw,outline,floorY})=>{
+    if(id==='circo')outline=options.contextData.coreOutline.map(ll=>project(...ll));
+    if(!Number.isFinite(floorY))throw Error('Missing floor level for '+id);
+    return outline?{outline:outline.map(({x,z})=>({x,z})),floorY}:{center,width,depth,yaw,floorY};
+   });
    const center=project(...record.coordinate);
    window.source=site;
    window.origin=[center.x,heightAt(center.x,center.z),center.z];
@@ -78,7 +90,11 @@ try{
    return counts;
   },id);
   if(process.argv.includes('--stats')){console.log(id,stats);continue;}
-  const manifest=await page.evaluate(async id=>{
+  if(id==='diana')court=await page.evaluate(()=>window.court);
+  // Keep the millimetre relief of masonry and railings when the whole site
+  // fits within 32 m of the anchor. This is a grid precision, not survey data.
+  const scale=['diana','circo','forum-plaza'].includes(id)?1000:40;
+  const manifest=await page.evaluate(async ({id,scale})=>{
    const T=await import('three');
    const {group,point}=window.source,parts=new Map(),tmp=new T.Vector3(),rgb=new T.Color();
    const anchor=point?.toArray?.()||window.origin,offset=new T.Vector3(...anchor),maps=new Map();
@@ -115,7 +131,7 @@ try{
     const {position,color}=m.geometry.attributes,idx=m.geometry.index?.array,tone=mapped(m.material);
     const vertex=i=>{
      tmp.fromBufferAttribute(position,i).applyMatrix4(m.matrixWorld).sub(offset);
-     const [x,y,z]=tmp.toArray().map(v=>Math.round(v*40));
+     const [x,y,z]=tmp.toArray().map(v=>Math.round(v*scale));
      if(Math.max(Math.abs(x),Math.abs(y),Math.abs(z))>32767)throw Error('Outside the Atlas frame');
      const node=x*4294967296+y*65536+z;
      if(!seen.has(node)){
@@ -132,9 +148,10 @@ try{
     }
    });
    window.parts=Object.fromEntries(parts);
-   return {keys:[...parts.keys()],anchor,ids:[...window.source.excludedBuildingIds||[]].map(String)};
-  },id);
+   return {keys:[...parts.keys()],anchor,ids:[...window.source.excludedBuildingIds||[]].map(String),cuts:window.pits};
+  },{id,scale});
   index[id]=manifest.ids;
+  if(manifest.cuts.length)cuts[id]=manifest.cuts;
   let weight=0;
   const loads=manifest.keys.map(k=>Math.pow(stats[k]||1,.71)*(/^(tejado|cubierta)-|carpinteria|juntas|rejas|volutas/.test(k)?.36:1));
   for(const w of loads)weight+=w;
@@ -145,10 +162,13 @@ try{
    },key);
    if(!corners.length)continue;
    const target=Math.max(8,Math.round(desired*loads[i]/weight))*3;
-   const positions=Float32Array.from(vertices,v=>v/40),indices=Uint32Array.from(corners);
-   const [faces]=target<indices.length?simplify.simplify(indices,positions,3,target,1,['Permissive']):[indices];
+   const positions=Float32Array.from(vertices,v=>v/scale),indices=Uint32Array.from(corners);
+   // Do not collapse a concave floor across the foundations or fill a grave.
+   const keep=id==='diana'||cuts[id]&&['recinto','caminos','fosas','roca','techo','entradas','umbral','puerta-moderna'].includes(key);
+   const flags=cuts[id]&&['suelo','hipo-apron','cem-apron','hipo-junta','contencion'].includes(key)?['Permissive','LockBorder']:['Permissive'];
+   const [faces]=!keep&&target<indices.length?simplify.simplify(indices,positions,3,target,1,flags):[indices];
    for(let j=0;j<faces.length;j+=3){
-    // The 2.5 cm grid can make narrow faces collinear after reduction.
+    // Rounding to the grid can make narrow faces collinear after reduction.
     // Test in exact integer grid coordinates before assigning output indices.
     const a=3*faces[j],b=3*faces[j+1],c=3*faces[j+2];
     const [x,y,z]=[0,1,2].map(k=>vertices[b+k]-vertices[a+k]);
@@ -165,7 +185,7 @@ try{
    }
   }
   const header=Buffer.alloc(24),xyz=Buffer.alloc(points.length*2);
-  header.write('SAG2');header.writeUInt32LE(links.size,4);header.writeUInt32LE(triangles.length,8);
+  header.write(scale===1000?'SAG3':'SAG2');header.writeUInt32LE(links.size,4);header.writeUInt32LE(triangles.length,8);
   manifest.anchor.forEach((v,i)=>header.writeFloatLE(v,12+i*4));
   points.forEach((v,i)=>xyz.writeInt16LE(v,2*i));
   const packed=gzipSync(Buffer.concat([header,xyz,...triangles]),{level:9});
@@ -173,6 +193,13 @@ try{
   if(triangles.length<600||packed.length>320000)throw Error('Review the simplification settings');
   writeFileSync('dist/assets/territory/atlas-relief/'+id+'-overview.bin',packed);
  }
- if(!process.argv.includes('--stats'))writeFileSync('dist/js/atlas-phone-parcels.js',
+ if(!process.argv.includes('--stats')){
+  if(Object.values(cuts).flat().length!==4)throw Error('Check the permanent openings');
+  if(!court?.polygon?.length)throw Error('Missing Diana forecourt');
+  writeFileSync('dist/js/atlas-phone-cuts.js',
+   '// Generated by research/regional-buildings/bake-town.mjs --archaeology\nexport const townCuts='+JSON.stringify(cuts,null,1)+';\n'+
+   'export const dianaCourt='+JSON.stringify(court,null,1)+';\n');
+ }
+ if(!archOnly&&!process.argv.includes('--stats'))writeFileSync('dist/js/atlas-phone-parcels.js',
   '// Generated by research/regional-buildings/bake-town.mjs\nexport const townParcels='+JSON.stringify(index,null,1)+';\n');
 }finally{await browser.close();}

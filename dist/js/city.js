@@ -175,7 +175,7 @@ function contextFacadeTexture(){
  const texture=new THREE.CanvasTexture(c);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
 }
 
-export function createCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelief=null,regionalBuildings=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),reserveReplacedBuildings=false,exclusions=[],vegetationExclusions=[],inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580,marjalEraReserve=false}) {
+export function createCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelief=null,regionalBuildings=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),reserveReplacedBuildings=false,exclusions=[],vegetationExclusions=[],streetMasks,inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580,marjalEraReserve=false}) {
   const group=new THREE.Group();group.name=data.title||'Sagunto · cartografía urbana';
   const crop=data.bounds||{minX:-950,maxX:1100,minZ:-850,maxZ:1100};
   const detailAreas=Array.isArray(detailBounds)?detailBounds:[detailBounds];
@@ -232,6 +232,9 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
     return grid;
   };
   const monumentIndex=indexPolygons([castle,theatre],15),heritageIndex=indexPolygons(exclusions,5);
+  // A local road surface replaces only the street. An adjacent cadastral
+  // building may share an edge with this mask and must keep its façade.
+  const streetIndex=streetMasks?.length?indexPolygons(streetMasks,0):null;
   const monument=(x,z,margin=10)=>monumentIndex.get(x,z).some(p=>nearPoly(x,z,p,margin));
   const heritage=(x,z,margin=.2)=>heritageIndex.get(x,z).some(p=>nearPoly(x,z,p,margin));
   const heritagePolygons=exclusions.filter(p=>p.length>=3).map(p=>({p,box:bounds(p)}));
@@ -592,6 +595,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   for(const seg of segments){
     const {a,b,road,width:w}=seg,len=Math.hypot(b.x-a.x,b.z-a.z),mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;
     if(!inBounds(a.x,a.z)||!inBounds(b.x,b.z)||monument(mx,mz,2)||heritage(mx,mz,0))continue;
+    if(streetIndex?.get(mx,mz).some(p=>inPoly(mx,mz,p)))continue;
     const nx=-(b.z-a.z)/len,nz=(b.x-a.x)/len,oldTown=!data.title&&mx>-340&&mx<600&&mz>-180&&mz<380;
     const natural=['path','track'].includes(road.kind)||(!oldTown&&['footway'].includes(road.kind));
     // Existing lower trail at San Fernando. With the phone's corrected

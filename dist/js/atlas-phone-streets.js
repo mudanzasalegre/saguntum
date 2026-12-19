@@ -5,6 +5,22 @@ import {overviewModels} from './territory-heritage-overview.js';
 import {townOverview} from './atlas-castle-overview.js';
 import {townParcels} from './atlas-phone-parcels.js';
 import {boundedMap} from './atlas-render-policy.js';
+import {townCuts,dianaCourt} from './atlas-phone-cuts.js';
+import {excavationCorners,excavationSoil} from './excavation.js';
+import {createForumPlazaGround} from './forum-plaza-ground.js';
+
+// Remove ground only when the corresponding compact site really arrived.
+// The indoor sites keep their roofs and the native visits own their own cuts.
+export function streetExcavations(baked){
+ const cuts=Object.entries(townCuts).flatMap(([id,windows])=>baked.has(id)?windows:[]);
+ const exclusions=cuts.map(cut=>excavationCorners(cut).map(({x,z})=>({x,z})));
+ function seal(group,ground){
+  // The compact grid is quantized to 25 mm. Close the floor and sides behind
+  // its masonry so a seam never exposes the sky beneath the terrain.
+  for(const cut of cuts)group.add(excavationSoil(cut,ground));
+ }
+ return {cuts,exclusions,seal};
+}
 
 export async function phoneStreets({sites,records,area,project,heightAt,glorieta,include}){
  const places=sites.filter(({id})=>id!=='castle'&&!include(id)).map(({id,coordinate})=>{
@@ -13,8 +29,8 @@ export async function phoneStreets({sites,records,area,project,heightAt,glorieta
  });
  const baked=new Map(),parts=new Set(),models=new Set(),gardens=[],group=new T.Group();
  group.name='Arquitectura urbana · vistas de conjunto';
- const paving=places.some(p=>['santa-maria','calvario','plaza-mayor'].includes(p.id))
-  ?import('./atlas-phone-paving.js').then(async m=>({add:m.addPhonePaving,data:await m.pavingOutlines()}))
+ const paving=places.some(p=>['santa-maria','calvario','plaza-mayor','circo','forum-plaza','museo','berenguer'].includes(p.id))
+  ?import('./atlas-phone-paving.js').then(async m=>({add:m.addPhonePaving,plant:m.addCircusTrees,data:await m.pavingOutlines()}))
     .catch(e=>{console.warn(e.message);return null;}):null;
  const loads=places.filter(p=>townParcels[p.id]);
  const data=await boundedMap(loads,4,p=>townOverview(p.id,records[p.id]?.name||p.id));
@@ -39,7 +55,8 @@ export async function phoneStreets({sites,records,area,project,heightAt,glorieta
   if(key==='pantalan'){models.add('pantalan-paseo');models.add('pantalan-maritimo');}
   else models.add(id);
  }
- if(models.has('berenguer'))models.add('diana');
+ // The wall and forecourt have their own group, outside the palace model.
+ const court=baked.has('diana')?dianaCourt:null;
  let square;
  if(places.some(p=>p.id==='glorieta')){
   const {createGlorietaSpace}=await import('./glorieta.js');
@@ -47,5 +64,10 @@ export async function phoneStreets({sites,records,area,project,heightAt,glorieta
   group.add(square.group);models.add('glorieta');
   gardens.push(glorieta.perimeter.map(ll=>project(...ll)));
  }
- return {group,models,parts,gardens,baked,square,paving:await paving};
+ const forum=baked.has('forum-plaza')?createForumPlazaGround({project,heightAt}):null;
+ const pavements=await paving;
+ const circus=baked.has('circo')?pavements?.data.circo:null;
+ const streetMasks=['circo','forum-plaza'].flatMap(id=>baked.has(id)?pavements?.data[id]?.streetMasks||[]:[])
+  .map(ring=>ring.map(ll=>project(...ll)));
+ return {group,models,parts,gardens,baked,square,paving:pavements,circus,streetMasks,forum,court,excavations:streetExcavations(baked)};
 }

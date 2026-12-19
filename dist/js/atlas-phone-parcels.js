@@ -74,6 +74,7 @@ export const townParcels={
   "cat-3558202YJ3935G_part4-0",
   "cat-3558249YJ3935G_part1-0"
  ],
+ "diana": [],
  "sangre": [
   "1303709333",
   "203084352",

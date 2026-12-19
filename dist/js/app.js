@@ -595,7 +595,7 @@ function cameraFloor(x,z){
  if(activeRegion==='sagunto'){
   y=Math.max(y,saguntoBridges?.heightAt(x,z)??-Infinity);
   y=excavation?.groundAt(x,z,y)??y;
-  y=archaeology?.sites?.['forum-plaza']?.group.userData.ground?.surfaceHeight(x,z,y)??y;
+  y=archaeology?.forumGround?.surfaceHeight(x,z,y)??y;
  }
  return Math.max(activeRegion==='coast'||isLandscape(activeRegion)?0:-Infinity,y);
 }
@@ -1070,7 +1070,19 @@ async function buildRegion(region,ids,place){
  // The wide frame still uses the IGN surface, its foundations, road heights,
  // neck and escarpment. Avoid cutting hundreds of thousands of hidden facets.
  if(!include('castle'))delete westOverlay.postMesh;
- const saguntoGround=(x,z)=>{const raw=monuments.surfaceHeight(x,z,extended.heightAt(x,z));return archaeology.sites['forum-plaza']?.surfaceHeight?.(x,z,raw)??raw;};
+ archaeology.forumGround=archaeology.sites['forum-plaza']?.group.userData.ground??streets?.forum;
+ if(streets){
+  archaeology.exclusions.push(...streets.excavations.exclusions);
+  archaeology.vegetationExclusions.push(...streets.excavations.exclusions);
+  if(streets.circus)archaeology.vegetationExclusions.push(streets.circus.square.map(ll=>project(...ll)));
+  archaeology.vegetationExclusions.push(...streets.streetMasks);
+  if(streets.court){
+   archaeology.patches.push(streets.court);
+   archaeology.exclusions.push(streets.court.polygon);
+   archaeology.vegetationExclusions.push(streets.court.polygon);
+  }
+ }
+ const saguntoGround=(x,z)=>{const raw=monuments.surfaceHeight(x,z,extended.heightAt(x,z));return archaeology.forumGround?.terrainHeight(x,z,raw)??raw;};
  urban=createUrbanSurface({data:urbanData,project,heightAt:saguntoGround,patches:[...sacred.patches,...civic.patches,...archaeology.patches],exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||streets?.gardens||[])],openPassageIds:new Set([...(landmarks.juderia.osmIds||[]).map(s=>s.split('/')[1]),...(landmarks.juderia.secondaryGates||[]).map(s=>String(s.id))]),collisionPolygons:landmarkData.sites.filter(s=>s.id!=='juderia'&&s.footprint.length>=3).map(s=>s.footprint.map(c=>project(...c)))});
  $('loading-status').textContent='Dibujando el relieve y la ortofoto…';await pause();terrain=await createTerrain({data:extended.data,shape:extended.shape,photoCanvas:extended.photo?limit=>composeSaguntoPhoto(limit,elevation.bounds,extended.data.bounds,extended.photo,renderer.atlasFocus):null,meshOptions:{outerStep:14,localDetail:castleWestMeshDetail,phoneCoreMinX:place==='castle'?-413:undefined},localSurface:{detail:neckDetail,grade:westLocalGrade,overlay:westOverlay},heightAt:urban.groundHeight,patches:[...sacred.patches,...civic.patches,...archaeology.patches],renderer});addToRegion(terrain.group);monuments.buildCastle((x,z)=>tresCastelletsLowerGround.sourceAt(x,z)?terrain.meshHeightAt(x,z):terrain.architectureHeightAt(x,z),terrain.meshHeightAt);theatreVisit()?.bindGround?.(terrain.meshHeightAt);churchVisit()?.bindGround?.(terrain.meshHeightAt);plazaVisit()?.bindGround?.(terrain.meshHeightAt);juderiaVisit()?.bindGround?.(terrain.meshHeightAt);calvarioVisit()?.bindGround?.(terrain.meshHeightAt);berenguerVisit()?.bindGround?.(terrain.meshHeightAt);sangreVisit()?.bindGround?.(terrain.meshHeightAt);salvadorVisit()?.bindGround?.(terrain.meshHeightAt);museoVisit()?.bindGround?.(terrain.meshHeightAt);porticVisit()?.bindGround?.(terrain.meshHeightAt);domusVisit()?.bindGround?.(terrain.meshHeightAt);circoVisit()?.bindGround?.(terrain.meshHeightAt);forumPlazaVisit()?.bindGround?.(terrain.meshHeightAt);necropolisVisit()?.bindGround?.(terrain.meshHeightAt);
  const {createStationContext}=await import('./sagunto-station-context.js');
@@ -1082,11 +1094,12 @@ async function buildRegion(region,ids,place){
  if(stationContext.group.children.length){applySaguntoRoofPhotography(stationContext.group,terrain.photo,extended.data.bounds);addToRegion(stationContext.group);}
  $('loading-status').textContent='Preparando las calles de Sagunto…';await pause();const [facades,features]=await Promise.all([loadSaguntoFacades(),atlasSafeMode()?null:import('./atlas-regional-buildings.js').catch(()=>null)]);
  const relief=facades&&features?.saguntoRelief(deviceProfile().mobile);
- city=regionCity({data:urbanData,saguntoFabric:facades,saguntoRelief:relief,project,heightAt:urban.groundHeight,urban,terrainHeightAt:terrain.meshHeightAt,castlePhoneSlope:phoneDetail&&place==='castle',inBounds:saguntoInside,excludeBuildingIds,exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||streets?.gardens||[])],vegetationExclusions:[...(archaeology.vegetationExclusions||[]),...(glorietaSite?.exclusions||streets?.gardens||[]),...(monuments.theatre?.userData.vegetationExclusions||[]),...(monuments.castle?.userData.vegetationExclusions||[])]});
+ city=regionCity({data:urbanData,streetMasks:streets?.streetMasks,saguntoFabric:facades,saguntoRelief:relief,project,heightAt:urban.groundHeight,urban,terrainHeightAt:terrain.meshHeightAt,castlePhoneSlope:phoneDetail&&place==='castle',inBounds:saguntoInside,excludeBuildingIds,exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||streets?.gardens||[])],vegetationExclusions:[...(archaeology.vegetationExclusions||[]),...(glorietaSite?.exclusions||streets?.gardens||[]),...(monuments.theatre?.userData.vegetationExclusions||[]),...(monuments.castle?.userData.vegetationExclusions||[])]});
  if(relief){
   city.updatePhotography=features.registerRegionalGround(relief,terrain,renderer);
   idleRegionalGround=features.idleRegionalGround;
  }
+ if(streets?.circus)streets.paving.plant(city.vegetation,streets.circus.trees,project,terrain.meshHeightAt);
  applySaguntoRoofPhotography(city.buildings,terrain.photo,extended.data.bounds);addToRegion(city.group);
  // Anchor only the existing low Castell railing to the street actually
  // drawn in this Atlas. The territorial street already follows its DEM.
@@ -1097,7 +1110,12 @@ async function buildRegion(region,ids,place){
  const palos=createDoctorPalosEnvelopes({T:THREE,projectUtm:(x,z)=>project(...palosToAtlas(x,z)),heightAt:terrain.meshHeightAt,inside:saguntoInside});
  if(palos.children.length)city.buildings.add(palos);
  city.buildings.add(createSantMiquel({projectUtm:(x,z)=>project(...palosToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:phoneDetail}));
- openPermanentExcavations([terrain.mesh,city.group,monuments.group,sacred.group,civic.group],Object.values(archaeology.sites).flatMap(s=>s.currentMasks||[s.currentMask]).filter(mask=>mask&&mask.permanent!==false));
+ const cuts=Object.values(archaeology.sites).flatMap(s=>s.currentMasks||[s.currentMask]).filter(mask=>mask&&mask.permanent!==false);
+ if(streets){
+  cuts.push(...streets.excavations.cuts);
+  streets.excavations.seal(streets.group,terrain.meshHeightAt);
+ }
+ openPermanentExcavations([terrain.mesh,city.group,monuments.group,sacred.group,civic.group],cuts);
  // Open the small present-day Almenara deposit in the terrain only.
  openPermanentExcavations([terrain.mesh],monuments.castle?.userData.currentMasks||[]);
  excavation=createExcavationController({scene,renderer,sites:{...Object.fromEntries(Object.entries(archaeology.sites).filter(([id])=>id!=='forum-plaza')),...(berenguerVisit()?.sectionMask?{berenguer:{id:'berenguer',cut:berenguerVisit().sectionMask,point:civic.points.berenguer,views:civic.views.berenguer}}:{})},contextRoots:(site,mask)=>[city.group,monuments.group,sacred.group,civic.group,...(site?.id==='circo'&&mask.includeSiteContext?Object.values(archaeology.sites).filter(other=>other!==site).map(other=>other.group):[])],terrainMeshes:[terrain.mesh,...terrain.group.children.filter(o=>o.name==='Zócalos bajo las cimentaciones')],heightAt:urban.groundHeight});excavation.group.visible=false;added.push(excavation.group);
