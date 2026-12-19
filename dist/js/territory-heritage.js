@@ -15,6 +15,12 @@ import {sampleHeritageBarriers} from './territory-collision-heritage.js';
 import {reliefDelta} from './territory-heritage-relief.js';
 import {heritageLights} from './territory-heritage-lights.js';
 
+// Glorieta includes the same Consistorial exterior in its context. Choose
+// exactly one resident exterior without widening the mobile model window.
+export function syncTownHallRepresentations(silhouette,context,native){
+ if(context)context.visible=!native;
+ if(silhouette)silhouette.visible=!native&&!context;
+}
 export async function createHeritage({scene,renderer,heightAt,project,grids,mobile=false,onChange=()=>{},onError=console.warn}){
  const inventory=await loadHeritageCatalog(project);
  const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
@@ -158,7 +164,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   activeBarriers=null;
   syncTheatreVisibility();
   const townHallContext=loaded.get('glorieta')?.townHallContext;
-  if(townHallContext)townHallContext.visible=!loaded.has('ayuntamiento');
+  syncTownHallRepresentations(low.get('ayuntamiento'),townHallContext,loaded.has('ayuntamiento'));
   excavation.set(theatreEarlierMode()?theatreEarlier.ground.contextCut:status.visit?.contextCut);
   for(const [id,item] of loaded)item.sectionOccluder.value=requestedStop?.model===id?0:1;
   indexClaims();

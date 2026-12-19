@@ -222,7 +222,23 @@ const swOldRecords=structuredClone(records);delete swOldRecords[id].survey.ceacv
 const swOld=makeAtlas(swOldRecords).sites[id].group.getObjectByName(fraresName);
 const swNames=['Alqueria dels Frares · se','Alqueria dels Frares · acceso SW'];
 const swOwn=name=>[...swNames,'Alqueria dels Frares · testero suroeste'].some(prefix=>name===prefix||name.startsWith(prefix+' · '));
-assert.equal(timberDigest(shellMeshes(frares).filter(([name])=>!swOwn(name))),timberDigest(shellMeshes(swOld).filter(([name])=>!swOwn(name))));
+// The documented zócalo and exterior finish belong to swEntry too. They
+// must disappear with that fixture, without changing any other shell mesh.
+const swAdditional=[
+ 'Alqueria dels Frares · acabado a pie de puerta SW',
+ 'Alqueria dels Frares · zócalo de entrada SW · #a37d64',
+ 'Alqueria dels Frares · zócalo de entrada SW · #b09c81',
+];
+const swBeforeRows=shellMeshes(swOld).filter(([name])=>!swOwn(name));
+const swAfterRows=shellMeshes(frares).filter(([name])=>!swOwn(name));
+for(const name of swAdditional){
+ assert.equal(swBeforeRows.filter(([part])=>part===name).length,0,name);
+ const meshes=swAfterRows.filter(([part])=>part===name);
+ assert.equal(meshes.length,1,name);
+ assert.ok(meshes[0][1].length>=9,name);
+}
+assert.equal(timberDigest(swAfterRows.filter(([name])=>!swAdditional.includes(name))),timberDigest(swBeforeRows),
+ 'Todas las mallas ajenas al frente SW y sus acabados deben permanecer iguales');
 const onlyRoof=group=>{
  const g=group.getObjectByName(swNames[0]).geometry;
  return g.attributes.position.array.slice(0,3*g.groups.find(row=>row.materialIndex===0).count);

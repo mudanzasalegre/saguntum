@@ -970,6 +970,118 @@ function casinoMassing(env,place,record){
  return g.mesh();
 }
 
+// Only the joined offices; Casino, the houses and their landscaped lots
+// retain their own models. The arch is a visual hole, not a walkability edit.
+const officeId='cat-8338801YJ3983N_part28-0';
+function gerenciaFootprints(record){
+ const o=record?.structures?.[0];
+ return record?.catastroBuildingIds?.length===1&&record.catastroBuildingIds[0]==='8338801YJ3983N'&&
+  o?.kind==='office'&&o.catastroComponent===4&&o.footprint?.length===16&&o.roofComponents?.length===2&&
+  o.roofComponents.every(q=>q.length===4)&&Number.isFinite(o.height)?[o.footprint]:null;
+}
+function gerenciaMassing(env,place,record){
+ const {THREE:T,atlasProject,registerFrame,project,heightAt}=env;
+ const f=registerFrame(place,project),g=batch(T,f.world),o=record.structures[0],
+  toLocal=ring=>open(ring).map(ll=>{const p=atlasProject(...ll);return [p.x,p.z];}),
+  body=toLocal(o.footprint),heights=body.map(q=>{const v=f.world(...q);return heightAt(v.x,v.z);}),
+  ground=heights.reduce((n,h)=>n+h,0)/heights.length,bottom=Math.min(...heights)-.18,
+  plinth=ground+1.18,eave=plinth+o.height,front=0xd5c3a9,trim=0xe6d6bc,stone=0xa79a88,brick=0xad785f,roof=0xa27b63;
+ const p=([x,z],y)=>[x,y,z],q=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ for(const [i,a] of body.entries()){
+  const b=body[(i+1)%body.length],L=d(a,b),surface=(l,r,s,t,c)=>g.quad(p(q(a,b,l),s),p(q(a,b,r),s),p(q(a,b,r),t),p(q(a,b,l),t),c);
+  if(i===5||i===10){
+   const lo=.375/L,hi=1-lo;
+   for(const [l,r] of [[0,lo],[hi,1]]){
+    surface(l,r,bottom,plinth,stone);surface(l,r,plinth,eave,front);
+   }
+   // Low tessellation of the two carpanel faces. The supported bay is open
+   // below the lintel and its upper section remains independent of the roofs.
+   const arch=t=>plinth+2.50+1.05*Math.sqrt(Math.max(0,1-(2*t-1)**2));
+   for(let j=0;j<12;j++){
+    const u=j/12,v=(j+1)/12,A=q(a,b,lo+(hi-lo)*u),B=q(a,b,lo+(hi-lo)*v);
+    g.quad(p(A,arch(u)),p(B,arch(v)),p(B,eave-.22),p(A,eave-.22),i===5?front:brick);
+   }
+   surface(lo,hi,eave-.22,eave,trim);
+  }else{
+   surface(0,1,bottom,plinth,stone);
+   surface(0,1,plinth,eave-.19,i<4||i>11?0xc7b19a:front);
+   surface(0,1,eave-.19,eave,trim);
+  }
+ }
+ // Flat cover is limited to the owned footprint. Two gabled bodies stay
+ // distinct above it, without a single roof that spans the whole site.
+ g.cap(body,eave-.035,0x9b8a77);
+ for(const ring of o.roofComponents.map(toLocal)){
+  const i=ring.reduce((k,p,i)=>d(p,ring[(i+1)%4])>d(ring[k],ring[(k+1)%4])?i:k,0),
+   [a,b,c,s]=Array.from({length:4},(_,j)=>ring[(i+j)%4]),l=q(a,s,.5),r=q(b,c,.5),y=eave+.035,top=eave+1.92;
+  g.quad(p(a,y),p(b,y),p(r,top),p(l,top),roof);
+  g.quad(p(s,y),p(l,top),p(r,top),p(c,y),roof);
+  g.tri(p(a,y),p(l,top),p(s,y),trim);
+  g.tri(p(b,y),p(c,y),p(r,top),trim);
+ }
+ return g.mesh();
+}
+
+// Only the Consistorial parcel. Glorieta may display this same exterior
+// natively, but neither its gardens nor its neighbouring buildings are IDs here.
+const townHallIds=Array.from({length:9},(_,i)=>'cat-3559301YJ3935H_part'+(i+1)+'-0');
+function townHallFootprints(record){
+ return record?.scene?.module==='./ayuntamiento.js'&&record.footprint?.length===4&&
+  record.buildingIds?.length===townHallIds.length&&townHallIds.every(id=>record.buildingIds.includes(id))?[record.footprint]:null;
+}
+function townHallMassing(env,place,record){
+ const {THREE:T,atlasProject,registerFrame,project,heightAt}=env;
+ const f=registerFrame(place,project),p=q=>{const b=atlasProject(...q);return [b.x,b.z];};
+ const rim=record.footprint.map(p),[A,B]=rim,a=p([-.27844315,39.68001395]),w=Math.hypot(B[0]-A[0],B[1]-A[1]),c=(B[0]-A[0])/w,s=(B[1]-A[1])/w,
+  local=([x,z])=>[(x-a[0])*c+(z-a[1])*s,-(x-a[0])*s+(z-a[1])*c],at=(x,z)=>f.world(a[0]+x*c-z*s,a[1]+x*s+z*c),g=batch(T,at);
+ const center=at(0,0),base=heightAt(center.x,center.z),border=rim.map(local),bottom=Math.min(base-.22,...border.map(q=>{const t=at(...q);return heightAt(t.x,t.z)-.22;}));
+ const h=w/2,depth=17.63,deck=base+14.16,stone=0xb99f83,wall=0xded3ba,trim=0xe6dac0,roof=0xb28877,metal=0xa9aba2,shadow=0x5c5145;
+ const point=(p,y)=>[p[0],y,p[1]];
+ border.forEach((a,i)=>{
+  const b=border[(i+1)%border.length];
+  g.quad(point(a,bottom),point(b,bottom),point(b,base+5.88),point(a,base+5.88),i===0?stone:wall);
+  g.quad(point(a,base+5.88),point(b,base+5.88),point(b,deck-.14),point(a,deck-.14),wall);
+  g.quad(point(a,deck-.14),point(b,deck-.14),point(b,deck+.48),point(a,deck+.48),trim);
+  if(i===2||i===3)g.quad(point(a,deck+.48),point(b,deck+.48),point(b,deck+1.40),point(a,deck+1.40),wall);
+ });
+ // Flat terracotta terrace and independent lantern, not an ordinary hip roof.
+ g.cap(border,deck,roof);
+ const x0=-3.30,x1=2.78,z0=-12.48,z1=-5.96,mid=(z0+z1)/2,y=base+14.75,ridge=base+15.45;
+ g.box((x0+x1)/2,mid,x1-x0,z1-z0,deck,y,trim);
+ g.quad([x0,y,z0],[x1,y,z0],[x1,ridge,mid],[x0,ridge,mid],metal);
+ g.quad([x0,ridge,mid],[x1,ridge,mid],[x1,y,z1],[x0,y,z1],metal);
+ g.tri([x0,y,z0],[x0,ridge,mid],[x0,y,z1],metal);g.tri([x1,y,z1],[x1,ridge,mid],[x1,y,z0],metal);
+ const panel=(x0,x1,y0,y1,z,color)=>g.quad([x0,base+y0,z],[x1,base+y0,z],[x1,base+y1,z],[x0,base+y1,z],color);
+ // The arched front bays are markers only, leaving the collision identical.
+ for(let i=0;i<5;i++){
+  const x=-h+w*(i+.5)/5,R=1.62,yy=2.84,z=.060;
+  panel(x-R,x+R,.10,yy,z,shadow);
+  for(let j=0;j<7;j++){
+   const a=j*Math.PI/7,b=(j+1)*Math.PI/7;
+   g.tri([x,base+yy,z],[x+R*Math.cos(a),base+yy+1.63*Math.sin(a),z],[x+R*Math.cos(b),base+yy+1.63*Math.sin(b),z],shadow);
+  }
+  panel(x-.65,x+.65,6.45,8.24,z,shadow);
+  panel(x-1.11,x-.31,11.72,13.43,z,shadow);panel(x+.31,x+1.11,11.72,13.43,z,shadow);
+ }
+ panel(-h,h,5.90,6.15,.095,trim);
+ panel(-h,h,15.46,15.62,.08,trim);
+ for(const side of [-1,1])for(let i=0;i<10;i++){
+  const x=side*(4.03+i*(h-4.25)/9);
+  panel(x-.095,x+.095,14.61,15.47,.05,trim);
+ }
+ function crown(x){return base+16.18+.82*(1+Math.cos(Math.PI*Math.min(1,Math.abs(x)/2.70)))/2;}
+ for(let i=0;i<12;i++){
+  const x=-3.75+i*.625,X=x+.625,y=crown(x),Y=crown(X);
+  g.quad([x,base+14.50,.09],[X,base+14.50,.09],[X,Y,.09],[x,y,.09],wall);
+  g.quad([x,y,.09],[X,Y,.09],[X,Y+.14,.12],[x,y+.14,.12],trim);
+ }
+ for(let i=0;i<12;i++){
+  const a=i*Math.PI/6,b=(i+1)*Math.PI/6;
+  g.tri([0,base+15.23,.14],[.72*Math.cos(a),base+15.23+.72*Math.sin(a),.14],[.72*Math.cos(b),base+15.23+.72*Math.sin(b),.14],0xc6c7bf);
+ }
+ return g.mesh();
+}
+
 // Central registry: keys are resident-model IDs, not separate visit IDs.
 const catalogue=[
  {key:'plaza-mayor',source:'santa-maria',make:church,
@@ -1002,7 +1114,9 @@ const catalogue=[
  {key:'economato',make:economatoMassing,footprints:r=>workerParts(r,'economato')?.map(p=>p.footprint),visualIds:workerCore.economato},
  {key:'sanatorio',make:sanatorioMassing,footprints:r=>workerParts(r,'sanatorio')?.map(p=>p.footprint),visualIds:workerCore.sanatorio},
  {key:'talleres',make:factoryMassing,footprints:talleresFootprints,visualIds:talleresIds},
- {key:'casino',make:casinoMassing,footprints:casinoFootprints,visualIds:casinoIds}
+ {key:'casino',make:casinoMassing,footprints:casinoFootprints,visualIds:casinoIds},
+ {key:'gerencia',make:gerenciaMassing,footprints:gerenciaFootprints,visualIds:[officeId]},
+ {key:'ayuntamiento',make:townHallMassing,footprints:townHallFootprints,visualIds:townHallIds}
 ];
 export function addCoreSilhouettes(groups,env){
  const {places,records,area,project,maskRing}=env,byId=new Map(places.map(p=>[p.id,p]));
