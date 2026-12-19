@@ -12,3 +12,11 @@ La parada `marjal-moros/senillar` mostraba una plataforma baja sin techo. Se sus
 ## Comprobaciones
 
 `node research/test-marjal-saladar-boardwalk.mjs --worker` compara las posiciones del trabajador frente a las del Simulador nativo. También verifica la cubierta de 3,96 × 3,38 m, diez niveles descendentes en la escalera modelada, geometría idéntica más allá de 6 m, ocho paradas y dos copias de la guía en sincronía. `--comparison-senillar <figura.svg>` genera una [comparativa de la geometría](paisajes-marjal-senillar-visores.webp) sin imágenes externas, relieve ni vegetación. La prueba no verifica la web pública ni un dispositivo físico.
+
+## La aproximación desde el camino
+
+En el recorte de 2025 se distingue una banda clara con dos cambios de rumbo, más ancha junto al pie de la escalera. El eje cartografiado [OSM 78613709](https://www.openstreetmap.org/way/78613709) es más recto. Los mosaicos de los visores muestran una traza recta y un claro lateral, pero no se pudo fechar su píxel. Las fotos de campo de [noviembre de 2022](https://es.wikiloc.com/rutas-senderismo/marjal-dels-moros-120233278) y [enero de 2023](https://milyunarutas.com/marjal-dels-moros-valencia) muestran el claro junto a la torre, no los dos empalmes de la banda clara. La franja oscura paralela no se identifica inequívocamente como cuneta, camino anterior o borde del firme.
+
+Sobre 31,16 m, los nueve centros de lectura se desvían entre 1,64 y 4,76 m del eje. Cuatro puntos consecutivos se separan al menos 3,34 m. La malla de esa vía, de 3,20 m de ancho, intercepta la vertical de los nueve controles en su eje y ninguna de las nueve en la banda clara. El extremo inferior es apenas 4 cm superior al semiancho, menos que la resolución de la imagen. Entre pares de puntos cambia la altura muestreada entre −7,6 y +3,3 cm: la diferencia que se observa es de trazado y no prueba una rampa ni un escalón. Los 8,78 m desde el **pie de escalera modelado** al eje son otro control, no el desvío de la banda.
+
+No se dibuja un sendero paralelo ni se certifica un acceso. Hace falta una vista de campo fechada que muestre ambos empalmes, el pie de la escalera y la relación con la franja oscura. Repetición CPU: `node research/check-marjal-senillar-aproximacion.mjs`, sobre los módulos distribuidos del corte `acba86fd`.
