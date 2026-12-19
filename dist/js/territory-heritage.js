@@ -170,9 +170,19 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   if(item)item.group.visible=shown;
   if(silhouette)silhouette.visible=shown&&!item;
  }
+ function syncDianaSilhouette(){
+  const bank=low.get('berenguer');
+  if(!bank||bank.userData.currentDianaFrom===undefined)return;
+  // While the authored historic version is still loading, keep the house
+  // but do not display the present-day wall under a historic caption.
+  bank.geometry.setDrawRange(0,historical==='berenguer'
+   ?bank.userData.currentDianaFrom
+   :bank.geometry.attributes.position.count);
+ }
  function notify(){
   activeBarriers=null;
   syncTheatreVisibility();
+  syncDianaSilhouette();
   const townHallContext=loaded.get('glorieta')?.townHallContext;
   syncTownHallRepresentations(low.get('ayuntamiento'),townHallContext,loaded.has('ayuntamiento'));
   excavation.set(theatreEarlierMode()?theatreEarlier.ground.contextCut:status.visit?.contextCut);
@@ -507,6 +517,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
    if(historical)loaded.get(historical)?.setHistorical(false);
    historical=enabled?modelId(id):null;
    if(historical)loaded.get(historical)?.setHistorical(true);
+   syncDianaSilhouette();
    activeBarriers=null;
    chooseLights();
    return true;

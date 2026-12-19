@@ -85,7 +85,7 @@ function batch(T,at){
   // No extra draw per material or shadow render of the distant silhouettes.
   return new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.92,side:T.DoubleSide}));
  }
- return {tri,quad,cap,prism,box,gable,mesh};
+ return {tri,quad,cap,prism,box,gable,mesh,vertexCount:()=>positions.length/3};
 }
 function church(env,place,record){
  const {THREE:T,atlasProject,registerFrame,project,heightAt}=env;
@@ -165,7 +165,25 @@ function house(env,place){
  g.prism(poly[1],61.85,72.65,C.lime,C.court);
  const [x,z]=mean(poly[1]);g.gable(x,z,13.4,5.5,72.65,1.08,-.15);
  g.prism(poly[3],61.85,67.30,C.lime,C.court);
- return g.mesh();
+ const houseVertices=g.vertexCount();
+ // Only the two photographed plaza-facing reaches of today's Diana wall.
+ // Same register/datum as createBerenguer; no western return, terrace or temple.
+ const diana=[[-.278743,39.6785668],[-.2787898,39.678586],[-.2789173,39.6786198]].map(ll=>atlasProject(...ll));
+ function band(a,b,from,atA,atB,width,shade){
+  const dx=b.x-a.x,dz=b.z-a.z,scale=width/(2*Math.hypot(dx,dz)),nx=-dz*scale,nz=dx*scale;
+  const ring=[[a.x+nx,a.z+nz],[b.x+nx,b.z+nz],[b.x-nx,b.z-nz],[a.x-nx,a.z-nz]];
+  const y=[atA,atB,atB,atA],p=([x,z],h)=>[x,h,z];
+  for(let i=0;i<4;i++){const j=(i+1)%4;g.quad(p(ring[i],from),p(ring[j],from),p(ring[j],y[j]),p(ring[i],y[i]),shade);}
+  g.quad(...ring.map((r,i)=>p(r,y[i])),shade);
+ }
+ for(let i=0;i<2;i++){
+  const a=diana[i],b=diana[i+1];
+  band(a,b,62.10,66.10,66.10,.72,0xb7a58d);
+  band(a,b,66.10,71.00,i===0?72:71.10,.44,0xa69b87);
+ }
+ const mesh=g.mesh();
+ mesh.userData.currentDianaFrom=houseVertices;
+ return mesh;
 }
 // Small profile helpers share the existing one-mesh, vertex-colour batch.
 function archedHole(width,base,height,rise){

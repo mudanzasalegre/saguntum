@@ -390,15 +390,38 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
     b.quad('stone',[a.x+nx*.025,ya,a.z+nz*.025],[c.x+nx*.025,yc,c.z+nz*.025],[c.x+nx*.025,Math.min(eave,ground(c.x,c.z)+.65),c.z+nz*.025],[a.x+nx*.025,Math.min(eave,ground(a.x,a.z)+.65),a.z+nz*.025],'#b2a58d');
     const angle=-Math.atan2(dz,dx);b.box('stone',mx+nx*.09,eave-.15,mz+nz*.09,length,.18,.24,angle,scaleColor(facade,1.03));
     const columns=Math.max(1,Math.min(8,Math.floor(length/3.25))),floors=Math.min(5,Math.max(1,Math.floor((eave-Math.min(...groundSamples))/3.05)));
+    const cavallers6=r.id==='cat-3459232YJ3935G_part1-0';
+    let cavallersLowest=null;
     for(let f=0;f<floors;f++)for(let n=0;n<columns;n++){
      const t=(n+1)/(columns+1),x=a.x+(c.x-a.x)*t,z=a.z+(c.z-a.z)*t,y=eave-1.05-f*3.05,low=y-1.45,gy=ground(x,z);if(low<gy+1.9)continue;
      const half=.48,at=(u,v,offset)=>[x+dx*u+nx*offset,v,z+dz*u+nz*offset];
      b.quad('glass',at(-half,low,.042),at(half,low,.042),at(half,y,.042),at(-half,y,.042),'#3c4947');
      for(const side of[-1,1]){const u=side*(half+.05);b.quad('plaster',at(u-.055,low-.07,.08),at(u+.055,low-.07,.08),at(u+.055,y+.09,.08),at(u-.055,y+.09,.08),scaleColor(facade,1.08));}
      b.box('stone',x+nx*.12,low-.07,z+nz*.12,1.18,.12,.3,angle,'#c9bfa9');b.box('wood',x+nx*.06,(low+y)/2,z+nz*.06,.055,1.45,.05,angle,'#82765f');
-     if(f===floors-1&&columns<=4&&length>5){
+     if(cavallers6&&i===0&&columns===1)cavallersLowest=low;
+     // The actual return has windows, not the generically generated balcony.
+     if(f===floors-1&&columns<=4&&length>5&&!(cavallers6&&i===3)){
       b.box('stone',x+nx*.4,low-.18,z+nz*.4,1.35,.12,.7,angle,'#c2b8a4');b.box('iron',x+nx*.73,low+.64,z+nz*.73,1.34,.045,.045,angle,'#4d5650');
       for(let k=0;k<8;k++){const u=(k/7-.5)*1.22;b.box('iron',x+dx*u+nx*.73,low+.22,z+dz*u+nz*.73,.035,.83,.035,angle,'#4c554f');}
+     }
+    }
+    // Cavallers 6: one balcony above the existing modelled portal.
+    // The municipal file and cadastral photo establish the relationship, not dimensions.
+    if(cavallersLowest!==null&&length>3.5&&length<5){
+     const y=cavallersLowest,rail=(u,v,n,w,h,d)=>b.box('iron',mx+dx*u+nx*n,v,mz+dz*u+nz*n,w,h,d,angle,'#4c554f');
+     b.box('stone',mx+nx*.237,y-.13,mz+nz*.237,1.22,.11,.45,angle,'#c2b8a4');
+     rail(0,y+.61,.441,1.16,.045,.045);
+     for(const side of[-1,1])rail(side*.55,y+.61,.225,.045,.045,.43);
+     for(let k=0;k<8;k++)rail((k/7-.5)*1.10,y+.255,.441,.027,.70,.033);
+     for(const side of[-1,1])rail(side*.55,y+.255,.225,.030,.70,.045);
+    }
+    // Only the low visible corner courses on the owner's return, ending at their own edge A.
+    if(cavallers6&&i===3&&length>5.5&&length<7.5){
+     const a0=ground(c.x,c.z);
+     for(let k=0;k<7;k++){
+      const lo=.10+k*.29,hi=lo+.225+.034*(k%2),run=.22+.13*(k%3)/2;
+      const at=(u,h)=>[c.x-dx*u+nx*.031,a0+h,c.z-dz*u+nz*.031];
+      b.quad('stone',at(run,lo),at(.026,lo+.018),at(.026,hi),at(run,hi-.018),k%2?'#b4a58c':'#b8ab92');
      }
     }
     if(length>3.5&&length<25){const gy=ground(mx,mz),at=(u,v)=>[mx+dx*u+nx*.07,v,mz+dz*u+nz*.07];b.quad('wood',at(-.58,gy+.04),at(.58,gy+.04),at(.58,Math.min(eave-.2,gy+2.28)),at(-.58,Math.min(eave-.2,gy+2.28)),'#71624f');b.box('stone',mx+nx*.08,gy+2.35,mz+nz*.08,1.37,.13,.19,angle,'#c6bba5');}

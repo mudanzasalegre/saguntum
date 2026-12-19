@@ -1,0 +1,213 @@
+{
+  "runtimeBaseline": "0c36f45e5b1e6f00b25803419ea6aa9631faf130",
+  "device": "WebKit headless with 375x664 CSS px, DPR 3, touch emulation; not physical Safari/WebGPU",
+  "tests": {
+    "atlas": {
+      "baseline": {
+        "proof": {
+          "low": true,
+          "verts": 255,
+          "count": 255,
+          "native": false,
+          "history": null,
+          "slots": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3415.0699999999997,
+            138.6,
+            -746.1
+          ],
+          "target": [
+            3377.9499999999994,
+            66.1,
+            -626.14
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 30,
+          "targetLift": 4.044500000000021,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 145,
+        "fov": 30
+      },
+      "candidate": {
+        "proof": {
+          "low": true,
+          "verts": 375,
+          "count": 375,
+          "native": false,
+          "history": null,
+          "slots": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3415.0699999999997,
+            138.6,
+            -746.1
+          ],
+          "target": [
+            3377.9499999999994,
+            66.1,
+            -626.14
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 30,
+          "targetLift": 4.044500000000021,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 145,
+        "fov": 30
+      },
+      "visit": {
+        "low": false,
+        "verts": 375,
+        "count": 375,
+        "native": true,
+        "history": null,
+        "slots": 1
+      },
+      "historical": {
+        "low": false,
+        "verts": 375,
+        "count": 255,
+        "native": true,
+        "history": "berenguer",
+        "slots": 1
+      },
+      "restored": {
+        "low": false,
+        "verts": 375,
+        "count": 375,
+        "native": true,
+        "history": null,
+        "slots": 1
+      },
+      "plan": {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "graphics": "2d"
+      }
+    },
+    "sim": {
+      "baseline": {
+        "proof": {
+          "low": true,
+          "verts": 255,
+          "count": 255,
+          "native": false,
+          "history": null,
+          "slots": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3415.0699999999997,
+            138.6,
+            -746.1
+          ],
+          "target": [
+            3377.9499999999994,
+            66.1,
+            -626.14
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 30,
+          "targetLift": 4.044500000000021,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 145,
+        "fov": 30
+      },
+      "candidate": {
+        "proof": {
+          "low": true,
+          "verts": 375,
+          "count": 375,
+          "native": false,
+          "history": null,
+          "slots": 0
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            3415.0699999999997,
+            138.6,
+            -746.1
+          ],
+          "target": [
+            3377.9499999999994,
+            66.1,
+            -626.14
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 30,
+          "targetLift": 4.044500000000021,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 145,
+        "fov": 30
+      },
+      "visit": {
+        "low": false,
+        "verts": 375,
+        "count": 375,
+        "native": true,
+        "history": null,
+        "slots": 1
+      },
+      "historical": {
+        "low": false,
+        "verts": 375,
+        "count": 255,
+        "native": true,
+        "history": "berenguer",
+        "slots": 1
+      },
+      "restored": {
+        "low": false,
+        "verts": 375,
+        "count": 375,
+        "native": true,
+        "history": null,
+        "slots": 1
+      },
+      "plan": {
+        "place": "diana",
+        "stop": "diana-conjunto",
+        "graphics": "2d"
+      }
+    }
+  },
+  "candidateSourceSha256": {
+    "dist/js/territory-heritage.js": "d59bd4ccb2a0d821577c6398dce37b4da54c349d649da181f4738f4366adbecb",
+    "dist/js/territory-heritage-silhouettes.js": "95b5b007df3e1d8d135d8b226b3045940e0acc3d9ab661d51d9222259fe7fee4"
+  },
+  "constraints": {
+    "trianglesAdded": 40,
+    "extraDraws": 0,
+    "rawJsBytesAdded": 1464,
+    "gzip9JsBytesAdded": 549,
+    "extraNetworkRequestsBySource": 0,
+    "sameDetailedModel": true,
+    "sameClaimsAndNavigation": true
+  }
+}

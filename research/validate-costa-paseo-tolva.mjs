@@ -4,6 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createCoastPier} from '../dist/js/coast-pier.js';
 import {renderStopPhotoCollection} from '../dist/js/castle-panel.js';
+import {assertArchiveLinks} from './costa-paseo-archive-link-check.mjs';
 
 const json=name=>JSON.parse(readFileSync(new URL('../dist/assets/data/'+name+'.json',import.meta.url)));
 const data=json('coast-pier'),project=(lon,lat)=>({x:(lon+.278)*111320*Math.cos(39.679*Math.PI/180),z:(39.679-lat)*111320});
@@ -26,7 +27,12 @@ for(let i=0;i<orange.count;i++)if(orange.getZ(i)<tip+.35)endVertices.push(orange
 assert.ok(endVertices.length>12&&Math.max(...endVertices)-Math.min(...endVertices)>.6);
 assert.ok(groups(paseo).every(o=>!o.userData.publicWalkingSurface));
 const stop=json('pantalan-paseo-visit').stops.find(q=>q.id==='pantalan-paseo-tolva'),guide=json('pantalan-paseo-visit');
-assert.equal((renderStopPhotoCollection(stop.gallery).match(/target="_blank" rel="noopener noreferrer"/g)||[]).length,3);
+assertArchiveLinks(renderStopPhotoCollection(stop.gallery),stop,[
+ 'https://aytosagunto.es/media/dzub0bxf/img_4474-c.jpg',
+ 'https://aytosagunto.es/media/te1bkezc/img_4478-c.jpg',
+ 'https://www.valenciaport.com/el-origen-del-puerto-de-sagunto/tolva-del-pantalan-de-la-compania-minera-de-sierra-menera/',
+ 'https://www.atpiluminacion.com/puerto-de-sagunto-ale.html'
+]);
 assert.ok(stop.facts.at(-1).sourceIds.every(id=>guide.sources.some(s=>s.id===id)));
 const digest=(group,filter=()=>true)=>{
  const h=createHash('sha256');
