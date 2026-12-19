@@ -8,6 +8,7 @@ import {refineFosoTerrain} from './castle-ciudadela-foso-refine.js';
 import {conservationGround} from './territory-heritage-ground.js';
 import {setSurfaceBuildings,terrainTextureLimits} from './territory-surface-photo.js';
 import {describeGroundEffect} from './territory-ground-effects.js';
+import {marjalPanoramaApronGeometry,marjalPanoramaApronMaterial} from './territory-marjal-panoramica-ground.js';
 
 export async function resource(url, type='json') {
   const response=await fetch(url);
@@ -115,6 +116,7 @@ export async function buildGround(scene,grids,heightAt,renderer) {
     block.mesh=new T.Mesh(g,mat);block.mesh.receiveShadow=true;group.add(block.mesh);
   }
   scene.add(group);
+  let panoramaMaterial=null;
   function update(x,z,alt){
     heritageGround.update();
     updateOrtho(x,z,alt);
@@ -127,6 +129,7 @@ export async function buildGround(scene,grids,heightAt,renderer) {
       if(want!==p.div)changes.push({p,want,d});
     }
     for(const {p,want} of changes.sort((a,b)=>a.d-b.d).slice(0,2)){
+      if(p.panorama){p.panorama.removeFromParent();p.panorama.geometry.dispose();p.panorama=null;}
       if(p.mesh){p.mesh.removeFromParent();p.mesh.geometry.dispose();p.mesh=null;}
       if(p.x<lower.minX-1&&p.z<lower.minZ-1&&p.x+p.w>lower.maxX+1&&p.z+p.h>lower.maxZ+1)lowerCutSample=null;
       if(want!==coarseDiv){
@@ -134,8 +137,17 @@ export async function buildGround(scene,grids,heightAt,renderer) {
         // Cast the measured hills close to the camera. The depth pass observes
         // the same excavation and pavement masks as the visible ground.
         p.mesh.castShadow=want>=60;p.mesh.customDepthMaterial=heritageGround.depth;group.add(p.mesh);
+        const apron=marjalPanoramaApronGeometry(p.mesh.geometry,p.x,p.z,p.w,p.h,want);
+        if(apron){
+          panoramaMaterial??=marjalPanoramaApronMaterial();
+          p.panorama=new T.Mesh(apron,panoramaMaterial);p.panorama.name='Marjal · explanada de grava del mirador';
+          p.panorama.receiveShadow=true;p.mesh.add(p.panorama);
+        }
       }
       p.div=want;p.block.dirty=true;
+    }
+    if(panoramaMaterial&&!pieces.some(p=>p.panorama)){
+      panoramaMaterial.map.dispose();panoramaMaterial.dispose();panoramaMaterial=null;
     }
     if(changes.length)renderer.shadowMap.needsUpdate=true;
     for(const block of blocks.values())if(block.dirty){

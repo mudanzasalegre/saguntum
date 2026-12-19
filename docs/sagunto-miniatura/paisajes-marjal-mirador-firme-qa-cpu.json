@@ -1,0 +1,48 @@
+{
+  "area": "w164648414",
+  "nativeTerrainM": 5,
+  "identifiedRays": 4517,
+  "oldBuried": 4386,
+  "oldWorstBurialM": 1.0939,
+  "eastTrackNotModified": {
+    "id": "78627839:2",
+    "samplesBelowGround": 70,
+    "maxBurialM": 0.1019,
+    "sourceGeometry": "b9b3a383c147c683efad12d2db5313e21d02dcbd8fe3570fa570a72c7320dacc"
+  },
+  "verifiesExactTerrainContact": [
+    {
+      "division": 150,
+      "faces": 142,
+      "oldBuriedAtThisLOD": 4226,
+      "projectedAreaM2": 281.87906,
+      "heightFromDrawnTerrainM": [
+        0.01795,
+        0.01805
+      ]
+    },
+    {
+      "division": 60,
+      "faces": 41,
+      "oldBuriedAtThisLOD": 3516,
+      "projectedAreaM2": 281.88152,
+      "heightFromDrawnTerrainM": [
+        0.01798,
+        0.01805
+      ]
+    },
+    {
+      "division": 24,
+      "visibility": "ortofoto original"
+    },
+    {
+      "division": 6,
+      "visibility": "ortofoto original"
+    }
+  ],
+  "maskTexture": [
+    256,
+    256
+  ],
+  "untouchedRoute": true
+}

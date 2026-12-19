@@ -1,0 +1,698 @@
+{
+  "base": "9f46960",
+  "scope": "marjal-moros/panoramica · w164648414",
+  "browser": "WebKit WebGL 2",
+  "physicalSafari": false,
+  "WebGPU": false,
+  "releaseDecision": "accept V2: visually continuous, no geometry change and no color outside documented apron",
+  "V1RetainedReason": "pre-existing track looked like a separate pronounced brown stripe against gravel",
+  "visualComparison": "paisajes-marjal-mirador-firme-visores.webp",
+  "browserChecks": [
+    {
+      "mode": "atlas",
+      "phase": "close",
+      "samePhysicalTerrainAndWalkAsBaseV1": true,
+      "lod": 150,
+      "pose": {
+        "target": [
+          5055.7,
+          7.63,
+          4786.1
+        ],
+        "eye": [
+          5041.8,
+          13.7,
+          4776.1
+        ],
+        "fov": 53
+      },
+      "overlay": {
+        "count": 142,
+        "isChild": true,
+        "shadow": [
+          false,
+          true
+        ],
+        "texture": 256
+      },
+      "materialRelease": {
+        "geometry": 0,
+        "map": 0,
+        "material": 0
+      },
+      "verifiedPhoto": "mirador-panoramico-icv-2025.webp",
+      "tonalDiagnostics": {
+        "points": {
+          "road": [
+            [
+              [
+                110.5404411764706,
+                83.77941176470588,
+                62.38970588235294
+              ],
+              [
+                110.5404411764706,
+                83.77941176470588,
+                62.38970588235294
+              ]
+            ],
+            [
+              [
+                110.52884615384616,
+                84.09134615384616,
+                62.75
+              ],
+              [
+                110.52884615384616,
+                84.09134615384616,
+                62.75
+              ]
+            ]
+          ],
+          "seam": [
+            [
+              [
+                148.6078431372549,
+                144.19117647058823,
+                130.44607843137254
+              ],
+              [
+                140.34803921568627,
+                133.01960784313727,
+                117.83823529411765
+              ]
+            ],
+            [
+              [
+                146.3144399460189,
+                141.582995951417,
+                127.53846153846153
+              ],
+              [
+                132.20782726045883,
+                122.54520917678812,
+                106.38461538461539
+              ]
+            ]
+          ],
+          "far": [
+            [
+              [
+                141.75584415584416,
+                136.72987012987014,
+                122.19047619047619
+              ],
+              [
+                141.75584415584416,
+                136.72987012987014,
+                122.19047619047619
+              ]
+            ]
+          ]
+        },
+        "RGBEdgeDistancesV1ToV2": [
+          [
+            98.64267966480719,
+            79.92264525550415
+          ],
+          [
+            93.7200259711105,
+            62.06977898278168
+          ]
+        ],
+        "strongDelta": 10415,
+        "strongDeltaOutsideApronRoi": 0,
+        "outOfSeamRgb": [
+          0.0
+        ]
+      }
+    },
+    {
+      "mode": "atlas",
+      "phase": "middle",
+      "samePhysicalTerrainAndWalkAsBaseV1": true,
+      "lod": 60,
+      "pose": {
+        "target": [
+          5055.7,
+          7.63,
+          4786.1
+        ],
+        "eye": [
+          5038,
+          312,
+          4721
+        ],
+        "fov": 24
+      },
+      "overlay": {
+        "count": 41,
+        "isChild": true,
+        "shadow": [
+          false,
+          true
+        ],
+        "texture": 256
+      },
+      "materialRelease": {
+        "geometry": 1,
+        "map": 0,
+        "material": 0
+      },
+      "verifiedPhoto": "mirador-panoramico-icv-2025.webp",
+      "tonalDiagnostics": {
+        "points": {
+          "road": [
+            [
+              [
+                109.01754385964912,
+                90.12280701754386,
+                69.54385964912281
+              ],
+              [
+                104.52631578947368,
+                84.15789473684211,
+                62.719298245614034
+              ]
+            ],
+            [
+              [
+                109.0,
+                83.07352941176471,
+                61.88235294117647
+              ],
+              [
+                109.0,
+                83.07352941176471,
+                61.88235294117647
+              ]
+            ]
+          ],
+          "seam": [
+            [
+              [
+                114.17592592592592,
+                97.44444444444444,
+                80.02777777777777
+              ],
+              [
+                99.70370370370371,
+                78.17592592592592,
+                59.370370370370374
+              ]
+            ],
+            [
+              [
+                128.47794117647058,
+                125.47058823529412,
+                112.73529411764706
+              ],
+              [
+                128.47794117647058,
+                125.47058823529412,
+                112.73529411764706
+              ]
+            ]
+          ],
+          "far": [
+            [
+              [
+                113.05,
+                112.61666666666666,
+                102.29166666666667
+              ],
+              [
+                113.05,
+                112.61666666666666,
+                102.29166666666667
+              ]
+            ],
+            [
+              [
+                123.00826446280992,
+                121.23140495867769,
+                109.78512396694215
+              ],
+              [
+                123.00826446280992,
+                121.23140495867769,
+                109.78512396694215
+              ]
+            ]
+          ]
+        },
+        "RGBEdgeDistancesV1ToV2": [
+          [
+            13.788684472458481,
+            8.381936297668496
+          ],
+          [
+            69.013929142293,
+            69.013929142293
+          ]
+        ],
+        "strongDelta": 892,
+        "strongDeltaOutsideApronRoi": 0,
+        "outOfSeamRgb": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "mode": "atlas",
+      "phase": "far",
+      "samePhysicalTerrainAndWalkAsBaseV1": true,
+      "lod": 24,
+      "pose": {
+        "target": [
+          5055.7,
+          7.63,
+          4786.1
+        ],
+        "eye": [
+          4970,
+          1220,
+          4590
+        ],
+        "fov": 20
+      },
+      "overlay": null,
+      "materialRelease": {
+        "geometry": 2,
+        "map": 1,
+        "material": 1
+      },
+      "verifiedPhoto": "mirador-panoramico-icv-2025.webp",
+      "tonalDiagnostics": null
+    },
+    {
+      "mode": "atlas",
+      "phase": "veryfar",
+      "samePhysicalTerrainAndWalkAsBaseV1": true,
+      "lod": 6,
+      "pose": {
+        "target": [
+          5055.7,
+          7.63,
+          4786.1
+        ],
+        "eye": [
+          4800,
+          3655,
+          4500
+        ],
+        "fov": 20
+      },
+      "overlay": null,
+      "materialRelease": {
+        "geometry": 2,
+        "map": 1,
+        "material": 1
+      },
+      "verifiedPhoto": "mirador-panoramico-icv-2025.webp",
+      "tonalDiagnostics": null
+    },
+    {
+      "mode": "atlas",
+      "phase": "return",
+      "samePhysicalTerrainAndWalkAsBaseV1": true,
+      "lod": 150,
+      "pose": {
+        "target": [
+          5055.7,
+          7.63,
+          4786.1
+        ],
+        "eye": [
+          5041.8,
+          13.7,
+          4776.1
+        ],
+        "fov": 53
+      },
+      "overlay": {
+        "count": 142,
+        "isChild": true,
+        "shadow": [
+          false,
+          true
+        ],
+        "texture": 256
+      },
+      "materialRelease": {
+        "geometry": 2,
+        "map": 1,
+        "material": 1
+      },
+      "verifiedPhoto": "mirador-panoramico-icv-2025.webp",
+      "tonalDiagnostics": null
+    },
+    {
+      "mode": "sim",
+      "phase": "close",
+      "samePhysicalTerrainAndWalkAsBaseV1": true,
+      "lod": 150,
+      "pose": {
+        "target": [
+          5055.7,
+          7.63,
+          4786.1
+        ],
+        "eye": [
+          5041.8,
+          13.7,
+          4776.1
+        ],
+        "fov": 53
+      },
+      "overlay": {
+        "count": 142,
+        "isChild": true,
+        "shadow": [
+          false,
+          true
+        ],
+        "texture": 256
+      },
+      "materialRelease": {
+        "geometry": 1,
+        "map": 0,
+        "material": 0
+      },
+      "verifiedPhoto": "mirador-panoramico-icv-2025.webp",
+      "tonalDiagnostics": {
+        "points": {
+          "road": [
+            [
+              [
+                110.5404411764706,
+                83.77941176470588,
+                62.38970588235294
+              ],
+              [
+                110.5404411764706,
+                83.77941176470588,
+                62.38970588235294
+              ]
+            ],
+            [
+              [
+                110.52884615384616,
+                84.09134615384616,
+                62.75
+              ],
+              [
+                110.52884615384616,
+                84.09134615384616,
+                62.75
+              ]
+            ]
+          ],
+          "seam": [
+            [
+              [
+                148.6078431372549,
+                144.19117647058823,
+                130.44607843137254
+              ],
+              [
+                140.34803921568627,
+                133.01960784313727,
+                117.83823529411765
+              ]
+            ],
+            [
+              [
+                146.3144399460189,
+                141.582995951417,
+                127.53846153846153
+              ],
+              [
+                132.20782726045883,
+                122.54520917678812,
+                106.38461538461539
+              ]
+            ]
+          ],
+          "far": [
+            [
+              [
+                141.75584415584416,
+                136.72987012987014,
+                122.19047619047619
+              ],
+              [
+                141.75584415584416,
+                136.72987012987014,
+                122.19047619047619
+              ]
+            ]
+          ]
+        },
+        "RGBEdgeDistancesV1ToV2": [
+          [
+            98.64267966480719,
+            79.92264525550415
+          ],
+          [
+            93.7200259711105,
+            62.06977898278168
+          ]
+        ],
+        "strongDelta": 10376,
+        "strongDeltaOutsideApronRoi": 0,
+        "outOfSeamRgb": [
+          0.0
+        ]
+      }
+    },
+    {
+      "mode": "sim",
+      "phase": "middle",
+      "samePhysicalTerrainAndWalkAsBaseV1": true,
+      "lod": 60,
+      "pose": {
+        "target": [
+          5055.7,
+          7.63,
+          4786.1
+        ],
+        "eye": [
+          5038,
+          312,
+          4721
+        ],
+        "fov": 24
+      },
+      "overlay": {
+        "count": 41,
+        "isChild": true,
+        "shadow": [
+          false,
+          true
+        ],
+        "texture": 256
+      },
+      "materialRelease": {
+        "geometry": 2,
+        "map": 0,
+        "material": 0
+      },
+      "verifiedPhoto": "mirador-panoramico-icv-2025.webp",
+      "tonalDiagnostics": {
+        "points": {
+          "road": [
+            [
+              [
+                109.87719298245614,
+                91.73684210526316,
+                74.64912280701755
+              ],
+              [
+                105.49122807017544,
+                85.91228070175438,
+                68.35087719298245
+              ]
+            ],
+            [
+              [
+                109.0,
+                83.07352941176471,
+                61.88235294117647
+              ],
+              [
+                109.0,
+                83.07352941176471,
+                61.88235294117647
+              ]
+            ]
+          ],
+          "seam": [
+            [
+              [
+                114.17592592592592,
+                97.44444444444444,
+                80.02777777777777
+              ],
+              [
+                99.70370370370371,
+                78.17592592592592,
+                59.370370370370374
+              ]
+            ],
+            [
+              [
+                128.47794117647058,
+                125.47058823529412,
+                112.73529411764706
+              ],
+              [
+                128.47794117647058,
+                125.47058823529412,
+                112.73529411764706
+              ]
+            ]
+          ],
+          "far": [
+            [
+              [
+                113.05,
+                112.61666666666666,
+                102.29166666666667
+              ],
+              [
+                113.05,
+                112.61666666666666,
+                102.29166666666667
+              ]
+            ],
+            [
+              [
+                123.00826446280992,
+                121.23140495867769,
+                109.78512396694215
+              ],
+              [
+                123.00826446280992,
+                121.23140495867769,
+                109.78512396694215
+              ]
+            ]
+          ]
+        },
+        "RGBEdgeDistancesV1ToV2": [
+          [
+            8.943475760350875,
+            13.190759125272885
+          ],
+          [
+            69.013929142293,
+            69.013929142293
+          ]
+        ],
+        "strongDelta": 885,
+        "strongDeltaOutsideApronRoi": 0,
+        "outOfSeamRgb": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "mode": "sim",
+      "phase": "far",
+      "samePhysicalTerrainAndWalkAsBaseV1": true,
+      "lod": 24,
+      "pose": {
+        "target": [
+          5055.7,
+          7.63,
+          4786.1
+        ],
+        "eye": [
+          4970,
+          1220,
+          4590
+        ],
+        "fov": 20
+      },
+      "overlay": null,
+      "materialRelease": {
+        "geometry": 3,
+        "map": 1,
+        "material": 1
+      },
+      "verifiedPhoto": "mirador-panoramico-icv-2025.webp",
+      "tonalDiagnostics": null
+    },
+    {
+      "mode": "sim",
+      "phase": "veryfar",
+      "samePhysicalTerrainAndWalkAsBaseV1": true,
+      "lod": 6,
+      "pose": {
+        "target": [
+          5055.7,
+          7.63,
+          4786.1
+        ],
+        "eye": [
+          4800,
+          3655,
+          4500
+        ],
+        "fov": 20
+      },
+      "overlay": null,
+      "materialRelease": {
+        "geometry": 3,
+        "map": 1,
+        "material": 1
+      },
+      "verifiedPhoto": "mirador-panoramico-icv-2025.webp",
+      "tonalDiagnostics": null
+    },
+    {
+      "mode": "sim",
+      "phase": "return",
+      "samePhysicalTerrainAndWalkAsBaseV1": true,
+      "lod": 150,
+      "pose": {
+        "target": [
+          5055.7,
+          7.63,
+          4786.1
+        ],
+        "eye": [
+          5041.8,
+          13.7,
+          4776.1
+        ],
+        "fov": 53
+      },
+      "overlay": {
+        "count": 142,
+        "isChild": true,
+        "shadow": [
+          false,
+          true
+        ],
+        "texture": 256
+      },
+      "materialRelease": {
+        "geometry": 3,
+        "map": 1,
+        "material": 1
+      },
+      "verifiedPhoto": "mirador-panoramico-icv-2025.webp",
+      "tonalDiagnostics": null
+    }
+  ],
+  "plain": [
+    "Atlas clásico plano",
+    "Atlas progresivo plano",
+    "Simulador plano",
+    "Atlas móvil ligero"
+  ]
+}

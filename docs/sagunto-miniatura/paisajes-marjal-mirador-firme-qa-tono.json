@@ -1,0 +1,41 @@
+{
+  "base": "retained panoramic apron V1; tonal proposal only",
+  "maskUnchanged": true,
+  "geometrySourceIdentical": true,
+  "alpha": "815fc3eb8b6ce7a396a4bae6a5bcd1266d4c8ce843ee2c95ba04d7189c32c0bd",
+  "nearTrack": {
+    "count": 6326,
+    "rgb": [
+      111.67,
+      88.67,
+      67.67
+    ],
+    "beforeRgb": [
+      148.85,
+      136.85,
+      117.85
+    ]
+  },
+  "otherGravel": {
+    "count": 15856,
+    "rgb": [
+      149.58,
+      137.58,
+      118.58
+    ],
+    "beforeRgb": [
+      149.58,
+      137.58,
+      118.58
+    ]
+  },
+  "changedRgb": {
+    "pixels": 12184,
+    "atFullOpacity": 10902,
+    "greaterThan12": 10741,
+    "maxDistanceM": 3.1430317003891104
+  },
+  "totalVisible": 30456,
+  "rgbChangedPercent": 40.01,
+  "validatedRgbInRenderer": false
+}
