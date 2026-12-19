@@ -20,7 +20,10 @@ try{
    reducedMotion:'reduce',isMobile:touch,hasTouch:touch});
  page.on('pageerror',e=>errors.push(String(e)));
  page.on('console',m=>{if(m.type()==='error'||/WebGL.*(CONTEXT_LOST|INVALID_|out of memory)|Visita 3D ·/.test(m.text()))errors.push(m.text());});
- page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()]);});
+ page.on('response',r=>{
+  if(r.status()>=400)errors.push([r.status(),r.url()]);
+  if(/\/mobile\/[^/]+\.mesh(\?|$)/.test(r.url()))errors.push(['light guide silhouette in 3D',r.url()]);
+ });
  let first=true;
  async function check(region,route,selected,ids){
   const start=Date.now();
@@ -34,11 +37,15 @@ try{
   await page.evaluate(async()=>{for(let i=0;i<5;i++)await new Promise(requestAnimationFrame);});
   const sample=await page.evaluate(()=>{
    const a=window.atlasStatus;
-   return {id:location.hash,selected:a.selected,region:a.activeRegion,native:a.nativePlaces,
+   return {id:location.hash,selected:a.selected,region:a.activeRegion,native:a.nativePlaces,street:a.streetPlaces,
     triangles:a.graphics.triangleCount,overflow:document.documentElement.scrollWidth-innerWidth};
   });
   const missing=ids.filter(id=>!sample.native?.includes(id));
   if(missing.length)errors.push([route,'missing native models',...missing]);
+  const expected=places.filter(p=>p.region===region).map(p=>p.id);
+  const drawn=[...sample.native||[],...sample.street||[]];
+  const absent=expected.filter(id=>!drawn.includes(id));
+  if(absent.length||drawn.length!==expected.length)errors.push([route,'exterior coverage',absent,drawn]);
   if(sample.overflow>1)errors.push([route,'horizontal overflow',sample.overflow]);
   if(dir)await page.screenshot({path:join(dir,route+'.jpg'),type:'jpeg',quality:90,timeout:60000});
   samples.push({...sample,ms:Date.now()-start});

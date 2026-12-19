@@ -41,27 +41,30 @@ export function overviewModels({places,records,area,project,heightAt}){
    }
   }
  }
- follow(area.castlePolygon,5,2.45);
- for(const w of area.castleWalls){
-  // The mapped exterior face of the theatre (not a castle rampart) is
-  // replaced by the theatre itself, including its open west portal.
-  if(String(w.id)==='1199467403')continue;
-  follow(w.coordinates,Number(w.height)||2.1,1.6,String(w.id));
+ const castle=places.find(p=>p.id==='castle');
+ if(castle){
+  follow(area.castlePolygon,5,2.45);
+  for(const w of area.castleWalls){
+   // The mapped exterior face of the theatre (not a castle rampart) is
+   // replaced by the theatre itself, including its open west portal.
+   if(String(w.id)==='1199467403')continue;
+   follow(w.coordinates,Number(w.height)||2.1,1.6,String(w.id));
+  }
+  const gate=almenaraOverview({wall,frame:registerFrame(castle,project),atlasProject,heightAt});
+  const castleOverview=gate?new THREE.Group():boxes(wall,0xc2a981);
+  if(gate){
+   castleOverview.add(boxes(gate.remaining,0xc2a981),gate.front);
+   // Only the mapped duplicate of this exact chamber, not a second building.
+   castleOverview.userData.legacyVisualClaimIds=gate.visualIds;
+  }
+  // The reserve used these rings for extents and navigation before Almenara
+  // was drawn. Keep them intact, even where an opaque proxy is clipped.
+  castleOverview.userData.claims=footprints(wall);
+  groups.set('castle',castleOverview);
  }
- const castle=places.find(p=>p.id==='castle'),gate=almenaraOverview({wall,frame:registerFrame(castle,project),atlasProject,heightAt});
- const castleOverview=gate?new THREE.Group():boxes(wall,0xc2a981);
- if(gate){
-  castleOverview.add(boxes(gate.remaining,0xc2a981),gate.front);
-  // Only the mapped duplicate of this exact chamber, not a second building.
-  castleOverview.userData.legacyVisualClaimIds=gate.visualIds;
- }
- // The reserve used these rings for extents and navigation before Almenara
- // was drawn. Keep them intact, even where an opaque proxy is clipped.
- castleOverview.userData.claims=footprints(wall);
- groups.set('castle',castleOverview);
  const place=places.find(p=>p.id==='horno');
- groups.set('horno',hornoOverview({place,heightAt,maskRing,frame:registerFrame(place,project)}));
- const pier=records['pantalan-maritimo'].survey;
+ if(place)groups.set('horno',hornoOverview({place,heightAt,maskRing,frame:registerFrame(place,project)}));
+ const pier=places.some(p=>p.id==='pantalan-paseo')&&records['pantalan-maritimo']?.survey;
  if(pier?.axis){
   const p=places.find(p=>p.id==='pantalan-paseo'),frame=registerFrame(p,project);
   const a=atlasProject(...pier.axis.origin),[ux,uz]=pier.axis.unit;

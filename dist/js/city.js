@@ -175,7 +175,7 @@ function contextFacadeTexture(){
  const texture=new THREE.CanvasTexture(c);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
 }
 
-export function createCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelief=null,regionalBuildings=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),exclusions=[],vegetationExclusions=[],inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580,marjalEraReserve=false}) {
+export function createCity({data,project,heightAt,urban,saguntoFabric=null,saguntoRelief=null,regionalBuildings=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),reserveReplacedBuildings=false,exclusions=[],vegetationExclusions=[],inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580,marjalEraReserve=false}) {
   const group=new THREE.Group();group.name=data.title||'Sagunto · cartografía urbana';
   const crop=data.bounds||{minX:-950,maxX:1100,minZ:-850,maxZ:1100};
   const detailAreas=Array.isArray(detailBounds)?detailBounds:[detailBounds];
@@ -716,6 +716,13 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   if(palmeraFinish)roads.add(palmeraFinish);
   roads.userData={giletContactTriangles:giletTriangles,cristReiContactTriangles:cristReiTriangles,wayCount:visibleWays.size,stairTreads,supportCount,taggedWidths:urban?.stats.taggedWidths||0,easternGroundContact:{sourceIds:[...easternPathIds],triangles:easternPathTriangles,radiusM:60,liftM:.025},profile:'Longitudinal DEM samples; pavement widths, treads and transverse grading are interpreted.'};
 
+  // A phone can replace the original block with an authored exterior. Keep
+  // its cadastral outline in the planting grid, including the canopy margin.
+  if(reserveReplacedBuildings)for(const b of data.buildings){
+    if(!excludeBuildingIds.has(String(b.id)))continue;
+    const p=cleanPolygon(b.coordinates,project);
+    if(p.length>2)buildingGrid.add(bounds(p),{p},7);
+  }
   const naturalPolys=(data.landcover||[]).filter(l=>['wood','forest','scrub','park','garden','orchard','grass'].includes(l.kind)).map(l=>({kind:l.kind,p:cleanPolygon(l.coordinates,project)})).filter(l=>l.p.length>2);
   const natureGrid=new SpatialGrid(80);
   for(const p of naturalPolys){const b=bounds(p.p);if(b.maxX<crop.minX||b.minX>crop.maxX||b.maxZ<crop.minZ||b.minZ>crop.maxZ)continue;natureGrid.add({minX:Math.max(crop.minX,b.minX),maxX:Math.min(crop.maxX,b.maxX),minZ:Math.max(crop.minZ,b.minZ),maxZ:Math.min(crop.maxZ,b.maxZ)},p);}

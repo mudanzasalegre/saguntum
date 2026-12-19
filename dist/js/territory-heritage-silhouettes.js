@@ -1121,8 +1121,10 @@ const catalogue=[
 export function addCoreSilhouettes(groups,env){
  const {places,records,area,project,maskRing}=env,byId=new Map(places.map(p=>[p.id,p]));
  for(const {key,source=key,make,footprints,visualIds=ids[key]} of catalogue){
-  const place=byId.get(key),record=records[source],rings=footprints(record,area);
-  if(!place||!byId.has(source)||!record?.coordinate||!rings?.length)continue;
+  const place=byId.get(key),record=records[source];
+  if(!place||!byId.has(source)||!record?.coordinate)continue;
+  const rings=footprints(record,area);
+  if(!rings?.length)continue;
   const mesh=make(env,place,record);
   mesh.userData.visualClaimIds=visualIds;
   // These geometrical extents are only for distance-to-site, never erasure.
