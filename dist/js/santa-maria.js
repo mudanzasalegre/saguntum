@@ -281,7 +281,7 @@ class Batch{
     m=new THREE.MeshStandardMaterial({color:def.color,roughness:def.roughness,metalness:def.metalness||0,map:def.map?textures[def.map]:null,transparent:!!def.transparent,opacity:def.opacity??1,alphaTest:def.alphaTest??0,vertexColors:true,side:paleGlass||innerGlass?THREE.FrontSide:THREE.DoubleSide,
      ...(paleGlass?{emissive:'#adc6bf',emissiveIntensity:.15}:innerGlass?{emissive:'#f3d9b1',emissiveIntensity:.52,emissiveMap:textures.vidrioInterior}:{})});
    const g=new THREE.BufferGeometry();for(const[name,a,size]of[['position',arr.p,3],['normal',arr.n,3],['uv',arr.u,2],['color',arr.c,3]])g.setAttribute(name,new THREE.Float32BufferAttribute(a,size));g.computeBoundingBox();g.computeBoundingSphere();
-   const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=kind!=='glass'&&kind!=='orlaAltar'&&kind!=='panoMediodia'&&kind!=='juntaMediodia'&&!innerGlass;mesh.receiveShadow=!innerGlass;
+   const mesh=new THREE.Mesh(g,m);mesh.name='Santa María · '+component+' · '+kind;mesh.castShadow=component!=='marca-sagrari-abside'&&kind!=='glass'&&kind!=='orlaAltar'&&kind!=='panoMediodia'&&kind!=='juntaMediodia'&&!innerGlass;mesh.receiveShadow=!innerGlass;
    mesh.userData={santaMariaFabric:true,component,period,materialKind:kind,baseColor:m.color.clone(),baseMap:m.map,baseEmissiveMap:m.emissiveMap,sourceKeys:['sm-cabrera-1987','sm-zaragoza-2000','sm-turismo'],dimensionStatus:'Approximate visual / plan registration; not a measured elevation'};
    group.add(mesh);materials.push(m);geometries.push(g);
   }
@@ -967,6 +967,11 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
    for(let j=0;j<a.length;j++){const k=(j+1)%a.length;quad(strip,a[j],c[j],c[k],a[k]);}
    for(let j=1;j<a.length-1;j++)strip.push(...a[0],...a[j],...a[j+1],...c[0],...c[j+1],...c[j]);
    b.raw(K('faja-sagrari-abside','mixed','stone'),strip,.92);
+   // One small square impression appears at the same place in Joanbanjo
+   // (2011) and reidrac (2008). Exterior surface cue only, not a drilled hole.
+   const mark=[],s=(u,y)=>at(u,[.487,y]);
+   quad(mark,s(-1.61,6.25),s(-1.43,6.25),s(-1.43,6.41),s(-1.61,6.41));
+   b.raw(K('marca-sagrari-abside','medieval','dark'),mark,.82);
   }
   b.box(K('abside','mixed','trim'),x,25.02,z,w+.12,.28,1.12,yaw);
  }
