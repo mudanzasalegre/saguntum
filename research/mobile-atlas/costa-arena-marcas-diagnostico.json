@@ -1,0 +1,151 @@
+{
+  "base": "03d3b2be4fe2706e39895c80e2f5f8d5f1341288",
+  "distBase": "5abef21e9ca966e0216f8410699fa9e150ab25f0",
+  "proof": {
+    "atlas-base": {
+      "baseline": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 29,
+          "receives": 28,
+          "sea": true,
+          "streets": true
+        }
+      },
+      "shadow": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 49,
+          "receives": 1,
+          "sea": true,
+          "streets": true
+        }
+      },
+      "restore1": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 63,
+          "receives": 62,
+          "sea": true,
+          "streets": true
+        }
+      },
+      "sea": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 70,
+          "receives": 69,
+          "sea": false,
+          "streets": true
+        }
+      },
+      "restore2": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 70,
+          "receives": 69,
+          "sea": true,
+          "streets": true
+        }
+      },
+      "streets": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 70,
+          "receives": 69,
+          "sea": true,
+          "streets": false
+        }
+      },
+      "restore3": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 70,
+          "receives": 69,
+          "sea": true,
+          "streets": true
+        }
+      }
+    },
+    "sim-base": {
+      "baseline": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 51,
+          "receives": 50,
+          "sea": true,
+          "streets": true
+        }
+      },
+      "shadow": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 65,
+          "receives": 0,
+          "sea": true,
+          "streets": true
+        }
+      },
+      "restore1": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 69,
+          "receives": 68,
+          "sea": true,
+          "streets": true
+        }
+      },
+      "sea": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 69,
+          "receives": 68,
+          "sea": false,
+          "streets": true
+        }
+      },
+      "restore2": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 69,
+          "receives": 68,
+          "sea": true,
+          "streets": true
+        }
+      },
+      "streets": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 69,
+          "receives": 68,
+          "sea": true,
+          "streets": false
+        }
+      },
+      "restore3": {
+        "sameBlack": 526,
+        "blackTotal": 526,
+        "override": {
+          "terrainMeshes": 69,
+          "receives": 68,
+          "sea": true,
+          "streets": true
+        }
+      }
+    }
+  },
+  "note": "Instrumentación temporal, no se cambió la aplicación. La visibilidad de mar y calles es de sus grupos registrados, no de todo posible efecto. La malla de terreno recibe teselas nuevas durante la toma; la sobreescritura de sombras no constituye exclusión de todas las capas."
+}
