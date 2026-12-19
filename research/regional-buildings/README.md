@@ -14,6 +14,26 @@ Las coordenadas se expresan en metros de ETRS89 / UTM 30N. El eje X corresponde 
 
 Los archivos `*-fachadas.bin` de las cinco escenas regionales son JSON con gzip. La versión 2 relaciona cada identificador con el índice de sector, año, uso, tramos, acceso, perfil y exposición. Los tramos separados por `/` corresponden a aristas del anillo exterior. Cada carácter representa una fracción de la arista. Se distinguen frente a vía (`f`), patio (`c`), medianera (`s`) y sin clasificar (`?`). Los dos últimos permanecen ciegos. Un portal estimado solo se coloca en un frente a vía. Se omiten los ceros finales del código de exposición. El perfil expresa la normal en planta, la posición de la cumbrera o `null` para un solo faldón y la pendiente.
 
+## Exteriores en el teléfono
+
+Sirve `dist/` en el puerto 8000 en un entorno con Chromium, Playwright y meshoptimizer 0.25.0. El [generador](bake-town.mjs) obtiene los exteriores de los modelos del proyecto. La opción `--archaeology` actualiza solo Diana, Circo, Fórum y Necrópolis junto con sus recortes. Omítela para recalcular los 26 exteriores y el inventario de parcelas.
+
+```sh
+node research/regional-buildings/bake-town.mjs http://127.0.0.1:8000/ --archaeology
+node research/regional-buildings/bake-plazas.mjs
+node research/test-town-overviews.mjs
+node research/test-phone-excavations.mjs
+```
+
+El Castillo conserva su sistema de coordenadas SAG1. SAG2 guarda vértices relativos a un anclaje en una cuadrícula de 25 mm. SAG3 usa el mismo esquema con pasos de 1 mm en los tres recintos compactos de Diana, Circo y Fórum. El paso describe la precisión del fichero. Las dimensiones de la recreación siguen siendo interpretativas.
+
+La [prueba de zoom](../mobile-atlas/free-zoom.mjs) mantiene la vista regional sin elegir monumento. Registra las cámaras y las listas de modelos en `free-zoom.json`. Usa directorios de salida distintos para cada versión. Revisa las capturas con la misma pantalla y tarjeta gráfica. Para comprobar solo Sagunto, añade `sagunto` tras el nombre del perfil.
+
+```sh
+node research/mobile-atlas/free-zoom.mjs http://127.0.0.1:8000/ ../revision-ordenador desktop
+node research/mobile-atlas/free-zoom.mjs http://127.0.0.1:8000/ ../revision-telefono phone
+```
+
 ## Reproducción
 
 Usa una copia de trabajo aislada desde la raíz, Python 3.11 o posterior con NumPy, Shapely 2, pyproj y rasterio. El directorio de caché debe quedar fuera de `dist/`. Los comandos regeneran los datos de la aplicación. La primera descarga de rasters y GML puede ocupar varios cientos de MB. [sources.py](sources.py) exige que los SHA-256 de los archivos de origen coincidan con el corte. Si el servicio ha rotado una descarga, recupera el archivo histórico o revisa las correspondencias antes de adoptar un corte nuevo.

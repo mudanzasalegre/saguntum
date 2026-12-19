@@ -14,9 +14,24 @@ Cada par usa la misma cámara en la vista regional, antes de elegir una visita. 
 | Economato | ![Triángulo sobre la manzana y paredes abiertas](puerto-economato-antes.jpg) | ![Volúmenes y tejados de las naves](puerto-economato-ahora.jpg) |
 | Gerencia | ![Piezas aisladas entre los árboles](puerto-gerencia-antes.jpg) | ![Conjunto de edificios y jardines](puerto-gerencia-ahora.jpg) |
 
+## El suelo y los restos arqueológicos
+
+En la vista libre de Sagunto, la calle tapaba parte de las excavaciones. Además, el inventario contaba el muro de Diana al cargar la Casa dels Berenguer aunque el muro tenía un modelo independiente. Las cuatro parejas siguientes proceden del sitio publicado en las versiones 78 y 79. Se mantiene la cámara regional, sin abrir la ficha.
+
+| Lugar | Versión 78 | Versión 79 |
+| --- | --- | --- |
+| [Muro de Diana](https://saguntum-atlas-3d.monmode.chatgpt.site/#diana) | ![Patio sin muro](diana-78.jpg) | ![Sillares, patio y barandilla](diana-79.jpg) |
+| [Puerta del Circo](https://saguntum-atlas-3d.monmode.chatgpt.site/#circo) | ![La calle cubre parte del recinto](circo-78.jpg) | ![Puerta, recinto excavado, aceras y árboles](circo-79.jpg) |
+| [Plaza del Fórum](https://saguntum-atlas-3d.monmode.chatgpt.site/#forum-plaza) | ![El terreno atraviesa la plaza](forum-plaza-78.jpg) | ![Recorrido, jardines y pavimentos a distintos niveles](forum-plaza-79.jpg) |
+| [Necrópolis](https://saguntum-atlas-3d.monmode.chatgpt.site/#necropolis) | ![La ladera oculta las fosas](necropolis-78.jpg) | ![Las fosas quedan visibles en la ladera](necropolis-79.jpg) |
+
+El Atlas recorta el terreno cuando ya tiene el modelo que va a ocupar el hueco. En la Necrópolis se conservan dos recintos, el cementerio y los hipogeos. El Pòrtic y la Domus conservan sus edificios de superficie. Para ver su interior hay que entrar en la visita.
+
+La [prueba de visibilidad](../../../../research/test-phone-excavations.mjs) comprueba el muro desde el patio y traza 576 rayos a través de los cuatro recortes para detectar si los vuelve a cubrir el terreno o el pavimento. La [prueba de zoom libre](../../../../research/mobile-atlas/free-zoom.mjs) permite repetir las capturas en los 37 lugares.
+
 ## Qué se dibuja
 
-El Atlas de teléfono conserva el modelo interactivo al abrir una visita. Al explorar sin entrar, mantiene los exteriores de los otros lugares. Para 25 de ellos se han calculado versiones reducidas a partir de las piezas de los propios modelos del Atlas. El Castillo tiene su propia malla. La Glorieta comparte el jardín, el monumento a Romeu, la fuente y el control del arbolado con su visita. La capa urbana descarta las partes de parcela que ya ha dibujado un modelo. Los tres lugares del norte de Sagunto se construyen completos.
+El Atlas de teléfono conserva el modelo interactivo al abrir una visita. Al explorar sin entrar, mantiene los exteriores de los otros lugares. Para 26 de ellos se han calculado versiones reducidas a partir de las piezas de los propios modelos del Atlas. El Castillo tiene su propia malla. La Glorieta comparte el jardín, el monumento a Romeu, la fuente y el control del arbolado con su visita. La capa urbana descarta las partes de parcela que ya ha dibujado un modelo. Los tres lugares del norte de Sagunto se construyen completos.
 
 La [generación de exteriores](../../../../research/regional-buildings/bake-town.mjs) conserva los anclajes y los grupos de materiales. El color de una textura se aproxima por su promedio. Al acercarse en el teléfono se pueden ver menos molduras y texturas que en la visita. La [guía ligera](https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=ligera#atlas) conserva los dibujos pequeños que permiten usarla con un presupuesto de memoria menor.
 
