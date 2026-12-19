@@ -1,0 +1,187 @@
+[
+  {
+    "p": "santa-maria",
+    "s": "santa-maria-conjunto",
+    "count": 16
+  },
+  {
+    "p": "plaza-mayor",
+    "s": "plaza-conjunto",
+    "count": 16
+  },
+  {
+    "p": "juderia",
+    "s": "juderia-conjunto",
+    "count": 16
+  },
+  {
+    "p": "calvario",
+    "s": "calvario-conjunto",
+    "count": 32
+  },
+  {
+    "p": "berenguer",
+    "s": "berenguer-conjunto",
+    "count": 18
+  },
+  {
+    "p": "sangre",
+    "s": "sangre-conjunto",
+    "count": 16
+  },
+  {
+    "p": "salvador",
+    "s": "salvador-conjunto",
+    "count": 18
+  },
+  {
+    "p": "museo",
+    "s": "museo-conjunto",
+    "count": 20
+  },
+  {
+    "p": "portic",
+    "s": "portic-conjunto",
+    "count": 20
+  },
+  {
+    "p": "domus",
+    "s": "domus-conjunto",
+    "count": 20
+  },
+  {
+    "p": "circo",
+    "s": "circo-conjunto",
+    "count": 20
+  },
+  {
+    "p": "forum-plaza",
+    "s": "forum-plaza-conjunto",
+    "count": 10
+  },
+  {
+    "p": "diana",
+    "s": "diana-conjunto",
+    "count": 5
+  },
+  {
+    "p": "necropolis",
+    "s": "necro-conjunto",
+    "count": 20
+  },
+  {
+    "p": "theatre",
+    "s": "teatro-conjunto",
+    "count": 16
+  },
+  {
+    "p": "castle",
+    "s": "conjunto",
+    "count": 25
+  },
+  {
+    "p": "glorieta",
+    "s": "glorieta-conjunto",
+    "count": 24
+  },
+  {
+    "p": "ayuntamiento",
+    "s": "conjunto",
+    "count": 9
+  },
+  {
+    "p": "trinquet-municipal",
+    "s": "conjunto",
+    "count": 3
+  },
+  {
+    "p": "ermita-sant-cristofol",
+    "s": "conjunto",
+    "count": 3
+  },
+  {
+    "p": "alqueria-aigua-fresca",
+    "s": "conjunto",
+    "count": 4
+  },
+  {
+    "p": "horno",
+    "s": "horno-conjunto",
+    "count": 20
+  },
+  {
+    "p": "talleres",
+    "s": "talleres-conjunto",
+    "count": 20
+  },
+  {
+    "p": "museo-industrial",
+    "s": "museo-industrial-conjunto",
+    "count": 20
+  },
+  {
+    "p": "gerencia",
+    "s": "gerencia-conjunto",
+    "count": 20
+  },
+  {
+    "p": "casino",
+    "s": "casino-conjunto",
+    "count": 20
+  },
+  {
+    "p": "begona",
+    "s": "begona-conjunto",
+    "count": 20
+  },
+  {
+    "p": "economato",
+    "s": "economato-conjunto",
+    "count": 20
+  },
+  {
+    "p": "barrio-obrero",
+    "s": "barrio-conjunto",
+    "count": 20
+  },
+  {
+    "p": "sanatorio",
+    "s": "sanatorio-conjunto",
+    "count": 21
+  },
+  {
+    "p": "pantalan-paseo",
+    "s": "pantalan-paseo-conjunto",
+    "count": 10
+  },
+  {
+    "p": "pantalan-maritimo",
+    "s": "pantalan-maritimo-conjunto",
+    "count": 10
+  },
+  {
+    "p": "grau-vell",
+    "s": "grau-conjunto",
+    "count": 20
+  },
+  {
+    "p": "puerto-antiguo",
+    "s": "terrestre",
+    "count": 6
+  },
+  {
+    "p": "marjal-moros",
+    "s": "estany",
+    "count": 8
+  },
+  {
+    "p": "dunas-almarda",
+    "s": "pasarela",
+    "count": 6
+  },
+  {
+    "p": "rio-palancia",
+    "s": "urbano",
+    "count": 7
+  }
+]
