@@ -1,0 +1,606 @@
+{
+  "sim-test-plano": {
+    "tag": "sim-test-plano",
+    "ok": true
+  },
+  "sim-test": {
+    "tag": "sim-test",
+    "exterior0": {
+      "proof": {
+        "slots": 1,
+        "triangles": 17664,
+        "rails": [
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white",
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white"
+        ],
+        "poses": [
+          [
+            [
+              8479.47035326386,
+              36.781940475963054,
+              1902.8170728229284
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ],
+          [
+            [
+              8478.587545729071,
+              25.78194047596305,
+              1902.3453485411771
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ]
+        ]
+      },
+      "camera": {
+        "mode": "orbit",
+        "eye": [
+          8479.47035326386,
+          36.781940475963054,
+          1902.8170728229284
+        ],
+        "target": [
+          8483.493095239624,
+          30.78194047596305,
+          1918.555416659452
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 40,
+        "targetLift": 27.05999999999166,
+        "visitPose": true,
+        "untouched": true
+      },
+      "range": 17,
+      "above": 34,
+      "triangles": 1576828,
+      "colors": 2360,
+      "deviation": 26.823,
+      "frame": {
+        "size": [
+          1125,
+          1992
+        ],
+        "compareRms": [
+          6.015169875412985,
+          6.523145965614321,
+          6.230764205071936
+        ]
+      }
+    },
+    "exterior1": {
+      "proof": {
+        "slots": 1,
+        "triangles": 17664,
+        "rails": [
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white",
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white"
+        ],
+        "poses": [
+          [
+            [
+              8479.47035326386,
+              36.781940475963054,
+              1902.8170728229284
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ],
+          [
+            [
+              8478.587545729071,
+              25.78194047596305,
+              1902.3453485411771
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ]
+        ]
+      },
+      "camera": {
+        "mode": "orbit",
+        "eye": [
+          8478.587545729071,
+          25.78194047596305,
+          1902.3453485411771
+        ],
+        "target": [
+          8483.493095239624,
+          30.78194047596305,
+          1918.555416659452
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 40,
+        "targetLift": 27.05999999999166,
+        "visitPose": true,
+        "untouched": true
+      },
+      "range": 18,
+      "above": 23,
+      "triangles": 1475970,
+      "colors": 2147,
+      "deviation": 29.863,
+      "frame": {
+        "size": [
+          1125,
+          1992
+        ],
+        "compareRms": [
+          7.5650392189763105,
+          12.717466687469589,
+          13.025349687955778
+        ]
+      }
+    },
+    "ok": true
+  },
+  "sim-base": {
+    "tag": "sim-base",
+    "exterior0": {
+      "proof": {
+        "slots": 1,
+        "triangles": 16128,
+        "rails": [
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white",
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white"
+        ],
+        "poses": [
+          [
+            [
+              8479.47035326386,
+              36.781940475963054,
+              1902.8170728229284
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ],
+          [
+            [
+              8478.587545729071,
+              25.78194047596305,
+              1902.3453485411771
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ]
+        ]
+      },
+      "camera": {
+        "mode": "orbit",
+        "eye": [
+          8479.47035326386,
+          36.781940475963054,
+          1902.8170728229284
+        ],
+        "target": [
+          8483.493095239624,
+          30.78194047596305,
+          1918.555416659452
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 40,
+        "targetLift": 27.05999999999166,
+        "visitPose": true,
+        "untouched": true
+      },
+      "range": 17,
+      "above": 34,
+      "triangles": 1070641,
+      "colors": 2188,
+      "deviation": 26.467,
+      "frame": {
+        "size": [
+          1125,
+          1992
+        ]
+      }
+    },
+    "exterior1": {
+      "proof": {
+        "slots": 1,
+        "triangles": 16128,
+        "rails": [
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white",
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white"
+        ],
+        "poses": [
+          [
+            [
+              8479.47035326386,
+              36.781940475963054,
+              1902.8170728229284
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ],
+          [
+            [
+              8478.587545729071,
+              25.78194047596305,
+              1902.3453485411771
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ]
+        ]
+      },
+      "camera": {
+        "mode": "orbit",
+        "eye": [
+          8478.587545729071,
+          25.78194047596305,
+          1902.3453485411771
+        ],
+        "target": [
+          8483.493095239624,
+          30.78194047596305,
+          1918.555416659452
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 40,
+        "targetLift": 27.05999999999166,
+        "visitPose": true,
+        "untouched": true
+      },
+      "range": 18,
+      "above": 23,
+      "triangles": 570606,
+      "colors": 1929,
+      "deviation": 29.31,
+      "frame": {
+        "size": [
+          1125,
+          1992
+        ]
+      }
+    },
+    "ok": true
+  },
+  "atlas-test-plano": {
+    "tag": "atlas-test-plano",
+    "ok": true
+  },
+  "atlas-test": {
+    "tag": "atlas-test",
+    "exterior0": {
+      "proof": {
+        "slots": 1,
+        "triangles": 17664,
+        "rails": [
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white",
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white"
+        ],
+        "poses": [
+          [
+            [
+              8479.47035326386,
+              36.781940475963054,
+              1902.8170728229284
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ],
+          [
+            [
+              8478.587545729071,
+              25.78194047596305,
+              1902.3453485411771
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ]
+        ]
+      },
+      "camera": {
+        "mode": "orbit",
+        "eye": [
+          8479.47035326386,
+          36.781940475963054,
+          1902.8170728229284
+        ],
+        "target": [
+          8483.493095239624,
+          30.78194047596305,
+          1918.555416659452
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 40,
+        "targetLift": 27.05999999999166,
+        "visitPose": true,
+        "untouched": true,
+        "look": {
+          "aimed": false,
+          "bank": 0
+        }
+      },
+      "range": 17,
+      "above": 34,
+      "triangles": 1070291,
+      "colors": 3353,
+      "deviation": 24.204,
+      "frame": {
+        "size": [
+          1125,
+          1992
+        ],
+        "compareRms": [
+          9.876666754767975,
+          7.098106792356561,
+          5.161170977068017
+        ]
+      }
+    },
+    "exterior1": {
+      "proof": {
+        "slots": 1,
+        "triangles": 17664,
+        "rails": [
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white",
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white"
+        ],
+        "poses": [
+          [
+            [
+              8479.47035326386,
+              36.781940475963054,
+              1902.8170728229284
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ],
+          [
+            [
+              8478.587545729071,
+              25.78194047596305,
+              1902.3453485411771
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ]
+        ]
+      },
+      "camera": {
+        "mode": "orbit",
+        "eye": [
+          8478.587545729071,
+          25.78194047596305,
+          1902.3453485411771
+        ],
+        "target": [
+          8483.493095239624,
+          30.78194047596305,
+          1918.555416659452
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 40,
+        "targetLift": 27.05999999999166,
+        "visitPose": true,
+        "untouched": true,
+        "look": {
+          "aimed": false,
+          "bank": 0
+        }
+      },
+      "range": 18,
+      "above": 23,
+      "triangles": 995524,
+      "colors": 4510,
+      "deviation": 50.384,
+      "frame": {
+        "size": [
+          1125,
+          1992
+        ],
+        "compareRms": [
+          8.643002782569791,
+          11.701222680843422,
+          10.199963557870346
+        ]
+      }
+    },
+    "ok": true
+  },
+  "atlas-base": {
+    "tag": "atlas-base",
+    "exterior0": {
+      "proof": {
+        "slots": 1,
+        "triangles": 16128,
+        "rails": [
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white",
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white"
+        ],
+        "poses": [
+          [
+            [
+              8479.47035326386,
+              36.781940475963054,
+              1902.8170728229284
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ],
+          [
+            [
+              8478.587545729071,
+              25.78194047596305,
+              1902.3453485411771
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ]
+        ]
+      },
+      "camera": {
+        "mode": "orbit",
+        "eye": [
+          8479.47035326386,
+          36.781940475963054,
+          1902.8170728229284
+        ],
+        "target": [
+          8483.493095239624,
+          30.78194047596305,
+          1918.555416659452
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 40,
+        "targetLift": 27.05999999999166,
+        "visitPose": true,
+        "untouched": true,
+        "look": {
+          "aimed": false,
+          "bank": 0
+        }
+      },
+      "range": 17,
+      "above": 34,
+      "triangles": 623544,
+      "colors": 3186,
+      "deviation": 24.183,
+      "frame": {
+        "size": [
+          1125,
+          1992
+        ]
+      }
+    },
+    "exterior1": {
+      "proof": {
+        "slots": 1,
+        "triangles": 16128,
+        "rails": [
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white",
+          "Alto Horno · barandillas-plataformas · red",
+          "Alto Horno · barandillas-plataformas · white"
+        ],
+        "poses": [
+          [
+            [
+              8479.47035326386,
+              36.781940475963054,
+              1902.8170728229284
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ],
+          [
+            [
+              8478.587545729071,
+              25.78194047596305,
+              1902.3453485411771
+            ],
+            [
+              8483.493095239624,
+              30.78194047596305,
+              1918.555416659452
+            ]
+          ]
+        ]
+      },
+      "camera": {
+        "mode": "orbit",
+        "eye": [
+          8478.587545729071,
+          25.78194047596305,
+          1902.3453485411771
+        ],
+        "target": [
+          8483.493095239624,
+          30.78194047596305,
+          1918.555416659452
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 40,
+        "targetLift": 27.05999999999166,
+        "visitPose": true,
+        "untouched": true,
+        "look": {
+          "aimed": false,
+          "bank": 0
+        }
+      },
+      "range": 18,
+      "above": 23,
+      "triangles": 1442052,
+      "colors": 4204,
+      "deviation": 50.05,
+      "frame": {
+        "size": [
+          1125,
+          1992
+        ]
+      }
+    },
+    "ok": true
+  }
+}
