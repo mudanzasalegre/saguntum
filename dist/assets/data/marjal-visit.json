@@ -400,6 +400,18 @@
             "license": "CC BY",
             "licenseUrl": "https://opendefinition.org/licenses/cc-by/",
             "adaptation": "Recorte ICV; norte arriba."
+          },
+          {
+            "kind": "diagram",
+            "src": "./assets/visitas/marjal/fotos/ceacv-fotovoltaica-2021-25.webp",
+            "width": 1400,
+            "height": 800,
+            "alt": "Mapa de las tres filas de paneles fotovoltaicos al noroeste de la Alqueria dels Frares, separado del Huerto Histórico.",
+            "author": "Saguntum Atlas vivo · contraste IGN/SCNE e Institut Cartogràfic Valencià",
+            "dateLabel": "Comparación de 2021, 2024 y 2025",
+            "caption": "En las tres ortofotos se distinguen las filas de la planta fotovoltaica del CEACV. El croquis separa la planta del huerto y de la alquería; no mide la altura ni dibuja accesos.",
+            "url": "https://mediambient.gva.es/documents/20550103/91057945/Gu%C3%ADa%2Bde%2Brecursos%2Bdel%2BCEACV/dd051f58-1d7e-47e4-8973-de972ed532ca?version=1.1#page=2",
+            "adaptation": "Dibujo propio. Huellas aproximadas de PNOA 2021 y 2024 (IGN/SCNE, CC BY 4.0) e ICV 2025 (Generalitat Valenciana, CC BY); no se incluyen píxeles de las ortofotos ni se copia el plano de la guía."
           }
         ],
         "archiveLinks": [
@@ -412,6 +424,11 @@
             "label": "Patio de las energías · documental de la Generalitat, 07:02",
             "url": "https://www.youtube.com/watch?v=1BOuKNzAPjw&t=422s",
             "note": "Contexto histórico de las demostraciones educativas, no localización de cada instalación ni de los accesos actuales."
+          },
+          {
+            "label": "Visita municipal a la Alqueria y a sus placas solares · abril de 2014",
+            "url": "https://archivo.xn--puol-1oa.es/index.php/es/medio-ambiente/32012-los-alumnos-de-jardineria-visitan-el-centro-de-educacion-ambiental-de-la-comunidad-valenciana",
+            "note": "El Ayuntamiento de Puçol describe la instalación en el entorno del CEACV, sin detallar sus dimensiones ni acreditar su funcionamiento actual."
           },
           {
             "label": "Cuatro áreas didácticas del Huerto Histórico · CEACV",
