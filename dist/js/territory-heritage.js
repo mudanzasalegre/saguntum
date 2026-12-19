@@ -141,7 +141,10 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   for(const [id,mesh] of low)if(!loaded.has(id)){
    const visual=mesh.userData.visualClaimIds;
    if(visual)for(const source of visual)visualClaimIds.add(normalizeBuildingId(source));
-   else claims.push({ids:[],rings:mesh.userData.claims});
+   else {
+    claims.push({ids:[],rings:mesh.userData.claims});
+    for(const source of mesh.userData.legacyVisualClaimIds||[])visualClaimIds.add(normalizeBuildingId(source));
+   }
   }
   for(const claim of claims){
    for(const id of claim.ids)claimIds.add(id);

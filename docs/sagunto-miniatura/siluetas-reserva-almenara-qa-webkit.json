@@ -1,0 +1,2974 @@
+{
+  "environment": "WebKit iPhone-size emulation 375×664, DPR3, cloud WebGL2; no physical Safari",
+  "manifest": {
+    "base": "0b6a63bee9a1956b7c0f1316323bbcae4584b6d0",
+    "baseDistFiles": 2774,
+    "distTree": "0f27cc471f92583b9bea43d8f608637ca1b1fcd6",
+    "overlay": {
+      "dist/js/territory-almenara-overview.js": "ad2193c6c7d961cb763f2b0082d882fdec4f2a992f326683c2e5e00aa6cc70fb",
+      "dist/js/territory-heritage.js": "9b5229d28187b50840a86624a9c5a2f48aba4f035039e988b1370377736508d2",
+      "dist/js/territory-heritage-overview.js": "57eaa416be63330c84a907ccd81b09783defbe3472c5d10ac3f148bdac05e30a"
+    },
+    "fixture": "d4321cfb04f79e283a68906d5053b6dfbe697bd13c4c06039ffa00e3341558fb",
+    "fixtureBeforeLateral": "99b26563d673ce3b0d8335eddb49948cc8dc457d26ca5a6f06b8ea53b70d019d"
+  },
+  "summary": {
+    "cases": 22,
+    "webgl2": 20,
+    "plan": 2,
+    "handoffSamples": {
+      "atlas": {
+        "base": 21,
+        "candidate": 15
+      },
+      "sim": {
+        "base": 15,
+        "candidate": 18
+      }
+    }
+  },
+  "cases": [
+    {
+      "label": "atlas-home-base",
+      "preFrameNative": [],
+      "preFrameNew": [],
+      "world": {
+        "image": "atlas-home-base-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 5858,
+        "sdCrop": 70.59,
+        "luminanceSpanCrop": 152,
+        "captureObservedAtMs": 4678
+      },
+      "home": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 21150,
+        "detailRange": 21150,
+        "height": 13518,
+        "approach": null,
+        "triangles": 1062821,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10063.860127360254,
+            13517.746623092706,
+            17427.962492190658
+          ],
+          "target": [
+            5938.911591743587,
+            17.915051983604258,
+            1678.1589925633746
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null
+        }
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/castle-visit.json": 0,
+        "js/castle.js": 0,
+        "js/territory-almenara-overview.js": 0,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "atlas-home-candidate",
+      "preFrameNative": [],
+      "preFrameNew": [
+        "js/territory-almenara-overview.js"
+      ],
+      "world": {
+        "image": "atlas-home-candidate-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 5858,
+        "sdCrop": 70.59,
+        "luminanceSpanCrop": 152,
+        "captureObservedAtMs": 3319
+      },
+      "home": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 21150,
+        "detailRange": 21150,
+        "height": 13518,
+        "approach": null,
+        "triangles": 1063121,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10063.860127360254,
+            13517.746623092706,
+            17427.962492190658
+          ],
+          "target": [
+            5938.911591743587,
+            17.915051983604258,
+            1678.1589925633746
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null
+        }
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/castle-visit.json": 0,
+        "js/castle.js": 0,
+        "js/territory-almenara-overview.js": 1,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "atlas-diagnostic-base",
+      "preFrameNative": [
+        "assets/data/castle-visit.json"
+      ],
+      "preFrameNew": [],
+      "diagnostic": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 52,
+        "detailRange": 52,
+        "height": 15,
+        "approach": null,
+        "triangles": 1597606,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3557.73,
+            139.82,
+            -354.14
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-diagnostic-base-oeste.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 43.89,
+        "luminanceSpanCrop": 215
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/castle.js",
+        "js/castle.js"
+      ],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 2,
+        "js/territory-almenara-overview.js": 0,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "atlas-diagnostic-candidate",
+      "preFrameNative": [
+        "assets/data/castle-visit.json"
+      ],
+      "preFrameNew": [
+        "js/territory-almenara-overview.js"
+      ],
+      "diagnostic": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 52,
+        "detailRange": 52,
+        "height": 15,
+        "approach": null,
+        "triangles": 857655,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3557.73,
+            139.82,
+            -354.14
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-diagnostic-candidate-oeste.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 41.96,
+        "luminanceSpanCrop": 217
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/castle.js",
+        "js/castle.js"
+      ],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 2,
+        "js/territory-almenara-overview.js": 1,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "atlas-east-base",
+      "preFrameNative": [
+        "assets/data/castle-visit.json"
+      ],
+      "preFrameNew": [],
+      "diagnostic": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 27,
+        "detailRange": 27,
+        "height": 3,
+        "approach": null,
+        "triangles": 401486,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3639.5200000000013,
+            141.62,
+            -377.4
+          ],
+          "target": [
+            3614.0600000000013,
+            138.8105000000004,
+            -369.63
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 2.8000000000000114,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-east-base-este.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 44.96,
+        "luminanceSpanCrop": 245
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/castle.js",
+        "js/castle.js"
+      ],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 2,
+        "js/territory-almenara-overview.js": 0,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "atlas-east-candidate",
+      "preFrameNative": [
+        "assets/data/castle-visit.json"
+      ],
+      "preFrameNew": [
+        "js/territory-almenara-overview.js"
+      ],
+      "diagnostic": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 27,
+        "detailRange": 27,
+        "height": 3,
+        "approach": null,
+        "triangles": 759373,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3639.5200000000013,
+            141.62,
+            -377.4
+          ],
+          "target": [
+            3614.0600000000013,
+            138.8105000000004,
+            -369.63
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 2.8000000000000114,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-east-candidate-este.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 35.17,
+        "luminanceSpanCrop": 233
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/castle.js",
+        "js/castle.js"
+      ],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 2,
+        "js/territory-almenara-overview.js": 1,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "atlas-lateral-base",
+      "preFrameNative": [
+        "assets/data/castle-visit.json"
+      ],
+      "preFrameNew": [],
+      "diagnostic": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 47,
+        "detailRange": 47,
+        "height": 31,
+        "approach": null,
+        "triangles": 569588,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3591.4999999999995,
+            160.2,
+            -405.33
+          ],
+          "target": [
+            3611.0999999999995,
+            138.54499999999982,
+            -368.7
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 3.3000000000000114,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-lateral-base-lateral.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 42.27,
+        "luminanceSpanCrop": 221
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/castle.js",
+        "js/castle.js"
+      ],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 2,
+        "js/territory-almenara-overview.js": 0,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "atlas-lateral-candidate",
+      "preFrameNative": [
+        "assets/data/castle-visit.json"
+      ],
+      "preFrameNew": [
+        "js/territory-almenara-overview.js"
+      ],
+      "diagnostic": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 47,
+        "detailRange": 47,
+        "height": 31,
+        "approach": null,
+        "triangles": 1048860,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3591.4999999999995,
+            160.2,
+            -405.33
+          ],
+          "target": [
+            3611.0999999999995,
+            138.54499999999982,
+            -368.7
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 3.3000000000000114,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-lateral-candidate-lateral.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 35.89,
+        "luminanceSpanCrop": 211
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/castle.js",
+        "js/castle.js"
+      ],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 2,
+        "js/territory-almenara-overview.js": 1,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "atlas-natural-base",
+      "preFrameNative": [
+        "assets/data/castle-visit.json",
+        "js/castle.js"
+      ],
+      "preFrameNew": [],
+      "before": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 1600,
+        "detailRange": 1600,
+        "height": 1248,
+        "approach": null,
+        "triangles": 675342,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            2662.0537981009693,
+            1292.5229921479702,
+            209.32649607398508
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-natural-base-r1600.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 32.88,
+        "luminanceSpanCrop": 194
+      },
+      "native": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 640,
+        "detailRange": 640,
+        "height": 531,
+        "approach": null,
+        "triangles": 1665946,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3229.5615192403875,
+            599.971196859188,
+            -136.94940157040617
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "castle"
+          ],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": "patrimonial"
+        }
+      },
+      "return": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 1600,
+        "detailRange": 1600,
+        "height": 1248,
+        "approach": null,
+        "triangles": 1546577,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            2662.0537981009693,
+            1292.5229921479702,
+            209.32649607398508
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null
+        }
+      },
+      "transitionSamples": 21,
+      "trace": [
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "castle"
+          ],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": "patrimonial",
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "castle"
+          ],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": "patrimonial",
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        }
+      ],
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 1,
+        "js/territory-almenara-overview.js": 0,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "atlas-natural-candidate",
+      "preFrameNative": [
+        "assets/data/castle-visit.json",
+        "js/castle.js"
+      ],
+      "preFrameNew": [
+        "js/territory-almenara-overview.js"
+      ],
+      "before": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 1600,
+        "detailRange": 1600,
+        "height": 1248,
+        "approach": null,
+        "triangles": 1088854,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            2662.0537981009693,
+            1292.5229921479702,
+            209.32649607398508
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "atlas-natural-candidate-r1600.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 32.87,
+        "luminanceSpanCrop": 194
+      },
+      "native": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 640,
+        "detailRange": 640,
+        "height": 531,
+        "approach": null,
+        "triangles": 1666191,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3229.5615192403875,
+            599.971196859188,
+            -136.94940157040617
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "castle"
+          ],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": "patrimonial"
+        }
+      },
+      "return": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 1600,
+        "detailRange": 1600,
+        "height": 1248,
+        "approach": null,
+        "triangles": 1567519,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            2662.0537981009693,
+            1292.5229921479702,
+            209.32649607398508
+          ],
+          "target": [
+            3607.9,
+            138.20041171056033,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 3.9304117105602927,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null
+        }
+      },
+      "transitionSamples": 15,
+      "trace": [
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "castle"
+          ],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": "patrimonial",
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        }
+      ],
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 1,
+        "js/territory-almenara-overview.js": 1,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "sim-home-base",
+      "preFrameNative": [],
+      "preFrameNew": [],
+      "world": {
+        "image": "sim-home-base-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 2982,
+        "sdCrop": 32.16,
+        "luminanceSpanCrop": 137,
+        "captureObservedAtMs": 3326
+      },
+      "home": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 21150,
+        "detailRange": 21150,
+        "height": 13518,
+        "approach": null,
+        "triangles": 1067237,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10063.860127360254,
+            13517.746623092706,
+            17427.962492190658
+          ],
+          "target": [
+            5938.911591743587,
+            17.915051983604258,
+            1678.1589925633746
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null
+        }
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/castle-visit.json": 0,
+        "js/castle.js": 0,
+        "js/territory-almenara-overview.js": 0,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "sim-home-candidate",
+      "preFrameNative": [],
+      "preFrameNew": [
+        "js/territory-almenara-overview.js"
+      ],
+      "world": {
+        "image": "sim-home-candidate-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 2982,
+        "sdCrop": 32.16,
+        "luminanceSpanCrop": 137,
+        "captureObservedAtMs": 3131
+      },
+      "home": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 21150,
+        "detailRange": 21150,
+        "height": 13518,
+        "approach": null,
+        "triangles": 1067537,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10063.860127360254,
+            13517.746623092706,
+            17427.962492190658
+          ],
+          "target": [
+            5938.911591743587,
+            17.915051983604258,
+            1678.1589925633746
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null
+        }
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/castle-visit.json": 0,
+        "js/castle.js": 0,
+        "js/territory-almenara-overview.js": 1,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "sim-diagnostic-base",
+      "preFrameNative": [
+        "assets/data/castle-visit.json"
+      ],
+      "preFrameNew": [],
+      "diagnostic": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 52,
+        "detailRange": 52,
+        "height": 15,
+        "approach": null,
+        "triangles": 1275735,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3557.73,
+            139.82,
+            -354.14
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-diagnostic-base-oeste.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 46.02,
+        "luminanceSpanCrop": 211
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/castle.js",
+        "js/castle.js"
+      ],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 2,
+        "js/territory-almenara-overview.js": 0,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "sim-diagnostic-candidate",
+      "preFrameNative": [
+        "assets/data/castle-visit.json"
+      ],
+      "preFrameNew": [
+        "js/territory-almenara-overview.js"
+      ],
+      "diagnostic": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 52,
+        "detailRange": 52,
+        "height": 15,
+        "approach": null,
+        "triangles": 1079575,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3557.73,
+            139.82,
+            -354.14
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-diagnostic-candidate-oeste.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 39.26,
+        "luminanceSpanCrop": 211
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/castle.js",
+        "js/castle.js"
+      ],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 2,
+        "js/territory-almenara-overview.js": 1,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "sim-east-base",
+      "preFrameNative": [
+        "assets/data/castle-visit.json"
+      ],
+      "preFrameNew": [],
+      "diagnostic": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 27,
+        "detailRange": 27,
+        "height": 3,
+        "approach": null,
+        "triangles": 1179363,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3639.5200000000013,
+            141.62,
+            -377.4
+          ],
+          "target": [
+            3614.0600000000013,
+            138.8105000000004,
+            -369.63
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 2.8000000000000114,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-east-base-este.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 43.4,
+        "luminanceSpanCrop": 210
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/castle.js",
+        "js/castle.js"
+      ],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 2,
+        "js/territory-almenara-overview.js": 0,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "sim-east-candidate",
+      "preFrameNative": [
+        "assets/data/castle-visit.json"
+      ],
+      "preFrameNew": [
+        "js/territory-almenara-overview.js"
+      ],
+      "diagnostic": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 27,
+        "detailRange": 27,
+        "height": 3,
+        "approach": null,
+        "triangles": 1033442,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3639.5200000000013,
+            141.62,
+            -377.4
+          ],
+          "target": [
+            3614.0600000000013,
+            138.8105000000004,
+            -369.63
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 2.8000000000000114,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-east-candidate-este.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 30.49,
+        "luminanceSpanCrop": 203
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/castle.js",
+        "js/castle.js"
+      ],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 2,
+        "js/territory-almenara-overview.js": 1,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "sim-lateral-base",
+      "preFrameNative": [
+        "assets/data/castle-visit.json"
+      ],
+      "preFrameNew": [],
+      "diagnostic": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 47,
+        "detailRange": 47,
+        "height": 31,
+        "approach": null,
+        "triangles": 1425948,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3591.4999999999995,
+            160.2,
+            -405.33
+          ],
+          "target": [
+            3611.0999999999995,
+            138.54499999999982,
+            -368.7
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 3.3000000000000114,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-lateral-base-lateral.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 39.04,
+        "luminanceSpanCrop": 195
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/castle.js",
+        "js/castle.js"
+      ],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 2,
+        "js/territory-almenara-overview.js": 0,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "sim-lateral-candidate",
+      "preFrameNative": [
+        "assets/data/castle-visit.json"
+      ],
+      "preFrameNew": [
+        "js/territory-almenara-overview.js"
+      ],
+      "diagnostic": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 47,
+        "detailRange": 47,
+        "height": 31,
+        "approach": null,
+        "triangles": 760231,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3591.4999999999995,
+            160.2,
+            -405.33
+          ],
+          "target": [
+            3611.0999999999995,
+            138.54499999999982,
+            -368.7
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 3.3000000000000114,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-lateral-candidate-lateral.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 34.93,
+        "luminanceSpanCrop": 195
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [
+        "js/castle.js",
+        "js/castle.js"
+      ],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 2,
+        "js/territory-almenara-overview.js": 1,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "sim-natural-base",
+      "preFrameNative": [
+        "assets/data/castle-visit.json",
+        "js/castle.js"
+      ],
+      "preFrameNew": [],
+      "before": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 1600,
+        "detailRange": 1600,
+        "height": 1248,
+        "approach": null,
+        "triangles": 414517,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            2662.0537981009693,
+            1292.5229921479702,
+            209.32649607398508
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-natural-base-r1600.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 38.16,
+        "luminanceSpanCrop": 192
+      },
+      "native": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 640,
+        "detailRange": 640,
+        "height": 531,
+        "approach": null,
+        "triangles": 616782,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3229.5615192403875,
+            599.971196859188,
+            -136.94940157040617
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "castle"
+          ],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": "patrimonial"
+        }
+      },
+      "return": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 1600,
+        "detailRange": 1600,
+        "height": 1248,
+        "approach": null,
+        "triangles": 1558033,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            2662.0537981009693,
+            1292.5229921479702,
+            209.32649607398508
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null
+        }
+      },
+      "transitionSamples": 15,
+      "trace": [
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "castle"
+          ],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": "patrimonial",
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "castle"
+          ],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": "patrimonial",
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": false,
+          "exactVisualIds": [],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        }
+      ],
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 1,
+        "js/territory-almenara-overview.js": 0,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "sim-natural-candidate",
+      "preFrameNative": [
+        "assets/data/castle-visit.json",
+        "js/castle.js"
+      ],
+      "preFrameNew": [
+        "js/territory-almenara-overview.js"
+      ],
+      "before": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 1600,
+        "detailRange": 1600,
+        "height": 1248,
+        "approach": null,
+        "triangles": 434393,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            2662.0537981009693,
+            1292.5229921479702,
+            209.32649607398508
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null
+        }
+      },
+      "world": {
+        "image": "sim-natural-candidate-r1600.png",
+        "width": 1125,
+        "height": 1992,
+        "sdCrop": 38.21,
+        "luminanceSpanCrop": 192
+      },
+      "native": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 640,
+        "detailRange": 640,
+        "height": 531,
+        "approach": null,
+        "triangles": 1172747,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3229.5615192403875,
+            599.971196859188,
+            -136.94940157040617
+          ],
+          "target": [
+            3607.9,
+            138.27000000000004,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "castle"
+          ],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": "patrimonial"
+        }
+      },
+      "return": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "range": 1600,
+        "detailRange": 1600,
+        "height": 1248,
+        "approach": null,
+        "triangles": 2198757,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            2662.0537981009693,
+            1292.5229921479702,
+            209.32649607398508
+          ],
+          "target": [
+            3607.9,
+            138.20041171056033,
+            -367.8
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 31,
+          "targetLift": 4,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {},
+        "reserve": {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null
+        }
+      },
+      "transitionSamples": 18,
+      "trace": [
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": false,
+          "high": true,
+          "slots": 1,
+          "modelIds": [
+            "castle"
+          ],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": "patrimonial",
+          "selected": null,
+          "focus": null,
+          "range": 640,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        },
+        {
+          "low": true,
+          "high": false,
+          "slots": 0,
+          "modelIds": [],
+          "ring": 1111,
+          "screen": true,
+          "exactVisualIds": [
+            "osm-733215255"
+          ],
+          "detailLevel": null,
+          "selected": null,
+          "focus": null,
+          "range": 1600,
+          "approach": null
+        }
+      ],
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 1,
+        "js/territory-almenara-overview.js": 1,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "atlas-plan-candidate",
+      "plan": {
+        "ready": true,
+        "backend": "2d",
+        "place": "castle",
+        "stop": "puerta-almenara",
+        "range": null,
+        "detailRange": null,
+        "height": null,
+        "approach": null,
+        "triangles": null,
+        "view": null,
+        "visit": null,
+        "modelFailures": null,
+        "reserve": null
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 0,
+        "js/territory-almenara-overview.js": 1,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    },
+    {
+      "label": "sim-plan-candidate",
+      "plan": {
+        "ready": true,
+        "backend": "2d",
+        "place": "castle",
+        "stop": "puerta-almenara",
+        "range": null,
+        "detailRange": null,
+        "height": null,
+        "approach": null,
+        "triangles": null,
+        "view": null,
+        "visit": null,
+        "modelFailures": null,
+        "reserve": null
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "delayed": [],
+      "loads": {
+        "assets/data/castle-visit.json": 1,
+        "js/castle.js": 0,
+        "js/territory-almenara-overview.js": 1,
+        "js/territory-heritage-overview.js": 1,
+        "js/territory-heritage.js": 1
+      }
+    }
+  ]
+}

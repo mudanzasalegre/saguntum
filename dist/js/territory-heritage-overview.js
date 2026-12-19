@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {hornoOverview} from './horno-overview.js';
 import {pantalanComponents} from './pantalan-overview.js';
+import {almenaraOverview} from './territory-almenara-overview.js';
 import {atlasProject,registerFrame} from './territory-heritage-catalog.js';
 import {maskRing} from './territory-heritage-models.js';
 import {addCoreSilhouettes} from './territory-heritage-silhouettes.js';
@@ -28,7 +29,7 @@ export function overviewModels({places,records,area,project,heightAt}){
   });
  }
  const wall=[];
- function follow(coordinates,height,width){
+ function follow(coordinates,height,width,source=null){
   for(let i=1;i<coordinates.length;i++){
    const a=project(...coordinates[i-1]),b=project(...coordinates[i]);
    const dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);
@@ -36,7 +37,7 @@ export function overviewModels({places,records,area,project,heightAt}){
    const n=Math.ceil(length/10);
    for(let j=0;j<n;j++){
     const t=(j+.5)/n,x=a.x+t*dx,z=a.z+t*dz;
-    wall.push({x,z,y:heightAt(x,z)+height*.45,w:length/n+.12,d:width,h:height*1.1,yaw:-Math.atan2(dz,dx)});
+    wall.push({x,z,y:heightAt(x,z)+height*.45,w:length/n+.12,d:width,h:height*1.1,yaw:-Math.atan2(dz,dx),source,ends:[coordinates[i-1],coordinates[i]]});
    }
   }
  }
@@ -45,10 +46,19 @@ export function overviewModels({places,records,area,project,heightAt}){
   // The mapped exterior face of the theatre (not a castle rampart) is
   // replaced by the theatre itself, including its open west portal.
   if(String(w.id)==='1199467403')continue;
-  follow(w.coordinates,Number(w.height)||2.1,1.6);
+  follow(w.coordinates,Number(w.height)||2.1,1.6,String(w.id));
  }
- groups.set('castle',boxes(wall,0xc2a981));
- groups.get('castle').userData.claims=footprints(wall);
+ const castle=places.find(p=>p.id==='castle'),gate=almenaraOverview({wall,frame:registerFrame(castle,project),atlasProject,heightAt});
+ const castleOverview=gate?new THREE.Group():boxes(wall,0xc2a981);
+ if(gate){
+  castleOverview.add(boxes(gate.remaining,0xc2a981),gate.front);
+  // Only the mapped duplicate of this exact chamber, not a second building.
+  castleOverview.userData.legacyVisualClaimIds=gate.visualIds;
+ }
+ // The reserve used these rings for extents and navigation before Almenara
+ // was drawn. Keep them intact, even where an opaque proxy is clipped.
+ castleOverview.userData.claims=footprints(wall);
+ groups.set('castle',castleOverview);
  const place=places.find(p=>p.id==='horno');
  groups.set('horno',hornoOverview({place,heightAt,maskRing,frame:registerFrame(place,project)}));
  const pier=records['pantalan-maritimo'].survey;
