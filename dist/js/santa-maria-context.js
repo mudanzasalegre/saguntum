@@ -303,6 +303,33 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
   // statuary and lost ornaments in the 1923 photograph remain absent.
   lbox('stone',x1+.26,crestBase+.80,crestZ,.31,.18,.27,'#c8baa3');
   fixed.add(b.finish('Escalinata norte · doble tramo y pretil macizo','santa-maria-escalinata','mixed',resources,textures));
+  // The foot of the eastern end has a low flat-faced terminal and a fluted
+  // splay at its base. It is not the surviving urn beside the central crest.
+  // Align to the existing parapet envelope, not to an inferred new survey.
+  const terminal=new Batch(),tx=x1+.26,front=z1+.043,back=z1-.28;
+  const toe=world(tx,z1-.01),toeGrade=heightAt(toe.x,toe.z);
+  const footY=Math.min(y1+.027,toeGrade+.04),topY=profile(z1-.12)+.865,h=topY-footY;
+  const sections=[
+   [0,.205,.048], [.055,.205,.048], [.115,.192,.032],
+   [.24,.165,.010], [.34,.148,0], [.88,.148,0], [.94,.168,.012], [1,.161,.008]
+  ];
+  const rib=(u,v)=>.013*Math.sin(Math.PI*v/.34)**2*Math.cos((u+.5)*Math.PI*6);
+  const F=([v,w,e],u)=>lp(tx+2*u*w,footY+v*h,front+e+(v>0&&v<.34?rib(u,v):0));
+  const R=([v,w],u)=>lp(tx+2*u*w,footY+v*h,back);
+  for(let i=1;i<sections.length;i++){
+   const a=sections[i-1],z=sections[i],count=18;
+   for(let j=0;j<count;j++){
+    const u=j/count-.5,v=(j+1)/count-.5;
+    terminal.quad('stone',F(a,u),F(a,v),F(z,v),F(z,u),'#c4b8a2');
+   }
+   for(const u of[-.5,.5])terminal.quad('stone',R(a,u),F(a,u),F(z,u),R(z,u),'#c9bda6');
+  }
+  for(const a of[sections[0],sections.at(-1)])terminal.quad('stone',R(a,-.5),R(a,.5),F(a,.5),F(a,-.5),'#d0c3ad');
+  fixed.add(terminal.finish('Escalinata norte · pilastra baja oriental','santa-maria-escalinata','mixed',resources,textures));
+  qa.northStairEastTerminal={side:'east, at lower end',above:'no urn',shape:'flat face and fluted splay at foot',
+   datum:footY,top:topY,sourceKeys:['sm-east-stair-streetview-2022','sm-east-stair-recorriendo-2024'],
+   metricStatus:'Photographic proportions attached to the existing parapet. Not measured; the foot, landing, treads, threshold and route are not re-levelled.'};
+
   components.push({id:'escalinata-norte',coordinates:stairOutline.map(p=>geographical(p.x,p.z)),kind:'stairs',period:'mixed',interpretive:true,sourceId:'733321159'});
   components.push({id:'pretil-1799',coordinates:localPolygon(rect(x1+.03,z0,x1+.5,z1)).map(p=>geographical(p.x,p.z)),kind:'wall',period:'modern',interpretive:true});
   qa.northStair={sourceWay:'733321159',top,startWest:y0,startEast:y1,westRise:top-y0,eastRise:top-y1,landing:[landing0,landing1],landingInnerX:landingInner,thresholdConnected:true,pretil:'solid masonry with shoulder piers, moulded crest and street plinth',crestProfile,plaqueDimensionsM:[[1.67,.59],[1.23,.63]],footprint:stairOutline};

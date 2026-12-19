@@ -1,0 +1,2080 @@
+{
+  "baseline": "b5e97c221dcab4c9c2b9564b294fc3c54b2b4cd7",
+  "baselineDistTree": "41537fc8ac5f26cc080173e1ce85ebbdd59bf703",
+  "baselineFilesVerified": 2770,
+  "overlay": {
+    "path": "dist/js/territory-heritage-silhouettes.js",
+    "baseSha256": "f9bf542382aa7b05b2d86d8946204948c64a5a4d4252e2e867d43bec055dd0ee",
+    "candidateSha256": "112f3568bffb5da8b92b6dd9ea76d22ea96c28072d53836e8ff67cebae3a436a"
+  },
+  "unmodifiedNeighbors": {
+    "js/territory-marjal-panoramica-ground.js": "df562192f64031ff9d7f44038cfd73ed567ef97d73c14b8f94389fc6b8c8b7fc",
+    "js/landscape-marjal.js": "e74f0c3068a033dd69736811881296c9cfb5be78a7ad0c92cabadc18e0dbfca0",
+    "js/coast-pier.js": "45b10bd854b4bf37c6f981289e6872b3cb4d9c215f39a1a0005a1b3ba9844562",
+    "js/coast-archaeology.js": "736716ede333ce5af05e336992c7fb3e943454af57f277bc69842b1a76c6cc8a",
+    "js/coast-grau.js": "cddde393ad28ff0123182930221c5b2ac36bac18ba59564c1f95ff36b390baa9"
+  },
+  "geometryCPU": {
+    "requests": [],
+    "triangles": 245,
+    "checks": {
+      "towerTerrainDatumM": 2.980803859137324,
+      "towerTerraceM": 12.230803489685059,
+      "towerGuardhouseRidgeM": 14.720799321199479,
+      "notch": {
+        "openAmplitudeM": 0.75,
+        "wallPresentAtBothJambs": true,
+        "lowerBandRetained": true
+      },
+      "openHeights": {
+        "moat": {
+          "samples": 155,
+          "covered": 0
+        },
+        "courtyard": {
+          "samples": 265,
+          "covered": 0
+        },
+        "northCourt": {
+          "samples": 229,
+          "covered": 0
+        }
+      },
+      "cover": {
+        "cat-6910216YJ3961S_part5-0": {
+          "covered": 2200,
+          "total": 2201
+        },
+        "cat-6910216YJ3961S_part2-0": {
+          "covered": 1607,
+          "total": 1609
+        },
+        "cat-6910216YJ3961S_part1-0": {
+          "covered": 1202,
+          "total": 1210
+        },
+        "cat-6910203YJ3961S_part1-0": {
+          "covered": 2328,
+          "total": 2348
+        }
+      }
+    },
+    "previous": {
+      "pantalan": {
+        "n": 1,
+        "sha256": "2a6dd677bca064bd50fa676550059339d6c825deee085f5c398bdd65cbf16a86",
+        "rings": 72
+      },
+      "horno": {
+        "n": 2,
+        "sha256": "6bac260da1c979b97cbec49b2941e2ab3b232e5e9e2a24a8864fa7e955cae293",
+        "rings": 1
+      },
+      "begona": {
+        "n": 1,
+        "sha256": "9d467478319be75161e3f8800a9579b38471b03d51656130b549411af7c6010f",
+        "rings": 1
+      },
+      "museo-industrial": {
+        "n": 1,
+        "sha256": "14d0a6e483e7e73939d6c30ba2ac2624fae6e954370fba8f4eb7b4df93fff901",
+        "rings": 1
+      },
+      "castle": {
+        "n": 1,
+        "sha256": "9dab7c86c189c66689ba794dd0040f714dae2c0edb17d9b0d9803ab7664213fe",
+        "rings": 1111
+      }
+    },
+    "visualBytes": 5757,
+    "visualGzipBytes": 2180,
+    "control": {
+      "sameWalkSamples": 5000,
+      "visualIDsOnly": [
+        "cat-6910203YJ3961S_part1-0",
+        "cat-6910216YJ3961S_part1-0",
+        "cat-6910216YJ3961S_part2-0",
+        "cat-6910216YJ3961S_part5-0"
+      ],
+      "formerSilhouettesIdentical": true
+    }
+  },
+  "webKit": {
+    "renderer": "WebGL2",
+    "viewportCSS": [
+      375,
+      664
+    ],
+    "pixelRatio": 3,
+    "checksWebGL": 18,
+    "checksPlan": 2,
+    "jsErrors": 0,
+    "httpErrors": 0,
+    "switchSamples": 37,
+    "fixturePhysicalSafari": false,
+    "rows": [
+      {
+        "id": "atlas-home-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [],
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "atlas-home-base-inicio.png",
+            "sha256": "f0de67ede76e45bd6ab179edbea9e6a884783c97dd569c4dc094d2cdef322e53"
+          }
+        }
+      },
+      {
+        "id": "atlas-home-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [],
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "atlas-home-prototype-inicio.png",
+            "sha256": "65a95816cbaa77425922d089fd5ee11964dab004e49b1c2d0edaa5daea6ad3a7"
+          }
+        }
+      },
+      {
+        "id": "atlas-seaFar-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [],
+          "range": 385,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7125,
+              113.99999999999999,
+              4360
+            ],
+            "target": [
+              6888,
+              9.000000000000002,
+              4075
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 35,
+            "targetLift": 6.000000000000002,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/grau-context.json",
+            "assets/data/grau-visit.json",
+            "js/coast-grau.js"
+          ],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "atlas-seaFar-base-lejos.png",
+            "sha256": "240a36dc59d6a0fe8f7a74ce5297921d16d0c882d296beb7a6cb7bf8a7607ea3"
+          }
+        }
+      },
+      {
+        "id": "atlas-seaFar-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [],
+          "range": 385,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7125,
+              113.99999999999999,
+              4360
+            ],
+            "target": [
+              6888,
+              9.000000000000002,
+              4075
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 35,
+            "targetLift": 6.000000000000002,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/grau-context.json",
+            "assets/data/grau-visit.json",
+            "js/coast-grau.js"
+          ],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "atlas-seaFar-prototype-lejos.png",
+            "sha256": "6044d16f659ed85cee9fef28aae52dfa05fce115111831a377268ef1da2ea91a"
+          }
+        }
+      },
+      {
+        "id": "atlas-roofFar-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [],
+          "range": 402,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              6580,
+              170,
+              4250
+            ],
+            "target": [
+              6890,
+              6.6800000000000175,
+              4052.0000000000005
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 36,
+            "targetLift": 3.999999999999999,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/grau-context.json",
+            "assets/data/grau-visit.json",
+            "js/coast-grau.js"
+          ],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "atlas-roofFar-base-lejos.png",
+            "sha256": "a43444ddd4bc0e237691b35a9ad3cf349946094d431e5620742b03c7b3ba57e8"
+          }
+        }
+      },
+      {
+        "id": "atlas-roofFar-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [],
+          "range": 402,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              6580,
+              170,
+              4250
+            ],
+            "target": [
+              6890,
+              6.6800000000000175,
+              4052.0000000000005
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 36,
+            "targetLift": 3.999999999999999,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/grau-context.json",
+            "assets/data/grau-visit.json",
+            "js/coast-grau.js"
+          ],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "atlas-roofFar-prototype-lejos.png",
+            "sha256": "3fb5be5bb93974ba0775248da25757facf9c385f8255a1ff539da577839b7996"
+          }
+        }
+      },
+      {
+        "id": "atlas-fortNear-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": "puerto-antiguo",
+          "stop": "terrestre",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [
+            "puerto-antiguo"
+          ],
+          "range": 67,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              6932,
+              32.00000000000001,
+              4117
+            ],
+            "target": [
+              6889,
+              7.999999999999999,
+              4070.9999999999995
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 42,
+            "targetLift": 4.999999999999999,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/grau-context.json",
+            "assets/data/grau-visit.json",
+            "js/coast-grau.js"
+          ],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "nearLOD": {
+            "file": "atlas-fortNear-base-retenida.png",
+            "sha256": "25c617b6eacc17d60bf7e58d189f4f605954c6dfaece1aaa0bc7b596294fcacc"
+          }
+        }
+      },
+      {
+        "id": "atlas-fortNear-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": "puerto-antiguo",
+          "stop": "terrestre",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [
+            "puerto-antiguo"
+          ],
+          "range": 67,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              6932,
+              32.00000000000001,
+              4117
+            ],
+            "target": [
+              6889,
+              7.999999999999999,
+              4070.9999999999995
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 42,
+            "targetLift": 4.999999999999999,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/grau-context.json",
+            "assets/data/grau-visit.json",
+            "js/coast-grau.js"
+          ],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 19,
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [
+              "puerto-antiguo"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "puerto-antiguo"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "puerto-antiguo"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [],
+            "selected": "puerto-antiguo"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [],
+            "selected": "puerto-antiguo"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [],
+            "selected": "puerto-antiguo"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [
+              "puerto-antiguo"
+            ],
+            "selected": "puerto-antiguo"
+          }
+        ],
+        "placeAfterDetail": "grau-vell",
+        "stopAfterDetail": "grau-torre",
+        "return": {
+          "place": "puerto-antiguo",
+          "stop": "terrestre",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [
+            "puerto-antiguo"
+          ]
+        },
+        "plan": null,
+        "captures": {
+          "nearLOD": {
+            "file": "atlas-fortNear-prototype-retenida.png",
+            "sha256": "1b16f7442cea40857b25d611d141160ce012dfdb81b4a5921e5ef629bd8a86cd"
+          },
+          "full": {
+            "file": "atlas-fortNear-prototype-detalle.png",
+            "sha256": "b98b665a1f13163f75dc6285d28d862455037c5dec9db3d7cc77d91f9a3dd909"
+          }
+        }
+      },
+      {
+        "id": "sim-home-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [],
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-home-base-inicio.png",
+            "sha256": "25cca12ca1bea83405680ce34e8e6dc0e9c7220adce2df7155b118f1a9bbc6ae"
+          }
+        }
+      },
+      {
+        "id": "sim-home-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [],
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-home-prototype-inicio.png",
+            "sha256": "7098a2aa77fc4bb6d9913a2a69f4ecd5eea8a415ab43eac0765d7ce6f93ab22a"
+          }
+        }
+      },
+      {
+        "id": "sim-seaFar-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [],
+          "range": 385,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7125,
+              113.99999999999999,
+              4360
+            ],
+            "target": [
+              6888,
+              9.000000000000002,
+              4075
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 35,
+            "targetLift": 6.000000000000002,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/grau-context.json",
+            "assets/data/grau-visit.json",
+            "js/coast-grau.js"
+          ],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-seaFar-base-lejos.png",
+            "sha256": "680c0a3becd9e4bc20134eaf581d928ce54284dbf33b9044344afeb96ab2fab8"
+          }
+        }
+      },
+      {
+        "id": "sim-seaFar-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [],
+          "range": 385,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              7125,
+              113.99999999999999,
+              4360
+            ],
+            "target": [
+              6888,
+              9.000000000000002,
+              4075
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 35,
+            "targetLift": 6.000000000000002,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/grau-context.json",
+            "assets/data/grau-visit.json",
+            "js/coast-grau.js"
+          ],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-seaFar-prototype-lejos.png",
+            "sha256": "3ca5e5f3e380a09070a4b04c41b1615d39addd9d447180f4404d3c77d42a77d4"
+          }
+        }
+      },
+      {
+        "id": "sim-roofFar-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [],
+          "range": 402,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              6580,
+              170,
+              4250
+            ],
+            "target": [
+              6890,
+              6.6800000000000175,
+              4052.0000000000005
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 36,
+            "targetLift": 3.999999999999999,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/grau-context.json",
+            "assets/data/grau-visit.json",
+            "js/coast-grau.js"
+          ],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-roofFar-base-lejos.png",
+            "sha256": "4f591c6cefd3c2adeaba5dd52b9dadf6fef94e8c85d4e95df6632f9bc2b4b531"
+          }
+        }
+      },
+      {
+        "id": "sim-roofFar-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [],
+          "range": 402,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              6580,
+              170,
+              4250
+            ],
+            "target": [
+              6890,
+              6.6800000000000175,
+              4052.0000000000005
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 36,
+            "targetLift": 3.999999999999999,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/grau-context.json",
+            "assets/data/grau-visit.json",
+            "js/coast-grau.js"
+          ],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-roofFar-prototype-lejos.png",
+            "sha256": "5808affad5f7da407ec0633ab78ff2f314be0f917e6b753789cc3ffff6e60d7f"
+          }
+        }
+      },
+      {
+        "id": "sim-fortNear-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": "puerto-antiguo",
+          "stop": "terrestre",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial"
+          ],
+          "loaded": [
+            "puerto-antiguo"
+          ],
+          "range": 67,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              6932,
+              32.00000000000001,
+              4117
+            ],
+            "target": [
+              6889,
+              7.999999999999999,
+              4070.9999999999995
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 42,
+            "targetLift": 4.999999999999999,
+            "visitPose": true,
+            "untouched": true
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/grau-context.json",
+            "assets/data/grau-visit.json",
+            "js/coast-grau.js"
+          ],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "nearLOD": {
+            "file": "sim-fortNear-base-retenida.png",
+            "sha256": "150c3798df423193b8d6ce23b168c3b1024d14fe4da0382753412dcdad8063aa"
+          }
+        }
+      },
+      {
+        "id": "sim-fortNear-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": "puerto-antiguo",
+          "stop": "terrestre",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [
+            "puerto-antiguo"
+          ],
+          "range": 67,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              6932,
+              32.00000000000001,
+              4117
+            ],
+            "target": [
+              6889,
+              7.999999999999999,
+              4070.9999999999995
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 42,
+            "targetLift": 4.999999999999999,
+            "visitPose": true,
+            "untouched": true
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/grau-context.json",
+            "assets/data/grau-visit.json",
+            "js/coast-grau.js"
+          ],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 18,
+        "trace": [
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [
+              "puerto-antiguo"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "grau-vell"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "puerto-antiguo"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial"
+            ],
+            "high": [
+              "grau-vell"
+            ],
+            "selected": "puerto-antiguo"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [],
+            "selected": "puerto-antiguo"
+          },
+          {
+            "low": [
+              "plaza-mayor",
+              "theatre",
+              "berenguer",
+              "sangre",
+              "salvador",
+              "calvario",
+              "juderia",
+              "museo",
+              "ermita-sant-cristofol",
+              "begona",
+              "museo-industrial",
+              "grau-vell"
+            ],
+            "high": [
+              "puerto-antiguo"
+            ],
+            "selected": "puerto-antiguo"
+          }
+        ],
+        "placeAfterDetail": "grau-vell",
+        "stopAfterDetail": "grau-torre",
+        "return": {
+          "place": "puerto-antiguo",
+          "stop": "terrestre",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [
+            "puerto-antiguo"
+          ]
+        },
+        "plan": null,
+        "captures": {
+          "nearLOD": {
+            "file": "sim-fortNear-prototype-retenida.png",
+            "sha256": "62df09c82d5d7421284ac0caefb190b09248d268850efd33225d623a4b9e8eb8"
+          },
+          "full": {
+            "file": "sim-fortNear-prototype-detalle.png",
+            "sha256": "ad68ee9c4c79ee5edeab793ae684c726f4c0175e482c3523cd99e245f79b9f86"
+          }
+        }
+      },
+      {
+        "id": "atlas-plan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": {
+          "ready": true,
+          "backend": "2d",
+          "place": "grau-vell",
+          "stop": "grau-torre",
+          "lod": [],
+          "loaded": [],
+          "range": null,
+          "height": null,
+          "quality": null,
+          "triangles": null,
+          "view": null,
+          "visit": null,
+          "modelFailures": null
+        },
+        "captures": {}
+      },
+      {
+        "id": "sim-plan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": {
+          "ready": true,
+          "backend": "2d",
+          "place": "grau-vell",
+          "stop": "grau-torre",
+          "lod": [],
+          "loaded": [],
+          "range": null,
+          "height": null,
+          "quality": null,
+          "triangles": null,
+          "view": null,
+          "visit": null,
+          "modelFailures": null
+        },
+        "captures": {}
+      },
+      {
+        "id": "sim-marjal-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": "marjal-moros",
+          "stop": "panoramica",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [
+            "marjal-moros"
+          ],
+          "range": 943,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              5669.899682652393,
+              475.8772902241326,
+              5329.574278398282
+            ],
+            "target": [
+              5054.390560973699,
+              9.24556508127575,
+              4789.465311994409
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 1.499800000000068,
+            "visitPose": true,
+            "untouched": true
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-marjal-prototype-marjal.png",
+            "sha256": "74639b0547d86e4e62bfb9a211ebdab4a419ccfd458fd79fe8316be60621457d"
+          }
+        }
+      },
+      {
+        "id": "sim-pantal-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": "pantalan-paseo",
+          "stop": "pantalan-paseo-conjunto",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol",
+            "begona",
+            "museo-industrial",
+            "grau-vell"
+          ],
+          "loaded": [
+            "pantalan"
+          ],
+          "range": 2089,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              9387.83310307581,
+              1083.8732345877854,
+              172.48079246726843
+            ],
+            "target": [
+              9448.961979008365,
+              6.982227170875172,
+              1960.8886414562417
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 3.1,
+            "visitPose": true,
+            "untouched": true
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": []
+        },
+        "transitionSamples": 0,
+        "trace": null,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "captures": {
+          "world": {
+            "file": "sim-pantal-prototype-pantal.png",
+            "sha256": "f32d57b7a74301aafd5e55d53ccb36b357ec0a16ce1565e5f4807a608168e89d"
+          }
+        }
+      }
+    ]
+  }
+}

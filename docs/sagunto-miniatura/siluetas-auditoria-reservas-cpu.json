@@ -1,0 +1,1438 @@
+{
+  "baseline": {
+    "source": "725e4f5",
+    "catalogue": {
+      "places": 37,
+      "uniqueModels": 34,
+      "alias": "pantalan"
+    },
+    "decisions": "CPU geometry and placement only; WebKit and handoff pending.",
+    "modules": {
+      "static": [
+        "js/castle-ciudadela-undercut.js",
+        "js/castle-ground.js",
+        "js/castle-forum.js",
+        "js/castle-curia-base-fragments.js",
+        "js/castle-curia-stair-cheeks.js",
+        "js/castle-forum-tabernae-traces.js",
+        "js/castle-temple-dry-stone.js",
+        "js/castle-almenara.js",
+        "js/castle-almenara-rear-brick.js",
+        "js/castle-almenara-low-strip.js",
+        "js/castle-east-ground.js",
+        "js/castle-east-layout.js",
+        "js/castle-refectorio-ground.js",
+        "js/castle-refectorio-dem.js",
+        "js/castle-refectorio-plan.js",
+        "js/castle-espolon-north-shoulder.js",
+        "js/castle-espolon-south-bench.js",
+        "js/castle-espolon-outer-toe.js",
+        "js/castle-dos-mayo-quarry-bench.js",
+        "js/castle-ciudadela-east-inside-strip.js",
+        "js/castle-ciudadela-inside-apron.js",
+        "js/castle-ciudadela-outer-scarp.js",
+        "js/castle-dos-mayo-south-rock.js",
+        "js/castle-espolon-ground.js",
+        "js/castle-forum-ladera-norte.js",
+        "js/castle-san-fernando-wall-toe.js",
+        "js/castle-ciudadela-east-apron.js",
+        "js/castle-dos-mayo-recorrido.js",
+        "js/castle-dos-mayo-apron.js",
+        "js/castle-ciudadela-foso-curva.js",
+        "js/castle-west-ground.js",
+        "js/castle-west-dem.js",
+        "js/castle-tres-castellets-ground.js",
+        "js/castle-tres-castellets-lower-ground.js",
+        "js/castle-ciudadela-neck.js",
+        "js/castle-armas-umbral.js",
+        "js/castle-conejera-ladera.js",
+        "js/horno.js",
+        "js/horno-work-deck-pavers.js",
+        "js/horno-skip-mesh.js",
+        "js/castle-dos-mayo-lower-cut.js",
+        "js/castle-ciudadela-foso-refine.js",
+        "js/castle-foso-north-shoulder.js",
+        "js/castle-ciudadela-foso-east-toe.js",
+        "js/castle-dos-mayo-inner-hollow.js"
+      ],
+      "budget": {
+        "js/horno.js": {
+          "raw": 46493,
+          "gzip": 16534
+        },
+        "js/horno-skip-mesh.js": {
+          "raw": 1570,
+          "gzip": 836
+        },
+        "js/horno-work-deck-pavers.js": {
+          "raw": 1663,
+          "gzip": 924
+        },
+        "js/territory-heritage-overview.js": {
+          "raw": 4357,
+          "gzip": 1996
+        }
+      },
+      "cachedCreateFetch": []
+    },
+    "archiveFiles": {
+      "atlas": null
+    },
+    "groups": {
+      "castle": {
+        "bounds": [
+          [
+            2965.4744180440903,
+            73.42922854423523,
+            -552.1589778587222
+          ],
+          [
+            3744.1896193027496,
+            171.77008056640625,
+            -257.67467454075813
+          ]
+        ],
+        "drawCalls": 1,
+        "triangles": 13332,
+        "rings": 1111,
+        "visualClaimIds": null
+      },
+      "horno": {
+        "bounds": [
+          [
+            8477.047166839571,
+            4.781940475963052,
+            1912.3171920131065
+          ],
+          [
+            8489.939023639678,
+            55.5819397130236,
+            1924.7936413057976
+          ]
+        ],
+        "drawCalls": 2,
+        "triangles": 436,
+        "rings": 1,
+        "visualClaimIds": null
+      },
+      "pantalan": {
+        "bounds": [
+          [
+            9180.46024274826,
+            -0.15000009536743164,
+            1810.6097567081451
+          ],
+          [
+            10684.779532432556,
+            8.73136043548584,
+            2663.638572692871
+          ]
+        ],
+        "drawCalls": 1,
+        "triangles": 864,
+        "rings": 72,
+        "visualClaimIds": null
+      }
+    },
+    "sectors": [
+      "16_3",
+      "16_4",
+      "17_3",
+      "17_4",
+      "18_3",
+      "18_4",
+      "18_5",
+      "19_4",
+      "5_-1",
+      "6_-1",
+      "6_-2",
+      "7_-1",
+      "7_-2"
+    ],
+    "walking": [
+      {
+        "id": "cat-8532501YJ3983S_part4-0",
+        "owners": [
+          "horno"
+        ],
+        "height": 27.4,
+        "centre": [
+          8483.25,
+          1920.05
+        ],
+        "removedVisual": true,
+        "removedWalking": true,
+        "different": 324,
+        "probes": 324,
+        "first": [
+          8477.158333333333,
+          1913.9583333333333,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "cat-8532501YJ3983S_part1-0",
+        "owners": [
+          "horno"
+        ],
+        "height": 3,
+        "centre": [
+          8484.6,
+          1921.5
+        ],
+        "removedVisual": true,
+        "removedWalking": true,
+        "different": 194,
+        "probes": 324,
+        "first": [
+          8473.766666666666,
+          1912.4722222222222,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "osm-1430889843",
+        "owners": [
+          "pantalan"
+        ],
+        "height": 3.6,
+        "centre": [
+          9386,
+          1923.85
+        ],
+        "removedVisual": true,
+        "removedWalking": true,
+        "different": 125,
+        "probes": 324,
+        "first": [
+          9382.166666666666,
+          1924.0805555555555,
+          true,
+          false
+        ]
+      }
+    ],
+    "castle": {
+      "gates": [
+        {
+          "id": "acceso",
+          "width": 3.3,
+          "height": 2.75,
+          "anchor": [
+            3526.7978282970143,
+            -337.01636555511504
+          ],
+          "floor": 128.4027440853475,
+          "rays": [
+            {
+              "u": -0.924,
+              "spans": [
+                2,
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "u": 0,
+              "spans": [
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "u": 0.924,
+              "spans": [
+                3,
+                3,
+                3,
+                2
+              ]
+            }
+          ],
+          "blocked": 12
+        },
+        {
+          "id": "puerta-almenara",
+          "width": 3.15,
+          "height": 5.2,
+          "anchor": [
+            3607.9010703337844,
+            -367.7951017608866
+          ],
+          "floor": 134.27067304546947,
+          "rays": [
+            {
+              "u": -0.882,
+              "spans": [
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "u": 0,
+              "spans": [
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "u": 0.882,
+              "spans": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "blocked": 8
+        },
+        {
+          "id": "puerta-san-fernando",
+          "width": 3.05,
+          "height": 3.47,
+          "anchor": [
+            3457.868568509817,
+            -333.11269896291196
+          ],
+          "floor": 136.5906033564359,
+          "rays": [
+            {
+              "u": -0.854,
+              "spans": [
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "u": 0,
+              "spans": [
+                2,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "u": 0.854,
+              "spans": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "blocked": 10
+        }
+      ]
+    },
+    "horno": {
+      "footOffsetFromDetailed": 0.8085830811643907,
+      "expectedHeightAGL": 64.2,
+      "actualHeightAGL": 51.79999923706055,
+      "datum": 3.7819404759630517,
+      "yaw": 2.6179938779914944,
+      "bleeders": [
+        [],
+        []
+      ],
+      "skip": [
+        {
+          "x": -22,
+          "profileY": 3.9840909090909067,
+          "hits": 0
+        },
+        {
+          "x": -18,
+          "profileY": 9.620454545454542,
+          "hits": 0
+        },
+        {
+          "x": -12,
+          "profileY": 18.074999999999996,
+          "hits": 0
+        },
+        {
+          "x": -8,
+          "profileY": 23.71136363636363,
+          "hits": 0
+        }
+      ],
+      "lowestSpace": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "detailed": {
+        "meshes": 117,
+        "tris": 231890,
+        "hash": "25af336118d259a1776efbf237f1b549bfcc4dae96f3fec7359e99cae5b6f185",
+        "stops": [
+          "horno-conjunto",
+          "horno-cimentacion",
+          "horno-crisol",
+          "horno-acceso",
+          "horno-interior",
+          "horno-revestimiento",
+          "horno-toberas",
+          "horno-anillo",
+          "horno-etalajes",
+          "horno-cuba",
+          "horno-refrigeracion",
+          "horno-plataformas",
+          "horno-escaleras",
+          "horno-tragante",
+          "horno-gases",
+          "horno-puente42",
+          "horno-puente51",
+          "horno-skip",
+          "horno-entorno",
+          "horno-memoria"
+        ],
+        "bounds": [
+          [
+            4921.675593527707,
+            -0.1680595717206641,
+            2729.34343024125
+          ],
+          [
+            4965.393482319101,
+            67.98193742420524,
+            2771.6902177585675
+          ]
+        ]
+      }
+    },
+    "pantalan": {
+      "surveySupportCount": 21,
+      "sideSupportCount": 5,
+      "supportSamples": [
+        {
+          "station": 510,
+          "coordinate": [
+            -0.2058085,
+            39.6520808
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 540,
+          "coordinate": [
+            -0.205511,
+            39.6519428
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 570,
+          "coordinate": [
+            -0.2052025,
+            39.651802
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 600,
+          "coordinate": [
+            -0.2049051,
+            39.6516654
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 630,
+          "coordinate": [
+            -0.2046058,
+            39.6515246
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 660,
+          "coordinate": [
+            -0.2043065,
+            39.6513838
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 690,
+          "coordinate": [
+            -0.2040128,
+            39.651253
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 720,
+          "coordinate": [
+            -0.2037117,
+            39.6511107
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 840,
+          "coordinate": [
+            -0.202509,
+            39.6505617
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 870,
+          "coordinate": [
+            -0.2022061,
+            39.6504209
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 900,
+          "coordinate": [
+            -0.2019031,
+            39.6502815
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 930,
+          "coordinate": [
+            -0.2016001,
+            39.6501449
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 960,
+          "coordinate": [
+            -0.2013045,
+            39.6500055
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 990,
+          "coordinate": [
+            -0.2010071,
+            39.6498732
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1020,
+          "coordinate": [
+            -0.2007041,
+            39.6497324
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1170,
+          "coordinate": [
+            -0.1992262,
+            39.6490127
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1200,
+          "coordinate": [
+            -0.1989232,
+            39.6488761
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1230,
+          "coordinate": [
+            -0.1986221,
+            39.6487381
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1260,
+          "coordinate": [
+            -0.1983173,
+            39.6486044
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1290,
+          "coordinate": [
+            -0.198018,
+            39.6484636
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1320,
+          "coordinate": [
+            -0.1977298,
+            39.6483285
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "upperDeckGapSamples": [
+        {
+          "s": 500,
+          "deckHit": 0
+        },
+        {
+          "s": 760,
+          "deckHit": 0
+        },
+        {
+          "s": 1000,
+          "deckHit": 0
+        },
+        {
+          "s": 1200,
+          "deckHit": 0
+        },
+        {
+          "s": 1310,
+          "deckHit": 0
+        },
+        {
+          "s": 1600,
+          "deckHit": 0
+        }
+      ],
+      "profileMirror": [
+        8.470719814300537
+      ],
+      "pergolaSamples": []
+    }
+  },
+  "candidate": {
+    "source": "725e4f5",
+    "catalogue": {
+      "places": 37,
+      "uniqueModels": 34,
+      "alias": "pantalan"
+    },
+    "decisions": "CPU geometry and placement only; WebKit and handoff pending.",
+    "modules": {
+      "static": [
+        "js/castle-ciudadela-undercut.js",
+        "js/castle-ground.js",
+        "js/castle-forum.js",
+        "js/castle-curia-base-fragments.js",
+        "js/castle-curia-stair-cheeks.js",
+        "js/castle-forum-tabernae-traces.js",
+        "js/castle-temple-dry-stone.js",
+        "js/castle-almenara.js",
+        "js/castle-almenara-rear-brick.js",
+        "js/castle-almenara-low-strip.js",
+        "js/castle-east-ground.js",
+        "js/castle-east-layout.js",
+        "js/castle-refectorio-ground.js",
+        "js/castle-refectorio-dem.js",
+        "js/castle-refectorio-plan.js",
+        "js/castle-espolon-north-shoulder.js",
+        "js/castle-espolon-south-bench.js",
+        "js/castle-espolon-outer-toe.js",
+        "js/castle-dos-mayo-quarry-bench.js",
+        "js/castle-ciudadela-east-inside-strip.js",
+        "js/castle-ciudadela-inside-apron.js",
+        "js/castle-ciudadela-outer-scarp.js",
+        "js/castle-dos-mayo-south-rock.js",
+        "js/castle-espolon-ground.js",
+        "js/castle-forum-ladera-norte.js",
+        "js/castle-san-fernando-wall-toe.js",
+        "js/castle-ciudadela-east-apron.js",
+        "js/castle-dos-mayo-recorrido.js",
+        "js/castle-dos-mayo-apron.js",
+        "js/castle-ciudadela-foso-curva.js",
+        "js/castle-west-ground.js",
+        "js/castle-west-dem.js",
+        "js/castle-tres-castellets-ground.js",
+        "js/castle-tres-castellets-lower-ground.js",
+        "js/castle-ciudadela-neck.js",
+        "js/castle-armas-umbral.js",
+        "js/castle-conejera-ladera.js",
+        "js/horno-overview.js",
+        "js/horno-profile.js",
+        "js/castle-dos-mayo-lower-cut.js",
+        "js/castle-ciudadela-foso-refine.js",
+        "js/castle-foso-north-shoulder.js",
+        "js/castle-ciudadela-foso-east-toe.js",
+        "js/castle-dos-mayo-inner-hollow.js"
+      ],
+      "budget": {
+        "js/territory-heritage-overview.js": {
+          "raw": 3635,
+          "gzip": 1687
+        },
+        "js/horno-overview.js": {
+          "raw": 4120,
+          "gzip": 2026
+        },
+        "js/horno-profile.js": {
+          "raw": 1194,
+          "gzip": 668
+        }
+      },
+      "cachedCreateFetch": []
+    },
+    "archiveFiles": {
+      "atlas": null
+    },
+    "groups": {
+      "castle": {
+        "bounds": [
+          [
+            2965.4744180440903,
+            73.42922854423523,
+            -552.1589778587222
+          ],
+          [
+            3744.1896193027496,
+            171.77008056640625,
+            -257.67467454075813
+          ]
+        ],
+        "drawCalls": 1,
+        "triangles": 13332,
+        "rings": 1111,
+        "visualClaimIds": null
+      },
+      "horno": {
+        "bounds": [
+          [
+            8466.92081058232,
+            3.7819404759630517,
+            1906.8031175313547
+          ],
+          [
+            8507.426791452255,
+            67.98193895157426,
+            1934.0509899161784
+          ]
+        ],
+        "drawCalls": 4,
+        "triangles": 1796,
+        "rings": 1,
+        "visualClaimIds": null
+      },
+      "pantalan": {
+        "bounds": [
+          [
+            9180.46024274826,
+            -0.15000009536743164,
+            1810.6097567081451
+          ],
+          [
+            10684.779532432556,
+            8.73136043548584,
+            2663.638572692871
+          ]
+        ],
+        "drawCalls": 1,
+        "triangles": 864,
+        "rings": 72,
+        "visualClaimIds": null
+      }
+    },
+    "sectors": [
+      "16_3",
+      "16_4",
+      "17_3",
+      "17_4",
+      "18_3",
+      "18_4",
+      "18_5",
+      "19_4",
+      "5_-1",
+      "6_-1",
+      "6_-2",
+      "7_-1",
+      "7_-2"
+    ],
+    "walking": [
+      {
+        "id": "cat-8532501YJ3983S_part4-0",
+        "owners": [
+          "horno"
+        ],
+        "height": 27.4,
+        "centre": [
+          8483.25,
+          1920.05
+        ],
+        "removedVisual": true,
+        "removedWalking": true,
+        "different": 324,
+        "probes": 324,
+        "first": [
+          8477.158333333333,
+          1913.9583333333333,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "cat-8532501YJ3983S_part1-0",
+        "owners": [
+          "horno"
+        ],
+        "height": 3,
+        "centre": [
+          8484.6,
+          1921.5
+        ],
+        "removedVisual": true,
+        "removedWalking": true,
+        "different": 194,
+        "probes": 324,
+        "first": [
+          8473.766666666666,
+          1912.4722222222222,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "osm-1430889843",
+        "owners": [
+          "pantalan"
+        ],
+        "height": 3.6,
+        "centre": [
+          9386,
+          1923.85
+        ],
+        "removedVisual": true,
+        "removedWalking": true,
+        "different": 125,
+        "probes": 324,
+        "first": [
+          9382.166666666666,
+          1924.0805555555555,
+          true,
+          false
+        ]
+      }
+    ],
+    "castle": {
+      "gates": [
+        {
+          "id": "acceso",
+          "width": 3.3,
+          "height": 2.75,
+          "anchor": [
+            3526.7978282970143,
+            -337.01636555511504
+          ],
+          "floor": 128.4027440853475,
+          "rays": [
+            {
+              "u": -0.924,
+              "spans": [
+                2,
+                2,
+                1,
+                1
+              ]
+            },
+            {
+              "u": 0,
+              "spans": [
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            {
+              "u": 0.924,
+              "spans": [
+                3,
+                3,
+                3,
+                2
+              ]
+            }
+          ],
+          "blocked": 12
+        },
+        {
+          "id": "puerta-almenara",
+          "width": 3.15,
+          "height": 5.2,
+          "anchor": [
+            3607.9010703337844,
+            -367.7951017608866
+          ],
+          "floor": 134.27067304546947,
+          "rays": [
+            {
+              "u": -0.882,
+              "spans": [
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "u": 0,
+              "spans": [
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "u": 0.882,
+              "spans": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "blocked": 8
+        },
+        {
+          "id": "puerta-san-fernando",
+          "width": 3.05,
+          "height": 3.47,
+          "anchor": [
+            3457.868568509817,
+            -333.11269896291196
+          ],
+          "floor": 136.5906033564359,
+          "rays": [
+            {
+              "u": -0.854,
+              "spans": [
+                1,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "u": 0,
+              "spans": [
+                2,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "u": 0.854,
+              "spans": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "blocked": 10
+        }
+      ]
+    },
+    "horno": {
+      "footOffsetFromDetailed": 1.8749713606747085e-12,
+      "expectedHeightAGL": 64.2,
+      "actualHeightAGL": 64.19999847561121,
+      "datum": 3.7819404759630517,
+      "yaw": 2.6179938779914944,
+      "bleeders": [
+        [
+          64.19999847561121,
+          64.0249992609024,
+          64.0249992609024,
+          64.0249992609024,
+          64.0249992609024,
+          64.0249992609024,
+          64.0249992609024,
+          62.141998291015625,
+          56.0000007748587,
+          50.85000157356253,
+          50.85000157356176
+        ],
+        [
+          64.19999847561121,
+          64.0249992609024,
+          64.0249992609024,
+          62.141998291015625,
+          62.141998291015625,
+          62.141998291015625,
+          62.141998291015625,
+          62.141998291015625,
+          62.141998291015625,
+          56.00000077486022,
+          50.85000157356411,
+          50.85000157356176
+        ]
+      ],
+      "skip": [
+        {
+          "x": -22,
+          "profileY": 3.9840909090909067,
+          "hits": 2
+        },
+        {
+          "x": -18,
+          "profileY": 9.620454545454542,
+          "hits": 2
+        },
+        {
+          "x": -12,
+          "profileY": 18.074999999999996,
+          "hits": 3
+        },
+        {
+          "x": -8,
+          "profileY": 23.71136363636363,
+          "hits": 3
+        }
+      ],
+      "lowestSpace": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "detailed": {
+        "meshes": 117,
+        "tris": 231890,
+        "hash": "25af336118d259a1776efbf237f1b549bfcc4dae96f3fec7359e99cae5b6f185",
+        "stops": [
+          "horno-conjunto",
+          "horno-cimentacion",
+          "horno-crisol",
+          "horno-acceso",
+          "horno-interior",
+          "horno-revestimiento",
+          "horno-toberas",
+          "horno-anillo",
+          "horno-etalajes",
+          "horno-cuba",
+          "horno-refrigeracion",
+          "horno-plataformas",
+          "horno-escaleras",
+          "horno-tragante",
+          "horno-gases",
+          "horno-puente42",
+          "horno-puente51",
+          "horno-skip",
+          "horno-entorno",
+          "horno-memoria"
+        ],
+        "bounds": [
+          [
+            4921.675593527707,
+            -0.1680595717206641,
+            2729.34343024125
+          ],
+          [
+            4965.393482319101,
+            67.98193742420524,
+            2771.6902177585675
+          ]
+        ]
+      }
+    },
+    "pantalan": {
+      "surveySupportCount": 21,
+      "sideSupportCount": 5,
+      "supportSamples": [
+        {
+          "station": 510,
+          "coordinate": [
+            -0.2058085,
+            39.6520808
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 540,
+          "coordinate": [
+            -0.205511,
+            39.6519428
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 570,
+          "coordinate": [
+            -0.2052025,
+            39.651802
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 600,
+          "coordinate": [
+            -0.2049051,
+            39.6516654
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 630,
+          "coordinate": [
+            -0.2046058,
+            39.6515246
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 660,
+          "coordinate": [
+            -0.2043065,
+            39.6513838
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 690,
+          "coordinate": [
+            -0.2040128,
+            39.651253
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 720,
+          "coordinate": [
+            -0.2037117,
+            39.6511107
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 840,
+          "coordinate": [
+            -0.202509,
+            39.6505617
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 870,
+          "coordinate": [
+            -0.2022061,
+            39.6504209
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 900,
+          "coordinate": [
+            -0.2019031,
+            39.6502815
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 930,
+          "coordinate": [
+            -0.2016001,
+            39.6501449
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 960,
+          "coordinate": [
+            -0.2013045,
+            39.6500055
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 990,
+          "coordinate": [
+            -0.2010071,
+            39.6498732
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1020,
+          "coordinate": [
+            -0.2007041,
+            39.6497324
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1170,
+          "coordinate": [
+            -0.1992262,
+            39.6490127
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1200,
+          "coordinate": [
+            -0.1989232,
+            39.6488761
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1230,
+          "coordinate": [
+            -0.1986221,
+            39.6487381
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1260,
+          "coordinate": [
+            -0.1983173,
+            39.6486044
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1290,
+          "coordinate": [
+            -0.198018,
+            39.6484636
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "station": 1320,
+          "coordinate": [
+            -0.1977298,
+            39.6483285
+          ],
+          "oldProfileHits": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "upperDeckGapSamples": [
+        {
+          "s": 500,
+          "deckHit": 0
+        },
+        {
+          "s": 760,
+          "deckHit": 0
+        },
+        {
+          "s": 1000,
+          "deckHit": 0
+        },
+        {
+          "s": 1200,
+          "deckHit": 0
+        },
+        {
+          "s": 1310,
+          "deckHit": 0
+        },
+        {
+          "s": 1600,
+          "deckHit": 0
+        }
+      ],
+      "profileMirror": [
+        8.470719814300537
+      ],
+      "pergolaSamples": []
+    }
+  },
+  "sizesSavedOnStaticImport": {
+    "raw": 45134,
+    "gzip": 15909
+  }
+}

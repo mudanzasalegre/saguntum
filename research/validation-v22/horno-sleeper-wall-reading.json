@@ -1,0 +1,70 @@
+{
+  "baseCommit": "3aae976c22efddc309351a252c5fbdfd95a0b881",
+  "retainingWallContextSha256": "034c74144297d2df56140f6380c5958a233b8de32fe7e8f35da5c1c09bbe98fb",
+  "retainingWallRendererSha256": "94ce7348a2a788d9c585aad7fc5a4b8bce30e4dd650613a52efcf4e65eba1822",
+  "realSectionMeasured": false,
+  "modeledWallId": "horno-recovered-sleepers",
+  "modeledControlVertices": 18,
+  "modeledStationStepM": 0.72,
+  "modeledBoxLengthM": 0.68,
+  "modeledDepthM": 0.42,
+  "allDigitalCoursesAlignAtEachStation": true,
+  "holdAllGeometryAndElevation": true,
+  "sourcePhoto2012Independent": {
+    "url": "https://patrindustrialquitectonico.blogspot.com/2012/11/visita-al-horno-alto-de-puerto-de.html",
+    "by": "Diana Sánchez Mustieles",
+    "visitDate": "2012-10-23",
+    "photoNumberInRead": "10",
+    "localOriginalRasterSize": [
+      1600,
+      1065
+    ],
+    "imageCropsAreNotPublished": true,
+    "readRectPx": [
+      0,
+      430,
+      319,
+      610
+    ],
+    "visibleCoursesAtLocalTransect": 7,
+    "localTransects": [
+      {
+        "x": 140,
+        "indicativeCourseCentersY": [
+          456,
+          476,
+          495,
+          513,
+          533,
+          551,
+          570
+        ]
+      },
+      {
+        "x": 241,
+        "indicativeCourseCentersY": [
+          453,
+          471,
+          489,
+          507,
+          525,
+          542,
+          559
+        ]
+      }
+    ]
+  },
+  "sourceAuthorsSlide46": {
+    "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh7yl7vkFljL0mLXi46kfmBrRlRT26hMlvWUzM375xN2_NjOc7GCp79LJICKIOj4Kadwpgpjxc0l5Lvg2lfbaev9ymR2LFNPRTEJKIJ0cyMYB5UN-_fSysgMAXswVGz_cv05J8Kr5noXf0/s1600/46.jpg",
+    "yearPublished": 2012,
+    "showsConcreteSleeperEnds": true,
+    "showsStaggeredCoursesAndSetbacks": true
+  },
+  "sourceExterior2023": {
+    "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_20.jpg",
+    "showsVerticalProfilesNotSleeperWallCourseCount": true,
+    "altAndCaptionCorrected": true,
+    "imageBytesChanged": false
+  },
+  "authenticGlobalCourseScheduleKnown": false
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "label": "atlas-plano",
+    "current": "http://127.0.0.1:8289/?vista=plano#pantalan-paseo/pantalan-paseo-mirador",
+    "ok": true,
+    "failures": [],
+    "http": [],
+    "gl": [],
+    "heavyRequests": []
+  },
+  {
+    "label": "sim-plano",
+    "current": "http://127.0.0.1:8289/?vista=plano#simulador/pantalan-paseo/pantalan-paseo-mirador",
+    "ok": true,
+    "failures": [],
+    "http": [],
+    "gl": [],
+    "heavyRequests": []
+  },
+  {
+    "label": "atlas-iphone-plano",
+    "current": "http://127.0.0.1:8289/?vista=plano#pantalan-paseo/pantalan-paseo-mirador",
+    "ok": true,
+    "failures": [],
+    "http": [],
+    "gl": [],
+    "heavyRequests": []
+  }
+]

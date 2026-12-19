@@ -1,7 +1,10 @@
 import * as THREE from 'three';
-import {HORNO_FRAME,HORNO_SECTION_PROFILE} from './horno.js';
+import {hornoOverview} from './horno-overview.js';
+import {pantalanComponents} from './pantalan-overview.js';
+import {almenaraOverview} from './territory-almenara-overview.js';
 import {atlasProject,registerFrame} from './territory-heritage-catalog.js';
 import {maskRing} from './territory-heritage-models.js';
+import {addCoreSilhouettes} from './territory-heritage-silhouettes.js';
 
 // Small distant silhouettes use the same mapped walls, furnace section and
 // jetty stationing as the visit. Ordinary urban buildings use their cadastral LOD.
@@ -26,7 +29,7 @@ export function overviewModels({places,records,area,project,heightAt}){
   });
  }
  const wall=[];
- function follow(coordinates,height,width){
+ function follow(coordinates,height,width,source=null){
   for(let i=1;i<coordinates.length;i++){
    const a=project(...coordinates[i-1]),b=project(...coordinates[i]);
    const dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);
@@ -34,7 +37,7 @@ export function overviewModels({places,records,area,project,heightAt}){
    const n=Math.ceil(length/10);
    for(let j=0;j<n;j++){
     const t=(j+.5)/n,x=a.x+t*dx,z=a.z+t*dz;
-    wall.push({x,z,y:heightAt(x,z)+height*.45,w:length/n+.12,d:width,h:height*1.1,yaw:-Math.atan2(dz,dx)});
+    wall.push({x,z,y:heightAt(x,z)+height*.45,w:length/n+.12,d:width,h:height*1.1,yaw:-Math.atan2(dz,dx),source,ends:[coordinates[i-1],coordinates[i]]});
    }
   }
  }
@@ -43,22 +46,21 @@ export function overviewModels({places,records,area,project,heightAt}){
   // The mapped exterior face of the theatre (not a castle rampart) is
   // replaced by the theatre itself, including its open west portal.
   if(String(w.id)==='1199467403')continue;
-  follow(w.coordinates,Number(w.height)||2.1,1.6);
+  follow(w.coordinates,Number(w.height)||2.1,1.6,String(w.id));
  }
- groups.set('castle',boxes(wall,0xc2a981));
- groups.get('castle').userData.claims=footprints(wall);
- const place=places.find(p=>p.id==='horno'),furnace=new THREE.Group(),centre=material(0x665951);
- furnace.add(new THREE.Mesh(new THREE.LatheGeometry(HORNO_SECTION_PROFILE.map(p=>new THREE.Vector2(p.outerRadius,p.y)),10),centre));
- const beams=[];
- for(const x of [-4.75,4.75])for(const z of [-3.85,3.85])beams.push({x,z,y:26.4,w:.59,h:50.8,d:.59});
- for(const y of [28.4,32.8,38.8,42,47.7,51]){
-  for(const z of [-3.85,3.85])beams.push({x:0,z,y,w:10.1,h:.57,d:.44});
-  for(const x of [-4.75,4.75])beams.push({x,z:0,y,w:.44,h:.57,d:8.1});
+ const castle=places.find(p=>p.id==='castle'),gate=almenaraOverview({wall,frame:registerFrame(castle,project),atlasProject,heightAt});
+ const castleOverview=gate?new THREE.Group():boxes(wall,0xc2a981);
+ if(gate){
+  castleOverview.add(boxes(gate.remaining,0xc2a981),gate.front);
+  // Only the mapped duplicate of this exact chamber, not a second building.
+  castleOverview.userData.legacyVisualClaimIds=gate.visualIds;
  }
- furnace.add(boxes(beams,0x624b3e));furnace.position.set(place.x,heightAt(place.x,place.z),place.z);
- furnace.rotation.y=HORNO_FRAME.yaw;
- groups.set('horno',furnace);
- furnace.userData.claims=[maskRing(Array.from({length:16},(_,i)=>({x:place.x+8.8*Math.cos(i*Math.PI/8),z:place.z+8.8*Math.sin(i*Math.PI/8)})))];
+ // The reserve used these rings for extents and navigation before Almenara
+ // was drawn. Keep them intact, even where an opaque proxy is clipped.
+ castleOverview.userData.claims=footprints(wall);
+ groups.set('castle',castleOverview);
+ const place=places.find(p=>p.id==='horno');
+ groups.set('horno',hornoOverview({place,heightAt,maskRing,frame:registerFrame(place,project)}));
  const pier=records['pantalan-maritimo'].survey;
  if(pier?.axis){
   const p=places.find(p=>p.id==='pantalan-paseo'),frame=registerFrame(p,project);
@@ -75,12 +77,17 @@ export function overviewModels({places,records,area,project,heightAt}){
    deck(start,end,mid< -25?-1.5:-6,mid< -25?5.7:15.35,level,1.25);
   }
   deck(1320,1592,1.4,20,5.78,1.5);
-  for(const support of pier.preservedSupports){
+  const group=new THREE.Group(),deckMesh=boxes(decks,0xa59789);
+  deckMesh.name='Tableros existentes · reserva';group.add(deckMesh,...pantalanComponents({pier,a,frame,atlasProject}));
+  // Keep the legacy navigation/extents over exactly the former rings;
+  // the new pillars and roofs are a visual layer, not a broader exclusion.
+  const legacy=pier.preservedSupports.map(support=>{
    const q=project(...support.coordinate);
-   decks.push({x:q.x,z:q.z,y:2.1,w:3,h:4.5,d:5.7});
-  }
-  groups.set('pantalan',boxes(decks,0xa59789));
-  groups.get('pantalan').userData.claims=footprints(decks);
+   return {x:q.x,z:q.z,y:2.1,w:3,h:4.5,d:5.7};
+  });
+  group.userData.claims=footprints([...decks,...legacy]);
+  groups.set('pantalan',group);
  }
+ addCoreSilhouettes(groups,{THREE,atlasProject,registerFrame,maskRing,places,records,area,project,heightAt});
  return groups;
 }

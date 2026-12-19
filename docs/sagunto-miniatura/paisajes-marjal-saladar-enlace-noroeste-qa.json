@@ -1,0 +1,697 @@
+{
+  "commit": "f67ce122f96530287ad2751d978f83904907361b",
+  "sourcePath": "164647482:0",
+  "way": [
+    5633.6,
+    5242.7
+  ],
+  "heritageWorldEnd": {
+    "x": 5633.577952197606,
+    "z": 5242.673588330533
+  },
+  "spanM": [
+    1.06301,
+    8.7046,
+    2.54951
+  ],
+  "sumM": 12.31712,
+  "parts": [
+    {
+      "id": "214434149:0",
+      "width": 1.35,
+      "deck": [
+        1.2,
+        1.2
+      ],
+      "foot": true,
+      "car": false
+    },
+    {
+      "id": "214434154:0",
+      "width": 1.35,
+      "deck": [
+        1.2,
+        1.2
+      ],
+      "foot": true,
+      "car": false,
+      "layer": "1"
+    },
+    {
+      "id": "214434173:0",
+      "width": 1.35,
+      "deck": [
+        1.2,
+        1.24
+      ],
+      "foot": true,
+      "car": false
+    }
+  ],
+  "ribbonY": [
+    1.4,
+    1.4,
+    1.4,
+    1.4,
+    1.4,
+    1.4,
+    1.4,
+    1.4,
+    1.4
+  ],
+  "ribbonProfiles": [
+    2
+  ],
+  "highRailOverModelCenterlineM": [
+    [
+      0.97797,
+      5634.244,
+      5241.964,
+      2.56921
+    ],
+    [
+      0.9886,
+      5634.251,
+      5241.956,
+      2.584
+    ],
+    [
+      0.99923,
+      5634.258,
+      5241.948,
+      2.58908
+    ],
+    [
+      1.00986,
+      5634.265,
+      5241.94,
+      2.59417
+    ],
+    [
+      1.02049,
+      5634.272,
+      5241.932,
+      2.59925
+    ],
+    [
+      1.03112,
+      5634.279,
+      5241.924,
+      2.59877
+    ],
+    [
+      1.04175,
+      5634.286,
+      5241.916,
+      2.59166
+    ],
+    [
+      1.05238,
+      5634.293,
+      5241.908,
+      2.58455
+    ],
+    [
+      1.06301,
+      5634.3,
+      5241.9,
+      2.57744
+    ]
+  ],
+  "highRailLateralControls": [
+    [
+      0.98,
+      -0.18,
+      2.59358
+    ],
+    [
+      0.98,
+      -0.15,
+      2.59129
+    ],
+    [
+      0.98,
+      -0.12,
+      2.58901
+    ],
+    [
+      0.98,
+      -0.09,
+      2.58673
+    ],
+    [
+      0.98,
+      -0.06,
+      2.58445
+    ],
+    [
+      0.98,
+      -0.03,
+      2.58216
+    ],
+    [
+      0.98,
+      0,
+      2.57988
+    ],
+    [
+      0.98,
+      0.03,
+      2.52924
+    ],
+    [
+      1.04,
+      -0.18,
+      2.57369
+    ],
+    [
+      1.04,
+      -0.15,
+      2.57688
+    ],
+    [
+      1.04,
+      -0.12,
+      2.58007
+    ],
+    [
+      1.04,
+      -0.09,
+      2.58326
+    ],
+    [
+      1.04,
+      -0.06,
+      2.58645
+    ],
+    [
+      1.04,
+      -0.03,
+      2.58964
+    ],
+    [
+      1.04,
+      0,
+      2.59283
+    ],
+    [
+      1.04,
+      0.03,
+      2.59603
+    ],
+    [
+      1.04,
+      0.06,
+      2.59922
+    ],
+    [
+      1.04,
+      0.09,
+      2.60173
+    ],
+    [
+      1.04,
+      0.12,
+      2.59945
+    ],
+    [
+      1.04,
+      0.15,
+      2.59717
+    ],
+    [
+      1.04,
+      0.18,
+      2.59489
+    ],
+    [
+      1.04,
+      0.21,
+      2.5926
+    ],
+    [
+      1.04,
+      0.24,
+      2.59032
+    ],
+    [
+      1.04,
+      0.27,
+      2.58804
+    ],
+    [
+      1.04,
+      0.3,
+      2.58576
+    ],
+    [
+      1.04,
+      0.33,
+      2.58347
+    ],
+    [
+      1.04,
+      0.36,
+      2.58119
+    ],
+    [
+      1.04,
+      0.39,
+      2.56918
+    ]
+  ],
+  "cpuNavigation": {
+    "routeGuideMentionsIDs": false,
+    "noPatrimonialDeckOnConnector": true,
+    "collisionSampleRadiusM": 0.32,
+    "physicalRoute": {
+      "214434149:0": {
+        "samples": 51,
+        "rejected": []
+      },
+      "214434154:0": {
+        "samples": 51,
+        "rejected": []
+      }
+    }
+  },
+  "classicEvidence": {
+    "sourceId": "214434149",
+    "boardwalkTopM": 1.50848,
+    "from": {
+      "x": 1998.5465040842403,
+      "z": 5992.934464000195
+    },
+    "to": {
+      "x": 1999.2747468119344,
+      "z": 5992.177488000049
+    },
+    "lengthM": 1.0504,
+    "projectedRailingAboveDeckM": [
+      [
+        0.97688,
+        1999.22377,
+        5992.23048,
+        1.03187
+      ],
+      [
+        0.98738,
+        1999.23105,
+        5992.22291,
+        1.03688
+      ],
+      [
+        0.99788,
+        1999.23833,
+        5992.21534,
+        1.04188
+      ],
+      [
+        1.00839,
+        1999.24562,
+        5992.20777,
+        1.04689
+      ],
+      [
+        1.01889,
+        1999.2529,
+        5992.2002,
+        1.05184
+      ],
+      [
+        1.0294,
+        1999.26018,
+        5992.19263,
+        1.04484
+      ],
+      [
+        1.0399,
+        1999.26746,
+        5992.18506,
+        1.03783
+      ],
+      [
+        1.0504,
+        1999.27475,
+        5992.17749,
+        1.03083
+      ]
+    ]
+  },
+  "orthophotoEvidenceScope": "dos cruces distintos; no se atribuye la foto a uno por su semejanza",
+  "samples": [
+    {
+      "label": "164647482, último miter (0.94)",
+      "x": 5634.43578,
+      "z": 5243.21272,
+      "yGround": 0.83979,
+      "roofOrBoard": [
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.55014
+        ],
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.44014
+        ]
+      ],
+      "neighbor": []
+    },
+    {
+      "label": "164647482, último miter (0.97)",
+      "x": 5634.00686,
+      "z": 5242.94316,
+      "yGround": 0.83759,
+      "roofOrBoard": [
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.55014
+        ],
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.44014
+        ]
+      ],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "164647482, último miter (0.99)",
+      "x": 5633.72092,
+      "z": 5242.76344,
+      "yGround": 0.83612,
+      "roofOrBoard": [
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.55014
+        ],
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.44014
+        ]
+      ],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "164647482, último miter (0.997)",
+      "x": 5633.62084,
+      "z": 5242.70055,
+      "yGround": 0.8356,
+      "roofOrBoard": [
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.55014
+        ],
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.44014
+        ]
+      ],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "Nodo territorial compartido",
+      "x": 5633.6,
+      "z": 5242.7,
+      "yGround": 0.836,
+      "roofOrBoard": [
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.55014
+        ],
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.44014
+        ]
+      ],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "214434149:0",
+      "x": 5633.635,
+      "z": 5242.66,
+      "yGround": 0.8337,
+      "roofOrBoard": [
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.55014
+        ],
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.44014
+        ]
+      ],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "214434149:0",
+      "x": 5633.775,
+      "z": 5242.5,
+      "yGround": 0.8245,
+      "roofOrBoard": [
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.55014
+        ],
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.44014
+        ]
+      ],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "214434149:0",
+      "x": 5633.95,
+      "z": 5242.3,
+      "yGround": 0.813,
+      "roofOrBoard": [
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.55014
+        ],
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.44014
+        ]
+      ],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "214434149:0",
+      "x": 5634.125,
+      "z": 5242.1,
+      "yGround": 0.8015,
+      "roofOrBoard": [
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.55014
+        ],
+        [
+          "Carpintería y detalles del humedal · wood",
+          1.44014
+        ]
+      ],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "214434149:0",
+      "x": 5634.265,
+      "z": 5241.94,
+      "yGround": 0.7923,
+      "roofOrBoard": [
+        [
+          "Carpintería y detalles del humedal · wood",
+          2.59417
+        ],
+        [
+          "Carpintería y detalles del humedal · wood",
+          2.50412
+        ],
+        [
+          "Carpintería y detalles del humedal · woodDark",
+          2.05968
+        ],
+        [
+          "Carpintería y detalles del humedal · woodDark",
+          1.99984
+        ]
+      ],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "214434154:0",
+      "x": 5634.595,
+      "z": 5241.58,
+      "yGround": 0.7713,
+      "roofOrBoard": [],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "214434154:0",
+      "x": 5635.775,
+      "z": 5240.3,
+      "yGround": 0.6965,
+      "roofOrBoard": [],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "214434154:0",
+      "x": 5637.25,
+      "z": 5238.7,
+      "yGround": 0.681,
+      "roofOrBoard": [],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "214434154:0",
+      "x": 5638.725,
+      "z": 5237.1,
+      "yGround": 0.6835,
+      "roofOrBoard": [],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "214434154:0",
+      "x": 5639.905,
+      "z": 5235.82,
+      "yGround": 0.6855,
+      "roofOrBoard": [],
+      "neighbor": [
+        [
+          "",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "214434173:0",
+      "x": 5640.285,
+      "z": 5235.405,
+      "yGround": 0.7204,
+      "roofOrBoard": [],
+      "neighbor": [
+        [
+          "",
+          1.402
+        ]
+      ]
+    },
+    {
+      "label": "214434173:0",
+      "x": 5640.625,
+      "z": 5235.025,
+      "yGround": 0.762,
+      "roofOrBoard": [],
+      "neighbor": [
+        [
+          "",
+          1.41
+        ]
+      ]
+    },
+    {
+      "label": "214434173:0",
+      "x": 5641.05,
+      "z": 5234.55,
+      "yGround": 0.814,
+      "roofOrBoard": [],
+      "neighbor": [
+        [
+          "",
+          1.42
+        ]
+      ]
+    },
+    {
+      "label": "214434173:0",
+      "x": 5641.475,
+      "z": 5234.075,
+      "yGround": 0.866,
+      "roofOrBoard": [],
+      "neighbor": [
+        [
+          "",
+          1.43
+        ]
+      ]
+    },
+    {
+      "label": "214434173:0",
+      "x": 5641.815,
+      "z": 5233.695,
+      "yGround": 0.9076,
+      "roofOrBoard": [],
+      "neighbor": [
+        [
+          "",
+          1.438
+        ]
+      ]
+    }
+  ]
+}

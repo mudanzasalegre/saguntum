@@ -1,0 +1,101 @@
+{
+  "plano": {
+    "base": "d48143f1f0d5611ed751c990b335e768adf1d1a2",
+    "candidate_sha256": "39218246151eb9f3d9aad1e32c13f3b3aa3a54ce1034562fcc20d53924f88bdf",
+    "isolated_override": "/assets/data/theatre-visit.json",
+    "results": [
+      {
+        "mode": "Atlas",
+        "viewport": [
+          1120,
+          900
+        ],
+        "active": "2d",
+        "stop": "teatro-proscaenium",
+        "historicLinks": [
+          {
+            "title": "Fiestaristófanes · crónica de la función en Sagunto, 1985",
+            "href": "https://elpais.com/diario/1985/08/04/cultura/491954402_850215.html",
+            "normal": "https://elpais.com/diario/1985/08/04/cultura/491954402_850215.html",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "protocol": "https:"
+          },
+          {
+            "title": "La casa de Bernarda Alba · graderío y decorado, 1985",
+            "href": "https://elpais.com/diario/1985/08/13/cultura/492732008_850215.html",
+            "normal": "https://elpais.com/diario/1985/08/13/cultura/492732008_850215.html",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "protocol": "https:"
+          }
+        ],
+        "currentLinks": 0,
+        "returnViaKeyboardAndSameStop": true,
+        "httpJSON": [
+          200
+        ],
+        "webglAttemptsBlocked": 0,
+        "errorsJS": [],
+        "errorsHTTP": [],
+        "externalRequests": []
+      },
+      {
+        "mode": "Simulador",
+        "viewport": [
+          375,
+          812
+        ],
+        "active": "2d",
+        "stop": "teatro-proscaenium",
+        "historicLinks": [
+          {
+            "title": "Fiestaristófanes · crónica de la función en Sagunto, 1985",
+            "href": "https://elpais.com/diario/1985/08/04/cultura/491954402_850215.html",
+            "normal": "https://elpais.com/diario/1985/08/04/cultura/491954402_850215.html",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "protocol": "https:"
+          },
+          {
+            "title": "La casa de Bernarda Alba · graderío y decorado, 1985",
+            "href": "https://elpais.com/diario/1985/08/13/cultura/492732008_850215.html",
+            "normal": "https://elpais.com/diario/1985/08/13/cultura/492732008_850215.html",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "protocol": "https:"
+          }
+        ],
+        "currentLinks": 0,
+        "returnViaKeyboardAndSameStop": true,
+        "httpJSON": [
+          200
+        ],
+        "webglAttemptsBlocked": 0,
+        "errorsJS": [],
+        "errorsHTTP": [],
+        "externalRequests": []
+      }
+    ]
+  },
+  "galerias": {
+    "stops": 16,
+    "historicalLinks": 2,
+    "paths": [
+      "Atlas clásico actual",
+      "Atlas compatible / Simulador actual",
+      "Antes de la reforma · Proscaenium",
+      "Antes de la reforma · resumen"
+    ],
+    "currentUnchanged": true,
+    "externalPhotoAutoload": false,
+    "allOtherDataExact": true
+  },
+  "epocas": {
+    "deckRays": 126,
+    "stairs": 5,
+    "portalChecks": 24,
+    "modernTerrainRestored": true,
+    "foundationsExposed": false
+  }
+}

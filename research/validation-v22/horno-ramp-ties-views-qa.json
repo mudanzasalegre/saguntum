@@ -1,0 +1,145 @@
+{
+  "baseCommit": "bdcd36a8e0e85ec923a803b90e5c2bfcec8e0cbb",
+  "baseDistTree": "38a6c7b9463875a4a4b65c854b4a58f3c31ec94f",
+  "baseFrozenWithGitArchive": true,
+  "candidateCodeCommit": "5e5eb3eac7202943293d3d214301d3ad2e0cd543",
+  "workerBeforeSha256": "512e98584776c8539113ca97cd17c45104f80e5d5e15ab1ad8f48898760364e8",
+  "workerAfterSha256": "c5a4290bdce4f35deb38c87f6c895ae42326cb4a7306905459642e112c7267d4",
+  "workerHelperSha256": "f57fe9752aa20d525025395a3779319d6f0808ac0926c21f65e2d657f06b16e1",
+  "byteExactForwardAndRevert": true,
+  "independentNativeAndSerializedWorkerCheck": true,
+  "app3dWebKit": [
+    {
+      "name": "simulador",
+      "after": false,
+      "pass": true,
+      "reach": [
+        "horno-acceso",
+        "horno-interior"
+      ],
+      "photos": 2,
+      "documentLinks": 5,
+      "webglLosses": 0,
+      "errors": [],
+      "network": []
+    },
+    {
+      "name": "atlas-clasico",
+      "after": false,
+      "pass": true,
+      "reach": [
+        "horno-acceso",
+        "horno-interior"
+      ],
+      "photos": 2,
+      "documentLinks": 5,
+      "webglLosses": 0,
+      "errors": [],
+      "network": []
+    },
+    {
+      "name": "atlas-progresivo",
+      "after": true,
+      "pass": true,
+      "reach": [
+        "horno-acceso",
+        "horno-interior"
+      ],
+      "photos": 2,
+      "documentLinks": 5,
+      "webglLosses": 0,
+      "errors": [],
+      "network": []
+    },
+    {
+      "name": "simulador",
+      "after": true,
+      "pass": true,
+      "reach": [
+        "horno-acceso",
+        "horno-interior"
+      ],
+      "photos": 2,
+      "documentLinks": 5,
+      "webglLosses": 0,
+      "errors": [],
+      "network": []
+    },
+    {
+      "name": "atlas-clasico",
+      "after": true,
+      "pass": true,
+      "reach": [
+        "horno-acceso",
+        "horno-interior"
+      ],
+      "photos": 2,
+      "documentLinks": 5,
+      "webglLosses": 0,
+      "errors": [],
+      "network": []
+    }
+  ],
+  "flatAndLiteWebKit": [
+    {
+      "view": "/index.html?vista=plano#horno/",
+      "id": "horno-acceso",
+      "pass": true,
+      "photosUnchanged": 2,
+      "bothReferences": true,
+      "reachesInterior": true
+    },
+    {
+      "view": "/index.html?vista=plano&atlas3d=progresivo#horno/",
+      "id": "horno-acceso",
+      "pass": true,
+      "photosUnchanged": 2,
+      "bothReferences": true,
+      "reachesInterior": true
+    },
+    {
+      "view": "/index.html?vista=plano#simulador/horno/",
+      "id": "horno-acceso",
+      "pass": true,
+      "photosUnchanged": 2,
+      "bothReferences": true,
+      "reachesInterior": true
+    },
+    {
+      "view": "/index.html?vista=ligera#horno/",
+      "id": "horno-acceso",
+      "pass": true,
+      "photosUnchanged": 2,
+      "bothReferences": true,
+      "reachesInterior": true
+    }
+  ],
+  "matchedCamerasUnderRoof": {
+    "front": {
+      "beforeSha256": "84b4fd88059ea10e2e57e7661d0a894fb999ad6f9b561f7f3a3c5dac864a4e57",
+      "afterSha256": "63add1f8bd7f7ca1a04ead889eb215b79f9b0b770afae3073e7f491ea9d56aa4",
+      "pixelsAbove14": 3141,
+      "pixelBounds": [
+        40,
+        203,
+        726,
+        270
+      ],
+      "addedTriangles": 24
+    },
+    "edge": {
+      "beforeSha256": "14d74d44e186dc1b1a2d16202f77125af1291d41b198c052d9c9cd7c4db673ac",
+      "afterSha256": "bf34f72f9a899a7a16e772efc1433a779c92afce8c028f11cecb53beece22627",
+      "pixelsAbove14": 2566,
+      "pixelBounds": [
+        63,
+        214,
+        717,
+        263
+      ],
+      "addedTriangles": 24
+    }
+  },
+  "comparisonSha256": "f7ff4b0912a1a6f5e887b6ea7cdadd476a664186e80c515bd079abcdfaf575e9",
+  "physicalIphoneTested": false
+}

@@ -255,7 +255,7 @@ export function createBuildings({scene,world,grids,heritage,photography}) {
         // overlapping sector before certifying the pedestrian's full width.
         return !tile||nearCell(tile.footprints,x,z,radius,row=>
           distanceTo(x,z,row.bounds)<=radius&&touchesFootprint(x,z,radius,row.rings)&&
-          !heritage.isReplaced(row.id,row.x,row.z,row.rings));
+          !heritage.isReplaced(row.id,row.x,row.z,row.rings,{visual:false}));
       });
     }
   };

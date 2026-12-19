@@ -75,14 +75,40 @@ function metadata(record,project){
  }
  return info;
 }
+let openingRequest;
+async function loadOpeningAnchors(){
+ if(openingRequest)return openingRequest;
+ openingRequest=(async()=>{
+  const keys=['castle','theatre'];
+  try{
+   const response=await fetch(new URL('../assets/territory/visit-opening-v1.json',import.meta.url));
+   if(!response.ok)throw Error('No se pudo abrir el índice de inicio');
+   const index=await response.json();
+   if(index.version!==1||!keys.every(id=>{
+    const row=index.anchors?.[id];
+    return row?.id===id&&typeof row.name==='string'&&row.coordinate?.length===2&&row.coordinate.every(Number.isFinite)&&Array.isArray(index.stops?.[id]);
+   }))throw Error('Índice de inicio incompatible');
+   return index.anchors;
+  }catch{
+   // Compatibility if a cache/CDN serves the previous set during deployment.
+   const [castle,plan]=await Promise.all([documentData('castle-visit'),documentData('theatre-plan')]);
+   return {
+    castle:{id:'castle',name:'Castillo de Sagunto',coordinate:castle.stops.find(s=>s.id==='conjunto').coordinate},
+    theatre:{id:'theatre',name:'Teatro Romano',coordinate:plan.center},
+   };
+  }
+ })().catch(error=>{openingRequest=null;throw error;});
+ return openingRequest;
+}
 export async function loadHeritageCatalog(project){
- const {inventories,entries,issues}=await loadAtlasVisitRegistry();
- const [lists,castle,theatrePlan,area,theatreGuide]=await Promise.all([
-  Promise.all(Object.values(inventories).flat().map(name=>documentData(name))),documentData('castle-visit'),documentData('theatre-plan'),documentData('historic-context'),documentData('theatre-visit')
+ const [registry,anchors]=await Promise.all([loadAtlasVisitRegistry(),loadOpeningAnchors()]);
+ const {inventories,entries,issues}=registry;
+ const [lists,area]=await Promise.all([
+  Promise.all(Object.values(inventories).flat().map(name=>documentData(name))),documentData('historic-context')
  ]);
  const records=Object.fromEntries(lists.flatMap(list=>list.sites).map(record=>[record.id,record]));
- records.castle={id:'castle',name:'Castillo de Sagunto',coordinate:castle.stops.find(s=>s.id==='conjunto').coordinate,sources:castle.sources};
- records.theatre={id:'theatre',name:'Teatro Romano',coordinate:theatrePlan.center,sources:theatreGuide.sources};
+ records.castle=anchors.castle;
+ records.theatre=anchors.theatre;
  for(const entry of entries){
   if(records[entry.id]){issues.push('Identificador de visita duplicado · '+entry.id);continue;}
   records[entry.id]=entry;

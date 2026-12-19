@@ -1,0 +1,19 @@
+# Alqueria dels Frares · empedrado al pie del testero suroeste
+
+El modelo dejaba una lengua verde (Atlas progresivo) o gris lisa (Simulador) entre la puerta y la cinta del sendero. La [foto municipal de la presentación del Plan Director](https://aytosagunto.es/es/actualidad/el-ceacv-acoge-la-presentacion-del-plan-director-de-la-marjal-dels-moros/), la [vista frontal de ADEAC/Bandera Azul](https://www.banderaazul.org/centro-de-educacion-ambiental-de-la-comunitat-valenciana) y la [guía del CEACV, p. 5](https://mediambient.gva.es/documents/20550103/91057945/Gu%C3%ADa%2Bde%2Brecursos%2Bdel%2BCEACV/dd051f58-1d7e-47e4-8973-de972ed532ca?version=1.1#page=5) muestran el empedrado irregular hasta el umbral y junto a ambos lados de la entrada. No se han incorporado las fotografías originales al repositorio.
+
+![Situación y alcance de la intervención: recorte ICV y muestra computada del empedrado.](paisajes-marjal-alqueria-firme-sw-cpu.webp)
+
+- **Alcance:** se reviste sólo el contacto de la puerta, **4,57 m a lo largo del testero** entre la esquina y el tramo inmediato documentado, por **2,40–2,45 m de fondo** hasta la cinta ya existente del sendero. La [ortofoto ICV 2025 RGB de 15 cm](https://dadesobertes.gva.es/es/dataset/ortofoto-de-2025-de-la-provincia-de-valencia-en-rgbi-y-de-15-cm-de-resolucion), WMS `2025PVAL0015_RGB`, EPSG:4326, BBOX `-0.26696000,39.63206000,-0.26590000,39.63300000`, 720 × 828, sitúa testero y recorrido. La sombra de la copa impide asegurar su extensión lateral completa. La lámina recorta y rotula la ortofoto del ICV, licencia CC BY.
+- **Contacto existente:** el canto próximo del [camino OSM 223352306](https://www.openstreetmap.org/way/223352306) se mide en la geometría distribuida del recorrido, no como lindero físico. La rasante nativa del Atlas/Simulador es de 4,00 m en todos los puntos muestreados, malla regional de 5 m. No se cambia ese relieve, el umbral, el zócalo, la red de caminos, la colisión, las cámaras ni el trazado. El camino ya se dibuja unos 20 cm sobre el terreno en el visor territorial y este cambio no elimina ese canto de representación ni acredita accesibilidad.
+- **Acabado interpretativo:** un solo paño granular de 100 triángulos, colocado a 18 mm como separación de dibujo y sin sombra propia; se funde progresivamente con el exterior en los 34 cm del extremo que no se ha podido fijar. Una textura procedimental de 256 × 128 px aproxima la escala y la irregularidad de piedra y junta; no identifica ninguna piedra real ni recrea el aparejo exacto. Los demás caminos, el jardín y cualquier pavimento interior quedan fuera.
+
+`node research/test-marjal-ceacv-pavimento.mjs`: 90 rayos dentro de la franja, controles fuera y sobre senderos, paridad exacta nativo/worker de geometría, UV y textura, sin modificar firme navegable ni barreras. [Resultados CPU](paisajes-marjal-alqueria-firme-sw-qa-cpu.json).
+
+## Comprobación en los visores
+
+![Comparativa frontal y oblicua del contacto con la puerta en el Atlas progresivo y el Simulador 3D.](paisajes-marjal-alqueria-firme-sw-visores.webp)
+
+A/B en los dos visores por la ruta real de Marjal → CEACV, con cámara e iluminación idénticas entre fases. En los cuatro pares se reconoce el acabado hasta el umbral; no se superpone a las losas ni aparece un peldaño nuevo. El canto preexistente del sendero no se recalza ni se oculta. Cambian más de 12 niveles en al menos un canal entre 45.506–57.907 píxeles, y entre 0–33 fuera del recuadro del paño ampliado 10 px. No hubo cambios de esa magnitud en las regiones interiores de la puerta (11.292–15.007 px), de las losas existentes (66.768–84.050 px) ni al otro lado del extremo difuminado (5.084–8.523 px). Se conserva la visita y la galería. Sin errores de JavaScript o HTTP. [Resultados A/B](paisajes-marjal-alqueria-firme-sw-qa-visores.json).
+
+Probado en WebKit con WebGL2, no en Safari físico ni WebGPU.

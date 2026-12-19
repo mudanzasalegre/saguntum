@@ -543,7 +543,7 @@
           {
             "label": "Interior de la rampa cubierta",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/6ff6c2e0-b5fb-4e73-b5e6-22d9316d4c03.jpg",
-            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 11 del reportaje de la restauración · enlace al original, sin copia local"
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 11. Vista desde el horno: se aprecian las juntas de luz y tirantes bajo las costillas. Sin copia local."
           },
           {
             "label": "Planta y sección de la rehabilitación",
@@ -563,7 +563,7 @@
           {
             "label": "Adoquines junto a las toberas tras la restauración",
             "url": "https://patrindustrialquitectonico.blogspot.com/2012/11/visita-al-horno-alto-de-puerto-de.html",
-            "note": "Diana Sánchez Mustieles documentó la visita de octubre de 2012 con Carmel Gradolí. La foto de la tobera y su pilar muestra las piezas rectangulares junto al vaso, pero no todo el anillo de la plataforma."
+            "note": "Diana Sánchez Mustieles · octubre de 2012. Foto 8: tirantes del paso cubierto vistos hacia el horno. Foto 19: piezas junto a la tobera. Se enlaza el original."
           }
         ]
       }
@@ -578,7 +578,7 @@
       "narrative": "Desde la pasarela se perciben las dimensiones del vaso, los huecos abiertos para la visita y el revestimiento que asciende hasta el tragante. El espacio que hoy observamos formaba parte del proceso de reducción y fusión.",
       "facts": [
         {
-          "text": "La fotografía del interior publicada en 2023 muestra ladrillo refractario, cajas de refrigeración y la boca superior.",
+          "text": "La fig. 11 de Besó, una foto de la Fundació tomada en 2022, muestra el revestimiento refractario y cajas de refrigeración que sobresalen de la pared.",
           "sourceIds": [
             "ha-beso2023"
           ],
@@ -654,6 +654,11 @@
             "label": "La pasarela en Y desde dentro del crisol",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/6b73532b-6f1f-4ed8-b776-def979b22b50.jpg",
             "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 13 del reportaje de la restauración · enlace al original, sin copia local"
+          },
+          {
+            "label": "La malla y la pared del vaso en 2025",
+            "url": "https://www.traveler.es/articulos/en-el-interior-del-unico-alto-horno-de-espana-que-puede-visitarse-por-dentro",
+            "note": "María Sanz · fotografía publicada el 23 de octubre de 2025. En la vista oblicua se distinguen la red suspendida, el revestimiento irregular y varios salientes redondeados. Enlace al reportaje, sin copiar la foto."
           }
         ]
       }
@@ -1728,13 +1733,21 @@
             "ha-fundacio"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En junio de 2015, el Ayuntamiento documentó el montaje de la cabina de visitantes: va sobre el plano inclinado reconstruido y su mitad superior se cierra con malla galvanizada.",
+          "sourceIds": [
+            "ha-ascensor2015"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Las dos vías, la triangulación y el encuentro con el tragante.",
-      "modelNote": "El recorrido se aproxima combinando el alzado y la ortofoto. No se presenta como ascensor operativo ni se asigna una fecha de restitución unánime a partir de fuentes discrepantes.",
+      "lookFor": "Las dos vías y la estructura triangular llevan al tragante. La cabina azul con malla es un añadido y no un carro histórico para el mineral.",
+      "modelNote": "La cabina queda inmóvil en una posición de lectura y su malla es aproximada. El cierre fijo se ve en las fotos, pero todavía no se ha ajustado su encuentro con las guías en la maqueta. La instalación de 2015 no acredita que el ascensor funcione hoy ni que se pueda subir.",
       "sourceIds": [
         "ha-folleto",
-        "ha-fundacio"
+        "ha-fundacio",
+        "ha-ascensor2015"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1793,8 +1806,8 @@
             "kind": "documentary",
             "dateLabel": "2 de junio de 2023",
             "author": "19Tarrestnom65",
-            "alt": "El pabellón angular de acceso delante de la estructura metálica inclinada.",
-            "caption": "El pabellón de visitantes pertenece a la rehabilitación. Su cuerpo inclinado no debe confundirse con un elemento de carga del horno.",
+            "alt": "Cerramiento fijo de metal al pie del plano inclinado: su frente tiene malla cuadriculada junto a un paño triangular de chapa.",
+            "caption": "Es el cierre fijo del pie de la rampa de carga. No es el pabellón audiovisual, ni la cabina azul que subía por las guías.",
             "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_16.jpg",
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -1806,6 +1819,21 @@
             "label": "Vista exterior al anochecer",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/a8491c71-4f73-4ecc-9c3e-56230741fc4e.jpg",
             "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 14 del reportaje de la restauración · enlace al original, sin copia local"
+          },
+          {
+            "label": "La cabina azul con malla durante el montaje de 2015",
+            "url": "https://aytosagunto.es/media/yn3lxat4/56-ascensor.jpg",
+            "note": "Ayuntamiento de Sagunto · vista exterior del 12 de junio desde otro ángulo distinto de la foto de 2023: el cierre al pie y la cabina azul elevada se ven como piezas distintas."
+          },
+          {
+            "label": "Vista de la malla y la cubierta desde dentro",
+            "url": "https://aytosagunto.es/media/ifzkt3cm/56-todos.jpg",
+            "note": "Ayuntamiento de Sagunto · vista interior durante la presentación de 2015, no acredita acceso actual."
+          },
+          {
+            "label": "Fotografía de la cabina en mayo de 2015",
+            "url": "https://patrindustrialquitectonico.blogspot.com/2015/06/finaliza-la-instalacion-del-ascensor.html",
+            "note": "Diana Sánchez Mustieles · foto exterior enlazada a su publicación, sin copia local."
           }
         ]
       }
@@ -1851,7 +1879,7 @@
         }
       ],
       "lookFor": "El perfil inclinado del pabellón, el corredor de acceso y el límite del recinto. Junto al pabellón se distingue el gran disco horizontal del tapapiqueras y el cuerpo suspendido al otro lado de su pedestal.",
-      "modelNote": "Las huellas urbanas se contrastan con OSM y PNOA. Fachadas de contexto, alturas y mobiliario se aproximan y no reconstruyen la factoría desaparecida. El tapapiqueras se reproduce por su contorno documentado de 4,50 m de largo y 2,55 m de alto; su orientación y los pequeños detalles de la malla son aproximados. La altura exterior del pabellón se ajusta con la sección del proyecto y un recorte de elevaciones IGN; no se ha medido el techo interior en el estado actual.",
+      "modelNote": "Las huellas urbanas se contrastan con OSM y PNOA. Fachadas de contexto, alturas y mobiliario se aproximan y no reconstruyen la factoría desaparecida. Los raíles de la maqueta todavía siguen un eje aproximado; los vuelos muestran la curva más exterior y una prolongación hacia el norte que no está representada. El tapapiqueras se reproduce por su contorno documentado de 4,50 m de largo y 2,55 m de alto; su orientación y los pequeños detalles de la malla son aproximados. La altura exterior del pabellón se ajusta con la sección del proyecto y un recorte de elevaciones IGN; no se ha medido el techo interior en el estado actual.",
       "sourceIds": [
         "ha-boe2024",
         "ha-europa2012",
@@ -1903,8 +1931,8 @@
             "kind": "documentary",
             "dateLabel": "2 de junio de 2023",
             "author": "19Tarrestnom65",
-            "alt": "El pabellón angular de acceso delante de la estructura metálica inclinada.",
-            "caption": "El pabellón de visitantes pertenece a la rehabilitación. Su cuerpo inclinado no debe confundirse con un elemento de carga del horno.",
+            "alt": "Cerramiento fijo de metal al pie del plano inclinado: su frente tiene malla cuadriculada junto a un paño triangular de chapa.",
+            "caption": "Es el cierre fijo del pie de la rampa de carga. No es el pabellón audiovisual, ni la cabina azul que subía por las guías.",
             "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_16.jpg",
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -1917,8 +1945,8 @@
             "kind": "documentary",
             "dateLabel": "2 de junio de 2023",
             "author": "19Tarrestnom65",
-            "alt": "Tablas gruesas verticales en el borde del recinto, sobre un suelo de grava.",
-            "caption": "El cerramiento discontinuo y la grava son parte del recinto de visita, no paredes del horno.",
+            "alt": "Perfiles oscuros verticales y separados sobre grava, con el horno de fondo.",
+            "caption": "Son los perfiles del cierre vistos desde fuera, no las traviesas de hormigón del muro de contención. El aparejo bajo el cierre se aprecia desde el interior del recinto.",
             "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_20.jpg",
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -1932,7 +1960,7 @@
             "dateLabel": "2 de junio de 2023",
             "author": "19Tarrestnom65",
             "alt": "Vista completa del Alto Horno al fondo de las vías, con la torre metálica y el skip en diagonal.",
-            "caption": "El perfil del horno, el skip diagonal y el resto de vía se leen en una misma vista. Los raíles del primer plano no eran la vía inclinada del skip.",
+            "caption": "El tramo de vía que se aproxima por la mediana sigue hacia la curva del recinto. Es una incorporación posterior al cierre de la fábrica, no la rampa inclinada del skip.",
             "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_07.jpg",
             "license": "CC BY-SA 4.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -1941,9 +1969,24 @@
         ],
         "archiveLinks": [
           {
+            "label": "Vía curva entre la plaza y la calzada, 2023",
+            "url": "https://commons.wikimedia.org/wiki/File:Alto_Horno_n2_Puerto_Sagunto_18.jpg",
+            "note": "19Tarrestnom65 · 2 de junio de 2023. Se ven la solera, los dos raíles, las traviesas y su lecho de grava junto a la calzada. CC BY-SA 4.0, enlace al original; no es una indicación de cruce peatonal."
+          },
+          {
+            "label": "Traviesas reutilizadas en el muro de contención",
+            "url": "https://patrindustrialquitectonico.blogspot.com/2012/06/presentacion-de-alto-horno-n-2-de.html",
+            "note": "Presentación de los arquitectos en 2012, lámina 46. Muestra testas trapezoidales, retranqueos y juntas alternadas. No se miden la altura ni las dimensiones reales en estas fotos."
+          },
+          {
             "label": "Vista exterior al anochecer",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/a8491c71-4f73-4ecc-9c3e-56230741fc4e.jpg",
             "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 14 del reportaje de la restauración · enlace al original, sin copia local"
+          },
+          {
+            "label": "La pieza sobre base circular al norte del pabellón",
+            "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/e2531777-e926-4bfb-89b6-b5217de81bfd.jpg",
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 10. Cerca del cerramiento se ve una pieza irregular sobre una base baja circular. Es distinta del tapapiqueras expuesto al otro lado del pabellón. No se conoce su identificación ni está reconstruida en 3D."
           },
           {
             "label": "Tapapiqueras junto al pabellón, fotografía de 2023",
@@ -2311,6 +2354,17 @@
       "locator": "Fotografías tomadas el 26 de diciembre de 2014; fotos 4 y 10, montacargas y cimentación; ficha publicada el 5 de enero de 2015.",
       "note": "Registro fotográfico fechado. Se usa para estudiar el estado visible y contrastar cronologías; no se emplean sus coordenadas generales para registrar el modelo.",
       "accessed": "2026-11-20"
+    },
+    {
+      "id": "ha-ascensor2015",
+      "title": "Finaliza la instalación del ascensor del monumento industrial Horno Alto nº 2",
+      "author": "Ayuntamiento de Sagunto",
+      "url": "https://aytosagunto.es/es/actualidad/finaliza-la-instalaci%C3%B3n-del-ascensor-del-monumento-industrial-horno-alto-n%C2%BA2/",
+      "type": "comunicación municipal de instalación y reportaje fotográfico",
+      "year": 2015,
+      "locator": "12 de junio de 2015; texto y fotos exterior e interior de la cabina.",
+      "note": "Fecha el montaje y documenta malla superior galvanizada. No es un certificado de operación actual ni un plano acotado.",
+      "accessed": "2026-12-18"
     },
     {
       "id": "ha-osm",

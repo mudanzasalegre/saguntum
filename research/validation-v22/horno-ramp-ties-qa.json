@@ -1,0 +1,29 @@
+{
+  "pass": true,
+  "exactNativeWorker": true,
+  "rampsRouteAndCollisionUnchanged": true,
+  "ribs": 15,
+  "locationsInterpretive": true,
+  "native": {
+    "objects": 26,
+    "unchangedBatches": 25,
+    "panelFloorAndOtherBatchesUnchanged": true,
+    "existingFrameVerticesPreserved": 2232,
+    "addedTriangles": 24,
+    "minimumClearanceM": 2.312768797483896,
+    "maximumClearanceM": 2.345241211344238,
+    "beamHits": 10,
+    "modeledRibContacts": 4
+  },
+  "worker": {
+    "objects": 141,
+    "unchangedBatches": 114,
+    "panelFloorAndOtherBatchesUnchanged": true,
+    "existingFrameVerticesPreserved": 2232,
+    "addedTriangles": 24,
+    "minimumClearanceM": 2.312768797483896,
+    "maximumClearanceM": 2.345241211344238,
+    "beamHits": 10,
+    "modeledRibContacts": 4
+  }
+}

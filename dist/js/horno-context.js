@@ -3,6 +3,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {pointInPolygon} from './urban-surface.js';
 import {hornoDeckJoin} from './horno-deck-join.js';
 import {hornoRampRoofPanels} from './horno-ramp-roof-panels.js';
+import {hornoRampRoofTies,HORNO_RAMP_TIE_STYLE} from './horno-ramp-roof-ties.js';
 import {emitHornoTapapiqueras, HORNO_TAPAPIQUERAS} from './horno-tapapiqueras.js';
 import {hornoReceptionRoofRise} from './horno-reception-roof.js';
 
@@ -117,6 +118,7 @@ export function createHornoContext({contextData={},visitData={},project=projectD
    const deckJoin=hornoDeckJoin(end,dir.x,dir.z,vx/vl,vz/vl,rampY(1)+metalDeckLift,py+metalDeckLift);
    if(deckJoin)face('pavilion-floor','horno-acceso',deckJoin.vertices,'#96a297');
    const original=pavilion.coordinates.map(p=>project(...p)),link=[original[4],original[5],original[10],original[11]],linkY=baseY+3.0;flat('pavilion-floor','horno-entorno',link,linkY,'#9ba79b');flat('pavilion-panel','horno-entorno',link,linkY+2.4,'#c2c8bc');
+   for(const [a,b] of hornoRampRoofTies(point,rampY,head,width,ribs))beam('pavilion-frame','horno-acceso',a,b,HORNO_RAMP_TIE_STYLE.width,HORNO_RAMP_TIE_STYLE.depth,HORNO_RAMP_TIE_STYLE.color);
    qa.ramps.push({id:'horno-reception-covered-ramp',start:[start.x,rampY(0)+metalDeckLift,start.z],end:[end.x,rampY(1)+metalDeckLift,end.z],surfaceLiftM:metalDeckLift,openEnds:true,roofHeadroomM:head,sourceFootprint:'cat-8532501YJ3983S_part2-0'});
    qa.ramps.push({id:'horno-crisol-connection',start:[end.x,py+metalDeckLift,end.z],end:[portal.x,py+metalDeckLift,portal.z],widthM:2,floorOffsetM:pavilion.portalFloorM,surfaceLiftM:metalDeckLift,openPortal:true,deckJoin});
    qa.pavilion={mappedMainOutline:pavilion.mainCoordinates,mappedCorridorOutline:pavilion.corridorCoordinates,maximumRoofAboveFurnaceDatumM:Math.max(pavilion.mainRoofNorthM+hornoReceptionRoofRise(pavilion.id,0),pavilion.mainRoofSouthM+hornoReceptionRoofRise(pavilion.id,1),pavilion.corridorFloorSouthM+head),inclinedVolumes:2,cantileverPreserved:true,dimensionsInterpretive:true};

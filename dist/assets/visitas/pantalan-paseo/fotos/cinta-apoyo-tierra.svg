@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" role="img" aria-labelledby="tit description">
+<title id="tit">Estructura bajo el tablero: tramo terrestre del Pantalán de Sierra Menera</title>
+<desc id="description">En alzado, el encepado tiene dos alas inclinadas y dos pilotes verticales. En planta, los pilotes tienen extremos redondos, miden 1,80 por 0,65 metros y distan 2,30 metros entre ejes.</desc>
+<rect width="1040" height="640" fill="#13252a"/>
+<g font-family="system-ui,sans-serif" fill="#eaf1ec">
+  <text x="44" y="58" font-size="33" font-weight="650">El apoyo del antiguo tramo terrestre</text>
+  <text x="44" y="91" font-size="17" fill="#b9cbc7">VISITA 31 • PANTALÁN DE MINERALES, TRAMO 0</text>
+  <text x="55" y="143" font-size="17" letter-spacing="3">ALZADO TRANSVERSAL</text>
+  <text x="55" y="410" font-size="17" letter-spacing="3">PLANTA DE LOS DOS PILOTES</text>
+</g>
+<g fill="none" stroke="#58706f" stroke-width="1">
+ <path d="M37 376 H1000 M520 177V329 M520 431V569" stroke-dasharray="4 5"/>
+</g>
+<g fill="#9fada6" stroke="#ecded0" stroke-width="2">
+ <path d="M190 171H850V191L675 255H365L190 191Z"/>
+ <path d="M406 255H457V343H406Z M583 255H634V343H583Z"/>
+ <rect x="406" y="428" width="51" height="138" rx="25.5"/>
+ <rect x="583" y="428" width="51" height="138" rx="25.5"/>
+</g>
+<g font-family="system-ui,sans-serif" fill="#efcf90">
+ <text x="56" y="226" font-size="18">Ala inclinada</text>
+ <text x="756" y="246" font-size="18">Encepado</text>
+ <text x="690" y="325" font-size="18">Pilotes verticales</text>
+ <text x="481" y="521" font-size="18">2,30 m</text>
+ <text x="677" y="502" font-size="18">1,80 m</text>
+ <text x="405" y="597" font-size="18">0,65 m</text>
+</g>
+<g fill="none" stroke="#efcf90" stroke-width="1.5">
+ <path d="M182 222H262L297 227 M757 235H702L678 241 M681 317H645L624 303"/>
+ <path d="M431.5 485V512M609 485V512M431.5 502H609M431.5 502L439 497M431.5 502L439 507M609 502L602 497M609 502L602 507"/>
+ <path d="M651 428H666M651 566H666M658 428V566M658 428L653 435M658 428L663 435M658 566L653 559M658 566L663 559"/>
+ <path d="M406 565V582M457 565V582M406 577H457M406 577L412 573M406 577L412 581M457 577L451 573M457 577L451 581"/>
+</g>
+<text x="44" y="623" font-family="system-ui,sans-serif" font-size="14" fill="#b9cbc7">Esquema de Saguntum. Fuente: planos en el estudio de la Fundació de Patrimoni Industrial i Memòria Obrera, pp. 9–10.</text>
+</svg>

@@ -1,0 +1,174 @@
+{
+  "control": {
+    "base": "5f8cf06d87506af5b4dadf809e4d33d670adc8e9",
+    "candidate_sha256": "de4784a4e894534db2ee60f60866f2ecadf18da251f111aa35c9e6efaf266a8b",
+    "isolated_override": "/assets/data/theatre-visit.json",
+    "results": [
+      {
+        "mode": "Atlas",
+        "viewport": [
+          1120,
+          900
+        ],
+        "active": "2d",
+        "stop": "teatro-portico",
+        "currentLinks": [],
+        "historicalStop": null,
+        "historicalPorticoAlbum": false,
+        "historicalSummaAlbumLinks": 18,
+        "newLinksAbsentHistorical": true,
+        "currentStopRestored": true,
+        "currentReturnControl": "keyboard (outside viewport after album scroll)",
+        "currentButtonRect": [
+          57.1875,
+          -145.59375,
+          224.6875,
+          -109.59375,
+          1120,
+          900
+        ],
+        "readCandidateStatus": [
+          200
+        ],
+        "webglAttemptsBlocked": 0,
+        "errorsJS": [],
+        "errorsHTTP": [],
+        "externalRequests": []
+      },
+      {
+        "mode": "Simulador",
+        "viewport": [
+          375,
+          812
+        ],
+        "active": "2d",
+        "stop": "teatro-portico",
+        "currentLinks": [],
+        "historicalStop": null,
+        "historicalPorticoAlbum": false,
+        "historicalSummaAlbumLinks": 18,
+        "newLinksAbsentHistorical": true,
+        "currentStopRestored": true,
+        "currentReturnControl": "click",
+        "currentButtonRect": [
+          25,
+          477.734375,
+          181,
+          513.734375,
+          375,
+          812
+        ],
+        "readCandidateStatus": [
+          200
+        ],
+        "webglAttemptsBlocked": 0,
+        "errorsJS": [],
+        "errorsHTTP": [],
+        "externalRequests": []
+      }
+    ]
+  },
+  "candidato": {
+    "base": "5f8cf06d87506af5b4dadf809e4d33d670adc8e9",
+    "candidate_sha256": "5ecaf9aec8d28370cb85ea8b18bfdd5298066cbcd0cb5153c1078c6be64de711",
+    "isolated_override": "/assets/data/theatre-visit.json",
+    "results": [
+      {
+        "mode": "Atlas",
+        "viewport": [
+          1120,
+          900
+        ],
+        "active": "2d",
+        "stop": "teatro-portico",
+        "currentLinks": [
+          {
+            "label": "El muro curvo desde la ladera · mayo de 2025",
+            "href": "https://s2.wklcdn.com/image_262/7868035/214628693/130265687.700x525.jpg",
+            "normal": "https://s2.wklcdn.com/image_262/7868035/214628693/130265687.700x525.jpg",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "protocol": "https:"
+          },
+          {
+            "label": "El vano en el frente de piedra · foto de abril de 2024",
+            "href": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgwd1AwsiR7QS5ELRMVq7EU4_BxaFEVOlPRO1PyCAD6NPnnzwvFNeb_iwbSIlU3njnvfhBoSZOwnDLdkdALRyYiDE2xSm6OrmL4RjzOp-AK8gp1Za50JbAoxQbGS9VknjyA4fNJt1Sql0KCLEY4qXziaA8Ci5TLQo_EYxx-_WqqNPUMFdv_k6lCV_0Kb7Y/s3264/513-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "normal": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgwd1AwsiR7QS5ELRMVq7EU4_BxaFEVOlPRO1PyCAD6NPnnzwvFNeb_iwbSIlU3njnvfhBoSZOwnDLdkdALRyYiDE2xSm6OrmL4RjzOp-AK8gp1Za50JbAoxQbGS9VknjyA4fNJt1Sql0KCLEY4qXziaA8Ci5TLQo_EYxx-_WqqNPUMFdv_k6lCV_0Kb7Y/s3264/513-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "protocol": "https:"
+          }
+        ],
+        "historicalStop": null,
+        "historicalPorticoAlbum": false,
+        "historicalSummaAlbumLinks": 18,
+        "newLinksAbsentHistorical": true,
+        "currentStopRestored": true,
+        "currentReturnControl": "keyboard (outside viewport after album scroll)",
+        "currentButtonRect": [
+          57.1875,
+          -145.59375,
+          224.6875,
+          -109.59375,
+          1120,
+          900
+        ],
+        "readCandidateStatus": [
+          200
+        ],
+        "webglAttemptsBlocked": 0,
+        "errorsJS": [],
+        "errorsHTTP": [],
+        "externalRequests": []
+      },
+      {
+        "mode": "Simulador",
+        "viewport": [
+          375,
+          812
+        ],
+        "active": "2d",
+        "stop": "teatro-portico",
+        "currentLinks": [
+          {
+            "label": "El muro curvo desde la ladera · mayo de 2025",
+            "href": "https://s2.wklcdn.com/image_262/7868035/214628693/130265687.700x525.jpg",
+            "normal": "https://s2.wklcdn.com/image_262/7868035/214628693/130265687.700x525.jpg",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "protocol": "https:"
+          },
+          {
+            "label": "El vano en el frente de piedra · foto de abril de 2024",
+            "href": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgwd1AwsiR7QS5ELRMVq7EU4_BxaFEVOlPRO1PyCAD6NPnnzwvFNeb_iwbSIlU3njnvfhBoSZOwnDLdkdALRyYiDE2xSm6OrmL4RjzOp-AK8gp1Za50JbAoxQbGS9VknjyA4fNJt1Sql0KCLEY4qXziaA8Ci5TLQo_EYxx-_WqqNPUMFdv_k6lCV_0Kb7Y/s3264/513-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "normal": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgwd1AwsiR7QS5ELRMVq7EU4_BxaFEVOlPRO1PyCAD6NPnnzwvFNeb_iwbSIlU3njnvfhBoSZOwnDLdkdALRyYiDE2xSm6OrmL4RjzOp-AK8gp1Za50JbAoxQbGS9VknjyA4fNJt1Sql0KCLEY4qXziaA8Ci5TLQo_EYxx-_WqqNPUMFdv_k6lCV_0Kb7Y/s3264/513-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "protocol": "https:"
+          }
+        ],
+        "historicalStop": null,
+        "historicalPorticoAlbum": false,
+        "historicalSummaAlbumLinks": 18,
+        "newLinksAbsentHistorical": true,
+        "currentStopRestored": true,
+        "currentReturnControl": "click",
+        "currentButtonRect": [
+          25,
+          477.734375,
+          181,
+          513.734375,
+          375,
+          812
+        ],
+        "readCandidateStatus": [
+          200
+        ],
+        "webglAttemptsBlocked": 0,
+        "errorsJS": [],
+        "errorsHTTP": [],
+        "externalRequests": []
+      }
+    ]
+  }
+}

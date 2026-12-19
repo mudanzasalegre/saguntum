@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="790" viewBox="0 0 830 790" role="img" aria-labelledby="head summary">
+<title id="head">Vía perimetral del Alto Horno n.º 2, modelo y lecturas de ortofoto</title>
+<desc id="summary">El eje del Atlas queda más dentro al oeste y al sur, y acaba al norte antes que los raíles fotografiados.</desc>
+<rect width="830" height="790" fill="#172e34"/>
+<g font-family="system-ui,sans-serif" fill="#e9f2ee"><text x="26" y="42" font-size="25" font-weight="bold">Alto Horno n.º 2 · dónde queda la vía</text>
+<text x="26" y="69" font-size="16">13 lecturas sobre vuelos de 2021, 2024 y 2025, no un levantamiento ni una propuesta de acceso.</text>
+<text x="558" y="141" font-size="17" font-weight="bold">N ↑</text>
+
+<polygon points="261.97,320.81 230.53,328.11 195.50,342.47 164.42,361.77 139.28,388.46 123.71,417.39 114.54,448.65 113.86,487.87 119.48,526.26 135.78,561.78 163.22,588.75 196.16,609.22 230.11,621.45 263.10,622.95 291.84,610.05 311.48,589.85 322.80,566.74 327.62,538.14 324.40,516.11 312.44,498.15 297.36,481.55 280.59,471.96 263.73,459.20 249.80,418.54 240.22,375.22 233.68,348.24 262.58,340.39 261.97,320.81" fill="#263c3c" stroke="#718f87" stroke-width="2"/>
+<polygon points="272.62,335.85 318.80,328.06 339.11,442.15 293.90,450.11" fill="#796f52" stroke="#ad9d76" stroke-width="2"/>
+<polygon points="252.43,462.67 231.63,352.26 260.04,346.86 287.85,493.57 271.12,485.30 266.95,460.32 252.43,462.67" fill="#796f52" stroke="#ad9d76" stroke-width="2"/>
+<polyline points="268.07,313.04 235.43,322.90 198.55,338.58 166.84,357.90 141.04,383.98 124.18,412.32 113.77,444.25 109.88,482.30 114.28,521.99 128.72,558.84 154.36,589.02 187.99,611.37 223.90,625.43 262.68,629.92 301.62,619.23 336.63,604.24 368.81,579.85 395.80,551.20 416.24,515.80 425.88,479.46 423.50,443.51 412.97,410.33 396.17,379.24 373.70,348.96 351.36,323.10" fill="none" stroke="#ffa9b7" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="331.51,136.00 325.79,177.30 311.63,218.60 285.49,259.90 251.04,295.30 194.99,327.75" fill="none" stroke="#99efba" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="331.51" cy="136.00" r="4.7" fill="#99efba" stroke="#172e34"/>
+<text x="339.51" y="140.00" font-size="11">N80</text>
+<circle cx="325.79" cy="177.30" r="4.7" fill="#99efba" stroke="#172e34"/>
+<text x="333.79" y="181.30" font-size="11">N150</text>
+<circle cx="311.63" cy="218.60" r="4.7" fill="#99efba" stroke="#172e34"/>
+<text x="319.63" y="222.60" font-size="11">N220</text>
+<circle cx="285.49" cy="259.90" r="4.7" fill="#99efba" stroke="#172e34"/>
+<text x="293.49" y="263.90" font-size="11">N290</text>
+<circle cx="251.04" cy="295.30" r="4.7" fill="#99efba" stroke="#172e34"/>
+<text x="259.04" y="299.30" font-size="11">N350</text>
+<circle cx="194.99" cy="327.75" r="4.7" fill="#99efba" stroke="#172e34"/>
+<text x="202.99" y="331.75" font-size="11">N405</text>
+<polyline points="107.08,413.30 99.64,442.80 97.16,501.80" fill="none" stroke="#99efba" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="107.08" cy="413.30" r="4.7" fill="#99efba" stroke="#172e34"/>
+<text x="115.08" y="417.30" font-size="11">O550</text>
+<circle cx="99.64" cy="442.80" r="4.7" fill="#99efba" stroke="#172e34"/>
+<text x="107.64" y="446.80" font-size="11">O600</text>
+<circle cx="97.16" cy="501.80" r="4.7" fill="#99efba" stroke="#172e34"/>
+<text x="105.16" y="505.80" font-size="11">O700</text>
+<polyline points="236.70,646.17 263.25,650.30 289.80,649.48 313.40,646.17" fill="none" stroke="#99efba" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="236.70" cy="646.17" r="4.7" fill="#99efba" stroke="#172e34"/>
+<path d="M236.70 653.17v7" stroke="#719689"/><text x="236.70" y="673.17" font-size="11" text-anchor="middle">S430</text>
+<circle cx="263.25" cy="650.30" r="4.7" fill="#99efba" stroke="#172e34"/>
+<path d="M263.25 657.30v24" stroke="#719689"/><text x="263.25" y="694.30" font-size="11" text-anchor="middle">S475</text>
+<circle cx="289.80" cy="649.48" r="4.7" fill="#99efba" stroke="#172e34"/>
+<path d="M289.80 656.48v7" stroke="#719689"/><text x="289.80" y="676.48" font-size="11" text-anchor="middle">S520</text>
+<circle cx="313.40" cy="646.17" r="4.7" fill="#99efba" stroke="#172e34"/>
+<path d="M313.40 653.17v24" stroke="#719689"/><text x="313.40" y="690.17" font-size="11" text-anchor="middle">S560</text>
+<circle cx="233.7087000000989" cy="510.9803999992087" r="12" fill="#a43950"/><text x="184.7087000000989" y="538.9803999992087" font-size="13">Alto Horno</text>
+<path d="M545 240h30" stroke="#ffa9b7" stroke-width="3"/><text x="584" y="246" font-size="15">Eje digital actual</text>
+<path d="M545 275h30" stroke="#99efba" stroke-width="2" stroke-dasharray="5 5"/><circle cx="560" cy="275" r="4.7" fill="#99efba"/><text x="584" y="281" font-size="15">Eje leído en los vuelos</text>
+<rect x="545" y="305" width="30" height="16" fill="#263c3c" stroke="#718f87"/><text x="584" y="319" font-size="15">Recinto inferior (modelo)</text>
+<rect x="545" y="340" width="30" height="16" fill="#796f52" stroke="#ad9d76"/><text x="584" y="354" font-size="15">Pabellón (modelo)</text>
+<text x="546" y="414" font-size="14">Puntos discretos: no se dibuja</text><text x="546" y="435" font-size="14">la continuidad oriental no leída.</text>
+<text x="546" y="481" font-size="14">El control norte acaba en el plano,</text><text x="546" y="502" font-size="14">no es el final real de los carriles.</text>
+<path d="M545 551h59 M545 546v10 M604 546v10" stroke="#e9f2ee" stroke-width="2"/><text x="545" y="575" font-size="14">10 m</text>
+<text x="27" y="745" font-size="14">ETRS89 / UTM 30N. Fuente: IGN/PNOA 2021 y 2024; ICV 2025. Datos estimativos; dibujo propio.</text>
+<text x="27" y="765" font-size="14">No se modifica el modelo. El paso peatonal y las cotas no se infieren de esta comparación.</text>
+</g></svg>

@@ -1,0 +1,59 @@
+{
+  "pass": true,
+  "models": [
+    {
+      "label": "mdt",
+      "treads": 48,
+      "unchangedMeshes": 32,
+      "triangles": 284,
+      "localExtents": {
+        "x": [
+          23.25500030499051,
+          23.665001121771937
+        ],
+        "z": [
+          10.119998234722889,
+          10.494081333967141
+        ]
+      },
+      "terrainToeClearanceM": 0.03999999999999915,
+      "clearanceRays": 9
+    },
+    {
+      "label": "inclinado-oeste",
+      "treads": 2,
+      "unchangedMeshes": 32,
+      "triangles": 284,
+      "localExtents": {
+        "x": [
+          23.25500030499051,
+          23.665001121771937
+        ],
+        "z": [
+          10.119998234722889,
+          10.494081333967141
+        ]
+      },
+      "terrainToeClearanceM": null,
+      "clearanceRays": 9
+    },
+    {
+      "label": "inclinado-este",
+      "treads": 7,
+      "unchangedMeshes": 32,
+      "triangles": 284,
+      "localExtents": {
+        "x": [
+          23.25500030499051,
+          23.665001121771937
+        ],
+        "z": [
+          10.119998234722889,
+          10.494081333967141
+        ]
+      },
+      "terrainToeClearanceM": null,
+      "clearanceRays": 9
+    }
+  ]
+}

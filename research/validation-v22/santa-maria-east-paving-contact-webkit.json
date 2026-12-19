@@ -1,0 +1,282 @@
+{
+  "baseCommit": "bf3022a90f9efcb164944f85b6806b2d5ab93985",
+  "soleServedAssetDifference": "assets/data/santa-maria-context.json",
+  "sha256": {
+    "base": "effb6f15c13d6ffd73823b34739d7b3f0d91144ad7bbdbc5a7e712704e6d863e",
+    "candidate": "6333c278d11d5ea0ebe821b161e60fc75507d9beeb1d3baf955aa31cd42a7da0"
+  },
+  "runtime": "Headless WPE WebKit · WebGL2 · 1030×690 · daylight",
+  "result": "In four matched A/B comparisons the square paving reaches the original first riser with no false ribbon or exposed dark slot. No new occlusion of the upper step edges or path observed in these poses.",
+  "actualVisorRows": [
+    {
+      "mode": "atlas",
+      "variant": "base",
+      "view": "desde-plaza",
+      "stop": "santa-maria-escalinata",
+      "backend": "webgl2",
+      "eye": [
+        3379.9843460820416,
+        55.66025185937482,
+        -691.8106167304614
+      ],
+      "target": [
+        3372.3500524777046,
+        54.90308528158292,
+        -690.1373979274408
+      ],
+      "fov": 43,
+      "area": 414.192,
+      "canvas": [
+        1030,
+        690
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "atlas",
+      "variant": "base",
+      "view": "perfil-y-borde",
+      "stop": "santa-maria-escalinata",
+      "backend": "webgl2",
+      "eye": [
+        3376.745150001978,
+        55.32550663547406,
+        -695.6665224288544
+      ],
+      "target": [
+        3373.000531508759,
+        54.84308528158292,
+        -690.8077538255718
+      ],
+      "fov": 38,
+      "area": 414.192,
+      "canvas": [
+        1030,
+        690
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "sim",
+      "variant": "base",
+      "view": "desde-plaza",
+      "stop": "santa-maria-escalinata",
+      "backend": "webgl2",
+      "eye": [
+        3379.9843460820416,
+        55.66025185937482,
+        -691.8106167304614
+      ],
+      "target": [
+        3372.3500524777046,
+        54.90308528158292,
+        -690.1373979274408
+      ],
+      "fov": 43,
+      "area": 414.192,
+      "canvas": [
+        1030,
+        690
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "sim",
+      "variant": "base",
+      "view": "perfil-y-borde",
+      "stop": "santa-maria-escalinata",
+      "backend": "webgl2",
+      "eye": [
+        3376.745150001978,
+        55.32550663547406,
+        -695.6665224288544
+      ],
+      "target": [
+        3373.000531508759,
+        54.84308528158292,
+        -690.8077538255718
+      ],
+      "fov": 38,
+      "area": 414.192,
+      "canvas": [
+        1030,
+        690
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "atlas",
+      "variant": "candidate",
+      "view": "desde-plaza",
+      "stop": "santa-maria-escalinata",
+      "backend": "webgl2",
+      "eye": [
+        3379.9843460820416,
+        55.66025185937482,
+        -691.8106167304614
+      ],
+      "target": [
+        3372.3500524777046,
+        54.90308528158292,
+        -690.1373979274408
+      ],
+      "fov": 43,
+      "area": 414.954,
+      "canvas": [
+        1030,
+        690
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "atlas",
+      "variant": "candidate",
+      "view": "perfil-y-borde",
+      "stop": "santa-maria-escalinata",
+      "backend": "webgl2",
+      "eye": [
+        3376.745150001978,
+        55.32550663547406,
+        -695.6665224288544
+      ],
+      "target": [
+        3373.000531508759,
+        54.84308528158292,
+        -690.8077538255718
+      ],
+      "fov": 38,
+      "area": 414.954,
+      "canvas": [
+        1030,
+        690
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "sim",
+      "variant": "candidate",
+      "view": "desde-plaza",
+      "stop": "santa-maria-escalinata",
+      "backend": "webgl2",
+      "eye": [
+        3379.9843460820416,
+        55.66025185937482,
+        -691.8106167304614
+      ],
+      "target": [
+        3372.3500524777046,
+        54.90308528158292,
+        -690.1373979274408
+      ],
+      "fov": 43,
+      "area": 414.954,
+      "canvas": [
+        1030,
+        690
+      ],
+      "errors": [],
+      "failed": []
+    },
+    {
+      "mode": "sim",
+      "variant": "candidate",
+      "view": "perfil-y-borde",
+      "stop": "santa-maria-escalinata",
+      "backend": "webgl2",
+      "eye": [
+        3376.745150001978,
+        55.32550663547406,
+        -695.6665224288544
+      ],
+      "target": [
+        3373.000531508759,
+        54.84308528158292,
+        -690.8077538255718
+      ],
+      "fov": 38,
+      "area": 414.954,
+      "canvas": [
+        1030,
+        690
+      ],
+      "errors": [],
+      "failed": []
+    }
+  ],
+  "renderedDifferenceForReview": [
+    {
+      "mode": "atlas",
+      "view": "desde-plaza",
+      "regions": {
+        "contacto": {
+          "pixels": 34125,
+          "differing_over9": 3270,
+          "max_delta_rgb": 106
+        },
+        "control": {
+          "pixels": 5945,
+          "differing_over9": 0,
+          "max_delta_rgb": 0
+        }
+      }
+    },
+    {
+      "mode": "atlas",
+      "view": "perfil-y-borde",
+      "regions": {
+        "contacto": {
+          "pixels": 29016,
+          "differing_over9": 4017,
+          "max_delta_rgb": 182
+        },
+        "control": {
+          "pixels": 8122,
+          "differing_over9": 0,
+          "max_delta_rgb": 0
+        }
+      }
+    },
+    {
+      "mode": "sim",
+      "view": "desde-plaza",
+      "regions": {
+        "contacto": {
+          "pixels": 34125,
+          "differing_over9": 3270,
+          "max_delta_rgb": 106
+        },
+        "control": {
+          "pixels": 5945,
+          "differing_over9": 0,
+          "max_delta_rgb": 0
+        }
+      }
+    },
+    {
+      "mode": "sim",
+      "view": "perfil-y-borde",
+      "regions": {
+        "contacto": {
+          "pixels": 29016,
+          "differing_over9": 4009,
+          "max_delta_rgb": 182
+        },
+        "control": {
+          "pixels": 8122,
+          "differing_over9": 0,
+          "max_delta_rgb": 0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Only Atlas progressive and Simulador routes; not classic Atlas, physical Safari, mobile, nighttime or survey elevations.",
+    "Saved-view camera restored via the same session mechanism as the app; no scene or geometry override in the browser."
+  ]
+}

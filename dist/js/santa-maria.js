@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {addEvangelioChapelEntrance} from './santa-maria-evangelio-floor.js';
 
 // Santa María: an architectural reading of the conserved church. The OSM
 // perimeter is registered to the published plans of Cabrera (1987) / Gomis,
@@ -26,7 +27,7 @@ const COMPONENTS={
  'santa-maria-bovedas':['nervios','bovedas','boveda-abside','revestimiento-bovedas','revestimiento-abside'],
  'santa-maria-capillas':['capillas','pilares-capillas','cupula','linterna-epistola'],
  'santa-maria-abside':['abside','traceria-abside','contrafuertes-abside'],
- 'santa-maria-contrafuertes':['puentes-agua','contrafuertes','gargolas'],
+ 'santa-maria-contrafuertes':['puentes-agua','contrafuertes','gargolas','gargola-cavallers-baja'],
  'santa-maria-campanario':['campanario-base','campanario','campanas','corona-hierro'],
  'santa-maria-reloj':['reloj','campanario'],
  'santa-maria-plaza-mayor':['santa-maria-plaza-mayor'],
@@ -76,6 +77,7 @@ const MATERIALS={
  vidrioInterior:{color:'#ece0c7',roughness:.48,map:'vidrioInterior'},
  stone:{color:'#bdb4a0',roughness:.96,map:'stone'},trim:{color:'#d5cdb8',roughness:.9},
  brick:{color:'#b47461',roughness:.97,map:'brick'},tiles:{color:'#b78d63',roughness:.95,map:'tiles'},
+ losetaCapillaClara:{color:'#dbd4c3',roughness:.80},losetaCapillaOscura:{color:'#504c44',roughness:.84},
  cartouche:{color:'#ad9783',roughness:.97},plaster:{color:'#dfdcd0',roughness:.97},dameroNaves:{color:'#fffdf8',roughness:.76,map:'dameroNaves'},paving:{color:'#bcb8ab',roughness:.98,map:'floor'},
  trujaRoja:{color:'#844336',roughness:.84},trujaHierro:{color:'#4e4b45',roughness:.7,metalness:.27},broncePlaça:{color:'#77745e',roughness:.77,metalness:.45},bronceCrist:{color:'#8c7b62',roughness:.74,metalness:.48},wood:{color:'#73523e',roughness:.9},metal:{color:'#4c4a42',roughness:.63,metalness:.5},
  portaWestField:{color:'#a0935e',roughness:.80,metalness:.40},portaWestScroll:{color:'#b8a469',roughness:.73,metalness:.43},portaWestStud:{color:'#665d46',roughness:.77,metalness:.43},
@@ -749,6 +751,7 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  // Paving joints are in the material; raised strips 8 mm above this surface
  // caused unnecessary depth competition in regional and interior views.
  for(const[x,z]of[[-1,-22],[-1,-9],[-1,4],[-1,13],[10,-9],[-12,-9],[16,-6]])qa.floorSamples.push(localWorld(x,.12,z).toArray());
+ qa.evangelioChapelEntrance=addEvangelioChapelEntrance(b,K);
  plan('nave-central',[[-8.2,-27.4],[5.8,-27.4],[5.8,14.85],[-8.2,14.85]],'nave','mixed');
  plan('nave-norte',[[5.8,-27.4],[14.1,-27.4],[14.1,14.85],[5.8,14.85]],'nave','mixed');
  plan('nave-sur',[[-16.2,-27.4],[-8.2,-27.4],[-8.2,14.85],[-16.2,14.85]],'nave','mixed');
@@ -826,7 +829,9 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  }
  for(const x of[-16.2,14.1])for(let i=0;i<chapelEnds.length-1;i++){
   const z0=chapelEnds[i],z1=chapelEnds[i+1],w=z1-z0,z=(z0+z1)/2,medieval=i>=2;
-  wall(b,K('capillas',medieval?'medieval':'modern','sillarNaves'),{x,z,w,h:16.45,d:.66,yaw:PI/2,holes:[{w:w-1.12,h:10.8,y:.12,pointed:medieval}]});
+  // This doorway's two coplanar bottom faces duplicate the independently
+  // owned nave floor at .12. Remove only those faces, never the arch or jambs.
+  wall(b,K('capillas',medieval?'medieval':'modern','sillarNaves'),{x,z,w,h:16.45,d:.66,yaw:PI/2,holes:[{w:w-1.12,h:10.8,y:.12,pointed:medieval,walkThrough:x>0&&i===5}]});
   ring(b,K('capillas',medieval?'medieval':'modern','dovelaNaves'),{x,y:.12,z,w:w-1.12,h:10.8,t:.20,d:.80,yaw:PI/2,pointed:medieval,openBase:true});
   for(const zz of[z0,z1])b.box(K('pilares-capillas',medieval?'medieval':'modern','sillarNaves'),x,6.8,zz,1.15,13.6,.9);
   const outer=x>0?19.42:-21.55;for(const zz of[z0,z1])b.box(K('capillas',medieval?'medieval':'modern','sillarNaves'),(x+outer)/2,5.6,zz,Math.abs(outer-x),11.2,.7);
@@ -1146,6 +1151,17 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
   const sh=path([points[1],points[2],points[3],points[0],...arch(w-1.05,(w-1.05)/2,false).map(([u,v])=>[u,v+16.45])]);shapeMesh(b,K('puentes-agua','mixed','stone'),sh,cx,0,z,.72,0);
   b.box(K('contrafuertes','mixed','stone'),outer,9.3,z,1.35,18.6,1.1);b.box(K('contrafuertes','modern','trim'),outer,18.78,z,1.6,.35,1.35);b.cylinder(K('contrafuertes','modern','trim'),outer,19.3,z,.14,.3,.7,6);
   b.beam(K('puentes-agua','mixed','trim'),[inner,24.3,z],[outer,18.4,z],.12);b.box(K('gargolas','mixed','stone'),outer+side*.65,17.95,z,1.1,.25,.32,0,.8);
+ }
+ // Carrer dels Cavallers: the first complete paired outlet toward the
+ // feet after the north portal. The upper piece is unchanged. Register only
+ // the lower projection to the modelled cornice, not to an inferred survey.
+ {
+  const z=-3.45,face=20,top=13.63,k=K('gargola-cavallers-baja','mixed','stone');
+  const end=(x,low,high,w)=>[[x,low,z-w],[x,high,z-w],[x,high,z+w],[x,low,z+w]];
+  const root=end(face-.18,top-.23,top-.055,.21),tip=end(face+.65,top-.265,top-.09,.15),p=[];
+  quad(p,root[3],root[2],root[1],root[0]);quad(p,tip[0],tip[1],tip[2],tip[3]);
+  for(let i=0;i<4;i++){const j=(i+1)%4;quad(p,root[i],root[j],tip[j],tip[i]);}
+  b.raw(k,p,.88);
  }
  // Both tiled lanterns are distinguishable in registered PNOA flights;
  // the 2025 true ortho supports the south footprint, grading north shadow
@@ -1574,7 +1590,7 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  qa.interiorCameras=Object.entries(interiorViews).map(([id,view])=>({id,...view,sectionRequired:false,metricStatus:'Authored within modelled free space; not a surveyed visitor route.'}));
  let selected=null,readingMode='materials',sectionOpen=false,ground=heightAt;
  const markerGeo=new THREE.BufferGeometry(),markerMat=new THREE.LineBasicMaterial({color:'#85d5c8',transparent:true,opacity:.9}),marker=new THREE.Line(markerGeo,markerMat);marker.name='Parada seleccionada de Santa María';marker.visible=false;marker.userData.selectionHelper=true;group.add(marker);resources.materials.push(markerMat);resources.geometries.push(markerGeo);
- const sectionRemoved=new Set(['cubiertas','remates-cubierta','cierres-cubierta','bovedas','bovedas-laterales','bovedas-capillas','ovales-pies-evangelio','ovales-pies-epistola','boveda-abside','revestimiento-bovedas','revestimiento-abside','muro-norte','muro-occidental','portada-norte','portada-principal','cupula','linterna-epistola']);
+ const sectionRemoved=new Set(['cubiertas','remates-cubierta','cierres-cubierta','bovedas','bovedas-laterales','bovedas-capillas','ovales-pies-evangelio','ovales-pies-epistola','boveda-abside','revestimiento-bovedas','revestimiento-abside','muro-norte','muro-occidental','portada-norte','portada-principal','cupula','linterna-epistola','gargola-cavallers-baja']);
  function applyMaterials(){
   const focus=selected?focuses[selected]:null;
   for(const mesh of meshes){

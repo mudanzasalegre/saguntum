@@ -551,16 +551,26 @@
             "sm-lapidas-2024"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "El brazo que baja hacia la plaza acaba en una pilastra baja con el pie acanalado. No es el remate alto que se conserva al lado del crestón.",
+          "sourceIds": [
+            "sm-east-stair-streetview-2022",
+            "sm-east-stair-recorriendo-2024"
+          ],
+          "confidence": "documented"
         }
       ],
       "lookFor": "Sigue los dos tramos hasta el rellano. Desde Cavallers, fíjate en el remate de piedra acanalado sobre la pilastra derecha; la izquierda no conserva el suyo. Debajo del crestón están las dos lápidas.",
-      "modelNote": "El alzado del pretil se contrasta con fotografías actuales; los bloques conservan las dimensiones aproximadas publicadas, sin inventar letras legibles. Peldaños, rasantes y molduras son una interpretación gráfica.",
+      "modelNote": "El alzado del pretil se contrasta con fotografías actuales; los bloques conservan las dimensiones aproximadas publicadas, sin inventar letras legibles. Peldaños, rasantes y molduras son una interpretación gráfica. La pilastra de pie se reconoce por su forma en dos momentos, pero no se han medido su alzado ni sus molduras.",
       "sourceIds": [
         "sm-lapidas-2024",
         "sm-osm",
         "sm-context-mds",
         "sm-turismo",
-        "sm-pretil-wikiloc-2025"
+        "sm-pretil-wikiloc-2025",
+        "sm-east-stair-streetview-2022",
+        "sm-east-stair-recorriendo-2024"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -609,6 +619,11 @@
             "label": "Ver la postal histórica del pretil y la escalera",
             "url": "https://centroarqueologicosaguntino.es/wp-content/uploads/2024/12/recuerdos-graficos-ocr_compressed_compressed-1.pdf#page=24",
             "note": "Centro Arqueológico Saguntino, Recuerdos gráficos de Sagunto, p. 23 impresa. Se ven esculturas desaparecidas; no consta fecha de la toma."
+          },
+          {
+            "label": "Ver el extremo bajo de la escalinata desde la plaza",
+            "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=_q_VlIQ0oKwZLPNsyWLrlg&viewpoint=39.6792045,-0.2787831&heading=256&pitch=-4",
+            "note": "Street View, agosto de 2022. Se distinguen el pie acanalado y el pasamanos mural; no se reutiliza ninguna imagen."
           }
         ]
       }
@@ -1089,6 +1104,11 @@
             "label": "Ver «Bóveda del ábside»",
             "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
             "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          },
+          {
+            "label": "Abrir la galería de referencia (linterna en la foto 10)",
+            "url": "https://www.rutasconhistoria.es/loc/iglesia-de-santa-maria-sagunto",
+            "note": "Rutas con Historia. Se ve el hueco y tres vanos iluminados desde abajo. La foto no permite saber en cuál de los dos óvalos se tomó. Fecha de toma no confirmada."
           }
         ]
       }
@@ -1107,8 +1127,8 @@
         -0.2791034,
         39.67918889
       ],
-      "intro": "Acércate desde la nave lateral a una capilla, manteniendo la cubierta sobre la cabeza. La abertura del arco permite reconocer un espacio más recogido dentro de un conjunto continuo. Compara su escala con el pasillo y con la nave central.",
-      "narrative": "Acércate desde la nave lateral a una capilla, manteniendo la cubierta sobre la cabeza. La abertura del arco permite reconocer un espacio más recogido dentro de un conjunto continuo. Compara su escala con el pasillo y con la nave central.",
+      "intro": "La vista virtual se abre en la nave lateral, frente al arco de una capilla. Compara su escala con la nave central. Para ver la cenefa y los dos peldaños de la capilla junto al portón norte, abre la foto 272 desde «Fotografías y fuentes». El umbral queda fuera de este encuadre.",
+      "narrative": "La vista virtual se abre en la nave lateral, frente al arco de una capilla. Compara su escala con la nave central. Para ver la cenefa y los dos peldaños de la capilla junto al portón norte, abre la foto 272 desde «Fotografías y fuentes». El umbral queda fuera de este encuadre.",
       "facts": [
         {
           "text": "Las capillas se sitúan entre los contrafuertes de los muros laterales.",
@@ -1146,10 +1166,17 @@
             "sm-corresa-sants-pedra"
           ],
           "confidence": "documented"
+        },
+        {
+          "text": "En el primer recinto hacia la cabecera desde la portada norte, dos escalones separan el damero de la nave del pavimento de la capilla. El primer rellano tiene una cenefa oscura sobre piedra clara.",
+          "sourceIds": [
+            "sm-evangelio-umbrales-2024"
+          ],
+          "confidence": "documented"
         }
       ],
-      "lookFor": "Observa el espesor del arco, los muros entre capillas y la altura de la bóveda. Vuelve después hacia los pies para localizar las soluciones de época moderna.",
-      "modelNote": "La cámara observa un ámbito de la secuencia de capillas. No asigna todas las advocaciones a lugares sin comprobación; los altares e imágenes se omiten cuando falta documentación espacial suficiente. El estudio 3D del retablo se abre por separado: las fotos no sitúan su muro con precisión ni permiten levantar la planta de la capilla.",
+      "lookFor": "Observa el espesor del arco, la separación entre capillas y la altura de la bóveda. En «Ver las capillas del Evangelio y su umbral», la foto 272 muestra también las losetas pequeñas en damero.",
+      "modelNote": "La cámara observa un ámbito de la secuencia de capillas. No asigna todas las advocaciones a lugares sin comprobación; los altares e imágenes se omiten cuando falta documentación espacial suficiente. El estudio 3D del retablo se abre por separado: las fotos no sitúan su muro con precisión ni permiten levantar la planta de la capilla. Los escalones y la cenefa del recinto junto al portón norte se ajustan visualmente a las fotos: no se conocen su altura ni despiece exactos.",
       "sourceIds": [
         "sm-turismo",
         "sm-zaragoza-2000",
@@ -1157,7 +1184,9 @@
         "sm-interior-photo-east",
         "sm-parroquia-retablo",
         "sm-confraria-retablo-2018",
-        "sm-corresa-sants-pedra"
+        "sm-corresa-sants-pedra",
+        "sm-evangelio-umbrales-2024",
+        "sm-evangelio-capilla-joanbanjo-2011"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1209,6 +1238,11 @@
           }
         ],
         "archiveLinks": [
+          {
+            "label": "Ver las capillas del Evangelio y su umbral",
+            "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+            "note": "Fotos 272 (umbral, dos escalones y losetas pequeñas) y 269 (relación con el portón norte), tomadas el 18 de abril de 2024 según EXIF. Se enlaza la publicación sin copiar las imágenes."
+          },
           {
             "label": "Ver las fotografías frontal y de detalle del retablo",
             "url": "https://santsdelapedra1644.blogspot.com/2018/07/actes-de-la-confraria.html",
@@ -1720,6 +1754,20 @@
             "license": "CC BY-SA 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
             "adaptation": "Versión reducida en WebP, sin recorte"
+          },
+          {
+            "src": "./assets/visitas/santa-maria/fotos/sagrari-cabecera-reidrac-2008.webp",
+            "width": 625,
+            "height": 940,
+            "kind": "documentary",
+            "dateLabel": "13 de diciembre de 2008",
+            "author": "reidrac",
+            "alt": "La cabecera de Santa María vista desde abajo, con contrafuertes y dos ventanales altos sobre el zócalo de sillares.",
+            "caption": "La toma de 2008 deja ver el cambio de aparejo en la base de la cabecera y el encuentro con los contrafuertes. No enseña el pavimento ni permite medir las cotas del muro.",
+            "url": "https://commons.wikimedia.org/wiki/File:Iglesia_arciprestal_de_Santa_Mar%C3%ADa_(Sagunto)_-_fachada.jpg",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "adaptation": "Versión reducida en WebP, sin recorte. Misma licencia que el original."
           }
         ],
         "archiveLinks": [
@@ -2476,6 +2524,50 @@
       "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgICllruQNA&viewpoint=39.6791374,-0.2790167&heading=278&pitch=6",
       "locator": "Giro hacia la nave central, pilares y corredor lateral",
       "note": "Referencia visual de las baldosas claras y oscuras de las naves y la estrecha banda oscura. No permite fijar su medida ni el dibujo de las zonas cerradas. No se reutiliza ninguna imagen ni textura."
+    },
+    {
+      "id": "sm-east-stair-streetview-2022",
+      "title": "Carrer dels Cavallers: escalinata desde la Plaça Major",
+      "author": "Google Street View",
+      "publisher": "Google Maps",
+      "date": "Agosto de 2022",
+      "type": "Panorama de calle",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=_q_VlIQ0oKwZLPNsyWLrlg&viewpoint=39.6792045,-0.2787831&heading=256&pitch=-4",
+      "locator": "Rumbo 256° desde el este hacia la portada",
+      "note": "Referencia visual de la pilastra de pie y del pasamanos sobre la fábrica. Enlace sin recorte ni reutilización de píxeles."
+    },
+    {
+      "id": "sm-east-stair-recorriendo-2024",
+      "title": "Iglesia de Santa María: Portada lado del Evangelio",
+      "author": "Recorriendo Europa",
+      "publisher": "Recorriendo Europa",
+      "date": "18 de abril de 2024 (EXIF; publicada en septiembre de 2026)",
+      "type": "Fotografía exterior de contraste",
+      "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+      "locator": "Fotografía 233, «Portada lado del Evangelio»; reverso en la 234, «Escalinata»",
+      "note": "Confirma pie acanalado, frente plano y unión con el canto inclinado del pretil; no hay escala, cotas ni permiso de reproducción verificados."
+    },
+    {
+      "id": "sm-evangelio-umbrales-2024",
+      "title": "Capillas del Evangelio y nave lateral de Santa María",
+      "author": "Recorriendo Europa",
+      "publisher": "Recorriendo Europa",
+      "date": "2024-04-18 (tomas; publicado en septiembre de 2026)",
+      "type": "fotografía original",
+      "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
+      "locator": "Fotos 272: «Capillas lado del Evangelio»; 269 y 264: relación con el portón y la nave",
+      "note": "Contraste visual de dos peldaños, banda con figuras oscuras y damero de menor escala. La posición se ancla mediante el portón de madera y el ventanal estrecho del siguiente recinto. No permite fijar su altura, el despiece ni una advocación."
+    },
+    {
+      "id": "sm-evangelio-capilla-joanbanjo-2011",
+      "title": "Capilla lateral de Santa María de Sagunt",
+      "author": "Joanbanjo",
+      "publisher": "Wikimedia Commons",
+      "date": "2011-08-31",
+      "type": "fotografía original",
+      "url": "https://commons.wikimedia.org/wiki/File:Capella_lateral_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
+      "locator": "Ventanal estrecho, sillería, crucería y portón de madera en el borde de la toma",
+      "note": "CC BY-SA 3.0. Contraste independiente de la posición relativa; no muestra el pavimento en detalle ni identifica la advocación."
     }
   ],
   "methodology": [

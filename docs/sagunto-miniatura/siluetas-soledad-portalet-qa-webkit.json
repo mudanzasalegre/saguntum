@@ -1,0 +1,1419 @@
+{
+  "cut": "5f8cf06d87506af5b4dadf809e4d33d670adc8e9",
+  "runtimeSha256": "055935c534382fa4acdb75d3733d3f4513e004eadd41792dcbcd0b8bf38ff206",
+  "geometry": {
+    "soledad": {
+      "ridge": 94.021704218141,
+      "eave": 92.48873396678763,
+      "base": 86.32172094574479,
+      "chapel": 2341,
+      "covered": 2341,
+      "tail": 328,
+      "tailCovered": 0
+    },
+    "portalet": {
+      "clearRayCount": 578,
+      "jambCount": 2,
+      "openingWidth": 2.48,
+      "openingHeight": 3.55,
+      "crownTop": 65.20843514091634,
+      "unchangedWalkability": false
+    }
+  },
+  "collisions": {
+    "sameWalkSamples": 1250,
+    "visualIDsOnly": [
+      "cat-46222A08300042_part1-0",
+      "osm-733421700"
+    ]
+  },
+  "browser": [
+    {
+      "label": "atlas-home-base",
+      "preFrame": {
+        "heavy": [],
+        "detail": [],
+        "editorialCompanions": [
+          "assets/data/calvario-visit.json",
+          "assets/data/juderia-visit.json"
+        ]
+      },
+      "world": {
+        "image": "atlas-home-base-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 6032,
+        "sdCrop": 70.62,
+        "luminanceSpanCrop": 152,
+        "captureObservedAtMs": 4933
+      },
+      "status": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "sangre",
+          "salvador"
+        ],
+        "loaded": [],
+        "range": 21150,
+        "height": 13518,
+        "quality": 1,
+        "triangles": 593667,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10063.860127360254,
+            13517.746623092706,
+            17427.962492190658
+          ],
+          "target": [
+            5938.911591743587,
+            17.915051983604258,
+            1678.1589925633746
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {}
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 0,
+        "assets/data/calvario-plan.json": 0,
+        "assets/data/castle-visit.json": 0,
+        "assets/data/juderia-context.json": 0,
+        "assets/data/juderia-plan.json": 0,
+        "assets/data/theatre-plan.json": 0,
+        "assets/data/theatre-visit.json": 0,
+        "js/calvario-context.js": 0,
+        "js/calvario.js": 0,
+        "js/juderia-context.js": 0,
+        "js/juderia.js": 0
+      }
+    },
+    {
+      "label": "atlas-home-prototype",
+      "preFrame": {
+        "heavy": [],
+        "detail": [],
+        "editorialCompanions": [
+          "assets/data/calvario-visit.json",
+          "assets/data/juderia-visit.json"
+        ]
+      },
+      "world": {
+        "image": "atlas-home-prototype-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 5851,
+        "sdCrop": 70.59,
+        "luminanceSpanCrop": 152,
+        "captureObservedAtMs": 3248
+      },
+      "status": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "sangre",
+          "salvador",
+          "calvario",
+          "juderia"
+        ],
+        "loaded": [],
+        "range": 21150,
+        "height": 13518,
+        "quality": 1,
+        "triangles": 1050145,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10063.860127360254,
+            13517.746623092706,
+            17427.962492190658
+          ],
+          "target": [
+            5938.911591743587,
+            17.915051983604258,
+            1678.1589925633746
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {}
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 0,
+        "assets/data/calvario-plan.json": 0,
+        "assets/data/castle-visit.json": 0,
+        "assets/data/juderia-context.json": 0,
+        "assets/data/juderia-plan.json": 0,
+        "assets/data/theatre-plan.json": 0,
+        "assets/data/theatre-visit.json": 0,
+        "js/calvario-context.js": 0,
+        "js/calvario.js": 0,
+        "js/juderia-context.js": 0,
+        "js/juderia.js": 0
+      }
+    },
+    {
+      "label": "sim-home-base",
+      "preFrame": {
+        "heavy": [],
+        "detail": [],
+        "editorialCompanions": [
+          "assets/data/calvario-visit.json",
+          "assets/data/juderia-visit.json"
+        ]
+      },
+      "world": {
+        "image": "sim-home-base-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 2985,
+        "sdCrop": 32.16,
+        "luminanceSpanCrop": 137,
+        "captureObservedAtMs": 3252
+      },
+      "status": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "sangre",
+          "salvador"
+        ],
+        "loaded": [],
+        "range": 21150,
+        "height": 13518,
+        "quality": 1,
+        "triangles": 826645,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10063.860127360254,
+            13517.746623092706,
+            17427.962492190658
+          ],
+          "target": [
+            5938.911591743587,
+            17.915051983604258,
+            1678.1589925633746
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {}
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 0,
+        "assets/data/calvario-plan.json": 0,
+        "assets/data/castle-visit.json": 0,
+        "assets/data/juderia-context.json": 0,
+        "assets/data/juderia-plan.json": 0,
+        "assets/data/theatre-plan.json": 0,
+        "assets/data/theatre-visit.json": 0,
+        "js/calvario-context.js": 0,
+        "js/calvario.js": 0,
+        "js/juderia-context.js": 0,
+        "js/juderia.js": 0
+      }
+    },
+    {
+      "label": "sim-home-prototype",
+      "preFrame": {
+        "heavy": [],
+        "detail": [],
+        "editorialCompanions": [
+          "assets/data/calvario-visit.json",
+          "assets/data/juderia-visit.json"
+        ]
+      },
+      "world": {
+        "image": "sim-home-prototype-inicio.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 2985,
+        "sdCrop": 32.16,
+        "luminanceSpanCrop": 137,
+        "captureObservedAtMs": 3325
+      },
+      "status": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "sangre",
+          "salvador",
+          "calvario",
+          "juderia"
+        ],
+        "loaded": [],
+        "range": 21150,
+        "height": 13518,
+        "quality": 1,
+        "triangles": 1054561,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            10063.860127360254,
+            13517.746623092706,
+            17427.962492190658
+          ],
+          "target": [
+            5938.911591743587,
+            17.915051983604258,
+            1678.1589925633746
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 0,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {}
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 0,
+        "assets/data/calvario-plan.json": 0,
+        "assets/data/castle-visit.json": 0,
+        "assets/data/juderia-context.json": 0,
+        "assets/data/juderia-plan.json": 0,
+        "assets/data/theatre-plan.json": 0,
+        "assets/data/theatre-visit.json": 0,
+        "js/calvario-context.js": 0,
+        "js/calvario.js": 0,
+        "js/juderia-context.js": 0,
+        "js/juderia.js": 0
+      }
+    },
+    {
+      "label": "atlas-far-base",
+      "preFrame": {
+        "heavy": [],
+        "detail": [
+          "assets/data/calvario-context.json",
+          "assets/data/calvario-plan.json",
+          "js/calvario-context.js",
+          "js/calvario.js"
+        ],
+        "editorialCompanions": [
+          "assets/data/calvario-visit.json",
+          "assets/data/juderia-visit.json"
+        ]
+      },
+      "world": {
+        "image": "atlas-far-base-miniatura.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 15366,
+        "sdCrop": 43.48,
+        "luminanceSpanCrop": 211,
+        "captureObservedAtMs": 19152
+      },
+      "status": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "sangre",
+          "salvador"
+        ],
+        "loaded": [
+          "castle"
+        ],
+        "range": 524,
+        "height": 505,
+        "quality": 1,
+        "triangles": 3586867,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3372.0000000000005,
+            556,
+            -750
+          ],
+          "target": [
+            3234.0000000000005,
+            91.00000000000001,
+            -552
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 53,
+          "targetLift": 4.000000000000014,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {}
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 1,
+        "assets/data/calvario-plan.json": 1,
+        "assets/data/castle-visit.json": 2,
+        "assets/data/juderia-context.json": 0,
+        "assets/data/juderia-plan.json": 0,
+        "assets/data/theatre-plan.json": 1,
+        "assets/data/theatre-visit.json": 1,
+        "js/calvario-context.js": 1,
+        "js/calvario.js": 1,
+        "js/juderia-context.js": 1,
+        "js/juderia.js": 0
+      }
+    },
+    {
+      "label": "atlas-far-prototype",
+      "preFrame": {
+        "heavy": [],
+        "detail": [
+          "assets/data/calvario-context.json",
+          "assets/data/calvario-plan.json",
+          "js/calvario-context.js",
+          "js/calvario.js"
+        ],
+        "editorialCompanions": [
+          "assets/data/calvario-visit.json",
+          "assets/data/juderia-visit.json"
+        ]
+      },
+      "world": {
+        "image": "atlas-far-prototype-miniatura.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 15352,
+        "sdCrop": 43.53,
+        "luminanceSpanCrop": 211,
+        "captureObservedAtMs": 17960
+      },
+      "status": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "sangre",
+          "salvador",
+          "calvario",
+          "juderia"
+        ],
+        "loaded": [
+          "castle"
+        ],
+        "range": 524,
+        "height": 505,
+        "quality": 1,
+        "triangles": 3589391,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3372.0000000000005,
+            556,
+            -750
+          ],
+          "target": [
+            3234.0000000000005,
+            91.00000000000001,
+            -552
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 53,
+          "targetLift": 4.000000000000014,
+          "visitPose": false,
+          "untouched": false,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": null,
+        "modelFailures": {}
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 1,
+        "assets/data/calvario-plan.json": 1,
+        "assets/data/castle-visit.json": 2,
+        "assets/data/juderia-context.json": 0,
+        "assets/data/juderia-plan.json": 0,
+        "assets/data/theatre-plan.json": 0,
+        "assets/data/theatre-visit.json": 0,
+        "js/calvario-context.js": 1,
+        "js/calvario.js": 1,
+        "js/juderia-context.js": 1,
+        "js/juderia.js": 0
+      }
+    },
+    {
+      "label": "sim-far-prototype",
+      "preFrame": {
+        "heavy": [],
+        "detail": [
+          "assets/data/calvario-context.json",
+          "assets/data/calvario-plan.json",
+          "js/calvario-context.js",
+          "js/calvario.js"
+        ],
+        "editorialCompanions": [
+          "assets/data/calvario-visit.json",
+          "assets/data/juderia-visit.json"
+        ]
+      },
+      "world": {
+        "image": "sim-far-prototype-miniatura.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 11961,
+        "sdCrop": 34.5,
+        "luminanceSpanCrop": 199,
+        "captureObservedAtMs": 18535
+      },
+      "status": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": null,
+        "stop": null,
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "sangre",
+          "salvador",
+          "calvario",
+          "juderia"
+        ],
+        "loaded": [
+          "castle"
+        ],
+        "range": 524,
+        "height": 505,
+        "quality": 1,
+        "triangles": 3453635,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3372.0000000000005,
+            556,
+            -750
+          ],
+          "target": [
+            3234.0000000000005,
+            91.00000000000001,
+            -552
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 53,
+          "targetLift": 4.000000000000014,
+          "visitPose": false,
+          "untouched": false
+        },
+        "visit": null,
+        "modelFailures": {}
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 1,
+        "assets/data/calvario-plan.json": 1,
+        "assets/data/castle-visit.json": 1,
+        "assets/data/juderia-context.json": 0,
+        "assets/data/juderia-plan.json": 0,
+        "assets/data/theatre-plan.json": 0,
+        "assets/data/theatre-visit.json": 0,
+        "js/calvario-context.js": 1,
+        "js/calvario.js": 1,
+        "js/juderia-context.js": 1,
+        "js/juderia.js": 0
+      }
+    },
+    {
+      "label": "sim-arch-base",
+      "preFrame": {
+        "heavy": [],
+        "detail": [
+          "assets/data/juderia-context.json",
+          "assets/data/juderia-plan.json",
+          "js/juderia-context.js",
+          "js/juderia.js"
+        ],
+        "editorialCompanions": [
+          "assets/data/calvario-visit.json",
+          "assets/data/juderia-visit.json"
+        ]
+      },
+      "nearLOD": {
+        "image": "sim-arch-base-arco-lod.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 4597,
+        "sdCrop": 33.85,
+        "luminanceSpanCrop": 181,
+        "captureObservedAtMs": 10763
+      },
+      "status": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "sangre",
+        "stop": "sangre-conjunto",
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "salvador"
+        ],
+        "loaded": [
+          "sangre"
+        ],
+        "range": 22,
+        "height": 4,
+        "quality": 1,
+        "triangles": 1714077,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3461.7,
+            66.8,
+            -561.7999999999997
+          ],
+          "target": [
+            3452.67,
+            63.02,
+            -581.0799999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 1.927999999999983,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "sangre",
+          "stop": "sangre-conjunto",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {}
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 0,
+        "assets/data/calvario-plan.json": 0,
+        "assets/data/castle-visit.json": 1,
+        "assets/data/juderia-context.json": 1,
+        "assets/data/juderia-plan.json": 1,
+        "assets/data/theatre-plan.json": 1,
+        "assets/data/theatre-visit.json": 1,
+        "js/calvario-context.js": 0,
+        "js/calvario.js": 0,
+        "js/juderia-context.js": 1,
+        "js/juderia.js": 1
+      }
+    },
+    {
+      "label": "sim-arch-prototype",
+      "preFrame": {
+        "heavy": [],
+        "detail": [
+          "assets/data/juderia-context.json",
+          "assets/data/juderia-plan.json",
+          "js/juderia-context.js",
+          "js/juderia.js"
+        ],
+        "editorialCompanions": [
+          "assets/data/calvario-visit.json",
+          "assets/data/juderia-visit.json"
+        ]
+      },
+      "nearLOD": {
+        "image": "sim-arch-prototype-arco-lod.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 4491,
+        "sdCrop": 37.44,
+        "luminanceSpanCrop": 190,
+        "captureObservedAtMs": 10053
+      },
+      "status": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "sangre",
+        "stop": "sangre-conjunto",
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "salvador",
+          "calvario",
+          "juderia"
+        ],
+        "loaded": [
+          "sangre"
+        ],
+        "range": 22,
+        "height": 4,
+        "quality": 1,
+        "triangles": 2426299,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3461.7,
+            66.8,
+            -561.7999999999997
+          ],
+          "target": [
+            3452.67,
+            63.02,
+            -581.0799999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 1.927999999999983,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "sangre",
+          "stop": "sangre-conjunto",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {}
+      },
+      "full": {
+        "image": "sim-arch-prototype-detalle.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 4199,
+        "sdCrop": 33.66,
+        "luminanceSpanCrop": 161,
+        "captureObservedAtMs": 15703
+      },
+      "final": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "juderia",
+        "stop": "juderia-portalet",
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "sangre",
+          "salvador",
+          "calvario"
+        ],
+        "loaded": [
+          "juderia"
+        ],
+        "range": 24,
+        "height": 5,
+        "quality": 1,
+        "triangles": 2449589,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3463.464017848118,
+            68.07483784092864,
+            -561.0361977869464
+          ],
+          "target": [
+            3452.955419706743,
+            62.94346073305692,
+            -581.8163926694308
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.9250999999999934,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "juderia",
+          "stop": "juderia-portalet",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {}
+      },
+      "transitionSamples": 10,
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 1,
+        "assets/data/calvario-plan.json": 1,
+        "assets/data/castle-visit.json": 1,
+        "assets/data/juderia-context.json": 1,
+        "assets/data/juderia-plan.json": 1,
+        "assets/data/theatre-plan.json": 1,
+        "assets/data/theatre-visit.json": 1,
+        "js/calvario-context.js": 1,
+        "js/calvario.js": 1,
+        "js/juderia-context.js": 1,
+        "js/juderia.js": 1
+      }
+    },
+    {
+      "label": "atlas-arch-prototype",
+      "preFrame": {
+        "heavy": [],
+        "detail": [
+          "assets/data/juderia-context.json",
+          "assets/data/juderia-plan.json",
+          "js/juderia-context.js",
+          "js/juderia.js"
+        ],
+        "editorialCompanions": [
+          "assets/data/calvario-visit.json",
+          "assets/data/juderia-visit.json"
+        ]
+      },
+      "nearLOD": {
+        "image": "atlas-arch-prototype-arco-lod.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 4692,
+        "sdCrop": 33.88,
+        "luminanceSpanCrop": 199,
+        "captureObservedAtMs": 9721
+      },
+      "status": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "sangre",
+        "stop": "sangre-conjunto",
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "salvador",
+          "calvario",
+          "juderia"
+        ],
+        "loaded": [
+          "sangre"
+        ],
+        "range": 22,
+        "height": 4,
+        "quality": 1,
+        "triangles": 1726273,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3461.7,
+            66.8,
+            -561.7999999999997
+          ],
+          "target": [
+            3452.67,
+            63.02,
+            -581.0799999999998
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 1.927999999999983,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": {
+          "place": "sangre",
+          "stop": "sangre-conjunto",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {}
+      },
+      "full": {
+        "image": "atlas-arch-prototype-detalle.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 4806,
+        "sdCrop": 33.04,
+        "luminanceSpanCrop": 195,
+        "captureObservedAtMs": 15216
+      },
+      "final": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "juderia",
+        "stop": "juderia-portalet",
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "sangre",
+          "salvador",
+          "calvario"
+        ],
+        "loaded": [
+          "juderia"
+        ],
+        "range": 24,
+        "height": 5,
+        "quality": 1,
+        "triangles": 2505574,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3463.464017848118,
+            68.07483784092864,
+            -561.0361977869464
+          ],
+          "target": [
+            3452.955419706743,
+            62.94346073305692,
+            -581.8163926694308
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.9250999999999934,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "visit": {
+          "place": "juderia",
+          "stop": "juderia-portalet",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {}
+      },
+      "transitionSamples": 15,
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 1,
+        "assets/data/calvario-plan.json": 1,
+        "assets/data/castle-visit.json": 1,
+        "assets/data/juderia-context.json": 1,
+        "assets/data/juderia-plan.json": 1,
+        "assets/data/theatre-plan.json": 1,
+        "assets/data/theatre-visit.json": 1,
+        "js/calvario-context.js": 1,
+        "js/calvario.js": 1,
+        "js/juderia-context.js": 1,
+        "js/juderia.js": 1
+      }
+    },
+    {
+      "label": "sim-chapelDetail-prototype",
+      "preFrame": {
+        "heavy": [],
+        "detail": [
+          "assets/data/calvario-context.json",
+          "assets/data/calvario-plan.json",
+          "js/calvario-context.js",
+          "js/calvario.js",
+          "js/juderia-context.js"
+        ],
+        "editorialCompanions": [
+          "assets/data/calvario-visit.json",
+          "assets/data/juderia-visit.json"
+        ]
+      },
+      "full": {
+        "image": "sim-chapelDetail-prototype-fachada.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 8714,
+        "sdCrop": 42.74,
+        "luminanceSpanCrop": 195,
+        "captureObservedAtMs": 10736
+      },
+      "status": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "calvario",
+        "stop": "calvario-fachada",
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "sangre",
+          "salvador",
+          "juderia"
+        ],
+        "loaded": [
+          "calvario"
+        ],
+        "range": 77,
+        "height": 51,
+        "quality": 1,
+        "triangles": 2242333,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3272.591426313029,
+            114.48343139857569,
+            -620.9727883052874
+          ],
+          "target": [
+            3236.2261432419655,
+            91.00232485630208,
+            -557.2403040975069
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 5.51817180966016,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "calvario",
+          "stop": "calvario-fachada",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {}
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 1,
+        "assets/data/calvario-plan.json": 1,
+        "assets/data/castle-visit.json": 1,
+        "assets/data/juderia-context.json": 0,
+        "assets/data/juderia-plan.json": 0,
+        "assets/data/theatre-plan.json": 0,
+        "assets/data/theatre-visit.json": 0,
+        "js/calvario-context.js": 1,
+        "js/calvario.js": 1,
+        "js/juderia-context.js": 1,
+        "js/juderia.js": 0
+      }
+    },
+    {
+      "label": "sim-archFront-base",
+      "preFrame": {
+        "heavy": [],
+        "detail": [
+          "assets/data/juderia-context.json",
+          "assets/data/juderia-plan.json",
+          "js/juderia-context.js",
+          "js/juderia.js"
+        ],
+        "editorialCompanions": [
+          "assets/data/calvario-visit.json",
+          "assets/data/juderia-visit.json"
+        ]
+      },
+      "nearLOD": {
+        "image": "sim-archFront-base-arco-lod.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 2021,
+        "sdCrop": 33.37,
+        "luminanceSpanCrop": 134,
+        "captureObservedAtMs": 12718
+      },
+      "status": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "sangre",
+        "stop": "sangre-conjunto",
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "salvador"
+        ],
+        "loaded": [
+          "sangre"
+        ],
+        "range": 10,
+        "height": 3,
+        "quality": 1,
+        "triangles": 2681130,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3442.92,
+            64.9,
+            -578.6300000000002
+          ],
+          "target": [
+            3452.56,
+            62.93000000000001,
+            -581.4300000000002
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 1.8730000000000189,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "sangre",
+          "stop": "sangre-conjunto",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {}
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 0,
+        "assets/data/calvario-plan.json": 0,
+        "assets/data/castle-visit.json": 1,
+        "assets/data/juderia-context.json": 1,
+        "assets/data/juderia-plan.json": 1,
+        "assets/data/theatre-plan.json": 0,
+        "assets/data/theatre-visit.json": 0,
+        "js/calvario-context.js": 0,
+        "js/calvario.js": 0,
+        "js/juderia-context.js": 1,
+        "js/juderia.js": 1
+      }
+    },
+    {
+      "label": "sim-archFront-prototype",
+      "preFrame": {
+        "heavy": [],
+        "detail": [
+          "assets/data/juderia-context.json",
+          "assets/data/juderia-plan.json",
+          "js/juderia-context.js",
+          "js/juderia.js"
+        ],
+        "editorialCompanions": [
+          "assets/data/calvario-visit.json",
+          "assets/data/juderia-visit.json"
+        ]
+      },
+      "nearLOD": {
+        "image": "sim-archFront-prototype-arco-lod.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 3059,
+        "sdCrop": 44.04,
+        "luminanceSpanCrop": 189,
+        "captureObservedAtMs": 9999
+      },
+      "status": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "sangre",
+        "stop": "sangre-conjunto",
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "salvador",
+          "calvario",
+          "juderia"
+        ],
+        "loaded": [
+          "sangre"
+        ],
+        "range": 10,
+        "height": 3,
+        "quality": 1,
+        "triangles": 2685567,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3442.92,
+            64.9,
+            -578.6300000000002
+          ],
+          "target": [
+            3452.56,
+            62.93000000000001,
+            -581.4300000000002
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 45,
+          "targetLift": 1.8730000000000189,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "sangre",
+          "stop": "sangre-conjunto",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {}
+      },
+      "full": {
+        "image": "sim-archFront-prototype-detalle.png",
+        "width": 1125,
+        "height": 1992,
+        "colorsCrop": 4181,
+        "sdCrop": 33.54,
+        "luminanceSpanCrop": 161,
+        "captureObservedAtMs": 14502
+      },
+      "final": {
+        "ready": true,
+        "backend": "webgl2",
+        "place": "juderia",
+        "stop": "juderia-portalet",
+        "lod": [
+          "plaza-mayor",
+          "theatre",
+          "berenguer",
+          "sangre",
+          "salvador",
+          "calvario"
+        ],
+        "loaded": [
+          "juderia"
+        ],
+        "range": 24,
+        "height": 5,
+        "quality": 1,
+        "triangles": 2448578,
+        "view": {
+          "mode": "orbit",
+          "eye": [
+            3463.464017848118,
+            68.07483784092864,
+            -561.0361977869464
+          ],
+          "target": [
+            3452.955419706743,
+            62.94346073305692,
+            -581.8163926694308
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 38,
+          "targetLift": 1.9250999999999934,
+          "visitPose": true,
+          "untouched": true
+        },
+        "visit": {
+          "place": "juderia",
+          "stop": "juderia-portalet",
+          "mode": "current",
+          "section": false,
+          "interior": false,
+          "archFocus": null,
+          "inspection": false,
+          "waterCut": null,
+          "contextCut": null
+        },
+        "modelFailures": {}
+      },
+      "transitionSamples": 11,
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 1,
+        "assets/data/calvario-plan.json": 1,
+        "assets/data/castle-visit.json": 1,
+        "assets/data/juderia-context.json": 1,
+        "assets/data/juderia-plan.json": 1,
+        "assets/data/theatre-plan.json": 1,
+        "assets/data/theatre-visit.json": 1,
+        "js/calvario-context.js": 1,
+        "js/calvario.js": 1,
+        "js/juderia-context.js": 1,
+        "js/juderia.js": 1
+      }
+    },
+    {
+      "label": "atlas-plan-prototype",
+      "plan": {
+        "ready": true,
+        "backend": "2d",
+        "place": "juderia",
+        "stop": "juderia-portalet",
+        "lod": [],
+        "loaded": [],
+        "range": null,
+        "height": null,
+        "quality": null,
+        "triangles": null,
+        "view": null,
+        "visit": null,
+        "modelFailures": null
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 0,
+        "assets/data/calvario-plan.json": 0,
+        "assets/data/castle-visit.json": 0,
+        "assets/data/juderia-context.json": 0,
+        "assets/data/juderia-plan.json": 0,
+        "assets/data/theatre-plan.json": 0,
+        "assets/data/theatre-visit.json": 0,
+        "js/calvario-context.js": 0,
+        "js/calvario.js": 0,
+        "js/juderia-context.js": 0,
+        "js/juderia.js": 0
+      }
+    },
+    {
+      "label": "sim-plan-prototype",
+      "plan": {
+        "ready": true,
+        "backend": "2d",
+        "place": "juderia",
+        "stop": "juderia-portalet",
+        "lod": [],
+        "loaded": [],
+        "range": null,
+        "height": null,
+        "quality": null,
+        "triangles": null,
+        "view": null,
+        "visit": null,
+        "modelFailures": null
+      },
+      "pass": true,
+      "errors": [],
+      "unexpected404": [],
+      "loads": {
+        "assets/data/calvario-context.json": 0,
+        "assets/data/calvario-plan.json": 0,
+        "assets/data/castle-visit.json": 0,
+        "assets/data/juderia-context.json": 0,
+        "assets/data/juderia-plan.json": 0,
+        "assets/data/theatre-plan.json": 0,
+        "assets/data/theatre-visit.json": 0,
+        "js/calvario-context.js": 0,
+        "js/calvario.js": 0,
+        "js/juderia-context.js": 0,
+        "js/juderia.js": 0
+      }
+    }
+  ]
+}

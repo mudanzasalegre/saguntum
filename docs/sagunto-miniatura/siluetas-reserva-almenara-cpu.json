@@ -1,0 +1,2387 @@
+{
+  "summary": {
+    "before": {
+      "draws": 1,
+      "triangles": 13332,
+      "facetCount": 0,
+      "wallInstances": 1111
+    },
+    "after": {
+      "draws": 2,
+      "triangles": 13492,
+      "facetCount": 184,
+      "wallInstances": 1109
+    },
+    "removedProxySlots": [
+      463,
+      464
+    ],
+    "walkSamples": 4468,
+    "ringHash": "a4257652e3a78a749948067815b3bb61de9e2ad2e0ae8da3ddff1bdb20b2c46f",
+    "datum": 134.30499999999998,
+    "bytes": {
+      "raw": 7532,
+      "gzip": 3272
+    },
+    "westApertureWitnesses": 42,
+    "beforeOccluded": 27,
+    "diagnostic": [
+      [
+        135.1,
+        0
+      ],
+      [
+        136.405,
+        0
+      ],
+      [
+        138.105,
+        0
+      ],
+      [
+        140.905,
+        1
+      ],
+      [
+        142.305,
+        1
+      ]
+    ],
+    "east": [
+      [
+        0.85,
+        0
+      ],
+      [
+        1.2,
+        0
+      ],
+      [
+        2.1,
+        0
+      ],
+      [
+        3.3,
+        0
+      ],
+      [
+        3.8,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4.4,
+        2
+      ],
+      [
+        5.1,
+        2
+      ]
+    ],
+    "eastCamera": [
+      {
+        "v": -26,
+        "x": 3632.812018184401,
+        "z": -375.3650577736162,
+        "ground": 138.18939208215698
+      },
+      {
+        "v": -33,
+        "x": 3639.518770836698,
+        "z": -377.4038226402086,
+        "ground": 138.84705109746298
+      },
+      {
+        "v": -40,
+        "x": 3646.2255234889944,
+        "z": -379.4425875068011,
+        "ground": 139.48445782109863
+      }
+    ],
+    "maxSeamDelta": 0.00011613668140508003,
+    "visualClaims": [
+      "osm-733215255"
+    ]
+  },
+  "baseline": {
+    "source": "0b6a63b",
+    "candidate": false,
+    "datum": 134.30499999999998,
+    "screen": [
+      9.6,
+      8.9
+    ],
+    "opening": [
+      3.15,
+      5.2
+    ],
+    "bounds": [
+      [
+        2965.4744180440903,
+        73.42922854423523,
+        -552.1589778587222
+      ],
+      [
+        3744.1896193027496,
+        171.77008056640625,
+        -257.67467454075813
+      ]
+    ],
+    "stats": {
+      "draws": 1,
+      "triangles": 13332,
+      "facetCount": 0,
+      "wallInstances": 1111
+    },
+    "ringHash": "a4257652e3a78a749948067815b3bb61de9e2ad2e0ae8da3ddff1bdb20b2c46f",
+    "walkHash": "1ab3b204bfe1338aa52deb628d362b0a965b7f2959bd096cd2eb0a9ac22d4299",
+    "walkCount": 4468,
+    "sectors": [
+      "6_-1",
+      "6_-2",
+      "7_-1"
+    ],
+    "cachedCreateFetch": [],
+    "bytes": {
+      "js/territory-heritage-overview.js": {
+        "raw": 4010,
+        "gzip": 1876
+      },
+      "js/territory-heritage.js": {
+        "raw": 27894,
+        "gzip": 8707
+      }
+    },
+    "portal": [
+      {
+        "u": -1.4,
+        "h": 0.55,
+        "hits": [
+          {
+            "x": 3606.7273815916815,
+            "z": -368.8958932376404,
+            "y": 134.855,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": -1.4,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3606.7273815916815,
+            "z": -368.8958932376404,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": -1.4,
+        "h": 1.2,
+        "hits": [
+          {
+            "x": 3606.7273815916815,
+            "z": -368.8958932376404,
+            "y": 135.50499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": -1.4,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": -1.4,
+        "h": 2.7,
+        "hits": []
+      },
+      {
+        "u": -1.4,
+        "h": 3,
+        "hits": []
+      },
+      {
+        "u": -1.2,
+        "h": 0.55,
+        "hits": [
+          {
+            "x": 3606.7858247056224,
+            "z": -368.7050558974682,
+            "y": 134.855,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": -1.2,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3606.7858247056224,
+            "z": -368.7050558974682,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": -1.2,
+        "h": 1.2,
+        "hits": [
+          {
+            "x": 3606.7858247056224,
+            "z": -368.7050558974682,
+            "y": 135.50499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": -1.2,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": -1.2,
+        "h": 2.7,
+        "hits": []
+      },
+      {
+        "u": -1.2,
+        "h": 3,
+        "hits": []
+      },
+      {
+        "u": -0.8,
+        "h": 0.55,
+        "hits": [
+          {
+            "x": 3606.9027109335034,
+            "z": -368.3233812171241,
+            "y": 134.855,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": -0.8,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3606.9027109335034,
+            "z": -368.3233812171241,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": -0.8,
+        "h": 1.2,
+        "hits": [
+          {
+            "x": 3606.9027109335034,
+            "z": -368.3233812171241,
+            "y": 135.50499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": -0.8,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": -0.8,
+        "h": 2.7,
+        "hits": []
+      },
+      {
+        "u": -0.8,
+        "h": 3,
+        "hits": []
+      },
+      {
+        "u": 0,
+        "h": 0.55,
+        "hits": [
+          {
+            "x": 3607.136483389266,
+            "z": -367.56003185643567,
+            "y": 134.855,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": 0,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3607.136483389266,
+            "z": -367.56003185643567,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": 0,
+        "h": 1.2,
+        "hits": [
+          {
+            "x": 3607.136483389266,
+            "z": -367.56003185643567,
+            "y": 135.50499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": 0,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": 0,
+        "h": 2.7,
+        "hits": []
+      },
+      {
+        "u": 0,
+        "h": 3,
+        "hits": []
+      },
+      {
+        "u": 0.8,
+        "h": 0.55,
+        "hits": [
+          {
+            "x": 3607.3701476697534,
+            "z": -366.7966496118821,
+            "y": 134.855,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 0.8,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3607.3701476697534,
+            "z": -366.7966496118821,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 0.8,
+        "h": 1.2,
+        "hits": [
+          {
+            "x": 3607.3701476697534,
+            "z": -366.7966496118821,
+            "y": 135.50499999999994,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 0.8,
+        "h": 2.1,
+        "hits": [
+          {
+            "x": 3607.3701476697534,
+            "z": -366.7966496118821,
+            "y": 136.40499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 0.8,
+        "h": 2.7,
+        "hits": [
+          {
+            "x": 3607.3701476697534,
+            "z": -366.7966496118821,
+            "y": 137.00499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 0.8,
+        "h": 3,
+        "hits": []
+      },
+      {
+        "u": 1.2,
+        "h": 0.55,
+        "hits": [
+          {
+            "x": 3607.487033897635,
+            "z": -366.41497493153804,
+            "y": 134.855,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 1.2,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3607.487033897635,
+            "z": -366.41497493153804,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 1.2,
+        "h": 1.2,
+        "hits": [
+          {
+            "x": 3607.487033897635,
+            "z": -366.41497493153804,
+            "y": 135.50499999999994,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 1.2,
+        "h": 2.1,
+        "hits": [
+          {
+            "x": 3607.487033897635,
+            "z": -366.41497493153804,
+            "y": 136.40499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 1.2,
+        "h": 2.7,
+        "hits": [
+          {
+            "x": 3607.487033897635,
+            "z": -366.41497493153804,
+            "y": 137.00499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 1.2,
+        "h": 3,
+        "hits": []
+      },
+      {
+        "u": 1.4,
+        "h": 0.55,
+        "hits": [
+          {
+            "x": 3607.5454770115753,
+            "z": -366.2241375913659,
+            "y": 134.855,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 1.4,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3607.5454770115753,
+            "z": -366.2241375913659,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 1.4,
+        "h": 1.2,
+        "hits": [
+          {
+            "x": 3607.5454770115753,
+            "z": -366.2241375913659,
+            "y": 135.50499999999994,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 1.4,
+        "h": 2.1,
+        "hits": [
+          {
+            "x": 3607.5454770115753,
+            "z": -366.2241375913659,
+            "y": 136.40499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 1.4,
+        "h": 2.7,
+        "hits": [
+          {
+            "x": 3607.5454770115753,
+            "z": -366.2241375913659,
+            "y": 137.00499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 1.4,
+        "h": 3,
+        "hits": []
+      }
+    ],
+    "crown": [
+      {
+        "h": 5.42,
+        "hits": []
+      },
+      {
+        "h": 6.6,
+        "hits": []
+      },
+      {
+        "h": 8,
+        "hits": []
+      },
+      {
+        "h": 8.7,
+        "hits": []
+      },
+      {
+        "h": 8.95,
+        "hits": []
+      },
+      {
+        "h": 9.3,
+        "hits": []
+      }
+    ],
+    "jambs": [
+      {
+        "u": -4.4,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3605.8507348825724,
+            "z": -371.75845334022193,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": -4.4,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": -4.4,
+        "h": 4.6,
+        "hits": []
+      },
+      {
+        "u": -4.4,
+        "h": 6.55,
+        "hits": []
+      },
+      {
+        "u": -3.1,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3606.2306151231865,
+            "z": -370.51801062910334,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": -3.1,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": -3.1,
+        "h": 4.6,
+        "hits": []
+      },
+      {
+        "u": -3.1,
+        "h": 6.55,
+        "hits": []
+      },
+      {
+        "u": -1.65,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3606.6543276992556,
+            "z": -369.13443991285556,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "u": -1.65,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": -1.65,
+        "h": 4.6,
+        "hits": []
+      },
+      {
+        "u": -1.65,
+        "h": 6.55,
+        "hits": []
+      },
+      {
+        "u": 1.65,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3607.618530904001,
+            "z": -365.98559091615067,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 1.65,
+        "h": 2.1,
+        "hits": [
+          {
+            "x": 3607.618530904001,
+            "z": -365.98559091615067,
+            "y": 136.40499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 1.65,
+        "h": 4.6,
+        "hits": []
+      },
+      {
+        "u": 1.65,
+        "h": 6.55,
+        "hits": []
+      },
+      {
+        "u": 3.1,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3608.0422434800703,
+            "z": -364.6020201999029,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 3.1,
+        "h": 2.1,
+        "hits": [
+          {
+            "x": 3608.0422434800703,
+            "z": -364.6020201999029,
+            "y": 136.40499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 3.1,
+        "h": 4.6,
+        "hits": []
+      },
+      {
+        "u": 3.1,
+        "h": 6.55,
+        "hits": []
+      },
+      {
+        "u": 4.4,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3608.4221237206843,
+            "z": -363.36157748878435,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 4.4,
+        "h": 2.1,
+        "hits": [
+          {
+            "x": 3608.4221237206843,
+            "z": -363.36157748878435,
+            "y": 136.40499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 4.4,
+        "h": 4.6,
+        "hits": []
+      },
+      {
+        "u": 4.4,
+        "h": 6.55,
+        "hits": []
+      }
+    ],
+    "outside": [
+      {
+        "u": -5.22,
+        "h": 0.55,
+        "hits": [
+          {
+            "x": 3605.6111181154156,
+            "z": -372.5408864349275,
+            "y": 134.855,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          },
+          {
+            "x": 3606.3230593668795,
+            "z": -372.75730724031763,
+            "y": 134.855,
+            "face": "Silueta territorial · castle",
+            "instance": 462
+          },
+          {
+            "x": 3607.0143063729997,
+            "z": -372.96743726646866,
+            "y": 134.855,
+            "face": "Silueta territorial · castle",
+            "instance": 461
+          }
+        ]
+      },
+      {
+        "u": -5.22,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3605.6111181154156,
+            "z": -372.5408864349275,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          },
+          {
+            "x": 3606.3230593668795,
+            "z": -372.75730724031763,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 462
+          },
+          {
+            "x": 3607.0143063729997,
+            "z": -372.96743726646866,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 461
+          }
+        ]
+      },
+      {
+        "u": -5.22,
+        "h": 1.2,
+        "hits": [
+          {
+            "x": 3605.6111181154156,
+            "z": -372.5408864349275,
+            "y": 135.50499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          },
+          {
+            "x": 3606.3230593668795,
+            "z": -372.75730724031763,
+            "y": 135.50499999999994,
+            "face": "Silueta territorial · castle",
+            "instance": 462
+          },
+          {
+            "x": 3607.0143063729997,
+            "z": -372.96743726646866,
+            "y": 135.50499999999997,
+            "face": "Silueta territorial · castle",
+            "instance": 461
+          }
+        ]
+      },
+      {
+        "u": 5.6,
+        "h": 0.55,
+        "hits": [
+          {
+            "x": 3608.772782404328,
+            "z": -362.2165534477515,
+            "y": 134.855,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 5.6,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3608.772782404328,
+            "z": -362.2165534477515,
+            "y": 135.105,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      },
+      {
+        "u": 5.6,
+        "h": 1.2,
+        "hits": [
+          {
+            "x": 3608.772782404328,
+            "z": -362.2165534477515,
+            "y": 135.50499999999994,
+            "face": "Silueta territorial · castle",
+            "instance": 464
+          }
+        ]
+      }
+    ],
+    "diagnostic": [
+      {
+        "y": 135.1,
+        "hits": [
+          {
+            "point": [
+              3607.127074426156,
+              135.1,
+              -367.59075543313406
+            ],
+            "face": "Silueta territorial · castle"
+          }
+        ]
+      },
+      {
+        "y": 136.405,
+        "hits": []
+      },
+      {
+        "y": 138.105,
+        "hits": []
+      },
+      {
+        "y": 140.905,
+        "hits": []
+      },
+      {
+        "y": 142.305,
+        "hits": []
+      }
+    ],
+    "east": [
+      {
+        "h": 0.85,
+        "hits": []
+      },
+      {
+        "h": 1.2,
+        "hits": []
+      },
+      {
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "h": 3.3,
+        "hits": []
+      },
+      {
+        "h": 3.8,
+        "hits": []
+      },
+      {
+        "h": 4,
+        "hits": []
+      },
+      {
+        "h": 4.4,
+        "hits": []
+      },
+      {
+        "h": 5.1,
+        "hits": []
+      }
+    ],
+    "through": [
+      {
+        "h": 0.9,
+        "hits": [
+          {
+            "x": 3607.1014175209016,
+            "z": -367.67453426053896,
+            "y": 135.20499999999998,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "h": 1.4,
+        "hits": [
+          {
+            "x": 3607.1014175209016,
+            "z": -367.67453426053896,
+            "y": 135.70499999999998,
+            "face": "Silueta territorial · castle",
+            "instance": 463
+          }
+        ]
+      },
+      {
+        "h": 2.4,
+        "hits": []
+      },
+      {
+        "h": 2.9,
+        "hits": []
+      }
+    ],
+    "roofProbe": [
+      {
+        "v": -1.6,
+        "hit": null
+      },
+      {
+        "v": -3.5,
+        "hit": null
+      },
+      {
+        "v": -5.2,
+        "hit": null
+      }
+    ],
+    "facadeRows": [
+      {
+        "id": "cat-3555856YJ3935N_part1-0",
+        "status": [
+          false,
+          false
+        ],
+        "bounds": [
+          3544.2,
+          -314.6,
+          3567.2,
+          -294
+        ]
+      },
+      {
+        "id": "osm-1419384279",
+        "status": [
+          false,
+          false
+        ],
+        "bounds": [
+          3723.8,
+          -450.6,
+          3726.8,
+          -447.2
+        ]
+      },
+      {
+        "id": "osm-733215255",
+        "status": [
+          false,
+          false
+        ],
+        "bounds": [
+          3606.3,
+          -374.9,
+          3615.5,
+          -361.4
+        ]
+      },
+      {
+        "id": "osm-733215260",
+        "status": [
+          false,
+          false
+        ],
+        "bounds": [
+          3632.5,
+          -357.5,
+          3649.8,
+          -344.8
+        ]
+      }
+    ],
+    "other": {
+      "pantalan": "71b6bf3363f2b785cbea7d26f32c07b567d5109015c34288cf8f48f754ab01e5",
+      "horno": "b293c964f159466755ebf65bab9cbeabea263b7a218904e291fdc8a66a8a4508",
+      "grau-vell": "fa80598444f41ec693f374cd5651781f9a2aedf34a779724922e4fae6cac5d8f",
+      "berenguer": "31aead81f5737baf0b4128cf4e9e3488f1d3bdfc665a081400460db13561315a",
+      "theatre": "e0f98167d68fda3816c7626a668e3e20b27f2ec2567abf97e21b2a6a48f91915",
+      "sangre": "417fdd724e77b380b5a9d8c947a90aac6a65f9888901a9dbc9ef9906fb445107"
+    },
+    "eastCamera": [
+      {
+        "v": -26,
+        "x": 3632.812018184401,
+        "z": -375.3650577736162,
+        "ground": 138.18939208215698
+      },
+      {
+        "v": -33,
+        "x": 3639.518770836698,
+        "z": -377.4038226402086,
+        "ground": 138.84705109746298
+      },
+      {
+        "v": -40,
+        "x": 3646.2255234889944,
+        "z": -379.4425875068011,
+        "ground": 139.48445782109863
+      }
+    ],
+    "orderedRemainingMatrixHash": "06f813aed43ffea5715076b2a7646f8efbf829864ec895aa5e38ef5d670cf15d"
+  },
+  "candidate": {
+    "source": "0b6a63b",
+    "candidate": true,
+    "datum": 134.30499999999998,
+    "screen": [
+      9.6,
+      8.9
+    ],
+    "opening": [
+      3.15,
+      5.2
+    ],
+    "bounds": [
+      [
+        2965.4744180440903,
+        73.42922854423523,
+        -552.1589778587222
+      ],
+      [
+        3744.1896193027496,
+        171.77008056640625,
+        -257.67467454075813
+      ]
+    ],
+    "stats": {
+      "draws": 2,
+      "triangles": 13492,
+      "facetCount": 184,
+      "wallInstances": 1109
+    },
+    "ringHash": "a4257652e3a78a749948067815b3bb61de9e2ad2e0ae8da3ddff1bdb20b2c46f",
+    "walkHash": "1ab3b204bfe1338aa52deb628d362b0a965b7f2959bd096cd2eb0a9ac22d4299",
+    "walkCount": 4468,
+    "sectors": [
+      "6_-1",
+      "6_-2",
+      "7_-1"
+    ],
+    "cachedCreateFetch": [],
+    "bytes": {
+      "js/territory-heritage-overview.js": {
+        "raw": 4705,
+        "gzip": 2110
+      },
+      "js/territory-almenara-overview.js": {
+        "raw": 6714,
+        "gzip": 3013
+      },
+      "js/territory-heritage.js": {
+        "raw": 28017,
+        "gzip": 8732
+      }
+    },
+    "portal": [
+      {
+        "u": -1.4,
+        "h": 0.55,
+        "hits": []
+      },
+      {
+        "u": -1.4,
+        "h": 0.8,
+        "hits": []
+      },
+      {
+        "u": -1.4,
+        "h": 1.2,
+        "hits": []
+      },
+      {
+        "u": -1.4,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": -1.4,
+        "h": 2.7,
+        "hits": []
+      },
+      {
+        "u": -1.4,
+        "h": 3,
+        "hits": []
+      },
+      {
+        "u": -1.2,
+        "h": 0.55,
+        "hits": []
+      },
+      {
+        "u": -1.2,
+        "h": 0.8,
+        "hits": []
+      },
+      {
+        "u": -1.2,
+        "h": 1.2,
+        "hits": []
+      },
+      {
+        "u": -1.2,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": -1.2,
+        "h": 2.7,
+        "hits": []
+      },
+      {
+        "u": -1.2,
+        "h": 3,
+        "hits": []
+      },
+      {
+        "u": -0.8,
+        "h": 0.55,
+        "hits": []
+      },
+      {
+        "u": -0.8,
+        "h": 0.8,
+        "hits": []
+      },
+      {
+        "u": -0.8,
+        "h": 1.2,
+        "hits": []
+      },
+      {
+        "u": -0.8,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": -0.8,
+        "h": 2.7,
+        "hits": []
+      },
+      {
+        "u": -0.8,
+        "h": 3,
+        "hits": []
+      },
+      {
+        "u": 0,
+        "h": 0.55,
+        "hits": []
+      },
+      {
+        "u": 0,
+        "h": 0.8,
+        "hits": []
+      },
+      {
+        "u": 0,
+        "h": 1.2,
+        "hits": []
+      },
+      {
+        "u": 0,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": 0,
+        "h": 2.7,
+        "hits": []
+      },
+      {
+        "u": 0,
+        "h": 3,
+        "hits": []
+      },
+      {
+        "u": 0.8,
+        "h": 0.55,
+        "hits": []
+      },
+      {
+        "u": 0.8,
+        "h": 0.8,
+        "hits": []
+      },
+      {
+        "u": 0.8,
+        "h": 1.2,
+        "hits": []
+      },
+      {
+        "u": 0.8,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": 0.8,
+        "h": 2.7,
+        "hits": []
+      },
+      {
+        "u": 0.8,
+        "h": 3,
+        "hits": []
+      },
+      {
+        "u": 1.2,
+        "h": 0.55,
+        "hits": []
+      },
+      {
+        "u": 1.2,
+        "h": 0.8,
+        "hits": []
+      },
+      {
+        "u": 1.2,
+        "h": 1.2,
+        "hits": []
+      },
+      {
+        "u": 1.2,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": 1.2,
+        "h": 2.7,
+        "hits": []
+      },
+      {
+        "u": 1.2,
+        "h": 3,
+        "hits": []
+      },
+      {
+        "u": 1.4,
+        "h": 0.55,
+        "hits": []
+      },
+      {
+        "u": 1.4,
+        "h": 0.8,
+        "hits": []
+      },
+      {
+        "u": 1.4,
+        "h": 1.2,
+        "hits": []
+      },
+      {
+        "u": 1.4,
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "u": 1.4,
+        "h": 2.7,
+        "hits": []
+      },
+      {
+        "u": 1.4,
+        "h": 3,
+        "hits": []
+      }
+    ],
+    "crown": [
+      {
+        "h": 5.42,
+        "hits": [
+          {
+            "x": 3607.9011423560996,
+            "z": -367.79247815605754,
+            "y": 139.72499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3608.648456544927,
+            "z": -368.0196518705922,
+            "y": 139.72499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "h": 6.6,
+        "hits": [
+          {
+            "x": 3607.901190066522,
+            "z": -367.79249265940035,
+            "y": 140.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3608.648505170035,
+            "z": -368.0196666519875,
+            "y": 140.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "h": 8,
+        "hits": [
+          {
+            "x": 3607.90125060103,
+            "z": -367.79251106109706,
+            "y": 142.30499999999998,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3608.648564789867,
+            "z": -368.0196847756347,
+            "y": 142.30499999999998,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "h": 8.7,
+        "hits": [
+          {
+            "x": 3607.9012631600276,
+            "z": -367.7925148788677,
+            "y": 143.00499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3608.648577348865,
+            "z": -368.0196885934053,
+            "y": 143.00499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "h": 8.95,
+        "hits": [
+          {
+            "x": 3607.901153455453,
+            "z": -367.7924815301155,
+            "y": 143.25499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3608.6484737171363,
+            "z": -368.0196570907187,
+            "y": 143.25499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "h": 9.3,
+        "hits": []
+      }
+    ],
+    "jambs": [
+      {
+        "u": -4.4,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3606.6156164736453,
+            "z": -371.99096731469353,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3607.3629371985817,
+            "z": -372.2181430161197,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": -4.4,
+        "h": 2.1,
+        "hits": [
+          {
+            "x": 3606.6156164736453,
+            "z": -371.99096731469353,
+            "y": 136.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3607.3629371985817,
+            "z": -372.2181430161197,
+            "y": 136.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": -4.4,
+        "h": 4.6,
+        "hits": [
+          {
+            "x": 3606.6156164736453,
+            "z": -371.99096731469353,
+            "y": 138.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3607.3629371985817,
+            "z": -372.2181430161197,
+            "y": 138.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": -4.4,
+        "h": 6.55,
+        "hits": [
+          {
+            "x": 3606.6156164736453,
+            "z": -371.99096731469353,
+            "y": 140.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3607.3629371985817,
+            "z": -372.2181430161197,
+            "y": 140.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": -3.1,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3606.9954361148393,
+            "z": -370.7505061821458,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3607.742754820025,
+            "z": -370.97768126959414,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": -3.1,
+        "h": 2.1,
+        "hits": [
+          {
+            "x": 3606.995475538207,
+            "z": -370.75051816633265,
+            "y": 136.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3607.742794589796,
+            "z": -370.97769335908316,
+            "y": 136.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": -3.1,
+        "h": 4.6,
+        "hits": [
+          {
+            "x": 3606.995453634903,
+            "z": -370.7505115080154,
+            "y": 138.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3607.742770694222,
+            "z": -370.977686095142,
+            "y": 138.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": -3.1,
+        "h": 6.55,
+        "hits": [
+          {
+            "x": 3606.9954096123897,
+            "z": -370.7504981257486,
+            "y": 140.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3607.742725138141,
+            "z": -370.9776722466906,
+            "y": 140.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": -1.65,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3607.419013627906,
+            "z": -369.3668944085162,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3608.166328015548,
+            "z": -369.5940681834878,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": -1.65,
+        "h": 2.1,
+        "hits": [
+          {
+            "x": 3607.419013627906,
+            "z": -369.3668944085162,
+            "y": 136.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3608.166328015548,
+            "z": -369.5940681834878,
+            "y": 136.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": -1.65,
+        "h": 4.6,
+        "hits": [
+          {
+            "x": 3607.4190818889642,
+            "z": -369.36691515898275,
+            "y": 138.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3608.1663973426607,
+            "z": -369.59408925802103,
+            "y": 138.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": -1.65,
+        "h": 6.55,
+        "hits": [
+          {
+            "x": 3607.4191376500735,
+            "z": -369.36693210962886,
+            "y": 140.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3608.1664534771003,
+            "z": -369.59410632215463,
+            "y": 140.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 1.65,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3608.38325079315,
+            "z": -366.21805573535755,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3609.130564981997,
+            "z": -366.4452294498981,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 1.65,
+        "h": 2.1,
+        "hits": [
+          {
+            "x": 3608.38325079315,
+            "z": -366.21805573535755,
+            "y": 136.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3609.130564981997,
+            "z": -366.4452294498981,
+            "y": 136.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 1.65,
+        "h": 4.6,
+        "hits": [
+          {
+            "x": 3608.3833541395875,
+            "z": -366.21808715131937,
+            "y": 138.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3609.1306683284247,
+            "z": -366.44526086585705,
+            "y": 138.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 1.65,
+        "h": 6.55,
+        "hits": [
+          {
+            "x": 3608.3833891253666,
+            "z": -366.2180977865375,
+            "y": 140.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3609.130703314204,
+            "z": -366.4452715010752,
+            "y": 140.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 3.1,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3608.8070063149803,
+            "z": -364.8344980740581,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3609.5543205038175,
+            "z": -365.06167178859573,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 3.1,
+        "h": 2.1,
+        "hits": [
+          {
+            "x": 3608.8070296388332,
+            "z": -364.8345051642035,
+            "y": 136.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3609.5543438276704,
+            "z": -365.0616788787412,
+            "y": 136.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 3.1,
+        "h": 4.6,
+        "hits": [
+          {
+            "x": 3608.8069801623765,
+            "z": -364.8344901240094,
+            "y": 138.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3609.5542943513888,
+            "z": -365.06166383860034,
+            "y": 138.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 3.1,
+        "h": 6.55,
+        "hits": [
+          {
+            "x": 3608.806949230182,
+            "z": -364.83448072102794,
+            "y": 140.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3609.554263419025,
+            "z": -365.06165443556733,
+            "y": 140.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 4.4,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3609.1868279603073,
+            "z": -363.59403755074044,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3609.9341421491504,
+            "z": -363.8212112652798,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 4.4,
+        "h": 2.1,
+        "hits": [
+          {
+            "x": 3609.1868279603073,
+            "z": -363.59403755074044,
+            "y": 136.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3609.9341421491504,
+            "z": -363.8212112652798,
+            "y": 136.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 4.4,
+        "h": 4.6,
+        "hits": [
+          {
+            "x": 3609.1868279603073,
+            "z": -363.59403755074044,
+            "y": 138.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3609.9341421491504,
+            "z": -363.8212112652798,
+            "y": 138.90499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 4.4,
+        "h": 6.55,
+        "hits": [
+          {
+            "x": 3609.1868279603073,
+            "z": -363.59403755074044,
+            "y": 140.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3609.9341421491504,
+            "z": -363.8212112652798,
+            "y": 140.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      }
+    ],
+    "outside": [
+      {
+        "u": -5.22,
+        "h": 0.55,
+        "hits": [
+          {
+            "x": 3605.6110069993206,
+            "z": -372.5408526570916,
+            "y": 134.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3606.3230593668795,
+            "z": -372.75730724031763,
+            "y": 134.855,
+            "face": "",
+            "instance": 462
+          },
+          {
+            "x": 3607.0143063729997,
+            "z": -372.96743726646866,
+            "y": 134.855,
+            "face": "",
+            "instance": 461
+          },
+          {
+            "x": 3607.1418777762988,
+            "z": -373.00621730034084,
+            "y": 134.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": -5.22,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3605.6110069993206,
+            "z": -372.5408526570916,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3606.3230593668795,
+            "z": -372.75730724031763,
+            "y": 135.105,
+            "face": "",
+            "instance": 462
+          },
+          {
+            "x": 3607.0143063729997,
+            "z": -372.96743726646866,
+            "y": 135.105,
+            "face": "",
+            "instance": 461
+          },
+          {
+            "x": 3607.1418777762988,
+            "z": -373.00621730034084,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": -5.22,
+        "h": 1.2,
+        "hits": [
+          {
+            "x": 3605.6110069993206,
+            "z": -372.5408526570916,
+            "y": 135.50499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3606.3230593668795,
+            "z": -372.75730724031763,
+            "y": 135.50499999999994,
+            "face": "",
+            "instance": 462
+          },
+          {
+            "x": 3607.0143063729997,
+            "z": -372.96743726646866,
+            "y": 135.50499999999997,
+            "face": "",
+            "instance": 461
+          },
+          {
+            "x": 3607.1418777762988,
+            "z": -373.00621730034084,
+            "y": 135.50499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 5.6,
+        "h": 0.55,
+        "hits": [
+          {
+            "x": 3608.7728557069904,
+            "z": -362.2165757307997,
+            "y": 134.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3610.3036159110297,
+            "z": -362.68190676132525,
+            "y": 134.855,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 5.6,
+        "h": 0.8,
+        "hits": [
+          {
+            "x": 3608.7728557069904,
+            "z": -362.2165757307997,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3610.3036159110297,
+            "z": -362.68190676132525,
+            "y": 135.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "u": 5.6,
+        "h": 1.2,
+        "hits": [
+          {
+            "x": 3608.7728557069904,
+            "z": -362.2165757307997,
+            "y": 135.50499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3610.3036159110297,
+            "z": -362.68190676132525,
+            "y": 135.50499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      }
+    ],
+    "diagnostic": [
+      {
+        "y": 135.1,
+        "hits": []
+      },
+      {
+        "y": 136.405,
+        "hits": []
+      },
+      {
+        "y": 138.105,
+        "hits": []
+      },
+      {
+        "y": 140.905,
+        "hits": [
+          {
+            "point": [
+              3607.8986301735076,
+              140.905,
+              -367.8008490020592
+            ],
+            "face": "Puerta de Almenara · pantalla de reserva"
+          }
+        ]
+      },
+      {
+        "y": 142.305,
+        "hits": [
+          {
+            "point": [
+              3607.8986919404106,
+              142.305,
+              -367.8008658211019
+            ],
+            "face": "Puerta de Almenara · pantalla de reserva"
+          }
+        ]
+      }
+    ],
+    "east": [
+      {
+        "h": 0.85,
+        "hits": []
+      },
+      {
+        "h": 1.2,
+        "hits": []
+      },
+      {
+        "h": 2.1,
+        "hits": []
+      },
+      {
+        "h": 3.3,
+        "hits": []
+      },
+      {
+        "h": 3.8,
+        "hits": [
+          {
+            "x": 3613.9980489626196,
+            "z": -369.7710197894032,
+            "y": 138.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3613.365721391567,
+            "z": -369.57880049895454,
+            "y": 138.105,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "h": 4,
+        "hits": [
+          {
+            "x": 3613.9979560793763,
+            "z": -369.7709915541152,
+            "y": 138.30499999999998,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3613.36562964913,
+            "z": -369.57877261045644,
+            "y": 138.30499999999998,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "h": 4.4,
+        "hits": [
+          {
+            "x": 3613.9979753518523,
+            "z": -369.77099741269524,
+            "y": 138.70499999999998,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3613.365650707639,
+            "z": -369.5787790119671,
+            "y": 138.70499999999998,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      },
+      {
+        "h": 5.1,
+        "hits": [
+          {
+            "x": 3613.9980090786853,
+            "z": -369.7710076652102,
+            "y": 139.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          },
+          {
+            "x": 3613.3656875600295,
+            "z": -369.5787902146107,
+            "y": 139.40499999999997,
+            "face": "Puerta de Almenara · pantalla de reserva",
+            "instance": null
+          }
+        ]
+      }
+    ],
+    "through": [
+      {
+        "h": 0.9,
+        "hits": []
+      },
+      {
+        "h": 1.4,
+        "hits": []
+      },
+      {
+        "h": 2.4,
+        "hits": []
+      },
+      {
+        "h": 2.9,
+        "hits": []
+      }
+    ],
+    "roofProbe": [
+      {
+        "v": -1.6,
+        "hit": 139.96499633789062
+      },
+      {
+        "v": -3.5,
+        "hit": 139.96499633789062
+      },
+      {
+        "v": -5.2,
+        "hit": 139.96499633789062
+      }
+    ],
+    "facadeRows": [
+      {
+        "id": "cat-3555856YJ3935N_part1-0",
+        "status": [
+          false,
+          false
+        ],
+        "bounds": [
+          3544.2,
+          -314.6,
+          3567.2,
+          -294
+        ]
+      },
+      {
+        "id": "osm-1419384279",
+        "status": [
+          false,
+          false
+        ],
+        "bounds": [
+          3723.8,
+          -450.6,
+          3726.8,
+          -447.2
+        ]
+      },
+      {
+        "id": "osm-733215255",
+        "status": [
+          true,
+          false
+        ],
+        "bounds": [
+          3606.3,
+          -374.9,
+          3615.5,
+          -361.4
+        ]
+      },
+      {
+        "id": "osm-733215260",
+        "status": [
+          false,
+          false
+        ],
+        "bounds": [
+          3632.5,
+          -357.5,
+          3649.8,
+          -344.8
+        ]
+      }
+    ],
+    "other": {
+      "pantalan": "71b6bf3363f2b785cbea7d26f32c07b567d5109015c34288cf8f48f754ab01e5",
+      "horno": "b293c964f159466755ebf65bab9cbeabea263b7a218904e291fdc8a66a8a4508",
+      "grau-vell": "fa80598444f41ec693f374cd5651781f9a2aedf34a779724922e4fae6cac5d8f",
+      "berenguer": "31aead81f5737baf0b4128cf4e9e3488f1d3bdfc665a081400460db13561315a",
+      "theatre": "e0f98167d68fda3816c7626a668e3e20b27f2ec2567abf97e21b2a6a48f91915",
+      "sangre": "417fdd724e77b380b5a9d8c947a90aac6a65f9888901a9dbc9ef9906fb445107"
+    },
+    "eastCamera": [
+      {
+        "v": -26,
+        "x": 3632.812018184401,
+        "z": -375.3650577736162,
+        "ground": 138.18939208215698
+      },
+      {
+        "v": -33,
+        "x": 3639.518770836698,
+        "z": -377.4038226402086,
+        "ground": 138.84705109746298
+      },
+      {
+        "v": -40,
+        "x": 3646.2255234889944,
+        "z": -379.4425875068011,
+        "ground": 139.48445782109863
+      }
+    ],
+    "orderedRemainingMatrixHash": "06f813aed43ffea5715076b2a7646f8efbf829864ec895aa5e38ef5d670cf15d"
+  }
+}

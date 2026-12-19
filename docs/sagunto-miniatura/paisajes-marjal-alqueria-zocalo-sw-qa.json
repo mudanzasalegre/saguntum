@@ -1,0 +1,245 @@
+{
+  "base": "bdf5b8c41a19f567a4c365f22f4a5f146d8062b8",
+  "scope": "marjal-moros/ceacv · pared SW",
+  "label": "WebKit con WebGL2; no Safari físico ni WebGPU",
+  "browserChecks": [
+    {
+      "visor": "atlas",
+      "angle": "frontal",
+      "copy": "Marjal dels Moros → CEACV",
+      "keepsFacadeAliasVisualOnly": true,
+      "sameNavigation": true,
+      "pose": {
+        "target": [
+          4602.681469962248,
+          4.76,
+          4478.212331340344
+        ],
+        "eye": [
+          4598.883689615232,
+          5.22,
+          4482.395555507875
+        ]
+      },
+      "verifiedPhotos": [
+        "alqueria-patio-icv-2025.webp",
+        "alqueria-lectura-planta.webp"
+      ],
+      "externalLinkUnchanged": true,
+      "roi": [
+        146,
+        379,
+        812,
+        446
+      ],
+      "strongPixelsMaxChannelDiffGreaterThan12": 22804,
+      "strongOutsideRoiPadded10px": 0,
+      "sampleRegions": {
+        "portal": {
+          "strong": 0,
+          "area": 19500
+        },
+        "pavement": {
+          "strong": 0,
+          "area": 28489
+        },
+        "trimLeft": {
+          "strong": 6831,
+          "area": 6831
+        },
+        "trimRight": {
+          "strong": 9990,
+          "area": 9990
+        }
+      },
+      "webErrors": {
+        "errors": 0,
+        "badHttp": 0,
+        "external": 0
+      }
+    },
+    {
+      "visor": "atlas",
+      "angle": "oblicua",
+      "copy": "Marjal dels Moros → CEACV",
+      "keepsFacadeAliasVisualOnly": true,
+      "sameNavigation": true,
+      "pose": {
+        "target": [
+          4602.681469962248,
+          4.76,
+          4478.212331340344
+        ],
+        "eye": [
+          4597.0292944630455,
+          5.55,
+          4480.644493367474
+        ]
+      },
+      "verifiedPhotos": [
+        "alqueria-patio-icv-2025.webp",
+        "alqueria-lectura-planta.webp"
+      ],
+      "externalLinkUnchanged": true,
+      "roi": [
+        158,
+        355,
+        724,
+        471
+      ],
+      "strongPixelsMaxChannelDiffGreaterThan12": 19205,
+      "strongOutsideRoiPadded10px": 35,
+      "sampleRegions": {
+        "portal": {
+          "strong": 0,
+          "area": 14005
+        },
+        "pavement": {
+          "strong": 0,
+          "area": 25555
+        },
+        "trimLeft": {
+          "strong": 3570,
+          "area": 3570
+        },
+        "trimRight": {
+          "strong": 9774,
+          "area": 9774
+        }
+      },
+      "webErrors": {
+        "errors": 0,
+        "badHttp": 0,
+        "external": 0
+      }
+    },
+    {
+      "visor": "sim",
+      "angle": "frontal",
+      "copy": "Marjal dels Moros → CEACV",
+      "keepsFacadeAliasVisualOnly": true,
+      "sameNavigation": true,
+      "pose": {
+        "target": [
+          4602.681469962248,
+          4.76,
+          4478.212331340344
+        ],
+        "eye": [
+          4598.883689615232,
+          5.22,
+          4482.395555507875
+        ]
+      },
+      "verifiedPhotos": [
+        "alqueria-patio-icv-2025.webp",
+        "alqueria-lectura-planta.webp"
+      ],
+      "externalLinkUnchanged": true,
+      "roi": [
+        146,
+        379,
+        812,
+        446
+      ],
+      "strongPixelsMaxChannelDiffGreaterThan12": 22848,
+      "strongOutsideRoiPadded10px": 0,
+      "sampleRegions": {
+        "portal": {
+          "strong": 0,
+          "area": 19500
+        },
+        "pavement": {
+          "strong": 0,
+          "area": 28489
+        },
+        "trimLeft": {
+          "strong": 6831,
+          "area": 6831
+        },
+        "trimRight": {
+          "strong": 9990,
+          "area": 9990
+        }
+      },
+      "webErrors": {
+        "errors": 0,
+        "badHttp": 0,
+        "external": 0
+      }
+    },
+    {
+      "visor": "sim",
+      "angle": "oblicua",
+      "copy": "Marjal dels Moros → CEACV",
+      "keepsFacadeAliasVisualOnly": true,
+      "sameNavigation": true,
+      "pose": {
+        "target": [
+          4602.681469962248,
+          4.76,
+          4478.212331340344
+        ],
+        "eye": [
+          4597.0292944630455,
+          5.55,
+          4480.644493367474
+        ]
+      },
+      "verifiedPhotos": [
+        "alqueria-patio-icv-2025.webp",
+        "alqueria-lectura-planta.webp"
+      ],
+      "externalLinkUnchanged": true,
+      "roi": [
+        158,
+        355,
+        724,
+        471
+      ],
+      "strongPixelsMaxChannelDiffGreaterThan12": 19340,
+      "strongOutsideRoiPadded10px": 30,
+      "sampleRegions": {
+        "portal": {
+          "strong": 0,
+          "area": 14005
+        },
+        "pavement": {
+          "strong": 0,
+          "area": 25555
+        },
+        "trimLeft": {
+          "strong": 3570,
+          "area": 3570
+        },
+        "trimRight": {
+          "strong": 9774,
+          "area": 9774
+        }
+      },
+      "webErrors": {
+        "errors": 0,
+        "badHttp": 0,
+        "external": 0
+      }
+    }
+  ],
+  "cpu": {
+    "part": "Alqueria dels Frares · contacto frente SW",
+    "triangles": 38,
+    "visibleTests": 18,
+    "heightAboveGradeM": 0.42,
+    "depthM": 0.042,
+    "rangeAlongM": [
+      0,
+      1.0300000000000002,
+      3.01,
+      4.57
+    ],
+    "noThreshold": true,
+    "roadAndBarriers": true,
+    "nativoYworker": "5c43d6c780d904bd1b39f91d7278141524b9ad56f292e4f48fb0c1e2a0027b20"
+  },
+  "physicalSafari": false,
+  "composite": "paisajes-marjal-alqueria-zocalo-sw-visores.webp"
+}

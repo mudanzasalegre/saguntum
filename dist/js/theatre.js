@@ -36,6 +36,7 @@ import * as THREE from '../assets/vendor/three.core.js';
 import {rearEndRecesses,appendRearEndRecessBacks} from './theatre-rear-end-recesses.js';
 import {appendTheatreEnvirons,theatreEnvironsRoadIds,theatreWestPassageDesign} from './theatre-environs.js';
 import {appendWestRearPlatform} from './theatre-west-rear-platform.js';
+import {STAGE_WINGS,appendScenicWingTop,scenicWingOutline,theatreScreenGround} from './theatre-scenic-wings.js';
 
 // Architectural reading of the conserved / rehabilitated theatre. Metric
 // proportions: Hernández et al., CAR 2 (1993); current shell: Grassi / Portaceli
@@ -790,38 +791,69 @@ function appendStageEastGrilles(b,key,sideX,z){
  }
  return {members:members.length,side:'east-inner-return',existingOpenings:true,lowerPassageUnchanged:true};
 }
- // Lateral scenic masses are full-height volumes. Their slight asymmetry and
- // stepped contacts follow the registered plan; their openings are physical.
- for(const spec of[{x:-29.2,z:-15.65,w:13.7,d:17.2},{x:29.1,z:-15.15,w:13.3,d:15.8}]){
-  const{x,z,w,d}=spec,k=K('basilicas','contemporary','brick'),sign=Math.sign(x);
-  perforatedWall(b,k,{x,z:z+d/2,y0:1.2,y1:crownBase,width:w,depth:.85,openings:[{x:-sign*3.0,width:2.1,bottom:1.2,height:3.7},{x:-sign*3.0,width:1.5,bottom:10.7,height:1.65},{x:-sign*3.0,width:.9,bottom:16.4,height:.95}]});
-  crownCap(k,{x,z:z+d/2,width:w,depth:.85});
-  perforatedWall(b,k,{x,z:z-d/2,y0:1.2,y1:crownBase,width:w,depth:.85,openings:[{x:0,width:1.1,bottom:10.6,height:1.7}]});
-  crownCap(k,{x,z:z-d/2,width:w,depth:.85});
-  const eastSlot=sign>0?theatreEastScenicSlot(x,z,w,d):null,westSlot=sign<0?theatreWestScenicSlot(x,z,w,d):null;
-  for(const side of[-1,1]){
-   const sideX=x+side*(w/2-.42);
-   if(westSlot&&side<0){appendWestScenicTubes(b,K('basilicas','contemporary','metal'),westSlot);qa.rehabilitation.westScenicWalkway=appendWestScenicSlot(THREE,b,{slot:westSlot,key:k,metal:K('basilicas','contemporary','metal'),soffit:K('basilicas','contemporary','concrete'),y0:1.2,y1:crownBase,wall:part=>perforatedWall(b,k,part),cap:(x,z,width,depth)=>crownCap(k,{x,z,width,depth})});continue;}
-   if(eastSlot&&side>0){qa.rehabilitation.eastScenicSlot=appendEastScenicSlot(THREE,b,{slot:eastSlot,key:k,metal:K('basilicas','contemporary','metal'),deck:K('basilicas','contemporary','concrete'),stone:K('basilicas','mixed','masonry'),y0:1.2,y1:crownBase,wall:part=>perforatedWall(b,k,part),cap:(x,z,width,depth)=>crownCap(k,{x,z,width,depth})});continue;}
-   perforatedWall(b,k,{x:sideX,z,y0:1.2,y1:crownBase,width:d,depth:.85,yaw:PI/2,openings:side===-sign?(sign>0?stageEastInnerOpenings():westStageOpenings()):[{x:-d*.22,width:.85,bottom:9.8,height:1.2},{x:d*.2,width:.75,bottom:15.8,height:.85}]});
-   crownCap(k,{x:sideX,z,width:.85,depth:d});
-   if(sign>0&&side<0){finishEastGrilleHead(b,k,K('basilicas','contemporary','displayAshlar'),{sideX,z,opening:stageEastInnerOpenings()[2]});qa.rehabilitation.eastWingGrilles=appendStageEastGrilles(b,K('basilicas','contemporary','metal'),sideX,z);qa.rehabilitation.eastInnerHighOpening={...stageEastInnerOpenings().at(-1),section:'A–A',outerWallUnchanged:true};}
-    if(sign<0&&side>0)qa.rehabilitation.westWingReturn=appendWestStageReturn(b,{metal:K('basilicas','contemporary','metal'),concrete:K('basilicas','contemporary','concrete')},sideX,z);
+ // The upper scene wings are not the outlines of the low terraces. Rebuild
+ // the two fronts separately, retaining the already recognised galleries,
+ // inner openings and low podiums, without asserting an internal stair route.
+ for(const wing of [STAGE_WINGS.west,STAGE_WINGS.east]){
+  const {sign,inner,outer,front,back,innerOpeningsAxis,base:low}=wing;
+  const x=(inner+outer)/2,w=Math.abs(inner-outer),z=(front+back)/2,d=front-back;
+  const k=K('basilicas','contemporary','brick'),modernFloor=K('basilicas','contemporary','limestone');
+  // The actual transverse screen sits towards the cavea, clear of the
+  // stairs already represented behind it. Cut and crown stay solid there.
+  const [sx0,sx1,sz0,sz1]=wing.screen;
+  // Continue the documented short elbow into the narrow front body.
+  // Sink only the visible wall into the visualised grade, not into a
+  // new terrain patch. The burial is not a surveyed build elevation.
+  const appendScreen=([a,bx,v,h])=>{
+   const X=(a+bx)/2,Z=(v+h)/2;
+   let y0=1.2;
+   for(const xx of[a,(a+bx)/2,bx])for(const zz of[v,h]){
+    const p=localWorld(xx,0,zz);y0=Math.min(y0,surfaceHeight(p.x,p.z,heightAt(p.x,p.z))-base-.65);
+   }
+   b.box(k,X,(y0+crownBase)/2,Z,bx-a,crownBase-y0,h-v);
+   crownCap(modernFloor,{x:X,z:Z,width:bx-a,depth:h-v});
+  };
+  appendScreen(wing.screen);appendScreen(wing.join);
+  // Preserve the model's low front mouth aligned to its original X
+  // with no collision waypoint or reconstruction behind the threshold.
+  perforatedWall(b,k,{x,z:front,y0:1.2,y1:crownBase,width:w,depth:.85,
+   openings:[{x:wing.frontDoorX-x,width:1.52,bottom:1.2,height:3.7}]});
+  crownCap(k,{x,z:front,width:w,depth:.85});
+  perforatedWall(b,k,{x,z:back,y0:1.2,y1:crownBase,width:w,depth:.85,openings:[]});
+  crownCap(k,{x,z:back,width:w,depth:.85});
+  const eastSlot=sign>0?theatreEastScenicSlot(x,z,w,d,wing):null,westSlot=sign<0?theatreWestScenicSlot(x,z,w,d,wing):null;
+  if(eastSlot){
+   appendEastScenicSlot(THREE,b,{slot:eastSlot,key:k,metal:K('basilicas','contemporary','metal'),deck:K('basilicas','contemporary','concrete'),stone:K('basilicas','mixed','masonry'),y0:1.2,y1:crownBase,wall:part=>perforatedWall(b,k,part),cap:(x,z,width,depth)=>crownCap(k,{x,z,width,depth})});
+   qa.rehabilitation.eastScenicSlot=eastSlot;
+  }else{
+   appendWestScenicTubes(b,K('basilicas','contemporary','metal'),westSlot);
+   qa.rehabilitation.westScenicWalkway=appendWestScenicSlot(THREE,b,{slot:westSlot,key:k,metal:K('basilicas','contemporary','metal'),soffit:K('basilicas','contemporary','concrete'),y0:1.2,y1:crownBase,wall:part=>perforatedWall(b,k,part),cap:(x,z,width,depth)=>crownCap(k,{x,z,width,depth})});
   }
-  const shape=(width,depth,draw)=>eastSlot?splitEastScenicHorizontal(eastSlot,x,z,width,depth,draw):westSlot?splitWestScenicHorizontal(westSlot,x,z,width,depth,draw):draw(x,z,width,depth);
-  for(const y of[1.2,8.3,13.7])shape(w-1.7,d-1.7,(X,Z,W,D)=>b.box(K('basilicas','contemporary','limestone'),X,y-.15,Z,W,.3,D));
-  // The end walls are centred on z +/- d/2: their inner faces are only .425
-  // inside, whereas the side-wall inner faces are .845 inside in X. Use those
-  // exact faces to close the roof edge, then subtract occupied crown caps.
-  shape(w-1.69,d-.85,(x,z,width,depth)=>crownCap(K('basilicas','contemporary','limestone'),{x,z,width,depth},19.9));
-   if(sign<0)appendWestRearPodium(THREE,b,{x,y:-3.175,z,w,h:8.45,d,masonry:K('basilicas','mixed','masonry'),finish:K('basilicas','mixed','westRearPodium')});
-   else b.box(K('basilicas','mixed','masonry'),x,-3.175,z,w,8.45,d);
-  b.box(K('basilicas','contemporary','limestone'),x-sign*3,1.05,z+d/2-.35,2.1,.3,1.1);
-  // Exterior steps join the aditus level to the side stage door.
-  appendStageSideTreads(b,K('basilicas','contemporary','limestone'),sign);
-   (qa.rehabilitation.stageStairCheeks??=[]).push(appendStageStairCheek(b,K('basilicas','contemporary','brick'),sign));
-  plan('basilicas',[[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'wall','contemporary');
+  const sideX=inner+sign*.42;
+  const openings=sign>0?stageEastInnerOpenings():westStageOpenings();
+  perforatedWall(b,k,{x:sideX,z,y0:1.2,y1:crownBase,width:d,depth:.85,yaw:PI/2,
+   openings:openings.map(o=>({...o,x:o.x+z-innerOpeningsAxis}))});
+  crownCap(k,{x:sideX,z,width:.85,depth:d});
+  if(sign>0){
+   finishEastGrilleHead(b,k,K('basilicas','contemporary','displayAshlar'),{sideX,z:innerOpeningsAxis,opening:openings[2]});
+   qa.rehabilitation.eastWingGrilles=appendStageEastGrilles(b,K('basilicas','contemporary','metal'),sideX,innerOpeningsAxis);
+   qa.rehabilitation.eastInnerHighOpening={...openings.at(-1),section:'A–A',outerWallUnchanged:false};
+  }else qa.rehabilitation.westWingReturn=appendWestStageReturn(b,{metal:K('basilicas','contemporary','metal'),concrete:K('basilicas','contemporary','concrete')},sideX,innerOpeningsAxis);
+
+  const shape=(width,depth,draw)=>eastSlot?splitEastScenicHorizontal(eastSlot,x,z,width,depth,draw):splitWestScenicHorizontal(westSlot,x,z,width,depth,draw);
+  for(const y of[1.2,8.3,13.7])shape(w-1.7,d-1.7,(X,Z,W,D)=>b.box(modernFloor,X,y-.15,Z,W,.3,D));
+  appendScenicWingTop(b,modernFloor,wing);
+  const [lx,lz,lw,ld]=low;
+  if(sign<0)appendWestRearPodium(THREE,b,{x:lx,y:-3.175,z:lz,w:lw,h:8.45,d:ld,masonry:K('basilicas','mixed','masonry'),finish:K('basilicas','mixed','westRearPodium')});
+  else b.box(K('basilicas','mixed','masonry'),lx,-3.175,lz,lw,8.45,ld);
+  b.box(modernFloor,lx-sign*3,1.05,lz+ld/2-.35,2.1,.3,1.1);
+  appendStageSideTreads(b,modernFloor,sign);
+  (qa.rehabilitation.stageStairCheeks??=[]).push(appendStageStairCheek(b,k,sign));
+  plan('basilicas',scenicWingOutline(wing),'wall','contemporary');
+  plan('basilicas-pantalla',[[sx0,sz0],[sx1,sz0],[sx1,sz1],[sx0,sz1]],'wall','contemporary');
  }
+ qa.rehabilitation.scenicWings={source:'ICV 2025, ICV LiDAR 2009/2015, planos Grassi/Portaceli +2.90–+16.40',
+  survey:false,physicalAccess:false,wings:STAGE_WINGS};
  // One mounted column beside the right scenic pier, confirmed by frontal photographs.
  const anastylosis=appendMountedStageColumn(b,K);
  // Four restrained groups of wall-mounted antiquarium pieces follow the
@@ -942,14 +974,14 @@ function appendStageEastGrilles(b,key,sideX,z){
  // band prevents 2.5 m terrain triangles from poking through the terraced shell.
  function surfaceHeight(x,z,raw){
   const p=toLocal(x,z),r=Math.hypot(p.x,p.z);
-  if(p.z>=-2.8&&p.z<2.8&&Math.abs(p.x)<38.4)return Math.min(raw,base-.40);
+  if(p.z>=-2.8&&p.z<2.8&&Math.abs(p.x)<38.4)return theatreScreenGround(p.x,p.z,raw,Math.min(raw,base-.40));
   if(p.z>=0&&r>24.3&&r<36.1&&vomAngles.some(a=>Math.abs(Math.atan2(p.z,p.x)-a)<2.2/r))return Math.min(raw,base+7.8);
   if(p.z>=0&&r>=33.5&&r<40)return Math.min(raw,base+13.1);
   if(p.z>=0&&r<40.0){
    const shell=r<11.3?-.45:r<18?Math.max(-.45,(r-11.15)*.49/.975-.6):r<25.65?4+(r-18)*.51/.8125:8.5+(r-25.65)*.53/.8722;
    return Math.min(raw,base+shell-1.7);
   }
-  if(p.z< -2.8&&p.z> -25.5&&Math.abs(p.x)<37.5)return Math.min(raw,base-7.4);
+  if(p.z< -2.8&&p.z> -25.5&&Math.abs(p.x)<37.5)return theatreScreenGround(p.x,p.z,raw,Math.min(raw,base-7.4));
   return environs.surfaceHeight(x,z,raw);
  }
  let selected=null,readingMode='materials',sectionOpen=false,ground=heightAt;

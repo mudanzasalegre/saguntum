@@ -1,0 +1,5 @@
+# Marjal dels Moros · mirar el refugio de l’Era desde la explanada
+
+La parada 7 miraba la trasera del refugio y no mostraba los peldaños ni el cartel. La [foto de agosto de 2025](https://s1.wklcdn.com/image_47/1435658/229074834/137253301.700x525.jpg) y la ortofoto del ICV permiten reconocer la cara junto a la explanada. Sólo se enlaza la foto. La cámara virtual ahora mira desde ese lado: en escritorio se ven escalera, cartel y laguna; en móvil hay menos entorno y la vegetación tapa parte de los peldaños inferiores, pero la interfaz normal deja visibles el refugio, el acceso representado y el cartel.
+
+[Antes y después en los tres modos](paisajes-marjal-era-encuadre-visores.webp). Se cambió sólo el ojo de la cámara de Atlas clásico y las dos relaciones de pantalla de Atlas progresivo y Simulador. El objetivo, el campo de visión, el terreno, el recorrido de ocho paradas y la colisión son los mismos. El encuadre es una órbita elevada; no prescribe un acceso físico. Nueve comprobaciones WebKit: antes y después en 3D con transición terminada, y entrada en plano en los tres modos. Sin prueba de un teléfono físico.

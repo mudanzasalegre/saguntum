@@ -1,0 +1,19 @@
+# Visita 15 · El escenario en uso antes de la reforma
+
+El tablero bajo representado en «Antes de la reforma» no pertenece a la época romana: se construyó en 1970 y permanecía antes de las obras de 1990. El [levantamiento de Almagro de 1977–78](https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content) y el [contraste del tablero y su apoyo](visita15-preobra-trasera-apoyo.md) informan la geometría. El festival documenta **cómo se usaba ese espacio**, no cómo medir su fachada.
+
+## Qué se puede comprobar en 1985
+
+- [Programa y ficha de Sagunt a Escena de 1985, Centre de Documentació Escènica del IVC](https://documentacionescenica.com/peripecia/consultas/edicion-festival/edicion_festival_709/1985): sitúan en el Teatro Romano *Fiestaristófanes* (2–5 de agosto) y *La casa de Bernarda Alba* (9–10 de agosto).
+- En la [crónica de la apertura, publicada el 4 de agosto](https://elpais.com/diario/1985/08/04/cultura/491954402_850215.html), Fulvia Nicolas describe un montaje de Javier Mariscal con muy poco decorado. La [ficha de la producción](https://documentacionescenica.com/peripecia/consultas/espectaculo/espectaculo_8780/fiestaristofanes) acredita las fotos a Josep Seguí, pero no identifica Sagunto como lugar de cada toma. Las fotografías del montaje no son alzados del recinto.
+- En la [crónica de *La casa de Bernarda Alba*, publicada el 13 de agosto](https://elpais.com/diario/1985/08/13/cultura/492732008_850215.html), la misma autora distingue las paredes de la escenografía de Andrea d’Odorico de las gradas de piedra donde se sentaba el público. Describe visibilidad lateral limitada durante la función. Eso no fija el ancho del escenario, la pendiente del graderío ni el aforo oficial.
+
+## Por qué no se añade una columna ni se altera la ladera
+
+Se revisaron las 33 miniaturas públicas de siete fichas del IVC, entre ellas [*Fiestaristófanes*](https://documentacionescenica.com/peripecia/consultas/espectaculo/espectaculo_8780/fiestaristofanes), [*La Nit*](https://documentacionescenica.com/peripecia/consultas/espectaculo/espectaculo_3385/la-nit), [*La rueda de fuego*](https://documentacionescenica.com/peripecia/consultas/espectaculo/espectaculo_5797/la-rueda-de-fuego) y [*Catón*](https://documentacionescenica.com/peripecia/consultas/espectaculo/espectaculo_9005/caton-un-republicano-contra-cesar). En los encuadres abiertos se distinguen decorados o un fondo insuficiente para geolocalizar la cámara. En la [foto 02 de *La rueda de fuego*](https://documentacionescenica.com/banco/general/la_rueda_de_fuego_02.jpg) se ven dos basas sobre un alto zócalo. La [crónica del 8 de julio de 1989](https://elpais.com/diario/1989/07/08/cultura/615852003_850215.html) confirma la función del mismo montaje en Mérida; su [frente columnado documentado por el Consorcio](https://www.consorciomerida.org/conjunto/monumentos/teatro) es compatible con el fondo. El archivo sitúa también una función en Sagunto, pero no adjudica lugar a ese JPEG. Se descarta como prueba de fábrica saguntina, sin adjudicar de forma definitiva la foto.
+
+[Vía de comprobación pendiente: edición de 1989, IVC](https://documentacionescenica.com/peripecia/consultas/edicion-festival/edicion_festival_700/1989). El catálogo da la signatura **F5** a seis fotos en blanco y negro de la presentación y las lista para consulta en sala. No se han visto esas seis fotos ni se presupone que muestren el Teatro. Serían útiles si un original indica fecha y lugar y muestra el borde del tablero o su encuentro con la ladera junto a dos controles localizables de Almagro.
+
+Las crónicas de 1985 pueden consultarse en la fototeca histórica de **Proscaenium**. Se enlazan las fuentes, no se incorporan copias. No se cambia el modelo actual ni el anterior a la reforma, el terreno, el recorrido, las cotas ni los controles de época.
+
+[QA de galería, plano y épocas](visita15-teatro-festival-antes-reforma-qa.json).

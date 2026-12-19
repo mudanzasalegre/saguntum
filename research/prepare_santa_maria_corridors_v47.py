@@ -59,7 +59,11 @@ for road, line in zip(roads, lines):
 search_envelope = unary_union(search_parts)
 blockers = [polygon(b) for b in cartography['buildings']]
 blockers += [polygon(s) for s in landmarks['sites'] if s['id'] in {'santa-maria', 'berenguer', 'diana'}]
-blockers += [box(19.58, -8.23, 23.79, 10.58)]
+# Only shorten the eastern edge of the paving exclusion. 10.399 m nearly
+# meets the first modelled riser (10.4 m + half the 0.015 m box overlap).
+# The photo-confirmed contact is continuous; neither the stair footprint
+# in the architectural scene nor ground elevations are moved.
+blockers += [box(19.58, -8.23, 23.79, 10.399)]
 obstacles = unary_union([p for p in blockers if not p.is_empty and p.intersects(search_envelope)])
 owned_surfaces = unary_union([polygon(p, holes=True) for p in [*plaza['surfaces'], *context['surfaces']]])
 envelope = search_envelope.difference(obstacles).difference(owned_surfaces)

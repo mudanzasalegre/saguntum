@@ -4,10 +4,10 @@
 // not elevations, use, or a georeferenced survey of their clearances.
 import {refineEastBandFace} from './theatre-east-band-finish.js';
 
-export function theatreEastScenicSlot(x,z,w,d){
- const outer=x+w/2,fa=outer-.42,back=outer-1.64;
+export function theatreEastScenicSlot(x,z,w,d,wing){
+ const outer=x+w/2,fa=outer-.42,back=outer-(wing?.slotDepth??1.64);
  return {
-  outer,fa,back,left:z+d/2-d*.368,right:z+d/2-d*.569,ends:[z-d/2,z+d/2],
+  outer,fa,back,left:wing?.slotFront??z+d/2-d*.368,right:wing?.slotBack??z+d/2-d*.569,ends:[z-d/2,z+d/2],
   levels:[8.3,13.7],widthSetting:'alzado relativo',recessDepthMeasured:false,physicalAccess:false
  };
 }

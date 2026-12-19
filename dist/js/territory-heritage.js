@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {loadHeritageCatalog} from './territory-heritage-catalog.js';
+import {documentData,loadHeritageCatalog} from './territory-heritage-catalog.js';
 import {buildHeritageModel,inRing,maskRing,modelId,normalizeBuildingId,overlapsRegisteredFootprint,releaseModel,warmHeritageModel} from './territory-heritage-models.js';
 import {overviewModels} from './territory-heritage-overview.js';
 import {heritageWorker} from './territory-heritage-loader.js';
@@ -8,12 +8,20 @@ import {heightOnPavement} from './territory-heritage-paving.js';
 import {atlasRoadMasks,maxLocalHeritage} from './territory-heritage-roadmask.js';
 import {bindHeritageVisit} from './territory-heritage-visit.js';
 import {sectionWindow} from './territory-heritage-section.js';
+import {ceacvVisualClaim} from './territory-marjal-ceacv-claim.js';
+import {eraVisualClaim} from './territory-marjal-era-claim.js';
 import {updateSantaMariaSectionPresentation} from './santa-maria-section-control.js';
 import {heritageWindow} from './territory-stream-policy.js';
 import {sampleHeritageBarriers} from './territory-collision-heritage.js';
 import {reliefDelta} from './territory-heritage-relief.js';
 import {heritageLights} from './territory-heritage-lights.js';
 
+// Glorieta includes the same Consistorial exterior in its context. Choose
+// exactly one resident exterior without widening the mobile model window.
+export function syncTownHallRepresentations(silhouette,context,native){
+ if(context)context.visible=!native;
+ if(silhouette)silhouette.visible=!native&&!context;
+}
 export async function createHeritage({scene,renderer,heightAt,project,grids,mobile=false,onChange=()=>{},onError=console.warn}){
  const inventory=await loadHeritageCatalog(project);
  const {places}=inventory,byId=new Map(places.map(p=>[p.id,p]));
@@ -56,12 +64,13 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
  const prefetched=new Map(),warmed=new Map();let warming=0;
  let lastAltitude=0,lastQuality=0,focusX=0,focusZ=0;
  let status={requested:[],loaded:[],loading:false,failures:{},lastPreparation:null,theatreEra:'current',theatreTerrain:null};
+ Object.defineProperty(status,'silhouettes',{enumerable:true,get:()=>[...low].filter(([,mesh])=>root.visible&&mesh.visible&&mesh.userData.visualClaimIds).map(([id])=>id)});
  function warm(id,now){
   prefetched.set(id,now+45000);warming++;
   void warmHeritageModel(id,inventory.records).then(ready=>{if(ready)warmed.set(id,performance.now()+45000);})
    .catch(()=>prefetched.delete(id)).finally(()=>warming--);
  }
- const claimIds=new Set(),claimGrid=new Map(),registeredGrid=new Map(),propGrid=new Map(),greenGrid=new Map(),cell=64;
+ const claimIds=new Set(),visualClaimIds=new Set(),claimGrid=new Map(),registeredGrid=new Map(),propGrid=new Map(),greenGrid=new Map(),cell=64;
  const roadMasks=atlasRoadMasks();
  const excavation=sectionWindow();
  function historicalDeckAt(x,z){
@@ -126,9 +135,20 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   status.lights=enabled.length;
  }
  function indexClaims(){
-  claimGrid.clear();registeredGrid.clear();claimIds.clear();propGrid.clear();greenGrid.clear();
+  claimGrid.clear();registeredGrid.clear();claimIds.clear();visualClaimIds.clear();propGrid.clear();greenGrid.clear();
   const claims=[...loaded.values()].flatMap(m=>m.claims);
-  for(const [id,mesh] of low)if(!loaded.has(id))claims.push({ids:[],rings:mesh.userData.claims});
+  const marjal=loaded.get('marjal-moros')?.group;
+  const ceacv=ceacvVisualClaim(marjal),era=eraVisualClaim(marjal);
+  if(ceacv)visualClaimIds.add(normalizeBuildingId(ceacv));
+  if(era)visualClaimIds.add(normalizeBuildingId(era));
+  for(const [id,mesh] of low)if(!loaded.has(id)){
+   const visual=mesh.userData.visualClaimIds;
+   if(visual)for(const source of visual)visualClaimIds.add(normalizeBuildingId(source));
+   else {
+    claims.push({ids:[],rings:mesh.userData.claims});
+    for(const source of mesh.userData.legacyVisualClaimIds||[])visualClaimIds.add(normalizeBuildingId(source));
+   }
+  }
   for(const claim of claims){
    for(const id of claim.ids)claimIds.add(id);
    for(const ring of claim.rings||[]){
@@ -150,7 +170,7 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
   activeBarriers=null;
   syncTheatreVisibility();
   const townHallContext=loaded.get('glorieta')?.townHallContext;
-  if(townHallContext)townHallContext.visible=!loaded.has('ayuntamiento');
+  syncTownHallRepresentations(low.get('ayuntamiento'),townHallContext,loaded.has('ayuntamiento'));
   excavation.set(theatreEarlierMode()?theatreEarlier.ground.contextCut:status.visit?.contextCut);
   for(const [id,item] of loaded)item.sectionOccluder.value=requestedStop?.model===id?0:1;
   indexClaims();
@@ -202,6 +222,17 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
      if(!item)continue;
      if(!needed()){item.disposeVisit?.();releaseModel(item.group);continue;}
      dressHeritageSurfaces(item.group,atlasLighting);
+     if(id==='marjal-moros'){
+      // Marjal only. Retain the editorial water data, independent of the
+      // heritage constructor chosen by the streamer or the common sea mask.
+      try{
+       const [{createMarjalInlandPreview,attachMarjalInlandPreview},data,style]=await Promise.all([
+        import('./territory-marjal-water.js'),documentData('marjal-water'),documentData('marjal-water-pilot-style'),
+       ]);
+       if(!needed()){item.disposeVisit?.();releaseModel(item.group);continue;}
+       attachMarjalInlandPreview(item.group,createMarjalInlandPreview({data,style,project,heightAt}));
+      }catch(error){onError(new Error('Marjal · lámina de paisaje no disponible',{cause:error}));}
+     }
      item.sectionOccluder=excavation.model(item);
      item.group.updateWorldMatrix(true,true);item.lamps=[];
      if(id==='glorieta')item.townHallContext=item.group.getObjectByProperty('name','Ayuntamiento · fachada de contexto');
@@ -449,8 +480,9 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
    if(desired.some(missing))void schedule();
    return status.approach;
   },
-  isReplaced(sourceId,x,z,rings){
+  isReplaced(sourceId,x,z,rings,{visual=true}={}){
    if(!root.visible)return false;
+   if(visual&&visualClaimIds.has(normalizeBuildingId(sourceId)))return true;
    if(excavation.contains(x,z))return true;
    if(excavation.ring&&rings?.length&&overlapsRegisteredFootprint(rings,excavation.ring))return true;
    if(claimIds.has(normalizeBuildingId(sourceId)))return true;

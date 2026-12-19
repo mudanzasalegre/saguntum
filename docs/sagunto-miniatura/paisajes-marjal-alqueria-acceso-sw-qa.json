@@ -1,0 +1,373 @@
+{
+  "baseCommit": "fa0e17017dbcc81c636d9188c9bcb8e623dcffce",
+  "atlas-base": {
+    "backend": "WebGL 2",
+    "verifiedPhotos": [
+      "alqueria-patio-icv-2025.webp",
+      "alqueria-lectura-planta.webp"
+    ],
+    "stop": "ceacv",
+    "pose": {
+      "target": [
+        4599.573795075354,
+        8.4,
+        4475.390998765826
+      ],
+      "eye": [
+        4587.27001141025,
+        9.8,
+        4484.480383097139
+      ]
+    },
+    "evidence": {
+      "found": [],
+      "roi": null,
+      "claims": {
+        "aliases": [
+          [
+            "cat-002000100YJ39A_part1-0",
+            false,
+            false
+          ],
+          [
+            "cat-46222A07700147_part2-0",
+            false,
+            false
+          ],
+          [
+            "cat-46222A07700147_part1-0",
+            false,
+            false
+          ],
+          [
+            "cat-46222A07700147_part3-0",
+            false,
+            false
+          ],
+          [
+            "cat-002000100YJ39A_part2-0",
+            false,
+            false
+          ],
+          [
+            "cat-002000100YJ39A_part3-0",
+            false,
+            false
+          ]
+        ],
+        "tile": true,
+        "walk": [
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    "errors": [],
+    "badHttp": [],
+    "external": []
+  },
+  "atlas-candidato": {
+    "backend": "WebGL 2",
+    "verifiedPhotos": [
+      "alqueria-patio-icv-2025.webp",
+      "alqueria-lectura-planta.webp"
+    ],
+    "stop": "ceacv",
+    "pose": {
+      "target": [
+        4599.573795075354,
+        8.4,
+        4475.390998765826
+      ],
+      "eye": [
+        4587.27001141025,
+        9.8,
+        4484.480383097139
+      ]
+    },
+    "evidence": {
+      "found": [
+        [
+          "Alqueria dels Frares · acceso SW · stone",
+          24
+        ],
+        [
+          "Alqueria dels Frares · acceso SW · fastener",
+          126
+        ],
+        [
+          "Alqueria dels Frares · acceso SW · #a66e51",
+          600
+        ],
+        [
+          "Alqueria dels Frares · acceso SW · woodDark",
+          108
+        ],
+        [
+          "Alqueria dels Frares · acceso SW · marTile",
+          36
+        ],
+        [
+          "Alqueria dels Frares · acceso SW · #dccdb8",
+          12
+        ],
+        [
+          "Alqueria dels Frares · testero suroeste",
+          21
+        ]
+      ],
+      "roi": [
+        120,
+        -124,
+        781,
+        749
+      ],
+      "claims": {
+        "aliases": [
+          [
+            "cat-002000100YJ39A_part1-0",
+            true,
+            false
+          ],
+          [
+            "cat-46222A07700147_part2-0",
+            false,
+            false
+          ],
+          [
+            "cat-46222A07700147_part1-0",
+            false,
+            false
+          ],
+          [
+            "cat-46222A07700147_part3-0",
+            false,
+            false
+          ],
+          [
+            "cat-002000100YJ39A_part2-0",
+            false,
+            false
+          ],
+          [
+            "cat-002000100YJ39A_part3-0",
+            false,
+            false
+          ]
+        ],
+        "tile": true,
+        "walk": [
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    "errors": [],
+    "badHttp": [],
+    "external": []
+  },
+  "sim-base": {
+    "backend": "WebGL 2",
+    "verifiedPhotos": [
+      "alqueria-patio-icv-2025.webp",
+      "alqueria-lectura-planta.webp"
+    ],
+    "stop": "ceacv",
+    "pose": {
+      "target": [
+        4599.573795075354,
+        8.4,
+        4475.390998765826
+      ],
+      "eye": [
+        4587.27001141025,
+        9.8,
+        4484.480383097139
+      ]
+    },
+    "evidence": {
+      "found": [],
+      "roi": null,
+      "claims": {
+        "aliases": [
+          [
+            "cat-002000100YJ39A_part1-0",
+            false,
+            false
+          ],
+          [
+            "cat-46222A07700147_part2-0",
+            false,
+            false
+          ],
+          [
+            "cat-46222A07700147_part1-0",
+            false,
+            false
+          ],
+          [
+            "cat-46222A07700147_part3-0",
+            false,
+            false
+          ],
+          [
+            "cat-002000100YJ39A_part2-0",
+            false,
+            false
+          ],
+          [
+            "cat-002000100YJ39A_part3-0",
+            false,
+            false
+          ]
+        ],
+        "tile": true,
+        "walk": [
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    "errors": [],
+    "badHttp": [],
+    "external": []
+  },
+  "sim-candidato": {
+    "backend": "WebGL 2",
+    "verifiedPhotos": [
+      "alqueria-patio-icv-2025.webp",
+      "alqueria-lectura-planta.webp"
+    ],
+    "stop": "ceacv",
+    "pose": {
+      "target": [
+        4599.573795075354,
+        8.4,
+        4475.390998765826
+      ],
+      "eye": [
+        4587.27001141025,
+        9.8,
+        4484.480383097139
+      ]
+    },
+    "evidence": {
+      "found": [
+        [
+          "Alqueria dels Frares · acceso SW · stone",
+          24
+        ],
+        [
+          "Alqueria dels Frares · acceso SW · fastener",
+          126
+        ],
+        [
+          "Alqueria dels Frares · acceso SW · #a66e51",
+          600
+        ],
+        [
+          "Alqueria dels Frares · acceso SW · woodDark",
+          108
+        ],
+        [
+          "Alqueria dels Frares · acceso SW · marTile",
+          36
+        ],
+        [
+          "Alqueria dels Frares · acceso SW · #dccdb8",
+          12
+        ],
+        [
+          "Alqueria dels Frares · testero suroeste",
+          21
+        ]
+      ],
+      "roi": [
+        120,
+        -124,
+        781,
+        749
+      ],
+      "claims": {
+        "aliases": [
+          [
+            "cat-002000100YJ39A_part1-0",
+            true,
+            false
+          ],
+          [
+            "cat-46222A07700147_part2-0",
+            false,
+            false
+          ],
+          [
+            "cat-46222A07700147_part1-0",
+            false,
+            false
+          ],
+          [
+            "cat-46222A07700147_part3-0",
+            false,
+            false
+          ],
+          [
+            "cat-002000100YJ39A_part2-0",
+            false,
+            false
+          ],
+          [
+            "cat-002000100YJ39A_part3-0",
+            false,
+            false
+          ]
+        ],
+        "tile": true,
+        "walk": [
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    "errors": [],
+    "badHttp": [],
+    "external": []
+  },
+  "atlas-delta": {
+    "strong": 93312,
+    "insideEntryRoi": 93262,
+    "outsideEntryRoi": 50,
+    "box": [
+      120,
+      -124,
+      781,
+      749
+    ],
+    "bounds": [
+      125,
+      30,
+      960,
+      605
+    ]
+  },
+  "sim-delta": {
+    "strong": 93251,
+    "insideEntryRoi": 93217,
+    "outsideEntryRoi": 34,
+    "box": [
+      120,
+      -124,
+      781,
+      749
+    ],
+    "bounds": [
+      125,
+      30,
+      960,
+      606
+    ]
+  }
+}

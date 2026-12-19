@@ -1,0 +1,42 @@
+[
+  {
+    "view": "/index.html?vista=plano#horno/",
+    "id": "horno-skip",
+    "pass": true,
+    "archiveDomain": "aytosagunto.es",
+    "photos": 2,
+    "credit": true,
+    "insidePhotographLink": true,
+    "reachesEnvirons": true
+  },
+  {
+    "view": "/index.html?vista=plano&atlas3d=progresivo#horno/",
+    "id": "horno-skip",
+    "pass": true,
+    "archiveDomain": "aytosagunto.es",
+    "photos": 2,
+    "credit": true,
+    "insidePhotographLink": true,
+    "reachesEnvirons": true
+  },
+  {
+    "view": "/index.html?vista=plano#simulador/horno/",
+    "id": "horno-skip",
+    "pass": true,
+    "archiveDomain": "aytosagunto.es",
+    "photos": 2,
+    "credit": true,
+    "insidePhotographLink": true,
+    "reachesEnvirons": true
+  },
+  {
+    "view": "/index.html?vista=ligera#horno/",
+    "id": "horno-skip",
+    "pass": true,
+    "archiveDomain": "aytosagunto.es",
+    "photos": 2,
+    "credit": true,
+    "insidePhotographLink": true,
+    "reachesEnvirons": true
+  }
+]

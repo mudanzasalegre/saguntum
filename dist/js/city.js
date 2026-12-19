@@ -80,11 +80,11 @@ class SpatialGrid {
   get(x,z) { return this.cells.get(this.key(x,z))||[]; }
 }
 class FloatStream {
-  constructor(){this.chunks=[];this.length=0;}
+  constructor(chunkSize=65536){this.chunks=[];this.length=0;this.chunkSize=chunkSize;}
   push(...values){
     for(const value of values){
-      const slot=this.length%65536;
-      if(slot===0)this.chunks.push(new Float32Array(65536));
+      const slot=this.length%this.chunkSize;
+      if(slot===0)this.chunks.push(new Float32Array(this.chunkSize));
       this.chunks[this.chunks.length-1][slot]=value;this.length++;
     }
   }
@@ -95,7 +95,7 @@ class FloatStream {
   }
   clear(){this.chunks.length=0;this.length=0;}
 }
-function buffers() { return {p:new FloatStream(),c:new FloatStream(),uv:new FloatStream(),faces:[],indexCount:0}; }
+function buffers(size) { return {p:new FloatStream(size),c:new FloatStream(size),uv:new FloatStream(size),faces:[],indexCount:0}; }
 function tri(b,a,c,d,color,uvs) {
   // Geographic coordinates can collapse a tiny roof face at GPU precision.
   const p=a.map(Math.fround),q=c.map(Math.fround),r=d.map(Math.fround),u=q.map((v,i)=>v-p[i]),v=r.map((n,i)=>n-p[i]);
@@ -171,7 +171,7 @@ function contextFacadeTexture(){
  const texture=new THREE.CanvasTexture(c);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
 }
 
-export function createCity({data,project,heightAt,urban,saguntoFabric=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),exclusions=[],vegetationExclusions=[],inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580}) {
+export function createCity({data,project,heightAt,urban,saguntoFabric=null,terrainHeightAt=null,castlePhoneSlope=false,excludeBuildingIds=new Set(),exclusions=[],vegetationExclusions=[],inBounds=(x,z)=>Math.hypot(x,z)<1100,detailBounds={minX:-330,maxX:570,minZ:-160,maxZ:330},treeLimit=580,marjalEraReserve=false}) {
   const group=new THREE.Group();group.name=data.title||'Sagunto · cartografía urbana';
   const crop=data.bounds||{minX:-950,maxX:1100,minZ:-850,maxZ:1100};
   const detailAreas=Array.isArray(detailBounds)?detailBounds:[detailBounds];
@@ -236,6 +236,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const plantedLandscape=(x,z)=>plantedIndex.get(x,z).some(p=>inPoly(x,z,p));
   const buildingGrid=new SpatialGrid(),roadGrid=new SpatialGrid();
   const wallBuffer=buffers(),contextWallBuffer=buffers(),roofBuffer=buffers(),flatRoofBuffer=buffers(),windowBuffer=buffers(),trimBuffer=buffers();
+  const era=marjalEraReserve&&data.title==='Marjal dels Moros'?{walls:buffers(128),roof:buffers(128),trim:buffers(128)}:null;
   const brickWalls=buffers(),joinery=buffers(),surveyedFronts=buffers(),santaAnnaFronts=buffers(),cristReiFronts=buffers(),giletFronts=buffers(),sector21Fronts=buffers(),escolaSolar=buffers();
   const balconyLimit=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches?420:2400;
   const fabricStats={parts:0,years:0,streetEdges:0,sharedEdges:0,courtEdges:0,openings:0,portals:0,balconies:0,lidarRoofProfiles:0,interpretedPitches:0};
@@ -318,6 +319,9 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       if(shapedRoof){if(plane||part.profile)fabricStats.lidarRoofProfiles++;else fabricStats.interpretedPitches++;}
     }
     buildingGrid.add(box,{p},7);buildingCount++;
+    // Isolate only the current simple roof proxy; keep the outline in both physical indexes.
+    const eraLot=era&&String(b.id)==='1134646161'&&b.kind==='roof'&&rings.length===1&&p.length===4&&surface<22&&
+      textureFacade&&!part&&!gabled&&!shapedRoof&&localRoof===null&&documentedRoof===undefined&&b.roofColor&&!roofRed;
     for(const ring of rings){
      const ringSign=ring===p?sign:-Math.sign(area(ring));
      const faceQuad=saguntoFabric&&ringSign>0?outwardQuad:quad;
@@ -388,7 +392,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
         continue;
       }
       const [topA,topC]=plane?[plane.at([a.x,a.z]),plane.at([c.x,c.z])]:[roofY,roofY];
-      faceQuad(textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,topC,c.z],[a.x,topA,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(topC-base)/12,0,(topA-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
+      faceQuad(eraLot?era.walls:textureFacade?contextWallBuffer:wallBuffer,[a.x,bottomA,a.z],[c.x,bottomC,c.z],[c.x,topC,c.z],[a.x,topA,a.z],wallColor,textureFacade?[0,(bottomA-base)/12,l/12,(bottomC-base)/12,l/12,(topC-base)/12,0,(topA-base)/12]:[0,0,l/3,0,l/3,h/3,0,h/3]);
       if(drawnCrist||drawnGilet||drawnCasa)continue;
       // Small, deep window openings add scale without separate meshes.
       if(detailed(cx,cz)&&surface<3000&&l>4&&l<90&&h>=5) {
@@ -437,7 +441,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       tri(wallBuffer,[b.x,roofY,b.z],[c.x,roofY,c.z],rb,facade);
     } else {
 
-      const isTile=surface<900&&(b.roofColor?roofRed:rand()>.55), buffer=isTile?roofBuffer:flatRoofBuffer;
+      const isTile=surface<900&&(b.roofColor?roofRed:rand()>.55), buffer=eraLot?era.roof:isTile?roofBuffer:flatRoofBuffer;
       const rc=b.roofColor?roof:isTile?roof:facade.clone().multiplyScalar(.84+rand()*.10);
       const emitCover=([outline,...voids])=>{
         const triangles=THREE.ShapeUtils.triangulateShape(outline.map(v=>new THREE.Vector2(v.x,-v.z)),voids.map(r=>r.map(v=>new THREE.Vector2(v.x,-v.z)))),allPoints=[outline,...voids].flat();
@@ -451,7 +455,7 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
       else emitCover(rings);
       // A low stone parapet turns flat footprints into Mediterranean roof terraces.
       if(localRoof===null&&documentedRoof===undefined&&!isTile&&surface<1800)for(const ring of rings)for(let i=0;i<ring.length;i++){
-        const a=ring[i],b=ring[(i+1)%ring.length];quad(trimBuffer,[a.x,roofY,a.z],[b.x,roofY,b.z],[b.x,roofY+.4,b.z],[a.x,roofY+.4,a.z],facade.clone().multiplyScalar(1.03));
+        const a=ring[i],b=ring[(i+1)%ring.length];quad(eraLot?era.trim:trimBuffer,[a.x,roofY,a.z],[b.x,roofY,b.z],[b.x,roofY+.4,b.z],[a.x,roofY+.4,a.z],facade.clone().multiplyScalar(1.03));
       }
     }
   }
@@ -460,10 +464,21 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   const contextWallMat=new THREE.MeshStandardMaterial({vertexColors:true,map:contextFacadeTexture(),roughness:.92,side:THREE.DoubleSide});
   const tileMat=new THREE.MeshStandardMaterial({vertexColors:true,map:tileTexture(),roughness:.98,side:THREE.DoubleSide});
   const windowMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.66,side:THREE.DoubleSide});
-  const contextFinish=new Map();
+  const contextFinish=new Map(),eraMaterials=era?.walls.p.length?new Map():null;
   for(const [b,m,n] of [[wallBuffer,wallMat,'Fachadas'],[contextWallBuffer,contextWallMat,'Fachadas de contexto · vanos interpretativos'],[roofBuffer,tileMat,'Tejados de terracota'],[flatRoofBuffer,wallMat,'Azoteas'],[windowBuffer,windowMat,'Ventanas'],[trimBuffer,wallMat,'Cornisas']])if(b.p.length){
     const mesh=meshFrom(b,m,n);if(b===roofBuffer||b===flatRoofBuffer)mesh.userData.saguntoRoof=true;
-    applyContextFinish(mesh,contextFinish,undefined,true);buildings.add(mesh);
+    applyContextFinish(mesh,contextFinish,undefined,true);eraMaterials?.set(n,mesh.material);buildings.add(mesh);
+  }
+  let eraFallback=null;
+  if(era?.walls.p.length){
+    eraFallback=new THREE.Group();eraFallback.name="Observatori de l’Era · reserva urbana";
+    for(const [b,m,n] of [[era.walls,contextWallMat,'Fachadas de contexto · vanos interpretativos'],[era.roof,wallMat,'Azoteas'],[era.trim,wallMat,'Cornisas']])if(b.p.length){
+      const mesh=meshFrom(b,m,n);if(b===era.roof)mesh.userData.saguntoRoof=true;
+      applyContextFinish(mesh,contextFinish,undefined,true);
+      const shared=eraMaterials?.get(n);if(shared&&mesh.material!==shared){if(mesh.material!==m)mesh.material.dispose();mesh.material=shared;}
+      eraFallback.add(mesh);
+    }
+    buildings.add(eraFallback);
   }
   if(brickWalls.p.length){
     const mesh=meshFrom(brickWalls,wallMat,'Caserío · fábrica · brick');
@@ -713,5 +728,5 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,terra
   });
   vegetation.userData={treeCount:trees.length,mappedPositions:mappedTreeCount,interpretive:true};
   group.userData={source:data.buildingFootprintProvenance?'Edificación derivada de Dirección General del Catastro · calles © OpenStreetMap contributors':'© OpenStreetMap contributors · ODbL',description:'Plantas y trazados cartográficos; cubiertas, alturas no registradas y vegetación interpretativas.'};
-  return {group,buildings,roads,vegetation,castellMountHeight:castellMountTriangles.length?castellMountSampler(castellMountTriangles):null};
+  return {group,buildings,roads,vegetation,eraFallback,castellMountHeight:castellMountTriangles.length?castellMountSampler(castellMountTriangles):null};
 }

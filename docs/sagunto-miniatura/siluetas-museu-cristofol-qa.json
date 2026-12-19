@@ -1,0 +1,1173 @@
+{
+  "baseline": "4437f5727312fdb280a6fbdf0495c6377f67384b",
+  "baselineDistTree": "1e1f26f9106e3f6d76d249803d68f41eecc781a5",
+  "baselineFilesVerified": 2767,
+  "overlay": {
+    "path": "dist/js/territory-heritage-silhouettes.js",
+    "baseSha256": "055935c534382fa4acdb75d3733d3f4513e004eadd41792dcbcd0b8bf38ff206",
+    "candidateSha256": "12f19278bbf1414a0e65bf3bd827eafa8b99490f50e46bd5fa13f802aadcba05"
+  },
+  "geometryCPU": {
+    "requests": [],
+    "triangles": {
+      "museo": 109,
+      "ermita-sant-cristofol": 111
+    },
+    "checks": {
+      "museum": {
+        "slopedWest": 68.76600081503153,
+        "slopedEast": 69.57800198098664,
+        "patioLantern": 66.76000213623047,
+        "terrace": 66.97000122070312
+      },
+      "chapel": {
+        "eave": 106.48995874828658,
+        "ridge": 107.23717634998971,
+        "slotM": 0.31
+      },
+      "cover": {
+        "cat-3558701YJ3935H_part1-0": {
+          "covered": 2134,
+          "total": 2134
+        },
+        "cat-3558701YJ3935H_part2-0": {
+          "covered": 1995,
+          "total": 1997
+        },
+        "cat-46222A04900125_part1-0": {
+          "covered": 1014,
+          "total": 1014
+        }
+      }
+    },
+    "visualBytes": 6711,
+    "visualGzipBytes": 2281,
+    "control": {
+      "sameWalkSamples": 1875,
+      "visualIDsOnly": [
+        "cat-3558701YJ3935H_part1-0",
+        "cat-3558701YJ3935H_part2-0",
+        "cat-46222A04900125_part1-0"
+      ]
+    }
+  },
+  "dependentCPU": {
+    "alqueria": {
+      "part": "Alqueria dels Frares · acabado a pie de puerta SW",
+      "triangles": 100,
+      "texturePx": [
+        256,
+        128
+      ],
+      "nativeGroundM": [
+        4
+      ],
+      "paintedContactM2": 11.0594,
+      "finishOverGroundM": [
+        0.018,
+        0.018
+      ],
+      "walkwayGapM": [
+        0.00313,
+        0.00328
+      ],
+      "existingNetworkRiseM": 0.2,
+      "networkRiseFromFinishM": 0.182,
+      "sampleRays": 90,
+      "otherNearbyWayIds": [
+        "164651542:0",
+        "223352291:22",
+        "223352306:1"
+      ],
+      "exteriorOnly": true,
+      "physicalSurfacesIdentical": true,
+      "nativoYworker": "904890cf17f67efdc595a2fc552696e514905eeddcf1a2093d99027a119be6bb"
+    },
+    "portaletClearRays": 578,
+    "sangAndSalvador": {
+      "sangre": {
+        "triangles": 269,
+        "coverage": [
+          [
+            "cat-3657314YJ3935H_part1-0",
+            0.99
+          ],
+          [
+            "cat-3657314YJ3935H_part3-0",
+            1
+          ],
+          [
+            "cat-3657314YJ3935H_part4-0",
+            1
+          ],
+          [
+            "cat-3657314YJ3935H_part5-0",
+            1
+          ],
+          [
+            "cat-3657314YJ3935H_part6-0",
+            1
+          ],
+          [
+            "cat-3657314YJ3935H_part9-0",
+            1
+          ]
+        ]
+      },
+      "salvador": {
+        "triangles": 211,
+        "coverage": [
+          [
+            "cat-4056919YJ3945E_part1-0",
+            0.981
+          ],
+          [
+            "cat-4056919YJ3945E_part2-0",
+            1
+          ],
+          [
+            "cat-4056919YJ3945E_part4-0",
+            1
+          ],
+          [
+            "cat-4056919YJ3945E_part5-0",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "webKit": {
+    "renderer": "WebGL2",
+    "viewportCSS": [
+      375,
+      664
+    ],
+    "pixelRatio": 3,
+    "checksWebGL": 15,
+    "checksPlan": 2,
+    "jsErrors": 0,
+    "httpErrors": 0,
+    "switchSamples": 74,
+    "fixturePhysicalSafari": false,
+    "rows": [
+      {
+        "id": "atlas-home-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia"
+          ],
+          "loaded": [],
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "sha256Captures": {
+          "world": "dde1db4f0acc1622df090d0fba666b1edd0da105792a1e1f6bbf25a63af5bd4e"
+        }
+      },
+      {
+        "id": "atlas-home-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [],
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "sha256Captures": {
+          "world": "e1a712d94aa1dbda44fb3955e9c2e248222b8be4701e7e1eca42a9c4755e043e"
+        }
+      },
+      {
+        "id": "sim-home-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [],
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "sha256Captures": {
+          "world": "8d93a1241d1cce82a4d89d29c4353002c0dafd8407b3591f51d238de63f4dd58"
+        }
+      },
+      {
+        "id": "atlas-museu-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": "juderia",
+          "stop": "juderia-portalet",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario"
+          ],
+          "loaded": [
+            "juderia"
+          ],
+          "range": 61,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3492.5450000000005,
+              118,
+              -594.174
+            ],
+            "target": [
+              3464.6950000000006,
+              68,
+              -615.376
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 39,
+            "targetLift": 8.602849999999961,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/museo-context.json",
+            "assets/data/museo-plan.json",
+            "js/museo-context.js",
+            "js/museo.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "sha256Captures": {
+          "nearLOD": "96dceecfc2bb25b6a40249bf017ff8879ac700c315c975f8c7a2ae7c64815ae3"
+        }
+      },
+      {
+        "id": "atlas-museu-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": "juderia",
+          "stop": "juderia-portalet",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "juderia"
+          ],
+          "range": 61,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3492.5450000000005,
+              118,
+              -594.174
+            ],
+            "target": [
+              3464.6950000000006,
+              68,
+              -615.376
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 39,
+            "targetLift": 8.602849999999961,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/museo-context.json",
+            "assets/data/museo-plan.json",
+            "js/museo-context.js",
+            "js/museo.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 18,
+        "placeAfterDetail": "museo",
+        "stopAfterDetail": "museo-cubierta",
+        "return": {
+          "place": "juderia",
+          "stop": "juderia-portalet",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "juderia"
+          ]
+        },
+        "plan": null,
+        "sha256Captures": {
+          "nearLOD": "297a74ff99f15624d2fa0df5f5fac504a6e9bfe3ea051b91538f479ac2d3094f",
+          "full": "17efd8acdc456362d4913bb3da8492ac21564bcf06d5fb20111bd6190ab65ff5"
+        }
+      },
+      {
+        "id": "sim-museu-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": "juderia",
+          "stop": "juderia-portalet",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario"
+          ],
+          "loaded": [
+            "juderia"
+          ],
+          "range": 61,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3492.5450000000005,
+              118,
+              -594.174
+            ],
+            "target": [
+              3464.6950000000006,
+              68,
+              -615.376
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 39,
+            "targetLift": 8.602849999999961,
+            "visitPose": true,
+            "untouched": true
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/museo-context.json",
+            "assets/data/museo-plan.json",
+            "js/museo-context.js",
+            "js/museo.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "sha256Captures": {
+          "nearLOD": "5b1e93461d2f90bcf9efe0f1f8e7e82a4f7b59bfb1b7f114d0c7d1cda1922f21"
+        }
+      },
+      {
+        "id": "sim-museu-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": "juderia",
+          "stop": "juderia-portalet",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "juderia"
+          ],
+          "range": 61,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              3492.5450000000005,
+              118,
+              -594.174
+            ],
+            "target": [
+              3464.6950000000006,
+              68,
+              -615.376
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 39,
+            "targetLift": 8.602849999999961,
+            "visitPose": true,
+            "untouched": true
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "assets/data/museo-context.json",
+            "assets/data/museo-plan.json",
+            "js/museo-context.js",
+            "js/museo.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 20,
+        "placeAfterDetail": "museo",
+        "stopAfterDetail": "museo-cubierta",
+        "return": {
+          "place": "juderia",
+          "stop": "juderia-portalet",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "juderia"
+          ]
+        },
+        "plan": null,
+        "sha256Captures": {
+          "nearLOD": "79e5e186525ffa89f18e5de5453277438db39c22cc7f5f43a295b248af296067",
+          "full": "d1dfdbd2bdd14b5aded7e1730851eb90c603fcdd6c0271a14670ab5275c2694a"
+        }
+      },
+      {
+        "id": "atlas-chapelFront-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia"
+          ],
+          "loaded": [],
+          "range": 398,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              2541.705,
+              239.99999999999997,
+              -1270.157
+            ],
+            "target": [
+              2718,
+              104.01000000000002,
+              -1600
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 46,
+            "targetLift": 2.7700000000000102,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "sha256Captures": {
+          "world": "36b0cc05ec831ee90c1404c7807aa44876caa5393c18b61952a0c4f80df8bca1"
+        }
+      },
+      {
+        "id": "atlas-chapelFront-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [],
+          "range": 398,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              2541.705,
+              239.99999999999997,
+              -1270.157
+            ],
+            "target": [
+              2718,
+              104.01000000000002,
+              -1600
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 46,
+            "targetLift": 2.7700000000000102,
+            "visitPose": false,
+            "untouched": false,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "sha256Captures": {
+          "world": "123a34dfd62166c23f06c741327a49bafbcb2afad7aa4fbc85cd42fa5d91a865"
+        }
+      },
+      {
+        "id": "sim-chapelFront-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia"
+          ],
+          "loaded": [],
+          "range": 398,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              2541.705,
+              239.99999999999997,
+              -1270.157
+            ],
+            "target": [
+              2718,
+              104.01000000000002,
+              -1600
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 46,
+            "targetLift": 2.7700000000000102,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "sha256Captures": {
+          "world": "87ba06f9bd047cc6b3323e60e1f1078d97297751d4ad7c6c2da58a86d10fe6f6"
+        }
+      },
+      {
+        "id": "sim-chapelFront-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [],
+          "range": 398,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              2541.705,
+              239.99999999999997,
+              -1270.157
+            ],
+            "target": [
+              2718,
+              104.01000000000002,
+              -1600
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 46,
+            "targetLift": 2.7700000000000102,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "sha256Captures": {
+          "world": "fa5e633544a7e847075349679f846f11c03a1c27b12d7bf6431724837b66a4c4"
+        }
+      },
+      {
+        "id": "atlas-chapelNear-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": "calvario",
+          "stop": "calvario-conjunto",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "calvario"
+          ],
+          "range": 68,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              2688.775,
+              132,
+              -1545.32
+            ],
+            "target": [
+              2718,
+              105,
+              -1600
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 40,
+            "targetLift": 3.759999999999991,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 18,
+        "placeAfterDetail": "ermita-sant-cristofol",
+        "stopAfterDetail": "exterior",
+        "return": {
+          "place": "calvario",
+          "stop": "calvario-conjunto",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "calvario"
+          ]
+        },
+        "plan": null,
+        "sha256Captures": {
+          "nearLOD": "f964f44158c0184a7a2d7dc3833779bbb8ae442d2d1da9ecf03a84ce7e7bbabf",
+          "full": "7a29e3e9debdb147c03a4ac5dba12b7a4dce26895c023466c99bded80ddaf440"
+        }
+      },
+      {
+        "id": "sim-chapelNear-prototype",
+        "pose": {
+          "backend": "webgl2",
+          "place": "calvario",
+          "stop": "calvario-conjunto",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "calvario"
+          ],
+          "range": 68,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              2688.775,
+              132,
+              -1545.32
+            ],
+            "target": [
+              2718,
+              105,
+              -1600
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 40,
+            "targetLift": 3.759999999999991,
+            "visitPose": true,
+            "untouched": true
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 18,
+        "placeAfterDetail": "ermita-sant-cristofol",
+        "stopAfterDetail": "exterior",
+        "return": {
+          "place": "calvario",
+          "stop": "calvario-conjunto",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "juderia",
+            "museo",
+            "ermita-sant-cristofol"
+          ],
+          "loaded": [
+            "calvario"
+          ]
+        },
+        "plan": null,
+        "sha256Captures": {
+          "nearLOD": "01c2320fe3341041d4079b45ed7bc43b053db02eda6cbf4ca6e418e11a1abc37",
+          "full": "f6392d04588838540a15e19e2a366b7b54c1670dcb9e775f1b1006c64513e404"
+        }
+      },
+      {
+        "id": "atlas-plan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "transitionSamples": 0,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": {
+          "ready": true,
+          "backend": "2d",
+          "place": "ermita-sant-cristofol",
+          "stop": "exterior",
+          "lod": [],
+          "loaded": [],
+          "range": null,
+          "height": null,
+          "quality": null,
+          "triangles": null,
+          "view": null,
+          "visit": null,
+          "modelFailures": null
+        },
+        "sha256Captures": {}
+      },
+      {
+        "id": "sim-plan-prototype",
+        "pose": {},
+        "beforeFirst3DFrame": null,
+        "transitionSamples": 0,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": {
+          "ready": true,
+          "backend": "2d",
+          "place": "ermita-sant-cristofol",
+          "stop": "exterior",
+          "lod": [],
+          "loaded": [],
+          "range": null,
+          "height": null,
+          "quality": null,
+          "triangles": null,
+          "view": null,
+          "visit": null,
+          "modelFailures": null
+        },
+        "sha256Captures": {}
+      },
+      {
+        "id": "sim-home-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": null,
+          "stop": null,
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "calvario",
+            "juderia"
+          ],
+          "loaded": [],
+          "range": 21150,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              10063.860127360254,
+              13517.746623092706,
+              17427.962492190658
+            ],
+            "target": [
+              5938.911591743587,
+              17.915051983604258,
+              1678.1589925633746
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 0,
+            "visitPose": false,
+            "untouched": false
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "sha256Captures": {
+          "world": "df34627e9f35899421c62c761dba60620d0b598780335eae21d6f09e262d045f"
+        }
+      },
+      {
+        "id": "atlas-chapelNear-base",
+        "pose": {
+          "backend": "webgl2",
+          "place": "calvario",
+          "stop": "calvario-conjunto",
+          "lod": [
+            "plaza-mayor",
+            "theatre",
+            "berenguer",
+            "sangre",
+            "salvador",
+            "juderia"
+          ],
+          "loaded": [
+            "calvario"
+          ],
+          "range": 68,
+          "view": {
+            "mode": "orbit",
+            "eye": [
+              2688.775,
+              132,
+              -1545.32
+            ],
+            "target": [
+              2718,
+              105,
+              -1600
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 40,
+            "targetLift": 3.759999999999991,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          }
+        },
+        "beforeFirst3DFrame": {
+          "heavy": [],
+          "detail": [
+            "js/sagunto-north-visits.js"
+          ],
+          "editorialCompanions": [
+            "assets/data/museo-visit.json",
+            "assets/data/ermita-sant-cristofol-visit.json"
+          ]
+        },
+        "transitionSamples": 0,
+        "placeAfterDetail": null,
+        "stopAfterDetail": null,
+        "return": {},
+        "plan": null,
+        "sha256Captures": {
+          "nearLOD": "b276643e8ce4d75d1353559c69b9b016a0eb8ab9644c1ad51f1ce635843daf7b"
+        }
+      }
+    ]
+  }
+}

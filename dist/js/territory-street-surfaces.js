@@ -3,6 +3,7 @@ import {isSantJordiRimPath,santJordiRimPathMasks,santJordiNearMasks,clipSantJord
 import {castellPavingAxes,isCastellPavingRoad,coversCastellPavingCell,castellPavingUV} from './theatre-castell-paving.js';
 import {palePalanciaRamp} from './sagunto-palancia-ramp.js';
 import * as T from 'three';
+import {isMarjalPanoramaApron} from './territory-marjal-panoramica-ground.js';
 import {isPalmeraSimRoad} from './sagunto-sector21-palmera-pavement.js';
 import {appendStreetFronts} from './territory-street-fronts.js';
 import {urbanLighting} from './territory-urban-sky.js';
@@ -372,7 +373,7 @@ export function streetAreas(areas,heightAt){
   const pos=[],uv=[],profiles=[],idx=[];
   for(const area of areas){
     // The orthophoto provides the actual tree cover, planting and plot boundaries.
-    if(!['parking','square'].includes(area.kind)||!area.rings?.length)continue;
+    if(!['parking','square'].includes(area.kind)||!area.rings?.length||isMarjalPanoramaApron(area))continue;
     const rings=area.rings.map(r=>r.map(p=>new T.Vector2(...p)));
     const faces=T.ShapeUtils.triangulateShape(rings[0],rings.slice(1)),points=rings.flat();
     const slot=area.kind==='parking'?0:3;

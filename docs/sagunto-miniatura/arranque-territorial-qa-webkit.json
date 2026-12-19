@@ -1,0 +1,1551 @@
+{
+  "branchCut": "fbbb05824f612990d98703cb4ce9a689e178c5d3",
+  "currentScope": "WebKit real como motor emulado a 375x664 DPR3. Sin Safari físico ni WebGPU; no se ha publicado.",
+  "sourceHashes": {
+    "dist/js/territory-heritage-catalog.js": "53b1779f2e717acf93bac4efd1dc7373e449de4b4a3e5e2ed4ca5967685b2fdd",
+    "dist/js/territory.js": "294f18f09e444400b042ee42942ce38d2c328beeea0cb886d779c3f4bf800f44",
+    "dist/assets/territory/visit-opening-v1.json": "a07efbb7b7cd10a62d516c7d3275f7110dda7affb28368631ce30b73b4fa567e"
+  },
+  "patches": {
+    "territory-opening-prototype-554d6bd.patch": "670a554808a945f41c6017c1801476c0ca443b2251a94bf67e94866cdbde9d79",
+    "territory-opening-research.patch": "3e917e2fd56a4f9bf61c7a21546a8791601d059a876202a97b02ec9d3e8ee1ff"
+  },
+  "tested": {
+    "openingIndex": {
+      "name": "opening-index-fixture.json",
+      "bytes": 6107,
+      "gzipBytes": 1722,
+      "sha256": "a07efbb7b7cd10a62d516c7d3275f7110dda7affb28368631ce30b73b4fa567e"
+    },
+    "localBytesRemovedFromCriticalStage": 1152808,
+    "historicalCaseCount": 4,
+    "historicalCases": {
+      "atlas-base": {
+        "label": "atlas-base",
+        "homeHeavyBeforeRender": [
+          "assets/data/castle-visit.json",
+          "assets/data/theatre-plan.json",
+          "assets/data/theatre-visit.json"
+        ],
+        "actualRefs": [
+          [
+            "/assets/visitas/theatre/fotos/media-cavea-canto-sin-solape.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-media-cavea-canto-sin-solape.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-losas-poro-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-losas-poro.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-pasamanos-patina-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-pasamanos-patina.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-media-barandillas-radiales-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-media-barandillas-radiales.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/gradas-peldanos-2011-joanbanjo.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Graons_de_les_grades_del_teatre_rom%C3%A0,_Sagunt.JPG",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/3.0/",
+            "CC BY-SA 3.0"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-pasillo-curvo-2011.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Graderia_del_teatre_rom%C3%A0_de_Sagunt,_Camp_de_Morvedre,_Pa%C3%ADs_Valenci%C3%A0.JPG",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/3.0/",
+            "CC BY-SA 3.0"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-1969-villafruela.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/4.0/",
+            "CC BY-SA 4.0"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/3.0/",
+            "CC BY-SA 3.0"
+          ],
+          [
+            "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgID9ipizLQ",
+            "Ver el graderío desde el panorama de marzo de 2024"
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt,_detall_dels_materials.JPG",
+            "Distinguir la caliza clara de la fábrica rugosa bajo la barandilla"
+          ],
+          [
+            "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/5af18c3b-f45d-4533-9f65-bb90efc5c29d.jpg",
+            "Los tramos inclinados vistos desde la escena · Manuel Portaceli"
+          ],
+          [
+            "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrW5H2gxvAiYceFP0KZzfk_Kyw3ZZ3Xp3Fw0-YWBSPdiB8nIkjCWJEuT94mQ6tN93hUqUgF-W02inIz8RQcENjwoFVtTuALYMJkdLO0knVg64TEfzV8KYDBz0f2cpuRiZ-4yGk0r0BxHDsvHuKSk-FhD_-NqxECHV7qPEULxnSHdX02D-hb94HZ3jQrSk/s1100/535-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "Barandilla curva junto al corredor del graderío"
+          ],
+          [
+            "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
+            "Ver la planta y los dibujos de Almagro"
+          ],
+          [
+            "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
+            "Comparar el graderío en 1989 y tras la reforma"
+          ],
+          [
+            "https://www.cgate.es/cercha/pdf/18.pdf#page=59",
+            "Ver la fotografía de las gradas rehabilitadas"
+          ],
+          [
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "Ver el graderío antes de 1990 desde la escena · Almagro, lámina IV"
+          ]
+        ],
+        "current": {
+          "image": "atlas-base-actual.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 2797,
+          "sdCrop": 58.24,
+          "luminanceSpanCrop": 185,
+          "captureObservedAtMs": 10907
+        },
+        "historicalRefs": [
+          [
+            "Ver la cerca histórica del Teatro · fotografía 89 del CSIC",
+            "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=597&r=90"
+          ],
+          [
+            "Planos y vistas aéreas del Teatro · antes y durante la reforma",
+            "https://engramma.it/eOS/resources/images/103/103_Malcovati_09.jpg"
+          ],
+          [
+            "Ver la escalera de la plataforma y el patio del museo · foto publicada en 1989",
+            "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49"
+          ],
+          [
+            "Aditus este y oeste antes de la reforma · lámina V",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20"
+          ],
+          [
+            "Ver el Teatro desde poniente antes de la reforma",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22"
+          ],
+          [
+            "Graderío y ladera antes de la reforma · ARCHÉ, figura 2",
+            "https://riunet.upv.es/server/api/core/bitstreams/74b9cfaf-f619-43a6-9343-6414a87ae733/content#page=3"
+          ],
+          [
+            "Corredor del postcenio y salida de la cloaca · lámina VII",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22"
+          ],
+          [
+            "Frente abovedado del desagüe · Hernández Hervás, lámina I",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content#page=8"
+          ],
+          [
+            "Ver la orchestra antes de la reforma · Almagro, lámina III",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=18"
+          ],
+          [
+            "Alzado de los arcos y la cávea antes de la reforma · sección C",
+            "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_09"
+          ],
+          [
+            "Plano original de las cloacas · Almagro, planta 5",
+            "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_06"
+          ],
+          [
+            "Dos fotos y memoria de las obras de Ferrant · Fundación Arquia",
+            "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6"
+          ],
+          [
+            "Ver la plataforma de 1970 antes de la reforma",
+            "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6"
+          ],
+          [
+            "Consultar una vista en color anterior a la reforma",
+            "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82"
+          ],
+          [
+            "Localizar los planos del Teatro antes de las obras",
+            "https://servicios.lasprovincias.es/documentos/auto-pleno-teatro-sagunto.pdf#page=13"
+          ],
+          [
+            "Ver los huecos del graderío en una postal circulada en 1976",
+            "https://www.andreas-praefcke.de/carthalia/europe/e_sagunto_teatroromano.htm"
+          ],
+          [
+            "Ver los tres huecos a la izquierda del eje · Almagro 1979",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24"
+          ],
+          [
+            "Ver los otros dos huecos · Almagro 1979",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25"
+          ],
+          [
+            "Contrastar la foto del graderío de 1989",
+            "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html"
+          ],
+          [
+            "La boca de la izquierda y su escalera · sección C",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24"
+          ],
+          [
+            "La boca de la derecha y su escalera · sección C",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25"
+          ],
+          [
+            "Contrastar ambas bocas desde escena · lámina IV",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19"
+          ],
+          [
+            "Otra época: consolidación de pilares y bóvedas · 1933",
+            "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20"
+          ],
+          [
+            "Baranda trasera de la plataforma · foto del dossier de visita",
+            "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6"
+          ],
+          [
+            "Diagonales de la baranda · vista en color anterior a las obras",
+            "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82"
+          ],
+          [
+            "Ver el graderío desde el lado de la escena · postal FISA/Iberia n.º 8",
+            "https://www.celtiberia.net/es/multimedia/?id=2382"
+          ]
+        ],
+        "archiveRegionRefs": [
+          [
+            "/assets/visitas/theatre/fotos/preobra-paso-varillas-visores.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Sagunto-3.jpg",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/preobra-huellas-grano-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-huellas-grano.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/preobra-franja-entre-gradas-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-franja-entre-gradas.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-preobra-piedra-contrahuellas.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-preobra-piedra-contrahuellas.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/media-cavea-remates-1979-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-media-cavea-hjpd-1979.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/media-cavea-hjpd-1979.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Sagunto-1.jpg",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by/3.0/",
+            "CC BY 3.0"
+          ],
+          [
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "Contrastar la cávea antes de la reforma en las fotos de Almagro"
+          ]
+        ],
+        "historical": {
+          "image": "atlas-base-preobra.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 10157,
+          "sdCrop": 51.99,
+          "luminanceSpanCrop": 208,
+          "captureObservedAtMs": 17194
+        },
+        "sectionD": {
+          "image": "atlas-base-corte-d.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 465,
+          "sdCrop": 84.56,
+          "luminanceSpanCrop": 194,
+          "captureObservedAtMs": 18291
+        },
+        "sectionReturn": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "drainage": {
+          "image": "atlas-base-cloacas.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 721,
+          "sdCrop": 22.61,
+          "luminanceSpanCrop": 203,
+          "captureObservedAtMs": 19445
+        },
+        "drainReturn": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "stopReturn": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "returned": {
+          "image": "atlas-base-retorno.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 2797,
+          "sdCrop": 58.24,
+          "luminanceSpanCrop": 185,
+          "captureObservedAtMs": 23529
+        },
+        "exteriorToPreReform": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "exteriorToCurrent": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "genericFuente": "https://aytosagunto.es/es/actualidad/el-ayuntamiento-consolida-y-restaura-el-muro-del-templo-de-diana-y-la-mikve-de-la-casa-dels-berenguer/",
+        "pass": true,
+        "errors": [],
+        "unexpected404": [],
+        "overlayPaths": [],
+        "assets": {
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 1,
+          "assets/data/theatre-visit.json": 1,
+          "assets/data/theatre-pre-reform-icv1977.webp": 1
+        }
+      },
+      "atlas-prototype": {
+        "label": "atlas-prototype",
+        "homeHeavyBeforeRender": [],
+        "actualRefs": [
+          [
+            "/assets/visitas/theatre/fotos/media-cavea-canto-sin-solape.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-media-cavea-canto-sin-solape.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-losas-poro-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-losas-poro.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-pasamanos-patina-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-pasamanos-patina.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-media-barandillas-radiales-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-media-barandillas-radiales.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/gradas-peldanos-2011-joanbanjo.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Graons_de_les_grades_del_teatre_rom%C3%A0,_Sagunt.JPG",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/3.0/",
+            "CC BY-SA 3.0"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-pasillo-curvo-2011.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Graderia_del_teatre_rom%C3%A0_de_Sagunt,_Camp_de_Morvedre,_Pa%C3%ADs_Valenci%C3%A0.JPG",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/3.0/",
+            "CC BY-SA 3.0"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-1969-villafruela.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/4.0/",
+            "CC BY-SA 4.0"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/3.0/",
+            "CC BY-SA 3.0"
+          ],
+          [
+            "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgID9ipizLQ",
+            "Ver el graderío desde el panorama de marzo de 2024"
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt,_detall_dels_materials.JPG",
+            "Distinguir la caliza clara de la fábrica rugosa bajo la barandilla"
+          ],
+          [
+            "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/5af18c3b-f45d-4533-9f65-bb90efc5c29d.jpg",
+            "Los tramos inclinados vistos desde la escena · Manuel Portaceli"
+          ],
+          [
+            "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrW5H2gxvAiYceFP0KZzfk_Kyw3ZZ3Xp3Fw0-YWBSPdiB8nIkjCWJEuT94mQ6tN93hUqUgF-W02inIz8RQcENjwoFVtTuALYMJkdLO0knVg64TEfzV8KYDBz0f2cpuRiZ-4yGk0r0BxHDsvHuKSk-FhD_-NqxECHV7qPEULxnSHdX02D-hb94HZ3jQrSk/s1100/535-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "Barandilla curva junto al corredor del graderío"
+          ],
+          [
+            "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
+            "Ver la planta y los dibujos de Almagro"
+          ],
+          [
+            "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
+            "Comparar el graderío en 1989 y tras la reforma"
+          ],
+          [
+            "https://www.cgate.es/cercha/pdf/18.pdf#page=59",
+            "Ver la fotografía de las gradas rehabilitadas"
+          ],
+          [
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "Ver el graderío antes de 1990 desde la escena · Almagro, lámina IV"
+          ]
+        ],
+        "actualPose": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "current": {
+          "image": "atlas-prototype-actual.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 2797,
+          "sdCrop": 58.24,
+          "luminanceSpanCrop": 185,
+          "captureObservedAtMs": 9468
+        },
+        "historicalRefs": [
+          [
+            "Ver la cerca histórica del Teatro · fotografía 89 del CSIC",
+            "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=597&r=90"
+          ],
+          [
+            "Planos y vistas aéreas del Teatro · antes y durante la reforma",
+            "https://engramma.it/eOS/resources/images/103/103_Malcovati_09.jpg"
+          ],
+          [
+            "Ver la escalera de la plataforma y el patio del museo · foto publicada en 1989",
+            "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49"
+          ],
+          [
+            "Aditus este y oeste antes de la reforma · lámina V",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20"
+          ],
+          [
+            "Ver el Teatro desde poniente antes de la reforma",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22"
+          ],
+          [
+            "Graderío y ladera antes de la reforma · ARCHÉ, figura 2",
+            "https://riunet.upv.es/server/api/core/bitstreams/74b9cfaf-f619-43a6-9343-6414a87ae733/content#page=3"
+          ],
+          [
+            "Corredor del postcenio y salida de la cloaca · lámina VII",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22"
+          ],
+          [
+            "Frente abovedado del desagüe · Hernández Hervás, lámina I",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content#page=8"
+          ],
+          [
+            "Ver la orchestra antes de la reforma · Almagro, lámina III",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=18"
+          ],
+          [
+            "Alzado de los arcos y la cávea antes de la reforma · sección C",
+            "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_09"
+          ],
+          [
+            "Plano original de las cloacas · Almagro, planta 5",
+            "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_06"
+          ],
+          [
+            "Dos fotos y memoria de las obras de Ferrant · Fundación Arquia",
+            "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6"
+          ],
+          [
+            "Ver la plataforma de 1970 antes de la reforma",
+            "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6"
+          ],
+          [
+            "Consultar una vista en color anterior a la reforma",
+            "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82"
+          ],
+          [
+            "Localizar los planos del Teatro antes de las obras",
+            "https://servicios.lasprovincias.es/documentos/auto-pleno-teatro-sagunto.pdf#page=13"
+          ],
+          [
+            "Ver los huecos del graderío en una postal circulada en 1976",
+            "https://www.andreas-praefcke.de/carthalia/europe/e_sagunto_teatroromano.htm"
+          ],
+          [
+            "Ver los tres huecos a la izquierda del eje · Almagro 1979",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24"
+          ],
+          [
+            "Ver los otros dos huecos · Almagro 1979",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25"
+          ],
+          [
+            "Contrastar la foto del graderío de 1989",
+            "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html"
+          ],
+          [
+            "La boca de la izquierda y su escalera · sección C",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24"
+          ],
+          [
+            "La boca de la derecha y su escalera · sección C",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25"
+          ],
+          [
+            "Contrastar ambas bocas desde escena · lámina IV",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19"
+          ],
+          [
+            "Otra época: consolidación de pilares y bóvedas · 1933",
+            "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20"
+          ],
+          [
+            "Baranda trasera de la plataforma · foto del dossier de visita",
+            "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6"
+          ],
+          [
+            "Diagonales de la baranda · vista en color anterior a las obras",
+            "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82"
+          ],
+          [
+            "Ver el graderío desde el lado de la escena · postal FISA/Iberia n.º 8",
+            "https://www.celtiberia.net/es/multimedia/?id=2382"
+          ]
+        ],
+        "archiveRegionRefs": [
+          [
+            "/assets/visitas/theatre/fotos/preobra-paso-varillas-visores.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Sagunto-3.jpg",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/preobra-huellas-grano-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-huellas-grano.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/preobra-franja-entre-gradas-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-franja-entre-gradas.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-preobra-piedra-contrahuellas.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-preobra-piedra-contrahuellas.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/media-cavea-remates-1979-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-media-cavea-hjpd-1979.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/media-cavea-hjpd-1979.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Sagunto-1.jpg",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by/3.0/",
+            "CC BY 3.0"
+          ],
+          [
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "Contrastar la cávea antes de la reforma en las fotos de Almagro"
+          ]
+        ],
+        "historical": {
+          "image": "atlas-prototype-preobra.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 10157,
+          "sdCrop": 51.99,
+          "luminanceSpanCrop": 208,
+          "captureObservedAtMs": 14353
+        },
+        "sectionD": {
+          "image": "atlas-prototype-corte-d.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 465,
+          "sdCrop": 84.56,
+          "luminanceSpanCrop": 194,
+          "captureObservedAtMs": 15568
+        },
+        "sectionReturn": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "drainage": {
+          "image": "atlas-prototype-cloacas.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 721,
+          "sdCrop": 22.61,
+          "luminanceSpanCrop": 203,
+          "captureObservedAtMs": 16545
+        },
+        "drainReturn": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "stopReturn": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "returned": {
+          "image": "atlas-prototype-retorno.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 2797,
+          "sdCrop": 58.24,
+          "luminanceSpanCrop": 185,
+          "captureObservedAtMs": 20987
+        },
+        "exteriorToPreReform": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "exteriorToCurrent": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "genericFuente": "https://aytosagunto.es/es/actualidad/el-ayuntamiento-consolida-y-restaura-el-muro-del-templo-de-diana-y-la-mikve-de-la-casa-dels-berenguer/",
+        "pass": true,
+        "errors": [],
+        "unexpected404": [],
+        "overlayPaths": [
+          "assets/territory/visit-opening-v1.json",
+          "js/territory-heritage-catalog.js",
+          "js/territory.js"
+        ],
+        "assets": {
+          "assets/territory/visit-opening-v1.json": 1,
+          "assets/data/theatre-visit.json": 1,
+          "assets/data/theatre-plan.json": 1,
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-pre-reform-icv1977.webp": 1
+        }
+      },
+      "sim-prototype": {
+        "label": "sim-prototype",
+        "homeHeavyBeforeRender": [],
+        "actualRefs": [
+          [
+            "/assets/visitas/theatre/fotos/media-cavea-canto-sin-solape.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-media-cavea-canto-sin-solape.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-losas-poro-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-losas-poro.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-pasamanos-patina-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-pasamanos-patina.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-media-barandillas-radiales-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-media-barandillas-radiales.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/gradas-peldanos-2011-joanbanjo.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Graons_de_les_grades_del_teatre_rom%C3%A0,_Sagunt.JPG",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/3.0/",
+            "CC BY-SA 3.0"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-pasillo-curvo-2011.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Graderia_del_teatre_rom%C3%A0_de_Sagunt,_Camp_de_Morvedre,_Pa%C3%ADs_Valenci%C3%A0.JPG",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/3.0/",
+            "CC BY-SA 3.0"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-1969-villafruela.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/4.0/",
+            "CC BY-SA 4.0"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/3.0/",
+            "CC BY-SA 3.0"
+          ],
+          [
+            "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgID9ipizLQ",
+            "Ver el graderío desde el panorama de marzo de 2024"
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt,_detall_dels_materials.JPG",
+            "Distinguir la caliza clara de la fábrica rugosa bajo la barandilla"
+          ],
+          [
+            "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/5af18c3b-f45d-4533-9f65-bb90efc5c29d.jpg",
+            "Los tramos inclinados vistos desde la escena · Manuel Portaceli"
+          ],
+          [
+            "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrW5H2gxvAiYceFP0KZzfk_Kyw3ZZ3Xp3Fw0-YWBSPdiB8nIkjCWJEuT94mQ6tN93hUqUgF-W02inIz8RQcENjwoFVtTuALYMJkdLO0knVg64TEfzV8KYDBz0f2cpuRiZ-4yGk0r0BxHDsvHuKSk-FhD_-NqxECHV7qPEULxnSHdX02D-hb94HZ3jQrSk/s1100/535-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "Barandilla curva junto al corredor del graderío"
+          ],
+          [
+            "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
+            "Ver la planta y los dibujos de Almagro"
+          ],
+          [
+            "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
+            "Comparar el graderío en 1989 y tras la reforma"
+          ],
+          [
+            "https://www.cgate.es/cercha/pdf/18.pdf#page=59",
+            "Ver la fotografía de las gradas rehabilitadas"
+          ],
+          [
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "Ver el graderío antes de 1990 desde la escena · Almagro, lámina IV"
+          ]
+        ],
+        "current": {
+          "image": "sim-prototype-actual.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 1966,
+          "sdCrop": 49.28,
+          "luminanceSpanCrop": 153,
+          "captureObservedAtMs": 10127
+        },
+        "historicalRefs": [
+          [
+            "Ver la cerca histórica del Teatro · fotografía 89 del CSIC",
+            "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=597&r=90"
+          ],
+          [
+            "Planos y vistas aéreas del Teatro · antes y durante la reforma",
+            "https://engramma.it/eOS/resources/images/103/103_Malcovati_09.jpg"
+          ],
+          [
+            "Ver la escalera de la plataforma y el patio del museo · foto publicada en 1989",
+            "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49"
+          ],
+          [
+            "Aditus este y oeste antes de la reforma · lámina V",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20"
+          ],
+          [
+            "Ver el Teatro desde poniente antes de la reforma",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22"
+          ],
+          [
+            "Graderío y ladera antes de la reforma · ARCHÉ, figura 2",
+            "https://riunet.upv.es/server/api/core/bitstreams/74b9cfaf-f619-43a6-9343-6414a87ae733/content#page=3"
+          ],
+          [
+            "Corredor del postcenio y salida de la cloaca · lámina VII",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22"
+          ],
+          [
+            "Frente abovedado del desagüe · Hernández Hervás, lámina I",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content#page=8"
+          ],
+          [
+            "Ver la orchestra antes de la reforma · Almagro, lámina III",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=18"
+          ],
+          [
+            "Alzado de los arcos y la cávea antes de la reforma · sección C",
+            "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_09"
+          ],
+          [
+            "Plano original de las cloacas · Almagro, planta 5",
+            "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_06"
+          ],
+          [
+            "Dos fotos y memoria de las obras de Ferrant · Fundación Arquia",
+            "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6"
+          ],
+          [
+            "Ver la plataforma de 1970 antes de la reforma",
+            "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6"
+          ],
+          [
+            "Consultar una vista en color anterior a la reforma",
+            "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82"
+          ],
+          [
+            "Localizar los planos del Teatro antes de las obras",
+            "https://servicios.lasprovincias.es/documentos/auto-pleno-teatro-sagunto.pdf#page=13"
+          ],
+          [
+            "Ver los huecos del graderío en una postal circulada en 1976",
+            "https://www.andreas-praefcke.de/carthalia/europe/e_sagunto_teatroromano.htm"
+          ],
+          [
+            "Ver los tres huecos a la izquierda del eje · Almagro 1979",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24"
+          ],
+          [
+            "Ver los otros dos huecos · Almagro 1979",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25"
+          ],
+          [
+            "Contrastar la foto del graderío de 1989",
+            "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html"
+          ],
+          [
+            "La boca de la izquierda y su escalera · sección C",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24"
+          ],
+          [
+            "La boca de la derecha y su escalera · sección C",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25"
+          ],
+          [
+            "Contrastar ambas bocas desde escena · lámina IV",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19"
+          ],
+          [
+            "Otra época: consolidación de pilares y bóvedas · 1933",
+            "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20"
+          ],
+          [
+            "Baranda trasera de la plataforma · foto del dossier de visita",
+            "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6"
+          ],
+          [
+            "Diagonales de la baranda · vista en color anterior a las obras",
+            "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82"
+          ],
+          [
+            "Ver el graderío desde el lado de la escena · postal FISA/Iberia n.º 8",
+            "https://www.celtiberia.net/es/multimedia/?id=2382"
+          ]
+        ],
+        "archiveRegionRefs": [
+          [
+            "/assets/visitas/theatre/fotos/preobra-paso-varillas-visores.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Sagunto-3.jpg",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/preobra-huellas-grano-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-huellas-grano.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/preobra-franja-entre-gradas-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-franja-entre-gradas.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-preobra-piedra-contrahuellas.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-preobra-piedra-contrahuellas.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/media-cavea-remates-1979-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-media-cavea-hjpd-1979.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/media-cavea-hjpd-1979.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Sagunto-1.jpg",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by/3.0/",
+            "CC BY 3.0"
+          ],
+          [
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "Contrastar la cávea antes de la reforma en las fotos de Almagro"
+          ]
+        ],
+        "historical": {
+          "image": "sim-prototype-preobra.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 8405,
+          "sdCrop": 32.08,
+          "luminanceSpanCrop": 205,
+          "captureObservedAtMs": 15557
+        },
+        "sectionD": {
+          "image": "sim-prototype-corte-d.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 470,
+          "sdCrop": 84.11,
+          "luminanceSpanCrop": 193,
+          "captureObservedAtMs": 16798
+        },
+        "sectionReturn": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "drainage": {
+          "image": "sim-prototype-cloacas.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 701,
+          "sdCrop": 21.04,
+          "luminanceSpanCrop": 203,
+          "captureObservedAtMs": 18175
+        },
+        "drainReturn": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "stopReturn": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "returned": {
+          "image": "sim-prototype-retorno.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 1966,
+          "sdCrop": 49.28,
+          "luminanceSpanCrop": 153,
+          "captureObservedAtMs": 23028
+        },
+        "exteriorToPreReform": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "exteriorToCurrent": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "genericFuente": "https://aytosagunto.es/es/actualidad/el-ayuntamiento-consolida-y-restaura-el-muro-del-templo-de-diana-y-la-mikve-de-la-casa-dels-berenguer/",
+        "pass": true,
+        "errors": [],
+        "unexpected404": [],
+        "overlayPaths": [
+          "assets/territory/visit-opening-v1.json",
+          "js/territory-heritage-catalog.js",
+          "js/territory.js"
+        ],
+        "assets": {
+          "assets/territory/visit-opening-v1.json": 1,
+          "assets/data/theatre-visit.json": 1,
+          "assets/data/theatre-plan.json": 1,
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-pre-reform-icv1977.webp": 1
+        }
+      },
+      "sim-legacy": {
+        "label": "sim-legacy",
+        "homeHeavyBeforeRender": [
+          "assets/data/castle-visit.json",
+          "assets/data/theatre-plan.json"
+        ],
+        "actualRefs": [
+          [
+            "/assets/visitas/theatre/fotos/media-cavea-canto-sin-solape.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-media-cavea-canto-sin-solape.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-losas-poro-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-losas-poro.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-pasamanos-patina-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-pasamanos-patina.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-media-barandillas-radiales-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-media-barandillas-radiales.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/gradas-peldanos-2011-joanbanjo.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Graons_de_les_grades_del_teatre_rom%C3%A0,_Sagunt.JPG",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/3.0/",
+            "CC BY-SA 3.0"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-pasillo-curvo-2011.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Graderia_del_teatre_rom%C3%A0_de_Sagunt,_Camp_de_Morvedre,_Pa%C3%ADs_Valenci%C3%A0.JPG",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/3.0/",
+            "CC BY-SA 3.0"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-1969-villafruela.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Sagunto-1969-Amphit%C3%A9atre-RI-51-0000972.jpg",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/4.0/",
+            "CC BY-SA 4.0"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/panoramica-2014-mike1979.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Teatre_Rom%C3%A0_de_Sagunt_02.jpg",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by-sa/3.0/",
+            "CC BY-SA 3.0"
+          ],
+          [
+            "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgID9ipizLQ",
+            "Ver el graderío desde el panorama de marzo de 2024"
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Teatre_rom%C3%A0_de_Sagunt,_detall_dels_materials.JPG",
+            "Distinguir la caliza clara de la fábrica rugosa bajo la barandilla"
+          ],
+          [
+            "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/3a/3a26/3a26830f-f701-4c15-9cc6-c75f14d29933/5af18c3b-f45d-4533-9f65-bb90efc5c29d.jpg",
+            "Los tramos inclinados vistos desde la escena · Manuel Portaceli"
+          ],
+          [
+            "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrW5H2gxvAiYceFP0KZzfk_Kyw3ZZ3Xp3Fw0-YWBSPdiB8nIkjCWJEuT94mQ6tN93hUqUgF-W02inIz8RQcENjwoFVtTuALYMJkdLO0knVg64TEfzV8KYDBz0f2cpuRiZ-4yGk0r0BxHDsvHuKSk-FhD_-NqxECHV7qPEULxnSHdX02D-hb94HZ3jQrSk/s1100/535-%20Sagunto-%20Calle%20Vieja%20del%20Castillo.%20Teatro%20Romano.jpg",
+            "Barandilla curva junto al corredor del graderío"
+          ],
+          [
+            "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_03",
+            "Ver la planta y los dibujos de Almagro"
+          ],
+          [
+            "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html",
+            "Comparar el graderío en 1989 y tras la reforma"
+          ],
+          [
+            "https://www.cgate.es/cercha/pdf/18.pdf#page=59",
+            "Ver la fotografía de las gradas rehabilitadas"
+          ],
+          [
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "Ver el graderío antes de 1990 desde la escena · Almagro, lámina IV"
+          ]
+        ],
+        "current": {
+          "image": "sim-legacy-actual.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 1966,
+          "sdCrop": 49.28,
+          "luminanceSpanCrop": 153,
+          "captureObservedAtMs": 9274
+        },
+        "historicalRefs": [
+          [
+            "Ver la cerca histórica del Teatro · fotografía 89 del CSIC",
+            "https://simurg.csic.es/viewer/1934623?iframe=yes#?cv=597&r=90"
+          ],
+          [
+            "Planos y vistas aéreas del Teatro · antes y durante la reforma",
+            "https://engramma.it/eOS/resources/images/103/103_Malcovati_09.jpg"
+          ],
+          [
+            "Ver la escalera de la plataforma y el patio del museo · foto publicada en 1989",
+            "https://albertpunsolavilar.com/wp-content/uploads/2024/01/el-temps_1989_07_0266.pdf#page=49"
+          ],
+          [
+            "Aditus este y oeste antes de la reforma · lámina V",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=20"
+          ],
+          [
+            "Ver el Teatro desde poniente antes de la reforma",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22"
+          ],
+          [
+            "Graderío y ladera antes de la reforma · ARCHÉ, figura 2",
+            "https://riunet.upv.es/server/api/core/bitstreams/74b9cfaf-f619-43a6-9343-6414a87ae733/content#page=3"
+          ],
+          [
+            "Corredor del postcenio y salida de la cloaca · lámina VII",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=22"
+          ],
+          [
+            "Frente abovedado del desagüe · Hernández Hervás, lámina I",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/9cf42415-05d5-45ff-8e2c-966cf613200f/content#page=8"
+          ],
+          [
+            "Ver la orchestra antes de la reforma · Almagro, lámina III",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=18"
+          ],
+          [
+            "Alzado de los arcos y la cávea antes de la reforma · sección C",
+            "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_09"
+          ],
+          [
+            "Plano original de las cloacas · Almagro, planta 5",
+            "https://www.academiacolecciones.com/arquitectura/inventario.php?id=AA-013_06"
+          ],
+          [
+            "Dos fotos y memoria de las obras de Ferrant · Fundación Arquia",
+            "https://fundacion.arquia.com/files/public/media/NmdNhaVFnqAh8SgaS4cCRV69rKs/MzU1NjE/MA/f_pdf.pdf#page=6"
+          ],
+          [
+            "Ver la plataforma de 1970 antes de la reforma",
+            "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6"
+          ],
+          [
+            "Consultar una vista en color anterior a la reforma",
+            "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82"
+          ],
+          [
+            "Localizar los planos del Teatro antes de las obras",
+            "https://servicios.lasprovincias.es/documentos/auto-pleno-teatro-sagunto.pdf#page=13"
+          ],
+          [
+            "Ver los huecos del graderío en una postal circulada en 1976",
+            "https://www.andreas-praefcke.de/carthalia/europe/e_sagunto_teatroromano.htm"
+          ],
+          [
+            "Ver los tres huecos a la izquierda del eje · Almagro 1979",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24"
+          ],
+          [
+            "Ver los otros dos huecos · Almagro 1979",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25"
+          ],
+          [
+            "Contrastar la foto del graderío de 1989",
+            "https://elpais.com/diario/2003/04/25/cvalenciana/1051298278_850215.html"
+          ],
+          [
+            "La boca de la izquierda y su escalera · sección C",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=24"
+          ],
+          [
+            "La boca de la derecha y su escalera · sección C",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=25"
+          ],
+          [
+            "Contrastar ambas bocas desde escena · lámina IV",
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19"
+          ],
+          [
+            "Otra época: consolidación de pilares y bóvedas · 1933",
+            "https://www.coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1932-1936/docs/revista-completa/revista-arquitectura-1933-n172.pdf#page=20"
+          ],
+          [
+            "Baranda trasera de la plataforma · foto del dossier de visita",
+            "https://parnaseo.uv.es/blogtheatrica/wp-content/uploads/2008/02/Dossier-Visita-Teatro-Romano-de-Sagunto.pdf#page=6"
+          ],
+          [
+            "Diagonales de la baranda · vista en color anterior a las obras",
+            "https://prosopon.es/wp-content/uploads/2024/02/m7.pdf#page=82"
+          ],
+          [
+            "Ver el graderío desde el lado de la escena · postal FISA/Iberia n.º 8",
+            "https://www.celtiberia.net/es/multimedia/?id=2382"
+          ]
+        ],
+        "archiveRegionRefs": [
+          [
+            "/assets/visitas/theatre/fotos/preobra-paso-varillas-visores.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Sagunto-3.jpg",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/preobra-huellas-grano-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-huellas-grano.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/preobra-franja-entre-gradas-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-preobra-franja-entre-gradas.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/cavea-preobra-piedra-contrahuellas.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-cavea-preobra-piedra-contrahuellas.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/media-cavea-remates-1979-visores.webp",
+            ""
+          ],
+          [
+            "https://github.com/mudanzasalegre/saguntum/blob/sagunto-miniatura-recopilacion/docs/sagunto-miniatura/visita15-media-cavea-hjpd-1979.md",
+            "Consultar la fuente del esquema"
+          ],
+          [
+            "/assets/visitas/theatre/fotos/media-cavea-hjpd-1979.webp",
+            ""
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/File:Sagunto-1.jpg",
+            "Ver original"
+          ],
+          [
+            "https://creativecommons.org/licenses/by/3.0/",
+            "CC BY 3.0"
+          ],
+          [
+            "https://rodrick.uv.es/rest/api/core/bitstreams/aa8a6ab1-f6c7-427f-b60d-fdeab6c172de/content#page=19",
+            "Contrastar la cávea antes de la reforma en las fotos de Almagro"
+          ]
+        ],
+        "historical": {
+          "image": "sim-legacy-preobra.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 8405,
+          "sdCrop": 32.08,
+          "luminanceSpanCrop": 205,
+          "captureObservedAtMs": 13951
+        },
+        "sectionD": {
+          "image": "sim-legacy-corte-d.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 470,
+          "sdCrop": 84.11,
+          "luminanceSpanCrop": 193,
+          "captureObservedAtMs": 15094
+        },
+        "sectionReturn": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "drainage": {
+          "image": "sim-legacy-cloacas.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 701,
+          "sdCrop": 21.04,
+          "luminanceSpanCrop": 203,
+          "captureObservedAtMs": 16576
+        },
+        "drainReturn": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "stopReturn": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "returned": {
+          "image": "sim-legacy-retorno.png",
+          "width": 1125,
+          "height": 1992,
+          "colorsCrop": 1966,
+          "sdCrop": 49.28,
+          "luminanceSpanCrop": 153,
+          "captureObservedAtMs": 21383
+        },
+        "exteriorToPreReform": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "exteriorToCurrent": {
+          "eye": 0.0,
+          "target": 0.0
+        },
+        "genericFuente": "https://aytosagunto.es/es/actualidad/el-ayuntamiento-consolida-y-restaura-el-muro-del-templo-de-diana-y-la-mikve-de-la-casa-dels-berenguer/",
+        "pass": true,
+        "errors": [],
+        "unexpected404": [],
+        "overlayPaths": [
+          "js/territory-heritage-catalog.js",
+          "js/territory.js"
+        ],
+        "assets": {
+          "assets/territory/visit-opening-v1.json": 1,
+          "assets/data/castle-visit.json": 1,
+          "assets/data/theatre-plan.json": 1,
+          "assets/data/theatre-visit.json": 1,
+          "assets/data/theatre-pre-reform-icv1977.webp": 1
+        }
+      }
+    },
+    "earlierCoverage": {
+      "intentionalBaseline2D": 18,
+      "candidate2D": 30,
+      "keyboardAndRecovery": 8,
+      "realWebGL2": 15
+    },
+    "capturedScreenPairs": {
+      "atlas-prototype-actual": {
+        "base": "atlas-base-actual.png",
+        "candidate": "atlas-prototype-actual.png",
+        "samePng": true,
+        "meanRasterDiffOn255": 0.0
+      },
+      "sim-legacy-actual": {
+        "base": "sim-prototype-actual.png",
+        "candidate": "sim-legacy-actual.png",
+        "samePng": true,
+        "meanRasterDiffOn255": 0.0
+      },
+      "atlas-prototype-preobra": {
+        "base": "atlas-base-preobra.png",
+        "candidate": "atlas-prototype-preobra.png",
+        "samePng": false,
+        "meanRasterDiffOn255": 0.0032671426446526848
+      },
+      "sim-legacy-preobra": {
+        "base": "sim-prototype-preobra.png",
+        "candidate": "sim-legacy-preobra.png",
+        "samePng": true,
+        "meanRasterDiffOn255": 0.0
+      },
+      "atlas-prototype-corte-d": {
+        "base": "atlas-base-corte-d.png",
+        "candidate": "atlas-prototype-corte-d.png",
+        "samePng": true,
+        "meanRasterDiffOn255": 0.0
+      },
+      "sim-legacy-corte-d": {
+        "base": "sim-prototype-corte-d.png",
+        "candidate": "sim-legacy-corte-d.png",
+        "samePng": true,
+        "meanRasterDiffOn255": 0.0
+      },
+      "atlas-prototype-cloacas": {
+        "base": "atlas-base-cloacas.png",
+        "candidate": "atlas-prototype-cloacas.png",
+        "samePng": true,
+        "meanRasterDiffOn255": 0.0
+      },
+      "sim-legacy-cloacas": {
+        "base": "sim-prototype-cloacas.png",
+        "candidate": "sim-legacy-cloacas.png",
+        "samePng": true,
+        "meanRasterDiffOn255": 0.0
+      },
+      "atlas-prototype-retorno": {
+        "base": "atlas-base-retorno.png",
+        "candidate": "atlas-prototype-retorno.png",
+        "samePng": true,
+        "meanRasterDiffOn255": 0.0
+      },
+      "sim-legacy-retorno": {
+        "base": "sim-prototype-retorno.png",
+        "candidate": "sim-legacy-retorno.png",
+        "samePng": true,
+        "meanRasterDiffOn255": 0.0
+      }
+    }
+  },
+  "evidenceNote": "Primer render correcto en marca JS y capturas texturizadas aparte. Datos regionales pueden pedir guías vecinas después del primer dibujo. No extrapolar tiempos del fixture a iPhone ni CDN."
+}

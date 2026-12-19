@@ -1,14 +1,15 @@
 import * as THREE from '../assets/vendor/three.core.js';
+import {paseoCentre,paseoFloor,roofTrace,canopyHalfWidth,atSpine,tripodProfile,transitionProfile} from './pantalan-profile.js';
 
 // Source-backed sections share one metre-based frame. The historic machinery is
 // a disclosed interpretation of ca. 1984–1987, not a proposal for future works.
 const UP=new THREE.Vector3(0,1,0),IDENTITY=new THREE.Matrix4(),TAU=Math.PI*2;
 const rand=n=>{const v=Math.sin(n*71.31+83.17)*43813.51;return v-Math.floor(v);};
-const colors={concrete:'#d2ccba',edge:'#e2ddce',aged:'#aaa795',pile:'#544c3e',rust:'#915d3e',steel:'#748783',rail:'#c6ceca',dark:'#34433e',wood:'#8e6743',paving:'#b99d8f',grey:'#b2b8b0',cycle:'#a8493c',soil:'#8d8b63',leaf:'#697a43',rock:'#a8a597',orange:'#d96b28',machine:'#a99672',rubber:'#333d37',white:'#ede8d9',yellow:'#d8b533',bio:'#53614b',tactile:'#c8b997'};
-const SURFACES={concrete:'concrete',edge:'concrete',aged:'weathered',pile:'metal',rust:'metal',steel:'metal',rail:'metal',wood:'wood',paving:'paving',grey:'grey',cycle:'asphalt',rock:'stone',soil:'soil',orange:'paint',machine:'paint',rubber:'asphalt',tactile:'tactile'};
+const colors={concrete:'#d2ccba',edge:'#e2ddce',aged:'#aaa795',pile:'#544c3e',rust:'#915d3e',steel:'#748783',rail:'#c6ceca',dark:'#34433e',wood:'#8e6743',shoreGrey:'#b7bcc7',paving:'#b99d8f',grey:'#b2b8b0',cycle:'#a8493c',soil:'#8d8b63',leaf:'#697a43',rock:'#a8a597',orange:'#d96b28',machine:'#a99672',rubber:'#333d37',white:'#ede8d9',yellow:'#d8b533',bio:'#53614b',tactile:'#c8b997',lampBlack:'#262629',lampLens:'#b9c8c8'};
+const SURFACES={concrete:'concrete',edge:'concrete',aged:'weathered',pile:'metal',rust:'metal',steel:'metal',rail:'metal',wood:'wood',shoreGrey:'shore-grey-tiles',paving:'paving',grey:'grey',cycle:'asphalt',rock:'stone',soil:'soil',orange:'paint',machine:'paint',rubber:'asphalt',tactile:'tactile'};
 export const pantalanPeriods=[{id:'edificio',label:'Conjunto y plataforma',color:'#cbb889'},{id:'espacios',label:'Recorridos y espacios',color:'#98bfc1'},{id:'construccion',label:'Estructura y materiales',color:'#c59377'},{id:'memoria',label:'Memoria industrial',color:'#b49dc0'},{id:'entorno',label:'Costa y entorno',color:'#9aac78'}];
 function surfaceTexture(kind){
- const size=128,pixels=new Uint8Array(size*size*4),fract=x=>x-Math.floor(x),value=(x,y)=>rand(x*1.37+y*113.71);
+ const size=kind==='shore-grey-tiles'?256:128,pixels=new Uint8Array(size*size*4),fract=x=>x-Math.floor(x),value=(x,y)=>rand(x*1.37+y*113.71);
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const n=value(x,y),wide=value(Math.floor(x/15),Math.floor(y/15));let v=231+(n-.5)*16;
   if(kind==='concrete')v=234+(n-.5)*15+(wide-.5)*8;
@@ -24,30 +25,63 @@ function surfaceTexture(kind){
    v=grout?174:222+(value(col+10,row+90)-.5)*38+(n-.5)*8;
   }
   if(kind==='tactile'){const dx=fract(x/16)-.5,dy=fract(y/16)-.5;v=Math.hypot(dx,dy)<.24?250:207;}
+  if(kind==='shore-grey-tiles'){
+   const u=x/size*4,t=y/size*6,row=Math.floor(t),column=(Math.floor(u+.5*(row%2))+4)%4;
+   const joints=fract(t)<.024||fract(u+.5*(row%2))<.021;
+   const tone=value(column+12,row+13),grain=(n-.5)*8,vein=7*Math.sin((x+y*1.35)*.072+tone*17);
+   v=joints?147:228+(tone-.5)*30+vein+grain;
+  }
   const i=(y*size+x)*4;pixels[i]=v;pixels[i+1]=v;pixels[i+2]=v;pixels[i+3]=255;
  }
  const texture=new THREE.DataTexture(pixels,size,size,THREE.RGBAFormat);texture.name='Pantalán · '+kind;texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=true;texture.anisotropy=4;texture.needsUpdate=true;return texture;
 }
-function createResources(){const resources={geometries:[],materials:[],textures:[],textureByKind:new Map()};resources.material=k=>{const textureKind=SURFACES[k];let map=null;if(textureKind){if(!resources.textureByKind.has(textureKind)){const t=surfaceTexture(textureKind);resources.textureByKind.set(textureKind,t);resources.textures.push(t);}map=resources.textureByKind.get(textureKind);}const metallic=['steel','rail','orange','machine'].includes(k),material=new THREE.MeshStandardMaterial({color:colors[k],vertexColors:true,map,roughness:metallic?.57:k==='wood'?.83:.93,metalness:metallic?.32:k==='pile'?.18:0,side:THREE.DoubleSide,bumpMap:map,bumpScale:k==='wood'?.012:k==='weathered'?.025:k==='paving'||k==='grey'?.009:.006});resources.materials.push(material);return material;};let disposed=false;resources.dispose=()=>{if(disposed)return;disposed=true;for(const name of['geometries','materials','textures'])for(const value of resources[name])value.dispose();};return resources;}
+function createResources(){const resources={geometries:[],materials:[],textures:[],textureByKind:new Map()};resources.material=k=>{const textureKind=SURFACES[k];let map=null;if(textureKind){if(!resources.textureByKind.has(textureKind)){const t=surfaceTexture(textureKind);resources.textureByKind.set(textureKind,t);resources.textures.push(t);}map=resources.textureByKind.get(textureKind);}const metallic=['steel','rail','orange','machine'].includes(k),material=new THREE.MeshStandardMaterial({color:colors[k],vertexColors:true,map,roughness:metallic?.57:k==='wood'?.83:.93,metalness:metallic?.32:k==='pile'?.18:0,side:THREE.DoubleSide,transparent:k==='lampLens',opacity:k==='lampLens'?.56:1,depthWrite:k!=='lampLens',bumpMap:map,bumpScale:k==='wood'?.012:k==='weathered'?.025:k==='paving'||k==='grey'||k==='shoreGrey'?.009:.006});resources.materials.push(material);return material;};let disposed=false;resources.dispose=()=>{if(disposed)return;disposed=true;for(const name of['geometries','materials','textures'])for(const value of resources[name])value.dispose();};return resources;}
 class Batch{
  constructor(resources){this.parts=new Map();this.cube=new THREE.BoxGeometry();this.resources=resources;this.component='fabric';this.period='construccion';}
  tag(component,period='construccion'){this.component=component;this.period=period;return this;}
- add(k,g,m=IDENTITY,tint=1){const key=this.component+'|'+this.period+'|'+k;let out=this.parts.get(key);if(!out){out={p:[],n:[],c:[],uv:[],i:[]};this.parts.set(key,out);}if(!g.attributes.normal)g.computeVertexNormals();const a=g.attributes.position,na=g.attributes.normal,nm=new THREE.Matrix3().getNormalMatrix(m),p=new THREE.Vector3(),n=new THREE.Vector3(),offset=out.p.length/3;for(let j=0;j<a.count;j++){p.fromBufferAttribute(a,j).applyMatrix4(m);n.fromBufferAttribute(na,j).applyMatrix3(nm).normalize();out.p.push(p.x,p.y,p.z);out.n.push(n.x,n.y,n.z);out.c.push(tint,tint,tint);const ax=Math.abs(n.x),ay=Math.abs(n.y),az=Math.abs(n.z),scale=k==='wood'?1.5:k==='tactile'?.50:2;out.uv.push((ay>=ax&&ay>=az?p.x:ax>=az?p.z:p.x)/scale,(ay>=ax&&ay>=az?p.z:p.y)/scale);}if(g.index){for(let j=0;j<g.index.count;j++)out.i.push(offset+g.index.getX(j));}else for(let j=0;j<a.count;j++)out.i.push(offset+j);}
+ add(k,g,m=IDENTITY,tint=1){const key=this.component+'|'+this.period+'|'+k;let out=this.parts.get(key);if(!out){out={p:[],n:[],c:[],uv:[],i:[]};this.parts.set(key,out);}if(!g.attributes.normal)g.computeVertexNormals();const a=g.attributes.position,na=g.attributes.normal,nm=new THREE.Matrix3().getNormalMatrix(m),p=new THREE.Vector3(),n=new THREE.Vector3(),offset=out.p.length/3;for(let j=0;j<a.count;j++){p.fromBufferAttribute(a,j).applyMatrix4(m);n.fromBufferAttribute(na,j).applyMatrix3(nm).normalize();out.p.push(p.x,p.y,p.z);out.n.push(n.x,n.y,n.z);out.c.push(tint,tint,tint);const ax=Math.abs(n.x),ay=Math.abs(n.y),az=Math.abs(n.z),scale=k==='wood'?1.5:k==='tactile'?.50:2;if(k==='shoreGrey'&&ay>=ax&&ay>=az)out.uv.push((p.x+p.z)*Math.SQRT1_2/2.4,(p.z-p.x)*Math.SQRT1_2/2.4);else out.uv.push((ay>=ax&&ay>=az?p.x:ax>=az?p.z:p.x)/scale,(ay>=ax&&ay>=az?p.z:p.y)/scale);}if(g.index){for(let j=0;j<g.index.count;j++)out.i.push(offset+g.index.getX(j));}else for(let j=0;j<a.count;j++)out.i.push(offset+j);}
  box(k,x,y,z,w,h,d,yaw=0,tint=1){if(w<=0||h<=0||d<=0)return;this.add(k,this.cube,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(UP,yaw),new THREE.Vector3(w,h,d)),tint);}
  raw(k,points,tint=1){const kept=[];for(let i=0;i<points.length;i+=9){const a=new THREE.Vector3(...points.slice(i,i+3)),b=new THREE.Vector3(...points.slice(i+3,i+6)),c=new THREE.Vector3(...points.slice(i+6,i+9));if(b.sub(a).cross(c.sub(a)).lengthSq()>1e-14)kept.push(...points.slice(i,i+9));}if(!kept.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(kept,3));g.computeVertexNormals();this.add(k,g,IDENTITY,tint);g.dispose();}
  beam(k,a,b,w=.12,d=w,tint=1){const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),v=bv.clone().sub(av),len=v.length();if(len<.001)return;this.add(k,this.cube,new THREE.Matrix4().compose(av.add(bv).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(w,len,d)),tint);}
  tube(k,a,b,r=.1,tint=1,segments=12){const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),v=bv.clone().sub(av),len=v.length();if(len<.001)return;const g=new THREE.CylinderGeometry(r,r,len,segments,1);this.add(k,g,new THREE.Matrix4().compose(av.add(bv).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(UP,v.normalize()),new THREE.Vector3(1,1,1)),tint);g.dispose();}
  cylinder(k,x,y,z,rt,rb,h,tint=1,n=16){const g=new THREE.CylinderGeometry(rt,rb,h,n,1);this.add(k,g,new THREE.Matrix4().makeTranslation(x,y,z),tint);g.dispose();}
  ball(k,x,y,z,r,tint=1,scale=[1,1,1]){const g=new THREE.IcosahedronGeometry(r,1);this.add(k,g,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion(),new THREE.Vector3(...scale)),tint);g.dispose();}
- finish(name){const group=new THREE.Group();group.name=name;for(const[key,p]of this.parts){const[component,period,k]=key.split('|'),g=new THREE.BufferGeometry();for(const[n,a,s]of [['position',p.p,3],['normal',p.n,3],['color',p.c,3],['uv',p.uv,2]])g.setAttribute(n,new THREE.Float32BufferAttribute(a,s));g.setIndex(p.i);g.computeBoundingBox();g.computeBoundingSphere();const material=this.resources.material(k),mesh=new THREE.Mesh(g,material);mesh.name=`${name} · ${component} · ${k}`;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={pantalanFabric:true,component,period,materialKind:k,baseColor:material.color.clone(),baseMap:material.map,baseBumpMap:material.bumpMap};group.add(mesh);this.resources.geometries.push(g);}this.cube.dispose();return group;}
+ finish(name){const group=new THREE.Group();group.name=name;for(const[key,p]of this.parts){const[component,period,k]=key.split('|'),g=new THREE.BufferGeometry();for(const[n,a,s]of [['position',p.p,3],['normal',p.n,3],['color',p.c,3],['uv',p.uv,2]])g.setAttribute(n,new THREE.Float32BufferAttribute(a,s));g.setIndex(p.i);g.computeBoundingBox();g.computeBoundingSphere();const material=this.resources.material(k),mesh=new THREE.Mesh(g,material);mesh.name=`${name} · ${component} · ${k}`;mesh.castShadow=k!=='lampLens';mesh.receiveShadow=true;mesh.userData={pantalanFabric:true,component,period,materialKind:k,baseColor:material.color.clone(),baseMap:material.map,baseBumpMap:material.bumpMap};group.add(mesh);this.resources.geometries.push(g);}this.cube.dispose();return group;}
 }
 const quad=(a,b,c,d)=>[...a,...b,...c,...a,...c,...d];
+// Grey slabs appear obliquely bonded next to the five shoreline forms
+// in the supplier’s photo. Narrow, registered treatment only, not a
+// site-wide paving or a claim that one specific catalog size was fitted.
+const observedGreyPaving={start:243,end:271,outerC:-6.61};
 function slab(b,k,a,d,c1,c2,y1,y2,bottom,tint=1){
+ const split=observedGreyPaving.outerC;
+ if(k==='grey'&&b.component==='pavimento'&&a>=observedGreyPaving.start&&d<=observedGreyPaving.end&&c1<split&&c2>split){
+  slab(b,'grey',a,d,c1,split,y1,y2,bottom,tint);
+  slab(b,'shoreGrey',a,d,split,c2,y1,y2,bottom,tint);
+  return;
+ }
  const A=[a,y1,c1],B=[d,y2,c1],C=[d,y2,c2],D=[a,y1,c2],E=[a,bottom,c1],F=[d,bottom,c1],G=[d,bottom,c2],H=[a,bottom,c2];
  b.raw(k,[...quad(A,D,C,B),...quad(E,F,G,H),...quad(E,A,B,F),...quad(F,B,C,G),...quad(G,C,D,H),...quad(H,D,A,E)],tint);
 }
 function strip(b,k,points,width,thickness=.12,tint=1){for(let i=1;i<points.length;i++){const a=points[i-1],d=points[i],dx=d[0]-a[0],dz=d[2]-a[2],len=Math.hypot(dx,dz),nx=-dz/len*width/2,nz=dx/len*width/2;const A=[a[0]+nx,a[1],a[2]+nz],B=[d[0]+nx,d[1],d[2]+nz],C=[d[0]-nx,d[1],d[2]-nz],D=[a[0]-nx,a[1],a[2]-nz];b.raw(k,quad(A,B,C,D),tint);for(const [p,q]of [[A,B],[B,C],[C,D],[D,A]])b.raw(k,quad(p,[p[0],p[1]-thickness,p[2]],[q[0],q[1]-thickness,q[2]],q),tint*.96);}}
 function rail(b,a,d,{kind='rail',height=1.1,pickets=false,spacing=1.6}={}){const av=new THREE.Vector3(...a),dv=new THREE.Vector3(...d),length=av.distanceTo(dv),count=Math.max(1,Math.ceil(length/spacing));for(let i=0;i<=count;i++){const p=av.clone().lerp(dv,i/count);b.box(kind,p.x,p.y+height/2,p.z,.055,height,.055);}for(const h of [height*.48,height])b.beam(kind,[a[0],a[1]+h,a[2]],[d[0],d[1]+h,d[2]],.045,.045);if(pickets){const n=Math.ceil(length/.24);for(let i=0;i<n;i++){const p=av.clone().lerp(dv,(i+.5)/n);b.box(kind,p.x,p.y+height*.49,p.z,.022,height*.95,.035);}}}
+// ATP's installed cylindrical luminaire, documented up close, and the
+// municipal opening views of the play area and hopper. The mesh is a local
+// visual detail; retain the existing plan stations and modeled total height.
+const illustratedPaseoLamps=new Set([222,288]);
+function documentedLowLamp(b,s,y,c){
+ const foot=[[.119,0],[.119,.022],[.097,.047],[.078,.103],[.06,.185],[.06,1.18],
+  [.068,1.19],[.068,1.25],[.053,1.27],[.038,1.29],[.038,2.875],
+  [.06,2.91],[.097,2.942],[.1025,2.976],[.1025,3.015],[.073,3.036],[0,3.036]];
+ const g=new THREE.LatheGeometry(foot.map(p=>new THREE.Vector2(...p)),16);
+ b.add('lampBlack',g,new THREE.Matrix4().makeTranslation(s,y,c));g.dispose();
+ for(let j=0;j<4;j++)b.cylinder('lampBlack',s,y+1.195+j*.015,c,.068,.068,.005,1.06,12);
+ const d=[[0,3.026],[.080,3.026],[.086,3.23],[.086,3.26],[.079,3.294],[.059,3.315],[0,3.324]];
+ const lens=new THREE.LatheGeometry(d.map(p=>new THREE.Vector2(...p)),20);
+ b.add('lampLens',lens,new THREE.Matrix4().makeTranslation(s,y,c));lens.dispose();
+ b.cylinder('lampBlack',s,y+3.33,c,.055,.079,.02,1.03,18);
+ b.cylinder('lampBlack',s,y+3.279,c,.068,.077,.035,1,16);
+}
 function ladder(b,x,y,z,height,side='steel'){for(const sign of [-1,1])b.box(side,x+sign*.3,y+height/2,z,.055,height,.055);for(let h=.2;h<height;h+=.28)b.box(side,x,y+h,z,.65,.035,.035);}
 function wheel(b,x,y,z,r=.46,width=.26){b.tube('rubber',[x,y,z-width/2],[x,y,z+width/2],r,1,16);b.tube('steel',[x,y,z-width/2-.02],[x,y,z+width/2+.02],r*.38,1,12);}
 // The photographed arm of the preserved orange hopper is not the former
@@ -92,27 +126,6 @@ function palm(b,s,y,c,seed){const h=5.5+rand(seed)*1.8;b.cylinder('wood',s,y+h/2
  for(const sign of [-1,1])b.beam('wood',[s+sign*.85,y,c],[s,y+2.1,c],.07);}
 function bench(b,s,y,c,yaw=0){b.box('edge',s,y+.3,c,3.2,.6,.76,yaw);for(let j=0;j<16;j++)b.box('wood',s-1.5+j*.2,y+.65,c, .17,.08,.76,yaw,1.0);}
 function column(b,s,ground,c,top){const shape=new THREE.Shape();const r=.46;for(let i=0;i<3;i++){const a=i*TAU/3;for(const off of [-.14,.14]){const p=[Math.cos(a+off)*r,Math.sin(a+off)*r];i||off>0?shape.lineTo(...p):shape.moveTo(...p);}}shape.closePath();const g=new THREE.ExtrudeGeometry(shape,{depth:top-ground,bevelEnabled:false});const m=new THREE.Matrix4().makeRotationX(-Math.PI/2);m.setPosition(s,ground,c);b.add('edge',g,m);g.dispose();}
-// Sagunto ICV 2024/25: the seven light roof spines are in three groups.
-// Coordinates below are readings in the longitudinal/cartographic frame, not
-// a survey of pillar feet. Cross registration remains in the activity band
-// so the clear pedestrian strip, retaining edge and cycle route are unchanged.
-const paseoCentre=s=>-1-(s+125)*2.1/592.29;
-const paseoFloor=s=>s< -30?1.8+(s+125)*3.8/95:s<367.29?5.6:5.6+(s-367.29)*3.2/100;
-const roofTrace=[
- {g:1,h:7.2,slats:75,knots:[[-18,4],[-13,4.7],[-4,-2.1],[-1,-2.4],[15,3.8],[20,3.8]],posts:[-14,-6,4,13]},
- {g:1,h:8.3,slats:119,knots:[[16,-.7],[21,-1.7],[40,5.9],[43,5.4],[52,-1.8],[55,-1.7],[68,3.5],[72,4],[76,3]],posts:[24,36,51,67]},
- {g:2,h:9.4,slats:75,knots:[[122,-.9],[127,-1.7],[144,5.1],[147,5.2],[156,-1.6],[160,-1.3]],posts:[125,132,147,157]},
- {g:2,h:7.8,slats:85,knots:[[132,-2.7],[137,-2.1],[147,-9],[150,-9.5],[167,-2.6],[172,-3],[175,-3.6]],posts:[135,145,155,168]},
- {g:2,h:10.2,slats:71,knots:[[175,-2.5],[179,-2.5],[195,5],[198,4.7],[207,-2.3],[211,-2.4]],posts:[178,188,198,207]},
- {g:3,h:8.6,slats:76,knots:[[290,-3.2],[295,-3.5],[313,3.9],[315,4.1],[326,-3.2],[329,-3.1]],posts:[296,307,317,325]},
- {g:3,h:7,slats:99,knots:[[327,2.4],[332,2.7],[349,-4.4],[352,-5],[361,1.9],[362,2.1],[379,-3.6],[383,-3.3]],posts:[333,344,358,377]},
-].map(({knots,...r})=>({...r,knots:knots.map(([s,c])=>[s,paseoCentre(s)+.52*c-6.15]),start:knots[0][0],end:knots.at(-1)[0]}));
-const canopyHalfWidth=3.75,atSpine=(spine,s)=>{
- const i=spine.findIndex(k=>k[0]>=s);
- if(i<=0)return spine[i<0?spine.length-1:0][1];
- const [a,c]=spine[i-1],[b,d]=spine[i];
- return c+(d-c)*(s-a)/(b-a);
-};
 function pergola(b,r,index){
  const {knots,start,end,h,slats,posts}=r,length=end-start;
  const roof=s=>paseoFloor(s)+h+.43*Math.sin((s-start)/length*Math.PI),spine=s=>atSpine(knots,s);
@@ -129,13 +142,38 @@ function pergola(b,r,index){
  b.raw('edge',quad(...bands[0]));b.raw('edge',quad(...bands.at(-1).slice().reverse()));
  for(let j=0;j<slats;j++){const s=start+(j+.5)*length/slats,depth=.24+.34*(.5+.5*Math.sin((s-start)*.14+index)),c=spine(s);b.box('wood',s,roof(s)+.035,c,.14,depth,2*canopyHalfWidth,0,.86+rand(j+index*101)*.22);}
 }
-function tripod(b,s,c=0,{current=false,cap='concrete'}={}){const top=3.15,bottom=-10,spread=(top-bottom)/4,heads=[[-.63,-1.1],[-.63,1.1],[1.27,0]];for(let j=0;j<3;j++){const [dx,dz]=heads[j],len=Math.hypot(dx,dz),x=s+dx,z=c+dz,xx=x+dx/len*spread,zz=z+dz/len*spread;b.tube(current?'pile':'steel',[xx,bottom,zz],[x,top,z],.381,.84+rand(s+j)*.2,16);if(current)for(let k=0;k<3;k++){const lo=-.35+k*.45,hi=lo+.45+rand(s+j+k)*.3,a=rand(s*3+j*7+k)*TAU,da=.8+rand(s+k+9),surface=[];for(let v=0;v<4;v++){const aa=a+da*v/4,bb=a+da*(v+1)/4,at=(y,angle)=>{const t=(top-y)/(top-bottom);return[x+(xx-x)*t+Math.cos(angle)*.387,y,z+(zz-z)*t+Math.sin(angle)*.387];};surface.push(...quad(at(lo,aa),at(lo,bb),at(hi,bb),at(hi,aa)));}b.raw(k===0?'bio':'rust',surface,.75+rand(s+j)*.3);}}
+function tripod(b,s,c=0,{current=false,cap='concrete'}={}){const {top,bottom,heads,radius,halfDepth}=tripodProfile,spread=(top-bottom)/4;for(let j=0;j<3;j++){const [dx,dz]=heads[j],len=Math.hypot(dx,dz),x=s+dx,z=c+dz,xx=x+dx/len*spread,zz=z+dz/len*spread;b.tube(current?'pile':'steel',[xx,bottom,zz],[x,top,z],radius,.84+rand(s+j)*.2,16);if(current)for(let k=0;k<3;k++){const lo=-.35+k*.45,hi=lo+.45+rand(s+j+k)*.3,a=rand(s*3+j*7+k)*TAU,da=.8+rand(s+k+9),surface=[];for(let v=0;v<4;v++){const aa=a+da*v/4,bb=a+da*(v+1)/4,at=(y,angle)=>{const t=(top-y)/(top-bottom);return[x+(xx-x)*t+Math.cos(angle)*.387,y,z+(zz-z)*t+Math.sin(angle)*.387];};surface.push(...quad(at(lo,aa),at(lo,bb),at(hi,bb),at(hi,aa)));}b.raw(k===0?'bio':'rust',surface,.75+rand(s+j)*.3);}}
  // Large trapezoidal precast pile cap, not a generic full-width platform.
- const shape=new THREE.Shape(),profile=[[-3.55,4.15],[3.55,4.15],[3.55,3.45],[1.8,3.15],[1.8,2.75],[-1.8,2.75],[-1.8,3.15],[-3.55,3.45]];profile.forEach(([z,y],i)=>i?shape.lineTo(z,y):shape.moveTo(z,y));shape.closePath();const g=new THREE.ExtrudeGeometry(shape,{depth:1.7,bevelEnabled:false}),m=new THREE.Matrix4().makeRotationY(Math.PI/2);m.setPosition(s-.85,0,c);b.add(cap,g,m,current?.94:1);g.dispose();
+ const shape=new THREE.Shape(),profile=tripodProfile.cap;profile.forEach(([z,y],i)=>i?shape.lineTo(z,y):shape.moveTo(z,y));shape.closePath();const g=new THREE.ExtrudeGeometry(shape,{depth:1.7,bevelEnabled:false}),m=new THREE.Matrix4().makeRotationY(Math.PI/2);m.setPosition(s-halfDepth,0,c);b.add(cap,g,m,current?.94:1);g.dispose();
  for(const z of [-2.9,-1.0,1.0,2.9]){b.box(current?'rust':'dark',s,4.17,c+z,.6,.04,.3);for(const dx of[-.2,.2])b.cylinder(current?'rust':'steel',s+dx,4.21,c+z,.035,.035,.045,.85,6);}
 }
-function landSupport(b,s){for(const c of [-2.3,2.3]){b.box('concrete',s,1.6,c,.65,3.2,1.8);b.cylinder('concrete',s+.325,1.6,c,.3,.3,3.2,1,10);b.cylinder('concrete',s-.325,1.6,c,.3,.3,3.2,1,10);}b.box('concrete',s,3.6,0,1.7,1.1,7.2);}
-function transitionSupport(b,s,{current=false,c=0}={}){tripod(b,s,c-2.4,{current,cap:s>=1260?'steel':'concrete'});const k=s>=1260?'steel':'concrete';for(const sign of [-1,1])b.tube(current?'pile':'steel',[s+sign*3.5,-10,c+4.1],[s+sign*.35,3.15,c+4.1],.381,.88,16);b.box(k,s,3.8,c+4.1,1.8,.7,4.4);b.box(k,s,3.25,c+4.1,1.7,.4,1.8);}
+// Tramo 0 only: the Fundació archive has the original outline and section
+// drawings (diagnóstico, pp. 9–10). This is not a survey of the old datum.
+function landSupport(b,s){
+ const radius=.325,straightHalf=.9-radius,outline=new THREE.Shape();
+ outline.absarc(straightHalf,0,radius,-Math.PI/2,Math.PI/2,false);
+ outline.absarc(-straightHalf,0,radius,Math.PI/2,Math.PI*1.5,false);
+ outline.closePath();
+ const pile=new THREE.ExtrudeGeometry(outline,{depth:3.2,curveSegments:12,bevelEnabled:false});
+ const upright=new THREE.Matrix4().makeRotationX(-Math.PI/2);
+ for(const c of [-1.15,1.15])b.add('concrete',pile,upright.setPosition(s,0,c));
+ pile.dispose();
+ // The TFG redrawing (Pérez Piqueras, 2024, plan 2.2) resolves small
+ // dimensions in the archive scan: 9 m across, the two wings are 1.50 m
+ // wide along station, and the central block is 2.00 m. Keep the existing
+ // y of the interface with the beams; the drawing gives thickness, not datum.
+ const half=[[-4.5,.75],[-2.08,.75],[-1.8,.75],[-1.6,1],[1.6,1],[1.8,.75],[2.08,.75],[4.5,.75]];
+ const top=4.15,under=c=>top-1+.70*Math.max(0,(Math.abs(c)-2.08)/2.42);
+ const edge=([c,w])=>[[s-w,top,c],[s+w,top,c],[s+w,under(c),c],[s-w,under(c),c]];
+ const slices=half.map(edge);
+ for(let i=1;i<slices.length;i++){
+  const [a,d]=[slices[i-1],slices[i]];
+  b.raw('concrete',[...quad(a[0],d[0],d[1],a[1]),...quad(a[2],d[2],d[3],a[3]),
+    ...quad(a[0],a[3],d[3],d[0]),...quad(a[1],d[1],d[2],a[2])]);
+ }
+ b.raw('concrete',quad(...slices[0]));b.raw('concrete',quad(...slices.at(-1).slice().reverse()));
+}
+function transitionSupport(b,s,{current=false,c=0}={}){const {mainOffset,pairOffset,pairHead,pairFoot}=transitionProfile,{top,bottom,radius}=tripodProfile;tripod(b,s,c+mainOffset,{current,cap:s>=1260?'steel':'concrete'});const k=s>=1260?'steel':'concrete';for(const sign of [-1,1])b.tube(current?'pile':'steel',[s+sign*pairFoot,bottom,c+pairOffset],[s+sign*pairHead,top,c+pairOffset],radius,.88,16);b.box(k,s,3.8,c+pairOffset,1.8,.7,4.4);b.box(k,s,3.25,c+pairOffset,1.7,.4,1.8);}
 function concreteSpan(b,a,d,width=7.2,wide=false){const cs=wide?[-6.25,-4.94,-3.09,-.79,1.06,3.36,5.21,7.06].map(v=>v-.4):[-3,-1.15,1.15,3];for(const c of cs){b.box('aged',(a+d)/2,4.25,c,d-a-.08,.2,.6);b.box('concrete',(a+d)/2,4.9,c,d-a-.08,1.1,.2);b.box('concrete',(a+d)/2,5.55,c,d-a-.08,.2,1.2);}b.box('aged',(a+d)/2,5.71,0,d-a-.08,.12,width);for(const c of [-width/2+.13,width/2-.13]){b.box('concrete',(a+d)/2,5.84,c,d-a,.26,.24);rail(b,[a,5.97,c],[d,5.97,c],{kind:'steel',height:1.04});}b.box('dark',(a+d)/2,5.785,width/2-1.78,d-a-.05,.025,3.15);}
 function coveredConveyor(b,start,end,{cross=-1.65,y=6.8}={}){for(let s=start;s<end-.01;s+=5){const d=Math.min(s+5,end),mid=(s+d)/2;b.box('rubber',mid,y,cross,d-s,.09,1.15);for(const c of [cross-.88,cross+.88]){b.box('steel',s,6.35,c,.075,1.14,.075);b.box('steel',mid,y-.20,c,d-s,.12,.12);}b.box('steel',s,y-.17,cross,.10,.11,1.85);const profile=[[-1.20,0],[-1.20,.75],[-.88,1.20],[0,1.45],[.88,1.20],[1.20,.75],[1.20,0]];for(let j=1;j<profile.length;j++){const A=profile[j-1],D=profile[j];b.raw('steel',quad([s,y+A[1],cross+A[0]],[d,y+A[1],cross+A[0]],[d,y+D[1],cross+D[0]],[s,y+D[1],cross+D[0]]),.87+rand(Math.floor(s)+j)*.14);b.beam('dark',[s,y+A[1],cross+A[0]],[s,y+D[1],cross+D[0]],.03,.03);}}
 }
@@ -175,6 +213,18 @@ function lookoutBench(b,s,y,c,yaw){
  // Timber caps share the observed oblique orientation of each light block.
  for(const offset of [-.22,-.073,.073,.22])b.box('wood',s+offset*dx,y+.51,c+offset*dz,2.3,.055,.13,yaw);
 }
+
+// One backed bench on the paved end, separate from the timber deck. Its
+// placement is read from ICV 2025 and finished-work photos (COMSA/Cebrián).
+// Height, frame and slat dimensions are interpretive, not a survey.
+function terminalLookoutBench(b){
+ const s=462.83,c=-7.65,y=paseoFloor(s);
+ b.tag('banco-remate-mirador','espacios');
+ b.box('edge',s,y+.262,c,.72,.612,2.06,0,1.04);
+ for(const d of [-.23,-.078,.074,.226])b.box('wood',s+d,y+.584,c,.13,.036,1.98);
+ for(const q of [-.70,.70])b.beam('steel',[s-.22,y+.53,c+q],[s-.32,y+.955,c+q],.038);
+ for(let i=0;i<4;i++)b.box('wood',s-.25-i*.022,y+.710+i*.074,c,.046,.057,1.98);
+}
 // Painted finish from ICV true ortho 2025 and COMSA's completed-work
 // photograph. This station is the paint limit, not the end of the route.
 const cycleFinish={redEnd:428.25,stopBar:427.8,word:426.8,dashesFrom:367};
@@ -184,16 +234,47 @@ function cycleSample(route,s){
  const a=route[i-1],z=route[i],u=(s-a[0])/(z[0]-a[0]);
  return [s,a[1]+u*(z[1]-a[1]),a[2]+u*(z[2]-a[2])];
 }
+// The open joints were artifacts of ending every segment with a separate
+// perpendicular cap. Join only the three visible turns, with one common
+// section on each turn and the original grade on both sides of the axis.
+// The red/grey seam is itself an unchanged section, not one of the turns.
+const cycleTurnGuards=new Map([[424,[.35,.40]],[428,[.11,.14]],[443,[.32,.32]]]);
+function joinedCycleDeck(b,route,redEnd){
+ const width=3.15,half=width/2,depth=.18;
+ const points=[...route.filter(p=>p[0]<redEnd),cycleSample(route,redEnd),...route.filter(p=>p[0]>redEnd)];
+ const normals=points.slice(1).map((p,i)=>{const a=points[i],ds=p[0]-a[0],dc=p[2]-a[2],d=Math.hypot(ds,dc);return [-dc/d,ds/d];});
+ const miter=i=>{
+  const [u,v]=normals[i-1],[x,z]=normals[i],dot=u*x+v*z;
+  return [(u+x)/(1+dot),(v+z)/(1+dot)];
+ };
+ const at=(p,[u,v])=>[[p[0]+u*half,p[1],p[2]+v*half],p,[p[0]-u*half,p[1],p[2]-v*half]];
+ const skirt=(k,p,q)=>b.raw(k,quad(p,[p[0],p[1]-depth,p[2]],[q[0],q[1]-depth,q[2]],q),.96);
+ for(let i=0;i<points.length-1;i++){
+  const a=points[i],z=points[i+1],k=z[0]<=redEnd?'cycle':'grey',n=normals[i];
+  const from=cycleTurnGuards.get(a[0]),to=cycleTurnGuards.get(z[0]);
+  if(!from&&!to){strip(b,k,[a,z],width,depth);continue;}
+  const sections=[at(a,from?miter(i):n)];
+  if(from)sections.push(at(cycleSample(points,a[0]+from[1]),n));
+  if(to)sections.push(at(cycleSample(points,z[0]-to[0]),n));
+  sections.push(at(z,to?miter(i+1):n));
+  for(let j=1;j<sections.length;j++){
+   const [l,p,r]=sections[j-1],[m,q,right]=sections[j];
+   // The centerline is an explicit shared edge of the two grade surfaces.
+   b.raw(k,[...quad(l,m,q,p),...quad(p,q,right,r)]);
+   skirt(k,l,m);skirt(k,right,r);
+  }
+  if(!from)skirt(k,sections[0][2],sections[0][0]);
+  if(!to)skirt(k,sections.at(-1)[0],sections.at(-1)[2]);
+ }
+}
 function paintedCycle(b,route){
- const {redEnd,stopBar,word,dashesFrom}=cycleFinish,boundary=cycleSample(route,redEnd);
- const before=route.filter(p=>p[0]<redEnd),after=route.filter(p=>p[0]>redEnd);
- strip(b,'cycle',[...before,boundary],3.15,.18);
- strip(b,'grey',[boundary,...after],3.15,.18);
+ const {redEnd,stopBar,word,dashesFrom}=cycleFinish;
+ joinedCycleDeck(b,route,redEnd);
  const at=(s,localC)=>{const [,y,c]=cycleSample(route,s);return [s,y+.013,c+localC];};
- const stroke=(a,z,width=.075)=>{
+ const stroke=(a,z,width=.075,projectMark=at)=>{
   const ds=z[0]-a[0],dc=z[1]-a[1],length=Math.hypot(ds,dc);if(length<.001)return;
   const u=-dc*width/(2*length),v=ds*width/(2*length);
-  b.raw('white',quad(at(a[0]+u,a[1]+v),at(z[0]+u,z[1]+v),at(z[0]-u,z[1]-v),at(a[0]-u,a[1]-v)));
+  b.raw('white',quad(projectMark(a[0]+u,a[1]+v),projectMark(z[0]+u,z[1]+v),projectMark(z[0]-u,z[1]-v),projectMark(a[0]-u,a[1]-v)));
  };
  for(let j=0;j<route.length-1&&route[j][0]<dashesFrom;j+=3){
   const endStation=Math.min(route[Math.min(j+1,route.length-1)][0],dashesFrom);
@@ -219,6 +300,33 @@ function paintedCycle(b,route){
    last=transformed;
   }
  }
+ // The opening photograph 4494 shows the bicycle and the inward arrow
+ // opposite STOP, not a closure or an extension of the lane. The traced
+ // paint follows the rendered road tangent and keeps a narrow layer above it.
+ const onto=(s,c)=>{
+  const i=route.findIndex(p=>p[0]>=s),a=route[i-1],z=route[i],ds=z[0]-a[0],dc=z[2]-a[2],d=Math.hypot(ds,dc);
+  const [x,y,v]=cycleSample(route,s);
+  return [x-dc/d*c,y+.014,v+ds/d*c];
+ };
+ const path=(points,width=.045)=>{
+  for(let i=1;i<points.length;i++)stroke(points[i-1],points[i],width,onto);
+ };
+ const bikeS=427.05,far=-1.145,near=-.447,mid=(far+near)/2;
+ b.tag('carril-marca-bici','entorno');
+ for(const c of [far,near]){
+  const wheel=Array.from({length:25},(_,i)=>[bikeS+.185*Math.sin(i*TAU/24),c+.146*Math.cos(i*TAU/24)]);
+  path(wheel,.039);
+ }
+ const chain=[bikeS-.01,mid+.06],saddle=[bikeS-.315,mid+.115],head=[bikeS-.235,far+.075],reach=[bikeS-.415,far+.038];
+ path([[bikeS,near],chain,head,[bikeS,far]],.042);
+ path([[bikeS,near],saddle,chain],.039);
+ path([saddle,[bikeS-.278,far+.18],head,reach,[bikeS-.420,far+.208]],.035);
+ path([[bikeS-.349,mid-.005],[bikeS-.348,mid+.182]],.037);
+ b.tag('carril-marca-flecha','entorno');
+ const arrowC=-.80,stem=.060,edge=.239,tip=425.24,shoulder=425.67,heel=426.03;
+ const A=(s,c)=>onto(s,arrowC+c);
+ b.raw('white',[...quad(A(shoulder,-stem),A(heel,-stem),A(heel,stem),A(shoulder,stem)),
+   ...A(tip,0),...A(shoulder,edge),...A(shoulder,-edge)]);
 }
 // The photographed bench beside the play zone is a zigzag of light
 // faceted concrete, not one of the repeated wooden promenade benches.
@@ -370,7 +478,7 @@ function promenade({heightAt,project,site,data,f,resources}){
  // Neutral interpretation panels: historical photographs are not embedded.
  current.tag('interpretacion','memoria');for(const s of [48,170,316]){const c=cc(s)-10.4;current.box('steel',s,floor(s)+1.15,c,.16,2.3,2.4);current.box('aged',s+.1,floor(s)+1.2,c,.035,1.5,2.0);}
  current.tag('estancia','espacios');for(let s=-15;s<360;s+=24){const c=cc(s)-10.5;current.box('edge',s,floor(s)+.18,c,3.8,.36,1.2);current.box('soil',s,floor(s)+.38,c,3.45,.06,1);current.tag('vegetacion','entorno');palm(current,s,floor(s)+.4,c,Math.floor(s));current.tag('estancia','espacios');if(s!==225&&s+7!==112)bench(current,s+7,floor(s),c-.25);}
- current.tag('iluminacion','espacios');for(let s=-30;s<458;s+=22){const c=cc(s)+2.9,y=floor(s);current.box('rust',s,y+3.5,c,.14,7,.14);current.box('rust',s-.65,y+6.68,c,1.45,.09,.13);current.box('white',s-1.15,y+6.60,c,.6,.04,.16);if(s+10!==112){current.cylinder('dark',s+10,y+1.6,cc(s)-11.5,.055,.055,3.2,1,8);current.cylinder('white',s+10,y+3.2,cc(s)-11.5,.13,.13,.28,1,10);}}
+ current.tag('iluminacion','espacios');for(let s=-30;s<458;s+=22){const c=cc(s)+2.9,y=floor(s);current.box('rust',s,y+3.5,c,.14,7,.14);current.box('rust',s-.65,y+6.68,c,1.45,.09,.13);current.box('white',s-1.15,y+6.60,c,.6,.04,.16);const low=s+10,lowC=cc(s)-11.5;if(illustratedPaseoLamps.has(low))documentedLowLamp(current,low,y,lowC);else if(low!==112){current.cylinder('dark',low,y+1.6,lowC,.055,.055,3.2,1,8);current.cylinder('white',low,y+3.2,lowC,.13,.13,.28,1,10);}}
  // Hopper position is an OSM feature, not a convenient free placement.
  current.tag('tolva','memoria');const hp=f.local(project(...(site.hopperCoordinate??[-.2079099,39.6531477])));current.box('rock',hp.s,floor(hp.s)+.03,hp.c,8.0,.06,6.1);hopper(current,hp.s,floor(hp.s)+.05,hp.c);
  // Seven modest play elements. Their exact commercial shapes are interpreted.
@@ -417,6 +525,7 @@ function promenade({heightAt,project,site,data,f,resources}){
  current.tag('asientos-juegos','espacios');for(const [i,[s,c,kind]] of playBenchSeats.entries())sculpturalSeat(current,kind,s,floor(s),c,i===1?-.10:.12);
  shoreRestFurniture(current);
  current.tag('bancos-mirador','espacios');for(const [s,c,yaw] of lookoutBenches)lookoutBench(current,s,floor(s)+.007,c,yaw);
+ terminalLookoutBench(current);
  // Bicycle arrows and physical drainage on the lower public lane.
  current.tag('carril','entorno');for(const x of[-100,80,260,410]){const y=x<340?2.65:2.65+(x-340)/103*(floor(443)-2.65),z=10.2-(x+136)/570*1.5;for(const sign of[-1,1]){const c=z+sign*.75;current.box('white',x,y+.022,c,1.2,.018,.08);current.raw('white',[x+sign*.9,y+.032,c,x+sign*.3,y+.032,c-.30,x+sign*.3,y+.032,c+.30]);}}
  current.tag('drenaje','construccion');for(let x=0;x<360;x+=18){const z=cc(x)+2.1;current.box('dark',x,5.608,z,1.1,.018,.22);for(let j=0;j<10;j++)current.box('steel',x-.5+j*.11,5.626,z,.035,.022,.22);}
@@ -424,7 +533,7 @@ function promenade({heightAt,project,site,data,f,resources}){
  currentGroup.traverse(mesh=>{
   if(!mesh.isMesh)return;
   const {component,materialKind}=mesh.userData;
-  mesh.userData.publicWalkingSurface=['paving','grey','cycle'].includes(materialKind)||
+  mesh.userData.publicWalkingSurface=['paving','grey','cycle','shoreGrey'].includes(materialKind)||
    (materialKind==='edge'&&['acceso','escalera-mar'].includes(component))||
    (materialKind==='wood'&&component==='mirador');
  });
