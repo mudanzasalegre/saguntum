@@ -8,6 +8,7 @@ import {refineFosoTerrain} from './castle-ciudadela-foso-refine.js';
 import {conservationGround} from './territory-heritage-ground.js';
 import {setSurfaceBuildings,terrainTextureLimits} from './territory-surface-photo.js';
 import {describeGroundEffect} from './territory-ground-effects.js';
+import {fetchTerritoryHeightBytes} from './territory-height-transport.js';
 import {marjalPanoramaApronGeometry,marjalPanoramaApronMaterial} from './territory-marjal-panoramica-ground.js';
 
 export async function resource(url, type='json') {
@@ -18,7 +19,8 @@ export async function resource(url, type='json') {
 export const territoryBase='./assets/territory/';
 export const networkBase='./assets/network/';
 export async function loadElevation(meta) {
-  const load=async grid=>({...grid, data:new Int16Array(await resource(territoryBase+grid.heights,'arrayBuffer'))});
+  const bytes=name=>resource(territoryBase+name,'arrayBuffer');
+  const load=async grid=>({...grid, data:new Int16Array(await fetchTerritoryHeightBytes(grid,bytes))});
   async function regional(){
     if(typeof DecompressionStream==='undefined')return [];
     const index=await resource(territoryBase+'atlas-relief/index.json');

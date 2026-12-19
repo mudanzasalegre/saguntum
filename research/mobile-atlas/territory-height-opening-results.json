@@ -1,0 +1,435 @@
+{
+  "base": "af1f7a5ce52cfc8defa4ddb8333b90eba5c84e3e",
+  "baseDistTree": "039b925dbcc7b740acc899fbe6255034c47d1e20",
+  "localSizesOnly": true,
+  "viewportCss": [
+    375,
+    664
+  ],
+  "dpr": 3,
+  "engine": "WebKit WPE emulated / WebGL2",
+  "cases": [
+    {
+      "ok": true,
+      "frontend": "atlas",
+      "mode": "base",
+      "opening": {
+        "heightAGL": 13518,
+        "mode": "webgl2",
+        "range": 21150
+      },
+      "errors": [],
+      "missing": [],
+      "received": [
+        [
+          "heights.bin",
+          1376122
+        ],
+        [
+          "heights-core.bin",
+          1683682
+        ]
+      ],
+      "faults": [],
+      "visits": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario",
+          "camera": {
+            "mode": "orbit",
+            "eye": [
+              3600.9475870036076,
+              165.55956969943873,
+              -782.4566522584319
+            ],
+            "target": [
+              3370.9299499791405,
+              83.69065681314186,
+              -684.638481889441
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 28.947500000000012,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "range": 263,
+          "heightAGL": 121
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "camera": {
+            "mode": "orbit",
+            "eye": [
+              3302.1669052958678,
+              389.0336156704702,
+              -108.10697913102604
+            ],
+            "target": [
+              3128.5969241416155,
+              171.09545379291922,
+              -364.91936782940525
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 46,
+            "targetLift": 2.520642407128321,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "range": 379,
+          "heightAGL": 327
+        }
+      ],
+      "firstRenderPngSha256": "d2412cb02dbbb95735cad8d21b802d64137c404e4c32f285c7e28f726565523e"
+    },
+    {
+      "ok": true,
+      "frontend": "sim",
+      "mode": "base",
+      "opening": {
+        "heightAGL": 13518,
+        "mode": "webgl2",
+        "range": 21150
+      },
+      "errors": [],
+      "missing": [],
+      "received": [
+        [
+          "heights.bin",
+          1376122
+        ],
+        [
+          "heights-core.bin",
+          1683682
+        ]
+      ],
+      "faults": [],
+      "visits": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario",
+          "camera": {
+            "mode": "orbit",
+            "eye": [
+              3706.447355783308,
+              383.51898629995594,
+              -485.19206804439455
+            ],
+            "target": [
+              3412.8493582559718,
+              82.61694413986496,
+              -646.0684740684353
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 25.318998482570954,
+            "visitPose": true,
+            "untouched": true
+          },
+          "range": 450,
+          "heightAGL": 281
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "camera": {
+            "mode": "orbit",
+            "eye": [
+              3302.1669052958678,
+              389.0336156704702,
+              -108.10697913102604
+            ],
+            "target": [
+              3128.5969241416155,
+              171.09545379291922,
+              -364.91936782940525
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 46,
+            "targetLift": 2.925299999999993,
+            "visitPose": true,
+            "untouched": true
+          },
+          "range": 379,
+          "heightAGL": 327
+        }
+      ],
+      "firstRenderPngSha256": "9cc92cf33489425da56f0643cb3a732fe5d1b9b2dd67fd1d2bb445c210ae1197"
+    },
+    {
+      "ok": true,
+      "frontend": "atlas",
+      "mode": "candidate",
+      "opening": {
+        "heightAGL": 13518,
+        "mode": "webgl2",
+        "range": 21150
+      },
+      "errors": [],
+      "missing": [],
+      "received": [
+        [
+          "heights-row-delta-8171ac8eb67a0478.gz",
+          526011
+        ],
+        [
+          "heights-core-row-delta-89262405a8035eff.gz",
+          255409
+        ]
+      ],
+      "faults": [],
+      "visits": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario",
+          "camera": {
+            "mode": "orbit",
+            "eye": [
+              8154.14702663535,
+              9572.335575059635,
+              12047.002160035685
+            ],
+            "target": [
+              5180.103832381895,
+              37.35095390347466,
+              979.980692432261
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 12.350953903474661,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "range": 14908,
+          "heightAGL": 9572
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "camera": {
+            "mode": "orbit",
+            "eye": [
+              3302.1669052958678,
+              389.0336156704702,
+              -108.10697913102604
+            ],
+            "target": [
+              3128.5969241416155,
+              171.09545379291922,
+              -364.91936782940525
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 46,
+            "targetLift": 2.925299999999993,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "range": 379,
+          "heightAGL": 327
+        }
+      ],
+      "firstRenderPngSha256": "d2412cb02dbbb95735cad8d21b802d64137c404e4c32f285c7e28f726565523e"
+    },
+    {
+      "ok": true,
+      "frontend": "sim",
+      "mode": "candidate",
+      "opening": {
+        "heightAGL": 13518,
+        "mode": "webgl2",
+        "range": 21150
+      },
+      "errors": [],
+      "missing": [],
+      "received": [
+        [
+          "heights-row-delta-8171ac8eb67a0478.gz",
+          526011
+        ],
+        [
+          "heights-core-row-delta-89262405a8035eff.gz",
+          255409
+        ]
+      ],
+      "faults": [],
+      "visits": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario",
+          "camera": {
+            "mode": "orbit",
+            "eye": [
+              3600.9475870036076,
+              165.55956969943873,
+              -782.4566522584319
+            ],
+            "target": [
+              3370.9299499791405,
+              83.69065681314186,
+              -684.638481889441
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 28.947500000000012,
+            "visitPose": true,
+            "untouched": true
+          },
+          "range": 263,
+          "heightAGL": 121
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "camera": {
+            "mode": "orbit",
+            "eye": [
+              3302.1669052958678,
+              389.0336156704702,
+              -108.10697913102604
+            ],
+            "target": [
+              3128.5969241416155,
+              171.09545379291922,
+              -364.91936782940525
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 46,
+            "targetLift": 2.925299999999993,
+            "visitPose": true,
+            "untouched": true
+          },
+          "range": 379,
+          "heightAGL": 327
+        }
+      ],
+      "firstRenderPngSha256": "9cc92cf33489425da56f0643cb3a732fe5d1b9b2dd67fd1d2bb445c210ae1197"
+    },
+    {
+      "ok": true,
+      "frontend": "atlas",
+      "mode": "fallback",
+      "opening": {
+        "heightAGL": 13518,
+        "mode": "webgl2",
+        "range": 21150
+      },
+      "errors": [],
+      "missing": [],
+      "received": [
+        [
+          "heights-row-delta-8171ac8eb67a0478.gz",
+          526011
+        ],
+        [
+          "heights-core-row-delta-89262405a8035eff.gz",
+          255409
+        ],
+        [
+          "heights-core.bin",
+          1683682
+        ],
+        [
+          "heights.bin",
+          1376122
+        ]
+      ],
+      "faults": [
+        "bad gzip base",
+        "HTTP 503 core"
+      ],
+      "visits": [
+        {
+          "place": "santa-maria",
+          "stop": "santa-maria-campanario",
+          "camera": {
+            "mode": "orbit",
+            "eye": [
+              3600.9475870036076,
+              165.55956969943873,
+              -782.4566522584319
+            ],
+            "target": [
+              3370.9299499791405,
+              83.69065681314186,
+              -684.638481889441
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 38,
+            "targetLift": 28.947500000000012,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "range": 263,
+          "heightAGL": 121
+        },
+        {
+          "place": "castle",
+          "stop": "ciudadela",
+          "camera": {
+            "mode": "orbit",
+            "eye": [
+              3302.1669052958678,
+              389.0336156704702,
+              -108.10697913102604
+            ],
+            "target": [
+              3128.5969241416155,
+              171.09545379291922,
+              -364.91936782940525
+            ],
+            "yaw": 0,
+            "pitch": 0,
+            "fov": 46,
+            "targetLift": 2.925299999999993,
+            "visitPose": true,
+            "untouched": true,
+            "look": {
+              "aimed": false,
+              "bank": 0
+            }
+          },
+          "range": 379,
+          "heightAGL": 327
+        }
+      ],
+      "firstRenderPngSha256": "d2412cb02dbbb95735cad8d21b802d64137c404e4c32f285c7e28f726565523e"
+    }
+  ],
+  "overlaySha256": {
+    "js/territory-height-transport.js": "ee8464d363616eabbf30c2676c58e1d4c8012ee58f7dc367130f82ef163fece7",
+    "js/territory-ground.js": "856d003d5d79a858dbddd24b5cca9c1da718b95db506b44272e393dff3c79c47",
+    "assets/territory/world.json": "2e9f31fc112d7e46411168155f56c5f25a931361df0208d253c02c83f2e337ed",
+    "assets/territory/heights-core-row-delta-89262405a8035eff.gz": "ec1ab70db21346235c23254c8ede8db9e7fcbb9b3d832281a1f6cadf779cdac0",
+    "assets/territory/heights-row-delta-8171ac8eb67a0478.gz": "26b801e5e7f6818400a40287e79a7b50458e1b21c53554ee58bd63f58d0e69a1"
+  }
+}
