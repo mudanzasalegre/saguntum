@@ -1,5 +1,23 @@
 # Sincronización de Sites a GitHub
 
+## Puerta del Circo, Fórum, Necrópolis y muro de Diana · 19 de diciembre de 2026
+
+[Explorar la ciudad](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [El suelo y los restos arqueológicos](edificios/patrimonio/movil/README.md#el-suelo-y-los-restos-arqueológicos) · [Ermita de San Miguel](edificios/sant-miquel.md)
+
+El móvil recorta las cuatro zonas de excavación solo cuando llega el modelo correspondiente. El muro de Diana conserva su grupo geométrico y su patio. Las aceras, los alcorques y las calzadas se apoyan en el relieve de la ciudad. El plano de Gerencia se envía en gzip y conserva los 451.676 bytes al descomprimirlo. También se integran la roca con placa del Senillar y las referencias de las fichas del Teatro y del paseo del Pantalán.
+
+En el dominio público se hicieron 37 encuadres de zoom libre tanto en escritorio como en teléfono emulado. Por separado se abrieron las seis vistas regionales y los 37 lugares en el Atlas de escritorio, las primeras paradas de los 37 lugares en el Simulador y los 21 pasos de navegación de sectores en el teléfono. Se cotejaron 145 respuestas. Los 144 recursos coincidieron byte por byte y la portada conservó su contenido con el script añadido por la plataforma. Las [pruebas locales](../research/test-phone-excavations.mjs) verificaron 576 líneas de visión en los recortes, los cinco alcorques y la vista del muro desde el patio.
+
+| Registro | Valor |
+| --- | --- |
+| Versión de Sites | 79 · `appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_718f7cface788191b993b0d62d050142` |
+| Despliegue | `appgdep_6b26c655076c81918296e2f0ca17fdcf` · `succeeded` |
+| Fuente de Sites | `3d7fcae1d65f74d1f99bbaa85fd7982eddff60fe` |
+| Aplicación probada | [579031c](https://github.com/mudanzasalegre/saguntum/commit/579031c4da60a90abd7ae5182fbd13328a3e195f) |
+| Árbol de `dist/` | `61d4cc2dd4f46ef26d041a865d40253f5191f388` |
+| Inventario de la aplicación | 2.864 archivos · 265.977.967 bytes · SHA-256 `af8a59c651c2242d8b551c38a4411667d19ad9b4cf4748a6a29d0b90bdde761d` |
+| Paquete de Sites, incluida la configuración | 2.865 archivos · 268.195.840 bytes · `sha256:a2a3f357349716822c7fae5d4bf2cb299587abc59e96f05b65bf1dc4bf8c9352` |
+
 ## Zoom, Castillo e iluminación del Simulador · 19 de diciembre de 2026
 
 [Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Comparativa del patrimonio](edificios/patrimonio/README.md) · [San Miguel](edificios/sant-miquel.md)
