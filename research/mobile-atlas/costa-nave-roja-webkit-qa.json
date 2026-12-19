@@ -1,0 +1,178 @@
+{
+  "atlas": {
+    "baseline": {
+      "tag": "atlas-base",
+      "frontage": {
+        "proof": {
+          "native": true,
+          "warehouse": true,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9207.58199392876,
+            15.200000000000003,
+            1793.803532445803
+          ],
+          "target": [
+            9125.723713236603,
+            6.6,
+            1813.6081248961377
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 2.5999999999999996,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 85,
+        "above": 13,
+        "triangles": 1774050
+      },
+      "ok": true
+    },
+    "candidate": {
+      "tag": "atlas-test",
+      "frontage": {
+        "proof": {
+          "native": true,
+          "warehouse": true,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9207.58199392876,
+            15.200000000000003,
+            1793.803532445803
+          ],
+          "target": [
+            9125.723713236603,
+            6.6,
+            1813.6081248961377
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 2.5999999999999996,
+          "visitPose": true,
+          "untouched": true,
+          "look": {
+            "aimed": false,
+            "bank": 0
+          }
+        },
+        "range": 85,
+        "above": 13,
+        "triangles": 641976
+      },
+      "ok": true
+    },
+    "plan": {
+      "tag": "atlas-test-plano",
+      "ok": true
+    },
+    "frontageMedianRGB": [
+      [
+        92,
+        85,
+        67
+      ],
+      [
+        67,
+        28,
+        25
+      ]
+    ]
+  },
+  "sim": {
+    "baseline": {
+      "tag": "sim-base",
+      "frontage": {
+        "proof": {
+          "native": true,
+          "warehouse": true,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9207.58199392876,
+            15.200000000000003,
+            1793.803532445803
+          ],
+          "target": [
+            9125.723713236603,
+            6.6,
+            1813.6081248961377
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 2.5999999999999996,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 85,
+        "above": 13,
+        "triangles": 1687606
+      },
+      "ok": true
+    },
+    "candidate": {
+      "tag": "sim-test",
+      "frontage": {
+        "proof": {
+          "native": true,
+          "warehouse": true,
+          "slots": 1
+        },
+        "camera": {
+          "mode": "orbit",
+          "eye": [
+            9207.58199392876,
+            15.200000000000003,
+            1793.803532445803
+          ],
+          "target": [
+            9125.723713236603,
+            6.6,
+            1813.6081248961377
+          ],
+          "yaw": 0,
+          "pitch": 0,
+          "fov": 40,
+          "targetLift": 2.5999999999999996,
+          "visitPose": true,
+          "untouched": true
+        },
+        "range": 85,
+        "above": 13,
+        "triangles": 1689814
+      },
+      "ok": true
+    },
+    "plan": {
+      "tag": "sim-test-plano",
+      "ok": true
+    },
+    "frontageMedianRGB": [
+      [
+        93,
+        83,
+        74
+      ],
+      [
+        69,
+        29,
+        31
+      ]
+    ]
+  }
+}
