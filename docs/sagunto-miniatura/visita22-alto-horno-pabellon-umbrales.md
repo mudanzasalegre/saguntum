@@ -17,3 +17,9 @@ Comprobación para la futura maqueta: registrar primero el testero y la posició
 La [foto de María Sanz de julio de 2025](https://www.traveler.es/articulos/en-el-interior-del-unico-alto-horno-de-espana-que-puede-visitarse-por-dentro), publicada en octubre, ofrece el otro encuadre (la imagen cuyo pie habla de las toberas). Se comprueba la tipología del umbral en ambos años y se distingue el pavimento adyacente de la zona interior. Los codos de ambos lados y la costilla revestida ayudan a buscar el sector en planta, pero la toma no incluye el enlace con el puente: **ni repetición ni coordenadas de las otras bocas inferidas**. No se han importado fotos ni cambiado alturas.
 
 Con las dos fuentes del estado terminado de 2023 y 2025 se preparó posteriormente un [estudio interior separado](visita22-alto-horno-pabellon-audiovisual.md). Cubre únicamente lo visible, sin convertir la foto de obra en la sala actual ni representar una distribución medida.
+
+### Dos cotas de proyecto en la plataforma de trabajo
+
+[Gradolí, Herrero y Sanz, *Arché* 3 (2008), p. 294, fig. 9–12](https://riunet.upv.es/server/api/core/bitstreams/63248e06-a21a-4b21-b832-467b54ffd188/content#page=8) distinguen dos planos de la plataforma, con cotas de proyecto +8,35 y +8,80 m. La diferencia de 45 cm no mide el peldaño metálico de las fotos de visita. Las tomas muestran intervenciones y obra en curso; no se ve el empalme terminado con el puente. La p. 296 confirma la apertura de tres accesos, sin identificar en cuál se fotografió el peldaño.
+
+El índice rotula la hoja 3.3 como planta de la plataforma de trabajo, nivel 1, cota +8,80; en el material consultado se conserva la sección general 3.2, no se ha localizado la hoja 3.3. No se traslada ninguna rasante ni se copia el peldaño en otras bocas.
