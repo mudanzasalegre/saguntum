@@ -11,6 +11,13 @@ assert(touchesFootprint(3.1,6,.32,rings)); // inside the courtyard but too close
 assert(!touchesFootprint(6,6,.32,rings));
 const grid=footprintGrid([{bounds:[16,0,19,9]}]);
 assert(nearCell(grid,15.8,5,.32,()=>true)); // footprint indexed in the adjoining bucket
+for(const [x,z] of [[-16,-16],[3648,-672],[8192,928],[16,524288],[-16,-524288]]){
+ const row={bounds:[x,z,x+3,z+2]};
+ const adjacent=footprintGrid([row]);
+ assert.equal(adjacent.at(x,z)[0],row);
+ assert(nearCell(adjacent,x-.15,z-.15,.32,item=>item===row));
+ assert(!nearCell(adjacent,x-.5,z-.5,.32,()=>true));
+}
 
 const group=new Group();
 // Two jambs, one lintel, an overhead beam and one wide stair tread.

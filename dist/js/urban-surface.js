@@ -20,7 +20,8 @@ export const metricCell=(x,z)=>Math.abs(z)<32768&&Math.abs(x)<1e10?x*65536+z:x+'
 export class MetricGrid {
   constructor(size=20){this.size=size;this.cells=new Map();}
   insert(box,item,pad=0){for(let x=Math.floor((box.minX-pad)/this.size);x<=Math.floor((box.maxX+pad)/this.size);x++)for(let z=Math.floor((box.minZ-pad)/this.size);z<=Math.floor((box.maxZ+pad)/this.size);z++){const key=metricCell(x,z);if(!this.cells.has(key))this.cells.set(key,[]);this.cells.get(key).push(item);}}
-  at(x,z){return this.cells.get(metricCell(Math.floor(x/this.size),Math.floor(z/this.size)))||[];}
+  bucket(i,j){return this.cells.get(metricCell(i,j));}
+  at(x,z){return this.bucket(Math.floor(x/this.size),Math.floor(z/this.size))||[];}
 }
 const bounds=p=>({minX:Math.min(...p.map(v=>v.x)),maxX:Math.max(...p.map(v=>v.x)),minZ:Math.min(...p.map(v=>v.z)),maxZ:Math.max(...p.map(v=>v.z))});
 export function buildingOccupancy(footprints){

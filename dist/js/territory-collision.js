@@ -10,7 +10,7 @@ export function nearCell(grid,x,z,radius,visit) {
   const left=Math.floor((x-radius)/grid.size),right=Math.floor((x+radius)/grid.size);
   const top=Math.floor((z-radius)/grid.size),bottom=Math.floor((z+radius)/grid.size);
   for(let i=left;i<=right;i++)for(let j=top;j<=bottom;j++){
-    const items=grid.cells.get(i+','+j);
+    const items=grid.bucket(i,j);
     if(items?.some(visit))return true;
   }
   return false;
