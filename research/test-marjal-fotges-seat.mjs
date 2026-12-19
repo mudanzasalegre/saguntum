@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Run from the repository root with Node 24, CANDIDATE=1 on the patched tree.
-import {readFileSync} from "node:fs";
+// Run from the repository root with Node 24. CANDIDATE=0 selects the old baseline.
+import {readFileSync,existsSync} from "node:fs";
+import {gunzipSync} from "node:zlib";
 import {createHash} from "node:crypto";
 import {strict as assert} from "node:assert";
 import {registerThreeTestLoader} from "./three-test-loader.mjs";
-const id="marjal-moros",P=process.env.CANDIDATE==="1";
+const id="marjal-moros",P=process.env.CANDIDATE!=="0";
 registerThreeTestLoader();
 const nativeFetch=globalThis.fetch;
 globalThis.fetch=async (input,init)=>{
@@ -12,7 +13,10 @@ globalThis.fetch=async (input,init)=>{
  if(input.protocol!=="file:")return nativeFetch(input,init);
  try{return new Response(readFileSync(input))}catch(e){if(e.code!=="ENOENT")throw e;return new Response("",{status:404})}
 };
-const read=name=>JSON.parse(readFileSync("./dist/assets/data/"+name+".json","utf8"));
+const read=name=>{
+ const path="./dist/assets/data/"+name+".json";
+ return JSON.parse(existsSync(path)?readFileSync(path):gunzipSync(readFileSync(path+".gz")));
+};
 const [{createLandscapeHeritage,registerLandscapes},{createHeightSampler},{loadHeritageCatalog,atlasProject,registerFrame},
  {buildHeritageModel,releaseModel},{project,terrainSampler},{Vector3,Raycaster,DoubleSide}, {sampleHeritageBarriers}, {loadElevation,makeSampler}] = await Promise.all([
  import("../dist/js/landscapes.js"),import("../dist/js/terrain.js"),import("../dist/js/territory-heritage-catalog.js"),

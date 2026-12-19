@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Run from the repository root with Node 24, CANDIDATE=1 after integration.
+// Run from the repository root with Node 24. CANDIDATE=0 selects the old baseline.
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
@@ -7,7 +7,7 @@ import {registerHooks} from "node:module";
 import {setTimeout as delay} from "node:timers/promises";
 import {resolve} from "node:path";
 import {registerThreeTestLoader} from "./three-test-loader.mjs";
-const candidate=process.env.CANDIDATE==="1";
+const candidate=process.env.CANDIDATE!=="0";
 const exactDir=process.env.EXACT_OVERLAY;
 const changed=new Set(["territory-marjal-era-claim.js","landscape-marjal.js","territory-heritage.js"]);
 registerThreeTestLoader();
@@ -48,7 +48,14 @@ const stockGeom=new T.BufferGeometry();
 stockGeom.setAttribute("position",new T.BufferAttribute(stock.result.position,3));
 stockGeom.setIndex(new T.BufferAttribute(stock.result.index.slice(),1));
 const stockMesh=new T.Mesh(stockGeom,new T.MeshStandardMaterial());
-globalThis.DecompressionStream=undefined; // suppress only mock aerial streaming, after producing the stock tile
+// A flat, four-sided shelter has eight wall triangles and two roof
+// triangles in the regional renderer. The original exporter made twelve.
+const visibleCount=stock.result.index.length;
+assert.equal(visibleCount,stock.result.rows[0].end-stock.result.rows[0].start);
+assert.equal(visibleCount,candidate&&!exactDir?30:36);
+// The mock Worker never replies to the unrelated skyline request. The
+// production reader supports both gzip and a local JS decoder.
+globalThis.document={baseURI:new URL('../dist/',import.meta.url).href};
 const buildings=createBuildings({scene,world:{sectors:[sec]},grids:null,heritage:h});
 buildings.group.add(stockMesh);
 buildings.stream.live.set("10_9",{rows:stock.result.rows,footprints:footprintGrid(stock.result.rows),mesh:stockMesh,indices:stock.result.index,mask:null,detailChunks:[]});
@@ -66,7 +73,7 @@ const others=[];
 const check=(label,on)=>{assert.equal(lookup(),on,label);assert.equal(lookup(short),on,label+" bare");assert.equal(lookup(alias,false),false,label+" physical");assert(neighbours.every(n=>!lookup(n)&&!lookup(n,false)),label+" neighbors");
  assert(!h.isReplaced("",row.x,row.z),label+" no ring claim");
  assert.deepEqual(walks(),walking,label);buildings.changed();buildings.update(row.x,row.z,220,1);
- assert.equal(stockGeom.drawRange.count,on?0:36,label+" stock draw range");state.push([label,on,stockGeom.drawRange.count]);others.push([label,sha(JSON.stringify(otherMasks()))]);};
+ assert.equal(stockGeom.drawRange.count,on?0:visibleCount,label+" stock draw range");state.push([label,on,stockGeom.drawRange.count]);others.push([label,sha(JSON.stringify(otherMasks()))]);};
 check("fallback cold",false);
 h.setVisitStop(id,"fotges",X);h.update(X.x,X.z,60,id,2,null,true);
 for(let retry=0;!h.stats.loaded.includes(id)&&retry<600;retry++)await delay(12);
