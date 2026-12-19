@@ -514,7 +514,7 @@ function castleFrame(w=innerWidth,h=innerHeight){
  return editorialSceneFrame(w,h,{collapsed:editorialVisibility?.collapsed,place:selected});
 }
 function preset(name,near=false){
- if(name==='overview'&&sectorView)return sectorPose(sectorView,THREE,(x,z)=>project(...sectorToAtlas(x,z)),cameraFloor,innerWidth/innerHeight);
+ if(name==='overview'&&sectorView)return sectorPose(sectorView,THREE,(x,z)=>project(...sectorToAtlas(x,z)),cameraFloor,innerWidth/innerHeight,innerHeight);
  if(name==='castle'&&castleStopId===REFECTORIO_STOP&&refectorioDetail){
   const frame=castleFrame(),view=refectorioMarkView(THREE,refectorioMark(monuments?.castle),frame.width/Math.max(1,frame.height));
   if(view)return {target:view.target,position:view.eye,fov:view.fov,minDistance:view.minDistance};
@@ -842,6 +842,12 @@ function setupUI(){
 }
 const marker=new THREE.Vector3();
 function updateMarkers(){const occupied=[];
+ const v=guidedVisit(),compactPins=!!v||camera.position.distanceTo(controls.target)<350;
+ $('hotspots').classList.toggle('compact-pins',compactPins);
+ function positionPin(el,x,y){
+  el.style.left=x+'px';el.style.top=y+'px';
+  if(compactPins)el.classList.toggle('pin-left',x>innerWidth/2);
+ }
  let markerTop=360,markerBottom=innerHeight-170;
  if(phoneDetail&&!byId[selected]){
   const editor=$('editorial').getBoundingClientRect(),intro=$('intro-content').getBoundingClientRect();
@@ -849,24 +855,24 @@ function updateMarkers(){const occupied=[];
   markerBottom=document.querySelector('.view-toolbar').getBoundingClientRect().top-10;
  }
  const priority=['glorieta','marjal-moros','dunas-almarda','rio-palancia','pantalan-paseo','pantalan-maritimo','grau-vell','puerto-antiguo','horno','talleres','gerencia','sanatorio','barrio-obrero','museo-industrial','casino','begona','economato','castle','theatre','portic','circo','forum-plaza','domus','necropolis','santa-maria','calvario','salvador','plaza-mayor','sangre','museo','juderia','berenguer','diana'];
- for(const id of [...priority,...registeredScenes.ids()]){const el=$(`spot-${id}`),pt=points[id];if(!el)continue;if(!pt){el.style.display='none';continue;}marker.copy(pt);marker.y+=id==='castle'?25:id==='theatre'?18:8;marker.project(camera);const x=(marker.x*.5+.5)*innerWidth,y=(-marker.y*.5+.5)*innerHeight,width=byId[id].short.length*6.5+55;
- let show=!guidedVisit()&&showLabels&&document.querySelector('[data-layer=monuments]').checked&&regionOf(byId[id])===activeRegion&&marker.z>-1&&marker.z<1&&x>width/2+10&&x<innerWidth-width/2-30&&y>115&&y<innerHeight-(mobile()?170:190)&&id!==selected;
+ for(const id of [...priority,...registeredScenes.ids()]){const el=$(`spot-${id}`),pt=points[id];if(!el)continue;if(!pt){el.style.display='none';continue;}marker.copy(pt);marker.y+=id==='castle'?25:id==='theatre'?18:8;marker.project(camera);const x=(marker.x*.5+.5)*innerWidth,y=(-marker.y*.5+.5)*innerHeight,width=compactPins?44:byId[id].short.length*6.5+55;
+ let show=!v&&showLabels&&document.querySelector('[data-layer=monuments]').checked&&regionOf(byId[id])===activeRegion&&marker.z>-1&&marker.z<1&&x>width/2+10&&x<innerWidth-width/2-30&&y>115&&y<innerHeight-(mobile()?170:190)&&id!==selected;
  if(!mobile()&&tourStep<0&&x-width/2<390)show=false;if(mobile()&&tourStep<0&&(y<markerTop||y>markerBottom))show=false;
  if(occupied.some(r=>Math.abs(r.x-x)<(r.w+width)/2+8&&Math.abs(r.y-y)<55))show=false;
- el.style.display=show?'flex':'none';if(show){el.style.left=`${x}px`;el.style.top=`${y}px`;occupied.push({x,y,w:width});}
+ el.style.display=show?'flex':'none';if(show){positionPin(el,x,y);occupied.push({x,y,w:width});}
  }
- const v=guidedVisit();if(v?.data){
+ if(v?.data){
   const visit=v.model,frame=castleFrame(),visible=!(v.id==='theatre'&&theatreEra==='historical')&&showLabels&&document.querySelector('[data-layer=monuments]').checked;
   const plazaOverview=(selected==='glorieta')&&(!v.stopId||['glorieta-conjunto','glorieta-despedida','glorieta-comparar'].includes(v.stopId));
-  $('hotspots').classList.toggle('plaza-pins',(selected==='glorieta'));
+  const pinLimit=plazaOverview?3:(selected==='glorieta'||frame.width<500||v.stopId?2:4);
   const candidates=v.data.stops.map(stop=>({stop,focus:visit?.focuses?.[stop.id]})).filter(p=>p.focus).sort((a,b)=>a.focus.target.distanceTo(camera.position)-b.focus.target.distanceTo(camera.position));
-  let shown=0;for(const {stop,focus:part}of candidates){const el=$(v.id+'-marker-'+stop.id);if(!el)continue;marker.copy(part.markerTarget||part.target);marker.y+=part.interiorView?.25:4;marker.project(camera);const x=(marker.x*.5+.5)*innerWidth,y=(-marker.y*.5+.5)*innerHeight,width=(selected==='glorieta')?44:Math.min(260,stop.title.length*6.7+48);
+  let shown=0;for(const {stop,focus:part}of candidates){const el=$(v.id+'-marker-'+stop.id);if(!el)continue;marker.copy(part.markerTarget||part.target);marker.y+=part.interiorView?.25:4;marker.project(camera);const x=(marker.x*.5+.5)*innerWidth,y=(-marker.y*.5+.5)*innerHeight,width=44;
    const inStation=selected==='calvario'&&v.stopId?.startsWith('calvario-estacion-');
    const insideGallery=(selected==='castle'||selected==='ayuntamiento')&&v.model?.focuses?.[v.stopId]?.interiorView;
    const includeMarker=!insideGallery&&(!['castle','ayuntamiento'].includes(selected)||!part.interiorView)&&(selected!=='calvario'||(!inStation&&stop.regionId!=='estaciones'));
-   let show=includeMarker&&visible&&shown<(plazaOverview?3:(selected==='glorieta')?2:7)&&stop.id!==v.stopId&&stop.id!==v.data.stops[0]?.id&&marker.z>-1&&marker.z<1&&x>frame.left+width/2&&x<frame.right-width/2&&y>frame.top+20&&y<frame.bottom-20;
+   let show=includeMarker&&visible&&shown<pinLimit&&stop.id!==v.stopId&&stop.id!==v.data.stops[0]?.id&&marker.z>-1&&marker.z<1&&x>frame.left+width/2&&x<frame.right-width/2&&y>frame.top+20&&y<frame.bottom-20;
    if(occupied.some(r=>Math.abs(r.x-x)<(r.w+width)/2+10&&Math.abs(r.y-y)<44))show=false;
-   el.style.display=show?'flex':'none';if(show){el.style.left=x+'px';el.style.top=y+'px';occupied.push({x,y,w:width});shown++;}
+   el.style.display=show?'flex':'none';if(show){positionPin(el,x,y);occupied.push({x,y,w:width});shown++;}
   }
  }
  $('compass-needle').style.transform=`rotate(${controls.getAzimuthalAngle()*180/Math.PI-180}deg)`;
@@ -1051,6 +1057,8 @@ async function buildRegion(region,ids,place){
  urban=createUrbanSurface({data:urbanData,project,heightAt:saguntoGround,patches:[...sacred.patches,...civic.patches,...archaeology.patches],exclusions:[...sacred.exclusions,...civic.exclusions,...archaeology.exclusions,...(glorietaSite?.exclusions||[])],openPassageIds:new Set([...(landmarks.juderia.osmIds||[]).map(s=>s.split('/')[1]),...(landmarks.juderia.secondaryGates||[]).map(s=>String(s.id))]),collisionPolygons:landmarkData.sites.filter(s=>s.id!=='juderia'&&s.footprint.length>=3).map(s=>s.footprint.map(c=>project(...c)))});
  $('loading-status').textContent='Dibujando el relieve y la ortofoto…';await pause();terrain=await createTerrain({data:extended.data,shape:extended.shape,photoCanvas:extended.photo?limit=>composeSaguntoPhoto(limit,elevation.bounds,extended.data.bounds,extended.photo,renderer.atlasFocus):null,meshOptions:{outerStep:14,localDetail:castleWestMeshDetail,phoneCoreMinX:place==='castle'?-413:undefined},localSurface:{detail:neckDetail,grade:westLocalGrade,overlay:westOverlay},heightAt:urban.groundHeight,patches:[...sacred.patches,...civic.patches,...archaeology.patches],renderer});addToRegion(terrain.group);monuments.buildCastle((x,z)=>tresCastelletsLowerGround.sourceAt(x,z)?terrain.meshHeightAt(x,z):terrain.architectureHeightAt(x,z),terrain.meshHeightAt);theatreVisit()?.bindGround?.(terrain.meshHeightAt);churchVisit()?.bindGround?.(terrain.meshHeightAt);plazaVisit()?.bindGround?.(terrain.meshHeightAt);juderiaVisit()?.bindGround?.(terrain.meshHeightAt);calvarioVisit()?.bindGround?.(terrain.meshHeightAt);berenguerVisit()?.bindGround?.(terrain.meshHeightAt);sangreVisit()?.bindGround?.(terrain.meshHeightAt);salvadorVisit()?.bindGround?.(terrain.meshHeightAt);museoVisit()?.bindGround?.(terrain.meshHeightAt);porticVisit()?.bindGround?.(terrain.meshHeightAt);domusVisit()?.bindGround?.(terrain.meshHeightAt);circoVisit()?.bindGround?.(terrain.meshHeightAt);forumPlazaVisit()?.bindGround?.(terrain.meshHeightAt);necropolisVisit()?.bindGround?.(terrain.meshHeightAt);
  const {createStationContext}=await import('./sagunto-station-context.js');
+ const {santMiquelPart,createSantMiquel}=await import('./sagunto-sant-miquel.js');
+ excludeBuildingIds.add(santMiquelPart);
  const stationContext=saguntoStation=createStationContext({buildings:urbanData.buildings,rail:extension.rail||[],project,heightAt:terrain.meshHeightAt,inside:saguntoInside});
  for(const id of stationContext.usedIds)excludeBuildingIds.add(id);
  if(stationContext.group.children.length){applySaguntoRoofPhotography(stationContext.group,terrain.photo,extended.data.bounds);addToRegion(stationContext.group);}
@@ -1070,6 +1078,7 @@ async function buildRegion(region,ids,place){
  fitTheatreGraniteTerrain(terrain.mesh.geometry,city.roads);
  const palos=createDoctorPalosEnvelopes({T:THREE,projectUtm:(x,z)=>project(...palosToAtlas(x,z)),heightAt:terrain.meshHeightAt,inside:saguntoInside});
  if(palos.children.length)city.buildings.add(palos);
+ city.buildings.add(createSantMiquel({projectUtm:(x,z)=>project(...palosToAtlas(x,z)),heightAt:terrain.meshHeightAt,compact:phoneDetail}));
  openPermanentExcavations([terrain.mesh,city.group,monuments.group,sacred.group,civic.group],Object.values(archaeology.sites).flatMap(s=>s.currentMasks||[s.currentMask]).filter(mask=>mask&&mask.permanent!==false));
  // Open the small present-day Almenara deposit in the terrain only.
  openPermanentExcavations([terrain.mesh],monuments.castle?.userData.currentMasks||[]);

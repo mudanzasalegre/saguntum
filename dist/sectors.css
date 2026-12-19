@@ -98,6 +98,9 @@ body.sector-mode :is(#editorial,#editorial-show,#hotspots,.scene-caption,#sim-re
 #sector-strip .sb-cameras {border-top:1px solid var(--atlas-border);margin-top:6px;padding-top:5px;}
 #sector-strip .sb-cameras>* {flex:1;padding-inline:6px;font-size:13px;}
 #sector-strip .sb-cameras a {flex:1.32;color:var(--atlas-accent);}
+#sector-strip .sb-street {width:100%;margin-top:4px;color:var(--atlas-accent);font-size:13px;border-top:1px solid var(--atlas-border);}
+#sector-strip .sb-street[hidden] {display:none;}
+#sector-strip .sb-street b {display:none;}
 :is(.sim-clean,.sim-tour-open,.catalog-mode) #sector-strip {display:none;}
 @media (max-width:1150px) {
   #sectors-button {padding-inline:9px;}
@@ -242,4 +245,16 @@ body.sector-mode :is(#editorial,#editorial-show,#hotspots,.scene-caption,#sim-re
 }
 @media(max-width:385px){
   body #sector-strip .sb-cameras>*{font-size:11.5px;padding-inline:0;min-width:0}
+}
+/* Leave the roof and the street in view on portrait phones. */
+@media (max-width:600px) and (orientation:portrait){
+  #sector-strip:has(.sb-street:not([hidden])) .sb-change{padding-right:54px;min-width:0}
+  #sector-strip:has(.sb-street:not([hidden])) .sb-change small,#sector-strip .sb-street span{display:none}
+  #sector-strip:has(.sb-street:not([hidden])) .sb-change strong{font-size:15px}
+  #sector-strip:has(.sb-street:not([hidden])) .sb-cameras{margin-top:1px;padding-top:1px}
+  #sector-strip .sb-street{position:absolute;top:5px;right:52px;margin:0;padding:0;width:54px;border-top:0}
+  #sector-strip .sb-street b{display:inline;font-size:12px}
+}
+@media(max-height:700px) and (orientation:portrait){
+  body.sector-mode:has(.sb-street:not([hidden])) #map-card{display:none!important}
 }

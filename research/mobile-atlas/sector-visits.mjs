@@ -43,6 +43,7 @@ try{
    return s?.sector===id&&s.sectorAerial===aerial&&s.ready&&(sim||s.graphics?.triangleCount>0);
   },[id,aerial,sim],{timeout:150000});
   await page.locator('#sector-strip').waitFor({state:'visible'});
+  assert.equal(await page.locator('#sector-strip .sb-street').isVisible(),id==='carrer-major');
  };
  const photos=async()=>{
   await click('#sector-strip .sb-compare');
@@ -64,13 +65,54 @@ try{
   await click('#sector-strip [data-pose=high]');
   await page.waitForURL(/#sector\/la-gola\/aerea$/);
   await capture('plan-aerial');
+  await nav('?vista=plano#sector/carrer-major/oeste');
+  await page.locator('#sector-strip .sb-street').waitFor();
+  await click('#sector-strip [data-pose=high]');
+  await page.waitForURL(/#sector\/carrer-major\/oeste\/aerea$/);
+  await capture('plan-major-west','#sector-strip');
+  await nav('?vista=ligera#sector/carrer-major/oeste');
+  await page.waitForFunction(()=>window.atlasStatus?.mode==='ortofoto'&&document.querySelector('.sector-ortho img')?.naturalWidth>0);
+  assert.match(await page.locator('.more a').first().getAttribute('href'),/#sector\/carrer-major\/oeste$/);
+  await capture('light-major-west');
  }
  if(mode!=='2d'){
+  if(mode==='street'||mode==='all'){
+   await nav('#sector/carrer-major');
+   await waitSector('carrer-major');
+   await click('#sector-strip .sb-street');
+   await page.waitForURL(/#sector\/carrer-major\/oeste$/);
+   await waitSector('carrer-major');
+   await page.locator('#sector-strip .sb-street').filter({hasText:'45'}).waitFor();
+   await capture('major-west','#sector-strip');
+   await photos();
+   await click('#sector-strip [data-pose=high]');
+   await waitSector('carrer-major',true);
+   await page.waitForURL(/#sector\/carrer-major\/oeste\/aerea$/);
+   await capture('major-west-roof','#sector-strip');
+   await click('#sector-strip a');
+   await waitSector('carrer-major',true,true);
+   await page.waitForURL(/#simulador\/sector\/carrer-major\/oeste\/aerea$/);
+   await click('#sector-strip [data-pose=near]');
+   await waitSector('carrer-major',false,true);
+   await page.waitForURL(/#simulador\/sector\/carrer-major\/oeste$/);
+   await capture('major-west-simulator','#sector-strip');
+   await click('#sector-strip .sb-street');
+   await page.waitForURL(/#simulador\/sector\/carrer-major$/);
+   await page.locator('#sector-strip .sb-street').filter({hasText:'Sant Miquel'}).waitFor();
+   await capture('major-east-simulator','#sector-strip');
+   await click('#sector-strip .sb-street');
+   await page.waitForURL(/#simulador\/sector\/carrer-major\/oeste$/);
+   await page.locator('#sector-strip .sb-street').filter({hasText:'45'}).waitFor();
+   await click('#sector-strip a');
+   await waitSector('carrer-major');
+   await page.waitForURL(/#sector\/carrer-major\/oeste$/);
+   await capture('major-west-back','#sector-strip');
+  }
   if(mode==='progressive'){
    await nav('?atlas3d=progresivo#sector/santa-anna');
    await waitSector('santa-anna',false,true);
    await photos();await capture('progressive');
-  }else{
+  }else if(mode!=='street'){
    if(mode==='direct')await nav('#sector/ciudad-dormida');
    else{
     await nav('#atlas');

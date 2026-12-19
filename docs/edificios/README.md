@@ -6,6 +6,8 @@
 
 En un teléfono, la guía ligera ofrece los mismos 18 recortes y acceso a los dos visores. El [modo plano](https://saguntum-atlas-3d.monmode.chatgpt.site/?vista=plano#sector/la-gola) alterna detalle y fotografía completa. La portada sigue en [`#atlas`](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas). Los enlaces a monumentos, paradas y regiones conservan su formato.
 
+En Carrer Major puedes girar hacia el oeste para ver la [Ermita de San Miguel](sant-miquel.md) en su esquina. Forma parte del callejero de ambos visores.
+
 ### Recorrer los sectores en el móvil
 
 | Elige una vista | Acércate a la calle | Abre la cuadrícula |

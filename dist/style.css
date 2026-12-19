@@ -562,12 +562,27 @@ details.castle-sources .castle-source { margin: 0 0 10px; }
 .visit-artifact-gallery summary{padding:.65rem 0;cursor:pointer}
 
 
-/* Keep the square visible in the opening view and let the numbered stops stay selectable. */
-.plaza-pins .glorieta-hotspot {
-  min-width:44px;min-height:44px;justify-content:center;padding:0;border:0;
-  border-radius:50%;background:transparent;box-shadow:none;
+/* Keep the architecture visible at street scale. The full name remains on
+   the button, and the number has the same 44 px hit area on touch screens. */
+.compact-pins .hotspot {
+  width:44px;height:44px;justify-content:center;padding:0;border:0;
+  border-radius:50%;background:transparent;box-shadow:none;backdrop-filter:none;
 }
-.plaza-pins .glorieta-hotspot>span:last-child { display:none; }
+.compact-pins .hotspot .spot-dot {
+  flex:0 0 25px;width:25px;height:25px;font-weight:700;font-size:12px;
+  box-shadow:0 0 0 2px var(--atlas-glass),0 2px 6px #102e3788;
+}
+.compact-pins .hotspot:after {height:13px;bottom:-6px;}
+.compact-pins .hotspot>span:last-child {
+  display:none;position:absolute;left:100%;top:50%;transform:translateY(-50%);
+  max-width:min(36vw,240px);padding:8px 11px;background:var(--atlas-glass);
+  border:1px solid var(--atlas-border-strong);border-radius:5px;pointer-events:none;
+  color:var(--atlas-text);white-space:normal;line-height:1.35;
+}
+.compact-pins .pin-left>span:last-child {left:auto;right:100%;}
+.compact-pins .hotspot:is(:hover,:focus-visible) {z-index:1;}
+.compact-pins .hotspot:focus-visible>span:last-child {display:block;}
+@media (hover:hover) {.compact-pins .hotspot:hover>span:last-child {display:block;}}
 @media (min-width:701px) and (max-width:1000px) and (orientation:portrait) {
   body.glorieta-mode .view-toolbar { top:94px;bottom:auto;left:20px;right:auto;transform:none; }
   body.glorieta-mode .editorial {

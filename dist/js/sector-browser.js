@@ -115,7 +115,8 @@ export function sectorBrowser({simulator=false,region=()=>null,beforeOpen=()=>{}
   hud.innerHTML=`
     <div><button class="sb-change" aria-label="Cambiar de sector">${gridIcon}<span><small></small><strong></strong></span></button>
     <button aria-label="Salir del sector" class="sb-exit">${closeIcon}</button></div>
-    <div class="sb-cameras"><button data-pose="near">Cerca</button><button data-pose="high">Aérea</button><button class="sb-compare" aria-label="Comparar con la ortofoto del sector">Foto</button><a></a></div>`;
+    <div class="sb-cameras"><button data-pose="near">Cerca</button><button data-pose="high">Aérea</button><button class="sb-compare" aria-label="Comparar con la ortofoto del sector">Foto</button><a></a></div>
+    <button class="sb-street" hidden><span></span><b></b></button>`;
   const viewer=document.createElement('dialog');
   viewer.className='sector-browser sector-photo';
   viewer.setAttribute('aria-labelledby','sector-photo-name');
@@ -125,6 +126,8 @@ export function sectorBrowser({simulator=false,region=()=>null,beforeOpen=()=>{}
   document.body.append(dialog,hud,viewer);
   let current=null,pick=null,grid;
   const compare=hud.querySelector('.sb-compare');
+  const street=hud.querySelector('.sb-street');
+  street.onclick=()=>go(readSector(sectorHash({...current,west:!current.west},simulator)));
   compare.onclick=()=>{
     if(!current||current.grid)return;
     beforeOpen();
@@ -207,6 +210,11 @@ export function sectorBrowser({simulator=false,region=()=>null,beforeOpen=()=>{}
     if(viewer.open)viewer.close();
     if(dialog.open)dialog.close();
     if(!view)return;
+    street.hidden=view.id!=='carrer-major';
+    const direction=view.west?'Ver los números 45 a 53':'Ver la cuesta de Sant Miquel';
+    street.setAttribute('aria-label',direction);
+    street.querySelector('span').textContent=direction;
+    street.querySelector('b').textContent=view.west?'45–53':'Ermita';
     compare.hidden=!!view.grid;
     hud.querySelector('small').textContent=view.grid?label(view.parts)+' · 500 m':sectorRegions[view.region]+' · '+view.key;
     hud.querySelector('strong').textContent=view.name;

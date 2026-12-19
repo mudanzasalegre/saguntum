@@ -1,4 +1,5 @@
 import {createPiSquare} from './sagunto-pi-square.js';
+import {createSantMiquel} from './sagunto-sant-miquel.js';
 import {createDormidaGround,createSectorStreets} from './puerto-dormida-ground.js';
 import {createHospitalPaving} from './sagunto-hospital-paving.js';
 import {createDoctorPalosEnvelopes} from './sagunto-doctor-palos.js';
@@ -531,7 +532,9 @@ export async function openSimulator({atlasMode=false}={}){
   $('prev').onclick=()=>chooseStop(selected.guide.stops[activeStop.number-2]?.id);
   $('next').onclick=()=>chooseStop(selected.guide.stops[activeStop?.number||0]?.id);
   function frameSector(view){
-    const {target,position,fov}=sectorPose(view,T,(x,z)=>({x,z}),heightAt,innerWidth/innerHeight);
+    const {target,position,fov}=sectorPose(view,T,(x,z)=>({x,z}),heightAt,innerWidth/innerHeight,innerHeight);
+    // The full-screen simulator keeps a toolbar over the top of the view.
+    if(view.west&&!view.aerial&&innerWidth<innerHeight)target.y+=innerHeight<680?2:1.38;
     nav.frame(target,position,fov,true,true);
   }
   function openLinkedPlace(restored){
@@ -665,6 +668,7 @@ export async function openSimulator({atlasMode=false}={}){
   network.streets.add(createHospitalPaving({T,projectUtm:(x,z)=>({x,z}),heightAt:ground.grade}));
   network.streets.add(createGiletFrontage({T,project,heightAt:ground.grade,overlayOpacity:.40}));
   scene.add(createDoctorPalosEnvelopes({T,projectUtm:(x,z)=>({x,z}),heightAt:ground.grade}));
+  buildings.group.add(createSantMiquel({projectUtm:(x,z)=>({x,z}),heightAt:ground.grade,compact:mobile,pavedStreet:true}));
   atmosphere=createAtmosphere(scene,renderer,sea,buildings,network,registerFrame(sag,project),native?.environment);
   canopy=createCanopy(scene,heightAt,heritage);
   const render=native?native.environment.contactRenderer(renderer):contactRenderer(renderer),gpuTimer=createGpuTimer(renderer);

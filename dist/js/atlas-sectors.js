@@ -37,7 +37,7 @@ const views=[
     [4242,-423,3.8,-25,19,11,43]],
   ['sagunto','santa-anna','Santa Anna','La portada del convento conserva la fecha de 1768. Sobre el dintel se alinean el ventanal enrejado y el óculo. La espadaña queda a la derecha.',
     [2974.3,-740,9.3,19.5,-8.7,7.5,62]],
-  ['sagunto','carrer-major','Carrer Major','Los números 45, 47, 51 y 53 alternan balcones de hierro, persianas y cuerpos en voladizo. Sus alzados se basan en las fichas del Plan Especial.',
+  ['sagunto','carrer-major','Carrer Major','Los números 45, 47, 51 y 53 alternan balcones de hierro, persianas y cuerpos en voladizo. Al oeste, la ermita de San Miguel ocupa la esquina de la cuesta.',
     [3646,-675.8,3,-11,-.2,2.8,60]],
   ['sagunto','gilet','Carrer de Gilet','La calle gira al pie de la ladera. Entre los números 73 y 83 cambian la anchura de las parcelas, el color del zócalo y la altura del alero.',
     [2717,-786,4.1,9,-19.5,5.6,52]],
@@ -52,10 +52,13 @@ export const sectors=views.map(([region,id,name,note,near,high])=>{
   return {region,id,name,note,near,visit,high:high||[x,z,h,dx*scale,dz*scale,95,46],key:gridKey(x,z)};
 });
 export function gridKey(x,z){return Math.floor(x/500)+'_'+Math.floor(z/500);}
+// A second angle within the same street sheet. It has no visit or map marker.
+const majorWest={west:true,near:[3619.3,-677.3,4.12,12.35,-2.36,2.55,64],high:[3617.35,-675.5,5,9,-12,21,54]};
 export function readSector(hash){
-  const found=/^#(simulador\/)?sector\/([a-z0-9_-]+)(\/aerea)?$/.exec(hash);
+  const found=/^#(simulador\/)?sector\/([a-z0-9_-]+)(\/oeste)?(\/aerea)?$/.exec(hash);
   if(!found)return null;
-  const [,sim,id,high]=found,aerial=!!high,view=sectors.find(s=>s.id===id);
+  const [,sim,id,west,high]=found,aerial=!!high,view=sectors.find(s=>s.id===id);
+  if(west)return id==='carrer-major'?{...view,...majorWest,aerial}:null;
   if(view)return {...view,aerial};
   // Outside the six cropped Atlas scenes only the continuous Simulator can
   // guarantee coverage. Never turn arbitrary URL fragments into file paths.
@@ -65,16 +68,20 @@ export function readSector(hash){
     near:[x,z,lift,46,54,Math.max(44,h+25),46],high:[x,z,lift,120,270,515,50]};
 }
 export function sectorHash(view,sim=false){
-  return (view.grid||sim?'#simulador/sector/':'#sector/')+view.id+(view.aerial?'/aerea':'');
+  return (view.grid||sim?'#simulador/sector/':'#sector/')+view.id+(view.west?'/oeste':'')+(view.aerial?'/aerea':'');
 }
-export function sectorPose(view,T,convert,heightAt,aspect){
+export function sectorPose(view,T,convert,heightAt,aspect,screenHeight=900){
   const [x,z,h,dx,dz,dy,angle]=view.aerial?view.high:view.near;
-  const p=convert(x,z),q=convert(x+dx,z+dz),base=heightAt(p.x,p.z);
-  const target=new T.Vector3(p.x,base+h,p.z);
+  // Continue along the centre of Carrer Major for the portrait angle.
+  // Stepping straight back across the alley puts the lens inside a house.
+  const shift=view.west&&!view.aerial?Math.max(0,1-aspect)*5.8:0;
+  const p=convert(x,z),q=convert(x+dx+shift,z+dz+.39*shift),base=heightAt(p.x,p.z);
+  const short=view.west&&!view.aerial&&aspect<1?Math.max(0,Math.min(1,(735-screenHeight)/165)):0;
+  const target=new T.Vector3(p.x,base+h+short*1.12,p.z);
   const position=new T.Vector3(q.x,Math.max(base+dy,heightAt(q.x,q.z)+1.85),q.z);
   // Widen the lens in portrait instead of moving a street camera into a
   // building on the opposite side. Aerial poses have no such obstruction.
   const k=Math.max(0,1-aspect);
   if(view.aerial)position.sub(target).multiplyScalar(1+1.9*k).add(target);
-  return {target,position,fov:Math.min(76,angle+k*27),minDistance:1.75};
+  return {target,position,fov:Math.min(76,angle+k*27)+short*12,minDistance:1.75};
 }
