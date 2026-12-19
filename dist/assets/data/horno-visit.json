@@ -1884,7 +1884,7 @@
         }
       ],
       "lookFor": "El perfil inclinado del pabellón, el corredor de acceso y el límite del recinto. Junto al pabellón se distingue el gran disco horizontal del tapapiqueras y el cuerpo suspendido al otro lado de su pedestal.",
-      "modelNote": "Las huellas urbanas se contrastan con OSM y PNOA. Fachadas de contexto, alturas y mobiliario se aproximan y no reconstruyen la factoría desaparecida. Los raíles de la maqueta todavía siguen un eje aproximado; los vuelos muestran la curva más exterior y una prolongación hacia el norte que no está representada. El tapapiqueras se reproduce por su contorno documentado de 4,50 m de largo y 2,55 m de alto; su orientación y los pequeños detalles de la malla son aproximados. La altura exterior del pabellón se ajusta con la sección del proyecto y un recorte de elevaciones IGN; no se ha medido el techo interior en el estado actual.",
+      "modelNote": "Las huellas urbanas se contrastan con OSM y PNOA. Fachadas de contexto, alturas y mobiliario se aproximan y no reconstruyen la factoría desaparecida. Los raíles de la maqueta todavía siguen un eje aproximado; los vuelos muestran la curva más exterior y una prolongación hacia el norte que no está representada. El tapapiqueras se reproduce por su contorno documentado de 4,50 m de largo y 2,55 m de alto; su orientación y los pequeños detalles de la malla son aproximados. La altura exterior del pabellón se ajusta con la sección del proyecto y un recorte de elevaciones IGN; no se ha medido el techo interior en el estado actual. Bajo el voladizo norte se ven franjas escalonadas de lado a lado. La maqueta lo representa liso mientras no se conozcan la profundidad y la extensión de esos escalones.",
       "sourceIds": [
         "ha-boe2024",
         "ha-europa2012",
@@ -1991,7 +1991,7 @@
           {
             "label": "La pieza sobre base circular al norte del pabellón",
             "url": "https://servicios.lacasadelaarquitectura.es/content/imagenes/Documentos/imgsem/30/309b/309b8639-4a25-47c3-8bb1-0a6c1b5f182e/e2531777-e926-4bfb-89b6-b5217de81bfd.jpg",
-            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 10. Cerca del cerramiento se ve una pieza irregular sobre una base baja circular. Es distinta del tapapiqueras expuesto al otro lado del pabellón. No se conoce su identificación ni está reconstruida en 3D."
+            "note": "Mariela Apollonio · La Casa de la Arquitectura, fotografía 10. Cerca del cerramiento se ve una pieza irregular sobre una base baja circular. Es distinta del tapapiqueras expuesto al otro lado del pabellón. No se conoce su identificación ni está reconstruida en 3D. En el mismo encuadre se distingue el relieve de la cara inferior del voladizo norte; la foto no lo mide."
           },
           {
             "label": "Tapapiqueras junto al pabellón, fotografía de 2023",
