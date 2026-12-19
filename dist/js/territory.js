@@ -852,7 +852,9 @@ export async function openSimulator({atlasMode=false}={}){
     document.querySelectorAll('[data-flag]').forEach(b=>b.checked=flags[b.dataset.flag]);
     updateSantaSectionControls();
   }
+  let autoResizePending=false;
   function resize(){
+    autoResizePending=false;
     if(!renderer)return;
     renderer.setPixelRatio(pixelRatioFor(tier,pixelScale,mobile));renderer.setSize(innerWidth,innerHeight);
     camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
@@ -965,6 +967,7 @@ export async function openSimulator({atlasMode=false}={}){
   function frame(now){
     if(lost)return;requestAnimationFrame(frame);
     if(document.hidden){last=now;return;}
+    if(autoResizePending)resize();
     const ms=now-last,dt=Math.max(0,Math.min(.1,ms/1000));last=now;nav.tick(dt);
     const p=nav.focusPoint(),range=nav.range,detail=detailView(p,range),near=detail.point;
     camera.getWorldDirection(direction);
@@ -1031,7 +1034,10 @@ export async function openSimulator({atlasMode=false}={}){
         const result=qualityStep({tier,scale:pixelScale,penalty:peripheralPenalty,slow},{median,p95:status.frameP95Ms,target:mobile?33.4:16.7,pending,maxTier:graphics.autoLimit});
         const resized=result.tier!==tier||result.scale!==pixelScale;
         tier=result.tier;budget=Math.min(2,tier);pixelScale=result.scale;peripheralPenalty=result.penalty;slow=result.slow;
-        if(resized)resize();
+        if(resized){
+          if(native)resize();
+          else autoResizePending=true; // Keep this frame intact for the compositor.
+        }
       }
       samples=[];prevStats=now;
     }
