@@ -1,7 +1,7 @@
 import {andreu16Front,emitAndreu16Front} from './sagunto-sector21-andreu16-front.js';
 import {applyContextFinish,setContextFinishReading} from './heritage-context-finish.js';
 import * as THREE from 'three';
-import {pointInPolygon,segmentDistance,roadWidth} from './urban-surface.js';
+import {buildingOccupancy,pointInPolygon,segmentDistance,roadWidth} from './urban-surface.js';
 import {createPavingTessellator} from './conforming-paving.js';
 import {createSantaMariaPublicRealm} from './santa-maria-public-realm.js';
 
@@ -231,7 +231,7 @@ export function createSantaMariaContext({data={},landmarks={},project=projectDef
  qa.replacedBuildingIds=sourceBuildings.filter(b=>replacementIds.has(String(b.id))).map(b=>String(b.id));
  for(const b of sourcePolygons){exclusions.push(b.p);components.push({id:'context-'+b.record.id,coordinates:b.record.coordinates,kind:'context-building',period:'mixed',sourceId:b.record.id,interpretive:false});qa.sourcePreservation.push({id:b.record.id,vertices:b.record.coordinates.length,holes:b.record.holes?.length||0});}
  const nearby=(data.buildings||sourceBuildings).filter(b=>{const p=b.coordinates?.[0]&&project(...b.coordinates[0]);return p&&Math.hypot(p.x-center.x,p.z-center.z)<125;}).map(b=>({id:String(b.id),p:clean(b.coordinates,project),holes:(b.holes||[]).map(r=>clean(r,project))})).filter(b=>b.p.length>=3);
- const occupied=(x,z,ignore=null)=>nearby.some(b=>b.id!==ignore&&pointInPolygon(x,z,b.p)&&!b.holes.some(h=>pointInPolygon(x,z,h)));
+ const occupied=buildingOccupancy(nearby);
  const buildFixed=()=>{
   const b=new Batch(),x0=19.7,x1=23.2,z0=-8.05,z1=10.4,landing0=-1.75,landing1=2.45,top=base+.12;
   const start0=world((x0+x1)/2,z0),start1=world((x0+x1)/2,z1),y0=Math.min(top-.18,heightAt(start0.x,start0.z)+.12),y1=Math.min(top-.18,heightAt(start1.x,start1.z)+.12),bottom=Math.min(y0,y1)-.38;

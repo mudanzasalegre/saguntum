@@ -14,16 +14,24 @@ export function polygonDistance(x,z,p) {
   if(pointInPolygon(x,z,p))return 0;
   let d=Infinity;for(let i=0;i<p.length;i++)d=Math.min(d,segmentDistance(x,z,p[i],p[(i+1)%p.length]).distance);return d;
 }
+// The projected towns fit comfortably in these integer cells. Preserve a
+// disjoint key space for any source ways far outside the working area.
+export const metricCell=(x,z)=>Math.abs(z)<32768&&Math.abs(x)<1e10?x*65536+z:x+','+z;
 export class MetricGrid {
   constructor(size=20){this.size=size;this.cells=new Map();}
-  insert(box,item,pad=0){for(let x=Math.floor((box.minX-pad)/this.size);x<=Math.floor((box.maxX+pad)/this.size);x++)for(let z=Math.floor((box.minZ-pad)/this.size);z<=Math.floor((box.maxZ+pad)/this.size);z++){const key=`${x},${z}`;if(!this.cells.has(key))this.cells.set(key,[]);this.cells.get(key).push(item);}}
-  at(x,z){return this.cells.get(`${Math.floor(x/this.size)},${Math.floor(z/this.size)}`)||[];}
+  insert(box,item,pad=0){for(let x=Math.floor((box.minX-pad)/this.size);x<=Math.floor((box.maxX+pad)/this.size);x++)for(let z=Math.floor((box.minZ-pad)/this.size);z<=Math.floor((box.maxZ+pad)/this.size);z++){const key=metricCell(x,z);if(!this.cells.has(key))this.cells.set(key,[]);this.cells.get(key).push(item);}}
+  at(x,z){return this.cells.get(metricCell(Math.floor(x/this.size),Math.floor(z/this.size)))||[];}
 }
 const bounds=p=>({minX:Math.min(...p.map(v=>v.x)),maxX:Math.max(...p.map(v=>v.x)),minZ:Math.min(...p.map(v=>v.z)),maxZ:Math.max(...p.map(v=>v.z))});
+export function buildingOccupancy(footprints){
+  const grid=new MetricGrid(12);
+  for(const item of footprints)if(item.p.length>=3)grid.insert(bounds(item.p),item);
+  return (x,z,ignore=null)=>grid.at(x,z).some(b=>b.id!==ignore&&pointInPolygon(x,z,b.p)&&!b.holes.some(h=>pointInPolygon(x,z,h)));
+}
 const defaults={trunk:9,primary:8,secondary:7,tertiary:5.8,residential:4.5,unclassified:4.5,living_street:3.4,service:3.2,pedestrian:3.1,track:2.4,cycleway:1.9,footway:1.6,path:1.4,steps:1.4};
 export function roadWidth(road){const explicit=parseFloat(road.width);return Number.isFinite(explicit)&&explicit>0?Math.min(18,Math.max(.7,explicit)):defaults[road.kind]||2;}
 export function createUrbanSurface({data,project,heightAt,patches=[],exclusions=[],collisionPolygons=[],openPassageIds=new Set(),roadSampleStep=2.5}) {
-  const roadIndex=new MetricGrid(16),patchIndex=new MetricGrid(20),obstacles=new MetricGrid(20),segments=[];
+  const roadIndex=new MetricGrid(6),patchIndex=new MetricGrid(20),obstacles=new MetricGrid(20),segments=[];
   let taggedWidths=0;
   for(const road of data.roads||[]){
     if(road.kind==='elevator'||road.bridge==='yes'||road.tunnel==='yes')continue;
@@ -48,7 +56,6 @@ export function createUrbanSurface({data,project,heightAt,patches=[],exclusions=
   for(const b of data.buildings||[]){
     if(openPassageIds.has(String(b.id)))continue;
     const p=b.coordinates.map(c=>project(...c));if(p.length<3)continue;
-    const mid=p.reduce((s,v)=>({x:s.x+v.x/p.length,z:s.z+v.z/p.length}),{x:0,z:0});
     // Original building footprints remain in the future obstacle index even
     // when a custom detailed model replaces their generic rendering.
     const holes=(b.holes||[]).map(r=>r.map(c=>project(...c))).filter(r=>r.length>=3);
@@ -56,13 +63,13 @@ export function createUrbanSurface({data,project,heightAt,patches=[],exclusions=
   }
   for(const p of collisionPolygons)if(p.length>=3)obstacles.insert(bounds(p),p,.5);
   function groundHeight(x,z){
-    let y=heightAt(x,z),closest=null,min=Infinity;
+    let y=heightAt(x,z),closest=null,min=Infinity,along=0,distance=0;
     for(const s of roadIndex.at(x,z)){
       const d=segmentDistance(x,z,s.a,s.b),ratio=d.distance/(s.width*.5+1.1);
-      if(ratio<1&&ratio<min){min=ratio;closest={s,...d};}
+      if(ratio<1&&ratio<min){min=ratio;closest=s;along=d.t;distance=d.distance;}
     }
     if(closest){
-      const {s,t,distance}=closest,center=s.y0+(s.y1-s.y0)*t;
+      const s=closest,center=s.y0+(s.y1-s.y0)*along;
       const falloff=Math.max(0,Math.min(1,(s.width*.5+1.1-distance)/1.1));
       // Modest transverse grading for a continuous road bed. Longitudinal
       // levels still follow the DEM, not an invented city-wide flat plane.

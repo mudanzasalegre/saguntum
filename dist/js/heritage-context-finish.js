@@ -4,7 +4,7 @@ import {FAMILIES,contextFamily,eligibleMaterial,metricUV,fallbackPixels} from '.
 // Same CC0 architecture scan cells already shipped for the territorial renderer.
 // The fallback stays available without waiting for image downloads.
 const dir=new URL('../assets/materials/architecture/',import.meta.url);
-let scans;
+let scans,neutral;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
 const srgb=v=>v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055;
@@ -67,7 +67,10 @@ function texture(data,size,srgb,name){
 }
 function getPack(cache,role,owned){
   if(cache.has(role))return cache.get(role);
-  const size=256,p=fallbackPixels(size),pack={map:texture(p.color,size,true,role+'-color'),normalMap:texture(p.relief,size,false,role+'-normal'),roughnessMap:texture(p.rough,size,false,role+'-rough')};
+  // The neutral starting pixels are identical. These arrays are written
+  // independently as the real scan cells arrive, so never alias them.
+  const size=256,p=neutral??=fallbackPixels(size);
+  const pack={map:texture(p.color.slice(),size,true,role+'-color'),normalMap:texture(p.relief.slice(),size,false,role+'-normal'),roughnessMap:texture(p.rough.slice(),size,false,role+'-rough')};
   cache.set(role,pack);owned?.push(...Object.values(pack));
   let disposed=false;for(const t of Object.values(pack))t.addEventListener('dispose',()=>{disposed=true;});
   for(const layer of scanCells())layer.then(cells=>{

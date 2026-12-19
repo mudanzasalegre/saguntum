@@ -8,7 +8,7 @@ import {palmeraTerrace,emitPalmeraTerrace} from './sagunto-sector21-palmera-roof
 import {utmToAtlas} from './sagunto-urban-extension.js';
 import {applyContextFinish,setContextFinishReading} from './heritage-context-finish.js';
 import * as THREE from 'three';
-import {pointInPolygon,segmentDistance,roadWidth} from './urban-surface.js';
+import {buildingOccupancy,pointInPolygon,segmentDistance,roadWidth} from './urban-surface.js';
 import {createPavingTessellator} from './conforming-paving.js';
 
 // Source-registered surroundings of Plaça Major. The ordinary houses
@@ -400,7 +400,7 @@ function otherPorticoApron(core,project,corridor){
  return {ring:[...line,...line.toReversed().map(q=>shift(q,width))],thresholds};
 }
 
-export function createPlazaMayorContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={},adjacentCorridorSurfaces=[]}={}){
+export function createPlazaMayorContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={},waitForGround=false,adjacentCorridorSurfaces=[]}={}){
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.plazaOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[],areaPavedRoadIds=new Set((contextData.areaPavedRoadIds||[]).map(String));
  const resources={geometries:[],materials:[],textures:[]},textures={stone:makeTexture('stone'),paving:makeTexture('paving'),tile:makeTexture('tile'),setts:squareSettsTexture(),paint:squareSettsTexture(true)};resources.textures.push(...Object.values(textures));
@@ -413,7 +413,7 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
  for(const b of sourcePolygons){exclusions.push(b.p);components.push({id:'context-'+b.record.id,coordinates:b.record.coordinates,holes:b.record.holes||[],kind:'context-building',period:'mixed',sourceId:b.record.id,interpretive:false});qa.sourcePreservation.push({id:b.record.id,vertices:b.record.coordinates.length,holes:b.record.holes?.length||0});}
  const nearby=(data.buildings||sourceBuildings).filter(b=>{const p=b.coordinates?.[0]&&project(...b.coordinates[0]);return p&&Math.hypot(p.x-center.x,p.z-center.z)<165;}).map(b=>({id:String(b.id),p:clean(b.coordinates,project),holes:(b.holes||[]).map(r=>clean(r,project))})).filter(b=>b.p.length>=3);
  for(const b of contextData.coreBuildings||[])for(const fp of[b,...(b.secondaryFootprints||[])])nearby.push({id:String(b.id),p:clean(fp.coordinates,project),holes:(fp.holes||[]).map(r=>clean(r,project))});
- const occupied=(x,z,ignore=null)=>nearby.some(b=>b.id!==ignore&&pointInPolygon(x,z,b.p)&&!b.holes.some(h=>pointInPolygon(x,z,h)));
+ const occupied=buildingOccupancy(nearby);
  const disposeLayer=layer=>{layer.traverse(o=>{if(!o.isMesh)return;const g=resources.geometries.indexOf(o.geometry);if(g>=0)resources.geometries.splice(g,1);o.geometry.dispose();const m=resources.materials.indexOf(o.material);if(m>=0)resources.materials.splice(m,1);o.material.dispose();});layer.clear();};
  const streetBatches=new Map(),batchFor=id=>{if(!streetBatches.has(id))streetBatches.set(id,new Batch());return streetBatches.get(id);};
  function buildBuildings(ground){
@@ -670,5 +670,8 @@ export function createPlazaMayorContext({data={},landmarks={},project=projectDef
  const plan={outline,components,center:coordinate},bounds=new THREE.Box3();
  const api={group,patches,exclusions,excludedBuildingIds,excludedRoadIds,focuses,bounds,plan,stats,qa,bindGround,setReadingMode,selectFocus,dispose,ownedResources:resources,getState:()=>({selected,readingMode})};
  group.userData={id:'plaza-mayor-context',ownedResources:resources,stats,sourceKeys:qa.sourceKeys,interpretation:contextData.facadeNote||'Source footprints and terrain; interpretive secondary façades and roofs.'};
- bindGround(heightAt);return api;
+ // Parcel exclusions and cameras are available before the final road bed.
+ // The Atlas binds that surface below, so avoid a throwaway first townscape.
+ if(waitForGround)updateFocuses();else bindGround(heightAt);
+ return api;
 }

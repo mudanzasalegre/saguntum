@@ -9,7 +9,7 @@ import { createMuseo } from './museo.js';
 import { createMuseoContext } from './museo-context.js';
 
 // Detailed civil monuments keep independent geometry, materials and context ownership.
-export function createCivicHeritage({include=()=>true,heightAt,project,landmarks,data={},plazaVisit,plazaContext,santaMariaContext,juderiaVisit,juderiaContext,berenguerVisit,berenguerContext,museoVisit,museoContext}) {
+export function createCivicHeritage({include=()=>true,waitForGround=false,heightAt,project,landmarks,data={},plazaVisit,plazaContext,santaMariaContext,juderiaVisit,juderiaContext,berenguerVisit,berenguerContext,museoVisit,museoContext}) {
   const records=Array.isArray(landmarks)?Object.fromEntries(landmarks.map(s=>[s.id,s])):landmarks;
   const group=new THREE.Group();group.name='Patrimonio civil del casco histórico';
   const points={},sites={},exclusions=[],patches=[],views={},roofs=[],stats={},excludedBuildingIds=new Set(),excludedRoadIds=new Set();
@@ -23,7 +23,7 @@ export function createCivicHeritage({include=()=>true,heightAt,project,landmarks
     const site=records?.[id];if(!site)continue;
     const model=id==='plaza-mayor'?createPlazaMayor({heightAt,project,record:site,visitData:plazaVisit||data.plazaVisit,contextData:plazaContext||data.plazaContext||{}}):id==='juderia'?createJuderia({heightAt,project,record:site,visitData:juderiaVisit||data.juderiaVisit,contextData:juderiaContext||data.juderiaContext||{}}):id==='berenguer'?createBerenguer({heightAt,project,record:site,visitData:berenguerVisit||data.berenguerVisit,contextData:selectedBerenguerContext}):create({heightAt,project,record:site,visitData:museoVisit||data.museoVisit,contextData:museoContext||data.museoContext||{}});
     if(id==='plaza-mayor'){
-      const context=createPlazaMayorContext({data,landmarks:records,project,heightAt,contextData:plazaContext||data.plazaContext||{},adjacentCorridorSurfaces:santaMariaContext?.corridorSurfaces}),visit=model.group.userData.visit;
+      const context=createPlazaMayorContext({waitForGround,data,landmarks:records,project,heightAt,contextData:plazaContext||data.plazaContext||{},adjacentCorridorSurfaces:santaMariaContext?.corridorSurfaces}),visit=model.group.userData.visit;
       model.group.add(context.group);model.group.updateMatrixWorld(true);
       Object.assign(visit.focuses,context.focuses);visit.bounds.union(context.bounds);visit.plan.components.push(...context.plan.components);visit.plan.contextOutline=context.plan.outline;
       visit.plan.stops=Object.values(visit.focuses).map(f=>({id:f.id,label:f.label,coordinates:f.coordinates,regionId:f.regionId}));
@@ -37,14 +37,14 @@ export function createCivicHeritage({include=()=>true,heightAt,project,landmarks
       const select=visit.selectFocus,reading=visit.setReadingMode,ground=visit.bindGround;
       visit.selectFocus=id=>{const selected=select(id);context.selectFocus(id);return selected;};
       visit.setReadingMode=mode=>{const result=reading(mode);context.setReadingMode(mode);return result;};
-      visit.bindGround=finalHeightAt=>{context.bindGround(finalHeightAt);Object.assign(visit.focuses,context.focuses);ground(finalHeightAt);return model.group;};
+      visit.bindGround=finalHeightAt=>{context.bindGround(finalHeightAt);Object.assign(visit.focuses,context.focuses);ground(finalHeightAt);if(waitForGround){visit.bounds.union(context.bounds);measure();}return model.group;};
       visit.qa.context=context.qa;visit.stats.context=context.stats;visit.stats.stops=Object.keys(visit.focuses).length;
       model.group.userData.context=context;
       patches.push(...context.patches);exclusions.push(...context.exclusions);
       for(const v of context.excludedBuildingIds||[])excludedBuildingIds.add(String(v));for(const v of context.excludedRoadIds||[])excludedRoadIds.add(String(v));
     }
     if(id==='juderia'){
-      const context=createJuderiaContext({data,landmarks:records,project,heightAt,contextData:juderiaContext||data.juderiaContext||{}}),visit=model.group.userData.visit;
+      const context=createJuderiaContext({waitForGround,data,landmarks:records,project,heightAt,contextData:juderiaContext||data.juderiaContext||{}}),visit=model.group.userData.visit;
       model.group.add(context.group);model.group.updateMatrixWorld(true);
       Object.assign(visit.focuses,context.focuses);const documentaryStops=new Map((juderiaVisit||data.juderiaVisit)?.stops?.map(s=>[s.id,s])||[]),syncLabels=()=>{for(const f of Object.values(visit.focuses)){const s=documentaryStops.get(f.id);if(s){f.label=s.title;f.regionId=s.regionId;}}};syncLabels();visit.bounds.union(context.bounds);visit.plan.components.push(...context.plan.components);visit.plan.contextOutline=context.plan.outline;
       visit.plan.stops=Object.values(visit.focuses).map(f=>({id:f.id,label:f.label,coordinates:f.coordinates,regionId:f.regionId}));
@@ -57,7 +57,7 @@ export function createCivicHeritage({include=()=>true,heightAt,project,landmarks
       const select=visit.selectFocus,reading=visit.setReadingMode,ground=visit.bindGround;
       visit.selectFocus=id=>{const selected=select(id);context.selectFocus(id);return selected;};
       visit.setReadingMode=mode=>{const result=reading(mode);context.setReadingMode(mode);return result;};
-      visit.bindGround=finalHeightAt=>{context.bindGround(finalHeightAt);Object.assign(visit.focuses,context.focuses);syncLabels();ground(finalHeightAt);return model.group;};
+      visit.bindGround=finalHeightAt=>{context.bindGround(finalHeightAt);Object.assign(visit.focuses,context.focuses);syncLabels();ground(finalHeightAt);if(waitForGround){visit.bounds.union(context.bounds);measure();}return model.group;};
       visit.qa.context=context.qa;visit.stats.context=context.stats;visit.stats.stops=Object.keys(visit.focuses).length;
       model.group.userData.context=context;
       patches.push(...context.patches);exclusions.push(...context.exclusions);
@@ -99,7 +99,20 @@ export function createCivicHeritage({include=()=>true,heightAt,project,landmarks
     }
     for(const v of model.excludedBuildingIds||[])excludedBuildingIds.add(String(v));for(const v of model.excludedRoadIds||[])excludedRoadIds.add(String(v));
     model.group.userData.id=id;model.group.userData.label=site.name;group.add(model.group);sites[id]=model.group;points[id]=model.point;exclusions.push(...model.exclusions);patches.push(...model.patches);views[id]=model.view;if(model.roof)roofs.push({id,object:model.roof});
-    model.group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model.group);model.group.userData.bounds={min:bounds.min.toArray(),max:bounds.max.toArray()};let triangles=0,meshes=0;model.group.traverse(o=>{if(o.isMesh){meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;o.userData.siteId=id;}});stats[id]={triangles,meshes,footprints:model.exclusions.length};
+    function measure(){
+      model.group.updateMatrixWorld(true);
+      const bounds=new THREE.Box3().setFromObject(model.group);
+      model.group.userData.bounds={min:bounds.min.toArray(),max:bounds.max.toArray()};
+      let triangles=0,meshes=0;
+      model.group.traverse(o=>{
+        if(!o.isMesh)return;
+        meshes++;
+        triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;
+        o.userData.siteId=id;
+      });
+      stats[id]={triangles,meshes,footprints:model.exclusions.length};
+    }
+    if(!waitForGround||!(id==='plaza-mayor'||id==='juderia'))measure();
   }
   group.userData.ownedResources={materials:[],textures:[],geometries:[]};
   return{group,sites,points,exclusions,patches,views,roofs,stats,dianaSite,excludedBuildingIds:[...excludedBuildingIds],excludedRoadIds:[...excludedRoadIds]};

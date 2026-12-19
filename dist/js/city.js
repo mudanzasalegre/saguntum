@@ -43,7 +43,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import {saguntoPart,drawSaguntoRoof,detailsOnEdge,saguntoJoineryMaterial} from './sagunto-fachadas.js';
 import {majorFront,emitMajorFront} from './sagunto-major-elevations.js';
-import { roadWidth } from './urban-surface.js';
+import { roadWidth,metricCell } from './urban-surface.js';
 import {asphaltTexture} from './sagunto-doctor-palos-crossing.js';
 import {THEATRE_REAR_ROAD,theatreRearRoadCoverage} from './theatre-rear-road.js';
 import {createTheatreRigola,theatreRigolaMesh} from './theatre-road-rigola.js';
@@ -79,8 +79,14 @@ function cleanPolygon(coords,project) {
 function bounds(p) { return {minX:Math.min(...p.map(a=>a.x)),maxX:Math.max(...p.map(a=>a.x)),minZ:Math.min(...p.map(a=>a.z)),maxZ:Math.max(...p.map(a=>a.z))}; }
 class SpatialGrid {
   constructor(size=28) { this.size=size;this.cells=new Map(); }
-  key(x,z) { return `${Math.floor(x/this.size)},${Math.floor(z/this.size)}`; }
-  add(b,item,margin=0) { for(let ix=Math.floor((b.minX-margin)/this.size);ix<=Math.floor((b.maxX+margin)/this.size);ix++) for(let iz=Math.floor((b.minZ-margin)/this.size);iz<=Math.floor((b.maxZ+margin)/this.size);iz++){const key=`${ix},${iz}`;if(!this.cells.has(key))this.cells.set(key,[]);this.cells.get(key).push(item);} }
+  key(x,z) { return metricCell(Math.floor(x/this.size),Math.floor(z/this.size)); }
+  add(b,item,margin=0) { for(let ix=Math.floor((b.minX-margin)/this.size);ix<=Math.floor((b.maxX+margin)/this.size);ix++) for(let iz=Math.floor((b.minZ-margin)/this.size);iz<=Math.floor((b.maxZ+margin)/this.size);iz++){const key=metricCell(ix,iz);if(!this.cells.has(key))this.cells.set(key,[]);this.cells.get(key).push(item);} }
+  some(b,check) {
+    for(let i=Math.floor(b.minX/this.size);i<=Math.floor(b.maxX/this.size);i++)
+     for(let j=Math.floor(b.minZ/this.size);j<=Math.floor(b.maxZ/this.size);j++)
+      if(this.cells.get(metricCell(i,j))?.some(check))return true;
+    return false;
+  }
   get(x,z) { return this.cells.get(this.key(x,z))||[]; }
 }
 class FloatStream {
@@ -237,8 +243,9 @@ export function createCity({data,project,heightAt,urban,saguntoFabric=null,sagun
   const streetIndex=streetMasks?.length?indexPolygons(streetMasks,0):null;
   const monument=(x,z,margin=10)=>monumentIndex.get(x,z).some(p=>nearPoly(x,z,p,margin));
   const heritage=(x,z,margin=.2)=>heritageIndex.get(x,z).some(p=>nearPoly(x,z,p,margin));
-  const heritagePolygons=exclusions.filter(p=>p.length>=3).map(p=>({p,box:bounds(p)}));
-  const overlapsHeritage=(p,b,id)=>heritagePolygons.some(h=>b.minX<h.box.maxX&&b.maxX>h.box.minX&&b.minZ<h.box.maxZ&&b.maxZ>h.box.minZ&&polygonsOverlap(p,h.p)&&!isEscolaSharedEdge(id,p,h.p,project)&&!isSector21MeasuredContact(id,p,h.p,project));
+  const heritagePolygons=new SpatialGrid(32);
+  for(const p of exclusions)if(p.length>=3){const box=bounds(p);heritagePolygons.add(box,{p,box});}
+  const overlapsHeritage=(p,b,id)=>heritagePolygons.some(b,h=>b.minX<h.box.maxX&&b.maxX>h.box.minX&&b.minZ<h.box.maxZ&&b.maxZ>h.box.minZ&&polygonsOverlap(p,h.p)&&!isEscolaSharedEdge(id,p,h.p,project)&&!isSector21MeasuredContact(id,p,h.p,project));
   const plantedIndex=indexPolygons(vegetationExclusions,0);
   const plantedLandscape=(x,z)=>plantedIndex.get(x,z).some(p=>inPoly(x,z,p));
   const buildingGrid=new SpatialGrid(),roadGrid=new SpatialGrid();

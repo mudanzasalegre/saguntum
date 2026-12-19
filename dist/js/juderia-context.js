@@ -3,7 +3,7 @@ import {santRamonFront,emitSantRamonFront} from './sagunto-sector21-sant-ramon-f
 import {alcoi7Front,emitAlcoi7Front} from './sagunto-sector21-alcoi7-front.js';
 import {applyContextFinish,setContextFinishReading} from './heritage-context-finish.js';
 import * as THREE from 'three';
-import {pointInPolygon,segmentDistance} from './urban-surface.js';
+import {buildingOccupancy,pointInPolygon,segmentDistance} from './urban-surface.js';
 import {addCastell38Facade} from './sagunto-castell38-facade.js';
 
 // Source-registered surroundings of the Sagunto Jewish quarter. The ordinary houses
@@ -379,7 +379,7 @@ function addCastellOppositeBay(b,{a,c,nx,nz,eave,ground,length,ya,yc,qa,part}){
  return true;
 }
 
-export function createJuderiaContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={},renderBuildingFront,roofProfile}={}){
+export function createJuderiaContext({data={},landmarks={},project=projectDefault,heightAt=()=>0,contextData={},waitForGround=false,renderBuildingFront,roofProfile}={}){
  const coordinate=contextData.coordinate||DEFAULT_COORDINATE,center=project(...coordinate),outline=contextData.districtOutline||[];
  const sourceBuildings=contextData.buildings||[],sourceRoads=contextData.roads||[],sourceSurfaces=contextData.surfaces||[];
  const resources={geometries:[],materials:[],textures:[]},textures={stone:makeTexture('stone'),paving:makeTexture('paving'),tile:makeTexture('tile')};resources.textures.push(...Object.values(textures));
@@ -394,7 +394,7 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
  for(const b of sourcePolygons){exclusions.push(b.p);components.push({id:'context-'+b.record.id,coordinates:b.record.coordinates,holes:b.record.holes||[],kind:'context-building',period:'mixed',sourceId:b.record.id,interpretive:false});qa.sourcePreservation.push({id:b.record.id,vertices:b.record.coordinates.length,holes:b.record.holes?.length||0});}
  const nearby=(data.buildings||sourceBuildings).filter(b=>{const p=b.coordinates?.[0]&&project(...b.coordinates[0]);return p&&Math.hypot(p.x-center.x,p.z-center.z)<165;}).map(b=>({id:String(b.id),p:clean(b.coordinates,project),holes:(b.holes||[]).map(r=>clean(r,project))})).filter(b=>b.p.length>=3);
  for(const b of contextData.coreBuildings||[])for(const fp of[b,...(b.secondaryFootprints||[])])nearby.push({id:String(b.id),p:clean(fp.coordinates,project),holes:(fp.holes||[]).map(r=>clean(r,project))});
- const occupied=(x,z,ignore=null)=>nearby.some(b=>b.id!==ignore&&pointInPolygon(x,z,b.p)&&!b.holes.some(h=>pointInPolygon(x,z,h)));
+ const occupied=buildingOccupancy(nearby);
  const disposeLayer=layer=>{layer.traverse(o=>{if(!o.isMesh)return;const g=resources.geometries.indexOf(o.geometry);if(g>=0)resources.geometries.splice(g,1);o.geometry.dispose();const m=resources.materials.indexOf(o.material);if(m>=0)resources.materials.splice(m,1);o.material.dispose();});layer.clear();};
  const streetBatches=new Map(),batchFor=id=>{if(!streetBatches.has(id))streetBatches.set(id,new Batch());return streetBatches.get(id);};
  function buildBuildings(ground){
@@ -512,5 +512,8 @@ export function createJuderiaContext({data={},landmarks={},project=projectDefaul
  const plan={outline,components,center:coordinate},bounds=new THREE.Box3();
  const api={group,patches,exclusions,excludedBuildingIds,excludedRoadIds,focuses,bounds,plan,stats,qa,bindGround,setReadingMode,selectFocus,dispose,ownedResources:resources,getState:()=>({selected,readingMode})};
  group.userData={id:'juderia-context',ownedResources:resources,stats,sourceKeys:qa.sourceKeys,interpretation:contextData.facadeNote||'Source footprints and terrain; interpretive secondary façades and roofs.'};
- bindGround(heightAt);return api;
+ // Parcel exclusions and cameras are available before the final road bed.
+ // The Atlas binds that surface below, so avoid a throwaway first townscape.
+ if(waitForGround)updateFocuses();else bindGround(heightAt);
+ return api;
 }
