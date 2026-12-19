@@ -1,5 +1,23 @@
 # Sincronización de Sites a GitHub
 
+## La cuesta de Sant Miquel y el zoom de la ciudad · 19 de diciembre de 2026
+
+[San Miguel en el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#sector/carrer-major/oeste) · [La esquina en el Simulador](https://saguntum-atlas-3d.monmode.chatgpt.site/#simulador/sector/carrer-major/oeste) · [Siete comparativas en el teléfono](edificios/patrimonio/movil/README.md)
+
+San Miguel ocupa su parcela en Carrer Major como parte de la calle. Se mantienen los 37 lugares y las 579 paradas. El teléfono conserva los exteriores del conjunto al ampliar. El Simulador reutiliza 13 de ellos a media distancia y permite plegar la ficha desde su título. Se ha reducido el trabajo de recorte del terreno del Atlas sin cambiar las caras resultantes.
+
+Las seis vistas regionales y los 37 lugares se comprobaron también en el dominio público en ordenador. De 136 respuestas cotejadas, 135 coincidieron con los recursos de la aplicación. El HTML de entrada conservó el contenido original y recibió un bloque de script de la plataforma justo antes de cerrar el cuerpo. Los planos del Barrio Obrero y el Sanatorio viajan comprimidos sin pérdida.
+
+| Registro | Valor |
+| --- | --- |
+| Versión de Sites | 77 · `appgprj_6afeb5aaef8c8191b0062318fb3a24f1~appgver_5332036eae30819194fd58b0311db0d6` |
+| Despliegue | `appgdep_6b26b9d5238c81918b2a8984c39ebb95` · `succeeded` |
+| Fuente de Sites | `48e1f92b8edeb0d5f227f9cc2491201e6b171307` |
+| Aplicación probada | [0ab909e](https://github.com/mudanzasalegre/saguntum/commit/0ab909e01c788072fa5be352e92d3312f84c8be4) |
+| Árbol de `dist/` | `f67b8b307a7124e4120a2bbdd634162994478f40` |
+| Inventario de la aplicación | 2.861 archivos · 265.995.522 bytes · SHA-256 `99b3998df2bb5fa8aedd32353a1b87398b3852db1ae6b5bf96f18099331ba3d3` |
+| Paquete de Sites, incluida la configuración | 2.862 archivos · 268.206.080 bytes · `sha256:b4af7452b7ff97c2ba0ee9095127673cd958c5dab8c731faa2bf8059a9ae1f3f` |
+
 ## Reparación de la vista libre · 19 de diciembre de 2026
 
 [Abrir el Atlas](https://saguntum-atlas-3d.monmode.chatgpt.site/#atlas) · [Comparativa con las mismas cámaras](edificios/patrimonio/README.md)
