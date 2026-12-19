@@ -137,6 +137,12 @@ export async function createHeritage({scene,renderer,heightAt,project,grids,mobi
  function indexClaims(){
   claimGrid.clear();registeredGrid.clear();claimIds.clear();visualClaimIds.clear();propGrid.clear();greenGrid.clear();
   const claims=[...loaded.values()].flatMap(m=>m.claims);
+  // This generic OSM cap hides the open interior of the optical telegraph.
+  // Replace only its drawing when the roofless visit model has been installed.
+  // Keep the mapped footprint for walking, as well as the distant OSM mass.
+  const castle=loaded.get('castle')?.group.getObjectByName('castillo-sagunto');
+  const telegraph=castle?.userData.visit?.qa?.features?.find(f=>f.id==='telegrafo');
+  if(telegraph?.roof===false)visualClaimIds.add('733224013');
   const marjal=loaded.get('marjal-moros')?.group;
   const ceacv=ceacvVisualClaim(marjal),era=eraVisualClaim(marjal),senillar=senillarVisualClaim(marjal);
   if(ceacv)visualClaimIds.add(normalizeBuildingId(ceacv));
