@@ -1,0 +1,304 @@
+[
+  {
+    "front": "atlas",
+    "case": "baseline",
+    "settled": {
+      "photo": {
+        "cells": [
+          [
+            20,
+            22
+          ],
+          [
+            21,
+            22
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            21,
+            23
+          ]
+        ],
+        "requestedCells": 4,
+        "sheetCount": 1,
+        "sampleMetres": 0.5,
+        "sourceMetres": [
+          0.25
+        ],
+        "photographedCoverage": 1,
+        "grains": true,
+        "atlasUploads": 1
+      },
+      "camera": {
+        "mode": "orbit",
+        "eye": [
+          5512.17161661747,
+          30.460720927698272,
+          5989.411466468565
+        ],
+        "target": [
+          5465.75264230668,
+          4.329299061808772,
+          5940.52752345478
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 38,
+        "targetLift": 3.350399999999966,
+        "visitPose": true,
+        "untouched": true,
+        "look": {
+          "aimed": false,
+          "bank": 0
+        }
+      },
+      "stop": "estany"
+    },
+    "finalPaintColors": 2106,
+    "fineAssets": [
+      "assets/territory/surface-photo/10_11-land.webp",
+      "assets/territory/surface-photo/10_11.half.webp"
+    ],
+    "grainAssets": [
+      "assets/territory/surface-photo/grain-tone.png",
+      "assets/territory/surface-photo/grains.png"
+    ],
+    "ok": true
+  },
+  {
+    "front": "atlas",
+    "case": "direct",
+    "coarsePaintColors": 6062,
+    "settled": {
+      "photo": {
+        "cells": [
+          [
+            20,
+            22
+          ],
+          [
+            21,
+            22
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            21,
+            23
+          ]
+        ],
+        "requestedCells": 4,
+        "sheetCount": 1,
+        "sampleMetres": 0.5,
+        "sourceMetres": [
+          0.25
+        ],
+        "photographedCoverage": 1,
+        "grains": true,
+        "atlasUploads": 1
+      },
+      "camera": {
+        "mode": "orbit",
+        "eye": [
+          5512.17161661747,
+          30.460720927698272,
+          5989.411466468561
+        ],
+        "target": [
+          5465.75264230668,
+          4.329299061808772,
+          5940.527523454776
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 38,
+        "targetLift": 3.350399999999818,
+        "visitPose": true,
+        "untouched": true,
+        "look": {
+          "aimed": false,
+          "bank": 0
+        }
+      },
+      "stop": "estany"
+    },
+    "finalPaintColors": 2112,
+    "fineAssets": [
+      "assets/territory/surface-photo/10_11-land.webp",
+      "assets/territory/surface-photo/10_11.half.webp"
+    ],
+    "grainAssets": [
+      "assets/territory/surface-photo/grain-tone.png",
+      "assets/territory/surface-photo/grains.png"
+    ],
+    "ok": true
+  },
+  {
+    "front": "atlas",
+    "case": "fallback",
+    "coarsePaintColors": 5749,
+    "fallbackAssets": [
+      "assets/territory/landscape/atlas-almarda-0_2.webp",
+      "assets/territory/landscape/atlas-almarda-0_3.webp"
+    ],
+    "fallbackPaintColors": 5282,
+    "ok": true
+  },
+  {
+    "front": "atlas",
+    "case": "plan",
+    "ok": true
+  },
+  {
+    "front": "sim",
+    "case": "baseline",
+    "settled": {
+      "photo": {
+        "cells": [
+          [
+            20,
+            22
+          ],
+          [
+            21,
+            22
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            21,
+            23
+          ]
+        ],
+        "requestedCells": 4,
+        "sheetCount": 1,
+        "sampleMetres": 0.5,
+        "sourceMetres": [
+          0.25
+        ],
+        "photographedCoverage": 1,
+        "grains": true,
+        "atlasUploads": 1
+      },
+      "camera": {
+        "mode": "orbit",
+        "eye": [
+          5512.17161661747,
+          30.460720927698272,
+          5989.411466468562
+        ],
+        "target": [
+          5465.75264230668,
+          4.329299061808772,
+          5940.527523454777
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 38,
+        "targetLift": 3.3503999999998633,
+        "visitPose": true,
+        "untouched": true
+      },
+      "stop": "estany"
+    },
+    "finalPaintColors": 2244,
+    "fineAssets": [
+      "assets/territory/surface-photo/10_11-land.webp",
+      "assets/territory/surface-photo/10_11.half.webp"
+    ],
+    "grainAssets": [
+      "assets/territory/surface-photo/grain-tone.png",
+      "assets/territory/surface-photo/grains.png"
+    ],
+    "ok": true
+  },
+  {
+    "front": "sim",
+    "case": "direct",
+    "coarsePaintColors": 3303,
+    "settled": {
+      "photo": {
+        "cells": [
+          [
+            20,
+            22
+          ],
+          [
+            21,
+            22
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            21,
+            23
+          ]
+        ],
+        "requestedCells": 4,
+        "sheetCount": 1,
+        "sampleMetres": 0.5,
+        "sourceMetres": [
+          0.25
+        ],
+        "photographedCoverage": 1,
+        "grains": true,
+        "atlasUploads": 1
+      },
+      "camera": {
+        "mode": "orbit",
+        "eye": [
+          5512.17161661747,
+          30.460720927698272,
+          5989.411466468561
+        ],
+        "target": [
+          5465.75264230668,
+          4.329299061808772,
+          5940.527523454776
+        ],
+        "yaw": 0,
+        "pitch": 0,
+        "fov": 38,
+        "targetLift": 3.350399999999818,
+        "visitPose": true,
+        "untouched": true
+      },
+      "stop": "estany"
+    },
+    "finalPaintColors": 2275,
+    "fineAssets": [
+      "assets/territory/surface-photo/10_11-land.webp",
+      "assets/territory/surface-photo/10_11.half.webp"
+    ],
+    "grainAssets": [
+      "assets/territory/surface-photo/grain-tone.png",
+      "assets/territory/surface-photo/grains.png"
+    ],
+    "ok": true
+  },
+  {
+    "front": "sim",
+    "case": "fallback",
+    "coarsePaintColors": 6229,
+    "fallbackAssets": [
+      "assets/territory/landscape/atlas-almarda-1_2.webp",
+      "assets/territory/landscape/atlas-almarda-1_3.webp"
+    ],
+    "fallbackPaintColors": 6374,
+    "ok": true
+  },
+  {
+    "front": "sim",
+    "case": "plan",
+    "ok": true
+  }
+]

@@ -39,7 +39,16 @@ export function addRegionalRoofPhotography(shader,photography){
 }
 
 export async function closeOrthophoto(material,renderer,baseTexture,baseBounds,catalog){
-  const fine=openSurfacePhotography(renderer);
+  // The regional base is already textured. A close photo catalogue must
+  // not prevent the territorial view from starting at any zoom.
+  let updateFine=null;
+  const fineBoot=new AbortController();
+  const cancelFine=event=>{if(!event.persisted)fineBoot.abort();};
+  window.addEventListener('pagehide',cancelFine);
+  void openSurfacePhotography(renderer,fineBoot.signal).then(update=>{
+    if(!fineBoot.signal.aborted)updateFine=update;
+  }).catch(()=>{if(!fineBoot.signal.aborted)updateFine=()=>false;})
+    .finally(()=>window.removeEventListener('pagehide',cancelFine));
   const data='./assets/data/';
   const sheets=await Promise.all(Object.keys(catalog.atlasSheets).map(async prefix=>{
     const response=await fetch(data+prefix+'orthophoto.json');
@@ -55,7 +64,6 @@ export async function closeOrthophoto(material,renderer,baseTexture,baseBounds,c
   const photo={u:new T.Vector3(1/1024,0,0),v:new T.Vector3(0,1/1024,0)};
   const medium={u:new T.Vector3(1/2048,0,0),v:new T.Vector3(0,1/2048,0)};
   const blocks=new Set(catalog.pnoaBlocks.map(pair=>pair.join('_')));
-  const updateFine=await fine;
   const limits=terrainTextureLimits(renderer);
   const small=matchMedia('(pointer:coarse), (max-width:760px)').matches||limits.size<2048;
   const pixels=small?512:1024;
@@ -121,10 +129,12 @@ export async function closeOrthophoto(material,renderer,baseTexture,baseBounds,c
   }
   window.addEventListener('pagehide',e=>{if(!e.persisted)release();});
   function update(x,z,range){
-    const hasFine=updateFine(x,z,range);
+    const hasFine=updateFine?.(x,z,range);
     const inCorridor=blocks.has(Math.floor(x/4096)+'_'+Math.floor(z/4096));
     q.set(x,z,1);
-    const sheet=range<1100&&(isAtlasTerrain()||!inCorridor&&!hasFine)&&ordered.find(s=>{
+    // Until the catalogue arrives, do not request an extra ICV substitute
+    // for a photographic window that may already have finer source coverage.
+    const sheet=range<1100&&(isAtlasTerrain()||!inCorridor&&hasFine===false)&&ordered.find(s=>{
       const a=q.dot(s.u),b=q.dot(s.v);return a>=0&&a<s.width&&b>=0&&b<s.height;
     });
     const frame=sheet||(range>1250?medium:photo),perBlock=frame===medium?2:4;
