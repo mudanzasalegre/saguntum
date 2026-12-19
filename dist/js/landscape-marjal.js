@@ -1,5 +1,6 @@
 // Use the shared core directly: the terrain worker has no HTML import map.
 import * as THREE from '../assets/vendor/three.core.js';
+import {MARJAL_ERA_ROOF} from './territory-marjal-era-claim.js';
 
 // Marjal dels Moros. Geographic alignments from OSM; plant communities and
 // minor timber architecture are explanatory approximations, never a live census.
@@ -18,7 +19,7 @@ class Batch{
  box(key,x,y,z,w,h,d,yaw=0,tint=1){if(Math.min(w,h,d)<=0)return;this.add(key,this.boxGeometry,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),yaw),new THREE.Vector3(w,h,d)),tint);}
  raw(key,p,tint=1){if(p.length<9)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();this.add(key,g,new THREE.Matrix4(),tint);g.dispose();}
  beam(key,a,b,r=.055,tint=1,radial=6){const aa=new THREE.Vector3(...a),bb=new THREE.Vector3(...b),d=bb.clone().sub(aa),len=d.length();if(len<.001)return;const g=new THREE.CylinderGeometry(r,r,len,radial);this.add(key,g,new THREE.Matrix4().compose(aa.add(bb).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()),new THREE.Vector3(1,1,1)),tint);g.dispose();}
- finish(name){const group=new THREE.Group();group.name=name;for(const[k,d]of this.parts){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(d.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(d.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(d.c,3));g.computeBoundingSphere();g.computeBoundingBox();const mesh=new THREE.Mesh(g,mat(k));mesh.castShadow=true;mesh.receiveShadow=true;mesh.name=name+' · '+k;group.add(mesh);}this.boxGeometry.dispose();return group;}
+ finish(name){const group=new THREE.Group();group.name=name;for(const[k,d]of this.parts){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(d.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(d.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(d.c,3));g.computeBoundingSphere();g.computeBoundingBox();const eraRoof=k==='eraRoof';const mesh=new THREE.Mesh(g,mat(eraRoof?'woodRoof':k));mesh.castShadow=true;mesh.receiveShadow=true;mesh.name=eraRoof?MARJAL_ERA_ROOF:name+' · '+k;group.add(mesh);}this.boxGeometry.dispose();return group;}
 }
 function frame(x,z,yaw){const c=Math.cos(yaw),s=Math.sin(yaw);return{p:(xx,y,zz)=>[x+xx*c+zz*s,y,z-xx*s+zz*c],point:(xx,zz)=>({x:x+xx*c+zz*s,z:z-xx*s+zz*c}),box:(b,k,xx,y,zz,w,h,d,tint=1)=>b.box(k,x+xx*c+zz*s,y,z-xx*s+zz*c,w,h,d,yaw,tint)};}
 function quad(b,k,a,c,d,e,tint=1){b.raw(k,[...a,...c,...d,...a,...d,...e],tint);}
@@ -168,8 +169,8 @@ function eraShelter(b,f,heightAt){
  }
  for(let x=-halfW;x<=halfW+.001;x+=halfW/2)beam([x,front,-roofD],[x,back,roofD],.082);
  const a=f.p(-roofW,front+.075,-roofD),c=f.p(-roofW,back+.075,roofD),d=f.p(roofW,back+.075,roofD),e=f.p(roofW,front+.075,-roofD),under=v=>[v[0],v[1]-.075,v[2]];
- quad(b,'woodRoof',a,c,d,e,.94);quad(b,'woodRoof',under(e),under(d),under(c),under(a),.73);
- for(const [u,v]of[[a,c],[c,d],[d,e],[e,a]])quad(b,'woodRoof',u,v,under(v),under(u),.81);
+ quad(b,'eraRoof',a,c,d,e,.94);quad(b,'eraRoof',under(e),under(d),under(c),under(a),.73);
+ for(const [u,v]of[[a,c],[c,d],[d,e],[e,a]])quad(b,'eraRoof',u,v,under(v),under(u),.81);
  // The low interpretation panel on the gravel apron is exterior, not a gate.
  const infoX=-2.92,infoZ=-1.24,infoBase=foot(infoX,infoZ);
  for(const x of[infoX-.43,infoX+.43])beam([x,infoBase,infoZ],[x,infoBase+1.65,infoZ],.09);
