@@ -24,6 +24,18 @@
       "gzipSha256": "7ab9d9ce4a79b0f7ca28a34e1a74d732a846ee10f8d13ce5ff98312b6e3d452a",
       "sha256": "817733af4f55d0f1118c97c03922149a8f8b8336584aab21969085c971b4de52"
     },
+    "begona-context": {
+      "bytes": 508292,
+      "gzipBytes": 88980,
+      "gzipSha256": "97a948badea0805a8e62bf99cc5e105a23de6113fe2dfd76222a5ef90915683f",
+      "sha256": "d34015349aa43ce965b8a519d128629edf303f35da9ddc0faa8a7e8a04dfada6"
+    },
+    "begona-plan": {
+      "bytes": 202805,
+      "gzipBytes": 32636,
+      "gzipSha256": "f54ee3dade1802688ff0d0de0357a58158bc17e7b0bef64d4b2f309ec05311b8",
+      "sha256": "9541f04b8e3947e62354177059e5acb66e0dc55ed0a6643e9e995e655d1eb228"
+    },
     "coast-cartography": {
       "bytes": 679023,
       "gzipBytes": 102152,
@@ -35,6 +47,18 @@
       "gzipBytes": 158309,
       "gzipSha256": "8175b574b6cd6a92ba0244bf6f6888b699c7a9e6b751429b0fcb24f86b8c40ea",
       "sha256": "376eed79ade2cc1efb1dec90dda15d3b1ecb8b040a490ef8c945eb8585aaa0a2"
+    },
+    "economato-context": {
+      "bytes": 244681,
+      "gzipBytes": 41037,
+      "gzipSha256": "f2e2676879fb4a0c3a5a424784960e1fae24e2ce12def92fb0c7ca5dc9f95ece",
+      "sha256": "4e0aa2086b3b97caa73ee5fb23af98d3f93e67cea4c423637525e44359b5bc78"
+    },
+    "economato-plan": {
+      "bytes": 158290,
+      "gzipBytes": 23934,
+      "gzipSha256": "338fbf191b59c990f40d32a5e52a3ecbd10d5c998ec3a4e6ec7836d0d85ba275",
+      "sha256": "f6901e8769c6f1976d6383be4b795dfba481cda1bbb861bf9b6b33ca830b4e46"
     },
     "gerencia-context": {
       "bytes": 1835715,
@@ -78,6 +102,12 @@
       "gzipSha256": "37d51b3d51fba996cda7a8ae4290e0e4e7f25ceaf90898df6a35d182697f2e11",
       "sha256": "012d877440568744748948a7d3fd632059eeb110593d32eb8532291133562fe0"
     },
+    "museo-industrial-plan": {
+      "bytes": 123376,
+      "gzipBytes": 23471,
+      "gzipSha256": "a748c9565109feb2742714077cbdea2955d9361bac37f1c582de341794c5c3de",
+      "sha256": "abac59186b975e6db24331723d89076568ce26b011bac443fcd379dcbc42a88c"
+    },
     "palancia-cartography": {
       "bytes": 21971205,
       "gzipBytes": 2562085,
@@ -107,6 +137,12 @@
       "gzipBytes": 208938,
       "gzipSha256": "f130935393d1013afde978f23252412c8fba161d847dd10d6538d13bf229cb65",
       "sha256": "6100214fcb3b21d8fd182b8f728ec71252a8247d0f9842d2687764eeff3fad58"
+    },
+    "talleres-plan": {
+      "bytes": 193580,
+      "gzipBytes": 39142,
+      "gzipSha256": "41a83f56fb751b35f7f895808357035b3ee6af8419af67b337ccabc8d515fbc6",
+      "sha256": "ca0e2336e13d1672e2eb6b41f1cd64f24f35a4f23a65d06c24cb1921bebfbac3"
     }
   },
   "format": "gzip-v1"
