@@ -1334,7 +1334,8 @@
       "sourceIds": [
         "sm-cabrera-1987",
         "sm-perales-2023",
-        "sm-interior-photo-east"
+        "sm-interior-photo-east",
+        "sm-isla-retablo-c1920"
       ],
       "confidence": "documented",
       "coordinateConfidence": "approximate",
@@ -1375,6 +1376,11 @@
             "label": "Ver «Cabecera y torre» y «Ábside»",
             "url": "https://www.recorriendoeuropa.es/2026/09/iglesia-de-santa-maria-sagunto-valencia.html",
             "note": "Galería publicada en 2026; no consta fecha exacta de cada toma"
+          },
+          {
+            "label": "Ver el antiguo retablo mayor en el lienzo de P. Isla",
+            "url": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=1",
+            "note": "Lienzo de hacia 1920, publicado en color por la Cofradía en 2001. Muestra la cabecera antes de que el retablo se destruyera en 1936. Es una pintura, no una fotografía ni un plano."
           }
         ]
       }
@@ -2652,6 +2658,16 @@
       "url": "https://commons.wikimedia.org/wiki/File:Capella_lateral_de_l%27esgl%C3%A9sia_de_santa_Maria_de_Sagunt.JPG",
       "locator": "Ventanal estrecho, sillería, crucería y portón de madera en el borde de la toma",
       "note": "CC BY-SA 3.0. Contraste independiente de la posición relativa; no muestra el pavimento en detalle ni identifica la advocación."
+    },
+    {
+      "id": "sm-isla-retablo-c1920",
+      "title": "El retablo mayor de Santa María antes de 1936",
+      "author": "P. Isla (lienzo de hacia 1920)",
+      "publisher": "Majoralia de la Puríssima Sang, 2001",
+      "type": "pintura reproducida en publicación de la cofradía",
+      "url": "https://semanasantasagunto.com/wp-content/libros/llibre_2001_opt.pdf#page=1",
+      "locator": "Primera página del PDF: reproducción en color. La página 61 impresa reproduce el mismo lienzo en blanco y negro.",
+      "note": "Comparación visual con la cabecera actual. No permite medir el interior ni reconstruir el retablo desaparecido."
     }
   ],
   "methodology": [
