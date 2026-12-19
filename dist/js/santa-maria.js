@@ -1514,7 +1514,15 @@ export function createSantaMaria({record,project,heightAt=()=>0,visitData}={}){
  qa.clockFace=clock(b,K,tx+twid/2+.36,clockY,tz,PI/2,1.02);
  for(let side=0;side<4;side++){
   const a=side*PI/2,x=tx+Math.sin(a)*twid/2,z=tz+Math.cos(a)*tdepth/2,w=side%2?tdepth:twid,openW=2.6;
-  wall(b,K('campanario','contemporary','brick'),{x,z,w,h:roofY-belfryBase-.1,y:belfryBase,d:.58,yaw:a,holes:[{w:openW,h:7.15,y:.65}]});ring(b,K('campanario','contemporary','trim'),{x:x+Math.sin(a)*.32,y:belfryBase+.65,z:z+Math.cos(a)*.32,w:openW,h:7.15,t:.23,d:.20,yaw:a});
+  const sillY=side===1?.94:.65,archH=7.15-(sillY-.65);
+  wall(b,K('campanario','contemporary','brick'),{x,z,w,h:roofY-belfryBase-.1,y:belfryBase,d:.58,yaw:a,holes:[{w:openW,h:archH,y:sillY}]});ring(b,K('campanario','contemporary','trim'),{x:x+Math.sin(a)*.32,y:belfryBase+sillY,z:z+Math.cos(a)*.32,w:openW,h:archH,t:.23,d:.20,yaw:a});
+  if(side===1){
+   // Two dated views show a blind ashlar panel from the lower cornice to
+   // the opening above the dial. Keep its local head and bronze unchanged;
+   // the sill band remains a conservative visual approximation.
+   const xf=x+.306,ym=belfryBase+.29,yt=belfryBase+sillY-.035,u=openW*.5;
+   quadTo(b,K('campanario','contemporary','stone'),[xf,ym,z+u],[xf,ym,z-u],[xf,yt,z-u],[xf,yt,z+u]);
+  }
   const bx=tx+Math.sin(a)*1.65,bz=tz+Math.cos(a)*2.15;
   if(side===1){
    // The opening over the clock contains the red two-tier yoke, confirmed
