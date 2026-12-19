@@ -29,63 +29,148 @@ export function insideExcavation(cut,x,z,margin=0) {
 // Exact, one-time subtraction for an already open archaeological pit. This
 // keeps the circus excavation open even when another catalogue place is active.
 export function openPermanentExcavations(roots,windows){
-  const statistics={windows:windows.length,meshes:0,removedTriangles:0,addedTriangles:0},seen=new Set();
-  if(!windows.length)return statistics;
+  const stats={windows:windows.length,meshes:0,removedTriangles:0,addedTriangles:0};
+  if(!windows.length)return stats;
+  const cuts=windows.flatMap(w=>w.outline?excavationTriangles(w).map(outline=>({...w,outline})):[w]).map(w=>{
+    const bounds=new THREE.Box3().setFromPoints(corners(w));
+    bounds.min.y=-100;bounds.max.y=1000;
+    return {bounds,planes:excavationPlanes(w)};
+  });
+  const seen=new Set(),box=new THREE.Box3();
   for(const root of roots)root?.updateWorldMatrix(true,true);
-  const pieces=windows.flatMap(window=>window.outline?excavationTriangles(window).map(outline=>({...window,outline})):[window]);
-  for(const window of pieces){const points=window.outline?excavationOutline(window).map(p=>new THREE.Vector3(p.x,0,p.z)):corners(window);
-    const center=new THREE.Vector3();for(const p of points)center.add(p);center.multiplyScalar(1/points.length);
-    const planes=window.outline?points.map((p,i)=>{const q=points[(i+1)%points.length],normal=new THREE.Vector3(q.z-p.z,0,p.x-q.x).normalize(),plane=new THREE.Plane().setFromNormalAndCoplanarPoint(normal,p);if(plane.distanceToPoint(center)>0)plane.negate();return plane;}):excavationPlanes(window);
-    const bounds=new THREE.Box3().setFromPoints(points);bounds.min.y=-100;bounds.max.y=1000;
-    seen.clear();for(const root of roots)root?.traverse(mesh=>{
-      if(!mesh.isMesh||mesh.isInstancedMesh||seen.has(mesh))return;seen.add(mesh);
-      if(!new THREE.Box3().setFromObject(mesh).intersectsBox(bounds))return;
-      const source=mesh.geometry,p=source.attributes.position,attributes=Object.entries(source.attributes),index=source.index,triangleCount=(index?.count||p.count)/3;
-      let arrays=null,nextIndex=p.count,changed=0;const indices=[],world=new THREE.Vector3();
-      const getVertex=i=>{world.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);return {index:i,world:world.clone(),values:Object.fromEntries(attributes.map(([name,a])=>[name,Array.from(a.array.subarray(i*a.itemSize,(i+1)*a.itemSize))]))};};
-      const blend=(a,b,t)=>({index:null,world:a.world.clone().lerp(b.world,t),values:Object.fromEntries(attributes.map(([name])=>[name,a.values[name].map((value,i)=>THREE.MathUtils.lerp(value,b.values[name][i],t))]))});
-      const split=(poly,plane)=>{const positive=[],negative=[];for(let j=0;j<poly.length;j++){const a=poly[j],b=poly[(j+1)%poly.length],da=plane.distanceToPoint(a.world),db=plane.distanceToPoint(b.world);(da>=0?positive:negative).push(a);if((da>=0)!==(db>=0)){const q=blend(a,b,da/(da-db));positive.push(q);negative.push(q);}}return {positive,negative};};
-      const append=vertex=>{if(vertex.index!==null)return vertex.index;if(!arrays)arrays=Object.fromEntries(attributes.map(([name])=>[name,[]]));vertex.index=nextIndex++;for(const[name]of attributes)arrays[name].push(...vertex.values[name]);return vertex.index;};
-      // Same separating-plane test as below, but transform each shared vertex
-      // once. Each window is a rectangle or a triangle from a concave outline.
-      // Avoid materialising any untouched indices if no triangle is cut.
-      const outside=new Uint8Array(p.count);
-      for(let i=0;i<p.count;i++){
-        world.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);
-        let bits=0;
-        for(let j=0;j<planes.length;j++)if(planes[j].distanceToPoint(world)>=-1e-7)bits|=1<<j;
-        outside[i]=bits;
-      }
-      let first=0;
-      const copyUntil=end=>{
-        if(index)for(let k=first;k<end;k++)indices.push(index.array[k]);
-        else for(let k=first;k<end;k++)indices.push(k);
-      };
-      for(let t=0;t<triangleCount;t++){
-        const k=t*3,a=index?index.array[k]:k,b=index?index.array[k+1]:k+1,c=index?index.array[k+2]:k+2;
-        if(outside[a]&outside[b]&outside[c])continue;
-        copyUntil(k);first=k+3;
-        const ids=[a,b,c];
-        changed++;let poly=ids.map(getVertex);for(const plane of planes){if(poly.length<3)break;const {positive,negative}=split(poly,plane);for(let j=1;j<positive.length-1;j++){const a=positive[0],b=positive[j],c=positive[j+1];if(b.world.clone().sub(a.world).cross(c.world.clone().sub(a.world)).lengthSq()>1e-12){indices.push(append(a),append(b),append(c));statistics.addedTriangles++;}}poly=negative;}
-      }
-      if(changed){
-        copyUntil(triangleCount*3);
-        const geometry=source.clone();
-        if(arrays)for(const [name,attribute] of attributes){
-          // Intersections are interpolated in storage units. Packed UVs must
-          // retain their integer type to decode into the unit interval.
-          const Storage=attribute.array.constructor;
-          const values=new Storage(attribute.array.length+arrays[name].length);
-          values.set(attribute.array);
-          values.set(Storage===Float32Array||Storage===Float64Array?arrays[name]:arrays[name].map(Math.round),attribute.array.length);
-          geometry.setAttribute(name,new THREE.BufferAttribute(values,attribute.itemSize,attribute.normalized));
+  for(const root of roots)root?.traverse(mesh=>{
+    if(!mesh.isMesh||mesh.isInstancedMesh||seen.has(mesh))return;
+    seen.add(mesh);box.setFromObject(mesh);
+    const local=cuts.filter(c=>box.intersectsBox(c.bounds));
+    if(local.length)cutMesh(mesh,local,stats);
+  });
+  return stats;
+}
+
+// A city or terrain mesh can have millions of indices. Keep untouched runs in
+// the source index and assemble the final buffers just once, after all windows.
+// Both cuts and triangles stay in document order, including shared cut edges.
+function cutMesh(mesh,cuts,stats){
+  const source=mesh.geometry,p=source.attributes.position,index=source.index?.array;
+  const attributes=Object.entries(source.attributes),count=index?.length??p.count;
+  const extra={},storage={},world=new THREE.Vector3();
+  for(const [name,attr] of attributes){
+    extra[name]=[];storage[name]=new attr.array.constructor(attr.itemSize);
+  }
+  let next=p.count;
+  function point(i){
+    if(i<p.count)world.fromBufferAttribute(p,i);
+    else world.fromArray(extra.position,(i-p.count)*p.itemSize);
+    return world.applyMatrix4(mesh.matrixWorld);
+  }
+  // An edge crossing can be stored in different precisions (e.g. packed
+  // normals, integer UVs). A subsequent cut must see exactly those values.
+  function getVertex(i){
+    const values={};
+    for(const [name,attr] of attributes){
+      const size=attr.itemSize;
+      values[name]=i<p.count?Array.from(attr.array.subarray(i*size,(i+1)*size)):
+        extra[name].slice((i-p.count)*size,(i+1-p.count)*size);
+    }
+    return {index:i,world:point(i).clone(),values};
+  }
+  function append(vertex){
+    if(vertex.index!==null)return vertex.index;
+    vertex.index=next++;
+    for(const [name] of attributes){
+      const target=storage[name],values=vertex.values[name];
+      target.set(target instanceof Float32Array||target instanceof Float64Array?values:values.map(Math.round));
+      extra[name].push(...target);
+    }
+    return vertex.index;
+  }
+  function blend(a,b,t){
+    const values={};
+    for(const [name] of attributes)values[name]=a.values[name].map((v,i)=>THREE.MathUtils.lerp(v,b.values[name][i],t));
+    return {index:null,world:a.world.clone().lerp(b.world,t),values};
+  }
+  function clip(ids,planes,out){
+    let poly=ids.map(getVertex);
+    for(const plane of planes){
+      if(poly.length<3)break;
+      const positive=[],negative=[];
+      for(let j=0;j<poly.length;j++){
+        const a=poly[j],b=poly[(j+1)%poly.length];
+        const da=plane.distanceToPoint(a.world),db=plane.distanceToPoint(b.world);
+        (da>=0?positive:negative).push(a);
+        if((da>=0)!==(db>=0)){
+          const q=blend(a,b,da/(da-db));positive.push(q);negative.push(q);
         }
-        geometry.setIndex(indices);geometry.computeBoundingSphere();
-        geometry.userData={...source.userData,openArchaeologicalPit:true};mesh.geometry=geometry;
-        statistics.meshes++;statistics.removedTriangles+=changed;source.dispose();
       }
-    });
-  }return statistics;
+      for(let j=1;j<positive.length-1;j++){
+        const a=positive[0],b=positive[j],c=positive[j+1];
+        if(b.world.clone().sub(a.world).cross(c.world.clone().sub(a.world)).lengthSq()>1e-12){
+          out.push(append(a),append(b),append(c));stats.addedTriangles++;
+        }
+      }
+      poly=negative;
+    }
+  }
+  const spans=[],stride=96*3;
+  for(let first=0;first<count;first+=stride){
+    const end=Math.min(first+stride,count);
+    let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
+    for(let i=first;i<end;i++){
+      const v=point(index?index[i]:i);
+      x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);z0=Math.min(z0,v.z);z1=Math.max(z1,v.z);
+    }
+    spans.push({first,end,x0,x1,z0,z1,output:null});
+  }
+  let changed=false;
+  for(const {planes} of cuts){
+    let removed=0;
+    const mask=i=>{
+      const v=point(i);let bits=0;
+      for(let j=0;j<planes.length;j++)if(planes[j].distanceToPoint(v)>=-1e-7)bits|=1<<j;
+      return bits;
+    };
+    for(const span of spans){
+      const {x0,x1,z0,z1,first,end,output}=span;
+      // Skip a span only when one vertical plane rejects its entire extent.
+      // Keep a margin for the rounding of newly interpolated vertices.
+      if(!output&&planes.some(({normal:n,constant})=>
+        n.x*(n.x<0?x1:x0)+n.z*(n.z<0?z1:z0)+constant>1e-5))continue;
+      const start=output?0:first,stop=output?output.length:end,ids=output||index;
+      let out=null;
+      for(let i=start;i<stop;i+=3){
+        const a=ids?ids[i]:i,b=ids?ids[i+1]:i+1,c=ids?ids[i+2]:i+2;
+        if(mask(a)&mask(b)&mask(c)){
+          if(out)out.push(a,b,c);
+          continue;
+        }
+        if(!out){
+          out=[];
+          for(let k=start;k<i;k++)out.push(ids?ids[k]:k);
+        }
+        removed++;clip([a,b,c],planes,out);
+      }
+      if(out)span.output=out;
+    }
+    if(removed){changed=true;stats.meshes++;stats.removedTriangles+=removed;}
+  }
+  if(!changed)return;
+  const geometry=source.clone();
+  if(next>p.count)for(const [name,attr] of attributes){
+    const values=new attr.array.constructor(attr.array.length+extra[name].length);
+    values.set(attr.array);values.set(extra[name],attr.array.length);
+    geometry.setAttribute(name,new THREE.BufferAttribute(values,attr.itemSize,attr.normalized));
+  }
+  const n=spans.reduce((sum,s)=>sum+(s.output?s.output.length:s.end-s.first),0);
+  const buffer=next>65535?new Uint32Array(n):new Uint16Array(n);
+  let cursor=0;
+  for(const {output,first,end} of spans){
+    if(output){buffer.set(output,cursor);cursor+=output.length;}
+    else if(index){buffer.set(index.subarray(first,end),cursor);cursor+=end-first;}
+    else for(let i=first;i<end;i++)buffer[cursor++]=i;
+  }
+  geometry.setIndex(new THREE.BufferAttribute(buffer,1));geometry.computeBoundingSphere();
+  geometry.userData={...source.userData,openArchaeologicalPit:true};mesh.geometry=geometry;
+  source.dispose();
 }
 function corners(cut) {
   const outline=excavationOutline(cut);if(outline.length)return outline.map(p=>new THREE.Vector3(p.x,0,p.z));
