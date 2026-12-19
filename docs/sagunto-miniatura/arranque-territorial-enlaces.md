@@ -27,3 +27,11 @@ python research/mobile-atlas/test-territory-map-opening.py <dist-original> <dist
 ```
 
 [Resultados de WebKit emulado a 375 × 664](../../research/mobile-atlas/territory-map-opening-qa.json): seis sesiones en plano, incluidas las dos referencias sin demora, y cuatro WebGL2 con imagen retenida o HTTP 503. Ambos visores dibujaron el 3D con textura sin esperar el fondo. En plano la imagen tardía reprodujo el mismo mapa píxel a píxel que la referencia, mientras que el 503 conservó el dibujo esquemático. Se comprobó el enlace Judería → Berenguer en las diez sesiones y el cambio al mapa territorial desde la visita en los cuatro casos en plano del candidato. Sin excepciones de JavaScript. No hay prueba en Safari físico ni WebGPU.
+
+## Los enlaces relacionados se completan sin bloquear el arranque
+
+Los 6.357 bytes del índice ya no son un requisito para abrir el plano, dibujar la escena 3D ni restaurar una parada enlazada. La petición empieza en el mismo sitio. Si se demora, se puede seguir navegando; al resolver, los enlaces que se completan son los de la parada situada en pantalla en ese momento, no los de la URL inicial. No se toca la cámara y, si un enlace visible sigue siendo el mismo, no se reconstruye su elemento. El respaldo con las guías completas conserva la verificación de destinos y también queda fuera del arranque.
+
+Prueba reproducible con [WebKit](../../research/mobile-atlas/test-deferred-territory-related.py): se retiene artificialmente el índice, se abre directamente Diana y se cambia de parada con atrás/adelante antes de recibirlo. Con una respuesta 503 se retienen también las guías de respaldo mientras se navega a Judería; al soltarlas sólo aparecen los enlaces apropiados a la vista activa. No se reduce el total transferido ni se extrapolan segundos de mejora, Safari físico o WebGPU.
+
+[Resultados](../../research/mobile-atlas/deferred-territory-related-qa.json): diez sesiones en WebKit emulado de móvil, seis en plano y cuatro en WebGL2; en las cuatro 3D ya se dibujó la escena mientras la respuesta estaba retenida. Las 1.158 salidas HTML del índice válido y los ocho casos de recuperación se volvieron a verificar con el comprobador CPU.

@@ -1,0 +1,86 @@
+[
+  {
+    "front": "atlas",
+    "case": "baseline",
+    "mode": "2d",
+    "link": "#forum-plaza/forum-plaza-ciudad-baja",
+    "fallbackGuides": 0,
+    "ok": true
+  },
+  {
+    "front": "atlas",
+    "case": "direct",
+    "mode": "2d",
+    "link": "#necropolis/necro-conjunto",
+    "fallbackGuides": 0,
+    "ok": true
+  },
+  {
+    "front": "atlas",
+    "case": "fallback",
+    "mode": "2d",
+    "link": "#berenguer/berenguer-patio-arcos",
+    "fallbackGuides": 11,
+    "ok": true
+  },
+  {
+    "front": "sim",
+    "case": "baseline",
+    "mode": "2d",
+    "link": "#simulador/forum-plaza/forum-plaza-ciudad-baja",
+    "fallbackGuides": 0,
+    "ok": true
+  },
+  {
+    "front": "sim",
+    "case": "direct",
+    "mode": "2d",
+    "link": "#simulador/necropolis/necro-conjunto",
+    "fallbackGuides": 0,
+    "ok": true
+  },
+  {
+    "front": "sim",
+    "case": "fallback",
+    "mode": "2d",
+    "link": "#simulador/berenguer/berenguer-patio-arcos",
+    "fallbackGuides": 11,
+    "ok": true
+  },
+  {
+    "front": "atlas",
+    "case": "direct",
+    "mode": "webgl2",
+    "paintedColors": 1372,
+    "link": "#necropolis/necro-conjunto",
+    "fallbackGuides": 0,
+    "ok": true
+  },
+  {
+    "front": "atlas",
+    "case": "fallback",
+    "mode": "webgl2",
+    "paintedColors": 5678,
+    "link": "#berenguer/berenguer-patio-arcos",
+    "fallbackGuides": 11,
+    "ok": true
+  },
+  {
+    "front": "sim",
+    "case": "direct",
+    "mode": "webgl2",
+    "paintedColors": 1375,
+    "link": "#simulador/necropolis/necro-conjunto",
+    "fallbackGuides": 0,
+    "ok": true
+  },
+  {
+    "front": "sim",
+    "case": "fallback",
+    "mode": "webgl2",
+    "paintedColors": 6128,
+    "link": "#simulador/berenguer/berenguer-patio-arcos",
+    "fallbackGuides": 11,
+    "ok": true
+  }
+]

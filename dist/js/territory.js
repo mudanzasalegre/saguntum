@@ -122,7 +122,10 @@ export async function openSimulator({atlasMode=false}={}){
     return editorialGuides.get(place);
   }
   let theatreGuideData=null,cachedArchive=false;
-  const relatedByStop=await territoryRelatedByStop(await relatedIndex,places,guides,documentData);
+  // The guide links do not gate the plan, renderer or route restoration.
+  let relatedByStop=new Map();
+  const relatedReady=relatedIndex.then(index=>territoryRelatedByStop(index,places,guides,documentData))
+    .catch(()=>new Map());
   for(const p of places){
     p.guide??=guides[p.id];
     for(const [i,s] of (p.guide?.stops||[]).entries())Object.assign(s,project(...s.coordinate),{number:i+1});
@@ -521,6 +524,23 @@ export async function openSimulator({atlasMode=false}={}){
     if(!sample){nav.flyTo(p.x,p.z,100);return;}
     const pose=placePose(p,sample);nav.frame(pose.target,pose.eye,pose.fov);
   }
+  let renderedRelatedHtml=null;
+  function refreshRelatedLinks(){
+    const relatedId='sim-stop-related';
+    let related=document.getElementById(relatedId);
+    const links=renderStopRelatedPlaces(relatedByStop.get(activeStop?.id)||activeStop,{mode:atlasMode?'atlas':'simulator',
+      isKnown:(site,id)=>byId.get(site)?.guide?.stops.some(stop=>stop.id===id)});
+    if(links&&!related){related=document.createElement('div');related.id=relatedId;$('stop-reading').after(related);}
+    if(related){
+      // A late response must not recreate links which are already on screen.
+      if(renderedRelatedHtml!==links){related.innerHTML=links;renderedRelatedHtml=links;}
+      related.hidden=!links;
+    }
+  }
+  void relatedReady.then(links=>{
+    relatedByStop=links;
+    if(activeStop)refreshRelatedLinks(); // Use the stop currently on screen, not the initial URL.
+  });
   function select(p,move=true,stopId=null){
     if(move)tourPanel?.close('selection',false);
     const previous=selected;clear(false);panel(null,false);map.close();
@@ -548,12 +568,7 @@ export async function openSimulator({atlasMode=false}={}){
       $('stop').value=activeStop?.id||'';$('stop-label').textContent=activeStop?'Parada '+activeStop.number+' de '+stops.length:'Recorrido · '+stops.length+' paradas';
       $('prev').disabled=!activeStop;$('next').disabled=activeStop?.number===stops.length;
       $('stop-reading').hidden=!activeStop?.intro;$('stop-reading').open=false;$('stop-note').textContent=activeStop?.intro||'';
-      const relatedId='sim-stop-related';
-      let related=document.getElementById(relatedId);
-      const links=renderStopRelatedPlaces(relatedByStop.get(activeStop?.id)||activeStop,{mode:atlasMode?'atlas':'simulator',
-        isKnown:(site,id)=>places.some(dest=>dest.id===site&&dest.guide?.stops.some(stop=>stop.id===id))});
-      if(links&&!related){related=document.createElement('div');related.id=relatedId;$('stop-reading').after(related);}
-      if(related){related.innerHTML=links;related.hidden=!links;}
+      refreshRelatedLinks();
 
       framePlace(p,move);
       const phase=requestedVisitMode(p,activeStop,presentation);status.presentationMode=phase;
